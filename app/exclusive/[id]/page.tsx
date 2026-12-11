@@ -3,7 +3,7 @@ import { notFound, redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import RequestProfile, { type CustomRequest } from '@/components/RequestProfile'
-import { REQUEST_STATUS, REQUEST_TYPE, formatVnd, label } from '@/lib/labels'
+import { REQUEST_STATUS, REQUEST_TYPE, SHIPS, formatVnd, label } from '@/lib/labels'
 import { PAYMENT, paymentConfigured, vietQrUrl } from '@/lib/payment'
 import { cancelRequest, updateShipping } from '../actions'
 
@@ -54,19 +54,25 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
       )}
 
       {(q.status === 'paid' || q.status === 'in_progress') && (
-        <p>Đã nhận thanh toán{q.paid_at && <> ngày {new Date(q.paid_at).toLocaleDateString('vi-VN')}</>}. Người thiết kế đang soạn công thức; công thức sẽ được kiểm duyệt an toàn trước khi {q.request_type === 'product' ? 'làm và gửi sản phẩm' : 'giao'}.</p>
+        <p>Đã nhận thanh toán{q.paid_at && <> ngày {new Date(q.paid_at).toLocaleDateString('vi-VN')}</>}. Người thiết kế đang soạn công thức; công thức sẽ được kiểm duyệt an toàn trước khi {q.request_type === 'product' ? 'làm và gửi sản phẩm' : q.request_type === 'kit' ? 'chuẩn bị bộ nguyên liệu và gửi hàng' : 'giao'}.</p>
       )}
 
       {q.status === 'shipped' && (
         <div className="card">
-          <h2 style={{ marginTop: 0 }}>Sản phẩm đã được gửi</h2>
+          <h2 style={{ marginTop: 0 }}>{q.request_type === 'kit' ? 'Bộ nguyên liệu đã được gửi' : 'Sản phẩm đã được gửi'}</h2>
           <p>Gửi ngày {q.shipped_at && new Date(q.shipped_at).toLocaleDateString('vi-VN')}{q.tracking_code && <>, mã vận đơn <strong>{q.tracking_code}</strong></>}.</p>
-          <p className="muted small" style={{ marginBottom: 0 }}>Khi nhận hàng, hãy kiểm tra hạn dùng ghi trên nhãn và thử trên một vùng da nhỏ 24–48 giờ trước khi dùng.</p>
+          {q.request_type === 'kit' && q.recipe && <p><Link className="btn" href={`/recipes/${q.recipe.slug}`}>Mở công thức: {q.recipe.title_vi}</Link></p>}
+          <p className="muted small" style={{ marginBottom: 0 }}>
+            {q.request_type === 'kit'
+              ? 'Khi nhận hàng, đối chiếu từng gói nguyên liệu với công thức, sát khuẩn dụng cụ trước khi làm, và thử sản phẩm trên một vùng da nhỏ 24–48 giờ.'
+              : 'Khi nhận hàng, hãy kiểm tra hạn dùng ghi trên nhãn và thử trên một vùng da nhỏ 24–48 giờ trước khi dùng.'}
+          </p>
         </div>
       )}
 
-      {q.status === 'delivered' && q.request_type === 'product' && (
-        <p>Đã giao sản phẩm{q.tracking_code && <> (mã vận đơn {q.tracking_code})</>}.{q.recipe && <> Thành phần: <Link href={`/recipes/${q.recipe.slug}`}>{q.recipe.title_vi}</Link>.</>}</p>
+      {q.status === 'delivered' && SHIPS(q.request_type) && (
+        <p>Đã giao {q.request_type === 'kit' ? 'bộ nguyên liệu' : 'sản phẩm'}{q.tracking_code && <> (mã vận đơn {q.tracking_code})</>}.
+          {q.recipe && <> {q.request_type === 'kit' ? 'Công thức' : 'Thành phần'}: <Link href={`/recipes/${q.recipe.slug}`}>{q.recipe.title_vi}</Link>.</>}</p>
       )}
 
       {q.status === 'delivered' && q.request_type === 'recipe' && q.recipe && (
@@ -79,10 +85,17 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
 
       {q.status === 'cancelled' && <p className="muted">Yêu cầu đã huỷ.{q.staff_note && <> Ghi chú: {q.staff_note}</>}</p>}
 
+      {q.design_notes && ['shipped', 'delivered'].includes(q.status) && q.request_type !== 'product' && (
+        <div className="card">
+          <h2 style={{ marginTop: 0 }}>Ghi chú thiết kế</h2>
+          <p style={{ whiteSpace: 'pre-wrap', marginBottom: 0 }}>{q.design_notes}</p>
+        </div>
+      )}
+
       <h2>Hồ sơ da</h2>
       <RequestProfile q={q} />
 
-      {q.request_type === 'product' && !['shipped', 'delivered', 'cancelled'].includes(q.status) && q.member_id === user.id && (
+      {SHIPS(q.request_type) && !['shipped', 'delivered', 'cancelled'].includes(q.status) && q.member_id === user.id && (
         <details style={{ margin: '1rem 0' }}>
           <summary>Sửa thông tin giao hàng</summary>
           <form action={updateShipping} className="card" style={{ display: 'grid', gap: '0.5rem' }}>

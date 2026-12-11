@@ -40,7 +40,7 @@ select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000
 select public.update_custom_request(:'p', 'deliver');
 select tests.eq((select status from public.custom_requests where id = :'p'), 'delivered', 'đã giao sản phẩm');
 -- yêu cầu công thức không gửi hàng được
-select tests.throws($$select public.update_custom_request(id, 'ship') from public.custom_requests where request_type = 'recipe' limit 1$$, 'Chỉ yêu cầu sản phẩm', 'yêu cầu công thức không có bước gửi hàng');
+select tests.throws($$select public.update_custom_request(id, 'ship') from public.custom_requests where request_type = 'recipe' limit 1$$, 'Chỉ gói', 'gói công thức không có bước gửi hàng');
 reset role;
 \o
 \echo 'TẤT CẢ KIỂM THỬ (SẢN PHẨM ĐỘC QUYỀN) ĐẠT'

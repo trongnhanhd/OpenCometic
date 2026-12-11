@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import RequestProfile, { type CustomRequest } from '@/components/RequestProfile'
-import { RECIPE_STATUS, REQUEST_STATUS, REQUEST_TYPE, formatVnd, label } from '@/lib/labels'
+import { RECIPE_STATUS, REQUEST_STATUS, REQUEST_TYPE, SHIPS, formatVnd, label } from '@/lib/labels'
 import { paymentConfigured } from '@/lib/payment'
 import { attachRecipe, updateRequest } from './actions'
 
@@ -82,7 +82,8 @@ export default async function AdminRequests({ searchParams }: { searchParams: Pr
           </h2>
           <p className="muted small">
             {q.member?.display_name ?? 'Thành viên'} · mã {q.payment_code} · gửi {new Date(q.created_at).toLocaleString('vi-VN')}
-            {q.request_type === 'product' && <> · {q.size_label} × {q.quantity}</>}
+            {SHIPS(q.request_type) && <> · {q.size_label} × {q.quantity}</>}
+            {q.request_type === 'kit' && <> · {q.include_equipment ? 'kèm dụng cụ' : 'không dụng cụ'}</>}
             {q.price_vnd != null && <> · giá {formatVnd(q.price_vnd)}</>}
             {q.paid_at && <> · nhận tiền {new Date(q.paid_at).toLocaleString('vi-VN')}</>}
           </p>
@@ -130,16 +131,26 @@ export default async function AdminRequests({ searchParams }: { searchParams: Pr
                 {q.recipe?.status === 'published' && q.request_type === 'recipe' && (
                   <div className="row"><Action id={q.id} action="deliver" label="Giao công thức cho thành viên" /></div>
                 )}
-                {q.recipe?.status === 'published' && q.request_type === 'product' && (
+                {q.recipe?.status === 'published' && SHIPS(q.request_type) && (
                   <form action={updateRequest} className="row">
                     <input type="hidden" name="id" value={q.id} />
                     <input type="hidden" name="action" value="ship" />
                     <input name="note" placeholder="Mã vận đơn (GHN, GHTK, Viettel Post…)" style={{ flex: 1, minWidth: 220 }} />
-                    <button className="btn small" type="submit">Đã gửi hàng</button>
+                    <button className="btn small" type="submit">{q.request_type === 'kit' ? 'Đã gửi bộ nguyên liệu' : 'Đã gửi sản phẩm'}</button>
                     <span className="muted small">Giao tới {q.ship_name} · {q.ship_phone} · {q.ship_address}</span>
                   </form>
                 )}
               </>
+            )}
+            {q.recipe && q.request_type !== 'product' && ['paid', 'in_progress', 'shipped', 'delivered'].includes(q.status) && (
+              <form action={updateRequest} style={{ display: 'grid', gap: '0.4rem' }}>
+                <input type="hidden" name="id" value={q.id} />
+                <input type="hidden" name="action" value="design_notes" />
+                <label className="small">Ghi chú thiết kế (người đặt thấy khi nhận): vì sao chọn từng thành phần, tỷ lệ, cách điều chỉnh
+                  <textarea name="note" maxLength={5000} rows={3} defaultValue={q.design_notes ?? ''} style={{ width: '100%' }} />
+                </label>
+                <div><button className="btn secondary small" type="submit">Lưu ghi chú thiết kế</button></div>
+              </form>
             )}
             {q.status === 'shipped' && (
               <div className="row">

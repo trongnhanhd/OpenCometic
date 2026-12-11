@@ -11,7 +11,7 @@ export default function Privacy() {
         <li>Tên hiển thị và ảnh đại diện do Google hoặc Facebook cung cấp khi bạn đăng nhập bằng các dịch vụ đó. Chúng tôi chỉ yêu cầu quyền xem tên, email và ảnh hồ sơ công khai.</li>
         <li>Nội dung bạn đăng: công thức, bình luận, đánh giá, đánh dấu “đã làm”.</li>
         <li>Nếu bạn đặt công thức độc quyền: hồ sơ da (loại da, vấn đề da, dị ứng, sản phẩm đang dùng, tình trạng mang thai/cho con bú nếu bạn đánh dấu),
-          mong muốn về sản phẩm, giá và thời điểm thanh toán; với yêu cầu sản phẩm thêm tên người nhận, số điện thoại, địa chỉ giao hàng và mã vận đơn. Chúng tôi không lưu số tài khoản hay thông tin thẻ của bạn.</li>
+          mong muốn về sản phẩm, giá và thời điểm thanh toán; với gói công thức + nguyên liệu và gói sản phẩm thêm tên người nhận, số điện thoại, địa chỉ giao hàng và mã vận đơn. Chúng tôi không lưu số tài khoản hay thông tin thẻ của bạn.</li>
       </ul>
       <h2>Cách sử dụng</h2>
       <ul>

@@ -84,7 +84,7 @@ proxy.ts                                      Làm mới phiên đăng nhập �
 
 1. Đăng ký tại <https://supabase.com>, tạo một project mới (gói Free là đủ). Chọn region gần người dùng, ví dụ Singapore.
 2. Vào **SQL Editor**, lần lượt dán và **Run** từng file trong `supabase/migrations/` theo thứ tự tên file:
-   `20261211000000_init.sql`, `20261211010000_recipe_editor.sql`, `20261211020000_review_fixes.sql`, `20261211030000_hardening.sql`, `20261211040000_social_login.sql`, `20261211050000_exclusive_recipes.sql`, rồi `20261211060000_exclusive_products.sql`.
+   `20261211000000_init.sql`, `20261211010000_recipe_editor.sql`, `20261211020000_review_fixes.sql`, `20261211030000_hardening.sql`, `20261211040000_social_login.sql`, `20261211050000_exclusive_recipes.sql`, `20261211060000_exclusive_products.sql`, rồi `20261211070000_exclusive_three_tiers.sql`.
 3. Mở tiếp `supabase/seed.sql`, dán và **Run**. Bạn sẽ có 8 công thức, 26 nguyên liệu, 23 cảnh báo, tất cả ở trạng thái chờ duyệt.
 
 Cách khác, dùng Supabase CLI:
@@ -132,14 +132,21 @@ Người đăng nhập bằng Google hay Facebook có cùng email với tài kho
 
 ### Công thức độc quyền (có tính phí)
 
-Thành viên vào `/exclusive`, chọn **yêu cầu công thức** (nhận công thức để tự làm) hoặc **yêu cầu sản phẩm** (làm sẵn và gửi hàng; cần dung tích, số lượng, địa chỉ), rồi gửi hồ sơ da. Ban quản trị xử lý ở `/admin/requests`:
+Thành viên vào `/exclusive`, chọn một trong ba gói rồi gửi hồ sơ da:
+
+| Gói | Dành cho | Nhận được |
+|---|---|---|
+| 1. Công thức | Người muốn tìm hiểu, nghiên cứu | Công thức riêng + ghi chú thiết kế, nhận trên trang |
+| 2. Công thức + nguyên liệu | Người muốn tự làm | Gói 1 + bộ nguyên liệu cân sẵn (tuỳ chọn dụng cụ), giao tận nhà |
+| 3. Sản phẩm | Người muốn có sản phẩm riêng | Sản phẩm làm sẵn, dán nhãn thành phần và hạn dùng, giao tận nhà |
+ Ban quản trị xử lý ở `/admin/requests`:
 
 1. **Báo giá:** nhập giá (VNĐ) và ghi chú. Thành viên thấy mã VietQR với đúng số tiền và nội dung chuyển khoản là mã yêu cầu (`OC…`).
 2. **Xác nhận đã nhận tiền** khi thấy tiền vào tài khoản với đúng nội dung.
 3. **Soạn công thức** bằng trình soạn thảo như bình thường, rồi **gắn** bản nháp vào yêu cầu. Công thức chuyển thành độc quyền:
    chỉ người đặt và ban quản trị xem được, giấy phép "chỉ dùng cá nhân", không phái sinh ra công khai được, không có trong `/api/export`.
 4. **Gửi duyệt**, một điều hành viên khác duyệt cảnh báo và xuất bản (quy tắc không tự xuất bản vẫn áp dụng).
-5. Yêu cầu công thức: bấm **Giao**. Yêu cầu sản phẩm: làm sản phẩm, bấm **Đã gửi hàng** kèm mã vận đơn, rồi **Khách đã nhận hàng**.
+5. Gói 1: viết **ghi chú thiết kế** rồi bấm **Giao**. Gói 2: ghi chú thiết kế, cân nguyên liệu, bấm **Đã gửi bộ nguyên liệu** kèm mã vận đơn, rồi **Khách đã nhận hàng**. Gói 3: làm sản phẩm, **Đã gửi sản phẩm**, rồi **Khách đã nhận hàng**.
 
 Lưu ý: bán mỹ phẩm thành phẩm tại Việt Nam cần công bố sản phẩm mỹ phẩm và cơ sở sản xuất đạt điều kiện theo quy định hiện hành.
 

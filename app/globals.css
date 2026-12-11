@@ -97,3 +97,15 @@ dl.meta dt { color: var(--muted, #666); }
 dl.meta dd { margin: 0; }
 form.card fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: 0.6rem 1rem 0.9rem; margin: 0; display: grid; gap: 0.6rem; }
 form.card legend { font-weight: 600; padding: 0 0.3rem; }
+.tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.tier h2 { margin: 0.2rem 0 0.4rem; }
+.tier ul { padding-left: 1.1rem; }
+.tier-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.6rem; }
+.tier-pick label { display: flex; gap: 0.5rem; align-items: flex-start; border: 1px solid var(--line); border-radius: var(--radius); padding: 0.6rem 0.8rem; cursor: pointer; }
+.tier-pick label:has(input:checked) { border-color: #6b21a8; background: #faf5ff; }
+/* Mục chỉ dành cho gói 2 (kit) / gói 3 (product): ẩn hiện theo gói đang chọn, không cần JavaScript */
+.exclusive-form .only-kit, .exclusive-form .only-product, .exclusive-form .only-ship { display: none; }
+.exclusive-form:has(input[name="request_type"][value="kit"]:checked) .only-kit { display: block; }
+.exclusive-form:has(input[name="request_type"][value="product"]:checked) .only-product { display: block; }
+.exclusive-form:has(input[name="request_type"][value="kit"]:checked) .only-ship,
+.exclusive-form:has(input[name="request_type"][value="product"]:checked) .only-ship { display: grid; }
