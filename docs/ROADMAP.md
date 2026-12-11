@@ -131,6 +131,8 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 | ✅ | Tra cứu pháp lý 6 khu vực cho thành viên premium; công thức độc quyền chỉ dành cho premium |
 | ✅ | Pháp lý và chức năng: phân tích công thức theo INCI (nồng độ tối đa theo khu vực, khoảng tối ưu theo tác dụng, pH, chất kết hợp, hiệu lực bảo quản) |
 | ✅ | Dữ liệu khoảng tối ưu và hướng dẫn cho toàn bộ 26 nguyên liệu của thư viện |
+| ✅ | Mỹ phẩm chức năng Hàn Quốc: danh mục 45 hoạt chất MFDS (chống nắng, làm trắng, chống nhăn, giảm mụn, giảm rụng tóc) và đánh giá miễn hồ sơ / phải thẩm định |
+| ⬜ | Mỹ phẩm chức năng Hàn Quốc: thêm nhóm nhuộm tóc, tẩy lông, da khô / viêm da cơ địa, rạn da; theo dõi bản sửa đổi Phụ lục 4 |
 | ⬜ | Giao diện admin sửa hướng dẫn nguyên liệu; thay các khoảng "theo hướng dẫn biên tập" bằng nguồn đã công bố |
 | ⬜ | Pháp lý: nhập giới hạn chất bảo quản Trung Quốc (STSC Bảng 4) và mức rửa trôi của Hàn Quốc từ văn bản gốc; thêm phụ lục chất cấm / hạn chế |
 | ⬜ | Premium: tự đối soát chuyển khoản (webhook ngân hàng / Casso / SePay) thay cho xác nhận tay; nhắc gia hạn qua email |

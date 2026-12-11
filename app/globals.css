@@ -142,3 +142,4 @@ tr.legal-unverified td, tr.legal-label td { background: #fffbeb; }
 .analyze-limits td .verdict { margin-top: 0.15rem; }
 .analyze-guides { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
 details.legal-region summary { cursor: pointer; }
+.kr-functional { margin: 1rem 0; border-color: #c7d2fe; }
