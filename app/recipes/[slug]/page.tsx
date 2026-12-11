@@ -365,11 +365,14 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           </div>
 
           <div className="card legal-cta no-print" style={{ marginTop: '1rem' }}>
-            <strong>Pháp lý theo khu vực</strong>
+            <strong>Pháp lý và chức năng</strong>
             <p className="small" style={{ margin: '0.3rem 0 0.5rem' }}>
-              Đối chiếu thành phần với quy định Mỹ, EU, ASEAN, Trung Quốc, Hàn Quốc, Việt Nam{isPremium ? '.' : ' (dành cho thành viên premium).'}
+              Đối chiếu thành phần với quy định Mỹ, EU, ASEAN, Trung Quốc, Hàn Quốc, Việt Nam, kèm khoảng nồng độ và pH tối ưu{isPremium ? '.' : ' (dành cho thành viên premium).'}
             </p>
-            <Link className="btn secondary small" href={`/recipes/${r.slug}/legal`}>Tra cứu pháp lý</Link>
+            <div className="row">
+              <Link className="btn secondary small" href={`/recipes/${r.slug}/legal`}>Tra cứu pháp lý</Link>
+              <Link className="btn secondary small" href={`/legal?recipe=${r.slug}#ket-qua`}>Phân tích khoảng tối ưu</Link>
+            </div>
           </div>
 
           {isPremiumRecipe ? (
