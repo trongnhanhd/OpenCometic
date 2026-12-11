@@ -6,7 +6,7 @@
 - `tools/build_seed.py`: sinh lại JSON/CSV và kiểm tra tổng 100%, chất bảo quản, pH, giới hạn pháp lý.
   Chạy: `python3 tools/build_seed.py <thư-mục-đầu-ra> schema/` (cần `pip install jsonschema`)
 
-Trạng thái (v1.1.0): 8 công thức, 26 nguyên liệu, 23 cảnh báo, 15 tag, 8 giới hạn pháp lý (EU + ASEAN). Có JSON Schema trong `schema/`. Tất cả công thức và cảnh báo đang ở trạng thái `pending_review`, chờ quản trị viên duyệt.
+Trạng thái (v1.2.0): 8 công thức, 74 nguyên liệu, 23 cảnh báo, 15 tag; giới hạn pháp lý EU, ASEAN và Hàn Quốc. Có JSON Schema trong `schema/`. Tất cả công thức và cảnh báo đang ở trạng thái `pending_review`, chờ quản trị viên duyệt.
 Giấy phép dữ liệu đề xuất: CC BY-SA 4.0.
 
 **Lưu ý:** công thức là khung phổ thông do nhóm biên tập soạn, chưa qua kiểm nghiệm vi sinh hay độ ổn định.

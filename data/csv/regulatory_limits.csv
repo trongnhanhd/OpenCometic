@@ -10,3 +10,13 @@ lim_sorbate_asean,ing_potassium_sorbate,ASEAN,Annex VI/4,all,0.6,as_acid,0.746,,
 lim_phenoxyethanol_kr,ing_phenoxyethanol,KR,별표 2,all,1.0,as_is,1.0,,src_kr_safety_std,
 lim_benzoate_kr,ing_sodium_benzoate,KR,별표 2,all,0.5,as_acid,0.847,,src_kr_safety_std,"Giới hạn chung 0,5% tính theo axit benzoic; mức riêng cho sản phẩm rửa trôi cần đối chiếu Phụ lục 2 bản hiện hành."
 lim_sorbate_kr,ing_potassium_sorbate,KR,별표 2,all,0.6,as_acid,0.746,,src_kr_safety_std,
+lim_benzyl_alcohol,ing_benzyl_alcohol,EU,Annex V/34,all,1.0,as_is,1.0,,src_eu_annex_v,
+lim_dha,ing_dehydroacetic_acid,EU,Annex V/13,all,0.6,as_is,1.0,Không dùng trong bình xịt (aerosol).,src_eu_annex_v,
+lim_chlorphenesin,ing_chlorphenesin,EU,Annex V/50,all,0.3,as_is,1.0,,src_eu_annex_v,
+lim_benzyl_alcohol_asean,ing_benzyl_alcohol,ASEAN,Annex VI,all,1.0,as_is,1.0,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_dha_asean,ing_dehydroacetic_acid,ASEAN,Annex VI,all,0.6,as_is,1.0,Không dùng trong bình xịt (aerosol).,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_chlorphenesin_asean,ing_chlorphenesin,ASEAN,Annex VI,all,0.3,as_is,1.0,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_salicylic,ing_salicylic_acid,EU,Annex III/98,all,2.0,as_is,1.0,"3,0% với sản phẩm tóc rửa trôi; 0,5% nếu dùng làm chất bảo quản (Annex V/3). Không dùng cho trẻ dưới 3 tuổi trừ dầu gội.",src_eu_annex_iii,
+lim_salicylic_asean,ing_salicylic_acid,ASEAN,Annex III,all,2.0,as_is,1.0,"3,0% với sản phẩm tóc rửa trôi.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_retinol,ing_retinol,EU,Annex III (Reg. 2024/996),all,0.3,as_is,1.0,"Tính theo retinol tương đương; 0,05% với sữa dưỡng thể.",src_eu_2024_996,
+lim_alpha_arbutin,ing_alpha_arbutin,EU,Annex III (Reg. 2024/996),leave_on,2.0,as_is,1.0,"2% với kem mặt; 0,5% với sữa dưỡng thể.",src_eu_2024_996,
