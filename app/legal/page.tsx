@@ -442,9 +442,24 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
 
 
       <h2 id="khu-vuc">Tóm tắt pháp lý theo khu vực</h2>
+      <nav className="row small region-tabs" aria-label="Chọn khu vực">
+        {regions.map((g) => {
+          const q = new URLSearchParams()
+          if (text.trim() && !fromRecipe) q.set('f', text)
+          if (sp.recipe) q.set('recipe', sp.recipe)
+          q.set('kv', g.code)
+          if (sp.pt) q.set('pt', productType)
+          if (phRaw) q.set('ph', phRaw)
+          return g.code === kv[0] ? (
+            <strong key={g.code} className="badge" aria-current="true">{g.name_vi}</strong>
+          ) : (
+            <Link key={g.code} href={`/legal?${q.toString()}#khu-vuc`}>{g.name_vi}</Link>
+          )
+        })}
+      </nav>
       <div className="legal-regions">
-        {regions.map((g) => (
-          <details key={g.code} id={g.code.toLowerCase()} className="card legal-region">
+        {regions.filter((g) => g.code === kv[0]).map((g) => (
+          <details key={g.code} id={g.code.toLowerCase()} className="card legal-region" open>
             <summary><strong>{g.name_vi}</strong> <span className="muted small">· {g.framework_vi}</span></summary>
             {isPremium ? (
               <>
