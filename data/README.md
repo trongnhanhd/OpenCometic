@@ -20,7 +20,7 @@ của Quy định (EC) 1223/2009, tách từ bản xuất CosIng cập nhật 13
 chỉ điền khi văn bản có đúng một con số. Phần dạng sản phẩm, điều kiện và cảnh báo giữ nguyên tiếng Anh. Nguồn: CosIng, Ủy ban châu Âu
 (tái sử dụng có ghi nguồn).
 
-`catalog/catalog_guides.csv`: hướng dẫn dùng biên tập cho 121 chất phổ biến trong danh mục (vai trò, khoảng dùng phổ biến, pH, cách thêm, cần tránh), CC BY-SA 4.0. Khoảng dùng là mức thường gặp trong công thức và tài liệu nhà cung cấp, đã đối chiếu mức tối đa EU; cần kiểm tra TDS của nguyên liệu cụ thể.
+`catalog/catalog_guides.csv`: hướng dẫn dùng biên tập cho 291 chất phổ biến trong danh mục (vai trò, khoảng dùng phổ biến, pH, cách thêm, cần tránh), CC BY-SA 4.0. Khoảng dùng là mức thường gặp trong công thức và tài liệu nhà cung cấp, đã đối chiếu mức tối đa EU; cần kiểm tra TDS của nguyên liệu cụ thể.
 
 **Lưu ý:** công thức là khung phổ thông do nhóm biên tập soạn, chưa qua kiểm nghiệm vi sinh hay độ ổn định.
 Giới hạn chất bảo quản đã đối chiếu EU 1223/2009 Annex V và ASEAN Annex VI rev.12 (2012). Nên kiểm tra bản sửa đổi ASEAN mới nhất trước khi duyệt.
