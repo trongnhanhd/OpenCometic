@@ -8,6 +8,8 @@ Mọi cảnh báo an toàn phải được điều hành viên duyệt, và **c�
 - **Triển khai:** Vercel
 - **Giấy phép:** mã nguồn MIT (`LICENSE`), công thức và cảnh báo CC BY-SA 4.0
 
+Tài liệu: [Kiến trúc](docs/ARCHITECTURE.md) · [Lộ trình phát triển](docs/ROADMAP.md)
+
 ## Có gì trong bản này
 
 | Trang | Chức năng |
@@ -158,6 +160,8 @@ npm run seed:sql                                                                
 Seed không bao giờ đưa công thức vào thẳng trạng thái `published`.
 
 ## 6. Việc nên làm tiếp
+
+Xem đầy đủ trong [docs/ROADMAP.md](docs/ROADMAP.md). Một số việc gần nhất:
 
 - Trang quản lý thư viện nguyên liệu và giới hạn pháp lý cho quản trị viên (hiện sửa qua Supabase Table Editor).
 - Phái sinh công thức theo CC BY-SA (`recipe_forks`) và lịch sử phiên bản.

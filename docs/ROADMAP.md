@@ -1,0 +1,139 @@
+# Lộ trình phát triển OpenCosmetic
+
+**Mục tiêu cuối:** một cộng đồng nguồn mở nơi người Việt tìm, tải về và tự làm công thức mỹ phẩm an toàn;
+mọi rủi ro được điều hành viên kiểm duyệt; dữ liệu mở theo CC BY-SA 4.0 để ai cũng sao chép, cải tiến và chia sẻ lại.
+
+Kiến trúc hiện tại: [ARCHITECTURE.md](ARCHITECTURE.md). Ký hiệu: ✅ đã xong · 🔜 làm tiếp theo · ⬜ chưa bắt đầu.
+Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (một tuần trở lên).
+
+---
+
+## Giai đoạn 0 – Nền móng ✅
+
+| | Hạng mục |
+|---|---|
+| ✅ | Bộ dữ liệu v1.1: 8 công thức, 26 nguyên liệu, 23 cảnh báo, giới hạn EU + ASEAN, JSON Schema |
+| ✅ | Lược đồ Supabase: bảng, RLS 3 vai trò, chặn xuất bản khi còn cảnh báo nguy hiểm, cấm tự duyệt, lịch sử kiểm duyệt |
+| ✅ | Trang công thức: quy đổi gam theo mẻ, tải JSON, bản in/PDF, ghi nguồn CC BY-SA |
+| ✅ | Cộng đồng: bình luận, đánh giá, đã làm thử, đề xuất cảnh báo |
+| ✅ | Trang kiểm duyệt `/admin` |
+| ✅ | Form soạn công thức, kiểm tra tự động khi gửi duyệt, trường tự sinh |
+| ✅ | Repo GitHub, README cài đặt và triển khai |
+
+---
+
+## Giai đoạn 1 – Chạy thật, thử nghiệm kín
+
+**Mục tiêu:** trang chạy trên Supabase + Vercel thật, 8 công thức mẫu được duyệt và xuất bản, 10 đến 20 người thử dùng.
+
+| | Hạng mục | Cỡ | Ghi chú |
+|---|---|---|---|
+| 🔜 | Tạo dự án Supabase, chạy migration và seed, cấp quyền admin | S | Làm theo README |
+| 🔜 | Triển khai Vercel, cấu hình URL đăng nhập | S | |
+| 🔜 | SMTP riêng cho email đăng nhập (Resend/Brevo) | S | Email mặc định của Supabase không đủ cho người dùng thật |
+| 🔜 | Kiểm thử tự động cho cơ sở dữ liệu (chặn xuất bản, tự duyệt, RLS, `validate_recipe`) | M | Chạy bằng Supabase CLI hoặc Postgres trong CI |
+| 🔜 | GitHub Actions: kiểm tra kiểu, build, kiểm thử SQL, `build_seed.py` cho mỗi PR | S | |
+| ⬜ | Duyệt nội dung mẫu: đọc 23 cảnh báo, đối chiếu bản ASEAN Annex VI mới nhất, xuất bản 8 công thức | M | Việc chuyên môn của quản trị viên |
+| ⬜ | Trang chính sách quyền riêng tư và điều khoản sử dụng | S | Cần trước khi mở đăng ký rộng |
+| ⬜ | Trang lỗi, trang 404, metadata chia sẻ mạng xã hội, sitemap | S | |
+| ⬜ | Chống spam cơ bản: CAPTCHA khi đăng nhập (Turnstile/hCaptcha), giới hạn tần suất bình luận | M | |
+| ⬜ | Sao lưu định kỳ (`pg_dump` qua GitHub Actions) | S | Gói miễn phí không có sao lưu theo thời điểm |
+
+**Hoàn thành khi:** có địa chỉ công khai, đăng nhập được bằng email thật, ít nhất 8 công thức đã xuất bản, CI xanh, có bản sao lưu đầu tiên.
+
+---
+
+## Giai đoạn 2 – Mở cửa cho cộng đồng đóng góp
+
+**Mục tiêu:** thành viên tự đăng công thức và nhận phản hồi từ điều hành viên; người mới tìm được công thức phù hợp.
+
+| | Hạng mục | Cỡ | Ghi chú |
+|---|---|---|---|
+| ⬜ | Thư viện nguyên liệu: trang xem từng nguyên liệu (công dụng, liều thường dùng, giới hạn, cảnh báo) | M | |
+| ⬜ | Thành viên đề xuất nguyên liệu mới, admin duyệt; giao diện quản lý giới hạn pháp lý | M | Hiện chỉ sửa qua Table Editor |
+| ⬜ | Quy trình “cần sửa”: người tạo thấy ghi chú duyệt, sửa và gửi lại cảnh báo / công thức | S | Cơ sở dữ liệu đã hỗ trợ |
+| ⬜ | Thông báo (trong trang và email) khi công thức / cảnh báo được duyệt, từ chối, có bình luận mới | M | |
+| ⬜ | Hồ sơ công khai: công thức đã đăng, mẻ đã làm, huy hiệu đóng góp | M | |
+| ⬜ | Yêu thích / bộ sưu tập công thức | S | `favorites` trong SCHEMA.md |
+| ⬜ | Ảnh cho công thức và mẻ làm thử (Supabase Storage), ảnh cũng phải qua kiểm duyệt | M | |
+| ⬜ | Báo cáo vi phạm cho bình luận, ảnh, công thức; hàng đợi báo cáo trong `/admin` | M | |
+| ⬜ | Lịch sử phiên bản công thức và so sánh thay đổi giữa các phiên bản | M | Cần bảng `recipe_versions` |
+| ⬜ | Tìm kiếm tốt hơn: tìm không dấu, lọc theo loại da, nguyên liệu có / không có | M | `unaccent` + full-text search |
+| ⬜ | Hướng dẫn cho người mới: dụng cụ cơ bản, vệ sinh, đọc pH, bảo quản | S | Nội dung, cũng qua duyệt |
+
+**Hoàn thành khi:** có ít nhất 20 công thức do thành viên đăng được xuất bản, thời gian duyệt trung bình dưới 72 giờ, ít nhất 3 điều hành viên hoạt động.
+
+---
+
+## Giai đoạn 3 – Nguồn mở thật sự
+
+**Mục tiêu:** dữ liệu sống ngoài ứng dụng; ai cũng phái sinh, đóng góp qua GitHub hoặc dùng dữ liệu cho dự án khác.
+
+| | Hạng mục | Cỡ | Ghi chú |
+|---|---|---|---|
+| ⬜ | Phái sinh công thức (fork): sao chép công thức, tự ghi nguồn bản gốc, hiển thị cây phái sinh | M | `recipe_forks` trong SCHEMA.md |
+| ⬜ | Đồng bộ ra repo dữ liệu: mỗi lần xuất bản ghi JSON vào repo `opencosmetic-data` (lịch sử bằng git) | M | GitHub Actions + `/api/export` |
+| ⬜ | Nhận đóng góp ngược: PR vào repo dữ liệu được nhập thành bản nháp chờ duyệt | L | Không bao giờ nhập thẳng thành `published` |
+| ⬜ | Tài liệu API công khai và JSON Schema cho `opencosmetic.recipe` v1 | S | |
+| ⬜ | Xuất CSV / bảng tính, bản in đẹp hơn (nhãn dán chai có INCI) | S | |
+| ⬜ | CONTRIBUTING.md, quy tắc ứng xử, mẫu issue / PR, nhãn “good first issue” | S | |
+
+**Hoàn thành khi:** có người ngoài nhóm gửi PR được chấp nhận vào mã hoặc dữ liệu; dữ liệu được dùng lại ở ít nhất một nơi khác.
+
+---
+
+## Giai đoạn 4 – An toàn và chuyên môn nâng cao
+
+**Mục tiêu:** tăng độ tin cậy của công thức đến mức người làm nhỏ lẻ có thể dựa vào.
+
+| | Hạng mục | Cỡ | Ghi chú |
+|---|---|---|---|
+| ⬜ | Mở rộng giới hạn pháp lý: thêm chất bảo quản phổ biến, chất cấm/hạn chế, tinh dầu (tiêu chuẩn IFRA), quy định Việt Nam và US | L | Mỗi giới hạn cần nguồn trích dẫn |
+| ⬜ | Tính dị ứng hương liệu theo từng chất (EU 2023/1545) thay vì ước tính thận trọng | M | Cần thành phần tinh dầu |
+| ⬜ | Vai trò “chuyên gia thẩm định”: duyệt chuyên môn tách khỏi kiểm duyệt cộng đồng, ghi tên người thẩm định trên công thức | M | |
+| ⬜ | Nhật ký mẻ chi tiết: pH đo được, theo dõi sau 1/4/12 tuần (tách lớp, mùi, mốc); tổng hợp thành dữ liệu độ ổn định cộng đồng | L | `batch_logs` trong SCHEMA.md |
+| ⬜ | Công cụ: ước tính chi phí theo nhà cung cấp, điều chỉnh pH, thay thế nguyên liệu tương đương | L | `ingredient_suppliers` |
+| ⬜ | Giao diện và nội dung tiếng Anh | M | Trường `*_en` đã có |
+
+**Hoàn thành khi:** mọi công thức có nước đã xuất bản có ít nhất một nhật ký mẻ theo dõi 4 tuần; toàn bộ chất bảo quản dùng trong công thức đều có giới hạn EU, ASEAN và Việt Nam.
+
+---
+
+## Giai đoạn 5 – Bền vững
+
+| | Hạng mục |
+|---|---|
+| ⬜ | Quy chế điều hành: cách bầu / bổ nhiệm điều hành viên, quy trình kháng nghị khi bị từ chối |
+| ⬜ | Giám sát lỗi và hiệu năng (Sentry hoặc tương đương), báo cáo minh bạch kiểm duyệt định kỳ |
+| ⬜ | Nguồn lực: tài trợ cộng đồng (Open Collective/GitHub Sponsors), nâng gói Supabase khi cần |
+| ⬜ | Cân nhắc gắn Discourse nếu cần thảo luận ngoài phạm vi từng công thức |
+
+---
+
+## Chỉ số theo dõi
+
+| Chỉ số | Vì sao |
+|---|---|
+| Số công thức đã xuất bản / đang chờ duyệt | Sức khỏe nội dung và tải của điều hành viên |
+| Thời gian duyệt trung vị (cảnh báo, công thức) | Trải nghiệm người đóng góp |
+| Số mẻ “đã làm thử” mỗi tháng | Mục tiêu thật: người dùng có tự làm không |
+| Tỷ lệ công thức bị từ chối và lý do | Chất lượng đóng góp, chỗ cần hướng dẫn |
+| Số lượt tải JSON / bản in | Giá trị của tính “nguồn mở” |
+| Số báo cáo vi phạm và thời gian xử lý | An toàn cộng đồng |
+
+## Rủi ro chính
+
+| Rủi ro | Giảm thiểu |
+|---|---|
+| Người dùng bị kích ứng hoặc nhiễm khuẩn do làm theo công thức | Cảnh báo bắt buộc, chặn xuất bản ở tầng cơ sở dữ liệu, miễn trừ rõ ràng, nhật ký mẻ (giai đoạn 4) |
+| Quá ít điều hành viên, hàng đợi duyệt ùn lại | Tuyển điều hành viên từ giai đoạn 2, chỉ số thời gian duyệt, ưu tiên duyệt cảnh báo nguy hiểm trước |
+| Giới hạn pháp lý lỗi thời | Mỗi giới hạn ghi nguồn và ngày truy cập; rà soát định kỳ |
+| Người dùng bán sản phẩm tự làm trái quy định | Cảnh báo pháp lý toàn cục, trang giới thiệu nêu yêu cầu công bố mỹ phẩm |
+| Spam, nội dung quảng cáo | CAPTCHA, giới hạn tần suất, báo cáo vi phạm, ẩn bình luận |
+| Phụ thuộc gói miễn phí (tạm dừng dự án, giới hạn email) | Sao lưu định kỳ, dữ liệu mở trong repo, kế hoạch nâng gói |
+
+## Việc tiếp theo ngay
+
+1. Tạo dự án Supabase, triển khai Vercel và cấu hình SMTP (giai đoạn 1, cần tài khoản của chủ dự án).
+2. Viết kiểm thử tự động cho cơ sở dữ liệu và bật GitHub Actions.
+3. Duyệt 23 cảnh báo mẫu và xuất bản 8 công thức đầu tiên.

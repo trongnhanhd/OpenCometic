@@ -1,0 +1,195 @@
+# Kiến trúc OpenCosmetic
+
+Tài liệu này mô tả hệ thống **như đang có trong repo** (phiên bản 0.2, tháng 12/2026) và các nguyên tắc thiết kế mà mọi tính năng sau phải giữ.
+Lộ trình phát triển nằm ở [ROADMAP.md](ROADMAP.md).
+
+## 1. Mục tiêu sản phẩm
+
+Một cộng đồng nguồn mở nơi mọi người **xem, tải về và tự làm** công thức mỹ phẩm, trong đó:
+
+1. Công thức đủ chi tiết để làm lại được: phần trăm, gam theo mẻ, pha, nhiệt độ, các bước, dụng cụ, nhãn INCI.
+2. **An toàn đi trước:** cảnh báo an toàn do điều hành viên kiểm duyệt, và công thức không thể xuất bản khi còn rủi ro nghiêm trọng chưa được xem xét.
+3. **Mở thật sự:** nội dung theo CC BY-SA 4.0, ai cũng tải được toàn bộ dữ liệu, sao chép và phái sinh.
+4. Cộng đồng góp sức: bình luận, đánh giá, ghi lại mẻ đã làm thử, đề xuất cảnh báo, đăng công thức.
+
+## 2. Nguyên tắc thiết kế
+
+| # | Nguyên tắc | Hệ quả kỹ thuật |
+|---|---|---|
+| N1 | Quy tắc an toàn phải do **cơ sở dữ liệu** thi hành, không chỉ giao diện | Trigger, hàm `security definer`, Row Level Security. Giao diện chỉ phản ánh lại |
+| N2 | Không có đường tự động duyệt | Mọi cảnh báo mới vào `pending_review`; người tạo không tự duyệt; sửa nội dung thì duyệt lại |
+| N3 | Không giấu rủi ro | Cảnh báo “Nguy hiểm” chờ duyệt vẫn hiển thị kèm nhãn |
+| N4 | Mọi thay đổi trạng thái đều truy vết được | Bảng `moderation_events` |
+| N5 | Dữ liệu là nguồn mở, ứng dụng là một cách hiển thị | Bộ dữ liệu gốc trong `data/`, xuất JSON đầy đủ qua `/api/export` |
+| N6 | Chi phí vận hành gần bằng 0 giai đoạn đầu | Vercel + Supabase gói miễn phí, không có máy chủ riêng |
+| N7 | Tiếng Việt trước | Nội dung `*_vi`, giao diện tiếng Việt; tiếng Anh là trường phụ |
+
+## 3. Tổng quan hệ thống
+
+```
+           Trình duyệt
+               │  HTML (Server Components), form (Server Actions)
+               ▼
+┌──────────────────────────────┐        ┌───────────────────────────────┐
+│ Next.js 16 trên Vercel        │        │ Supabase                      │
+│ ─ proxy.ts: làm mới phiên     │  HTTPS │ ─ Auth: đăng nhập qua email   │
+│ ─ app/: trang + server actions├───────►│ ─ PostgREST: API từ bảng/hàm  │
+│ ─ app/api/: tải JSON          │ (khóa  │ ─ PostgreSQL 15+:             │
+│ ─ lib/: truy vấn, định dạng   │ công   │     bảng, RLS, trigger,       │
+└──────────────────────────────┘  khai + │     hàm kiểm duyệt/kiểm tra   │
+                                   JWT)  └───────────────────────────────┘
+                                                      ▲
+                     data/ (JSON gốc) ── scripts/generate_seed_sql.py ── supabase/seed.sql
+```
+
+- Ứng dụng chỉ dùng **khóa công khai** (publishable/anon) cộng JWT của người dùng. Không có service key trong mã nguồn hay trên Vercel.
+  Vì vậy mọi quyền đều do RLS quyết định: một lỗ hổng ở giao diện không thể vượt qua quy tắc của cơ sở dữ liệu.
+- Server Components gọi Supabase trực tiếp từ server; trình duyệt không giữ khóa nào ngoài cookie phiên.
+
+## 4. Cấu trúc thư mục
+
+```
+app/                          Next.js App Router
+  page.tsx                    Trang chủ: danh sách, tìm kiếm, lọc
+  recipes/[slug]/page.tsx     Trang công thức + cộng đồng + khung kiểm tra (bản nháp)
+  recipes/[slug]/actions.ts   Bình luận, đánh giá, đã làm thử, đề xuất cảnh báo
+  recipes/[slug]/print/       Bản in / PDF
+  recipes/[slug]/edit/        Sửa công thức
+  recipes/new/                Đăng công thức
+  recipes/editor-actions.ts   Lưu công thức, đổi trạng thái
+  my/                         Công thức của tôi
+  admin/                      Kiểm duyệt: cảnh báo, công thức, lịch sử, vai trò
+  api/recipes/[slug]/         Tải một công thức (JSON)
+  api/export/                 Tải toàn bộ công thức đã xuất bản
+  login/, auth/               Đăng nhập bằng liên kết email, callback, đăng xuất
+  about/                      Giới thiệu, giấy phép, miễn trừ
+components/                   RecipeEditor (client), Warnings
+lib/
+  supabase/                   Client phía server, biến môi trường
+  recipes.ts                  Đọc công thức đầy đủ, định dạng tải về opencosmetic.recipe v1
+  editor.ts, editor-data.ts   Kiểu dữ liệu và chuyển đổi cho form soạn
+  labels.ts                   Nhãn tiếng Việt cho các giá trị enum
+proxy.ts                      Làm mới phiên Supabase ở mỗi request
+supabase/migrations/          Lược đồ cơ sở dữ liệu (chạy theo thứ tự tên file)
+supabase/seed.sql             Dữ liệu mẫu, sinh tự động
+scripts/generate_seed_sql.py  data/json/seed_all.json → seed.sql
+data/                         Bộ dữ liệu gốc v1.1: SCHEMA.md, JSON, CSV, JSON Schema, build_seed.py
+docs/                         Tài liệu kiến trúc và lộ trình
+```
+
+## 5. Mô hình dữ liệu
+
+Chi tiết từng trường: [data/SCHEMA.md](../data/SCHEMA.md). Dưới đây là cách ánh xạ sang PostgreSQL.
+
+```
+auth.users 1─1 profiles (role: member | moderator | admin)
+
+sources ──(source_ids[])── ingredients ──< regulatory_limits (EU, ASEAN…)
+                                │
+recipes ──< recipe_phases ──< recipe_items >──┘
+   │ ├──< recipe_steps
+   │ ├──< recipe_equipment >── equipment
+   │ └──< recipe_tags >── tags
+   │
+   ├──< comments      (profiles)
+   ├──< ratings       (profiles, 1 lượt / người / công thức)
+   └──< recipe_makes  (profiles, “đã làm thử”)
+
+safety_warnings: scope = global | ingredient | recipe, target_id → id tương ứng
+moderation_events: entity_type = recipe | warning | ingredient | comment
+recipe_stats (view, security_invoker): điểm trung bình, số đánh giá, số lần làm thử, số bình luận
+```
+
+| Nhóm | Bảng | Ai ghi |
+|---|---|---|
+| Tham chiếu | `sources`, `ingredients`, `regulatory_limits`, `equipment`, `tags` | Admin |
+| Nội dung | `recipes` + 5 bảng con | Tác giả (bản nháp), điều hành viên |
+| An toàn | `safety_warnings`, `moderation_events` | Thành viên đề xuất; điều hành viên duyệt; sự kiện chỉ ghi qua hàm |
+| Cộng đồng | `comments`, `ratings`, `recipe_makes` | Mỗi người quản lý bản ghi của mình; điều hành viên ẩn bình luận |
+| Người dùng | `profiles` | Tự sửa tên; chỉ admin đổi vai trò |
+
+Khóa chính của nội dung là chuỗi có tiền tố (`rcp_`, `ing_`, `wrn_`) để khớp với bộ dữ liệu gốc và ổn định khi xuất/nhập.
+
+### Trường tự sinh của công thức
+
+`inci_label`, `allergen_flags`, `is_vegan`, `requires_heating`, `preservative_system`, `requires_allergen_labelling`, `search_text` và các tag `vegan`, `nut_free`, `fragrance_free`
+được tính bởi `refresh_recipe_derived()` mỗi lần lưu, cho kết quả trùng với `data/tools/build_seed.py`.
+
+## 6. Vòng đời và kiểm duyệt
+
+### Công thức
+
+```
+            save_recipe()                 set_recipe_status('pending_review')
+  (mới) ───────────────► draft ─────────────────────────────────► pending_review
+                          ▲  ▲   ⓐ validate_recipe() không còn lỗi       │
+            sửa (tác giả) │  │   ⓑ tự thêm cảnh báo bảo quản nếu có nước  │ điều hành viên
+                          │  └─────────── rút về nháp (tác giả) ─────────┤
+                     rejected ◄──────────────── từ chối ─────────────────┤
+                                                                         ▼
+     archived ◄── lưu trữ ── published ◄── ⓒ recipe_publish_blockers() rỗng
+                                │
+                                └── điều hành viên sửa → version + 1, về pending_review
+```
+
+- ⓐ `validate_recipe()`: tổng 100%, có nước thì có chất bảo quản và pH, chất bảo quản axit cần pH ≤ 5,5,
+  giới hạn EU/ASEAN theo loại sản phẩm, nguyên liệu pha nguội, nguyên liệu tùy chọn cần nước vừa đủ, pha trống, thiếu bước.
+- ⓑ Công thức có nước luôn có một cảnh báo `danger/preservation` cần duyệt.
+- ⓒ Trigger `recipes_guard` chặn `published` khi còn cảnh báo `danger` (gắn với công thức hoặc nguyên liệu của nó) ở `pending_review` hoặc `needs_changes`.
+
+### Cảnh báo an toàn
+
+```
+ tạo (bất kỳ ai) ──► pending_review ──► approved
+                          │   ▲  └────► needs_changes ──(người tạo sửa)──► pending_review
+                          │   └──────── sửa nội dung bản đã duyệt
+                          └───────────► rejected
+```
+
+Hàm `review_warning()` dùng cho trang quản trị; trigger `safety_warnings_guard` thi hành cùng quy tắc kể cả khi sửa trực tiếp.
+
+## 7. Phân quyền (RLS)
+
+| Hành động | Khách | member | moderator | admin |
+|---|:-:|:-:|:-:|:-:|
+| Xem, tải công thức đã xuất bản | ✓ | ✓ | ✓ | ✓ |
+| Bình luận, đánh giá, đã làm thử | | ✓ | ✓ | ✓ |
+| Đề xuất cảnh báo | | ✓ | ✓ | ✓ |
+| Tạo / sửa công thức nháp của mình, gửi duyệt | | ✓ | ✓ | ✓ |
+| Xem bản nháp người khác, lịch sử kiểm duyệt | | | ✓ | ✓ |
+| Duyệt cảnh báo (trừ cảnh báo của chính mình) | | | ✓ | ✓ |
+| Xuất bản / từ chối / lưu trữ công thức, ẩn bình luận | | | ✓ | ✓ |
+| Sửa dữ liệu tham chiếu, đổi vai trò | | | | ✓ |
+
+## 8. API và định dạng mở
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `GET /api/recipes/{slug}?batch=50` | `opencosmetic.recipe` v1: thành phần kèm gam, các bước, nhãn INCI, cảnh báo, giấy phép và dòng ghi nguồn |
+| `GET /api/export` | `opencosmetic.bundle` v1: mọi công thức đã xuất bản |
+| Supabase REST (`/rest/v1/...`) | Dùng được trực tiếp với khóa công khai, chịu cùng RLS |
+
+Định dạng có trường `format_version`; thay đổi không tương thích phải tăng số phiên bản.
+
+## 9. Bảo mật và vận hành
+
+- Không có bí mật trong repo. `.env.local` chỉ chứa URL và khóa công khai.
+- Hàm `security definer` đều đặt `search_path = ''` và tự kiểm tra quyền ở đầu hàm.
+- Đăng nhập không mật khẩu (magic link, PKCE). Cần SMTP riêng trước khi mở cho người dùng thật.
+- Sao lưu: Supabase gói miễn phí không có sao lưu theo thời điểm; `/api/export` và `pg_dump` định kỳ là phương án tạm.
+
+## 10. Kiểm thử hiện có
+
+- Các quy tắc trong migration đã được chạy thử thủ công trên PostgreSQL 16 với `auth` giả lập: chặn xuất bản, cấm tự duyệt, RLS cho khách và thành viên, kiểm tra công thức, trường tự sinh khớp `build_seed.py`.
+- Ứng dụng build và kiểu TypeScript đều đạt; các trang đã được kiểm tra hiển thị với Supabase giả lập.
+- **Chưa có** bộ kiểm thử tự động trong repo và chưa chạy với một dự án Supabase thật. Đây là việc đầu tiên của lộ trình.
+
+## 11. Quyết định đã chọn
+
+| Quyết định | Lý do | Cân nhắc lại khi |
+|---|---|---|
+| Supabase thay vì tự dựng backend | Có sẵn Postgres, Auth, RLS, gói miễn phí | Cần xử lý nặng phía server hoặc chi phí tăng |
+| Tự làm cộng đồng trên trang công thức, chưa dùng Discourse | Gắn chặt với công thức và quy trình duyệt | Cần diễn đàn chủ đề tự do |
+| Quy tắc an toàn trong SQL | Không thể bị vượt qua từ giao diện hay API | — |
+| Cảnh báo `rejected` không chặn xuất bản | Tránh một đề xuất sai khóa công thức mãi mãi | Có nhu cầu kháng nghị |
+| Mã nguồn MIT, nội dung CC BY-SA 4.0 | Dễ dùng lại mã; nội dung phái sinh phải mở | — |
