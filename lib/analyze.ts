@@ -55,6 +55,49 @@ export type EffectRange = {
 
 export type Coverage = { ingredient_id: string; covers: ('bacteria' | 'fungi')[]; note: string | null }
 
+export type KrCategory = 'uv' | 'whitening' | 'wrinkle' | 'acne' | 'hair_loss'
+export type KrActive = {
+  id: string
+  category: KrCategory
+  inci_name: string
+  aliases: string[]
+  name_ko: string
+  name_vi: string
+  min_value: number | null
+  max_value: number | null
+  unit: 'pct' | 'iu_g'
+  exemption: 'exempt' | 'spec_only'
+  product_forms_vi: string | null
+  conditions_vi: string | null
+  note_vi: string | null
+  ingredient_id: string | null
+  source_url: string | null
+  position: number
+}
+
+export const KR_CATEGORIES: { code: KrCategory; name: string }[] = [
+  { code: 'whitening', name: 'Làm trắng (미백)' },
+  { code: 'wrinkle', name: 'Chống nhăn (주름 개선)' },
+  { code: 'uv', name: 'Chống nắng (자외선 차단)' },
+  { code: 'acne', name: 'Giảm mụn (여드름성 피부 완화)' },
+  { code: 'hair_loss', name: 'Giảm rụng tóc (탈모 증상 완화)' },
+]
+export const KR_CATEGORY_CODES = KR_CATEGORIES.map((c) => c.code)
+
+/** µg của 1 IU, để quy đổi IU/g ↔ % */
+const IU_UG: Record<string, number> = { retinol: 0.3, retinylpalmitate: 0.55 }
+
+export type KrHit = {
+  active: KrActive
+  name: string
+  pct: number | null
+  /** Giá trị cùng đơn vị với mức MFDS (% hoặc IU/g) */
+  value: number | null
+  status: 'ok' | 'below' | 'above' | 'exceeds_max' | 'review' | 'no_pct'
+}
+export type KrClaim = { category: KrCategory; status: 'exempt' | 'review' | 'missing' | 'not_allowed'; text: string }
+export type KrResult = { hits: KrHit[]; claims: KrClaim[] }
+
 export type ParsedLine = { raw: string; name: string; pct: number | null }
 
 export const MAX_LINES = 60
@@ -169,6 +212,7 @@ export type AnalysisResult = {
   checks: FormulaCheck[]
   phWindow: { min: number; max: number } | null
   hasWater: boolean
+  kr: KrResult | null
 }
 
 const FOOD_ALLERGENS = new Set(['tree_nut', 'peanut', 'soy', 'gluten', 'milk', 'egg', 'fragrance'])
@@ -184,6 +228,8 @@ export function analyzeFormula(input: {
   regions: LegalRegion[]
   productType: 'leave_on' | 'rinse_off'
   ph: number | null
+  kr?: KrActive[]
+  claims?: KrCategory[]
 }): AnalysisResult {
   const { lines, ingredients, limits, guides, effects, coverage, regions, productType, ph } = input
   const byId = new Map(ingredients.map((i) => [i.id, i]))
@@ -329,9 +375,103 @@ export function analyzeFormula(input: {
     else if (ranged.length) checks.push({ level: 'ok', text: `pH ${ph} phù hợp với các thành phần có dữ liệu pH.` })
   }
 
+  // ---- Mỹ phẩm chức năng Hàn Quốc
+  let kr: KrResult | null = null
+  if (input.kr) {
+    const krIdx = new Map<string, KrActive[]>()
+    const add = (n: string, a: KrActive) => {
+      const k = normalize(n)
+      krIdx.set(k, [...(krIdx.get(k) ?? []), a])
+    }
+    for (const a of input.kr) for (const n of [a.inci_name, ...a.aliases]) add(n, a)
+    const hits: KrHit[] = []
+    const consumed = new Set<ParsedLine>()
+    const seen = new Set<string>()
+    const pushHits = (name: string, pct: number | null, actives: KrActive[]) => {
+      for (const a of actives) {
+        if (seen.has(a.id)) continue
+        seen.add(a.id)
+        hits.push(krHit(a, name, pct, productType))
+      }
+    }
+    for (const it of items) {
+      const byIng = input.kr.filter((a) => a.ingredient_id === it.ing.id)
+      const byName = krIdx.get(normalize(it.ing.inci_name)) ?? krIdx.get(normalize(it.line.name)) ?? []
+      pushHits(it.ing.inci_name, it.pct, [...byIng, ...byName])
+    }
+    for (const u of unknown) {
+      const m = krIdx.get(normalize(u.name))
+      if (m) {
+        consumed.add(u)
+        pushHits(u.name, u.pct, m)
+      }
+    }
+    if (consumed.size) unknown.splice(0, unknown.length, ...unknown.filter((u) => !consumed.has(u)))
+    hits.sort((a, b) => KR_CATEGORY_CODES.indexOf(a.active.category) - KR_CATEGORY_CODES.indexOf(b.active.category) || a.active.position - b.active.position)
+    kr = { hits, claims: (input.claims ?? []).map((c) => krClaim(c, hits.filter((h) => h.active.category === c), productType)) }
+  }
+
   if (unknown.length) checks.push({ level: 'warn', text: `${unknown.length} tên INCI chưa có trong thư viện, chưa được đánh giá.` })
 
-  return { items, unknown, checks, phWindow, hasWater }
+  return { items, unknown, checks, phWindow, hasWater, kr }
 }
 
 export const fmtPct = (n: number | null | undefined) => (n === null || n === undefined ? '–' : `${String(round(Number(n))).replace('.', ',')}%`)
+
+function krHit(a: KrActive, name: string, pct: number | null, productType: 'leave_on' | 'rinse_off'): KrHit {
+  if (a.exemption === 'spec_only') return { active: a, name, pct, value: pct, status: 'review' }
+  if (pct === null) return { active: a, name, pct, value: null, status: 'no_pct' }
+  const ug = IU_UG[normalize(a.inci_name)]
+  const value = a.unit === 'iu_g' && ug ? Math.round((pct * 10000) / ug) : pct
+  let status: KrHit['status'] = 'ok'
+  const lo = a.min_value !== null ? Number(a.min_value) : null
+  const hi = a.max_value !== null ? Number(a.max_value) : null
+  const tol = a.unit === 'iu_g' ? 0.02 : 0 // làm tròn khi quy đổi IU
+  if (a.category === 'uv') status = hi !== null && value > hi ? 'exceeds_max' : 'ok'
+  else if (lo !== null && value < lo * (1 - tol)) status = 'below'
+  else if (hi !== null && value > hi * (1 + tol)) status = 'above'
+  if (status === 'ok' && a.category === 'acne' && productType !== 'rinse_off') status = 'review'
+  return { active: a, name, pct, value, status }
+}
+
+function krClaim(c: KrCategory, hits: KrHit[], productType: 'leave_on' | 'rinse_off'): KrClaim {
+  if (c === 'hair_loss')
+    return {
+      category: c,
+      status: 'review',
+      text: hits.length
+        ? `Có ${hits.map((h) => h.active.name_vi).join(', ')} (nguyên liệu có tiêu chuẩn MFDS), nhưng công dụng giảm rụng tóc vẫn phải nộp hồ sơ thẩm định đầy đủ.`
+        : 'Chưa có nguyên liệu giảm rụng tóc có tiêu chuẩn MFDS (dexpanthenol, biotin, L-menthol, zinc pyrithione). Công dụng này phải nộp hồ sơ thẩm định đầy đủ.',
+    }
+  if (!hits.length)
+    return { category: c, status: 'missing', text: 'Chưa có hoạt chất nào trong danh mục miễn hồ sơ: muốn ghi công dụng này phải nộp hồ sơ thẩm định (dữ liệu an toàn và hiệu quả).' }
+  if (c === 'uv') {
+    const over = hits.filter((h) => h.status === 'exceeds_max')
+    if (over.length) return { category: c, status: 'not_allowed', text: `Vượt nồng độ tối đa của Hàn Quốc: ${over.map((h) => h.active.inci_name).join(', ')}. Không được phép lưu hành.` }
+    if (hits.some((h) => h.status === 'no_pct')) return { category: c, status: 'review', text: 'Cần nhập % của các chất lọc UV để đối chiếu mức tối đa.' }
+    return { category: c, status: 'exempt', text: 'Các chất lọc UV đều trong mức tối đa của Phụ lục 4. Chỉ số SPF / PA ghi trên nhãn vẫn phải có kết quả đo; xác nhận yêu cầu hồ sơ với MFDS.' }
+  }
+  const ok = hits.filter((h) => h.status === 'ok')
+  if (ok.length) {
+    const formNote = productType === 'rinse_off' && c !== 'acne' ? ' Lưu ý: danh mục chỉ áp cho lotion, dung dịch, kem, mặt nạ giấy; sản phẩm rửa trôi phải thẩm định.' : ''
+    return {
+      category: c,
+      status: formNote ? 'review' : 'exempt',
+      text: `Đạt mức của Phụ lục 4 với ${ok.map((h) => h.active.inci_name).join(', ')}: có thể báo cáo thay vì nộp dữ liệu hiệu quả, nếu dạng sản phẩm và cách ghi công dụng đúng quy định.${formNote}`,
+    }
+  }
+  if (hits.some((h) => h.status === 'no_pct')) return { category: c, status: 'review', text: 'Cần nhập % hoạt chất để đối chiếu mức của Phụ lục 4.' }
+  if (c === 'acne' && hits.some((h) => h.status === 'review'))
+    return { category: c, status: 'review', text: 'Axit salicylic 0,5% chỉ được miễn hồ sơ trong sản phẩm làm sạch rửa trôi; sản phẩm lưu trên da phải nộp hồ sơ thẩm định.' }
+  const why = hits.map((h) => `${h.active.inci_name} ${h.status === 'below' ? 'dưới' : h.status === 'above' ? 'trên' : 'không đúng điều kiện của'} mức quy định`).join('; ')
+  return { category: c, status: 'review', text: `${why}. Muốn ghi công dụng phải điều chỉnh về đúng mức hoặc nộp hồ sơ thẩm định.` }
+}
+
+export const fmtKr = (a: KrActive) => {
+  const u = a.unit === 'iu_g' ? ' IU/g' : '%'
+  const f = (n: number) => String(Number(n)).replace('.', ',')
+  if (a.min_value === null && a.max_value === null) return 'Không có mức miễn hồ sơ'
+  if (a.category === 'uv') return `Tối đa ${f(a.max_value!)}${u}`
+  if (a.min_value !== null && a.max_value !== null && Number(a.min_value) !== Number(a.max_value)) return `${f(a.min_value)}–${f(a.max_value)}${u}`
+  return `${f((a.min_value ?? a.max_value)!)}${u}`
+}

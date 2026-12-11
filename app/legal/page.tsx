@@ -3,8 +3,14 @@ import FormulaInput from '@/components/FormulaInput'
 import { getViewer } from '@/lib/supabase/server'
 import { LEGAL_DISCLAIMER, LIMITS_STATUS, REGION_CODES, regionName, type LegalRegion } from '@/lib/legal'
 import {
+  KR_CATEGORIES,
+  KR_CATEGORY_CODES,
   analyzeFormula,
+  fmtKr,
   fmtPct,
+  type KrActive,
+  type KrCategory,
+  type KrHit,
   parseFormula,
   type AnalysisResult,
   type AnalyzeIngredient,
@@ -23,6 +29,7 @@ export const metadata = {
 }
 
 const MAX_TEXT = 4000
+const KR_SOURCE = 'https://www.law.go.kr/'
 const LIMIT_STATUS: Record<RegionLimit['status'], { cls: 'pass' | 'warn' | 'fail'; text: string }> = {
   ok: { cls: 'pass', text: 'Đạt' },
   exceeds: { cls: 'fail', text: 'Vượt' },
@@ -31,8 +38,22 @@ const LIMIT_STATUS: Record<RegionLimit['status'], { cls: 'pass' | 'warn' | 'fail
   no_limit: { cls: 'pass', text: 'Không giới hạn' },
 }
 const CHECK_CLS = { ok: 'pass', warn: 'warn', fail: 'fail', info: 'info' } as const
+const KR_HIT: Record<KrHit['status'], { cls: 'pass' | 'warn' | 'fail' | 'info'; text: string }> = {
+  ok: { cls: 'pass', text: 'Đúng mức' },
+  below: { cls: 'warn', text: 'Dưới mức' },
+  above: { cls: 'warn', text: 'Trên mức' },
+  exceeds_max: { cls: 'fail', text: 'Vượt tối đa' },
+  review: { cls: 'warn', text: 'Phải thẩm định' },
+  no_pct: { cls: 'info', text: 'Chưa có %' },
+}
+const KR_CLAIM = {
+  exempt: { cls: 'pass', text: 'Miễn hồ sơ (báo cáo)' },
+  review: { cls: 'warn', text: 'Phải thẩm định' },
+  missing: { cls: 'warn', text: 'Chưa có hoạt chất' },
+  not_allowed: { cls: 'fail', text: 'Không được phép' },
+} as const
 
-type SP = { f?: string; pt?: string; kv?: string | string[]; ph?: string; recipe?: string }
+type SP = { f?: string; pt?: string; kv?: string | string[]; cn?: string | string[]; ph?: string; recipe?: string }
 
 export default async function LegalPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
@@ -42,6 +63,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
 
   const picked = [sp.kv ?? []].flat().filter((c) => REGION_CODES.includes(c))
   const kv = picked.length ? picked : ['VN']
+  const claims = [sp.cn ?? []].flat().filter((c): c is KrCategory => (KR_CATEGORY_CODES as string[]).includes(c))
   let productType: 'leave_on' | 'rinse_off' = sp.pt === 'rinse_off' ? 'rinse_off' : 'leave_on'
   const phRaw = (sp.ph ?? '').replace(',', '.').trim()
   const ph = phRaw && Number.isFinite(Number(phRaw)) && Number(phRaw) >= 0 && Number(phRaw) <= 14 ? Number(phRaw) : null
@@ -67,6 +89,11 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
     }
   }
 
+  let krAll: KrActive[] = []
+  if (isPremium) {
+    const { data: k } = await supabase.from('kr_functional_actives').select('*').order('position')
+    krAll = (k ?? []) as KrActive[]
+  }
   let result: AnalysisResult | null = null
   let inciById = new Map<string, string>()
   let regionsPicked: LegalRegion[] = []
@@ -94,6 +121,8 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
       regions: regionsPicked,
       productType,
       ph,
+      kr: krAll,
+      claims,
     })
   }
   const nameOf = (id: string) => inciById.get(id) ?? id.replace(/^ing_/, '').replace(/_/g, ' ')
@@ -104,7 +133,8 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
       <p>
         Nhập hoặc tải công thức theo tên INCI, chọn khu vực bán. OpenCosmetic đối chiếu từng thành phần với <strong>nồng độ tối đa</strong> theo
         quy định của khu vực, gợi ý <strong>khoảng dùng tối ưu</strong> cho từng tác dụng, khoảng pH hiệu quả, chất nên kết hợp và thời hạn bảo
-        vệ của hệ bảo quản.
+        vệ của hệ bảo quản. Chọn công dụng muốn ghi (làm trắng, chống nhăn, chống nắng, giảm mụn, giảm rụng tóc) để xem công thức có đạt mức
+        mỹ phẩm chức năng của Hàn Quốc hay phải nộp hồ sơ thẩm định.
       </p>
       <p className="notice small">{LEGAL_DISCLAIMER}</p>
 
@@ -129,6 +159,12 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
             <strong>Khu vực:</strong>
             {REGION_CODES.map((c) => (
               <label key={c} className="check"><input type="checkbox" name="kv" value={c} defaultChecked={kv.includes(c)} /> {regionName(c)}</label>
+            ))}
+          </fieldset>
+          <fieldset className="row small" style={{ border: 0, padding: 0, margin: '0 0 0.4rem' }}>
+            <strong>Công dụng muốn ghi (theo mỹ phẩm chức năng Hàn Quốc):</strong>
+            {KR_CATEGORIES.map((c) => (
+              <label key={c.code} className="check"><input type="checkbox" name="cn" value={c.code} defaultChecked={claims.includes(c.code)} /> {c.name}</label>
             ))}
           </fieldset>
           <div className="row small">
@@ -163,6 +199,59 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
           </ul>
           {result.phWindow && (
             <p className="small"><strong>Khoảng pH đề xuất cho cả công thức:</strong> {String(result.phWindow.min).replace('.', ',')}–{String(result.phWindow.max).replace('.', ',')} (giao của khoảng hiệu quả các thành phần có dữ liệu).</p>
+          )}
+
+
+          {result.kr && (claims.length > 0 || kv.includes('KR') || result.kr.hits.length > 0) && (
+            <section className="card kr-functional">
+              <h3 style={{ marginTop: 0 }}>Mỹ phẩm chức năng Hàn Quốc (기능성화장품)</h3>
+              <p className="small muted" style={{ marginTop: 0 }}>
+                Tại Hàn Quốc, sản phẩm ghi công dụng làm trắng, chống nhăn, chống nắng, giảm mụn, giảm rụng tóc… là mỹ phẩm chức năng và phải được
+                MFDS chấp thuận. Nếu dùng đúng hoạt chất, đúng mức và đúng dạng sản phẩm trong Phụ lục 4 thì được miễn nộp dữ liệu an toàn và hiệu quả
+                (thủ tục báo cáo, nhanh); ngoài ra phải nộp hồ sơ thẩm định đầy đủ (thường vài tháng).
+              </p>
+              {result.kr.claims.length > 0 && (
+                <ul className="analyze-checks">
+                  {result.kr.claims.map((c) => (
+                    <li key={c.category}>
+                      <strong>{KR_CATEGORIES.find((x) => x.code === c.category)?.name}:</strong>{' '}
+                      <span className={`verdict ${KR_CLAIM[c.status].cls}`}>{KR_CLAIM[c.status].text}</span> {c.text}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {result.kr.hits.length > 0 ? (
+                <div className="table-wrap">
+                  <table className="small">
+                    <thead><tr><th>Hoạt chất</th><th>Công dụng</th><th className="num">Trong công thức</th><th className="num">Mức MFDS</th><th>Kết quả</th></tr></thead>
+                    <tbody>
+                      {result.kr.hits.map((h) => (
+                        <tr key={h.active.id}>
+                          <td>{h.active.inci_name}<div className="muted">{h.active.name_vi} · {h.active.name_ko}</div></td>
+                          <td>{KR_CATEGORIES.find((x) => x.code === h.active.category)?.name}</td>
+                          <td className="num">
+                            {fmtPct(h.pct)}
+                            {h.active.unit === 'iu_g' && h.value !== null && <div className="muted">≈ {h.value.toLocaleString('vi-VN')} IU/g</div>}
+                          </td>
+                          <td className="num">{fmtKr(h.active)}</td>
+                          <td>
+                            <span className={`verdict ${KR_HIT[h.status].cls}`}>{KR_HIT[h.status].text}</span>
+                            {h.active.conditions_vi && <div className="muted">{h.active.conditions_vi}</div>}
+                            {h.active.product_forms_vi && <div className="muted">Dạng: {h.active.product_forms_vi}</div>}
+                            {h.active.note_vi && <div className="muted">{h.active.note_vi}</div>}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <p className="small">Công thức chưa có hoạt chất nào trong danh mục mỹ phẩm chức năng của Hàn Quốc.</p>
+              )}
+              <p className="muted small" style={{ marginBottom: 0 }}>
+                Nguồn: <a href={result.kr.hits[0]?.active.source_url ?? KR_SOURCE} target="_blank" rel="noopener noreferrer">Phụ lục 4, Quy định thẩm định mỹ phẩm chức năng (MFDS)</a>. Xem toàn bộ danh mục ở <a href="#kr-danh-muc">bảng bên dưới</a>.
+              </p>
+            </section>
           )}
 
           <h3>Giới hạn tối đa theo khu vực</h3>
@@ -295,6 +384,36 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
             </>
           )}
         </section>
+      )}
+
+
+      {isPremium && krAll.length > 0 && (
+        <>
+          <h2 id="kr-danh-muc">Danh mục hoạt chất mỹ phẩm chức năng Hàn Quốc</h2>
+          <p className="small muted">
+            Hoạt chất và mức nồng độ để được miễn nộp dữ liệu an toàn / hiệu quả (Phụ lục 4). Giảm rụng tóc chưa có mức miễn hồ sơ: các nguyên liệu
+            dưới đây chỉ có tiêu chuẩn chất lượng của MFDS.
+          </p>
+          {KR_CATEGORIES.map((c) => {
+            const list = krAll.filter((a) => a.category === c.code)
+            if (!list.length) return null
+            return (
+              <details key={c.code} className="card legal-region" open={claims.includes(c.code)}>
+                <summary><strong>{c.name}</strong> <span className="muted small">· {list.length} hoạt chất</span></summary>
+                <table className="small">
+                  <thead><tr><th>INCI</th><th>Tên</th><th className="num">Mức</th></tr></thead>
+                  <tbody>
+                    {list.map((a) => (
+                      <tr key={a.id}><td>{a.inci_name}</td><td>{a.name_vi}<div className="muted">{a.name_ko}</div></td><td className="num">{fmtKr(a)}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+                {list[0].product_forms_vi && <p className="small muted">Dạng sản phẩm: {list[0].product_forms_vi}</p>}
+                {c.code === 'hair_loss' && list[0].note_vi && <p className="small muted">{list[0].note_vi}</p>}
+              </details>
+            )
+          })}
+        </>
       )}
 
       <h2 id="khu-vuc">Tóm tắt pháp lý theo khu vực</h2>
