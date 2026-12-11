@@ -68,5 +68,23 @@
     "type": "regulation",
     "accessed": "2026-12-11",
     "note": "Giá trị đối chiếu qua bài tổng hợp hướng dẫn phân tích giới hạn phối trộn của KFDA; kiểm tra Phụ lục 2 bản hiện hành trước khi đưa ra thị trường."
+  },
+  {
+    "id": "src_eu_annex_iii",
+    "title": "Regulation (EC) No 1223/2009, Annex III – substances subject to restrictions",
+    "publisher": "EUR-Lex",
+    "url": "https://eur-lex.europa.eu/eli/reg/2009/1223/oj",
+    "type": "regulation",
+    "accessed": "2026-12-11",
+    "note": "Đối chiếu bản hợp nhất mới nhất trên EUR-Lex."
+  },
+  {
+    "id": "src_eu_2024_996",
+    "title": "Commission Regulation (EU) 2024/996 – vitamin A, alpha-arbutin, arbutin and other substances",
+    "publisher": "EUR-Lex",
+    "url": "https://eur-lex.europa.eu/eli/reg/2024/996/oj",
+    "type": "regulation",
+    "accessed": "2026-12-11",
+    "note": "Giới hạn retinol (tính theo retinol tương đương) áp dụng theo lộ trình của quy định."
   }
 ]

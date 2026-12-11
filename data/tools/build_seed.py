@@ -365,6 +365,123 @@ regulatory_limits += [
     {"id": "lim_sorbate_kr", "ingredient_id": "ing_potassium_sorbate", "jurisdiction": "KR", "ref": "별표 2", "product_type": "all",
      "max_pct": 0.6, "basis": "as_acid", "acid_factor": 0.746, "conditions": None, "source_id": "src_kr_safety_std", "note": None},
 ]
+
+# ---------------------------------------------------------------- v1.2 kho INCI mở rộng (nguyên liệu hay dùng)
+sources += [
+    {"id": "src_eu_annex_iii", "title": "Regulation (EC) No 1223/2009, Annex III – substances subject to restrictions",
+     "publisher": "EUR-Lex", "url": "https://eur-lex.europa.eu/eli/reg/2009/1223/oj", "type": "regulation", "accessed": "2026-12-11",
+     "note": "Đối chiếu bản hợp nhất mới nhất trên EUR-Lex."},
+    {"id": "src_eu_2024_996", "title": "Commission Regulation (EU) 2024/996 – vitamin A, alpha-arbutin, arbutin and other substances",
+     "publisher": "EUR-Lex", "url": "https://eur-lex.europa.eu/eli/reg/2024/996/oj", "type": "regulation", "accessed": "2026-12-11",
+     "note": "Giới hạn retinol (tính theo retinol tương đương) áp dụng theo lộ trình của quy định."},
+]
+V12 = [
+    ing("ing_sodium_hyaluronate", "Natri hyaluronat (HA)", "Sodium hyaluronate", "Sodium Hyaluronate", ["humectant"], "water", {"min": 0.05, "max": 1},
+        notes="Tính theo bột; thường dùng dung dịch pha sẵn 1%."),
+    ing("ing_propanediol", "Propanediol (gốc ngô)", "Propanediol", "Propanediol", ["humectant", "solvent"], "water", {"min": 2, "max": 10}),
+    ing("ing_butylene_glycol", "Butylene glycol", "Butylene glycol", "Butylene Glycol", ["humectant", "solvent"], "water", {"min": 1, "max": 10}),
+    ing("ing_sodium_pca", "Natri PCA", "Sodium PCA", "Sodium PCA", ["humectant"], "water", {"min": 0.5, "max": 2}),
+    ing("ing_urea", "Urê", "Urea", "Urea", ["humectant", "active"], "water", {"min": 2, "max": 10},
+        notes="Không đun nóng lâu; dung dịch dần tăng pH theo thời gian."),
+    ing("ing_allantoin", "Allantoin", "Allantoin", "Allantoin", ["active"], "water", {"min": 0.1, "max": 0.5}),
+    ing("ing_betaine", "Betaine", "Betaine", "Betaine", ["humectant"], "water", {"min": 1, "max": 5}),
+    ing("ing_squalane", "Squalane", "Squalane", "Squalane", ["emollient"], "oil", {"min": 1, "max": 20}),
+    ing("ing_cct", "Triglyceride caprylic/capric", "Caprylic/capric triglyceride", "Caprylic/Capric Triglyceride", ["emollient"], "oil", {"min": 2, "max": 20}),
+    ing("ing_ipm", "Isopropyl myristate", "Isopropyl myristate", "Isopropyl Myristate", ["emollient"], "oil", {"min": 1, "max": 10}),
+    ing("ing_coco_caprylate", "Coco-caprylate/caprate", "Coco-caprylate/caprate", "Coco-Caprylate/Caprate", ["emollient"], "oil", {"min": 2, "max": 15}),
+    ing("ing_dimethicone", "Dimethicone (silicone)", "Dimethicone", "Dimethicone", ["emollient", "conditioning"], "oil", {"min": 0.5, "max": 5}),
+    ing("ing_argan", "Dầu argan", "Argan oil", "Argania Spinosa Kernel Oil", ["emollient"], "oil", {"min": 1, "max": 100}),
+    ing("ing_rosehip", "Dầu tầm xuân", "Rosehip oil", "Rosa Canina Fruit Oil", ["emollient"], "oil", {"min": 1, "max": 100}),
+    ing("ing_cetyl_alcohol", "Cồn béo cetyl", "Cetyl alcohol", "Cetyl Alcohol", ["co_emulsifier", "thickener"], "oil", {"min": 1, "max": 5}),
+    ing("ing_stearic_acid", "Axit stearic", "Stearic acid", "Stearic Acid", ["co_emulsifier", "thickener"], "oil", {"min": 1, "max": 5}),
+    ing("ing_glyceryl_stearate", "Glyceryl stearate", "Glyceryl stearate", "Glyceryl Stearate", ["co_emulsifier", "emulsifier"], "oil", {"min": 1, "max": 5}),
+    ing("ing_glyceryl_stearate_citrate", "Glyceryl stearate citrate", "Glyceryl stearate citrate", "Glyceryl Stearate Citrate", ["emulsifier"], "oil", {"min": 2, "max": 5}),
+    ing("ing_montanov68_blend", "Chất nhũ hoá glucoside (Montanov 68)", "Cetearyl glucoside emulsifier",
+        "Cetearyl Alcohol (and) Cetearyl Glucoside", ["emulsifier"], "oil", {"min": 2, "max": 6},
+        components=["Cetearyl Alcohol", "Cetearyl Glucoside"]),
+    ing("ing_lecithin", "Lecithin", "Lecithin", "Lecithin", ["emulsifier"], "oil", {"min": 0.5, "max": 5}, allergens=["soy"],
+        notes="Thường từ đậu nành hoặc hướng dương; ghi rõ nguồn cho người dị ứng."),
+    ing("ing_polysorbate20", "Polysorbate 20", "Polysorbate 20", "Polysorbate 20", ["emulsifier"], "water", {"min": 0.5, "max": 5},
+        notes="Chất hoà tan tinh dầu vào nước; thường 2–4 phần polysorbate cho 1 phần tinh dầu."),
+    ing("ing_hec", "Hydroxyethylcellulose", "Hydroxyethylcellulose", "Hydroxyethylcellulose", ["thickener"], "water", {"min": 0.5, "max": 2}),
+    ing("ing_carbomer", "Carbomer", "Carbomer", "Carbomer", ["thickener"], "water", {"min": 0.1, "max": 1},
+        notes="Phải trung hoà (natri hydroxit) mới tạo gel."),
+    ing("ing_sclerotium", "Gôm sclerotium", "Sclerotium gum", "Sclerotium Gum", ["thickener"], "water", {"min": 0.5, "max": 2}),
+    ing("ing_kaolin", "Đất sét trắng kaolin", "Kaolin", "Kaolin", ["thickener"], "solid", {"min": 5, "max": 60}),
+    ing("ing_sci", "Sodium cocoyl isethionate (SCI)", "Sodium cocoyl isethionate", "Sodium Cocoyl Isethionate", ["surfactant"], "solid", {"min": 5, "max": 50},
+        notes="Dạng hạt / bột; đeo khẩu trang khi cân."),
+    ing("ing_coco_glucoside", "Coco-glucoside", "Coco-glucoside", "Coco-Glucoside", ["surfactant"], "water", {"min": 5, "max": 30}),
+    ing("ing_lauryl_glucoside", "Lauryl glucoside", "Lauryl glucoside", "Lauryl Glucoside", ["surfactant"], "water", {"min": 5, "max": 30}),
+    ing("ing_sodium_chloride", "Muối ăn (natri clorua)", "Sodium chloride", "Sodium Chloride", ["thickener"], "water", {"min": 0.2, "max": 2},
+        notes="Làm đặc sữa tắm / dầu gội; thêm từng chút, quá nhiều sẽ làm loãng lại."),
+    ing("ing_lactic_acid", "Axit lactic", "Lactic acid", "Lactic Acid", ["ph_adjuster", "exfoliant"], "cool_down", None),
+    ing("ing_sodium_hydroxide", "Natri hydroxit (xút)", "Sodium hydroxide", "Sodium Hydroxide", ["ph_adjuster"], "water", None,
+        notes="Ăn mòn: dùng dung dịch loãng, găng tay và kính bảo hộ."),
+    ing("ing_disodium_edta", "Disodium EDTA", "Disodium EDTA", "Disodium EDTA", ["preservative_booster"], "water", {"min": 0.05, "max": 0.2}),
+    ing("ing_sodium_phytate", "Natri phytat", "Sodium phytate", "Sodium Phytate", ["preservative_booster"], "water", {"min": 0.05, "max": 0.2}),
+    ing("ing_benzyl_alcohol", "Benzyl alcohol", "Benzyl alcohol", "Benzyl Alcohol", ["preservative"], "cool_down", {"min": 0.5, "max": 1.0},
+        src=["src_cosing", "src_eu_annex_v"]),
+    ing("ing_dehydroacetic_acid", "Axit dehydroacetic", "Dehydroacetic acid", "Dehydroacetic Acid", ["preservative"], "cool_down", {"min": 0.1, "max": 0.6},
+        src=["src_cosing", "src_eu_annex_v"]),
+    ing("ing_chlorphenesin", "Chlorphenesin", "Chlorphenesin", "Chlorphenesin", ["preservative"], "cool_down", {"min": 0.1, "max": 0.3},
+        src=["src_cosing", "src_eu_annex_v"]),
+    ing("ing_caprylyl_glycol", "Caprylyl glycol", "Caprylyl glycol", "Caprylyl Glycol", ["preservative_booster", "humectant"], "cool_down", {"min": 0.3, "max": 1}),
+    ing("ing_hexanediol", "1,2-Hexanediol", "1,2-Hexanediol", "1,2-Hexanediol", ["preservative_booster", "humectant"], "cool_down", {"min": 0.5, "max": 3}),
+    ing("ing_gluconolactone", "Gluconolactone (PHA)", "Gluconolactone", "Gluconolactone", ["preservative_booster", "exfoliant"], "water", {"min": 0.5, "max": 2}),
+    ing("ing_ascorbic_acid", "Vitamin C (axit ascorbic)", "Ascorbic acid", "Ascorbic Acid", ["active", "antioxidant"], "water", {"min": 5, "max": 20},
+        notes="Dễ oxy hoá: pha mẻ nhỏ, chai tối màu, pH thấp."),
+    ing("ing_salicylic_acid", "Axit salicylic (BHA)", "Salicylic acid", "Salicylic Acid", ["active", "exfoliant"], "cool_down", {"min": 0.5, "max": 2},
+        src=["src_cosing", "src_eu_annex_iii"], notes="Không dùng cho trẻ dưới 3 tuổi (trừ dầu gội)."),
+    ing("ing_alpha_arbutin", "Alpha-arbutin", "Alpha-arbutin", "Alpha-Arbutin", ["active"], "water", {"min": 0.5, "max": 2}, src=["src_cosing", "src_eu_2024_996"]),
+    ing("ing_arbutin", "Arbutin (beta)", "Arbutin", "Arbutin", ["active"], "water", {"min": 2, "max": 5}),
+    ing("ing_adenosine", "Adenosine", "Adenosine", "Adenosine", ["active"], "water", {"min": 0.04, "max": 0.1}),
+    ing("ing_retinol", "Retinol (vitamin A)", "Retinol", "Retinol", ["active"], "oil", {"min": 0.01, "max": 0.3},
+        src=["src_cosing", "src_eu_2024_996"], notes="Rất dễ oxy hoá; chỉ dùng nguyên liệu pha sẵn có chất ổn định."),
+    ing("ing_centella", "Chiết xuất rau má", "Centella asiatica extract", "Centella Asiatica Extract", ["botanical_extract", "active"], "water", {"min": 0.5, "max": 5}),
+    ing("ing_green_tea", "Chiết xuất trà xanh", "Green tea extract", "Camellia Sinensis Leaf Extract", ["botanical_extract", "antioxidant"], "water", {"min": 0.5, "max": 5}),
+    ing("ing_tea_tree_oil", "Tinh dầu tràm trà", "Tea tree oil", "Melaleuca Alternifolia Leaf Oil", ["fragrance", "botanical_extract"], "cool_down", {"min": 0.5, "max": 1},
+        allergens=["limonene", "linalool", "fragrance"], src=["src_cosing", "src_eu_allergens"],
+        notes="Dễ oxy hoá thành chất gây kích ứng: chai tối, kèm tocopherol."),
+]
+ingredients += V12
+ING.update({i["id"]: i for i in V12})
+ORIGIN_V12 = {"ing_sodium_hyaluronate": "fermented", "ing_propanediol": "fermented", "ing_butylene_glycol": "synthetic",
+              "ing_sodium_pca": "plant_or_synthetic", "ing_urea": "synthetic", "ing_allantoin": "synthetic", "ing_betaine": "plant",
+              "ing_squalane": "plant_derived_modified", "ing_cct": "plant_derived_modified", "ing_ipm": "plant_derived_modified",
+              "ing_coco_caprylate": "plant_derived_modified", "ing_dimethicone": "synthetic", "ing_cetyl_alcohol": "plant_derived_modified",
+              "ing_stearic_acid": "plant", "ing_glyceryl_stearate": "plant_derived_modified", "ing_glyceryl_stearate_citrate": "plant_derived_modified",
+              "ing_montanov68_blend": "plant_derived_modified", "ing_polysorbate20": "plant_derived_modified", "ing_hec": "plant_derived_modified",
+              "ing_carbomer": "synthetic", "ing_sclerotium": "fermented", "ing_kaolin": "mineral", "ing_sci": "plant_derived_modified",
+              "ing_coco_glucoside": "plant_derived_modified", "ing_lauryl_glucoside": "plant_derived_modified", "ing_sodium_chloride": "mineral",
+              "ing_lactic_acid": "fermented", "ing_sodium_hydroxide": "mineral", "ing_disodium_edta": "synthetic", "ing_sodium_phytate": "plant",
+              "ing_benzyl_alcohol": "synthetic", "ing_dehydroacetic_acid": "synthetic", "ing_chlorphenesin": "synthetic",
+              "ing_caprylyl_glycol": "plant_or_synthetic", "ing_hexanediol": "synthetic", "ing_gluconolactone": "fermented",
+              "ing_ascorbic_acid": "synthetic", "ing_salicylic_acid": "synthetic", "ing_alpha_arbutin": "synthetic", "ing_arbutin": "synthetic",
+              "ing_adenosine": "synthetic", "ing_retinol": "synthetic"}
+
+def _lim(id, ing_id, jur, ref, pt, mx, src, basis="as_is", factor=1.0, cond=None, note=None):
+    return {"id": id, "ingredient_id": ing_id, "jurisdiction": jur, "ref": ref, "product_type": pt, "max_pct": mx,
+            "basis": basis, "acid_factor": factor, "conditions": cond, "source_id": src, "note": note}
+ASEAN_NOTE = "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+for jur, src, pre in (("EU", "src_eu_annex_v", "Annex V"), ("ASEAN", "src_asean_annex_vi", "Annex VI")):
+    sfx = "" if jur == "EU" else "_asean"
+    note = None if jur == "EU" else ASEAN_NOTE
+    regulatory_limits += [
+        _lim("lim_benzyl_alcohol" + sfx, "ing_benzyl_alcohol", jur, pre + "/34" if jur == "EU" else pre, "all", 1.0, src, note=note),
+        _lim("lim_dha" + sfx, "ing_dehydroacetic_acid", jur, pre + "/13" if jur == "EU" else pre, "all", 0.6, src,
+             cond="Không dùng trong bình xịt (aerosol).", note=note),
+        _lim("lim_chlorphenesin" + sfx, "ing_chlorphenesin", jur, pre + "/50" if jur == "EU" else pre, "all", 0.3, src, note=note),
+    ]
+regulatory_limits += [
+    _lim("lim_salicylic", "ing_salicylic_acid", "EU", "Annex III/98", "all", 2.0, "src_eu_annex_iii",
+         cond="3,0% với sản phẩm tóc rửa trôi; 0,5% nếu dùng làm chất bảo quản (Annex V/3). Không dùng cho trẻ dưới 3 tuổi trừ dầu gội."),
+    _lim("lim_salicylic_asean", "ing_salicylic_acid", "ASEAN", "Annex III", "all", 2.0, "src_asean_annex_vi",
+         cond="3,0% với sản phẩm tóc rửa trôi.", note=ASEAN_NOTE),
+    _lim("lim_retinol", "ing_retinol", "EU", "Annex III (Reg. 2024/996)", "all", 0.3, "src_eu_2024_996",
+         cond="Tính theo retinol tương đương; 0,05% với sữa dưỡng thể."),
+    _lim("lim_alpha_arbutin", "ing_alpha_arbutin", "EU", "Annex III (Reg. 2024/996)", "leave_on", 2.0, "src_eu_2024_996",
+         cond="2% với kem mặt; 0,5% với sữa dưỡng thể."),
+]
 CHECKED_JURISDICTIONS = ("EU", "ASEAN")
 
 ORIGIN = {"ing_beeswax": "animal", "ing_aqua": "mineral", "ing_citric_acid": "fermented",
@@ -373,6 +490,7 @@ ORIGIN = {"ing_beeswax": "animal", "ing_aqua": "mineral", "ing_citric_acid": "fe
           "ing_btms50_blend": "plant_derived_modified", "ing_capb": "plant_derived_modified",
           "ing_decyl_glucoside": "plant_derived_modified", "ing_olivate_blend": "plant_derived_modified",
           "ing_cetearyl_alcohol": "plant_derived_modified", "ing_xanthan": "fermented", "ing_tocopherol": "plant_or_synthetic"}
+ORIGIN.update(ORIGIN_V12)
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"

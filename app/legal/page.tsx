@@ -40,7 +40,8 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
   const { data } = await supabase.from('legal_regions').select('*').order('position')
   const regions = (data ?? []) as LegalRegion[]
 
-  const picked = [sp.kv ?? []].flat().filter((c) => REGION_CODES.includes(c))
+  // Mỗi lần phân tích chỉ một khu vực
+  const picked = [sp.kv ?? []].flat().filter((c) => REGION_CODES.includes(c)).slice(0, 1)
   const kv = picked.length ? picked : ['VN']
   let productType: 'leave_on' | 'rinse_off' = sp.pt === 'rinse_off' ? 'rinse_off' : 'leave_on'
   const phRaw = (sp.ph ?? '').replace(',', '.').trim()
@@ -63,7 +64,8 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
         .filter((i) => i.ingredients)
         .map((i) => `${i.ingredients!.inci_name} ; ${String(Number(i.percentage)).replace('.', ',')}`)
         .join('\n')
-      if (!picked.length && (r.target_regions as string[] | null)?.length) kv.splice(0, kv.length, ...(r.target_regions as string[]))
+      const tr = ((r.target_regions as string[] | null) ?? []).filter((c) => REGION_CODES.includes(c))
+      if (!picked.length && tr.length) kv.splice(0, kv.length, tr[0])
     }
   }
 
@@ -102,7 +104,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
     <>
       <h1>Pháp lý và chức năng</h1>
       <p>
-        Nhập hoặc tải công thức theo tên INCI, chọn khu vực bán. OpenCosmetic đối chiếu từng thành phần với <strong>nồng độ tối đa</strong> theo
+        Nhập hoặc tải công thức theo tên INCI, chọn một khu vực bán cho mỗi lần phân tích. OpenCosmetic đối chiếu từng thành phần với <strong>nồng độ tối đa</strong> theo
         quy định của khu vực, gợi ý <strong>khoảng dùng tối ưu</strong> cho từng tác dụng, khoảng pH hiệu quả, chất nên kết hợp và thời hạn bảo
         vệ của hệ bảo quản.
       </p>
@@ -126,9 +128,9 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
           )}
           <FormulaInput key={text} defaultValue={text} maxLength={MAX_TEXT} />
           <fieldset className="row small" style={{ border: 0, padding: 0, margin: '0.8rem 0 0.4rem' }}>
-            <strong>Khu vực:</strong>
+            <strong>Khu vực (chọn một):</strong>
             {REGION_CODES.map((c) => (
-              <label key={c} className="check"><input type="checkbox" name="kv" value={c} defaultChecked={kv.includes(c)} /> {regionName(c)}</label>
+              <label key={c} className="check"><input type="radio" name="kv" value={c} defaultChecked={kv[0] === c} /> {regionName(c)}</label>
             ))}
           </fieldset>
           <div className="row small">
@@ -166,7 +168,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
           )}
 
 
-          <h3>Giới hạn tối đa theo khu vực</h3>
+          <h3>Giới hạn tối đa tại {regionsPicked[0]?.name_vi ?? regionName(kv[0])}</h3>
           <div className="table-wrap">
             <table className="small analyze-limits">
               <thead>
@@ -174,7 +176,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
                   <th>Thành phần</th>
                   <th className="num">Trong công thức</th>
                   <th className="num">Khoảng đề xuất</th>
-                  {regionsPicked.map((g) => <th key={g.code}>{g.name_vi}</th>)}
+                  {regionsPicked.map((g) => <th key={g.code}>Quy định {g.name_vi}</th>)}
                 </tr>
               </thead>
               <tbody>
@@ -210,7 +212,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
             </table>
           </div>
           <p className="muted small">
-            “Khoảng đề xuất” là khoảng dùng phổ biến trong thư viện, đã cắt theo giới hạn chặt nhất của các khu vực bạn chọn. Ô “Không giới hạn
+            “Khoảng đề xuất” là khoảng dùng phổ biến trong thư viện, đã cắt theo giới hạn của khu vực bạn chọn. Ô “Không giới hạn
             riêng” nghĩa là dữ liệu OpenCosmetic không có giới hạn nồng độ cho thành phần đó tại khu vực ấy.
           </p>
 
