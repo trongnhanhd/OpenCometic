@@ -68,6 +68,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
   }
 
   let result: AnalysisResult | null = null
+  let inciById = new Map<string, string>()
   let regionsPicked: LegalRegion[] = []
   if (isPremium && text.trim()) {
     const lines = parseFormula(text)
@@ -81,6 +82,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
       supabase.from('ingredient_effect_ranges').select('*'),
       supabase.from('preservative_coverage').select('*'),
     ])
+    inciById = new Map(((ings.data ?? []) as AnalyzeIngredient[]).map((i) => [i.id, i.inci_name]))
     regionsPicked = regions.filter((g) => kv.includes(g.code))
     result = analyzeFormula({
       lines,
@@ -94,7 +96,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
       ph,
     })
   }
-  const nameOf = (id: string) => result?.items.find((i) => i.ing.id === id)?.ing.inci_name ?? id.replace(/^ing_/, '').replace(/_/g, ' ')
+  const nameOf = (id: string) => inciById.get(id) ?? id.replace(/^ing_/, '').replace(/_/g, ' ')
 
   return (
     <>
