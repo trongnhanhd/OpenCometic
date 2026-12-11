@@ -23,3 +23,7 @@
 - Thêm `catalog/eu_annex_entries.csv`: 810 mục Phụ lục II–VI của EU (CosIng, cập nhật 13/10/2026) với mức tối đa, dạng sản phẩm, điều kiện và cảnh báo.
 - Danh mục INCI thêm 1016 chất bị quản lý ở EU ngoài top 1000 (tổng 2016) và cột `origin`.
 - Chất gây dị ứng hương liệu phải ghi nhãn mở rộng theo Phụ lục III / Quy định (EU) 2023/1545.
+
+## v1.5.0 – 2026-12-11
+- Thêm `catalog/catalog_guides.csv`: khoảng dùng và cách dùng cho 121 chất phổ biến trong danh mục.
+- Sửa `eu_annex_entries.csv`: III/60, III/61 bỏ `max_pct` (0,5% là giới hạn amin bậc hai); bổ sung liên kết cetrimonium chloride → III/286, behentrimonium chloride → III/287.
