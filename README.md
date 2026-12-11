@@ -84,7 +84,7 @@ proxy.ts                                      Làm mới phiên đăng nhập �
 
 1. Đăng ký tại <https://supabase.com>, tạo một project mới (gói Free là đủ). Chọn region gần người dùng, ví dụ Singapore.
 2. Vào **SQL Editor**, lần lượt dán và **Run** từng file trong `supabase/migrations/` theo thứ tự tên file:
-   `20261211000000_init.sql`, `20261211010000_recipe_editor.sql`, `20261211020000_review_fixes.sql`, rồi `20261211030000_hardening.sql`.
+   `20261211000000_init.sql`, `20261211010000_recipe_editor.sql`, `20261211020000_review_fixes.sql`, `20261211030000_hardening.sql`, rồi `20261211040000_social_login.sql`.
 3. Mở tiếp `supabase/seed.sql`, dán và **Run**. Bạn sẽ có 8 công thức, 26 nguyên liệu, 23 cảnh báo, tất cả ở trạng thái chờ duyệt.
 
 Cách khác, dùng Supabase CLI:
@@ -106,6 +106,29 @@ Trong **Authentication → URL Configuration**:
 
 Dịch vụ email có sẵn của Supabase chỉ dùng để thử nghiệm: giới hạn rất ít email mỗi giờ và có thể chỉ gửi tới thành viên trong tổ chức Supabase của bạn.
 Trước khi mời người dùng thật, hãy cấu hình SMTP riêng trong **Authentication → Emails → SMTP Settings** (ví dụ Resend, Brevo, Amazon SES).
+
+### Đăng nhập bằng Google (Gmail) và Facebook (tuỳ chọn)
+
+Callback chung của Supabase là `https://<mã-project>.supabase.co/auth/v1/callback`.
+
+**Google**
+
+1. Vào <https://console.cloud.google.com> → tạo project → **Google Auth Platform** → điền tên ứng dụng, email hỗ trợ, chọn đối tượng **External**.
+2. **Clients → Create client** → loại **Web application**.
+   - Authorized JavaScript origins: `https://<tên-miền-của-bạn>`
+   - Authorized redirect URIs: callback Supabase ở trên.
+3. Sao chép Client ID và Client Secret vào Supabase **Authentication → Sign In / Providers → Google**, bật **Enable** rồi Save.
+4. Trong **Audience**, bấm **Publish app** để ai cũng đăng nhập được (khi còn "Testing" chỉ người trong danh sách test mới vào được).
+
+**Facebook**
+
+1. Vào <https://developers.facebook.com/apps> → **Create app** → chọn trường hợp sử dụng **Authenticate and request data from users with Facebook Login**.
+2. Trong **Use cases → Facebook Login → Customize**, thêm quyền `email`. Trong **Settings** của Facebook Login, điền callback Supabase vào **Valid OAuth Redirect URIs**.
+3. **App settings → Basic**: sao chép App ID và App Secret vào Supabase **Authentication → Sign In / Providers → Facebook**, bật **Enable** rồi Save. Điền Privacy Policy URL (có thể dùng `https://<tên-miền-của-bạn>/about`).
+4. Chuyển ứng dụng sang chế độ **Live** để người ngoài đăng nhập được.
+
+Cuối cùng đặt biến môi trường `NEXT_PUBLIC_AUTH_PROVIDERS=google,facebook` (trên Vercel và trong `.env.local`) rồi triển khai lại. Nút chỉ hiện với nhà cung cấp có trong biến này, nên bật nhà nào trên Supabase thì thêm nhà đó.
+Người đăng nhập bằng Google hay Facebook có cùng email với tài khoản cũ sẽ được Supabase gộp vào cùng một tài khoản khi email đã xác minh.
 
 ### Tạo 2 tài khoản quản trị
 
