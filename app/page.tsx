@@ -17,6 +17,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
         (sp.tag ? ', recipe_tags!inner(tag_id)' : ''),
     )
     .eq('status', 'published')
+    .eq('visibility', 'public')
     .order('title_vi')
   if (sp.q) query = query.ilike('search_text', `%${sp.q.toLowerCase().replace(/[%_,()]/g, ' ')}%`)
   if (sp.category) query = query.eq('category', sp.category)
@@ -44,7 +45,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
       <h1>Công thức mỹ phẩm nguồn mở</h1>
       <p className="muted">
         Xem, tải về và tự làm. Mọi công thức đều kèm cảnh báo an toàn do điều hành viên kiểm duyệt, và được chia sẻ theo
-        giấy phép CC BY-SA 4.0.
+        giấy phép CC BY-SA 4.0. Muốn công thức thiết kế riêng cho làn da của bạn? Xem{' '}
+        <Link href="/exclusive">công thức độc quyền</Link>.
       </p>
 
       <form className="filters" method="get">

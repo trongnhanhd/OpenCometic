@@ -61,7 +61,11 @@ export default async function PrintPage({
       {r.storage_vi && <p className="small"><strong>Bảo quản:</strong> {r.storage_vi}</p>}
 
       <p className="small muted" style={{ marginTop: '2rem' }}>
-        “{r.title_vi}” – {r.author_display}, OpenCosmetic ({SITE_URL}/recipes/{r.slug}). Giấy phép {LICENSE_NAME}: {LICENSE_URL}.
+        {r.visibility === 'exclusive' ? (
+          <>“{r.title_vi}” – {r.author_display}, OpenCosmetic. Công thức độc quyền, chỉ dùng cá nhân; không chia sẻ lại hay bán.</>
+        ) : (
+          <>“{r.title_vi}” – {r.author_display}, OpenCosmetic ({SITE_URL}/recipes/{r.slug}). Giấy phép {LICENSE_NAME}: {LICENSE_URL}.</>
+        )}
         Công thức chưa qua kiểm nghiệm vi sinh hay độ ổn định.
       </p>
     </article>

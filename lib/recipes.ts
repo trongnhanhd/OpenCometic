@@ -65,6 +65,9 @@ export type Recipe = {
   forked_from: string | null
   superseded_by: string | null
   is_new_version: boolean
+  visibility: 'public' | 'exclusive'
+  exclusive_for: string | null
+  request_id: string | null
   updated_at: string
 }
 /** Công thức liên quan: bản gốc (forked_from) hoặc phiên bản thay thế (superseded_by) */
@@ -167,9 +170,9 @@ export async function loadRecipe(supabase: SupabaseClient, slug: string): Promis
   return shapeRecipe(data, warnings, related)
 }
 
-/** Mọi công thức đang xuất bản, với số truy vấn cố định (3) dù có bao nhiêu công thức. */
+/** Mọi công thức cộng đồng đang xuất bản (không gồm công thức độc quyền), với số truy vấn cố định (3) dù có bao nhiêu công thức. */
 export async function loadPublishedRecipes(supabase: SupabaseClient): Promise<FullRecipe[]> {
-  const { data, error } = await supabase.from('recipes').select(RECIPE_SELECT).eq('status', 'published').order('slug')
+  const { data, error } = await supabase.from('recipes').select(RECIPE_SELECT).eq('status', 'published').eq('visibility', 'public').order('slug')
   if (error) throw new Error(error.message)
   const rows = (data ?? []) as any[]
   const [warnings, related] = await Promise.all([loadWarnings(supabase, rows), loadRelated(supabase, rows)])
@@ -232,7 +235,14 @@ export function toExport(r: FullRecipe, batchG?: number) {
       // Đã duyệt, hoặc nguy hiểm do hệ thống/biên tập tạo và đang chờ duyệt (đề xuất của thành viên chưa duyệt không đưa vào file)
       .filter((w) => w.status === 'approved' || (w.severity === 'danger' && w.created_by === null && w.status !== 'rejected'))
       .map((w) => ({ severity: w.severity, category: w.category, text_vi: w.text_vi, reviewed: w.status === 'approved' })),
-    license: {
+    license: r.visibility === 'exclusive'
+      ? {
+          spdx: null,
+          name: 'Chỉ dùng cá nhân (công thức độc quyền)',
+          terms_vi: 'Công thức thiết kế riêng cho người đặt. Chỉ dùng cho bản thân; không chia sẻ lại, không bán công thức hay sản phẩm làm từ công thức này.',
+          attribution: `"${r.title_vi}" – ${r.author_display}, OpenCosmetic, phiên bản ${r.version}`,
+        }
+      : {
       spdx: 'CC-BY-SA-4.0',
       url: LICENSE_URL,
       attribution:

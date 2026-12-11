@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe } from '@/lib/recipes'
 import {
-  CATEGORY, COST, DIFFICULTY, LICENSE_NAME, LICENSE_URL, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, WARNING_CATEGORY, label,
+  CATEGORY, COST, DIFFICULTY, EXCLUSIVE_LICENSE_NAME, LICENSE_NAME, LICENSE_URL, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, WARNING_CATEGORY, label,
 } from '@/lib/labels'
 import Warnings from '@/components/Warnings'
 import Flash from '@/components/Flash'
@@ -145,7 +145,7 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
           )}
         </div>
       )}
-      {published && user && (
+      {published && user && (r.visibility === 'public' || isStaff) && (
         <form action={forkRecipeAction} className="small no-print row" style={{ margin: '0 0 1rem' }}>
           <input type="hidden" name="id" value={r.id} />
           <input type="hidden" name="slug" value={r.slug} />
@@ -162,6 +162,7 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
 
       <Flash />
 
+      {r.visibility === 'exclusive' && <p><span className="badge">Công thức độc quyền</span></p>}
       <h1>{r.title_vi}</h1>
       {r.title_en && <div className="muted">{r.title_en}</div>}
       {r.origin && (
@@ -226,6 +227,15 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
             </p>
           </div>
 
+          {r.visibility === 'exclusive' ? (
+          <div className="license" style={{ marginTop: '1rem' }}>
+            <strong>Công thức độc quyền · {EXCLUSIVE_LICENSE_NAME}.</strong> Công thức được thiết kế riêng theo hồ sơ da của người đặt.
+            Chỉ dùng cho bản thân; không chia sẻ lại, không bán công thức hay sản phẩm làm từ công thức này.
+            {r.request_id && (isStaff || user?.id === r.exclusive_for) && (
+              <div style={{ marginTop: '0.4rem' }}><Link href={`/exclusive/${r.request_id}`}>Xem yêu cầu và hồ sơ da</Link></div>
+            )}
+          </div>
+          ) : (
           <div className="license" style={{ marginTop: '1rem' }}>
             <strong>Giấy phép {LICENSE_NAME}.</strong> Bạn được tự do sao chép, chỉnh sửa và chia sẻ lại công thức này, kể cả
             cho mục đích thương mại, miễn là ghi nguồn và chia sẻ bản phái sinh theo cùng giấy phép.{' '}
@@ -235,6 +245,7 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
               {r.origin && !r.is_new_version && <>; phái sinh từ “{r.origin.title_vi}” – {r.origin.author_display}</>}.
             </div>
           </div>
+          )}
         </aside>
       </div>
 

@@ -10,11 +10,14 @@ export default function Privacy() {
         <li>Email bạn dùng để đăng nhập (qua liên kết email, Google hoặc Facebook).</li>
         <li>Tên hiển thị và ảnh đại diện do Google hoặc Facebook cung cấp khi bạn đăng nhập bằng các dịch vụ đó. Chúng tôi chỉ yêu cầu quyền xem tên, email và ảnh hồ sơ công khai.</li>
         <li>Nội dung bạn đăng: công thức, bình luận, đánh giá, đánh dấu “đã làm”.</li>
+        <li>Nếu bạn đặt công thức độc quyền: hồ sơ da (loại da, vấn đề da, dị ứng, sản phẩm đang dùng, tình trạng mang thai/cho con bú nếu bạn đánh dấu),
+          mong muốn về sản phẩm, giá và thời điểm thanh toán. Chúng tôi không lưu số tài khoản hay thông tin thẻ của bạn.</li>
       </ul>
       <h2>Cách sử dụng</h2>
       <ul>
         <li>Để đăng nhập và hiển thị tên của bạn bên cạnh nội dung bạn đóng góp.</li>
         <li>Email không bao giờ hiển thị công khai, không bán và không chia sẻ cho bên thứ ba.</li>
+        <li>Hồ sơ da chỉ bạn và ban quản trị (người thiết kế công thức) xem được, chỉ dùng để thiết kế công thức cho bạn.</li>
         <li>Dữ liệu được lưu trên Supabase và trang web chạy trên Vercel.</li>
       </ul>
       <h2>Nội dung công khai</h2>
