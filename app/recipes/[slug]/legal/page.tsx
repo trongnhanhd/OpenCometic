@@ -39,7 +39,7 @@ export default async function RecipeLegalPage({ params }: { params: Promise<{ sl
 
   return (
     <article>
-      <p className="small"><Link href={`/recipes/${r.slug}`}>← {r.title_vi}</Link> · <Link href="/legal">Pháp lý theo khu vực</Link></p>
+      <p className="small"><Link href={`/recipes/${r.slug}`}>← {r.title_vi}</Link> · <Link href="/legal#khu-vuc">Pháp lý theo khu vực</Link> · <Link href={`/legal?recipe=${r.slug}#ket-qua`}>Phân tích khoảng tối ưu (Pháp lý và chức năng)</Link></p>
       <h1>Tra cứu pháp lý: {r.title_vi}</h1>
       <p className="muted small">
         Loại sản phẩm: {label(PRODUCT_TYPE, r.product_type)}{r.contains_water ? ' · chứa nước' : ''}. Nhãn INCI: {(r.inci_label as string[]).join(', ')}.
