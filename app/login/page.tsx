@@ -26,6 +26,38 @@ async function sendLink(form: FormData) {
   redirect('/login?sent=1')
 }
 
+// Nhà cung cấp đăng nhập mạng xã hội đang bật (phải bật tương ứng trong Supabase → Authentication → Providers).
+// Ví dụ: NEXT_PUBLIC_AUTH_PROVIDERS=google,facebook
+const PROVIDERS = {
+  google: 'Google (Gmail)',
+  facebook: 'Facebook',
+} as const
+type Provider = keyof typeof PROVIDERS
+const ENABLED: Provider[] = (process.env.NEXT_PUBLIC_AUTH_PROVIDERS ?? '')
+  .split(',')
+  .map((p) => p.trim().toLowerCase())
+  .filter((p): p is Provider => p in PROVIDERS)
+
+async function signInWith(form: FormData) {
+  'use server'
+  const provider = String(form.get('provider') ?? '') as Provider
+  const next = String(form.get('next') ?? '/')
+  if (!ENABLED.includes(provider)) redirect('/login')
+  const supabase = await createClient()
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider,
+    options: {
+      redirectTo: `${SITE_URL}/auth/callback?next=${encodeURIComponent(next)}`,
+      scopes: provider === 'facebook' ? 'email public_profile' : undefined,
+    },
+  })
+  if (error || !data.url) {
+    await setFlash('err', error?.message ?? 'Không thể bắt đầu đăng nhập.')
+    redirect('/login')
+  }
+  redirect(data.url)
+}
+
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; sent?: string }> }) {
   const sp = await searchParams
   return (
@@ -33,6 +65,19 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <h1>Đăng nhập</h1>
       {sp.sent && <p className="ok">Đã gửi liên kết đăng nhập. Hãy kiểm tra hộp thư của bạn.</p>}
       <Flash />
+      {ENABLED.length > 0 && (
+        <>
+          <form action={signInWith} className="card" style={{ display: 'grid', gap: 8 }}>
+            <input type="hidden" name="next" value={sp.next ?? '/'} />
+            {ENABLED.map((p) => (
+              <button key={p} className="btn" type="submit" name="provider" value={p}>
+                Đăng nhập bằng {PROVIDERS[p]}
+              </button>
+            ))}
+          </form>
+          <p className="muted" style={{ textAlign: 'center' }}>hoặc</p>
+        </>
+      )}
       <p className="muted">Nhập email, chúng tôi sẽ gửi liên kết đăng nhập. Không cần mật khẩu. Tài khoản mới được tạo tự động.</p>
       <form action={sendLink} className="card">
         <input type="hidden" name="next" value={sp.next ?? '/'} />

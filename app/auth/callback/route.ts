@@ -3,7 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { safeNextPath } from '@/lib/safe-redirect'
 import { FLASH_COOKIE, encodeFlash, flashCookieOptions } from '@/lib/flash'
 
-// Đích của liên kết đăng nhập gửi qua email
+// Đích của liên kết đăng nhập qua email và đăng nhập Google/Facebook
 export async function GET(request: NextRequest) {
   const url = request.nextUrl
   const code = url.searchParams.get('code')
