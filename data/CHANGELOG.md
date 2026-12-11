@@ -40,3 +40,7 @@
 ## v1.9.0 – 2026-12-11
 - `catalog/inci_catalog.csv`: thêm 207 chất phổ biến kế tiếp ngoài top 1000 (Open Beauty Facts, ảnh chụp 11/12/2026), `origin = popular`, thứ hạng 2017–2223; tổng 2223.
 - `catalog/catalog_guides.csv`: thêm 247 chất (tổng 980): 207 chất mới ở trên và 40 chất bảo quản, lọc UV thuộc Phụ lục V–VI (muối paraben, benzoat, propionat, sorbat, undecylenat, salicylat, chất bảo quản cation, lọc UV tan nước). Bỏ qua chất giải phóng formaldehyd và hợp chất thuỷ ngân.
+
+## v2.0.0 – 2026-12-12
+- `catalog/inci_catalog.csv`: thêm 303 chất phổ biến tiếp theo ngoài top 1000 (Open Beauty Facts), thứ hạng 2224–2526; tổng 2526 (1510 popular).
+- `catalog/catalog_guides.csv`: thêm 303 hướng dẫn cho các chất mới này (tổng 1283): chiết xuất, peptide, retinoid ester, enzyme, polymer dưỡng tóc, chất hoạt động bề mặt dịu, ester làm mềm, đất sét.

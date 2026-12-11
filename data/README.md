@@ -12,15 +12,15 @@ Giấy phép dữ liệu đề xuất: CC BY-SA 4.0.
 `catalog/inci_catalog.csv`: danh mục 1000 tên INCI xuất hiện nhiều nhất trên nhãn mỹ phẩm (cùng dữ liệu với bảng `inci_catalog`).
 Tên INCI, CAS, EC, chức năng và tham chiếu phụ lục lấy từ CosIng (Ủy ban châu Âu) qua bảng phân loại `ingredients-cosing-obf` của Open Food Facts.
 Cột `products_count` là số sản phẩm trên Open Beauty Facts có thành phần đó (ảnh chụp 11/12/2026), nên file này theo giấy phép
-[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), ghi nguồn Open Beauty Facts. Từ v1.9.0 file gồm 2223 chất: 1207 chất phổ biến
-(`origin = popular`: top 1000, thêm 207 chất kế tiếp ở v1.9.0 xếp hạng từ 2017) và 1016 chất có tên trong Phụ lục II–VI của EU (`origin = eu_regulated`).
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), ghi nguồn Open Beauty Facts. Từ v2.0.0 file gồm 2526 chất: 1510 chất phổ biến
+(`origin = popular`: top 1000, thêm 510 chất kế tiếp ở v1.9.0–v2.0.0 xếp hạng từ 2017) và 1016 chất có tên trong Phụ lục II–VI của EU (`origin = eu_regulated`).
 
 `catalog/eu_annex_entries.csv`: các mục Phụ lục II (cấm, chỉ những mục khớp danh mục), III (hạn chế), IV (chất màu), V (bảo quản), VI (lọc UV)
 của Quy định (EC) 1223/2009, tách từ bản xuất CosIng cập nhật 13/10/2026; mỗi nhánh (a), (b)… theo dạng sản phẩm là một dòng, `max_pct`
 chỉ điền khi văn bản có đúng một con số. Phần dạng sản phẩm, điều kiện và cảnh báo giữ nguyên tiếng Anh. Nguồn: CosIng, Ủy ban châu Âu
 (tái sử dụng có ghi nguồn).
 
-`catalog/catalog_guides.csv`: hướng dẫn dùng biên tập cho 980 chất trong danh mục (vai trò, khoảng dùng phổ biến, pH, cách thêm, cần tránh), CC BY-SA 4.0. Khoảng dùng là mức thường gặp trong công thức và tài liệu nhà cung cấp, đã đối chiếu mức tối đa EU; cần kiểm tra TDS của nguyên liệu cụ thể.
+`catalog/catalog_guides.csv`: hướng dẫn dùng biên tập cho 1283 chất trong danh mục (vai trò, khoảng dùng phổ biến, pH, cách thêm, cần tránh), CC BY-SA 4.0. Khoảng dùng là mức thường gặp trong công thức và tài liệu nhà cung cấp, đã đối chiếu mức tối đa EU; cần kiểm tra TDS của nguyên liệu cụ thể.
 
 **Lưu ý:** công thức là khung phổ thông do nhóm biên tập soạn, chưa qua kiểm nghiệm vi sinh hay độ ổn định.
 Giới hạn chất bảo quản đã đối chiếu EU 1223/2009 Annex V và ASEAN Annex VI rev.12 (2012). Nên kiểm tra bản sửa đổi ASEAN mới nhất trước khi duyệt.
