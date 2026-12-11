@@ -646,6 +646,15 @@ export function analyzeFormula(input: {
     unknown.splice(0, unknown.length, ...rest)
     const gByKey = new Map((input.catalogGuides ?? []).map((g) => [g.inci_key, g]))
     for (const c of catalog) c.usage = catalogUsage(c.entry, gByKey.get(c.entry.inci_key), c.eu, c.line.pct, ph)
+    // Chất bảo quản nhận diện qua danh mục: không còn là "chưa có chất bảo quản", nhưng chưa có dữ liệu phổ bảo quản
+    const catPres = catalog.filter((c) => c.entry.functions.includes('preservative') && !c.eu.some((x) => x.status === 'prohibited' || x.status === 'not_allowed'))
+    if (catPres.length) {
+      const names = catPres.map((c) => c.entry.inci_name).join(', ')
+      const i = checks.findIndex((c) => c.text === 'Công thức có nước nhưng chưa có chất bảo quản.')
+      if (i >= 0) checks[i] = { level: 'warn', text: `Chất bảo quản nhận diện qua danh mục: ${names}. Chưa có dữ liệu phổ bảo quản (vi khuẩn, nấm) cho các chất này: kiểm tra tài liệu nhà cung cấp và thử thách vi sinh.` }
+      else if (checks.some((c) => c.text.startsWith('Hệ bảo quản chưa phủ đủ')))
+        checks.push({ level: 'info', text: `Ngoài thư viện còn có chất bảo quản trong danh mục: ${names}; phổ bảo quản của chúng chưa được tính vào đánh giá trên.` })
+    }
     const phOff = catalog.filter((c) => c.usage?.phOk === false).map((c) => c.entry.inci_name)
     if (phOff.length) checks.push({ level: 'warn', text: `pH công thức nằm ngoài khoảng hiệu quả của: ${phOff.join(', ')}.` })
     if (catalog.length)
