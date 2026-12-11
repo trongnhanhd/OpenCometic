@@ -3,14 +3,14 @@ import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import RequestProfile, { type CustomRequest } from '@/components/RequestProfile'
-import { RECIPE_STATUS, REQUEST_STATUS, formatVnd, label } from '@/lib/labels'
+import { RECIPE_STATUS, REQUEST_STATUS, REQUEST_TYPE, formatVnd, label } from '@/lib/labels'
 import { paymentConfigured } from '@/lib/payment'
 import { attachRecipe, updateRequest } from './actions'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Yêu cầu công thức độc quyền' }
 
-const OPEN = ['submitted', 'quoted', 'paid', 'in_progress']
+const OPEN = ['submitted', 'quoted', 'paid', 'in_progress', 'shipped']
 
 type Row = CustomRequest & {
   member: { display_name: string } | null
@@ -77,10 +77,12 @@ export default async function AdminRequests({ searchParams }: { searchParams: Pr
         <section key={q.id} id={`y-${q.id}`} className="card" style={{ marginBottom: '1rem' }}>
           <h2 style={{ marginTop: 0 }}>
             <Link href={`/exclusive/${q.id}`}>{q.product_form}</Link>{' '}
+            <span className="badge">{label(REQUEST_TYPE, q.request_type)}</span>{' '}
             <span className="badge">{label(REQUEST_STATUS, q.status)}</span>
           </h2>
           <p className="muted small">
             {q.member?.display_name ?? 'Thành viên'} · mã {q.payment_code} · gửi {new Date(q.created_at).toLocaleString('vi-VN')}
+            {q.request_type === 'product' && <> · {q.size_label} × {q.quantity}</>}
             {q.price_vnd != null && <> · giá {formatVnd(q.price_vnd)}</>}
             {q.paid_at && <> · nhận tiền {new Date(q.paid_at).toLocaleString('vi-VN')}</>}
           </p>
@@ -125,10 +127,27 @@ export default async function AdminRequests({ searchParams }: { searchParams: Pr
                     <Link className="small" href="/recipes/new">+ Soạn công thức mới</Link>
                   </form>
                 )}
-                {q.recipe?.status === 'published' && <div className="row"><Action id={q.id} action="deliver" label="Giao công thức cho thành viên" /></div>}
+                {q.recipe?.status === 'published' && q.request_type === 'recipe' && (
+                  <div className="row"><Action id={q.id} action="deliver" label="Giao công thức cho thành viên" /></div>
+                )}
+                {q.recipe?.status === 'published' && q.request_type === 'product' && (
+                  <form action={updateRequest} className="row">
+                    <input type="hidden" name="id" value={q.id} />
+                    <input type="hidden" name="action" value="ship" />
+                    <input name="note" placeholder="Mã vận đơn (GHN, GHTK, Viettel Post…)" style={{ flex: 1, minWidth: 220 }} />
+                    <button className="btn small" type="submit">Đã gửi hàng</button>
+                    <span className="muted small">Giao tới {q.ship_name} · {q.ship_phone} · {q.ship_address}</span>
+                  </form>
+                )}
               </>
             )}
-            {OPEN.includes(q.status) && (
+            {q.status === 'shipped' && (
+              <div className="row">
+                <span className="small">Đã gửi{q.tracking_code && <>, mã vận đơn <strong>{q.tracking_code}</strong></>}.</span>
+                <Action id={q.id} action="deliver" label="Khách đã nhận hàng" />
+              </div>
+            )}
+            {OPEN.includes(q.status) && q.status !== 'shipped' && (
               <form action={updateRequest} className="row">
                 <input type="hidden" name="id" value={q.id} />
                 <input type="hidden" name="action" value="cancel" />

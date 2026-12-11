@@ -18,7 +18,8 @@ const MESSAGES: Record<string, string> = {
   quote: 'Đã gửi báo giá.',
   confirm_paid: 'Đã xác nhận nhận tiền.',
   start: 'Đã chuyển sang đang thiết kế.',
-  deliver: 'Đã giao công thức cho thành viên.',
+  ship: 'Đã đánh dấu gửi hàng.',
+  deliver: 'Đã chuyển sang hoàn tất.',
   cancel: 'Đã huỷ yêu cầu.',
   note: 'Đã lưu ghi chú.',
 }
