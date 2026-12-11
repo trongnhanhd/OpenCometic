@@ -1,0 +1,103 @@
+'use client'
+
+import { useState } from 'react'
+
+type Item = {
+  id: number
+  percentage: number
+  is_qs: boolean
+  is_optional: boolean
+  note: string | null
+  name_vi: string
+  inci_name: string
+}
+type Phase = { code: string; name_vi: string; temp_min: number | null; temp_max: number | null; items: Item[] }
+
+function temp(p: Phase) {
+  if (p.temp_min != null && p.temp_max != null) return `${p.temp_min}–${p.temp_max} °C`
+  if (p.temp_max != null) return `≤ ${p.temp_max} °C`
+  if (p.temp_min != null) return `≥ ${p.temp_min} °C`
+  return ''
+}
+
+export default function BatchCalculator({ slug, phases, defaultBatch }: { slug: string; phases: Phase[]; defaultBatch: number }) {
+  const [batch, setBatch] = useState<number>(defaultBatch)
+  const valid = Number.isFinite(batch) && batch > 0 && batch <= 100000
+  const g = (pct: number) => (valid ? (Math.round(pct * batch) / 100).toFixed(2) : '–')
+  const total = phases.flatMap((p) => p.items).reduce((s, i) => s + i.percentage, 0)
+
+  return (
+    <section>
+      <div className="row no-print" style={{ margin: '0.5rem 0 0.8rem' }}>
+        <label htmlFor="batch"><strong>Khối lượng mẻ:</strong></label>
+        <input
+          id="batch"
+          type="number"
+          min={1}
+          max={100000}
+          step={1}
+          value={Number.isFinite(batch) ? batch : ''}
+          onChange={(e) => setBatch(parseFloat(e.target.value))}
+          style={{ width: 110 }}
+        />
+        <span>g</span>
+        {[30, 50, 100, 250].map((b) => (
+          <button key={b} type="button" className="btn secondary small" onClick={() => setBatch(b)}>{b} g</button>
+        ))}
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Nguyên liệu</th>
+            <th>INCI</th>
+            <th className="num">%</th>
+            <th className="num">Gam</th>
+          </tr>
+        </thead>
+        <tbody>
+          {phases.map((p) => (
+            <PhaseRows key={p.code} phase={p} g={g} />
+          ))}
+          <tr>
+            <td colSpan={2}><strong>Tổng</strong></td>
+            <td className="num"><strong>{total.toFixed(2)}</strong></td>
+            <td className="num"><strong>{g(total)}</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <p className="muted small">
+        Luôn cân theo khối lượng (gam), không đong theo thể tích. Với lượng nhỏ hơn 1 g nên dùng cân 0,01 g.
+      </p>
+      <div className="row no-print">
+        <a className="btn" href={`/api/recipes/${slug}?batch=${valid ? batch : defaultBatch}`}>Tải JSON</a>
+        <a className="btn secondary" href={`/recipes/${slug}/print?batch=${valid ? batch : defaultBatch}`}>Bản in / PDF</a>
+      </div>
+    </section>
+  )
+
+}
+
+function PhaseRows({ phase, g }: { phase: Phase; g: (n: number) => string }) {
+  return (
+    <>
+      <tr className="phase-title">
+        <td colSpan={4}>
+          Pha {phase.code} – {phase.name_vi} {temp(phase) && <span className="muted small">({temp(phase)})</span>}
+        </td>
+      </tr>
+      {phase.items.map((i) => (
+        <tr key={i.id}>
+          <td>
+            {i.name_vi}
+            {i.is_qs && <span className="muted small"> (vừa đủ)</span>}
+            {i.is_optional && <span className="muted small"> (tùy chọn)</span>}
+            {i.note && <div className="muted small">{i.note}</div>}
+          </td>
+          <td className="small">{i.inci_name}</td>
+          <td className="num">{i.percentage}</td>
+          <td className="num">{g(i.percentage)}</td>
+        </tr>
+      ))}
+    </>
+  )
+}

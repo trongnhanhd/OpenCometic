@@ -1,0 +1,12 @@
+# Nhật ký thay đổi
+
+## 1.1.0 – 2026-12-11
+- Đối chiếu ASEAN Annex VI rev.12 (Việt Nam áp dụng qua TT 06/2011/TT-BYT). Thêm 4 giới hạn ASEAN, giá trị trùng với EU. Toàn bộ công thức đều đạt.
+- Nguyên liệu: thêm `origin` và `is_vegan`.
+- Công thức: thêm `skin_types`, `active_time_min`, `cost_tier` và `storage_vi`. Thêm các trường tự sinh: `inci_label`, `allergen_flags`, `is_vegan`, `requires_heating`, `preservative_system`, `requires_allergen_labelling`, `search_text` và `publish_blockers`.
+- Thêm bảng `tags` (15 tag theo nhóm) cho bộ lọc. Các tag vegan, nut_free và fragrance_free được gắn tự động.
+- Thêm 3 cảnh báo `danger` về bảo quản cho toner, sữa tắm và dầu xả, để mọi công thức có nước đều phải qua duyệt trước khi xuất bản. Tổng số cảnh báo là 23, tất cả ở trạng thái `pending_review`.
+- Thêm JSON Schema (`schema/`). Script kiểm tra có thêm 6 quy tắc mới (xem SCHEMA.md §2.4).
+
+## 1.0.0 – 2026-12-11
+- Bản đầu: 8 công thức, 26 nguyên liệu, 20 cảnh báo.

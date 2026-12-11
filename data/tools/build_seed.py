@@ -1,0 +1,557 @@
+#!/usr/bin/env python3
+"""Generate OpenCosmetic v1 seed data (JSON + CSV) and validate it."""
+import csv, json, os, sys
+
+OUT = sys.argv[1]
+NOW = "2026-12-11T00:00:00Z"
+
+# ---------------------------------------------------------------- sources
+sources = [
+    {"id": "src_eu_annex_v", "title": "Regulation (EC) No 1223/2009, Annex V – List of preservatives allowed in cosmetic products",
+     "publisher": "EU (bản lưu trên legislation.gov.uk)", "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/V/data.pdf",
+     "type": "regulation", "accessed": "2026-12-11",
+     "note": "Bản UK lưu giữ; đối chiếu bản hợp nhất mới nhất trên EUR-Lex trước khi duyệt."},
+    {"id": "src_asean_annex_vi", "title": "ASEAN Cosmetic Directive – Annex VI (Preservatives), rev. 12",
+     "publisher": "ASEAN / NPRA Malaysia", "url": "https://www.npra.gov.my/images/Guidelines_Central/Guidelines_on_Cosmetic/ACD%20ANNEX%20VI%20rev12.pdf",
+     "type": "regulation", "accessed": "2026-12-11", "note": "Việt Nam áp dụng các Phụ lục ACD qua Thông tư 06/2011/TT-BYT."},
+    {"id": "src_vn_tt06", "title": "Thông tư 06/2011/TT-BYT quy định về quản lý mỹ phẩm",
+     "publisher": "Bộ Y tế Việt Nam", "url": "https://thuvienphapluat.vn/van-ban/Thuong-mai/Thong-tu-06-2011-TT-BYT-quan-ly-my-pham-118432.aspx",
+     "type": "regulation", "accessed": "2026-12-11"},
+    {"id": "src_eu_allergens", "title": "Commission Regulation (EU) 2023/1545 – labelling of fragrance allergens",
+     "publisher": "EUR-Lex", "url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj", "type": "regulation", "accessed": "2026-12-11",
+     "note": "Ghi nhãn chất gây dị ứng hương liệu khi >0,001% (lưu trên da) hoặc >0,01% (rửa trôi)."},
+    {"id": "src_cosing", "title": "CosIng – Cosmetic ingredient database (glossary of INCI names)",
+     "publisher": "European Commission", "url": "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database/cosing-glossary-ingredients_en",
+     "type": "database", "accessed": "2026-12-11", "note": "Nguồn chuẩn để đối chiếu tên INCI."},
+    {"id": "src_cir_glycerin", "title": "Safety Assessment of Glycerin as Used in Cosmetics (CIR)",
+     "publisher": "Cosmetic Ingredient Review / Int J Toxicol", "url": "https://pubmed.ncbi.nlm.nih.gov/31840548/",
+     "type": "safety_assessment", "accessed": "2026-12-11"},
+    {"id": "src_opencosmetic_editorial", "title": "Công thức khung do nhóm biên tập OpenCosmetic soạn từ cấu trúc công thức phổ biến",
+     "publisher": "OpenCosmetic", "url": None, "type": "editorial", "accessed": "2026-12-11",
+     "note": "Không sao chép công thức của tác giả nào; tỷ lệ là khung phổ thông, cần quản trị viên/chuyên gia rà soát."},
+]
+
+# ---------------------------------------------------------------- ingredients
+# function codes: solvent, humectant, thickener, emollient, butter, wax, antioxidant,
+# emulsifier, co_emulsifier, conditioning, preservative, preservative_booster, ph_adjuster,
+# active, surfactant, exfoliant, fragrance, botanical_extract
+def ing(id, name_vi, name_en, inci, functions, phase_hint, typical=None, components=None, notes=None, src=None, allergens=None):
+    return {"id": id, "name_vi": name_vi, "name_en": name_en, "inci_name": inci,
+            "is_blend": components is not None, "inci_components": components or [inci],
+            "functions": functions, "phase_hint": phase_hint,
+            "typical_use_pct": typical, "allergens": allergens or [], "notes": notes,
+            "source_ids": src or ["src_cosing"], "status": "approved"}
+
+ingredients = [
+    ing("ing_aqua", "Nước cất / nước khử ion", "Distilled water", "Aqua", ["solvent"], "water"),
+    ing("ing_glycerin", "Glycerin", "Glycerin", "Glycerin", ["humectant"], "water", {"min": 1, "max": 5},
+        src=["src_cosing", "src_cir_glycerin"]),
+    ing("ing_xanthan", "Gôm xanthan", "Xanthan gum", "Xanthan Gum", ["thickener"], "water", {"min": 0.1, "max": 1.5},
+        notes="Phân tán trong glycerin trước khi cho vào nước để tránh vón cục."),
+    ing("ing_shea", "Bơ hạt mỡ (shea)", "Shea butter", "Butyrospermum Parkii Butter", ["butter", "emollient"], "oil", {"min": 2, "max": 100}),
+    ing("ing_beeswax", "Sáp ong", "Beeswax", "Cera Alba", ["wax", "thickener"], "oil", {"min": 2, "max": 30},
+        notes="Không phù hợp công thức thuần chay."),
+    ing("ing_coconut", "Dầu dừa", "Coconut oil", "Cocos Nucifera Oil", ["emollient"], "oil", {"min": 1, "max": 100}),
+    ing("ing_jojoba", "Dầu jojoba", "Jojoba oil", "Simmondsia Chinensis Seed Oil", ["emollient"], "oil", {"min": 1, "max": 100}),
+    ing("ing_almond", "Dầu hạnh nhân ngọt", "Sweet almond oil", "Prunus Amygdalus Dulcis Oil", ["emollient"], "oil", {"min": 1, "max": 100},
+        allergens=["tree_nut"], notes="Nguồn gốc hạt cây: cảnh báo người dị ứng hạt."),
+    ing("ing_sunflower", "Dầu hướng dương", "Sunflower seed oil", "Helianthus Annuus Seed Oil", ["emollient"], "oil", {"min": 1, "max": 100}),
+    ing("ing_tocopherol", "Vitamin E (tocopherol)", "Tocopherol", "Tocopherol", ["antioxidant"], "oil", {"min": 0.1, "max": 1},
+        notes="Chống ôi dầu; KHÔNG phải chất bảo quản chống vi sinh."),
+    ing("ing_cetearyl_alcohol", "Cồn béo cetearyl", "Cetearyl alcohol", "Cetearyl Alcohol", ["co_emulsifier", "thickener"], "oil", {"min": 1, "max": 5},
+        notes="Cồn béo dạng sáp, không gây khô da như cồn ethanol."),
+    ing("ing_olivate_blend", "Chất nhũ hóa gốc ô liu", "Olive-derived emulsifier blend", "Cetearyl Olivate (and) Sorbitan Olivate",
+        ["emulsifier"], "oil", {"min": 2, "max": 8}, components=["Cetearyl Olivate", "Sorbitan Olivate"]),
+    ing("ing_btms50_blend", "Chất dưỡng tóc BTMS-50", "Conditioning emulsifier (BTMS-50 type)",
+        "Behentrimonium Methosulfate (and) Cetyl Alcohol (and) Butylene Glycol", ["emulsifier", "conditioning"], "oil", {"min": 2, "max": 8},
+        components=["Behentrimonium Methosulfate", "Cetyl Alcohol", "Butylene Glycol"],
+        notes="Chất cation; tránh hít bụi hạt, tránh dây vào mắt."),
+    ing("ing_phenoxyethanol", "Phenoxyethanol", "Phenoxyethanol", "Phenoxyethanol", ["preservative"], "cool_down", {"min": 0.5, "max": 1.0},
+        src=["src_cosing", "src_eu_annex_v", "src_asean_annex_vi"]),
+    ing("ing_ehg", "Ethylhexylglycerin", "Ethylhexylglycerin", "Ethylhexylglycerin", ["preservative_booster"], "cool_down", {"min": 0.05, "max": 0.5}),
+    ing("ing_sodium_benzoate", "Natri benzoat", "Sodium benzoate", "Sodium Benzoate", ["preservative"], "water", {"min": 0.2, "max": 0.5},
+        notes="Chỉ hiệu quả ở pH ≤ 5,5.", src=["src_cosing", "src_eu_annex_v", "src_asean_annex_vi"]),
+    ing("ing_potassium_sorbate", "Kali sorbat", "Potassium sorbate", "Potassium Sorbate", ["preservative"], "water", {"min": 0.1, "max": 0.6},
+        notes="Chỉ hiệu quả ở pH ≤ 5,5.", src=["src_cosing", "src_eu_annex_v", "src_asean_annex_vi"]),
+    ing("ing_citric_acid", "Axit citric", "Citric acid", "Citric Acid", ["ph_adjuster"], "cool_down", None,
+        notes="Pha dung dịch 10–20% để chỉnh pH từng giọt."),
+    ing("ing_aloe", "Nước ép lá lô hội", "Aloe vera leaf juice", "Aloe Barbadensis Leaf Juice", ["botanical_extract", "humectant"], "water", {"min": 5, "max": 99},
+        notes="Hàng thương mại thường đã có chất bảo quản; ghi rõ khi nhập."),
+    ing("ing_panthenol", "Panthenol (pro-vitamin B5)", "Panthenol", "Panthenol", ["active", "humectant"], "water", {"min": 0.5, "max": 5}),
+    ing("ing_niacinamide", "Niacinamide (vitamin B3)", "Niacinamide", "Niacinamide", ["active"], "water", {"min": 2, "max": 5}),
+    ing("ing_decyl_glucoside", "Decyl glucoside", "Decyl glucoside", "Decyl Glucoside", ["surfactant"], "water", {"min": 5, "max": 30},
+        notes="Dạng cung cấp ~50% hoạt chất, pH kiềm (~11–12); cần hạ pH."),
+    ing("ing_capb", "Cocamidopropyl betaine", "Cocamidopropyl betaine", "Cocamidopropyl Betaine", ["surfactant"], "water", {"min": 3, "max": 20},
+        notes="Dạng cung cấp ~30% hoạt chất."),
+    ing("ing_sucrose", "Đường mía", "Sugar", "Sucrose", ["exfoliant"], "solid", {"min": 20, "max": 70}),
+    ing("ing_witch_hazel", "Nước cây phỉ (witch hazel)", "Witch hazel water", "Hamamelis Virginiana Water", ["botanical_extract"], "water", {"min": 5, "max": 50},
+        notes="Một số sản phẩm thương mại chứa cồn ethanol; kiểm tra nhãn."),
+    ing("ing_lavender_oil", "Tinh dầu oải hương", "Lavender oil", "Lavandula Angustifolia Oil", ["fragrance"], "cool_down", {"min": 0.1, "max": 0.5},
+        allergens=["linalool", "limonene", "fragrance"], src=["src_cosing", "src_eu_allergens"],
+        notes="Chứa linalool/limonene: phải ghi nhãn chất gây dị ứng theo ngưỡng."),
+]
+ING = {i["id"]: i for i in ingredients}
+
+# ---------------------------------------------------------------- regulatory limits
+# max_pct is expressed on the 'basis' (acid form where noted). factor converts salt -> acid.
+regulatory_limits = [
+    {"id": "lim_phenoxyethanol", "ingredient_id": "ing_phenoxyethanol", "jurisdiction": "EU", "ref": "Annex V/29",
+     "product_type": "all", "max_pct": 1.0, "basis": "as_is", "acid_factor": 1.0, "conditions": None, "source_id": "src_eu_annex_v"},
+    {"id": "lim_benzoate_rinse", "ingredient_id": "ing_sodium_benzoate", "jurisdiction": "EU", "ref": "Annex V/1",
+     "product_type": "rinse_off", "max_pct": 2.5, "basis": "as_acid", "acid_factor": round(122.12 / 144.10, 3),
+     "conditions": "Trừ sản phẩm răng miệng (1,7%).", "source_id": "src_eu_annex_v"},
+    {"id": "lim_benzoate_leave", "ingredient_id": "ing_sodium_benzoate", "jurisdiction": "EU", "ref": "Annex V/1",
+     "product_type": "leave_on", "max_pct": 0.5, "basis": "as_acid", "acid_factor": round(122.12 / 144.10, 3),
+     "conditions": None, "source_id": "src_eu_annex_v"},
+    {"id": "lim_sorbate", "ingredient_id": "ing_potassium_sorbate", "jurisdiction": "EU", "ref": "Annex V/4",
+     "product_type": "all", "max_pct": 0.6, "basis": "as_acid", "acid_factor": round(112.13 / 150.22, 3),
+     "conditions": None, "source_id": "src_eu_annex_v"},
+]
+for l in regulatory_limits:
+    l["note"] = "Việt Nam/ASEAN: đối chiếu ACD Annex VI (src_asean_annex_vi) trước khi duyệt."
+
+# ---------------------------------------------------------------- equipment
+def eq(id, vi, en, cat, req=True, note=None):
+    return {"id": id, "name_vi": vi, "name_en": en, "category": cat, "note": note}
+equipment = [
+    eq("eq_scale", "Cân điện tử (độ chính xác 0,01 g)", "Digital scale 0.01 g", "measuring",
+       note="Luôn cân theo khối lượng (g), không đong theo thể tích."),
+    eq("eq_beaker", "Cốc thủy tinh chịu nhiệt", "Heat-resistant glass beaker", "container"),
+    eq("eq_water_bath", "Nồi cách thủy", "Water bath / double boiler", "heating"),
+    eq("eq_thermometer", "Nhiệt kế (0–100 °C)", "Thermometer", "measuring"),
+    eq("eq_stick_blender", "Máy xay cầm tay", "Stick blender", "mixing"),
+    eq("eq_hand_mixer", "Máy đánh trứng cầm tay", "Hand mixer", "mixing"),
+    eq("eq_spatula", "Đũa khuấy / spatula silicone", "Spatula", "mixing"),
+    eq("eq_ph_meter", "Bút đo pH (hoặc giấy pH dải hẹp)", "pH meter or narrow-range strips", "measuring",
+       note="Bắt buộc với công thức có nước; đo trên mẫu pha loãng 10% nếu sản phẩm đặc."),
+    eq("eq_pipette", "Pipet nhỏ giọt", "Dropper pipette", "measuring"),
+    eq("eq_gloves", "Găng tay nitrile", "Nitrile gloves", "safety"),
+    eq("eq_goggles", "Kính bảo hộ", "Safety goggles", "safety"),
+    eq("eq_mask", "Khẩu trang", "Dust mask", "safety", note="Khi cân bột mịn (xanthan, BTMS)."),
+    eq("eq_ethanol70", "Cồn 70% để sát khuẩn dụng cụ", "70% ethanol for sanitising", "hygiene"),
+    eq("eq_jars", "Hũ/chai đựng đã sát khuẩn", "Sanitised jars/bottles", "packaging",
+       note="Ưu tiên chai bơm/tuýp cho sản phẩm có nước để giảm nhiễm khuẩn."),
+]
+
+# ---------------------------------------------------------------- recipes
+def item(ing_id, pct, qs=False, optional=False, note=None):
+    return {"ingredient_id": ing_id, "percentage": pct, "is_qs": qs, "is_optional": optional, "note": note}
+
+def recipe(id, slug, title_vi, title_en, category, product_type, contains_water, difficulty, batch_g, ph,
+           shelf_life_months, desc, phases, steps, equip, tags):
+    return {"id": id, "slug": slug, "title_vi": title_vi, "title_en": title_en, "category": category,
+            "product_type": product_type, "contains_water": contains_water, "difficulty": difficulty,
+            "default_batch_g": batch_g, "target_ph": ph, "estimated_shelf_life_months": shelf_life_months,
+            "description_vi": desc, "phases": phases, "steps": steps, "equipment_ids": equip, "tags": tags,
+            "license": "CC-BY-SA-4.0", "author_id": "usr_editorial", "version": 1,
+            "status": "pending_review", "reviewed_by": None, "reviewed_at": None,
+            "source_ids": ["src_opencosmetic_editorial"], "created_at": NOW, "updated_at": NOW}
+
+BASE_EQ = ["eq_scale", "eq_beaker", "eq_spatula", "eq_gloves", "eq_ethanol70", "eq_jars"]
+
+recipes = [
+    recipe("rcp_lip_balm", "son-duong-moi-sap-ong", "Son dưỡng môi sáp ong", "Beeswax lip balm", "lip_care", "leave_on", False, "beginner", 50,
+           None, 12, "Son dưỡng khan (không nước) theo tỷ lệ kinh điển sáp : bơ : dầu ≈ 1 : 1 : 1.",
+           [{"code": "A", "name_vi": "Pha dầu (đun chảy)", "temperature_c": {"min": 65, "max": 75},
+             "items": [item("ing_beeswax", 25), item("ing_shea", 25), item("ing_coconut", 20), item("ing_almond", 29.5)]},
+            {"code": "B", "name_vi": "Pha nguội", "temperature_c": {"max": 60},
+             "items": [item("ing_tocopherol", 0.5)]}],
+           ["Sát khuẩn dụng cụ bằng cồn 70% và để khô hoàn toàn.",
+            "Cân pha A vào cốc thủy tinh, đun cách thủy đến khi tan hết (~70 °C).",
+            "Nhấc khỏi bếp, để hạ còn ~60 °C rồi thêm pha B, khuấy đều.",
+            "Rót nhanh vào tuýp/hũ, để đông ở nhiệt độ phòng rồi mới đậy nắp."],
+           BASE_EQ + ["eq_water_bath", "eq_thermometer"], ["anhydrous", "beginner", "no_preservative_needed"]),
+
+    recipe("rcp_whipped_body_butter", "bo-duong-the-danh-bong", "Bơ dưỡng thể đánh bông", "Whipped body butter", "body_care", "leave_on", False, "beginner", 200,
+           None, 12, "Bơ dưỡng khan, đánh bông cho kết cấu nhẹ.",
+           [{"code": "A", "name_vi": "Pha dầu", "temperature_c": {"min": 60, "max": 70},
+             "items": [item("ing_shea", 60), item("ing_coconut", 20), item("ing_jojoba", 19.5)]},
+            {"code": "B", "name_vi": "Pha nguội", "temperature_c": {"max": 40},
+             "items": [item("ing_tocopherol", 0.5)]}],
+           ["Sát khuẩn dụng cụ.", "Đun chảy pha A cách thủy, giữ ~70 °C khoảng 15 phút để giảm hiện tượng lợn cợn của bơ shea.",
+            "Làm nguội nhanh trong tủ lạnh đến khi hỗn hợp đặc lại nhưng chưa cứng hẳn.",
+            "Thêm pha B, đánh bông bằng máy đánh trứng 5–10 phút.", "Cho vào hũ khô, đậy kín."],
+           BASE_EQ + ["eq_water_bath", "eq_thermometer", "eq_hand_mixer"], ["anhydrous", "beginner", "no_preservative_needed"]),
+
+    recipe("rcp_body_lotion", "sua-duong-the-co-ban", "Sữa dưỡng thể cơ bản (nhũ tương dầu trong nước)", "Basic O/W body lotion", "body_care", "leave_on", True, "intermediate", 200,
+           {"min": 5.0, "max": 6.0}, 6, "Lotion nhẹ, nền nhũ hóa gốc ô liu, hệ bảo quản phenoxyethanol + ethylhexylglycerin.",
+           [{"code": "A", "name_vi": "Pha nước", "temperature_c": {"min": 70, "max": 75},
+             "items": [item("ing_aqua", 72.3, qs=True), item("ing_glycerin", 3), item("ing_xanthan", 0.2), item("ing_panthenol", 1)]},
+            {"code": "B", "name_vi": "Pha dầu", "temperature_c": {"min": 70, "max": 75},
+             "items": [item("ing_sunflower", 10), item("ing_jojoba", 5), item("ing_olivate_blend", 5), item("ing_cetearyl_alcohol", 2)]},
+            {"code": "C", "name_vi": "Pha nguội", "temperature_c": {"max": 40},
+             "items": [item("ing_phenoxyethanol", 0.9), item("ing_ehg", 0.1), item("ing_tocopherol", 0.5),
+                       item("ing_citric_acid", 0, qs=True, note="q.s. đến pH 5,0–6,0")]}],
+           ["Sát khuẩn toàn bộ dụng cụ.", "Phân tán xanthan trong glycerin, rồi cho vào nước cùng panthenol (pha A).",
+            "Đun riêng pha A và pha B cách thủy đến 70–75 °C, giữ 20 phút.",
+            "Đổ pha B vào pha A, xay bằng máy xay cầm tay 1–2 phút.",
+            "Khuấy nhẹ trong lúc nguội; dưới 40 °C thêm pha C (trừ axit citric).",
+            "Đo pH; nhỏ dung dịch axit citric từng giọt đến pH 5,0–6,0.",
+            "Cân lại, bù nước bay hơi đến đủ khối lượng, khuấy đều rồi đóng chai bơm."],
+           BASE_EQ + ["eq_water_bath", "eq_thermometer", "eq_stick_blender", "eq_ph_meter", "eq_pipette"],
+           ["emulsion", "contains_water", "preserved"]),
+
+    recipe("rcp_aloe_gel", "gel-lo-hoi", "Gel lô hội dịu da", "Soothing aloe gel", "skin_care", "leave_on", True, "beginner", 100,
+           {"min": 4.5, "max": 5.0}, 3, "Gel nước làm dịu, bảo quản bằng natri benzoat + kali sorbat (cần pH thấp).",
+           [{"code": "A", "name_vi": "Pha gel", "temperature_c": None,
+             "items": [item("ing_aqua", 44.4, qs=True), item("ing_aloe", 50), item("ing_glycerin", 3), item("ing_xanthan", 1.0),
+                       item("ing_panthenol", 1), item("ing_sodium_benzoate", 0.4), item("ing_potassium_sorbate", 0.2)]},
+            {"code": "B", "name_vi": "Chỉnh pH", "temperature_c": None,
+             "items": [item("ing_citric_acid", 0, qs=True, note="q.s. đến pH 4,5–5,0")]}],
+           ["Sát khuẩn dụng cụ.", "Hòa tan natri benzoat, kali sorbat và panthenol trong nước.",
+            "Thêm nước lô hội.", "Phân tán xanthan trong glycerin, đổ vào và khuấy đến khi thành gel trong.",
+            "Đo pH, chỉnh bằng axit citric đến 4,5–5,0 (bắt buộc để chất bảo quản có hiệu lực).",
+            "Đóng vào chai bơm hoặc tuýp; ghi ngày sản xuất."],
+           BASE_EQ + ["eq_ph_meter", "eq_pipette", "eq_mask"], ["gel", "contains_water", "preserved", "cold_process"]),
+
+    recipe("rcp_niacinamide_toner", "toner-niacinamide-4", "Toner niacinamide 4%", "4% niacinamide toner", "skin_care", "leave_on", True, "beginner", 100,
+           {"min": 5.5, "max": 6.5}, 6, "Nước cân bằng dưỡng ẩm, niacinamide ở mức phổ biến 2–5%.",
+           [{"code": "A", "name_vi": "Pha nước", "temperature_c": None,
+             "items": [item("ing_aqua", 81, qs=True), item("ing_niacinamide", 4), item("ing_glycerin", 3), item("ing_panthenol", 1),
+                       item("ing_witch_hazel", 10)]},
+            {"code": "B", "name_vi": "Bảo quản & chỉnh pH", "temperature_c": None,
+             "items": [item("ing_phenoxyethanol", 0.9), item("ing_ehg", 0.1),
+                       item("ing_citric_acid", 0, qs=True, note="q.s. đến pH 5,5–6,5")]}],
+           ["Sát khuẩn dụng cụ.", "Hòa tan niacinamide, glycerin, panthenol trong nước, thêm nước cây phỉ.",
+            "Thêm phenoxyethanol và ethylhexylglycerin, khuấy kỹ đến khi tan hoàn toàn.",
+            "Đo và chỉnh pH về 5,5–6,5.", "Đóng chai xịt/chai nắp nhỏ giọt đã sát khuẩn."],
+           BASE_EQ + ["eq_ph_meter", "eq_pipette"], ["toner", "contains_water", "preserved", "cold_process"]),
+
+    recipe("rcp_gentle_body_wash", "sua-tam-diu-nhe", "Sữa tắm dịu nhẹ gốc glucoside", "Gentle glucoside body wash", "body_care", "rinse_off", True, "intermediate", 300,
+           {"min": 5.0, "max": 5.5}, 6, "Sữa tắm dùng chất hoạt động bề mặt dịu (decyl glucoside + betaine).",
+           [{"code": "A", "name_vi": "Pha nước", "temperature_c": None,
+             "items": [item("ing_aqua", 64.9, qs=True), item("ing_sodium_benzoate", 0.5), item("ing_potassium_sorbate", 0.3)]},
+            {"code": "B", "name_vi": "Chất làm sạch", "temperature_c": None,
+             "items": [item("ing_decyl_glucoside", 20), item("ing_capb", 10)]},
+            {"code": "C", "name_vi": "Làm đặc", "temperature_c": None,
+             "items": [item("ing_glycerin", 3), item("ing_xanthan", 0.8)]},
+            {"code": "D", "name_vi": "Hương & chỉnh pH", "temperature_c": None,
+             "items": [item("ing_lavender_oil", 0.5, optional=True, note="Tùy chọn; bỏ đi thì bù bằng nước."),
+                       item("ing_citric_acid", 0, qs=True, note="q.s. đến pH 5,0–5,5")]}],
+           ["Sát khuẩn dụng cụ.", "Hòa tan chất bảo quản (pha A) trong nước.",
+            "Thêm pha B, khuấy chậm để tránh tạo bọt.",
+            "Phân tán xanthan trong glycerin (pha C) rồi đổ vào, khuấy đến khi đặc đều.",
+            "Đo pH (decyl glucoside có tính kiềm), nhỏ axit citric đến pH 5,0–5,5.",
+            "Thêm tinh dầu nếu dùng, khuấy nhẹ, để yên cho tan bọt rồi đóng chai."],
+           BASE_EQ + ["eq_ph_meter", "eq_pipette", "eq_goggles", "eq_mask"], ["surfactant", "contains_water", "preserved", "cold_process"]),
+
+    recipe("rcp_hair_conditioner", "dau-xa-co-ban", "Dầu xả tóc cơ bản", "Basic hair conditioner", "hair_care", "rinse_off", True, "intermediate", 200,
+           {"min": 4.0, "max": 5.0}, 6, "Dầu xả nền BTMS-50, dễ gỡ rối.",
+           [{"code": "A", "name_vi": "Pha nước", "temperature_c": {"min": 70, "max": 75},
+             "items": [item("ing_aqua", 88, qs=True), item("ing_glycerin", 2), item("ing_panthenol", 1)]},
+            {"code": "B", "name_vi": "Pha dầu", "temperature_c": {"min": 70, "max": 75},
+             "items": [item("ing_btms50_blend", 4), item("ing_cetearyl_alcohol", 3), item("ing_jojoba", 1)]},
+            {"code": "C", "name_vi": "Pha nguội", "temperature_c": {"max": 40},
+             "items": [item("ing_phenoxyethanol", 0.9), item("ing_ehg", 0.1),
+                       item("ing_citric_acid", 0, qs=True, note="q.s. đến pH 4,0–5,0")]}],
+           ["Sát khuẩn dụng cụ.", "Đun riêng pha A và pha B đến 70–75 °C (đeo khẩu trang khi cân BTMS dạng hạt).",
+            "Đổ pha B vào pha A, xay 1–2 phút.", "Khuấy trong lúc nguội; dưới 40 °C thêm pha C.",
+            "Đo và chỉnh pH 4,0–5,0, bù nước bay hơi, đóng chai."],
+           BASE_EQ + ["eq_water_bath", "eq_thermometer", "eq_stick_blender", "eq_ph_meter", "eq_pipette", "eq_mask", "eq_goggles"],
+           ["hair", "emulsion", "contains_water", "preserved"]),
+
+    recipe("rcp_sugar_scrub", "tay-te-bao-chet-duong", "Tẩy tế bào chết toàn thân bằng đường", "Sugar body scrub", "body_care", "rinse_off", False, "beginner", 200,
+           None, 6, "Scrub khan cho cơ thể, không dùng cho mặt.",
+           [{"code": "A", "name_vi": "Pha dầu", "temperature_c": {"max": 30},
+             "items": [item("ing_sunflower", 25), item("ing_coconut", 14.5), item("ing_tocopherol", 0.5)]},
+            {"code": "B", "name_vi": "Hạt tẩy", "temperature_c": None,
+             "items": [item("ing_sucrose", 60)]}],
+           ["Sát khuẩn và lau khô dụng cụ.", "Làm mềm dầu dừa (nếu đông) rồi trộn với dầu hướng dương và vitamin E.",
+            "Trộn đều với đường.", "Cho vào hũ khô, đậy kín; dùng thìa khô để lấy sản phẩm."],
+           BASE_EQ, ["anhydrous", "beginner", "body_only"]),
+]
+
+# ---------------------------------------------------------------- safety warnings (ALL pending review)
+def w(id, scope, target, severity, cat, text_vi, src=None):
+    return {"id": id, "scope": scope, "target_id": target, "severity": severity, "category": cat,
+            "text_vi": text_vi, "source_ids": src or ["src_opencosmetic_editorial"],
+            "status": "pending_review", "created_by": "usr_editorial", "created_at": NOW,
+            "reviewed_by": None, "reviewed_at": None, "review_note": None}
+
+warnings = [
+    # global
+    w("wrn_g_patch_test", "global", None, "warning", "allergy",
+      "Thử trên vùng da nhỏ (khuỷu tay trong) 24–48 giờ trước khi dùng. Ngưng dùng nếu đỏ, ngứa, rát."),
+    w("wrn_g_hygiene", "global", None, "warning", "hygiene",
+      "Sát khuẩn dụng cụ và bề mặt; đeo găng tay. Mỹ phẩm tự làm có thể nhiễm vi sinh nếu không vệ sinh tốt."),
+    w("wrn_g_weigh", "global", None, "info", "process",
+      "Luôn cân nguyên liệu theo gam bằng cân 0,01 g; không thay thế bằng thìa/cốc đong."),
+    w("wrn_g_no_medical", "global", None, "info", "legal",
+      "Công thức chỉ mang tính chia sẻ cộng đồng, không phải tư vấn y khoa. Phụ nữ mang thai, trẻ em và người có bệnh da nên hỏi ý kiến bác sĩ."),
+    w("wrn_g_selling", "global", None, "warning", "legal",
+      "Muốn bán sản phẩm tại Việt Nam cần công bố mỹ phẩm theo Thông tư 06/2011/TT-BYT và các văn bản sửa đổi.", ["src_vn_tt06"]),
+    # ingredient level
+    w("wrn_i_almond", "ingredient", "ing_almond", "danger", "allergy",
+      "Dầu hạnh nhân có nguồn gốc hạt cây: người dị ứng hạt không nên dùng."),
+    w("wrn_i_phenoxy", "ingredient", "ing_phenoxyethanol", "warning", "dosage",
+      "Phenoxyethanol tối đa 1,0% trong sản phẩm hoàn chỉnh.", ["src_eu_annex_v", "src_asean_annex_vi"]),
+    w("wrn_i_benzoate", "ingredient", "ing_sodium_benzoate", "warning", "dosage",
+      "Natri benzoat: tối đa 0,5% (tính theo axit) với sản phẩm lưu trên da, 2,5% với sản phẩm rửa trôi; chỉ hiệu quả ở pH ≤ 5,5.",
+      ["src_eu_annex_v", "src_asean_annex_vi"]),
+    w("wrn_i_sorbate", "ingredient", "ing_potassium_sorbate", "warning", "dosage",
+      "Kali sorbat: tối đa 0,6% (tính theo axit sorbic); chỉ hiệu quả ở pH ≤ 5,5.", ["src_eu_annex_v", "src_asean_annex_vi"]),
+    w("wrn_i_lavender", "ingredient", "ing_lavender_oil", "warning", "allergy",
+      "Tinh dầu oải hương chứa linalool, limonene: có thể gây dị ứng; phải ghi trên nhãn khi vượt 0,01% (rửa trôi) hoặc 0,001% (lưu trên da).",
+      ["src_eu_allergens"]),
+    w("wrn_i_btms", "ingredient", "ing_btms50_blend", "warning", "handling",
+      "Tránh hít bụi hạt BTMS và tránh dây vào mắt; đeo khẩu trang và kính khi cân."),
+    w("wrn_i_tocopherol", "ingredient", "ing_tocopherol", "info", "misconception",
+      "Vitamin E chỉ chống ôi dầu, không thay thế chất bảo quản cho sản phẩm có nước."),
+    # recipe level
+    w("wrn_r_lip_hot", "recipe", "rcp_lip_balm", "warning", "handling",
+      "Sáp nóng chảy có thể gây bỏng: không để trẻ em thao tác, không đun trực tiếp trên lửa."),
+    w("wrn_r_butter_water", "recipe", "rcp_whipped_body_butter", "info", "storage",
+      "Sản phẩm khan: giữ khô, không để nước lọt vào hũ (dùng tay khô hoặc thìa)."),
+    w("wrn_r_lotion_preserve", "recipe", "rcp_body_lotion", "danger", "preservation",
+      "Có nước: BẮT BUỘC dùng chất bảo quản phổ rộng và kiểm tra pH. Không bỏ bước bảo quản. Hủy nếu có mùi lạ, đổi màu, mốc, tách lớp."),
+    w("wrn_r_aloe_ph", "recipe", "rcp_aloe_gel", "danger", "preservation",
+      "Hệ bảo quản benzoat/sorbat mất tác dụng nếu pH > 5,5: bắt buộc đo pH. Bảo quản mát, dùng trong 3 tháng."),
+    w("wrn_r_toner_eye", "recipe", "rcp_niacinamide_toner", "info", "usage",
+      "Tránh vùng mắt. Niacinamide có thể gây ửng đỏ tạm thời ở da nhạy cảm."),
+    w("wrn_r_wash_eye", "recipe", "rcp_gentle_body_wash", "warning", "usage",
+      "Chất hoạt động bề mặt gây cay mắt; nếu dính mắt, rửa ngay bằng nhiều nước. Decyl glucoside nguyên chất có tính kiềm: đeo kính và găng."),
+    w("wrn_r_cond_eye", "recipe", "rcp_hair_conditioner", "warning", "usage",
+      "Tránh dây vào mắt; xả sạch sau khi dùng."),
+    w("wrn_r_toner_preserve", "recipe", "rcp_niacinamide_toner", "danger", "preservation",
+      "Có nước: bắt buộc giữ hệ bảo quản và đo pH. Hủy nếu đục, có mùi lạ hoặc cặn lạ."),
+    w("wrn_r_wash_preserve", "recipe", "rcp_gentle_body_wash", "danger", "preservation",
+      "Có nước: bắt buộc đo pH ≤ 5,5 để benzoat/sorbat có tác dụng. Không pha loãng thêm nước sau khi đóng chai."),
+    w("wrn_r_cond_preserve", "recipe", "rcp_hair_conditioner", "danger", "preservation",
+      "Có nước: bắt buộc dùng chất bảo quản. Không để chai mở trong phòng tắm; hủy nếu tách lớp hoặc có mùi lạ."),
+    w("wrn_r_scrub", "recipe", "rcp_sugar_scrub", "warning", "usage",
+      "Không dùng cho mặt, da trầy xước hoặc vừa cạo. Dầu làm sàn nhà tắm trơn trượt: cẩn thận khi đứng."),
+]
+
+# ---------------------------------------------------------------- users / roles
+roles = [
+    {"id": "role_member", "name": "member", "name_vi": "Thành viên",
+     "permissions": ["recipe.read", "recipe.download", "recipe.create_draft", "comment.create", "warning.propose", "recipe.favorite"]},
+    {"id": "role_moderator", "name": "moderator", "name_vi": "Điều hành viên",
+     "permissions": ["recipe.read", "recipe.download", "comment.moderate", "recipe.review", "warning.review"]},
+    {"id": "role_admin", "name": "admin", "name_vi": "Quản trị viên",
+     "permissions": ["*"]},
+]
+users = [
+    {"id": "usr_editorial", "username": "opencosmetic-editorial", "display_name": "Nhóm biên tập OpenCosmetic", "email": None,
+     "role_ids": ["role_member"], "is_system": True, "created_at": NOW,
+     "note": "Tài khoản hệ thống làm tác giả dữ liệu mẫu; không có quyền tự duyệt."},
+    {"id": "usr_admin_placeholder", "username": "admin", "display_name": "Quản trị viên (thay bằng tài khoản thật)", "email": None,
+     "role_ids": ["role_admin"], "is_system": True, "created_at": NOW,
+     "note": "Placeholder – tạo tài khoản thật khi triển khai; mật khẩu không bao giờ nằm trong seed."},
+]
+moderation_events = []  # empty: nothing approved yet
+
+# ---------------------------------------------------------------- v1.1 enrichment
+# ASEAN Annex VI (applied in Vietnam via TT 06/2011/TT-BYT): same values as EU for these entries.
+ASEAN_REF = {"lim_phenoxyethanol": "Annex VI/29", "lim_benzoate_rinse": "Annex VI/1",
+             "lim_benzoate_leave": "Annex VI/1", "lim_sorbate": "Annex VI/4"}
+for l in list(regulatory_limits):
+    l["note"] = None
+    regulatory_limits.append({**l, "id": l["id"] + "_asean", "jurisdiction": "ASEAN", "ref": ASEAN_REF[l["id"]],
+                              "source_id": "src_asean_annex_vi",
+                              "note": "Theo ACD Annex VI rev.12 (cập nhật 11/2012); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."})
+
+ORIGIN = {"ing_beeswax": "animal", "ing_aqua": "mineral", "ing_citric_acid": "fermented",
+          "ing_phenoxyethanol": "synthetic", "ing_ehg": "synthetic", "ing_sodium_benzoate": "synthetic",
+          "ing_potassium_sorbate": "synthetic", "ing_panthenol": "synthetic", "ing_niacinamide": "synthetic",
+          "ing_btms50_blend": "plant_derived_modified", "ing_capb": "plant_derived_modified",
+          "ing_decyl_glucoside": "plant_derived_modified", "ing_olivate_blend": "plant_derived_modified",
+          "ing_cetearyl_alcohol": "plant_derived_modified", "ing_xanthan": "fermented", "ing_tocopherol": "plant_or_synthetic"}
+for i in ingredients:
+    i["origin"] = ORIGIN.get(i["id"], "plant")
+    i["is_vegan"] = i["origin"] != "animal"
+
+TAGS = [
+    {"id": "anhydrous", "label_vi": "Không chứa nước", "group": "format"},
+    {"id": "emulsion", "label_vi": "Nhũ tương", "group": "format"},
+    {"id": "gel", "label_vi": "Gel", "group": "format"},
+    {"id": "toner", "label_vi": "Nước cân bằng", "group": "format"},
+    {"id": "surfactant", "label_vi": "Có chất làm sạch", "group": "format"},
+    {"id": "hair", "label_vi": "Tóc", "group": "area"},
+    {"id": "body_only", "label_vi": "Chỉ dùng cho cơ thể", "group": "area"},
+    {"id": "beginner", "label_vi": "Cho người mới", "group": "level"},
+    {"id": "contains_water", "label_vi": "Có nước", "group": "safety"},
+    {"id": "preserved", "label_vi": "Có chất bảo quản", "group": "safety"},
+    {"id": "no_preservative_needed", "label_vi": "Không cần chất bảo quản", "group": "safety"},
+    {"id": "cold_process", "label_vi": "Không cần đun", "group": "process"},
+    {"id": "vegan", "label_vi": "Thuần chay", "group": "diet"},
+    {"id": "nut_free", "label_vi": "Không có hạt cây", "group": "allergy"},
+    {"id": "fragrance_free", "label_vi": "Không hương liệu", "group": "allergy"},
+]
+TAG_IDS = {t["id"] for t in TAGS}
+META = {  # skin types, active time (minutes), relative cost tier, storage
+    "rcp_lip_balm": (["all"], 20, "low", "Nơi khô mát, tránh nắng"),
+    "rcp_whipped_body_butter": (["dry", "normal"], 40, "medium", "Dưới 25 °C, dễ chảy khi nóng"),
+    "rcp_body_lotion": (["dry", "normal"], 60, "medium", "Nơi mát, chai bơm kín"),
+    "rcp_aloe_gel": (["all", "sensitive"], 20, "low", "Ngăn mát tủ lạnh"),
+    "rcp_niacinamide_toner": (["oily", "combination", "normal"], 15, "low", "Nơi mát, tránh nắng"),
+    "rcp_gentle_body_wash": (["all", "sensitive"], 25, "medium", "Nhiệt độ phòng, đậy kín"),
+    "rcp_hair_conditioner": (["hair_all"], 50, "medium", "Nhiệt độ phòng, đậy kín"),
+    "rcp_sugar_scrub": (["normal", "dry"], 10, "low", "Giữ khô, đậy kín"),
+}
+
+def inci_label(r):
+    """INCI list for the label: >1% descending, then <=1%, then q.s. pH adjusters.
+    Blend components inherit the blend % (approximate: check supplier composition)."""
+    agg = {}
+    for ph in r["phases"]:
+        for it in ph["items"]:
+            for comp in ING[it["ingredient_id"]]["inci_components"]:
+                agg[comp] = max(agg.get(comp, 0), it["percentage"] or 0)
+    above = sorted([(p, c) for c, p in agg.items() if p > 1], key=lambda x: -x[0])
+    below = [(p, c) for c, p in agg.items() if 0 < p <= 1]
+    qs0 = [(p, c) for c, p in agg.items() if p == 0]
+    return [c for _, c in above + below + qs0]
+
+for r in recipes:
+    items = [it for ph in r["phases"] for it in ph["items"]]
+    ings = [ING[it["ingredient_id"]] for it in items]
+    r["skin_types"], r["active_time_min"], r["cost_tier"], r["storage_vi"] = META[r["id"]]
+    r["inci_label"] = inci_label(r)
+    r["allergen_flags"] = sorted({a for i in ings for a in i["allergens"]})
+    r["is_vegan"] = all(i["is_vegan"] for i in ings)
+    r["requires_heating"] = any((ph.get("temperature_c") or {}).get("min") for ph in r["phases"])
+    r["preservative_system"] = [i["inci_name"] for i in ings if {"preservative", "preservative_booster"} & set(i["functions"])]
+    # Reg. 2023/1545 – conservative: compare the whole fragrance % with the threshold
+    thr = 0.01 if r["product_type"] == "rinse_off" else 0.001
+    r["requires_allergen_labelling"] = any("fragrance" in ING[it["ingredient_id"]]["functions"] and it["percentage"] > thr for it in items)
+    auto = set()
+    if r["is_vegan"]: auto.add("vegan")
+    if "tree_nut" not in r["allergen_flags"]: auto.add("nut_free")
+    if not any("fragrance" in i["functions"] for i in ings): auto.add("fragrance_free")
+    r["tags"] = sorted(set(r["tags"]) | auto)
+    r["search_text"] = " ".join([r["title_vi"], r["title_en"], r["description_vi"]] + [i["name_vi"] for i in ings] + r["inci_label"]).lower()
+    ids = {r["id"]} | {i["id"] for i in ings}
+    r["publish_blockers"] = sorted({x["id"] for x in warnings if x["severity"] == "danger" and x["target_id"] in ids and x["status"] != "approved"})
+
+# ---------------------------------------------------------------- validation
+errors, checks = [], []
+for r in recipes:
+    total = 0.0
+    for ph in r["phases"]:
+        for it in ph["items"]:
+            if it["ingredient_id"] not in ING:
+                errors.append(f"{r['id']}: unknown ingredient {it['ingredient_id']}")
+            total += it["percentage"] or 0
+    if abs(total - 100) > 0.001:
+        errors.append(f"{r['id']}: total {total:.3f}% != 100")
+    for e in r["equipment_ids"]:
+        if e not in {x['id'] for x in equipment}:
+            errors.append(f"{r['id']}: unknown equipment {e}")
+    has_pres = any(ING[it["ingredient_id"]]["functions"].count("preservative") for ph in r["phases"] for it in ph["items"])
+    if r["contains_water"] and not has_pres:
+        errors.append(f"{r['id']}: water-containing recipe without preservative")
+    if r["contains_water"] and not r["target_ph"]:
+        errors.append(f"{r['id']}: water-containing recipe without target pH")
+    # benzoate/sorbate need pH <= 5.5
+    uses_acid_pres = any(it["ingredient_id"] in ("ing_sodium_benzoate", "ing_potassium_sorbate") for ph in r["phases"] for it in ph["items"])
+    if uses_acid_pres and r["target_ph"]["max"] > 5.5:
+        errors.append(f"{r['id']}: benzoate/sorbate with target pH max > 5.5")
+    # regulatory limits
+    for ph in r["phases"]:
+        for it in ph["items"]:
+            for lim in regulatory_limits:
+                if lim["ingredient_id"] != it["ingredient_id"]: continue
+                if lim["product_type"] not in ("all", r["product_type"]): continue
+                eff = it["percentage"] * lim["acid_factor"]
+                ok = eff <= lim["max_pct"]
+                checks.append(f"{r['id']}: {it['ingredient_id']} {it['percentage']}% -> {eff:.3f}% {lim['basis']} (max {lim['max_pct']}%) {'OK' if ok else 'FAIL'}")
+                if not ok: errors.append(checks[-1])
+for wr in warnings:
+    if wr["status"] != "pending_review": errors.append(f"{wr['id']} not pending")
+    tgt = {"ingredient": ING, "recipe": {r["id"]: r for r in recipes}}.get(wr["scope"])
+    if tgt is not None and wr["target_id"] not in tgt: errors.append(f"{wr['id']}: bad target")
+src_ids = {s["id"] for s in sources}
+for obj in ingredients + warnings + recipes:
+    for s in obj["source_ids"]:
+        if s not in src_ids: errors.append(f"{obj['id']}: unknown source {s}")
+
+# v1.1 checks
+notices = []
+for r in recipes:
+    if r["contains_water"] and not any(x["target_id"] == r["id"] and x["category"] == "preservation" and x["severity"] == "danger" for x in warnings):
+        errors.append(f"{r['id']}: water recipe needs a danger-level preservation warning")
+for r in recipes:
+    for t in r["tags"]:
+        if t not in TAG_IDS: errors.append(f"{r['id']}: tag '{t}' not in taxonomy")
+    for ph in r["phases"]:
+        hot = (ph.get("temperature_c") or {}).get("min") or 0
+        for it in ph["items"]:
+            i = ING[it["ingredient_id"]]
+            rng = i["typical_use_pct"]
+            if rng and not it["is_qs"] and not (rng["min"] <= it["percentage"] <= rng["max"]):
+                notices.append(f"{r['id']}: {i['id']} {it['percentage']}% ngoài khoảng thường dùng {rng}")
+            if hot >= 60 and i["phase_hint"] == "cool_down":
+                errors.append(f"{r['id']}: heat-sensitive {i['id']} placed in heated phase {ph['code']}")
+            if it["is_optional"] and not any(x["is_qs"] and x["ingredient_id"] == "ing_aqua" for p in r["phases"] for x in p["items"]):
+                errors.append(f"{r['id']}: optional {i['id']} but no q.s. water to compensate")
+    lims = [l for l in regulatory_limits if l["jurisdiction"] == "ASEAN"]
+    for it in [x for p in r["phases"] for x in p["items"]]:
+        for l in lims:
+            if l["ingredient_id"] == it["ingredient_id"] and l["product_type"] in ("all", r["product_type"]) \
+               and it["percentage"] * l["acid_factor"] > l["max_pct"]:
+                errors.append(f"{r['id']}: exceeds ASEAN {l['ref']}")
+checks.append(f"ASEAN Annex VI: {sum(1 for l in regulatory_limits if l['jurisdiction']=='ASEAN')} giới hạn đã đối chiếu")
+checks += [f"NOTICE {n}" for n in notices]
+
+print("\n".join(checks))
+if errors:
+    print("ERRORS:\n" + "\n".join(errors)); sys.exit(1)
+print(f"OK: {len(recipes)} recipes, {len(ingredients)} ingredients, {len(warnings)} warnings (all pending_review)")
+
+# ---------------------------------------------------------------- write
+os.makedirs(f"{OUT}/json", exist_ok=True); os.makedirs(f"{OUT}/csv", exist_ok=True)
+data = {"sources": sources, "ingredients": ingredients, "regulatory_limits": regulatory_limits, "equipment": equipment,
+        "recipes": recipes, "safety_warnings": warnings, "roles": roles, "users": users, "moderation_events": moderation_events, "tags": TAGS}
+for k, v in data.items():
+    with open(f"{OUT}/json/{k}.json", "w", encoding="utf-8") as f:
+        json.dump(v, f, ensure_ascii=False, indent=2)
+with open(f"{OUT}/json/seed_all.json", "w", encoding="utf-8") as f:
+    json.dump({"schema_version": "1.1.0", "generated_at": NOW, **data}, f, ensure_ascii=False, indent=2)
+
+def wcsv(name, rows, cols):
+    with open(f"{OUT}/csv/{name}.csv", "w", encoding="utf-8-sig", newline="") as f:
+        wr_ = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore"); wr_.writeheader()
+        for r in rows: wr_.writerow(r)
+
+wcsv("ingredients", [{**i, "inci_components": " | ".join(i["inci_components"]), "functions": " | ".join(i["functions"]),
+                      "typical_min_pct": (i["typical_use_pct"] or {}).get("min"), "typical_max_pct": (i["typical_use_pct"] or {}).get("max"),
+                      "allergens": " | ".join(i["allergens"]), "source_ids": " | ".join(i["source_ids"])} for i in ingredients],
+     ["id", "name_vi", "name_en", "inci_name", "is_blend", "inci_components", "functions", "phase_hint", "typical_min_pct", "typical_max_pct", "allergens", "origin", "is_vegan", "notes", "source_ids"])
+wcsv("recipes", [{**r, "ph_min": (r["target_ph"] or {}).get("min"), "ph_max": (r["target_ph"] or {}).get("max"),
+                  "tags": " | ".join(r["tags"]), "equipment_ids": " | ".join(r["equipment_ids"]),
+                  "skin_types": " | ".join(r["skin_types"]), "allergen_flags": " | ".join(r["allergen_flags"]),
+                  "inci_label": ", ".join(r["inci_label"]), "preservative_system": " | ".join(r["preservative_system"]),
+                  "publish_blockers": " | ".join(r["publish_blockers"])} for r in recipes],
+     ["id", "slug", "title_vi", "title_en", "category", "product_type", "contains_water", "difficulty", "default_batch_g", "ph_min", "ph_max",
+      "estimated_shelf_life_months", "active_time_min", "cost_tier", "skin_types", "is_vegan", "requires_heating",
+      "allergen_flags", "requires_allergen_labelling", "preservative_system", "storage_vi", "license", "status", "publish_blockers",
+      "tags", "equipment_ids", "inci_label", "description_vi"])
+rows = []
+for r in recipes:
+    for ph in r["phases"]:
+        for n, it in enumerate(ph["items"], 1):
+            rows.append({"recipe_id": r["id"], "phase": ph["code"], "phase_name_vi": ph["name_vi"], "position": n,
+                         "ingredient_id": it["ingredient_id"], "inci_name": ING[it["ingredient_id"]]["inci_name"],
+                         "percentage": it["percentage"], "grams_for_default_batch": round(it["percentage"] * r["default_batch_g"] / 100, 2),
+                         "is_qs": it["is_qs"], "is_optional": it["is_optional"], "note": it["note"]})
+wcsv("recipe_items", rows, list(rows[0].keys()))
+rows = [{"recipe_id": r["id"], "step_no": i, "text_vi": s} for r in recipes for i, s in enumerate(r["steps"], 1)]
+wcsv("recipe_steps", rows, ["recipe_id", "step_no", "text_vi"])
+wcsv("equipment", equipment, ["id", "name_vi", "name_en", "category", "note"])
+wcsv("safety_warnings", [{**x, "source_ids": " | ".join(x["source_ids"])} for x in warnings],
+     ["id", "scope", "target_id", "severity", "category", "text_vi", "status", "reviewed_by", "reviewed_at", "source_ids"])
+wcsv("regulatory_limits", regulatory_limits, ["id", "ingredient_id", "jurisdiction", "ref", "product_type", "max_pct", "basis", "acid_factor", "conditions", "source_id", "note"])
+wcsv("sources", sources, ["id", "title", "publisher", "url", "type", "accessed", "note"])
+wcsv("tags", TAGS, ["id", "label_vi", "group"])
+
+# ---------------------------------------------------------------- JSON Schema validation
+import jsonschema
+SCHEMA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "schema")
+if len(sys.argv) > 2: SCHEMA_DIR = sys.argv[2]
+for name in ("ingredient", "recipe", "safety_warning"):
+    sch = json.load(open(os.path.join(SCHEMA_DIR, f"{name}.schema.json"), encoding="utf-8"))
+    coll = {"ingredient": ingredients, "recipe": recipes, "safety_warning": warnings}[name]
+    for obj in coll:
+        jsonschema.validate(obj, sch)
+    print(f"JSON Schema OK: {name} x{len(coll)}")

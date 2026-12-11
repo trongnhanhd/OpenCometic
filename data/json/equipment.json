@@ -1,0 +1,100 @@
+[
+  {
+    "id": "eq_scale",
+    "name_vi": "Cân điện tử (độ chính xác 0,01 g)",
+    "name_en": "Digital scale 0.01 g",
+    "category": "measuring",
+    "note": "Luôn cân theo khối lượng (g), không đong theo thể tích."
+  },
+  {
+    "id": "eq_beaker",
+    "name_vi": "Cốc thủy tinh chịu nhiệt",
+    "name_en": "Heat-resistant glass beaker",
+    "category": "container",
+    "note": null
+  },
+  {
+    "id": "eq_water_bath",
+    "name_vi": "Nồi cách thủy",
+    "name_en": "Water bath / double boiler",
+    "category": "heating",
+    "note": null
+  },
+  {
+    "id": "eq_thermometer",
+    "name_vi": "Nhiệt kế (0–100 °C)",
+    "name_en": "Thermometer",
+    "category": "measuring",
+    "note": null
+  },
+  {
+    "id": "eq_stick_blender",
+    "name_vi": "Máy xay cầm tay",
+    "name_en": "Stick blender",
+    "category": "mixing",
+    "note": null
+  },
+  {
+    "id": "eq_hand_mixer",
+    "name_vi": "Máy đánh trứng cầm tay",
+    "name_en": "Hand mixer",
+    "category": "mixing",
+    "note": null
+  },
+  {
+    "id": "eq_spatula",
+    "name_vi": "Đũa khuấy / spatula silicone",
+    "name_en": "Spatula",
+    "category": "mixing",
+    "note": null
+  },
+  {
+    "id": "eq_ph_meter",
+    "name_vi": "Bút đo pH (hoặc giấy pH dải hẹp)",
+    "name_en": "pH meter or narrow-range strips",
+    "category": "measuring",
+    "note": "Bắt buộc với công thức có nước; đo trên mẫu pha loãng 10% nếu sản phẩm đặc."
+  },
+  {
+    "id": "eq_pipette",
+    "name_vi": "Pipet nhỏ giọt",
+    "name_en": "Dropper pipette",
+    "category": "measuring",
+    "note": null
+  },
+  {
+    "id": "eq_gloves",
+    "name_vi": "Găng tay nitrile",
+    "name_en": "Nitrile gloves",
+    "category": "safety",
+    "note": null
+  },
+  {
+    "id": "eq_goggles",
+    "name_vi": "Kính bảo hộ",
+    "name_en": "Safety goggles",
+    "category": "safety",
+    "note": null
+  },
+  {
+    "id": "eq_mask",
+    "name_vi": "Khẩu trang",
+    "name_en": "Dust mask",
+    "category": "safety",
+    "note": "Khi cân bột mịn (xanthan, BTMS)."
+  },
+  {
+    "id": "eq_ethanol70",
+    "name_vi": "Cồn 70% để sát khuẩn dụng cụ",
+    "name_en": "70% ethanol for sanitising",
+    "category": "hygiene",
+    "note": null
+  },
+  {
+    "id": "eq_jars",
+    "name_vi": "Hũ/chai đựng đã sát khuẩn",
+    "name_en": "Sanitised jars/bottles",
+    "category": "packaging",
+    "note": "Ưu tiên chai bơm/tuýp cho sản phẩm có nước để giảm nhiễm khuẩn."
+  }
+]

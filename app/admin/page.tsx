@@ -1,0 +1,189 @@
+import Link from 'next/link'
+import { redirect } from 'next/navigation'
+import { getViewer } from '@/lib/supabase/server'
+import { RECIPE_STATUS, SEVERITY, WARNING_CATEGORY, WARNING_STATUS, label } from '@/lib/labels'
+import { reviewWarning, setRecipeStatus, setRole } from './actions'
+
+export const dynamic = 'force-dynamic'
+export const metadata = { title: 'Kiểm duyệt' }
+
+type Search = { ok?: string; err?: string; wstatus?: string }
+
+export default async function AdminPage({ searchParams }: { searchParams: Promise<Search> }) {
+  const sp = await searchParams
+  const { supabase, user, profile, isStaff, isAdmin } = await getViewer()
+  if (!user) redirect('/login?next=/admin')
+  if (!isStaff) {
+    return (
+      <div>
+        <h1>Kiểm duyệt</h1>
+        <p className="error">Trang này chỉ dành cho điều hành viên và quản trị viên.</p>
+      </div>
+    )
+  }
+
+  const wstatus = sp.wstatus ?? 'open'
+  let wq = supabase
+    .from('safety_warnings')
+    .select('id, scope, target_id, severity, category, text_vi, status, created_by, created_by_name, created_at, review_note, creator:profiles!safety_warnings_created_by_fkey(display_name)')
+    .order('severity')
+    .order('created_at')
+  if (wstatus === 'open') wq = wq.in('status', ['pending_review', 'needs_changes'])
+  else if (wstatus !== 'all') wq = wq.eq('status', wstatus)
+
+  const [{ data: recipes }, { data: warnings }, { data: events }, { data: ingredients }, { data: profiles }] = await Promise.all([
+    supabase.from('recipes').select('id, slug, title_vi, status, version, updated_at').order('title_vi'),
+    wq,
+    supabase
+      .from('moderation_events')
+      .select('id, entity_type, entity_id, from_status, to_status, note, created_at, actor:profiles(display_name)')
+      .order('created_at', { ascending: false })
+      .limit(25),
+    supabase.from('ingredients').select('id, name_vi'),
+    isAdmin ? supabase.from('profiles').select('id, display_name, role, created_at').order('created_at') : Promise.resolve({ data: [] }),
+  ])
+
+  const blockers = new Map<string, string[]>()
+  await Promise.all(
+    (recipes ?? []).map(async (r) => {
+      const { data } = await supabase.rpc('recipe_publish_blockers', { p_recipe_id: r.id })
+      blockers.set(r.id, (data as string[]) ?? [])
+    }),
+  )
+  const recipeById = new Map((recipes ?? []).map((r) => [r.id, r]))
+  const ingName = new Map((ingredients ?? []).map((i) => [i.id, i.name_vi]))
+
+  type W = {
+    id: string; scope: string; target_id: string | null; severity: string; category: string; text_vi: string; status: string
+    created_by: string | null; created_by_name: string | null; created_at: string; review_note: string | null
+    creator: { display_name: string } | null
+  }
+  type E = { id: number; entity_type: string; entity_id: string; from_status: string | null; to_status: string; note: string | null; created_at: string; actor: { display_name: string } | null }
+  const sevRank: Record<string, number> = { danger: 0, warning: 1, info: 2 }
+  const wl = ((warnings ?? []) as unknown as W[]).sort((a, b) => sevRank[a.severity] - sevRank[b.severity])
+
+  function target(w: W) {
+    if (w.scope === 'global') return 'Chung (mọi công thức)'
+    if (w.scope === 'ingredient') return `Nguyên liệu: ${ingName.get(w.target_id!) ?? w.target_id}`
+    const r = recipeById.get(w.target_id!)
+    return r ? <>Công thức: <Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link></> : `Công thức: ${w.target_id}`
+  }
+
+  return (
+    <div>
+      <h1>Kiểm duyệt</h1>
+      <p className="muted">Bạn đang đăng nhập với vai trò <strong>{profile?.role}</strong>.</p>
+      {sp.ok && <p className="ok">{sp.ok}</p>}
+      {sp.err && <p className="error">{sp.err}</p>}
+
+      <h2 id="cong-thuc">Công thức</h2>
+      <p className="muted small">Nút “Xuất bản” chỉ bật khi mọi cảnh báo nguy hiểm liên quan đã được duyệt. Cơ sở dữ liệu cũng tự chặn nếu chưa đủ điều kiện.</p>
+      <table>
+        <thead><tr><th>Công thức</th><th>Trạng thái</th><th>Cảnh báo chặn xuất bản</th><th>Thao tác</th></tr></thead>
+        <tbody>
+          {(recipes ?? []).map((r) => {
+            const b = blockers.get(r.id) ?? []
+            return (
+              <tr key={r.id}>
+                <td><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link><div className="muted small">{r.id} · v{r.version}</div></td>
+                <td>{label(RECIPE_STATUS, r.status)}</td>
+                <td className="small">{b.length ? <span className="chip danger">{b.join(', ')}</span> : <span className="muted">Không còn</span>}</td>
+                <td>
+                  <form action={setRecipeStatus} className="row">
+                    <input type="hidden" name="id" value={r.id} />
+                    <input name="note" placeholder="Ghi chú" style={{ width: 120 }} />
+                    {r.status !== 'published' && (
+                      <button className="btn small" name="status" value="published" disabled={b.length > 0}>Xuất bản</button>
+                    )}
+                    {r.status === 'published' && <button className="btn secondary small" name="status" value="pending_review">Gỡ xuống</button>}
+                    {r.status !== 'rejected' && <button className="btn secondary small" name="status" value="rejected">Từ chối</button>}
+                    {r.status !== 'archived' && <button className="btn secondary small" name="status" value="archived">Lưu trữ</button>}
+                  </form>
+                </td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+
+      <h2 id="canh-bao">Cảnh báo an toàn</h2>
+      <form method="get" className="row" style={{ marginBottom: '0.6rem' }}>
+        <select name="wstatus" defaultValue={wstatus}>
+          <option value="open">Cần xử lý (chờ duyệt, cần sửa)</option>
+          <option value="approved">Đã duyệt</option>
+          <option value="rejected">Từ chối</option>
+          <option value="all">Tất cả</option>
+        </select>
+        <button className="btn secondary small" type="submit">Lọc</button>
+        <span className="muted small">{wl.length} cảnh báo</span>
+      </form>
+      {wl.length === 0 && <p className="muted">Không có cảnh báo nào trong mục này.</p>}
+      {wl.map((w) => {
+        const own = w.created_by === user.id
+        return (
+          <div key={w.id} className={`warning ${w.severity}`}>
+            <div className="meta">
+              {label(SEVERITY, w.severity)} · {label(WARNING_CATEGORY, w.category)} · {label(WARNING_STATUS, w.status)}
+            </div>
+            <div className="small">{target(w)} · <span className="muted">{w.id} · tạo bởi {w.creator?.display_name ?? w.created_by_name ?? 'không rõ'}</span></div>
+            <p style={{ margin: '0.4rem 0' }}>{w.text_vi}</p>
+            {w.review_note && <p className="small muted">Ghi chú duyệt: {w.review_note}</p>}
+            <form action={reviewWarning} className="row">
+              <input type="hidden" name="id" value={w.id} />
+              <input name="note" placeholder="Ghi chú cho người tạo (tùy chọn)" style={{ flex: '1 1 200px' }} />
+              <button className="btn small" name="status" value="approved" disabled={own || w.status === 'approved'} title={own ? 'Không thể tự duyệt cảnh báo của mình' : ''}>Duyệt</button>
+              <button className="btn secondary small" name="status" value="needs_changes">Cần sửa</button>
+              <button className="btn danger small" name="status" value="rejected">Từ chối</button>
+              {w.status !== 'pending_review' && <button className="btn secondary small" name="status" value="pending_review">Đưa về chờ duyệt</button>}
+            </form>
+          </div>
+        )
+      })}
+
+      <h2>Lịch sử kiểm duyệt gần đây</h2>
+      <table>
+        <thead><tr><th>Thời gian</th><th>Đối tượng</th><th>Chuyển</th><th>Người thực hiện</th><th>Ghi chú</th></tr></thead>
+        <tbody>
+          {((events ?? []) as unknown as E[]).map((e) => (
+            <tr key={e.id} className="small">
+              <td>{new Date(e.created_at).toLocaleString('vi-VN')}</td>
+              <td>{e.entity_type} {e.entity_id}</td>
+              <td>{e.from_status ?? '–'} → {e.to_status}</td>
+              <td>{e.actor?.display_name ?? '–'}</td>
+              <td>{e.note}</td>
+            </tr>
+          ))}
+          {(events ?? []).length === 0 && <tr><td colSpan={5} className="muted">Chưa có.</td></tr>}
+        </tbody>
+      </table>
+
+      {isAdmin && (
+        <>
+          <h2 id="thanh-vien">Thành viên và vai trò</h2>
+          <table>
+            <thead><tr><th>Tên hiển thị</th><th>Vai trò</th><th></th></tr></thead>
+            <tbody>
+              {(profiles ?? []).map((p) => (
+                <tr key={p.id}>
+                  <td>{p.display_name}<div className="muted small">{p.id}</div></td>
+                  <td>
+                    <form action={setRole} className="row">
+                      <input type="hidden" name="id" value={p.id} />
+                      <select name="role" defaultValue={p.role}>
+                        <option value="member">Thành viên</option>
+                        <option value="moderator">Điều hành viên</option>
+                        <option value="admin">Quản trị viên</option>
+                      </select>
+                      <button className="btn secondary small" type="submit">Lưu</button>
+                    </form>
+                  </td>
+                  <td />
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
+    </div>
+  )
+}

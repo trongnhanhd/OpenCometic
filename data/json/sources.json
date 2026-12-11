@@ -1,0 +1,63 @@
+[
+  {
+    "id": "src_eu_annex_v",
+    "title": "Regulation (EC) No 1223/2009, Annex V – List of preservatives allowed in cosmetic products",
+    "publisher": "EU (bản lưu trên legislation.gov.uk)",
+    "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/V/data.pdf",
+    "type": "regulation",
+    "accessed": "2026-12-11",
+    "note": "Bản UK lưu giữ; đối chiếu bản hợp nhất mới nhất trên EUR-Lex trước khi duyệt."
+  },
+  {
+    "id": "src_asean_annex_vi",
+    "title": "ASEAN Cosmetic Directive – Annex VI (Preservatives), rev. 12",
+    "publisher": "ASEAN / NPRA Malaysia",
+    "url": "https://www.npra.gov.my/images/Guidelines_Central/Guidelines_on_Cosmetic/ACD%20ANNEX%20VI%20rev12.pdf",
+    "type": "regulation",
+    "accessed": "2026-12-11",
+    "note": "Việt Nam áp dụng các Phụ lục ACD qua Thông tư 06/2011/TT-BYT."
+  },
+  {
+    "id": "src_vn_tt06",
+    "title": "Thông tư 06/2011/TT-BYT quy định về quản lý mỹ phẩm",
+    "publisher": "Bộ Y tế Việt Nam",
+    "url": "https://thuvienphapluat.vn/van-ban/Thuong-mai/Thong-tu-06-2011-TT-BYT-quan-ly-my-pham-118432.aspx",
+    "type": "regulation",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "src_eu_allergens",
+    "title": "Commission Regulation (EU) 2023/1545 – labelling of fragrance allergens",
+    "publisher": "EUR-Lex",
+    "url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+    "type": "regulation",
+    "accessed": "2026-12-11",
+    "note": "Ghi nhãn chất gây dị ứng hương liệu khi >0,001% (lưu trên da) hoặc >0,01% (rửa trôi)."
+  },
+  {
+    "id": "src_cosing",
+    "title": "CosIng – Cosmetic ingredient database (glossary of INCI names)",
+    "publisher": "European Commission",
+    "url": "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database/cosing-glossary-ingredients_en",
+    "type": "database",
+    "accessed": "2026-12-11",
+    "note": "Nguồn chuẩn để đối chiếu tên INCI."
+  },
+  {
+    "id": "src_cir_glycerin",
+    "title": "Safety Assessment of Glycerin as Used in Cosmetics (CIR)",
+    "publisher": "Cosmetic Ingredient Review / Int J Toxicol",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31840548/",
+    "type": "safety_assessment",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "src_opencosmetic_editorial",
+    "title": "Công thức khung do nhóm biên tập OpenCosmetic soạn từ cấu trúc công thức phổ biến",
+    "publisher": "OpenCosmetic",
+    "url": null,
+    "type": "editorial",
+    "accessed": "2026-12-11",
+    "note": "Không sao chép công thức của tác giả nào; tỷ lệ là khung phổ thông, cần quản trị viên/chuyên gia rà soát."
+  }
+]

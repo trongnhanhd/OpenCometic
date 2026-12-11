@@ -1,0 +1,35 @@
+[
+  {
+    "id": "role_member",
+    "name": "member",
+    "name_vi": "Thành viên",
+    "permissions": [
+      "recipe.read",
+      "recipe.download",
+      "recipe.create_draft",
+      "comment.create",
+      "warning.propose",
+      "recipe.favorite"
+    ]
+  },
+  {
+    "id": "role_moderator",
+    "name": "moderator",
+    "name_vi": "Điều hành viên",
+    "permissions": [
+      "recipe.read",
+      "recipe.download",
+      "comment.moderate",
+      "recipe.review",
+      "warning.review"
+    ]
+  },
+  {
+    "id": "role_admin",
+    "name": "admin",
+    "name_vi": "Quản trị viên",
+    "permissions": [
+      "*"
+    ]
+  }
+]

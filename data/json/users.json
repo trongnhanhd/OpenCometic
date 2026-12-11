@@ -1,0 +1,26 @@
+[
+  {
+    "id": "usr_editorial",
+    "username": "opencosmetic-editorial",
+    "display_name": "Nhóm biên tập OpenCosmetic",
+    "email": null,
+    "role_ids": [
+      "role_member"
+    ],
+    "is_system": true,
+    "created_at": "2026-12-11T00:00:00Z",
+    "note": "Tài khoản hệ thống làm tác giả dữ liệu mẫu; không có quyền tự duyệt."
+  },
+  {
+    "id": "usr_admin_placeholder",
+    "username": "admin",
+    "display_name": "Quản trị viên (thay bằng tài khoản thật)",
+    "email": null,
+    "role_ids": [
+      "role_admin"
+    ],
+    "is_system": true,
+    "created_at": "2026-12-11T00:00:00Z",
+    "note": "Placeholder – tạo tài khoản thật khi triển khai; mật khẩu không bao giờ nằm trong seed."
+  }
+]

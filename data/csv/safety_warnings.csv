@@ -1,0 +1,24 @@
+﻿id,scope,target_id,severity,category,text_vi,status,reviewed_by,reviewed_at,source_ids
+wrn_g_patch_test,global,,warning,allergy,"Thử trên vùng da nhỏ (khuỷu tay trong) 24–48 giờ trước khi dùng. Ngưng dùng nếu đỏ, ngứa, rát.",pending_review,,,src_opencosmetic_editorial
+wrn_g_hygiene,global,,warning,hygiene,Sát khuẩn dụng cụ và bề mặt; đeo găng tay. Mỹ phẩm tự làm có thể nhiễm vi sinh nếu không vệ sinh tốt.,pending_review,,,src_opencosmetic_editorial
+wrn_g_weigh,global,,info,process,"Luôn cân nguyên liệu theo gam bằng cân 0,01 g; không thay thế bằng thìa/cốc đong.",pending_review,,,src_opencosmetic_editorial
+wrn_g_no_medical,global,,info,legal,"Công thức chỉ mang tính chia sẻ cộng đồng, không phải tư vấn y khoa. Phụ nữ mang thai, trẻ em và người có bệnh da nên hỏi ý kiến bác sĩ.",pending_review,,,src_opencosmetic_editorial
+wrn_g_selling,global,,warning,legal,Muốn bán sản phẩm tại Việt Nam cần công bố mỹ phẩm theo Thông tư 06/2011/TT-BYT và các văn bản sửa đổi.,pending_review,,,src_vn_tt06
+wrn_i_almond,ingredient,ing_almond,danger,allergy,Dầu hạnh nhân có nguồn gốc hạt cây: người dị ứng hạt không nên dùng.,pending_review,,,src_opencosmetic_editorial
+wrn_i_phenoxy,ingredient,ing_phenoxyethanol,warning,dosage,"Phenoxyethanol tối đa 1,0% trong sản phẩm hoàn chỉnh.",pending_review,,,src_eu_annex_v | src_asean_annex_vi
+wrn_i_benzoate,ingredient,ing_sodium_benzoate,warning,dosage,"Natri benzoat: tối đa 0,5% (tính theo axit) với sản phẩm lưu trên da, 2,5% với sản phẩm rửa trôi; chỉ hiệu quả ở pH ≤ 5,5.",pending_review,,,src_eu_annex_v | src_asean_annex_vi
+wrn_i_sorbate,ingredient,ing_potassium_sorbate,warning,dosage,"Kali sorbat: tối đa 0,6% (tính theo axit sorbic); chỉ hiệu quả ở pH ≤ 5,5.",pending_review,,,src_eu_annex_v | src_asean_annex_vi
+wrn_i_lavender,ingredient,ing_lavender_oil,warning,allergy,"Tinh dầu oải hương chứa linalool, limonene: có thể gây dị ứng; phải ghi trên nhãn khi vượt 0,01% (rửa trôi) hoặc 0,001% (lưu trên da).",pending_review,,,src_eu_allergens
+wrn_i_btms,ingredient,ing_btms50_blend,warning,handling,Tránh hít bụi hạt BTMS và tránh dây vào mắt; đeo khẩu trang và kính khi cân.,pending_review,,,src_opencosmetic_editorial
+wrn_i_tocopherol,ingredient,ing_tocopherol,info,misconception,"Vitamin E chỉ chống ôi dầu, không thay thế chất bảo quản cho sản phẩm có nước.",pending_review,,,src_opencosmetic_editorial
+wrn_r_lip_hot,recipe,rcp_lip_balm,warning,handling,"Sáp nóng chảy có thể gây bỏng: không để trẻ em thao tác, không đun trực tiếp trên lửa.",pending_review,,,src_opencosmetic_editorial
+wrn_r_butter_water,recipe,rcp_whipped_body_butter,info,storage,"Sản phẩm khan: giữ khô, không để nước lọt vào hũ (dùng tay khô hoặc thìa).",pending_review,,,src_opencosmetic_editorial
+wrn_r_lotion_preserve,recipe,rcp_body_lotion,danger,preservation,"Có nước: BẮT BUỘC dùng chất bảo quản phổ rộng và kiểm tra pH. Không bỏ bước bảo quản. Hủy nếu có mùi lạ, đổi màu, mốc, tách lớp.",pending_review,,,src_opencosmetic_editorial
+wrn_r_aloe_ph,recipe,rcp_aloe_gel,danger,preservation,"Hệ bảo quản benzoat/sorbat mất tác dụng nếu pH > 5,5: bắt buộc đo pH. Bảo quản mát, dùng trong 3 tháng.",pending_review,,,src_opencosmetic_editorial
+wrn_r_toner_eye,recipe,rcp_niacinamide_toner,info,usage,Tránh vùng mắt. Niacinamide có thể gây ửng đỏ tạm thời ở da nhạy cảm.,pending_review,,,src_opencosmetic_editorial
+wrn_r_wash_eye,recipe,rcp_gentle_body_wash,warning,usage,"Chất hoạt động bề mặt gây cay mắt; nếu dính mắt, rửa ngay bằng nhiều nước. Decyl glucoside nguyên chất có tính kiềm: đeo kính và găng.",pending_review,,,src_opencosmetic_editorial
+wrn_r_cond_eye,recipe,rcp_hair_conditioner,warning,usage,Tránh dây vào mắt; xả sạch sau khi dùng.,pending_review,,,src_opencosmetic_editorial
+wrn_r_toner_preserve,recipe,rcp_niacinamide_toner,danger,preservation,"Có nước: bắt buộc giữ hệ bảo quản và đo pH. Hủy nếu đục, có mùi lạ hoặc cặn lạ.",pending_review,,,src_opencosmetic_editorial
+wrn_r_wash_preserve,recipe,rcp_gentle_body_wash,danger,preservation,"Có nước: bắt buộc đo pH ≤ 5,5 để benzoat/sorbat có tác dụng. Không pha loãng thêm nước sau khi đóng chai.",pending_review,,,src_opencosmetic_editorial
+wrn_r_cond_preserve,recipe,rcp_hair_conditioner,danger,preservation,Có nước: bắt buộc dùng chất bảo quản. Không để chai mở trong phòng tắm; hủy nếu tách lớp hoặc có mùi lạ.,pending_review,,,src_opencosmetic_editorial
+wrn_r_scrub,recipe,rcp_sugar_scrub,warning,usage,"Không dùng cho mặt, da trầy xước hoặc vừa cạo. Dầu làm sàn nhà tắm trơn trượt: cẩn thận khi đứng.",pending_review,,,src_opencosmetic_editorial

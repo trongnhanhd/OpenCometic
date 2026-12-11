@@ -1,0 +1,1249 @@
+[
+  {
+    "id": "rcp_lip_balm",
+    "slug": "son-duong-moi-sap-ong",
+    "title_vi": "Son dưỡng môi sáp ong",
+    "title_en": "Beeswax lip balm",
+    "category": "lip_care",
+    "product_type": "leave_on",
+    "contains_water": false,
+    "difficulty": "beginner",
+    "default_batch_g": 50,
+    "target_ph": null,
+    "estimated_shelf_life_months": 12,
+    "description_vi": "Son dưỡng khan (không nước) theo tỷ lệ kinh điển sáp : bơ : dầu ≈ 1 : 1 : 1.",
+    "phases": [
+      {
+        "code": "A",
+        "name_vi": "Pha dầu (đun chảy)",
+        "temperature_c": {
+          "min": 65,
+          "max": 75
+        },
+        "items": [
+          {
+            "ingredient_id": "ing_beeswax",
+            "percentage": 25,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_shea",
+            "percentage": 25,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_coconut",
+            "percentage": 20,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_almond",
+            "percentage": 29.5,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          }
+        ]
+      },
+      {
+        "code": "B",
+        "name_vi": "Pha nguội",
+        "temperature_c": {
+          "max": 60
+        },
+        "items": [
+          {
+            "ingredient_id": "ing_tocopherol",
+            "percentage": 0.5,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Sát khuẩn dụng cụ bằng cồn 70% và để khô hoàn toàn.",
+      "Cân pha A vào cốc thủy tinh, đun cách thủy đến khi tan hết (~70 °C).",
+      "Nhấc khỏi bếp, để hạ còn ~60 °C rồi thêm pha B, khuấy đều.",
+      "Rót nhanh vào tuýp/hũ, để đông ở nhiệt độ phòng rồi mới đậy nắp."
+    ],
+    "equipment_ids": [
+      "eq_scale",
+      "eq_beaker",
+      "eq_spatula",
+      "eq_gloves",
+      "eq_ethanol70",
+      "eq_jars",
+      "eq_water_bath",
+      "eq_thermometer"
+    ],
+    "tags": [
+      "anhydrous",
+      "beginner",
+      "fragrance_free",
+      "no_preservative_needed"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "author_id": "usr_editorial",
+    "version": 1,
+    "status": "pending_review",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "created_at": "2026-12-11T00:00:00Z",
+    "updated_at": "2026-12-11T00:00:00Z",
+    "skin_types": [
+      "all"
+    ],
+    "active_time_min": 20,
+    "cost_tier": "low",
+    "storage_vi": "Nơi khô mát, tránh nắng",
+    "inci_label": [
+      "Prunus Amygdalus Dulcis Oil",
+      "Cera Alba",
+      "Butyrospermum Parkii Butter",
+      "Cocos Nucifera Oil",
+      "Tocopherol"
+    ],
+    "allergen_flags": [
+      "tree_nut"
+    ],
+    "is_vegan": false,
+    "requires_heating": true,
+    "preservative_system": [],
+    "requires_allergen_labelling": false,
+    "search_text": "son dưỡng môi sáp ong beeswax lip balm son dưỡng khan (không nước) theo tỷ lệ kinh điển sáp : bơ : dầu ≈ 1 : 1 : 1. sáp ong bơ hạt mỡ (shea) dầu dừa dầu hạnh nhân ngọt vitamin e (tocopherol) prunus amygdalus dulcis oil cera alba butyrospermum parkii butter cocos nucifera oil tocopherol",
+    "publish_blockers": [
+      "wrn_i_almond"
+    ]
+  },
+  {
+    "id": "rcp_whipped_body_butter",
+    "slug": "bo-duong-the-danh-bong",
+    "title_vi": "Bơ dưỡng thể đánh bông",
+    "title_en": "Whipped body butter",
+    "category": "body_care",
+    "product_type": "leave_on",
+    "contains_water": false,
+    "difficulty": "beginner",
+    "default_batch_g": 200,
+    "target_ph": null,
+    "estimated_shelf_life_months": 12,
+    "description_vi": "Bơ dưỡng khan, đánh bông cho kết cấu nhẹ.",
+    "phases": [
+      {
+        "code": "A",
+        "name_vi": "Pha dầu",
+        "temperature_c": {
+          "min": 60,
+          "max": 70
+        },
+        "items": [
+          {
+            "ingredient_id": "ing_shea",
+            "percentage": 60,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_coconut",
+            "percentage": 20,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_jojoba",
+            "percentage": 19.5,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          }
+        ]
+      },
+      {
+        "code": "B",
+        "name_vi": "Pha nguội",
+        "temperature_c": {
+          "max": 40
+        },
+        "items": [
+          {
+            "ingredient_id": "ing_tocopherol",
+            "percentage": 0.5,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Sát khuẩn dụng cụ.",
+      "Đun chảy pha A cách thủy, giữ ~70 °C khoảng 15 phút để giảm hiện tượng lợn cợn của bơ shea.",
+      "Làm nguội nhanh trong tủ lạnh đến khi hỗn hợp đặc lại nhưng chưa cứng hẳn.",
+      "Thêm pha B, đánh bông bằng máy đánh trứng 5–10 phút.",
+      "Cho vào hũ khô, đậy kín."
+    ],
+    "equipment_ids": [
+      "eq_scale",
+      "eq_beaker",
+      "eq_spatula",
+      "eq_gloves",
+      "eq_ethanol70",
+      "eq_jars",
+      "eq_water_bath",
+      "eq_thermometer",
+      "eq_hand_mixer"
+    ],
+    "tags": [
+      "anhydrous",
+      "beginner",
+      "fragrance_free",
+      "no_preservative_needed",
+      "nut_free",
+      "vegan"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "author_id": "usr_editorial",
+    "version": 1,
+    "status": "pending_review",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "created_at": "2026-12-11T00:00:00Z",
+    "updated_at": "2026-12-11T00:00:00Z",
+    "skin_types": [
+      "dry",
+      "normal"
+    ],
+    "active_time_min": 40,
+    "cost_tier": "medium",
+    "storage_vi": "Dưới 25 °C, dễ chảy khi nóng",
+    "inci_label": [
+      "Butyrospermum Parkii Butter",
+      "Cocos Nucifera Oil",
+      "Simmondsia Chinensis Seed Oil",
+      "Tocopherol"
+    ],
+    "allergen_flags": [],
+    "is_vegan": true,
+    "requires_heating": true,
+    "preservative_system": [],
+    "requires_allergen_labelling": false,
+    "search_text": "bơ dưỡng thể đánh bông whipped body butter bơ dưỡng khan, đánh bông cho kết cấu nhẹ. bơ hạt mỡ (shea) dầu dừa dầu jojoba vitamin e (tocopherol) butyrospermum parkii butter cocos nucifera oil simmondsia chinensis seed oil tocopherol",
+    "publish_blockers": []
+  },
+  {
+    "id": "rcp_body_lotion",
+    "slug": "sua-duong-the-co-ban",
+    "title_vi": "Sữa dưỡng thể cơ bản (nhũ tương dầu trong nước)",
+    "title_en": "Basic O/W body lotion",
+    "category": "body_care",
+    "product_type": "leave_on",
+    "contains_water": true,
+    "difficulty": "intermediate",
+    "default_batch_g": 200,
+    "target_ph": {
+      "min": 5.0,
+      "max": 6.0
+    },
+    "estimated_shelf_life_months": 6,
+    "description_vi": "Lotion nhẹ, nền nhũ hóa gốc ô liu, hệ bảo quản phenoxyethanol + ethylhexylglycerin.",
+    "phases": [
+      {
+        "code": "A",
+        "name_vi": "Pha nước",
+        "temperature_c": {
+          "min": 70,
+          "max": 75
+        },
+        "items": [
+          {
+            "ingredient_id": "ing_aqua",
+            "percentage": 72.3,
+            "is_qs": true,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_glycerin",
+            "percentage": 3,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_xanthan",
+            "percentage": 0.2,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_panthenol",
+            "percentage": 1,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          }
+        ]
+      },
+      {
+        "code": "B",
+        "name_vi": "Pha dầu",
+        "temperature_c": {
+          "min": 70,
+          "max": 75
+        },
+        "items": [
+          {
+            "ingredient_id": "ing_sunflower",
+            "percentage": 10,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_jojoba",
+            "percentage": 5,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_olivate_blend",
+            "percentage": 5,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_cetearyl_alcohol",
+            "percentage": 2,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          }
+        ]
+      },
+      {
+        "code": "C",
+        "name_vi": "Pha nguội",
+        "temperature_c": {
+          "max": 40
+        },
+        "items": [
+          {
+            "ingredient_id": "ing_phenoxyethanol",
+            "percentage": 0.9,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_ehg",
+            "percentage": 0.1,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_tocopherol",
+            "percentage": 0.5,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_citric_acid",
+            "percentage": 0,
+            "is_qs": true,
+            "is_optional": false,
+            "note": "q.s. đến pH 5,0–6,0"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Sát khuẩn toàn bộ dụng cụ.",
+      "Phân tán xanthan trong glycerin, rồi cho vào nước cùng panthenol (pha A).",
+      "Đun riêng pha A và pha B cách thủy đến 70–75 °C, giữ 20 phút.",
+      "Đổ pha B vào pha A, xay bằng máy xay cầm tay 1–2 phút.",
+      "Khuấy nhẹ trong lúc nguội; dưới 40 °C thêm pha C (trừ axit citric).",
+      "Đo pH; nhỏ dung dịch axit citric từng giọt đến pH 5,0–6,0.",
+      "Cân lại, bù nước bay hơi đến đủ khối lượng, khuấy đều rồi đóng chai bơm."
+    ],
+    "equipment_ids": [
+      "eq_scale",
+      "eq_beaker",
+      "eq_spatula",
+      "eq_gloves",
+      "eq_ethanol70",
+      "eq_jars",
+      "eq_water_bath",
+      "eq_thermometer",
+      "eq_stick_blender",
+      "eq_ph_meter",
+      "eq_pipette"
+    ],
+    "tags": [
+      "contains_water",
+      "emulsion",
+      "fragrance_free",
+      "nut_free",
+      "preserved",
+      "vegan"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "author_id": "usr_editorial",
+    "version": 1,
+    "status": "pending_review",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "created_at": "2026-12-11T00:00:00Z",
+    "updated_at": "2026-12-11T00:00:00Z",
+    "skin_types": [
+      "dry",
+      "normal"
+    ],
+    "active_time_min": 60,
+    "cost_tier": "medium",
+    "storage_vi": "Nơi mát, chai bơm kín",
+    "inci_label": [
+      "Aqua",
+      "Helianthus Annuus Seed Oil",
+      "Simmondsia Chinensis Seed Oil",
+      "Cetearyl Olivate",
+      "Sorbitan Olivate",
+      "Glycerin",
+      "Cetearyl Alcohol",
+      "Xanthan Gum",
+      "Panthenol",
+      "Phenoxyethanol",
+      "Ethylhexylglycerin",
+      "Tocopherol",
+      "Citric Acid"
+    ],
+    "allergen_flags": [],
+    "is_vegan": true,
+    "requires_heating": true,
+    "preservative_system": [
+      "Phenoxyethanol",
+      "Ethylhexylglycerin"
+    ],
+    "requires_allergen_labelling": false,
+    "search_text": "sữa dưỡng thể cơ bản (nhũ tương dầu trong nước) basic o/w body lotion lotion nhẹ, nền nhũ hóa gốc ô liu, hệ bảo quản phenoxyethanol + ethylhexylglycerin. nước cất / nước khử ion glycerin gôm xanthan panthenol (pro-vitamin b5) dầu hướng dương dầu jojoba chất nhũ hóa gốc ô liu cồn béo cetearyl phenoxyethanol ethylhexylglycerin vitamin e (tocopherol) axit citric aqua helianthus annuus seed oil simmondsia chinensis seed oil cetearyl olivate sorbitan olivate glycerin cetearyl alcohol xanthan gum panthenol phenoxyethanol ethylhexylglycerin tocopherol citric acid",
+    "publish_blockers": [
+      "wrn_r_lotion_preserve"
+    ]
+  },
+  {
+    "id": "rcp_aloe_gel",
+    "slug": "gel-lo-hoi",
+    "title_vi": "Gel lô hội dịu da",
+    "title_en": "Soothing aloe gel",
+    "category": "skin_care",
+    "product_type": "leave_on",
+    "contains_water": true,
+    "difficulty": "beginner",
+    "default_batch_g": 100,
+    "target_ph": {
+      "min": 4.5,
+      "max": 5.0
+    },
+    "estimated_shelf_life_months": 3,
+    "description_vi": "Gel nước làm dịu, bảo quản bằng natri benzoat + kali sorbat (cần pH thấp).",
+    "phases": [
+      {
+        "code": "A",
+        "name_vi": "Pha gel",
+        "temperature_c": null,
+        "items": [
+          {
+            "ingredient_id": "ing_aqua",
+            "percentage": 44.4,
+            "is_qs": true,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_aloe",
+            "percentage": 50,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_glycerin",
+            "percentage": 3,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_xanthan",
+            "percentage": 1.0,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_panthenol",
+            "percentage": 1,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_sodium_benzoate",
+            "percentage": 0.4,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_potassium_sorbate",
+            "percentage": 0.2,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          }
+        ]
+      },
+      {
+        "code": "B",
+        "name_vi": "Chỉnh pH",
+        "temperature_c": null,
+        "items": [
+          {
+            "ingredient_id": "ing_citric_acid",
+            "percentage": 0,
+            "is_qs": true,
+            "is_optional": false,
+            "note": "q.s. đến pH 4,5–5,0"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Sát khuẩn dụng cụ.",
+      "Hòa tan natri benzoat, kali sorbat và panthenol trong nước.",
+      "Thêm nước lô hội.",
+      "Phân tán xanthan trong glycerin, đổ vào và khuấy đến khi thành gel trong.",
+      "Đo pH, chỉnh bằng axit citric đến 4,5–5,0 (bắt buộc để chất bảo quản có hiệu lực).",
+      "Đóng vào chai bơm hoặc tuýp; ghi ngày sản xuất."
+    ],
+    "equipment_ids": [
+      "eq_scale",
+      "eq_beaker",
+      "eq_spatula",
+      "eq_gloves",
+      "eq_ethanol70",
+      "eq_jars",
+      "eq_ph_meter",
+      "eq_pipette",
+      "eq_mask"
+    ],
+    "tags": [
+      "cold_process",
+      "contains_water",
+      "fragrance_free",
+      "gel",
+      "nut_free",
+      "preserved",
+      "vegan"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "author_id": "usr_editorial",
+    "version": 1,
+    "status": "pending_review",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "created_at": "2026-12-11T00:00:00Z",
+    "updated_at": "2026-12-11T00:00:00Z",
+    "skin_types": [
+      "all",
+      "sensitive"
+    ],
+    "active_time_min": 20,
+    "cost_tier": "low",
+    "storage_vi": "Ngăn mát tủ lạnh",
+    "inci_label": [
+      "Aloe Barbadensis Leaf Juice",
+      "Aqua",
+      "Glycerin",
+      "Xanthan Gum",
+      "Panthenol",
+      "Sodium Benzoate",
+      "Potassium Sorbate",
+      "Citric Acid"
+    ],
+    "allergen_flags": [],
+    "is_vegan": true,
+    "requires_heating": false,
+    "preservative_system": [
+      "Sodium Benzoate",
+      "Potassium Sorbate"
+    ],
+    "requires_allergen_labelling": false,
+    "search_text": "gel lô hội dịu da soothing aloe gel gel nước làm dịu, bảo quản bằng natri benzoat + kali sorbat (cần ph thấp). nước cất / nước khử ion nước ép lá lô hội glycerin gôm xanthan panthenol (pro-vitamin b5) natri benzoat kali sorbat axit citric aloe barbadensis leaf juice aqua glycerin xanthan gum panthenol sodium benzoate potassium sorbate citric acid",
+    "publish_blockers": [
+      "wrn_r_aloe_ph"
+    ]
+  },
+  {
+    "id": "rcp_niacinamide_toner",
+    "slug": "toner-niacinamide-4",
+    "title_vi": "Toner niacinamide 4%",
+    "title_en": "4% niacinamide toner",
+    "category": "skin_care",
+    "product_type": "leave_on",
+    "contains_water": true,
+    "difficulty": "beginner",
+    "default_batch_g": 100,
+    "target_ph": {
+      "min": 5.5,
+      "max": 6.5
+    },
+    "estimated_shelf_life_months": 6,
+    "description_vi": "Nước cân bằng dưỡng ẩm, niacinamide ở mức phổ biến 2–5%.",
+    "phases": [
+      {
+        "code": "A",
+        "name_vi": "Pha nước",
+        "temperature_c": null,
+        "items": [
+          {
+            "ingredient_id": "ing_aqua",
+            "percentage": 81,
+            "is_qs": true,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_niacinamide",
+            "percentage": 4,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_glycerin",
+            "percentage": 3,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_panthenol",
+            "percentage": 1,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_witch_hazel",
+            "percentage": 10,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          }
+        ]
+      },
+      {
+        "code": "B",
+        "name_vi": "Bảo quản & chỉnh pH",
+        "temperature_c": null,
+        "items": [
+          {
+            "ingredient_id": "ing_phenoxyethanol",
+            "percentage": 0.9,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_ehg",
+            "percentage": 0.1,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_citric_acid",
+            "percentage": 0,
+            "is_qs": true,
+            "is_optional": false,
+            "note": "q.s. đến pH 5,5–6,5"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Sát khuẩn dụng cụ.",
+      "Hòa tan niacinamide, glycerin, panthenol trong nước, thêm nước cây phỉ.",
+      "Thêm phenoxyethanol và ethylhexylglycerin, khuấy kỹ đến khi tan hoàn toàn.",
+      "Đo và chỉnh pH về 5,5–6,5.",
+      "Đóng chai xịt/chai nắp nhỏ giọt đã sát khuẩn."
+    ],
+    "equipment_ids": [
+      "eq_scale",
+      "eq_beaker",
+      "eq_spatula",
+      "eq_gloves",
+      "eq_ethanol70",
+      "eq_jars",
+      "eq_ph_meter",
+      "eq_pipette"
+    ],
+    "tags": [
+      "cold_process",
+      "contains_water",
+      "fragrance_free",
+      "nut_free",
+      "preserved",
+      "toner",
+      "vegan"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "author_id": "usr_editorial",
+    "version": 1,
+    "status": "pending_review",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "created_at": "2026-12-11T00:00:00Z",
+    "updated_at": "2026-12-11T00:00:00Z",
+    "skin_types": [
+      "oily",
+      "combination",
+      "normal"
+    ],
+    "active_time_min": 15,
+    "cost_tier": "low",
+    "storage_vi": "Nơi mát, tránh nắng",
+    "inci_label": [
+      "Aqua",
+      "Hamamelis Virginiana Water",
+      "Niacinamide",
+      "Glycerin",
+      "Panthenol",
+      "Phenoxyethanol",
+      "Ethylhexylglycerin",
+      "Citric Acid"
+    ],
+    "allergen_flags": [],
+    "is_vegan": true,
+    "requires_heating": false,
+    "preservative_system": [
+      "Phenoxyethanol",
+      "Ethylhexylglycerin"
+    ],
+    "requires_allergen_labelling": false,
+    "search_text": "toner niacinamide 4% 4% niacinamide toner nước cân bằng dưỡng ẩm, niacinamide ở mức phổ biến 2–5%. nước cất / nước khử ion niacinamide (vitamin b3) glycerin panthenol (pro-vitamin b5) nước cây phỉ (witch hazel) phenoxyethanol ethylhexylglycerin axit citric aqua hamamelis virginiana water niacinamide glycerin panthenol phenoxyethanol ethylhexylglycerin citric acid",
+    "publish_blockers": [
+      "wrn_r_toner_preserve"
+    ]
+  },
+  {
+    "id": "rcp_gentle_body_wash",
+    "slug": "sua-tam-diu-nhe",
+    "title_vi": "Sữa tắm dịu nhẹ gốc glucoside",
+    "title_en": "Gentle glucoside body wash",
+    "category": "body_care",
+    "product_type": "rinse_off",
+    "contains_water": true,
+    "difficulty": "intermediate",
+    "default_batch_g": 300,
+    "target_ph": {
+      "min": 5.0,
+      "max": 5.5
+    },
+    "estimated_shelf_life_months": 6,
+    "description_vi": "Sữa tắm dùng chất hoạt động bề mặt dịu (decyl glucoside + betaine).",
+    "phases": [
+      {
+        "code": "A",
+        "name_vi": "Pha nước",
+        "temperature_c": null,
+        "items": [
+          {
+            "ingredient_id": "ing_aqua",
+            "percentage": 64.9,
+            "is_qs": true,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_sodium_benzoate",
+            "percentage": 0.5,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_potassium_sorbate",
+            "percentage": 0.3,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          }
+        ]
+      },
+      {
+        "code": "B",
+        "name_vi": "Chất làm sạch",
+        "temperature_c": null,
+        "items": [
+          {
+            "ingredient_id": "ing_decyl_glucoside",
+            "percentage": 20,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_capb",
+            "percentage": 10,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          }
+        ]
+      },
+      {
+        "code": "C",
+        "name_vi": "Làm đặc",
+        "temperature_c": null,
+        "items": [
+          {
+            "ingredient_id": "ing_glycerin",
+            "percentage": 3,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_xanthan",
+            "percentage": 0.8,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          }
+        ]
+      },
+      {
+        "code": "D",
+        "name_vi": "Hương & chỉnh pH",
+        "temperature_c": null,
+        "items": [
+          {
+            "ingredient_id": "ing_lavender_oil",
+            "percentage": 0.5,
+            "is_qs": false,
+            "is_optional": true,
+            "note": "Tùy chọn; bỏ đi thì bù bằng nước."
+          },
+          {
+            "ingredient_id": "ing_citric_acid",
+            "percentage": 0,
+            "is_qs": true,
+            "is_optional": false,
+            "note": "q.s. đến pH 5,0–5,5"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Sát khuẩn dụng cụ.",
+      "Hòa tan chất bảo quản (pha A) trong nước.",
+      "Thêm pha B, khuấy chậm để tránh tạo bọt.",
+      "Phân tán xanthan trong glycerin (pha C) rồi đổ vào, khuấy đến khi đặc đều.",
+      "Đo pH (decyl glucoside có tính kiềm), nhỏ axit citric đến pH 5,0–5,5.",
+      "Thêm tinh dầu nếu dùng, khuấy nhẹ, để yên cho tan bọt rồi đóng chai."
+    ],
+    "equipment_ids": [
+      "eq_scale",
+      "eq_beaker",
+      "eq_spatula",
+      "eq_gloves",
+      "eq_ethanol70",
+      "eq_jars",
+      "eq_ph_meter",
+      "eq_pipette",
+      "eq_goggles",
+      "eq_mask"
+    ],
+    "tags": [
+      "cold_process",
+      "contains_water",
+      "nut_free",
+      "preserved",
+      "surfactant",
+      "vegan"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "author_id": "usr_editorial",
+    "version": 1,
+    "status": "pending_review",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "created_at": "2026-12-11T00:00:00Z",
+    "updated_at": "2026-12-11T00:00:00Z",
+    "skin_types": [
+      "all",
+      "sensitive"
+    ],
+    "active_time_min": 25,
+    "cost_tier": "medium",
+    "storage_vi": "Nhiệt độ phòng, đậy kín",
+    "inci_label": [
+      "Aqua",
+      "Decyl Glucoside",
+      "Cocamidopropyl Betaine",
+      "Glycerin",
+      "Sodium Benzoate",
+      "Potassium Sorbate",
+      "Xanthan Gum",
+      "Lavandula Angustifolia Oil",
+      "Citric Acid"
+    ],
+    "allergen_flags": [
+      "fragrance",
+      "limonene",
+      "linalool"
+    ],
+    "is_vegan": true,
+    "requires_heating": false,
+    "preservative_system": [
+      "Sodium Benzoate",
+      "Potassium Sorbate"
+    ],
+    "requires_allergen_labelling": true,
+    "search_text": "sữa tắm dịu nhẹ gốc glucoside gentle glucoside body wash sữa tắm dùng chất hoạt động bề mặt dịu (decyl glucoside + betaine). nước cất / nước khử ion natri benzoat kali sorbat decyl glucoside cocamidopropyl betaine glycerin gôm xanthan tinh dầu oải hương axit citric aqua decyl glucoside cocamidopropyl betaine glycerin sodium benzoate potassium sorbate xanthan gum lavandula angustifolia oil citric acid",
+    "publish_blockers": [
+      "wrn_r_wash_preserve"
+    ]
+  },
+  {
+    "id": "rcp_hair_conditioner",
+    "slug": "dau-xa-co-ban",
+    "title_vi": "Dầu xả tóc cơ bản",
+    "title_en": "Basic hair conditioner",
+    "category": "hair_care",
+    "product_type": "rinse_off",
+    "contains_water": true,
+    "difficulty": "intermediate",
+    "default_batch_g": 200,
+    "target_ph": {
+      "min": 4.0,
+      "max": 5.0
+    },
+    "estimated_shelf_life_months": 6,
+    "description_vi": "Dầu xả nền BTMS-50, dễ gỡ rối.",
+    "phases": [
+      {
+        "code": "A",
+        "name_vi": "Pha nước",
+        "temperature_c": {
+          "min": 70,
+          "max": 75
+        },
+        "items": [
+          {
+            "ingredient_id": "ing_aqua",
+            "percentage": 88,
+            "is_qs": true,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_glycerin",
+            "percentage": 2,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_panthenol",
+            "percentage": 1,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          }
+        ]
+      },
+      {
+        "code": "B",
+        "name_vi": "Pha dầu",
+        "temperature_c": {
+          "min": 70,
+          "max": 75
+        },
+        "items": [
+          {
+            "ingredient_id": "ing_btms50_blend",
+            "percentage": 4,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_cetearyl_alcohol",
+            "percentage": 3,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_jojoba",
+            "percentage": 1,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          }
+        ]
+      },
+      {
+        "code": "C",
+        "name_vi": "Pha nguội",
+        "temperature_c": {
+          "max": 40
+        },
+        "items": [
+          {
+            "ingredient_id": "ing_phenoxyethanol",
+            "percentage": 0.9,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_ehg",
+            "percentage": 0.1,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_citric_acid",
+            "percentage": 0,
+            "is_qs": true,
+            "is_optional": false,
+            "note": "q.s. đến pH 4,0–5,0"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Sát khuẩn dụng cụ.",
+      "Đun riêng pha A và pha B đến 70–75 °C (đeo khẩu trang khi cân BTMS dạng hạt).",
+      "Đổ pha B vào pha A, xay 1–2 phút.",
+      "Khuấy trong lúc nguội; dưới 40 °C thêm pha C.",
+      "Đo và chỉnh pH 4,0–5,0, bù nước bay hơi, đóng chai."
+    ],
+    "equipment_ids": [
+      "eq_scale",
+      "eq_beaker",
+      "eq_spatula",
+      "eq_gloves",
+      "eq_ethanol70",
+      "eq_jars",
+      "eq_water_bath",
+      "eq_thermometer",
+      "eq_stick_blender",
+      "eq_ph_meter",
+      "eq_pipette",
+      "eq_mask",
+      "eq_goggles"
+    ],
+    "tags": [
+      "contains_water",
+      "emulsion",
+      "fragrance_free",
+      "hair",
+      "nut_free",
+      "preserved",
+      "vegan"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "author_id": "usr_editorial",
+    "version": 1,
+    "status": "pending_review",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "created_at": "2026-12-11T00:00:00Z",
+    "updated_at": "2026-12-11T00:00:00Z",
+    "skin_types": [
+      "hair_all"
+    ],
+    "active_time_min": 50,
+    "cost_tier": "medium",
+    "storage_vi": "Nhiệt độ phòng, đậy kín",
+    "inci_label": [
+      "Aqua",
+      "Behentrimonium Methosulfate",
+      "Cetyl Alcohol",
+      "Butylene Glycol",
+      "Cetearyl Alcohol",
+      "Glycerin",
+      "Panthenol",
+      "Simmondsia Chinensis Seed Oil",
+      "Phenoxyethanol",
+      "Ethylhexylglycerin",
+      "Citric Acid"
+    ],
+    "allergen_flags": [],
+    "is_vegan": true,
+    "requires_heating": true,
+    "preservative_system": [
+      "Phenoxyethanol",
+      "Ethylhexylglycerin"
+    ],
+    "requires_allergen_labelling": false,
+    "search_text": "dầu xả tóc cơ bản basic hair conditioner dầu xả nền btms-50, dễ gỡ rối. nước cất / nước khử ion glycerin panthenol (pro-vitamin b5) chất dưỡng tóc btms-50 cồn béo cetearyl dầu jojoba phenoxyethanol ethylhexylglycerin axit citric aqua behentrimonium methosulfate cetyl alcohol butylene glycol cetearyl alcohol glycerin panthenol simmondsia chinensis seed oil phenoxyethanol ethylhexylglycerin citric acid",
+    "publish_blockers": [
+      "wrn_r_cond_preserve"
+    ]
+  },
+  {
+    "id": "rcp_sugar_scrub",
+    "slug": "tay-te-bao-chet-duong",
+    "title_vi": "Tẩy tế bào chết toàn thân bằng đường",
+    "title_en": "Sugar body scrub",
+    "category": "body_care",
+    "product_type": "rinse_off",
+    "contains_water": false,
+    "difficulty": "beginner",
+    "default_batch_g": 200,
+    "target_ph": null,
+    "estimated_shelf_life_months": 6,
+    "description_vi": "Scrub khan cho cơ thể, không dùng cho mặt.",
+    "phases": [
+      {
+        "code": "A",
+        "name_vi": "Pha dầu",
+        "temperature_c": {
+          "max": 30
+        },
+        "items": [
+          {
+            "ingredient_id": "ing_sunflower",
+            "percentage": 25,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_coconut",
+            "percentage": 14.5,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          },
+          {
+            "ingredient_id": "ing_tocopherol",
+            "percentage": 0.5,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          }
+        ]
+      },
+      {
+        "code": "B",
+        "name_vi": "Hạt tẩy",
+        "temperature_c": null,
+        "items": [
+          {
+            "ingredient_id": "ing_sucrose",
+            "percentage": 60,
+            "is_qs": false,
+            "is_optional": false,
+            "note": null
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Sát khuẩn và lau khô dụng cụ.",
+      "Làm mềm dầu dừa (nếu đông) rồi trộn với dầu hướng dương và vitamin E.",
+      "Trộn đều với đường.",
+      "Cho vào hũ khô, đậy kín; dùng thìa khô để lấy sản phẩm."
+    ],
+    "equipment_ids": [
+      "eq_scale",
+      "eq_beaker",
+      "eq_spatula",
+      "eq_gloves",
+      "eq_ethanol70",
+      "eq_jars"
+    ],
+    "tags": [
+      "anhydrous",
+      "beginner",
+      "body_only",
+      "fragrance_free",
+      "nut_free",
+      "vegan"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "author_id": "usr_editorial",
+    "version": 1,
+    "status": "pending_review",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "created_at": "2026-12-11T00:00:00Z",
+    "updated_at": "2026-12-11T00:00:00Z",
+    "skin_types": [
+      "normal",
+      "dry"
+    ],
+    "active_time_min": 10,
+    "cost_tier": "low",
+    "storage_vi": "Giữ khô, đậy kín",
+    "inci_label": [
+      "Sucrose",
+      "Helianthus Annuus Seed Oil",
+      "Cocos Nucifera Oil",
+      "Tocopherol"
+    ],
+    "allergen_flags": [],
+    "is_vegan": true,
+    "requires_heating": false,
+    "preservative_system": [],
+    "requires_allergen_labelling": false,
+    "search_text": "tẩy tế bào chết toàn thân bằng đường sugar body scrub scrub khan cho cơ thể, không dùng cho mặt. dầu hướng dương dầu dừa vitamin e (tocopherol) đường mía sucrose helianthus annuus seed oil cocos nucifera oil tocopherol",
+    "publish_blockers": []
+  }
+]

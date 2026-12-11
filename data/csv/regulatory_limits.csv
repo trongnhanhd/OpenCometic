@@ -1,0 +1,9 @@
+﻿id,ingredient_id,jurisdiction,ref,product_type,max_pct,basis,acid_factor,conditions,source_id,note
+lim_phenoxyethanol,ing_phenoxyethanol,EU,Annex V/29,all,1.0,as_is,1.0,,src_eu_annex_v,
+lim_benzoate_rinse,ing_sodium_benzoate,EU,Annex V/1,rinse_off,2.5,as_acid,0.847,"Trừ sản phẩm răng miệng (1,7%).",src_eu_annex_v,
+lim_benzoate_leave,ing_sodium_benzoate,EU,Annex V/1,leave_on,0.5,as_acid,0.847,,src_eu_annex_v,
+lim_sorbate,ing_potassium_sorbate,EU,Annex V/4,all,0.6,as_acid,0.746,,src_eu_annex_v,
+lim_phenoxyethanol_asean,ing_phenoxyethanol,ASEAN,Annex VI/29,all,1.0,as_is,1.0,,src_asean_annex_vi,Theo ACD Annex VI rev.12 (cập nhật 11/2012); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_benzoate_rinse_asean,ing_sodium_benzoate,ASEAN,Annex VI/1,rinse_off,2.5,as_acid,0.847,"Trừ sản phẩm răng miệng (1,7%).",src_asean_annex_vi,Theo ACD Annex VI rev.12 (cập nhật 11/2012); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_benzoate_leave_asean,ing_sodium_benzoate,ASEAN,Annex VI/1,leave_on,0.5,as_acid,0.847,,src_asean_annex_vi,Theo ACD Annex VI rev.12 (cập nhật 11/2012); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_sorbate_asean,ing_potassium_sorbate,ASEAN,Annex VI/4,all,0.6,as_acid,0.746,,src_asean_annex_vi,Theo ACD Annex VI rev.12 (cập nhật 11/2012); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.

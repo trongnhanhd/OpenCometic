@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opencosmetic.example/schema/recipe.schema.json",
+  "title": "Recipe",
+  "type": "object",
+  "required": ["id", "slug", "title_vi", "category", "product_type", "contains_water", "difficulty", "default_batch_g", "phases", "steps", "equipment_ids", "license", "author_id", "version", "status", "source_ids", "inci_label", "publish_blockers"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^rcp_[a-z0-9_]+$"},
+    "slug": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "title_vi": {"type": "string", "minLength": 3},
+    "category": {"enum": ["lip_care", "body_care", "skin_care", "hair_care", "face_care", "other"]},
+    "product_type": {"enum": ["leave_on", "rinse_off"]},
+    "contains_water": {"type": "boolean"},
+    "difficulty": {"enum": ["beginner", "intermediate", "advanced"]},
+    "default_batch_g": {"type": "number", "exclusiveMinimum": 0},
+    "target_ph": {"oneOf": [{"type": "null"}, {"type": "object", "required": ["min", "max"], "properties": {"min": {"type": "number", "minimum": 0, "maximum": 14}, "max": {"type": "number", "minimum": 0, "maximum": 14}}}]},
+    "phases": {"type": "array", "minItems": 1, "items": {
+      "type": "object", "required": ["code", "name_vi", "items"],
+      "properties": {
+        "code": {"type": "string", "pattern": "^[A-Z]$"},
+        "items": {"type": "array", "minItems": 1, "items": {
+          "type": "object", "required": ["ingredient_id", "percentage", "is_qs", "is_optional"],
+          "properties": {"ingredient_id": {"type": "string"}, "percentage": {"type": "number", "minimum": 0, "maximum": 100}, "is_qs": {"type": "boolean"}, "is_optional": {"type": "boolean"}}
+        }}
+      }
+    }},
+    "steps": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "license": {"const": "CC-BY-SA-4.0"},
+    "version": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["draft", "pending_review", "published", "rejected", "archived"]},
+    "skin_types": {"type": "array", "items": {"enum": ["all", "dry", "normal", "oily", "combination", "sensitive", "hair_all"]}},
+    "cost_tier": {"enum": ["low", "medium", "high"]},
+    "inci_label": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "publish_blockers": {"type": "array", "items": {"type": "string"}}
+  },
+  "if": {"properties": {"contains_water": {"const": true}}},
+  "then": {"required": ["target_ph"], "properties": {"target_ph": {"type": "object"}, "preservative_system": {"type": "array", "minItems": 1}}},
+  "allOf": [{"if": {"properties": {"status": {"const": "published"}}}, "then": {"properties": {"publish_blockers": {"maxItems": 0}}}}]
+}

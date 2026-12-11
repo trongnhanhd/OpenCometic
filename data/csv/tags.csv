@@ -1,0 +1,16 @@
+﻿id,label_vi,group
+anhydrous,Không chứa nước,format
+emulsion,Nhũ tương,format
+gel,Gel,format
+toner,Nước cân bằng,format
+surfactant,Có chất làm sạch,format
+hair,Tóc,area
+body_only,Chỉ dùng cho cơ thể,area
+beginner,Cho người mới,level
+contains_water,Có nước,safety
+preserved,Có chất bảo quản,safety
+no_preservative_needed,Không cần chất bảo quản,safety
+cold_process,Không cần đun,process
+vegan,Thuần chay,diet
+nut_free,Không có hạt cây,allergy
+fragrance_free,Không hương liệu,allergy

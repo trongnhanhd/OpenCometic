@@ -1,0 +1,266 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { getViewer } from '@/lib/supabase/server'
+import { loadRecipe } from '@/lib/recipes'
+import {
+  CATEGORY, COST, DIFFICULTY, LICENSE_NAME, LICENSE_URL, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, WARNING_CATEGORY, label,
+} from '@/lib/labels'
+import Warnings from '@/components/Warnings'
+import BatchCalculator from './BatchCalculator'
+import { addComment, deleteComment, logMake, moderateComment, proposeWarning, rate } from './actions'
+
+export const dynamic = 'force-dynamic'
+
+type Params = { slug: string }
+type Search = { ok?: string; err?: string }
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const { slug } = await params
+  const { supabase } = await getViewer()
+  const { data } = await supabase.from('recipes').select('title_vi, description_vi').eq('slug', slug).maybeSingle()
+  return data ? { title: data.title_vi, description: data.description_vi ?? undefined } : { title: 'Không tìm thấy' }
+}
+
+export default async function RecipePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<Search> }) {
+  const { slug } = await params
+  const sp = await searchParams
+  const { supabase, user, isStaff } = await getViewer()
+  const r = await loadRecipe(supabase, slug)
+  if (!r) notFound()
+
+  const [{ data: comments }, { data: stats }, { data: myRating }, { data: makes }, { data: blockers }] = await Promise.all([
+    supabase
+      .from('comments')
+      .select('id, body, status, created_at, user_id, author:profiles(display_name)')
+      .eq('recipe_id', r.id)
+      .order('created_at'),
+    supabase.from('recipe_stats').select('avg_stars, rating_count, make_count').eq('recipe_id', r.id).maybeSingle(),
+    user
+      ? supabase.from('ratings').select('stars').eq('recipe_id', r.id).eq('user_id', user.id).maybeSingle()
+      : Promise.resolve({ data: null }),
+    supabase
+      .from('recipe_makes')
+      .select('id, batch_g, note, made_on, author:profiles(display_name)')
+      .eq('recipe_id', r.id)
+      .order('created_at', { ascending: false })
+      .limit(10),
+    r.status !== 'published' ? supabase.rpc('recipe_publish_blockers', { p_recipe_id: r.id }) : Promise.resolve({ data: [] }),
+  ])
+
+  const published = r.status === 'published'
+  type C = { id: number; body: string; status: string; created_at: string; user_id: string; author: { display_name: string } | null }
+  type M = { id: number; batch_g: number | null; note: string | null; made_on: string; author: { display_name: string } | null }
+
+  const calcPhases = r.phases.map((p) => ({
+    code: p.code,
+    name_vi: p.name_vi,
+    temp_min: p.temp_min,
+    temp_max: p.temp_max,
+    items: p.items.map((i) => ({
+      id: i.id,
+      percentage: i.percentage,
+      is_qs: i.is_qs,
+      is_optional: i.is_optional,
+      note: i.note,
+      name_vi: i.ingredient.name_vi,
+      inci_name: i.ingredient.inci_name,
+    })),
+  }))
+
+  return (
+    <article>
+      <p className="small"><Link href="/">← Tất cả công thức</Link></p>
+
+      {!published && (
+        <div className="notice" style={{ marginBottom: '1rem' }}>
+          <strong>Trạng thái: {label(RECIPE_STATUS, r.status)}.</strong> Chỉ tác giả và điều hành viên thấy trang này.
+          {(blockers as string[] | null)?.length ? (
+            <> Chưa thể xuất bản vì còn {(blockers as string[]).length} cảnh báo nguy hiểm chưa duyệt: {(blockers as string[]).join(', ')}.</>
+          ) : (
+            <> Không còn cảnh báo nguy hiểm nào chặn xuất bản.</>
+          )}
+          {isStaff && <> <Link href="/admin">Mở trang kiểm duyệt</Link>.</>}
+        </div>
+      )}
+
+      {sp.ok && <p className="ok">{sp.ok}</p>}
+      {sp.err && <p className="error">{sp.err}</p>}
+
+      <h1>{r.title_vi}</h1>
+      {r.title_en && <div className="muted">{r.title_en}</div>}
+      <div className="chips">
+        <span className="chip">{label(CATEGORY, r.category)}</span>
+        <span className="chip">{label(DIFFICULTY, r.difficulty)}</span>
+        <span className="chip">{label(PRODUCT_TYPE, r.product_type)}</span>
+        {r.tags.map((t) => <Link key={t.id} className="chip" href={`/?tag=${t.id}`}>{t.label_vi}</Link>)}
+        {r.allergen_flags.map((a) => <span key={a} className="chip danger">Dị ứng: {a}</span>)}
+      </div>
+      {r.description_vi && <p>{r.description_vi}</p>}
+
+      <div className="layout-2">
+        <div>
+          <h2>Cảnh báo an toàn</h2>
+          <Warnings warnings={r.warnings} showAll={isStaff} />
+
+          <h2>Thành phần</h2>
+          <BatchCalculator slug={r.slug} phases={calcPhases} defaultBatch={r.default_batch_g} />
+
+          <h2>Cách làm</h2>
+          <ol>{r.steps.map((s) => <li key={s.step_no}>{s.text_vi}</li>)}</ol>
+
+          <h2>Dụng cụ</h2>
+          <ul>
+            {r.equipment.map((e) => (
+              <li key={e.id}>{e.name_vi}{e.note && <span className="muted small"> – {e.note}</span>}</li>
+            ))}
+          </ul>
+
+          <h2>Nhãn thành phần (INCI)</h2>
+          <p className="small">{r.inci_label.join(', ')}</p>
+          <p className="muted small">Thứ tự tự sinh: trên 1% giảm dần, từ 1% trở xuống xếp sau, chất chỉnh pH cuối cùng.</p>
+        </div>
+
+        <aside>
+          <div className="card">
+            <dl className="facts">
+              {r.ph_min != null && <><dt>pH mục tiêu</dt><dd>{r.ph_min}–{r.ph_max}</dd></>}
+              <dt>Chứa nước</dt><dd>{r.contains_water ? 'Có, bắt buộc chất bảo quản' : 'Không'}</dd>
+              {r.preservative_system.length > 0 && <><dt>Hệ bảo quản</dt><dd>{r.preservative_system.join(', ')}</dd></>}
+              {r.estimated_shelf_life_months != null && <><dt>Hạn dùng ước tính</dt><dd>{r.estimated_shelf_life_months} tháng</dd></>}
+              {r.storage_vi && <><dt>Bảo quản</dt><dd>{r.storage_vi}</dd></>}
+              {r.active_time_min != null && <><dt>Thời gian làm</dt><dd>~{r.active_time_min} phút</dd></>}
+              {r.cost_tier && <><dt>Chi phí</dt><dd>{label(COST, r.cost_tier)}</dd></>}
+              {r.skin_types.length > 0 && <><dt>Phù hợp</dt><dd>{r.skin_types.map((s) => label(SKIN, s)).join(', ')}</dd></>}
+              <dt>Thuần chay</dt><dd>{r.is_vegan ? 'Có' : 'Không'}</dd>
+              <dt>Tác giả</dt><dd>{r.author_display}</dd>
+              <dt>Phiên bản</dt><dd>{r.version}</dd>
+            </dl>
+            <p className="small" style={{ marginBottom: 0 }}>
+              <span className="stars">★</span>{' '}
+              {stats?.rating_count ? `${Number(stats.avg_stars).toFixed(1)} / 5 (${stats.rating_count} đánh giá)` : 'Chưa có đánh giá'}
+              {' · '}{stats?.make_count ?? 0} người đã làm thử
+            </p>
+          </div>
+
+          <div className="license" style={{ marginTop: '1rem' }}>
+            <strong>Giấy phép {LICENSE_NAME}.</strong> Bạn được tự do sao chép, chỉnh sửa và chia sẻ lại công thức này, kể cả
+            cho mục đích thương mại, miễn là ghi nguồn và chia sẻ bản phái sinh theo cùng giấy phép.{' '}
+            <a href={LICENSE_URL} rel="license">Xem giấy phép</a>
+            <div className="muted" style={{ marginTop: '0.4rem' }}>
+              Ghi nguồn: “{r.title_vi}” – {r.author_display}, OpenCosmetic, phiên bản {r.version}.
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section id="cong-dong">
+        <h2>Cộng đồng</h2>
+        {!published && <p className="muted">Bình luận, đánh giá và “đã làm thử” mở khi công thức được xuất bản.</p>}
+        {published && !user && (
+          <p><Link href={`/login?next=/recipes/${r.slug}`}>Đăng nhập</Link> để bình luận, đánh giá hoặc chia sẻ mẻ làm thử.</p>
+        )}
+
+        {published && user && (
+          <div className="layout-2">
+            <form action={rate} className="card">
+              <input type="hidden" name="slug" value={r.slug} />
+              <input type="hidden" name="recipe_id" value={r.id} />
+              <strong>Đánh giá của bạn</strong>
+              <div className="row" style={{ marginTop: '0.4rem' }}>
+                <select name="stars" defaultValue={String(myRating?.stars ?? 5)}>
+                  {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{'★'.repeat(n)} ({n})</option>)}
+                </select>
+                <button className="btn small" type="submit">Lưu</button>
+              </div>
+            </form>
+            <form action={logMake} className="card">
+              <input type="hidden" name="slug" value={r.slug} />
+              <input type="hidden" name="recipe_id" value={r.id} />
+              <strong>Tôi đã làm thử</strong>
+              <div className="row" style={{ marginTop: '0.4rem' }}>
+                <input name="batch_g" type="number" min={1} placeholder="Mẻ (g)" style={{ width: 100 }} />
+                <button className="btn small" type="submit">Ghi lại</button>
+              </div>
+              <textarea name="note" placeholder="Kết quả, mẹo, điều chỉnh (tùy chọn)" style={{ marginTop: '0.4rem', minHeight: 50 }} />
+            </form>
+          </div>
+        )}
+
+        {((makes ?? []) as unknown as M[]).length > 0 && (
+          <>
+            <h3>Mẻ làm thử gần đây</h3>
+            <ul className="small">
+              {((makes ?? []) as unknown as M[]).map((m) => (
+                <li key={m.id}>
+                  <strong>{m.author?.display_name ?? 'Thành viên'}</strong> · {m.made_on}
+                  {m.batch_g ? ` · ${m.batch_g} g` : ''}
+                  {m.note && <> – {m.note}</>}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        <h3>Bình luận</h3>
+        {((comments ?? []) as unknown as C[]).length === 0 && <p className="muted">Chưa có bình luận.</p>}
+        {((comments ?? []) as unknown as C[]).map((c) => (
+          <div key={c.id} className={`comment ${c.status === 'hidden' ? 'hidden' : ''}`}>
+            <div className="small">
+              <strong>{c.author?.display_name ?? 'Thành viên'}</strong>{' '}
+              <span className="muted">{new Date(c.created_at).toLocaleString('vi-VN')}</span>
+              {c.status === 'hidden' && <span className="muted"> · đã ẩn</span>}
+            </div>
+            <div style={{ whiteSpace: 'pre-wrap' }}>{c.body}</div>
+            <div className="row small">
+              {user?.id === c.user_id && (
+                <form action={deleteComment}>
+                  <input type="hidden" name="slug" value={r.slug} />
+                  <input type="hidden" name="id" value={c.id} />
+                  <button className="btn secondary small" type="submit">Xoá</button>
+                </form>
+              )}
+              {isStaff && (
+                <form action={moderateComment}>
+                  <input type="hidden" name="slug" value={r.slug} />
+                  <input type="hidden" name="id" value={c.id} />
+                  <input type="hidden" name="status" value={c.status === 'hidden' ? 'visible' : 'hidden'} />
+                  <button className="btn secondary small" type="submit">{c.status === 'hidden' ? 'Hiện lại' : 'Ẩn'}</button>
+                </form>
+              )}
+            </div>
+          </div>
+        ))}
+        {published && user && (
+          <form action={addComment} style={{ marginTop: '0.8rem' }}>
+            <input type="hidden" name="slug" value={r.slug} />
+            <input type="hidden" name="recipe_id" value={r.id} />
+            <textarea name="body" required maxLength={4000} placeholder="Chia sẻ câu hỏi hoặc kinh nghiệm của bạn…" />
+            <button className="btn" type="submit" style={{ marginTop: '0.4rem' }}>Gửi bình luận</button>
+          </form>
+        )}
+
+        {user && (
+          <details style={{ marginTop: '1.5rem' }}>
+            <summary>Đề xuất cảnh báo an toàn cho công thức này</summary>
+            <form action={proposeWarning} className="card" style={{ marginTop: '0.5rem' }}>
+              <input type="hidden" name="slug" value={r.slug} />
+              <input type="hidden" name="recipe_id" value={r.id} />
+              <div className="row">
+                <select name="severity" defaultValue="warning">
+                  {Object.entries(SEVERITY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                </select>
+                <select name="category" defaultValue="usage">
+                  {Object.entries(WARNING_CATEGORY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                </select>
+              </div>
+              <textarea name="text_vi" required minLength={10} placeholder="Mô tả rủi ro và cách phòng tránh, kèm nguồn nếu có" style={{ marginTop: '0.4rem' }} />
+              <p className="muted small">Đề xuất sẽ ở trạng thái chờ duyệt cho đến khi điều hành viên xem xét. Bạn không thể tự duyệt đề xuất của mình.</p>
+              <button className="btn small" type="submit">Gửi đề xuất</button>
+            </form>
+          </details>
+        )}
+      </section>
+    </article>
+  )
+}

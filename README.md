@@ -1,1 +1,143 @@
-# OpenCometic
+# OpenCosmetic – ứng dụng web (bản khởi đầu)
+
+Diễn đàn công thức mỹ phẩm nguồn mở: người dùng xem, quy đổi theo khối lượng mẻ, tải về (JSON hoặc bản in/PDF) và tự làm.
+Mọi cảnh báo an toàn phải được điều hành viên duyệt, và **công thức không thể xuất bản khi còn cảnh báo “Nguy hiểm” chưa duyệt**.
+
+- **Web:** Next.js 16 (App Router, Server Actions)
+- **Cơ sở dữ liệu, đăng nhập, phân quyền:** Supabase (PostgreSQL + Auth + Row Level Security)
+- **Triển khai:** Vercel
+- **Giấy phép:** mã nguồn MIT (`LICENSE`), công thức và cảnh báo CC BY-SA 4.0
+
+## Có gì trong bản này
+
+| Trang | Chức năng |
+|---|---|
+| `/` | Danh sách công thức đã xuất bản, tìm theo tên/nguyên liệu/INCI, lọc theo nhóm, độ khó, tag |
+| `/recipes/[slug]` | Cảnh báo an toàn, bảng thành phần có máy tính quy đổi gam theo mẻ, cách làm, dụng cụ, nhãn INCI, giấy phép và dòng ghi nguồn. Bình luận, đánh giá sao, “Tôi đã làm thử”, đề xuất cảnh báo mới |
+| `/recipes/[slug]/print` | Bản in có ô đánh dấu đã cân, dùng “In / Lưu PDF” của trình duyệt |
+| `/api/recipes/[slug]?batch=50` | Tải công thức dạng JSON, kèm giấy phép và dòng ghi nguồn |
+| `/api/export` | Tải toàn bộ công thức đã xuất bản trong một file |
+| `/admin` | Điều hành viên: duyệt/từ chối/yêu cầu sửa cảnh báo, xuất bản công thức, xem lịch sử kiểm duyệt. Quản trị viên: thêm phân vai trò |
+| `/login` | Đăng nhập bằng liên kết gửi qua email (không mật khẩu) |
+
+### Quy tắc kiểm duyệt (được cơ sở dữ liệu tự thi hành)
+
+- Mọi cảnh báo mới đều vào trạng thái `pending_review`, kể cả khi quản trị viên tạo. Không có đường tự động duyệt.
+- Chỉ `moderator` và `admin` được duyệt. Người tạo cảnh báo không thể tự duyệt cảnh báo của mình.
+- Sửa nội dung một cảnh báo đã duyệt sẽ đưa nó về `pending_review`.
+- Trigger `recipes_guard` chặn chuyển công thức sang `published` khi `recipe_publish_blockers()` còn phần tử, kể cả khi sửa thẳng bằng SQL.
+  Cảnh báo bị chặn gồm cảnh báo `danger` gắn với công thức hoặc với nguyên liệu trong công thức, đang ở `pending_review` hoặc `needs_changes`.
+  Cảnh báo đã `rejected` không còn chặn (điều hành viên đã kết luận nó không đúng).
+- Công khai chỉ thấy cảnh báo đã duyệt. Riêng cảnh báo nguy hiểm đang chờ duyệt vẫn hiện, kèm nhãn “Đang chờ kiểm duyệt”, để không giấu rủi ro.
+- Mọi lần chuyển trạng thái (cảnh báo, công thức, ẩn/hiện bình luận) được ghi vào `moderation_events`.
+- Chỉ admin được đổi vai trò người dùng.
+
+### Phân quyền
+
+| Vai trò | Được làm |
+|---|---|
+| Khách | Xem và tải công thức đã xuất bản, xem bình luận, đánh giá |
+| `member` | Thêm: bình luận, đánh giá, ghi “đã làm thử”, đề xuất cảnh báo, tạo công thức nháp và gửi duyệt (qua API, chưa có form) |
+| `moderator` | Thêm: duyệt cảnh báo và công thức, ẩn/hiện bình luận, xem bản nháp và lịch sử kiểm duyệt |
+| `admin` | Toàn quyền, gồm sửa dữ liệu tham chiếu và đổi vai trò |
+
+## Cấu trúc thư mục
+
+```
+supabase/migrations/20261211000000_init.sql   Bảng, trigger, hàm kiểm duyệt, RLS
+supabase/seed.sql                             Dữ liệu mẫu (sinh tự động, đừng sửa tay)
+scripts/generate_seed_sql.py                  Sinh seed.sql từ data/json/seed_all.json
+data/                                         Bộ dữ liệu gốc v1.1 (SCHEMA.md, JSON, CSV, JSON Schema)
+app/                                          Các trang Next.js
+lib/recipes.ts                                Đọc công thức đầy đủ và định dạng tải về
+lib/supabase/                                 Supabase client cho server và proxy
+proxy.ts                                      Làm mới phiên đăng nhập ở mỗi request
+```
+
+## 1. Tạo dự án Supabase
+
+1. Đăng ký tại <https://supabase.com>, tạo một project mới (gói Free là đủ). Chọn region gần người dùng, ví dụ Singapore.
+2. Vào **SQL Editor**, mở file `supabase/migrations/20261211000000_init.sql`, dán toàn bộ và bấm **Run**.
+3. Mở tiếp `supabase/seed.sql`, dán và **Run**. Bạn sẽ có 8 công thức, 26 nguyên liệu, 23 cảnh báo, tất cả ở trạng thái chờ duyệt.
+
+Cách khác, dùng Supabase CLI:
+
+```bash
+npx supabase login
+npx supabase init            # giữ nguyên thư mục supabase/ đã có
+npx supabase link --project-ref <mã-project>
+npx supabase db push         # chạy migration
+psql "<connection string>" -f supabase/seed.sql
+```
+
+### Cấu hình đăng nhập
+
+Trong **Authentication → URL Configuration**:
+
+- **Site URL:** `http://localhost:3000` khi phát triển, đổi thành địa chỉ thật sau khi triển khai.
+- **Redirect URLs:** thêm `http://localhost:3000/auth/callback` và `https://<tên-miền-của-bạn>/auth/callback`.
+
+Dịch vụ email có sẵn của Supabase chỉ dùng để thử nghiệm: giới hạn rất ít email mỗi giờ và có thể chỉ gửi tới thành viên trong tổ chức Supabase của bạn.
+Trước khi mời người dùng thật, hãy cấu hình SMTP riêng trong **Authentication → Emails → SMTP Settings** (ví dụ Resend, Brevo, Amazon SES).
+
+### Tự cấp quyền quản trị
+
+Đăng nhập vào trang web một lần để tài khoản được tạo, rồi chạy trong SQL Editor:
+
+```sql
+update public.profiles set role = 'admin'
+where id = (select id from auth.users where email = 'email-cua-ban@example.com');
+```
+
+Sau đó vào `/admin` để cấp vai trò `moderator` cho người khác.
+
+## 2. Chạy trên máy
+
+Cần Node.js 20.9 trở lên.
+
+```bash
+cp .env.example .env.local     # điền URL và publishable key trong Supabase → Project Settings → API
+npm install
+npm run dev                    # mở http://localhost:3000
+```
+
+Lúc đầu trang chủ trống vì chưa có công thức nào được xuất bản. Đây là đúng thiết kế.
+
+## 3. Quy trình duyệt lần đầu
+
+1. Vào `/admin` → mục **Cảnh báo an toàn**. Đọc từng cảnh báo (nguy hiểm xếp trước) và bấm **Duyệt**, **Cần sửa** hoặc **Từ chối**.
+   Dữ liệu mẫu do “Nhóm biên tập” tạo, nên tài khoản của bạn duyệt được.
+2. Ở mục **Công thức**, cột “Cảnh báo chặn xuất bản” cho biết còn cảnh báo nào. Khi cột này báo “Không còn”, nút **Xuất bản** sẽ bật.
+3. Công thức đã xuất bản hiện trên trang chủ, mở bình luận, đánh giá và “đã làm thử”.
+
+Lưu ý: dữ liệu mẫu chưa qua kiểm nghiệm vi sinh hay độ ổn định, và giới hạn ASEAN đối chiếu theo rev.12 (2012). Nên kiểm tra bản sửa đổi mới nhất trước khi duyệt.
+
+## 4. Triển khai lên Vercel
+
+1. Đẩy thư mục này lên một repo GitHub.
+2. Trên <https://vercel.com>: **Add New → Project**, chọn repo. Vercel tự nhận Next.js.
+3. Thêm biến môi trường: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, và `NEXT_PUBLIC_SITE_URL` (ví dụ `https://opencosmetic.vercel.app`).
+4. Bấm **Deploy**. Sau đó quay lại Supabase cập nhật **Site URL** và **Redirect URLs** theo tên miền mới.
+
+Gói Free của Supabase tạm dừng project sau khoảng một tuần không có truy cập; vào dashboard để bật lại, hoặc nâng gói khi có người dùng thường xuyên.
+
+## 5. Cập nhật dữ liệu mẫu
+
+Bộ dữ liệu gốc nằm trong thư mục `data/` (schema, JSON, CSV, JSON Schema, script kiểm tra). Khi dữ liệu thay đổi:
+
+```bash
+python3 data/tools/build_seed.py data data/schema/      # kiểm tra và sinh lại JSON/CSV (cần pip install jsonschema)
+npm run seed:sql                                                                                           # sinh lại supabase/seed.sql
+```
+
+`seed.sql` chạy lại được nhiều lần: bản ghi đã có được giữ nguyên, riêng thành phần công thức được nạp lại.
+Seed không bao giờ đưa công thức vào thẳng trạng thái `published`.
+
+## 6. Việc nên làm tiếp
+
+- Form tạo và sửa công thức trên web cho thành viên (cơ sở dữ liệu và RLS đã hỗ trợ, chưa có giao diện).
+- Đưa các quy tắc kiểm tra trong `tools/build_seed.py` (tổng 100%, chất bảo quản, pH, giới hạn EU/ASEAN) vào hàm SQL hoặc server action, để chạy khi thành viên gửi công thức.
+- Phái sinh công thức theo CC BY-SA (`recipe_forks`) và lịch sử phiên bản.
+- Chống spam: giới hạn tần suất bình luận, CAPTCHA khi đăng ký (Supabase hỗ trợ hCaptcha/Turnstile).
+- Đồng bộ công thức đã xuất bản ra một repo GitHub để mọi người gửi đề xuất sửa bằng pull request.
+- Nếu cần thảo luận rộng ngoài trang công thức, gắn thêm Discourse.

@@ -1,0 +1,15 @@
+﻿id,name_vi,name_en,category,note
+eq_scale,"Cân điện tử (độ chính xác 0,01 g)",Digital scale 0.01 g,measuring,"Luôn cân theo khối lượng (g), không đong theo thể tích."
+eq_beaker,Cốc thủy tinh chịu nhiệt,Heat-resistant glass beaker,container,
+eq_water_bath,Nồi cách thủy,Water bath / double boiler,heating,
+eq_thermometer,Nhiệt kế (0–100 °C),Thermometer,measuring,
+eq_stick_blender,Máy xay cầm tay,Stick blender,mixing,
+eq_hand_mixer,Máy đánh trứng cầm tay,Hand mixer,mixing,
+eq_spatula,Đũa khuấy / spatula silicone,Spatula,mixing,
+eq_ph_meter,Bút đo pH (hoặc giấy pH dải hẹp),pH meter or narrow-range strips,measuring,Bắt buộc với công thức có nước; đo trên mẫu pha loãng 10% nếu sản phẩm đặc.
+eq_pipette,Pipet nhỏ giọt,Dropper pipette,measuring,
+eq_gloves,Găng tay nitrile,Nitrile gloves,safety,
+eq_goggles,Kính bảo hộ,Safety goggles,safety,
+eq_mask,Khẩu trang,Dust mask,safety,"Khi cân bột mịn (xanthan, BTMS)."
+eq_ethanol70,Cồn 70% để sát khuẩn dụng cụ,70% ethanol for sanitising,hygiene,
+eq_jars,Hũ/chai đựng đã sát khuẩn,Sanitised jars/bottles,packaging,Ưu tiên chai bơm/tuýp cho sản phẩm có nước để giảm nhiễm khuẩn.

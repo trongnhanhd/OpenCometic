@@ -1,0 +1,396 @@
+[
+  {
+    "id": "wrn_g_patch_test",
+    "scope": "global",
+    "target_id": null,
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Thử trên vùng da nhỏ (khuỷu tay trong) 24–48 giờ trước khi dùng. Ngưng dùng nếu đỏ, ngứa, rát.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_g_hygiene",
+    "scope": "global",
+    "target_id": null,
+    "severity": "warning",
+    "category": "hygiene",
+    "text_vi": "Sát khuẩn dụng cụ và bề mặt; đeo găng tay. Mỹ phẩm tự làm có thể nhiễm vi sinh nếu không vệ sinh tốt.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_g_weigh",
+    "scope": "global",
+    "target_id": null,
+    "severity": "info",
+    "category": "process",
+    "text_vi": "Luôn cân nguyên liệu theo gam bằng cân 0,01 g; không thay thế bằng thìa/cốc đong.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_g_no_medical",
+    "scope": "global",
+    "target_id": null,
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Công thức chỉ mang tính chia sẻ cộng đồng, không phải tư vấn y khoa. Phụ nữ mang thai, trẻ em và người có bệnh da nên hỏi ý kiến bác sĩ.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_g_selling",
+    "scope": "global",
+    "target_id": null,
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Muốn bán sản phẩm tại Việt Nam cần công bố mỹ phẩm theo Thông tư 06/2011/TT-BYT và các văn bản sửa đổi.",
+    "source_ids": [
+      "src_vn_tt06"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_almond",
+    "scope": "ingredient",
+    "target_id": "ing_almond",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Dầu hạnh nhân có nguồn gốc hạt cây: người dị ứng hạt không nên dùng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_phenoxy",
+    "scope": "ingredient",
+    "target_id": "ing_phenoxyethanol",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Phenoxyethanol tối đa 1,0% trong sản phẩm hoàn chỉnh.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_benzoate",
+    "scope": "ingredient",
+    "target_id": "ing_sodium_benzoate",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Natri benzoat: tối đa 0,5% (tính theo axit) với sản phẩm lưu trên da, 2,5% với sản phẩm rửa trôi; chỉ hiệu quả ở pH ≤ 5,5.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sorbate",
+    "scope": "ingredient",
+    "target_id": "ing_potassium_sorbate",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Kali sorbat: tối đa 0,6% (tính theo axit sorbic); chỉ hiệu quả ở pH ≤ 5,5.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_lavender",
+    "scope": "ingredient",
+    "target_id": "ing_lavender_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu oải hương chứa linalool, limonene: có thể gây dị ứng; phải ghi trên nhãn khi vượt 0,01% (rửa trôi) hoặc 0,001% (lưu trên da).",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_btms",
+    "scope": "ingredient",
+    "target_id": "ing_btms50_blend",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Tránh hít bụi hạt BTMS và tránh dây vào mắt; đeo khẩu trang và kính khi cân.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tocopherol",
+    "scope": "ingredient",
+    "target_id": "ing_tocopherol",
+    "severity": "info",
+    "category": "misconception",
+    "text_vi": "Vitamin E chỉ chống ôi dầu, không thay thế chất bảo quản cho sản phẩm có nước.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r_lip_hot",
+    "scope": "recipe",
+    "target_id": "rcp_lip_balm",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Sáp nóng chảy có thể gây bỏng: không để trẻ em thao tác, không đun trực tiếp trên lửa.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r_butter_water",
+    "scope": "recipe",
+    "target_id": "rcp_whipped_body_butter",
+    "severity": "info",
+    "category": "storage",
+    "text_vi": "Sản phẩm khan: giữ khô, không để nước lọt vào hũ (dùng tay khô hoặc thìa).",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r_lotion_preserve",
+    "scope": "recipe",
+    "target_id": "rcp_body_lotion",
+    "severity": "danger",
+    "category": "preservation",
+    "text_vi": "Có nước: BẮT BUỘC dùng chất bảo quản phổ rộng và kiểm tra pH. Không bỏ bước bảo quản. Hủy nếu có mùi lạ, đổi màu, mốc, tách lớp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r_aloe_ph",
+    "scope": "recipe",
+    "target_id": "rcp_aloe_gel",
+    "severity": "danger",
+    "category": "preservation",
+    "text_vi": "Hệ bảo quản benzoat/sorbat mất tác dụng nếu pH > 5,5: bắt buộc đo pH. Bảo quản mát, dùng trong 3 tháng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r_toner_eye",
+    "scope": "recipe",
+    "target_id": "rcp_niacinamide_toner",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Tránh vùng mắt. Niacinamide có thể gây ửng đỏ tạm thời ở da nhạy cảm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r_wash_eye",
+    "scope": "recipe",
+    "target_id": "rcp_gentle_body_wash",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Chất hoạt động bề mặt gây cay mắt; nếu dính mắt, rửa ngay bằng nhiều nước. Decyl glucoside nguyên chất có tính kiềm: đeo kính và găng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r_cond_eye",
+    "scope": "recipe",
+    "target_id": "rcp_hair_conditioner",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Tránh dây vào mắt; xả sạch sau khi dùng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r_toner_preserve",
+    "scope": "recipe",
+    "target_id": "rcp_niacinamide_toner",
+    "severity": "danger",
+    "category": "preservation",
+    "text_vi": "Có nước: bắt buộc giữ hệ bảo quản và đo pH. Hủy nếu đục, có mùi lạ hoặc cặn lạ.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r_wash_preserve",
+    "scope": "recipe",
+    "target_id": "rcp_gentle_body_wash",
+    "severity": "danger",
+    "category": "preservation",
+    "text_vi": "Có nước: bắt buộc đo pH ≤ 5,5 để benzoat/sorbat có tác dụng. Không pha loãng thêm nước sau khi đóng chai.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r_cond_preserve",
+    "scope": "recipe",
+    "target_id": "rcp_hair_conditioner",
+    "severity": "danger",
+    "category": "preservation",
+    "text_vi": "Có nước: bắt buộc dùng chất bảo quản. Không để chai mở trong phòng tắm; hủy nếu tách lớp hoặc có mùi lạ.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r_scrub",
+    "scope": "recipe",
+    "target_id": "rcp_sugar_scrub",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Không dùng cho mặt, da trầy xước hoặc vừa cạo. Dầu làm sàn nhà tắm trơn trượt: cẩn thận khi đứng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  }
+]

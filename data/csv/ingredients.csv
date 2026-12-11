@@ -1,0 +1,27 @@
+﻿id,name_vi,name_en,inci_name,is_blend,inci_components,functions,phase_hint,typical_min_pct,typical_max_pct,allergens,origin,is_vegan,notes,source_ids
+ing_aqua,Nước cất / nước khử ion,Distilled water,Aqua,False,Aqua,solvent,water,,,,mineral,True,,src_cosing
+ing_glycerin,Glycerin,Glycerin,Glycerin,False,Glycerin,humectant,water,1,5,,plant,True,,src_cosing | src_cir_glycerin
+ing_xanthan,Gôm xanthan,Xanthan gum,Xanthan Gum,False,Xanthan Gum,thickener,water,0.1,1.5,,fermented,True,Phân tán trong glycerin trước khi cho vào nước để tránh vón cục.,src_cosing
+ing_shea,Bơ hạt mỡ (shea),Shea butter,Butyrospermum Parkii Butter,False,Butyrospermum Parkii Butter,butter | emollient,oil,2,100,,plant,True,,src_cosing
+ing_beeswax,Sáp ong,Beeswax,Cera Alba,False,Cera Alba,wax | thickener,oil,2,30,,animal,False,Không phù hợp công thức thuần chay.,src_cosing
+ing_coconut,Dầu dừa,Coconut oil,Cocos Nucifera Oil,False,Cocos Nucifera Oil,emollient,oil,1,100,,plant,True,,src_cosing
+ing_jojoba,Dầu jojoba,Jojoba oil,Simmondsia Chinensis Seed Oil,False,Simmondsia Chinensis Seed Oil,emollient,oil,1,100,,plant,True,,src_cosing
+ing_almond,Dầu hạnh nhân ngọt,Sweet almond oil,Prunus Amygdalus Dulcis Oil,False,Prunus Amygdalus Dulcis Oil,emollient,oil,1,100,tree_nut,plant,True,Nguồn gốc hạt cây: cảnh báo người dị ứng hạt.,src_cosing
+ing_sunflower,Dầu hướng dương,Sunflower seed oil,Helianthus Annuus Seed Oil,False,Helianthus Annuus Seed Oil,emollient,oil,1,100,,plant,True,,src_cosing
+ing_tocopherol,Vitamin E (tocopherol),Tocopherol,Tocopherol,False,Tocopherol,antioxidant,oil,0.1,1,,plant_or_synthetic,True,Chống ôi dầu; KHÔNG phải chất bảo quản chống vi sinh.,src_cosing
+ing_cetearyl_alcohol,Cồn béo cetearyl,Cetearyl alcohol,Cetearyl Alcohol,False,Cetearyl Alcohol,co_emulsifier | thickener,oil,1,5,,plant_derived_modified,True,"Cồn béo dạng sáp, không gây khô da như cồn ethanol.",src_cosing
+ing_olivate_blend,Chất nhũ hóa gốc ô liu,Olive-derived emulsifier blend,Cetearyl Olivate (and) Sorbitan Olivate,True,Cetearyl Olivate | Sorbitan Olivate,emulsifier,oil,2,8,,plant_derived_modified,True,,src_cosing
+ing_btms50_blend,Chất dưỡng tóc BTMS-50,Conditioning emulsifier (BTMS-50 type),Behentrimonium Methosulfate (and) Cetyl Alcohol (and) Butylene Glycol,True,Behentrimonium Methosulfate | Cetyl Alcohol | Butylene Glycol,emulsifier | conditioning,oil,2,8,,plant_derived_modified,True,"Chất cation; tránh hít bụi hạt, tránh dây vào mắt.",src_cosing
+ing_phenoxyethanol,Phenoxyethanol,Phenoxyethanol,Phenoxyethanol,False,Phenoxyethanol,preservative,cool_down,0.5,1.0,,synthetic,True,,src_cosing | src_eu_annex_v | src_asean_annex_vi
+ing_ehg,Ethylhexylglycerin,Ethylhexylglycerin,Ethylhexylglycerin,False,Ethylhexylglycerin,preservative_booster,cool_down,0.05,0.5,,synthetic,True,,src_cosing
+ing_sodium_benzoate,Natri benzoat,Sodium benzoate,Sodium Benzoate,False,Sodium Benzoate,preservative,water,0.2,0.5,,synthetic,True,"Chỉ hiệu quả ở pH ≤ 5,5.",src_cosing | src_eu_annex_v | src_asean_annex_vi
+ing_potassium_sorbate,Kali sorbat,Potassium sorbate,Potassium Sorbate,False,Potassium Sorbate,preservative,water,0.1,0.6,,synthetic,True,"Chỉ hiệu quả ở pH ≤ 5,5.",src_cosing | src_eu_annex_v | src_asean_annex_vi
+ing_citric_acid,Axit citric,Citric acid,Citric Acid,False,Citric Acid,ph_adjuster,cool_down,,,,fermented,True,Pha dung dịch 10–20% để chỉnh pH từng giọt.,src_cosing
+ing_aloe,Nước ép lá lô hội,Aloe vera leaf juice,Aloe Barbadensis Leaf Juice,False,Aloe Barbadensis Leaf Juice,botanical_extract | humectant,water,5,99,,plant,True,Hàng thương mại thường đã có chất bảo quản; ghi rõ khi nhập.,src_cosing
+ing_panthenol,Panthenol (pro-vitamin B5),Panthenol,Panthenol,False,Panthenol,active | humectant,water,0.5,5,,synthetic,True,,src_cosing
+ing_niacinamide,Niacinamide (vitamin B3),Niacinamide,Niacinamide,False,Niacinamide,active,water,2,5,,synthetic,True,,src_cosing
+ing_decyl_glucoside,Decyl glucoside,Decyl glucoside,Decyl Glucoside,False,Decyl Glucoside,surfactant,water,5,30,,plant_derived_modified,True,"Dạng cung cấp ~50% hoạt chất, pH kiềm (~11–12); cần hạ pH.",src_cosing
+ing_capb,Cocamidopropyl betaine,Cocamidopropyl betaine,Cocamidopropyl Betaine,False,Cocamidopropyl Betaine,surfactant,water,3,20,,plant_derived_modified,True,Dạng cung cấp ~30% hoạt chất.,src_cosing
+ing_sucrose,Đường mía,Sugar,Sucrose,False,Sucrose,exfoliant,solid,20,70,,plant,True,,src_cosing
+ing_witch_hazel,Nước cây phỉ (witch hazel),Witch hazel water,Hamamelis Virginiana Water,False,Hamamelis Virginiana Water,botanical_extract,water,5,50,,plant,True,Một số sản phẩm thương mại chứa cồn ethanol; kiểm tra nhãn.,src_cosing
+ing_lavender_oil,Tinh dầu oải hương,Lavender oil,Lavandula Angustifolia Oil,False,Lavandula Angustifolia Oil,fragrance,cool_down,0.1,0.5,linalool | limonene | fragrance,plant,True,Chứa linalool/limonene: phải ghi nhãn chất gây dị ứng theo ngưỡng.,src_cosing | src_eu_allergens

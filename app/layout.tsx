@@ -1,0 +1,54 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import './globals.css'
+import { getViewer } from '@/lib/supabase/server'
+import { LICENSE_NAME, LICENSE_URL } from '@/lib/labels'
+import { SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
+
+export const metadata: Metadata = {
+  title: { default: 'OpenCosmetic – Công thức mỹ phẩm nguồn mở', template: '%s · OpenCosmetic' },
+  description: 'Cộng đồng chia sẻ công thức mỹ phẩm tự làm, có cảnh báo an toàn được kiểm duyệt. Giấy phép CC BY-SA 4.0.',
+}
+
+async function Nav() {
+  // Chưa cấu hình Supabase (vd. lần build đầu): hiện menu tối thiểu
+  const viewer = SUPABASE_URL && SUPABASE_KEY ? await getViewer() : null
+  return (
+    <nav>
+      <Link href="/">Công thức</Link>
+      <Link href="/about">Giới thiệu &amp; giấy phép</Link>
+      {viewer?.isStaff && <Link href="/admin">Kiểm duyệt</Link>}
+      {viewer?.user ? (
+        <form action="/auth/signout" method="post" className="row">
+          <span className="muted small">{viewer.profile?.display_name}</span>
+          <button className="btn secondary small" type="submit">Đăng xuất</button>
+        </form>
+      ) : (
+        <Link className="btn small" href="/login">Đăng nhập</Link>
+      )}
+    </nav>
+  )
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="vi">
+      <body>
+        <header className="site">
+          <div className="container">
+            <Link href="/" className="brand">🌿 OpenCosmetic</Link>
+            <Nav />
+          </div>
+        </header>
+        <main className="container">{children}</main>
+        <footer className="site">
+          <div className="container">
+            Công thức trên trang được chia sẻ theo giấy phép{' '}
+            <a href={LICENSE_URL} rel="license">{LICENSE_NAME}</a>. Công thức chưa qua kiểm nghiệm vi sinh hay độ ổn định;
+            hãy đọc kỹ cảnh báo an toàn trước khi làm. · <a href="/api/export">Tải toàn bộ dữ liệu (JSON)</a>
+          </div>
+        </footer>
+      </body>
+    </html>
+  )
+}

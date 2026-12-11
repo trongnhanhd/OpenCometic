@@ -1,0 +1,43 @@
+﻿recipe_id,step_no,text_vi
+rcp_lip_balm,1,Sát khuẩn dụng cụ bằng cồn 70% và để khô hoàn toàn.
+rcp_lip_balm,2,"Cân pha A vào cốc thủy tinh, đun cách thủy đến khi tan hết (~70 °C)."
+rcp_lip_balm,3,"Nhấc khỏi bếp, để hạ còn ~60 °C rồi thêm pha B, khuấy đều."
+rcp_lip_balm,4,"Rót nhanh vào tuýp/hũ, để đông ở nhiệt độ phòng rồi mới đậy nắp."
+rcp_whipped_body_butter,1,Sát khuẩn dụng cụ.
+rcp_whipped_body_butter,2,"Đun chảy pha A cách thủy, giữ ~70 °C khoảng 15 phút để giảm hiện tượng lợn cợn của bơ shea."
+rcp_whipped_body_butter,3,Làm nguội nhanh trong tủ lạnh đến khi hỗn hợp đặc lại nhưng chưa cứng hẳn.
+rcp_whipped_body_butter,4,"Thêm pha B, đánh bông bằng máy đánh trứng 5–10 phút."
+rcp_whipped_body_butter,5,"Cho vào hũ khô, đậy kín."
+rcp_body_lotion,1,Sát khuẩn toàn bộ dụng cụ.
+rcp_body_lotion,2,"Phân tán xanthan trong glycerin, rồi cho vào nước cùng panthenol (pha A)."
+rcp_body_lotion,3,"Đun riêng pha A và pha B cách thủy đến 70–75 °C, giữ 20 phút."
+rcp_body_lotion,4,"Đổ pha B vào pha A, xay bằng máy xay cầm tay 1–2 phút."
+rcp_body_lotion,5,Khuấy nhẹ trong lúc nguội; dưới 40 °C thêm pha C (trừ axit citric).
+rcp_body_lotion,6,"Đo pH; nhỏ dung dịch axit citric từng giọt đến pH 5,0–6,0."
+rcp_body_lotion,7,"Cân lại, bù nước bay hơi đến đủ khối lượng, khuấy đều rồi đóng chai bơm."
+rcp_aloe_gel,1,Sát khuẩn dụng cụ.
+rcp_aloe_gel,2,"Hòa tan natri benzoat, kali sorbat và panthenol trong nước."
+rcp_aloe_gel,3,Thêm nước lô hội.
+rcp_aloe_gel,4,"Phân tán xanthan trong glycerin, đổ vào và khuấy đến khi thành gel trong."
+rcp_aloe_gel,5,"Đo pH, chỉnh bằng axit citric đến 4,5–5,0 (bắt buộc để chất bảo quản có hiệu lực)."
+rcp_aloe_gel,6,Đóng vào chai bơm hoặc tuýp; ghi ngày sản xuất.
+rcp_niacinamide_toner,1,Sát khuẩn dụng cụ.
+rcp_niacinamide_toner,2,"Hòa tan niacinamide, glycerin, panthenol trong nước, thêm nước cây phỉ."
+rcp_niacinamide_toner,3,"Thêm phenoxyethanol và ethylhexylglycerin, khuấy kỹ đến khi tan hoàn toàn."
+rcp_niacinamide_toner,4,"Đo và chỉnh pH về 5,5–6,5."
+rcp_niacinamide_toner,5,Đóng chai xịt/chai nắp nhỏ giọt đã sát khuẩn.
+rcp_gentle_body_wash,1,Sát khuẩn dụng cụ.
+rcp_gentle_body_wash,2,Hòa tan chất bảo quản (pha A) trong nước.
+rcp_gentle_body_wash,3,"Thêm pha B, khuấy chậm để tránh tạo bọt."
+rcp_gentle_body_wash,4,"Phân tán xanthan trong glycerin (pha C) rồi đổ vào, khuấy đến khi đặc đều."
+rcp_gentle_body_wash,5,"Đo pH (decyl glucoside có tính kiềm), nhỏ axit citric đến pH 5,0–5,5."
+rcp_gentle_body_wash,6,"Thêm tinh dầu nếu dùng, khuấy nhẹ, để yên cho tan bọt rồi đóng chai."
+rcp_hair_conditioner,1,Sát khuẩn dụng cụ.
+rcp_hair_conditioner,2,Đun riêng pha A và pha B đến 70–75 °C (đeo khẩu trang khi cân BTMS dạng hạt).
+rcp_hair_conditioner,3,"Đổ pha B vào pha A, xay 1–2 phút."
+rcp_hair_conditioner,4,Khuấy trong lúc nguội; dưới 40 °C thêm pha C.
+rcp_hair_conditioner,5,"Đo và chỉnh pH 4,0–5,0, bù nước bay hơi, đóng chai."
+rcp_sugar_scrub,1,Sát khuẩn và lau khô dụng cụ.
+rcp_sugar_scrub,2,Làm mềm dầu dừa (nếu đông) rồi trộn với dầu hướng dương và vitamin E.
+rcp_sugar_scrub,3,Trộn đều với đường.
+rcp_sugar_scrub,4,"Cho vào hũ khô, đậy kín; dùng thìa khô để lấy sản phẩm."

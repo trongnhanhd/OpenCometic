@@ -1,0 +1,102 @@
+import Link from 'next/link'
+import { getViewer } from '@/lib/supabase/server'
+import { CATEGORY, DIFFICULTY, PRODUCT_TYPE, label } from '@/lib/labels'
+
+export const dynamic = 'force-dynamic'
+
+type Search = { q?: string; category?: string; tag?: string; difficulty?: string }
+
+export default async function Home({ searchParams }: { searchParams: Promise<Search> }) {
+  const sp = await searchParams
+  const { supabase, isStaff } = await getViewer()
+
+  let query = supabase
+    .from('recipes')
+    .select(
+      'id, slug, title_vi, title_en, description_vi, category, product_type, difficulty, allergen_flags' +
+        (sp.tag ? ', recipe_tags!inner(tag_id)' : ''),
+    )
+    .eq('status', 'published')
+    .order('title_vi')
+  if (sp.q) query = query.ilike('search_text', `%${sp.q.toLowerCase().replace(/[%_,()]/g, ' ')}%`)
+  if (sp.category) query = query.eq('category', sp.category)
+  if (sp.difficulty) query = query.eq('difficulty', sp.difficulty)
+  if (sp.tag) query = query.eq('recipe_tags.tag_id', sp.tag)
+
+  const [{ data: recipes, error }, { data: tags }] = await Promise.all([
+    query,
+    supabase.from('tags').select('id, label_vi, group').order('group'),
+  ])
+
+  type Row = {
+    id: string; slug: string; title_vi: string; title_en: string | null; description_vi: string | null
+    category: string; product_type: string; difficulty: string; allergen_flags: string[]
+  }
+  type Stat = { recipe_id: string; avg_stars: number | null; rating_count: number; make_count: number }
+  const rows = (recipes ?? []) as unknown as Row[]
+  const { data: statRows } = rows.length
+    ? await supabase.from('recipe_stats').select('recipe_id, avg_stars, rating_count, make_count').in('recipe_id', rows.map((r) => r.id))
+    : { data: [] as Stat[] }
+  const stats = new Map(((statRows ?? []) as Stat[]).map((s) => [s.recipe_id, s]))
+
+  return (
+    <>
+      <h1>Công thức mỹ phẩm nguồn mở</h1>
+      <p className="muted">
+        Xem, tải về và tự làm. Mọi công thức đều kèm cảnh báo an toàn do điều hành viên kiểm duyệt, và được chia sẻ theo
+        giấy phép CC BY-SA 4.0.
+      </p>
+
+      <form className="filters" method="get">
+        <input name="q" placeholder="Tìm theo tên, nguyên liệu, INCI…" defaultValue={sp.q ?? ''} style={{ flex: '1 1 240px' }} />
+        <select name="category" defaultValue={sp.category ?? ''}>
+          <option value="">Mọi nhóm</option>
+          {Object.entries(CATEGORY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+        <select name="difficulty" defaultValue={sp.difficulty ?? ''}>
+          <option value="">Mọi độ khó</option>
+          {Object.entries(DIFFICULTY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+        <select name="tag" defaultValue={sp.tag ?? ''}>
+          <option value="">Mọi tag</option>
+          {(tags ?? []).map((t) => <option key={t.id} value={t.id}>{t.label_vi}</option>)}
+        </select>
+        <button className="btn" type="submit">Lọc</button>
+      </form>
+
+      {error && <p className="error">Không tải được danh sách: {error.message}</p>}
+
+      {!error && rows.length === 0 && (
+        <div className="notice">
+          Chưa có công thức nào được xuất bản{sp.q || sp.category || sp.tag || sp.difficulty ? ' khớp bộ lọc' : ''}.
+          {isStaff && (
+            <> Vào <Link href="/admin">trang kiểm duyệt</Link> để duyệt cảnh báo và xuất bản công thức.</>
+          )}
+        </div>
+      )}
+
+      <div className="grid">
+        {rows.map((r) => {
+          const s = stats.get(r.id)
+          return (
+            <article className="card" key={r.id}>
+              <h3><Link className="title" href={`/recipes/${r.slug}`}>{r.title_vi}</Link></h3>
+              {r.title_en && <div className="muted small">{r.title_en}</div>}
+              <div className="chips">
+                <span className="chip">{label(CATEGORY, r.category)}</span>
+                <span className="chip">{label(DIFFICULTY, r.difficulty)}</span>
+                <span className="chip">{label(PRODUCT_TYPE, r.product_type)}</span>
+                {r.allergen_flags.map((a) => <span key={a} className="chip danger">Dị ứng: {a}</span>)}
+              </div>
+              {r.description_vi && <p className="small" style={{ margin: '0.3rem 0' }}>{r.description_vi}</p>}
+              <div className="muted small">
+                {s?.rating_count ? <><span className="stars">★</span> {Number(s.avg_stars).toFixed(1)} ({s.rating_count}) · </> : null}
+                {s?.make_count ?? 0} người đã làm thử
+              </div>
+            </article>
+          )
+        })}
+      </div>
+    </>
+  )
+}

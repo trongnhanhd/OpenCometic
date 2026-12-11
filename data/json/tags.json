@@ -1,0 +1,77 @@
+[
+  {
+    "id": "anhydrous",
+    "label_vi": "Không chứa nước",
+    "group": "format"
+  },
+  {
+    "id": "emulsion",
+    "label_vi": "Nhũ tương",
+    "group": "format"
+  },
+  {
+    "id": "gel",
+    "label_vi": "Gel",
+    "group": "format"
+  },
+  {
+    "id": "toner",
+    "label_vi": "Nước cân bằng",
+    "group": "format"
+  },
+  {
+    "id": "surfactant",
+    "label_vi": "Có chất làm sạch",
+    "group": "format"
+  },
+  {
+    "id": "hair",
+    "label_vi": "Tóc",
+    "group": "area"
+  },
+  {
+    "id": "body_only",
+    "label_vi": "Chỉ dùng cho cơ thể",
+    "group": "area"
+  },
+  {
+    "id": "beginner",
+    "label_vi": "Cho người mới",
+    "group": "level"
+  },
+  {
+    "id": "contains_water",
+    "label_vi": "Có nước",
+    "group": "safety"
+  },
+  {
+    "id": "preserved",
+    "label_vi": "Có chất bảo quản",
+    "group": "safety"
+  },
+  {
+    "id": "no_preservative_needed",
+    "label_vi": "Không cần chất bảo quản",
+    "group": "safety"
+  },
+  {
+    "id": "cold_process",
+    "label_vi": "Không cần đun",
+    "group": "process"
+  },
+  {
+    "id": "vegan",
+    "label_vi": "Thuần chay",
+    "group": "diet"
+  },
+  {
+    "id": "nut_free",
+    "label_vi": "Không có hạt cây",
+    "group": "allergy"
+  },
+  {
+    "id": "fragrance_free",
+    "label_vi": "Không hương liệu",
+    "group": "allergy"
+  }
+]

@@ -1,0 +1,41 @@
+'use server'
+
+import { revalidatePath } from 'next/cache'
+import { redirect } from 'next/navigation'
+import { createClient } from '@/lib/supabase/server'
+
+const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
+
+function done(error: { message: string } | null, ok: string, hash = ''): never {
+  revalidatePath('/admin')
+  revalidatePath('/')
+  redirect('/admin?' + new URLSearchParams(error ? { err: error.message } : { ok }).toString() + hash)
+}
+
+export async function reviewWarning(form: FormData) {
+  const supabase = await createClient()
+  const status = str(form, 'status')
+  const { error } = await supabase.rpc('review_warning', {
+    p_id: str(form, 'id'),
+    p_status: status,
+    p_note: str(form, 'note') || null,
+  })
+  done(error, `Đã chuyển cảnh báo ${str(form, 'id')} sang “${status}”.`, '#canh-bao')
+}
+
+export async function setRecipeStatus(form: FormData) {
+  const supabase = await createClient()
+  const status = str(form, 'status')
+  const { error } = await supabase.rpc('set_recipe_status', {
+    p_id: str(form, 'id'),
+    p_status: status,
+    p_note: str(form, 'note') || null,
+  })
+  done(error, `Đã chuyển công thức ${str(form, 'id')} sang “${status}”.`, '#cong-thuc')
+}
+
+export async function setRole(form: FormData) {
+  const supabase = await createClient()
+  const { error } = await supabase.from('profiles').update({ role: str(form, 'role') }).eq('id', str(form, 'id'))
+  done(error, 'Đã cập nhật vai trò.', '#thanh-vien')
+}
