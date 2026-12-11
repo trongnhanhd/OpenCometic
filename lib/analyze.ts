@@ -231,7 +231,114 @@ export type EuRule = {
   labelling_allergen: boolean
 }
 export type EuEval = { rule: EuRule; status: 'ok' | 'exceeds' | 'not_allowed' | 'info' | 'purpose' | 'prohibited' }
-export type CatalogHit = { line: ParsedLine; entry: CatalogEntry; allergenLabel: boolean; eu: EuEval[] }
+export type CatalogGuide = {
+  inci_key: string
+  role_vi: string
+  use_min: number
+  use_max: number
+  use_note_vi: string | null
+  ph_min: number | null
+  ph_max: number | null
+  add_phase_vi: string | null
+  avoid_vi: string | null
+  notes_vi: string | null
+}
+/** Hướng dẫn dùng cho chất trong danh mục: biên tập riêng, hoặc chung theo nhóm chức năng. */
+export type CatalogUsage = {
+  source: 'curated' | 'function'
+  role: string
+  min: number
+  max: number
+  /** max đã cắt theo mức tối đa EU áp dụng */
+  cappedBy: string | null
+  status: 'below' | 'in' | 'above' | null
+  useNote: string | null
+  ph: { min: number; max: number } | null
+  phOk: boolean | null
+  phase: string | null
+  avoid: string | null
+  notes: string | null
+}
+export type CatalogHit = { line: ParsedLine; entry: CatalogEntry; allergenLabel: boolean; eu: EuEval[]; usage: CatalogUsage | null }
+
+type FnGuide = { role: string; min: number; max: number; phase: string; note?: string }
+/** Hướng dẫn chung theo chức năng CosIng, xếp theo thứ tự ưu tiên khi một chất có nhiều chức năng. */
+export const FUNCTION_GUIDES: [string, FnGuide][] = [
+  ['uv-filter', { role: 'Chất lọc UV', min: 1, max: 10, phase: 'Pha dầu (chất tan trong dầu) hoặc pha nước (dạng muối tan).', note: 'Không vượt mức tối đa Phụ lục VI; SPF phải đo thực tế.' }],
+  ['preservative', { role: 'Chất bảo quản', min: 0.1, max: 1, phase: 'Pha nguội, dưới khoảng 40 °C, trừ khi nhà cung cấp hướng dẫn khác.', note: 'Không vượt mức Phụ lục V; phối hợp để phủ cả vi khuẩn và nấm, xác nhận bằng thử thách vi sinh.' }],
+  ['hair-dyeing', { role: 'Chất nhuộm tóc', min: 0.1, max: 2, phase: 'Theo hệ nhuộm (oxy hoá hoặc trực tiếp); nồng độ tính sau khi pha với chất oxy hoá.', note: 'Tuân thủ điều kiện và cảnh báo ghi nhãn ở Phụ lục III.' }],
+  ['cosmetic-colorant', { role: 'Chất màu', min: 0.01, max: 5, phase: 'Phân tán trong pha phù hợp (bột màu) hoặc hoà tan (thuốc nhuộm).', note: 'Kiểm tra Phụ lục IV về vùng được dùng (mắt, môi, niêm mạc).' }],
+  ['surfactant', { role: 'Chất hoạt động bề mặt', min: 2, max: 15, phase: 'Pha nước, khuấy chậm tránh bọt.', note: 'Tính theo chất hoạt động; sản phẩm lưu trên da dùng mức thấp hơn nhiều.' }],
+  ['cleansing', { role: 'Chất làm sạch', min: 2, max: 15, phase: 'Pha nước.' }],
+  ['emulsifying', { role: 'Chất nhũ hoá', min: 1, max: 5, phase: 'Thường ở pha dầu, đun cùng pha dầu 70–75 °C.' }],
+  ['chelating', { role: 'Chất tạo phức', min: 0.05, max: 0.2, phase: 'Pha nước, đầu quy trình.' }],
+  ['buffering', { role: 'Chất chỉnh pH', min: 0.01, max: 1, phase: 'Thêm cuối, từng ít một, đo pH.', note: 'Dùng vừa đủ đạt pH mục tiêu.' }],
+  ['antioxidant', { role: 'Chất chống oxy hoá', min: 0.01, max: 1, phase: 'Pha dầu (tan trong dầu) hoặc pha nước; thêm khi dưới 60 °C.' }],
+  ['humectant', { role: 'Chất giữ ẩm', min: 1, max: 10, phase: 'Pha nước.' }],
+  ['moisturising', { role: 'Chất dưỡng ẩm', min: 0.5, max: 5, phase: 'Pha nước hoặc pha nguội.' }],
+  ['emollient', { role: 'Chất làm mềm', min: 1, max: 20, phase: 'Pha dầu.' }],
+  ['viscosity-controlling', { role: 'Chất điều chỉnh độ nhớt', min: 0.2, max: 3, phase: 'Phân tán trong pha phù hợp, khuấy đều.' }],
+  ['gel-forming', { role: 'Chất tạo gel', min: 0.2, max: 2, phase: 'Pha nước.' }],
+  ['film-forming', { role: 'Chất tạo màng', min: 0.5, max: 5, phase: 'Pha nước hoặc pha nguội.' }],
+  ['hair-conditioning', { role: 'Chất dưỡng tóc', min: 0.5, max: 5, phase: 'Pha nước hoặc pha nguội.' }],
+  ['skin-protecting', { role: 'Chất bảo vệ da', min: 1, max: 10, phase: 'Theo độ tan của chất.' }],
+  ['soothing', { role: 'Chất làm dịu', min: 0.1, max: 2, phase: 'Pha nguội.' }],
+  ['skin-conditioning', { role: 'Chất dưỡng da (chiết xuất, hoạt chất)', min: 0.1, max: 5, phase: 'Pha nguội, dưới 40 °C với chiết xuất.', note: 'Chiết xuất: theo hướng dẫn nhà cung cấp vì nồng độ hoạt chất khác nhau.' }],
+  ['opacifying', { role: 'Chất làm đục', min: 0.5, max: 3, phase: 'Theo dạng nguyên liệu.' }],
+  ['abrasive', { role: 'Chất mài mòn', min: 1, max: 10, phase: 'Phân tán cuối.' }],
+  ['absorbent', { role: 'Chất thấm hút', min: 1, max: 10, phase: 'Trộn bột hoặc phân tán cuối.' }],
+  ['bulking', { role: 'Chất độn', min: 1, max: 20, phase: 'Trộn bột hoặc pha nước.' }],
+  ['perfuming', { role: 'Hương liệu', min: 0.01, max: 1, phase: 'Pha nguội, dưới 40 °C.', note: 'Kiểm tra ghi nhãn chất gây dị ứng và giới hạn IFRA của hương.' }],
+  ['solvent', { role: 'Dung môi', min: 1, max: 20, phase: 'Theo vai trò hoà tan.' }],
+  ['antistatic', { role: 'Chất chống tĩnh điện', min: 0.5, max: 3, phase: 'Pha nước.' }],
+  ['antimicrobial', { role: 'Chất kháng khuẩn', min: 0.1, max: 2, phase: 'Pha nguội.' }],
+  ['deodorant', { role: 'Chất khử mùi', min: 0.1, max: 2, phase: 'Pha nguội.' }],
+  ['uv-absorber', { role: 'Chất hấp thụ UV (bảo vệ sản phẩm)', min: 0.05, max: 1, phase: 'Pha dầu hoặc pha nước.' }],
+  ['hydrotrope', { role: 'Chất tăng tan', min: 0.5, max: 3, phase: 'Pha nước.' }],
+  ['astringent', { role: 'Chất se khít', min: 0.5, max: 5, phase: 'Pha nước.' }],
+  ['oral-care', { role: 'Thành phần chăm sóc răng miệng', min: 0.1, max: 5, phase: 'Pha nước.' }],
+  ['masking', { role: 'Chất che mùi', min: 0.01, max: 1, phase: 'Pha nguội.' }],
+]
+
+function catalogUsage(
+  e: CatalogEntry,
+  guide: CatalogGuide | undefined,
+  eu: EuEval[],
+  pct: number | null,
+  ph: number | null,
+): CatalogUsage | null {
+  let u: Omit<CatalogUsage, 'cappedBy' | 'status' | 'phOk'>
+  if (guide) {
+    u = {
+      source: 'curated',
+      role: guide.role_vi,
+      min: Number(guide.use_min),
+      max: Number(guide.use_max),
+      useNote: guide.use_note_vi,
+      ph: guide.ph_min !== null && guide.ph_max !== null ? { min: Number(guide.ph_min), max: Number(guide.ph_max) } : null,
+      phase: guide.add_phase_vi,
+      avoid: guide.avoid_vi,
+      notes: guide.notes_vi,
+    }
+  } else {
+    const fg = FUNCTION_GUIDES.find(([f]) => e.functions.includes(f))?.[1]
+    if (!fg) return null
+    u = { source: 'function', role: fg.role, min: fg.min, max: fg.max, useNote: fg.note ?? null, ph: null, phase: fg.phase, avoid: null, notes: null }
+  }
+  // Cắt theo mức tối đa EU đang áp dụng (cùng cơ sở tính)
+  let cappedBy: string | null = null
+  for (const x of eu) {
+    if ((x.status === 'ok' || x.status === 'exceeds' || x.status === 'info') && x.rule.max_pct !== null && x.rule.basis === 'as_is' &&
+        (x.rule.scope === 'all' || x.status !== 'info') && Number(x.rule.max_pct) < u.max) {
+      u.max = Number(x.rule.max_pct)
+      if (u.min > u.max) u.min = u.max
+      cappedBy = `Phụ lục ${x.rule.annex}/${x.rule.ref}${x.rule.part ? ` ${x.rule.part}` : ''}`
+    }
+  }
+  const status = pct === null ? null : pct < u.min ? 'below' : pct > u.max + 1e-9 ? 'above' : 'in'
+  const phOk = ph === null || !u.ph ? null : ph >= u.ph.min && ph <= u.ph.max
+  return { ...u, cappedBy, status, phOk }
+}
 
 /** Đối chiếu % của một chất trong danh mục với các mục phụ lục EU. */
 export function evalEu(rules: EuRule[], pct: number | null, productType: 'leave_on' | 'rinse_off'): EuEval[] {
@@ -336,6 +443,7 @@ export function analyzeFormula(input: {
   kr?: KrActive[]
   claims?: KrCategory[]
   catalog?: CatalogEntry[]
+  catalogGuides?: CatalogGuide[]
 }): AnalysisResult {
   const { lines, ingredients, limits, guides, effects, coverage, regions, productType, ph } = input
   const byId = new Map(ingredients.map((i) => [i.id, i]))
@@ -531,14 +639,19 @@ export function analyzeFormula(input: {
           entry: e,
           allergenLabel: e.is_fragrance_allergen && (u.pct === null || u.pct > threshold),
           eu: evalEu(e.eu ?? [], u.pct, productType),
+          usage: null,
         })
       else rest.push(u)
     }
     unknown.splice(0, unknown.length, ...rest)
+    const gByKey = new Map((input.catalogGuides ?? []).map((g) => [g.inci_key, g]))
+    for (const c of catalog) c.usage = catalogUsage(c.entry, gByKey.get(c.entry.inci_key), c.eu, c.line.pct, ph)
+    const phOff = catalog.filter((c) => c.usage?.phOk === false).map((c) => c.entry.inci_name)
+    if (phOff.length) checks.push({ level: 'warn', text: `pH công thức nằm ngoài khoảng hiệu quả của: ${phOff.join(', ')}.` })
     if (catalog.length)
       checks.push({
         level: 'info',
-        text: `${catalog.length} thành phần nhận diện qua danh mục INCI (CosIng): có chức năng và quy định EU theo các Phụ lục II–VI; giới hạn của khu vực khác EU và khoảng dùng tối ưu chưa có dữ liệu, hãy đối chiếu văn bản gốc.`,
+        text: `${catalog.length} thành phần nhận diện qua danh mục INCI (CosIng): có chức năng, quy định EU theo các Phụ lục II–VI và khoảng dùng phổ biến; giới hạn của khu vực khác EU chưa có dữ liệu, hãy đối chiếu văn bản gốc.`,
       })
     const euBinding = regions.some((r) => r.limit_jurisdictions.includes('EU'))
     const pre = euBinding ? '' : 'Tham chiếu EU (khu vực bạn chọn chưa có dữ liệu riêng cho chất này): '

@@ -19,6 +19,8 @@ select tests.eq((select count(distinct popularity_rank) from public.inci_catalog
 select tests.eq((select is_fragrance_allergen from public.inci_catalog where inci_key = 'limonene'), true, 'limonene là chất gây dị ứng hương liệu');
 select tests.eq((select eu_annex_refs from public.inci_catalog where inci_key = 'phenoxyethanol'), 'V/29'::text, 'phenoxyethanol thuộc phụ lục V/29');
 select tests.eq((select count(*) from public.inci_catalog where inci_key = '12hexanediol')::int, 1, '1,2-hexanediol có trong danh mục');
+select tests.eq((select count(*) from public.inci_catalog_guides)::int, 0, 'khách không đọc hướng dẫn dùng của danh mục');
+select tests.eq((select count(*) from public.inci_eu_annex_entries where annex = 'III' and ref = '61' and max_pct is not null)::int, 0, 'III/61: 0,5% là giới hạn amin bậc hai, không phải nồng độ tối đa');
 reset role;
 set role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c2","role":"authenticated"}', false);
@@ -29,6 +31,10 @@ do $$ begin
   end;
 end $$;
 select tests.eq((select inci_name from public.inci_catalog where inci_key = 'aqua'), 'AQUA'::text, 'thành viên thường không sửa được danh mục');
+select tests.eq((select count(*) from public.inci_catalog_guides)::int, 0, 'thành viên thường không đọc hướng dẫn dùng');
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c1","role":"authenticated"}', false);
+select tests.eq((select count(*) from public.inci_catalog_guides)::int, 121, 'premium đọc 121 hướng dẫn dùng');
+select tests.eq((select use_max from public.inci_catalog_guides where inci_key = 'methylisothiazolinone'), 0.0015::numeric, 'MIT tối đa 0,0015%');
 reset role;
 \o
 \echo 'TẤT CẢ KIỂM THỬ (DANH MỤC INCI) ĐẠT'

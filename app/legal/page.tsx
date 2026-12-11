@@ -8,6 +8,7 @@ import {
   CATALOG_FN_VI,
   EU_SCOPE_VI,
   type CatalogEntry,
+  type CatalogGuide,
   type EuEval,
   type EuRule,
   fmtPct,
@@ -80,7 +81,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
   let regionsPicked: LegalRegion[] = []
   if (isPremium && text.trim()) {
     const lines = parseFormula(text)
-    const [ings, lims, guides, effects, cov, cat, euLinks] = await Promise.all([
+    const [ings, lims, guides, effects, cov, cat, euLinks, catGuides] = await Promise.all([
       supabase
         .from('ingredients')
         .select('id, name_vi, name_en, inci_name, is_blend, functions, phase_hint, typical_use_min, typical_use_max, allergens')
@@ -94,6 +95,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
         .select('inci_key, inci_name, cas, functions, eu_annex_refs, is_fragrance_allergen, popularity_rank')
         .in('inci_key', catalogKeys(lines)),
       supabase.from('inci_catalog_eu_links').select('inci_key, annex, ref').in('inci_key', catalogKeys(lines)),
+      supabase.from('inci_catalog_guides').select('*').in('inci_key', catalogKeys(lines)),
     ])
     const [links, catRows] = [euLinks.data ?? [], (cat.data ?? []) as CatalogEntry[]]
     const refs = [...new Set(links.map((l) => l.ref))]
@@ -120,6 +122,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
       productType,
       ph,
       catalog,
+      catalogGuides: (catGuides.data ?? []) as CatalogGuide[],
     })
   }
   const nameOf = (id: string) => inciById.get(id) ?? id.replace(/^ing_/, '').replace(/_/g, ' ')
@@ -317,7 +320,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
             <>
               <h3>Nhận diện qua danh mục INCI</h3>
               <p className="muted small">
-                Các thành phần dưới đây chưa có trong thư viện biên tập nên chưa có giới hạn theo khu vực và khoảng dùng tối ưu. Chức năng và
+                Các thành phần dưới đây chưa có trong thư viện biên tập nên chưa có giới hạn riêng theo khu vực. Chức năng và
                 quy định EU theo các Phụ lục II–VI trên CosIng (Ủy ban châu Âu, cập nhật 13/10/2026), giữ nguyên tiếng Anh ở phần dạng
                 sản phẩm và điều kiện; khu vực khác EU hãy đối chiếu văn bản gốc.
               </p>
@@ -377,6 +380,52 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
                 <a href="https://github.com/openfoodfacts/openfoodfacts-server" target="_blank" rel="noopener noreferrer">Open Food Facts</a>; xếp
                 hạng phổ biến theo <a href="https://world.openbeautyfacts.org" target="_blank" rel="noopener noreferrer">Open Beauty Facts</a> (ODbL).
               </p>
+              {result.catalog.some((c) => c.usage) && (
+                <>
+                  <h3>Khoảng dùng và cách dùng (danh mục)</h3>
+                  <div className="analyze-guides">
+                    {result.catalog
+                      .filter((c) => c.usage)
+                      .map((c) => {
+                        const u = c.usage!
+                        return (
+                          <section key={c.entry.inci_key + c.line.raw} className="card analyze-guide">
+                            <h4 style={{ marginTop: 0 }}>
+                              {c.entry.inci_name} <span className="muted small">{fmtPct(c.line.pct)}</span>
+                            </h4>
+                            <p className="small" style={{ marginTop: 0 }}>
+                              {u.role}
+                              {u.source === 'function' && <span className="muted"> · hướng dẫn chung theo nhóm chức năng</span>}
+                            </p>
+                            <p className="small">
+                              <strong>Khoảng dùng phổ biến:</strong> {fmtPct(u.min)} – {fmtPct(u.max)}
+                              {u.cappedBy && <span className="muted"> (đã cắt theo mức tối đa EU, {u.cappedBy})</span>}{' '}
+                              {u.status && (
+                                <span className={`verdict ${u.status === 'in' ? 'pass' : 'warn'}`}>
+                                  {u.status === 'in' ? 'Trong khoảng' : u.status === 'below' ? 'Dưới khoảng' : 'Trên khoảng'}
+                                </span>
+                              )}
+                              {u.useNote && <> · {u.useNote}</>}
+                            </p>
+                            {u.ph && (
+                              <p className="small">
+                                <strong>pH hiệu quả:</strong> {String(u.ph.min).replace('.', ',')}–{String(u.ph.max).replace('.', ',')}
+                                {u.phOk === false && <> <span className="verdict warn">pH công thức ngoài khoảng</span></>}
+                              </p>
+                            )}
+                            {u.phase && <p className="small"><strong>Thêm vào:</strong> {u.phase}</p>}
+                            {u.avoid && <p className="small"><strong>Cần tránh:</strong> {u.avoid}</p>}
+                            {u.notes && <p className="small">{u.notes}</p>}
+                          </section>
+                        )
+                      })}
+                  </div>
+                  <p className="muted small">
+                    Khoảng dùng là mức thường gặp trong công thức và tài liệu nhà cung cấp, đã đối chiếu mức tối đa EU; luôn kiểm tra tài liệu kỹ
+                    thuật (TDS) của nguyên liệu bạn mua, nhất là với chiết xuất và nguyên liệu pha sẵn.
+                  </p>
+                </>
+              )}
             </>
           )}
 
