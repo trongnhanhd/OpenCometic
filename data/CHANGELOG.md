@@ -27,3 +27,6 @@
 ## v1.5.0 – 2026-12-11
 - Thêm `catalog/catalog_guides.csv`: khoảng dùng và cách dùng cho 121 chất phổ biến trong danh mục.
 - Sửa `eu_annex_entries.csv`: III/60, III/61 bỏ `max_pct` (0,5% là giới hạn amin bậc hai); bổ sung liên kết cetrimonium chloride → III/286, behentrimonium chloride → III/287.
+
+## v1.6.0 – 2026-12-11
+- `catalog/catalog_guides.csv`: thêm 170 chất (tổng 291), không trùng thư viện và đợt 1.
