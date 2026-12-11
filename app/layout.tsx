@@ -15,13 +15,15 @@ async function Nav() {
   const viewer = SUPABASE_URL && SUPABASE_KEY ? await getViewer() : null
   return (
     <nav>
-      <Link href="/">Công thức</Link>
+      <Link href="/">Công thức mở</Link>
+      <Link href="/premium">Premium</Link>
       <Link href="/exclusive">Công thức độc quyền</Link>
       <Link href="/about">Giới thiệu &amp; giấy phép</Link>
       {viewer?.user && <Link href="/recipes/new">Đăng công thức</Link>}
       {viewer?.user && <Link href="/my">Của tôi</Link>}
       {viewer?.isStaff && <Link href="/admin">Kiểm duyệt</Link>}
       {viewer?.isStaff && <Link href="/admin/requests">Yêu cầu độc quyền</Link>}
+      {viewer?.isStaff && <Link href="/admin/premium">Đơn premium</Link>}
       {viewer?.user ? (
         <form action="/auth/signout" method="post" className="row">
           <span className="muted small">{viewer.profile?.display_name}</span>
@@ -49,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="container">
             Công thức cộng đồng được chia sẻ theo giấy phép{' '}
             <a href={LICENSE_URL} rel="license">{LICENSE_NAME}</a>. Công thức chưa qua kiểm nghiệm vi sinh hay độ ổn định;
-            hãy đọc kỹ cảnh báo an toàn trước khi làm. Công thức độc quyền chỉ dùng cá nhân. · <a href="/api/export">Tải toàn bộ dữ liệu (JSON)</a>
+            hãy đọc kỹ cảnh báo an toàn trước khi làm. Công thức premium dành cho thành viên premium; công thức độc quyền chỉ dùng cá nhân. · <a href="/api/export">Tải toàn bộ dữ liệu (JSON)</a>
           </div>
         </footer>
       </body>

@@ -4,12 +4,12 @@ import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe } from '@/lib/recipes'
 import {
-  CATEGORY, COST, DIFFICULTY, EXCLUSIVE_LICENSE_NAME, LICENSE_NAME, LICENSE_URL, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, WARNING_CATEGORY, label,
+  CATEGORY, COST, DIFFICULTY, EXCLUSIVE_LICENSE_NAME, LICENSE_NAME, LICENSE_URL, PREMIUM_LICENSE_NAME, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, WARNING_CATEGORY, label,
 } from '@/lib/labels'
 import Warnings from '@/components/Warnings'
 import Flash from '@/components/Flash'
 import BatchCalculator from './BatchCalculator'
-import { changeStatusAction, forkRecipeAction } from '../editor-actions'
+import { changeStatusAction, forkRecipeAction, setVisibilityAction } from '../editor-actions'
 import { addComment, deleteComment, logMake, moderateComment, proposeWarning, rate } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 export default async function RecipePage({ params }: { params: Promise<Params> }) {
   const { slug } = await params
-  const { supabase, user, isStaff } = await getViewer()
+  const { supabase, user, isStaff, isPremium } = await getViewer()
   const r = await loadRecipe(supabase, slug)
   if (!r) notFound()
 
@@ -53,9 +53,19 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
   const isAuthor = !!user && r.author_id === user.id
   const canEdit = isStaff || (isAuthor && ['draft', 'rejected'].includes(r.status))
   const showChecks = !published && !archived && (isAuthor || isStaff)
-  const { data: checks } = showChecks
-    ? await supabase.rpc('validate_recipe', { p_recipe_id: r.id })
-    : { data: [] }
+  const isPremiumRecipe = r.visibility === 'premium'
+  /** Công thức premium mà người xem chưa có gói: chỉ hiện phần giới thiệu */
+  const locked = isPremiumRecipe && !isPremium && !isAuthor
+  const [{ data: checks }, { data: premiumChecks }] = await Promise.all([
+    showChecks ? supabase.rpc('validate_recipe', { p_recipe_id: r.id }) : Promise.resolve({ data: [] }),
+    isPremiumRecipe && (isAuthor || isStaff) && !published && !archived
+      ? supabase.rpc('premium_check', { p_recipe_id: r.id })
+      : Promise.resolve({ data: [] }),
+  ])
+  type PremiumCheck = { code: string; group_vi: string; requirement_vi: string; ok: boolean }
+  const premiumList = (premiumChecks ?? []) as PremiumCheck[]
+  const premiumMissing = premiumList.filter((c) => !c.ok).length
+  const premiumGroups = [...new Set(premiumList.map((c) => c.group_vi))]
   type Check = { level: 'error' | 'notice'; code: string; message: string }
   const checkList = (checks ?? []) as Check[]
   const checkErrors = checkList.filter((c) => c.level === 'error')
@@ -80,7 +90,9 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
 
   return (
     <article>
-      <p className="small"><Link href="/">← Tất cả công thức</Link></p>
+      <p className="small">
+        {isPremiumRecipe ? <Link href="/premium">← Công thức premium</Link> : <Link href="/">← Công thức mở</Link>}
+      </p>
 
       {archived && (
         <div className="notice" style={{ marginBottom: '1rem' }}>
@@ -126,7 +138,7 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
                 <input type="hidden" name="id" value={r.id} />
                 <input type="hidden" name="slug" value={r.slug} />
                 <input type="hidden" name="status" value="pending_review" />
-                <button className="btn small" type="submit" disabled={checkErrors.length > 0}>Gửi duyệt</button>
+                <button className="btn small" type="submit" disabled={checkErrors.length > 0 || premiumMissing > 0}>Gửi duyệt</button>
               </form>
             )}
             {r.status === 'pending_review' && isAuthor && (
@@ -144,6 +156,42 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
             </p>
           )}
         </div>
+      )}
+      {premiumList.length > 0 && (
+        <div className="card premium-standards" style={{ marginBottom: '1rem' }}>
+          <strong>Tiêu chuẩn công thức premium</strong>{' '}
+          <span className={premiumMissing ? 'error' : 'ok'} style={{ padding: '0.1rem 0.5rem' }}>
+            {premiumMissing ? `Còn thiếu ${premiumMissing}/${premiumList.length}` : `Đạt ${premiumList.length}/${premiumList.length}`}
+          </span>
+          <div className="standards-grid">
+            {premiumGroups.map((g) => (
+              <div key={g}>
+                <div className="small"><strong>{g}</strong></div>
+                <ul className="small standards">
+                  {premiumList.filter((c) => c.group_vi === g).map((c) => (
+                    <li key={c.code} className={c.ok ? 'pass' : 'fail'}>{c.ok ? '✓' : '✗'} {c.requirement_vi}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="muted small" style={{ marginBottom: 0 }}>
+            Công thức premium chỉ gửi duyệt và xuất bản được khi đạt đủ các tiêu chuẩn trên.
+          </p>
+        </div>
+      )}
+      {isStaff && !published && !archived && r.visibility !== 'exclusive' && (
+        <form action={setVisibilityAction} className="small no-print row" style={{ margin: '0 0 1rem' }}>
+          <input type="hidden" name="id" value={r.id} />
+          <input type="hidden" name="slug" value={r.slug} />
+          <input type="hidden" name="visibility" value={isPremiumRecipe ? 'public' : 'premium'} />
+          <button className="btn secondary small" type="submit">
+            {isPremiumRecipe ? 'Chuyển thành công thức mở' : 'Chuyển thành công thức premium'}
+          </button>
+          <span className="muted">
+            Loại hiện tại: {isPremiumRecipe ? 'premium (chỉ thành viên premium xem đủ)' : 'công thức mở (CC BY-SA 4.0)'}. Chỉ đổi được trước khi xuất bản.
+          </span>
+        </form>
       )}
       {published && user && (r.visibility === 'public' || isStaff) && (
         <form action={forkRecipeAction} className="small no-print row" style={{ margin: '0 0 1rem' }}>
@@ -163,6 +211,7 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
       <Flash />
 
       {r.visibility === 'exclusive' && <p><span className="badge">Công thức độc quyền</span></p>}
+      {isPremiumRecipe && <p><span className="badge premium">Premium</span></p>}
       <h1>{r.title_vi}</h1>
       {r.title_en && <div className="muted">{r.title_en}</div>}
       {r.origin && (
@@ -187,18 +236,47 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
           <h2>Cảnh báo an toàn</h2>
           <Warnings warnings={r.warnings} showAll={isStaff} />
 
-          <h2>Thành phần</h2>
-          <BatchCalculator slug={r.slug} phases={calcPhases} defaultBatch={r.default_batch_g} />
+          {(r.benefits_vi || r.usage_vi || r.target_users_vi || r.contraindications_vi) && (
+            <div className="recipe-details">
+              {r.benefits_vi && <><h2>Công dụng</h2><p className="prewrap">{r.benefits_vi}</p></>}
+              {r.usage_vi && <><h2>Cách dùng</h2><p className="prewrap">{r.usage_vi}</p></>}
+              {r.target_users_vi && <><h2>Đối tượng sử dụng</h2><p className="prewrap">{r.target_users_vi}</p></>}
+              {r.contraindications_vi && <><h2>Không dùng cho / thận trọng</h2><p className="prewrap">{r.contraindications_vi}</p></>}
+            </div>
+          )}
 
-          <h2>Cách làm</h2>
-          <ol>{r.steps.map((s) => <li key={s.step_no}>{s.text_vi}</li>)}</ol>
+          {locked ? (
+            <div className="card paywall">
+              <h2 style={{ marginTop: 0 }}>Công thức chi tiết dành cho thành viên premium</h2>
+              <p>
+                Tỷ lệ từng thành phần theo pha và nhiệt độ, quy trình từng bước, danh sách dụng cụ, công cụ tính theo khối lượng mẻ,
+                bản in và file tải về chỉ mở cho thành viên premium.
+              </p>
+              <div className="row">
+                {user ? (
+                  <Link className="btn" href="/premium#goi">Đăng ký premium</Link>
+                ) : (
+                  <Link className="btn" href={`/login?next=/recipes/${r.slug}`}>Đăng nhập để đăng ký premium</Link>
+                )}
+                <Link className="btn secondary" href="/premium">Xem các công thức premium</Link>
+              </div>
+            </div>
+          ) : (
+            <>
+              <h2>Thành phần</h2>
+              <BatchCalculator slug={r.slug} phases={calcPhases} defaultBatch={r.default_batch_g} />
 
-          <h2>Dụng cụ</h2>
-          <ul>
-            {r.equipment.map((e) => (
-              <li key={e.id}>{e.name_vi}{e.note && <span className="muted small"> – {e.note}</span>}</li>
-            ))}
-          </ul>
+              <h2>Cách làm</h2>
+              <ol>{r.steps.map((s) => <li key={s.step_no}>{s.text_vi}</li>)}</ol>
+
+              <h2>Dụng cụ</h2>
+              <ul>
+                {r.equipment.map((e) => (
+                  <li key={e.id}>{e.name_vi}{e.note && <span className="muted small"> – {e.note}</span>}</li>
+                ))}
+              </ul>
+            </>
+          )}
 
           <h2>Nhãn thành phần (INCI)</h2>
           <p className="small">{r.inci_label.join(', ')}</p>
@@ -227,7 +305,13 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
             </p>
           </div>
 
-          {r.visibility === 'exclusive' ? (
+          {isPremiumRecipe ? (
+          <div className="license" style={{ marginTop: '1rem' }}>
+            <strong>Công thức premium · {PREMIUM_LICENSE_NAME}.</strong> Công thức do ban biên tập OpenCosmetic soạn và kiểm tra theo bộ
+            tiêu chuẩn premium (công thức, quy trình, công dụng, đối tượng sử dụng). Thành viên premium được tự làm để dùng cho bản thân;
+            không chia sẻ lại công thức.
+          </div>
+          ) : r.visibility === 'exclusive' ? (
           <div className="license" style={{ marginTop: '1rem' }}>
             <strong>Công thức độc quyền · {EXCLUSIVE_LICENSE_NAME}.</strong> Công thức được thiết kế riêng theo hồ sơ da của người đặt.
             Chỉ dùng cho bản thân; không chia sẻ lại, không bán công thức hay sản phẩm làm từ công thức này.

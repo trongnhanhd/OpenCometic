@@ -42,10 +42,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
 
   return (
     <>
-      <h1>Công thức mỹ phẩm nguồn mở</h1>
+      <h1>Công thức mở</h1>
       <p className="muted">
-        Xem, tải về và tự làm. Mọi công thức đều kèm cảnh báo an toàn do điều hành viên kiểm duyệt, và được chia sẻ theo
-        giấy phép CC BY-SA 4.0. Muốn công thức thiết kế riêng cho làn da của bạn? Xem{' '}
+        Công thức do cộng đồng đóng góp: xem, tải về và tự làm. Mọi công thức đều kèm cảnh báo an toàn do điều hành viên kiểm duyệt,
+        và được chia sẻ theo giấy phép CC BY-SA 4.0. Cần công thức được biên soạn chi tiết hơn về quy trình, công dụng và đối tượng
+        sử dụng? Xem <Link href="/premium">công thức premium</Link>. Muốn công thức thiết kế riêng cho làn da của bạn? Xem{' '}
         <Link href="/exclusive">công thức độc quyền</Link>.
       </p>
 

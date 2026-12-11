@@ -103,6 +103,29 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
       </fieldset>
 
       <fieldset>
+        <legend>Công dụng và đối tượng sử dụng</legend>
+        <p className="muted small wide">
+          Không bắt buộc với công thức mở, nhưng giúp người đọc chọn đúng công thức. Công thức premium phải điền đủ phần này.
+        </p>
+        <label className="wide">Công dụng
+          <textarea maxLength={3000} value={s.benefits_vi} onChange={(e) => set('benefits_vi', e.target.value)}
+            placeholder="Sản phẩm giúp gì cho da / tóc, hiệu quả mong đợi sau bao lâu" />
+        </label>
+        <label className="wide">Cách dùng
+          <textarea maxLength={2000} value={s.usage_vi} onChange={(e) => set('usage_vi', e.target.value)}
+            placeholder="Lượng dùng mỗi lần, số lần mỗi ngày, sáng hay tối, dùng ở bước nào" />
+        </label>
+        <label className="wide">Đối tượng sử dụng
+          <textarea maxLength={2000} value={s.target_users_vi} onChange={(e) => set('target_users_vi', e.target.value)}
+            placeholder="Ai nên dùng: loại da, độ tuổi, tình trạng da, môi trường sống" />
+        </label>
+        <label className="wide">Không dùng cho / thận trọng
+          <textarea maxLength={2000} value={s.contraindications_vi} onChange={(e) => set('contraindications_vi', e.target.value)}
+            placeholder="Ai không nên dùng (dị ứng, mang thai, da tổn thương…) và cách thử phản ứng" />
+        </label>
+      </fieldset>
+
+      <fieldset>
         <legend>Thành phần</legend>
         <p className="muted small wide">
           Ghi theo phần trăm khối lượng. Nước nên đánh dấu “vừa đủ” để bù phần còn lại. Chỉ chọn được nguyên liệu đã có trong thư viện;
@@ -120,7 +143,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
               )}
             </div>
             <table style={{ marginTop: '0.4rem' }}>
-              <thead><tr><th>Nguyên liệu</th><th className="num">%</th><th>Vừa đủ</th><th>Tùy chọn</th><th>Ghi chú</th><th /></tr></thead>
+              <thead><tr><th>Nguyên liệu</th><th className="num">%</th><th>Vừa đủ</th><th>Tùy chọn</th><th>Vai trò / ghi chú</th><th /></tr></thead>
               <tbody>
                 {p.items.map((it, ii) => {
                   const ing = ingById.get(it.ingredient_id)

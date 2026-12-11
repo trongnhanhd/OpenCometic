@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
+import { isFuture } from '../labels'
 import { SUPABASE_KEY, SUPABASE_URL, assertEnv } from './env'
 
 export async function createClient() {
@@ -35,14 +36,21 @@ export async function getViewer() {
   const supabase = await createClient()
   const { data } = await supabase.auth.getUser()
   const user = data.user
-  if (!user) return { supabase, user: null, profile: null as Profile | null, isStaff: false, isAdmin: false }
-  const { data: profile } = await supabase.from('profiles').select('id, display_name, role').eq('id', user.id).maybeSingle()
+  if (!user) return { supabase, user: null, profile: null as Profile | null, isStaff: false, isAdmin: false, isPremium: false, premiumUntil: null as string | null }
+  const [{ data: profile }, { data: until }] = await Promise.all([
+    supabase.from('profiles').select('id, display_name, role').eq('id', user.id).maybeSingle(),
+    supabase.rpc('my_premium_until'),
+  ])
   const role = (profile as Profile | null)?.role
+  const isStaff = role === 'moderator' || role === 'admin'
   return {
     supabase,
     user,
     profile: profile as Profile | null,
-    isStaff: role === 'moderator' || role === 'admin',
+    isStaff,
     isAdmin: role === 'admin',
+    premiumUntil: (until as string | null) ?? null,
+    /** Ban quản trị hoặc gói premium còn hạn: xem đủ nội dung công thức premium */
+    isPremium: isStaff || isFuture(until as string | null),
   }
 }

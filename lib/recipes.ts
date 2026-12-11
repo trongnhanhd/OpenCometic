@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { LICENSE_URL } from './labels'
+import { LICENSE_URL, PREMIUM_LICENSE_NAME } from './labels'
 import { SITE_URL } from './supabase/env'
 
 export type Ingredient = {
@@ -65,7 +65,11 @@ export type Recipe = {
   forked_from: string | null
   superseded_by: string | null
   is_new_version: boolean
-  visibility: 'public' | 'exclusive'
+  visibility: 'public' | 'premium' | 'exclusive'
+  benefits_vi: string | null
+  usage_vi: string | null
+  target_users_vi: string | null
+  contraindications_vi: string | null
   exclusive_for: string | null
   request_id: string | null
   updated_at: string
@@ -170,7 +174,7 @@ export async function loadRecipe(supabase: SupabaseClient, slug: string): Promis
   return shapeRecipe(data, warnings, related)
 }
 
-/** Mọi công thức cộng đồng đang xuất bản (không gồm công thức độc quyền), với số truy vấn cố định (3) dù có bao nhiêu công thức. */
+/** Mọi công thức mở đang xuất bản (không gồm premium và độc quyền), với số truy vấn cố định (3) dù có bao nhiêu công thức. */
 export async function loadPublishedRecipes(supabase: SupabaseClient): Promise<FullRecipe[]> {
   const { data, error } = await supabase.from('recipes').select(RECIPE_SELECT).eq('status', 'published').eq('visibility', 'public').order('slug')
   if (error) throw new Error(error.message)
@@ -200,6 +204,10 @@ export function toExport(r: FullRecipe, batchG?: number) {
     target_ph: r.ph_min != null && r.ph_max != null ? { min: Number(r.ph_min), max: Number(r.ph_max) } : null,
     estimated_shelf_life_months: r.estimated_shelf_life_months,
     storage_vi: r.storage_vi,
+    benefits_vi: r.benefits_vi,
+    usage_vi: r.usage_vi,
+    target_users_vi: r.target_users_vi,
+    contraindications_vi: r.contraindications_vi,
     batch_g: batch,
     phases: r.phases.map((p) => ({
       code: p.code,
@@ -235,7 +243,14 @@ export function toExport(r: FullRecipe, batchG?: number) {
       // Đã duyệt, hoặc nguy hiểm do hệ thống/biên tập tạo và đang chờ duyệt (đề xuất của thành viên chưa duyệt không đưa vào file)
       .filter((w) => w.status === 'approved' || (w.severity === 'danger' && w.created_by === null && w.status !== 'rejected'))
       .map((w) => ({ severity: w.severity, category: w.category, text_vi: w.text_vi, reviewed: w.status === 'approved' })),
-    license: r.visibility === 'exclusive'
+    license: r.visibility === 'premium'
+      ? {
+          spdx: null,
+          name: PREMIUM_LICENSE_NAME,
+          terms_vi: 'Công thức premium của OpenCosmetic. Thành viên premium được tải về và tự làm để dùng cho bản thân; không chia sẻ lại công thức.',
+          attribution: `"${r.title_vi}" – ${r.author_display}, OpenCosmetic Premium, phiên bản ${r.version}`,
+        }
+      : r.visibility === 'exclusive'
       ? {
           spdx: null,
           name: 'Chỉ dùng cá nhân (công thức độc quyền)',
