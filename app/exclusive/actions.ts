@@ -16,19 +16,23 @@ export async function createRequest(form: FormData) {
     await setFlash('err', 'Bạn cần đồng ý để chúng tôi lưu hồ sơ da phục vụ thiết kế công thức.')
     redirect('/exclusive#dat-cong-thuc')
   }
-  const type = str(form, 'request_type') === 'product' ? 'product' : 'recipe'
+  const rawType = str(form, 'request_type')
+  const type = rawType === 'kit' || rawType === 'product' ? rawType : 'recipe'
   const shipping =
-    type === 'product'
+    type !== 'recipe'
       ? {
-          size_label: str(form, 'size_label'),
-          quantity: Math.min(20, Math.max(1, Number(str(form, 'quantity')) || 1)),
+          size_label: str(form, type === 'kit' ? 'size_kit' : 'size_product'),
+          quantity: Math.min(20, Math.max(1, Number(str(form, type === 'kit' ? 'qty_kit' : 'qty_product')) || 1)),
+          include_equipment: type === 'kit' && form.get('include_equipment') === 'on',
           ship_name: str(form, 'ship_name'),
           ship_phone: str(form, 'ship_phone'),
           ship_address: str(form, 'ship_address'),
         }
       : {}
-  if (type === 'product' && (!shipping.size_label || !shipping.ship_name || !/^[0-9+ .()-]{8,20}$/.test(shipping.ship_phone ?? '') || (shipping.ship_address ?? '').length < 10)) {
-    await setFlash('err', 'Yêu cầu sản phẩm cần dung tích, số lượng, tên người nhận, số điện thoại và địa chỉ giao hàng đầy đủ.')
+  if (type !== 'recipe' && (!shipping.size_label || !shipping.ship_name || !/^[0-9+ .()-]{8,20}$/.test(shipping.ship_phone ?? '') || (shipping.ship_address ?? '').length < 10)) {
+    await setFlash('err', type === 'kit'
+      ? 'Gói công thức + nguyên liệu cần khối lượng mẻ, số bộ, tên người nhận, số điện thoại và địa chỉ giao hàng đầy đủ.'
+      : 'Gói sản phẩm cần dung tích, số hũ, tên người nhận, số điện thoại và địa chỉ giao hàng đầy đủ.')
     redirect('/exclusive#dat-cong-thuc')
   }
   const { data, error } = await supabase

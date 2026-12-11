@@ -60,7 +60,8 @@ export const REQUEST_STATUS: Record<string, string> = {
   delivered: 'Hoàn tất',
   cancelled: 'Đã huỷ',
 }
-export const REQUEST_TYPE: Record<string, string> = { recipe: 'Yêu cầu công thức', product: 'Yêu cầu sản phẩm' }
+export const REQUEST_TYPE: Record<string, string> = { recipe: 'Công thức', kit: 'Công thức + nguyên liệu', product: 'Sản phẩm' }
+export const SHIPS = (t: string) => t === 'kit' || t === 'product'
 export const SKIN_TYPE: Record<string, string> = {
   dry: 'Da khô',
   oily: 'Da dầu',

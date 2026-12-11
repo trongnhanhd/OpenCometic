@@ -4,7 +4,9 @@ export type CustomRequest = {
   id: string
   member_id: string
   status: string
-  request_type: 'recipe' | 'product'
+  request_type: 'recipe' | 'kit' | 'product'
+  include_equipment: boolean
+  design_notes: string | null
   size_label: string | null
   quantity: number | null
   ship_name: string | null
@@ -39,9 +41,10 @@ export default function RequestProfile({ q }: { q: CustomRequest }) {
     <dl className="meta">
       <dt>Loại yêu cầu</dt><dd>{label(REQUEST_TYPE, q.request_type)}</dd>
       <dt>Sản phẩm</dt><dd>{q.product_form} ({label(CATEGORY, q.category)})</dd>
-      {q.request_type === 'product' && (
+      {q.request_type !== 'recipe' && (
         <>
-          <dt>Dung tích, số lượng</dt><dd>{q.size_label} × {q.quantity}</dd>
+          <dt>{q.request_type === 'kit' ? 'Khối lượng mẻ, số bộ' : 'Dung tích, số hũ'}</dt>
+          <dd>{q.size_label} × {q.quantity}{q.request_type === 'kit' && (q.include_equipment ? ', kèm dụng cụ' : ', không kèm dụng cụ')}</dd>
           <dt>Giao tới</dt><dd>{q.ship_name} · {q.ship_phone}<br />{q.ship_address}</dd>
         </>
       )}

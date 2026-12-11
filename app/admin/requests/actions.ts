@@ -22,6 +22,7 @@ const MESSAGES: Record<string, string> = {
   deliver: 'Đã chuyển sang hoàn tất.',
   cancel: 'Đã huỷ yêu cầu.',
   note: 'Đã lưu ghi chú.',
+  design_notes: 'Đã lưu ghi chú thiết kế.',
 }
 
 export async function updateRequest(form: FormData) {
