@@ -134,7 +134,7 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 | ✅ | Kho INCI v1.2: thêm 48 nguyên liệu hay dùng (74 tổng), giới hạn EU / ASEAN cho benzyl alcohol, axit dehydroacetic, chlorphenesin, axit salicylic, retinol, alpha-arbutin; phân tích pháp lý mỗi lần một khu vực |
 | ✅ | Danh mục INCI 1000 chất phổ biến nhất (CosIng, xếp hạng theo Open Beauty Facts): nhận diện tên, chức năng, phụ lục hạn chế EU, chất dị ứng hương liệu phải ghi nhãn |
 | ✅ | Bổ sung quy định EU cho danh mục: 810 mục Phụ lục II–VI (CosIng 13/10/2026), mức tối đa theo dạng sản phẩm, 1016 chất bị quản lý ngoài top 1000, danh sách dị ứng hương liệu theo 2023/1545 |
-| ✅ | Khoảng dùng và cách dùng cho danh mục: 513 chất phổ biến biên tập riêng (3 đợt), các chất còn lại theo nhóm chức năng CosIng, cắt theo mức tối đa EU |
+| ✅ | Khoảng dùng và cách dùng cho danh mục: 733 chất phổ biến biên tập riêng (4 đợt), các chất còn lại theo nhóm chức năng CosIng, cắt theo mức tối đa EU |
 | ⬜ | Giới hạn ASEAN / Việt Nam, Trung Quốc, Hàn Quốc… cho các chất chỉ có trong danh mục; mở rộng hướng dẫn biên tập riêng | L | |
 | ✅ | Dữ liệu mỹ phẩm chức năng Hàn Quốc: danh mục 45 hoạt chất MFDS (bảng kr_functional_actives, chưa hiển thị trên trang) |
 | ⬜ | Mỹ phẩm chức năng Hàn Quốc: thêm nhóm nhuộm tóc, tẩy lông, da khô / viêm da cơ địa, rạn da; theo dõi bản sửa đổi Phụ lục 4 |

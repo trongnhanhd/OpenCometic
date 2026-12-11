@@ -33,3 +33,6 @@
 
 ## v1.7.0 – 2026-12-11
 - `catalog/catalog_guides.csv`: thêm 222 chất (tổng 513), không trùng thư viện và đợt 1–2. Đã đối chiếu mức tối đa EU cho paraben, sulfit, benzalkonium chloride, imidazolidinyl urea, o-cymen-5-ol, axit formic, benzophenone-3, drometrizole trisiloxane, ethoxydiglycol, fluor thiếc, kẽm clorua, nhôm zirconi.
+
+## v1.8.0 – 2026-12-11
+- `catalog/catalog_guides.csv`: thêm 220 chất (tổng 733), không trùng thư viện và đợt 1–3. Đã đối chiếu mức tối đa EU cho climbazole, chlorhexidine, cetrimonium bromide, sodium methylparaben, calcium hydroxide, zinc lactate.
