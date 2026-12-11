@@ -33,7 +33,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   else if (wstatus !== 'all') wq = wq.eq('status', wstatus)
 
   const [{ data: recipes }, { data: warnings }, { data: events }, { data: ingredients }, { data: profiles }] = await Promise.all([
-    supabase.from('recipes').select('id, slug, title_vi, status, version, updated_at').order('title_vi'),
+    supabase.from('recipes').select('id, slug, title_vi, status, version, updated_at, visibility').order('title_vi'),
     wq,
     supabase
       .from('moderation_events')
@@ -71,7 +71,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   return (
     <div>
       <h1>Kiểm duyệt</h1>
-      <p className="muted">Bạn đang đăng nhập với vai trò <strong>{profile?.role}</strong>.</p>
+      <p className="muted">Bạn đang đăng nhập với vai trò <strong>{profile?.role}</strong>. · <Link href="/admin/requests">Yêu cầu công thức độc quyền</Link></p>
       <Flash />
 
       <h2 id="cong-thuc">Công thức</h2>
@@ -83,7 +83,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             const b = blockers.get(r.id) ?? []
             return (
               <tr key={r.id}>
-                <td><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link><div className="muted small">{r.id} · v{r.version}</div></td>
+                <td><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link>{r.visibility === 'exclusive' && <> <span className="badge">Độc quyền</span></>}<div className="muted small">{r.id} · v{r.version}</div></td>
                 <td>{label(RECIPE_STATUS, r.status)}</td>
                 <td className="small">{b.length ? <span className="chip danger">{b.join(', ')}</span> : <span className="muted">Không còn</span>}</td>
                 <td>

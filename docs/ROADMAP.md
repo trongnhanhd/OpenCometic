@@ -30,7 +30,10 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 |---|---|---|---|
 | ✅ | Tạo dự án Supabase, chạy migration và seed, cấp quyền admin | S | Làm theo README |
 | ✅ | Triển khai Vercel, cấu hình URL đăng nhập | S | |
-| 🔜 | Đăng nhập bằng Google (Gmail) và Facebook | S | Code xong; cần tạo OAuth client trên Google Cloud và ứng dụng Facebook, bật trong Supabase, đặt `NEXT_PUBLIC_AUTH_PROVIDERS` |
+| ✅ | Đăng nhập bằng Google (Gmail) | S | Facebook làm sau |
+| ✅ | Công thức độc quyền theo hồ sơ da, có tính phí: yêu cầu, báo giá, chuyển khoản VietQR + admin xác nhận, gắn công thức, kiểm duyệt an toàn, giao | L | Migration `20261211050000_exclusive_recipes.sql`, trang `/exclusive`, `/admin/requests` |
+| ⬜ | Cổng thanh toán tự động (PayOS/VNPay/MoMo) và hoá đơn | M | Thay bước admin xác nhận tay |
+| ⬜ | Thông báo email khi yêu cầu được báo giá, nhận tiền, giao công thức | S | Cần SMTP riêng |
 | 🔜 | SMTP riêng cho email đăng nhập (Resend/Brevo) | S | Email mặc định của Supabase không đủ cho người dùng thật |
 | ✅ | Kiểm thử tự động cho cơ sở dữ liệu (chặn xuất bản, tự duyệt, RLS, `validate_recipe`) | M | `scripts/test-db.sh`, hơn 110 kiểm thử |
 | ✅ | Sửa lỗi sau review 11/12: giới hạn cộng dồn, hệ bảo quản phổ rộng, chặn ghi tắt qua API, kiểm tra lại khi xuất bản, đề xuất cảnh báo của thành viên, cấm tự duyệt/tự xuất bản, open redirect | M | Migration `20261211020000_review_fixes.sql` |

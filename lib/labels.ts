@@ -48,3 +48,43 @@ export const label = (map: Record<string, string>, key: string | null | undefine
 
 export const LICENSE_NAME = 'CC BY-SA 4.0'
 export const LICENSE_URL = 'https://creativecommons.org/licenses/by-sa/4.0/deed.vi'
+
+// ---------------------------------------------------------------- công thức độc quyền
+export const EXCLUSIVE_LICENSE_NAME = 'Chỉ dùng cá nhân'
+export const REQUEST_STATUS: Record<string, string> = {
+  submitted: 'Đã gửi, chờ báo giá',
+  quoted: 'Đã báo giá, chờ thanh toán',
+  paid: 'Đã nhận tiền',
+  in_progress: 'Đang thiết kế',
+  delivered: 'Đã giao công thức',
+  cancelled: 'Đã huỷ',
+}
+export const SKIN_TYPE: Record<string, string> = {
+  dry: 'Da khô',
+  oily: 'Da dầu',
+  combination: 'Da hỗn hợp',
+  normal: 'Da thường',
+  sensitive: 'Da nhạy cảm',
+}
+export const CONCERN: Record<string, string> = {
+  acne: 'Mụn',
+  dark_spots: 'Thâm, nám, sạm',
+  aging: 'Lão hoá, nếp nhăn',
+  dehydration: 'Thiếu nước, căng khô',
+  redness: 'Ửng đỏ, dễ kích ứng',
+  pores: 'Lỗ chân lông to',
+  dullness: 'Da xỉn màu',
+  eczema_prone: 'Cơ địa chàm, viêm da',
+  scalp_dandruff: 'Gàu, ngứa da đầu',
+  other: 'Khác (ghi ở mục mong muốn)',
+}
+export const SENSITIVITY: Record<string, string> = { low: 'Ít khi kích ứng', medium: 'Thỉnh thoảng kích ứng', high: 'Rất dễ kích ứng' }
+export const PREFERENCE: Record<string, string> = {
+  vegan: 'Thuần chay',
+  fragrance_free: 'Không hương liệu',
+  essential_oil_free: 'Không tinh dầu',
+  no_nut_oils: 'Không dầu từ hạt (dị ứng hạt)',
+  light_texture: 'Kết cấu mỏng nhẹ',
+  rich_texture: 'Kết cấu đặc, giàu dưỡng',
+}
+export const formatVnd = (n: number | null | undefined) => (n == null ? '' : n.toLocaleString('vi-VN') + ' đ')
