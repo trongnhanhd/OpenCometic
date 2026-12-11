@@ -1,0 +1,1001 @@
+popularity_rank,inci_name,cas,einecs,cosing_ref,functions,eu_annex_refs,is_fragrance_allergen,products_count
+1,AQUA,7732-18-5,231-791-2,31959,solvent,,false,20707
+2,PARFUM,,,35851,deodorant;masking;perfuming,,false,17707
+3,GLYCERIN,56-81-5,200-289-5,34040,denaturant;hair-conditioning;humectant;oral-care;perfuming;skin-protecting;viscosity-controlling,,false,12144
+4,CITRIC ACID,77-92-9 / 5949-29-1,201-069-1,32858,buffering;chelating;masking,,false,8546
+5,SODIUM BENZOATE,532-32-1,208-534-8,37735,anticorrosive;masking;preservative,V/1,false,6730
+6,LIMONENE,138-86-3,205-341-0/931-893-3,57187,deodorant;perfuming;solvent,III/88 III/167 III/168,true,6315
+7,LINALOOL,78-70-6,201-134-4,35016,deodorant;perfuming,III/84,true,6309
+8,SODIUM CHLORIDE,7647-14-5,231-598-3,37813,bulking;masking;oral-care;viscosity-controlling,,false,5694
+9,PHENOXYETHANOL,122-99-6,204-589-7,36522,preservative,V/29,false,5683
+10,SODIUM HYDROXIDE,1310-73-2,215-185-5,37890,buffering;denaturant,III/15a,false,4607
+11,TOCOPHEROL,54-28-4 (gamma)/ 16698-35-4(beta) / 10191-41-0(DL) / 119-13-1 / 1406-18-4 / 1406-66-2 / 2074-53-5 (DL) / 59-02-9 (D)/7616-22-0,200-201-5 / 240-747-1 / 233-466-0 / 204-299-0 /215-798-8 / - / 218-197-9 / 200-412-2 / -,80273,antioxidant;masking;skin-conditioning,,false,4450
+12,COCAMIDOPROPYL BETAINE,61789-40-0,263-058-8/931-296-8,75231,antistatic;cleansing;foam-boosting;hair-conditioning;surfactant;viscosity-controlling,,false,4278
+13,DISODIUM EDTA,139-33-3 --- 6381-92-6,205-358-3,33604,chelating;viscosity-controlling,,false,3812
+14,BENZYL ALCOHOL,100-51-6,202-859-9,32153,perfuming;preservative;solvent;viscosity-controlling,III/45 and V/34,true,3678
+15,PROPYLENE GLYCOL,57-55-6,200-338-0,37269,humectant;skin-conditioning;solvent;viscosity-controlling,,false,3442
+16,XANTHAN GUM,11138-66-2,234-394-2,80699,binding;emulsifying;emulsion-stabilising;gel-forming;skin-conditioning;surfactant;viscosity-controlling,,false,3436
+17,POTASSIUM SORBATE,24634-61-5 / 590-00-1,246-376-1 / -,37025,preservative,V/4,false,3380
+18,DIMETHICONE,63148-62-9 / 9006-65-9 / 9016-00-6,- / - / - /,33401,antifoaming;emollient;skin-conditioning;skin-protecting,,false,3349
+19,SODIUM LAURETH SULFATE,3088-31-1 / 9004-82-4 / 68891-38-3 / 1335-72-4 / 68585-34-2 / 91648-56-5,221-416-0/ - / 500-234-8 / - / 500-223-8 / 293-918-8,79583,cleansing;emulsifying;foaming;surfactant,,false,3316
+20,CITRONELLOL,106-22-9 / 26489-01-0 / 7540-51-4 / 1117-61-9,203-375-0 / 247-737-6 / 231-415-7 / 214-250-5,32861,perfuming,III/86,true,3173
+21,CETEARYL ALCOHOL,67762-27-0 / 8005-44-5,267-008-6 / -,75132,emollient;emulsifying;emulsion-stabilising;foam-boosting;opacifying;surfactant;viscosity-controlling,,false,3071
+22,PANTHENOL,81-13-0 / 16485-10-2,201-327-3 / 240-540-6,35839,antistatic;hair-conditioning;skin-conditioning,,false,2968
+23,HEXYL CINNAMAL,,,,perfuming,,true,2909
+24,TOCOPHERYL ACETATE,7695-91-2 / 58-95-7,231-710-0 / 200-405-4,38627,antioxidant;skin-conditioning,,false,2880
+25,GERANIOL,106-24-1,203-377-1,33991,perfuming;tonic,III/78,true,2699
+26,ETHYLHEXYLGLYCERIN,70445-33-9,408-080-2,33896,deodorant;skin-conditioning,,false,2514
+27,CI 77891,,,,cosmetic-colorant,,false,2407
+28,EDTA,60-00-4,200-449-4,33756,chelating,,false,2405
+29,CAPRYLYL GLYCOL,1117-86-8,214-254-7,74860,emollient;hair-conditioning;humectant;skin-conditioning,,false,2322
+30,GLYCERYL STEARATE,31566-31-1,250-705-4/286-490-9,34103,emollient;emulsifying,,false,1998
+31,BENZYL SALICYLATE,118-58-1,204-262-9,32159,perfuming;uv-absorber,III/75,true,1989
+32,BUTYROSPERMUM PARKII BUTTER,"194043-92-0, 91080-23-8",293-515-7,84401,skin-conditioning;viscosity-controlling,,false,1928
+33,COUMARIN,91-64-5,202-086-7,33057,perfuming,III/77,true,1885
+34,ALCOHOL DENAT.,,,74174,antifoaming;antimicrobial;astringent;masking;solvent;viscosity-controlling,,false,1844
+35,CETYL ALCOHOL,36653-82-4,253-149-0,32596,emollient;emulsifying;emulsion-stabilising;foam-boosting;masking;opacifying;surfactant;viscosity-controlling,,false,1800
+36,CARBOMER,9007-20-9 / 9003-01-4 / 76050-42-5 / 9062-04-8 / 9007-16-3 / 9007-17-4,- / - / - / - / - / -,74820,emulsion-stabilising;gel-forming;viscosity-controlling,,false,1717
+37,SILICA,7631-86-9 / 112945-52-5 / 60676-86-0,231-545-4 / 262-373-8 /310-060-2,78845,abrasive;absorbent;anticaking;bulking;opacifying;viscosity-controlling,,false,1714
+38,CI 19140,1934-21-0,217-699-5,32737,cosmetic-colorant,IV/44,false,1625
+39,CITRAL,5392-40-5,226-394-6,32857,flavouring;perfuming,III/70,true,1609
+40,ALPHA-ISOMETHYL IONONE,127-51-5,204-846-3,39665,perfuming;skin-conditioning,III/90,true,1589
+41,BUTYLENE GLYCOL,107-88-0,203-529-7,74756,humectant;masking;skin-conditioning;solvent;viscosity-controlling,,false,1557
+42,SORBITOL,50-70-4,200-061-5,38191,humectant;plasticiser;skin-conditioning,,false,1539
+43,LACTIC ACID,50-21-5,200-018-0,34809,buffering;humectant;skin-conditioning,,false,1535
+44,CI 77491,1309-37-1 / 1317-61-9 / 1345-27-3 / 52357-70-7 / 1345-25-1,215-168-2 / 215-277-5 / 215-722-3 / 257-870-1 / 215-721-8,32829,cosmetic-colorant,IV/135,false,1455
+45,GLYCOL DISTEARATE,627-83-8,211-014-3,34134,emollient;emulsifying;opacifying;skin-conditioning;viscosity-controlling,,false,1455
+46,SODIUM HYALURONATE,9067-32-7,,79556,humectant;skin-conditioning,,false,1402
+47,STEARIC ACID,57-11-4,200-313-4,79070,cleansing;emulsifying;emulsion-stabilising;masking;refatting;surfactant,,false,1348
+48,GUAR HYDROXYPROPYLTRIMONIUM CHLORIDE,65497-29-2,,34177,antistatic;film-forming;skin-conditioning;viscosity-controlling,,false,1276
+49,SODIUM CITRATE,68-04-2 / 6132-04-3,200-675-3,37816,buffering;chelating;masking,,false,1160
+50,CI 42090,3844-45-9,223-339-8,32756,cosmetic-colorant,IV/63,false,1107
+51,HYDRATED SILICA,10279-57-9 / 1343-98-2 / 7631-86-9 / 112926-00-8 / 63231-67-4,- / 215-683-2 / 231-545-4 / - / -,76428,abrasive;absorbent;anticaking;bulking;opacifying;viscosity-controlling,,false,1077
+52,METHYLISOTHIAZOLINONE,2682-20-4,220-239-6,35341,preservative,"V/57 Rinse-off products 0,0015 % V/39 Mixture of 5-Chloro-2-methyl-isothiazol-3(2H)-one and 2-Methyl-2H-isothiazol-3-one",false,1066
+53,CI 77499,12227-89-3 / 1309-37-1 / 1317-61-9 / 1345-25-1 / 1345-27-3 / 52357-70-7,235-442-5 / 215-168-2 / 215-277-5 / 215-721-8 / 215-722-3 / 257-870-1,32831,cosmetic-colorant,IV/137,false,1050
+54,MICA,12001-26-2,,35360,opacifying,,false,1037
+55,CELLULOSE GUM,9004-32-4,618-326-2,32485,binding;emulsion-stabilising;film-forming;perfuming;viscosity-controlling,,false,1014
+56,BENZOIC ACID,65-85-0,200-618-2,32134,bulking;masking;preservative,V/1,false,1011
+57,MENTHOL,1490-04-6 / 2216-51-5 / 89-78-1 / 15356-70-4,216-074-4 / 218-690-9 / 201-939-0 / 239-388-3,35228,denaturant;masking;refreshing;soothing,,false,992
+58,TITANIUM DIOXIDE,13463-67-7,236-675-5,38617,opacifying;uv-absorber;uv-filter,,false,989
+59,SODIUM SACCHARIN,128-44-9 / 6155-57-3,204-886-1 / -,80014,flavouring;masking;oral-care,,false,987
+60,SODIUM FLUORIDE,7681-49-4,231-667-8,37869,antiplaque;oral-care,III/31,false,982
+61,ALLANTOIN,97-59-6,202-592-8,31411,skin-conditioning;skin-protecting;soothing,,false,971
+62,GLYCERYL OLEATE,25496-72-4 / 111-03-5,247-038-6,76237,emollient;emulsifying;perfuming,,false,964
+63,CI 77492,51274-00-1 / 1345-27-3 / 20344-49-4 / 52357-70-7,257-098-5 / 215-722-3 / 215-570-8 / 257-670-1,32830,cosmetic-colorant,IV/136,false,955
+64,BUTTER,8029-34-3,310-127-6,92347,skin-conditioning,,false,933
+65,AROMA,,,31992,flavouring,,false,925
+66,METHYLCHLOROISOTHIAZOLINONE,26172-55-4,247-500-7,35333,preservative,V/39,false,901
+67,NIACINAMIDE,98-92-0,202-713-4,35499,smoothing,,false,901
+68,PROPANEDIOL,504-63-2 / 26264-14-2,207-997-3,58392,solvent;viscosity-controlling,,false,898
+69,TRIETHANOLAMINE,102-71-6,203-049-8,38702,buffering;emulsifying;masking;surfactant,III/62,false,879
+70,PARAFFINUM LIQUIDUM,8012-95-1 / 8042-47-5,232-384-2 / 232-455-8,35850,antistatic;emollient;skin-protecting;solvent,,false,870
+71,STEARYL ALCOHOL,112-92-5,204-017-6,38319,emollient;emulsifying;emulsion-stabilising;foam-boosting;masking;opacifying;refatting;surfactant;viscosity-controlling,,false,865
+72,SALICYLIC ACID,69-72-7,200-712-3,37595,antidandruff;hair-conditioning;keratolytic;masking;preservative;skin-conditioning,III/98 V/3,false,847
+73,BENZYL BENZOATE,120-51-4,204-402-9,32154,antimicrobial;perfuming;solvent,III/85,true,843
+74,OCTYLDODECANOL,5333-42-6,226-242-9,35610,emollient;masking;perfuming,,false,827
+75,C12-15 ALKYL BENZOATE,68411-27-8,270-112-4,74635,antimicrobial;emollient;skin-conditioning,,false,823
+76,EUGENOL,97-53-0,202-589-1,33910,denaturant;perfuming;tonic,III/71,true,806
+77,POLYQUATERNIUM-7,26590-05-6,,36882,antistatic;film-forming,III/66,false,805
+78,PENTYLENE GLYCOL,5343-92-0,226-285-3,58983,skin-conditioning;solvent,,false,787
+79,COCAMIDE MEA,68140-00-1,268-770-2,32919,emulsifying;emulsion-stabilising;foam-boosting;surfactant;viscosity-controlling,,false,778
+80,HYDROXYCITRONELLAL,107-75-5,203-518-7,34491,perfuming,III/72,true,775
+81,CERA ALBA,8012-89-3,232-383-7,32492,emollient;emulsifying;film-forming;perfuming,,false,752
+82,ISOPROPYL ALCOHOL,67-63-0,200-661-7,34680,antifoaming;perfuming;solvent;viscosity-controlling,,false,751
+83,"1,2-HEXANEDIOL",6920-22-5,230-029-6,54170,solvent,,false,733
+84,LECITHIN,8002-43-5 / 8030-76-0 (soybean),232-307-2 / 310-129-7,34995,antistatic;emollient;emulsifying;skin-conditioning,,false,730
+85,ISOPROPYL PALMITATE,142-91-6,205-571-1,77732,binding;emollient;masking;perfuming,,false,727
+86,CI 17200,3567-66-6,222-656-9,32730,cosmetic-colorant,IV/37 III/254,false,722
+87,DECYL GLUCOSIDE,54549-25-6; 58846-77-8; 141464-42-8; 68515-73-1,259-218-1,75502,cleansing;emulsion-stabilising;surfactant,,false,706
+88,CETRIMONIUM CHLORIDE,112-02-7,203-928-6,32590,antimicrobial;antistatic;emulsifying;preservative;surfactant,V/44,false,705
+89,ALCOHOL,64-17-5,200-578-6,31401,antifoaming;antimicrobial;astringent;masking;solvent;viscosity-controlling,,false,691
+90,BUTYL METHOXYDIBENZOYLMETHANE,70356-09-1,274-581-6,31713,uv-absorber;uv-filter,VI/8,false,675
+91,PEG-100 STEARATE,9004-99-3,,77453,surfactant,,false,675
+92,PALMITIC ACID,57-10-3,200-312-9,78421,emollient;emulsifying,,false,671
+93,SODIUM LAURYL SULFATE,151-21-3,205-788-1,37946,cleansing;denaturant;emulsifying;foaming;surfactant,,false,657
+94,ISOPROPYL MYRISTATE,110-27-0,203-751-4,34699,binding;emollient;masking;perfuming,,false,656
+95,PRUNUS AMYGDALUS DULCIS OIL,8007-69-0 / 90320-37-9,- / 291-063-5,78927,skin-conditioning,,false,653
+96,BUTYLPHENYL METHYLPROPIONAL,80-54-6,201-289-8,31735,perfuming,III/83,true,645
+97,BHT,128-37-0,204-881-4,32185,antioxidant;masking,,false,634
+98,DISTEARDIMONIUM HECTORITE,97280-96-1,306-493-1,33691,stabilising;viscosity-controlling,,false,633
+99,TETRASODIUM GLUTAMATE DIACETATE,51981-21-6,257-573-7,84400,chelating,,false,605
+100,ARGANIA SPINOSA KERNEL OIL,223747-87-3 ; 299184-75-1,,54495,emollient;skin-conditioning,,false,604
+101,PEG-7 GLYCERYL COCOATE,66105-29-1,68201-46-7,77274,,"Poly(oxy-1,2-ethanediyl), .alpha.,.alpha.',.alpha.''-1,2,3-propanetriyltris-.omega.-hydroxy-, monococonut acid ester (7 mol EO average molar ratio)",false,603
+102,STYRENE,100-42-5,202-851-5,41112,perfuming,,false,601
+103,ETHYLHEXYL SALICYLATE,118-60-5,204-263-4,33893,uv-absorber;uv-filter,VI/20,false,596
+104,BEHENTRIMONIUM CHLORIDE,17301-53-0,241-327-0,32112,antistatic;hair-conditioning;preservative,V/44,false,583
+105,TETRAMETHYL ACETYLOCTAHYDRONAPHTHALENES,54464-57-2 / 54464-59-4 / 68155-66-8 / 68155-67-9,259-174-3 / 259-175-9 / 268-978-3 / 268-979-9/915-730-3,40504,masking;perfuming;skin-conditioning,,false,571
+106,DIPROPYLENE GLYCOL,110-98-5 / 25265-71-8,203-821-4 / 246-770-3,75742,masking;perfuming;solvent;viscosity-controlling,,false,557
+107,HYDROXYACETOPHENONE,99-93-4,202-802-8,90948,antioxidant,,false,556
+108,LINALYL ACETATE,115-95-7,204-116-4,77311,masking,,false,549
+109,LAURYL GLUCOSIDE,110615-47-9,,56967,cleansing;surfactant,,false,532
+110,POLYSORBATE 20,9005-64-5,,79318,emulsifying;surfactant,,false,486
+111,CETEARETH-20,68439-49-6,,75105,cleansing;emulsifying;surfactant,,false,480
+112,BETAINE,107-43-7,203-490-6,74520,antistatic;hair-conditioning;humectant;skin-conditioning;viscosity-controlling,,false,476
+113,CI 15850,5858-81-1,227-497-9,32720,cosmetic-colorant,IV/27,false,469
+114,PENTAERYTHRITYL TETRA-DI-T-BUTYL HYDROXYHYDROCINNAMATE,6683-19-8,229-722-6,58972,antioxidant,,false,468
+115,PROPYLENE CARBONATE,108-32-7,203-572-1,37268,solvent;viscosity-controlling,,false,450
+116,SODIUM STEAROYL GLUTAMATE,38517-23-6 / 79811-24-8,253-980-9,80093,cleansing;emulsifying;hair-conditioning;skin-conditioning,,false,450
+117,BUTANE,106-97-8,203-448-7,31692,propellant,,false,444
+118,PROPANE,74-98-6,200-827-9,37260,propellant,,false,444
+119,BISABOLOL,515-69-5 / 23089-26-1,208-205-9 / 245-423-3,74499,masking;skin-conditioning;soothing,,false,438
+120,GLYCERYL STEARATE CITRATE,55840-13-6 / 86418-55-5,259-855-5,76253,emollient;emulsifying;skin-conditioning,,false,436
+121,METHYLPARABEN,99-76-3,202-785-7,35342,preservative,V/12,false,436
+122,MALTODEXTRIN,9050-36-6,232-940-4,35142,absorbent;binding;emulsion-stabilising;film-forming;hair-conditioning;skin-conditioning,,false,427
+123,POTASSIUM HYDROXIDE,1310-58-3,215-181-3,36981,buffering,"III/15a, 15d",false,427
+124,HEXYLENE GLYCOL,107-41-5,203-489-0,34283,emulsifying;perfuming;skin-conditioning;solvent;surfactant,,false,426
+125,ALOE BARBADENSIS LEAF JUICE POWDER,85507-69-3 / 94349-62-9,287-390-8 / 305-181-2,54348,skin-conditioning,,false,425
+126,LAURETH-4,5274-68-0 / 9002-92-0 / 68439-50-9,226-097-1 / 500-002-6 / 500-213-3,34915,antistatic;emulsifying;masking;surfactant,,false,421
+127,COCO-CAPRYLATE,,,87158,emollient,,false,419
+128,HYDROGENATED PALM GLYCERIDES CITRATE,91744-68-2,294-633-1,34371,emollient;skin-conditioning,,false,418
+129,ARGININE,74-79-3 / 7200-25-1,200-811-1 / 230-571-3,74314,antistatic;hair-conditioning;masking;skin-conditioning,,false,416
+130,VEGETABLE OIL,68956-68-3,273-313-5,92470,hair-conditioning;skin-conditioning,,false,415
+131,PERSEA GRATISSIMA OIL,8024-32-6,232-428-0,79502,skin-conditioning,,false,410
+132,GLYCERYL STEARATE SE,11099-07-3,234-325-6,76256,emulsifying,,false,409
+133,SORBIC ACID,110-44-1,203-768-7,38173,preservative,V/4,false,409
+134,ALUMINUM HYDROXIDE,21645-51-2,244-492-7,74215,emollient;humectant;opacifying;skin-protecting;viscosity-controlling,,false,408
+135,AMODIMETHICONE,71750-80-6,,31907,antistatic;hair-conditioning,,false,408
+136,ETHYLHEXYL METHOXYCINNAMATE,5466-77-3,226-775-7,33886,uv-absorber;uv-filter,VI/12,false,406
+137,ISOBUTANE,75-28-5,200-857-2,76816,propellant,,false,404
+138,SODIUM SALICYLATE,54-21-7,200-198-0,38052,denaturant;preservative,V/3,false,404
+139,CHLORPHENESIN,104-29-0,203-192-6,32667,antimicrobial;preservative,V/50,false,402
+140,ETHYLHEXYL TRIAZONE,88122-99-0,402-070-1,33895,uv-absorber;uv-filter,VI/15,false,398
+141,GLYCERYL CAPRYLATE,26402-26-6,247-668-1,34049,emollient;emulsifying,,false,397
+142,TIN OXIDE,18282-10-5,242-159-0,80260,abrasive;bulking;opacifying;viscosity-controlling,,false,394
+143,PETROLATUM,8009-03-8,232-373-2,79504,antistatic;emollient,II/904 (except if the full refining history is known and it can be shown that the substance from which it is produced is not a carcinogen),false,393
+144,ASCORBIC ACID,50-81-7 / 62624-30-0,200-066-2 / 263-644-3,74328,antioxidant;buffering;masking;skin-conditioning,,false,392
+145,SODIUM BICARBONATE,144-55-8,205-633-8,37736,abrasive;buffering;deodorant;oral-care;skin-protecting,,false,391
+146,BIS-ETHYLHEXYLOXYPHENOL METHOXYPHENYL TRIAZINE,187393-00-6,,74502,hair-conditioning;light-stabilizer;uv-absorber;uv-filter,,false,388
+147,ZINC,7440-66-6,231-175-3,86562,antioxidant,,false,388
+148,CI 15985,2783-94-0,220-491-7,32724,cosmetic-colorant,IV/31,false,387
+149,SQUALANE,111-01-3,203-825-6,38226,emollient;hair-conditioning;refatting;skin-conditioning,,false,386
+150,COCO-BETAINE,68424-94-2,270-329-4/931-700-2,75265,antistatic;cleansing;foam-boosting;hair-conditioning;skin-conditioning;surfactant;viscosity-controlling,,false,385
+151,ALUMINUM CHLOROHYDRATE,12042-91-0,234-933-1,31452,antiperspirant;astringent;deodorant,,false,381
+152,ISODODECANE,31807-55-3 / 93685-81-5 / 13475-82-6,250-816-8 / 297-629-8 / 236-757-0,34648,emollient;perfuming;solvent,,false,380
+153,DICAPRYLYL CARBONATE,1680-31-5,434-850-2,55832,emollient;skin-conditioning,,false,373
+154,ASCORBYL PALMITATE,137-66-6,205-305-4,32007,antioxidant;masking,,false,369
+155,STEARAMIDOPROPYL DIMETHYLAMINE,7651-02-7,231-609-1,38257,antistatic;emulsifying;hair-conditioning;surfactant,,false,368
+156,GLYCINE SOJA OIL,8001-22-7,232-274-4,34121,emollient;perfuming;skin-conditioning,,false,366
+157,VANILLIN,121-33-5,204-465-2,38868,masking,,false,366
+158,ETHYLHEXYL PALMITATE,29806-73-3,249-862-1,33890,emollient;perfuming,,false,355
+159,TALC,14807-96-6,238-877-9,38438,abrasive;absorbent;anticaking;bulking;opacifying;skin-protecting,III/59,false,350
+160,DICAPRYLYL ETHER,629-82-3,211-112-6,75672,emollient;skin-conditioning;solvent,,false,344
+161,MAGNESIUM NITRATE,10377-60-3,233-826-7,35108,hair-conditioning,,false,344
+162,SODIUM COCOYL GLUTAMATE,68187-32-6,269-087-2,37832,cleansing;surfactant,,false,342
+163,SODIUM LACTATE,72-17-3 / 867-56-1,200-772-0 / 212-762-3,79577,buffering;humectant;keratolytic,,false,341
+164,SODIUM XYLENESULFONATE,1300-72-7,215-090-9,38121,hydrotrope,,false,337
+165,CI 77007,12769-96-9 / 1302-83-6 / 57455-37-5,235-811-0 / 215-111-1 / -,32814,cosmetic-colorant,IV/120,false,331
+166,ALUMINA,1344-28-1,215-691-6,74191,abrasive;absorbent;anticaking;bulking;opacifying;viscosity-controlling,,false,329
+167,DEHYDROACETIC ACID,520-45-6 / 771-03-9 / 16807-48-0,208-293-9 / 212-227-4 / -,33185,preservative,V/13,false,325
+168,TEA-DODECYLBENZENESULFONATE,27323-41-7 / 68411-31-4,248-406-9 / 270-116-6,80634,cleansing;foaming;surfactant,III/62,false,323
+169,POTASSIUM CETYL PHOSPHATE,84861-79-0; 19035-79-1,284-374-2; 242-768-1,79512,emulsifying;surfactant,,false,321
+170,CHAMOMILLA RECUTITA FLOWER EXTRACT,84082-60-0,282-006-5,55292,masking;skin-conditioning,,false,320
+171,OCTOCRYLENE,6197-30-4,228-250-8,35585,uv-absorber;uv-filter,VI/10,false,316
+172,CARRAGEENAN,9000-07-1,232-524-2 (I),88730,,,false,313
+173,BEHENYL ALCOHOL,661-19-8,211-546-6,74589,binding;emollient;emulsion-stabilising;viscosity-controlling,,false,311
+174,PINENE,80-56-8,201-291-9,90064,antifoaming;masking,,false,311
+175,SODIUM LEVULINATE,19856-23-6,243-378-4,37948,skin-conditioning,,false,311
+176,CELLULOSE,9004-34-6,232-674-9,32480,absorbent;bulking;opacifying;viscosity-controlling,,false,310
+177,DMDM HYDANTOIN,6440-58-0,229-222-8,33723,preservative,V/33,false,310
+178,SODIUM GLUCONATE,527-07-1 / 14906-97-9,208-407-7 / 238-976-7,79485,chelating;skin-conditioning,,false,308
+179,SODIUM COCOYL ISETHIONATE,61789-32-0 / 58969-27-0,263-052-5,79383,cleansing;hair-conditioning;surfactant,,false,305
+180,CALCIUM CARBONATE,471-34-1,207-439-9 -- 215-279-6,32314,abrasive;buffering;bulking;opacifying;oral-care,IV/124,false,303
+181,TRIETHYL CITRATE,77-93-0,201-070-7,80375,masking;perfuming;plasticiser,,false,302
+182,TRISODIUM ETHYLENEDIAMINE DISUCCINATE,20846-91-7 / 178949-82-1,,59889,chelating,,false,301
+183,SODIUM C14-16 OLEFIN SULFONATE,68439-57-6,270-407-8/931-534-0,37771,cleansing;foaming;surfactant,,false,300
+184,CERA MICROCRISTALLINA,63231-60-7 64742-42-3,264-038-1 265-144-0,75078,binding;emulsion-stabilising;opacifying;viscosity-controlling,,false,298
+185,HYDROGENATED STARCH HYDROLYSATE,68425-17-2,270-337-8,76651,humectant,,false,292
+186,PARAFFIN,8002-74-2; 64742-51-4,232-315-6; 265-154-5,91023,perfuming;skin-conditioning;viscosity-controlling,,false,290
+187,ETHYLHEXYL STEARATE,22047-49-0,244-754-0,33894,emollient,,false,289
+188,SILICA DIMETHYL SILYLATE,68611-44-9,271-893-4,37684,anticaking;antifoaming;emollient;emulsion-stabilising;viscosity-controlling,,false,288
+189,CI 14700,4548-53-2,224-909-9,32711,cosmetic-colorant,IV/18,false,285
+190,SODIUM POLYACRYLATE,9003-04-7 / 25549-84-2,,79997,absorbent;binding;emollient;emulsion-stabilising;film-forming;hair-fixing;skin-conditioning;viscosity-controlling,,false,283
+191,SODIUM SULFATE,7727-73-3 / 7757-82-6,/ 231-820-9,38093,bulking;viscosity-controlling,,false,283
+192,SODIUM COCO-SULFATE,97375-27-4,306-683-4,37829,cleansing;emulsifying;surfactant,,false,280
+193,PIROCTONE OLAMINE,68890-66-4,272-574-2,36604,preservative,III/61 V/35,false,279
+194,XYLITOL,87-99-0,201-788-0,38920,humectant;skin-conditioning,,false,278
+195,HISTIDINE,71-00-1,200-745-3,34297,antistatic;humectant;skin-conditioning,,false,274
+196,MAGNESIUM SULFATE,7487-88-9; 10034-99-8 (heptahydrate) ; 18939-43-0,231-298-2,35121,bulking;viscosity-controlling,,false,274
+197,TERPINEOL,8000-41-7,232-268-1,80711,masking;perfuming,,false,274
+198,TRIMETHYLSILOXYSILICATE,,,80398,antifoaming;emollient;skin-conditioning,,false,274
+199,CI 77510,14038-43-8 / 12240-15-2 / 25869-00-5,237-875-5 / - / 247-304-1,32832,cosmetic-colorant,IV/138,false,273
+200,ZINC OXIDE,1314-13-2,215-222-5,38968,bulking;cosmetic-colorant;skin-protecting;uv-absorber;uv-filter,IV/144- Not to be used in applications that may lead to exposure of the end- user's lungs by inhalation VI/30 VI/30a,false,269
+201,CERAMIDE NP,72968-43-5,277-140-6 (I),92555,hair-conditioning;skin-conditioning,,false,268
+202,DIETHYLAMINO HYDROXYBENZOYL HEXYL BENZOATE,302776-68-7,443-860-6,38990,uv-filter,VI/28,false,267
+203,SODIUM PALMATE,61790-79-2,263-162-3,38009,cleansing;emulsifying;surfactant;viscosity-controlling,,false,267
+204,GLUCOSE,50-99-7,200-075-1,34012,humectant,,false,266
+205,AMYL CINNAMAL,122-40-7,204-541-5,31923,perfuming,III/67,true,263
+206,PROPYLPARABEN,94-13-3,202-307-7,37312,perfuming;preservative,V/12,false,262
+207,STEARETH-2,9005-00-9 (Generic) / 16057-43-5,500-017-8 / -,78990,emulsifying;surfactant,,false,261
+208,KAOLIN,1332-58-7,310-194-1,34795,abrasive;absorbent;anticaking;bulking;cosmetic-colorant;opacifying,IV/119,false,258
+209,BEESWAX,8006-40-4,8012-89-3,92344,,232-383-7 (I),false,256
+210,CI 16035,25956-17-6,247-368-0,32725,cosmetic-colorant,IV/32,false,256
+211,BIOTIN,58-85-5,200-399-3,32188,antiseborrhoeic;hair-conditioning;skin-conditioning,,false,254
+212,CAFFEINE,58-08-2,200-362-1,32304,masking;skin-conditioning,,false,254
+213,SODIUM PHOSPHATE,7558-80-7 / 7632-05-5,231-449-2 / 231-558-5,38030,buffering,,false,253
+214,DISODIUM COCOAMPHODIACETATE,,931-291-0,75824,cleansing;foam-boosting;hair-conditioning;hydrotrope;skin-conditioning;surfactant,,false,251
+215,PHENYLBENZIMIDAZOLE SULFONIC ACID,27503-81-7,248-502-0,36535,light-stabilizer;uv-absorber;uv-filter,,false,249
+216,AMINOMETHYL PROPANOL,124-68-5,204-709-8,74367,buffering,III/61,false,247
+217,CETYL PALMITATE,540-10-3,208-736-6,74965,emollient;masking;skin-conditioning,,false,245
+218,CI 74160,147-14-8,205-685-1,32799,cosmetic-colorant,IV/105,false,245
+219,LAURIC ACID,143-07-7,205-582-1,34931,cleansing;emulsifying;surfactant,,false,243
+220,PEG-8,5117-19-1 / 25322-68-3 (generic),225-856-4,77303,humectant;solvent,,false,243
+221,UREA,57-13-6,200-315-5,38838,antistatic;buffering;humectant;skin-conditioning,,false,240
+222,POLYETHYLENE,9002-88-4,,78649,abrasive;film-forming;viscosity-controlling,,false,239
+223,GLYCINE,56-40-6,200-272-2,34117,antistatic;buffering;hair-conditioning;skin-conditioning,,false,237
+224,TRIDECETH-10,24938-91-8 / 69011-36-5,*607-463-3 / 500-241-6,80313,cleansing;surfactant,,false,237
+225,SODIUM PALM KERNELATE,61789-89-7,263-097-0,79901,cleansing;emulsifying;surfactant;viscosity-controlling,,false,234
+226,BENZOPHENONE-4,4065-45-6,223-772-2,32143,uv-absorber;uv-filter,VI/22,false,232
+227,HYDROXYPROPYL GUAR HYDROXYPROPYLTRIMONIUM CHLORIDE,71329-50-5,,76869,antistatic;hair-conditioning,,false,232
+228,ZINC CITRATE,546-46-3,208-901-2,80748,antiplaque;oral-care,III/24,false,231
+229,CETEARYL GLUCOSIDE,246159-33-1,,75137,emulsifying;surfactant,,false,229
+230,MYRISTYL MYRISTATE,3234-85-3,221-787-9,35459,emollient;opacifying;skin-conditioning,,false,227
+231,RETINYL PALMITATE,79-81-2,201-228-5,37482,skin-conditioning,,false,227
+232,SODIUM METHYL COCOYL TAURATE,61791-42-2,263-174-9,79777,cleansing;foaming;surfactant,,false,226
+233,SORBITAN ISOSTEARATE,71902-01-7,276-171-2,38179,emulsifying,,false,226
+234,TRIETHOXYCAPRYLYLSILANE,2943-75-1,220-941-2,59822,binding,,false,222
+235,TREHALOSE,99-20-7,202-739-6,80292,humectant;moisturising,,false,221
+236,HONEY,8028-66-8,,92416,flavouring;humectant;skin-conditioning,,false,220
+237,MAGNESIUM CHLORIDE,7786-30-3,232-094-6,35088,viscosity-controlling,,false,220
+238,HEXAMETHYLINDANOPYRAN,1222-05-5,214-946-9,56371,masking;perfuming,,false,218
+239,SODIUM LAUROYL SARCOSINATE,137-16-6,205-281-5,37941,antistatic;cleansing;emulsifying;foaming;hair-conditioning;skin-conditioning;surfactant;viscosity-controlling,,false,215
+240,GLYCOL STEARATE,111-60-4,203-886-9,34143,emollient;emulsifying;opacifying;surfactant,,false,214
+241,SODIUM STEARATE,822-16-2,212-490-5,38064,cleansing;emulsifying;surfactant;viscosity-controlling,,false,214
+242,METHYLPROPANEDIOL,2163-42-0,412-350-5,78489,solvent,,false,210
+243,VITIS VINIFERA,85594-37-2 / 84929-27-1,2287-896-9 / 84-511-6,60112,masking;skin-protecting,,false,209
+244,SODIUM COCOATE,61789-31-9,263-050-4,37824,cleansing;emulsifying;surfactant,,false,207
+245,DIBUTYL ADIPATE,105-99-7,203-350-4,75650,emollient;film-forming;plasticiser;skin-conditioning;solvent,,false,205
+246,POLYBUTENE,9003-28-5 / 9003-29-6,,78566,binding;viscosity-controlling,,false,205
+247,CI 77742,10101-66-3,233-257-4,32834,cosmetic-colorant,IV/140,false,200
+248,POLYSORBATE 60,9005-67-8,,79321,emulsifying;surfactant,,false,200
+249,TRIDECETH-6,24938-91-8 / 69011-36-5,*607-463-3 / 500-241-6,80330,emulsifying;surfactant,,false,200
+250,CINNAMAL,104-55-2,203-213-9,32846,denaturant;flavouring;perfuming,III/76,true,198
+251,COCAMIDE DEA,68603-42-9,271-657-0/931-329-6,32918,emulsifying;emulsion-stabilising;foam-boosting;surfactant;viscosity-controlling,III/60,false,198
+252,STEARETH-21,9005-00-9 (Generic),,79291,cleansing;emulsifying;surfactant,,false,198
+253,THEOBROMA CACAO SEED BUTTER,84649-99-0 / 8002-31-1,283-480-6 / -,60291,emollient;masking;skin-conditioning;skin-protecting,,false,198
+254,CI 47005,8004-92-0 / 94891-32-4 / 95193-83-2 / 68814-04-0,- / 305-632-3 / 305-897-5,32776,cosmetic-colorant,IV/82,false,196
+255,LEVULINIC ACID,123-76-2,204-649-2,35007,perfuming;skin-conditioning,,false,196
+256,MYRISTIC ACID,544-63-8,208-875-2,35442,cleansing;emulsifying;perfuming,,false,195
+257,PHOSPHORIC ACID,7664-38-2,231-633-2,36546,buffering,,false,195
+258,SUCROSE,57-50-1,200-334-9,38376,humectant;skin-conditioning;soothing,,false,191
+259,CINNAMYL ALCOHOL,104-54-1,203-212-3,32853,flavouring;perfuming,III/69,true,190
+260,GERANYL ACETATE,105-87-3,203-341-5,33995,perfuming;tonic,,false,190
+261,STEARETH-20,9005-00-9 (Generic),,78992,cleansing;emulsifying;surfactant,,false,190
+262,SERINE,302-84-1 / 56-45-1,206-130-6 / 200-274-3,37660,antistatic;hair-conditioning;masking;skin-conditioning,,false,189
+263,ULTRAMARINES,1302-83-6 / 1317-97-1 / 1345-00-2 / 11118-33-5 / 12703-66-1 / 12769-96-9 / 57455-37-5,215-111-1 / 215-711-3 / 235-811-0 / - / - / - / -,80486,hair-dyeing,IV/120,false,189
+264,BUTYL ACETATE,123-86-4,204-658-1,74737,masking;solvent,,false,187
+265,HYDROGEN PEROXIDE,7722-84-1,231-765-0,34325,antimicrobial;oxidising,III/12,false,187
+266,TAPIOCA STARCH,9005-25-8,232-679-6,60067,viscosity-controlling,,false,187
+267,AMMONIUM LAURYL SULFATE,2235-54-3,218-793-9,74412,cleansing;foaming;surfactant,,false,185
+268,HYALURONIC ACID,9004-61-9,232-678-0,34315,antistatic;humectant;moisturising;skin-conditioning,,false,185
+269,CI 60730,4430-18-6,224-618-7,32784,cosmetic-colorant,IV/90,false,183
+270,HYDROGENATED VEGETABLE OIL,68334-28-1,269-820-6,34414,emollient;skin-conditioning,,false,183
+271,CI 73360,2379-74-0,219-163-6,32794,cosmetic-colorant,IV/100,false,182
+272,SODIUM ASCORBYL PHOSPHATE,66170-10-3,425-180-1,58719,antioxidant,,false,182
+273,CAPRYLHYDROXAMIC ACID,7377-03-9,230-936-7,86262,chelating,,false,180
+274,FARNESOL,4602-84-0,225-004-1,33921,deodorant;perfuming,III/82,true,180
+275,CI 45410,18472-87-2 / 13473-26-2,242-355-6 / 236-747-6,32772,cosmetic-colorant,IV/79,false,177
+276,NITROCELLULOSE,9004-70-0,,35506,film-forming,,false,177
+277,PANTOLACTONE,599-04-2; 79-50-5,209-963-3; 201-210-7,56935,humectant;skin-conditioning,,false,176
+278,CHOLESTEROL,57-88-5,200-353-2,74991,emollient;emulsifying;skin-conditioning;stabilising;viscosity-controlling,,false,172
+279,MYRISTYL ALCOHOL,112-72-1,204-000-3,77246,emollient;emulsion-stabilising;foam-boosting;skin-conditioning;viscosity-controlling,,false,172
+280,ETIDRONIC ACID,2809-21-4,220-552-8,33900,chelating,III/53,false,170
+281,PEG-150 DISTEARATE,9005-08-7,,77715,emulsifying;surfactant;viscosity-controlling,,false,170
+282,BEHENTRIMONIUM METHOSULFATE,81646-13-1 / 241148-21-0,279-791-1,74588,antistatic;hair-conditioning;surfactant,,false,167
+283,CAMPHOR,464-49-3 / 76-22-2,207-355-2 / 200-945-0,32377,denaturant;masking;plasticiser,,false,167
+284,POLYHYDROXYSTEARIC ACID,27924-99-8 / 58128-22-6,- / -,79007,emulsifying,,false,167
+285,POLOXAMER 407,9003-11-6,,36666,emulsifying;surfactant,,false,165
+286,CI 42051,3536-49-0,222-573-8,32753,cosmetic-colorant,IV/60,false,164
+287,DISODIUM PYROPHOSPHATE,7758-16-9,231-835-0,75795,anticorrosive;buffering;chelating,,false,163
+288,POLYGLYCERYL-3 DIISOSTEARATE,66082-42-6 / 85666-92-8,- / -,78891,emulsifying,,false,162
+289,ACETYL TRIBUTYL CITRATE,77-90-7,201-067-0,73988,masking;perfuming;plasticiser,,false,161
+290,ETHYL ACETATE,141-78-6,205-500-4,33805,perfuming;solvent,,false,161
+291,ISOEUGENOL,97-54-1,202-590-7,34653,flavouring;perfuming,III/73,true,161
+292,NEOPENTYL GLYCOL,126-30-7,204-781-0,57337,plasticiser;solvent,,false,161
+293,SODIUM COCOAMPHOACETATE,90387-76-1,291-352-6/931-291-0,79366,cleansing;foaming;hair-conditioning;surfactant,,false,161
+294,ANETHOLE,104-46-1,203-205-5,74302,denaturant;masking,,false,160
+295,COCAMIDE MIPA,68333-82-4,269-793-0/931-596-9,32920,emulsifying;emulsion-stabilising;foam-boosting;surfactant;viscosity-controlling,,false,159
+296,OLEIC ACID,112-80-1,204-007-1,77906,emollient;emulsifying,,false,158
+297,PEG-200 HYDROGENATED GLYCERYL PALMATE,,,78063,cleansing;emulsifying;solvent;surfactant,,false,157
+298,DISODIUM LAURETH SULFOSUCCINATE,39354-45-5 / 40754-59-4 / 42016-08-0 / 58450-52-5 / 68815-56-5,- / 255-062-3 / - / - / -,75765,cleansing;foam-boosting;foaming;hydrotrope;surfactant,,false,156
+299,PPG-5-CETETH-20,9087-53-0 / 37311-01-6,,78589,emulsifying;surfactant,,false,155
+300,ADIPIC ACID,124-04-9,204-673-3,74283,buffering;masking,,false,154
+301,INULIN,9005-80-5,232-684-3,56723,skin-conditioning,,false,154
+302,MICROCRYSTALLINE CELLULOSE,9004-34-6,232-674-9,78508,absorbent;anticaking;bulking;emulsion-stabilising;opacifying;stabilising;viscosity-controlling,,false,154
+303,CARVONE,6485-40-1 / 99-49-0 / 2244-16-8,229-352-5 / 218-827-2 / 202-759-5,74838,flavouring;masking;perfuming,,false,151
+304,PHENYL TRIMETHICONE,2116-84-9,218-320-6,79701,antifoaming;hair-conditioning;skin-conditioning,,false,151
+305,SORBITAN OLIVATE,223706-40-9,,38182,emulsifying,,false,151
+306,COCAMIDOPROPYL HYDROXYSULTAINE,68139-30-0,268-761-3,75240,antistatic;cleansing;foam-boosting;hair-conditioning;skin-conditioning;surfactant;viscosity-controlling,,false,149
+307,JUNIPERUS VIRGINIANA,94334-11-9,305-091-3,39762,perfuming,,false,149
+308,SODIUM LAUROYL LACTYLATE,13557-75-0,236-942-6,37938,emulsifying,,false,149
+309,PVP,9003-39-8,,37364,antistatic;binding;emulsion-stabilising;film-forming;hair-fixing;viscosity-controlling,,false,147
+310,SODIUM ISETHIONATE,1562-00-1,216-343-6,37896,antistatic;cleansing;hair-conditioning;skin-conditioning,,false,147
+311,SODIUM MONOFLUOROPHOSPHATE,10163-15-2 / 7631-97-2,233-433-0 / 231-552-2,37971,antiplaque;oral-care,III/27,false,146
+312,PEG-120 METHYL GLUCOSE DIOLEATE,86893-19-8,,77545,emulsifying,,false,145
+313,PHYTOSPHINGOSINE,554-62-1,,36557,hair-conditioning;skin-conditioning,,false,145
+314,POLYSORBATE 80,9005-65-6,,36902,denaturant;emulsifying;surfactant,,false,145
+315,MACADAMIA TERNIFOLIA SEED OIL,128497-20-1 / 129811-19-4,- / -,77513,emollient,,false,144
+316,HELIANTHUS ANNUUS HYBRID OIL,164250-88-8,,34235,emollient,,false,141
+317,MAGNESIUM STEARATE,557-04-0,209-150-3,35120,anticaking;bulking;cosmetic-colorant;moisturising,IV/150,false,141
+318,P-ANISIC ACID,100-09-4,202-818-5,35837,masking,,false,141
+319,CARAMEL,8028-89-5,232-435-9,32434,cosmetic-colorant;masking,IV/146,false,140
+320,CERAMIDE AP,100403-19-8,309-560-3,32501,hair-conditioning;skin-conditioning,,false,140
+321,CI 75470,1390-65-4,215-724-4,32809,cosmetic-colorant;masking,IV/115,false,140
+322,PEG-45M,25322-68-3,,76914,humectant,,false,140
+323,JOJOBA ESTERS,,,34778,emollient;moisturising;skin-conditioning;soothing,,false,139
+324,TRIHYDROXYSTEARIN,139-44-6,205-364-6,38718,skin-conditioning;viscosity-controlling,,false,139
+325,GLYCOLIC ACID,79-14-1,201-180-5,34147,buffering,,false,138
+326,POLYACRYLAMIDE,9003-05-8,,36687,antistatic;binding;film-forming,III/66,false,138
+327,PROLINE,147-85-3 (L-) / 609-36-9 (dl-alpha),205-702-2 / 210-189-3,78685,hair-conditioning;skin-conditioning,,false,138
+328,STEARALKONIUM BENTONITE,130501-87-0,,78869,gel-forming;viscosity-controlling,,false,138
+329,GLUTAMIC ACID,56-86-0,200-293-7,34017,antistatic;hair-conditioning;humectant,,false,137
+330,IODOPROPYNYL BUTYLCARBAMATE,55406-53-6,259-627-5,34582,preservative,V/56,false,137
+331,HYDROGENATED POLYDECENE,68037-01-4,500-183-1,76642,emollient;hair-conditioning;masking;perfuming;skin-conditioning;solvent,,false,135
+332,M-AMINOPHENOL,591-27-5,209-711-2,35147,hair-dyeing,III/217,false,135
+333,TRIBEHENIN,18641-57-1,242-471-7,38647,emollient;skin-conditioning,,false,135
+334,CHLORHEXIDINE DIGLUCONATE,18472-51-0,242-354-0,32659,antimicrobial;oral-care;preservative,V/42,false,134
+335,ZINC GLUCONATE,4468-02-4,224-736-9,38961,deodorant;skin-conditioning,III/24,false,134
+336,AMYL SALICYLATE,2050-08-0,218-080-2,31924,perfuming;skin-conditioning,,false,132
+337,CERAMIDE EOP,,,92562,hair-conditioning;skin-conditioning,,false,131
+338,RESORCINOL,108-46-3,203-585-2,79461,hair-dyeing;masking,III/22,false,131
+339,CETEARYL OLIVATE,,,55337,hair-conditioning,,false,129
+340,HYDROLYZED COLLAGEN,92113-31-0 / 73049-73-7,295-635-5 / -,76560,antistatic;emollient;film-forming;hair-conditioning;humectant;skin-conditioning,,false,129
+341,PRUNUS ARMENIACA KERNEL OIL,68650-44-2 / 72869-69-3,272-046-1 / -,78931,masking;skin-conditioning,,false,129
+342,SUCRALOSE,56038-13-2,259-952-2,59924,skin-conditioning,,false,129
+343,CALCIUM CHLORIDE,10043-52-4,233-140-8,32318,astringent;viscosity-controlling,,false,128
+344,HYDROGENATED COCO-GLYCERIDES,91744-42-2,294-604-3,34338,emollient;skin-conditioning,,false,128
+345,HYDROXYPROPYL METHYLCELLULOSE,9004-65-3,,34537,antistatic;binding;emulsion-stabilising;film-forming;surfactant;viscosity-controlling,,false,128
+346,NYLON-12,25038-74-8,,35565,bulking;opacifying;viscosity-controlling,,false,127
+347,OZOKERITE,64742-33-2,265-134-6,78292,binding;emulsion-stabilising;opacifying;viscosity-controlling,,false,127
+348,HOMOSALATE,118-56-9,204-260-8,34299,skin-conditioning;uv-absorber;uv-filter,VI/3,false,126
+349,SEA SALT,7647-14-5,231-598-3,92507,abrasive;humectant;skin-conditioning,,false,126
+350,CALCIUM ALUMINUM BOROSILICATE,65997-17-3,266-046-0,55174,bulking,,false,125
+351,CETEARETH-25,68439-49-6,,75108,cleansing;emulsifying;surfactant,,false,125
+352,CI 15880,6417-83-0,229-142-3,32722,cosmetic-colorant,IV/29,false,124
+353,CI 74260,1328-53-6,215-524-7,32801,cosmetic-colorant,IV/107,false,124
+354,LAURETH-2,3055-93-4 / 9002-92-0 / 68439-50-9,221-279-7 / 500-002-6 / 500-213-3,76942,cleansing;emulsifying;surfactant,,false,124
+355,DIAZOLIDINYL UREA,78491-02-8,278-928-2,33218,preservative,V/46,false,123
+356,DIISOSTEARYL MALATE,67763-18-2 / 81230-05-9,267-041-6,75620,emollient;skin-conditioning;surfactant,,false,123
+357,ETHANOLAMINE,141-43-5,205-483-3,33796,buffering,III/61,false,123
+358,PEG-60 HYDROGENATED CASTOR OIL,61788-85-0,,77219,emulsifying;surfactant,,false,123
+359,THREONINE,72-19-5 / 80-68-2,200-774-1 / 201-300-6,38594,antistatic;hair-conditioning;hair-waving-or-straightening,,false,123
+360,UBIQUINONE,303-98-0 / 1339-63-5 / 60684-33-5,206-147-9 / 215-668-0,38807,antioxidant;skin-conditioning,,false,122
+361,PEG-150 PENTAERYTHRITYL TETRASTEARATE,,,77719,emulsifying,,false,121
+362,SACCHARIDE ISOMERATE,100843-69-4,,79971,humectant,,false,119
+363,TARTARIC ACID,133-37-9 / 147-71-7 / 87-69-4,205-105-7 / 205-695-6 / 201-766-0,38476,buffering;masking,,false,119
+364,TETRASODIUM ETIDRONATE,3794-83-0,223-267-7,38570,chelating;emulsion-stabilising;viscosity-controlling,III/53,false,119
+365,ALUMINUM SESQUICHLOROHYDRATE,11089-92-2,234-310-4,31686,antiperspirant;astringent;deodorant,,false,118
+366,BETA-CARYOPHYLLENE,87-44-5,201-746-1,54743,masking;perfuming;skin-conditioning,,false,117
+367,SCLEROTIUM GUM,39464-87-4,254-464-6,78705,emulsion-stabilising;skin-conditioning;viscosity-controlling,,false,117
+368,SODIUM LAUROYL ISETHIONATE,7381-01-3,230-949-8,37937,antistatic;cleansing;foaming;hair-conditioning;skin-conditioning;surfactant,,false,117
+369,MICROCRYSTALLINE WAX,63231-60-7,264-038-1 (I),92425,binding;bulking;emulsion-stabilising;viscosity-controlling,,false,116
+370,N-BUTYL ALCOHOL,71-36-3,200-751-6,35484,denaturant;perfuming;solvent,,false,116
+371,CALCIUM SODIUM BOROSILICATE,,,55187,bulking,,false,114
+372,CANDELILLA CERA,8006-44-8,232-347-0,32382,emollient;film-forming,,false,112
+373,CYCLOMETHICONE,69430-24-6 / 556-67-2 / 541-02-6 / 540-97-6,- / 209-136-7 / 208-764-9 / 208-762-8,33101,antistatic;emollient;hair-conditioning;humectant;solvent;viscosity-controlling,,false,112
+374,TRIETHYLENE GLYCOL,112-27-6,203-953-2,80352,masking;perfuming;viscosity-controlling,,false,112
+375,PALMITOYL TRIPEPTIDE-1,147732-56-7,,92513,,"L-Lysine, N-(1-oxohexadecyl)glycyl-L-histidyl-",false,111
+376,CI 16255,2611-82-7,220-036-2,32728,cosmetic-colorant,IV/35,false,110
+377,CI 60725,81-48-1,201-353-5,32783,cosmetic-colorant,IV/89,false,110
+378,GLUCONOLACTONE,90-80-2,202-016-5,34009,chelating;skin-conditioning,,false,110
+379,POLYQUATERNIUM-37,26161-33-1,,79206,antistatic;film-forming,,false,110
+380,ADENOSINE,58-61-7,200-389-9,31367,skin-conditioning,,false,109
+381,CANOLA OIL,120962-03-0,,74796,skin-conditioning;emollient,,false,109
+382,CI 77163,7787-59-9,232-122-7,32817,cosmetic-colorant,IV/123,false,109
+383,ISONONYL ISONONANOATE,59219-71-5 / 42131-25-9,261-665-2 / -,76782,antistatic;emollient;skin-conditioning,,false,109
+384,C13-14 ISOPARAFFIN,246538-79-4,,32236,emollient;solvent,,false,107
+385,FRUCTOSE,57-48-7,200-333-3,33960,humectant,,false,107
+386,POLYGLYCERYL-4 ISOSTEARATE,,,78910,emulsifying,,false,107
+387,ZINC PYRITHIONE,13463-41-7,236-671-3,38974,antidandruff;antiseborrhoeic;hair-conditioning;preservative,,false,107
+388,ACETIC ACID,64-19-7,200-580-7,31572,buffering;masking,,false,106
+389,ALANINE,302-72-7 / 56-41-7,206-126-4 / 200-273-8,31395,antistatic;hair-conditioning;masking;skin-conditioning,,false,106
+390,ASCORBYL GLUCOSIDE,129499-78-1,425-980-0,54531,antioxidant,,false,106
+391,ROSA CANINA FRUIT OIL,84696-47-9 / 84603-93-0,283-652-0 / -,79666,emollient;skin-conditioning,,false,106
+392,TRIDECETH-12,24938-91-8 / 69011-36-5,*607-463-3 / 500-241-6,80316,emulsifying;surfactant,,false,106
+393,PERLITE,130885-09-5,,59093,absorbent;bulking,,false,105
+394,TRIDECYL TRIMELLITATE,94109-09-8,302-446-4,38699,emollient;skin-conditioning,,false,105
+395,HYDROLYZED SILK,96690-41-4,306-235-8,34459,antistatic;hair-conditioning;humectant;skin-conditioning,,false,104
+396,ZINC SULFATE,7446-19-7 / 7733-02-0 / 7746-20-0,- / 231-793-3 / -,38978,antimicrobial;antiplaque;astringent;oral-care,III/24,false,103
+397,DIETHYLHEXYL BUTAMIDO TRIAZONE,154702-15-5,,33301,uv-absorber;uv-filter,VI/17,false,102
+398,DISODIUM COCOYL GLUTAMATE,68187-30-4,269-085-1,75827,cleansing;surfactant,,false,102
+399,DISODIUM ETIDRONATE,7414-83-7,231-025-7,55904,chelating,III/53,false,102
+400,SODIUM OLIVATE,61789-88-6,263-096-5,79898,cleansing;emulsifying;surfactant;viscosity-controlling,,false,101
+401,MAGNESIUM CARBONATE HYDROXIDE,12125-28-9,235-192-7,35087,binding;buffering;bulking;viscosity-controlling,,false,100
+402,PHENETHYL ALCOHOL,60-12-8,200-456-2,36519,masking,,false,99
+403,STEARAMIDE AMP,36284-86-3,,38241,foam-boosting;viscosity-controlling,,false,99
+404,STEARALKONIUM HECTORITE,71011-26-2 / 94891-33-5 / 12691-60-0,275-126-4 / 305-633-9 / -,38239,gel-forming;viscosity-controlling,,false,98
+405,CYCLODEXTRIN,7585-39-9 / 12619-70-4,231-493-2,75402,absorbent;chelating,,false,97
+406,PENTAERYTHRITYL TETRAISOSTEARATE,62125-22-8,263-423-1,36473,emollient;emulsifying;surfactant,,false,97
+407,POLYGLYCERYL-4 CAPRATE,160391-93-5,,78907,emulsifying,,false,97
+408,CI 77288,1308-38-9,215-160-9,32823,cosmetic-colorant,IV/129,false,96
+409,DIISOPROPYL SEBACATE,7491-02-3,231-306-4,75613,emollient;plasticiser;skin-conditioning;solvent,,false,96
+410,ACETYLCEDRENE,32388-55-9,251-020-3,39011,perfuming,,false,95
+411,CETYLPYRIDINIUM CHLORIDE,123-03-5,204-593-9,32626,antimicrobial;antistatic;deodorant;emulsifying;hair-conditioning;oral-care;surfactant,,false,94
+412,MALIC ACID,97-67-6,202-601-5,35136,buffering,,false,94
+413,ZINC CHLORIDE,7646-85-7,231-592-0,38955,oral-care;soothing,III/24,false,94
+414,DIPOTASSIUM GLYCYRRHIZATE,68797-35-3,272-296-1,33554,humectant;skin-conditioning,,false,93
+415,THYMOL,89-83-8,201-944-8,38597,denaturant;hair-dyeing;masking,,false,93
+416,BENZOPHENONE-1,131-56-6,205-029-4,32137,uv-absorber,,false,92
+417,PANTHENYL ETHYL ETHER,667-83-4,211-569-1,35840,antistatic;hair-conditioning,,false,92
+418,ZINC CARBONATE,3486-35-9,222-477-6,80746,opacifying,,false,91
+419,CETEARETH-12,68439-49-6,,75097,emulsifying;surfactant,,false,90
+420,DECYLENE GLYCOL,1119-86-4,214-288-2,55718,skin-conditioning,,false,90
+421,DIACETONE ALCOHOL,123-42-2,204-626-7,75628,masking;solvent,,false,90
+422,SODIUM ANISATE,536-45-8,208-634-1,82817,antimicrobial;flavouring,,false,90
+423,ARACHIDYL ALCOHOL,629-96-9,211-119-4,74355,emollient;emulsion-stabilising;viscosity-controlling,,false,89
+424,CETEARYL ETHYLHEXANOATE,90411-68-0,291-445-1,75136,emollient;hair-conditioning;skin-conditioning,,false,89
+425,HYDROXYISOHEXYL 3-CYCLOHEXENE CARBOXALDEHYDE,31906-04-4 / 51414-25-6,250-863-4 / 257-187-9,41531,masking;perfuming,II/1380 From 23 August 2019 cosmetic products containing that substance shall not be placed on the Union market. From 23 August 2021 cosmetic products containing that substance shall not be made available on the Union market.’;,true,89
+426,SODIUM HYALURONATE CROSSPOLYMER,105524-32-1,,79557,humectant;skin-conditioning,,false,89
+427,C15-19 ALKANE,64741-76-0 ; 64742-46-7,265-077-7 ; 265-148-2,91129,solvent,II/764,false,88
+428,PALMITOYL TETRAPEPTIDE-7,,,56918,skin-conditioning,,false,88
+429,PEG-12 DIMETHICONE,,,57431,hair-conditioning;skin-conditioning,,false,87
+430,POLYGLYCERYL-2 DIPOLYHYDROXYSTEARATE,144470-58-6,,84283,skin-conditioning,,false,87
+431,CI 77000,7429-90-5,231-072-3,32811,cosmetic-colorant,IV/117,false,86
+432,MENTHA VIRIDIS LEAF OIL,84696-51-5 / 8008-79-5,283-656-2 / -,57942,astringent;masking;skin-conditioning,,false,86
+433,SODIUM DEHYDROACETATE,4418-26-2,224-580-1,37851,preservative,V/13,false,86
+434,MEL,8028-66-8,,35197,emollient;humectant;moisturising,,false,85
+435,PEG-4 RAPESEEDAMIDE,85536-23-8,,78445,viscosity-controlling,,false,85
+436,CAPRYLOYL GLYCINE,14246-53-8,238-122-3,74851,cleansing;hair-conditioning;surfactant,,false,84
+437,ASPARTIC ACID,56-84-8 / 617-45-8,200-291-6 / 210-513-3,74340,antistatic;hair-conditioning;masking;skin-conditioning,,false,83
+438,GLYCERYL LAURATE,27215-38-4 / 142-18-7,248-337-4 / 205-526-6,76230,emollient;emulsifying,,false,83
+439,HYDROGENATED JOJOBA OIL,92457-12-0 / 61789-91-1,296-292-4 / -,76610,abrasive;emollient;skin-conditioning,,false,83
+440,ISOAMYL LAURATE,6309-51-9,228-626-1,34597,emollient;skin-conditioning,,false,83
+441,TRIDECETH-3,4403-12-7 / 24938-91-8 / 69011-36-5,224-540-3 / *607-463-3 / 500-241-6,80324,emulsifying;surfactant,,false,83
+442,XYLITYLGLUCOSIDE,,,60201,humectant;skin-conditioning,,false,83
+443,ZINC NEODECANOATE,27253-29-8,248-370-4,38967,anticaking;opacifying;viscosity-controlling,,false,83
+444,DISTEARYLDIMONIUM CHLORIDE,107-64-2,203-508-2,33702,antistatic;hair-conditioning,,false,82
+445,LAURYL ALCOHOL,112-53-8,203-982-0,77060,emollient;emulsifying;emulsion-stabilising;viscosity-controlling,,false,82
+446,OLUS OIL,68956-68-3,273-313-5,35729,emollient,,false,82
+447,SODIUM LAUROYL METHYL ISETHIONATE,,,86105,cleansing;surfactant,,false,82
+448,TRISODIUM EDTA,150-38-9,205-758-8,38772,chelating,,false,82
+449,BIOSACCHARIDE GUM-1,194237-89-3,,32187,skin-conditioning,,false,81
+450,GLYCERYL BEHENATE,30233-64-8 / 6916-74-1,250-097-0,76196,emollient;emulsifying,,false,81
+451,HEXYL LAURATE,34316-64-8,251-932-1,34269,emollient;skin-conditioning,,false,81
+452,LACTOBACILLUS,,,84107,skin-conditioning,,false,81
+453,ROSMARINUS OFFICINALIS LEAF OIL,84604-14-8 / 8000-25-7,283-291-9,79866,masking;skin-conditioning,,false,81
+454,TRIMETHYLPENTANEDIYL DIBENZOATE,68052-23-3,268-316-3,59864,plasticiser,,false,81
+455,"2-OLEAMIDO-1,3-OCTADECANEDIOL",54422-45-6,,31508,skin-conditioning,,false,80
+456,BIS-AMINOPROPYL DIMETHICONE,106214-84-0,,54678,hair-conditioning,,false,80
+457,BUTYLPARABEN,94-26-8,202-318-7,31734,masking;preservative,V/12,false,80
+458,MANNITOL,69-65-8,200-711-8,35167,binding;humectant;masking;moisturising;skin-conditioning,,false,80
+459,TROMETHAMINE,77-86-1,201-064-4,80438,buffering;masking,III/61,false,80
+460,VANILLA PLANIFOLIA FRUIT EXTRACT,8024-06-4 / 84650-63-5,- / 283-521-8,60035,skin-conditioning;skin-protecting;smoothing,,false,80
+461,AVENA SATIVA KERNEL EXTRACT,84012-26-0,281-672-4,74463,abrasive;antioxidant;emollient;skin-conditioning,,false,79
+462,C10-18 TRIGLYCERIDES,85665-33-4,288-123-8,74614,emollient;skin-conditioning;solvent,,false,79
+463,COLLAGEN,9007-34-5,232-697-4,75462,hair-conditioning;moisturising;skin-conditioning,,false,79
+464,UNDECANE,1120-21-4,214-300-6,85415,emollient;skin-conditioning,,false,79
+465,AMMONIUM POLYACRYLOYLDIMETHYL TAURATE,62152-14-1,,54601,emulsion-stabilising;viscosity-controlling,,false,78
+466,HYDROXYETHYL UREA,1320-51-0,215-304-0,56805,hair-conditioning;humectant;skin-conditioning,,false,78
+467,TRIDECANE,629-50-5,211-093-4,41150,perfuming,,false,78
+468,ARACHIDIC ACID,506-30-9,208-031-3,74353,cleansing;emulsifying;opacifying;surfactant,,false,77
+469,CHONDRUS CRISPUS,,,90042,masking;skin-conditioning,,false,77
+470,EUCALYPTOL,470-82-6,207-431-5,33902,denaturant;perfuming;tonic,,false,77
+471,LANOLIN,8006-54-0,232-348-6,34857,antistatic;emollient;emulsifying;hair-conditioning;skin-conditioning;surfactant,,false,77
+472,PELARGONIUM GRAVEOLENS FLOWER OIL,90082-51-2 / 8000-46-2,290-140-0 / -,57527,masking,,false,77
+473,SODIUM SULFITE,7757-83-7,231-821-4,38095,hair-waving-or-straightening;preservative,III/99 V/9,false,77
+474,HYDROLYZED SODIUM HYALURONATE,,,87175,skin-conditioning,,false,76
+475,POLYGLYCERYL-2 TRIISOSTEARATE,120486-24-0,,78790,emulsifying,,false,76
+476,BORON NITRIDE,10043-11-5,233-136-6,32211,absorbent;opacifying;skin-conditioning,,false,75
+477,CITRUS LIMON FRUIT EXTRACT,92346-89-9 / 84929-31-7,296-174-2 / 284-515-8,85114,masking;skin-conditioning,II/358 R1,false,75
+478,LACTOBACILLUS FERMENT,,,34816,skin-conditioning,,false,75
+479,COCOGLYCERIDES,92045-31-3,295-412-2,75277,emollient;emulsifying;skin-conditioning,,false,74
+480,MELALEUCA ALTERNIFOLIA LEAF OIL,85085-48-9 / 8022-72-8 / 68647-73-4,285-377-1 / - / -,40048,antioxidant;perfuming,,false,74
+481,METHYL SALICYLATE,119-36-8,204-317-7,35325,denaturant;perfuming;soothing,,false,74
+482,SODIUM TALLOWATE,8052-48-0,232-491-4,80216,cleansing;emulsifying;foam-boosting;surfactant;viscosity-controlling,,false,74
+483,TRIDECETH-9,24938-91-8 / 69011-36-5,*607-463-3 / 500-241-6,80335,emulsifying;surfactant,,false,74
+484,ARACHIDYL GLUCOSIDE,,,54563,emulsifying;surfactant,,false,73
+485,BENZALDEHYDE,100-52-7,202-860-4,74599,denaturant;flavouring;masking;perfuming,,false,73
+486,CETYL ETHYLHEXANOATE,59130-69-7,261-619-1,32603,emollient,,false,73
+487,ETHYLPARABEN,120-47-8,204-399-4,33899,preservative,V/12,false,73
+488,POLYACRYLATE CROSSPOLYMER-6,,,87557,emulsion-stabilising;viscosity-controlling,,false,73
+489,POLYMETHYLSILSESQUIOXANE,68554-70-1,,79017,opacifying,,false,73
+490,VINYL DIMETHICONE,53529-60-5,,84211,viscosity-controlling,,false,73
+491,CALCIUM GLUCONATE,299-28-5,206-075-8,32326,humectant;oral-care;skin-conditioning,,false,72
+492,CI 42053,2353-45-9,219-091-5,32754,cosmetic-colorant,IV/61,false,72
+493,LACTOSE,63-42-3,200-559-2,34832,humectant;skin-conditioning,,false,72
+494,PHENYLALANINE,63-91-2 / 150-30-1,200-568-1 / 205-756-7,79702,hair-conditioning;masking;skin-conditioning,,false,72
+495,POTASSIUM PHOSPHATE,7778-77-0 / 16068-46-5,231-913-4 / 240-213-8,79722,buffering,,false,72
+496,BENZOPHENONE-3,131-57-7,205-031-5,32142,uv-absorber;uv-filter,VI/4,false,71
+497,POTASSIUM CHLORIDE,7447-40-7,231-211-8,36948,viscosity-controlling,,false,71
+498,POTASSIUM COCOATE,61789-30-8,263-049-9,79516,emulsifying;surfactant,,false,71
+499,ROSA DAMASCENA FLOWER WATER,90106-38-0,290-260-3,59340,masking;skin-conditioning;skin-protecting,,false,71
+500,SODIUM ACETYLATED HYALURONATE,,,58706,humectant,,false,71
+501,SUCROSE ACETATE ISOBUTYRATE,126-13-6,204-771-6,38377,film-forming;plasticiser,,false,71
+502,ANISE ALCOHOL,,,,perfuming,,true,70
+503,BENZYL CINNAMATE,103-41-3,203-109-3,32155,perfuming,III/81,true,70
+504,CITRUS GRANDIS,,,92595,,,false,70
+505,ISOLEUCINE,73-32-5 / 443-79-8,200-798-2 / 207-139-8,34662,antistatic;hair-conditioning;skin-conditioning,,false,70
+506,MENTHYL LACTATE,59259-38-0,261-678-3,78159,masking;refreshing,,false,70
+507,PPG-26-BUTETH-26,9038-95-3 / 9065-63-8,,80039,hair-conditioning;skin-conditioning,,false,70
+508,RETINOL,68-26-8 / 11103-57-4,200-683-7 / 234-328-2,37479,skin-conditioning,,false,70
+509,FUMARIC ACID,110-17-8,203-743-0,33964,buffering,,false,69
+510,POLYVINYL BUTYRAL,63148-65-2,,79331,binding;film-forming;viscosity-controlling,,false,69
+511,QUATERNIUM-80,134737-05-6,,79356,antistatic;hair-conditioning,,false,69
+512,VALINE,516-06-3 / 640-68-6 / 72-18-4,208-220-0 / 211-368-9 / 200-773-6,38864,antistatic;hair-conditioning;masking;skin-conditioning,,false,68
+513,CI 45380,17372-87-1 / 548-26-5 / 15876-39-8 / 15086-94-9 / 94021-89-3,241-409-6 / - / 240-005-7 / 239-138-3 / 301-481-2,32769,cosmetic-colorant,IV/76,false,67
+514,POLYGLYCERYL-10 LAURATE,34406-66-1,,78761,skin-conditioning,,false,67
+515,CI 15510,633-96-5,211-199-0,32714,cosmetic-colorant,IV/21,false,66
+516,MENTHA ARVENSIS LEAF OIL,68917-18-0,,57860,masking,,false,66
+517,CITRUS AURANTIUM DULCIS PEEL OIL,8008-57-9,,92537,masking;skin-conditioning,,false,65
+518,ILLITE,12173-60-3,,56705,abrasive;absorbent;anticaking;bulking,,false,65
+519,PANTOTHENIC ACID,79-83-4,201-229-0,77009,antistatic;hair-conditioning;skin-conditioning,,false,65
+520,PCA,98-79-3,202-700-3,77186,humectant;moisturising,,false,65
+521,SINE ADIPE LAC,,,78957,antistatic;skin-conditioning,,false,65
+522,COCOS NUCIFERA FRUIT EXTRACT,8001-31-8,232-282-8,55633,emollient;hair-conditioning;skin-conditioning,,false,64
+523,GELLAN GUM,71010-52-1,275-117-5,33988,film-forming;viscosity-controlling,,false,64
+524,SODIUM METABISULFITE,7681-57-4 / 7757-74-6,231-673-0 / -,37956,antioxidant;preservative;reducing,III/99 V/9,false,64
+525,ALGAE,,,96259,skin-conditioning,,false,63
+526,DISTARCH PHOSPHATE,55963-33-2,,75950,absorbent;anticaking;binding,,false,63
+527,HELIANTHUS ANNUUS SEED CERA,68937-99-5,273-107-5,56522,emollient,,false,63
+528,SODIUM C12-13 PARETH SULFATE,,,79150,cleansing;emulsifying;surfactant,,false,63
+529,SODIUM LAUROYL GLYCINATE,,,90936,cleansing;surfactant,,false,63
+530,STANNOUS FLUORIDE,7783-47-3,231-999-3,38231,antiplaque;oral-care,III/35,false,63
+531,2-METHYLRESORCINOL,608-25-3,210-155-8,31503,hair-dyeing,III/243,false,62
+532,CETETH-20,9004-95-9,,75150,cleansing;emulsifying;surfactant,,false,62
+533,LINOLEIC ACID,60-33-3 (CIS),200-470-9 (CIS),77323,antistatic;cleansing;emollient;hair-conditioning;skin-conditioning;surfactant,,false,62
+534,SODIUM COCOYL GLYCINATE,90387-74-9,291-350-5,58959,cleansing;hair-conditioning;skin-conditioning,,false,62
+535,STEARETH-6,9005-00-9 (Generic) / 2420-29-3,,79066,emulsifying;surfactant,,false,62
+536,DECYL OLEATE,3687-46-5,222-981-6,75506,emollient;skin-conditioning,,false,61
+537,DISODIUM LAURYL SULFOSUCCINATE,13192-12-6 / 19040-44-9 / 26838-05-1,236-149-5 / 248-030-5,75776,cleansing;foam-boosting;foaming;hydrotrope;skin-conditioning;surfactant,,false,61
+538,ISOPENTANE,78-78-4,201-142-8,34672,propellant;solvent;viscosity-controlling,,false,61
+539,SQUALENE,111-02-4,203-826-1,78861,antistatic;emollient;hair-conditioning;refatting;skin-conditioning,,false,61
+540,SUCROSE COCOATE,91031-88-8,2292-993-4,38382,,,false,60
+541,POLYGLYCERYL-3 METHYLGLUCOSE DISTEARATE,,,78897,emulsifying,,false,59
+542,CI 61570,4403-90-1,224-546-6,32786,cosmetic-colorant,IV/92,false,58
+543,GLYCOL,107-21-1,203-473-3,34128,humectant;solvent;viscosity-controlling,,false,58
+544,LAUROYL LYSINE,52315-75-0,257-843-4,34940,hair-conditioning;skin-conditioning;viscosity-controlling,,false,58
+545,CI 45100,3520-42-1,222-529-8,32764,cosmetic-colorant,IV/71,false,57
+546,INOSITOL,87-89-8,201-781-2,34573,antistatic;hair-conditioning;humectant,,false,57
+547,MAGNESIUM HYDROXIDE,1309-42-8,215-170-3,35096,absorbent;buffering,,false,57
+548,PPG-2 HYDROXYETHYL COCAMIDE,,,59511,emulsifying;surfactant,,false,57
+549,PROPYLENE GLYCOL DICAPRYLATE,7384-98-7,230-962-9,37281,emollient;viscosity-controlling,,false,57
+550,COPPER GLUCONATE,527-09-3,208-408-2,33028,skin-conditioning;skin-protecting,,false,56
+551,HYDROGENATED VEGETABLE GLYCERIDES CITRATE,97593-31-2,307-334-9,34412,emollient;emulsifying;skin-conditioning;stabilising,,false,56
+552,POTASSIUM NITRATE,7757-79-1,231-818-8,37002,oral-care;soothing,,false,56
+553,HYDROLYZED JOJOBA ESTERS,,,56623,film-forming;hair-conditioning;skin-conditioning,,false,55
+554,MACADAMIA INTEGRIFOLIA SEED OIL,438545-25-6; 159518-86-2,,57478,skin-conditioning,,false,55
+555,RHAMNOSE,3615-41-6 / 10030-85-0,222-793-4,79550,humectant;masking,,false,55
+556,SIMETHICONE,8050-81-5,,78955,antifoaming;emollient;hair-conditioning;skin-conditioning,,false,55
+557,URTICA DIOICA,84012-40-8,281-685-5,38844,hair-conditioning,,false,55
+558,BETA-GLUCAN,26874-89-5,,54744,skin-conditioning,,false,54
+559,OLEYL ALCOHOL,143-28-2 / 593-47-5,205-597-3 / 209-791-9,78022,emollient;masking;perfuming;solvent;viscosity-controlling,,false,54
+560,CHROMIUM OXIDE GREENS,1308-38-9,215-160-9,32690,hair-dyeing,IV/129,false,53
+561,CITRUS PARADISI,93763-95-2 / 72869-73-9,297-916-8 / -,41413,perfuming,II/358 R1,false,53
+562,ZINC STEARATE,557-05-1,209-151-9,38977,anticaking;cosmetic-colorant;viscosity-controlling,IV/150,false,53
+563,THIOGLYCERIN,96-27-5,202-495-0,38586,depilatory;hair-waving-or-straightening;keratolytic;reducing,,false,52
+564,"TOLUENE-2,5-DIAMINE",95-70-5,202-442-1,38635,hair-dyeing,III/9a,false,52
+565,ALGIN,9005-38-3 / 57606-04-9,,74179,binding;masking;viscosity-controlling,,false,51
+566,ETHOXYDIGLYCOL,111-90-0,203-919-7,33802,humectant;perfuming;solvent,III/297,false,51
+567,MANGIFERA INDICA SEED BUTTER,90063-86-8,290-045-4,57696,skin-conditioning,,false,51
+568,P-AMINOPHENOL,123-30-8,204-616-2,35831,hair-dyeing,III/272 - (EC) No 1197/2013,false,51
+569,POLYMETHYL METHACRYLATE,9011-14-7,,79016,film-forming,,false,51
+570,PROPYLHEPTYL CAPRYLATE,868839-23-0,,83771,emollient,,false,51
+571,TETRAPOTASSIUM PYROPHOSPHATE,7320-34-5,230-785-7,80751,buffering;chelating;oral-care,,false,51
+572,BENZALKONIUM CHLORIDE,63449-41-2 / 68391-01-5 / 68424-85-1 / 85409-22-9,264-151-6 / 269-919-4 / 270-325-2 / 287-089-1,32129,antimicrobial;antistatic;deodorant;preservative;surfactant,V/54 III/65,false,50
+573,BETA-CAROTENE,7235-40-7,230-636-6,32173,skin-conditioning,IV/111,false,50
+574,CALCIUM PANTOTHENATE,137-08-6,205-278-9,74910,antistatic;hair-conditioning,,false,50
+575,CAPRYLYL METHICONE,17955-88-3,241-881-3,55141,skin-conditioning,,false,50
+576,CETEARETH-33,68439-49-6,,75115,cleansing;emulsifying;surfactant,,false,50
+577,DENATONIUM BENZOATE,3734-33-6,223-095-2,33188,denaturant;masking,,false,50
+578,ERYTHRITOL,7541-59-5; 149-32-6,231-418-3; 205-737-3,33792,humectant;moisturising;skin-conditioning,,false,50
+579,LAURETH-3,3055-94-5 / 68439-50-9,221-280-2 / 500-213-3,34911,emulsifying;surfactant,,false,50
+580,POLYVINYL ALCOHOL,9002-89-5 / 25213-24-5,,79330,film-forming;viscosity-controlling,,false,50
+581,TERPINOLENE,586-62-9,209-578-0,41511,perfuming,III/133,false,50
+582,BETA-SITOSTEROL,83-46-5,201-480-6,74521,emulsion-stabilising;masking;skin-conditioning;stabilising,,false,49
+583,CERESIN,8001-75-0,232-290-1,75087,antistatic;binding;emulsion-stabilising;hair-conditioning;opacifying;viscosity-controlling,,false,49
+584,CYANOCOBALAMIN,68-19-9,200-680-0,33091,skin-conditioning,,false,49
+585,GLYCERYL LINOLEATE,2277-28-3 / 26545-74-4,218-901-4 / 247-788-4,34084,emollient;emulsifying,,false,49
+586,HYDROGENATED PALM GLYCERIDE,91744-73-9,294-638-9,34369,emollient;emulsifying;skin-conditioning;stabilising;surfactant,,false,49
+587,LYSINE HCL,657-27-2 / 10098-89-2 / 22834-80-6,211-519-9 / 233-234-9 (L) / 245-258-7 (DL),84654,hair-conditioning;skin-conditioning,,false,49
+588,SODIUM LAURATE,629-25-4,211-082-4,79582,cleansing;emulsifying;surfactant,,false,49
+589,SORBITAN SESQUIOLEATE,8007-43-0,232-360-1,38185,emulsifying,,false,49
+590,ZINC RICINOLEATE,13040-19-2,235-911-4,38975,anticaking;deodorant;opacifying,,false,49
+591,BENTONITE,1302-78-9,215-108-5,32125,absorbent;bulking;emulsion-stabilising;viscosity-controlling,IV/119,false,48
+592,DIISOPROPYL ADIPATE,6938-94-9,230-072-0,75609,emollient;masking;plasticiser;skin-conditioning;solvent,,false,48
+593,HYDROXYAPATITE,1306-06-5,215-145-7,34479,abrasive;bulking;emulsion-stabilising,,false,48
+594,PEG-115M,25322-68-3,,77462,binding;emulsion-stabilising;viscosity-controlling,,false,48
+595,PEG-7 PROPYLHEPTYL ETHER,,,85652,emulsion-stabilising,,false,48
+596,"2,4-DIAMINOPHENOXYETHANOL HCL",66422-95-5,266-357-1,31476,hair-dyeing,III/242,false,47
+597,DECETH-3,26183-52-8,,75433,emulsifying;surfactant,,false,47
+598,DROMETRIZOLE TRISILOXANE,155633-54-8,,33742,uv-absorber;uv-filter,VI/16,false,47
+599,GELATIN CROSSPOLYMER,,,56326,skin-conditioning,,false,47
+600,ISOPROPYL ISOSTEARATE,31478-84-9 / 68171-33-5,250-651-1 / 269-023-3,34693,binding;emollient;skin-conditioning,,false,47
+601,LINOLEAMIDOPROPYL PG-DIMONIUM CHLORIDE PHOSPHATE,,,35027,antistatic,,false,47
+602,OENOTHERA BIENNIS OIL,90028-66-3,289-859-2,35639,emollient,,false,47
+603,PENTASODIUM TRIPHOSPHATE,7758-29-4,231-838-7,36486,buffering;chelating,,false,47
+604,POLYGLYCERYL-3 POLYRICINOLEATE,29894-35-7 / 235783-76-3,- / -,78902,emulsifying;viscosity-controlling,,false,47
+605,SODIUM CARBONATE,497-19-8,207-838-8,37794,buffering;bulking,,false,47
+606,TETRASODIUM IMINODISUCCINATE,144538-83-0,,60284,chelating,,false,47
+607,C12-20 ALKYL GLUCOSIDE,,,54882,emulsifying;surfactant,,false,46
+608,IMIDAZOLIDINYL UREA,39236-46-9,254-372-6,34567,preservative,V/27,false,46
+609,POTASSIUM ALUM,10043-67-1 / 7784-24-9,233-141-3 / -,79432,astringent,,false,46
+610,SODIUM LAURYL GLUCOSE CARBOXYLATE,,,59276,cleansing;surfactant,,false,46
+611,3-O-ETHYL ASCORBIC ACID,86404-04-8,,84672,skin-conditioning,,false,45
+612,CHONDRUS CRISPUS POWDER,9000-07-1,232-524-2,82321,abrasive,,false,45
+613,GLUTATHIONE,70-18-8,200-725-4,34021,reducing,,false,45
+614,GLYCERETH-26,31694-55-0,,76277,humectant;viscosity-controlling,,false,45
+615,GLYCERYL UNDECYLENATE,,,56331,emollient;emulsifying;skin-conditioning,,false,45
+616,HEXADIMETHRINE CHLORIDE,68393-49-7,,34256,antistatic,,false,45
+617,HYDROXYETHYLPIPERAZINE ETHANE SULFONIC ACID,7365-45-9,230-907-9,56812,buffering,,false,45
+618,METHYL 2-OCTYNOATE,,,,perfuming,,true,45
+619,POLOXAMINE 1307,11111-34-5,,36673,emulsifying;surfactant,,false,45
+620,POLYGLYCERYL-6 BEHENATE,,,58563,emulsion-stabilising,,false,45
+621,T-BUTYL ALCOHOL,75-65-0,200-889-7,38478,denaturant;perfuming;solvent,,false,45
+622,4-AMINO-2-HYDROXYTOLUENE,2835-95-2,220-618-6,31522,hair-dyeing,III/241,false,44
+623,ALUMINUM ZIRCONIUM TETRACHLOROHYDREX GLY,134910-86-4,,31820,antiperspirant;astringent;deodorant,III/50,false,44
+624,C14-22 ALCOHOLS,,,54892,emulsion-stabilising,,false,44
+625,CAPRYLIC ACID,124-07-2,204-677-5,74813,cleansing;emulsifying;masking;perfuming;surfactant,,false,44
+626,HYDROXYSTEARIC ACID,106-14-9,203-366-1,34555,cleansing;emulsifying;surfactant,,false,44
+627,METHYL METHACRYLATE,80-62-6,201-297-1,83732,anticaking;opacifying,,false,44
+628,OLETH-30,9004-98-2,,78008,cleansing;emulsifying;surfactant,,false,44
+629,PHENYLPROPANOL,1335-12-2 / 122-97-4,215-621-4 / 204-587-6,79707,masking;perfuming;solvent,,false,44
+630,POLYQUATERNIUM-11,53633-54-8,,79108,antistatic;film-forming,,false,44
+631,POTASSIUM CITRATE,866-84-2,212-755-5,36949,buffering;chelating,,false,44
+632,SORBITAN LAURATE,1338-39-2,215-663-3/931-434-7,38180,emulsifying,,false,44
+633,BENZISOTHIAZOLINONE,2634-33-5,220-120-9,32133,antimicrobial,,false,43
+634,CERAMIDE NG,,,92227,skin-conditioning,,false,43
+635,CITRUS AURANTIUM BERGAMIA PEEL OIL,89957-91-5,289-612-9,89008,,,false,43
+636,SODIUM HYDROXYPROPYL STARCH PHOSPHATE,221355-22-2,,37893,abrasive;bulking;viscosity-controlling,,false,43
+637,PHTHALIC ANHYDRIDE,85-44-9,201-607-5,95928,,,false,42
+638,POLYGLYCERYL-6 STEARATE,95461-65-7,,58640,emollient,,false,42
+639,PYRUS MALUS FRUIT EXTRACT,85251-63-4,286-475-7,58863,skin-conditioning,,false,42
+640,SODIUM LAUROAMPHOACETATE,66161-62-4,266-197-2,79678,cleansing;foam-boosting;foaming;hair-conditioning;surfactant,,false,42
+641,TRITICUM VULGARE GERM OIL,68917-73-7 / 84012-44-2,- / 281-689-7,80430,emollient;skin-conditioning,,false,42
+642,ACRYLONITRILE,107-13-1,203-466-5,95285,,II/682 - CMR1B,false,41
+643,DISODIUM STEAROYL GLUTAMATE,38079-62-8,253-773-3,33659,cleansing;hair-conditioning;skin-conditioning;surfactant,,false,41
+644,MONTMORILLONITE,1318-93-0,215-288-5,35396,absorbent;bulking;emulsion-stabilising;stabilising;viscosity-controlling,,false,41
+645,CAMELLIA JAPONICA SEED OIL,223748-13-8,,55212,emollient;skin-conditioning,,false,40
+646,COPERNICIA CERIFERA WAX,8015-86-9,232-399-4,91028,depilatory,,false,40
+647,CREATINE,57-00-1 / 6020-87-7,200-306-6 / -,55520,skin-conditioning,,false,40
+648,ISOPROPYL LAUROYL SARCOSINATE,230309-38-3,,57579,skin-conditioning,,false,40
+649,MILK,8049-98-7,,92426,skin-conditioning,,false,40
+650,PAPAIN,9001-73-4,232-627-2,35846,antistatic;hair-conditioning;skin-conditioning,,false,40
+651,SODIUM ACETATE,127-09-3,204-823-8,37720,buffering;masking,,false,40
+652,GLUCOMANNAN,,,85937,skin-conditioning;skin-protecting,,false,39
+653,PPG-3 MYRISTYL ETHER,63793-60-2,,80058,emollient;skin-conditioning,,false,39
+654,STEARETH-100,9005-00-9 (Generic),,78984,gel-forming;surfactant,,false,39
+655,YEAST EXTRACT,8013-01-2,68876-77-7,92474,,,false,39
+656,DISTEAROYLETHYL HYDROXYETHYLMONIUM METHOSULFATE,,,75956,antistatic;hair-conditioning,,false,38
+657,LAURYL PEG-9 POLYDIMETHYLSILOXYETHYL DIMETHICONE,,,57051,hair-conditioning;skin-conditioning;surfactant,,false,38
+658,MAGNESIUM ASPARTATE,2068-80-6 / 18962-61-3,218-191-6,77615,skin-conditioning,,false,38
+659,PEG-80 SORBITAN LAURATE,9005-64-5,,77482,surfactant,,false,38
+660,PHYTIC ACID,83-86-3,201-506-6,36555,chelating,,false,38
+661,POLYAMINOPROPYL BIGUANIDE,32289-58-0 [1]/27083-27-8 [2]/28757-47-3 [3]/ 133029-32-0 [4],608-723-9 [1]/608-042-7 [2]/923-111-4 [3]/- [4],36692,preservative,,false,38
+662,POLYGLYCERYL-4 LAURATE,75798-42-4,,78911,emulsifying,,false,38
+663,SILK AMINO ACIDS,96690-41-4,306-235-8,37698,hair-conditioning;humectant;skin-conditioning,,false,38
+664,ACRYLAMIDE,79-06-1,201-173-7,95284,,II/681,false,37
+665,GALACTOARABINAN,9036-66-2,232-910-0,33968,film-forming,,false,37
+666,GINKGO BILOBA LEAF EXTRACT,90045-36-6,289-896-4,56174,skin-conditioning,,false,37
+667,METHYL GLUCETH-20,68239-42-9,,35291,humectant;moisturising,,false,37
+668,PEG-4,25322-68-3,,78322,humectant;solvent,,false,37
+669,PEG-60 ALMOND GLYCERIDES,226993-90-4,,77214,emulsifying,,false,37
+670,POLYGLYCERYL-6 CAPRYLATE,,,58646,emulsifying,,false,37
+671,POLYSILICONE-11,63394-02-5,*613-211-3,79220,film-forming,,false,37
+672,VINEGAR,8028-52-2,,92471,,,false,37
+673,ACETYLATED GLYCOL STEARATE,22613-51-0,245-122-7,73995,emollient;emulsion-stabilising;skin-conditioning,,false,36
+674,BUTYLOCTYL SALICYLATE,190085-41-7,,31733,hair-conditioning;skin-conditioning;solvent,,false,36
+675,CARNOSINE,305-84-0,206-169-9,55088,skin-conditioning,,false,36
+676,CI 14720,3567-69-9,222-657-4,32712,cosmetic-colorant,IV/19,false,36
+677,DIGLYCERIN,"59113-36-9, 25618-55-7","261-605-5, *607-759-2",75728,humectant;skin-conditioning,,false,36
+678,HEXANAL,66-25-1,200-624-5,76399,masking,,false,36
+679,HONEY EXTRACT,91052-92-5,293-255-4,92417,flavouring;humectant;skin-conditioning,,false,36
+680,MALTOSE,69-79-4,200-716-5,35143,masking;moisturising;skin-conditioning,,false,36
+681,NEOPENTYL GLYCOL DIHEPTANOATE,68855-18-5,272-469-1,57338,emollient;skin-conditioning,,false,36
+682,POLOXAMER 124,9003-11-6,,80128,emulsifying;surfactant,,false,36
+683,POLYGLYCERYL-10 STEARATE,79777-30-3,,78771,skin-conditioning,,false,36
+684,CREAM,,,33061,emollient;skin-conditioning,,false,35
+685,DIATOMACEOUS EARTH,61790-53-2 / -,- / 231-545-4,84553,abrasive;anticaking;bulking;opacifying,,false,35
+686,DIETHYLHEXYL SYRINGYLIDENEMALONATE,444811-29-4,,55849,skin-protecting,,false,35
+687,HYDROGENATED PALM GLYCERIDES,91744-66-0,294-631-0,34370,emollient;emulsifying;skin-conditioning;viscosity-controlling,,false,35
+688,HYDROXYPROPYLTRIMONIUM HYALURONATE,,,56838,film-forming,,false,35
+689,O-CYMEN-5-OL,3228-02-2 / 39660-61-2,221-761-7 / -,35637,preservative,V/38,false,35
+690,PPG-1 TRIDECETH-6,,,79829,skin-conditioning;surfactant,,false,35
+691,PRUNUS AMYGDALUS DULCIS SEED EXTRACT,90320-37-9,291-063-5,58569,skin-conditioning,,false,35
+692,QUATERNIUM-87,92201-88-2,931-745-8,58937,cleansing;hair-conditioning;surfactant,,false,35
+693,SODIUM OLEATE,143-19-1 / 16558-02-4,205-591-0,79887,cleansing;emulsifying;surfactant;viscosity-controlling,,false,35
+694,SODIUM SILICATE,1344-09-8,215-687-4,38057,anticorrosive;buffering,,false,35
+695,STANNOUS CHLORIDE,7772-99-8,231-868-0,38230,reducing,,false,35
+696,DIMETHYL ETHER,115-10-6,204-065-8,75863,propellant;solvent;viscosity-controlling,,false,34
+697,DIPOTASSIUM PHOSPHATE,7758-11-4,231-834-5,75739,anticorrosive;buffering,,false,34
+698,DISODIUM LAUROYL GLUTAMATE,,,55890,cleansing;hair-conditioning;skin-conditioning;surfactant,,false,34
+699,ECTOIN,96702-03-3,,56122,skin-conditioning,,false,34
+700,HYDROGENATED VEGETABLE GLYCERIDE,,,34410,emollient;emulsifying;stabilising;surfactant;viscosity-controlling,,false,34
+701,OLEYL ERUCATE,17673-56-2,241-654-9,35709,emollient,,false,34
+702,PENTAERYTHRITYL TETRAETHYLHEXANOATE,7299-99-2,230-743-8,36471,emollient;viscosity-controlling,,false,34
+703,TAURINE,107-35-7,203-483-8,38477,buffering,,false,34
+704,TRIETHYLHEXANOIN,7360-38-5,230-896-0,80354,hair-conditioning;masking;perfuming;skin-conditioning,,false,34
+705,BENZOTRIAZOLYL DODECYL P-CRESOL,125304-04-3,,54653,uv-absorber,,false,33
+706,CETEARETH-60 MYRISTYL GLYCOL,243133-67-7,,32544,emulsifying;surfactant,,false,33
+707,DICETYL PHOSPHATE,2197-63-9,218-594-7,75677,emulsifying;surfactant,,false,33
+708,HYDROLYZED VEGETABLE PROTEIN,100209-45-8,309-353-8,76679,antistatic;hair-conditioning;skin-conditioning,,false,33
+709,NELUMBO NUCIFERA FLOWER EXTRACT,85085-51-4,285-379-2,57328,skin-conditioning,,false,33
+710,POLYETHYLENE TEREPHTHALATE,25038-59-9,,36708,film-forming,,false,33
+711,SODIUM LAURYL SULFOACETATE,1847-58-1,217-431-7,37947,cleansing;foaming;surfactant,,false,33
+712,SYNTHETIC JAPAN WAX,,,80521,binding;emollient;emulsion-stabilising;viscosity-controlling,,false,33
+713,CETETH-10 PHOSPHATE,50643-20-4,,32562,cleansing;surfactant,,false,32
+714,DEXTRIN,9004-53-9,232-675-4,75529,absorbent;binding;bulking;viscosity-controlling,,false,32
+715,FOLIC ACID,59-30-3,200-419-0,33946,skin-conditioning,,false,32
+716,FORMIC ACID,64-18-6,200-579-1,33949,preservative,V/14,false,32
+717,OCTYLDODECYL STEAROYL STEARATE,90052-75-8,289-991-0,35635,emollient;viscosity-controlling,,false,32
+718,OLETH-10,9004-98-2,,77915,emulsifying;surfactant,,false,32
+719,ORBIGNYA OLEIFERA SEED OIL,91078-92-1,293-376-2,57898,emollient,,false,32
+720,P-PHENYLENEDIAMINE,106-50-3,203-404-7,37249,hair-dyeing,III/8a,false,32
+721,PALMITAMIDOPROPYLTRIMONIUM CHLORIDE,51277-96-4,257-104-6,58138,antistatic;hair-conditioning,,false,32
+722,PALMITOYL PENTAPEPTIDE-4,,,56913,skin-conditioning,,false,32
+723,PENTAERYTHRITYL DISTEARATE,13081-97-5,235-991-0,36458,emulsifying,,false,32
+724,POLYGLYCERYL-3 DISTEARATE,9009-32-9 / 94423-19-5,- / -,78893,emulsifying,,false,32
+725,SEA WATER,,,92544,humectant;solvent,,false,32
+726,YEAST,68876-77-7,,60206,skin-conditioning,,false,32
+727,BUTYROSPERMUM PARKII BUTTER EXTRACT,91080-23-8,293-515-7,84402,skin-conditioning,,false,31
+728,DICALCIUM PHOSPHATE,7757-93-9,231-826-1,75666,abrasive;bulking;opacifying;oral-care,,false,31
+729,ECKLONIA RADIATA EXTRACT,,,83201,hair-conditioning;skin-conditioning,,false,31
+730,GLYCYRRHIZA INFLATA ROOT EXTRACT,,,56466,skin-conditioning,,false,31
+731,ISOCETETH-20,,,76731,emulsifying;surfactant,,false,31
+732,ISOSTEARIC ACID,30399-84-9 / 2724-58-5,250-178-0,77840,binding;cleansing;emulsifying;surfactant,,false,31
+733,LINOLENIC ACID,463-40-1 (CIS),207-334-8 (CIS),77324,antistatic;cleansing;emollient;hair-conditioning;perfuming;skin-conditioning;surfactant,,false,31
+734,LYSINE,56-87-1,200-294-2,35064,antistatic;hair-conditioning;skin-conditioning,,false,31
+735,METHYL TRIMETHICONE,17928-28-8,,58116,hair-conditioning;skin-conditioning;solvent,,false,31
+736,SACCHARIN,81-07-2,201-321-0,37569,masking;oral-care,,false,31
+737,VACCINIUM MYRTILLUS FRUIT EXTRACT,84082-34-8,281-983-5,60017,skin-conditioning,,false,31
+738,AMMONIUM HYDROXIDE,1336-21-6,215-647-6,31870,buffering;denaturant,III/4,false,30
+739,CALCIUM PYROPHOSPHATE,7790-76-3,232-221-5,74915,abrasive;oral-care,,false,30
+740,COLLOIDAL OATMEAL,,,33009,abrasive;absorbent;bulking;skin-protecting,,false,30
+741,ERYTHORBIC ACID,89-65-6,201-928-0,33791,antioxidant,,false,30
+742,EUTERPE OLERACEA FRUIT EXTRACT,,,56058,hair-conditioning,,false,30
+743,HEXANEDIOL,629-11-8,211-074-0,56373,solvent,,false,30
+744,POLYGLYCERYL-10 MYRISTATE,87390-32-7,,78763,skin-conditioning,,false,30
+745,SODIUM HEXAMETAPHOSPHATE,10124-56-8 / 10361-03-2 / 68915-31-1,233-343-1 / 272-808-3,79493,anticorrosive;chelating;masking,,false,30
+746,SORBITAN TRISTEARATE,26658-19-5,247-891-4,38190,emulsifying,,false,30
+747,ANTHEMIS NOBILIS FLOWER OIL,84649-86-5 / 8015-92-7,283-467-5 / -,74310,masking;perfuming;skin-conditioning,,false,29
+748,CHENOPODIUM QUINOA SEED EXTRACT,,,55303,skin-conditioning,,false,29
+749,CI 61565,128-80-3,204-909-5,32785,cosmetic-colorant,IV/91,false,29
+750,COCAMIDOPROPYL PG-DIMONIUM CHLORIDE PHOSPHATE,,,32936,antistatic;hair-conditioning,,false,29
+751,OLETH-20,9004-98-2,,77924,cleansing;surfactant,,false,29
+752,ROYAL JELLY,8031-67-2,,88939,,,false,29
+753,SODIUM METHYL LAUROYL TAURATE,4337-75-1,224-388-8,37962,cleansing;foaming;surfactant,,false,29
+754,ALPHA-ARBUTIN,84380-01-8,283-934-3,54359,antioxidant;bleaching;skin-conditioning,,false,28
+755,CALCIUM GLYCEROPHOSPHATE,27214-00-2 / 126-95-4 / 1336-00-1 / 58409-70-4,248-328-5 / 204-813-3 / 215-643-4 / 261-240-1,74900,antiplaque;oral-care,,false,28
+756,CALCIUM HYDROXIDE,1305-62-0,215-137-3,32328,buffering,III/15c,false,28
+757,CETYL HYDROXYETHYLCELLULOSE,80455-45-4,,74959,emulsion-stabilising;film-forming;viscosity-controlling,,false,28
+758,CI 77120,7727-43-7,231-784-4,32816,cosmetic-colorant,IV/122,false,28
+759,COCONUT ALKANES,,,86954,emollient;solvent,,false,28
+760,DIPROPYLENE GLYCOL DIBENZOATE,27138-31-4 / 94-51-9,248-258-5,75744,emollient;skin-conditioning,,false,28
+761,GLYCERYL ISOSTEARATE,66085-00-5 / 32057-14-0,266-124-4,76225,emollient;emulsifying,,false,28
+762,HYDROLYZED PEARL,,,34447,skin-conditioning,,false,28
+763,KERATIN,68238-35-7,269-409-1,34796,hair-conditioning;skin-conditioning,,false,28
+764,LIMNANTHES ALBA SEED OIL,153065-40-8,310-127-6,35012,skin-conditioning,,false,28
+765,MAGNESIUM OXIDE,1309-48-4,215-171-9,35110,absorbent;buffering;opacifying,,false,28
+766,SODIUM STANNATE,12058-66-1,235-030-5,38062,stabilising;viscosity-controlling,,false,28
+767,TETRAHEXYLDECYL ASCORBATE,183476-82-6; 1445760-15-5,,80720,antioxidant;skin-conditioning,,false,28
+768,WINE,,,60188,skin-conditioning,,false,28
+769,ASTROCARYUM MURUMURU SEED BUTTER,356065-49-1;906350-19-4,,54634,emollient;skin-conditioning,,false,27
+770,AVENA SATIVA KERNEL FLOUR,134134-86-4 / 84012-26-0,- / 281-672-4,54649,abrasive;absorbent;bulking;viscosity-controlling,,false,27
+771,BRASSICA CAMPESTRIS SEED OIL,8002-13-9 / 90989-79-0,232-299-0 / 292-737-1,54951,skin-conditioning,,false,27
+772,C13-15 ALKANE,64742-46-7,265-148-2/ 934-954-2,54884,solvent,,false,27
+773,DISODIUM CETEARYL SULFOSUCCINATE,91697-07-3,294-268-8,75817,cleansing;emulsifying;foam-boosting;foaming;hydrotrope;skin-conditioning;surfactant,,false,27
+774,EUPHORBIA CERIFERA CERA,8006-44-8,232-347-0,84816,astringent;emulsion-stabilising;film-forming;perfuming;skin-conditioning;viscosity-controlling,,false,27
+775,LAURYL HYDROXYSULTAINE,13197-76-7,236-164-7,34961,antistatic;cleansing;foam-boosting;hair-conditioning;skin-conditioning;surfactant;viscosity-controlling,,false,27
+776,MAGNESIUM CARBONATE,546-93-0,208-915-9,77618,absorbent;binding;bulking;opacifying,IV/139,false,27
+777,POLYPROPYLENE,9003-07-0,,36847,viscosity-controlling,,false,27
+778,POTASSIUM LACTATE,996-31-6 / 85895-78-9,213-631-3 / 288-752-8,79615,buffering;humectant;skin-conditioning,,false,27
+779,POTASSIUM OLIVATE,68154-77-8,268-921-2,79637,emulsifying;surfactant,,false,27
+780,SODIUM PALMITATE,408-35-5,206-988-1,38010,cleansing;emulsifying;surfactant;viscosity-controlling,,false,27
+781,1-NAPHTHOL,90-15-3,201-969-4,31470,hair-dyeing,III/16,false,26
+782,ADANSONIA DIGITATA SEED OIL,91745-12-9,294-680-8,54411,emollient;hair-conditioning;skin-conditioning,,false,26
+783,ASCORBYL TETRAISOPALMITATE,,,54533,antioxidant;emollient;skin-conditioning,,false,26
+784,C12-13 ALKYL LACTATE,,,74696,emollient;skin-conditioning,,false,26
+785,CI 10316,846-70-8 / 84473-89-2 / 55482-31-0 / 549-34-8 / 68698-86-2,212-690-2 / 282-945-0 / 259-662-6 / - / -,32696,cosmetic-colorant,IV/3,false,26
+786,CI 77289,1308-14-1 / 12001-99-9,215-158-8 / -,32824,cosmetic-colorant,IV/130,false,26
+787,GLYCERETH-2 COCOATE,,,56231,emulsifying;surfactant,,false,26
+788,GOSSYPIUM HERBACEUM,,,56474,skin-conditioning,,false,26
+789,HECTORITE,12173-47-6,235-340-0,34228,absorbent;bulking;viscosity-controlling,,false,26
+790,HEXYLDECANOL,2425-77-6,219-370-1,34273,emollient;skin-conditioning,,false,26
+791,MADECASSOSIDE,34540-22-2,252-076-1,57487,antioxidant;skin-conditioning,,false,26
+792,MANDELIC ACID,90-64-2,202-007-6,35152,antimicrobial,,false,26
+793,MARIS AQUA,,,35170,humectant;solvent,,false,26
+794,PENTASODIUM PENTETATE,140-01-2,205-391-3,36485,chelating,,false,26
+795,POLYGLYCERIN-3,56090-54-1,259-986-8,36714,humectant,,false,26
+796,PRUNUS PERSICA FRUIT EXTRACT,84012-34-0,281-678-7,58602,abrasive;bulking;moisturising;skin-conditioning,,false,26
+797,THEOBROMA GRANDIFLORUM SEED BUTTER,394236-97-6,,60295,skin-conditioning,,false,26
+798,TRISODIUM PHOSPHATE,7601-54-9,231-509-8,38776,buffering;chelating,,false,26
+799,ALPHA-TERPINENE,99-86-5,202-795-1,41318,perfuming,III/131,false,25
+800,CAPRIC ACID,334-48-5,206-376-4,74803,cleansing;emulsifying;masking;perfuming;surfactant,,false,25
+801,CAPRYLIC/CAPRIC TRIGLYCERIDE,73398-61-5 / 65381-09-1,277-452-2 / 265-724-3,74816,masking;perfuming;skin-conditioning,,false,25
+802,CITRUS RETICULATA,93686-22-7,297-672-2,41415,perfuming,II/358 R1,false,25
+803,COMMIPHORA MYRRHA RESIN EXTRACT,84929-26-0,284-510-0,55678,nail-conditioning;skin-conditioning,,false,25
+804,DAUCUS CAROTA SATIVA ROOT EXTRACT,84929-61-3,284-545-1,55585,skin-conditioning,,false,25
+805,DICETYLDIMONIUM CHLORIDE,1812-53-9,217-325-0,33258,antistatic;emulsifying;hair-conditioning;surfactant,,false,25
+806,DISODIUM 2-SULFOLAURATE,38841-48-4,,55875,cleansing;surfactant,,false,25
+807,DISODIUM PHOSPHATE,7558-79-4 / 7782-85-6,231-448-7 / -,33650,anticorrosive;buffering;masking,,false,25
+808,DISTEAROYLETHYL DIMONIUM CHLORIDE,67846-68-8,267-382-0,33695,antistatic;hair-conditioning,,false,25
+809,ISOEUGENYL ACETATE,93-29-8,202-236-1,40364,perfuming,,false,25
+810,ISOSTEARYL ISOSTEARATE,41669-30-1,255-485-3,34765,binding;emollient;skin-conditioning,,false,25
+811,LAURAMIDOPROPYL BETAINE,4292-10-8,224-292-6,34880,antistatic;cleansing;foam-boosting;hair-conditioning;skin-conditioning;surfactant;viscosity-controlling,,false,25
+812,MAGNESIUM ASCORBYL PHOSPHATE,114040-31-2 --- 113170-55-1,,35082,antioxidant;skin-conditioning,,false,25
+813,OCTENIDINE HCL,70775-75-6,274-861-8,57559,antimicrobial,,false,25
+814,PEG-3 DISTEARATE,9005-08-7,,78211,emulsifying,,false,25
+815,PEG-4 LAURATE,9004-81-3,,78437,emulsifying;surfactant,,false,25
+816,PHYTOSTEROLS,,,59386,skin-conditioning,,false,25
+817,SANTALUM ALBUM,84787-70-2,284-111-1,37620,skin-conditioning,,false,25
+818,SODIUM SHEA BUTTERATE,,,91792,cleansing;surfactant,,false,25
+819,SODIUM STEAROYL LACTYLATE,25383-99-7 / 18200-72-1,246-929-7 / 242-090-6,80101,emulsifying,,false,25
+820,TRIISOSTEARIN,26942-95-0,248-122-5,38725,skin-conditioning;viscosity-controlling,,false,25
+821,AZELAIC ACID,123-99-9,204-669-1,74538,buffering;masking,,false,24
+822,C12-15 PARETH-3,68131-39-5,,74645,emulsifying;surfactant,,false,24
+823,CI 12085,2814-77-9,220-562-2,32702,cosmetic-colorant,IV/9,false,24
+824,CLIMBAZOLE,38083-17-9,253-775-4,32909,antimicrobial;preservative,V/32,false,24
+825,ETHYLCELLULOSE,9004-57-3,,33853,binding;film-forming;viscosity-controlling,,false,24
+826,ETHYLHEXYL COCOATE,92044-87-6,295-366-3,33873,emollient,,false,24
+827,GARDENIA TAITENSIS FLOWER EXTRACT,,,33981,skin-conditioning,,false,24
+828,GLYCERYL LINOLENATE,18465-99-1,242-347-2,34085,emollient,,false,24
+829,HYDROGEN DIMETHICONE,68037-59-2 / 69013-23-6 / 70900-21-9,- / - / -,82242,film-forming,,false,24
+830,HYDROGENATED ETHYLHEXYL OLIVATE,,,56639,emollient;skin-conditioning,,false,24
+831,HYDROGENATED OLIVE OIL UNSAPONIFIABLES,,,34366,emollient;hair-conditioning;skin-conditioning,,false,24
+832,MELIA AZADIRACHTA LEAF EXTRACT,84696-25-3 / 90063-92-6,283-644-7 / 290-052-2,78090,skin-conditioning,,false,24
+833,OLETH-5,9004-98-2,,78013,emulsifying,,false,24
+834,ORYZA SATIVA BRAN CERA,8016-60-2,232-409-7,84601,skin-conditioning,,false,24
+835,PEG-10,25322-68-3,,77273,humectant;solvent,,false,24
+836,PEG-9 POLYDIMETHYLSILOXYETHYL DIMETHICONE,,,57454,emulsifying;skin-conditioning,,false,24
+837,PEG-90M,25322-68-3,,77577,binding;emulsion-stabilising;viscosity-controlling,,false,24
+838,TRIACETIN,102-76-1,203-051-9,38645,antimicrobial;film-forming;masking;plasticiser;solvent,,false,24
+839,ZINC LACTATE,16039-53-5,240-178-9,38964,deodorant,III/24,false,24
+840,1-METHYLHYDANTOIN-2-IMIDE,60-27-5,200-466-7,54178,skin-conditioning,,false,23
+841,AMINOMETHYL PROPANEDIOL,115-69-5,204-100-7,74366,buffering,,false,23
+842,ANANAS SATIVUS FRUIT EXTRACT,,,54454,skin-conditioning,,false,23
+843,BARIUM SULFATE,7727-43-7,231-784-4,32059,cosmetic-colorant;opacifying,IV/122,false,23
+844,BIS-PEG-18 METHYL ETHER DIMETHYL SILANE,,,54713,emollient;foam-boosting;hair-conditioning;humectant;hydrotrope;skin-conditioning;surfactant,,false,23
+845,C18-38 ALKYL HYDROXYSTEAROYL STEARATE,222722-18-1,,74683,emollient;emulsion-stabilising;viscosity-controlling,,false,23
+846,CANANGA ODORATA FLOWER OIL,83863-30-3 / 8006-81-3 / 68606-83-7,281-092-1 / - / -,55230,masking;perfuming,,false,23
+847,CARNITINE,541-15-1,208-768-0,74832,antistatic;cleansing;foam-boosting;hair-conditioning;skin-conditioning;surfactant;viscosity-controlling,,false,23
+848,CHLORHEXIDINE DIHYDROCHLORIDE,3697-42-5,223-026-6,32660,antimicrobial;oral-care;preservative,V/42,false,23
+849,NITROGEN,7727-37-9,231-783-9,35507,propellant,,false,23
+850,POLYGLYCERYL-2 CAPRATE,156153-06-9,,78775,emulsifying,,false,23
+851,POLYQUATERNIUM-47,197969-51-0,,79212,film-forming;hair-fixing;skin-conditioning,,false,23
+852,PULLULAN,9057-02-7,232-945-1,58766,binding;film-forming,,false,23
+853,RAYON,68442-85-3 / 61788-77-0,270-493-7 / -,79457,bulking;viscosity-controlling,,false,23
+854,RUBUS IDAEUS FRUIT EXTRACT,84929-76-0,,89783,skin-conditioning,,false,23
+855,SODIUM METHYL 2-SULFOLAURATE,4016-21-1,223-673-4,37960,cleansing;foaming;surfactant,,false,23
+856,SODIUM METHYL OLEOYL TAURATE,137-20-2 / 7308-16-9,205-285-7 / 230-762-1,79780,antistatic;cleansing;foaming;surfactant,,false,23
+857,SPHINGOMONAS FERMENT EXTRACT,,,58450,skin-conditioning,,false,23
+858,STARCH HYDROXYPROPYLTRIMONIUM CHLORIDE,56780-58-6,,58539,antistatic;emulsion-stabilising;hair-conditioning;viscosity-controlling,,false,23
+859,TRICLOSAN,3380-34-5,222-182-2,38663,deodorant;preservative,V/25,false,23
+860,TRIDECETH-5,24938-91-8 / 69011-36-5,*607-463-3 / 500-241-6,80328,emulsifying;surfactant,,false,23
+861,C11-15 PARETH-7,173244-48-9,,74628,emulsifying;surfactant,,false,22
+862,CITRUS AURANTIUM DULCIS FRUIT EXTRACT,8028-48-6 / 84012-28-2,232-433-8 / -,55360,masking;skin-conditioning,,false,22
+863,DIETHYLHEXYL SODIUM SULFOSUCCINATE,577-11-7,209-406-4,75723,cleansing;emulsifying;hydrotrope;surfactant,,false,22
+864,DISODIUM DISTYRYLBIPHENYL DISULFONATE,27344-41-8,248-421-0,75835,hair-conditioning;surfactant;uv-absorber;viscosity-controlling,,false,22
+865,HYDROLYZED QUINOA,,,34451,skin-conditioning,,false,22
+866,HYDROXYPROPYLTRIMONIUM HYDROLYZED WHEAT PROTEIN,,,76883,antistatic;hair-conditioning;skin-conditioning,,false,22
+867,ISODECYL NEOPENTANOATE,60209-82-7,262-108-6,34642,emollient;skin-conditioning,,false,22
+868,LAURETH-7 CITRATE,161756-30-5,,76963,cleansing;surfactant,,false,22
+869,MALTOL,118-71-8,204-271-8,77777,masking;tonic,,false,22
+870,ORYZA SATIVA CERA,8016-60-2,232-409-7,35753,hair-conditioning;skin-conditioning;skin-protecting;smoothing;viscosity-controlling,,false,22
+871,P-PHENYLENEDIAMINE SULFATE,16245-77-5,240-357-1,37251,hair-dyeing,III/8a,false,22
+872,PEG-20 METHYL GLUCOSE SESQUISTEARATE,68389-70-8,,78048,emulsifying,,false,22
+873,PEG-400,25322-68-3,,56862,binding;emulsion-stabilising;solvent,,false,22
+874,POLYGLYCERYL-3 CAPRYLATE,108777-93-1,,58384,emulsifying;surfactant,,false,22
+875,SODIUM METHYLPARABEN,5026-62-0,225-714-1,37968,preservative,V/12,false,22
+876,BEHENAMIDOPROPYL DIMETHYLAMINE,60270-33-9,262-134-8,32098,antistatic;emulsifying,,false,21
+877,BHA,25013-16-5,246-563-8,32184,antioxidant;masking,,false,21
+878,CETEARYL BEHENATE,246159-35-3,,75133,emollient;skin-conditioning;skin-protecting,,false,21
+879,CETRIMONIUM BROMIDE,57-09-0,200-311-3,32589,antimicrobial;antistatic;emulsifying;preservative;surfactant,V/44,false,21
+880,CI 26100,85-86-9,201-638-4,32744,cosmetic-colorant,IV/51,false,21
+881,CI 28440,2519-30-4,219-746-5,32746,cosmetic-colorant,IV/53,false,21
+882,CITRUS AURANTIUM BERGAMIA FRUIT OIL,8007-75-8 / 68648-33-9,*616-915-9 / *614-687-5,55490,masking;perfuming,,false,21
+883,DIISOSTEAROYL POLYGLYCERYL-3 DIMER DILINOLEATE,,,55809,emollient;skin-conditioning,,false,21
+884,DIMETHYL ISOSORBIDE,5306-85-4,226-159-8,75870,solvent;viscosity-controlling,,false,21
+885,ETHYLENEDIAMINE,107-15-3,203-468-6,95268,,,false,21
+886,GLYCERYL ROSINATE,65997-13-9 / 8050-31-5,266-042-9 / 232-482-5,34100,film-forming;perfuming,,false,21
+887,HYDROLYZED CICER SEED EXTRACT,92113-26-3,295-631-3,56547,skin-protecting,,false,21
+888,MADECASSIC ACID,18449-41-7,,57486,skin-conditioning,,false,21
+889,MAGNESIUM SILICATE,1343-88-0,215-681-1,35118,absorbent;anticaking;bulking;opacifying;viscosity-controlling,,false,21
+890,METHYL BENZOATE,93-58-3,202-259-7,35279,perfuming;preservative;skin-conditioning;solvent,V/1a,false,21
+891,MILK PROTEIN,91053-68-8,,92495,hair-conditioning;skin-conditioning,,false,21
+892,PALMITOYL TRIPEPTIDE-5,,,56920,skin-conditioning,,false,21
+893,PCA GLYCERYL OLEATE,84608-82-2,283-393-3,77189,emollient,,false,21
+894,PPG-3 BENZYL ETHER MYRISTATE,642443-86-5,,59613,emollient;plasticiser;solvent;uv-absorber,,false,21
+895,PSIDIUM GUAJAVA FRUIT EXTRACT,91770-12-6,294-795-3,58687,astringent;skin-conditioning,,false,21
+896,PUMICE,1332-09-8,,79127,abrasive;bulking;viscosity-controlling,,false,21
+897,REBAUDIOSIDE A,58543-16-1,,91737,skin-conditioning,,false,21
+898,RIBOFLAVIN,83-88-5,201-507-1,37498,cosmetic-colorant;skin-conditioning,IV/145,false,21
+899,SODIUM LAURETH-12 SULFATE,9004-82-4,266-192-5,79585,cleansing;foaming;surfactant,,false,21
+900,TRIMETHYLBENZENEPROPANOL,103694-68-4,403-140-4,87494,masking;perfuming,,false,21
+901,TROPOLONE,533-75-5,208-577-2,81363,skin-conditioning,,false,21
+902,AGAR,9002-18-0,232-658-1,31385,binding;masking;viscosity-controlling,,false,20
+903,AMMONIA,7664-41-7,231-635-3,31839,buffering;masking,III/4,false,20
+904,ASIATICOSIDE,16830-15-2,240-851-7,54535,antioxidant;perfuming;skin-conditioning,,false,20
+905,BAKUCHIOL,17015-60-0,,32053,antimicrobial,,false,20
+906,BIFIDA FERMENT LYSATE,96507-89-0,306-168-4,54765,skin-conditioning,,false,20
+907,C20-40 ALKYL STEARATE,,,54912,skin-conditioning;viscosity-controlling,,false,20
+908,CI 16185,915-67-3,213-022-2,32726,cosmetic-colorant,IV/33,false,20
+909,FUCUS VESICULOSUS,,,93586,skin-conditioning,,false,20
+910,GLYCOLIPIDS,,,56458,skin-conditioning,,false,20
+911,HYDROLYZED ELASTIN,100085-10-7; 73049-73-7 ; 91080-18-1,309-148-3 (I); - ; 293-509-4,76590,emollient;hair-conditioning;skin-conditioning,,false,20
+912,JASMINUM OFFICINALE FLOWER EXTRACT,90045-94-6,289-960-1,77966,masking;perfuming,,false,20
+913,LAURETH-9,3055-99-0 / 9002-92-0 / 68439-50-9,221-284-4 / 500-002-6 / 500-213-3,34930,emulsifying,,false,20
+914,LAURYL BETAINE,683-10-3,211-669-5,34954,antistatic;cleansing;hair-conditioning;skin-conditioning;surfactant,,false,20
+915,MARANTA ARUNDINACEA ROOT POWDER,,,87014,skin-conditioning,,false,20
+916,MELIA AZADIRACHTA SEED OIL,8002-65-1 / 90063-92-6,- / 290-052-2,35207,emollient,,false,20
+917,METHYL GLUCOSE SESQUISTEARATE,68936-95-8,273-049-0,78271,emollient;emulsifying;skin-conditioning,,false,20
+918,OLAFLUR,6818-37-7,229-891-6,35640,antiplaque;hair-fixing;oral-care,,false,20
+919,OLEANOLIC ACID,508-02-1,208-081-6,57708,skin-conditioning,,false,20
+920,PEG-4 DILAURATE,9005-02-1,,78325,emulsifying,,false,20
+921,RICE FERMENT FILTRATE,,,59249,skin-conditioning,,false,20
+922,ROSA MOSCHATA SEED OIL,,,79762,emollient;skin-conditioning,,false,20
+923,STEARYL STEARATE,2778-96-3,220-476-5,38341,emollient;skin-conditioning;viscosity-controlling,,false,20
+924,SUCROSE TETRASTEARATE TRIACETATE,52439-69-7,257-922-3,80470,emollient;emulsifying;skin-conditioning,,false,20
+925,TRIACONTANYL PVP,136445-69-7,,82232,film-forming;humectant;viscosity-controlling,,false,20
+926,TRIBUTYL CITRATE,77-94-1,201-071-2,38648,film-forming;plasticiser;solvent,,false,20
+927,"1,4-BUTANEDIOL",110-63-4,203-786-5,54173,solvent,,false,19
+928,ASIATIC ACID,464-92-6,,32009,skin-conditioning;stabilising,,false,19
+929,AVENA SATIVA KERNEL OIL,84012-26-0,281-672-4,74464,skin-conditioning,,false,19
+930,BEHENIC ACID,112-85-6,204-010-8,74584,cleansing;emulsifying;opacifying;surfactant,,false,19
+931,CYMBOPOGON MARTINI OIL,84649-81-0,283-461-2,75416,masking;skin-conditioning;tonic,,false,19
+932,GLYCERYL DIBEHENATE,94201-62-4,303-650-6,34055,emollient,,false,19
+933,GOAT MILK,,,92515,skin-conditioning,,false,19
+934,OLIVE OIL PEG-7 ESTERS,103819-46-1,,57875,emollient;emulsifying,,false,19
+935,PALMITOYL TRIPEPTIDE-38,,,85966,skin-conditioning,,false,19
+936,PECTIN,9000-69-5,232-553-0,35880,binding;emulsion-stabilising;viscosity-controlling,,false,19
+937,PEG-20 GLYCERYL TRIISOSTEARATE,,,57721,emollient;emulsifying,,false,19
+938,PEG-40,25322-68-3,,78449,humectant;solvent,,false,19
+939,PHENYL METHYL PYRAZOLONE,89-25-8,201-891-0,36531,hair-dyeing,III/228,false,19
+940,POLYGLYCERYL-10 CAPRYLATE,51033-41-1,,58375,emulsifying,,false,19
+941,POLYGLYCERYL-2 DIISOSTEARATE,67938-21-0,267-821-6,78777,emulsifying,,false,19
+942,ROSA CANINA FLOWER EXTRACT,84696-47-9,283-652-0,59262,astringent,,false,19
+943,SHEA BUTTER ETHYL ESTERS,,,91365,emollient;skin-conditioning,,false,19
+944,SODIUM METASILICATE,6834-92-0,229-912-9,79774,anticorrosive;buffering;chelating,,false,19
+945,TRIDECETH-7,24938-91-8 / 69011-36-5,*607-463-3 / 500-241-6,80332,emulsifying;surfactant,,false,19
+946,"1-HYDROXYETHYL 4,5-DIAMINO PYRAZOLE SULFATE",155601-30-2,429-300-3,54177,hair-dyeing,,false,18
+947,"2,6-DICARBOXYPYRIDINE",499-83-2,207-894-3,31481,chelating,,false,18
+948,2-METHYL 5-CYCLOHEXYLPENTANOL,1141487-54-8,,87226,deodorant;skin-conditioning;skin-protecting,,false,18
+949,2-METHYL-5-HYDROXYETHYLAMINOPHENOL,55302-96-0,259-583-7,31502,hair-dyeing,III/229,false,18
+950,ANTHEMIS NOBILIS FLOWER WATER,84649-86-5,283-467-5,54548,masking;skin-conditioning,,false,18
+951,BAMBUSA VULGARIS SHOOT EXTRACT,91771-33-4,294-923-8,82473,antioxidant;astringent;emollient;humectant;skin-conditioning,,false,18
+952,BIS-CETEARYL AMODIMETHICONE,1126942-72-0,,87257,hair-conditioning,,false,18
+953,BUTYLOCTANOL,3913-02-8,223-470-0,74762,humectant;solvent,,false,18
+954,CENTAUREA CYANUS FLOWER WATER,84012-18-0,281-664-0,55318,skin-conditioning,,false,18
+955,CETYL RICINOLEATE,10401-55-5,233-864-4,75045,emollient;skin-conditioning,,false,18
+956,CUCURBITA PEPO,89998-03-8,289-741-0,55607,skin-conditioning,,false,18
+957,DIHYDROXYACETONE,96-26-4,202-494-5,75563,reducing;skin-conditioning,,false,18
+958,DILAURYL THIODIPROPIONATE,123-28-4,204-614-1,75573,antioxidant,,false,18
+959,ETHYL VANILLIN,121-32-4,204-464-7,33852,masking;soothing,,false,18
+960,FAEX EXTRACT,8013-01-2,232-387-9,33919,skin-conditioning,,false,18
+961,GARDENIA FLORIDA FRUIT EXTRACT,92457-01-7,296-280-9,56322,skin-conditioning,,false,18
+962,GLYCYRRHETINIC ACID,471-53-4,207-444-6,34152,skin-conditioning,,false,18
+963,HYDROLYZED CORN STARCH OCTENYLSUCCINATE,,,56605,absorbent;binding;film-forming,,false,18
+964,ISOPENTYLDIOL,50468-22-9 / 2568-33-4,256-597-5 / 459-270-7,76787,solvent,,false,18
+965,LAMINARIA OCHROLEUCA EXTRACT,92128-82-0,295-780-4,58102,skin-conditioning,,false,18
+966,LITSEA CUBEBA FRUIT OIL,68855-99-2 / 90063-59-5,- / 290-018-7,77408,masking;perfuming;tonic,,false,18
+967,MACROCYSTIS PYRIFERA,,,57483,viscosity-controlling,,false,18
+968,MAGNESIUM MYRISTATE,4086-70-8,223-817-6,35107,anticaking;opacifying;viscosity-controlling,,false,18
+969,MANNOSE,3458-28-4,222-392-4,57702,humectant,,false,18
+970,MYRISTYL GLUCOSIDE,,,57196,cleansing,,false,18
+971,PALMITOYL HEXAPEPTIDE-12,171263-26-6,,85666,skin-conditioning,,false,18
+972,PASSIFLORA INCARNATA FRUIT EXTRACT,72968-47-9,277-142-7,35857,skin-conditioning;skin-protecting,,false,18
+973,POLYGLYCERYL-3 STEARATE,27321-72-8 / 26855-43-6,248-403-2,78904,emulsifying,,false,18
+974,POLYMNIA SONCHIFOLIA ROOT JUICE,,,83866,skin-conditioning,,false,18
+975,PRUNUS SERRULATA FLOWER EXTRACT,,,58674,skin-conditioning,,false,18
+976,RUBUS IDAEUS SEED OIL,84929-76-0,284-554-0,59449,emollient,,false,18
+977,SODIUM GLYCOLATE,2836-32-0,220-624-9,59079,buffering,,false,18
+978,SPHINGOLIPIDS,85116-74-1,285-526-0,78753,emollient;skin-conditioning;skin-protecting,,false,18
+979,TRISILOXANE,107-51-7,203-497-4,59885,antifoaming;skin-conditioning,,false,18
+980,UNDECYLENOYL GLYCINE,,,59984,cleansing;hair-conditioning;surfactant,,false,18
+981,ACETYLATED LANOLIN ALCOHOL,61788-49-6,262-980-8,74003,antistatic;emollient;emulsifying;hair-conditioning;skin-conditioning,,false,17
+982,ALOE BARBADENSIS LEAF POWDER,85507-69-3 / 94349-62-9,287-390-8 / 305-181-2,54350,skin-conditioning,,false,17
+983,AMMONIUM LAURETH SULFATE,32612-48-9 / 67762-19-0,,74404,cleansing;foaming;surfactant,,false,17
+984,BROMELAIN,9001-00-7 / 37189-34-7,232-572-4 / 253-384-9,54967,keratolytic;skin-conditioning,,false,17
+985,CEDRUS ATLANTICA BARK OIL,92201-55-3 / 8000-27-9,295-985-9 / -,55309,masking;perfuming;skin-conditioning,III/122,false,17
+986,CHROMIUM HYDROXIDE GREEN,12001-99-9,,32689,hair-dyeing,IV/130,false,17
+987,COCOS NUCIFERA FRUIT JUICE,8001-31-8,232-282-8,55634,emollient;hair-conditioning;humectant;skin-conditioning,,false,17
+988,CROCUS SATIVUS FLOWER EXTRACT,84604-17-1,283-295-0,55522,masking,,false,17
+989,DONKEY MILK,,,56098,skin-conditioning,,false,17
+990,GARDENIA TAITENSIS FLOWER,,,33980,skin-conditioning,,false,17
+991,HYDROLYZED GLYCOSAMINOGLYCANS,156715-51-4,,76595,hair-conditioning;humectant;skin-conditioning,,false,17
+992,HYDROLYZED PEA PROTEIN,222400-29-5,,76570,antistatic;emollient;hair-conditioning;skin-conditioning,,false,17
+993,HYDROXYPROPYLAMMONIUM GLUCONATE,,,95589,hair-conditioning;humectant,,false,17
+994,ISOPROPYL TITANIUM TRIISOSTEARATE,61417-49-0,262-774-8,34708,emollient;emulsifying,,false,17
+995,METHACRYLAMIDE,79-39-0,201-202-3,95299,,II/681,false,17
+996,NIACIN,59-67-6,200-441-0,35498,antistatic;smoothing,,false,17
+997,POLOXAMER 338,9003-11-6,,80151,emulsifying;surfactant,,false,17
+998,TEREPHTHALYLIDENE DICAMPHOR SULFONIC ACID,92761-26-7 / 90457-82-2,410-960-6,38544,uv-absorber;uv-filter,VI/7,false,17
+999,TRANEXAMIC ACID,1197-18-8,214-818-2,80291,astringent;skin-conditioning,,false,17
+1000,TRIMELLITIC ANHYDRIDE,552-30-7,,95922,,,false,17

@@ -22,7 +22,7 @@ Tài liệu: [Kiến trúc](docs/ARCHITECTURE.md) · [Lộ trình phát triển]
 | `/recipes/new`, `/recipes/[slug]/edit` | Thành viên soạn công thức: pha, nguyên liệu, %, nút “Tính nước vừa đủ”, các bước, dụng cụ, tag. Lưu thành nháp |
 | `/my` | Công thức của tôi và trạng thái |
 | `/premium` | Công thức premium, bộ tiêu chuẩn premium, đăng ký gói (chuyển khoản VietQR), đơn của tôi và hạn premium |
-| `/legal`, `/recipes/[slug]/legal` | **Pháp lý và chức năng**: nhập hoặc tải công thức theo INCI, chọn khu vực để xem nồng độ tối đa, khoảng tối ưu theo tác dụng, khoảng pH, chất nên kết hợp, hiệu lực bảo quản; tóm tắt pháp lý 6 khu vực và tra cứu từng công thức (premium) |
+| `/legal`, `/recipes/[slug]/legal` | **Pháp lý và chức năng**: nhập hoặc tải công thức theo INCI, chọn khu vực để xem nồng độ tối đa, khoảng tối ưu theo tác dụng, khoảng pH, chất nên kết hợp, hiệu lực bảo quản; nhận diện thêm khoảng 1000 tên INCI phổ biến qua danh mục CosIng (chức năng, phụ lục EU, chất dị ứng hương liệu); tóm tắt pháp lý 6 khu vực và tra cứu từng công thức (premium) |
 | `/admin/premium` | Ban quản trị xác nhận đơn premium, xem thành viên premium; quản trị viên sửa tên, giá, bật/tắt gói |
 | `/admin` | Điều hành viên: duyệt/từ chối/yêu cầu sửa cảnh báo, xuất bản công thức, xem lịch sử kiểm duyệt. Quản trị viên: thêm phân vai trò |
 | `/login` | Đăng nhập bằng liên kết gửi qua email (không mật khẩu) |
@@ -87,7 +87,7 @@ proxy.ts                                      Làm mới phiên đăng nhập �
 
 1. Đăng ký tại <https://supabase.com>, tạo một project mới (gói Free là đủ). Chọn region gần người dùng, ví dụ Singapore.
 2. Vào **SQL Editor**, lần lượt dán và **Run** từng file trong `supabase/migrations/` theo thứ tự tên file:
-   `20261211000000_init.sql`, `20261211010000_recipe_editor.sql`, `20261211020000_review_fixes.sql`, `20261211030000_hardening.sql`, `20261211040000_social_login.sql`, `20261211050000_exclusive_recipes.sql`, `20261211060000_exclusive_products.sql`, `20261211070000_exclusive_three_tiers.sql`, `20261211080000_premium_recipes.sql`, `20261211090000_recipe_items_fk.sql`, `20261211100000_legal_lookup_premium_exclusive.sql`, `20261211110000_recipe_target_regions.sql`, `20261211120000_ingredient_guides.sql`, `20261211130000_ingredient_guides_library.sql`, `20261211140000_kr_functional_actives.sql`, rồi `20261211150000_inci_library_expansion.sql`.
+   `20261211000000_init.sql`, `20261211010000_recipe_editor.sql`, `20261211020000_review_fixes.sql`, `20261211030000_hardening.sql`, `20261211040000_social_login.sql`, `20261211050000_exclusive_recipes.sql`, `20261211060000_exclusive_products.sql`, `20261211070000_exclusive_three_tiers.sql`, `20261211080000_premium_recipes.sql`, `20261211090000_recipe_items_fk.sql`, `20261211100000_legal_lookup_premium_exclusive.sql`, `20261211110000_recipe_target_regions.sql`, `20261211120000_ingredient_guides.sql`, `20261211130000_ingredient_guides_library.sql`, `20261211140000_kr_functional_actives.sql`, `20261211150000_inci_library_expansion.sql`, rồi `20261211160000_inci_catalog.sql` (danh mục 1000 INCI phổ biến).
 3. Mở tiếp `supabase/seed.sql`, dán và **Run**. Bạn sẽ có 8 công thức, 74 nguyên liệu, 23 cảnh báo, tất cả ở trạng thái chờ duyệt.
 
 Cách khác, dùng Supabase CLI:

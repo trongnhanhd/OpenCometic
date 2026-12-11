@@ -204,11 +204,66 @@ export type AnalyzedItem = {
   labelAllergens: string[]
 }
 
+/** Danh mục INCI tham chiếu (~1000 chất phổ biến, CosIng + tần suất Open Beauty Facts). */
+export type CatalogEntry = {
+  inci_key: string
+  inci_name: string
+  cas: string | null
+  functions: string[]
+  eu_annex_refs: string | null
+  is_fragrance_allergen: boolean
+  popularity_rank: number
+}
+export type CatalogHit = { line: ParsedLine; entry: CatalogEntry; allergenLabel: boolean }
+
+/** Chức năng theo CosIng → tiếng Việt. */
+export const CATALOG_FN_VI: Record<string, string> = {
+  abrasive: 'tẩy tế bào chết', absorbent: 'hút dầu', anticaking: 'chống vón', anticorrosive: 'chống ăn mòn',
+  antidandruff: 'trị gàu', antifoaming: 'chống tạo bọt', antimicrobial: 'kháng khuẩn', antioxidant: 'chống oxy hoá',
+  antiperspirant: 'giảm tiết mồ hôi', antiplaque: 'chống mảng bám', antiseborrhoeic: 'giảm nhờn', antistatic: 'chống tĩnh điện',
+  astringent: 'se khít', binding: 'kết dính', bleaching: 'tẩy màu', buffering: 'điều chỉnh pH', bulking: 'độn',
+  chelating: 'tạo phức (chelat)', cleansing: 'làm sạch', 'cosmetic-colorant': 'chất màu', denaturant: 'biến tính',
+  deodorant: 'khử mùi', depilatory: 'tẩy lông', emollient: 'làm mềm', emulsifying: 'nhũ hoá',
+  'emulsion-stabilising': 'ổn định nhũ tương', 'film-forming': 'tạo màng', flavouring: 'tạo vị', 'foam-boosting': 'tăng bọt',
+  foaming: 'tạo bọt', 'gel-forming': 'tạo gel', 'hair-conditioning': 'dưỡng tóc', 'hair-dyeing': 'nhuộm tóc',
+  'hair-fixing': 'giữ nếp tóc', 'hair-waving-or-straightening': 'uốn, duỗi tóc', humectant: 'hút ẩm', hydrotrope: 'tăng tan',
+  keratolytic: 'tiêu sừng', 'light-stabilizer': 'ổn định với ánh sáng', masking: 'che mùi', moisturising: 'dưỡng ẩm',
+  'nail-conditioning': 'dưỡng móng', opacifying: 'làm đục', 'oral-care': 'chăm sóc răng miệng', oxidising: 'oxy hoá',
+  perfuming: 'tạo hương', plasticiser: 'hoá dẻo', preservative: 'bảo quản', propellant: 'khí đẩy', reducing: 'khử',
+  refatting: 'bổ sung lipid', refreshing: 'làm mát', 'skin-conditioning': 'dưỡng da', 'skin-protecting': 'bảo vệ da',
+  smoothing: 'làm mịn', soothing: 'làm dịu', solvent: 'dung môi', stabilising: 'ổn định', surfactant: 'hoạt động bề mặt',
+  tonic: 'làm săn', 'uv-absorber': 'hấp thụ UV', 'uv-filter': 'lọc UV', 'viscosity-controlling': 'điều chỉnh độ nhớt',
+}
+
+const CATALOG_ALIASES: Record<string, string> = { water: 'aqua', eau: 'aqua', fragrance: 'parfum', perfume: 'parfum', aroma: 'parfum' }
+
+/** Các khoá cần tra trong danh mục cho một danh sách dòng (tên đầy đủ, từng phần trong "/" "()", bí danh). */
+export function catalogKeys(lines: ParsedLine[]): string[] {
+  const keys = new Set<string>()
+  for (const l of lines) {
+    for (const part of [l.name, ...l.name.split(/[/()]/)]) {
+      const k = normalize(part)
+      if (k.length > 1) keys.add(CATALOG_ALIASES[k] ?? k)
+    }
+  }
+  return [...keys].slice(0, 400)
+}
+
+function matchCatalog(byKey: Map<string, CatalogEntry>, name: string): CatalogEntry | null {
+  for (const part of [name, ...name.split(/[/()]/)]) {
+    const k = normalize(part)
+    const e = byKey.get(CATALOG_ALIASES[k] ?? k)
+    if (e) return e
+  }
+  return null
+}
+
 export type FormulaCheck = { level: 'ok' | 'warn' | 'fail' | 'info'; text: string }
 
 export type AnalysisResult = {
   items: AnalyzedItem[]
   unknown: ParsedLine[]
+  catalog: CatalogHit[]
   checks: FormulaCheck[]
   phWindow: { min: number; max: number } | null
   hasWater: boolean
@@ -230,6 +285,7 @@ export function analyzeFormula(input: {
   ph: number | null
   kr?: KrActive[]
   claims?: KrCategory[]
+  catalog?: CatalogEntry[]
 }): AnalysisResult {
   const { lines, ingredients, limits, guides, effects, coverage, regions, productType, ph } = input
   const byId = new Map(ingredients.map((i) => [i.id, i]))
@@ -333,8 +389,8 @@ export function analyzeFormula(input: {
   const allPct = lines.length > 0 && lines.every((l) => l.pct !== null)
   if (allPct) {
     const total = round(lines.reduce((s, l) => s + (l.pct ?? 0), 0))
-    if (Math.abs(total - 100) <= 0.5) checks.push({ level: 'ok', text: `Tổng tỉ lệ ${total}%.` })
-    else checks.push({ level: 'warn', text: `Tổng tỉ lệ là ${total}%, chưa bằng 100%. Kiểm tra lại hoặc điều chỉnh phần nước.` })
+    if (Math.abs(total - 100) <= 0.5) checks.push({ level: 'ok', text: `Tổng tỉ lệ ${fmtPct(total)}.` })
+    else checks.push({ level: 'warn', text: `Tổng tỉ lệ là ${fmtPct(total)}, chưa bằng 100%. Kiểm tra lại hoặc điều chỉnh phần nước.` })
   } else if (withPct.length === 0) {
     checks.push({ level: 'info', text: 'Chưa có tỉ lệ %: chỉ hiển thị giới hạn và khoảng đề xuất, chưa đánh giá đạt hay không.' })
   }
@@ -411,9 +467,34 @@ export function analyzeFormula(input: {
     kr = { hits, claims: (input.claims ?? []).map((c) => krClaim(c, hits.filter((h) => h.active.category === c), productType)) }
   }
 
-  if (unknown.length) checks.push({ level: 'warn', text: `${unknown.length} tên INCI chưa có trong thư viện, chưa được đánh giá.` })
+  // Danh mục INCI tham chiếu: nhận diện tên còn lại (chức năng, phụ lục EU, chất gây dị ứng hương liệu)
+  const catalog: CatalogHit[] = []
+  if (input.catalog?.length && unknown.length) {
+    const byKey = new Map(input.catalog.map((e) => [e.inci_key, e]))
+    const threshold = productType === 'rinse_off' ? 0.01 : 0.001
+    const rest: ParsedLine[] = []
+    for (const u of unknown) {
+      const e = matchCatalog(byKey, u.name)
+      if (e) catalog.push({ line: u, entry: e, allergenLabel: e.is_fragrance_allergen && (u.pct === null || u.pct > threshold) })
+      else rest.push(u)
+    }
+    unknown.splice(0, unknown.length, ...rest)
+    if (catalog.length)
+      checks.push({
+        level: 'info',
+        text: `${catalog.length} thành phần nhận diện qua danh mục INCI (CosIng): đã có chức năng và tham chiếu phụ lục EU, chưa có giới hạn theo khu vực trong dữ liệu OpenCosmetic, hãy đối chiếu văn bản gốc.`,
+      })
+    const allergens = catalog.filter((c) => c.allergenLabel).map((c) => c.entry.inci_name)
+    if (allergens.length)
+      checks.push({
+        level: 'warn',
+        text: `Chất gây dị ứng hương liệu phải ghi tên trên nhãn tại EU khi vượt ${productType === 'rinse_off' ? '0,01' : '0,001'}%: ${allergens.join(', ')}.`,
+      })
+  }
 
-  return { items, unknown, checks, phWindow, hasWater, kr }
+  if (unknown.length) checks.push({ level: 'warn', text: `${unknown.length} tên INCI chưa có trong thư viện và danh mục, chưa được đánh giá.` })
+
+  return { items, unknown, catalog, checks, phWindow, hasWater, kr }
 }
 
 export const fmtPct = (n: number | null | undefined) => (n === null || n === undefined ? '–' : `${String(round(Number(n))).replace('.', ',')}%`)

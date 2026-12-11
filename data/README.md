@@ -9,5 +9,10 @@
 Trạng thái (v1.2.0): 8 công thức, 74 nguyên liệu, 23 cảnh báo, 15 tag; giới hạn pháp lý EU, ASEAN và Hàn Quốc. Có JSON Schema trong `schema/`. Tất cả công thức và cảnh báo đang ở trạng thái `pending_review`, chờ quản trị viên duyệt.
 Giấy phép dữ liệu đề xuất: CC BY-SA 4.0.
 
+`catalog/inci_catalog.csv`: danh mục 1000 tên INCI xuất hiện nhiều nhất trên nhãn mỹ phẩm (cùng dữ liệu với bảng `inci_catalog`).
+Tên INCI, CAS, EC, chức năng và tham chiếu phụ lục lấy từ CosIng (Ủy ban châu Âu) qua bảng phân loại `ingredients-cosing-obf` của Open Food Facts.
+Cột `products_count` là số sản phẩm trên Open Beauty Facts có thành phần đó (ảnh chụp 11/12/2026), nên file này theo giấy phép
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), ghi nguồn Open Beauty Facts.
+
 **Lưu ý:** công thức là khung phổ thông do nhóm biên tập soạn, chưa qua kiểm nghiệm vi sinh hay độ ổn định.
 Giới hạn chất bảo quản đã đối chiếu EU 1223/2009 Annex V và ASEAN Annex VI rev.12 (2012). Nên kiểm tra bản sửa đổi ASEAN mới nhất trước khi duyệt.

@@ -15,3 +15,6 @@
 - Thêm 48 nguyên liệu hay dùng (tổng 74): chất giữ ẩm, dầu và este, chất nhũ hoá, chất làm đặc, chất hoạt động bề mặt, chất chỉnh pH, chất tạo phức, chất bảo quản và hoạt chất.
 - Thêm giới hạn EU / ASEAN: benzyl alcohol 1%, axit dehydroacetic 0,6%, chlorphenesin 0,3%, axit salicylic 2% (Annex III); EU: retinol 0,3%, alpha-arbutin 2% (Reg. 2024/996).
 - Nguồn mới: src_eu_annex_iii, src_eu_2024_996.
+
+## v1.3.0 – 2026-12-11
+- Thêm danh mục INCI tham chiếu `catalog/inci_catalog.csv`: 1000 chất phổ biến nhất, xếp theo số sản phẩm trên Open Beauty Facts, chức năng và phụ lục theo CosIng, đánh dấu 23 chất dị ứng hương liệu phải ghi nhãn ở EU. Giấy phép ODbL.
