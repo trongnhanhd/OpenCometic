@@ -125,6 +125,7 @@ a.recipe-card:hover { border-color: #fcd34d; }
 
 /* Tra cứu pháp lý */
 .legal-regions { display: grid; gap: 1rem; }
+.region-tabs { gap: 0.4rem 0.9rem; flex-wrap: wrap; align-items: center; }
 .legal-region { margin: 1rem 0; }
 .verdict { display: inline-block; font-size: 0.8rem; font-weight: 600; padding: 0.1rem 0.5rem; border-radius: 999px; vertical-align: middle; }
 .verdict.pass { background: #e8f5ee; color: #166534; }
