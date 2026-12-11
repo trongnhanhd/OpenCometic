@@ -43,6 +43,7 @@ export function recipeToEditor(r: FullRecipe): EditorState {
     usage_vi: str(r.usage_vi),
     target_users_vi: str(r.target_users_vi),
     contraindications_vi: str(r.contraindications_vi),
+    target_regions: r.target_regions ?? [],
     skin_types: r.skin_types ?? [],
     tag_ids: r.tags.map((t) => t.id),
     equipment_ids: r.equipment.map((e) => e.id),

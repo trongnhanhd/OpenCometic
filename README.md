@@ -87,7 +87,7 @@ proxy.ts                                      Làm mới phiên đăng nhập �
 
 1. Đăng ký tại <https://supabase.com>, tạo một project mới (gói Free là đủ). Chọn region gần người dùng, ví dụ Singapore.
 2. Vào **SQL Editor**, lần lượt dán và **Run** từng file trong `supabase/migrations/` theo thứ tự tên file:
-   `20261211000000_init.sql`, `20261211010000_recipe_editor.sql`, `20261211020000_review_fixes.sql`, `20261211030000_hardening.sql`, `20261211040000_social_login.sql`, `20261211050000_exclusive_recipes.sql`, `20261211060000_exclusive_products.sql`, `20261211070000_exclusive_three_tiers.sql`, `20261211080000_premium_recipes.sql`, `20261211090000_recipe_items_fk.sql`, rồi `20261211100000_legal_lookup_premium_exclusive.sql`.
+   `20261211000000_init.sql`, `20261211010000_recipe_editor.sql`, `20261211020000_review_fixes.sql`, `20261211030000_hardening.sql`, `20261211040000_social_login.sql`, `20261211050000_exclusive_recipes.sql`, `20261211060000_exclusive_products.sql`, `20261211070000_exclusive_three_tiers.sql`, `20261211080000_premium_recipes.sql`, `20261211090000_recipe_items_fk.sql`, `20261211100000_legal_lookup_premium_exclusive.sql`, rồi `20261211110000_recipe_target_regions.sql`.
 3. Mở tiếp `supabase/seed.sql`, dán và **Run**. Bạn sẽ có 8 công thức, 26 nguyên liệu, 23 cảnh báo, tất cả ở trạng thái chờ duyệt.
 
 Cách khác, dùng Supabase CLI:
@@ -188,6 +188,9 @@ Bảng `legal_regions` tóm tắt khung pháp lý, cơ quan quản lý, thủ t�
 thành phần có giới hạn với `regulatory_limits` của khu vực (Việt Nam dùng giới hạn ASEAN). Trạng thái dữ liệu hiện tại: EU, ASEAN,
 Việt Nam đã đối chiếu; Hàn Quốc một phần; Mỹ không có danh mục chất bảo quản; Trung Quốc chưa nhập giới hạn STSC (hiện “Cần đối chiếu”).
 Kiểm tra tự động khi gửi duyệt vẫn chỉ áp giới hạn EU + ASEAN.
+
+Khi đăng công thức, tác giả chọn các khu vực muốn tuân thủ (`recipes.target_regions`). Trên trang công thức, mục **Tuân thủ pháp lý**
+cho người xem chọn khu vực để thấy khung pháp lý áp dụng; thành viên premium thấy thêm kết luận Đạt / Không đạt. Trang chủ lọc được theo khu vực.
 
 ### Tạo 2 tài khoản quản trị
 

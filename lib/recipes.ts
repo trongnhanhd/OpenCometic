@@ -70,6 +70,7 @@ export type Recipe = {
   usage_vi: string | null
   target_users_vi: string | null
   contraindications_vi: string | null
+  target_regions: string[]
   exclusive_for: string | null
   request_id: string | null
   updated_at: string

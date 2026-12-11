@@ -132,3 +132,4 @@ a.recipe-card:hover { border-color: #fcd34d; }
 .verdict.fail { background: var(--danger-bg); color: var(--danger); }
 tr.legal-exceeds td, tr.legal-not_listed td { background: #fff5f5; }
 tr.legal-unverified td, tr.legal-label td { background: #fffbeb; }
+.compliance form.row { flex-wrap: wrap; gap: 0.4rem 0.8rem; margin-bottom: 0.5rem; }

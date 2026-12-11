@@ -3,6 +3,7 @@
 import { useMemo, useState, useTransition } from 'react'
 import { saveRecipeAction } from '@/app/recipes/editor-actions'
 import { CATEGORY, COST, DIFFICULTY, PRODUCT_TYPE, SKIN } from '@/lib/labels'
+import { REGIONS } from '@/lib/legal'
 import {
   AUTO_TAGS, emptyItem, emptyPhase, phaseCode, toPayload,
   type EditorItem, type EditorPhase, type EditorState, type Option,
@@ -30,7 +31,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
         i === pi ? { ...p, items: p.items.map((it, j) => (j === ii ? { ...it, ...patch } : it)) } : p,
       ),
     }))
-  const toggle = (k: 'skin_types' | 'tag_ids' | 'equipment_ids', id: string) =>
+  const toggle = (k: 'skin_types' | 'tag_ids' | 'equipment_ids' | 'target_regions', id: string) =>
     setS((prev) => ({ ...prev, [k]: prev[k].includes(id) ? prev[k].filter((x) => x !== id) : [...prev[k], id] }))
 
   const allItems = s.phases.flatMap((p) => p.items).filter((i) => i.ingredient_id)
@@ -204,6 +205,19 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
         <div className="checks wide">
           {equipment.map((e) => (
             <label key={e.id} className="check"><input type="checkbox" checked={s.equipment_ids.includes(e.id)} onChange={() => toggle('equipment_ids', e.id)} />{e.label}</label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Tuân thủ pháp lý</legend>
+        <p className="muted small wide">
+          Chọn khu vực bạn muốn công thức tuân thủ. Người xem sẽ thấy khung pháp lý áp dụng của các khu vực này; thành viên premium xem được
+          kết luận đạt hay không theo giới hạn thành phần của từng khu vực.
+        </p>
+        <div className="checks wide">
+          {REGIONS.map((g) => (
+            <label key={g.code} className="check"><input type="checkbox" checked={s.target_regions.includes(g.code)} onChange={() => toggle('target_regions', g.code)} />{g.name}</label>
           ))}
         </div>
       </fieldset>
