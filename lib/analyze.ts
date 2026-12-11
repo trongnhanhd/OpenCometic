@@ -213,8 +213,58 @@ export type CatalogEntry = {
   eu_annex_refs: string | null
   is_fragrance_allergen: boolean
   popularity_rank: number
+  /** Các mục Phụ lục II–VI (EU 1223/2009) áp cho tên này */
+  eu?: EuRule[]
 }
-export type CatalogHit = { line: ParsedLine; entry: CatalogEntry; allergenLabel: boolean }
+export type EuRule = {
+  annex: 'II' | 'III' | 'IV' | 'V' | 'VI'
+  ref: string
+  part: string
+  substance: string | null
+  product_types: string | null
+  max_text: string | null
+  max_pct: number | null
+  scope: 'all' | 'leave_on' | 'rinse_off' | 'other' | 'specific' | 'prohibited'
+  basis: 'as_is' | 'as_acid' | 'other' | null
+  other_text: string | null
+  warnings: string | null
+  labelling_allergen: boolean
+}
+export type EuEval = { rule: EuRule; status: 'ok' | 'exceeds' | 'not_allowed' | 'info' | 'purpose' | 'prohibited' }
+export type CatalogHit = { line: ParsedLine; entry: CatalogEntry; allergenLabel: boolean; eu: EuEval[] }
+
+/** Đối chiếu % của một chất trong danh mục với các mục phụ lục EU. */
+export function evalEu(rules: EuRule[], pct: number | null, productType: 'leave_on' | 'rinse_off'): EuEval[] {
+  const restrictedElsewhere = rules.some((r) => r.annex === 'III' || r.annex === 'VI')
+  return rules.map((rule) => {
+    if (rule.annex === 'II') return { rule, status: 'prohibited' }
+    // Phụ lục V chỉ áp khi dùng làm chất bảo quản; chất có cả mục III/VI thì giới hạn V là theo mục đích
+    if (rule.annex === 'V' && restrictedElsewhere) return { rule, status: 'purpose' }
+    const sameRef = rules.filter((r) => r.annex === rule.annex && r.ref === rule.ref)
+    const applies =
+      rule.scope === 'all' || rule.scope === productType || (rule.scope === 'other' && !sameRef.some((r) => r.scope === productType))
+    // Phụ lục V, VI là danh mục cho phép: chỉ dùng được ở dạng sản phẩm đã nêu
+    const positive = rule.annex === 'V' || rule.annex === 'VI'
+    if (
+      positive &&
+      !applies &&
+      sameRef.every((r) => r.scope === 'leave_on' || r.scope === 'rinse_off') &&
+      !sameRef.some((r) => r.scope === productType)
+    )
+      return { rule, status: 'not_allowed' }
+    if (!applies || rule.max_pct === null || pct === null) return { rule, status: 'info' }
+    return { rule, status: pct > Number(rule.max_pct) + 1e-9 ? 'exceeds' : 'ok' }
+  })
+}
+
+export const EU_SCOPE_VI: Record<EuRule['scope'], string> = {
+  all: 'mọi sản phẩm',
+  leave_on: 'sản phẩm lưu trên da',
+  rinse_off: 'sản phẩm rửa trôi',
+  other: 'các sản phẩm khác',
+  specific: 'dạng sản phẩm riêng',
+  prohibited: 'cấm',
+}
 
 /** Chức năng theo CosIng → tiếng Việt. */
 export const CATALOG_FN_VI: Record<string, string> = {
@@ -475,14 +525,44 @@ export function analyzeFormula(input: {
     const rest: ParsedLine[] = []
     for (const u of unknown) {
       const e = matchCatalog(byKey, u.name)
-      if (e) catalog.push({ line: u, entry: e, allergenLabel: e.is_fragrance_allergen && (u.pct === null || u.pct > threshold) })
+      if (e)
+        catalog.push({
+          line: u,
+          entry: e,
+          allergenLabel: e.is_fragrance_allergen && (u.pct === null || u.pct > threshold),
+          eu: evalEu(e.eu ?? [], u.pct, productType),
+        })
       else rest.push(u)
     }
     unknown.splice(0, unknown.length, ...rest)
     if (catalog.length)
       checks.push({
         level: 'info',
-        text: `${catalog.length} thành phần nhận diện qua danh mục INCI (CosIng): đã có chức năng và tham chiếu phụ lục EU, chưa có giới hạn theo khu vực trong dữ liệu OpenCosmetic, hãy đối chiếu văn bản gốc.`,
+        text: `${catalog.length} thành phần nhận diện qua danh mục INCI (CosIng): có chức năng và quy định EU theo các Phụ lục II–VI; giới hạn của khu vực khác EU và khoảng dùng tối ưu chưa có dữ liệu, hãy đối chiếu văn bản gốc.`,
+      })
+    const euBinding = regions.some((r) => r.limit_jurisdictions.includes('EU'))
+    const pre = euBinding ? '' : 'Tham chiếu EU (khu vực bạn chọn chưa có dữ liệu riêng cho chất này): '
+    const over = catalog.flatMap((c) =>
+      c.eu.filter((x) => x.status === 'exceeds').map((x) => ({ c, x })),
+    )
+    if (over.length)
+      checks.push({
+        level: euBinding && over.some(({ x }) => x.rule.basis === 'as_is') ? 'fail' : 'warn',
+        text: `${pre ? pre + 'vượt' : 'Vượt'} mức tối đa của EU: ${over
+          .map(({ c, x }) => `${c.entry.inci_name} ${fmtPct(c.line.pct)} > ${fmtPct(Number(x.rule.max_pct))}${x.rule.basis === 'as_acid' ? ' (tính theo axit)' : ''} (Phụ lục ${x.rule.annex}/${x.rule.ref}${x.rule.part ? ` ${x.rule.part}` : ''})`)
+          .join('; ')}.`,
+      })
+    const notAllowed = catalog.filter((c) => c.eu.some((x) => x.status === 'not_allowed')).map((c) => c.entry.inci_name)
+    if (notAllowed.length)
+      checks.push({
+        level: euBinding ? 'fail' : 'warn',
+        text: `${pre ? pre + 'không' : 'Không'} được phép dùng cho ${productType === 'rinse_off' ? 'sản phẩm rửa trôi' : 'sản phẩm lưu trên da'} theo Phụ lục V/VI của EU: ${notAllowed.join(', ')}.`,
+      })
+    const banned = catalog.filter((c) => c.eu.some((x) => x.status === 'prohibited')).map((c) => c.entry.inci_name)
+    if (banned.length)
+      checks.push({
+        level: 'warn',
+        text: `${pre ? pre + 'có' : 'Có'} tên trong Phụ lục II (danh mục chất cấm) của EU: ${banned.join(', ')}. Một số mục chỉ cấm khi không đạt điều kiện tinh chế hay độ tinh khiết, xem chi tiết bên dưới.`,
       })
     const allergens = catalog.filter((c) => c.allergenLabel).map((c) => c.entry.inci_name)
     if (allergens.length)
@@ -497,7 +577,8 @@ export function analyzeFormula(input: {
   return { items, unknown, catalog, checks, phWindow, hasWater, kr }
 }
 
-export const fmtPct = (n: number | null | undefined) => (n === null || n === undefined ? '–' : `${String(round(Number(n))).replace('.', ',')}%`)
+export const fmtPct = (n: number | null | undefined) =>
+  n === null || n === undefined ? '–' : `${String(Math.round(Number(n) * 10000) / 10000).replace('.', ',')}%`
 
 function krHit(a: KrActive, name: string, pct: number | null, productType: 'leave_on' | 'rinse_off'): KrHit {
   if (a.exemption === 'spec_only') return { active: a, name, pct, value: pct, status: 'review' }
