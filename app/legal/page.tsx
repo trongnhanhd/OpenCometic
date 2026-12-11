@@ -4,6 +4,9 @@ import { getViewer } from '@/lib/supabase/server'
 import { LEGAL_DISCLAIMER, LIMITS_STATUS, REGION_CODES, regionName, type LegalRegion } from '@/lib/legal'
 import {
   analyzeFormula,
+  catalogKeys,
+  CATALOG_FN_VI,
+  type CatalogEntry,
   fmtPct,
   parseFormula,
   type AnalysisResult,
@@ -74,7 +77,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
   let regionsPicked: LegalRegion[] = []
   if (isPremium && text.trim()) {
     const lines = parseFormula(text)
-    const [ings, lims, guides, effects, cov] = await Promise.all([
+    const [ings, lims, guides, effects, cov, cat] = await Promise.all([
       supabase
         .from('ingredients')
         .select('id, name_vi, name_en, inci_name, is_blend, functions, phase_hint, typical_use_min, typical_use_max, allergens')
@@ -83,6 +86,10 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
       supabase.from('ingredient_guides').select('*'),
       supabase.from('ingredient_effect_ranges').select('*'),
       supabase.from('preservative_coverage').select('*'),
+      supabase
+        .from('inci_catalog')
+        .select('inci_key, inci_name, cas, functions, eu_annex_refs, is_fragrance_allergen, popularity_rank')
+        .in('inci_key', catalogKeys(lines)),
     ])
     inciById = new Map(((ings.data ?? []) as AnalyzeIngredient[]).map((i) => [i.id, i.inci_name]))
     regionsPicked = regions.filter((g) => kv.includes(g.code))
@@ -96,6 +103,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
       regions: regionsPicked,
       productType,
       ph,
+      catalog: (cat.data ?? []) as CatalogEntry[],
     })
   }
   const nameOf = (id: string) => inciById.get(id) ?? id.replace(/^ing_/, '').replace(/_/g, ' ')
@@ -155,7 +163,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
           <h2>Kết quả phân tích</h2>
           <p className="muted small">
             {regionsPicked.map((g) => g.name_vi).join(', ')} · {productType === 'rinse_off' ? 'sản phẩm rửa trôi' : 'sản phẩm lưu trên da'}
-            {ph !== null && <> · pH {String(ph).replace('.', ',')}</>} · nhận diện {result.items.length}/{result.items.length + result.unknown.length} thành phần
+            {ph !== null && <> · pH {String(ph).replace('.', ',')}</>} · nhận diện {result.items.length + result.catalog.length}/{result.items.length + result.catalog.length + result.unknown.length} thành phần
           </p>
 
           <ul className="analyze-checks">
@@ -288,6 +296,52 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
                 </section>
               ))}
           </div>
+
+          {result.catalog.length > 0 && (
+            <>
+              <h3>Nhận diện qua danh mục INCI</h3>
+              <p className="muted small">
+                Các thành phần dưới đây chưa có trong thư viện biên tập nên chưa có giới hạn theo khu vực và khoảng dùng tối ưu. Chức năng và
+                tham chiếu phụ lục theo CosIng (Ủy ban châu Âu); hãy đối chiếu văn bản gốc của khu vực bán.
+              </p>
+              <div className="table-wrap">
+                <table className="small">
+                  <thead>
+                    <tr>
+                      <th>INCI</th>
+                      <th>%</th>
+                      <th>Chức năng</th>
+                      <th>Ghi chú</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {result.catalog.map((c) => (
+                      <tr key={c.entry.inci_key + c.line.raw}>
+                        <td>
+                          {c.entry.inci_name}
+                          {c.entry.cas && <div className="muted">CAS {c.entry.cas}</div>}
+                        </td>
+                        <td>{fmtPct(c.line.pct)}</td>
+                        <td>{c.entry.functions.map((f) => CATALOG_FN_VI[f] ?? f).join(', ') || '–'}</td>
+                        <td>
+                          {c.entry.eu_annex_refs && <div>EU: có hạn chế, phụ lục {c.entry.eu_annex_refs.replace(/ and /g, ', ')}</div>}
+                          {c.entry.is_fragrance_allergen && (
+                            <div>{c.allergenLabel ? 'Dị ứng hương liệu: phải ghi tên trên nhãn tại EU' : 'Dị ứng hương liệu: dưới ngưỡng ghi nhãn EU'}</div>
+                          )}
+                          {!c.entry.eu_annex_refs && !c.entry.is_fragrance_allergen && <span className="muted">CosIng không ghi hạn chế</span>}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="muted small">
+                Nguồn: CosIng qua{' '}
+                <a href="https://github.com/openfoodfacts/openfoodfacts-server" target="_blank" rel="noopener noreferrer">Open Food Facts</a>; xếp
+                hạng phổ biến theo <a href="https://world.openbeautyfacts.org" target="_blank" rel="noopener noreferrer">Open Beauty Facts</a> (ODbL).
+              </p>
+            </>
+          )}
 
           {result.unknown.length > 0 && (
             <>
