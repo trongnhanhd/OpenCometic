@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    name: Kiểu TypeScript và build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+
+  database:
+    name: Kiểm thử cơ sở dữ liệu
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: oc_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/test-db.sh
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/oc_test
+
+  data:
+    name: Kiểm tra bộ dữ liệu và seed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install jsonschema
+      - name: Kiểm tra dữ liệu (tổng 100%, bảo quản, pH, giới hạn EU/ASEAN, JSON Schema)
+        run: python3 data/tools/build_seed.py "$RUNNER_TEMP/build" data/schema/
+      - name: seed.sql phải khớp data/json/seed_all.json
+        run: |
+          python3 scripts/generate_seed_sql.py data/json/seed_all.json supabase/seed.sql
+          git diff --exit-code supabase/seed.sql || (echo "Chạy 'npm run seed:sql' rồi commit lại supabase/seed.sql" && exit 1)

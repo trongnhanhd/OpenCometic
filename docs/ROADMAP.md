@@ -31,8 +31,8 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 | 🔜 | Tạo dự án Supabase, chạy migration và seed, cấp quyền admin | S | Làm theo README |
 | 🔜 | Triển khai Vercel, cấu hình URL đăng nhập | S | |
 | 🔜 | SMTP riêng cho email đăng nhập (Resend/Brevo) | S | Email mặc định của Supabase không đủ cho người dùng thật |
-| 🔜 | Kiểm thử tự động cho cơ sở dữ liệu (chặn xuất bản, tự duyệt, RLS, `validate_recipe`) | M | Chạy bằng Supabase CLI hoặc Postgres trong CI |
-| 🔜 | GitHub Actions: kiểm tra kiểu, build, kiểm thử SQL, `build_seed.py` cho mỗi PR | S | |
+| ✅ | Kiểm thử tự động cho cơ sở dữ liệu (chặn xuất bản, tự duyệt, RLS, `validate_recipe`) | M | `scripts/test-db.sh`, 59 kiểm thử |
+| ✅ | GitHub Actions: kiểm tra kiểu, build, kiểm thử SQL, `build_seed.py` cho mỗi PR | S | `.github/workflows/ci.yml` |
 | ⬜ | Duyệt nội dung mẫu: đọc 23 cảnh báo, đối chiếu bản ASEAN Annex VI mới nhất, xuất bản 8 công thức | M | Việc chuyên môn của quản trị viên |
 | ⬜ | Trang chính sách quyền riêng tư và điều khoản sử dụng | S | Cần trước khi mở đăng ký rộng |
 | ⬜ | Trang lỗi, trang 404, metadata chia sẻ mạng xã hội, sitemap | S | |
@@ -49,7 +49,7 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 
 | | Hạng mục | Cỡ | Ghi chú |
 |---|---|---|---|
-| ⬜ | Thư viện nguyên liệu: trang xem từng nguyên liệu (công dụng, liều thường dùng, giới hạn, cảnh báo) | M | |
+| ⬜ | Thư viện nguyên liệu: trang xem từng nguyên liệu (công dụng, liều thường dùng, giới hạn, cảnh báo, công thức đang dùng) | M | Nền cho đánh giá nguyên liệu |
 | ⬜ | Thành viên đề xuất nguyên liệu mới, admin duyệt; giao diện quản lý giới hạn pháp lý | M | Hiện chỉ sửa qua Table Editor |
 | ⬜ | Quy trình “cần sửa”: người tạo thấy ghi chú duyệt, sửa và gửi lại cảnh báo / công thức | S | Cơ sở dữ liệu đã hỗ trợ |
 | ⬜ | Thông báo (trong trang và email) khi công thức / cảnh báo được duyệt, từ chối, có bình luận mới | M | |
@@ -61,7 +61,23 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 | ⬜ | Tìm kiếm tốt hơn: tìm không dấu, lọc theo loại da, nguyên liệu có / không có | M | `unaccent` + full-text search |
 | ⬜ | Hướng dẫn cho người mới: dụng cụ cơ bản, vệ sinh, đọc pH, bảo quản | S | Nội dung, cũng qua duyệt |
 
-**Hoàn thành khi:** có ít nhất 20 công thức do thành viên đăng được xuất bản, thời gian duyệt trung bình dưới 72 giờ, ít nhất 3 điều hành viên hoạt động.
+### Chia sẻ và đánh giá
+
+Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguyên liệu**. Mọi nhận xét có chữ đều chịu kiểm soát như bình luận (báo cáo, ẩn).
+
+| | Hạng mục | Cỡ | Ghi chú |
+|---|---|---|---|
+| ✅ | Chấm sao công thức (1–5), số người đã làm thử | – | Đã có |
+| ⬜ | Nút chia sẻ công thức: sao chép liên kết, Facebook, Zalo, chia sẻ hệ thống trên điện thoại (Web Share API) | S | Có thể làm ngay ở giai đoạn 1 |
+| ⬜ | Ảnh xem trước khi chia sẻ (Open Graph): tên, ảnh, độ khó, điểm đánh giá | S | |
+| ⬜ | Đánh giá công thức chi tiết: sao kèm nhận xét và tiêu chí (dễ làm, cảm giác trên da/tóc, độ ổn định sau vài tuần), lọc theo loại da của người đánh giá | M | Mở rộng bảng `ratings` |
+| ⬜ | Đánh giá nguyên liệu: sao và nhận xét về chất lượng, mùi, độ dễ dùng, nơi mua; điểm trung bình hiện trên trang nguyên liệu | M | Bảng mới `ingredient_reviews` |
+| ⬜ | Chia sẻ nguyên liệu: liên kết, nút chia sẻ, thành viên gợi ý nguyên liệu thay thế tương đương | S | |
+| ⬜ | Đánh dấu nhận xét hữu ích, sắp xếp nhận xét theo độ hữu ích | S | |
+| ⬜ | Chống gian lận đánh giá: chỉ người đã đăng nhập, một đánh giá mỗi người, ưu tiên người đã ghi “đã làm thử” | S | |
+| ⬜ | Bảng xếp hạng: công thức được đánh giá cao, nguyên liệu được dùng và ưa chuộng nhất | S | Dựa trên `recipe_stats` và view mới cho nguyên liệu |
+
+**Hoàn thành khi:** có ít nhất 20 công thức do thành viên đăng được xuất bản, thời gian duyệt trung bình dưới 72 giờ, ít nhất 3 điều hành viên hoạt động, ít nhất 10 nguyên liệu có đánh giá của thành viên.
 
 ---
 
@@ -119,6 +135,7 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 | Số mẻ “đã làm thử” mỗi tháng | Mục tiêu thật: người dùng có tự làm không |
 | Tỷ lệ công thức bị từ chối và lý do | Chất lượng đóng góp, chỗ cần hướng dẫn |
 | Số lượt tải JSON / bản in | Giá trị của tính “nguồn mở” |
+| Số lượt chia sẻ, số đánh giá công thức và nguyên liệu | Mức độ cộng đồng lan tỏa và tham gia |
 | Số báo cáo vi phạm và thời gian xử lý | An toàn cộng đồng |
 
 ## Rủi ro chính
@@ -135,5 +152,5 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 ## Việc tiếp theo ngay
 
 1. Tạo dự án Supabase, triển khai Vercel và cấu hình SMTP (giai đoạn 1, cần tài khoản của chủ dự án).
-2. Viết kiểm thử tự động cho cơ sở dữ liệu và bật GitHub Actions.
-3. Duyệt 23 cảnh báo mẫu và xuất bản 8 công thức đầu tiên.
+2. Duyệt 23 cảnh báo mẫu và xuất bản 8 công thức đầu tiên.
+3. Nút chia sẻ công thức và ảnh xem trước (bước đầu của mục “Chia sẻ và đánh giá”).

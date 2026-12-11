@@ -159,7 +159,18 @@ npm run seed:sql                                                                
 `seed.sql` chạy lại được nhiều lần: bản ghi đã có được giữ nguyên, riêng thành phần công thức được nạp lại.
 Seed không bao giờ đưa công thức vào thẳng trạng thái `published`.
 
-## 6. Việc nên làm tiếp
+## 6. Kiểm thử
+
+```bash
+# Cần một CSDL PostgreSQL 15+ TRỐNG (không phải dự án Supabase thật)
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/oc_test scripts/test-db.sh
+```
+
+Script chạy toàn bộ migration, nạp seed hai lần (kiểm tra chạy lại được), rồi chạy `supabase/tests/*.test.sql`:
+gần 60 kiểm thử cho chặn xuất bản, cấm tự duyệt, RLS của khách/thành viên/điều hành viên, cộng đồng và soạn công thức.
+GitHub Actions (`.github/workflows/ci.yml`) chạy kiểm thử này cùng kiểm tra kiểu, build và kiểm tra bộ dữ liệu ở mỗi lần push và pull request.
+
+## 7. Việc nên làm tiếp
 
 Xem đầy đủ trong [docs/ROADMAP.md](docs/ROADMAP.md). Một số việc gần nhất:
 

@@ -10,7 +10,7 @@ Một cộng đồng nguồn mở nơi mọi người **xem, tải về và tự
 1. Công thức đủ chi tiết để làm lại được: phần trăm, gam theo mẻ, pha, nhiệt độ, các bước, dụng cụ, nhãn INCI.
 2. **An toàn đi trước:** cảnh báo an toàn do điều hành viên kiểm duyệt, và công thức không thể xuất bản khi còn rủi ro nghiêm trọng chưa được xem xét.
 3. **Mở thật sự:** nội dung theo CC BY-SA 4.0, ai cũng tải được toàn bộ dữ liệu, sao chép và phái sinh.
-4. Cộng đồng góp sức: bình luận, đánh giá, ghi lại mẻ đã làm thử, đề xuất cảnh báo, đăng công thức.
+4. Cộng đồng góp sức: chia sẻ và đánh giá công thức lẫn nguyên liệu, bình luận, ghi lại mẻ đã làm thử, đề xuất cảnh báo, đăng công thức.
 
 ## 2. Nguyên tắc thiết kế
 
@@ -72,6 +72,9 @@ lib/
 proxy.ts                      Làm mới phiên Supabase ở mỗi request
 supabase/migrations/          Lược đồ cơ sở dữ liệu (chạy theo thứ tự tên file)
 supabase/seed.sql             Dữ liệu mẫu, sinh tự động
+supabase/tests/               Kiểm thử SQL (auth giả lập cho PostgreSQL thường)
+scripts/test-db.sh            Chạy migration + seed + kiểm thử
+.github/workflows/ci.yml      CI
 scripts/generate_seed_sql.py  data/json/seed_all.json → seed.sql
 data/                         Bộ dữ liệu gốc v1.1: SCHEMA.md, JSON, CSV, JSON Schema, build_seed.py
 docs/                         Tài liệu kiến trúc và lộ trình
@@ -180,9 +183,10 @@ Hàm `review_warning()` dùng cho trang quản trị; trigger `safety_warnings_g
 
 ## 10. Kiểm thử hiện có
 
-- Các quy tắc trong migration đã được chạy thử thủ công trên PostgreSQL 16 với `auth` giả lập: chặn xuất bản, cấm tự duyệt, RLS cho khách và thành viên, kiểm tra công thức, trường tự sinh khớp `build_seed.py`.
-- Ứng dụng build và kiểu TypeScript đều đạt; các trang đã được kiểm tra hiển thị với Supabase giả lập.
-- **Chưa có** bộ kiểm thử tự động trong repo và chưa chạy với một dự án Supabase thật. Đây là việc đầu tiên của lộ trình.
+- `scripts/test-db.sh` chạy migration + seed trên PostgreSQL thường với `auth` giả lập (`supabase/tests/00_stub_auth.sql`),
+  rồi chạy `supabase/tests/*.test.sql`: chặn xuất bản, cấm tự duyệt, RLS cho khách/thành viên/điều hành viên, cộng đồng, soạn công thức, trường tự sinh khớp `build_seed.py`.
+- GitHub Actions chạy kiểm thử này, kiểm tra kiểu, build Next.js, `build_seed.py` và kiểm tra `seed.sql` khớp dữ liệu gốc.
+- Chưa có kiểm thử giao diện tự động (Playwright) và chưa có kiểm thử chạy với dự án Supabase thật.
 
 ## 11. Quyết định đã chọn
 
