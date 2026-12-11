@@ -36,3 +36,7 @@
 
 ## v1.8.0 – 2026-12-11
 - `catalog/catalog_guides.csv`: thêm 220 chất (tổng 733), không trùng thư viện và đợt 1–3. Đã đối chiếu mức tối đa EU cho climbazole, chlorhexidine, cetrimonium bromide, sodium methylparaben, calcium hydroxide, zinc lactate.
+
+## v1.9.0 – 2026-12-11
+- `catalog/inci_catalog.csv`: thêm 207 chất phổ biến kế tiếp ngoài top 1000 (Open Beauty Facts, ảnh chụp 11/12/2026), `origin = popular`, thứ hạng 2017–2223; tổng 2223.
+- `catalog/catalog_guides.csv`: thêm 247 chất (tổng 980): 207 chất mới ở trên và 40 chất bảo quản, lọc UV thuộc Phụ lục V–VI (muối paraben, benzoat, propionat, sorbat, undecylenat, salicylat, chất bảo quản cation, lọc UV tan nước). Bỏ qua chất giải phóng formaldehyd và hợp chất thuỷ ngân.
