@@ -341,22 +341,25 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
                         <td>{fmtPct(c.line.pct)}</td>
                         <td>{c.entry.functions.map((f) => CATALOG_FN_VI[f] ?? f).join(', ') || '–'}</td>
                         <td>
-                          {c.eu.map((x) => (
-                            <div key={`${x.rule.annex}/${x.rule.ref}${x.rule.part}`} style={{ marginBottom: 4 }}>
-                              <span className={`verdict ${EU_CLS[x.status]}`}>{EU_LABEL[x.status]}</span>{' '}
-                              Phụ lục {x.rule.annex}/{x.rule.ref}
-                              {x.rule.part && ` (${x.rule.part})`}
-                              {x.rule.annex === 'II' ? (
-                                <>: {x.rule.substance}</>
+                          {groupEu(c.eu).map((g) => (
+                            <div key={g.id} style={{ marginBottom: 6 }}>
+                              <strong>Phụ lục {g.id}</strong>
+                              {g.items[0].rule.annex === 'II' ? (
+                                <div>
+                                  <span className={`verdict ${EU_CLS.prohibited}`}>{EU_LABEL.prohibited}</span> {g.items[0].rule.substance}
+                                </div>
                               ) : (
-                                <>
-                                  {x.rule.max_pct !== null ? <>: tối đa {fmtPct(x.rule.max_pct)}{x.rule.basis === 'as_acid' && ' (tính theo axit)'}</> : x.rule.max_text ? <>: {x.rule.max_text}</> : null}
-                                  {' · '}
-                                  {x.rule.scope === 'specific' || x.rule.scope === 'other' ? (x.rule.product_types ?? EU_SCOPE_VI[x.rule.scope]) : EU_SCOPE_VI[x.rule.scope]}
-                                  {x.status === 'purpose' && ' · chỉ áp khi dùng làm chất bảo quản'}
-                                  {x.rule.other_text && <div className="muted">{x.rule.other_text.slice(0, 300)}</div>}
-                                </>
+                                g.items.map((x) => (
+                                  <div key={x.rule.part}>
+                                    <span className={`verdict ${EU_CLS[x.status]}`}>{EU_LABEL[x.status]}</span>{' '}
+                                    {x.rule.part && `(${x.rule.part}) `}
+                                    {x.rule.scope === 'specific' || x.rule.scope === 'other' ? (x.rule.product_types ?? EU_SCOPE_VI[x.rule.scope]) : EU_SCOPE_VI[x.rule.scope]}
+                                    {x.rule.max_pct !== null ? <>: tối đa {fmtPct(x.rule.max_pct)}{x.rule.basis === 'as_acid' && ' (tính theo axit)'}</> : x.rule.max_text ? <>: {x.rule.max_text}</> : null}
+                                    {x.status === 'purpose' && ' · chỉ áp khi dùng làm chất bảo quản'}
+                                  </div>
+                                ))
                               )}
+                              {g.note && <div className="muted">{g.note}</div>}
                             </div>
                           ))}
                           {c.entry.is_fragrance_allergen && (
@@ -421,6 +424,24 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
 
 const EU_LABEL: Record<EuEval['status'], string> = { ok: 'Đạt', exceeds: 'Vượt', not_allowed: 'Không được phép', info: 'Điều kiện', purpose: 'Bảo quản', prohibited: 'Cấm' }
 const EU_CLS: Record<EuEval['status'], string> = { ok: 'pass', exceeds: 'fail', not_allowed: 'fail', info: 'info', purpose: 'info', prohibited: 'warn' }
+
+/** Gộp các nhánh (a), (b)… của cùng một mục phụ lục; điều kiện chung chỉ hiện một lần. */
+function groupEu(evals: EuEval[]) {
+  const groups: { id: string; items: EuEval[]; note: string | null }[] = []
+  for (const x of evals) {
+    const id = `${x.rule.annex}/${x.rule.ref}`
+    let g = groups.find((y) => y.id === id)
+    if (!g) groups.push((g = { id, items: [], note: null }))
+    g.items.push(x)
+  }
+  for (const g of groups) {
+    // Điều kiện ghi nhãn chất dị ứng đã có dòng riêng; còn lại lấy các đoạn khác nhau, mỗi đoạn một lần
+    const notes = [...new Set(g.items.filter((x) => !x.rule.labelling_allergen && x.rule.other_text).map((x) => x.rule.other_text!.trim()))]
+    const text = notes.join(' ')
+    g.note = text ? (text.length > 400 ? text.slice(0, 400) + '…' : text) : null
+  }
+  return groups
+}
 
 function hostOf(u: string) {
   try {
