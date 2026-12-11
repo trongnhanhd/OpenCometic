@@ -4,6 +4,11 @@
 set client_min_messages = notice;
 \o /dev/null
 
+-- Công thức độc quyền chỉ dành cho thành viên premium: cấp premium cho c1, c2 (như admin xác nhận đơn)
+select set_config('request.jwt.claims', '', false);
+update public.profiles set premium_until = now() + interval '1 year'
+ where id in ('00000000-0000-0000-0000-0000000000c1', '00000000-0000-0000-0000-0000000000c2');
+
 -- ---------------------------------------------------------------- thành viên gửi yêu cầu
 set role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c1","role":"authenticated"}', false);

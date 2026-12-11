@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { createClient } from '@/lib/supabase/server'
+import { createClient, getViewer } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
 import { CONCERN, PREFERENCE } from '@/lib/labels'
 
@@ -11,7 +11,11 @@ const pick = (f: FormData, k: string, allowed: Record<string, string>) =>
   f.getAll(k).map(String).filter((v) => v in allowed)
 
 export async function createRequest(form: FormData) {
-  const supabase = await createClient()
+  const { supabase, isPremium } = await getViewer()
+  if (!isPremium) {
+    await setFlash('err', 'Công thức độc quyền dành cho thành viên premium. Đăng ký gói premium rồi gửi lại yêu cầu.')
+    redirect('/premium#goi')
+  }
   if (form.get('consent') !== 'on') {
     await setFlash('err', 'Bạn cần đồng ý để chúng tôi lưu hồ sơ da phục vụ thiết kế công thức.')
     redirect('/exclusive#dat-cong-thuc')

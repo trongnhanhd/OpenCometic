@@ -10,7 +10,8 @@ insert into public.sources (id, title, publisher, url, type, accessed, note) val
   ('src_eu_allergens', 'Commission Regulation (EU) 2023/1545 – labelling of fragrance allergens', 'EUR-Lex', 'https://eur-lex.europa.eu/eli/reg/2023/1545/oj', 'regulation', '2026-12-11', 'Ghi nhãn chất gây dị ứng hương liệu khi >0,001% (lưu trên da) hoặc >0,01% (rửa trôi).'),
   ('src_cosing', 'CosIng – Cosmetic ingredient database (glossary of INCI names)', 'European Commission', 'https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database/cosing-glossary-ingredients_en', 'database', '2026-12-11', 'Nguồn chuẩn để đối chiếu tên INCI.'),
   ('src_cir_glycerin', 'Safety Assessment of Glycerin as Used in Cosmetics (CIR)', 'Cosmetic Ingredient Review / Int J Toxicol', 'https://pubmed.ncbi.nlm.nih.gov/31840548/', 'safety_assessment', '2026-12-11', null),
-  ('src_opencosmetic_editorial', 'Công thức khung do nhóm biên tập OpenCosmetic soạn từ cấu trúc công thức phổ biến', 'OpenCosmetic', null, 'editorial', '2026-12-11', 'Không sao chép công thức của tác giả nào; tỷ lệ là khung phổ thông, cần quản trị viên/chuyên gia rà soát.')
+  ('src_opencosmetic_editorial', 'Công thức khung do nhóm biên tập OpenCosmetic soạn từ cấu trúc công thức phổ biến', 'OpenCosmetic', null, 'editorial', '2026-12-11', 'Không sao chép công thức của tác giả nào; tỷ lệ là khung phổ thông, cần quản trị viên/chuyên gia rà soát.'),
+  ('src_kr_safety_std', '화장품 안전기준 등에 관한 규정 – 별표 2 (giới hạn chất bảo quản)', 'MFDS Hàn Quốc', 'https://koreascience.kr/article/JAKO201531362062709.pdf', 'regulation', '2026-12-11', 'Giá trị đối chiếu qua bài tổng hợp hướng dẫn phân tích giới hạn phối trộn của KFDA; kiểm tra Phụ lục 2 bản hiện hành trước khi đưa ra thị trường.')
 on conflict do nothing;
 
 insert into public.ingredients (id, name_vi, name_en, inci_name, is_blend, inci_components, functions, phase_hint, typical_use_min, typical_use_max, allergens, notes, origin, is_vegan, status, source_ids) values
@@ -50,7 +51,10 @@ insert into public.regulatory_limits (id, ingredient_id, jurisdiction, ref, prod
   ('lim_phenoxyethanol_asean', 'ing_phenoxyethanol', 'ASEAN', 'Annex VI/29', 'all', 1.0, 'as_is', 1.0, null, 'src_asean_annex_vi', 'Theo ACD Annex VI rev.12 (cập nhật 11/2012); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.'),
   ('lim_benzoate_rinse_asean', 'ing_sodium_benzoate', 'ASEAN', 'Annex VI/1', 'rinse_off', 2.5, 'as_acid', 0.847, 'Trừ sản phẩm răng miệng (1,7%).', 'src_asean_annex_vi', 'Theo ACD Annex VI rev.12 (cập nhật 11/2012); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.'),
   ('lim_benzoate_leave_asean', 'ing_sodium_benzoate', 'ASEAN', 'Annex VI/1', 'leave_on', 0.5, 'as_acid', 0.847, null, 'src_asean_annex_vi', 'Theo ACD Annex VI rev.12 (cập nhật 11/2012); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.'),
-  ('lim_sorbate_asean', 'ing_potassium_sorbate', 'ASEAN', 'Annex VI/4', 'all', 0.6, 'as_acid', 0.746, null, 'src_asean_annex_vi', 'Theo ACD Annex VI rev.12 (cập nhật 11/2012); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.')
+  ('lim_sorbate_asean', 'ing_potassium_sorbate', 'ASEAN', 'Annex VI/4', 'all', 0.6, 'as_acid', 0.746, null, 'src_asean_annex_vi', 'Theo ACD Annex VI rev.12 (cập nhật 11/2012); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.'),
+  ('lim_phenoxyethanol_kr', 'ing_phenoxyethanol', 'KR', '별표 2', 'all', 1.0, 'as_is', 1.0, null, 'src_kr_safety_std', null),
+  ('lim_benzoate_kr', 'ing_sodium_benzoate', 'KR', '별표 2', 'all', 0.5, 'as_acid', 0.847, null, 'src_kr_safety_std', 'Giới hạn chung 0,5% tính theo axit benzoic; mức riêng cho sản phẩm rửa trôi cần đối chiếu Phụ lục 2 bản hiện hành.'),
+  ('lim_sorbate_kr', 'ing_potassium_sorbate', 'KR', '별표 2', 'all', 0.6, 'as_acid', 0.746, null, 'src_kr_safety_std', null)
 on conflict do nothing;
 
 insert into public.equipment (id, name_vi, name_en, category, note) values

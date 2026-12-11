@@ -4,6 +4,11 @@
 set client_min_messages = notice;
 \o /dev/null
 
+-- Bắt đầu với c1, c2 chưa có premium (40_exclusive cấp premium để đặt công thức độc quyền)
+select set_config('request.jwt.claims', '', false);
+update public.profiles set premium_until = null
+ where id in ('00000000-0000-0000-0000-0000000000c1', '00000000-0000-0000-0000-0000000000c2');
+
 set role authenticated;
 -- Admin a1 soạn bản nháp rồi chuyển sang premium
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a1","role":"authenticated"}', false);

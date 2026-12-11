@@ -62,6 +62,15 @@
       "type": "editorial",
       "accessed": "2026-12-11",
       "note": "Không sao chép công thức của tác giả nào; tỷ lệ là khung phổ thông, cần quản trị viên/chuyên gia rà soát."
+    },
+    {
+      "id": "src_kr_safety_std",
+      "title": "화장품 안전기준 등에 관한 규정 – 별표 2 (giới hạn chất bảo quản)",
+      "publisher": "MFDS Hàn Quốc",
+      "url": "https://koreascience.kr/article/JAKO201531362062709.pdf",
+      "type": "regulation",
+      "accessed": "2026-12-11",
+      "note": "Giá trị đối chiếu qua bài tổng hợp hướng dẫn phân tích giới hạn phối trộn của KFDA; kiểm tra Phụ lục 2 bản hiện hành trước khi đưa ra thị trường."
     }
   ],
   "ingredients": [
@@ -863,6 +872,45 @@
       "conditions": null,
       "source_id": "src_asean_annex_vi",
       "note": "Theo ACD Annex VI rev.12 (cập nhật 11/2012); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_phenoxyethanol_kr",
+      "ingredient_id": "ing_phenoxyethanol",
+      "jurisdiction": "KR",
+      "ref": "별표 2",
+      "product_type": "all",
+      "max_pct": 1.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_kr_safety_std",
+      "note": null
+    },
+    {
+      "id": "lim_benzoate_kr",
+      "ingredient_id": "ing_sodium_benzoate",
+      "jurisdiction": "KR",
+      "ref": "별표 2",
+      "product_type": "all",
+      "max_pct": 0.5,
+      "basis": "as_acid",
+      "acid_factor": 0.847,
+      "conditions": null,
+      "source_id": "src_kr_safety_std",
+      "note": "Giới hạn chung 0,5% tính theo axit benzoic; mức riêng cho sản phẩm rửa trôi cần đối chiếu Phụ lục 2 bản hiện hành."
+    },
+    {
+      "id": "lim_sorbate_kr",
+      "ingredient_id": "ing_potassium_sorbate",
+      "jurisdiction": "KR",
+      "ref": "별표 2",
+      "product_type": "all",
+      "max_pct": 0.6,
+      "basis": "as_acid",
+      "acid_factor": 0.746,
+      "conditions": null,
+      "source_id": "src_kr_safety_std",
+      "note": null
     }
   ],
   "equipment": [

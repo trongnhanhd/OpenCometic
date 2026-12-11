@@ -102,5 +102,44 @@
     "conditions": null,
     "source_id": "src_asean_annex_vi",
     "note": "Theo ACD Annex VI rev.12 (cập nhật 11/2012); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+  },
+  {
+    "id": "lim_phenoxyethanol_kr",
+    "ingredient_id": "ing_phenoxyethanol",
+    "jurisdiction": "KR",
+    "ref": "별표 2",
+    "product_type": "all",
+    "max_pct": 1.0,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": null,
+    "source_id": "src_kr_safety_std",
+    "note": null
+  },
+  {
+    "id": "lim_benzoate_kr",
+    "ingredient_id": "ing_sodium_benzoate",
+    "jurisdiction": "KR",
+    "ref": "별표 2",
+    "product_type": "all",
+    "max_pct": 0.5,
+    "basis": "as_acid",
+    "acid_factor": 0.847,
+    "conditions": null,
+    "source_id": "src_kr_safety_std",
+    "note": "Giới hạn chung 0,5% tính theo axit benzoic; mức riêng cho sản phẩm rửa trôi cần đối chiếu Phụ lục 2 bản hiện hành."
+  },
+  {
+    "id": "lim_sorbate_kr",
+    "ingredient_id": "ing_potassium_sorbate",
+    "jurisdiction": "KR",
+    "ref": "별표 2",
+    "product_type": "all",
+    "max_pct": 0.6,
+    "basis": "as_acid",
+    "acid_factor": 0.746,
+    "conditions": null,
+    "source_id": "src_kr_safety_std",
+    "note": null
   }
 ]

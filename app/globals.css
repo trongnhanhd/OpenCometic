@@ -122,3 +122,13 @@ a.recipe-card { color: inherit; text-decoration: none; display: block; }
 a.recipe-card:hover { border-color: #fcd34d; }
 .tier .price { font-size: 1.5rem; font-weight: 700; margin: 0.3rem 0 0; }
 .ok-box { border-color: #86efac; background: #f0fdf4; }
+
+/* Tra cứu pháp lý */
+.legal-regions { display: grid; gap: 1rem; }
+.legal-region { margin: 1rem 0; }
+.verdict { display: inline-block; font-size: 0.8rem; font-weight: 600; padding: 0.1rem 0.5rem; border-radius: 999px; vertical-align: middle; }
+.verdict.pass { background: #e8f5ee; color: #166534; }
+.verdict.warn { background: #fef3c7; color: #92400e; }
+.verdict.fail { background: var(--danger-bg); color: var(--danger); }
+tr.legal-exceeds td, tr.legal-not_listed td { background: #fff5f5; }
+tr.legal-unverified td, tr.legal-label td { background: #fffbeb; }

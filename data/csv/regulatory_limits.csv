@@ -7,3 +7,6 @@ lim_phenoxyethanol_asean,ing_phenoxyethanol,ASEAN,Annex VI/29,all,1.0,as_is,1.0,
 lim_benzoate_rinse_asean,ing_sodium_benzoate,ASEAN,Annex VI/1,rinse_off,2.5,as_acid,0.847,"Trừ sản phẩm răng miệng (1,7%).",src_asean_annex_vi,Theo ACD Annex VI rev.12 (cập nhật 11/2012); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
 lim_benzoate_leave_asean,ing_sodium_benzoate,ASEAN,Annex VI/1,leave_on,0.5,as_acid,0.847,,src_asean_annex_vi,Theo ACD Annex VI rev.12 (cập nhật 11/2012); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
 lim_sorbate_asean,ing_potassium_sorbate,ASEAN,Annex VI/4,all,0.6,as_acid,0.746,,src_asean_annex_vi,Theo ACD Annex VI rev.12 (cập nhật 11/2012); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_phenoxyethanol_kr,ing_phenoxyethanol,KR,별표 2,all,1.0,as_is,1.0,,src_kr_safety_std,
+lim_benzoate_kr,ing_sodium_benzoate,KR,별표 2,all,0.5,as_acid,0.847,,src_kr_safety_std,"Giới hạn chung 0,5% tính theo axit benzoic; mức riêng cho sản phẩm rửa trôi cần đối chiếu Phụ lục 2 bản hiện hành."
+lim_sorbate_kr,ing_potassium_sorbate,KR,별표 2,all,0.6,as_acid,0.746,,src_kr_safety_std,
