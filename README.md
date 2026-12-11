@@ -14,13 +14,15 @@ Tài liệu: [Kiến trúc](docs/ARCHITECTURE.md) · [Lộ trình phát triển]
 
 | Trang | Chức năng |
 |---|---|
-| `/` | Danh sách công thức đã xuất bản, tìm theo tên/nguyên liệu/INCI, lọc theo nhóm, độ khó, tag |
+| `/` | Công thức mở (cộng đồng đóng góp, CC BY-SA 4.0) đã xuất bản, tìm theo tên/nguyên liệu/INCI, lọc theo nhóm, độ khó, tag |
 | `/recipes/[slug]` | Cảnh báo an toàn, bảng thành phần có máy tính quy đổi gam theo mẻ, cách làm, dụng cụ, nhãn INCI, giấy phép và dòng ghi nguồn. Bình luận, đánh giá sao, “Tôi đã làm thử”, đề xuất cảnh báo mới |
 | `/recipes/[slug]/print` | Bản in có ô đánh dấu đã cân, dùng “In / Lưu PDF” của trình duyệt |
 | `/api/recipes/[slug]?batch=50` | Tải công thức dạng JSON, kèm giấy phép và dòng ghi nguồn |
 | `/api/export` | Tải toàn bộ công thức đã xuất bản trong một file |
 | `/recipes/new`, `/recipes/[slug]/edit` | Thành viên soạn công thức: pha, nguyên liệu, %, nút “Tính nước vừa đủ”, các bước, dụng cụ, tag. Lưu thành nháp |
 | `/my` | Công thức của tôi và trạng thái |
+| `/premium` | Công thức premium, bộ tiêu chuẩn premium, đăng ký gói (chuyển khoản VietQR), đơn của tôi và hạn premium |
+| `/admin/premium` | Ban quản trị xác nhận đơn premium, xem thành viên premium; quản trị viên sửa tên, giá, bật/tắt gói |
 | `/admin` | Điều hành viên: duyệt/từ chối/yêu cầu sửa cảnh báo, xuất bản công thức, xem lịch sử kiểm duyệt. Quản trị viên: thêm phân vai trò |
 | `/login` | Đăng nhập bằng liên kết gửi qua email (không mật khẩu) |
 
@@ -84,7 +86,7 @@ proxy.ts                                      Làm mới phiên đăng nhập �
 
 1. Đăng ký tại <https://supabase.com>, tạo một project mới (gói Free là đủ). Chọn region gần người dùng, ví dụ Singapore.
 2. Vào **SQL Editor**, lần lượt dán và **Run** từng file trong `supabase/migrations/` theo thứ tự tên file:
-   `20261211000000_init.sql`, `20261211010000_recipe_editor.sql`, `20261211020000_review_fixes.sql`, `20261211030000_hardening.sql`, `20261211040000_social_login.sql`, `20261211050000_exclusive_recipes.sql`, `20261211060000_exclusive_products.sql`, rồi `20261211070000_exclusive_three_tiers.sql`.
+   `20261211000000_init.sql`, `20261211010000_recipe_editor.sql`, `20261211020000_review_fixes.sql`, `20261211030000_hardening.sql`, `20261211040000_social_login.sql`, `20261211050000_exclusive_recipes.sql`, `20261211060000_exclusive_products.sql`, `20261211070000_exclusive_three_tiers.sql`, rồi `20261211080000_premium_recipes.sql`.
 3. Mở tiếp `supabase/seed.sql`, dán và **Run**. Bạn sẽ có 8 công thức, 26 nguyên liệu, 23 cảnh báo, tất cả ở trạng thái chờ duyệt.
 
 Cách khác, dùng Supabase CLI:
@@ -152,6 +154,29 @@ Lưu ý: bán mỹ phẩm thành phẩm tại Việt Nam cần công bố sản 
 
 Tài khoản nhận tiền đặt bằng biến môi trường trên Vercel: `NEXT_PUBLIC_PAYMENT_BANK_ID` (mã ngân hàng VietQR, ví dụ `vcb`, `tcb`, `mb`),
 `NEXT_PUBLIC_PAYMENT_ACCOUNT_NO`, `NEXT_PUBLIC_PAYMENT_ACCOUNT_NAME`. Chưa đặt thì trang chỉ hiện nội dung chuyển khoản, không có mã QR.
+
+### Công thức mở và công thức premium
+
+| | Công thức mở | Công thức premium |
+|---|---|---|
+| Ai soạn | Cộng đồng đóng góp | Ban biên tập (ban quản trị chuyển bản nháp sang premium) |
+| Ai xem đủ | Mọi người | Thành viên có gói premium còn hạn và ban quản trị |
+| Người chưa đăng ký thấy | – | Tên, mô tả, công dụng, cách dùng, đối tượng, chống chỉ định, nhãn INCI, cảnh báo |
+| Giấy phép | CC BY-SA 4.0 | Chỉ thành viên premium, không phái sinh, không có trong `/api/export` |
+
+Công thức premium chỉ gửi duyệt và xuất bản được khi đạt đủ 13 tiêu chuẩn (`premium_check`, cơ sở dữ liệu tự chặn):
+
+- **Công thức:** hạn dùng ước tính; hướng dẫn bảo quản ≥ 20 ký tự; mỗi pha có nhiệt độ từ–đến; mỗi thành phần ghi vai trò; mô tả ≥ 50 ký tự.
+- **Quy trình:** ≥ 5 bước, mỗi bước ≥ 25 ký tự; có danh sách dụng cụ.
+- **Công dụng:** mô tả công dụng ≥ 80 ký tự; cách dùng (liều lượng, tần suất, thời điểm) ≥ 30 ký tự.
+- **Đối tượng sử dụng:** mô tả đối tượng ≥ 40 ký tự; chọn loại da/tóc; ghi ai không nên dùng ≥ 30 ký tự.
+
+Trang công thức hiện bảng tiêu chuẩn (đạt/thiếu) cho tác giả và ban quản trị. Các ô công dụng, cách dùng, đối tượng, chống chỉ định
+cũng có trong trình soạn thảo cho công thức mở (không bắt buộc).
+
+Gói premium: thành viên chọn gói ở `/premium`, chuyển khoản theo mã QR với nội dung `PR…`; ban quản trị bấm **Đã nhận tiền** ở
+`/admin/premium`, thời hạn được cộng dồn vào hạn hiện tại. Giá khởi tạo (49.000đ/1 tháng, 490.000đ/12 tháng) chỉ là giá mẫu, quản trị viên sửa
+ở `/admin/premium`. Hạn premium là thông tin riêng: người khác không đọc được qua API.
 
 ### Tạo 2 tài khoản quản trị
 

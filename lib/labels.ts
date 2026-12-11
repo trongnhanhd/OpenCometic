@@ -51,6 +51,7 @@ export const LICENSE_URL = 'https://creativecommons.org/licenses/by-sa/4.0/deed.
 
 // ---------------------------------------------------------------- công thức độc quyền
 export const EXCLUSIVE_LICENSE_NAME = 'Chỉ dùng cá nhân'
+export const PREMIUM_LICENSE_NAME = 'Chỉ thành viên premium'
 export const REQUEST_STATUS: Record<string, string> = {
   submitted: 'Đã gửi, chờ báo giá',
   quoted: 'Đã báo giá, chờ thanh toán',
@@ -91,3 +92,6 @@ export const PREFERENCE: Record<string, string> = {
   rich_texture: 'Kết cấu đặc, giàu dưỡng',
 }
 export const formatVnd = (n: number | null | undefined) => (n == null ? '' : n.toLocaleString('vi-VN') + ' đ')
+
+/** Mốc thời gian còn ở tương lai (vd. hạn premium) */
+export const isFuture = (ts: string | null | undefined) => !!ts && new Date(ts).getTime() > Date.now()

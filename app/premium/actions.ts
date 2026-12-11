@@ -1,0 +1,26 @@
+'use server'
+
+import { revalidatePath } from 'next/cache'
+import { redirect } from 'next/navigation'
+import { createClient } from '@/lib/supabase/server'
+import { setFlash } from '@/lib/flash'
+
+export async function subscribePremium(form: FormData) {
+  const supabase = await createClient()
+  const { data: auth } = await supabase.auth.getUser()
+  if (!auth.user) redirect('/login?next=/premium')
+  const { error } = await supabase.rpc('create_premium_order', { p_plan_id: String(form.get('plan_id') ?? '') })
+  revalidatePath('/premium')
+  if (error) await setFlash('err', error.message)
+  else await setFlash('ok', 'Đã tạo đơn đăng ký. Chuyển khoản theo mã QR bên dưới; gói được kích hoạt khi ban quản trị xác nhận đã nhận tiền.')
+  redirect('/premium#don')
+}
+
+export async function cancelPremiumOrder(form: FormData) {
+  const supabase = await createClient()
+  const { error } = await supabase.rpc('update_premium_order', { p_id: String(form.get('id') ?? ''), p_action: 'cancel' })
+  revalidatePath('/premium')
+  if (error) await setFlash('err', error.message)
+  else await setFlash('ok', 'Đã huỷ đơn.')
+  redirect('/premium#don')
+}

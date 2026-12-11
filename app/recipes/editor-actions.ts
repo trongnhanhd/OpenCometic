@@ -9,9 +9,23 @@ export async function saveRecipeAction(payload: Record<string, unknown>): Promis
   const supabase = await createClient()
   const { data: auth } = await supabase.auth.getUser()
   if (!auth.user) redirect('/login?next=/recipes/new')
-  const { data, error } = await supabase.rpc('save_recipe', { p: payload })
+  const { details, ...recipe } = payload as Record<string, unknown> & { details?: Record<string, string> }
+  const { data, error } = await supabase.rpc('save_recipe', { p: recipe })
   if (error) return { error: error.message }
-  const saved = data as { slug: string }
+  const saved = data as { id: string; slug: string }
+  if (details) {
+    const { error: e2 } = await supabase.rpc('save_recipe_details', {
+      p_id: saved.id,
+      p_benefits: details.benefits_vi ?? '',
+      p_usage: details.usage_vi ?? '',
+      p_target: details.target_users_vi ?? '',
+      p_contra: details.contraindications_vi ?? '',
+    })
+    if (e2) {
+      await setFlash('err', `Đã lưu công thức nhưng chưa lưu được phần công dụng / đối tượng: ${e2.message}`)
+      redirect(`/recipes/${saved.slug}/edit`)
+    }
+  }
   revalidatePath(`/recipes/${saved.slug}`)
   revalidatePath('/my')
   await setFlash('ok', 'Đã lưu công thức.')
@@ -35,6 +49,23 @@ export async function changeStatusAction(form: FormData) {
 }
 
 /** Tác giả: tạo phiên bản mới (bản sao, phiên bản + 1). Người khác: tạo bản phái sinh (phiên bản 1). */
+/** Ban quản trị: chuyển bản chưa xuất bản giữa công thức mở và premium */
+export async function setVisibilityAction(form: FormData) {
+  const slug = String(form.get('slug') ?? '')
+  const supabase = await createClient()
+  const { error } = await supabase.rpc('set_recipe_visibility', {
+    p_id: String(form.get('id') ?? ''),
+    p_visibility: String(form.get('visibility') ?? ''),
+  })
+  revalidatePath(`/recipes/${slug}`)
+  revalidatePath('/admin')
+  if (error) await setFlash('err', error.message)
+  else await setFlash('ok', form.get('visibility') === 'premium'
+    ? 'Đã chuyển thành công thức premium. Hoàn thiện các tiêu chuẩn premium rồi gửi duyệt.'
+    : 'Đã chuyển thành công thức mở (CC BY-SA 4.0).')
+  redirect(`/recipes/${slug}`)
+}
+
 export async function forkRecipeAction(form: FormData) {
   const slug = String(form.get('slug') ?? '')
   const supabase = await createClient()

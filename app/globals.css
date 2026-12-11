@@ -109,3 +109,16 @@ form.card legend { font-weight: 600; padding: 0 0.3rem; }
 .exclusive-form:has(input[name="request_type"][value="product"]:checked) .only-product { display: block; }
 .exclusive-form:has(input[name="request_type"][value="kit"]:checked) .only-ship,
 .exclusive-form:has(input[name="request_type"][value="product"]:checked) .only-ship { display: grid; }
+
+/* Công thức premium */
+.badge.premium { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.paywall { border-color: #fcd34d; background: #fffbeb; margin: 1rem 0; }
+.prewrap { white-space: pre-wrap; }
+.premium-standards .standards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.4rem 1rem; margin-top: 0.5rem; }
+ul.standards { list-style: none; padding-left: 0; margin: 0.2rem 0 0.4rem; }
+ul.standards li.pass { color: #166534; }
+ul.standards li.fail { color: #b91c1c; }
+a.recipe-card { color: inherit; text-decoration: none; display: block; }
+a.recipe-card:hover { border-color: #fcd34d; }
+.tier .price { font-size: 1.5rem; font-weight: 700; margin: 0.3rem 0 0; }
+.ok-box { border-color: #86efac; background: #f0fdf4; }

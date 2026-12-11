@@ -23,6 +23,10 @@ export type EditorState = {
   active_time_min: string
   cost_tier: string
   storage_vi: string
+  benefits_vi: string
+  usage_vi: string
+  target_users_vi: string
+  contraindications_vi: string
   skin_types: string[]
   tag_ids: string[]
   equipment_ids: string[]
@@ -64,6 +68,10 @@ export const emptyRecipe = (): EditorState => ({
   active_time_min: '',
   cost_tier: '',
   storage_vi: '',
+  benefits_vi: '',
+  usage_vi: '',
+  target_users_vi: '',
+  contraindications_vi: '',
   skin_types: [],
   tag_ids: [],
   equipment_ids: [],
@@ -75,9 +83,10 @@ export const phaseCode = (i: number) => String.fromCharCode(65 + i)
 
 /** Chuyển trạng thái form thành payload cho hàm SQL save_recipe */
 export function toPayload(s: EditorState) {
-  const { phases, steps, ...rest } = s
+  const { phases, steps, benefits_vi, usage_vi, target_users_vi, contraindications_vi, ...rest } = s
   return {
     ...rest,
+    details: { benefits_vi, usage_vi, target_users_vi, contraindications_vi },
     tag_ids: s.tag_ids.filter((t) => !AUTO_TAGS.includes(t)),
     steps: steps.map((x) => x.trim()).filter(Boolean),
     phases: phases.map((p, i) => ({
