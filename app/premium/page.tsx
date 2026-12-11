@@ -27,6 +27,12 @@ const STANDARDS = [
   { group: 'Đối tượng sử dụng', items: ['Đối tượng phù hợp và loại da / tóc', 'Ai không nên dùng, cách thử phản ứng trước khi dùng'] },
 ]
 
+const BENEFITS = [
+  'Xem đầy đủ mọi công thức premium: tỷ lệ, quy trình, dụng cụ, bản in, file tải về',
+  'Đặt công thức độc quyền thiết kế riêng theo hồ sơ da (gói công thức, công thức + nguyên liệu, sản phẩm)',
+  'Tra cứu pháp lý của công thức tại Mỹ, EU, ASEAN, Trung Quốc, Hàn Quốc và Việt Nam',
+]
+
 export default async function PremiumPage() {
   const { supabase, user, isStaff, isPremium, premiumUntil } = await getViewer()
   const [{ data: recipes }, { data: plans }, { data: orders }] = await Promise.all([
@@ -103,6 +109,7 @@ export default async function PremiumPage() {
       )}
 
       <h2 id="goi">Gói thành viên premium</h2>
+      <ul>{BENEFITS.map((b) => <li key={b}>{b}</li>)}</ul>
       <p className="small muted">
         Thanh toán bằng chuyển khoản ngân hàng; ban quản trị xác nhận khi nhận được tiền (thường trong một ngày làm việc).
         Công thức premium dùng theo điều khoản “{PREMIUM_LICENSE_NAME}”: tự làm cho bản thân, không chia sẻ lại công thức.

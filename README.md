@@ -22,6 +22,7 @@ Tài liệu: [Kiến trúc](docs/ARCHITECTURE.md) · [Lộ trình phát triển]
 | `/recipes/new`, `/recipes/[slug]/edit` | Thành viên soạn công thức: pha, nguyên liệu, %, nút “Tính nước vừa đủ”, các bước, dụng cụ, tag. Lưu thành nháp |
 | `/my` | Công thức của tôi và trạng thái |
 | `/premium` | Công thức premium, bộ tiêu chuẩn premium, đăng ký gói (chuyển khoản VietQR), đơn của tôi và hạn premium |
+| `/legal`, `/recipes/[slug]/legal` | Pháp lý mỹ phẩm 6 khu vực (Mỹ, EU, ASEAN, Trung Quốc, Hàn Quốc, Việt Nam) và tra cứu từng công thức; chỉ thành viên premium xem chi tiết |
 | `/admin/premium` | Ban quản trị xác nhận đơn premium, xem thành viên premium; quản trị viên sửa tên, giá, bật/tắt gói |
 | `/admin` | Điều hành viên: duyệt/từ chối/yêu cầu sửa cảnh báo, xuất bản công thức, xem lịch sử kiểm duyệt. Quản trị viên: thêm phân vai trò |
 | `/login` | Đăng nhập bằng liên kết gửi qua email (không mật khẩu) |
@@ -86,7 +87,7 @@ proxy.ts                                      Làm mới phiên đăng nhập �
 
 1. Đăng ký tại <https://supabase.com>, tạo một project mới (gói Free là đủ). Chọn region gần người dùng, ví dụ Singapore.
 2. Vào **SQL Editor**, lần lượt dán và **Run** từng file trong `supabase/migrations/` theo thứ tự tên file:
-   `20261211000000_init.sql`, `20261211010000_recipe_editor.sql`, `20261211020000_review_fixes.sql`, `20261211030000_hardening.sql`, `20261211040000_social_login.sql`, `20261211050000_exclusive_recipes.sql`, `20261211060000_exclusive_products.sql`, `20261211070000_exclusive_three_tiers.sql`, `20261211080000_premium_recipes.sql`, rồi `20261211090000_recipe_items_fk.sql`.
+   `20261211000000_init.sql`, `20261211010000_recipe_editor.sql`, `20261211020000_review_fixes.sql`, `20261211030000_hardening.sql`, `20261211040000_social_login.sql`, `20261211050000_exclusive_recipes.sql`, `20261211060000_exclusive_products.sql`, `20261211070000_exclusive_three_tiers.sql`, `20261211080000_premium_recipes.sql`, `20261211090000_recipe_items_fk.sql`, rồi `20261211100000_legal_lookup_premium_exclusive.sql`.
 3. Mở tiếp `supabase/seed.sql`, dán và **Run**. Bạn sẽ có 8 công thức, 26 nguyên liệu, 23 cảnh báo, tất cả ở trạng thái chờ duyệt.
 
 Cách khác, dùng Supabase CLI:
@@ -132,7 +133,9 @@ Callback chung của Supabase là `https://<mã-project>.supabase.co/auth/v1/cal
 Cuối cùng đặt biến môi trường `NEXT_PUBLIC_AUTH_PROVIDERS=google,facebook` (trên Vercel và trong `.env.local`) rồi triển khai lại. Nút chỉ hiện với nhà cung cấp có trong biến này, nên bật nhà nào trên Supabase thì thêm nhà đó.
 Người đăng nhập bằng Google hay Facebook có cùng email với tài khoản cũ sẽ được Supabase gộp vào cùng một tài khoản khi email đã xác minh.
 
-### Công thức độc quyền (có tính phí)
+### Công thức độc quyền (có tính phí, chỉ thành viên premium)
+
+Chỉ thành viên có gói premium còn hạn mới gửi được yêu cầu mới (cơ sở dữ liệu tự chặn); yêu cầu đã gửi trước đó vẫn xử lý bình thường.
 
 Thành viên vào `/exclusive`, chọn một trong ba gói rồi gửi hồ sơ da:
 
@@ -177,6 +180,14 @@ cũng có trong trình soạn thảo cho công thức mở (không bắt buộc)
 Gói premium: thành viên chọn gói ở `/premium`, chuyển khoản theo mã QR với nội dung `PR…`; ban quản trị bấm **Đã nhận tiền** ở
 `/admin/premium`, thời hạn được cộng dồn vào hạn hiện tại. Giá khởi tạo (49.000đ/1 tháng, 490.000đ/12 tháng) chỉ là giá mẫu, quản trị viên sửa
 ở `/admin/premium`. Hạn premium là thông tin riêng: người khác không đọc được qua API.
+
+### Tra cứu pháp lý theo khu vực (premium)
+
+Bảng `legal_regions` tóm tắt khung pháp lý, cơ quan quản lý, thủ tục đưa ra thị trường, ghi nhãn và quy tắc thành phần của
+6 khu vực; quản trị viên sửa trực tiếp trong bảng. Hàm `legal_check(recipe_id)` đối chiếu từng chất bảo quản, chất gây dị ứng và
+thành phần có giới hạn với `regulatory_limits` của khu vực (Việt Nam dùng giới hạn ASEAN). Trạng thái dữ liệu hiện tại: EU, ASEAN,
+Việt Nam đã đối chiếu; Hàn Quốc một phần; Mỹ không có danh mục chất bảo quản; Trung Quốc chưa nhập giới hạn STSC (hiện “Cần đối chiếu”).
+Kiểm tra tự động khi gửi duyệt vẫn chỉ áp giới hạn EU + ASEAN.
 
 ### Tạo 2 tài khoản quản trị
 

@@ -305,6 +305,14 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
             </p>
           </div>
 
+          <div className="card legal-cta no-print" style={{ marginTop: '1rem' }}>
+            <strong>Pháp lý theo khu vực</strong>
+            <p className="small" style={{ margin: '0.3rem 0 0.5rem' }}>
+              Đối chiếu thành phần với quy định Mỹ, EU, ASEAN, Trung Quốc, Hàn Quốc, Việt Nam{isPremium ? '.' : ' (dành cho thành viên premium).'}
+            </p>
+            <Link className="btn secondary small" href={`/recipes/${r.slug}/legal`}>Tra cứu pháp lý</Link>
+          </div>
+
           {isPremiumRecipe ? (
           <div className="license" style={{ marginTop: '1rem' }}>
             <strong>Công thức premium · {PREMIUM_LICENSE_NAME}.</strong> Công thức do ban biên tập OpenCosmetic soạn và kiểm tra theo bộ

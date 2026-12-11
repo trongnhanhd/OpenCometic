@@ -44,7 +44,7 @@ const TIERS = [
 ] as const
 
 export default async function Exclusive() {
-  const { supabase, user } = await getViewer()
+  const { supabase, user, isPremium } = await getViewer()
   const { data: mine } = user
     ? await supabase
         .from('custom_requests')
@@ -57,7 +57,7 @@ export default async function Exclusive() {
     <div style={{ maxWidth: 960 }}>
       <h1>Công thức độc quyền</h1>
       <p>
-        Thiết kế riêng theo hồ sơ da của bạn, có tính phí. Chọn gói phù hợp với mục đích. Gói nào cũng dùng chung một công thức riêng,
+        Thiết kế riêng theo hồ sơ da của bạn, có tính phí, <strong>dành cho thành viên premium</strong>. Chọn gói phù hợp với mục đích. Gói nào cũng dùng chung một công thức riêng,
         được kiểm tra tự động và kiểm duyệt cảnh báo an toàn như mọi công thức cộng đồng.
       </p>
 
@@ -75,7 +75,7 @@ export default async function Exclusive() {
 
       <h2>Cách hoạt động</h2>
       <ol className="steps-flow">
-        <li>Chọn gói, gửi hồ sơ da (và địa chỉ nhận hàng với gói 2, 3).</li>
+        <li>Đăng ký <Link href="/premium#goi">gói premium</Link> (nếu chưa có), chọn gói, gửi hồ sơ da (và địa chỉ nhận hàng với gói 2, 3).</li>
         <li>Ban quản trị xem hồ sơ và báo giá.</li>
         <li>Bạn chuyển khoản theo mã QR, nội dung là mã yêu cầu. Ban quản trị xác nhận khi nhận được tiền.</li>
         <li>Người thiết kế soạn công thức, công thức được kiểm duyệt an toàn.</li>
@@ -114,6 +114,15 @@ export default async function Exclusive() {
       <h2 id="dat-cong-thuc">Đặt công thức độc quyền</h2>
       {!user ? (
         <p><Link className="btn" href="/login?next=/exclusive">Đăng nhập để đặt</Link></p>
+      ) : !isPremium ? (
+        <div className="card paywall">
+          <strong>Công thức độc quyền dành cho thành viên premium.</strong>
+          <p className="small">
+            Đăng ký gói premium để đặt công thức thiết kế riêng, đồng thời xem đầy đủ công thức premium và tra cứu pháp lý của công thức
+            tại Mỹ, EU, ASEAN, Trung Quốc, Hàn Quốc và Việt Nam. Các yêu cầu bạn đã gửi trước đây vẫn được xử lý bình thường.
+          </p>
+          <Link className="btn" href="/premium#goi">Đăng ký premium</Link>
+        </div>
       ) : (
         <form action={createRequest} className="card exclusive-form" style={{ display: 'grid', gap: '0.9rem' }}>
           <fieldset>

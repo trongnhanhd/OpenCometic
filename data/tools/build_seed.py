@@ -351,6 +351,22 @@ for l in list(regulatory_limits):
                               "source_id": "src_asean_annex_vi",
                               "note": "Theo ACD Annex VI rev.12 (cập nhật 11/2012); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."})
 
+# Hàn Quốc (chỉ dùng cho tra cứu pháp lý theo khu vực; kiểm tra công thức vẫn theo EU + ASEAN)
+sources.append({"id": "src_kr_safety_std", "title": "화장품 안전기준 등에 관한 규정 – 별표 2 (giới hạn chất bảo quản)",
+                "publisher": "MFDS Hàn Quốc", "url": "https://koreascience.kr/article/JAKO201531362062709.pdf",
+                "type": "regulation", "accessed": "2026-12-11",
+                "note": "Giá trị đối chiếu qua bài tổng hợp hướng dẫn phân tích giới hạn phối trộn của KFDA; kiểm tra Phụ lục 2 bản hiện hành trước khi đưa ra thị trường."})
+regulatory_limits += [
+    {"id": "lim_phenoxyethanol_kr", "ingredient_id": "ing_phenoxyethanol", "jurisdiction": "KR", "ref": "별표 2", "product_type": "all",
+     "max_pct": 1.0, "basis": "as_is", "acid_factor": 1.0, "conditions": None, "source_id": "src_kr_safety_std", "note": None},
+    {"id": "lim_benzoate_kr", "ingredient_id": "ing_sodium_benzoate", "jurisdiction": "KR", "ref": "별표 2", "product_type": "all",
+     "max_pct": 0.5, "basis": "as_acid", "acid_factor": 0.847, "conditions": None, "source_id": "src_kr_safety_std",
+     "note": "Giới hạn chung 0,5% tính theo axit benzoic; mức riêng cho sản phẩm rửa trôi cần đối chiếu Phụ lục 2 bản hiện hành."},
+    {"id": "lim_sorbate_kr", "ingredient_id": "ing_potassium_sorbate", "jurisdiction": "KR", "ref": "별표 2", "product_type": "all",
+     "max_pct": 0.6, "basis": "as_acid", "acid_factor": 0.746, "conditions": None, "source_id": "src_kr_safety_std", "note": None},
+]
+CHECKED_JURISDICTIONS = ("EU", "ASEAN")
+
 ORIGIN = {"ing_beeswax": "animal", "ing_aqua": "mineral", "ing_citric_acid": "fermented",
           "ing_phenoxyethanol": "synthetic", "ing_ehg": "synthetic", "ing_sodium_benzoate": "synthetic",
           "ing_potassium_sorbate": "synthetic", "ing_panthenol": "synthetic", "ing_niacinamide": "synthetic",
@@ -452,6 +468,7 @@ for r in recipes:
     for ph in r["phases"]:
         for it in ph["items"]:
             for lim in regulatory_limits:
+                if lim["jurisdiction"] not in CHECKED_JURISDICTIONS: continue
                 if lim["ingredient_id"] != it["ingredient_id"]: continue
                 if lim["product_type"] not in ("all", r["product_type"]): continue
                 eff = it["percentage"] * lim["acid_factor"]
@@ -465,7 +482,7 @@ for r in recipes:
             totals[it["ingredient_id"]] = totals.get(it["ingredient_id"], 0) + it["percentage"]
     for ing_id, total in totals.items():
         for lim in regulatory_limits:
-            if lim["ingredient_id"] == ing_id and lim["product_type"] in ("all", r["product_type"]) \
+            if lim["jurisdiction"] in CHECKED_JURISDICTIONS and lim["ingredient_id"] == ing_id and lim["product_type"] in ("all", r["product_type"]) \
                and total * lim["acid_factor"] > lim["max_pct"]:
                 errors.append(f"{r['id']}: {ing_id} total {total}% exceeds {lim['jurisdiction']} {lim['ref']}")
 for wr in warnings:

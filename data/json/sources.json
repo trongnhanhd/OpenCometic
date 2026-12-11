@@ -59,5 +59,14 @@
     "type": "editorial",
     "accessed": "2026-12-11",
     "note": "Không sao chép công thức của tác giả nào; tỷ lệ là khung phổ thông, cần quản trị viên/chuyên gia rà soát."
+  },
+  {
+    "id": "src_kr_safety_std",
+    "title": "화장품 안전기준 등에 관한 규정 – 별표 2 (giới hạn chất bảo quản)",
+    "publisher": "MFDS Hàn Quốc",
+    "url": "https://koreascience.kr/article/JAKO201531362062709.pdf",
+    "type": "regulation",
+    "accessed": "2026-12-11",
+    "note": "Giá trị đối chiếu qua bài tổng hợp hướng dẫn phân tích giới hạn phối trộn của KFDA; kiểm tra Phụ lục 2 bản hiện hành trước khi đưa ra thị trường."
   }
 ]

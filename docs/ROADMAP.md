@@ -128,6 +128,8 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 | | Hạng mục |
 |---|---|
 | ✅ | Công thức premium: bộ tiêu chuẩn bắt buộc (công thức, quy trình, công dụng, đối tượng), gói thành viên chuyển khoản + admin xác nhận |
+| ✅ | Tra cứu pháp lý 6 khu vực cho thành viên premium; công thức độc quyền chỉ dành cho premium |
+| ⬜ | Pháp lý: nhập giới hạn chất bảo quản Trung Quốc (STSC Bảng 4) và mức rửa trôi của Hàn Quốc từ văn bản gốc; thêm phụ lục chất cấm / hạn chế |
 | ⬜ | Premium: tự đối soát chuyển khoản (webhook ngân hàng / Casso / SePay) thay cho xác nhận tay; nhắc gia hạn qua email |
 | ⬜ | Quy chế điều hành: cách bầu / bổ nhiệm điều hành viên, quy trình kháng nghị khi bị từ chối |
 | ⬜ | Giám sát lỗi và hiệu năng (Sentry hoặc tương đương), báo cáo minh bạch kiểm duyệt định kỳ |
