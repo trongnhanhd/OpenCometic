@@ -1,3 +1,15 @@
+/** Khu vực pháp lý, theo thứ tự hiển thị */
+export const REGIONS: { code: string; name: string }[] = [
+  { code: 'VN', name: 'Việt Nam' },
+  { code: 'ASEAN', name: 'ASEAN' },
+  { code: 'EU', name: 'EU' },
+  { code: 'US', name: 'Hoa Kỳ' },
+  { code: 'CN', name: 'Trung Quốc' },
+  { code: 'KR', name: 'Hàn Quốc' },
+]
+export const REGION_CODES = REGIONS.map((r) => r.code)
+export const regionName = (code: string) => REGIONS.find((r) => r.code === code)?.name ?? code
+
 export type LegalRegion = {
   code: string
   name_vi: string

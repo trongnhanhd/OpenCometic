@@ -7,6 +7,7 @@ import {
   CATEGORY, COST, DIFFICULTY, EXCLUSIVE_LICENSE_NAME, LICENSE_NAME, LICENSE_URL, PREMIUM_LICENSE_NAME, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, WARNING_CATEGORY, label,
 } from '@/lib/labels'
 import Warnings from '@/components/Warnings'
+import { REGION_CODES, regionName, regionVerdict, type LegalRegion, type LegalRow } from '@/lib/legal'
 import Flash from '@/components/Flash'
 import BatchCalculator from './BatchCalculator'
 import { changeStatusAction, forkRecipeAction, setVisibilityAction } from '../editor-actions'
@@ -23,8 +24,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return data ? { title: data.title_vi, description: data.description_vi ?? undefined } : { title: 'Không tìm thấy' }
 }
 
-export default async function RecipePage({ params }: { params: Promise<Params> }) {
+export default async function RecipePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ kv?: string | string[] }> }) {
   const { slug } = await params
+  const sp = await searchParams
   const { supabase, user, isStaff, isPremium } = await getViewer()
   const r = await loadRecipe(supabase, slug)
   if (!r) notFound()
@@ -62,6 +64,15 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
       ? supabase.rpc('premium_check', { p_recipe_id: r.id })
       : Promise.resolve({ data: [] }),
   ])
+  // Tuân thủ pháp lý: khu vực người xem chọn (mặc định là khu vực tác giả xác nhận, hoặc Việt Nam)
+  const picked = [sp.kv ?? []].flat().filter((c) => REGION_CODES.includes(c))
+  const viewRegions = picked.length ? picked : r.target_regions?.length ? r.target_regions : ['VN']
+  const [{ data: regionData }, { data: legalData }] = await Promise.all([
+    supabase.from('legal_regions').select('code, name_vi, framework_vi, authority_vi, limits_status').in('code', viewRegions),
+    isPremium && !locked ? supabase.rpc('legal_check', { p_recipe_id: r.id }) : Promise.resolve({ data: null }),
+  ])
+  const regionInfo = new Map(((regionData ?? []) as LegalRegion[]).map((g) => [g.code, g]))
+  const legalRows = (legalData ?? []) as LegalRow[]
   type PremiumCheck = { code: string; group_vi: string; requirement_vi: string; ok: boolean }
   const premiumList = (premiumChecks ?? []) as PremiumCheck[]
   const premiumMissing = premiumList.filter((c) => !c.ok).length
@@ -277,6 +288,54 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
               </ul>
             </>
           )}
+
+          <section id="tuan-thu" className="compliance">
+            <h2>Tuân thủ pháp lý</h2>
+            <p className="small">
+              {r.target_regions?.length
+                ? <>Tác giả xác nhận công thức hướng tới khung pháp lý: <strong>{r.target_regions.map(regionName).join(', ')}</strong>.</>
+                : <>Tác giả chưa chọn khu vực pháp lý áp dụng.</>}
+            </p>
+            <form method="get" action={`/recipes/${r.slug}#tuan-thu`} className="row small no-print">
+              <span>Xem theo khu vực:</span>
+              {REGION_CODES.map((c) => (
+                <label key={c} className="check"><input type="checkbox" name="kv" value={c} defaultChecked={viewRegions.includes(c)} /> {regionName(c)}</label>
+              ))}
+              <button className="btn secondary small" type="submit">Xem</button>
+            </form>
+            <table className="small">
+              <thead><tr><th>Khu vực</th><th>Khung pháp lý áp dụng</th><th>Đánh giá</th></tr></thead>
+              <tbody>
+                {viewRegions.map((c) => {
+                  const g = regionInfo.get(c)
+                  const rows = legalRows.filter((x) => x.region_code === c)
+                  const v = regionVerdict(rows)
+                  return (
+                    <tr key={c}>
+                      <td><strong>{regionName(c)}</strong>{r.target_regions?.includes(c) && <div className="muted">tác giả đã chọn</div>}</td>
+                      <td>{g?.framework_vi}<div className="muted">{g?.authority_vi}</div></td>
+                      <td>
+                        {isPremium && !locked ? (
+                          <><span className={`verdict ${v.cls}`}>{v.text}</span>{' '}<Link href={`/recipes/${r.slug}/legal#${c.toLowerCase()}`}>Chi tiết</Link></>
+                        ) : (
+                          <span className="muted">Dành cho thành viên premium</span>
+                        )}
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+            {!isPremium && (
+              <p className="small">
+                <Link href="/premium#goi">Đăng ký premium</Link> để xem công thức đạt hay không đạt theo giới hạn thành phần của từng khu vực.
+              </p>
+            )}
+            <p className="muted small">
+              Đánh giá chỉ xét giới hạn thành phần (chất bảo quản, chất gây dị ứng…) trong dữ liệu OpenCosmetic; muốn bán sản phẩm vẫn cần
+              hoàn tất thủ tục công bố / đăng ký và ghi nhãn của thị trường đó. Không phải tư vấn pháp lý.
+            </p>
+          </section>
 
           <h2>Nhãn thành phần (INCI)</h2>
           <p className="small">{r.inci_label.join(', ')}</p>

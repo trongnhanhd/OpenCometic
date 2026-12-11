@@ -1,10 +1,11 @@
 import Link from 'next/link'
 import { getViewer } from '@/lib/supabase/server'
 import { CATEGORY, DIFFICULTY, PRODUCT_TYPE, label } from '@/lib/labels'
+import { REGIONS, REGION_CODES, regionName } from '@/lib/legal'
 
 export const dynamic = 'force-dynamic'
 
-type Search = { q?: string; category?: string; tag?: string; difficulty?: string }
+type Search = { q?: string; category?: string; tag?: string; difficulty?: string; kv?: string }
 
 export default async function Home({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams
@@ -13,7 +14,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
   let query = supabase
     .from('recipes')
     .select(
-      'id, slug, title_vi, title_en, description_vi, category, product_type, difficulty, allergen_flags' +
+      'id, slug, title_vi, title_en, description_vi, category, product_type, difficulty, allergen_flags, target_regions' +
         (sp.tag ? ', recipe_tags!inner(tag_id)' : ''),
     )
     .eq('status', 'published')
@@ -22,6 +23,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
   if (sp.q) query = query.ilike('search_text', `%${sp.q.toLowerCase().replace(/[%_,()]/g, ' ')}%`)
   if (sp.category) query = query.eq('category', sp.category)
   if (sp.difficulty) query = query.eq('difficulty', sp.difficulty)
+  if (sp.kv && REGION_CODES.includes(sp.kv)) query = query.contains('target_regions', [sp.kv])
   if (sp.tag) query = query.eq('recipe_tags.tag_id', sp.tag)
 
   const [{ data: recipes, error }, { data: tags }] = await Promise.all([
@@ -31,7 +33,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
 
   type Row = {
     id: string; slug: string; title_vi: string; title_en: string | null; description_vi: string | null
-    category: string; product_type: string; difficulty: string; allergen_flags: string[]
+    category: string; product_type: string; difficulty: string; allergen_flags: string[]; target_regions: string[]
   }
   type Stat = { recipe_id: string; avg_stars: number | null; rating_count: number; make_count: number }
   const rows = (recipes ?? []) as unknown as Row[]
@@ -55,6 +57,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
         <select name="category" defaultValue={sp.category ?? ''}>
           <option value="">Mọi nhóm</option>
           {Object.entries(CATEGORY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+        <select name="kv" defaultValue={sp.kv ?? ''} aria-label="Khu vực pháp lý">
+          <option value="">Mọi khu vực pháp lý</option>
+          {REGIONS.map((g) => <option key={g.code} value={g.code}>Tuân thủ {g.name}</option>)}
         </select>
         <select name="difficulty" defaultValue={sp.difficulty ?? ''}>
           <option value="">Mọi độ khó</option>
@@ -90,6 +96,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
                 <span className="chip">{label(DIFFICULTY, r.difficulty)}</span>
                 <span className="chip">{label(PRODUCT_TYPE, r.product_type)}</span>
                 {r.allergen_flags.map((a) => <span key={a} className="chip danger">Dị ứng: {a}</span>)}
+                {r.target_regions?.length > 0 && <span className="chip">Pháp lý: {r.target_regions.map(regionName).join(", ")}</span>}
               </div>
               {r.description_vi && <p className="small" style={{ margin: '0.3rem 0' }}>{r.description_vi}</p>}
               <div className="muted small">
