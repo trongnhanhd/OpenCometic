@@ -7,8 +7,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "tsc --noEmit",
-    "seed:sql": "python3 scripts/generate_seed_sql.py data/json/seed_all.json supabase/seed.sql"
+    "lint": "eslint .",
+    "seed:sql": "python3 scripts/generate_seed_sql.py data/json/seed_all.json supabase/seed.sql",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -21,6 +22,8 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
     "typescript": "^5"
   }
 }

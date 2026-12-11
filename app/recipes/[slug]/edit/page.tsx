@@ -4,13 +4,13 @@ import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe } from '@/lib/recipes'
 import { loadEditorOptions, recipeToEditor } from '@/lib/editor-data'
 import RecipeEditor from '@/components/RecipeEditor'
+import Flash from '@/components/Flash'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Sửa công thức' }
 
-export default async function EditRecipePage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ ok?: string }> }) {
+export default async function EditRecipePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const sp = await searchParams
   const { supabase, user, isStaff } = await getViewer()
   if (!user) redirect(`/login?next=/recipes/${slug}/edit`)
   const r = await loadRecipe(supabase, slug)
@@ -34,7 +34,7 @@ export default async function EditRecipePage({ params, searchParams }: { params:
   return (
     <>
       <p className="small"><Link href={`/recipes/${slug}`}>← Quay lại công thức</Link></p>
-      {sp.ok && <p className="ok">{sp.ok}</p>}
+      <Flash />
       <h1>Sửa: {r.title_vi}</h1>
       {r.origin && (
         <p className="muted small">

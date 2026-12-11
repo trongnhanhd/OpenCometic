@@ -1,4 +1,5 @@
 import { createServerClient } from '@supabase/ssr'
+import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
 import { SUPABASE_KEY, SUPABASE_URL, assertEnv } from './env'
 
@@ -19,6 +20,12 @@ export async function createClient() {
       },
     },
   })
+}
+
+/** Client với quyền khách, không đọc cookie: dùng cho dữ liệu công khai được lưu đệm chung. */
+export function createPublicClient() {
+  assertEnv()
+  return createSupabaseClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } })
 }
 
 export type Profile = { id: string; display_name: string; role: 'member' | 'moderator' | 'admin' }

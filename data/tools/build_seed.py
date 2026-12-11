@@ -392,12 +392,13 @@ META = {  # skin types, active time (minutes), relative cost tier, storage
 
 def inci_label(r):
     """INCI list for the label: >1% descending, then <=1%, then q.s. pH adjusters.
-    Blend components inherit the blend % (approximate: check supplier composition)."""
+    Blend components inherit the blend % (approximate: check supplier composition).
+    A component that appears in several lines is summed (same rule as refresh_recipe_derived in SQL)."""
     agg = {}
     for ph in r["phases"]:
         for it in ph["items"]:
             for comp in ING[it["ingredient_id"]]["inci_components"]:
-                agg[comp] = max(agg.get(comp, 0), it["percentage"] or 0)
+                agg[comp] = agg.get(comp, 0) + (it["percentage"] or 0)
     above = sorted([(p, c) for c, p in agg.items() if p > 1], key=lambda x: -x[0])
     below = [(p, c) for c, p in agg.items() if 0 < p <= 1]
     qs0 = [(p, c) for c, p in agg.items() if p == 0]
@@ -457,6 +458,16 @@ for r in recipes:
                 ok = eff <= lim["max_pct"]
                 checks.append(f"{r['id']}: {it['ingredient_id']} {it['percentage']}% -> {eff:.3f}% {lim['basis']} (max {lim['max_pct']}%) {'OK' if ok else 'FAIL'}")
                 if not ok: errors.append(checks[-1])
+    # the same ingredient in several lines: limits apply to the total
+    totals = {}
+    for ph in r["phases"]:
+        for it in ph["items"]:
+            totals[it["ingredient_id"]] = totals.get(it["ingredient_id"], 0) + it["percentage"]
+    for ing_id, total in totals.items():
+        for lim in regulatory_limits:
+            if lim["ingredient_id"] == ing_id and lim["product_type"] in ("all", r["product_type"]) \
+               and total * lim["acid_factor"] > lim["max_pct"]:
+                errors.append(f"{r['id']}: {ing_id} total {total}% exceeds {lim['jurisdiction']} {lim['ref']}")
 for wr in warnings:
     if wr["status"] != "pending_review": errors.append(f"{wr['id']} not pending")
     tgt = {"ingredient": ING, "recipe": {r["id"]: r for r in recipes}}.get(wr["scope"])

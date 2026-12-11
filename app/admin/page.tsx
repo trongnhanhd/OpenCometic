@@ -1,13 +1,14 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
+import Flash from '@/components/Flash'
 import { RECIPE_STATUS, SEVERITY, WARNING_CATEGORY, WARNING_STATUS, label } from '@/lib/labels'
 import { reviewWarning, setRecipeStatus, setRole } from './actions'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Kiểm duyệt' }
 
-type Search = { ok?: string; err?: string; wstatus?: string }
+type Search = { wstatus?: string }
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams
@@ -43,12 +44,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     isAdmin ? supabase.from('profiles').select('id, display_name, role, created_at').order('created_at') : Promise.resolve({ data: [] }),
   ])
 
-  const blockers = new Map<string, string[]>()
-  await Promise.all(
-    (recipes ?? []).map(async (r) => {
-      const { data } = await supabase.rpc('recipe_publish_blockers', { p_recipe_id: r.id })
-      blockers.set(r.id, (data as string[]) ?? [])
-    }),
+  // Một lần gọi cho mọi công thức chưa xuất bản (thay vì một lần cho mỗi công thức)
+  const { data: blockerRows } = await supabase.rpc('recipe_publish_blockers_all')
+  const blockers = new Map<string, string[]>(
+    ((blockerRows ?? []) as { recipe_id: string; blockers: string[] }[]).map((b) => [b.recipe_id, b.blockers ?? []]),
   )
   const recipeById = new Map((recipes ?? []).map((r) => [r.id, r]))
   const ingName = new Map((ingredients ?? []).map((i) => [i.id, i.name_vi]))
@@ -73,8 +72,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     <div>
       <h1>Kiểm duyệt</h1>
       <p className="muted">Bạn đang đăng nhập với vai trò <strong>{profile?.role}</strong>.</p>
-      {sp.ok && <p className="ok">{sp.ok}</p>}
-      {sp.err && <p className="error">{sp.err}</p>}
+      <Flash />
 
       <h2 id="cong-thuc">Công thức</h2>
       <p className="muted small">Nút “Xuất bản” chỉ bật khi mọi cảnh báo nguy hiểm liên quan đã được duyệt. Cơ sở dữ liệu cũng tự chặn nếu chưa đủ điều kiện.</p>

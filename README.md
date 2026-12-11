@@ -84,7 +84,7 @@ proxy.ts                                      Làm mới phiên đăng nhập �
 
 1. Đăng ký tại <https://supabase.com>, tạo một project mới (gói Free là đủ). Chọn region gần người dùng, ví dụ Singapore.
 2. Vào **SQL Editor**, lần lượt dán và **Run** từng file trong `supabase/migrations/` theo thứ tự tên file:
-   `20261211000000_init.sql`, rồi `20261211010000_recipe_editor.sql`.
+   `20261211000000_init.sql`, `20261211010000_recipe_editor.sql`, `20261211020000_review_fixes.sql`, rồi `20261211030000_hardening.sql`.
 3. Mở tiếp `supabase/seed.sql`, dán và **Run**. Bạn sẽ có 8 công thức, 26 nguyên liệu, 23 cảnh báo, tất cả ở trạng thái chờ duyệt.
 
 Cách khác, dùng Supabase CLI:
@@ -107,16 +107,20 @@ Trong **Authentication → URL Configuration**:
 Dịch vụ email có sẵn của Supabase chỉ dùng để thử nghiệm: giới hạn rất ít email mỗi giờ và có thể chỉ gửi tới thành viên trong tổ chức Supabase của bạn.
 Trước khi mời người dùng thật, hãy cấu hình SMTP riêng trong **Authentication → Emails → SMTP Settings** (ví dụ Resend, Brevo, Amazon SES).
 
-### Tự cấp quyền quản trị
+### Tạo 2 tài khoản quản trị
 
-Đăng nhập vào trang web một lần để tài khoản được tạo, rồi chạy trong SQL Editor:
+Cần ít nhất hai người có vai trò `admin` hoặc `moderator`, vì không ai được tự duyệt cảnh báo hay tự xuất bản công thức của chính mình.
+
+1. Mỗi người mở `/login` trên trang web, nhập email và bấm liên kết trong thư. Tài khoản được tạo tự động, không có mật khẩu.
+2. Mở `supabase/admin/bootstrap-admins.sql`, sao chép vào **SQL Editor**, thay hai email mẫu bằng email thật rồi **Run**:
 
 ```sql
-update public.profiles set role = 'admin'
-where id = (select id from auth.users where email = 'email-cua-ban@example.com');
+select public.grant_role_by_email('admin1@example.com', 'admin');
+select public.grant_role_by_email('admin2@example.com', 'admin');
 ```
 
-Sau đó vào `/admin` để cấp vai trò `moderator` cho người khác.
+Hàm này chỉ chạy được từ SQL Editor hoặc `psql` (gọi qua API sẽ bị từ chối) và ghi lại mỗi lần cấp quyền vào lịch sử kiểm duyệt.
+Đừng commit email thật vào repo. Sau đó quản trị viên vào `/admin` để cấp vai trò `moderator` cho người khác.
 
 ## 2. Chạy trên máy
 
@@ -168,8 +172,8 @@ DATABASE_URL=postgresql://postgres:postgres@localhost:5432/oc_test scripts/test-
 ```
 
 Script chạy toàn bộ migration, nạp seed hai lần (kiểm tra chạy lại được), rồi chạy `supabase/tests/*.test.sql`:
-gần 100 kiểm thử cho chặn xuất bản, cấm tự duyệt, RLS của khách/thành viên/điều hành viên, cộng đồng và soạn công thức.
-GitHub Actions (`.github/workflows/ci.yml`) chạy kiểm thử này cùng kiểm tra kiểu, build và kiểm tra bộ dữ liệu ở mỗi lần push và pull request.
+hơn 110 kiểm thử cho chặn xuất bản, cấm tự duyệt, RLS của khách/thành viên/điều hành viên, cộng đồng và soạn công thức.
+GitHub Actions (`.github/workflows/ci.yml`) chạy kiểm thử này cùng kiểm tra kiểu, ESLint, build và kiểm tra bộ dữ liệu ở mỗi lần push và pull request.
 
 ## 7. Việc nên làm tiếp
 

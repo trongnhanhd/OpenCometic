@@ -7,6 +7,7 @@ import {
   CATEGORY, COST, DIFFICULTY, LICENSE_NAME, LICENSE_URL, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, WARNING_CATEGORY, label,
 } from '@/lib/labels'
 import Warnings from '@/components/Warnings'
+import Flash from '@/components/Flash'
 import BatchCalculator from './BatchCalculator'
 import { changeStatusAction, forkRecipeAction } from '../editor-actions'
 import { addComment, deleteComment, logMake, moderateComment, proposeWarning, rate } from './actions'
@@ -14,7 +15,6 @@ import { addComment, deleteComment, logMake, moderateComment, proposeWarning, ra
 export const dynamic = 'force-dynamic'
 
 type Params = { slug: string }
-type Search = { ok?: string; err?: string }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params
@@ -23,9 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return data ? { title: data.title_vi, description: data.description_vi ?? undefined } : { title: 'Không tìm thấy' }
 }
 
-export default async function RecipePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<Search> }) {
+export default async function RecipePage({ params }: { params: Promise<Params> }) {
   const { slug } = await params
-  const sp = await searchParams
   const { supabase, user, isStaff } = await getViewer()
   const r = await loadRecipe(supabase, slug)
   if (!r) notFound()
@@ -161,8 +160,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         </form>
       )}
 
-      {sp.ok && <p className="ok">{sp.ok}</p>}
-      {sp.err && <p className="error">{sp.err}</p>}
+      <Flash />
 
       <h1>{r.title_vi}</h1>
       {r.title_en && <div className="muted">{r.title_en}</div>}

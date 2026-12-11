@@ -25,6 +25,8 @@ export default function BatchCalculator({ slug, phases, defaultBatch }: { slug: 
   const valid = Number.isFinite(batch) && batch > 0 && batch <= 100000
   const g = (pct: number) => (valid ? (Math.round(pct * batch) / 100).toFixed(2) : '–')
   const total = phases.flatMap((p) => p.items).reduce((s, i) => s + i.percentage, 0)
+  // Lượng dưới 1 g (thường là chất bảo quản, tinh dầu): cân bếp sai số 1 g không đủ chính xác
+  const tiny = valid ? phases.flatMap((p) => p.items).filter((i) => i.percentage > 0 && (i.percentage * batch) / 100 < 1) : []
 
   return (
     <section>
@@ -65,9 +67,13 @@ export default function BatchCalculator({ slug, phases, defaultBatch }: { slug: 
           </tr>
         </tbody>
       </table>
-      <p className="muted small">
-        Luôn cân theo khối lượng (gam), không đong theo thể tích. Với lượng nhỏ hơn 1 g nên dùng cân 0,01 g.
-      </p>
+      {tiny.length > 0 && (
+        <p className="notice small">
+          <strong>Cần cân 0,01 g:</strong> ở mẻ {batch} g, {tiny.map((i) => `${i.name_vi} (${g(i.percentage)} g)`).join(', ')} nhỏ hơn 1 g.
+          Cân bếp loại 1 g sai số quá lớn, nhất là với chất bảo quản. Không có cân chính xác thì hãy tăng khối lượng mẻ.
+        </p>
+      )}
+      <p className="muted small">Luôn cân theo khối lượng (gam), không đong theo thể tích.</p>
       <div className="row no-print">
         <a className="btn" href={`/api/recipes/${slug}?batch=${valid ? batch : defaultBatch}`}>Tải JSON</a>
         <a className="btn secondary" href={`/recipes/${slug}/print?batch=${valid ? batch : defaultBatch}`}>Bản in / PDF</a>

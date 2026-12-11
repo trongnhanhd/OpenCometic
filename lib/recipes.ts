@@ -89,12 +89,42 @@ const RECIPE_SELECT = `*,
   recipe_tags(tags(id, label_vi)),
   author:profiles!recipes_author_id_fkey(display_name)`
 
+const WARNING_SELECT = 'id, scope, target_id, severity, category, text_vi, status, created_by, created_by_name, created_at, review_note'
+const RELATED_SELECT = 'id, slug, title_vi, version, status, author_name, author:profiles!recipes_author_id_fkey(display_name)'
+const sevRank = { danger: 0, warning: 1, info: 2 } as Record<string, number>
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
-export async function loadRecipe(supabase: SupabaseClient, slug: string): Promise<FullRecipe | null> {
-  const { data, error } = await supabase.from('recipes').select(RECIPE_SELECT).eq('slug', slug).maybeSingle()
+const ingredientIdsOf = (r: any): string[] => [...new Set<string>((r.recipe_items ?? []).map((i: any) => i.ingredient.id))]
+
+/** Cảnh báo chung + theo nguyên liệu + theo công thức cho nhiều công thức trong MỘT truy vấn (RLS quyết định cái nào được thấy). */
+async function loadWarnings(supabase: SupabaseClient, rows: any[]): Promise<Warning[]> {
+  if (!rows.length) return []
+  const recipeIds = rows.map((r) => r.id)
+  const ingredientIds = [...new Set(rows.flatMap(ingredientIdsOf))]
+  // id có ràng buộc regex (^rcp_…, ^ing_…) nên ghép vào bộ lọc PostgREST là an toàn
+  const orParts = ['scope.eq.global', `and(scope.eq.recipe,target_id.in.(${recipeIds.join(',')}))`]
+  if (ingredientIds.length) orParts.push(`and(scope.eq.ingredient,target_id.in.(${ingredientIds.join(',')}))`)
+  const { data, error } = await supabase.from('safety_warnings').select(WARNING_SELECT).or(orParts.join(','))
   if (error) throw new Error(error.message)
-  if (!data) return null
-  const r: any = data
+  return (data ?? []) as Warning[]
+}
+
+/** Bản gốc và phiên bản thay thế (nếu người xem có quyền thấy), một truy vấn cho mọi công thức. */
+async function loadRelated(supabase: SupabaseClient, rows: any[]): Promise<Map<string, RelatedRecipe>> {
+  const ids = [...new Set(rows.flatMap((r) => [r.forked_from, r.superseded_by]).filter(Boolean))] as string[]
+  const related = new Map<string, RelatedRecipe>()
+  if (!ids.length) return related
+  const { data } = await supabase.from('recipes').select(RELATED_SELECT).in('id', ids)
+  for (const x of (data ?? []) as any[]) {
+    related.set(x.id, {
+      id: x.id, slug: x.slug, title_vi: x.title_vi, version: x.version, status: x.status,
+      author_display: x.author?.display_name ?? x.author_name ?? 'Ẩn danh',
+    })
+  }
+  return related
+}
+
+function shapeRecipe(r: any, allWarnings: Warning[], related: Map<string, RelatedRecipe>): FullRecipe {
   const items: RecipeItem[] = (r.recipe_items ?? []).map((i: any) => ({ ...i, percentage: Number(i.percentage) }))
   const phases = [...(r.recipe_phases ?? [])]
     .sort((a: Phase, b: Phase) => a.position - b.position)
@@ -102,34 +132,10 @@ export async function loadRecipe(supabase: SupabaseClient, slug: string): Promis
       ...p,
       items: items.filter((i) => i.phase_code === p.code).sort((a, b) => a.position - b.position),
     }))
-  const ingredientIds = [...new Set(items.map((i) => i.ingredient.id))]
-
-  // Cảnh báo chung + theo nguyên liệu + theo công thức (RLS quyết định cái nào được thấy)
-  const orParts = ['scope.eq.global', `and(scope.eq.recipe,target_id.eq.${r.id})`]
-  if (ingredientIds.length) orParts.push(`and(scope.eq.ingredient,target_id.in.(${ingredientIds.join(',')}))`)
-  const { data: warnings, error: wErr } = await supabase
-    .from('safety_warnings')
-    .select('id, scope, target_id, severity, category, text_vi, status, created_by, created_by_name, created_at, review_note')
-    .or(orParts.join(','))
-  if (wErr) throw new Error(wErr.message)
-
-  // Bản gốc và phiên bản thay thế (nếu người xem có quyền thấy)
-  const relatedIds = [r.forked_from, r.superseded_by].filter(Boolean) as string[]
-  const related = new Map<string, RelatedRecipe>()
-  if (relatedIds.length) {
-    const { data: rel } = await supabase
-      .from('recipes')
-      .select('id, slug, title_vi, version, status, author_name, author:profiles!recipes_author_id_fkey(display_name)')
-      .in('id', relatedIds)
-    for (const x of (rel ?? []) as any[]) {
-      related.set(x.id, {
-        id: x.id, slug: x.slug, title_vi: x.title_vi, version: x.version, status: x.status,
-        author_display: x.author?.display_name ?? x.author_name ?? 'Ẩn danh',
-      })
-    }
-  }
-
-  const sevRank = { danger: 0, warning: 1, info: 2 } as Record<string, number>
+  const ingredientIds = new Set(ingredientIdsOf(r))
+  const warnings = allWarnings
+    .filter((w) => w.scope === 'global' || (w.scope === 'recipe' && w.target_id === r.id) || (w.scope === 'ingredient' && ingredientIds.has(w.target_id ?? '')))
+    .sort((a, b) => sevRank[a.severity] - sevRank[b.severity])
   const {
     recipe_phases: _p,
     recipe_items: _i,
@@ -146,11 +152,28 @@ export async function loadRecipe(supabase: SupabaseClient, slug: string): Promis
     steps: [...(recipe_steps ?? [])].sort((a: any, b: any) => a.step_no - b.step_no),
     equipment: (recipe_equipment ?? []).map((e: any) => e.equipment).filter(Boolean),
     tags: (recipe_tags ?? []).map((t: any) => t.tags).filter(Boolean),
-    warnings: ((warnings ?? []) as Warning[]).sort((a, b) => sevRank[a.severity] - sevRank[b.severity]),
+    warnings,
     author_display: author?.display_name ?? r.author_name ?? 'Ẩn danh',
     origin: r.forked_from ? related.get(r.forked_from) ?? null : null,
     successor: r.superseded_by ? related.get(r.superseded_by) ?? null : null,
   }
+}
+
+export async function loadRecipe(supabase: SupabaseClient, slug: string): Promise<FullRecipe | null> {
+  const { data, error } = await supabase.from('recipes').select(RECIPE_SELECT).eq('slug', slug).maybeSingle()
+  if (error) throw new Error(error.message)
+  if (!data) return null
+  const [warnings, related] = await Promise.all([loadWarnings(supabase, [data]), loadRelated(supabase, [data])])
+  return shapeRecipe(data, warnings, related)
+}
+
+/** Mọi công thức đang xuất bản, với số truy vấn cố định (3) dù có bao nhiêu công thức. */
+export async function loadPublishedRecipes(supabase: SupabaseClient): Promise<FullRecipe[]> {
+  const { data, error } = await supabase.from('recipes').select(RECIPE_SELECT).eq('status', 'published').order('slug')
+  if (error) throw new Error(error.message)
+  const rows = (data ?? []) as any[]
+  const [warnings, related] = await Promise.all([loadWarnings(supabase, rows), loadRelated(supabase, rows)])
+  return rows.map((r) => shapeRecipe(r, warnings, related))
 }
 
 export const grams = (pct: number, batch: number) => Math.round(pct * batch) / 100

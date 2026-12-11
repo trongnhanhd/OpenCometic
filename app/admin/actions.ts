@@ -3,13 +3,15 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
+import { setFlash } from '@/lib/flash'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
 
-function done(error: { message: string } | null, ok: string, hash = ''): never {
+async function done(error: { message: string } | null, ok: string, hash = ''): Promise<never> {
+  await setFlash(error ? 'err' : 'ok', error ? error.message : ok)
   revalidatePath('/admin')
   revalidatePath('/')
-  redirect('/admin?' + new URLSearchParams(error ? { err: error.message } : { ok }).toString() + hash)
+  redirect('/admin' + hash)
 }
 
 export async function reviewWarning(form: FormData) {
@@ -20,7 +22,7 @@ export async function reviewWarning(form: FormData) {
     p_status: status,
     p_note: str(form, 'note') || null,
   })
-  done(error, `Đã chuyển cảnh báo ${str(form, 'id')} sang “${status}”.`, '#canh-bao')
+  await done(error, `Đã chuyển cảnh báo ${str(form, 'id')} sang “${status}”.`, '#canh-bao')
 }
 
 export async function setRecipeStatus(form: FormData) {
@@ -31,11 +33,11 @@ export async function setRecipeStatus(form: FormData) {
     p_status: status,
     p_note: str(form, 'note') || null,
   })
-  done(error, `Đã chuyển công thức ${str(form, 'id')} sang “${status}”.`, '#cong-thuc')
+  await done(error, `Đã chuyển công thức ${str(form, 'id')} sang “${status}”.`, '#cong-thuc')
 }
 
 export async function setRole(form: FormData) {
   const supabase = await createClient()
   const { error } = await supabase.from('profiles').update({ role: str(form, 'role') }).eq('id', str(form, 'id'))
-  done(error, 'Đã cập nhật vai trò.', '#thanh-vien')
+  await done(error, 'Đã cập nhật vai trò.', '#thanh-vien')
 }

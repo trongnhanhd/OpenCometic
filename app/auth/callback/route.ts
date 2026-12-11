@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { safeNextPath } from '@/lib/safe-redirect'
+import { FLASH_COOKIE, encodeFlash, flashCookieOptions } from '@/lib/flash'
 
 // Đích của liên kết đăng nhập gửi qua email
 export async function GET(request: NextRequest) {
@@ -12,5 +13,7 @@ export async function GET(request: NextRequest) {
     const { error } = await supabase.auth.exchangeCodeForSession(code)
     if (!error) return NextResponse.redirect(new URL(safeNext, url.origin))
   }
-  return NextResponse.redirect(new URL('/login?err=' + encodeURIComponent('Liên kết đăng nhập không hợp lệ hoặc đã hết hạn.'), url.origin))
+  const res = NextResponse.redirect(new URL('/login', url.origin))
+  res.cookies.set(FLASH_COOKIE, encodeFlash('err', 'Liên kết đăng nhập không hợp lệ hoặc đã hết hạn.'), flashCookieOptions)
+  return res
 }

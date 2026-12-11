@@ -31,7 +31,7 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 | 🔜 | Tạo dự án Supabase, chạy migration và seed, cấp quyền admin | S | Làm theo README |
 | 🔜 | Triển khai Vercel, cấu hình URL đăng nhập | S | |
 | 🔜 | SMTP riêng cho email đăng nhập (Resend/Brevo) | S | Email mặc định của Supabase không đủ cho người dùng thật |
-| ✅ | Kiểm thử tự động cho cơ sở dữ liệu (chặn xuất bản, tự duyệt, RLS, `validate_recipe`) | M | `scripts/test-db.sh`, 99 kiểm thử |
+| ✅ | Kiểm thử tự động cho cơ sở dữ liệu (chặn xuất bản, tự duyệt, RLS, `validate_recipe`) | M | `scripts/test-db.sh`, hơn 110 kiểm thử |
 | ✅ | Sửa lỗi sau review 11/12: giới hạn cộng dồn, hệ bảo quản phổ rộng, chặn ghi tắt qua API, kiểm tra lại khi xuất bản, đề xuất cảnh báo của thành viên, cấm tự duyệt/tự xuất bản, open redirect | M | Migration `20261211020000_review_fixes.sql` |
 | ✅ | GitHub Actions: kiểm tra kiểu, build, kiểm thử SQL, `build_seed.py` cho mỗi PR | S | `.github/workflows/ci.yml` |
 | ⬜ | Duyệt nội dung mẫu: đọc 23 cảnh báo, đối chiếu bản ASEAN Annex VI mới nhất, xuất bản 8 công thức | M | Việc chuyên môn của quản trị viên |
