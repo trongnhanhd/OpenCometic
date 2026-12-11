@@ -1,0 +1,31 @@
+export const metadata = { title: 'Chính sách quyền riêng tư' }
+
+export default function Privacy() {
+  return (
+    <div style={{ maxWidth: 720 }}>
+      <h1>Chính sách quyền riêng tư</h1>
+      <p className="muted">Cập nhật ngày 11/12/2026</p>
+      <h2>Dữ liệu chúng tôi lưu</h2>
+      <ul>
+        <li>Email bạn dùng để đăng nhập (qua liên kết email, Google hoặc Facebook).</li>
+        <li>Tên hiển thị và ảnh đại diện do Google hoặc Facebook cung cấp khi bạn đăng nhập bằng các dịch vụ đó. Chúng tôi chỉ yêu cầu quyền xem tên, email và ảnh hồ sơ công khai.</li>
+        <li>Nội dung bạn đăng: công thức, bình luận, đánh giá, đánh dấu “đã làm”.</li>
+      </ul>
+      <h2>Cách sử dụng</h2>
+      <ul>
+        <li>Để đăng nhập và hiển thị tên của bạn bên cạnh nội dung bạn đóng góp.</li>
+        <li>Email không bao giờ hiển thị công khai, không bán và không chia sẻ cho bên thứ ba.</li>
+        <li>Dữ liệu được lưu trên Supabase và trang web chạy trên Vercel.</li>
+      </ul>
+      <h2>Nội dung công khai</h2>
+      <p>Công thức và bình luận đã xuất bản được chia sẻ theo giấy phép CC BY-SA 4.0, kèm tên hiển thị của bạn để ghi nguồn.</p>
+      <h2>Xoá dữ liệu</h2>
+      <p>
+        Bạn có thể yêu cầu xoá tài khoản và dữ liệu cá nhân bất cứ lúc nào bằng cách mở một issue tại{' '}
+        <a href="https://github.com/trongnhanhd/OpenCometic/issues">GitHub của dự án</a> hoặc liên hệ quản trị viên.
+        Chúng tôi sẽ xoá email và hồ sơ của bạn trong vòng 30 ngày.
+        Nếu bạn đăng nhập bằng Facebook, bạn cũng có thể gỡ ứng dụng trong phần cài đặt Facebook.
+      </p>
+    </div>
+  )
+}

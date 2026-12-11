@@ -87,6 +87,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <br /><br />
         <button className="btn" type="submit">Gửi liên kết đăng nhập</button>
       </form>
+      <p className="muted small">
+        Khi đăng nhập, bạn đồng ý với <a href="/privacy">chính sách quyền riêng tư</a>.
+      </p>
     </div>
   )
 }
