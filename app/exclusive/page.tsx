@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
-import { CATEGORY, CONCERN, PREFERENCE, REQUEST_STATUS, SENSITIVITY, SKIN_TYPE, formatVnd, label } from '@/lib/labels'
+import { CATEGORY, CONCERN, PREFERENCE, REQUEST_STATUS, REQUEST_TYPE, SENSITIVITY, SKIN_TYPE, formatVnd, label } from '@/lib/labels'
 import { createRequest } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -12,7 +12,7 @@ export default async function Exclusive() {
   const { data: mine } = user
     ? await supabase
         .from('custom_requests')
-        .select('id, status, product_form, price_vnd, created_at, recipe:recipes!custom_requests_recipe_id_fkey(slug, title_vi)')
+        .select('id, status, request_type, product_form, price_vnd, created_at, recipe:recipes!custom_requests_recipe_id_fkey(slug, title_vi)')
         .eq('member_id', user.id)
         .order('created_at', { ascending: false })
     : { data: null }
@@ -21,7 +21,8 @@ export default async function Exclusive() {
     <div style={{ maxWidth: 820 }}>
       <h1>Công thức độc quyền</h1>
       <p>
-        Công thức thiết kế riêng theo hồ sơ da của bạn. Bạn mô tả làn da, vấn đề đang gặp và mong muốn; người thiết kế của OpenCosmetic
+        Hai lựa chọn: <strong>yêu cầu công thức</strong> (nhận công thức riêng để tự làm) hoặc <strong>yêu cầu sản phẩm</strong> (OpenCosmetic
+        làm sẵn sản phẩm theo công thức riêng và gửi hàng cho bạn). Công thức thiết kế riêng theo hồ sơ da của bạn. Bạn mô tả làn da, vấn đề đang gặp và mong muốn; người thiết kế của OpenCosmetic
         soạn một công thức chỉ dành cho bạn, có tính phí. Công thức vẫn đi qua đủ kiểm tra tự động và kiểm duyệt cảnh báo an toàn như
         mọi công thức cộng đồng.
       </p>
@@ -29,7 +30,7 @@ export default async function Exclusive() {
         <li>Gửi hồ sơ da và sản phẩm bạn muốn.</li>
         <li>Ban quản trị xem hồ sơ và báo giá.</li>
         <li>Bạn chuyển khoản theo mã QR, ghi đúng nội dung là mã yêu cầu. Ban quản trị xác nhận khi nhận được tiền.</li>
-        <li>Người thiết kế soạn công thức, công thức được kiểm duyệt an toàn rồi giao cho bạn.</li>
+        <li>Người thiết kế soạn công thức, công thức được kiểm duyệt an toàn. Yêu cầu công thức: công thức được giao cho bạn. Yêu cầu sản phẩm: sản phẩm được làm và gửi hàng kèm mã vận đơn.</li>
         <li>Chỉ bạn xem và tải được công thức. Công thức độc quyền chỉ dùng cho bản thân, không chia sẻ lại hay bán.</li>
       </ol>
       <div className="card small">
@@ -44,11 +45,12 @@ export default async function Exclusive() {
         <>
           <h2>Yêu cầu của tôi</h2>
           <table>
-            <thead><tr><th>Sản phẩm</th><th>Trạng thái</th><th>Giá</th><th>Công thức</th><th>Ngày gửi</th></tr></thead>
+            <thead><tr><th>Loại</th><th>Sản phẩm</th><th>Trạng thái</th><th>Giá</th><th>Công thức</th><th>Ngày gửi</th></tr></thead>
             <tbody>
               {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
               {(mine as any[]).map((q) => (
                 <tr key={q.id}>
+                  <td>{label(REQUEST_TYPE, q.request_type)}</td>
                   <td><Link href={`/exclusive/${q.id}`}>{q.product_form}</Link></td>
                   <td>{label(REQUEST_STATUS, q.status)}</td>
                   <td>{formatVnd(q.price_vnd)}</td>
@@ -66,6 +68,11 @@ export default async function Exclusive() {
         <p><Link className="btn" href="/login?next=/exclusive">Đăng nhập để đặt công thức</Link></p>
       ) : (
         <form action={createRequest} className="card" style={{ display: 'grid', gap: '0.9rem' }}>
+          <fieldset>
+            <legend>Bạn muốn nhận gì?</legend>
+            <label><input type="radio" name="request_type" value="recipe" defaultChecked /> <strong>Yêu cầu công thức</strong>: nhận công thức riêng để tự làm</label>
+            <label><input type="radio" name="request_type" value="product" /> <strong>Yêu cầu sản phẩm</strong>: làm sẵn và gửi hàng cho tôi (điền thêm mục giao hàng bên dưới)</label>
+          </fieldset>
           <fieldset>
             <legend>Sản phẩm bạn muốn</legend>
             <label>Nhóm<br />
@@ -118,8 +125,22 @@ export default async function Exclusive() {
               <textarea name="goals" required minLength={5} maxLength={2000} rows={4} style={{ width: '100%' }} />
             </label>
           </fieldset>
+          <fieldset>
+            <legend>Giao hàng (chỉ cho yêu cầu sản phẩm)</legend>
+            <label>Dung tích / khối lượng mỗi hũ<br />
+              <input name="size_label" maxLength={40} placeholder="Ví dụ: 30 ml, 50 g" />
+            </label>
+            <label>Số lượng<br />
+              <input name="quantity" type="number" min={1} max={20} defaultValue={1} style={{ width: 90 }} />
+            </label>
+            <label>Tên người nhận<br /><input name="ship_name" maxLength={120} autoComplete="name" style={{ width: '100%' }} /></label>
+            <label>Số điện thoại<br /><input name="ship_phone" type="tel" maxLength={20} autoComplete="tel" /></label>
+            <label>Địa chỉ giao hàng<br />
+              <textarea name="ship_address" maxLength={500} rows={2} autoComplete="street-address" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành" style={{ width: '100%' }} />
+            </label>
+          </fieldset>
           <label className="small">
-            <input type="checkbox" name="consent" required /> Tôi đồng ý để OpenCosmetic lưu hồ sơ da này. Chỉ tôi và ban quản trị xem được;
+            <input type="checkbox" name="consent" required /> Tôi đồng ý để OpenCosmetic lưu hồ sơ da (và thông tin giao hàng nếu có). Chỉ tôi và ban quản trị xem được;
             tôi có thể yêu cầu xoá bất cứ lúc nào (xem <Link href="/privacy">chính sách quyền riêng tư</Link>).
           </label>
           <div><button className="btn" type="submit">Gửi yêu cầu</button></div>

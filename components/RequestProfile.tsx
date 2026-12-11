@@ -1,9 +1,17 @@
-import { CATEGORY, CONCERN, PREFERENCE, SENSITIVITY, SKIN_TYPE, label } from '@/lib/labels'
+import { CATEGORY, CONCERN, PREFERENCE, REQUEST_TYPE, SENSITIVITY, SKIN_TYPE, label } from '@/lib/labels'
 
 export type CustomRequest = {
   id: string
   member_id: string
   status: string
+  request_type: 'recipe' | 'product'
+  size_label: string | null
+  quantity: number | null
+  ship_name: string | null
+  ship_phone: string | null
+  ship_address: string | null
+  tracking_code: string | null
+  shipped_at: string | null
   category: string
   product_form: string
   skin_type: string
@@ -29,7 +37,14 @@ export type CustomRequest = {
 export default function RequestProfile({ q }: { q: CustomRequest }) {
   return (
     <dl className="meta">
+      <dt>Loại yêu cầu</dt><dd>{label(REQUEST_TYPE, q.request_type)}</dd>
       <dt>Sản phẩm</dt><dd>{q.product_form} ({label(CATEGORY, q.category)})</dd>
+      {q.request_type === 'product' && (
+        <>
+          <dt>Dung tích, số lượng</dt><dd>{q.size_label} × {q.quantity}</dd>
+          <dt>Giao tới</dt><dd>{q.ship_name} · {q.ship_phone}<br />{q.ship_address}</dd>
+        </>
+      )}
       <dt>Loại da</dt><dd>{label(SKIN_TYPE, q.skin_type)}</dd>
       <dt>Độ nhạy cảm</dt><dd>{label(SENSITIVITY, q.sensitivity)}</dd>
       <dt>Vấn đề da</dt><dd>{q.concerns.length ? q.concerns.map((c) => label(CONCERN, c)).join(', ') : 'Không'}</dd>

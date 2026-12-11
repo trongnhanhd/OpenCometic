@@ -55,10 +55,12 @@ export const REQUEST_STATUS: Record<string, string> = {
   submitted: 'Đã gửi, chờ báo giá',
   quoted: 'Đã báo giá, chờ thanh toán',
   paid: 'Đã nhận tiền',
-  in_progress: 'Đang thiết kế',
-  delivered: 'Đã giao công thức',
+  in_progress: 'Đang thực hiện',
+  shipped: 'Đã gửi hàng',
+  delivered: 'Hoàn tất',
   cancelled: 'Đã huỷ',
 }
+export const REQUEST_TYPE: Record<string, string> = { recipe: 'Yêu cầu công thức', product: 'Yêu cầu sản phẩm' }
 export const SKIN_TYPE: Record<string, string> = {
   dry: 'Da khô',
   oily: 'Da dầu',

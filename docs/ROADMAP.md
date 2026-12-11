@@ -32,6 +32,7 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 | ✅ | Triển khai Vercel, cấu hình URL đăng nhập | S | |
 | ✅ | Đăng nhập bằng Google (Gmail) | S | Facebook làm sau |
 | ✅ | Công thức độc quyền theo hồ sơ da, có tính phí: yêu cầu, báo giá, chuyển khoản VietQR + admin xác nhận, gắn công thức, kiểm duyệt an toàn, giao | L | Migration `20261211050000_exclusive_recipes.sql`, trang `/exclusive`, `/admin/requests` |
+| ✅ | Tách yêu cầu công thức và yêu cầu sản phẩm (làm sẵn, gửi hàng, mã vận đơn) | M | Migration `20261211060000_exclusive_products.sql` |
 | ⬜ | Cổng thanh toán tự động (PayOS/VNPay/MoMo) và hoá đơn | M | Thay bước admin xác nhận tay |
 | ⬜ | Thông báo email khi yêu cầu được báo giá, nhận tiền, giao công thức | S | Cần SMTP riêng |
 | 🔜 | SMTP riêng cho email đăng nhập (Resend/Brevo) | S | Email mặc định của Supabase không đủ cho người dùng thật |

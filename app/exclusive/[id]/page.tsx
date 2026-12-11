@@ -3,9 +3,9 @@ import { notFound, redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import RequestProfile, { type CustomRequest } from '@/components/RequestProfile'
-import { REQUEST_STATUS, formatVnd, label } from '@/lib/labels'
+import { REQUEST_STATUS, REQUEST_TYPE, formatVnd, label } from '@/lib/labels'
 import { PAYMENT, paymentConfigured, vietQrUrl } from '@/lib/payment'
-import { cancelRequest } from '../actions'
+import { cancelRequest, updateShipping } from '../actions'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Yêu cầu công thức độc quyền' }
@@ -27,7 +27,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
     <div style={{ maxWidth: 760 }}>
       <p className="small"><Link href="/exclusive">← Công thức độc quyền</Link>{isStaff && <> · <Link href="/admin/requests">Quản lý yêu cầu</Link></>}</p>
       <h1>{q.product_form}</h1>
-      <p><span className="badge">{label(REQUEST_STATUS, q.status)}</span> <span className="muted small">Mã yêu cầu {q.payment_code} · gửi {new Date(q.created_at).toLocaleString('vi-VN')}</span></p>
+      <p><span className="badge">{label(REQUEST_TYPE, q.request_type)}</span> <span className="badge">{label(REQUEST_STATUS, q.status)}</span> <span className="muted small">Mã yêu cầu {q.payment_code} · gửi {new Date(q.created_at).toLocaleString('vi-VN')}</span></p>
       <Flash />
 
       {q.status === 'submitted' && <p>Ban quản trị đang xem hồ sơ da của bạn và sẽ báo giá sớm.</p>}
@@ -54,10 +54,22 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
       )}
 
       {(q.status === 'paid' || q.status === 'in_progress') && (
-        <p>Đã nhận thanh toán{q.paid_at && <> ngày {new Date(q.paid_at).toLocaleDateString('vi-VN')}</>}. Người thiết kế đang soạn công thức; công thức sẽ được kiểm duyệt an toàn trước khi giao.</p>
+        <p>Đã nhận thanh toán{q.paid_at && <> ngày {new Date(q.paid_at).toLocaleDateString('vi-VN')}</>}. Người thiết kế đang soạn công thức; công thức sẽ được kiểm duyệt an toàn trước khi {q.request_type === 'product' ? 'làm và gửi sản phẩm' : 'giao'}.</p>
       )}
 
-      {q.status === 'delivered' && q.recipe && (
+      {q.status === 'shipped' && (
+        <div className="card">
+          <h2 style={{ marginTop: 0 }}>Sản phẩm đã được gửi</h2>
+          <p>Gửi ngày {q.shipped_at && new Date(q.shipped_at).toLocaleDateString('vi-VN')}{q.tracking_code && <>, mã vận đơn <strong>{q.tracking_code}</strong></>}.</p>
+          <p className="muted small" style={{ marginBottom: 0 }}>Khi nhận hàng, hãy kiểm tra hạn dùng ghi trên nhãn và thử trên một vùng da nhỏ 24–48 giờ trước khi dùng.</p>
+        </div>
+      )}
+
+      {q.status === 'delivered' && q.request_type === 'product' && (
+        <p>Đã giao sản phẩm{q.tracking_code && <> (mã vận đơn {q.tracking_code})</>}.{q.recipe && <> Thành phần: <Link href={`/recipes/${q.recipe.slug}`}>{q.recipe.title_vi}</Link>.</>}</p>
+      )}
+
+      {q.status === 'delivered' && q.request_type === 'recipe' && q.recipe && (
         <div className="card">
           <h2 style={{ marginTop: 0 }}>Công thức của bạn</h2>
           <p><Link className="btn" href={`/recipes/${q.recipe.slug}`}>{q.recipe.title_vi}</Link></p>
@@ -69,6 +81,19 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
 
       <h2>Hồ sơ da</h2>
       <RequestProfile q={q} />
+
+      {q.request_type === 'product' && !['shipped', 'delivered', 'cancelled'].includes(q.status) && q.member_id === user.id && (
+        <details style={{ margin: '1rem 0' }}>
+          <summary>Sửa thông tin giao hàng</summary>
+          <form action={updateShipping} className="card" style={{ display: 'grid', gap: '0.5rem' }}>
+            <input type="hidden" name="id" value={q.id} />
+            <label>Tên người nhận<br /><input name="ship_name" required maxLength={120} defaultValue={q.ship_name ?? ''} style={{ width: '100%' }} /></label>
+            <label>Số điện thoại<br /><input name="ship_phone" type="tel" required maxLength={20} defaultValue={q.ship_phone ?? ''} /></label>
+            <label>Địa chỉ<br /><textarea name="ship_address" required minLength={10} maxLength={500} rows={2} defaultValue={q.ship_address ?? ''} style={{ width: '100%' }} /></label>
+            <div><button className="btn small" type="submit">Lưu</button></div>
+          </form>
+        </details>
+      )}
 
       {(q.status === 'submitted' || q.status === 'quoted') && q.member_id === user.id && (
         <form action={cancelRequest}>
