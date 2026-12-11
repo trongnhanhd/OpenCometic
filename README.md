@@ -17,6 +17,8 @@ Mọi cảnh báo an toàn phải được điều hành viên duyệt, và **c�
 | `/recipes/[slug]/print` | Bản in có ô đánh dấu đã cân, dùng “In / Lưu PDF” của trình duyệt |
 | `/api/recipes/[slug]?batch=50` | Tải công thức dạng JSON, kèm giấy phép và dòng ghi nguồn |
 | `/api/export` | Tải toàn bộ công thức đã xuất bản trong một file |
+| `/recipes/new`, `/recipes/[slug]/edit` | Thành viên soạn công thức: pha, nguyên liệu, %, nút “Tính nước vừa đủ”, các bước, dụng cụ, tag. Lưu thành nháp |
+| `/my` | Công thức của tôi và trạng thái |
 | `/admin` | Điều hành viên: duyệt/từ chối/yêu cầu sửa cảnh báo, xuất bản công thức, xem lịch sử kiểm duyệt. Quản trị viên: thêm phân vai trò |
 | `/login` | Đăng nhập bằng liên kết gửi qua email (không mật khẩu) |
 
@@ -32,12 +34,32 @@ Mọi cảnh báo an toàn phải được điều hành viên duyệt, và **c�
 - Mọi lần chuyển trạng thái (cảnh báo, công thức, ẩn/hiện bình luận) được ghi vào `moderation_events`.
 - Chỉ admin được đổi vai trò người dùng.
 
+### Kiểm tra tự động khi gửi duyệt (`validate_recipe`)
+
+Chuyển từ `data/tools/build_seed.py` vào cơ sở dữ liệu. Lỗi chặn “Gửi duyệt” và “Xuất bản”; lưu ý chỉ hiển thị.
+
+| Mức | Quy tắc |
+|---|---|
+| Lỗi | Tổng phần trăm phải bằng 100% |
+| Lỗi | Có nguyên liệu gốc nước thì phải đánh dấu “Chứa nước” |
+| Lỗi | Có nước thì bắt buộc có chất bảo quản và pH mục tiêu |
+| Lỗi | Natri benzoat / kali sorbat (giới hạn tính theo axit) cần pH tối đa ≤ 5,5 |
+| Lỗi | Vượt giới hạn pháp lý EU hoặc ASEAN theo loại sản phẩm (lưu trên da / rửa trôi), có quy đổi muối → axit |
+| Lỗi | Nguyên liệu pha nguội nằm trong pha đun từ 60 °C |
+| Lỗi | Nguyên liệu tùy chọn mà không có nước “vừa đủ” để bù |
+| Lỗi | Chưa có nguyên liệu, có pha trống, hoặc chưa có bước nào |
+| Lưu ý | Liều dùng ngoài khoảng thường dùng của nguyên liệu |
+
+Khi gửi duyệt một công thức có nước, hệ thống tự thêm cảnh báo bảo quản mức “Nguy hiểm” (nếu chưa có), nên công thức chỉ xuất bản được sau khi cảnh báo này được duyệt.
+Nhãn INCI, dị ứng, thuần chay, hệ bảo quản và các tag tự động được tính lại mỗi lần lưu (`refresh_recipe_derived`), cho kết quả trùng với `build_seed.py` trên 8 công thức mẫu.
+Điều hành viên sửa một công thức đã xuất bản thì phiên bản tăng lên và công thức quay về chờ duyệt.
+
 ### Phân quyền
 
 | Vai trò | Được làm |
 |---|---|
 | Khách | Xem và tải công thức đã xuất bản, xem bình luận, đánh giá |
-| `member` | Thêm: bình luận, đánh giá, ghi “đã làm thử”, đề xuất cảnh báo, tạo công thức nháp và gửi duyệt (qua API, chưa có form) |
+| `member` | Thêm: bình luận, đánh giá, ghi “đã làm thử”, đề xuất cảnh báo, tạo, sửa công thức nháp và gửi duyệt |
 | `moderator` | Thêm: duyệt cảnh báo và công thức, ẩn/hiện bình luận, xem bản nháp và lịch sử kiểm duyệt |
 | `admin` | Toàn quyền, gồm sửa dữ liệu tham chiếu và đổi vai trò |
 
@@ -45,6 +67,7 @@ Mọi cảnh báo an toàn phải được điều hành viên duyệt, và **c�
 
 ```
 supabase/migrations/20261211000000_init.sql   Bảng, trigger, hàm kiểm duyệt, RLS
+supabase/migrations/20261211010000_recipe_editor.sql  Lưu công thức, kiểm tra tự động, trường tự sinh
 supabase/seed.sql                             Dữ liệu mẫu (sinh tự động, đừng sửa tay)
 scripts/generate_seed_sql.py                  Sinh seed.sql từ data/json/seed_all.json
 data/                                         Bộ dữ liệu gốc v1.1 (SCHEMA.md, JSON, CSV, JSON Schema)
@@ -57,7 +80,8 @@ proxy.ts                                      Làm mới phiên đăng nhập �
 ## 1. Tạo dự án Supabase
 
 1. Đăng ký tại <https://supabase.com>, tạo một project mới (gói Free là đủ). Chọn region gần người dùng, ví dụ Singapore.
-2. Vào **SQL Editor**, mở file `supabase/migrations/20261211000000_init.sql`, dán toàn bộ và bấm **Run**.
+2. Vào **SQL Editor**, lần lượt dán và **Run** từng file trong `supabase/migrations/` theo thứ tự tên file:
+   `20261211000000_init.sql`, rồi `20261211010000_recipe_editor.sql`.
 3. Mở tiếp `supabase/seed.sql`, dán và **Run**. Bạn sẽ có 8 công thức, 26 nguyên liệu, 23 cảnh báo, tất cả ở trạng thái chờ duyệt.
 
 Cách khác, dùng Supabase CLI:
@@ -135,8 +159,7 @@ Seed không bao giờ đưa công thức vào thẳng trạng thái `published`.
 
 ## 6. Việc nên làm tiếp
 
-- Form tạo và sửa công thức trên web cho thành viên (cơ sở dữ liệu và RLS đã hỗ trợ, chưa có giao diện).
-- Đưa các quy tắc kiểm tra trong `tools/build_seed.py` (tổng 100%, chất bảo quản, pH, giới hạn EU/ASEAN) vào hàm SQL hoặc server action, để chạy khi thành viên gửi công thức.
+- Trang quản lý thư viện nguyên liệu và giới hạn pháp lý cho quản trị viên (hiện sửa qua Supabase Table Editor).
 - Phái sinh công thức theo CC BY-SA (`recipe_forks`) và lịch sử phiên bản.
 - Chống spam: giới hạn tần suất bình luận, CAPTCHA khi đăng ký (Supabase hỗ trợ hCaptcha/Turnstile).
 - Đồng bộ công thức đã xuất bản ra một repo GitHub để mọi người gửi đề xuất sửa bằng pull request.

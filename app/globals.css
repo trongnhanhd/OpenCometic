@@ -76,3 +76,13 @@ dl.facts dd { margin: 0; }
   body { background: #fff; }
   .card, table { border-color: #999; }
 }
+form.editor fieldset { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 0.8rem 1rem 1rem; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.6rem 1rem; }
+form.editor legend { font-weight: 600; padding: 0 0.3rem; }
+form.editor label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.9rem; }
+form.editor label.check { flex-direction: row; align-items: center; gap: 0.4rem; }
+form.editor .wide { grid-column: 1 / -1; }
+form.editor .checks { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+form.editor .phase { border: 1px dashed var(--line); border-radius: 8px; padding: 0.6rem; }
+form.editor td input[type='checkbox'] { margin-top: 0.6rem; }
+.validation li.error-item { color: var(--danger); }
+.validation li.notice-item { color: var(--warn); }

@@ -8,6 +8,7 @@ import {
 } from '@/lib/labels'
 import Warnings from '@/components/Warnings'
 import BatchCalculator from './BatchCalculator'
+import { changeStatusAction } from '../editor-actions'
 import { addComment, deleteComment, logMake, moderateComment, proposeWarning, rate } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -49,6 +50,15 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   ])
 
   const published = r.status === 'published'
+  const isAuthor = !!user && r.author_id === user.id
+  const canEdit = isStaff || (isAuthor && ['draft', 'rejected'].includes(r.status))
+  const showChecks = !published && (isAuthor || isStaff)
+  const { data: checks } = showChecks
+    ? await supabase.rpc('validate_recipe', { p_recipe_id: r.id })
+    : { data: [] }
+  type Check = { level: 'error' | 'notice'; code: string; message: string }
+  const checkList = (checks ?? []) as Check[]
+  const checkErrors = checkList.filter((c) => c.level === 'error')
   type C = { id: number; body: string; status: string; created_at: string; user_id: string; author: { display_name: string } | null }
   type M = { id: number; batch_g: number | null; note: string | null; made_on: string; author: { display_name: string } | null }
 
@@ -82,6 +92,50 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           )}
           {isStaff && <> <Link href="/admin">Mở trang kiểm duyệt</Link>.</>}
         </div>
+      )}
+
+      {showChecks && (
+        <div className="card validation" style={{ marginBottom: '1rem' }}>
+          <strong>Kiểm tra tự động</strong>
+          {checkList.length === 0 ? (
+            <p className="small" style={{ margin: '0.3rem 0' }}>Đạt tất cả quy tắc: tổng 100%, chất bảo quản, pH, giới hạn EU/ASEAN.</p>
+          ) : (
+            <ul className="small">
+              {checkList.map((c, i) => (
+                <li key={i} className={c.level === 'error' ? 'error-item' : 'notice-item'}>
+                  {c.level === 'error' ? 'Lỗi: ' : 'Lưu ý: '}{c.message}
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="row">
+            {canEdit && <Link className="btn secondary small" href={`/recipes/${r.slug}/edit`}>Sửa</Link>}
+            {r.status === 'draft' && (isAuthor || isStaff) && (
+              <form action={changeStatusAction}>
+                <input type="hidden" name="id" value={r.id} />
+                <input type="hidden" name="slug" value={r.slug} />
+                <input type="hidden" name="status" value="pending_review" />
+                <button className="btn small" type="submit" disabled={checkErrors.length > 0}>Gửi duyệt</button>
+              </form>
+            )}
+            {r.status === 'pending_review' && isAuthor && (
+              <form action={changeStatusAction}>
+                <input type="hidden" name="id" value={r.id} />
+                <input type="hidden" name="slug" value={r.slug} />
+                <input type="hidden" name="status" value="draft" />
+                <button className="btn secondary small" type="submit">Rút về nháp để sửa</button>
+              </form>
+            )}
+          </div>
+          {r.contains_water && r.status === 'draft' && (
+            <p className="muted small" style={{ marginBottom: 0 }}>
+              Khi gửi duyệt, hệ thống tự thêm một cảnh báo bảo quản mức nguy hiểm. Công thức chỉ được xuất bản sau khi cảnh báo này được duyệt.
+            </p>
+          )}
+        </div>
+      )}
+      {published && isStaff && (
+        <p className="small no-print"><Link href={`/recipes/${r.slug}/edit`}>Sửa công thức (tạo phiên bản mới, cần duyệt lại)</Link></p>
       )}
 
       {sp.ok && <p className="ok">{sp.ok}</p>}

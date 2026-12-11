@@ -17,6 +17,8 @@ async function Nav() {
     <nav>
       <Link href="/">Công thức</Link>
       <Link href="/about">Giới thiệu &amp; giấy phép</Link>
+      {viewer?.user && <Link href="/recipes/new">Đăng công thức</Link>}
+      {viewer?.user && <Link href="/my">Của tôi</Link>}
       {viewer?.isStaff && <Link href="/admin">Kiểm duyệt</Link>}
       {viewer?.user ? (
         <form action="/auth/signout" method="post" className="row">

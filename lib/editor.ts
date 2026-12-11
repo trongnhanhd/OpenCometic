@@ -1,0 +1,93 @@
+export type EditorItem = {
+  key: string
+  ingredient_id: string
+  percentage: string
+  is_qs: boolean
+  is_optional: boolean
+  note: string
+}
+export type EditorPhase = { key: string; name_vi: string; temp_min: string; temp_max: string; items: EditorItem[] }
+export type EditorState = {
+  id?: string
+  title_vi: string
+  title_en: string
+  description_vi: string
+  category: string
+  product_type: string
+  difficulty: string
+  contains_water: boolean
+  default_batch_g: string
+  ph_min: string
+  ph_max: string
+  estimated_shelf_life_months: string
+  active_time_min: string
+  cost_tier: string
+  storage_vi: string
+  skin_types: string[]
+  tag_ids: string[]
+  equipment_ids: string[]
+  steps: string[]
+  phases: EditorPhase[]
+}
+export type Option = { id: string; label: string; hint?: string }
+
+/** Tag do hệ thống tự gắn, không cho chọn tay */
+export const AUTO_TAGS = ['vegan', 'nut_free', 'fragrance_free']
+
+export const emptyItem = (): EditorItem => ({
+  key: Math.random().toString(36).slice(2),
+  ingredient_id: '',
+  percentage: '',
+  is_qs: false,
+  is_optional: false,
+  note: '',
+})
+export const emptyPhase = (name = ''): EditorPhase => ({
+  key: Math.random().toString(36).slice(2),
+  name_vi: name,
+  temp_min: '',
+  temp_max: '',
+  items: [emptyItem()],
+})
+export const emptyRecipe = (): EditorState => ({
+  title_vi: '',
+  title_en: '',
+  description_vi: '',
+  category: 'skin_care',
+  product_type: 'leave_on',
+  difficulty: 'beginner',
+  contains_water: false,
+  default_batch_g: '100',
+  ph_min: '',
+  ph_max: '',
+  estimated_shelf_life_months: '',
+  active_time_min: '',
+  cost_tier: '',
+  storage_vi: '',
+  skin_types: [],
+  tag_ids: [],
+  equipment_ids: [],
+  steps: [''],
+  phases: [emptyPhase('Pha A')],
+})
+
+export const phaseCode = (i: number) => String.fromCharCode(65 + i)
+
+/** Chuyển trạng thái form thành payload cho hàm SQL save_recipe */
+export function toPayload(s: EditorState) {
+  const { phases, steps, ...rest } = s
+  return {
+    ...rest,
+    tag_ids: s.tag_ids.filter((t) => !AUTO_TAGS.includes(t)),
+    steps: steps.map((x) => x.trim()).filter(Boolean),
+    phases: phases.map((p, i) => ({
+      code: phaseCode(i),
+      name_vi: p.name_vi,
+      temp_min: p.temp_min,
+      temp_max: p.temp_max,
+      items: p.items
+        .filter((it) => it.ingredient_id)
+        .map(({ key: _k, ...it }) => ({ ...it, percentage: it.percentage === '' ? '0' : it.percentage })),
+    })),
+  }
+}

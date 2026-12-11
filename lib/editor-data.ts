@@ -1,0 +1,61 @@
+import type { SupabaseClient } from '@supabase/supabase-js'
+import type { EditorState } from './editor'
+import type { FullRecipe } from './recipes'
+
+export async function loadEditorOptions(supabase: SupabaseClient) {
+  const [{ data: ings }, { data: eq }, { data: tags }] = await Promise.all([
+    supabase.from('ingredients').select('id, name_vi, inci_name, phase_hint, typical_use_min, typical_use_max, status').neq('status', 'rejected').order('name_vi'),
+    supabase.from('equipment').select('id, name_vi').order('category'),
+    supabase.from('tags').select('id, label_vi').order('group'),
+  ])
+  return {
+    ingredients: (ings ?? []).map((i) => ({
+      id: i.id as string,
+      label: `${i.name_vi} (${i.inci_name})`,
+      phase_hint: i.phase_hint as string | null,
+      typical: i.typical_use_min != null && i.typical_use_max != null ? `${i.typical_use_min}–${i.typical_use_max}%` : undefined,
+    })),
+    equipment: (eq ?? []).map((e) => ({ id: e.id as string, label: e.name_vi as string })),
+    tags: (tags ?? []).map((t) => ({ id: t.id as string, label: t.label_vi as string })),
+  }
+}
+
+const str = (v: unknown) => (v === null || v === undefined ? '' : String(v))
+
+export function recipeToEditor(r: FullRecipe): EditorState {
+  return {
+    id: r.id,
+    title_vi: r.title_vi,
+    title_en: str(r.title_en),
+    description_vi: str(r.description_vi),
+    category: r.category,
+    product_type: r.product_type,
+    difficulty: r.difficulty,
+    contains_water: r.contains_water,
+    default_batch_g: str(r.default_batch_g),
+    ph_min: str(r.ph_min),
+    ph_max: str(r.ph_max),
+    estimated_shelf_life_months: str(r.estimated_shelf_life_months),
+    active_time_min: str(r.active_time_min),
+    cost_tier: str(r.cost_tier),
+    storage_vi: str(r.storage_vi),
+    skin_types: r.skin_types ?? [],
+    tag_ids: r.tags.map((t) => t.id),
+    equipment_ids: r.equipment.map((e) => e.id),
+    steps: r.steps.length ? r.steps.map((s) => s.text_vi) : [''],
+    phases: r.phases.map((p) => ({
+      key: p.code,
+      name_vi: p.name_vi,
+      temp_min: str(p.temp_min),
+      temp_max: str(p.temp_max),
+      items: p.items.map((i) => ({
+        key: String(i.id),
+        ingredient_id: i.ingredient.id,
+        percentage: str(i.percentage),
+        is_qs: i.is_qs,
+        is_optional: i.is_optional,
+        note: str(i.note),
+      })),
+    })),
+  }
+}
