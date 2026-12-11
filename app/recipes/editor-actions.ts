@@ -32,3 +32,19 @@ export async function changeStatusAction(form: FormData) {
     : { ok: form.get('status') === 'pending_review' ? 'Đã gửi duyệt. Điều hành viên sẽ xem xét công thức và các cảnh báo.' : 'Đã cập nhật trạng thái.' }
   redirect(`/recipes/${slug}?${new URLSearchParams(msg).toString()}`)
 }
+
+/** Tác giả: tạo phiên bản mới (bản sao, phiên bản + 1). Người khác: tạo bản phái sinh (phiên bản 1). */
+export async function forkRecipeAction(form: FormData) {
+  const slug = String(form.get('slug') ?? '')
+  const supabase = await createClient()
+  const { data: auth } = await supabase.auth.getUser()
+  if (!auth.user) redirect(`/login?next=/recipes/${slug}`)
+  const { data, error } = await supabase.rpc('fork_recipe', { p_id: String(form.get('id') ?? '') })
+  if (error) redirect(`/recipes/${slug}?${new URLSearchParams({ err: error.message }).toString()}`)
+  const res = data as { slug: string; existing: boolean }
+  revalidatePath('/my')
+  const ok = res.existing
+    ? 'Bạn đã có một bản đang soạn từ công thức này, mở lại bản đó.'
+    : 'Đã tạo bản sao ở trạng thái nháp. Sửa xong thì gửi duyệt; bản đang xuất bản vẫn giữ nguyên cho tới khi bản mới được duyệt.'
+  redirect(`/recipes/${res.slug}/edit?${new URLSearchParams({ ok }).toString()}`)
+}

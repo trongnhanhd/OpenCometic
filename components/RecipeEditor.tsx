@@ -13,10 +13,9 @@ type Props = {
   ingredients: (Option & { phase_hint: string | null; typical?: string })[]
   equipment: Option[]
   tags: Option[]
-  isPublished?: boolean
 }
 
-export default function RecipeEditor({ initial, ingredients, equipment, tags, isPublished }: Props) {
+export default function RecipeEditor({ initial, ingredients, equipment, tags }: Props) {
   const [s, setS] = useState<EditorState>(initial)
   const [error, setError] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
@@ -65,10 +64,6 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, is
 
   return (
     <form onSubmit={submit} className="editor">
-      {isPublished && (
-        <p className="notice">Công thức này đang được xuất bản. Lưu thay đổi sẽ tạo phiên bản mới và đưa công thức về trạng thái chờ duyệt.</p>
-      )}
-
       <fieldset>
         <legend>Thông tin chung</legend>
         <label>Tên công thức *<input required minLength={3} value={s.title_vi} onChange={(e) => set('title_vi', e.target.value)} /></label>

@@ -62,8 +62,13 @@ export type Recipe = {
   is_vegan: boolean | null
   requires_heating: boolean | null
   preservative_system: string[]
+  forked_from: string | null
+  superseded_by: string | null
+  is_new_version: boolean
   updated_at: string
 }
+/** Công thức liên quan: bản gốc (forked_from) hoặc phiên bản thay thế (superseded_by) */
+export type RelatedRecipe = { id: string; slug: string; title_vi: string; version: number; status: string; author_display: string }
 export type FullRecipe = Recipe & {
   phases: (Phase & { items: RecipeItem[] })[]
   steps: { step_no: number; text_vi: string }[]
@@ -71,6 +76,8 @@ export type FullRecipe = Recipe & {
   tags: { id: string; label_vi: string }[]
   warnings: Warning[]
   author_display: string
+  origin: RelatedRecipe | null
+  successor: RelatedRecipe | null
 }
 
 const RECIPE_SELECT = `*,
@@ -106,6 +113,22 @@ export async function loadRecipe(supabase: SupabaseClient, slug: string): Promis
     .or(orParts.join(','))
   if (wErr) throw new Error(wErr.message)
 
+  // Bản gốc và phiên bản thay thế (nếu người xem có quyền thấy)
+  const relatedIds = [r.forked_from, r.superseded_by].filter(Boolean) as string[]
+  const related = new Map<string, RelatedRecipe>()
+  if (relatedIds.length) {
+    const { data: rel } = await supabase
+      .from('recipes')
+      .select('id, slug, title_vi, version, status, author_name, author:profiles!recipes_author_id_fkey(display_name)')
+      .in('id', relatedIds)
+    for (const x of (rel ?? []) as any[]) {
+      related.set(x.id, {
+        id: x.id, slug: x.slug, title_vi: x.title_vi, version: x.version, status: x.status,
+        author_display: x.author?.display_name ?? x.author_name ?? 'Ẩn danh',
+      })
+    }
+  }
+
   const sevRank = { danger: 0, warning: 1, info: 2 } as Record<string, number>
   const {
     recipe_phases: _p,
@@ -125,6 +148,8 @@ export async function loadRecipe(supabase: SupabaseClient, slug: string): Promis
     tags: (recipe_tags ?? []).map((t: any) => t.tags).filter(Boolean),
     warnings: ((warnings ?? []) as Warning[]).sort((a, b) => sevRank[a.severity] - sevRank[b.severity]),
     author_display: author?.display_name ?? r.author_name ?? 'Ẩn danh',
+    origin: r.forked_from ? related.get(r.forked_from) ?? null : null,
+    successor: r.superseded_by ? related.get(r.superseded_by) ?? null : null,
   }
 }
 
@@ -169,13 +194,27 @@ export function toExport(r: FullRecipe, batchG?: number) {
     equipment: r.equipment.map((e) => e.name_vi),
     inci_label: r.inci_label,
     allergen_flags: r.allergen_flags,
+    derived_from: r.origin
+      ? {
+          relation: r.is_new_version ? 'previous_version' : 'fork',
+          slug: r.origin.slug,
+          version: r.origin.version,
+          title_vi: r.origin.title_vi,
+          author: r.origin.author_display,
+          url: `${SITE_URL}/recipes/${r.origin.slug}`,
+        }
+      : null,
+    superseded_by: r.successor ? { slug: r.successor.slug, version: r.successor.version, url: `${SITE_URL}/recipes/${r.successor.slug}` } : null,
     safety_warnings: r.warnings
-      .filter((w) => w.status === 'approved' || w.severity === 'danger')
+      // Đã duyệt, hoặc nguy hiểm do hệ thống/biên tập tạo và đang chờ duyệt (đề xuất của thành viên chưa duyệt không đưa vào file)
+      .filter((w) => w.status === 'approved' || (w.severity === 'danger' && w.created_by === null && w.status !== 'rejected'))
       .map((w) => ({ severity: w.severity, category: w.category, text_vi: w.text_vi, reviewed: w.status === 'approved' })),
     license: {
       spdx: 'CC-BY-SA-4.0',
       url: LICENSE_URL,
-      attribution: `"${r.title_vi}" – ${r.author_display}, OpenCosmetic (${SITE_URL}/recipes/${r.slug}), phiên bản ${r.version}`,
+      attribution:
+        `"${r.title_vi}" – ${r.author_display}, OpenCosmetic (${SITE_URL}/recipes/${r.slug}), phiên bản ${r.version}` +
+        (r.origin && !r.is_new_version ? `; phái sinh từ "${r.origin.title_vi}" – ${r.origin.author_display} (${SITE_URL}/recipes/${r.origin.slug})` : ''),
     },
     disclaimer_vi:
       'Công thức do cộng đồng chia sẻ, chưa qua kiểm nghiệm vi sinh hay độ ổn định. Tự chịu trách nhiệm khi làm và dùng; không bán sản phẩm khi chưa đáp ứng quy định mỹ phẩm hiện hành.',

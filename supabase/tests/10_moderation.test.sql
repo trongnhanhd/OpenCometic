@@ -61,7 +61,8 @@ select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000
 select tests.throws($$update public.profiles set role = 'admin' where id = auth.uid()$$, 'Chỉ quản trị viên', 'thành viên không tự nâng vai trò');
 select tests.throws($$select public.review_warning('wrn_i_almond','approved')$$, 'Chỉ điều hành viên', 'thành viên không duyệt cảnh báo');
 select tests.throws($$select public.set_recipe_status('rcp_sugar_scrub','published')$$, 'không có quyền', 'thành viên không xuất bản công thức người khác');
-with u as (update public.safety_warnings set status = 'approved' where id = 'wrn_i_almond' returning 1)
+select tests.throws($$update public.safety_warnings set status = 'approved' where id = 'wrn_i_almond'$$, 'permission denied', 'không đổi trạng thái cảnh báo trực tiếp qua API');
+with u as (update public.safety_warnings set text_vi = 'Thành viên sửa cảnh báo của người khác' where id = 'wrn_i_almond' returning 1)
 select tests.eq(count(*)::int, 0, 'RLS: thành viên sửa trực tiếp cảnh báo người khác không ảnh hưởng dòng nào') from u;
 
 insert into public.safety_warnings (scope, target_id, severity, category, text_vi, status)
@@ -74,7 +75,12 @@ reset role;
 set role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a1","role":"authenticated"}', false);
 select tests.throws($$select public.set_recipe_status('rcp_lip_balm','published')$$, 'Không thể xuất bản', 'admin cũng không xuất bản được khi còn cảnh báo nguy hiểm');
-select tests.throws($$update public.recipes set status = 'published' where id = 'rcp_lip_balm'$$, 'Không thể xuất bản', 'trigger chặn cả khi cập nhật trực tiếp');
+select tests.throws($$update public.recipes set status = 'published' where id = 'rcp_lip_balm'$$, 'permission denied', 'không đổi trạng thái công thức trực tiếp qua API, kể cả admin');
+reset role;
+select set_config('request.jwt.claims', '', false);
+select tests.throws($$update public.recipes set status = 'published' where id = 'rcp_lip_balm'$$, 'Không thể xuất bản', 'trigger chặn cả khi cập nhật bằng SQL');
+set role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a1","role":"authenticated"}', false);
 select tests.throws($$select public.set_recipe_status('rcp_sugar_scrub','published')$$, 'Không thể xuất bản', 'đề xuất nguy hiểm của thành viên cũng chặn xuất bản');
 select tests.eq((public.review_warning('wrn_i_almond', 'approved', 'đã đối chiếu')).status, 'approved', 'admin duyệt cảnh báo hạnh nhân');
 select tests.eq((public.set_recipe_status('rcp_lip_balm', 'published', null)).status, 'published', 'xuất bản được sau khi duyệt');
@@ -104,7 +110,8 @@ insert into public.ratings (recipe_id, stars) values ('rcp_lip_balm', 5);
 insert into public.ratings (recipe_id, stars) values ('rcp_lip_balm', 4) on conflict (recipe_id, user_id) do update set stars = excluded.stars;
 insert into public.recipe_makes (recipe_id, batch_g, note) values ('rcp_lip_balm', 30, 'ổn');
 select tests.throws($$insert into public.ratings (recipe_id, stars) values ('rcp_sugar_scrub', 6)$$, 'check', 'số sao phải từ 1 đến 5');
-select tests.throws($$update public.comments set status = 'hidden'$$, 'Chỉ điều hành viên', 'thành viên không tự ẩn/hiện bình luận');
+select tests.throws($$update public.comments set status = 'hidden'$$, 'permission denied', 'thành viên không tự ẩn/hiện bình luận');
+select tests.throws($$update public.comments set recipe_id = 'rcp_body_lotion'$$, 'permission denied', 'không chuyển bình luận sang công thức khác');
 select tests.eq((select rating_count from public.recipe_stats where recipe_id = 'rcp_lip_balm')::int, 1, 'mỗi người một đánh giá');
 select tests.eq((select avg_stars from public.recipe_stats where recipe_id = 'rcp_lip_balm'), 4.00::numeric, 'đánh giá được cập nhật');
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c2","role":"authenticated"}', false);
@@ -151,14 +158,8 @@ select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000
 select tests.throws(format($$select public.set_recipe_status(%L, 'published')$$, :'rid'), 'Không thể xuất bản', 'cảnh báo tự sinh chặn xuất bản');
 select public.review_warning(id, 'approved', null) from public.safety_warnings where target_id = :'rid';
 select tests.eq((public.set_recipe_status(:'rid', 'published', null)).status, 'published', 'xuất bản sau khi duyệt cảnh báo tự sinh');
-select tests.eq((public.save_recipe(jsonb_build_object('id', :'rid', 'title_vi', 'Xịt khoáng thử v2', 'category', 'face_care', 'product_type', 'leave_on',
-                   'contains_water', true, 'ph_min', 4.5, 'ph_max', 5.5, 'steps', jsonb_build_array('a'),
-                   'phases', jsonb_build_array(jsonb_build_object('code', 'A', 'items', jsonb_build_array(
-                      jsonb_build_object('ingredient_id', 'ing_aqua', 'percentage', 99.4, 'is_qs', true),
-                      jsonb_build_object('ingredient_id', 'ing_sodium_benzoate', 'percentage', 0.5),
-                      jsonb_build_object('ingredient_id', 'ing_potassium_sorbate', 'percentage', 0.1)))))) ->> 'version')::int,
-                2, 'sửa bản đã xuất bản thì tăng phiên bản');
-select tests.eq((select status from public.recipes where id = :'rid'), 'pending_review', 'và đưa về chờ duyệt');
+select tests.throws(format($$select public.save_recipe(jsonb_build_object('id', %L, 'title_vi', 'abc', 'category', 'other', 'product_type', 'leave_on'))$$, :'rid'),
+                    'không sửa trực tiếp', 'bản đã xuất bản không sửa trực tiếp, kể cả admin');
 reset role;
 
 select tests.ok((select count(*) from public.moderation_events) >= 8, 'mọi lần chuyển trạng thái được ghi vào moderation_events');

@@ -8,7 +8,7 @@ import {
 } from '@/lib/labels'
 import Warnings from '@/components/Warnings'
 import BatchCalculator from './BatchCalculator'
-import { changeStatusAction } from '../editor-actions'
+import { changeStatusAction, forkRecipeAction } from '../editor-actions'
 import { addComment, deleteComment, logMake, moderateComment, proposeWarning, rate } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -46,13 +46,14 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       .eq('recipe_id', r.id)
       .order('created_at', { ascending: false })
       .limit(10),
-    r.status !== 'published' ? supabase.rpc('recipe_publish_blockers', { p_recipe_id: r.id }) : Promise.resolve({ data: [] }),
+    !['published', 'archived'].includes(r.status) ? supabase.rpc('recipe_publish_blockers', { p_recipe_id: r.id }) : Promise.resolve({ data: [] }),
   ])
 
   const published = r.status === 'published'
+  const archived = r.status === 'archived'
   const isAuthor = !!user && r.author_id === user.id
   const canEdit = isStaff || (isAuthor && ['draft', 'rejected'].includes(r.status))
-  const showChecks = !published && (isAuthor || isStaff)
+  const showChecks = !published && !archived && (isAuthor || isStaff)
   const { data: checks } = showChecks
     ? await supabase.rpc('validate_recipe', { p_recipe_id: r.id })
     : { data: [] }
@@ -82,7 +83,18 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
     <article>
       <p className="small"><Link href="/">← Tất cả công thức</Link></p>
 
-      {!published && (
+      {archived && (
+        <div className="notice" style={{ marginBottom: '1rem' }}>
+          <strong>Đây là phiên bản cũ (phiên bản {r.version}).</strong>{' '}
+          {r.successor ? (
+            <>Đã có <Link href={`/recipes/${r.successor.slug}`}>phiên bản {r.successor.version}</Link>. Hãy dùng bản mới nhất khi làm.</>
+          ) : (
+            <>Công thức này đã được lưu trữ và không còn được khuyến nghị.</>
+          )}
+        </div>
+      )}
+
+      {!published && !archived && (
         <div className="notice" style={{ marginBottom: '1rem' }}>
           <strong>Trạng thái: {label(RECIPE_STATUS, r.status)}.</strong> Chỉ tác giả và điều hành viên thấy trang này.
           {(blockers as string[] | null)?.length ? (
@@ -134,8 +146,19 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           )}
         </div>
       )}
-      {published && isStaff && (
-        <p className="small no-print"><Link href={`/recipes/${r.slug}/edit`}>Sửa công thức (tạo phiên bản mới, cần duyệt lại)</Link></p>
+      {published && user && (
+        <form action={forkRecipeAction} className="small no-print row" style={{ margin: '0 0 1rem' }}>
+          <input type="hidden" name="id" value={r.id} />
+          <input type="hidden" name="slug" value={r.slug} />
+          <button className="btn secondary small" type="submit">
+            {isAuthor ? `Tạo phiên bản mới (phiên bản ${r.version + 1})` : 'Tạo bản phái sinh'}
+          </button>
+          <span className="muted">
+            {isAuthor
+              ? 'Công thức đã xuất bản không sửa trực tiếp. Bản sao được duyệt lại rồi mới thay bản hiện tại.'
+              : 'Sao chép công thức thành bản nháp của bạn, tự ghi nguồn bản gốc theo CC BY-SA.'}
+          </span>
+        </form>
       )}
 
       {sp.ok && <p className="ok">{sp.ok}</p>}
@@ -143,6 +166,14 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
 
       <h1>{r.title_vi}</h1>
       {r.title_en && <div className="muted">{r.title_en}</div>}
+      {r.origin && (
+        <div className="muted small">
+          {r.is_new_version ? `Phiên bản ${r.version}, thay cho ` : 'Bản phái sinh của '}
+          <Link href={`/recipes/${r.origin.slug}`}>
+            {r.is_new_version ? `phiên bản ${r.origin.version}` : `“${r.origin.title_vi}” – ${r.origin.author_display}`}
+          </Link>
+        </div>
+      )}
       <div className="chips">
         <span className="chip">{label(CATEGORY, r.category)}</span>
         <span className="chip">{label(DIFFICULTY, r.difficulty)}</span>
@@ -202,7 +233,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             cho mục đích thương mại, miễn là ghi nguồn và chia sẻ bản phái sinh theo cùng giấy phép.{' '}
             <a href={LICENSE_URL} rel="license">Xem giấy phép</a>
             <div className="muted" style={{ marginTop: '0.4rem' }}>
-              Ghi nguồn: “{r.title_vi}” – {r.author_display}, OpenCosmetic, phiên bản {r.version}.
+              Ghi nguồn: “{r.title_vi}” – {r.author_display}, OpenCosmetic, phiên bản {r.version}
+              {r.origin && !r.is_new_version && <>; phái sinh từ “{r.origin.title_vi}” – {r.origin.author_display}</>}.
             </div>
           </div>
         </aside>

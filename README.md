@@ -27,7 +27,8 @@ Tài liệu: [Kiến trúc](docs/ARCHITECTURE.md) · [Lộ trình phát triển]
 ### Quy tắc kiểm duyệt (được cơ sở dữ liệu tự thi hành)
 
 - Mọi cảnh báo mới đều vào trạng thái `pending_review`, kể cả khi quản trị viên tạo. Không có đường tự động duyệt.
-- Chỉ `moderator` và `admin` được duyệt. Người tạo cảnh báo không thể tự duyệt cảnh báo của mình.
+- Chỉ `moderator` và `admin` được duyệt. Người tạo cảnh báo không thể tự duyệt cảnh báo của mình, tác giả không tự duyệt cảnh báo hay tự xuất bản công thức của mình (cần ít nhất hai người có vai trò điều hành).
+- Bảng `recipes` chỉ ghi được qua các hàm `save_recipe`, `fork_recipe`, `set_recipe_status`; khi chuyển sang `published`, trigger chạy lại `validate_recipe` và đòi cảnh báo bảo quản đã duyệt cho công thức có nước.
 - Sửa nội dung một cảnh báo đã duyệt sẽ đưa nó về `pending_review`.
 - Trigger `recipes_guard` chặn chuyển công thức sang `published` khi `recipe_publish_blockers()` còn phần tử, kể cả khi sửa thẳng bằng SQL.
   Cảnh báo bị chặn gồm cảnh báo `danger` gắn với công thức hoặc với nguyên liệu trong công thức, đang ở `pending_review` hoặc `needs_changes`.
@@ -54,7 +55,7 @@ Chuyển từ `data/tools/build_seed.py` vào cơ sở dữ liệu. Lỗi chặn
 
 Khi gửi duyệt một công thức có nước, hệ thống tự thêm cảnh báo bảo quản mức “Nguy hiểm” (nếu chưa có), nên công thức chỉ xuất bản được sau khi cảnh báo này được duyệt.
 Nhãn INCI, dị ứng, thuần chay, hệ bảo quản và các tag tự động được tính lại mỗi lần lưu (`refresh_recipe_derived`), cho kết quả trùng với `build_seed.py` trên 8 công thức mẫu.
-Điều hành viên sửa một công thức đã xuất bản thì phiên bản tăng lên và công thức quay về chờ duyệt.
+Công thức đã xuất bản không sửa trực tiếp. Tác giả bấm “Tạo phiên bản mới”: hệ thống tạo bản sao nháp với phiên bản + 1; khi bản đó được duyệt và xuất bản, bản cũ chuyển sang “Lưu trữ” (vẫn xem được) và trỏ tới bản mới. Người khác bấm “Tạo bản phái sinh”: bản sao thuộc về họ, phiên bản 1, tự ghi nguồn bản gốc theo CC BY-SA.
 
 ### Phân quyền
 
@@ -167,7 +168,7 @@ DATABASE_URL=postgresql://postgres:postgres@localhost:5432/oc_test scripts/test-
 ```
 
 Script chạy toàn bộ migration, nạp seed hai lần (kiểm tra chạy lại được), rồi chạy `supabase/tests/*.test.sql`:
-gần 60 kiểm thử cho chặn xuất bản, cấm tự duyệt, RLS của khách/thành viên/điều hành viên, cộng đồng và soạn công thức.
+gần 100 kiểm thử cho chặn xuất bản, cấm tự duyệt, RLS của khách/thành viên/điều hành viên, cộng đồng và soạn công thức.
 GitHub Actions (`.github/workflows/ci.yml`) chạy kiểm thử này cùng kiểm tra kiểu, build và kiểm tra bộ dữ liệu ở mỗi lần push và pull request.
 
 ## 7. Việc nên làm tiếp
@@ -175,7 +176,7 @@ GitHub Actions (`.github/workflows/ci.yml`) chạy kiểm thử này cùng kiể
 Xem đầy đủ trong [docs/ROADMAP.md](docs/ROADMAP.md). Một số việc gần nhất:
 
 - Trang quản lý thư viện nguyên liệu và giới hạn pháp lý cho quản trị viên (hiện sửa qua Supabase Table Editor).
-- Phái sinh công thức theo CC BY-SA (`recipe_forks`) và lịch sử phiên bản.
+- Cây phái sinh và so sánh thay đổi giữa các phiên bản.
 - Chống spam: giới hạn tần suất bình luận, CAPTCHA khi đăng ký (Supabase hỗ trợ hCaptcha/Turnstile).
 - Đồng bộ công thức đã xuất bản ra một repo GitHub để mọi người gửi đề xuất sửa bằng pull request.
 - Nếu cần thảo luận rộng ngoài trang công thức, gắn thêm Discourse.

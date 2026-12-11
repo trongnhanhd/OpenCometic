@@ -17,7 +17,8 @@ Một cộng đồng nguồn mở nơi mọi người **xem, tải về và tự
 | # | Nguyên tắc | Hệ quả kỹ thuật |
 |---|---|---|
 | N1 | Quy tắc an toàn phải do **cơ sở dữ liệu** thi hành, không chỉ giao diện | Trigger, hàm `security definer`, Row Level Security. Giao diện chỉ phản ánh lại |
-| N2 | Không có đường tự động duyệt | Mọi cảnh báo mới vào `pending_review`; người tạo không tự duyệt; sửa nội dung thì duyệt lại |
+| N2 | Không có đường tự động duyệt | Mọi cảnh báo mới vào `pending_review`; người tạo không tự duyệt; tác giả không tự duyệt cảnh báo hay tự xuất bản công thức của mình; sửa nội dung thì duyệt lại |
+| N2b | Bản đã xuất bản là bất biến | Không sửa trực tiếp; thay đổi đi qua bản sao (`fork_recipe`): phiên bản mới của tác giả thay bản cũ khi được duyệt, bản cũ chuyển `archived` |
 | N3 | Không giấu rủi ro | Cảnh báo “Nguy hiểm” chờ duyệt vẫn hiển thị kèm nhãn |
 | N4 | Mọi thay đổi trạng thái đều truy vết được | Bảng `moderation_events` |
 | N5 | Dữ liệu là nguồn mở, ứng dụng là một cách hiển thị | Bộ dữ liệu gốc trong `data/`, xuất JSON đầy đủ qua `/api/export` |
