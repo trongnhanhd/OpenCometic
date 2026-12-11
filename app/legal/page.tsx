@@ -6,7 +6,10 @@ import {
   analyzeFormula,
   catalogKeys,
   CATALOG_FN_VI,
+  EU_SCOPE_VI,
   type CatalogEntry,
+  type EuEval,
+  type EuRule,
   fmtPct,
   parseFormula,
   type AnalysisResult,
@@ -77,7 +80,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
   let regionsPicked: LegalRegion[] = []
   if (isPremium && text.trim()) {
     const lines = parseFormula(text)
-    const [ings, lims, guides, effects, cov, cat] = await Promise.all([
+    const [ings, lims, guides, effects, cov, cat, euLinks] = await Promise.all([
       supabase
         .from('ingredients')
         .select('id, name_vi, name_en, inci_name, is_blend, functions, phase_hint, typical_use_min, typical_use_max, allergens')
@@ -90,7 +93,20 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
         .from('inci_catalog')
         .select('inci_key, inci_name, cas, functions, eu_annex_refs, is_fragrance_allergen, popularity_rank')
         .in('inci_key', catalogKeys(lines)),
+      supabase.from('inci_catalog_eu_links').select('inci_key, annex, ref').in('inci_key', catalogKeys(lines)),
     ])
+    const [links, catRows] = [euLinks.data ?? [], (cat.data ?? []) as CatalogEntry[]]
+    const refs = [...new Set(links.map((l) => l.ref))]
+    const entries = refs.length
+      ? (((await supabase.from('inci_eu_annex_entries').select('*').in('ref', refs)).data ?? []) as EuRule[])
+      : []
+    const catalog = catRows.map((c) => ({
+      ...c,
+      eu: links
+        .filter((l) => l.inci_key === c.inci_key)
+        .flatMap((l) => entries.filter((e) => e.annex === l.annex && e.ref === l.ref))
+        .map((e) => ({ ...e, max_pct: e.max_pct === null ? null : Number(e.max_pct) })),
+    }))
     inciById = new Map(((ings.data ?? []) as AnalyzeIngredient[]).map((i) => [i.id, i.inci_name]))
     regionsPicked = regions.filter((g) => kv.includes(g.code))
     result = analyzeFormula({
@@ -103,7 +119,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
       regions: regionsPicked,
       productType,
       ph,
-      catalog: (cat.data ?? []) as CatalogEntry[],
+      catalog,
     })
   }
   const nameOf = (id: string) => inciById.get(id) ?? id.replace(/^ing_/, '').replace(/_/g, ' ')
@@ -302,7 +318,8 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
               <h3>Nhận diện qua danh mục INCI</h3>
               <p className="muted small">
                 Các thành phần dưới đây chưa có trong thư viện biên tập nên chưa có giới hạn theo khu vực và khoảng dùng tối ưu. Chức năng và
-                tham chiếu phụ lục theo CosIng (Ủy ban châu Âu); hãy đối chiếu văn bản gốc của khu vực bán.
+                quy định EU theo các Phụ lục II–VI trên CosIng (Ủy ban châu Âu, cập nhật 13/10/2026), giữ nguyên tiếng Anh ở phần dạng
+                sản phẩm và điều kiện; khu vực khác EU hãy đối chiếu văn bản gốc.
               </p>
               <div className="table-wrap">
                 <table className="small">
@@ -324,11 +341,28 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
                         <td>{fmtPct(c.line.pct)}</td>
                         <td>{c.entry.functions.map((f) => CATALOG_FN_VI[f] ?? f).join(', ') || '–'}</td>
                         <td>
-                          {c.entry.eu_annex_refs && <div>EU: có hạn chế, phụ lục {c.entry.eu_annex_refs.replace(/ and /g, ', ')}</div>}
+                          {c.eu.map((x) => (
+                            <div key={`${x.rule.annex}/${x.rule.ref}${x.rule.part}`} style={{ marginBottom: 4 }}>
+                              <span className={`verdict ${EU_CLS[x.status]}`}>{EU_LABEL[x.status]}</span>{' '}
+                              Phụ lục {x.rule.annex}/{x.rule.ref}
+                              {x.rule.part && ` (${x.rule.part})`}
+                              {x.rule.annex === 'II' ? (
+                                <>: {x.rule.substance}</>
+                              ) : (
+                                <>
+                                  {x.rule.max_pct !== null ? <>: tối đa {fmtPct(x.rule.max_pct)}{x.rule.basis === 'as_acid' && ' (tính theo axit)'}</> : x.rule.max_text ? <>: {x.rule.max_text}</> : null}
+                                  {' · '}
+                                  {x.rule.scope === 'specific' || x.rule.scope === 'other' ? (x.rule.product_types ?? EU_SCOPE_VI[x.rule.scope]) : EU_SCOPE_VI[x.rule.scope]}
+                                  {x.status === 'purpose' && ' · chỉ áp khi dùng làm chất bảo quản'}
+                                  {x.rule.other_text && <div className="muted">{x.rule.other_text.slice(0, 300)}</div>}
+                                </>
+                              )}
+                            </div>
+                          ))}
                           {c.entry.is_fragrance_allergen && (
                             <div>{c.allergenLabel ? 'Dị ứng hương liệu: phải ghi tên trên nhãn tại EU' : 'Dị ứng hương liệu: dưới ngưỡng ghi nhãn EU'}</div>
                           )}
-                          {!c.entry.eu_annex_refs && !c.entry.is_fragrance_allergen && <span className="muted">CosIng không ghi hạn chế</span>}
+                          {c.eu.length === 0 && !c.entry.is_fragrance_allergen && <span className="muted">Không thuộc Phụ lục II–VI của EU</span>}
                         </td>
                       </tr>
                     ))}
@@ -384,6 +418,9 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
     </>
   )
 }
+
+const EU_LABEL: Record<EuEval['status'], string> = { ok: 'Đạt', exceeds: 'Vượt', not_allowed: 'Không được phép', info: 'Điều kiện', purpose: 'Bảo quản', prohibited: 'Cấm' }
+const EU_CLS: Record<EuEval['status'], string> = { ok: 'pass', exceeds: 'fail', not_allowed: 'fail', info: 'info', purpose: 'info', prohibited: 'warn' }
 
 function hostOf(u: string) {
   try {

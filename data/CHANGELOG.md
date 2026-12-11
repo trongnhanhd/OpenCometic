@@ -18,3 +18,8 @@
 
 ## v1.3.0 – 2026-12-11
 - Thêm danh mục INCI tham chiếu `catalog/inci_catalog.csv`: 1000 chất phổ biến nhất, xếp theo số sản phẩm trên Open Beauty Facts, chức năng và phụ lục theo CosIng, đánh dấu 23 chất dị ứng hương liệu phải ghi nhãn ở EU. Giấy phép ODbL.
+
+## v1.4.0 – 2026-12-11
+- Thêm `catalog/eu_annex_entries.csv`: 810 mục Phụ lục II–VI của EU (CosIng, cập nhật 13/10/2026) với mức tối đa, dạng sản phẩm, điều kiện và cảnh báo.
+- Danh mục INCI thêm 1016 chất bị quản lý ở EU ngoài top 1000 (tổng 2016) và cột `origin`.
+- Chất gây dị ứng hương liệu phải ghi nhãn mở rộng theo Phụ lục III / Quy định (EU) 2023/1545.
