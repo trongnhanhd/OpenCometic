@@ -10,6 +10,8 @@ import ServiceWorker from '@/components/ServiceWorker'
 import ThemeToggle from '@/components/ThemeToggle'
 import NavMenus from '@/components/NavMenus'
 import Icon, { ICON_FONT_URL } from '@/components/Icon'
+import NavLink from '@/components/NavLink'
+import { LogoSvg } from '@/lib/brand-icon'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -23,18 +25,22 @@ const playfair = Playfair_Display({ subsets: ['latin', 'vietnamese'], weight: ['
 const raleway = Raleway({ subsets: ['latin', 'vietnamese'], weight: ['400', '500', '600', '700'], variable: '--font-raleway', display: 'swap' })
 const redHatMono = Red_Hat_Mono({ subsets: ['latin'], weight: ['500'], variable: '--font-redhat-mono', display: 'swap' })
 
+// Logo theo bộ nhận diện: ô vuông bo góc chứa biểu tượng, tên Playfair và dòng phụ nhỏ
 function Logo() {
   return (
     <Link href="/" className="logo brand" aria-label="Open Cosmetic, về trang chủ">
-      <span className="logo-mark"><Icon name="science" /></span>
-      <span className="logo-word">Open<span>Cosmetic</span></span>
+      <span className="logo-mark"><LogoSvg size="100%" className="logo-svg" /></span>
+      <span className="logo-text">
+        <span className="logo-word">Open Cosmetic</span>
+        <span className="logo-sub">Công thức mỹ phẩm mở</span>
+      </span>
     </Link>
   )
 }
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#006B4E' },
+    { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
     { media: '(prefers-color-scheme: dark)', color: '#0F1512' },
   ],
 }
@@ -61,10 +67,10 @@ async function Nav() {
       </details>
       <nav className="site-nav" aria-label="Điều hướng chính">
         <div className="nav-main">
-          <Link href="/">Công thức</Link>
-          <Link href="/ingredients">Nguyên liệu</Link>
-          <Link href="/community">Cộng đồng</Link>
-          <Link href="/suppliers">Nơi mua</Link>
+          <NavLink href="/">Công thức</NavLink>
+          <NavLink href="/ingredients">Nguyên liệu</NavLink>
+          <NavLink href="/community">Cộng đồng</NavLink>
+          <NavLink href="/suppliers">Nơi mua</NavLink>
           <details className="nav-drop" data-menu>
             <summary>Khám phá</summary>
             <div className="nav-panel">
@@ -83,9 +89,10 @@ async function Nav() {
           </details>
         </div>
         <div className="nav-user">
+          <span className="nav-theme"><ThemeToggle compact /></span>
           {user ? (
             <>
-              <Link className="btn small" href="/recipes/new"><Icon name="add_circle" /> Đăng công thức</Link>
+              <Link className="btn pill" href="/recipes/new"><Icon name="add_circle" /> Đăng công thức</Link>
               <Link className="nav-icon" href="/notifications" aria-label={unread ? `Thông báo, ${unread} chưa đọc` : 'Thông báo'} title="Thông báo">
                 <Icon name="notifications" />{unread > 0 && <span className="count-badge">{unread > 99 ? '99+' : unread}</span>}
                 <span className="nav-mobile-label">Thông báo</span>
@@ -116,9 +123,19 @@ async function Nav() {
               </details>
             </>
           ) : (
-            <Link className="btn small" href="/login">Đăng nhập</Link>
+            <Link className="btn pill" href="/login">Đăng nhập</Link>
           )}
         </div>
+      </nav>
+      <nav className="tab-bar" aria-label="Điều hướng nhanh">
+        <NavLink href="/"><Icon name="science" /><span>Công thức</span></NavLink>
+        <NavLink href="/ingredients"><Icon name="biotech" /><span>Nguyên liệu</span></NavLink>
+        <NavLink href="/community"><Icon name="groups" /><span>Cộng đồng</span></NavLink>
+        {user ? (
+          <NavLink href="/my"><Icon name="person" /><span>Của tôi</span></NavLink>
+        ) : (
+          <NavLink href="/suppliers"><Icon name="storefront" /><span>Nơi mua</span></NavLink>
+        )}
       </nav>
     </>
   )
