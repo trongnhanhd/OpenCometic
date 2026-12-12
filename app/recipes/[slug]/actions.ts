@@ -112,13 +112,16 @@ export async function logMake(form: FormData) {
   const slug = str(form, 'slug')
   const { supabase, user } = await requireUser(slug)
   const batch = Number(str(form, 'batch_g'))
+  const phRaw = str(form, 'ph_measured').replace(',', '.')
+  const ph = Number(phRaw)
   const { error } = await supabase.from('recipe_makes').insert({
     recipe_id: str(form, 'recipe_id'),
     user_id: user.id,
     batch_g: batch > 0 ? batch : null,
+    ph_measured: phRaw && Number.isFinite(ph) && ph >= 0 && ph <= 14 ? ph : null,
     note: str(form, 'note') || null,
   })
-  await back(slug, error ? { err: `Không lưu được: ${error.message}` } : { ok: 'Cảm ơn bạn đã chia sẻ mẻ làm thử!' })
+  await back(slug, error ? { err: `Không lưu được: ${error.message}` } : { ok: 'Cảm ơn bạn đã chia sẻ mẻ làm thử! Ghi tiếp nhật ký sau 1, 4, 12 tuần ở trang Nhật ký mẻ.' })
 }
 
 export async function proposeWarning(form: FormData) {
