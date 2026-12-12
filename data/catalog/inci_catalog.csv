@@ -2713,3 +2713,46 @@ popularity_rank,inci_name,cas,einecs,cosing_ref,functions,eu_annex_refs,is_fragr
 2712,VANILLA TAHITENSIS FRUIT EXTRACT,94167-14-3,303-413-7,60040,skin-conditioning,,f,4,popular
 2713,VERBENA OFFICINALIS LEAF EXTRACT,84961-67-1,284-657-0,60047,masking;skin-conditioning,,f,4,popular
 2714,VITIS VINIFERA FRUIT WATER,85594-37-2 / 84929-27-1,287-896-9 / 284-511-6,60117,skin-conditioning,,f,4,popular
+2715,DIMETHYL MEA,108-01-0,203-542-8,33479,buffering,,f,4,popular
+2716,TBHQ,1948-33-0,217-752-2,60073,antioxidant;masking;perfuming,,f,16,popular
+2717,ETHYL OLEATE,111-62-6,203-889-5,76076,emollient;perfuming,,f,11,popular
+2718,ETHYL LINOLEATE,544-35-4,208-868-4,76066,emollient;perfuming,,f,9,popular
+2719,TRICAPRYLIN,538-23-8,208-686-5,80302,masking;perfuming;skin-conditioning,,f,7,popular
+2720,ETHYL PALMITATE,628-97-7,211-064-6,76078,emollient;perfuming,,f,4,popular
+2721,ETHYL STEARATE,111-61-5,203-887-4,33849,emollient;perfuming,,f,4,popular
+2722,C11-15 PARETH-40,173244-48-9,,31761,cleansing;surfactant,,f,5,popular
+2723,DECETH-8,26183-52-8,,75499,emulsifying;surfactant,,f,5,popular
+2724,TRIDECETH-8,24938-91-8 / 69011-36-5,*607-463-3 / 500-241-6,80334,emulsifying;surfactant,,f,5,popular
+2725,LAURETH-8,9002-92-0 / 3055-98-9,,76966,emulsifying;surfactant,,f,4,popular
+2726,CETEARETH-50,68439-49-6,,75122,cleansing;emulsifying;surfactant,,f,4,popular
+2727,C20-40 PARETH-10,246538-83-0,,74691,emulsifying;surfactant,,f,4,popular
+2728,C9-11 PARETH-8,68439-46-3,,74874,emulsifying;surfactant,,f,4,popular
+2729,LAURETH-4 CARBOXYLIC ACID,27306-90-7,,76954,surfactant,,f,5,popular
+2730,C12-20 ACID PEG-8 ESTER,68908-68-9,,74657,emulsifying;surfactant,,f,4,popular
+2731,PEG-240,25322-68-3,,78123,humectant;solvent,,f,4,popular
+2732,POLYQUATERNIUM-81,,,83948,cleansing;emulsifying;hair-conditioning,,f,5,popular
+2733,POLYQUATERNIUM-70,,,82771,hair-conditioning,,f,4,popular
+2734,POLYQUATERNIUM-76,,,83941,antistatic;film-forming;hair-conditioning;hair-fixing,,f,4,popular
+2735,QUATERNIUM-33,72102-40-0 / 86221-07-0,276-339-5,79247,antistatic;hair-conditioning,,f,4,popular
+2736,SILICONE QUATERNIUM-16,,,58522,hair-conditioning;skin-conditioning,,f,4,popular
+2737,PG-AMODIMETHICONE,,,59183,hair-conditioning,,f,4,popular
+2738,TRIMETHYLSILOXYAMODIMETHICONE,,,59865,hair-conditioning,,f,4,popular
+2739,GLUCONAMIDO AMODIMETHICONE,851635-19-3,,91903,film-forming;hair-conditioning,,f,4,popular
+2740,POLYSILICONE-29,,,93068,hair-conditioning,,f,4,popular
+2741,C18-22 HYDROXYALKYL HYDROXYPROPYL GUAR,,,54904,hair-conditioning;skin-conditioning,,f,5,popular
+2742,AMYLOPECTIN,9037-22-3,232-911-6,74454,binding;viscosity-controlling,,f,4,popular
+2743,OXIDIZED STARCH ACETATE,68187-08-6,614-359-1,92008,skin-conditioning,,f,6,popular
+2744,C30-45 OLEFIN,222400-22-8,,32277,skin-conditioning,,f,4,popular
+2745,DI-C20-40 ALKYL DIMER DILINOLEATE,,,55831,skin-conditioning;viscosity-controlling,,f,4,popular
+2746,DISTEARETH-75 IPDI,53533-75-8,,55973,viscosity-controlling,,f,5,popular
+2747,ETHYLENE DISTEARAMIDE,110-30-5,203-755-6/931-299-4,33859,viscosity-controlling,,f,5,popular
+2748,GLUCONIC ACID,526-95-4,208-401-4,34008,chelating;perfuming,,f,4,popular
+2749,METHYL LACTATE,27871-49-4 / 547-64-8,248-704-9 / 208-930-0,58107,flavouring;perfuming;solvent,,f,4,popular
+2750,GALLYL GLUCOSIDE,,,86705,antioxidant;skin-conditioning,,f,5,popular
+2751,SODIUM LINOLEATE,822-17-3,212-491-0,79699,cleansing;emulsifying;surfactant;viscosity-controlling,,f,5,popular
+2752,TRISODIUM SULFOSUCCINATE,13419-59-5,236-524-3,59895,buffering;chelating;hydrotrope;surfactant,,f,5,popular
+2753,SODIUM POLYSTYRENE SULFONATE,9080-79-9 / 62744-35-8,- / -,80004,emulsion-stabilising;film-forming;gel-forming;surfactant;viscosity-controlling,,f,5,popular
+2754,ALUMINUM GLYCINATE,13682-92-3 / 41354-48-7,237-193-8 / -,31670,astringent;buffering,,f,5,popular
+2755,ISOSTEAROYL HYDROLYZED SILK,,,57670,skin-conditioning,,f,4,popular
+2756,METHYL DI-T-BUTYL HYDROXYHYDROCINNAMATE,6386-38-5,228-985-4,58042,antioxidant;perfuming,,f,8,popular
+2757,TRIS-BHT MESITYLENE,1709-70-2,216-971-0,83910,antioxidant,,f,4,popular
