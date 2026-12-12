@@ -9,6 +9,8 @@ import ShareButtons from '@/components/ShareButtons'
 import ReportButton from '@/components/ReportButton'
 import { loadHelpful } from '@/lib/helpful'
 import { CHECK_SELECT, checkSummary, type MakeCheck, type Stability } from '@/lib/batches'
+import { PHOTO_SELECT, signPhotos, type Photo } from '@/lib/photos'
+import { deletePhoto, moderatePhotoAction, uploadPhoto } from './photo-actions'
 import { SITE_URL } from '@/lib/supabase/env'
 import {
   CATEGORY, COST, DIFFICULTY, EXCLUSIVE_LICENSE_NAME, LICENSE_NAME, LICENSE_URL, PREMIUM_LICENSE_NAME, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, SKIN_TYPE, WARNING_CATEGORY, label,
@@ -151,6 +153,10 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
     makeList.length ? supabase.from('make_checks').select(CHECK_SELECT).in('make_id', makeList.map((m) => m.id)).order('week', { ascending: false }) : Promise.resolve({ data: [] }),
   ])
   const stability = (stabData ?? null) as Stability | null
+  const { data: photoData } = await supabase.from('recipe_photos').select(PHOTO_SELECT).eq('recipe_id', r.id).order('created_at', { ascending: false }).limit(60)
+  const photos = (photoData ?? []) as unknown as Photo[]
+  const photoUrls = await signPhotos(supabase, photos.map((p) => p.path))
+  const myMakes = user ? makeList.filter((m) => m.user_id === user.id) : []
   const latestCheck = new Map<number, MakeCheck>()
   for (const c of (makeCheckData ?? []) as MakeCheck[]) if (!latestCheck.has(c.make_id)) latestCheck.set(c.make_id, c)
   const makers = new Set(((makerData ?? []) as { user_id: string }[]).map((m) => m.user_id))
@@ -557,6 +563,67 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       </div>
 
       {forkTree && <ForkTree tree={forkTree} currentId={r.id} currentSlug={r.slug} />}
+
+      {(photos.length > 0 || (published && user)) && (
+        <section id="anh">
+          <h2>Ảnh thành phẩm</h2>
+          {photos.length === 0 && <p className="muted small">Chưa có ảnh. Làm thử rồi chia sẻ ảnh thành phẩm của bạn nhé.</p>}
+          <div className="photo-grid">
+            {photos.map((p) => {
+              const url = photoUrls.get(p.path)
+              return (
+                <figure key={p.id} className={`photo${p.status !== 'visible' ? ' pending' : ''}`}>
+                  {url ? (
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={url} alt={p.caption ?? `Ảnh ${r.title_vi}`} loading="lazy" />
+                    </a>
+                  ) : (
+                    <div className="photo-missing small muted">Không tải được ảnh</div>
+                  )}
+                  <figcaption className="small">
+                    {p.caption && <>{p.caption} · </>}
+                    <UserLink id={p.user_id} name={p.author?.display_name} />
+                    {p.status === 'pending' && <> · <strong>chờ duyệt</strong></>}
+                    {p.status === 'hidden' && <> · <strong>đã ẩn</strong></>}
+                  </figcaption>
+                  <div className="row-actions small">
+                    {(user?.id === p.user_id || isStaff) && (
+                      <form action={deletePhoto}><input type="hidden" name="slug" value={r.slug} /><input type="hidden" name="id" value={p.id} /><button className="linkish" type="submit">Xoá</button></form>
+                    )}
+                    {isStaff && p.status !== 'visible' && (
+                      <form action={moderatePhotoAction}><input type="hidden" name="slug" value={r.slug} /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="status" value="visible" /><button className="linkish" type="submit">Duyệt</button></form>
+                    )}
+                    {isStaff && p.status === 'visible' && (
+                      <form action={moderatePhotoAction}><input type="hidden" name="slug" value={r.slug} /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="status" value="hidden" /><button className="linkish" type="submit">Ẩn</button></form>
+                    )}
+                    {user && user.id !== p.user_id && p.status === 'visible' && <ReportButton type="photo" id={p.id} back={`/recipes/${r.slug}#anh`} />}
+                  </div>
+                </figure>
+              )
+            })}
+          </div>
+          {published && user && (
+            <details className="no-print" style={{ marginTop: '0.6rem' }}>
+              <summary>Đăng ảnh thành phẩm</summary>
+              <form action={uploadPhoto} className="card stack small" style={{ maxWidth: '32rem', marginTop: '0.4rem' }}>
+                <input type="hidden" name="slug" value={r.slug} />
+                <input type="hidden" name="recipe_id" value={r.id} />
+                <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required />
+                <input name="caption" maxLength={300} placeholder="Chú thích (không bắt buộc)" />
+                {myMakes.length > 0 && (
+                  <select name="make_id" defaultValue="">
+                    <option value="">Không gắn với mẻ nào</option>
+                    {myMakes.map((m) => <option key={m.id} value={m.id}>Mẻ ngày {m.made_on}{m.batch_g ? `, ${m.batch_g} g` : ''}</option>)}
+                  </select>
+                )}
+                <p className="muted" style={{ margin: 0 }}>JPEG, PNG hoặc WebP, tối đa 3 MB. Ảnh hiện công khai sau khi điều hành viên duyệt. Không đăng ảnh có khuôn mặt hay thông tin cá nhân của người khác.</p>
+                <div><button className="btn small-btn" type="submit">Tải ảnh lên</button></div>
+              </form>
+            </details>
+          )}
+        </section>
+      )}
 
       <section id="cong-dong">
         <h2>Cộng đồng</h2>

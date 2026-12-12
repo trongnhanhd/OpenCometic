@@ -64,8 +64,8 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 | ✅ | Thông báo trong trang: công thức / cảnh báo / bài / đánh giá được duyệt, trả về, ẩn; bình luận, trả lời, đánh giá mới; báo cáo đã xử lý | M | Migration `20261212120000_notifications_profiles.sql`, trang `/notifications`; email làm khi có SMTP riêng |
 | ✅ | Hồ sơ công khai: công thức đã đăng, mẻ đã làm, số đánh giá, huy hiệu đóng góp, giới thiệu ngắn | M | `/u/[id]`, cột `profiles.bio`; tên thành viên trên trang công thức, cộng đồng, nguyên liệu dẫn tới hồ sơ |
 | ✅ | Yêu thích công thức | S | Bảng `recipe_favorites`, nút trên trang công thức, trang `/my/favorites` |
-| ⬜ | Ảnh cho công thức và mẻ làm thử (Supabase Storage), ảnh cũng phải qua kiểm duyệt | M | |
-| ✅ | Báo cáo vi phạm cho công thức, đánh giá, bình luận, bài / trả lời cộng đồng, đánh giá nguyên liệu; hàng đợi `/admin/reports`, ẩn nội dung ngay từ báo cáo | M | Migration `20261212110000_reports_search.sql`, `resolve_report`; ảnh làm khi có tính năng ảnh |
+| ✅ | Ảnh cho công thức và mẻ làm thử (Supabase Storage), ảnh cũng phải qua kiểm duyệt | M | Migration `20261212150000_recipe_photos.sql`, kho riêng tư `recipe-photos` (3 MB, JPEG/PNG/WebP, kiểm tra byte đầu tệp), 10 ảnh/ngày, hàng đợi `/admin/photos`, báo cáo ảnh |
+| ✅ | Báo cáo vi phạm cho công thức, đánh giá, bình luận, bài / trả lời cộng đồng, đánh giá nguyên liệu; hàng đợi `/admin/reports`, ẩn nội dung ngay từ báo cáo | M | Migration `20261212110000_reports_search.sql`, `resolve_report`; báo cáo ảnh thêm ở `20261212150000` |
 | ✅ | Phiên bản mới qua bản sao: bản cũ được lưu trữ, vẫn xem được, trỏ tới bản mới | – | `fork_recipe`, cột `forked_from`, `superseded_by` |
 | ✅ | So sánh thay đổi giữa các phiên bản và với bản gốc | S | `/recipes/[slug]/compare`, `lib/compare.ts` |
 | ✅ | Tìm kiếm không dấu (“duong am” ra “dưỡng ẩm”) trên trang chủ, thư viện nguyên liệu, cộng đồng; lọc theo loại da | M | Hàm `vn_fold`, cột `search_plain`; lọc nguyên liệu có / không có làm sau |
