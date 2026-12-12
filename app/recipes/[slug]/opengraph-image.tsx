@@ -1,3 +1,4 @@
+import { BrandMark } from '@/lib/brand-icon'
 import { ImageResponse } from 'next/og'
 import { createPublicClient } from '@/lib/supabase/server'
 import { CATEGORY, DIFFICULTY, PRODUCT_TYPE, label } from '@/lib/labels'
@@ -36,7 +37,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     // thiếu cấu hình hoặc lỗi mạng: vẽ ảnh chung
   }
   const footer = premium ? 'Công thức premium · OpenCosmetic' : 'Giấy phép CC BY-SA 4.0 · Có cảnh báo an toàn được kiểm duyệt'
-  const text = ['OpenCosmetic', title, ...chips, rating, footer].join('')
+  const text = ['Open Cosmetic', title, ...chips, rating, footer].join('')
   const font = await loadVietnameseFont(text)
 
   return new ImageResponse(
@@ -44,26 +45,26 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       <div
         style={{
           width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-          padding: '64px 72px', background: 'linear-gradient(135deg, #f3f8f1 0%, #e3efe0 100%)', color: '#1f3a2b',
+          padding: '64px 72px', background: 'linear-gradient(135deg, #F6FBF5 0%, #D9E6DD 100%)', color: '#171D1A',
           fontFamily: font ? 'Be Vietnam Pro' : undefined,
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 34, color: '#3f7a52' }}>
-          <div style={{ display: 'flex', width: 34, height: 34, borderRadius: '0 50% 0 50%', background: '#3f7a52' }} />
-          OpenCosmetic
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 34, color: '#006B4E' }}>
+          <BrandMark size={48} rounded />
+          Open Cosmetic
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
           <div style={{ display: 'flex', fontSize: title.length > 60 ? 54 : 68, lineHeight: 1.15 }}>{title}</div>
           {chips.length > 0 && (
             <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
               {chips.map((c) => (
-                <div key={c} style={{ display: 'flex', fontSize: 28, padding: '8px 22px', borderRadius: 999, background: '#ffffff', border: '2px solid #b9d6bf' }}>{c}</div>
+                <div key={c} style={{ display: 'flex', fontSize: 28, padding: '8px 22px', borderRadius: 999, background: '#ffffff', border: '2px solid #BDCAC1' }}>{c}</div>
               ))}
             </div>
           )}
           {rating && <div style={{ display: 'flex', fontSize: 30, color: '#8a5a00' }}>{rating}</div>}
         </div>
-        <div style={{ display: 'flex', fontSize: 26, color: '#4d6b58' }}>{footer}</div>
+        <div style={{ display: 'flex', fontSize: 26, color: '#3E4943' }}>{footer}</div>
       </div>
     ),
     { ...size, fonts: font ? [{ name: 'Be Vietnam Pro', data: font, weight: 700, style: 'normal' }] : undefined },

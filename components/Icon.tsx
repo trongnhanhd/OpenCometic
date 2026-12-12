@@ -1,0 +1,19 @@
+// Biểu tượng Material Symbols Outlined theo bộ nhận diện (chỉ tải các icon trong ICON_NAMES để nhẹ trang)
+export const ICON_NAMES = [
+  'add_circle', 'auto_awesome', 'biotech', 'brightness_auto', 'chat_bubble_outline', 'compare_arrows', 'content_copy', 'dark_mode',
+  'delete', 'edit', 'light_mode', 'monitoring', 'notifications', 'remove_circle', 'science', 'search', 'share', 'spa',
+  'thumb_up', 'tune', 'verified', 'warning',
+] as const
+export type IconName = (typeof ICON_NAMES)[number]
+
+export const ICON_FONT_URL =
+  'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0' +
+  `&icon_names=${[...ICON_NAMES].sort().join(',')}&display=block`
+
+export default function Icon({ name, fill, className, label }: { name: IconName; fill?: boolean; className?: string; label?: string }) {
+  return (
+    <span className={['icon', fill ? 'fill' : '', className ?? ''].filter(Boolean).join(' ')} aria-hidden={label ? undefined : true} aria-label={label} role={label ? 'img' : undefined}>
+      {name}
+    </span>
+  )
+}

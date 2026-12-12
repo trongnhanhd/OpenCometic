@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Icon from './Icon'
 
 type Theme = 'auto' | 'light' | 'dark'
 const LABEL: Record<Theme, string> = { auto: 'Giao diện: theo máy', light: 'Giao diện: sáng', dark: 'Giao diện: tối' }
@@ -39,7 +40,7 @@ export default function ThemeToggle() {
         setTheme(t)
       }}
     >
-      {LABEL[theme]}
+      <Icon name={theme === 'dark' ? 'dark_mode' : theme === 'light' ? 'light_mode' : 'brightness_auto'} /> {LABEL[theme]}
     </button>
   )
 }
