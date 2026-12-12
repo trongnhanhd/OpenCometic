@@ -265,3 +265,59 @@ pre.code { background: var(--card); border: 1px solid var(--line); border-radius
 .badge.endorsed { background: #dcfce7; color: #166534; border-color: #86efac; text-decoration: none; }
 form.card fieldset.row-actions { display: flex; flex-wrap: wrap; border: 0; padding: 0; }
 .warn-text { color: #92400e; }
+
+/* ---------------------------------------------------------------------------
+   Chế độ tối: theo hệ điều hành, hoặc người dùng chọn (data-theme trên <html>)
+   --------------------------------------------------------------------------- */
+:root { color-scheme: light; }
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #121614;
+  --card: #1b201d;
+  --ink: #e6e9e7;
+  --muted: #a3aea9;
+  --line: #2f3632;
+  --accent: #7cc4ad;
+  --accent-ink: #0f1412;
+  --danger: #ff8a8f;
+  --danger-bg: #3a1d1f;
+  --warn: #f0c26b;
+  --warn-bg: #332a14;
+  --info: #8fbbe8;
+  --info-bg: #17263a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #121614;
+    --card: #1b201d;
+    --ink: #e6e9e7;
+    --muted: #a3aea9;
+    --line: #2f3632;
+    --accent: #7cc4ad;
+    --accent-ink: #0f1412;
+    --danger: #ff8a8f;
+    --danger-bg: #3a1d1f;
+    --warn: #f0c26b;
+    --warn-bg: #332a14;
+    --info: #8fbbe8;
+    --info-bg: #17263a;
+  }
+}
+/* Các màu nền sáng viết cứng ở trên: đổi sang tông tối (dùng :is để áp cho cả hai cách bật) */
+:is(:root[data-theme='dark'], :root.auto-dark) :is(input, select, textarea, .license, .pending-badge) { background: var(--card); color: var(--ink); }
+:is(:root[data-theme='dark'], :root.auto-dark) .phase-title,
+:is(:root[data-theme='dark'], :root.auto-dark) .chip.ev-emerging { background: #242a26; }
+:is(:root[data-theme='dark'], :root.auto-dark) :is(.ok, .verdict.pass, .ok-box, .diff-added, .chip.ev-strong) { background: #17301f; border-color: #2c5a3a; color: #a6e3b8; }
+:is(:root[data-theme='dark'], :root.auto-dark) :is(.notice, .paywall, .badge.premium, .verdict.warn, tr.legal-unverified td, tr.legal-label td) { background: #332a14; border-color: #6b5520; color: #f0d79a; }
+:is(:root[data-theme='dark'], :root.auto-dark) :is(.error, tr.legal-exceeds td, tr.legal-not_listed td) { background: #3a1d1f; border-color: #6e2f33; }
+:is(:root[data-theme='dark'], :root.auto-dark) :is(.verdict.info, .chip.ev-moderate) { background: #1d2440; color: #b3c0ff; }
+:is(:root[data-theme='dark'], :root.auto-dark) :is(.badge, .badge.endorsed) { background: #2a1d3a; color: #d8b4fe; border-color: #5b3d80; }
+:is(:root[data-theme='dark'], :root.auto-dark) .badge.endorsed { background: #17301f; color: #a6e3b8; border-color: #2c5a3a; }
+:is(:root[data-theme='dark'], :root.auto-dark) .tier-pick label:has(input:checked) { background: #2a1d3a; }
+:is(:root[data-theme='dark'], :root.auto-dark) :is(.warn-text, ul.standards li.fail) { color: #f0c26b; }
+:is(:root[data-theme='dark'], :root.auto-dark) :is(.ok-text, ul.standards li.pass, .fit-reasons.pro li) { color: #a6e3b8; }
+:is(:root[data-theme='dark'], :root.auto-dark) .chip.active { color: var(--bg); }
+/* Nhãn chai và bản in luôn giữ nền trắng */
+@media print { :root { color-scheme: light; --bg: #fff; --card: #fff; --ink: #000; --muted: #444; --line: #999; } }
+.theme-toggle { font-size: 0.85rem; }
