@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import Hazards from '@/components/Hazards'
+import HazardRules from '@/components/HazardRules'
 import FormulaInput from '@/components/FormulaInput'
 import { getViewer } from '@/lib/supabase/server'
 import { LEGAL_DISCLAIMER, LIMITS_STATUS, REGION_CODES, regionName, type LegalRegion } from '@/lib/legal'
@@ -184,6 +186,9 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
             {regionsPicked.map((g) => g.name_vi).join(', ')} · {productType === 'rinse_off' ? 'sản phẩm rửa trôi' : 'sản phẩm lưu trên da'}
             {ph !== null && <> · pH {String(ph).replace('.', ',')}</>} · nhận diện {result.items.length + result.catalog.length}/{result.items.length + result.catalog.length + result.unknown.length} thành phần
           </p>
+
+          <h3 id="chat-cam">Chất cấm và phối hợp tạo chất cấm</h3>
+          <Hazards hazards={result.hazards} empty="Không phát hiện chất cấm, phối hợp tạo chất cấm hay vượt giới hạn cộng dồn trong các thành phần đã nhận diện." />
 
           <ul className="analyze-checks">
             {result.checks.map((c, i) => (
@@ -440,6 +445,8 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
         </section>
       )}
 
+
+      <HazardRules />
 
       <h2 id="khu-vuc">Tóm tắt pháp lý theo khu vực</h2>
       <nav className="row small region-tabs" aria-label="Chọn khu vực">

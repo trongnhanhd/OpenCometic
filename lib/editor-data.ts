@@ -12,6 +12,7 @@ export async function loadEditorOptions(supabase: SupabaseClient) {
     ingredients: (ings ?? []).map((i) => ({
       id: i.id as string,
       label: `${i.name_vi} (${i.inci_name})`,
+      inci: i.inci_name as string,
       phase_hint: i.phase_hint as string | null,
       typical: i.typical_use_min != null && i.typical_use_max != null ? `${i.typical_use_min}–${i.typical_use_max}%` : undefined,
     })),

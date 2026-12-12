@@ -7,6 +7,8 @@ import {
   CATEGORY, COST, DIFFICULTY, EXCLUSIVE_LICENSE_NAME, LICENSE_NAME, LICENSE_URL, PREMIUM_LICENSE_NAME, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, SKIN_TYPE, WARNING_CATEGORY, label,
 } from '@/lib/labels'
 import Warnings from '@/components/Warnings'
+import Hazards from '@/components/Hazards'
+import { checkHazards } from '@/lib/hazards'
 import SkinCompat, { type FeedbackSummary } from '@/components/SkinCompat'
 import ProfileFit, { type Fit, type MyFeedback } from '@/components/ProfileFit'
 import type { SkinScore } from '@/lib/skin'
@@ -116,6 +118,15 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       inci_name: i.ingredient.inci_name,
     })),
   }))
+
+  const visibleItems = r.phases.flatMap((p) => p.items)
+  const hazards = checkHazards(
+    visibleItems.length
+      ? visibleItems.map((i) => ({ name: i.ingredient.inci_name, pct: i.is_qs ? null : i.percentage }))
+      : (r.inci_label ?? []).map((n) => ({ name: n, pct: null })),
+    r.product_type === 'rinse_off' ? 'rinse_off' : 'leave_on',
+    r.ph_min ?? null,
+  )
 
   return (
     <article>
@@ -263,6 +274,12 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       <div className="layout-2">
         <div>
           <h2>Cảnh báo an toàn</h2>
+          {hazards.length > 0 && (
+            <>
+              <p className="small" style={{ marginBottom: 0 }}><strong>Kiểm tra tự động chất cấm và phối hợp</strong> · <Link href="/legal#quy-tac-cam">Xem quy tắc</Link></p>
+              <Hazards hazards={hazards} />
+            </>
+          )}
           <Warnings warnings={r.warnings} showAll={isStaff} />
 
           {(r.benefits_vi || r.usage_vi || r.target_users_vi || r.contraindications_vi) && (
