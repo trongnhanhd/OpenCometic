@@ -147,7 +147,7 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 | ⬜ | Quy chế điều hành: cách bầu / bổ nhiệm điều hành viên, quy trình kháng nghị khi bị từ chối |
 | ⬜ | Giám sát lỗi và hiệu năng (Sentry hoặc tương đương), báo cáo minh bạch kiểm duyệt định kỳ |
 | ⬜ | Nguồn lực: tài trợ cộng đồng (Open Collective/GitHub Sponsors), nâng gói Supabase khi cần |
-| ⬜ | Cân nhắc gắn Discourse nếu cần thảo luận ngoài phạm vi từng công thức |
+| ✅ | Trang cộng đồng riêng thay cho Discourse: thảo luận, hỏi đáp, hoạt chất, sản phẩm, tin luật và tin tức có nguồn, kiểm duyệt (`/community`, `/admin/community`) |
 
 ---
 

@@ -20,6 +20,7 @@ async function Nav() {
       <Link href="/">Công thức mở</Link>
       <Link href="/premium">Premium</Link>
       <Link href="/exclusive">Công thức độc quyền</Link>
+      <Link href="/community">Cộng đồng</Link>
       <Link href="/legal">Pháp lý và chức năng</Link>
       <Link href="/about">Giới thiệu &amp; giấy phép</Link>
       {viewer?.user && <Link href="/recipes/new">Đăng công thức</Link>}
