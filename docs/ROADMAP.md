@@ -67,7 +67,7 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 | ⬜ | Ảnh cho công thức và mẻ làm thử (Supabase Storage), ảnh cũng phải qua kiểm duyệt | M | |
 | ⬜ | Báo cáo vi phạm cho bình luận, ảnh, công thức; hàng đợi báo cáo trong `/admin` | M | |
 | ✅ | Phiên bản mới qua bản sao: bản cũ được lưu trữ, vẫn xem được, trỏ tới bản mới | – | `fork_recipe`, cột `forked_from`, `superseded_by` |
-| ⬜ | So sánh thay đổi giữa các phiên bản | S | Các phiên bản đã là các dòng riêng trong `recipes` |
+| ✅ | So sánh thay đổi giữa các phiên bản và với bản gốc | S | `/recipes/[slug]/compare`, `lib/compare.ts` |
 | ⬜ | Tìm kiếm tốt hơn: tìm không dấu, lọc theo loại da, nguyên liệu có / không có | M | `unaccent` + full-text search |
 | ⬜ | Hướng dẫn cho người mới: dụng cụ cơ bản, vệ sinh, đọc pH, bảo quản | S | Nội dung, cũng qua duyệt |
 
@@ -78,8 +78,8 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 | | Hạng mục | Cỡ | Ghi chú |
 |---|---|---|---|
 | ✅ | Chấm sao công thức (1–5), số người đã làm thử | – | Đã có |
-| ⬜ | Nút chia sẻ công thức: sao chép liên kết, Facebook, Zalo, chia sẻ hệ thống trên điện thoại (Web Share API) | S | Có thể làm ngay ở giai đoạn 1 |
-| ⬜ | Ảnh xem trước khi chia sẻ (Open Graph): tên, ảnh, độ khó, điểm đánh giá | S | |
+| ✅ | Nút chia sẻ công thức: sao chép liên kết, Facebook, chia sẻ hệ thống trên điện thoại (Web Share API, gồm Zalo, Messenger) | S | `components/ShareButtons.tsx`, chỉ hiện với công thức đã xuất bản, không độc quyền |
+| ✅ | Ảnh xem trước khi chia sẻ (Open Graph): tên, loại, độ khó, điểm đánh giá, số lần làm thử | S | `app/recipes/[slug]/opengraph-image.tsx`, phông Be Vietnam Pro; nháp và công thức độc quyền không có thẻ chia sẻ, đặt noindex |
 | ⬜ | Đánh giá công thức chi tiết: sao kèm nhận xét và tiêu chí (dễ làm, cảm giác trên da/tóc, độ ổn định sau vài tuần), lọc theo loại da của người đánh giá | M | Mở rộng bảng `ratings` |
 | ⬜ | Đánh giá nguyên liệu: sao và nhận xét về chất lượng, mùi, độ dễ dùng, nơi mua; điểm trung bình hiện trên trang nguyên liệu | M | Bảng mới `ingredient_reviews` |
 | ⬜ | Chia sẻ nguyên liệu: liên kết, nút chia sẻ, thành viên gợi ý nguyên liệu thay thế tương đương | S | |
@@ -178,4 +178,4 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 
 1. Tạo dự án Supabase, triển khai Vercel và cấu hình SMTP (giai đoạn 1, cần tài khoản của chủ dự án).
 2. Duyệt 23 cảnh báo mẫu và xuất bản 8 công thức đầu tiên.
-3. Nút chia sẻ công thức và ảnh xem trước (bước đầu của mục “Chia sẻ và đánh giá”).
+3. Đánh giá công thức chi tiết và đánh giá nguyên liệu (tiếp mục “Chia sẻ và đánh giá”).
