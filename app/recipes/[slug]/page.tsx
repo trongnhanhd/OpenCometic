@@ -158,6 +158,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const { data: photoData } = await supabase.from('recipe_photos').select(PHOTO_SELECT).eq('recipe_id', r.id).order('created_at', { ascending: false }).limit(60)
   const photos = (photoData ?? []) as unknown as Photo[]
   const photoUrls = await signPhotos(supabase, photos.map((p) => p.path))
+  const { data: priceData } = user ? await supabase.from('my_ingredient_prices').select('ingredient_id, price_vnd, pack_g') : { data: null }
+  const myPrices = priceData ? Object.fromEntries((priceData as { ingredient_id: string; price_vnd: number; pack_g: number }[]).map((p) => [p.ingredient_id, Number(p.price_vnd) / Number(p.pack_g)])) : null
   const { data: endData } = await supabase.from('recipe_endorsements').select(ENDORSEMENT_SELECT).eq('recipe_id', r.id).order('created_at')
   const endorsements = (endData ?? []) as unknown as Endorsement[]
   const canEndorse = !!profile?.expert_title && published && r.author_id !== user?.id && !endorsements.some((e) => e.expert_id === user?.id)
@@ -444,7 +446,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           ) : (
             <>
               <h2>Thành phần</h2>
-              <BatchCalculator slug={r.slug} phases={calcPhases} defaultBatch={r.default_batch_g} />
+              <BatchCalculator slug={r.slug} phases={calcPhases} defaultBatch={r.default_batch_g} prices={myPrices} />
 
               <h2>Cách làm</h2>
               <ol>{r.steps.map((s) => <li key={s.step_no}>{s.text_vi}</li>)}</ol>

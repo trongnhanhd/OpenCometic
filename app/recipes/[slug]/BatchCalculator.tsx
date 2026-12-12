@@ -22,12 +22,19 @@ function temp(p: Phase) {
   return ''
 }
 
-export default function BatchCalculator({ slug, phases, defaultBatch }: { slug: string; phases: Phase[]; defaultBatch: number }) {
+/** prices: giá mỗi gam (đồng) theo bảng giá riêng của người xem; null khi chưa đăng nhập */
+export default function BatchCalculator({ slug, phases, defaultBatch, prices = null }: { slug: string; phases: Phase[]; defaultBatch: number; prices?: Record<string, number> | null }) {
   const [batch, setBatch] = useState<number>(defaultBatch)
   const valid = Number.isFinite(batch) && batch > 0 && batch <= 100000
   const g = (pct: number) => (valid ? (Math.round(pct * batch) / 100).toFixed(2) : '–')
   const total = phases.flatMap((p) => p.items).reduce((s, i) => s + i.percentage, 0)
   // Lượng dưới 1 g (thường là chất bảo quản, tinh dầu): cân bếp sai số 1 g không đủ chính xác
+  const items = phases.flatMap((p) => p.items)
+  const priced = prices ? items.filter((i) => prices[i.ingredient_id] != null && i.percentage > 0) : []
+  const missing = prices ? [...new Map(items.filter((i) => prices[i.ingredient_id] == null && i.percentage > 0).map((i) => [i.ingredient_id, i])).values()] : []
+  const costOf = (i: Item) => (prices && valid && prices[i.ingredient_id] != null ? (i.percentage * batch / 100) * prices[i.ingredient_id] : null)
+  const totalCost = priced.reduce((s, i) => s + (costOf(i) ?? 0), 0)
+  const vnd = (n: number | null) => (n == null ? '' : `${Math.round(n).toLocaleString('vi-VN')} đ`)
   const tiny = valid ? phases.flatMap((p) => p.items).filter((i) => i.percentage > 0 && (i.percentage * batch) / 100 < 1) : []
 
   return (
@@ -56,16 +63,18 @@ export default function BatchCalculator({ slug, phases, defaultBatch }: { slug: 
             <th>INCI</th>
             <th className="num">%</th>
             <th className="num">Gam</th>
+            {prices && <th className="num">Chi phí</th>}
           </tr>
         </thead>
         <tbody>
           {phases.map((p) => (
-            <PhaseRows key={p.code} phase={p} g={g} />
+            <PhaseRows key={p.code} phase={p} g={g} cost={prices ? (i) => vnd(costOf(i)) : null} />
           ))}
           <tr>
             <td colSpan={2}><strong>Tổng</strong></td>
             <td className="num"><strong>{total.toFixed(2)}</strong></td>
             <td className="num"><strong>{g(total)}</strong></td>
+            {prices && <td className="num"><strong>{priced.length ? vnd(totalCost) : '–'}</strong></td>}
           </tr>
         </tbody>
       </table>
@@ -73,6 +82,13 @@ export default function BatchCalculator({ slug, phases, defaultBatch }: { slug: 
         <p className="notice small">
           <strong>Cần cân 0,01 g:</strong> ở mẻ {batch} g, {tiny.map((i) => `${i.name_vi} (${g(i.percentage)} g)`).join(', ')} nhỏ hơn 1 g.
           Cân bếp loại 1 g sai số quá lớn, nhất là với chất bảo quản. Không có cân chính xác thì hãy tăng khối lượng mẻ.
+        </p>
+      )}
+      {prices && (
+        <p className="small no-print">
+          {priced.length > 0 && valid && <>Ước tính chi phí nguyên liệu mẻ {batch} g: <strong>{vnd(totalCost)}</strong> ({vnd(totalCost / batch * 100)} / 100 g). </>}
+          {missing.length > 0 && <span className="muted">Chưa có giá: {missing.map((i) => i.name_vi).join(', ')}. </span>}
+          <Link href={missing[0] ? `/my/prices?ing=${missing[0].ingredient_id}` : '/my/prices'}>Cập nhật bảng giá của bạn</Link>
         </p>
       )}
       <p className="muted small">Luôn cân theo khối lượng (gam), không đong theo thể tích.</p>
@@ -87,11 +103,11 @@ export default function BatchCalculator({ slug, phases, defaultBatch }: { slug: 
 
 }
 
-function PhaseRows({ phase, g }: { phase: Phase; g: (n: number) => string }) {
+function PhaseRows({ phase, g, cost }: { phase: Phase; g: (n: number) => string; cost: ((i: Item) => string) | null }) {
   return (
     <>
       <tr className="phase-title">
-        <td colSpan={4}>
+        <td colSpan={cost ? 5 : 4}>
           Pha {phase.code} – {phase.name_vi} {temp(phase) && <span className="muted small">({temp(phase)})</span>}
         </td>
       </tr>
@@ -106,6 +122,7 @@ function PhaseRows({ phase, g }: { phase: Phase; g: (n: number) => string }) {
           <td className="small">{i.inci_name}</td>
           <td className="num">{i.percentage}</td>
           <td className="num">{g(i.percentage)}</td>
+          {cost && <td className="num">{cost(i)}</td>}
         </tr>
       ))}
     </>

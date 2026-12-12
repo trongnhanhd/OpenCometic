@@ -114,8 +114,8 @@ export default async function TransparencyPage() {
 
       <h2>Không đồng ý với quyết định?</h2>
       <p>
-        Khi nội dung bị trả về hoặc bị ẩn, bạn nhận thông báo kèm lý do. Hãy sửa theo ghi chú rồi gửi lại, hoặc mở bài trong mục{' '}
-        <Link href="/community">Cộng đồng</Link> để ban quản trị xem xét lại.
+        Khi nội dung bị trả về hoặc bị ẩn, bạn nhận thông báo kèm lý do. Hãy sửa theo ghi chú rồi gửi lại, hoặc gửi{' '}
+        <Link href="/my/appeals">kháng nghị</Link>: một quản trị viên khác người ra quyết định ban đầu sẽ xem xét và trả lời.
       </p>
     </div>
   )
