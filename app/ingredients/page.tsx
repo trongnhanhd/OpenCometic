@@ -47,7 +47,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
       <p className="muted">
         Các nguyên liệu đã được duyệt dùng trong công thức OpenCosmetic: chức năng, pha thêm vào, liều thường dùng, giới hạn pháp lý và
         cảnh báo an toàn. Thành viên chấm sao và chia sẻ kinh nghiệm dùng, nơi mua cho từng nguyên liệu.
-        Chưa thấy nguyên liệu bạn cần? <Link href="/ingredients/propose">Đề xuất nguyên liệu mới</Link>.
+        Chưa thấy nguyên liệu bạn cần? <Link href="/ingredients/propose">Đề xuất nguyên liệu mới</Link>. Định phối nhiều nguyên liệu? <Link href="/ingredients/check">Kiểm tra kết hợp</Link>.
       </p>
 
       <form method="get" action="/ingredients" className="forum-search">
