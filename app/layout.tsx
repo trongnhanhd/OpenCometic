@@ -3,9 +3,11 @@ import Link from 'next/link'
 import './globals.css'
 import { getViewer } from '@/lib/supabase/server'
 import { LICENSE_NAME, LICENSE_URL } from '@/lib/labels'
-import { SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
+import { SITE_URL, SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  openGraph: { siteName: 'OpenCosmetic', locale: 'vi_VN', type: 'website' },
   title: { default: 'OpenCosmetic – Công thức mỹ phẩm nguồn mở', template: '%s · OpenCosmetic' },
   description: 'Cộng đồng chia sẻ công thức mỹ phẩm tự làm, có cảnh báo an toàn được kiểm duyệt. Giấy phép CC BY-SA 4.0.',
 }

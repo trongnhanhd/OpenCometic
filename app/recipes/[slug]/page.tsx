@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { loadForkTree, loadRecipe } from '@/lib/recipes'
 import ForkTree from '@/components/ForkTree'
+import ShareButtons from '@/components/ShareButtons'
+import { SITE_URL } from '@/lib/supabase/env'
 import {
   CATEGORY, COST, DIFFICULTY, EXCLUSIVE_LICENSE_NAME, LICENSE_NAME, LICENSE_URL, PREMIUM_LICENSE_NAME, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, SKIN_TYPE, WARNING_CATEGORY, label,
 } from '@/lib/labels'
@@ -26,8 +28,21 @@ type Params = { slug: string }
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params
   const { supabase } = await getViewer()
-  const { data } = await supabase.from('recipes').select('title_vi, description_vi').eq('slug', slug).maybeSingle()
-  return data ? { title: data.title_vi, description: data.description_vi ?? undefined } : { title: 'Không tìm thấy' }
+  const { data } = await supabase.from('recipes').select('title_vi, description_vi, status, visibility').eq('slug', slug).maybeSingle()
+  if (!data) return { title: 'Không tìm thấy' }
+  const description = data.description_vi ?? 'Công thức mỹ phẩm nguồn mở, có cảnh báo an toàn được kiểm duyệt.'
+  // Chỉ công thức đã xuất bản, công khai hoặc premium mới có thẻ chia sẻ; nháp và công thức độc quyền không cho máy tìm kiếm lập chỉ mục
+  const shareable = data.status === 'published' && data.visibility !== 'exclusive'
+  return {
+    title: data.title_vi,
+    description,
+    alternates: { canonical: `/recipes/${slug}` },
+    robots: shareable ? undefined : { index: false, follow: false },
+    openGraph: shareable
+      ? { type: 'article', siteName: 'OpenCosmetic', locale: 'vi_VN', url: `/recipes/${slug}`, title: data.title_vi, description }
+      : undefined,
+    twitter: shareable ? { card: 'summary_large_image', title: data.title_vi, description } : undefined,
+  }
 }
 
 export default async function RecipePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ kv?: string | string[]; hs?: string }> }) {
@@ -279,6 +294,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         {r.allergen_flags.map((a) => <span key={a} className="chip danger">Dị ứng: {a}</span>)}
       </div>
       {r.description_vi && <p>{r.description_vi}</p>}
+      {published && r.visibility !== 'exclusive' && <ShareButtons url={`${SITE_URL}/recipes/${r.slug}`} title={r.title_vi} />}
 
       <div className="layout-2">
         <div>
