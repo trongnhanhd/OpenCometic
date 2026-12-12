@@ -7,7 +7,7 @@ export default function Hazards({ hazards, empty }: { hazards: HazardHit[]; empt
     <div className="hazards">
       {hazards.map((h) => (
         <div key={h.id} className={`warning ${h.level === 'fail' ? 'danger' : 'warning'}`}>
-          <div className="meta">{h.level === 'fail' ? 'Cấm hoặc vượt mức' : 'Cảnh báo'} · {h.title}</div>
+          <div className="meta">{h.level === 'fail' ? 'Cấm · chặn xuất bản' : 'Cảnh báo'} · {h.title}</div>
           <div>{h.text}</div>
           <div className="small muted">Thành phần: {h.names.join(', ')} · Căn cứ: {h.basis}</div>
         </div>

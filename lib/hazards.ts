@@ -1,4 +1,7 @@
 /**
+ * LƯU Ý: các quy tắc mức "fail" có bản SQL chặn xuất bản (migration 20261212050000_publish_hazard_block.sql,
+ * sinh bằng `npx tsx scripts/gen-hazard-sql.ts`). Sửa danh sách hay giới hạn ở đây thì sinh lại migration mới.
+ *
  * Chất cấm và phối hợp nguy hiểm: phát hiện các cặp thành phần có thể tạo ra chất bị cấm
  * (nitrosamin, benzen, hydroquinon, formaldehyd) và các giới hạn EU tính cộng dồn cho cả nhóm chất.
  * Hàm thuần, dùng được ở cả máy chủ (trang Pháp lý, trang công thức) và trình duyệt (trình soạn công thức).
@@ -20,7 +23,7 @@ export type HazardHit = {
 
 type ProductType = 'leave_on' | 'rinse_off'
 
-const norm = (s: string) =>
+export const norm = (s: string) =>
   s
     .toLowerCase()
     .normalize('NFD')
@@ -44,19 +47,24 @@ export function isNitrosatableAmine(name: string, refs: string[] = []): boolean 
   return /(DIMETHYL|METHYL|DI|TRI)[A-Z ]*AMINE( OXIDE)?\b/.test(up) && !/BETAINE|AMINO ACID/.test(up)
 }
 
-const NITROSATING = set(
+export const NITROSATING_NAMES = [
   'SODIUM NITRITE', 'POTASSIUM NITRITE',
   '2-BROMO-2-NITROPROPANE-1,3-DIOL', 'BRONOPOL',
   '5-BROMO-5-NITRO-1,3-DIOXANE', 'NITROMETHANE', 'TRIS(HYDROXYMETHYL)NITROMETHANE',
-)
+]
+const NITROSATING = set(...NITROSATING_NAMES)
 
-const FORMALDEHYDE_RELEASERS = set(
+export const FORMALDEHYDE_RELEASERS_NAMES = [
   'DMDM HYDANTOIN', 'IMIDAZOLIDINYL UREA', 'DIAZOLIDINYL UREA', 'QUATERNIUM-15',
   '2-BROMO-2-NITROPROPANE-1,3-DIOL', 'BRONOPOL', '5-BROMO-5-NITRO-1,3-DIOXANE',
   'SODIUM HYDROXYMETHYLGLYCINATE', 'METHENAMINE', 'BENZYLHEMIFORMAL', '7-ETHYLBICYCLOOXAZOLIDINE',
   'POLYOXYMETHYLENE UREA', 'TRIS(HYDROXYMETHYL)NITROMETHANE', 'GLYOXAL',
-)
-const FORMALDEHYDE = set('FORMALDEHYDE', 'PARAFORMALDEHYDE', 'METHYLENE GLYCOL', 'FORMALIN')
+]
+const FORMALDEHYDE_RELEASERS = set(...FORMALDEHYDE_RELEASERS_NAMES)
+export const FORMALDEHYDE_NAMES = [
+'FORMALDEHYDE', 'PARAFORMALDEHYDE', 'METHYLENE GLYCOL', 'FORMALIN',
+]
+const FORMALDEHYDE = set(...FORMALDEHYDE_NAMES)
 
 const BENZOATES = set('BENZOIC ACID', 'SODIUM BENZOATE', 'POTASSIUM BENZOATE', 'CALCIUM BENZOATE')
 const ASCORBIC = set('ASCORBIC ACID', 'SODIUM ASCORBATE', 'CALCIUM ASCORBATE', 'ERYTHORBIC ACID', 'SODIUM ERYTHORBATE')
@@ -65,7 +73,10 @@ const ARBUTINS = set('ARBUTIN', 'ALPHA-ARBUTIN', 'BETA-ARBUTIN', 'DEOXYARBUTIN')
 const STRONG_ACIDS = set('GLYCOLIC ACID', 'LACTIC ACID', 'SALICYLIC ACID', 'MANDELIC ACID', 'AZELAIC ACID', 'CITRIC ACID', 'MALIC ACID', 'TARTARIC ACID')
 
 const PEROXIDES = set('HYDROGEN PEROXIDE', 'CARBAMIDE PEROXIDE', 'UREA PEROXIDE', 'BENZOYL PEROXIDE', 'SODIUM PERCARBONATE', 'ZINC PEROXIDE')
-const HYDROQUINONE = set('HYDROQUINONE')
+export const HYDROQUINONE_NAMES = [
+'HYDROQUINONE',
+]
+const HYDROQUINONE = set(...HYDROQUINONE_NAMES)
 
 // ---------------------------------------------------------------- giới hạn cộng dồn
 
@@ -81,6 +92,8 @@ type SumRule = {
   advice: string
   /** chỉ cảnh báo (mức tối đa áp cho một mục đích dùng) */
   softOnly?: boolean
+  /** báo cả khi chỉ có một chất (giới hạn chỉ có ở dạng cộng dồn) */
+  singleCounts?: boolean
 }
 
 const m = (o: Record<string, number>) => o
@@ -88,6 +101,7 @@ const m = (o: Record<string, number>) => o
 export const SUM_RULES: SumRule[] = [
   {
     id: 'fluoride',
+    singleCounts: true,
     title: 'Tổng flo (sản phẩm răng miệng)',
     members: m({
       'SODIUM FLUORIDE': 0.452, 'SODIUM MONOFLUOROPHOSPHATE': 0.132, 'STANNOUS FLUORIDE': 0.242, 'POTASSIUM FLUORIDE': 0.327,
@@ -150,6 +164,7 @@ export const SUM_RULES: SumRule[] = [
   },
   {
     id: 'retinoids',
+    singleCounts: true,
     title: 'Retinol và ester retinyl (tính theo retinol tương đương)',
     members: m({ RETINOL: 1, 'RETINYL ACETATE': 0.872, 'RETINYL PALMITATE': 0.546 }),
     unit: 'retinol tương đương',
@@ -160,6 +175,7 @@ export const SUM_RULES: SumRule[] = [
   },
   {
     id: 'strontium',
+    singleCounts: true,
     title: 'Tổng stronti',
     members: m({
       'STRONTIUM CHLORIDE HEXAHYDRATE': 0.329, 'STRONTIUM CHLORIDE': 0.553, 'STRONTIUM ACETATE': 0.406,
@@ -183,6 +199,7 @@ export const SUM_RULES: SumRule[] = [
   },
   {
     id: 'trimonium',
+    singleCounts: true,
     title: 'Cetrimonium chloride và steartrimonium chloride cộng lại',
     members: m({ 'CETRIMONIUM CHLORIDE': 1, 'STEARTRIMONIUM CHLORIDE': 1 }),
     unit: 'chất',
@@ -353,7 +370,7 @@ export function checkHazards(items: HazardInput[], productType: ProductType, ph:
     const level: HazardLevel | null = total > lim.fail + 1e-9 ? 'fail' : lim.warn !== undefined && total > lim.warn + 1e-9 ? 'warn' : null
     // Một chất duy nhất vượt mức đã được báo ở phần giới hạn từng chất; ở đây chỉ báo khi có từ 2 chất hoặc giới hạn chỉ có ở dạng cộng dồn
     if (!level) continue
-    if (mem.length < 2 && !['retinoids', 'fluoride', 'strontium', 'trimonium'].includes(rule.id)) continue
+    if (mem.length < 2 && !rule.singleCounts) continue
     out.push({
       id: rule.id,
       level: rule.softOnly ? 'warn' : level,
