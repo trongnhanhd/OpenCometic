@@ -15,6 +15,9 @@ export const metadata: Metadata = {
 async function Nav() {
   // Chưa cấu hình Supabase (vd. lần build đầu): hiện menu tối thiểu
   const viewer = SUPABASE_URL && SUPABASE_KEY ? await getViewer() : null
+  const unread = viewer?.user
+    ? (await viewer.supabase.from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null)).count ?? 0
+    : 0
   return (
     <nav>
       <Link href="/">Công thức mở</Link>
@@ -26,6 +29,11 @@ async function Nav() {
       <Link href="/about">Giới thiệu &amp; giấy phép</Link>
       {viewer?.user && <Link href="/recipes/new">Đăng công thức</Link>}
       {viewer?.user && <Link href="/my">Của tôi</Link>}
+      {viewer?.user && (
+        <Link href="/notifications" aria-label={unread ? `Thông báo, ${unread} chưa đọc` : 'Thông báo'}>
+          Thông báo{unread > 0 && <span className="badge">{unread > 99 ? '99+' : unread}</span>}
+        </Link>
+      )}
       {viewer?.isStaff && <Link href="/admin">Kiểm duyệt</Link>}
       {viewer?.isStaff && <Link href="/admin/requests">Yêu cầu độc quyền</Link>}
       {viewer?.isStaff && <Link href="/admin/premium">Đơn premium</Link>}

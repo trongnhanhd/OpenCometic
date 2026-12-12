@@ -1,0 +1,102 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { getViewer } from '@/lib/supabase/server'
+import { CATEGORY, label } from '@/lib/labels'
+import { fmtTime, forumLabel } from '@/lib/forum'
+
+export const dynamic = 'force-dynamic'
+
+type Params = { id: string }
+type Profile = { id: string; display_name: string; role: string; created_at: string; bio: string | null }
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+async function loadProfile(id: string) {
+  if (!UUID.test(id)) return null
+  const { supabase, user } = await getViewer()
+  const { data } = await supabase.from('profiles').select('id, display_name, role, created_at, bio').eq('id', id).maybeSingle()
+  return { supabase, user, profile: data as Profile | null }
+}
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const r = await loadProfile((await params).id)
+  if (!r?.profile) return { title: 'Không tìm thấy' }
+  return { title: r.profile.display_name, description: r.profile.bio ?? `Đóng góp của ${r.profile.display_name} trên OpenCosmetic` }
+}
+
+const ROLE: Record<string, string> = { admin: 'Quản trị viên', moderator: 'Điều hành viên' }
+
+export default async function UserPage({ params }: { params: Promise<Params> }) {
+  const r = await loadProfile((await params).id)
+  if (!r?.profile) notFound()
+  const { supabase, user, profile: p } = r
+
+  const [recipes, posts, makes, reviews, ingReviews, comments] = await Promise.all([
+    supabase.from('recipes').select('id, slug, title_vi, category, updated_at').eq('author_id', p.id).eq('status', 'published').eq('visibility', 'public').order('updated_at', { ascending: false }).limit(50),
+    supabase.from('forum_posts').select('id, title, category, created_at, reply_count').eq('author_id', p.id).eq('status', 'visible').order('created_at', { ascending: false }).limit(10),
+    supabase.from('recipe_makes').select('id', { count: 'exact', head: true }).eq('user_id', p.id),
+    supabase.from('ratings').select('recipe_id', { count: 'exact', head: true }).eq('user_id', p.id).eq('status', 'visible'),
+    supabase.from('ingredient_reviews').select('id', { count: 'exact', head: true }).eq('user_id', p.id).eq('status', 'visible'),
+    supabase.from('comments').select('id', { count: 'exact', head: true }).eq('user_id', p.id).eq('status', 'visible'),
+  ])
+  type Rec = { id: string; slug: string; title_vi: string; category: string; updated_at: string }
+  type Post = { id: number; title: string; category: string; created_at: string; reply_count: number }
+  const recipeList = (recipes.data ?? []) as Rec[]
+  const postList = (posts.data ?? []) as Post[]
+  const stats = [
+    { n: recipeList.length, l: 'công thức đã xuất bản' },
+    { n: makes.count ?? 0, l: 'mẻ đã làm thử' },
+    { n: reviews.count ?? 0, l: 'đánh giá công thức' },
+    { n: ingReviews.count ?? 0, l: 'đánh giá nguyên liệu' },
+    { n: comments.count ?? 0, l: 'bình luận' },
+  ]
+  const badges = [
+    recipeList.length >= 1 && 'Người đóng góp công thức',
+    recipeList.length >= 5 && 'Tác giả tích cực',
+    (makes.count ?? 0) >= 3 && 'Thợ làm thử',
+    (reviews.count ?? 0) + (ingReviews.count ?? 0) >= 5 && 'Người đánh giá',
+    postList.length >= 3 && 'Thành viên cộng đồng',
+  ].filter(Boolean) as string[]
+
+  return (
+    <article>
+      <h1 style={{ marginBottom: '0.2rem' }}>{p.display_name}</h1>
+      <p className="small muted" style={{ marginTop: 0 }}>
+        {ROLE[p.role] && <><span className="chip">{ROLE[p.role]}</span> · </>}
+        Tham gia {new Date(p.created_at).toLocaleDateString('vi-VN')}
+        {user?.id === p.id && <> · <Link href="/my#gioi-thieu">Sửa giới thiệu</Link></>}
+      </p>
+      {p.bio && <p className="prewrap">{p.bio}</p>}
+      {badges.length > 0 && <div className="chips">{badges.map((b) => <span key={b} className="chip">{b}</span>)}</div>}
+      <div className="profile-stats">
+        {stats.map((s) => <div key={s.l} className="card small"><strong>{s.n}</strong>{s.l}</div>)}
+      </div>
+
+      <h2>Công thức đã xuất bản</h2>
+      {recipeList.length === 0 ? (
+        <p className="muted">Chưa có công thức nào được xuất bản.</p>
+      ) : (
+        <ul>
+          {recipeList.map((x) => (
+            <li key={x.id}><Link href={`/recipes/${x.slug}`}>{x.title_vi}</Link> <span className="muted small">· {label(CATEGORY, x.category)}</span></li>
+          ))}
+        </ul>
+      )}
+
+      <h2>Bài viết cộng đồng gần đây</h2>
+      {postList.length === 0 ? (
+        <p className="muted">Chưa có bài viết.</p>
+      ) : (
+        <ul>
+          {postList.map((x) => (
+            <li key={x.id}>
+              <Link href={`/community/${x.id}`}>{x.title}</Link>{' '}
+              <span className="muted small">· {forumLabel(x.category)} · {fmtTime(x.created_at)} · {x.reply_count} trả lời</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </article>
+  )
+}

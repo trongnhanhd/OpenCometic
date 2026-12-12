@@ -30,3 +30,21 @@ export async function updateMyWarning(form: FormData) {
   else await setFlash('ok', 'Đã lưu và gửi lại cảnh báo cho điều hành viên duyệt.')
   redirect('/my#canh-bao')
 }
+
+/** Sửa tên hiển thị và giới thiệu trên hồ sơ công khai. */
+export async function updateProfile(form: FormData) {
+  const supabase = await createClient()
+  const { data } = await supabase.auth.getUser()
+  if (!data.user) redirect('/login?next=/my')
+  const display_name = String(form.get('display_name') ?? '').trim().slice(0, 80)
+  const bio = String(form.get('bio') ?? '').trim().slice(0, 500)
+  if (!display_name) {
+    await setFlash('err', 'Tên hiển thị không được để trống.')
+    redirect('/my#gioi-thieu')
+  }
+  const { error } = await supabase.from('profiles').update({ display_name, bio: bio || null }).eq('id', data.user.id)
+  await setFlash(error ? 'err' : 'ok', error ? `Không lưu được: ${error.message}` : 'Đã lưu hồ sơ công khai.')
+  revalidatePath('/my')
+  revalidatePath(`/u/${data.user.id}`)
+  redirect('/my#gioi-thieu')
+}

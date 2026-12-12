@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import UserLink from '@/components/UserLink'
 import { getViewer } from '@/lib/supabase/server'
 import { plainPattern } from '@/lib/search'
 import Flash from '@/components/Flash'
@@ -86,7 +87,7 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
                 </div>
                 <h3><Link className="title" href={`/community/${p.id}`}>{p.title}</Link></h3>
                 <p className="small muted" style={{ margin: 0 }}>
-                  {p.author?.display_name ?? 'Thành viên'} · {fmtTime(p.created_at)} · {p.reply_count} trả lời
+                  <UserLink id={p.author_id} name={p.author?.display_name} /> · {fmtTime(p.created_at)} · {p.reply_count} trả lời
                   {p.recipe && <> · công thức: {p.recipe.title_vi}</>}
                   {p.ingredient && <> · {p.ingredient.name_vi}</>}
                 </p>
