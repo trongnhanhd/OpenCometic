@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
+import ReportButton from '@/components/ReportButton'
 import Warnings from '@/components/Warnings'
 import type { Warning } from '@/lib/recipes'
 import { fmtTime, forumLabel } from '@/lib/forum'
@@ -296,6 +297,9 @@ export default async function IngredientPage({ params }: { params: Promise<Param
                   <input type="hidden" name="id" value={r.id} />
                   <button className="btn secondary small" type="submit">Xoá</button>
                 </form>
+              )}
+              {user && user.id !== r.user_id && r.status === 'visible' && (
+                <ReportButton type="ingredient_review" id={r.id} back={`/ingredients/${encodeURIComponent(id)}`} />
               )}
               {isStaff && (
                 <form action={moderateReview} className="row">

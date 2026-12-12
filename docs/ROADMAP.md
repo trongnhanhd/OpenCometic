@@ -65,10 +65,10 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 | ⬜ | Hồ sơ công khai: công thức đã đăng, mẻ đã làm, huy hiệu đóng góp | M | |
 | ✅ | Yêu thích công thức | S | Bảng `recipe_favorites`, nút trên trang công thức, trang `/my/favorites` |
 | ⬜ | Ảnh cho công thức và mẻ làm thử (Supabase Storage), ảnh cũng phải qua kiểm duyệt | M | |
-| ⬜ | Báo cáo vi phạm cho bình luận, ảnh, công thức; hàng đợi báo cáo trong `/admin` | M | |
+| ✅ | Báo cáo vi phạm cho công thức, đánh giá, bình luận, bài / trả lời cộng đồng, đánh giá nguyên liệu; hàng đợi `/admin/reports`, ẩn nội dung ngay từ báo cáo | M | Migration `20261212110000_reports_search.sql`, `resolve_report`; ảnh làm khi có tính năng ảnh |
 | ✅ | Phiên bản mới qua bản sao: bản cũ được lưu trữ, vẫn xem được, trỏ tới bản mới | – | `fork_recipe`, cột `forked_from`, `superseded_by` |
 | ✅ | So sánh thay đổi giữa các phiên bản và với bản gốc | S | `/recipes/[slug]/compare`, `lib/compare.ts` |
-| ⬜ | Tìm kiếm tốt hơn: tìm không dấu, lọc theo loại da, nguyên liệu có / không có | M | `unaccent` + full-text search |
+| ✅ | Tìm kiếm không dấu (“duong am” ra “dưỡng ẩm”) trên trang chủ, thư viện nguyên liệu, cộng đồng; lọc theo loại da | M | Hàm `vn_fold`, cột `search_plain`; lọc nguyên liệu có / không có làm sau |
 | ⬜ | Hướng dẫn cho người mới: dụng cụ cơ bản, vệ sinh, đọc pH, bảo quản | S | Nội dung, cũng qua duyệt |
 
 ### Chia sẻ và đánh giá

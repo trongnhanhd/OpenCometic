@@ -3,6 +3,7 @@ import { getViewer } from '@/lib/supabase/server'
 import { CATEGORY, DIFFICULTY, PRODUCT_TYPE, SKIN_TYPE, label } from '@/lib/labels'
 import { verdictClass } from '@/lib/skin'
 import { REGIONS, REGION_CODES, regionName } from '@/lib/legal'
+import { plainPattern } from '@/lib/search'
 
 export const dynamic = 'force-dynamic'
 
@@ -21,7 +22,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
     .eq('status', 'published')
     .eq('visibility', 'public')
     .order('title_vi')
-  if (sp.q) query = query.ilike('search_text', `%${sp.q.toLowerCase().replace(/[%_,()]/g, ' ')}%`)
+  if (sp.q?.trim()) query = query.ilike('search_plain', plainPattern(sp.q.slice(0, 100)))
   if (sp.category) query = query.eq('category', sp.category)
   if (sp.difficulty) query = query.eq('difficulty', sp.difficulty)
   if (sp.kv && REGION_CODES.includes(sp.kv)) query = query.contains('target_regions', [sp.kv])

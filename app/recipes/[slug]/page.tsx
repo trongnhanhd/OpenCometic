@@ -5,6 +5,7 @@ import { getViewer } from '@/lib/supabase/server'
 import { loadForkTree, loadRecipe } from '@/lib/recipes'
 import ForkTree from '@/components/ForkTree'
 import ShareButtons from '@/components/ShareButtons'
+import ReportButton from '@/components/ReportButton'
 import { SITE_URL } from '@/lib/supabase/env'
 import {
   CATEGORY, COST, DIFFICULTY, EXCLUSIVE_LICENSE_NAME, LICENSE_NAME, LICENSE_URL, PREMIUM_LICENSE_NAME, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, SKIN_TYPE, WARNING_CATEGORY, label,
@@ -355,6 +356,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             <Link href={`/login?next=/recipes/${r.slug}`}>Đăng nhập để lưu công thức yêu thích</Link>
           )}
           {isFavorite && <Link href="/my/favorites">Xem công thức yêu thích</Link>}
+          {user && !isAuthor && published && <ReportButton type="recipe" id={r.id} back={`/recipes/${r.slug}`} label="Báo cáo công thức" />}
         </div>
       )}
 
@@ -624,6 +626,9 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
                   <input type="hidden" name="id" value={c.id} />
                   <button className="btn secondary small" type="submit">Xoá</button>
                 </form>
+              )}
+              {user && user.id !== c.user_id && c.status === 'visible' && (
+                <ReportButton type="comment" id={c.id} back={`/recipes/${r.slug}#cong-dong`} />
               )}
               {isStaff && (
                 <form action={moderateComment}>

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { SKIN_TYPE } from '@/lib/labels'
 import { deleteRating, moderateRating, rate } from '@/app/recipes/[slug]/actions'
+import ReportButton from './ReportButton'
 
 export type RecipeReview = {
   user_id: string
@@ -149,6 +150,9 @@ export default function RecipeReviews(props: {
             <div className="small muted">{criteria.filter((c) => r[c.key] != null).map((c) => `${c.label}: ${r[c.key]}/5`).join(' · ')}</div>
           )}
           {r.body && <div className="prewrap">{r.body}</div>}
+          {loggedIn && userId !== r.user_id && r.status === 'visible' && r.body && (
+            <ReportButton type="rating" id={`${recipeId}:${r.user_id}`} back={`/recipes/${slug}#danh-gia`} label="Báo cáo đánh giá" />
+          )}
           {isStaff && (
             <form action={moderateRating} className="row small">
               <input type="hidden" name="slug" value={slug} />

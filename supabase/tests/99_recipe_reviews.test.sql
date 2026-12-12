@@ -59,8 +59,8 @@ insert into public.recipe_favorites (recipe_id) values ('rcp_lip_balm');
 select tests.throws($$insert into public.recipe_favorites (recipe_id) values ('rcp_lip_balm')$$, 'duplicate', 'không lưu trùng');
 select tests.throws($$insert into public.recipe_favorites (recipe_id, user_id) values ('rcp_sugar_scrub', '00000000-0000-0000-0000-0000000000c2')$$, 'permission denied', 'không lưu hộ người khác');
 reset role;
-insert into public.recipes (id, slug, title_vi, category, product_type, status)
-  values ('rcp_zz_fav_draft', 'zz-fav-draft', 'Nháp của người khác', 'skin_care', 'leave_on', 'draft');
+insert into public.recipes (id, slug, title_vi, category, product_type, status, author_id)
+  values ('rcp_zz_fav_draft', 'zz-fav-draft', 'Nháp của người khác', 'skin_care', 'leave_on', 'draft', '00000000-0000-0000-0000-0000000000c2');
 set role authenticated;
 select tests.throws($$insert into public.recipe_favorites (recipe_id) values ('rcp_zz_fav_draft')$$, 'row-level security', 'không lưu công thức chưa xuất bản của người khác');
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c2","role":"authenticated"}', false);

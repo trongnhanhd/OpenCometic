@@ -5,6 +5,7 @@ import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import LinkedText from '@/components/LinkedText'
 import ShareButtons from '@/components/ShareButtons'
+import ReportButton from '@/components/ReportButton'
 import { SITE_URL } from '@/lib/supabase/env'
 import { FORUM_POST_SELECT, FORUM_STATUS, fmtTime, forumLabel, type ForumPost } from '@/lib/forum'
 import { addReply, deletePost, deleteReply, moderatePost, moderateReply, setPostFlags } from '../actions'
@@ -72,6 +73,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
       )}
       <div className="card"><LinkedText text={p.body} /></div>
       {p.status === 'visible' && <ShareButtons url={`${SITE_URL}/community/${p.id}`} title={p.title} />}
+      {user && !isAuthor && p.status === 'visible' && <ReportButton type="forum_post" id={p.id} back={`/community/${p.id}`} label="Báo cáo bài viết" />}
 
       {(isAuthor || isStaff) && (
         <div className="row-actions small">
@@ -106,6 +108,9 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
             {x.status === 'hidden' && <> · <span className="chip danger">Đã ẩn</span></>}
           </p>
           <LinkedText text={x.body} />
+          {user && user.id !== x.author_id && x.status === 'visible' && (
+            <ReportButton type="forum_reply" id={x.id} back={`/community/${p.id}#tra-loi`} />
+          )}
           {(user?.id === x.author_id || isStaff) && (
             <div className="row-actions small">
               <form action={deleteReply}><input type="hidden" name="post_id" value={p.id} /><input type="hidden" name="id" value={x.id} /><button className="linkish" type="submit">Xoá</button></form>
