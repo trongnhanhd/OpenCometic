@@ -4,6 +4,7 @@ import { CATEGORY, DIFFICULTY, PRODUCT_TYPE, SKIN_TYPE, label } from '@/lib/labe
 import { verdictClass } from '@/lib/skin'
 import { REGIONS, REGION_CODES, regionName } from '@/lib/legal'
 import { plainPattern } from '@/lib/search'
+import Icon from '@/components/Icon'
 
 export const dynamic = 'force-dynamic'
 
@@ -51,84 +52,144 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
     : { data: [] as Stat[] }
   const stats = new Map(((statRows ?? []) as Stat[]).map((s) => [s.recipe_id, s]))
 
+  const filtered = Boolean(sp.q || sp.category || sp.tag || sp.difficulty || sp.kv || skin)
+  const href = (over: Partial<Search>) => {
+    const u = new URLSearchParams()
+    const m: Search = { q: sp.q || undefined, category: sp.category, tag: sp.tag, difficulty: sp.difficulty, kv: sp.kv, da: skin ?? undefined, ...over }
+    for (const [k, v] of Object.entries(m)) if (v) u.set(k, String(v))
+    const q = u.toString()
+    return q ? `/?${q}` : '/'
+  }
+
   return (
-    <>
-      <h1>Công thức mở</h1>
-      <p className="muted">
-        Công thức do cộng đồng đóng góp: xem, tải về và tự làm. Mọi công thức đều kèm cảnh báo an toàn do điều hành viên kiểm duyệt,
-        và được chia sẻ theo giấy phép CC BY-SA 4.0. Cần công thức được biên soạn chi tiết hơn về quy trình, công dụng và đối tượng
-        sử dụng? Xem <Link href="/premium">công thức premium</Link>. Muốn công thức thiết kế riêng cho làn da của bạn? Xem{' '}
-        <Link href="/exclusive">công thức độc quyền</Link>.
-      </p>
+    <div className="layout-side">
+      <div>
+        <header className="page-head">
+          <h1>Thư viện công thức mỹ phẩm mở</h1>
+          <p className="lead">
+            Xem, nhân bản và tự làm công thức do cộng đồng đóng góp. Mọi công thức đều kèm cảnh báo an toàn do điều hành viên kiểm duyệt
+            và được chia sẻ theo giấy phép CC BY-SA 4.0.
+          </p>
+        </header>
 
-      <form className="filters" method="get">
-        <input name="q" placeholder="Tìm theo tên, nguyên liệu, INCI…" defaultValue={sp.q ?? ''} style={{ flex: '1 1 240px' }} />
-        <select name="category" defaultValue={sp.category ?? ''}>
-          <option value="">Mọi nhóm</option>
-          {Object.entries(CATEGORY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-        </select>
-        <select name="kv" defaultValue={sp.kv ?? ''} aria-label="Khu vực pháp lý">
-          <option value="">Mọi khu vực pháp lý</option>
-          {REGIONS.map((g) => <option key={g.code} value={g.code}>Tuân thủ {g.name}</option>)}
-        </select>
-        <select name="da" defaultValue={skin ?? ''} aria-label="Hợp với loại da">
-          <option value="">Mọi loại da</option>
-          {Object.entries(SKIN_TYPE).map(([k, v]) => <option key={k} value={k}>Hợp {v.toLowerCase()}</option>)}
-        </select>
-        <select name="difficulty" defaultValue={sp.difficulty ?? ''}>
-          <option value="">Mọi độ khó</option>
-          {Object.entries(DIFFICULTY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-        </select>
-        <select name="tag" defaultValue={sp.tag ?? ''}>
-          <option value="">Mọi tag</option>
-          {(tags ?? []).map((t) => <option key={t.id} value={t.id}>{t.label_vi}</option>)}
-        </select>
-        <button className="btn" type="submit">Lọc</button>
-      </form>
+        <form className="filter-panel" method="get">
+          <div className="filter-top">
+            <label className="search-pill">
+              <Icon name="search" />
+              <input name="q" placeholder="Tìm theo tên, nguyên liệu, INCI…" defaultValue={sp.q ?? ''} aria-label="Tìm công thức" />
+            </label>
+            {!error && <span className="count-pill"><Icon name="science" /> {rows.length} công thức</span>}
+          </div>
+          <div className="chips" role="list" aria-label="Nhóm công thức">
+            <Link role="listitem" className={`chip big${!sp.category ? ' active' : ''}`} href={href({ category: undefined })}>Tất cả</Link>
+            {Object.entries(CATEGORY).map(([k, v]) => (
+              <Link role="listitem" key={k} className={`chip big${sp.category === k ? ' active' : ''}`} href={href({ category: k })}>{v}</Link>
+            ))}
+          </div>
+          {sp.category && <input type="hidden" name="category" value={sp.category} />}
+          <div className="filter-selects">
+            <select name="da" defaultValue={skin ?? ''} aria-label="Hợp với loại da">
+              <option value="">Mọi loại da</option>
+              {Object.entries(SKIN_TYPE).map(([k, v]) => <option key={k} value={k}>Hợp {v.toLowerCase()}</option>)}
+            </select>
+            <select name="kv" defaultValue={sp.kv ?? ''} aria-label="Khu vực pháp lý">
+              <option value="">Mọi khu vực pháp lý</option>
+              {REGIONS.map((g) => <option key={g.code} value={g.code}>Tuân thủ {g.name}</option>)}
+            </select>
+            <select name="difficulty" defaultValue={sp.difficulty ?? ''} aria-label="Độ khó">
+              <option value="">Mọi độ khó</option>
+              {Object.entries(DIFFICULTY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            </select>
+            <select name="tag" defaultValue={sp.tag ?? ''} aria-label="Tag">
+              <option value="">Mọi tag</option>
+              {(tags ?? []).map((t) => <option key={t.id} value={t.id}>{t.label_vi}</option>)}
+            </select>
+            <button className="btn" type="submit">Lọc</button>
+            {filtered && <Link className="btn secondary" href="/">Bỏ lọc</Link>}
+          </div>
+        </form>
 
-      {error && <p className="error">Không tải được danh sách: {error.message}</p>}
+        {error && <p className="error">Không tải được danh sách: {error.message}</p>}
 
-      {!error && rows.length === 0 && (
-        <div className="notice">
-          Chưa có công thức nào được xuất bản{sp.q || sp.category || sp.tag || sp.difficulty || skin ? ' khớp bộ lọc' : ''}.
-          {isStaff && (
-            <> Vào <Link href="/admin">trang kiểm duyệt</Link> để duyệt cảnh báo và xuất bản công thức.</>
-          )}
+        {!error && rows.length === 0 && (
+          <div className="empty-state">
+            <Icon name="science" />
+            <p>Chưa có công thức nào được xuất bản{filtered ? ' khớp bộ lọc' : ''}.</p>
+            {isStaff && <p className="small">Vào <Link href="/admin">trang kiểm duyệt</Link> để duyệt cảnh báo và xuất bản công thức.</p>}
+          </div>
+        )}
+
+        {skin && rows.length > 0 && (
+          <p className="muted small">
+            Xếp theo độ tương thích với {label(SKIN_TYPE, skin).toLowerCase()}, chấm tự động từ bảng thành phần (không gồm nhóm tóc và môi).{' '}
+            <Link href="/about#tuong-thich-da">Cách tính</Link>
+          </p>
+        )}
+
+        <div className="card-grid">
+          {rows.map((r) => {
+            const s = stats.get(r.id)
+            const f = fit.get(r.id)
+            return (
+              <article className="card recipe-tile" key={r.id}>
+                <div className="tile-head">
+                  <div>
+                    <h3><Link className="title" href={`/recipes/${r.slug}`}>{r.title_vi}</Link></h3>
+                    <div className="tile-meta">{label(CATEGORY, r.category)} · {label(PRODUCT_TYPE, r.product_type)}</div>
+                  </div>
+                  {f && <span className={`chip ${verdictClass(f.score)}`} title={`Độ tương thích ${f.score}/100`}>{f.verdict} · {f.score}</span>}
+                </div>
+                {r.description_vi && <p className="tile-desc">{r.description_vi}</p>}
+                <dl className="tile-stats">
+                  <div><dt>Độ khó</dt><dd>{label(DIFFICULTY, r.difficulty)}</dd></div>
+                  <div><dt>Đánh giá</dt><dd className="mono">{s?.rating_count ? <>★ {Number(s.avg_stars).toFixed(1)} <span className="muted">({s.rating_count})</span></> : '—'}</dd></div>
+                  <div><dt>Đã làm thử</dt><dd className="mono accent">{s?.make_count ?? 0}</dd></div>
+                </dl>
+                {(r.allergen_flags.length > 0 || r.target_regions?.length > 0) && (
+                  <div className="chips">
+                    {r.allergen_flags.map((a) => <span key={a} className="chip danger">Dị ứng: {a}</span>)}
+                    {r.target_regions?.length > 0 && <span className="chip"><Icon name="verified" /> {r.target_regions.map(regionName).join(', ')}</span>}
+                  </div>
+                )}
+                <div className="tile-foot">
+                  {r.title_en ? <span className="muted small">{r.title_en}</span> : <span />}
+                  <Link className="btn pill small" href={`/recipes/${r.slug}`}>Xem công thức</Link>
+                </div>
+              </article>
+            )
+          })}
         </div>
-      )}
-
-      {skin && rows.length > 0 && (
-        <p className="muted small">
-          Xếp theo độ tương thích với {label(SKIN_TYPE, skin).toLowerCase()}, chấm tự động từ bảng thành phần (không gồm nhóm tóc và môi).{' '}
-          <Link href="/about#tuong-thich-da">Cách tính</Link>
-        </p>
-      )}
-
-      <div className="grid">
-        {rows.map((r) => {
-          const s = stats.get(r.id)
-          const f = fit.get(r.id)
-          return (
-            <article className="card" key={r.id}>
-              <h3><Link className="title" href={`/recipes/${r.slug}`}>{r.title_vi}</Link></h3>
-              {r.title_en && <div className="muted small">{r.title_en}</div>}
-              <div className="chips">
-                {f && <span className={`chip ${verdictClass(f.score)}`} title={`Độ tương thích ${f.score}/100`}>{f.verdict} · {f.score}</span>}
-                <span className="chip">{label(CATEGORY, r.category)}</span>
-                <span className="chip">{label(DIFFICULTY, r.difficulty)}</span>
-                <span className="chip">{label(PRODUCT_TYPE, r.product_type)}</span>
-                {r.allergen_flags.map((a) => <span key={a} className="chip danger">Dị ứng: {a}</span>)}
-                {r.target_regions?.length > 0 && <span className="chip">Pháp lý: {r.target_regions.map(regionName).join(", ")}</span>}
-              </div>
-              {r.description_vi && <p className="small" style={{ margin: '0.3rem 0' }}>{r.description_vi}</p>}
-              <div className="muted small">
-                {s?.rating_count ? <><span className="stars">★</span> {Number(s.avg_stars).toFixed(1)} ({s.rating_count}) · </> : null}
-                {s?.make_count ?? 0} người đã làm thử
-              </div>
-            </article>
-          )
-        })}
       </div>
-    </>
+
+      <aside className="side-panel">
+        <div className="panel">
+          <div className="panel-head">
+            <span className="spark"><Icon name="spa" /></span>
+            <div>
+              <h2>Tìm theo làn da</h2>
+              <p className="small muted">Công thức chấm điểm tương thích tự động</p>
+            </div>
+          </div>
+          <div className="chips">
+            {Object.entries(SKIN_TYPE).map(([k, v]) => (
+              <Link key={k} className={`chip big${skin === k ? ' active' : ''}`} href={href({ da: k })}>{v}</Link>
+            ))}
+          </div>
+          <hr />
+          <h3>Công cụ cho người pha chế</h3>
+          <ul className="tool-list">
+            <li><Link href="/ingredients/check"><Icon name="compare_arrows" /> Kiểm tra kết hợp nguyên liệu</Link></li>
+            <li><Link href="/legal"><Icon name="verified" /> Tra cứu pháp lý và chức năng</Link></li>
+            <li><Link href="/top"><Icon name="monitoring" /> Xếp hạng công thức</Link></li>
+            <li><Link href="/guide"><Icon name="biotech" /> Hướng dẫn cho người mới</Link></li>
+          </ul>
+          <hr />
+          <p className="small muted">
+            Cần công thức biên soạn chi tiết hơn? Xem <Link href="/premium">công thức premium</Link>. Muốn công thức thiết kế riêng cho
+            làn da của bạn? Xem <Link href="/exclusive">công thức độc quyền</Link>.
+          </p>
+        </div>
+      </aside>
+    </div>
   )
 }
