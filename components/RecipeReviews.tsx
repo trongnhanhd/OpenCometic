@@ -3,6 +3,8 @@ import UserLink from '@/components/UserLink'
 import { SKIN_TYPE } from '@/lib/labels'
 import { deleteRating, moderateRating, rate } from '@/app/recipes/[slug]/actions'
 import ReportButton from './ReportButton'
+import HelpfulButton from './HelpfulButton'
+import type { Helpful } from '@/lib/helpful'
 
 export type RecipeReview = {
   user_id: string
@@ -44,18 +46,20 @@ export default function RecipeReviews(props: {
   avgStars: number | null
   ratingCount: number
   filterSkin: string | null
+  helpful: Helpful
 }) {
-  const { slug, recipeId, hairCare, canReview, loggedIn, userId, isStaff, hasMade, mine, reviews, makers, summary, avgStars, ratingCount } = props
+  const { slug, recipeId, hairCare, canReview, loggedIn, userId, isStaff, hasMade, mine, reviews, makers, summary, avgStars, ratingCount, helpful } = props
+  const votes = (r: RecipeReview) => helpful.counts.get(`${recipeId}:${r.user_id}`) ?? 0
   const criteria = [
     { key: 'ease', label: 'Dễ làm' },
     { key: 'feel', label: hairCare ? 'Cảm giác trên tóc' : 'Cảm giác trên da' },
     { key: 'stability', label: 'Độ ổn định' },
   ] as const
   const filter = props.filterSkin && props.filterSkin in SKIN_TYPE ? props.filterSkin : null
-  // Người đã làm thử lên trước, rồi mới nhất trước
+  // Người đã làm thử lên trước, rồi nhận xét được nhiều người thấy hữu ích, rồi mới nhất
   const sorted = [...reviews]
     .filter((r) => !filter || r.skin_type === filter)
-    .sort((a, b) => Number(makers.has(b.user_id)) - Number(makers.has(a.user_id)) || b.updated_at.localeCompare(a.updated_at))
+    .sort((a, b) => Number(makers.has(b.user_id)) - Number(makers.has(a.user_id)) || votes(b) - votes(a) || b.updated_at.localeCompare(a.updated_at))
   const skinCounts = new Map<string, number>()
   for (const r of reviews) if (r.skin_type && r.status === 'visible') skinCounts.set(r.skin_type, (skinCounts.get(r.skin_type) ?? 0) + 1)
   const skinAvg = (s: string) => {
@@ -151,6 +155,10 @@ export default function RecipeReviews(props: {
             <div className="small muted">{criteria.filter((c) => r[c.key] != null).map((c) => `${c.label}: ${r[c.key]}/5`).join(' · ')}</div>
           )}
           {r.body && <div className="prewrap">{r.body}</div>}
+          {r.body && r.status === 'visible' && (
+            <HelpfulButton type="rating" id={`${recipeId}:${r.user_id}`} back={`/recipes/${slug}#danh-gia`} count={votes(r)}
+              voted={helpful.mine.has(`${recipeId}:${r.user_id}`)} canVote={loggedIn && userId !== r.user_id} />
+          )}
           {loggedIn && userId !== r.user_id && r.status === 'visible' && r.body && (
             <ReportButton type="rating" id={`${recipeId}:${r.user_id}`} back={`/recipes/${slug}#danh-gia`} label="Báo cáo đánh giá" />
           )}

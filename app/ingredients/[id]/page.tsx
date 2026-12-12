@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import ReportButton from '@/components/ReportButton'
+import HelpfulButton from '@/components/HelpfulButton'
+import { loadHelpful } from '@/lib/helpful'
 import Warnings from '@/components/Warnings'
 import type { Warning } from '@/lib/recipes'
 import { fmtTime, forumLabel } from '@/lib/forum'
@@ -105,7 +107,10 @@ export default async function IngredientPage({ params }: { params: Promise<Param
     ).values(),
   ].sort((a, b) => a.title_vi.localeCompare(b.title_vi, 'vi'))
   const posts = (postData ?? []) as Post[]
-  const reviews = (reviewData ?? []) as unknown as IngredientReview[]
+  const reviewsRaw = (reviewData ?? []) as unknown as IngredientReview[]
+  const helpful = await loadHelpful(supabase, 'ingredient_review', reviewsRaw.map((x) => String(x.id)), user?.id ?? null)
+  // Nhận xét được nhiều người thấy hữu ích lên trước, rồi mới nhất
+  const reviews = [...reviewsRaw].sort((a, b) => (helpful.counts.get(String(b.id)) ?? 0) - (helpful.counts.get(String(a.id)) ?? 0) || b.created_at.localeCompare(a.created_at))
   const stat = (statData ?? null) as ReviewStats | null
   const mine = user ? reviews.find((r) => r.user_id === user.id) ?? null : null
   const sources = (sourceData ?? []) as { id: string; title: string; url: string | null }[]
@@ -298,6 +303,10 @@ export default async function IngredientPage({ params }: { params: Promise<Param
                   <input type="hidden" name="id" value={r.id} />
                   <button className="btn secondary small" type="submit">Xoá</button>
                 </form>
+              )}
+              {r.status === 'visible' && (
+                <HelpfulButton type="ingredient_review" id={String(r.id)} back={`/ingredients/${encodeURIComponent(id)}#danh-gia`}
+                  count={helpful.counts.get(String(r.id)) ?? 0} voted={helpful.mine.has(String(r.id))} canVote={!!user && user.id !== r.user_id} />
               )}
               {user && user.id !== r.user_id && r.status === 'visible' && (
                 <ReportButton type="ingredient_review" id={r.id} back={`/ingredients/${encodeURIComponent(id)}`} />
