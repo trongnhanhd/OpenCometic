@@ -4,6 +4,8 @@ import { useMemo, useState, useTransition } from 'react'
 import { saveRecipeAction } from '@/app/recipes/editor-actions'
 import { CATEGORY, COST, DIFFICULTY, PRODUCT_TYPE, SKIN } from '@/lib/labels'
 import { REGIONS } from '@/lib/legal'
+import { checkHazards } from '@/lib/hazards'
+import Hazards from './Hazards'
 import {
   AUTO_TAGS, emptyItem, emptyPhase, phaseCode, toPayload,
   type EditorItem, type EditorPhase, type EditorState, type Option,
@@ -11,7 +13,7 @@ import {
 
 type Props = {
   initial: EditorState
-  ingredients: (Option & { phase_hint: string | null; typical?: string })[]
+  ingredients: (Option & { phase_hint: string | null; typical?: string; inci?: string })[]
   equipment: Option[]
   tags: Option[]
 }
@@ -38,6 +40,20 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
   const total = useMemo(() => allItems.reduce((sum, i) => sum + (parseFloat(i.percentage) || 0), 0), [allItems])
   const qsCount = allItems.filter((i) => i.is_qs && i.ingredient_id === 'ing_aqua').length
   const ingById = useMemo(() => new Map(ingredients.map((i) => [i.id, i])), [ingredients])
+
+  const hazards = useMemo(
+    () =>
+      checkHazards(
+        allItems.map((i) => {
+          const o = ingById.get(i.ingredient_id)
+          const pct = parseFloat(i.percentage)
+          return { name: o?.inci ?? o?.label ?? '', pct: i.is_qs || !Number.isFinite(pct) ? null : pct }
+        }),
+        s.product_type === 'rinse_off' ? 'rinse_off' : 'leave_on',
+        s.ph_min === '' ? null : Number(s.ph_min),
+      ),
+    [allItems, ingById, s.product_type, s.ph_min],
+  )
 
   function fillQs() {
     // Đặt nước “vừa đủ” = 100 − tổng các nguyên liệu khác
@@ -184,6 +200,12 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
           <span className={totalOk ? 'ok' : 'error'} style={{ padding: '0.2rem 0.6rem' }}>Tổng: {Math.round(total * 1000) / 1000}%</span>
           {qsCount > 0 && !totalOk && <button type="button" className="btn small" onClick={fillQs}>Tính nước vừa đủ</button>}
         </div>
+        {hazards.length > 0 && (
+          <div style={{ marginTop: '0.6rem' }}>
+            <strong className="small">Chất cấm và phối hợp cần xem lại</strong>
+            <Hazards hazards={hazards} />
+          </div>
+        )}
       </fieldset>
 
       <fieldset>

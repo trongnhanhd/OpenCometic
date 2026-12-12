@@ -3,6 +3,7 @@
  * Hàm thuần (không gọi mạng) để trang máy chủ truyền dữ liệu vào và hiển thị kết quả.
  */
 import type { LegalRegion } from './legal'
+import { checkHazards, type HazardHit } from './hazards'
 
 export type AnalyzeIngredient = {
   id: string
@@ -425,6 +426,35 @@ export type AnalysisResult = {
   phWindow: { min: number; max: number } | null
   hasWater: boolean
   kr: KrResult | null
+  /** Chất cấm (Phụ lục II), phối hợp có thể tạo chất cấm, giới hạn cộng dồn */
+  hazards: HazardHit[]
+}
+
+/** Mục Phụ lục II chỉ cấm khi kèm điều kiện (ngoại lệ, độ tinh khiết, tạp chất…) */
+const CONDITIONAL_BAN = /exception|except|unless|other than|provided|purity|impurit|trace|content of|when |if |containing more than|in concentrations? (above|exceeding)/i
+
+/** Chất trong danh mục thuộc Phụ lục II: cấm tuyệt đối → fail; cấm có điều kiện → warn. */
+export function annexIIHazards(catalog: CatalogHit[]): HazardHit[] {
+  const out: HazardHit[] = []
+  for (const c of catalog) {
+    const bans = c.eu.filter((x) => x.status === 'prohibited').map((x) => x.rule)
+    if (!bans.length) continue
+    const otherRefs = c.eu.filter((x) => x.status !== 'prohibited').map((x) => `${x.rule.annex}/${x.rule.ref}`)
+    const conditional = otherRefs.length > 0 || bans.some((b) => CONDITIONAL_BAN.test(`${b.substance ?? ''} ${b.other_text ?? ''}`))
+    const refs = [...new Set(bans.map((b) => b.ref))].map((r) => `II/${r}`).join(', ')
+    const sub = bans.map((b) => b.substance).filter(Boolean)[0] ?? ''
+    out.push({
+      id: `annex2-${c.entry.inci_key}`,
+      level: conditional ? 'warn' : 'fail',
+      title: `${c.entry.inci_name}: chất cấm (Phụ lục ${refs})`,
+      names: [c.entry.inci_name],
+      basis: `EU 1223/2009 Phụ lục ${refs}${otherRefs.length ? `; được phép có điều kiện ở ${[...new Set(otherRefs)].join(', ')}` : ''}`,
+      text: conditional
+        ? `Mục cấm có ngoại lệ hoặc điều kiện${sub ? ` (${sub.slice(0, 240)})` : ''}. Chỉ dùng khi đúng ngoại lệ đó, kiểm tra chứng nhận nguyên liệu; nếu không, bỏ chất này khỏi công thức.`
+        : `Không được có trong mỹ phẩm bán tại EU${sub ? ` (${sub.slice(0, 240)})` : ''}. Bỏ chất này khỏi công thức; nhiều khu vực khác (ASEAN, Việt Nam) cũng cấm theo danh mục tương tự.`,
+    })
+  }
+  return out
 }
 
 const FOOD_ALLERGENS = new Set(['tree_nut', 'peanut', 'soy', 'gluten', 'milk', 'egg', 'fragrance'])
@@ -680,11 +710,11 @@ export function analyzeFormula(input: {
         level: euBinding ? 'fail' : 'warn',
         text: `${pre ? pre + 'không' : 'Không'} được phép dùng cho ${productType === 'rinse_off' ? 'sản phẩm rửa trôi' : 'sản phẩm lưu trên da'} theo Phụ lục V/VI của EU: ${notAllowed.join(', ')}.`,
       })
-    const banned = catalog.filter((c) => c.eu.some((x) => x.status === 'prohibited')).map((c) => c.entry.inci_name)
-    if (banned.length)
+    const bannedHits = annexIIHazards(catalog)
+    if (bannedHits.length)
       checks.push({
-        level: 'warn',
-        text: `${pre ? pre + 'có' : 'Có'} tên trong Phụ lục II (danh mục chất cấm) của EU: ${banned.join(', ')}. Một số mục chỉ cấm khi không đạt điều kiện tinh chế hay độ tinh khiết, xem chi tiết bên dưới.`,
+        level: bannedHits.some((h) => h.level === 'fail') ? 'fail' : 'warn',
+        text: `${pre ? pre + 'có' : 'Có'} chất trong Phụ lục II (danh mục chất cấm) của EU: ${bannedHits.map((h) => h.names[0]).join(', ')}. Xem mục "Chất cấm và phối hợp tạo chất cấm".`,
       })
     const allergens = catalog.filter((c) => c.allergenLabel).map((c) => c.entry.inci_name)
     if (allergens.length)
@@ -696,7 +726,26 @@ export function analyzeFormula(input: {
 
   if (unknown.length) checks.push({ level: 'warn', text: `${unknown.length} tên INCI chưa có trong thư viện và danh mục, chưa được đánh giá.` })
 
-  return { items, unknown, catalog, checks, phWindow, hasWater, kr }
+  const hazards = [
+    ...annexIIHazards(catalog),
+    ...checkHazards(
+      [
+        ...items.map((it) => ({ name: it.ing.inci_name, pct: it.pct })),
+        ...catalog.map((c) => ({ name: c.entry.inci_name, pct: c.line.pct, annexRefs: (c.entry.eu_annex_refs ?? '').split(/\s+/).filter(Boolean) })),
+        ...unknown.map((u) => ({ name: u.name, pct: u.pct })),
+      ],
+      input.productType,
+      ph,
+    ),
+  ].sort((a, b) => (a.level === b.level ? 0 : a.level === 'fail' ? -1 : 1))
+  const combo = hazards.filter((h) => !h.id.startsWith('annex2-'))
+  if (combo.length)
+    checks.unshift({
+      level: combo.some((h) => h.level === 'fail') ? 'fail' : 'warn',
+      text: `Phát hiện ${combo.length} vấn đề phối hợp hoặc giới hạn cộng dồn: ${combo.map((h) => h.title).join('; ')}.`,
+    })
+
+  return { items, unknown, catalog, checks, phWindow, hasWater, kr, hazards }
 }
 
 export const fmtPct = (n: number | null | undefined) =>
