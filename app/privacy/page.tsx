@@ -4,7 +4,7 @@ export default function Privacy() {
   return (
     <div style={{ maxWidth: 720 }}>
       <h1>Chính sách quyền riêng tư</h1>
-      <p className="muted">Cập nhật ngày 11/12/2026</p>
+      <p className="muted">Cập nhật ngày 12/12/2026</p>
       <h2>Dữ liệu chúng tôi lưu</h2>
       <ul>
         <li>Email bạn dùng để đăng nhập (qua liên kết email, Google hoặc Facebook).</li>
@@ -12,6 +12,7 @@ export default function Privacy() {
         <li>Nội dung bạn đăng: công thức, bình luận, đánh giá, đánh dấu “đã làm”.</li>
         <li>Nếu bạn đặt công thức độc quyền: hồ sơ da (loại da, vấn đề da, dị ứng, sản phẩm đang dùng, tình trạng mang thai/cho con bú nếu bạn đánh dấu),
           mong muốn về sản phẩm, giá và thời điểm thanh toán; với gói công thức + nguyên liệu và gói sản phẩm thêm tên người nhận, số điện thoại, địa chỉ giao hàng và mã vận đơn. Chúng tôi không lưu số tài khoản hay thông tin thẻ của bạn.</li>
+        <li>Nếu bạn lưu hồ sơ da trong tài khoản: tên hồ sơ, loại da, độ nhạy cảm, vấn đề da, ưu tiên, dị ứng, sản phẩm đang dùng, khí hậu, tình trạng mang thai/cho con bú và ghi chú. Chỉ bạn xem được; bạn tự sửa hoặc xoá bất cứ lúc nào tại trang Hồ sơ da.</li>
         <li>Nếu bạn đăng ký gói premium: gói đã chọn, số tiền, mã chuyển khoản, thời điểm thanh toán và hạn premium. Hạn premium chỉ bạn và ban quản trị xem được.</li>
       </ul>
       <h2>Cách sử dụng</h2>

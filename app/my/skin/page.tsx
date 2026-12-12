@@ -1,0 +1,116 @@
+import Link from 'next/link'
+import { redirect } from 'next/navigation'
+import { getViewer } from '@/lib/supabase/server'
+import Flash from '@/components/Flash'
+import SkinProfileFields, { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
+import { CONCERN, PREFERENCE, SENSITIVITY, SKIN_TYPE, label } from '@/lib/labels'
+import { createSkinProfile, deleteSkinProfile, setDefaultSkinProfile, updateSkinProfile } from './actions'
+
+export const dynamic = 'force-dynamic'
+export const metadata = { title: 'Hồ sơ da' }
+
+function Name({ p }: { p?: SkinProfile }) {
+  return (
+    <label>Tên hồ sơ<br />
+      <input name="name" required maxLength={60} defaultValue={p?.name ?? ''} placeholder="Ví dụ: Da mặt của tôi, Da đầu, Mẹ" style={{ width: '100%' }} />
+    </label>
+  )
+}
+
+function Notes({ p }: { p?: SkinProfile }) {
+  return (
+    <label>Ghi chú thêm<br />
+      <textarea name="notes" maxLength={2000} rows={2} defaultValue={p?.notes ?? ''} placeholder="Ví dụ: da dễ bong khi trời lạnh, mụn quanh cằm trước kỳ kinh" style={{ width: '100%' }} />
+    </label>
+  )
+}
+
+export default async function SkinProfiles() {
+  const { supabase, user, isPremium } = await getViewer()
+  if (!user) redirect('/login?next=/my/skin')
+  const [{ data }, { data: lim }] = await Promise.all([
+    supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('created_at'),
+    supabase.rpc('skin_profile_limit'),
+  ])
+  const list = (data ?? []) as SkinProfile[]
+  const limit = (lim as number | null) ?? (isPremium ? 10 : 1)
+  const canAdd = list.length < limit
+
+  return (
+    <div style={{ maxWidth: 860 }}>
+      <p className="small"><Link href="/my">← Của tôi</Link></p>
+      <h1>Hồ sơ da</h1>
+      <p>
+        Lưu loại da, vấn đề da, dị ứng và thói quen chăm sóc để dùng lại khi đặt{' '}
+        <Link href="/exclusive">công thức độc quyền</Link> hoặc khi chọn công thức phù hợp. Hồ sơ da là dữ liệu riêng: chỉ bạn xem và sửa được.
+      </p>
+      <p className="small muted">
+        Bạn đang dùng {list.length}/{limit} hồ sơ.{' '}
+        {isPremium
+          ? 'Tài khoản premium lưu được tới 10 hồ sơ, ví dụ cho da mặt, da đầu hoặc cho người thân.'
+          : <>Tài khoản thường lưu 1 hồ sơ. <Link href="/premium#goi">Nâng cấp premium</Link> để lưu tới 10 hồ sơ (da mặt, da đầu, người thân).</>}
+      </p>
+      <Flash />
+
+      {list.map((p) => (
+        <details key={p.id} id={`hs-${p.id}`} className="card" style={{ marginBottom: '0.8rem' }}>
+          <summary>
+            <strong>{p.name}</strong>{p.is_default && <span className="badge" style={{ marginLeft: '0.5rem' }}>Mặc định</span>}
+            <span className="muted small"> · {label(SKIN_TYPE, p.skin_type)} · {label(SENSITIVITY, p.sensitivity)}
+              {p.concerns.length > 0 && <> · {p.concerns.map((c) => label(CONCERN, c)).join(', ')}</>}
+            </span>
+          </summary>
+          <dl className="meta small" style={{ marginTop: '0.6rem' }}>
+            <dt>Ưu tiên</dt><dd>{p.preferences.length ? p.preferences.map((c) => label(PREFERENCE, c)).join(', ') : 'Không'}</dd>
+            <dt>Dị ứng đã biết</dt><dd>{p.allergies || 'Không'}</dd>
+            <dt>Mang thai / cho con bú</dt><dd>{p.pregnant_or_nursing ? <strong>Có</strong> : 'Không'}</dd>
+            <dt>Cập nhật</dt><dd>{new Date(p.updated_at).toLocaleString('vi-VN')}</dd>
+          </dl>
+          <div className="row small" style={{ gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.8rem' }}>
+            {isPremium && <Link className="btn small" href={`/exclusive?hs=${p.id}#dat-cong-thuc`}>Đặt công thức với hồ sơ này</Link>}
+            {!p.is_default && (
+              <form action={setDefaultSkinProfile}><input type="hidden" name="id" value={p.id} /><button className="btn small secondary" type="submit">Đặt làm mặc định</button></form>
+            )}
+            <form action={deleteSkinProfile}><input type="hidden" name="id" value={p.id} /><button className="btn small danger" type="submit">Xoá hồ sơ</button></form>
+          </div>
+          <form action={updateSkinProfile} className="card" style={{ display: 'grid', gap: '0.9rem' }}>
+            <input type="hidden" name="id" value={p.id} />
+            <fieldset>
+              <legend>Sửa hồ sơ</legend>
+              <Name p={p} />
+              <SkinProfileFields p={p} withPreferences />
+              <Notes p={p} />
+            </fieldset>
+            <div><button className="btn" type="submit">Lưu thay đổi</button></div>
+          </form>
+        </details>
+      ))}
+
+      <h2 id="them">Thêm hồ sơ da</h2>
+      {canAdd ? (
+        <form action={createSkinProfile} className="card" style={{ display: 'grid', gap: '0.9rem' }}>
+          <fieldset>
+            <legend>Hồ sơ mới</legend>
+            <Name />
+            <SkinProfileFields withPreferences />
+            <Notes />
+            {list.length > 0 && <label><input type="checkbox" name="is_default" /> Đặt làm hồ sơ mặc định</label>}
+          </fieldset>
+          <div><button className="btn" type="submit">Lưu hồ sơ</button></div>
+        </form>
+      ) : (
+        <div className="card paywall">
+          {isPremium ? (
+            <p className="small" style={{ margin: 0 }}>Bạn đã lưu tối đa {limit} hồ sơ da. Xoá bớt hồ sơ không dùng để thêm hồ sơ mới.</p>
+          ) : (
+            <>
+              <strong>Tài khoản thường lưu được 1 hồ sơ da.</strong>
+              <p className="small">Nâng cấp premium để lưu tới 10 hồ sơ, dùng cho da mặt, da đầu hoặc cho người thân, và đặt công thức độc quyền theo từng hồ sơ.</p>
+              <Link className="btn" href="/premium#goi">Đăng ký premium</Link>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}

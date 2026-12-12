@@ -17,7 +17,10 @@ export default async function MyRecipes() {
   return (
     <>
       <h1>Công thức của tôi</h1>
-      <p><Link className="btn" href="/recipes/new">+ Đăng công thức mới</Link></p>
+      <p className="row" style={{ gap: '0.6rem', flexWrap: 'wrap' }}>
+        <Link className="btn" href="/recipes/new">+ Đăng công thức mới</Link>
+        <Link className="btn secondary" href="/my/skin">Hồ sơ da</Link>
+      </p>
       {(data ?? []).length === 0 ? (
         <p className="muted">Bạn chưa có công thức nào.</p>
       ) : (
