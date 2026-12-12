@@ -73,7 +73,8 @@ jobs:
           url="$(printf '%s' "$SUPABASE_DB_URL" | tr -d '[:space:]')"
           if ! /usr/lib/postgresql/17/bin/pg_dump "$url" \
               --data-only --no-owner --no-privileges --format=custom \
-              --schema=public \
+              # Dùng --table thay vì --schema: khi có --table, pg_dump bỏ qua --schema
+              --table='public.*' \
               --table=storage.buckets --table=storage.objects \
               --file="$RUNNER_TEMP/opencosmetic-$stamp.dump" 2> "$RUNNER_TEMP/err.txt"; then
             sed -E 's/"[^"]*"/"***"/g; s#postgres(ql)?://[^ ]*#postgresql://***#g' "$RUNNER_TEMP/err.txt" | head -5
