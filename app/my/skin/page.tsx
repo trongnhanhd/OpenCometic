@@ -92,7 +92,7 @@ export default async function SkinProfiles() {
             </p>
           </div>
           <div className="card" style={{ marginTop: '0.6rem', background: 'var(--bg)' }}>
-            <SkinPlan p={p} />
+            <SkinPlan p={p} profileId={p.id} />
           </div>
           <dl className="meta small" style={{ marginTop: '0.6rem' }}>
             <dt>Ưu tiên</dt><dd>{p.preferences.length ? p.preferences.map((c) => label(PREFERENCE, c)).join(', ') : 'Không'}</dd>

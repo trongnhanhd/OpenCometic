@@ -6,7 +6,7 @@ const num = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 2 
 const phText = ([a, b]: [number, number]) => (a === b ? num(a) : `${num(a)}–${num(b)}`)
 
 /** Kế hoạch hoạt chất và khung công thức gợi ý cho một hồ sơ da (tính tại máy chủ, không lưu). */
-export default function SkinPlan({ p }: { p: ProfileInput }) {
+export default function SkinPlan({ p, profileId }: { p: ProfileInput; profileId?: string }) {
   const concerns = p.concerns.filter((c) => c !== 'other')
   if (!concerns.length) {
     return (
@@ -65,6 +65,12 @@ export default function SkinPlan({ p }: { p: ProfileInput }) {
         <ul className="small" style={{ margin: '0.4rem 0', paddingLeft: '1.2rem' }}>
           {sk.notes.map((n) => <li key={n}>{n}</li>)}
         </ul>
+        {profileId && (
+          <p style={{ margin: '0.4rem 0' }}>
+            <Link className="btn" href={`/recipes/new?hs=${encodeURIComponent(profileId)}`}>Tạo bản nháp từ khung này</Link>{' '}
+            <span className="muted small">Mở trình soạn với khung đã điền sẵn; chỉ lưu khi bạn bấm lưu.</span>
+          </p>
+        )}
         <p className="muted small" style={{ margin: 0 }}>
           Dòng tô màu là hoạt chất chọn theo vấn đề da. Khung là điểm bắt đầu tham khảo, chưa được kiểm nghiệm; hãy nhập vào trình soạn để kiểm tra giới hạn
           pháp lý và cảnh báo trước khi làm. <Link href="/skin-research">Cơ sở nghiên cứu</Link>
