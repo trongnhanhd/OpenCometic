@@ -6,6 +6,7 @@ import { CATEGORY, COST, DIFFICULTY, PRODUCT_TYPE, SKIN } from '@/lib/labels'
 import { REGIONS } from '@/lib/legal'
 import { checkHazards } from '@/lib/hazards'
 import Hazards from './Hazards'
+import HazardRules from './HazardRules'
 import {
   AUTO_TAGS, emptyItem, emptyPhase, phaseCode, toPayload,
   type EditorItem, type EditorPhase, type EditorState, type Option,
@@ -204,6 +205,9 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
           <div style={{ marginTop: '0.6rem' }}>
             <strong className="small">Chất cấm và phối hợp cần xem lại</strong>
             <Hazards hazards={hazards} />
+            {hazards.some((h) => h.level === 'fail') && (
+              <details className="small"><summary>Xem quy tắc chất cấm và giới hạn cộng dồn</summary><HazardRules heading="h3" /></details>
+            )}
           </div>
         )}
       </fieldset>

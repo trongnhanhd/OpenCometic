@@ -187,8 +187,13 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
             {ph !== null && <> · pH {String(ph).replace('.', ',')}</>} · nhận diện {result.items.length + result.catalog.length}/{result.items.length + result.catalog.length + result.unknown.length} thành phần
           </p>
 
-          <h3 id="chat-cam">Chất cấm và phối hợp tạo chất cấm</h3>
-          <Hazards hazards={result.hazards} empty="Không phát hiện chất cấm, phối hợp tạo chất cấm hay vượt giới hạn cộng dồn trong các thành phần đã nhận diện." />
+          {result.hazards.length > 0 && (
+            <>
+              <h3 id="chat-cam">Chất cấm và phối hợp tạo chất cấm</h3>
+              <Hazards hazards={result.hazards} />
+            </>
+          )}
+          {result.hazards.some((h) => h.level === 'fail') && <HazardRules heading="h3" />}
 
           <ul className="analyze-checks">
             {result.checks.map((c, i) => (
@@ -445,8 +450,6 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
         </section>
       )}
 
-
-      <HazardRules />
 
       <h2 id="khu-vuc">Tóm tắt pháp lý theo khu vực</h2>
       <nav className="row small region-tabs" aria-label="Chọn khu vực">
