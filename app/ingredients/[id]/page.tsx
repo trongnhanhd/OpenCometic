@@ -1,0 +1,315 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { getViewer } from '@/lib/supabase/server'
+import Flash from '@/components/Flash'
+import Warnings from '@/components/Warnings'
+import type { Warning } from '@/lib/recipes'
+import { fmtTime, forumLabel } from '@/lib/forum'
+import {
+  ING_ORIGIN, ING_PHASE, PRODUCT_SCOPE, REVIEW_CRITERIA, avg, doseRange, fnLabel, stars,
+  type IngredientReview, type LibraryIngredient, type ReviewStats,
+} from '@/lib/ingredients'
+import { deleteReview, moderateReview, saveReview } from '../actions'
+
+export const dynamic = 'force-dynamic'
+
+type Params = { id: string }
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const { id } = await params
+  const { supabase } = await getViewer()
+  const { data } = await supabase.from('ingredients').select('name_vi, inci_name, notes, status').eq('id', id).maybeSingle()
+  if (!data) return { title: 'Không tìm thấy' }
+  return {
+    title: `${data.name_vi} (${data.inci_name})`,
+    description: data.notes ?? `Nguyên liệu ${data.name_vi} – INCI ${data.inci_name}: chức năng, liều dùng, giới hạn pháp lý, đánh giá.`,
+    alternates: { canonical: `/ingredients/${id}` },
+    robots: data.status === 'approved' ? undefined : { index: false, follow: false },
+  }
+}
+
+type Limit = {
+  id: string
+  jurisdiction: string
+  ref: string | null
+  product_type: string
+  max_pct: number
+  basis: string
+  conditions: string | null
+  note: string | null
+  source: { title: string; url: string | null } | null
+}
+type Guide = {
+  role_vi: string
+  ph_min: number | null
+  ph_max: number | null
+  ph_note_vi: string | null
+  add_phase_vi: string | null
+  pairs_note_vi: string | null
+  avoid_vi: string | null
+  protection_vi: string | null
+  notes_vi: string | null
+}
+type Range = { id: string; effect_vi: string; min_pct: number; max_pct: number; note_vi: string | null }
+type UsedIn = { recipe: { slug: string; title_vi: string; status: string; visibility: string } | null }
+type Post = { id: number; category: string; title: string; reply_count: number; created_at: string }
+
+const num = (n: number) => Number(n).toLocaleString('vi-VN', { maximumFractionDigits: 3 })
+
+export default async function IngredientPage({ params }: { params: Promise<Params> }) {
+  const { id } = await params
+  const { supabase, user, isStaff, isPremium } = await getViewer()
+  const { data: ingData } = await supabase
+    .from('ingredients')
+    .select('id, name_vi, name_en, inci_name, is_blend, inci_components, functions, phase_hint, typical_use_min, typical_use_max, allergens, notes, origin, is_vegan, status, source_ids')
+    .eq('id', id)
+    .maybeSingle()
+  const ing = ingData as LibraryIngredient | null
+  if (!ing || (ing.status !== 'approved' && !isStaff)) notFound()
+
+  const [
+    { data: limitData }, { data: regionData }, { data: traitRow }, { data: traitNames }, { data: guideData }, { data: rangeData },
+    { data: warnData }, { data: usedData }, { data: postData }, { data: reviewData }, { data: statData }, { data: sourceData },
+  ] = await Promise.all([
+    supabase.from('regulatory_limits').select('id, jurisdiction, ref, product_type, max_pct, basis, conditions, note, source:sources(title, url)').eq('ingredient_id', id).order('jurisdiction'),
+    supabase.from('legal_regions').select('code, name_vi'),
+    supabase.from('ingredient_skin_traits').select('traits, comedogenic').eq('ingredient_id', id).maybeSingle(),
+    supabase.from('skin_traits').select('code, name_vi'),
+    isPremium ? supabase.from('ingredient_guides').select('role_vi, ph_min, ph_max, ph_note_vi, add_phase_vi, pairs_note_vi, avoid_vi, protection_vi, notes_vi').eq('ingredient_id', id).maybeSingle() : Promise.resolve({ data: null }),
+    isPremium ? supabase.from('ingredient_effect_ranges').select('id, effect_vi, min_pct, max_pct, note_vi').eq('ingredient_id', id).order('position') : Promise.resolve({ data: [] }),
+    supabase.from('safety_warnings').select('id, scope, target_id, severity, category, text_vi, status, created_by, created_by_name, created_at, review_note').eq('scope', 'ingredient').eq('target_id', id),
+    supabase.from('recipe_items').select('recipe:recipes(slug, title_vi, status, visibility)').eq('ingredient_id', id).limit(200),
+    supabase.from('forum_posts').select('id, category, title, reply_count, created_at').eq('ingredient_id', id).eq('status', 'visible').order('last_activity_at', { ascending: false }).limit(5),
+    supabase.from('ingredient_reviews').select('id, user_id, stars, quality, ease, scent, where_to_buy, body, status, created_at, updated_at, author:profiles(display_name)').eq('ingredient_id', id).order('created_at', { ascending: false }),
+    supabase.from('ingredient_review_stats').select('ingredient_id, review_count, avg_stars, avg_quality, avg_ease, avg_scent').eq('ingredient_id', id).maybeSingle(),
+    ing.source_ids.length ? supabase.from('sources').select('id, title, url').in('id', ing.source_ids) : Promise.resolve({ data: [] }),
+  ])
+
+  const regionName = new Map(((regionData ?? []) as { code: string; name_vi: string }[]).map((r) => [r.code, r.name_vi]))
+  const limits = (limitData ?? []) as unknown as Limit[]
+  const traitName = new Map(((traitNames ?? []) as { code: string; name_vi: string }[]).map((t) => [t.code, t.name_vi]))
+  const traits = (traitRow ?? null) as { traits: string[]; comedogenic: number | null } | null
+  const guide = (guideData ?? null) as Guide | null
+  const ranges = (rangeData ?? []) as Range[]
+  const warnings = (warnData ?? []) as Warning[]
+  const shownWarnings = isStaff ? warnings : warnings.filter((w) => w.status === 'approved' || (w.severity === 'danger' && w.status !== 'rejected'))
+  const usedIn = [
+    ...new Map(
+      ((usedData ?? []) as unknown as UsedIn[])
+        .map((u) => u.recipe)
+        .filter((r): r is NonNullable<UsedIn['recipe']> => !!r && r.status === 'published' && r.visibility !== 'exclusive')
+        .map((r) => [r.slug, r]),
+    ).values(),
+  ].sort((a, b) => a.title_vi.localeCompare(b.title_vi, 'vi'))
+  const posts = (postData ?? []) as Post[]
+  const reviews = (reviewData ?? []) as unknown as IngredientReview[]
+  const stat = (statData ?? null) as ReviewStats | null
+  const mine = user ? reviews.find((r) => r.user_id === user.id) ?? null : null
+  const sources = (sourceData ?? []) as { id: string; title: string; url: string | null }[]
+  const range = doseRange(ing.typical_use_min, ing.typical_use_max)
+
+  return (
+    <article>
+      <p className="small"><Link href="/ingredients">← Thư viện nguyên liệu</Link></p>
+      <Flash />
+      {ing.status !== 'approved' && <p className="notice">Nguyên liệu này chưa được duyệt; chỉ ban quản trị thấy trang này.</p>}
+      <h1>{ing.name_vi}</h1>
+      <div className="muted">INCI: {ing.inci_name}{ing.name_en && ing.name_en !== ing.name_vi && ing.name_en !== ing.inci_name ? ` · ${ing.name_en}` : ''}</div>
+      <div className="chips">
+        {ing.functions.map((f) => <Link key={f} className="chip" href={`/ingredients?fn=${f}`}>{fnLabel(f)}</Link>)}
+        {ing.is_vegan ? <span className="chip">Thuần chay</span> : <span className="chip">Không thuần chay</span>}
+        {ing.allergens.map((a) => <span key={a} className="chip danger">Dị ứng: {a}</span>)}
+      </div>
+      {ing.notes && <p className="prewrap">{ing.notes}</p>}
+
+      <div className="layout-2">
+        <div>
+          <h2>Cảnh báo an toàn</h2>
+          {shownWarnings.length ? <Warnings warnings={shownWarnings} showAll /> : <p className="muted">Chưa có cảnh báo riêng cho nguyên liệu này. Vẫn đọc cảnh báo chung của từng công thức.</p>}
+
+          <h2>Giới hạn pháp lý</h2>
+          {limits.length === 0 ? (
+            <p className="muted small">Thư viện chưa ghi giới hạn nồng độ cho nguyên liệu này. Tra thêm ở <Link href="/legal">Pháp lý và chức năng</Link>.</p>
+          ) : (
+            <table className="small">
+              <thead><tr><th>Khu vực</th><th>Áp dụng</th><th className="num">Tối đa</th><th>Điều kiện, nguồn</th></tr></thead>
+              <tbody>
+                {limits.map((l) => (
+                  <tr key={l.id}>
+                    <td><strong>{regionName.get(l.jurisdiction) ?? l.jurisdiction}</strong>{l.ref && <div className="muted">{l.ref}</div>}</td>
+                    <td>{PRODUCT_SCOPE[l.product_type] ?? l.product_type}</td>
+                    <td className="num">{num(l.max_pct)}%{l.basis === 'as_acid' && <div className="muted">tính theo axit</div>}</td>
+                    <td>
+                      {l.conditions}
+                      {l.note && <div className="muted">{l.note}</div>}
+                      {l.source && (l.source.url ? <div><a href={l.source.url} rel="noopener noreferrer" target="_blank">{l.source.title}</a></div> : <div className="muted">{l.source.title}</div>)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+
+          <h2>Hướng dẫn dùng</h2>
+          {isPremium ? (
+            guide || ranges.length ? (
+              <>
+                {guide && (
+                  <dl className="facts">
+                    <dt>Vai trò</dt><dd>{guide.role_vi}</dd>
+                    {(guide.ph_min != null || guide.ph_max != null) && <><dt>pH hiệu quả</dt><dd>{guide.ph_min ?? '?'}–{guide.ph_max ?? '?'}{guide.ph_note_vi && <div className="muted small">{guide.ph_note_vi}</div>}</dd></>}
+                    {guide.add_phase_vi && <><dt>Thêm vào</dt><dd>{guide.add_phase_vi}</dd></>}
+                    {guide.pairs_note_vi && <><dt>Nên kết hợp</dt><dd>{guide.pairs_note_vi}</dd></>}
+                    {guide.avoid_vi && <><dt>Cần tránh</dt><dd>{guide.avoid_vi}</dd></>}
+                    {guide.protection_vi && <><dt>Bảo vệ</dt><dd>{guide.protection_vi}</dd></>}
+                    {guide.notes_vi && <><dt>Ghi chú</dt><dd>{guide.notes_vi}</dd></>}
+                  </dl>
+                )}
+                {ranges.length > 0 && (
+                  <table className="small">
+                    <thead><tr><th>Tác dụng</th><th className="num">Khoảng tối ưu</th><th>Ghi chú</th></tr></thead>
+                    <tbody>
+                      {ranges.map((r) => (
+                        <tr key={r.id}><td>{r.effect_vi}</td><td className="num">{num(r.min_pct)}–{num(r.max_pct)}%</td><td>{r.note_vi}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+              </>
+            ) : (
+              <p className="muted small">Chưa có hướng dẫn biên tập cho nguyên liệu này.</p>
+            )
+          ) : (
+            <div className="card paywall">
+              <p style={{ marginTop: 0 }}>
+                Khoảng pH hiệu quả, nồng độ tối ưu theo từng tác dụng, nên kết hợp với chất nào và cần tránh gì dành cho thành viên premium.
+              </p>
+              {user ? <Link className="btn" href="/premium#goi">Đăng ký premium</Link> : <Link className="btn" href={`/login?next=/ingredients/${id}`}>Đăng nhập để đăng ký premium</Link>}
+            </div>
+          )}
+
+          <h2>Công thức đang dùng</h2>
+          {usedIn.length === 0 ? (
+            <p className="muted small">Chưa có công thức đã xuất bản nào dùng nguyên liệu này.</p>
+          ) : (
+            <ul>{usedIn.map((r) => <li key={r.slug}><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link>{r.visibility === 'premium' && <span className="muted small"> · premium</span>}</li>)}</ul>
+          )}
+        </div>
+
+        <aside>
+          <div className="card">
+            <dl className="facts">
+              <dt>Chức năng</dt><dd>{ing.functions.map(fnLabel).join(', ') || '–'}</dd>
+              {ing.phase_hint && <><dt>Pha thêm vào</dt><dd>{ING_PHASE[ing.phase_hint] ?? ing.phase_hint}</dd></>}
+              {range && <><dt>Liều thường dùng</dt><dd>{range}</dd></>}
+              {ing.origin && <><dt>Nguồn gốc</dt><dd>{ING_ORIGIN[ing.origin] ?? ing.origin}</dd></>}
+              <dt>Thuần chay</dt><dd>{ing.is_vegan ? 'Có' : 'Không'}</dd>
+              {ing.is_blend && <><dt>Hỗn hợp gồm</dt><dd>{ing.inci_components.join(', ')}</dd></>}
+              {traits && traits.traits.length > 0 && <><dt>Đặc tính với da</dt><dd>{traits.traits.map((t) => traitName.get(t) ?? t).join(', ')}</dd></>}
+              {traits?.comedogenic != null && <><dt>Chỉ số gây bít tắc</dt><dd>{traits.comedogenic}/5</dd></>}
+            </dl>
+            <p className="small" style={{ marginBottom: 0 }}>
+              <span className="stars">★</span>{' '}
+              {stat?.review_count ? `${avg(stat.avg_stars)} / 5 (${stat.review_count} đánh giá)` : 'Chưa có đánh giá'}
+            </p>
+          </div>
+          {sources.length > 0 && (
+            <div className="card" style={{ marginTop: '1rem' }}>
+              <strong>Nguồn</strong>
+              <ul className="small">{sources.map((s) => <li key={s.id}>{s.url ? <a href={s.url} rel="noopener noreferrer" target="_blank">{s.title}</a> : s.title}</li>)}</ul>
+            </div>
+          )}
+          <div className="card" style={{ marginTop: '1rem' }}>
+            <strong>Thảo luận</strong>
+            {posts.length === 0 ? (
+              <p className="small muted">Chưa có bài thảo luận nào về nguyên liệu này.</p>
+            ) : (
+              <ul className="small">
+                {posts.map((p) => <li key={p.id}><Link href={`/community/${p.id}`}>{p.title}</Link> <span className="muted">· {forumLabel(p.category)} · {p.reply_count} trả lời</span></li>)}
+              </ul>
+            )}
+            <div className="row small">
+              <Link href={`/community?ingredient=${encodeURIComponent(id)}`}>Xem tất cả</Link>
+              <Link href={`/community/new?ingredient=${encodeURIComponent(id)}&c=active`}>Mở chủ đề mới</Link>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section id="danh-gia">
+        <h2>Đánh giá của thành viên</h2>
+        {stat?.review_count ? (
+          <p className="small">
+            <span className="stars">{stars(Number(stat.avg_stars))}</span> {avg(stat.avg_stars)} / 5 từ {stat.review_count} đánh giá
+            {REVIEW_CRITERIA.map((c) => {
+              const v = stat[`avg_${c.key}` as const]
+              return v != null ? <span key={c.key}> · {c.label}: {avg(v)}</span> : null
+            })}
+          </p>
+        ) : null}
+
+        {ing.status === 'approved' && (user ? (
+          <form action={saveReview} className="card" style={{ marginBottom: '1rem' }}>
+            <input type="hidden" name="ingredient_id" value={id} />
+            <strong>{mine ? 'Sửa đánh giá của bạn' : 'Đánh giá nguyên liệu này'}</strong>
+            <div className="review-criteria">
+              <label>Tổng thể
+                <select name="stars" defaultValue={String(mine?.stars ?? 5)}>
+                  {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{'★'.repeat(n)} ({n})</option>)}
+                </select>
+              </label>
+              {REVIEW_CRITERIA.map((c) => (
+                <label key={c.key}>{c.label}
+                  <select name={c.key} defaultValue={mine?.[c.key] != null ? String(mine[c.key]) : ''}>
+                    <option value="">Không chấm</option>
+                    {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n}</option>)}
+                  </select>
+                </label>
+              ))}
+            </div>
+            <input name="where_to_buy" maxLength={200} defaultValue={mine?.where_to_buy ?? ''} placeholder="Mua ở đâu (cửa hàng, sàn thương mại…), tuỳ chọn" style={{ width: '100%' }} />
+            <textarea name="body" maxLength={4000} defaultValue={mine?.body ?? ''} placeholder="Kinh nghiệm dùng: độ tan, mùi, cảm giác trên da, lô hàng… (tuỳ chọn)" style={{ marginTop: '0.4rem' }} />
+            <p className="muted small" style={{ margin: '0.3rem 0' }}>Không quảng cáo hay để thông tin liên hệ bán hàng. Điều hành viên có thể ẩn đánh giá vi phạm.</p>
+            <button className="btn small" type="submit">{mine ? 'Lưu thay đổi' : 'Gửi đánh giá'}</button>
+          </form>
+        ) : (
+          <p><Link href={`/login?next=/ingredients/${id}`}>Đăng nhập</Link> để đánh giá nguyên liệu này.</p>
+        ))}
+
+        {reviews.length === 0 && <p className="muted">Chưa có đánh giá nào.</p>}
+        {reviews.map((r) => (
+          <div key={r.id} className={`comment ${r.status === 'hidden' ? 'hidden' : ''}`}>
+            <div className="small">
+              <strong>{r.author?.display_name ?? 'Thành viên'}</strong> <span className="stars">{stars(r.stars)}</span>{' '}
+              <span className="muted">{fmtTime(r.created_at)}{r.status === 'hidden' && ' · đã ẩn'}</span>
+            </div>
+            {REVIEW_CRITERIA.some((c) => r[c.key] != null) && (
+              <div className="small muted">{REVIEW_CRITERIA.filter((c) => r[c.key] != null).map((c) => `${c.label}: ${r[c.key]}/5`).join(' · ')}</div>
+            )}
+            {r.body && <div className="prewrap">{r.body}</div>}
+            {r.where_to_buy && <div className="small"><span className="muted">Nơi mua:</span> {r.where_to_buy}</div>}
+            <div className="row small">
+              {user?.id === r.user_id && (
+                <form action={deleteReview}>
+                  <input type="hidden" name="ingredient_id" value={id} />
+                  <input type="hidden" name="id" value={r.id} />
+                  <button className="btn secondary small" type="submit">Xoá</button>
+                </form>
+              )}
+              {isStaff && (
+                <form action={moderateReview} className="row">
+                  <input type="hidden" name="ingredient_id" value={id} />
+                  <input type="hidden" name="id" value={r.id} />
+                  <input type="hidden" name="status" value={r.status === 'hidden' ? 'visible' : 'hidden'} />
+                  <input name="note" placeholder="Lý do (tuỳ chọn)" style={{ width: 160 }} />
+                  <button className="btn secondary small" type="submit">{r.status === 'hidden' ? 'Hiện lại' : 'Ẩn'}</button>
+                </form>
+              )}
+            </div>
+          </div>
+        ))}
+      </section>
+    </article>
+  )
+}

@@ -44,7 +44,7 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 | ✅ | GitHub Actions: kiểm tra kiểu, build, kiểm thử SQL, `build_seed.py` cho mỗi PR | S | `.github/workflows/ci.yml` |
 | ⬜ | Duyệt nội dung mẫu: đọc 23 cảnh báo, đối chiếu bản ASEAN Annex VI mới nhất, xuất bản 8 công thức | M | Việc chuyên môn của quản trị viên |
 | ⬜ | Trang chính sách quyền riêng tư và điều khoản sử dụng | S | Cần trước khi mở đăng ký rộng |
-| ⬜ | Trang lỗi, trang 404, metadata chia sẻ mạng xã hội, sitemap | S | |
+| ✅ | Trang lỗi, trang 404, metadata chia sẻ mạng xã hội, sitemap, robots.txt | S | `app/not-found.tsx`, `app/error.tsx`, `app/sitemap.ts`, `app/robots.ts` |
 | ⬜ | Chống spam cơ bản: CAPTCHA khi đăng nhập (Turnstile/hCaptcha), giới hạn tần suất bình luận | M | |
 | ⬜ | Sao lưu định kỳ (`pg_dump` qua GitHub Actions) | S | Gói miễn phí không có sao lưu theo thời điểm |
 
@@ -58,9 +58,9 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 
 | | Hạng mục | Cỡ | Ghi chú |
 |---|---|---|---|
-| ⬜ | Thư viện nguyên liệu: trang xem từng nguyên liệu (công dụng, liều thường dùng, giới hạn, cảnh báo, công thức đang dùng) | M | Nền cho đánh giá nguyên liệu |
+| ✅ | Thư viện nguyên liệu: trang xem từng nguyên liệu (công dụng, liều thường dùng, giới hạn, cảnh báo, công thức đang dùng) | M | `/ingredients`, `/ingredients/[id]`; tên nguyên liệu trên trang công thức nối sang |
 | ⬜ | Thành viên đề xuất nguyên liệu mới, admin duyệt; giao diện quản lý giới hạn pháp lý | M | Hiện chỉ sửa qua Table Editor |
-| ⬜ | Quy trình “cần sửa”: người tạo thấy ghi chú duyệt, sửa và gửi lại cảnh báo / công thức | S | Cơ sở dữ liệu đã hỗ trợ |
+| ✅ | Quy trình “cần sửa”: người tạo thấy ghi chú duyệt, sửa và gửi lại cảnh báo / công thức | S | `recipe_review_notes`, trang `/my`, ghi chú trên trang công thức |
 | ⬜ | Thông báo (trong trang và email) khi công thức / cảnh báo được duyệt, từ chối, có bình luận mới | M | |
 | ⬜ | Hồ sơ công khai: công thức đã đăng, mẻ đã làm, huy hiệu đóng góp | M | |
 | ⬜ | Yêu thích / bộ sưu tập công thức | S | `favorites` trong SCHEMA.md |
@@ -81,7 +81,7 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 | ✅ | Nút chia sẻ công thức: sao chép liên kết, Facebook, chia sẻ hệ thống trên điện thoại (Web Share API, gồm Zalo, Messenger) | S | `components/ShareButtons.tsx`, chỉ hiện với công thức đã xuất bản, không độc quyền |
 | ✅ | Ảnh xem trước khi chia sẻ (Open Graph): tên, loại, độ khó, điểm đánh giá, số lần làm thử | S | `app/recipes/[slug]/opengraph-image.tsx`, phông Be Vietnam Pro; nháp và công thức độc quyền không có thẻ chia sẻ, đặt noindex |
 | ⬜ | Đánh giá công thức chi tiết: sao kèm nhận xét và tiêu chí (dễ làm, cảm giác trên da/tóc, độ ổn định sau vài tuần), lọc theo loại da của người đánh giá | M | Mở rộng bảng `ratings` |
-| ⬜ | Đánh giá nguyên liệu: sao và nhận xét về chất lượng, mùi, độ dễ dùng, nơi mua; điểm trung bình hiện trên trang nguyên liệu | M | Bảng mới `ingredient_reviews` |
+| ✅ | Đánh giá nguyên liệu: sao và nhận xét về chất lượng, mùi, độ dễ dùng, nơi mua; điểm trung bình hiện trên trang nguyên liệu | M | Migration `20261212090000_ingredient_reviews.sql`, view `ingredient_review_stats` |
 | ⬜ | Chia sẻ nguyên liệu: liên kết, nút chia sẻ, thành viên gợi ý nguyên liệu thay thế tương đương | S | |
 | ⬜ | Đánh dấu nhận xét hữu ích, sắp xếp nhận xét theo độ hữu ích | S | |
 | ⬜ | Chống gian lận đánh giá: chỉ người đã đăng nhập, một đánh giá mỗi người, ưu tiên người đã ghi “đã làm thử” | S | |
@@ -178,4 +178,4 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 
 1. Tạo dự án Supabase, triển khai Vercel và cấu hình SMTP (giai đoạn 1, cần tài khoản của chủ dự án).
 2. Duyệt 23 cảnh báo mẫu và xuất bản 8 công thức đầu tiên.
-3. Đánh giá công thức chi tiết và đánh giá nguyên liệu (tiếp mục “Chia sẻ và đánh giá”).
+3. Đánh giá công thức chi tiết (tiếp mục “Chia sẻ và đánh giá”); đánh giá nguyên liệu đã xong.

@@ -81,7 +81,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const isPremiumRecipe = r.visibility === 'premium'
   /** Công thức premium mà người xem chưa có gói: chỉ hiện phần giới thiệu */
   const locked = isPremiumRecipe && !isPremium && !isAuthor
-  const [{ data: checks }, { data: premiumChecks }, { data: skinData }, { data: fbSummary }, { data: myProfiles }] = await Promise.all([
+  const [{ data: checks }, { data: premiumChecks }, { data: skinData }, { data: fbSummary }, { data: myProfiles }, { data: notesData }] = await Promise.all([
     showChecks ? supabase.rpc('validate_recipe', { p_recipe_id: r.id }) : Promise.resolve({ data: [] }),
     isPremiumRecipe && (isAuthor || isStaff) && !published && !archived
       ? supabase.rpc('premium_check', { p_recipe_id: r.id })
@@ -91,7 +91,12 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
     user
       ? supabase.from('skin_profiles').select('id, name, skin_type, sensitivity, is_default').order('is_default', { ascending: false }).order('created_at')
       : Promise.resolve({ data: [] }),
+    // Ghi chú kiểm duyệt: chỉ tác giả và điều hành viên đọc được
+    (isAuthor || isStaff) && !published ? supabase.rpc('recipe_review_notes', { p_recipe_id: r.id }) : Promise.resolve({ data: [] }),
   ])
+  type ReviewNote = { from_status: string | null; to_status: string; note: string | null; created_at: string }
+  const reviewNotes = ((notesData ?? []) as ReviewNote[]).filter((n) => n.note)
+  const lastNote = reviewNotes[0] ?? null
   // Độ phù hợp với hồ sơ da của người xem
   const profiles = (myProfiles ?? []) as { id: string; name: string; skin_type: string; sensitivity: string; is_default: boolean }[]
   const currentProfile = profiles.find((p) => p.id === sp.hs) ?? profiles[0] ?? null
@@ -134,6 +139,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       note: i.note,
       name_vi: i.ingredient.name_vi,
       inci_name: i.ingredient.inci_name,
+      ingredient_id: i.ingredient.id,
     })),
   }))
 
@@ -172,6 +178,28 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             <> Không còn cảnh báo nguy hiểm nào chặn xuất bản.</>
           )}
           {isStaff && <> <Link href="/admin">Mở trang kiểm duyệt</Link>.</>}
+          {r.status === 'rejected' && isAuthor && (
+            <div style={{ marginTop: '0.4rem' }}>
+              Điều hành viên đã trả công thức về để sửa. Bấm <Link href={`/recipes/${r.slug}/edit`}>Sửa</Link>: khi lưu, công thức chuyển về nháp,
+              sau đó bạn gửi duyệt lại.
+            </div>
+          )}
+          {lastNote && (
+            <div className="review-note" style={{ marginTop: '0.4rem' }}>
+              <strong>Ghi chú của người duyệt</strong> <span className="muted small">({label(RECIPE_STATUS, lastNote.to_status)}, {new Date(lastNote.created_at).toLocaleString('vi-VN')})</span>
+              <div className="prewrap">{lastNote.note}</div>
+              {reviewNotes.length > 1 && (
+                <details className="small">
+                  <summary>Ghi chú trước ({reviewNotes.length - 1})</summary>
+                  <ul>
+                    {reviewNotes.slice(1).map((n, i) => (
+                      <li key={i}>{new Date(n.created_at).toLocaleString('vi-VN')} · {label(RECIPE_STATUS, n.to_status)}: {n.note}</li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </div>
+          )}
         </div>
       )}
 
