@@ -60,6 +60,7 @@ export default async function MyRecipes() {
       <p className="row" style={{ gap: '0.6rem', flexWrap: 'wrap' }}>
         <Link className="btn" href="/recipes/new">+ Đăng công thức mới</Link>
         <Link className="btn secondary" href="/my/skin">Hồ sơ da</Link>
+        <Link className="btn secondary" href="/my/batches">Nhật ký mẻ</Link>
         <Link className="btn secondary" href="/my/favorites">Công thức yêu thích</Link>
         <Link className="btn secondary" href="/community?mine=1">Bài viết cộng đồng của tôi</Link>
       </p>

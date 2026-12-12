@@ -8,6 +8,7 @@ import ForkTree from '@/components/ForkTree'
 import ShareButtons from '@/components/ShareButtons'
 import ReportButton from '@/components/ReportButton'
 import { loadHelpful } from '@/lib/helpful'
+import { CHECK_SELECT, checkSummary, type MakeCheck, type Stability } from '@/lib/batches'
 import { SITE_URL } from '@/lib/supabase/env'
 import {
   CATEGORY, COST, DIFFICULTY, EXCLUSIVE_LICENSE_NAME, LICENSE_NAME, LICENSE_URL, PREMIUM_LICENSE_NAME, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, SKIN_TYPE, WARNING_CATEGORY, label,
@@ -72,7 +73,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       : Promise.resolve({ data: null }),
     supabase
       .from('recipe_makes')
-      .select('id, batch_g, note, made_on, author:profiles(display_name)')
+      .select('id, user_id, batch_g, ph_measured, note, made_on, author:profiles(display_name)')
       .eq('recipe_id', r.id)
       .order('created_at', { ascending: false })
       .limit(10),
@@ -141,9 +142,17 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const checkList = (checks ?? []) as Check[]
   const checkErrors = checkList.filter((c) => c.level === 'error')
   type C = { id: number; body: string; status: string; created_at: string; user_id: string; author: { display_name: string } | null }
-  type M = { id: number; batch_g: number | null; note: string | null; made_on: string; author: { display_name: string } | null }
+  type M = { id: number; user_id: string; batch_g: number | null; ph_measured: number | null; note: string | null; made_on: string; author: { display_name: string } | null }
   const reviews = (reviewData ?? []) as unknown as RecipeReview[]
   const helpful = await loadHelpful(supabase, 'rating', reviews.filter((x) => x.body).map((x) => `${r.id}:${x.user_id}`), user?.id ?? null)
+  const makeList = (makes ?? []) as unknown as M[]
+  const [{ data: stabData }, { data: makeCheckData }] = await Promise.all([
+    supabase.from('recipe_stability').select('*').eq('recipe_id', r.id).maybeSingle(),
+    makeList.length ? supabase.from('make_checks').select(CHECK_SELECT).in('make_id', makeList.map((m) => m.id)).order('week', { ascending: false }) : Promise.resolve({ data: [] }),
+  ])
+  const stability = (stabData ?? null) as Stability | null
+  const latestCheck = new Map<number, MakeCheck>()
+  for (const c of (makeCheckData ?? []) as MakeCheck[]) if (!latestCheck.has(c.make_id)) latestCheck.set(c.make_id, c)
   const makers = new Set(((makerData ?? []) as { user_id: string }[]).map((m) => m.user_id))
   const isFavorite = !!favData
   const ext = (extStats ?? null) as ReviewSummary | null
@@ -591,6 +600,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               <strong>Tôi đã làm thử</strong>
               <div className="row" style={{ marginTop: '0.4rem' }}>
                 <input name="batch_g" type="number" min={1} placeholder="Mẻ (g)" style={{ width: 100 }} />
+                {r.contains_water && <input name="ph_measured" inputMode="decimal" placeholder="pH đo được" style={{ width: 100 }} />}
                 <button className="btn small" type="submit">Ghi lại</button>
               </div>
               <textarea name="note" placeholder="Kết quả, mẹo, điều chỉnh (tùy chọn)" style={{ marginTop: '0.4rem', minHeight: 50 }} />
@@ -598,17 +608,34 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           </div>
         )}
 
-        {((makes ?? []) as unknown as M[]).length > 0 && (
+        {stability && stability.tracked_makes > 0 && (
+          <div className="card small" id="on-dinh" style={{ margin: '0.8rem 0' }}>
+            <strong>Độ ổn định từ cộng đồng</strong>
+            <p style={{ margin: '0.3rem 0' }}>
+              {stability.tracked_makes} mẻ có nhật ký theo dõi ({stability.tracked_4w} mẻ theo dõi từ 4 tuần trở lên, lâu nhất {stability.max_week} tuần).
+              Ở lần kiểm tra gần nhất: {stability.mold} mẻ có mốc, {stability.separated} tách lớp, {stability.smell_changed} đổi mùi, {stability.color_changed} đổi màu.
+            </p>
+            {stability.mold > 0 && <p className="error" style={{ margin: 0 }}>Có mẻ bị mốc: kiểm tra kỹ vệ sinh và hệ bảo quản trước khi làm.</p>}
+            <p className="muted" style={{ margin: 0 }}>Số liệu do thành viên tự ghi, không thay cho kiểm nghiệm độ ổn định.</p>
+          </div>
+        )}
+        {makeList.length > 0 && (
           <>
             <h3>Mẻ làm thử gần đây</h3>
             <ul className="small">
-              {((makes ?? []) as unknown as M[]).map((m) => (
-                <li key={m.id}>
-                  <strong>{m.author?.display_name ?? 'Thành viên'}</strong> · {m.made_on}
-                  {m.batch_g ? ` · ${m.batch_g} g` : ''}
-                  {m.note && <> – {m.note}</>}
-                </li>
-              ))}
+              {makeList.map((m) => {
+                const c = latestCheck.get(m.id)
+                return (
+                  <li key={m.id}>
+                    <strong><UserLink id={m.user_id} name={m.author?.display_name} /></strong> · {m.made_on}
+                    {m.batch_g ? ` · ${m.batch_g} g` : ''}
+                    {m.ph_measured != null ? ` · pH ${String(m.ph_measured).replace('.', ',')}` : ''}
+                    {c && <> · <em>tuần {c.week}: {checkSummary(c)}</em></>}
+                    {m.note && <> – {m.note}</>}
+                    {user?.id === m.user_id && <> · <Link href={`/my/batches#me-${m.id}`}>ghi nhật ký</Link></>}
+                  </li>
+                )
+              })}
             </ul>
           </>
         )}
