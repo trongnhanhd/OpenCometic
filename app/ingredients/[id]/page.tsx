@@ -100,6 +100,15 @@ export default async function IngredientPage({ params }: { params: Promise<Param
   const traits = (traitRow ?? null) as { traits: string[]; comedogenic: number | null } | null
   const guide = (guideData ?? null) as Guide | null
   const ranges = (rangeData ?? []) as Range[]
+  const { data: sellerRows } = await supabase
+    .from('supplier_ingredients')
+    .select('supplier:suppliers(id, name, city, ships_nationwide, status)')
+    .eq('ingredient_id', id)
+    .limit(50)
+  const sellers = ((sellerRows ?? []) as unknown as { supplier: { id: number; name: string; city: string | null; ships_nationwide: boolean; status: string } | null }[])
+    .map((r) => r.supplier)
+    .filter((x): x is NonNullable<typeof x> => !!x && x.status === 'visible')
+    .sort((a, b) => a.name.localeCompare(b.name, 'vi'))
   const warnings = (warnData ?? []) as Warning[]
   const shownWarnings = isStaff ? warnings : warnings.filter((w) => w.status === 'approved' || (w.severity === 'danger' && w.status !== 'rejected'))
   const usedIn = [
@@ -321,6 +330,22 @@ export default async function IngredientPage({ params }: { params: Promise<Param
         ) : (
           <p className="small"><Link href={`/login?next=/ingredients/${id}%23thay-the`}>Đăng nhập</Link> để gợi ý nguyên liệu thay thế.</p>
         ))}
+      </section>
+
+      <section id="noi-mua">
+        <h2>Nơi mua</h2>
+        {sellers.length === 0 ? (
+          <p className="muted small">Chưa có cửa hàng nào được ghi là bán nguyên liệu này. <Link href="/suppliers">Xem danh bạ cửa hàng</Link> và thêm nếu bạn biết.</p>
+        ) : (
+          <ul className="small">
+            {sellers.map((x) => (
+              <li key={x.id}>
+                <Link href={`/suppliers/${x.id}`}>{x.name}</Link>
+                <span className="muted">{[x.city, x.ships_nationwide ? 'giao toàn quốc' : null].filter(Boolean).map((t) => ` · ${t}`).join('')}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <section id="danh-gia">

@@ -8,6 +8,7 @@ export const revalidate = 3600
 const STATIC_PAGES: { path: string; priority: number; freq: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
   { path: '/', priority: 1, freq: 'daily' },
   { path: '/ingredients', priority: 0.8, freq: 'weekly' },
+  { path: '/suppliers', priority: 0.6, freq: 'weekly' },
   { path: '/community', priority: 0.8, freq: 'daily' },
   { path: '/guide', priority: 0.7, freq: 'monthly' },
   { path: '/top', priority: 0.6, freq: 'daily' },
