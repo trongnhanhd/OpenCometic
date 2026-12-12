@@ -271,6 +271,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           )}
           <div className="row">
             {canEdit && <Link className="btn secondary small" href={`/recipes/${r.slug}/edit`}>Sửa</Link>}
+            {(isStaff || isAuthor) && r.visibility !== 'exclusive' && <Link className="btn secondary small" href={`/recipes/${r.slug}/translate`}>Dịch tiếng Anh</Link>}
             {r.status === 'draft' && (isAuthor || isStaff) && (
               <form action={changeStatusAction}>
                 <input type="hidden" name="id" value={r.id} />
