@@ -5,6 +5,7 @@ import { getViewer } from '@/lib/supabase/server'
 import { SITE_URL } from '@/lib/supabase/env'
 import Flash from '@/components/Flash'
 import UserLink from '@/components/UserLink'
+import Icon from '@/components/Icon'
 import ShareButtons from '@/components/ShareButtons'
 import { CATEGORY, label } from '@/lib/labels'
 import { deleteCollection, removeFromCollection, updateCollection } from '../actions'
@@ -42,53 +43,72 @@ export default async function CollectionPage({ params }: { params: Promise<{ id:
   const items = ((data ?? []) as unknown as Item[]).filter((i) => i.recipe && i.recipe.status === 'published')
 
   return (
-    <article>
-      <p className="small">{mine ? <Link href="/my/collections">← Bộ sưu tập của tôi</Link> : <UserLink id={col.user_id} name={col.owner?.display_name} />}</p>
-      <Flash />
-      <h1 style={{ marginBottom: '0.2rem' }}>{col.title}</h1>
-      <p className="small muted" style={{ marginTop: 0 }}>
-        {col.is_public ? 'Công khai' : 'Riêng tư'} · {items.length} công thức · của <UserLink id={col.user_id} name={col.owner?.display_name} />
-      </p>
-      {col.description && <p className="prewrap">{col.description}</p>}
-      {col.is_public && <ShareButtons url={`${SITE_URL}/collections/${col.id}`} title={col.title} text={`${col.title} – bộ sưu tập công thức mỹ phẩm tự làm trên OpenCosmetic`} />}
+    <div className="layout-side">
+      <article>
+        <nav className="crumbs small" aria-label="Đường dẫn">
+          {mine ? <Link href="/my/collections">Bộ sưu tập của tôi</Link> : <UserLink id={col.user_id} name={col.owner?.display_name} />}
+          <span aria-hidden="true">/</span><span>{col.title}</span>
+        </nav>
+        <Flash />
+        <header className="page-head">
+          <div className="chips">
+            <span className={`chip${col.is_public ? ' mint' : ''}`}>{col.is_public ? 'Công khai' : 'Riêng tư'}</span>
+            <span className="chip">{items.length} công thức</span>
+          </div>
+          <h1>{col.title}</h1>
+          {col.description && <p className="lead prewrap">{col.description}</p>}
+          <p className="small muted" style={{ margin: 0 }}>Bộ sưu tập của <UserLink id={col.user_id} name={col.owner?.display_name} /></p>
+        </header>
 
-      {items.length === 0 ? (
-        <p className="muted">Chưa có công thức nào. Mở một công thức và chọn &quot;Lưu vào bộ sưu tập&quot;.</p>
-      ) : (
-        <ul className="forum-list">
-          {items.map((i) => (
-            <li key={i.recipe_id} className="card">
-              <Link href={`/recipes/${i.recipe!.slug}`}><strong>{i.recipe!.title_vi}</strong></Link>{' '}
-              <span className="muted small">· {label(CATEGORY, i.recipe!.category)}</span>
-              {i.note && <div className="small prewrap">{i.note}</div>}
-              {mine && (
-                <form action={removeFromCollection}>
-                  <input type="hidden" name="collection_id" value={col.id} />
-                  <input type="hidden" name="recipe_id" value={i.recipe_id} />
-                  <button className="btn secondary small-btn" type="submit">Bỏ khỏi bộ</button>
-                </form>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
+        {items.length === 0 ? (
+          <div className="empty-state"><Icon name="bookmarks" /><p>Chưa có công thức nào. Mở một công thức và chọn &quot;Lưu vào bộ sưu tập&quot;.</p></div>
+        ) : (
+          <ol className="reply-list">
+            {items.map((i, n) => (
+              <li key={i.recipe_id} className="reply-card col-item">
+                <span className="rank-no">{n + 1}</span>
+                <div className="reply-main">
+                  <Link className="col-title" href={`/recipes/${i.recipe!.slug}`}>{i.recipe!.title_vi}</Link>
+                  <div className="reply-meta small"><span className="chip">{label(CATEGORY, i.recipe!.category)}</span></div>
+                  {i.note && <div className="small prewrap">{i.note}</div>}
+                </div>
+                {mine && (
+                  <form action={removeFromCollection}>
+                    <input type="hidden" name="collection_id" value={col.id} />
+                    <input type="hidden" name="recipe_id" value={i.recipe_id} />
+                    <button className="icon-btn" type="submit" aria-label={`Bỏ ${i.recipe!.title_vi} khỏi bộ`} title="Bỏ khỏi bộ"><Icon name="remove_circle" /></button>
+                  </form>
+                )}
+              </li>
+            ))}
+          </ol>
+        )}
+      </article>
 
-      {mine && (
-        <details style={{ marginTop: '1rem' }}>
-          <summary>Sửa bộ sưu tập</summary>
-          <form action={updateCollection} className="card stack small" style={{ maxWidth: '36rem', marginTop: '0.4rem' }}>
-            <input type="hidden" name="id" value={col.id} />
-            <input name="title" required minLength={2} maxLength={100} defaultValue={col.title} />
-            <textarea name="description" maxLength={500} rows={2} defaultValue={col.description ?? ''} placeholder="Mô tả (không bắt buộc)" />
-            <label><input type="checkbox" name="is_public" defaultChecked={col.is_public} /> Công khai (ai có liên kết đều xem được, hiện trên trang hồ sơ)</label>
-            <button className="btn" type="submit">Lưu</button>
-          </form>
-          <form action={deleteCollection} style={{ marginTop: '0.6rem' }}>
-            <input type="hidden" name="id" value={col.id} />
-            <button className="btn secondary small-btn" type="submit">Xoá bộ sưu tập</button>
-          </form>
-        </details>
-      )}
-    </article>
+      <aside className="side-panel">
+        {col.is_public && (
+          <div className="card panel">
+            <h3 className="aside-title"><Icon name="share" /> Chia sẻ</h3>
+            <ShareButtons url={`${SITE_URL}/collections/${col.id}`} title={col.title} text={`${col.title} – bộ sưu tập công thức mỹ phẩm tự làm trên OpenCosmetic`} />
+          </div>
+        )}
+        {mine && (
+          <div className="card panel review-form">
+            <h3 className="aside-title"><Icon name="edit" /> Sửa bộ sưu tập</h3>
+            <form action={updateCollection} className="review-form">
+              <input type="hidden" name="id" value={col.id} />
+              <label className="field"><span>Tên bộ</span><input name="title" required minLength={2} maxLength={100} defaultValue={col.title} /></label>
+              <label className="field"><span>Mô tả</span><textarea name="description" maxLength={500} rows={3} defaultValue={col.description ?? ''} /></label>
+              <label className="check-line"><input type="checkbox" name="is_public" defaultChecked={col.is_public} /> Công khai (ai có liên kết đều xem được, hiện trên trang hồ sơ)</label>
+              <button className="btn pill" type="submit">Lưu</button>
+            </form>
+            <form action={deleteCollection}>
+              <input type="hidden" name="id" value={col.id} />
+              <button className="btn secondary pill danger-btn" type="submit" style={{ width: '100%', justifyContent: 'center' }}><Icon name="delete" /> Xoá bộ sưu tập</button>
+            </form>
+          </div>
+        )}
+      </aside>
+    </div>
   )
 }
