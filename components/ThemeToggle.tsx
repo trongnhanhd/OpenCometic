@@ -15,7 +15,7 @@ export function applyTheme(t: Theme) {
   root.classList.toggle('auto-dark', t === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)
 }
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ compact }: { compact?: boolean }) {
   const [theme, setTheme] = useState<Theme | null>(null)
   useEffect(() => {
     const saved = localStorage.getItem('theme')
@@ -27,11 +27,14 @@ export default function ThemeToggle() {
     mq.addEventListener('change', onChange)
     return () => mq.removeEventListener('change', onChange)
   }, [])
-  if (!theme) return null
+  if (!theme) return compact ? <span className="theme-round" aria-hidden="true" /> : null
+  const icon = theme === 'dark' ? 'dark_mode' : theme === 'light' ? 'light_mode' : 'brightness_auto'
   return (
     <button
       type="button"
-      className="linkish theme-toggle"
+      className={compact ? 'theme-round' : 'linkish theme-toggle'}
+      aria-label={compact ? LABEL[theme] : undefined}
+      title={compact ? LABEL[theme] : undefined}
       onClick={() => {
         const t = NEXT[theme]
         if (t === 'auto') localStorage.removeItem('theme')
@@ -40,7 +43,7 @@ export default function ThemeToggle() {
         setTheme(t)
       }}
     >
-      <Icon name={theme === 'dark' ? 'dark_mode' : theme === 'light' ? 'light_mode' : 'brightness_auto'} /> {LABEL[theme]}
+      <Icon name={icon} />{compact ? null : <> {LABEL[theme]}</>}
     </button>
   )
 }

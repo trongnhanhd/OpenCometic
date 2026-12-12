@@ -1,8 +1,8 @@
 // Biểu tượng Material Symbols Outlined theo bộ nhận diện (chỉ tải các icon trong ICON_NAMES để nhẹ trang)
 export const ICON_NAMES = [
   'add_circle', 'auto_awesome', 'biotech', 'brightness_auto', 'chat_bubble_outline', 'compare_arrows', 'content_copy', 'dark_mode',
-  'delete', 'edit', 'light_mode', 'monitoring', 'notifications', 'remove_circle', 'science', 'search', 'share', 'spa',
-  'thumb_up', 'tune', 'verified', 'warning',
+  'delete', 'edit', 'explore', 'groups', 'light_mode', 'monitoring', 'notifications', 'person', 'remove_circle', 'science', 'search',
+  'share', 'spa', 'storefront', 'thumb_up', 'tune', 'verified', 'warning',
 ] as const
 export type IconName = (typeof ICON_NAMES)[number]
 
