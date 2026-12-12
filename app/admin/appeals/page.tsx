@@ -25,7 +25,6 @@ export default async function AdminAppealsPage() {
 
   return (
     <>
-      <p><Link href="/admin">← Kiểm duyệt</Link></p>
       <h1>Xét kháng nghị</h1>
       <p className="muted">
         Đọc nội dung và lý do kháng nghị. Chấp nhận: nội dung bị ẩn được hiện lại; công thức / cảnh báo bị trả về quay lại hàng chờ duyệt.

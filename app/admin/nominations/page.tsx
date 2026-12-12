@@ -29,7 +29,7 @@ export default async function AdminNominationsPage() {
 
   return (
     <>
-      <p><Link href="/admin">← Kiểm duyệt</Link> · <Link href="/governance">Trang quy chế</Link></p>
+      <p className="small admin-sublinks"><Link href="/governance">Trang quy chế</Link></p>
       <h1>Đề cử điều hành viên</h1>
       <p className="muted">
         Xem phiếu của cộng đồng và đóng góp của người được đề cử. Chỉ duyệt được khi người đó đã nhận lời. Từ chối cần ghi lý do;

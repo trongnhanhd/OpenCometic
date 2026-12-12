@@ -32,7 +32,6 @@ export default async function AdminErrorsPage({ searchParams }: { searchParams: 
 
   return (
     <>
-      <p><Link href="/admin">← Kiểm duyệt</Link></p>
       <h1>Lỗi hệ thống</h1>
       <p className="muted">
         Lỗi trên trình duyệt người dùng và lỗi máy chủ, gộp theo thông điệp và đường dẫn. Đánh dấu đã xử lý sau khi sửa;

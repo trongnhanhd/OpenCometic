@@ -25,7 +25,6 @@ export default async function AdminPhotosPage() {
 
   return (
     <>
-      <p><Link href="/admin">← Kiểm duyệt</Link></p>
       <h1>Duyệt ảnh thành phẩm</h1>
       <p className="muted">
         Chỉ duyệt ảnh chụp sản phẩm hoặc quá trình làm, không có khuôn mặt, thông tin cá nhân hay quảng cáo. Ẩn ảnh cần ghi lý do để người đăng biết.

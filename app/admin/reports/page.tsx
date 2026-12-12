@@ -96,7 +96,6 @@ export default async function AdminReportsPage({ searchParams }: { searchParams:
 
   return (
     <>
-      <p><Link href="/admin">← Kiểm duyệt</Link></p>
       <h1>Báo cáo vi phạm</h1>
       <p className="muted">
         Thành viên báo cáo công thức, bình luận, bài và trả lời cộng đồng, đánh giá nguyên liệu. Xử lý một báo cáo sẽ đóng mọi báo cáo
