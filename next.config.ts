@@ -12,6 +12,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Tải ảnh qua server action: ảnh tối đa 3 MB (giới hạn kho ảnh), chừa chỗ cho phần còn lại của form
+  experimental: { serverActions: { bodySizeLimit: '4mb' } },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
   },

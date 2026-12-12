@@ -254,3 +254,10 @@ form.helpful { display: inline; margin: 0; }
 /* Hướng dẫn */
 .guide h2 { margin-top: 2rem; }
 .guide .toc { columns: 2; }
+
+/* Ảnh thành phẩm */
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.8rem; }
+.photo { margin: 0; background: var(--card, #fff); border: 1px solid var(--line, #ddd); border-radius: 8px; padding: 0.4rem; }
+.photo img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; display: block; }
+.photo.pending { opacity: 0.75; border-style: dashed; }
+.photo-missing { aspect-ratio: 1; display: grid; place-items: center; }
