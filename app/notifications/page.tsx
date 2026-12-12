@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
+import Icon, { type IconName } from '@/components/Icon'
 import { fmtTime } from '@/lib/forum'
 import { clearRead, markAllRead, openNotification } from './actions'
 
@@ -9,7 +10,17 @@ export const metadata = { title: 'Thông báo', robots: { index: false } }
 
 type N = { id: number; kind: string; title: string; body: string | null; link: string | null; read_at: string | null; created_at: string }
 
+const KIND_ICON: Record<string, IconName> = { moderation: 'gavel', comment: 'chat_bubble_outline', reply: 'forum', review: 'thumb_up', report: 'warning', follow: 'person' }
+
 const KIND: Record<string, string> = { moderation: 'Kiểm duyệt', comment: 'Bình luận', reply: 'Trả lời', review: 'Đánh giá', report: 'Báo cáo', follow: 'Theo dõi' }
+
+// Mốc ngày theo giờ Việt Nam (UTC+7), không phụ thuộc múi giờ máy chủ.
+function dayMarks() {
+  const DAY = 86400000
+  const VN = 7 * 3600000
+  const start = Math.floor((Date.now() + VN) / DAY) * DAY - VN
+  return { startOfToday: new Date(start), weekAgo: start - 6 * DAY }
+}
 
 export default async function NotificationsPage() {
   const { supabase, user } = await getViewer()
@@ -22,37 +33,65 @@ export default async function NotificationsPage() {
   const items = (data ?? []) as N[]
   const unread = items.filter((n) => !n.read_at).length
 
+  const { startOfToday, weekAgo } = dayMarks()
+  const groups = [
+    { label: 'Hôm nay', items: items.filter((n) => new Date(n.created_at).getTime() >= startOfToday.getTime()) },
+    { label: '7 ngày qua', items: items.filter((n) => { const t = new Date(n.created_at).getTime(); return t < startOfToday.getTime() && t >= weekAgo }) },
+    { label: 'Trước đó', items: items.filter((n) => new Date(n.created_at).getTime() < weekAgo) },
+  ].filter((g) => g.items.length > 0)
+
   return (
-    <>
-      <h1>Thông báo</h1>
-      <Flash />
-      <div className="row-actions">
-        {unread > 0 && <form action={markAllRead}><button className="btn small-btn" type="submit">Đánh dấu đã đọc tất cả ({unread})</button></form>}
-        {items.length > unread && <form action={clearRead}><button className="btn secondary small-btn" type="submit">Xoá thông báo đã đọc</button></form>}
-      </div>
-      {items.length === 0 && (
-        <p className="muted">
-          Chưa có thông báo. Bạn sẽ được báo khi công thức, cảnh báo hay bài viết của bạn được duyệt hoặc trả về, khi có người bình luận,
-          trả lời, đánh giá nội dung của bạn, và khi báo cáo của bạn được xử lý.
+    <div className="narrow-page">
+      <header className="page-head">
+        <h1>Thông báo</h1>
+        <p className="lead">
+          {unread > 0 ? <>Bạn có <strong>{unread}</strong> thông báo chưa đọc.</> : 'Bạn đã đọc hết thông báo.'}
         </p>
+        {items.length > 0 && (
+          <div className="notif-toolbar">
+            {unread > 0 && <form action={markAllRead}><button className="btn pill" type="submit"><Icon name="verified" /> Đánh dấu đã đọc tất cả</button></form>}
+            {items.length > unread && <form action={clearRead}><button className="btn secondary pill" type="submit"><Icon name="delete" /> Xoá thông báo đã đọc</button></form>}
+          </div>
+        )}
+      </header>
+      <Flash />
+      {items.length === 0 && (
+        <div className="empty-state">
+          <Icon name="notifications" />
+          <p>
+            Chưa có thông báo. Bạn sẽ được báo khi công thức, cảnh báo hay bài viết của bạn được duyệt hoặc trả về, khi có người bình luận,
+            trả lời, đánh giá nội dung của bạn, và khi báo cáo của bạn được xử lý.
+          </p>
+        </div>
       )}
-      <ul className="notif-list">
-        {items.map((n) => (
-          <li key={n.id} className={`card notif${n.read_at ? '' : ' unread'}`}>
-            <div className="small muted">{KIND[n.kind] ?? n.kind} · {fmtTime(n.created_at)}{!n.read_at && <> · <strong>mới</strong></>}</div>
-            {n.link ? (
-              <form action={openNotification}>
-                <input type="hidden" name="id" value={n.id} />
-                <input type="hidden" name="link" value={n.link} />
-                <button className="linkish notif-title" type="submit">{n.title}</button>
-              </form>
-            ) : (
-              <div className="notif-title">{n.title}</div>
-            )}
-            {n.body && <div className="small prewrap">{n.body}</div>}
-          </li>
-        ))}
-      </ul>
-    </>
+      {groups.map((g) => (
+        <section key={g.label} className="notif-group">
+          <h2>{g.label}</h2>
+          <ul className="notif-list">
+            {g.items.map((n) => (
+              <li key={n.id} className={`notif${n.read_at ? '' : ' unread'}`}>
+                <span className={`notif-icon k-${n.kind}`} aria-hidden="true"><Icon name={KIND_ICON[n.kind] ?? 'notifications'} /></span>
+                <div className="notif-main">
+                  <div className="notif-meta">
+                    <span>{KIND[n.kind] ?? n.kind}</span><span aria-hidden="true">·</span><span>{fmtTime(n.created_at)}</span>
+                    {!n.read_at && <span className="sr-only">chưa đọc</span>}
+                  </div>
+                  {n.link ? (
+                    <form action={openNotification}>
+                      <input type="hidden" name="id" value={n.id} />
+                      <input type="hidden" name="link" value={n.link} />
+                      <button className="linkish notif-title" type="submit">{n.title}</button>
+                    </form>
+                  ) : (
+                    <div className="notif-title">{n.title}</div>
+                  )}
+                  {n.body && <div className="small prewrap notif-body">{n.body}</div>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   )
 }
