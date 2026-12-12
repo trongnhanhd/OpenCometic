@@ -7,6 +7,8 @@ import { ING_PHASE, fnLabel } from '@/lib/ingredients'
 import { PROPOSAL_SELECT, suggestIngredientId, type Proposal } from '@/lib/proposals'
 import { fmtTime } from '@/lib/forum'
 import { reviewProposal } from '@/app/ingredients/propose/actions'
+import { moderateSubstituteAction } from '@/app/ingredients/substitute-actions'
+import { SUBSTITUTE_SELECT, type Substitute } from '@/lib/substitutes'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Đề xuất nguyên liệu' }
@@ -21,6 +23,8 @@ export default async function AdminIngredientsPage() {
     .eq('status', 'pending')
     .order('created_at')
     .limit(100)
+  const { data: subData } = await supabase.from('ingredient_substitutes').select(SUBSTITUTE_SELECT).eq('status', 'pending').order('created_at').limit(100)
+  const subs = (subData ?? []) as unknown as Substitute[]
   const items = (data ?? []) as unknown as (Proposal & { author: { display_name: string } | null })[]
 
   return (
@@ -54,6 +58,29 @@ export default async function AdminIngredientsPage() {
               <input name="note" placeholder="Ghi chú (bắt buộc khi từ chối)" maxLength={1000} />
               <button className="btn small-btn" type="submit" name="decision" value="approve">Thêm vào thư viện</button>
               <button className="btn secondary small-btn" type="submit" name="decision" value="reject">Từ chối</button>
+            </form>
+          </li>
+        ))}
+      </ul>
+
+      <h2 id="thay-the">Gợi ý nguyên liệu thay thế</h2>
+      <p className="muted small">Kiểm tra hai nguyên liệu thật sự cùng vai trò, ghi chú nêu rõ tỉ lệ và khác biệt. Ẩn cần ghi lý do.</p>
+      {subs.length === 0 && <p className="muted">Không có gợi ý nào đang chờ.</p>}
+      <ul className="forum-list">
+        {subs.map((s) => (
+          <li key={s.id} className="card">
+            <strong>
+              <Link href={`/ingredients/${s.ingredient_id}`}>{s.a?.name_vi ?? s.ingredient_id}</Link> ⇄{' '}
+              <Link href={`/ingredients/${s.substitute_id}`}>{s.b?.name_vi ?? s.substitute_id}</Link>
+            </strong>
+            <p className="small prewrap" style={{ margin: '0.3rem 0' }}>{s.note}</p>
+            <p className="small muted" style={{ margin: 0 }}><UserLink id={s.user_id} name={s.author?.display_name} /> · {fmtTime(s.created_at)}</p>
+            <form action={moderateSubstituteAction} className="row-actions">
+              <input type="hidden" name="id" value={s.id} />
+              <input type="hidden" name="back" value="admin" />
+              <input name="note" placeholder="Lý do (bắt buộc khi ẩn)" maxLength={500} />
+              <button className="btn small-btn" type="submit" name="status" value="visible">Duyệt</button>
+              <button className="btn secondary small-btn" type="submit" name="status" value="hidden">Ẩn</button>
             </form>
           </li>
         ))}

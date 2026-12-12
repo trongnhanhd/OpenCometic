@@ -34,6 +34,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
   const { count: openReports } = await supabase.from('content_reports').select('id', { count: 'exact', head: true }).eq('status', 'open')
   const { count: pendingProposals } = await supabase.from('ingredient_proposals').select('id', { count: 'exact', head: true }).eq('status', 'pending')
+  const { count: pendingSubs } = await supabase.from('ingredient_substitutes').select('id', { count: 'exact', head: true }).eq('status', 'pending')
   const { count: pendingPhotos } = await supabase.from('recipe_photos').select('id', { count: 'exact', head: true }).eq('status', 'pending')
   const [{ data: recipes }, { data: warnings }, { data: events }, { data: ingredients }, { data: profiles }] = await Promise.all([
     supabase.from('recipes').select('id, slug, title_vi, status, version, updated_at, visibility').order('title_vi'),
@@ -76,7 +77,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <h1>Kiểm duyệt</h1>
       <p className="small">
         <Link href="/admin/reports">Báo cáo vi phạm{openReports ? ` (${openReports} đang mở)` : ''}</Link> ·{' '}
-        <Link href="/admin/ingredients">Đề xuất nguyên liệu{pendingProposals ? ` (${pendingProposals} chờ duyệt)` : ''}</Link> ·{' '}
+        <Link href="/admin/ingredients">Đề xuất nguyên liệu{pendingProposals || pendingSubs ? ` (${(pendingProposals ?? 0) + (pendingSubs ?? 0)} chờ duyệt)` : ''}</Link> ·{' '}
         <Link href="/admin/photos">Duyệt ảnh{pendingPhotos ? ` (${pendingPhotos} chờ duyệt)` : ''}</Link> ·{' '}
         <Link href="/admin/community">Kiểm duyệt cộng đồng (tin luật, tin tức chờ duyệt)</Link>
       </p>

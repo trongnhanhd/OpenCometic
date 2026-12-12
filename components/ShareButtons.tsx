@@ -5,14 +5,14 @@ import { useState, useSyncExternalStore } from 'react'
 const noop = () => () => {}
 
 /** Nút chia sẻ công thức: chia sẻ của hệ thống (điện thoại, gồm Zalo, Messenger…), sao chép liên kết, Facebook. */
-export default function ShareButtons({ url, title }: { url: string; title: string }) {
+export default function ShareButtons({ url, title, text }: { url: string; title: string; text?: string }) {
   // Chỉ biết trình duyệt có bảng chia sẻ hay không sau khi chạy ở máy người dùng
   const canShare = useSyncExternalStore(noop, () => typeof navigator.share === 'function', () => false)
   const [copied, setCopied] = useState<'' | 'ok' | 'fail'>('')
 
   async function share() {
     try {
-      await navigator.share({ title, text: `${title} – công thức mỹ phẩm nguồn mở trên OpenCosmetic`, url })
+      await navigator.share({ title, text: text ?? `${title} – công thức mỹ phẩm nguồn mở trên OpenCosmetic`, url })
     } catch {
       // người dùng đóng bảng chia sẻ: không làm gì
     }
