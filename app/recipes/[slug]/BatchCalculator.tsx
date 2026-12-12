@@ -37,47 +37,65 @@ export default function BatchCalculator({ slug, phases, defaultBatch, prices = n
   const vnd = (n: number | null) => (n == null ? '' : `${Math.round(n).toLocaleString('vi-VN')} đ`)
   const tiny = valid ? phases.flatMap((p) => p.items).filter((i) => i.percentage > 0 && (i.percentage * batch) / 100 < 1) : []
 
+  const presets = [...new Set([30, 50, 100, 250, 500, 1000, defaultBatch])].sort((x, y) => x - y)
+  const totalOk = Math.abs(total - 100) < 0.05
+  const fmt = (n: number) => n.toLocaleString('vi-VN', { maximumFractionDigits: 2 })
+
   return (
-    <section>
-      <div className="row no-print" style={{ margin: '0.5rem 0 0.8rem' }}>
-        <label htmlFor="batch"><strong>Khối lượng mẻ:</strong></label>
-        <input
-          id="batch"
-          type="number"
-          min={1}
-          max={100000}
-          step={1}
-          value={Number.isFinite(batch) ? batch : ''}
-          onChange={(e) => setBatch(parseFloat(e.target.value))}
-          style={{ width: 110 }}
-        />
-        <span>g</span>
-        {[30, 50, 100, 250].map((b) => (
-          <button key={b} type="button" className="btn secondary small" onClick={() => setBatch(b)}>{b} g</button>
-        ))}
+    <section className="formula-card">
+      <div className="formula-head">
+        <h3>Bảng thành phần theo pha</h3>
+        <span className="mono small muted">Mẻ chuẩn: {defaultBatch} g</span>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Nguyên liệu</th>
-            <th>INCI</th>
-            <th className="num">%</th>
-            <th className="num">Gam</th>
-            {prices && <th className="num">Chi phí</th>}
-          </tr>
-        </thead>
-        <tbody>
-          {phases.map((p) => (
-            <PhaseRows key={p.code} phase={p} g={g} cost={prices ? (i) => vnd(costOf(i)) : null} />
+      <div className="formula-toolbar no-print">
+        <div className="segmented" role="group" aria-label="Chọn nhanh khối lượng mẻ">
+          {presets.map((b) => (
+            <button key={b} type="button" className={batch === b ? 'on' : undefined} aria-pressed={batch === b} onClick={() => setBatch(b)}>
+              {b.toLocaleString('vi-VN')}g
+            </button>
           ))}
-          <tr>
-            <td colSpan={2}><strong>Tổng</strong></td>
-            <td className="num"><strong>{total.toFixed(2)}</strong></td>
-            <td className="num"><strong>{g(total)}</strong></td>
-            {prices && <td className="num"><strong>{priced.length ? vnd(totalCost) : '–'}</strong></td>}
-          </tr>
-        </tbody>
-      </table>
+        </div>
+        <label className="batch-input">
+          <span className="small muted">Khác</span>
+          <input
+            id="batch"
+            type="number"
+            min={1}
+            max={100000}
+            step={1}
+            value={Number.isFinite(batch) ? batch : ''}
+            onChange={(e) => setBatch(parseFloat(e.target.value))}
+            aria-label="Khối lượng mẻ (gam)"
+          />
+          <span className="small">g</span>
+        </label>
+        <span className={`total-pill${totalOk ? '' : ' off'}`}>Tổng tỷ lệ: <span className="mono">{fmt(total)}%</span></span>
+      </div>
+      <div className="table-wrap formula-table">
+        <table>
+          <thead>
+            <tr>
+              <th className="phase-col">Pha</th>
+              <th>Tên INCI và vai trò</th>
+              <th className="num">Tỷ lệ (%)</th>
+              <th className="num">Khối lượng (g)</th>
+              {prices && <th className="num">Chi phí</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {phases.map((p) => (
+              <PhaseRows key={p.code} phase={p} g={g} cost={prices ? (i) => vnd(costOf(i)) : null} />
+            ))}
+            <tr className="total-row">
+              <td />
+              <td><strong>Tổng</strong></td>
+              <td className="num"><strong>{total.toFixed(2)}</strong></td>
+              <td className="num"><strong>{g(total)}</strong></td>
+              {prices && <td className="num"><strong>{priced.length ? vnd(totalCost) : '–'}</strong></td>}
+            </tr>
+          </tbody>
+        </table>
+      </div>
       {tiny.length > 0 && (
         <p className="notice small">
           <strong>Cần cân 0,01 g:</strong> ở mẻ {batch} g, {tiny.map((i) => `${i.name_vi} (${g(i.percentage)} g)`).join(', ')} nhỏ hơn 1 g.
@@ -92,15 +110,14 @@ export default function BatchCalculator({ slug, phases, defaultBatch, prices = n
         </p>
       )}
       <p className="muted small">Luôn cân theo khối lượng (gam), không đong theo thể tích.</p>
-      <div className="row no-print">
-        <a className="btn" href={`/api/recipes/${slug}?batch=${valid ? batch : defaultBatch}`}>Tải JSON</a>
-        <a className="btn secondary" href={`/recipes/${slug}/print?batch=${valid ? batch : defaultBatch}`}>Bản in / PDF</a>
-        <a className="btn secondary" href={`/api/recipes/${slug}/csv?batch=${valid ? batch : defaultBatch}`}>Tải CSV (Excel)</a>
-        <a className="btn secondary" href={`/recipes/${slug}/label?batch=${valid ? batch : defaultBatch}`}>In nhãn chai</a>
+      <div className="row no-print formula-actions">
+        <a className="btn pill" href={`/recipes/${slug}/print?batch=${valid ? batch : defaultBatch}`}>Bản in / PDF</a>
+        <a className="btn secondary pill" href={`/api/recipes/${slug}/csv?batch=${valid ? batch : defaultBatch}`}>Tải CSV (Excel)</a>
+        <a className="btn secondary pill" href={`/api/recipes/${slug}?batch=${valid ? batch : defaultBatch}`}>Tải JSON</a>
+        <a className="btn secondary pill" href={`/recipes/${slug}/label?batch=${valid ? batch : defaultBatch}`}>In nhãn chai</a>
       </div>
     </section>
   )
-
 }
 
 function PhaseRows({ phase, g, cost }: { phase: Phase; g: (n: number) => string; cost: ((i: Item) => string) | null }) {
@@ -108,20 +125,20 @@ function PhaseRows({ phase, g, cost }: { phase: Phase; g: (n: number) => string;
     <>
       <tr className="phase-title">
         <td colSpan={cost ? 5 : 4}>
-          Pha {phase.code} – {phase.name_vi} {temp(phase) && <span className="muted small">({temp(phase)})</span>}
+          Pha {phase.code} · {phase.name_vi} {temp(phase) && <span className="mono small muted">{temp(phase)}</span>}
         </td>
       </tr>
       {phase.items.map((i) => (
         <tr key={i.id}>
+          <td className="phase-col"><span className={`phase-badge p-${phase.code.toLowerCase()}`}>{phase.code}</span></td>
           <td>
-            <Link href={`/ingredients/${i.ingredient_id}`}>{i.name_vi}</Link>
+            <Link className="row-title" href={`/ingredients/${i.ingredient_id}`}>{i.name_vi}</Link>
             {i.is_qs && <span className="muted small"> (vừa đủ)</span>}
             {i.is_optional && <span className="muted small"> (tùy chọn)</span>}
-            {i.note && <div className="muted small">{i.note}</div>}
+            <div className="row-sub">{i.inci_name}{i.note ? ` · ${i.note}` : ''}</div>
           </td>
-          <td className="small">{i.inci_name}</td>
-          <td className="num">{i.percentage}</td>
-          <td className="num">{g(i.percentage)}</td>
+          <td className="num"><span className="pct-box">{i.percentage}</span></td>
+          <td className="num">{g(i.percentage)} g</td>
           {cost && <td className="num">{cost(i)}</td>}
         </tr>
       ))}
