@@ -62,6 +62,7 @@ export default async function MyRecipes() {
         <Link className="btn secondary" href="/my/skin">Hồ sơ da</Link>
         <Link className="btn secondary" href="/my/batches">Nhật ký mẻ</Link>
         <Link className="btn secondary" href="/my/favorites">Công thức yêu thích</Link>
+        <Link className="btn secondary" href="/my/collections">Bộ sưu tập và theo dõi</Link>
         <Link className="btn secondary" href="/my/pantry">Tủ nguyên liệu</Link>
         <Link className="btn secondary" href="/my/prices">Bảng giá nguyên liệu</Link>
         <Link className="btn secondary" href="/my/appeals">Kháng nghị</Link>

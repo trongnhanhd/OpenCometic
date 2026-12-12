@@ -9,7 +9,7 @@ export const metadata = { title: 'Thông báo', robots: { index: false } }
 
 type N = { id: number; kind: string; title: string; body: string | null; link: string | null; read_at: string | null; created_at: string }
 
-const KIND: Record<string, string> = { moderation: 'Kiểm duyệt', comment: 'Bình luận', reply: 'Trả lời', review: 'Đánh giá', report: 'Báo cáo' }
+const KIND: Record<string, string> = { moderation: 'Kiểm duyệt', comment: 'Bình luận', reply: 'Trả lời', review: 'Đánh giá', report: 'Báo cáo', follow: 'Theo dõi' }
 
 export default async function NotificationsPage() {
   const { supabase, user } = await getViewer()
