@@ -26,6 +26,7 @@ import ProfileFit, { type Fit, type MyFeedback } from '@/components/ProfileFit'
 import type { SkinScore } from '@/lib/skin'
 import { REGION_CODES, regionName, regionVerdict, type LegalRegion, type LegalRow } from '@/lib/legal'
 import Flash from '@/components/Flash'
+import Icon from '@/components/Icon'
 import RecipeReviews, { type MyReview, type RecipeReview, type ReviewSummary } from '@/components/RecipeReviews'
 import BatchCalculator from './BatchCalculator'
 import PhHelper from './PhHelper'
@@ -349,38 +350,49 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
 
       <Flash />
 
-      {r.visibility === 'exclusive' && <p><span className="badge">Công thức độc quyền</span></p>}
-      {isPremiumRecipe && <p><span className="badge premium">Premium</span></p>}
-      <h1>{r.title_vi}</h1>
-      {endorsements.length > 0 && (
-        <p style={{ margin: '0 0 0.3rem' }}>
-          <a href="#tham-dinh" className="badge endorsed">✓ Đã thẩm định bởi {endorsements.length} chuyên gia</a>
-        </p>
-      )}
-      {r.title_en && <div className="muted">{r.title_en}</div>}
-      {r.origin && (
-        <div className="muted small">
-          {r.is_new_version ? `Phiên bản ${r.version}, thay cho ` : 'Bản phái sinh của '}
-          <Link href={`/recipes/${r.origin.slug}`}>
-            {r.is_new_version ? `phiên bản ${r.origin.version}` : `“${r.origin.title_vi}” – ${r.origin.author_display}`}
-          </Link>
-          {' · '}<Link href={`/recipes/${r.slug}/compare`}>{r.is_new_version ? 'Xem thay đổi' : 'So sánh với bản gốc'}</Link>
-          {forkTree && <> · <a href="#cay-phai-sinh">Xem cây phái sinh</a></>}
+      <header className="recipe-hero">
+        <div className="hero-badges">
+          {r.visibility === 'exclusive' && <span className="badge">Công thức độc quyền</span>}
+          {isPremiumRecipe && <span className="badge premium">Premium</span>}
+          {endorsements.length > 0 && <a href="#tham-dinh" className="badge endorsed">✓ Đã thẩm định bởi {endorsements.length} chuyên gia</a>}
         </div>
-      )}
-      {!r.origin && forkTree && (
-        <div className="muted small">
-          Có {forkTree.size - 1} bản phái sinh từ công thức này · <a href="#cay-phai-sinh">Xem cây phái sinh</a>
+        <div className="hero-title">
+          <h1>{r.title_vi}</h1>
+          <span className="version-pill mono" title={`Phiên bản ${r.version}`}>v{r.version}</span>
         </div>
-      )}
-      <div className="chips">
-        <span className="chip">{label(CATEGORY, r.category)}</span>
-        <span className="chip">{label(DIFFICULTY, r.difficulty)}</span>
-        <span className="chip">{label(PRODUCT_TYPE, r.product_type)}</span>
-        {r.tags.map((t) => <Link key={t.id} className="chip" href={`/?tag=${t.id}`}>{t.label_vi}</Link>)}
-        {r.allergen_flags.map((a) => <span key={a} className="chip danger">Dị ứng: {a}</span>)}
-      </div>
-      {r.description_vi && <p>{r.description_vi}</p>}
+        {r.title_en && <div className="hero-en">{r.title_en}</div>}
+        {r.description_vi && <p className="lead">{r.description_vi}</p>}
+        {r.origin && (
+          <div className="muted small">
+            {r.is_new_version ? `Phiên bản ${r.version}, thay cho ` : 'Bản phái sinh của '}
+            <Link href={`/recipes/${r.origin.slug}`}>
+              {r.is_new_version ? `phiên bản ${r.origin.version}` : `“${r.origin.title_vi}” – ${r.origin.author_display}`}
+            </Link>
+            {' · '}<Link href={`/recipes/${r.slug}/compare`}>{r.is_new_version ? 'Xem thay đổi' : 'So sánh với bản gốc'}</Link>
+            {forkTree && <> · <a href="#cay-phai-sinh">Xem cây phái sinh</a></>}
+          </div>
+        )}
+        {!r.origin && forkTree && (
+          <div className="muted small">
+            Có {forkTree.size - 1} bản phái sinh từ công thức này · <a href="#cay-phai-sinh">Xem cây phái sinh</a>
+          </div>
+        )}
+        <div className="chips">
+          <span className="chip big">{label(CATEGORY, r.category)}</span>
+          <span className="chip big">{label(DIFFICULTY, r.difficulty)}</span>
+          <span className="chip big">{label(PRODUCT_TYPE, r.product_type)}</span>
+          {r.tags.map((t) => <Link key={t.id} className="chip big" href={`/?tag=${t.id}`}>{t.label_vi}</Link>)}
+          {r.allergen_flags.map((a) => <span key={a} className="chip danger">Dị ứng: {a}</span>)}
+        </div>
+        <dl className="hero-stats">
+          <div><dt>Đánh giá</dt><dd className="mono">{stats?.rating_count ? <>★ {Number(stats.avg_stars).toFixed(1)}<small> ({stats.rating_count})</small></> : '—'}</dd></div>
+          <div><dt>Đã làm thử</dt><dd className="mono">{stats?.make_count ?? 0}</dd></div>
+          {r.ph_min != null && <div><dt>pH mục tiêu</dt><dd className="mono accent">{r.ph_min}–{r.ph_max}</dd></div>}
+          <div><dt>Mẻ chuẩn</dt><dd className="mono">{r.default_batch_g} g</dd></div>
+          {r.active_time_min != null && <div><dt>Thời gian làm</dt><dd className="mono">~{r.active_time_min} phút</dd></div>}
+          {r.estimated_shelf_life_months != null && <div><dt>Hạn dùng</dt><dd className="mono">{r.estimated_shelf_life_months} tháng</dd></div>}
+        </dl>
+      </header>
       {published && r.visibility !== 'exclusive' && <ShareButtons url={`${SITE_URL}/recipes/${r.slug}`} title={r.title_vi} />}
       {(published || archived) && (
         <div className="row small no-print" style={{ margin: '0.4rem 0' }}>
@@ -540,8 +552,15 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           <p className="muted small">Thứ tự tự sinh: trên 1% giảm dần, từ 1% trở xuống xếp sau, chất chỉnh pH cuối cùng.</p>
         </div>
 
-        <aside>
-          <div className="card">
+        <aside className="recipe-aside">
+          <div className="panel">
+            <div className="panel-head">
+              <span className="spark"><Icon name="science" /></span>
+              <div>
+                <h2>Thông số công thức</h2>
+                <p className="small muted">Bảo quản, pH và tác giả</p>
+              </div>
+            </div>
             <dl className="facts">
               {r.ph_min != null && <><dt>pH mục tiêu</dt><dd>{r.ph_min}–{r.ph_max}</dd></>}
               <dt>Chứa nước</dt><dd>{r.contains_water ? 'Có, bắt buộc chất bảo quản' : 'Không'}</dd>
@@ -555,15 +574,11 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               <dt>Tác giả</dt><dd>{r.author_id ? <UserLink id={r.author_id} name={r.author_display} /> : r.author_display}</dd>
               <dt>Phiên bản</dt><dd>{r.version}</dd>
             </dl>
-            <p className="small" style={{ marginBottom: 0 }}>
-              <span className="stars">★</span>{' '}
-              {stats?.rating_count ? `${Number(stats.avg_stars).toFixed(1)} / 5 (${stats.rating_count} đánh giá)` : 'Chưa có đánh giá'}
-              {' · '}{stats?.make_count ?? 0} người đã làm thử
-            </p>
+
           </div>
 
-          <div className="card legal-cta no-print" style={{ marginTop: '1rem' }}>
-            <strong>Pháp lý và chức năng</strong>
+          <div className="card legal-cta no-print">
+            <h3><Icon name="verified" /> Pháp lý và chức năng</h3>
             <p className="small" style={{ margin: '0.3rem 0 0.5rem' }}>
               Đối chiếu thành phần với quy định Mỹ, EU, ASEAN, Trung Quốc, Hàn Quốc, Việt Nam, kèm khoảng nồng độ và pH tối ưu{isPremium ? '.' : ' (dành cho thành viên premium).'}
             </p>
