@@ -906,3 +906,34 @@ label.field select { font-weight: 400; background: var(--surface-lowest); }
 .review-form .btn { justify-content: center; }
 .rank-val { font-family: var(--font-body); }
 .rank-val b { font-family: var(--font-mono); }
+
+/* Trang văn bản dài */
+.doc-head { max-width: 860px; }
+.doc-eyebrow { display: inline-flex; align-items: center; gap: 0.3rem; justify-self: start; width: fit-content; }
+.doc-eyebrow .icon { font-size: 16px; }
+.doc-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 2rem; align-items: start; }
+.doc-toc { position: sticky; top: 96px; padding: 0.25rem 0; }
+.doc-toc-title { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin: 0 0 0.6rem; }
+.doc-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.1rem; border-left: 2px solid var(--line); }
+.doc-toc a { display: block; padding: 0.4rem 0.85rem; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; font-size: 0.9rem; line-height: 1.35; }
+.doc-toc a:hover { color: var(--accent); border-left-color: var(--accent); }
+.prose { padding: 2rem 2.4rem; max-width: 860px; line-height: 1.75; }
+.prose > :first-child { margin-top: 0; }
+.prose h2 { font-size: 1.55rem; margin: 2.2rem 0 0.75rem; padding-top: 1.6rem; border-top: 1px solid var(--line); scroll-margin-top: 96px; }
+.prose > h2:first-child { border-top: 0; padding-top: 0; }
+.prose ul, .prose ol { padding-left: 1.3rem; }
+.prose li { margin: 0.35rem 0; }
+.prose ul li::marker { color: var(--accent); }
+.prose ol li::marker { color: var(--accent); font-family: var(--font-mono); font-weight: 600; }
+.prose code { font-family: var(--font-mono); font-size: 0.88em; background: color-mix(in srgb, var(--accent) 8%, var(--card)); padding: 0.1rem 0.35rem; border-radius: 6px; }
+.prose pre.code { border-radius: var(--radius); padding: 1rem 1.2rem; overflow-x: auto; }
+.prose pre.code code { background: none; padding: 0; }
+.prose .table-wrap { margin: 0.75rem 0; }
+.error-icon { margin: 0 auto 1rem; }
+@media (max-width: 1024px) {
+  .doc-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .doc-toc { position: static; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1rem 1.1rem; }
+}
+@media (max-width: 640px) { .prose { padding: 1.25rem 1.1rem; } .prose h2 { font-size: 1.3rem; } }
+.prose pre.code { background: var(--bg); }
+.prose .data-table td:last-child, .prose .data-table th:last-child { white-space: nowrap; }
