@@ -71,6 +71,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   return (
     <div>
       <h1>Kiểm duyệt</h1>
+      <p className="small"><Link href="/admin/community">Kiểm duyệt cộng đồng (tin luật, tin tức chờ duyệt)</Link></p>
       <p className="muted">Bạn đang đăng nhập với vai trò <strong>{profile?.role}</strong>. · <Link href="/admin/requests">Yêu cầu công thức độc quyền</Link> · <Link href="/admin/premium">Đơn premium</Link></p>
       <Flash />
 

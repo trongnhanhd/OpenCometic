@@ -481,6 +481,12 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
 
       <section id="cong-dong">
         <h2>Cộng đồng</h2>
+        {published && (
+          <p className="small">
+            <Link href={`/community?recipe=${encodeURIComponent(r.id)}`}>Thảo luận về công thức này</Link> ·{' '}
+            <Link href={`/community/new?recipe=${encodeURIComponent(r.id)}`}>Mở chủ đề mới</Link>
+          </p>
+        )}
         {!published && <p className="muted">Bình luận, đánh giá và “đã làm thử” mở khi công thức được xuất bản.</p>}
         {published && !user && (
           <p><Link href={`/login?next=/recipes/${r.slug}`}>Đăng nhập</Link> để bình luận, đánh giá hoặc chia sẻ mẻ làm thử.</p>
