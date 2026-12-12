@@ -428,9 +428,10 @@ export function buildSkeleton(p: ProfileInput): Skeleton {
   put(cool, 'ing_ehg', 0.1, 'tăng hiệu quả bảo quản')
 
   const acidic = ph[1] < 5
+  const phTxt = ph[0] === ph[1] ? `${ph[0]}`.replace('.', ',') : `${ph[0]}–${ph[1]}`.replace(/\./g, ',')
   const adj: SkeletonItem = acidic
-    ? { id: 'ing_sodium_hydroxide', name: nameOf('ing_sodium_hydroxide'), pct: 'qs', note: `nhỏ từng giọt tới pH ${ph[0]}–${ph[1]}` }
-    : { id: 'ing_citric_acid', name: nameOf('ing_citric_acid'), pct: 'qs', note: `chỉnh pH về ${ph[0]}–${ph[1]}` }
+    ? { id: 'ing_sodium_hydroxide', name: nameOf('ing_sodium_hydroxide'), pct: 'qs', note: `nhỏ từng giọt tới pH ${phTxt}` }
+    : { id: 'ing_citric_acid', name: nameOf('ing_citric_acid'), pct: 'qs', note: `chỉnh pH về ${phTxt}` }
 
   const phases: SkeletonPhase[] = [
     { code: 'A', name: base === 'gel' ? 'Pha nước' : 'Pha nước (đun 75 °C)', items: water },
@@ -441,7 +442,7 @@ export function buildSkeleton(p: ProfileInput): Skeleton {
   phases.forEach((x, k) => { x.code = 'ABCD'[k] })
 
   const fixed = phases.flatMap((x) => x.items).reduce((s, x) => s + (typeof x.pct === 'number' ? x.pct : 0), 0)
-  water[0].note = `vừa đủ 100 g (khoảng ${round2(100 - fixed)} g)`
+  water[0].note = `vừa đủ 100 g (khoảng ${String(round2(100 - fixed)).replace(".", ",")} g)`
 
   if (p.sun_exposure === 'high' || picked.some((i) => ['ing_retinol', 'ing_lactic_acid', 'ing_salicylic_acid'].includes(i.active.id)))
     notes.push('Dùng kem chống nắng phổ rộng SPF 30+ ban ngày. Không tự pha kem chống nắng: không đo được chỉ số SPF tại nhà.')
