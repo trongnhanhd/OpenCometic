@@ -16,11 +16,11 @@ export default async function EditPostPage({ params }: { params: Promise<{ id: s
   const { data: p } = await supabase.from('forum_posts').select('id, author_id, title, body, source_url').eq('id', Number(id)).maybeSingle()
   if (!p || p.author_id !== user.id) notFound()
   return (
-    <>
-      <p><Link href={`/community/${p.id}`}>← Quay lại bài viết</Link></p>
-      <h1>Sửa bài</h1>
+    <div className="narrow-page">
+      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/community">Cộng đồng</Link><span aria-hidden="true">/</span><Link href={`/community/${p.id}`}>Bài viết</Link><span aria-hidden="true">/</span><span>Sửa</span></nav>
+      <header className="page-head"><h1>Sửa bài</h1></header>
       <Flash />
       <ForumPostForm action={updatePost} initial={p} editing />
-    </>
+    </div>
   )
 }

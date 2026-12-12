@@ -3,8 +3,9 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
+import Icon from '@/components/Icon'
 import UserLink from '@/components/UserLink'
-import { fmtTime } from '@/lib/forum'
+import { fmtTime, initials } from '@/lib/forum'
 import { stars } from '@/lib/ingredients'
 import { SUPPLIER_SELECT, SUPPLIER_STATUS, host, type Supplier } from '@/lib/suppliers'
 import { addSupplierIngredient, deleteSupplierReview, hideSupplierReview, moderateSupplier, removeSupplierIngredient, saveSupplierReview } from '../actions'
@@ -50,94 +51,144 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
   const options = ((allIngs ?? []) as { id: string; name_vi: string; inci_name: string }[]).filter((i) => !listed.has(i.id))
   const isOwner = !!user && s.created_by === user.id
 
+  const canReview = !!user && s.status === 'visible' && !isOwner && mine?.status !== 'hidden'
+
   return (
-    <article>
-      <p><Link href="/suppliers">← Nơi mua nguyên liệu</Link></p>
-      <h1>{s.name}</h1>
-      {s.status !== 'visible' && <p className="chip">{SUPPLIER_STATUS[s.status]}</p>}
-      <p className="small muted">
-        {[s.city, s.ships_nationwide ? 'giao toàn quốc' : null].filter(Boolean).join(' · ')}
-        {s.url && <> · <a href={s.url} rel="nofollow noopener ugc" target="_blank">{host(s.url)}</a></>}
-        {avgStars != null && <> · <span className="stars">{stars(avgStars)}</span> {avgStars.toFixed(1)} từ {visible.length} đánh giá</>}
-      </p>
-      <Flash />
-      {s.description && <p className="prewrap">{s.description}</p>}
-
-      {isStaff && (
-        <form action={moderateSupplier} className="row-actions card">
-          <input type="hidden" name="id" value={s.id} />
-          <input type="hidden" name="back" value="detail" />
-          <input name="note" maxLength={1000} placeholder="Lý do (bắt buộc khi ẩn)" />
-          {s.status !== 'visible' && <button className="btn small-btn" type="submit" name="status" value="visible">Duyệt / hiện</button>}
-          {s.status !== 'hidden' && <button className="btn secondary small-btn" type="submit" name="status" value="hidden">Ẩn</button>}
-        </form>
-      )}
-
-      <h2 id="nguyen-lieu">Nguyên liệu có bán ({ings.length})</h2>
-      {ings.length === 0 && <p className="muted">Chưa ai ghi nguyên liệu cho cửa hàng này.</p>}
-      <ul className="chips">
-        {ings.map((i) => (
-          <li key={i.ingredient_id} className="chip">
-            <Link href={`/ingredients/${i.ingredient_id}`}>{i.ingredient?.name_vi ?? i.ingredient_id}</Link>
-            {user && (i.added_by === user.id || isStaff) && (
-              <form action={removeSupplierIngredient} style={{ display: 'inline' }}>
-                <input type="hidden" name="supplier_id" value={s.id} />
-                <input type="hidden" name="ingredient_id" value={i.ingredient_id} />
-                {' '}<button className="linkish small" type="submit" aria-label="Gỡ">×</button>
-              </form>
-            )}
-          </li>
-        ))}
-      </ul>
-      {user && s.status === 'visible' && options.length > 0 && (
-        <form action={addSupplierIngredient} className="row-actions">
-          <input type="hidden" name="supplier_id" value={s.id} />
-          <select name="ingredient_id" required defaultValue="">
-            <option value="" disabled>Chọn nguyên liệu cửa hàng có bán…</option>
-            {options.map((o) => <option key={o.id} value={o.id}>{o.name_vi} ({o.inci_name})</option>)}
-          </select>
-          <button className="btn secondary small-btn" type="submit">Thêm</button>
-        </form>
-      )}
-
-      <h2 id="danh-gia">Đánh giá</h2>
-      {reviews.length === 0 && <p className="muted">Chưa có đánh giá.</p>}
-      <ul className="forum-list">
-        {reviews.map((r) => (
-          <li key={r.user_id} className="card">
-            <span className="stars">{stars(r.stars)}</span> <UserLink id={r.user_id} name={r.author?.display_name} />
-            <span className="small muted"> · {fmtTime(r.updated_at)}{r.status === 'hidden' && ' · đã ẩn'}</span>
-            {r.body && <div className="prewrap small">{r.body}</div>}
-            {isStaff && (
-              <form action={hideSupplierReview} style={{ display: 'inline' }}>
-                <input type="hidden" name="supplier_id" value={s.id} />
-                <input type="hidden" name="user_id" value={r.user_id} />
-                <button className="linkish small" type="submit" name="status" value={r.status === 'hidden' ? 'visible' : 'hidden'}>
-                  {r.status === 'hidden' ? 'Hiện lại' : 'Ẩn'}
-                </button>
-              </form>
-            )}
-          </li>
-        ))}
-      </ul>
-      {user && s.status === 'visible' && !isOwner && mine?.status !== 'hidden' && (
-        <form action={saveSupplierReview} className="card stack">
-          <input type="hidden" name="supplier_id" value={s.id} />
-          <label>
-            {mine ? 'Sửa đánh giá của bạn' : 'Bạn đã mua ở đây? Chấm điểm'}
-            <select name="stars" required defaultValue={mine?.stars ?? ''}>
-              <option value="" disabled>Chọn số sao</option>
-              {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{stars(n)} {n}</option>)}
-            </select>
-          </label>
-          <textarea name="body" rows={3} maxLength={1000} defaultValue={mine?.body ?? ''} placeholder="Chất lượng hàng, đóng gói, thời gian giao, có COA không…" />
-          <div className="row-actions">
-            <button className="btn" type="submit">Lưu đánh giá</button>
-            {mine && <button className="btn secondary small-btn" type="submit" formAction={deleteSupplierReview}>Xoá đánh giá</button>}
+    <div className="layout-side">
+      <article>
+        <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/suppliers">Nơi mua nguyên liệu</Link><span aria-hidden="true">/</span><span>{s.name}</span></nav>
+        <Flash />
+        <header className="supplier-hero">
+          <span className="supplier-icon" aria-hidden="true"><Icon name="storefront" /></span>
+          <div className="supplier-hero-main">
+            <div className="chips">
+              {s.city && <span className="chip">{s.city}</span>}
+              {s.ships_nationwide && <span className="chip mint">Giao toàn quốc</span>}
+              {s.status !== 'visible' && <span className="chip danger">{SUPPLIER_STATUS[s.status]}</span>}
+            </div>
+            <h1>{s.name}</h1>
+            {s.description && <p className="lead prewrap">{s.description}</p>}
           </div>
-        </form>
-      )}
-      {!user && <p className="small"><Link href={`/login?next=/suppliers/${s.id}`}>Đăng nhập</Link> để thêm nguyên liệu hoặc đánh giá.</p>}
-    </article>
+        </header>
+        <dl className="hero-stats">
+          <div><dt>Điểm trung bình</dt><dd>{avgStars != null ? <>{avgStars.toFixed(1)} <small className="stars">{stars(avgStars)}</small></> : '–'}</dd></div>
+          <div><dt>Đánh giá</dt><dd>{visible.length}</dd></div>
+          <div><dt>Nguyên liệu có bán</dt><dd>{ings.length}</dd></div>
+        </dl>
+
+        <section className="detail-section">
+          <div className="section-head"><h2 id="nguyen-lieu">Nguyên liệu có bán</h2><span className="count-pill">{ings.length}</span></div>
+          {ings.length === 0 && <p className="muted">Chưa ai ghi nguyên liệu cho cửa hàng này.</p>}
+          <ul className="chips ing-chips">
+            {ings.map((i) => (
+              <li key={i.ingredient_id} className="chip big">
+                <Link href={`/ingredients/${i.ingredient_id}`}>{i.ingredient?.name_vi ?? i.ingredient_id}</Link>
+                {user && (i.added_by === user.id || isStaff) && (
+                  <form action={removeSupplierIngredient} style={{ display: 'inline' }}>
+                    <input type="hidden" name="supplier_id" value={s.id} />
+                    <input type="hidden" name="ingredient_id" value={i.ingredient_id} />
+                    {' '}<button className="linkish small chip-x" type="submit" aria-label={`Gỡ ${i.ingredient?.name_vi ?? ''}`}>×</button>
+                  </form>
+                )}
+              </li>
+            ))}
+          </ul>
+          {user && s.status === 'visible' && options.length > 0 && (
+            <form action={addSupplierIngredient} className="inline-add">
+              <input type="hidden" name="supplier_id" value={s.id} />
+              <select name="ingredient_id" required defaultValue="">
+                <option value="" disabled>Chọn nguyên liệu cửa hàng có bán…</option>
+                {options.map((o) => <option key={o.id} value={o.id}>{o.name_vi} ({o.inci_name})</option>)}
+              </select>
+              <button className="btn secondary pill" type="submit"><Icon name="add_circle" /> Thêm</button>
+            </form>
+          )}
+        </section>
+
+        <section className="detail-section">
+          <div className="section-head"><h2 id="danh-gia">Đánh giá</h2><span className="count-pill">{reviews.length}</span></div>
+          {reviews.length === 0 && (
+            <div className="empty-state"><Icon name="thumb_up" /><p>Chưa có đánh giá. Bạn đã mua ở đây? Hãy chấm điểm giúp mọi người.</p></div>
+          )}
+          <ol className="reply-list">
+            {reviews.map((r) => (
+              <li key={r.user_id} className={`reply-card${r.status === 'hidden' ? ' hidden-item' : ''}`}>
+                <span className="avatar" aria-hidden="true">{initials(r.author?.display_name)}</span>
+                <div className="reply-main">
+                  <div className="reply-meta small">
+                    <UserLink id={r.user_id} name={r.author?.display_name} />
+                    <span className="stars">{stars(r.stars)}</span>
+                    <span className="muted">{fmtTime(r.updated_at)}</span>
+                    {r.status === 'hidden' && <span className="chip danger">Đã ẩn</span>}
+                  </div>
+                  {r.body && <div className="reply-body prewrap">{r.body}</div>}
+                  {isStaff && (
+                    <form action={hideSupplierReview} className="reply-tools small">
+                      <input type="hidden" name="supplier_id" value={s.id} />
+                      <input type="hidden" name="user_id" value={r.user_id} />
+                      <button className="linkish" type="submit" name="status" value={r.status === 'hidden' ? 'visible' : 'hidden'}>
+                        {r.status === 'hidden' ? 'Hiện lại' : 'Ẩn'}
+                      </button>
+                    </form>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </article>
+
+      <aside className="side-panel">
+        <div className="card panel">
+          <h3 className="aside-title"><Icon name="storefront" /> Thông tin cửa hàng</h3>
+          <dl className="kv">
+            {s.city && <><dt>Khu vực</dt><dd>{s.city}</dd></>}
+            <dt>Giao hàng</dt><dd>{s.ships_nationwide ? 'Toàn quốc' : 'Hỏi cửa hàng'}</dd>
+            {s.url && <><dt>Trang web</dt><dd><a href={s.url} rel="nofollow noopener ugc" target="_blank">{host(s.url)}</a></dd></>}
+          </dl>
+          <p className="small muted" style={{ margin: '0.75rem 0 0' }}>Thông tin do cộng đồng đóng góp. Hãy hỏi COA và hạn dùng khi mua.</p>
+        </div>
+
+        {canReview && (
+          <form action={saveSupplierReview} className="card panel review-form">
+            <h3 className="aside-title"><Icon name="thumb_up" /> {mine ? 'Sửa đánh giá của bạn' : 'Bạn đã mua ở đây?'}</h3>
+            <input type="hidden" name="supplier_id" value={s.id} />
+            <label className="field">
+              <span>Số sao</span>
+              <select name="stars" required defaultValue={mine?.stars ?? ''}>
+                <option value="" disabled>Chọn số sao</option>
+                {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{stars(n)} {n}</option>)}
+              </select>
+            </label>
+            <label className="field">
+              <span>Nhận xét</span>
+              <textarea name="body" rows={4} maxLength={1000} defaultValue={mine?.body ?? ''} placeholder="Chất lượng hàng, đóng gói, thời gian giao, có COA không…" />
+            </label>
+            <div className="manage-grid">
+              <button className="btn pill" type="submit">Lưu đánh giá</button>
+              {mine && <button className="btn secondary pill danger-btn" type="submit" formAction={deleteSupplierReview}>Xoá đánh giá</button>}
+            </div>
+          </form>
+        )}
+        {!user && (
+          <div className="card panel tonal">
+            <p style={{ margin: 0 }}><Link href={`/login?next=/suppliers/${s.id}`}>Đăng nhập</Link> để thêm nguyên liệu hoặc đánh giá cửa hàng.</p>
+          </div>
+        )}
+
+        {isStaff && (
+          <form action={moderateSupplier} className="card panel review-form">
+            <h3 className="aside-title"><Icon name="gavel" /> Kiểm duyệt</h3>
+            <input type="hidden" name="id" value={s.id} />
+            <input type="hidden" name="back" value="detail" />
+            <label className="field"><span>Lý do <span className="muted">(bắt buộc khi ẩn)</span></span><input name="note" maxLength={1000} /></label>
+            <div className="manage-grid">
+              {s.status !== 'visible' && <button className="btn pill" type="submit" name="status" value="visible">Duyệt / hiện</button>}
+              {s.status !== 'hidden' && <button className="btn secondary pill" type="submit" name="status" value="hidden">Ẩn cửa hàng</button>}
+            </div>
+          </form>
+        )}
+      </aside>
+    </div>
   )
 }
