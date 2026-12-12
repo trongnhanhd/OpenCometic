@@ -1,38 +1,37 @@
+import DocLayout from '@/components/DocLayout'
 export const metadata = { title: 'Chính sách quyền riêng tư' }
 
 export default function Privacy() {
   return (
-    <div style={{ maxWidth: 720 }}>
-      <h1>Chính sách quyền riêng tư</h1>
-      <p className="muted">Cập nhật ngày 12/12/2026</p>
-      <h2>Dữ liệu chúng tôi lưu</h2>
-      <ul>
-        <li>Email bạn dùng để đăng nhập (qua liên kết email, Google hoặc Facebook).</li>
-        <li>Tên hiển thị và ảnh đại diện do Google hoặc Facebook cung cấp khi bạn đăng nhập bằng các dịch vụ đó. Chúng tôi chỉ yêu cầu quyền xem tên, email và ảnh hồ sơ công khai.</li>
-        <li>Nội dung bạn đăng: công thức, bình luận, đánh giá, đánh dấu “đã làm”.</li>
-        <li>Nếu bạn đặt công thức độc quyền: hồ sơ da (loại da, vấn đề da, dị ứng, sản phẩm đang dùng, tình trạng mang thai/cho con bú nếu bạn đánh dấu),
-          mong muốn về sản phẩm, giá và thời điểm thanh toán; với gói công thức + nguyên liệu và gói sản phẩm thêm tên người nhận, số điện thoại, địa chỉ giao hàng và mã vận đơn. Chúng tôi không lưu số tài khoản hay thông tin thẻ của bạn.</li>
-        <li>Nếu bạn lưu hồ sơ da trong tài khoản: tên hồ sơ, loại da, độ nhạy cảm, vấn đề da, ưu tiên, dị ứng, sản phẩm đang dùng, khí hậu, tình trạng mang thai/cho con bú và ghi chú. Chỉ bạn xem được; bạn tự sửa hoặc xoá bất cứ lúc nào tại trang Hồ sơ da.
-          Khi bạn ghi nhận một công thức hợp hay không hợp với hồ sơ da, chúng tôi lưu mức ghi nhận, loại da, độ nhạy cảm và ghi chú của bạn;
-          người khác chỉ thấy số lượng tổng hợp theo loại da, không thấy tên hay ghi chú. Xoá hồ sơ da thì các ghi nhận của hồ sơ đó cũng bị xoá.</li>
-        <li>Nếu bạn đăng ký gói premium: gói đã chọn, số tiền, mã chuyển khoản, thời điểm thanh toán và hạn premium. Hạn premium chỉ bạn và ban quản trị xem được.</li>
-      </ul>
-      <h2>Cách sử dụng</h2>
-      <ul>
-        <li>Để đăng nhập và hiển thị tên của bạn bên cạnh nội dung bạn đóng góp.</li>
-        <li>Email không bao giờ hiển thị công khai, không bán và không chia sẻ cho bên thứ ba.</li>
-        <li>Hồ sơ da chỉ bạn và ban quản trị (người thiết kế công thức) xem được, chỉ dùng để thiết kế công thức cho bạn.</li>
-        <li>Dữ liệu được lưu trên Supabase và trang web chạy trên Vercel.</li>
-      </ul>
-      <h2>Nội dung công khai</h2>
-      <p>Công thức và bình luận đã xuất bản được chia sẻ theo giấy phép CC BY-SA 4.0, kèm tên hiển thị của bạn để ghi nguồn.</p>
-      <h2>Xoá dữ liệu</h2>
-      <p>
-        Bạn có thể yêu cầu xoá tài khoản và dữ liệu cá nhân bất cứ lúc nào bằng cách mở một issue tại{' '}
-        <a href="https://github.com/trongnhanhd/OpenCometic/issues">GitHub của dự án</a> hoặc liên hệ quản trị viên.
-        Chúng tôi sẽ xoá email và hồ sơ của bạn trong vòng 30 ngày.
-        Nếu bạn đăng nhập bằng Facebook, bạn cũng có thể gỡ ứng dụng trong phần cài đặt Facebook.
-      </p>
-    </div>
+    <DocLayout title="Chính sách quyền riêng tư" eyebrow="Pháp lý" icon="verified" updated="12/12/2026" toc={[{ id: 'du-lieu-chung-toi-luu', label: 'Dữ liệu chúng tôi lưu' }, { id: 'cach-su-dung', label: 'Cách sử dụng' }, { id: 'noi-dung-cong-khai', label: 'Nội dung công khai' }, { id: 'xoa-du-lieu', label: 'Xoá dữ liệu' }]}>
+        <h2 id="du-lieu-chung-toi-luu">Dữ liệu chúng tôi lưu</h2>
+        <ul>
+          <li>Email bạn dùng để đăng nhập (qua liên kết email, Google hoặc Facebook).</li>
+          <li>Tên hiển thị và ảnh đại diện do Google hoặc Facebook cung cấp khi bạn đăng nhập bằng các dịch vụ đó. Chúng tôi chỉ yêu cầu quyền xem tên, email và ảnh hồ sơ công khai.</li>
+          <li>Nội dung bạn đăng: công thức, bình luận, đánh giá, đánh dấu “đã làm”.</li>
+          <li>Nếu bạn đặt công thức độc quyền: hồ sơ da (loại da, vấn đề da, dị ứng, sản phẩm đang dùng, tình trạng mang thai/cho con bú nếu bạn đánh dấu),
+            mong muốn về sản phẩm, giá và thời điểm thanh toán; với gói công thức + nguyên liệu và gói sản phẩm thêm tên người nhận, số điện thoại, địa chỉ giao hàng và mã vận đơn. Chúng tôi không lưu số tài khoản hay thông tin thẻ của bạn.</li>
+          <li>Nếu bạn lưu hồ sơ da trong tài khoản: tên hồ sơ, loại da, độ nhạy cảm, vấn đề da, ưu tiên, dị ứng, sản phẩm đang dùng, khí hậu, tình trạng mang thai/cho con bú và ghi chú. Chỉ bạn xem được; bạn tự sửa hoặc xoá bất cứ lúc nào tại trang Hồ sơ da.
+            Khi bạn ghi nhận một công thức hợp hay không hợp với hồ sơ da, chúng tôi lưu mức ghi nhận, loại da, độ nhạy cảm và ghi chú của bạn;
+            người khác chỉ thấy số lượng tổng hợp theo loại da, không thấy tên hay ghi chú. Xoá hồ sơ da thì các ghi nhận của hồ sơ đó cũng bị xoá.</li>
+          <li>Nếu bạn đăng ký gói premium: gói đã chọn, số tiền, mã chuyển khoản, thời điểm thanh toán và hạn premium. Hạn premium chỉ bạn và ban quản trị xem được.</li>
+        </ul>
+        <h2 id="cach-su-dung">Cách sử dụng</h2>
+        <ul>
+          <li>Để đăng nhập và hiển thị tên của bạn bên cạnh nội dung bạn đóng góp.</li>
+          <li>Email không bao giờ hiển thị công khai, không bán và không chia sẻ cho bên thứ ba.</li>
+          <li>Hồ sơ da chỉ bạn và ban quản trị (người thiết kế công thức) xem được, chỉ dùng để thiết kế công thức cho bạn.</li>
+          <li>Dữ liệu được lưu trên Supabase và trang web chạy trên Vercel.</li>
+        </ul>
+        <h2 id="noi-dung-cong-khai">Nội dung công khai</h2>
+        <p>Công thức và bình luận đã xuất bản được chia sẻ theo giấy phép CC BY-SA 4.0, kèm tên hiển thị của bạn để ghi nguồn.</p>
+        <h2 id="xoa-du-lieu">Xoá dữ liệu</h2>
+        <p>
+          Bạn có thể yêu cầu xoá tài khoản và dữ liệu cá nhân bất cứ lúc nào bằng cách mở một issue tại{' '}
+          <a href="https://github.com/trongnhanhd/OpenCometic/issues">GitHub của dự án</a> hoặc liên hệ quản trị viên.
+          Chúng tôi sẽ xoá email và hồ sơ của bạn trong vòng 30 ngày.
+          Nếu bạn đăng nhập bằng Facebook, bạn cũng có thể gỡ ứng dụng trong phần cài đặt Facebook.
+        </p>
+    </DocLayout>
   )
 }
