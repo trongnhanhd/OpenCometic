@@ -147,6 +147,7 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 | ✅ | Quy chế điều hành: trang `/governance` (vai trò, kháng nghị, bầu điều hành viên); kháng nghị (`/my/appeals`, `/admin/appeals`); đề cử / tự ứng cử, nhận lời, phiếu công khai 14 ngày, quản trị viên quyết định (`/admin/nominations`) |
 | ✅ | Giám sát lỗi tự quản: lỗi trình duyệt và máy chủ (`instrumentation.ts`) gộp theo dấu vân tay, trang `/admin/errors`; hiệu năng (Sentry hoặc tương đương) để sau |
 | ✅ | Danh bạ nơi mua nguyên liệu do cộng đồng đóng góp (`/suppliers`): duyệt trước khi hiện, ghi nguyên liệu có bán, đánh giá 1–5 sao; mục "Nơi mua" trên trang nguyên liệu |
+| ✅ | Công cụ kiểm tra kết hợp nguyên liệu (`/ingredients/check`): cấu trúc công thức (thiếu bảo quản / nhũ hoá), giới hạn pháp lý; premium: khoảng pH chung, cặp nên dùng, điều cần tránh, nồng độ theo tác dụng |
 | ✅ | Theo dõi tác giả (thông báo khi xuất bản công thức mới) và bộ sưu tập công thức riêng tư / công khai | Migration `20261212200000_follows_collections.sql`, `/my/collections`, `/collections/[id]` |
 | ✅ | Bảng tin cá nhân `/feed`: công thức mới của tác giả đang theo dõi, ảnh và thẩm định mới trên công thức yêu thích |
 | ✅ | Báo cáo minh bạch kiểm duyệt: trang `/transparency` (quyết định 30 ngày, thời gian duyệt, hàng đợi) |

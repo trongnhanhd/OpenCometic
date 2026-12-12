@@ -1,0 +1,180 @@
+import Link from 'next/link'
+import { getViewer } from '@/lib/supabase/server'
+import { fnLabel } from '@/lib/ingredients'
+import { pairings, phWindow, structureNotes, type CompatGuide, type CompatIng } from '@/lib/compat'
+
+export const dynamic = 'force-dynamic'
+export const metadata = {
+  title: 'Kiểm tra kết hợp nguyên liệu',
+  description: 'Chọn các nguyên liệu định dùng chung để xem khoảng pH chung, cặp nên dùng cùng, điều cần tránh và giới hạn nồng độ.',
+  alternates: { canonical: '/ingredients/check' },
+}
+
+const ING = /^ing_[a-z0-9_]+$/
+type Limit = { ingredient_id: string; jurisdiction: string; product_type: string; max_pct: number }
+type Range = { ingredient_id: string; effect_vi: string; min_pct: number; max_pct: number }
+type Guide = CompatGuide & { role_vi: string }
+
+const LEVEL: Record<string, string> = { danger: 'error-text', warning: 'warn-text', info: 'muted' }
+
+export default async function CheckPage({ searchParams }: { searchParams: Promise<{ i?: string | string[] }> }) {
+  const sp = await searchParams
+  const picked = [...new Set((Array.isArray(sp.i) ? sp.i : sp.i ? [sp.i] : []).filter((x) => ING.test(x)))].slice(0, 20)
+  const { supabase, isPremium } = await getViewer()
+  const { data: allData } = await supabase
+    .from('ingredients')
+    .select('id, name_vi, functions, phase_hint, typical_use_min, typical_use_max')
+    .eq('status', 'approved')
+    .order('name_vi')
+  const all = (allData ?? []) as CompatIng[]
+  const byId = new Map(all.map((i) => [i.id, i]))
+  const chosen = picked.map((id) => byId.get(id)).filter(Boolean) as CompatIng[]
+  const ids = chosen.map((i) => i.id)
+  const name = (id: string) => byId.get(id)?.name_vi ?? id
+
+  const [{ data: guideData }, { data: rangeData }, { data: limitData }] = ids.length
+    ? await Promise.all([
+        isPremium
+          ? supabase.from('ingredient_guides').select('ingredient_id, role_vi, ph_min, ph_max, pairs_with, avoid_vi, add_phase_vi, pairs_note_vi').in('ingredient_id', ids)
+          : Promise.resolve({ data: [] }),
+        isPremium
+          ? supabase.from('ingredient_effect_ranges').select('ingredient_id, effect_vi, min_pct, max_pct').in('ingredient_id', ids).order('position')
+          : Promise.resolve({ data: [] }),
+        supabase.from('regulatory_limits').select('ingredient_id, jurisdiction, product_type, max_pct').in('ingredient_id', ids),
+      ])
+    : [{ data: [] }, { data: [] }, { data: [] }]
+  const guides = (guideData ?? []) as Guide[]
+  const ranges = (rangeData ?? []) as Range[]
+  const limits = (limitData ?? []) as Limit[]
+  const ph = phWindow(guides)
+  const { good, suggest } = pairings(ids, guides)
+  const notes = structureNotes(chosen)
+  const href = (list: string[]) => `/ingredients/check?${list.map((x) => `i=${x}`).join('&')}`
+
+  return (
+    <article>
+      <p><Link href="/ingredients">← Nguyên liệu</Link></p>
+      <h1>Kiểm tra kết hợp nguyên liệu</h1>
+      <p className="muted">
+        Chọn các nguyên liệu bạn định dùng chung (tối đa 20). Công cụ kiểm tra cấu trúc công thức và giới hạn pháp lý cho mọi người;
+        khoảng pH chung, cặp nên dùng cùng, điều cần tránh và nồng độ theo tác dụng dành cho thành viên premium.
+        Đây là gợi ý ban đầu, không thay cho thử nghiệm độ ổn định và thử thách vi sinh.
+      </p>
+
+      <form method="get" className="card stack">
+        <label>
+          Nguyên liệu (giữ Ctrl / ⌘ để chọn nhiều)
+          <select name="i" multiple size={12} defaultValue={ids}>
+            {all.map((i) => <option key={i.id} value={i.id}>{i.name_vi}{i.functions[0] ? ` · ${fnLabel(i.functions[0])}` : ''}</option>)}
+          </select>
+        </label>
+        <div className="row-actions">
+          <button className="btn" type="submit">Kiểm tra</button>
+          {ids.length > 0 && <Link className="btn secondary" href="/ingredients/check">Chọn lại</Link>}
+        </div>
+      </form>
+
+      {chosen.length > 0 && (
+        <>
+          <h2>Đã chọn ({chosen.length})</h2>
+          <ul className="chips">
+            {chosen.map((i) => (
+              <li key={i.id} className="chip">
+                <Link href={`/ingredients/${i.id}`}>{i.name_vi}</Link>{' '}
+                <Link href={href(ids.filter((x) => x !== i.id))} aria-label={`Bỏ ${i.name_vi}`}>×</Link>
+              </li>
+            ))}
+          </ul>
+
+          <h2>Cấu trúc công thức</h2>
+          {notes.length === 0 ? <p className="ok">Không thấy thiếu thành phần cấu trúc nào.</p> : (
+            <ul>{notes.map((n) => <li key={n.text} className={LEVEL[n.level]}>{n.text}</li>)}</ul>
+          )}
+
+          <h2>Nồng độ</h2>
+          <table>
+            <thead><tr><th>Nguyên liệu</th><th>Thường dùng</th><th>Giới hạn pháp lý (tối đa)</th>{isPremium && <th>Theo tác dụng</th>}</tr></thead>
+            <tbody>
+              {chosen.map((i) => {
+                const lim = limits.filter((l) => l.ingredient_id === i.id)
+                return (
+                  <tr key={i.id}>
+                    <td>{i.name_vi}</td>
+                    <td>{i.typical_use_min != null || i.typical_use_max != null ? `${i.typical_use_min ?? '?'}–${i.typical_use_max ?? '?'}%` : '—'}</td>
+                    <td className="small">
+                      {lim.length ? lim.map((l) => `${l.jurisdiction} ${l.max_pct}%${l.product_type !== 'all' ? (l.product_type === 'leave_on' ? ' (lưu trên da)' : ' (rửa trôi)') : ''}`).join('; ') : '—'}
+                    </td>
+                    {isPremium && (
+                      <td className="small">
+                        {ranges.filter((r) => r.ingredient_id === i.id).map((r) => `${r.effect_vi}: ${r.min_pct}–${r.max_pct}%`).join('; ') || '—'}
+                      </td>
+                    )}
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+
+          {!isPremium ? (
+            <div className="card">
+              <p>
+                <strong>Khoảng pH chung, cặp nên dùng cùng, điều cần tránh và pha thêm vào</strong> dựa trên hướng dẫn nguyên liệu của
+                ban biên tập, dành cho thành viên premium.
+              </p>
+              <Link className="btn" href="/premium">Xem gói premium</Link>
+            </div>
+          ) : (
+            <>
+              <h2>Khoảng pH</h2>
+              {ph.kind === 'none' && <p className="muted">Chưa có nguyên liệu nào được ghi khoảng pH hiệu quả.</p>}
+              {ph.kind === 'ok' && <p className="ok">Khoảng pH chung: <strong>{ph.min}–{ph.max}</strong> (từ {ph.from.map(name).join(', ')}).</p>}
+              {ph.kind === 'conflict' && (
+                <p className="error">
+                  Xung đột pH: {name(ph.high.id)} cần pH ≥ {ph.high.min} nhưng {name(ph.low.id)} chỉ hiệu quả tới pH {ph.low.max}.
+                  Cân nhắc thay một trong hai, hoặc tách thành hai sản phẩm.
+                </p>
+              )}
+
+              {good.length > 0 && (
+                <>
+                  <h2>Kết hợp tốt</h2>
+                  <ul>{good.map(([a, b]) => <li key={a + b}>{name(a)} + {name(b)}</li>)}</ul>
+                </>
+              )}
+              {suggest.size > 0 && (
+                <>
+                  <h2>Nên cân nhắc thêm</h2>
+                  <ul>
+                    {[...suggest].map(([id, by]) => (
+                      <li key={id}>
+                        <Link href={href([...ids, id])}>{name(id)}</Link> <span className="small muted">(gợi ý từ hướng dẫn của {by.map(name).join(', ')})</span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+
+              <h2>Lưu ý từng nguyên liệu</h2>
+              {guides.length === 0 && <p className="muted">Chưa có hướng dẫn cho các nguyên liệu đã chọn.</p>}
+              <dl>
+                {chosen.filter((i) => guides.some((g) => g.ingredient_id === i.id)).map((i) => {
+                  const g = guides.find((x) => x.ingredient_id === i.id)!
+                  return (
+                    <div key={i.id}>
+                      <dt><Link href={`/ingredients/${i.id}`}>{i.name_vi}</Link> <span className="small muted">· {g.role_vi}</span></dt>
+                      <dd className="small">
+                        {g.add_phase_vi && <div>Thêm vào: {g.add_phase_vi}</div>}
+                        {g.avoid_vi && <div className="warn-text">Cần tránh: {g.avoid_vi}</div>}
+                        {g.pairs_note_vi && <div>Kết hợp: {g.pairs_note_vi}</div>}
+                      </dd>
+                    </div>
+                  )
+                })}
+              </dl>
+            </>
+          )}
+        </>
+      )}
+    </article>
+  )
+}
