@@ -2525,3 +2525,191 @@ popularity_rank,inci_name,cas,einecs,cosing_ref,functions,eu_annex_refs,is_fragr
 2524,POLYVINYLCAPROLACTAM,25189-83-7,,79336,film-forming;hair-fixing,,f,6,popular
 2525,SODIUM LAURETH-8 SULFATE,9004-82-4,,79675,cleansing;foaming;surfactant,,f,6,popular
 2526,SODIUM MYRISTOYL GLUTAMATE,38517-37-2 / 38754-83-5 / 71368-20-2,253-981-4,79791,cleansing;surfactant,,f,6,popular
+2527,METHYL DIISOPROPYL PROPIONAMIDE,51115-67-4,256-974-4,78259,masking,,f,16,popular
+2528,ALEURITES MOLUCCANUS SEED OIL,8015-80-3,,92535,skin-conditioning,,f,5,popular
+2529,PENTACLETHRA MACROLOBA SEED OIL,866620-18-0,,83226,emollient;hair-conditioning,,f,5,popular
+2530,ROSA RUBIGINOSA SEED OIL,,,59355,emollient,,f,5,popular
+2531,ELAEIS OLEIFERA KERNEL OIL,8002-75-3,232-316-1,86471,emollient;hair-conditioning,,f,5,popular
+2532,JUGLANS REGIA SEED OIL,8024-09-7 / 84012-43-1,- / 281-688-1,57745,skin-conditioning,,f,4,popular
+2533,VACCINIUM CORYMBOSUM SEED OIL,,,84890,antioxidant;emollient,,f,4,popular
+2534,EMU OIL,158570-96-8,,92514,skin-conditioning,,f,4,popular
+2535,ADEPS BOVIS,61789-97-7,263-099-1,31371,emollient,,f,4,popular
+2536,TALLOW,61789-97-7,129521-65-9,92469,,,f,8,popular
+2537,SHOREA ROBUSTA SEED BUTTER,225234-08-2,,58512,emollient;skin-conditioning,,f,5,popular
+2538,SHOREA STENOPTERA SEED BUTTER,91770-65-9,294-851-7,58513,emollient;skin-conditioning,,f,5,popular
+2539,HELIANTHUS ANNUUS SEED OIL UNSAPONIFIABLES,8001-21-6,232-273-9,34239,emollient,,f,4,popular
+2540,ETHYL LINOLENATE,1191-41-9,214-734-6,33830,emollient,,f,6,popular
+2541,CETEARYL PALMITATE,93820-81-6,298-663-6,75140,emollient;hair-conditioning;skin-conditioning,,f,5,popular
+2542,HEXYLDECYL STEARATE,17618-45-0,,34281,emollient;skin-conditioning,,f,5,popular
+2543,ISOSTEARYL PALMITATE,72576-80-8,276-719-0,34771,binding;emollient;skin-conditioning,,f,5,popular
+2544,LAURYL OLEATE,36078-10-1,252-862-4,34970,emollient;skin-conditioning,,f,5,popular
+2545,MYRISTYL LACTATE,1323-03-1,215-350-1,35457,emollient;skin-conditioning,,f,5,popular
+2546,OCTYLDODECYL STEARATE,22766-82-1,245-204-2,77795,emollient,,f,5,popular
+2547,ISOAMYL COCOATE,,,88737,,,f,5,popular
+2548,TRIISONONANOIN,56554-53-1 / 206354-95-2,260-257-1 / -,38720,skin-conditioning;viscosity-controlling,,f,5,popular
+2549,STEARYL HEPTANOATE,66009-41-4,266-065-4,38335,emollient;skin-conditioning,,f,4,popular
+2550,ISOCETYL STEAROYL STEARATE,97338-28-8,306-621-6,34630,emollient;skin-conditioning;viscosity-controlling,,f,4,popular
+2551,DIPROPYLHEPTYL CARBONATE,1238449-42-7,,89734,emollient;skin-conditioning,,f,4,popular
+2552,NEOPENTYL GLYCOL DIETHYLHEXANOATE,28510-23-8,250-575-9,77340,emollient;skin-conditioning,,f,4,popular
+2553,DI-C12-13 ALKYL MALATE,,,33234,emollient;skin-conditioning,,f,4,popular
+2554,PROPYLENE GLYCOL DICAPRATE,56519-72-3 / 53824-77-4,258-814-9,78792,emollient,,f,4,popular
+2555,PENTAERYTHRITYL TETRABEHENATE,61682-73-3,262-895-6,36467,emollient;viscosity-controlling,,f,5,popular
+2556,HYDROGENATED MICROCRYSTALLINE CERA,92045-76-6,295-458-3,76625,viscosity-controlling,,f,4,popular
+2557,HYDROGENATED POLYBUTENE,,,86354,viscosity-controlling,,f,4,popular
+2558,HYDROGENATED POLYCYCLOPENTADIENE,,,56661,depilatory,,f,13,popular
+2559,C15-23 ALKANE,,,54897,solvent,,f,4,popular
+2560,DIETHYLHEXYL ADIPATE,103-23-1,203-090-1,75717,emollient;film-forming;plasticiser;skin-conditioning;solvent,,f,5,popular
+2561,"DIETHYLHEXYL 2,6-NAPHTHALATE",,,55845,emollient;skin-conditioning;solvent;uv-absorber,,f,5,popular
+2562,TRIDECYL SALICYLATE,19666-16-1,243-214-1,38696,antistatic;skin-conditioning,,f,5,popular
+2563,ISOPROPYL LANOLATE,63393-93-1,264-119-1,34695,antistatic;binding;emollient;emulsifying;skin-conditioning,,f,4,popular
+2564,LANOLIN CERA,68201-49-0,269-220-4,78358,antistatic;binding;emollient;emulsifying;film-forming;foam-boosting;hair-conditioning;skin-conditioning,,f,4,popular
+2565,ACACIA DECURRENS FLOWER CERA,98903-76-5,308-877-4,54240,emollient;skin-conditioning;skin-protecting,,f,5,popular
+2566,MEADOWFOAM ESTOLIDE,,,57761,hair-conditioning;skin-conditioning,,f,4,popular
+2567,PHYTOSTERYL MACADAMIATE,,,36558,hair-conditioning;skin-conditioning,,f,5,popular
+2568,STEAROXYTRIMETHYLSILANE,18748-98-6,242-554-8,38305,emollient;skin-conditioning,,f,5,popular
+2569,TRIMETHOXYCAPRYLYLSILANE,3069-40-7,221-338-7,38740,binding;smoothing,,f,5,popular
+2570,SWEET ALMOND OIL PEG-8 ESTERS,,,59972,emollient;emulsifying,,f,4,popular
+2571,TRIPALMITIN,555-44-2,209-098-1,38762,skin-conditioning;viscosity-controlling,,f,4,popular
+2572,GLYCOL MONTANATE,73138-45-1,277-291-8,34138,emulsifying;opacifying;skin-conditioning,,f,6,popular
+2573,GLYCOL PALMITATE,4219-49-2,224-160-8,34140,emulsifying;opacifying;skin-conditioning,,f,4,popular
+2574,PEG-2 STEARATE,106-11-6,203-363-5,77937,emulsifying;opacifying,,f,5,popular
+2575,BUTYLENE GLYCOL COCOATE,,,55010,emulsifying;emulsion-stabilising;viscosity-controlling,,f,4,popular
+2576,DIBUTYL ETHYLHEXANOYL GLUTAMIDE,861390-34-3,,83651,hair-conditioning;skin-conditioning,,f,6,popular
+2577,C12-13 PARETH-3,66455-14-9,,74703,emulsifying;surfactant,,f,14,popular
+2578,CETEARETH-2,68439-49-6,500-212-8,75103,emulsifying;surfactant,,f,4,popular
+2579,CETEARETH-7,68439-49-6,,75127,emulsifying;surfactant,,f,4,popular
+2580,PEG-10 PHYTOSTEROL,,,57356,emulsifying,,f,5,popular
+2581,PEG-10 SOY STEROL,,,57358,emulsifying,,f,4,popular
+2582,PEG-30 STEARATE,9004-99-3,,78304,emulsifying;surfactant,,f,5,popular
+2583,PEG-20 CASTOR OIL,61791-12-6,,77943,emulsifying;surfactant,,f,5,popular
+2584,PEG-50 SHEA BUTTER,,,77107,emulsifying,,f,4,popular
+2585,PEG-60 GLYCERYL ISOSTEARATE,,,77218,surfactant,,f,4,popular
+2586,PEG-7 TRIMETHYLOLPROPANE COCONUT ETHER,,,86276,emulsifying;surfactant,,f,4,popular
+2587,PEG-30 GLYCERYL COCOATE,,,78225,emulsifying;surfactant,,f,4,popular
+2588,PEG-80 GLYCERYL COCOATE,,,77478,emulsifying;surfactant,,f,4,popular
+2589,POLYSORBATE 40,9005-66-7,,79320,emulsifying;surfactant,,f,5,popular
+2590,POLYGLYCERYL-10 DIOLEATE,33940-99-7,251-750-2,78754,emulsifying,,f,4,popular
+2591,SORBETH-230 TETRAOLEATE,,,95092,emulsifying;surfactant;viscosity-controlling,,f,5,popular
+2592,MYRETH-3 MYRISTATE,59686-68-9,,35420,emollient;skin-conditioning;surfactant,,f,5,popular
+2593,LAURYL POLYGLYCERYL-3 POLYDIMETHYLSILOXYETHYL DIMETHICONE,,,57052,hair-conditioning;skin-conditioning;surfactant,,f,6,popular
+2594,PROPYLENE GLYCOL LAURATE,27194-74-7 / 142-55-2 / 37321-62-3 / 199282-83-2,248-315-4 / 205-542-3,78810,skin-conditioning;surfactant,,f,4,popular
+2595,PROPYLENE GLYCOL STEARATE,1323-39-3 / 142-75-6,215-354-3 / 205-557-5,37310,skin-conditioning;surfactant,,f,4,popular
+2596,CAPRYLYL/CAPRYL GLUCOSIDE,68515-73-1,500-220-1,32427,cleansing;foaming;surfactant,,f,5,popular
+2597,COCOYL METHYL GLUCAMIDE,1591783-13-9,940-422-0 (L),93243,hair-conditioning;skin-conditioning;solvent;surfactant;viscosity-controlling,,f,5,popular
+2598,COCOGLUCOSIDES HYDROXYPROPYLTRIMONIUM CHLORIDE,,,55410,cleansing;emulsifying;skin-conditioning;surfactant,,f,5,popular
+2599,SODIUM LAURETH-11 CARBOXYLATE,33939-64-9,,79584,cleansing;foaming;surfactant,,f,5,popular
+2600,SODIUM OLEOYL SARCOSINATE,14351-62-3,238-312-6,88774,,,f,4,popular
+2601,SODIUM RICINOLEATE,5323-95-5,226-191-2,38048,cleansing;emulsifying,,f,4,popular
+2602,POTASSIUM JOJOBATE,,,83585,skin-conditioning,,f,4,popular
+2603,SODIUM COCOYL HYDROLYZED WHEAT PROTEIN,,,79382,antistatic;hair-conditioning;skin-conditioning;surfactant,,f,4,popular
+2604,COCOYL HYDROLYZED KERATIN,,,75453,antistatic;cleansing;hair-conditioning;skin-conditioning;surfactant,,f,4,popular
+2605,SODIUM DIETHYLAMINOPROPYL COCOASPARTAMIDE,,,37856,hair-conditioning;surfactant,,f,4,popular
+2606,UNDECYLENAMIDOPROPYL BETAINE,98510-75-9,308-783-3,80498,antistatic;cleansing;foam-boosting;hair-conditioning;skin-conditioning;surfactant;viscosity-controlling,,f,4,popular
+2607,PCA ETHYL COCOYL ARGINATE,95370-65-3,305-928-2,77188,antistatic;moisturising;surfactant,,f,4,popular
+2608,ISOSTEARAMIDE MIPA,55738-53-9,259-782-9,34719,antistatic;foam-boosting;surfactant;viscosity-controlling,,f,4,popular
+2609,LACTAMIDE MEA,5422-34-4,226-546-1,34807,antistatic;hair-conditioning;humectant;skin-conditioning,,f,5,popular
+2610,PEG-15 COCOPOLYAMINE,,,77568,antistatic;emulsifying,,f,7,popular
+2611,C10-40 ISOALKYLAMIDOPROPYLETHYLDIMONIUM ETHOSULFATE,,,54863,antistatic;hair-conditioning,,f,5,popular
+2612,COCAMIDOPROPYL PG-DIMONIUM CHLORIDE,,,32935,antistatic;hair-conditioning,,f,4,popular
+2613,DIHYDROXYPROPYLTRIMONIUM CHLORIDE,34004-36-9,251-783-2,86263,humectant,,f,4,popular
+2614,HYDROXYPROPYLTRIMONIUM HYDROLYZED CORN STARCH,,,56840,antistatic;film-forming;hair-conditioning,,f,4,popular
+2615,TAMARINDUS INDICA SEED GUM,84961-62-6,284-651-8,60060,emulsion-stabilising;viscosity-controlling,,f,5,popular
+2616,ACACIA SENEGAL GUM EXTRACT,90387-99-8,291-377-2,31561,viscosity-controlling,,f,5,popular
+2617,METHYLCELLULOSE,9004-67-5,,35332,binding;emulsion-stabilising;stabilising;viscosity-controlling,,f,4,popular
+2618,OCTYLDODECYL CITRATE CROSSPOLYMER,,,87352,humectant,,f,4,popular
+2619,AMORPHOPHALLUS KONJAC ROOT EXTRACT,37220-17-0,253-404-6,83764,film-forming;humectant,,f,4,popular
+2620,AMORPHOPHALLUS KONJAC ROOT POWDER,,,54611,abrasive,,f,5,popular
+2621,SODIUM HYALURONATE DIMETHYLSILANOL,108775-04-8,,79558,humectant;skin-conditioning,,f,5,popular
+2622,ALBUMEN,9006-50-2,,31398,film-forming;hair-conditioning;skin-conditioning,,f,4,popular
+2623,LACTIS PROTEINUM,,,34812,hair-conditioning;skin-conditioning,,f,6,popular
+2624,HYDROLYZED HAZELNUT PROTEIN,,,56620,skin-conditioning,,f,5,popular
+2625,SERICA,91079-16-2,293-402-2,37657,hair-conditioning;humectant;skin-conditioning;smoothing,,f,4,popular
+2626,SERICA POWDER,9009-99-8,,78716,antistatic;bulking;hair-conditioning;skin-conditioning;smoothing,,f,4,popular
+2627,SODIUM ASCORBATE,134-03-2,205-126-1,37729,antioxidant,,f,5,popular
+2628,CALCIUM ASCORBATE,5743-27-1,227-261-5,55175,antioxidant;skin-conditioning,,f,4,popular
+2629,SODIUM ERYTHORBATE,6381-77-7,228-973-9,37865,antioxidant,,f,4,popular
+2630,HEXYLRESORCINOL,136-77-6,205-257-4,56442,antimicrobial,,f,5,popular
+2631,PHENYLETHYL RESORCINOL,85-27-8,,83043,antioxidant,,f,5,popular
+2632,UNDECYLENOYL PHENYLALANINE,175357-18-3,,59985,skin-conditioning,,f,4,popular
+2633,ACETYL TYROSINE,537-55-3,208-671-3,73992,skin-conditioning;tanning,,f,6,popular
+2634,ERYTHRULOSE,40031-31-0,,55983,tanning,,f,4,popular
+2635,BETAINE SALICYLATE,,,54747,antimicrobial;keratolytic,,f,5,popular
+2636,AMMONIUM LACTATE,515-98-0,208-214-8,74403,buffering;humectant;keratolytic;skin-conditioning,,f,5,popular
+2637,SALICYLOYL PHYTOSPHINGOSINE,,,59639,skin-conditioning,,f,5,popular
+2638,CAPROOYL PHYTOSPHINGOSINE,,,85475,hair-conditioning;skin-conditioning,,f,5,popular
+2639,CERAMIDE 2,,,96262,hair-conditioning;skin-conditioning,,f,5,popular
+2640,CERAMIDE AG,,,94904,hair-conditioning;humectant;skin-conditioning,,f,5,popular
+2641,ASTAXANTHIN,472-61-7,207-451-4,54627,skin-conditioning,,f,4,popular
+2642,ERGOTHIONEINE,497-30-3,207-843-5,56156,antioxidant,,f,4,popular
+2643,EPIGALLOCATECHIN GALLATYL GLUCOSIDE,,,86704,antioxidant;skin-conditioning,,f,4,popular
+2644,ACETYL OCTAPEPTIDE-3,,,82188,humectant;skin-conditioning,,f,5,popular
+2645,PALMITOYL DIPEPTIDE-5 DIAMINOBUTYROYL HYDROXYTHREONINE,,,83666,skin-conditioning,,f,4,popular
+2646,ACETYL METHIONINE,1115-47-5 / 65-82-7,214-224-3 / 200-617-7,31583,skin-conditioning,,f,5,popular
+2647,AMINOBUTYRIC ACID,56-12-2,200-258-6,31828,hair-conditioning,,f,4,popular
+2648,N-HYDROXYSUCCINIMIDE,6066-82-6,228-001-3,57401,skin-conditioning,,f,4,popular
+2649,HYDROXYMETHOXYPHENYL DECANONE,27113-22-0,,89962,skin-conditioning,,f,4,popular
+2650,STEARYL GLYCYRRHETINATE,13832-70-7,,38334,skin-conditioning;soothing,,f,4,popular
+2651,HEXYLGLYCERIN,10305-38-1,,90182,humectant,,f,5,popular
+2652,GLUCURONIC ACID,576-37-4,209-401-7,34015,buffering;chelating;humectant,,f,5,popular
+2653,HYPOCHLOROUS ACID,7790-92-3,239-555-0 (I),90748,antiseborrhoeic;deodorant;oxidising,,f,4,popular
+2654,HEXYL NICOTINATE,23597-82-2,245-767-4,34271,antistatic;emollient,,f,4,popular
+2655,ZEOLITE,1318-02-1,215-283-8/930-915-9/930-985-0/930-993-4,80740,absorbent;anticaking;bulking;deodorant,,f,4,popular
+2656,CALAMINE,8011-96-9,,74881,absorbent;opacifying;skin-protecting,,f,5,popular
+2657,VOLCANIC ASH,,,60148,abrasive;absorbent;bulking,,f,5,popular
+2658,SEA SILT,,,92613,skin-conditioning,,f,5,popular
+2659,COFFEA ARABICA SEED POWDER,84650-00-0,283-481-1,55648,abrasive,,f,4,popular
+2660,ALUMINUM CHLORIDE,7446-70-0,231-208-1,31451,antiperspirant;astringent;deodorant,,f,4,popular
+2661,NYMPHAEA ALBA FLOWER EXTRACT,84696-27-5,283-645-2,57500,skin-conditioning;tonic,,f,8,popular
+2662,HYDROLYZED CERATONIA SILIQUA SEED EXTRACT,84961-45-5,284-634-5,84796,skin-conditioning,,f,6,popular
+2663,HYDROLYZED RHODOPHYCEAE EXTRACT,,,92521,not-reported,,f,6,popular
+2664,IMPERATA CYLINDRICA ROOT EXTRACT,,,56709,skin-conditioning,,f,6,popular
+2665,LINUM USITATISSIMUM FLOWER EXTRACT,8001-26-1,232-278-6,57296,skin-conditioning,,f,6,popular
+2666,CITRUS SINENSIS FRUIT EXTRACT,8028-48-6,232-433-8,91245,antioxidant;skin-conditioning,,f,5,popular
+2667,COFFEA ROBUSTA SEED EXTRACT,97593-13-0,307-315-5,55650,skin-conditioning,,f,5,popular
+2668,GLYCINE SOJA SEED EXTRACT,,,56341,skin-conditioning,,f,5,popular
+2669,HEDYCHIUM CORONARIUM ROOT EXTRACT,94334-08-4,305-088-7,56519,masking;skin-conditioning;tonic,,f,5,popular
+2670,LITCHI CHINENSIS FRUIT EXTRACT,91722-81-5,294-483-7,57306,skin-conditioning,,f,5,popular
+2671,PAEONIA ALBIFLORA ROOT EXTRACT,,,35780,skin-conditioning,,f,5,popular
+2672,PRUNUS YEDOENSIS LEAF EXTRACT,,,82272,skin-conditioning,,f,5,popular
+2673,RUBUS CHAMAEMORUS FRUIT EXTRACT,,,59432,antioxidant,,f,5,popular
+2674,RUBUS FRUTICOSUS FRUIT EXTRACT,84787-69-9,284-110-6,59439,astringent;masking;tonic,,f,5,popular
+2675,TREMELLA FUCIFORMIS SPOROCARP EXTRACT,,,59794,antioxidant;hair-conditioning;humectant;skin-conditioning,,f,5,popular
+2676,ZANTHOXYLUM PIPERITUM FRUIT EXTRACT,97404-53-0,306-820-8,60261,skin-conditioning,,f,5,popular
+2677,ZIZIPHUS JOAZEIRO BARK EXTRACT,,,93753,antidandruff;skin-conditioning,,f,5,popular
+2678,ALBIZIA JULIBRISSIN BARK EXTRACT,,,54280,masking;skin-conditioning,,f,5,popular
+2679,APHLOIA THEIFORMIS LEAF EXTRACT,,,54550,astringent;skin-protecting,,f,5,popular
+2680,HAMAMELIS VIRGINIANA FLOWER WATER,84696-19-5,283-637-9,56499,astringent;hair-conditioning;skin-conditioning;soothing,,f,5,popular
+2681,SPIRAEA ULMARIA FLOWER EXTRACT,84775-57-5,283-886-3,58529,skin-conditioning,,f,5,popular
+2682,ARCTIUM MAJUS ROOT EXTRACT,84649-87-6,283-468-0,54486,skin-conditioning,,f,4,popular
+2683,ARGANIA SPINOSA CALLUS CULTURE EXTRACT,,,91803,skin-conditioning,,f,4,popular
+2684,ASPARAGOPSIS ARMATA EXTRACT,174393-71-6,,32012,skin-protecting,,f,4,popular
+2685,AVENA SATIVA STRAW EXTRACT,84012-26-0,281-672-4,54776,skin-conditioning,,f,4,popular
+2686,AVENA STRIGOSA SEED EXTRACT,,,54777,skin-conditioning,,f,4,popular
+2687,AVENA SATIVA BRAN EXTRACT,84012-26-0,281-672-4,32029,abrasive,,f,5,popular
+2688,BAMBUSA ARUNDINACEA LEAF EXTRACT,91771-32-3,294-922-2,83072,hair-conditioning;skin-conditioning,,f,4,popular
+2689,BELLIS PERENNIS FLOWER EXTRACT,84776-11-4,283-935-9,54842,skin-conditioning,,f,4,popular
+2690,BETULA PLATYPHYLLA JAPONICA JUICE,223748-09-2,,54760,skin-conditioning,,f,4,popular
+2691,CENTELLA ASIATICA LEAF WATER,84696-21-9,283-640-5,86672,skin-conditioning,,f,4,popular
+2692,CENTELLA ASIATICA ROOT EXTRACT,84696-21-9,283-640-5,55320,skin-conditioning,,f,4,popular
+2693,DIOSPYROS KAKI FRUIT EXTRACT,91721-74-3,294-374-4,55948,skin-conditioning,,f,4,popular
+2694,FRAGARIA ANANASSA FRUIT JUICE,,,56284,skin-conditioning,,f,4,popular
+2695,GALACTOMYCES FERMENT FILTRATE,,,84397,humectant,,f,4,popular
+2696,GYPSOPHILA PANICULATA ROOT EXTRACT,94167-03-0,303-401-1,56492,skin-conditioning,,f,4,popular
+2697,LAMINARIA SACCHARINA EXTRACT,90046-14-3,289-982-1,34842,skin-protecting,,f,4,popular
+2698,NANNOCHLOROPSIS OCULATA EXTRACT,,,90840,humectant;skin-conditioning,,f,4,popular
+2699,POLYGONUM FAGOPYRUM SEED EXTRACT,89958-09-8,289-631-2,58654,skin-conditioning,,f,4,popular
+2700,PRUNUS CERASUS FLOWER EXTRACT,89997-53-5,289-688-3,82411,skin-conditioning,,f,4,popular
+2701,ROSMARINUS OFFICINALIS LEAF WATER,84604-14-8,283-291-9,59425,masking,,f,4,popular
+2702,SACCHAROMYCES FERMENT LYSATE FILTRATE,,,59529,skin-conditioning,,f,4,popular
+2703,SECALE CEREALE SEED EXTRACT,90106-48-2,290-271-3,58411,abrasive;bulking;skin-conditioning,,f,4,popular
+2704,TILIA PLATYPHYLLOS FLOWER EXTRACT,91770-16-0,294-800-9,59759,skin-conditioning,,f,4,popular
+2705,TRITICUM VULGARE SPROUT EXTRACT,84012-44-2,281-689-7,38793,skin-conditioning;skin-protecting,,f,4,popular
+2706,ULMUS FULVA BARK EXTRACT,,,59938,moisturising,,f,4,popular
+2707,AGAVE AMERICANA STEM EXTRACT,85186-53-4,286-037-5,54436,skin-conditioning,,f,4,popular
+2708,ALPINIA OFFICINARUM ROOT EXTRACT,90320-42-6,291-068-2,54302,skin-conditioning,,f,4,popular
+2709,CITRUS MEDICA VULGARIS FRUIT EXTRACT,92346-90-2,296-175-8,55426,antioxidant;chelating,,f,4,popular
+2710,GELIDIUM SESQUIPEDALE EXTRACT,,,83411,skin-protecting,,f,4,popular
+2711,SOPHORA ANGUSTIFOLIA ROOT EXTRACT,164288-54-4,,58311,skin-conditioning,,f,4,popular
+2712,VANILLA TAHITENSIS FRUIT EXTRACT,94167-14-3,303-413-7,60040,skin-conditioning,,f,4,popular
+2713,VERBENA OFFICINALIS LEAF EXTRACT,84961-67-1,284-657-0,60047,masking;skin-conditioning,,f,4,popular
+2714,VITIS VINIFERA FRUIT WATER,85594-37-2 / 84929-27-1,287-896-9 / 284-511-6,60117,skin-conditioning,,f,4,popular

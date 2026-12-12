@@ -44,3 +44,7 @@
 ## v2.0.0 – 2026-12-12
 - `catalog/inci_catalog.csv`: thêm 303 chất phổ biến tiếp theo ngoài top 1000 (Open Beauty Facts), thứ hạng 2224–2526; tổng 2526 (1510 popular).
 - `catalog/catalog_guides.csv`: thêm 303 hướng dẫn cho các chất mới này (tổng 1283): chiết xuất, peptide, retinoid ester, enzyme, polymer dưỡng tóc, chất hoạt động bề mặt dịu, ester làm mềm, đất sét.
+
+## v2.1.0 – 2026-12-12
+- `catalog/inci_catalog.csv`: thêm 188 chất phổ biến tiếp theo (Open Beauty Facts), thứ hạng 2527–2714; tổng 2714 (1698 popular).
+- `catalog/catalog_guides.csv`: thêm 290 hướng dẫn (tổng 1573): 188 chất mới ở trên và 102 chất đã có trong danh mục, gồm chất hạn chế Phụ lục III (amit DEA, amin bậc ba, muối MEA/MIPA, polyacrylamide, thioglycolat, hợp chất flo, nhôm zirconi chống mồ hôi), chất bảo quản Phụ lục V, lọc UV Phụ lục VI, khí đẩy, menthol. Bỏ qua hương liệu, chất màu, thuốc nhuộm tóc, chất cấm, chất giải phóng formaldehyd.

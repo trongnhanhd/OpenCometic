@@ -5,7 +5,7 @@ set client_min_messages = notice;
 \o /dev/null
 set role anon;
 select set_config('request.jwt.claims', '{"role":"anon"}', false);
-select tests.eq((select count(*) from public.inci_catalog where origin = 'popular')::int, 1510, 'khách đọc được 1510 chất phổ biến (top 1000 và 510 chất mở rộng)');
+select tests.eq((select count(*) from public.inci_catalog where origin = 'popular')::int, 1698, 'khách đọc được 1698 chất phổ biến (top 1000 và 698 chất mở rộng)');
 select tests.eq((select count(*) from public.inci_catalog where origin = 'eu_regulated')::int, 1016, '1016 chất bị quản lý ở EU ngoài top 1000');
 select tests.eq((select count(*) from public.inci_catalog_eu_links l
                   where not exists (select 1 from public.inci_eu_annex_entries e where e.annex = l.annex and e.ref = l.ref))::int, 0, 'liên kết phụ lục đều có mục tương ứng');
@@ -33,7 +33,7 @@ end $$;
 select tests.eq((select inci_name from public.inci_catalog where inci_key = 'aqua'), 'AQUA'::text, 'thành viên thường không sửa được danh mục');
 select tests.eq((select count(*) from public.inci_catalog_guides)::int, 0, 'thành viên thường không đọc hướng dẫn dùng');
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c1","role":"authenticated"}', false);
-select tests.eq((select count(*) from public.inci_catalog_guides)::int, 1283, 'premium đọc 1283 hướng dẫn dùng');
+select tests.eq((select count(*) from public.inci_catalog_guides)::int, 1573, 'premium đọc 1573 hướng dẫn dùng');
 select tests.eq((select count(*) from public.inci_catalog_guides g
                   where exists (select 1 from public.ingredients i where regexp_replace(lower(i.inci_name), '[^a-z0-9]', '', 'g') = g.inci_key))::int, 0, 'hướng dẫn danh mục không trùng chất trong thư viện');
 select tests.eq((select use_max from public.inci_catalog_guides where inci_key = 'methylisothiazolinone'), 0.0015::numeric, 'MIT tối đa 0,0015%');
