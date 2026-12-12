@@ -4,7 +4,7 @@ import { getViewer } from '@/lib/supabase/server'
 import { plainPattern } from '@/lib/search'
 import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
-import { FORUM_CATEGORIES, FORUM_CATEGORY, FORUM_POST_SELECT, FORUM_STATUS, PAGE_SIZE, fmtTime, forumLabel, type ForumPost } from '@/lib/forum'
+import { FORUM_CATEGORIES, FORUM_CATEGORY, FORUM_POST_SELECT, FORUM_STATUS, PAGE_SIZE, fmtTime, forumLabel, initials, type ForumPost } from '@/lib/forum'
 
 export const dynamic = 'force-dynamic'
 export const metadata = {
@@ -50,8 +50,6 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
   }
   const newHref = `/community/new?${new URLSearchParams({ ...(cat ? { c: cat } : {}), ...(sp.recipe ? { recipe: sp.recipe } : {}), ...(sp.ingredient ? { ingredient: sp.ingredient } : {}) })}`
 
-  const initials = (name?: string | null) =>
-    (name ?? 'TV').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || 'TV'
   const excerpt = (t: string) => {
     const one = t.replace(/\s+/g, ' ').trim()
     return one.length > 220 ? one.slice(0, 217).trimEnd() + '…' : one

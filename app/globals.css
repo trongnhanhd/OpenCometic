@@ -320,8 +320,6 @@ span.diff-added, span.diff-removed { padding: 0 0.15rem; border-radius: 3px; }
 .forum-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
 .forum-cats { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
 .forum-cats a.active { font-weight: 700; }
-.forum-reply { border-top: 1px solid var(--line); padding: 0.7rem 0; }
-.forum-reply.hidden-item { opacity: 0.6; }
 .stack { display: grid; gap: 0.8rem; }
 .row-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.4rem 0; }
 .row-actions form { display: inline; margin: 0; }
@@ -346,9 +344,6 @@ details.report form { margin-top: 0.4rem; max-width: 28rem; gap: 0.5rem; }
 .fav-row form { margin: 0; }
 
 /* Thông báo, hồ sơ công khai */
-.notif-list { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
-.notif.unread { border-left: 4px solid var(--accent); }
-.notif-title { font-weight: 600; text-align: left; }
 .count-badge { display: inline-block; min-width: 1.2em; padding: 0 0.35em; border-radius: 999px; background: #c0392b; color: #fff; font-size: 0.75em; line-height: 1.5; text-align: center; margin-left: 0.2em; }
 .profile-stats { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.8rem 0; }
 .profile-stats .card { padding: 0.5rem 0.8rem; margin: 0; }
@@ -768,3 +763,65 @@ label.field input, label.field textarea { font-weight: 400; background: var(--su
   .nav-user .btn.pill { padding: 0.5rem 0.7rem; }
 }
 .nav-account > summary { max-width: 11rem; }
+
+/* Trang bài viết cộng đồng */
+.crumbs { display: flex; gap: 0.45rem; align-items: center; color: var(--muted); margin: 0 0 1rem; }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--accent); }
+.post-hero { display: grid; gap: 0.9rem; margin-bottom: 1.25rem; }
+.post-hero .chips { margin: 0; }
+.post-hero .chip .icon { font-size: 15px; vertical-align: -3px; }
+.post-hero h1 { margin: 0; font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1.15; }
+.post-body { padding: 1.5rem 1.6rem; font-size: 1.05rem; line-height: 1.7; }
+.post-actions { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; justify-content: space-between; margin: 1rem 0 2.25rem; }
+.post-actions > * { margin: 0; }
+.replies .section-head h2 { display: flex; gap: 0.5rem; align-items: center; font-size: 1.5rem; }
+.replies .section-head h2 .icon { color: var(--accent); }
+.reply-list { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: 0.85rem; }
+.reply-card { display: flex; gap: 0.85rem; padding: 1rem 1.15rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.reply-card.by-author { border-left: 3px solid var(--accent); }
+.reply-card.hidden-item { opacity: 0.6; }
+.reply-main { flex: 1; min-width: 0; }
+.reply-meta { display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; align-items: center; margin-bottom: 0.35rem; }
+.reply-meta .user-link { font-weight: 600; color: var(--ink); text-decoration: none; }
+.reply-meta .chip { font-size: 0.7rem; padding: 0.05rem 0.5rem; }
+.reply-body { line-height: 1.65; overflow-wrap: anywhere; }
+.reply-tools { display: flex; gap: 0.9rem; align-items: center; margin-top: 0.5rem; }
+.reply-tools > *, .reply-tools form { margin: 0; }
+.reply-form { display: grid; gap: 0.75rem; padding: 1.25rem; }
+.reply-form textarea { width: 100%; min-height: 7rem; }
+.reply-form-foot { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: center; }
+.manage-grid { display: grid; gap: 0.5rem; }
+.manage-grid form { margin: 0; }
+.manage-grid .btn { width: 100%; justify-content: center; }
+.btn.danger-btn { color: var(--danger); }
+.rules-list { margin: 0 0 0.75rem; padding-left: 1.1rem; display: grid; gap: 0.3rem; color: var(--muted); }
+.side-panel .tool-list a { display: grid; gap: 0.1rem; }
+@media (max-width: 640px) {
+  .post-body { padding: 1.1rem; font-size: 1rem; }
+  .reply-card { padding: 0.85rem; gap: 0.65rem; }
+  .reply-card .avatar { width: 32px; height: 32px; font-size: 0.75rem; }
+}
+
+/* Thông báo */
+.notif-toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.notif-toolbar form { margin: 0; }
+.notif-group { margin: 0 0 1.5rem; }
+.notif-group h2 { font-family: var(--font-body); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 0.6rem; }
+.notif-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+.notif { display: flex; gap: 0.85rem; align-items: flex-start; padding: 0.95rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); position: relative; transition: border-color var(--ease-state, 120ms); }
+.notif:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.notif.unread { background: color-mix(in srgb, var(--accent) 5%, var(--card)); border-left: 1px solid var(--line); }
+.notif.unread::after { content: ''; position: absolute; top: 1.15rem; right: 1.1rem; width: 9px; height: 9px; border-radius: 50%; background: var(--coral, #F25C3B); }
+.notif-icon { width: 40px; height: 40px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--accent) 12%, var(--card)); color: var(--accent); }
+.notif-icon .icon { font-size: 21px; }
+.notif-icon.k-moderation, .notif-icon.k-report { background: color-mix(in srgb, #D24627 14%, var(--card)); color: #D24627; }
+.notif-main { flex: 1; min-width: 0; padding-right: 1rem; }
+.notif-meta { display: flex; gap: 0.5rem; align-items: center; color: var(--muted); font-size: 0.8rem; margin-bottom: 0.15rem; }
+.notif .notif-title, .notif button.linkish.notif-title { font-weight: 600; text-align: left; color: var(--ink); font-size: 1rem; padding: 0; text-decoration: none; }
+button.notif-title:hover { color: var(--accent); }
+.notif:not(.unread) .notif-title { font-weight: 500; }
+.notif-body { color: var(--muted); margin-top: 0.2rem; }
+.narrow-page { max-width: 760px; margin: 0 auto; }
+.narrow-page .page-head { display: grid; gap: 0.75rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
