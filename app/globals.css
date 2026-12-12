@@ -178,3 +178,16 @@ details.legal-region summary { cursor: pointer; }
 .fork-tree li { margin: 0.25rem 0; }
 .fork-tree li li::before { content: '└ '; color: var(--muted); }
 .fork-tree .fork-current { background: var(--warn-bg); border-radius: 4px; padding: 0 0.25rem; }
+
+/* So sánh công thức */
+.compare-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.compare-table th, .compare-table td { border-bottom: 1px solid var(--line); padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
+.compare-table .num { text-align: right; white-space: nowrap; }
+.diff-added { background: #e8f5ec; }
+.diff-removed { background: var(--danger-bg); }
+.diff-removed td:nth-child(2) { text-decoration: line-through; }
+.diff-changed { background: var(--warn-bg); }
+.diff-lines { list-style: none; padding-left: 0; }
+.diff-lines li { padding: 0.2rem 0.4rem; border-radius: 4px; }
+.diff-mark { display: inline-block; width: 1.2rem; font-weight: 600; }
+span.diff-added, span.diff-removed { padding: 0 0.15rem; border-radius: 3px; }

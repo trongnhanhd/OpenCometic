@@ -262,6 +262,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           <Link href={`/recipes/${r.origin.slug}`}>
             {r.is_new_version ? `phiên bản ${r.origin.version}` : `“${r.origin.title_vi}” – ${r.origin.author_display}`}
           </Link>
+          {' · '}<Link href={`/recipes/${r.slug}/compare`}>{r.is_new_version ? 'Xem thay đổi' : 'So sánh với bản gốc'}</Link>
           {forkTree && <> · <a href="#cay-phai-sinh">Xem cây phái sinh</a></>}
         </div>
       )}
@@ -460,7 +461,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         </aside>
       </div>
 
-      {forkTree && <ForkTree tree={forkTree} currentId={r.id} />}
+      {forkTree && <ForkTree tree={forkTree} currentId={r.id} currentSlug={r.slug} />}
 
       <section id="cong-dong">
         <h2>Cộng đồng</h2>
