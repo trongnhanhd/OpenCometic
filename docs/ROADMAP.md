@@ -144,7 +144,7 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 | ⬜ | Giao diện admin sửa hướng dẫn nguyên liệu; thay các khoảng "theo hướng dẫn biên tập" bằng nguồn đã công bố |
 | ⬜ | Pháp lý: nhập giới hạn chất bảo quản Trung Quốc (STSC Bảng 4) và mức rửa trôi của Hàn Quốc từ văn bản gốc; thêm phụ lục chất cấm / hạn chế |
 | ⬜ | Premium: tự đối soát chuyển khoản (webhook ngân hàng / Casso / SePay) thay cho xác nhận tay; nhắc gia hạn qua email |
-| 🔜 | Quy chế điều hành: ~~quy trình kháng nghị~~ (`/my/appeals`, `/admin/appeals`, người ra quyết định ban đầu không tự xét); còn cách bầu / bổ nhiệm điều hành viên |
+| ✅ | Quy chế điều hành: trang `/governance` (vai trò, kháng nghị, bầu điều hành viên); kháng nghị (`/my/appeals`, `/admin/appeals`); đề cử / tự ứng cử, nhận lời, phiếu công khai 14 ngày, quản trị viên quyết định (`/admin/nominations`) |
 | ⬜ | Giám sát lỗi và hiệu năng (Sentry hoặc tương đương) |
 | ✅ | Theo dõi tác giả (thông báo khi xuất bản công thức mới) và bộ sưu tập công thức riêng tư / công khai | Migration `20261212200000_follows_collections.sql`, `/my/collections`, `/collections/[id]` |
 | ✅ | Bảng tin cá nhân `/feed`: công thức mới của tác giả đang theo dõi, ảnh và thẩm định mới trên công thức yêu thích |
