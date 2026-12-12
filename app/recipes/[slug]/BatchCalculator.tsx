@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useState } from 'react'
 
 type Item = {
@@ -10,6 +11,7 @@ type Item = {
   note: string | null
   name_vi: string
   inci_name: string
+  ingredient_id: string
 }
 type Phase = { code: string; name_vi: string; temp_min: number | null; temp_max: number | null; items: Item[] }
 
@@ -94,7 +96,7 @@ function PhaseRows({ phase, g }: { phase: Phase; g: (n: number) => string }) {
       {phase.items.map((i) => (
         <tr key={i.id}>
           <td>
-            {i.name_vi}
+            <Link href={`/ingredients/${i.ingredient_id}`}>{i.name_vi}</Link>
             {i.is_qs && <span className="muted small"> (vừa đủ)</span>}
             {i.is_optional && <span className="muted small"> (tùy chọn)</span>}
             {i.note && <div className="muted small">{i.note}</div>}

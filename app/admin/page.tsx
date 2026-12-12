@@ -90,12 +90,12 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                 <td>
                   <form action={setRecipeStatus} className="row">
                     <input type="hidden" name="id" value={r.id} />
-                    <input name="note" placeholder="Ghi chú" style={{ width: 120 }} />
+                    <input name="note" placeholder="Ghi chú cho tác giả (cần sửa gì)" title="Tác giả thấy ghi chú này trên trang công thức" style={{ width: 200 }} />
                     {r.status !== 'published' && (
                       <button className="btn small" name="status" value="published" disabled={b.length > 0}>Xuất bản</button>
                     )}
                     {r.status === 'published' && <button className="btn secondary small" name="status" value="pending_review">Gỡ xuống</button>}
-                    {r.status !== 'rejected' && <button className="btn secondary small" name="status" value="rejected">Từ chối</button>}
+                    {r.status !== 'rejected' && <button className="btn secondary small" name="status" value="rejected">Trả về để sửa</button>}
                     {r.status !== 'archived' && <button className="btn secondary small" name="status" value="archived">Lưu trữ</button>}
                   </form>
                 </td>

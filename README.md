@@ -20,7 +20,9 @@ Tài liệu: [Kiến trúc](docs/ARCHITECTURE.md) · [Lộ trình phát triển]
 | `/api/recipes/[slug]?batch=50` | Tải công thức dạng JSON, kèm giấy phép và dòng ghi nguồn |
 | `/api/export` | Tải toàn bộ công thức đã xuất bản trong một file |
 | `/recipes/new`, `/recipes/[slug]/edit` | Thành viên soạn công thức: pha, nguyên liệu, %, nút “Tính nước vừa đủ”, các bước, dụng cụ, tag. Lưu thành nháp |
-| `/my` | Công thức của tôi và trạng thái |
+| `/my` | Công thức của tôi và trạng thái; công thức bị trả về hiện ghi chú của người duyệt và nút “Sửa và gửi lại”; cảnh báo tôi đề xuất (sửa cảnh báo “cần sửa” rồi gửi lại) |
+| `/ingredients`, `/ingredients/[id]` | **Thư viện nguyên liệu**: tìm theo tên / INCI, lọc theo chức năng; từng nguyên liệu có chức năng, pha thêm vào, liều thường dùng, nguồn gốc, đặc tính với da, giới hạn pháp lý theo khu vực, cảnh báo an toàn, công thức đã xuất bản đang dùng, bài thảo luận liên quan; hướng dẫn dùng (pH, khoảng tối ưu) cho premium. Thành viên chấm sao (kèm chất lượng, dễ dùng, mùi tuỳ chọn), ghi nơi mua và nhận xét; điều hành viên ẩn / hiện (migration `20261212090000_ingredient_reviews.sql`). Tên nguyên liệu trên trang công thức nối sang trang này. |
+| `/sitemap.xml`, `/robots.txt` | Sơ đồ trang cho máy tìm kiếm: công thức đã xuất bản (mở và premium), nguyên liệu đã duyệt, bài cộng đồng đang hiện; dựng lại mỗi giờ. Trang 404 và trang lỗi riêng |
 | `/premium` | Công thức premium, bộ tiêu chuẩn premium, đăng ký gói (chuyển khoản VietQR), đơn của tôi và hạn premium |
 | `/skin-research` | **Nghiên cứu hồ sơ da**: hoạt chất trong thư viện theo từng vấn đề da (nồng độ, pH, mức bằng chứng, thận trọng, giới hạn EU) và cách dựng khung công thức theo hồ sơ (`lib/skin-research.ts`). Trang Hồ sơ da hiện kế hoạch hoạt chất và khung công thức 100 g riêng cho từng hồ sơ (độ tuổi, khí hậu, mức nắng, mang thai, dị ứng, ưu tiên). |
 | `/community` | **Cộng đồng**: thảo luận, hỏi đáp, bàn về công thức, hoạt chất, sản phẩm mỹ phẩm; tin luật và tin tức (bắt buộc dẫn nguồn, thành viên đăng thì chờ điều hành viên duyệt tại `/admin/community`). Ghim, khoá, ẩn bài / trả lời có ghi lịch sử; giới hạn 5 bài và 30 trả lời mỗi giờ (migration `20261212080000_community_forum.sql`). |
@@ -39,7 +41,9 @@ Tài liệu: [Kiến trúc](docs/ARCHITECTURE.md) · [Lộ trình phát triển]
   Cảnh báo bị chặn gồm cảnh báo `danger` gắn với công thức hoặc với nguyên liệu trong công thức, đang ở `pending_review` hoặc `needs_changes`.
   Cảnh báo đã `rejected` không còn chặn (điều hành viên đã kết luận nó không đúng).
 - Công khai chỉ thấy cảnh báo đã duyệt. Riêng cảnh báo nguy hiểm đang chờ duyệt vẫn hiện, kèm nhãn “Đang chờ kiểm duyệt”, để không giấu rủi ro.
-- Mọi lần chuyển trạng thái (cảnh báo, công thức, ẩn/hiện bình luận) được ghi vào `moderation_events`.
+- Mọi lần chuyển trạng thái (cảnh báo, công thức, ẩn/hiện bình luận, bài cộng đồng, đánh giá nguyên liệu) được ghi vào `moderation_events`.
+  Tác giả đọc ghi chú duyệt công thức của mình qua hàm `recipe_review_notes`; bảng `moderation_events` vẫn chỉ điều hành viên xem.
+- Công thức bị trả về (`rejected`): tác giả sửa thì công thức về nháp, rồi gửi duyệt lại. Cảnh báo “cần sửa” (`needs_changes`): người đề xuất sửa nội dung thì cảnh báo về `pending_review`.
 - Chỉ admin được đổi vai trò người dùng.
 
 ### Kiểm tra tự động khi gửi duyệt (`validate_recipe`)
@@ -261,13 +265,13 @@ DATABASE_URL=postgresql://postgres:postgres@localhost:5432/oc_test scripts/test-
 ```
 
 Script chạy toàn bộ migration, nạp seed hai lần (kiểm tra chạy lại được), rồi chạy `supabase/tests/*.test.sql`:
-hơn 110 kiểm thử cho chặn xuất bản, cấm tự duyệt, RLS của khách/thành viên/điều hành viên, cộng đồng và soạn công thức.
+hơn 110 kiểm thử cho chặn xuất bản, cấm tự duyệt, RLS của khách/thành viên/điều hành viên, cộng đồng, đánh giá nguyên liệu và soạn công thức.
 GitHub Actions (`.github/workflows/ci.yml`) chạy kiểm thử này cùng kiểm tra kiểu, ESLint, build và kiểm tra bộ dữ liệu ở mỗi lần push và pull request.
 
 ## 7. Việc nên làm tiếp
 
 Xem đầy đủ trong [docs/ROADMAP.md](docs/ROADMAP.md). Một số việc gần nhất:
 
-- Trang quản lý thư viện nguyên liệu và giới hạn pháp lý cho quản trị viên (hiện sửa qua Supabase Table Editor).
+- Trang quản lý thư viện nguyên liệu và giới hạn pháp lý cho quản trị viên (hiện sửa qua Supabase Table Editor); thành viên đề xuất nguyên liệu mới.
 - Chống spam: giới hạn tần suất bình luận, CAPTCHA khi đăng ký (Supabase hỗ trợ hCaptcha/Turnstile).
 - Đồng bộ công thức đã xuất bản ra một repo GitHub để mọi người gửi đề xuất sửa bằng pull request.
