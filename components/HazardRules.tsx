@@ -7,7 +7,7 @@ export default function HazardRules() {
       <h2 style={{ marginTop: 0 }}>Chất cấm và phối hợp tạo chất cấm</h2>
       <p className="small">
         Chất trong danh mục INCI có tên ở Phụ lục II của EU (danh mục chất cấm) bị báo <strong>Cấm</strong> khi xuất hiện trong công thức; mục có ngoại lệ, điều kiện độ
-        tinh khiết hoặc được phép ở phụ lục khác được báo <strong>Cảnh báo</strong>. Ngoài ra, OpenCosmetic kiểm tra các phối hợp sau trong trình soạn, trang công thức và công cụ phân tích.
+        tinh khiết hoặc được phép ở phụ lục khác được báo <strong>Cảnh báo</strong>. Ngoài ra, OpenCosmetic kiểm tra các phối hợp sau trong trình soạn, trang công thức và công cụ phân tích. Công thức có mục <strong>Cấm</strong> (kể cả vượt giới hạn cộng dồn) không gửi duyệt và không xuất bản được cho đến khi sửa; mục <strong>Cảnh báo</strong> không chặn.
       </p>
       <div className="table-wrap">
         <table className="small">
