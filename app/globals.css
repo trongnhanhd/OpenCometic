@@ -937,3 +937,34 @@ label.field select { font-weight: 400; background: var(--surface-lowest); }
 @media (max-width: 640px) { .prose { padding: 1.25rem 1.1rem; } .prose h2 { font-size: 1.3rem; } }
 .prose pre.code { background: var(--bg); }
 .prose .data-table td:last-child, .prose .data-table th:last-child { white-space: nowrap; }
+
+/* Khu quản trị */
+.admin-nav { display: flex; align-items: center; gap: 0.75rem; margin: -0.5rem 0 1.75rem; padding: 0.5rem; background: var(--card); border: 1px solid var(--line); border-radius: 999px; }
+.admin-nav-label { display: inline-flex; align-items: center; gap: 0.35rem; flex: none; padding: 0.35rem 0.85rem; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 0.85rem; }
+.admin-nav-label .icon { font-size: 18px; }
+.admin-nav-links { display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: none; }
+.admin-nav-links::-webkit-scrollbar { display: none; }
+.admin-nav-links a { display: inline-flex; align-items: center; gap: 0.3rem; white-space: nowrap; padding: 0.35rem 0.75rem; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: 0.88rem; transition: background-color var(--ease-state), color var(--ease-state); }
+.admin-nav-links a .icon { font-size: 17px; }
+.admin-nav-links a:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.admin-nav-links a.active { color: var(--on-mint); background: var(--mint-container); font-weight: 600; }
+.admin-sublinks { margin-top: 0; }
+.admin-stats { margin-bottom: 1.25rem; }
+.queue-grid .shortcut { position: relative; }
+.queue-count { position: absolute; top: 0.6rem; right: 0.7rem; min-width: 24px; height: 24px; padding: 0 0.4rem; border-radius: 999px; background: var(--coral, #F25C3B); color: #fff; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+.queue-grid .shortcut.has-count { border-color: color-mix(in srgb, var(--coral, #F25C3B) 45%, var(--line)); }
+.admin-section { margin-top: 2.5rem; }
+.filter-row { margin-bottom: 0.9rem; }
+.admin-warning { border-radius: var(--radius-lg); padding: 0.95rem 1.1rem; margin: 0.6rem 0; }
+.admin-warning form { margin-top: 0.4rem; }
+.admin-shell .data-table form.row input { min-width: 0; }
+.chip.status-published { background: var(--mint-container); color: var(--on-mint); border-color: transparent; }
+.chip.status-rejected { background: var(--danger-bg); color: var(--danger); border-color: transparent; }
+@media (max-width: 640px) {
+  .admin-nav { border-radius: var(--radius-lg); flex-direction: column; align-items: stretch; }
+  .admin-nav-label { justify-content: center; }
+}
+/* .warning.warning khớp mọi khối cảnh báo nên đè màu "Nguy hiểm"; tăng độ ưu tiên cho mức nguy hiểm và thông tin */
+.warning.danger:not(.x) { background: var(--danger-bg); border-color: var(--danger); }
+.warning.info:not(.x) { background: var(--info-bg); border-color: var(--info); }
+.queue-grid .shortcut.has-count { padding-right: 2.6rem; }

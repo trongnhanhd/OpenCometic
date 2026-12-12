@@ -26,7 +26,6 @@ export default async function AdminGuidesPage({ searchParams }: { searchParams: 
 
   return (
     <>
-      <p><Link href="/admin">← Kiểm duyệt</Link></p>
       <h1>Hướng dẫn nguyên liệu</h1>
       <p className="muted">
         Hướng dẫn dùng (pH, pha thêm vào, kết hợp, khoảng nồng độ theo tác dụng) hiển thị cho thành viên premium trên trang nguyên liệu.

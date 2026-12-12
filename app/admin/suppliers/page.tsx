@@ -19,7 +19,7 @@ export default async function AdminSuppliersPage() {
 
   return (
     <>
-      <p><Link href="/admin">← Kiểm duyệt</Link> · <Link href="/suppliers">Danh bạ cửa hàng</Link></p>
+      <p className="small admin-sublinks"><Link href="/suppliers">Danh bạ cửa hàng</Link></p>
       <h1>Duyệt cửa hàng</h1>
       <p className="muted">
         Kiểm tra website có thật, đang bán nguyên liệu mỹ phẩm và không phải trang lừa đảo hay liên kết tiếp thị. Ẩn cần ghi lý do để người gửi biết.

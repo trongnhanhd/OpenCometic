@@ -18,7 +18,7 @@ export default async function AdminCommunityPage({ searchParams }: { searchParam
   const posts = (data ?? []) as unknown as ForumPost[]
   return (
     <>
-      <p><Link href="/admin">← Kiểm duyệt</Link> · <Link href="/community">Cộng đồng</Link></p>
+      <p className="small admin-sublinks"><Link href="/community">Cộng đồng</Link></p>
       <h1>Kiểm duyệt cộng đồng</h1>
       <p className="muted">
         Tin luật và tin tức của thành viên chờ ở đây. Mở nguồn, đối chiếu nội dung với văn bản gốc rồi duyệt; nếu sai hoặc không có nguồn tin cậy thì ẩn và ghi lý do.

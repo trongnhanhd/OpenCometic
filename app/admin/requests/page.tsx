@@ -56,7 +56,6 @@ export default async function AdminRequests({ searchParams }: { searchParams: Pr
 
   return (
     <>
-      <p className="small"><Link href="/admin">← Kiểm duyệt</Link></p>
       <h1>Yêu cầu công thức độc quyền</h1>
       <Flash />
       {!paymentConfigured() && (

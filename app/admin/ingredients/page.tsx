@@ -29,7 +29,6 @@ export default async function AdminIngredientsPage() {
 
   return (
     <>
-      <p><Link href="/admin">← Kiểm duyệt</Link></p>
       <h1>Đề xuất nguyên liệu</h1>
       <p className="muted">
         Đối chiếu tên INCI với CosIng, kiểm tra công dụng và liều dùng theo nguồn. Duyệt sẽ thêm nguyên liệu vào thư viện (trạng thái đã duyệt)

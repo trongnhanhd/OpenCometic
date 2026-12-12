@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
@@ -47,7 +46,6 @@ export default async function AdminPremium() {
 
   return (
     <>
-      <p className="small"><Link href="/admin">← Kiểm duyệt</Link></p>
       <Flash />
       <h1>Đơn premium</h1>
       {!paymentConfigured() && (
