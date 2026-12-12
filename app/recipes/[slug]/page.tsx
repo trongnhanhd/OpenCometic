@@ -11,6 +11,7 @@ import {
 } from '@/lib/labels'
 import Warnings from '@/components/Warnings'
 import Hazards from '@/components/Hazards'
+import HazardRules from '@/components/HazardRules'
 import { checkHazards } from '@/lib/hazards'
 import SkinCompat, { type FeedbackSummary } from '@/components/SkinCompat'
 import ProfileFit, { type Fit, type MyFeedback } from '@/components/ProfileFit'
@@ -301,8 +302,11 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           <h2>Cảnh báo an toàn</h2>
           {hazards.length > 0 && (
             <>
-              <p className="small" style={{ marginBottom: 0 }}><strong>Kiểm tra tự động chất cấm và phối hợp</strong> · <Link href="/legal#quy-tac-cam">Xem quy tắc</Link></p>
+              <p className="small" style={{ marginBottom: 0 }}><strong>Kiểm tra tự động chất cấm và phối hợp</strong></p>
               <Hazards hazards={hazards} />
+              {hazards.some((h) => h.level === 'fail') && (
+                <details className="small"><summary>Xem quy tắc chất cấm và giới hạn cộng dồn</summary><HazardRules heading="h3" /></details>
+              )}
             </>
           )}
           <Warnings warnings={r.warnings} showAll={isStaff} />
