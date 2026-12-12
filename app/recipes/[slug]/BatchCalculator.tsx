@@ -79,6 +79,8 @@ export default function BatchCalculator({ slug, phases, defaultBatch }: { slug: 
       <div className="row no-print">
         <a className="btn" href={`/api/recipes/${slug}?batch=${valid ? batch : defaultBatch}`}>Tải JSON</a>
         <a className="btn secondary" href={`/recipes/${slug}/print?batch=${valid ? batch : defaultBatch}`}>Bản in / PDF</a>
+        <a className="btn secondary" href={`/api/recipes/${slug}/csv?batch=${valid ? batch : defaultBatch}`}>Tải CSV (Excel)</a>
+        <a className="btn secondary" href={`/recipes/${slug}/label?batch=${valid ? batch : defaultBatch}`}>In nhãn chai</a>
       </div>
     </section>
   )

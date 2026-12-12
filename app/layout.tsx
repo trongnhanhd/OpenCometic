@@ -66,6 +66,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Công thức cộng đồng được chia sẻ theo giấy phép{' '}
             <a href={LICENSE_URL} rel="license">{LICENSE_NAME}</a>. Công thức chưa qua kiểm nghiệm vi sinh hay độ ổn định;
             hãy đọc kỹ cảnh báo an toàn trước khi làm. Công thức premium dành cho thành viên premium; công thức độc quyền chỉ dùng cá nhân. · <a href="/api/export">Tải toàn bộ dữ liệu (JSON)</a>
+            <br />
+            <Link href="/guide">Hướng dẫn cho người mới</Link> · <Link href="/terms">Điều khoản sử dụng</Link> · <Link href="/privacy">Quyền riêng tư</Link> ·{' '}
+            <a href="https://github.com/trongnhanhd/OpenCometic/blob/main/CONTRIBUTING.md">Đóng góp</a>
           </div>
         </footer>
       </body>

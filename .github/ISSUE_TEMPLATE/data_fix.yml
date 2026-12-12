@@ -1,0 +1,28 @@
+name: Sửa dữ liệu an toàn / pháp lý
+description: Sai giới hạn pháp lý, tên INCI, cảnh báo, khoảng dùng của nguyên liệu
+labels: [data]
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Nguyên liệu, công thức hoặc cảnh báo cần sửa
+      placeholder: "Ví dụ: ing_phenoxyethanol, giới hạn ASEAN"
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Dữ liệu hiện tại
+  - type: textarea
+    id: correct
+    attributes:
+      label: Dữ liệu đúng
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Nguồn
+      description: Văn bản pháp luật, CosIng, tài liệu nhà sản xuất, bài báo khoa học. Bắt buộc với dữ liệu an toàn và pháp lý.
+    validations:
+      required: true

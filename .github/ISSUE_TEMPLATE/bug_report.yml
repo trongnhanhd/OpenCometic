@@ -1,0 +1,25 @@
+name: Báo lỗi
+description: Trang web hoạt động không đúng
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Chuyện gì xảy ra?
+      description: Mô tả lỗi, kèm ảnh chụp màn hình nếu có. Không dán email, mật khẩu hay thông tin cá nhân.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Các bước tái hiện
+      placeholder: "1. Mở trang …\n2. Bấm …\n3. Thấy lỗi …"
+  - type: input
+    id: url
+    attributes:
+      label: Đường dẫn trang
+  - type: input
+    id: device
+    attributes:
+      label: Thiết bị và trình duyệt
+      placeholder: "Ví dụ: iPhone, Safari"
