@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Icon from '@/components/Icon'
 import UserLink from '@/components/UserLink'
 import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
@@ -141,14 +142,24 @@ export default async function IngredientPage({ params }: { params: Promise<Param
       <p className="small"><Link href="/ingredients">← Thư viện nguyên liệu</Link></p>
       <Flash />
       {ing.status !== 'approved' && <p className="notice">Nguyên liệu này chưa được duyệt; chỉ ban quản trị thấy trang này.</p>}
-      <h1>{ing.name_vi}</h1>
-      <div className="muted">INCI: {ing.inci_name}{ing.name_en && ing.name_en !== ing.name_vi && ing.name_en !== ing.inci_name ? ` · ${ing.name_en}` : ''}</div>
-      <div className="chips">
-        {ing.functions.map((f) => <Link key={f} className="chip" href={`/ingredients?fn=${f}`}>{fnLabel(f)}</Link>)}
-        {ing.is_vegan ? <span className="chip">Thuần chay</span> : <span className="chip">Không thuần chay</span>}
-        {ing.allergens.map((a) => <span key={a} className="chip danger">Dị ứng: {a}</span>)}
-      </div>
-      {ing.notes && <p className="prewrap">{ing.notes}</p>}
+      <header className="recipe-hero">
+        <h1 className="hero-name">{ing.name_vi}</h1>
+        <div className="hero-inci"><span className="mono">INCI</span> {ing.inci_name}{ing.name_en && ing.name_en !== ing.name_vi && ing.name_en !== ing.inci_name ? <span className="muted"> · {ing.name_en}</span> : null}</div>
+        {ing.notes && <p className="lead prewrap">{ing.notes}</p>}
+        <div className="chips">
+          {ing.functions.map((f) => <Link key={f} className="chip big" href={`/ingredients?fn=${f}`}>{fnLabel(f)}</Link>)}
+          {ing.is_vegan ? <span className="chip big mint">Thuần chay</span> : <span className="chip big">Không thuần chay</span>}
+          {ing.allergens.map((a) => <span key={a} className="chip danger">Dị ứng: {a}</span>)}
+        </div>
+        <dl className="hero-stats">
+          <div><dt>Liều thường dùng</dt><dd className="mono">{range || '—'}</dd></div>
+          {guide && (guide.ph_min != null || guide.ph_max != null) && isPremium && <div><dt>pH hiệu quả</dt><dd className="mono accent">{guide.ph_min ?? '?'}–{guide.ph_max ?? '?'}</dd></div>}
+          <div><dt>Đánh giá</dt><dd className="mono">{stat?.review_count ? <>★ {avg(stat.avg_stars)}<small> ({stat.review_count})</small></> : '—'}</dd></div>
+          {traits?.comedogenic != null && <div><dt>Bít tắc</dt><dd className="mono">{traits.comedogenic}/5</dd></div>}
+          <div><dt>Công thức dùng</dt><dd className="mono">{usedIn.length}</dd></div>
+          {limits.length > 0 && <div><dt>Giới hạn pháp lý</dt><dd className="mono">{limits.length} <small>khu vực</small></dd></div>}
+        </dl>
+      </header>
       {ing.status === 'approved' && (
         <ShareButtons url={`${SITE_URL}/ingredients/${id}`} title={`${ing.name_vi} (${ing.inci_name})`} text={`${ing.name_vi} – công dụng, liều dùng, giới hạn pháp lý trên OpenCosmetic`} />
       )}
@@ -227,8 +238,15 @@ export default async function IngredientPage({ params }: { params: Promise<Param
           )}
         </div>
 
-        <aside>
-          <div className="card">
+        <aside className="recipe-aside">
+          <div className="panel">
+            <div className="panel-head">
+              <span className="spark"><Icon name="biotech" /></span>
+              <div>
+                <h2>Hồ sơ hoạt chất</h2>
+                <p className="small muted">Chức năng, pha và đặc tính với da</p>
+              </div>
+            </div>
             <dl className="facts">
               <dt>Chức năng</dt><dd>{ing.functions.map(fnLabel).join(', ') || '–'}</dd>
               {ing.phase_hint && <><dt>Pha thêm vào</dt><dd>{ING_PHASE[ing.phase_hint] ?? ing.phase_hint}</dd></>}
@@ -239,19 +257,16 @@ export default async function IngredientPage({ params }: { params: Promise<Param
               {traits && traits.traits.length > 0 && <><dt>Đặc tính với da</dt><dd>{traits.traits.map((t) => traitName.get(t) ?? t).join(', ')}</dd></>}
               {traits?.comedogenic != null && <><dt>Chỉ số gây bít tắc</dt><dd>{traits.comedogenic}/5</dd></>}
             </dl>
-            <p className="small" style={{ marginBottom: 0 }}>
-              <span className="stars">★</span>{' '}
-              {stat?.review_count ? `${avg(stat.avg_stars)} / 5 (${stat.review_count} đánh giá)` : 'Chưa có đánh giá'}
-            </p>
+            <Link className="btn pill block" href={`/ingredients/check?i=${encodeURIComponent(id)}`}><Icon name="compare_arrows" /> Kiểm tra kết hợp</Link>
           </div>
           {sources.length > 0 && (
-            <div className="card" style={{ marginTop: '1rem' }}>
-              <strong>Nguồn</strong>
+            <div className="card">
+              <h3 className="aside-title">Nguồn</h3>
               <ul className="small">{sources.map((s) => <li key={s.id}>{s.url ? <a href={s.url} rel="noopener noreferrer" target="_blank">{s.title}</a> : s.title}</li>)}</ul>
             </div>
           )}
-          <div className="card" style={{ marginTop: '1rem' }}>
-            <strong>Thảo luận</strong>
+          <div className="card">
+            <h3 className="aside-title"><Icon name="chat_bubble_outline" /> Thảo luận</h3>
             {posts.length === 0 ? (
               <p className="small muted">Chưa có bài thảo luận nào về nguyên liệu này.</p>
             ) : (
