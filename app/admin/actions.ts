@@ -36,6 +36,12 @@ export async function setRecipeStatus(form: FormData) {
   await done(error, `Đã chuyển công thức ${str(form, 'id')} sang “${status}”.`, '#cong-thuc')
 }
 
+export async function setExpert(form: FormData) {
+  const supabase = await createClient()
+  const { error } = await supabase.rpc('set_expert', { p_user: str(form, 'id'), p_title: str(form, 'expert_title').slice(0, 80) })
+  await done(error, 'Đã cập nhật danh hiệu chuyên gia.', '#thanh-vien')
+}
+
 export async function setRole(form: FormData) {
   const supabase = await createClient()
   const { error } = await supabase.from('profiles').update({ role: str(form, 'role') }).eq('id', str(form, 'id'))

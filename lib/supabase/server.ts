@@ -29,7 +29,7 @@ export function createPublicClient() {
   return createSupabaseClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } })
 }
 
-export type Profile = { id: string; display_name: string; role: 'member' | 'moderator' | 'admin' }
+export type Profile = { id: string; display_name: string; role: 'member' | 'moderator' | 'admin'; expert_title: string | null }
 
 /** Người dùng hiện tại và hồ sơ (null nếu chưa đăng nhập). */
 export async function getViewer() {
@@ -38,7 +38,7 @@ export async function getViewer() {
   const user = data.user
   if (!user) return { supabase, user: null, profile: null as Profile | null, isStaff: false, isAdmin: false, isPremium: false, premiumUntil: null as string | null }
   const [{ data: profile }, { data: until }] = await Promise.all([
-    supabase.from('profiles').select('id, display_name, role').eq('id', user.id).maybeSingle(),
+    supabase.from('profiles').select('id, display_name, role, expert_title').eq('id', user.id).maybeSingle(),
     supabase.rpc('my_premium_until'),
   ])
   const role = (profile as Profile | null)?.role

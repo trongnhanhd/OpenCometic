@@ -117,7 +117,7 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 |---|---|---|---|
 | ⬜ | Mở rộng giới hạn pháp lý: thêm chất bảo quản phổ biến, chất cấm/hạn chế, tinh dầu (tiêu chuẩn IFRA), quy định Việt Nam và US | L | Mỗi giới hạn cần nguồn trích dẫn |
 | ⬜ | Tính dị ứng hương liệu theo từng chất (EU 2023/1545) thay vì ước tính thận trọng | M | Cần thành phần tinh dầu |
-| ⬜ | Vai trò “chuyên gia thẩm định”: duyệt chuyên môn tách khỏi kiểm duyệt cộng đồng, ghi tên người thẩm định trên công thức | M | |
+| ✅ | Vai trò “chuyên gia thẩm định”: duyệt chuyên môn tách khỏi kiểm duyệt cộng đồng, ghi tên người thẩm định trên công thức | M | Migration `20261212170000_experts_transparency.sql`: `profiles.expert_title` (quản trị viên cấp ở `/admin`), `recipe_endorsements` |
 | ✅ | Nhật ký mẻ chi tiết: pH đo được, theo dõi sau 1/4/12 tuần (tách lớp, mùi, màu, mốc); tổng hợp thành dữ liệu độ ổn định cộng đồng | L | Bảng `make_checks`, view `recipe_stability`, trang `/my/batches` |
 | ⬜ | Công cụ: ước tính chi phí theo nhà cung cấp, điều chỉnh pH, thay thế nguyên liệu tương đương | L | `ingredient_suppliers` |
 | ⬜ | Giao diện và nội dung tiếng Anh | M | Trường `*_en` đã có |
@@ -145,7 +145,8 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 | ⬜ | Pháp lý: nhập giới hạn chất bảo quản Trung Quốc (STSC Bảng 4) và mức rửa trôi của Hàn Quốc từ văn bản gốc; thêm phụ lục chất cấm / hạn chế |
 | ⬜ | Premium: tự đối soát chuyển khoản (webhook ngân hàng / Casso / SePay) thay cho xác nhận tay; nhắc gia hạn qua email |
 | ⬜ | Quy chế điều hành: cách bầu / bổ nhiệm điều hành viên, quy trình kháng nghị khi bị từ chối |
-| ⬜ | Giám sát lỗi và hiệu năng (Sentry hoặc tương đương), báo cáo minh bạch kiểm duyệt định kỳ |
+| ⬜ | Giám sát lỗi và hiệu năng (Sentry hoặc tương đương) |
+| ✅ | Báo cáo minh bạch kiểm duyệt: trang `/transparency` (quyết định 30 ngày, thời gian duyệt, hàng đợi) |
 | ⬜ | Nguồn lực: tài trợ cộng đồng (Open Collective/GitHub Sponsors), nâng gói Supabase khi cần |
 | ✅ | Trang cộng đồng riêng thay cho Discourse: thảo luận, hỏi đáp, hoạt chất, sản phẩm, tin luật và tin tức có nguồn, kiểm duyệt (`/community`, `/admin/community`) |
 

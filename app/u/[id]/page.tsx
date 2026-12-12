@@ -8,14 +8,14 @@ import { fmtTime, forumLabel } from '@/lib/forum'
 export const dynamic = 'force-dynamic'
 
 type Params = { id: string }
-type Profile = { id: string; display_name: string; role: string; created_at: string; bio: string | null }
+type Profile = { id: string; display_name: string; role: string; created_at: string; bio: string | null; expert_title: string | null }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 async function loadProfile(id: string) {
   if (!UUID.test(id)) return null
   const { supabase, user } = await getViewer()
-  const { data } = await supabase.from('profiles').select('id, display_name, role, created_at, bio').eq('id', id).maybeSingle()
+  const { data } = await supabase.from('profiles').select('id, display_name, role, created_at, bio, expert_title').eq('id', id).maybeSingle()
   return { supabase, user, profile: data as Profile | null }
 }
 
@@ -32,14 +32,19 @@ export default async function UserPage({ params }: { params: Promise<Params> }) 
   if (!r?.profile) notFound()
   const { supabase, user, profile: p } = r
 
-  const [recipes, posts, makes, reviews, ingReviews, comments] = await Promise.all([
+  const [recipes, posts, makes, reviews, ingReviews, comments, endorsed] = await Promise.all([
     supabase.from('recipes').select('id, slug, title_vi, category, updated_at').eq('author_id', p.id).eq('status', 'published').eq('visibility', 'public').order('updated_at', { ascending: false }).limit(50),
     supabase.from('forum_posts').select('id, title, category, created_at, reply_count').eq('author_id', p.id).eq('status', 'visible').order('created_at', { ascending: false }).limit(10),
     supabase.from('recipe_makes').select('id', { count: 'exact', head: true }).eq('user_id', p.id),
     supabase.from('ratings').select('recipe_id', { count: 'exact', head: true }).eq('user_id', p.id).eq('status', 'visible'),
     supabase.from('ingredient_reviews').select('id', { count: 'exact', head: true }).eq('user_id', p.id).eq('status', 'visible'),
     supabase.from('comments').select('id', { count: 'exact', head: true }).eq('user_id', p.id).eq('status', 'visible'),
+    p.expert_title
+      ? supabase.from('recipe_endorsements').select('id, created_at, recipe:recipes(slug, title_vi, status)').eq('expert_id', p.id).order('created_at', { ascending: false }).limit(50)
+      : Promise.resolve({ data: [] }),
   ])
+  type End = { id: number; created_at: string; recipe: { slug: string; title_vi: string; status: string } | null }
+  const endorsedList = ((endorsed.data ?? []) as unknown as End[]).filter((e) => e.recipe?.status === 'published')
   type Rec = { id: string; slug: string; title_vi: string; category: string; updated_at: string }
   type Post = { id: number; title: string; category: string; created_at: string; reply_count: number }
   const recipeList = (recipes.data ?? []) as Rec[]
@@ -64,6 +69,7 @@ export default async function UserPage({ params }: { params: Promise<Params> }) 
       <h1 style={{ marginBottom: '0.2rem' }}>{p.display_name}</h1>
       <p className="small muted" style={{ marginTop: 0 }}>
         {ROLE[p.role] && <><span className="chip">{ROLE[p.role]}</span> · </>}
+        {p.expert_title && <><span className="chip">Chuyên gia: {p.expert_title}</span> · </>}
         Tham gia {new Date(p.created_at).toLocaleDateString('vi-VN')}
         {user?.id === p.id && <> · <Link href="/my#gioi-thieu">Sửa giới thiệu</Link></>}
       </p>
@@ -82,6 +88,21 @@ export default async function UserPage({ params }: { params: Promise<Params> }) 
             <li key={x.id}><Link href={`/recipes/${x.slug}`}>{x.title_vi}</Link> <span className="muted small">· {label(CATEGORY, x.category)}</span></li>
           ))}
         </ul>
+      )}
+
+      {p.expert_title && (
+        <>
+          <h2>Công thức đã thẩm định</h2>
+          {endorsedList.length === 0 ? (
+            <p className="muted">Chưa thẩm định công thức nào.</p>
+          ) : (
+            <ul>
+              {endorsedList.map((e) => (
+                <li key={e.id}><Link href={`/recipes/${e.recipe!.slug}#tham-dinh`}>{e.recipe!.title_vi}</Link> <span className="muted small">· {fmtTime(e.created_at)}</span></li>
+              ))}
+            </ul>
+          )}
+        </>
       )}
 
       <h2>Bài viết cộng đồng gần đây</h2>
