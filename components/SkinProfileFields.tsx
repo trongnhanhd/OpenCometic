@@ -1,4 +1,4 @@
-import { CONCERN, PREFERENCE, SENSITIVITY, SKIN_TYPE } from '@/lib/labels'
+import { AGE_GROUP, CLIMATE_ZONE, CONCERN, PREFERENCE, SENSITIVITY, SKIN_TYPE, SUN_EXPOSURE } from '@/lib/labels'
 
 export type SkinProfile = {
   id: string
@@ -11,13 +11,16 @@ export type SkinProfile = {
   current_products: string | null
   climate: string | null
   pregnant_or_nursing: boolean
+  age_group: string | null
+  climate_zone: string | null
+  sun_exposure: string | null
   notes: string | null
   is_default: boolean
   updated_at: string
 }
 
 export const SKIN_PROFILE_COLUMNS =
-  'id, name, skin_type, sensitivity, concerns, preferences, allergies, current_products, climate, pregnant_or_nursing, notes, is_default, updated_at'
+  'id, name, skin_type, sensitivity, concerns, preferences, allergies, current_products, climate, pregnant_or_nursing, age_group, climate_zone, sun_exposure, notes, is_default, updated_at'
 
 /** Các ô của hồ sơ da, dùng chung cho trang Hồ sơ da và form đặt công thức độc quyền. */
 export default function SkinProfileFields({ p, withPreferences = false }: { p?: Partial<SkinProfile> | null; withPreferences?: boolean }) {
@@ -52,6 +55,28 @@ export default function SkinProfileFields({ p, withPreferences = false }: { p?: 
         <input name="climate" maxLength={200} defaultValue={p?.climate ?? ''} placeholder="Ví dụ: TP.HCM nóng ẩm, làm việc phòng máy lạnh" style={{ width: '100%' }} />
       </label>
       <label><input type="checkbox" name="pregnant_or_nursing" defaultChecked={p?.pregnant_or_nursing} /> Đang mang thai hoặc cho con bú</label>
+      {withPreferences && (
+        <div className="row" style={{ gap: '0.8rem', flexWrap: 'wrap' }}>
+          <label>Độ tuổi<br />
+            <select name="age_group" defaultValue={p?.age_group ?? ''}>
+              <option value="">Không ghi</option>
+              {Object.entries(AGE_GROUP).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            </select>
+          </label>
+          <label>Vùng khí hậu<br />
+            <select name="climate_zone" defaultValue={p?.climate_zone ?? ''}>
+              <option value="">Không ghi</option>
+              {Object.entries(CLIMATE_ZONE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            </select>
+          </label>
+          <label>Mức tiếp xúc nắng<br />
+            <select name="sun_exposure" defaultValue={p?.sun_exposure ?? ''}>
+              <option value="">Không ghi</option>
+              {Object.entries(SUN_EXPOSURE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            </select>
+          </label>
+        </div>
+      )}
       {withPreferences && (
         <div>
           <p style={{ margin: '0 0 0.3rem' }}>Ưu tiên</p>

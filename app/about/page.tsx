@@ -19,6 +19,7 @@ export default function About() {
         <li>Mọi lần chuyển trạng thái đều được ghi lại.</li>
       </ul>
       <h2 id="tuong-thich-da">Độ tương thích với loại da</h2>
+      <p className="small">Xem thêm <a href="/skin-research">Nghiên cứu hồ sơ da</a>: hoạt chất theo vấn đề da và khung công thức gợi ý theo hồ sơ.</p>
       <p>
         Mỗi công thức (trừ nhóm chăm sóc tóc và môi) được chấm tự động mức tương thích với da khô, da dầu, da hỗn hợp, da thường
         và da nhạy cảm bằng cách đọc bảng thành phần:

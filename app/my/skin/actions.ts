@@ -4,9 +4,13 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
-import { CONCERN, PREFERENCE } from '@/lib/labels'
+import { AGE_GROUP, CLIMATE_ZONE, CONCERN, PREFERENCE, SUN_EXPOSURE } from '@/lib/labels'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
+const one = (f: FormData, k: string, allowed: Record<string, string>) => {
+  const v = str(f, k)
+  return v in allowed ? v : null
+}
 const pick = (f: FormData, k: string, allowed: Record<string, string>) =>
   f.getAll(k).map(String).filter((v) => v in allowed)
 
@@ -21,6 +25,9 @@ function fields(form: FormData) {
     current_products: str(form, 'current_products') || null,
     climate: str(form, 'climate') || null,
     pregnant_or_nursing: form.get('pregnant_or_nursing') === 'on',
+    age_group: one(form, 'age_group', AGE_GROUP),
+    climate_zone: one(form, 'climate_zone', CLIMATE_ZONE),
+    sun_exposure: one(form, 'sun_exposure', SUN_EXPOSURE),
     notes: str(form, 'notes') || null,
   }
 }
