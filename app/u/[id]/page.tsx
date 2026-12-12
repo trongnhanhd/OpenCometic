@@ -92,6 +92,9 @@ export default async function UserPage({ params }: { params: Promise<Params> }) 
           <button className={isFollowing ? 'btn secondary small' : 'btn small'} type="submit">{isFollowing ? 'Đang theo dõi ✓' : '+ Theo dõi'}</button>
         </form>
       )}
+      {user && user.id !== p.id && p.role === 'member' && (
+        <p className="small"><Link href={`/governance?nominee=${p.id}#de-cu`}>Đề cử làm điều hành viên</Link></p>
+      )}
       {!user && <p className="small"><Link href={`/login?next=/u/${p.id}`}>Đăng nhập</Link> để theo dõi và nhận thông báo khi có công thức mới.</p>}
       {p.bio && <p className="prewrap">{p.bio}</p>}
       {badges.length > 0 && <div className="chips">{badges.map((b) => <span key={b} className="chip">{b}</span>)}</div>}
