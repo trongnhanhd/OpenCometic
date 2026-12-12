@@ -56,7 +56,8 @@ jobs:
           [[ "$url" =~ ://postgres\.[a-z0-9]+: ]] || { echo "::error::Sau postgresql:// phải là postgres.<mã dự án> rồi dấu hai chấm"; ok=false; }
           [[ "$(printf '%s' "$url" | grep -o '@' | wc -l)" -eq 1 ]] || { echo "::error::Phải có đúng một dấu @ (mật khẩu không được chứa @)"; ok=false; }
           [[ "$url" =~ :[A-Za-z0-9._~-]+@ ]] || { echo "::error::Mật khẩu chỉ gồm chữ không dấu và số, nằm giữa dấu : và @"; ok=false; }
-          [[ "$url" =~ @aws-[0-9]-[a-z0-9-]+\.pooler\.supabase\.com: ]] || { echo "::error::Sau @ phải là aws-0-<vùng>.pooler.supabase.com"; ok=false; }
+          [[ "$url" =~ @aws-[0-9]-[a-z0-9-]+\.pooler\.supabase\.com:(5432|6543)/postgres$ ]] || { echo "::error::Sau @ phải đúng là aws-0-<vùng>.pooler.supabase.com:5432/postgres, không có gì chen giữa"; ok=false; }
+          [[ "$(printf '%s' "$url" | grep -o ':' | wc -l)" -eq 3 ]] || { echo "::error::Chuỗi phải có đúng 3 dấu hai chấm (sau postgresql, trước mật khẩu, trước 5432); mật khẩu không được chứa dấu hai chấm"; ok=false; }
           [[ "$url" =~ :(5432|6543)/postgres$ ]] || { echo "::error::Phải kết thúc bằng :5432/postgres"; ok=false; }
           [[ "$url" =~ \[|\]|\<|\> ]] && { echo "::error::Bỏ các dấu [ ] hoặc < > quanh mật khẩu"; ok=false; }
           $ok || exit 1
