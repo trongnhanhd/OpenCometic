@@ -4,6 +4,7 @@ import './globals.css'
 import { getViewer } from '@/lib/supabase/server'
 import { LICENSE_NAME, LICENSE_URL } from '@/lib/labels'
 import { SITE_URL, SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
+import ErrorReporter from '@/components/ErrorReporter'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="vi">
       <body>
+        <ErrorReporter />
         <header className="site">
           <div className="container">
             <Link href="/" className="brand">🌿 OpenCosmetic</Link>
