@@ -20,10 +20,12 @@ export default async function AdminSuppliersPage() {
   return (
     <>
       <p className="small admin-sublinks"><Link href="/suppliers">Danh bạ cửa hàng</Link></p>
-      <h1>Duyệt cửa hàng</h1>
-      <p className="muted">
+      <header className="page-head">
+        <h1>Duyệt cửa hàng</h1>
+      <p className="lead">
         Kiểm tra website có thật, đang bán nguyên liệu mỹ phẩm và không phải trang lừa đảo hay liên kết tiếp thị. Ẩn cần ghi lý do để người gửi biết.
       </p>
+      </header>
       <Flash />
       {items.length === 0 && <p className="muted">Không có cửa hàng nào chờ duyệt.</p>}
       <ul className="forum-list">

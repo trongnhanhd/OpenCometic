@@ -25,10 +25,12 @@ export default async function AdminPhotosPage() {
 
   return (
     <>
-      <h1>Duyệt ảnh thành phẩm</h1>
-      <p className="muted">
+      <header className="page-head">
+        <h1>Duyệt ảnh thành phẩm</h1>
+      <p className="lead">
         Chỉ duyệt ảnh chụp sản phẩm hoặc quá trình làm, không có khuôn mặt, thông tin cá nhân hay quảng cáo. Ẩn ảnh cần ghi lý do để người đăng biết.
       </p>
+      </header>
       <Flash />
       {items.length === 0 && <p className="muted">Không có ảnh nào đang chờ duyệt.</p>}
       <div className="photo-grid">

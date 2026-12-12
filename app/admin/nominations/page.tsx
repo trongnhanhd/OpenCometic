@@ -30,11 +30,13 @@ export default async function AdminNominationsPage() {
   return (
     <>
       <p className="small admin-sublinks"><Link href="/governance">Trang quy chế</Link></p>
-      <h1>Đề cử điều hành viên</h1>
-      <p className="muted">
+      <header className="page-head">
+        <h1>Đề cử điều hành viên</h1>
+      <p className="lead">
         Xem phiếu của cộng đồng và đóng góp của người được đề cử. Chỉ duyệt được khi người đó đã nhận lời. Từ chối cần ghi lý do;
         người bị từ chối phải chờ 30 ngày mới được đề cử lại.
       </p>
+      </header>
       <Flash />
       {items.length === 0 && <p className="muted">Không có đề cử nào đang mở.</p>}
       <ul className="forum-list">
