@@ -3,7 +3,8 @@ import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import SkinProfileFields, { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
-import { CONCERN, PREFERENCE, SENSITIVITY, SKIN_TYPE, label } from '@/lib/labels'
+import SkinPlan from '@/components/SkinPlan'
+import { AGE_GROUP, CLIMATE_ZONE, CONCERN, PREFERENCE, SENSITIVITY, SKIN_TYPE, SUN_EXPOSURE, label } from '@/lib/labels'
 import { verdictClass } from '@/lib/skin'
 import { createSkinProfile, deleteSkinProfile, setDefaultSkinProfile, updateSkinProfile } from './actions'
 
@@ -52,7 +53,8 @@ export default async function SkinProfiles() {
       <h1>Hồ sơ da</h1>
       <p>
         Lưu loại da, vấn đề da, dị ứng và thói quen chăm sóc để dùng lại khi đặt{' '}
-        <Link href="/exclusive">công thức độc quyền</Link> hoặc khi chọn công thức phù hợp. Hồ sơ da là dữ liệu riêng: chỉ bạn xem và sửa được.
+        <Link href="/exclusive">công thức độc quyền</Link> hoặc khi chọn công thức phù hợp. Mỗi hồ sơ có gợi ý hoạt chất và khung công thức
+        theo <Link href="/skin-research">nghiên cứu hồ sơ da</Link>. Hồ sơ da là dữ liệu riêng: chỉ bạn xem và sửa được.
       </p>
       <p className="small muted">
         Bạn đang dùng {list.length}/{limit} hồ sơ.{' '}
@@ -89,8 +91,14 @@ export default async function SkinProfiles() {
               Chấm tự động từ bảng thành phần theo loại da, độ nhạy cảm, vấn đề da và ưu tiên của hồ sơ. <Link href="/about#tuong-thich-da">Cách tính</Link>
             </p>
           </div>
+          <div className="card" style={{ marginTop: '0.6rem', background: 'var(--bg)' }}>
+            <SkinPlan p={p} />
+          </div>
           <dl className="meta small" style={{ marginTop: '0.6rem' }}>
             <dt>Ưu tiên</dt><dd>{p.preferences.length ? p.preferences.map((c) => label(PREFERENCE, c)).join(', ') : 'Không'}</dd>
+            {p.age_group && <><dt>Độ tuổi</dt><dd>{label(AGE_GROUP, p.age_group)}</dd></>}
+            {p.climate_zone && <><dt>Khí hậu</dt><dd>{label(CLIMATE_ZONE, p.climate_zone)}</dd></>}
+            {p.sun_exposure && <><dt>Nắng</dt><dd>{label(SUN_EXPOSURE, p.sun_exposure)}</dd></>}
             <dt>Dị ứng đã biết</dt><dd>{p.allergies || 'Không'}</dd>
             <dt>Mang thai / cho con bú</dt><dd>{p.pregnant_or_nursing ? <strong>Có</strong> : 'Không'}</dd>
             <dt>Cập nhật</dt><dd>{new Date(p.updated_at).toLocaleString('vi-VN')}</dd>

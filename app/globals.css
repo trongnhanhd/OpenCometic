@@ -191,3 +191,9 @@ details.legal-region summary { cursor: pointer; }
 .diff-lines li { padding: 0.2rem 0.4rem; border-radius: 4px; }
 .diff-mark { display: inline-block; width: 1.2rem; font-weight: 600; }
 span.diff-added, span.diff-removed { padding: 0 0.15rem; border-radius: 3px; }
+
+/* Nghiên cứu hồ sơ da */
+.chip.ev-strong { background: #e3f1e8; color: #1f5c3a; }
+.chip.ev-moderate { background: #eef2fb; color: var(--info); }
+.chip.ev-emerging { background: #f3f1ec; color: var(--muted); }
+.skin-plan .chip { font-size: 0.72rem; padding: 0 0.35rem; margin-left: 0.25rem; }

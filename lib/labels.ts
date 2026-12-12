@@ -72,15 +72,32 @@ export const SKIN_TYPE: Record<string, string> = {
 }
 export const CONCERN: Record<string, string> = {
   acne: 'Mụn',
+  blackheads: 'Mụn đầu đen, mụn ẩn',
+  oiliness: 'Da tiết nhiều dầu, bóng nhờn',
   dark_spots: 'Thâm, nám, sạm',
+  sun_damage: 'Da tổn thương do nắng',
   aging: 'Lão hoá, nếp nhăn',
   dehydration: 'Thiếu nước, căng khô',
   redness: 'Ửng đỏ, dễ kích ứng',
   pores: 'Lỗ chân lông to',
   dullness: 'Da xỉn màu',
+  uneven_texture: 'Bề mặt da sần, không đều',
   eczema_prone: 'Cơ địa chàm, viêm da',
   scalp_dandruff: 'Gàu, ngứa da đầu',
   other: 'Khác (ghi ở mục mong muốn)',
+}
+export const AGE_GROUP: Record<string, string> = {
+  under_18: 'Dưới 18 tuổi', '18_29': '18–29 tuổi', '30_44': '30–44 tuổi', '45_59': '45–59 tuổi', '60_plus': 'Từ 60 tuổi',
+}
+export const CLIMATE_ZONE: Record<string, string> = {
+  hot_humid: 'Nóng ẩm (miền Nam, nhiệt đới)',
+  hot_dry: 'Nóng khô, gió',
+  temperate: 'Ôn hoà, có mùa',
+  cold_dry: 'Lạnh khô (mùa đông miền Bắc, xứ lạnh)',
+  air_conditioned: 'Ở phòng máy lạnh phần lớn thời gian',
+}
+export const SUN_EXPOSURE: Record<string, string> = {
+  low: 'Ít ra nắng (chủ yếu trong nhà)', medium: 'Ra nắng vừa phải (đi lại hằng ngày)', high: 'Ra nắng nhiều (làm ngoài trời, thể thao)',
 }
 export const SENSITIVITY: Record<string, string> = { low: 'Ít khi kích ứng', medium: 'Thỉnh thoảng kích ứng', high: 'Rất dễ kích ứng' }
 export const PREFERENCE: Record<string, string> = {
