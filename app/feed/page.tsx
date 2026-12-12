@@ -1,0 +1,111 @@
+import Link from 'next/link'
+import { redirect } from 'next/navigation'
+import { getViewer } from '@/lib/supabase/server'
+import UserLink from '@/components/UserLink'
+import { CATEGORY, label } from '@/lib/labels'
+import { fmtTime } from '@/lib/forum'
+import { PHOTO_SELECT, signPhotos, type Photo } from '@/lib/photos'
+
+export const dynamic = 'force-dynamic'
+export const metadata = { title: 'Bảng tin', robots: { index: false } }
+
+type Rec = { id: string; slug: string; title_vi: string; category: string; author_id: string | null; updated_at: string; author: { display_name: string } | null }
+type End = { id: number; recipe_id: string; expert_id: string; created_at: string; expert: { display_name: string; expert_title: string | null } | null }
+type Item =
+  | { kind: 'recipe'; at: string; r: Rec }
+  | { kind: 'photo'; at: string; p: Photo; url: string | undefined; recipe: { slug: string; title_vi: string } }
+  | { kind: 'endorse'; at: string; e: End; recipe: { slug: string; title_vi: string } }
+
+const DAYS = 60
+
+export default async function FeedPage() {
+  const { supabase, user } = await getViewer()
+  if (!user) redirect('/login?next=/feed')
+  const sinceDate = new Date()
+  sinceDate.setDate(sinceDate.getDate() - DAYS)
+  const since = sinceDate.toISOString()
+
+  const [{ data: fol }, { data: fav }] = await Promise.all([
+    supabase.from('author_follows').select('author_id'),
+    supabase.from('recipe_favorites').select('recipe_id, recipe:recipes(slug, title_vi)').eq('user_id', user.id).limit(500),
+  ])
+  const authors = ((fol ?? []) as { author_id: string }[]).map((f) => f.author_id)
+  const favs = (fav ?? []) as unknown as { recipe_id: string; recipe: { slug: string; title_vi: string } | null }[]
+  const favRecipe = new Map(favs.filter((f) => f.recipe).map((f) => [f.recipe_id, f.recipe!]))
+  const favIds = [...favRecipe.keys()]
+
+  const [{ data: recs }, { data: photoData }, { data: endData }] = await Promise.all([
+    authors.length
+      ? supabase.from('recipes').select('id, slug, title_vi, category, author_id, updated_at, author:profiles!recipes_author_id_fkey(display_name)')
+          .in('author_id', authors).eq('status', 'published').gte('updated_at', since).order('updated_at', { ascending: false }).limit(40)
+      : Promise.resolve({ data: [] }),
+    favIds.length
+      ? supabase.from('recipe_photos').select(PHOTO_SELECT).in('recipe_id', favIds).eq('status', 'visible').gte('created_at', since).order('created_at', { ascending: false }).limit(24)
+      : Promise.resolve({ data: [] }),
+    favIds.length
+      ? supabase.from('recipe_endorsements').select('id, recipe_id, expert_id, created_at, expert:profiles(display_name, expert_title)').in('recipe_id', favIds).gte('created_at', since).order('created_at', { ascending: false }).limit(20)
+      : Promise.resolve({ data: [] }),
+  ])
+  const photos = (photoData ?? []) as unknown as Photo[]
+  const urls = await signPhotos(supabase, photos.map((p) => p.path))
+
+  const items: Item[] = [
+    ...((recs ?? []) as unknown as Rec[]).map((r) => ({ kind: 'recipe' as const, at: r.updated_at, r })),
+    ...photos.filter((p) => p.user_id !== user.id).map((p) => ({ kind: 'photo' as const, at: p.created_at, p, url: urls.get(p.path), recipe: favRecipe.get(p.recipe_id)! })),
+    ...((endData ?? []) as unknown as End[]).map((e) => ({ kind: 'endorse' as const, at: e.created_at, e, recipe: favRecipe.get(e.recipe_id)! })),
+  ].sort((a, b) => b.at.localeCompare(a.at))
+
+  return (
+    <>
+      <h1>Bảng tin</h1>
+      <p className="muted">
+        Công thức mới của tác giả bạn theo dõi, ảnh thành phẩm và thẩm định mới trên công thức bạn yêu thích, trong {DAYS} ngày qua.
+      </p>
+      {authors.length === 0 && favIds.length === 0 && (
+        <p className="notice">
+          Bảng tin đang trống. Hãy theo dõi tác giả (nút &quot;Theo dõi&quot; trên trang hồ sơ) hoặc lưu công thức yêu thích để thấy cập nhật ở đây.
+          Xem <Link href="/top">bảng xếp hạng</Link> để tìm tác giả và công thức nổi bật.
+        </p>
+      )}
+      {items.length === 0 && (authors.length > 0 || favIds.length > 0) && <p className="muted">Chưa có cập nhật mới.</p>}
+      <ul className="forum-list">
+        {items.map((it) => {
+          if (it.kind === 'recipe') {
+            return (
+              <li key={`r${it.r.id}`} className="card">
+                <span className="chip">Công thức mới</span>{' '}
+                <Link href={`/recipes/${it.r.slug}`}><strong>{it.r.title_vi}</strong></Link>{' '}
+                <span className="small muted">· {label(CATEGORY, it.r.category)} · {it.r.author_id && <UserLink id={it.r.author_id} name={it.r.author?.display_name} />} · {fmtTime(it.at)}</span>
+              </li>
+            )
+          }
+          if (it.kind === 'photo') {
+            return (
+              <li key={`p${it.p.id}`} className="card">
+                <span className="chip">Ảnh thành phẩm</span>{' '}
+                <Link href={`/recipes/${it.recipe.slug}#anh`}>{it.recipe.title_vi}</Link>{' '}
+                <span className="small muted">· <UserLink id={it.p.user_id} name={it.p.author?.display_name} /> · {fmtTime(it.at)}</span>
+                {it.url && (
+                  <div style={{ marginTop: '0.4rem' }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={it.url} alt={it.p.caption ?? `Ảnh ${it.recipe.title_vi}`} loading="lazy" style={{ maxWidth: '100%', maxHeight: 260, borderRadius: 8 }} />
+                  </div>
+                )}
+                {it.p.caption && <div className="small">{it.p.caption}</div>}
+              </li>
+            )
+          }
+          return (
+            <li key={`e${it.e.id}`} className="card">
+              <span className="chip">Thẩm định</span>{' '}
+              <Link href={`/recipes/${it.recipe.slug}#tham-dinh`}>{it.recipe.title_vi}</Link>{' '}
+              <span className="small muted">
+                · được <UserLink id={it.e.expert_id} name={it.e.expert?.display_name} />{it.e.expert?.expert_title ? ` (${it.e.expert.expert_title})` : ''} thẩm định · {fmtTime(it.at)}
+              </span>
+            </li>
+          )
+        })}
+      </ul>
+    </>
+  )
+}
