@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import UserLink from '@/components/UserLink'
 import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { loadForkTree, loadRecipe } from '@/lib/recipes'
@@ -495,7 +496,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               {r.cost_tier && <><dt>Chi phí</dt><dd>{label(COST, r.cost_tier)}</dd></>}
               {r.skin_types.length > 0 && <><dt>Tác giả đề xuất</dt><dd>{r.skin_types.map((s) => label(SKIN, s)).join(', ')}</dd></>}
               <dt>Thuần chay</dt><dd>{r.is_vegan ? 'Có' : 'Không'}</dd>
-              <dt>Tác giả</dt><dd>{r.author_display}</dd>
+              <dt>Tác giả</dt><dd>{r.author_id ? <UserLink id={r.author_id} name={r.author_display} /> : r.author_display}</dd>
               <dt>Phiên bản</dt><dd>{r.version}</dd>
             </dl>
             <p className="small" style={{ marginBottom: 0 }}>
@@ -614,7 +615,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         {((comments ?? []) as unknown as C[]).map((c) => (
           <div key={c.id} className={`comment ${c.status === 'hidden' ? 'hidden' : ''}`}>
             <div className="small">
-              <strong>{c.author?.display_name ?? 'Thành viên'}</strong>{' '}
+              <strong><UserLink id={c.user_id} name={c.author?.display_name} /></strong>{' '}
               <span className="muted">{new Date(c.created_at).toLocaleString('vi-VN')}</span>
               {c.status === 'hidden' && <span className="muted"> · đã ẩn</span>}
             </div>

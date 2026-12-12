@@ -61,8 +61,8 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 | ✅ | Thư viện nguyên liệu: trang xem từng nguyên liệu (công dụng, liều thường dùng, giới hạn, cảnh báo, công thức đang dùng) | M | `/ingredients`, `/ingredients/[id]`; tên nguyên liệu trên trang công thức nối sang |
 | ⬜ | Thành viên đề xuất nguyên liệu mới, admin duyệt; giao diện quản lý giới hạn pháp lý | M | Hiện chỉ sửa qua Table Editor |
 | ✅ | Quy trình “cần sửa”: người tạo thấy ghi chú duyệt, sửa và gửi lại cảnh báo / công thức | S | `recipe_review_notes`, trang `/my`, ghi chú trên trang công thức |
-| ⬜ | Thông báo (trong trang và email) khi công thức / cảnh báo được duyệt, từ chối, có bình luận mới | M | |
-| ⬜ | Hồ sơ công khai: công thức đã đăng, mẻ đã làm, huy hiệu đóng góp | M | |
+| ✅ | Thông báo trong trang: công thức / cảnh báo / bài / đánh giá được duyệt, trả về, ẩn; bình luận, trả lời, đánh giá mới; báo cáo đã xử lý | M | Migration `20261212120000_notifications_profiles.sql`, trang `/notifications`; email làm khi có SMTP riêng |
+| ✅ | Hồ sơ công khai: công thức đã đăng, mẻ đã làm, số đánh giá, huy hiệu đóng góp, giới thiệu ngắn | M | `/u/[id]`, cột `profiles.bio`; tên thành viên trên trang công thức, cộng đồng, nguyên liệu dẫn tới hồ sơ |
 | ✅ | Yêu thích công thức | S | Bảng `recipe_favorites`, nút trên trang công thức, trang `/my/favorites` |
 | ⬜ | Ảnh cho công thức và mẻ làm thử (Supabase Storage), ảnh cũng phải qua kiểm duyệt | M | |
 | ✅ | Báo cáo vi phạm cho công thức, đánh giá, bình luận, bài / trả lời cộng đồng, đánh giá nguyên liệu; hàng đợi `/admin/reports`, ẩn nội dung ngay từ báo cáo | M | Migration `20261212110000_reports_search.sql`, `resolve_report`; ảnh làm khi có tính năng ảnh |

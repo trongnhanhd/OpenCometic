@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import UserLink from '@/components/UserLink'
 import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
@@ -282,7 +283,7 @@ export default async function IngredientPage({ params }: { params: Promise<Param
         {reviews.map((r) => (
           <div key={r.id} className={`comment ${r.status === 'hidden' ? 'hidden' : ''}`}>
             <div className="small">
-              <strong>{r.author?.display_name ?? 'Thành viên'}</strong> <span className="stars">{stars(r.stars)}</span>{' '}
+              <strong><UserLink id={r.user_id} name={r.author?.display_name} /></strong> <span className="stars">{stars(r.stars)}</span>{' '}
               <span className="muted">{fmtTime(r.created_at)}{r.status === 'hidden' && ' · đã ẩn'}</span>
             </div>
             {REVIEW_CRITERIA.some((c) => r[c.key] != null) && (

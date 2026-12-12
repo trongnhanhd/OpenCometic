@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import { RECIPE_STATUS, SEVERITY, WARNING_CATEGORY, WARNING_STATUS, label } from '@/lib/labels'
-import { updateMyWarning } from './actions'
+import { updateMyWarning, updateProfile } from './actions'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Công thức của tôi' }
@@ -24,7 +24,7 @@ type MyWarning = {
 export default async function MyRecipes() {
   const { supabase, user } = await getViewer()
   if (!user) redirect('/login?next=/my')
-  const [{ data }, { data: warnData }] = await Promise.all([
+  const [{ data }, { data: warnData }, { data: me }] = await Promise.all([
     supabase
       .from('recipes')
       .select('id, slug, title_vi, status, version, updated_at')
@@ -36,6 +36,7 @@ export default async function MyRecipes() {
       .eq('created_by', user.id)
       .order('created_at', { ascending: false })
       .limit(50),
+    supabase.from('profiles').select('display_name, bio').eq('id', user.id).maybeSingle(),
   ])
   const recipes = data ?? []
   // Ghi chú duyệt mới nhất của các công thức bị trả về
@@ -92,6 +93,17 @@ export default async function MyRecipes() {
           </tbody>
         </table>
       )}
+
+      <h2 id="gioi-thieu">Hồ sơ công khai</h2>
+      <p className="small muted">
+        Ai cũng xem được <Link href={`/u/${user.id}`}>trang hồ sơ của bạn</Link>: tên hiển thị, giới thiệu, công thức đã xuất bản và số đóng góp.
+        Email không bao giờ hiện công khai.
+      </p>
+      <form action={updateProfile} className="card stack" style={{ maxWidth: '36rem' }}>
+        <label>Tên hiển thị<br /><input name="display_name" required maxLength={80} defaultValue={me?.display_name ?? ''} style={{ width: '100%' }} /></label>
+        <label>Giới thiệu ngắn<br /><textarea name="bio" maxLength={500} rows={3} defaultValue={me?.bio ?? ''} placeholder="Bạn hay làm loại mỹ phẩm nào, kinh nghiệm bao lâu…" style={{ width: '100%' }} /></label>
+        <div><button className="btn small-btn" type="submit">Lưu hồ sơ</button></div>
+      </form>
 
       <h2 id="canh-bao">Cảnh báo tôi đề xuất</h2>
       {warnings.length === 0 ? (

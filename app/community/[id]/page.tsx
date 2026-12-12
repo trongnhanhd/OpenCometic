@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import UserLink from '@/components/UserLink'
 import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
@@ -59,7 +60,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
       )}
       <h1 style={{ marginBottom: '0.3rem' }}>{p.title}</h1>
       <p className="small muted" style={{ marginTop: 0 }}>
-        {p.author?.display_name ?? 'Thành viên'} · {fmtTime(p.created_at)}
+        <UserLink id={p.author_id} name={p.author?.display_name} /> · {fmtTime(p.created_at)}
         {p.updated_at !== p.created_at && new Date(p.updated_at).getTime() - new Date(p.created_at).getTime() > 60000 && <> · đã sửa</>}
         {p.pinned && <> · <span className="chip">Ghim</span></>}
         {p.locked && <> · <span className="chip">Đã khoá</span></>}
@@ -104,7 +105,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
       {replies.map((x) => (
         <div key={x.id} className={`forum-reply${x.status === 'hidden' ? ' hidden-item' : ''}`}>
           <p className="small muted" style={{ margin: '0 0 0.3rem' }}>
-            <strong>{x.author?.display_name ?? 'Thành viên'}</strong> · {fmtTime(x.created_at)}
+            <strong><UserLink id={x.author_id} name={x.author?.display_name} /></strong> · {fmtTime(x.created_at)}
             {x.status === 'hidden' && <> · <span className="chip danger">Đã ẩn</span></>}
           </p>
           <LinkedText text={x.body} />

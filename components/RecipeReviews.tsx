@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import UserLink from '@/components/UserLink'
 import { SKIN_TYPE } from '@/lib/labels'
 import { deleteRating, moderateRating, rate } from '@/app/recipes/[slug]/actions'
 import ReportButton from './ReportButton'
@@ -140,7 +141,7 @@ export default function RecipeReviews(props: {
       {sorted.filter((r) => r.body || r.ease || r.feel || r.stability || r.user_id === userId || isStaff).map((r) => (
         <div key={r.user_id} className={`comment ${r.status === 'hidden' ? 'hidden' : ''}`}>
           <div className="small">
-            <strong>{r.author?.display_name ?? 'Thành viên'}</strong> <span className="stars">{starText(r.stars)}</span>
+            <strong><UserLink id={r.user_id} name={r.author?.display_name} /></strong> <span className="stars">{starText(r.stars)}</span>
             {makers.has(r.user_id) && <span className="chip" style={{ marginLeft: '0.3rem' }}>Đã làm thử</span>}
             {r.skin_type && <span className="muted"> · {SKIN_TYPE[r.skin_type] ?? r.skin_type}</span>}
             {r.used_weeks != null && <span className="muted"> · dùng {r.used_weeks} tuần</span>}
