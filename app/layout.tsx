@@ -7,6 +7,7 @@ import { SITE_URL, SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
 import ErrorReporter from '@/components/ErrorReporter'
 import ServiceWorker from '@/components/ServiceWorker'
 import ThemeToggle from '@/components/ThemeToggle'
+import NavMenus from '@/components/NavMenus'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -31,37 +32,79 @@ async function Nav() {
   const unread = viewer?.user
     ? (await viewer.supabase.from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null)).count ?? 0
     : 0
+  const user = viewer?.user
+  const staff = viewer?.isStaff
   return (
-    <nav>
-      <Link href="/">Công thức mở</Link>
-      <Link href="/premium">Premium</Link>
-      <Link href="/exclusive">Công thức độc quyền</Link>
-      <Link href="/ingredients">Nguyên liệu</Link>
-      <Link href="/suppliers">Nơi mua</Link>
-      <Link href="/community">Cộng đồng</Link>
-      <Link href="/top">Xếp hạng</Link>
-      <Link href="/legal">Pháp lý và chức năng</Link>
-      <Link href="/about">Giới thiệu &amp; giấy phép</Link>
-      {viewer?.user && <Link href="/recipes/new">Đăng công thức</Link>}
-      {viewer?.user && <Link href="/feed">Bảng tin</Link>}
-      {viewer?.user && <Link href="/my">Của tôi</Link>}
-      {viewer?.user && (
-        <Link href="/notifications" aria-label={unread ? `Thông báo, ${unread} chưa đọc` : 'Thông báo'}>
-          Thông báo{unread > 0 && <span className="count-badge">{unread > 99 ? '99+' : unread}</span>}
-        </Link>
-      )}
-      {viewer?.isStaff && <Link href="/admin">Kiểm duyệt</Link>}
-      {viewer?.isStaff && <Link href="/admin/requests">Yêu cầu độc quyền</Link>}
-      {viewer?.isStaff && <Link href="/admin/premium">Đơn premium</Link>}
-      {viewer?.user ? (
-        <form action="/auth/signout" method="post" className="row">
-          <span className="muted small">{viewer.profile?.display_name}</span>
-          <button className="btn secondary small" type="submit">Đăng xuất</button>
-        </form>
-      ) : (
-        <Link className="btn small" href="/login">Đăng nhập</Link>
-      )}
-    </nav>
+    <>
+      <NavMenus />
+      <details className="nav-mobile" data-menu>
+        <summary aria-label="Mở menu">
+          <span className="burger" aria-hidden="true" />
+          {unread > 0 && <span className="count-badge">{unread > 99 ? '99+' : unread}</span>}
+        </summary>
+      </details>
+      <nav className="site-nav" aria-label="Điều hướng chính">
+        <div className="nav-main">
+          <Link href="/">Công thức</Link>
+          <Link href="/ingredients">Nguyên liệu</Link>
+          <Link href="/community">Cộng đồng</Link>
+          <Link href="/suppliers">Nơi mua</Link>
+          <details className="nav-drop" data-menu>
+            <summary>Khám phá</summary>
+            <div className="nav-panel">
+              <Link href="/top">Xếp hạng công thức</Link>
+              <Link href="/ingredients/check">Kiểm tra kết hợp nguyên liệu</Link>
+              <Link href="/legal">Pháp lý và chức năng</Link>
+              <Link href="/skin-research">Nghiên cứu về da</Link>
+              <hr />
+              <Link href="/premium">Premium</Link>
+              <Link href="/exclusive">Công thức độc quyền</Link>
+              <hr />
+              <Link href="/guide">Hướng dẫn cho người mới</Link>
+              <Link href="/about">Giới thiệu và giấy phép</Link>
+              <Link href="/en" hrefLang="en">English</Link>
+            </div>
+          </details>
+        </div>
+        <div className="nav-user">
+          {user ? (
+            <>
+              <Link className="btn small" href="/recipes/new">+ Đăng công thức</Link>
+              <Link className="nav-icon" href="/notifications" aria-label={unread ? `Thông báo, ${unread} chưa đọc` : 'Thông báo'} title="Thông báo">
+                <span aria-hidden="true">🔔</span>{unread > 0 && <span className="count-badge">{unread > 99 ? '99+' : unread}</span>}
+                <span className="nav-mobile-label">Thông báo</span>
+              </Link>
+              <details className="nav-drop nav-account" data-menu>
+                <summary>{viewer?.profile?.display_name ?? 'Tài khoản'}</summary>
+                <div className="nav-panel right">
+                  <Link href={`/u/${user.id}`}>Hồ sơ công khai</Link>
+                  <Link href="/my">Trang của tôi</Link>
+                  <Link href="/feed">Bảng tin</Link>
+                  <Link href="/my/batches">Nhật ký mẻ</Link>
+                  <Link href="/my/pantry">Tủ nguyên liệu</Link>
+                  <Link href="/my/collections">Bộ sưu tập</Link>
+                  <Link href="/my/favorites">Yêu thích</Link>
+                  {staff && (
+                    <>
+                      <hr />
+                      <Link href="/admin">Kiểm duyệt</Link>
+                      <Link href="/admin/requests">Yêu cầu độc quyền</Link>
+                      <Link href="/admin/premium">Đơn premium</Link>
+                    </>
+                  )}
+                  <hr />
+                  <form action="/auth/signout" method="post">
+                    <button className="linkish" type="submit">Đăng xuất</button>
+                  </form>
+                </div>
+              </details>
+            </>
+          ) : (
+            <Link className="btn small" href="/login">Đăng nhập</Link>
+          )}
+        </div>
+      </nav>
+    </>
   )
 }
 
@@ -83,12 +126,40 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="container">{children}</main>
         <footer className="site">
           <div className="container">
-            Công thức cộng đồng được chia sẻ theo giấy phép{' '}
-            <a href={LICENSE_URL} rel="license">{LICENSE_NAME}</a>. Công thức chưa qua kiểm nghiệm vi sinh hay độ ổn định;
-            hãy đọc kỹ cảnh báo an toàn trước khi làm. Công thức premium dành cho thành viên premium; công thức độc quyền chỉ dùng cá nhân. · <a href="/api/export">Tải toàn bộ dữ liệu (JSON)</a>
-            <br />
-            <Link href="/guide">Hướng dẫn cho người mới</Link> · <Link href="/terms">Điều khoản sử dụng</Link> · <Link href="/developers">Dữ liệu mở và API</Link> · <Link href="/transparency">Minh bạch kiểm duyệt</Link> · <Link href="/governance">Quy chế điều hành</Link> · <Link href="/en" hrefLang="en">English</Link> · <Link href="/privacy">Quyền riêng tư</Link> ·{' '}
-            <a href="https://github.com/trongnhanhd/OpenCometic/blob/main/CONTRIBUTING.md">Đóng góp</a> · <ThemeToggle />
+            <div className="footer-cols">
+              <div>
+                <strong>🌿 OpenCosmetic</strong>
+                <p>
+                  Công thức mỹ phẩm tự làm do cộng đồng chia sẻ theo giấy phép <a href={LICENSE_URL} rel="license">{LICENSE_NAME}</a>.
+                  Công thức chưa qua kiểm nghiệm vi sinh hay độ ổn định: hãy đọc kỹ cảnh báo an toàn trước khi làm.
+                </p>
+                <ThemeToggle />
+              </div>
+              <div>
+                <strong>Khám phá</strong>
+                <Link href="/">Công thức</Link>
+                <Link href="/ingredients">Nguyên liệu</Link>
+                <Link href="/ingredients/check">Kiểm tra kết hợp</Link>
+                <Link href="/suppliers">Nơi mua nguyên liệu</Link>
+                <Link href="/top">Xếp hạng</Link>
+              </div>
+              <div>
+                <strong>Cộng đồng</strong>
+                <Link href="/community">Diễn đàn</Link>
+                <Link href="/guide">Hướng dẫn cho người mới</Link>
+                <Link href="/governance">Quy chế điều hành</Link>
+                <Link href="/transparency">Minh bạch kiểm duyệt</Link>
+                <a href="https://github.com/trongnhanhd/OpenCometic/blob/main/CONTRIBUTING.md">Đóng góp mã nguồn</a>
+              </div>
+              <div>
+                <strong>Dữ liệu và pháp lý</strong>
+                <Link href="/developers">Dữ liệu mở và API</Link>
+                <a href="/api/export">Tải toàn bộ dữ liệu (JSON)</a>
+                <Link href="/terms">Điều khoản sử dụng</Link>
+                <Link href="/privacy">Quyền riêng tư</Link>
+                <Link href="/en" hrefLang="en">English</Link>
+              </div>
+            </div>
           </div>
         </footer>
       </body>
