@@ -28,6 +28,7 @@ import { REGION_CODES, regionName, regionVerdict, type LegalRegion, type LegalRo
 import Flash from '@/components/Flash'
 import RecipeReviews, { type MyReview, type RecipeReview, type ReviewSummary } from '@/components/RecipeReviews'
 import BatchCalculator from './BatchCalculator'
+import PhHelper from './PhHelper'
 import { changeStatusAction, forkRecipeAction, setVisibilityAction } from '../editor-actions'
 import { addComment, deleteComment, logMake, moderateComment, proposeWarning, toggleFavorite } from './actions'
 
@@ -447,6 +448,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             <>
               <h2>Thành phần</h2>
               <BatchCalculator slug={r.slug} phases={calcPhases} defaultBatch={r.default_batch_g} prices={myPrices} />
+              {r.contains_water && r.ph_min != null && r.ph_max != null && <PhHelper min={Number(r.ph_min)} max={Number(r.ph_max)} defaultBatch={r.default_batch_g} />}
 
               <h2>Cách làm</h2>
               <ol>{r.steps.map((s) => <li key={s.step_no}>{s.text_vi}</li>)}</ol>

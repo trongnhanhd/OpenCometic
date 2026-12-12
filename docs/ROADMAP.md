@@ -119,7 +119,7 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 | ⬜ | Tính dị ứng hương liệu theo từng chất (EU 2023/1545) thay vì ước tính thận trọng | M | Cần thành phần tinh dầu |
 | ✅ | Vai trò “chuyên gia thẩm định”: duyệt chuyên môn tách khỏi kiểm duyệt cộng đồng, ghi tên người thẩm định trên công thức | M | Migration `20261212170000_experts_transparency.sql`: `profiles.expert_title` (quản trị viên cấp ở `/admin`), `recipe_endorsements` |
 | ✅ | Nhật ký mẻ chi tiết: pH đo được, theo dõi sau 1/4/12 tuần (tách lớp, mùi, màu, mốc); tổng hợp thành dữ liệu độ ổn định cộng đồng | L | Bảng `make_checks`, view `recipe_stability`, trang `/my/batches` |
-| 🔜 | Công cụ: ~~ước tính chi phí~~ (bảng giá cá nhân `/my/prices`, chi phí mẻ trên trang công thức), ~~thay thế tương đương~~; còn điều chỉnh pH | L | Migration `20261212180000_prices_appeals.sql` |
+| ✅ | Công cụ: ước tính chi phí (bảng giá cá nhân `/my/prices`), thay thế tương đương, hướng dẫn chỉnh pH từng bước, tủ nguyên liệu `/my/pantry` gợi ý công thức làm được | L | Migration `20261212180000_prices_appeals.sql`, `20261212190000_pantry.sql` |
 | ⬜ | Giao diện và nội dung tiếng Anh | M | Trường `*_en` đã có |
 
 **Hoàn thành khi:** mọi công thức có nước đã xuất bản có ít nhất một nhật ký mẻ theo dõi 4 tuần; toàn bộ chất bảo quản dùng trong công thức đều có giới hạn EU, ASEAN và Việt Nam.
