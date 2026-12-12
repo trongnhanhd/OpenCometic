@@ -1,0 +1,75 @@
+name: Sao lưu cơ sở dữ liệu
+
+# Sao lưu dữ liệu Supabase mỗi ngày (2:00 giờ Việt Nam) và khi bấm chạy tay.
+# Cần 2 khoá bí mật trong Settings → Secrets and variables → Actions:
+#   SUPABASE_DB_URL     chuỗi kết nối Session pooler (IPv4) của Supabase, có mật khẩu cơ sở dữ liệu
+#   BACKUP_PASSPHRASE   mật khẩu mã hoá bản sao lưu (dài, ngẫu nhiên, lưu ở nơi an toàn ngoài GitHub)
+# Thiếu một trong hai thì job bỏ qua, không lỗi. Bản sao lưu được mã hoá AES-256 trước khi tải lên vì repo công khai.
+# Chỉ sao lưu dữ liệu nội dung (schema public và danh mục ảnh), không gồm bảng tài khoản auth.
+# Cấu trúc nằm ở supabase/migrations. Xem docs/BACKUP.md để khôi phục.
+
+on:
+  schedule:
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    name: pg_dump dữ liệu (mã hoá)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Kiểm tra khoá bí mật
+        id: check
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::notice::Chưa cài SUPABASE_DB_URL hoặc BACKUP_PASSPHRASE, bỏ qua sao lưu. Xem docs/BACKUP.md."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Cài pg_dump 17
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-client-17
+          /usr/lib/postgresql/17/bin/pg_dump --version
+
+      - name: Xuất và mã hoá
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          umask 077
+          stamp=$(date -u +%Y%m%dT%H%MZ)
+          echo "STAMP=$stamp" >> "$GITHUB_ENV"
+          /usr/lib/postgresql/17/bin/pg_dump "$SUPABASE_DB_URL" \
+            --data-only --no-owner --no-privileges --format=custom \
+            --schema=public \
+            --table=storage.buckets --table=storage.objects \
+            --file="$RUNNER_TEMP/opencosmetic-$stamp.dump"
+          gpg --batch --yes --pinentry-mode loopback --passphrase-fd 3 \
+            --symmetric --cipher-algo AES256 \
+            --output "opencosmetic-$stamp.dump.gpg" "$RUNNER_TEMP/opencosmetic-$stamp.dump" \
+            3<<< "$BACKUP_PASSPHRASE"
+          rm -f "$RUNNER_TEMP/opencosmetic-$stamp.dump"
+          ls -l "opencosmetic-$stamp.dump.gpg"
+
+      - name: Lưu bản sao lưu (14 ngày)
+        if: steps.check.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: opencosmetic-backup-${{ env.STAMP }}
+          path: opencosmetic-*.dump.gpg
+          retention-days: 14
+          if-no-files-found: error

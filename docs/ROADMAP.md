@@ -46,7 +46,7 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 | ✅ | Trang chính sách quyền riêng tư và điều khoản sử dụng | S | `/privacy`, `/terms` |
 | ✅ | Trang lỗi, trang 404, metadata chia sẻ mạng xã hội, sitemap, robots.txt | S | `app/not-found.tsx`, `app/error.tsx`, `app/sitemap.ts`, `app/robots.ts` |
 | ✅ | Chống spam cơ bản: giới hạn tần suất bình luận (30/giờ), mẻ làm thử (20/ngày), bài và trả lời cộng đồng, đánh giá, báo cáo | M | CAPTCHA khi đăng nhập làm sau (cần khoá Turnstile/hCaptcha) |
-| ⬜ | Sao lưu định kỳ (`pg_dump` qua GitHub Actions) | S | Gói miễn phí không có sao lưu theo thời điểm |
+| ✅ | Sao lưu định kỳ (`pg_dump` qua GitHub Actions) | S | `.github/workflows/backup.yml`: dữ liệu nội dung, không gồm tài khoản, mã hoá AES-256; hướng dẫn `docs/BACKUP.md`; cần cài 2 khoá bí mật |
 
 **Hoàn thành khi:** có địa chỉ công khai, đăng nhập được bằng email thật, ít nhất 8 công thức đã xuất bản, CI xanh, có bản sao lưu đầu tiên.
 
