@@ -2,13 +2,16 @@
 
 import Link from 'next/link'
 import { useEffect } from 'react'
+import { errorText, reportClientError } from '@/lib/report-error'
 
 export default function ErrorPage({ error, retry }: { error: unknown; retry: () => void }) {
-  useEffect(() => {
-    console.error(error)
-  }, [error])
   // Ở bản production, Next.js chỉ gửi mã digest, không lộ thông điệp lỗi phía máy chủ
   const digest = typeof error === 'object' && error && 'digest' in error ? String((error as { digest?: string }).digest ?? '') : ''
+  useEffect(() => {
+    console.error(error)
+    // Lỗi máy chủ đã được ghi qua instrumentation; chỉ gửi lỗi phát sinh trên trình duyệt
+    if (!digest) reportClientError(errorText(error))
+  }, [error, digest])
 
   return (
     <div className="error-page">
