@@ -4,6 +4,7 @@ import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import SkinProfileFields, { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
 import { CONCERN, PREFERENCE, SENSITIVITY, SKIN_TYPE, label } from '@/lib/labels'
+import { verdictClass } from '@/lib/skin'
 import { createSkinProfile, deleteSkinProfile, setDefaultSkinProfile, updateSkinProfile } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -33,6 +34,15 @@ export default async function SkinProfiles() {
     supabase.rpc('skin_profile_limit'),
   ])
   const list = (data ?? []) as SkinProfile[]
+  type Suggest = { recipe_id: string; slug: string; title_vi: string; visibility: string; score: number; verdict: string; matched: string[] }
+  const suggestions = new Map(
+    await Promise.all(
+      list.map(async (p) => {
+        const { data: rows } = await supabase.rpc('suggest_recipes_for_profile', { p_profile: p.id, p_limit: 5 })
+        return [p.id, (rows ?? []) as Suggest[]] as const
+      }),
+    ),
+  )
   const limit = (lim as number | null) ?? (isPremium ? 10 : 1)
   const canAdd = list.length < limit
 
@@ -53,13 +63,32 @@ export default async function SkinProfiles() {
       <Flash />
 
       {list.map((p) => (
-        <details key={p.id} id={`hs-${p.id}`} className="card" style={{ marginBottom: '0.8rem' }}>
+        <details key={p.id} id={`hs-${p.id}`} className="card" open={p.is_default} style={{ marginBottom: '0.8rem' }}>
           <summary>
             <strong>{p.name}</strong>{p.is_default && <span className="badge" style={{ marginLeft: '0.5rem' }}>Mặc định</span>}
             <span className="muted small"> · {label(SKIN_TYPE, p.skin_type)} · {label(SENSITIVITY, p.sensitivity)}
               {p.concerns.length > 0 && <> · {p.concerns.map((c) => label(CONCERN, c)).join(', ')}</>}
             </span>
           </summary>
+          <div style={{ marginTop: '0.6rem' }}>
+            <strong className="small">Công thức gợi ý cho hồ sơ này</strong>
+            {(suggestions.get(p.id) ?? []).length === 0 ? (
+              <p className="muted small" style={{ margin: '0.2rem 0' }}>Chưa có công thức đã xuất bản phù hợp với hồ sơ và ưu tiên này.</p>
+            ) : (
+              <ol className="small" style={{ margin: '0.3rem 0 0.4rem', paddingLeft: '1.3rem' }}>
+                {(suggestions.get(p.id) ?? []).map((x) => (
+                  <li key={x.recipe_id}>
+                    <Link href={`/recipes/${x.slug}#loai-da`}>{x.title_vi}</Link>{x.visibility === 'premium' && <span className="muted"> (premium)</span>}{' '}
+                    <span className={`chip ${verdictClass(x.score)}`}>{x.verdict} · {x.score}</span>
+                    {x.matched.length > 0 && <span className="muted"> · hỗ trợ: {x.matched.map((c) => label(CONCERN, c).toLowerCase()).join(', ')}</span>}
+                  </li>
+                ))}
+              </ol>
+            )}
+            <p className="muted small" style={{ margin: 0 }}>
+              Chấm tự động từ bảng thành phần theo loại da, độ nhạy cảm, vấn đề da và ưu tiên của hồ sơ. <Link href="/about#tuong-thich-da">Cách tính</Link>
+            </p>
+          </div>
           <dl className="meta small" style={{ marginTop: '0.6rem' }}>
             <dt>Ưu tiên</dt><dd>{p.preferences.length ? p.preferences.map((c) => label(PREFERENCE, c)).join(', ') : 'Không'}</dd>
             <dt>Dị ứng đã biết</dt><dd>{p.allergies || 'Không'}</dd>

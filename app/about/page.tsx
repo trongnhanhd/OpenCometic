@@ -18,6 +18,29 @@ export default function About() {
         <li>Cảnh báo nguy hiểm đang chờ duyệt vẫn được hiển thị kèm nhãn, để không giấu rủi ro.</li>
         <li>Mọi lần chuyển trạng thái đều được ghi lại.</li>
       </ul>
+      <h2 id="tuong-thich-da">Độ tương thích với loại da</h2>
+      <p>
+        Mỗi công thức (trừ nhóm chăm sóc tóc và môi) được chấm tự động mức tương thích với da khô, da dầu, da hỗn hợp, da thường
+        và da nhạy cảm bằng cách đọc bảng thành phần:
+      </p>
+      <ol>
+        <li>Mỗi nguyên liệu mang các đặc tính với da: hút ẩm, dầu nhẹ, dầu và bơ giàu dưỡng, khoá ẩm, phục hồi hàng rào da, làm dịu,
+          kiểm soát dầu, trị mụn, hút dầu, chống oxy hoá, làm sáng, axit tẩy da chết, retinoid, tinh dầu, hương liệu, chất làm se,
+          chất tẩy rửa… cùng chỉ số gây bít tắc lỗ chân lông (0–5). Nguyên liệu chưa khai báo được suy ra từ chức năng.</li>
+        <li>Mức tác động của một đặc tính tăng theo tỷ lệ % cho tới mức cho tác dụng đầy đủ (ví dụ glycerin 5%, niacinamide 4%,
+          tinh dầu 0,5%). Sản phẩm rửa trôi chỉ tính khoảng một phần ba, trừ chất tẩy rửa và hạt tẩy da chết.</li>
+        <li>Mỗi đặc tính có trọng số cộng hoặc trừ riêng cho từng loại da. Ví dụ bơ giàu dưỡng cộng nhiều cho da khô nhưng trừ với
+          da dầu; tinh dầu và hương liệu trừ mạnh với da nhạy cảm; chất kiểm soát dầu cộng cho da dầu, trừ nhẹ với da khô.</li>
+        <li>Dầu, bơ có chỉ số bít tắc từ 3 trở lên trong sản phẩm lưu trên da bị trừ điểm, nặng nhất với da dầu. Sản phẩm có pH dưới 4
+          bị trừ điểm với da nhạy cảm và da khô.</li>
+        <li>Điểm = 60 + tổng điểm cộng trừ, giới hạn 5–98. Từ 80 là rất phù hợp, 65–79 phù hợp, 50–64 cân nhắc, dưới 50 không khuyến nghị.</li>
+      </ol>
+      <p>
+        Với hồ sơ da đã lưu, trang <a href="/my/skin">Hồ sơ da</a> gợi ý công thức hợp nhất: điểm loại da được pha thêm điểm da nhạy cảm
+        theo mức độ nhạy cảm, cộng điểm khi công thức hỗ trợ vấn đề da của bạn, và loại các công thức trái ưu tiên (không hương liệu,
+        không tinh dầu, thuần chay, không dầu hạt) hoặc có retinoid khi bạn đang mang thai, cho con bú. Kết quả là gợi ý tham khảo,
+        không thay thế việc thử trên một vùng da nhỏ.
+      </p>
       <h2>Giấy phép</h2>
       <p>
         Công thức và cảnh báo được chia sẻ theo <a href={LICENSE_URL} rel="license">Creative Commons Ghi công – Chia sẻ tương tự 4.0 (CC BY-SA 4.0)</a>.

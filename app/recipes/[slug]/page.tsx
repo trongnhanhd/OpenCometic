@@ -4,9 +4,11 @@ import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe } from '@/lib/recipes'
 import {
-  CATEGORY, COST, DIFFICULTY, EXCLUSIVE_LICENSE_NAME, LICENSE_NAME, LICENSE_URL, PREMIUM_LICENSE_NAME, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, WARNING_CATEGORY, label,
+  CATEGORY, COST, DIFFICULTY, EXCLUSIVE_LICENSE_NAME, LICENSE_NAME, LICENSE_URL, PREMIUM_LICENSE_NAME, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, SKIN_TYPE, WARNING_CATEGORY, label,
 } from '@/lib/labels'
 import Warnings from '@/components/Warnings'
+import SkinCompat from '@/components/SkinCompat'
+import type { SkinScore } from '@/lib/skin'
 import { REGION_CODES, regionName, regionVerdict, type LegalRegion, type LegalRow } from '@/lib/legal'
 import Flash from '@/components/Flash'
 import BatchCalculator from './BatchCalculator'
@@ -58,11 +60,12 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const isPremiumRecipe = r.visibility === 'premium'
   /** Công thức premium mà người xem chưa có gói: chỉ hiện phần giới thiệu */
   const locked = isPremiumRecipe && !isPremium && !isAuthor
-  const [{ data: checks }, { data: premiumChecks }] = await Promise.all([
+  const [{ data: checks }, { data: premiumChecks }, { data: skinData }] = await Promise.all([
     showChecks ? supabase.rpc('validate_recipe', { p_recipe_id: r.id }) : Promise.resolve({ data: [] }),
     isPremiumRecipe && (isAuthor || isStaff) && !published && !archived
       ? supabase.rpc('premium_check', { p_recipe_id: r.id })
       : Promise.resolve({ data: [] }),
+    supabase.rpc('recipe_skin_scores', { p_recipe_id: r.id }),
   ])
   // Tuân thủ pháp lý: khu vực người xem chọn (mặc định là khu vực tác giả xác nhận, hoặc Việt Nam)
   const picked = [sp.kv ?? []].flat().filter((c) => REGION_CODES.includes(c))
@@ -256,6 +259,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             </div>
           )}
 
+          <SkinCompat scores={(skinData ?? []) as SkinScore[]} declared={r.skin_types.filter((x) => x in SKIN_TYPE)} />
+
           {locked ? (
             <div className="card paywall">
               <h2 style={{ marginTop: 0 }}>Công thức chi tiết dành cho thành viên premium</h2>
@@ -352,7 +357,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               {r.storage_vi && <><dt>Bảo quản</dt><dd>{r.storage_vi}</dd></>}
               {r.active_time_min != null && <><dt>Thời gian làm</dt><dd>~{r.active_time_min} phút</dd></>}
               {r.cost_tier && <><dt>Chi phí</dt><dd>{label(COST, r.cost_tier)}</dd></>}
-              {r.skin_types.length > 0 && <><dt>Phù hợp</dt><dd>{r.skin_types.map((s) => label(SKIN, s)).join(', ')}</dd></>}
+              {r.skin_types.length > 0 && <><dt>Tác giả đề xuất</dt><dd>{r.skin_types.map((s) => label(SKIN, s)).join(', ')}</dd></>}
               <dt>Thuần chay</dt><dd>{r.is_vegan ? 'Có' : 'Không'}</dd>
               <dt>Tác giả</dt><dd>{r.author_display}</dd>
               <dt>Phiên bản</dt><dd>{r.version}</dd>
