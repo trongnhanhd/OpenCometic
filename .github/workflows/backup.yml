@@ -49,12 +49,17 @@ jobs:
       - name: Kiểm tra định dạng chuỗi kết nối
         if: steps.check.outputs.skip != 'true'
         run: |
-          # Không in giá trị: chỉ báo đúng / sai định dạng
-          re='^postgres(ql)?://postgres\.[a-z0-9]+:[A-Za-z0-9._~-]+@[a-z0-9.-]+\.pooler\.supabase\.com:(5432|6543)/postgres$'
-          if [[ ! "$SUPABASE_DB_URL" =~ $re ]]; then
-            echo "::error::SUPABASE_DB_URL sai định dạng. Dạng đúng: postgresql://postgres.<mã dự án>:<mật khẩu chỉ chữ và số>@aws-0-<vùng>.pooler.supabase.com:5432/postgres"
-            exit 1
-          fi
+          # Không bao giờ in giá trị: chỉ báo phần nào sai
+          url="$(printf '%s' "$SUPABASE_DB_URL" | tr -d '[:space:]')"
+          ok=true
+          [[ "$url" =~ ^postgres(ql)?:// ]] || { echo "::error::Phải bắt đầu bằng postgresql://"; ok=false; }
+          [[ "$url" =~ ://postgres\.[a-z0-9]+: ]] || { echo "::error::Sau postgresql:// phải là postgres.<mã dự án> rồi dấu hai chấm"; ok=false; }
+          [[ "$(printf '%s' "$url" | grep -o '@' | wc -l)" -eq 1 ]] || { echo "::error::Phải có đúng một dấu @ (mật khẩu không được chứa @)"; ok=false; }
+          [[ "$url" =~ :[A-Za-z0-9._~-]+@ ]] || { echo "::error::Mật khẩu chỉ gồm chữ không dấu và số, nằm giữa dấu : và @"; ok=false; }
+          [[ "$url" =~ @aws-[0-9]-[a-z0-9-]+\.pooler\.supabase\.com: ]] || { echo "::error::Sau @ phải là aws-0-<vùng>.pooler.supabase.com"; ok=false; }
+          [[ "$url" =~ :(5432|6543)/postgres$ ]] || { echo "::error::Phải kết thúc bằng :5432/postgres"; ok=false; }
+          [[ "$url" =~ \[|\]|\<|\> ]] && { echo "::error::Bỏ các dấu [ ] hoặc < > quanh mật khẩu"; ok=false; }
+          $ok || exit 1
 
       - name: Xuất và mã hoá
         if: steps.check.outputs.skip != 'true'
@@ -64,7 +69,8 @@ jobs:
           stamp=$(date -u +%Y%m%dT%H%MZ)
           echo "STAMP=$stamp" >> "$GITHUB_ENV"
           # Lỗi của pg_dump có thể chứa một phần chuỗi kết nối: che mọi giá trị trong ngoặc kép trước khi in
-          if ! /usr/lib/postgresql/17/bin/pg_dump "$SUPABASE_DB_URL" \
+          url="$(printf '%s' "$SUPABASE_DB_URL" | tr -d '[:space:]')"
+          if ! /usr/lib/postgresql/17/bin/pg_dump "$url" \
               --data-only --no-owner --no-privileges --format=custom \
               --schema=public \
               --table=storage.buckets --table=storage.objects \
