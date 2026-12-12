@@ -71,9 +71,9 @@ jobs:
           echo "STAMP=$stamp" >> "$GITHUB_ENV"
           # Lỗi của pg_dump có thể chứa một phần chuỗi kết nối: che mọi giá trị trong ngoặc kép trước khi in
           url="$(printf '%s' "$SUPABASE_DB_URL" | tr -d '[:space:]')"
+          # Dùng --table thay vì --schema: khi có --table, pg_dump bỏ qua --schema
           if ! /usr/lib/postgresql/17/bin/pg_dump "$url" \
               --data-only --no-owner --no-privileges --format=custom \
-              # Dùng --table thay vì --schema: khi có --table, pg_dump bỏ qua --schema
               --table='public.*' \
               --table=storage.buckets --table=storage.objects \
               --file="$RUNNER_TEMP/opencosmetic-$stamp.dump" 2> "$RUNNER_TEMP/err.txt"; then
