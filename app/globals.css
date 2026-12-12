@@ -263,3 +263,4 @@ form.helpful { display: inline; margin: 0; }
 .photo-missing { aspect-ratio: 1; display: grid; place-items: center; }
 pre.code { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem 1rem; overflow-x: auto; }
 .badge.endorsed { background: #dcfce7; color: #166534; border-color: #86efac; text-decoration: none; }
+form.card fieldset.row-actions { display: flex; flex-wrap: wrap; border: 0; padding: 0; }
