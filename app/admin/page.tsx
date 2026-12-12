@@ -79,6 +79,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <h1>Kiểm duyệt</h1>
       <p className="small">
         <Link href="/admin/reports">Báo cáo vi phạm{openReports ? ` (${openReports} đang mở)` : ''}</Link> ·{' '}
+        <Link href="/admin/guides">Hướng dẫn nguyên liệu</Link> ·{' '}
         <Link href="/admin/ingredients">Đề xuất nguyên liệu{pendingProposals || pendingSubs ? ` (${(pendingProposals ?? 0) + (pendingSubs ?? 0)} chờ duyệt)` : ''}</Link> ·{' '}
         {isAdmin && <><Link href="/admin/appeals">Kháng nghị{openAppeals ? ` (${openAppeals} đang chờ)` : ''}</Link> ·{' '}</>}
         {isAdmin && <><Link href="/admin/nominations">Đề cử điều hành viên{openNominations ? ` (${openNominations} đang mở)` : ''}</Link> ·{' '}</>}

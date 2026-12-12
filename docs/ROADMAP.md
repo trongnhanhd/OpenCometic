@@ -141,7 +141,7 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 | ⬜ | Giới hạn ASEAN / Việt Nam, Trung Quốc, Hàn Quốc… cho các chất chỉ có trong danh mục; mở rộng hướng dẫn biên tập riêng | L | |
 | ✅ | Dữ liệu mỹ phẩm chức năng Hàn Quốc: danh mục 45 hoạt chất MFDS (bảng kr_functional_actives, chưa hiển thị trên trang) |
 | ⬜ | Mỹ phẩm chức năng Hàn Quốc: thêm nhóm nhuộm tóc, tẩy lông, da khô / viêm da cơ địa, rạn da; theo dõi bản sửa đổi Phụ lục 4 |
-| ⬜ | Giao diện admin sửa hướng dẫn nguyên liệu; thay các khoảng "theo hướng dẫn biên tập" bằng nguồn đã công bố |
+| 🔜 | ~~Giao diện admin sửa hướng dẫn nguyên liệu~~ (`/admin/guides`, có lịch sử và khôi phục); còn thay các khoảng "theo hướng dẫn biên tập" bằng nguồn đã công bố |
 | ⬜ | Pháp lý: nhập giới hạn chất bảo quản Trung Quốc (STSC Bảng 4) và mức rửa trôi của Hàn Quốc từ văn bản gốc; thêm phụ lục chất cấm / hạn chế |
 | ⬜ | Premium: tự đối soát chuyển khoản (webhook ngân hàng / Casso / SePay) thay cho xác nhận tay; nhắc gia hạn qua email |
 | ✅ | Quy chế điều hành: trang `/governance` (vai trò, kháng nghị, bầu điều hành viên); kháng nghị (`/my/appeals`, `/admin/appeals`); đề cử / tự ứng cử, nhận lời, phiếu công khai 14 ngày, quản trị viên quyết định (`/admin/nominations`) |
