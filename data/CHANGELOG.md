@@ -52,3 +52,7 @@
 ## v2.2.0 – 2026-12-12
 - `catalog/inci_catalog.csv`: thêm 43 chất phổ biến tiếp theo (Open Beauty Facts), thứ hạng 2715–2757; tổng 2757 (1741 popular).
 - `catalog/catalog_guides.csv`: thêm 354 hướng dẫn (tổng 1927): 43 chất mới ở trên và 311 chất đã có trong danh mục, chủ yếu chất hạn chế Phụ lục III (muối TEA/TIPA và amin bậc ba với giới hạn 2,5% cho sản phẩm lưu trên da, amit DEA/DIPA, muối MEA/MIPA/AMP, polyacrylamide, silicone PEG, hợp chất flo và stronti cho răng miệng, sulfit, oxalat, thioglycolat, sulfua tẩy lông), chất bảo quản Phụ lục V (nhóm benzalkonium, alkyl trimethyl ammonium, benzoat, o-phenylphenol, hexamidine, triclosan), retinyl acetate theo Phụ lục III/376. Bỏ qua hương liệu, chất màu, thuốc nhuộm tóc, chất cấm, chất giải phóng formaldehyd, hợp chất thuỷ ngân, borat.
+
+## v2.3.0 – 2026-12-12
+- `catalog/inci_catalog.csv`: thêm 15 chất phổ biến tiếp theo (Open Beauty Facts), thứ hạng 2758–2772; tổng 2772 (1756 popular).
+- `catalog/catalog_guides.csv`: thêm 71 hướng dẫn (tổng 1998): muối kẽm tan theo Phụ lục III/24 (sửa đổi (EU) 2026/909, tối đa 1% tính theo Zn), kẽm phenolsulfonat (III/25), nhôm zirconi chống mồ hôi (III/50), flo amin cho răng miệng, amoniac (III/4), amit DEA/DIPA, chiết xuất và nước cất thông/bách/linh sam (chỉ số peroxide dưới 10 mmol/L), cùng chiết xuất, nước cất thực vật và chất phổ biến còn lại. Bỏ qua chất có tên trong Phụ lục II (borat, zirconi dioxit, copolymer styrene/acrylat natri), hương liệu, chất màu, thuốc nhuộm tóc.
