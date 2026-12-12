@@ -41,6 +41,12 @@ export default function About() {
         không tinh dầu, thuần chay, không dầu hạt) hoặc có retinoid khi bạn đang mang thai, cho con bú. Kết quả là gợi ý tham khảo,
         không thay thế việc thử trên một vùng da nhỏ.
       </p>
+      <p>
+        Trên mỗi trang công thức, ô <strong>Hợp với da bạn?</strong> chấm công thức theo hồ sơ da bạn chọn và chỉ ra điểm xung đột:
+        trái ưu tiên, thành phần trùng với dị ứng bạn đã ghi, retinoid khi mang thai hoặc cho con bú (có xung đột thì tối đa 40 điểm).
+        Sau khi dùng thử, bạn ghi nhận công thức hợp, bình thường hay không hợp với từng hồ sơ; các ghi nhận được tổng hợp ẩn danh
+        theo loại da bên cạnh điểm tự động, ghi chú kèm theo chỉ bạn xem được.
+      </p>
       <h2>Giấy phép</h2>
       <p>
         Công thức và cảnh báo được chia sẻ theo <a href={LICENSE_URL} rel="license">Creative Commons Ghi công – Chia sẻ tương tự 4.0 (CC BY-SA 4.0)</a>.

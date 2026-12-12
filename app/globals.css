@@ -164,3 +164,10 @@ details.legal-region summary { cursor: pointer; }
   .fit-verdict { grid-column: 1 / -1; }
   .fit-reasons { margin-left: 0; }
 }
+.profile-fit { margin: 0.8rem 0 1rem; }
+.profile-fit h3 { margin: 0 0 0.4rem; }
+.fit-big { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fit-big.fit-high { color: #2e7d4f; } .fit-big.fit-good { color: #4d7f36; } .fit-big.fit-mid { color: #9a7400; } .fit-big.fit-low { color: var(--danger); }
+.ok-text { color: #2e6b45; } .error-text { color: var(--danger); }
+.fit-users { margin: 0.2rem 0 0.2rem 8.1rem; }
+@media (max-width: 560px) { .fit-users { margin-left: 0; } }
