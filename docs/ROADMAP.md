@@ -59,7 +59,7 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 | | Hạng mục | Cỡ | Ghi chú |
 |---|---|---|---|
 | ✅ | Thư viện nguyên liệu: trang xem từng nguyên liệu (công dụng, liều thường dùng, giới hạn, cảnh báo, công thức đang dùng) | M | `/ingredients`, `/ingredients/[id]`; tên nguyên liệu trên trang công thức nối sang |
-| ⬜ | Thành viên đề xuất nguyên liệu mới, admin duyệt; giao diện quản lý giới hạn pháp lý | M | Hiện chỉ sửa qua Table Editor |
+| ✅ | Thành viên đề xuất nguyên liệu mới, điều hành viên duyệt (thêm thẳng vào thư viện) hoặc từ chối kèm lý do | M | `/ingredients/propose`, `/admin/ingredients`, `review_ingredient_proposal`; giới hạn pháp lý vẫn sửa qua Table Editor |
 | ✅ | Quy trình “cần sửa”: người tạo thấy ghi chú duyệt, sửa và gửi lại cảnh báo / công thức | S | `recipe_review_notes`, trang `/my`, ghi chú trên trang công thức |
 | ✅ | Thông báo trong trang: công thức / cảnh báo / bài / đánh giá được duyệt, trả về, ẩn; bình luận, trả lời, đánh giá mới; báo cáo đã xử lý | M | Migration `20261212120000_notifications_profiles.sql`, trang `/notifications`; email làm khi có SMTP riêng |
 | ✅ | Hồ sơ công khai: công thức đã đăng, mẻ đã làm, số đánh giá, huy hiệu đóng góp, giới thiệu ngắn | M | `/u/[id]`, cột `profiles.bio`; tên thành viên trên trang công thức, cộng đồng, nguyên liệu dẫn tới hồ sơ |
@@ -83,9 +83,9 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 | ✅ | Đánh giá công thức chi tiết: sao kèm nhận xét và tiêu chí (dễ làm, cảm giác trên da/tóc, độ ổn định sau vài tuần), lọc theo loại da của người đánh giá | M | Migration `20261212100000_recipe_reviews_favorites.sql`, `components/RecipeReviews.tsx` |
 | ✅ | Đánh giá nguyên liệu: sao và nhận xét về chất lượng, mùi, độ dễ dùng, nơi mua; điểm trung bình hiện trên trang nguyên liệu | M | Migration `20261212090000_ingredient_reviews.sql`, view `ingredient_review_stats` |
 | ⬜ | Chia sẻ nguyên liệu: liên kết, nút chia sẻ, thành viên gợi ý nguyên liệu thay thế tương đương | S | |
-| ⬜ | Đánh dấu nhận xét hữu ích, sắp xếp nhận xét theo độ hữu ích | S | |
+| ✅ | Đánh dấu nhận xét hữu ích, sắp xếp nhận xét theo độ hữu ích | S | Bảng `review_votes`, hàm `helpful_counts` |
 | ✅ | Chống gian lận đánh giá: chỉ người đã đăng nhập, một đánh giá mỗi người, ưu tiên người đã ghi “đã làm thử” | S | Nhãn “Đã làm thử”, xếp trước; điều hành viên ẩn đánh giá (`moderate_rating`), đánh giá bị ẩn không tính điểm |
-| ⬜ | Bảng xếp hạng: công thức được đánh giá cao, nguyên liệu được dùng và ưa chuộng nhất | S | Dựa trên `recipe_stats` và view mới cho nguyên liệu |
+| ✅ | Bảng xếp hạng: công thức được đánh giá cao, làm thử nhiều, nguyên liệu được dùng và ưa chuộng nhất | S | `/top`, view `ingredient_usage` |
 
 **Hoàn thành khi:** có ít nhất 20 công thức do thành viên đăng được xuất bản, thời gian duyệt trung bình dưới 72 giờ, ít nhất 3 điều hành viên hoạt động, ít nhất 10 nguyên liệu có đánh giá của thành viên.
 

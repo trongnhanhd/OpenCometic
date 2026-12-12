@@ -7,6 +7,7 @@ import { loadForkTree, loadRecipe } from '@/lib/recipes'
 import ForkTree from '@/components/ForkTree'
 import ShareButtons from '@/components/ShareButtons'
 import ReportButton from '@/components/ReportButton'
+import { loadHelpful } from '@/lib/helpful'
 import { SITE_URL } from '@/lib/supabase/env'
 import {
   CATEGORY, COST, DIFFICULTY, EXCLUSIVE_LICENSE_NAME, LICENSE_NAME, LICENSE_URL, PREMIUM_LICENSE_NAME, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, SKIN_TYPE, WARNING_CATEGORY, label,
@@ -142,6 +143,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   type C = { id: number; body: string; status: string; created_at: string; user_id: string; author: { display_name: string } | null }
   type M = { id: number; batch_g: number | null; note: string | null; made_on: string; author: { display_name: string } | null }
   const reviews = (reviewData ?? []) as unknown as RecipeReview[]
+  const helpful = await loadHelpful(supabase, 'rating', reviews.filter((x) => x.body).map((x) => `${r.id}:${x.user_id}`), user?.id ?? null)
   const makers = new Set(((makerData ?? []) as { user_id: string }[]).map((m) => m.user_id))
   const isFavorite = !!favData
   const ext = (extStats ?? null) as ReviewSummary | null
@@ -577,6 +579,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             avgStars={stats?.rating_count ? Number(stats.avg_stars) : null}
             ratingCount={stats?.rating_count ?? 0}
             filterSkin={sp.rv ?? null}
+            helpful={helpful}
           />
         )}
 
