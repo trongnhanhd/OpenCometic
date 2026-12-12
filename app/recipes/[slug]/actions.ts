@@ -86,3 +86,21 @@ export async function proposeWarning(form: FormData) {
   })
   await back(slug, error ? { err: `Không gửi được đề xuất: ${error.message}` } : { ok: 'Đã gửi đề xuất cảnh báo. Điều hành viên sẽ xem xét.' })
 }
+
+/** Ghi nhận công thức hợp / bình thường / không hợp với một hồ sơ da (verdict rỗng: xoá ghi nhận). */
+export async function setSkinFeedback(form: FormData) {
+  const slug = str(form, 'slug')
+  const profile = str(form, 'profile_id')
+  const { supabase } = await requireUser(slug)
+  const raw = str(form, 'verdict')
+  const verdict = raw === '' ? null : Number(raw)
+  const { error } = await supabase.rpc('set_recipe_skin_feedback', {
+    p_recipe_id: str(form, 'recipe_id'),
+    p_profile_id: profile,
+    p_verdict: verdict,
+    p_note: str(form, 'note') || null,
+  })
+  if (error) await setFlash('err', `Không lưu được ghi nhận: ${error.message}`)
+  revalidatePath(`/recipes/${slug}`)
+  redirect(`/recipes/${slug}?hs=${encodeURIComponent(profile)}#hop-da`)
+}

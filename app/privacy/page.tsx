@@ -12,7 +12,9 @@ export default function Privacy() {
         <li>Nội dung bạn đăng: công thức, bình luận, đánh giá, đánh dấu “đã làm”.</li>
         <li>Nếu bạn đặt công thức độc quyền: hồ sơ da (loại da, vấn đề da, dị ứng, sản phẩm đang dùng, tình trạng mang thai/cho con bú nếu bạn đánh dấu),
           mong muốn về sản phẩm, giá và thời điểm thanh toán; với gói công thức + nguyên liệu và gói sản phẩm thêm tên người nhận, số điện thoại, địa chỉ giao hàng và mã vận đơn. Chúng tôi không lưu số tài khoản hay thông tin thẻ của bạn.</li>
-        <li>Nếu bạn lưu hồ sơ da trong tài khoản: tên hồ sơ, loại da, độ nhạy cảm, vấn đề da, ưu tiên, dị ứng, sản phẩm đang dùng, khí hậu, tình trạng mang thai/cho con bú và ghi chú. Chỉ bạn xem được; bạn tự sửa hoặc xoá bất cứ lúc nào tại trang Hồ sơ da.</li>
+        <li>Nếu bạn lưu hồ sơ da trong tài khoản: tên hồ sơ, loại da, độ nhạy cảm, vấn đề da, ưu tiên, dị ứng, sản phẩm đang dùng, khí hậu, tình trạng mang thai/cho con bú và ghi chú. Chỉ bạn xem được; bạn tự sửa hoặc xoá bất cứ lúc nào tại trang Hồ sơ da.
+          Khi bạn ghi nhận một công thức hợp hay không hợp với hồ sơ da, chúng tôi lưu mức ghi nhận, loại da, độ nhạy cảm và ghi chú của bạn;
+          người khác chỉ thấy số lượng tổng hợp theo loại da, không thấy tên hay ghi chú. Xoá hồ sơ da thì các ghi nhận của hồ sơ đó cũng bị xoá.</li>
         <li>Nếu bạn đăng ký gói premium: gói đã chọn, số tiền, mã chuyển khoản, thời điểm thanh toán và hạn premium. Hạn premium chỉ bạn và ban quản trị xem được.</li>
       </ul>
       <h2>Cách sử dụng</h2>

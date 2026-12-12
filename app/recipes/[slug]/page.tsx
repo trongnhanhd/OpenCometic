@@ -7,7 +7,8 @@ import {
   CATEGORY, COST, DIFFICULTY, EXCLUSIVE_LICENSE_NAME, LICENSE_NAME, LICENSE_URL, PREMIUM_LICENSE_NAME, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, SKIN_TYPE, WARNING_CATEGORY, label,
 } from '@/lib/labels'
 import Warnings from '@/components/Warnings'
-import SkinCompat from '@/components/SkinCompat'
+import SkinCompat, { type FeedbackSummary } from '@/components/SkinCompat'
+import ProfileFit, { type Fit, type MyFeedback } from '@/components/ProfileFit'
 import type { SkinScore } from '@/lib/skin'
 import { REGION_CODES, regionName, regionVerdict, type LegalRegion, type LegalRow } from '@/lib/legal'
 import Flash from '@/components/Flash'
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return data ? { title: data.title_vi, description: data.description_vi ?? undefined } : { title: 'Không tìm thấy' }
 }
 
-export default async function RecipePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ kv?: string | string[] }> }) {
+export default async function RecipePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ kv?: string | string[]; hs?: string }> }) {
   const { slug } = await params
   const sp = await searchParams
   const { supabase, user, isStaff, isPremium } = await getViewer()
@@ -60,13 +61,27 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const isPremiumRecipe = r.visibility === 'premium'
   /** Công thức premium mà người xem chưa có gói: chỉ hiện phần giới thiệu */
   const locked = isPremiumRecipe && !isPremium && !isAuthor
-  const [{ data: checks }, { data: premiumChecks }, { data: skinData }] = await Promise.all([
+  const [{ data: checks }, { data: premiumChecks }, { data: skinData }, { data: fbSummary }, { data: myProfiles }] = await Promise.all([
     showChecks ? supabase.rpc('validate_recipe', { p_recipe_id: r.id }) : Promise.resolve({ data: [] }),
     isPremiumRecipe && (isAuthor || isStaff) && !published && !archived
       ? supabase.rpc('premium_check', { p_recipe_id: r.id })
       : Promise.resolve({ data: [] }),
     supabase.rpc('recipe_skin_scores', { p_recipe_id: r.id }),
+    supabase.rpc('recipe_skin_feedback_summary', { p_recipe_id: r.id }),
+    user
+      ? supabase.from('skin_profiles').select('id, name, skin_type, sensitivity, is_default').order('is_default', { ascending: false }).order('created_at')
+      : Promise.resolve({ data: [] }),
   ])
+  // Độ phù hợp với hồ sơ da của người xem
+  const profiles = (myProfiles ?? []) as { id: string; name: string; skin_type: string; sensitivity: string; is_default: boolean }[]
+  const currentProfile = profiles.find((p) => p.id === sp.hs) ?? profiles[0] ?? null
+  const [{ data: fitData }, { data: myFb }] = currentProfile
+    ? await Promise.all([
+        supabase.rpc('profile_recipe_fit', { p_recipe_id: r.id, p_profile_id: currentProfile.id }),
+        supabase.from('recipe_skin_feedback').select('verdict, note, updated_at').eq('recipe_id', r.id).eq('profile_id', currentProfile.id).maybeSingle(),
+      ])
+    : [{ data: null }, { data: null }]
+  const fit = ((fitData ?? []) as Fit[])[0] ?? null
   // Tuân thủ pháp lý: khu vực người xem chọn (mặc định là khu vực tác giả xác nhận, hoặc Việt Nam)
   const picked = [sp.kv ?? []].flat().filter((c) => REGION_CODES.includes(c))
   const viewRegions = picked.length ? picked : r.target_regions?.length ? r.target_regions : ['VN']
@@ -259,7 +274,19 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             </div>
           )}
 
-          <SkinCompat scores={(skinData ?? []) as SkinScore[]} declared={r.skin_types.filter((x) => x in SKIN_TYPE)} />
+          <SkinCompat scores={(skinData ?? []) as SkinScore[]} declared={r.skin_types.filter((x) => x in SKIN_TYPE)} feedback={(fbSummary ?? []) as FeedbackSummary[]} />
+          {((skinData ?? []) as SkinScore[]).length > 0 && (
+            <ProfileFit
+              slug={r.slug}
+              recipeId={r.id}
+              loggedIn={!!user}
+              canFeedback={published || archived}
+              profiles={profiles}
+              current={currentProfile}
+              fit={fit}
+              mine={(myFb ?? null) as MyFeedback | null}
+            />
+          )}
 
           {locked ? (
             <div className="card paywall">
