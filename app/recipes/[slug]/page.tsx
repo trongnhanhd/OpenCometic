@@ -29,6 +29,7 @@ import Flash from '@/components/Flash'
 import RecipeReviews, { type MyReview, type RecipeReview, type ReviewSummary } from '@/components/RecipeReviews'
 import BatchCalculator from './BatchCalculator'
 import PhHelper from './PhHelper'
+import { addToCollection } from '@/app/collections/actions'
 import { changeStatusAction, forkRecipeAction, setVisibilityAction } from '../editor-actions'
 import { addComment, deleteComment, logMake, moderateComment, proposeWarning, toggleFavorite } from './actions'
 
@@ -169,6 +170,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   for (const c of (makeCheckData ?? []) as MakeCheck[]) if (!latestCheck.has(c.make_id)) latestCheck.set(c.make_id, c)
   const makers = new Set(((makerData ?? []) as { user_id: string }[]).map((m) => m.user_id))
   const isFavorite = !!favData
+  const { data: myColData } = user && published ? await supabase.from('collections').select('id, title').eq('user_id', user.id).order('updated_at', { ascending: false }) : { data: [] }
+  const myCols = (myColData ?? []) as { id: number; title: string }[]
   const ext = (extStats ?? null) as ReviewSummary | null
 
   const calcPhases = r.phases.map((p) => ({
@@ -387,6 +390,23 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             <Link href={`/login?next=/recipes/${r.slug}`}>Đăng nhập để lưu công thức yêu thích</Link>
           )}
           {isFavorite && <Link href="/my/favorites">Xem công thức yêu thích</Link>}
+          {user && published && (
+            <details>
+              <summary>Lưu vào bộ sưu tập</summary>
+              <form action={addToCollection} className="card stack small" style={{ maxWidth: '28rem', marginTop: '0.4rem' }}>
+                <input type="hidden" name="slug" value={r.slug} />
+                <input type="hidden" name="recipe_id" value={r.id} />
+                {myCols.length > 0 && (
+                  <select name="collection_id" defaultValue={myCols[0].id}>
+                    {myCols.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
+                  </select>
+                )}
+                <input name="new_title" maxLength={100} placeholder={myCols.length ? 'hoặc tạo bộ mới: tên bộ' : 'Tên bộ sưu tập mới'} required={myCols.length === 0} />
+                <input name="note" maxLength={300} placeholder="Ghi chú (không bắt buộc)" />
+                <button className="btn small-btn" type="submit">Lưu</button>
+              </form>
+            </details>
+          )}
           {user && !isAuthor && published && <ReportButton type="recipe" id={r.id} back={`/recipes/${r.slug}`} label="Báo cáo công thức" />}
         </div>
       )}

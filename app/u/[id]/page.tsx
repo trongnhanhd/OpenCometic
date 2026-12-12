@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { CATEGORY, label } from '@/lib/labels'
 import { fmtTime, forumLabel } from '@/lib/forum'
+import Flash from '@/components/Flash'
+import { toggleFollow } from '@/app/collections/actions'
 
 export const dynamic = 'force-dynamic'
 
@@ -32,6 +34,13 @@ export default async function UserPage({ params }: { params: Promise<Params> }) 
   if (!r?.profile) notFound()
   const { supabase, user, profile: p } = r
 
+  const [{ data: followers }, { data: following }, { data: pubCols }] = await Promise.all([
+    supabase.rpc('follower_count', { p_author: p.id }),
+    user && user.id !== p.id ? supabase.from('author_follows').select('author_id').eq('author_id', p.id).maybeSingle() : Promise.resolve({ data: null }),
+    supabase.from('collections').select('id, title').eq('user_id', p.id).eq('is_public', true).order('updated_at', { ascending: false }).limit(20),
+  ])
+  const isFollowing = !!following
+  const collections = (pubCols ?? []) as { id: number; title: string }[]
   const [recipes, posts, makes, reviews, ingReviews, comments, endorsed] = await Promise.all([
     supabase.from('recipes').select('id, slug, title_vi, category, updated_at').eq('author_id', p.id).eq('status', 'published').eq('visibility', 'public').order('updated_at', { ascending: false }).limit(50),
     supabase.from('forum_posts').select('id, title, category, created_at, reply_count').eq('author_id', p.id).eq('status', 'visible').order('created_at', { ascending: false }).limit(10),
@@ -71,8 +80,19 @@ export default async function UserPage({ params }: { params: Promise<Params> }) 
         {ROLE[p.role] && <><span className="chip">{ROLE[p.role]}</span> · </>}
         {p.expert_title && <><span className="chip">Chuyên gia: {p.expert_title}</span> · </>}
         Tham gia {new Date(p.created_at).toLocaleDateString('vi-VN')}
+        {' · '}{(followers as number | null) ?? 0} người theo dõi
         {user?.id === p.id && <> · <Link href="/my#gioi-thieu">Sửa giới thiệu</Link></>}
       </p>
+      <Flash />
+      {user && user.id !== p.id && (
+        <form action={toggleFollow} style={{ margin: '0.3rem 0' }}>
+          <input type="hidden" name="author_id" value={p.id} />
+          <input type="hidden" name="on" value={isFollowing ? '0' : '1'} />
+          <input type="hidden" name="back" value={`/u/${p.id}`} />
+          <button className={isFollowing ? 'btn secondary small' : 'btn small'} type="submit">{isFollowing ? 'Đang theo dõi ✓' : '+ Theo dõi'}</button>
+        </form>
+      )}
+      {!user && <p className="small"><Link href={`/login?next=/u/${p.id}`}>Đăng nhập</Link> để theo dõi và nhận thông báo khi có công thức mới.</p>}
       {p.bio && <p className="prewrap">{p.bio}</p>}
       {badges.length > 0 && <div className="chips">{badges.map((b) => <span key={b} className="chip">{b}</span>)}</div>}
       <div className="profile-stats">
@@ -102,6 +122,13 @@ export default async function UserPage({ params }: { params: Promise<Params> }) 
               ))}
             </ul>
           )}
+        </>
+      )}
+
+      {collections.length > 0 && (
+        <>
+          <h2>Bộ sưu tập</h2>
+          <ul>{collections.map((c) => <li key={c.id}><Link href={`/collections/${c.id}`}>{c.title}</Link></li>)}</ul>
         </>
       )}
 
