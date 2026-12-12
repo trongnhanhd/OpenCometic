@@ -43,7 +43,7 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 | ✅ | Sửa lỗi sau review 11/12: giới hạn cộng dồn, hệ bảo quản phổ rộng, chặn ghi tắt qua API, kiểm tra lại khi xuất bản, đề xuất cảnh báo của thành viên, cấm tự duyệt/tự xuất bản, open redirect | M | Migration `20261211020000_review_fixes.sql` |
 | ✅ | GitHub Actions: kiểm tra kiểu, build, kiểm thử SQL, `build_seed.py` cho mỗi PR | S | `.github/workflows/ci.yml` |
 | ⬜ | Duyệt nội dung mẫu: đọc 23 cảnh báo, đối chiếu bản ASEAN Annex VI mới nhất, xuất bản 8 công thức | M | Việc chuyên môn của quản trị viên |
-| ⬜ | Trang chính sách quyền riêng tư và điều khoản sử dụng | S | Cần trước khi mở đăng ký rộng |
+| ✅ | Trang chính sách quyền riêng tư và điều khoản sử dụng | S | `/privacy`, `/terms` |
 | ✅ | Trang lỗi, trang 404, metadata chia sẻ mạng xã hội, sitemap, robots.txt | S | `app/not-found.tsx`, `app/error.tsx`, `app/sitemap.ts`, `app/robots.ts` |
 | ⬜ | Chống spam cơ bản: CAPTCHA khi đăng nhập (Turnstile/hCaptcha), giới hạn tần suất bình luận | M | |
 | ⬜ | Sao lưu định kỳ (`pg_dump` qua GitHub Actions) | S | Gói miễn phí không có sao lưu theo thời điểm |
@@ -69,7 +69,7 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 | ✅ | Phiên bản mới qua bản sao: bản cũ được lưu trữ, vẫn xem được, trỏ tới bản mới | – | `fork_recipe`, cột `forked_from`, `superseded_by` |
 | ✅ | So sánh thay đổi giữa các phiên bản và với bản gốc | S | `/recipes/[slug]/compare`, `lib/compare.ts` |
 | ✅ | Tìm kiếm không dấu (“duong am” ra “dưỡng ẩm”) trên trang chủ, thư viện nguyên liệu, cộng đồng; lọc theo loại da | M | Hàm `vn_fold`, cột `search_plain`; lọc nguyên liệu có / không có làm sau |
-| ⬜ | Hướng dẫn cho người mới: dụng cụ cơ bản, vệ sinh, đọc pH, bảo quản | S | Nội dung, cũng qua duyệt |
+| ✅ | Hướng dẫn cho người mới: dụng cụ cơ bản, vệ sinh, cân, đo pH, chất bảo quản, thử kích ứng, bảo quản | S | `/guide` |
 
 ### Chia sẻ và đánh giá
 
@@ -102,8 +102,8 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 | ⬜ | Đồng bộ ra repo dữ liệu: mỗi lần xuất bản ghi JSON vào repo `opencosmetic-data` (lịch sử bằng git) | M | GitHub Actions + `/api/export` |
 | ⬜ | Nhận đóng góp ngược: PR vào repo dữ liệu được nhập thành bản nháp chờ duyệt | L | Không bao giờ nhập thẳng thành `published` |
 | ⬜ | Tài liệu API công khai và JSON Schema cho `opencosmetic.recipe` v1 | S | |
-| ⬜ | Xuất CSV / bảng tính, bản in đẹp hơn (nhãn dán chai có INCI) | S | |
-| ⬜ | CONTRIBUTING.md, quy tắc ứng xử, mẫu issue / PR, nhãn “good first issue” | S | |
+| ✅ | Xuất CSV / bảng tính, nhãn dán chai có INCI, ngày làm, hạn dùng | S | `/api/recipes/[slug]/csv`, `/recipes/[slug]/label` |
+| ✅ | CONTRIBUTING.md, quy tắc ứng xử, mẫu issue / PR | S | Nhãn “good first issue” gắn dần trên GitHub |
 
 **Hoàn thành khi:** có người ngoài nhóm gửi PR được chấp nhận vào mã hoặc dữ liệu; dữ liệu được dùng lại ở ít nhất một nơi khác.
 
