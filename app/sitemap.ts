@@ -13,6 +13,7 @@ const STATIC_PAGES: { path: string; priority: number; freq: MetadataRoute.Sitema
   { path: '/top', priority: 0.6, freq: 'daily' },
   { path: '/terms', priority: 0.3, freq: 'yearly' },
   { path: '/developers', priority: 0.4, freq: 'monthly' },
+  { path: '/transparency', priority: 0.3, freq: 'daily' },
   { path: '/premium', priority: 0.6, freq: 'weekly' },
   { path: '/exclusive', priority: 0.5, freq: 'monthly' },
   { path: '/legal', priority: 0.6, freq: 'monthly' },

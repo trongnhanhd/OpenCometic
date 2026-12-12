@@ -11,6 +11,8 @@ import { loadHelpful } from '@/lib/helpful'
 import { CHECK_SELECT, checkSummary, type MakeCheck, type Stability } from '@/lib/batches'
 import { PHOTO_SELECT, signPhotos, type Photo } from '@/lib/photos'
 import { deletePhoto, moderatePhotoAction, uploadPhoto } from './photo-actions'
+import { endorseRecipe, withdrawEndorsement } from './endorse-actions'
+import { ENDORSEMENT_SELECT, type Endorsement } from '@/lib/endorsements'
 import { SITE_URL } from '@/lib/supabase/env'
 import {
   CATEGORY, COST, DIFFICULTY, EXCLUSIVE_LICENSE_NAME, LICENSE_NAME, LICENSE_URL, PREMIUM_LICENSE_NAME, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, SKIN_TYPE, WARNING_CATEGORY, label,
@@ -56,7 +58,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function RecipePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ kv?: string | string[]; hs?: string; rv?: string }> }) {
   const { slug } = await params
   const sp = await searchParams
-  const { supabase, user, isStaff, isPremium } = await getViewer()
+  const { supabase, user, profile, isStaff, isAdmin, isPremium } = await getViewer()
   const r = await loadRecipe(supabase, slug)
   if (!r) notFound()
 
@@ -156,6 +158,9 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const { data: photoData } = await supabase.from('recipe_photos').select(PHOTO_SELECT).eq('recipe_id', r.id).order('created_at', { ascending: false }).limit(60)
   const photos = (photoData ?? []) as unknown as Photo[]
   const photoUrls = await signPhotos(supabase, photos.map((p) => p.path))
+  const { data: endData } = await supabase.from('recipe_endorsements').select(ENDORSEMENT_SELECT).eq('recipe_id', r.id).order('created_at')
+  const endorsements = (endData ?? []) as unknown as Endorsement[]
+  const canEndorse = !!profile?.expert_title && published && r.author_id !== user?.id && !endorsements.some((e) => e.expert_id === user?.id)
   const myMakes = user ? makeList.filter((m) => m.user_id === user.id) : []
   const latestCheck = new Map<number, MakeCheck>()
   for (const c of (makeCheckData ?? []) as MakeCheck[]) if (!latestCheck.has(c.make_id)) latestCheck.set(c.make_id, c)
@@ -336,6 +341,11 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       {r.visibility === 'exclusive' && <p><span className="badge">Công thức độc quyền</span></p>}
       {isPremiumRecipe && <p><span className="badge premium">Premium</span></p>}
       <h1>{r.title_vi}</h1>
+      {endorsements.length > 0 && (
+        <p style={{ margin: '0 0 0.3rem' }}>
+          <a href="#tham-dinh" className="badge endorsed">✓ Đã thẩm định bởi {endorsements.length} chuyên gia</a>
+        </p>
+      )}
       {r.title_en && <div className="muted">{r.title_en}</div>}
       {r.origin && (
         <div className="muted small">
@@ -563,6 +573,46 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       </div>
 
       {forkTree && <ForkTree tree={forkTree} currentId={r.id} currentSlug={r.slug} />}
+
+      {(endorsements.length > 0 || canEndorse) && (
+        <section id="tham-dinh">
+          <h2>Thẩm định chuyên môn</h2>
+          <p className="small muted">
+            Chuyên gia (dược sĩ, kỹ sư hoá mỹ phẩm…) do ban quản trị xác minh đọc công thức và ghi nhận xét. Thẩm định không thay cho kiểm nghiệm
+            vi sinh hay độ ổn định.
+          </p>
+          <ul className="forum-list">
+            {endorsements.map((e) => (
+              <li key={e.id} className="card">
+                <strong><UserLink id={e.expert_id} name={e.expert?.display_name} /></strong>
+                {e.expert?.expert_title && <span className="chip">{e.expert.expert_title}</span>}
+                <span className="small muted"> · phiên bản {e.version} · {new Date(e.created_at).toLocaleDateString('vi-VN')}</span>
+                {e.version !== r.version && <span className="small muted"> (công thức đã sửa sau khi thẩm định)</span>}
+                <div className="prewrap small">{e.note}</div>
+                {(e.expert_id === user?.id || isAdmin) && (
+                  <form action={withdrawEndorsement}>
+                    <input type="hidden" name="slug" value={r.slug} />
+                    <input type="hidden" name="id" value={e.id} />
+                    <button className="btn secondary small-btn" type="submit">{e.expert_id === user?.id ? 'Rút lại thẩm định' : 'Gỡ thẩm định'}</button>
+                  </form>
+                )}
+              </li>
+            ))}
+          </ul>
+          {canEndorse && (
+            <details>
+              <summary>Thẩm định công thức này</summary>
+              <form action={endorseRecipe} className="card stack small" style={{ maxWidth: '36rem', marginTop: '0.4rem' }}>
+                <input type="hidden" name="slug" value={r.slug} />
+                <input type="hidden" name="recipe_id" value={r.id} />
+                <textarea name="note" required minLength={20} maxLength={2000} rows={4}
+                  placeholder="Nhận xét: tỉ lệ, hệ bảo quản, pH, độ an toàn, điều kiện dùng; điểm cần lưu ý." />
+                <button className="btn" type="submit">Ghi nhận thẩm định</button>
+              </form>
+            </details>
+          )}
+        </section>
+      )}
 
       {(photos.length > 0 || (published && user)) && (
         <section id="anh">

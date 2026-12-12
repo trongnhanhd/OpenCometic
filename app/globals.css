@@ -232,7 +232,7 @@ details.report form { margin-top: 0.4rem; max-width: 28rem; gap: 0.5rem; }
 .notif-list { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
 .notif.unread { border-left: 4px solid var(--accent); }
 .notif-title { font-weight: 600; text-align: left; }
-.badge { display: inline-block; min-width: 1.2em; padding: 0 0.35em; border-radius: 999px; background: #c0392b; color: #fff; font-size: 0.75em; line-height: 1.5; text-align: center; margin-left: 0.2em; }
+.count-badge { display: inline-block; min-width: 1.2em; padding: 0 0.35em; border-radius: 999px; background: #c0392b; color: #fff; font-size: 0.75em; line-height: 1.5; text-align: center; margin-left: 0.2em; }
 .profile-stats { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.8rem 0; }
 .profile-stats .card { padding: 0.5rem 0.8rem; margin: 0; }
 .profile-stats strong { display: block; font-size: 1.3em; }
@@ -262,3 +262,4 @@ form.helpful { display: inline; margin: 0; }
 .photo.pending { opacity: 0.75; border-style: dashed; }
 .photo-missing { aspect-ratio: 1; display: grid; place-items: center; }
 pre.code { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem 1rem; overflow-x: auto; }
+.badge.endorsed { background: #dcfce7; color: #166534; border-color: #86efac; text-decoration: none; }

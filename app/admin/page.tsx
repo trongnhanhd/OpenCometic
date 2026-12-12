@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import { RECIPE_STATUS, SEVERITY, WARNING_CATEGORY, WARNING_STATUS, label } from '@/lib/labels'
-import { reviewWarning, setRecipeStatus, setRole } from './actions'
+import { reviewWarning, setExpert, setRecipeStatus, setRole } from './actions'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Kiểm duyệt' }
@@ -45,7 +45,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       .order('created_at', { ascending: false })
       .limit(25),
     supabase.from('ingredients').select('id, name_vi'),
-    isAdmin ? supabase.from('profiles').select('id, display_name, role, created_at').order('created_at') : Promise.resolve({ data: [] }),
+    isAdmin ? supabase.from('profiles').select('id, display_name, role, created_at, expert_title').order('created_at') : Promise.resolve({ data: [] }),
   ])
 
   // Một lần gọi cho mọi công thức chưa xuất bản (thay vì một lần cho mỗi công thức)
@@ -169,7 +169,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <>
           <h2 id="thanh-vien">Thành viên và vai trò</h2>
           <table>
-            <thead><tr><th>Tên hiển thị</th><th>Vai trò</th><th></th></tr></thead>
+            <thead><tr><th>Tên hiển thị</th><th>Vai trò</th><th>Danh hiệu chuyên gia</th></tr></thead>
             <tbody>
               {(profiles ?? []).map((p) => (
                 <tr key={p.id}>
@@ -185,7 +185,13 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                       <button className="btn secondary small" type="submit">Lưu</button>
                     </form>
                   </td>
-                  <td />
+                  <td>
+                    <form action={setExpert} className="row">
+                      <input type="hidden" name="id" value={p.id} />
+                      <input name="expert_title" defaultValue={(p as { expert_title?: string | null }).expert_title ?? ''} maxLength={80} placeholder="Ví dụ: Dược sĩ (để trống = không)" />
+                      <button className="btn secondary small" type="submit">Lưu</button>
+                    </form>
+                  </td>
                 </tr>
               ))}
             </tbody>
