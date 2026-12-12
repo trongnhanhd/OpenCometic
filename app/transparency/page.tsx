@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { createPublicClient } from '@/lib/supabase/server'
 
-export const revalidate = 600
+export const dynamic = 'force-dynamic'
 export const metadata = {
   title: 'Minh bạch kiểm duyệt',
   description: 'Số liệu kiểm duyệt của OpenCosmetic: số quyết định, thời gian duyệt, hàng đợi hiện tại.',
@@ -65,7 +65,7 @@ export default async function TransparencyPage() {
       <h1>Minh bạch kiểm duyệt</h1>
       <p>
         OpenCosmetic công bố số liệu kiểm duyệt để cộng đồng thấy nội dung được xử lý thế nào. Số liệu chỉ là tổng hợp, không nêu tên người duyệt
-        hay nội dung đã bị ẩn. Cập nhật mỗi 10 phút. Xem thêm <Link href="/terms">điều khoản</Link> và{' '}
+        hay nội dung đã bị ẩn. Xem thêm <Link href="/terms">điều khoản</Link> và{' '}
         <Link href="/guide">hướng dẫn</Link>.
       </p>
 
