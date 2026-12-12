@@ -98,7 +98,7 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 | | Hạng mục | Cỡ | Ghi chú |
 |---|---|---|---|
 | ✅ | Phái sinh công thức (fork): sao chép công thức, tự ghi nguồn bản gốc | – | `fork_recipe` |
-| ⬜ | Hiển thị cây phái sinh | S | Dựa trên `forked_from` |
+| ✅ | Hiển thị cây phái sinh: bản gốc, bản phái sinh và phiên bản mới trên trang công thức | S | Dựa trên `forked_from`, RLS quyết định nút nào hiện |
 | ⬜ | Đồng bộ ra repo dữ liệu: mỗi lần xuất bản ghi JSON vào repo `opencosmetic-data` (lịch sử bằng git) | M | GitHub Actions + `/api/export` |
 | ⬜ | Nhận đóng góp ngược: PR vào repo dữ liệu được nhập thành bản nháp chờ duyệt | L | Không bao giờ nhập thẳng thành `published` |
 | ⬜ | Tài liệu API công khai và JSON Schema cho `opencosmetic.recipe` v1 | S | |
