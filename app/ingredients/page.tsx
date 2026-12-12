@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { getViewer } from '@/lib/supabase/server'
+import { plainPattern } from '@/lib/search'
 import { ING_FUNCTION, ING_PHASE, avg, doseRange, fnLabel, type LibraryIngredient, type ReviewStats } from '@/lib/ingredients'
 
 export const dynamic = 'force-dynamic'
@@ -22,8 +23,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
     .eq('status', 'approved')
     .order('name_vi')
   if (q) {
-    const term = `%${q.replace(/[%_,()]/g, ' ')}%`
-    query = query.or(`name_vi.ilike.${term},name_en.ilike.${term},inci_name.ilike.${term}`)
+    query = query.ilike('search_plain', plainPattern(q))
   }
   if (fn) query = query.contains('functions', [fn])
 

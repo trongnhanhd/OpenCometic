@@ -6,11 +6,17 @@ import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
+/** Điểm 1–5 hoặc null (tiêu chí không chấm) */
+const score = (f: FormData, k: string) => {
+  const n = Number(str(f, k))
+  return Number.isInteger(n) && n >= 1 && n <= 5 ? n : null
+}
+const SKIN_TYPES = ['dry', 'oily', 'combination', 'normal', 'sensitive']
 
-async function back(slug: string, params: { ok: string } | { err: string }): Promise<never> {
+async function back(slug: string, params: { ok: string } | { err: string }, hash = '#cong-dong'): Promise<never> {
   await setFlash('ok' in params ? 'ok' : 'err', 'ok' in params ? params.ok : params.err)
   revalidatePath(`/recipes/${slug}`)
-  redirect(`/recipes/${slug}#cong-dong`)
+  redirect(`/recipes/${slug}${hash}`)
 }
 
 async function requireUser(slug: string) {
@@ -50,12 +56,56 @@ export async function moderateComment(form: FormData) {
 export async function rate(form: FormData) {
   const slug = str(form, 'slug')
   const { supabase, user } = await requireUser(slug)
-  const stars = Number(str(form, 'stars'))
-  if (!(stars >= 1 && stars <= 5)) await back(slug, { err: 'Chọn từ 1 đến 5 sao.' })
-  const { error } = await supabase
-    .from('ratings')
-    .upsert({ recipe_id: str(form, 'recipe_id'), user_id: user.id, stars }, { onConflict: 'recipe_id,user_id' })
-  await back(slug, error ? { err: `Không lưu được đánh giá: ${error.message}` } : { ok: 'Đã lưu đánh giá.' })
+  const recipeId = str(form, 'recipe_id')
+  const stars = score(form, 'stars')
+  if (!stars) await back(slug, { err: 'Chọn từ 1 đến 5 sao.' })
+  const weeks = Number(str(form, 'used_weeks'))
+  const skin = str(form, 'skin_type')
+  const review = {
+    stars: stars!,
+    ease: score(form, 'ease'),
+    feel: score(form, 'feel'),
+    stability: score(form, 'stability'),
+    used_weeks: str(form, 'used_weeks') && Number.isInteger(weeks) && weeks >= 0 && weeks <= 104 ? weeks : null,
+    skin_type: SKIN_TYPES.includes(skin) ? skin : null,
+    body: str(form, 'body').slice(0, 4000) || null,
+  }
+  const { data: mine } = await supabase.from('ratings').select('stars').eq('recipe_id', recipeId).eq('user_id', user.id).maybeSingle()
+  const { error } = mine
+    ? await supabase.from('ratings').update(review).eq('recipe_id', recipeId).eq('user_id', user.id)
+    : await supabase.from('ratings').insert({ ...review, recipe_id: recipeId })
+  await back(slug, error ? { err: `Không lưu được đánh giá: ${error.message}` } : { ok: mine ? 'Đã cập nhật đánh giá.' : 'Cảm ơn bạn đã đánh giá.' }, '#danh-gia')
+}
+
+export async function deleteRating(form: FormData) {
+  const slug = str(form, 'slug')
+  const { supabase, user } = await requireUser(slug)
+  const { error } = await supabase.from('ratings').delete().eq('recipe_id', str(form, 'recipe_id')).eq('user_id', user.id)
+  await back(slug, error ? { err: error.message } : { ok: 'Đã xoá đánh giá của bạn.' }, '#danh-gia')
+}
+
+export async function moderateRating(form: FormData) {
+  const slug = str(form, 'slug')
+  const { supabase } = await requireUser(slug)
+  const { error } = await supabase.rpc('moderate_rating', {
+    p_recipe_id: str(form, 'recipe_id'),
+    p_user_id: str(form, 'user_id'),
+    p_status: str(form, 'status'),
+    p_note: str(form, 'note') || null,
+  })
+  await back(slug, error ? { err: error.message } : { ok: 'Đã cập nhật đánh giá.' }, '#danh-gia')
+}
+
+/** Lưu / bỏ lưu công thức yêu thích */
+export async function toggleFavorite(form: FormData) {
+  const slug = str(form, 'slug')
+  const { supabase, user } = await requireUser(slug)
+  const recipeId = str(form, 'recipe_id')
+  const { error } = str(form, 'on') === '1'
+    ? await supabase.from('recipe_favorites').insert({ recipe_id: recipeId })
+    : await supabase.from('recipe_favorites').delete().eq('recipe_id', recipeId).eq('user_id', user.id)
+  revalidatePath('/my/favorites')
+  await back(slug, error ? { err: `Không lưu được: ${error.message}` } : { ok: str(form, 'on') === '1' ? 'Đã lưu vào công thức yêu thích.' : 'Đã bỏ khỏi công thức yêu thích.' }, '')
 }
 
 export async function logMake(form: FormData) {
