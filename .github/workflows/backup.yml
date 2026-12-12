@@ -46,6 +46,16 @@ jobs:
           sudo apt-get install -y -qq postgresql-client-17
           /usr/lib/postgresql/17/bin/pg_dump --version
 
+      - name: Kiểm tra định dạng chuỗi kết nối
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          # Không in giá trị: chỉ báo đúng / sai định dạng
+          re='^postgres(ql)?://postgres\.[a-z0-9]+:[A-Za-z0-9._~-]+@[a-z0-9.-]+\.pooler\.supabase\.com:(5432|6543)/postgres$'
+          if [[ ! "$SUPABASE_DB_URL" =~ $re ]]; then
+            echo "::error::SUPABASE_DB_URL sai định dạng. Dạng đúng: postgresql://postgres.<mã dự án>:<mật khẩu chỉ chữ và số>@aws-0-<vùng>.pooler.supabase.com:5432/postgres"
+            exit 1
+          fi
+
       - name: Xuất và mã hoá
         if: steps.check.outputs.skip != 'true'
         run: |
@@ -53,11 +63,17 @@ jobs:
           umask 077
           stamp=$(date -u +%Y%m%dT%H%MZ)
           echo "STAMP=$stamp" >> "$GITHUB_ENV"
-          /usr/lib/postgresql/17/bin/pg_dump "$SUPABASE_DB_URL" \
-            --data-only --no-owner --no-privileges --format=custom \
-            --schema=public \
-            --table=storage.buckets --table=storage.objects \
-            --file="$RUNNER_TEMP/opencosmetic-$stamp.dump"
+          # Lỗi của pg_dump có thể chứa một phần chuỗi kết nối: che mọi giá trị trong ngoặc kép trước khi in
+          if ! /usr/lib/postgresql/17/bin/pg_dump "$SUPABASE_DB_URL" \
+              --data-only --no-owner --no-privileges --format=custom \
+              --schema=public \
+              --table=storage.buckets --table=storage.objects \
+              --file="$RUNNER_TEMP/opencosmetic-$stamp.dump" 2> "$RUNNER_TEMP/err.txt"; then
+            sed -E 's/"[^"]*"/"***"/g; s#postgres(ql)?://[^ ]*#postgresql://***#g' "$RUNNER_TEMP/err.txt" | head -5
+            rm -f "$RUNNER_TEMP/err.txt"
+            exit 1
+          fi
+          rm -f "$RUNNER_TEMP/err.txt"
           gpg --batch --yes --pinentry-mode loopback --passphrase-fd 3 \
             --symmetric --cipher-algo AES256 \
             --output "opencosmetic-$stamp.dump.gpg" "$RUNNER_TEMP/opencosmetic-$stamp.dump" \
