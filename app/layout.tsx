@@ -1,10 +1,12 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 import './globals.css'
 import { getViewer } from '@/lib/supabase/server'
 import { LICENSE_NAME, LICENSE_URL } from '@/lib/labels'
 import { SITE_URL, SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
 import ErrorReporter from '@/components/ErrorReporter'
+import ServiceWorker from '@/components/ServiceWorker'
+import ThemeToggle from '@/components/ThemeToggle'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -12,6 +14,16 @@ export const metadata: Metadata = {
   title: { default: 'OpenCosmetic – Công thức mỹ phẩm nguồn mở', template: '%s · OpenCosmetic' },
   description: 'Cộng đồng chia sẻ công thức mỹ phẩm tự làm, có cảnh báo an toàn được kiểm duyệt. Giấy phép CC BY-SA 4.0.',
 }
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#2f6f5e' },
+    { media: '(prefers-color-scheme: dark)', color: '#121614' },
+  ],
+}
+
+// Đặt chủ đề trước khi vẽ trang để không nháy màu sáng khi người dùng đã chọn chế độ tối
+const THEME_SCRIPT = `try{var t=localStorage.getItem('theme');var r=document.documentElement;if(t==='dark'||t==='light'){r.setAttribute('data-theme',t)}else if(matchMedia('(prefers-color-scheme: dark)').matches){r.classList.add('auto-dark')}}catch(e){}`
 
 async function Nav() {
   // Chưa cấu hình Supabase (vd. lần build đầu): hiện menu tối thiểu
@@ -55,9 +67,13 @@ async function Nav() {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi">
+    <html lang="vi" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <ErrorReporter />
+        <ServiceWorker />
         <header className="site">
           <div className="container">
             <Link href="/" className="brand">🌿 OpenCosmetic</Link>
@@ -72,7 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             hãy đọc kỹ cảnh báo an toàn trước khi làm. Công thức premium dành cho thành viên premium; công thức độc quyền chỉ dùng cá nhân. · <a href="/api/export">Tải toàn bộ dữ liệu (JSON)</a>
             <br />
             <Link href="/guide">Hướng dẫn cho người mới</Link> · <Link href="/terms">Điều khoản sử dụng</Link> · <Link href="/developers">Dữ liệu mở và API</Link> · <Link href="/transparency">Minh bạch kiểm duyệt</Link> · <Link href="/governance">Quy chế điều hành</Link> · <Link href="/en" hrefLang="en">English</Link> · <Link href="/privacy">Quyền riêng tư</Link> ·{' '}
-            <a href="https://github.com/trongnhanhd/OpenCometic/blob/main/CONTRIBUTING.md">Đóng góp</a>
+            <a href="https://github.com/trongnhanhd/OpenCometic/blob/main/CONTRIBUTING.md">Đóng góp</a> · <ThemeToggle />
           </div>
         </footer>
       </body>
