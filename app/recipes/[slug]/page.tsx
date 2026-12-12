@@ -48,7 +48,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: data.title_vi,
     description,
-    alternates: { canonical: `/recipes/${slug}` },
+    alternates: {
+      canonical: `/recipes/${slug}`,
+      // Bản tiếng Anh chỉ có cho công thức mở đang xuất bản
+      languages: shareable && data.visibility === 'public' ? { vi: `/recipes/${slug}`, en: `/en/recipes/${slug}` } : undefined,
+    },
     robots: shareable ? undefined : { index: false, follow: false },
     openGraph: shareable
       ? { type: 'article', siteName: 'OpenCosmetic', locale: 'vi_VN', url: `/recipes/${slug}`, title: data.title_vi, description }
