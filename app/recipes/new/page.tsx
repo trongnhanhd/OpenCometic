@@ -22,7 +22,13 @@ export default async function NewRecipePage({ searchParams }: { searchParams: Pr
   const fromSkin = profile && profile.concerns.some((c) => c !== 'other')
   return (
     <>
-      <h1>Đăng công thức mới</h1>
+      <header className="page-head">
+        <h1>Đăng công thức mới</h1>
+        <p className="lead">
+          Soạn tỷ lệ theo từng pha, kiểm tra tổng 100%, chất bảo quản và pH ngay khi nhập. Công thức được lưu dưới dạng nháp, chỉ bạn và
+          điều hành viên thấy cho tới khi được duyệt.
+        </p>
+      </header>
       {fromSkin ? (
         <p className="notice">
           Bản nháp được điền sẵn từ khung gợi ý cho hồ sơ da <strong>{profile.name}</strong>. Khung chưa được kiểm nghiệm: xem lại tỉ lệ, cảnh báo và
@@ -31,9 +37,9 @@ export default async function NewRecipePage({ searchParams }: { searchParams: Pr
       ) : hs ? (
         <p className="notice">Không tìm thấy hồ sơ da này, hoặc hồ sơ chưa chọn vấn đề da nào. Bạn vẫn có thể soạn từ đầu.</p>
       ) : null}
-      <p className="muted">
-        Công thức được lưu dưới dạng nháp, chỉ bạn và điều hành viên thấy. Khi bấm “Gửi duyệt”, hệ thống tự kiểm tra tổng 100%,
-        chất bảo quản, pH và giới hạn pháp lý EU/ASEAN. Bằng việc đăng, bạn đồng ý chia sẻ công thức theo giấy phép CC BY-SA 4.0.
+      <p className="muted small">
+        Khi bấm “Gửi duyệt”, hệ thống kiểm tra đầy đủ cả giới hạn pháp lý EU/ASEAN. Bằng việc đăng, bạn đồng ý chia sẻ công thức theo giấy
+        phép CC BY-SA 4.0.
       </p>
       <RecipeEditor initial={fromSkin ? skeletonToEditor(profile) : emptyRecipe()} {...options} />
     </>

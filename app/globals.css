@@ -664,3 +664,56 @@ a.chip:hover { border-color: var(--accent); }
   .formula-head { background: none; }
   .hero-stats > div { border-color: #999; }
 }
+
+/* Trình soạn công thức (theo mẫu "Trình soạn thảo") */
+.editor-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 2rem; align-items: start; }
+.editor-side { position: sticky; top: 96px; }
+@media (max-width: 1024px) { .editor-layout { grid-template-columns: minmax(0, 1fr); } .editor-side { position: static; } }
+.editor-steps { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; position: sticky; top: 72px; z-index: 5; background: var(--bg); padding: 0.5rem 0; }
+.editor-steps a { font-size: 0.85rem; text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 0.25rem 0.85rem; }
+.editor-steps a:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 900px) { .editor-steps { top: 60px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .editor-steps a { flex: none; } }
+form.editor fieldset { border-radius: var(--radius-lg); padding: 1.25rem 1.5rem 1.5rem; margin-bottom: 1.25rem; gap: 0.9rem 1.25rem; scroll-margin-top: 140px; }
+form.editor legend { font-family: var(--font-display); font-size: 1.25rem; padding: 0 0.5rem; margin-left: -0.5rem; }
+form.editor label { font-weight: 500; }
+form.editor label input, form.editor label select, form.editor label textarea { font-weight: 400; }
+form.editor .phase { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 0; overflow: hidden; background: var(--card); }
+.phase-head { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding: 0.75rem 1rem; background: var(--surface-low); border-bottom: 1px solid var(--line); }
+.phase-head input { background: var(--surface-lowest); }
+.phase-head input[type=number] { width: 6rem; }
+.phase-table { border: 0; border-radius: 0; }
+.phase-table th { padding: 0.55rem 0.75rem; font-size: 0.78rem; }
+.phase-table td { padding: 0.55rem 0.75rem; vertical-align: middle; }
+.phase-table select { max-width: 100%; }
+.pct-input { width: 6rem; text-align: right; font-family: var(--font-mono); background: var(--surface-low); }
+.icon-btn { border: 0; background: transparent; color: var(--muted); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.icon-btn:hover { background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); }
+.add-row { display: flex; align-items: center; gap: 0.4rem; width: 100%; border: 0; border-top: 1px dashed var(--line); background: transparent; color: var(--accent); font: inherit; font-weight: 600; font-size: 0.9rem; padding: 0.65rem 1rem; cursor: pointer; text-align: left; }
+.add-row:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+fieldset > .add-row { border: 1px dashed var(--line); border-radius: var(--radius); }
+.step-row { display: flex; gap: 0.6rem; align-items: flex-start; }
+.step-row .step-no { width: 2rem; height: 2rem; flex: none; border-radius: 50%; background: color-mix(in srgb, var(--accent) 12%, var(--card)); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; margin-top: 0.3rem; }
+.step-row .btn.small { margin-top: 0.3rem; }
+.live-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 0.75rem; }
+.stat-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 0.75rem 0.9rem; display: grid; gap: 0.2rem; }
+.stat-box strong { font-size: 1.6rem; line-height: 1.2; font-weight: 500; }
+.live-checks { list-style: none; padding: 0; margin: 0.9rem 0 0.6rem; display: grid; gap: 0.45rem; font-size: 0.9rem; }
+.live-checks li { display: flex; gap: 0.45rem; align-items: flex-start; }
+.live-checks li.pass .icon { color: var(--accent); }
+.live-checks li.warn .icon { color: #b26a00; }
+.live-checks li.fail .icon { color: var(--danger); }
+.editor-side .btn.block { margin-top: 0.6rem; }
+@media (max-width: 640px) {
+  form.editor fieldset { padding: 1rem; grid-template-columns: 1fr; }
+  .phase-table thead { display: none; }
+  .phase-table tr { display: grid; grid-template-columns: 1fr auto; gap: 0.4rem 0.6rem; padding: 0.7rem 0.75rem; border-bottom: 1px solid var(--line); }
+  .phase-table td { padding: 0; border: 0; }
+  .phase-table td:first-child, .phase-table td:nth-child(5) { grid-column: 1 / -1; }
+  .phase-table td:nth-child(3)::after { content: ' Vừa đủ'; font-size: 0.8rem; }
+  .phase-table td:nth-child(4)::after { content: ' Tùy chọn'; font-size: 0.8rem; }
+}
+form.editor.editor-layout legend { float: left; width: 100%; grid-column: 1 / -1; margin: 0 0 0.25rem; padding: 0 0 0.6rem; border-bottom: 1px solid var(--line); }
+form.editor.editor-layout fieldset { padding-top: 1.25rem; }
+.phase-table td:nth-child(5) input { width: 100%; min-width: 9rem; }
+.phase-table td:first-child select { width: 100%; min-width: 12rem; }
+.phase-table th:nth-child(3), .phase-table th:nth-child(4) { white-space: nowrap; }

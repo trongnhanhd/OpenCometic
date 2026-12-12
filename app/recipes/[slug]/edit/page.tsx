@@ -35,7 +35,10 @@ export default async function EditRecipePage({ params }: { params: Promise<{ slu
     <>
       <p className="small"><Link href={`/recipes/${slug}`}>← Quay lại công thức</Link></p>
       <Flash />
-      <h1>Sửa: {r.title_vi}</h1>
+      <header className="page-head">
+        <h1>{r.title_vi} <span className="version-pill mono">v{r.version}</span></h1>
+        <p className="lead">Sửa tỷ lệ theo từng pha và theo dõi kết quả kiểm tra ở cột bên ngay khi nhập.</p>
+      </header>
       {r.origin && (
         <p className="muted small">
           {r.is_new_version ? `Phiên bản ${r.version}, thay cho phiên bản ${r.origin.version} khi được duyệt` : 'Bản phái sinh'} của{' '}
