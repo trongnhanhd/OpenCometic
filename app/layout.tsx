@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
+import { Playfair_Display, Raleway, Red_Hat_Mono } from 'next/font/google'
 import './globals.css'
 import { getViewer } from '@/lib/supabase/server'
 import { LICENSE_NAME, LICENSE_URL } from '@/lib/labels'
@@ -8,6 +9,7 @@ import ErrorReporter from '@/components/ErrorReporter'
 import ServiceWorker from '@/components/ServiceWorker'
 import ThemeToggle from '@/components/ThemeToggle'
 import NavMenus from '@/components/NavMenus'
+import Icon, { ICON_FONT_URL } from '@/components/Icon'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -16,10 +18,24 @@ export const metadata: Metadata = {
   description: 'Cộng đồng chia sẻ công thức mỹ phẩm tự làm, có cảnh báo an toàn được kiểm duyệt. Giấy phép CC BY-SA 4.0.',
 }
 
+// Phông chữ của bộ nhận diện: Playfair Display cho tiêu đề, Raleway cho nội dung, Red Hat Mono cho số liệu / mã
+const playfair = Playfair_Display({ subsets: ['latin', 'vietnamese'], weight: ['700'], variable: '--font-playfair', display: 'swap' })
+const raleway = Raleway({ subsets: ['latin', 'vietnamese'], weight: ['400', '500', '600', '700'], variable: '--font-raleway', display: 'swap' })
+const redHatMono = Red_Hat_Mono({ subsets: ['latin'], weight: ['500'], variable: '--font-redhat-mono', display: 'swap' })
+
+function Logo() {
+  return (
+    <Link href="/" className="logo brand" aria-label="Open Cosmetic, về trang chủ">
+      <span className="logo-mark"><Icon name="science" /></span>
+      <span className="logo-word">Open<span>Cosmetic</span></span>
+    </Link>
+  )
+}
+
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#2f6f5e' },
-    { media: '(prefers-color-scheme: dark)', color: '#121614' },
+    { media: '(prefers-color-scheme: light)', color: '#006B4E' },
+    { media: '(prefers-color-scheme: dark)', color: '#0F1512' },
   ],
 }
 
@@ -69,9 +85,9 @@ async function Nav() {
         <div className="nav-user">
           {user ? (
             <>
-              <Link className="btn small" href="/recipes/new">+ Đăng công thức</Link>
+              <Link className="btn small" href="/recipes/new"><Icon name="add_circle" /> Đăng công thức</Link>
               <Link className="nav-icon" href="/notifications" aria-label={unread ? `Thông báo, ${unread} chưa đọc` : 'Thông báo'} title="Thông báo">
-                <span aria-hidden="true">🔔</span>{unread > 0 && <span className="count-badge">{unread > 99 ? '99+' : unread}</span>}
+                <Icon name="notifications" />{unread > 0 && <span className="count-badge">{unread > 99 ? '99+' : unread}</span>}
                 <span className="nav-mobile-label">Thông báo</span>
               </Link>
               <details className="nav-drop nav-account" data-menu>
@@ -110,16 +126,17 @@ async function Nav() {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi" suppressHydrationWarning>
+    <html lang="vi" suppressHydrationWarning className={`${playfair.variable} ${raleway.variable} ${redHatMono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <link rel="stylesheet" href={ICON_FONT_URL} />
       </head>
       <body>
         <ErrorReporter />
         <ServiceWorker />
         <header className="site">
           <div className="container">
-            <Link href="/" className="brand">🌿 OpenCosmetic</Link>
+            <Logo />
             <Nav />
           </div>
         </header>
@@ -128,7 +145,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="container">
             <div className="footer-cols">
               <div>
-                <strong>🌿 OpenCosmetic</strong>
+                <Logo />
                 <p>
                   Công thức mỹ phẩm tự làm do cộng đồng chia sẻ theo giấy phép <a href={LICENSE_URL} rel="license">{LICENSE_NAME}</a>.
                   Công thức chưa qua kiểm nghiệm vi sinh hay độ ổn định: hãy đọc kỹ cảnh báo an toàn trước khi làm.
