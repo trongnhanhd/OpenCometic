@@ -1,0 +1,67 @@
+import { CONCERN, PREFERENCE, SENSITIVITY, SKIN_TYPE } from '@/lib/labels'
+
+export type SkinProfile = {
+  id: string
+  name: string
+  skin_type: string
+  sensitivity: string
+  concerns: string[]
+  preferences: string[]
+  allergies: string | null
+  current_products: string | null
+  climate: string | null
+  pregnant_or_nursing: boolean
+  notes: string | null
+  is_default: boolean
+  updated_at: string
+}
+
+export const SKIN_PROFILE_COLUMNS =
+  'id, name, skin_type, sensitivity, concerns, preferences, allergies, current_products, climate, pregnant_or_nursing, notes, is_default, updated_at'
+
+/** Các ô của hồ sơ da, dùng chung cho trang Hồ sơ da và form đặt công thức độc quyền. */
+export default function SkinProfileFields({ p, withPreferences = false }: { p?: Partial<SkinProfile> | null; withPreferences?: boolean }) {
+  return (
+    <>
+      <label>Loại da<br />
+        <select name="skin_type" required defaultValue={p?.skin_type ?? ''}>
+          <option value="" disabled>Chọn loại da</option>
+          {Object.entries(SKIN_TYPE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+      </label>
+      <label>Mức độ nhạy cảm<br />
+        <select name="sensitivity" defaultValue={p?.sensitivity ?? 'low'}>
+          {Object.entries(SENSITIVITY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+      </label>
+      <div>
+        <p style={{ margin: '0 0 0.3rem' }}>Vấn đề da đang gặp</p>
+        <div className="checks">
+          {Object.entries(CONCERN).map(([k, v]) => (
+            <label key={k}><input type="checkbox" name="concerns" value={k} defaultChecked={p?.concerns?.includes(k)} /> {v}</label>
+          ))}
+        </div>
+      </div>
+      <label>Dị ứng hoặc chất từng gây kích ứng<br />
+        <textarea name="allergies" maxLength={1000} rows={2} defaultValue={p?.allergies ?? ''} placeholder="Ví dụ: tinh dầu cam, dầu hạnh nhân" style={{ width: '100%' }} />
+      </label>
+      <label>Sản phẩm đang dùng<br />
+        <textarea name="current_products" maxLength={1000} rows={2} defaultValue={p?.current_products ?? ''} placeholder="Ví dụ: sữa rửa mặt dịu nhẹ, kem chống nắng; có dùng retinol, AHA/BHA không" style={{ width: '100%' }} />
+      </label>
+      <label>Khí hậu, môi trường sống<br />
+        <input name="climate" maxLength={200} defaultValue={p?.climate ?? ''} placeholder="Ví dụ: TP.HCM nóng ẩm, làm việc phòng máy lạnh" style={{ width: '100%' }} />
+      </label>
+      <label><input type="checkbox" name="pregnant_or_nursing" defaultChecked={p?.pregnant_or_nursing} /> Đang mang thai hoặc cho con bú</label>
+      {withPreferences && (
+        <div>
+          <p style={{ margin: '0 0 0.3rem' }}>Ưu tiên</p>
+          <div className="checks">
+            {Object.entries(PREFERENCE).map(([k, v]) => (
+              <label key={k}><input type="checkbox" name="preferences" value={k} defaultChecked={p?.preferences?.includes(k)} /> {v}</label>
+            ))}
+          </div>
+        </div>
+      )}
+    </>
+  )
+}

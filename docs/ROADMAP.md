@@ -32,6 +32,7 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 | ✅ | Triển khai Vercel, cấu hình URL đăng nhập | S | |
 | ✅ | Đăng nhập bằng Google (Gmail) | S | Facebook làm sau |
 | ✅ | Công thức độc quyền theo hồ sơ da, có tính phí: yêu cầu, báo giá, chuyển khoản VietQR + admin xác nhận, gắn công thức, kiểm duyệt an toàn, giao | L | Migration `20261211050000_exclusive_recipes.sql`, trang `/exclusive`, `/admin/requests` |
+| ✅ | Hồ sơ da trong tài khoản: tài khoản thường lưu 1 hồ sơ, premium lưu tới 10; chỉ chủ tài khoản xem; điền sẵn khi đặt công thức độc quyền | M | Migration `20261212000000_skin_profiles.sql`, trang `/my/skin` |
 | ✅ | Ba gói độc quyền: Công thức (nghiên cứu, kèm ghi chú thiết kế) / Công thức + nguyên liệu (tự làm, kèm dụng cụ tuỳ chọn) / Sản phẩm (làm sẵn) | M | Migration `20261211060000`, `20261211070000` |
 | ⬜ | Cổng thanh toán tự động (PayOS/VNPay/MoMo) và hoá đơn | M | Thay bước admin xác nhận tay |
 | ⬜ | Thông báo email khi yêu cầu được báo giá, nhận tiền, giao công thức | S | Cần SMTP riêng |

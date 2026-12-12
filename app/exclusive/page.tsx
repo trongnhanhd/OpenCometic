@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
-import { CATEGORY, CONCERN, PREFERENCE, REQUEST_STATUS, REQUEST_TYPE, SENSITIVITY, SKIN_TYPE, formatVnd, label } from '@/lib/labels'
+import SkinProfileFields, { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
+import { CATEGORY, PREFERENCE, REQUEST_STATUS, REQUEST_TYPE, formatVnd, label } from '@/lib/labels'
 import { createRequest } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -43,8 +44,14 @@ const TIERS = [
   },
 ] as const
 
-export default async function Exclusive() {
+export default async function Exclusive({ searchParams }: { searchParams: Promise<{ hs?: string }> }) {
+  const { hs } = await searchParams
   const { supabase, user, isPremium } = await getViewer()
+  const { data: skinRows } = user && isPremium
+    ? await supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('created_at')
+    : { data: null }
+  const skins = (skinRows ?? []) as SkinProfile[]
+  const skin = skins.find((p) => p.id === hs) ?? skins.find((p) => p.is_default) ?? null
   const { data: mine } = user
     ? await supabase
         .from('custom_requests')
@@ -124,7 +131,7 @@ export default async function Exclusive() {
           <Link className="btn" href="/premium#goi">Đăng ký premium</Link>
         </div>
       ) : (
-        <form action={createRequest} className="card exclusive-form" style={{ display: 'grid', gap: '0.9rem' }}>
+        <form key={skin?.id ?? 'trong'} action={createRequest} className="card exclusive-form" style={{ display: 'grid', gap: '0.9rem' }}>
           <fieldset>
             <legend>1. Chọn gói</legend>
             <div className="tier-pick">
@@ -160,42 +167,27 @@ export default async function Exclusive() {
 
           <fieldset>
             <legend>3. Hồ sơ da</legend>
-            <label>Loại da<br />
-              <select name="skin_type" required defaultValue="">
-                <option value="" disabled>Chọn loại da</option>
-                {Object.entries(SKIN_TYPE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-              </select>
-            </label>
-            <label>Mức độ nhạy cảm<br />
-              <select name="sensitivity" defaultValue="low">
-                {Object.entries(SENSITIVITY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-              </select>
-            </label>
-            <div>
-              <p style={{ margin: '0 0 0.3rem' }}>Vấn đề da đang gặp</p>
-              <div className="checks">
-                {Object.entries(CONCERN).map(([k, v]) => (
-                  <label key={k}><input type="checkbox" name="concerns" value={k} /> {v}</label>
+            {skins.length > 0 ? (
+              <nav className="row small region-tabs" aria-label="Chọn hồ sơ da">
+                <span className="muted">Điền từ hồ sơ:</span>
+                {skins.map((p) => p.id === skin?.id ? (
+                  <strong key={p.id} className="badge" aria-current="true">{p.name}</strong>
+                ) : (
+                  <Link key={p.id} href={`/exclusive?hs=${p.id}#dat-cong-thuc`}>{p.name}</Link>
                 ))}
-              </div>
-            </div>
-            <label>Dị ứng hoặc chất từng gây kích ứng<br />
-              <textarea name="allergies" maxLength={1000} rows={2} placeholder="Ví dụ: tinh dầu cam, dầu hạnh nhân" style={{ width: '100%' }} />
-            </label>
-            <label>Sản phẩm đang dùng<br />
-              <textarea name="current_products" maxLength={1000} rows={2} placeholder="Ví dụ: sữa rửa mặt dịu nhẹ, kem chống nắng; có dùng retinol, AHA/BHA không" style={{ width: '100%' }} />
-            </label>
-            <label>Khí hậu, môi trường sống<br />
-              <input name="climate" maxLength={200} placeholder="Ví dụ: TP.HCM nóng ẩm, làm việc phòng máy lạnh" style={{ width: '100%' }} />
-            </label>
-            <label><input type="checkbox" name="pregnant_or_nursing" /> Đang mang thai hoặc cho con bú</label>
+                <Link href="/my/skin">Quản lý hồ sơ da</Link>
+              </nav>
+            ) : (
+              <p className="small muted" style={{ margin: 0 }}>Mẹo: lưu <Link href="/my/skin">hồ sơ da</Link> để lần sau không phải điền lại.</p>
+            )}
+            <SkinProfileFields p={skin} />
           </fieldset>
 
           <fieldset>
             <legend>4. Ưu tiên và mong muốn</legend>
             <div className="checks">
               {Object.entries(PREFERENCE).map(([k, v]) => (
-                <label key={k}><input type="checkbox" name="preferences" value={k} /> {v}</label>
+                <label key={k}><input type="checkbox" name="preferences" value={k} defaultChecked={skin?.preferences.includes(k)} /> {v}</label>
               ))}
             </div>
             <label>Bạn mong muốn sản phẩm giúp gì?<br />
