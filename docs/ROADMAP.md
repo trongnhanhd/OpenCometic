@@ -147,6 +147,7 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 | 🔜 | Quy chế điều hành: ~~quy trình kháng nghị~~ (`/my/appeals`, `/admin/appeals`, người ra quyết định ban đầu không tự xét); còn cách bầu / bổ nhiệm điều hành viên |
 | ⬜ | Giám sát lỗi và hiệu năng (Sentry hoặc tương đương) |
 | ✅ | Theo dõi tác giả (thông báo khi xuất bản công thức mới) và bộ sưu tập công thức riêng tư / công khai | Migration `20261212200000_follows_collections.sql`, `/my/collections`, `/collections/[id]` |
+| ✅ | Bảng tin cá nhân `/feed`: công thức mới của tác giả đang theo dõi, ảnh và thẩm định mới trên công thức yêu thích |
 | ✅ | Báo cáo minh bạch kiểm duyệt: trang `/transparency` (quyết định 30 ngày, thời gian duyệt, hàng đợi) |
 | ⬜ | Nguồn lực: tài trợ cộng đồng (Open Collective/GitHub Sponsors), nâng gói Supabase khi cần |
 | ✅ | Trang cộng đồng riêng thay cho Discourse: thảo luận, hỏi đáp, hoạt chất, sản phẩm, tin luật và tin tức có nguồn, kiểm duyệt (`/community`, `/admin/community`) |

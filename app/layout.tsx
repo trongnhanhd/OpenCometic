@@ -29,6 +29,7 @@ async function Nav() {
       <Link href="/legal">Pháp lý và chức năng</Link>
       <Link href="/about">Giới thiệu &amp; giấy phép</Link>
       {viewer?.user && <Link href="/recipes/new">Đăng công thức</Link>}
+      {viewer?.user && <Link href="/feed">Bảng tin</Link>}
       {viewer?.user && <Link href="/my">Của tôi</Link>}
       {viewer?.user && (
         <Link href="/notifications" aria-label={unread ? `Thông báo, ${unread} chưa đọc` : 'Thông báo'}>
