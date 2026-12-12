@@ -6,6 +6,7 @@ import { CATEGORY, COST, DIFFICULTY, PRODUCT_TYPE, SKIN } from '@/lib/labels'
 import { REGIONS } from '@/lib/legal'
 import { checkHazards } from '@/lib/hazards'
 import Hazards from './Hazards'
+import Icon from './Icon'
 import HazardRules from './HazardRules'
 import {
   AUTO_TAGS, emptyItem, emptyPhase, phaseCode, toPayload,
@@ -79,10 +80,31 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
   }
 
   const totalOk = Math.abs(total - 100) < 0.001
+  const hasPreservative = allItems.some((i) => /phenoxyethanol|benzoate|sorbate|euxyl|geogard|leucidal|optiphen|cosgard|sharomix/i.test(`${ingById.get(i.ingredient_id)?.inci ?? ''} ${ingById.get(i.ingredient_id)?.label ?? ''}`))
+  const failHazards = hazards.filter((h) => h.level === 'fail').length
+  const stepCount = s.steps.filter((x) => x.trim()).length
+  const checks: { ok: boolean; warn?: boolean; text: string }[] = [
+    { ok: s.title_vi.trim().length >= 3, text: 'Có tên công thức' },
+    { ok: totalOk, text: totalOk ? 'Tổng tỷ lệ đúng 100%' : `Tổng tỷ lệ đang là ${Math.round(total * 1000) / 1000}%` },
+    ...(s.contains_water
+      ? [
+          { ok: hasPreservative, warn: !hasPreservative, text: hasPreservative ? 'Có chất bảo quản' : 'Chưa thấy chất bảo quản phổ rộng' },
+          { ok: s.ph_min !== '' && s.ph_max !== '', text: 'Có khoảng pH mục tiêu' },
+        ]
+      : []),
+    { ok: failHazards === 0, text: failHazards ? `${failHazards} chất cấm hoặc vượt giới hạn` : 'Không có chất cấm' },
+    { ok: stepCount > 0, text: stepCount ? `${stepCount} bước làm` : 'Chưa có bước làm' },
+  ]
+  const passed = checks.filter((c) => c.ok).length
 
   return (
-    <form onSubmit={submit} className="editor">
-      <fieldset>
+    <form onSubmit={submit} className="editor editor-layout">
+      <div className="editor-main">
+      <nav className="editor-steps no-print" aria-label="Các phần của công thức">
+        <a href="#ed-info">1. Thông tin</a><a href="#ed-use">2. Công dụng</a><a href="#ed-formula">3. Thành phần</a>
+        <a href="#ed-steps">4. Cách làm</a><a href="#ed-more">5. Phân loại</a>
+      </nav>
+      <fieldset id="ed-info">
         <legend>Thông tin chung</legend>
         <label>Tên công thức *<input required minLength={3} value={s.title_vi} onChange={(e) => set('title_vi', e.target.value)} /></label>
         <label>Tên tiếng Anh<input value={s.title_en} onChange={(e) => set('title_en', e.target.value)} /></label>
@@ -120,7 +142,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
         <label>Bảo quản<input value={s.storage_vi} onChange={(e) => set('storage_vi', e.target.value)} placeholder="vd. Nơi khô mát, tránh nắng" /></label>
       </fieldset>
 
-      <fieldset>
+      <fieldset id="ed-use">
         <legend>Công dụng và đối tượng sử dụng</legend>
         <p className="muted small wide">
           Không bắt buộc với công thức mở, nhưng giúp người đọc chọn đúng công thức. Công thức premium phải điền đủ phần này.
@@ -143,7 +165,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
         </label>
       </fieldset>
 
-      <fieldset>
+      <fieldset id="ed-formula">
         <legend>Thành phần</legend>
         <p className="muted small wide">
           Ghi theo phần trăm khối lượng. Nước nên đánh dấu “vừa đủ” để bù phần còn lại. Chỉ chọn được nguyên liệu đã có trong thư viện;
@@ -151,8 +173,8 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
         </p>
         {s.phases.map((p, pi) => (
           <div key={p.key} className="phase wide">
-            <div className="row">
-              <strong>Pha {phaseCode(pi)}</strong>
+            <div className="phase-head">
+              <span className={`phase-badge p-${phaseCode(pi).toLowerCase()}`}>{phaseCode(pi)}</span>
               <input placeholder="Tên pha, vd. Pha nước" value={p.name_vi} onChange={(e) => setPhase(pi, { name_vi: e.target.value })} style={{ flex: '1 1 200px' }} />
               <input type="number" placeholder="Từ °C" value={p.temp_min} onChange={(e) => setPhase(pi, { temp_min: e.target.value })} style={{ width: 90 }} />
               <input type="number" placeholder="Đến °C" value={p.temp_max} onChange={(e) => setPhase(pi, { temp_max: e.target.value })} style={{ width: 90 }} />
@@ -160,8 +182,9 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
                 <button type="button" className="btn secondary small" onClick={() => set('phases', s.phases.filter((_, i) => i !== pi))}>Xoá pha</button>
               )}
             </div>
-            <table style={{ marginTop: '0.4rem' }}>
-              <thead><tr><th>Nguyên liệu</th><th className="num">%</th><th>Vừa đủ</th><th>Tùy chọn</th><th>Vai trò / ghi chú</th><th /></tr></thead>
+            <div className="table-wrap phase-table">
+            <table>
+              <thead><tr><th>Nguyên liệu</th><th className="num">Tỷ lệ (%)</th><th>Vừa đủ</th><th>Tùy chọn</th><th>Vai trò / ghi chú</th><th /></tr></thead>
               <tbody>
                 {p.items.map((it, ii) => {
                   const ing = ingById.get(it.ingredient_id)
@@ -175,30 +198,31 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
                         {ing?.typical && <div className="muted small">Thường dùng {ing.typical}</div>}
                       </td>
                       <td className="num">
-                        <input type="number" min={0} max={100} step="any" value={it.percentage} onChange={(e) => setItem(pi, ii, { percentage: e.target.value })} style={{ width: 90 }} />
+                        <input className="pct-input" type="number" min={0} max={100} step="any" value={it.percentage} onChange={(e) => setItem(pi, ii, { percentage: e.target.value })} aria-label="Tỷ lệ phần trăm" />
                       </td>
                       <td><input type="checkbox" checked={it.is_qs} onChange={(e) => setItem(pi, ii, { is_qs: e.target.checked })} /></td>
                       <td><input type="checkbox" checked={it.is_optional} onChange={(e) => setItem(pi, ii, { is_optional: e.target.checked })} /></td>
                       <td><input value={it.note} onChange={(e) => setItem(pi, ii, { note: e.target.value })} style={{ width: '100%' }} /></td>
                       <td>
-                        <button type="button" className="btn secondary small" aria-label="Xoá dòng"
-                          onClick={() => setPhase(pi, { items: p.items.length > 1 ? p.items.filter((_, j) => j !== ii) : [emptyItem()] })}>×</button>
+                        <button type="button" className="icon-btn" aria-label="Xoá dòng"
+                          onClick={() => setPhase(pi, { items: p.items.length > 1 ? p.items.filter((_, j) => j !== ii) : [emptyItem()] })}><Icon name="delete" /></button>
                       </td>
                     </tr>
                   )
                 })}
               </tbody>
             </table>
-            <button type="button" className="btn secondary small" style={{ marginTop: '0.3rem' }} onClick={() => setPhase(pi, { items: [...p.items, emptyItem()] })}>
-              + Thêm nguyên liệu
+            </div>
+            <button type="button" className="add-row" onClick={() => setPhase(pi, { items: [...p.items, emptyItem()] })}>
+              <Icon name="add_circle" /> Thêm nguyên liệu vào pha {phaseCode(pi)}
             </button>
           </div>
         ))}
         <div className="row wide">
           {s.phases.length < 10 && (
-            <button type="button" className="btn secondary small" onClick={() => set('phases', [...s.phases, emptyPhase(`Pha ${phaseCode(s.phases.length)}`)])}>+ Thêm pha</button>
+            <button type="button" className="btn secondary pill small" onClick={() => set('phases', [...s.phases, emptyPhase(`Pha ${phaseCode(s.phases.length)}`)])}><Icon name="add_circle" /> Thêm pha</button>
           )}
-          <span className={totalOk ? 'ok' : 'error'} style={{ padding: '0.2rem 0.6rem' }}>Tổng: {Math.round(total * 1000) / 1000}%</span>
+          <span className={`total-pill${totalOk ? '' : ' off'}`} style={{ marginLeft: 0 }}>Tổng: <span className="mono">{Math.round(total * 1000) / 1000}%</span></span>
           {qsCount > 0 && !totalOk && <button type="button" className="btn small" onClick={fillQs}>Tính nước vừa đủ</button>}
         </div>
         {hazards.length > 0 && (
@@ -212,18 +236,18 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
         )}
       </fieldset>
 
-      <fieldset>
+      <fieldset id="ed-steps">
         <legend>Cách làm</legend>
         {s.steps.map((st, i) => (
-          <div key={i} className="row wide" style={{ alignItems: 'flex-start' }}>
-            <strong style={{ width: 24 }}>{i + 1}.</strong>
+          <div key={i} className="step-row wide">
+            <span className="step-no mono">{i + 1}</span>
             <textarea value={st} onChange={(e) => set('steps', s.steps.map((x, j) => (j === i ? e.target.value : x)))} style={{ flex: 1, minHeight: 44 }} />
             <button type="button" className="btn secondary small" disabled={i === 0}
               onClick={() => { const a = [...s.steps]; [a[i - 1], a[i]] = [a[i], a[i - 1]]; set('steps', a) }}>↑</button>
             <button type="button" className="btn secondary small" onClick={() => set('steps', s.steps.length > 1 ? s.steps.filter((_, j) => j !== i) : [''])}>×</button>
           </div>
         ))}
-        <button type="button" className="btn secondary small" onClick={() => set('steps', [...s.steps, ''])}>+ Thêm bước</button>
+        <button type="button" className="add-row wide" onClick={() => set('steps', [...s.steps, ''])}><Icon name="add_circle" /> Thêm bước</button>
       </fieldset>
 
       <fieldset>
@@ -248,7 +272,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
         </div>
       </fieldset>
 
-      <fieldset>
+      <fieldset id="ed-more">
         <legend>Phân loại</legend>
         <div className="checks wide">
           {Object.entries(SKIN).map(([k, v]) => (
@@ -263,11 +287,37 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
         <p className="muted small wide">Các tag thuần chay, không hạt cây, không hương liệu được gắn tự động. Nhãn INCI cũng được tự sinh khi lưu.</p>
       </fieldset>
 
-      {error && <p className="error">{error}</p>}
-      <div className="row">
-        <button className="btn" type="submit" disabled={pending}>{pending ? 'Đang lưu…' : 'Lưu'}</button>
-        <span className="muted small">Sau khi lưu, bạn xem kết quả kiểm tra tự động và bấm “Gửi duyệt” trên trang công thức.</span>
       </div>
+
+      <aside className="editor-side">
+        <div className="panel">
+          <div className="panel-head">
+            <span className="spark"><Icon name="monitoring" /></span>
+            <div>
+              <h2>Kiểm tra trực tiếp</h2>
+              <p className="small muted">Cập nhật khi bạn sửa công thức</p>
+            </div>
+          </div>
+          <div className="live-stats">
+            <div className="stat-box"><span className="small muted">Tổng tỷ lệ</span><strong className={`mono ${totalOk ? 'accent' : 'error-text'}`}>{Math.round(total * 100) / 100}%</strong></div>
+            <div className="stat-box"><span className="small muted">Đạt kiểm tra</span><strong className="mono">{passed}/{checks.length}</strong></div>
+          </div>
+          {qsCount > 0 && !totalOk && <button type="button" className="btn secondary pill block" onClick={fillQs}>Tính nước vừa đủ</button>}
+          <ul className="live-checks">
+            {checks.map((c) => (
+              <li key={c.text} className={c.ok ? 'pass' : c.warn ? 'warn' : 'fail'}>
+                <Icon name={c.ok ? 'verified' : 'warning'} fill={c.ok} /> {c.text}
+              </li>
+            ))}
+          </ul>
+          <p className="small muted">
+            {allItems.length} nguyên liệu trong {s.phases.length} pha{s.ph_min !== '' && s.ph_max !== '' ? <> · pH <span className="mono">{s.ph_min}–{s.ph_max}</span></> : null}
+          </p>
+          {error && <p className="error small">{error}</p>}
+          <button className="btn pill block" type="submit" disabled={pending}>{pending ? 'Đang lưu…' : 'Lưu nháp'}</button>
+          <p className="small muted" style={{ marginBottom: 0 }}>Sau khi lưu, xem kết quả kiểm tra đầy đủ và bấm “Gửi duyệt” trên trang công thức.</p>
+        </div>
+      </aside>
     </form>
   )
 }
