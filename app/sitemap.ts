@@ -15,6 +15,7 @@ const STATIC_PAGES: { path: string; priority: number; freq: MetadataRoute.Sitema
   { path: '/developers', priority: 0.4, freq: 'monthly' },
   { path: '/transparency', priority: 0.3, freq: 'daily' },
   { path: '/governance', priority: 0.3, freq: 'daily' },
+  { path: '/en', priority: 0.5, freq: 'weekly' },
   { path: '/premium', priority: 0.6, freq: 'weekly' },
   { path: '/exclusive', priority: 0.5, freq: 'monthly' },
   { path: '/legal', priority: 0.6, freq: 'monthly' },
@@ -30,12 +31,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const supabase = createPublicClient()
   const [{ data: recipes }, { data: ingredients }, { data: posts }] = await Promise.all([
-    supabase.from('recipes').select('slug, updated_at').eq('status', 'published').in('visibility', ['public', 'premium']).limit(5000),
+    supabase.from('recipes').select('slug, updated_at, visibility').eq('status', 'published').in('visibility', ['public', 'premium']).limit(5000),
     supabase.from('ingredients').select('id').eq('status', 'approved').limit(5000),
     supabase.from('forum_posts').select('id, last_activity_at').eq('status', 'visible').order('last_activity_at', { ascending: false }).limit(5000),
   ])
-  for (const r of (recipes ?? []) as { slug: string; updated_at: string }[]) {
+  for (const r of (recipes ?? []) as { slug: string; updated_at: string; visibility: string }[]) {
     pages.push({ url: `${SITE_URL}/recipes/${r.slug}`, lastModified: r.updated_at, changeFrequency: 'weekly', priority: 0.9 })
+    if (r.visibility === 'public') {
+      pages.push({ url: `${SITE_URL}/en/recipes/${r.slug}`, lastModified: r.updated_at, changeFrequency: 'weekly', priority: 0.5 })
+    }
   }
   for (const i of (ingredients ?? []) as { id: string }[]) {
     pages.push({ url: `${SITE_URL}/ingredients/${i.id}`, changeFrequency: 'monthly', priority: 0.6 })

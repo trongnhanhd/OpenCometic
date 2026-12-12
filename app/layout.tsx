@@ -70,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <a href={LICENSE_URL} rel="license">{LICENSE_NAME}</a>. Công thức chưa qua kiểm nghiệm vi sinh hay độ ổn định;
             hãy đọc kỹ cảnh báo an toàn trước khi làm. Công thức premium dành cho thành viên premium; công thức độc quyền chỉ dùng cá nhân. · <a href="/api/export">Tải toàn bộ dữ liệu (JSON)</a>
             <br />
-            <Link href="/guide">Hướng dẫn cho người mới</Link> · <Link href="/terms">Điều khoản sử dụng</Link> · <Link href="/developers">Dữ liệu mở và API</Link> · <Link href="/transparency">Minh bạch kiểm duyệt</Link> · <Link href="/governance">Quy chế điều hành</Link> · <Link href="/privacy">Quyền riêng tư</Link> ·{' '}
+            <Link href="/guide">Hướng dẫn cho người mới</Link> · <Link href="/terms">Điều khoản sử dụng</Link> · <Link href="/developers">Dữ liệu mở và API</Link> · <Link href="/transparency">Minh bạch kiểm duyệt</Link> · <Link href="/governance">Quy chế điều hành</Link> · <Link href="/en" hrefLang="en">English</Link> · <Link href="/privacy">Quyền riêng tư</Link> ·{' '}
             <a href="https://github.com/trongnhanhd/OpenCometic/blob/main/CONTRIBUTING.md">Đóng góp</a>
           </div>
         </footer>
