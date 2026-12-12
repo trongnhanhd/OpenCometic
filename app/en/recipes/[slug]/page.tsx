@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const r = await load(slug)
   if (!r) return { title: 'Not found', robots: { index: false } }
   const title = r.title_en ?? r.title_vi
-  const description = `${en(CATEGORY_EN, r.category)} formula with ${r.phases.reduce((n, p) => n + p.items.length, 0)} ingredients, INCI names and percentages. CC BY-SA 4.0.`
+  const description = r.description_en ?? `${en(CATEGORY_EN, r.category)} formula with ${r.phases.reduce((n, p) => n + p.items.length, 0)} ingredients, INCI names and percentages. CC BY-SA 4.0.`
   return {
     title,
     description,
@@ -35,6 +35,7 @@ export default async function EnglishRecipePage({ params }: { params: Promise<Pa
   if (!r) notFound()
   const total = r.phases.reduce((s, p) => s + p.items.reduce((t, i) => t + (i.is_qs ? 0 : Number(i.percentage)), 0), 0)
   const warnings = r.warnings.filter((w) => w.status === 'approved')
+  const stepsEn = r.steps.filter((st) => st.text_en)
   const bySeverity = ['danger', 'warning', 'info'].map((s) => [s, warnings.filter((w) => w.severity === s).length] as const).filter(([, n]) => n > 0)
 
   return (
@@ -42,6 +43,7 @@ export default async function EnglishRecipePage({ params }: { params: Promise<Pa
       <p className="small"><Link href="/en">← All formulas</Link> · <Link href={`/recipes/${r.slug}`} hrefLang="vi">Tiếng Việt (full instructions)</Link></p>
       <h1>{r.title_en ?? r.title_vi}</h1>
       {r.title_en && <p className="muted" lang="vi">{r.title_vi}</p>}
+      {r.description_en && <p>{r.description_en}</p>}
       <p className="small">
         {en(CATEGORY_EN, r.category)} · {en(PRODUCT_TYPE_EN, r.product_type)} · {en(DIFFICULTY_EN, r.difficulty)}
         {r.contains_water ? ' · contains water' : ' · anhydrous'}
@@ -95,12 +97,33 @@ export default async function EnglishRecipePage({ params }: { params: Promise<Pa
         </>
       )}
 
+      {stepsEn.length > 0 && (
+        <>
+          <h2>Method</h2>
+          <ol>
+            {r.steps.map((st) => (
+              <li key={st.step_no} value={st.step_no}>
+                {st.text_en ?? <span className="muted" lang="vi">{st.text_vi}</span>}
+              </li>
+            ))}
+          </ol>
+          {stepsEn.length < r.steps.length && <p className="small muted">Some steps are not translated yet and are shown in Vietnamese.</p>}
+        </>
+      )}
+
       <h2>Safety</h2>
+      {warnings.some((w) => w.text_en) && (
+        <ul>
+          {warnings.filter((w) => w.text_en).map((w) => (
+            <li key={w.id}><strong>{en(SEVERITY_EN, w.severity)}:</strong> {w.text_en}</li>
+          ))}
+        </ul>
+      )}
       <p>
         {bySeverity.length
           ? <>This formula has {bySeverity.map(([s, n]) => `${n} ${en(SEVERITY_EN, s).toLowerCase()}${n > 1 ? 's' : ''}`).join(', ')} reviewed by moderators. </>
           : null}
-        Read the safety notes and the step-by-step method on the <Link href={`/recipes/${r.slug}`} hrefLang="vi">Vietnamese page</Link> before
+        {warnings.some((w) => !w.text_en) ? 'Read all safety notes' : 'Read the full details'}{stepsEn.length < r.steps.length ? ' and the step-by-step method' : ''} on the <Link href={`/recipes/${r.slug}`} hrefLang="vi">Vietnamese page</Link> before
         making it. Patch-test every new product, work with clean equipment, and check local regulations before selling.
       </p>
 

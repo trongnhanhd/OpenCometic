@@ -56,6 +56,12 @@
         "null"
       ]
     },
+    "description_en": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "category": {
       "type": "string"
     },
@@ -229,6 +235,19 @@
         "type": "string"
       }
     },
+    "steps_en": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "English translation of steps, same order as steps; null when not translated"
+    },
     "equipment": {
       "type": "array",
       "items": {
@@ -338,6 +357,12 @@
           "reviewed": {
             "type": "boolean",
             "description": "false: cảnh báo nguy hiểm do hệ thống tạo, chưa được người duyệt"
+          },
+          "text_en": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       }

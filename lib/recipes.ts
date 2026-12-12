@@ -28,6 +28,7 @@ export type Warning = {
   severity: 'info' | 'warning' | 'danger'
   category: string
   text_vi: string
+  text_en?: string | null
   status: string
   created_by: string | null
   created_by_name: string | null
@@ -40,6 +41,7 @@ export type Recipe = {
   title_vi: string
   title_en: string | null
   description_vi: string | null
+  description_en?: string | null
   category: string
   product_type: string
   contains_water: boolean
@@ -79,7 +81,7 @@ export type Recipe = {
 export type RelatedRecipe = { id: string; slug: string; title_vi: string; version: number; status: string; author_display: string }
 export type FullRecipe = Recipe & {
   phases: (Phase & { items: RecipeItem[] })[]
-  steps: { step_no: number; text_vi: string }[]
+  steps: { step_no: number; text_vi: string; text_en?: string | null }[]
   equipment: { id: string; name_vi: string; note: string | null }[]
   tags: { id: string; label_vi: string }[]
   warnings: Warning[]
@@ -92,12 +94,12 @@ const RECIPE_SELECT = `*,
   recipe_phases(code, name_vi, temp_min, temp_max, position),
   recipe_items(id, phase_code, position, percentage, is_qs, is_optional, note,
     ingredient:ingredients(id, name_vi, name_en, inci_name, functions, allergens)),
-  recipe_steps(step_no, text_vi),
+  recipe_steps(step_no, text_vi, text_en),
   recipe_equipment(equipment(id, name_vi, note)),
   recipe_tags(tags(id, label_vi)),
   author:profiles!recipes_author_id_fkey(display_name)`
 
-const WARNING_SELECT = 'id, scope, target_id, severity, category, text_vi, status, created_by, created_by_name, created_at, review_note'
+const WARNING_SELECT = 'id, scope, target_id, severity, category, text_vi, text_en, status, created_by, created_by_name, created_at, review_note'
 const RELATED_SELECT = 'id, slug, title_vi, version, status, author_name, author:profiles!recipes_author_id_fkey(display_name)'
 const sevRank = { danger: 0, warning: 1, info: 2 } as Record<string, number>
 
@@ -198,6 +200,7 @@ export function toExport(r: FullRecipe, batchG?: number) {
     title_vi: r.title_vi,
     title_en: r.title_en,
     description_vi: r.description_vi,
+    description_en: r.description_en ?? null,
     category: r.category,
     product_type: r.product_type,
     contains_water: r.contains_water,
@@ -226,6 +229,7 @@ export function toExport(r: FullRecipe, batchG?: number) {
       })),
     })),
     steps: r.steps.map((s) => s.text_vi),
+    steps_en: r.steps.some((s) => s.text_en) ? r.steps.map((s) => s.text_en ?? null) : null,
     equipment: r.equipment.map((e) => e.name_vi),
     inci_label: r.inci_label,
     allergen_flags: r.allergen_flags,
@@ -243,7 +247,7 @@ export function toExport(r: FullRecipe, batchG?: number) {
     safety_warnings: r.warnings
       // Đã duyệt, hoặc nguy hiểm do hệ thống/biên tập tạo và đang chờ duyệt (đề xuất của thành viên chưa duyệt không đưa vào file)
       .filter((w) => w.status === 'approved' || (w.severity === 'danger' && w.created_by === null && w.status !== 'rejected'))
-      .map((w) => ({ severity: w.severity, category: w.category, text_vi: w.text_vi, reviewed: w.status === 'approved' })),
+      .map((w) => ({ severity: w.severity, category: w.category, text_vi: w.text_vi, text_en: w.text_en ?? null, reviewed: w.status === 'approved' })),
     license: r.visibility === 'premium'
       ? {
           spdx: null,
