@@ -507,6 +507,7 @@ form.card fieldset.row-actions { display: flex; flex-wrap: wrap; border: 0; padd
 .count-pill { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--mint-container); color: var(--on-mint); border-radius: 999px; padding: 0.45rem 1rem; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 500; white-space: nowrap; }
 .chip.big { font-size: 0.85rem; padding: 0.3rem 0.95rem; color: var(--ink); }
 .chip.big.active { color: var(--accent-ink); }
+.chip.big.mint { color: var(--on-mint); }
 a.chip:hover { border-color: var(--accent); }
 .empty-state { text-align: center; padding: 3rem 1rem; border: 1px dashed var(--line); border-radius: var(--radius-lg); color: var(--muted); }
 .empty-state > .icon { font-size: 40px; color: var(--accent); }
@@ -717,3 +718,12 @@ form.editor.editor-layout fieldset { padding-top: 1.25rem; }
 .phase-table td:nth-child(5) input { width: 100%; min-width: 9rem; }
 .phase-table td:first-child select { width: 100%; min-width: 12rem; }
 .phase-table th:nth-child(3), .phase-table th:nth-child(4) { white-space: nowrap; }
+.hero-name { font-size: 3rem; line-height: 1.17; letter-spacing: -0.5px; margin: 0; }
+.hero-inci { font-size: 1rem; }
+.hero-inci .mono { font-size: 0.75rem; background: var(--surface); border-radius: 6px; padding: 0.1rem 0.4rem; margin-right: 0.3rem; color: var(--muted); }
+@media (max-width: 640px) { .hero-name { font-size: 2rem; } }
+.aside-title { font-size: 1rem; font-family: var(--font-body); font-weight: 600; margin: 0 0 0.5rem; display: flex; gap: 0.4rem; align-items: center; }
+.aside-title .icon { color: var(--accent); }
+.check-pill { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--surface-lowest); border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.9rem; font-size: 0.9rem; cursor: pointer; }
+label.field { display: grid; gap: 0.25rem; font-size: 0.9rem; font-weight: 500; }
+label.field input, label.field textarea { font-weight: 400; background: var(--surface-lowest); }
