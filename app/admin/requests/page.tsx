@@ -56,7 +56,10 @@ export default async function AdminRequests({ searchParams }: { searchParams: Pr
 
   return (
     <>
-      <h1>Yêu cầu công thức độc quyền</h1>
+      <header className="page-head">
+        <h1>Yêu cầu công thức độc quyền</h1>
+        <p className="lead">Đơn đặt công thức riêng theo hồ sơ da: báo giá, xác nhận thanh toán, thiết kế và giao công thức.</p>
+      </header>
       <Flash />
       {!paymentConfigured() && (
         <p className="card small">
@@ -64,9 +67,9 @@ export default async function AdminRequests({ searchParams }: { searchParams: Pr
           <code>NEXT_PUBLIC_PAYMENT_ACCOUNT_NO</code>, <code>NEXT_PUBLIC_PAYMENT_ACCOUNT_NAME</code> trên Vercel.
         </p>
       )}
-      <p className="row small">
+      <p className="chips admin-filter">
         {[['open', 'Đang mở'], ...Object.entries(REQUEST_STATUS), ['all', 'Tất cả']].map(([k, v]) => (
-          <Link key={k} href={`/admin/requests?status=${k}`} className={filter === k ? 'btn small' : 'btn secondary small'}>{v}</Link>
+          <Link key={k} href={`/admin/requests?status=${k}`} className={`chip big${filter === k ? ' active' : ''}`}>{v}</Link>
         ))}
       </p>
       {error && <p className="error">{error.message}</p>}

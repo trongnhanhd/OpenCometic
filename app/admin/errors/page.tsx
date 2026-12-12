@@ -32,11 +32,13 @@ export default async function AdminErrorsPage({ searchParams }: { searchParams: 
 
   return (
     <>
-      <h1>Lỗi hệ thống</h1>
-      <p className="muted">
+      <header className="page-head">
+        <h1>Lỗi hệ thống</h1>
+      <p className="lead">
         Lỗi trên trình duyệt người dùng và lỗi máy chủ, gộp theo thông điệp và đường dẫn. Đánh dấu đã xử lý sau khi sửa;
         nếu lỗi xuất hiện lại, nó tự mở lại. Không lưu địa chỉ IP.
       </p>
+      </header>
       <Flash />
       <p className="row-actions small">
         <Link href="/admin/errors">Đang mở</Link> · <Link href="/admin/errors?s=resolved">Đã xử lý</Link> ·{' '}

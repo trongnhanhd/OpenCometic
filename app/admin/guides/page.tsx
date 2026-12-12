@@ -26,11 +26,13 @@ export default async function AdminGuidesPage({ searchParams }: { searchParams: 
 
   return (
     <>
-      <h1>Hướng dẫn nguyên liệu</h1>
-      <p className="muted">
+      <header className="page-head">
+        <h1>Hướng dẫn nguyên liệu</h1>
+      <p className="lead">
         Hướng dẫn dùng (pH, pha thêm vào, kết hợp, khoảng nồng độ theo tác dụng) hiển thị cho thành viên premium trên trang nguyên liệu.
         Mọi lần sửa đều được ghi lịch sử và khôi phục được. Ưu tiên thay các khoảng “theo hướng dẫn biên tập” bằng nguồn đã công bố.
       </p>
+      </header>
       <form className="row-actions" method="get">
         <input name="q" defaultValue={q} placeholder="Tên hoặc INCI" />
         <select name="f" defaultValue={sp.f ?? ''}>

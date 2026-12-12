@@ -46,8 +46,11 @@ export default async function AdminPremium() {
 
   return (
     <>
+      <header className="page-head">
+        <h1>Đơn premium</h1>
+        <p className="lead">Xác nhận thanh toán chuyển khoản và theo dõi hạn premium của thành viên.</p>
+      </header>
       <Flash />
-      <h1>Đơn premium</h1>
       {!paymentConfigured() && (
         <p className="notice small">
           Chưa cấu hình tài khoản nhận tiền nên trang Premium chưa hiện mã QR. Đặt NEXT_PUBLIC_PAYMENT_BANK_ID, NEXT_PUBLIC_PAYMENT_ACCOUNT_NO,
