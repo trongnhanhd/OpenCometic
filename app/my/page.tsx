@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
+import Icon, { type IconName } from '@/components/Icon'
 import { RECIPE_STATUS, SEVERITY, WARNING_CATEGORY, WARNING_STATUS, label } from '@/lib/labels'
 import { updateMyWarning, updateProfile } from './actions'
 
@@ -53,62 +54,83 @@ export default async function MyRecipes() {
   const recipeSlug = new Map(recipes.map((r) => [r.id, r.slug]))
   const needsChanges = warnings.filter((w) => w.status === 'needs_changes').length
 
-  return (
-    <>
-      <h1>Công thức của tôi</h1>
-      <Flash />
-      <p className="row" style={{ gap: '0.6rem', flexWrap: 'wrap' }}>
-        <Link className="btn" href="/recipes/new">+ Đăng công thức mới</Link>
-        <Link className="btn secondary" href="/my/skin">Hồ sơ da</Link>
-        <Link className="btn secondary" href="/my/batches">Nhật ký mẻ</Link>
-        <Link className="btn secondary" href="/my/favorites">Công thức yêu thích</Link>
-        <Link className="btn secondary" href="/my/collections">Bộ sưu tập và theo dõi</Link>
-        <Link className="btn secondary" href="/my/pantry">Tủ nguyên liệu</Link>
-        <Link className="btn secondary" href="/my/prices">Bảng giá nguyên liệu</Link>
-        <Link className="btn secondary" href="/my/appeals">Kháng nghị</Link>
-        <Link className="btn secondary" href="/community?mine=1">Bài viết cộng đồng của tôi</Link>
-      </p>
-      {(rejected.length > 0 || needsChanges > 0) && (
-        <p className="notice">
-          Bạn có {rejected.length > 0 && <>{rejected.length} công thức bị trả về</>}
-          {rejected.length > 0 && needsChanges > 0 && ' và '}
-          {needsChanges > 0 && <><a href="#canh-bao">{needsChanges} cảnh báo cần sửa</a></>}. Đọc ghi chú của người duyệt, sửa rồi gửi lại.
-        </p>
-      )}
-      {recipes.length === 0 ? (
-        <p className="muted">Bạn chưa có công thức nào.</p>
-      ) : (
-        <table>
-          <thead><tr><th>Công thức</th><th>Trạng thái</th><th>Phiên bản</th><th>Cập nhật</th></tr></thead>
-          <tbody>
-            {recipes.map((r) => (
-              <tr key={r.id}>
-                <td>
-                  <Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link>
-                  {notes.has(r.id) && <div className="small"><span className="muted">Ghi chú duyệt:</span> {notes.get(r.id)}</div>}
-                </td>
-                <td>
-                  {label(RECIPE_STATUS, r.status)}
-                  {r.status === 'rejected' && <div className="small"><Link href={`/recipes/${r.slug}/edit`}>Sửa và gửi lại</Link></div>}
-                </td>
-                <td>{r.version}</td>
-                <td>{new Date(r.updated_at).toLocaleString('vi-VN')}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+  const count = (st: string) => recipes.filter((r) => r.status === st).length
+  const STATUS_CHIP: Record<string, string> = { published: 'mint', pending_review: '', draft: '', rejected: 'danger', archived: '' }
+  const tiles: { href: string; icon: IconName; title: string; hint: string }[] = [
+    { href: '/my/skin', icon: 'face', title: 'Hồ sơ da', hint: 'Gợi ý công thức hợp làn da' },
+    { href: '/my/batches', icon: 'history', title: 'Nhật ký mẻ', hint: 'Theo dõi pH, mùi, màu theo tuần' },
+    { href: '/my/favorites', icon: 'favorite', title: 'Yêu thích', hint: 'Công thức đã lưu' },
+    { href: '/my/collections', icon: 'bookmarks', title: 'Bộ sưu tập', hint: 'Bộ sưu tập và theo dõi' },
+    { href: '/my/pantry', icon: 'inventory_2', title: 'Tủ nguyên liệu', hint: 'Nguyên liệu bạn đang có' },
+    { href: '/my/prices', icon: 'payments', title: 'Bảng giá', hint: 'Tính chi phí mỗi mẻ' },
+    { href: '/community?mine=1', icon: 'forum', title: 'Bài viết của tôi', hint: 'Bài cộng đồng đã đăng' },
+    { href: '/my/appeals', icon: 'gavel', title: 'Kháng nghị', hint: 'Quyết định kiểm duyệt' },
+  ]
 
-      <h2 id="gioi-thieu">Hồ sơ công khai</h2>
-      <p className="small muted">
-        Ai cũng xem được <Link href={`/u/${user.id}`}>trang hồ sơ của bạn</Link>: tên hiển thị, giới thiệu, công thức đã xuất bản và số đóng góp.
-        Email không bao giờ hiện công khai.
-      </p>
-      <form action={updateProfile} className="card stack" style={{ maxWidth: '36rem' }}>
-        <label>Tên hiển thị<br /><input name="display_name" required maxLength={80} defaultValue={me?.display_name ?? ''} style={{ width: '100%' }} /></label>
-        <label>Giới thiệu ngắn<br /><textarea name="bio" maxLength={500} rows={3} defaultValue={me?.bio ?? ''} placeholder="Bạn hay làm loại mỹ phẩm nào, kinh nghiệm bao lâu…" style={{ width: '100%' }} /></label>
-        <div><button className="btn small-btn" type="submit">Lưu hồ sơ</button></div>
-      </form>
+  return (
+    <div className="layout-side">
+      <div>
+        <header className="page-head">
+          <h1>Xin chào, {me?.display_name ?? 'bạn'}</h1>
+          <p className="lead">Công thức, nhật ký pha chế và hồ sơ của bạn ở cùng một nơi.</p>
+        </header>
+        <Flash />
+        {(rejected.length > 0 || needsChanges > 0) && (
+          <p className="notice">
+            Bạn có {rejected.length > 0 && <>{rejected.length} công thức bị trả về</>}
+            {rejected.length > 0 && needsChanges > 0 && ' và '}
+            {needsChanges > 0 && <><a href="#canh-bao">{needsChanges} cảnh báo cần sửa</a></>}. Đọc ghi chú của người duyệt, sửa rồi gửi lại.
+          </p>
+        )}
+        <dl className="hero-stats" style={{ marginBottom: '1.5rem' }}>
+          <div><dt>Công thức</dt><dd className="mono">{recipes.length}</dd></div>
+          <div><dt>Đã xuất bản</dt><dd className="mono accent">{count('published')}</dd></div>
+          <div><dt>Chờ duyệt</dt><dd className="mono">{count('pending_review')}</dd></div>
+          <div><dt>Nháp</dt><dd className="mono">{count('draft')}</dd></div>
+          {count('rejected') > 0 && <div><dt>Bị trả về</dt><dd className="mono error-text">{count('rejected')}</dd></div>}
+        </dl>
+
+        <div className="section-head">
+          <h2>Công thức của tôi</h2>
+          <Link className="btn pill" href="/recipes/new"><Icon name="add_circle" /> Đăng công thức mới</Link>
+        </div>
+        {recipes.length === 0 ? (
+          <div className="empty-state">
+            <Icon name="science" />
+            <p>Bạn chưa có công thức nào.</p>
+            <p className="small"><Link href="/recipes/new">Soạn công thức đầu tiên</Link></p>
+          </div>
+        ) : (
+          <div className="table-wrap data-table">
+            <table>
+              <thead><tr><th>Công thức</th><th>Trạng thái</th><th className="num">Phiên bản</th><th>Cập nhật</th></tr></thead>
+              <tbody>
+                {recipes.map((r) => (
+                  <tr key={r.id}>
+                    <td>
+                      <Link className="row-title" href={`/recipes/${r.slug}`}>{r.title_vi}</Link>
+                      {notes.has(r.id) && <div className="row-sub">Ghi chú duyệt: {notes.get(r.id)}</div>}
+                      {r.status === 'rejected' && <div className="small"><Link href={`/recipes/${r.slug}/edit`}>Sửa và gửi lại</Link></div>}
+                    </td>
+                    <td><span className={`chip ${STATUS_CHIP[r.status] ?? ''}`}>{label(RECIPE_STATUS, r.status)}</span></td>
+                    <td className="num">v{r.version}</td>
+                    <td className="small muted">{new Date(r.updated_at).toLocaleDateString('vi-VN')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        <h2>Lối tắt</h2>
+        <div className="tile-grid">
+          {tiles.map((t) => (
+            <Link key={t.href} className="shortcut" href={t.href}>
+              <Icon name={t.icon} />
+              <span><strong>{t.title}</strong><span className="small muted">{t.hint}</span></span>
+            </Link>
+          ))}
+        </div>
 
       <h2 id="canh-bao">Cảnh báo tôi đề xuất</h2>
       {warnings.length === 0 ? (
@@ -142,6 +164,25 @@ export default async function MyRecipes() {
           )
         })
       )}
-    </>
+      </div>
+
+      <aside className="side-panel">
+        <div className="panel" id="gioi-thieu">
+          <div className="panel-head">
+            <span className="avatar big" aria-hidden="true">{(me?.display_name ?? 'TV').trim().split(/\s+/).slice(0, 2).map((w: string) => w[0]).join('').toUpperCase()}</span>
+            <div>
+              <h2>Hồ sơ công khai</h2>
+              <p className="small muted"><Link href={`/u/${user.id}`}>Xem trang hồ sơ của bạn</Link></p>
+            </div>
+          </div>
+          <form action={updateProfile} className="stack">
+            <label className="field">Tên hiển thị<input name="display_name" required maxLength={80} defaultValue={me?.display_name ?? ''} /></label>
+            <label className="field">Giới thiệu ngắn<textarea name="bio" maxLength={500} rows={4} defaultValue={me?.bio ?? ''} placeholder="Bạn hay làm loại mỹ phẩm nào, kinh nghiệm bao lâu…" /></label>
+            <button className="btn pill block" type="submit">Lưu hồ sơ</button>
+          </form>
+          <p className="small muted">Email không bao giờ hiện công khai.</p>
+        </div>
+      </aside>
+    </div>
   )
 }

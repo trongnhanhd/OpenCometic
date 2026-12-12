@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Icon from '@/components/Icon'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
@@ -31,20 +32,27 @@ export default async function BatchesPage() {
   return (
     <>
       <p><Link href="/my">← Của tôi</Link></p>
-      <h1>Nhật ký mẻ</h1>
-      <p className="muted">
-        Ghi lại mẻ của bạn sau 1, 4 và 12 tuần: có tách lớp, đổi mùi, đổi màu, mốc không, pH bao nhiêu. Nhật ký của mọi người được
-        tổng hợp thành mục “Độ ổn định từ cộng đồng” trên trang công thức. Thêm mẻ mới bằng nút “Tôi đã làm thử” trên trang công thức.
-      </p>
+      <header className="page-head">
+        <h1>Nhật ký mẻ</h1>
+        <p className="lead">
+          Ghi lại mẻ của bạn sau 1, 4 và 12 tuần: có tách lớp, đổi mùi, đổi màu, mốc không, pH bao nhiêu. Nhật ký của mọi người được
+          tổng hợp thành mục “Độ ổn định từ cộng đồng” trên trang công thức. Thêm mẻ mới bằng nút “Tôi đã làm thử” trên trang công thức.
+        </p>
+      </header>
       <Flash />
       {dueTotal > 0 && <p className="notice">Có {dueTotal} lần theo dõi đã tới hạn, đánh dấu bên dưới.</p>}
-      {makes.length === 0 && <p className="muted">Bạn chưa ghi mẻ nào.</p>}
+      {makes.length === 0 && (
+        <div className="empty-state">
+          <Icon name="history" />
+          <p>Bạn chưa ghi mẻ nào.</p>
+        </div>
+      )}
       {makes.map((m) => {
         const list = checks.get(m.id) ?? []
         const due = dueWeeks(m.made_on, list.map((c) => c.week))
         const next = due[0] ?? CHECK_WEEKS.find((w) => !list.some((c) => c.week === w)) ?? null
         return (
-          <section key={m.id} id={`me-${m.id}`} className="card" style={{ marginBottom: '0.8rem' }}>
+          <section key={m.id} id={`me-${m.id}`} className="card batch-card">
             <h3 style={{ margin: 0 }}>
               {m.recipe ? <Link href={`/recipes/${m.recipe.slug}`}>{m.recipe.title_vi}</Link> : m.recipe_id}
             </h3>
@@ -54,6 +62,19 @@ export default async function BatchesPage() {
               {m.ph_measured != null ? ` · pH lúc làm ${String(m.ph_measured).replace('.', ',')}` : ''}
               {due.length > 0 && <> · <strong>tới hạn theo dõi tuần {due.join(', ')}</strong></>}
             </p>
+            <ol className="week-track" aria-label="Các mốc theo dõi">
+              {CHECK_WEEKS.map((w) => {
+                const done = list.find((c) => c.week === w)
+                const state = done ? (done.mold || done.separated ? 'bad' : 'done') : due.includes(w) ? 'due' : 'todo'
+                return (
+                  <li key={w} className={state}>
+                    <span className="dot">{done ? <Icon name={state === 'bad' ? 'warning' : 'verified'} fill /> : w}</span>
+                    <span className="small">Tuần {w}</span>
+                    <span className="small muted">{done ? 'Đã ghi' : state === 'due' ? 'Tới hạn' : 'Sắp tới'}</span>
+                  </li>
+                )
+              })}
+            </ol>
             {m.note && <p className="small prewrap" style={{ margin: '0.2rem 0' }}>{m.note}</p>}
             {list.length > 0 && (
               <ul className="small">

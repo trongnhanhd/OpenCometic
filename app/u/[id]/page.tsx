@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Icon from '@/components/Icon'
 import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { CATEGORY, label } from '@/lib/labels'
@@ -73,44 +74,57 @@ export default async function UserPage({ params }: { params: Promise<Params> }) 
     postList.length >= 3 && 'Thành viên cộng đồng',
   ].filter(Boolean) as string[]
 
+  const initials = p.display_name.trim().split(/\s+/).slice(0, 2).map((w: string) => w[0]).join('').toUpperCase()
+
   return (
     <article>
-      <h1 style={{ marginBottom: '0.2rem' }}>{p.display_name}</h1>
-      <p className="small muted" style={{ marginTop: 0 }}>
-        {ROLE[p.role] && <><span className="chip">{ROLE[p.role]}</span> · </>}
-        {p.expert_title && <><span className="chip">Chuyên gia: {p.expert_title}</span> · </>}
-        Tham gia {new Date(p.created_at).toLocaleDateString('vi-VN')}
-        {' · '}{(followers as number | null) ?? 0} người theo dõi
-        {user?.id === p.id && <> · <Link href="/my#gioi-thieu">Sửa giới thiệu</Link></>}
-      </p>
+      <header className="profile-hero">
+        <span className="avatar huge" aria-hidden="true">{initials}</span>
+        <div className="profile-main">
+          <h1>{p.display_name}</h1>
+          <div className="chips">
+            {ROLE[p.role] && <span className="chip mint">{ROLE[p.role]}</span>}
+            {p.expert_title && <span className="chip big"><Icon name="verified" /> Chuyên gia: {p.expert_title}</span>}
+            {badges.map((b) => <span key={b} className="chip big">{b}</span>)}
+          </div>
+          <p className="small muted">
+            Tham gia {new Date(p.created_at).toLocaleDateString('vi-VN')} · {(followers as number | null) ?? 0} người theo dõi
+            {user?.id === p.id && <> · <Link href="/my#gioi-thieu">Sửa giới thiệu</Link></>}
+          </p>
+          {p.bio && <p className="lead prewrap">{p.bio}</p>}
+        </div>
+        <div className="profile-actions">
+          {user && user.id !== p.id && (
+            <form action={toggleFollow}>
+              <input type="hidden" name="author_id" value={p.id} />
+              <input type="hidden" name="on" value={isFollowing ? '0' : '1'} />
+              <input type="hidden" name="back" value={`/u/${p.id}`} />
+              <button className={isFollowing ? 'btn secondary pill' : 'btn pill'} type="submit">{isFollowing ? 'Đang theo dõi ✓' : '+ Theo dõi'}</button>
+            </form>
+          )}
+          {user && user.id !== p.id && p.role === 'member' && (
+            <Link className="small" href={`/governance?nominee=${p.id}#de-cu`}>Đề cử làm điều hành viên</Link>
+          )}
+          {!user && <p className="small"><Link href={`/login?next=/u/${p.id}`}>Đăng nhập</Link> để theo dõi và nhận thông báo khi có công thức mới.</p>}
+        </div>
+      </header>
       <Flash />
-      {user && user.id !== p.id && (
-        <form action={toggleFollow} style={{ margin: '0.3rem 0' }}>
-          <input type="hidden" name="author_id" value={p.id} />
-          <input type="hidden" name="on" value={isFollowing ? '0' : '1'} />
-          <input type="hidden" name="back" value={`/u/${p.id}`} />
-          <button className={isFollowing ? 'btn secondary small' : 'btn small'} type="submit">{isFollowing ? 'Đang theo dõi ✓' : '+ Theo dõi'}</button>
-        </form>
-      )}
-      {user && user.id !== p.id && p.role === 'member' && (
-        <p className="small"><Link href={`/governance?nominee=${p.id}#de-cu`}>Đề cử làm điều hành viên</Link></p>
-      )}
-      {!user && <p className="small"><Link href={`/login?next=/u/${p.id}`}>Đăng nhập</Link> để theo dõi và nhận thông báo khi có công thức mới.</p>}
-      {p.bio && <p className="prewrap">{p.bio}</p>}
-      {badges.length > 0 && <div className="chips">{badges.map((b) => <span key={b} className="chip">{b}</span>)}</div>}
-      <div className="profile-stats">
-        {stats.map((s) => <div key={s.l} className="card small"><strong>{s.n}</strong>{s.l}</div>)}
-      </div>
+      <dl className="hero-stats" style={{ margin: '0 0 2rem' }}>
+        {stats.map((x) => <div key={x.l}><dt>{x.l.charAt(0).toUpperCase() + x.l.slice(1)}</dt><dd className="mono">{x.n}</dd></div>)}
+      </dl>
 
       <h2>Công thức đã xuất bản</h2>
       {recipeList.length === 0 ? (
         <p className="muted">Chưa có công thức nào được xuất bản.</p>
       ) : (
-        <ul>
+        <div className="tile-grid">
           {recipeList.map((x) => (
-            <li key={x.id}><Link href={`/recipes/${x.slug}`}>{x.title_vi}</Link> <span className="muted small">· {label(CATEGORY, x.category)}</span></li>
+            <Link key={x.id} className="shortcut" href={`/recipes/${x.slug}`}>
+              <Icon name="science" />
+              <span><strong>{x.title_vi}</strong><span className="small muted">{label(CATEGORY, x.category)}</span></span>
+            </Link>
           ))}
-        </ul>
+        </div>
       )}
 
       {p.expert_title && (
