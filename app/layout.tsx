@@ -92,7 +92,7 @@ async function Nav() {
           <span className="nav-theme"><ThemeToggle compact /></span>
           {user ? (
             <>
-              <Link className="btn pill" href="/recipes/new"><Icon name="add_circle" /> Đăng công thức</Link>
+              <Link className="btn pill" href="/recipes/new" title="Đăng công thức"><Icon name="add_circle" /><span className="nav-cta-text">Đăng công thức</span></Link>
               <Link className="nav-icon" href="/notifications" aria-label={unread ? `Thông báo, ${unread} chưa đọc` : 'Thông báo'} title="Thông báo">
                 <Icon name="notifications" />{unread > 0 && <span className="count-badge">{unread > 99 ? '99+' : unread}</span>}
                 <span className="nav-mobile-label">Thông báo</span>
