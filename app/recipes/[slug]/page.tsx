@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
-import { loadRecipe } from '@/lib/recipes'
+import { loadForkTree, loadRecipe } from '@/lib/recipes'
+import ForkTree from '@/components/ForkTree'
 import {
   CATEGORY, COST, DIFFICULTY, EXCLUSIVE_LICENSE_NAME, LICENSE_NAME, LICENSE_URL, PREMIUM_LICENSE_NAME, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, SKIN_TYPE, WARNING_CATEGORY, label,
 } from '@/lib/labels'
@@ -36,7 +37,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const r = await loadRecipe(supabase, slug)
   if (!r) notFound()
 
-  const [{ data: comments }, { data: stats }, { data: myRating }, { data: makes }, { data: blockers }] = await Promise.all([
+  const [{ data: comments }, { data: stats }, { data: myRating }, { data: makes }, { data: blockers }, forkTree] = await Promise.all([
     supabase
       .from('comments')
       .select('id, body, status, created_at, user_id, author:profiles(display_name)')
@@ -53,6 +54,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       .order('created_at', { ascending: false })
       .limit(10),
     !['published', 'archived'].includes(r.status) ? supabase.rpc('recipe_publish_blockers', { p_recipe_id: r.id }) : Promise.resolve({ data: [] }),
+    loadForkTree(supabase, r),
   ])
 
   const published = r.status === 'published'
@@ -260,6 +262,12 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           <Link href={`/recipes/${r.origin.slug}`}>
             {r.is_new_version ? `phiên bản ${r.origin.version}` : `“${r.origin.title_vi}” – ${r.origin.author_display}`}
           </Link>
+          {forkTree && <> · <a href="#cay-phai-sinh">Xem cây phái sinh</a></>}
+        </div>
+      )}
+      {!r.origin && forkTree && (
+        <div className="muted small">
+          Có {forkTree.size - 1} bản phái sinh từ công thức này · <a href="#cay-phai-sinh">Xem cây phái sinh</a>
         </div>
       )}
       <div className="chips">
@@ -451,6 +459,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           )}
         </aside>
       </div>
+
+      {forkTree && <ForkTree tree={forkTree} currentId={r.id} />}
 
       <section id="cong-dong">
         <h2>Cộng đồng</h2>

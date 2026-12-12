@@ -59,6 +59,7 @@ Chuyển từ `data/tools/build_seed.py` vào cơ sở dữ liệu. Lỗi chặn
 Khi gửi duyệt một công thức có nước, hệ thống tự thêm cảnh báo bảo quản mức “Nguy hiểm” (nếu chưa có), nên công thức chỉ xuất bản được sau khi cảnh báo này được duyệt.
 Nhãn INCI, dị ứng, thuần chay, hệ bảo quản và các tag tự động được tính lại mỗi lần lưu (`refresh_recipe_derived`), cho kết quả trùng với `build_seed.py` trên 8 công thức mẫu.
 Công thức đã xuất bản không sửa trực tiếp. Tác giả bấm “Tạo phiên bản mới”: hệ thống tạo bản sao nháp với phiên bản + 1; khi bản đó được duyệt và xuất bản, bản cũ chuyển sang “Lưu trữ” (vẫn xem được) và trỏ tới bản mới. Người khác bấm “Tạo bản phái sinh”: bản sao thuộc về họ, phiên bản 1, tự ghi nguồn bản gốc theo CC BY-SA.
+Trang công thức hiện mục “Cây phái sinh” khi có bản gốc hoặc bản phái sinh: bản gốc xa nhất người xem thấy được, các nhánh phái sinh và phiên bản mới, đánh dấu công thức đang xem (`loadForkTree` trong `lib/recipes.ts`, mỗi tầng một truy vấn, RLS ẩn bản nháp và công thức độc quyền của người khác).
 
 ### Phân quyền
 
@@ -265,7 +266,7 @@ GitHub Actions (`.github/workflows/ci.yml`) chạy kiểm thử này cùng kiể
 Xem đầy đủ trong [docs/ROADMAP.md](docs/ROADMAP.md). Một số việc gần nhất:
 
 - Trang quản lý thư viện nguyên liệu và giới hạn pháp lý cho quản trị viên (hiện sửa qua Supabase Table Editor).
-- Cây phái sinh và so sánh thay đổi giữa các phiên bản.
+- So sánh thay đổi giữa các phiên bản và giữa bản phái sinh với bản gốc.
 - Chống spam: giới hạn tần suất bình luận, CAPTCHA khi đăng ký (Supabase hỗ trợ hCaptcha/Turnstile).
 - Đồng bộ công thức đã xuất bản ra một repo GitHub để mọi người gửi đề xuất sửa bằng pull request.
 - Nếu cần thảo luận rộng ngoài trang công thức, gắn thêm Discourse.

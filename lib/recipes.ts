@@ -270,3 +270,58 @@ export function toExport(r: FullRecipe, batchG?: number) {
     exported_at: new Date().toISOString(),
   }
 }
+
+/** Một nút trong cây phái sinh: bản phái sinh (fork) hoặc phiên bản mới của cùng công thức. */
+export type ForkNode = RelatedRecipe & { is_new_version: boolean; children: ForkNode[] }
+export type ForkTree = { root: ForkNode; size: number; truncated: boolean }
+
+const TREE_SELECT = RELATED_SELECT + ', forked_from, is_new_version'
+const TREE_MAX_DEPTH = 8
+const TREE_MAX_NODES = 200
+
+/**
+ * Cây phái sinh chứa công thức: đi ngược forked_from tới bản gốc xa nhất người xem thấy được,
+ * rồi lấy các nhánh con theo từng tầng (một truy vấn mỗi tầng). RLS quyết định nút nào hiện ra
+ * (bản nháp của người khác, công thức độc quyền của người khác bị ẩn cùng cả nhánh dưới nó).
+ * Trả về null khi công thức không có bản gốc lẫn bản phái sinh.
+ */
+export async function loadForkTree(supabase: SupabaseClient, r: { id: string; forked_from: string | null }): Promise<ForkTree | null> {
+  const toNode = (x: any): ForkNode => ({
+    id: x.id, slug: x.slug, title_vi: x.title_vi, version: x.version, status: x.status,
+    author_display: x.author?.display_name ?? x.author_name ?? 'Ẩn danh',
+    is_new_version: !!x.is_new_version, children: [],
+  })
+  // 1. Đi lên tới bản gốc
+  let rootId = r.id
+  let parent = r.forked_from
+  const seen = new Set([r.id])
+  for (let i = 0; parent && i < TREE_MAX_DEPTH && !seen.has(parent); i++) {
+    const { data } = await supabase.from('recipes').select('id, forked_from').eq('id', parent).maybeSingle()
+    if (!data) break
+    seen.add(data.id)
+    rootId = data.id
+    parent = data.forked_from
+  }
+  // 2. Lấy nút gốc và các tầng con
+  const { data: rootRow } = await supabase.from('recipes').select(TREE_SELECT).eq('id', rootId).maybeSingle()
+  if (!rootRow) return null
+  const root = toNode(rootRow)
+  const byId = new Map<string, ForkNode>([[root.id, root]])
+  let level = [root.id]
+  let truncated = false
+  for (let depth = 0; level.length && depth < TREE_MAX_DEPTH; depth++) {
+    const { data } = await supabase.from('recipes').select(TREE_SELECT).in('forked_from', level).order('created_at').limit(TREE_MAX_NODES)
+    const next: string[] = []
+    for (const x of (data ?? []) as any[]) {
+      if (byId.has(x.id)) continue
+      if (byId.size >= TREE_MAX_NODES) { truncated = true; break }
+      const node = toNode(x)
+      byId.get(x.forked_from)?.children.push(node)
+      byId.set(node.id, node)
+      next.push(node.id)
+    }
+    level = next
+    if (depth === TREE_MAX_DEPTH - 1 && level.length) truncated = true
+  }
+  return byId.size > 1 ? { root, size: byId.size, truncated } : null
+}
