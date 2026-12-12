@@ -1,0 +1,383 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-cometic-7xeg.vercel.app/schema/opencosmetic.recipe.v1.json",
+  "title": "OpenCosmetic recipe export, format_version 1",
+  "description": "Một công thức như /api/recipes/{slug} trả về, và mỗi phần tử trong mảng recipes của /api/export.",
+  "type": "object",
+  "required": [
+    "format",
+    "format_version",
+    "id",
+    "slug",
+    "version",
+    "title_vi",
+    "category",
+    "product_type",
+    "contains_water",
+    "batch_g",
+    "phases",
+    "steps",
+    "inci_label",
+    "safety_warnings",
+    "license",
+    "disclaimer_vi",
+    "exported_at"
+  ],
+  "properties": {
+    "format": {
+      "const": "opencosmetic.recipe"
+    },
+    "format_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^rcp_[a-z0-9_]+$"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title_vi": {
+      "type": "string"
+    },
+    "title_en": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "description_vi": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "category": {
+      "type": "string"
+    },
+    "product_type": {
+      "enum": [
+        "leave_on",
+        "rinse_off"
+      ]
+    },
+    "contains_water": {
+      "type": "boolean"
+    },
+    "difficulty": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "target_ph": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 14
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 14
+            }
+          }
+        }
+      ]
+    },
+    "estimated_shelf_life_months": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "storage_vi": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "benefits_vi": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "usage_vi": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "target_users_vi": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "contraindications_vi": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "batch_g": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Khối lượng mẻ (gam) dùng để tính cột grams; đổi bằng ?batch="
+    },
+    "phases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "name_vi",
+          "items"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name_vi": {
+            "type": "string"
+          },
+          "temperature_c": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "max": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "ingredient_id",
+                "name_vi",
+                "inci_name",
+                "percentage"
+              ],
+              "properties": {
+                "ingredient_id": {
+                  "type": "string",
+                  "pattern": "^ing_[a-z0-9_]+$"
+                },
+                "name_vi": {
+                  "type": "string"
+                },
+                "inci_name": {
+                  "type": "string"
+                },
+                "percentage": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "grams": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "is_qs": {
+                  "type": "boolean",
+                  "description": "Vừa đủ (q.s.) đến 100%"
+                },
+                "is_optional": {
+                  "type": "boolean"
+                },
+                "note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "equipment": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "inci_label": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Danh sách INCI theo thứ tự giảm dần hàm lượng"
+    },
+    "allergen_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "derived_from": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "relation",
+            "slug"
+          ],
+          "properties": {
+            "relation": {
+              "enum": [
+                "fork",
+                "previous_version"
+              ]
+            },
+            "slug": {
+              "type": "string"
+            },
+            "version": {
+              "type": "integer"
+            },
+            "title_vi": {
+              "type": "string"
+            },
+            "author": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        }
+      ]
+    },
+    "superseded_by": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string"
+            },
+            "version": {
+              "type": "integer"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        }
+      ]
+    },
+    "safety_warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "severity",
+          "category",
+          "text_vi",
+          "reviewed"
+        ],
+        "properties": {
+          "severity": {
+            "enum": [
+              "danger",
+              "warning",
+              "info"
+            ]
+          },
+          "category": {
+            "type": "string"
+          },
+          "text_vi": {
+            "type": "string"
+          },
+          "reviewed": {
+            "type": "boolean",
+            "description": "false: cảnh báo nguy hiểm do hệ thống tạo, chưa được người duyệt"
+          }
+        }
+      }
+    },
+    "license": {
+      "type": "object",
+      "required": [
+        "spdx",
+        "attribution"
+      ],
+      "properties": {
+        "spdx": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "CC-BY-SA-4.0 cho công thức công khai; null cho premium và độc quyền"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "name": {
+          "type": "string"
+        },
+        "terms_vi": {
+          "type": "string"
+        },
+        "attribution": {
+          "type": "string",
+          "description": "Dòng ghi công bắt buộc khi chia sẻ lại"
+        }
+      }
+    },
+    "disclaimer_vi": {
+      "type": "string"
+    },
+    "exported_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

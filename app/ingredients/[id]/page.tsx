@@ -15,6 +15,10 @@ import {
   type IngredientReview, type LibraryIngredient, type ReviewStats,
 } from '@/lib/ingredients'
 import { deleteReview, moderateReview, saveReview } from '../actions'
+import { deleteSubstitute, moderateSubstituteAction, suggestSubstitute } from '../substitute-actions'
+import ShareButtons from '@/components/ShareButtons'
+import { SITE_URL } from '@/lib/supabase/env'
+import { SUBSTITUTE_SELECT, otherSide, type Substitute } from '@/lib/substitutes'
 
 export const dynamic = 'force-dynamic'
 
@@ -115,6 +119,13 @@ export default async function IngredientPage({ params }: { params: Promise<Param
   const mine = user ? reviews.find((r) => r.user_id === user.id) ?? null : null
   const sources = (sourceData ?? []) as { id: string; title: string; url: string | null }[]
   const range = doseRange(ing.typical_use_min, ing.typical_use_max)
+  const [{ data: subData }, { data: allIng }] = await Promise.all([
+    supabase.from('ingredient_substitutes').select(SUBSTITUTE_SELECT).or(`ingredient_id.eq.${id},substitute_id.eq.${id}`).order('created_at'),
+    user ? supabase.from('ingredients').select('id, name_vi').eq('status', 'approved').neq('id', id).order('name_vi') : Promise.resolve({ data: [] }),
+  ])
+  const subs = (subData ?? []) as unknown as Substitute[]
+  const taken = new Set(subs.map((s) => otherSide(s, id)?.id))
+  const choices = ((allIng ?? []) as { id: string; name_vi: string }[]).filter((i) => !taken.has(i.id))
 
   return (
     <article>
@@ -129,6 +140,9 @@ export default async function IngredientPage({ params }: { params: Promise<Param
         {ing.allergens.map((a) => <span key={a} className="chip danger">Dị ứng: {a}</span>)}
       </div>
       {ing.notes && <p className="prewrap">{ing.notes}</p>}
+      {ing.status === 'approved' && (
+        <ShareButtons url={`${SITE_URL}/ingredients/${id}`} title={`${ing.name_vi} (${ing.inci_name})`} text={`${ing.name_vi} – công dụng, liều dùng, giới hạn pháp lý trên OpenCosmetic`} />
+      )}
 
       <div className="layout-2">
         <div>
@@ -243,6 +257,71 @@ export default async function IngredientPage({ params }: { params: Promise<Param
           </div>
         </aside>
       </div>
+
+      <section id="thay-the">
+        <h2>Nguyên liệu thay thế tương đương</h2>
+        <p className="small muted">
+          Thành viên gợi ý, điều hành viên duyệt. Thay nguyên liệu có thể đổi kết cấu, độ ổn định và giới hạn pháp lý: hãy kiểm tra lại công thức
+          và cảnh báo sau khi đổi.
+        </p>
+        {subs.length === 0 && <p className="muted small">Chưa có gợi ý nào.</p>}
+        <ul className="forum-list">
+          {subs.map((s) => {
+            const o = otherSide(s, id)
+            return (
+              <li key={s.id} className="card">
+                <strong>{o ? <Link href={`/ingredients/${o.id}`}>{o.name_vi}</Link> : '–'}</strong>
+                {s.status === 'pending' && <span className="chip">Chờ duyệt</span>}
+                {s.status === 'hidden' && <span className="chip danger">Đã ẩn</span>}
+                <div className="prewrap small">{s.note}</div>
+                <div className="small muted">
+                  Gợi ý bởi <UserLink id={s.user_id} name={s.author?.display_name} /> · {fmtTime(s.created_at)}
+                </div>
+                {(isStaff || (user?.id === s.user_id && s.status === 'pending')) && (
+                  <div className="row-actions">
+                    {isStaff && (
+                      <form action={moderateSubstituteAction} className="row-actions">
+                        <input type="hidden" name="id" value={s.id} />
+                        <input type="hidden" name="back_id" value={id} />
+                        <input name="note" placeholder="Lý do (khi ẩn)" maxLength={500} />
+                        {s.status !== 'visible' && <button className="btn small-btn" type="submit" name="status" value="visible">Duyệt</button>}
+                        {s.status !== 'hidden' && <button className="btn secondary small-btn" type="submit" name="status" value="hidden">Ẩn</button>}
+                      </form>
+                    )}
+                    <form action={deleteSubstitute}>
+                      <input type="hidden" name="id" value={s.id} />
+                      <input type="hidden" name="back_id" value={id} />
+                      <button className="btn secondary small-btn" type="submit">Xoá</button>
+                    </form>
+                  </div>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+        {ing.status === 'approved' && (user ? (
+          <details>
+            <summary>Gợi ý nguyên liệu thay thế</summary>
+            <form action={suggestSubstitute} className="card stack small" style={{ maxWidth: '36rem', marginTop: '0.4rem' }}>
+              <input type="hidden" name="ingredient_id" value={id} />
+              <label>
+                Nguyên liệu thay được
+                <select name="substitute_id" required defaultValue="">
+                  <option value="" disabled>Chọn nguyên liệu</option>
+                  {choices.map((c) => <option key={c.id} value={c.id}>{c.name_vi}</option>)}
+                </select>
+              </label>
+              <label>
+                Cách đổi và khác biệt
+                <textarea name="note" required minLength={10} maxLength={1000} rows={3} placeholder="Ví dụ: thay 1:1 trong pha dầu; kết cấu nhẹ hơn, hạn dùng ngắn hơn." />
+              </label>
+              <button className="btn" type="submit">Gửi gợi ý</button>
+            </form>
+          </details>
+        ) : (
+          <p className="small"><Link href={`/login?next=/ingredients/${id}%23thay-the`}>Đăng nhập</Link> để gợi ý nguyên liệu thay thế.</p>
+        ))}
+      </section>
 
       <section id="danh-gia">
         <h2>Đánh giá của thành viên</h2>
