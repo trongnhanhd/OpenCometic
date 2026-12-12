@@ -15,12 +15,13 @@ Tài liệu: [Kiến trúc](docs/ARCHITECTURE.md) · [Lộ trình phát triển]
 | Trang | Chức năng |
 |---|---|
 | `/` | Công thức mở (cộng đồng đóng góp, CC BY-SA 4.0) đã xuất bản, tìm theo tên/nguyên liệu/INCI, lọc theo nhóm, độ khó, tag |
-| `/recipes/[slug]` | Cảnh báo an toàn, bảng thành phần có máy tính quy đổi gam theo mẻ, cách làm, dụng cụ, nhãn INCI, giấy phép và dòng ghi nguồn. Bình luận, đánh giá sao, “Tôi đã làm thử”, đề xuất cảnh báo mới |
+| `/recipes/[slug]` | Cảnh báo an toàn, bảng thành phần có máy tính quy đổi gam theo mẻ, cách làm, dụng cụ, nhãn INCI, giấy phép và dòng ghi nguồn. Bình luận, đánh giá chi tiết (sao, dễ làm, cảm giác trên da / tóc, độ ổn định, số tuần đã dùng, loại da của người đánh giá, nhận xét; lọc theo loại da; người đã làm thử có nhãn và được xếp trước; điều hành viên ẩn đánh giá), “Tôi đã làm thử”, lưu công thức yêu thích, đề xuất cảnh báo mới (migration `20261212100000_recipe_reviews_favorites.sql`) |
 | `/recipes/[slug]/print` | Bản in có ô đánh dấu đã cân, dùng “In / Lưu PDF” của trình duyệt |
 | `/api/recipes/[slug]?batch=50` | Tải công thức dạng JSON, kèm giấy phép và dòng ghi nguồn |
 | `/api/export` | Tải toàn bộ công thức đã xuất bản trong một file |
 | `/recipes/new`, `/recipes/[slug]/edit` | Thành viên soạn công thức: pha, nguyên liệu, %, nút “Tính nước vừa đủ”, các bước, dụng cụ, tag. Lưu thành nháp |
 | `/my` | Công thức của tôi và trạng thái; công thức bị trả về hiện ghi chú của người duyệt và nút “Sửa và gửi lại”; cảnh báo tôi đề xuất (sửa cảnh báo “cần sửa” rồi gửi lại) |
+| `/my/favorites` | Công thức yêu thích của tôi (chỉ mình xem) |
 | `/ingredients`, `/ingredients/[id]` | **Thư viện nguyên liệu**: tìm theo tên / INCI, lọc theo chức năng; từng nguyên liệu có chức năng, pha thêm vào, liều thường dùng, nguồn gốc, đặc tính với da, giới hạn pháp lý theo khu vực, cảnh báo an toàn, công thức đã xuất bản đang dùng, bài thảo luận liên quan; hướng dẫn dùng (pH, khoảng tối ưu) cho premium. Thành viên chấm sao (kèm chất lượng, dễ dùng, mùi tuỳ chọn), ghi nơi mua và nhận xét; điều hành viên ẩn / hiện (migration `20261212090000_ingredient_reviews.sql`). Tên nguyên liệu trên trang công thức nối sang trang này. |
 | `/sitemap.xml`, `/robots.txt` | Sơ đồ trang cho máy tìm kiếm: công thức đã xuất bản (mở và premium), nguyên liệu đã duyệt, bài cộng đồng đang hiện; dựng lại mỗi giờ. Trang 404 và trang lỗi riêng |
 | `/premium` | Công thức premium, bộ tiêu chuẩn premium, đăng ký gói (chuyển khoản VietQR), đơn của tôi và hạn premium |

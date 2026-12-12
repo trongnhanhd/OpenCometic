@@ -18,9 +18,10 @@ import ProfileFit, { type Fit, type MyFeedback } from '@/components/ProfileFit'
 import type { SkinScore } from '@/lib/skin'
 import { REGION_CODES, regionName, regionVerdict, type LegalRegion, type LegalRow } from '@/lib/legal'
 import Flash from '@/components/Flash'
+import RecipeReviews, { type MyReview, type RecipeReview, type ReviewSummary } from '@/components/RecipeReviews'
 import BatchCalculator from './BatchCalculator'
 import { changeStatusAction, forkRecipeAction, setVisibilityAction } from '../editor-actions'
-import { addComment, deleteComment, logMake, moderateComment, proposeWarning, rate } from './actions'
+import { addComment, deleteComment, logMake, moderateComment, proposeWarning, toggleFavorite } from './actions'
 
 export const dynamic = 'force-dynamic'
 
@@ -46,14 +47,17 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   }
 }
 
-export default async function RecipePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ kv?: string | string[]; hs?: string }> }) {
+export default async function RecipePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ kv?: string | string[]; hs?: string; rv?: string }> }) {
   const { slug } = await params
   const sp = await searchParams
   const { supabase, user, isStaff, isPremium } = await getViewer()
   const r = await loadRecipe(supabase, slug)
   if (!r) notFound()
 
-  const [{ data: comments }, { data: stats }, { data: myRating }, { data: makes }, { data: blockers }, forkTree] = await Promise.all([
+  const [
+    { data: comments }, { data: stats }, { data: myRating }, { data: makes }, { data: blockers }, forkTree,
+    { data: extStats }, { data: reviewData }, { data: makerData }, { data: favData },
+  ] = await Promise.all([
     supabase
       .from('comments')
       .select('id, body, status, created_at, user_id, author:profiles(display_name)')
@@ -61,7 +65,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       .order('created_at'),
     supabase.from('recipe_stats').select('avg_stars, rating_count, make_count').eq('recipe_id', r.id).maybeSingle(),
     user
-      ? supabase.from('ratings').select('stars').eq('recipe_id', r.id).eq('user_id', user.id).maybeSingle()
+      ? supabase.from('ratings').select('stars, ease, feel, stability, used_weeks, skin_type, body, status').eq('recipe_id', r.id).eq('user_id', user.id).maybeSingle()
       : Promise.resolve({ data: null }),
     supabase
       .from('recipe_makes')
@@ -71,6 +75,16 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       .limit(10),
     !['published', 'archived'].includes(r.status) ? supabase.rpc('recipe_publish_blockers', { p_recipe_id: r.id }) : Promise.resolve({ data: [] }),
     loadForkTree(supabase, r),
+    // Đánh giá chi tiết (tách riêng để trang vẫn chạy khi CSDL chưa có cột mới)
+    supabase.from('recipe_stats').select('avg_ease, avg_feel, avg_stability, review_count').eq('recipe_id', r.id).maybeSingle(),
+    supabase
+      .from('ratings')
+      .select('user_id, stars, ease, feel, stability, used_weeks, skin_type, body, status, created_at, updated_at, author:profiles(display_name)')
+      .eq('recipe_id', r.id)
+      .order('updated_at', { ascending: false })
+      .limit(200),
+    supabase.from('recipe_makes').select('user_id').eq('recipe_id', r.id).limit(2000),
+    user ? supabase.from('recipe_favorites').select('recipe_id').eq('recipe_id', r.id).maybeSingle() : Promise.resolve({ data: null }),
   ])
 
   const published = r.status === 'published'
@@ -125,6 +139,10 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const checkErrors = checkList.filter((c) => c.level === 'error')
   type C = { id: number; body: string; status: string; created_at: string; user_id: string; author: { display_name: string } | null }
   type M = { id: number; batch_g: number | null; note: string | null; made_on: string; author: { display_name: string } | null }
+  const reviews = (reviewData ?? []) as unknown as RecipeReview[]
+  const makers = new Set(((makerData ?? []) as { user_id: string }[]).map((m) => m.user_id))
+  const isFavorite = !!favData
+  const ext = (extStats ?? null) as ReviewSummary | null
 
   const calcPhases = r.phases.map((p) => ({
     code: p.code,
@@ -324,6 +342,21 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       </div>
       {r.description_vi && <p>{r.description_vi}</p>}
       {published && r.visibility !== 'exclusive' && <ShareButtons url={`${SITE_URL}/recipes/${r.slug}`} title={r.title_vi} />}
+      {(published || archived) && (
+        <div className="row small no-print" style={{ margin: '0.4rem 0' }}>
+          {user ? (
+            <form action={toggleFavorite}>
+              <input type="hidden" name="slug" value={r.slug} />
+              <input type="hidden" name="recipe_id" value={r.id} />
+              <input type="hidden" name="on" value={isFavorite ? '0' : '1'} />
+              <button className="btn secondary small" type="submit">{isFavorite ? '♥ Đã lưu yêu thích' : '♡ Lưu vào yêu thích'}</button>
+            </form>
+          ) : (
+            <Link href={`/login?next=/recipes/${r.slug}`}>Đăng nhập để lưu công thức yêu thích</Link>
+          )}
+          {isFavorite && <Link href="/my/favorites">Xem công thức yêu thích</Link>}
+        </div>
+      )}
 
       <div className="layout-2">
         <div>
@@ -524,19 +557,28 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           <p><Link href={`/login?next=/recipes/${r.slug}`}>Đăng nhập</Link> để bình luận, đánh giá hoặc chia sẻ mẻ làm thử.</p>
         )}
 
+        {(published || archived) && (
+          <RecipeReviews
+            slug={r.slug}
+            recipeId={r.id}
+            hairCare={r.category === 'hair_care'}
+            canReview={published && !!user}
+            loggedIn={!!user}
+            userId={user?.id ?? null}
+            isStaff={isStaff}
+            hasMade={!!user && makers.has(user.id)}
+            mine={(myRating ?? null) as MyReview | null}
+            reviews={reviews}
+            makers={makers}
+            summary={ext}
+            avgStars={stats?.rating_count ? Number(stats.avg_stars) : null}
+            ratingCount={stats?.rating_count ?? 0}
+            filterSkin={sp.rv ?? null}
+          />
+        )}
+
         {published && user && (
           <div className="layout-2">
-            <form action={rate} className="card">
-              <input type="hidden" name="slug" value={r.slug} />
-              <input type="hidden" name="recipe_id" value={r.id} />
-              <strong>Đánh giá của bạn</strong>
-              <div className="row" style={{ marginTop: '0.4rem' }}>
-                <select name="stars" defaultValue={String(myRating?.stars ?? 5)}>
-                  {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{'★'.repeat(n)} ({n})</option>)}
-                </select>
-                <button className="btn small" type="submit">Lưu</button>
-              </div>
-            </form>
             <form action={logMake} className="card">
               <input type="hidden" name="slug" value={r.slug} />
               <input type="hidden" name="recipe_id" value={r.id} />

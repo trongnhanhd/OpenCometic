@@ -63,7 +63,7 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 | ✅ | Quy trình “cần sửa”: người tạo thấy ghi chú duyệt, sửa và gửi lại cảnh báo / công thức | S | `recipe_review_notes`, trang `/my`, ghi chú trên trang công thức |
 | ⬜ | Thông báo (trong trang và email) khi công thức / cảnh báo được duyệt, từ chối, có bình luận mới | M | |
 | ⬜ | Hồ sơ công khai: công thức đã đăng, mẻ đã làm, huy hiệu đóng góp | M | |
-| ⬜ | Yêu thích / bộ sưu tập công thức | S | `favorites` trong SCHEMA.md |
+| ✅ | Yêu thích công thức | S | Bảng `recipe_favorites`, nút trên trang công thức, trang `/my/favorites` |
 | ⬜ | Ảnh cho công thức và mẻ làm thử (Supabase Storage), ảnh cũng phải qua kiểm duyệt | M | |
 | ⬜ | Báo cáo vi phạm cho bình luận, ảnh, công thức; hàng đợi báo cáo trong `/admin` | M | |
 | ✅ | Phiên bản mới qua bản sao: bản cũ được lưu trữ, vẫn xem được, trỏ tới bản mới | – | `fork_recipe`, cột `forked_from`, `superseded_by` |
@@ -80,11 +80,11 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 | ✅ | Chấm sao công thức (1–5), số người đã làm thử | – | Đã có |
 | ✅ | Nút chia sẻ công thức: sao chép liên kết, Facebook, chia sẻ hệ thống trên điện thoại (Web Share API, gồm Zalo, Messenger) | S | `components/ShareButtons.tsx`, chỉ hiện với công thức đã xuất bản, không độc quyền |
 | ✅ | Ảnh xem trước khi chia sẻ (Open Graph): tên, loại, độ khó, điểm đánh giá, số lần làm thử | S | `app/recipes/[slug]/opengraph-image.tsx`, phông Be Vietnam Pro; nháp và công thức độc quyền không có thẻ chia sẻ, đặt noindex |
-| ⬜ | Đánh giá công thức chi tiết: sao kèm nhận xét và tiêu chí (dễ làm, cảm giác trên da/tóc, độ ổn định sau vài tuần), lọc theo loại da của người đánh giá | M | Mở rộng bảng `ratings` |
+| ✅ | Đánh giá công thức chi tiết: sao kèm nhận xét và tiêu chí (dễ làm, cảm giác trên da/tóc, độ ổn định sau vài tuần), lọc theo loại da của người đánh giá | M | Migration `20261212100000_recipe_reviews_favorites.sql`, `components/RecipeReviews.tsx` |
 | ✅ | Đánh giá nguyên liệu: sao và nhận xét về chất lượng, mùi, độ dễ dùng, nơi mua; điểm trung bình hiện trên trang nguyên liệu | M | Migration `20261212090000_ingredient_reviews.sql`, view `ingredient_review_stats` |
 | ⬜ | Chia sẻ nguyên liệu: liên kết, nút chia sẻ, thành viên gợi ý nguyên liệu thay thế tương đương | S | |
 | ⬜ | Đánh dấu nhận xét hữu ích, sắp xếp nhận xét theo độ hữu ích | S | |
-| ⬜ | Chống gian lận đánh giá: chỉ người đã đăng nhập, một đánh giá mỗi người, ưu tiên người đã ghi “đã làm thử” | S | |
+| ✅ | Chống gian lận đánh giá: chỉ người đã đăng nhập, một đánh giá mỗi người, ưu tiên người đã ghi “đã làm thử” | S | Nhãn “Đã làm thử”, xếp trước; điều hành viên ẩn đánh giá (`moderate_rating`), đánh giá bị ẩn không tính điểm |
 | ⬜ | Bảng xếp hạng: công thức được đánh giá cao, nguyên liệu được dùng và ưa chuộng nhất | S | Dựa trên `recipe_stats` và view mới cho nguyên liệu |
 
 **Hoàn thành khi:** có ít nhất 20 công thức do thành viên đăng được xuất bản, thời gian duyệt trung bình dưới 72 giờ, ít nhất 3 điều hành viên hoạt động, ít nhất 10 nguyên liệu có đánh giá của thành viên.
@@ -178,4 +178,4 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 
 1. Tạo dự án Supabase, triển khai Vercel và cấu hình SMTP (giai đoạn 1, cần tài khoản của chủ dự án).
 2. Duyệt 23 cảnh báo mẫu và xuất bản 8 công thức đầu tiên.
-3. Đánh giá công thức chi tiết (tiếp mục “Chia sẻ và đánh giá”); đánh giá nguyên liệu đã xong.
+3. Đánh dấu nhận xét hữu ích, bảng xếp hạng công thức và nguyên liệu (tiếp mục “Chia sẻ và đánh giá”).
