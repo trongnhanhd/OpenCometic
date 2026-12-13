@@ -26,7 +26,7 @@ reset role;
 -- pantry_matches bỏ qua món đã dùng hết
 reset role;
 select set_config('request.jwt.claims', '', false);
-select (select ri.recipe_id from public.recipe_items ri join public.recipes r on r.id = ri.recipe_id and r.status = 'published'
+select (select ri.recipe_id from public.recipe_items ri join public.recipes r on r.id = ri.recipe_id and r.status = 'published' and r.visibility = 'public'
         where not ri.is_optional and ri.ingredient_id <> 'ing_aqua' group by ri.recipe_id order by ri.recipe_id limit 1) as rid \gset
 set role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c1","role":"authenticated"}', false);
