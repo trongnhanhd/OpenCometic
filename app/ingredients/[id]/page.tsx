@@ -413,6 +413,7 @@ export default async function IngredientPage({ params }: { params: Promise<Param
           {offers.length === 0 ? (
             <p className="small muted">
               Chưa ai chia lẻ nguyên liệu này. Bạn có phần dư? <Link href={`/sharing?post=${encodeURIComponent(id)}#dang-tin`}>Đăng tin chia lẻ</Link> cho người ở gần.
+              {' '}Bạn đang cần? <Link href={`/sharing/wanted?post=${encodeURIComponent(id)}#dang-tin`}>Đăng tin cần</Link>, người gần bạn có sẵn sẽ được báo.
             </p>
           ) : (
             <>
@@ -429,7 +430,7 @@ export default async function IngredientPage({ params }: { params: Promise<Param
                   </li>
                 ))}
               </ul>
-              <p className="small"><Link href={`/sharing?ing=${encodeURIComponent(id)}&tinh=all`}>Xem tất cả tin chia lẻ</Link> · <Link href={`/sharing?post=${encodeURIComponent(id)}#dang-tin`}>Đăng tin của bạn</Link></p>
+              <p className="small"><Link href={`/sharing?ing=${encodeURIComponent(id)}&tinh=all`}>Xem tất cả tin chia lẻ</Link> · <Link href={`/sharing?post=${encodeURIComponent(id)}#dang-tin`}>Đăng tin của bạn</Link> · <Link href={`/sharing/wanted?post=${encodeURIComponent(id)}#dang-tin`}>Đăng tin cần</Link></p>
             </>
           )}
         </div>

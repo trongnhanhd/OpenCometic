@@ -10,6 +10,7 @@ import {
   fmtAmount, loadProvinces, myArea, offerPrice, type Offer,
 } from '@/lib/sharing'
 import { createOffer } from './actions'
+import { WANTED_SELECT, vnToday, wantedPrice, type Wanted } from '@/lib/wanted'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
@@ -39,6 +40,10 @@ export default async function SharingPage({ searchParams }: { searchParams: Prom
     supabase.from('offer_request_counts').select('offer_id, pending, accepted'),
   ])
   const offers = (offerData ?? []) as unknown as Offer[]
+  let wq = supabase.from('ingredient_wanted').select(WANTED_SELECT).eq('status', 'open').gte('expires_on', vnToday()).order('created_at', { ascending: false }).limit(20)
+  if (tinh) wq = wq.eq('province', tinh)
+  const { data: wantedData } = await wq
+  const wanted = (wantedData ?? []) as unknown as Wanted[]
   const ings = (ingData ?? []) as { id: string; name_vi: string }[]
   const ingName = new Map(ings.map((i) => [i.id, i.name_vi]))
   const counts = new Map(((countData ?? []) as { offer_id: number; pending: number; accepted: number }[]).map((c) => [c.offer_id, c]))
@@ -72,6 +77,29 @@ export default async function SharingPage({ searchParams }: { searchParams: Prom
           </p>
         </header>
         <Flash />
+
+        <div className="tabs-row mb-m">
+          <span className="btn pill small-btn" aria-current="page">Tin chia lẻ</span>
+          <Link className="btn secondary pill small-btn" href="/sharing/wanted">Tin cần{wanted.length ? ` (${wanted.length})` : ''}</Link>
+        </div>
+
+        {wanted.length > 0 && (
+          <div className="share-block mt-0 mb-m">
+            <div className="section-head"><h2 className="m-0 h3-size">Thành viên đang cần{tinh ? ` ở ${provName.get(tinh)}` : ''}</h2><Link className="small" href={`/sharing/wanted${tinh ? `?tinh=${tinh}` : '?tinh=all'}`}>Xem tất cả</Link></div>
+            <ul className="share-list">
+              {wanted.slice(0, 4).map((w) => (
+                <li key={w.id}>
+                  <Link href={`/sharing/wanted/${w.id}`}>
+                    <span className="chip kind-wanted">Cần</span>
+                    <strong>{w.ingredient?.name_vi}</strong>
+                    <span className="mono">{fmtAmount(w.amount_g)}</span>
+                    <span className="small muted">{wantedPrice(w)} · {provName.get(w.province)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <form method="get" action="/sharing" className="filter-panel">
           <div className="filter-selects">
@@ -241,6 +269,7 @@ export default async function SharingPage({ searchParams }: { searchParams: Prom
             <li>Gặp ở nơi công cộng; không chuyển tiền trước cho người lạ.</li>
           </ul>
         </div>
+        <p className="small muted">Không thấy nguyên liệu bạn cần? <Link href="/sharing/wanted#dang-tin">Đăng tin cần</Link>, người gần bạn có sẵn sẽ được báo.</p>
         <p className="small muted">Cần lượng lớn hoặc hoá đơn? Xem <Link href="/suppliers">danh bạ cửa hàng</Link>.</p>
       </aside>
     </div>

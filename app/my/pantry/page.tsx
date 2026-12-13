@@ -6,6 +6,8 @@ import Flash from '@/components/Flash'
 import { CATEGORY, label } from '@/lib/labels'
 import { PANTRY_SELECT, daysLeft, fnLabel, type PantryItem } from '@/lib/ingredients'
 import { savePantry, updatePantryItem } from './actions'
+import { setWantedAlerts } from '@/app/sharing/wanted-actions'
+import { vnToday, wantedPrice } from '@/lib/wanted'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Tủ nguyên liệu', robots: { index: false } }
@@ -23,6 +25,13 @@ export default async function PantryPage() {
   ])
   const ings = (ingData ?? []) as Ing[]
   const items = (mine ?? []) as PantryItem[]
+  // Người cùng tỉnh đang cần nguyên liệu có trong tủ
+  const { data: areaRow } = await supabase.from('member_areas').select('province, wanted_alerts').eq('user_id', user.id).maybeSingle()
+  const { data: needData } = areaRow && items.length
+    ? await supabase.from('ingredient_wanted').select('id, ingredient_id, amount_g, max_price_vnd, area').eq('province', areaRow.province).eq('status', 'open')
+        .gte('expires_on', vnToday()).neq('user_id', user.id).in('ingredient_id', items.map((r) => r.ingredient_id)).order('created_at', { ascending: false }).limit(20)
+    : { data: [] }
+  const needs = (needData ?? []) as { id: number; ingredient_id: string; amount_g: number; max_price_vnd: number | null; area: string | null }[]
   const have = new Set(items.map((r) => r.ingredient_id))
   const nameOf = new Map(ings.map((i) => [i.id, i.name_vi]))
   const rows = items
@@ -66,6 +75,32 @@ export default async function PantryPage() {
               {soon.length > 0 && <><strong>Hết hạn trong 30 ngày:</strong> {soon.map((r) => `${r.name} (${r.left} ngày)`).join(', ')}.</>}
             </p>
           </div>
+        )}
+        {needs.length > 0 && (
+          <section className="mb-l" aria-labelledby="dang-can">
+            <div className="section-head"><h2 id="dang-can">Người gần bạn đang cần</h2><span className="count-pill">{needs.length}</span></div>
+            <ul className="share-list">
+              {needs.map((n) => (
+                <li key={n.id}>
+                  <Link href={`/sharing/wanted/${n.id}`}>
+                    <span className="chip kind-wanted">Cần</span>
+                    <strong>{nameOf.get(n.ingredient_id) ?? n.ingredient_id}</strong>
+                    <span className="mono">{fmtG(n.amount_g)}</span>
+                    <span className="small muted">{wantedPrice(n)}{n.area ? ` · ${n.area}` : ''}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="small muted m-0">Tủ có nguyên liệu này nên bạn thấy tin. Người cần không biết tủ của bạn có gì, trừ khi bạn trả lời.</p>
+          </section>
+        )}
+        {areaRow && (
+          <form action={setWantedAlerts} className="small muted mb-m">
+            <input type="hidden" name="back" value="/my/pantry" />
+            <input type="hidden" name="on" value={areaRow.wanted_alerts ? '0' : '1'} />
+            {areaRow.wanted_alerts ? 'Bạn nhận thông báo khi người cùng tỉnh cần nguyên liệu có trong tủ.' : 'Bạn đã tắt thông báo tin cần nguyên liệu.'}{' '}
+            <button className="link-btn" type="submit">{areaRow.wanted_alerts ? 'Tắt' : 'Bật lại'}</button>
+          </form>
         )}
         {rows.length > 0 && (
           <section className="mb-l" aria-labelledby="chi-tiet">

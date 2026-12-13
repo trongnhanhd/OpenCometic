@@ -1461,3 +1461,9 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .gb-card .offer-facts strong { font-size: 1rem; }
 .hero-stats dd small.gb-save { display: block; font-family: inherit; font-size: 0.72rem; color: var(--accent); }
 .gb-save-btn { justify-self: start; align-self: end; width: auto; }
+
+/* Tin cần nguyên liệu */
+.chip.kind-wanted { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); border-color: transparent; }
+.tabs-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.link-btn { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font: inherit; }
+.h3-size { font-size: 1.1rem; }
