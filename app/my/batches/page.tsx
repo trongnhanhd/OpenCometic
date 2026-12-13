@@ -47,6 +47,7 @@ export default async function BatchesPage() {
           <p>Bạn chưa ghi mẻ nào.</p>
         </div>
       )}
+      {makes.length > 0 && <h2 className="sr-only">Các mẻ đã ghi</h2>}
       {makes.map((m) => {
         const list = checks.get(m.id) ?? []
         const due = dueWeeks(m.made_on, list.map((c) => c.week))

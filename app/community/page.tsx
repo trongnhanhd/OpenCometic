@@ -103,6 +103,7 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
             <p>Chưa có bài viết nào{q ? ' khớp với từ khoá' : ''}. Hãy mở đầu cuộc thảo luận.</p>
           </div>
         )}
+        <h2 className="sr-only">Danh sách bài viết</h2>
         <ul className="forum-list">
           {posts.map((p) => (
             <li key={p.id} className="card post-card">

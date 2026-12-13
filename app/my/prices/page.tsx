@@ -43,7 +43,7 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
         <div className="empty-state"><Icon name="payments" /><p>Chưa có giá nào. Thêm giá ở khung bên để trang công thức ước tính chi phí mẻ.</p></div>
       ) : (
         <div className="table-wrap data-table"><table>
-          <thead><tr><th>Nguyên liệu</th><th className="num">Giá gói</th><th className="num">Gói</th><th className="num">Mỗi gam</th><th>Nơi mua</th><th /></tr></thead>
+          <thead><tr><th>Nguyên liệu</th><th className="num">Giá gói</th><th className="num">Gói</th><th className="num">Mỗi gam</th><th>Nơi mua</th><th><span className="sr-only">Thao tác</span></th></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.ingredient_id}>

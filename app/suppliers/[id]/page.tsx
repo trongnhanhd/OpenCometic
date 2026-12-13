@@ -96,7 +96,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
           {user && s.status === 'visible' && options.length > 0 && (
             <form action={addSupplierIngredient} className="inline-add">
               <input type="hidden" name="supplier_id" value={s.id} />
-              <select name="ingredient_id" required defaultValue="">
+              <select name="ingredient_id" required defaultValue="" aria-label="Chọn nguyên liệu">
                 <option value="" disabled>Chọn nguyên liệu cửa hàng có bán…</option>
                 {options.map((o) => <option key={o.id} value={o.id}>{o.name_vi} ({o.inci_name})</option>)}
               </select>

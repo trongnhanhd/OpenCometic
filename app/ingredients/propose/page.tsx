@@ -92,7 +92,7 @@ export default async function ProposePage() {
       </div>
       <aside className="side-panel">
         <div className="card panel tonal">
-          <h3 className="aside-title"><Icon name="verified" /> Trước khi gửi</h3>
+          <h2 className="aside-title"><Icon name="verified" /> Trước khi gửi</h2>
           <ul className="small rules-list">
             <li>Tìm trong <Link href="/ingredients">thư viện</Link> để tránh trùng.</li>
             <li>Ghi đúng tên INCI theo nhãn hoặc CosIng.</li>

@@ -64,7 +64,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
               )}
               <div className="pay-main">
                 <span className="chip ai">Chờ thanh toán</span>
-                <h3>Thanh toán {formatVnd(q.price_vnd)}</h3>
+                <h2 className="pay-title">Thanh toán {formatVnd(q.price_vnd)}</h2>
                 {q.staff_note && <p className="staff-note">{q.staff_note}</p>}
                 {paymentConfigured() ? (
                   <dl className="kv pay-kv">

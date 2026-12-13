@@ -80,12 +80,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
             </label>
             {!error && <span className="count-pill"><Icon name="science" /> {rows.length} công thức</span>}
           </div>
-          <div className="chips" role="list" aria-label="Nhóm công thức">
-            <Link role="listitem" className={`chip big${!sp.category ? ' active' : ''}`} href={href({ category: undefined })}>Tất cả</Link>
+          <nav className="chips" aria-label="Nhóm công thức">
+            <Link className={`chip big${!sp.category ? ' active' : ''}`} href={href({ category: undefined })}>Tất cả</Link>
             {Object.entries(CATEGORY).map(([k, v]) => (
-              <Link role="listitem" key={k} className={`chip big${sp.category === k ? ' active' : ''}`} href={href({ category: k })}>{v}</Link>
+              <Link key={k} className={`chip big${sp.category === k ? ' active' : ''}`} href={href({ category: k })}>{v}</Link>
             ))}
-          </div>
+          </nav>
           {sp.category && <input type="hidden" name="category" value={sp.category} />}
           <div className="filter-selects">
             <select name="da" defaultValue={skin ?? ''} aria-label="Hợp với loại da">
@@ -126,6 +126,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
           </p>
         )}
 
+        <h2 className="sr-only">Danh sách công thức</h2>
         <div className="card-grid">
           {rows.map((r) => {
             const s = stats.get(r.id)

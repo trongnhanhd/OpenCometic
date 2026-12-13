@@ -110,6 +110,7 @@ export default async function AdminReportsPage({ searchParams }: { searchParams:
       </p>
       {error && <p className="error">Không tải được báo cáo: {error.message}</p>}
       {groups.size === 0 && <p className="muted">{status === 'open' ? 'Không có báo cáo nào đang mở.' : 'Chưa có báo cáo nào được đóng.'}</p>}
+      <h2 className="sr-only">Nội dung bị báo cáo</h2>
       <ul className="forum-list">
         {[...groups.entries()].map(([k, rs]) => {
           const t = targets.get(k)

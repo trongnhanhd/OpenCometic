@@ -182,7 +182,7 @@ export default async function CheckPage({ searchParams }: { searchParams: Promis
 
       <aside className="side-panel">
       <form method="get" className="card panel review-form">
-        <h3 className="aside-title"><Icon name="tune" /> Chọn nguyên liệu</h3>
+        <h2 className="aside-title"><Icon name="tune" /> Chọn nguyên liệu</h2>
         <label className="field">
           <span>Nguyên liệu <span className="muted">(giữ Ctrl / ⌘ để chọn nhiều, tối đa 20)</span></span>
           <select name="i" multiple size={14} defaultValue={ids} className="multi-select">
