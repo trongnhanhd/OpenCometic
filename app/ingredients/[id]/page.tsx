@@ -5,6 +5,7 @@ import { gbDay, gbPerG } from '@/lib/groupbuys'
 import { formatVnd } from '@/lib/labels'
 import { PRICE_STAT_SELECT, fmtDay, fmtGram, per100g, type PriceStat } from '@/lib/suppliers'
 import Icon from '@/components/Icon'
+import WatchButton from '@/components/WatchButton'
 import UserLink from '@/components/UserLink'
 import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
@@ -149,6 +150,7 @@ export default async function IngredientPage({ params }: { params: Promise<Param
   const mine = user ? reviews.find((r) => r.user_id === user.id) ?? null : null
   const sources = (sourceData ?? []) as { id: string; title: string; url: string | null }[]
   const range = doseRange(ing.typical_use_min, ing.typical_use_max)
+  const { data: watchRow } = user ? await supabase.from('ingredient_watches').select('ingredient_id').eq('ingredient_id', id).maybeSingle() : { data: null }
   const [{ data: subData }, { data: allIng }] = await Promise.all([
     supabase.from('ingredient_substitutes').select(SUBSTITUTE_SELECT).or(`ingredient_id.eq.${id},substitute_id.eq.${id}`).order('created_at'),
     user ? supabase.from('ingredients').select('id, name_vi').eq('status', 'approved').neq('id', id).order('name_vi') : Promise.resolve({ data: [] }),
@@ -370,7 +372,13 @@ export default async function IngredientPage({ params }: { params: Promise<Param
       </section>
 
       <section id="noi-mua">
-        <div className="section-head"><h2>Nơi mua</h2>{sellers.length > 0 && <span className="count-pill">{sellers.length} cửa hàng</span>}</div>
+        <div className="section-head">
+          <h2>Nơi mua</h2>
+          <div className="row-actions">
+            {sellers.length > 0 && <span className="count-pill">{sellers.length} cửa hàng</span>}
+            <WatchButton ingredientId={id} watching={!!watchRow} signedIn={!!user} back={`/ingredients/${id}#noi-mua`} />
+          </div>
+        </div>
         {sellers.length === 0 ? (
           <p className="muted small">Chưa có cửa hàng nào được ghi là bán nguyên liệu này. <Link href="/suppliers">Xem danh bạ cửa hàng</Link> và thêm nếu bạn biết.</p>
         ) : (
