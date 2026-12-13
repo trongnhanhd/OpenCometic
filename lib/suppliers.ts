@@ -54,3 +54,15 @@ export function per100g(vndPerG: number | string | null | undefined) {
 }
 export const fmtGram = (g: number | string) => `${Number(g).toLocaleString('vi-VN')} g`
 export const fmtDay = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('vi-VN', { timeZone: 'UTC' })
+
+export type CheapestPrice = { vndPerG: number; supplierId: number; reports: number }
+/** Giá rẻ nhất (trung vị theo cửa hàng) cho mỗi nguyên liệu */
+export function cheapestByIngredient(stats: PriceStat[]) {
+  const m = new Map<string, CheapestPrice>()
+  for (const s of stats) {
+    const v = Number(s.median_vnd_per_g)
+    const cur = m.get(s.ingredient_id)
+    if (!cur || v < cur.vndPerG) m.set(s.ingredient_id, { vndPerG: v, supplierId: s.supplier_id, reports: s.reports })
+  }
+  return m
+}

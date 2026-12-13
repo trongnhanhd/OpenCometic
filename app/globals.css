@@ -1360,3 +1360,8 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .shop-cover li { align-items: flex-start; }
 .shop-cover .usage-bar { margin-top: 0.4rem; height: 6px; }
 .hero-stats dd small { font-size: 0.6em; color: var(--muted); }
+.row-sub.price-up { color: var(--tertiary); }
+.row-sub.price-down { color: var(--primary); }
+.data-table td.num .row-sub { font-family: var(--font-body); }
+.data-table td.supplier-cell { min-width: 9rem; }
+.chips .chip-label { align-self: center; }

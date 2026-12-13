@@ -22,17 +22,27 @@ function temp(p: Phase) {
   return ''
 }
 
-/** prices: giá mỗi gam (đồng) theo bảng giá riêng của người xem; null khi chưa đăng nhập */
-export default function BatchCalculator({ slug, phases, defaultBatch, prices = null }: { slug: string; phases: Phase[]; defaultBatch: number; prices?: Record<string, number> | null }) {
+/**
+ * prices: giá mỗi gam (đồng) theo bảng giá riêng của người xem; null khi chưa đăng nhập.
+ * community: giá mỗi gam rẻ nhất do cộng đồng báo (trung vị theo cửa hàng), dùng khi người xem chưa ghi giá riêng.
+ */
+export default function BatchCalculator({ slug, phases, defaultBatch, prices = null, community = {} }: { slug: string; phases: Phase[]; defaultBatch: number; prices?: Record<string, number> | null; community?: Record<string, number> }) {
   const [batch, setBatch] = useState<number>(defaultBatch)
   const valid = Number.isFinite(batch) && batch > 0 && batch <= 100000
   const g = (pct: number) => (valid ? (Math.round(pct * batch) / 100).toFixed(2) : '–')
   const total = phases.flatMap((p) => p.items).reduce((s, i) => s + i.percentage, 0)
   // Lượng dưới 1 g (thường là chất bảo quản, tinh dầu): cân bếp sai số 1 g không đủ chính xác
   const items = phases.flatMap((p) => p.items)
-  const priced = prices ? items.filter((i) => prices[i.ingredient_id] != null && i.percentage > 0) : []
-  const missing = prices ? [...new Map(items.filter((i) => prices[i.ingredient_id] == null && i.percentage > 0).map((i) => [i.ingredient_id, i])).values()] : []
-  const costOf = (i: Item) => (prices && valid && prices[i.ingredient_id] != null ? (i.percentage * batch / 100) * prices[i.ingredient_id] : null)
+  const own = (id: string) => prices?.[id]
+  const priceOf = (id: string) => own(id) ?? community[id]
+  const showCost = !!prices || Object.keys(community).length > 0
+  const priced = items.filter((i) => priceOf(i.ingredient_id) != null && i.percentage > 0)
+  const missing = [...new Map(items.filter((i) => priceOf(i.ingredient_id) == null && i.percentage > 0).map((i) => [i.ingredient_id, i])).values()]
+  const fromCommunity = new Set(priced.filter((i) => own(i.ingredient_id) == null).map((i) => i.ingredient_id))
+  const costOf = (i: Item) => {
+    const p = priceOf(i.ingredient_id)
+    return valid && p != null ? (i.percentage * batch / 100) * p : null
+  }
   const totalCost = priced.reduce((s, i) => s + (costOf(i) ?? 0), 0)
   const vnd = (n: number | null) => (n == null ? '' : `${Math.round(n).toLocaleString('vi-VN')} đ`)
   const tiny = valid ? phases.flatMap((p) => p.items).filter((i) => i.percentage > 0 && (i.percentage * batch) / 100 < 1) : []
@@ -79,19 +89,19 @@ export default function BatchCalculator({ slug, phases, defaultBatch, prices = n
               <th>Tên INCI và vai trò</th>
               <th className="num">Tỷ lệ (%)</th>
               <th className="num">Khối lượng (g)</th>
-              {prices && <th className="num">Chi phí</th>}
+              {showCost && <th className="num">Chi phí</th>}
             </tr>
           </thead>
           <tbody>
             {phases.map((p) => (
-              <PhaseRows key={p.code} phase={p} g={g} cost={prices ? (i) => vnd(costOf(i)) : null} />
+              <PhaseRows key={p.code} phase={p} g={g} cost={showCost ? (i) => vnd(costOf(i)) : null} shared={prices ? fromCommunity : new Set()} />
             ))}
             <tr className="total-row">
               <td />
               <td><strong>Tổng</strong></td>
               <td className="num"><strong>{total.toFixed(2)}</strong></td>
               <td className="num"><strong>{g(total)}</strong></td>
-              {prices && <td className="num"><strong>{priced.length ? vnd(totalCost) : '–'}</strong></td>}
+              {showCost && <td className="num"><strong>{priced.length ? vnd(totalCost) : '–'}</strong></td>}
             </tr>
           </tbody>
         </table>
@@ -102,11 +112,20 @@ export default function BatchCalculator({ slug, phases, defaultBatch, prices = n
           Cân bếp loại 1 g sai số quá lớn, nhất là với chất bảo quản. Không có cân chính xác thì hãy tăng khối lượng mẻ.
         </p>
       )}
-      {prices && (
+      {showCost && (
         <p className="small no-print">
           {priced.length > 0 && valid && <>Ước tính chi phí nguyên liệu mẻ {batch} g: <strong>{vnd(totalCost)}</strong> ({vnd(totalCost / batch * 100)} / 100 g). </>}
+          {fromCommunity.size > 0 && (
+            <span className="muted">
+              {prices ? 'Giá có dấu * là' : 'Chi phí tính theo'} giá rẻ nhất cộng đồng báo ở các cửa hàng{prices ? ', vì bạn chưa ghi giá riêng' : ''}.{' '}
+            </span>
+          )}
           {missing.length > 0 && <span className="muted">Chưa có giá: {missing.map((i) => i.name_vi).join(', ')}. </span>}
-          <Link href={missing[0] ? `/my/prices?ing=${missing[0].ingredient_id}` : '/my/prices'}>Cập nhật bảng giá của bạn</Link>
+          {prices ? (
+            <Link href={missing[0] ? `/my/prices?ing=${missing[0].ingredient_id}` : '/my/prices'}>Cập nhật bảng giá của bạn</Link>
+          ) : (
+            <Link href={`/login?next=/recipes/${slug}`}>Đăng nhập để ghi giá riêng</Link>
+          )}
         </p>
       )}
       <p className="muted small">Luôn cân theo khối lượng (gam), không đong theo thể tích.</p>
@@ -121,7 +140,7 @@ export default function BatchCalculator({ slug, phases, defaultBatch, prices = n
   )
 }
 
-function PhaseRows({ phase, g, cost }: { phase: Phase; g: (n: number) => string; cost: ((i: Item) => string) | null }) {
+function PhaseRows({ phase, g, cost, shared }: { phase: Phase; g: (n: number) => string; cost: ((i: Item) => string) | null; shared: Set<string> }) {
   return (
     <>
       <tr className="phase-title">
@@ -140,7 +159,12 @@ function PhaseRows({ phase, g, cost }: { phase: Phase; g: (n: number) => string;
           </td>
           <td className="num"><span className="pct-box">{i.percentage}</span></td>
           <td className="num">{g(i.percentage)} g</td>
-          {cost && <td className="num">{cost(i)}</td>}
+          {cost && (
+            <td className="num">
+              {cost(i)}
+              {cost(i) && shared.has(i.ingredient_id) && <span className="muted" title="Giá cộng đồng"> *</span>}
+            </td>
+          )}
         </tr>
       ))}
     </>
