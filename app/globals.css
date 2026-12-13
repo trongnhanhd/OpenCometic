@@ -1624,3 +1624,111 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .g-structure { background: var(--viz-4) !important; color: #0b0b0b; } .g-active { background: var(--viz-5) !important; } .g-preserve { background: var(--viz-6) !important; }
 .g-other { background: var(--viz-7) !important; }
 @media (forced-colors: active) { .hbar-fill, .dbar-fill, .stack-seg, .ph-band, .bullet-dot { forced-color-adjust: none; border: 1px solid CanvasText; } }
+
+/* ---------------------------------------------------------------------------
+   Dụng cụ, sơ đồ quy trình, đường nhiệt độ, chế độ làm từng bước
+   Màu pha dùng 3 màu phân loại đầu (đã kiểm tra, luôn kèm nhãn chữ): đun = cam, không đun = xanh ngọc, pha nguội = xanh dương.
+   --------------------------------------------------------------------------- */
+:root {
+  --k-heated: #f47230; --k-cold: #00b894; --k-cool: #257de0; --tc-line: #257de0; --tc-grid: #e7e7e7; --tc-axis: #c2c2c2;
+}
+:is(:root[data-theme='dark'], :root.auto-dark) {
+  --k-heated: #e76624; --k-cold: #00a888; --k-cool: #338ced; --tc-line: #338ced; --tc-grid: #303030; --tc-axis: #474747;
+}
+.equip-icon { color: var(--accent); flex: none; }
+.block { display: block; }
+.equip-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.5rem; }
+.equip-list li { display: flex; gap: 0.6rem; align-items: center; padding: 0.4rem 0.6rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); }
+
+/* Sơ đồ quy trình */
+.flow { margin: 0.5rem 0 1rem; }
+.flow-legend { display: flex; gap: 1rem; flex-wrap: wrap; color: var(--muted); margin-bottom: 0.5rem; }
+.flow-legend > span { display: inline-flex; gap: 0.35rem; align-items: center; }
+.flow-swatch { width: 0.8rem; height: 0.8rem; border-radius: 3px; background: var(--k); display: inline-block; }
+.k-heated { --k: var(--k-heated); } .k-cold { --k: var(--k-cold); } .k-cool { --k: var(--k-cool); }
+.flow-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
+.flow-list > li { position: relative; display: grid; gap: 0.4rem; }
+.flow-list > li + li::before { content: ''; position: absolute; left: 1.45rem; top: -1.05rem; height: 0.95rem; border-left: 2px solid var(--outline); }
+.flow-list > li + li::after { content: ''; position: absolute; left: calc(1.45rem - 4px); top: -0.35rem; border: 5px solid transparent; border-top-color: var(--outline); border-bottom: 0; }
+.flow-step { display: flex; gap: 0.6rem; align-items: center; padding: 0.45rem 0.75rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none; width: fit-content; max-width: 100%; }
+a.flow-step:hover { border-color: var(--accent); }
+.flow-parallel { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.flow-note { color: var(--muted); }
+.flow-phase { flex: 1 1 200px; max-width: 320px; border-radius: var(--radius); border: 1px solid var(--line); border-top: 4px solid var(--k); background: color-mix(in srgb, var(--k) 7%, var(--card)); padding: 0.5rem 0.7rem; }
+.flow-phase-head { display: flex; gap: 0.5rem; align-items: center; }
+.flow-code { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--k); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 0.85rem; }
+.flow-kind { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+
+/* Đường nhiệt độ */
+.temp-chart { position: relative; margin: 0 0 1rem; }
+.temp-chart svg { width: 100%; height: auto; display: block; }
+.tc-grid { stroke: var(--tc-grid); stroke-width: 1; }
+.tc-tick { fill: var(--muted); font-size: 11px; }
+.tc-label { fill: var(--ink); font-size: 11px; font-weight: 600; }
+.tc-safe { fill: color-mix(in srgb, var(--k-cool) 10%, transparent); }
+.tc-40 { stroke: var(--k-cool); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.tc-line { fill: none; stroke: var(--tc-line); stroke-width: 2; stroke-linejoin: round; }
+.tc-dot { fill: var(--tc-line); stroke: var(--card); stroke-width: 2; }
+.tc-span { stroke: var(--tc-axis); stroke-width: 3; stroke-linecap: round; }
+.tc-hover line { stroke: var(--outline); stroke-width: 1; }
+.tc-hover circle { fill: var(--card); stroke: var(--tc-line); stroke-width: 2; }
+.temp-chart .viz-tip { position: absolute; }
+
+/* Thước nhiệt */
+.gauge { margin: 0.6rem 0; }
+.gauge-track { position: relative; height: 12px; border-radius: 6px; background: linear-gradient(90deg, color-mix(in srgb, var(--k-cool) 18%, var(--surface-low)), color-mix(in srgb, var(--k-heated) 18%, var(--surface-low))); }
+.gauge-band { position: absolute; top: -3px; bottom: -3px; border-radius: 4px; background: var(--k-heated); }
+.gauge-band.cool { background: var(--k-cool); }
+.gauge-40 { position: absolute; top: -6px; bottom: -6px; border-left: 2px dashed var(--ink); }
+.gauge-ticks { position: relative; height: 1.1rem; color: var(--muted); }
+.gauge-ticks span { position: absolute; transform: translateX(-50%); }
+
+/* Thư viện dụng cụ */
+.tech-strip { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.5rem; counter-reset: none; }
+.tech-strip a { display: grid; justify-items: center; text-align: center; gap: 0.25rem; padding: 0.6rem 0.4rem; border-radius: var(--radius); border: 1px solid var(--line); color: var(--ink); text-decoration: none; position: relative; height: 100%; }
+.tech-strip a:hover { border-color: var(--accent); }
+.tech-n { position: absolute; top: 0.3rem; left: 0.45rem; font-size: 0.72rem; font-weight: 800; color: var(--muted); }
+.tool-grid { list-style: none; padding: 0; margin: 0.5rem 0 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.5rem; }
+.tool { display: flex; gap: 0.6rem; align-items: center; padding: 0.5rem 0.7rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--ink); text-decoration: none; cursor: pointer; height: 100%; }
+.tool:hover { border-color: var(--accent); }
+.tool.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
+.tool input { accent-color: var(--accent); }
+.equip-cards, .tech-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 0.8rem; margin-bottom: 1rem; }
+.equip-card, .tech-card { margin: 0; scroll-margin-top: 5rem; }
+.equip-card:target, .tech-card:target { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent); }
+.equip-head { display: flex; gap: 0.8rem; align-items: center; margin-bottom: 0.4rem; }
+.tech-steps { padding-left: 1.2rem; margin: 0.4rem 0; }
+
+/* Chế độ làm từng bước */
+.make { display: grid; grid-template-columns: 280px 1fr; gap: 1rem; align-items: start; }
+@media (max-width: 860px) { .make { grid-template-columns: 1fr; } .make-side { order: 2; } }
+.make-side { position: sticky; top: 1rem; display: grid; gap: 0.5rem; margin: 0; }
+.make-progress { height: 8px; border-radius: 4px; background: var(--surface); overflow: hidden; }
+.make-progress span { display: block; height: 100%; background: var(--accent); transition: width var(--ease-enter); }
+.make-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; max-height: 55vh; overflow: auto; }
+.make-steps button { width: 100%; text-align: left; font: inherit; font-size: 0.82rem; padding: 0.35rem 0.5rem; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ink); cursor: pointer; display: flex; gap: 0.4rem; }
+.make-steps li.on button { background: color-mix(in srgb, var(--accent) 12%, transparent); font-weight: 600; }
+.make-steps li.ok button { color: var(--muted); }
+.make-n { flex: none; width: 1.3rem; height: 1.3rem; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 0.72rem; }
+.make-steps li.ok .make-n { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.make-main { min-width: 0; }
+.make-card { margin: 0; display: grid; gap: 0.6rem; }
+.make-eyebrow { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.make-text { font-size: 1.3rem; line-height: 1.5; margin: 0; }
+.make-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.make-tool { display: grid; justify-items: center; gap: 0.15rem; padding: 0.35rem 0.5rem; border: 1px solid var(--line); border-radius: var(--radius-sm); min-width: 5rem; text-align: center; color: var(--ink); text-decoration: none; }
+.make-phase h3 { font-size: 1rem; margin: 0.4rem 0; }
+.weigh-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.weigh-list label { display: grid; grid-template-columns: auto 1fr auto; gap: 0.6rem; align-items: center; padding: 0.45rem 0.6rem; border-radius: var(--radius-sm); border: 1px solid var(--line); cursor: pointer; }
+.weigh-list label.on { background: color-mix(in srgb, var(--accent) 8%, var(--card)); border-color: var(--accent); }
+.weigh-list label.on span { text-decoration: line-through; color: var(--muted); }
+.weigh-list strong { font-size: 1.05rem; }
+.make-tip { padding: 0.5rem 0.7rem; border-left: 4px solid var(--st-warning, #fbb315); background: var(--warn-bg); border-radius: var(--radius-sm); }
+.make-nav { justify-content: space-between; margin-top: 0.4rem; }
+.timer { display: grid; grid-template-columns: 56px 1fr auto; gap: 0.7rem; align-items: center; padding: 0.5rem 0.7rem; border: 1px solid var(--line); border-radius: var(--radius); }
+.timer-ring { width: 56px; height: 56px; }
+.timer-bg { fill: none; stroke: var(--surface); stroke-width: 5; }
+.timer-fg { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; transition: stroke-dasharray 250ms linear; }
+.timer-time { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.timer.done .timer-time { color: var(--accent); }
+@media (max-width: 560px) { .timer { grid-template-columns: 48px 1fr; } .timer .row { grid-column: 1 / -1; } }
