@@ -35,7 +35,7 @@ export default async function OptimizePage({ params, searchParams }: { params: P
     </nav>
   )
   if (r.visibility === 'premium' && !isPremium && !isStaff && r.author_id !== user?.id) {
-    return <article>{back}<h1>Tối ưu công thức</h1><p>Phân tích thành phần của công thức premium chỉ dành cho thành viên premium. <Link href="/premium#goi">Đăng ký premium</Link></p></article>
+    return <article>{back}<h1>Tối ưu công thức</h1><p>Phân tích thành phần của công thức Pro chỉ dành cho thành viên Pro. <Link href="/nang-cap#goi">Nâng cấp Pro</Link></p></article>
   }
 
   const { data: ings } = await supabase.from('ingredients').select('id, name_vi, functions, phase_hint, typical_use_min, typical_use_max')
@@ -115,14 +115,14 @@ export default async function OptimizePage({ params, searchParams }: { params: P
           {!pro && (
             <p className="notice small">
               Bạn thấy {sugg.length} hướng cải tiến. Thay đổi cụ thể (thêm, bớt bao nhiêu %), điểm cảm giác trước và sau, và nút mở phương án trong phòng pha chế
-              dành cho thành viên premium. {user ? <Link href="/premium#goi">Đăng ký premium</Link> : <Link href={`/login?next=/recipes/${r.slug}/optimize`}>Đăng nhập</Link>}
+              dành cho thành viên Pro. {user ? <Link href="/nang-cap#goi">Nâng cấp Pro</Link> : <Link href={`/login?next=/recipes/${r.slug}/optimize`}>Đăng nhập</Link>}
             </p>
           )}
           <div className="opt-sugg-grid">
             {sugg.map((s) => {
               if (!pro) return (
                 <div key={s.id} className="card opt-sugg">
-                  <h3 className="mt-0">{s.title} <span className="mega-pro" title="Premium">✦</span></h3>
+                  <h3 className="mt-0">{s.title} <span className="mega-pro" title="Gói Pro">✦</span></h3>
                   <p className="small muted mt-0 mb-0">{s.why}</p>
                 </div>
               )

@@ -13,8 +13,8 @@ const pick = (f: FormData, k: string, allowed: Record<string, string>) =>
 export async function createRequest(form: FormData) {
   const { supabase, isPremium } = await getViewer()
   if (!isPremium) {
-    await setFlash('err', 'Công thức độc quyền dành cho thành viên premium. Đăng ký gói premium rồi gửi lại yêu cầu.')
-    redirect('/premium#goi')
+    await setFlash('err', 'Công thức độc quyền dành cho thành viên Pro. Nâng cấp gói Pro rồi gửi lại yêu cầu.')
+    redirect('/nang-cap#goi')
   }
   if (form.get('consent') !== 'on') {
     await setFlash('err', 'Bạn cần đồng ý để chúng tôi lưu hồ sơ da phục vụ thiết kế công thức.')

@@ -1956,3 +1956,21 @@ a.flow-step:hover { border-color: var(--accent); }
 .plan-table th, .plan-table td { padding: 0.35rem 0.6rem; }
 .plan-all { margin-top: 0.5rem; }
 .plan-all > summary { cursor: pointer; color: var(--accent); font-weight: 600; margin-bottom: 0.4rem; }
+
+/* Trang nâng cấp: hai gói Miễn phí và Pro cạnh nhau */
+.plan-duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.1rem; margin: 1rem 0 1.4rem; align-items: stretch; }
+.plan-card { position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: 1.3rem 1.35rem; margin: 0; }
+.plan-card.pro { border: 2px solid var(--accent); box-shadow: var(--shadow-pop, 0 8px 24px rgb(0 0 0 / 0.08)); }
+.plan-card-head h2 { margin: 0 0 0.2rem; font-size: 1.5rem; }
+.plan-card.pro .plan-card-head h2 span { color: var(--accent); }
+.plan-price { font-size: 1.6rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.3rem; }
+.plan-feats { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; flex: 1; }
+.plan-feats li { display: flex; gap: 0.55rem; align-items: flex-start; line-height: 1.45; font-size: 0.94rem; }
+.plan-feats .icon { color: var(--accent); font-size: 19px; flex: none; margin-top: 0.12rem; }
+.plan-cta { margin-top: 0.4rem; }
+.plan-cta .btn { width: 100%; justify-content: center; }
+.plan-cta .chip .icon { font-size: 16px; vertical-align: -3px; }
+/* Menu tài khoản: gói hiện tại */
+.nav-panel .nav-plan { font-size: 0.9rem; }
+.nav-panel .nav-plan strong { color: var(--accent); }
+.nav-panel .nav-plan.pro { color: var(--accent); font-weight: 600; }

@@ -12,7 +12,7 @@ export async function updatePremiumOrder(form: FormData) {
   const action = str(form, 'action')
   const { error } = await supabase.rpc('update_premium_order', { p_id: str(form, 'id'), p_action: action })
   revalidatePath('/admin/premium')
-  revalidatePath('/premium')
+  revalidatePath('/nang-cap')
   await setFlash(error ? 'err' : 'ok', error ? error.message : action === 'confirm_paid' ? 'Đã xác nhận và kích hoạt premium.' : 'Đã huỷ đơn.')
   redirect('/admin/premium')
 }
@@ -30,7 +30,7 @@ export async function savePlan(form: FormData) {
     .update({ name_vi: name, price_vnd: price, active: form.get('active') === 'on' })
     .eq('id', str(form, 'id'))
   revalidatePath('/admin/premium')
-  revalidatePath('/premium')
+  revalidatePath('/nang-cap')
   await setFlash(error ? 'err' : 'ok', error ? error.message : 'Đã lưu gói. Đơn đã tạo trước đó giữ giá cũ.')
   redirect('/admin/premium')
 }

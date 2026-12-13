@@ -20,7 +20,7 @@ export default async function LabelPage({ params, searchParams }: { params: Prom
   const r = await loadRecipe(supabase, slug)
   if (!r) notFound()
   if (r.visibility === 'premium' && !isPremium && r.author_id !== user?.id) {
-    return <p>Nhãn công thức premium chỉ dành cho thành viên premium. <Link href="/premium#goi">Đăng ký premium</Link></p>
+    return <p>Nhãn công thức Pro chỉ dành cho thành viên Pro. <Link href="/nang-cap#goi">Nâng cấp Pro</Link></p>
   }
   const batch = Number(sp.batch) > 0 && Number(sp.batch) <= 100000 ? Number(sp.batch) : r.default_batch_g
   const date = isoDate(sp.date)

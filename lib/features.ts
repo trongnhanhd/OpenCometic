@@ -6,7 +6,7 @@
  * Mức truy cập:
  *  - open: ai cũng dùng được, không cần đăng nhập
  *  - member: cần đăng nhập (miễn phí)
- *  - premium: cần gói premium còn hạn
+ *  - premium: cần gói Pro còn hạn
  * free / premium mô tả phần dùng được ở mỗi gói khi một tính năng có giới hạn khác nhau.
  */
 import type { IconName } from '@/components/Icon'
@@ -18,7 +18,7 @@ export type Feature = {
   label: string
   desc: string
   access: Access
-  /** phần dùng được khi chưa có premium (nếu khác phần premium) */
+  /** phần dùng được khi chưa có Pro (nếu khác phần premium) */
   free?: string
   /** phần premium thêm (nếu có) */
   premium?: string
@@ -27,7 +27,7 @@ export type Feature = {
 }
 export type FeatureGroup = { key: string; label: string; icon: IconName; desc: string; items: Feature[] }
 
-export const ACCESS_LABEL: Record<Access, string> = { open: 'Mọi người', member: 'Thành viên', premium: 'Premium' }
+export const ACCESS_LABEL: Record<Access, string> = { open: 'Mọi người', member: 'Thành viên', premium: 'Pro' }
 
 export const FEATURE_GROUPS: FeatureGroup[] = [
   {
@@ -37,7 +37,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       { key: 'top', href: '/top', label: 'Xếp hạng', desc: 'Công thức được đánh giá và làm thử nhiều nhất', access: 'open' },
       { key: 'new', href: '/recipes/new', label: 'Đăng công thức', desc: 'Soạn, kiểm tra an toàn tự động, gửi duyệt; nhân bản và cải tiến phiên bản', access: 'member', hideInMenu: true },
       { key: 'saved', href: '/my/collections', label: 'Bộ sưu tập và yêu thích', desc: 'Lưu công thức, gom thành bộ sưu tập chia sẻ được', access: 'member', hideInMenu: true },
-      { key: 'premium_recipes', href: '/premium', label: 'Công thức premium', desc: 'Công thức do ban biên tập soạn theo 13 tiêu chuẩn', access: 'premium', free: 'Xem tên, công dụng, nhãn INCI, cảnh báo' , premium: 'Xem đủ tỷ lệ, quy trình, bản in, file tải' },
+      { key: 'premium_recipes', href: '/nang-cap', label: 'Công thức Pro', desc: 'Công thức do ban biên tập soạn theo 13 tiêu chuẩn', access: 'premium', free: 'Xem tên, công dụng, nhãn INCI, cảnh báo' , premium: 'Xem đủ tỷ lệ, quy trình, bản in, file tải' },
       { key: 'exclusive', href: '/exclusive', label: 'Công thức độc quyền', desc: 'Đặt công thức thiết kế riêng theo hồ sơ da', access: 'premium' },
     ],
   },
@@ -105,7 +105,7 @@ export const RECIPE_TOOLS: Feature[] = [
 /** Giới hạn khác nhau giữa hai gói (đồng bộ với CSDL: skin_profile_limit, chính sách RLS is_premium) */
 export const PLAN_LIMITS: { label: string; free: string; premium: string }[] = [
   { label: 'Hồ sơ da', free: '1', premium: '10' },
-  { label: 'Công thức premium', free: 'Tên, công dụng, INCI, cảnh báo', premium: 'Đầy đủ, in, tải file' },
+  { label: 'Công thức Pro', free: 'Tên, công dụng, INCI, cảnh báo', premium: 'Đầy đủ, in, tải file' },
   { label: 'Hướng dẫn dùng nguyên liệu', free: 'Không', premium: 'pH, nồng độ tối ưu, kết hợp' },
   { label: 'Pháp lý', free: 'Tóm tắt 6 khu vực', premium: 'Phân tích INCI và từng công thức' },
   { label: 'Tối ưu công thức', free: 'Xem phân tích và tên gợi ý', premium: 'Gợi ý chi tiết, áp dụng vào phòng pha chế' },
@@ -116,3 +116,26 @@ export const PLAN_LIMITS: { label: string; free: string; premium: string }[] = [
 ]
 
 export const menuGroups = () => FEATURE_GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => !i.hideInMenu) }))
+
+/** Tên hiển thị hai gói (mã trong CSDL vẫn là premium) */
+export const PLAN_NAME = { free: 'Miễn phí', pro: 'Pro' } as const
+
+/** Giới thiệu ngắn từng gói cho trang nâng cấp: mỗi dòng một nhóm tính năng */
+export const PLAN_HIGHLIGHTS: { free: { title: string; text: string }[]; pro: { title: string; text: string }[] } = {
+  free: [
+    { title: 'Thư viện công thức mở', text: 'Đọc, làm từng bước, in bản cơ bản, đăng và chia sẻ công thức theo CC BY-SA 4.0' },
+    { title: 'Phòng pha chế', text: 'Tự phối công thức, kiểm tra tổng 100%, chất bảo quản, pH, cảm giác và độ hấp thụ' },
+    { title: 'Làn da', text: '1 hồ sơ da, xếp hạng nguyên liệu hợp da, ghi phản hồi hợp / không hợp' },
+    { title: 'Nguyên liệu và an toàn', text: 'Tra cứu nguyên liệu, so sánh, kiểm tra danh sách INCI, tóm tắt pháp lý 6 khu vực' },
+    { title: 'Mua và xưởng', text: 'Giá nơi bán, mua chung, chia sẻ nguyên liệu, kho và dụng cụ của tôi' },
+    { title: 'Công cụ công thức', text: 'Xem phân tích tối ưu, dòng thời gian phiên bản, tên các gợi ý cải tiến' },
+  ],
+  pro: [
+    { title: 'Công thức Pro', text: 'Công thức do ban biên tập soạn theo bộ tiêu chuẩn chi tiết: đầy đủ tỷ lệ, quy trình, bản in và file tải về' },
+    { title: 'Tối ưu nâng cao', text: 'Gợi ý chi tiết và áp dụng một chạm vào phòng pha chế' },
+    { title: 'Học từ phản hồi da', text: 'Chỉ ra nguyên liệu nghi gây không hợp, tự chỉnh xếp hạng; lưu tới 10 hồ sơ da' },
+    { title: 'Phiên bản và phiếu mẻ', text: 'So sánh chi tiết từng nguyên liệu, diễn biến tỷ lệ; phiếu pha chế mẻ đầy đủ có nhật ký' },
+    { title: 'Hướng dẫn nguyên liệu', text: 'pH hiệu quả, nồng độ tối ưu theo tác dụng, nên kết hợp, cần tránh' },
+    { title: 'Pháp lý và độc quyền', text: 'Phân tích INCI và từng công thức tại 6 khu vực; đặt công thức thiết kế riêng theo hồ sơ da' },
+  ],
+}

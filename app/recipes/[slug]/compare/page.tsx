@@ -43,7 +43,7 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
   const inci = diffLines(before.inci_label, after.inci_label)
   const changedItems = items.filter((i) => i.kind !== 'same')
   const stepChanges = steps.filter((s) => s.kind !== 'same').length
-  // So sánh chi tiết thành phần, tỷ lệ, quy trình là công cụ premium; thông số và nhãn INCI vẫn mở
+  // So sánh chi tiết thành phần, tỷ lệ, quy trình là công cụ Pro; thông số và nhãn INCI vẫn mở
   const hide = locked || !isPremium
   const name = (r: FullRecipe) => `“${r.title_vi}” (phiên bản ${r.version}, ${r.author_display})`
 
@@ -66,16 +66,16 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
       {!locked && hide && (
         <div className="card paywall">
           <strong>{changedItems.length} thay đổi thành phần và {stepChanges} dòng quy trình khác nhau.</strong>
-          <p className="small">Bảng so sánh từng nguyên liệu, tỷ lệ trước và sau, pha và quy trình dành cho thành viên premium. Thông số và nhãn INCI bên dưới vẫn xem được.</p>
-          {user ? <Link className="btn pill" href="/premium#goi">Đăng ký premium</Link> : <Link className="btn pill" href={`/login?next=/recipes/${after.slug}/compare?with=${before.slug}`}>Đăng nhập</Link>}
+          <p className="small">Bảng so sánh từng nguyên liệu, tỷ lệ trước và sau, pha và quy trình dành cho thành viên Pro. Thông số và nhãn INCI bên dưới vẫn xem được.</p>
+          {user ? <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link> : <Link className="btn pill" href={`/login?next=/recipes/${after.slug}/compare?with=${before.slug}`}>Đăng nhập</Link>}
         </div>
       )}
 
       {locked && (
         <div className="card paywall">
-          <strong>Một trong hai là công thức premium.</strong>
-          <p className="small">Thành viên premium xem được so sánh thành phần, tỷ lệ và quy trình.</p>
-          {user ? <Link className="btn pill" href="/premium#goi">Đăng ký premium</Link> : <Link className="btn pill" href={`/login?next=/recipes/${after.slug}/compare?with=${before.slug}`}>Đăng nhập</Link>}
+          <strong>Một trong hai là công thức Pro.</strong>
+          <p className="small">Thành viên Pro xem được so sánh thành phần, tỷ lệ và quy trình.</p>
+          {user ? <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link> : <Link className="btn pill" href={`/login?next=/recipes/${after.slug}/compare?with=${before.slug}`}>Đăng nhập</Link>}
         </div>
       )}
 

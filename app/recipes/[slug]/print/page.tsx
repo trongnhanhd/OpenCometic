@@ -40,8 +40,8 @@ export default async function PrintPage({
     return (
       <article>
         <h1>{r.title_vi}</h1>
-        <p>Bản in công thức premium chỉ dành cho thành viên premium.</p>
-        <p><Link className="btn" href="/premium#goi">Đăng ký premium</Link> <Link href={`/recipes/${r.slug}`}>← Quay lại công thức</Link></p>
+        <p>Bản in công thức Pro chỉ dành cho thành viên Pro.</p>
+        <p><Link className="btn" href="/nang-cap#goi">Nâng cấp Pro</Link> <Link href={`/recipes/${r.slug}`}>← Quay lại công thức</Link></p>
       </article>
     )
   }
@@ -93,7 +93,7 @@ export default async function PrintPage({
       {!pro && (
         <p className="no-print notice small">
           Bạn đang xem bản in cơ bản: cảnh báo, bảng cân và các bước. Phiếu pha chế đầy đủ (danh sách dụng cụ, sơ đồ thứ tự, cột cân thực tế, ô ghi nhiệt độ và thời gian, nhật ký mẻ và theo dõi mẫu lưu) dành cho{' '}
-          <Link href="/premium#goi">thành viên premium ✦</Link>.
+          <Link href="/nang-cap#goi">thành viên Pro ✦</Link>.
         </p>
       )}
 
@@ -206,7 +206,7 @@ export default async function PrintPage({
 
       <p className="small muted mt-l">
         {r.visibility === 'premium' ? (
-          <>“{r.title_vi}” – {r.author_display}, OpenCosmetic Premium. Chỉ dùng cho thành viên premium; không chia sẻ lại công thức.</>
+          <>“{r.title_vi}” – {r.author_display}, OpenCosmetic Pro. Chỉ dùng cho thành viên Pro; không chia sẻ lại công thức.</>
         ) : r.visibility === 'exclusive' ? (
           <>“{r.title_vi}” – {r.author_display}, OpenCosmetic. Công thức độc quyền, chỉ dùng cá nhân; không chia sẻ lại hay bán.</>
         ) : (
