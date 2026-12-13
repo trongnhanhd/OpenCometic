@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Icon from '@/components/Icon'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
-import { SUPPLIER_SELECT, host, reviewStats, type Supplier } from '@/lib/suppliers'
+import { PRICE_STAT_SELECT, SUPPLIER_SELECT, cheapestCounts, host, per100g, reviewStats, type PriceStat, type Supplier } from '@/lib/suppliers'
 import { submitSupplier } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -12,25 +12,46 @@ export const metadata = {
   alternates: { canonical: '/suppliers' },
 }
 
-export default async function SuppliersPage({ searchParams }: { searchParams: Promise<{ q?: string; city?: string; ship?: string }> }) {
+export default async function SuppliersPage({ searchParams }: { searchParams: Promise<{ q?: string; city?: string; ship?: string; ing?: string; sort?: string }> }) {
   const sp = await searchParams
   const { supabase, user } = await getViewer()
-  const [{ data }, { data: reviewRows }, { data: countRows }] = await Promise.all([
+  const [{ data }, { data: reviewRows }, { data: countRows }, { data: statRows }] = await Promise.all([
     supabase.from('suppliers').select(SUPPLIER_SELECT).eq('status', 'visible').order('name').limit(500),
     supabase.from('supplier_reviews').select('supplier_id, stars').eq('status', 'visible'),
-    supabase.from('supplier_ingredients').select('supplier_id'),
+    supabase.from('supplier_ingredients').select('supplier_id, ingredient_id, ingredient:ingredients(name_vi)'),
+    supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT),
   ])
+  const carries = (countRows ?? []) as unknown as { supplier_id: number; ingredient_id: string; ingredient: { name_vi: string } | null }[]
+  const stats = (statRows ?? []) as PriceStat[]
+  const cheapFor = cheapestCounts(stats)
+  const reportsOf = new Map<number, number>()
+  for (const st of stats) reportsOf.set(st.supplier_id, (reportsOf.get(st.supplier_id) ?? 0) + Number(st.reports))
+  const ingNames = new Map<string, string>()
+  for (const c of carries) if (c.ingredient) ingNames.set(c.ingredient_id, c.ingredient.name_vi)
+  const ingOptions = [...ingNames.entries()].sort((a, b) => a[1].localeCompare(b[1], 'vi'))
+  const ing = sp.ing && ingNames.has(sp.ing) ? sp.ing : ''
+  const sellsIng = new Set(carries.filter((c) => c.ingredient_id === ing).map((c) => c.supplier_id))
+  const ingPrice = new Map(stats.filter((x) => x.ingredient_id === ing).map((x) => [x.supplier_id, Number(x.median_vnd_per_g)]))
+  const SORTS: Record<string, string> = { rating: 'Đánh giá cao', cheap: 'Rẻ nhất nhiều món', items: 'Nhiều nguyên liệu', ...(ing ? { price: 'Giá nguyên liệu đã chọn' } : {}) }
+  const sort = sp.sort && sp.sort in SORTS ? sp.sort : ing ? 'price' : 'rating'
   const all = (data ?? []) as Supplier[]
   const rating = reviewStats((reviewRows ?? []) as { supplier_id: number; stars: number }[])
   const ingCount = new Map<number, number>()
-  for (const r of countRows ?? []) ingCount.set(r.supplier_id, (ingCount.get(r.supplier_id) ?? 0) + 1)
+  for (const r of carries) ingCount.set(r.supplier_id, (ingCount.get(r.supplier_id) ?? 0) + 1)
   const cities = [...new Set(all.map((s) => s.city).filter(Boolean) as string[])].sort((a, b) => a.localeCompare(b, 'vi'))
   const q = (sp.q ?? '').trim().toLowerCase()
   const list = all
     .filter((s) => !q || s.name.toLowerCase().includes(q) || (s.description ?? '').toLowerCase().includes(q))
     .filter((s) => !sp.city || s.city === sp.city)
     .filter((s) => sp.ship !== '1' || s.ships_nationwide)
-    .sort((a, b) => (rating(b.id)?.avg ?? 0) - (rating(a.id)?.avg ?? 0))
+    .filter((s) => !ing || sellsIng.has(s.id))
+    .sort((a, b) => {
+      const big = Number.MAX_SAFE_INTEGER
+      if (sort === 'price') return (ingPrice.get(a.id) ?? big) - (ingPrice.get(b.id) ?? big)
+      if (sort === 'cheap') return (cheapFor.get(b.id) ?? 0) - (cheapFor.get(a.id) ?? 0) || (reportsOf.get(b.id) ?? 0) - (reportsOf.get(a.id) ?? 0)
+      if (sort === 'items') return (ingCount.get(b.id) ?? 0) - (ingCount.get(a.id) ?? 0)
+      return (rating(b.id)?.avg ?? 0) - (rating(a.id)?.avg ?? 0)
+    })
   const mine = user ? await supabase.from('suppliers').select('id, name, status').eq('created_by', user.id).neq('status', 'visible') : { data: [] }
 
   const initials = (name: string) => name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase()
@@ -59,6 +80,13 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
               <option value="">Mọi nơi</option>
               {cities.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
+            <select name="ing" defaultValue={ing} aria-label="Có bán nguyên liệu">
+              <option value="">Mọi nguyên liệu</option>
+              {ingOptions.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+            </select>
+            <select name="sort" defaultValue={sort} aria-label="Sắp xếp">
+              {Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            </select>
             <label className="check-pill"><input type="checkbox" name="ship" value="1" defaultChecked={sp.ship === '1'} /> Giao toàn quốc</label>
             <button className="btn" type="submit">Lọc</button>
           </div>
@@ -82,15 +110,21 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
                     <div className="small muted">{[s.city, s.url ? host(s.url) : null].filter(Boolean).join(' · ') || 'Chưa ghi địa chỉ'}</div>
                   </div>
                   <div className="chips">
-                    {s.ships_nationwide && <span className="chip mint">Giao toàn quốc</span>}
+                    {(cheapFor.get(s.id) ?? 0) > 0 && <span className="chip mint">Rẻ nhất cho {cheapFor.get(s.id)} món</span>}
+                    {s.ships_nationwide && <span className="chip">Giao toàn quốc</span>}
                   </div>
                 </div>
                 {s.description && <p className="post-excerpt">{s.description}</p>}
                 <div className="post-foot">
                   <span className="mono">
                     {r ? <>★ {r.avg.toFixed(1)} <span className="muted">({r.n})</span></> : <span className="muted">Chưa có đánh giá</span>}
-                    <span className="muted"> · {ingCount.get(s.id) ?? 0} nguyên liệu</span>
+                    <span className="muted"> · {ingCount.get(s.id) ?? 0} nguyên liệu · {reportsOf.get(s.id) ?? 0} báo giá</span>
                   </span>
+                  {ing && (
+                    <span className="small">
+                      {ingNames.get(ing)}: {ingPrice.has(s.id) ? <strong className="mono">{per100g(ingPrice.get(s.id))} / 100 g</strong> : <span className="muted">chưa có giá</span>}
+                    </span>
+                  )}
                   <Link href={`/suppliers/${s.id}`}>Xem cửa hàng</Link>
                 </div>
               </li>

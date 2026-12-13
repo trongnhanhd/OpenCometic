@@ -66,3 +66,16 @@ export function cheapestByIngredient(stats: PriceStat[]) {
   }
   return m
 }
+
+/** Số nguyên liệu mà mỗi cửa hàng đang rẻ nhất (chỉ tính nguyên liệu có giá ở ít nhất 2 cửa hàng) */
+export function cheapestCounts(stats: PriceStat[]) {
+  const per = new Map<string, PriceStat[]>()
+  for (const s of stats) per.set(s.ingredient_id, [...(per.get(s.ingredient_id) ?? []), s])
+  const out = new Map<number, number>()
+  for (const list of per.values()) {
+    if (list.length < 2) continue
+    const min = Math.min(...list.map((x) => Number(x.median_vnd_per_g)))
+    for (const x of list) if (Number(x.median_vnd_per_g) === min) out.set(x.supplier_id, (out.get(x.supplier_id) ?? 0) + 1)
+  }
+  return out
+}

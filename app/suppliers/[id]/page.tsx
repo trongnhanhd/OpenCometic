@@ -7,7 +7,7 @@ import Icon from '@/components/Icon'
 import UserLink from '@/components/UserLink'
 import { fmtTime, initials } from '@/lib/forum'
 import { stars } from '@/lib/ingredients'
-import { PRICE_STAT_SELECT, SUPPLIER_SELECT, SUPPLIER_STATUS, fmtDay, fmtGram, host, per100g, type PriceStat, type Supplier } from '@/lib/suppliers'
+import { PRICE_STAT_SELECT, SUPPLIER_SELECT, SUPPLIER_STATUS, cheapestByIngredient, fmtDay, fmtGram, host, per100g, type PriceStat, type Supplier } from '@/lib/suppliers'
 import { formatVnd } from '@/lib/labels'
 import { addSupplierIngredient, deleteSupplierPrice, deleteSupplierReview, hideSupplierPrice, hideSupplierReview, moderateSupplier, removeSupplierIngredient, saveSupplierPrice, saveSupplierReview } from '../actions'
 
@@ -45,6 +45,19 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
     user ? supabase.from('supplier_prices').select('ingredient_id, user_id, price_vnd, pack_g, note, status, reported_on').eq('supplier_id', s.id) : Promise.resolve({ data: [] }),
   ])
   const statOf = new Map(((statRows ?? []) as PriceStat[]).map((x) => [x.ingredient_id, x]))
+  const pricedIds = [...statOf.keys()]
+  const { data: otherRows } = pricedIds.length ? await supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', pricedIds) : { data: [] }
+  const others = (otherRows ?? []) as PriceStat[]
+  const bestOf = cheapestByIngredient(others)
+  const shopsPricing = new Map<string, number>()
+  for (const o of others) shopsPricing.set(o.ingredient_id, (shopsPricing.get(o.ingredient_id) ?? 0) + 1)
+  const vsBest = (ingId: string) => {
+    const st = statOf.get(ingId)
+    const b = bestOf.get(ingId)
+    if (!st || !b || (shopsPricing.get(ingId) ?? 0) < 2) return null
+    return Math.round((Number(st.median_vnd_per_g) / b.vndPerG - 1) * 100)
+  }
+  const cheapestHere = pricedIds.filter((x) => vsBest(x) === 0).length
   type PriceRow = { ingredient_id: string; user_id: string; price_vnd: number; pack_g: number; note: string | null; status: string; reported_on: string }
   const prices = (priceRows ?? []) as PriceRow[]
   const myPrice = new Map(prices.filter((p) => p.user_id === user?.id).map((p) => [p.ingredient_id, p]))
@@ -81,6 +94,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
           <div><dt>Điểm trung bình</dt><dd>{avgStars != null ? <>{avgStars.toFixed(1)} <small className="stars">{stars(avgStars)}</small></> : '–'}</dd></div>
           <div><dt>Đánh giá</dt><dd>{visible.length}</dd></div>
           <div><dt>Nguyên liệu có bán</dt><dd>{ings.length}</dd></div>
+          <div><dt>Rẻ nhất cho</dt><dd>{cheapestHere}<small> món</small></dd></div>
         </dl>
 
         <section className="detail-section">
@@ -102,7 +116,19 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
                           <div className="row-sub">{i.ingredient?.inci_name}</div>
                         </td>
                         <td className="num">
-                          {st ? <><strong className="mono-num">{per100g(st.median_vnd_per_g)}</strong><div className="row-sub">{st.reports} báo giá{st.reports > 1 && <>, thấp nhất {per100g(st.min_vnd_per_g)}</>}</div></> : <span className="muted">Chưa có giá</span>}
+                          {st ? (
+                            <>
+                              <strong className="mono-num">{per100g(st.median_vnd_per_g)}</strong>
+                              <div className="row-sub">{st.reports} báo giá{st.reports > 1 && <>, thấp nhất {per100g(st.min_vnd_per_g)}</>}</div>
+                              {(() => {
+                                const d = vsBest(i.ingredient_id)
+                                if (d == null) return null
+                                return d === 0
+                                  ? <span className="chip mint small-chip">Rẻ nhất</span>
+                                  : <div className="row-sub price-up"><Link href={`/ingredients/${i.ingredient_id}#noi-mua`}>đắt hơn nơi rẻ nhất {d}%</Link></div>
+                              })()}
+                            </>
+                          ) : <span className="muted">Chưa có giá</span>}
                         </td>
                         <td className="num">{st ? <><span className="mono-num">{formatVnd(st.last_price_vnd)}</span><div className="row-sub">{fmtGram(st.last_pack_g)}</div></> : '–'}</td>
                         <td className="muted small">{st ? fmtDay(st.last_reported_on) : ''}</td>
