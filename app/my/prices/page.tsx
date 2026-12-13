@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Icon from '@/components/Icon'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
@@ -25,56 +26,64 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
 
   return (
     <>
-      <p><Link href="/my">← Trang của tôi</Link></p>
+      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Bảng giá</span></nav>
+      <header className="page-head">
       <h1>Bảng giá nguyên liệu của tôi</h1>
-      <p className="muted">
+      <p className="lead">
         Ghi giá bạn mua mỗi nguyên liệu (giá cả gói và khối lượng gói). Trang công thức sẽ ước tính chi phí mẻ theo bảng giá này. Chỉ bạn thấy
         bảng giá của mình.
       </p>
+      </header>
       <Flash />
 
-      <form action={savePrice} className="card stack small" style={{ maxWidth: '40rem' }}>
-        <strong>Thêm hoặc cập nhật giá</strong>
-        <label>
-          Nguyên liệu
-          <select name="ingredient_id" required defaultValue={preset}>
-            <option value="" disabled>Chọn nguyên liệu</option>
-            {ings.map((i) => <option key={i.id} value={i.id}>{i.name_vi}</option>)}
-          </select>
-        </label>
-        <div className="row">
-          <label>Giá gói (đồng) <input name="price_vnd" required inputMode="numeric" placeholder="120000" style={{ width: '9rem' }} /></label>
-          <label>Khối lượng gói (g) <input name="pack_g" required inputMode="decimal" placeholder="500" style={{ width: '7rem' }} /></label>
-          <label>Nơi mua <input name="supplier" maxLength={120} placeholder="Không bắt buộc" /></label>
-        </div>
-        <button className="btn" type="submit">Lưu giá</button>
-      </form>
-
-      <h2>Đã ghi ({rows.length})</h2>
+      <div className="layout-side">
+      <div>
+      <div className="section-head"><h2>Đã ghi</h2><span className="count-pill">{rows.length}</span></div>
       {rows.length === 0 ? (
-        <p className="muted">Chưa có giá nào.</p>
+        <div className="empty-state"><Icon name="payments" /><p>Chưa có giá nào. Thêm giá ở khung bên để trang công thức ước tính chi phí mẻ.</p></div>
       ) : (
-        <table>
+        <div className="table-wrap data-table"><table>
           <thead><tr><th>Nguyên liệu</th><th className="num">Giá gói</th><th className="num">Gói</th><th className="num">Mỗi gam</th><th>Nơi mua</th><th /></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.ingredient_id}>
-                <td><Link href={`/ingredients/${r.ingredient_id}`}>{r.ingredient?.name_vi ?? r.ingredient_id}</Link></td>
+                <td><Link className="row-title" href={`/ingredients/${r.ingredient_id}`}>{r.ingredient?.name_vi ?? r.ingredient_id}</Link></td>
                 <td className="num">{vnd(r.price_vnd)}</td>
                 <td className="num">{Number(r.pack_g).toLocaleString('vi-VN')} g</td>
-                <td className="num">{(r.price_vnd / r.pack_g).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} đ</td>
+                <td className="num"><strong>{(r.price_vnd / r.pack_g).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} đ</strong></td>
                 <td className="small">{r.supplier ?? ''}</td>
-                <td>
+                <td className="right">
                   <form action={deletePrice}>
                     <input type="hidden" name="ingredient_id" value={r.ingredient_id} />
-                    <button className="btn secondary small-btn" type="submit">Xoá</button>
+                    <button className="icon-btn" type="submit" aria-label={`Xoá giá ${r.ingredient?.name_vi ?? ''}`} title="Xoá"><Icon name="delete" /></button>
                   </form>
                 </td>
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
+      </div>
+
+      <aside className="side-panel">
+      <form action={savePrice} className="card panel review-form">
+        <h3 className="aside-title"><Icon name="add_circle" /> Thêm hoặc cập nhật giá</h3>
+        <label className="field">
+          <span>Nguyên liệu</span>
+          <select name="ingredient_id" required defaultValue={preset}>
+            <option value="" disabled>Chọn nguyên liệu</option>
+            {ings.map((i) => <option key={i.id} value={i.id}>{i.name_vi}</option>)}
+          </select>
+        </label>
+        <div className="form-row">
+          <label className="field"><span>Giá gói (đồng)</span><input name="price_vnd" required inputMode="numeric" placeholder="120000" /></label>
+          <label className="field"><span>Khối lượng (g)</span><input name="pack_g" required inputMode="decimal" placeholder="500" /></label>
+        </div>
+        <label className="field"><span>Nơi mua <span className="muted">(không bắt buộc)</span></span><input name="supplier" maxLength={120} /></label>
+        <button className="btn pill" type="submit">Lưu giá</button>
+      </form>
+      </aside>
+      </div>
     </>
   )
 }
