@@ -33,7 +33,7 @@ export default async function EditRecipePage({ params }: { params: Promise<{ slu
   const options = await loadEditorOptions(supabase)
   return (
     <>
-      <p className="small"><Link href={`/recipes/${slug}`}>← Quay lại công thức</Link></p>
+      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/">Công thức</Link><span aria-hidden="true">/</span><Link href={`/recipes/${slug}`}>{r.title_vi}</Link><span aria-hidden="true">/</span><span>Sửa</span></nav>
       <Flash />
       <header className="page-head">
         <h1>{r.title_vi} <span className="version-pill mono">v{r.version}</span></h1>

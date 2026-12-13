@@ -53,7 +53,7 @@ export default async function EditGuidePage({ params }: { params: Promise<{ id: 
 
   return (
     <>
-      <p className="small admin-sublinks"><Link href="/admin/guides">← Hướng dẫn nguyên liệu</Link> · <Link href={`/ingredients/${id}`}>Trang nguyên liệu</Link></p>
+      <p className="small admin-sublinks"><Link href="/admin/guides">Hướng dẫn nguyên liệu</Link> · <Link href={`/ingredients/${id}`}>Trang nguyên liệu</Link></p>
       <header className="page-head">
         <h1>{ing.name_vi}</h1>
       <p className="lead">{ing.inci_name}{ro && ' · Chỉ quản trị viên được sửa; điều hành viên xem và theo dõi lịch sử.'}</p>
