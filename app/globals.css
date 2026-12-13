@@ -1732,3 +1732,11 @@ a.flow-step:hover { border-color: var(--accent); }
 .timer-time { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .timer.done .timer-time { color: var(--accent); }
 @media (max-width: 560px) { .timer { grid-template-columns: 48px 1fr; } .timer .row { grid-column: 1 / -1; } }
+.live-checks li.info .icon { color: var(--info); }
+.proc-issues h3 { margin: 0.8rem 0 0; }
+.proc-issues .live-checks { font-size: 0.82rem; }
+.process-preview { margin-top: 0.8rem; }
+.process-preview summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.proc-notes { list-style: none; padding: 0; margin: 0.5rem 0 1rem; display: grid; gap: 0.35rem; }
+.proc-notes li { padding: 0.4rem 0.7rem; border-left: 4px solid var(--warn); background: var(--warn-bg); border-radius: var(--radius-sm); font-size: 0.88rem; }
+.proc-notes li.info { border-left-color: var(--info); background: var(--info-bg); }

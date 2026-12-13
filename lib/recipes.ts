@@ -9,6 +9,7 @@ export type Ingredient = {
   inci_name: string
   functions: string[]
   allergens: string[]
+  phase_hint?: string | null
 }
 export type RecipeItem = {
   id: number
@@ -93,7 +94,7 @@ export type FullRecipe = Recipe & {
 const RECIPE_SELECT = `*,
   recipe_phases(code, name_vi, temp_min, temp_max, position),
   recipe_items(id, phase_code, position, percentage, is_qs, is_optional, note,
-    ingredient:ingredients(id, name_vi, name_en, inci_name, functions, allergens)),
+    ingredient:ingredients(id, name_vi, name_en, inci_name, functions, allergens, phase_hint)),
   recipe_steps(step_no, text_vi, text_en),
   recipe_equipment(equipment(id, name_vi, note)),
   recipe_tags(tags(id, label_vi)),

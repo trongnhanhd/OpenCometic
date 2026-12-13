@@ -27,6 +27,7 @@ import ProfileFit, { type Fit, type MyFeedback } from '@/components/ProfileFit'
 import EquipIcon from '@/components/make/EquipIcon'
 import { ProcessMap, TempChart } from '@/components/make/Process'
 import { buildFlow, tempProfile } from '@/lib/process'
+import { checkProcess } from '@/lib/process-check'
 import type { SkinScore } from '@/lib/skin'
 import { REGION_CODES, regionName, regionVerdict, type LegalRegion, type LegalRow } from '@/lib/legal'
 import Flash from '@/components/Flash'
@@ -188,6 +189,12 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
 
   const flow = buildFlow(r)
   const tempProf = tempProfile(flow)
+  const procNotes = checkProcess({
+    phases: r.phases.map((p) => ({ ...p, items: p.items.map((it) => ({ pct: Number(it.percentage), ing: { id: it.ingredient.id, name: it.ingredient.name_vi, phase_hint: it.ingredient.phase_hint ?? null, functions: it.ingredient.functions ?? [] } })) })),
+    steps: r.steps.map((x) => x.text_vi),
+    equipment: r.equipment.map((e) => e.id),
+    contains_water: r.contains_water,
+  }).filter((x) => !x.addEquip)
   const calcPhases = r.phases.map((p) => ({
     code: p.code,
     name_vi: p.name_vi,
@@ -499,6 +506,11 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
 
               <h2 id="quy-trinh">Thứ tự chế tạo</h2>
               <ProcessMap flow={flow} />
+              {procNotes.length > 0 && (
+                <ul className="proc-notes">
+                  {procNotes.map((n) => <li key={n.text} className={n.level}>{n.level === 'warn' ? 'Lưu ý: ' : ''}{n.text}</li>)}
+                </ul>
+              )}
               {tempProf && (
                 <>
                   <h3>Nhiệt độ theo thời gian</h3>

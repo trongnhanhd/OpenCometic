@@ -92,7 +92,7 @@ export function analyzeStep(text: string, phaseCodes: string[]): StepInfo {
     seconds = s > 0 && s <= 2 * 3600 ? Math.round(s) : null
   }
   const phases = new Set<string>()
-  for (const m of text.matchAll(/pha\s+([A-Z])(?![a-zà-ỹ])((?:\s*(?:,|và|\+)\s*(?:pha\s+)?[A-Z](?![a-zà-ỹ]))*)/g)) {
+  for (const m of text.matchAll(/[Pp]ha\s+([A-Z])(?![a-zà-ỹ])((?:\s*(?:,|và|\+)\s*(?:[Pp]ha\s+)?[A-Z](?![a-zà-ỹ]))*)/g)) {
     phases.add(m[1])
     for (const x of (m[2] ?? '').matchAll(/([A-Z])/g)) phases.add(x[1])
   }
@@ -142,7 +142,7 @@ export function buildFlow(r: ProcRecipe): Flow {
 // ---------------------------------------------------------------------------
 export type TempPoint = { t: number; c: number }
 export type TempMark = { t: number; c: number; label: string }
-export type TempProfile = { points: TempPoint[]; marks: TempMark[]; spans: { from: number; to: number; label: string }[]; target: number; total: number }
+export type TempProfile = { points: TempPoint[]; marks: TempMark[]; spans: { from: number; to: number; label: string }[]; target: number; total: number; addAt: number }
 
 /**
  * Ước lượng nhiệt độ của mẻ theo thời gian cho công thức có đun:
@@ -165,14 +165,17 @@ export function tempProfile(f: Flow): TempProfile | null {
   // Nguội: c(t) = room + (c0 - room) * exp(-k t); chọn k để về 40 °C sau khoảng 15 phút
   const c0 = pts[pts.length - 1].c
   const k = Math.log((c0 - room) / (40 - room)) / 15
-  const t40 = t + 15
+  const coolPhase = f.phases.find((p) => p.kind === 'cool')
+  const addAt = coolPhase?.temp ? coolPhase.temp[1] : 40
+  // Phút mà đường nguội chạm nhiệt độ thêm pha nguội
+  const t40 = t + Math.min(30, Math.max(1, Math.round(Math.log((c0 - room) / Math.max(1, addAt - room)) / k)))
   for (let m = 1; m <= 30; m++) pts.push({ t: t + m, c: Math.round((room + (c0 - room) * Math.exp(-k * m)) * 10) / 10 })
   const total = t + 30
   const marks: TempMark[] = [{ t: heatMin, c: target, label: `Đạt ${target} °C` }]
   if (emul) marks.push({ t: startCool, c: target, label: 'Gộp pha, nhũ hoá' })
-  if (f.phases.some((p) => p.kind === 'cool')) marks.push({ t: t40, c: 40, label: 'Thêm pha nguội' })
+  if (coolPhase) marks.push({ t: t40, c: addAt, label: 'Thêm pha nguội' })
   const spans = [{ from: 0, to: heatMin, label: 'Đun' }]
   if (hold) spans.push({ from: heatMin, to: heatMin + hold, label: `Giữ ${hold} phút` })
   spans.push({ from: startCool, to: total, label: 'Khuấy nhẹ, nguội dần' })
-  return { points: pts, marks, spans, target, total }
+  return { points: pts, marks, spans, target, total, addAt }
 }

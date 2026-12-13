@@ -34,8 +34,15 @@ export function labToEditor(rows: { id: string; pct: number }[], ings: Ing[], pt
     steps: [
       'Vệ sinh dụng cụ, bình chứa bằng cồn 70° và để khô. Đeo găng tay, khẩu trang.',
       ...phases.map((p, i) => `Pha ${'ABC'[i]} – ${p.name}: cân ${p.items.map((r) => byId.get(r.id)!.name_vi).join(', ')}.`),
-      ...(ph != null ? [`Đo pH và chỉnh về ${String(ph).replace('.', ',')}.`] : []),
+      ...(emulsion && water.length && oil.length
+        ? ['Đun pha A và pha B cách thuỷ đến 70–75 °C, giữ 20 phút.', 'Đổ pha B vào pha A, xay bằng máy xay cầm tay 1–2 phút, rồi khuấy nhẹ trong lúc nguội.']
+        : phases.length > 1 && !cool.length ? ['Trộn các pha với nhau, khuấy đều.'] : []),
+      ...(cool.length ? [`Khi dưới 40 °C, thêm pha ${'ABC'[phases.length - 1]} và khuấy đều.`] : []),
+      ...(ph != null ? [`Đo pH và chỉnh về ${String(ph).replace('.', ',')}.`] : hasWater ? ['Đo pH và chỉnh về khoảng phù hợp với hoạt chất.'] : []),
+      'Cân lại, bù nước bay hơi nếu thiếu, rót vào chai sạch và ghi nhãn ngày làm.',
     ],
+    equipment_ids: ['eq_scale', 'eq_beaker', 'eq_thermometer', 'eq_spatula', 'eq_ethanol70', 'eq_gloves', 'eq_jars',
+      ...(emulsion ? ['eq_water_bath', 'eq_stick_blender'] : []), ...(hasWater ? ['eq_ph_meter'] : [])],
     phases: phases.map((p) => ({
       key: key(),
       name_vi: p.name,
