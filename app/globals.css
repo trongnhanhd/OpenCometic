@@ -1365,3 +1365,24 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .data-table td.num .row-sub { font-family: var(--font-body); }
 .data-table td.supplier-cell { min-width: 9rem; }
 .chips .chip-label { align-self: center; }
+
+/* Giỏ đi chợ nhiều công thức */
+.multi-picks { margin-bottom: 1.5rem; }
+.pick-list { list-style: none; margin: 0.6rem 0 1rem; padding: 0; display: grid; gap: 0.5rem; }
+.pick-list li { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; padding: 0.55rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+.pick-list li > :first-child { flex: 1 1 14rem; }
+.pick-list .chips { margin: 0; }
+.pick-form { display: flex; gap: 0.8rem; align-items: flex-end; flex-wrap: wrap; }
+.pick-form .field { margin: 0; }
+.pick-form .field:first-of-type { flex: 1 1 18rem; }
+.pick-form select { width: 100%; }
+.shop-group { margin-bottom: 1.4rem; }
+.shop-group-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+.shop-group .data-table td.num .row-sub, .shop-group .row-sub { font-family: var(--font-body); }
+.mono-text { font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.5; }
+@media (min-width: 761px) {
+  .shop-group table { table-layout: fixed; }
+  .shop-group th:nth-child(2) { width: 14%; }
+  .shop-group th:nth-child(3) { width: 24%; }
+  .shop-group th:nth-child(4) { width: 16%; }
+}

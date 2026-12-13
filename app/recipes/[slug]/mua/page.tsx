@@ -168,6 +168,11 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
               </ol>
             )}
           </div>
+          <div className="card side-panel">
+            <h2 className="aside-title"><Icon name="science" /> Làm nhiều công thức?</h2>
+            <p className="small">Gộp công thức này với các công thức khác để mua một lần, chia theo từng cửa hàng.</p>
+            <Link className="btn pill block" href={`/shopping?r=${r.slug}:${batch}`}>Thêm vào giỏ đi chợ</Link>
+          </div>
           <div className="card side-panel tonal small">
             <h2 className="aside-title"><Icon name="payments" /> Giúp giá chính xác hơn</h2>
             <p className="m-0">Bạn vừa mua nguyên liệu? Vào trang cửa hàng, bấm <strong>Báo giá</strong> ở dòng nguyên liệu. Mỗi báo giá giúp người sau ước tính chi phí đúng hơn.</p>

@@ -169,6 +169,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
           <ul className="tool-list">
             <li><Link href="/legal"><Icon name="verified" /> Danh mục INCI hơn 2000 chất</Link></li>
             <li><Link href="/suppliers"><Icon name="storefront" /> Nơi mua nguyên liệu</Link></li>
+            <li><Link href="/shopping"><Icon name="storefront" /> Giỏ đi chợ nhiều công thức</Link></li>
             <li><Link href="/ingredients/propose"><Icon name="add_circle" /> Đề xuất nguyên liệu mới</Link></li>
           </ul>
         </div>
