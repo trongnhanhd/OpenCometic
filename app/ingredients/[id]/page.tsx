@@ -266,6 +266,7 @@ export default async function IngredientPage({ params }: { params: Promise<Param
               {traits?.comedogenic != null && <><dt>Chỉ số gây bít tắc</dt><dd>{traits.comedogenic}/5</dd></>}
             </dl>
             <Link className="btn pill block" href={`/ingredients/check?i=${encodeURIComponent(id)}`}><Icon name="compare_arrows" /> Kiểm tra kết hợp</Link>
+            <Link className="btn secondary pill block mt-xs" href={`/ingredients/compare?id=${encodeURIComponent(id)}`}><Icon name="compare_arrows" /> So sánh với nguyên liệu khác</Link>
           </div>
           {sources.length > 0 && (
             <div className="card">
@@ -303,6 +304,7 @@ export default async function IngredientPage({ params }: { params: Promise<Param
             return (
               <li key={s.id} className="card">
                 <strong>{o ? <Link href={`/ingredients/${o.id}`}>{o.name_vi}</Link> : '–'}</strong>
+                {o && <Link className="chip" href={`/ingredients/compare?id=${encodeURIComponent(id)}&id=${encodeURIComponent(o.id)}`}><Icon name="compare_arrows" /> So sánh</Link>}
                 {s.status === 'pending' && <span className="chip">Chờ duyệt</span>}
                 {s.status === 'hidden' && <span className="chip danger">Đã ẩn</span>}
                 <div className="prewrap small">{s.note}</div>
