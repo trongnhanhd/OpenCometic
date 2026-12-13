@@ -27,8 +27,8 @@ export default function FormulaInput({ defaultValue, maxLength }: { defaultValue
   }
 
   return (
-    <div>
-      <label htmlFor="f"><strong>Công thức (mỗi dòng: tên INCI ; %)</strong></label>
+    <div className="formula-input">
+      <label htmlFor="f" className="formula-label">Công thức (mỗi dòng: tên INCI ; %)</label>
       <textarea
         id="f"
         name="f"
@@ -37,11 +37,10 @@ export default function FormulaInput({ defaultValue, maxLength }: { defaultValue
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder={'Aqua ; 80\nGlycerin ; 4\nNiacinamide ; 4\nPanthenol ; 2\nPhenoxyethanol ; 0,9\nEthylhexylglycerin ; 0,1'}
-        style={{ width: '100%', fontFamily: 'ui-monospace, monospace' }}
         required
       />
-      <div className="row small" style={{ gap: '0.6rem', alignItems: 'center' }}>
-        <label className="btn secondary" style={{ cursor: 'pointer' }}>
+      <div className="formula-tools small">
+        <label className="btn secondary pill formula-upload">
           Tải tệp .csv / .txt
           <input ref={fileRef} type="file" accept=".csv,.txt,.tsv,text/csv,text/plain" onChange={onFile} hidden />
         </label>
