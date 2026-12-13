@@ -69,6 +69,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
             <p>Chưa có cửa hàng nào phù hợp.</p>
           </div>
         )}
+        <h2 className="sr-only">Danh sách cửa hàng</h2>
         <ul className="forum-list">
           {list.map((s) => {
             const r = rating(s.id)

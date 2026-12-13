@@ -129,7 +129,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                 <td>
                   <form action={setRecipeStatus} className="row">
                     <input type="hidden" name="id" value={r.id} />
-                    <input name="note" placeholder="Ghi chú cho tác giả (cần sửa gì)" title="Tác giả thấy ghi chú này trên trang công thức" className="input-m" />
+                    <input name="note" placeholder="Ghi chú cho tác giả (cần sửa gì)" aria-label="Ghi chú cho tác giả" title="Tác giả thấy ghi chú này trên trang công thức" className="input-m" />
                     {r.status !== 'published' && (
                       <button className="btn small" name="status" value="published" disabled={b.length > 0}>Xuất bản</button>
                     )}
@@ -148,7 +148,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <section className="admin-section">
       <div className="section-head"><h2 id="canh-bao">Cảnh báo an toàn</h2><span className="count-pill">{wl.length}</span></div>
       <form method="get" className="row filter-row">
-        <select name="wstatus" defaultValue={wstatus}>
+        <select name="wstatus" defaultValue={wstatus} aria-label="Lọc cảnh báo theo trạng thái">
           <option value="open">Cần xử lý (chờ duyệt, cần sửa)</option>
           <option value="approved">Đã duyệt</option>
           <option value="rejected">Từ chối</option>
@@ -213,7 +213,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                   <td>
                     <form action={setRole} className="row">
                       <input type="hidden" name="id" value={p.id} />
-                      <select name="role" defaultValue={p.role}>
+                      <select name="role" defaultValue={p.role} aria-label="Vai trò thành viên">
                         <option value="member">Thành viên</option>
                         <option value="moderator">Điều hành viên</option>
                         <option value="admin">Quản trị viên</option>

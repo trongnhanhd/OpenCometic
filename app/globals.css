@@ -144,7 +144,7 @@ a.card:hover, .grid > .card:hover { border-color: color-mix(in srgb, var(--accen
 .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0; }
 .chip { font-size: 0.78rem; padding: 0.15rem 0.65rem; border-radius: 999px; background: var(--card); color: var(--muted); border: 1px solid var(--line); font-weight: 500; letter-spacing: 0.2px; }
 .chip.mint { background: var(--mint-container); color: var(--on-mint); border-color: transparent; }
-.chip.ai { background: var(--tertiary); color: #fff; border-color: transparent; }
+.chip.ai { background: var(--tertiary); color: var(--on-tertiary, #fff); border-color: transparent; }
 .chip.danger { background: var(--danger-bg); color: var(--danger); border-color: #f3c7c9; }
 .btn { display: inline-block; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); padding: 0.5rem 1rem; border-radius: var(--radius-sm); text-decoration: none; cursor: pointer; font-size: 0.95rem; font-family: inherit; font-weight: 600; transition: background-color 120ms ease-out, border-color 120ms ease-out; }
 .btn:hover { background: color-mix(in srgb, var(--accent) 88%, #000); }
@@ -394,6 +394,7 @@ form.card fieldset.row-actions { display: flex; flex-wrap: wrap; border: 0; padd
   --mint: #3EDEB2;
   --coral: #FFB4A3;
   --tertiary: #FFB4A3;
+  --on-tertiary: #5C1606;
   --danger: #FFB4AB;
   --danger-bg: #93000A;
   --warn: #f0c26b;
@@ -427,6 +428,7 @@ form.card fieldset.row-actions { display: flex; flex-wrap: wrap; border: 0; padd
     --mint: #3EDEB2;
     --coral: #FFB4A3;
     --tertiary: #FFB4A3;
+    --on-tertiary: #5C1606;
     --danger: #FFB4AB;
     --danger-bg: #93000A;
     --warn: #f0c26b;
@@ -1003,7 +1005,7 @@ label.field select { font-weight: 400; background: var(--surface-lowest); }
 .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
 .price-card { position: relative; display: grid; gap: 0.35rem; align-content: start; padding: 1.4rem 1.3rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-xl, 24px); }
 .price-card.best { border: 2px solid var(--accent); box-shadow: var(--shadow-pop, 0 8px 24px rgb(0 0 0 / 0.08)); }
-.price-flag { position: absolute; top: -0.75rem; left: 1.2rem; padding: 0.15rem 0.7rem; border-radius: 999px; background: var(--coral, #F25C3B); color: #fff; font-size: 0.75rem; font-weight: 600; }
+.price-flag { position: absolute; top: -0.75rem; left: 1.2rem; padding: 0.15rem 0.7rem; border-radius: 999px; background: var(--tertiary); color: var(--on-tertiary, #fff); font-size: 0.75rem; font-weight: 600; }
 .price-name { font-size: 1rem; }
 .price-value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1.1; }
 .price-card p { margin: 0 0 0.6rem; }
@@ -1333,3 +1335,9 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .wrap-row { flex-wrap: wrap; gap: 0.5rem 0.8rem; }
 .end-row { align-items: flex-end; }
 .tight-list { margin: 0.3rem 0 0.5rem; padding-left: 1.2rem; }
+
+/* Trợ năng: tiêu đề thanh toán và độ tương phản chip phù hợp ở chế độ tối */
+.pay-main h2.pay-title { margin: 0; font-size: 1.3rem; }
+:is(:root[data-theme='dark'], :root.auto-dark) :is(.fit-verdict, .chip, .fit-big).fit-high { color: #7fd8a0; }
+:is(:root[data-theme='dark'], :root.auto-dark) :is(.fit-verdict, .chip, .fit-big).fit-good { color: #a8d98a; }
+:is(:root[data-theme='dark'], :root.auto-dark) :is(.fit-verdict, .chip, .fit-big).fit-mid { color: #f0c94a; }

@@ -84,7 +84,7 @@ export default async function SkinProfiles() {
             </span>
           </summary>
           <div className="skin-block">
-            <h3 className="aside-title"><Icon name="auto_awesome" /> Công thức gợi ý cho hồ sơ này</h3>
+            <h2 className="aside-title"><Icon name="auto_awesome" /> Công thức gợi ý cho hồ sơ này</h2>
             {(suggestions.get(p.id) ?? []).length === 0 ? (
               <p className="muted small m-xs">Chưa có công thức đã xuất bản phù hợp với hồ sơ và ưu tiên này.</p>
             ) : (

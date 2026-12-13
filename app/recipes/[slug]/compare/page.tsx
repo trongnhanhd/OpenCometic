@@ -74,7 +74,7 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
           <div className="section-head"><h2>Thành phần</h2><span className="count-pill">{changedItems.length} thay đổi</span></div>
           {changedItems.length === 0 && <p className="muted">Thành phần và tỷ lệ giống nhau.</p>}
           <div className="table-wrap data-table"><table className="compare-table">
-            <thead><tr><th></th><th>Nguyên liệu</th><th className="num">Trước</th><th className="num">Sau</th><th className="num">Chênh</th><th>Pha</th></tr></thead>
+            <thead><tr><th><span className="sr-only">Thay đổi</span></th><th>Nguyên liệu</th><th className="num">Trước</th><th className="num">Sau</th><th className="num">Chênh</th><th>Pha</th></tr></thead>
             <tbody>
               {items.map((i) => (
                 <tr key={i.ingredientId} className={`diff-${i.kind}`}>
