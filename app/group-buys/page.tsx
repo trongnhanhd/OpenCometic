@@ -12,6 +12,8 @@ import {
   type GroupBuy, type GroupBuyTotal,
 } from '@/lib/groupbuys'
 import { createGroupBuy } from './actions'
+import TrustBadge from '@/components/TrustBadge'
+import { loadTrust } from '@/lib/trust'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
@@ -46,6 +48,7 @@ export default async function GroupBuysPage({ searchParams }: { searchParams: Pr
   const ingName = new Map(ings.map((i) => [i.id, i.name_vi]))
   const sups = (supData ?? []) as { id: number; name: string; province: string | null }[]
   const supName = new Map(sups.map((s) => [s.id, s.name]))
+  const trust = await loadTrust(supabase, list.map((g) => g.user_id))
   const totals = new Map(((totData ?? []) as GroupBuyTotal[]).map((t) => [t.group_buy_id, t]))
   const presetIng = sp.post && ingName.has(sp.post) ? sp.post : sp.ing && ingName.has(sp.ing) ? sp.ing : ''
   const presetSup = supplierFilter && supName.has(supplierFilter) ? String(supplierFilter) : ''
@@ -143,7 +146,7 @@ export default async function GroupBuysPage({ searchParams }: { searchParams: Pr
                       <strong className="mono">{per100g(gbPerG(g))}<span className="small muted"> /100 g</span></strong>
                     </div>
                     <div className="offer-foot small">
-                      <span className="muted">{g.organizer?.display_name ?? 'Thành viên'} · {t?.members ?? 0} người</span>
+                      <span className="muted">{g.organizer?.display_name ?? 'Thành viên'}<TrustBadge t={trust.get(g.user_id)} /> · {t?.members ?? 0} người</span>
                       {g.status === 'open' && <span className="muted">Chốt {gbDaysLeft(g.deadline) === 0 ? 'hôm nay' : `sau ${gbDaysLeft(g.deadline)} ngày`}</span>}
                     </div>
                   </li>

@@ -8,6 +8,9 @@ import { getViewer } from '@/lib/supabase/server'
 import { fmtTime } from '@/lib/forum'
 import { per100g } from '@/lib/suppliers'
 import { HANDOVER, OFFER_KIND, OFFER_KIND_HINT, OFFER_SELECT, OFFER_STATUS, REQUEST_STATUS, fmtAmount, offerPrice, type Offer, type OfferRequest } from '@/lib/sharing'
+import TrustBadge from '@/components/TrustBadge'
+import FeedbackForm from '@/components/FeedbackForm'
+import { loadTrust, myFeedback } from '@/lib/trust'
 import { answerRequest, deleteOffer, hideOffer, requestOffer, setOfferStatus, withdrawRequest } from '../actions'
 
 export const dynamic = 'force-dynamic'
@@ -33,6 +36,7 @@ export default async function OfferPage({ params }: { params: Promise<{ id: stri
   const mine = reqs.find((r) => r.user_id === user?.id) ?? null
   const expired = o.expires_on ? new Date(o.expires_on + 'T23:59:59+07:00') < new Date() : false
   const back = `/sharing/${id}`
+  const [trust, given] = await Promise.all([loadTrust(supabase, [o.user_id, ...reqs.map((r) => r.user_id)]), myFeedback(supabase, user?.id, 'offer', id)])
 
   return (
     <div className="layout-side">
@@ -46,7 +50,7 @@ export default async function OfferPage({ params }: { params: Promise<{ id: stri
             {expired && <span className="chip danger">Đã quá hạn dùng</span>}
           </div>
           <h1>{OFFER_KIND[o.kind]} {o.ingredient?.name_vi}</h1>
-          <p className="lead">{OFFER_KIND_HINT[o.kind]}. Đăng bởi <UserLink id={o.user_id} name={o.author?.display_name} /> · {fmtTime(o.created_at)}</p>
+          <p className="lead">{OFFER_KIND_HINT[o.kind]}. Đăng bởi <UserLink id={o.user_id} name={o.author?.display_name} /><TrustBadge t={trust.get(o.user_id)} /> · {fmtTime(o.created_at)}</p>
         </header>
         {o.status === 'hidden' && o.hidden_reason && <p className="notice">Tin bị ẩn: {o.hidden_reason}</p>}
 
@@ -85,6 +89,9 @@ export default async function OfferPage({ params }: { params: Promise<{ id: stri
               <p className="m-0"><strong>Yêu cầu của bạn: {REQUEST_STATUS[mine.status]}</strong> <span className="muted small">· {fmtTime(mine.created_at)}</span></p>
               <p className="prewrap small">{mine.message}</p>
               {mine.owner_reply && <p className="status-card on small m-0"><Icon name="chat_bubble_outline" /> <span><strong>Người đăng trả lời:</strong> {mine.owner_reply}</span></p>}
+              {mine.status === 'accepted' && (
+                <FeedbackForm kind="offer" refId={o.id} toUser={o.user_id} toName={o.author?.display_name ?? 'người đăng'} back={back} existing={given.get(o.user_id)} />
+              )}
               {mine.status === 'pending' && (
                 <form action={withdrawRequest} className="mt-s">
                   <input type="hidden" name="offer_id" value={o.id} />
@@ -101,11 +108,14 @@ export default async function OfferPage({ params }: { params: Promise<{ id: stri
               {reqs.map((r) => (
                 <li key={r.id} className="card">
                   <div className="post-head">
-                    <div className="post-who"><UserLink id={r.user_id} name={r.requester?.display_name} /> <span className="muted small">· {fmtTime(r.created_at)}</span></div>
+                    <div className="post-who"><UserLink id={r.user_id} name={r.requester?.display_name} /><TrustBadge t={trust.get(r.user_id)} /> <span className="muted small">· {fmtTime(r.created_at)}</span></div>
                     <span className={`chip${r.status === 'accepted' ? ' mint' : ''}`}>{REQUEST_STATUS[r.status]}</span>
                   </div>
                   <p className="prewrap">{r.message}</p>
                   {r.contact && <p className="small m-0"><strong>Liên hệ:</strong> {r.contact}</p>}
+                  {r.status === 'accepted' && (
+                    <FeedbackForm kind="offer" refId={o.id} toUser={r.user_id} toName={r.requester?.display_name ?? 'người nhận'} back={back} existing={given.get(r.user_id)} />
+                  )}
                   {r.status !== 'withdrawn' && (
                     <form action={answerRequest} className="stack mt-s">
                       <input type="hidden" name="id" value={r.id} />

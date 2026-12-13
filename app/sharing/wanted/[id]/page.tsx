@@ -8,6 +8,9 @@ import { getViewer } from '@/lib/supabase/server'
 import { fmtTime } from '@/lib/forum'
 import { OFFER_KIND, fmtAmount, offerPrice } from '@/lib/sharing'
 import { REPLY_STATUS, WANTED_SELECT, WANTED_STATUS, vnToday, wantedPrice, type Wanted, type WantedReply } from '@/lib/wanted'
+import TrustBadge from '@/components/TrustBadge'
+import FeedbackForm from '@/components/FeedbackForm'
+import { loadTrust, myFeedback } from '@/lib/trust'
 import { chooseReply, deleteWanted, hideWanted, replyWanted, setWantedStatus, withdrawReply } from '../../wanted-actions'
 
 export const dynamic = 'force-dynamic'
@@ -39,6 +42,7 @@ export default async function WantedDetail({ params }: { params: Promise<{ id: s
   const expired = w.expires_on < vnToday()
   const canReply = w.status === 'open' && !expired
   const back = `/sharing/wanted/${id}`
+  const [trust, given] = await Promise.all([loadTrust(supabase, [w.user_id, ...reps.map((r) => r.user_id)]), myFeedback(supabase, user?.id, 'wanted', id)])
 
   return (
     <div className="layout-side">
@@ -51,7 +55,7 @@ export default async function WantedDetail({ params }: { params: Promise<{ id: s
             <span className={`chip${w.status === 'open' && !expired ? ' mint' : w.status === 'hidden' ? ' danger' : ''}`}>{w.status === 'open' && expired ? 'Hết hạn' : WANTED_STATUS[w.status]}</span>
           </div>
           <h1>Cần {fmtAmount(w.amount_g)} {w.ingredient?.name_vi}</h1>
-          <p className="lead">Đăng bởi <UserLink id={w.user_id} name={w.author?.display_name} /> · {fmtTime(w.created_at)}</p>
+          <p className="lead">Đăng bởi <UserLink id={w.user_id} name={w.author?.display_name} /><TrustBadge t={trust.get(w.user_id)} /> · {fmtTime(w.created_at)}</p>
         </header>
         {w.status === 'hidden' && w.hidden_reason && <p className="notice">Tin bị ẩn: {w.hidden_reason}</p>}
 
@@ -105,6 +109,7 @@ export default async function WantedDetail({ params }: { params: Promise<{ id: s
               <p className="m-0"><strong>Bạn đã trả lời: {REPLY_STATUS[mine.status]}</strong> <span className="muted small">· {fmtTime(mine.created_at)}</span></p>
               <p className="prewrap small">{mine.message}</p>
               {mine.status === 'chosen' && <p className="status-card on small m-0"><Icon name="verified" /> <span>Người cần đã chọn bạn và nhận được cách liên hệ của bạn.</span></p>}
+              {mine.status === 'chosen' && <FeedbackForm kind="wanted" refId={w.id} toUser={w.user_id} toName={w.author?.display_name ?? 'người cần'} back={back} existing={given.get(w.user_id)} />}
               {mine.status === 'pending' && (
                 <form action={withdrawReply} className="mt-s">
                   <input type="hidden" name="wanted_id" value={w.id} />
@@ -121,12 +126,15 @@ export default async function WantedDetail({ params }: { params: Promise<{ id: s
               {reps.map((r) => (
                 <li key={r.id} className="card">
                   <div className="post-head">
-                    <div className="post-who"><UserLink id={r.user_id} name={r.replier?.display_name} /> <span className="muted small">· {fmtTime(r.created_at)}</span></div>
+                    <div className="post-who"><UserLink id={r.user_id} name={r.replier?.display_name} /><TrustBadge t={trust.get(r.user_id)} /> <span className="muted small">· {fmtTime(r.created_at)}</span></div>
                     <span className={`chip${r.status === 'chosen' ? ' mint' : ''}`}>{REPLY_STATUS[r.status]}</span>
                   </div>
                   <p className="prewrap">{r.message}</p>
                   {r.contact && <p className="small m-0"><strong>Liên hệ:</strong> {r.contact}</p>}
                   {r.offer_id && <p className="small m-0"><Link href={`/sharing/${r.offer_id}`}>Xem tin chia lẻ kèm theo</Link></p>}
+                  {r.status === 'chosen' && (
+                    <FeedbackForm kind="wanted" refId={w.id} toUser={r.user_id} toName={r.replier?.display_name ?? 'người chia'} back={back} existing={given.get(r.user_id)} />
+                  )}
                   {r.status !== 'chosen' && (
                     <form action={chooseReply} className="row-actions mt-s">
                       <input type="hidden" name="id" value={r.id} />

@@ -10,6 +10,8 @@ import {
   fmtAmount, loadProvinces, myArea, offerPrice, type Offer,
 } from '@/lib/sharing'
 import { createOffer } from './actions'
+import TrustBadge from '@/components/TrustBadge'
+import { loadTrust } from '@/lib/trust'
 import { WANTED_SELECT, vnToday, wantedPrice, type Wanted } from '@/lib/wanted'
 
 export const dynamic = 'force-dynamic'
@@ -44,6 +46,7 @@ export default async function SharingPage({ searchParams }: { searchParams: Prom
   if (tinh) wq = wq.eq('province', tinh)
   const { data: wantedData } = await wq
   const wanted = (wantedData ?? []) as unknown as Wanted[]
+  const trust = await loadTrust(supabase, offers.map((o) => o.user_id))
   const ings = (ingData ?? []) as { id: string; name_vi: string }[]
   const ingName = new Map(ings.map((i) => [i.id, i.name_vi]))
   const counts = new Map(((countData ?? []) as { offer_id: number; pending: number; accepted: number }[]).map((c) => [c.offer_id, c]))
@@ -157,7 +160,7 @@ export default async function SharingPage({ searchParams }: { searchParams: Prom
                       {o.expires_on && <> · HSD {new Date(o.expires_on + 'T00:00:00Z').toLocaleDateString('vi-VN', { timeZone: 'UTC' })}</>}
                     </div>
                     <div className="offer-foot small">
-                      <span className="muted">{o.author?.display_name ?? 'Thành viên'} · {fmtTime(o.created_at)}</span>
+                      <span className="muted">{o.author?.display_name ?? 'Thành viên'}<TrustBadge t={trust.get(o.user_id)} /> · {fmtTime(o.created_at)}</span>
                       {c?.pending ? <span className="muted">{c.pending} người hỏi</span> : null}
                     </div>
                   </li>

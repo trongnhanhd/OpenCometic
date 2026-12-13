@@ -1467,3 +1467,14 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .tabs-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .link-btn { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font: inherit; }
 .h3-size { font-size: 1.1rem; }
+
+/* Uy tín trao đổi */
+.trust-badge { display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.72rem; padding: 0.05rem 0.45rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; vertical-align: middle; margin-left: 0.3rem; }
+.trust-badge.good { background: var(--mint-container); color: var(--on-mint); border-color: transparent; }
+.trust-badge.warn { color: var(--tertiary); border-color: currentColor; }
+.feedback-form { display: grid; gap: 0.5rem; padding: 0.8rem 1rem; border: 1px dashed var(--line); border-radius: var(--radius); margin-top: 0.6rem; }
+.feedback-pick { display: flex; gap: 1.2rem; }
+.feedback-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+.feedback-list li { border-left: 3px solid var(--line); padding: 0.2rem 0 0.2rem 0.8rem; }
+.feedback-list li.pos { border-left-color: var(--accent); }
+.feedback-list li.neg { border-left-color: var(--tertiary); }
