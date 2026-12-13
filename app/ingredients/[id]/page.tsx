@@ -25,6 +25,12 @@ import { deleteSubstitute, moderateSubstituteAction, suggestSubstitute } from '.
 import ShareButtons from '@/components/ShareButtons'
 import { SITE_URL } from '@/lib/supabase/env'
 import { SUBSTITUTE_SELECT, otherSide, type Substitute } from '@/lib/substitutes'
+import { loadLabData } from '@/lib/lab-load'
+import { skinScores } from '@/lib/lab'
+import { TIER, matchOne, scorePct } from '@/lib/ingredient-match'
+import { SKIN_TYPE, label } from '@/lib/labels'
+import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
+import { SkinScoreBars } from '@/components/lab/charts'
 
 export const dynamic = 'force-dynamic'
 
@@ -99,6 +105,18 @@ export default async function IngredientPage({ params }: { params: Promise<Param
     supabase.from('ingredient_review_stats').select('ingredient_id, review_count, avg_stars, avg_quality, avg_ease, avg_scent').eq('ingredient_id', id).maybeSingle(),
     ing.source_ids.length ? supabase.from('sources').select('id, title, url').in('id', ing.source_ids) : Promise.resolve({ data: [] }),
   ])
+
+  // Hợp với loại da nào: chấm nguyên liệu dùng riêng, theo mô hình phòng pha chế
+  const [lab, profRes] = await Promise.all([
+    loadLabData(supabase),
+    user ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }).limit(1) : null,
+  ])
+  const labIng = lab.ingredients.find((x) => x.id === id) ?? null
+  const fitPct = labIng ? scorePct(labIng) : 0
+  const fitScores = labIng ? skinScores([{ ing: labIng, pct: fitPct }], lab, 'leave_on', null) : []
+  const myProfile = ((profRes?.data ?? []) as SkinProfile[])[0] ?? null
+  const myFit = labIng && myProfile ? matchOne(lab, myProfile, labIng) : null
+  const bestFor = [...fitScores].sort((a, b) => b.score - a.score).filter((x) => x.score >= 65).map((x) => label(SKIN_TYPE, x.skin_type).toLowerCase())
 
   const regionName = new Map(((regionData ?? []) as { code: string; name_vi: string }[]).map((r) => [r.code, r.name_vi]))
   const limits = (limitData ?? []) as unknown as Limit[]
@@ -190,6 +208,46 @@ export default async function IngredientPage({ params }: { params: Promise<Param
         <div>
           <h2>Cảnh báo an toàn</h2>
           {shownWarnings.length ? <Warnings warnings={shownWarnings} showAll /> : <p className="muted">Chưa có cảnh báo riêng cho nguyên liệu này. Vẫn đọc cảnh báo chung của từng công thức.</p>}
+
+          {labIng && fitScores.length > 0 && (
+            <section className="ing-fit" aria-labelledby="hop-da">
+              <h2 id="hop-da">Hợp với loại da nào?</h2>
+              <p className="small muted mt-0">
+                Chấm khi dùng riêng ở mức {num(fitPct)}% trong sản phẩm để lại trên da, bằng cùng mô hình của phòng pha chế (thang 5–98, 60 là trung tính).
+                {bestFor.length === fitScores.length ? ' Hợp với cả năm loại da.' : bestFor.length ? <> Hợp nhất với {bestFor.join(', ')}.</> : ' Không nổi bật với loại da nào, chọn theo chức năng trong công thức.'}
+                {' '}Trong công thức thật, điểm còn phụ thuộc các nguyên liệu đi cùng.
+              </p>
+              {myFit && myProfile ? (
+                <div className={`card ing-fit-mine mtier-${myFit.tier}`}>
+                  <div className="row ing-fit-head">
+                    <span className="match-tier"><span aria-hidden="true">{TIER[myFit.tier].icon}</span> {TIER[myFit.tier].label}</span>
+                    <span className="small muted">với hồ sơ “{myProfile.name}” ({label(SKIN_TYPE, myProfile.skin_type).toLowerCase()})</span>
+                    <span className="match-score ing-fit-score">
+                      <span className="match-track" aria-hidden="true"><span className="match-fill" style={{ width: `${myFit.score}%` }} /></span>
+                      <strong className="mono">{myFit.score}</strong>
+                    </span>
+                  </div>
+                  <ul className="ing-fit-why small">
+                    {myFit.concerns.length > 0 && <li><span aria-hidden="true">✓</span> đáp ứng: {myFit.concerns.join(', ')}</li>}
+                    {myFit.pros.map((x) => <li key={`p${x}`}><span aria-hidden="true">+</span> {x}</li>)}
+                    {myFit.cons.map((x) => <li key={`c${x}`}><span aria-hidden="true">−</span> {x}</li>)}
+                    {myFit.note && <li className="muted"><span aria-hidden="true">i</span> {myFit.note}</li>}
+                  </ul>
+                  <p className="small mb-0">
+                    <Link href={`/skin-match?hs=${myProfile.id}`}>Xem mọi nguyên liệu hợp hồ sơ này</Link>
+                    {' · '}<Link href={`/lab?f=${encodeURIComponent(`aqua:${Math.round((100 - fitPct) * 100) / 100},${id.replace(/^ing_/, '')}:${fitPct}`)}&pt=leave_on&hs=${myProfile.id}`}>Thử trong phòng pha chế</Link>
+                  </p>
+                </div>
+              ) : (
+                <p className="small">
+                  {user
+                    ? <><Link href="/my/skin">Tạo hồ sơ da</Link> để xem nguyên liệu này hợp với bạn đến đâu.</>
+                    : <><Link href={`/login?next=/ingredients/${id}`}>Đăng nhập</Link> và tạo hồ sơ da để xem đánh giá riêng, hoặc <Link href="/skin-match">thử nhanh không cần tài khoản</Link>.</>}
+                </p>
+              )}
+              <SkinScoreBars scores={fitScores} mine={myProfile?.skin_type ?? ''} />
+            </section>
+          )}
 
           <h2>Giới hạn pháp lý</h2>
           {limits.length === 0 ? (

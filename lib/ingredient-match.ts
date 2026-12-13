@@ -64,7 +64,7 @@ export function profileInsights(p: ProfileInput): { base: string; points: string
 }
 
 /** Mức dùng để chấm: giữa khoảng thường dùng, không quá mức "đủ liều" của đặc tính */
-function scorePct(i: LabIngredient): number {
+export function scorePct(i: LabIngredient): number {
   const lo = i.typical_min ?? 0
   const hi = i.typical_max ?? lo
   if (i.full_pct != null) return Math.max(lo, Math.min(hi || i.full_pct, i.full_pct))
@@ -72,48 +72,54 @@ function scorePct(i: LabIngredient): number {
   return Math.round(((lo + hi) / 2 || hi || 1) * 100) / 100
 }
 
-export function matchIngredients(data: LabData, p: ProfileInput): Match[] {
-  const out: Match[] = []
+/** Chấm một nguyên liệu theo hồ sơ; null nếu không chấm được */
+export function matchOne(data: LabData, p: ProfileInput, ing: LabIngredient): Match | null {
   const light = p.skin_type === 'oily' || p.skin_type === 'combination' || p.climate_zone === 'hot_humid' || p.preferences.includes('light_texture')
   const rich = p.skin_type === 'dry' || p.climate_zone === 'cold_dry' || p.preferences.includes('rich_texture')
+  const group = groupOf(ing)
+  const pct = scorePct(ing)
+  const items = [{ ing, pct }]
+  const scores = skinScores(items, data, 'leave_on', null)
+  const fit = profileFit(items, scores, data, p)
+  if (!fit) return null
+  let score = fit.score
+  const pros: string[] = []
+  const cons: string[] = []
+  const main = scores.find((s) => s.skin_type === p.skin_type)
+  for (const c of main?.contributions ?? []) (c.pts > 0 ? pros : cons).push(c.label.toLowerCase())
+  const concerns = fit.matched.map((c) => label(CONCERN, c).toLowerCase())
+  let note: string | undefined
+  // Cảm giác của dầu theo loại da và khí hậu
+  const e = EMOLLIENTS[ing.id]
+  if (e && group === 'oil') {
+    if (light && e.greasy >= 3) { score -= 8; cons.push('nhờn với da dầu / khí hậu nóng ẩm') }
+    if (light && e.spread >= 4 && e.greasy <= 2) { score += 4; pros.push('nhẹ, khô ráo nhanh') }
+    if (rich && e.occl >= 4) { score += 5; pros.push('khoá ẩm tốt cho da khô') }
+    note = e.note
+  }
+  let tier: Tier | undefined
+  if (fit.conflicts.length) { tier = 'avoid'; cons.unshift(...fit.conflicts.map((c) => c.toLowerCase())) }
+  const a = ACTIVES[ing.id]
+  if (a) {
+    const j = judgeActive(a, p)
+    if (j.status === 'excluded') { tier = 'avoid'; cons.unshift(j.reason!.toLowerCase()) }
+    else if (j.status === 'caution') note = j.reason
+  }
+  score = Math.max(5, Math.min(98, Math.round(score)))
+  tier ??= score >= 75 ? 'top' : score >= 62 ? 'good' : score >= 50 ? 'maybe' : 'avoid'
+  if (traitsOf(ing).length === 0 && !concerns.length && tier !== 'avoid' && score >= 55) {
+    tier = 'good'
+    note ??= 'trung tính với da, chọn theo chức năng trong công thức'
+  }
+  return { ing, group, score, tier, usePct: pct, pros: [...new Set(pros)], cons: [...new Set(cons)], concerns, note }
+}
+
+export function matchIngredients(data: LabData, p: ProfileInput): Match[] {
+  const out: Match[] = []
   for (const ing of data.ingredients) {
-    const group = groupOf(ing)
-    if (group === 'base' && ing.id === 'ing_aqua') continue
-    const pct = scorePct(ing)
-    const items = [{ ing, pct }]
-    const scores = skinScores(items, data, 'leave_on', null)
-    const fit = profileFit(items, scores, data, p)
-    if (!fit) continue
-    let score = fit.score
-    const pros: string[] = []
-    const cons: string[] = []
-    const main = scores.find((s) => s.skin_type === p.skin_type)
-    for (const c of main?.contributions ?? []) (c.pts > 0 ? pros : cons).push(c.label.toLowerCase())
-    const concerns = fit.matched.map((c) => label(CONCERN, c).toLowerCase())
-    let note: string | undefined
-    // Cảm giác của dầu theo loại da và khí hậu
-    const e = EMOLLIENTS[ing.id]
-    if (e && group === 'oil') {
-      if (light && e.greasy >= 3) { score -= 8; cons.push('nhờn với da dầu / khí hậu nóng ẩm') }
-      if (light && e.spread >= 4 && e.greasy <= 2) { score += 4; pros.push('nhẹ, khô ráo nhanh') }
-      if (rich && e.occl >= 4) { score += 5; pros.push('khoá ẩm tốt cho da khô') }
-      note = e.note
-    }
-    let tier: Tier
-    if (fit.conflicts.length) { tier = 'avoid'; cons.unshift(...fit.conflicts.map((c) => c.toLowerCase())) }
-    const a = ACTIVES[ing.id]
-    if (a) {
-      const j = judgeActive(a, p)
-      if (j.status === 'excluded') { tier = 'avoid'; cons.unshift(j.reason!.toLowerCase()) }
-      else if (j.status === 'caution') note = j.reason
-    }
-    score = Math.max(5, Math.min(98, Math.round(score)))
-    tier ??= score >= 75 ? 'top' : score >= 62 ? 'good' : score >= 50 ? 'maybe' : 'avoid'
-    if (traitsOf(ing).length === 0 && !concerns.length && tier !== 'avoid' && score >= 55) {
-      tier = 'good'
-      note ??= 'trung tính với da, chọn theo chức năng trong công thức'
-    }
-    out.push({ ing, group, score, tier, usePct: pct, pros: [...new Set(pros)], cons: [...new Set(cons)], concerns, note })
+    if (ing.id === 'ing_aqua') continue
+    const m = matchOne(data, p, ing)
+    if (m) out.push(m)
   }
   const rank = { top: 0, good: 1, maybe: 2, avoid: 3 }
   return out.sort((x, y) => rank[x.tier] - rank[y.tier] || y.score - x.score || x.ing.name_vi.localeCompare(y.ing.name_vi, 'vi'))
