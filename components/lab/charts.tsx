@@ -10,7 +10,7 @@ const vn = (x: number, d = 2) => x.toLocaleString('vi-VN', { maximumFractionDigi
 const signed = (x: number) => (x > 0 ? '+' : x < 0 ? '−' : '') + vn(Math.abs(x), 1)
 
 /** Khung biểu đồ: tiêu đề, phụ đề, chú giải, tooltip khi rê chuột hoặc focus, và bảng số liệu thay thế. */
-function Chart(props: { title: string; sub?: ReactNode; legend?: ReactNode; table: ReactNode; children: (tip: TipApi) => ReactNode; id?: string }) {
+export function Chart(props: { title: string; sub?: ReactNode; legend?: ReactNode; table: ReactNode; children: (tip: TipApi) => ReactNode; id?: string }) {
   const [tip, setTip] = useState<{ x: number; y: number; body: ReactNode } | null>(null)
   const api: TipApi = {
     on: (body) => ({
@@ -47,15 +47,15 @@ function Chart(props: { title: string; sub?: ReactNode; legend?: ReactNode; tabl
   )
 }
 type TipHandlers = {
-  onMouseMove: (e: React.MouseEvent<HTMLElement>) => void
+  onMouseMove: (e: React.MouseEvent<Element>) => void
   onMouseLeave: () => void
-  onFocus: (e: React.FocusEvent<HTMLElement>) => void
+  onFocus: (e: React.FocusEvent<Element>) => void
   onBlur: () => void
   tabIndex: number
 }
-type TipApi = { on: (body: ReactNode) => TipHandlers }
+export type TipApi = { on: (body: ReactNode) => TipHandlers }
 
-const Swatch = ({ cls }: { cls: string }) => <span className={`viz-swatch ${cls}`} aria-hidden />
+export const Swatch = ({ cls }: { cls: string }) => <span className={`viz-swatch ${cls}`} aria-hidden />
 
 // ---------------------------------------------------------------------------
 // 1. Điểm 5 loại da, có vạch ngưỡng 50/65/80

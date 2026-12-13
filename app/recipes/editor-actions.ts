@@ -9,7 +9,7 @@ export async function saveRecipeAction(payload: Record<string, unknown>): Promis
   const supabase = await createClient()
   const { data: auth } = await supabase.auth.getUser()
   if (!auth.user) redirect('/login?next=/recipes/new')
-  const { details, target_regions, ...recipe } = payload as Record<string, unknown> & { details?: Record<string, string>; target_regions?: string[] }
+  const { details, target_regions, change_note, ...recipe } = payload as Record<string, unknown> & { details?: Record<string, string>; target_regions?: string[]; change_note?: string }
   const { data, error } = await supabase.rpc('save_recipe', { p: recipe })
   if (error) return { error: error.message }
   const saved = data as { id: string; slug: string }
@@ -30,6 +30,13 @@ export async function saveRecipeAction(payload: Record<string, unknown>): Promis
     const { error: e3 } = await supabase.rpc('save_recipe_regions', { p_id: saved.id, p_regions: target_regions })
     if (e3) {
       await setFlash('err', `Đã lưu công thức nhưng chưa lưu được khu vực pháp lý: ${e3.message}`)
+      redirect(`/recipes/${saved.slug}/edit`)
+    }
+  }
+  if (typeof change_note === 'string') {
+    const { error: e4 } = await supabase.rpc('set_recipe_change_note', { p_id: saved.id, p_note: change_note })
+    if (e4) {
+      await setFlash('err', `Đã lưu công thức nhưng chưa lưu được ghi chú thay đổi: ${e4.message}`)
       redirect(`/recipes/${saved.slug}/edit`)
     }
   }

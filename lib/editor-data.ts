@@ -44,6 +44,7 @@ export function recipeToEditor(r: FullRecipe): EditorState {
     benefits_vi: str(r.benefits_vi),
     usage_vi: str(r.usage_vi),
     target_users_vi: str(r.target_users_vi),
+    change_note: str(r.change_note),
     contraindications_vi: str(r.contraindications_vi),
     target_regions: r.target_regions ?? [],
     skin_types: r.skin_types ?? [],

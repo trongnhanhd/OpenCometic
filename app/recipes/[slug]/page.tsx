@@ -234,7 +234,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         <div className="notice status-notice">
           <strong>Đây là phiên bản cũ (phiên bản {r.version}).</strong>{' '}
           {r.successor ? (
-            <>Đã có <Link href={`/recipes/${r.successor.slug}`}>phiên bản {r.successor.version}</Link>. Hãy dùng bản mới nhất khi làm.</>
+            <>Đã có <Link href={`/recipes/${r.successor.slug}`}>phiên bản {r.successor.version}</Link>. Hãy dùng bản mới nhất khi làm. <Link href={`/recipes/${r.slug}/history`}>Xem lịch sử phiên bản</Link>.</>
           ) : (
             <>Công thức này đã được lưu trữ và không còn được khuyến nghị.</>
           )}
@@ -377,7 +377,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         </div>
         <div className="hero-title">
           <h1>{r.title_vi}</h1>
-          <span className="version-pill mono" title={`Phiên bản ${r.version}`}>v{r.version}</span>
+          <Link className="version-pill mono" href={`/recipes/${r.slug}/history`} title={`Phiên bản ${r.version}: xem lịch sử phiên bản`}>v{r.version}</Link>
         </div>
         {r.title_en && <div className="hero-en">{r.title_en}</div>}
         {r.description_vi && <p className="lead">{r.description_vi}</p>}
@@ -389,6 +389,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             </Link>
             {' · '}<Link href={`/recipes/${r.slug}/compare`}>{r.is_new_version ? 'Xem thay đổi' : 'So sánh với bản gốc'}</Link>
             {forkTree && <> · <a href="#cay-phai-sinh">Xem cây phái sinh</a></>}
+            {r.is_new_version && <> · <Link href={`/recipes/${r.slug}/history`}>Lịch sử phiên bản</Link></>}
           </div>
         )}
         {!r.origin && forkTree && (
