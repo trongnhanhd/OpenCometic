@@ -177,6 +177,20 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
         <label>Bảo quản<input value={s.storage_vi} onChange={(e) => set('storage_vi', e.target.value)} placeholder="vd. Nơi khô mát, tránh nắng" /></label>
       </fieldset>
 
+      {s.id && (
+        <fieldset id="ed-change">
+          <legend>Ghi chú thay đổi</legend>
+          <p className="muted small wide">
+            Phiên bản này khác bản trước ở đâu, vì sao đổi (ví dụ: giảm glycerin 5% xuống 3% vì người dùng phản hồi dính tay).
+            Ghi chú hiện trong lịch sử phiên bản để người làm theo biết nên chọn bản nào.
+          </p>
+          <label className="wide">Đổi gì và vì sao
+            <textarea maxLength={2000} value={s.change_note} onChange={(e) => set('change_note', e.target.value)}
+              placeholder="Đổi gì, vì sao, kết quả thử mẻ" />
+          </label>
+        </fieldset>
+      )}
+
       <fieldset id="ed-use">
         <legend>Công dụng và đối tượng sử dụng</legend>
         <p className="muted small wide">

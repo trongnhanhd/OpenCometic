@@ -68,6 +68,9 @@ export type Recipe = {
   forked_from: string | null
   superseded_by: string | null
   is_new_version: boolean
+  published_at: string | null
+  archived_at: string | null
+  change_note: string | null
   visibility: 'public' | 'premium' | 'exclusive'
   benefits_vi: string | null
   usage_vi: string | null
@@ -76,6 +79,7 @@ export type Recipe = {
   target_regions: string[]
   exclusive_for: string | null
   request_id: string | null
+  created_at: string
   updated_at: string
 }
 /** Công thức liên quan: bản gốc (forked_from) hoặc phiên bản thay thế (superseded_by) */

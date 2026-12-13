@@ -1491,14 +1491,16 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
    Bảng màu đã kiểm tra bằng validate_palette (sáng trên #FFFFFF, tối trên #1B211E):
    7 màu phân loại theo thứ tự cố định, cặp phân kỳ xanh–đỏ, màu trạng thái luôn đi kèm biểu tượng và nhãn.
    --------------------------------------------------------------------------- */
-.lab {
+:is(.lab, .history, .optimize) {
   --viz-1: #257de0; --viz-2: #f47230; --viz-3: #00b894; --viz-4: #f2a600; --viz-5: #ee7fac; --viz-6: #008a17; --viz-7: #6a4ce2;
   --viz-pos: #257de0; --viz-neg: #ec4647; --viz-soft: #b6d5f8; --viz-grid: #e7e7e7; --viz-axis: #c2c2c2; --viz-mid: #efefef;
   --st-critical: #dc3c3d; --st-serious: #f18a59; --st-warning: #fbb315; --st-good: #0aac23;
   --lab-label: 11rem; --lab-value: 2.4rem;
+}
+.lab {
   display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 1.25rem; align-items: start;
 }
-:is(:root[data-theme='dark'], :root.auto-dark) .lab {
+:is(:root[data-theme='dark'], :root.auto-dark) :is(.lab, .history, .optimize) {
   --viz-1: #338ced; --viz-2: #e76624; --viz-3: #00a888; --viz-4: #d28e05; --viz-5: #e24d8b; --viz-6: #0aac23; --viz-7: #9887ef;
   --viz-pos: #338ced; --viz-neg: #eb6263; --viz-soft: #24476e; --viz-grid: #303030; --viz-axis: #474747; --viz-mid: #383838;
 }
@@ -1790,3 +1792,42 @@ a.flow-step:hover { border-color: var(--accent); }
   .sheet .flow > * { break-inside: avoid; }
   .sheet-tools-grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* Lịch sử phiên bản và vòng đời */
+.viz-swatch.s1, .viz-bar.s1 { background: var(--viz-1); fill: var(--viz-1); }
+.viz-swatch.s2, .viz-bar.s2 { background: var(--viz-2); fill: var(--viz-2); }
+.viz-swatch.s3, .viz-bar.s3 { background: var(--viz-3); fill: var(--viz-3); }
+.viz-svg { width: 100%; max-width: 720px; height: auto; display: block; overflow: visible; }
+.viz-gridline { stroke: var(--viz-grid); stroke-width: 1; }
+.viz-axisline { stroke: var(--viz-axis); stroke-width: 1; }
+.viz-tick { font-size: 11px; fill: var(--muted); }
+.viz-label { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.viz-bar { stroke: var(--card); stroke-width: 1; cursor: default; }
+.viz-bar:hover, .viz-bar:focus { opacity: 0.8; outline: none; }
+.lc-track { list-style: none; padding: 0; margin: 0.6rem 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; counter-reset: none; }
+.lc-track li { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.6rem 0.6rem 0.5rem; border-top: 4px solid var(--line); }
+.lc-track li.done { border-top-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.lc-track li.on { border-top-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, transparent); border-radius: 0 0 8px 8px; }
+.lc-dot { width: 1.5rem; height: 1.5rem; border-radius: 50%; display: inline-grid; place-items: center; font-size: 0.8rem; font-weight: 700; border: 1.5px solid var(--line); color: var(--muted); }
+.lc-track li.done .lc-dot { background: color-mix(in srgb, var(--accent) 20%, transparent); border-color: transparent; color: var(--accent); }
+.lc-track li.on .lc-dot { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (max-width: 720px) { .lc-track { grid-template-columns: 1fr; } }
+.lc-timeline { list-style: none; padding: 0; margin: 0 0 1.5rem; position: relative; }
+.lc-timeline::before { content: ''; position: absolute; left: 0.95rem; top: 0.5rem; bottom: 0.5rem; border-left: 2px solid var(--line); }
+.lc-item { position: relative; padding-left: 2.8rem; margin-bottom: 0.9rem; }
+.lc-node { position: absolute; left: 0; top: 0.9rem; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 2px solid var(--line); font-size: 0.85rem; color: var(--muted); }
+.lc-item.st-published .lc-node { border-color: var(--accent); color: var(--accent); }
+.lc-item.is-here .lc-card { border-color: var(--accent); }
+.lc-head { align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.lc-head .version-pill { text-decoration: none; }
+.lc-note { margin: 0.6rem 0; padding: 0.4rem 0.8rem; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); white-space: pre-wrap; }
+.lc-diff { list-style: none; padding: 0; margin: 0.4rem 0; display: grid; gap: 0.15rem; }
+.lc-sign { display: inline-block; width: 1.1rem; font-weight: 700; }
+.lc-diff .d-added .lc-sign { color: var(--st-good, #008a17); }
+.lc-diff .d-removed .lc-sign { color: var(--danger); }
+.lc-diff .d-changed .lc-sign { color: var(--viz-1); }
+.lc-stats { border-top: 1px solid var(--line); padding-top: 0.4rem; margin-top: 0.5rem; }
+.lc-evo-table th[scope='row'] { font-weight: 500; text-align: left; }
+.lc-cell { background: color-mix(in srgb, var(--viz-1) calc(var(--a) * 100%), transparent); }
+.lc-delta { margin-left: 0.2rem; color: var(--ink); }
+.history .viz { margin-top: 1rem; }
