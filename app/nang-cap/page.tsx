@@ -139,7 +139,7 @@ export default async function UpgradePage() {
                     <button className={`btn pill${bestPlan?.id === p.id ? '' : ' secondary'}`} type="submit">{active ? 'Gia hạn' : 'Nâng cấp'}</button>
                   </form>
                 ) : (
-                  <Link className="btn pill secondary" href="/login?next=/premium">Đăng nhập để nâng cấp</Link>
+                  <Link className="btn pill secondary" href="/login?next=/nang-cap">Đăng nhập để nâng cấp</Link>
                 )}
               </div>
             ))}
