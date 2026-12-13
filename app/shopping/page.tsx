@@ -67,7 +67,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
   for (const { pick, recipe } of loaded) {
     if (!recipe) skipped.push({ slug: pick.slug, title: pick.slug, why: 'không tìm thấy' })
     else if (recipe.visibility === 'premium' && !isPremium && !isStaff && recipe.author_id !== user?.id)
-      skipped.push({ slug: pick.slug, title: recipe.title_vi, why: 'công thức premium' })
+      skipped.push({ slug: pick.slug, title: recipe.title_vi, why: 'công thức Pro' })
     else usable.push({ pick, recipe })
   }
 

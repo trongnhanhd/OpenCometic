@@ -186,7 +186,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
           </ul>
           <hr />
           <p className="small muted">
-            Cần công thức biên soạn chi tiết hơn? Xem <Link href="/premium">công thức premium</Link>. Muốn công thức thiết kế riêng cho
+            Cần công thức biên soạn chi tiết hơn? Xem <Link href="/nang-cap">công thức Pro</Link>. Muốn công thức thiết kế riêng cho
             làn da của bạn? Xem <Link href="/exclusive">công thức độc quyền</Link>.
           </p>
         </div>

@@ -36,7 +36,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   } catch {
     // thiếu cấu hình hoặc lỗi mạng: vẽ ảnh chung
   }
-  const footer = premium ? 'Công thức premium · OpenCosmetic' : 'Giấy phép CC BY-SA 4.0 · Có cảnh báo an toàn được kiểm duyệt'
+  const footer = premium ? 'Công thức Pro · OpenCosmetic' : 'Giấy phép CC BY-SA 4.0 · Có cảnh báo an toàn được kiểm duyệt'
   const text = ['Open Cosmetic', title, ...chips, rating, footer].join('')
   const font = await loadVietnameseFont(text)
 

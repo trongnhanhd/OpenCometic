@@ -194,7 +194,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
       <fieldset id="ed-use">
         <legend>Công dụng và đối tượng sử dụng</legend>
         <p className="muted small wide">
-          Không bắt buộc với công thức mở, nhưng giúp người đọc chọn đúng công thức. Công thức premium phải điền đủ phần này.
+          Không bắt buộc với công thức mở, nhưng giúp người đọc chọn đúng công thức. Công thức Pro phải điền đủ phần này.
         </p>
         <label className="wide">Công dụng
           <textarea maxLength={3000} value={s.benefits_vi} onChange={(e) => set('benefits_vi', e.target.value)}
@@ -317,7 +317,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
       <fieldset>
         <legend>Tuân thủ pháp lý</legend>
         <p className="muted small wide">
-          Chọn khu vực bạn muốn công thức tuân thủ. Người xem sẽ thấy khung pháp lý áp dụng của các khu vực này; thành viên premium xem được
+          Chọn khu vực bạn muốn công thức tuân thủ. Người xem sẽ thấy khung pháp lý áp dụng của các khu vực này; thành viên Pro xem được
           kết luận đạt hay không theo giới hạn thành phần của từng khu vực.
         </p>
         <div className="checks wide">

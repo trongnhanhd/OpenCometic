@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Tải ảnh qua server action: ảnh tối đa 3 MB (giới hạn kho ảnh), chừa chỗ cho phần còn lại của form
   experimental: { serverActions: { bodySizeLimit: '4mb' } },
+  // Trang gói đổi đường dẫn /premium -> /nang-cap (giữ liên kết cũ)
+  async redirects() {
+    return [{ source: '/premium', destination: '/nang-cap', permanent: true }]
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
   },

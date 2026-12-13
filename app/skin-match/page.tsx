@@ -131,7 +131,7 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
               {!isPremium && (
                 <p className="notice small">
                   So sánh nguyên liệu giữa công thức hợp và không hợp, chỉ ra nguyên liệu nghi gây kích ứng và tự trừ điểm chúng trong xếp hạng là công cụ dành cho{' '}
-                  <Link href="/premium#goi">thành viên premium ✦</Link>. Phản hồi của bạn vẫn được lưu đầy đủ.
+                  <Link href="/nang-cap#goi">thành viên Pro ✦</Link>. Phản hồi của bạn vẫn được lưu đầy đủ.
                 </p>
               )}
               {isPremium && fb.traits.length > 0 && (

@@ -24,8 +24,8 @@ export default async function MakePage({ params, searchParams }: { params: Promi
     return (
       <article>
         <h1>{r.title_vi}</h1>
-        <p>Chế độ làm từng bước của công thức premium chỉ dành cho thành viên premium.</p>
-        <p><Link className="btn" href="/premium#goi">Đăng ký premium</Link> <Link href={`/recipes/${r.slug}`}>← Quay lại công thức</Link></p>
+        <p>Chế độ làm từng bước của công thức Pro chỉ dành cho thành viên Pro.</p>
+        <p><Link className="btn" href="/nang-cap#goi">Nâng cấp Pro</Link> <Link href={`/recipes/${r.slug}`}>← Quay lại công thức</Link></p>
       </article>
     )
   }

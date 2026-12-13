@@ -20,14 +20,14 @@ function Row({ f }: { f: Feature }) {
   )
 }
 
-/** Bảng so sánh gói thường và premium, đọc từ danh mục tính năng */
+/** Bảng so sánh gói Miễn phí và Pro, đọc từ danh mục tính năng */
 export default function PlanTable() {
   const total = FEATURE_GROUPS.reduce((n, g) => n + g.items.length, 0) + RECIPE_TOOLS.length
   return (
     <>
     <div className="table-wrap data-table">
       <table className="plan-table small">
-        <thead><tr><th>Khác nhau ở</th><th>Thành viên thường</th><th>Premium</th></tr></thead>
+        <thead><tr><th>Khác nhau ở</th><th>Miễn phí</th><th>Pro ✦</th></tr></thead>
         <tbody>{PLAN_LIMITS.map((l) => <tr key={l.label}><td className="feat"><strong>{l.label}</strong></td><td>{l.free}</td><td className="yes">{l.premium}</td></tr>)}</tbody>
       </table>
     </div>
@@ -35,7 +35,7 @@ export default function PlanTable() {
       <summary>Xem đủ {total} tính năng theo nhóm</summary>
     <div className="table-wrap data-table">
       <table className="plan-table small">
-        <thead><tr><th>Tính năng</th><th>Thành viên thường</th><th>Premium</th></tr></thead>
+        <thead><tr><th>Tính năng</th><th>Miễn phí</th><th>Pro ✦</th></tr></thead>
         <tbody>
           {FEATURE_GROUPS.map((g) => [
             <tr key={g.key} className="grp"><th colSpan={3}>{g.label}</th></tr>,

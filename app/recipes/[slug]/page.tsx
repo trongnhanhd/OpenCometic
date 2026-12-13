@@ -113,7 +113,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const canEdit = isStaff || (isAuthor && ['draft', 'rejected'].includes(r.status))
   const showChecks = !published && !archived && (isAuthor || isStaff)
   const isPremiumRecipe = r.visibility === 'premium'
-  /** Công thức premium mà người xem chưa có gói: chỉ hiện phần giới thiệu */
+  /** Công thức Pro mà người xem chưa có gói: chỉ hiện phần giới thiệu */
   const locked = isPremiumRecipe && !isPremium && !isAuthor
   const [{ data: checks }, { data: premiumChecks }, { data: skinData }, { data: fbSummary }, { data: myProfiles }, { data: notesData }] = await Promise.all([
     showChecks ? supabase.rpc('validate_recipe', { p_recipe_id: r.id }) : Promise.resolve({ data: [] }),
@@ -226,7 +226,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   return (
     <article>
       <nav className="crumbs small" aria-label="Đường dẫn">
-        {isPremiumRecipe ? <Link href="/premium">Công thức premium</Link> : <Link href="/">Công thức mở</Link>}
+        {isPremiumRecipe ? <Link href="/nang-cap">Công thức Pro</Link> : <Link href="/">Công thức mở</Link>}
         <span aria-hidden="true">/</span><span>{r.title_vi}</span>
       </nav>
 
@@ -318,7 +318,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       )}
       {premiumList.length > 0 && (
         <div className="card premium-standards tool-card">
-          <h3 className="aside-title"><Icon name="auto_awesome" /> Tiêu chuẩn công thức premium{' '}
+          <h3 className="aside-title"><Icon name="auto_awesome" /> Tiêu chuẩn công thức Pro{' '}
           <span className={`chip ${premiumMissing ? 'danger' : 'mint'}`}>
             {premiumMissing ? `Còn thiếu ${premiumMissing}/${premiumList.length}` : `Đạt ${premiumList.length}/${premiumList.length}`}
           </span></h3>
@@ -335,7 +335,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             ))}
           </div>
           <p className="muted small mb-0">
-            Công thức premium chỉ gửi duyệt và xuất bản được khi đạt đủ các tiêu chuẩn trên.
+            Công thức Pro chỉ gửi duyệt và xuất bản được khi đạt đủ các tiêu chuẩn trên.
           </p>
         </div>
       )}
@@ -345,10 +345,10 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           <input type="hidden" name="slug" value={r.slug} />
           <input type="hidden" name="visibility" value={isPremiumRecipe ? 'public' : 'premium'} />
           <button className="btn secondary small pill" type="submit">
-            {isPremiumRecipe ? 'Chuyển thành công thức mở' : 'Chuyển thành công thức premium'}
+            {isPremiumRecipe ? 'Chuyển thành công thức mở' : 'Chuyển thành công thức Pro'}
           </button>
           <span className="muted">
-            Loại hiện tại: {isPremiumRecipe ? 'premium (chỉ thành viên premium xem đủ)' : 'công thức mở (CC BY-SA 4.0)'}. Chỉ đổi được trước khi xuất bản.
+            Loại hiện tại: {isPremiumRecipe ? 'công thức Pro (chỉ thành viên Pro xem đủ)' : 'công thức mở (CC BY-SA 4.0)'}. Chỉ đổi được trước khi xuất bản.
           </span>
         </form>
       )}
@@ -372,7 +372,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       <header className="recipe-hero">
         <div className="hero-badges">
           {r.visibility === 'exclusive' && <span className="badge">Công thức độc quyền</span>}
-          {isPremiumRecipe && <span className="badge premium">Premium</span>}
+          {isPremiumRecipe && <span className="badge premium">Pro</span>}
           {endorsements.length > 0 && <a href="#tham-dinh" className="badge endorsed">✓ Đã thẩm định bởi {endorsements.length} chuyên gia</a>}
         </div>
         <div className="hero-title">
@@ -489,18 +489,18 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
 
           {locked ? (
             <div className="card paywall">
-              <h2 className="mt-0">Công thức chi tiết dành cho thành viên premium</h2>
+              <h2 className="mt-0">Công thức chi tiết dành cho thành viên Pro</h2>
               <p>
                 Tỷ lệ từng thành phần theo pha và nhiệt độ, quy trình từng bước, danh sách dụng cụ, công cụ tính theo khối lượng mẻ,
-                bản in và file tải về chỉ mở cho thành viên premium.
+                bản in và file tải về chỉ mở cho thành viên Pro.
               </p>
               <div className="row">
                 {user ? (
-                  <Link className="btn" href="/premium#goi">Đăng ký premium</Link>
+                  <Link className="btn" href="/nang-cap#goi">Nâng cấp Pro</Link>
                 ) : (
-                  <Link className="btn" href={`/login?next=/recipes/${r.slug}`}>Đăng nhập để đăng ký premium</Link>
+                  <Link className="btn" href={`/login?next=/recipes/${r.slug}`}>Đăng nhập để nâng cấp Pro</Link>
                 )}
-                <Link className="btn secondary" href="/premium">Xem các công thức premium</Link>
+                <Link className="btn secondary" href="/nang-cap">Xem các công thức Pro</Link>
               </div>
             </div>
           ) : (
@@ -581,7 +581,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
                         {isPremium && !locked ? (
                           <><span className={`verdict ${v.cls}`}>{v.text}</span>{' '}<Link href={`/recipes/${r.slug}/legal#${c.toLowerCase()}`}>Chi tiết</Link></>
                         ) : (
-                          <span className="muted">Dành cho thành viên premium</span>
+                          <span className="muted">Dành cho thành viên Pro</span>
                         )}
                       </td>
                     </tr>
@@ -591,7 +591,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             </table>
             {!isPremium && (
               <p className="small">
-                <Link href="/premium#goi">Đăng ký premium</Link> để xem công thức đạt hay không đạt theo giới hạn thành phần của từng khu vực.
+                <Link href="/nang-cap#goi">Nâng cấp Pro</Link> để xem công thức đạt hay không đạt theo giới hạn thành phần của từng khu vực.
               </p>
             )}
             <p className="muted small">
@@ -633,7 +633,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           <div className="card legal-cta no-print">
             <h3><Icon name="verified" /> Pháp lý và chức năng</h3>
             <p className="small m-s">
-              Đối chiếu thành phần với quy định Mỹ, EU, ASEAN, Trung Quốc, Hàn Quốc, Việt Nam, kèm khoảng nồng độ và pH tối ưu{isPremium ? '.' : ' (dành cho thành viên premium).'}
+              Đối chiếu thành phần với quy định Mỹ, EU, ASEAN, Trung Quốc, Hàn Quốc, Việt Nam, kèm khoảng nồng độ và pH tối ưu{isPremium ? '.' : ' (dành cho thành viên Pro).'}
             </p>
             <div className="row">
               <Link className="btn secondary small pill" href={`/recipes/${r.slug}/legal`}>Tra cứu pháp lý</Link>
@@ -643,8 +643,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
 
           {isPremiumRecipe ? (
           <div className="license">
-            <strong>Công thức premium · {PREMIUM_LICENSE_NAME}.</strong> Công thức do ban biên tập OpenCosmetic soạn và kiểm tra theo bộ
-            tiêu chuẩn premium (công thức, quy trình, công dụng, đối tượng sử dụng). Thành viên premium được tự làm để dùng cho bản thân;
+            <strong>Công thức Pro · {PREMIUM_LICENSE_NAME}.</strong> Công thức do ban biên tập OpenCosmetic soạn và kiểm tra theo bộ
+            tiêu chuẩn Pro (công thức, quy trình, công dụng, đối tượng sử dụng). Thành viên Pro được tự làm để dùng cho bản thân;
             không chia sẻ lại công thức.
           </div>
           ) : r.visibility === 'exclusive' ? (

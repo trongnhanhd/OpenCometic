@@ -22,7 +22,7 @@ export default function LabFeel(props: {
   ingredients: LabIngredient[]
   initialGoal: Goal
   onApply: (list: { id: string; pct: number }[]) => void
-  /** áp dụng / xem trước gợi ý chỉ dành cho premium */
+  /** áp dụng / xem trước gợi ý chỉ dành cho gói Pro */
   pro: boolean
 }) {
   const [goal, setGoal] = useState<Goal>(props.initialGoal)
@@ -70,7 +70,7 @@ export default function LabFeel(props: {
       {sugg.length > 0 && !props.pro && (
         <p className="notice small">
           Có {sugg.length} gợi ý cải tiến: {sugg.map((s) => s.title.toLowerCase()).join('; ')}. Thay đổi cụ thể, xem trước trên biểu đồ và áp dụng một chạm
-          dành cho thành viên premium. <a href="/premium#goi">Xem gói premium</a>
+          dành cho thành viên Pro. <a href="/nang-cap#goi">Xem gói Pro</a>
         </p>
       )}
       {sugg.length > 0 && props.pro && (

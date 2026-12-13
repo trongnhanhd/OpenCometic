@@ -71,13 +71,13 @@ export default async function Exclusive({ searchParams }: { searchParams: Promis
   return (
     <div className="exclusive-page">
       <header className="page-head premium-head">
-        <span className="chip ai doc-eyebrow"><Icon name="auto_awesome" /> Dành cho premium</span>
+        <span className="chip ai doc-eyebrow"><Icon name="auto_awesome" /> Dành cho gói Pro</span>
         <h1>Công thức độc quyền</h1>
         <p className="lead">
           Thiết kế riêng theo hồ sơ da của bạn, có tính phí. Gói nào cũng dùng chung một công thức riêng,
           được kiểm tra tự động và kiểm duyệt cảnh báo an toàn như mọi công thức cộng đồng.
         </p>
-        <div className="chips"><a className="chip big active" href="#dat-cong-thuc"><Icon name="add_circle" /> Đặt công thức</a><Link className="chip big" href="/premium#goi"><Icon name="payments" /> Gói premium</Link></div>
+        <div className="chips"><a className="chip big active" href="#dat-cong-thuc"><Icon name="add_circle" /> Đặt công thức</a><Link className="chip big" href="/nang-cap#goi"><Icon name="payments" /> Gói Pro</Link></div>
       </header>
 
       <div className="tiers">
@@ -96,7 +96,7 @@ export default async function Exclusive({ searchParams }: { searchParams: Promis
         <section>
           <div className="section-head"><h2>Cách hoạt động</h2></div>
           <ol className="steps-flow">
-            <li>Đăng ký <Link href="/premium#goi">gói premium</Link> (nếu chưa có), chọn gói, gửi hồ sơ da (và địa chỉ nhận hàng với gói 2, 3).</li>
+            <li>Đăng ký <Link href="/nang-cap#goi">gói Pro</Link> (nếu chưa có), chọn gói, gửi hồ sơ da (và địa chỉ nhận hàng với gói 2, 3).</li>
             <li>Ban quản trị xem hồ sơ và báo giá.</li>
             <li>Bạn chuyển khoản theo mã QR, nội dung là mã yêu cầu. Ban quản trị xác nhận khi nhận được tiền.</li>
             <li>Người thiết kế soạn công thức, công thức được kiểm duyệt an toàn.</li>
@@ -139,12 +139,12 @@ export default async function Exclusive({ searchParams }: { searchParams: Promis
         <p className="empty-state">Đăng nhập để đặt công thức riêng. <Link className="btn pill" href="/login?next=/exclusive">Đăng nhập</Link></p>
       ) : !isPremium ? (
         <div className="card paywall">
-          <strong>Công thức độc quyền dành cho thành viên premium.</strong>
+          <strong>Công thức độc quyền dành cho thành viên Pro.</strong>
           <p className="small">
-            Đăng ký gói premium để đặt công thức thiết kế riêng, đồng thời xem đầy đủ công thức premium và tra cứu pháp lý của công thức
+            Nâng cấp gói Pro để đặt công thức thiết kế riêng, đồng thời xem đầy đủ công thức Pro và tra cứu pháp lý của công thức
             tại Mỹ, EU, ASEAN, Trung Quốc, Hàn Quốc và Việt Nam. Các yêu cầu bạn đã gửi trước đây vẫn được xử lý bình thường.
           </p>
-          <Link className="btn pill" href="/premium#goi">Đăng ký premium</Link>
+          <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link>
         </div>
       ) : (
         <form key={skin?.id ?? 'trong'} action={createRequest} className="card post-form exclusive-form">

@@ -18,14 +18,14 @@ export default async function RecipeLegalPage({ params }: { params: Promise<{ sl
     return (
       <article>
         <nav className="crumbs small" aria-label="Đường dẫn"><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link><span aria-hidden="true">/</span><span>Pháp lý</span></nav>
-        <header className="page-head"><span className="chip ai doc-eyebrow"><Icon name="gavel" /> Premium</span><h1>Tra cứu pháp lý</h1><p className="lead">{r.title_vi}</p></header>
+        <header className="page-head"><span className="chip ai doc-eyebrow"><Icon name="gavel" /> Pro</span><h1>Tra cứu pháp lý</h1><p className="lead">{r.title_vi}</p></header>
         <div className="card paywall">
-          <strong>Tra cứu pháp lý dành cho thành viên premium.</strong>
+          <strong>Tra cứu pháp lý dành cho thành viên Pro.</strong>
           <p className="small">
             Đối chiếu từng thành phần bị giới hạn (chất bảo quản, chất gây dị ứng hương liệu…) với quy định của Mỹ, EU, ASEAN, Trung Quốc,
             Hàn Quốc và Việt Nam, kèm thủ tục đưa sản phẩm ra thị trường và yêu cầu ghi nhãn của từng nơi.
           </p>
-          {user ? <Link className="btn pill" href="/premium#goi">Đăng ký premium</Link> : <Link className="btn pill" href={`/login?next=/recipes/${r.slug}/legal`}>Đăng nhập</Link>}
+          {user ? <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link> : <Link className="btn pill" href={`/login?next=/recipes/${r.slug}/legal`}>Đăng nhập</Link>}
         </div>
       </article>
     )

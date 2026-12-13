@@ -64,8 +64,8 @@ export default async function SkinProfiles() {
         <div className="usage-bar" aria-hidden="true"><span style={{ width: `${Math.min(100, (list.length / Math.max(1, limit)) * 100)}%` }} /></div>
         <p className="small muted">
         {isPremium
-          ? 'Tài khoản premium lưu được tới 10 hồ sơ, ví dụ cho da mặt, da đầu hoặc cho người thân.'
-          : <>Tài khoản thường lưu 1 hồ sơ. <Link href="/premium#goi">Nâng cấp premium</Link> để lưu tới 10 hồ sơ (da mặt, da đầu, người thân).</>}
+          ? 'Tài khoản Pro lưu được tới 10 hồ sơ, ví dụ cho da mặt, da đầu hoặc cho người thân.'
+          : <>Gói Miễn phí lưu 1 hồ sơ. <Link href="/nang-cap#goi">Nâng cấp Pro</Link> để lưu tới 10 hồ sơ (da mặt, da đầu, người thân).</>}
         </p>
       </div>
       <Flash />
@@ -93,7 +93,7 @@ export default async function SkinProfiles() {
                   <li key={x.recipe_id}>
                     <span className={`rank-no${n < 3 ? ' podium' : ''}`}>{n + 1}</span>
                     <Link href={`/recipes/${x.slug}#loai-da`} className="rank-name">
-                      <strong>{x.title_vi}{x.visibility === 'premium' && <span className="muted"> (premium)</span>}</strong>
+                      <strong>{x.title_vi}{x.visibility === 'premium' && <span className="muted"> (Pro)</span>}</strong>
                       {x.matched.length > 0 && <span className="small muted">Hỗ trợ: {x.matched.map((c) => label(CONCERN, c).toLowerCase()).join(', ')}</span>}
                     </Link>
                     <span className={`chip ${verdictClass(x.score)}`}>{x.verdict} · {x.score}</span>
@@ -159,9 +159,9 @@ export default async function SkinProfiles() {
             <p className="small m-0">Bạn đã lưu tối đa {limit} hồ sơ da. Xoá bớt hồ sơ không dùng để thêm hồ sơ mới.</p>
           ) : (
             <>
-              <strong>Tài khoản thường lưu được 1 hồ sơ da.</strong>
-              <p className="small">Nâng cấp premium để lưu tới 10 hồ sơ, dùng cho da mặt, da đầu hoặc cho người thân, và đặt công thức độc quyền theo từng hồ sơ.</p>
-              <Link className="btn pill" href="/premium#goi">Đăng ký premium</Link>
+              <strong>Gói Miễn phí lưu được 1 hồ sơ da.</strong>
+              <p className="small">Nâng cấp Pro để lưu tới 10 hồ sơ, dùng cho da mặt, da đầu hoặc cho người thân, và đặt công thức độc quyền theo từng hồ sơ.</p>
+              <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link>
             </>
           )}
         </div>

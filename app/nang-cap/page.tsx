@@ -6,11 +6,12 @@ import { CATEGORY, DIFFICULTY, PREMIUM_LICENSE_NAME, SKIN, formatVnd, label } fr
 import { PAYMENT, paymentConfigured, vietQrUrl } from '@/lib/payment'
 import { cancelPremiumOrder, subscribePremium } from './actions'
 import PlanTable from '@/components/PlanTable'
+import { PLAN_HIGHLIGHTS } from '@/lib/features'
 
 export const dynamic = 'force-dynamic'
 export const metadata = {
-  title: 'Công thức premium',
-  description: 'Công thức do ban biên tập soạn theo bộ tiêu chuẩn chi tiết về công thức, quy trình, công dụng và đối tượng sử dụng.',
+  title: 'Nâng cấp gói: Miễn phí và Pro',
+  description: 'So sánh gói Miễn phí và gói Pro của OpenCosmetic: công thức do ban biên tập soạn, công cụ tối ưu, học từ phản hồi da, pháp lý.',
 }
 
 type Plan = { id: string; name_vi: string; months: number; price_vnd: number }
@@ -29,15 +30,7 @@ const STANDARDS = [
   { group: 'Đối tượng sử dụng', items: ['Đối tượng phù hợp và loại da / tóc', 'Ai không nên dùng, cách thử phản ứng trước khi dùng'] },
 ]
 
-const BENEFITS = [
-  'Xem đầy đủ mọi công thức premium: tỷ lệ, quy trình, dụng cụ, bản in, file tải về',
-  'Hướng dẫn dùng từng nguyên liệu: pH hiệu quả, nồng độ tối ưu theo tác dụng, nên kết hợp, cần tránh',
-  'Phân tích pháp lý danh sách INCI và từng công thức tại Việt Nam, ASEAN, EU, Hoa Kỳ, Trung Quốc, Hàn Quốc',
-  'Công cụ nâng cao: áp dụng gợi ý tối ưu, học từ phản hồi da, so sánh phiên bản chi tiết, phiếu pha chế mẻ đầy đủ',
-  '10 hồ sơ da thay vì 1, và đặt công thức độc quyền thiết kế riêng theo hồ sơ da',
-]
-
-export default async function PremiumPage() {
+export default async function UpgradePage() {
   const { supabase, user, isStaff, isPremium, premiumUntil } = await getViewer()
   const [{ data: recipes }, { data: plans }, { data: orders }] = await Promise.all([
     supabase
@@ -67,35 +60,72 @@ export default async function PremiumPage() {
     <>
       <Flash />
       <header className="page-head premium-head">
-        <span className="chip ai doc-eyebrow"><Icon name="auto_awesome" /> Premium</span>
-        <h1>Công thức premium</h1>
+        <span className="chip ai doc-eyebrow"><Icon name="auto_awesome" /> Nâng cấp gói</span>
+        <h1>Miễn phí hay Pro?</h1>
         <p className="lead">
-          Công thức mở do cộng đồng đóng góp và chia sẻ tự do theo CC BY-SA 4.0. Công thức premium do ban biên tập soạn, phải đạt bộ
-          tiêu chuẩn chi tiết dưới đây trước khi xuất bản, và dành cho thành viên đăng ký gói premium.
+          Gói Miễn phí đủ để học, tự phối và làm mỹ phẩm an toàn. Gói Pro thêm công thức do ban biên tập soạn và các công cụ nâng cao
+          cho người làm thường xuyên.
         </p>
       </header>
 
-      {user && (
+      {user && (isStaff || until) && (
         <div className={`status-card${active || isStaff ? ' on' : ''}`}>
           <Icon name={active || isStaff ? 'verified' : 'payments'} />
           <div>
             {isStaff
-              ? 'Bạn thuộc ban quản trị nên xem được đầy đủ mọi công thức premium.'
+              ? 'Bạn thuộc ban quản trị nên xem được đầy đủ mọi công thức Pro.'
               : active
-                ? <>Gói premium của bạn còn hạn đến <strong>{until!.toLocaleDateString('vi-VN')}</strong>. Gia hạn bất cứ lúc nào, thời gian được cộng dồn.</>
+                ? <>Gói Pro của bạn còn hạn đến <strong>{until!.toLocaleDateString('vi-VN')}</strong>. Gia hạn bất cứ lúc nào, thời gian được cộng dồn.</>
                 : until
-                  ? <>Gói premium của bạn đã hết hạn ngày {until.toLocaleDateString('vi-VN')}.</>
-                  : 'Bạn chưa có gói premium.'}
+                  ? <>Gói Pro của bạn đã hết hạn ngày {until.toLocaleDateString('vi-VN')}.</>
+                  : 'Bạn chưa có gói Pro.'}
           </div>
         </div>
       )}
 
-      <section id="goi" className="premium-section">
-        <div className="section-head"><h2>Gói thành viên premium</h2></div>
-        <div className="price-layout">
-          <ul className="benefit-list">
-            {BENEFITS.map((b) => <li key={b}><Icon name="verified" /><span>{b}</span></li>)}
+      <section id="cac-goi" className="plan-duo" aria-label="Hai gói">
+        <div className="card plan-card">
+          <div className="plan-card-head">
+            <h2>Miễn phí</h2>
+            <div className="plan-price">0 đ <span className="small muted">mãi mãi</span></div>
+            <p className="small muted mt-0">Cho mọi người. Đăng nhập để lưu công thức, hồ sơ da và xưởng của bạn.</p>
+          </div>
+          <ul className="plan-feats">
+            {PLAN_HIGHLIGHTS.free.map((h) => <li key={h.title}><Icon name="check_circle" /><span><strong>{h.title}</strong>: {h.text}</span></li>)}
           </ul>
+          <div className="plan-cta">
+            {!user
+              ? <Link className="btn pill secondary" href="/login?next=/nang-cap">Tạo tài khoản miễn phí</Link>
+              : isPremium
+                ? <span className="chip">Luôn có sẵn trong gói Pro</span>
+                : <span className="chip mint"><Icon name="check_circle" /> Gói hiện tại của bạn</span>}
+          </div>
+        </div>
+        <div className="card plan-card pro">
+          <span className="price-flag">Đầy đủ nhất</span>
+          <div className="plan-card-head">
+            <h2>Pro <span aria-hidden="true">✦</span></h2>
+            <div className="plan-price">
+              {bestPlan ? <>từ {formatVnd(Math.round(bestPlan.price_vnd / bestPlan.months))} <span className="small muted">/ tháng</span></> : <span className="small muted">Chưa mở bán</span>}
+            </div>
+            <p className="small muted mt-0">Mọi thứ trong gói Miễn phí, thêm:</p>
+          </div>
+          <ul className="plan-feats">
+            {PLAN_HIGHLIGHTS.pro.map((h) => <li key={h.title}><Icon name="auto_awesome" /><span><strong>{h.title}</strong>: {h.text}</span></li>)}
+          </ul>
+          <div className="plan-cta">
+            {active
+              ? <span className="chip mint"><Icon name="verified" /> Gói hiện tại, còn hạn đến {until!.toLocaleDateString('vi-VN')}</span>
+              : isStaff
+                ? <span className="chip mint"><Icon name="verified" /> Ban quản trị dùng đầy đủ</span>
+                : <a className="btn pill" href="#goi">Nâng cấp Pro</a>}
+          </div>
+        </div>
+      </section>
+
+      <section id="goi" className="premium-section">
+        <div className="section-head"><h2>{active ? 'Gia hạn gói Pro' : 'Chọn thời hạn gói Pro'}</h2></div>
+        <div>
           <div className="price-grid">
             {planList.map((p) => (
               <div key={p.id} className={`price-card${bestPlan?.id === p.id && planList.length > 1 ? ' best' : ''}`}>
@@ -106,10 +136,10 @@ export default async function PremiumPage() {
                 {user ? (
                   <form action={subscribePremium}>
                     <input type="hidden" name="plan_id" value={p.id} />
-                    <button className={`btn pill${bestPlan?.id === p.id ? '' : ' secondary'}`} type="submit">{active ? 'Gia hạn' : 'Đăng ký'}</button>
+                    <button className={`btn pill${bestPlan?.id === p.id ? '' : ' secondary'}`} type="submit">{active ? 'Gia hạn' : 'Nâng cấp'}</button>
                   </form>
                 ) : (
-                  <Link className="btn pill secondary" href="/login?next=/premium">Đăng nhập để đăng ký</Link>
+                  <Link className="btn pill secondary" href="/login?next=/premium">Đăng nhập để nâng cấp</Link>
                 )}
               </div>
             ))}
@@ -117,13 +147,13 @@ export default async function PremiumPage() {
         </div>
         <p className="small muted">
           Thanh toán bằng chuyển khoản ngân hàng; ban quản trị xác nhận khi nhận được tiền (thường trong một ngày làm việc).
-          Công thức premium dùng theo điều khoản “{PREMIUM_LICENSE_NAME}”: tự làm cho bản thân, không chia sẻ lại công thức.
+          Công thức Pro dùng theo điều khoản “{PREMIUM_LICENSE_NAME}”: tự làm cho bản thân, không chia sẻ lại công thức.
         </p>
       </section>
 
       <section id="so-sanh" className="premium-section">
-        <div className="section-head"><h2>Thành viên thường và premium</h2></div>
-        <p className="small muted">Phần lõi (thư viện công thức mở, phòng pha chế, gợi ý theo làn da, mua và chia sẻ nguyên liệu, xưởng của tôi) miễn phí cho mọi người. Premium thêm nội dung do ban biên tập soạn và công cụ pháp lý.</p>
+        <div className="section-head"><h2>So sánh chi tiết</h2></div>
+        <p className="small muted">Phần lõi (thư viện công thức mở, phòng pha chế, gợi ý theo làn da, mua và chia sẻ nguyên liệu, xưởng của tôi) miễn phí cho mọi người. Gói Pro thêm nội dung do ban biên tập soạn và công cụ pháp lý.</p>
         <PlanTable />
       </section>
 
@@ -176,14 +206,14 @@ export default async function PremiumPage() {
       )}
 
       <section className="premium-section">
-        <div className="section-head"><h2>Công thức premium</h2><span className="count-pill">{list.length}</span></div>
+        <div className="section-head"><h2>Công thức Pro</h2><span className="count-pill">{list.length}</span></div>
         {list.length === 0 ? (
-          <div className="empty-state"><Icon name="auto_awesome" /><p>Ban biên tập đang hoàn thiện những công thức premium đầu tiên.</p></div>
+          <div className="empty-state"><Icon name="auto_awesome" /><p>Ban biên tập đang hoàn thiện những công thức Pro đầu tiên.</p></div>
         ) : (
           <div className="card-grid">
             {list.map((r) => (
               <Link key={r.id} href={`/recipes/${r.slug}`} className="card recipe-card premium-tile">
-                <span className="chip ai">Premium</span>
+                <span className="chip ai">Pro</span>
                 <h3>{r.title_vi}</h3>
                 <div className="chips">
                   <span className="chip">{label(CATEGORY, r.category)}</span>
@@ -199,7 +229,7 @@ export default async function PremiumPage() {
       </section>
 
       <section className="premium-section">
-        <div className="section-head"><h2>Tiêu chuẩn của công thức premium</h2></div>
+        <div className="section-head"><h2>Tiêu chuẩn của công thức Pro</h2></div>
         <div className="std-grid">
           {STANDARDS.map((g, i) => (
             <div key={g.group} className="card panel">

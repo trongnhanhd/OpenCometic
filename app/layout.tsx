@@ -82,13 +82,13 @@ async function Nav() {
                   <strong className="mega-head"><Icon name={g.icon} /> {g.label}</strong>
                   {g.items.map((f) => (
                     <Link key={f.key} href={f.href} title={f.desc}>
-                      {f.label}{f.access === 'premium' && <span className="mega-pro" title="Premium"> ✦</span>}
+                      {f.label}{f.access === 'premium' && <span className="mega-pro" title="Gói Pro"> ✦</span>}
                     </Link>
                   ))}
                 </div>
               ))}
               <div className="mega-foot">
-                <Link href="/premium#so-sanh">So sánh gói thường và premium</Link>
+                <Link href="/nang-cap#so-sanh">So sánh gói Miễn phí và Pro</Link>
                 <Link href="/about">Giới thiệu và giấy phép</Link>
                 <Link href="/en" hrefLang="en">English</Link>
               </div>
@@ -107,6 +107,10 @@ async function Nav() {
               <details className="nav-drop nav-account" data-menu>
                 <summary>{viewer?.profile?.display_name ?? 'Tài khoản'}</summary>
                 <div className="nav-panel right">
+                  <Link className={`nav-plan${viewer?.isPremium ? ' pro' : ''}`} href="/nang-cap">
+                    {viewer?.isPremium ? <>Gói Pro <span aria-hidden="true">✦</span></> : <>Gói Miễn phí · <strong>Nâng cấp Pro</strong></>}
+                  </Link>
+                  <hr />
                   <Link href="/my">Trang của tôi</Link>
                   <Link href={`/u/${user.id}`}>Hồ sơ công khai</Link>
                   <Link href="/feed">Bảng tin</Link>
@@ -120,7 +124,7 @@ async function Nav() {
                       <hr />
                       <Link href="/admin">Kiểm duyệt</Link>
                       <Link href="/admin/requests">Yêu cầu độc quyền</Link>
-                      <Link href="/admin/premium">Đơn premium</Link>
+                      <Link href="/admin/premium">Đơn gói Pro</Link>
                     </>
                   )}
                   <hr />
@@ -182,7 +186,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/about">Giới thiệu và giấy phép</Link>
                 <Link href="/governance">Quy chế điều hành</Link>
                 <Link href="/transparency">Minh bạch kiểm duyệt</Link>
-                <Link href="/premium#so-sanh">Gói thường và premium</Link>
+                <Link href="/nang-cap#so-sanh">Gói Miễn phí và Pro</Link>
                 <a href="https://github.com/trongnhanhd/OpenCometic/blob/main/CONTRIBUTING.md">Đóng góp mã nguồn</a>
               </div>
               <div>

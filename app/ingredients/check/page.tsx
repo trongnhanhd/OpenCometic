@@ -59,7 +59,7 @@ export default async function CheckPage({ searchParams }: { searchParams: Promis
       <h1>Kiểm tra kết hợp nguyên liệu</h1>
       <p className="lead">
         Chọn các nguyên liệu bạn định dùng chung (tối đa 20). Công cụ kiểm tra cấu trúc công thức và giới hạn pháp lý cho mọi người;
-        khoảng pH chung, cặp nên dùng cùng, điều cần tránh và nồng độ theo tác dụng dành cho thành viên premium.
+        khoảng pH chung, cặp nên dùng cùng, điều cần tránh và nồng độ theo tác dụng dành cho thành viên Pro.
         Đây là gợi ý ban đầu, không thay cho thử nghiệm độ ổn định và thử thách vi sinh.
       </p>
       </header>
@@ -120,9 +120,9 @@ export default async function CheckPage({ searchParams }: { searchParams: Promis
               <Icon name="auto_awesome" />
               <p className="fw-normal">
                 <strong>Khoảng pH chung, cặp nên dùng cùng, điều cần tránh và pha thêm vào</strong> dựa trên hướng dẫn nguyên liệu của
-                ban biên tập, dành cho thành viên premium.
+                ban biên tập, dành cho thành viên Pro.
               </p>
-              <Link className="btn pill" href="/premium">Xem gói premium</Link>
+              <Link className="btn pill" href="/nang-cap">Xem gói Pro</Link>
             </div>
           ) : (
             <div className="check-premium">
