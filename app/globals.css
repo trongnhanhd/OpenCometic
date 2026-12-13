@@ -1491,7 +1491,7 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
    Bảng màu đã kiểm tra bằng validate_palette (sáng trên #FFFFFF, tối trên #1B211E):
    7 màu phân loại theo thứ tự cố định, cặp phân kỳ xanh–đỏ, màu trạng thái luôn đi kèm biểu tượng và nhãn.
    --------------------------------------------------------------------------- */
-:is(.lab, .history, .optimize) {
+:is(.lab, .history, .optimize, .skin-match) {
   --viz-1: #257de0; --viz-2: #f47230; --viz-3: #00b894; --viz-4: #f2a600; --viz-5: #ee7fac; --viz-6: #008a17; --viz-7: #6a4ce2;
   --viz-pos: #257de0; --viz-neg: #ec4647; --viz-soft: #b6d5f8; --viz-grid: #e7e7e7; --viz-axis: #c2c2c2; --viz-mid: #efefef;
   --st-critical: #dc3c3d; --st-serious: #f18a59; --st-warning: #fbb315; --st-good: #0aac23;
@@ -1500,7 +1500,7 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .lab {
   display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 1.25rem; align-items: start;
 }
-:is(:root[data-theme='dark'], :root.auto-dark) :is(.lab, .history, .optimize) {
+:is(:root[data-theme='dark'], :root.auto-dark) :is(.lab, .history, .optimize, .skin-match) {
   --viz-1: #338ced; --viz-2: #e76624; --viz-3: #00a888; --viz-4: #d28e05; --viz-5: #e24d8b; --viz-6: #0aac23; --viz-7: #9887ef;
   --viz-pos: #338ced; --viz-neg: #eb6263; --viz-soft: #24476e; --viz-grid: #303030; --viz-axis: #474747; --viz-mid: #383838;
 }
@@ -1874,3 +1874,34 @@ a.flow-step:hover { border-color: var(--accent); }
 .lab-feel .sense-row { grid-template-columns: 9rem 1fr 9.5rem; }
 .lab-feel .sense-axis { left: calc(9rem + 0.8rem); right: calc(9.5rem + 0.8rem); }
 @media (max-width: 720px) { .lab-feel .sense-row { grid-template-columns: 1fr; } }
+
+/* Nguyên liệu hợp hồ sơ da */
+.skin-match .viz { margin: 1rem 0; }
+.match-pick { margin-bottom: 1rem; }
+.match-pick form.row { gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+.match-manual { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.6rem 1rem; margin-top: 0.6rem; }
+.match-manual label { display: flex; flex-direction: column; gap: 0.2rem; }
+.match-manual fieldset { grid-column: 1 / -1; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+.match-manual fieldset label { flex-direction: row; align-items: center; gap: 0.3rem; }
+.match-top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.match-stats { grid-template-columns: repeat(2, 1fr); margin: 0; }
+@media (max-width: 800px) { .match-top { grid-template-columns: 1fr; } }
+.tier-top { --tier: var(--st-good, #0aac23); } .tier-good { --tier: var(--viz-1); } .tier-maybe { --tier: var(--st-warning, #fbb315); } .tier-avoid { --tier: var(--st-critical, #dc3c3d); }
+.match-stats .stat-box { border-top: 4px solid var(--tier); }
+.match-bar { position: sticky; top: 72px; z-index: 4; background: var(--bg); padding: 0.5rem 0; gap: 0.8rem; align-items: center; flex-wrap: wrap; }
+.match-bar .btn.disabled { opacity: 0.5; pointer-events: none; }
+.match-group { margin-bottom: 0.8rem; }
+.match-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.match-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) 9rem; gap: 0.7rem; align-items: start; padding: 0.55rem 0; border-top: 1px solid var(--line); }
+.match-list li:first-child { border-top: 0; }
+.match-list li.tier-avoid { opacity: 0.75; }
+.match-head { gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.match-name { font-weight: 600; }
+.match-tier { font-size: 0.78rem; font-weight: 700; color: var(--ink); }
+.match-tier span { color: var(--tier); }
+.match-why { display: flex; flex-direction: column; gap: 0.05rem; margin-top: 0.15rem; }
+.match-why .pro { color: var(--ink); } .match-why .con { color: var(--ink); }
+.match-score { display: flex; align-items: center; gap: 0.4rem; padding-top: 0.2rem; }
+.match-track { flex: 1; height: 8px; background: var(--viz-mid, #efefef); border-radius: 4px; position: relative; overflow: hidden; }
+.match-fill { position: absolute; inset: 0 auto 0 0; background: var(--tier); border-radius: 0 4px 4px 0; }
+@media (max-width: 640px) { .match-list li { grid-template-columns: auto 1fr; } .match-score { grid-column: 2; } }
