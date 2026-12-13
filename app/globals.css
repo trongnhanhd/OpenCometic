@@ -1410,3 +1410,5 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
   .cmp-table td, .cmp-table th { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); width: 10rem; min-width: 10rem; }
   .cmp-table thead th:first-child, .cmp-table tbody th { width: 7rem; min-width: 7rem; position: sticky; left: 0; background: var(--card); z-index: 1; }
 }
+.chip.small-chip { font-family: var(--font-body); font-size: 0.72rem; padding: 0.05rem 0.5rem; margin-top: 0.25rem; }
+.row-sub.price-up a { color: inherit; }
