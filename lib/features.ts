@@ -25,13 +25,13 @@ export type Feature = {
   /** không hiện trong menu Khám phá (vẫn hiện ở bảng so sánh) */
   hideInMenu?: boolean
 }
-export type FeatureGroup = { key: string; label: string; icon: IconName; desc: string; items: Feature[] }
+export type FeatureGroup = { key: string; label: string; /** tên ngắn trên thanh đầu trang */ short: string; icon: IconName; desc: string; items: Feature[] }
 
 export const ACCESS_LABEL: Record<Access, string> = { open: 'Mọi người', member: 'Thành viên', premium: 'Pro' }
 
 export const FEATURE_GROUPS: FeatureGroup[] = [
   {
-    key: 'recipes', label: 'Công thức', icon: 'science', desc: 'Tìm, làm theo, đăng và lưu công thức',
+    key: 'recipes', short: 'Công thức', label: 'Công thức', icon: 'science', desc: 'Tìm, làm theo, đăng và lưu công thức',
     items: [
       { key: 'library', href: '/', label: 'Thư viện công thức mở', desc: 'Tìm theo tên, nguyên liệu, loại da; máy tính mẻ, bản in, chế độ làm từng bước', access: 'open' },
       { key: 'top', href: '/top', label: 'Xếp hạng', desc: 'Công thức được đánh giá và làm thử nhiều nhất', access: 'open' },
@@ -42,7 +42,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
   {
-    key: 'skin', label: 'Theo làn da', icon: 'face', desc: 'Hồ sơ da, nguyên liệu và công thức hợp với bạn',
+    key: 'skin', short: 'Làn da', label: 'Theo làn da', icon: 'face', desc: 'Hồ sơ da, nguyên liệu và công thức hợp với bạn',
     items: [
       { key: 'skin_profile', href: '/my/skin', label: 'Hồ sơ da của tôi', desc: 'Loại da, độ nhạy, vấn đề da, dị ứng; gợi ý công thức hợp', access: 'member', free: '1 hồ sơ', premium: '10 hồ sơ (theo mùa, cho người thân)' },
       { key: 'skin_match', href: '/skin-match', label: 'Nguyên liệu hợp làn da', desc: 'Xếp hạng nguyên liệu theo hồ sơ, học từ phản hồi hợp / không hợp của bạn', access: 'open', free: 'Xếp hạng theo hồ sơ', premium: 'Thêm học từ phản hồi da' },
@@ -51,7 +51,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
   {
-    key: 'ingredients', label: 'Nguyên liệu, an toàn', icon: 'biotech', desc: 'Tra cứu, so sánh, kiểm tra kết hợp và pháp lý',
+    key: 'ingredients', short: 'Nguyên liệu', label: 'Nguyên liệu, an toàn', icon: 'biotech', desc: 'Tra cứu, so sánh, kiểm tra kết hợp và pháp lý',
     items: [
       { key: 'ingredients', href: '/ingredients', label: 'Thư viện nguyên liệu', desc: 'Chức năng, liều dùng, đặc tính với da, nơi mua, đánh giá', access: 'open', premium: 'Hướng dẫn dùng: pH hiệu quả, nồng độ tối ưu theo tác dụng, nên kết hợp, cần tránh' },
       { key: 'check', href: '/ingredients/check', label: 'Kiểm tra kết hợp', desc: 'Cặp nguyên liệu xung đột, liều thường dùng và giới hạn pháp lý', access: 'open', premium: 'Thêm khoảng tối ưu theo tác dụng, pH chung, điều cần tránh' },
@@ -61,7 +61,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
   {
-    key: 'sourcing', label: 'Mua và chia sẻ', icon: 'storefront', desc: 'Nơi mua, giá, chia lẻ và mua chung',
+    key: 'sourcing', short: 'Mua sắm', label: 'Mua và chia sẻ', icon: 'storefront', desc: 'Nơi mua, giá, chia lẻ và mua chung',
     items: [
       { key: 'suppliers', href: '/suppliers', label: 'Nơi mua', desc: 'Danh bạ cửa hàng, giá theo 100 g, lọc theo tỉnh', access: 'open' },
       { key: 'sharing', href: '/sharing', label: 'Chia lẻ và tin cần', desc: 'Thành viên gần bạn chia phần dư hoặc tìm nguyên liệu', access: 'open' },
@@ -71,7 +71,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
   {
-    key: 'workshop', label: 'Xưởng của tôi', icon: 'inventory_2', desc: 'Nguyên liệu, dụng cụ và nhật ký mẻ của riêng bạn',
+    key: 'workshop', short: 'Xưởng', label: 'Xưởng của tôi', icon: 'inventory_2', desc: 'Nguyên liệu, dụng cụ và nhật ký mẻ của riêng bạn',
     items: [
       { key: 'pantry', href: '/my/pantry', label: 'Tủ nguyên liệu', desc: 'Số gam còn lại, hạn dùng, công thức làm được ngay', access: 'member' },
       { key: 'my_equipment', href: '/my/equipment', label: 'Bộ dụng cụ', desc: 'Đánh dấu dụng cụ đã có, chế độ làm tự tích', access: 'member' },
@@ -80,7 +80,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
   {
-    key: 'community', label: 'Cộng đồng', icon: 'groups', desc: 'Thảo luận, hướng dẫn và quy chế',
+    key: 'community', short: 'Cộng đồng', label: 'Cộng đồng', icon: 'groups', desc: 'Thảo luận, hướng dẫn và quy chế',
     items: [
       { key: 'forum', href: '/community', label: 'Diễn đàn', desc: 'Hỏi đáp, chia sẻ kinh nghiệm', access: 'open' },
       { key: 'feed', href: '/feed', label: 'Bảng tin', desc: 'Hoạt động của người bạn theo dõi', access: 'member', hideInMenu: true },
