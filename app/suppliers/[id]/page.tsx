@@ -70,6 +70,8 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
   const listed = new Set(ings.map((i) => i.ingredient_id))
   const options = ((allIngs ?? []) as { id: string; name_vi: string; inci_name: string }[]).filter((i) => !listed.has(i.id))
   const isOwner = !!user && s.created_by === user.id
+  const { data: provRow } = s.province ? await supabase.from('vn_provinces').select('name_vi').eq('code', s.province).maybeSingle() : { data: null }
+  const provinceName = (provRow?.name_vi as string | undefined) ?? null
 
   const canReview = !!user && s.status === 'visible' && !isOwner && mine?.status !== 'hidden'
 
@@ -82,7 +84,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
           <span className="supplier-icon" aria-hidden="true"><Icon name="storefront" /></span>
           <div className="supplier-hero-main">
             <div className="chips">
-              {s.city && <span className="chip">{s.city}</span>}
+              {(provinceName || s.city) && <span className="chip">{provinceName ?? s.city}</span>}
               {s.ships_nationwide && <span className="chip mint">Giao toàn quốc</span>}
               {s.status !== 'visible' && <span className="chip danger">{SUPPLIER_STATUS[s.status]}</span>}
             </div>
@@ -236,7 +238,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
         <div className="card panel">
           <h3 className="aside-title"><Icon name="storefront" /> Thông tin cửa hàng</h3>
           <dl className="kv">
-            {s.city && <><dt>Khu vực</dt><dd>{s.city}</dd></>}
+            {(s.province || s.city) && <><dt>Khu vực</dt><dd>{[provinceName, s.city].filter(Boolean).join(' · ')}</dd></>}
             <dt>Giao hàng</dt><dd>{s.ships_nationwide ? 'Toàn quốc' : 'Hỏi cửa hàng'}</dd>
             {s.url && <><dt>Trang web</dt><dd><a href={s.url} rel="nofollow noopener ugc" target="_blank">{host(s.url)}</a></dd></>}
           </dl>

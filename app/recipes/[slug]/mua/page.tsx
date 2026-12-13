@@ -6,6 +6,7 @@ import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe } from '@/lib/recipes'
 import { formatVnd } from '@/lib/labels'
 import { shortfall } from '@/lib/ingredients'
+import { OFFER_KIND, fmtAmount, myArea, offerPrice } from '@/lib/sharing'
 import { PRICE_STAT_SELECT, fmtGram, per100g, type PriceStat } from '@/lib/suppliers'
 
 export const dynamic = 'force-dynamic'
@@ -96,6 +97,15 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
     return { ...s, n: got.size, cost }
   }).filter((s) => s.n > 0).sort((a, b) => b.n - a.n || a.cost - b.cost).slice(0, 5)
   const shopName = (id: number) => shops.get(id)?.name ?? `Cửa hàng ${id}`
+  // Thành viên chia lẻ các món cần mua, ưu tiên khu vực của tôi
+  const area = await myArea(supabase, user?.id)
+  const { data: offerRows } = need.size
+    ? await supabase.from('ingredient_offers').select('id, ingredient_id, kind, amount_g, price_vnd, province, area').eq('status', 'open').in('ingredient_id', [...need]).limit(50)
+    : { data: [] }
+  const nearOffers = ((offerRows ?? []) as { id: number; ingredient_id: string; kind: string; amount_g: number; price_vnd: number | null; province: string; area: string | null }[])
+    .filter((o) => !area || o.province === area)
+    .slice(0, 6)
+  const ingNameOf = new Map(rows.map((x) => [x.ingredient.id, x.ingredient.name_vi]))
 
   return (
     <article>
@@ -182,6 +192,22 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
               </ol>
             )}
           </div>
+          {nearOffers.length > 0 && (
+            <div className="card side-panel">
+              <h2 className="aside-title"><Icon name="groups" /> Thành viên chia lẻ{area ? ' gần bạn' : ''}</h2>
+              <ul className="tool-list">
+                {nearOffers.map((o) => (
+                  <li key={o.id}>
+                    <Link href={`/sharing/${o.id}`}>
+                      <strong>{ingNameOf.get(o.ingredient_id)} · {fmtAmount(o.amount_g)}</strong>
+                      <span className="small muted">{OFFER_KIND[o.kind]} · {offerPrice(o)}{o.area ? ` · ${o.area}` : ''}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="small muted m-0">Mua lượng nhỏ từ người gần nhà, khỏi mua cả chai.</p>
+            </div>
+          )}
           <div className="card side-panel">
             <h2 className="aside-title"><Icon name="science" /> Làm nhiều công thức?</h2>
             <p className="small">Gộp công thức này với các công thức khác để mua một lần, chia theo từng cửa hàng.</p>

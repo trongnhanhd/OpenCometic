@@ -3,13 +3,14 @@ export type Supplier = {
   name: string
   url: string | null
   city: string | null
+  province?: string | null
   ships_nationwide: boolean
   description: string | null
   created_by: string | null
   status: string
   created_at: string
 }
-export const SUPPLIER_SELECT = 'id, name, url, city, ships_nationwide, description, created_by, status, created_at'
+export const SUPPLIER_SELECT = 'id, name, url, city, province, ships_nationwide, description, created_by, status, created_at'
 export const SUPPLIER_STATUS: Record<string, string> = { pending: 'Chờ duyệt', visible: 'Đã duyệt', hidden: 'Bị ẩn' }
 
 /** Điểm trung bình và số đánh giá theo cửa hàng */
