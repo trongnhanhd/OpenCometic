@@ -139,7 +139,7 @@ export default async function IngredientPage({ params }: { params: Promise<Param
 
   return (
     <article>
-      <p className="small"><Link href="/ingredients">← Thư viện nguyên liệu</Link></p>
+      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/ingredients">Thư viện nguyên liệu</Link><span aria-hidden="true">/</span><span>{ing.name_vi}</span></nav>
       <Flash />
       {ing.status !== 'approved' && <p className="notice">Nguyên liệu này chưa được duyệt; chỉ ban quản trị thấy trang này.</p>}
       <header className="recipe-hero">
@@ -223,7 +223,7 @@ export default async function IngredientPage({ params }: { params: Promise<Param
             )
           ) : (
             <div className="card paywall">
-              <p style={{ marginTop: 0 }}>
+              <p className="mt-0">
                 Khoảng pH hiệu quả, nồng độ tối ưu theo từng tác dụng, nên kết hợp với chất nào và cần tránh gì dành cho thành viên premium.
               </p>
               {user ? <Link className="btn" href="/premium#goi">Đăng ký premium</Link> : <Link className="btn" href={`/login?next=/ingredients/${id}`}>Đăng nhập để đăng ký premium</Link>}
@@ -326,7 +326,7 @@ export default async function IngredientPage({ params }: { params: Promise<Param
         {ing.status === 'approved' && (user ? (
           <details>
             <summary>Gợi ý nguyên liệu thay thế</summary>
-            <form action={suggestSubstitute} className="card stack small" style={{ maxWidth: '36rem', marginTop: '0.4rem' }}>
+            <form action={suggestSubstitute} className="card stack small pop-form wide">
               <input type="hidden" name="ingredient_id" value={id} />
               <label>
                 Nguyên liệu thay được
@@ -376,7 +376,7 @@ export default async function IngredientPage({ params }: { params: Promise<Param
         ) : null}
 
         {ing.status === 'approved' && (user ? (
-          <form action={saveReview} className="card" style={{ marginBottom: '1rem' }}>
+          <form action={saveReview} className="card tool-card">
             <input type="hidden" name="ingredient_id" value={id} />
             <strong>{mine ? 'Sửa đánh giá của bạn' : 'Đánh giá nguyên liệu này'}</strong>
             <div className="review-criteria">
@@ -394,9 +394,9 @@ export default async function IngredientPage({ params }: { params: Promise<Param
                 </label>
               ))}
             </div>
-            <input name="where_to_buy" maxLength={200} defaultValue={mine?.where_to_buy ?? ''} placeholder="Mua ở đâu (cửa hàng, sàn thương mại…), tuỳ chọn" style={{ width: '100%' }} />
-            <textarea name="body" maxLength={4000} defaultValue={mine?.body ?? ''} placeholder="Kinh nghiệm dùng: độ tan, mùi, cảm giác trên da, lô hàng… (tuỳ chọn)" style={{ marginTop: '0.4rem' }} />
-            <p className="muted small" style={{ margin: '0.3rem 0' }}>Không quảng cáo hay để thông tin liên hệ bán hàng. Điều hành viên có thể ẩn đánh giá vi phạm.</p>
+            <input name="where_to_buy" maxLength={200} defaultValue={mine?.where_to_buy ?? ''} placeholder="Mua ở đâu (cửa hàng, sàn thương mại…), tuỳ chọn" className="w-full" />
+            <textarea name="body" maxLength={4000} defaultValue={mine?.body ?? ''} placeholder="Kinh nghiệm dùng: độ tan, mùi, cảm giác trên da, lô hàng… (tuỳ chọn)" className="mt-s w-full" />
+            <p className="muted small m-s">Không quảng cáo hay để thông tin liên hệ bán hàng. Điều hành viên có thể ẩn đánh giá vi phạm.</p>
             <button className="btn small" type="submit">{mine ? 'Lưu thay đổi' : 'Gửi đánh giá'}</button>
           </form>
         ) : (
@@ -435,7 +435,7 @@ export default async function IngredientPage({ params }: { params: Promise<Param
                   <input type="hidden" name="ingredient_id" value={id} />
                   <input type="hidden" name="id" value={r.id} />
                   <input type="hidden" name="status" value={r.status === 'hidden' ? 'visible' : 'hidden'} />
-                  <input name="note" placeholder="Lý do (tuỳ chọn)" style={{ width: 160 }} />
+                  <input name="note" placeholder="Lý do (tuỳ chọn)" className="input-m" />
                   <button className="btn secondary small" type="submit">{r.status === 'hidden' ? 'Hiện lại' : 'Ẩn'}</button>
                 </form>
               )}

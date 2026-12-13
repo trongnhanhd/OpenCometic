@@ -73,15 +73,12 @@ export default async function AdminRequests({ searchParams }: { searchParams: Pr
         ))}
       </p>
       {error && <p className="error">{error.message}</p>}
-      {rows.length === 0 && <p className="muted">Không có yêu cầu nào.</p>}
+      {rows.length === 0 && <p className="empty-state">Không có yêu cầu nào.</p>}
 
       {rows.map((q) => (
-        <section key={q.id} id={`y-${q.id}`} className="card" style={{ marginBottom: '1rem' }}>
-          <h2 style={{ marginTop: 0 }}>
-            <Link href={`/exclusive/${q.id}`}>{q.product_form}</Link>{' '}
-            <span className="badge">{label(REQUEST_TYPE, q.request_type)}</span>{' '}
-            <span className="badge">{label(REQUEST_STATUS, q.status)}</span>
-          </h2>
+        <section key={q.id} id={`y-${q.id}`} className="card admin-item req-admin">
+          <div className="chips"><span className="chip">{label(REQUEST_TYPE, q.request_type)}</span><span className={`chip ${q.status === 'cancelled' ? 'danger' : q.status === 'quoted' ? 'ai' : 'mint'}`}>{label(REQUEST_STATUS, q.status)}</span></div>
+          <h2 className="admin-item-title"><Link href={`/exclusive/${q.id}`}>{q.product_form}</Link></h2>
           <p className="muted small">
             {q.member?.display_name ?? 'Thành viên'} · mã {q.payment_code} · gửi {new Date(q.created_at).toLocaleString('vi-VN')}
             {SHIPS(q.request_type) && <> · {q.size_label} × {q.quantity}</>}
@@ -95,13 +92,13 @@ export default async function AdminRequests({ searchParams }: { searchParams: Pr
             <RequestProfile q={q} />
           </details>
 
-          <div style={{ display: 'grid', gap: '0.6rem', marginTop: '0.8rem' }}>
+          <div className="req-admin-actions">
             {(q.status === 'submitted' || q.status === 'quoted') && (
               <form action={updateRequest} className="row">
                 <input type="hidden" name="id" value={q.id} />
                 <input type="hidden" name="action" value="quote" />
-                <input name="price" inputMode="numeric" required placeholder="Giá (VNĐ)" defaultValue={q.price_vnd ?? ''} style={{ width: 140 }} />
-                <input name="note" placeholder="Ghi chú cho thành viên (dung tích, thời gian giao…)" defaultValue={q.staff_note ?? ''} style={{ flex: 1, minWidth: 220 }} />
+                <input name="price" inputMode="numeric" required placeholder="Giá (VNĐ)" defaultValue={q.price_vnd ?? ''} className="input-m" />
+                <input name="note" placeholder="Ghi chú cho thành viên (dung tích, thời gian giao…)" defaultValue={q.staff_note ?? ''} className="grow-input" />
                 <button className="btn small" type="submit">{q.status === 'quoted' ? 'Cập nhật báo giá' : 'Báo giá'}</button>
               </form>
             )}
@@ -115,7 +112,7 @@ export default async function AdminRequests({ searchParams }: { searchParams: Pr
               <>
                 {q.status === 'paid' && <div className="row"><Action id={q.id} action="start" label="Bắt đầu thiết kế" /></div>}
                 {q.recipe ? (
-                  <p className="small" style={{ margin: 0 }}>
+                  <p className="small m-0">
                     Công thức: <Link href={`/recipes/${q.recipe.slug}`}>{q.recipe.title_vi}</Link> ({label(RECIPE_STATUS, q.recipe.status)}).
                     {q.recipe.status !== 'published' && ' Gửi duyệt và nhờ một điều hành viên khác xuất bản (sau khi duyệt cảnh báo) rồi mới giao được.'}
                   </p>
@@ -137,7 +134,7 @@ export default async function AdminRequests({ searchParams }: { searchParams: Pr
                   <form action={updateRequest} className="row">
                     <input type="hidden" name="id" value={q.id} />
                     <input type="hidden" name="action" value="ship" />
-                    <input name="note" placeholder="Mã vận đơn (GHN, GHTK, Viettel Post…)" style={{ flex: 1, minWidth: 220 }} />
+                    <input name="note" placeholder="Mã vận đơn (GHN, GHTK, Viettel Post…)" className="grow-input" />
                     <button className="btn small" type="submit">{q.request_type === 'kit' ? 'Đã gửi bộ nguyên liệu' : 'Đã gửi sản phẩm'}</button>
                     <span className="muted small">Giao tới {q.ship_name} · {q.ship_phone} · {q.ship_address}</span>
                   </form>
@@ -145,11 +142,11 @@ export default async function AdminRequests({ searchParams }: { searchParams: Pr
               </>
             )}
             {q.recipe && q.request_type !== 'product' && ['paid', 'in_progress', 'shipped', 'delivered'].includes(q.status) && (
-              <form action={updateRequest} style={{ display: 'grid', gap: '0.4rem' }}>
+              <form action={updateRequest} className="stack-form">
                 <input type="hidden" name="id" value={q.id} />
                 <input type="hidden" name="action" value="design_notes" />
                 <label className="small">Ghi chú thiết kế (người đặt thấy khi nhận): vì sao chọn từng thành phần, tỷ lệ, cách điều chỉnh
-                  <textarea name="note" maxLength={5000} rows={3} defaultValue={q.design_notes ?? ''} style={{ width: '100%' }} />
+                  <textarea name="note" maxLength={5000} rows={3} defaultValue={q.design_notes ?? ''} className="w-full" />
                 </label>
                 <div><button className="btn secondary small" type="submit">Lưu ghi chú thiết kế</button></div>
               </form>
@@ -164,7 +161,7 @@ export default async function AdminRequests({ searchParams }: { searchParams: Pr
               <form action={updateRequest} className="row">
                 <input type="hidden" name="id" value={q.id} />
                 <input type="hidden" name="action" value="cancel" />
-                <input name="note" placeholder="Lý do huỷ (thành viên thấy được)" style={{ flex: 1, minWidth: 220 }} />
+                <input name="note" placeholder="Lý do huỷ (thành viên thấy được)" className="grow-input" />
                 <button className="btn secondary small" type="submit">Huỷ yêu cầu</button>
                 {(q.status === 'paid' || q.status === 'in_progress') && <span className="muted small">Nhớ hoàn tiền thủ công cho thành viên.</span>}
               </form>
