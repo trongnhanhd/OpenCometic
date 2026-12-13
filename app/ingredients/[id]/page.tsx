@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { formatVnd } from '@/lib/labels'
+import { PRICE_STAT_SELECT, fmtDay, fmtGram, per100g, type PriceStat } from '@/lib/suppliers'
 import Icon from '@/components/Icon'
 import UserLink from '@/components/UserLink'
 import { notFound } from 'next/navigation'
@@ -101,15 +103,21 @@ export default async function IngredientPage({ params }: { params: Promise<Param
   const traits = (traitRow ?? null) as { traits: string[]; comedogenic: number | null } | null
   const guide = (guideData ?? null) as Guide | null
   const ranges = (rangeData ?? []) as Range[]
-  const { data: sellerRows } = await supabase
-    .from('supplier_ingredients')
-    .select('supplier:suppliers(id, name, city, ships_nationwide, status)')
-    .eq('ingredient_id', id)
-    .limit(50)
+  const [{ data: sellerRows }, { data: priceStatRows }] = await Promise.all([
+    supabase.from('supplier_ingredients').select('supplier:suppliers(id, name, city, ships_nationwide, status)').eq('ingredient_id', id).limit(50),
+    supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).eq('ingredient_id', id),
+  ])
+  const priceOf = new Map(((priceStatRows ?? []) as PriceStat[]).map((x) => [x.supplier_id, x]))
   const sellers = ((sellerRows ?? []) as unknown as { supplier: { id: number; name: string; city: string | null; ships_nationwide: boolean; status: string } | null }[])
     .map((r) => r.supplier)
     .filter((x): x is NonNullable<typeof x> => !!x && x.status === 'visible')
-    .sort((a, b) => a.name.localeCompare(b.name, 'vi'))
+    .sort((a, b) => {
+      const pa = priceOf.get(a.id), pb = priceOf.get(b.id)
+      if (pa && pb) return Number(pa.median_vnd_per_g) - Number(pb.median_vnd_per_g)
+      if (pa || pb) return pa ? -1 : 1
+      return a.name.localeCompare(b.name, 'vi')
+    })
+  const cheapest = sellers.find((x) => priceOf.has(x.id))
   const warnings = (warnData ?? []) as Warning[]
   const shownWarnings = isStaff ? warnings : warnings.filter((w) => w.status === 'approved' || (w.severity === 'danger' && w.status !== 'rejected'))
   const usedIn = [
@@ -348,18 +356,40 @@ export default async function IngredientPage({ params }: { params: Promise<Param
       </section>
 
       <section id="noi-mua">
-        <h2>Nơi mua</h2>
+        <div className="section-head"><h2>Nơi mua</h2>{sellers.length > 0 && <span className="count-pill">{sellers.length} cửa hàng</span>}</div>
         {sellers.length === 0 ? (
           <p className="muted small">Chưa có cửa hàng nào được ghi là bán nguyên liệu này. <Link href="/suppliers">Xem danh bạ cửa hàng</Link> và thêm nếu bạn biết.</p>
         ) : (
-          <ul className="small">
-            {sellers.map((x) => (
-              <li key={x.id}>
-                <Link href={`/suppliers/${x.id}`}>{x.name}</Link>
-                <span className="muted">{[x.city, x.ships_nationwide ? 'giao toàn quốc' : null].filter(Boolean).map((t) => ` · ${t}`).join('')}</span>
-              </li>
-            ))}
-          </ul>
+          <>
+            {cheapest && (
+              <p className="status-card on small">
+                <Icon name="payments" />
+                <span>Rẻ nhất hiện tại: <strong>{cheapest.name}</strong>, khoảng <strong className="mono-num">{per100g(priceOf.get(cheapest.id)!.median_vnd_per_g)}</strong> cho 100 g.</span>
+              </p>
+            )}
+            <div className="table-wrap data-table">
+              <table className="price-table">
+                <thead><tr><th>Cửa hàng</th><th className="num">Giá / 100 g</th><th className="num">Gói gần nhất</th><th>Cập nhật</th></tr></thead>
+                <tbody>
+                  {sellers.map((x) => {
+                    const st = priceOf.get(x.id)
+                    return (
+                      <tr key={x.id}>
+                        <td>
+                          <Link className="row-title" href={`/suppliers/${x.id}`}>{x.name}</Link>
+                          <div className="row-sub">{[x.city, x.ships_nationwide ? 'giao toàn quốc' : null].filter(Boolean).join(' · ')}</div>
+                        </td>
+                        <td className="num">{st ? <><strong className="mono-num">{per100g(st.median_vnd_per_g)}</strong><div className="row-sub">{st.reports} báo giá</div></> : <Link className="small" href={`/suppliers/${x.id}#nguyen-lieu`}>Báo giá</Link>}</td>
+                        <td className="num">{st ? <><span className="mono-num">{formatVnd(st.last_price_vnd)}</span><div className="row-sub">{fmtGram(st.last_pack_g)}</div></> : '–'}</td>
+                        <td className="muted small">{st ? fmtDay(st.last_reported_on) : ''}</td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <p className="small muted">Giá do thành viên báo trên trang từng cửa hàng, tính trung vị trong 12 tháng qua.</p>
+          </>
         )}
       </section>
 

@@ -31,3 +31,26 @@ export const host = (url: string) => {
     return url
   }
 }
+
+/** Thống kê giá công khai của một cặp cửa hàng – nguyên liệu (view supplier_price_stats) */
+export type PriceStat = {
+  supplier_id: number
+  ingredient_id: string
+  reports: number
+  median_vnd_per_g: number
+  min_vnd_per_g: number
+  last_pack_g: number
+  last_price_vnd: number
+  last_reported_on: string
+}
+export const PRICE_STAT_SELECT = 'supplier_id, ingredient_id, reports, median_vnd_per_g, min_vnd_per_g, last_pack_g, last_price_vnd, last_reported_on'
+
+/** Giá cho 100 g, làm tròn nghìn đồng khi lớn */
+export function per100g(vndPerG: number | string | null | undefined) {
+  if (vndPerG == null) return '–'
+  const v = Number(vndPerG) * 100
+  const r = v >= 10000 ? Math.round(v / 1000) * 1000 : Math.round(v / 100) * 100
+  return r.toLocaleString('vi-VN') + ' đ'
+}
+export const fmtGram = (g: number | string) => `${Number(g).toLocaleString('vi-VN')} g`
+export const fmtDay = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('vi-VN', { timeZone: 'UTC' })

@@ -1341,3 +1341,22 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 :is(:root[data-theme='dark'], :root.auto-dark) :is(.fit-verdict, .chip, .fit-big).fit-high { color: #7fd8a0; }
 :is(:root[data-theme='dark'], :root.auto-dark) :is(.fit-verdict, .chip, .fit-big).fit-good { color: #a8d98a; }
 :is(:root[data-theme='dark'], :root.auto-dark) :is(.fit-verdict, .chip, .fit-big).fit-mid { color: #f0c94a; }
+
+/* Giá theo cửa hàng và trang đi chợ */
+.price-table td { vertical-align: top; }
+.price-actions { width: 1%; }
+.price-actions-inner { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: flex-end; align-items: center; min-width: 6.5rem; }
+.price-table .row-sub { font-family: var(--font-body); }
+.layout-side + .hero-stats, .hero-stats + .layout-side { margin-top: 1.5rem; }
+.price-pop { position: relative; }
+.price-pop > summary { list-style: none; cursor: pointer; }
+.price-pop > summary::-webkit-details-marker { display: none; }
+.price-pop[open] > .pop-form { position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 20; width: min(26rem, 80vw); text-align: left; white-space: normal; box-shadow: 0 12px 32px rgba(0,0,0,0.14); display: grid; gap: 0.7rem; }
+.staff-prices { list-style: none; margin: 0; }
+.staff-prices li + li { border-top: 1px solid var(--line); padding-top: 0.4rem; }
+.shop-batch { align-items: center; margin-top: 0.8rem; }
+.inline-field { display: inline-flex; }
+.shop-table tr.is-have td { opacity: 0.55; }
+.shop-cover li { align-items: flex-start; }
+.shop-cover .usage-bar { margin-top: 0.4rem; height: 6px; }
+.hero-stats dd small { font-size: 0.6em; color: var(--muted); }
