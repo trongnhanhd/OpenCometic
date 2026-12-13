@@ -1,0 +1,179 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import Icon from '@/components/Icon'
+import { getViewer } from '@/lib/supabase/server'
+import { loadRecipe } from '@/lib/recipes'
+import { formatVnd } from '@/lib/labels'
+import { PRICE_STAT_SELECT, fmtGram, per100g, type PriceStat } from '@/lib/suppliers'
+
+export const dynamic = 'force-dynamic'
+export const metadata: Metadata = { title: 'Đi chợ nguyên liệu', robots: { index: false } }
+
+type Shop = { id: number; name: string; city: string | null; ships_nationwide: boolean }
+
+const roundVnd = (n: number) => Math.round(n / 100) * 100
+
+export default async function ShoppingPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ g?: string }> }) {
+  const { slug } = await params
+  const sp = await searchParams
+  const { supabase, user, isPremium, isStaff } = await getViewer()
+  const r = await loadRecipe(supabase, slug)
+  if (!r) notFound()
+  const locked = r.visibility === 'premium' && !isPremium && !isStaff && r.author_id !== user?.id
+  const gRaw = Number(String(sp.g ?? '').replace(',', '.'))
+  const batch = Number.isFinite(gRaw) && gRaw >= 1 && gRaw <= 100000 ? gRaw : r.default_batch_g
+
+  const crumbs = (
+    <nav className="crumbs small" aria-label="Đường dẫn">
+      <Link href="/">Công thức</Link><span aria-hidden="true">/</span><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link><span aria-hidden="true">/</span><span>Đi chợ</span>
+    </nav>
+  )
+  if (locked) {
+    return (
+      <article>
+        {crumbs}
+        <header className="page-head"><h1>Đi chợ nguyên liệu</h1></header>
+        <div className="card paywall">
+          <strong>Danh sách mua cho công thức premium dành cho thành viên premium.</strong>
+          <p className="small">Đăng ký để xem tỷ lệ chi tiết, danh sách nguyên liệu cần mua và ước tính chi phí theo cửa hàng.</p>
+          <Link className="btn pill" href="/premium#goi">Đăng ký premium</Link>
+        </div>
+      </article>
+    )
+  }
+
+  const items = r.phases.flatMap((p) => p.items.map((i) => ({ ...i, phase: p.code, grams: (Number(i.percentage) * batch) / 100 })))
+  const ids = [...new Set(items.map((i) => i.ingredient.id))]
+  const [{ data: statRows }, { data: carryRows }, { data: pantryRows }] = await Promise.all([
+    supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', ids),
+    supabase.from('supplier_ingredients').select('ingredient_id, supplier:suppliers(id, name, city, ships_nationwide, status)').in('ingredient_id', ids),
+    user ? supabase.from('my_pantry').select('ingredient_id').in('ingredient_id', ids) : Promise.resolve({ data: [] }),
+  ])
+  const stats = (statRows ?? []) as PriceStat[]
+  const carries = ((carryRows ?? []) as unknown as { ingredient_id: string; supplier: (Shop & { status: string }) | null }[])
+    .filter((c) => c.supplier && c.supplier.status === 'visible')
+  const shops = new Map<number, Shop>()
+  for (const c of carries) shops.set(c.supplier!.id, c.supplier!)
+  const have = new Set(((pantryRows ?? []) as { ingredient_id: string }[]).map((p) => p.ingredient_id))
+
+  // Giá tốt nhất cho từng nguyên liệu
+  const best = new Map<string, PriceStat>()
+  for (const s of stats) {
+    const cur = best.get(s.ingredient_id)
+    if (!cur || Number(s.median_vnd_per_g) < Number(cur.median_vnd_per_g)) best.set(s.ingredient_id, s)
+  }
+  const sellerCount = new Map<string, number>()
+  for (const c of carries) sellerCount.set(c.ingredient_id, (sellerCount.get(c.ingredient_id) ?? 0) + 1)
+
+  const rows = items.map((i) => {
+    const b = best.get(i.ingredient.id)
+    return { ...i, best: b, cost: b ? Number(b.median_vnd_per_g) * i.grams : null, have: have.has(i.ingredient.id), sellers: sellerCount.get(i.ingredient.id) ?? 0 }
+  })
+  const toBuy = rows.filter((x) => !x.have)
+  const priced = toBuy.filter((x) => x.cost != null)
+  const total = priced.reduce((n, x) => n + x.cost!, 0)
+  const packTotal = priced.reduce((n, x) => n + Number(x.best!.last_price_vnd), 0)
+
+  // Mua ở ít chỗ nhất: cửa hàng có nhiều nguyên liệu cần mua nhất
+  const need = new Set(toBuy.map((x) => x.ingredient.id))
+  const coverage = [...shops.values()].map((s) => {
+    const got = new Set(carries.filter((c) => c.supplier!.id === s.id && need.has(c.ingredient_id)).map((c) => c.ingredient_id))
+    const cost = toBuy.filter((x) => got.has(x.ingredient.id)).reduce((n, x) => {
+      const st = stats.find((y) => y.supplier_id === s.id && y.ingredient_id === x.ingredient.id)
+      return st ? n + Number(st.median_vnd_per_g) * x.grams : n
+    }, 0)
+    return { ...s, n: got.size, cost }
+  }).filter((s) => s.n > 0).sort((a, b) => b.n - a.n || a.cost - b.cost).slice(0, 5)
+  const shopName = (id: number) => shops.get(id)?.name ?? `Cửa hàng ${id}`
+
+  return (
+    <article>
+      {crumbs}
+      <header className="page-head">
+        <h1>Đi chợ nguyên liệu</h1>
+        <p className="lead">Danh sách cần mua cho mẻ <strong>{fmtGram(batch)}</strong> “{r.title_vi}”, kèm cửa hàng có giá tốt nhất theo báo giá của cộng đồng.</p>
+        <form method="get" className="chips shop-batch" aria-label="Khối lượng mẻ">
+          {[50, 100, 250, 500].map((g) => (
+            <Link key={g} className={`chip big${batch === g ? ' active' : ''}`} href={`/recipes/${r.slug}/mua?g=${g}`}>{g} g</Link>
+          ))}
+          <label className="field inline-field"><span className="sr-only">Khối lượng khác (g)</span><input name="g" inputMode="decimal" defaultValue={[50, 100, 250, 500].includes(batch) ? '' : batch} placeholder="Khác (g)" className="input-xs" /></label>
+          <button className="btn secondary pill small-btn" type="submit">Tính</button>
+        </form>
+      </header>
+
+      <dl className="hero-stats">
+        <div><dt>Cần mua</dt><dd>{toBuy.length}<small> / {rows.length}</small></dd></div>
+        <div><dt>Chi phí theo lượng dùng</dt><dd className="mono-num">{priced.length ? formatVnd(roundVnd(total)) : '–'}</dd></div>
+        <div><dt>Nếu mua mỗi thứ một gói</dt><dd className="mono-num">{priced.length ? formatVnd(packTotal) : '–'}</dd></div>
+        <div><dt>Chưa có giá</dt><dd>{toBuy.length - priced.length}</dd></div>
+      </dl>
+
+      <div className="layout-side">
+        <section>
+          <div className="section-head"><h2>Danh sách mua</h2>{user && have.size > 0 && <span className="count-pill">{have.size} đã có trong tủ</span>}</div>
+          <div className="table-wrap data-table">
+            <table className="shop-table">
+              <thead><tr><th className="phase-col">Pha</th><th>Nguyên liệu</th><th className="num">Cần</th><th>Mua ở đâu rẻ nhất</th><th className="num">Chi phí</th></tr></thead>
+              <tbody>
+                {rows.map((x) => (
+                  <tr key={x.id} className={x.have ? 'is-have' : undefined}>
+                    <td className="phase-col"><span className={`phase-badge p-${x.phase.toLowerCase()}`}>{x.phase}</span></td>
+                    <td>
+                      <Link className="row-title" href={`/ingredients/${x.ingredient.id}#noi-mua`}>{x.ingredient.name_vi}</Link>
+                      <div className="row-sub">{x.ingredient.inci_name}{x.have && <> · <strong>đã có trong tủ</strong></>}</div>
+                    </td>
+                    <td className="num mono-num">{x.grams < 1 ? x.grams.toFixed(2) : x.grams < 10 ? x.grams.toFixed(1) : Math.round(x.grams)} g</td>
+                    <td>
+                      {x.best ? (
+                        <>
+                          <Link href={`/suppliers/${x.best.supplier_id}`}>{shopName(x.best.supplier_id)}</Link>
+                          <div className="row-sub">{per100g(x.best.median_vnd_per_g)} / 100 g · gói {fmtGram(x.best.last_pack_g)} {formatVnd(x.best.last_price_vnd)}</div>
+                        </>
+                      ) : x.sellers > 0 ? (
+                        <span className="small">{x.sellers} cửa hàng có bán, <Link href={`/ingredients/${x.ingredient.id}#noi-mua`}>chưa có giá</Link></span>
+                      ) : (
+                        <span className="small muted">Chưa có nơi bán trong danh bạ</span>
+                      )}
+                    </td>
+                    <td className="num mono-num">{x.have ? <span className="muted">–</span> : x.cost != null ? formatVnd(Math.max(100, roundVnd(x.cost))) : '–'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="small muted">
+            Chi phí tính theo trung vị giá mỗi gam ở cửa hàng rẻ nhất, chưa gồm phí giao hàng. Nước cất và nguyên liệu phổ thông có thể mua ở hiệu thuốc.
+            {user ? <> Đánh dấu nguyên liệu đã có trong <Link href="/my/pantry">tủ nguyên liệu</Link> để bỏ khỏi danh sách.</> : <> <Link href={`/login?next=/recipes/${r.slug}/mua`}>Đăng nhập</Link> để bỏ qua nguyên liệu đã có trong tủ.</>}
+          </p>
+        </section>
+
+        <aside>
+          <div className="card side-panel">
+            <h2 className="aside-title"><Icon name="storefront" /> Mua ở ít chỗ nhất</h2>
+            {coverage.length === 0 ? (
+              <p className="small muted m-0">Chưa có cửa hàng nào trong danh bạ bán các nguyên liệu này. <Link href="/suppliers">Thêm cửa hàng bạn biết</Link>.</p>
+            ) : (
+              <ol className="rank-list shop-cover">
+                {coverage.map((s, i) => (
+                  <li key={s.id}>
+                    <span className="rank-no">{i + 1}</span>
+                    <div>
+                      <Link className="row-title" href={`/suppliers/${s.id}`}>{s.name}</Link>
+                      <div className="row-sub">Có {s.n}/{need.size} thứ cần mua{s.cost > 0 && <> · ≈ {formatVnd(roundVnd(s.cost))}</>}{s.ships_nationwide ? ' · giao toàn quốc' : s.city ? ` · ${s.city}` : ''}</div>
+                      <span className="usage-bar" aria-hidden="true"><span style={{ width: `${Math.round((s.n / Math.max(1, need.size)) * 100)}%` }} /></span>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
+          <div className="card side-panel tonal small">
+            <h2 className="aside-title"><Icon name="payments" /> Giúp giá chính xác hơn</h2>
+            <p className="m-0">Bạn vừa mua nguyên liệu? Vào trang cửa hàng, bấm <strong>Báo giá</strong> ở dòng nguyên liệu. Mỗi báo giá giúp người sau ước tính chi phí đúng hơn.</p>
+          </div>
+        </aside>
+      </div>
+    </article>
+  )
+}

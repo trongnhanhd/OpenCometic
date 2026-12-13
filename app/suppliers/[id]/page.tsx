@@ -7,8 +7,9 @@ import Icon from '@/components/Icon'
 import UserLink from '@/components/UserLink'
 import { fmtTime, initials } from '@/lib/forum'
 import { stars } from '@/lib/ingredients'
-import { SUPPLIER_SELECT, SUPPLIER_STATUS, host, type Supplier } from '@/lib/suppliers'
-import { addSupplierIngredient, deleteSupplierReview, hideSupplierReview, moderateSupplier, removeSupplierIngredient, saveSupplierReview } from '../actions'
+import { PRICE_STAT_SELECT, SUPPLIER_SELECT, SUPPLIER_STATUS, fmtDay, fmtGram, host, per100g, type PriceStat, type Supplier } from '@/lib/suppliers'
+import { formatVnd } from '@/lib/labels'
+import { addSupplierIngredient, deleteSupplierPrice, deleteSupplierReview, hideSupplierPrice, hideSupplierReview, moderateSupplier, removeSupplierIngredient, saveSupplierPrice, saveSupplierReview } from '../actions'
 
 export const dynamic = 'force-dynamic'
 
@@ -36,11 +37,17 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
   const { data } = await supabase.from('suppliers').select(SUPPLIER_SELECT).eq('id', id).maybeSingle()
   const s = data as Supplier | null
   if (!s) notFound()
-  const [{ data: ingRows }, { data: reviewRows }, { data: allIngs }] = await Promise.all([
+  const [{ data: ingRows }, { data: reviewRows }, { data: allIngs }, { data: statRows }, { data: priceRows }] = await Promise.all([
     supabase.from('supplier_ingredients').select('ingredient_id, added_by, ingredient:ingredients(name_vi, inci_name)').eq('supplier_id', s.id),
     supabase.from('supplier_reviews').select('user_id, stars, body, status, updated_at, author:profiles(display_name)').eq('supplier_id', s.id).order('updated_at', { ascending: false }),
     user && s.status === 'visible' ? supabase.from('ingredients').select('id, name_vi, inci_name').order('name_vi').limit(1000) : Promise.resolve({ data: [] }),
+    supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).eq('supplier_id', s.id),
+    user ? supabase.from('supplier_prices').select('ingredient_id, user_id, price_vnd, pack_g, note, status, reported_on').eq('supplier_id', s.id) : Promise.resolve({ data: [] }),
   ])
+  const statOf = new Map(((statRows ?? []) as PriceStat[]).map((x) => [x.ingredient_id, x]))
+  type PriceRow = { ingredient_id: string; user_id: string; price_vnd: number; pack_g: number; note: string | null; status: string; reported_on: string }
+  const prices = (priceRows ?? []) as PriceRow[]
+  const myPrice = new Map(prices.filter((p) => p.user_id === user?.id).map((p) => [p.ingredient_id, p]))
   const ings = ((ingRows ?? []) as unknown as { ingredient_id: string; added_by: string | null; ingredient: { name_vi: string; inci_name: string } | null }[])
     .sort((a, b) => (a.ingredient?.name_vi ?? '').localeCompare(b.ingredient?.name_vi ?? '', 'vi'))
   const reviews = (reviewRows ?? []) as unknown as Review[]
@@ -79,20 +86,81 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
         <section className="detail-section">
           <div className="section-head"><h2 id="nguyen-lieu">Nguyên liệu có bán</h2><span className="count-pill">{ings.length}</span></div>
           {ings.length === 0 && <p className="muted">Chưa ai ghi nguyên liệu cho cửa hàng này.</p>}
-          <ul className="chips ing-chips">
-            {ings.map((i) => (
-              <li key={i.ingredient_id} className="chip big">
-                <Link href={`/ingredients/${i.ingredient_id}`}>{i.ingredient?.name_vi ?? i.ingredient_id}</Link>
-                {user && (i.added_by === user.id || isStaff) && (
-                  <form action={removeSupplierIngredient} className="inline">
-                    <input type="hidden" name="supplier_id" value={s.id} />
-                    <input type="hidden" name="ingredient_id" value={i.ingredient_id} />
-                    {' '}<button className="linkish small chip-x" type="submit" aria-label={`Gỡ ${i.ingredient?.name_vi ?? ''}`}>×</button>
-                  </form>
-                )}
-              </li>
-            ))}
-          </ul>
+          {ings.length > 0 && (
+            <div className="table-wrap data-table">
+              <table className="price-table">
+                <thead><tr><th>Nguyên liệu</th><th className="num">Giá / 100 g</th><th className="num">Gói gần nhất</th><th>Cập nhật</th><th><span className="sr-only">Thao tác</span></th></tr></thead>
+                <tbody>
+                  {ings.map((i) => {
+                    const st = statOf.get(i.ingredient_id)
+                    const mineP = myPrice.get(i.ingredient_id)
+                    const staffRows = isStaff ? prices.filter((p) => p.ingredient_id === i.ingredient_id) : []
+                    return (
+                      <tr key={i.ingredient_id}>
+                        <td>
+                          <Link className="row-title" href={`/ingredients/${i.ingredient_id}`}>{i.ingredient?.name_vi ?? i.ingredient_id}</Link>
+                          <div className="row-sub">{i.ingredient?.inci_name}</div>
+                        </td>
+                        <td className="num">
+                          {st ? <><strong className="mono-num">{per100g(st.median_vnd_per_g)}</strong><div className="row-sub">{st.reports} báo giá{st.reports > 1 && <>, thấp nhất {per100g(st.min_vnd_per_g)}</>}</div></> : <span className="muted">Chưa có giá</span>}
+                        </td>
+                        <td className="num">{st ? <><span className="mono-num">{formatVnd(st.last_price_vnd)}</span><div className="row-sub">{fmtGram(st.last_pack_g)}</div></> : '–'}</td>
+                        <td className="muted small">{st ? fmtDay(st.last_reported_on) : ''}</td>
+                        <td className="price-actions"><div className="price-actions-inner">
+                          {user && s.status === 'visible' && (
+                            <details className="price-pop">
+                              <summary className="btn secondary pill small-btn">{mineP ? 'Sửa giá' : 'Báo giá'}</summary>
+                              <form action={saveSupplierPrice} className="card pop-form price-form">
+                                <input type="hidden" name="supplier_id" value={s.id} />
+                                <input type="hidden" name="ingredient_id" value={i.ingredient_id} />
+                                <div className="form-row">
+                                  <label className="field"><span>Giá gói (đ)</span><input name="price_vnd" inputMode="numeric" required defaultValue={mineP?.price_vnd ?? ''} placeholder="ví dụ 85000" /></label>
+                                  <label className="field"><span>Khối lượng gói (g)</span><input name="pack_g" inputMode="decimal" required defaultValue={mineP?.pack_g ?? ''} placeholder="ví dụ 100" /></label>
+                                </div>
+                                <label className="field"><span>Ghi chú <span className="muted">(tuỳ chọn)</span></span><input name="note" maxLength={200} defaultValue={mineP?.note ?? ''} placeholder="Loại, xuất xứ, có COA không…" /></label>
+                                <div className="form-foot">
+                                  {mineP && <button className="btn secondary pill small-btn danger-btn" type="submit" formAction={deleteSupplierPrice}>Xoá giá của tôi</button>}
+                                  <button className="btn pill small-btn" type="submit">Lưu giá</button>
+                                </div>
+                                <p className="small muted m-0">Giá bạn thấy gần đây. Mỗi người một giá cho mỗi nguyên liệu, báo lại sẽ thay bản cũ.</p>
+                              </form>
+                            </details>
+                          )}
+                          {user && (i.added_by === user.id || isStaff) && (
+                            <form action={removeSupplierIngredient} className="inline">
+                              <input type="hidden" name="supplier_id" value={s.id} />
+                              <input type="hidden" name="ingredient_id" value={i.ingredient_id} />
+                              <button className="icon-btn small" type="submit" aria-label={`Gỡ ${i.ingredient?.name_vi ?? ''} khỏi cửa hàng`} title="Gỡ khỏi cửa hàng"><Icon name="delete" /></button>
+                            </form>
+                          )}
+                          {staffRows.length > 0 && (
+                            <details className="price-pop">
+                              <summary className="small linkish">{staffRows.length} báo giá</summary>
+                              <ul className="card pop-form staff-prices small">
+                                {staffRows.map((p) => (
+                                  <li key={p.user_id}>
+                                    <span className="mono-num">{formatVnd(p.price_vnd)} / {fmtGram(p.pack_g)}</span> · <UserLink id={p.user_id} name={null} /> · {fmtDay(p.reported_on)}
+                                    {p.status === 'hidden' && <span className="chip danger ml-s">Đã ẩn</span>}
+                                    <form action={hideSupplierPrice} className="inline">
+                                      <input type="hidden" name="supplier_id" value={s.id} />
+                                      <input type="hidden" name="ingredient_id" value={i.ingredient_id} />
+                                      <input type="hidden" name="user_id" value={p.user_id} />
+                                      {' '}<button className="linkish" type="submit" name="status" value={p.status === 'hidden' ? 'visible' : 'hidden'}>{p.status === 'hidden' ? 'Hiện lại' : 'Ẩn'}</button>
+                                    </form>
+                                  </li>
+                                ))}
+                              </ul>
+                            </details>
+                          )}
+                        </div></td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+          <p className="small muted">Giá do thành viên báo, tính trung vị trên các báo giá trong 12 tháng qua. Giá thực tế có thể đã đổi.</p>
           {user && s.status === 'visible' && options.length > 0 && (
             <form action={addSupplierIngredient} className="inline-add">
               <input type="hidden" name="supplier_id" value={s.id} />

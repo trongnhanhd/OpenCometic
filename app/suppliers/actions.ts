@@ -86,3 +86,34 @@ export async function moderateSupplier(form: FormData) {
   const back = str(form, 'back') === 'detail' ? `/suppliers/${id}` : '/admin/suppliers'
   await done(back, error ? 'err' : 'ok', error ? error.message : 'Đã cập nhật cửa hàng.')
 }
+
+export async function saveSupplierPrice(form: FormData) {
+  const id = Number(str(form, 'supplier_id'))
+  const back = str(form, 'back') === 'ingredient' ? `/ingredients/${str(form, 'ingredient_id')}#noi-mua` : `/suppliers/${id}#nguyen-lieu`
+  const { supabase } = await signedIn(back)
+  const price = Math.round(Number(str(form, 'price_vnd').replace(/[.\s]/g, '').replace(',', '.')))
+  const pack = Number(str(form, 'pack_g').replace(',', '.'))
+  if (!(price >= 1000 && price <= 100_000_000)) await done(back, 'err', 'Giá gói từ 1.000 đ đến 100 triệu đ.')
+  if (!(pack > 0 && pack <= 100_000)) await done(back, 'err', 'Khối lượng gói từ 0 đến 100.000 g.')
+  const { error } = await supabase.from('supplier_prices').upsert(
+    { supplier_id: id, ingredient_id: str(form, 'ingredient_id'), price_vnd: price, pack_g: pack, note: str(form, 'note').slice(0, 200) || null },
+    { onConflict: 'supplier_id,ingredient_id,user_id' },
+  )
+  revalidatePath(`/ingredients/${str(form, 'ingredient_id')}`)
+  await done(back, error ? 'err' : 'ok', error ? error.message : 'Đã lưu báo giá. Cảm ơn bạn!')
+}
+
+export async function deleteSupplierPrice(form: FormData) {
+  const id = Number(str(form, 'supplier_id'))
+  const { supabase, uid } = await signedIn(`/suppliers/${id}`)
+  const { error } = await supabase.from('supplier_prices').delete().eq('supplier_id', id).eq('ingredient_id', str(form, 'ingredient_id')).eq('user_id', uid)
+  await done(`/suppliers/${id}#nguyen-lieu`, error ? 'err' : 'ok', error ? error.message : 'Đã xoá báo giá của bạn.')
+}
+
+export async function hideSupplierPrice(form: FormData) {
+  const id = Number(str(form, 'supplier_id'))
+  const { supabase } = await signedIn(`/suppliers/${id}`)
+  const { error } = await supabase.from('supplier_prices').update({ status: str(form, 'status') === 'visible' ? 'visible' : 'hidden' })
+    .eq('supplier_id', id).eq('ingredient_id', str(form, 'ingredient_id')).eq('user_id', str(form, 'user_id'))
+  await done(`/suppliers/${id}#nguyen-lieu`, error ? 'err' : 'ok', error ? error.message : 'Đã cập nhật báo giá.')
+}
