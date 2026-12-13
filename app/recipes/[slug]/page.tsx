@@ -188,6 +188,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const ext = (extStats ?? null) as ReviewSummary | null
 
   const flow = buildFlow(r)
+  const myKit = user ? new Set(((await supabase.from('user_equipment').select('equipment_id')).data ?? []).map((x) => x.equipment_id as string)) : null
+  const kitMissing = myKit && myKit.size ? r.equipment.filter((e) => !myKit.has(e.id)) : []
   const tempProf = tempProfile(flow)
   const procNotes = checkProcess({
     phases: r.phases.map((p) => ({ ...p, items: p.items.map((it) => ({ pct: Number(it.percentage), ing: { id: it.ingredient.id, name: it.ingredient.name_vi, phase_hint: it.ingredient.phase_hint ?? null, functions: it.ingredient.functions ?? [] } })) })),
@@ -525,15 +527,25 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               )}
 
               <h2>Dụng cụ</h2>
+              {myKit && myKit.size > 0 && r.equipment.length > 0 && (
+                <p className={`small ${kitMissing.length ? 'notice' : 'ok-text'}`}>
+                  {kitMissing.length
+                    ? <>Bạn có {r.equipment.length - kitMissing.length}/{r.equipment.length} dụng cụ. Còn thiếu: <strong>{kitMissing.map((e) => e.name_vi).join(', ')}</strong>.</>
+                    : <>Bạn có đủ {r.equipment.length} dụng cụ cho công thức này.</>}{' '}
+                  <Link href="/my/equipment">Bộ dụng cụ của tôi</Link>
+                </p>
+              )}
               <ul className="equip-list">
                 {r.equipment.map((e) => (
-                  <li key={e.id}>
+                  <li key={e.id} className={myKit && myKit.size ? (myKit.has(e.id) ? 'have' : 'lack') : ''}>
                     <EquipIcon id={e.id} size={36} />
-                    <span>{e.name_vi}{e.note && <span className="muted small"> – {e.note}</span>}</span>
+                    <span>{e.name_vi}{e.note && <span className="muted small"> – {e.note}</span>}
+                      {myKit && myKit.size > 0 && <span className="tiny block">{myKit.has(e.id) ? '✓ Bạn có' : '✕ Còn thiếu'}</span>}
+                    </span>
                   </li>
                 ))}
               </ul>
-              <p className="small"><Link href="/equipment">Cách dùng dụng cụ và các thao tác cơ bản</Link></p>
+              <p className="small"><Link href="/equipment">Cách dùng dụng cụ và các thao tác cơ bản</Link>{user && (!myKit || !myKit.size) && <> · <Link href="/my/equipment">Đánh dấu dụng cụ bạn có</Link></>}</p>
             </>
           )}
 

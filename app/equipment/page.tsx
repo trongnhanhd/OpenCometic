@@ -32,7 +32,7 @@ export default async function EquipmentPage() {
         <h1>Dụng cụ và thao tác pha chế</h1>
         <p className="lead">
           Nhận diện dụng cụ, cách dùng đúng và thứ tự thao tác chung của hầu hết công thức. Mỗi công thức có sơ đồ quy trình riêng và
-          chế độ <strong>làm từng bước</strong> dựa trên phần này.
+          chế độ <strong>làm từng bước</strong> dựa trên phần này. <Link href="/my/equipment">Đánh dấu dụng cụ bạn đang có</Link> để biết công thức nào làm được ngay.
         </p>
       </header>
 

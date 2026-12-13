@@ -1740,3 +1740,15 @@ a.flow-step:hover { border-color: var(--accent); }
 .proc-notes { list-style: none; padding: 0; margin: 0.5rem 0 1rem; display: grid; gap: 0.35rem; }
 .proc-notes li { padding: 0.4rem 0.7rem; border-left: 4px solid var(--warn); background: var(--warn-bg); border-radius: var(--radius-sm); font-size: 0.88rem; }
 .proc-notes li.info { border-left-color: var(--info); background: var(--info-bg); }
+.equip-list li.have { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.equip-list li.lack { border-style: dashed; }
+.equip-list li.lack .tiny { color: var(--danger); }
+.equip-list li.have .tiny { color: var(--accent); }
+.kit-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.6rem; margin-bottom: 1rem; }
+.kit-stats .stat-box { display: grid; gap: 0.2rem; margin: 0; }
+.kit-stats strong { font-size: 1.6rem; }
+.kit-tool:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
+.sticky-save { position: sticky; bottom: 0.5rem; background: var(--bg); padding: 0.5rem 0; z-index: 2; }
+.kit-recipes { columns: 2 260px; padding-left: 1.2rem; }
+.kit-recipes li { break-inside: avoid; margin-bottom: 0.3rem; }
+.make-log { display: grid; gap: 0.6rem; border-top: 1px solid var(--line); padding-top: 0.8rem; }

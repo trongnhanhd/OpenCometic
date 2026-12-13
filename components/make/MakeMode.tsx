@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { analyzeStep, type PhaseKind } from '@/lib/process'
 import { EQUIP_GUIDE, techniqueById } from '@/lib/equipment-guide'
 import EquipIcon from './EquipIcon'
+import { logMake } from '@/app/recipes/[slug]/actions'
 
 export type MakeItem = { key: string; name: string; pct: number; is_qs: boolean; is_optional: boolean; note: string | null }
 export type MakePhase = { code: string; name: string; kind: PhaseKind; temp: [number, number] | null; items: MakeItem[] }
@@ -76,6 +77,10 @@ export default function MakeMode(props: {
   steps: { step_no: number; text_vi: string }[]
   equipment: MakeEquip[]
   containsWater: boolean
+  owned: string[]
+  recipeId: string
+  canLog: boolean
+  phRange: [number, number] | null
 }) {
   const { phases, steps } = props
   const codes = phases.map((p) => p.code)
@@ -84,7 +89,8 @@ export default function MakeMode(props: {
   const [cur, setCur] = useState(0) // 0: chuẩn bị dụng cụ, 1..n: bước
   const [done, setDone] = useState<Set<number>>(new Set())
   const [weighed, setWeighed] = useState<Set<string>>(new Set())
-  const [ready, setReady] = useState<Set<string>>(new Set())
+  const [ready, setReady] = useState<Set<string>>(() => new Set(props.owned))
+  const owned = new Set(props.owned)
 
   // Dụng cụ: của công thức + bắt buộc (bảo hộ, vệ sinh, cân, nhiệt kế; bút pH nếu có nước)
   const tools = useMemo(() => {
@@ -99,7 +105,7 @@ export default function MakeMode(props: {
   const infos = useMemo(() => steps.map((s) => analyzeStep(s.text_vi, codes)), [steps, codes])
   const total = steps.length
   const go = (i: number) => {
-    setCur(Math.max(0, Math.min(total, i)))
+    setCur(Math.max(0, Math.min(total + 1, i)))
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
   const finish = (i: number) => {
@@ -150,14 +156,14 @@ export default function MakeMode(props: {
           <div className="card make-card">
             <div className="make-eyebrow">Bước 0 · Chuẩn bị</div>
             <h2 className="mt-0">Bày và sát khuẩn dụng cụ</h2>
-            <p className="small muted">Đánh dấu khi đã có và đã sát khuẩn. Dụng cụ có dấu ★ do tác giả ghi; còn lại là dụng cụ an toàn nên có hoặc được nhắc tới trong các bước.</p>
+            <p className="small muted">Đánh dấu khi đã có và đã sát khuẩn. Dụng cụ có dấu ★ do tác giả ghi; còn lại là dụng cụ an toàn nên có hoặc được nhắc tới trong các bước.{props.owned.length > 0 ? ' Dụng cụ trong bộ của bạn đã được đánh dấu sẵn.' : ''} <Link href="/my/equipment">Bộ dụng cụ của tôi</Link></p>
             <ul className="tool-grid">
               {tools.map((t) => (
                 <li key={t.id}>
                   <label className={`tool${ready.has(t.id) ? ' on' : ''}`}>
                     <input type="checkbox" checked={ready.has(t.id)} onChange={() => toggle(ready, setReady, t.id)} />
                     <EquipIcon id={t.id} size={44} />
-                    <span className="small"><strong>{t.fromRecipe && '★ '}{t.name}</strong>{(t.note || EQUIP_GUIDE[t.id]?.use[0]) && <span className="tiny muted block">{t.note ?? EQUIP_GUIDE[t.id]?.use[0]}</span>}</span>
+                    <span className="small"><strong>{t.fromRecipe && '★ '}{t.name}</strong>{owned.has(t.id) && <span className="tiny accent block">có trong bộ dụng cụ của bạn</span>}{(t.note || EQUIP_GUIDE[t.id]?.use[0]) && <span className="tiny muted block">{t.note ?? EQUIP_GUIDE[t.id]?.use[0]}</span>}</span>
                   </label>
                 </li>
               ))}
@@ -211,10 +217,32 @@ export default function MakeMode(props: {
             <div className="make-eyebrow">{allDone ? 'Hoàn tất' : 'Kết thúc'}</div>
             <h2 className="mt-0">{allDone ? 'Bạn đã làm xong mẻ này' : 'Còn bước chưa đánh dấu xong'}</h2>
             <p className="small">Dán nhãn ngày làm, để riêng một mẫu nhỏ theo dõi 2–4 tuần và thử trên vùng da nhỏ 24–48 giờ trước khi dùng thường xuyên.</p>
-            <div className="row">
-              <Link className="btn" href={`/recipes/${props.slug}#cong-dong`}>Ghi lại mẻ đã làm</Link>
-              <button type="button" className="btn secondary" onClick={() => go(0)}>Làm lại từ đầu</button>
-            </div>
+            {props.canLog ? (
+              <form action={logMake} className="make-log">
+                <input type="hidden" name="slug" value={props.slug} />
+                <input type="hidden" name="recipe_id" value={props.recipeId} />
+                <input type="hidden" name="batch_g" value={batch} />
+                <h3 className="mt-0">Ghi lại mẻ {vn(batch)} g</h3>
+                {props.containsWater && (
+                  <label className="small">pH đo được{props.phRange && <span className="muted"> (mục tiêu {vn(props.phRange[0])}–{vn(props.phRange[1])})</span>}<br />
+                    <input name="ph_measured" inputMode="decimal" placeholder="ví dụ 5,5" />
+                  </label>
+                )}
+                <label className="small">Ghi chú (kết cấu, màu, mùi, điều chỉnh)<br />
+                  <textarea name="note" rows={3} maxLength={1000} className="w-full" />
+                </label>
+                <label className="small row"><input type="checkbox" name="deduct" value="1" /> Trừ lượng nguyên liệu đã dùng khỏi tủ nguyên liệu</label>
+                <div className="row">
+                  <button className="btn" type="submit">Lưu mẻ</button>
+                  <button type="button" className="btn secondary" onClick={() => go(0)}>Làm lại từ đầu</button>
+                </div>
+              </form>
+            ) : (
+              <div className="row">
+                <button type="button" className="btn secondary" onClick={() => go(0)}>Làm lại từ đầu</button>
+                <span className="small muted">Ghi lại mẻ mở khi công thức đã xuất bản và bạn đã đăng nhập.</span>
+              </div>
+            )}
           </div>
         )}
       </section>
