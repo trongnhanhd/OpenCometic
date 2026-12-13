@@ -28,7 +28,7 @@ function PhaseCard({ p }: { p: FlowPhase }) {
     <div className={`flow-phase ${KIND[p.kind].cls}`}>
       <div className="flow-phase-head">
         <span className="flow-code">{p.code}</span>
-        <span className="flow-kind">{KIND[p.kind].label}{p.temp && p.kind !== 'cool' ? ` · ${range(p.temp)}` : p.kind === 'cool' ? ' · dưới 40 °C' : ''}</span>
+        <span className="flow-kind">{KIND[p.kind].label}{p.temp && p.kind !== 'cool' ? ` · ${range(p.temp)}` : p.kind === 'cool' ? ` · dưới ${p.temp ? p.temp[1] : 40} °C` : ''}</span>
       </div>
       <div className="small">{p.name}</div>
       <div className="muted tiny">{p.count} nguyên liệu · {vn(p.pct)}%</div>
@@ -65,7 +65,7 @@ export function ProcessMap({ flow }: { flow: Flow }) {
         )}
         {cool.length > 0 && (
           <li>
-            <Stage icon="t_cool" title="Khuấy nhẹ, chờ dưới 40 °C" sub="đo nhiệt trong cốc" href={T('t_cool')} />
+            <Stage icon="t_cool" title={`Khuấy nhẹ, chờ dưới ${cool[0].temp ? cool[0].temp[1] : 40} °C`} sub="đo nhiệt trong cốc" href={T('t_cool')} />
             <div className="flow-parallel">{cool.map((p) => <PhaseCard key={p.code} p={p} />)}</div>
           </li>
         )}
@@ -110,9 +110,9 @@ export function TempChart({ p }: { p: TempProfile }) {
           </g>
         ))}
         {xTicks.map((v) => <text key={v} x={x(v)} y={H - B + 16} className="tc-tick" textAnchor="middle">{v}′</text>)}
-        <rect x={L} width={W - L - R} y={y(40)} height={y(20) - y(40)} className="tc-safe" />
-        <line x1={L} x2={W - R} y1={y(40)} y2={y(40)} className="tc-40" />
-        <text x={L + 6} y={y(40) - 6} className="tc-label">40 °C: thêm pha nguội dưới vạch này</text>
+        <rect x={L} width={W - L - R} y={y(p.addAt)} height={y(20) - y(p.addAt)} className="tc-safe" />
+        <line x1={L} x2={W - R} y1={y(p.addAt)} y2={y(p.addAt)} className="tc-40" />
+        <text x={L + 6} y={y(p.addAt) - 6} className="tc-label">{p.addAt} °C: thêm pha nguội dưới vạch này</text>
         {p.spans.map((s) => (
           <g key={s.label}>
             <line x1={x(s.from) + 2} x2={x(s.to) - 2} y1={H - 18} y2={H - 18} className="tc-span" />
@@ -123,7 +123,7 @@ export function TempChart({ p }: { p: TempProfile }) {
         {p.marks.map((m) => (
           <g key={m.label}>
             <circle cx={x(m.t)} cy={y(m.c)} r={5} className="tc-dot" />
-            <text x={x(m.t) + 8} y={m.c <= 45 ? y(m.c) + 18 : y(m.c) - 8} className="tc-label">{m.label}</text>
+            <text x={x(m.t) + 8} y={m.c <= p.addAt + 5 ? y(m.c) + 18 : y(m.c) - 8} className="tc-label">{m.label}</text>
           </g>
         ))}
         {near && (

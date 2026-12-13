@@ -8,6 +8,9 @@ import { checkHazards } from '@/lib/hazards'
 import Hazards from './Hazards'
 import Icon from './Icon'
 import HazardRules from './HazardRules'
+import { ProcessMap } from './make/Process'
+import { buildFlow } from '@/lib/process'
+import { checkProcess } from '@/lib/process-check'
 import {
   AUTO_TAGS, emptyItem, emptyPhase, phaseCode, toPayload,
   type EditorItem, type EditorPhase, type EditorState, type Option,
@@ -15,7 +18,7 @@ import {
 
 type Props = {
   initial: EditorState
-  ingredients: (Option & { phase_hint: string | null; typical?: string; inci?: string })[]
+  ingredients: (Option & { phase_hint: string | null; functions?: string[]; typical?: string; inci?: string })[]
   equipment: Option[]
   tags: Option[]
 }
@@ -55,6 +58,38 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
         s.ph_min === '' ? null : Number(s.ph_min),
       ),
     [allItems, ingById, s.product_type, s.ph_min],
+  )
+
+  const procPhases = useMemo(
+    () =>
+      s.phases.map((p, i) => ({
+        code: phaseCode(i),
+        name_vi: p.name_vi,
+        temp_min: p.temp_min === '' ? null : Number(p.temp_min),
+        temp_max: p.temp_max === '' ? null : Number(p.temp_max),
+        items: p.items.filter((it) => ingById.has(it.ingredient_id)).map((it) => {
+          const o = ingById.get(it.ingredient_id)!
+          const name = o.label.replace(/\s*\([^)]*\)$/, '')
+          return { pct: parseFloat(it.percentage) || 0, is_qs: it.is_qs, ing: { id: o.id, name, phase_hint: o.phase_hint, functions: o.functions ?? [] } }
+        }),
+      })),
+    [s.phases, ingById],
+  )
+  const procIssues = useMemo(
+    () => checkProcess({ phases: procPhases, steps: s.steps, equipment: s.equipment_ids, contains_water: s.contains_water }),
+    [procPhases, s.steps, s.equipment_ids, s.contains_water],
+  )
+  const flow = useMemo(
+    () =>
+      buildFlow({
+        phases: procPhases.map((p) => ({ ...p, items: p.items.map((x) => ({ percentage: x.pct, is_qs: x.is_qs, ingredient: { id: x.ing.id, name_vi: x.ing.name, functions: x.ing.functions } })) })),
+        steps: s.steps.filter((x) => x.trim()).map((text_vi, i) => ({ step_no: i + 1, text_vi })),
+        contains_water: s.contains_water,
+        ph_min: s.ph_min === '' ? null : Number(s.ph_min),
+        ph_max: s.ph_max === '' ? null : Number(s.ph_max),
+        equipment: s.equipment_ids.map((id) => ({ id })),
+      }),
+    [procPhases, s.steps, s.contains_water, s.ph_min, s.ph_max, s.equipment_ids],
   )
 
   function fillQs() {
@@ -248,6 +283,12 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
           </div>
         ))}
         <button type="button" className="add-row wide" onClick={() => set('steps', [...s.steps, ''])}><Icon name="add_circle" /> Thêm bước</button>
+        {allItems.length > 0 && (
+          <details className="wide process-preview">
+            <summary>Xem trước sơ đồ thứ tự chế tạo</summary>
+            <ProcessMap flow={flow} />
+          </details>
+        )}
       </fieldset>
 
       <fieldset>
@@ -310,6 +351,20 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
               </li>
             ))}
           </ul>
+          {procIssues.length > 0 && (
+            <div className="proc-issues">
+              <h3 className="small">Quy trình ({procIssues.length})</h3>
+              <ul className="live-checks">
+                {procIssues.map((c) => (
+                  <li key={c.text} className={c.level === 'warn' ? 'warn' : 'info'}>
+                    <Icon name="warning" /> <span>{c.text}{c.addEquip && (
+                      <> <button type="button" className="link-btn" onClick={() => toggle('equipment_ids', c.addEquip!)}>Thêm vào dụng cụ</button></>
+                    )}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <p className="small muted">
             {allItems.length} nguyên liệu trong {s.phases.length} pha{s.ph_min !== '' && s.ph_max !== '' ? <> · pH <span className="mono">{s.ph_min}–{s.ph_max}</span></> : null}
           </p>
