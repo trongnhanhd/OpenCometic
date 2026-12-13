@@ -1412,3 +1412,5 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 }
 .chip.small-chip { font-family: var(--font-body); font-size: 0.72rem; padding: 0.05rem 0.5rem; margin-top: 0.25rem; }
 .row-sub.price-up a { color: inherit; }
+.pantry-table tr.is-expired td { background: color-mix(in srgb, var(--tertiary) 6%, transparent); }
+.low-stock { color: var(--tertiary); font-weight: 600; }

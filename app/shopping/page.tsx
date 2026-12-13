@@ -5,6 +5,7 @@ import Icon from '@/components/Icon'
 import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe, type FullRecipe } from '@/lib/recipes'
 import { formatVnd } from '@/lib/labels'
+import { shortfall } from '@/lib/ingredients'
 import { PRICE_STAT_SELECT, cheapestByIngredient, fmtGram, per100g, type PriceStat } from '@/lib/suppliers'
 
 export const dynamic = 'force-dynamic'
@@ -70,7 +71,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
   }
 
   // Cộng dồn khối lượng mỗi nguyên liệu qua các công thức
-  type Need = { id: string; name: string; inci: string; grams: number; uses: string[] }
+  type Need = { id: string; name: string; inci: string; grams: number; uses: string[]; buy?: number; stock?: number | null }
   const needs = new Map<string, Need>()
   for (const { pick, recipe } of usable) {
     for (const ph of recipe.phases) {
@@ -89,7 +90,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
     ? await Promise.all([
         supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', ids),
         supabase.from('supplier_ingredients').select('ingredient_id, supplier:suppliers(id, name, city, ships_nationwide, status)').in('ingredient_id', ids),
-        user ? supabase.from('my_pantry').select('ingredient_id').in('ingredient_id', ids) : Promise.resolve({ data: [] }),
+        user ? supabase.from('my_pantry').select('ingredient_id, amount_g').in('ingredient_id', ids) : Promise.resolve({ data: [] }),
       ])
     : [{ data: [] }, { data: [] }, { data: [] }]
   const stats = (statRows ?? []) as PriceStat[]
@@ -101,10 +102,16 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
     shops.set(c.supplier.id, c.supplier)
     sellers.set(c.ingredient_id, (sellers.get(c.ingredient_id) ?? 0) + 1)
   }
-  const have = new Set(((pantryRows ?? []) as { ingredient_id: string }[]).map((p) => p.ingredient_id))
-  const all = [...needs.values()].sort((a, b) => a.name.localeCompare(b.name, 'vi'))
-  const toBuy = all.filter((n) => !have.has(n.id))
-  const owned = all.filter((n) => have.has(n.id))
+  const pantry = new Map(((pantryRows ?? []) as { ingredient_id: string; amount_g: number | null }[]).map((p) => [p.ingredient_id, p.amount_g]))
+  const all = [...needs.values()]
+    .map((n) => {
+      if (!pantry.has(n.id)) return { ...n, buy: n.grams, stock: null as number | null }
+      const stock = pantry.get(n.id) ?? null
+      return { ...n, buy: shortfall(n.grams, stock), stock }
+    })
+    .sort((a, b) => a.name.localeCompare(b.name, 'vi'))
+  const toBuy = all.filter((n) => n.buy > 1e-9)
+  const owned = all.filter((n) => pantry.has(n.id))
 
   // Chia theo cửa hàng rẻ nhất cho từng nguyên liệu
   type Line = Need & { cost: number; stat: PriceStat }
@@ -118,7 +125,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
       continue
     }
     const list = groups.get(b.supplierId) ?? []
-    list.push({ ...n, cost: b.vndPerG * n.grams, stat })
+    list.push({ ...n, cost: b.vndPerG * (n.buy ?? n.grams), stat })
     groups.set(b.supplierId, list)
   }
   const shopGroups = [...groups.entries()]
@@ -129,8 +136,8 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
 
   const text = [
     `Danh sách đi chợ (${usable.map((u) => `${u.recipe.title_vi} ${u.pick.g} g`).join('; ')})`,
-    ...shopGroups.flatMap((g) => [`\n${shopName(g.id)}:`, ...g.lines.map((l) => `- ${l.name}: ${fmtNeed(l.grams)}`)]),
-    ...(unpriced.length ? ['\nChưa rõ nơi mua:', ...unpriced.map((n) => `- ${n.name}: ${fmtNeed(n.grams)}`)] : []),
+    ...shopGroups.flatMap((g) => [`\n${shopName(g.id)}:`, ...g.lines.map((l) => `- ${l.name}: ${fmtNeed(l.buy ?? l.grams)}`)]),
+    ...(unpriced.length ? ['\nChưa rõ nơi mua:', ...unpriced.map((n) => `- ${n.name}: ${fmtNeed(n.buy ?? n.grams)}`)] : []),
   ].join('\n')
 
   return (
@@ -141,7 +148,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
       <header className="page-head">
         <h1>Giỏ đi chợ nhiều công thức</h1>
         <p className="lead">
-          Chọn các công thức định làm và khối lượng mỗi mẻ. Trang cộng dồn nguyên liệu, bỏ thứ đã có trong tủ và chia danh sách theo cửa hàng
+          Chọn các công thức định làm và khối lượng mỗi mẻ. Trang cộng dồn nguyên liệu, trừ lượng đã có trong tủ và chia danh sách theo cửa hàng
           rẻ nhất mà cộng đồng đã báo giá.
         </p>
       </header>
@@ -227,7 +234,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
                   </div>
                   <div className="table-wrap data-table">
                     <table>
-                      <thead><tr><th>Nguyên liệu</th><th className="num">Cần</th><th className="num">Giá / 100 g</th><th className="num">Chi phí</th></tr></thead>
+                      <thead><tr><th>Nguyên liệu</th><th className="num">Cần mua</th><th className="num">Giá / 100 g</th><th className="num">Chi phí</th></tr></thead>
                       <tbody>
                         {g.lines.map((l) => (
                           <tr key={l.id}>
@@ -235,7 +242,10 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
                               <Link className="row-title" href={`/ingredients/${l.id}#noi-mua`}>{l.name}</Link>
                               <div className="row-sub">{l.uses.join(', ')}</div>
                             </td>
-                            <td className="num mono-num">{fmtNeed(l.grams)}</td>
+                            <td className="num mono-num">
+                              {fmtNeed(l.buy ?? l.grams)}
+                              {l.stock != null && <div className="row-sub">tủ còn {fmtNeed(Number(l.stock))}</div>}
+                            </td>
                             <td className="num">
                               <span className="mono">{per100g(l.stat.median_vnd_per_g)}</span>
                               <div className="row-sub">gói {fmtGram(l.stat.last_pack_g)} {formatVnd(l.stat.last_price_vnd)}</div>
@@ -255,7 +265,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
                   <ul className="tight-list">
                     {unpriced.map((n) => (
                       <li key={n.id}>
-                        <Link href={`/ingredients/${n.id}#noi-mua`}>{n.name}</Link> · {fmtNeed(n.grams)}
+                        <Link href={`/ingredients/${n.id}#noi-mua`}>{n.name}</Link> · {fmtNeed(n.buy ?? n.grams)}
                         <span className="small muted"> · {sellers.get(n.id) ? `${sellers.get(n.id)} cửa hàng có bán` : 'chưa có nơi bán trong danh bạ'}</span>
                       </li>
                     ))}
@@ -275,7 +285,12 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
                   <div className="card side-panel">
                     <h2 className="aside-title"><Icon name="inventory_2" /> Đã có trong tủ</h2>
                     <ul className="tight-list small">
-                      {owned.map((n) => <li key={n.id}>{n.name} · cần {fmtNeed(n.grams)}</li>)}
+                      {owned.map((n) => (
+                        <li key={n.id}>
+                          {n.name} · cần {fmtNeed(n.grams)}
+                          {n.stock != null ? (n.buy > 1e-9 ? <span className="warn-text"> · còn {fmtNeed(Number(n.stock))}, thiếu {fmtNeed(n.buy)}</span> : <span className="muted"> · còn {fmtNeed(Number(n.stock))}, đủ</span>) : <span className="muted"> · đủ</span>}
+                        </li>
+                      ))}
                     </ul>
                     <p className="small muted m-0">Kiểm tra lượng còn lại trong <Link href="/my/pantry">tủ nguyên liệu</Link>.</p>
                   </div>

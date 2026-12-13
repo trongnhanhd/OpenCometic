@@ -5,6 +5,7 @@ import Icon from '@/components/Icon'
 import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe } from '@/lib/recipes'
 import { formatVnd } from '@/lib/labels'
+import { shortfall } from '@/lib/ingredients'
 import { PRICE_STAT_SELECT, fmtGram, per100g, type PriceStat } from '@/lib/suppliers'
 
 export const dynamic = 'force-dynamic'
@@ -48,14 +49,17 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
   const [{ data: statRows }, { data: carryRows }, { data: pantryRows }] = await Promise.all([
     supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', ids),
     supabase.from('supplier_ingredients').select('ingredient_id, supplier:suppliers(id, name, city, ships_nationwide, status)').in('ingredient_id', ids),
-    user ? supabase.from('my_pantry').select('ingredient_id').in('ingredient_id', ids) : Promise.resolve({ data: [] }),
+    user ? supabase.from('my_pantry').select('ingredient_id, amount_g').in('ingredient_id', ids) : Promise.resolve({ data: [] }),
   ])
   const stats = (statRows ?? []) as PriceStat[]
   const carries = ((carryRows ?? []) as unknown as { ingredient_id: string; supplier: (Shop & { status: string }) | null }[])
     .filter((c) => c.supplier && c.supplier.status === 'visible')
   const shops = new Map<number, Shop>()
   for (const c of carries) shops.set(c.supplier!.id, c.supplier!)
-  const have = new Set(((pantryRows ?? []) as { ingredient_id: string }[]).map((p) => p.ingredient_id))
+  const pantry = new Map(((pantryRows ?? []) as { ingredient_id: string; amount_g: number | null }[]).map((p) => [p.ingredient_id, p.amount_g]))
+  // Tổng lượng mỗi nguyên liệu cần (một nguyên liệu có thể nằm ở nhiều pha)
+  const needTotal = new Map<string, number>()
+  for (const i of items) needTotal.set(i.ingredient.id, (needTotal.get(i.ingredient.id) ?? 0) + i.grams)
 
   // Giá tốt nhất cho từng nguyên liệu
   const best = new Map<string, PriceStat>()
@@ -68,7 +72,13 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
 
   const rows = items.map((i) => {
     const b = best.get(i.ingredient.id)
-    return { ...i, best: b, cost: b ? Number(b.median_vnd_per_g) * i.grams : null, have: have.has(i.ingredient.id), sellers: sellerCount.get(i.ingredient.id) ?? 0 }
+    const inPantry = pantry.has(i.ingredient.id)
+    const amt = pantry.get(i.ingredient.id) ?? null
+    const total = needTotal.get(i.ingredient.id) ?? i.grams
+    // Phần thiếu chia theo tỷ lệ của dòng này trong tổng nhu cầu
+    const buy = inPantry ? (shortfall(total, amt) * i.grams) / Math.max(total, 1e-9) : i.grams
+    const have = inPantry && buy <= 1e-9
+    return { ...i, best: b, buy, amt, partial: inPantry && !have, cost: b ? Number(b.median_vnd_per_g) * buy : null, have, sellers: sellerCount.get(i.ingredient.id) ?? 0 }
   })
   const toBuy = rows.filter((x) => !x.have)
   const priced = toBuy.filter((x) => x.cost != null)
@@ -81,7 +91,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
     const got = new Set(carries.filter((c) => c.supplier!.id === s.id && need.has(c.ingredient_id)).map((c) => c.ingredient_id))
     const cost = toBuy.filter((x) => got.has(x.ingredient.id)).reduce((n, x) => {
       const st = stats.find((y) => y.supplier_id === s.id && y.ingredient_id === x.ingredient.id)
-      return st ? n + Number(st.median_vnd_per_g) * x.grams : n
+      return st ? n + Number(st.median_vnd_per_g) * x.buy : n
     }, 0)
     return { ...s, n: got.size, cost }
   }).filter((s) => s.n > 0).sort((a, b) => b.n - a.n || a.cost - b.cost).slice(0, 5)
@@ -111,7 +121,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
 
       <div className="layout-side">
         <section>
-          <div className="section-head"><h2>Danh sách mua</h2>{user && have.size > 0 && <span className="count-pill">{have.size} đã có trong tủ</span>}</div>
+          <div className="section-head"><h2>Danh sách mua</h2>{user && pantry.size > 0 && <span className="count-pill">{rows.filter((x) => x.have).length} đủ trong tủ</span>}</div>
           <div className="table-wrap data-table">
             <table className="shop-table">
               <thead><tr><th className="phase-col">Pha</th><th>Nguyên liệu</th><th className="num">Cần</th><th>Mua ở đâu rẻ nhất</th><th className="num">Chi phí</th></tr></thead>
@@ -121,7 +131,11 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
                     <td className="phase-col"><span className={`phase-badge p-${x.phase.toLowerCase()}`}>{x.phase}</span></td>
                     <td>
                       <Link className="row-title" href={`/ingredients/${x.ingredient.id}#noi-mua`}>{x.ingredient.name_vi}</Link>
-                      <div className="row-sub">{x.ingredient.inci_name}{x.have && <> · <strong>đã có trong tủ</strong></>}</div>
+                      <div className="row-sub">
+                        {x.ingredient.inci_name}
+                        {x.have && <> · <strong>đủ trong tủ</strong>{x.amt != null && <> (còn {Math.round(Number(x.amt))} g)</>}</>}
+                        {x.partial && <> · <strong>tủ còn {Math.round(Number(x.amt))} g, mua thêm {x.buy < 10 ? x.buy.toFixed(1) : Math.round(x.buy)} g</strong></>}
+                      </div>
                     </td>
                     <td className="num mono-num">{x.grams < 1 ? x.grams.toFixed(2) : x.grams < 10 ? x.grams.toFixed(1) : Math.round(x.grams)} g</td>
                     <td>
