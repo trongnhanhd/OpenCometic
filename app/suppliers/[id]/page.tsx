@@ -84,7 +84,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
               <li key={i.ingredient_id} className="chip big">
                 <Link href={`/ingredients/${i.ingredient_id}`}>{i.ingredient?.name_vi ?? i.ingredient_id}</Link>
                 {user && (i.added_by === user.id || isStaff) && (
-                  <form action={removeSupplierIngredient} style={{ display: 'inline' }}>
+                  <form action={removeSupplierIngredient} className="inline">
                     <input type="hidden" name="supplier_id" value={s.id} />
                     <input type="hidden" name="ingredient_id" value={i.ingredient_id} />
                     {' '}<button className="linkish small chip-x" type="submit" aria-label={`Gỡ ${i.ingredient?.name_vi ?? ''}`}>×</button>
@@ -146,7 +146,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
             <dt>Giao hàng</dt><dd>{s.ships_nationwide ? 'Toàn quốc' : 'Hỏi cửa hàng'}</dd>
             {s.url && <><dt>Trang web</dt><dd><a href={s.url} rel="nofollow noopener ugc" target="_blank">{host(s.url)}</a></dd></>}
           </dl>
-          <p className="small muted" style={{ margin: '0.75rem 0 0' }}>Thông tin do cộng đồng đóng góp. Hãy hỏi COA và hạn dùng khi mua.</p>
+          <p className="small muted mt-s">Thông tin do cộng đồng đóng góp. Hãy hỏi COA và hạn dùng khi mua.</p>
         </div>
 
         {canReview && (
@@ -172,7 +172,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
         )}
         {!user && (
           <div className="card panel tonal">
-            <p style={{ margin: 0 }}><Link href={`/login?next=/suppliers/${s.id}`}>Đăng nhập</Link> để thêm nguyên liệu hoặc đánh giá cửa hàng.</p>
+            <p className="m-0"><Link href={`/login?next=/suppliers/${s.id}`}>Đăng nhập</Link> để thêm nguyên liệu hoặc đánh giá cửa hàng.</p>
           </div>
         )}
 

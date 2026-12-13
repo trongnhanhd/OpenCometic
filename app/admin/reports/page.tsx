@@ -116,7 +116,7 @@ export default async function AdminReportsPage({ searchParams }: { searchParams:
           const first = rs[0]
           return (
             <li key={k} className="card admin-item">
-              <div className="chips" style={{ margin: 0 }}>
+              <div className="chips m-0">
                 <span className="chip">{REPORT_ENTITY[first.entity_type] ?? first.entity_type}</span>
                 <span className="chip danger">{rs.length} báo cáo</span>
                 {t?.status && t.status !== 'visible' && t.status !== 'published' && <span className="chip">Nội dung: {t.status === 'hidden' ? 'đã ẩn' : t.status}</span>}
@@ -124,7 +124,7 @@ export default async function AdminReportsPage({ searchParams }: { searchParams:
               <h3 className="admin-item-title">
                 {t ? <Link href={t.href}>{t.title}</Link> : <span className="muted">Nội dung đã bị xoá ({k})</span>}
               </h3>
-              {t?.excerpt && <p className="small prewrap" style={{ margin: 0 }}>{t.excerpt}</p>}
+              {t?.excerpt && <p className="small prewrap m-0">{t.excerpt}</p>}
               <ul className="small report-lines">
                 {rs.map((r) => (
                   <li key={r.id}>

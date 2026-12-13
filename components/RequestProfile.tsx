@@ -56,7 +56,7 @@ export default function RequestProfile({ q }: { q: CustomRequest }) {
       <dt>Đang dùng</dt><dd>{q.current_products || 'Không ghi'}</dd>
       <dt>Khí hậu, môi trường</dt><dd>{q.climate || 'Không ghi'}</dd>
       <dt>Mang thai / cho con bú</dt><dd>{q.pregnant_or_nursing ? <strong>Có</strong> : 'Không'}</dd>
-      <dt>Mong muốn</dt><dd style={{ whiteSpace: 'pre-wrap' }}>{q.goals}</dd>
+      <dt>Mong muốn</dt><dd className="prewrap">{q.goals}</dd>
     </dl>
   )
 }

@@ -20,7 +20,7 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
         Trang không tải được, có thể do mất kết nối hoặc máy chủ đang bận. Hãy thử lại sau ít phút.
         {digest && <> Mã lỗi: <code>{digest}</code>.</>}
       </p>
-      <div className="row" style={{ justifyContent: 'center' }}>
+      <div className="row center-row">
         <button className="btn" type="button" onClick={() => retry()}>Thử lại</button>
         <Link className="btn secondary" href="/">Về trang chủ</Link>
       </div>

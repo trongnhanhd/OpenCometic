@@ -42,7 +42,7 @@ export default async function MyAppealsPage() {
           const key = `${i.entity_type}:${i.entity_id}`
           return (
             <li key={key} className="card admin-item">
-              <div className="chips" style={{ margin: 0 }}><span className="chip">{APPEAL_ENTITY[i.entity_type] ?? i.entity_type}</span> <span className="chip danger">{TARGET_STATUS[i.status] ?? i.status}</span></div>
+              <div className="chips m-0"><span className="chip">{APPEAL_ENTITY[i.entity_type] ?? i.entity_type}</span> <span className="chip danger">{TARGET_STATUS[i.status] ?? i.status}</span></div>
               <h3 className="admin-item-title"><Link href={i.link}>{i.title}</Link></h3>
               <div className="small muted">{fmtTime(i.created_at)}</div>
               {open.has(key) ? (
@@ -68,7 +68,7 @@ export default async function MyAppealsPage() {
       <ul className="forum-list">
         {appeals.map((a) => (
           <li key={a.id} className="card admin-item">
-            <div className="chips" style={{ margin: 0 }}><span className="chip">{APPEAL_ENTITY[a.entity_type] ?? a.entity_type}</span> <span className={`chip${a.status === 'open' ? '' : ' mint'}`}>{APPEAL_STATUS[a.status] ?? a.status}</span> <span className="small muted">gửi {fmtTime(a.created_at)}</span></div>
+            <div className="chips m-0"><span className="chip">{APPEAL_ENTITY[a.entity_type] ?? a.entity_type}</span> <span className={`chip${a.status === 'open' ? '' : ' mint'}`}>{APPEAL_STATUS[a.status] ?? a.status}</span> <span className="small muted">gửi {fmtTime(a.created_at)}</span></div>
             <div className="report-lines prewrap">{a.reason}</div>
             {a.decision_note && <div className="small"><strong>Phản hồi:</strong> {a.decision_note}</div>}
             {a.status === 'open' && (

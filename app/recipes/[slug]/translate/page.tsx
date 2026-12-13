@@ -58,7 +58,7 @@ export default async function TranslatePage({ params }: { params: Promise<{ slug
         <div className="form-foot"><button className="btn pill" type="submit">Lưu bản dịch</button></div>
       </form>
 
-      <div className="section-head" style={{ marginTop: '2rem' }}><h2 id="canh-bao">Cảnh báo an toàn</h2><span className="count-pill">{warnings.length}</span></div>
+      <div className="section-head mt-l"><h2 id="canh-bao">Cảnh báo an toàn</h2><span className="count-pill">{warnings.length}</span></div>
       {!isStaff && <p className="muted small">Cảnh báo đã qua kiểm duyệt nên chỉ ban quản trị dịch.</p>}
       {warnings.length === 0 && <p className="muted">Chưa có cảnh báo đã duyệt.</p>}
       {warnings.map((w) => (

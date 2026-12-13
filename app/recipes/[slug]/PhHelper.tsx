@@ -43,15 +43,15 @@ export default function PhHelper({ min, max, defaultBatch }: { min: number; max:
   }
 
   return (
-    <details className="card small no-print" style={{ margin: '0.8rem 0' }}>
+    <details className="card small no-print m-sm">
       <summary><strong>Công cụ chỉnh pH</strong> (mục tiêu {fmt(min)}–{fmt(max)})</summary>
       <p className="muted">
         Đo bằng máy đo pH đã hiệu chuẩn (giấy quỳ sai số lớn). Pha loãng mẫu 1:10 với nước cất nếu sản phẩm đặc. Chỉnh từng bước nhỏ: thêm quá
         tay rất khó sửa và làm tăng muối trong công thức. Chất bảo quản nhiều loại chỉ hoạt động trong một khoảng pH nhất định.
       </p>
       <div className="row">
-        <label>Khối lượng mẻ <input type="number" min={1} max={100000} value={Number.isFinite(batch) ? batch : ''} onChange={(e) => setBatch(parseFloat(e.target.value))} style={{ width: 90 }} /> g</label>
-        <label>pH vừa đo <input inputMode="decimal" value={reading} onChange={(e) => setReading(e.target.value)} placeholder="ví dụ 6,2" style={{ width: 80 }} /></label>
+        <label>Khối lượng mẻ <input type="number" min={1} max={100000} value={Number.isFinite(batch) ? batch : ''} onChange={(e) => setBatch(parseFloat(e.target.value))} className="input-xs" /> g</label>
+        <label>pH vừa đo <input inputMode="decimal" value={reading} onChange={(e) => setReading(e.target.value)} placeholder="ví dụ 6,2" className="input-xs" /></label>
         <button type="button" className="btn secondary small" onClick={record} disabled={!valid}>Ghi lần đo</button>
       </div>
       {advice && <p className={advice.kind === 'ok' ? 'ok' : 'notice'}>{advice.text}</p>}

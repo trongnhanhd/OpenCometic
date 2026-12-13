@@ -90,7 +90,7 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
             ))}
           </div>
           {(sp.recipe || sp.ingredient || sp.mine) && (
-            <p className="small muted" style={{ margin: '0.6rem 0 0' }}>
+            <p className="small muted mt-s">
               Đang lọc {sp.mine ? 'bài của tôi' : sp.recipe ? 'theo công thức' : 'theo nguyên liệu'} · <Link href={href({ recipe: undefined, ingredient: undefined, mine: undefined, p: undefined })}>Bỏ lọc</Link>
             </p>
           )}

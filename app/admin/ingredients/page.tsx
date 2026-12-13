@@ -41,12 +41,12 @@ export default async function AdminIngredientsPage() {
       <ul className="forum-list">
         {items.map((p) => (
           <li key={p.id} className="card">
-            <h3 style={{ margin: '0 0 0.2rem' }}>{p.name_vi} <span className="muted small">· {p.inci_name}{p.name_en ? ` · ${p.name_en}` : ''}</span></h3>
-            <p className="small muted" style={{ margin: 0 }}>
+            <h3 className="mb-xs">{p.name_vi} <span className="muted small">· {p.inci_name}{p.name_en ? ` · ${p.name_en}` : ''}</span></h3>
+            <p className="small muted m-0">
               <UserLink id={p.user_id} name={p.author?.display_name} /> · {fmtTime(p.created_at)} ·{' '}
               <a href={`https://ec.europa.eu/growth/tools-databases/cosing/search?keyword=${encodeURIComponent(p.inci_name)}`} target="_blank" rel="noopener noreferrer">Tra CosIng</a>
             </p>
-            <p className="small" style={{ margin: '0.3rem 0' }}>
+            <p className="small m-xs">
               {p.functions.length > 0 && <>Chức năng: {p.functions.map(fnLabel).join(', ')}. </>}
               {p.phase_hint && <>{ING_PHASE[p.phase_hint]}. </>}
               {(p.typical_use_min != null || p.typical_use_max != null) && <>Liều: {p.typical_use_min ?? '?'}–{p.typical_use_max ?? '?'}%. </>}
@@ -55,7 +55,7 @@ export default async function AdminIngredientsPage() {
             {p.notes && <p className="small prewrap">{p.notes}</p>}
             <form action={reviewProposal} className="row-actions">
               <input type="hidden" name="id" value={p.id} />
-              <label className="small">Mã <input name="ingredient_id" defaultValue={suggestIngredientId(p.inci_name)} pattern="ing_[a-z0-9_]+" style={{ width: '14rem' }} /></label>
+              <label className="small">Mã <input name="ingredient_id" defaultValue={suggestIngredientId(p.inci_name)} pattern="ing_[a-z0-9_]+" className="input-l" /></label>
               <input name="note" placeholder="Ghi chú (bắt buộc khi từ chối)" maxLength={1000} />
               <button className="btn small-btn" type="submit" name="decision" value="approve">Thêm vào thư viện</button>
               <button className="btn secondary small-btn" type="submit" name="decision" value="reject">Từ chối</button>
@@ -74,8 +74,8 @@ export default async function AdminIngredientsPage() {
               <Link href={`/ingredients/${s.ingredient_id}`}>{s.a?.name_vi ?? s.ingredient_id}</Link> ⇄{' '}
               <Link href={`/ingredients/${s.substitute_id}`}>{s.b?.name_vi ?? s.substitute_id}</Link>
             </strong>
-            <p className="small prewrap" style={{ margin: '0.3rem 0' }}>{s.note}</p>
-            <p className="small muted" style={{ margin: 0 }}><UserLink id={s.user_id} name={s.author?.display_name} /> · {fmtTime(s.created_at)}</p>
+            <p className="small prewrap m-xs">{s.note}</p>
+            <p className="small muted m-0"><UserLink id={s.user_id} name={s.author?.display_name} /> · {fmtTime(s.created_at)}</p>
             <form action={moderateSubstituteAction} className="row-actions">
               <input type="hidden" name="id" value={s.id} />
               <input type="hidden" name="back" value="admin" />

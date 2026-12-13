@@ -109,7 +109,7 @@ export default async function UserPage({ params }: { params: Promise<Params> }) 
         </div>
       </header>
       <Flash />
-      <dl className="hero-stats" style={{ margin: '0 0 2rem' }}>
+      <dl className="hero-stats mb-xl">
         {stats.map((x) => <div key={x.l}><dt>{x.l.charAt(0).toUpperCase() + x.l.slice(1)}</dt><dd className="mono">{x.n}</dd></div>)}
       </dl>
 

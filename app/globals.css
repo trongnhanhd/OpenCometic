@@ -1266,12 +1266,12 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .inci-label-text { margin: 0.5rem 0 0; font-size: 0.9rem; line-height: 1.6; }
 
 /* Tiện ích nhỏ và dọn trang chi tiết công thức */
-.mt-0 { margin-top: 0; }
-.mt-s { margin-top: 0.4rem; }
-.mb-0 { margin-bottom: 0; }
-.m-0 { margin: 0; }
-.m-s { margin: 0.3rem 0 0.5rem; }
-.input-s { width: 7rem; }
+.mt-0 { margin-top: 0 !important; }
+.mt-s { margin-top: 0.4rem !important; }
+.mb-0 { margin-bottom: 0 !important; }
+.m-0 { margin: 0 !important; }
+.m-s { margin: 0.3rem 0 0.5rem !important; }
+.input-s { width: 7rem !important; }
 .status-notice { margin-bottom: 1rem; border-radius: var(--radius-lg); }
 .tool-card { margin-bottom: 1rem; padding: 1.1rem 1.3rem; border-radius: var(--radius-lg); }
 .tool-card .aside-title { margin-bottom: 0.4rem; }
@@ -1296,7 +1296,6 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .batch-fields .grow input { width: 100%; }
 .batch-check-form .check-chips { align-items: center; }
 .batch-check-form .check-chips .btn { margin-left: auto; }
-.input-xs { width: 5rem; }
 .batch-delete { margin-top: 0.6rem; }
 .batch-delete .btn { display: inline-flex; gap: 0.3rem; align-items: center; }
 .batch-delete .icon { font-size: 16px; }
@@ -1308,6 +1307,29 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .input-m { width: 9rem; }
 .grow-input { flex: 1; min-width: 220px; }
 .stack-form { display: grid; gap: 0.4rem; }
-.w-full { width: 100%; }
+.w-full { width: 100% !important; }
 .admin-shell .input-m, .input-m { width: 9rem; flex: none; }
 .req-admin .admin-item-title { margin: 0.5rem 0 0.2rem; }
+
+/* Tiện ích thay style viết thẳng */
+.mt-xs { margin-top: 0.3rem !important; margin-bottom: 0 !important; }
+.mt-l { margin-top: 2rem !important; }
+.mb-xs { margin: 0 0 0.3rem !important; }
+.mb-s { margin-bottom: 0.5rem !important; }
+.mb-m { margin-bottom: 1rem !important; }
+.mb-l { margin-bottom: 1.5rem !important; }
+.mb-xl { margin: 0 0 2rem !important; }
+.m-xs { margin: 0.3rem 0 !important; }
+.m-sm { margin: 0.7rem 0 !important; }
+.ml-s { margin-left: 0.4rem !important; }
+.ml-0 { margin-left: 0 !important; }
+.inline { display: inline !important; }
+.fw-normal { font-weight: 400 !important; }
+.input-xs { width: 5.5rem !important; }
+.input-l { width: 14rem !important; min-width: 14rem !important; }
+.select-m { max-width: 280px !important; }
+.step-input { flex: 1; min-height: 44px; }
+.center-row { justify-content: center !important; }
+.wrap-row { flex-wrap: wrap; gap: 0.5rem 0.8rem; }
+.end-row { align-items: flex-end; }
+.tight-list { margin: 0.3rem 0 0.5rem; padding-left: 1.2rem; }

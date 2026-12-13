@@ -118,7 +118,7 @@ export default async function CheckPage({ searchParams }: { searchParams: Promis
           {!isPremium ? (
             <div className="card tonal cta-strip">
               <Icon name="auto_awesome" />
-              <p style={{ fontWeight: 400 }}>
+              <p className="fw-normal">
                 <strong>Khoảng pH chung, cặp nên dùng cùng, điều cần tránh và pha thêm vào</strong> dựa trên hướng dẫn nguyên liệu của
                 ban biên tập, dành cho thành viên premium.
               </p>

@@ -65,7 +65,7 @@ export default async function ProposePage() {
 
       {mine.length > 0 && (
         <>
-          <div className="section-head" style={{ marginTop: '2rem' }}><h2>Đề xuất của tôi</h2><span className="count-pill">{mine.length}</span></div>
+          <div className="section-head mt-l"><h2>Đề xuất của tôi</h2><span className="count-pill">{mine.length}</span></div>
           <div className="table-wrap data-table"><table>
             <thead><tr><th>Nguyên liệu</th><th>Trạng thái</th><th>Gửi</th><th></th></tr></thead>
             <tbody>

@@ -34,7 +34,7 @@ export default async function PrintPage({
 
   return (
     <article>
-      <div className="no-print row" style={{ marginBottom: '1rem' }}>
+      <div className="no-print row mb-m">
         <PrintButton />
         <a href={`/recipes/${r.slug}`}>← Quay lại công thức</a>
       </div>
@@ -72,7 +72,7 @@ export default async function PrintPage({
       {r.usage_vi && <p className="small"><strong>Cách dùng:</strong> {r.usage_vi}</p>}
       {r.contraindications_vi && <p className="small"><strong>Không dùng cho / thận trọng:</strong> {r.contraindications_vi}</p>}
 
-      <p className="small muted" style={{ marginTop: '2rem' }}>
+      <p className="small muted mt-l">
         {r.visibility === 'premium' ? (
           <>“{r.title_vi}” – {r.author_display}, OpenCosmetic Premium. Chỉ dùng cho thành viên premium; không chia sẻ lại công thức.</>
         ) : r.visibility === 'exclusive' ? (

@@ -19,7 +19,7 @@ export default function DocLayout({
         {eyebrow && <span className="chip mint doc-eyebrow"><Icon name={icon} /> {eyebrow}</span>}
         <h1>{title}</h1>
         {lead && <p className="lead">{lead}</p>}
-        {updated && <p className="small muted" style={{ margin: 0 }}>Cập nhật ngày {updated}</p>}
+        {updated && <p className="small muted m-0">Cập nhật ngày {updated}</p>}
       </header>
       <div className="doc-layout">
         {toc.length > 1 && (

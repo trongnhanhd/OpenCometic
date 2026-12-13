@@ -129,7 +129,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                 <td>
                   <form action={setRecipeStatus} className="row">
                     <input type="hidden" name="id" value={r.id} />
-                    <input name="note" placeholder="Ghi chú cho tác giả (cần sửa gì)" title="Tác giả thấy ghi chú này trên trang công thức" style={{ width: 200 }} />
+                    <input name="note" placeholder="Ghi chú cho tác giả (cần sửa gì)" title="Tác giả thấy ghi chú này trên trang công thức" className="input-m" />
                     {r.status !== 'published' && (
                       <button className="btn small" name="status" value="published" disabled={b.length > 0}>Xuất bản</button>
                     )}
@@ -165,11 +165,11 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
               {label(SEVERITY, w.severity)} · {label(WARNING_CATEGORY, w.category)} · {label(WARNING_STATUS, w.status)}
             </div>
             <div className="small">{target(w)} · <span className="muted">{w.id} · tạo bởi {w.creator?.display_name ?? w.created_by_name ?? 'không rõ'}</span></div>
-            <p style={{ margin: '0.4rem 0' }}>{w.text_vi}</p>
+            <p className="m-xs">{w.text_vi}</p>
             {w.review_note && <p className="small muted">Ghi chú duyệt: {w.review_note}</p>}
             <form action={reviewWarning} className="row">
               <input type="hidden" name="id" value={w.id} />
-              <input name="note" placeholder="Ghi chú cho người tạo (tùy chọn)" style={{ flex: '1 1 200px' }} />
+              <input name="note" placeholder="Ghi chú cho người tạo (tùy chọn)" className="grow-input" />
               <button className="btn small" name="status" value="approved" disabled={own || w.status === 'approved'} title={own ? 'Không thể tự duyệt cảnh báo của mình' : ''}>Duyệt</button>
               <button className="btn secondary small" name="status" value="needs_changes">Cần sửa</button>
               <button className="btn danger small" name="status" value="rejected">Từ chối</button>
