@@ -37,6 +37,7 @@ export default function GuidePage() {
           <li><strong>Chai lọ sạch</strong>: ưu tiên chai bơm, chai nhỏ giọt, tuýp, để tay không nhúng trực tiếp vào sản phẩm.</li>
         </ul>
         <p className="small muted">Dùng dụng cụ riêng cho mỹ phẩm, không dùng chung với nấu ăn.</p>
+        <p className="small">Xem <Link href="/equipment">Dụng cụ và thao tác</Link>: hình minh hoạ từng dụng cụ, cách dùng, lỗi hay gặp và thứ tự chế tạo chung.</p>
 
         <h2 id="ve-sinh">Vệ sinh và khử trùng</h2>
         <ol>

@@ -81,6 +81,7 @@ async function Nav() {
               <Link href="/group-buys">Mua chung nguyên liệu</Link>
               <Link href="/legal">Pháp lý và chức năng</Link>
               <Link href="/lab">Phòng pha chế theo hồ sơ da</Link>
+              <Link href="/equipment">Dụng cụ và thao tác</Link>
               <Link href="/skin-research">Nghiên cứu về da</Link>
               <hr />
               <Link href="/premium">Premium</Link>

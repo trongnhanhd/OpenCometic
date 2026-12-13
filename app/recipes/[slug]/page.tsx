@@ -24,6 +24,9 @@ import HazardRules from '@/components/HazardRules'
 import { checkHazards } from '@/lib/hazards'
 import SkinCompat, { type FeedbackSummary } from '@/components/SkinCompat'
 import ProfileFit, { type Fit, type MyFeedback } from '@/components/ProfileFit'
+import EquipIcon from '@/components/make/EquipIcon'
+import { ProcessMap, TempChart } from '@/components/make/Process'
+import { buildFlow, tempProfile } from '@/lib/process'
 import type { SkinScore } from '@/lib/skin'
 import { REGION_CODES, regionName, regionVerdict, type LegalRegion, type LegalRow } from '@/lib/legal'
 import Flash from '@/components/Flash'
@@ -183,6 +186,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const myCols = (myColData ?? []) as { id: number; title: string }[]
   const ext = (extStats ?? null) as ReviewSummary | null
 
+  const flow = buildFlow(r)
+  const tempProf = tempProfile(flow)
   const calcPhases = r.phases.map((p) => ({
     code: p.code,
     name_vi: p.name_vi,
@@ -492,15 +497,31 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               <BatchCalculator slug={r.slug} phases={calcPhases} defaultBatch={r.default_batch_g} prices={myPrices} community={communityPrices} />
               {r.contains_water && r.ph_min != null && r.ph_max != null && <PhHelper min={Number(r.ph_min)} max={Number(r.ph_max)} defaultBatch={r.default_batch_g} />}
 
+              <h2 id="quy-trinh">Thứ tự chế tạo</h2>
+              <ProcessMap flow={flow} />
+              {tempProf && (
+                <>
+                  <h3>Nhiệt độ theo thời gian</h3>
+                  <TempChart p={tempProf} />
+                </>
+              )}
+
               <h2>Cách làm</h2>
               <ol>{r.steps.map((s) => <li key={s.step_no}>{s.text_vi}</li>)}</ol>
+              {r.steps.length > 0 && (
+                <p><Link className="btn" href={`/recipes/${r.slug}/make`}>Bắt đầu làm từng bước</Link> <span className="muted small">Dụng cụ, lượng cân theo mẻ, nhiệt độ và hẹn giờ cho từng bước.</span></p>
+              )}
 
               <h2>Dụng cụ</h2>
-              <ul>
+              <ul className="equip-list">
                 {r.equipment.map((e) => (
-                  <li key={e.id}>{e.name_vi}{e.note && <span className="muted small"> – {e.note}</span>}</li>
+                  <li key={e.id}>
+                    <EquipIcon id={e.id} size={36} />
+                    <span>{e.name_vi}{e.note && <span className="muted small"> – {e.note}</span>}</span>
+                  </li>
                 ))}
               </ul>
+              <p className="small"><Link href="/equipment">Cách dùng dụng cụ và các thao tác cơ bản</Link></p>
             </>
           )}
 
