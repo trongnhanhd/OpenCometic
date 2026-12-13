@@ -1867,3 +1867,10 @@ a.flow-step:hover { border-color: var(--accent); }
 .perm-label { font-size: 11px; font-weight: 500; }
 .opt-abs-list { list-style: none; padding: 0; margin: 0 0 0.6rem; display: grid; gap: 0.6rem; }
 .opt-acid { height: 10px; margin: 0.2rem 0 0; max-width: 320px; }
+.lab-feel { display: grid; gap: 1rem; margin-top: 1rem; }
+.lab-feel .card, .lab-feel .viz { margin: 0; }
+.lab-feel-head { justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.lab-feel .goal-pick button.chip { cursor: pointer; font: inherit; font-size: 0.85rem; }
+.lab-feel .sense-row { grid-template-columns: 9rem 1fr 9.5rem; }
+.lab-feel .sense-axis { left: calc(9rem + 0.8rem); right: calc(9.5rem + 0.8rem); }
+@media (max-width: 720px) { .lab-feel .sense-row { grid-template-columns: 1fr; } }
