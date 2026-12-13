@@ -63,6 +63,7 @@ export default async function MyRecipes() {
     { href: '/my/collections', icon: 'bookmarks', title: 'Bộ sưu tập', hint: 'Bộ sưu tập và theo dõi' },
     { href: '/my/pantry', icon: 'inventory_2', title: 'Tủ nguyên liệu', hint: 'Nguyên liệu bạn đang có' },
     { href: '/my/prices', icon: 'payments', title: 'Bảng giá', hint: 'Tính chi phí mỗi mẻ' },
+    { href: '/shopping', icon: 'storefront', title: 'Giỏ đi chợ', hint: 'Gộp nguyên liệu nhiều công thức' },
     { href: '/community?mine=1', icon: 'forum', title: 'Bài viết của tôi', hint: 'Bài cộng đồng đã đăng' },
     { href: '/my/appeals', icon: 'gavel', title: 'Kháng nghị', hint: 'Quyết định kiểm duyệt' },
   ]
