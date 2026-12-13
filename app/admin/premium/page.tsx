@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
@@ -47,9 +46,11 @@ export default async function AdminPremium() {
 
   return (
     <>
-      <p className="small"><Link href="/admin">← Kiểm duyệt</Link></p>
+      <header className="page-head">
+        <h1>Đơn premium</h1>
+        <p className="lead">Xác nhận thanh toán chuyển khoản và theo dõi hạn premium của thành viên.</p>
+      </header>
       <Flash />
-      <h1>Đơn premium</h1>
       {!paymentConfigured() && (
         <p className="notice small">
           Chưa cấu hình tài khoản nhận tiền nên trang Premium chưa hiện mã QR. Đặt NEXT_PUBLIC_PAYMENT_BANK_ID, NEXT_PUBLIC_PAYMENT_ACCOUNT_NO,

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
+import Icon, { type IconName } from '@/components/Icon'
 import { CATEGORY, DIFFICULTY, PREMIUM_LICENSE_NAME, SKIN, formatVnd, label } from '@/lib/labels'
 import { PAYMENT, paymentConfigured, vietQrUrl } from '@/lib/payment'
 import { cancelPremiumOrder, subscribePremium } from './actions'
@@ -56,129 +57,156 @@ export default async function PremiumPage() {
   const until = premiumUntil ? new Date(premiumUntil) : null
   const active = isPremium && !isStaff
 
+  const bestPlan = planList.reduce<Plan | null>((b, p) => (!b || p.price_vnd / p.months < b.price_vnd / b.months ? p : b), null)
+  const STD_ICONS: IconName[] = ['science', 'verified', 'biotech', 'warning', 'inventory_2', 'spa']
+
   return (
     <>
       <Flash />
-      <h1>Công thức premium</h1>
-      <p>
-        Công thức mở do cộng đồng đóng góp và chia sẻ tự do theo CC BY-SA 4.0. Công thức premium do ban biên tập soạn, phải đạt bộ
-        tiêu chuẩn chi tiết dưới đây trước khi xuất bản, và dành cho thành viên đăng ký gói premium.
-      </p>
+      <header className="page-head premium-head">
+        <span className="chip ai doc-eyebrow"><Icon name="auto_awesome" /> Premium</span>
+        <h1>Công thức premium</h1>
+        <p className="lead">
+          Công thức mở do cộng đồng đóng góp và chia sẻ tự do theo CC BY-SA 4.0. Công thức premium do ban biên tập soạn, phải đạt bộ
+          tiêu chuẩn chi tiết dưới đây trước khi xuất bản, và dành cho thành viên đăng ký gói premium.
+        </p>
+      </header>
 
       {user && (
-        <div className={`notice${active ? ' ok-box' : ''}`} style={{ marginBottom: '1rem' }}>
-          {isStaff
-            ? 'Bạn thuộc ban quản trị nên xem được đầy đủ mọi công thức premium.'
-            : active
-              ? <>Gói premium của bạn còn hạn đến <strong>{until!.toLocaleDateString('vi-VN')}</strong>. Gia hạn bất cứ lúc nào, thời gian được cộng dồn.</>
-              : until
-                ? <>Gói premium của bạn đã hết hạn ngày {until.toLocaleDateString('vi-VN')}.</>
-                : 'Bạn chưa có gói premium.'}
+        <div className={`status-card${active || isStaff ? ' on' : ''}`}>
+          <Icon name={active || isStaff ? 'verified' : 'payments'} />
+          <div>
+            {isStaff
+              ? 'Bạn thuộc ban quản trị nên xem được đầy đủ mọi công thức premium.'
+              : active
+                ? <>Gói premium của bạn còn hạn đến <strong>{until!.toLocaleDateString('vi-VN')}</strong>. Gia hạn bất cứ lúc nào, thời gian được cộng dồn.</>
+                : until
+                  ? <>Gói premium của bạn đã hết hạn ngày {until.toLocaleDateString('vi-VN')}.</>
+                  : 'Bạn chưa có gói premium.'}
+          </div>
         </div>
       )}
 
-      <h2>Tiêu chuẩn của công thức premium</h2>
-      <div className="tiers">
-        {STANDARDS.map((g) => (
-          <div key={g.group} className="card">
-            <strong>{g.group}</strong>
-            <ul className="small" style={{ marginBottom: 0 }}>{g.items.map((i) => <li key={i}>{i}</li>)}</ul>
-          </div>
-        ))}
-      </div>
-
-      <h2>Công thức premium ({list.length})</h2>
-      {list.length === 0 ? (
-        <p className="muted">Ban biên tập đang hoàn thiện những công thức premium đầu tiên.</p>
-      ) : (
-        <div className="grid">
-          {list.map((r) => (
-            <Link key={r.id} href={`/recipes/${r.slug}`} className="card recipe-card">
-              <span className="badge premium">Premium</span>
-              <h3 style={{ margin: '0.3rem 0' }}>{r.title_vi}</h3>
-              <div className="chips">
-                <span className="chip">{label(CATEGORY, r.category)}</span>
-                <span className="chip">{label(DIFFICULTY, r.difficulty)}</span>
-                {r.skin_types.slice(0, 3).map((s) => <span key={s} className="chip">{label(SKIN, s)}</span>)}
+      <section id="goi" className="premium-section">
+        <div className="section-head"><h2>Gói thành viên premium</h2></div>
+        <div className="price-layout">
+          <ul className="benefit-list">
+            {BENEFITS.map((b) => <li key={b}><Icon name="verified" /><span>{b}</span></li>)}
+          </ul>
+          <div className="price-grid">
+            {planList.map((p) => (
+              <div key={p.id} className={`price-card${bestPlan?.id === p.id && planList.length > 1 ? ' best' : ''}`}>
+                {bestPlan?.id === p.id && planList.length > 1 && <span className="price-flag">Tiết kiệm nhất</span>}
+                <strong className="price-name">{p.name_vi}</strong>
+                <div className="price-value">{formatVnd(p.price_vnd)}</div>
+                <p className="muted small">{p.months > 1 ? `≈ ${formatVnd(Math.round(p.price_vnd / p.months))} / tháng` : 'Gia hạn theo tháng'}</p>
+                {user ? (
+                  <form action={subscribePremium}>
+                    <input type="hidden" name="plan_id" value={p.id} />
+                    <button className={`btn pill${bestPlan?.id === p.id ? '' : ' secondary'}`} type="submit">{active ? 'Gia hạn' : 'Đăng ký'}</button>
+                  </form>
+                ) : (
+                  <Link className="btn pill secondary" href="/login?next=/premium">Đăng nhập để đăng ký</Link>
+                )}
               </div>
-              {(r.benefits_vi || r.description_vi) && <p className="small">{(r.benefits_vi || r.description_vi)!.slice(0, 160)}{(r.benefits_vi || r.description_vi)!.length > 160 ? '…' : ''}</p>}
-              {r.target_users_vi && <p className="muted small" style={{ margin: 0 }}>Dành cho: {r.target_users_vi.slice(0, 100)}{r.target_users_vi.length > 100 ? '…' : ''}</p>}
-            </Link>
-          ))}
-        </div>
-      )}
-
-      <h2 id="goi">Gói thành viên premium</h2>
-      <ul>{BENEFITS.map((b) => <li key={b}>{b}</li>)}</ul>
-      <p className="small muted">
-        Thanh toán bằng chuyển khoản ngân hàng; ban quản trị xác nhận khi nhận được tiền (thường trong một ngày làm việc).
-        Công thức premium dùng theo điều khoản “{PREMIUM_LICENSE_NAME}”: tự làm cho bản thân, không chia sẻ lại công thức.
-      </p>
-      <div className="tiers">
-        {planList.map((p) => (
-          <div key={p.id} className="card tier">
-            <strong>{p.name_vi}</strong>
-            <div className="price">{formatVnd(p.price_vnd)}</div>
-            <p className="muted small">{p.months > 1 ? `≈ ${formatVnd(Math.round(p.price_vnd / p.months))} / tháng` : 'Gia hạn theo tháng'}</p>
-            {user ? (
-              <form action={subscribePremium}>
-                <input type="hidden" name="plan_id" value={p.id} />
-                <button className="btn" type="submit">{active ? 'Gia hạn' : 'Đăng ký'}</button>
-              </form>
-            ) : (
-              <Link className="btn" href="/login?next=/premium">Đăng nhập để đăng ký</Link>
-            )}
+            ))}
           </div>
-        ))}
-      </div>
+        </div>
+        <p className="small muted">
+          Thanh toán bằng chuyển khoản ngân hàng; ban quản trị xác nhận khi nhận được tiền (thường trong một ngày làm việc).
+          Công thức premium dùng theo điều khoản “{PREMIUM_LICENSE_NAME}”: tự làm cho bản thân, không chia sẻ lại công thức.
+        </p>
+      </section>
 
       {user && orderList.length > 0 && (
-        <section id="don">
-          <h2>Đơn đăng ký của bạn</h2>
+        <section id="don" className="premium-section">
+          <div className="section-head"><h2>Đơn đăng ký của bạn</h2><span className="count-pill">{orderList.length}</span></div>
           {pending.map((o) => (
-            <div key={o.id} className="card" style={{ marginBottom: '1rem' }}>
-              <strong>{planName.get(o.plan_id) ?? o.plan_id}: chuyển {formatVnd(o.price_vnd)}</strong>
-              {paymentConfigured() ? (
-                <>
-                  <div>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={vietQrUrl(o.price_vnd, o.payment_code)} alt={`Mã QR chuyển khoản ${formatVnd(o.price_vnd)}`} width={260} height={260} style={{ maxWidth: '100%', height: 'auto' }} />
-                  </div>
-                  <p className="small">
-                    Quét mã bằng ứng dụng ngân hàng. Nếu chuyển tay: số tài khoản <strong>{PAYMENT.accountNo}</strong>
-                    {PAYMENT.accountName && <> ({PAYMENT.accountName})</>}, số tiền <strong>{formatVnd(o.price_vnd)}</strong>,
-                    nội dung <strong>{o.payment_code}</strong>.
-                  </p>
-                </>
-              ) : (
-                <p className="small">Ban quản trị sẽ gửi thông tin chuyển khoản. Khi chuyển, ghi nội dung <strong>{o.payment_code}</strong>.</p>
+            <div key={o.id} className="card pay-card">
+              {paymentConfigured() && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className="pay-qr" src={vietQrUrl(o.price_vnd, o.payment_code)} alt={`Mã QR chuyển khoản ${formatVnd(o.price_vnd)}`} width={220} height={220} />
               )}
-              <form action={cancelPremiumOrder}>
-                <input type="hidden" name="id" value={o.id} />
-                <button className="btn secondary small" type="submit">Huỷ đơn này</button>
-              </form>
+              <div className="pay-main">
+                <span className="chip">Chờ thanh toán</span>
+                <h3>{planName.get(o.plan_id) ?? o.plan_id}: chuyển {formatVnd(o.price_vnd)}</h3>
+                {paymentConfigured() ? (
+                  <dl className="kv pay-kv">
+                    <dt>Số tài khoản</dt><dd><strong>{PAYMENT.accountNo}</strong>{PAYMENT.accountName && <> ({PAYMENT.accountName})</>}</dd>
+                    <dt>Số tiền</dt><dd><strong>{formatVnd(o.price_vnd)}</strong></dd>
+                    <dt>Nội dung</dt><dd><code>{o.payment_code}</code></dd>
+                  </dl>
+                ) : (
+                  <p className="small">Ban quản trị sẽ gửi thông tin chuyển khoản. Khi chuyển, ghi nội dung <code>{o.payment_code}</code>.</p>
+                )}
+                <p className="small muted">Quét mã bằng ứng dụng ngân hàng, hoặc chuyển tay với đúng số tiền và nội dung trên.</p>
+                <form action={cancelPremiumOrder}>
+                  <input type="hidden" name="id" value={o.id} />
+                  <button className="btn secondary pill small-btn danger-btn" type="submit">Huỷ đơn này</button>
+                </form>
+              </div>
             </div>
           ))}
-          <table className="small">
-            <thead><tr><th>Ngày</th><th>Gói</th><th className="num">Số tiền</th><th>Nội dung CK</th><th>Trạng thái</th></tr></thead>
-            <tbody>
-              {orderList.map((o) => (
-                <tr key={o.id}>
-                  <td>{new Date(o.created_at).toLocaleDateString('vi-VN')}</td>
-                  <td>{planName.get(o.plan_id) ?? `${o.months} tháng`}</td>
-                  <td className="num">{formatVnd(o.price_vnd)}</td>
-                  <td>{o.payment_code}</td>
-                  <td>{ORDER_STATUS[o.status] ?? o.status}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="table-wrap data-table">
+            <table>
+              <thead><tr><th>Ngày</th><th>Gói</th><th className="num">Số tiền</th><th>Nội dung CK</th><th>Trạng thái</th></tr></thead>
+              <tbody>
+                {orderList.map((o) => (
+                  <tr key={o.id}>
+                    <td className="mono small">{new Date(o.created_at).toLocaleDateString('vi-VN')}</td>
+                    <td>{planName.get(o.plan_id) ?? `${o.months} tháng`}</td>
+                    <td className="num">{formatVnd(o.price_vnd)}</td>
+                    <td><code>{o.payment_code}</code></td>
+                    <td><span className={`chip${o.status === 'paid' ? ' mint' : ''}`}>{ORDER_STATUS[o.status] ?? o.status}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
       )}
+
+      <section className="premium-section">
+        <div className="section-head"><h2>Công thức premium</h2><span className="count-pill">{list.length}</span></div>
+        {list.length === 0 ? (
+          <div className="empty-state"><Icon name="auto_awesome" /><p>Ban biên tập đang hoàn thiện những công thức premium đầu tiên.</p></div>
+        ) : (
+          <div className="card-grid">
+            {list.map((r) => (
+              <Link key={r.id} href={`/recipes/${r.slug}`} className="card recipe-card premium-tile">
+                <span className="chip ai">Premium</span>
+                <h3>{r.title_vi}</h3>
+                <div className="chips">
+                  <span className="chip">{label(CATEGORY, r.category)}</span>
+                  <span className="chip">{label(DIFFICULTY, r.difficulty)}</span>
+                  {r.skin_types.slice(0, 3).map((s) => <span key={s} className="chip">{label(SKIN, s)}</span>)}
+                </div>
+                {(r.benefits_vi || r.description_vi) && <p className="small">{(r.benefits_vi || r.description_vi)!.slice(0, 160)}{(r.benefits_vi || r.description_vi)!.length > 160 ? '…' : ''}</p>}
+                {r.target_users_vi && <p className="muted small m-0">Dành cho: {r.target_users_vi.slice(0, 100)}{r.target_users_vi.length > 100 ? '…' : ''}</p>}
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="premium-section">
+        <div className="section-head"><h2>Tiêu chuẩn của công thức premium</h2></div>
+        <div className="std-grid">
+          {STANDARDS.map((g, i) => (
+            <div key={g.group} className="card panel">
+              <h3 className="aside-title"><Icon name={STD_ICONS[i % STD_ICONS.length]} /> {g.group}</h3>
+              <ul className="small rules-list">{g.items.map((it) => <li key={it}>{it}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {!isPremium && (
-        <p className="muted small" style={{ marginTop: '1.5rem' }}>
-          Muốn công thức thiết kế riêng theo hồ sơ da của bạn? Xem <Link href="/exclusive">Công thức độc quyền</Link>.
-        </p>
+        <div className="card tonal cta-strip">
+          <Icon name="face" />
+          <p>Muốn công thức thiết kế riêng theo hồ sơ da của bạn?</p>
+          <Link className="btn pill" href="/exclusive">Xem công thức độc quyền</Link>
+        </div>
       )}
     </>
   )

@@ -18,11 +18,13 @@ export default async function AdminCommunityPage({ searchParams }: { searchParam
   const posts = (data ?? []) as unknown as ForumPost[]
   return (
     <>
-      <p><Link href="/admin">← Kiểm duyệt</Link> · <Link href="/community">Cộng đồng</Link></p>
-      <h1>Kiểm duyệt cộng đồng</h1>
-      <p className="muted">
+      <p className="small admin-sublinks"><Link href="/community">Cộng đồng</Link></p>
+      <header className="page-head">
+        <h1>Kiểm duyệt cộng đồng</h1>
+      <p className="lead">
         Tin luật và tin tức của thành viên chờ ở đây. Mở nguồn, đối chiếu nội dung với văn bản gốc rồi duyệt; nếu sai hoặc không có nguồn tin cậy thì ẩn và ghi lý do.
       </p>
+      </header>
       <Flash />
       <p className="small">
         {status === 'pending' ? <strong>Chờ duyệt</strong> : <Link href="/admin/community">Chờ duyệt</Link>} ·{' '}
@@ -32,9 +34,9 @@ export default async function AdminCommunityPage({ searchParams }: { searchParam
       <ul className="forum-list">
         {posts.map((p) => (
           <li key={p.id} className="card">
-            <div className="chips" style={{ margin: 0 }}><span className="chip">{forumLabel(p.category)}</span></div>
+            <div className="chips m-0"><span className="chip">{forumLabel(p.category)}</span></div>
             <h3><Link className="title" href={`/community/${p.id}`}>{p.title}</Link></h3>
-            <p className="small muted" style={{ margin: 0 }}>
+            <p className="small muted m-0">
               {p.author?.display_name ?? 'Thành viên'} · {fmtTime(p.created_at)}
               {p.source_url && <> · nguồn: <a href={p.source_url} target="_blank" rel="nofollow ugc noopener noreferrer">{p.source_url}</a></>}
             </p>

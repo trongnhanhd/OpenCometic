@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Icon from '@/components/Icon'
 import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { LEGAL_DISCLAIMER, LEGAL_STATUS, LIMITS_STATUS, regionVerdict, type LegalRegion, type LegalRow } from '@/lib/legal'
@@ -16,15 +17,15 @@ export default async function RecipeLegalPage({ params }: { params: Promise<{ sl
   if (!isPremium) {
     return (
       <article>
-        <p className="small"><Link href={`/recipes/${r.slug}`}>← {r.title_vi}</Link></p>
-        <h1>Tra cứu pháp lý: {r.title_vi}</h1>
+        <nav className="crumbs small" aria-label="Đường dẫn"><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link><span aria-hidden="true">/</span><span>Pháp lý</span></nav>
+        <header className="page-head"><span className="chip ai doc-eyebrow"><Icon name="gavel" /> Premium</span><h1>Tra cứu pháp lý</h1><p className="lead">{r.title_vi}</p></header>
         <div className="card paywall">
           <strong>Tra cứu pháp lý dành cho thành viên premium.</strong>
           <p className="small">
             Đối chiếu từng thành phần bị giới hạn (chất bảo quản, chất gây dị ứng hương liệu…) với quy định của Mỹ, EU, ASEAN, Trung Quốc,
             Hàn Quốc và Việt Nam, kèm thủ tục đưa sản phẩm ra thị trường và yêu cầu ghi nhãn của từng nơi.
           </p>
-          {user ? <Link className="btn" href="/premium#goi">Đăng ký premium</Link> : <Link className="btn" href={`/login?next=/recipes/${r.slug}/legal`}>Đăng nhập</Link>}
+          {user ? <Link className="btn pill" href="/premium#goi">Đăng ký premium</Link> : <Link className="btn pill" href={`/login?next=/recipes/${r.slug}/legal`}>Đăng nhập</Link>}
         </div>
       </article>
     )
@@ -39,15 +40,19 @@ export default async function RecipeLegalPage({ params }: { params: Promise<{ sl
 
   return (
     <article>
-      <p className="small"><Link href={`/recipes/${r.slug}`}>← {r.title_vi}</Link> · <Link href="/legal#khu-vuc">Pháp lý theo khu vực</Link> · <Link href={`/legal?recipe=${r.slug}#ket-qua`}>Phân tích khoảng tối ưu (Pháp lý và chức năng)</Link></p>
-      <h1>Tra cứu pháp lý: {r.title_vi}</h1>
+      <nav className="crumbs small" aria-label="Đường dẫn"><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link><span aria-hidden="true">/</span><span>Pháp lý</span></nav>
+      <header className="page-head">
+      <h1>Tra cứu pháp lý</h1>
+      <p className="lead">{r.title_vi}</p>
+      <div className="chips"><Link className="chip big" href="/legal#khu-vuc"><Icon name="explore" /> Pháp lý theo khu vực</Link><Link className="chip big" href={`/legal?recipe=${r.slug}#ket-qua`}><Icon name="tune" /> Phân tích khoảng tối ưu</Link></div>
+      </header>
       <p className="muted small">
         Loại sản phẩm: {label(PRODUCT_TYPE, r.product_type)}{r.contains_water ? ' · chứa nước' : ''}. Nhãn INCI: {(r.inci_label as string[]).join(', ')}.
       </p>
       <p className="notice small">{LEGAL_DISCLAIMER}</p>
       {error && <p className="error">{error.message}</p>}
 
-      <table className="small legal-summary">
+      <div className="table-wrap data-table"><table className="legal-summary">
         <thead><tr><th>Khu vực</th><th>Kết luận về thành phần</th><th>Dữ liệu giới hạn</th></tr></thead>
         <tbody>
           {regions.map((g) => {
@@ -61,18 +66,18 @@ export default async function RecipeLegalPage({ params }: { params: Promise<{ sl
             )
           })}
         </tbody>
-      </table>
+      </table></div>
 
       {regions.map((g) => {
         const list = rows.filter((x) => x.region_code === g.code)
         const v = regionVerdict(list)
         return (
           <section key={g.code} id={g.code.toLowerCase()} className="card legal-region">
-            <h2 style={{ marginTop: 0 }}>{g.name_vi} <span className={`verdict ${v.cls}`}>{v.text}</span></h2>
+            <h2 className="legal-region-title">{g.name_vi} <span className={`verdict ${v.cls}`}>{v.text}</span></h2>
             {list.length === 0 ? (
               <p className="small">Công thức không có chất bảo quản, chất gây dị ứng hay thành phần nào có giới hạn trong dữ liệu của khu vực này.</p>
             ) : (
-              <table className="small">
+              <div className="table-wrap data-table"><table>
                 <thead><tr><th>Thành phần</th><th className="num">Trong công thức</th><th className="num">Tối đa</th><th>Tham chiếu</th><th>Kết quả</th></tr></thead>
                 <tbody>
                   {list.map((x, i) => (
@@ -88,10 +93,10 @@ export default async function RecipeLegalPage({ params }: { params: Promise<{ sl
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             )}
-            <details style={{ marginTop: '0.6rem' }}>
-              <summary className="small">Thủ tục đưa ra thị trường và ghi nhãn tại {g.name_vi}</summary>
+            <details className="skin-edit legal-more">
+              <summary>Thủ tục đưa ra thị trường và ghi nhãn tại {g.name_vi}</summary>
               <p className="small"><strong>Khung pháp lý:</strong> {g.framework_vi}</p>
               <p className="small"><strong>Cơ quan quản lý:</strong> {g.authority_vi}</p>
               <p className="small"><strong>Đưa sản phẩm ra thị trường:</strong> {g.market_entry_vi}</p>

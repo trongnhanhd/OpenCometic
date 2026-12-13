@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
+import Icon, { type IconName } from '@/components/Icon'
 import { RECIPE_STATUS, SEVERITY, WARNING_CATEGORY, WARNING_STATUS, label } from '@/lib/labels'
 import { reviewWarning, setExpert, setRecipeStatus, setRole } from './actions'
 
@@ -36,6 +37,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const { count: pendingProposals } = await supabase.from('ingredient_proposals').select('id', { count: 'exact', head: true }).eq('status', 'pending')
   const { count: pendingSubs } = await supabase.from('ingredient_substitutes').select('id', { count: 'exact', head: true }).eq('status', 'pending')
   const { count: openAppeals } = await supabase.from('appeals').select('id', { count: 'exact', head: true }).eq('status', 'open')
+  const { count: pendingSuppliers } = await supabase.from('suppliers').select('id', { count: 'exact', head: true }).eq('status', 'pending')
   const { count: openNominations } = await supabase.from('moderator_nominations').select('id', { count: 'exact', head: true }).eq('status', 'open')
   const { count: pendingPhotos } = await supabase.from('recipe_photos').select('id', { count: 'exact', head: true }).eq('status', 'pending')
   const [{ data: recipes }, { data: warnings }, { data: events }, { data: ingredients }, { data: profiles }] = await Promise.all([
@@ -74,36 +76,60 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     return r ? <>Công thức: <Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link></> : `Công thức: ${w.target_id}`
   }
 
+  const queues: { href: string; title: string; hint: string; icon: IconName; count: number | null; admin?: boolean }[] = [
+    { href: '/admin/reports', title: 'Báo cáo vi phạm', hint: 'đang mở', icon: 'warning', count: openReports },
+    { href: '/admin/ingredients', title: 'Đề xuất nguyên liệu', hint: 'chờ duyệt', icon: 'science', count: (pendingProposals ?? 0) + (pendingSubs ?? 0) },
+    { href: '/admin/photos', title: 'Ảnh thành phẩm', hint: 'chờ duyệt', icon: 'face', count: pendingPhotos },
+    { href: '/admin/suppliers', title: 'Cửa hàng', hint: 'chờ duyệt', icon: 'storefront', count: pendingSuppliers },
+    { href: '/admin/community', title: 'Tin luật, tin tức', hint: 'chờ đối chiếu nguồn', icon: 'forum', count: null },
+    { href: '/admin/appeals', title: 'Kháng nghị', hint: 'đang chờ', icon: 'history', count: openAppeals, admin: true },
+    { href: '/admin/nominations', title: 'Đề cử điều hành viên', hint: 'đang mở', icon: 'groups', count: openNominations, admin: true },
+  ]
+  const openWarnings = wstatus === 'open' ? wl.length : null
+  const unpublished = (recipes ?? []).filter((r) => r.status === 'pending_review').length
+
   return (
     <div>
-      <h1>Kiểm duyệt</h1>
-      <p className="small">
-        <Link href="/admin/reports">Báo cáo vi phạm{openReports ? ` (${openReports} đang mở)` : ''}</Link> ·{' '}
-        <Link href="/admin/ingredients">Đề xuất nguyên liệu{pendingProposals || pendingSubs ? ` (${(pendingProposals ?? 0) + (pendingSubs ?? 0)} chờ duyệt)` : ''}</Link> ·{' '}
-        {isAdmin && <><Link href="/admin/appeals">Kháng nghị{openAppeals ? ` (${openAppeals} đang chờ)` : ''}</Link> ·{' '}</>}
-        {isAdmin && <><Link href="/admin/nominations">Đề cử điều hành viên{openNominations ? ` (${openNominations} đang mở)` : ''}</Link> ·{' '}</>}
-        <Link href="/admin/photos">Duyệt ảnh{pendingPhotos ? ` (${pendingPhotos} chờ duyệt)` : ''}</Link> ·{' '}
-        <Link href="/admin/community">Kiểm duyệt cộng đồng (tin luật, tin tức chờ duyệt)</Link>
-      </p>
-      <p className="muted">Bạn đang đăng nhập với vai trò <strong>{profile?.role}</strong>. · <Link href="/admin/requests">Yêu cầu công thức độc quyền</Link> · <Link href="/admin/premium">Đơn premium</Link></p>
+      <header className="page-head">
+        <h1>Kiểm duyệt</h1>
+        <p className="lead">
+          Bạn đang đăng nhập với vai trò <span className="chip mint">{profile?.role}</span>. Mọi lần chuyển trạng thái đều được ghi vào lịch sử bên dưới.
+        </p>
+      </header>
       <Flash />
+      <dl className="hero-stats admin-stats">
+        <div><dt>Công thức chờ duyệt</dt><dd>{unpublished}</dd></div>
+        {openWarnings != null && <div><dt>Cảnh báo cần xử lý</dt><dd>{openWarnings}</dd></div>}
+        <div><dt>Báo cáo đang mở</dt><dd>{openReports ?? 0}</dd></div>
+        <div><dt>Ảnh chờ duyệt</dt><dd>{pendingPhotos ?? 0}</dd></div>
+      </dl>
+      <div className="tile-grid queue-grid">
+        {queues.filter((q) => !q.admin || isAdmin).map((q) => (
+          <Link key={q.href} className={`shortcut${q.count ? ' has-count' : ''}`} href={q.href}>
+            <Icon name={q.icon} />
+            <span><strong>{q.title}</strong><span className="small muted">{q.count ? `${q.count} ${q.hint}` : q.count === 0 ? 'Không có việc chờ' : q.hint}</span></span>
+            {!!q.count && <span className="queue-count">{q.count}</span>}
+          </Link>
+        ))}
+      </div>
 
-      <h2 id="cong-thuc">Công thức</h2>
+      <section className="admin-section">
+      <div className="section-head"><h2 id="cong-thuc">Công thức</h2><span className="count-pill">{(recipes ?? []).length}</span></div>
       <p className="muted small">Nút “Xuất bản” chỉ bật khi mọi cảnh báo nguy hiểm liên quan đã được duyệt. Cơ sở dữ liệu cũng tự chặn nếu chưa đủ điều kiện.</p>
-      <table>
+      <div className="table-wrap data-table"><table>
         <thead><tr><th>Công thức</th><th>Trạng thái</th><th>Cảnh báo chặn xuất bản</th><th>Thao tác</th></tr></thead>
         <tbody>
           {(recipes ?? []).map((r) => {
             const b = blockers.get(r.id) ?? []
             return (
               <tr key={r.id}>
-                <td><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link>{r.visibility === 'exclusive' && <> <span className="badge">Độc quyền</span></>}{r.visibility === 'premium' && <> <span className="badge premium">Premium</span></>}<div className="muted small">{r.id} · v{r.version}</div></td>
-                <td>{label(RECIPE_STATUS, r.status)}</td>
+                <td><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link>{r.visibility === 'exclusive' && <> <span className="chip ai">Độc quyền</span></>}{r.visibility === 'premium' && <> <span className="chip mint">Premium</span></>}<div className="muted small">{r.id} · v{r.version}</div></td>
+                <td><span className={`chip status-${r.status}`}>{label(RECIPE_STATUS, r.status)}</span></td>
                 <td className="small">{b.length ? <span className="chip danger">{b.join(', ')}</span> : <span className="muted">Không còn</span>}</td>
                 <td>
                   <form action={setRecipeStatus} className="row">
                     <input type="hidden" name="id" value={r.id} />
-                    <input name="note" placeholder="Ghi chú cho tác giả (cần sửa gì)" title="Tác giả thấy ghi chú này trên trang công thức" style={{ width: 200 }} />
+                    <input name="note" placeholder="Ghi chú cho tác giả (cần sửa gì)" aria-label="Ghi chú cho tác giả" title="Tác giả thấy ghi chú này trên trang công thức" className="input-m" />
                     {r.status !== 'published' && (
                       <button className="btn small" name="status" value="published" disabled={b.length > 0}>Xuất bản</button>
                     )}
@@ -116,33 +142,34 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             )
           })}
         </tbody>
-      </table>
+      </table></div>
+      </section>
 
-      <h2 id="canh-bao">Cảnh báo an toàn</h2>
-      <form method="get" className="row" style={{ marginBottom: '0.6rem' }}>
-        <select name="wstatus" defaultValue={wstatus}>
+      <section className="admin-section">
+      <div className="section-head"><h2 id="canh-bao">Cảnh báo an toàn</h2><span className="count-pill">{wl.length}</span></div>
+      <form method="get" className="row filter-row">
+        <select name="wstatus" defaultValue={wstatus} aria-label="Lọc cảnh báo theo trạng thái">
           <option value="open">Cần xử lý (chờ duyệt, cần sửa)</option>
           <option value="approved">Đã duyệt</option>
           <option value="rejected">Từ chối</option>
           <option value="all">Tất cả</option>
         </select>
-        <button className="btn secondary small" type="submit">Lọc</button>
-        <span className="muted small">{wl.length} cảnh báo</span>
+        <button className="btn secondary pill small-btn" type="submit"><Icon name="tune" /> Lọc</button>
       </form>
       {wl.length === 0 && <p className="muted">Không có cảnh báo nào trong mục này.</p>}
       {wl.map((w) => {
         const own = w.created_by === user.id
         return (
-          <div key={w.id} className={`warning ${w.severity}`}>
+          <div key={w.id} className={`warning admin-warning ${w.severity}`}>
             <div className="meta">
               {label(SEVERITY, w.severity)} · {label(WARNING_CATEGORY, w.category)} · {label(WARNING_STATUS, w.status)}
             </div>
             <div className="small">{target(w)} · <span className="muted">{w.id} · tạo bởi {w.creator?.display_name ?? w.created_by_name ?? 'không rõ'}</span></div>
-            <p style={{ margin: '0.4rem 0' }}>{w.text_vi}</p>
+            <p className="m-xs">{w.text_vi}</p>
             {w.review_note && <p className="small muted">Ghi chú duyệt: {w.review_note}</p>}
             <form action={reviewWarning} className="row">
               <input type="hidden" name="id" value={w.id} />
-              <input name="note" placeholder="Ghi chú cho người tạo (tùy chọn)" style={{ flex: '1 1 200px' }} />
+              <input name="note" placeholder="Ghi chú cho người tạo (tùy chọn)" className="grow-input" />
               <button className="btn small" name="status" value="approved" disabled={own || w.status === 'approved'} title={own ? 'Không thể tự duyệt cảnh báo của mình' : ''}>Duyệt</button>
               <button className="btn secondary small" name="status" value="needs_changes">Cần sửa</button>
               <button className="btn danger small" name="status" value="rejected">Từ chối</button>
@@ -152,8 +179,11 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         )
       })}
 
-      <h2>Lịch sử kiểm duyệt gần đây</h2>
-      <table>
+      </section>
+
+      <section className="admin-section">
+      <div className="section-head"><h2>Lịch sử kiểm duyệt gần đây</h2></div>
+      <div className="table-wrap data-table"><table>
         <thead><tr><th>Thời gian</th><th>Đối tượng</th><th>Chuyển</th><th>Người thực hiện</th><th>Ghi chú</th></tr></thead>
         <tbody>
           {((events ?? []) as unknown as E[]).map((e) => (
@@ -167,12 +197,14 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           ))}
           {(events ?? []).length === 0 && <tr><td colSpan={5} className="muted">Chưa có.</td></tr>}
         </tbody>
-      </table>
+      </table></div>
+      </section>
 
       {isAdmin && (
         <>
-          <h2 id="thanh-vien">Thành viên và vai trò</h2>
-          <table>
+          <section className="admin-section">
+          <div className="section-head"><h2 id="thanh-vien">Thành viên và vai trò</h2><span className="count-pill">{(profiles ?? []).length}</span></div>
+          <div className="table-wrap data-table"><table>
             <thead><tr><th>Tên hiển thị</th><th>Vai trò</th><th>Danh hiệu chuyên gia</th></tr></thead>
             <tbody>
               {(profiles ?? []).map((p) => (
@@ -181,7 +213,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                   <td>
                     <form action={setRole} className="row">
                       <input type="hidden" name="id" value={p.id} />
-                      <select name="role" defaultValue={p.role}>
+                      <select name="role" defaultValue={p.role} aria-label="Vai trò thành viên">
                         <option value="member">Thành viên</option>
                         <option value="moderator">Điều hành viên</option>
                         <option value="admin">Quản trị viên</option>
@@ -199,7 +231,8 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
+          </section>
         </>
       )}
     </div>

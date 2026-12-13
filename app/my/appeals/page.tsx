@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Icon from '@/components/Icon'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
@@ -24,34 +25,36 @@ export default async function MyAppealsPage() {
 
   return (
     <>
-      <p><Link href="/my">← Trang của tôi</Link></p>
+      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Kháng nghị</span></nav>
+      <header className="page-head">
       <h1>Kháng nghị</h1>
-      <p className="muted">
+      <p className="lead">
         Nếu bạn cho rằng nội dung của mình bị ẩn hoặc bị trả về không đúng, hãy gửi kháng nghị kèm lý do. Một quản trị viên (không phải người ra
         quyết định ban đầu, khi có thể) sẽ xem xét. Với công thức và cảnh báo bị trả về, cách nhanh nhất thường là sửa theo ghi chú rồi gửi lại.
       </p>
+      </header>
       <Flash />
 
-      <h2>Nội dung đang bị ẩn hoặc trả về</h2>
-      {items.length === 0 && <p className="muted">Bạn không có nội dung nào bị ẩn hay bị trả về.</p>}
+      <div className="section-head"><h2>Nội dung đang bị ẩn hoặc trả về</h2><span className="count-pill">{items.length}</span></div>
+      {items.length === 0 && <div className="empty-state"><Icon name="verified" /><p>Bạn không có nội dung nào bị ẩn hay bị trả về.</p></div>}
       <ul className="forum-list">
         {items.map((i) => {
           const key = `${i.entity_type}:${i.entity_id}`
           return (
-            <li key={key} className="card">
-              <strong>{APPEAL_ENTITY[i.entity_type] ?? i.entity_type}</strong> <span className="chip">{TARGET_STATUS[i.status] ?? i.status}</span>{' '}
-              <Link href={i.link}>{i.title}</Link>
+            <li key={key} className="card admin-item">
+              <div className="chips m-0"><span className="chip">{APPEAL_ENTITY[i.entity_type] ?? i.entity_type}</span> <span className="chip danger">{TARGET_STATUS[i.status] ?? i.status}</span></div>
+              <h3 className="admin-item-title"><Link href={i.link}>{i.title}</Link></h3>
               <div className="small muted">{fmtTime(i.created_at)}</div>
               {open.has(key) ? (
-                <p className="small">Đã gửi kháng nghị, đang chờ xét.</p>
+                <p className="small"><span className="chip mint">Đã gửi kháng nghị, đang chờ xét</span></p>
               ) : (
-                <details>
-                  <summary className="small">Kháng nghị</summary>
-                  <form action={submitAppeal} className="stack small" style={{ maxWidth: '36rem' }}>
+                <details className="skin-edit appeal-box">
+                  <summary><Icon name="gavel" /> Kháng nghị</summary>
+                  <form action={submitAppeal} className="skin-form">
                     <input type="hidden" name="entity_type" value={i.entity_type} />
                     <input type="hidden" name="entity_id" value={i.entity_id} />
                     <textarea name="reason" required minLength={20} maxLength={2000} rows={3} placeholder="Vì sao quyết định chưa đúng? Bạn đã sửa gì (nếu có)?" />
-                    <button className="btn small-btn" type="submit">Gửi kháng nghị</button>
+                    <div><button className="btn pill" type="submit">Gửi kháng nghị</button></div>
                   </form>
                 </details>
               )}
@@ -60,19 +63,18 @@ export default async function MyAppealsPage() {
         })}
       </ul>
 
-      <h2 id="lich-su">Kháng nghị đã gửi</h2>
+      <div className="section-head appeal-history"><h2 id="lich-su">Kháng nghị đã gửi</h2><span className="count-pill">{appeals.length}</span></div>
       {appeals.length === 0 && <p className="muted">Chưa có kháng nghị nào.</p>}
       <ul className="forum-list">
         {appeals.map((a) => (
-          <li key={a.id} className="card">
-            <strong>{APPEAL_ENTITY[a.entity_type] ?? a.entity_type}</strong> <span className="chip">{APPEAL_STATUS[a.status] ?? a.status}</span>
-            <span className="small muted"> · gửi {fmtTime(a.created_at)}</span>
-            <div className="small prewrap">{a.reason}</div>
+          <li key={a.id} className="card admin-item">
+            <div className="chips m-0"><span className="chip">{APPEAL_ENTITY[a.entity_type] ?? a.entity_type}</span> <span className={`chip${a.status === 'open' ? '' : ' mint'}`}>{APPEAL_STATUS[a.status] ?? a.status}</span> <span className="small muted">gửi {fmtTime(a.created_at)}</span></div>
+            <div className="report-lines prewrap">{a.reason}</div>
             {a.decision_note && <div className="small"><strong>Phản hồi:</strong> {a.decision_note}</div>}
             {a.status === 'open' && (
               <form action={withdrawAppeal}>
                 <input type="hidden" name="id" value={a.id} />
-                <button className="btn secondary small-btn" type="submit">Rút kháng nghị</button>
+                <button className="btn secondary pill small-btn" type="submit">Rút kháng nghị</button>
               </form>
             )}
           </li>

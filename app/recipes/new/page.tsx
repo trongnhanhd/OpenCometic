@@ -4,26 +4,49 @@ import { getViewer } from '@/lib/supabase/server'
 import { loadEditorOptions } from '@/lib/editor-data'
 import { emptyRecipe } from '@/lib/editor'
 import { skeletonToEditor } from '@/lib/skeleton-draft'
+import { labToEditor } from '@/lib/lab-draft'
+import { decodeRows } from '@/lib/lab'
 import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
 import RecipeEditor from '@/components/RecipeEditor'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Đăng công thức' }
 
-export default async function NewRecipePage({ searchParams }: { searchParams: Promise<{ hs?: string }> }) {
-  const { hs } = await searchParams
+export default async function NewRecipePage({ searchParams }: { searchParams: Promise<{ hs?: string; lab?: string; pt?: string; ph?: string }> }) {
+  const { hs, lab, pt, ph } = await searchParams
   const { supabase, user } = await getViewer()
-  if (!user) redirect(`/login?next=${encodeURIComponent(hs ? `/recipes/new?hs=${hs}` : '/recipes/new')}`)
-  const [options, profile] = await Promise.all([
+  if (!user) {
+    const q = new URLSearchParams(Object.entries({ hs, lab, pt, ph }).filter((e): e is [string, string] => !!e[1])).toString()
+    redirect(`/login?next=${encodeURIComponent(q ? `/recipes/new?${q}` : '/recipes/new')}`)
+  }
+  const labRows = decodeRows(lab)
+  const [options, profile, labIngs] = await Promise.all([
     loadEditorOptions(supabase),
     // RLS: chỉ chủ hồ sơ đọc được hồ sơ da của mình
     hs ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).eq('id', hs).maybeSingle().then((r) => r.data as SkinProfile | null) : null,
+    labRows.length
+      ? supabase.from('ingredients').select('id, name_vi, phase_hint, functions').in('id', labRows.map((r) => r.id))
+          .then((r) => (r.data ?? []) as { id: string; name_vi: string; phase_hint: string | null; functions: string[] }[])
+      : [],
   ])
+  const phNum = ph != null && ph !== '' && Number.isFinite(Number(ph)) ? Number(ph) : null
+  const fromLab = labIngs.length > 0
   const fromSkin = profile && profile.concerns.some((c) => c !== 'other')
   return (
     <>
-      <h1>Đăng công thức mới</h1>
-      {fromSkin ? (
+      <header className="page-head">
+        <h1>Đăng công thức mới</h1>
+        <p className="lead">
+          Soạn tỷ lệ theo từng pha, kiểm tra tổng 100%, chất bảo quản và pH ngay khi nhập. Công thức được lưu dưới dạng nháp, chỉ bạn và
+          điều hành viên thấy cho tới khi được duyệt.
+        </p>
+      </header>
+      {fromLab ? (
+        <p className="notice">
+          Bản nháp được điền sẵn từ <Link href={`/lab?f=${encodeURIComponent(lab ?? '')}&pt=${pt === 'rinse_off' ? 'rinse_off' : 'leave_on'}${phNum != null ? `&ph=${phNum}` : ''}`}>phòng pha chế</Link>,
+          các nguyên liệu đã chia pha theo gợi ý pha. Xem lại thứ tự pha, các bước và đặt tên trước khi lưu. Chưa có gì được lưu cho tới khi bạn bấm lưu.
+        </p>
+      ) : fromSkin ? (
         <p className="notice">
           Bản nháp được điền sẵn từ khung gợi ý cho hồ sơ da <strong>{profile.name}</strong>. Khung chưa được kiểm nghiệm: xem lại tỉ lệ, cảnh báo và
           đổi tên trước khi lưu. Chưa có gì được lưu cho tới khi bạn bấm lưu. <Link href="/my/skin">Quay lại hồ sơ da</Link>
@@ -31,11 +54,14 @@ export default async function NewRecipePage({ searchParams }: { searchParams: Pr
       ) : hs ? (
         <p className="notice">Không tìm thấy hồ sơ da này, hoặc hồ sơ chưa chọn vấn đề da nào. Bạn vẫn có thể soạn từ đầu.</p>
       ) : null}
-      <p className="muted">
-        Công thức được lưu dưới dạng nháp, chỉ bạn và điều hành viên thấy. Khi bấm “Gửi duyệt”, hệ thống tự kiểm tra tổng 100%,
-        chất bảo quản, pH và giới hạn pháp lý EU/ASEAN. Bằng việc đăng, bạn đồng ý chia sẻ công thức theo giấy phép CC BY-SA 4.0.
+      <p className="muted small">
+        Khi bấm “Gửi duyệt”, hệ thống kiểm tra đầy đủ cả giới hạn pháp lý EU/ASEAN. Bằng việc đăng, bạn đồng ý chia sẻ công thức theo giấy
+        phép CC BY-SA 4.0.
       </p>
-      <RecipeEditor initial={fromSkin ? skeletonToEditor(profile) : emptyRecipe()} {...options} />
+      <RecipeEditor
+        initial={fromLab ? labToEditor(labRows, labIngs, pt === 'rinse_off' ? 'rinse_off' : 'leave_on', phNum) : fromSkin ? skeletonToEditor(profile) : emptyRecipe()}
+        {...options}
+      />
     </>
   )
 }

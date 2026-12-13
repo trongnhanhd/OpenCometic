@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { createPublicClient } from '@/lib/supabase/server'
+import DocLayout from '@/components/DocLayout'
 
 export const dynamic = 'force-dynamic'
 export const metadata = {
@@ -61,62 +62,61 @@ export default async function TransparencyPage() {
   const queueRows = (queues ?? []) as { queue: string; n: number }[]
 
   return (
-    <div style={{ maxWidth: 820 }}>
-      <h1>Minh bạch kiểm duyệt</h1>
-      <p>
-        OpenCosmetic công bố số liệu kiểm duyệt để cộng đồng thấy nội dung được xử lý thế nào. Số liệu chỉ là tổng hợp, không nêu tên người duyệt
-        hay nội dung đã bị ẩn. Xem thêm <Link href="/terms">điều khoản</Link> và{' '}
-        <Link href="/guide">hướng dẫn</Link>.
-      </p>
+    <DocLayout title="Minh bạch kiểm duyệt" eyebrow="Minh bạch" icon="monitoring" toc={[{ id: 'hang-doi-hien-tai', label: 'Hàng đợi hiện tại' }, { id: 'quyet-dinh-trong-30-ngay-qua', label: 'Quyết định trong 30 ngày qua' }, { id: 'thoi-gian-duyet-90-ngay', label: 'Thời gian duyệt (90 ngày)' }, { id: 'khong-dong-y-voi-quyet-dinh', label: 'Không đồng ý với quyết định?' }]}>
+        <p>
+          OpenCosmetic công bố số liệu kiểm duyệt để cộng đồng thấy nội dung được xử lý thế nào. Số liệu chỉ là tổng hợp, không nêu tên người duyệt
+          hay nội dung đã bị ẩn. Xem thêm <Link href="/terms">điều khoản</Link> và{' '}
+          <Link href="/guide">hướng dẫn</Link>.
+        </p>
 
-      <h2>Hàng đợi hiện tại</h2>
-      <div className="profile-stats">
-        {queueRows.map((q) => <div key={q.queue} className="card small"><strong>{q.n}</strong>{QUEUE[q.queue] ?? q.queue}</div>)}
-      </div>
+        <h2 id="hang-doi-hien-tai">Hàng đợi hiện tại</h2>
+        <div className="profile-stats">
+          {queueRows.map((q) => <div key={q.queue} className="card small"><strong>{q.n}</strong>{QUEUE[q.queue] ?? q.queue}</div>)}
+        </div>
 
-      <h2>Quyết định trong 30 ngày qua</h2>
-      {total === 0 ? (
-        <p className="muted">Chưa có quyết định kiểm duyệt nào trong 30 ngày qua.</p>
-      ) : (
-        <table>
-          <thead><tr><th>Loại nội dung</th><th>Quyết định</th><th className="num">Tổng</th></tr></thead>
-          <tbody>
-            {[...byEntity.entries()].map(([e, list]) => (
-              <tr key={e}>
-                <td>{ENTITY[e] ?? e}</td>
-                <td className="small">{list.map((x) => `${STATUS[x.to_status] ?? x.to_status}: ${x.n}`).join(' · ')}</td>
-                <td className="num">{list.reduce((a, x) => a + x.n, 0)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+        <h2 id="quyet-dinh-trong-30-ngay-qua">Quyết định trong 30 ngày qua</h2>
+        {total === 0 ? (
+          <p className="muted">Chưa có quyết định kiểm duyệt nào trong 30 ngày qua.</p>
+        ) : (
+          <table>
+            <thead><tr><th>Loại nội dung</th><th>Quyết định</th><th className="num">Tổng</th></tr></thead>
+            <tbody>
+              {[...byEntity.entries()].map(([e, list]) => (
+                <tr key={e}>
+                  <td>{ENTITY[e] ?? e}</td>
+                  <td className="small">{list.map((x) => `${STATUS[x.to_status] ?? x.to_status}: ${x.n}`).join(' · ')}</td>
+                  <td className="num">{list.reduce((a, x) => a + x.n, 0)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
 
-      <h2>Thời gian duyệt (90 ngày)</h2>
-      <p className="small muted">Từ lúc gửi duyệt đến quyết định đầu tiên. Trung vị: một nửa số lượt được xử lý nhanh hơn mức này; 90%: chín phần mười.</p>
-      {timeRows.length === 0 ? (
-        <p className="muted">Chưa đủ dữ liệu.</p>
-      ) : (
-        <table>
-          <thead><tr><th>Loại</th><th className="num">Số lượt</th><th className="num">Trung vị</th><th className="num">90%</th></tr></thead>
-          <tbody>
-            {timeRows.map((t) => (
-              <tr key={t.entity_type}>
-                <td>{ENTITY[t.entity_type] ?? t.entity_type}</td>
-                <td className="num">{t.decisions}</td>
-                <td className="num">{hours(t.median_hours)}</td>
-                <td className="num">{hours(t.p90_hours)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+        <h2 id="thoi-gian-duyet-90-ngay">Thời gian duyệt (90 ngày)</h2>
+        <p className="small muted">Từ lúc gửi duyệt đến quyết định đầu tiên. Trung vị: một nửa số lượt được xử lý nhanh hơn mức này; 90%: chín phần mười.</p>
+        {timeRows.length === 0 ? (
+          <p className="muted">Chưa đủ dữ liệu.</p>
+        ) : (
+          <table>
+            <thead><tr><th>Loại</th><th className="num">Số lượt</th><th className="num">Trung vị</th><th className="num">90%</th></tr></thead>
+            <tbody>
+              {timeRows.map((t) => (
+                <tr key={t.entity_type}>
+                  <td>{ENTITY[t.entity_type] ?? t.entity_type}</td>
+                  <td className="num">{t.decisions}</td>
+                  <td className="num">{hours(t.median_hours)}</td>
+                  <td className="num">{hours(t.p90_hours)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
 
-      <h2>Không đồng ý với quyết định?</h2>
-      <p>
-        Khi nội dung bị trả về hoặc bị ẩn, bạn nhận thông báo kèm lý do. Hãy sửa theo ghi chú rồi gửi lại, hoặc gửi{' '}
-        <Link href="/my/appeals">kháng nghị</Link>: một quản trị viên khác người ra quyết định ban đầu sẽ xem xét và trả lời.
-      </p>
-    </div>
+        <h2 id="khong-dong-y-voi-quyet-dinh">Không đồng ý với quyết định?</h2>
+        <p>
+          Khi nội dung bị trả về hoặc bị ẩn, bạn nhận thông báo kèm lý do. Hãy sửa theo ghi chú rồi gửi lại, hoặc gửi{' '}
+          <Link href="/my/appeals">kháng nghị</Link>: một quản trị viên khác người ra quyết định ban đầu sẽ xem xét và trả lời.
+        </p>
+    </DocLayout>
   )
 }

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Hazards from '@/components/Hazards'
+import Icon from '@/components/Icon'
 import HazardRules from '@/components/HazardRules'
 import FormulaInput from '@/components/FormulaInput'
 import { getViewer } from '@/lib/supabase/server'
@@ -131,13 +132,17 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
 
   return (
     <>
+      <header className="page-head premium-head">
+      <span className="chip ai doc-eyebrow"><Icon name="gavel" /> Premium</span>
       <h1>Pháp lý và chức năng</h1>
-      <p>
+      <p className="lead">
         Nhập hoặc tải công thức theo tên INCI, chọn một khu vực bán cho mỗi lần phân tích. OpenCosmetic đối chiếu từng thành phần với <strong>nồng độ tối đa</strong> theo
         quy định của khu vực, gợi ý <strong>khoảng dùng tối ưu</strong> cho từng tác dụng, khoảng pH hiệu quả, chất nên kết hợp và thời hạn bảo
         vệ của hệ bảo quản.
       </p>
-      <p className="notice small">{LEGAL_DISCLAIMER}</p>
+      <div className="chips"><a className="chip big" href="#khu-vuc"><Icon name="explore" /> Tóm tắt theo khu vực</a>{result && <a className="chip big active" href="#ket-qua"><Icon name="monitoring" /> Kết quả phân tích</a>}</div>
+      </header>
+      <p className="notice small legal-disclaimer"><Icon name="warning" /> <span>{LEGAL_DISCLAIMER}</span></p>
 
       {!isPremium ? (
         <div className="card paywall">
@@ -146,67 +151,68 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
             Phân tích công thức theo INCI cho Việt Nam, ASEAN, EU, Hoa Kỳ, Trung Quốc và Hàn Quốc: giới hạn nồng độ, khoảng tối ưu theo tác dụng,
             khoảng pH, chất kết hợp tốt và hiệu lực bảo quản. Bạn vẫn xem được tóm tắt khu vực bên dưới.
           </p>
-          {user ? <Link className="btn" href="/premium#goi">Đăng ký premium</Link> : <Link className="btn" href="/login?next=/legal">Đăng nhập</Link>}
+          {user ? <Link className="btn pill" href="/premium#goi">Đăng ký premium</Link> : <Link className="btn pill" href="/login?next=/legal">Đăng nhập</Link>}
         </div>
       ) : (
-        <form method="get" action="/legal#ket-qua" className="card analyze-form">
+        <form method="get" action="/legal#ket-qua" className="card post-form analyze-form">
           {fromRecipe && (
-            <p className="small" style={{ marginTop: 0 }}>
+            <p className="small from-recipe"><Icon name="science" />
               Đã điền từ công thức <Link href={`/recipes/${fromRecipe.slug}`}>{fromRecipe.title_vi}</Link>. Bạn có thể sửa trước khi phân tích.
             </p>
           )}
           <FormulaInput key={text} defaultValue={text} maxLength={MAX_TEXT} />
-          <fieldset className="row small" style={{ border: 0, padding: 0, margin: '0.8rem 0 0.4rem' }}>
-            <strong>Khu vực (chọn một):</strong>
-            {REGION_CODES.map((c) => (
-              <label key={c} className="check"><input type="radio" name="kv" value={c} defaultChecked={kv[0] === c} /> {regionName(c)}</label>
-            ))}
+          <fieldset className="plain-fieldset">
+            <legend>Khu vực (chọn một)</legend>
+            <div className="check-chips">
+              {REGION_CODES.map((c) => (
+                <label key={c} className="check-chip"><input type="radio" name="kv" value={c} defaultChecked={kv[0] === c} /><span>{regionName(c)}</span></label>
+              ))}
+            </div>
           </fieldset>
-          <div className="row small">
-            <label>
-              <strong>Loại sản phẩm:</strong>{' '}
+          <div className="form-row">
+            <label className="field"><span>Loại sản phẩm</span>
               <select name="pt" defaultValue={productType}>
                 <option value="leave_on">Lưu trên da (kem, serum, toner…)</option>
                 <option value="rinse_off">Rửa trôi (sữa rửa mặt, dầu gội…)</option>
               </select>
             </label>
-            <label>
-              <strong>pH dự kiến (không bắt buộc):</strong>{' '}
-              <input name="ph" inputMode="decimal" defaultValue={phRaw} placeholder="ví dụ 5,5" style={{ width: '6rem' }} />
+            <label className="field"><span>pH dự kiến (không bắt buộc)</span>
+              <input name="ph" inputMode="decimal" defaultValue={phRaw} placeholder="ví dụ 5,5" />
             </label>
-            <button className="btn" type="submit">Phân tích</button>
           </div>
+          <div className="form-foot"><button className="btn pill" type="submit"><Icon name="search" /> Phân tích</button></div>
         </form>
       )}
 
       {result && (
-        <section id="ket-qua">
-          <h2>Kết quả phân tích</h2>
-          <p className="muted small">
-            {regionsPicked.map((g) => g.name_vi).join(', ')} · {productType === 'rinse_off' ? 'sản phẩm rửa trôi' : 'sản phẩm lưu trên da'}
-            {ph !== null && <> · pH {String(ph).replace('.', ',')}</>} · nhận diện {result.items.length + result.catalog.length}/{result.items.length + result.catalog.length + result.unknown.length} thành phần
-          </p>
+        <section id="ket-qua" className="analyze-result">
+          <div className="section-head"><h2>Kết quả phân tích</h2><span className="count-pill">{result.items.length + result.catalog.length}/{result.items.length + result.catalog.length + result.unknown.length} nhận diện</span></div>
+          <div className="chips analyze-meta">
+            {regionsPicked.map((g) => <span key={g.code} className="chip mint"><Icon name="explore" /> {g.name_vi}</span>)}
+            <span className="chip">{productType === 'rinse_off' ? 'Sản phẩm rửa trôi' : 'Sản phẩm lưu trên da'}</span>
+            {ph !== null && <span className="chip">pH {String(ph).replace('.', ',')}</span>}
+          </div>
 
           {result.hazards.length > 0 && (
             <>
-              <h3 id="chat-cam">Chất cấm và phối hợp tạo chất cấm</h3>
+              <h3 id="chat-cam" className="analyze-h3">Chất cấm và phối hợp tạo chất cấm</h3>
               <Hazards hazards={result.hazards} />
             </>
           )}
           {result.hazards.some((h) => h.level === 'fail') && <HazardRules heading="h3" />}
 
-          <ul className="analyze-checks">
+          <ul className="analyze-checks card">
             {result.checks.map((c, i) => (
               <li key={i}><span className={`verdict ${CHECK_CLS[c.level]}`}>{c.level === 'ok' ? 'Đạt' : c.level === 'fail' ? 'Cần sửa' : c.level === 'warn' ? 'Lưu ý' : 'Thông tin'}</span> {c.text}</li>
             ))}
           </ul>
           {result.phWindow && (
-            <p className="small"><strong>Khoảng pH đề xuất cho cả công thức:</strong> {String(result.phWindow.min).replace('.', ',')}–{String(result.phWindow.max).replace('.', ',')} (giao của khoảng hiệu quả các thành phần có dữ liệu).</p>
+            <p className="status-card on ph-window"><Icon name="science" /><span><strong>Khoảng pH đề xuất cho cả công thức:</strong> {String(result.phWindow.min).replace('.', ',')}–{String(result.phWindow.max).replace('.', ',')} (giao của khoảng hiệu quả các thành phần có dữ liệu).</span></p>
           )}
 
 
-          <h3>Giới hạn tối đa tại {regionsPicked[0]?.name_vi ?? regionName(kv[0])}</h3>
-          <div className="table-wrap">
+          <h3 className="analyze-h3">Giới hạn tối đa tại {regionsPicked[0]?.name_vi ?? regionName(kv[0])}</h3>
+          <div className="table-wrap data-table">
             <table className="small analyze-limits">
               <thead>
                 <tr>
@@ -219,7 +225,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
               <tbody>
                 {result.items.map((it) => (
                   <tr key={it.ing.id}>
-                    <td>{it.ing.inci_name}<div className="muted">{it.ing.name_vi}</div></td>
+                    <td><strong>{it.ing.inci_name}</strong><div className="muted">{it.ing.name_vi}</div></td>
                     <td className="num">
                       {fmtPct(it.pct)}
                       {it.typical === 'above' && <div className="verdict warn">Trên mức thường dùng</div>}
@@ -253,7 +259,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
             riêng” nghĩa là dữ liệu OpenCosmetic không có giới hạn nồng độ cho thành phần đó tại khu vực ấy.
           </p>
 
-          <h3>Khoảng tối ưu và cách dùng</h3>
+          <h3 className="analyze-h3">Khoảng tối ưu và cách dùng</h3>
           {result.items.filter((it) => it.guide || it.effects.length || it.coverage || it.labelAllergens.length).length === 0 && (
             <p className="small muted">Chưa có dữ liệu hướng dẫn cho các thành phần này.</p>
           )}
@@ -261,14 +267,14 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
             {result.items
               .filter((it) => it.guide || it.effects.length || it.coverage || it.labelAllergens.length)
               .map((it) => (
-                <section key={it.ing.id} className="card">
-                  <h4 style={{ margin: '0 0 0.3rem' }}>
-                    {it.ing.inci_name} <span className="muted small">{fmtPct(it.pct)}</span>
+                <section key={it.ing.id} className="card analyze-guide">
+                  <h4>
+                    {it.ing.inci_name} <span className="count-pill">{fmtPct(it.pct)}</span>
                   </h4>
-                  {it.guide && <p className="small muted" style={{ marginTop: 0 }}>{it.guide.role_vi}</p>}
+                  {it.guide && <p className="small muted guide-role">{it.guide.role_vi}</p>}
 
                   {it.effects.length > 0 && (
-                    <table className="small">
+                    <table className="small guide-effects">
                       <thead><tr><th>Tác dụng</th><th className="num">Khoảng tối ưu</th><th></th></tr></thead>
                       <tbody>
                         {it.effects.map((e, i) => (
@@ -293,8 +299,8 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
                   {it.guide && (it.guide.pairs_with.length > 0 || it.guide.pairs_note_vi) && (
                     <p className="small">
                       <strong>Kết hợp tốt với:</strong>{' '}
-                      {it.pairsPresent.map((p) => <span key={p} className="verdict pass" style={{ marginRight: 4 }}>{nameOf(p)} (đã có)</span>)}
-                      {it.pairsMissing.map((p) => <span key={p} className="verdict warn" style={{ marginRight: 4 }}>{nameOf(p)} (chưa có)</span>)}
+                      {it.pairsPresent.map((p) => <span key={p} className="verdict pass">{nameOf(p)} (đã có)</span>)}
+                      {it.pairsMissing.map((p) => <span key={p} className="verdict warn">{nameOf(p)} (chưa có)</span>)}
                       {it.guide.pairs_note_vi && <span className="muted"> {it.guide.pairs_note_vi}</span>}
                     </p>
                   )}
@@ -315,7 +321,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
                     </p>
                   )}
                   {it.guide && it.guide.source_urls.length > 0 && (
-                    <p className="muted small" style={{ marginBottom: 0 }}>
+                    <p className="muted small guide-src">
                       Nguồn:{' '}
                       {it.guide.source_urls.map((u, i) => (
                         <span key={u}>{i > 0 && ' · '}<a href={u} target="_blank" rel="noopener noreferrer">{hostOf(u)}</a></span>
@@ -328,14 +334,14 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
 
           {result.catalog.length > 0 && (
             <>
-              <h3>Nhận diện qua danh mục INCI</h3>
+              <h3 className="analyze-h3">Nhận diện qua danh mục INCI</h3>
               <p className="muted small">
                 Các thành phần dưới đây chưa có trong thư viện biên tập nên chưa có giới hạn riêng theo khu vực. Chức năng và
                 quy định EU theo các Phụ lục II–VI trên CosIng (Ủy ban châu Âu, cập nhật 13/10/2026), giữ nguyên tiếng Anh ở phần dạng
                 sản phẩm và điều kiện; khu vực khác EU hãy đối chiếu văn bản gốc.
               </p>
-              <div className="table-wrap">
-                <table className="small">
+              <div className="table-wrap data-table">
+                <table className="small analyze-catalog">
                   <thead>
                     <tr>
                       <th>INCI</th>
@@ -348,14 +354,14 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
                     {result.catalog.map((c) => (
                       <tr key={c.entry.inci_key + c.line.raw}>
                         <td>
-                          {c.entry.inci_name}
+                          <strong>{c.entry.inci_name}</strong>
                           {c.entry.cas && <div className="muted">CAS {c.entry.cas}</div>}
                         </td>
                         <td>{fmtPct(c.line.pct)}</td>
                         <td>{c.entry.functions.map((f) => CATALOG_FN_VI[f] ?? f).join(', ') || '–'}</td>
                         <td>
                           {groupEu(c.eu).map((g) => (
-                            <div key={g.id} style={{ marginBottom: 6 }}>
+                            <div key={g.id} className="eu-group">
                               <strong>Phụ lục {g.id}</strong>
                               {g.items[0].rule.annex === 'II' ? (
                                 <div>
@@ -392,7 +398,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
               </p>
               {result.catalog.some((c) => c.usage) && (
                 <>
-                  <h3>Khoảng dùng và cách dùng (danh mục)</h3>
+                  <h3 className="analyze-h3">Khoảng dùng và cách dùng (danh mục)</h3>
                   <div className="analyze-guides">
                     {result.catalog
                       .filter((c) => c.usage)
@@ -400,10 +406,10 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
                         const u = c.usage!
                         return (
                           <section key={c.entry.inci_key + c.line.raw} className="card analyze-guide">
-                            <h4 style={{ marginTop: 0 }}>
-                              {c.entry.inci_name} <span className="muted small">{fmtPct(c.line.pct)}</span>
+                            <h4>
+                              {c.entry.inci_name} <span className="count-pill">{fmtPct(c.line.pct)}</span>
                             </h4>
-                            <p className="small" style={{ marginTop: 0 }}>
+                            <p className="small guide-role">
                               {u.role}
                               {u.source === 'function' && <span className="muted"> · hướng dẫn chung theo nhóm chức năng</span>}
                             </p>
@@ -441,8 +447,8 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
 
           {result.unknown.length > 0 && (
             <>
-              <h3>Chưa có trong thư viện</h3>
-              <p className="small">
+              <h3 className="analyze-h3">Chưa có trong thư viện</h3>
+              <p className="card tonal small unknown-list">
                 {result.unknown.map((u) => u.name).join(', ')}. Các thành phần này chưa được đánh giá; hãy kiểm tra chính tả INCI hoặc đối chiếu văn bản gốc.
               </p>
             </>
@@ -451,8 +457,8 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
       )}
 
 
-      <h2 id="khu-vuc">Tóm tắt pháp lý theo khu vực</h2>
-      <nav className="row small region-tabs" aria-label="Chọn khu vực">
+      <div className="section-head legal-regions-head" id="khu-vuc"><h2>Tóm tắt pháp lý theo khu vực</h2></div>
+      <nav className="chips region-tabs" aria-label="Chọn khu vực">
         {regions.map((g) => {
           const q = new URLSearchParams()
           if (text.trim() && !fromRecipe) q.set('f', text)
@@ -461,24 +467,30 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
           if (sp.pt) q.set('pt', productType)
           if (phRaw) q.set('ph', phRaw)
           return g.code === kv[0] ? (
-            <strong key={g.code} className="badge" aria-current="true">{g.name_vi}</strong>
+            <span key={g.code} className="chip big active" aria-current="true">{g.name_vi}</span>
           ) : (
-            <Link key={g.code} href={`/legal?${q.toString()}#khu-vuc`}>{g.name_vi}</Link>
+            <Link key={g.code} className="chip big" href={`/legal?${q.toString()}#khu-vuc`}>{g.name_vi}</Link>
           )
         })}
       </nav>
       <div className="legal-regions">
         {regions.filter((g) => g.code === kv[0]).map((g) => (
-          <details key={g.code} id={g.code.toLowerCase()} className="card legal-region" open>
-            <summary><strong>{g.name_vi}</strong> <span className="muted small">· {g.framework_vi}</span></summary>
+          <section key={g.code} id={g.code.toLowerCase()} className="card legal-region">
+            <header className="legal-region-head">
+              <h3>{g.name_vi}</h3>
+              <p className="muted small">{g.framework_vi}</p>
+              <span className={`chip ${g.limits_status === 'verified' ? 'mint' : ''}`}><Icon name="verified" /> {LIMITS_STATUS[g.limits_status]}</span>
+            </header>
             {isPremium ? (
               <>
-                <p className="small"><strong>Cơ quan quản lý:</strong> {g.authority_vi}</p>
-                <p className="small"><strong>Đưa sản phẩm ra thị trường:</strong> {g.market_entry_vi}</p>
-                <p className="small"><strong>Ghi nhãn:</strong> {g.labeling_vi}</p>
-                <p className="small"><strong>Thành phần:</strong> {g.ingredient_rules_vi}</p>
-                <p className="small"><strong>Dữ liệu giới hạn trên OpenCosmetic:</strong> {LIMITS_STATUS[g.limits_status]}.{g.limits_note_vi && <> {g.limits_note_vi}</>}</p>
-                <p className="muted small" style={{ marginBottom: 0 }}>
+                <dl className="legal-facts">
+                  <div><dt><Icon name="gavel" /> Cơ quan quản lý</dt><dd>{g.authority_vi}</dd></div>
+                  <div><dt><Icon name="storefront" /> Đưa sản phẩm ra thị trường</dt><dd>{g.market_entry_vi}</dd></div>
+                  <div><dt><Icon name="edit" /> Ghi nhãn</dt><dd>{g.labeling_vi}</dd></div>
+                  <div><dt><Icon name="science" /> Thành phần</dt><dd>{g.ingredient_rules_vi}</dd></div>
+                </dl>
+                {g.limits_note_vi && <p className="small legal-limits-note"><strong>Dữ liệu giới hạn trên OpenCosmetic:</strong> {g.limits_note_vi}</p>}
+                <p className="muted small guide-src">
                   Nguồn:{' '}
                   {g.source_urls.map((u, i) => (
                     <span key={u}>{i > 0 && ' · '}<a href={u} target="_blank" rel="noopener noreferrer">{hostOf(u)}</a></span>
@@ -487,9 +499,9 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
                 </p>
               </>
             ) : (
-              <p className="muted small" style={{ marginBottom: 0 }}>Thủ tục, ghi nhãn, quy tắc thành phần và nguồn văn bản: dành cho thành viên premium.</p>
+              <p className="muted small guide-src">Thủ tục, ghi nhãn, quy tắc thành phần và nguồn văn bản: dành cho thành viên premium.</p>
             )}
-          </details>
+          </section>
         ))}
       </div>
     </>

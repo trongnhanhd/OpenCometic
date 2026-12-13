@@ -39,10 +39,10 @@ export default async function LabelPage({ params, searchParams }: { params: Prom
           Bảng thành phần ghi theo tên INCI, thứ tự giảm dần theo tỉ lệ. Hạn dùng là ước tính của công thức, không thay cho kiểm nghiệm.
           Sản phẩm tự làm chỉ dùng cá nhân; muốn bán cần công bố mỹ phẩm theo quy định.
         </p>
-        <form method="get" className="row" style={{ gap: '0.6rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
-          <label className="small">Mẻ (g)<br /><input name="batch" type="number" min={1} max={100000} defaultValue={batch} style={{ width: '7rem' }} /></label>
+        <form method="get" className="row wrap-row end-row">
+          <label className="small">Mẻ (g)<br /><input name="batch" type="number" min={1} max={100000} defaultValue={batch} className="input-m" /></label>
           <label className="small">Ngày làm<br /><input name="date" type="date" defaultValue={date} /></label>
-          <label className="small">Số nhãn<br /><input name="n" type="number" min={1} max={24} defaultValue={count} style={{ width: '5rem' }} /></label>
+          <label className="small">Số nhãn<br /><input name="n" type="number" min={1} max={24} defaultValue={count} className="input-xs" /></label>
           <button className="btn secondary" type="submit">Cập nhật</button>
           <PrintButton />
         </form>

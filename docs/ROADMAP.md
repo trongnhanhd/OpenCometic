@@ -120,7 +120,7 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 | ✅ | Vai trò “chuyên gia thẩm định”: duyệt chuyên môn tách khỏi kiểm duyệt cộng đồng, ghi tên người thẩm định trên công thức | M | Migration `20261212170000_experts_transparency.sql`: `profiles.expert_title` (quản trị viên cấp ở `/admin`), `recipe_endorsements` |
 | ✅ | Nhật ký mẻ chi tiết: pH đo được, theo dõi sau 1/4/12 tuần (tách lớp, mùi, màu, mốc); tổng hợp thành dữ liệu độ ổn định cộng đồng | L | Bảng `make_checks`, view `recipe_stability`, trang `/my/batches` |
 | ✅ | Công cụ: ước tính chi phí (bảng giá cá nhân `/my/prices`), thay thế tương đương, hướng dẫn chỉnh pH từng bước, tủ nguyên liệu `/my/pantry` gợi ý công thức làm được | L | Migration `20261212180000_prices_appeals.sql`, `20261212190000_pantry.sql` |
-| ⬜ | Giao diện và nội dung tiếng Anh | M | Trường `*_en` đã có |
+| ✅ | Nội dung tiếng Anh: trang `/en`, `/en/recipes/[slug]` (INCI, tỷ lệ, pha, thông số; hreflang); tác giả / ban quản trị dịch tiêu đề, mô tả, các bước (`/recipes/[slug]/translate`), ban quản trị dịch cảnh báo; JSON xuất thêm `description_en`, `steps_en` | M | Giao diện tiếng Anh toàn site để sau |
 
 **Hoàn thành khi:** mọi công thức có nước đã xuất bản có ít nhất một nhật ký mẻ theo dõi 4 tuần; toàn bộ chất bảo quản dùng trong công thức đều có giới hạn EU, ASEAN và Việt Nam.
 
@@ -141,11 +141,15 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 | ⬜ | Giới hạn ASEAN / Việt Nam, Trung Quốc, Hàn Quốc… cho các chất chỉ có trong danh mục; mở rộng hướng dẫn biên tập riêng | L | |
 | ✅ | Dữ liệu mỹ phẩm chức năng Hàn Quốc: danh mục 45 hoạt chất MFDS (bảng kr_functional_actives, chưa hiển thị trên trang) |
 | ⬜ | Mỹ phẩm chức năng Hàn Quốc: thêm nhóm nhuộm tóc, tẩy lông, da khô / viêm da cơ địa, rạn da; theo dõi bản sửa đổi Phụ lục 4 |
-| ⬜ | Giao diện admin sửa hướng dẫn nguyên liệu; thay các khoảng "theo hướng dẫn biên tập" bằng nguồn đã công bố |
+| 🔜 | ~~Giao diện admin sửa hướng dẫn nguyên liệu~~ (`/admin/guides`, có lịch sử và khôi phục); còn thay các khoảng "theo hướng dẫn biên tập" bằng nguồn đã công bố |
 | ⬜ | Pháp lý: nhập giới hạn chất bảo quản Trung Quốc (STSC Bảng 4) và mức rửa trôi của Hàn Quốc từ văn bản gốc; thêm phụ lục chất cấm / hạn chế |
 | ⬜ | Premium: tự đối soát chuyển khoản (webhook ngân hàng / Casso / SePay) thay cho xác nhận tay; nhắc gia hạn qua email |
 | ✅ | Quy chế điều hành: trang `/governance` (vai trò, kháng nghị, bầu điều hành viên); kháng nghị (`/my/appeals`, `/admin/appeals`); đề cử / tự ứng cử, nhận lời, phiếu công khai 14 ngày, quản trị viên quyết định (`/admin/nominations`) |
-| ⬜ | Giám sát lỗi và hiệu năng (Sentry hoặc tương đương) |
+| ✅ | Giám sát lỗi tự quản: lỗi trình duyệt và máy chủ (`instrumentation.ts`) gộp theo dấu vân tay, trang `/admin/errors`; hiệu năng (Sentry hoặc tương đương) để sau |
+| ✅ | Danh bạ nơi mua nguyên liệu do cộng đồng đóng góp (`/suppliers`): duyệt trước khi hiện, ghi nguyên liệu có bán, đánh giá 1–5 sao; mục "Nơi mua" trên trang nguyên liệu |
+| ✅ | Công cụ kiểm tra kết hợp nguyên liệu (`/ingredients/check`): cấu trúc công thức (thiếu bảo quản / nhũ hoá), giới hạn pháp lý; premium: khoảng pH chung, cặp nên dùng, điều cần tránh, nồng độ theo tác dụng |
+| ✅ | Giao diện mới: thanh menu gọn (menu "Khám phá", menu tài khoản, chuông thông báo, menu điện thoại), chân trang chia cột |
+| ✅ | Chế độ tối (theo máy hoặc tự chọn) và cài như ứng dụng (PWA): manifest, biểu tượng, xem lại công thức / nguyên liệu đã mở khi mất mạng (`public/sw.js`) |
 | ✅ | Theo dõi tác giả (thông báo khi xuất bản công thức mới) và bộ sưu tập công thức riêng tư / công khai | Migration `20261212200000_follows_collections.sql`, `/my/collections`, `/collections/[id]` |
 | ✅ | Bảng tin cá nhân `/feed`: công thức mới của tác giả đang theo dõi, ảnh và thẩm định mới trên công thức yêu thích |
 | ✅ | Báo cáo minh bạch kiểm duyệt: trang `/transparency` (quyết định 30 ngày, thời gian duyệt, hàng đợi) |

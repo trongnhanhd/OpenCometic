@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { PRICE_STAT_SELECT, cheapestByIngredient, type PriceStat } from '@/lib/suppliers'
 import UserLink from '@/components/UserLink'
 import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
@@ -23,9 +24,14 @@ import HazardRules from '@/components/HazardRules'
 import { checkHazards } from '@/lib/hazards'
 import SkinCompat, { type FeedbackSummary } from '@/components/SkinCompat'
 import ProfileFit, { type Fit, type MyFeedback } from '@/components/ProfileFit'
+import EquipIcon from '@/components/make/EquipIcon'
+import { ProcessMap, TempChart } from '@/components/make/Process'
+import { buildFlow, tempProfile } from '@/lib/process'
+import { checkProcess } from '@/lib/process-check'
 import type { SkinScore } from '@/lib/skin'
 import { REGION_CODES, regionName, regionVerdict, type LegalRegion, type LegalRow } from '@/lib/legal'
 import Flash from '@/components/Flash'
+import Icon from '@/components/Icon'
 import RecipeReviews, { type MyReview, type RecipeReview, type ReviewSummary } from '@/components/RecipeReviews'
 import BatchCalculator from './BatchCalculator'
 import PhHelper from './PhHelper'
@@ -48,7 +54,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: data.title_vi,
     description,
-    alternates: { canonical: `/recipes/${slug}` },
+    alternates: {
+      canonical: `/recipes/${slug}`,
+      // Bản tiếng Anh chỉ có cho công thức mở đang xuất bản
+      languages: shareable && data.visibility === 'public' ? { vi: `/recipes/${slug}`, en: `/en/recipes/${slug}` } : undefined,
+    },
     robots: shareable ? undefined : { index: false, follow: false },
     openGraph: shareable
       ? { type: 'article', siteName: 'OpenCosmetic', locale: 'vi_VN', url: `/recipes/${slug}`, title: data.title_vi, description }
@@ -162,6 +172,9 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const photoUrls = await signPhotos(supabase, photos.map((p) => p.path))
   const { data: priceData } = user ? await supabase.from('my_ingredient_prices').select('ingredient_id, price_vnd, pack_g') : { data: null }
   const myPrices = priceData ? Object.fromEntries((priceData as { ingredient_id: string; price_vnd: number; pack_g: number }[]).map((p) => [p.ingredient_id, Number(p.price_vnd) / Number(p.pack_g)])) : null
+  const recipeIngIds = [...new Set(r.phases.flatMap((p) => p.items.map((i) => i.ingredient.id)))]
+  const { data: commData } = recipeIngIds.length ? await supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', recipeIngIds) : { data: [] }
+  const communityPrices = Object.fromEntries([...cheapestByIngredient((commData ?? []) as PriceStat[])].map(([k, v]) => [k, v.vndPerG]))
   const { data: endData } = await supabase.from('recipe_endorsements').select(ENDORSEMENT_SELECT).eq('recipe_id', r.id).order('created_at')
   const endorsements = (endData ?? []) as unknown as Endorsement[]
   const canEndorse = !!profile?.expert_title && published && r.author_id !== user?.id && !endorsements.some((e) => e.expert_id === user?.id)
@@ -174,6 +187,16 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const myCols = (myColData ?? []) as { id: number; title: string }[]
   const ext = (extStats ?? null) as ReviewSummary | null
 
+  const flow = buildFlow(r)
+  const myKit = user ? new Set(((await supabase.from('user_equipment').select('equipment_id')).data ?? []).map((x) => x.equipment_id as string)) : null
+  const kitMissing = myKit && myKit.size ? r.equipment.filter((e) => !myKit.has(e.id)) : []
+  const tempProf = tempProfile(flow)
+  const procNotes = checkProcess({
+    phases: r.phases.map((p) => ({ ...p, items: p.items.map((it) => ({ pct: Number(it.percentage), ing: { id: it.ingredient.id, name: it.ingredient.name_vi, phase_hint: it.ingredient.phase_hint ?? null, functions: it.ingredient.functions ?? [] } })) })),
+    steps: r.steps.map((x) => x.text_vi),
+    equipment: r.equipment.map((e) => e.id),
+    contains_water: r.contains_water,
+  }).filter((x) => !x.addEquip)
   const calcPhases = r.phases.map((p) => ({
     code: p.code,
     name_vi: p.name_vi,
@@ -202,15 +225,16 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
 
   return (
     <article>
-      <p className="small">
-        {isPremiumRecipe ? <Link href="/premium">← Công thức premium</Link> : <Link href="/">← Công thức mở</Link>}
-      </p>
+      <nav className="crumbs small" aria-label="Đường dẫn">
+        {isPremiumRecipe ? <Link href="/premium">Công thức premium</Link> : <Link href="/">Công thức mở</Link>}
+        <span aria-hidden="true">/</span><span>{r.title_vi}</span>
+      </nav>
 
       {archived && (
-        <div className="notice" style={{ marginBottom: '1rem' }}>
+        <div className="notice status-notice">
           <strong>Đây là phiên bản cũ (phiên bản {r.version}).</strong>{' '}
           {r.successor ? (
-            <>Đã có <Link href={`/recipes/${r.successor.slug}`}>phiên bản {r.successor.version}</Link>. Hãy dùng bản mới nhất khi làm.</>
+            <>Đã có <Link href={`/recipes/${r.successor.slug}`}>phiên bản {r.successor.version}</Link>. Hãy dùng bản mới nhất khi làm. <Link href={`/recipes/${r.slug}/history`}>Xem lịch sử phiên bản</Link>.</>
           ) : (
             <>Công thức này đã được lưu trữ và không còn được khuyến nghị.</>
           )}
@@ -218,7 +242,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       )}
 
       {!published && !archived && (
-        <div className="notice" style={{ marginBottom: '1rem' }}>
+        <div className="notice status-notice">
           <strong>Trạng thái: {label(RECIPE_STATUS, r.status)}.</strong> Chỉ tác giả và điều hành viên thấy trang này.
           {(blockers as string[] | null)?.length ? (
             <> Chưa thể xuất bản vì còn {(blockers as string[]).length} cảnh báo nguy hiểm chưa duyệt: {(blockers as string[]).join(', ')}.</>
@@ -227,13 +251,13 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           )}
           {isStaff && <> <Link href="/admin">Mở trang kiểm duyệt</Link>.</>}
           {r.status === 'rejected' && isAuthor && (
-            <div style={{ marginTop: '0.4rem' }}>
+            <div className="mt-s">
               Điều hành viên đã trả công thức về để sửa. Bấm <Link href={`/recipes/${r.slug}/edit`}>Sửa</Link>: khi lưu, công thức chuyển về nháp,
               sau đó bạn gửi duyệt lại.
             </div>
           )}
           {lastNote && (
-            <div className="review-note" style={{ marginTop: '0.4rem' }}>
+            <div className="review-note mt-s">
               <strong>Ghi chú của người duyệt</strong> <span className="muted small">({label(RECIPE_STATUS, lastNote.to_status)}, {new Date(lastNote.created_at).toLocaleString('vi-VN')})</span>
               <div className="prewrap">{lastNote.note}</div>
               {reviewNotes.length > 1 && (
@@ -252,10 +276,10 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       )}
 
       {showChecks && (
-        <div className="card validation" style={{ marginBottom: '1rem' }}>
-          <strong>Kiểm tra tự động</strong>
+        <div className="card validation tool-card">
+          <h3 className="aside-title"><Icon name="verified" /> Kiểm tra tự động</h3>
           {checkList.length === 0 ? (
-            <p className="small" style={{ margin: '0.3rem 0' }}>Đạt tất cả quy tắc: tổng 100%, chất bảo quản, pH, giới hạn EU/ASEAN.</p>
+            <p className="small m-s">Đạt tất cả quy tắc: tổng 100%, chất bảo quản, pH, giới hạn EU/ASEAN.</p>
           ) : (
             <ul className="small">
               {checkList.map((c, i) => (
@@ -266,13 +290,14 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             </ul>
           )}
           <div className="row">
-            {canEdit && <Link className="btn secondary small" href={`/recipes/${r.slug}/edit`}>Sửa</Link>}
+            {canEdit && <Link className="btn secondary small pill" href={`/recipes/${r.slug}/edit`}>Sửa</Link>}
+            {(isStaff || isAuthor) && r.visibility !== 'exclusive' && <Link className="btn secondary small pill" href={`/recipes/${r.slug}/translate`}>Dịch tiếng Anh</Link>}
             {r.status === 'draft' && (isAuthor || isStaff) && (
               <form action={changeStatusAction}>
                 <input type="hidden" name="id" value={r.id} />
                 <input type="hidden" name="slug" value={r.slug} />
                 <input type="hidden" name="status" value="pending_review" />
-                <button className="btn small" type="submit" disabled={checkErrors.length > 0 || premiumMissing > 0}>Gửi duyệt</button>
+                <button className="btn small pill" type="submit" disabled={checkErrors.length > 0 || premiumMissing > 0}>Gửi duyệt</button>
               </form>
             )}
             {r.status === 'pending_review' && isAuthor && (
@@ -280,23 +305,23 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
                 <input type="hidden" name="id" value={r.id} />
                 <input type="hidden" name="slug" value={r.slug} />
                 <input type="hidden" name="status" value="draft" />
-                <button className="btn secondary small" type="submit">Rút về nháp để sửa</button>
+                <button className="btn secondary small pill" type="submit">Rút về nháp để sửa</button>
               </form>
             )}
           </div>
           {r.contains_water && r.status === 'draft' && (
-            <p className="muted small" style={{ marginBottom: 0 }}>
+            <p className="muted small mb-0">
               Khi gửi duyệt, hệ thống tự thêm một cảnh báo bảo quản mức nguy hiểm. Công thức chỉ được xuất bản sau khi cảnh báo này được duyệt.
             </p>
           )}
         </div>
       )}
       {premiumList.length > 0 && (
-        <div className="card premium-standards" style={{ marginBottom: '1rem' }}>
-          <strong>Tiêu chuẩn công thức premium</strong>{' '}
-          <span className={premiumMissing ? 'error' : 'ok'} style={{ padding: '0.1rem 0.5rem' }}>
+        <div className="card premium-standards tool-card">
+          <h3 className="aside-title"><Icon name="auto_awesome" /> Tiêu chuẩn công thức premium{' '}
+          <span className={`chip ${premiumMissing ? 'danger' : 'mint'}`}>
             {premiumMissing ? `Còn thiếu ${premiumMissing}/${premiumList.length}` : `Đạt ${premiumList.length}/${premiumList.length}`}
-          </span>
+          </span></h3>
           <div className="standards-grid">
             {premiumGroups.map((g) => (
               <div key={g}>
@@ -309,17 +334,17 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               </div>
             ))}
           </div>
-          <p className="muted small" style={{ marginBottom: 0 }}>
+          <p className="muted small mb-0">
             Công thức premium chỉ gửi duyệt và xuất bản được khi đạt đủ các tiêu chuẩn trên.
           </p>
         </div>
       )}
       {isStaff && !published && !archived && r.visibility !== 'exclusive' && (
-        <form action={setVisibilityAction} className="small no-print row" style={{ margin: '0 0 1rem' }}>
+        <form action={setVisibilityAction} className="small no-print row tool-row">
           <input type="hidden" name="id" value={r.id} />
           <input type="hidden" name="slug" value={r.slug} />
           <input type="hidden" name="visibility" value={isPremiumRecipe ? 'public' : 'premium'} />
-          <button className="btn secondary small" type="submit">
+          <button className="btn secondary small pill" type="submit">
             {isPremiumRecipe ? 'Chuyển thành công thức mở' : 'Chuyển thành công thức premium'}
           </button>
           <span className="muted">
@@ -328,10 +353,10 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         </form>
       )}
       {published && user && (r.visibility === 'public' || isStaff) && (
-        <form action={forkRecipeAction} className="small no-print row" style={{ margin: '0 0 1rem' }}>
+        <form action={forkRecipeAction} className="small no-print row tool-row">
           <input type="hidden" name="id" value={r.id} />
           <input type="hidden" name="slug" value={r.slug} />
-          <button className="btn secondary small" type="submit">
+          <button className="btn secondary small pill" type="submit">
             {isAuthor ? `Tạo phiên bản mới (phiên bản ${r.version + 1})` : 'Tạo bản phái sinh'}
           </button>
           <span className="muted">
@@ -344,56 +369,70 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
 
       <Flash />
 
-      {r.visibility === 'exclusive' && <p><span className="badge">Công thức độc quyền</span></p>}
-      {isPremiumRecipe && <p><span className="badge premium">Premium</span></p>}
-      <h1>{r.title_vi}</h1>
-      {endorsements.length > 0 && (
-        <p style={{ margin: '0 0 0.3rem' }}>
-          <a href="#tham-dinh" className="badge endorsed">✓ Đã thẩm định bởi {endorsements.length} chuyên gia</a>
-        </p>
-      )}
-      {r.title_en && <div className="muted">{r.title_en}</div>}
-      {r.origin && (
-        <div className="muted small">
-          {r.is_new_version ? `Phiên bản ${r.version}, thay cho ` : 'Bản phái sinh của '}
-          <Link href={`/recipes/${r.origin.slug}`}>
-            {r.is_new_version ? `phiên bản ${r.origin.version}` : `“${r.origin.title_vi}” – ${r.origin.author_display}`}
-          </Link>
-          {' · '}<Link href={`/recipes/${r.slug}/compare`}>{r.is_new_version ? 'Xem thay đổi' : 'So sánh với bản gốc'}</Link>
-          {forkTree && <> · <a href="#cay-phai-sinh">Xem cây phái sinh</a></>}
+      <header className="recipe-hero">
+        <div className="hero-badges">
+          {r.visibility === 'exclusive' && <span className="badge">Công thức độc quyền</span>}
+          {isPremiumRecipe && <span className="badge premium">Premium</span>}
+          {endorsements.length > 0 && <a href="#tham-dinh" className="badge endorsed">✓ Đã thẩm định bởi {endorsements.length} chuyên gia</a>}
         </div>
-      )}
-      {!r.origin && forkTree && (
-        <div className="muted small">
-          Có {forkTree.size - 1} bản phái sinh từ công thức này · <a href="#cay-phai-sinh">Xem cây phái sinh</a>
+        <div className="hero-title">
+          <h1>{r.title_vi}</h1>
+          <Link className="version-pill mono" href={`/recipes/${r.slug}/history`} title={`Phiên bản ${r.version}: xem lịch sử phiên bản`}>v{r.version}</Link>
         </div>
-      )}
-      <div className="chips">
-        <span className="chip">{label(CATEGORY, r.category)}</span>
-        <span className="chip">{label(DIFFICULTY, r.difficulty)}</span>
-        <span className="chip">{label(PRODUCT_TYPE, r.product_type)}</span>
-        {r.tags.map((t) => <Link key={t.id} className="chip" href={`/?tag=${t.id}`}>{t.label_vi}</Link>)}
-        {r.allergen_flags.map((a) => <span key={a} className="chip danger">Dị ứng: {a}</span>)}
-      </div>
-      {r.description_vi && <p>{r.description_vi}</p>}
+        {r.title_en && <div className="hero-en">{r.title_en}</div>}
+        {r.description_vi && <p className="lead">{r.description_vi}</p>}
+        {r.origin && (
+          <div className="muted small">
+            {r.is_new_version ? `Phiên bản ${r.version}, thay cho ` : 'Bản phái sinh của '}
+            <Link href={`/recipes/${r.origin.slug}`}>
+              {r.is_new_version ? `phiên bản ${r.origin.version}` : `“${r.origin.title_vi}” – ${r.origin.author_display}`}
+            </Link>
+            {' · '}<Link href={`/recipes/${r.slug}/compare`}>{r.is_new_version ? 'Xem thay đổi' : 'So sánh với bản gốc'}</Link>
+            {forkTree && <> · <a href="#cay-phai-sinh">Xem cây phái sinh</a></>}
+            {r.is_new_version && <> · <Link href={`/recipes/${r.slug}/history`}>Lịch sử phiên bản</Link></>}
+          </div>
+        )}
+        {!r.origin && forkTree && (
+          <div className="muted small">
+            Có {forkTree.size - 1} bản phái sinh từ công thức này · <a href="#cay-phai-sinh">Xem cây phái sinh</a>
+          </div>
+        )}
+        <div className="chips">
+          <span className="chip big">{label(CATEGORY, r.category)}</span>
+          <span className="chip big">{label(DIFFICULTY, r.difficulty)}</span>
+          <span className="chip big">{label(PRODUCT_TYPE, r.product_type)}</span>
+          {r.tags.map((t) => <Link key={t.id} className="chip big" href={`/?tag=${t.id}`}>{t.label_vi}</Link>)}
+          {r.allergen_flags.map((a) => <span key={a} className="chip danger">Dị ứng: {a}</span>)}
+        </div>
+        <dl className="hero-stats">
+          <div><dt>Đánh giá</dt><dd className="mono">{stats?.rating_count ? <>★ {Number(stats.avg_stars).toFixed(1)}<small> ({stats.rating_count})</small></> : '—'}</dd></div>
+          <div><dt>Đã làm thử</dt><dd className="mono">{stats?.make_count ?? 0}</dd></div>
+          {r.ph_min != null && <div><dt>pH mục tiêu</dt><dd className="mono accent">{r.ph_min}–{r.ph_max}</dd></div>}
+          <div><dt>Mẻ chuẩn</dt><dd className="mono">{r.default_batch_g} g</dd></div>
+          {r.active_time_min != null && <div><dt>Thời gian làm</dt><dd className="mono">~{r.active_time_min} phút</dd></div>}
+          {r.estimated_shelf_life_months != null && <div><dt>Hạn dùng</dt><dd className="mono">{r.estimated_shelf_life_months} tháng</dd></div>}
+        </dl>
+      </header>
       {published && r.visibility !== 'exclusive' && <ShareButtons url={`${SITE_URL}/recipes/${r.slug}`} title={r.title_vi} />}
       {(published || archived) && (
-        <div className="row small no-print" style={{ margin: '0.4rem 0' }}>
+        <div className="row small no-print recipe-actions">
           {user ? (
             <form action={toggleFavorite}>
               <input type="hidden" name="slug" value={r.slug} />
               <input type="hidden" name="recipe_id" value={r.id} />
               <input type="hidden" name="on" value={isFavorite ? '0' : '1'} />
-              <button className="btn secondary small" type="submit">{isFavorite ? '♥ Đã lưu yêu thích' : '♡ Lưu vào yêu thích'}</button>
+              <button className="btn secondary small pill" type="submit">{isFavorite ? '♥ Đã lưu yêu thích' : '♡ Lưu vào yêu thích'}</button>
             </form>
           ) : (
             <Link href={`/login?next=/recipes/${r.slug}`}>Đăng nhập để lưu công thức yêu thích</Link>
           )}
           {isFavorite && <Link href="/my/favorites">Xem công thức yêu thích</Link>}
+          <Link className="btn secondary small pill" href={`/recipes/${r.slug}/optimize`}>Tối ưu và cải tiến</Link>
+          <Link className="btn secondary small pill" href={`/recipes/${r.slug}/history`}>Lịch sử phiên bản</Link>
           {user && published && (
             <details>
               <summary>Lưu vào bộ sưu tập</summary>
-              <form action={addToCollection} className="card stack small" style={{ maxWidth: '28rem', marginTop: '0.4rem' }}>
+              <form action={addToCollection} className="card stack small pop-form">
                 <input type="hidden" name="slug" value={r.slug} />
                 <input type="hidden" name="recipe_id" value={r.id} />
                 {myCols.length > 0 && (
@@ -416,7 +455,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           <h2>Cảnh báo an toàn</h2>
           {hazards.length > 0 && (
             <>
-              <p className="small" style={{ marginBottom: 0 }}><strong>Kiểm tra tự động chất cấm và phối hợp</strong></p>
+              <p className="small mb-0"><strong>Kiểm tra tự động chất cấm và phối hợp</strong></p>
               <Hazards hazards={hazards} />
               {hazards.some((h) => h.level === 'fail') && (
                 <details className="small"><summary>Xem quy tắc chất cấm và giới hạn cộng dồn</summary><HazardRules heading="h3" /></details>
@@ -450,7 +489,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
 
           {locked ? (
             <div className="card paywall">
-              <h2 style={{ marginTop: 0 }}>Công thức chi tiết dành cho thành viên premium</h2>
+              <h2 className="mt-0">Công thức chi tiết dành cho thành viên premium</h2>
               <p>
                 Tỷ lệ từng thành phần theo pha và nhiệt độ, quy trình từng bước, danh sách dụng cụ, công cụ tính theo khối lượng mẻ,
                 bản in và file tải về chỉ mở cho thành viên premium.
@@ -467,18 +506,49 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           ) : (
             <>
               <h2>Thành phần</h2>
-              <BatchCalculator slug={r.slug} phases={calcPhases} defaultBatch={r.default_batch_g} prices={myPrices} />
+              <BatchCalculator slug={r.slug} phases={calcPhases} defaultBatch={r.default_batch_g} prices={myPrices} community={communityPrices} />
               {r.contains_water && r.ph_min != null && r.ph_max != null && <PhHelper min={Number(r.ph_min)} max={Number(r.ph_max)} defaultBatch={r.default_batch_g} />}
+
+              <h2 id="quy-trinh">Thứ tự chế tạo</h2>
+              <ProcessMap flow={flow} />
+              {procNotes.length > 0 && (
+                <ul className="proc-notes">
+                  {procNotes.map((n) => <li key={n.text} className={n.level}>{n.level === 'warn' ? 'Lưu ý: ' : ''}{n.text}</li>)}
+                </ul>
+              )}
+              {tempProf && (
+                <>
+                  <h3>Nhiệt độ theo thời gian</h3>
+                  <TempChart p={tempProf} />
+                </>
+              )}
 
               <h2>Cách làm</h2>
               <ol>{r.steps.map((s) => <li key={s.step_no}>{s.text_vi}</li>)}</ol>
+              {r.steps.length > 0 && (
+                <p><Link className="btn" href={`/recipes/${r.slug}/make`}>Bắt đầu làm từng bước</Link> <Link className="btn secondary" href={`/recipes/${r.slug}/print`}>In phiếu pha chế</Link> <span className="muted small">Dụng cụ, lượng cân theo mẻ, nhiệt độ và hẹn giờ cho từng bước; bản in có ô ghi chép mẻ.</span></p>
+              )}
 
               <h2>Dụng cụ</h2>
-              <ul>
+              {myKit && myKit.size > 0 && r.equipment.length > 0 && (
+                <p className={`small ${kitMissing.length ? 'notice' : 'ok-text'}`}>
+                  {kitMissing.length
+                    ? <>Bạn có {r.equipment.length - kitMissing.length}/{r.equipment.length} dụng cụ. Còn thiếu: <strong>{kitMissing.map((e) => e.name_vi).join(', ')}</strong>.</>
+                    : <>Bạn có đủ {r.equipment.length} dụng cụ cho công thức này.</>}{' '}
+                  <Link href="/my/equipment">Bộ dụng cụ của tôi</Link>
+                </p>
+              )}
+              <ul className="equip-list">
                 {r.equipment.map((e) => (
-                  <li key={e.id}>{e.name_vi}{e.note && <span className="muted small"> – {e.note}</span>}</li>
+                  <li key={e.id} className={myKit && myKit.size ? (myKit.has(e.id) ? 'have' : 'lack') : ''}>
+                    <EquipIcon id={e.id} size={36} />
+                    <span>{e.name_vi}{e.note && <span className="muted small"> – {e.note}</span>}
+                      {myKit && myKit.size > 0 && <span className="tiny block">{myKit.has(e.id) ? '✓ Bạn có' : '✕ Còn thiếu'}</span>}
+                    </span>
+                  </li>
                 ))}
               </ul>
+              <p className="small"><Link href="/equipment">Cách dùng dụng cụ và các thao tác cơ bản</Link>{user && (!myKit || !myKit.size) && <> · <Link href="/my/equipment">Đánh dấu dụng cụ bạn có</Link></>}</p>
             </>
           )}
 
@@ -494,7 +564,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               {REGION_CODES.map((c) => (
                 <label key={c} className="check"><input type="checkbox" name="kv" value={c} defaultChecked={viewRegions.includes(c)} /> {regionName(c)}</label>
               ))}
-              <button className="btn secondary small" type="submit">Xem</button>
+              <button className="btn secondary small pill" type="submit">Xem</button>
             </form>
             <table className="small">
               <thead><tr><th>Khu vực</th><th>Khung pháp lý áp dụng</th><th>Đánh giá</th></tr></thead>
@@ -535,8 +605,15 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           <p className="muted small">Thứ tự tự sinh: trên 1% giảm dần, từ 1% trở xuống xếp sau, chất chỉnh pH cuối cùng.</p>
         </div>
 
-        <aside>
-          <div className="card">
+        <aside className="recipe-aside">
+          <div className="panel">
+            <div className="panel-head">
+              <span className="spark"><Icon name="science" /></span>
+              <div>
+                <h2>Thông số công thức</h2>
+                <p className="small muted">Bảo quản, pH và tác giả</p>
+              </div>
+            </div>
             <dl className="facts">
               {r.ph_min != null && <><dt>pH mục tiêu</dt><dd>{r.ph_min}–{r.ph_max}</dd></>}
               <dt>Chứa nước</dt><dd>{r.contains_water ? 'Có, bắt buộc chất bảo quản' : 'Không'}</dd>
@@ -550,44 +627,40 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               <dt>Tác giả</dt><dd>{r.author_id ? <UserLink id={r.author_id} name={r.author_display} /> : r.author_display}</dd>
               <dt>Phiên bản</dt><dd>{r.version}</dd>
             </dl>
-            <p className="small" style={{ marginBottom: 0 }}>
-              <span className="stars">★</span>{' '}
-              {stats?.rating_count ? `${Number(stats.avg_stars).toFixed(1)} / 5 (${stats.rating_count} đánh giá)` : 'Chưa có đánh giá'}
-              {' · '}{stats?.make_count ?? 0} người đã làm thử
-            </p>
+
           </div>
 
-          <div className="card legal-cta no-print" style={{ marginTop: '1rem' }}>
-            <strong>Pháp lý và chức năng</strong>
-            <p className="small" style={{ margin: '0.3rem 0 0.5rem' }}>
+          <div className="card legal-cta no-print">
+            <h3><Icon name="verified" /> Pháp lý và chức năng</h3>
+            <p className="small m-s">
               Đối chiếu thành phần với quy định Mỹ, EU, ASEAN, Trung Quốc, Hàn Quốc, Việt Nam, kèm khoảng nồng độ và pH tối ưu{isPremium ? '.' : ' (dành cho thành viên premium).'}
             </p>
             <div className="row">
-              <Link className="btn secondary small" href={`/recipes/${r.slug}/legal`}>Tra cứu pháp lý</Link>
-              <Link className="btn secondary small" href={`/legal?recipe=${r.slug}#ket-qua`}>Phân tích khoảng tối ưu</Link>
+              <Link className="btn secondary small pill" href={`/recipes/${r.slug}/legal`}>Tra cứu pháp lý</Link>
+              <Link className="btn secondary small pill" href={`/legal?recipe=${r.slug}#ket-qua`}>Phân tích khoảng tối ưu</Link>
             </div>
           </div>
 
           {isPremiumRecipe ? (
-          <div className="license" style={{ marginTop: '1rem' }}>
+          <div className="license">
             <strong>Công thức premium · {PREMIUM_LICENSE_NAME}.</strong> Công thức do ban biên tập OpenCosmetic soạn và kiểm tra theo bộ
             tiêu chuẩn premium (công thức, quy trình, công dụng, đối tượng sử dụng). Thành viên premium được tự làm để dùng cho bản thân;
             không chia sẻ lại công thức.
           </div>
           ) : r.visibility === 'exclusive' ? (
-          <div className="license" style={{ marginTop: '1rem' }}>
+          <div className="license">
             <strong>Công thức độc quyền · {EXCLUSIVE_LICENSE_NAME}.</strong> Công thức được thiết kế riêng theo hồ sơ da của người đặt.
             Chỉ dùng cho bản thân; không chia sẻ lại, không bán công thức hay sản phẩm làm từ công thức này.
             {r.request_id && (isStaff || user?.id === r.exclusive_for) && (
-              <div style={{ marginTop: '0.4rem' }}><Link href={`/exclusive/${r.request_id}`}>Xem yêu cầu và hồ sơ da</Link></div>
+              <div className="mt-s"><Link href={`/exclusive/${r.request_id}`}>Xem yêu cầu và hồ sơ da</Link></div>
             )}
           </div>
           ) : (
-          <div className="license" style={{ marginTop: '1rem' }}>
+          <div className="license">
             <strong>Giấy phép {LICENSE_NAME}.</strong> Bạn được tự do sao chép, chỉnh sửa và chia sẻ lại công thức này, kể cả
             cho mục đích thương mại, miễn là ghi nguồn và chia sẻ bản phái sinh theo cùng giấy phép.{' '}
             <a href={LICENSE_URL} rel="license">Xem giấy phép</a>
-            <div className="muted" style={{ marginTop: '0.4rem' }}>
+            <div className="muted mt-s">
               Ghi nguồn: “{r.title_vi}” – {r.author_display}, OpenCosmetic, phiên bản {r.version}
               {r.origin && !r.is_new_version && <>; phái sinh từ “{r.origin.title_vi}” – {r.origin.author_display}</>}.
             </div>
@@ -626,7 +699,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           {canEndorse && (
             <details>
               <summary>Thẩm định công thức này</summary>
-              <form action={endorseRecipe} className="card stack small" style={{ maxWidth: '36rem', marginTop: '0.4rem' }}>
+              <form action={endorseRecipe} className="card stack small pop-form wide">
                 <input type="hidden" name="slug" value={r.slug} />
                 <input type="hidden" name="recipe_id" value={r.id} />
                 <textarea name="note" required minLength={20} maxLength={2000} rows={4}
@@ -678,9 +751,9 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             })}
           </div>
           {published && user && (
-            <details className="no-print" style={{ marginTop: '0.6rem' }}>
+            <details className="no-print mt-s">
               <summary>Đăng ảnh thành phẩm</summary>
-              <form action={uploadPhoto} className="card stack small" style={{ maxWidth: '32rem', marginTop: '0.4rem' }}>
+              <form action={uploadPhoto} className="card stack small pop-form">
                 <input type="hidden" name="slug" value={r.slug} />
                 <input type="hidden" name="recipe_id" value={r.id} />
                 <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required />
@@ -691,7 +764,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
                     {myMakes.map((m) => <option key={m.id} value={m.id}>Mẻ ngày {m.made_on}{m.batch_g ? `, ${m.batch_g} g` : ''}</option>)}
                   </select>
                 )}
-                <p className="muted" style={{ margin: 0 }}>JPEG, PNG hoặc WebP, tối đa 3 MB. Ảnh hiện công khai sau khi điều hành viên duyệt. Không đăng ảnh có khuôn mặt hay thông tin cá nhân của người khác.</p>
+                <p className="muted m-0">JPEG, PNG hoặc WebP, tối đa 3 MB. Ảnh hiện công khai sau khi điều hành viên duyệt. Không đăng ảnh có khuôn mặt hay thông tin cá nhân của người khác.</p>
                 <div><button className="btn small-btn" type="submit">Tải ảnh lên</button></div>
               </form>
             </details>
@@ -739,25 +812,29 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               <input type="hidden" name="slug" value={r.slug} />
               <input type="hidden" name="recipe_id" value={r.id} />
               <strong>Tôi đã làm thử</strong>
-              <div className="row" style={{ marginTop: '0.4rem' }}>
-                <input name="batch_g" type="number" min={1} placeholder="Mẻ (g)" style={{ width: 100 }} />
-                {r.contains_water && <input name="ph_measured" inputMode="decimal" placeholder="pH đo được" style={{ width: 100 }} />}
-                <button className="btn small" type="submit">Ghi lại</button>
+              <div className="row mt-s">
+                <input name="batch_g" type="number" min={1} placeholder="Mẻ (g)" className="input-s" />
+                {r.contains_water && <input name="ph_measured" inputMode="decimal" placeholder="pH đo được" className="input-s" />}
+                <button className="btn small pill" type="submit">Ghi lại</button>
               </div>
-              <textarea name="note" placeholder="Kết quả, mẹo, điều chỉnh (tùy chọn)" style={{ marginTop: '0.4rem', minHeight: 50 }} />
+              <textarea name="note" placeholder="Kết quả, mẹo, điều chỉnh (tùy chọn)" className="mt-s note-input" />
+              <label className="small check-line mt-xs">
+                <input type="checkbox" name="deduct" value="1" defaultChecked />
+                <span>Trừ lượng đã dùng khỏi <Link href="/my/pantry#chi-tiet">tủ nguyên liệu</Link> <span className="muted">(chỉ món có ghi lượng còn lại)</span></span>
+              </label>
             </form>
           </div>
         )}
 
         {stability && stability.tracked_makes > 0 && (
-          <div className="card small" id="on-dinh" style={{ margin: '0.8rem 0' }}>
+          <div className="card small stability-card" id="on-dinh">
             <strong>Độ ổn định từ cộng đồng</strong>
-            <p style={{ margin: '0.3rem 0' }}>
+            <p className="m-s">
               {stability.tracked_makes} mẻ có nhật ký theo dõi ({stability.tracked_4w} mẻ theo dõi từ 4 tuần trở lên, lâu nhất {stability.max_week} tuần).
               Ở lần kiểm tra gần nhất: {stability.mold} mẻ có mốc, {stability.separated} tách lớp, {stability.smell_changed} đổi mùi, {stability.color_changed} đổi màu.
             </p>
-            {stability.mold > 0 && <p className="error" style={{ margin: 0 }}>Có mẻ bị mốc: kiểm tra kỹ vệ sinh và hệ bảo quản trước khi làm.</p>}
-            <p className="muted" style={{ margin: 0 }}>Số liệu do thành viên tự ghi, không thay cho kiểm nghiệm độ ổn định.</p>
+            {stability.mold > 0 && <p className="error m-0">Có mẻ bị mốc: kiểm tra kỹ vệ sinh và hệ bảo quản trước khi làm.</p>}
+            <p className="muted m-0">Số liệu do thành viên tự ghi, không thay cho kiểm nghiệm độ ổn định.</p>
           </div>
         )}
         {makeList.length > 0 && (
@@ -790,13 +867,13 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               <span className="muted">{new Date(c.created_at).toLocaleString('vi-VN')}</span>
               {c.status === 'hidden' && <span className="muted"> · đã ẩn</span>}
             </div>
-            <div style={{ whiteSpace: 'pre-wrap' }}>{c.body}</div>
+            <div className="prewrap">{c.body}</div>
             <div className="row small">
               {user?.id === c.user_id && (
                 <form action={deleteComment}>
                   <input type="hidden" name="slug" value={r.slug} />
                   <input type="hidden" name="id" value={c.id} />
-                  <button className="btn secondary small" type="submit">Xoá</button>
+                  <button className="btn secondary small pill" type="submit">Xoá</button>
                 </form>
               )}
               {user && user.id !== c.user_id && c.status === 'visible' && (
@@ -807,25 +884,25 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
                   <input type="hidden" name="slug" value={r.slug} />
                   <input type="hidden" name="id" value={c.id} />
                   <input type="hidden" name="status" value={c.status === 'hidden' ? 'visible' : 'hidden'} />
-                  <button className="btn secondary small" type="submit">{c.status === 'hidden' ? 'Hiện lại' : 'Ẩn'}</button>
+                  <button className="btn secondary small pill" type="submit">{c.status === 'hidden' ? 'Hiện lại' : 'Ẩn'}</button>
                 </form>
               )}
             </div>
           </div>
         ))}
         {published && user && (
-          <form action={addComment} style={{ marginTop: '0.8rem' }}>
+          <form action={addComment} className="comment-form">
             <input type="hidden" name="slug" value={r.slug} />
             <input type="hidden" name="recipe_id" value={r.id} />
             <textarea name="body" required maxLength={4000} placeholder="Chia sẻ câu hỏi hoặc kinh nghiệm của bạn…" />
-            <button className="btn" type="submit" style={{ marginTop: '0.4rem' }}>Gửi bình luận</button>
+            <button className="btn pill mt-s" type="submit">Gửi bình luận</button>
           </form>
         )}
 
         {user && (
-          <details style={{ marginTop: '1.5rem' }}>
+          <details className="propose-warning">
             <summary>Đề xuất cảnh báo an toàn cho công thức này</summary>
-            <form action={proposeWarning} className="card" style={{ marginTop: '0.5rem' }}>
+            <form action={proposeWarning} className="card pop-form wide">
               <input type="hidden" name="slug" value={r.slug} />
               <input type="hidden" name="recipe_id" value={r.id} />
               <div className="row">
@@ -836,9 +913,9 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
                   {Object.entries(WARNING_CATEGORY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                 </select>
               </div>
-              <textarea name="text_vi" required minLength={10} placeholder="Mô tả rủi ro và cách phòng tránh, kèm nguồn nếu có" style={{ marginTop: '0.4rem' }} />
+              <textarea name="text_vi" required minLength={10} placeholder="Mô tả rủi ro và cách phòng tránh, kèm nguồn nếu có" className="mt-s" />
               <p className="muted small">Đề xuất sẽ ở trạng thái chờ duyệt cho đến khi điều hành viên xem xét. Bạn không thể tự duyệt đề xuất của mình.</p>
-              <button className="btn small" type="submit">Gửi đề xuất</button>
+              <button className="btn small pill" type="submit">Gửi đề xuất</button>
             </form>
           </details>
         )}

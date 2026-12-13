@@ -1,0 +1,71 @@
+import type { Metadata } from 'next'
+import { getViewer } from '@/lib/supabase/server'
+import { decodeRows, type ProductType } from '@/lib/lab'
+import { loadLabData } from '@/lib/lab-load'
+import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
+import FormulaLab, { type LabProfile } from '@/components/lab/FormulaLab'
+
+export const dynamic = 'force-dynamic'
+export const metadata: Metadata = {
+  title: 'Phòng pha chế theo hồ sơ da',
+  description: 'Thử tỷ lệ nguyên liệu và xem ngay điểm hợp da, biểu đồ đặc tính, liều hoạt chất, cửa sổ pH và cảnh báo theo hồ sơ da của bạn.',
+}
+
+type SP = { f?: string; pt?: string; ph?: string; hs?: string; recipe?: string }
+
+export default async function LabPage({ searchParams }: { searchParams: Promise<SP> }) {
+  const sp = await searchParams
+  const { supabase, user } = await getViewer()
+
+  const [data, profiles, recipe] = await Promise.all([
+    loadLabData(supabase),
+    user ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }) : null,
+    sp.recipe
+      ? supabase.from('recipes').select('title_vi, product_type, ph_min, ph_max, recipe_items(ingredient_id, percentage)').eq('slug', sp.recipe).maybeSingle()
+      : null,
+  ])
+
+  const known = new Set(data.ingredients.map((i) => i.id))
+  let rows = decodeRows(sp.f).filter((r) => known.has(r.id))
+  let pt: ProductType = sp.pt === 'rinse_off' ? 'rinse_off' : 'leave_on'
+  let ph = sp.ph != null && sp.ph !== '' && Number.isFinite(Number(sp.ph)) ? Math.min(14, Math.max(0, Number(sp.ph))) : null
+  let source: string | null = null
+  const r = recipe?.data as { title_vi: string; product_type: string; ph_min: number | null; ph_max: number | null; recipe_items: { ingredient_id: string; percentage: number }[] } | null | undefined
+  if (r && !rows.length) {
+    rows = (r.recipe_items ?? []).map((x) => ({ id: x.ingredient_id, pct: Number(x.percentage) })).filter((x) => known.has(x.id) && x.pct > 0)
+    pt = r.product_type === 'rinse_off' ? 'rinse_off' : 'leave_on'
+    if (r.ph_min != null || r.ph_max != null)
+      ph = Math.round((((Number(r.ph_min ?? r.ph_max) + Number(r.ph_max ?? r.ph_min)) / 2)) * 100) / 100
+    source = rows.length
+      ? `bản sao của công thức “${r.title_vi}” (sửa ở đây không ảnh hưởng công thức gốc)`
+      : `chưa xem được thành phần của công thức “${r.title_vi}”`
+  }
+
+  const labProfiles: LabProfile[] = ((profiles?.data ?? []) as SkinProfile[]).map((p) => ({
+    id: p.id, name: p.name, is_default: p.is_default, skin_type: p.skin_type, sensitivity: p.sensitivity, concerns: p.concerns ?? [],
+    preferences: p.preferences ?? [], allergies: p.allergies, pregnant_or_nursing: p.pregnant_or_nursing, age_group: p.age_group,
+    climate_zone: p.climate_zone, sun_exposure: p.sun_exposure,
+  }))
+
+  return (
+    <>
+      <header className="page-head">
+        <h1>Phòng pha chế theo hồ sơ da</h1>
+        <p className="lead">
+          Chọn hồ sơ da, nạp khung gợi ý hoặc tự nhập tỷ lệ. Mỗi lần sửa, điểm hợp da, biểu đồ đặc tính, liều hoạt chất, cửa sổ pH và
+          cảnh báo được tính lại ngay, kèm giải thích vì sao và cách sửa.
+        </p>
+      </header>
+      <FormulaLab
+        data={data}
+        profiles={labProfiles}
+        initialProfileId={sp.hs ?? null}
+        initialRows={rows}
+        initialPt={pt}
+        initialPh={ph}
+        source={source}
+        loggedIn={!!user}
+      />
+    </>
+  )
+}

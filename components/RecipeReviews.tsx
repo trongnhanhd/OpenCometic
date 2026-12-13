@@ -93,7 +93,7 @@ export default function RecipeReviews(props: {
       )}
 
       {canReview && (
-        <form action={rate} className="card" style={{ margin: '0.6rem 0' }}>
+        <form action={rate} className="card m-sm">
           <input type="hidden" name="slug" value={slug} />
           <input type="hidden" name="recipe_id" value={recipeId} />
           <strong>{mine ? 'Sửa đánh giá của bạn' : 'Đánh giá của bạn'}</strong>
@@ -113,7 +113,7 @@ export default function RecipeReviews(props: {
               </label>
             ))}
             <label>Đã dùng
-              <input name="used_weeks" type="number" min={0} max={104} defaultValue={mine?.used_weeks ?? ''} style={{ width: 70 }} /> tuần
+              <input name="used_weeks" type="number" min={0} max={104} defaultValue={mine?.used_weeks ?? ''} className="input-xs" /> tuần
             </label>
             {!hairCare && (
               <label>Loại da của bạn
@@ -125,7 +125,7 @@ export default function RecipeReviews(props: {
             )}
           </div>
           <textarea name="body" maxLength={4000} defaultValue={mine?.body ?? ''} placeholder="Nhận xét: kết cấu, cảm giác sau khi dùng, có tách lớp / đổi mùi sau vài tuần không… (tuỳ chọn)" />
-          <p className="muted small" style={{ margin: '0.3rem 0' }}>
+          <p className="muted small m-xs">
             {hasMade ? 'Bạn đã ghi “đã làm thử”: đánh giá của bạn có nhãn này và được xếp trước.' : 'Ghi “Tôi đã làm thử” bên dưới để đánh giá có nhãn “Đã làm thử” và được xếp trước.'}
           </p>
           <div className="row">
@@ -146,7 +146,7 @@ export default function RecipeReviews(props: {
         <div key={r.user_id} className={`comment ${r.status === 'hidden' ? 'hidden' : ''}`}>
           <div className="small">
             <strong><UserLink id={r.user_id} name={r.author?.display_name} /></strong> <span className="stars">{starText(r.stars)}</span>
-            {makers.has(r.user_id) && <span className="chip" style={{ marginLeft: '0.3rem' }}>Đã làm thử</span>}
+            {makers.has(r.user_id) && <span className="chip ml-s">Đã làm thử</span>}
             {r.skin_type && <span className="muted"> · {SKIN_TYPE[r.skin_type] ?? r.skin_type}</span>}
             {r.used_weeks != null && <span className="muted"> · dùng {r.used_weeks} tuần</span>}
             <span className="muted"> · {new Date(r.updated_at).toLocaleDateString('vi-VN')}{r.status === 'hidden' && ' · đã ẩn'}</span>
@@ -168,7 +168,7 @@ export default function RecipeReviews(props: {
               <input type="hidden" name="recipe_id" value={recipeId} />
               <input type="hidden" name="user_id" value={r.user_id} />
               <input type="hidden" name="status" value={r.status === 'hidden' ? 'visible' : 'hidden'} />
-              <input name="note" placeholder="Lý do (tuỳ chọn)" style={{ width: 160 }} />
+              <input name="note" placeholder="Lý do (tuỳ chọn)" className="input-m" />
               <button className="btn secondary small" type="submit">{r.status === 'hidden' ? 'Hiện lại' : 'Ẩn'}</button>
             </form>
           )}

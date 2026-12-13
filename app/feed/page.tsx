@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import UserLink from '@/components/UserLink'
+import Icon from '@/components/Icon'
 import { CATEGORY, label } from '@/lib/labels'
 import { fmtTime } from '@/lib/forum'
 import { PHOTO_SELECT, signPhotos, type Photo } from '@/lib/photos'
@@ -56,56 +57,70 @@ export default async function FeedPage() {
   ].sort((a, b) => b.at.localeCompare(a.at))
 
   return (
-    <>
-      <h1>Bảng tin</h1>
-      <p className="muted">
-        Công thức mới của tác giả bạn theo dõi, ảnh thành phẩm và thẩm định mới trên công thức bạn yêu thích, trong {DAYS} ngày qua.
-      </p>
-      {authors.length === 0 && favIds.length === 0 && (
-        <p className="notice">
-          Bảng tin đang trống. Hãy theo dõi tác giả (nút &quot;Theo dõi&quot; trên trang hồ sơ) hoặc lưu công thức yêu thích để thấy cập nhật ở đây.
-          Xem <Link href="/top">bảng xếp hạng</Link> để tìm tác giả và công thức nổi bật.
+    <div className="narrow-page">
+      <header className="page-head">
+        <h1>Bảng tin</h1>
+        <p className="lead">
+          Công thức mới của tác giả bạn theo dõi, ảnh thành phẩm và thẩm định mới trên công thức bạn yêu thích, trong {DAYS} ngày qua.
         </p>
+      </header>
+      {authors.length === 0 && favIds.length === 0 && (
+        <div className="empty-state">
+          <Icon name="explore" />
+          <p>
+            Bảng tin đang trống. Hãy theo dõi tác giả (nút &quot;Theo dõi&quot; trên trang hồ sơ) hoặc lưu công thức yêu thích để thấy cập nhật ở đây.
+            Xem <Link href="/top">bảng xếp hạng</Link> để tìm tác giả và công thức nổi bật.
+          </p>
+        </div>
       )}
-      {items.length === 0 && (authors.length > 0 || favIds.length > 0) && <p className="muted">Chưa có cập nhật mới.</p>}
-      <ul className="forum-list">
+      {items.length === 0 && (authors.length > 0 || favIds.length > 0) && (
+        <div className="empty-state"><Icon name="notifications" /><p>Chưa có cập nhật mới.</p></div>
+      )}
+      <ul className="notif-list">
         {items.map((it) => {
           if (it.kind === 'recipe') {
             return (
-              <li key={`r${it.r.id}`} className="card">
-                <span className="chip">Công thức mới</span>{' '}
-                <Link href={`/recipes/${it.r.slug}`}><strong>{it.r.title_vi}</strong></Link>{' '}
-                <span className="small muted">· {label(CATEGORY, it.r.category)} · {it.r.author_id && <UserLink id={it.r.author_id} name={it.r.author?.display_name} />} · {fmtTime(it.at)}</span>
+              <li key={`r${it.r.id}`} className="notif">
+                <span className="notif-icon" aria-hidden="true"><Icon name="science" /></span>
+                <div className="notif-main">
+                  <div className="notif-meta"><span>Công thức mới</span><span aria-hidden="true">·</span><span>{fmtTime(it.at)}</span></div>
+                  <Link className="notif-title" href={`/recipes/${it.r.slug}`}>{it.r.title_vi}</Link>
+                  <div className="small muted notif-body">{label(CATEGORY, it.r.category)}{it.r.author_id && <> · của <UserLink id={it.r.author_id} name={it.r.author?.display_name} /></>}</div>
+                </div>
               </li>
             )
           }
           if (it.kind === 'photo') {
             return (
-              <li key={`p${it.p.id}`} className="card">
-                <span className="chip">Ảnh thành phẩm</span>{' '}
-                <Link href={`/recipes/${it.recipe.slug}#anh`}>{it.recipe.title_vi}</Link>{' '}
-                <span className="small muted">· <UserLink id={it.p.user_id} name={it.p.author?.display_name} /> · {fmtTime(it.at)}</span>
-                {it.url && (
-                  <div style={{ marginTop: '0.4rem' }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={it.url} alt={it.p.caption ?? `Ảnh ${it.recipe.title_vi}`} loading="lazy" style={{ maxWidth: '100%', maxHeight: 260, borderRadius: 8 }} />
-                  </div>
-                )}
-                {it.p.caption && <div className="small">{it.p.caption}</div>}
+              <li key={`p${it.p.id}`} className="notif">
+                <span className="notif-icon" aria-hidden="true"><Icon name="face" /></span>
+                <div className="notif-main">
+                  <div className="notif-meta"><span>Ảnh thành phẩm</span><span aria-hidden="true">·</span><span>{fmtTime(it.at)}</span></div>
+                  <Link className="notif-title" href={`/recipes/${it.recipe.slug}#anh`}>{it.recipe.title_vi}</Link>
+                  <div className="small muted notif-body">của <UserLink id={it.p.user_id} name={it.p.author?.display_name} /></div>
+                  {it.url && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="feed-photo" src={it.url} alt={it.p.caption ?? `Ảnh ${it.recipe.title_vi}`} loading="lazy" />
+                  )}
+                  {it.p.caption && <div className="small">{it.p.caption}</div>}
+                </div>
               </li>
             )
           }
           return (
-            <li key={`e${it.e.id}`} className="card">
-              <span className="chip">Thẩm định</span>{' '}
-              <Link href={`/recipes/${it.recipe.slug}#tham-dinh`}>{it.recipe.title_vi}</Link>{' '}
-              <span className="small muted">
-                · được <UserLink id={it.e.expert_id} name={it.e.expert?.display_name} />{it.e.expert?.expert_title ? ` (${it.e.expert.expert_title})` : ''} thẩm định · {fmtTime(it.at)}
-              </span>
+            <li key={`e${it.e.id}`} className="notif">
+              <span className="notif-icon" aria-hidden="true"><Icon name="verified" /></span>
+              <div className="notif-main">
+                <div className="notif-meta"><span>Thẩm định</span><span aria-hidden="true">·</span><span>{fmtTime(it.at)}</span></div>
+                <Link className="notif-title" href={`/recipes/${it.recipe.slug}#tham-dinh`}>{it.recipe.title_vi}</Link>
+                <div className="small muted notif-body">
+                  được <UserLink id={it.e.expert_id} name={it.e.expert?.display_name} />{it.e.expert?.expert_title ? ` (${it.e.expert.expert_title})` : ''} thẩm định
+                </div>
+              </div>
             </li>
           )
         })}
       </ul>
-    </>
+    </div>
   )
 }

@@ -1,61 +1,59 @@
 import Link from 'next/link'
 import { LICENSE_NAME, LICENSE_URL } from '@/lib/labels'
+import DocLayout from '@/components/DocLayout'
 
 export const metadata = { title: 'Điều khoản sử dụng' }
 
 export default function TermsPage() {
   return (
-    <div style={{ maxWidth: 720 }}>
-      <h1>Điều khoản sử dụng</h1>
-      <p className="muted">Cập nhật ngày 12/12/2026</p>
+    <DocLayout title="Điều khoản sử dụng" eyebrow="Pháp lý" icon="gavel" updated="12/12/2026" toc={[{ id: 've-opencosmetic', label: '1. Về OpenCosmetic' }, { id: 'khong-phai-tu-van-y-te-hay-chung-nhan-an-toan', label: '2. Không phải tư vấn y tế hay chứng nhận an toàn' }, { id: 'ban-san-pham-tu-lam', label: '3. Bán sản phẩm tự làm' }, { id: 'noi-dung-ban-dang', label: '4. Nội dung bạn đăng' }, { id: 'cong-thuc-premium-va-doc-quyen', label: '5. Công thức premium và độc quyền' }, { id: 'tai-khoan', label: '6. Tài khoản' }, { id: 'thay-doi-dieu-khoan', label: '7. Thay đổi điều khoản' }, { id: 'lien-he', label: '8. Liên hệ' }]}>
+        <h2 id="ve-opencosmetic">1. Về OpenCosmetic</h2>
+        <p>
+          OpenCosmetic là cộng đồng chia sẻ công thức mỹ phẩm tự làm. Khi dùng trang web, bạn đồng ý với các điều khoản dưới đây và{' '}
+          <Link href="/privacy">chính sách quyền riêng tư</Link>.
+        </p>
 
-      <h2>1. Về OpenCosmetic</h2>
-      <p>
-        OpenCosmetic là cộng đồng chia sẻ công thức mỹ phẩm tự làm. Khi dùng trang web, bạn đồng ý với các điều khoản dưới đây và{' '}
-        <Link href="/privacy">chính sách quyền riêng tư</Link>.
-      </p>
+        <h2 id="khong-phai-tu-van-y-te-hay-chung-nhan-an-toan">2. Không phải tư vấn y tế hay chứng nhận an toàn</h2>
+        <ul>
+          <li>Công thức do thành viên đóng góp, được điều hành viên kiểm duyệt cảnh báo an toàn, nhưng <strong>chưa qua kiểm nghiệm vi sinh, độ ổn định hay thử nghiệm lâm sàng</strong>.</li>
+          <li>Bạn tự chịu trách nhiệm khi làm và dùng sản phẩm: đọc kỹ cảnh báo, giữ vệ sinh, thử kích ứng trước khi dùng (xem <Link href="/guide">hướng dẫn cho người mới</Link>).</li>
+          <li>Nội dung trên trang không thay cho tư vấn của bác sĩ hay dược sĩ.</li>
+        </ul>
 
-      <h2>2. Không phải tư vấn y tế hay chứng nhận an toàn</h2>
-      <ul>
-        <li>Công thức do thành viên đóng góp, được điều hành viên kiểm duyệt cảnh báo an toàn, nhưng <strong>chưa qua kiểm nghiệm vi sinh, độ ổn định hay thử nghiệm lâm sàng</strong>.</li>
-        <li>Bạn tự chịu trách nhiệm khi làm và dùng sản phẩm: đọc kỹ cảnh báo, giữ vệ sinh, thử kích ứng trước khi dùng (xem <Link href="/guide">hướng dẫn cho người mới</Link>).</li>
-        <li>Nội dung trên trang không thay cho tư vấn của bác sĩ hay dược sĩ.</li>
-      </ul>
+        <h2 id="ban-san-pham-tu-lam">3. Bán sản phẩm tự làm</h2>
+        <p>
+          Mỹ phẩm bán ra thị trường phải tuân thủ quy định về công bố mỹ phẩm, ghi nhãn và điều kiện sản xuất tại nơi bán. Công thức trên trang
+          không đồng nghĩa sản phẩm đủ điều kiện để bán. Tra cứu quy định tại trang <Link href="/legal">pháp lý và chức năng</Link>.
+        </p>
 
-      <h2>3. Bán sản phẩm tự làm</h2>
-      <p>
-        Mỹ phẩm bán ra thị trường phải tuân thủ quy định về công bố mỹ phẩm, ghi nhãn và điều kiện sản xuất tại nơi bán. Công thức trên trang
-        không đồng nghĩa sản phẩm đủ điều kiện để bán. Tra cứu quy định tại trang <Link href="/legal">pháp lý và chức năng</Link>.
-      </p>
+        <h2 id="noi-dung-ban-dang">4. Nội dung bạn đăng</h2>
+        <ul>
+          <li>Công thức công khai, bình luận, đánh giá và bài cộng đồng bạn đăng được chia sẻ theo giấy phép <a href={LICENSE_URL} rel="license">{LICENSE_NAME}</a>, kèm tên hiển thị của bạn để ghi nguồn.</li>
+          <li>Bạn chỉ đăng nội dung mình có quyền chia sẻ; ghi nguồn khi dựa trên công thức hay tài liệu của người khác.</li>
+          <li>Không đăng nội dung sai lệch có thể gây hại cho sức khoẻ, quảng cáo, spam, xúc phạm hay vi phạm pháp luật.</li>
+          <li>Điều hành viên có thể ẩn, trả về hoặc gỡ nội dung vi phạm, và hạn chế tài khoản vi phạm nhiều lần. Bạn có thể báo cáo nội dung vi phạm bằng nút “Báo cáo”.</li>
+        </ul>
 
-      <h2>4. Nội dung bạn đăng</h2>
-      <ul>
-        <li>Công thức công khai, bình luận, đánh giá và bài cộng đồng bạn đăng được chia sẻ theo giấy phép <a href={LICENSE_URL} rel="license">{LICENSE_NAME}</a>, kèm tên hiển thị của bạn để ghi nguồn.</li>
-        <li>Bạn chỉ đăng nội dung mình có quyền chia sẻ; ghi nguồn khi dựa trên công thức hay tài liệu của người khác.</li>
-        <li>Không đăng nội dung sai lệch có thể gây hại cho sức khoẻ, quảng cáo, spam, xúc phạm hay vi phạm pháp luật.</li>
-        <li>Điều hành viên có thể ẩn, trả về hoặc gỡ nội dung vi phạm, và hạn chế tài khoản vi phạm nhiều lần. Bạn có thể báo cáo nội dung vi phạm bằng nút “Báo cáo”.</li>
-      </ul>
+        <h2 id="cong-thuc-premium-va-doc-quyen">5. Công thức premium và độc quyền</h2>
+        <ul>
+          <li>Công thức premium chỉ dành cho thành viên có gói premium còn hạn; không chia sẻ lại nội dung premium.</li>
+          <li>Công thức độc quyền được thiết kế cho cá nhân người đặt, chỉ dùng cá nhân, không chia sẻ lại hay bán.</li>
+          <li>Giá và cách thanh toán của từng gói được ghi tại trang <Link href="/premium">Premium</Link> và <Link href="/exclusive">Công thức độc quyền</Link>. Có vướng mắc về thanh toán, hãy liên hệ quản trị viên.</li>
+        </ul>
 
-      <h2>5. Công thức premium và độc quyền</h2>
-      <ul>
-        <li>Công thức premium chỉ dành cho thành viên có gói premium còn hạn; không chia sẻ lại nội dung premium.</li>
-        <li>Công thức độc quyền được thiết kế cho cá nhân người đặt, chỉ dùng cá nhân, không chia sẻ lại hay bán.</li>
-        <li>Giá và cách thanh toán của từng gói được ghi tại trang <Link href="/premium">Premium</Link> và <Link href="/exclusive">Công thức độc quyền</Link>. Có vướng mắc về thanh toán, hãy liên hệ quản trị viên.</li>
-      </ul>
+        <h2 id="tai-khoan">6. Tài khoản</h2>
+        <p>
+          Bạn giữ an toàn cho tài khoản đăng nhập của mình. Bạn có thể yêu cầu xoá tài khoản theo hướng dẫn trong{' '}
+          <Link href="/privacy">chính sách quyền riêng tư</Link>.
+        </p>
 
-      <h2>6. Tài khoản</h2>
-      <p>
-        Bạn giữ an toàn cho tài khoản đăng nhập của mình. Bạn có thể yêu cầu xoá tài khoản theo hướng dẫn trong{' '}
-        <Link href="/privacy">chính sách quyền riêng tư</Link>.
-      </p>
+        <h2 id="thay-doi-dieu-khoan">7. Thay đổi điều khoản</h2>
+        <p>Điều khoản có thể được cập nhật; ngày cập nhật ghi ở đầu trang. Tiếp tục sử dụng sau khi cập nhật nghĩa là bạn đồng ý với bản mới.</p>
 
-      <h2>7. Thay đổi điều khoản</h2>
-      <p>Điều khoản có thể được cập nhật; ngày cập nhật ghi ở đầu trang. Tiếp tục sử dụng sau khi cập nhật nghĩa là bạn đồng ý với bản mới.</p>
-
-      <h2>8. Liên hệ</h2>
-      <p>
-        Góp ý hoặc khiếu nại: mở issue tại <a href="https://github.com/trongnhanhd/OpenCometic/issues">GitHub của dự án</a> hoặc liên hệ quản trị viên.
-      </p>
-    </div>
+        <h2 id="lien-he">8. Liên hệ</h2>
+        <p>
+          Góp ý hoặc khiếu nại: mở issue tại <a href="https://github.com/trongnhanhd/OpenCometic/issues">GitHub của dự án</a> hoặc liên hệ quản trị viên.
+        </p>
+    </DocLayout>
   )
 }

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Icon from '@/components/Icon'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
@@ -30,33 +31,54 @@ export default async function BatchesPage() {
 
   return (
     <>
-      <p><Link href="/my">← Của tôi</Link></p>
-      <h1>Nhật ký mẻ</h1>
-      <p className="muted">
-        Ghi lại mẻ của bạn sau 1, 4 và 12 tuần: có tách lớp, đổi mùi, đổi màu, mốc không, pH bao nhiêu. Nhật ký của mọi người được
-        tổng hợp thành mục “Độ ổn định từ cộng đồng” trên trang công thức. Thêm mẻ mới bằng nút “Tôi đã làm thử” trên trang công thức.
-      </p>
+      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Nhật ký mẻ</span></nav>
+      <header className="page-head">
+        <h1>Nhật ký mẻ</h1>
+        <p className="lead">
+          Ghi lại mẻ của bạn sau 1, 4 và 12 tuần: có tách lớp, đổi mùi, đổi màu, mốc không, pH bao nhiêu. Nhật ký của mọi người được
+          tổng hợp thành mục “Độ ổn định từ cộng đồng” trên trang công thức. Thêm mẻ mới bằng nút “Tôi đã làm thử” trên trang công thức.
+        </p>
+      </header>
       <Flash />
-      {dueTotal > 0 && <p className="notice">Có {dueTotal} lần theo dõi đã tới hạn, đánh dấu bên dưới.</p>}
-      {makes.length === 0 && <p className="muted">Bạn chưa ghi mẻ nào.</p>}
+      {dueTotal > 0 && <p className="status-card due-card"><Icon name="notifications" /><span>Có {dueTotal} lần theo dõi đã tới hạn, đánh dấu bên dưới.</span></p>}
+      {makes.length === 0 && (
+        <div className="empty-state">
+          <Icon name="history" />
+          <p>Bạn chưa ghi mẻ nào.</p>
+        </div>
+      )}
+      {makes.length > 0 && <h2 className="sr-only">Các mẻ đã ghi</h2>}
       {makes.map((m) => {
         const list = checks.get(m.id) ?? []
         const due = dueWeeks(m.made_on, list.map((c) => c.week))
         const next = due[0] ?? CHECK_WEEKS.find((w) => !list.some((c) => c.week === w)) ?? null
         return (
-          <section key={m.id} id={`me-${m.id}`} className="card" style={{ marginBottom: '0.8rem' }}>
-            <h3 style={{ margin: 0 }}>
+          <section key={m.id} id={`me-${m.id}`} className="card batch-card">
+            <h3 className="m-0">
               {m.recipe ? <Link href={`/recipes/${m.recipe.slug}`}>{m.recipe.title_vi}</Link> : m.recipe_id}
             </h3>
-            <p className="small muted" style={{ margin: '0.2rem 0' }}>
+            <p className="small muted batch-meta">
               Làm ngày {new Date(`${m.made_on}T00:00:00Z`).toLocaleDateString('vi-VN', { timeZone: 'UTC' })}
               {m.batch_g ? ` · ${m.batch_g} g` : ''}
               {m.ph_measured != null ? ` · pH lúc làm ${String(m.ph_measured).replace('.', ',')}` : ''}
-              {due.length > 0 && <> · <strong>tới hạn theo dõi tuần {due.join(', ')}</strong></>}
+              {due.length > 0 && <> <span className="chip danger">Tới hạn tuần {due.join(', ')}</span></>}
             </p>
-            {m.note && <p className="small prewrap" style={{ margin: '0.2rem 0' }}>{m.note}</p>}
+            <ol className="week-track" aria-label="Các mốc theo dõi">
+              {CHECK_WEEKS.map((w) => {
+                const done = list.find((c) => c.week === w)
+                const state = done ? (done.mold || done.separated ? 'bad' : 'done') : due.includes(w) ? 'due' : 'todo'
+                return (
+                  <li key={w} className={state}>
+                    <span className="dot">{done ? <Icon name={state === 'bad' ? 'warning' : 'verified'} fill /> : w}</span>
+                    <span className="small">Tuần {w}</span>
+                    <span className="small muted">{done ? 'Đã ghi' : state === 'due' ? 'Tới hạn' : 'Sắp tới'}</span>
+                  </li>
+                )
+              })}
+            </ol>
+            {m.note && <p className="small prewrap batch-meta">{m.note}</p>}
             {list.length > 0 && (
-              <ul className="small">
+              <ul className="small batch-log">
                 {list.map((c) => (
                   <li key={c.id}>
                     <strong>Tuần {c.week}</strong> ({new Date(`${c.checked_on}T00:00:00Z`).toLocaleDateString('vi-VN', { timeZone: 'UTC' })}): {checkSummary(c)}
@@ -67,23 +89,27 @@ export default async function BatchesPage() {
             )}
             <details open={due.length > 0}>
               <summary className="small">Ghi nhật ký</summary>
-              <form action={saveCheck} className="row small" style={{ gap: '0.6rem', flexWrap: 'wrap', alignItems: 'flex-end', marginTop: '0.4rem' }}>
+              <form action={saveCheck} className="batch-check-form small">
                 <input type="hidden" name="make_id" value={m.id} />
-                <label>Tuần<br /><input name="week" type="number" min={0} max={104} defaultValue={next ?? 1} style={{ width: '5rem' }} /></label>
-                <label>Ngày<br /><input name="checked_on" type="date" max={today} defaultValue={today} /></label>
-                <label><input type="checkbox" name="separated" /> Tách lớp</label>
-                <label><input type="checkbox" name="smell_changed" /> Đổi mùi</label>
-                <label><input type="checkbox" name="color_changed" /> Đổi màu</label>
-                <label><input type="checkbox" name="mold" /> Có mốc</label>
-                {m.recipe?.contains_water && <label>pH<br /><input name="ph" inputMode="decimal" style={{ width: '5rem' }} /></label>}
-                <label style={{ flex: '1 1 14rem' }}>Ghi chú<br /><input name="note" maxLength={1000} style={{ width: '100%' }} /></label>
-                <button className="btn small-btn" type="submit">Lưu</button>
+                <div className="batch-fields">
+                  <label className="field"><span>Tuần</span><input name="week" type="number" min={0} max={104} defaultValue={next ?? 1} className="input-xs" /></label>
+                  <label className="field"><span>Ngày</span><input name="checked_on" type="date" max={today} defaultValue={today} /></label>
+                  {m.recipe?.contains_water && <label className="field"><span>pH</span><input name="ph" inputMode="decimal" className="input-xs" /></label>}
+                  <label className="field grow"><span>Ghi chú</span><input name="note" maxLength={1000} /></label>
+                </div>
+                <div className="check-chips">
+                  <label className="check-chip"><input type="checkbox" name="separated" /><span>Tách lớp</span></label>
+                  <label className="check-chip"><input type="checkbox" name="smell_changed" /><span>Đổi mùi</span></label>
+                  <label className="check-chip"><input type="checkbox" name="color_changed" /><span>Đổi màu</span></label>
+                  <label className="check-chip"><input type="checkbox" name="mold" /><span>Có mốc</span></label>
+                  <button className="btn pill small-btn" type="submit">Lưu</button>
+                </div>
               </form>
-              <p className="muted small" style={{ margin: '0.3rem 0 0' }}>Ghi lại cùng tuần sẽ thay bản cũ. Có mốc thì bỏ sản phẩm, không dùng tiếp.</p>
+              <p className="muted small batch-meta">Ghi lại cùng tuần sẽ thay bản cũ. Có mốc thì bỏ sản phẩm, không dùng tiếp.</p>
             </details>
-            <form action={deleteMake} style={{ marginTop: '0.4rem' }}>
+            <form action={deleteMake} className="batch-delete">
               <input type="hidden" name="id" value={m.id} />
-              <button className="linkish small" type="submit">Xoá mẻ này</button>
+              <button className="btn secondary pill small-btn danger-btn" type="submit"><Icon name="delete" /> Xoá mẻ này</button>
             </form>
           </section>
         )

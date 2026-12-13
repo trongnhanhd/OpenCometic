@@ -55,3 +55,6 @@ export function splitLinks(text: string): { text: string; href?: string }[] {
 }
 
 export const PAGE_SIZE = 20
+
+export const initials = (name?: string | null) =>
+  (name ?? 'TV').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || 'TV'

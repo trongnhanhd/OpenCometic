@@ -99,3 +99,19 @@ export function doseRange(min: number | null, max: number | null) {
 
 export const stars = (n: number) => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n))
 export const avg = (n: number | null | undefined) => (n == null ? '–' : Number(n).toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 }))
+
+export type PantryItem = { ingredient_id: string; amount_g: number | null; opened_on: string | null; expires_on: string | null; note: string | null }
+export const PANTRY_SELECT = 'ingredient_id, amount_g, opened_on, expires_on, note'
+
+/** Số ngày còn lại tới hạn dùng (âm: đã hết hạn), tính theo ngày Việt Nam */
+export function daysLeft(expires: string | null, today = new Date()) {
+  if (!expires) return null
+  const t = new Date(today.toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }) + 'T00:00:00Z')
+  return Math.round((new Date(expires + 'T00:00:00Z').getTime() - t.getTime()) / 86400000)
+}
+
+/** Lượng còn phải mua khi đã có `have` gam (null: không theo dõi lượng, coi như đủ) */
+export function shortfall(need: number, have: number | null | undefined) {
+  if (have == null) return 0
+  return Math.max(0, need - Number(have))
+}

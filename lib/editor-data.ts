@@ -4,7 +4,7 @@ import type { FullRecipe } from './recipes'
 
 export async function loadEditorOptions(supabase: SupabaseClient) {
   const [{ data: ings }, { data: eq }, { data: tags }] = await Promise.all([
-    supabase.from('ingredients').select('id, name_vi, inci_name, phase_hint, typical_use_min, typical_use_max, status').neq('status', 'rejected').order('name_vi'),
+    supabase.from('ingredients').select('id, name_vi, inci_name, phase_hint, functions, typical_use_min, typical_use_max, status').neq('status', 'rejected').order('name_vi'),
     supabase.from('equipment').select('id, name_vi').order('category'),
     supabase.from('tags').select('id, label_vi').order('group'),
   ])
@@ -14,6 +14,7 @@ export async function loadEditorOptions(supabase: SupabaseClient) {
       label: `${i.name_vi} (${i.inci_name})`,
       inci: i.inci_name as string,
       phase_hint: i.phase_hint as string | null,
+      functions: (i.functions as string[] | null) ?? [],
       typical: i.typical_use_min != null && i.typical_use_max != null ? `${i.typical_use_min}–${i.typical_use_max}%` : undefined,
     })),
     equipment: (eq ?? []).map((e) => ({ id: e.id as string, label: e.name_vi as string })),
@@ -43,6 +44,7 @@ export function recipeToEditor(r: FullRecipe): EditorState {
     benefits_vi: str(r.benefits_vi),
     usage_vi: str(r.usage_vi),
     target_users_vi: str(r.target_users_vi),
+    change_note: str(r.change_note),
     contraindications_vi: str(r.contraindications_vi),
     target_regions: r.target_regions ?? [],
     skin_types: r.skin_types ?? [],

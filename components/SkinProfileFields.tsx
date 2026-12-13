@@ -38,7 +38,7 @@ export default function SkinProfileFields({ p, withPreferences = false }: { p?: 
         </select>
       </label>
       <div>
-        <p style={{ margin: '0 0 0.3rem' }}>Vấn đề da đang gặp</p>
+        <p className="mb-xs">Vấn đề da đang gặp</p>
         <div className="checks">
           {Object.entries(CONCERN).map(([k, v]) => (
             <label key={k}><input type="checkbox" name="concerns" value={k} defaultChecked={p?.concerns?.includes(k)} /> {v}</label>
@@ -46,17 +46,17 @@ export default function SkinProfileFields({ p, withPreferences = false }: { p?: 
         </div>
       </div>
       <label>Dị ứng hoặc chất từng gây kích ứng<br />
-        <textarea name="allergies" maxLength={1000} rows={2} defaultValue={p?.allergies ?? ''} placeholder="Ví dụ: tinh dầu cam, dầu hạnh nhân" style={{ width: '100%' }} />
+        <textarea name="allergies" maxLength={1000} rows={2} defaultValue={p?.allergies ?? ''} placeholder="Ví dụ: tinh dầu cam, dầu hạnh nhân" className="w-full" />
       </label>
       <label>Sản phẩm đang dùng<br />
-        <textarea name="current_products" maxLength={1000} rows={2} defaultValue={p?.current_products ?? ''} placeholder="Ví dụ: sữa rửa mặt dịu nhẹ, kem chống nắng; có dùng retinol, AHA/BHA không" style={{ width: '100%' }} />
+        <textarea name="current_products" maxLength={1000} rows={2} defaultValue={p?.current_products ?? ''} placeholder="Ví dụ: sữa rửa mặt dịu nhẹ, kem chống nắng; có dùng retinol, AHA/BHA không" className="w-full" />
       </label>
       <label>Khí hậu, môi trường sống<br />
-        <input name="climate" maxLength={200} defaultValue={p?.climate ?? ''} placeholder="Ví dụ: TP.HCM nóng ẩm, làm việc phòng máy lạnh" style={{ width: '100%' }} />
+        <input name="climate" maxLength={200} defaultValue={p?.climate ?? ''} placeholder="Ví dụ: TP.HCM nóng ẩm, làm việc phòng máy lạnh" className="w-full" />
       </label>
       <label><input type="checkbox" name="pregnant_or_nursing" defaultChecked={p?.pregnant_or_nursing} /> Đang mang thai hoặc cho con bú</label>
       {withPreferences && (
-        <div className="row" style={{ gap: '0.8rem', flexWrap: 'wrap' }}>
+        <div className="row wrap-row">
           <label>Độ tuổi<br />
             <select name="age_group" defaultValue={p?.age_group ?? ''}>
               <option value="">Không ghi</option>
@@ -79,7 +79,7 @@ export default function SkinProfileFields({ p, withPreferences = false }: { p?: 
       )}
       {withPreferences && (
         <div>
-          <p style={{ margin: '0 0 0.3rem' }}>Ưu tiên</p>
+          <p className="mb-xs">Ưu tiên</p>
           <div className="checks">
             {Object.entries(PREFERENCE).map(([k, v]) => (
               <label key={k}><input type="checkbox" name="preferences" value={k} defaultChecked={p?.preferences?.includes(k)} /> {v}</label>

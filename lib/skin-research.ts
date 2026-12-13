@@ -323,7 +323,7 @@ export function chooseBase(p: ProfileInput): { base: Base; why: string[] } {
 const round2 = (x: number) => Math.round(x * 100) / 100
 
 /** Cặp không đặt chung một sản phẩm: arbutin cùng AHA/BHA có thể giải phóng hydroquinon; retinoid cùng axit dễ kích ứng. */
-const CONFLICTS: [string, string][] = [
+export const CONFLICTS: [string, string][] = [
   ['ing_alpha_arbutin', 'ing_salicylic_acid'], ['ing_alpha_arbutin', 'ing_lactic_acid'],
   ['ing_retinol', 'ing_salicylic_acid'], ['ing_retinol', 'ing_lactic_acid'], ['ing_retinol', 'ing_gluconolactone'],
   ['ing_salicylic_acid', 'ing_lactic_acid'],

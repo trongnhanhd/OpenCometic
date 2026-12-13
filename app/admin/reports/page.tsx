@@ -96,35 +96,37 @@ export default async function AdminReportsPage({ searchParams }: { searchParams:
 
   return (
     <>
-      <p><Link href="/admin">← Kiểm duyệt</Link></p>
-      <h1>Báo cáo vi phạm</h1>
-      <p className="muted">
+      <header className="page-head">
+        <h1>Báo cáo vi phạm</h1>
+      <p className="lead">
         Thành viên báo cáo công thức, bình luận, bài và trả lời cộng đồng, đánh giá nguyên liệu. Xử lý một báo cáo sẽ đóng mọi báo cáo
         đang mở của cùng nội dung. Công thức bị báo cáo được gỡ hoặc trả về ở <Link href="/admin#cong-thuc">trang kiểm duyệt công thức</Link>.
       </p>
+      </header>
       <Flash />
-      <p className="small">
-        {status === 'open' ? <strong>Đang mở</strong> : <Link href="/admin/reports">Đang mở</Link>} ·{' '}
-        {status === 'closed' ? <strong>Đã đóng</strong> : <Link href="/admin/reports?s=closed">Đã đóng</Link>}
+      <p className="chips admin-filter">
+        <Link className={`chip big${status === 'open' ? ' active' : ''}`} href="/admin/reports">Đang mở</Link>
+        <Link className={`chip big${status === 'closed' ? ' active' : ''}`} href="/admin/reports?s=closed">Đã đóng</Link>
       </p>
       {error && <p className="error">Không tải được báo cáo: {error.message}</p>}
       {groups.size === 0 && <p className="muted">{status === 'open' ? 'Không có báo cáo nào đang mở.' : 'Chưa có báo cáo nào được đóng.'}</p>}
+      <h2 className="sr-only">Nội dung bị báo cáo</h2>
       <ul className="forum-list">
         {[...groups.entries()].map(([k, rs]) => {
           const t = targets.get(k)
           const first = rs[0]
           return (
-            <li key={k} className="card">
-              <div className="chips" style={{ margin: 0 }}>
+            <li key={k} className="card admin-item">
+              <div className="chips m-0">
                 <span className="chip">{REPORT_ENTITY[first.entity_type] ?? first.entity_type}</span>
                 <span className="chip danger">{rs.length} báo cáo</span>
                 {t?.status && t.status !== 'visible' && t.status !== 'published' && <span className="chip">Nội dung: {t.status === 'hidden' ? 'đã ẩn' : t.status}</span>}
               </div>
-              <h3 style={{ margin: '0.4rem 0' }}>
+              <h3 className="admin-item-title">
                 {t ? <Link href={t.href}>{t.title}</Link> : <span className="muted">Nội dung đã bị xoá ({k})</span>}
               </h3>
-              {t?.excerpt && <p className="small prewrap" style={{ margin: 0 }}>{t.excerpt}</p>}
-              <ul className="small">
+              {t?.excerpt && <p className="small prewrap m-0">{t.excerpt}</p>}
+              <ul className="small report-lines">
                 {rs.map((r) => (
                   <li key={r.id}>
                     <strong>{REPORT_REASON[r.reason] ?? r.reason}</strong> · {r.reporter?.display_name ?? 'Thành viên'} · {fmtTime(r.created_at)}
@@ -134,7 +136,7 @@ export default async function AdminReportsPage({ searchParams }: { searchParams:
                 ))}
               </ul>
               {status === 'open' && (
-                <form action={resolveReport} className="row-actions">
+                <form action={resolveReport} className="row-actions admin-actions">
                   <input type="hidden" name="id" value={first.id} />
                   <input name="note" placeholder="Ghi chú xử lý (không bắt buộc)" maxLength={500} />
                   {first.entity_type !== 'recipe' && t && t.status !== 'hidden' && (

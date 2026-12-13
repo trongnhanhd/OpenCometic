@@ -1,11 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Icon from '@/components/Icon'
 import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { CATEGORY, label } from '@/lib/labels'
 import { fmtTime, forumLabel } from '@/lib/forum'
 import Flash from '@/components/Flash'
 import { toggleFollow } from '@/app/collections/actions'
+import TrustBadge from '@/components/TrustBadge'
+import { FEEDBACK_KIND, FEEDBACK_SELECT, feedbackLink, type Feedback, type Trust } from '@/lib/trust'
+import { hideFeedback } from '@/app/sharing/feedback-actions'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,9 +20,9 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 async function loadProfile(id: string) {
   if (!UUID.test(id)) return null
-  const { supabase, user } = await getViewer()
+  const { supabase, user, isStaff } = await getViewer()
   const { data } = await supabase.from('profiles').select('id, display_name, role, created_at, bio, expert_title').eq('id', id).maybeSingle()
-  return { supabase, user, profile: data as Profile | null }
+  return { supabase, user, isStaff, profile: data as Profile | null }
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
@@ -32,7 +36,13 @@ const ROLE: Record<string, string> = { admin: 'Quản trị viên', moderator: '
 export default async function UserPage({ params }: { params: Promise<Params> }) {
   const r = await loadProfile((await params).id)
   if (!r?.profile) notFound()
-  const { supabase, user, profile: p } = r
+  const { supabase, user, isStaff, profile: p } = r
+  const [{ data: trustRow }, { data: fbData }] = await Promise.all([
+    supabase.from('member_trust').select('user_id, positive, negative, people').eq('user_id', p.id).maybeSingle(),
+    supabase.from('exchange_feedback').select(FEEDBACK_SELECT).eq('to_user', p.id).order('created_at', { ascending: false }).limit(30),
+  ])
+  const trust = trustRow as Trust | null
+  const feedback = (fbData ?? []) as unknown as Feedback[]
 
   const [{ data: followers }, { data: following }, { data: pubCols }] = await Promise.all([
     supabase.rpc('follower_count', { p_author: p.id }),
@@ -73,44 +83,93 @@ export default async function UserPage({ params }: { params: Promise<Params> }) 
     postList.length >= 3 && 'Thành viên cộng đồng',
   ].filter(Boolean) as string[]
 
+  const initials = p.display_name.trim().split(/\s+/).slice(0, 2).map((w: string) => w[0]).join('').toUpperCase()
+
   return (
     <article>
-      <h1 style={{ marginBottom: '0.2rem' }}>{p.display_name}</h1>
-      <p className="small muted" style={{ marginTop: 0 }}>
-        {ROLE[p.role] && <><span className="chip">{ROLE[p.role]}</span> · </>}
-        {p.expert_title && <><span className="chip">Chuyên gia: {p.expert_title}</span> · </>}
-        Tham gia {new Date(p.created_at).toLocaleDateString('vi-VN')}
-        {' · '}{(followers as number | null) ?? 0} người theo dõi
-        {user?.id === p.id && <> · <Link href="/my#gioi-thieu">Sửa giới thiệu</Link></>}
-      </p>
+      <header className="profile-hero">
+        <span className="avatar huge" aria-hidden="true">{initials}</span>
+        <div className="profile-main">
+          <h1>{p.display_name}</h1>
+          <div className="chips">
+            {ROLE[p.role] && <span className="chip mint">{ROLE[p.role]}</span>}
+            {p.expert_title && <span className="chip big"><Icon name="verified" /> Chuyên gia: {p.expert_title}</span>}
+            {badges.map((b) => <span key={b} className="chip big">{b}</span>)}
+          </div>
+          <p className="small muted">
+            Tham gia {new Date(p.created_at).toLocaleDateString('vi-VN')} · {(followers as number | null) ?? 0} người theo dõi
+            {user?.id === p.id && <> · <Link href="/my#gioi-thieu">Sửa giới thiệu</Link></>}
+          </p>
+          {p.bio && <p className="lead prewrap">{p.bio}</p>}
+        </div>
+        <div className="profile-actions">
+          {user && user.id !== p.id && (
+            <form action={toggleFollow}>
+              <input type="hidden" name="author_id" value={p.id} />
+              <input type="hidden" name="on" value={isFollowing ? '0' : '1'} />
+              <input type="hidden" name="back" value={`/u/${p.id}`} />
+              <button className={isFollowing ? 'btn secondary pill' : 'btn pill'} type="submit">{isFollowing ? 'Đang theo dõi ✓' : '+ Theo dõi'}</button>
+            </form>
+          )}
+          {user && user.id !== p.id && p.role === 'member' && (
+            <Link className="small" href={`/governance?nominee=${p.id}#de-cu`}>Đề cử làm điều hành viên</Link>
+          )}
+          {!user && <p className="small"><Link href={`/login?next=/u/${p.id}`}>Đăng nhập</Link> để theo dõi và nhận thông báo khi có công thức mới.</p>}
+        </div>
+      </header>
       <Flash />
-      {user && user.id !== p.id && (
-        <form action={toggleFollow} style={{ margin: '0.3rem 0' }}>
-          <input type="hidden" name="author_id" value={p.id} />
-          <input type="hidden" name="on" value={isFollowing ? '0' : '1'} />
-          <input type="hidden" name="back" value={`/u/${p.id}`} />
-          <button className={isFollowing ? 'btn secondary small' : 'btn small'} type="submit">{isFollowing ? 'Đang theo dõi ✓' : '+ Theo dõi'}</button>
-        </form>
-      )}
-      {user && user.id !== p.id && p.role === 'member' && (
-        <p className="small"><Link href={`/governance?nominee=${p.id}#de-cu`}>Đề cử làm điều hành viên</Link></p>
-      )}
-      {!user && <p className="small"><Link href={`/login?next=/u/${p.id}`}>Đăng nhập</Link> để theo dõi và nhận thông báo khi có công thức mới.</p>}
-      {p.bio && <p className="prewrap">{p.bio}</p>}
-      {badges.length > 0 && <div className="chips">{badges.map((b) => <span key={b} className="chip">{b}</span>)}</div>}
-      <div className="profile-stats">
-        {stats.map((s) => <div key={s.l} className="card small"><strong>{s.n}</strong>{s.l}</div>)}
-      </div>
+      <dl className="hero-stats mb-xl">
+        {stats.map((x) => <div key={x.l}><dt>{x.l.charAt(0).toUpperCase() + x.l.slice(1)}</dt><dd className="mono">{x.n}</dd></div>)}
+      </dl>
+
+      <section aria-labelledby="uy-tin" className="mb-xl">
+        <h2 id="uy-tin">Uy tín trao đổi nguyên liệu <TrustBadge t={trust} /></h2>
+        {feedback.length === 0 ? (
+          <p className="muted">Chưa có đánh giá sau chia lẻ, mua chung hay tin cần.</p>
+        ) : (
+          <>
+            {trust && <p className="small muted">{trust.positive} lần tốt, {trust.negative} lần chưa tốt, từ {trust.people} thành viên khác nhau.</p>}
+            <ul className="feedback-list">
+              {feedback.map((f) => (
+                <li key={f.id} className={f.positive ? 'pos' : 'neg'}>
+                  <div className="small">
+                    <strong>{f.positive ? 'Tốt' : 'Chưa tốt'}</strong> · <Link href={`/u/${f.from_user}`}>{f.author?.display_name ?? 'Thành viên'}</Link> · <Link href={feedbackLink(f.kind, f.ref_id)}>{FEEDBACK_KIND[f.kind]}</Link> · <span className="muted">{fmtTime(f.created_at)}</span>
+                    {f.status === 'hidden' && <span className="chip danger small-chip"> Bị ẩn{f.hidden_reason ? `: ${f.hidden_reason}` : ''}</span>}
+                  </div>
+                  {f.comment && <p className="m-0">{f.comment}</p>}
+                  {isStaff && (
+                    <form action={hideFeedback} className="row-actions mt-s">
+                      <input type="hidden" name="id" value={f.id} />
+                      <input type="hidden" name="back" value={`/u/${p.id}#uy-tin`} />
+                      {f.status === 'hidden' ? (
+                        <button className="btn secondary pill small-btn" type="submit" name="show" value="1">Hiện lại</button>
+                      ) : (
+                        <>
+                          <input name="reason" maxLength={300} placeholder="Lý do ẩn" aria-label="Lý do ẩn" />
+                          <button className="btn secondary pill small-btn" type="submit">Ẩn</button>
+                        </>
+                      )}
+                    </form>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
 
       <h2>Công thức đã xuất bản</h2>
       {recipeList.length === 0 ? (
         <p className="muted">Chưa có công thức nào được xuất bản.</p>
       ) : (
-        <ul>
+        <div className="tile-grid">
           {recipeList.map((x) => (
-            <li key={x.id}><Link href={`/recipes/${x.slug}`}>{x.title_vi}</Link> <span className="muted small">· {label(CATEGORY, x.category)}</span></li>
+            <Link key={x.id} className="shortcut" href={`/recipes/${x.slug}`}>
+              <Icon name="science" />
+              <span><strong>{x.title_vi}</strong><span className="small muted">{label(CATEGORY, x.category)}</span></span>
+            </Link>
           ))}
-        </ul>
+        </div>
       )}
 
       {p.expert_title && (

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { getViewer } from '@/lib/supabase/server'
+import Icon, { type IconName } from '@/components/Icon'
 
 export const dynamic = 'force-dynamic'
 export const metadata = {
@@ -40,40 +41,55 @@ export default async function TopPage() {
   const { data: ingData } = ingIds.length ? await supabase.from('ingredients').select('id, name_vi, inci_name').in('id', ingIds) : { data: [] }
   const ings = new Map(((ingData ?? []) as Ing[]).map((i) => [i.id, i]))
 
-  const recipeLink = (id: string) => {
-    const r = recipes.get(id)
-    return r ? <Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link> : id
-  }
-  const ingLink = (id: string) => {
-    const i = ings.get(id)
-    return <Link href={`/ingredients/${encodeURIComponent(id)}`}>{i?.name_vi ?? id}</Link>
-  }
-  const empty = <p className="muted small">Chưa đủ dữ liệu. Hãy đánh giá và ghi “đã làm thử” để bảng xếp hạng có số liệu.</p>
+  const recipeName = (id: string) => recipes.get(id)?.title_vi ?? id
+  const recipeHref = (id: string) => { const r = recipes.get(id); return r ? `/recipes/${r.slug}` : '#' }
+  const ingName = (id: string) => ings.get(id)?.name_vi ?? id
+  const ingSub = (id: string) => ings.get(id)?.inci_name
+  const ingHref = (id: string) => `/ingredients/${encodeURIComponent(id)}`
+
+  type Row = { key: string; href: string; name: string; sub?: string; value: string; unit: string }
+  const boards: { title: string; hint: string; icon: IconName; rows: Row[] }[] = [
+    { title: 'Đánh giá cao nhất', hint: `Ít nhất ${MIN_RATINGS} đánh giá`, icon: 'favorite',
+      rows: topRated.map((s) => ({ key: s.recipe_id, href: recipeHref(s.recipe_id), name: recipeName(s.recipe_id), sub: `${s.rating_count} đánh giá`, value: fmt(s.avg_stars), unit: '★' })) },
+    { title: 'Được làm thử nhiều nhất', hint: 'Theo lượt “đã làm thử”', icon: 'science',
+      rows: mostMade.map((s) => ({ key: s.recipe_id, href: recipeHref(s.recipe_id), name: recipeName(s.recipe_id), value: String(s.make_count), unit: 'mẻ' })) },
+    { title: 'Nguyên liệu được ưa chuộng', hint: 'Theo điểm đánh giá', icon: 'thumb_up',
+      rows: ingStats.map((s) => ({ key: s.ingredient_id, href: ingHref(s.ingredient_id), name: ingName(s.ingredient_id), sub: `${s.review_count} đánh giá`, value: fmt(s.avg_stars), unit: '★' })) },
+    { title: 'Nguyên liệu dùng nhiều nhất', hint: 'Số công thức có dùng', icon: 'biotech',
+      rows: usage.map((u) => ({ key: u.ingredient_id, href: ingHref(u.ingredient_id), name: ingName(u.ingredient_id), sub: ingSub(u.ingredient_id), value: String(u.recipe_count), unit: 'công thức' })) },
+  ]
 
   return (
     <>
-      <h1>Bảng xếp hạng</h1>
-      <p className="muted">
-        Tính từ đánh giá và lượt làm thử của thành viên, chỉ gồm công thức đã xuất bản và đánh giá đang hiện. Công thức cần ít nhất{' '}
-        {MIN_RATINGS} đánh giá mới được xếp hạng theo sao.
-      </p>
+      <header className="page-head">
+        <h1>Bảng xếp hạng</h1>
+        <p className="lead">
+          Tính từ đánh giá và lượt làm thử của thành viên, chỉ gồm công thức đã xuất bản và đánh giá đang hiện. Công thức cần ít nhất{' '}
+          {MIN_RATINGS} đánh giá mới được xếp hạng theo sao.
+        </p>
+      </header>
       <div className="top-grid">
-        <section className="card">
-          <h2>Đánh giá cao nhất</h2>
-          {topRated.length ? <ol>{topRated.map((s) => <li key={s.recipe_id}>{recipeLink(s.recipe_id)} <span className="muted small">· {fmt(s.avg_stars)}★ ({s.rating_count} đánh giá)</span></li>)}</ol> : empty}
-        </section>
-        <section className="card">
-          <h2>Được làm thử nhiều nhất</h2>
-          {mostMade.length ? <ol>{mostMade.map((s) => <li key={s.recipe_id}>{recipeLink(s.recipe_id)} <span className="muted small">· {s.make_count} mẻ</span></li>)}</ol> : empty}
-        </section>
-        <section className="card">
-          <h2>Nguyên liệu được ưa chuộng</h2>
-          {ingStats.length ? <ol>{ingStats.map((s) => <li key={s.ingredient_id}>{ingLink(s.ingredient_id)} <span className="muted small">· {fmt(s.avg_stars)}★ ({s.review_count} đánh giá)</span></li>)}</ol> : empty}
-        </section>
-        <section className="card">
-          <h2>Nguyên liệu dùng nhiều nhất</h2>
-          {usage.length ? <ol>{usage.map((u) => <li key={u.ingredient_id}>{ingLink(u.ingredient_id)} <span className="muted small">· {u.recipe_count} công thức</span></li>)}</ol> : empty}
-        </section>
+        {boards.map((b) => (
+          <section key={b.title} className="card rank-card">
+            <div className="panel-head">
+              <span className="spark" aria-hidden="true"><Icon name={b.icon} /></span>
+              <div><h2>{b.title}</h2><p className="small muted">{b.hint}</p></div>
+            </div>
+            {b.rows.length ? (
+              <ol className="rank-list">
+                {b.rows.map((r, i) => (
+                  <li key={r.key}>
+                    <span className={`rank-no${i < 3 ? ' podium' : ''}`}>{i + 1}</span>
+                    <Link href={r.href} className="rank-name"><strong>{r.name}</strong>{r.sub && <span className="small muted">{r.sub}</span>}</Link>
+                    <span className="rank-val"><b>{r.value}</b> {r.unit}</span>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p className="muted small">Chưa đủ dữ liệu. Hãy đánh giá và ghi “đã làm thử” để bảng xếp hạng có số liệu.</p>
+            )}
+          </section>
+        ))}
       </div>
     </>
   )
