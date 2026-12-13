@@ -54,7 +54,7 @@ export default function DevelopersPage() {
           </tbody>
         </table></div>
         <p className="small">
-          Công thức premium chỉ tải được khi đăng nhập với gói premium còn hạn, và <strong>không</strong> được chia sẻ lại. Công thức độc quyền chỉ
+          Công thức Pro chỉ tải được khi đăng nhập với gói Pro còn hạn, và <strong>không</strong> được chia sẻ lại. Công thức độc quyền chỉ
           người đặt tải được. Nháp và công thức chưa duyệt không có trong dữ liệu mở.
         </p>
 

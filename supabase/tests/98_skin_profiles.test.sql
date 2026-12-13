@@ -16,7 +16,7 @@ select tests.eq(public.skin_profile_limit(), 1, 'tài khoản thường lưu 1 h
 select tests.throws($$insert into public.skin_profiles (name, skin_type, concerns) values ('X', 'dry', '{tan_nang}')$$, 'check', 'vấn đề da ngoài danh sách bị từ chối');
 insert into public.skin_profiles (name, skin_type, concerns) values ('  Da mặt  ', 'oily', '{acne,pores}');
 select tests.eq((select name || '/' || is_default from public.skin_profiles), 'Da mặt/true', 'hồ sơ đầu tiên tự thành mặc định, tên được cắt khoảng trắng');
-select tests.throws($$insert into public.skin_profiles (name, skin_type) values ('Da đầu', 'dry')$$, 'Nâng cấp premium', 'tài khoản thường không lưu hồ sơ thứ hai');
+select tests.throws($$insert into public.skin_profiles (name, skin_type) values ('Da đầu', 'dry')$$, 'Nâng cấp gói Pro', 'tài khoản thường không lưu hồ sơ thứ hai');
 update public.skin_profiles set skin_type = 'combination', is_default = false;
 select tests.eq((select skin_type || '/' || is_default from public.skin_profiles), 'combination/true', 'sửa được hồ sơ, không bỏ được mặc định');
 select tests.throws($$update public.skin_profiles set user_id = '00000000-0000-0000-0000-0000000000c1'$$, 'permission', 'không chuyển hồ sơ sang tài khoản khác');
@@ -46,7 +46,7 @@ set role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c1","role":"authenticated"}', false);
 select tests.eq((select count(*) from public.skin_profiles)::int, 2, 'hết hạn premium vẫn giữ hồ sơ đã lưu');
 select tests.eq((select count(*) from public.skin_profiles where is_default)::int, 1, 'vẫn còn đúng một hồ sơ mặc định');
-select tests.throws($$insert into public.skin_profiles (name, skin_type) values ('Mới', 'dry')$$, 'Nâng cấp premium', 'hết hạn premium không thêm hồ sơ mới');
+select tests.throws($$insert into public.skin_profiles (name, skin_type) values ('Mới', 'dry')$$, 'Nâng cấp gói Pro', 'hết hạn premium không thêm hồ sơ mới');
 
 -- c2 vẫn còn hồ sơ của mình (c1 không sửa, xoá được)
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c2","role":"authenticated"}', false);

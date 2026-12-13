@@ -75,7 +75,7 @@ export async function setVisibilityAction(form: FormData) {
   revalidatePath('/admin')
   if (error) await setFlash('err', error.message)
   else await setFlash('ok', form.get('visibility') === 'premium'
-    ? 'Đã chuyển thành công thức premium. Hoàn thiện các tiêu chuẩn premium rồi gửi duyệt.'
+    ? 'Đã chuyển thành công thức Pro. Hoàn thiện các tiêu chuẩn Pro rồi gửi duyệt.'
     : 'Đã chuyển thành công thức mở (CC BY-SA 4.0).')
   redirect(`/recipes/${slug}`)
 }

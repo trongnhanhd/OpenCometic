@@ -37,9 +37,9 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
         {crumbs}
         <header className="page-head"><h1>Đi chợ nguyên liệu</h1></header>
         <div className="card paywall">
-          <strong>Danh sách mua cho công thức premium dành cho thành viên premium.</strong>
+          <strong>Danh sách mua cho công thức Pro dành cho thành viên Pro.</strong>
           <p className="small">Đăng ký để xem tỷ lệ chi tiết, danh sách nguyên liệu cần mua và ước tính chi phí theo cửa hàng.</p>
-          <Link className="btn pill" href="/premium#goi">Đăng ký premium</Link>
+          <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link>
         </div>
       </article>
     )

@@ -16,7 +16,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const r = await loadRecipe(supabase, slug)
   if (!r) return NextResponse.json({ error: 'Không tìm thấy công thức' }, { status: 404 })
   if (r.visibility === 'premium' && !isPremium && r.author_id !== user?.id) {
-    return NextResponse.json({ error: 'Công thức premium chỉ tải về được khi có gói premium còn hạn' }, { status: 403 })
+    return NextResponse.json({ error: 'Công thức Pro chỉ tải về được khi có gói Pro còn hạn' }, { status: 403 })
   }
   const b = Number(request.nextUrl.searchParams.get('batch'))
   const batch = b > 0 && b <= 100000 ? b : r.default_batch_g

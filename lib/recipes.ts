@@ -257,8 +257,8 @@ export function toExport(r: FullRecipe, batchG?: number) {
       ? {
           spdx: null,
           name: PREMIUM_LICENSE_NAME,
-          terms_vi: 'Công thức premium của OpenCosmetic. Thành viên premium được tải về và tự làm để dùng cho bản thân; không chia sẻ lại công thức.',
-          attribution: `"${r.title_vi}" – ${r.author_display}, OpenCosmetic Premium, phiên bản ${r.version}`,
+          terms_vi: 'Công thức Pro của OpenCosmetic. Thành viên Pro được tải về và tự làm để dùng cho bản thân; không chia sẻ lại công thức.',
+          attribution: `"${r.title_vi}" – ${r.author_display}, OpenCosmetic Pro, phiên bản ${r.version}`,
         }
       : r.visibility === 'exclusive'
       ? {

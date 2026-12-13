@@ -56,21 +56,30 @@ export default async function MyRecipes() {
 
   const count = (st: string) => recipes.filter((r) => r.status === st).length
   const STATUS_CHIP: Record<string, string> = { published: 'mint', pending_review: '', draft: '', rejected: 'danger', archived: '' }
-  const tiles: { href: string; icon: IconName; title: string; hint: string }[] = [
-    { href: '/my/skin', icon: 'face', title: 'Hồ sơ da', hint: 'Gợi ý công thức hợp làn da' },
-    { href: '/my/batches', icon: 'history', title: 'Nhật ký mẻ', hint: 'Theo dõi pH, mùi, màu theo tuần' },
-    { href: '/my/favorites', icon: 'favorite', title: 'Yêu thích', hint: 'Công thức đã lưu' },
-    { href: '/my/collections', icon: 'bookmarks', title: 'Bộ sưu tập', hint: 'Bộ sưu tập và theo dõi' },
-    { href: '/my/pantry', icon: 'inventory_2', title: 'Tủ nguyên liệu', hint: 'Nguyên liệu bạn đang có' },
-    { href: '/my/prices', icon: 'payments', title: 'Bảng giá', hint: 'Tính chi phí mỗi mẻ' },
-    { href: '/shopping', icon: 'storefront', title: 'Giỏ đi chợ', hint: 'Gộp nguyên liệu nhiều công thức' },
-    { href: '/sharing#cua-toi', icon: 'inventory_2', title: 'Chia lẻ', hint: 'Tin chia lẻ và yêu cầu nhận' },
-    { href: '/my/watches', icon: 'notifications', title: 'Theo dõi nguyên liệu', hint: 'Báo giảm giá và nguồn gần bạn' },
-    { href: '/my/equipment', icon: 'science', title: 'Bộ dụng cụ của tôi', hint: 'Dụng cụ đang có và công thức làm được ngay' },
-    { href: '/sharing/wanted#cua-toi', icon: 'search', title: 'Tin cần', hint: 'Nguyên liệu bạn đang tìm' },
-    { href: '/group-buys#cua-toi', icon: 'groups', title: 'Mua chung', hint: 'Đợt bạn tổ chức và tham gia' },
-    { href: '/community?mine=1', icon: 'forum', title: 'Bài viết của tôi', hint: 'Bài cộng đồng đã đăng' },
-    { href: '/my/appeals', icon: 'gavel', title: 'Kháng nghị', hint: 'Quyết định kiểm duyệt' },
+  const groups: { title: string; icon: IconName; links: { href: string; title: string; hint: string }[] }[] = [
+    { title: 'Làn da và công thức', icon: 'face', links: [
+      { href: '/my/skin', title: 'Hồ sơ da', hint: 'gợi ý công thức hợp' },
+      { href: '/skin-match', title: 'Nguyên liệu hợp làn da', hint: 'kèm học từ phản hồi' },
+      { href: '/my/favorites', title: 'Yêu thích', hint: 'công thức đã lưu' },
+      { href: '/my/collections', title: 'Bộ sưu tập', hint: 'và người bạn theo dõi' },
+    ] },
+    { title: 'Xưởng của tôi', icon: 'inventory_2', links: [
+      { href: '/my/pantry', title: 'Tủ nguyên liệu', hint: 'đang có, hạn dùng' },
+      { href: '/my/equipment', title: 'Bộ dụng cụ', hint: 'công thức làm được ngay' },
+      { href: '/my/batches', title: 'Nhật ký mẻ', hint: 'pH, mùi, màu theo tuần' },
+      { href: '/my/prices', title: 'Giá của tôi', hint: 'chi phí mỗi mẻ' },
+    ] },
+    { title: 'Mua và chia sẻ', icon: 'storefront', links: [
+      { href: '/shopping', title: 'Giỏ đi chợ', hint: 'gộp nhiều công thức' },
+      { href: '/my/watches', title: 'Theo dõi nguyên liệu', hint: 'giảm giá, nguồn gần bạn' },
+      { href: '/sharing#cua-toi', title: 'Chia lẻ và tin cần', hint: 'tin của bạn' },
+      { href: '/group-buys#cua-toi', title: 'Mua chung', hint: 'đợt tổ chức và tham gia' },
+    ] },
+    { title: 'Cộng đồng', icon: 'forum', links: [
+      { href: '/community?mine=1', title: 'Bài viết của tôi', hint: 'bài đã đăng' },
+      { href: '#canh-bao', title: 'Cảnh báo tôi đề xuất', hint: `${warnings.length} cảnh báo` },
+      { href: '/my/appeals', title: 'Kháng nghị', hint: 'quyết định kiểm duyệt' },
+    ] },
   ]
 
   return (
@@ -88,13 +97,25 @@ export default async function MyRecipes() {
             {needsChanges > 0 && <><a href="#canh-bao">{needsChanges} cảnh báo cần sửa</a></>}. Đọc ghi chú của người duyệt, sửa rồi gửi lại.
           </p>
         )}
-        <dl className="hero-stats mb-l">
+        <dl className="hero-stats">
           <div><dt>Công thức</dt><dd className="mono">{recipes.length}</dd></div>
           <div><dt>Đã xuất bản</dt><dd className="mono accent">{count('published')}</dd></div>
           <div><dt>Chờ duyệt</dt><dd className="mono">{count('pending_review')}</dd></div>
           <div><dt>Nháp</dt><dd className="mono">{count('draft')}</dd></div>
           {count('rejected') > 0 && <div><dt>Bị trả về</dt><dd className="mono error-text">{count('rejected')}</dd></div>}
         </dl>
+
+        <div className="my-groups">
+          {groups.map((g) => (
+            <section key={g.title} className="card my-group">
+              <h2 className="my-group-head"><Icon name={g.icon} /> {g.title}</h2>
+              <ul>
+                {g.links.map((l) => <li key={l.href}><Link href={l.href}>{l.title}</Link> <span className="small muted">{l.hint}</span></li>)}
+              </ul>
+            </section>
+          ))}
+        </div>
+
 
         <div className="section-head">
           <h2>Công thức của tôi</h2>
@@ -127,16 +148,6 @@ export default async function MyRecipes() {
             </table>
           </div>
         )}
-
-        <h2>Lối tắt</h2>
-        <div className="tile-grid">
-          {tiles.map((t) => (
-            <Link key={t.href} className="shortcut" href={t.href}>
-              <Icon name={t.icon} />
-              <span><strong>{t.title}</strong><span className="small muted">{t.hint}</span></span>
-            </Link>
-          ))}
-        </div>
 
       <h2 id="canh-bao">Cảnh báo tôi đề xuất</h2>
       {warnings.length === 0 ? (

@@ -50,7 +50,7 @@ export async function getViewer() {
     isStaff,
     isAdmin: role === 'admin',
     premiumUntil: (until as string | null) ?? null,
-    /** Ban quản trị hoặc gói premium còn hạn: xem đủ nội dung công thức premium */
+    /** Ban quản trị hoặc gói Pro còn hạn: xem đủ nội dung công thức Pro */
     isPremium: isStaff || isFuture(until as string | null),
   }
 }

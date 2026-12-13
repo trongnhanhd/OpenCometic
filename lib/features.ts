@@ -1,0 +1,141 @@
+/**
+ * Danh mục tính năng dùng chung: một nơi duy nhất định nghĩa nhóm, đường dẫn và mức truy cập.
+ * Menu "Khám phá", chân trang, trang Của tôi và bảng so sánh gói ở /premium đều đọc từ đây,
+ * nên thêm hay chuyển một tính năng giữa các gói chỉ cần sửa file này (và chặn tương ứng ở trang / CSDL).
+ *
+ * Mức truy cập:
+ *  - open: ai cũng dùng được, không cần đăng nhập
+ *  - member: cần đăng nhập (miễn phí)
+ *  - premium: cần gói Pro còn hạn
+ * free / premium mô tả phần dùng được ở mỗi gói khi một tính năng có giới hạn khác nhau.
+ */
+import type { IconName } from '@/components/Icon'
+
+export type Access = 'open' | 'member' | 'premium'
+export type Feature = {
+  key: string
+  href: string
+  label: string
+  desc: string
+  access: Access
+  /** phần dùng được khi chưa có Pro (nếu khác phần premium) */
+  free?: string
+  /** phần premium thêm (nếu có) */
+  premium?: string
+  /** không hiện trong menu Khám phá (vẫn hiện ở bảng so sánh) */
+  hideInMenu?: boolean
+}
+export type FeatureGroup = { key: string; label: string; icon: IconName; desc: string; items: Feature[] }
+
+export const ACCESS_LABEL: Record<Access, string> = { open: 'Mọi người', member: 'Thành viên', premium: 'Pro' }
+
+export const FEATURE_GROUPS: FeatureGroup[] = [
+  {
+    key: 'recipes', label: 'Công thức', icon: 'science', desc: 'Tìm, làm theo, đăng và lưu công thức',
+    items: [
+      { key: 'library', href: '/', label: 'Thư viện công thức mở', desc: 'Tìm theo tên, nguyên liệu, loại da; máy tính mẻ, bản in, chế độ làm từng bước', access: 'open' },
+      { key: 'top', href: '/top', label: 'Xếp hạng', desc: 'Công thức được đánh giá và làm thử nhiều nhất', access: 'open' },
+      { key: 'new', href: '/recipes/new', label: 'Đăng công thức', desc: 'Soạn, kiểm tra an toàn tự động, gửi duyệt; nhân bản và cải tiến phiên bản', access: 'member', hideInMenu: true },
+      { key: 'saved', href: '/my/collections', label: 'Bộ sưu tập và yêu thích', desc: 'Lưu công thức, gom thành bộ sưu tập chia sẻ được', access: 'member', hideInMenu: true },
+      { key: 'premium_recipes', href: '/nang-cap', label: 'Công thức Pro', desc: 'Công thức do ban biên tập soạn theo 13 tiêu chuẩn', access: 'premium', free: 'Xem tên, công dụng, nhãn INCI, cảnh báo' , premium: 'Xem đủ tỷ lệ, quy trình, bản in, file tải' },
+      { key: 'exclusive', href: '/exclusive', label: 'Công thức độc quyền', desc: 'Đặt công thức thiết kế riêng theo hồ sơ da', access: 'premium' },
+    ],
+  },
+  {
+    key: 'skin', label: 'Theo làn da', icon: 'face', desc: 'Hồ sơ da, nguyên liệu và công thức hợp với bạn',
+    items: [
+      { key: 'skin_profile', href: '/my/skin', label: 'Hồ sơ da của tôi', desc: 'Loại da, độ nhạy, vấn đề da, dị ứng; gợi ý công thức hợp', access: 'member', free: '1 hồ sơ', premium: '10 hồ sơ (theo mùa, cho người thân)' },
+      { key: 'skin_match', href: '/skin-match', label: 'Nguyên liệu hợp làn da', desc: 'Xếp hạng nguyên liệu theo hồ sơ, học từ phản hồi hợp / không hợp của bạn', access: 'open', free: 'Xếp hạng theo hồ sơ', premium: 'Thêm học từ phản hồi da' },
+      { key: 'lab', href: '/lab', label: 'Phòng pha chế', desc: 'Thử tỷ lệ, xem điểm hợp da, cảm giác trên da, liều hoạt chất, pH', access: 'open' },
+      { key: 'skin_research', href: '/skin-research', label: 'Nghiên cứu về da', desc: 'Phương pháp chấm điểm và nguồn tham khảo', access: 'open' },
+    ],
+  },
+  {
+    key: 'ingredients', label: 'Nguyên liệu, an toàn', icon: 'biotech', desc: 'Tra cứu, so sánh, kiểm tra kết hợp và pháp lý',
+    items: [
+      { key: 'ingredients', href: '/ingredients', label: 'Thư viện nguyên liệu', desc: 'Chức năng, liều dùng, đặc tính với da, nơi mua, đánh giá', access: 'open', premium: 'Hướng dẫn dùng: pH hiệu quả, nồng độ tối ưu theo tác dụng, nên kết hợp, cần tránh' },
+      { key: 'check', href: '/ingredients/check', label: 'Kiểm tra kết hợp', desc: 'Cặp nguyên liệu xung đột, liều thường dùng và giới hạn pháp lý', access: 'open', premium: 'Thêm khoảng tối ưu theo tác dụng, pH chung, điều cần tránh' },
+      { key: 'compare', href: '/ingredients/compare', label: 'So sánh nguyên liệu', desc: 'Đặt cạnh nhau tối đa 4 nguyên liệu', access: 'open' },
+      { key: 'legal', href: '/legal', label: 'Pháp lý và chức năng', desc: 'Quy định mỹ phẩm 6 khu vực', access: 'open', free: 'Tóm tắt theo khu vực', premium: 'Phân tích cả danh sách INCI, pháp lý từng công thức' },
+      { key: 'equipment', href: '/equipment', label: 'Dụng cụ và thao tác', desc: 'Dụng cụ, kỹ thuật pha chế, thứ tự các pha', access: 'open' },
+    ],
+  },
+  {
+    key: 'sourcing', label: 'Mua và chia sẻ', icon: 'storefront', desc: 'Nơi mua, giá, chia lẻ và mua chung',
+    items: [
+      { key: 'suppliers', href: '/suppliers', label: 'Nơi mua', desc: 'Danh bạ cửa hàng, giá theo 100 g, lọc theo tỉnh', access: 'open' },
+      { key: 'sharing', href: '/sharing', label: 'Chia lẻ và tin cần', desc: 'Thành viên gần bạn chia phần dư hoặc tìm nguyên liệu', access: 'open' },
+      { key: 'group_buys', href: '/group-buys', label: 'Mua chung', desc: 'Chia gói lớn theo gam với thành viên cùng tỉnh', access: 'open' },
+      { key: 'shopping', href: '/shopping', label: 'Giỏ đi chợ', desc: 'Gộp nguyên liệu của nhiều công thức, trừ phần đã có', access: 'open' },
+      { key: 'watches', href: '/my/watches', label: 'Theo dõi nguyên liệu', desc: 'Báo khi có hàng, giảm giá hoặc tin chia lẻ gần bạn', access: 'member', hideInMenu: true },
+    ],
+  },
+  {
+    key: 'workshop', label: 'Xưởng của tôi', icon: 'inventory_2', desc: 'Nguyên liệu, dụng cụ và nhật ký mẻ của riêng bạn',
+    items: [
+      { key: 'pantry', href: '/my/pantry', label: 'Tủ nguyên liệu', desc: 'Số gam còn lại, hạn dùng, công thức làm được ngay', access: 'member' },
+      { key: 'my_equipment', href: '/my/equipment', label: 'Bộ dụng cụ', desc: 'Đánh dấu dụng cụ đã có, chế độ làm tự tích', access: 'member' },
+      { key: 'batches', href: '/my/batches', label: 'Nhật ký mẻ', desc: 'Mẻ đã làm, pH đo được, theo dõi mẫu', access: 'member' },
+      { key: 'prices', href: '/my/prices', label: 'Giá của tôi', desc: 'Giá bạn mua, so với giá cộng đồng', access: 'member' },
+    ],
+  },
+  {
+    key: 'community', label: 'Cộng đồng', icon: 'groups', desc: 'Thảo luận, hướng dẫn và quy chế',
+    items: [
+      { key: 'forum', href: '/community', label: 'Diễn đàn', desc: 'Hỏi đáp, chia sẻ kinh nghiệm', access: 'open' },
+      { key: 'feed', href: '/feed', label: 'Bảng tin', desc: 'Hoạt động của người bạn theo dõi', access: 'member', hideInMenu: true },
+      { key: 'guide', href: '/guide', label: 'Hướng dẫn cho người mới', desc: 'An toàn, vệ sinh, cân đo, bảo quản', access: 'open' },
+      { key: 'governance', href: '/governance', label: 'Quy chế và minh bạch', desc: 'Cách kiểm duyệt, đề cử điều hành viên, số liệu kiểm duyệt', access: 'open' },
+      { key: 'developers', href: '/developers', label: 'Dữ liệu mở và API', desc: 'Tải dữ liệu, API công thức', access: 'open' },
+    ],
+  },
+]
+
+/** Công cụ trên trang từng công thức (không nằm ở menu) */
+export const RECIPE_TOOLS: Feature[] = [
+  { key: 'make', href: '', label: 'Chế độ làm từng bước, ghi mẻ', desc: '', access: 'open' },
+  { key: 'print', href: '', label: 'Phiếu pha chế in được, nhãn sản phẩm', desc: '', access: 'open', free: 'Bản in cơ bản', premium: 'Phiếu mẻ đầy đủ' },
+  { key: 'history', href: '', label: 'Lịch sử phiên bản, so sánh phiên bản', desc: '', access: 'open', free: 'Dòng thời gian, đổi thông tin', premium: 'Diễn biến tỷ lệ, so sánh chi tiết' },
+  { key: 'optimize', href: '', label: 'Tối ưu chức năng, cảm giác, hấp thụ', desc: '', access: 'open', free: 'Xem phân tích', premium: 'Gợi ý chi tiết, áp dụng' },
+  { key: 'buy', href: '', label: 'Mua nguyên liệu cho mẻ, chi phí', desc: '', access: 'open' },
+  { key: 'feedback', href: '', label: 'Đánh giá, làm thử, ghi hợp / không hợp với da', desc: '', access: 'member' },
+  { key: 'recipe_legal', href: '', label: 'Kiểm tra pháp lý công thức 6 khu vực', desc: '', access: 'premium' },
+]
+
+/** Giới hạn khác nhau giữa hai gói (đồng bộ với CSDL: skin_profile_limit, chính sách RLS is_premium) */
+export const PLAN_LIMITS: { label: string; free: string; premium: string }[] = [
+  { label: 'Hồ sơ da', free: '1', premium: '10' },
+  { label: 'Công thức Pro', free: 'Tên, công dụng, INCI, cảnh báo', premium: 'Đầy đủ, in, tải file' },
+  { label: 'Hướng dẫn dùng nguyên liệu', free: 'Không', premium: 'pH, nồng độ tối ưu, kết hợp' },
+  { label: 'Pháp lý', free: 'Tóm tắt 6 khu vực', premium: 'Phân tích INCI và từng công thức' },
+  { label: 'Tối ưu công thức', free: 'Xem phân tích và tên gợi ý', premium: 'Gợi ý chi tiết, áp dụng vào phòng pha chế' },
+  { label: 'So sánh phiên bản', free: 'Dòng thời gian, số thay đổi', premium: 'Diễn biến tỷ lệ, so sánh từng nguyên liệu và bước' },
+  { label: 'Học từ phản hồi da', free: 'Lưu phản hồi, xem tổng', premium: 'Chỉ ra nguyên liệu nghi ngờ, tự chỉnh xếp hạng' },
+  { label: 'Phiếu pha chế', free: 'Cảnh báo, bảng cân, các bước', premium: 'Thêm dụng cụ, sơ đồ, cân thực tế, nhật ký mẻ' },
+  { label: 'Công thức độc quyền', free: 'Không', premium: 'Đặt theo hồ sơ da' },
+]
+
+export const menuGroups = () => FEATURE_GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => !i.hideInMenu) }))
+
+/** Tên hiển thị hai gói (mã trong CSDL vẫn là premium) */
+export const PLAN_NAME = { free: 'Miễn phí', pro: 'Pro' } as const
+
+/** Giới thiệu ngắn từng gói cho trang nâng cấp: mỗi dòng một nhóm tính năng */
+export const PLAN_HIGHLIGHTS: { free: { title: string; text: string }[]; pro: { title: string; text: string }[] } = {
+  free: [
+    { title: 'Thư viện công thức mở', text: 'Đọc, làm từng bước, in bản cơ bản, đăng và chia sẻ công thức theo CC BY-SA 4.0' },
+    { title: 'Phòng pha chế', text: 'Tự phối công thức, kiểm tra tổng 100%, chất bảo quản, pH, cảm giác và độ hấp thụ' },
+    { title: 'Làn da', text: '1 hồ sơ da, xếp hạng nguyên liệu hợp da, ghi phản hồi hợp / không hợp' },
+    { title: 'Nguyên liệu và an toàn', text: 'Tra cứu nguyên liệu, so sánh, kiểm tra danh sách INCI, tóm tắt pháp lý 6 khu vực' },
+    { title: 'Mua và xưởng', text: 'Giá nơi bán, mua chung, chia sẻ nguyên liệu, kho và dụng cụ của tôi' },
+    { title: 'Công cụ công thức', text: 'Xem phân tích tối ưu, dòng thời gian phiên bản, tên các gợi ý cải tiến' },
+  ],
+  pro: [
+    { title: 'Công thức Pro', text: 'Công thức do ban biên tập soạn theo bộ tiêu chuẩn chi tiết: đầy đủ tỷ lệ, quy trình, bản in và file tải về' },
+    { title: 'Tối ưu nâng cao', text: 'Gợi ý chi tiết và áp dụng một chạm vào phòng pha chế' },
+    { title: 'Học từ phản hồi da', text: 'Chỉ ra nguyên liệu nghi gây không hợp, tự chỉnh xếp hạng; lưu tới 10 hồ sơ da' },
+    { title: 'Phiên bản và phiếu mẻ', text: 'So sánh chi tiết từng nguyên liệu, diễn biến tỷ lệ; phiếu pha chế mẻ đầy đủ có nhật ký' },
+    { title: 'Hướng dẫn nguyên liệu', text: 'pH hiệu quả, nồng độ tối ưu theo tác dụng, nên kết hợp, cần tránh' },
+    { title: 'Pháp lý và độc quyền', text: 'Phân tích INCI và từng công thức tại 6 khu vực; đặt công thức thiết kế riêng theo hồ sơ da' },
+  ],
+}

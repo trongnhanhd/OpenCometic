@@ -123,7 +123,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             const b = blockers.get(r.id) ?? []
             return (
               <tr key={r.id}>
-                <td><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link>{r.visibility === 'exclusive' && <> <span className="chip ai">Độc quyền</span></>}{r.visibility === 'premium' && <> <span className="chip mint">Premium</span></>}<div className="muted small">{r.id} · v{r.version}</div></td>
+                <td><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link>{r.visibility === 'exclusive' && <> <span className="chip ai">Độc quyền</span></>}{r.visibility === 'premium' && <> <span className="chip mint">Pro</span></>}<div className="muted small">{r.id} · v{r.version}</div></td>
                 <td><span className={`chip status-${r.status}`}>{label(RECIPE_STATUS, r.status)}</span></td>
                 <td className="small">{b.length ? <span className="chip danger">{b.join(', ')}</span> : <span className="muted">Không còn</span>}</td>
                 <td>

@@ -52,7 +52,7 @@ select tests.eq(public.is_premium(), false, 'thành viên thường chưa là pr
 select tests.eq((select count(*) from public.recipe_phases where recipe_id = :'p')::int, 0, 'thành viên thường không thấy các pha');
 select tests.throws(format($$select * from public.validate_recipe(%L)$$, :'p'), 'Không tìm thấy', 'thành viên thường không xem kiểm tra tỷ lệ premium');
 select tests.throws(format($$select public.fork_recipe(%L)$$, :'p'), 'không sao chép', 'thành viên không sao chép công thức premium');
-select tests.throws($$update public.profiles set premium_until = now() + interval '1 year' where id = auth.uid()$$, 'premium', 'thành viên không tự đặt hạn premium');
+select tests.throws($$update public.profiles set premium_until = now() + interval '1 year' where id = auth.uid()$$, 'gói Pro', 'thành viên không tự đặt hạn premium');
 
 -- Đăng ký gói: tạo đơn, dùng lại đơn chờ, admin xác nhận
 select (public.create_premium_order('month_1')).id as o \gset

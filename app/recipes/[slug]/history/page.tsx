@@ -34,7 +34,7 @@ export default async function HistoryPage({ params }: { params: Promise<{ slug: 
   const stage = stageIndex(r, draftNext)
   const firstPub = recs.find((x) => x.published_at)?.published_at ?? null
   const totals = versions.reduce((s, v) => ({ makes: s.makes + v.stats.makes, ratings: s.ratings + v.stats.ratings }), { makes: 0, ratings: 0 })
-  const evo = locked ? [] : evolution(recs)
+  const evo = locked || !isPremium ? [] : evolution(recs)
   const isAuthor = !!user && r.author_id === user.id
 
   return (
@@ -107,7 +107,12 @@ export default async function HistoryPage({ params }: { params: Promise<{ slug: 
               {changes && (
                 <div className="lc-changes">
                   {locked ? (
-                    <p className="small muted">Chi tiết thành phần của công thức premium chỉ dành cho thành viên premium.</p>
+                    <p className="small muted">Chi tiết thành phần của công thức Pro chỉ dành cho thành viên Pro.</p>
+                  ) : !isPremium ? (
+                    <p className="small muted">
+                      Đổi {changes.items.length} nguyên liệu, {changes.fields.length} thông số, quy trình thêm {changes.stepsAdded} bỏ {changes.stepsRemoved} dòng.
+                      {' '}Chi tiết tỷ lệ trước và sau dành cho <Link href="/nang-cap#goi">thành viên Pro</Link>.
+                    </p>
                   ) : changes.items.length === 0 && changes.fields.length === 0 && changes.stepsAdded + changes.stepsRemoved === 0 ? (
                     <p className="small muted">Không đổi thành phần, thông số hay quy trình so với v{v.version - 1}.</p>
                   ) : (
@@ -128,7 +133,7 @@ export default async function HistoryPage({ params }: { params: Promise<{ slug: 
                       )}
                     </ul>
                   )}
-                  <Link className="small" href={`/recipes/${v.slug}/compare?with=${recs[recs.indexOf(v) - 1]?.slug ?? ''}`}>So sánh chi tiết với v{v.version - 1}</Link>
+                  {isPremium && <Link className="small" href={`/recipes/${v.slug}/compare?with=${recs[recs.indexOf(v) - 1]?.slug ?? ''}`}>So sánh chi tiết với v{v.version - 1}</Link>}
                 </div>
               )}
               <p className="small mb-0 lc-stats">
@@ -140,6 +145,9 @@ export default async function HistoryPage({ params }: { params: Promise<{ slug: 
         ))}
       </ol>
 
+      {recs.length > 1 && !locked && !isPremium && (
+        <p className="notice small">Bảng tiến hoá tỷ lệ từng nguyên liệu qua {recs.length} phiên bản và so sánh chi tiết giữa các phiên bản dành cho <Link href="/nang-cap#goi">thành viên Pro</Link>.</p>
+      )}
       {recs.length > 1 && evo.length > 0 && (
         <section className="card lc-evo">
           <h2 className="h3-size mt-0">Tiến hoá thành phần</h2>

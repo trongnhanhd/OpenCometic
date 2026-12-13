@@ -12,6 +12,9 @@ import NavMenus from '@/components/NavMenus'
 import Icon, { ICON_FONT_URL } from '@/components/Icon'
 import NavLink from '@/components/NavLink'
 import { LogoSvg } from '@/lib/brand-icon'
+import { FEATURE_GROUPS, menuGroups } from '@/lib/features'
+
+const WORKSHOP = FEATURE_GROUPS.find((g) => g.key === 'workshop')!.items
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -70,27 +73,25 @@ async function Nav() {
           <NavLink href="/">Công thức</NavLink>
           <NavLink href="/ingredients">Nguyên liệu</NavLink>
           <NavLink href="/community">Cộng đồng</NavLink>
-          <NavLink href="/suppliers">Nơi mua</NavLink>
-          <details className="nav-drop" data-menu>
+          <NavLink href="/skin-match">Làn da</NavLink>
+          <details className="nav-drop nav-mega" data-menu>
             <summary>Khám phá</summary>
-            <div className="nav-panel">
-              <Link href="/top">Xếp hạng công thức</Link>
-              <Link href="/ingredients/check">Kiểm tra kết hợp nguyên liệu</Link>
-              <Link href="/sharing">Chia lẻ nguyên liệu gần bạn</Link>
-              <Link href="/sharing/wanted">Tin cần nguyên liệu</Link>
-              <Link href="/group-buys">Mua chung nguyên liệu</Link>
-              <Link href="/legal">Pháp lý và chức năng</Link>
-              <Link href="/skin-match">Nguyên liệu hợp làn da</Link>
-              <Link href="/lab">Phòng pha chế theo hồ sơ da</Link>
-              <Link href="/equipment">Dụng cụ và thao tác</Link>
-              <Link href="/skin-research">Nghiên cứu về da</Link>
-              <hr />
-              <Link href="/premium">Premium</Link>
-              <Link href="/exclusive">Công thức độc quyền</Link>
-              <hr />
-              <Link href="/guide">Hướng dẫn cho người mới</Link>
-              <Link href="/about">Giới thiệu và giấy phép</Link>
-              <Link href="/en" hrefLang="en">English</Link>
+            <div className="nav-panel mega">
+              {menuGroups().map((g) => (
+                <div key={g.key} className="mega-col">
+                  <strong className="mega-head"><Icon name={g.icon} /> {g.label}</strong>
+                  {g.items.map((f) => (
+                    <Link key={f.key} href={f.href} title={f.desc}>
+                      {f.label}{f.access === 'premium' && <span className="mega-pro" title="Gói Pro"> ✦</span>}
+                    </Link>
+                  ))}
+                </div>
+              ))}
+              <div className="mega-foot">
+                <Link href="/nang-cap#so-sanh">So sánh gói Miễn phí và Pro</Link>
+                <Link href="/about">Giới thiệu và giấy phép</Link>
+                <Link href="/en" hrefLang="en">English</Link>
+              </div>
             </div>
           </details>
         </div>
@@ -106,19 +107,24 @@ async function Nav() {
               <details className="nav-drop nav-account" data-menu>
                 <summary>{viewer?.profile?.display_name ?? 'Tài khoản'}</summary>
                 <div className="nav-panel right">
-                  <Link href={`/u/${user.id}`}>Hồ sơ công khai</Link>
+                  <Link className={`nav-plan${viewer?.isPremium ? ' pro' : ''}`} href="/nang-cap">
+                    {viewer?.isPremium ? <>Gói Pro <span aria-hidden="true">✦</span></> : <>Gói Miễn phí · <strong>Nâng cấp Pro</strong></>}
+                  </Link>
+                  <hr />
                   <Link href="/my">Trang của tôi</Link>
+                  <Link href={`/u/${user.id}`}>Hồ sơ công khai</Link>
                   <Link href="/feed">Bảng tin</Link>
-                  <Link href="/my/batches">Nhật ký mẻ</Link>
-                  <Link href="/my/pantry">Tủ nguyên liệu</Link>
-                  <Link href="/my/collections">Bộ sưu tập</Link>
-                  <Link href="/my/favorites">Yêu thích</Link>
+                  <Link href="/my/collections">Bộ sưu tập và yêu thích</Link>
+                  <Link href="/my/skin">Hồ sơ da</Link>
+                  <hr />
+                  {WORKSHOP.map((f) => <Link key={f.key} href={f.href}>{f.label}</Link>)}
+                  <Link href="/my/watches">Theo dõi nguyên liệu</Link>
                   {staff && (
                     <>
                       <hr />
                       <Link href="/admin">Kiểm duyệt</Link>
                       <Link href="/admin/requests">Yêu cầu độc quyền</Link>
-                      <Link href="/admin/premium">Đơn premium</Link>
+                      <Link href="/admin/premium">Đơn gói Pro</Link>
                     </>
                   )}
                   <hr />
@@ -176,21 +182,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <ThemeToggle />
               </div>
               <div>
-                <strong>Khám phá</strong>
-                <Link href="/">Công thức</Link>
-                <Link href="/ingredients">Nguyên liệu</Link>
-                <Link href="/ingredients/check">Kiểm tra kết hợp</Link>
-                <Link href="/suppliers">Nơi mua nguyên liệu</Link>
-                <Link href="/sharing">Chia lẻ nguyên liệu</Link>
-                <Link href="/group-buys">Mua chung</Link>
-                <Link href="/top">Xếp hạng</Link>
-              </div>
-              <div>
-                <strong>Cộng đồng</strong>
-                <Link href="/community">Diễn đàn</Link>
-                <Link href="/guide">Hướng dẫn cho người mới</Link>
+                <strong>Về dự án</strong>
+                <Link href="/about">Giới thiệu và giấy phép</Link>
                 <Link href="/governance">Quy chế điều hành</Link>
                 <Link href="/transparency">Minh bạch kiểm duyệt</Link>
+                <Link href="/nang-cap#so-sanh">Gói Miễn phí và Pro</Link>
                 <a href="https://github.com/trongnhanhd/OpenCometic/blob/main/CONTRIBUTING.md">Đóng góp mã nguồn</a>
               </div>
               <div>

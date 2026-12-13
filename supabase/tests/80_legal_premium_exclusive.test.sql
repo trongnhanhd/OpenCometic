@@ -10,7 +10,7 @@ select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000
 select tests.eq(public.is_premium(), false, 'c2 chưa có premium');
 select tests.throws($$insert into public.custom_requests (category, product_form, skin_type, goals) values ('face_care','Serum','oily','Giảm dầu nhờn')$$,
                     'row-level security', 'thành viên thường không đặt được công thức độc quyền');
-select tests.throws($$select * from public.legal_check('rcp_lip_balm_basic')$$, 'premium', 'thành viên thường không tra cứu pháp lý');
+select tests.throws($$select * from public.legal_check('rcp_lip_balm_basic')$$, 'gói Pro', 'thành viên thường không tra cứu pháp lý');
 select tests.eq((select count(*) from public.legal_regions)::int, 6, 'ai cũng xem được danh sách 6 khu vực');
 
 -- c1 có premium: đặt được, tra cứu được

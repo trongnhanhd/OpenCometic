@@ -6,7 +6,7 @@ import { paymentConfigured } from '@/lib/payment'
 import { savePlan, updatePremiumOrder } from './actions'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Đơn premium' }
+export const metadata = { title: 'Đơn gói Pro' }
 
 type Order = {
   id: string; plan_id: string; months: number; price_vnd: number; payment_code: string; status: string
@@ -47,8 +47,8 @@ export default async function AdminPremium() {
   return (
     <>
       <header className="page-head">
-        <h1>Đơn premium</h1>
-        <p className="lead">Xác nhận thanh toán chuyển khoản và theo dõi hạn premium của thành viên.</p>
+        <h1>Đơn gói Pro</h1>
+        <p className="lead">Xác nhận thanh toán chuyển khoản và theo dõi hạn gói Pro của thành viên.</p>
       </header>
       <Flash />
       {!paymentConfigured() && (
@@ -81,8 +81,8 @@ export default async function AdminPremium() {
       )}
       <p className="muted small">Chỉ bấm “Đã nhận tiền” sau khi thấy giao dịch có đúng số tiền và nội dung chuyển khoản trong tài khoản ngân hàng.</p>
 
-      <h2>Thành viên premium ({memberList.filter((m) => isFuture(m.premium_until)).length} còn hạn)</h2>
-      {memberList.length === 0 ? <p className="muted">Chưa có thành viên premium.</p> : (
+      <h2>Thành viên Pro ({memberList.filter((m) => isFuture(m.premium_until)).length} còn hạn)</h2>
+      {memberList.length === 0 ? <p className="muted">Chưa có thành viên Pro.</p> : (
         <table className="small">
           <thead><tr><th>Thành viên</th><th>Hạn đến</th><th>Trạng thái</th></tr></thead>
           <tbody>

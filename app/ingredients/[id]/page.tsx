@@ -116,7 +116,7 @@ export default async function IngredientPage({ params }: { params: Promise<Param
   const fitPct = labIng ? scorePct(labIng) : 0
   const fitScores = labIng ? skinScores([{ ing: labIng, pct: fitPct }], lab, 'leave_on', null) : []
   const myProfile = ((profRes?.data ?? []) as SkinProfile[])[0] ?? null
-  const myFb = labIng && myProfile ? await loadFeedbackInsight(supabase, myProfile.id, lab.ingredients, lab.traits) : null
+  const myFb = labIng && myProfile && isPremium ? await loadFeedbackInsight(supabase, myProfile.id, lab.ingredients, lab.traits) : null
   const myFit = labIng && myProfile ? matchOne(lab, myProfile, labIng, myFb ? new Map(myFb.ingredients.map((x) => [x.id, x])) : undefined) : null
   const bestFor = [...fitScores].sort((a, b) => b.score - a.score).filter((x) => x.score >= 65).map((x) => label(SKIN_TYPE, x.skin_type).toLowerCase())
 
@@ -306,9 +306,9 @@ export default async function IngredientPage({ params }: { params: Promise<Param
           ) : (
             <div className="card paywall">
               <p className="mt-0">
-                Khoảng pH hiệu quả, nồng độ tối ưu theo từng tác dụng, nên kết hợp với chất nào và cần tránh gì dành cho thành viên premium.
+                Khoảng pH hiệu quả, nồng độ tối ưu theo từng tác dụng, nên kết hợp với chất nào và cần tránh gì dành cho thành viên Pro.
               </p>
-              {user ? <Link className="btn" href="/premium#goi">Đăng ký premium</Link> : <Link className="btn" href={`/login?next=/ingredients/${id}`}>Đăng nhập để đăng ký premium</Link>}
+              {user ? <Link className="btn" href="/nang-cap#goi">Nâng cấp Pro</Link> : <Link className="btn" href={`/login?next=/ingredients/${id}`}>Đăng nhập để nâng cấp Pro</Link>}
             </div>
           )}
 
@@ -316,7 +316,7 @@ export default async function IngredientPage({ params }: { params: Promise<Param
           {usedIn.length === 0 ? (
             <p className="muted small">Chưa có công thức đã xuất bản nào dùng nguyên liệu này.</p>
           ) : (
-            <ul>{usedIn.map((r) => <li key={r.slug}><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link>{r.visibility === 'premium' && <span className="muted small"> · premium</span>}</li>)}</ul>
+            <ul>{usedIn.map((r) => <li key={r.slug}><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link>{r.visibility === 'premium' && <span className="muted small"> · Pro</span>}</li>)}</ul>
           )}
         </div>
 

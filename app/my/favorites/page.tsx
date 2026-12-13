@@ -41,7 +41,7 @@ export default async function FavoritesPage() {
                 <tr key={f.recipe!.slug}>
                   <td>
                     <Link className="title" href={`/recipes/${f.recipe!.slug}`}><strong>{f.recipe!.title_vi}</strong></Link>
-                    {f.recipe!.visibility === 'premium' && <span className="chip ai ml-s">Premium</span>}
+                    {f.recipe!.visibility === 'premium' && <span className="chip ai ml-s">Pro</span>}
                     {f.recipe!.status !== 'published' && <div className="small muted">{label(RECIPE_STATUS, f.recipe!.status)}</div>}
                   </td>
                   <td><span className="chip">{label(CATEGORY, f.recipe!.category)}</span></td>

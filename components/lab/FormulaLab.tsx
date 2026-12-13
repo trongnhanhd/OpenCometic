@@ -34,6 +34,7 @@ export default function FormulaLab(props: {
   initialPh: number | null
   source: string | null
   loggedIn: boolean
+  pro: boolean
 }) {
   const { data } = props
   const ingById = useMemo(() => new Map(data.ingredients.map((i) => [i.id, i])), [data.ingredients])
@@ -315,6 +316,7 @@ export default function FormulaLab(props: {
               ingredients={data.ingredients}
               initialGoal={profile.skin_type === 'oily' ? 'light' : profile.skin_type === 'dry' ? 'rich' : 'balanced'}
               onApply={loadRows}
+              pro={props.pro}
             />
           </>
         )}

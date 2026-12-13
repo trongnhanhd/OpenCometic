@@ -133,7 +133,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
   return (
     <>
       <header className="page-head premium-head">
-      <span className="chip ai doc-eyebrow"><Icon name="gavel" /> Premium</span>
+      <span className="chip ai doc-eyebrow"><Icon name="gavel" /> Pro</span>
       <h1>Pháp lý và chức năng</h1>
       <p className="lead">
         Nhập hoặc tải công thức theo tên INCI, chọn một khu vực bán cho mỗi lần phân tích. OpenCosmetic đối chiếu từng thành phần với <strong>nồng độ tối đa</strong> theo
@@ -146,12 +146,12 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
 
       {!isPremium ? (
         <div className="card paywall">
-          <strong>Công cụ Pháp lý và chức năng dành cho thành viên premium.</strong>
+          <strong>Công cụ Pháp lý và chức năng dành cho thành viên Pro.</strong>
           <p className="small">
             Phân tích công thức theo INCI cho Việt Nam, ASEAN, EU, Hoa Kỳ, Trung Quốc và Hàn Quốc: giới hạn nồng độ, khoảng tối ưu theo tác dụng,
             khoảng pH, chất kết hợp tốt và hiệu lực bảo quản. Bạn vẫn xem được tóm tắt khu vực bên dưới.
           </p>
-          {user ? <Link className="btn pill" href="/premium#goi">Đăng ký premium</Link> : <Link className="btn pill" href="/login?next=/legal">Đăng nhập</Link>}
+          {user ? <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link> : <Link className="btn pill" href="/login?next=/legal">Đăng nhập</Link>}
         </div>
       ) : (
         <form method="get" action="/legal#ket-qua" className="card post-form analyze-form">
@@ -499,7 +499,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
                 </p>
               </>
             ) : (
-              <p className="muted small guide-src">Thủ tục, ghi nhãn, quy tắc thành phần và nguồn văn bản: dành cho thành viên premium.</p>
+              <p className="muted small guide-src">Thủ tục, ghi nhãn, quy tắc thành phần và nguồn văn bản: dành cho thành viên Pro.</p>
             )}
           </section>
         ))}
