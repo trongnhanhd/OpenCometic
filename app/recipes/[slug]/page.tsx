@@ -523,7 +523,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               <h2>Cách làm</h2>
               <ol>{r.steps.map((s) => <li key={s.step_no}>{s.text_vi}</li>)}</ol>
               {r.steps.length > 0 && (
-                <p><Link className="btn" href={`/recipes/${r.slug}/make`}>Bắt đầu làm từng bước</Link> <span className="muted small">Dụng cụ, lượng cân theo mẻ, nhiệt độ và hẹn giờ cho từng bước.</span></p>
+                <p><Link className="btn" href={`/recipes/${r.slug}/make`}>Bắt đầu làm từng bước</Link> <Link className="btn secondary" href={`/recipes/${r.slug}/print`}>In phiếu pha chế</Link> <span className="muted small">Dụng cụ, lượng cân theo mẻ, nhiệt độ và hẹn giờ cho từng bước; bản in có ô ghi chép mẻ.</span></p>
               )}
 
               <h2>Dụng cụ</h2>

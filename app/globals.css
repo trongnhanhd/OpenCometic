@@ -1752,3 +1752,41 @@ a.flow-step:hover { border-color: var(--accent); }
 .kit-recipes { columns: 2 260px; padding-left: 1.2rem; }
 .kit-recipes li { break-inside: avoid; margin-bottom: 0.3rem; }
 .make-log { display: grid; gap: 0.6rem; border-top: 1px solid var(--line); padding-top: 0.8rem; }
+
+/* Phiếu pha chế in được */
+.sheet { max-width: 900px; }
+.sheet-tools { flex-wrap: wrap; align-items: center; }
+.sheet-tools input { width: 6rem; }
+.sheet-head { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: 0.6rem; margin-bottom: 1rem; }
+.sheet-fields { display: grid; grid-template-columns: auto minmax(10rem, 1fr); gap: 0.5rem 0.8rem; margin: 0; align-content: start; }
+.sheet-fields dt { color: var(--muted); }
+.sheet-fields dd { margin: 0; border-bottom: 1px dotted var(--muted); min-height: 1.3em; }
+.sheet-fields.wide { grid-template-columns: auto 1fr; }
+.sheet-block { margin: 0 0 1.2rem; }
+.sheet-block h2 { break-after: avoid; }
+.sheet-block h2 { font-size: 1.15rem; margin: 0 0 0.4rem; }
+.sheet-box { display: inline-block; width: 14px; height: 14px; border: 1.5px solid var(--ink); border-radius: 3px; flex: none; vertical-align: middle; }
+.sheet-tools-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.4rem 0.8rem; }
+.sheet-tools-grid li { display: flex; align-items: center; gap: 0.5rem; color: var(--accent); }
+.sheet-tools-grid li .small { color: var(--ink); }
+.sheet-table { width: 100%; margin: 0 0 0.8rem; break-inside: avoid; }
+.sheet-table caption { text-align: left; font-weight: 600; padding: 0.2rem 0; }
+.sheet-table tfoot td { font-weight: 600; border-top: 1.5px solid var(--ink); }
+.sheet-blank { color: var(--muted); white-space: nowrap; }
+.sheet-phase { display: inline-block; border-radius: 4px; padding: 0 0.4rem; margin-right: 0.3rem; color: #fff; background: var(--k, var(--accent)); }
+.sheet-steps { list-style: none; counter-reset: st; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
+.sheet-steps li { counter-increment: st; display: grid; grid-template-columns: 14px 1fr; gap: 0.6rem; align-items: start; break-inside: avoid; }
+.sheet-steps li p::before { content: counter(st) ". "; font-weight: 700; }
+.sheet-steps .sheet-box { margin-top: 0.25rem; }
+.sheet-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.25rem; }
+.sheet-chips span { border: 1px solid var(--line); border-radius: 999px; padding: 0.05rem 0.5rem; display: inline-flex; align-items: center; gap: 0.25rem; }
+.sheet-chip-icon { color: var(--accent); }
+@media print {
+  @page { margin: 12mm; }
+  .sheet { max-width: none; font-size: 10.5pt; }
+  .sheet .flow, .sheet .sheet-phase { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .sheet .notice { break-inside: avoid; }
+  .sheet-tools-grid .tiny { display: none; }
+  .sheet .flow > * { break-inside: avoid; }
+  .sheet-tools-grid { grid-template-columns: repeat(3, 1fr); }
+}
