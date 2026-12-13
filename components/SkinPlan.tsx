@@ -68,6 +68,7 @@ export default function SkinPlan({ p, profileId }: { p: ProfileInput; profileId?
         {profileId && (
           <p className="m-xs">
             <Link className="btn" href={`/recipes/new?hs=${encodeURIComponent(profileId)}`}>Tạo bản nháp từ khung này</Link>{' '}
+            <Link className="btn secondary" href={`/lab?hs=${encodeURIComponent(profileId)}`}>Thử và phân tích trong phòng pha chế</Link>{' '}
             <span className="muted small">Mở trình soạn với khung đã điền sẵn; chỉ lưu khi bạn bấm lưu.</span>
           </p>
         )}
