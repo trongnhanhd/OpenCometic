@@ -13,6 +13,9 @@ import {
   GB_SELECT, GB_STATUS, GB_STATUS_TONE, gbDay, gbLeft, gbPastDeadline, gbPerG, gbShareVnd, gbTotalVnd,
   type GroupBuy, type GroupBuyJoin, type GroupBuyTotal,
 } from '@/lib/groupbuys'
+import TrustBadge from '@/components/TrustBadge'
+import FeedbackForm from '@/components/FeedbackForm'
+import { loadTrust, myFeedback } from '@/lib/trust'
 import {
   deleteGroupBuy, hideGroupBuy, joinGroupBuy, leaveGroupBuy, markPaid, setGroupBuyStatus, updateGroupBuyNote,
 } from '../actions'
@@ -50,6 +53,7 @@ export default async function GroupBuyPage({ params }: { params: Promise<{ id: s
   const retailPerG = smaller.length ? smaller[Math.floor(smaller.length / 2)] : null
   const saving = retailPerG && retailPerG > perG ? Math.round((1 - perG / retailPerG) * 100) : null
   const back = `/group-buys/${id}`
+  const [trust, given] = await Promise.all([loadTrust(supabase, [g.user_id, ...joins.map((j) => j.user_id)]), myFeedback(supabase, user?.id, 'group_buy', id)])
   const paidTotal = joins.filter((j) => j.paid).reduce((s, j) => s + gbShareVnd(g, Number(j.amount_g)), 0)
   const dueTotal = joins.reduce((s, j) => s + gbShareVnd(g, Number(j.amount_g)), 0)
 
@@ -66,7 +70,7 @@ export default async function GroupBuyPage({ params }: { params: Promise<{ id: s
           <h1>Mua chung {g.ingredient?.name_vi}</h1>
           <p className="lead">
             Gói {fmtAmount(g.pack_g)}{g.supplier ? <> ở <Link href={`/suppliers/${g.supplier.id}`}>{g.supplier.name}</Link></> : ''}, nhận ở {prov?.name_vi ?? g.province}{g.area ? ` (${g.area})` : ''}.
-            Tổ chức bởi <UserLink id={g.user_id} name={g.organizer?.display_name} /> · {fmtTime(g.created_at)}
+            Tổ chức bởi <UserLink id={g.user_id} name={g.organizer?.display_name} /><TrustBadge t={trust.get(g.user_id)} /> · {fmtTime(g.created_at)}
           </p>
         </header>
         {g.status === 'hidden' && g.hidden_reason && <p className="notice">Đợt bị ẩn: {g.hidden_reason}</p>}
@@ -139,6 +143,7 @@ export default async function GroupBuyPage({ params }: { params: Promise<{ id: s
                   </form>
                 </>
               )}
+              {g.status === 'done' && <FeedbackForm kind="group_buy" refId={g.id} toUser={g.user_id} toName={g.organizer?.display_name ?? 'người tổ chức'} back={back} existing={given.get(g.user_id)} />}
               {g.status === 'ordered' && <p className="small muted m-0 mt-s">Người tổ chức đã đặt hàng. Hãy chờ hẹn nhận và chuẩn bị phần tiền.</p>}
             </div>
           )}
@@ -152,7 +157,7 @@ export default async function GroupBuyPage({ params }: { params: Promise<{ id: s
                 <tbody>
                   {joins.map((j) => (
                     <tr key={j.user_id}>
-                      <td><UserLink id={j.user_id} name={j.member?.display_name} /><div className="row-sub">{fmtTime(j.created_at)}</div></td>
+                      <td><UserLink id={j.user_id} name={j.member?.display_name} /><TrustBadge t={trust.get(j.user_id)} /><div className="row-sub">{fmtTime(j.created_at)}</div></td>
                       <td className="num mono-num">{fmtAmount(j.amount_g)}</td>
                       <td className="num mono-num">{formatVnd(gbShareVnd(g, Number(j.amount_g)))}</td>
                       <td className="small">{j.contact ?? <span className="muted">–</span>}</td>
@@ -173,11 +178,19 @@ export default async function GroupBuyPage({ params }: { params: Promise<{ id: s
               </table>
             </div>
           ))}
+          {isOwner && g.status === 'done' && joins.length > 0 && (
+            <div className="mt-m">
+              <h3>Đánh giá người tham gia</h3>
+              {joins.map((j) => (
+                <FeedbackForm key={j.user_id} kind="group_buy" refId={g.id} toUser={j.user_id} toName={j.member?.display_name ?? 'thành viên'} back={back} existing={given.get(j.user_id)} />
+              ))}
+            </div>
+          )}
         </section>
       </article>
 
       <aside className="side-panel">
-        {isOwner && g.status !== 'hidden' && (
+        {isOwner && g.status !== 'hidden' && !(g.status === 'done' && joins.length > 0) && (
           <div className="card panel">
             <h2 className="aside-title"><Icon name="edit" /> Quản lý đợt</h2>
             <form action={setGroupBuyStatus} className="row-actions">

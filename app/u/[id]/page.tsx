@@ -7,6 +7,9 @@ import { CATEGORY, label } from '@/lib/labels'
 import { fmtTime, forumLabel } from '@/lib/forum'
 import Flash from '@/components/Flash'
 import { toggleFollow } from '@/app/collections/actions'
+import TrustBadge from '@/components/TrustBadge'
+import { FEEDBACK_KIND, FEEDBACK_SELECT, feedbackLink, type Feedback, type Trust } from '@/lib/trust'
+import { hideFeedback } from '@/app/sharing/feedback-actions'
 
 export const dynamic = 'force-dynamic'
 
@@ -17,9 +20,9 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 async function loadProfile(id: string) {
   if (!UUID.test(id)) return null
-  const { supabase, user } = await getViewer()
+  const { supabase, user, isStaff } = await getViewer()
   const { data } = await supabase.from('profiles').select('id, display_name, role, created_at, bio, expert_title').eq('id', id).maybeSingle()
-  return { supabase, user, profile: data as Profile | null }
+  return { supabase, user, isStaff, profile: data as Profile | null }
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
@@ -33,7 +36,13 @@ const ROLE: Record<string, string> = { admin: 'Quản trị viên', moderator: '
 export default async function UserPage({ params }: { params: Promise<Params> }) {
   const r = await loadProfile((await params).id)
   if (!r?.profile) notFound()
-  const { supabase, user, profile: p } = r
+  const { supabase, user, isStaff, profile: p } = r
+  const [{ data: trustRow }, { data: fbData }] = await Promise.all([
+    supabase.from('member_trust').select('user_id, positive, negative, people').eq('user_id', p.id).maybeSingle(),
+    supabase.from('exchange_feedback').select(FEEDBACK_SELECT).eq('to_user', p.id).order('created_at', { ascending: false }).limit(30),
+  ])
+  const trust = trustRow as Trust | null
+  const feedback = (fbData ?? []) as unknown as Feedback[]
 
   const [{ data: followers }, { data: following }, { data: pubCols }] = await Promise.all([
     supabase.rpc('follower_count', { p_author: p.id }),
@@ -112,6 +121,42 @@ export default async function UserPage({ params }: { params: Promise<Params> }) 
       <dl className="hero-stats mb-xl">
         {stats.map((x) => <div key={x.l}><dt>{x.l.charAt(0).toUpperCase() + x.l.slice(1)}</dt><dd className="mono">{x.n}</dd></div>)}
       </dl>
+
+      <section aria-labelledby="uy-tin" className="mb-xl">
+        <h2 id="uy-tin">Uy tín trao đổi nguyên liệu <TrustBadge t={trust} /></h2>
+        {feedback.length === 0 ? (
+          <p className="muted">Chưa có đánh giá sau chia lẻ, mua chung hay tin cần.</p>
+        ) : (
+          <>
+            {trust && <p className="small muted">{trust.positive} lần tốt, {trust.negative} lần chưa tốt, từ {trust.people} thành viên khác nhau.</p>}
+            <ul className="feedback-list">
+              {feedback.map((f) => (
+                <li key={f.id} className={f.positive ? 'pos' : 'neg'}>
+                  <div className="small">
+                    <strong>{f.positive ? 'Tốt' : 'Chưa tốt'}</strong> · <Link href={`/u/${f.from_user}`}>{f.author?.display_name ?? 'Thành viên'}</Link> · <Link href={feedbackLink(f.kind, f.ref_id)}>{FEEDBACK_KIND[f.kind]}</Link> · <span className="muted">{fmtTime(f.created_at)}</span>
+                    {f.status === 'hidden' && <span className="chip danger small-chip"> Bị ẩn{f.hidden_reason ? `: ${f.hidden_reason}` : ''}</span>}
+                  </div>
+                  {f.comment && <p className="m-0">{f.comment}</p>}
+                  {isStaff && (
+                    <form action={hideFeedback} className="row-actions mt-s">
+                      <input type="hidden" name="id" value={f.id} />
+                      <input type="hidden" name="back" value={`/u/${p.id}#uy-tin`} />
+                      {f.status === 'hidden' ? (
+                        <button className="btn secondary pill small-btn" type="submit" name="show" value="1">Hiện lại</button>
+                      ) : (
+                        <>
+                          <input name="reason" maxLength={300} placeholder="Lý do ẩn" aria-label="Lý do ẩn" />
+                          <button className="btn secondary pill small-btn" type="submit">Ẩn</button>
+                        </>
+                      )}
+                    </form>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
 
       <h2>Công thức đã xuất bản</h2>
       {recipeList.length === 0 ? (
