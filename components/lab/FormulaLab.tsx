@@ -10,6 +10,7 @@ import {
   type LabData, type LabRow, type ProductType, type Warning,
 } from '@/lib/lab'
 import { ActiveDoseChart, CompositionBar, ContributionChart, PhWindowChart, SkinScoreBars, TraitDoseChart } from './charts'
+import LabFeel from './LabFeel'
 
 export type LabProfile = ProfileInput & { id: string; name: string; is_default: boolean }
 
@@ -306,6 +307,15 @@ export default function FormulaLab(props: {
               {phInfo.bands.length > 0 && <PhWindowChart bands={phInfo.bands} window={phInfo.window} ph={ph} />}
               <CompositionBar groups={comp} />
             </div>
+            <LabFeel
+              key={profile.skin_type}
+              items={items}
+              pt={pt}
+              ph={ph}
+              ingredients={data.ingredients}
+              initialGoal={profile.skin_type === 'oily' ? 'light' : profile.skin_type === 'dry' ? 'rich' : 'balanced'}
+              onApply={loadRows}
+            />
           </>
         )}
         <p className="muted small">
