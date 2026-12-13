@@ -1929,23 +1929,12 @@ a.flow-step:hover { border-color: var(--accent); }
 @media (max-width: 640px) { .fb-insight { --lab-label: 8.5rem; } }
 
 /* Menu Khám phá: 6 nhóm tính năng */
-.nav-panel.mega { display: grid; grid-template-columns: repeat(3, minmax(190px, 1fr)); gap: 0.2rem 0.8rem; min-width: 640px; padding: 0.7rem; }
-.mega-col { display: flex; flex-direction: column; }
-.mega-head { display: flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); padding: 0.35rem 0.65rem 0.15rem; }
-.mega-head .icon { font-size: 18px; color: var(--accent); text-transform: none; letter-spacing: normal; }
-.nav-panel.mega a { padding: 0.28rem 0.65rem; font-size: 0.92rem; }
-.mega-pro { color: var(--accent); font-size: 0.8em; }
-.mega-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 0.4rem; border-top: 1px solid var(--line); margin-top: 0.3rem; padding-top: 0.3rem; }
-.mega-foot a { width: auto !important; font-size: 0.85rem; color: var(--muted) !important; }
-@media (max-width: 900px) { .nav-panel.mega { grid-template-columns: repeat(2, minmax(170px, 1fr)); min-width: 420px; } }
 /* Bảng so sánh gói */
 .plan-table td, .plan-table th { vertical-align: top; }
 .plan-table .grp th { background: color-mix(in srgb, var(--accent) 7%, var(--card)); text-align: left; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; }
 .plan-table .yes { color: var(--st-good, #0a8a1f); font-weight: 600; }
 .plan-table .no { color: var(--muted); }
 .plan-table td.feat a { font-weight: 600; }
-@media (max-width: 900px) { body.nav-open .nav-panel.mega { grid-template-columns: 1fr 1fr; min-width: 0; padding: 0 0 0 0.5rem; } }
-@media (max-width: 520px) { body.nav-open .nav-panel.mega { grid-template-columns: 1fr; } }
 /* Trang Của tôi: lối tắt theo nhóm */
 .my-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin: 0.8rem 0 0.4rem; }
 .my-group { padding: 0.7rem 0.9rem; }
@@ -1974,3 +1963,26 @@ a.flow-step:hover { border-color: var(--accent); }
 .nav-panel .nav-plan { font-size: 0.9rem; }
 .nav-panel .nav-plan strong { color: var(--accent); }
 .nav-panel .nav-plan.pro { color: var(--accent); font-weight: 600; }
+
+/* Thanh đầu trang: mỗi nhóm tính năng một menu, icon trên tên ngắn */
+.nav-group > summary { flex-direction: column; gap: 0.05rem; padding: 0.3rem 0.65rem; border-radius: 12px; font-size: 0.78rem; font-weight: 600; line-height: 1.15; color: var(--muted); }
+.nav-group > summary::after { display: none; }
+.nav-group > summary .icon { font-size: 22px; color: var(--ink); transition: color var(--ease-state); }
+.nav-group > summary:hover .icon, .nav-group[open] > summary .icon { color: var(--accent); }
+.nav-group.active > summary { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
+.nav-group.active > summary .icon { color: var(--accent); font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.nav-panel.group-panel { min-width: 320px; max-width: 360px; padding: 0.45rem; }
+.group-panel-head { display: flex; gap: 0.55rem; align-items: flex-start; padding: 0.45rem 0.65rem 0.55rem; margin-bottom: 0.25rem; border-bottom: 1px solid var(--line); }
+.group-panel-head > .icon { font-size: 24px; color: var(--accent); flex: none; margin-top: 0.05rem; }
+.nav-panel.group-panel a { display: grid; gap: 0.05rem; padding: 0.4rem 0.65rem; }
+.nav-panel.group-panel a.active { background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent); }
+.group-item-title { font-weight: 600; font-size: 0.93rem; }
+.group-item-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+@media (max-width: 1500px) and (min-width: 901px) { .nav-group > summary { padding: 0.3rem 0.5rem; } }
+@media (max-width: 900px) {
+  body.nav-open .nav-group > summary { flex-direction: row; gap: 0.6rem; font-size: 1.05rem; color: var(--ink); padding: 0.65rem 0.5rem; }
+  body.nav-open .nav-group > summary::after { display: inline-block; margin-left: auto; }
+  body.nav-open .nav-panel.group-panel { max-width: none; }
+  body.nav-open .group-panel-head { display: none; }
+}
+.mega-pro { color: var(--accent); font-size: 0.8em; }

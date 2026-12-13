@@ -10,6 +10,7 @@ import ServiceWorker from '@/components/ServiceWorker'
 import ThemeToggle from '@/components/ThemeToggle'
 import NavMenus from '@/components/NavMenus'
 import Icon, { ICON_FONT_URL } from '@/components/Icon'
+import NavGroup from '@/components/NavGroup'
 import NavLink from '@/components/NavLink'
 import { LogoSvg } from '@/lib/brand-icon'
 import { FEATURE_GROUPS, menuGroups } from '@/lib/features'
@@ -70,30 +71,12 @@ async function Nav() {
       </details>
       <nav className="site-nav" aria-label="Điều hướng chính">
         <div className="nav-main">
-          <NavLink href="/">Công thức</NavLink>
-          <NavLink href="/ingredients">Nguyên liệu</NavLink>
-          <NavLink href="/community">Cộng đồng</NavLink>
-          <NavLink href="/skin-match">Làn da</NavLink>
-          <details className="nav-drop nav-mega" data-menu>
-            <summary>Khám phá</summary>
-            <div className="nav-panel mega">
-              {menuGroups().map((g) => (
-                <div key={g.key} className="mega-col">
-                  <strong className="mega-head"><Icon name={g.icon} /> {g.label}</strong>
-                  {g.items.map((f) => (
-                    <Link key={f.key} href={f.href} title={f.desc}>
-                      {f.label}{f.access === 'premium' && <span className="mega-pro" title="Gói Pro"> ✦</span>}
-                    </Link>
-                  ))}
-                </div>
-              ))}
-              <div className="mega-foot">
-                <Link href="/nang-cap#so-sanh">So sánh gói Miễn phí và Pro</Link>
-                <Link href="/about">Giới thiệu và giấy phép</Link>
-                <Link href="/en" hrefLang="en">English</Link>
-              </div>
-            </div>
-          </details>
+          {menuGroups().map((g, i, all) => (
+            <NavGroup
+              key={g.key} label={g.label} short={g.short} icon={g.icon} desc={g.desc} align={i >= all.length - 2 ? 'right' : undefined}
+              items={g.items.map((f) => ({ key: f.key, href: f.href, label: f.label, desc: f.desc, pro: f.access === 'premium' }))}
+            />
+          ))}
         </div>
         <div className="nav-user">
           <span className="nav-theme"><ThemeToggle compact /></span>
