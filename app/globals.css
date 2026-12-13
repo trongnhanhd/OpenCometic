@@ -1451,3 +1451,9 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .side-panel .form-row input, .side-panel .form-row select { min-width: 0; width: 100%; }
 .kind-pick .check-line, form .check-line.small { align-items: flex-start; }
 .kind-pick .check-line input, form .check-line.small input { margin-top: 0.25rem; }
+
+/* Mua chung */
+.gb-bar { height: 0.5rem; border-radius: 999px; background: var(--line); overflow: hidden; }
+.gb-bar > span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+.gb-bar.big { height: 0.8rem; margin-bottom: 0.5rem; }
+.gb-progress { margin-bottom: 1rem; }

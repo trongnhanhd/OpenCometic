@@ -70,6 +70,10 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
   const listed = new Set(ings.map((i) => i.ingredient_id))
   const options = ((allIngs ?? []) as { id: string; name_vi: string; inci_name: string }[]).filter((i) => !listed.has(i.id))
   const isOwner = !!user && s.created_by === user.id
+  const { data: gbRows } = s.status === 'visible'
+    ? await supabase.from('group_buys').select('id, ingredient_id, pack_g, pack_price_vnd, shipping_vnd, deadline, province, ingredient:ingredients(name_vi)').eq('supplier_id', s.id).eq('status', 'open').order('deadline').limit(20)
+    : { data: [] }
+  const gbs = (gbRows ?? []) as unknown as { id: number; ingredient_id: string; pack_g: number; pack_price_vnd: number; shipping_vnd: number; deadline: string; province: string; ingredient: { name_vi: string } | null }[]
   const { data: provRow } = s.province ? await supabase.from('vn_provinces').select('name_vi').eq('code', s.province).maybeSingle() : { data: null }
   const provinceName = (provRow?.name_vi as string | undefined) ?? null
 
@@ -200,6 +204,31 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
             </form>
           )}
         </section>
+
+        {s.status === 'visible' && (
+          <section className="detail-section">
+            <div className="section-head"><h2 id="mua-chung">Mua chung từ cửa hàng này</h2>{gbs.length > 0 && <span className="count-pill">{gbs.length}</span>}</div>
+            {gbs.length === 0 ? (
+              <p className="small muted">Chưa có đợt mua chung nào đang mở. Gói lớn thường rẻ hơn mỗi gam: <Link href={`/group-buys?ncc=${s.id}#mo-dot`}>rủ thành viên mua chung</Link>.</p>
+            ) : (
+              <>
+                <ul className="share-list">
+                  {gbs.map((g) => (
+                    <li key={g.id}>
+                      <Link href={`/group-buys/${g.id}`}>
+                        <strong>{g.ingredient?.name_vi ?? g.ingredient_id}</strong>
+                        <span className="mono">{fmtGram(g.pack_g)} · {formatVnd(g.pack_price_vnd)}</span>
+                        <span className="mono">{per100g((g.pack_price_vnd + g.shipping_vnd) / Number(g.pack_g))} / 100 g</span>
+                        <span className="small muted">chốt {new Date(g.deadline + 'T00:00:00Z').toLocaleDateString('vi-VN', { timeZone: 'UTC' })}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <p className="small"><Link href={`/group-buys?ncc=${s.id}&tinh=all`}>Xem tất cả</Link> · <Link href={`/group-buys?ncc=${s.id}#mo-dot`}>Mở đợt mới</Link></p>
+              </>
+            )}
+          </section>
+        )}
 
         <section className="detail-section">
           <div className="section-head"><h2 id="danh-gia">Đánh giá</h2><span className="count-pill">{reviews.length}</span></div>

@@ -172,6 +172,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
             </div>
           </div>
           <Link className="btn secondary pill block" href="/sharing">Xem tin chia lẻ</Link>
+          <Link className="btn secondary pill block mt-s" href="/group-buys">Mua chung gói lớn</Link>
         </div>
         <div className="panel" id="gui">
           <div className="panel-head">
