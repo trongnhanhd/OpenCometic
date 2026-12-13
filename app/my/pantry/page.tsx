@@ -80,7 +80,7 @@ export default async function PantryPage() {
                         <Link className="row-title" href={`/ingredients/${r.ingredient_id}`}>{r.name}</Link>
                         {r.note && <div className="row-sub">{r.note}</div>}
                       </td>
-                      <td className="num">{r.amount_g != null ? <span className={Number(r.amount_g) < 10 ? 'low-stock' : undefined}>{fmtG(r.amount_g)}</span> : <span className="muted small">Không theo dõi</span>}</td>
+                      <td className="num">{r.amount_g != null ? <span className={Number(r.amount_g) < 10 ? 'low-stock' : undefined}>{Number(r.amount_g) === 0 ? 'Hết' : fmtG(r.amount_g)}</span> : <span className="muted small">Không theo dõi</span>}</td>
                       <td className="small">{fmtD(r.opened_on) || <span className="muted">—</span>}</td>
                       <td className="small">
                         {r.expires_on ? (
