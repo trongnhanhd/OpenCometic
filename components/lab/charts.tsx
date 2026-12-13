@@ -288,7 +288,7 @@ export function CompositionBar({ groups }: { groups: { code: string; name: strin
       }
     >
       {(tip) => (
-        <div className="stack">
+        <div className="comp-stack">
           {groups.map((g) => (
             <span key={g.code} className={`stack-seg g-${g.code}`} style={{ flexGrow: g.pct }} {...tip.on(<><strong>{g.name}: {vn(g.pct)}%</strong><div>{g.names.join(', ')}</div></>)}>
               {g.pct / Math.max(total, 1) >= 0.08 && <span className="stack-lbl">{vn(g.pct, 0)}%</span>}

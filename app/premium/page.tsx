@@ -5,6 +5,7 @@ import Icon, { type IconName } from '@/components/Icon'
 import { CATEGORY, DIFFICULTY, PREMIUM_LICENSE_NAME, SKIN, formatVnd, label } from '@/lib/labels'
 import { PAYMENT, paymentConfigured, vietQrUrl } from '@/lib/payment'
 import { cancelPremiumOrder, subscribePremium } from './actions'
+import PlanTable from '@/components/PlanTable'
 
 export const dynamic = 'force-dynamic'
 export const metadata = {
@@ -30,8 +31,9 @@ const STANDARDS = [
 
 const BENEFITS = [
   'Xem đầy đủ mọi công thức premium: tỷ lệ, quy trình, dụng cụ, bản in, file tải về',
-  'Đặt công thức độc quyền thiết kế riêng theo hồ sơ da (gói công thức, công thức + nguyên liệu, sản phẩm)',
-  'Tra cứu pháp lý của công thức tại Mỹ, EU, ASEAN, Trung Quốc, Hàn Quốc và Việt Nam',
+  'Hướng dẫn dùng từng nguyên liệu: pH hiệu quả, nồng độ tối ưu theo tác dụng, nên kết hợp, cần tránh',
+  'Phân tích pháp lý danh sách INCI và từng công thức tại Việt Nam, ASEAN, EU, Hoa Kỳ, Trung Quốc, Hàn Quốc',
+  '10 hồ sơ da thay vì 1, và đặt công thức độc quyền thiết kế riêng theo hồ sơ da',
 ]
 
 export default async function PremiumPage() {
@@ -116,6 +118,12 @@ export default async function PremiumPage() {
           Thanh toán bằng chuyển khoản ngân hàng; ban quản trị xác nhận khi nhận được tiền (thường trong một ngày làm việc).
           Công thức premium dùng theo điều khoản “{PREMIUM_LICENSE_NAME}”: tự làm cho bản thân, không chia sẻ lại công thức.
         </p>
+      </section>
+
+      <section id="so-sanh" className="premium-section">
+        <div className="section-head"><h2>Thành viên thường và premium</h2></div>
+        <p className="small muted">Phần lõi (thư viện công thức mở, phòng pha chế, gợi ý theo làn da, mua và chia sẻ nguyên liệu, xưởng của tôi) miễn phí cho mọi người. Premium thêm nội dung do ban biên tập soạn và công cụ pháp lý.</p>
+        <PlanTable />
       </section>
 
       {user && orderList.length > 0 && (
