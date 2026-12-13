@@ -290,6 +290,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
                       <li key={n.id}>
                         <Link href={`/ingredients/${n.id}#noi-mua`}>{n.name}</Link> · {fmtNeed(n.buy ?? n.grams)}
                         <span className="small muted"> · {sellers.get(n.id) ? `${sellers.get(n.id)} cửa hàng có bán` : 'chưa có nơi bán trong danh bạ'}</span>
+                        {' '}<Link className="small" href={`/sharing/wanted?post=${encodeURIComponent(n.id)}&amount=${Math.ceil(n.buy ?? n.grams)}#dang-tin`}>Hỏi thành viên</Link>
                       </li>
                     ))}
                   </ul>
