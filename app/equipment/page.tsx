@@ -4,6 +4,7 @@ import { getViewer } from '@/lib/supabase/server'
 import { EQUIP_CATEGORY, EQUIP_CATEGORY_ORDER, EQUIP_GUIDE, TECHNIQUES } from '@/lib/equipment-guide'
 import EquipIcon from '@/components/make/EquipIcon'
 
+export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Dụng cụ và thao tác pha chế',
   description: 'Hình minh hoạ dụng cụ cần có, cách dùng, lỗi hay gặp và thứ tự các thao tác khi tự làm mỹ phẩm: sát khuẩn, cân, đun cách thuỷ, nhũ hoá, thêm pha nguội, đo pH, đóng chai.',
