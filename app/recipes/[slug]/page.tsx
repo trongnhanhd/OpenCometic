@@ -427,6 +427,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             <Link href={`/login?next=/recipes/${r.slug}`}>Đăng nhập để lưu công thức yêu thích</Link>
           )}
           {isFavorite && <Link href="/my/favorites">Xem công thức yêu thích</Link>}
+          <Link className="btn secondary small pill" href={`/recipes/${r.slug}/optimize`}>Tối ưu và cải tiến</Link>
+          <Link className="btn secondary small pill" href={`/recipes/${r.slug}/history`}>Lịch sử phiên bản</Link>
           {user && published && (
             <details>
               <summary>Lưu vào bộ sưu tập</summary>
