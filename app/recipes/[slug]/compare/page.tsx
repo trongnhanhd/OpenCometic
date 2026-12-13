@@ -43,6 +43,8 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
   const inci = diffLines(before.inci_label, after.inci_label)
   const changedItems = items.filter((i) => i.kind !== 'same')
   const stepChanges = steps.filter((s) => s.kind !== 'same').length
+  // So sánh chi tiết thành phần, tỷ lệ, quy trình là công cụ premium; thông số và nhãn INCI vẫn mở
+  const hide = locked || !isPremium
   const name = (r: FullRecipe) => `“${r.title_vi}” (phiên bản ${r.version}, ${r.author_display})`
 
   return (
@@ -55,11 +57,19 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
         <Link className="chip big" href={`/recipes/${before.slug}/compare?with=${after.slug}`}><Icon name="compare_arrows" /> Đảo chiều</Link>
       </p>
       <p className="muted small">
-        {locked ? 'Thông số chung' : `${changedItems.length} thay đổi thành phần, ${stepChanges} dòng quy trình thêm hoặc bỏ, ${fields.length} thông số khác nhau`}.
+        {hide ? 'Thông số chung và nhãn INCI' : `${changedItems.length} thay đổi thành phần, ${stepChanges} dòng quy trình thêm hoặc bỏ, ${fields.length} thông số khác nhau`}.
         Tỷ lệ gộp theo nguyên liệu trên mọi pha.
       </p>
       <div className="diff-legend small"><span className="diff-added">Thêm</span><span className="diff-removed-chip">Bỏ</span><span className="diff-changed">Đổi tỷ lệ</span></div>
       </header>
+
+      {!locked && hide && (
+        <div className="card paywall">
+          <strong>{changedItems.length} thay đổi thành phần và {stepChanges} dòng quy trình khác nhau.</strong>
+          <p className="small">Bảng so sánh từng nguyên liệu, tỷ lệ trước và sau, pha và quy trình dành cho thành viên premium. Thông số và nhãn INCI bên dưới vẫn xem được.</p>
+          {user ? <Link className="btn pill" href="/premium#goi">Đăng ký premium</Link> : <Link className="btn pill" href={`/login?next=/recipes/${after.slug}/compare?with=${before.slug}`}>Đăng nhập</Link>}
+        </div>
+      )}
 
       {locked && (
         <div className="card paywall">
@@ -69,7 +79,7 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
         </div>
       )}
 
-      {!locked && (
+      {!hide && (
         <>
           <div className="section-head"><h2>Thành phần</h2><span className="count-pill">{changedItems.length} thay đổi</span></div>
           {changedItems.length === 0 && <p className="muted">Thành phần và tỷ lệ giống nhau.</p>}
@@ -105,7 +115,7 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
         </table></div>
       )}
 
-      {!locked && (
+      {!hide && (
         <>
           <div className="section-head"><h2>Quy trình</h2></div>
           {stepChanges === 0 ? <p className="muted">Quy trình giống nhau.</p> : (

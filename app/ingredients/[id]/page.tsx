@@ -116,7 +116,7 @@ export default async function IngredientPage({ params }: { params: Promise<Param
   const fitPct = labIng ? scorePct(labIng) : 0
   const fitScores = labIng ? skinScores([{ ing: labIng, pct: fitPct }], lab, 'leave_on', null) : []
   const myProfile = ((profRes?.data ?? []) as SkinProfile[])[0] ?? null
-  const myFb = labIng && myProfile ? await loadFeedbackInsight(supabase, myProfile.id, lab.ingredients, lab.traits) : null
+  const myFb = labIng && myProfile && isPremium ? await loadFeedbackInsight(supabase, myProfile.id, lab.ingredients, lab.traits) : null
   const myFit = labIng && myProfile ? matchOne(lab, myProfile, labIng, myFb ? new Map(myFb.ingredients.map((x) => [x.id, x])) : undefined) : null
   const bestFor = [...fitScores].sort((a, b) => b.score - a.score).filter((x) => x.score >= 65).map((x) => label(SKIN_TYPE, x.skin_type).toLowerCase())
 

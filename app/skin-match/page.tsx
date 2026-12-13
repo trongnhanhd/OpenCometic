@@ -22,7 +22,7 @@ const vn = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 2 }
 
 export default async function SkinMatchPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
-  const { supabase, user } = await getViewer()
+  const { supabase, user, isPremium } = await getViewer()
   const [data, profRes] = await Promise.all([
     loadLabData(supabase),
     user ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }) : null,
@@ -42,7 +42,7 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
   const needs = traitNeeds(data, p)
   const insight = profileInsights(p)
   const fb = saved ? await loadFeedbackInsight(supabase, saved.id, data.ingredients, data.traits) : null
-  const fbMap = fb ? new Map(fb.ingredients.map((x) => [x.id, x])) : undefined
+  const fbMap = fb && isPremium ? new Map(fb.ingredients.map((x) => [x.id, x])) : undefined
   const fbFlags = fb ? fb.ingredients.filter((x) => x.signal === 'suspect' || x.dose) : []
   const fbWeak = fb ? fb.ingredients.filter((x) => x.signal === 'suspect_weak') : []
   const fbRows = fb ? [...fb.ingredients.filter((x) => x.signal !== 'ok').slice(0, 12), ...fb.ingredients.filter((x) => x.signal === 'ok').slice(0, 6)] : []
@@ -126,15 +126,21 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
             <>
               <p className="small">
                 Bạn đã ghi {fb.totals.good} công thức hợp, {fb.totals.bad} không hợp{fb.totals.neutral > 0 && <> và {fb.totals.neutral} bình thường</>} cho hồ sơ “{saved.name}”.
-                {' '}So nguyên liệu giữa hai nhóm cho thấy:
+                {isPremium && <>{' '}So nguyên liệu giữa hai nhóm cho thấy:</>}
               </p>
-              {fb.traits.length > 0 && (
+              {!isPremium && (
+                <p className="notice small">
+                  So sánh nguyên liệu giữa công thức hợp và không hợp, chỉ ra nguyên liệu nghi gây kích ứng và tự trừ điểm chúng trong xếp hạng là công cụ dành cho{' '}
+                  <Link href="/premium#goi">thành viên premium ✦</Link>. Phản hồi của bạn vẫn được lưu đầy đủ.
+                </p>
+              )}
+              {isPremium && fb.traits.length > 0 && (
                 <p className="small">
                   <strong>Đặc tính hay gặp ở công thức không hợp:</strong>{' '}
                   {fb.traits.map((t, i) => <span key={t.code}>{i > 0 && '; '}{t.label.toLowerCase()} ({t.bad}/{fb.totals.bad} công thức không hợp, {t.good}/{fb.totals.good} công thức hợp)</span>)}.
                 </p>
               )}
-              {fbFlags.length > 0 && (
+              {isPremium && fbFlags.length > 0 && (
                 <ul className="fb-flags small">
                   {fbFlags.map((x) => (
                     <li key={x.id}>
@@ -144,20 +150,20 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
                   ))}
                 </ul>
               )}
-              {fbWeak.length > 0 && (
+              {isPremium && fbWeak.length > 0 && (
                 <p className="small">
                   <span className="fb-sig fb-suspect_weak"><span aria-hidden="true">!</span> {SIGNAL.suspect_weak.label}</span>{' '}
                   (chỉ có trong 1 công thức không hợp, cần thêm phản hồi để biết):{' '}
                   {fbWeak.map((x, i) => <span key={x.id}>{i > 0 && ', '}<Link href={`/ingredients/${x.id}`}>{x.name}</Link></span>)}.
                 </p>
               )}
-              {!fbFlags.length && !fbWeak.length && <p className="small">Chưa có nguyên liệu nào chỉ xuất hiện ở công thức không hợp.</p>}
-              {fbRows.length > 0 && <FeedbackChart rows={fbRows} />}
-              <p className="small muted">
+              {isPremium && !fbFlags.length && !fbWeak.length && <p className="small">Chưa có nguyên liệu nào chỉ xuất hiện ở công thức không hợp.</p>}
+              {isPremium && fbRows.length > 0 && <FeedbackChart rows={fbRows} />}
+              {isPremium && <p className="small muted">
                 Ít phản hồi thì đây chỉ là tín hiệu, không phải kết luận: một công thức không hợp có thể do cách bảo quản, liều hay thời tiết.
                 Xếp hạng bên dưới đã tính phản hồi này: nghi ngờ rõ bị trừ 15 điểm và không xếp cao hơn mức Cân nhắc, nghi ngờ yếu trừ 5 điểm, có vẻ hợp cộng 3 điểm.
                 Muốn chắc hơn, hãy thử nguyên liệu nghi ngờ riêng lẻ trên vùng da nhỏ trong 48 giờ.
-              </p>
+              </p>}
             </>
           )}
         </section>

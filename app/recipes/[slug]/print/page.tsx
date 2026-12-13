@@ -60,6 +60,7 @@ export default async function PrintPage({
     : new Map<string, string>()
   const tools = toolIds.map((id) => ({ id, name: fromRecipe.get(id)?.name_vi ?? extraNames.get(id) ?? id, note: fromRecipe.get(id)?.note ?? null, star: fromRecipe.has(id) }))
 
+  const pro = isPremium
   const today = new Date().toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })
 
   return (
@@ -80,19 +81,28 @@ export default async function PrintPage({
           <h1 className="mt-0">{r.title_vi}</h1>
           <p className="muted small mt-0">Mẻ <strong>{vn(batch, 0)} g</strong> · phiên bản {r.version}{flow.ph && ` · pH mục tiêu ${flow.ph[0]}–${flow.ph[1]}`} · in ngày {today}</p>
         </div>
-        <dl className="sheet-fields small">
-          <dt>Ngày làm</dt><dd />
-          <dt>Mã mẻ</dt><dd />
-          <dt>Người làm</dt><dd />
-        </dl>
+        {pro && (
+          <dl className="sheet-fields small">
+            <dt>Ngày làm</dt><dd />
+            <dt>Mã mẻ</dt><dd />
+            <dt>Người làm</dt><dd />
+          </dl>
+        )}
       </header>
+
+      {!pro && (
+        <p className="no-print notice small">
+          Bạn đang xem bản in cơ bản: cảnh báo, bảng cân và các bước. Phiếu pha chế đầy đủ (danh sách dụng cụ, sơ đồ thứ tự, cột cân thực tế, ô ghi nhiệt độ và thời gian, nhật ký mẻ và theo dõi mẫu lưu) dành cho{' '}
+          <Link href="/premium#goi">thành viên premium ✦</Link>.
+        </p>
+      )}
 
       <section className="sheet-block">
         <h2>1. Cảnh báo an toàn</h2>
         <Warnings warnings={r.warnings} />
       </section>
 
-      <section className="sheet-block">
+      {pro && <section className="sheet-block">
         <h2>2. Chuẩn bị dụng cụ</h2>
         <p className="small muted mt-0">Đánh dấu khi đã có và đã sát khuẩn bằng cồn 70%. Dấu ★ là dụng cụ tác giả ghi; còn lại là bộ an toàn tối thiểu hoặc được nhắc tới trong các bước.</p>
         <ul className="sheet-tools-grid">
@@ -104,16 +114,16 @@ export default async function PrintPage({
             </li>
           ))}
         </ul>
-      </section>
+      </section>}
 
-      <section className="sheet-block">
+      {pro && <section className="sheet-block">
         <h2>3. Thứ tự chế tạo</h2>
         <ProcessMap flow={flow} />
-      </section>
+      </section>}
 
       <section className="sheet-block">
-        <h2>4. Cân nguyên liệu theo pha</h2>
-        <p className="small muted mt-0">Mỗi pha một cốc, trừ bì trước mỗi nguyên liệu. Ghi lượng cân thực tế; lệch quá 2% thì cân lại.</p>
+        <h2>{pro ? '4' : '2'}. Cân nguyên liệu theo pha</h2>
+        <p className="small muted mt-0">Mỗi pha một cốc, trừ bì trước mỗi nguyên liệu.{pro && ' Ghi lượng cân thực tế; lệch quá 2% thì cân lại.'}</p>
         {r.phases.map((p, i) => {
           const fp = flow.phases[i]
           const sum = p.items.reduce((s, it) => s + Number(it.percentage), 0)
@@ -123,7 +133,7 @@ export default async function PrintPage({
                 <span className={`sheet-phase k-${fp?.kind ?? 'cold'}`}>Pha {p.code}</span> {p.name_vi}
                 <span className="small muted"> · {KIND[fp?.kind ?? 'cold']}{fp?.temp && `, ${range(fp.temp)}`}</span>
               </caption>
-              <thead><tr><th>Nguyên liệu</th><th>INCI</th><th className="num">%</th><th className="num">Gam cần</th><th className="num">Cân thực tế</th><th>Xong</th></tr></thead>
+              <thead><tr><th>Nguyên liệu</th><th>INCI</th><th className="num">%</th><th className="num">Gam cần</th>{pro && <><th className="num">Cân thực tế</th><th>Xong</th></>}</tr></thead>
               <tbody>
                 {p.items.map((it) => (
                   <tr key={it.id}>
@@ -131,19 +141,19 @@ export default async function PrintPage({
                     <td className="small">{it.ingredient.inci_name}</td>
                     <td className="num">{vn(Number(it.percentage), Number(it.percentage) < 1 ? 2 : 1)}</td>
                     <td className="num">{it.is_qs && Number(it.percentage) === 0 ? <span className="muted">vừa đủ</span> : <strong>{vn(grams(Number(it.percentage), batch))}</strong>}</td>
-                    <td className="num sheet-blank">______ g</td>
-                    <td><span className="sheet-box" aria-hidden="true" /></td>
+                    {pro && <><td className="num sheet-blank">______ g</td>
+                    <td><span className="sheet-box" aria-hidden="true" /></td></>}
                   </tr>
                 ))}
               </tbody>
-              <tfoot><tr><td colSpan={2}>Cộng pha {p.code}</td><td className="num">{vn(sum, 1)}</td><td className="num">{vn((sum * batch) / 100)}</td><td /><td /></tr></tfoot>
+              <tfoot><tr><td colSpan={2}>Cộng pha {p.code}</td><td className="num">{vn(sum, 1)}</td><td className="num">{vn((sum * batch) / 100)}</td>{pro && <><td /><td /></>}</tr></tfoot>
             </table>
           )
         })}
       </section>
 
       <section className="sheet-block">
-        <h2>5. Các bước</h2>
+        <h2>{pro ? '5' : '3'}. Các bước</h2>
         <ol className="sheet-steps">
           {r.steps.map((s, i) => {
             const info = infos[i]
@@ -156,8 +166,8 @@ export default async function PrintPage({
                   <div className="sheet-chips tiny">
                     {tech && <span>{tech.name}</span>}
                     {info.equipment.map((e) => <span key={e} className="sheet-chip-icon"><EquipIcon id={e} size={16} />{tools.find((t) => t.id === e)?.name ?? e}</span>)}
-                    {info.temp && <span>Mục tiêu {range(info.temp)} · đo được ____ °C</span>}
-                    {info.durationText && <span>{info.durationText} · bắt đầu __:__</span>}
+                    {info.temp && <span>Mục tiêu {range(info.temp)}{pro && ' · đo được ____ °C'}</span>}
+                    {info.durationText && <span>{info.durationText}{pro && ' · bắt đầu __:__'}</span>}
                   </div>
                 </div>
               </li>
@@ -166,7 +176,7 @@ export default async function PrintPage({
         </ol>
       </section>
 
-      <section className="sheet-block">
+      {pro ? <section className="sheet-block">
         <h2>6. Ghi chép mẻ</h2>
         <dl className="sheet-fields wide small">
           <dt>Khối lượng thành phẩm</dt><dd>______ g (hao hụt ______ g)</dd>
@@ -184,7 +194,7 @@ export default async function PrintPage({
           </tbody>
         </table>
         <p className="small muted">Thử trên vùng da nhỏ 24–48 giờ trước khi dùng thường xuyên. Có dấu hiệu bất thường ở bất kỳ mốc nào thì bỏ cả mẻ.</p>
-      </section>
+      </section> : <p className="small muted">Thử trên vùng da nhỏ 24–48 giờ trước khi dùng thường xuyên.</p>}
 
       <section className="sheet-block">
         <h2>Nhãn INCI</h2>
