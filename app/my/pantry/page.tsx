@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Icon from '@/components/Icon'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
@@ -35,56 +36,63 @@ export default async function PantryPage() {
 
   return (
     <>
-      <p><Link href="/my">← Trang của tôi</Link></p>
+      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Tủ nguyên liệu</span></nav>
+      <header className="page-head">
       <h1>Tủ nguyên liệu</h1>
-      <p className="muted">
+      <p className="lead">
         Đánh dấu nguyên liệu bạn đang có, OpenCosmetic sẽ gợi ý công thức làm được ngay hoặc chỉ thiếu vài thứ. Nước cất coi như luôn có;
         nguyên liệu tuỳ chọn không tính. Chỉ bạn thấy tủ của mình.
       </p>
+      </header>
       <Flash />
 
-      <section id="goi-y">
-        <h2>Làm được ngay ({ready.length})</h2>
-        {ready.length === 0 ? (
-          <p className="muted small">{have.size === 0 ? 'Đánh dấu nguyên liệu bên dưới để xem gợi ý.' : 'Chưa có công thức nào đủ nguyên liệu.'}</p>
-        ) : (
-          <ul>{ready.map((m) => <li key={m.recipe_id}><Link href={`/recipes/${m.slug}`}>{m.title_vi}</Link> <span className="muted small">· {label(CATEGORY, m.category)}</span></li>)}</ul>
-        )}
+      <div className="layout-side">
+      <div>
+        <div className="section-head"><h2>Nguyên liệu của tôi</h2><span className="count-pill">{have.size}</span></div>
+        <form action={savePantry} className="pantry-form">
+          {[...groups.entries()].map(([g, list]) => (
+            <fieldset key={g} className="card pantry-group">
+              <legend>{g === 'other' ? 'Khác' : fnLabel(g)}</legend>
+              <div className="check-chips">
+                {list.map((i) => (
+                  <label key={i.id} className="check-chip">
+                    <input type="checkbox" name="ing" value={i.id} defaultChecked={have.has(i.id)} /> <span>{i.name_vi}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+          <div className="sticky-save"><button className="btn pill" type="submit"><Icon name="inventory_2" /> Lưu tủ nguyên liệu</button></div>
+        </form>
+      </div>
+
+      <aside className="side-panel" id="goi-y">
+        <div className="card panel">
+          <h3 className="aside-title"><Icon name="verified" /> Làm được ngay <span className="count-pill small-pill">{ready.length}</span></h3>
+          {ready.length === 0 ? (
+            <p className="muted small">{have.size === 0 ? 'Đánh dấu nguyên liệu để xem gợi ý.' : 'Chưa có công thức nào đủ nguyên liệu.'}</p>
+          ) : (
+            <ul className="tool-list">{ready.map((m) => <li key={m.recipe_id}><Link href={`/recipes/${m.slug}`}><strong>{m.title_vi}</strong><span className="small muted">{label(CATEGORY, m.category)}</span></Link></li>)}</ul>
+          )}
+        </div>
         {have.size > 0 && (
-          <>
-            <h2>Thiếu 1–3 nguyên liệu ({almost.length})</h2>
+          <div className="card panel">
+            <h3 className="aside-title"><Icon name="add_circle" /> Thiếu 1–3 nguyên liệu <span className="count-pill small-pill">{almost.length}</span></h3>
             {almost.length === 0 ? (
               <p className="muted small">Không có.</p>
             ) : (
-              <ul>
+              <ul className="tool-list">
                 {almost.map((m) => (
                   <li key={m.recipe_id}>
-                    <Link href={`/recipes/${m.slug}`}>{m.title_vi}</Link>{' '}
-                    <span className="muted small">· có {m.have}/{m.required} · thiếu: {m.missing.join(', ')}</span>
+                    <Link href={`/recipes/${m.slug}`}><strong>{m.title_vi}</strong><span className="small muted">Có {m.have}/{m.required} · thiếu: {m.missing.join(', ')}</span></Link>
                   </li>
                 ))}
               </ul>
             )}
-          </>
+          </div>
         )}
-      </section>
-
-      <h2>Nguyên liệu của tôi ({have.size})</h2>
-      <form action={savePantry}>
-        {[...groups.entries()].map(([g, list]) => (
-          <fieldset key={g} className="card" style={{ marginBottom: '0.8rem' }}>
-            <legend>{g === 'other' ? 'Khác' : fnLabel(g)}</legend>
-            <div className="checks" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem 1rem' }}>
-              {list.map((i) => (
-                <label key={i.id} className="small">
-                  <input type="checkbox" name="ing" value={i.id} defaultChecked={have.has(i.id)} /> {i.name_vi}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        ))}
-        <button className="btn" type="submit">Lưu tủ nguyên liệu</button>
-      </form>
+      </aside>
+      </div>
     </>
   )
 }
