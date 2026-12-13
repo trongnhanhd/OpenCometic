@@ -1386,3 +1386,27 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
   .shop-group th:nth-child(3) { width: 24%; }
   .shop-group th:nth-child(4) { width: 16%; }
 }
+
+/* So sánh nguyên liệu */
+.cmp-picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 0.8rem; align-items: end; margin-bottom: 1.5rem; }
+.cmp-picker .field { margin: 0; }
+.cmp-picker select { width: 100%; }
+@media (max-width: 900px) { .cmp-picker { grid-template-columns: 1fr 1fr; } }
+.cmp-table table { table-layout: fixed; min-width: 640px; }
+.cmp-table thead th { vertical-align: top; }
+.cmp-table thead th:first-child, .cmp-table tbody th { width: 11rem; }
+.cmp-table tbody th { font-weight: 600; font-size: 0.85rem; color: var(--muted); text-align: left; vertical-align: top; }
+.cmp-table td { vertical-align: top; }
+.cmp-table .chips { margin: 0; gap: 0.3rem; }
+.cmp-remove { display: inline-block; margin-top: 0.3rem; color: var(--muted); }
+.cmp-best { background: var(--mint-container); color: var(--on-mint); padding: 0.1rem 0.45rem; border-radius: var(--radius-sm); }
+.cmp-table thead .row-title { display: block; font-size: 1rem; }
+.cmp-table tbody tr:last-child th { border-bottom: 0; }
+@media (max-width: 640px) {
+  .cmp-table { overflow-x: auto; }
+  .cmp-table table { min-width: 0; width: max-content; }
+  .cmp-table thead { display: table-header-group; }
+  .cmp-table tr { display: table-row; padding: 0; }
+  .cmp-table td, .cmp-table th { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); width: 10rem; min-width: 10rem; }
+  .cmp-table thead th:first-child, .cmp-table tbody th { width: 7rem; min-width: 7rem; position: sticky; left: 0; background: var(--card); z-index: 1; }
+}
