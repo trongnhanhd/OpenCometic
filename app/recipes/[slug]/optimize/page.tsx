@@ -64,7 +64,8 @@ export default async function OptimizePage({ params, searchParams }: { params: P
   const cs = checks(inp)
   const abs = absorption(inp)
   const sugg = suggestions(inp, goal, cat)
-  const picked = sugg.find((s) => s.id === sp.s) ?? null
+  const pro = isPremium
+  const picked = pro ? sugg.find((s) => s.id === sp.s) ?? null : null
   const rows = SENSORY.map((s) => ({ key: s.key, label: s.label, hint: s.hint, value: sens[s.key], target: TARGET[goal][s.key] ?? null, drivers: sens.drivers[s.key] ?? [], after: picked ? picked.after[s.key] : undefined }))
   const order = { serious: 0, warning: 1, info: 2, good: 3 }
   const sorted = [...cs].sort((a, b) => order[a.level] - order[b.level])
@@ -110,8 +111,21 @@ export default async function OptimizePage({ params, searchParams }: { params: P
         {sugg.length === 0 ? (
           <p className="empty-state">Công thức đã khớp mục tiêu “{goalLabel}” và đủ chức năng cơ bản. Thử đổi mục tiêu ở trên để xem hướng cải tiến khác.</p>
         ) : (
+          <>
+          {!pro && (
+            <p className="notice small">
+              Bạn thấy {sugg.length} hướng cải tiến. Thay đổi cụ thể (thêm, bớt bao nhiêu %), điểm cảm giác trước và sau, và nút mở phương án trong phòng pha chế
+              dành cho thành viên premium. {user ? <Link href="/premium#goi">Đăng ký premium</Link> : <Link href={`/login?next=/recipes/${r.slug}/optimize`}>Đăng nhập</Link>}
+            </p>
+          )}
           <div className="opt-sugg-grid">
             {sugg.map((s) => {
+              if (!pro) return (
+                <div key={s.id} className="card opt-sugg">
+                  <h3 className="mt-0">{s.title} <span className="mega-pro" title="Premium">✦</span></h3>
+                  <p className="small muted mt-0 mb-0">{s.why}</p>
+                </div>
+              )
               const moved = SENSORY.filter((k) => Math.abs(s.after[k.key] - s.before[k.key]) >= 0.3)
               return (
                 <div key={s.id} className={`card opt-sugg${picked?.id === s.id ? ' on' : ''}`}>
@@ -133,6 +147,7 @@ export default async function OptimizePage({ params, searchParams }: { params: P
               )
             })}
           </div>
+          </>
         )}
         {isAuthor && r.status === 'published' && <p className="small">Ưng một phương án? <Link href={`/recipes/${r.slug}#cong-dong`}>Tạo phiên bản mới</Link> rồi ghi lý do vào “Ghi chú thay đổi”.</p>}
       </section>

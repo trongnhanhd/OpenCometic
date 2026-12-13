@@ -15,7 +15,7 @@ type SP = { f?: string; pt?: string; ph?: string; hs?: string; recipe?: string }
 
 export default async function LabPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
-  const { supabase, user } = await getViewer()
+  const { supabase, user, isPremium } = await getViewer()
 
   const [data, profiles, recipe] = await Promise.all([
     loadLabData(supabase),
@@ -65,6 +65,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
         initialPh={ph}
         source={source}
         loggedIn={!!user}
+        pro={isPremium}
       />
     </>
   )

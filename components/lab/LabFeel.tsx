@@ -22,6 +22,8 @@ export default function LabFeel(props: {
   ingredients: LabIngredient[]
   initialGoal: Goal
   onApply: (list: { id: string; pct: number }[]) => void
+  /** áp dụng / xem trước gợi ý chỉ dành cho premium */
+  pro: boolean
 }) {
   const [goal, setGoal] = useState<Goal>(props.initialGoal)
   const [preview, setPreview] = useState<string | null>(null)
@@ -65,7 +67,13 @@ export default function LabFeel(props: {
 
       <SensoryChart rows={rows} goalLabel={goalLabel} afterLabel={picked ? `Sau “${picked.title}”` : undefined} />
 
-      {sugg.length > 0 && (
+      {sugg.length > 0 && !props.pro && (
+        <p className="notice small">
+          Có {sugg.length} gợi ý cải tiến: {sugg.map((s) => s.title.toLowerCase()).join('; ')}. Thay đổi cụ thể, xem trước trên biểu đồ và áp dụng một chạm
+          dành cho thành viên premium. <a href="/premium#goi">Xem gói premium</a>
+        </p>
+      )}
+      {sugg.length > 0 && props.pro && (
         <section className="opt-sugg-grid">
           {sugg.map((s) => {
             const moved = SENSORY.filter((k) => Math.abs(s.after[k.key] - s.before[k.key]) >= 0.3)

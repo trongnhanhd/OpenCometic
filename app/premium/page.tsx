@@ -33,6 +33,7 @@ const BENEFITS = [
   'Xem đầy đủ mọi công thức premium: tỷ lệ, quy trình, dụng cụ, bản in, file tải về',
   'Hướng dẫn dùng từng nguyên liệu: pH hiệu quả, nồng độ tối ưu theo tác dụng, nên kết hợp, cần tránh',
   'Phân tích pháp lý danh sách INCI và từng công thức tại Việt Nam, ASEAN, EU, Hoa Kỳ, Trung Quốc, Hàn Quốc',
+  'Công cụ nâng cao: áp dụng gợi ý tối ưu, học từ phản hồi da, so sánh phiên bản chi tiết, phiếu pha chế mẻ đầy đủ',
   '10 hồ sơ da thay vì 1, và đặt công thức độc quyền thiết kế riêng theo hồ sơ da',
 ]
 
