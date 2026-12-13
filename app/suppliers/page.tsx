@@ -77,7 +77,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
                 <div className="post-head">
                   <span className="avatar" aria-hidden="true">{initials(s.name)}</span>
                   <div className="post-who">
-                    <h3 style={{ margin: 0 }}><Link className="title" href={`/suppliers/${s.id}`}>{s.name}</Link></h3>
+                    <h3 className="m-0"><Link className="title" href={`/suppliers/${s.id}`}>{s.name}</Link></h3>
                     <div className="small muted">{[s.city, s.url ? host(s.url) : null].filter(Boolean).join(' · ') || 'Chưa ghi địa chỉ'}</div>
                   </div>
                   <div className="chips">

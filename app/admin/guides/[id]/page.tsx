@@ -118,7 +118,7 @@ export default async function EditGuidePage({ params }: { params: Promise<{ id: 
             {h.table_name === 'ingredient_guides' ? 'hướng dẫn' : `khoảng “${String((h.new_row ?? h.old_row)?.effect_vi ?? '')}”`}
             {changed(h) && <span className="muted"> ({changed(h)})</span>}
             {isAdmin && (
-              <form action={restoreRevision} style={{ display: 'inline' }}>
+              <form action={restoreRevision} className="inline">
                 <input type="hidden" name="ingredient_id" value={id} />
                 <input type="hidden" name="rev" value={h.id} />{' '}
                 <button className="btn secondary small-btn" type="submit">Khôi phục về trước lần này</button>

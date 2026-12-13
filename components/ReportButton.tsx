@@ -16,7 +16,7 @@ export default function ReportButton({ type, id, back, label = 'Báo cáo' }: { 
         </select>
         <textarea name="note" maxLength={1000} rows={2} placeholder="Mô tả thêm (không bắt buộc)" />
         <div><button className="btn secondary small-btn" type="submit">Gửi báo cáo</button></div>
-        <p className="muted" style={{ margin: 0 }}>Chỉ điều hành viên thấy báo cáo.</p>
+        <p className="muted m-0">Chỉ điều hành viên thấy báo cáo.</p>
       </form>
     </details>
   )

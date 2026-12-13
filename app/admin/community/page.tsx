@@ -34,9 +34,9 @@ export default async function AdminCommunityPage({ searchParams }: { searchParam
       <ul className="forum-list">
         {posts.map((p) => (
           <li key={p.id} className="card">
-            <div className="chips" style={{ margin: 0 }}><span className="chip">{forumLabel(p.category)}</span></div>
+            <div className="chips m-0"><span className="chip">{forumLabel(p.category)}</span></div>
             <h3><Link className="title" href={`/community/${p.id}`}>{p.title}</Link></h3>
-            <p className="small muted" style={{ margin: 0 }}>
+            <p className="small muted m-0">
               {p.author?.display_name ?? 'Thành viên'} · {fmtTime(p.created_at)}
               {p.source_url && <> · nguồn: <a href={p.source_url} target="_blank" rel="nofollow ugc noopener noreferrer">{p.source_url}</a></>}
             </p>

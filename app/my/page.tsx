@@ -82,7 +82,7 @@ export default async function MyRecipes() {
             {needsChanges > 0 && <><a href="#canh-bao">{needsChanges} cảnh báo cần sửa</a></>}. Đọc ghi chú của người duyệt, sửa rồi gửi lại.
           </p>
         )}
-        <dl className="hero-stats" style={{ marginBottom: '1.5rem' }}>
+        <dl className="hero-stats mb-l">
           <div><dt>Công thức</dt><dd className="mono">{recipes.length}</dd></div>
           <div><dt>Đã xuất bản</dt><dd className="mono accent">{count('published')}</dd></div>
           <div><dt>Chờ duyệt</dt><dd className="mono">{count('pending_review')}</dd></div>
@@ -140,7 +140,7 @@ export default async function MyRecipes() {
           const editable = w.status === 'pending_review' || w.status === 'needs_changes'
           const slug = w.scope === 'recipe' && w.target_id ? recipeSlug.get(w.target_id) : undefined
           return (
-            <div key={w.id} className={`warning ${w.severity}`} style={{ marginBottom: '0.6rem' }}>
+            <div key={w.id} className={`warning ${w.severity} mb-s`}>
               <div className="meta">
                 {label(SEVERITY, w.severity)} · {label(WARNING_CATEGORY, w.category)} · <strong>{label(WARNING_STATUS, w.status)}</strong>
                 {slug && <> · <Link href={`/recipes/${slug}`}>xem công thức</Link></>}
@@ -150,10 +150,10 @@ export default async function MyRecipes() {
                 <div className="small"><strong>Ghi chú của người duyệt:</strong> <span className="prewrap">{w.review_note}</span></div>
               )}
               {editable ? (
-                <form action={updateMyWarning} style={{ marginTop: '0.3rem' }}>
+                <form action={updateMyWarning} className="mt-s">
                   <input type="hidden" name="id" value={w.id} />
                   <textarea name="text_vi" required minLength={10} defaultValue={w.text_vi} />
-                  <button className="btn small" type="submit" style={{ marginTop: '0.3rem' }}>
+                  <button className="btn small mt-s" type="submit">
                     {w.status === 'needs_changes' ? 'Sửa và gửi lại' : 'Lưu thay đổi'}
                   </button>
                 </form>

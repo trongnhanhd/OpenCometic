@@ -102,7 +102,7 @@ export default function GuidePage() {
           <li>Nội dung trên OpenCosmetic không thay cho tư vấn y tế. Gặp kích ứng nặng hãy đi khám.</li>
         </ul>
 
-        <p className="muted small" style={{ marginTop: '2rem' }}>
+        <p className="muted small mt-l">
           Thấy hướng dẫn thiếu hoặc chưa đúng? Góp ý ở <Link href="/community">trang cộng đồng</Link>.
         </p>
     </DocLayout>

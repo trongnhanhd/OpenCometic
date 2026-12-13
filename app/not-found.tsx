@@ -10,7 +10,7 @@ export default function NotFound() {
         Trang bạn tìm không tồn tại, đã bị xoá, hoặc là bản nháp / công thức độc quyền mà bạn không có quyền xem.
         Nếu trang cần đăng nhập, hãy đăng nhập rồi thử lại.
       </p>
-      <div className="row" style={{ justifyContent: 'center' }}>
+      <div className="row center-row">
         <Link className="btn" href="/">Công thức mở</Link>
         <Link className="btn secondary" href="/ingredients">Thư viện nguyên liệu</Link>
         <Link className="btn secondary" href="/community">Cộng đồng</Link>

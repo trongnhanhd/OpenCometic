@@ -175,9 +175,9 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
           <div key={p.key} className="phase wide">
             <div className="phase-head">
               <span className={`phase-badge p-${phaseCode(pi).toLowerCase()}`}>{phaseCode(pi)}</span>
-              <input placeholder="Tên pha, vd. Pha nước" value={p.name_vi} onChange={(e) => setPhase(pi, { name_vi: e.target.value })} style={{ flex: '1 1 200px' }} />
-              <input type="number" placeholder="Từ °C" value={p.temp_min} onChange={(e) => setPhase(pi, { temp_min: e.target.value })} style={{ width: 90 }} />
-              <input type="number" placeholder="Đến °C" value={p.temp_max} onChange={(e) => setPhase(pi, { temp_max: e.target.value })} style={{ width: 90 }} />
+              <input placeholder="Tên pha, vd. Pha nước" value={p.name_vi} onChange={(e) => setPhase(pi, { name_vi: e.target.value })} className="grow-input" />
+              <input type="number" placeholder="Từ °C" value={p.temp_min} onChange={(e) => setPhase(pi, { temp_min: e.target.value })} className="input-xs" />
+              <input type="number" placeholder="Đến °C" value={p.temp_max} onChange={(e) => setPhase(pi, { temp_max: e.target.value })} className="input-xs" />
               {s.phases.length > 1 && (
                 <button type="button" className="btn secondary small" onClick={() => set('phases', s.phases.filter((_, i) => i !== pi))}>Xoá pha</button>
               )}
@@ -191,7 +191,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
                   return (
                     <tr key={it.key}>
                       <td>
-                        <select value={it.ingredient_id} onChange={(e) => setItem(pi, ii, { ingredient_id: e.target.value })} style={{ maxWidth: 280 }}>
+                        <select value={it.ingredient_id} onChange={(e) => setItem(pi, ii, { ingredient_id: e.target.value })} className="select-m">
                           <option value="">– Chọn –</option>
                           {ingredients.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
                         </select>
@@ -202,7 +202,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
                       </td>
                       <td><input type="checkbox" checked={it.is_qs} onChange={(e) => setItem(pi, ii, { is_qs: e.target.checked })} /></td>
                       <td><input type="checkbox" checked={it.is_optional} onChange={(e) => setItem(pi, ii, { is_optional: e.target.checked })} /></td>
-                      <td><input value={it.note} onChange={(e) => setItem(pi, ii, { note: e.target.value })} style={{ width: '100%' }} /></td>
+                      <td><input value={it.note} onChange={(e) => setItem(pi, ii, { note: e.target.value })} className="w-full" /></td>
                       <td>
                         <button type="button" className="icon-btn" aria-label="Xoá dòng"
                           onClick={() => setPhase(pi, { items: p.items.length > 1 ? p.items.filter((_, j) => j !== ii) : [emptyItem()] })}><Icon name="delete" /></button>
@@ -222,11 +222,11 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
           {s.phases.length < 10 && (
             <button type="button" className="btn secondary pill small" onClick={() => set('phases', [...s.phases, emptyPhase(`Pha ${phaseCode(s.phases.length)}`)])}><Icon name="add_circle" /> Thêm pha</button>
           )}
-          <span className={`total-pill${totalOk ? '' : ' off'}`} style={{ marginLeft: 0 }}>Tổng: <span className="mono">{Math.round(total * 1000) / 1000}%</span></span>
+          <span className={`total-pill ml-0${totalOk ? '' : ' off'}`}>Tổng: <span className="mono">{Math.round(total * 1000) / 1000}%</span></span>
           {qsCount > 0 && !totalOk && <button type="button" className="btn small" onClick={fillQs}>Tính nước vừa đủ</button>}
         </div>
         {hazards.length > 0 && (
-          <div style={{ marginTop: '0.6rem' }}>
+          <div className="mt-s">
             <strong className="small">Chất cấm và phối hợp cần xem lại</strong>
             <Hazards hazards={hazards} />
             {hazards.some((h) => h.level === 'fail') && (
@@ -241,7 +241,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
         {s.steps.map((st, i) => (
           <div key={i} className="step-row wide">
             <span className="step-no mono">{i + 1}</span>
-            <textarea value={st} onChange={(e) => set('steps', s.steps.map((x, j) => (j === i ? e.target.value : x)))} style={{ flex: 1, minHeight: 44 }} />
+            <textarea value={st} onChange={(e) => set('steps', s.steps.map((x, j) => (j === i ? e.target.value : x)))} className="step-input" />
             <button type="button" className="btn secondary small" disabled={i === 0}
               onClick={() => { const a = [...s.steps]; [a[i - 1], a[i]] = [a[i], a[i - 1]]; set('steps', a) }}>↑</button>
             <button type="button" className="btn secondary small" onClick={() => set('steps', s.steps.length > 1 ? s.steps.filter((_, j) => j !== i) : [''])}>×</button>
@@ -315,7 +315,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
           </p>
           {error && <p className="error small">{error}</p>}
           <button className="btn pill block" type="submit" disabled={pending}>{pending ? 'Đang lưu…' : 'Lưu nháp'}</button>
-          <p className="small muted" style={{ marginBottom: 0 }}>Sau khi lưu, xem kết quả kiểm tra đầy đủ và bấm “Gửi duyệt” trên trang công thức.</p>
+          <p className="small muted mb-0">Sau khi lưu, xem kết quả kiểm tra đầy đủ và bấm “Gửi duyệt” trên trang công thức.</p>
         </div>
       </aside>
     </form>

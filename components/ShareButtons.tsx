@@ -34,7 +34,7 @@ export default function ShareButtons({ url, title, text }: { url: string; title:
       {canShare && <button type="button" className="btn secondary small-btn" onClick={share}>Chia sẻ…</button>}
       <button type="button" className="btn secondary small-btn" onClick={copy}>{copied === 'ok' ? 'Đã sao chép' : 'Sao chép liên kết'}</button>
       <a className="btn secondary small-btn" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer">Facebook</a>
-      {copied === 'fail' && <input readOnly value={url} onFocus={(e) => e.target.select()} autoFocus aria-label="Liên kết công thức" style={{ minWidth: '16rem' }} />}
+      {copied === 'fail' && <input readOnly value={url} onFocus={(e) => e.target.select()} autoFocus aria-label="Liên kết công thức" className="input-l" />}
       {!canShare && <span className="muted">Gửi qua Zalo: sao chép liên kết rồi dán vào tin nhắn.</span>}
     </div>
   )

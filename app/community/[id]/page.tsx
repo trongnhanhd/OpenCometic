@@ -154,7 +154,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
             </form>
           ) : (
             <div className="card tonal reply-form">
-              <p style={{ margin: 0 }}><Link href={`/login?next=/community/${p.id}`}>Đăng nhập</Link> để tham gia thảo luận.</p>
+              <p className="m-0"><Link href={`/login?next=/community/${p.id}`}>Đăng nhập</Link> để tham gia thảo luận.</p>
             </div>
           )}
         </section>

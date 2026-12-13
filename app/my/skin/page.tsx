@@ -15,7 +15,7 @@ export const metadata = { title: 'Hồ sơ da' }
 function Name({ p }: { p?: SkinProfile }) {
   return (
     <label>Tên hồ sơ<br />
-      <input name="name" required maxLength={60} defaultValue={p?.name ?? ''} placeholder="Ví dụ: Da mặt của tôi, Da đầu, Mẹ" style={{ width: '100%' }} />
+      <input name="name" required maxLength={60} defaultValue={p?.name ?? ''} placeholder="Ví dụ: Da mặt của tôi, Da đầu, Mẹ" className="w-full" />
     </label>
   )
 }
@@ -23,7 +23,7 @@ function Name({ p }: { p?: SkinProfile }) {
 function Notes({ p }: { p?: SkinProfile }) {
   return (
     <label>Ghi chú thêm<br />
-      <textarea name="notes" maxLength={2000} rows={2} defaultValue={p?.notes ?? ''} placeholder="Ví dụ: da dễ bong khi trời lạnh, mụn quanh cằm trước kỳ kinh" style={{ width: '100%' }} />
+      <textarea name="notes" maxLength={2000} rows={2} defaultValue={p?.notes ?? ''} placeholder="Ví dụ: da dễ bong khi trời lạnh, mụn quanh cằm trước kỳ kinh" className="w-full" />
     </label>
   )
 }
@@ -86,7 +86,7 @@ export default async function SkinProfiles() {
           <div className="skin-block">
             <h3 className="aside-title"><Icon name="auto_awesome" /> Công thức gợi ý cho hồ sơ này</h3>
             {(suggestions.get(p.id) ?? []).length === 0 ? (
-              <p className="muted small" style={{ margin: '0.2rem 0' }}>Chưa có công thức đã xuất bản phù hợp với hồ sơ và ưu tiên này.</p>
+              <p className="muted small m-xs">Chưa có công thức đã xuất bản phù hợp với hồ sơ và ưu tiên này.</p>
             ) : (
               <ol className="rank-list">
                 {(suggestions.get(p.id) ?? []).map((x, n) => (
@@ -101,7 +101,7 @@ export default async function SkinProfiles() {
                 ))}
               </ol>
             )}
-            <p className="muted small" style={{ margin: 0 }}>
+            <p className="muted small m-0">
               Chấm tự động từ bảng thành phần theo loại da, độ nhạy cảm, vấn đề da và ưu tiên của hồ sơ. <Link href="/about#tuong-thich-da">Cách tính</Link>
             </p>
           </div>
@@ -155,7 +155,7 @@ export default async function SkinProfiles() {
       ) : (
         <div className="card paywall">
           {isPremium ? (
-            <p className="small" style={{ margin: 0 }}>Bạn đã lưu tối đa {limit} hồ sơ da. Xoá bớt hồ sơ không dùng để thêm hồ sơ mới.</p>
+            <p className="small m-0">Bạn đã lưu tối đa {limit} hồ sơ da. Xoá bớt hồ sơ không dùng để thêm hồ sơ mới.</p>
           ) : (
             <>
               <strong>Tài khoản thường lưu được 1 hồ sơ da.</strong>

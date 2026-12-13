@@ -59,7 +59,7 @@ export default function ForumPostForm({
           )}
         </div>
       )}
-      {editing && <p className="small muted" style={{ margin: 0 }}>Sửa tin luật hoặc tin tức đã duyệt thì bài sẽ chờ điều hành viên duyệt lại.</p>}
+      {editing && <p className="small muted m-0">Sửa tin luật hoặc tin tức đã duyệt thì bài sẽ chờ điều hành viên duyệt lại.</p>}
       <div className="form-foot">
         <button className="btn pill" type="submit">{editing ? 'Lưu thay đổi' : 'Đăng bài'}</button>
       </div>

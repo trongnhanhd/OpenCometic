@@ -57,7 +57,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ id:
           </div>
           <h1>{col.title}</h1>
           {col.description && <p className="lead prewrap">{col.description}</p>}
-          <p className="small muted" style={{ margin: 0 }}>Bộ sưu tập của <UserLink id={col.user_id} name={col.owner?.display_name} /></p>
+          <p className="small muted m-0">Bộ sưu tập của <UserLink id={col.user_id} name={col.owner?.display_name} /></p>
         </header>
 
         {items.length === 0 ? (
@@ -104,7 +104,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ id:
             </form>
             <form action={deleteCollection}>
               <input type="hidden" name="id" value={col.id} />
-              <button className="btn secondary pill danger-btn" type="submit" style={{ width: '100%', justifyContent: 'center' }}><Icon name="delete" /> Xoá bộ sưu tập</button>
+              <button className="btn secondary pill danger-btn w-full center-row" type="submit"><Icon name="delete" /> Xoá bộ sưu tập</button>
             </form>
           </div>
         )}

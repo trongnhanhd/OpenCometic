@@ -69,7 +69,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
             ))}
           </div>
           {(fn || q) && (
-            <p className="small muted" style={{ margin: '0.6rem 0 0' }}>
+            <p className="small muted mt-s">
               {fn ? `Chức năng: ${fnLabel(fn)}` : ''}{fn && q ? ' · ' : ''}{q ? `khớp “${q}”` : ''} · <Link href="/ingredients">Bỏ lọc</Link>
             </p>
           )}

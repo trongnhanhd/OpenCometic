@@ -101,7 +101,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             <input name="display_name" maxLength={80} autoComplete="nickname" placeholder="Ví dụ: Minh Thư" />
           </label>
           <button className="btn pill" type="submit">Gửi liên kết đăng nhập</button>
-          <p className="small muted" style={{ margin: 0 }}>Không cần mật khẩu. Tài khoản mới được tạo tự động khi bạn bấm liên kết.</p>
+          <p className="small muted m-0">Không cần mật khẩu. Tài khoản mới được tạo tự động khi bạn bấm liên kết.</p>
         </form>
       </div>
       <p className="muted small auth-foot">
