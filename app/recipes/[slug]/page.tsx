@@ -770,6 +770,10 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
                 <button className="btn small pill" type="submit">Ghi lại</button>
               </div>
               <textarea name="note" placeholder="Kết quả, mẹo, điều chỉnh (tùy chọn)" className="mt-s note-input" />
+              <label className="small check-line mt-xs">
+                <input type="checkbox" name="deduct" value="1" defaultChecked />
+                <span>Trừ lượng đã dùng khỏi <Link href="/my/pantry#chi-tiet">tủ nguyên liệu</Link> <span className="muted">(chỉ món có ghi lượng còn lại)</span></span>
+              </label>
             </form>
           </div>
         )}

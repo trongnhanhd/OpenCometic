@@ -121,7 +121,37 @@ export async function logMake(form: FormData) {
     ph_measured: phRaw && Number.isFinite(ph) && ph >= 0 && ph <= 14 ? ph : null,
     note: str(form, 'note') || null,
   })
-  await back(slug, error ? { err: `Không lưu được: ${error.message}` } : { ok: 'Cảm ơn bạn đã chia sẻ mẻ làm thử! Ghi tiếp nhật ký sau 1, 4, 12 tuần ở trang Nhật ký mẻ.' })
+  if (error) await back(slug, { err: `Không lưu được: ${error.message}` })
+  let pantryMsg = ''
+  if (str(form, 'deduct') === '1' && batch > 0 && batch <= 100000) pantryMsg = await deductPantry(supabase, str(form, 'recipe_id'), batch)
+  await back(slug, { ok: `Cảm ơn bạn đã chia sẻ mẻ làm thử! Ghi tiếp nhật ký sau 1, 4, 12 tuần ở trang Nhật ký mẻ.${pantryMsg}` })
+}
+
+/** Trừ lượng nguyên liệu mẻ vừa làm khỏi tủ (chỉ món có ghi lượng còn lại). Trả về câu báo kết quả. */
+async function deductPantry(supabase: Awaited<ReturnType<typeof createClient>>, recipeId: string, batch: number) {
+  const { data: items } = await supabase.from('recipe_items').select('ingredient_id, percentage').eq('recipe_id', recipeId)
+  const used = new Map<string, number>()
+  for (const i of (items ?? []) as { ingredient_id: string; percentage: number }[]) {
+    const g = (Number(i.percentage) * batch) / 100
+    if (g > 0) used.set(i.ingredient_id, (used.get(i.ingredient_id) ?? 0) + g)
+  }
+  if (!used.size) return ''
+  const { data: rows } = await supabase.from('my_pantry').select('ingredient_id, amount_g, ingredient:ingredients(name_vi)').in('ingredient_id', [...used.keys()]).not('amount_g', 'is', null)
+  const tracked = (rows ?? []) as unknown as { ingredient_id: string; amount_g: number; ingredient: { name_vi: string } | null }[]
+  if (!tracked.length) return ' Tủ nguyên liệu chưa ghi lượng còn lại của món nào trong công thức này nên không trừ.'
+  const done: string[] = []
+  const empty: string[] = []
+  for (const r of tracked) {
+    const g = used.get(r.ingredient_id) ?? 0
+    const left = Math.max(0, Math.round((Number(r.amount_g) - g) * 100) / 100)
+    const { error } = await supabase.from('my_pantry').update({ amount_g: left }).eq('ingredient_id', r.ingredient_id)
+    if (error) continue
+    const name = r.ingredient?.name_vi ?? r.ingredient_id
+    done.push(`${name} −${g < 10 ? g.toFixed(1) : Math.round(g)} g`)
+    if (left < 10) empty.push(left === 0 ? `${name} (hết)` : `${name} (còn ${left} g)`)
+  }
+  revalidatePath('/my/pantry')
+  return `${done.length ? ` Đã trừ khỏi tủ: ${done.join(', ')}.` : ''}${empty.length ? ` Sắp hết: ${empty.join(', ')}.` : ''}`
 }
 
 export async function proposeWarning(form: FormData) {
