@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { PRICE_STAT_SELECT, cheapestByIngredient, type PriceStat } from '@/lib/suppliers'
 import UserLink from '@/components/UserLink'
 import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
@@ -167,6 +168,9 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const photoUrls = await signPhotos(supabase, photos.map((p) => p.path))
   const { data: priceData } = user ? await supabase.from('my_ingredient_prices').select('ingredient_id, price_vnd, pack_g') : { data: null }
   const myPrices = priceData ? Object.fromEntries((priceData as { ingredient_id: string; price_vnd: number; pack_g: number }[]).map((p) => [p.ingredient_id, Number(p.price_vnd) / Number(p.pack_g)])) : null
+  const recipeIngIds = [...new Set(r.phases.flatMap((p) => p.items.map((i) => i.ingredient.id)))]
+  const { data: commData } = recipeIngIds.length ? await supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', recipeIngIds) : { data: [] }
+  const communityPrices = Object.fromEntries([...cheapestByIngredient((commData ?? []) as PriceStat[])].map(([k, v]) => [k, v.vndPerG]))
   const { data: endData } = await supabase.from('recipe_endorsements').select(ENDORSEMENT_SELECT).eq('recipe_id', r.id).order('created_at')
   const endorsements = (endData ?? []) as unknown as Endorsement[]
   const canEndorse = !!profile?.expert_title && published && r.author_id !== user?.id && !endorsements.some((e) => e.expert_id === user?.id)
@@ -485,7 +489,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           ) : (
             <>
               <h2>Thành phần</h2>
-              <BatchCalculator slug={r.slug} phases={calcPhases} defaultBatch={r.default_batch_g} prices={myPrices} />
+              <BatchCalculator slug={r.slug} phases={calcPhases} defaultBatch={r.default_batch_g} prices={myPrices} community={communityPrices} />
               {r.contains_water && r.ph_min != null && r.ph_max != null && <PhHelper min={Number(r.ph_min)} max={Number(r.ph_max)} defaultBatch={r.default_batch_g} />}
 
               <h2>Cách làm</h2>

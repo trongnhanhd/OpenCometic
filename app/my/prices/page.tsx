@@ -3,6 +3,7 @@ import Icon from '@/components/Icon'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
+import { PRICE_STAT_SELECT, cheapestByIngredient, per100g, type PriceStat } from '@/lib/suppliers'
 import { deletePrice, savePrice } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -22,6 +23,17 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
   ])
   const rows = (data ?? []) as unknown as Row[]
   const ings = (ingData ?? []) as { id: string; name_vi: string }[]
+  const { data: commData } = rows.length
+    ? await supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', rows.map((r) => r.ingredient_id))
+    : { data: [] }
+  const community = cheapestByIngredient((commData ?? []) as PriceStat[])
+  const compare = (r: Row) => {
+    const c = community.get(r.ingredient_id)
+    if (!c || !c.vndPerG) return null
+    const diff = Math.round(((r.price_vnd / r.pack_g) / c.vndPerG - 1) * 100)
+    return { c, diff }
+  }
+  const pricier = rows.filter((r) => (compare(r)?.diff ?? 0) >= 15)
   const preset = sp.ing && ings.some((i) => i.id === sp.ing) ? sp.ing : ''
 
   return (
@@ -38,12 +50,24 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
 
       <div className="layout-side">
       <div>
+      {pricier.length > 0 && (
+        <div className="status-card mb-m">
+          <Icon name="payments" />
+          <p className="m-0">
+            Có {pricier.length} nguyên liệu bạn đang mua đắt hơn giá cộng đồng từ 15% trở lên:{' '}
+            {pricier.map((r, i) => (
+              <span key={r.ingredient_id}>{i > 0 && ', '}<Link href={`/ingredients/${r.ingredient_id}#noi-mua`}>{r.ingredient?.name_vi ?? r.ingredient_id}</Link></span>
+            ))}
+            . Xem nơi bán rẻ hơn trên trang nguyên liệu.
+          </p>
+        </div>
+      )}
       <div className="section-head"><h2>Đã ghi</h2><span className="count-pill">{rows.length}</span></div>
       {rows.length === 0 ? (
         <div className="empty-state"><Icon name="payments" /><p>Chưa có giá nào. Thêm giá ở khung bên để trang công thức ước tính chi phí mẻ.</p></div>
       ) : (
         <div className="table-wrap data-table"><table>
-          <thead><tr><th>Nguyên liệu</th><th className="num">Giá gói</th><th className="num">Gói</th><th className="num">Mỗi gam</th><th>Nơi mua</th><th><span className="sr-only">Thao tác</span></th></tr></thead>
+          <thead><tr><th>Nguyên liệu</th><th className="num">Giá gói</th><th className="num">Gói</th><th className="num">Mỗi gam</th><th className="num">Rẻ nhất cộng đồng</th><th>Nơi mua</th><th><span className="sr-only">Thao tác</span></th></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.ingredient_id}>
@@ -51,7 +75,22 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
                 <td className="num">{vnd(r.price_vnd)}</td>
                 <td className="num">{Number(r.pack_g).toLocaleString('vi-VN')} g</td>
                 <td className="num"><strong>{(r.price_vnd / r.pack_g).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} đ</strong></td>
-                <td className="small">{r.supplier ?? ''}</td>
+                <td className="num">
+                  {(() => {
+                    const k = compare(r)
+                    if (!k) return <span className="muted">—</span>
+                    return (
+                      <>
+                        <Link className="mono" href={`/ingredients/${r.ingredient_id}#noi-mua`}>{per100g(k.c.vndPerG)}</Link>
+                        <span className="small muted"> / 100 g</span>
+                        <div className={`row-sub${k.diff >= 15 ? ' price-up' : k.diff <= -5 ? ' price-down' : ''}`}>
+                          {k.diff > 0 ? `bạn mua đắt hơn ${k.diff}%` : k.diff < 0 ? `bạn mua rẻ hơn ${-k.diff}%` : 'ngang giá'}
+                        </div>
+                      </>
+                    )
+                  })()}
+                </td>
+                <td className="small supplier-cell">{r.supplier ?? ''}</td>
                 <td className="right">
                   <form action={deletePrice}>
                     <input type="hidden" name="ingredient_id" value={r.ingredient_id} />
