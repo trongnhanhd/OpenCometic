@@ -77,12 +77,12 @@ export function MatchList({ groups, rows, labQuery }: { groups: { code: string; 
             {list.length === 0 && <p className="small muted">Mọi nguyên liệu nhóm này đều nên tránh với hồ sơ của bạn.</p>}
             <ul className="match-list">
               {list.map((r) => (
-                <li key={r.id} className={`tier-${r.tier}`}>
+                <li key={r.id} className={`mtier-${r.tier}`}>
                   <input type="checkbox" checked={picked.has(r.id)} onChange={() => toggle(r.id)} aria-label={`Chọn ${r.name}`} disabled={r.tier === 'avoid'} />
                   <div className="match-main">
                     <div className="row match-head">
                       <Link href={`/ingredients/${r.id}`} className="match-name">{r.name}</Link>
-                      <span className={`match-tier tier-${r.tier}`}><span aria-hidden="true">{r.tierIcon}</span> {r.tierLabel}</span>
+                      <span className={`match-tier mtier-${r.tier}`}><span aria-hidden="true">{r.tierIcon}</span> {r.tierLabel}</span>
                       {r.concerns.length > 0 && <span className="tiny chip">giúp {r.concerns.join(', ')}</span>}
                     </div>
                     <div className="tiny muted">{r.inci} · thường dùng {r.range} · chấm ở {vn(r.usePct)}%</div>

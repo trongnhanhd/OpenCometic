@@ -97,7 +97,7 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
         </section>
         <div className="kit-stats match-stats">
           {(['top', 'good', 'maybe', 'avoid'] as const).map((t) => (
-            <div key={t} className={`card stat-box tier-${t}`}><span className="small muted"><span aria-hidden="true">{TIER[t].icon}</span> {TIER[t].label}</span><strong className="mono">{count(t)}</strong></div>
+            <div key={t} className={`card stat-box mtier-${t}`}><span className="small muted"><span aria-hidden="true">{TIER[t].icon}</span> {TIER[t].label}</span><strong className="mono">{count(t)}</strong></div>
           ))}
         </div>
       </div>
