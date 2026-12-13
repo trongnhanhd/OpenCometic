@@ -4,14 +4,52 @@ import { CATEGORY, DIFFICULTY, PRODUCT_TYPE, SKIN_TYPE, label } from '@/lib/labe
 import { verdictClass } from '@/lib/skin'
 import { REGIONS, REGION_CODES, regionName } from '@/lib/legal'
 import { plainPattern } from '@/lib/search'
-import Icon from '@/components/Icon'
+import Icon, { type IconName } from '@/components/Icon'
+import ProTab from '@/components/recipes/ProTab'
+import TopTab from '@/components/recipes/TopTab'
+import ExclusiveTab from '@/components/recipes/ExclusiveTab'
 
 export const dynamic = 'force-dynamic'
 
-type Search = { q?: string; category?: string; tag?: string; difficulty?: string; kv?: string; da?: string }
+type Search = { q?: string; category?: string; tag?: string; difficulty?: string; kv?: string; da?: string; tab?: string; hs?: string }
+
+/** Bốn phần của trang công thức, chuyển bằng ?tab= */
+const TABS: { key: string; label: string; icon: IconName; pro?: boolean; title: string }[] = [
+  { key: '', label: 'Thư viện mở', icon: 'science', title: 'Thư viện công thức mỹ phẩm mở' },
+  { key: 'pro', label: 'Công thức Pro', icon: 'auto_awesome', pro: true, title: 'Công thức Pro' },
+  { key: 'xep-hang', label: 'Xếp hạng', icon: 'monitoring', title: 'Xếp hạng công thức' },
+  { key: 'doc-quyen', label: 'Đặt độc quyền', icon: 'face', pro: true, title: 'Đặt công thức độc quyền' },
+]
+const tabOf = (t?: string) => TABS.find((x) => x.key === (t ?? '')) ?? TABS[0]
+
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Search> }) {
+  const t = tabOf((await searchParams).tab)
+  return t.key ? { title: t.title } : {}
+}
 
 export default async function Home({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams
+  const tab = tabOf(sp.tab)
+  return (
+    <>
+      <header className="page-head hub-head">
+        <h1>Công thức</h1>
+        <p className="lead">Thư viện mở của cộng đồng (CC BY-SA 4.0), công thức Pro do ban biên tập soạn, bảng xếp hạng và công thức thiết kế riêng theo làn da.</p>
+      </header>
+      <nav className="hub-tabs" aria-label="Phần của trang công thức">
+        {TABS.map((t) => (
+          <Link key={t.key} href={t.key ? `/?tab=${t.key}` : '/'} className={t.key === tab.key ? 'active' : undefined} aria-current={t.key === tab.key ? 'page' : undefined}>
+            <Icon name={t.icon} /> {t.label}{t.pro && <span className="mega-pro" title="Gói Pro"> ✦</span>}
+          </Link>
+        ))}
+      </nav>
+      {tab.key === 'pro' ? <ProTab /> : tab.key === 'xep-hang' ? <TopTab /> : tab.key === 'doc-quyen' ? <ExclusiveTab hs={sp.hs} /> : <Library sp={sp} />}
+    </>
+  )
+}
+
+async function Library({ sp }: { sp: Search }) {
+
   const { supabase, isStaff } = await getViewer()
 
   let query = supabase
@@ -62,15 +100,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
   }
 
   return (
-    <div className="layout-side">
-      <div>
-        <header className="page-head">
-          <h1>Thư viện công thức mỹ phẩm mở</h1>
-          <p className="lead">
-            Xem, nhân bản và tự làm công thức do cộng đồng đóng góp. Mọi công thức đều kèm cảnh báo an toàn do điều hành viên kiểm duyệt
-            và được chia sẻ theo giấy phép CC BY-SA 4.0.
-          </p>
-        </header>
+    <div>
 
         <form className="filter-panel" method="get">
           <div className="filter-top">
@@ -160,37 +190,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
             )
           })}
         </div>
-      </div>
-
-      <aside className="side-panel">
-        <div className="panel">
-          <div className="panel-head">
-            <span className="spark"><Icon name="spa" /></span>
-            <div>
-              <h2>Tìm theo làn da</h2>
-              <p className="small muted">Công thức chấm điểm tương thích tự động</p>
-            </div>
-          </div>
-          <div className="chips">
-            {Object.entries(SKIN_TYPE).map(([k, v]) => (
-              <Link key={k} className={`chip big${skin === k ? ' active' : ''}`} href={href({ da: k })}>{v}</Link>
-            ))}
-          </div>
-          <hr />
-          <h3>Công cụ cho người pha chế</h3>
-          <ul className="tool-list">
-            <li><Link href="/ingredients/check"><Icon name="compare_arrows" /> Kiểm tra kết hợp nguyên liệu</Link></li>
-            <li><Link href="/legal"><Icon name="verified" /> Tra cứu pháp lý và chức năng</Link></li>
-            <li><Link href="/top"><Icon name="monitoring" /> Xếp hạng công thức</Link></li>
-            <li><Link href="/guide"><Icon name="biotech" /> Hướng dẫn cho người mới</Link></li>
-          </ul>
-          <hr />
-          <p className="small muted">
-            Cần công thức biên soạn chi tiết hơn? Xem <Link href="/nang-cap">công thức Pro</Link>. Muốn công thức thiết kế riêng cho
-            làn da của bạn? Xem <Link href="/exclusive">công thức độc quyền</Link>.
-          </p>
-        </div>
-      </aside>
     </div>
   )
 }

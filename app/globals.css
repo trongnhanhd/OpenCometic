@@ -1986,3 +1986,16 @@ a.flow-step:hover { border-color: var(--accent); }
   body.nav-open .group-panel-head { display: none; }
 }
 .mega-pro { color: var(--accent); font-size: 0.8em; }
+
+/* Trang công thức: bốn phần chuyển bằng tab */
+.hub-head { margin-bottom: 0.6rem; }
+.hub-head .lead { font-size: 0.98rem; }
+.hub-tabs { display: flex; gap: 0.25rem; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin: 0 0 1rem; }
+.hub-tabs a { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.55rem 0.9rem; color: var(--muted); text-decoration: none; font-weight: 600; border-bottom: 2px solid transparent; margin-bottom: -1px; border-radius: 8px 8px 0 0; }
+.hub-tabs a .icon { font-size: 20px; }
+.hub-tabs a:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.hub-tabs a.active { color: var(--accent); border-bottom-color: var(--accent); }
+.hub-tabs a.active .icon { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+@media (max-width: 640px) { .hub-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .hub-tabs a { flex: none; padding: 0.5rem 0.7rem; } }
+.pro-std { margin-top: 1rem; }
+.pro-std > summary { cursor: pointer; font-weight: 600; color: var(--accent); margin-bottom: 0.6rem; }

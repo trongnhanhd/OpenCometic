@@ -34,11 +34,11 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     key: 'recipes', short: 'Công thức', label: 'Công thức', icon: 'science', desc: 'Tìm, làm theo, đăng và lưu công thức',
     items: [
       { key: 'library', href: '/', label: 'Thư viện công thức mở', desc: 'Tìm theo tên, nguyên liệu, loại da; máy tính mẻ, bản in, chế độ làm từng bước', access: 'open' },
-      { key: 'top', href: '/top', label: 'Xếp hạng', desc: 'Công thức được đánh giá và làm thử nhiều nhất', access: 'open' },
+      { key: 'top', href: '/?tab=xep-hang', label: 'Xếp hạng', desc: 'Công thức được đánh giá và làm thử nhiều nhất', access: 'open' },
       { key: 'new', href: '/recipes/new', label: 'Đăng công thức', desc: 'Soạn, kiểm tra an toàn tự động, gửi duyệt; nhân bản và cải tiến phiên bản', access: 'member', hideInMenu: true },
       { key: 'saved', href: '/my/collections', label: 'Bộ sưu tập và yêu thích', desc: 'Lưu công thức, gom thành bộ sưu tập chia sẻ được', access: 'member', hideInMenu: true },
-      { key: 'premium_recipes', href: '/nang-cap', label: 'Công thức Pro', desc: 'Công thức do ban biên tập soạn theo 13 tiêu chuẩn', access: 'premium', free: 'Xem tên, công dụng, nhãn INCI, cảnh báo' , premium: 'Xem đủ tỷ lệ, quy trình, bản in, file tải' },
-      { key: 'exclusive', href: '/exclusive', label: 'Công thức độc quyền', desc: 'Đặt công thức thiết kế riêng theo hồ sơ da', access: 'premium' },
+      { key: 'premium_recipes', href: '/?tab=pro', label: 'Công thức Pro', desc: 'Công thức do ban biên tập soạn theo 13 tiêu chuẩn', access: 'premium', free: 'Xem tên, công dụng, nhãn INCI, cảnh báo' , premium: 'Xem đủ tỷ lệ, quy trình, bản in, file tải' },
+      { key: 'exclusive', href: '/?tab=doc-quyen', label: 'Đặt công thức độc quyền', desc: 'Đặt công thức thiết kế riêng theo hồ sơ da', access: 'premium' },
     ],
   },
   {

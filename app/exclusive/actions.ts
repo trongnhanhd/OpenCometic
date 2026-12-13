@@ -18,7 +18,7 @@ export async function createRequest(form: FormData) {
   }
   if (form.get('consent') !== 'on') {
     await setFlash('err', 'Bạn cần đồng ý để chúng tôi lưu hồ sơ da phục vụ thiết kế công thức.')
-    redirect('/exclusive#dat-cong-thuc')
+    redirect('/?tab=doc-quyen#dat-cong-thuc')
   }
   const rawType = str(form, 'request_type')
   const type = rawType === 'kit' || rawType === 'product' ? rawType : 'recipe'
@@ -37,7 +37,7 @@ export async function createRequest(form: FormData) {
     await setFlash('err', type === 'kit'
       ? 'Gói công thức + nguyên liệu cần khối lượng mẻ, số bộ, tên người nhận, số điện thoại và địa chỉ giao hàng đầy đủ.'
       : 'Gói sản phẩm cần dung tích, số hũ, tên người nhận, số điện thoại và địa chỉ giao hàng đầy đủ.')
-    redirect('/exclusive#dat-cong-thuc')
+    redirect('/?tab=doc-quyen#dat-cong-thuc')
   }
   const { data, error } = await supabase
     .from('custom_requests')
@@ -60,10 +60,10 @@ export async function createRequest(form: FormData) {
     .single()
   if (error || !data) {
     await setFlash('err', error?.message ?? 'Không gửi được yêu cầu.')
-    redirect('/exclusive#dat-cong-thuc')
+    redirect('/?tab=doc-quyen#dat-cong-thuc')
   }
   await setFlash('ok', 'Đã gửi yêu cầu. Ban quản trị sẽ xem hồ sơ da và báo giá cho bạn.')
-  revalidatePath('/exclusive')
+  revalidatePath('/')
   redirect(`/exclusive/${data.id}`)
 }
 
@@ -72,7 +72,7 @@ export async function cancelRequest(form: FormData) {
   const id = str(form, 'id')
   const { error } = await supabase.rpc('update_custom_request', { p_id: id, p_action: 'cancel' })
   await setFlash(error ? 'err' : 'ok', error ? error.message : 'Đã huỷ yêu cầu.')
-  revalidatePath('/exclusive')
+  revalidatePath('/')
   redirect(`/exclusive/${id}`)
 }
 
