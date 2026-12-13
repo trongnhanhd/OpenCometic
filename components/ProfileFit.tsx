@@ -58,6 +58,9 @@ export default function ProfileFit(props: {
                 {fit.matched.length > 0 && <li className="ok-text">Hỗ trợ vấn đề da của bạn: {fit.matched.map((c) => label(CONCERN, c).toLowerCase()).join(', ')}.</li>}
                 {fit.conflicts.map((c) => <li key={c} className="error-text"><strong>{c}.</strong></li>)}
               </ul>
+              <p className="small m-xs">
+                <Link href={`/lab?recipe=${encodeURIComponent(slug)}&hs=${current.id}`}>Xem biểu đồ phân tích và thử chỉnh tỷ lệ trong phòng pha chế</Link>
+              </p>
             </>
           )}
 

@@ -1485,3 +1485,142 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .chip-toggle.on { background: var(--mint-container); color: var(--on-mint); border-color: transparent; }
 .inline-form { display: inline; }
 .watch-form { display: inline-flex; }
+
+/* ---------------------------------------------------------------------------
+   Phòng pha chế theo hồ sơ da (/lab) và biểu đồ phân tích
+   Bảng màu đã kiểm tra bằng validate_palette (sáng trên #FFFFFF, tối trên #1B211E):
+   7 màu phân loại theo thứ tự cố định, cặp phân kỳ xanh–đỏ, màu trạng thái luôn đi kèm biểu tượng và nhãn.
+   --------------------------------------------------------------------------- */
+.lab {
+  --viz-1: #257de0; --viz-2: #f47230; --viz-3: #00b894; --viz-4: #f2a600; --viz-5: #ee7fac; --viz-6: #008a17; --viz-7: #6a4ce2;
+  --viz-pos: #257de0; --viz-neg: #ec4647; --viz-soft: #b6d5f8; --viz-grid: #e7e7e7; --viz-axis: #c2c2c2; --viz-mid: #efefef;
+  --st-critical: #dc3c3d; --st-serious: #f18a59; --st-warning: #fbb315; --st-good: #0aac23;
+  --lab-label: 11rem; --lab-value: 2.4rem;
+  display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 1.25rem; align-items: start;
+}
+:is(:root[data-theme='dark'], :root.auto-dark) .lab {
+  --viz-1: #338ced; --viz-2: #e76624; --viz-3: #00a888; --viz-4: #d28e05; --viz-5: #e24d8b; --viz-6: #0aac23; --viz-7: #9887ef;
+  --viz-pos: #338ced; --viz-neg: #eb6263; --viz-soft: #24476e; --viz-grid: #303030; --viz-axis: #474747; --viz-mid: #383838;
+}
+@media (max-width: 900px) { .lab { grid-template-columns: 1fr; --lab-label: 7.5rem; } }
+.lab-form { display: grid; gap: 1rem; position: sticky; top: 1rem; }
+@media (max-width: 900px) { .lab-form { position: static; } }
+.lab-card { margin: 0; display: grid; gap: 0.6rem; min-width: 0; }
+.lab-card legend { font-weight: 700; font-family: var(--font-display); font-size: 1.1rem; padding: 0 0.3rem; }
+.lab-card select, .lab-card input:not([type='checkbox']) { width: 100%; }
+.lab-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.lab-more summary { cursor: pointer; color: var(--accent); }
+.lab-more > * + * { margin-top: 0.5rem; }
+.chip-picks { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.chip-picks .chip { cursor: pointer; display: inline-flex; gap: 0.3rem; align-items: center; }
+.chip-picks .chip.on { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.chip-picks input { margin: 0; accent-color: var(--accent); }
+.tiny { font-size: 0.75rem; }
+.lab-rows { width: 100%; border-collapse: collapse; }
+.lab-rows th { text-align: left; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+.lab-rows td { padding: 0.2rem 0.2rem 0.2rem 0; vertical-align: top; }
+.lab-rows .num { text-align: right; width: 5.5rem; }
+.lab-rows input.pct { width: 5rem; text-align: right; font-variant-numeric: tabular-nums; }
+.lab-rows .icon-btn { font-size: 1.2rem; line-height: 1; padding: 0.3rem 0.5rem; background: none; border: 0; color: var(--muted); cursor: pointer; }
+.total-meter { position: relative; display: grid; place-items: center; height: 1.6rem; border-radius: var(--radius-sm); background: var(--surface-low); border: 1px solid var(--line); overflow: hidden; }
+.total-meter span { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--viz-1) 30%, transparent); }
+.total-meter.ok span { background: color-mix(in srgb, var(--st-good) 35%, transparent); }
+.total-meter.over span { background: color-mix(in srgb, var(--st-critical) 30%, transparent); }
+.total-meter strong { position: relative; line-height: 1; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.lab-results { display: grid; gap: 1rem; min-width: 0; }
+.lab-results .card { margin: 0; }
+.lab-hero { display: flex; gap: 1rem; align-items: center; }
+.lab-hero .fit-big { font-size: 3.2rem; line-height: 1; }
+.lab-steps { margin: 0.75rem 0 0; padding-left: 1.2rem; }
+.lab-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1rem; }
+
+/* Cảnh báo: màu trạng thái + biểu tượng + nhãn */
+.lab-warnings ul { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; gap: 0.6rem; }
+.sev { display: grid; grid-template-columns: 1.6rem 1fr; gap: 0.6rem; padding: 0.55rem 0.7rem; border-radius: var(--radius-sm); border-left: 4px solid var(--sev); background: color-mix(in srgb, var(--sev) 8%, var(--card)); }
+.sev-critical { --sev: var(--st-critical); } .sev-serious { --sev: var(--st-serious); } .sev-warning { --sev: var(--st-warning); } .sev-info { --sev: var(--viz-1); }
+.sev-icon { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--sev); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 0.8rem; }
+.sev-warning .sev-icon { color: #0b0b0b; }
+.sev-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; color: var(--muted); margin-right: 0.25rem; }
+.sev-fix { margin-top: 0.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+/* Khung biểu đồ */
+.viz { position: relative; min-width: 0; }
+.viz-title { margin: 0; font-size: 1.05rem; }
+.viz-sub { margin: 0.2rem 0 0.5rem; font-size: 0.85rem; color: var(--muted); }
+.viz-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; }
+.viz-legend > span { display: inline-flex; align-items: center; gap: 0.3rem; }
+.viz-swatch { width: 0.8rem; height: 0.8rem; border-radius: 3px; display: inline-block; background: var(--viz-1); }
+.viz-swatch.pos { background: var(--viz-pos); } .viz-swatch.neg { background: var(--viz-neg); }
+.viz-swatch.band { background: var(--viz-soft); } .viz-swatch.dot { border-radius: 50%; background: var(--viz-1); }
+.viz-swatch.limit { width: 3px; background: var(--viz-neg); border-radius: 0; height: 0.9rem; }
+.viz-swatch.window { background: color-mix(in srgb, var(--st-good) 22%, transparent); border: 1px dashed var(--st-good); }
+.viz-swatch.ph { width: 2px; border-radius: 0; height: 0.9rem; background: var(--ink); }
+.viz-plot { position: relative; }
+.viz-plot [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.viz-tip { position: absolute; z-index: 5; transform: translate(-50%, calc(-100% - 10px)); pointer-events: none; background: var(--card); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-pop); border-radius: var(--radius-sm); padding: 0.45rem 0.6rem; font-size: 0.8rem; max-width: 280px; width: max-content; }
+.viz-table { margin-top: 0.5rem; font-size: 0.85rem; }
+.viz-table summary { cursor: pointer; color: var(--accent); }
+.viz-table table { margin-top: 0.4rem; }
+.viz-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 0.6rem; }
+.viz-tabs button { font: inherit; font-size: 0.8rem; padding: 0.2rem 0.6rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.viz-tabs button.on { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+/* Cột ngang */
+.hbars { position: relative; display: grid; gap: 4px; padding-top: 1.1rem; }
+.hbars.compact { padding-top: 0; }
+.hbar-row, .dbar-row, .bullet-row, .ph-row { display: grid; grid-template-columns: var(--lab-label) 1fr var(--lab-value); gap: 0.5rem; align-items: center; min-height: 1.6rem; cursor: default; }
+.hbar-label, .dbar-label, .bullet-label, .ph-label { font-size: 0.82rem; overflow: hidden; text-overflow: ellipsis; }
+.hbar-track { position: relative; height: 12px; }
+.hbar-fill { position: absolute; inset: 0 auto 0 0; background: var(--viz-soft); border-radius: 0 4px 4px 0; }
+.hbar-row.is-mine .hbar-fill, .hbars.compact .hbar-fill { background: var(--viz-1); }
+.hbar-row.is-mine .hbar-label { font-weight: 700; }
+.hbar-value, .hbar-value.fit-verdict, .dbar-value, .bullet-value { grid-column: auto; font-size: 0.82rem; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.hbars-rule { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--viz-axis); pointer-events: none; }
+.hbars-rule span { position: absolute; top: 0; left: 0; transform: translateX(-50%); font-size: 0.7rem; color: var(--muted); }
+.need { color: var(--viz-2); font-weight: 700; }
+
+/* Cột phân kỳ */
+.dbars { display: grid; gap: 4px; }
+.dbar-row { grid-template-columns: var(--lab-label) 1fr 2.6rem; }
+.dbar-track { position: relative; height: 12px; }
+.dbar-axis { position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px solid var(--viz-axis); }
+.dbar-fill { position: absolute; top: 0; bottom: 0; }
+.dbar-fill.pos { background: var(--viz-pos); border-radius: 0 4px 4px 0; }
+.dbar-fill.neg { background: var(--viz-neg); border-radius: 4px 0 0 4px; }
+
+/* Liều hoạt chất */
+.bullets { display: grid; gap: 0.6rem; }
+.bullet-row { grid-template-columns: var(--lab-label) 1fr 3.4rem; align-items: start; }
+.bullet-label { white-space: normal; }
+.bullet-status { display: block; font-size: 0.72rem; color: var(--muted); }
+.bullet-status.st-over_limit { color: var(--danger); font-weight: 700; }
+.bullet-status.st-above { color: var(--warn); font-weight: 600; }
+.bullet-track { position: relative; height: 14px; margin: 0.25rem 0 1rem; background: var(--viz-mid); border-radius: 4px; }
+.bullet-band { position: absolute; top: 0; bottom: 0; background: var(--viz-soft); }
+.bullet-limit { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 3px solid var(--viz-neg); transform: translateX(-1.5px); }
+.bullet-dot { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--viz-1); box-shadow: 0 0 0 2px var(--card); transform: translate(-50%, -50%); }
+.bullet-ticks { position: absolute; left: 0; right: 0; top: 100%; display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+
+/* Cửa sổ pH */
+.phchart { --lab-value: 0px; }
+.ph-plot { position: relative; display: grid; gap: 4px; padding-top: 1.2rem; }
+.ph-row { grid-template-columns: var(--lab-label) 1fr; }
+.ph-track { position: relative; height: 12px; background: var(--viz-mid); border-radius: 4px; }
+.ph-band { position: absolute; top: 0; bottom: 0; background: var(--viz-1); border-radius: 4px; }
+.ph-band.off { background: repeating-linear-gradient(135deg, var(--viz-soft) 0 4px, transparent 4px 7px); border: 1px solid var(--viz-1); }
+.ph-overlay { position: absolute; z-index: 1; top: 0; bottom: 0; left: calc(var(--lab-label) + 0.5rem); right: 0; pointer-events: none; }
+.ph-window, .ph-line { position: absolute; top: 0; bottom: 0; }
+.ph-window { background: color-mix(in srgb, var(--st-good) 14%, transparent); border-left: 1px dashed var(--st-good); border-right: 1px dashed var(--st-good); }
+.ph-line { width: 0; border-left: 2px solid var(--ink); z-index: 1; }
+.ph-line span { position: absolute; top: 0; left: 4px; font-size: 0.7rem; font-weight: 700; white-space: nowrap; }
+.ph-axis { display: grid; grid-template-columns: var(--lab-label) 1fr; gap: 0.5rem; margin-top: 0.2rem; }
+.ph-ticks { position: relative; height: 1rem; border-top: 1px solid var(--viz-axis); }
+.ph-ticks span { position: absolute; transform: translateX(-50%); font-size: 0.7rem; color: var(--muted); }
+
+/* Cột chồng 100% */
+.stack { display: flex; gap: 2px; height: 2.2rem; border-radius: 4px; overflow: hidden; }
+.stack-seg { display: grid; place-items: center; min-width: 3px; background: var(--viz-1); color: #fff; font-size: 0.78rem; font-weight: 700; cursor: default; }
+.g-base { background: var(--viz-1) !important; } .g-humectant { background: var(--viz-2) !important; } .g-oil { background: var(--viz-3) !important; }
+.g-structure { background: var(--viz-4) !important; color: #0b0b0b; } .g-active { background: var(--viz-5) !important; } .g-preserve { background: var(--viz-6) !important; }
+.g-other { background: var(--viz-7) !important; }
+@media (forced-colors: active) { .hbar-fill, .dbar-fill, .stack-seg, .ph-band, .bullet-dot { forced-color-adjust: none; border: 1px solid CanvasText; } }
