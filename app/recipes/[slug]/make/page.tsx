@@ -31,6 +31,7 @@ export default async function MakePage({ params, searchParams }: { params: Promi
   }
   const batch = Number(b) > 0 && Number(b) <= 100000 ? Number(b) : Number(r.default_batch_g)
   const flow = buildFlow(r)
+  const owned = user ? ((await supabase.from('user_equipment').select('equipment_id')).data ?? []).map((x) => x.equipment_id as string) : []
   const phases = r.phases.map((p, i) => ({
     code: p.code,
     name: p.name_vi,
@@ -61,6 +62,10 @@ export default async function MakePage({ params, searchParams }: { params: Promi
           steps={r.steps}
           equipment={r.equipment.map((e) => ({ id: e.id, name: e.name_vi, note: e.note }))}
           containsWater={r.contains_water}
+          owned={owned}
+          recipeId={r.id}
+          canLog={!!user && r.status === 'published'}
+          phRange={flow.ph}
         />
       )}
     </>
