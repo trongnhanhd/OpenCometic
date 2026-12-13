@@ -91,6 +91,10 @@ export default async function PantryPage() {
                         ) : <span className="muted">—</span>}
                       </td>
                       <td className="price-actions right">
+                        <div className="price-actions-inner">
+                        {(r.amount_g == null || Number(r.amount_g) >= 5) && (r.left == null || r.left >= 0) && (
+                          <Link className="btn secondary pill small-btn" href={`/sharing?post=${encodeURIComponent(r.ingredient_id)}#dang-tin`}>Chia lẻ</Link>
+                        )}
                         <details className="price-pop">
                           <summary className="btn secondary pill small-btn" aria-label={`Sửa ${r.name}`}>Sửa</summary>
                           <form action={updatePantryItem} className="card pop-form price-form">
@@ -104,6 +108,7 @@ export default async function PantryPage() {
                             <button className="btn pill small-btn" type="submit">Lưu</button>
                           </form>
                         </details>
+                        </div>
                       </td>
                     </tr>
                   ))}

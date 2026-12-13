@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { OFFER_KIND, fmtAmount, loadProvinces, myArea, offerPrice } from '@/lib/sharing'
 import { formatVnd } from '@/lib/labels'
 import { PRICE_STAT_SELECT, fmtDay, fmtGram, per100g, type PriceStat } from '@/lib/suppliers'
 import Icon from '@/components/Icon'
@@ -103,15 +104,23 @@ export default async function IngredientPage({ params }: { params: Promise<Param
   const traits = (traitRow ?? null) as { traits: string[]; comedogenic: number | null } | null
   const guide = (guideData ?? null) as Guide | null
   const ranges = (rangeData ?? []) as Range[]
-  const [{ data: sellerRows }, { data: priceStatRows }] = await Promise.all([
-    supabase.from('supplier_ingredients').select('supplier:suppliers(id, name, city, ships_nationwide, status)').eq('ingredient_id', id).limit(50),
+  const [{ data: sellerRows }, { data: priceStatRows }, { data: offerRows }, provinces, area] = await Promise.all([
+    supabase.from('supplier_ingredients').select('supplier:suppliers(id, name, city, province, ships_nationwide, status)').eq('ingredient_id', id).limit(50),
     supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).eq('ingredient_id', id),
+    supabase.from('ingredient_offers').select('id, kind, amount_g, price_vnd, province, area, status, created_at').eq('ingredient_id', id).eq('status', 'open').order('created_at', { ascending: false }).limit(30),
+    loadProvinces(supabase),
+    myArea(supabase, user?.id),
   ])
+  const provName = new Map(provinces.map((p) => [p.code, p.name_vi]))
+  const offers = ((offerRows ?? []) as { id: number; kind: string; amount_g: number; price_vnd: number | null; province: string; area: string | null }[])
+    .sort((a, b) => Number(b.province === area) - Number(a.province === area))
   const priceOf = new Map(((priceStatRows ?? []) as PriceStat[]).map((x) => [x.supplier_id, x]))
-  const sellers = ((sellerRows ?? []) as unknown as { supplier: { id: number; name: string; city: string | null; ships_nationwide: boolean; status: string } | null }[])
+  const sellers = ((sellerRows ?? []) as unknown as { supplier: { id: number; name: string; city: string | null; province: string | null; ships_nationwide: boolean; status: string } | null }[])
     .map((r) => r.supplier)
     .filter((x): x is NonNullable<typeof x> => !!x && x.status === 'visible')
     .sort((a, b) => {
+      const near = Number(!!area && b.province === area) - Number(!!area && a.province === area)
+      if (near) return near
       const pa = priceOf.get(a.id), pb = priceOf.get(b.id)
       if (pa && pb) return Number(pa.median_vnd_per_g) - Number(pb.median_vnd_per_g)
       if (pa || pb) return pa ? -1 : 1
@@ -379,7 +388,10 @@ export default async function IngredientPage({ params }: { params: Promise<Param
                       <tr key={x.id}>
                         <td>
                           <Link className="row-title" href={`/suppliers/${x.id}`}>{x.name}</Link>
-                          <div className="row-sub">{[x.city, x.ships_nationwide ? 'giao toàn quốc' : null].filter(Boolean).join(' · ')}</div>
+                          <div className="row-sub">
+                            {[x.province ? provName.get(x.province) : x.city, x.ships_nationwide ? 'giao toàn quốc' : null].filter(Boolean).join(' · ')}
+                            {area && x.province === area && <span className="chip mint small-chip ml-s">Gần bạn</span>}
+                          </div>
                         </td>
                         <td className="num">{st ? <><strong className="mono-num">{per100g(st.median_vnd_per_g)}</strong><div className="row-sub">{st.reports} báo giá</div></> : <Link className="small" href={`/suppliers/${x.id}#nguyen-lieu`}>Báo giá</Link>}</td>
                         <td className="num">{st ? <><span className="mono-num">{formatVnd(st.last_price_vnd)}</span><div className="row-sub">{fmtGram(st.last_pack_g)}</div></> : '–'}</td>
@@ -390,9 +402,34 @@ export default async function IngredientPage({ params }: { params: Promise<Param
                 </tbody>
               </table>
             </div>
-            <p className="small muted">Giá do thành viên báo trên trang từng cửa hàng, tính trung vị trong 12 tháng qua.</p>
+            <p className="small muted">Giá do thành viên báo trên trang từng cửa hàng, tính trung vị trong 12 tháng qua.{area ? ' Cửa hàng ở khu vực của bạn xếp trước.' : ''}</p>
           </>
         )}
+        <div className="share-block">
+          <div className="section-head"><h3 className="m-0">Thành viên chia lẻ</h3>{offers.length > 0 && <span className="count-pill">{offers.length} tin</span>}</div>
+          {offers.length === 0 ? (
+            <p className="small muted">
+              Chưa ai chia lẻ nguyên liệu này. Bạn có phần dư? <Link href={`/sharing?post=${encodeURIComponent(id)}#dang-tin`}>Đăng tin chia lẻ</Link> cho người ở gần.
+            </p>
+          ) : (
+            <>
+              <ul className="share-list">
+                {offers.slice(0, 6).map((o) => (
+                  <li key={o.id}>
+                    <Link href={`/sharing/${o.id}`}>
+                      <span className={`chip kind-${o.kind}`}>{OFFER_KIND[o.kind]}</span>
+                      <strong className="mono">{fmtAmount(o.amount_g)}</strong>
+                      <span className="mono">{offerPrice(o)}</span>
+                      <span className="small muted">{provName.get(o.province)}{o.area ? ` · ${o.area}` : ''}</span>
+                      {area && o.province === area && <span className="chip mint small-chip">Gần bạn</span>}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="small"><Link href={`/sharing?ing=${encodeURIComponent(id)}&tinh=all`}>Xem tất cả tin chia lẻ</Link> · <Link href={`/sharing?post=${encodeURIComponent(id)}#dang-tin`}>Đăng tin của bạn</Link></p>
+            </>
+          )}
+        </div>
       </section>
 
       <section id="danh-gia">

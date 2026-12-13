@@ -29,6 +29,7 @@ export async function submitSupplier(form: FormData) {
     name: str(form, 'name').slice(0, 120),
     url: url || null,
     city: str(form, 'city').slice(0, 60) || null,
+    province: /^[a-z-]{2,40}$/.test(str(form, 'province')) ? str(form, 'province') : null,
     ships_nationwide: form.get('ships_nationwide') === 'on',
     description: str(form, 'description').slice(0, 1000) || null,
   }).select('id').single()
