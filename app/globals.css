@@ -1457,3 +1457,7 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .gb-bar > span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
 .gb-bar.big { height: 0.8rem; margin-bottom: 0.5rem; }
 .gb-progress { margin-bottom: 1rem; }
+.gb-card .offer-facts > * { white-space: nowrap; }
+.gb-card .offer-facts strong { font-size: 1rem; }
+.hero-stats dd small.gb-save { display: block; font-family: inherit; font-size: 0.72rem; color: var(--accent); }
+.gb-save-btn { justify-self: start; align-self: end; width: auto; }

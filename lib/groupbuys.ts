@@ -31,7 +31,7 @@ export type GroupBuy = {
   organizer: { display_name: string } | null
 }
 export const GB_SELECT =
-  'id, user_id, ingredient_id, supplier_id, pack_g, pack_price_vnd, shipping_vnd, organizer_g, min_join_g, province, area, deadline, note, status, hidden_reason, created_at, ingredient:ingredients(name_vi, inci_name), supplier:suppliers(id, name, url), organizer:profiles(display_name)'
+  'id, user_id, ingredient_id, supplier_id, pack_g, pack_price_vnd, shipping_vnd, organizer_g, min_join_g, province, area, deadline, note, status, hidden_reason, created_at, ingredient:ingredients(name_vi, inci_name), supplier:suppliers(id, name, url), organizer:profiles!group_buys_user_id_fkey(display_name)'
 
 export type GroupBuyJoin = {
   group_buy_id: number

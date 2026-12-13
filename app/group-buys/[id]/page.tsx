@@ -85,7 +85,7 @@ export default async function GroupBuyPage({ params }: { params: Promise<{ id: s
         <dl className="hero-stats">
           <div><dt>Giá gói</dt><dd className="mono-num">{formatVnd(g.pack_price_vnd)}</dd></div>
           <div><dt>Phí gửi</dt><dd className="mono-num">{g.shipping_vnd ? formatVnd(g.shipping_vnd) : '0 đ'}</dd></div>
-          <div><dt>Mỗi 100 g (gồm phí)</dt><dd className="mono-num">{per100g(perG)}{saving ? <small> rẻ hơn {saving}%</small> : null}</dd></div>
+          <div><dt>Mỗi 100 g (gồm phí)</dt><dd className="mono-num">{per100g(perG)}{saving ? <small className="gb-save">rẻ hơn mua lẻ {saving}%</small> : null}</dd></div>
           <div><dt>Hạn chốt</dt><dd className="small-dd">{gbDay(g.deadline)}</dd></div>
         </dl>
 
@@ -131,7 +131,7 @@ export default async function GroupBuyPage({ params }: { params: Promise<{ id: s
                     <input type="hidden" name="id" value={g.id} />
                     <label className="field"><span>Đổi số gam</span><input name="amount_g" inputMode="decimal" defaultValue={String(Number(mine.amount_g))} /></label>
                     <label className="field"><span>Liên hệ</span><input name="contact" maxLength={120} defaultValue={mine.contact ?? ''} /></label>
-                    <button className="btn secondary pill small-btn" type="submit">Lưu</button>
+                    <button className="btn secondary pill small-btn gb-save-btn" type="submit">Lưu</button>
                   </form>
                   <form action={leaveGroupBuy} className="mt-s">
                     <input type="hidden" name="id" value={g.id} />
@@ -194,7 +194,7 @@ export default async function GroupBuyPage({ params }: { params: Promise<{ id: s
                 <label className="field"><span>Hạn chốt</span><input type="date" name="deadline" defaultValue={g.deadline} /></label>
                 <label className="field"><span>Khu vực</span><input name="area" maxLength={80} defaultValue={g.area ?? ''} /></label>
                 <label className="field"><span>Ghi chú</span><textarea name="note" rows={3} maxLength={800} defaultValue={g.note ?? ''} /></label>
-                <button className="btn secondary pill small-btn" type="submit">Lưu</button>
+                <button className="btn secondary pill small-btn gb-save-btn" type="submit">Lưu</button>
               </form>
             )}
             {joins.length === 0 && (

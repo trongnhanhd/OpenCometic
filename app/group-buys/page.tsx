@@ -128,7 +128,7 @@ export default async function GroupBuysPage({ searchParams }: { searchParams: Pr
                 const pct = Math.min(100, Math.round((joinedG / Number(g.pack_g)) * 100))
                 const left = gbLeft(g, joinedG)
                 return (
-                  <li key={g.id} className="card offer-card">
+                  <li key={g.id} className="card offer-card gb-card">
                     <div className="offer-top">
                       <span className={`chip${GB_STATUS_TONE[g.status] ?? ''}`}>{GB_STATUS[g.status]}</span>
                       <span className="small muted">{provName.get(g.province)}{g.area ? ` · ${g.area}` : ''}</span>
