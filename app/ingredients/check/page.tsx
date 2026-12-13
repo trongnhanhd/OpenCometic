@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Icon from '@/components/Icon'
 import { getViewer } from '@/lib/supabase/server'
 import { fnLabel } from '@/lib/ingredients'
 import { pairings, phWindow, structureNotes, type CompatGuide, type CompatIng } from '@/lib/compat'
@@ -52,47 +53,45 @@ export default async function CheckPage({ searchParams }: { searchParams: Promis
   const href = (list: string[]) => `/ingredients/check?${list.map((x) => `i=${x}`).join('&')}`
 
   return (
-    <article>
-      <p><Link href="/ingredients">← Nguyên liệu</Link></p>
+    <>
+      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/ingredients">Nguyên liệu</Link><span aria-hidden="true">/</span><span>Kiểm tra kết hợp</span></nav>
+      <header className="page-head">
       <h1>Kiểm tra kết hợp nguyên liệu</h1>
-      <p className="muted">
+      <p className="lead">
         Chọn các nguyên liệu bạn định dùng chung (tối đa 20). Công cụ kiểm tra cấu trúc công thức và giới hạn pháp lý cho mọi người;
         khoảng pH chung, cặp nên dùng cùng, điều cần tránh và nồng độ theo tác dụng dành cho thành viên premium.
         Đây là gợi ý ban đầu, không thay cho thử nghiệm độ ổn định và thử thách vi sinh.
       </p>
+      </header>
 
-      <form method="get" className="card stack">
-        <label>
-          Nguyên liệu (giữ Ctrl / ⌘ để chọn nhiều)
-          <select name="i" multiple size={12} defaultValue={ids}>
-            {all.map((i) => <option key={i.id} value={i.id}>{i.name_vi}{i.functions[0] ? ` · ${fnLabel(i.functions[0])}` : ''}</option>)}
-          </select>
-        </label>
-        <div className="row-actions">
-          <button className="btn" type="submit">Kiểm tra</button>
-          {ids.length > 0 && <Link className="btn secondary" href="/ingredients/check">Chọn lại</Link>}
-        </div>
-      </form>
+      <div className="layout-side check-layout">
+      <div className="check-results">
+      {chosen.length === 0 && (
+        <div className="empty-state"><Icon name="compare_arrows" /><p>Chọn ít nhất một nguyên liệu ở khung bên để xem kết quả kiểm tra.</p></div>
+      )}
 
       {chosen.length > 0 && (
         <>
-          <h2>Đã chọn ({chosen.length})</h2>
-          <ul className="chips">
+          <div className="section-head"><h2>Đã chọn</h2><span className="count-pill">{chosen.length}</span></div>
+          <ul className="chips ing-chips">
             {chosen.map((i) => (
-              <li key={i.id} className="chip">
+              <li key={i.id} className="chip big">
                 <Link href={`/ingredients/${i.id}`}>{i.name_vi}</Link>{' '}
-                <Link href={href(ids.filter((x) => x !== i.id))} aria-label={`Bỏ ${i.name_vi}`}>×</Link>
+                <Link className="chip-x" href={href(ids.filter((x) => x !== i.id))} aria-label={`Bỏ ${i.name_vi}`}>×</Link>
               </li>
             ))}
           </ul>
 
-          <h2>Cấu trúc công thức</h2>
+          <section className="card panel check-card">
+          <h2 className="aside-title"><Icon name="science" /> Cấu trúc công thức</h2>
           {notes.length === 0 ? <p className="ok">Không thấy thiếu thành phần cấu trúc nào.</p> : (
-            <ul>{notes.map((n) => <li key={n.text} className={LEVEL[n.level]}>{n.text}</li>)}</ul>
+            <ul className="check-notes">{notes.map((n) => <li key={n.text} className={LEVEL[n.level]}>{n.text}</li>)}</ul>
           )}
+          </section>
 
-          <h2>Nồng độ</h2>
-          <table>
+          <section className="check-section">
+          <div className="section-head"><h2>Nồng độ</h2></div>
+          <div className="table-wrap data-table"><table>
             <thead><tr><th>Nguyên liệu</th><th>Thường dùng</th><th>Giới hạn pháp lý (tối đa)</th>{isPremium && <th>Theo tác dụng</th>}</tr></thead>
             <tbody>
               {chosen.map((i) => {
@@ -113,19 +112,22 @@ export default async function CheckPage({ searchParams }: { searchParams: Promis
                 )
               })}
             </tbody>
-          </table>
+          </table></div>
+          </section>
 
           {!isPremium ? (
-            <div className="card">
-              <p>
+            <div className="card tonal cta-strip">
+              <Icon name="auto_awesome" />
+              <p style={{ fontWeight: 400 }}>
                 <strong>Khoảng pH chung, cặp nên dùng cùng, điều cần tránh và pha thêm vào</strong> dựa trên hướng dẫn nguyên liệu của
                 ban biên tập, dành cho thành viên premium.
               </p>
-              <Link className="btn" href="/premium">Xem gói premium</Link>
+              <Link className="btn pill" href="/premium">Xem gói premium</Link>
             </div>
           ) : (
-            <>
-              <h2>Khoảng pH</h2>
+            <div className="check-premium">
+              <section className="card panel check-card">
+              <h2 className="aside-title"><Icon name="biotech" /> Khoảng pH</h2>
               {ph.kind === 'none' && <p className="muted">Chưa có nguyên liệu nào được ghi khoảng pH hiệu quả.</p>}
               {ph.kind === 'ok' && <p className="ok">Khoảng pH chung: <strong>{ph.min}–{ph.max}</strong> (từ {ph.from.map(name).join(', ')}).</p>}
               {ph.kind === 'conflict' && (
@@ -134,33 +136,34 @@ export default async function CheckPage({ searchParams }: { searchParams: Promis
                   Cân nhắc thay một trong hai, hoặc tách thành hai sản phẩm.
                 </p>
               )}
+              </section>
 
               {good.length > 0 && (
-                <>
-                  <h2>Kết hợp tốt</h2>
-                  <ul>{good.map(([a, b]) => <li key={a + b}>{name(a)} + {name(b)}</li>)}</ul>
-                </>
+                <section className="card panel check-card">
+                  <h2 className="aside-title"><Icon name="thumb_up" /> Kết hợp tốt</h2>
+                  <ul className="chips">{good.map(([a, b]) => <li key={a + b} className="chip mint">{name(a)} + {name(b)}</li>)}</ul>
+                </section>
               )}
               {suggest.size > 0 && (
-                <>
-                  <h2>Nên cân nhắc thêm</h2>
-                  <ul>
+                <section className="card panel check-card">
+                  <h2 className="aside-title"><Icon name="add_circle" /> Nên cân nhắc thêm</h2>
+                  <ul className="rules-list">
                     {[...suggest].map(([id, by]) => (
                       <li key={id}>
                         <Link href={href([...ids, id])}>{name(id)}</Link> <span className="small muted">(gợi ý từ hướng dẫn của {by.map(name).join(', ')})</span>
                       </li>
                     ))}
                   </ul>
-                </>
+                </section>
               )}
 
-              <h2>Lưu ý từng nguyên liệu</h2>
+              <div className="section-head"><h2>Lưu ý từng nguyên liệu</h2></div>
               {guides.length === 0 && <p className="muted">Chưa có hướng dẫn cho các nguyên liệu đã chọn.</p>}
-              <dl>
+              <dl className="guide-list">
                 {chosen.filter((i) => guides.some((g) => g.ingredient_id === i.id)).map((i) => {
                   const g = guides.find((x) => x.ingredient_id === i.id)!
                   return (
-                    <div key={i.id}>
+                    <div key={i.id} className="guide-item">
                       <dt><Link href={`/ingredients/${i.id}`}>{i.name_vi}</Link> <span className="small muted">· {g.role_vi}</span></dt>
                       <dd className="small">
                         {g.add_phase_vi && <div>Thêm vào: {g.add_phase_vi}</div>}
@@ -171,10 +174,28 @@ export default async function CheckPage({ searchParams }: { searchParams: Promis
                   )
                 })}
               </dl>
-            </>
+            </div>
           )}
         </>
       )}
-    </article>
+      </div>
+
+      <aside className="side-panel">
+      <form method="get" className="card panel review-form">
+        <h3 className="aside-title"><Icon name="tune" /> Chọn nguyên liệu</h3>
+        <label className="field">
+          <span>Nguyên liệu <span className="muted">(giữ Ctrl / ⌘ để chọn nhiều, tối đa 20)</span></span>
+          <select name="i" multiple size={14} defaultValue={ids} className="multi-select">
+            {all.map((i) => <option key={i.id} value={i.id}>{i.name_vi}{i.functions[0] ? ` · ${fnLabel(i.functions[0])}` : ''}</option>)}
+          </select>
+        </label>
+        <div className="manage-grid">
+          <button className="btn pill" type="submit">Kiểm tra</button>
+          {ids.length > 0 && <Link className="btn secondary pill" href="/ingredients/check">Chọn lại</Link>}
+        </div>
+      </form>
+      </aside>
+      </div>
+    </>
   )
 }

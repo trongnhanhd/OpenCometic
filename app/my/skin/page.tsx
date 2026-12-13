@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Icon from '@/components/Icon'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
@@ -48,41 +49,54 @@ export default async function SkinProfiles() {
   const canAdd = list.length < limit
 
   return (
-    <div style={{ maxWidth: 860 }}>
-      <p className="small"><Link href="/my">← Của tôi</Link></p>
+    <div className="narrow-page skin-page">
+      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Hồ sơ da</span></nav>
+      <header className="page-head">
       <h1>Hồ sơ da</h1>
-      <p>
+      <p className="lead">
         Lưu loại da, vấn đề da, dị ứng và thói quen chăm sóc để dùng lại khi đặt{' '}
         <Link href="/exclusive">công thức độc quyền</Link> hoặc khi chọn công thức phù hợp. Mỗi hồ sơ có gợi ý hoạt chất và khung công thức
         theo <Link href="/skin-research">nghiên cứu hồ sơ da</Link>. Hồ sơ da là dữ liệu riêng: chỉ bạn xem và sửa được.
       </p>
-      <p className="small muted">
-        Bạn đang dùng {list.length}/{limit} hồ sơ.{' '}
+      </header>
+      <div className="usage-meter">
+        <div className="usage-top"><strong><span className="mono-num">{list.length}/{limit}</span> hồ sơ</strong><span className="small muted">đã dùng</span></div>
+        <div className="usage-bar" aria-hidden="true"><span style={{ width: `${Math.min(100, (list.length / Math.max(1, limit)) * 100)}%` }} /></div>
+        <p className="small muted">
         {isPremium
           ? 'Tài khoản premium lưu được tới 10 hồ sơ, ví dụ cho da mặt, da đầu hoặc cho người thân.'
           : <>Tài khoản thường lưu 1 hồ sơ. <Link href="/premium#goi">Nâng cấp premium</Link> để lưu tới 10 hồ sơ (da mặt, da đầu, người thân).</>}
-      </p>
+        </p>
+      </div>
       <Flash />
 
       {list.map((p) => (
-        <details key={p.id} id={`hs-${p.id}`} className="card" open={p.is_default} style={{ marginBottom: '0.8rem' }}>
+        <details key={p.id} id={`hs-${p.id}`} className="card skin-card" open={p.is_default}>
           <summary>
-            <strong>{p.name}</strong>{p.is_default && <span className="badge" style={{ marginLeft: '0.5rem' }}>Mặc định</span>}
-            <span className="muted small"> · {label(SKIN_TYPE, p.skin_type)} · {label(SENSITIVITY, p.sensitivity)}
-              {p.concerns.length > 0 && <> · {p.concerns.map((c) => label(CONCERN, c)).join(', ')}</>}
+            <span className="skin-icon" aria-hidden="true"><Icon name="face" /></span>
+            <span className="skin-sum">
+              <strong>{p.name}{p.is_default && <span className="chip mint">Mặc định</span>}</strong>
+              <span className="chips">
+                <span className="chip">{label(SKIN_TYPE, p.skin_type)}</span>
+                <span className="chip">{label(SENSITIVITY, p.sensitivity)}</span>
+                {p.concerns.map((c) => <span key={c} className="chip">{label(CONCERN, c)}</span>)}
+              </span>
             </span>
           </summary>
-          <div style={{ marginTop: '0.6rem' }}>
-            <strong className="small">Công thức gợi ý cho hồ sơ này</strong>
+          <div className="skin-block">
+            <h3 className="aside-title"><Icon name="auto_awesome" /> Công thức gợi ý cho hồ sơ này</h3>
             {(suggestions.get(p.id) ?? []).length === 0 ? (
               <p className="muted small" style={{ margin: '0.2rem 0' }}>Chưa có công thức đã xuất bản phù hợp với hồ sơ và ưu tiên này.</p>
             ) : (
-              <ol className="small" style={{ margin: '0.3rem 0 0.4rem', paddingLeft: '1.3rem' }}>
-                {(suggestions.get(p.id) ?? []).map((x) => (
+              <ol className="rank-list">
+                {(suggestions.get(p.id) ?? []).map((x, n) => (
                   <li key={x.recipe_id}>
-                    <Link href={`/recipes/${x.slug}#loai-da`}>{x.title_vi}</Link>{x.visibility === 'premium' && <span className="muted"> (premium)</span>}{' '}
+                    <span className={`rank-no${n < 3 ? ' podium' : ''}`}>{n + 1}</span>
+                    <Link href={`/recipes/${x.slug}#loai-da`} className="rank-name">
+                      <strong>{x.title_vi}{x.visibility === 'premium' && <span className="muted"> (premium)</span>}</strong>
+                      {x.matched.length > 0 && <span className="small muted">Hỗ trợ: {x.matched.map((c) => label(CONCERN, c).toLowerCase()).join(', ')}</span>}
+                    </Link>
                     <span className={`chip ${verdictClass(x.score)}`}>{x.verdict} · {x.score}</span>
-                    {x.matched.length > 0 && <span className="muted"> · hỗ trợ: {x.matched.map((c) => label(CONCERN, c).toLowerCase()).join(', ')}</span>}
                   </li>
                 ))}
               </ol>
@@ -91,10 +105,10 @@ export default async function SkinProfiles() {
               Chấm tự động từ bảng thành phần theo loại da, độ nhạy cảm, vấn đề da và ưu tiên của hồ sơ. <Link href="/about#tuong-thich-da">Cách tính</Link>
             </p>
           </div>
-          <div className="card" style={{ marginTop: '0.6rem', background: 'var(--bg)' }}>
+          <div className="skin-block skin-plan-box">
             <SkinPlan p={p} profileId={p.id} />
           </div>
-          <dl className="meta small" style={{ marginTop: '0.6rem' }}>
+          <dl className="kv skin-kv">
             <dt>Ưu tiên</dt><dd>{p.preferences.length ? p.preferences.map((c) => label(PREFERENCE, c)).join(', ') : 'Không'}</dd>
             {p.age_group && <><dt>Độ tuổi</dt><dd>{label(AGE_GROUP, p.age_group)}</dd></>}
             {p.climate_zone && <><dt>Khí hậu</dt><dd>{label(CLIMATE_ZONE, p.climate_zone)}</dd></>}
@@ -103,14 +117,16 @@ export default async function SkinProfiles() {
             <dt>Mang thai / cho con bú</dt><dd>{p.pregnant_or_nursing ? <strong>Có</strong> : 'Không'}</dd>
             <dt>Cập nhật</dt><dd>{new Date(p.updated_at).toLocaleString('vi-VN')}</dd>
           </dl>
-          <div className="row small" style={{ gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.8rem' }}>
-            {isPremium && <Link className="btn small" href={`/exclusive?hs=${p.id}#dat-cong-thuc`}>Đặt công thức với hồ sơ này</Link>}
+          <div className="row-actions skin-actions">
+            {isPremium && <Link className="btn pill small-btn" href={`/exclusive?hs=${p.id}#dat-cong-thuc`}><Icon name="auto_awesome" /> Đặt công thức với hồ sơ này</Link>}
             {!p.is_default && (
-              <form action={setDefaultSkinProfile}><input type="hidden" name="id" value={p.id} /><button className="btn small secondary" type="submit">Đặt làm mặc định</button></form>
+              <form action={setDefaultSkinProfile}><input type="hidden" name="id" value={p.id} /><button className="btn pill secondary small-btn" type="submit">Đặt làm mặc định</button></form>
             )}
-            <form action={deleteSkinProfile}><input type="hidden" name="id" value={p.id} /><button className="btn small danger" type="submit">Xoá hồ sơ</button></form>
+            <form action={deleteSkinProfile}><input type="hidden" name="id" value={p.id} /><button className="btn pill secondary small-btn danger-btn" type="submit"><Icon name="delete" /> Xoá hồ sơ</button></form>
           </div>
-          <form action={updateSkinProfile} className="card" style={{ display: 'grid', gap: '0.9rem' }}>
+          <details className="skin-edit">
+          <summary><Icon name="edit" /> Sửa hồ sơ</summary>
+          <form action={updateSkinProfile} className="skin-form">
             <input type="hidden" name="id" value={p.id} />
             <fieldset>
               <legend>Sửa hồ sơ</legend>
@@ -118,14 +134,15 @@ export default async function SkinProfiles() {
               <SkinProfileFields p={p} withPreferences />
               <Notes p={p} />
             </fieldset>
-            <div><button className="btn" type="submit">Lưu thay đổi</button></div>
+            <div><button className="btn pill" type="submit">Lưu thay đổi</button></div>
           </form>
+          </details>
         </details>
       ))}
 
-      <h2 id="them">Thêm hồ sơ da</h2>
+      <div className="section-head skin-add-head"><h2 id="them">Thêm hồ sơ da</h2></div>
       {canAdd ? (
-        <form action={createSkinProfile} className="card" style={{ display: 'grid', gap: '0.9rem' }}>
+        <form action={createSkinProfile} className="card skin-form skin-new">
           <fieldset>
             <legend>Hồ sơ mới</legend>
             <Name />
@@ -133,7 +150,7 @@ export default async function SkinProfiles() {
             <Notes />
             {list.length > 0 && <label><input type="checkbox" name="is_default" /> Đặt làm hồ sơ mặc định</label>}
           </fieldset>
-          <div><button className="btn" type="submit">Lưu hồ sơ</button></div>
+          <div><button className="btn pill" type="submit">Lưu hồ sơ</button></div>
         </form>
       ) : (
         <div className="card paywall">
@@ -143,7 +160,7 @@ export default async function SkinProfiles() {
             <>
               <strong>Tài khoản thường lưu được 1 hồ sơ da.</strong>
               <p className="small">Nâng cấp premium để lưu tới 10 hồ sơ, dùng cho da mặt, da đầu hoặc cho người thân, và đặt công thức độc quyền theo từng hồ sơ.</p>
-              <Link className="btn" href="/premium#goi">Đăng ký premium</Link>
+              <Link className="btn pill" href="/premium#goi">Đăng ký premium</Link>
             </>
           )}
         </div>

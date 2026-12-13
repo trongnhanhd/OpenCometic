@@ -988,3 +988,91 @@ label.field select { font-weight: 400; background: var(--surface-lowest); }
 .admin-item-title a:hover { color: var(--accent); }
 .report-lines { list-style: none; padding: 0.6rem 0.85rem; margin: 0.7rem 0; background: var(--bg); border-radius: var(--radius); display: grid; gap: 0.3rem; }
 .admin-actions { padding-top: 0.7rem; border-top: 1px solid var(--line); margin-top: 0.7rem; }
+
+/* Premium */
+.premium-head .doc-eyebrow { background: var(--tertiary); }
+.status-card { display: flex; gap: 0.8rem; align-items: center; padding: 0.95rem 1.2rem; border-radius: var(--radius-lg); background: var(--card); border: 1px solid var(--line); margin: 0 0 1.5rem; }
+.status-card > .icon { font-size: 26px; color: var(--muted); }
+.status-card.on { background: var(--mint-container); color: var(--on-mint); border-color: transparent; }
+.status-card.on > .icon { color: var(--on-mint); }
+.premium-section { margin-top: 2.5rem; }
+.price-layout { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 1.5rem; align-items: start; margin-bottom: 1rem; }
+.benefit-list { list-style: none; margin: 0; padding: 1.25rem 1.35rem; display: grid; gap: 0.75rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.benefit-list li { display: flex; gap: 0.6rem; align-items: flex-start; line-height: 1.5; }
+.benefit-list .icon { color: var(--accent); font-size: 20px; flex: none; margin-top: 0.1rem; }
+.price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+.price-card { position: relative; display: grid; gap: 0.35rem; align-content: start; padding: 1.4rem 1.3rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-xl, 24px); }
+.price-card.best { border: 2px solid var(--accent); box-shadow: var(--shadow-pop, 0 8px 24px rgb(0 0 0 / 0.08)); }
+.price-flag { position: absolute; top: -0.75rem; left: 1.2rem; padding: 0.15rem 0.7rem; border-radius: 999px; background: var(--coral, #F25C3B); color: #fff; font-size: 0.75rem; font-weight: 600; }
+.price-name { font-size: 1rem; }
+.price-value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1.1; }
+.price-card p { margin: 0 0 0.6rem; }
+.price-card .btn { width: 100%; justify-content: center; }
+.price-card form { margin: 0; }
+.pay-card { display: flex; gap: 1.5rem; align-items: flex-start; padding: 1.4rem; margin-bottom: 1rem; }
+.pay-qr { width: 200px; height: auto; flex: none; border-radius: var(--radius); background: #fff; padding: 0.4rem; }
+.pay-main { flex: 1; min-width: 0; display: grid; gap: 0.5rem; }
+.pay-main h3 { margin: 0; }
+.pay-main .chip { justify-self: start; }
+.pay-kv { max-width: 26rem; }
+.pay-kv dd { text-align: left; }
+.premium-tile { display: grid; gap: 0.5rem; text-decoration: none; color: var(--ink); }
+.premium-tile .chip.ai { justify-self: start; }
+.premium-tile h3 { margin: 0; }
+.premium-tile .chips { margin: 0; }
+.std-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
+.cta-strip { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.4rem; margin-top: 2.5rem; flex-wrap: wrap; }
+.cta-strip > .icon { font-size: 28px; color: var(--accent); }
+.cta-strip p { flex: 1; margin: 0; font-weight: 600; min-width: 12rem; }
+@media (max-width: 900px) { .price-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .pay-card { flex-direction: column; } .pay-qr { width: 100%; max-width: 240px; } }
+
+/* Kiểm tra kết hợp */
+.check-results { display: grid; gap: 1.25rem; align-content: start; }
+.check-results > .section-head { margin: 0; }
+.check-results .ing-chips { margin: 0; }
+.check-card .aside-title { font-size: 1.1rem; font-family: var(--font-display); margin-bottom: 0.75rem; }
+.check-card > :last-child { margin-bottom: 0; }
+.check-notes { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+.check-premium { display: grid; gap: 1.25rem; }
+.check-premium > .section-head { margin: 0.5rem 0 0; }
+.guide-list { display: grid; gap: 0.75rem; margin: 0; }
+.guide-item { padding: 1rem 1.15rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.guide-item dt { font-weight: 600; margin-bottom: 0.35rem; }
+.guide-item dd { margin: 0; display: grid; gap: 0.25rem; }
+.multi-select { width: 100%; border-radius: var(--radius); padding: 0.35rem; }
+.multi-select option { padding: 0.3rem 0.45rem; border-radius: 6px; }
+.multi-select option:checked { background: var(--mint-container); color: var(--on-mint); }
+
+/* Hồ sơ da */
+.usage-meter { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1rem 1.2rem; margin-bottom: 1.5rem; }
+.usage-top { display: flex; gap: 0.5rem; align-items: baseline; }
+.usage-top strong { font-size: 1.05rem; }
+.mono-num { font-family: var(--font-mono); }
+.usage-bar { height: 8px; border-radius: 999px; background: var(--line); margin: 0.6rem 0; overflow: hidden; }
+.usage-bar span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.usage-meter p { margin: 0; }
+.skin-card { padding: 0; margin-bottom: 1rem; overflow: hidden; }
+.skin-card > summary { list-style: none; cursor: pointer; display: flex; gap: 0.9rem; align-items: center; padding: 1.1rem 1.3rem; }
+.skin-card > summary::-webkit-details-marker { display: none; }
+.skin-card[open] > summary { border-bottom: 1px solid var(--line); }
+.skin-icon { width: 48px; height: 48px; flex: none; border-radius: var(--radius); display: inline-flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--accent) 12%, var(--card)); color: var(--accent); }
+.skin-icon .icon { font-size: 26px; }
+.skin-sum { display: grid; gap: 0.4rem; min-width: 0; }
+.skin-sum strong { display: flex; gap: 0.5rem; align-items: center; font-size: 1.1rem; }
+.skin-sum .chips { margin: 0; }
+.skin-card > :not(summary) { margin-left: 1.3rem; margin-right: 1.3rem; }
+.skin-block { margin-top: 1.1rem; }
+.skin-block .aside-title { margin-bottom: 0.4rem; }
+.skin-plan-box { background: var(--bg); border-radius: var(--radius-lg); padding: 1rem 1.1rem; }
+.skin-kv { margin-top: 1.1rem; }
+.skin-kv dd { text-align: left; }
+.skin-actions { margin: 1rem 1.3rem; }
+.skin-edit { margin-bottom: 1.3rem; }
+.skin-edit > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+.skin-edit > summary::-webkit-details-marker { display: none; }
+.skin-edit[open] > summary { margin-bottom: 0.8rem; }
+.skin-form { display: grid; gap: 0.9rem; }
+.skin-new { padding: 1.4rem; }
+.skin-add-head { margin-top: 2rem; }
+.skin-page .rank-list .chip { flex: none; }
