@@ -28,6 +28,7 @@ import { SUBSTITUTE_SELECT, otherSide, type Substitute } from '@/lib/substitutes
 import { loadLabData } from '@/lib/lab-load'
 import { skinScores } from '@/lib/lab'
 import { TIER, matchOne, scorePct } from '@/lib/ingredient-match'
+import { loadFeedbackInsight } from '@/lib/feedback-insight'
 import { SKIN_TYPE, label } from '@/lib/labels'
 import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
 import { SkinScoreBars } from '@/components/lab/charts'
@@ -115,7 +116,8 @@ export default async function IngredientPage({ params }: { params: Promise<Param
   const fitPct = labIng ? scorePct(labIng) : 0
   const fitScores = labIng ? skinScores([{ ing: labIng, pct: fitPct }], lab, 'leave_on', null) : []
   const myProfile = ((profRes?.data ?? []) as SkinProfile[])[0] ?? null
-  const myFit = labIng && myProfile ? matchOne(lab, myProfile, labIng) : null
+  const myFb = labIng && myProfile ? await loadFeedbackInsight(supabase, myProfile.id, lab.ingredients, lab.traits) : null
+  const myFit = labIng && myProfile ? matchOne(lab, myProfile, labIng, myFb ? new Map(myFb.ingredients.map((x) => [x.id, x])) : undefined) : null
   const bestFor = [...fitScores].sort((a, b) => b.score - a.score).filter((x) => x.score >= 65).map((x) => label(SKIN_TYPE, x.skin_type).toLowerCase())
 
   const regionName = new Map(((regionData ?? []) as { code: string; name_vi: string }[]).map((r) => [r.code, r.name_vi]))

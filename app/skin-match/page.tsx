@@ -7,7 +7,8 @@ import { TIER, matchIngredients, profileInsights, traitNeeds } from '@/lib/ingre
 import type { ProfileInput } from '@/lib/skin-research'
 import { CLIMATE_ZONE, CONCERN, PREFERENCE, SENSITIVITY, SKIN_TYPE, label } from '@/lib/labels'
 import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
-import { MatchList, NeedsChart, type MatchRow } from '@/components/match/MatchViews'
+import { FeedbackChart, MatchList, NeedsChart, type MatchRow } from '@/components/match/MatchViews'
+import { SIGNAL, loadFeedbackInsight, signalText } from '@/lib/feedback-insight'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
@@ -40,7 +41,12 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
   const who = saved ? `hồ sơ “${saved.name}”` : `${label(SKIN_TYPE, p.skin_type).toLowerCase()}, ${label(SENSITIVITY, p.sensitivity).toLowerCase()}`
   const needs = traitNeeds(data, p)
   const insight = profileInsights(p)
-  const matches = matchIngredients(data, p)
+  const fb = saved ? await loadFeedbackInsight(supabase, saved.id, data.ingredients, data.traits) : null
+  const fbMap = fb ? new Map(fb.ingredients.map((x) => [x.id, x])) : undefined
+  const fbFlags = fb ? fb.ingredients.filter((x) => x.signal === 'suspect' || x.dose) : []
+  const fbWeak = fb ? fb.ingredients.filter((x) => x.signal === 'suspect_weak') : []
+  const fbRows = fb ? [...fb.ingredients.filter((x) => x.signal !== 'ok').slice(0, 12), ...fb.ingredients.filter((x) => x.signal === 'ok').slice(0, 6)] : []
+  const matches = matchIngredients(data, p, fbMap)
   const rows: MatchRow[] = matches.map((m) => ({
     id: m.ing.id, name: m.ing.name_vi, inci: m.ing.inci, group: m.group, score: m.score, tier: m.tier,
     tierLabel: TIER[m.tier].label, tierIcon: TIER[m.tier].icon, usePct: m.usePct,
@@ -107,6 +113,55 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
       )}
 
       <NeedsChart needs={needs} who={who} />
+
+      {saved && fb && (
+        <section className="fb-insight" id="phan-hoi">
+          <h2>Học từ phản hồi của bạn</h2>
+          {fb.totals.good + fb.totals.bad === 0 ? (
+            <p className="small">
+              Chưa có công thức nào được ghi <strong>hợp</strong> hoặc <strong>không hợp</strong> cho hồ sơ “{saved.name}”{fb.totals.neutral > 0 && <> (có {fb.totals.neutral} ghi “bình thường”)</>}.
+              {' '}Khi dùng thử một công thức, mở trang công thức, ở mục hợp với hồ sơ da bấm Hợp hoặc Không hợp. Có vài phản hồi, trang này sẽ chỉ ra nguyên liệu nghi gây không hợp và trừ điểm chúng trong xếp hạng bên dưới.
+            </p>
+          ) : (
+            <>
+              <p className="small">
+                Bạn đã ghi {fb.totals.good} công thức hợp, {fb.totals.bad} không hợp{fb.totals.neutral > 0 && <> và {fb.totals.neutral} bình thường</>} cho hồ sơ “{saved.name}”.
+                {' '}So nguyên liệu giữa hai nhóm cho thấy:
+              </p>
+              {fb.traits.length > 0 && (
+                <p className="small">
+                  <strong>Đặc tính hay gặp ở công thức không hợp:</strong>{' '}
+                  {fb.traits.map((t, i) => <span key={t.code}>{i > 0 && '; '}{t.label.toLowerCase()} ({t.bad}/{fb.totals.bad} công thức không hợp, {t.good}/{fb.totals.good} công thức hợp)</span>)}.
+                </p>
+              )}
+              {fbFlags.length > 0 && (
+                <ul className="fb-flags small">
+                  {fbFlags.map((x) => (
+                    <li key={x.id}>
+                      <span className={`fb-sig fb-${x.dose ? 'mixed' : x.signal}`}><span aria-hidden="true">{x.dose ? '~' : SIGNAL[x.signal].icon}</span> {x.dose ? 'Có thể do liều' : SIGNAL[x.signal].label}</span>
+                      {' '}<Link href={`/ingredients/${x.id}`}>{x.name}</Link>: {signalText(x)}.
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {fbWeak.length > 0 && (
+                <p className="small">
+                  <span className="fb-sig fb-suspect_weak"><span aria-hidden="true">!</span> {SIGNAL.suspect_weak.label}</span>{' '}
+                  (chỉ có trong 1 công thức không hợp, cần thêm phản hồi để biết):{' '}
+                  {fbWeak.map((x, i) => <span key={x.id}>{i > 0 && ', '}<Link href={`/ingredients/${x.id}`}>{x.name}</Link></span>)}.
+                </p>
+              )}
+              {!fbFlags.length && !fbWeak.length && <p className="small">Chưa có nguyên liệu nào chỉ xuất hiện ở công thức không hợp.</p>}
+              {fbRows.length > 0 && <FeedbackChart rows={fbRows} />}
+              <p className="small muted">
+                Ít phản hồi thì đây chỉ là tín hiệu, không phải kết luận: một công thức không hợp có thể do cách bảo quản, liều hay thời tiết.
+                Xếp hạng bên dưới đã tính phản hồi này: nghi ngờ rõ bị trừ 15 điểm và không xếp cao hơn mức Cân nhắc, nghi ngờ yếu trừ 5 điểm, có vẻ hợp cộng 3 điểm.
+                Muốn chắc hơn, hãy thử nguyên liệu nghi ngờ riêng lẻ trên vùng da nhỏ trong 48 giờ.
+              </p>
+            </>
+          )}
+        </section>
+      )}
 
       <h2>Xếp hạng nguyên liệu</h2>
       <p className="small muted">Điểm 0–100 là mức hợp da khi dùng riêng nguyên liệu ở mức thường dùng, tính bằng cùng mô hình với phòng pha chế; dầu được cộng trừ thêm theo độ nhờn và khí hậu. Một công thức tốt cần đủ chức năng, nên hãy kiểm tra lại trong phòng pha chế.</p>

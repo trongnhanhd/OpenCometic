@@ -1491,7 +1491,7 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
    Bảng màu đã kiểm tra bằng validate_palette (sáng trên #FFFFFF, tối trên #1B211E):
    7 màu phân loại theo thứ tự cố định, cặp phân kỳ xanh–đỏ, màu trạng thái luôn đi kèm biểu tượng và nhãn.
    --------------------------------------------------------------------------- */
-:is(.lab, .history, .optimize, .skin-match, .ing-fit) {
+:is(.lab, .history, .optimize, .skin-match, .ing-fit, .fb-insight) {
   --viz-1: #257de0; --viz-2: #f47230; --viz-3: #00b894; --viz-4: #f2a600; --viz-5: #ee7fac; --viz-6: #008a17; --viz-7: #6a4ce2;
   --viz-pos: #257de0; --viz-neg: #ec4647; --viz-soft: #b6d5f8; --viz-grid: #e7e7e7; --viz-axis: #c2c2c2; --viz-mid: #efefef;
   --st-critical: #dc3c3d; --st-serious: #f18a59; --st-warning: #fbb315; --st-good: #0aac23;
@@ -1500,7 +1500,7 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .lab {
   display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 1.25rem; align-items: start;
 }
-:is(:root[data-theme='dark'], :root.auto-dark) :is(.lab, .history, .optimize, .skin-match, .ing-fit) {
+:is(:root[data-theme='dark'], :root.auto-dark) :is(.lab, .history, .optimize, .skin-match, .ing-fit, .fb-insight) {
   --viz-1: #338ced; --viz-2: #e76624; --viz-3: #00a888; --viz-4: #d28e05; --viz-5: #e24d8b; --viz-6: #0aac23; --viz-7: #9887ef;
   --viz-pos: #338ced; --viz-neg: #eb6263; --viz-soft: #24476e; --viz-grid: #303030; --viz-axis: #474747; --viz-mid: #383838;
 }
@@ -1914,3 +1914,14 @@ a.flow-step:hover { border-color: var(--accent); }
 .ing-fit-why { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; gap: 0.15rem; }
 .ing-fit-why li { display: flex; gap: 0.45rem; }
 .ing-fit-why li > span[aria-hidden] { width: 1ch; flex: none; font-weight: 700; color: var(--muted); }
+/* Học từ phản hồi da */
+.fb-insight { --lab-label: 13rem; }
+.fb-insight .viz { margin: 0.6rem 0 1rem; }
+.fb-bars .dbar-row { grid-template-columns: var(--lab-label) 1fr 3.2rem; }
+.fb-flags { list-style: none; padding: 0; display: grid; gap: 0.3rem; }
+.fb-sig { font-weight: 700; white-space: nowrap; }
+.fb-sig > span[aria-hidden] { display: inline-block; width: 1.2em; text-align: center; }
+.fb-suspect > span[aria-hidden] { color: var(--st-critical, #dc3c3d); }
+.fb-suspect_weak > span[aria-hidden], .fb-mixed > span[aria-hidden] { color: var(--st-warning, #b07800); }
+.fb-ok > span[aria-hidden] { color: var(--st-good, #0aac23); }
+@media (max-width: 640px) { .fb-insight { --lab-label: 8.5rem; } }

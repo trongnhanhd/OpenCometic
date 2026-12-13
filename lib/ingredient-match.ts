@@ -10,6 +10,7 @@ import { groupOf, profileFit, skinScores, traitsOf, type GroupCode, type LabData
 import { ACTIVES, chooseBase, judgeActive, type ProfileInput } from './skin-research'
 import { EMOLLIENTS } from './optimize'
 import { CONCERN, label } from './labels'
+import { signalText, type IngSignal } from './feedback-insight'
 
 export type Tier = 'top' | 'good' | 'maybe' | 'avoid'
 export const TIER: Record<Tier, { label: string; icon: string }> = {
@@ -73,7 +74,7 @@ export function scorePct(i: LabIngredient): number {
 }
 
 /** Chấm một nguyên liệu theo hồ sơ; null nếu không chấm được */
-export function matchOne(data: LabData, p: ProfileInput, ing: LabIngredient): Match | null {
+export function matchOne(data: LabData, p: ProfileInput, ing: LabIngredient, fb?: Map<string, IngSignal>): Match | null {
   const light = p.skin_type === 'oily' || p.skin_type === 'combination' || p.climate_zone === 'hot_humid' || p.preferences.includes('light_texture')
   const rich = p.skin_type === 'dry' || p.climate_zone === 'cold_dry' || p.preferences.includes('rich_texture')
   const group = groupOf(ing)
@@ -105,20 +106,27 @@ export function matchOne(data: LabData, p: ProfileInput, ing: LabIngredient): Ma
     if (j.status === 'excluded') { tier = 'avoid'; cons.unshift(j.reason!.toLowerCase()) }
     else if (j.status === 'caution') note = j.reason
   }
+  // Phản hồi da của chính bạn
+  const f = fb?.get(ing.id)
+  if (f?.signal === 'suspect') { score -= 15; cons.unshift(`theo phản hồi của bạn: ${signalText(f)}`) }
+  else if (f?.signal === 'suspect_weak') { score -= 5; cons.unshift(`theo phản hồi của bạn: ${signalText(f)}`) }
+  else if (f?.signal === 'ok') { score += 3; pros.unshift(`theo phản hồi của bạn: ${signalText(f)}`) }
+  else if (f?.dose) note = `theo phản hồi của bạn: ${signalText(f)}`
   score = Math.max(5, Math.min(98, Math.round(score)))
+  if (f?.signal === 'suspect' && tier !== 'avoid') tier = score >= 50 ? 'maybe' : 'avoid'
   tier ??= score >= 75 ? 'top' : score >= 62 ? 'good' : score >= 50 ? 'maybe' : 'avoid'
-  if (traitsOf(ing).length === 0 && !concerns.length && tier !== 'avoid' && score >= 55) {
+  if (traitsOf(ing).length === 0 && !concerns.length && tier !== 'avoid' && score >= 55 && !f?.signal.startsWith('suspect')) {
     tier = 'good'
     note ??= 'trung tính với da, chọn theo chức năng trong công thức'
   }
   return { ing, group, score, tier, usePct: pct, pros: [...new Set(pros)], cons: [...new Set(cons)], concerns, note }
 }
 
-export function matchIngredients(data: LabData, p: ProfileInput): Match[] {
+export function matchIngredients(data: LabData, p: ProfileInput, fb?: Map<string, IngSignal>): Match[] {
   const out: Match[] = []
   for (const ing of data.ingredients) {
     if (ing.id === 'ing_aqua') continue
-    const m = matchOne(data, p, ing)
+    const m = matchOne(data, p, ing, fb)
     if (m) out.push(m)
   }
   const rank = { top: 0, good: 1, maybe: 2, avoid: 3 }

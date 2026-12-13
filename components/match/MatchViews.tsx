@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import { Chart, Swatch } from '@/components/lab/charts'
 import type { TraitNeed, Tier } from '@/lib/ingredient-match'
+import { SIGNAL, signalText, type IngSignal } from '@/lib/feedback-insight'
 
 const signed = (x: number) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toLocaleString('vi-VN', { maximumFractionDigits: 1 })
 const vn = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 2 })
@@ -34,6 +35,52 @@ export function NeedsChart({ needs, who }: { needs: TraitNeed[]; who: string }) 
                   style={n.weight > 0 ? { left: '50%', width: `${(n.weight / maxAbs) * 50}%` } : { right: '50%', width: `${(-n.weight / maxAbs) * 50}%` }} />
               </span>
               <span className="dbar-value">{signed(n.weight)}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </Chart>
+  )
+}
+
+/** Thanh phân kỳ: số công thức không hợp (trái) và hợp (phải) có chứa từng nguyên liệu */
+export function FeedbackChart({ rows }: { rows: IngSignal[] }) {
+  const max = Math.max(1, ...rows.map((r) => Math.max(r.bad, r.good)))
+  return (
+    <Chart
+      title="Nguyên liệu trong công thức bạn đã thử"
+      sub="Mỗi thanh đếm số công thức có nguyên liệu đó: bên trái là công thức bạn thấy không hợp, bên phải là công thức hợp. Nhãn bên cạnh tên là mức nghi ngờ."
+      legend={<><span><Swatch cls="neg" /> Công thức không hợp</span><span><Swatch cls="pos" /> Công thức hợp</span></>}
+      table={
+        <table className="small">
+          <thead><tr><th>Nguyên liệu</th><th>Nhận định</th><th className="num">Không hợp</th><th className="num">Hợp</th><th>Chi tiết</th></tr></thead>
+          <tbody>{rows.map((r) => (
+            <tr key={r.id}><td>{r.name}</td><td>{SIGNAL[r.signal].icon} {SIGNAL[r.signal].label}</td><td className="num">{r.bad}</td><td className="num">{r.good}</td><td>{signalText(r)}</td></tr>
+          ))}</tbody>
+        </table>
+      }
+    >
+      {(tip) => (
+        <div className="dbars fb-bars">
+          {rows.map((r) => (
+            <div key={r.id} className="dbar-row" {...tip.on(
+              <>
+                <strong>{r.name}</strong> · {SIGNAL[r.signal].label}
+                <div>{signalText(r)}</div>
+                {r.badTitles.length > 0 && <div>Không hợp: {r.badTitles.join(', ')}</div>}
+                {r.goodTitles.length > 0 && <div>Hợp: {r.goodTitles.join(', ')}</div>}
+              </>,
+            )}>
+              <span className="dbar-label">
+                <span className={`fb-sig fb-${r.signal}`}><span aria-hidden="true">{SIGNAL[r.signal].icon}</span><span className="sr-only">{SIGNAL[r.signal].label}: </span></span>{' '}
+                <Link href={`/ingredients/${r.id}`}>{r.name}</Link>
+              </span>
+              <span className="dbar-track">
+                <span className="dbar-axis" aria-hidden />
+                {r.bad > 0 && <span className="dbar-fill neg" style={{ right: '50%', width: `${(r.bad / max) * 50}%` }} />}
+                {r.good > 0 && <span className="dbar-fill pos" style={{ left: '50%', width: `${(r.good / max) * 50}%` }} />}
+              </span>
+              <span className="dbar-value">{r.bad} · {r.good}</span>
             </div>
           ))}
         </div>
