@@ -22,6 +22,7 @@ const STATIC_PAGES: { path: string; priority: number; freq: MetadataRoute.Sitema
   { path: '/legal', priority: 0.6, freq: 'monthly' },
   { path: '/skin-research', priority: 0.5, freq: 'monthly' },
   { path: '/lab', priority: 0.6, freq: 'monthly' },
+  { path: '/skin-match', priority: 0.6, freq: 'monthly' },
   { path: '/equipment', priority: 0.6, freq: 'monthly' },
   { path: '/about', priority: 0.4, freq: 'monthly' },
   { path: '/privacy', priority: 0.2, freq: 'yearly' },
