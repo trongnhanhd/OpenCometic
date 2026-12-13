@@ -7,6 +7,7 @@ import { loadRecipe, type FullRecipe } from '@/lib/recipes'
 import { formatVnd } from '@/lib/labels'
 import { shortfall } from '@/lib/ingredients'
 import { PRICE_STAT_SELECT, cheapestByIngredient, fmtGram, per100g, type PriceStat } from '@/lib/suppliers'
+import { gbPerG } from '@/lib/groupbuys'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
@@ -86,13 +87,18 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
     }
   }
   const ids = [...needs.keys()]
-  const [{ data: statRows }, { data: carryRows }, { data: pantryRows }] = ids.length
+  const [{ data: statRows }, { data: carryRows }, { data: pantryRows }, { data: gbRows }] = ids.length
     ? await Promise.all([
         supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', ids),
         supabase.from('supplier_ingredients').select('ingredient_id, supplier:suppliers(id, name, city, ships_nationwide, status)').in('ingredient_id', ids),
         user ? supabase.from('my_pantry').select('ingredient_id, amount_g').in('ingredient_id', ids) : Promise.resolve({ data: [] }),
+        supabase.from('group_buys').select('id, ingredient_id, pack_g, pack_price_vnd, shipping_vnd, province, deadline').in('ingredient_id', ids).eq('status', 'open').order('deadline').limit(100),
       ])
-    : [{ data: [] }, { data: [] }, { data: [] }]
+    : [{ data: [] }, { data: [] }, { data: [] }, { data: [] }]
+  const openGb = new Map<string, { id: number; pack_g: number; pack_price_vnd: number; shipping_vnd: number; province: string; deadline: string }[]>()
+  for (const g of (gbRows ?? []) as { id: number; ingredient_id: string; pack_g: number; pack_price_vnd: number; shipping_vnd: number; province: string; deadline: string }[]) {
+    openGb.set(g.ingredient_id, [...(openGb.get(g.ingredient_id) ?? []), g])
+  }
   const stats = (statRows ?? []) as PriceStat[]
   const best = cheapestByIngredient(stats)
   const shops = new Map<number, Shop>()
@@ -258,6 +264,23 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
                   </div>
                 </div>
               ))}
+
+              {toBuy.some((n) => openGb.has(n.id)) && (
+                <div className="shop-group">
+                  <div className="shop-group-head"><div><strong>Có đợt mua chung đang mở</strong><div className="row-sub">Đăng ký phần cần mua, chia giá gói lớn với thành viên khác</div></div></div>
+                  <ul className="tight-list">
+                    {toBuy.filter((n) => openGb.has(n.id)).map((n) => {
+                      const g = openGb.get(n.id)![0]
+                      return (
+                        <li key={n.id}>
+                          <Link href={`/group-buys/${g.id}`}>{n.name}</Link> · cần {fmtNeed(n.buy ?? n.grams)}
+                          <span className="small muted"> · gói {fmtNeed(g.pack_g)}, khoảng {per100g(gbPerG(g))} / 100 g{openGb.get(n.id)!.length > 1 ? ` · ${openGb.get(n.id)!.length} đợt` : ''}</span>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              )}
 
               {unpriced.length > 0 && (
                 <div className="shop-group">

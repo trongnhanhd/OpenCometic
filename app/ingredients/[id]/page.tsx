@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { OFFER_KIND, fmtAmount, loadProvinces, myArea, offerPrice } from '@/lib/sharing'
+import { gbDay, gbPerG } from '@/lib/groupbuys'
 import { formatVnd } from '@/lib/labels'
 import { PRICE_STAT_SELECT, fmtDay, fmtGram, per100g, type PriceStat } from '@/lib/suppliers'
 import Icon from '@/components/Icon'
@@ -104,13 +105,15 @@ export default async function IngredientPage({ params }: { params: Promise<Param
   const traits = (traitRow ?? null) as { traits: string[]; comedogenic: number | null } | null
   const guide = (guideData ?? null) as Guide | null
   const ranges = (rangeData ?? []) as Range[]
-  const [{ data: sellerRows }, { data: priceStatRows }, { data: offerRows }, provinces, area] = await Promise.all([
+  const [{ data: sellerRows }, { data: priceStatRows }, { data: offerRows }, provinces, area, { data: gbRows }] = await Promise.all([
     supabase.from('supplier_ingredients').select('supplier:suppliers(id, name, city, province, ships_nationwide, status)').eq('ingredient_id', id).limit(50),
     supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).eq('ingredient_id', id),
     supabase.from('ingredient_offers').select('id, kind, amount_g, price_vnd, province, area, status, created_at').eq('ingredient_id', id).eq('status', 'open').order('created_at', { ascending: false }).limit(30),
     loadProvinces(supabase),
     myArea(supabase, user?.id),
+    supabase.from('group_buys').select('id, pack_g, pack_price_vnd, shipping_vnd, province, area, deadline, status').eq('ingredient_id', id).eq('status', 'open').order('deadline').limit(20),
   ])
+  const gbs = ((gbRows ?? []) as { id: number; pack_g: number; pack_price_vnd: number; shipping_vnd: number; province: string; area: string | null; deadline: string }[])
   const provName = new Map(provinces.map((p) => [p.code, p.name_vi]))
   const offers = ((offerRows ?? []) as { id: number; kind: string; amount_g: number; price_vnd: number | null; province: string; area: string | null }[])
     .sort((a, b) => Number(b.province === area) - Number(a.province === area))
@@ -427,6 +430,31 @@ export default async function IngredientPage({ params }: { params: Promise<Param
                 ))}
               </ul>
               <p className="small"><Link href={`/sharing?ing=${encodeURIComponent(id)}&tinh=all`}>Xem tất cả tin chia lẻ</Link> · <Link href={`/sharing?post=${encodeURIComponent(id)}#dang-tin`}>Đăng tin của bạn</Link></p>
+            </>
+          )}
+        </div>
+        <div className="share-block">
+          <div className="section-head"><h3 className="m-0">Mua chung</h3>{gbs.length > 0 && <span className="count-pill">{gbs.length} đợt</span>}</div>
+          {gbs.length === 0 ? (
+            <p className="small muted">
+              Chưa có đợt mua chung nào. Định mua gói lớn? <Link href={`/group-buys?post=${encodeURIComponent(id)}#mo-dot`}>Rủ thành viên mua chung</Link> để chia giá theo gam.
+            </p>
+          ) : (
+            <>
+              <ul className="share-list">
+                {[...gbs].sort((a, b) => Number(b.province === area) - Number(a.province === area)).slice(0, 6).map((g) => (
+                  <li key={g.id}>
+                    <Link href={`/group-buys/${g.id}`}>
+                      <span className="chip mint">Mua chung</span>
+                      <strong className="mono">{fmtAmount(g.pack_g)}</strong>
+                      <span className="mono">{per100g(gbPerG(g))} / 100 g</span>
+                      <span className="small muted">{provName.get(g.province)}{g.area ? ` · ${g.area}` : ''} · chốt {gbDay(g.deadline)}</span>
+                      {area && g.province === area && <span className="chip mint small-chip">Gần bạn</span>}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="small"><Link href={`/group-buys?ing=${encodeURIComponent(id)}&tinh=all`}>Xem tất cả đợt mua chung</Link> · <Link href={`/group-buys?post=${encodeURIComponent(id)}#mo-dot`}>Mở đợt mới</Link></p>
             </>
           )}
         </div>

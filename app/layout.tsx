@@ -77,6 +77,7 @@ async function Nav() {
               <Link href="/top">Xếp hạng công thức</Link>
               <Link href="/ingredients/check">Kiểm tra kết hợp nguyên liệu</Link>
               <Link href="/sharing">Chia lẻ nguyên liệu gần bạn</Link>
+              <Link href="/group-buys">Mua chung nguyên liệu</Link>
               <Link href="/legal">Pháp lý và chức năng</Link>
               <Link href="/skin-research">Nghiên cứu về da</Link>
               <hr />
@@ -177,6 +178,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/ingredients/check">Kiểm tra kết hợp</Link>
                 <Link href="/suppliers">Nơi mua nguyên liệu</Link>
                 <Link href="/sharing">Chia lẻ nguyên liệu</Link>
+                <Link href="/group-buys">Mua chung</Link>
                 <Link href="/top">Xếp hạng</Link>
               </div>
               <div>
