@@ -1478,3 +1478,10 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .feedback-list li { border-left: 3px solid var(--line); padding: 0.2rem 0 0.2rem 0.8rem; }
 .feedback-list li.pos { border-left-color: var(--accent); }
 .feedback-list li.neg { border-left-color: var(--tertiary); }
+
+/* Theo dõi nguyên liệu */
+.watch-toggles { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.chip-toggle { font: inherit; font-size: 0.78rem; padding: 0.15rem 0.6rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.chip-toggle.on { background: var(--mint-container); color: var(--on-mint); border-color: transparent; }
+.inline-form { display: inline; }
+.watch-form { display: inline-flex; }

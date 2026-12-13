@@ -10,9 +10,9 @@ export const metadata = { title: 'Thông báo', robots: { index: false } }
 
 type N = { id: number; kind: string; title: string; body: string | null; link: string | null; read_at: string | null; created_at: string }
 
-const KIND_ICON: Record<string, IconName> = { moderation: 'gavel', comment: 'chat_bubble_outline', reply: 'forum', review: 'thumb_up', report: 'warning', follow: 'person', sharing: 'inventory_2', group_buy: 'groups' }
+const KIND_ICON: Record<string, IconName> = { moderation: 'gavel', comment: 'chat_bubble_outline', reply: 'forum', review: 'thumb_up', report: 'warning', follow: 'person', sharing: 'inventory_2', group_buy: 'groups', watch: 'notifications' }
 
-const KIND: Record<string, string> = { moderation: 'Kiểm duyệt', comment: 'Bình luận', reply: 'Trả lời', review: 'Đánh giá', report: 'Báo cáo', follow: 'Theo dõi', sharing: 'Chia lẻ', group_buy: 'Mua chung' }
+const KIND: Record<string, string> = { moderation: 'Kiểm duyệt', comment: 'Bình luận', reply: 'Trả lời', review: 'Đánh giá', report: 'Báo cáo', follow: 'Theo dõi', sharing: 'Chia lẻ', group_buy: 'Mua chung', watch: 'Theo dõi' }
 
 // Mốc ngày theo giờ Việt Nam (UTC+7), không phụ thuộc múi giờ máy chủ.
 function dayMarks() {
