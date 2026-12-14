@@ -1,7 +1,12 @@
 import Link from 'next/link'
 import { getViewer } from '@/lib/supabase/server'
 import Icon, { type IconName } from '@/components/Icon'
-import { CATEGORY, DIFFICULTY, SKIN, label } from '@/lib/labels'
+import { CATEGORY, DIFFICULTY, REQUEST_STATUS, REQUEST_TYPE, SKIN, formatVnd, label } from '@/lib/labels'
+import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
+import DesignForm from '@/components/recipes/DesignForm'
+
+const REQ_CHIP: Record<string, string> = { quoted: 'ai', paid: 'mint', in_progress: 'mint', shipped: 'mint', delivered: 'mint', cancelled: 'danger' }
+type Req = { id: string; status: string; request_type: string; product_form: string; price_vnd: number | null; created_at: string; recipe: { slug: string; title_vi: string } | null }
 
 type Row = {
   id: string; slug: string; title_vi: string; description_vi: string | null; category: string; difficulty: string
@@ -15,23 +20,79 @@ const STANDARDS: { group: string; icon: IconName; items: string[] }[] = [
   { group: 'Đối tượng', icon: 'warning', items: ['Đối tượng và loại da / tóc phù hợp', 'Ai không nên dùng, cách thử phản ứng'] },
 ]
 
-/** Tab "Công thức Pro" trên trang công thức: danh sách công thức do ban biên tập soạn và bộ tiêu chuẩn */
-export default async function ProTab() {
-  const { supabase, isPremium } = await getViewer()
-  const { data } = await supabase
-    .from('recipes')
-    .select('id, slug, title_vi, description_vi, category, difficulty, skin_types, benefits_vi, target_users_vi')
-    .eq('visibility', 'premium')
-    .eq('status', 'published')
-    .order('updated_at', { ascending: false })
+/**
+ * Tab "Công thức Pro" trên trang công thức: công thức do ban biên tập soạn, nút Đặt thiết kế (mở biểu mẫu khi ?dat=1),
+ * yêu cầu thiết kế của tôi và bộ tiêu chuẩn.
+ */
+export default async function ProTab({ dat, hs }: { dat?: boolean; hs?: string }) {
+  const { supabase, user, isPremium } = await getViewer()
+  const [{ data }, { data: skinRows }, { data: mine }] = await Promise.all([
+    supabase
+      .from('recipes')
+      .select('id, slug, title_vi, description_vi, category, difficulty, skin_types, benefits_vi, target_users_vi')
+      .eq('visibility', 'premium')
+      .eq('status', 'published')
+      .order('updated_at', { ascending: false }),
+    dat && user && isPremium
+      ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('created_at')
+      : Promise.resolve({ data: null }),
+    user
+      ? supabase.from('custom_requests')
+          .select('id, status, request_type, product_form, price_vnd, created_at, recipe:recipes!custom_requests_recipe_id_fkey(slug, title_vi)')
+          .eq('member_id', user.id).order('created_at', { ascending: false }).limit(10)
+      : Promise.resolve({ data: null }),
+  ])
   const list = (data ?? []) as Row[]
+  const skins = (skinRows ?? []) as SkinProfile[]
+  const skin = skins.find((p) => p.id === hs) ?? skins.find((p) => p.is_default) ?? skins[0] ?? null
+  const reqs = (mine ?? []) as unknown as Req[]
   return (
     <>
-      <p className="muted small mt-0">
-        Do ban biên tập soạn, phải đạt bộ tiêu chuẩn bên dưới trước khi xuất bản. Ai cũng xem được tên, công dụng, nhãn INCI và cảnh báo;
-        thành viên Pro xem đủ tỷ lệ, quy trình, bản in và file tải về.
-        {!isPremium && <> <Link href="/nang-cap">Nâng cấp Pro ✦</Link></>}
-      </p>
+      <div className="pro-bar">
+        <p className="muted small m-0">
+          Do ban biên tập soạn theo bộ tiêu chuẩn. Ai cũng xem được tên, công dụng, INCI và cảnh báo; thành viên Pro xem đủ tỷ lệ, quy trình,
+          bản in, và đặt thiết kế công thức riêng theo làn da.
+        </p>
+        <div className="pro-bar-actions">
+          {!isPremium && <Link className="btn pill secondary" href="/nang-cap">Nâng cấp Pro</Link>}
+          <Link className={`btn pill${dat ? ' secondary' : ''}`} href={dat ? '/?tab=pro' : '/?tab=pro&dat=1#dat-thiet-ke'} aria-expanded={!!dat}>
+            <Icon name="design_services" /> {dat ? 'Đóng biểu mẫu' : 'Đặt thiết kế'}
+          </Link>
+        </div>
+      </div>
+
+      {dat && (!user ? (
+        <div className="card paywall" id="dat-thiet-ke"><strong>Đăng nhập để đặt thiết kế công thức riêng.</strong> <Link className="btn pill" href="/login?next=/exclusive">Đăng nhập</Link></div>
+      ) : !isPremium ? (
+        <div className="card paywall" id="dat-thiet-ke">
+          <strong><Icon name="lock" /> Đặt thiết kế dành cho thành viên Pro.</strong>
+          <p className="small">Nâng cấp để đặt công thức thiết kế riêng theo hồ sơ da, đồng thời xem đủ công thức Pro và pháp lý từng công thức. Yêu cầu đã gửi trước đây vẫn được xử lý.</p>
+          <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link>
+        </div>
+      ) : (
+        <DesignForm skins={skins} skin={skin} />
+      ))}
+
+      {reqs.length > 0 && (
+        <details className="pro-reqs" open={dat}>
+          <summary><Icon name="design_services" /> Yêu cầu thiết kế của tôi <span className="count-pill">{reqs.length}</span></summary>
+          <div className="table-wrap data-table"><table className="small">
+            <thead><tr><th>Sản phẩm</th><th>Gói</th><th>Trạng thái</th><th className="num">Giá</th><th>Công thức</th><th>Ngày gửi</th></tr></thead>
+            <tbody>
+              {reqs.map((q) => (
+                <tr key={q.id}>
+                  <td><Link href={`/exclusive/${q.id}`}><strong>{q.product_form}</strong></Link></td>
+                  <td>{label(REQUEST_TYPE, q.request_type)}</td>
+                  <td><span className={`chip ${REQ_CHIP[q.status] ?? ''}`}>{label(REQUEST_STATUS, q.status)}</span></td>
+                  <td className="num mono-num">{formatVnd(q.price_vnd)}</td>
+                  <td>{['shipped', 'delivered'].includes(q.status) && q.recipe ? <Link href={`/recipes/${q.recipe.slug}`}>{q.recipe.title_vi}</Link> : <span className="muted">–</span>}</td>
+                  <td className="muted">{new Date(q.created_at).toLocaleDateString('vi-VN')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table></div>
+        </details>
+      )}
       {list.length === 0 ? (
         <div className="empty-state"><Icon name="auto_awesome" /><p>Ban biên tập đang hoàn thiện những công thức Pro đầu tiên.</p></div>
       ) : (

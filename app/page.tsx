@@ -6,19 +6,17 @@ import { REGIONS, REGION_CODES, regionName } from '@/lib/legal'
 import { plainPattern } from '@/lib/search'
 import Icon, { type IconName } from '@/components/Icon'
 import ProTab from '@/components/recipes/ProTab'
-import TopTab from '@/components/recipes/TopTab'
-import ExclusiveTab from '@/components/recipes/ExclusiveTab'
+import RankStrip from '@/components/recipes/RankStrip'
+import { redirect } from 'next/navigation'
 
 export const dynamic = 'force-dynamic'
 
-type Search = { q?: string; category?: string; tag?: string; difficulty?: string; kv?: string; da?: string; tab?: string; hs?: string }
+type Search = { q?: string; category?: string; tag?: string; difficulty?: string; kv?: string; da?: string; tab?: string; hs?: string; dat?: string; sort?: string }
 
 /** Bốn phần của trang công thức, chuyển bằng ?tab= */
 const TABS: { key: string; label: string; icon: IconName; pro?: boolean; title: string }[] = [
   { key: '', label: 'Thư viện mở', icon: 'science', title: 'Thư viện công thức mỹ phẩm mở' },
   { key: 'pro', label: 'Công thức Pro', icon: 'auto_awesome', pro: true, title: 'Công thức Pro' },
-  { key: 'xep-hang', label: 'Xếp hạng', icon: 'monitoring', title: 'Xếp hạng công thức' },
-  { key: 'doc-quyen', label: 'Đặt độc quyền', icon: 'face', pro: true, title: 'Đặt công thức độc quyền' },
 ]
 const tabOf = (t?: string) => TABS.find((x) => x.key === (t ?? '')) ?? TABS[0]
 
@@ -29,12 +27,15 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 
 export default async function Home({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams
+  // Liên kết cũ: tab Xếp hạng nay nằm trong thư viện mở, Đặt độc quyền nay là nút Đặt thiết kế trong tab Pro
+  if (sp.tab === 'xep-hang') redirect('/#xep-hang')
+  if (sp.tab === 'doc-quyen') redirect(`/?tab=pro&dat=1${sp.hs ? `&hs=${encodeURIComponent(sp.hs)}` : ''}#dat-thiet-ke`)
   const tab = tabOf(sp.tab)
   return (
     <>
       <header className="page-head hub-head">
         <h1>Công thức</h1>
-        <p className="lead">Thư viện mở của cộng đồng (CC BY-SA 4.0), công thức Pro do ban biên tập soạn, bảng xếp hạng và công thức thiết kế riêng theo làn da.</p>
+        <p className="lead">Thư viện mở của cộng đồng (CC BY-SA 4.0) kèm xếp hạng, và công thức Pro do ban biên tập soạn hoặc thiết kế riêng theo làn da.</p>
       </header>
       <nav className="hub-tabs" aria-label="Phần của trang công thức">
         {TABS.map((t) => (
@@ -43,7 +44,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
           </Link>
         ))}
       </nav>
-      {tab.key === 'pro' ? <ProTab /> : tab.key === 'xep-hang' ? <TopTab /> : tab.key === 'doc-quyen' ? <ExclusiveTab hs={sp.hs} /> : <Library sp={sp} />}
+      {tab.key === 'pro' ? <ProTab dat={sp.dat === '1'} hs={sp.hs} /> : <Library sp={sp} />}
     </>
   )
 }
@@ -85,15 +86,18 @@ async function Library({ sp }: { sp: Search }) {
   const rows = ((recipes ?? []) as unknown as Row[])
     .filter((r) => !skin || (fit.get(r.id)?.score ?? 0) >= 50)
     .sort((a, b) => (skin ? (fit.get(b.id)?.score ?? 0) - (fit.get(a.id)?.score ?? 0) : 0))
+  const byStars = sp.sort === 'diem'
   const { data: statRows } = rows.length
     ? await supabase.from('recipe_stats').select('recipe_id, avg_stars, rating_count, make_count').in('recipe_id', rows.map((r) => r.id))
     : { data: [] as Stat[] }
   const stats = new Map(((statRows ?? []) as Stat[]).map((s) => [s.recipe_id, s]))
+  // Sắp theo điểm ★ trung bình (chưa có đánh giá xếp cuối; hoà thì nhiều đánh giá hơn trước)
+  if (byStars) rows.sort((a, b) => Number(stats.get(b.id)?.avg_stars ?? -1) - Number(stats.get(a.id)?.avg_stars ?? -1) || (stats.get(b.id)?.rating_count ?? 0) - (stats.get(a.id)?.rating_count ?? 0))
 
   const filtered = Boolean(sp.q || sp.category || sp.tag || sp.difficulty || sp.kv || skin)
   const href = (over: Partial<Search>) => {
     const u = new URLSearchParams()
-    const m: Search = { q: sp.q || undefined, category: sp.category, tag: sp.tag, difficulty: sp.difficulty, kv: sp.kv, da: skin ?? undefined, ...over }
+    const m: Search = { q: sp.q || undefined, category: sp.category, tag: sp.tag, difficulty: sp.difficulty, kv: sp.kv, da: skin ?? undefined, sort: sp.sort, ...over }
     for (const [k, v] of Object.entries(m)) if (v) u.set(k, String(v))
     const q = u.toString()
     return q ? `/?${q}` : '/'
@@ -134,10 +138,16 @@ async function Library({ sp }: { sp: Search }) {
               <option value="">Mọi tag</option>
               {(tags ?? []).map((t) => <option key={t.id} value={t.id}>{t.label_vi}</option>)}
             </select>
+            <select name="sort" defaultValue={sp.sort ?? ''} aria-label="Sắp xếp">
+              <option value="">Xếp theo tên</option>
+              <option value="diem">Xếp theo điểm ★ trung bình</option>
+            </select>
             <button className="btn" type="submit">Lọc</button>
             {filtered && <Link className="btn secondary" href="/">Bỏ lọc</Link>}
           </div>
         </form>
+
+        {!filtered && <RankStrip supabase={supabase} />}
 
         {error && <p className="error">Không tải được danh sách: {error.message}</p>}
 
