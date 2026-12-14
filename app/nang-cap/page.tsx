@@ -189,7 +189,7 @@ export default async function UpgradePage() {
         <Icon name="auto_awesome" />
         <p>Xem danh sách công thức Pro, bộ tiêu chuẩn biên soạn, hoặc đặt công thức thiết kế riêng theo hồ sơ da.</p>
         <Link className="btn pill secondary" href="/?tab=pro">Công thức Pro</Link>
-        <Link className="btn pill secondary" href="/?tab=doc-quyen">Đặt độc quyền</Link>
+        <Link className="btn pill secondary" href="/?tab=pro&dat=1#dat-thiet-ke">Đặt thiết kế</Link>
       </div>
     </>
   )
