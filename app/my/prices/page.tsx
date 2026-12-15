@@ -4,7 +4,9 @@ import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import { PRICE_STAT_SELECT, cheapestByIngredient, per100g, type PriceStat } from '@/lib/suppliers'
-import { deletePrice, savePrice } from './actions'
+import PriceBulkBox from '@/components/PriceBulkBox'
+import { ingLabel, type Matchable } from '@/lib/ingredient-names'
+import { deletePrice, savePrices } from './actions'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Bảng giá nguyên liệu', robots: { index: false } }
@@ -19,10 +21,18 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
   if (!user) redirect('/login?next=/my/prices')
   const [{ data }, { data: ingData }] = await Promise.all([
     supabase.from('my_ingredient_prices').select('ingredient_id, price_vnd, pack_g, supplier, updated_at, ingredient:ingredients(name_vi)').order('updated_at', { ascending: false }),
-    supabase.from('ingredients').select('id, name_vi').eq('status', 'approved').order('name_vi'),
+    supabase.from('ingredients').select('id, name_vi, inci_name, name_en').eq('status', 'approved').order('name_vi'),
   ])
   const rows = (data ?? []) as unknown as Row[]
-  const ings = (ingData ?? []) as { id: string; name_vi: string }[]
+  const ings = (ingData ?? []) as { id: string; name_vi: string; inci_name: string; name_en: string | null }[]
+  // Nguyên liệu tự nhập của chính người dùng (từ tủ, công thức hoặc bảng giá) cũng khớp được theo tên
+  const { data: ownData } = await supabase.from('ingredients').select('id, name_vi').eq('status', 'draft').eq('created_by', user.id)
+  const own = (ownData ?? []) as { id: string; name_vi: string }[]
+  const options: Matchable[] = [
+    ...ings.map((i) => ({ id: i.id, label: ingLabel(i.name_vi, i.inci_name), inci: i.inci_name, names: [i.name_vi, i.name_en ?? ''].filter(Boolean) })),
+    ...own.map((i) => ({ id: i.id, label: i.name_vi, names: [i.name_vi], custom: true })),
+  ]
+  const libIds = new Set(ings.map((i) => i.id))
   const { data: commData } = rows.length
     ? await supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', rows.map((r) => r.ingredient_id))
     : { data: [] }
@@ -34,7 +44,7 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
     return { c, diff }
   }
   const pricier = rows.filter((r) => (compare(r)?.diff ?? 0) >= 15)
-  const preset = sp.ing && ings.some((i) => i.id === sp.ing) ? sp.ing : ''
+  const preset = options.find((o) => o.id === sp.ing && !o.custom)?.label ?? ''
 
   return (
     <>
@@ -50,6 +60,12 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
 
       <div className="layout-side">
       <div>
+      <section className="card panel mb-m" id="nhap-hang-loat" aria-labelledby="nhap-hang-loat-h">
+        <h2 id="nhap-hang-loat-h" className="aside-title"><Icon name="playlist_add" /> Thêm nhiều giá một lúc</h2>
+        <form action={savePrices}>
+          <PriceBulkBox options={options} />
+        </form>
+      </section>
       {pricier.length > 0 && (
         <div className="status-card mb-m">
           <Icon name="payments" />
@@ -71,7 +87,11 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
           <tbody>
             {rows.map((r) => (
               <tr key={r.ingredient_id}>
-                <td><Link className="row-title" href={`/ingredients/${r.ingredient_id}`}>{r.ingredient?.name_vi ?? r.ingredient_id}</Link></td>
+                <td>
+                  {libIds.has(r.ingredient_id)
+                    ? <Link className="row-title" href={`/ingredients/${r.ingredient_id}`}>{r.ingredient?.name_vi ?? r.ingredient_id}</Link>
+                    : <><span className="row-title">{r.ingredient?.name_vi ?? r.ingredient_id}</span> <span className="chip names-new tiny">tự nhập</span></>}
+                </td>
                 <td className="num">{vnd(r.price_vnd)}</td>
                 <td className="num">{Number(r.pack_g).toLocaleString('vi-VN')} g</td>
                 <td className="num"><strong>{(r.price_vnd / r.pack_g).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} đ</strong></td>
@@ -105,20 +125,20 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
       </div>
 
       <aside className="side-panel">
-      <form action={savePrice} className="card panel review-form">
-        <h3 className="aside-title"><Icon name="add_circle" /> Thêm hoặc cập nhật giá</h3>
+      <form action={savePrices} className="card panel review-form" id="them-gia">
+        <h3 className="aside-title"><Icon name="add_circle" /> Thêm hoặc cập nhật một giá</h3>
+        <datalist id="price-ing-options">{options.map((o) => <option key={o.id} value={o.label} />)}</datalist>
         <label className="field">
           <span>Nguyên liệu</span>
-          <select name="ingredient_id" required defaultValue={preset}>
-            <option value="" disabled>Chọn nguyên liệu</option>
-            {ings.map((i) => <option key={i.id} value={i.id}>{i.name_vi}</option>)}
-          </select>
+          <input name="name" list="price-ing-options" required autoComplete="off" maxLength={120} defaultValue={preset}
+            placeholder="Gõ tên tiếng Việt, tiếng Anh hoặc INCI" />
         </label>
         <div className="form-row">
           <label className="field"><span>Giá gói (đồng)</span><input name="price_vnd" required inputMode="numeric" placeholder="120000" /></label>
           <label className="field"><span>Khối lượng (g)</span><input name="pack_g" required inputMode="decimal" placeholder="500" /></label>
         </div>
         <label className="field"><span>Nơi mua <span className="muted">(không bắt buộc)</span></span><input name="supplier" maxLength={120} /></label>
+        <p className="tiny muted m-0">Tên chưa có trong thư viện vẫn lưu được, dưới dạng nguyên liệu tự nhập.</p>
         <button className="btn pill" type="submit">Lưu giá</button>
       </form>
       </aside>

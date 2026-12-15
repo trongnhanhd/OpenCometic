@@ -22,6 +22,7 @@ import {
   type IngredientReview, type LibraryIngredient, type ReviewStats,
 } from '@/lib/ingredients'
 import { deleteReview, moderateReview, saveReview } from '../actions'
+import { togglePantryItem } from '@/app/my/pantry/actions'
 import { deleteSubstitute, moderateSubstituteAction, suggestSubstitute } from '../substitute-actions'
 import ShareButtons from '@/components/ShareButtons'
 import { SITE_URL } from '@/lib/supabase/env'
@@ -187,7 +188,11 @@ export default async function IngredientPage({ params, searchParams }: { params:
   const mine = user ? reviews.find((r) => r.user_id === user.id) ?? null : null
   const sources = (sourceData ?? []) as { id: string; title: string; url: string | null }[]
   const range = doseRange(ing.typical_use_min, ing.typical_use_max)
-  const { data: watchRow } = user ? await supabase.from('ingredient_watches').select('ingredient_id').eq('ingredient_id', id).maybeSingle() : { data: null }
+  const [{ data: watchRow }, { data: pantryRow }] = await Promise.all([
+    user ? supabase.from('ingredient_watches').select('ingredient_id').eq('ingredient_id', id).maybeSingle() : Promise.resolve({ data: null }),
+    user ? supabase.from('my_pantry').select('ingredient_id').eq('ingredient_id', id).maybeSingle() : Promise.resolve({ data: null }),
+  ])
+  const inPantry = !!pantryRow
   const [{ data: subData }, { data: allIng }] = await Promise.all([
     supabase.from('ingredient_substitutes').select(SUBSTITUTE_SELECT).or(`ingredient_id.eq.${id},substitute_id.eq.${id}`).order('created_at'),
     user ? supabase.from('ingredients').select('id, name_vi').eq('status', 'approved').neq('id', id).order('name_vi') : Promise.resolve({ data: [] }),
@@ -221,6 +226,24 @@ export default async function IngredientPage({ params, searchParams }: { params:
           {limits.length > 0 && <div><dt>Giới hạn pháp lý</dt><dd className="mono">{limits.length} <small>khu vực</small></dd></div>}
         </dl>
       </header>
+      {ing.status === 'approved' && id !== 'ing_aqua' && (
+        <div className="row wrap-row mb-s">
+          {user ? (
+            <form action={togglePantryItem} className="lib-add">
+              <input type="hidden" name="ingredient_id" value={id} />
+              <input type="hidden" name="op" value={inPantry ? 'remove' : 'add'} />
+              <input type="hidden" name="back" value={`/ingredients/${id}`} />
+              <button type="submit" className={`btn pill small-btn${inPantry ? ' secondary' : ''}`}>
+                <Icon name="inventory_2" /> {inPantry ? 'Đang có trong tủ · bỏ ra' : 'Thêm vào tủ nguyên liệu'}
+              </button>
+            </form>
+          ) : (
+            <Link className="btn secondary pill small-btn" href={`/login?next=/ingredients/${id}`}><Icon name="inventory_2" /> Đăng nhập để thêm vào tủ</Link>
+          )}
+          {inPantry && <Link className="small" href="/my/pantry">Xem tủ nguyên liệu</Link>}
+          {user && <Link className="small" href={`/my/prices?ing=${encodeURIComponent(id)}#them-gia`}>Ghi giá mua</Link>}
+        </div>
+      )}
       {ing.status === 'approved' && (
         <ShareButtons url={`${SITE_URL}/ingredients/${id}`} title={`${ing.name_vi} (${ing.inci_name})`} text={`${ing.name_vi} – công dụng, liều dùng, giới hạn pháp lý trên OpenCosmetic`} />
       )}

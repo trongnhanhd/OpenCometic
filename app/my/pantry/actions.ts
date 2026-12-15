@@ -99,3 +99,30 @@ export async function updatePantryItem(form: FormData) {
   revalidatePath('/my/pantry')
   redirect('/my/pantry#chi-tiet')
 }
+
+/** Trang quay lại sau khi thêm từ thư viện: chỉ nhận đường dẫn nội bộ. */
+function backTo(form: FormData, fallback: string) {
+  const b = String(form.get('back') ?? '')
+  return /^\/(?!\/)[^\s\\]*$/.test(b) && b.length <= 500 ? b : fallback
+}
+
+/** Thêm hoặc bỏ một nguyên liệu khỏi tủ ngay từ Thư viện nguyên liệu hoặc trang chi tiết nguyên liệu. */
+export async function togglePantryItem(form: FormData) {
+  const supabase = await createClient()
+  const id = String(form.get('ingredient_id') ?? '')
+  const back = backTo(form, '/ingredients')
+  const { data } = await supabase.auth.getUser()
+  if (!data.user) redirect(`/login?next=${encodeURIComponent(back)}`)
+  if (!ID.test(id)) redirect(back)
+  const add = form.get('op') !== 'remove'
+  const { data: ing } = await supabase.from('ingredients').select('name_vi').eq('id', id).maybeSingle()
+  const name = (ing as { name_vi: string } | null)?.name_vi ?? id
+  let { error } = add
+    ? await supabase.from('my_pantry').insert({ ingredient_id: id })
+    : await supabase.from('my_pantry').delete().eq('ingredient_id', id)
+  if (error?.code === '23505') error = null // đã có trong tủ
+  await setFlash(error ? 'err' : 'ok', error ? `Không lưu được: ${error.message}` : add ? `Đã thêm ${name} vào tủ nguyên liệu.` : `Đã bỏ ${name} khỏi tủ nguyên liệu.`)
+  revalidatePath('/my/pantry')
+  revalidatePath(back.split(/[?#]/)[0])
+  redirect(back)
+}

@@ -6,6 +6,8 @@ import AutoSubmitSelect from '@/components/AutoSubmitSelect'
 import DevFlow from '@/components/DevFlow'
 import { PRICE_STAT_SELECT, cheapestByIngredient, per100g, type PriceStat } from '@/lib/suppliers'
 import { ING_FUNCTION, ING_PHASE, avg, doseRange, fnLabel, type LibraryIngredient, type ReviewStats } from '@/lib/ingredients'
+import { togglePantryItem } from '@/app/my/pantry/actions'
+import Flash from '@/components/Flash'
 import { TRAY_MAX, draftFromTray, labParam, parseTray, toggleTray, trayString } from '@/lib/tray'
 
 export const dynamic = 'force-dynamic'
@@ -97,8 +99,10 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
           <h1>Thư viện nguyên liệu</h1>
           <p className="lead">
             Tìm hiểu nguyên liệu, nhặt những thứ bạn muốn dùng vào khay để dựng công thức, và ghi lại nguồn nguyên liệu của riêng bạn.
+            {user && <> Bấm “+ Tủ” để thêm nguyên liệu bạn đang có vào <Link href="/my/pantry">tủ nguyên liệu</Link>.</>}
           </p>
         </header>
+        <Flash />
 
         <ol className="ing-paths" aria-label="Ba cách dùng thư viện nguyên liệu">
           <li>
@@ -170,7 +174,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
           <div className="table-wrap data-table ing-lib">
             <table>
               <thead>
-                <tr><th>Tên INCI và chức năng</th><th className="num">Liều dùng</th><th>Pha</th><th className="num">Giá / 100 g</th><th>Đánh giá</th><th><span className="sr-only">Khay công thức</span></th></tr>
+                <tr><th>Tên INCI và chức năng</th><th className="num">Liều dùng</th><th>Pha</th><th className="num">Giá / 100 g</th><th>Đánh giá</th><th><span className="sr-only">Tủ nguyên liệu và khay công thức</span></th></tr>
               </thead>
               <tbody>
                 {items.map((i) => {
@@ -179,10 +183,9 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
                   const n = sellers.get(i.id) ?? 0
                   const inTray = tray.includes(i.id)
                   return (
-                    <tr key={i.id} className={inTray ? 'in-tray' : undefined}>
+                    <tr key={i.id} id={`r-${i.id}`} className={inTray ? 'in-tray' : undefined}>
                       <td>
                         <Link className="row-title" href={detailHref(i.id)}>{i.name_vi}</Link>
-                        {pantry.has(i.id) && <span className="chip mint ml-xs">Trong tủ</span>}
                         {sourced.has(i.id) && <span className="chip ml-xs">Nguồn riêng</span>}
                         <div className="row-sub">{i.inci_name}{i.functions.length ? ` · ${i.functions.map(fnLabel).join(', ')}` : ''}</div>
                       </td>
@@ -202,6 +205,18 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
                       </td>
                       <td className="mono">{s?.review_count ? <>★ {avg(s.avg_stars)} <span className="muted">({s.review_count})</span></> : <span className="muted">Chưa có</span>}</td>
                       <td className="tray-cell">
+                        {user && i.id !== 'ing_aqua' && (
+                          <form action={togglePantryItem} className="lib-add">
+                            <input type="hidden" name="ingredient_id" value={i.id} />
+                            <input type="hidden" name="op" value={pantry.has(i.id) ? 'remove' : 'add'} />
+                            <input type="hidden" name="back" value={href({}, `#r-${i.id}`)} />
+                            <button type="submit" className={`btn pill small-btn${pantry.has(i.id) ? '' : ' secondary'}`}
+                              aria-label={pantry.has(i.id) ? `Bỏ ${i.name_vi} khỏi tủ nguyên liệu` : `Thêm ${i.name_vi} vào tủ nguyên liệu`}
+                              title={pantry.has(i.id) ? 'Đang có trong tủ. Bấm để bỏ ra.' : 'Thêm vào tủ nguyên liệu của tôi'}>
+                              {pantry.has(i.id) ? '✓ Tủ' : '+ Tủ'}
+                            </button>
+                          </form>
+                        )}
                         {i.id !== 'ing_aqua' && (inTray || tray.length < TRAY_MAX) && (
                           <Link
                             className={`btn pill small-btn${inTray ? '' : ' secondary'}`}
