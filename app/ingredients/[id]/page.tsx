@@ -378,8 +378,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
                 <Icon name="science" /> {inTray ? 'Bỏ khỏi khay công thức' : tray.length ? `Thêm vào khay (đang có ${tray.length})` : 'Lên công thức với nguyên liệu này'}
               </Link>
             )}
-            <Link className="btn secondary pill block" href={`/ingredients/check?i=${encodeURIComponent(id)}`}><Icon name="compare_arrows" /> Kiểm tra kết hợp</Link>
-            <Link className="btn secondary pill block mt-xs" href={`/ingredients/compare?id=${encodeURIComponent(id)}`}><Icon name="compare_arrows" /> So sánh với nguyên liệu khác</Link>
+            <Link className="btn secondary pill block" href={`/ingredients/compare?id=${encodeURIComponent(id)}`}><Icon name="compare_arrows" /> So sánh với nguyên liệu khác</Link>
           </div>
           <div className="card">
             <h3 className="aside-title"><Icon name="spa" /> Nguồn riêng của bạn</h3>

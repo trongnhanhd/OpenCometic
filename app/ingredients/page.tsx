@@ -77,7 +77,6 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
   const trayHref = (ids: string[]) => href({ tray: trayString(ids) || undefined }, '#khay')
   const detailHref = (id: string) => `/ingredients/${id}${trayQ ? `?tray=${encodeURIComponent(trayQ)}` : ''}`
   const labHref = draft.rows.length ? `/lab?pt=leave_on&f=${encodeURIComponent(labParam(draft))}&src=tray` : null
-  const checkHref = `/ingredients/check?${tray.map((id) => `i=${encodeURIComponent(id)}`).join('&')}`
   const compareHref = `/ingredients/compare?${tray.slice(0, 4).map((id) => `id=${encodeURIComponent(id)}`).join('&')}`
   const shopHref = `/shopping?d=${encodeURIComponent(labParam(draft))}&dg=50&dn=${encodeURIComponent('Bản nháp từ khay')}`
   const fmtPct = (n: number) => `${n.toLocaleString('vi-VN', { maximumFractionDigits: 2 })} %`
@@ -272,7 +271,6 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
               )}
               {labHref && <Link className="btn pill block" href={labHref}><Icon name="science" /> Mở trong Phòng pha chế</Link>}
               <div className="row mt-s">
-                <Link className="btn secondary pill small-btn" href={checkHref}><Icon name="compare_arrows" /> Kiểm tra kết hợp</Link>
                 {tray.length >= 2 && <Link className="btn secondary pill small-btn" href={compareHref}>So sánh</Link>}
                 {labHref && <Link className="btn secondary pill small-btn" href={shopHref}><Icon name="shopping_cart" /> Đi chợ cho bản nháp</Link>}
               </div>
@@ -285,17 +283,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
         </div>
 
         <div className="panel">
-          <div className="panel-head">
-            <span className="spark"><Icon name="compare_arrows" /></span>
-            <div>
-              <h2>Kiểm tra kết hợp</h2>
-              <p className="small muted">Khoảng pH chung, cặp nên tránh và lưu ý cấu trúc</p>
-            </div>
-          </div>
-          <p className="small">Chọn nhiều nguyên liệu để xem chúng có dùng chung trong một công thức được không trước khi pha.</p>
-          <Link className="btn pill block" href="/ingredients/check">Mở công cụ kiểm tra</Link>
-          <hr />
-          <h3>Tra cứu thêm</h3>
+          <h2 className="aside-title"><Icon name="search" /> Tra cứu thêm</h2>
           <ul className="tool-list">
             <li><Link href="/giai-ma-nhan"><Icon name="verified" /> Giải mã nhãn: danh mục INCI hơn 2700 chất</Link></li>
             <li><Link href="/suppliers"><Icon name="storefront" /> Nơi mua nguyên liệu</Link></li>

@@ -51,10 +51,9 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
   {
-    key: 'ingredients', short: 'Nguyên liệu', label: 'Nguyên liệu, an toàn', icon: 'biotech', desc: 'Tra cứu, so sánh, kiểm tra kết hợp và pháp lý',
+    key: 'ingredients', short: 'Nguyên liệu', label: 'Nguyên liệu, an toàn', icon: 'biotech', desc: 'Tra cứu, so sánh, giải mã nhãn và pháp lý',
     items: [
       { key: 'ingredients', href: '/ingredients', label: 'Thư viện nguyên liệu', desc: 'Chức năng, liều dùng, đặc tính với da, nơi mua, đánh giá', access: 'open', premium: 'Hướng dẫn dùng: pH hiệu quả, nồng độ tối ưu theo tác dụng, nên kết hợp, cần tránh' },
-      { key: 'check', href: '/ingredients/check', label: 'Kiểm tra kết hợp', desc: 'Cặp nguyên liệu xung đột, liều thường dùng và giới hạn pháp lý', access: 'open', premium: 'Thêm khoảng tối ưu theo tác dụng, pH chung, điều cần tránh' },
       { key: 'compare', href: '/ingredients/compare', label: 'So sánh nguyên liệu', desc: 'Đặt cạnh nhau tối đa 4 nguyên liệu', access: 'open' },
       { key: 'decode', href: '/giai-ma-nhan', label: 'Giải mã nhãn INCI', desc: 'Ước lượng tỷ lệ từ nhãn, chất cấm, kiểm tra lời quảng cáo', access: 'member', free: '5 nhãn mỗi tháng', premium: 'Không giới hạn, thêm giới hạn từng chất theo 6 khu vực' },
       { key: 'legal', href: '/legal', label: 'Quy định 6 khu vực', desc: 'Cơ quan quản lý, thủ tục, ghi nhãn, quy tắc thành phần', access: 'open', free: 'Tóm tắt theo khu vực', premium: 'Thủ tục, ghi nhãn và nguồn văn bản' },
