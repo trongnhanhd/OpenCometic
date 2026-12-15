@@ -21,8 +21,8 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npx eslint .
-      - name: Giải mã nhãn và lời quảng cáo
-        run: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-label.mts
+      - name: Kiểm thử thuật toán (giải mã nhãn, lời quảng cáo, thử ổn định)
+        run: for f in scripts/check-*.mts; do node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON "$f" || exit 1; done
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: 1

@@ -21,7 +21,7 @@ export async function saveCheck(form: FormData) {
   const week = Number(str(form, 'week'))
   if (!Number.isInteger(week) || week < 0 || week > 104) {
     await setFlash('err', 'Chọn số tuần từ 0 đến 104.')
-    redirect('/my/batches')
+    redirect(str(form, 'back') === 'detail' ? `/my/batches/${makeId}` : '/my/batches')
   }
   const date = str(form, 'checked_on')
   const row = {
@@ -39,7 +39,8 @@ export async function saveCheck(form: FormData) {
     : await supabase.from('make_checks').insert({ ...row, make_id: makeId, week })
   await setFlash(error ? 'err' : 'ok', error ? `Không lưu được: ${error.message}` : `Đã ghi nhật ký tuần ${week}.`)
   revalidatePath('/my/batches')
-  redirect(`/my/batches#me-${makeId}`)
+  revalidatePath(`/my/batches/${makeId}`)
+  redirect(str(form, 'back') === 'detail' ? `/my/batches/${makeId}#nhat-ky` : `/my/batches#me-${makeId}`)
 }
 
 export async function deleteMake(form: FormData) {

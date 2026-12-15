@@ -197,7 +197,9 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
               </p>
               <DecodeTable decode={view.decode} meta={view.meta} />
               <div className="row wrap-row decode-actions">
-                {view.labRows > 0 && (
+                {view.banned ? (
+                  <span className="verdict fail">Nhãn có chất cấm: không mở trong phòng pha chế</span>
+                ) : view.labRows > 0 && (
                   <Link className="btn pill" href={view.labHref}><Icon name="science" /> Mở bản ước lượng trong phòng pha chế</Link>
                 )}
                 <span className="muted small">
@@ -324,6 +326,7 @@ async function buildView(
     meta,
     claims,
     labRows: labParts.length,
+    banned: result.hazards.some((h) => h.level === 'fail'),
     labHref: `/lab?${q.toString()}`,
     inciById: Object.fromEntries(ingredients.map((i) => [i.id, i.inci_name])),
   }
