@@ -55,6 +55,7 @@ export type Recipe = {
   active_time_min: number | null
   cost_tier: string | null
   storage_vi: string | null
+  label_claim_vi?: string | null
   license: string
   author_id: string | null
   author_name: string | null

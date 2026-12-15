@@ -637,7 +637,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             </p>
             <div className="row">
               <Link className="btn secondary small pill" href={`/recipes/${r.slug}/legal`}>Tra cứu pháp lý</Link>
-              <Link className="btn secondary small pill" href={`/legal?recipe=${r.slug}#ket-qua`}>Phân tích khoảng tối ưu</Link>
+              <Link className="btn secondary small pill" href={`/giai-ma-nhan?recipe=${r.slug}#ket-qua`}>Phân tích khoảng tối ưu</Link>
             </div>
           </div>
 

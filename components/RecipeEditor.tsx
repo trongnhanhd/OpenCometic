@@ -11,6 +11,7 @@ import HazardRules from './HazardRules'
 import { ProcessMap } from './make/Process'
 import { buildFlow } from '@/lib/process'
 import { checkProcess } from '@/lib/process-check'
+import { checkClaims, MAX_CLAIM, type ClaimRule } from '@/lib/claims'
 import {
   AUTO_TAGS, emptyItem, emptyPhase, phaseCode, toPayload,
   type EditorItem, type EditorPhase, type EditorState, type Option,
@@ -18,12 +19,13 @@ import {
 
 type Props = {
   initial: EditorState
-  ingredients: (Option & { phase_hint: string | null; functions?: string[]; typical?: string; inci?: string })[]
+  ingredients: (Option & { phase_hint: string | null; functions?: string[]; typical?: string; inci?: string; names?: string[]; typicalMin?: number | null })[]
   equipment: Option[]
   tags: Option[]
+  claimRules?: ClaimRule[]
 }
 
-export default function RecipeEditor({ initial, ingredients, equipment, tags }: Props) {
+export default function RecipeEditor({ initial, ingredients, equipment, tags, claimRules = [] }: Props) {
   const [s, setS] = useState<EditorState>(initial)
   const [error, setError] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
@@ -46,6 +48,26 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
   const qsCount = allItems.filter((i) => i.is_qs && i.ingredient_id === 'ing_aqua').length
   const ingById = useMemo(() => new Map(ingredients.map((i) => [i.id, i])), [ingredients])
 
+  const claimHits = useMemo(
+    () =>
+      checkClaims(
+        s.label_claim_vi,
+        claimRules,
+        allItems.map((i) => {
+          const o = ingById.get(i.ingredient_id)
+          const pct = parseFloat(i.percentage)
+          return {
+            name: o?.inci ?? o?.label ?? '',
+            aliases: o?.names ?? [],
+            pct: i.is_qs || !Number.isFinite(pct) ? null : pct,
+            functions: o?.functions ?? [],
+            ingredientId: i.ingredient_id,
+            typicalMin: o?.typicalMin ?? null,
+          }
+        }),
+      ),
+    [s.label_claim_vi, claimRules, allItems, ingById],
+  )
   const hazards = useMemo(
     () =>
       checkHazards(
@@ -208,6 +230,22 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags }: 
           <textarea maxLength={2000} value={s.target_users_vi} onChange={(e) => set('target_users_vi', e.target.value)}
             placeholder="Ai nên dùng: loại da, độ tuổi, tình trạng da, môi trường sống" />
         </label>
+        <label className="wide">Lời quảng cáo trên nhãn
+          <textarea maxLength={MAX_CLAIM} value={s.label_claim_vi} onChange={(e) => set('label_claim_vi', e.target.value)}
+            placeholder="Câu ngắn in trên nhãn chai, ví dụ: Dưỡng ẩm nhẹ, giúp da mềm mịn" />
+        </label>
+        {claimHits.length > 0 && (
+          <ul className="analyze-checks wide claim-hits">
+            {claimHits.map((h, i) => (
+              <li key={i} className="small">
+                <span className={`verdict ${h.level === 'error' ? 'fail' : h.level === 'warn' ? 'warn' : 'pass'}`}>
+                  {h.level === 'error' ? 'Không được dùng' : h.level === 'warn' ? 'Cần xem lại' : 'Có cơ sở'}
+                </span>{' '}
+                <span><strong>“{h.phrase}”</strong>: {h.text}{h.fix && <span className="muted"> Gợi ý: {h.fix}</span>}</span>
+              </li>
+            ))}
+          </ul>
+        )}
         <label className="wide">Không dùng cho / thận trọng
           <textarea maxLength={2000} value={s.contraindications_vi} onChange={(e) => set('contraindications_vi', e.target.value)}
             placeholder="Ai không nên dùng (dị ứng, mang thai, da tổn thương…) và cách thử phản ứng" />

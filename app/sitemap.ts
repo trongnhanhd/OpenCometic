@@ -17,6 +17,7 @@ const STATIC_PAGES: { path: string; priority: number; freq: MetadataRoute.Sitema
   { path: '/governance', priority: 0.3, freq: 'daily' },
   { path: '/en', priority: 0.5, freq: 'weekly' },
   { path: '/nang-cap', priority: 0.6, freq: 'weekly' },
+  { path: '/giai-ma-nhan', priority: 0.7, freq: 'monthly' },
   { path: '/legal', priority: 0.6, freq: 'monthly' },
   { path: '/skin-research', priority: 0.5, freq: 'monthly' },
   { path: '/lab', priority: 0.6, freq: 'monthly' },

@@ -1,24 +1,29 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { EditorState } from './editor'
 import type { FullRecipe } from './recipes'
+import { CLAIM_RULE_SELECT, type ClaimRule } from './claims'
 
 export async function loadEditorOptions(supabase: SupabaseClient) {
-  const [{ data: ings }, { data: eq }, { data: tags }] = await Promise.all([
-    supabase.from('ingredients').select('id, name_vi, inci_name, phase_hint, functions, typical_use_min, typical_use_max, status').neq('status', 'rejected').order('name_vi'),
+  const [{ data: ings }, { data: eq }, { data: tags }, { data: rules }] = await Promise.all([
+    supabase.from('ingredients').select('id, name_vi, name_en, inci_name, phase_hint, functions, typical_use_min, typical_use_max, status').neq('status', 'rejected').order('name_vi'),
     supabase.from('equipment').select('id, name_vi').order('category'),
     supabase.from('tags').select('id, label_vi').order('group'),
+    supabase.from('claim_rules').select(CLAIM_RULE_SELECT).eq('active', true).order('position'),
   ])
   return {
     ingredients: (ings ?? []).map((i) => ({
       id: i.id as string,
       label: `${i.name_vi} (${i.inci_name})`,
       inci: i.inci_name as string,
+      names: [i.name_vi as string, (i.name_en as string | null) ?? ''].filter(Boolean),
+      typicalMin: i.typical_use_min == null ? null : Number(i.typical_use_min),
       phase_hint: i.phase_hint as string | null,
       functions: (i.functions as string[] | null) ?? [],
       typical: i.typical_use_min != null && i.typical_use_max != null ? `${i.typical_use_min}–${i.typical_use_max}%` : undefined,
     })),
     equipment: (eq ?? []).map((e) => ({ id: e.id as string, label: e.name_vi as string })),
     tags: (tags ?? []).map((t) => ({ id: t.id as string, label: t.label_vi as string })),
+    claimRules: ((rules ?? []) as ClaimRule[]).map((r) => ({ ...r, min_pct: r.min_pct === null ? null : Number(r.min_pct) })),
   }
 }
 
@@ -41,6 +46,7 @@ export function recipeToEditor(r: FullRecipe): EditorState {
     active_time_min: str(r.active_time_min),
     cost_tier: str(r.cost_tier),
     storage_vi: str(r.storage_vi),
+    label_claim_vi: str(r.label_claim_vi),
     benefits_vi: str(r.benefits_vi),
     usage_vi: str(r.usage_vi),
     target_users_vi: str(r.target_users_vi),

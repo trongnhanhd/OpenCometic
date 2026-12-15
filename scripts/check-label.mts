@@ -1,0 +1,124 @@
+/**
+ * Kiểm thử giải mã nhãn và kiểm tra lời quảng cáo, chạy thẳng bằng Node (không cần cài thêm):
+ *   node scripts/check-label.mts
+ * 1. Giải mã nhãn của 8 công thức mẫu (data/json): ít nhất 90% tỷ lệ thật phải nằm trong khoảng ước lượng.
+ * 2. Tách nhãn: giữ dấu phẩy trong 1,2-Hexanediol và trong ngoặc.
+ * 3. Bộ máy kiểm tra lời quảng cáo; mọi mẫu trong migration biên dịch được bằng JavaScript.
+ */
+import { readFileSync, readdirSync } from 'node:fs'
+import { decodeLabel, pavaDesc, splitLabel, type DecodeInput } from '../lib/decode.ts'
+import { checkClaims, claimBlocks, type ClaimRule } from '../lib/claims.ts'
+
+let failed = 0
+const ok = (cond: boolean, msg: string) => {
+  if (cond) console.log(`  ✓ ${msg}`)
+  else {
+    failed++
+    console.log(`  ✗ ${msg}`)
+  }
+}
+
+// ---------------------------------------------------------------------------
+console.log('Giải mã 8 công thức mẫu')
+type Ing = { id: string; inci_name: string; functions: string[]; typical_use_pct: { min: number; max: number } | null }
+type Rec = { slug: string; phases: { items: { ingredient_id: string; percentage: number }[] }[] }
+const ings = new Map((JSON.parse(readFileSync('data/json/ingredients.json', 'utf8')) as Ing[]).map((i) => [i.id, i]))
+const recipes = JSON.parse(readFileSync('data/json/recipes.json', 'utf8')) as Rec[]
+let inside = 0
+let total = 0
+let absErr = 0
+for (const r of recipes) {
+  const items = r.phases.flatMap((p) => p.items).map((it) => ({ pct: Number(it.percentage), ing: ings.get(it.ingredient_id)! }))
+  // thứ tự trên nhãn: giảm dần theo % (cùng % giữ thứ tự trong công thức)
+  items.sort((a, b) => b.pct - a.pct)
+  const input: DecodeInput[] = items.map(({ ing }) => ({
+    name: ing.inci_name,
+    min: ing.typical_use_pct?.min ?? null,
+    max: ing.typical_use_pct?.max ?? null,
+    solvent: ing.functions.includes('solvent') && !ing.typical_use_pct,
+    phAdjuster: ing.functions.includes('ph_adjuster'),
+  }))
+  const res = decodeLabel(input)
+  const sum = res.rows.reduce((a, b) => a + b.est, 0)
+  ok(Math.abs(sum - 100) < 0.6, `${r.slug}: tổng ước lượng ${sum.toFixed(2)}%`)
+  let monotone = true
+  for (let i = 1; i < res.oneLine; i++) if (res.rows[i].est > res.rows[i - 1].est + 0.011) monotone = false
+  ok(monotone, `${r.slug}: ước lượng giảm dần trước vạch 1%`)
+  res.rows.forEach((row, i) => {
+    total++
+    const real = items[i].pct
+    absErr += Math.abs(real - row.est)
+    if (real >= row.lo - 0.01 && real <= row.hi + 0.01) inside++
+    else console.log(`    ngoài khoảng: ${row.name} thật ${real}%, khoảng ${row.lo}–${row.hi}%`)
+  })
+}
+const share = inside / total
+ok(share >= 0.9, `${inside}/${total} tỷ lệ thật nằm trong khoảng (${(share * 100).toFixed(0)}%, cần ≥ 90%)`)
+console.log(`  sai số trung bình của ước lượng điểm: ${(absErr / total).toFixed(2)} điểm %`)
+
+ok(JSON.stringify(pavaDesc([5, 7, 3, 4, 1])) === JSON.stringify([6, 6, 3.5, 3.5, 1]), 'PAVA gộp các cặp vi phạm')
+
+// Nhãn khan, không biết liều: vẫn ra tổng 100% và giảm dần
+const anhydrous = decodeLabel([
+  { name: 'Oil A', min: null, max: null }, { name: 'Wax', min: 2, max: 30 }, { name: 'Oil B', min: null, max: null }, { name: 'Tocopherol', min: 0.1, max: 1 },
+])
+ok(Math.abs(anhydrous.rows.reduce((a, b) => a + b.est, 0) - 100) < 0.6, 'nhãn khan có dòng chưa biết: tổng 100%')
+ok(anhydrous.oneLine === 3 && anhydrous.rows[3].hi <= 1, 'vạch 1% đặt trước Tocopherol')
+
+// ---------------------------------------------------------------------------
+console.log('Tách nhãn INCI')
+{
+  const parts = splitLabel('Aqua, Glycerin, 1,2-Hexanediol, Parfum (Fragrance, Linalool), Tocopherol.')
+  ok(parts.length === 5 && parts[2] === '1,2-Hexanediol' && parts[4] === 'Tocopherol', `tách đúng: ${parts.join(' | ')}`)
+}
+
+// ---------------------------------------------------------------------------
+console.log('Kiểm tra lời quảng cáo')
+const rule = (r: Partial<ClaimRule> & Pick<ClaimRule, 'id' | 'kind'>): ClaimRule => ({
+  pattern: null, severity: 'warn', message_vi: r.id, fix_vi: null, needs_functions: [], needs_ingredient_ids: [], min_pct: null, ...r,
+})
+const rules: ClaimRule[] = [
+  rule({ id: 'drug', kind: 'drug', pattern: '(điều trị|trị (mụn|nám))', severity: 'error' }),
+  rule({ id: 'bright', kind: 'needs_active', pattern: '(làm sáng|sáng da)', needs_ingredient_ids: ['ing_niacinamide'] }),
+  rule({ id: 'moist', kind: 'needs_active', pattern: '(dưỡng ẩm)', needs_functions: ['humectant'] }),
+  rule({ id: 'nopres', kind: 'free_from', pattern: '(không (chứa )?chất bảo quản)', severity: 'error', needs_functions: ['preservative'] }),
+  rule({ id: 'named', kind: 'named_ingredient', min_pct: 0.1 }),
+]
+const toner = [
+  { name: 'Aqua', pct: 81, functions: ['solvent'] },
+  { name: 'Niacinamide', pct: 4, functions: ['active'], ingredientId: 'ing_niacinamide', typicalMin: 2 },
+  { name: 'Glycerin', pct: 3, functions: ['humectant'] },
+  { name: 'Centella Asiatica Extract', aliases: ['Rau má'], pct: 0.05, functions: ['botanical_extract'], typicalMin: 0.5 },
+  { name: 'Phenoxyethanol', pct: 0.9, functions: ['preservative'] },
+]
+let hits = checkClaims('Toner Trị Mụn, làm sáng da, dưỡng ẩm với chiết xuất rau má, không chất bảo quản', rules, toner)
+const ids = (lv: string) => hits.filter((h) => h.level === lv).map((h) => h.ruleId).sort().join(',')
+ok(ids('error') === 'drug,nopres', `lỗi: ${ids('error')}`)
+ok(ids('warn') === 'named', `cảnh báo: ${ids('warn')} (rau má chỉ 0,05%)`)
+ok(ids('ok') === 'bright,moist', `đạt: ${ids('ok')}`)
+ok(claimBlocks(hits), 'lời chữa bệnh chặn in')
+hits = checkClaims('Dưỡng ẩm, làm dịu', rules, toner.filter((t) => t.name !== 'Glycerin'))
+ok(hits.length === 1 && hits[0].ruleId === 'moist' && hits[0].level === 'warn', 'thiếu chất hút ẩm thì cảnh báo')
+ok(checkClaims('', rules, toner).length === 0, 'không có lời quảng cáo thì không có gì')
+
+// Mọi mẫu trong migration biên dịch được bằng JavaScript
+const mig = readdirSync('supabase/migrations').filter((f) => f.endsWith('_label_decode.sql'))[0]
+const sql = readFileSync(`supabase/migrations/${mig}`, 'utf8')
+const block = sql.slice(sql.indexOf('insert into public.claim_rules'), sql.indexOf('alter table public.recipes add column label_claim_vi'))
+const patterns = [...block.matchAll(/^\s*'(\(.*\))',?\s*$/gm)].map((m) => m[1].replace(/''/g, "'"))
+let compiled = 0
+for (const p of patterns) {
+  try {
+    new RegExp(p, 'iu')
+    compiled++
+  } catch (e) {
+    console.log(`    mẫu lỗi: ${p} (${(e as Error).message})`)
+  }
+}
+ok(patterns.length >= 15 && compiled === patterns.length, `${compiled}/${patterns.length} mẫu trong migration biên dịch được`)
+
+if (failed) {
+  console.log(`\n${failed} kiểm thử thất bại`)
+  process.exit(1)
+}
+console.log('\nTất cả kiểm thử đạt')
