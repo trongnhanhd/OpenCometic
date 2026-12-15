@@ -4,6 +4,8 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
+import { SAMPLE_CODES } from '@/lib/stability'
+import { insertPlan } from '@/lib/stability-db'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
 /** Điểm 1–5 hoặc null (tiêu chí không chấm) */
@@ -114,16 +116,41 @@ export async function logMake(form: FormData) {
   const batch = Number(str(form, 'batch_g'))
   const phRaw = str(form, 'ph_measured').replace(',', '.')
   const ph = Number(phRaw)
-  const { error } = await supabase.from('recipe_makes').insert({
+  const { data: made, error } = await supabase.from('recipe_makes').insert({
     recipe_id: str(form, 'recipe_id'),
     user_id: user.id,
     batch_g: batch > 0 ? batch : null,
     ph_measured: phRaw && Number.isFinite(ph) && ph >= 0 && ph <= 14 ? ph : null,
     note: str(form, 'note') || null,
-  })
-  if (error) await back(slug, { err: `Không lưu được: ${error.message}` })
+  }).select('id').single()
+  if (error || !made) return back(slug, { err: `Không lưu được: ${error?.message ?? 'lỗi không rõ'}` })
   let pantryMsg = ''
+  // Nguồn riêng chọn trong chế độ làm (src_<ingredient_id> = id nguồn); trigger kiểm tra nguồn là của người ghi
+  const srcRows = [...form.entries()]
+    .filter(([k, v]) => k.startsWith('src_') && /^ing_[\w-]{1,80}$/.test(k.slice(4)) && /^\d{1,12}$/.test(String(v)))
+    .slice(0, 40)
+    .map(([k, v]) => ({ make_id: made.id, ingredient_id: k.slice(4), source_id: Number(v) }))
+  let srcMsg = ''
+  if (srcRows.length) {
+    const { error: se } = await supabase.from('make_ingredient_sources').insert(srcRows)
+    srcMsg = se ? ' Chưa gắn được nguồn riêng, bạn ghi lại ở trang mẻ nhé.' : ` Đã gắn ${srcRows.length} nguồn riêng vào mẻ.`
+  }
   if (str(form, 'deduct') === '1' && batch > 0 && batch <= 100000) pantryMsg = await deductPantry(supabase, str(form, 'recipe_id'), batch)
+  // Từ chế độ làm: mở trang mẻ, kèm bộ mẫu thử nhanh nếu chọn chia mẻ
+  if (str(form, 'open') === 'batch') {
+    let stabMsg = ''
+    if (str(form, 'stab') === '1') {
+      const codes = SAMPLE_CODES.filter((c) => form.get(`s_${c}`) === 'on')
+      const w = Number(str(form, 'stab_weight').replace(',', '.'))
+      if (codes.length) {
+        const e = await insertPlan(supabase, made.id, codes, Number.isFinite(w) && w > 0 && w <= 10000 ? w : null, null)
+        stabMsg = e ? ` ${e}` : ` Đã tạo bộ mẫu thử nhanh ${codes.join(', ')}.`
+      }
+    }
+    revalidatePath('/my/batches')
+    await setFlash('ok', `Đã ghi mẻ.${srcMsg}${stabMsg}${pantryMsg}`)
+    redirect(`/my/batches/${made.id}`)
+  }
   await back(slug, { ok: `Cảm ơn bạn đã chia sẻ mẻ làm thử! Ghi tiếp nhật ký sau 1, 4, 12 tuần ở trang Nhật ký mẻ.${pantryMsg}` })
 }
 

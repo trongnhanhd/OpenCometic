@@ -3,7 +3,12 @@
 import { useRef, useState } from 'react'
 
 /** Ô nhập công thức theo INCI, kèm nút tải tệp .csv / .txt (đọc ngay trên trình duyệt, không gửi tệp lên máy chủ). */
-export default function FormulaInput({ defaultValue, maxLength }: { defaultValue: string; maxLength: number }) {
+export default function FormulaInput({ defaultValue, maxLength, label = 'Công thức (mỗi dòng: tên INCI ; %)', placeholder }: {
+  defaultValue: string
+  maxLength: number
+  label?: string
+  placeholder?: string
+}) {
   const [text, setText] = useState(defaultValue)
   const [error, setError] = useState<string | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
@@ -28,7 +33,7 @@ export default function FormulaInput({ defaultValue, maxLength }: { defaultValue
 
   return (
     <div className="formula-input">
-      <label htmlFor="f" className="formula-label">Công thức (mỗi dòng: tên INCI ; %)</label>
+      <label htmlFor="f" className="formula-label">{label}</label>
       <textarea
         id="f"
         name="f"
@@ -36,7 +41,7 @@ export default function FormulaInput({ defaultValue, maxLength }: { defaultValue
         maxLength={maxLength}
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder={'Aqua ; 80\nGlycerin ; 4\nNiacinamide ; 4\nPanthenol ; 2\nPhenoxyethanol ; 0,9\nEthylhexylglycerin ; 0,1'}
+        placeholder={placeholder ?? 'Aqua ; 80\nGlycerin ; 4\nNiacinamide ; 4\nPanthenol ; 2\nPhenoxyethanol ; 0,9\nEthylhexylglycerin ; 0,1'}
         required
       />
       <div className="formula-tools small">

@@ -69,7 +69,7 @@ export default async function FeedPage() {
           <Icon name="explore" />
           <p>
             Bảng tin đang trống. Hãy theo dõi tác giả (nút &quot;Theo dõi&quot; trên trang hồ sơ) hoặc lưu công thức yêu thích để thấy cập nhật ở đây.
-            Xem <Link href="/top">bảng xếp hạng</Link> để tìm tác giả và công thức nổi bật.
+            Xem <Link href="/#xep-hang">bảng xếp hạng</Link> để tìm tác giả và công thức nổi bật.
           </p>
         </div>
       )}

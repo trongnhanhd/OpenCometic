@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
-import Icon, { type IconName } from '@/components/Icon'
-import { CATEGORY, DIFFICULTY, PREMIUM_LICENSE_NAME, SKIN, formatVnd, label } from '@/lib/labels'
+import Icon from '@/components/Icon'
+import { PREMIUM_LICENSE_NAME, formatVnd } from '@/lib/labels'
 import { PAYMENT, paymentConfigured, vietQrUrl } from '@/lib/payment'
 import { cancelPremiumOrder, subscribePremium } from './actions'
 import PlanTable from '@/components/PlanTable'
@@ -16,36 +16,17 @@ export const metadata = {
 
 type Plan = { id: string; name_vi: string; months: number; price_vnd: number }
 type Order = { id: string; plan_id: string; months: number; price_vnd: number; payment_code: string; status: string; created_at: string; paid_at: string | null }
-type Row = {
-  id: string; slug: string; title_vi: string; description_vi: string | null; category: string; difficulty: string
-  skin_types: string[]; benefits_vi: string | null; target_users_vi: string | null
-}
-
 const ORDER_STATUS: Record<string, string> = { pending: 'Chờ thanh toán', paid: 'Đã kích hoạt', cancelled: 'Đã huỷ' }
-
-const STANDARDS = [
-  { group: 'Công thức', items: ['Tỷ lệ từng thành phần theo pha, ghi rõ vai trò của mỗi thành phần', 'Nhiệt độ thực hiện từng pha', 'Hạn dùng ước tính và hướng dẫn bảo quản cụ thể', 'Qua kiểm tra tự động: tổng 100%, chất bảo quản, pH, giới hạn EU/ASEAN'] },
-  { group: 'Quy trình', items: ['Ít nhất 5 bước, mỗi bước mô tả chi tiết', 'Danh sách dụng cụ đầy đủ', 'Công cụ tính khối lượng theo mẻ, bản in và file tải về'] },
-  { group: 'Công dụng', items: ['Mô tả công dụng và hiệu quả mong đợi', 'Cách dùng: liều lượng, tần suất, thời điểm'] },
-  { group: 'Đối tượng sử dụng', items: ['Đối tượng phù hợp và loại da / tóc', 'Ai không nên dùng, cách thử phản ứng trước khi dùng'] },
-]
 
 export default async function UpgradePage() {
   const { supabase, user, isStaff, isPremium, premiumUntil } = await getViewer()
-  const [{ data: recipes }, { data: plans }, { data: orders }] = await Promise.all([
-    supabase
-      .from('recipes')
-      .select('id, slug, title_vi, description_vi, category, difficulty, skin_types, benefits_vi, target_users_vi')
-      .eq('visibility', 'premium')
-      .eq('status', 'published')
-      .order('updated_at', { ascending: false }),
+  const [{ data: plans }, { data: orders }] = await Promise.all([
     supabase.from('premium_plans').select('id, name_vi, months, price_vnd').eq('active', true).order('position'),
     user
       ? supabase.from('premium_orders').select('id, plan_id, months, price_vnd, payment_code, status, created_at, paid_at')
           .eq('member_id', user.id).order('created_at', { ascending: false }).limit(10)
       : Promise.resolve({ data: [] }),
   ])
-  const list = (recipes ?? []) as Row[]
   const planList = (plans ?? []) as Plan[]
   const orderList = (orders ?? []) as Order[]
   const planName = new Map(planList.map((p) => [p.id, p.name_vi]))
@@ -54,7 +35,6 @@ export default async function UpgradePage() {
   const active = isPremium && !isStaff
 
   const bestPlan = planList.reduce<Plan | null>((b, p) => (!b || p.price_vnd / p.months < b.price_vnd / b.months ? p : b), null)
-  const STD_ICONS: IconName[] = ['science', 'verified', 'biotech', 'warning', 'inventory_2', 'spa']
 
   return (
     <>
@@ -205,48 +185,12 @@ export default async function UpgradePage() {
         </section>
       )}
 
-      <section className="premium-section">
-        <div className="section-head"><h2>Công thức Pro</h2><span className="count-pill">{list.length}</span></div>
-        {list.length === 0 ? (
-          <div className="empty-state"><Icon name="auto_awesome" /><p>Ban biên tập đang hoàn thiện những công thức Pro đầu tiên.</p></div>
-        ) : (
-          <div className="card-grid">
-            {list.map((r) => (
-              <Link key={r.id} href={`/recipes/${r.slug}`} className="card recipe-card premium-tile">
-                <span className="chip ai">Pro</span>
-                <h3>{r.title_vi}</h3>
-                <div className="chips">
-                  <span className="chip">{label(CATEGORY, r.category)}</span>
-                  <span className="chip">{label(DIFFICULTY, r.difficulty)}</span>
-                  {r.skin_types.slice(0, 3).map((s) => <span key={s} className="chip">{label(SKIN, s)}</span>)}
-                </div>
-                {(r.benefits_vi || r.description_vi) && <p className="small">{(r.benefits_vi || r.description_vi)!.slice(0, 160)}{(r.benefits_vi || r.description_vi)!.length > 160 ? '…' : ''}</p>}
-                {r.target_users_vi && <p className="muted small m-0">Dành cho: {r.target_users_vi.slice(0, 100)}{r.target_users_vi.length > 100 ? '…' : ''}</p>}
-              </Link>
-            ))}
-          </div>
-        )}
-      </section>
-
-      <section className="premium-section">
-        <div className="section-head"><h2>Tiêu chuẩn của công thức Pro</h2></div>
-        <div className="std-grid">
-          {STANDARDS.map((g, i) => (
-            <div key={g.group} className="card panel">
-              <h3 className="aside-title"><Icon name={STD_ICONS[i % STD_ICONS.length]} /> {g.group}</h3>
-              <ul className="small rules-list">{g.items.map((it) => <li key={it}>{it}</li>)}</ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {!isPremium && (
-        <div className="card tonal cta-strip">
-          <Icon name="face" />
-          <p>Muốn công thức thiết kế riêng theo hồ sơ da của bạn?</p>
-          <Link className="btn pill" href="/exclusive">Xem công thức độc quyền</Link>
-        </div>
-      )}
+      <div className="card tonal cta-strip">
+        <Icon name="auto_awesome" />
+        <p>Xem danh sách công thức Pro, bộ tiêu chuẩn biên soạn, hoặc đặt công thức thiết kế riêng theo hồ sơ da.</p>
+        <Link className="btn pill secondary" href="/?tab=pro">Công thức Pro</Link>
+        <Link className="btn pill secondary" href="/?tab=pro&dat=1#dat-thiet-ke">Đặt thiết kế</Link>
+      </div>
     </>
   )
 }

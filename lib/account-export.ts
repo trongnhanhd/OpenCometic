@@ -1,0 +1,56 @@
+/**
+ * Danh sách bảng chứa dữ liệu riêng của một tài khoản, dùng cho "Tải dữ liệu của tôi" ở trang Tài khoản.
+ * Mỗi mục: tên bảng, cột chủ sở hữu và phần select (có thể kèm bảng con).
+ * Mọi truy vấn chạy bằng quyền của chính người dùng, nên RLS vẫn quyết định họ thấy gì.
+ * Khi thêm bảng mới có cột user_id (hoặc tương tự) trỏ tới profiles, nhớ thêm vào đây.
+ */
+export type ExportSource = { key: string; table: string; owner: string; select?: string; label: string }
+
+export const EXPORT_SOURCES: ExportSource[] = [
+  { key: 'profile', table: 'profiles', owner: 'id', select: 'id, display_name, bio, role, expert_title, created_at', label: 'Hồ sơ công khai' },
+  { key: 'recipes', table: 'recipes', owner: 'author_id', select: '*, recipe_items(*), recipe_phases(*), recipe_steps(*)', label: 'Công thức' },
+  { key: 'recipe_photos', table: 'recipe_photos', owner: 'user_id', label: 'Ảnh công thức' },
+  { key: 'comments', table: 'comments', owner: 'user_id', label: 'Bình luận' },
+  { key: 'ratings', table: 'ratings', owner: 'user_id', label: 'Chấm điểm' },
+  { key: 'recipe_favorites', table: 'recipe_favorites', owner: 'user_id', label: 'Yêu thích' },
+  { key: 'collections', table: 'collections', owner: 'user_id', select: '*, collection_items(*)', label: 'Bộ sưu tập' },
+  { key: 'author_follows', table: 'author_follows', owner: 'follower_id', label: 'Đang theo dõi' },
+  { key: 'skin_profiles', table: 'skin_profiles', owner: 'user_id', label: 'Hồ sơ da' },
+  { key: 'recipe_skin_feedback', table: 'recipe_skin_feedback', owner: 'user_id', label: 'Phản hồi hợp da' },
+  { key: 'recipe_makes', table: 'recipe_makes', owner: 'user_id', label: 'Nhật ký mẻ' },
+  { key: 'make_checks', table: 'make_checks', owner: 'user_id', label: 'Kiểm tra mẻ theo tuần' },
+  { key: 'make_ingredient_sources', table: 'make_ingredient_sources', owner: 'user_id', label: 'Nguồn nguyên liệu của mẻ' },
+  { key: 'stability_plans', table: 'stability_plans', owner: 'user_id', label: 'Kế hoạch thử ổn định' },
+  { key: 'stability_samples', table: 'stability_samples', owner: 'user_id', label: 'Mẫu thử ổn định' },
+  { key: 'stability_checks', table: 'stability_checks', owner: 'user_id', label: 'Kết quả thử ổn định' },
+  { key: 'pif_dossiers', table: 'pif_dossiers', owner: 'owner_id', label: 'Hồ sơ PIF' },
+  { key: 'my_pantry', table: 'my_pantry', owner: 'user_id', label: 'Tủ nguyên liệu' },
+  { key: 'my_ingredient_sources', table: 'my_ingredient_sources', owner: 'user_id', label: 'Nguồn nguyên liệu riêng' },
+  { key: 'my_ingredient_prices', table: 'my_ingredient_prices', owner: 'user_id', label: 'Giá của tôi' },
+  { key: 'user_equipment', table: 'user_equipment', owner: 'user_id', label: 'Bộ dụng cụ' },
+  { key: 'ingredient_watches', table: 'ingredient_watches', owner: 'user_id', label: 'Theo dõi nguyên liệu' },
+  { key: 'label_analyses', table: 'label_analyses', owner: 'user_id', label: 'Giải mã nhãn' },
+  { key: 'member_areas', table: 'member_areas', owner: 'user_id', label: 'Khu vực của tôi' },
+  { key: 'ingredient_offers', table: 'ingredient_offers', owner: 'user_id', label: 'Tin chia lẻ' },
+  { key: 'offer_requests', table: 'offer_requests', owner: 'user_id', label: 'Yêu cầu chia lẻ' },
+  { key: 'ingredient_wanted', table: 'ingredient_wanted', owner: 'user_id', label: 'Tin cần mua' },
+  { key: 'wanted_replies', table: 'wanted_replies', owner: 'user_id', label: 'Trả lời tin cần mua' },
+  { key: 'group_buys', table: 'group_buys', owner: 'user_id', label: 'Đợt mua chung tổ chức' },
+  { key: 'group_buy_joins', table: 'group_buy_joins', owner: 'user_id', label: 'Đợt mua chung tham gia' },
+  { key: 'exchange_feedback', table: 'exchange_feedback', owner: 'from_user', label: 'Đánh giá trao đổi đã gửi' },
+  { key: 'forum_posts', table: 'forum_posts', owner: 'author_id', label: 'Bài cộng đồng' },
+  { key: 'forum_replies', table: 'forum_replies', owner: 'author_id', label: 'Trả lời cộng đồng' },
+  { key: 'ingredient_reviews', table: 'ingredient_reviews', owner: 'user_id', label: 'Đánh giá nguyên liệu' },
+  { key: 'review_votes', table: 'review_votes', owner: 'user_id', label: 'Bình chọn hữu ích' },
+  { key: 'ingredient_proposals', table: 'ingredient_proposals', owner: 'user_id', label: 'Đề xuất nguyên liệu' },
+  { key: 'ingredient_substitutes', table: 'ingredient_substitutes', owner: 'user_id', label: 'Đề xuất thay thế' },
+  { key: 'supplier_reviews', table: 'supplier_reviews', owner: 'user_id', label: 'Đánh giá nhà cung cấp' },
+  { key: 'supplier_prices', table: 'supplier_prices', owner: 'user_id', label: 'Giá nhà cung cấp đã báo' },
+  { key: 'safety_warnings', table: 'safety_warnings', owner: 'created_by', label: 'Cảnh báo đã đề xuất' },
+  { key: 'content_reports', table: 'content_reports', owner: 'reporter_id', label: 'Báo cáo nội dung' },
+  { key: 'appeals', table: 'appeals', owner: 'user_id', label: 'Kháng nghị' },
+  { key: 'nomination_votes', table: 'nomination_votes', owner: 'voter_id', label: 'Phiếu bầu điều hành viên' },
+  { key: 'custom_requests', table: 'custom_requests', owner: 'member_id', label: 'Yêu cầu công thức độc quyền' },
+  { key: 'premium_orders', table: 'premium_orders', owner: 'member_id', label: 'Đơn gói Pro' },
+  { key: 'notifications', table: 'notifications', owner: 'user_id', label: 'Thông báo' },
+]

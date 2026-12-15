@@ -32,6 +32,18 @@ export default async function MakePage({ params, searchParams }: { params: Promi
   const batch = Number(b) > 0 && Number(b) <= 100000 ? Number(b) : Number(r.default_batch_g)
   const flow = buildFlow(r)
   const owned = user ? ((await supabase.from('user_equipment').select('equipment_id')).data ?? []).map((x) => x.equipment_id as string) : []
+  // Nguồn riêng đang thử hoặc đang dùng cho nguyên liệu của công thức: gắn sẵn vào mẻ khi ghi
+  const ingIds = [...new Set(r.phases.flatMap((p) => p.items.map((it) => it.ingredient.id)))]
+  const { data: srcData } = user && ingIds.length
+    ? await supabase.from('my_ingredient_sources').select('id, name, stage, ingredient_id, updated_at').in('ingredient_id', ingIds).in('stage', ['testing', 'in_use']).order('updated_at', { ascending: false })
+    : { data: [] }
+  const srcByIng = new Map<string, { id: number; name: string; stage: string }>()
+  for (const s of (srcData ?? []) as { id: number; name: string; stage: string; ingredient_id: string }[]) {
+    const cur = srcByIng.get(s.ingredient_id)
+    if (!cur || (cur.stage !== 'in_use' && s.stage === 'in_use')) srcByIng.set(s.ingredient_id, s)
+  }
+  const nameByIng = new Map(r.phases.flatMap((p) => p.items.map((it) => [it.ingredient.id, it.ingredient.name_vi] as const)))
+  const sources = [...srcByIng].map(([ingredientId, s]) => ({ ingredientId, ingredientName: nameByIng.get(ingredientId) ?? ingredientId, sourceId: s.id, sourceName: s.name, testing: s.stage === 'testing' }))
   const phases = r.phases.map((p, i) => ({
     code: p.code,
     name: p.name_vi,
@@ -66,6 +78,7 @@ export default async function MakePage({ params, searchParams }: { params: Promi
           recipeId={r.id}
           canLog={!!user && r.status === 'published'}
           phRange={flow.ph}
+          sources={sources}
         />
       )}
     </>

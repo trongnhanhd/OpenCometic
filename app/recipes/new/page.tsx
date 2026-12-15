@@ -8,6 +8,7 @@ import { labToEditor } from '@/lib/lab-draft'
 import { decodeRows } from '@/lib/lab'
 import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
 import RecipeEditor from '@/components/RecipeEditor'
+import DevFlow from '@/components/DevFlow'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Đăng công thức' }
@@ -34,6 +35,7 @@ export default async function NewRecipePage({ searchParams }: { searchParams: Pr
   const fromSkin = profile && profile.concerns.some((c) => c !== 'other')
   return (
     <>
+      <DevFlow current={3} />
       <header className="page-head">
         <h1>Đăng công thức mới</h1>
         <p className="lead">

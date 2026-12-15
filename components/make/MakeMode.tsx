@@ -6,6 +6,7 @@ import { analyzeStep, type PhaseKind } from '@/lib/process'
 import { EQUIP_GUIDE, techniqueById } from '@/lib/equipment-guide'
 import EquipIcon from './EquipIcon'
 import { logMake } from '@/app/recipes/[slug]/actions'
+import { DEFAULT_CODES, SAMPLE_CODES, SAMPLES } from '@/lib/stability'
 
 export type MakeItem = { key: string; name: string; pct: number; is_qs: boolean; is_optional: boolean; note: string | null }
 export type MakePhase = { code: string; name: string; kind: PhaseKind; temp: [number, number] | null; items: MakeItem[] }
@@ -81,6 +82,7 @@ export default function MakeMode(props: {
   recipeId: string
   canLog: boolean
   phRange: [number, number] | null
+  sources?: { ingredientId: string; ingredientName: string; sourceId: number; sourceName: string; testing: boolean }[]
 }) {
   const { phases, steps } = props
   const codes = phases.map((p) => p.code)
@@ -222,6 +224,7 @@ export default function MakeMode(props: {
                 <input type="hidden" name="slug" value={props.slug} />
                 <input type="hidden" name="recipe_id" value={props.recipeId} />
                 <input type="hidden" name="batch_g" value={batch} />
+                <input type="hidden" name="open" value="batch" />
                 <h3 className="mt-0">Ghi lại mẻ {vn(batch)} g</h3>
                 {props.containsWater && (
                   <label className="small">pH đo được{props.phRange && <span className="muted"> (mục tiêu {vn(props.phRange[0])}–{vn(props.phRange[1])})</span>}<br />
@@ -231,9 +234,33 @@ export default function MakeMode(props: {
                 <label className="small">Ghi chú (kết cấu, màu, mùi, điều chỉnh)<br />
                   <textarea name="note" rows={3} maxLength={1000} className="w-full" />
                 </label>
+                {props.sources && props.sources.length > 0 && (
+                  <fieldset className="plain-fieldset make-src">
+                    <legend className="small"><strong>Nguồn riêng dùng trong mẻ này</strong></legend>
+                    {props.sources.map((s) => (
+                      <label key={s.ingredientId} className="small row">
+                        <input type="checkbox" name={`src_${s.ingredientId}`} value={s.sourceId} defaultChecked />
+                        {s.ingredientName}: {s.sourceName}{s.testing && <span className="muted"> (đang thử)</span>}
+                      </label>
+                    ))}
+                    <p className="small muted m-0">Bỏ chọn nếu lần này bạn dùng hàng mua. Mẻ có ghi nguồn mới so sánh được nguồn riêng với hàng mua.</p>
+                  </fieldset>
+                )}
                 <label className="small row"><input type="checkbox" name="deduct" value="1" /> Trừ lượng nguyên liệu đã dùng khỏi tủ nguyên liệu</label>
+                <fieldset className="plain-fieldset make-stab">
+                  <label className="small row"><input type="checkbox" name="stab" value="1" defaultChecked={props.containsWater} /> Chia mẻ để thử ổn định nhanh</label>
+                  <p className="small muted m-0">Chia vài lọ nhỏ (15–30 g), mỗi lọ một điều kiện. Trang mẻ sẽ nhắc ngày kiểm tra và đưa kết luận.</p>
+                  <div className="check-chips">
+                    {SAMPLE_CODES.map((c) => (
+                      <label key={c} className="check-chip" title={SAMPLES[c].how}>
+                        <input type="checkbox" name={`s_${c}`} defaultChecked={DEFAULT_CODES.includes(c)} /><span>{c} · {SAMPLES[c].name}</span>
+                      </label>
+                    ))}
+                  </div>
+                  <label className="small">Khối lượng mỗi lọ (g, không bắt buộc) <input name="stab_weight" inputMode="decimal" className="input-xs" placeholder="20" /></label>
+                </fieldset>
                 <div className="row">
-                  <button className="btn" type="submit">Lưu mẻ</button>
+                  <button className="btn" type="submit">Ghi mẻ này</button>
                   <button type="button" className="btn secondary" onClick={() => go(0)}>Làm lại từ đầu</button>
                 </div>
               </form>

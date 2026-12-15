@@ -99,6 +99,7 @@ async function Nav() {
                   <Link href="/feed">Bảng tin</Link>
                   <Link href="/my/collections">Bộ sưu tập và yêu thích</Link>
                   <Link href="/my/skin">Hồ sơ da</Link>
+                  <Link href="/my/account">Tài khoản và bảo mật</Link>
                   <hr />
                   {WORKSHOP.map((f) => <Link key={f.key} href={f.href}>{f.label}</Link>)}
                   <Link href="/my/watches">Theo dõi nguyên liệu</Link>

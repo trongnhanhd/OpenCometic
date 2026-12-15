@@ -1,0 +1,130 @@
+import Link from 'next/link'
+import { redirect } from 'next/navigation'
+import Icon from '@/components/Icon'
+import Flash from '@/components/Flash'
+import { PifChecklist, PifProgress } from '@/components/pif/Readiness'
+import { getViewer } from '@/lib/supabase/server'
+import { progress } from '@/lib/pif'
+import { loadReadiness, normSnapshot } from '@/lib/pif-load'
+import type { Snapshot } from '@/lib/pif'
+import { createDossier } from './actions'
+import DevFlow from '@/components/DevFlow'
+
+export const dynamic = 'force-dynamic'
+export const metadata = { title: 'Hồ sơ PIF', robots: { index: false } }
+
+const STATUS = { draft: { cls: 'info', text: 'Bản nháp' }, ready: { cls: 'pass', text: 'Sẵn sàng' }, archived: { cls: 'warn', text: 'Lưu trữ' } } as const
+const vnDate = (s: string) => new Date(s).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })
+
+type Row = { id: string; product_name: string | null; brand: string | null; recipe_version: number; status: keyof typeof STATUS; updated_at: string; snapshot: { recipe: { title_vi: string; slug: string } } }
+
+/** Lý do không lập được hồ sơ cho công thức này (giống pif_scope_error trong CSDL) */
+function scopeError(r: { author_id: string | null; visibility: string; status: string; license: string }, uid: string) {
+  if (r.author_id === uid) return null
+  if (r.visibility === 'premium' || r.visibility === 'exclusive') return 'Công thức Pro và Đặt thiết kế cần giấy phép thương mại. Tính năng này sắp có.'
+  if (r.visibility === 'public' && r.status === 'published' && r.license === 'CC-BY-SA-4.0') return null
+  return 'Chỉ lập hồ sơ cho công thức của bạn hoặc công thức mở CC BY-SA 4.0 đã xuất bản.'
+}
+
+export default async function PifListPage({ searchParams }: { searchParams: Promise<{ recipe?: string }> }) {
+  const sp = await searchParams
+  const { supabase, user, isPremium } = await getViewer()
+  const back = sp.recipe ? `/my/pif?recipe=${encodeURIComponent(sp.recipe)}` : '/my/pif'
+  if (!user) redirect(`/login?next=${encodeURIComponent(back)}`)
+
+  const { data: rows } = await supabase
+    .from('pif_dossiers')
+    .select('id, product_name, brand, recipe_version, status, updated_at, snapshot->recipe')
+    .order('updated_at', { ascending: false })
+  const list = ((rows ?? []) as unknown as (Omit<Row, 'snapshot'> & { recipe: Row['snapshot']['recipe'] })[])
+
+  // Xem trước danh mục kiểm tra cho một công thức (mọi gói)
+  let preview: null | {
+    recipe: { id: string; slug: string; title_vi: string; version: number }
+    scope: string | null
+    rules: Awaited<ReturnType<typeof loadReadiness>>['rules']
+  } = null
+  if (sp.recipe && /^[\w-]{1,200}$/.test(sp.recipe)) {
+    const { data: r } = await supabase.from('recipes').select('id, slug, title_vi, version, author_id, visibility, status, license').eq('slug', sp.recipe).maybeSingle()
+    if (r) {
+      const scope = scopeError(r, user.id)
+      const { data: snap } = scope ? { data: null } : await supabase.rpc('pif_snapshot', { p_recipe_id: r.id })
+      const rules = snap ? (await loadReadiness(supabase, normSnapshot(snap as Snapshot), null)).rules : []
+      preview = { recipe: r, scope, rules }
+    }
+  }
+
+  return (
+    <>
+      <nav className="crumbs small" aria-label="Đường dẫn">
+        <Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Hồ sơ PIF</span>
+      </nav>
+      <DevFlow current={5} slug={preview?.recipe.slug ?? null} />
+      <header className="page-head">
+        <h1>Hồ sơ PIF</h1>
+        <p className="lead">
+          Bản nháp hồ sơ thông tin sản phẩm (PIF) theo ASEAN và danh sách việc còn thiếu, để mang tới xưởng gia công đạt CGMP-ASEAN.
+          Trang không công bố sản phẩm và không thay cho đánh giá an toàn có chữ ký.
+        </p>
+      </header>
+      <Flash />
+
+      {preview && (
+        <section className="card pif-preview" id="xem-truoc">
+          <div className="section-head">
+            <h2 className="mt-0">{preview.recipe.title_vi} <span className="muted small">phiên bản {preview.recipe.version}</span></h2>
+          </div>
+          {preview.scope || preview.rules.length === 0 ? (
+            <p className="status-card"><Icon name="lock" /><span>{preview.scope ?? 'Không đọc được công thức này.'}</span></p>
+          ) : (
+            <>
+              <PifProgress rules={preview.rules} />
+              <p className="small muted">Danh mục kiểm tra khi chưa lập hồ sơ: mục cần nhập hoặc tải tệp đều đang thiếu.</p>
+              <PifChecklist rules={preview.rules} />
+              {isPremium ? (
+                <form action={createDossier} className="row">
+                  <input type="hidden" name="recipe_id" value={preview.recipe.id} />
+                  <input type="hidden" name="slug" value={preview.recipe.slug} />
+                  <button className="btn pill" type="submit"><Icon name="add_circle" /> Lập hồ sơ từ phiên bản {preview.recipe.version}</button>
+                  <span className="small muted">Hồ sơ chụp lại công thức lúc này; sửa công thức sau đó không đổi hồ sơ.</span>
+                </form>
+              ) : (
+                <div className="card paywall">
+                  <p className="m-0">Lập, lưu, tải COA, SDS, phiếu kiểm nghiệm và in hồ sơ dành cho thành viên Pro.</p>
+                  <div className="row"><Link className="btn" href="/nang-cap#goi">Nâng cấp Pro</Link></div>
+                </div>
+              )}
+              {progress(preview.rules).printable ? null : (
+                <p className="small error-text">Lời trên nhãn có lời của thuốc: sửa ở <Link href={`/recipes/${preview.recipe.slug}/label`}>trang nhãn</Link> trước khi lập hồ sơ để in được.</p>
+              )}
+            </>
+          )}
+        </section>
+      )}
+
+      <section>
+        <div className="section-head"><h2>Hồ sơ của tôi</h2><span className="count-pill">{list.length}</span></div>
+        {list.length === 0 ? (
+          <p className="muted">
+            Chưa có hồ sơ. Mở một công thức của bạn hoặc công thức mở CC BY-SA 4.0 rồi bấm “Lập hồ sơ PIF”.
+          </p>
+        ) : (
+          <ul className="pif-list">
+            {list.map((d) => (
+              <li key={d.id} className="card">
+                <Link href={`/my/pif/${d.id}`}><strong>{d.product_name || d.recipe?.title_vi}</strong></Link>
+                {d.brand && <span className="muted"> · {d.brand}</span>}
+                <span className={`verdict ${STATUS[d.status].cls}`}>{STATUS[d.status].text}</span>
+                <span className="small muted">{d.recipe?.title_vi}, phiên bản {d.recipe_version} · cập nhật {vnDate(d.updated_at)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      <p className="small muted">
+        Hồ sơ và tệp chỉ bạn xem được; điều hành viên cũng không đọc được. Mỹ phẩm đem bán tại Việt Nam cần số tiếp nhận Phiếu công bố,
+        sản xuất tại cơ sở đủ điều kiện và có PIF lưu ít nhất 3 năm.
+      </p>
+    </>
+  )
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { SOURCE_STAGE } from '@/lib/sources'
 import { PRICE_STAT_SELECT, cheapestByIngredient, type PriceStat } from '@/lib/suppliers'
 import UserLink from '@/components/UserLink'
 import { notFound } from 'next/navigation'
@@ -38,6 +39,7 @@ import PhHelper from './PhHelper'
 import { addToCollection } from '@/app/collections/actions'
 import { changeStatusAction, forkRecipeAction, setVisibilityAction } from '../editor-actions'
 import { addComment, deleteComment, logMake, moderateComment, proposeWarning, toggleFavorite } from './actions'
+import DevFlow from '@/components/DevFlow'
 
 export const dynamic = 'force-dynamic'
 
@@ -174,6 +176,13 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const myPrices = priceData ? Object.fromEntries((priceData as { ingredient_id: string; price_vnd: number; pack_g: number }[]).map((p) => [p.ingredient_id, Number(p.price_vnd) / Number(p.pack_g)])) : null
   const recipeIngIds = [...new Set(r.phases.flatMap((p) => p.items.map((i) => i.ingredient.id)))]
   const { data: commData } = recipeIngIds.length ? await supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', recipeIngIds) : { data: [] }
+  // Nguồn riêng của người xem cho nguyên liệu trong công thức (để cải tiến bằng nguồn tự làm)
+  const { data: mySrcData } = user && recipeIngIds.length
+    ? await supabase.from('my_ingredient_sources').select('id, name, ingredient_id, stage').in('ingredient_id', recipeIngIds).neq('stage', 'dropped')
+    : { data: [] }
+  const mySources = (mySrcData ?? []) as { id: number; name: string; ingredient_id: string; stage: string }[]
+  const ingNameOf = new Map(r.phases.flatMap((p) => p.items.map((i) => [i.ingredient.id, i.ingredient.name_vi] as const)))
+  const remixTray = recipeIngIds.filter((x) => x !== 'ing_aqua').slice(0, 20).map((x) => x.replace(/^ing_/, '')).join(',')
   const communityPrices = Object.fromEntries([...cheapestByIngredient((commData ?? []) as PriceStat[])].map(([k, v]) => [k, v.vndPerG]))
   const { data: endData } = await supabase.from('recipe_endorsements').select(ENDORSEMENT_SELECT).eq('recipe_id', r.id).order('created_at')
   const endorsements = (endData ?? []) as unknown as Endorsement[]
@@ -369,6 +378,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
 
       <Flash />
 
+      {(published || isAuthor) && <DevFlow current={3} slug={r.slug} />}
       <header className="recipe-hero">
         <div className="hero-badges">
           {r.visibility === 'exclusive' && <span className="badge">Công thức độc quyền</span>}
@@ -429,6 +439,11 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           {isFavorite && <Link href="/my/favorites">Xem công thức yêu thích</Link>}
           <Link className="btn secondary small pill" href={`/recipes/${r.slug}/optimize`}>Tối ưu và cải tiến</Link>
           <Link className="btn secondary small pill" href={`/recipes/${r.slug}/history`}>Lịch sử phiên bản</Link>
+          {(isAuthor || r.visibility === 'public') ? (
+            <Link className="btn secondary small pill" href={`/my/pif?recipe=${r.slug}#xem-truoc`}>Lập hồ sơ PIF</Link>
+          ) : (
+            <span className="btn secondary small pill" aria-disabled="true" title="Công thức Pro và Đặt thiết kế cần giấy phép thương mại">Hồ sơ PIF: cần giấy phép thương mại, sắp có</span>
+          )}
           {user && published && (
             <details>
               <summary>Lưu vào bộ sưu tập</summary>
@@ -630,6 +645,31 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
 
           </div>
 
+          {recipeIngIds.length > 0 && (
+            <div className="card no-print">
+              <h3 className="aside-title"><Icon name="tune" /> Cải tiến công thức này</h3>
+              <ul className="tool-list">
+                <li><Link href={`/lab?recipe=${r.slug}`}><Icon name="science" /> Sửa thử tỷ lệ trong Phòng pha chế</Link></li>
+                <li><Link href={`/ingredients?tray=${encodeURIComponent(remixTray)}#khay`}><Icon name="biotech" /> Đưa nguyên liệu vào khay, thêm bớt chất</Link></li>
+                <li><Link href={`/shopping?r=${encodeURIComponent(`${r.slug}:${Math.round(Number(r.default_batch_g ?? 100))}`)}`}><Icon name="shopping_cart" /> Đi chợ cho một mẻ</Link></li>
+              </ul>
+              {mySources.length > 0 && (
+                <>
+                  <p className="small m-0 mt-s"><strong>Bạn có nguồn riêng</strong> cho nguyên liệu trong công thức:</p>
+                  <ul className="small m-0">
+                    {mySources.map((x) => (
+                      <li key={x.id}>
+                        <Link href={`/my/sources#nguon-${x.id}`}>{x.name}</Link>
+                        <span className="muted"> · thay {ingNameOf.get(x.ingredient_id) ?? x.ingredient_id} · {(SOURCE_STAGE[x.stage] ?? x.stage).toLowerCase()}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="small muted m-0 mt-s">Làm mẻ rồi ghi nguồn ở trang mẻ để so kết quả với hàng mua.</p>
+                </>
+              )}
+            </div>
+          )}
+
           <div className="card legal-cta no-print">
             <h3><Icon name="verified" /> Pháp lý và chức năng</h3>
             <p className="small m-s">
@@ -637,7 +677,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             </p>
             <div className="row">
               <Link className="btn secondary small pill" href={`/recipes/${r.slug}/legal`}>Tra cứu pháp lý</Link>
-              <Link className="btn secondary small pill" href={`/legal?recipe=${r.slug}#ket-qua`}>Phân tích khoảng tối ưu</Link>
+              <Link className="btn secondary small pill" href={`/giai-ma-nhan?recipe=${r.slug}#ket-qua`}>Phân tích khoảng tối ưu</Link>
             </div>
           </div>
 

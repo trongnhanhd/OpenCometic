@@ -1,3 +1,4 @@
+import { KIND_VI } from '@/lib/hlb'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { OFFER_KIND, fmtAmount, loadProvinces, myArea, offerPrice } from '@/lib/sharing'
@@ -32,6 +33,8 @@ import { loadFeedbackInsight } from '@/lib/feedback-insight'
 import { SKIN_TYPE, label } from '@/lib/labels'
 import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
 import { SkinScoreBars } from '@/components/lab/charts'
+import { parseTray, toggleTray, trayString, TRAY_MAX } from '@/lib/tray'
+import { SOURCE_KIND, SOURCE_STAGE } from '@/lib/sources'
 
 export const dynamic = 'force-dynamic'
 
@@ -78,8 +81,12 @@ type Post = { id: number; category: string; title: string; reply_count: number; 
 
 const num = (n: number) => Number(n).toLocaleString('vi-VN', { maximumFractionDigits: 3 })
 
-export default async function IngredientPage({ params }: { params: Promise<Params> }) {
+export default async function IngredientPage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ tray?: string | string[] }> }) {
   const { id } = await params
+  const tray = parseTray((await searchParams).tray)
+  const inTray = tray.includes(id)
+  const nextTray = trayString(toggleTray(tray, id))
+  const trayHref = `/ingredients${nextTray ? `?tray=${encodeURIComponent(nextTray)}` : ''}#khay`
   const { supabase, user, isStaff, isPremium } = await getViewer()
   const { data: ingData } = await supabase
     .from('ingredients')
@@ -106,12 +113,22 @@ export default async function IngredientPage({ params }: { params: Promise<Param
     supabase.from('ingredient_review_stats').select('ingredient_id, review_count, avg_stars, avg_quality, avg_ease, avg_scent').eq('ingredient_id', id).maybeSingle(),
     ing.source_ids.length ? supabase.from('sources').select('id, title, url').in('id', ing.source_ids) : Promise.resolve({ data: [] }),
   ])
+  const { data: mySrcData } = user
+    ? await supabase.from('my_ingredient_sources').select('id, name, kind, stage').eq('ingredient_id', id).order('updated_at', { ascending: false })
+    : { data: [] }
+  const mySources = (mySrcData ?? []) as { id: number; name: string; kind: string; stage: string }[]
 
   // Hợp với loại da nào: chấm nguyên liệu dùng riêng, theo mô hình phòng pha chế
   const [lab, profRes] = await Promise.all([
     loadLabData(supabase),
     user ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }).limit(1) : null,
   ])
+  const hlbInfo = lab.hlb?.[id] ?? null
+  // Công thức thử: dầu 20% trong nước để xem HLB cần; chất bảo quản 1% trong nền 25% dầu
+  const short = id.replace(/^ing_/, '')
+  const hlbDemo = `/lab?pt=leave_on&f=${encodeURIComponent(
+    hlbInfo?.kind === 'preservative' ? `aqua:74,cct:25,${short}:1` : hlbInfo?.kind === 'oil' ? `aqua:80,${short}:20` : `aqua:78,cct:20,${short}:2`,
+  )}`
   const labIng = lab.ingredients.find((x) => x.id === id) ?? null
   const fitPct = labIng ? scorePct(labIng) : 0
   const fitScores = labIng ? skinScores([{ ing: labIng, pct: fitPct }], lab, 'leave_on', null) : []
@@ -197,6 +214,8 @@ export default async function IngredientPage({ params }: { params: Promise<Param
           <div><dt>Liều thường dùng</dt><dd className="mono">{range || '—'}</dd></div>
           {guide && (guide.ph_min != null || guide.ph_max != null) && isPremium && <div><dt>pH hiệu quả</dt><dd className="mono accent">{guide.ph_min ?? '?'}–{guide.ph_max ?? '?'}</dd></div>}
           <div><dt>Đánh giá</dt><dd className="mono">{stat?.review_count ? <>★ {avg(stat.avg_stars)}<small> ({stat.review_count})</small></> : '—'}</dd></div>
+          {hlbInfo?.hlb != null && <div><dt>HLB</dt><dd className="mono">{num(hlbInfo.hlb)}</dd></div>}
+          {hlbInfo?.required_hlb != null && <div><dt>HLB cần</dt><dd className="mono">{num(hlbInfo.required_hlb)}</dd></div>}
           {traits?.comedogenic != null && <div><dt>Bít tắc</dt><dd className="mono">{traits.comedogenic}/5</dd></div>}
           <div><dt>Công thức dùng</dt><dd className="mono">{usedIn.length}</dd></div>
           {limits.length > 0 && <div><dt>Giới hạn pháp lý</dt><dd className="mono">{limits.length} <small>khu vực</small></dd></div>}
@@ -274,6 +293,21 @@ export default async function IngredientPage({ params }: { params: Promise<Param
             </table>
           )}
 
+          {hlbInfo && (
+            <>
+              <h2>Pha dầu và nước</h2>
+              <dl className="facts">
+                <dt>Nhóm</dt><dd>{KIND_VI[hlbInfo.kind]}</dd>
+                {hlbInfo.hlb != null && <><dt>HLB</dt><dd>{num(hlbInfo.hlb)}{hlbInfo.kind === 'lc' || hlbInfo.kind === 'cationic' ? <span className="muted small"> (không dùng để tính cặp nhũ hoá)</span> : null}</dd></>}
+                {hlbInfo.required_hlb != null && <><dt>HLB cần</dt><dd>{num(hlbInfo.required_hlb)} <span className="muted small">để nhũ hoá dầu trong nước</span></dd></>}
+                {hlbInfo.partition_k != null && <><dt>Phân bố dầu/nước</dt><dd>K ≈ {num(hlbInfo.partition_k)} <span className="muted small">(có dầu thì phần lớn chất này tan sang pha dầu)</span></dd></>}
+                {hlbInfo.note && <><dt>Ghi chú</dt><dd>{hlbInfo.note}</dd></>}
+                {hlbInfo.source_url && <><dt>Nguồn</dt><dd><a href={hlbInfo.source_url} target="_blank" rel="noreferrer">{new URL(hlbInfo.source_url).hostname}</a></dd></>}
+              </dl>
+              <p className="small muted">Phòng pha chế dùng các số này để tính HLB cần của pha dầu, gợi ý cặp nhũ hoá và liều bảo quản. <Link href={hlbDemo}>Thử trong phòng pha chế</Link></p>
+            </>
+          )}
+
           <h2>Hướng dẫn dùng</h2>
           {isPremium ? (
             guide || ranges.length ? (
@@ -339,8 +373,28 @@ export default async function IngredientPage({ params }: { params: Promise<Param
               {traits && traits.traits.length > 0 && <><dt>Đặc tính với da</dt><dd>{traits.traits.map((t) => traitName.get(t) ?? t).join(', ')}</dd></>}
               {traits?.comedogenic != null && <><dt>Chỉ số gây bít tắc</dt><dd>{traits.comedogenic}/5</dd></>}
             </dl>
-            <Link className="btn pill block" href={`/ingredients/check?i=${encodeURIComponent(id)}`}><Icon name="compare_arrows" /> Kiểm tra kết hợp</Link>
+            {id !== 'ing_aqua' && (inTray || tray.length < TRAY_MAX) && (
+              <Link className="btn pill block mb-xs" href={trayHref}>
+                <Icon name="science" /> {inTray ? 'Bỏ khỏi khay công thức' : tray.length ? `Thêm vào khay (đang có ${tray.length})` : 'Lên công thức với nguyên liệu này'}
+              </Link>
+            )}
+            <Link className="btn secondary pill block" href={`/ingredients/check?i=${encodeURIComponent(id)}`}><Icon name="compare_arrows" /> Kiểm tra kết hợp</Link>
             <Link className="btn secondary pill block mt-xs" href={`/ingredients/compare?id=${encodeURIComponent(id)}`}><Icon name="compare_arrows" /> So sánh với nguyên liệu khác</Link>
+          </div>
+          <div className="card">
+            <h3 className="aside-title"><Icon name="spa" /> Nguồn riêng của bạn</h3>
+            {!user ? (
+              <p className="small muted"><Link href={`/login?next=/ingredients/${encodeURIComponent(id)}`}>Đăng nhập</Link> để ghi sổ nguồn nguyên liệu tự tìm hoặc tự làm.</p>
+            ) : mySources.length === 0 ? (
+              <p className="small muted">Bạn tự chiết, tự ngâm hay tìm được nơi bán riêng? Ghi lại cách làm, tài liệu và giá vốn.</p>
+            ) : (
+              <ul className="small">
+                {mySources.map((s) => (
+                  <li key={s.id}><Link href={`/my/sources#nguon-${s.id}`}>{s.name}</Link> <span className="muted">· {SOURCE_KIND[s.kind] ?? s.kind} · {SOURCE_STAGE[s.stage] ?? s.stage}</span></li>
+                ))}
+              </ul>
+            )}
+            {user && <Link className="small" href={`/my/sources?ing=${encodeURIComponent(id)}#them`}>Thêm nguồn cho nguyên liệu này</Link>}
           </div>
           {sources.length > 0 && (
             <div className="card">

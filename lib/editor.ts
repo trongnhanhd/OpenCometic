@@ -23,6 +23,8 @@ export type EditorState = {
   active_time_min: string
   cost_tier: string
   storage_vi: string
+  /** lời quảng cáo / công dụng ghi trên nhãn */
+  label_claim_vi: string
   benefits_vi: string
   usage_vi: string
   target_users_vi: string
@@ -70,6 +72,7 @@ export const emptyRecipe = (): EditorState => ({
   active_time_min: '',
   cost_tier: '',
   storage_vi: '',
+  label_claim_vi: '',
   benefits_vi: '',
   usage_vi: '',
   target_users_vi: '',
@@ -87,9 +90,10 @@ export const phaseCode = (i: number) => String.fromCharCode(65 + i)
 
 /** Chuyển trạng thái form thành payload cho hàm SQL save_recipe */
 export function toPayload(s: EditorState) {
-  const { phases, steps, benefits_vi, usage_vi, target_users_vi, contraindications_vi, change_note, target_regions, ...rest } = s
+  const { phases, steps, benefits_vi, usage_vi, target_users_vi, contraindications_vi, change_note, target_regions, label_claim_vi, ...rest } = s
   return {
     ...rest,
+    label_claim_vi,
     change_note,
     details: { benefits_vi, usage_vi, target_users_vi, contraindications_vi },
     target_regions,

@@ -4,6 +4,7 @@ import { decodeRows, type ProductType } from '@/lib/lab'
 import { loadLabData } from '@/lib/lab-load'
 import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
 import FormulaLab, { type LabProfile } from '@/components/lab/FormulaLab'
+import DevFlow from '@/components/DevFlow'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   description: 'Thử tỷ lệ nguyên liệu và xem ngay điểm hợp da, biểu đồ đặc tính, liều hoạt chất, cửa sổ pH và cảnh báo theo hồ sơ da của bạn.',
 }
 
-type SP = { f?: string; pt?: string; ph?: string; hs?: string; recipe?: string }
+type SP = { f?: string; pt?: string; ph?: string; hs?: string; recipe?: string; src?: string }
 
 export default async function LabPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
@@ -41,6 +42,11 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
       : `chưa xem được thành phần của công thức “${r.title_vi}”`
   }
 
+  if (sp.src === 'tray' && rows.length && !source)
+    source = 'bản nháp từ khay nguyên liệu, tỷ lệ khởi điểm theo liều thường dùng. Chỉnh lại tỷ lệ và xem cảnh báo trước khi làm'
+  if (sp.src === 'decode' && rows.length && !source)
+    source = 'tỷ lệ ước lượng từ nhãn đã giải mã, không phải công thức thật của nhà sản xuất. Chỉnh lại tỷ lệ và thay các chất còn thiếu trước khi làm'
+
   const labProfiles: LabProfile[] = ((profiles?.data ?? []) as SkinProfile[]).map((p) => ({
     id: p.id, name: p.name, is_default: p.is_default, skin_type: p.skin_type, sensitivity: p.sensitivity, concerns: p.concerns ?? [],
     preferences: p.preferences ?? [], allergies: p.allergies, pregnant_or_nursing: p.pregnant_or_nursing, age_group: p.age_group,
@@ -49,6 +55,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
 
   return (
     <>
+      <DevFlow current={2} slug={sp.recipe ?? null} />
       <header className="page-head">
         <h1>Phòng pha chế theo hồ sơ da</h1>
         <p className="lead">

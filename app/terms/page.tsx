@@ -38,7 +38,7 @@ export default function TermsPage() {
         <ul>
           <li>Công thức Pro chỉ dành cho thành viên có gói Pro còn hạn; không chia sẻ lại nội dung Pro.</li>
           <li>Công thức độc quyền được thiết kế cho cá nhân người đặt, chỉ dùng cá nhân, không chia sẻ lại hay bán.</li>
-          <li>Giá và cách thanh toán của từng gói được ghi tại trang <Link href="/nang-cap">Pro</Link> và <Link href="/exclusive">Công thức độc quyền</Link>. Có vướng mắc về thanh toán, hãy liên hệ quản trị viên.</li>
+          <li>Giá và cách thanh toán của từng gói được ghi tại trang <Link href="/nang-cap">Pro</Link> và <Link href="/?tab=pro&dat=1">Đặt thiết kế</Link>. Có vướng mắc về thanh toán, hãy liên hệ quản trị viên.</li>
         </ul>
 
         <h2 id="tai-khoan">6. Tài khoản</h2>

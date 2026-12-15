@@ -109,7 +109,10 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
       </div>
 
       {top.length > 0 && (
-        <p className="small">Nổi bật cho bạn: {top.map((r, i) => <span key={r.id}>{i > 0 && ', '}<Link href={`/ingredients/${r.id}`}>{r.name}</Link> ({r.score})</span>)}.</p>
+        <p className="small">
+          Nổi bật cho bạn: {top.map((r, i) => <span key={r.id}>{i > 0 && ', '}<Link href={`/ingredients/${r.id}`}>{r.name}</Link> ({r.score})</span>)}.{' '}
+          <Link href={`/ingredients?tray=${encodeURIComponent(top.map((r) => r.id.replace(/^ing_/, '')).join(','))}#khay`}>Cho cả {top.length} vào khay nguyên liệu →</Link>
+        </p>
       )}
 
       <NeedsChart needs={needs} who={who} />

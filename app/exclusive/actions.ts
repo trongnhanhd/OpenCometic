@@ -13,12 +13,12 @@ const pick = (f: FormData, k: string, allowed: Record<string, string>) =>
 export async function createRequest(form: FormData) {
   const { supabase, isPremium } = await getViewer()
   if (!isPremium) {
-    await setFlash('err', 'Công thức độc quyền dành cho thành viên Pro. Nâng cấp gói Pro rồi gửi lại yêu cầu.')
+    await setFlash('err', 'Đặt thiết kế dành cho thành viên Pro. Nâng cấp gói Pro rồi gửi lại yêu cầu.')
     redirect('/nang-cap#goi')
   }
   if (form.get('consent') !== 'on') {
     await setFlash('err', 'Bạn cần đồng ý để chúng tôi lưu hồ sơ da phục vụ thiết kế công thức.')
-    redirect('/exclusive#dat-cong-thuc')
+    redirect('/?tab=pro&dat=1#dat-thiet-ke')
   }
   const rawType = str(form, 'request_type')
   const type = rawType === 'kit' || rawType === 'product' ? rawType : 'recipe'
@@ -37,7 +37,16 @@ export async function createRequest(form: FormData) {
     await setFlash('err', type === 'kit'
       ? 'Gói công thức + nguyên liệu cần khối lượng mẻ, số bộ, tên người nhận, số điện thoại và địa chỉ giao hàng đầy đủ.'
       : 'Gói sản phẩm cần dung tích, số hũ, tên người nhận, số điện thoại và địa chỉ giao hàng đầy đủ.')
-    redirect('/exclusive#dat-cong-thuc')
+    redirect('/?tab=pro&dat=1#dat-thiet-ke')
+  }
+  // Dạng sản phẩm chọn bằng nút (hoặc "Khác" kèm ô gõ); mục tiêu gom từ các nút chọn và phần mô tả thêm
+  const rawForm = str(form, 'product_form')
+  const productForm = (rawForm === 'other' ? str(form, 'product_form_other') : rawForm).slice(0, 120)
+  const goalTags = form.getAll('goal_tags').map(String).map((g) => g.trim()).filter(Boolean).slice(0, 10)
+  const goals = [goalTags.join(', '), str(form, 'goals')].filter(Boolean).join('. ').slice(0, 2000)
+  if (productForm.length < 2 || goals.length < 5) {
+    await setFlash('err', 'Hãy chọn dạng sản phẩm và ít nhất một mục tiêu (hoặc mô tả mong muốn).')
+    redirect('/?tab=pro&dat=1#dat-thiet-ke')
   }
   const { data, error } = await supabase
     .from('custom_requests')
@@ -45,7 +54,7 @@ export async function createRequest(form: FormData) {
       request_type: type,
       ...shipping,
       category: str(form, 'category'),
-      product_form: str(form, 'product_form'),
+      product_form: productForm,
       skin_type: str(form, 'skin_type'),
       concerns: pick(form, 'concerns', CONCERN),
       sensitivity: str(form, 'sensitivity') || 'low',
@@ -54,16 +63,16 @@ export async function createRequest(form: FormData) {
       climate: str(form, 'climate') || null,
       pregnant_or_nursing: form.get('pregnant_or_nursing') === 'on',
       preferences: pick(form, 'preferences', PREFERENCE),
-      goals: str(form, 'goals'),
+      goals,
     })
     .select('id')
     .single()
   if (error || !data) {
     await setFlash('err', error?.message ?? 'Không gửi được yêu cầu.')
-    redirect('/exclusive#dat-cong-thuc')
+    redirect('/?tab=pro&dat=1#dat-thiet-ke')
   }
   await setFlash('ok', 'Đã gửi yêu cầu. Ban quản trị sẽ xem hồ sơ da và báo giá cho bạn.')
-  revalidatePath('/exclusive')
+  revalidatePath('/')
   redirect(`/exclusive/${data.id}`)
 }
 
@@ -72,7 +81,7 @@ export async function cancelRequest(form: FormData) {
   const id = str(form, 'id')
   const { error } = await supabase.rpc('update_custom_request', { p_id: id, p_action: 'cancel' })
   await setFlash(error ? 'err' : 'ok', error ? error.message : 'Đã huỷ yêu cầu.')
-  revalidatePath('/exclusive')
+  revalidatePath('/')
   redirect(`/exclusive/${id}`)
 }
 

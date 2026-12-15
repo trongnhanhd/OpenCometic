@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { TRAY_MAX, trayString } from '@/lib/tray'
 import Icon from '@/components/Icon'
 import { getViewer } from '@/lib/supabase/server'
 import { fnLabel } from '@/lib/ingredients'
@@ -192,6 +193,7 @@ export default async function CheckPage({ searchParams }: { searchParams: Promis
         <div className="manage-grid">
           <button className="btn pill" type="submit">Kiểm tra</button>
           {ids.length > 0 && <Link className="btn secondary pill" href="/ingredients/check">Chọn lại</Link>}
+          {ids.length > 0 && <Link className="btn secondary pill" href={`/ingredients?tray=${trayString(ids.filter((x) => x !== 'ing_aqua').slice(0, TRAY_MAX))}#khay`}><Icon name="science" /> Cho vào khay để pha</Link>}
         </div>
       </form>
       </aside>

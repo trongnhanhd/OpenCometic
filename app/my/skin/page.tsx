@@ -55,7 +55,7 @@ export default async function SkinProfiles() {
       <h1>Hồ sơ da</h1>
       <p className="lead">
         Lưu loại da, vấn đề da, dị ứng và thói quen chăm sóc để dùng lại khi đặt{' '}
-        <Link href="/exclusive">công thức độc quyền</Link> hoặc khi chọn công thức phù hợp. Mỗi hồ sơ có gợi ý hoạt chất và khung công thức
+        <Link href="/?tab=pro&dat=1">đặt thiết kế công thức</Link> hoặc khi chọn công thức phù hợp. Mỗi hồ sơ có gợi ý hoạt chất và khung công thức
         theo <Link href="/skin-research">nghiên cứu hồ sơ da</Link>. Hồ sơ da là dữ liệu riêng: chỉ bạn xem và sửa được.
       </p>
       </header>
@@ -107,7 +107,7 @@ export default async function SkinProfiles() {
           </div>
           <div className="skin-block skin-plan-box">
             <SkinPlan p={p} profileId={p.id} />
-            <p className="small"><Link href={`/skin-match?hs=${p.id}`}>Xem nguyên liệu hợp với hồ sơ này</Link></p>
+            <p className="small"><Link href={`/skin-match?hs=${p.id}`}>Xem nguyên liệu hợp với hồ sơ này</Link> · <Link href={`/lab?hs=${p.id}`}>Pha thử theo hồ sơ này</Link></p>
           </div>
           <dl className="kv skin-kv">
             <dt>Ưu tiên</dt><dd>{p.preferences.length ? p.preferences.map((c) => label(PREFERENCE, c)).join(', ') : 'Không'}</dd>
@@ -119,7 +119,7 @@ export default async function SkinProfiles() {
             <dt>Cập nhật</dt><dd>{new Date(p.updated_at).toLocaleString('vi-VN')}</dd>
           </dl>
           <div className="row-actions skin-actions">
-            {isPremium && <Link className="btn pill small-btn" href={`/exclusive?hs=${p.id}#dat-cong-thuc`}><Icon name="auto_awesome" /> Đặt công thức với hồ sơ này</Link>}
+            {isPremium && <Link className="btn pill small-btn" href={`/?tab=pro&dat=1&hs=${p.id}#dat-thiet-ke`}><Icon name="auto_awesome" /> Đặt thiết kế với hồ sơ này</Link>}
             {!p.is_default && (
               <form action={setDefaultSkinProfile}><input type="hidden" name="id" value={p.id} /><button className="btn pill secondary small-btn" type="submit">Đặt làm mặc định</button></form>
             )}

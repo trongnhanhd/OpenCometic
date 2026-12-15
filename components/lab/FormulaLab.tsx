@@ -10,6 +10,7 @@ import {
   type LabData, type LabRow, type ProductType, type Warning,
 } from '@/lib/lab'
 import { ActiveDoseChart, CompositionBar, ContributionChart, PhWindowChart, SkinScoreBars, TraitDoseChart } from './charts'
+import EmulsionBlock from './EmulsionBlock'
 import LabFeel from './LabFeel'
 
 export type LabProfile = ProfileInput & { id: string; name: string; is_default: boolean }
@@ -244,6 +245,7 @@ export default function FormulaLab(props: {
           {rows.length > 0 && (
             <div className="row wrap">
               <Link className="btn small" href={props.loggedIn ? editorHref : `/login?next=${encodeURIComponent(editorHref)}`}>Mở trong trình soạn</Link>
+              <Link className="btn small secondary" href={`/shopping?d=${encodeURIComponent(encodeRows(rows))}&dg=50&dn=${encodeURIComponent('Bản nháp phòng pha chế')}`}>Đi chợ cho mẻ thử</Link>
               <button type="button" className="btn small secondary" onClick={copyLink}>{copied ? 'Đã chép liên kết' : 'Chép liên kết phân tích'}</button>
             </div>
           )}
@@ -299,6 +301,8 @@ export default function FormulaLab(props: {
                 </ul>
               </section>
             )}
+
+            <EmulsionBlock items={items} data={data} pt={pt} onApply={loadRows} />
 
             <div className="lab-charts">
               <SkinScoreBars scores={scores} mine={profile.skin_type} />

@@ -4,6 +4,8 @@ export const ICON_NAMES = [
   'bookmarks', 'delete', 'edit', 'explore', 'face', 'favorite', 'forum', 'gavel', 'groups', 'inventory_2', 'light_mode', 'monitoring',
   'notifications', 'payments', 'person', 'remove_circle', 'science', 'search', 'share', 'spa', 'storefront', 'thumb_up', 'tune',
   'verified', 'warning', 'history', 'handyman', 'shopping_cart', 'check_circle', 'lock',
+  'water_drop', 'design_services', 'local_shipping', 'sentiment_satisfied', 'content_cut', 'close',
+  'mail', 'workspace_premium', 'devices', 'download', 'delete_forever', 'manage_accounts',
 ] as const
 export type IconName = (typeof ICON_NAMES)[number]
 
