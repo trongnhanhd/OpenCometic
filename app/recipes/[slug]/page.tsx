@@ -38,6 +38,7 @@ import PhHelper from './PhHelper'
 import { addToCollection } from '@/app/collections/actions'
 import { changeStatusAction, forkRecipeAction, setVisibilityAction } from '../editor-actions'
 import { addComment, deleteComment, logMake, moderateComment, proposeWarning, toggleFavorite } from './actions'
+import DevFlow from '@/components/DevFlow'
 
 export const dynamic = 'force-dynamic'
 
@@ -369,6 +370,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
 
       <Flash />
 
+      {(published || isAuthor) && <DevFlow current={3} slug={r.slug} />}
       <header className="recipe-hero">
         <div className="hero-badges">
           {r.visibility === 'exclusive' && <span className="badge">Công thức độc quyền</span>}

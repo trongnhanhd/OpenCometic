@@ -4,6 +4,7 @@ import { decodeRows, type ProductType } from '@/lib/lab'
 import { loadLabData } from '@/lib/lab-load'
 import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
 import FormulaLab, { type LabProfile } from '@/components/lab/FormulaLab'
+import DevFlow from '@/components/DevFlow'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
@@ -52,6 +53,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
 
   return (
     <>
+      <DevFlow current={2} slug={sp.recipe ?? null} />
       <header className="page-head">
         <h1>Phòng pha chế theo hồ sơ da</h1>
         <p className="lead">
