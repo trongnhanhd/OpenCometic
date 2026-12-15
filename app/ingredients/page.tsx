@@ -3,6 +3,7 @@ import { getViewer } from '@/lib/supabase/server'
 import { plainPattern } from '@/lib/search'
 import Icon from '@/components/Icon'
 import AutoSubmitSelect from '@/components/AutoSubmitSelect'
+import DevFlow from '@/components/DevFlow'
 import { PRICE_STAT_SELECT, cheapestByIngredient, per100g, type PriceStat } from '@/lib/suppliers'
 import { ING_FUNCTION, ING_PHASE, avg, doseRange, fnLabel, type LibraryIngredient, type ReviewStats } from '@/lib/ingredients'
 import { TRAY_MAX, draftFromTray, labParam, parseTray, toggleTray, trayString } from '@/lib/tray'
@@ -83,6 +84,8 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
   const pantryIds = [...pantry].filter((id) => id !== 'ing_aqua').slice(0, TRAY_MAX)
 
   return (
+    <>
+    <DevFlow current={1} />
     <div className="layout-side">
       <div>
         <header className="page-head">
@@ -179,7 +182,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
                         <div className="row-sub">{i.inci_name}{i.functions.length ? ` · ${i.functions.map(fnLabel).join(', ')}` : ''}</div>
                       </td>
                       <td className="num">{doseRange(i.typical_use_min, i.typical_use_max) || <span className="muted">—</span>}</td>
-                      <td>{i.phase_hint ? ING_PHASE[i.phase_hint] ?? i.phase_hint : <span className="muted">—</span>}</td>
+                      <td className="phase-cell">{i.phase_hint ? ING_PHASE[i.phase_hint] ?? i.phase_hint : <span className="muted">—</span>}</td>
                       <td className="num">
                         {c ? (
                           <>
@@ -299,5 +302,6 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
         </div>
       </aside>
     </div>
+    </>
   )
 }
