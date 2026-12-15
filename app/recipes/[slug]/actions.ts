@@ -125,6 +125,16 @@ export async function logMake(form: FormData) {
   }).select('id').single()
   if (error || !made) return back(slug, { err: `Không lưu được: ${error?.message ?? 'lỗi không rõ'}` })
   let pantryMsg = ''
+  // Nguồn riêng chọn trong chế độ làm (src_<ingredient_id> = id nguồn); trigger kiểm tra nguồn là của người ghi
+  const srcRows = [...form.entries()]
+    .filter(([k, v]) => k.startsWith('src_') && /^ing_[\w-]{1,80}$/.test(k.slice(4)) && /^\d{1,12}$/.test(String(v)))
+    .slice(0, 40)
+    .map(([k, v]) => ({ make_id: made.id, ingredient_id: k.slice(4), source_id: Number(v) }))
+  let srcMsg = ''
+  if (srcRows.length) {
+    const { error: se } = await supabase.from('make_ingredient_sources').insert(srcRows)
+    srcMsg = se ? ' Chưa gắn được nguồn riêng, bạn ghi lại ở trang mẻ nhé.' : ` Đã gắn ${srcRows.length} nguồn riêng vào mẻ.`
+  }
   if (str(form, 'deduct') === '1' && batch > 0 && batch <= 100000) pantryMsg = await deductPantry(supabase, str(form, 'recipe_id'), batch)
   // Từ chế độ làm: mở trang mẻ, kèm bộ mẫu thử nhanh nếu chọn chia mẻ
   if (str(form, 'open') === 'batch') {
@@ -138,7 +148,7 @@ export async function logMake(form: FormData) {
       }
     }
     revalidatePath('/my/batches')
-    await setFlash('ok', `Đã ghi mẻ.${stabMsg}${pantryMsg}`)
+    await setFlash('ok', `Đã ghi mẻ.${srcMsg}${stabMsg}${pantryMsg}`)
     redirect(`/my/batches/${made.id}`)
   }
   await back(slug, { ok: `Cảm ơn bạn đã chia sẻ mẻ làm thử! Ghi tiếp nhật ký sau 1, 4, 12 tuần ở trang Nhật ký mẻ.${pantryMsg}` })

@@ -82,6 +82,7 @@ export default function MakeMode(props: {
   recipeId: string
   canLog: boolean
   phRange: [number, number] | null
+  sources?: { ingredientId: string; ingredientName: string; sourceId: number; sourceName: string; testing: boolean }[]
 }) {
   const { phases, steps } = props
   const codes = phases.map((p) => p.code)
@@ -233,6 +234,18 @@ export default function MakeMode(props: {
                 <label className="small">Ghi chú (kết cấu, màu, mùi, điều chỉnh)<br />
                   <textarea name="note" rows={3} maxLength={1000} className="w-full" />
                 </label>
+                {props.sources && props.sources.length > 0 && (
+                  <fieldset className="plain-fieldset make-src">
+                    <legend className="small"><strong>Nguồn riêng dùng trong mẻ này</strong></legend>
+                    {props.sources.map((s) => (
+                      <label key={s.ingredientId} className="small row">
+                        <input type="checkbox" name={`src_${s.ingredientId}`} value={s.sourceId} defaultChecked />
+                        {s.ingredientName}: {s.sourceName}{s.testing && <span className="muted"> (đang thử)</span>}
+                      </label>
+                    ))}
+                    <p className="small muted m-0">Bỏ chọn nếu lần này bạn dùng hàng mua. Mẻ có ghi nguồn mới so sánh được nguồn riêng với hàng mua.</p>
+                  </fieldset>
+                )}
                 <label className="small row"><input type="checkbox" name="deduct" value="1" /> Trừ lượng nguyên liệu đã dùng khỏi tủ nguyên liệu</label>
                 <fieldset className="plain-fieldset make-stab">
                   <label className="small row"><input type="checkbox" name="stab" value="1" defaultChecked={props.containsWater} /> Chia mẻ để thử ổn định nhanh</label>

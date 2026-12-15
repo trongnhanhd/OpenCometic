@@ -2242,3 +2242,4 @@ tr.decode-oneline td { font-size: 0.8rem; font-weight: 600; color: var(--muted);
 /* Tủ nguyên liệu: lối tự dựng công thức từ đồ đang có */
 .pantry-tray-h { display: flex; align-items: center; gap: 0.4rem; font-size: 1.05rem; margin: 0 0 0.35rem; }
 .pantry-tray-h .icon { color: var(--accent); }
+.make-src { display: grid; gap: 0.35rem; margin: 0.25rem 0; }
