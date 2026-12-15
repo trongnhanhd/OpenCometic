@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
+import { MAX_NAMES, splitNames } from '@/lib/ingredient-names'
 
 const ID = /^ing_[a-z0-9_]{1,100}$/
 
@@ -22,6 +23,46 @@ export async function savePantry(form: FormData) {
   await setFlash(error ? 'err' : 'ok', error ? error.message : `Đã lưu tủ nguyên liệu (${wanted.size} nguyên liệu).`)
   revalidatePath('/my/pantry')
   redirect('/my/pantry#goi-y')
+}
+
+/** Thêm vào tủ theo tên gõ tay, nhiều tên một lúc. Tên chưa có trong thư viện thành nguyên liệu tự nhập. */
+export async function addPantryNames(form: FormData) {
+  const supabase = await createClient()
+  const { data } = await supabase.auth.getUser()
+  if (!data.user) redirect('/login?next=/my/pantry')
+  // Có JavaScript: ô nhập đã khớp sẵn tên với thư viện (names_id) và chỉ gửi tên chưa khớp (names_new)
+  const matched = form.has('names_new') ? [...new Set(form.getAll('names_id').map(String).filter((x) => ID.test(x)))] : []
+  const names = splitNames(String(form.has('names_new') ? form.get('names_new') : form.get('names') ?? '')).map((e) => e.name)
+  if (!names.length && !matched.length) {
+    await setFlash('err', 'Hãy gõ ít nhất một tên nguyên liệu (từ 2 ký tự).')
+    redirect('/my/pantry#them-theo-ten')
+  }
+  if (names.length + matched.length > MAX_NAMES) {
+    await setFlash('err', `Mỗi lần thêm tối đa ${MAX_NAMES} tên.`)
+    redirect('/my/pantry#them-theo-ten')
+  }
+  const { data: resolved, error: e0 } = names.length ? await supabase.rpc('resolve_ingredient_names', { p_names: names }) : { data: [], error: null }
+  if (e0) {
+    await setFlash('err', e0.message)
+    redirect('/my/pantry#them-theo-ten')
+  }
+  const rows = [
+    ...matched.map((id) => ({ name: id, ingredient_id: id, created: false })),
+    ...((resolved ?? []) as { name: string; ingredient_id: string; created: boolean }[]),
+  ]
+  const { data: cur } = await supabase.from('my_pantry').select('ingredient_id')
+  const have = new Set(((cur ?? []) as { ingredient_id: string }[]).map((r) => r.ingredient_id))
+  const add = [...new Set(rows.map((r) => r.ingredient_id))].filter((id) => !have.has(id))
+  const { error } = add.length ? await supabase.from('my_pantry').insert(add.map((ingredient_id) => ({ ingredient_id }))) : { error: null }
+  const custom = rows.filter((r) => r.ingredient_id.startsWith('ing_u_') && r.name !== r.ingredient_id).map((r) => r.name)
+  const skipped = rows.length - add.length
+  await setFlash(error ? 'err' : 'ok', error ? error.message : [
+    `Đã thêm ${add.length} nguyên liệu vào tủ.`,
+    skipped > 0 ? `${skipped} tên đã có sẵn trong tủ.` : '',
+    custom.length ? `Chưa có trong thư viện (lưu là nguyên liệu tự nhập, chưa dùng để gợi ý công thức): ${custom.join(', ')}.` : '',
+  ].filter(Boolean).join(' '))
+  revalidatePath('/my/pantry')
+  redirect('/my/pantry#them-theo-ten')
 }
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/

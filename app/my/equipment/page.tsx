@@ -3,7 +3,10 @@ import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { EQUIP_CATEGORY, EQUIP_CATEGORY_ORDER, EQUIP_GUIDE } from '@/lib/equipment-guide'
 import EquipIcon from '@/components/make/EquipIcon'
-import { saveMyEquipment } from './actions'
+import { addEquipmentNames, deleteCustomEquipment, saveMyEquipment } from './actions'
+import IngredientNamesBox from '@/components/IngredientNamesBox'
+import Flash from '@/components/Flash'
+import Icon from '@/components/Icon'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Bộ dụng cụ của tôi' }
@@ -14,11 +17,13 @@ type Rec = { slug: string; title_vi: string; needs: string[] }
 export default async function MyEquipmentPage() {
   const { supabase, user } = await getViewer()
   if (!user) redirect('/login?next=/my/equipment')
-  const [{ data: eq }, { data: mine }, { data: recs }] = await Promise.all([
+  const [{ data: eq }, { data: mine }, { data: recs }, { data: customData }] = await Promise.all([
     supabase.from('equipment').select('id, name_vi, category'),
     supabase.from('user_equipment').select('equipment_id'),
     supabase.from('recipes').select('slug, title_vi, recipe_equipment(equipment_id)').eq('status', 'published').in('visibility', ['public', 'premium']).order('title_vi'),
+    supabase.from('user_custom_equipment').select('id, name').order('name'),
   ])
+  const custom = (customData ?? []) as { id: number; name: string }[]
   const list = (eq ?? []) as Eq[]
   const name = new Map(list.map((e) => [e.id, e.name_vi]))
   const have = new Set((mine ?? []).map((r) => r.equipment_id as string))
@@ -38,12 +43,43 @@ export default async function MyEquipmentPage() {
     <>
       <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Bộ dụng cụ</span></nav>
       <header className="page-head">
-        <h1>Bộ dụng cụ của tôi</h1>
+        <div className="head-row">
+          <h1 className="m-0">Bộ dụng cụ của tôi</h1>
+          <a className="btn pill" href="#them-dung-cu"><Icon name="add_circle" /> Thêm dụng cụ</a>
+        </div>
         <p className="lead">
           Đánh dấu dụng cụ bạn đang có. Trang công thức sẽ báo còn thiếu gì, chế độ làm từng bước đánh dấu sẵn dụng cụ có sẵn, và bên dưới
           là các công thức bạn làm được ngay. Danh sách này chỉ bạn thấy.
         </p>
       </header>
+
+      <Flash />
+      <section className="card panel mb-m" id="them-dung-cu" aria-labelledby="them-dung-cu-h">
+        <h2 id="them-dung-cu-h" className="aside-title"><Icon name="add_circle" /> Thêm dụng cụ</h2>
+        <form action={addEquipmentNames} className="pantry-names">
+          <IngredientNamesBox id="equip-names" name="names" rows={3} options={list.map((e) => ({ id: e.id, label: e.name_vi }))}
+            label="Gõ hoặc dán tên dụng cụ, mỗi dòng một tên hoặc cách nhau bằng dấu phẩy. Tên có trong danh mục sẽ được đánh dấu; tên khác lưu là dụng cụ tự thêm."
+            placeholder={'Cân điện tử, nhiệt kế\nKhuôn silicon, máy đánh trứng mini'} />
+          <div><button className="btn pill small-btn" type="submit"><Icon name="add_circle" /> Thêm vào bộ dụng cụ</button></div>
+        </form>
+        {custom.length > 0 && (
+          <div className="mt-s">
+            <h3 className="small m-0">Dụng cụ tự thêm ({custom.length})</h3>
+            <ul className="chip-list">
+              {custom.map((c) => (
+                <li key={c.id} className="chip">
+                  {c.name}
+                  <form action={deleteCustomEquipment} className="inline-form">
+                    <input type="hidden" name="id" value={c.id} />
+                    <button className="icon-btn tiny-btn" type="submit" aria-label={`Xoá ${c.name}`}>×</button>
+                  </form>
+                </li>
+              ))}
+            </ul>
+            <p className="tiny muted m-0">Dụng cụ tự thêm chỉ để bạn ghi nhớ; gợi ý “làm được ngay” chỉ tính dụng cụ trong danh mục.</p>
+          </div>
+        )}
+      </section>
 
       <div className="kit-stats">
         <div className="card stat-box"><span className="small muted">Đang có</span><strong className="mono">{have.size}/{list.length}</strong></div>

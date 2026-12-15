@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
+import { normName } from '@/lib/ingredient-names'
 
 export async function saveRecipeAction(payload: Record<string, unknown>): Promise<{ error: string }> {
   const supabase = await createClient()
@@ -14,6 +15,19 @@ export async function saveRecipeAction(payload: Record<string, unknown>): Promis
     target_regions?: string[]
     change_note?: string
     label_claim_vi?: string
+  }
+  // Tên gõ tay chưa khớp thư viện: đổi thành nguyên liệu có sẵn (nếu trùng tên/INCI) hoặc nguyên liệu tự nhập chờ duyệt
+  type Item = Record<string, unknown> & { ingredient_id?: string; custom_name?: string }
+  const phases = (Array.isArray(recipe.phases) ? recipe.phases : []) as { items?: Item[] }[]
+  const custom = [...new Set(phases.flatMap((p) => p.items ?? []).filter((i) => !i.ingredient_id && i.custom_name?.trim()).map((i) => i.custom_name!.trim()))]
+  if (custom.length) {
+    const { data: resolved, error: e0 } = await supabase.rpc('resolve_ingredient_names', { p_names: custom })
+    if (e0) return { error: e0.message }
+    const idOf = new Map(((resolved ?? []) as { name: string; ingredient_id: string }[]).map((r) => [normName(r.name), r.ingredient_id]))
+    for (const p of phases) {
+      p.items = (p.items ?? []).map(({ custom_name, ...i }) => (i.ingredient_id ? i : { ...i, ingredient_id: idOf.get(normName(custom_name ?? '')) ?? '' }))
+      if (p.items.some((i) => !i.ingredient_id)) return { error: 'Có dòng nguyên liệu chưa có tên hợp lệ (cần 2–120 ký tự).' }
+    }
   }
   const { data, error } = await supabase.rpc('save_recipe', { p: recipe })
   if (error) return { error: error.message }

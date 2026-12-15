@@ -6,7 +6,7 @@ import UserLink from '@/components/UserLink'
 import { ING_PHASE, fnLabel } from '@/lib/ingredients'
 import { PROPOSAL_SELECT, suggestIngredientId, type Proposal } from '@/lib/proposals'
 import { fmtTime } from '@/lib/forum'
-import { reviewProposal } from '@/app/ingredients/propose/actions'
+import { reviewCustomIngredient, reviewProposal } from '@/app/ingredients/propose/actions'
 import { moderateSubstituteAction } from '@/app/ingredients/substitute-actions'
 import { SUBSTITUTE_SELECT, type Substitute } from '@/lib/substitutes'
 
@@ -25,6 +25,21 @@ export default async function AdminIngredientsPage() {
     .limit(100)
   const { data: subData } = await supabase.from('ingredient_substitutes').select(SUBSTITUTE_SELECT).eq('status', 'pending').order('created_at').limit(100)
   const subs = (subData ?? []) as unknown as Substitute[]
+  // Nguyên liệu thành viên tự gõ tên (trình soạn công thức, tủ nguyên liệu)
+  const [{ data: customData }, { data: libData }] = await Promise.all([
+    supabase.from('ingredients').select('id, name_vi, created_by, author:profiles!ingredients_created_by_fkey(display_name)')
+      .eq('status', 'draft').not('created_by', 'is', null).order('name_vi').limit(200),
+    supabase.from('ingredients').select('id, name_vi, inci_name').eq('status', 'approved').order('name_vi'),
+  ])
+  const customs = (customData ?? []) as unknown as { id: string; name_vi: string; created_by: string; author: { display_name: string } | null }[]
+  const lib = (libData ?? []) as { id: string; name_vi: string; inci_name: string }[]
+  const { data: useData } = customs.length
+    ? await supabase.from('recipe_items').select('ingredient_id, recipe:recipes(slug, title_vi)').in('ingredient_id', customs.map((c) => c.id))
+    : { data: [] }
+  const usedIn = new Map<string, { slug: string; title_vi: string }[]>()
+  for (const u of (useData ?? []) as unknown as { ingredient_id: string; recipe: { slug: string; title_vi: string } | null }[]) {
+    if (u.recipe) usedIn.set(u.ingredient_id, [...(usedIn.get(u.ingredient_id) ?? []), u.recipe])
+  }
   const items = (data ?? []) as unknown as (Proposal & { author: { display_name: string } | null })[]
 
   return (
@@ -59,6 +74,40 @@ export default async function AdminIngredientsPage() {
               <input name="note" placeholder="Ghi chú (bắt buộc khi từ chối)" maxLength={1000} />
               <button className="btn small-btn" type="submit" name="decision" value="approve">Thêm vào thư viện</button>
               <button className="btn secondary small-btn" type="submit" name="decision" value="reject">Từ chối</button>
+            </form>
+          </li>
+        ))}
+      </ul>
+
+      <h2 id="tu-nhap">Nguyên liệu tự nhập</h2>
+      <p className="muted small">
+        Tên thành viên gõ khi soạn công thức hoặc thêm vào tủ mà chưa khớp thư viện. Công thức dùng các nguyên liệu này chưa xuất bản được.
+        Nếu đã có trong thư viện (sai chính tả, tên khác), gộp vào nguyên liệu đó; nếu là nguyên liệu mới, ghi INCI đã đối chiếu rồi duyệt.
+      </p>
+      {customs.length === 0 && <p className="muted">Không có nguyên liệu tự nhập nào đang chờ.</p>}
+      {customs.length > 0 && (
+        <datalist id="lib-ings">
+          {lib.map((i) => <option key={i.id} value={i.id}>{i.name_vi} ({i.inci_name})</option>)}
+        </datalist>
+      )}
+      <ul className="forum-list">
+        {customs.map((c) => (
+          <li key={c.id} className="card">
+            <h3 className="mb-xs">{c.name_vi} <span className="muted small mono">· {c.id}</span></h3>
+            <p className="small muted m-0">
+              <UserLink id={c.created_by} name={c.author?.display_name} /> ·{' '}
+              <a href={`https://ec.europa.eu/growth/tools-databases/cosing/search?keyword=${encodeURIComponent(c.name_vi)}`} target="_blank" rel="noopener noreferrer">Tra CosIng</a>
+              {(usedIn.get(c.id) ?? []).length > 0 && <> · Dùng trong: {usedIn.get(c.id)!.map((r, i) => <span key={r.slug}>{i > 0 && ', '}<Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link></span>)}</>}
+            </p>
+            <form action={reviewCustomIngredient} className="row-actions">
+              <input type="hidden" name="id" value={c.id} />
+              <label className="small">Tên <input name="name_vi" defaultValue={c.name_vi} maxLength={120} /></label>
+              <label className="small">INCI <input name="inci" placeholder="Tên INCI đã đối chiếu" maxLength={200} /></label>
+              <button className="btn small-btn" type="submit" name="action" value="approve">Duyệt vào thư viện</button>
+              <label className="small">Gộp vào <input name="merge_into" list="lib-ings" placeholder="ing_…" pattern="ing_[a-z0-9_]+" className="input-l" /></label>
+              <button className="btn secondary small-btn" type="submit" name="action" value="merge">Gộp</button>
+              <input name="note" placeholder="Ghi chú (bắt buộc khi từ chối)" maxLength={1000} />
+              <button className="btn secondary small-btn" type="submit" name="action" value="reject">Từ chối</button>
             </form>
           </li>
         ))}

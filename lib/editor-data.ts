@@ -2,10 +2,15 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import type { EditorState } from './editor'
 import type { FullRecipe } from './recipes'
 import { CLAIM_RULE_SELECT, type ClaimRule } from './claims'
+import { ingLabel } from './ingredient-names'
 
-export async function loadEditorOptions(supabase: SupabaseClient) {
+export async function loadEditorOptions(supabase: SupabaseClient, userId?: string) {
+  // Nguyên liệu tự nhập (nháp) chỉ hiện với người đã gõ ra nó
+  const visible = userId && /^[0-9a-f-]{36}$/i.test(userId)
+    ? `status.in.(approved,pending_review),and(status.eq.draft,created_by.eq.${userId})`
+    : 'status.in.(approved,pending_review)'
   const [{ data: ings }, { data: eq }, { data: tags }, { data: rules }] = await Promise.all([
-    supabase.from('ingredients').select('id, name_vi, name_en, inci_name, phase_hint, functions, typical_use_min, typical_use_max, status').neq('status', 'rejected').order('name_vi'),
+    supabase.from('ingredients').select('id, name_vi, name_en, inci_name, phase_hint, functions, typical_use_min, typical_use_max, status, created_by').or(visible).order('name_vi'),
     supabase.from('equipment').select('id, name_vi').order('category'),
     supabase.from('tags').select('id, label_vi').order('group'),
     supabase.from('claim_rules').select(CLAIM_RULE_SELECT).eq('active', true).order('position'),
@@ -13,7 +18,8 @@ export async function loadEditorOptions(supabase: SupabaseClient) {
   return {
     ingredients: (ings ?? []).map((i) => ({
       id: i.id as string,
-      label: `${i.name_vi} (${i.inci_name})`,
+      label: ingLabel(i.name_vi as string, i.inci_name as string),
+      custom: i.status === 'draft',
       inci: i.inci_name as string,
       names: [i.name_vi as string, (i.name_en as string | null) ?? ''].filter(Boolean),
       typicalMin: i.typical_use_min == null ? null : Number(i.typical_use_min),
@@ -65,6 +71,7 @@ export function recipeToEditor(r: FullRecipe): EditorState {
       items: p.items.map((i) => ({
         key: String(i.id),
         ingredient_id: i.ingredient.id,
+        name: ingLabel(i.ingredient.name_vi, i.ingredient.inci_name),
         percentage: str(i.percentage),
         is_qs: i.is_qs,
         is_optional: i.is_optional,

@@ -66,3 +66,22 @@ export async function reviewProposal(form: FormData) {
   revalidatePath('/ingredients')
   redirect('/admin/ingredients')
 }
+
+/** Điều hành viên: duyệt, gộp hoặc từ chối nguyên liệu thành viên tự gõ tên */
+export async function reviewCustomIngredient(form: FormData) {
+  const supabase = await client('/admin/ingredients')
+  const action = str(form, 'action')
+  const { data, error } = await supabase.rpc('review_custom_ingredient', {
+    p_id: str(form, 'id'),
+    p_action: action,
+    p_inci: str(form, 'inci') || null,
+    p_name_vi: str(form, 'name_vi') || null,
+    p_merge_into: str(form, 'merge_into') || null,
+    p_note: str(form, 'note') || null,
+  })
+  await setFlash(error ? 'err' : 'ok', error ? error.message
+    : action === 'approve' ? 'Đã duyệt nguyên liệu vào thư viện.' : action === 'merge' ? `Đã gộp vào ${data}.` : 'Đã từ chối nguyên liệu tự nhập.')
+  revalidatePath('/admin/ingredients')
+  revalidatePath('/ingredients')
+  redirect('/admin/ingredients#tu-nhap')
+}
