@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Icon from '@/components/Icon'
+import { TRAY_MAX, trayString } from '@/lib/tray'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
@@ -75,6 +76,22 @@ export default async function PantryPage() {
               {soon.length > 0 && <><strong>Hết hạn trong 30 ngày:</strong> {soon.map((r) => `${r.name} (${r.left} ngày)`).join(', ')}.</>}
             </p>
           </div>
+        )}
+        {rows.length > 0 && (
+          <section className="panel pantry-tray mb-m" aria-labelledby="pha-tu-tu">
+            <h2 id="pha-tu-tu" className="pantry-tray-h"><Icon name="science" /> Pha từ tủ</h2>
+            <p className="small muted m-0">
+              Ngoài các công thức có sẵn bên dưới, bạn có thể tự dựng công thức mới từ những gì đang có: nhặt vào khay, khay tự đề xuất tỷ lệ khởi điểm.
+            </p>
+            <div className="row wrap-row mt-s">
+              <Link className="btn secondary pill small-btn" href="/ingredients?mine=1#thu-vien">Chọn từ đồ trong tủ</Link>
+              {soon.length > 0 && (
+                <Link className="btn pill small-btn" href={`/ingredients?mine=1&tray=${trayString(soon.map((r) => r.ingredient_id).filter((id) => id !== 'ing_aqua').slice(0, TRAY_MAX))}#khay`}>
+                  Dùng {soon.length} thứ sắp hết hạn trước
+                </Link>
+              )}
+            </div>
+          </section>
         )}
         {needs.length > 0 && (
           <section className="mb-l" aria-labelledby="dang-can">
