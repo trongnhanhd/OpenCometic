@@ -70,6 +70,19 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
   ])
   const makeList = ((makes ?? []) as { id: number; made_on: string; batch_g: number | null; stability_plans: { id: number }[] | { id: number } | null }[])
     .filter((m) => (Array.isArray(m.stability_plans) ? m.stability_plans.length > 0 : !!m.stability_plans))
+  // Truy nguồn nguyên liệu: lấy nguồn đã ghi ở mẻ thử ổn định (hoặc mẻ gần nhất) để điền sẵn thẻ II
+  const traceMake = home?.makeId
+    ? (makes ?? []).find((m) => m.id === home.makeId) ?? { id: home.makeId, made_on: null }
+    : (makes ?? [])[0] ?? null
+  const { data: traceData } = traceMake
+    ? await supabase.from('make_ingredient_sources').select('ingredient_id, lot_note, source:my_ingredient_sources(name, kind), supplier:suppliers(name)').eq('make_id', traceMake.id)
+    : { data: [] }
+  type Trace = { ingredient_id: string; lot_note: string | null; source: { name: string; kind: string } | null; supplier: { name: string } | null }
+  const traceBy = new Map(((traceData ?? []) as unknown as Trace[]).map((t) => [t.ingredient_id, t]))
+  const traceSupplier = (t: Trace | undefined) => (t?.supplier?.name ?? (t?.source ? `Tự làm: ${t.source.name}` : ''))
+  const homemade = [...traceBy.values()].filter((t) => t.source && t.source.kind !== 'bought')
+  const savedMat = new Set(materials.filter((m) => m.supplier_name || m.lot_no).map((m) => m.ingredient_id))
+  const prefilled = [...new Set(snap.items.map((i) => i.ingredient_id))].filter((id) => !savedMat.has(id) && traceBy.has(id)).length
   const fb = ((feedback ?? []) as { skin_type: string; good: number; neutral: number; bad: number }[])
   const fbTotal = fb.reduce((s, x) => s + x.good + x.neutral + x.bad, 0)
   const fbBad = fb.reduce((s, x) => s + x.bad, 0)
@@ -192,21 +205,40 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
       <section className="card pif-card" id="the-2">
         <h2>II. Chất lượng nguyên liệu</h2>
         <p className="small muted">Mỗi nguyên liệu cần COA (phiếu kiểm nghiệm lô) và SDS (phiếu an toàn); hương liệu, tinh dầu cần thêm chứng nhận IFRA.</p>
+        {traceMake && prefilled > 0 && (
+          <p className="notice small">
+            Đã điền sẵn nơi mua và số lô của {prefilled} nguyên liệu từ <Link href={`/my/batches/${traceMake.id}#nguon-nguyen-lieu`}>mẻ {traceMake.made_on ? vnDate(traceMake.made_on) : 'thử ổn định'}</Link>.
+            {canEdit ? ' Kiểm tra rồi bấm Lưu ở từng dòng để ghi vào hồ sơ.' : ''}
+          </p>
+        )}
+        {homemade.length > 0 && (
+          <p className="status-card small m-0 mb-m">
+            <Icon name="warning" />
+            <span>
+              <strong>{homemade.length} nguyên liệu dùng nguồn tự làm</strong> ({homemade.map((t) => t.source!.name).join(', ')}): không có COA từ nhà cung cấp.
+              Khi gia công hoặc công bố, thay bằng hàng mua có COA, hoặc gửi mẫu nguồn tự làm đi kiểm nghiệm.
+            </span>
+          </p>
+        )}
         <table className="small">
           <thead><tr><th>Nguyên liệu</th><th>Nơi mua, số lô</th><th>Tệp</th></tr></thead>
           <tbody>
             {items.map((i) => {
               const m = matById.get(i.ingredient_id)
+              const t = traceBy.get(i.ingredient_id)
               const frag = i.functions.includes('fragrance')
               return (
                 <tr key={i.ingredient_id}>
-                  <td><strong>{i.name_vi}</strong><div className="muted">{i.inci_name}</div></td>
+                  <td>
+                    <strong>{i.name_vi}</strong><div className="muted">{i.inci_name}</div>
+                    {t?.source && t.source.kind !== 'bought' && <div className="verdict warn">Nguồn tự làm</div>}
+                  </td>
                   <td>
                     <form action={saveMaterial} className="pif-mat">
                       <input type="hidden" name="id" value={d.id} />
                       <input type="hidden" name="ingredient_id" value={i.ingredient_id} />
-                      <input name="supplier_name" defaultValue={m?.supplier_name ?? ''} placeholder="Nơi mua" maxLength={200} aria-label="Nơi mua" disabled={!canEdit} />
-                      <input name="lot_no" defaultValue={m?.lot_no ?? ''} placeholder="Số lô" maxLength={100} aria-label="Số lô" disabled={!canEdit} />
+                      <input name="supplier_name" defaultValue={m?.supplier_name || traceSupplier(t)} placeholder="Nơi mua" maxLength={200} aria-label="Nơi mua" disabled={!canEdit} />
+                      <input name="lot_no" defaultValue={m?.lot_no || t?.lot_note || ''} placeholder="Số lô" maxLength={100} aria-label="Số lô" disabled={!canEdit} />
                       {canEdit && <button className="btn small secondary" type="submit">Lưu</button>}
                     </form>
                   </td>
