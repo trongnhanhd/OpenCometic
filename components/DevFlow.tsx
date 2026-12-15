@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 /**
  * Thanh "Bạn đang ở đâu" trên trục phát triển sản phẩm, 5 chặng:
- * Nhãn hoặc hồ sơ da → Pha → Công thức → Làm và thử → Hồ sơ.
+ * Ý tưởng (nguyên liệu, nguồn riêng, nhãn, hồ sơ da) → Pha → Công thức → Làm và thử (đi chợ, ghi mẻ) → Hồ sơ.
  * Khi biết công thức (slug), các chặng sau trỏ thẳng tới đúng công thức đó.
  */
 export type FlowStage = 1 | 2 | 3 | 4 | 5
@@ -10,10 +10,10 @@ export type FlowStage = 1 | 2 | 3 | 4 | 5
 export function flowSteps(slug?: string | null) {
   const s = slug ? encodeURIComponent(slug) : null
   return [
-    { no: 1, title: 'Nhãn hoặc hồ sơ da', hint: 'Giải mã nhãn, hồ sơ da', href: '/giai-ma-nhan' },
+    { no: 1, title: 'Ý tưởng', hint: 'Nguyên liệu, nguồn riêng, nhãn', href: '/ingredients' },
     { no: 2, title: 'Pha', hint: 'Phòng pha chế, HLB, bảo quản', href: s ? `/lab?recipe=${s}` : '/lab' },
     { no: 3, title: 'Công thức', hint: 'Đăng, phiên bản, nhãn', href: s ? `/recipes/${s}` : '/recipes/new' },
-    { no: 4, title: 'Làm và thử', hint: 'Ghi mẻ, thử ổn định nhanh', href: s ? `/recipes/${s}/make` : '/my/batches' },
+    { no: 4, title: 'Làm và thử', hint: 'Đi chợ, ghi mẻ, thử ổn định', href: s ? `/recipes/${s}/make` : '/my/batches' },
     { no: 5, title: 'Hồ sơ', hint: 'Hồ sơ PIF trước khi gia công', href: s ? `/my/pif?recipe=${s}#xem-truoc` : '/my/pif' },
   ] as const
 }

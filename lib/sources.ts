@@ -58,3 +58,67 @@ export function sourceExpiry(s: Pick<MySource, 'made_on' | 'shelf_life_days'>): 
   d.setUTCDate(d.getUTCDate() + Number(s.shelf_life_days))
   return d.toISOString().slice(0, 10)
 }
+
+/** Mẻ đã dùng một nguồn (hoặc hàng mua đối chứng) và kết quả theo dõi gom từ nhật ký tuần. */
+export type MakeRef = { id: number; made_on: string; recipe: { title_vi: string } | null }
+export type MakeVerdict = { weeks: number; bad: string[] }
+export type SourceUsage = {
+  uses: { source_id: number; make: MakeRef }[]
+  bought: { ingredient_id: string; supplier: { name: string } | null; make: MakeRef }[]
+  verdict: Map<number, MakeVerdict>
+}
+
+const BAD: [keyof Chk, string][] = [['mold', 'mốc'], ['separated', 'tách lớp'], ['smell_changed', 'đổi mùi'], ['color_changed', 'đổi màu']]
+type Chk = { make_id: number; week: number; separated: boolean; smell_changed: boolean; color_changed: boolean; mold: boolean }
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Db = { from: (t: string) => any }
+
+export async function loadSourceUsage(supabase: Db, sourceIds: number[], ingredientIds: string[]): Promise<SourceUsage> {
+  const empty = { data: [] }
+  const [{ data: useData }, { data: boughtData }] = await Promise.all([
+    sourceIds.length
+      ? supabase.from('make_ingredient_sources').select('source_id, make:recipe_makes(id, made_on, recipe:recipes(title_vi))').in('source_id', sourceIds)
+      : empty,
+    ingredientIds.length
+      ? supabase.from('make_ingredient_sources').select('ingredient_id, supplier:suppliers(name), make:recipe_makes(id, made_on, recipe:recipes(title_vi))')
+          .in('ingredient_id', ingredientIds).not('supplier_id', 'is', null)
+      : empty,
+  ])
+  const uses = ((useData ?? []) as SourceUsage['uses']).filter((u) => u.make)
+  const bought = ((boughtData ?? []) as SourceUsage['bought']).filter((b) => b.make)
+  const makeIds = [...new Set([...uses.map((u) => u.make.id), ...bought.map((b) => b.make.id)])]
+  const { data: chkData } = makeIds.length
+    ? await supabase.from('make_checks').select('make_id, week, separated, smell_changed, color_changed, mold').in('make_id', makeIds)
+    : empty
+  const verdict = new Map<number, MakeVerdict>()
+  for (const c of (chkData ?? []) as Chk[]) {
+    const v = verdict.get(c.make_id) ?? { weeks: 0, bad: [] }
+    v.weeks = Math.max(v.weeks, c.week)
+    for (const [k, t] of BAD) if (c[k] && !v.bad.includes(t)) v.bad.push(t)
+    verdict.set(c.make_id, v)
+  }
+  return { uses, bought, verdict }
+}
+
+export const verdictText = (v: MakeVerdict | undefined) =>
+  !v ? 'chưa ghi theo dõi' : v.bad.length ? `${v.bad.join(', ')} (đến tuần ${v.weeks})` : `ổn đến tuần ${v.weeks}`
+
+const vnDay = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('vi-VN', { timeZone: 'UTC' })
+
+/** Bản nháp bài cộng đồng chia sẻ kết quả tìm hiểu một nguồn; người dùng sửa trước khi đăng. Không kèm giá vốn hay nơi lấy cụ thể. */
+export function sourcePostDraft(s: MySource, ingName: string | null, u: SourceUsage) {
+  const mine = u.uses.filter((x) => x.source_id === s.id).map((x) => x.make)
+  const ctrl = s.ingredient_id ? u.bought.filter((b) => b.ingredient_id === s.ingredient_id) : []
+  const line = (m: MakeRef) => `- ${m.recipe?.title_vi ?? 'Mẻ'} (${vnDay(m.made_on)}): ${verdictText(u.verdict.get(m.id))}`
+  const body = [
+    `Mình ${(SOURCE_STAGE[s.stage] ?? '').toLowerCase()} nguồn "${s.name}" (${(SOURCE_KIND[s.kind] ?? s.kind).toLowerCase()})${ingName ? `, dùng thay ${ingName}` : ''}.`,
+    s.method ? `\nCách làm:\n${s.method}` : '',
+    s.research ? `\nGhi chú tìm hiểu:\n${s.research}` : '',
+    mine.length ? `\nKết quả các mẻ dùng nguồn này:\n${mine.map(line).join('\n')}` : '',
+    ctrl.length ? `\nĐối chứng, mẻ dùng hàng mua:\n${ctrl.map((b) => line(b.make)).join('\n')}` : '',
+    s.links.length ? `\nTài liệu:\n${s.links.map((l) => `- ${l}`).join('\n')}` : '',
+    '\nMọi người đã thử cách này chưa? Có gì cần lưu ý thêm không?',
+  ].filter(Boolean).join('\n')
+  return { title: `Kết quả thử nguồn tự làm: ${s.name}`.slice(0, 200), body: body.slice(0, 20000) }
+}
