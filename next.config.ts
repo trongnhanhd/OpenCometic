@@ -16,7 +16,11 @@ const nextConfig: NextConfig = {
   experimental: { serverActions: { bodySizeLimit: '4mb' } },
   // Trang gói đổi đường dẫn /premium -> /nang-cap (giữ liên kết cũ)
   async redirects() {
-    return [{ source: '/premium', destination: '/nang-cap', permanent: true }]
+    return [
+      { source: '/premium', destination: '/nang-cap', permanent: true },
+      // Công cụ kiểm tra kết hợp đã bỏ: liên kết cũ về thư viện nguyên liệu
+      { source: '/ingredients/check', destination: '/ingredients', permanent: false },
+    ]
   },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]

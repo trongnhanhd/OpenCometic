@@ -1,6 +1,9 @@
 export type EditorItem = {
   key: string
+  /** Mã nguyên liệu trong thư viện; rỗng nếu tên gõ vào chưa khớp (sẽ thành nguyên liệu tự nhập khi lưu) */
   ingredient_id: string
+  /** Tên đang hiện trong ô nguyên liệu; bỏ trống thì hiện nhãn của nguyên liệu trong thư viện */
+  name?: string
   percentage: string
   is_qs: boolean
   is_optional: boolean
@@ -45,6 +48,7 @@ export const AUTO_TAGS = ['vegan', 'nut_free', 'fragrance_free']
 export const emptyItem = (): EditorItem => ({
   key: Math.random().toString(36).slice(2),
   ingredient_id: '',
+  name: '',
   percentage: '',
   is_qs: false,
   is_optional: false,
@@ -105,8 +109,13 @@ export function toPayload(s: EditorState) {
       temp_min: p.temp_min,
       temp_max: p.temp_max,
       items: p.items
-        .filter((it) => it.ingredient_id)
-        .map(({ key: _k, ...it }) => ({ ...it, percentage: it.percentage === '' ? '0' : it.percentage })),
+        .filter((it) => it.ingredient_id || it.name?.trim())
+        .map(({ key: _k, name, ...it }) => ({
+          ...it,
+          // Tên chưa có trong thư viện: máy chủ đổi thành nguyên liệu tự nhập trước khi lưu
+          ...(it.ingredient_id ? {} : { custom_name: (name ?? '').trim() }),
+          percentage: it.percentage === '' ? '0' : it.percentage,
+        })),
     })),
   }
 }

@@ -205,8 +205,7 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
       )}
       {cols.length >= 2 && (
         <p className="small muted">
-          Muốn biết các nguyên liệu này dùng chung trong một công thức được không? <Link href={`/ingredients/check?${cols.map((c) => `i=${encodeURIComponent(c.id)}`).join('&')}`}>Kiểm tra kết hợp</Link>.
-          Hợp rồi thì <Link href={`/ingredients?tray=${trayString(cols.map((c) => c.id).filter((x) => x !== 'ing_aqua'))}#khay`}>cho cả {cols.length} vào khay</Link> để dựng bản nháp.
+          Muốn dùng chung trong một công thức thì <Link href={`/ingredients?tray=${trayString(cols.map((c) => c.id).filter((x) => x !== 'ing_aqua'))}#khay`}>cho cả {cols.length} vào khay</Link> để dựng bản nháp.
           Giới hạn pháp lý ở đây là tóm tắt; xem chi tiết và nguồn trên trang từng nguyên liệu.
         </p>
       )}

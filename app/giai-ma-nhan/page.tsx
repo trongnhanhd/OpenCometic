@@ -13,6 +13,8 @@ import { ING_FUNCTION } from '@/lib/ingredients'
 import { CONFIDENCE_VI, decodeLabel, type DecodeInput, type DecodeResult } from '@/lib/decode'
 import { CLAIM_RULE_SELECT, MAX_CLAIM, checkClaims, type ClaimHit, type ClaimItem, type ClaimRule } from '@/lib/claims'
 import DevFlow from '@/components/DevFlow'
+import SuggestedProcess from '@/components/SuggestedProcess'
+import { suggestProcess } from '@/lib/suggest-process'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
@@ -110,7 +112,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
     <>
       <DevFlow current={1} />
       <header className="page-head">
-        <span className="chip doc-eyebrow"><Icon name="biotech" /> Nguyên liệu, an toàn</span>
+        <span className="chip doc-eyebrow"><Icon name="science" /> Công thức</span>
         <h1>Giải mã nhãn INCI</h1>
         <p className="lead">
           Dán bảng thành phần trên nhãn một sản phẩm. Từ thứ tự ghi nhãn, OpenCosmetic ước lượng khoảng tỷ lệ của từng chất, nhận diện chức
@@ -211,6 +213,19 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
                 <span className="muted small">
                   {view.labRows} / {view.decode.rows.length} chất có trong thư viện nguyên liệu sẽ được mở; các chất còn lại cần thay bằng nguyên liệu tương đương.
                 </span>
+              </div>
+            </>
+          )}
+
+          {view.process && (
+            <>
+              <div className="section-head" id="cach-lam-goi-y"><h2>Cách làm gợi ý</h2></div>
+              <p className="muted small">
+                Dựng từ vai trò của từng chất trên nhãn{view.decode ? ' và tỷ lệ ước lượng' : ''}: chia pha, nhiệt độ, thứ tự thêm và bước chỉnh pH.
+                Đây là cách làm phổ biến cho kiểu sản phẩm này, không phải quy trình của nhà sản xuất.
+              </p>
+              <div className="card">
+                <SuggestedProcess result={view.process} names={view.processNames} pcts={view.processPcts} />
               </div>
             </>
           )}
@@ -326,8 +341,25 @@ async function buildView(
   const q = new URLSearchParams({ src: 'decode', f: labParts.join(','), pt: productType })
   if (ph !== null) q.set('ph', String(ph))
 
+  // Cách làm gợi ý từ các chất trên nhãn và tỷ lệ (thật hoặc ước lượng)
+  const process = lines.length
+    ? suggestProcess({
+        items: lines.map((l, i) => {
+          const it = itemByLine.get(l)
+          const c = catByLine.get(l)
+          return { name: it?.ing.inci_name ?? c?.entry.inci_name ?? l.name, label: l.name, pct: pctOf(i), phase: it?.ing.phase_hint ?? null, functions: it?.ing.functions ?? c?.entry.functions ?? [] }
+        }),
+        productType,
+        phMin: ph,
+        phMax: ph,
+      })
+    : null
+
   return {
     result,
+    process,
+    processNames: lines.map((l) => l.name),
+    processPcts: lines.map((_, i) => pctOf(i)),
     decode,
     meta,
     claims,

@@ -3,9 +3,9 @@ import Icon from '@/components/Icon'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
-import { CHECK_SELECT, CHECK_WEEKS, checkSummary, dueWeeks, type MakeCheck } from '@/lib/batches'
+import { CHECK_SELECT, CHECK_WEEKS, checkSummary, dueWeeks, recipeChoices, type MakeCheck } from '@/lib/batches'
 import { daysSince, dueDays, type SampleCode } from '@/lib/stability'
-import { deleteMake, saveCheck } from './actions'
+import { addMake, deleteMake, saveCheck } from './actions'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Nhật ký mẻ', robots: { index: false } }
@@ -22,6 +22,8 @@ export default async function BatchesPage() {
     .order('made_on', { ascending: false })
     .limit(100)
   const makes = (data ?? []) as unknown as Make[]
+  const { data: recData } = await supabase.from('recipes').select('id, slug, title_vi').eq('status', 'published').order('title_vi').limit(2000)
+  const choices = recipeChoices((recData ?? []) as { id: string; slug: string; title_vi: string }[])
   const { data: checkData } = makes.length
     ? await supabase.from('make_checks').select(CHECK_SELECT).in('make_id', makes.map((m) => m.id)).order('week')
     : { data: [] }
@@ -51,13 +53,33 @@ export default async function BatchesPage() {
     <>
       <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Nhật ký mẻ</span></nav>
       <header className="page-head">
-        <h1>Nhật ký mẻ</h1>
+        <div className="head-row">
+          <h1 className="m-0">Nhật ký mẻ</h1>
+          <a className="btn pill" href="#them-me"><Icon name="add_circle" /> Thêm mẻ</a>
+        </div>
         <p className="lead">
           Ghi lại mẻ của bạn sau 1, 4 và 12 tuần: có tách lớp, đổi mùi, đổi màu, mốc không, pH bao nhiêu. Nhật ký của mọi người được
-          tổng hợp thành mục “Độ ổn định từ cộng đồng” trên trang công thức. Thêm mẻ mới bằng nút “Ghi mẻ này” ở cuối chế độ làm từng bước, kèm tuỳ chọn chia mẻ để thử ổn định nhanh.
+          tổng hợp thành mục “Độ ổn định từ cộng đồng” trên trang công thức. Thêm mẻ ngay tại đây (chọn công thức đã làm), hoặc bằng nút “Ghi mẻ này” ở cuối chế độ làm từng bước, kèm tuỳ chọn chia mẻ để thử ổn định nhanh.
         </p>
       </header>
       <Flash />
+      <section className="card panel mb-m" id="them-me" aria-labelledby="them-me-h">
+        <h2 id="them-me-h" className="aside-title"><Icon name="add_circle" /> Thêm mẻ</h2>
+        <form action={addMake} className="add-make">
+          <datalist id="recipe-options">{choices.map((c) => <option key={c.id} value={c.label} />)}</datalist>
+          <label className="field"><span>Công thức đã làm</span>
+            <input name="recipe" list="recipe-options" required autoComplete="off" placeholder="Gõ tên công thức rồi chọn trong gợi ý" maxLength={300} />
+          </label>
+          <div className="batch-fields">
+            <label className="field"><span>Ngày làm</span><input name="made_on" type="date" max={today} defaultValue={today} /></label>
+            <label className="field"><span>Khối lượng mẻ (g)</span><input name="batch_g" inputMode="decimal" className="input-xs" /></label>
+            <label className="field"><span>pH lúc làm</span><input name="ph" inputMode="decimal" className="input-xs" /></label>
+            <label className="field grow"><span>Ghi chú</span><input name="note" maxLength={2000} placeholder="Đổi gì so với công thức, cảm nhận ban đầu…" /></label>
+          </div>
+          <div><button className="btn pill small-btn" type="submit"><Icon name="add_circle" /> Thêm vào nhật ký</button></div>
+        </form>
+        <p className="tiny muted m-0">Chỉ ghi được mẻ của công thức đã xuất bản. Công thức nháp của bạn: xuất bản xong rồi ghi mẻ.</p>
+      </section>
       {todayList.length > 0 && (
         <section className="status-card due-card today-card" aria-label="Hôm nay cần kiểm tra">
           <Icon name="notifications" />
