@@ -71,7 +71,10 @@ export default async function PantryPage() {
     <>
       <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Tủ nguyên liệu</span></nav>
       <header className="page-head">
-      <h1>Tủ nguyên liệu</h1>
+      <div className="head-row">
+        <h1 className="m-0">Tủ nguyên liệu</h1>
+        <a className="btn pill" href="#them-theo-ten"><Icon name="add_circle" /> Thêm nguyên liệu</a>
+      </div>
       <p className="lead">
         Đánh dấu nguyên liệu bạn đang có, OpenCosmetic sẽ gợi ý công thức làm được ngay hoặc chỉ thiếu vài thứ. Nước cất coi như luôn có;
         nguyên liệu tuỳ chọn không tính. Chỉ bạn thấy tủ của mình.
@@ -81,6 +84,15 @@ export default async function PantryPage() {
 
       <div className="layout-side">
       <div>
+        <section className="card panel mb-m" id="them-theo-ten" aria-labelledby="them-theo-ten-h">
+          <h2 id="them-theo-ten-h" className="aside-title"><Icon name="add_circle" /> Thêm nguyên liệu</h2>
+          <form action={addPantryNames} className="pantry-names">
+            <IngredientNamesBox id="pantry-names" name="names" rows={3} options={nameOptions}
+              label="Gõ hoặc dán tên nguyên liệu (tiếng Việt, tiếng Anh hoặc INCI), mỗi dòng một tên hoặc cách nhau bằng dấu phẩy. Tên chưa có trong thư viện vẫn được lưu vào tủ dưới dạng nguyên liệu tự nhập."
+              placeholder={'Glycerin, Dầu dừa, Niacinamide\nTinh dầu bưởi tự chưng'} />
+            <div><button className="btn pill small-btn" type="submit"><Icon name="add_circle" /> Thêm vào tủ</button></div>
+          </form>
+        </section>
         {(expired.length > 0 || soon.length > 0) && (
           <div className="status-card mb-m">
             <Icon name="warning" />
@@ -187,15 +199,6 @@ export default async function PantryPage() {
             </p>
           </section>
         )}
-        <section className="card panel mb-m" id="them-theo-ten" aria-labelledby="them-theo-ten-h">
-          <h2 id="them-theo-ten-h" className="aside-title"><Icon name="playlist_add" /> Thêm theo tên</h2>
-          <form action={addPantryNames} className="pantry-names">
-            <IngredientNamesBox id="pantry-names" name="names" rows={3} options={nameOptions}
-              label="Gõ hoặc dán tên nguyên liệu (tiếng Việt, tiếng Anh hoặc INCI), mỗi dòng một tên hoặc cách nhau bằng dấu phẩy. Tên chưa có trong thư viện vẫn được lưu vào tủ dưới dạng nguyên liệu tự nhập."
-              placeholder={'Glycerin, Dầu dừa, Niacinamide\nTinh dầu bưởi tự chưng'} />
-            <div><button className="btn pill small-btn" type="submit"><Icon name="add_circle" /> Thêm vào tủ</button></div>
-          </form>
-        </section>
         <div className="section-head"><h2>Nguyên liệu của tôi</h2><span className="count-pill">{have.size}</span></div>
         <form action={savePantry} className="pantry-form">
           {extras.length > 0 && (

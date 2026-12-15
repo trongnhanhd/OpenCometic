@@ -39,3 +39,10 @@ export function dueWeeks(madeOn: string, done: number[], today = new Date()): nu
   const days = Math.floor((today.getTime() - new Date(`${madeOn}T00:00:00Z`).getTime()) / 86400000)
   return CHECK_WEEKS.filter((w) => days >= w * 7 && !done.includes(w))
 }
+
+/** Nhãn chọn công thức khi thêm mẻ: tên công thức, thêm đường dẫn nếu trùng tên. */
+export function recipeChoices(rows: { id: string; slug: string; title_vi: string }[]) {
+  const count = new Map<string, number>()
+  for (const r of rows) count.set(r.title_vi.toLowerCase(), (count.get(r.title_vi.toLowerCase()) ?? 0) + 1)
+  return rows.map((r) => ({ id: r.id, label: (count.get(r.title_vi.toLowerCase()) ?? 0) > 1 ? `${r.title_vi} (${r.slug})` : r.title_vi }))
+}

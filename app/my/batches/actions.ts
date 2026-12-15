@@ -4,9 +4,10 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
+import { recipeChoices } from '@/lib/batches'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
-const ph = (f: FormData) => {
+function ph(f: FormData) {
   const v = str(f, 'ph').replace(',', '.')
   const n = Number(v)
   return v && Number.isFinite(n) && n >= 0 && n <= 14 ? n : null
@@ -51,4 +52,35 @@ export async function deleteMake(form: FormData) {
   await setFlash(error ? 'err' : 'ok', error ? error.message : 'Đã xoá mẻ và nhật ký của mẻ.')
   revalidatePath('/my/batches')
   redirect('/my/batches')
+}
+
+/** Thêm mẻ từ trang Nhật ký mẻ: chọn công thức đã xuất bản theo tên, ngày làm, khối lượng, pH. */
+export async function addMake(form: FormData) {
+  const supabase = await createClient()
+  const { data } = await supabase.auth.getUser()
+  if (!data.user) redirect('/login?next=/my/batches')
+  const typed = str(form, 'recipe').toLowerCase()
+  const { data: recs } = await supabase.from('recipes').select('id, slug, title_vi').eq('status', 'published').order('title_vi').limit(2000)
+  const pick = recipeChoices((recs ?? []) as { id: string; slug: string; title_vi: string }[]).find((r) => r.label.toLowerCase() === typed)
+  if (!pick) {
+    await setFlash('err', 'Chọn một công thức đã xuất bản trong danh sách gợi ý.')
+    redirect('/my/batches#them-me')
+  }
+  const batch = Number(str(form, 'batch_g').replace(',', '.'))
+  const date = str(form, 'made_on')
+  const { data: made, error } = await supabase.from('recipe_makes').insert({
+    recipe_id: pick.id,
+    user_id: data.user.id,
+    batch_g: Number.isFinite(batch) && batch > 0 && batch <= 100000 ? batch : null,
+    ph_measured: ph(form),
+    note: str(form, 'note').slice(0, 2000) || null,
+    ...(/^\d{4}-\d{2}-\d{2}$/.test(date) ? { made_on: date } : {}),
+  }).select('id').single()
+  if (error || !made) {
+    await setFlash('err', `Không lưu được: ${error?.message ?? 'lỗi không rõ'}`)
+    redirect('/my/batches#them-me')
+  }
+  await setFlash('ok', 'Đã thêm mẻ. Ghi nhật ký sau 1, 4 và 12 tuần để theo dõi độ ổn định.')
+  revalidatePath('/my/batches')
+  redirect(`/my/batches/${made.id}`)
 }
