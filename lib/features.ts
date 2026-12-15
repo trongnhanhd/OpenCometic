@@ -31,11 +31,12 @@ export const ACCESS_LABEL: Record<Access, string> = { open: 'Mọi người', me
 
 export const FEATURE_GROUPS: FeatureGroup[] = [
   {
-    key: 'recipes', short: 'Công thức', label: 'Công thức', icon: 'science', desc: 'Tìm, làm theo, đăng và lưu công thức',
+    key: 'recipes', short: 'Công thức', label: 'Công thức', icon: 'science', desc: 'Tìm, làm theo, đăng công thức, giải mã nhãn',
     items: [
       { key: 'library', href: '/', label: 'Thư viện công thức mở', desc: 'Tìm, lọc theo loại da; xếp hạng công thức và nguyên liệu', access: 'open' },
       { key: 'top', href: '/#xep-hang', label: 'Xếp hạng', desc: 'Công thức theo điểm ★, nguyên liệu dùng nhiều nhất', access: 'open', hideInMenu: true },
       { key: 'new', href: '/recipes/new', label: 'Đăng công thức', desc: 'Chỉ cần nhập thành phần: chia pha, cách làm gợi ý, kiểm tra an toàn tự động, gửi duyệt', access: 'member' },
+      { key: 'decode', href: '/giai-ma-nhan', label: 'Giải mã nhãn INCI', desc: 'Ước lượng tỷ lệ từ nhãn, chất cấm, kiểm tra lời quảng cáo', access: 'member', free: '5 nhãn mỗi tháng', premium: 'Không giới hạn, thêm giới hạn từng chất theo 6 khu vực' },
       { key: 'saved', href: '/my/collections', label: 'Bộ sưu tập và yêu thích', desc: 'Lưu công thức, gom thành bộ sưu tập chia sẻ được', access: 'member', hideInMenu: true },
       { key: 'premium_recipes', href: '/?tab=pro', label: 'Công thức Pro', desc: 'Công thức do ban biên tập soạn theo 13 tiêu chuẩn', access: 'premium', free: 'Xem tên, công dụng, nhãn INCI, cảnh báo' , premium: 'Xem đủ tỷ lệ, quy trình, bản in, file tải' },
       { key: 'exclusive', href: '/?tab=pro&dat=1', label: 'Đặt thiết kế', desc: 'Công thức thiết kế riêng theo hồ sơ da', access: 'premium' },
@@ -51,13 +52,11 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
   {
-    key: 'ingredients', short: 'Nguyên liệu', label: 'Nguyên liệu, an toàn', icon: 'biotech', desc: 'Tra cứu, so sánh, giải mã nhãn và pháp lý',
+    key: 'ingredients', short: 'Nguyên liệu', label: 'Nguyên liệu, an toàn', icon: 'biotech', desc: 'Tra cứu, so sánh và pháp lý',
     items: [
       { key: 'ingredients', href: '/ingredients', label: 'Thư viện nguyên liệu', desc: 'Chức năng, liều dùng, đặc tính với da, nơi mua, đánh giá', access: 'open', premium: 'Hướng dẫn dùng: pH hiệu quả, nồng độ tối ưu theo tác dụng, nên kết hợp, cần tránh' },
       { key: 'compare', href: '/ingredients/compare', label: 'So sánh nguyên liệu', desc: 'Đặt cạnh nhau tối đa 4 nguyên liệu', access: 'open' },
-      { key: 'decode', href: '/giai-ma-nhan', label: 'Giải mã nhãn INCI', desc: 'Ước lượng tỷ lệ từ nhãn, chất cấm, kiểm tra lời quảng cáo', access: 'member', free: '5 nhãn mỗi tháng', premium: 'Không giới hạn, thêm giới hạn từng chất theo 6 khu vực' },
       { key: 'legal', href: '/legal', label: 'Quy định 6 khu vực', desc: 'Cơ quan quản lý, thủ tục, ghi nhãn, quy tắc thành phần', access: 'open', free: 'Tóm tắt theo khu vực', premium: 'Thủ tục, ghi nhãn và nguồn văn bản' },
-      { key: 'equipment', href: '/equipment', label: 'Dụng cụ và thao tác', desc: 'Dụng cụ, kỹ thuật pha chế, thứ tự các pha', access: 'open' },
     ],
   },
   {
@@ -71,10 +70,11 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
   {
-    key: 'workshop', short: 'Xưởng', label: 'Xưởng của tôi', icon: 'inventory_2', desc: 'Nguyên liệu, dụng cụ và nhật ký mẻ của riêng bạn',
+    key: 'workshop', short: 'Xưởng', label: 'Xưởng của tôi', icon: 'inventory_2', desc: 'Nguyên liệu, dụng cụ, thao tác và nhật ký mẻ',
     items: [
       { key: 'pantry', href: '/my/pantry', label: 'Tủ nguyên liệu', desc: 'Số gam còn lại, hạn dùng, công thức làm được ngay', access: 'member' },
       { key: 'my_equipment', href: '/my/equipment', label: 'Bộ dụng cụ', desc: 'Đánh dấu dụng cụ đã có, chế độ làm tự tích', access: 'member' },
+      { key: 'equipment', href: '/equipment', label: 'Dụng cụ và thao tác', desc: 'Dụng cụ, kỹ thuật pha chế, thứ tự các pha', access: 'open' },
       { key: 'batches', href: '/my/batches', label: 'Nhật ký mẻ', desc: 'Mẻ đã làm, thử ổn định nhanh, hôm nay cần kiểm tra', access: 'member', free: 'Bộ mẫu, nhắc mốc, kết luận', premium: 'Thêm biểu đồ pH và khối lượng theo ngày' },
       { key: 'prices', href: '/my/prices', label: 'Giá của tôi', desc: 'Giá bạn mua, so với giá cộng đồng', access: 'member' },
       { key: 'pif', href: '/my/pif', label: 'Hồ sơ PIF', desc: 'Bản nháp hồ sơ thông tin sản phẩm ASEAN, danh mục việc còn thiếu trước khi gia công', access: 'premium', free: 'Xem danh mục kiểm tra mức sẵn sàng', premium: 'Lập, lưu, tải COA, SDS, phiếu kiểm nghiệm, in hồ sơ' },

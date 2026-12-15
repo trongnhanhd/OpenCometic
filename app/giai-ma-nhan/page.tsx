@@ -112,7 +112,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
     <>
       <DevFlow current={1} />
       <header className="page-head">
-        <span className="chip doc-eyebrow"><Icon name="biotech" /> Nguyên liệu, an toàn</span>
+        <span className="chip doc-eyebrow"><Icon name="science" /> Công thức</span>
         <h1>Giải mã nhãn INCI</h1>
         <p className="lead">
           Dán bảng thành phần trên nhãn một sản phẩm. Từ thứ tự ghi nhãn, OpenCosmetic ước lượng khoảng tỷ lệ của từng chất, nhận diện chức
