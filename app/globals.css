@@ -2218,4 +2218,6 @@ tr.decode-oneline td { font-size: 0.8rem; font-weight: 600; color: var(--muted);
 .make-src-table { width: 100%; font-size: 0.9rem; }
 .make-src-table td { vertical-align: top; padding: 0.5rem 0.6rem; }
 .make-src-table select, .make-src-table input { width: 100%; min-width: 9rem; }
-.data-table td.phase-cell { min-width: 8.5rem; }
+.data-table td.phase-cell { min-width: 6.5rem; }
+.data-table td.tray-cell { padding-left: 0.3rem; padding-right: 0.9rem; }
+.ing-lib th, .ing-lib td { padding-left: 0.75rem; padding-right: 0.75rem; }

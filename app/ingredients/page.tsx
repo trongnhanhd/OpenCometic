@@ -162,7 +162,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
         )}
 
         {items.length > 0 && (
-          <div className="table-wrap data-table">
+          <div className="table-wrap data-table ing-lib">
             <table>
               <thead>
                 <tr><th>Tên INCI và chức năng</th><th className="num">Liều dùng</th><th>Pha</th><th className="num">Giá / 100 g</th><th>Đánh giá</th><th><span className="sr-only">Khay công thức</span></th></tr>

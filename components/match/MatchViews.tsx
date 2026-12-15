@@ -106,12 +106,14 @@ export function MatchList({ groups, rows, labQuery }: { groups: { code: string; 
     const f = [`aqua:${Math.max(0, Math.round((100 - used) * 100) / 100)}`, ...list.map((r) => `${r.id.replace(/^ing_/, '')}:${r.usePct}`)].join(',')
     return `/lab?f=${encodeURIComponent(f)}&pt=leave_on${labQuery}`
   }, [picked, rows, labQuery])
+  const trayHref = `/ingredients?tray=${encodeURIComponent(rows.filter((r) => picked.has(r.id)).slice(0, 20).map((r) => r.id.replace(/^ing_/, '')).join(','))}#khay`
   return (
     <>
       <div className="row match-bar">
         <label className="small row"><input type="checkbox" checked={showAvoid} onChange={(e) => setShowAvoid(e.target.checked)} /> Hiện cả nguyên liệu nên tránh</label>
         <span className="small muted">Đã chọn {picked.size}</span>
         <Link className={`btn small${picked.size ? '' : ' disabled'}`} aria-disabled={!picked.size} href={picked.size ? href : '#'}>Mở trong phòng pha chế</Link>
+        <Link className={`btn small secondary${picked.size ? '' : ' disabled'}`} aria-disabled={!picked.size} href={picked.size ? trayHref : '#'}>Cho vào khay nguyên liệu</Link>
       </div>
       {groups.map((g) => {
         const all = rows.filter((r) => r.group === g.code && (showAvoid || r.tier !== 'avoid'))
