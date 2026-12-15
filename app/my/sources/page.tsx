@@ -74,7 +74,41 @@ export default async function MySourcesPage({ searchParams }: { searchParams: Pr
   const linked = [...new Set(((srcData ?? []) as MySource[]).map((x) => x.ingredient_id).filter((x): x is string => !!x))]
   const { data: priceData } = linked.length ? await supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', linked) : { data: [] }
   const market = cheapestByIngredient((priceData ?? []) as PriceStat[])
+  // Các mẻ đã dùng từng nguồn, kèm kết quả theo dõi (tách lớp, mốc…) để so nguồn
+  const srcIds = ((srcData ?? []) as MySource[]).map((x) => x.id)
+  const { data: useData } = srcIds.length
+    ? await supabase.from('make_ingredient_sources').select('source_id, make:recipe_makes(id, made_on, recipe:recipes(title_vi))').in('source_id', srcIds)
+    : { data: [] }
+  type MakeRef = { id: number; made_on: string; recipe: { title_vi: string } | null }
+  type Use = { source_id: number; make: MakeRef | null }
+  const uses = ((useData ?? []) as unknown as Use[]).filter((u) => u.make)
+  // Đối chứng: mẻ dùng hàng mua ở cửa hàng cho cùng nguyên liệu
+  const { data: boughtData } = linked.length
+    ? await supabase.from('make_ingredient_sources').select('ingredient_id, supplier:suppliers(name), make:recipe_makes(id, made_on, recipe:recipes(title_vi))').in('ingredient_id', linked).not('supplier_id', 'is', null)
+    : { data: [] }
+  type Bought = { ingredient_id: string; supplier: { name: string } | null; make: MakeRef | null }
+  const bought = ((boughtData ?? []) as unknown as Bought[]).filter((b) => b.make)
+  const makeIds = [...new Set([...uses.map((u) => u.make!.id), ...bought.map((b) => b.make!.id)])]
+  const { data: chkData } = makeIds.length
+    ? await supabase.from('make_checks').select('make_id, week, separated, smell_changed, color_changed, mold').in('make_id', makeIds)
+    : { data: [] }
+  type Chk = { make_id: number; week: number; separated: boolean; smell_changed: boolean; color_changed: boolean; mold: boolean }
+  const verdict = new Map<number, { weeks: number; bad: string[] }>()
+  for (const c of (chkData ?? []) as Chk[]) {
+    const v = verdict.get(c.make_id) ?? { weeks: 0, bad: [] }
+    v.weeks = Math.max(v.weeks, c.week)
+    for (const [k, t] of [['mold', 'mốc'], ['separated', 'tách lớp'], ['smell_changed', 'đổi mùi'], ['color_changed', 'đổi màu']] as const)
+      if (c[k] && !v.bad.includes(t)) v.bad.push(t)
+    verdict.set(c.make_id, v)
+  }
+  const boughtOf = (ing: string | null) => (ing ? bought.filter((b) => b.ingredient_id === ing) : [])
+  const usesOf = (id: number) => uses.filter((u) => u.source_id === id).map((u) => u.make!).sort((a, b) => b.made_on.localeCompare(a.made_on))
   const ings = (ingData ?? []) as Ing[]
+  const Verdict = ({ id }: { id: number }) => {
+    const v = verdict.get(id)
+    if (!v) return <span className="muted">chưa ghi theo dõi</span>
+    return v.bad.length ? <span className="warn-text">{v.bad.join(', ')} (đến tuần {v.weeks})</span> : <span className="ok-text">ổn đến tuần {v.weeks}</span>
+  }
   const nameOf = new Map(ings.map((i) => [i.id, i.name_vi]))
   const all = (srcData ?? []) as MySource[]
   const stage = sp.stage && sp.stage in SOURCE_STAGE ? sp.stage : null
@@ -148,6 +182,33 @@ export default async function MySourcesPage({ searchParams }: { searchParams: Pr
                   </dl>
                   {s.method && <><h4 className="mt-s mb-0">Cách làm</h4><p className="small prewrap m-0">{s.method}</p></>}
                   {s.research && <><h4 className="mt-s mb-0">Ghi chú tìm hiểu</h4><p className="small prewrap m-0">{s.research}</p></>}
+                  {usesOf(s.id).length > 0 && (
+                    <>
+                      <h4 className="mt-s mb-0">Đã dùng trong {usesOf(s.id).length} mẻ</h4>
+                      <ul className="small m-0">
+                        {usesOf(s.id).map((mk) => {
+                          return (
+                            <li key={mk.id}>
+                              <Link href={`/my/batches/${mk.id}`}>{mk.recipe?.title_vi ?? 'Mẻ'} ({fmtD(mk.made_on)})</Link> · <Verdict id={mk.id} />
+                            </li>
+                          )
+                        })}
+                      </ul>
+                      {boughtOf(s.ingredient_id).length > 0 && (
+                        <>
+                          <p className="small muted m-0 mt-s">Đối chứng, mẻ dùng hàng mua:</p>
+                          <ul className="small m-0">
+                            {boughtOf(s.ingredient_id).map((b) => (
+                              <li key={b.make!.id}>
+                                <Link href={`/my/batches/${b.make!.id}`}>{b.make!.recipe?.title_vi ?? 'Mẻ'} ({fmtD(b.make!.made_on)})</Link>
+                                {b.supplier ? <span className="muted"> · {b.supplier.name}</span> : null} · <Verdict id={b.make!.id} />
+                              </li>
+                            ))}
+                          </ul>
+                        </>
+                      )}
+                    </>
+                  )}
                   {s.links.length > 0 && (
                     <ul className="small mt-s">{s.links.map((l) => <li key={l}><a href={l} target="_blank" rel="noopener noreferrer nofollow">{l}</a></li>)}</ul>
                   )}
