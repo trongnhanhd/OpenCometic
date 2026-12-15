@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { getViewer } from '@/lib/supabase/server'
 import { plainPattern } from '@/lib/search'
 import Icon from '@/components/Icon'
+import AutoSubmitSelect from '@/components/AutoSubmitSelect'
 import { PRICE_STAT_SELECT, cheapestByIngredient, per100g, type PriceStat } from '@/lib/suppliers'
 import { ING_FUNCTION, ING_PHASE, avg, doseRange, fnLabel, type LibraryIngredient, type ReviewStats } from '@/lib/ingredients'
 import { TRAY_MAX, draftFromTray, labParam, parseTray, toggleTray, trayString } from '@/lib/tray'
@@ -107,7 +108,6 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
 
         <div className="filter-panel" id="thu-vien">
           <form method="get" action="/ingredients" className="filter-top">
-            {fn && <input type="hidden" name="fn" value={fn} />}
             {sold && <input type="hidden" name="sold" value="1" />}
             {mine && <input type="hidden" name="mine" value="1" />}
             {trayQ && <input type="hidden" name="tray" value={trayQ} />}
@@ -116,15 +116,17 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
               <Icon name="search" />
               <input type="search" name="q" defaultValue={q} placeholder="Tìm theo tên tiếng Việt, tiếng Anh hoặc INCI" aria-label="Tìm nguyên liệu" />
             </label>
+            <label className="fn-select">
+              <Icon name="tune" />
+              <AutoSubmitSelect name="fn" defaultValue={fn ?? ''} aria-label="Lọc theo chức năng">
+                <option value="">Mọi chức năng</option>
+                {Object.entries(ING_FUNCTION).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              </AutoSubmitSelect>
+            </label>
+            <noscript><button className="btn pill small-btn" type="submit">Lọc</button></noscript>
             {!error && <span className="count-pill"><Icon name="biotech" /> {items.length} nguyên liệu</span>}
           </form>
-          <div className="chips">
-            <Link className={`chip big${!fn ? ' active' : ''}`} href={href({ fn: undefined })}>Tất cả</Link>
-            {Object.entries(ING_FUNCTION).map(([k, v]) => (
-              <Link key={k} className={`chip big${fn === k ? ' active' : ''}`} href={href({ fn: k })}>{v}</Link>
-            ))}
-          </div>
-          <div className="chips mt-s" role="group" aria-label="Lọc và sắp xếp">
+          <div className="chips" role="group" aria-label="Lọc và sắp xếp">
             <Link className={`chip${sold ? ' active' : ''}`} href={href({ sold: sold ? undefined : '1' })}>
               <Icon name="storefront" /> Có nơi bán
             </Link>
