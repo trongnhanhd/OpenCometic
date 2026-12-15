@@ -57,7 +57,8 @@ function matcher<T extends Matchable>(options: T[]) {
   for (const o of options) {
     const keys = [o.label, o.inci ?? '', ...(o.names ?? [])].filter(Boolean)
     // “Vitamin E (tocopherol)” cũng khớp “Vitamin E”
-    const short = keys.map((k) => k.replace(/\s*\([^)]*\)\s*$/, '')).filter((k) => k.length >= 2 && !keys.includes(k))
+    const short = keys.flatMap((k) => [k.replace(/\s*\([^)]*\)\s*$/, ''), ...k.split(/\s+\/\s+/)])
+      .map((k) => k.trim()).filter((k) => k.length >= 2 && !keys.includes(k))
     for (const k of keys) {
       const n = normName(k)
       if (!exact.has(n)) exact.set(n, o)

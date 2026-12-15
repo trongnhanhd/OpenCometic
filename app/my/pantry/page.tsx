@@ -4,6 +4,8 @@ import { TRAY_MAX, trayString } from '@/lib/tray'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
+import IngredientNamesBox from '@/components/IngredientNamesBox'
+import { ingLabel } from '@/lib/ingredient-names'
 import { CATEGORY, label } from '@/lib/labels'
 import { PANTRY_SELECT, daysLeft, fnLabel, type PantryItem } from '@/lib/ingredients'
 import { addPantryNames, savePantry, updatePantryItem } from './actions'
@@ -13,14 +15,14 @@ import { vnToday, wantedPrice } from '@/lib/wanted'
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Tủ nguyên liệu', robots: { index: false } }
 
-type Ing = { id: string; name_vi: string; functions: string[] }
+type Ing = { id: string; name_vi: string; functions: string[]; inci_name?: string; name_en?: string | null }
 type Match = { recipe_id: string; slug: string; title_vi: string; category: string; required: number; have: number; missing: string[] }
 
 export default async function PantryPage() {
   const { supabase, user } = await getViewer()
   if (!user) redirect('/login?next=/my/pantry')
   const [{ data: ingData }, { data: mine }, { data: matchData }] = await Promise.all([
-    supabase.from('ingredients').select('id, name_vi, functions').eq('status', 'approved').neq('id', 'ing_aqua').order('name_vi'),
+    supabase.from('ingredients').select('id, name_vi, functions, inci_name, name_en').eq('status', 'approved').neq('id', 'ing_aqua').order('name_vi'),
     supabase.from('my_pantry').select(PANTRY_SELECT),
     supabase.rpc('pantry_matches', { p_max_missing: 3 }),
   ])
@@ -41,6 +43,10 @@ export default async function PantryPage() {
     ? await supabase.from('ingredients').select('id, name_vi, functions').in('id', extraIds).order('name_vi')
     : { data: [] }
   const extras = (extraData ?? []) as Ing[]
+  const nameOptions = [
+    ...ings.map((i) => ({ id: i.id, label: ingLabel(i.name_vi, i.inci_name), inci: i.inci_name, names: [i.name_vi, i.name_en ?? ''].filter(Boolean) })),
+    ...extras.map((i) => ({ id: i.id, label: i.name_vi, names: [i.name_vi], custom: true })),
+  ]
   const nameOf = new Map([...ings, ...extras].map((i) => [i.id, i.name_vi]))
   const rows = items
     .map((r) => ({ ...r, name: nameOf.get(r.ingredient_id) ?? r.ingredient_id, left: daysLeft(r.expires_on) }))
@@ -184,11 +190,9 @@ export default async function PantryPage() {
         <section className="card panel mb-m" id="them-theo-ten" aria-labelledby="them-theo-ten-h">
           <h2 id="them-theo-ten-h" className="aside-title"><Icon name="playlist_add" /> Thêm theo tên</h2>
           <form action={addPantryNames} className="pantry-names">
-            <label htmlFor="pantry-names" className="small">
-              Gõ hoặc dán tên nguyên liệu (tiếng Việt, tiếng Anh hoặc INCI), mỗi dòng một tên hoặc cách nhau bằng dấu phẩy. Tên chưa có trong thư
-              viện vẫn được lưu vào tủ dưới dạng nguyên liệu tự nhập.
-            </label>
-            <textarea id="pantry-names" name="names" rows={3} maxLength={6000} placeholder={'Glycerin, Dầu dừa, Niacinamide\nTinh dầu bưởi tự chưng'} />
+            <IngredientNamesBox id="pantry-names" name="names" rows={3} options={nameOptions}
+              label="Gõ hoặc dán tên nguyên liệu (tiếng Việt, tiếng Anh hoặc INCI), mỗi dòng một tên hoặc cách nhau bằng dấu phẩy. Tên chưa có trong thư viện vẫn được lưu vào tủ dưới dạng nguyên liệu tự nhập."
+              placeholder={'Glycerin, Dầu dừa, Niacinamide\nTinh dầu bưởi tự chưng'} />
             <div><button className="btn pill small-btn" type="submit"><Icon name="add_circle" /> Thêm vào tủ</button></div>
           </form>
         </section>

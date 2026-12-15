@@ -30,26 +30,31 @@ export async function addPantryNames(form: FormData) {
   const supabase = await createClient()
   const { data } = await supabase.auth.getUser()
   if (!data.user) redirect('/login?next=/my/pantry')
-  const names = splitNames(String(form.get('names') ?? '')).map((e) => e.name)
-  if (!names.length) {
+  // Có JavaScript: ô nhập đã khớp sẵn tên với thư viện (names_id) và chỉ gửi tên chưa khớp (names_new)
+  const matched = form.has('names_new') ? [...new Set(form.getAll('names_id').map(String).filter((x) => ID.test(x)))] : []
+  const names = splitNames(String(form.has('names_new') ? form.get('names_new') : form.get('names') ?? '')).map((e) => e.name)
+  if (!names.length && !matched.length) {
     await setFlash('err', 'Hãy gõ ít nhất một tên nguyên liệu (từ 2 ký tự).')
     redirect('/my/pantry#them-theo-ten')
   }
-  if (names.length > MAX_NAMES) {
+  if (names.length + matched.length > MAX_NAMES) {
     await setFlash('err', `Mỗi lần thêm tối đa ${MAX_NAMES} tên.`)
     redirect('/my/pantry#them-theo-ten')
   }
-  const { data: resolved, error: e0 } = await supabase.rpc('resolve_ingredient_names', { p_names: names })
+  const { data: resolved, error: e0 } = names.length ? await supabase.rpc('resolve_ingredient_names', { p_names: names }) : { data: [], error: null }
   if (e0) {
     await setFlash('err', e0.message)
     redirect('/my/pantry#them-theo-ten')
   }
-  const rows = (resolved ?? []) as { name: string; ingredient_id: string; created: boolean }[]
+  const rows = [
+    ...matched.map((id) => ({ name: id, ingredient_id: id, created: false })),
+    ...((resolved ?? []) as { name: string; ingredient_id: string; created: boolean }[]),
+  ]
   const { data: cur } = await supabase.from('my_pantry').select('ingredient_id')
   const have = new Set(((cur ?? []) as { ingredient_id: string }[]).map((r) => r.ingredient_id))
   const add = [...new Set(rows.map((r) => r.ingredient_id))].filter((id) => !have.has(id))
   const { error } = add.length ? await supabase.from('my_pantry').insert(add.map((ingredient_id) => ({ ingredient_id }))) : { error: null }
-  const custom = rows.filter((r) => r.ingredient_id.startsWith('ing_u_')).map((r) => r.name)
+  const custom = rows.filter((r) => r.ingredient_id.startsWith('ing_u_') && r.name !== r.ingredient_id).map((r) => r.name)
   const skipped = rows.length - add.length
   await setFlash(error ? 'err' : 'ok', error ? error.message : [
     `Đã thêm ${add.length} nguyên liệu vào tủ.`,

@@ -13,6 +13,9 @@ import { buildFlow } from '@/lib/process'
 import { checkProcess } from '@/lib/process-check'
 import { checkClaims, MAX_CLAIM, type ClaimRule } from '@/lib/claims'
 import { MAX_NAMES, makeMatcher, splitNames } from '@/lib/ingredient-names'
+import { KIND_VI, suggestProcess, type SuggestResult } from '@/lib/suggest-process'
+import IngredientNamesBox from './IngredientNamesBox'
+import SuggestedProcess from './SuggestedProcess'
 import {
   AUTO_TAGS, emptyItem, emptyPhase, phaseCode, toPayload,
   type EditorItem, type EditorPhase, type EditorState, type Option,
@@ -68,6 +71,39 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
       }),
     }))
     setBulk((b) => { const { [key]: _drop, ...rest } = b; return rest })
+  }
+  // Cách làm gợi ý: chia pha và viết bước từ danh sách thành phần
+  const [suggest, setSuggest] = useState<SuggestResult | null>(null)
+  const flatItems = s.phases.flatMap((p) => p.items).filter((i) => i.ingredient_id || i.name?.trim())
+  function makeSuggestion() {
+    setSuggest(suggestProcess({
+      items: flatItems.map((it) => {
+        const o = ingById.get(it.ingredient_id)
+        const pct = parseFloat(it.percentage)
+        return { name: o && !o.custom ? (o.inci ?? o.label) : nameOf(it), label: nameOf(it).trim(), pct: Number.isFinite(pct) ? pct : null, phase: o?.phase_hint ?? null, functions: o?.functions ?? [], qs: it.is_qs }
+      }),
+      productType: s.product_type === 'rinse_off' ? 'rinse_off' : 'leave_on',
+      phMin: s.ph_min === '' ? null : Number(s.ph_min),
+      phMax: s.ph_max === '' ? null : Number(s.ph_max),
+    }))
+  }
+  function applySuggestion() {
+    if (!suggest) return
+    const hasWater = ['emulsion', 'aqueous', 'cleanser', 'two_phase'].includes(suggest.kind)
+    setS((prev) => ({
+      ...prev,
+      phases: suggest.phases.map((p) => ({
+        ...emptyPhase(p.name_vi),
+        temp_min: p.temp_min == null ? '' : String(p.temp_min),
+        temp_max: p.temp_max == null ? '' : String(p.temp_max),
+        items: p.items.map((i) => flatItems[i]),
+      })),
+      steps: suggest.steps,
+      contains_water: hasWater,
+      ph_min: prev.ph_min === '' && suggest.ph ? String(suggest.ph[0]) : prev.ph_min,
+      ph_max: prev.ph_max === '' && suggest.ph ? String(suggest.ph[1]) : prev.ph_max,
+    }))
+    setSuggest(null)
   }
   const unmatched = [...new Set(allItems.filter((i) => !i.ingredient_id || ingById.get(i.ingredient_id)?.custom).map((i) => nameOf(i).trim()))]
 
@@ -342,19 +378,10 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
             </div>
             {bulk[p.key] !== undefined && (
               <div className="bulk-add">
-                <label className="wide">Dán hoặc gõ nhiều tên, mỗi dòng một nguyên liệu (hoặc cách nhau bằng dấu phẩy, chấm phẩy)
-                  <textarea rows={5} value={bulk[p.key]} onChange={(e) => setBulk((b) => ({ ...b, [p.key]: e.target.value }))}
-                    placeholder={'Glycerin 3%\nDầu jojoba: 10\nNiacinamide, Panthenol, Xanthan Gum'} />
-                </label>
-                <p className="small muted m-0">
-                  Có thể ghi tỷ lệ sau tên, ví dụ “Glycerin 3%” hoặc “Dầu jojoba: 10”.
-                  {(() => {
-                    const e = splitNames(bulk[p.key])
-                    if (!e.length) return null
-                    const miss = e.filter((x) => !match(x.name)).length
-                    return <> Nhận được <strong>{e.length}</strong> tên{miss ? <>, <strong>{miss}</strong> tên chưa có trong thư viện</> : ', tất cả đã có trong thư viện'}.{e.length > MAX_NAMES && ` Chỉ thêm ${MAX_NAMES} tên đầu.`}</>
-                  })()}
-                </p>
+                <IngredientNamesBox options={ingredients} withPct rows={5} id={`bulk-${p.key}`}
+                  label="Gõ hoặc dán nhiều tên nguyên liệu, mỗi dòng một tên (hoặc cách nhau bằng dấu phẩy, chấm phẩy). Có thể ghi tỷ lệ sau tên: “Glycerin 3%”, “Dầu jojoba: 10”."
+                  value={bulk[p.key]} onChange={(v) => setBulk((b) => ({ ...b, [p.key]: v }))}
+                  placeholder={'Glycerin 3%\nDầu jojoba: 10\nNiacinamide, Panthenol, Xanthan Gum'} />
                 <div className="row">
                   <button type="button" className="btn small pill" onClick={() => addMany(pi)} disabled={!splitNames(bulk[p.key]).length}>Thêm vào pha {phaseCode(pi)}</button>
                   <button type="button" className="btn secondary small pill" onClick={() => setBulk((b) => { const { [p.key]: _drop, ...rest } = b; return rest })}>Huỷ</button>
@@ -383,6 +410,28 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
 
       <fieldset id="ed-steps">
         <legend>Cách làm</legend>
+        <div className="suggest-bar wide">
+          <p className="small muted m-0">
+            Chỉ cần nhập thành phần: bấm <strong>Cách làm gợi ý</strong> để OpenCosmetic chia pha, đặt nhiệt độ và viết các bước, gồm cả bước
+            đo và chỉnh pH với sản phẩm có nước. Đọc lại và sửa theo nguyên liệu thật của bạn.
+          </p>
+          <button type="button" className="btn secondary pill small" onClick={makeSuggestion} disabled={flatItems.length === 0}>
+            <Icon name="auto_awesome" /> Cách làm gợi ý
+          </button>
+        </div>
+        {suggest && (
+          <div className="card suggest-preview wide">
+            <SuggestedProcess result={suggest} names={flatItems.map((it) => nameOf(it).trim())} pcts={flatItems.map((it) => it.percentage)} />
+            <p className="small muted">
+              Dùng gợi ý sẽ chia lại thành phần thành {suggest.phases.length} pha như trên ({KIND_VI[suggest.kind].toLowerCase()}), thay các bước hiện có
+              {s.ph_min === '' && suggest.ph ? ' và điền khoảng pH mục tiêu' : ''}.
+            </p>
+            <div className="row">
+              <button type="button" className="btn pill small" onClick={applySuggestion}>Dùng cách làm này</button>
+              <button type="button" className="btn secondary pill small" onClick={() => setSuggest(null)}>Đóng</button>
+            </div>
+          </div>
+        )}
         {s.steps.map((st, i) => (
           <div key={i} className="step-row wide">
             <span className="step-no mono">{i + 1}</span>
