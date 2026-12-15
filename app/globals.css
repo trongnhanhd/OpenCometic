@@ -720,6 +720,12 @@ form.editor .phase { border: 1px solid var(--line); border-radius: var(--radius-
 .make-source { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5rem 0.9rem; }
 .make-source .field { flex: 1 1 16rem; margin: 0; }
 .make-or { padding-bottom: 0.6rem; }
+.cmp-fn { margin-bottom: 1rem; }
+.cmp-fn-chips { flex-wrap: wrap; }
+.cmp-fn-chips .chip { text-decoration: none; }
+.cmp-fn-chips .chip.active .muted { color: inherit; opacity: 0.8; }
+.cmp-fn-cap { text-align: left; padding: 0.5rem 0.8rem; caption-side: top; }
+.cmp-fn-table { max-height: 30rem; overflow: auto; }
 .suggest-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
 .suggest-bar p { flex: 1 1 22rem; }
 .suggest-preview { display: grid; gap: 0.75rem; }

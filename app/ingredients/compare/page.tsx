@@ -4,7 +4,7 @@ import { trayString } from '@/lib/tray'
 import { Fragment, type ReactNode } from 'react'
 import Icon from '@/components/Icon'
 import { getViewer } from '@/lib/supabase/server'
-import { ING_ORIGIN, ING_PHASE, avg, doseRange, fnLabel, type LibraryIngredient, type ReviewStats } from '@/lib/ingredients'
+import { ING_FUNCTION, ING_ORIGIN, ING_PHASE, avg, doseRange, fnLabel, type LibraryIngredient, type ReviewStats } from '@/lib/ingredients'
 import { PRICE_STAT_SELECT, cheapestByIngredient, per100g, type PriceStat } from '@/lib/suppliers'
 
 export const dynamic = 'force-dynamic'
@@ -17,14 +17,28 @@ const MAX = 4
 type Limit = { ingredient_id: string; jurisdiction: string; product_type: string | null; max_pct: number | null }
 type Warn = { target_id: string; severity: string; status: string }
 
-export default async function CompareIngredientsPage({ searchParams }: { searchParams: Promise<{ id?: string | string[] }> }) {
+export default async function CompareIngredientsPage({ searchParams }: { searchParams: Promise<{ id?: string | string[]; fn?: string }> }) {
   const sp = await searchParams
+  const fn = sp.fn && sp.fn in ING_FUNCTION ? sp.fn : null
   const raw = Array.isArray(sp.id) ? sp.id : sp.id ? [sp.id] : []
   const ids = [...new Set(raw.filter((x) => /^[\w-]{1,80}$/.test(x)))].slice(0, MAX)
   const { supabase } = await getViewer()
 
-  const { data: optData } = await supabase.from('ingredients').select('id, name_vi').eq('status', 'approved').order('name_vi')
-  const options = (optData ?? []) as { id: string; name_vi: string }[]
+  const { data: optData } = await supabase.from('ingredients').select('id, name_vi, inci_name, functions, phase_hint, typical_use_min, typical_use_max').eq('status', 'approved').order('name_vi')
+  type Opt = { id: string; name_vi: string; inci_name: string; functions: string[]; phase_hint: string | null; typical_use_min: number | null; typical_use_max: number | null }
+  const options = (optData ?? []) as Opt[]
+  // Tìm theo chức năng: số nguyên liệu mỗi chức năng, và danh sách cùng chức năng để chọn đưa vào so sánh
+  const fnCount = new Map<string, number>()
+  for (const o of options) for (const f of o.functions) fnCount.set(f, (fnCount.get(f) ?? 0) + 1)
+  const fnList = fn ? options.filter((o) => o.functions.includes(fn)) : []
+  const [{ data: fnPriceData }, { data: fnStatData }] = fnList.length
+    ? await Promise.all([
+        supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', fnList.map((o) => o.id)),
+        supabase.from('ingredient_review_stats').select('ingredient_id, review_count, avg_stars, avg_quality, avg_ease, avg_scent').in('ingredient_id', fnList.map((o) => o.id)),
+      ])
+    : [{ data: [] }, { data: [] }]
+  const fnCheapest = cheapestByIngredient((fnPriceData ?? []) as PriceStat[])
+  const fnStats = new Map(((fnStatData ?? []) as ReviewStats[]).map((s) => [s.ingredient_id, s]))
 
   const [{ data: ingData }, { data: limitData }, { data: regionData }, { data: traitData }, { data: warnData }, { data: statData }, { data: priceData }, { data: sellerData }, { data: usedData }] = ids.length
     ? await Promise.all([
@@ -137,11 +151,14 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
     { label: 'Dùng trong công thức', cell: (i) => <span className="mono">{used.get(i.id)?.size ?? 0}</span> },
   ]
 
-  const without = (id: string) => {
+  const link = (list: string[], f: string | null, hash = '') => {
     const u = new URLSearchParams()
-    for (const c of cols) if (c.id !== id) u.append('id', c.id)
-    return `/ingredients/compare${u.size ? `?${u}` : ''}`
+    for (const id of list) u.append('id', id)
+    if (f) u.set('fn', f)
+    return `/ingredients/compare${u.size ? `?${u}` : ''}${hash}`
   }
+  const chosen = cols.map((c) => c.id)
+  const without = (id: string) => link(chosen.filter((x) => x !== id), fn)
 
   return (
     <article>
@@ -156,13 +173,64 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
         </p>
       </header>
 
+      <section className="card cmp-fn" id="theo-chuc-nang" aria-labelledby="theo-chuc-nang-h">
+        <h2 id="theo-chuc-nang-h" className="aside-title"><Icon name="tune" /> Tìm để so sánh theo chức năng</h2>
+        <p className="small muted mt-0">Chọn một chức năng, danh sách nguyên liệu cùng chức năng hiện ngay bên dưới. Bấm “+ So sánh” để đưa vào bảng (tối đa {MAX}).</p>
+        <div className="chips cmp-fn-chips">
+          {Object.keys(ING_FUNCTION).filter((f) => fnCount.get(f)).map((f) => (
+            <Link key={f} className={`chip big${f === fn ? ' active' : ''}`} href={link(chosen, f === fn ? null : f, '#theo-chuc-nang')} scroll={false}
+              aria-current={f === fn ? 'true' : undefined}>
+              {fnLabel(f)} <span className="muted">{fnCount.get(f)}</span>
+            </Link>
+          ))}
+        </div>
+        {fn && (
+          <div className="table-wrap data-table cmp-fn-table mt-s">
+            <table>
+              <caption className="small cmp-fn-cap">{fnList.length} nguyên liệu có chức năng <strong>{fnLabel(fn)}</strong>{chosen.length ? ` · đang so sánh ${chosen.length}/${MAX}` : ''}</caption>
+              <thead><tr><th>Nguyên liệu</th><th className="num">Liều dùng</th><th>Pha</th><th className="num">Giá / 100 g</th><th>Đánh giá</th><th><span className="sr-only">Chọn để so sánh</span></th></tr></thead>
+              <tbody>
+                {fnList.map((o) => {
+                  const on = chosen.includes(o.id)
+                  const st = fnStats.get(o.id)
+                  const c = fnCheapest.get(o.id)
+                  return (
+                    <tr key={o.id} className={on ? 'in-tray' : undefined}>
+                      <td>
+                        <Link className="row-title" href={`/ingredients/${o.id}`}>{o.name_vi}</Link>
+                        <div className="row-sub">{o.inci_name}{o.functions.length > 1 ? ` · ${o.functions.filter((x) => x !== fn).map(fnLabel).join(', ')}` : ''}</div>
+                      </td>
+                      <td className="num">{doseRange(o.typical_use_min, o.typical_use_max) || <span className="muted">—</span>}</td>
+                      <td className="phase-cell">{o.phase_hint ? ING_PHASE[o.phase_hint] ?? o.phase_hint : <span className="muted">—</span>}</td>
+                      <td className="num">{c ? <span className="mono">{per100g(c.vndPerG)}</span> : <span className="muted">—</span>}</td>
+                      <td className="mono">{st?.review_count ? <>★ {avg(st.avg_stars)} <span className="muted">({st.review_count})</span></> : <span className="muted">Chưa có</span>}</td>
+                      <td className="tray-cell">
+                        {on ? (
+                          <Link className="btn pill small-btn" href={link(chosen.filter((x) => x !== o.id), fn, '#theo-chuc-nang')} scroll={false} aria-label={`Bỏ ${o.name_vi} khỏi so sánh`}>✓ So sánh</Link>
+                        ) : chosen.length < MAX ? (
+                          <Link className="btn secondary pill small-btn" href={link([...chosen, o.id], fn, '#theo-chuc-nang')} scroll={false} aria-label={`Thêm ${o.name_vi} vào so sánh`}>+ So sánh</Link>
+                        ) : (
+                          <span className="tiny muted">Đủ {MAX}</span>
+                        )}
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {fn && chosen.length >= 2 && <p className="m-0 mt-s"><a className="btn pill small-btn" href="#bang-so-sanh"><Icon name="compare_arrows" /> Xem bảng so sánh {chosen.length} nguyên liệu</a></p>}
+      </section>
+
       <form method="get" action="/ingredients/compare" className="card cmp-picker">
+        {fn && <input type="hidden" name="fn" value={fn} />}
         {Array.from({ length: MAX }, (_, k) => (
           <label key={k} className="field">
             <span>Nguyên liệu {k + 1}</span>
             <select name="id" defaultValue={cols[k]?.id ?? ''}>
               <option value="">{k < 2 ? 'Chọn nguyên liệu' : 'Không chọn'}</option>
-              {options.map((o) => <option key={o.id} value={o.id}>{o.name_vi}</option>)}
+              {(fn ? [...fnList, ...options.filter((o) => !o.functions.includes(fn))] : options).map((o) => <option key={o.id} value={o.id}>{o.name_vi}</option>)}
             </select>
           </label>
         ))}
@@ -176,7 +244,7 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
           <p className="small">Gợi ý: <Link href="/ingredients/compare?id=ing_niacinamide&id=ing_sodium_hyaluronate">so Niacinamide với Sodium Hyaluronate</Link> hoặc mở trang một nguyên liệu và bấm “So sánh”.</p>
         </div>
       ) : (
-        <div className="table-wrap data-table cmp-table">
+        <div className="table-wrap data-table cmp-table" id="bang-so-sanh">
           <table>
             <thead>
               <tr>
