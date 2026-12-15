@@ -11,6 +11,7 @@ import {
 } from '@/lib/stability'
 import { saveCheck } from '../actions'
 import { createPlan, deletePlan, saveStabCheck } from './actions'
+import DevFlow from '@/components/DevFlow'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Mẻ của tôi', robots: { index: false } }
@@ -68,6 +69,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
       <nav className="crumbs small" aria-label="Đường dẫn">
         <Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><Link href="/my/batches">Nhật ký mẻ</Link><span aria-hidden="true">/</span><span>Mẻ {vnDate(m.made_on)}</span>
       </nav>
+      <DevFlow current={4} slug={m.recipe?.slug ?? null} />
       <header className="page-head">
         <h1>{m.recipe ? m.recipe.title_vi : 'Mẻ đã làm'}</h1>
         <p className="lead">

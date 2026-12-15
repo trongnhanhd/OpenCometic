@@ -2164,3 +2164,24 @@ tr.decode-oneline td { font-size: 0.8rem; font-weight: 600; color: var(--muted);
 .pif-claims { padding-left: 1.1rem; }
 .pif-claims input { display: block; width: 100%; margin-top: 0.3rem; }
 .pif-mat { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.4rem; align-items: center; }
+
+/* Thanh "Bạn đang ở đâu" trên trục phát triển sản phẩm */
+.dev-flow { margin: 0.25rem 0 1rem; }
+.dev-flow ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem; counter-reset: none; }
+.dev-flow li a { display: flex; gap: 0.5rem; align-items: center; height: 100%; padding: 0.45rem 0.6rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); text-decoration: none; }
+.dev-flow li a:hover { border-color: var(--accent); }
+.dev-flow-no { flex: none; display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--surface); font-weight: 600; font-size: 0.85rem; }
+.dev-flow-text { display: grid; line-height: 1.25; min-width: 0; }
+.dev-flow-text strong { font-size: 0.88rem; }
+.dev-flow-text .small { color: var(--muted); font-size: 0.75rem; }
+.dev-flow li.done .dev-flow-no { background: #e8f5ee; color: #166534; }
+.dev-flow li.on a { border-color: var(--accent); background: var(--surface-low); box-shadow: inset 0 0 0 1px var(--accent); }
+.dev-flow li.on .dev-flow-no { background: var(--accent); color: var(--accent-ink); }
+.dev-flow-next { display: inline-block; margin-top: 0.35rem; }
+@media (max-width: 760px) {
+  .dev-flow ol { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .dev-flow li { flex: none; }
+  .dev-flow li a { padding: 0.35rem 0.6rem 0.35rem 0.4rem; }
+  .dev-flow-text strong { white-space: nowrap; font-size: 0.82rem; }
+  .dev-flow-text .small { display: none; }
+}

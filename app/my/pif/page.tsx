@@ -8,6 +8,7 @@ import { progress } from '@/lib/pif'
 import { loadReadiness, normSnapshot } from '@/lib/pif-load'
 import type { Snapshot } from '@/lib/pif'
 import { createDossier } from './actions'
+import DevFlow from '@/components/DevFlow'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Hồ sơ PIF', robots: { index: false } }
@@ -58,6 +59,7 @@ export default async function PifListPage({ searchParams }: { searchParams: Prom
       <nav className="crumbs small" aria-label="Đường dẫn">
         <Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Hồ sơ PIF</span>
       </nav>
+      <DevFlow current={5} slug={preview?.recipe.slug ?? null} />
       <header className="page-head">
         <h1>Hồ sơ PIF</h1>
         <p className="lead">

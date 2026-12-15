@@ -11,6 +11,7 @@ import { loadAnalysis } from '@/lib/analyze-load'
 import { ING_FUNCTION } from '@/lib/ingredients'
 import { CONFIDENCE_VI, decodeLabel, type DecodeInput, type DecodeResult } from '@/lib/decode'
 import { CLAIM_RULE_SELECT, MAX_CLAIM, checkClaims, type ClaimHit, type ClaimItem, type ClaimRule } from '@/lib/claims'
+import DevFlow from '@/components/DevFlow'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
@@ -106,6 +107,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
   const loginNext = `/giai-ma-nhan${text ? `?f=${encodeURIComponent(text.slice(0, 1500))}` : ''}`
   return (
     <>
+      <DevFlow current={1} />
       <header className="page-head">
         <span className="chip doc-eyebrow"><Icon name="biotech" /> Nguyên liệu, an toàn</span>
         <h1>Giải mã nhãn INCI</h1>
