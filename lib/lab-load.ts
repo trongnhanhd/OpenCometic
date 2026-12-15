@@ -1,15 +1,23 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { LabData, LabIngredient, LabLimit } from './lab'
+import type { HlbInfo, HlbKind } from './hlb'
+
+const num = (x: unknown) => (x == null ? null : Number(x))
+/** Dòng ingredient_hlb thành HlbInfo */
+export function toHlbInfo(h: { hlb: unknown; required_hlb: unknown; kind: unknown; partition_k: unknown; source_url: unknown; note_vi: unknown }): HlbInfo {
+  return { hlb: num(h.hlb), required_hlb: num(h.required_hlb), kind: h.kind as HlbKind, partition_k: num(h.partition_k), source_url: (h.source_url as string) ?? null, note: (h.note_vi as string) ?? null }
+}
 
 /** Dữ liệu cho phòng pha chế và gợi ý nguyên liệu: đặc tính, trọng số theo loại da, nguyên liệu đã duyệt, giới hạn EU */
 export async function loadLabData(supabase: SupabaseClient): Promise<LabData> {
-  const [traits, weights, concernTraits, ingTraits, ings, limits] = await Promise.all([
+  const [traits, weights, concernTraits, ingTraits, ings, limits, hlb] = await Promise.all([
     supabase.from('skin_traits').select('code, name_vi, ref_pct, rinse_off_full'),
     supabase.from('skin_trait_weights').select('trait, skin_type, weight'),
     supabase.from('skin_concern_traits').select('concern, trait'),
     supabase.from('ingredient_skin_traits').select('ingredient_id, traits, full_pct, comedogenic'),
     supabase.from('ingredients').select('id, name_vi, name_en, inci_name, functions, allergens, is_vegan, phase_hint, typical_use_min, typical_use_max').eq('status', 'approved'),
     supabase.from('regulatory_limits').select('ingredient_id, product_type, max_pct, acid_factor, ref').eq('jurisdiction', 'EU'),
+    supabase.from('ingredient_hlb').select('ingredient_id, hlb, required_hlb, kind, partition_k, source_url, note_vi'),
   ])
 
   const tmap = new Map((ingTraits.data ?? []).map((t) => [t.ingredient_id as string, t]))
@@ -41,5 +49,6 @@ export async function loadLabData(supabase: SupabaseClient): Promise<LabData> {
       }
     }),
     limits: (limits.data ?? []).map((l): LabLimit => ({ ...l, max_pct: Number(l.max_pct), acid_factor: Number(l.acid_factor) })),
+    hlb: Object.fromEntries((hlb.data ?? []).map((h) => [h.ingredient_id as string, toHlbInfo(h)])),
   }
 }

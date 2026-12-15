@@ -10,6 +10,7 @@ import {
   type LabData, type LabRow, type ProductType, type Warning,
 } from '@/lib/lab'
 import { ActiveDoseChart, CompositionBar, ContributionChart, PhWindowChart, SkinScoreBars, TraitDoseChart } from './charts'
+import EmulsionBlock from './EmulsionBlock'
 import LabFeel from './LabFeel'
 
 export type LabProfile = ProfileInput & { id: string; name: string; is_default: boolean }
@@ -299,6 +300,8 @@ export default function FormulaLab(props: {
                 </ul>
               </section>
             )}
+
+            <EmulsionBlock items={items} data={data} pt={pt} onApply={loadRows} />
 
             <div className="lab-charts">
               <SkinScoreBars scores={scores} mine={profile.skin_type} />

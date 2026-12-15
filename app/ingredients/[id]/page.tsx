@@ -1,3 +1,4 @@
+import { KIND_VI } from '@/lib/hlb'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { OFFER_KIND, fmtAmount, loadProvinces, myArea, offerPrice } from '@/lib/sharing'
@@ -112,6 +113,12 @@ export default async function IngredientPage({ params }: { params: Promise<Param
     loadLabData(supabase),
     user ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }).limit(1) : null,
   ])
+  const hlbInfo = lab.hlb?.[id] ?? null
+  // Công thức thử: dầu 20% trong nước để xem HLB cần; chất bảo quản 1% trong nền 25% dầu
+  const short = id.replace(/^ing_/, '')
+  const hlbDemo = `/lab?pt=leave_on&f=${encodeURIComponent(
+    hlbInfo?.kind === 'preservative' ? `aqua:74,cct:25,${short}:1` : hlbInfo?.kind === 'oil' ? `aqua:80,${short}:20` : `aqua:78,cct:20,${short}:2`,
+  )}`
   const labIng = lab.ingredients.find((x) => x.id === id) ?? null
   const fitPct = labIng ? scorePct(labIng) : 0
   const fitScores = labIng ? skinScores([{ ing: labIng, pct: fitPct }], lab, 'leave_on', null) : []
@@ -197,6 +204,8 @@ export default async function IngredientPage({ params }: { params: Promise<Param
           <div><dt>Liều thường dùng</dt><dd className="mono">{range || '—'}</dd></div>
           {guide && (guide.ph_min != null || guide.ph_max != null) && isPremium && <div><dt>pH hiệu quả</dt><dd className="mono accent">{guide.ph_min ?? '?'}–{guide.ph_max ?? '?'}</dd></div>}
           <div><dt>Đánh giá</dt><dd className="mono">{stat?.review_count ? <>★ {avg(stat.avg_stars)}<small> ({stat.review_count})</small></> : '—'}</dd></div>
+          {hlbInfo?.hlb != null && <div><dt>HLB</dt><dd className="mono">{num(hlbInfo.hlb)}</dd></div>}
+          {hlbInfo?.required_hlb != null && <div><dt>HLB cần</dt><dd className="mono">{num(hlbInfo.required_hlb)}</dd></div>}
           {traits?.comedogenic != null && <div><dt>Bít tắc</dt><dd className="mono">{traits.comedogenic}/5</dd></div>}
           <div><dt>Công thức dùng</dt><dd className="mono">{usedIn.length}</dd></div>
           {limits.length > 0 && <div><dt>Giới hạn pháp lý</dt><dd className="mono">{limits.length} <small>khu vực</small></dd></div>}
@@ -272,6 +281,21 @@ export default async function IngredientPage({ params }: { params: Promise<Param
                 ))}
               </tbody>
             </table>
+          )}
+
+          {hlbInfo && (
+            <>
+              <h2>Pha dầu và nước</h2>
+              <dl className="facts">
+                <dt>Nhóm</dt><dd>{KIND_VI[hlbInfo.kind]}</dd>
+                {hlbInfo.hlb != null && <><dt>HLB</dt><dd>{num(hlbInfo.hlb)}{hlbInfo.kind === 'lc' || hlbInfo.kind === 'cationic' ? <span className="muted small"> (không dùng để tính cặp nhũ hoá)</span> : null}</dd></>}
+                {hlbInfo.required_hlb != null && <><dt>HLB cần</dt><dd>{num(hlbInfo.required_hlb)} <span className="muted small">để nhũ hoá dầu trong nước</span></dd></>}
+                {hlbInfo.partition_k != null && <><dt>Phân bố dầu/nước</dt><dd>K ≈ {num(hlbInfo.partition_k)} <span className="muted small">(có dầu thì phần lớn chất này tan sang pha dầu)</span></dd></>}
+                {hlbInfo.note && <><dt>Ghi chú</dt><dd>{hlbInfo.note}</dd></>}
+                {hlbInfo.source_url && <><dt>Nguồn</dt><dd><a href={hlbInfo.source_url} target="_blank" rel="noreferrer">{new URL(hlbInfo.source_url).hostname}</a></dd></>}
+              </dl>
+              <p className="small muted">Phòng pha chế dùng các số này để tính HLB cần của pha dầu, gợi ý cặp nhũ hoá và liều bảo quản. <Link href={hlbDemo}>Thử trong phòng pha chế</Link></p>
+            </>
           )}
 
           <h2>Hướng dẫn dùng</h2>
