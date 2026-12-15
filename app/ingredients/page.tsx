@@ -78,6 +78,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
   const labHref = draft.rows.length ? `/lab?pt=leave_on&f=${encodeURIComponent(labParam(draft))}&src=tray` : null
   const checkHref = `/ingredients/check?${tray.map((id) => `i=${encodeURIComponent(id)}`).join('&')}`
   const compareHref = `/ingredients/compare?${tray.slice(0, 4).map((id) => `id=${encodeURIComponent(id)}`).join('&')}`
+  const shopHref = `/shopping?d=${encodeURIComponent(labParam(draft))}&dg=50&dn=${encodeURIComponent('Bản nháp từ khay')}`
   const fmtPct = (n: number) => `${n.toLocaleString('vi-VN', { maximumFractionDigits: 2 })} %`
   const pantryIds = [...pantry].filter((id) => id !== 'ing_aqua').slice(0, TRAY_MAX)
 
@@ -264,6 +265,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
               <div className="row mt-s">
                 <Link className="btn secondary pill small-btn" href={checkHref}><Icon name="compare_arrows" /> Kiểm tra kết hợp</Link>
                 {tray.length >= 2 && <Link className="btn secondary pill small-btn" href={compareHref}>So sánh</Link>}
+                {labHref && <Link className="btn secondary pill small-btn" href={shopHref}><Icon name="shopping_cart" /> Đi chợ cho bản nháp</Link>}
               </div>
               <p className="small muted mt-s">
                 Tỷ lệ chỉ là điểm xuất phát. Khay nằm trong đường dẫn nên bạn có thể lưu hoặc gửi trang này. ·{' '}
