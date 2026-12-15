@@ -86,6 +86,12 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
   return (
     <>
     <DevFlow current={1} />
+    {tray.length > 0 && (
+      <nav className="tray-dock" aria-label="Khay công thức">
+        <a href="#khay"><Icon name="science" /> Khay: <strong>{tray.length}</strong> nguyên liệu</a>
+        {labHref && <Link className="btn pill small-btn" href={labHref}>Pha thử</Link>}
+      </nav>
+    )}
     <div className="layout-side">
       <div>
         <header className="page-head">
