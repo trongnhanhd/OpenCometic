@@ -12,6 +12,7 @@ import { ProcessMap } from './make/Process'
 import { buildFlow } from '@/lib/process'
 import { checkProcess } from '@/lib/process-check'
 import { checkClaims, MAX_CLAIM, type ClaimRule } from '@/lib/claims'
+import { MAX_NAMES, makeMatcher, splitNames } from '@/lib/ingredient-names'
 import {
   AUTO_TAGS, emptyItem, emptyPhase, phaseCode, toPayload,
   type EditorItem, type EditorPhase, type EditorState, type Option,
@@ -19,7 +20,7 @@ import {
 
 type Props = {
   initial: EditorState
-  ingredients: (Option & { phase_hint: string | null; functions?: string[]; typical?: string; inci?: string; names?: string[]; typicalMin?: number | null })[]
+  ingredients: (Option & { phase_hint: string | null; functions?: string[]; typical?: string; inci?: string; names?: string[]; typicalMin?: number | null; custom?: boolean })[]
   equipment: Option[]
   tags: Option[]
   claimRules?: ClaimRule[]
@@ -43,10 +44,32 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
   const toggle = (k: 'skin_types' | 'tag_ids' | 'equipment_ids' | 'target_regions', id: string) =>
     setS((prev) => ({ ...prev, [k]: prev[k].includes(id) ? prev[k].filter((x) => x !== id) : [...prev[k], id] }))
 
-  const allItems = s.phases.flatMap((p) => p.items).filter((i) => i.ingredient_id)
+  // Dòng có tên gõ tay chưa khớp thư viện vẫn tính vào tổng tỷ lệ
+  const allItems = s.phases.flatMap((p) => p.items).filter((i) => i.ingredient_id || i.name?.trim())
   const total = useMemo(() => allItems.reduce((sum, i) => sum + (parseFloat(i.percentage) || 0), 0), [allItems])
   const qsCount = allItems.filter((i) => i.is_qs && i.ingredient_id === 'ing_aqua').length
   const ingById = useMemo(() => new Map(ingredients.map((i) => [i.id, i])), [ingredients])
+  const match = useMemo(() => makeMatcher(ingredients), [ingredients])
+  const nameOf = (it: EditorItem) => it.name ?? ingById.get(it.ingredient_id)?.label ?? ''
+  const typeName = (pi: number, ii: number, text: string) => setItem(pi, ii, { name: text, ingredient_id: match(text)?.id ?? '' })
+  const [bulk, setBulk] = useState<Record<string, string>>({})
+  function addMany(pi: number) {
+    const key = s.phases[pi].key
+    const entries = splitNames(bulk[key] ?? '').slice(0, MAX_NAMES)
+    if (!entries.length) return
+    const rows = entries.map((e) => ({ ...emptyItem(), name: e.name, ingredient_id: match(e.name)?.id ?? '', percentage: e.pct }))
+    setS((prev) => ({
+      ...prev,
+      phases: prev.phases.map((p, i) => {
+        if (i !== pi) return p
+        // Bỏ các dòng trống sẵn có rồi nối danh sách mới vào
+        const kept = p.items.filter((it) => it.ingredient_id || it.name?.trim() || it.percentage)
+        return { ...p, items: [...kept, ...rows] }
+      }),
+    }))
+    setBulk((b) => { const { [key]: _drop, ...rest } = b; return rest })
+  }
+  const unmatched = [...new Set(allItems.filter((i) => !i.ingredient_id || ingById.get(i.ingredient_id)?.custom).map((i) => nameOf(i).trim()))]
 
   const claimHits = useMemo(
     () =>
@@ -57,7 +80,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
           const o = ingById.get(i.ingredient_id)
           const pct = parseFloat(i.percentage)
           return {
-            name: o?.inci ?? o?.label ?? '',
+            name: o?.inci ?? o?.label ?? i.name ?? '',
             aliases: o?.names ?? [],
             pct: i.is_qs || !Number.isFinite(pct) ? null : pct,
             functions: o?.functions ?? [],
@@ -74,7 +97,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
         allItems.map((i) => {
           const o = ingById.get(i.ingredient_id)
           const pct = parseFloat(i.percentage)
-          return { name: o?.inci ?? o?.label ?? '', pct: i.is_qs || !Number.isFinite(pct) ? null : pct }
+          return { name: o?.inci ?? o?.label ?? i.name ?? '', pct: i.is_qs || !Number.isFinite(pct) ? null : pct }
         }),
         s.product_type === 'rinse_off' ? 'rinse_off' : 'leave_on',
         s.ph_min === '' ? null : Number(s.ph_min),
@@ -255,9 +278,13 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
       <fieldset id="ed-formula">
         <legend>Thành phần</legend>
         <p className="muted small wide">
-          Ghi theo phần trăm khối lượng. Nước nên đánh dấu “vừa đủ” để bù phần còn lại. Chỉ chọn được nguyên liệu đã có trong thư viện;
-          cần thêm nguyên liệu mới, hãy nhắn quản trị viên.
+          Ghi theo phần trăm khối lượng. Nước nên đánh dấu “vừa đủ” để bù phần còn lại. Gõ tên nguyên liệu (tiếng Việt, tiếng Anh hoặc INCI)
+          rồi chọn trong gợi ý; tên chưa có trong thư viện vẫn lưu được và sẽ chờ điều hành viên xác nhận trước khi xuất bản.
+          Muốn thêm nhiều nguyên liệu một lúc, bấm “Thêm nhiều nguyên liệu” và dán danh sách.
         </p>
+        <datalist id="ing-options">
+          {ingredients.map((o) => <option key={o.id} value={o.label} />)}
+        </datalist>
         {s.phases.map((p, pi) => (
           <div key={p.key} className="phase wide">
             <div className="phase-head">
@@ -275,14 +302,17 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
               <tbody>
                 {p.items.map((it, ii) => {
                   const ing = ingById.get(it.ingredient_id)
+                  const typed = nameOf(it).trim()
                   return (
                     <tr key={it.key}>
                       <td>
-                        <select value={it.ingredient_id} onChange={(e) => setItem(pi, ii, { ingredient_id: e.target.value })} className="select-m">
-                          <option value="">– Chọn –</option>
-                          {ingredients.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
-                        </select>
+                        <input list="ing-options" value={nameOf(it)} onChange={(e) => typeName(pi, ii, e.target.value)}
+                          onBlur={() => { if (ing && it.name !== ing.label) setItem(pi, ii, { name: ing.label }) }}
+                          className="select-m ing-input" placeholder="Gõ tên nguyên liệu" aria-label="Tên nguyên liệu" maxLength={120} autoComplete="off" />
                         {ing?.typical && <div className="muted small">Thường dùng {ing.typical}</div>}
+                        {typed && (!ing || ing.custom) && (
+                          <div className="small warn-text">{typed.length < 2 ? 'Tên quá ngắn' : 'Chưa khớp thư viện: chọn trong gợi ý, hoặc giữ tên này làm nguyên liệu tự nhập'}</div>
+                        )}
                       </td>
                       <td className="num">
                         <input className="pct-input" type="number" min={0} max={100} step="any" value={it.percentage} onChange={(e) => setItem(pi, ii, { percentage: e.target.value })} aria-label="Tỷ lệ phần trăm" />
@@ -300,9 +330,37 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
               </tbody>
             </table>
             </div>
-            <button type="button" className="add-row" onClick={() => setPhase(pi, { items: [...p.items, emptyItem()] })}>
-              <Icon name="add_circle" /> Thêm nguyên liệu vào pha {phaseCode(pi)}
-            </button>
+            <div className="add-rows">
+              <button type="button" className="add-row" onClick={() => setPhase(pi, { items: [...p.items, emptyItem()] })}>
+                <Icon name="add_circle" /> Thêm nguyên liệu vào pha {phaseCode(pi)}
+              </button>
+              {bulk[p.key] === undefined && (
+                <button type="button" className="add-row" onClick={() => setBulk((b) => ({ ...b, [p.key]: '' }))}>
+                  <Icon name="playlist_add" /> Thêm nhiều nguyên liệu
+                </button>
+              )}
+            </div>
+            {bulk[p.key] !== undefined && (
+              <div className="bulk-add">
+                <label className="wide">Dán hoặc gõ nhiều tên, mỗi dòng một nguyên liệu (hoặc cách nhau bằng dấu phẩy, chấm phẩy)
+                  <textarea rows={5} value={bulk[p.key]} onChange={(e) => setBulk((b) => ({ ...b, [p.key]: e.target.value }))}
+                    placeholder={'Glycerin 3%\nDầu jojoba: 10\nNiacinamide, Panthenol, Xanthan Gum'} />
+                </label>
+                <p className="small muted m-0">
+                  Có thể ghi tỷ lệ sau tên, ví dụ “Glycerin 3%” hoặc “Dầu jojoba: 10”.
+                  {(() => {
+                    const e = splitNames(bulk[p.key])
+                    if (!e.length) return null
+                    const miss = e.filter((x) => !match(x.name)).length
+                    return <> Nhận được <strong>{e.length}</strong> tên{miss ? <>, <strong>{miss}</strong> tên chưa có trong thư viện</> : ', tất cả đã có trong thư viện'}.{e.length > MAX_NAMES && ` Chỉ thêm ${MAX_NAMES} tên đầu.`}</>
+                  })()}
+                </p>
+                <div className="row">
+                  <button type="button" className="btn small pill" onClick={() => addMany(pi)} disabled={!splitNames(bulk[p.key]).length}>Thêm vào pha {phaseCode(pi)}</button>
+                  <button type="button" className="btn secondary small pill" onClick={() => setBulk((b) => { const { [p.key]: _drop, ...rest } = b; return rest })}>Huỷ</button>
+                </div>
+              </div>
+            )}
           </div>
         ))}
         <div className="row wide">
@@ -418,6 +476,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
             </div>
           )}
           <p className="small muted">
+            {unmatched.length > 0 && <><span className="warn-text">{unmatched.length} nguyên liệu tự nhập chưa có trong thư viện.</span><br /></>}
             {allItems.length} nguyên liệu trong {s.phases.length} pha{s.ph_min !== '' && s.ph_max !== '' ? <> · pH <span className="mono">{s.ph_min}–{s.ph_max}</span></> : null}
           </p>
           {error && <p className="error small">{error}</p>}

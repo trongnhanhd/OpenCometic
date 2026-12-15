@@ -22,7 +22,7 @@ export default async function NewRecipePage({ searchParams }: { searchParams: Pr
   }
   const labRows = decodeRows(lab)
   const [options, profile, labIngs] = await Promise.all([
-    loadEditorOptions(supabase),
+    loadEditorOptions(supabase, user.id),
     // RLS: chỉ chủ hồ sơ đọc được hồ sơ da của mình
     hs ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).eq('id', hs).maybeSingle().then((r) => r.data as SkinProfile | null) : null,
     labRows.length
