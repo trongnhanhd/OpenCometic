@@ -76,7 +76,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     items: [
       { key: 'pantry', href: '/my/pantry', label: 'Tủ nguyên liệu', desc: 'Số gam còn lại, hạn dùng, công thức làm được ngay', access: 'member' },
       { key: 'my_equipment', href: '/my/equipment', label: 'Bộ dụng cụ', desc: 'Đánh dấu dụng cụ đã có, chế độ làm tự tích', access: 'member' },
-      { key: 'batches', href: '/my/batches', label: 'Nhật ký mẻ', desc: 'Mẻ đã làm, pH đo được, theo dõi mẫu', access: 'member' },
+      { key: 'batches', href: '/my/batches', label: 'Nhật ký mẻ', desc: 'Mẻ đã làm, thử ổn định nhanh, hôm nay cần kiểm tra', access: 'member', free: 'Bộ mẫu, nhắc mốc, kết luận', premium: 'Thêm biểu đồ pH và khối lượng theo ngày' },
       { key: 'prices', href: '/my/prices', label: 'Giá của tôi', desc: 'Giá bạn mua, so với giá cộng đồng', access: 'member' },
     ],
   },
@@ -114,6 +114,7 @@ export const PLAN_LIMITS: { label: string; free: string; premium: string }[] = [
   { label: 'Tối ưu công thức', free: 'Xem phân tích và tên gợi ý', premium: 'Gợi ý chi tiết, áp dụng vào phòng pha chế' },
   { label: 'So sánh phiên bản', free: 'Dòng thời gian, số thay đổi', premium: 'Diễn biến tỷ lệ, so sánh từng nguyên liệu và bước' },
   { label: 'Học từ phản hồi da', free: 'Lưu phản hồi, xem tổng', premium: 'Chỉ ra nguyên liệu nghi ngờ, tự chỉnh xếp hạng' },
+  { label: 'Thử ổn định nhanh', free: 'Bộ mẫu 5 điều kiện, nhắc mốc, kết luận', premium: 'Thêm biểu đồ pH và khối lượng' },
   { label: 'Phiếu pha chế', free: 'Cảnh báo, bảng cân, các bước', premium: 'Thêm dụng cụ, sơ đồ, cân thực tế, nhật ký mẻ' },
   { label: 'Đặt thiết kế', free: 'Không', premium: 'Công thức thiết kế riêng theo hồ sơ da' },
 ]

@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import { CHECK_SELECT, CHECK_WEEKS, checkSummary, dueWeeks, type MakeCheck } from '@/lib/batches'
+import { daysSince, dueDays, type SampleCode } from '@/lib/stability'
 import { deleteMake, saveCheck } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -27,7 +28,24 @@ export default async function BatchesPage() {
   const checks = new Map<number, MakeCheck[]>()
   for (const c of (checkData ?? []) as MakeCheck[]) checks.set(c.make_id, [...(checks.get(c.make_id) ?? []), c])
   const today = new Date().toISOString().slice(0, 10)
-  const dueTotal = makes.reduce((n, m) => n + dueWeeks(m.made_on, (checks.get(m.id) ?? []).map((c) => c.week)).length, 0)
+
+  // Thử ổn định nhanh: mốc ngày đã tới mà lọ chưa ghi
+  const { data: planRows } = makes.length
+    ? await supabase.from('stability_plans').select('make_id, started_on, stability_samples(code, stability_checks(day))').in('make_id', makes.map((m) => m.id))
+    : { data: [] }
+  type PlanRow = { make_id: number; started_on: string; stability_samples: { code: SampleCode; stability_checks: { day: number }[] }[] }
+  const plans = new Map(((planRows ?? []) as PlanRow[]).map((p) => [p.make_id, p]))
+  const stabDue = new Map<number, string[]>()
+  for (const p of plans.values()) {
+    const e = daysSince(p.started_on)
+    const list = p.stability_samples.flatMap((s) => dueDays(s.code, s.stability_checks.map((c) => c.day), e).map((d) => `lọ ${s.code} ngày ${d}`))
+    if (list.length) stabDue.set(p.make_id, list)
+  }
+  const todayList = makes.flatMap((m) => {
+    const w = dueWeeks(m.made_on, (checks.get(m.id) ?? []).map((c) => c.week)).map((x) => `tuần ${x}`)
+    const items = [...(stabDue.get(m.id) ?? []), ...w]
+    return items.length ? [{ m, items }] : []
+  })
 
   return (
     <>
@@ -36,11 +54,23 @@ export default async function BatchesPage() {
         <h1>Nhật ký mẻ</h1>
         <p className="lead">
           Ghi lại mẻ của bạn sau 1, 4 và 12 tuần: có tách lớp, đổi mùi, đổi màu, mốc không, pH bao nhiêu. Nhật ký của mọi người được
-          tổng hợp thành mục “Độ ổn định từ cộng đồng” trên trang công thức. Thêm mẻ mới bằng nút “Tôi đã làm thử” trên trang công thức.
+          tổng hợp thành mục “Độ ổn định từ cộng đồng” trên trang công thức. Thêm mẻ mới bằng nút “Ghi mẻ này” ở cuối chế độ làm từng bước, kèm tuỳ chọn chia mẻ để thử ổn định nhanh.
         </p>
       </header>
       <Flash />
-      {dueTotal > 0 && <p className="status-card due-card"><Icon name="notifications" /><span>Có {dueTotal} lần theo dõi đã tới hạn, đánh dấu bên dưới.</span></p>}
+      {todayList.length > 0 && (
+        <section className="status-card due-card today-card" aria-label="Hôm nay cần kiểm tra">
+          <Icon name="notifications" />
+          <div>
+            <strong>Hôm nay cần kiểm tra</strong>
+            <ul className="today-list small">
+              {todayList.map(({ m, items }) => (
+                <li key={m.id}><Link href={`/my/batches/${m.id}`}>{m.recipe?.title_vi ?? m.recipe_id} ({new Date(`${m.made_on}T00:00:00Z`).toLocaleDateString('vi-VN', { timeZone: 'UTC' })})</Link>: {items.join(', ')}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
       {makes.length === 0 && (
         <div className="empty-state">
           <Icon name="history" />
@@ -54,8 +84,9 @@ export default async function BatchesPage() {
         const next = due[0] ?? CHECK_WEEKS.find((w) => !list.some((c) => c.week === w)) ?? null
         return (
           <section key={m.id} id={`me-${m.id}`} className="card batch-card">
-            <h3 className="m-0">
-              {m.recipe ? <Link href={`/recipes/${m.recipe.slug}`}>{m.recipe.title_vi}</Link> : m.recipe_id}
+            <h3 className="m-0 row wrap-row">
+              <Link href={`/my/batches/${m.id}`}>{m.recipe ? m.recipe.title_vi : m.recipe_id}</Link>
+              {plans.has(m.id) && <span className="chip mint"><Icon name="science" /> Thử nhanh</span>}
             </h3>
             <p className="small muted batch-meta">
               Làm ngày {new Date(`${m.made_on}T00:00:00Z`).toLocaleDateString('vi-VN', { timeZone: 'UTC' })}
