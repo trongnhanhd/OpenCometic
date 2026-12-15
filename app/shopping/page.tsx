@@ -8,11 +8,15 @@ import { formatVnd } from '@/lib/labels'
 import { shortfall } from '@/lib/ingredients'
 import { PRICE_STAT_SELECT, cheapestByIngredient, fmtGram, per100g, type PriceStat } from '@/lib/suppliers'
 import { gbPerG } from '@/lib/groupbuys'
+import { decodeRows } from '@/lib/lab'
+import { SOURCE_KIND, SOURCE_STAGE } from '@/lib/sources'
+import Flash from '@/components/Flash'
+import { addBoughtToPantry } from './actions'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Giỏ đi chợ nhiều công thức',
-  description: 'Gộp nguyên liệu của nhiều công thức, bỏ thứ đã có trong tủ và chia danh sách mua theo cửa hàng rẻ nhất.',
+  description: 'Gộp nguyên liệu của nhiều công thức hoặc bản nháp đang thử, bỏ thứ đã có trong tủ hay tự làm được, và chia danh sách mua theo cửa hàng rẻ nhất.',
   robots: { index: false },
 }
 
@@ -35,20 +39,44 @@ function parsePicks(raw: string | string[] | undefined): Pick[] {
   }
   return out
 }
-const qs = (picks: Pick[]) => {
+/** Bản nháp chưa đăng (từ khay nguyên liệu hoặc Phòng pha chế): chuỗi f= của /lab, khối lượng mẻ và tên. */
+type Draft = { f: string; g: number; name: string }
+const DRAFT_SIZES = [30, 50, 100, 250]
+function parseDraft(d?: string, dg?: string, dn?: string): Draft | null {
+  const rows = decodeRows(d).filter((r) => r.pct > 0)
+  if (!rows.length) return null
+  const g = Number(String(dg ?? '').replace(',', '.'))
+  const name = String(dn ?? '').replace(/\s+/g, ' ').trim().slice(0, 80) || 'Bản nháp công thức'
+  const f = rows.map((r) => `${r.id.replace(/^ing_/, '')}:${Math.round(r.pct * 1000) / 1000}`).join(',')
+  return { f, g: Number.isFinite(g) && g >= 5 && g <= 100000 ? Math.round(g) : 100, name }
+}
+type Opts = { draft?: Draft | null; own?: boolean }
+const qs = (picks: Pick[], o: Opts = {}) => {
   const u = new URLSearchParams()
   for (const p of picks) u.append('r', `${p.slug}:${p.g}`)
+  if (o.draft) {
+    u.set('d', o.draft.f)
+    u.set('dg', String(o.draft.g))
+    u.set('dn', o.draft.name)
+  }
+  if (o.own === false) u.set('own', '0')
   const s = u.toString()
   return `/shopping${s ? `?${s}` : ''}`
 }
 
-export default async function MultiShoppingPage({ searchParams }: { searchParams: Promise<{ r?: string | string[]; add?: string; g?: string }> }) {
+type SP = { r?: string | string[]; add?: string; g?: string; d?: string; dg?: string; dn?: string; own?: string }
+
+export default async function MultiShoppingPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
   let picks = parsePicks(sp.r)
+  const draft = parseDraft(sp.d, sp.dg, sp.dn)
+  const useOwn = sp.own !== '0'
+  const state: Opts = { draft, own: useOwn }
+  const here = qs(picks, state)
   if (sp.add) {
     const added = parsePicks(`${sp.add}:${sp.g ?? 100}`)[0]
     if (added) picks = [...picks.filter((p) => p.slug !== added.slug), added].slice(-MAX)
-    redirect(qs(picks))
+    redirect(qs(picks, state))
   }
 
   const { supabase, user, isPremium, isStaff } = await getViewer()
@@ -74,6 +102,22 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
   // Cộng dồn khối lượng mỗi nguyên liệu qua các công thức
   type Need = { id: string; name: string; inci: string; grams: number; uses: string[]; buy?: number; stock?: number | null }
   const needs = new Map<string, Need>()
+  const draftRows = draft ? decodeRows(draft.f) : []
+  const { data: draftIngData } = draftRows.length
+    ? await supabase.from('ingredients').select('id, name_vi, inci_name').in('id', draftRows.map((r) => r.id))
+    : { data: [] }
+  const draftIng = new Map(((draftIngData ?? []) as { id: string; name_vi: string; inci_name: string }[]).map((i) => [i.id, i]))
+  if (draft) {
+    for (const r of draftRows) {
+      const ing = draftIng.get(r.id)
+      const g = (r.pct * draft.g) / 100
+      if (!ing || !(g > 0)) continue
+      const cur = needs.get(r.id) ?? { id: r.id, name: ing.name_vi, inci: ing.inci_name, grams: 0, uses: [] }
+      cur.grams += g
+      if (!cur.uses.includes(draft.name)) cur.uses.push(draft.name)
+      needs.set(r.id, cur)
+    }
+  }
   for (const { pick, recipe } of usable) {
     for (const ph of recipe.phases) {
       for (const it of ph.items) {
@@ -87,14 +131,20 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
     }
   }
   const ids = [...needs.keys()]
-  const [{ data: statRows }, { data: carryRows }, { data: pantryRows }, { data: gbRows }] = ids.length
+  const [{ data: statRows }, { data: carryRows }, { data: pantryRows }, { data: gbRows }, { data: srcRows }] = ids.length
     ? await Promise.all([
         supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', ids),
         supabase.from('supplier_ingredients').select('ingredient_id, supplier:suppliers(id, name, city, ships_nationwide, status)').in('ingredient_id', ids),
         user ? supabase.from('my_pantry').select('ingredient_id, amount_g').in('ingredient_id', ids) : Promise.resolve({ data: [] }),
         supabase.from('group_buys').select('id, ingredient_id, pack_g, pack_price_vnd, shipping_vnd, province, deadline').in('ingredient_id', ids).eq('status', 'open').order('deadline').limit(100),
+        user ? supabase.from('my_ingredient_sources').select('id, name, ingredient_id, kind, stage').in('ingredient_id', ids).neq('stage', 'dropped') : Promise.resolve({ data: [] }),
       ])
-    : [{ data: [] }, { data: [] }, { data: [] }, { data: [] }]
+    : [{ data: [] }, { data: [] }, { data: [] }, { data: [] }, { data: [] }]
+  // Nguồn riêng: đang dùng hoặc đang thử thì coi như tự lo được, không cần mua; đang tìm hiểu thì chỉ nhắc
+  type Src = { id: number; name: string; ingredient_id: string; kind: string; stage: string }
+  const srcOf = new Map<string, Src[]>()
+  for (const r of (srcRows ?? []) as Src[]) srcOf.set(r.ingredient_id, [...(srcOf.get(r.ingredient_id) ?? []), r])
+  const selfMade = (id: string) => (srcOf.get(id) ?? []).some((r) => r.stage === 'in_use' || r.stage === 'testing')
   const openGb = new Map<string, { id: number; pack_g: number; pack_price_vnd: number; shipping_vnd: number; province: string; deadline: string }[]>()
   for (const g of (gbRows ?? []) as { id: number; ingredient_id: string; pack_g: number; pack_price_vnd: number; shipping_vnd: number; province: string; deadline: string }[]) {
     openGb.set(g.ingredient_id, [...(openGb.get(g.ingredient_id) ?? []), g])
@@ -116,7 +166,8 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
       return { ...n, buy: shortfall(n.grams, stock), stock }
     })
     .sort((a, b) => a.name.localeCompare(b.name, 'vi'))
-  const toBuy = all.filter((n) => n.buy > 1e-9)
+  const ownCovered = all.filter((n) => n.buy > 1e-9 && selfMade(n.id))
+  const toBuy = all.filter((n) => n.buy > 1e-9 && !(useOwn && selfMade(n.id)))
   const owned = all.filter((n) => pantry.has(n.id))
 
   // Chia theo cửa hàng rẻ nhất cho từng nguyên liệu
@@ -141,7 +192,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
   const shopName = (id: number) => shops.get(id)?.name ?? `Cửa hàng ${id}`
 
   const text = [
-    `Danh sách đi chợ (${usable.map((u) => `${u.recipe.title_vi} ${u.pick.g} g`).join('; ')})`,
+    `Danh sách đi chợ (${[...usable.map((u) => `${u.recipe.title_vi} ${u.pick.g} g`), ...(draft ? [`${draft.name} ${draft.g} g`] : [])].join('; ')})`,
     ...shopGroups.flatMap((g) => [`\n${shopName(g.id)}:`, ...g.lines.map((l) => `- ${l.name}: ${fmtNeed(l.buy ?? l.grams)}`)]),
     ...(unpriced.length ? ['\nChưa rõ nơi mua:', ...unpriced.map((n) => `- ${n.name}: ${fmtNeed(n.buy ?? n.grams)}`)] : []),
   ].join('\n')
@@ -154,31 +205,47 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
       <header className="page-head">
         <h1>Giỏ đi chợ nhiều công thức</h1>
         <p className="lead">
-          Chọn các công thức định làm và khối lượng mỗi mẻ. Trang cộng dồn nguyên liệu, trừ lượng đã có trong tủ và chia danh sách theo cửa hàng
-          rẻ nhất mà cộng đồng đã báo giá.
+          Chọn các công thức định làm, hoặc mang bản nháp từ khay nguyên liệu và Phòng pha chế sang để mua đủ cho một mẻ thử. Trang cộng dồn
+          nguyên liệu, trừ thứ đã có trong tủ hay bạn tự làm được, rồi chia danh sách theo cửa hàng rẻ nhất mà cộng đồng đã báo giá.
         </p>
       </header>
+      <Flash />
 
       <section className="card multi-picks" aria-labelledby="picks-title">
-        <h2 id="picks-title" className="aside-title"><Icon name="science" /> Công thức trong giỏ ({usable.length}/{MAX})</h2>
-        {picks.length > 0 && (
+        <h2 id="picks-title" className="aside-title"><Icon name="science" /> Công thức trong giỏ ({usable.length + (draft ? 1 : 0)}/{MAX + 1})</h2>
+        {(picks.length > 0 || draft) && (
           <ul className="pick-list">
+            {draft && (
+              <li>
+                <span>
+                  <Link className="row-title" href={`/lab?f=${encodeURIComponent(draft.f)}&pt=leave_on`}>{draft.name}</Link>
+                  <span className="chip ml-xs">Bản nháp, mẻ thử</span>
+                </span>
+                <span className="chips">
+                  {DRAFT_SIZES.map((g) => (
+                    <Link key={g} className={`chip${draft.g === g ? ' active' : ''}`} href={qs(picks, { ...state, draft: { ...draft, g } })}>{g} g</Link>
+                  ))}
+                  {!DRAFT_SIZES.includes(draft.g) && <span className="chip active">{draft.g} g</span>}
+                </span>
+                <Link className="icon-btn" href={qs(picks, { ...state, draft: null })} aria-label={`Bỏ ${draft.name} khỏi giỏ`} title="Bỏ khỏi giỏ"><Icon name="remove_circle" /></Link>
+              </li>
+            )}
             {usable.map(({ pick, recipe }) => (
               <li key={pick.slug}>
                 <Link className="row-title" href={`/recipes/${pick.slug}`}>{recipe.title_vi}</Link>
                 <span className="chips">
                   {[50, 100, 250, 500].map((g) => (
-                    <Link key={g} className={`chip${pick.g === g ? ' active' : ''}`} href={qs(picks.map((p) => (p.slug === pick.slug ? { ...p, g } : p)))}>{g} g</Link>
+                    <Link key={g} className={`chip${pick.g === g ? ' active' : ''}`} href={qs(picks.map((p) => (p.slug === pick.slug ? { ...p, g } : p)), state)}>{g} g</Link>
                   ))}
                   {![50, 100, 250, 500].includes(pick.g) && <span className="chip active">{pick.g} g</span>}
                 </span>
-                <Link className="icon-btn" href={qs(picks.filter((p) => p.slug !== pick.slug))} aria-label={`Bỏ ${recipe.title_vi} khỏi giỏ`} title="Bỏ khỏi giỏ"><Icon name="remove_circle" /></Link>
+                <Link className="icon-btn" href={qs(picks.filter((p) => p.slug !== pick.slug), state)} aria-label={`Bỏ ${recipe.title_vi} khỏi giỏ`} title="Bỏ khỏi giỏ"><Icon name="remove_circle" /></Link>
               </li>
             ))}
             {skipped.map((s) => (
               <li key={s.slug} className="muted">
                 <span>{s.title} <span className="small">({s.why}, không tính)</span></span>
-                <Link className="icon-btn" href={qs(picks.filter((p) => p.slug !== s.slug))} aria-label={`Bỏ ${s.title} khỏi giỏ`} title="Bỏ khỏi giỏ"><Icon name="remove_circle" /></Link>
+                <Link className="icon-btn" href={qs(picks.filter((p) => p.slug !== s.slug), state)} aria-label={`Bỏ ${s.title} khỏi giỏ`} title="Bỏ khỏi giỏ"><Icon name="remove_circle" /></Link>
               </li>
             ))}
           </ul>
@@ -186,6 +253,8 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
         {picks.length < MAX && (
           <form method="get" action="/shopping" className="pick-form">
             {picks.map((p) => <input key={p.slug} type="hidden" name="r" value={`${p.slug}:${p.g}`} />)}
+            {draft && <><input type="hidden" name="d" value={draft.f} /><input type="hidden" name="dg" value={draft.g} /><input type="hidden" name="dn" value={draft.name} /></>}
+            {!useOwn && <input type="hidden" name="own" value="0" />}
             <label className="field">
               <span>Thêm công thức</span>
               <select name="add" required defaultValue="">
@@ -209,10 +278,11 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
         )}
       </section>
 
-      {usable.length === 0 ? (
+      {usable.length === 0 && !draft ? (
         <div className="empty-state">
           <Icon name="storefront" />
           <p>Giỏ đang trống. Thêm một vài công thức để xem cần mua gì và mua ở đâu.</p>
+          <p className="small">Đang thử công thức của riêng bạn? Nhặt nguyên liệu vào <Link href="/ingredients#khay">khay công thức</Link> rồi bấm “Đi chợ cho bản nháp”.</p>
         </div>
       ) : (
         <>
@@ -255,6 +325,11 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
                             <td className="num">
                               <span className="mono">{per100g(l.stat.median_vnd_per_g)}</span>
                               <div className="row-sub">gói {fmtGram(l.stat.last_pack_g)} {formatVnd(l.stat.last_price_vnd)}</div>
+                              {Number(l.stat.last_pack_g) >= 5 * (l.buy ?? l.grams) && (
+                                <Link className="row-sub" href={`/sharing/wanted?post=${encodeURIComponent(l.id)}&amount=${Math.ceil(l.buy ?? l.grams)}#dang-tin`}>
+                                  Cần ít hơn nhiều so với gói, hỏi chia lẻ
+                                </Link>
+                              )}
                             </td>
                             <td className="num mono-num">{formatVnd(Math.max(100, roundVnd(l.cost)))}</td>
                           </tr>
@@ -304,6 +379,46 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
             </section>
 
             <aside>
+              {ownCovered.length > 0 && (
+                <div className="card side-panel">
+                  <h2 className="aside-title"><Icon name="spa" /> Nguồn riêng của bạn</h2>
+                  <p className="small m-0">
+                    {useOwn ? 'Không tính vào danh sách mua vì bạn đang dùng hoặc đang thử nguồn tự làm:' : 'Đang tính vào danh sách mua dù bạn có nguồn riêng:'}
+                  </p>
+                  <ul className="tight-list small">
+                    {ownCovered.map((n) => (
+                      <li key={n.id}>
+                        {n.name} · cần {fmtNeed(n.buy)}
+                        {(srcOf.get(n.id) ?? []).filter((r) => r.stage !== 'researching').map((r) => (
+                          <span key={r.id} className="muted"> · <Link href={`/my/sources#nguon-${r.id}`}>{r.name}</Link> ({(SOURCE_KIND[r.kind] ?? r.kind).toLowerCase()}, {(SOURCE_STAGE[r.stage] ?? r.stage).toLowerCase()})</span>
+                        ))}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link className="small" href={qs(picks, { ...state, own: !useOwn })}>{useOwn ? 'Vẫn mua những thứ này' : 'Bỏ ra, tôi tự làm'}</Link>
+                </div>
+              )}
+              {user && toBuy.some((n) => (srcOf.get(n.id) ?? []).some((r) => r.stage === 'researching')) && (
+                <div className="card side-panel tonal small">
+                  <p className="m-0">
+                    <strong>Đang tìm hiểu nguồn riêng:</strong>{' '}
+                    {toBuy.filter((n) => (srcOf.get(n.id) ?? []).some((r) => r.stage === 'researching')).map((n) => n.name).join(', ')}.
+                    Mua một lượng nhỏ để so với bản tự làm, rồi ghi kết quả vào <Link href="/my/sources?stage=researching">sổ nguồn</Link>.
+                  </p>
+                </div>
+              )}
+              {user && toBuy.length > 0 && (
+                <form action={addBoughtToPantry} className="card side-panel">
+                  <h2 className="aside-title"><Icon name="check_circle" /> Mua xong rồi?</h2>
+                  {toBuy.map((n) => <input key={n.id} type="hidden" name="ing" value={n.id} />)}
+                  <input type="hidden" name="back" value={here} />
+                  <p className="small m-0">Đánh dấu {toBuy.length} nguyên liệu vừa mua là đang có trong tủ, để lần sau trang tự trừ ra và gợi ý công thức làm được.</p>
+                  <button className="btn pill block mt-s" type="submit">Thêm vào tủ nguyên liệu</button>
+                  <p className="small muted m-0 mt-s">
+                    Rồi <Link href="/my/prices">ghi giá đã mua</Link> để tính chi phí mỗi mẻ{draft ? <>, và quay lại <Link href={`/lab?f=${encodeURIComponent(draft.f)}&pt=leave_on`}>Phòng pha chế</Link> để làm mẻ thử</> : ''}.
+                  </p>
+                </form>
+              )}
               {user ? (
                 owned.length > 0 && (
                   <div className="card side-panel">
@@ -321,7 +436,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
                 )
               ) : (
                 <div className="card side-panel tonal small">
-                  <p className="m-0"><Link href={`/login?next=${encodeURIComponent(qs(picks))}`}>Đăng nhập</Link> để bỏ qua nguyên liệu đã có trong tủ.</p>
+                  <p className="m-0"><Link href={`/login?next=${encodeURIComponent(here)}`}>Đăng nhập</Link> để bỏ qua nguyên liệu đã có trong tủ.</p>
                 </div>
               )}
               <details className="card side-panel">

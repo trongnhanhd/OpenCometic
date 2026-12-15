@@ -5,6 +5,7 @@ import Flash from '@/components/Flash'
 import { getViewer } from '@/lib/supabase/server'
 import { RESEARCH_PROMPTS, SOURCE_KIND, SOURCE_SELECT, SOURCE_STAGE, costPer100g, sourceExpiry, type MySource } from '@/lib/sources'
 import { trayString } from '@/lib/tray'
+import { PRICE_STAT_SELECT, cheapestByIngredient, per100g, type PriceStat } from '@/lib/suppliers'
 import { addSource, deleteSource, updateSource } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -70,6 +71,9 @@ export default async function MySourcesPage({ searchParams }: { searchParams: Pr
     supabase.from('ingredients').select('id, name_vi').eq('status', 'approved').neq('id', 'ing_aqua').order('name_vi'),
     supabase.from('my_ingredient_sources').select(SOURCE_SELECT).order('updated_at', { ascending: false }),
   ])
+  const linked = [...new Set(((srcData ?? []) as MySource[]).map((x) => x.ingredient_id).filter((x): x is string => !!x))]
+  const { data: priceData } = linked.length ? await supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', linked) : { data: [] }
+  const market = cheapestByIngredient((priceData ?? []) as PriceStat[])
   const ings = (ingData ?? []) as Ing[]
   const nameOf = new Map(ings.map((i) => [i.id, i.name_vi]))
   const all = (srcData ?? []) as MySource[]
@@ -127,6 +131,19 @@ export default async function MySourcesPage({ searchParams }: { searchParams: Pr
                     {s.ingredient_id && <><dt>Tương đương</dt><dd><Link href={`/ingredients/${s.ingredient_id}`}>{nameOf.get(s.ingredient_id) ?? s.ingredient_id}</Link></dd></>}
                     {s.origin_note && <><dt>Lấy ở đâu</dt><dd>{s.origin_note}</dd></>}
                     {c != null && <><dt>Giá vốn</dt><dd className="mono">{vnd(c)} / 100 g</dd></>}
+                    {s.ingredient_id && (() => {
+                      const m = market.get(s.ingredient_id)
+                      if (!m) return <><dt>Trên thị trường</dt><dd className="small muted">Chưa ai báo giá · <Link href={`/ingredients/${s.ingredient_id}#noi-mua`}>nơi bán</Link></dd></>
+                      const mk = m.vndPerG * 100
+                      const diff = c != null && mk > 0 ? Math.round(((c - mk) / mk) * 100) : null
+                      return (
+                        <><dt>Trên thị trường</dt><dd>
+                          <span className="mono">từ {per100g(m.vndPerG)} / 100 g</span>
+                          {diff != null && <span className={diff <= 0 ? 'ok-text' : 'warn-text'}> · nguồn của bạn {c === 0 ? 'gần như không tốn tiền' : diff <= 0 ? `rẻ hơn ${-diff} %` : `đắt hơn ${diff} %`}</span>}
+                          {' · '}<Link href={`/ingredients/${s.ingredient_id}#noi-mua`}>nơi bán</Link>
+                        </dd></>
+                      )
+                    })()}
                     {exp && <><dt>Hạn dùng</dt><dd className={expired ? 'error-text' : undefined}>{fmtD(exp)}{expired ? ' (đã quá hạn)' : ''}</dd></>}
                   </dl>
                   {s.method && <><h4 className="mt-s mb-0">Cách làm</h4><p className="small prewrap m-0">{s.method}</p></>}
@@ -135,6 +152,11 @@ export default async function MySourcesPage({ searchParams }: { searchParams: Pr
                     <ul className="small mt-s">{s.links.map((l) => <li key={l}><a href={l} target="_blank" rel="noopener noreferrer nofollow">{l}</a></li>)}</ul>
                   )}
                   <div className="row-actions">
+                    {s.ingredient_id && (s.stage === 'researching' || s.kind === 'bought') && (
+                      <Link className="btn secondary pill small-btn" href={`/shopping?d=${encodeURIComponent(`${s.ingredient_id.replace(/^ing_/, '')}:100`)}&dg=30&dn=${encodeURIComponent(`Mua thử: ${s.name}`)}&own=0`}>
+                        <Icon name="shopping_cart" /> Mua thử để so sánh
+                      </Link>
+                    )}
                     {s.ingredient_id && (
                       <Link className="btn secondary pill small-btn" href={`/ingredients?tray=${encodeURIComponent(trayString([s.ingredient_id]))}#khay`}>
                         <Icon name="science" /> Lên công thức với nguồn này
