@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { TRAY_MAX, trayString } from '@/lib/tray'
 import { redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import Icon from '@/components/Icon'
@@ -202,7 +203,10 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
                 {view.banned ? (
                   <span className="verdict fail">Nhãn có chất cấm: không mở trong phòng pha chế</span>
                 ) : view.labRows > 0 && (
-                  <Link className="btn pill" href={view.labHref}><Icon name="science" /> Mở bản ước lượng trong phòng pha chế</Link>
+                  <>
+                    <Link className="btn pill" href={view.labHref}><Icon name="science" /> Mở bản ước lượng trong phòng pha chế</Link>
+                    <Link className="btn secondary pill" href={view.trayHref}>Tự làm bản của bạn: nhặt vào khay</Link>
+                  </>
                 )}
                 <span className="muted small">
                   {view.labRows} / {view.decode.rows.length} chất có trong thư viện nguyên liệu sẽ được mở; các chất còn lại cần thay bằng nguyên liệu tương đương.
@@ -330,6 +334,8 @@ async function buildView(
     labRows: labParts.length,
     banned: result.hazards.some((h) => h.level === 'fail'),
     labHref: `/lab?${q.toString()}`,
+    // Khay chỉ lấy tên chất (không lấy tỷ lệ ước lượng) để người dùng tự dựng lại từ liều khởi điểm
+    trayHref: `/ingredients?tray=${trayString([...new Set(lines.map((l) => itemByLine.get(l)?.ing.id).filter((id): id is string => !!id && id !== 'ing_aqua'))].slice(0, TRAY_MAX))}#khay`,
     inciById: Object.fromEntries(ingredients.map((i) => [i.id, i.inci_name])),
   }
 }
