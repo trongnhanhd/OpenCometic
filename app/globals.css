@@ -2117,3 +2117,14 @@ tr.decode-oneline td { font-size: 0.8rem; font-weight: 600; color: var(--muted);
 .today-list { list-style: none; padding: 0; margin: 0.25rem 0 0; display: grid; gap: 0.25rem; }
 .stab-form .batch-fields { flex-wrap: wrap; }
 .make-stab { display: grid; gap: 0.35rem; margin: 0.25rem 0; }
+
+/* Phòng pha chế: khối pha dầu và nước (HLB, chất bảo quản) */
+.lab-emulsion { margin-top: 1rem; }
+.lab-emulsion h4 { margin: 1rem 0 0.4rem; font-size: 0.95rem; }
+.emul-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.6rem; margin: 0.5rem 0; }
+.emul-stats div { border: 1px solid var(--line); border-radius: 8px; padding: 0.5rem 0.7rem; }
+.emul-stats dt { font-size: 0.8rem; color: var(--muted); }
+.emul-stats dd { margin: 0.15rem 0 0; font-size: 1.05rem; }
+.emul-pairs, .emul-pres { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
+.emul-pairs li { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; padding: 0.45rem 0.7rem; }
+.emul-pres li { line-height: 1.5; }

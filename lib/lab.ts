@@ -4,6 +4,7 @@
  * thấy điểm thay đổi ngay khi chỉnh tỷ lệ, kèm giải thích và cảnh báo theo hồ sơ.
  * Nếu đổi công thức chấm điểm trong SQL, phải đổi ở đây cho khớp (đã đối chiếu: 105 điểm của 22 công thức mẫu trùng khớp).
  */
+import type { HlbInfo } from './hlb'
 import { CONCERN, label } from './labels'
 import { ACTIVES, CONCERN_ACTIVES, CONFLICTS, judgeActive, type Active, type ProfileInput } from './skin-research'
 
@@ -34,6 +35,8 @@ export type LabData = {
   concernTraits: Record<string, string[]>
   ingredients: LabIngredient[]
   limits: LabLimit[]
+  /** Dữ liệu HLB và hệ số phân bố theo id nguyên liệu (bảng ingredient_hlb) */
+  hlb?: Record<string, HlbInfo>
 }
 export type LabRow = { key: string; id: string; pct: number }
 export type ProductType = 'leave_on' | 'rinse_off'

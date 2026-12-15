@@ -229,6 +229,9 @@ const fmt = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 2 
 const sumBy = (inp: OptInput, f: (i: OptItem) => boolean) => inp.items.filter(f).reduce((s, i) => s + i.pct, 0)
 const hasFn = (i: OptItem, ...fs: string[]) => fs.some((f) => i.functions.includes(f))
 
+export const ROLE_ORDER = ['Bảo quản', 'pH', 'Nhũ hoá', 'Ổn định nhũ tương', 'Chống oxy hoá', 'Tạo phức kim loại', 'Giữ ẩm', 'Liều dùng']
+const roleRank = (r: string) => (ROLE_ORDER.indexOf(r) + ROLE_ORDER.length + 1) % (ROLE_ORDER.length + 1)
+
 export function checks(inp: OptInput): Check[] {
   const out: Check[] = []
   const oil = sumBy(inp, (i) => i.phase_hint === 'oil' && !hasFn(i, 'emulsifier', 'active'))
@@ -281,7 +284,8 @@ export function checks(inp: OptInput): Check[] {
     if (it.typical_max != null && it.pct > it.typical_max * 1.001) out.push({ id: `dose-${it.id}`, role: 'Liều dùng', level: 'warning', text: `${it.name} ${fmt(it.pct)}% vượt mức thường dùng ${fmt(it.typical_min ?? 0)}–${fmt(it.typical_max)}%.`, fix: `Giảm về tối đa ${fmt(it.typical_max)}%.` })
     else if (it.typical_min != null && it.pct < it.typical_min * 0.999 && !hasFn(it, 'preservative')) out.push({ id: `dose-${it.id}`, role: 'Liều dùng', level: 'info', text: `${it.name} ${fmt(it.pct)}% thấp hơn mức thường dùng ${fmt(it.typical_min)}–${fmt(it.typical_max ?? it.typical_min)}%: có thể chưa đủ tác dụng.` })
   }
-  return out
+  // An toàn trước (bảo quản, pH), rồi độ bền của hệ, sau cùng là tinh chỉnh
+  return out.sort((a, b) => roleRank(a.role) - roleRank(b.role))
 }
 
 // ---------------------------------------------------------------------------
