@@ -3,7 +3,7 @@ export const metadata = { title: 'Chính sách quyền riêng tư' }
 
 export default function Privacy() {
   return (
-    <DocLayout title="Chính sách quyền riêng tư" eyebrow="Pháp lý" icon="verified" updated="12/12/2026" toc={[{ id: 'du-lieu-chung-toi-luu', label: 'Dữ liệu chúng tôi lưu' }, { id: 'cach-su-dung', label: 'Cách sử dụng' }, { id: 'noi-dung-cong-khai', label: 'Nội dung công khai' }, { id: 'xoa-du-lieu', label: 'Xoá dữ liệu' }]}>
+    <DocLayout title="Chính sách quyền riêng tư" eyebrow="Pháp lý" icon="verified" updated="15/12/2026" toc={[{ id: 'du-lieu-chung-toi-luu', label: 'Dữ liệu chúng tôi lưu' }, { id: 'cach-su-dung', label: 'Cách sử dụng' }, { id: 'noi-dung-cong-khai', label: 'Nội dung công khai' }, { id: 'xoa-du-lieu', label: 'Xoá dữ liệu' }]}>
         <h2 id="du-lieu-chung-toi-luu">Dữ liệu chúng tôi lưu</h2>
         <ul>
           <li>Email bạn dùng để đăng nhập (qua liên kết email, Google hoặc Facebook).</li>
@@ -27,9 +27,13 @@ export default function Privacy() {
         <p>Công thức và bình luận đã xuất bản được chia sẻ theo giấy phép CC BY-SA 4.0, kèm tên hiển thị của bạn để ghi nguồn.</p>
         <h2 id="xoa-du-lieu">Xoá dữ liệu</h2>
         <p>
-          Bạn có thể yêu cầu xoá tài khoản và dữ liệu cá nhân bất cứ lúc nào bằng cách mở một issue tại{' '}
-          <a href="https://github.com/trongnhanhd/OpenCometic/issues">GitHub của dự án</a> hoặc liên hệ quản trị viên.
-          Chúng tôi sẽ xoá email và hồ sơ của bạn trong vòng 30 ngày.
+          Bạn tự tải toàn bộ dữ liệu của mình (tệp JSON) và tự xoá tài khoản bất cứ lúc nào tại trang{' '}
+          <a href="/my/account">Tài khoản và bảo mật</a>. Khi xoá tài khoản, email, hồ sơ và mọi dữ liệu riêng của bạn bị xoá ngay và không khôi phục được.
+          Công thức đã xuất bản được giữ lại theo giấy phép CC BY-SA 4.0 nhưng không còn ghi tên bạn; công thức nháp hoặc chưa được duyệt bị xoá.
+        </p>
+        <p>
+          Nếu không đăng nhập được, bạn có thể yêu cầu xoá bằng cách mở một issue tại{' '}
+          <a href="https://github.com/trongnhanhd/OpenCometic/issues">GitHub của dự án</a> hoặc liên hệ quản trị viên; chúng tôi xoá trong vòng 30 ngày.
           Nếu bạn đăng nhập bằng Facebook, bạn cũng có thể gỡ ứng dụng trong phần cài đặt Facebook.
         </p>
     </DocLayout>
