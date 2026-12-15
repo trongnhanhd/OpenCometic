@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { trayString } from '@/lib/tray'
 import { Fragment, type ReactNode } from 'react'
 import Icon from '@/components/Icon'
+import AutoSubmitSelect from '@/components/AutoSubmitSelect'
 import { getViewer } from '@/lib/supabase/server'
 import { ING_FUNCTION, ING_ORIGIN, ING_PHASE, avg, doseRange, fnLabel, type LibraryIngredient, type ReviewStats } from '@/lib/ingredients'
 import { PRICE_STAT_SELECT, cheapestByIngredient, per100g, type PriceStat } from '@/lib/suppliers'
@@ -174,20 +175,35 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
       </header>
 
       <section className="card cmp-fn" id="theo-chuc-nang" aria-labelledby="theo-chuc-nang-h">
-        <h2 id="theo-chuc-nang-h" className="aside-title"><Icon name="tune" /> Tìm để so sánh theo chức năng</h2>
-        <p className="small muted mt-0">Chọn một chức năng, danh sách nguyên liệu cùng chức năng hiện ngay bên dưới. Bấm “+ So sánh” để đưa vào bảng (tối đa {MAX}).</p>
-        <div className="chips cmp-fn-chips">
-          {Object.keys(ING_FUNCTION).filter((f) => fnCount.get(f)).map((f) => (
-            <Link key={f} className={`chip big${f === fn ? ' active' : ''}`} href={link(chosen, f === fn ? null : f, '#theo-chuc-nang')} scroll={false}
-              aria-current={f === fn ? 'true' : undefined}>
-              {fnLabel(f)} <span className="muted">{fnCount.get(f)}</span>
-            </Link>
+        <form method="get" action="/ingredients/compare" className="cmp-picker">
+          {fn && <input type="hidden" name="fn" value={fn} />}
+          {Array.from({ length: MAX }, (_, k) => (
+            <label key={k} className="field">
+              <span>Nguyên liệu {k + 1}</span>
+              <select name="id" defaultValue={cols[k]?.id ?? ''}>
+                <option value="">{k < 2 ? 'Chọn nguyên liệu' : 'Không chọn'}</option>
+                {(fn ? [...fnList, ...options.filter((o) => !o.functions.includes(fn))] : options).map((o) => <option key={o.id} value={o.id}>{o.name_vi}</option>)}
+              </select>
+            </label>
           ))}
-        </div>
+          <button className="btn pill" type="submit"><Icon name="compare_arrows" /> So sánh</button>
+        </form>
+        <form method="get" action="/ingredients/compare#theo-chuc-nang" className="cmp-fn-bar cmp-fn-sep">
+          <h2 id="theo-chuc-nang-h" className="cmp-fn-title">Tìm theo chức năng</h2>
+          {chosen.map((id) => <input key={id} type="hidden" name="id" value={id} />)}
+          <label className="fn-select">
+            <Icon name="tune" />
+            <AutoSubmitSelect name="fn" defaultValue={fn ?? ''} aria-label="Chọn chức năng để xem nguyên liệu cùng chức năng">
+              <option value="">Chọn chức năng…</option>
+              {Object.keys(ING_FUNCTION).filter((f) => fnCount.get(f)).map((f) => <option key={f} value={f}>{fnLabel(f)} ({fnCount.get(f)})</option>)}
+            </AutoSubmitSelect>
+          </label>
+          <noscript><button className="btn pill small-btn" type="submit">Xem</button></noscript>
+          {fn && <span className="small muted">{fnList.length} nguyên liệu · bấm “+ So sánh” để đưa vào bảng (tối đa {MAX})</span>}
+        </form>
         {fn && (
           <div className="table-wrap data-table cmp-fn-table mt-s">
             <table>
-              <caption className="small cmp-fn-cap">{fnList.length} nguyên liệu có chức năng <strong>{fnLabel(fn)}</strong>{chosen.length ? ` · đang so sánh ${chosen.length}/${MAX}` : ''}</caption>
               <thead><tr><th>Nguyên liệu</th><th className="num">Liều dùng</th><th>Pha</th><th className="num">Giá / 100 g</th><th>Đánh giá</th><th><span className="sr-only">Chọn để so sánh</span></th></tr></thead>
               <tbody>
                 {fnList.map((o) => {
@@ -223,19 +239,6 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
         {fn && chosen.length >= 2 && <p className="m-0 mt-s"><a className="btn pill small-btn" href="#bang-so-sanh"><Icon name="compare_arrows" /> Xem bảng so sánh {chosen.length} nguyên liệu</a></p>}
       </section>
 
-      <form method="get" action="/ingredients/compare" className="card cmp-picker">
-        {fn && <input type="hidden" name="fn" value={fn} />}
-        {Array.from({ length: MAX }, (_, k) => (
-          <label key={k} className="field">
-            <span>Nguyên liệu {k + 1}</span>
-            <select name="id" defaultValue={cols[k]?.id ?? ''}>
-              <option value="">{k < 2 ? 'Chọn nguyên liệu' : 'Không chọn'}</option>
-              {(fn ? [...fnList, ...options.filter((o) => !o.functions.includes(fn))] : options).map((o) => <option key={o.id} value={o.id}>{o.name_vi}</option>)}
-            </select>
-          </label>
-        ))}
-        <button className="btn pill" type="submit"><Icon name="compare_arrows" /> So sánh</button>
-      </form>
 
       {cols.length < 2 ? (
         <div className="empty-state">
