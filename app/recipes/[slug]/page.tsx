@@ -429,6 +429,11 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           {isFavorite && <Link href="/my/favorites">Xem công thức yêu thích</Link>}
           <Link className="btn secondary small pill" href={`/recipes/${r.slug}/optimize`}>Tối ưu và cải tiến</Link>
           <Link className="btn secondary small pill" href={`/recipes/${r.slug}/history`}>Lịch sử phiên bản</Link>
+          {(isAuthor || r.visibility === 'public') ? (
+            <Link className="btn secondary small pill" href={`/my/pif?recipe=${r.slug}#xem-truoc`}>Lập hồ sơ PIF</Link>
+          ) : (
+            <span className="btn secondary small pill" aria-disabled="true" title="Công thức Pro và Đặt thiết kế cần giấy phép thương mại">Hồ sơ PIF: cần giấy phép thương mại, sắp có</span>
+          )}
           {user && published && (
             <details>
               <summary>Lưu vào bộ sưu tập</summary>
