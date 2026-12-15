@@ -5,6 +5,7 @@ import Flash from '@/components/Flash'
 import Icon, { type IconName } from '@/components/Icon'
 import { RECIPE_STATUS, SEVERITY, WARNING_CATEGORY, WARNING_STATUS, label } from '@/lib/labels'
 import { updateMyWarning, updateProfile } from './actions'
+import { researchTodos, type TodoCheck, type TodoMake, type TodoSource, type TodoUse } from '@/lib/research-todo'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Công thức của tôi' }
@@ -39,6 +40,27 @@ export default async function MyRecipes() {
       .limit(50),
     supabase.from('profiles').select('display_name, bio').eq('id', user.id).maybeSingle(),
   ])
+  // Việc đang dở trong vòng nghiên cứu
+  const [{ data: tSrc }, { data: tMakes }, { data: tPantry }] = await Promise.all([
+    supabase.from('my_ingredient_sources').select('id, name, stage, ingredient_id'),
+    supabase.from('recipe_makes').select('id, made_on, recipe:recipes(slug, title_vi)').eq('user_id', user.id).order('made_on', { ascending: false }).limit(60),
+    supabase.from('my_pantry').select('ingredient_id, expires_on, ingredient:ingredients(name_vi)'),
+  ])
+  const tMakeIds = ((tMakes ?? []) as { id: number }[]).map((m) => m.id)
+  const [{ data: tChecks }, { data: tUses }] = tMakeIds.length
+    ? await Promise.all([
+        supabase.from('make_checks').select('make_id, week, separated, mold, smell_changed, color_changed').in('make_id', tMakeIds),
+        supabase.from('make_ingredient_sources').select('make_id, source_id').in('make_id', tMakeIds),
+      ])
+    : [{ data: [] }, { data: [] }]
+  const todos = researchTodos({
+    sources: (tSrc ?? []) as TodoSource[],
+    makes: (tMakes ?? []) as unknown as TodoMake[],
+    checks: (tChecks ?? []) as TodoCheck[],
+    uses: (tUses ?? []) as TodoUse[],
+    pantry: ((tPantry ?? []) as unknown as { ingredient_id: string; expires_on: string | null; ingredient: { name_vi: string } | null }[])
+      .map((p) => ({ ingredient_id: p.ingredient_id, expires_on: p.expires_on, name: p.ingredient?.name_vi ?? p.ingredient_id })),
+  })
   const recipes = data ?? []
   // Ghi chú duyệt mới nhất của các công thức bị trả về
   const rejected = recipes.filter((r) => r.status === 'rejected')
@@ -105,6 +127,30 @@ export default async function MyRecipes() {
           <div><dt>Nháp</dt><dd className="mono">{count('draft')}</dd></div>
           {count('rejected') > 0 && <div><dt>Bị trả về</dt><dd className="mono error-text">{count('rejected')}</dd></div>}
         </dl>
+
+        <section className="card research-todo mb-l" aria-labelledby="viec-dang-do">
+          <div className="section-head">
+            <h2 id="viec-dang-do" className="m-0"><Icon name="science" /> Việc đang dở</h2>
+            <span className="count-pill">{todos.length}</span>
+          </div>
+          {todos.length === 0 ? (
+            <p className="small muted m-0">
+              Chưa có việc nào treo. Bắt đầu một ý tưởng mới từ <Link href="/ingredients#khay">khay nguyên liệu</Link>,{' '}
+              <Link href="/skin-match">nguyên liệu hợp làn da</Link> hoặc <Link href="/my/sources#them">sổ nguồn riêng</Link>.
+            </p>
+          ) : (
+            <ul className="todo-list">
+              {todos.slice(0, 8).map((t) => (
+                <li key={t.key} className={`todo-${t.level}`}>
+                  <span className="todo-dot" aria-hidden />
+                  <span className="todo-text">{t.text}</span>
+                  <Link className="btn secondary pill small-btn" href={t.href}>{t.action}</Link>
+                </li>
+              ))}
+            </ul>
+          )}
+          {todos.length > 8 && <p className="small muted m-0 mt-s">Còn {todos.length - 8} việc nữa ở <Link href="/my/batches">Nhật ký mẻ</Link> và <Link href="/my/sources">Sổ nguồn</Link>.</p>}
+        </section>
 
         <div className="my-groups">
           {groups.map((g) => (

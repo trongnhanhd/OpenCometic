@@ -2221,3 +2221,20 @@ tr.decode-oneline td { font-size: 0.8rem; font-weight: 600; color: var(--muted);
 .data-table td.phase-cell { min-width: 6.5rem; }
 .data-table td.tray-cell { padding-left: 0.3rem; padding-right: 0.9rem; }
 .ing-lib th, .ing-lib td { padding-left: 0.75rem; padding-right: 0.75rem; }
+.todo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.1rem; }
+.todo-list li { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+.todo-list li:last-child { border-bottom: 0; }
+.todo-text { flex: 1; font-size: 0.92rem; }
+.todo-dot { flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--muted); }
+.todo-urgent .todo-dot { background: var(--danger); }
+.todo-next .todo-dot { background: #d29a1e; }
+.todo-idea .todo-dot { background: var(--accent); }
+
+/* Thanh khay nổi trên điện thoại: khay bị đẩy xuống cuối trang khi màn hình hẹp */
+.tray-dock { display: none; }
+@media (max-width: 1024px) {
+  .tray-dock { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; position: sticky; top: 72px; z-index: 40; margin: 0 0 1rem; padding: 0.5rem 0.75rem; background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+  .tray-dock > a:first-child { display: inline-flex; align-items: center; gap: 0.35rem; text-decoration: none; color: inherit; font-size: 0.9rem; }
+  .tray-dock .icon { color: var(--accent); }
+}
+@media (max-width: 900px) { .tray-dock { top: 68px; } }
