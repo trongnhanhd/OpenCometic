@@ -2215,3 +2215,6 @@ tr.decode-oneline td { font-size: 0.8rem; font-weight: 600; color: var(--muted);
 .fn-select .icon { color: var(--muted); font-size: 20px; }
 .fn-select select { border: 0; background: transparent; padding: 0.6rem 0.4rem; font: inherit; color: var(--ink); box-shadow: none; }
 @media (max-width: 640px) { .fn-select { flex: 1 1 100%; } .fn-select select { flex: 1; } }
+.make-src-table { width: 100%; font-size: 0.9rem; }
+.make-src-table td { vertical-align: top; padding: 0.5rem 0.6rem; }
+.make-src-table select, .make-src-table input { width: 100%; min-width: 9rem; }

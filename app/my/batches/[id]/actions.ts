@@ -81,3 +81,36 @@ export async function deletePlan(form: FormData) {
   revalidatePath(back)
   redirect(back)
 }
+
+const ING = /^ing_[a-z0-9_]{1,100}$/
+
+/**
+ * Ghi nguồn của từng nguyên liệu trong mẻ: "s:<id>" là nguồn trong sổ, "p:<id>" là cửa hàng, kèm ghi chú lô.
+ * Ghi lại toàn bộ: xoá dòng cũ của mẻ rồi chèn các dòng có chọn nguồn hoặc có ghi chú.
+ */
+export async function saveMakeSources(form: FormData) {
+  const makeId = Number(str(form, 'make_id'))
+  const back = `/my/batches/${makeId}#nguon-nguyen-lieu`
+  const supabase = await auth(back)
+  if (!Number.isInteger(makeId) || makeId <= 0) redirect('/my/batches')
+  const ids = [...new Set(form.getAll('ing').map(String).filter((x) => ING.test(x)))].slice(0, 80)
+  const rows = ids.flatMap((ingredient_id) => {
+    const pick = str(form, `src_${ingredient_id}`)
+    const lot = str(form, `lot_${ingredient_id}`).slice(0, 200)
+    const m = /^([sp]):(\d{1,12})$/.exec(pick)
+    if (!m && !lot) return []
+    return [{
+      make_id: makeId,
+      ingredient_id,
+      source_id: m?.[1] === 's' ? Number(m[2]) : null,
+      supplier_id: m?.[1] === 'p' ? Number(m[2]) : null,
+      lot_note: lot || null,
+    }]
+  })
+  let { error } = await supabase.from('make_ingredient_sources').delete().eq('make_id', makeId)
+  if (!error && rows.length) error = (await supabase.from('make_ingredient_sources').insert(rows)).error
+  await setFlash(error ? 'err' : 'ok', error ? `Không lưu được: ${error.message}` : `Đã ghi nguồn cho ${rows.length} nguyên liệu của mẻ.`)
+  revalidatePath(`/my/batches/${makeId}`)
+  revalidatePath('/my/sources')
+  redirect(back)
+}

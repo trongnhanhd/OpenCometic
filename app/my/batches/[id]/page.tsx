@@ -10,7 +10,8 @@ import {
   type SampleCode, type StabCheck, type StabSample, type Texture,
 } from '@/lib/stability'
 import { saveCheck } from '../actions'
-import { createPlan, deletePlan, saveStabCheck } from './actions'
+import { createPlan, deletePlan, saveMakeSources, saveStabCheck } from './actions'
+import { SOURCE_STAGE } from '@/lib/sources'
 import DevFlow from '@/components/DevFlow'
 
 export const dynamic = 'force-dynamic'
@@ -18,7 +19,7 @@ export const metadata = { title: 'Mẻ của tôi', robots: { index: false } }
 
 type Make = {
   id: number; batch_g: number | null; ph_measured: number | null; note: string | null; made_on: string
-  recipe: { slug: string; title_vi: string; contains_water: boolean; version: number } | null
+  recipe: { id: string; slug: string; title_vi: string; contains_water: boolean; version: number } | null
 }
 type Sample = { id: number; code: SampleCode; initial_weight_g: number | null }
 type Check = StabCheck & { id: number; sample_id: number; checked_on: string; note: string | null }
@@ -35,7 +36,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
 
   const { data } = await supabase
     .from('recipe_makes')
-    .select('id, batch_g, ph_measured, note, made_on, recipe:recipes(slug, title_vi, contains_water, version)')
+    .select('id, batch_g, ph_measured, note, made_on, recipe:recipes(id, slug, title_vi, contains_water, version)')
     .eq('id', makeId)
     .eq('user_id', user.id)
     .maybeSingle()
@@ -64,6 +65,31 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
   const dueToday = samples.flatMap((s) => dueDays(s.code, checks.filter((c) => c.sample_id === s.id).map((c) => c.day), elapsed).map((d) => ({ code: s.code, day: d })))
   const labHref = m.recipe ? `/lab?recipe=${m.recipe.slug}` : '/lab'
 
+  // Nguồn nguyên liệu của mẻ: nguồn tự làm trong sổ, cửa hàng có bán, ghi chú lô
+  const { data: itemData } = m.recipe
+    ? await supabase.from('recipe_items').select('ingredient_id, percentage, ingredient:ingredients(name_vi)').eq('recipe_id', m.recipe.id).order('position')
+    : { data: [] }
+  const items = [...new Map(((itemData ?? []) as unknown as { ingredient_id: string; percentage: number; ingredient: { name_vi: string } | null }[])
+    .filter((x) => x.ingredient_id !== 'ing_aqua')
+    .map((x) => [x.ingredient_id, x])).values()]
+  const itemIds = items.map((x) => x.ingredient_id)
+  const [{ data: srcData }, { data: shopData }, { data: usedData }] = itemIds.length
+    ? await Promise.all([
+        supabase.from('my_ingredient_sources').select('id, name, ingredient_id, stage').in('ingredient_id', itemIds).order('updated_at', { ascending: false }),
+        supabase.from('supplier_ingredients').select('ingredient_id, supplier:suppliers(id, name, status)').in('ingredient_id', itemIds),
+        supabase.from('make_ingredient_sources').select('ingredient_id, source_id, supplier_id, lot_note').eq('make_id', makeId),
+      ])
+    : [{ data: [] }, { data: [] }, { data: [] }]
+  type MySrc = { id: number; name: string; ingredient_id: string; stage: string }
+  const srcBy = new Map<string, MySrc[]>()
+  for (const r of (srcData ?? []) as MySrc[]) srcBy.set(r.ingredient_id, [...(srcBy.get(r.ingredient_id) ?? []), r])
+  const shopBy = new Map<string, { id: number; name: string }[]>()
+  for (const r of (shopData ?? []) as unknown as { ingredient_id: string; supplier: { id: number; name: string; status: string } | null }[]) {
+    if (r.supplier?.status === 'visible') shopBy.set(r.ingredient_id, [...(shopBy.get(r.ingredient_id) ?? []), r.supplier])
+  }
+  const used = new Map(((usedData ?? []) as { ingredient_id: string; source_id: number | null; supplier_id: number | null; lot_note: string | null }[]).map((r) => [r.ingredient_id, r]))
+  const shopHref = m.recipe ? `/shopping?r=${encodeURIComponent(`${m.recipe.slug}:${Math.round(Number(m.batch_g ?? 100))}`)}` : '/shopping'
+
   return (
     <>
       <nav className="crumbs small" aria-label="Đường dẫn">
@@ -79,6 +105,8 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
         <div className="chips">
           {m.recipe && <Link className="chip" href={`/recipes/${m.recipe.slug}`}><Icon name="science" /> Công thức</Link>}
           <Link className="chip" href={labHref}><Icon name="tune" /> Sửa trong phòng pha chế</Link>
+          {m.recipe && <Link className="chip" href={shopHref}><Icon name="shopping_cart" /> Mua lại cho mẻ sau</Link>}
+          {items.length > 0 && <Link className="chip" href="#nguon-nguyen-lieu"><Icon name="spa" /> Nguồn nguyên liệu ({used.size}/{items.length})</Link>}
           {m.recipe && <Link className="chip" href={`/recipes/${m.recipe.slug}/label`}><Icon name="edit" /> In nhãn chai</Link>}
         </div>
       </header>
@@ -218,6 +246,61 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
           </>
         )}
       </section>
+
+      {items.length > 0 && (
+        <section id="nguon-nguyen-lieu" className="mb-l mt-l">
+          <div className="section-head"><h2>Nguồn nguyên liệu của mẻ</h2><span className="count-pill">{used.size}/{items.length}</span></div>
+          <p className="small muted">
+            Ghi nguyên liệu nào bạn tự làm, mua ở cửa hàng nào, lô nào. Sổ nguồn sẽ gom kết quả theo dõi các mẻ dùng cùng một nguồn, để bạn biết
+            nguồn nào đáng giữ khi cải tiến công thức. Chỉ bạn thấy phần này.
+          </p>
+          <form action={saveMakeSources} className="card">
+            <input type="hidden" name="make_id" value={m.id} />
+            <div className="table-wrap">
+              <table className="make-src-table">
+                <thead><tr><th>Nguyên liệu</th><th>Nguồn</th><th>Lô, ghi chú</th></tr></thead>
+                <tbody>
+                  {items.map((it) => {
+                    const u = used.get(it.ingredient_id)
+                    const cur = u?.source_id ? `s:${u.source_id}` : u?.supplier_id ? `p:${u.supplier_id}` : ''
+                    const mine = srcBy.get(it.ingredient_id) ?? []
+                    const shops = shopBy.get(it.ingredient_id) ?? []
+                    return (
+                      <tr key={it.ingredient_id}>
+                        <td>
+                          <input type="hidden" name="ing" value={it.ingredient_id} />
+                          <Link href={`/ingredients/${it.ingredient_id}`}>{it.ingredient?.name_vi ?? it.ingredient_id}</Link>
+                          <div className="small muted">{Number(it.percentage).toLocaleString('vi-VN')} %</div>
+                        </td>
+                        <td>
+                          <select name={`src_${it.ingredient_id}`} defaultValue={cur} aria-label={`Nguồn của ${it.ingredient?.name_vi ?? it.ingredient_id}`}>
+                            <option value="">Chưa ghi</option>
+                            {mine.length > 0 && (
+                              <optgroup label="Nguồn riêng của tôi">
+                                {mine.map((x) => <option key={x.id} value={`s:${x.id}`}>{x.name} ({(SOURCE_STAGE[x.stage] ?? x.stage).toLowerCase()})</option>)}
+                              </optgroup>
+                            )}
+                            {shops.length > 0 && (
+                              <optgroup label="Cửa hàng">
+                                {shops.map((x) => <option key={x.id} value={`p:${x.id}`}>{x.name}</option>)}
+                              </optgroup>
+                            )}
+                          </select>
+                          {mine.length === 0 && (
+                            <div className="small"><Link href={`/my/sources?ing=${encodeURIComponent(it.ingredient_id)}#them`}>Thêm nguồn tự làm</Link></div>
+                          )}
+                        </td>
+                        <td><input name={`lot_${it.ingredient_id}`} maxLength={200} defaultValue={u?.lot_note ?? ''} placeholder="Mã lô, ngày mua…" /></td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <button className="btn pill mt-s" type="submit">Lưu nguồn nguyên liệu</button>
+          </form>
+        </section>
+      )}
 
       <section id="nhat-ky" className="card batch-card">
         <h2 className="m-0">Nhật ký tuần 1, 4, 12</h2>
