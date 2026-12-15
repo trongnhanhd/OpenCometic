@@ -33,6 +33,8 @@ import { loadFeedbackInsight } from '@/lib/feedback-insight'
 import { SKIN_TYPE, label } from '@/lib/labels'
 import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
 import { SkinScoreBars } from '@/components/lab/charts'
+import { parseTray, toggleTray, trayString, TRAY_MAX } from '@/lib/tray'
+import { SOURCE_KIND, SOURCE_STAGE } from '@/lib/sources'
 
 export const dynamic = 'force-dynamic'
 
@@ -79,8 +81,12 @@ type Post = { id: number; category: string; title: string; reply_count: number; 
 
 const num = (n: number) => Number(n).toLocaleString('vi-VN', { maximumFractionDigits: 3 })
 
-export default async function IngredientPage({ params }: { params: Promise<Params> }) {
+export default async function IngredientPage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ tray?: string | string[] }> }) {
   const { id } = await params
+  const tray = parseTray((await searchParams).tray)
+  const inTray = tray.includes(id)
+  const nextTray = trayString(toggleTray(tray, id))
+  const trayHref = `/ingredients${nextTray ? `?tray=${encodeURIComponent(nextTray)}` : ''}#khay`
   const { supabase, user, isStaff, isPremium } = await getViewer()
   const { data: ingData } = await supabase
     .from('ingredients')
@@ -107,6 +113,10 @@ export default async function IngredientPage({ params }: { params: Promise<Param
     supabase.from('ingredient_review_stats').select('ingredient_id, review_count, avg_stars, avg_quality, avg_ease, avg_scent').eq('ingredient_id', id).maybeSingle(),
     ing.source_ids.length ? supabase.from('sources').select('id, title, url').in('id', ing.source_ids) : Promise.resolve({ data: [] }),
   ])
+  const { data: mySrcData } = user
+    ? await supabase.from('my_ingredient_sources').select('id, name, kind, stage').eq('ingredient_id', id).order('updated_at', { ascending: false })
+    : { data: [] }
+  const mySources = (mySrcData ?? []) as { id: number; name: string; kind: string; stage: string }[]
 
   // Hợp với loại da nào: chấm nguyên liệu dùng riêng, theo mô hình phòng pha chế
   const [lab, profRes] = await Promise.all([
@@ -363,8 +373,28 @@ export default async function IngredientPage({ params }: { params: Promise<Param
               {traits && traits.traits.length > 0 && <><dt>Đặc tính với da</dt><dd>{traits.traits.map((t) => traitName.get(t) ?? t).join(', ')}</dd></>}
               {traits?.comedogenic != null && <><dt>Chỉ số gây bít tắc</dt><dd>{traits.comedogenic}/5</dd></>}
             </dl>
-            <Link className="btn pill block" href={`/ingredients/check?i=${encodeURIComponent(id)}`}><Icon name="compare_arrows" /> Kiểm tra kết hợp</Link>
+            {id !== 'ing_aqua' && (inTray || tray.length < TRAY_MAX) && (
+              <Link className="btn pill block mb-xs" href={trayHref}>
+                <Icon name="science" /> {inTray ? 'Bỏ khỏi khay công thức' : tray.length ? `Thêm vào khay (đang có ${tray.length})` : 'Lên công thức với nguyên liệu này'}
+              </Link>
+            )}
+            <Link className="btn secondary pill block" href={`/ingredients/check?i=${encodeURIComponent(id)}`}><Icon name="compare_arrows" /> Kiểm tra kết hợp</Link>
             <Link className="btn secondary pill block mt-xs" href={`/ingredients/compare?id=${encodeURIComponent(id)}`}><Icon name="compare_arrows" /> So sánh với nguyên liệu khác</Link>
+          </div>
+          <div className="card">
+            <h3 className="aside-title"><Icon name="spa" /> Nguồn riêng của bạn</h3>
+            {!user ? (
+              <p className="small muted"><Link href={`/login?next=/ingredients/${encodeURIComponent(id)}`}>Đăng nhập</Link> để ghi sổ nguồn nguyên liệu tự tìm hoặc tự làm.</p>
+            ) : mySources.length === 0 ? (
+              <p className="small muted">Bạn tự chiết, tự ngâm hay tìm được nơi bán riêng? Ghi lại cách làm, tài liệu và giá vốn.</p>
+            ) : (
+              <ul className="small">
+                {mySources.map((s) => (
+                  <li key={s.id}><Link href={`/my/sources#nguon-${s.id}`}>{s.name}</Link> <span className="muted">· {SOURCE_KIND[s.kind] ?? s.kind} · {SOURCE_STAGE[s.stage] ?? s.stage}</span></li>
+                ))}
+              </ul>
+            )}
+            {user && <Link className="small" href={`/my/sources?ing=${encodeURIComponent(id)}#them`}>Thêm nguồn cho nguyên liệu này</Link>}
           </div>
           {sources.length > 0 && (
             <div className="card">
