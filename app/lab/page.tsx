@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: 'Thử tỷ lệ nguyên liệu và xem ngay điểm hợp da, biểu đồ đặc tính, liều hoạt chất, cửa sổ pH và cảnh báo theo hồ sơ da của bạn.',
 }
 
-type SP = { f?: string; pt?: string; ph?: string; hs?: string; recipe?: string }
+type SP = { f?: string; pt?: string; ph?: string; hs?: string; recipe?: string; src?: string }
 
 export default async function LabPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
@@ -40,6 +40,9 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
       ? `bản sao của công thức “${r.title_vi}” (sửa ở đây không ảnh hưởng công thức gốc)`
       : `chưa xem được thành phần của công thức “${r.title_vi}”`
   }
+
+  if (sp.src === 'decode' && rows.length && !source)
+    source = 'tỷ lệ ước lượng từ nhãn đã giải mã, không phải công thức thật của nhà sản xuất. Chỉnh lại tỷ lệ và thay các chất còn thiếu trước khi làm'
 
   const labProfiles: LabProfile[] = ((profiles?.data ?? []) as SkinProfile[]).map((p) => ({
     id: p.id, name: p.name, is_default: p.is_default, skin_type: p.skin_type, sensitivity: p.sensitivity, concerns: p.concerns ?? [],

@@ -4,6 +4,7 @@
  */
 import type { LegalRegion } from './legal'
 import { checkHazards, type HazardHit } from './hazards'
+import { splitLabel } from './decode'
 
 export type AnalyzeIngredient = {
   id: string
@@ -101,7 +102,7 @@ export type KrResult = { hits: KrHit[]; claims: KrClaim[] }
 
 export type ParsedLine = { raw: string; name: string; pct: number | null }
 
-export const MAX_LINES = 60
+export const MAX_LINES = 100
 
 /** Tách văn bản người dùng thành các dòng "tên INCI ; %". Chấp nhận ; tab , | : = và số thập phân dấu phẩy. */
 export function parseFormula(text: string): ParsedLine[] {
@@ -118,7 +119,10 @@ export function parseFormula(text: string): ParsedLine[] {
       out.push({ raw: rawLine, name: cleanName(m[1]), pct: Number.isFinite(pct) && pct <= 100 ? pct : null })
     } else if (line.includes(',') && !/[0-9]%/.test(line)) {
       // Nhãn INCI dạng "Aqua, Glycerin, …" không có tỉ lệ
-      for (const part of line.split(',')) if (part.trim()) out.push({ raw: part, name: cleanName(part), pct: null })
+      for (const part of splitLabel(line)) {
+        if (part.trim()) out.push({ raw: part, name: cleanName(part), pct: null })
+        if (out.length >= MAX_LINES) break
+      }
     } else {
       out.push({ raw: rawLine, name: cleanName(line.replace(/[0-9.,]*\s*%\s*$/, '')), pct: null })
     }

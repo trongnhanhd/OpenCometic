@@ -56,7 +56,8 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       { key: 'ingredients', href: '/ingredients', label: 'Thư viện nguyên liệu', desc: 'Chức năng, liều dùng, đặc tính với da, nơi mua, đánh giá', access: 'open', premium: 'Hướng dẫn dùng: pH hiệu quả, nồng độ tối ưu theo tác dụng, nên kết hợp, cần tránh' },
       { key: 'check', href: '/ingredients/check', label: 'Kiểm tra kết hợp', desc: 'Cặp nguyên liệu xung đột, liều thường dùng và giới hạn pháp lý', access: 'open', premium: 'Thêm khoảng tối ưu theo tác dụng, pH chung, điều cần tránh' },
       { key: 'compare', href: '/ingredients/compare', label: 'So sánh nguyên liệu', desc: 'Đặt cạnh nhau tối đa 4 nguyên liệu', access: 'open' },
-      { key: 'legal', href: '/legal', label: 'Pháp lý và chức năng', desc: 'Quy định mỹ phẩm 6 khu vực', access: 'open', free: 'Tóm tắt theo khu vực', premium: 'Phân tích cả danh sách INCI, pháp lý từng công thức' },
+      { key: 'decode', href: '/giai-ma-nhan', label: 'Giải mã nhãn INCI', desc: 'Ước lượng tỷ lệ từ nhãn, chất cấm, kiểm tra lời quảng cáo', access: 'member', free: '5 nhãn mỗi tháng', premium: 'Không giới hạn, thêm giới hạn từng chất theo 6 khu vực' },
+      { key: 'legal', href: '/legal', label: 'Quy định 6 khu vực', desc: 'Cơ quan quản lý, thủ tục, ghi nhãn, quy tắc thành phần', access: 'open', free: 'Tóm tắt theo khu vực', premium: 'Thủ tục, ghi nhãn và nguồn văn bản' },
       { key: 'equipment', href: '/equipment', label: 'Dụng cụ và thao tác', desc: 'Dụng cụ, kỹ thuật pha chế, thứ tự các pha', access: 'open' },
     ],
   },
@@ -99,6 +100,7 @@ export const RECIPE_TOOLS: Feature[] = [
   { key: 'optimize', href: '', label: 'Tối ưu chức năng, cảm giác, hấp thụ', desc: '', access: 'open', free: 'Xem phân tích', premium: 'Gợi ý chi tiết, áp dụng' },
   { key: 'buy', href: '', label: 'Mua nguyên liệu cho mẻ, chi phí', desc: '', access: 'open' },
   { key: 'feedback', href: '', label: 'Đánh giá, làm thử, ghi hợp / không hợp với da', desc: '', access: 'member' },
+  { key: 'claims', href: '', label: 'Kiểm tra lời quảng cáo trên nhãn', desc: '', access: 'open' },
   { key: 'recipe_legal', href: '', label: 'Kiểm tra pháp lý công thức 6 khu vực', desc: '', access: 'premium' },
 ]
 
@@ -107,12 +109,13 @@ export const PLAN_LIMITS: { label: string; free: string; premium: string }[] = [
   { label: 'Hồ sơ da', free: '1', premium: '10' },
   { label: 'Công thức Pro', free: 'Tên, công dụng, INCI, cảnh báo', premium: 'Đầy đủ, in, tải file' },
   { label: 'Hướng dẫn dùng nguyên liệu', free: 'Không', premium: 'pH, nồng độ tối ưu, kết hợp' },
-  { label: 'Pháp lý', free: 'Tóm tắt 6 khu vực', premium: 'Phân tích INCI và từng công thức' },
+  { label: 'Giải mã nhãn INCI', free: '5 nhãn mỗi tháng', premium: 'Không giới hạn' },
+  { label: 'Pháp lý', free: 'Tóm tắt 6 khu vực, chất cấm trong nhãn', premium: 'Giới hạn từng chất theo khu vực, pháp lý từng công thức' },
   { label: 'Tối ưu công thức', free: 'Xem phân tích và tên gợi ý', premium: 'Gợi ý chi tiết, áp dụng vào phòng pha chế' },
   { label: 'So sánh phiên bản', free: 'Dòng thời gian, số thay đổi', premium: 'Diễn biến tỷ lệ, so sánh từng nguyên liệu và bước' },
   { label: 'Học từ phản hồi da', free: 'Lưu phản hồi, xem tổng', premium: 'Chỉ ra nguyên liệu nghi ngờ, tự chỉnh xếp hạng' },
   { label: 'Phiếu pha chế', free: 'Cảnh báo, bảng cân, các bước', premium: 'Thêm dụng cụ, sơ đồ, cân thực tế, nhật ký mẻ' },
-  { label: 'Công thức độc quyền', free: 'Không', premium: 'Đặt theo hồ sơ da' },
+  { label: 'Đặt thiết kế', free: 'Không', premium: 'Công thức thiết kế riêng theo hồ sơ da' },
 ]
 
 export const menuGroups = () => FEATURE_GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => !i.hideInMenu) }))
@@ -126,7 +129,7 @@ export const PLAN_HIGHLIGHTS: { free: { title: string; text: string }[]; pro: { 
     { title: 'Thư viện công thức mở', text: 'Đọc, làm từng bước, in bản cơ bản, đăng và chia sẻ công thức theo CC BY-SA 4.0' },
     { title: 'Phòng pha chế', text: 'Tự phối công thức, kiểm tra tổng 100%, chất bảo quản, pH, cảm giác và độ hấp thụ' },
     { title: 'Làn da', text: '1 hồ sơ da, xếp hạng nguyên liệu hợp da, ghi phản hồi hợp / không hợp' },
-    { title: 'Nguyên liệu và an toàn', text: 'Tra cứu nguyên liệu, so sánh, kiểm tra danh sách INCI, tóm tắt pháp lý 6 khu vực' },
+    { title: 'Nguyên liệu và an toàn', text: 'Tra cứu, so sánh nguyên liệu, giải mã 5 nhãn INCI mỗi tháng, tóm tắt pháp lý 6 khu vực' },
     { title: 'Mua và xưởng', text: 'Giá nơi bán, mua chung, chia sẻ nguyên liệu, kho và dụng cụ của tôi' },
     { title: 'Công cụ công thức', text: 'Xem phân tích tối ưu, dòng thời gian phiên bản, tên các gợi ý cải tiến' },
   ],
@@ -136,6 +139,6 @@ export const PLAN_HIGHLIGHTS: { free: { title: string; text: string }[]; pro: { 
     { title: 'Học từ phản hồi da', text: 'Chỉ ra nguyên liệu nghi gây không hợp, tự chỉnh xếp hạng; lưu tới 10 hồ sơ da' },
     { title: 'Phiên bản và phiếu mẻ', text: 'So sánh chi tiết từng nguyên liệu, diễn biến tỷ lệ; phiếu pha chế mẻ đầy đủ có nhật ký' },
     { title: 'Hướng dẫn nguyên liệu', text: 'pH hiệu quả, nồng độ tối ưu theo tác dụng, nên kết hợp, cần tránh' },
-    { title: 'Pháp lý và độc quyền', text: 'Phân tích INCI và từng công thức tại 6 khu vực; đặt công thức thiết kế riêng theo hồ sơ da' },
+    { title: 'Nhãn, pháp lý và đặt thiết kế', text: 'Giải mã nhãn không giới hạn, giới hạn từng chất tại 6 khu vực; đặt công thức thiết kế riêng theo hồ sơ da' },
   ],
 }

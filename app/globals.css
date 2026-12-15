@@ -2076,3 +2076,19 @@ a.flow-step:hover { border-color: var(--accent); }
 .rank-mini-val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 0.85rem; white-space: nowrap; }
 .rank-more > summary { cursor: pointer; font-size: 0.82rem; color: var(--accent); margin-top: 0.3rem; }
 @media (max-width: 520px) { .rank-mini li { grid-template-columns: 1.6rem minmax(0, 1fr) 5rem; } .rank-mini-bar { display: none; } }
+
+/* Giải mã nhãn INCI */
+.decode-table td { vertical-align: top; }
+.decode-bar-col { min-width: 9rem; }
+.decode-bar { position: relative; height: 10px; border-radius: 4px; background: var(--surface); margin: 0.25rem 0 0.15rem; }
+.decode-range { position: absolute; top: 2px; height: 6px; border-radius: 4px; background: var(--accent-container); opacity: 0.55; }
+.decode-est { position: absolute; top: -1px; width: 4px; height: 12px; margin-left: -2px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 0 2px var(--card); }
+tr.decode-below td { background: var(--surface-low); }
+tr.decode-oneline td { font-size: 0.8rem; font-weight: 600; color: var(--muted); border-top: 2px dashed var(--line); background: var(--card); }
+.decode-actions { margin: 0.75rem 0 1rem; align-items: center; gap: 0.75rem; }
+.claim-quote { margin: 0.25rem 0 0.5rem; font-style: italic; }
+.claim-hits { margin-top: -0.25rem; }
+.decode-recent { margin-top: 1.5rem; }
+.legal-cta { margin: 0.75rem 0 1rem; }
+.bl-claim { font-style: italic; margin-bottom: 0.1cm; }
+.plain-list { list-style: none; padding: 0; margin: 0.25rem 0; display: grid; gap: 0.3rem; }

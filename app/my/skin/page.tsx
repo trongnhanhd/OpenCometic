@@ -107,7 +107,7 @@ export default async function SkinProfiles() {
           </div>
           <div className="skin-block skin-plan-box">
             <SkinPlan p={p} profileId={p.id} />
-            <p className="small"><Link href={`/skin-match?hs=${p.id}`}>Xem nguyên liệu hợp với hồ sơ này</Link></p>
+            <p className="small"><Link href={`/skin-match?hs=${p.id}`}>Xem nguyên liệu hợp với hồ sơ này</Link> · <Link href={`/lab?hs=${p.id}`}>Pha thử theo hồ sơ này</Link></p>
           </div>
           <dl className="kv skin-kv">
             <dt>Ưu tiên</dt><dd>{p.preferences.length ? p.preferences.map((c) => label(PREFERENCE, c)).join(', ') : 'Không'}</dd>
