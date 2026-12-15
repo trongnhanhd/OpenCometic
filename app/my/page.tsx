@@ -245,6 +245,7 @@ export default async function MyRecipes() {
             <button className="btn pill block" type="submit">Lưu hồ sơ</button>
           </form>
           <p className="small muted">Email không bao giờ hiện công khai.</p>
+          <p className="small m-0"><Link href="/my/account"><Icon name="manage_accounts" /> Tài khoản và bảo mật</Link> <span className="muted">email đăng nhập, tải dữ liệu, xoá tài khoản</span></p>
         </div>
       </aside>
     </div>
