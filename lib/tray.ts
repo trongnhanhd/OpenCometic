@@ -67,11 +67,18 @@ const FALLBACK: [string, number][] = [
 
 const round = (n: number) => Math.round(n * 100) / 100
 
-/** Liều khởi điểm của một nguyên liệu: giữa khoảng thường dùng, nếu không có thì theo chức năng. */
+/** Khoảng liều rộng hơn mức này (dầu nền, bơ, gel lô hội 1–100 %) thì không lấy điểm giữa. */
+const WIDE = 20
+const WIDE_START = 10
+
+/**
+ * Liều khởi điểm của một nguyên liệu: giữa khoảng thường dùng, nếu không có thì theo chức năng.
+ * Khoảng quá rộng thì bắt đầu ở 10 % (hoặc liều tối thiểu nếu cao hơn), vì điểm giữa của 1–100 % không có nghĩa.
+ */
 export function startPct(i: TrayIngredient): number {
   const lo = i.typical_use_min != null ? Number(i.typical_use_min) : null
   const hi = i.typical_use_max != null ? Number(i.typical_use_max) : null
-  if (lo != null && hi != null) return round((lo + hi) / 2)
+  if (lo != null && hi != null) return hi - lo > WIDE ? round(Math.min((lo + hi) / 2, Math.max(lo, WIDE_START))) : round((lo + hi) / 2)
   if (hi != null) return round(hi / 2)
   if (lo != null) return round(lo)
   for (const [fn, pct] of FALLBACK) if (i.functions.includes(fn)) return pct

@@ -375,7 +375,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
             </dl>
             {id !== 'ing_aqua' && (inTray || tray.length < TRAY_MAX) && (
               <Link className="btn pill block mb-xs" href={trayHref}>
-                <Icon name="science" /> {inTray ? 'Bỏ khỏi khay công thức' : tray.length ? `Thêm vào khay (${tray.length} nguyên liệu)` : 'Lên công thức với nguyên liệu này'}
+                <Icon name="science" /> {inTray ? 'Bỏ khỏi khay công thức' : tray.length ? `Thêm vào khay (đang có ${tray.length})` : 'Lên công thức với nguyên liệu này'}
               </Link>
             )}
             <Link className="btn secondary pill block" href={`/ingredients/check?i=${encodeURIComponent(id)}`}><Icon name="compare_arrows" /> Kiểm tra kết hợp</Link>

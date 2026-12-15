@@ -24,6 +24,8 @@ ok(toggleTray(['ing_a'], 'ing_a').length === 0 && toggleTray(['ing_a'], 'ing_b')
 
 console.log('Liều khởi điểm')
 ok(startPct(ing('n', ['active'], 'water', 2, 5)) === 3.5, 'giữa khoảng thường dùng')
+ok(startPct(ing('jojoba', ['emollient'], 'oil', 1, 100)) === 10, 'khoảng rộng (dầu nền 1–100 %) bắt đầu ở 10 %')
+ok(startPct(ing('aloe', ['humectant'], 'water', 15, 99)) === 15, 'khoảng rộng nhưng liều tối thiểu cao hơn 10 % thì lấy liều tối thiểu')
 ok(startPct(ing('p', ['preservative'], 'cool_down')) === 1, 'thiếu khoảng thì theo chức năng')
 ok(startPct(ing('z', [], null)) === 1, 'không biết gì thì 1 %')
 
