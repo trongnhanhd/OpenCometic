@@ -4,23 +4,27 @@ import { plainPattern } from '@/lib/search'
 import Icon from '@/components/Icon'
 import { PRICE_STAT_SELECT, cheapestByIngredient, per100g, type PriceStat } from '@/lib/suppliers'
 import { ING_FUNCTION, ING_PHASE, avg, doseRange, fnLabel, type LibraryIngredient, type ReviewStats } from '@/lib/ingredients'
+import { TRAY_MAX, draftFromTray, labParam, parseTray, toggleTray, trayString } from '@/lib/tray'
 
 export const dynamic = 'force-dynamic'
 export const metadata = {
   title: 'Thư viện nguyên liệu',
-  description: 'Nguyên liệu mỹ phẩm dùng trong công thức OpenCosmetic: chức năng, liều thường dùng, giới hạn pháp lý, cảnh báo và đánh giá của thành viên.',
+  description: 'Nguyên liệu mỹ phẩm dùng trong công thức OpenCosmetic: chức năng, liều thường dùng, giới hạn pháp lý, cảnh báo và đánh giá của thành viên. Nhặt nguyên liệu vào khay để dựng công thức, ghi sổ nguồn nguyên liệu riêng.',
 }
 
-type SP = { q?: string; fn?: string; sold?: string; sort?: string }
+type SP = { q?: string; fn?: string; sold?: string; sort?: string; mine?: string; tray?: string | string[] }
 const SORTS: Record<string, string> = { name: 'Tên A–Z', price: 'Giá thấp trước', rating: 'Đánh giá cao trước', sellers: 'Nhiều nơi bán' }
 
 export default async function IngredientsPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
-  const { supabase } = await getViewer()
+  const { supabase, user } = await getViewer()
   const q = (sp.q ?? '').trim().slice(0, 100)
   const fn = sp.fn && sp.fn in ING_FUNCTION ? sp.fn : null
   const sold = sp.sold === '1'
   const sort = sp.sort && sp.sort in SORTS ? sp.sort : 'name'
+  const mine = !!user && sp.mine === '1'
+  const tray = parseTray(sp.tray)
+  const trayQ = trayString(tray)
 
   let query = supabase
     .from('ingredients')
@@ -32,29 +36,49 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
   }
   if (fn) query = query.contains('functions', [fn])
 
-  const [{ data, error }, { data: statData }, { data: priceData }, { data: sellerData }] = await Promise.all([
+  const [{ data, error }, { data: statData }, { data: priceData }, { data: sellerData }, { data: pantryData }, { data: srcData }, { data: trayData }] = await Promise.all([
     query,
     supabase.from('ingredient_review_stats').select('ingredient_id, review_count, avg_stars'),
     supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT),
     supabase.from('supplier_ingredients').select('ingredient_id'),
+    user ? supabase.from('my_pantry').select('ingredient_id') : Promise.resolve({ data: [] }),
+    user ? supabase.from('my_ingredient_sources').select('ingredient_id, stage') : Promise.resolve({ data: [] }),
+    // Khay đọc riêng để không bị bộ lọc tìm kiếm làm rơi nguyên liệu đã nhặt
+    tray.length
+      ? supabase.from('ingredients').select('id, name_vi, functions, phase_hint, typical_use_min, typical_use_max').eq('status', 'approved').in('id', tray)
+      : Promise.resolve({ data: [] }),
   ])
+  const pantry = new Set(((pantryData ?? []) as { ingredient_id: string }[]).map((r) => r.ingredient_id))
+  const mySources = (srcData ?? []) as { ingredient_id: string | null; stage: string }[]
+  const sourced = new Set(mySources.filter((r) => r.ingredient_id && r.stage !== 'dropped').map((r) => r.ingredient_id!))
+  const trayById = new Map(((trayData ?? []) as Parameters<typeof draftFromTray>[0]).map((i) => [i.id, i]))
+  const trayItems = tray.map((id) => trayById.get(id)).filter((x) => x != null)
+  const draft = draftFromTray(trayItems)
+  const trayName = new Map(trayItems.map((i) => [i.id, i.name_vi]))
   const stats = new Map(((statData ?? []) as ReviewStats[]).map((s) => [s.ingredient_id, s]))
   const cheapest = cheapestByIngredient((priceData ?? []) as PriceStat[])
   const sellers = new Map<string, number>()
   for (const r of (sellerData ?? []) as { ingredient_id: string }[]) sellers.set(r.ingredient_id, (sellers.get(r.ingredient_id) ?? 0) + 1)
   const all = (data ?? []) as LibraryIngredient[]
-  const items = all.filter((i) => !sold || (sellers.get(i.id) ?? 0) > 0)
+  const items = all.filter((i) => (!sold || (sellers.get(i.id) ?? 0) > 0) && (!mine || pantry.has(i.id) || sourced.has(i.id)))
   const big = Number.MAX_SAFE_INTEGER
   if (sort === 'price') items.sort((a, b) => (cheapest.get(a.id)?.vndPerG ?? big) - (cheapest.get(b.id)?.vndPerG ?? big))
   if (sort === 'rating') items.sort((a, b) => Number(stats.get(b.id)?.avg_stars ?? 0) - Number(stats.get(a.id)?.avg_stars ?? 0))
   if (sort === 'sellers') items.sort((a, b) => (sellers.get(b.id) ?? 0) - (sellers.get(a.id) ?? 0))
-  const href = (over: Partial<SP>) => {
+  const href = (over: Partial<SP>, hash = '') => {
     const u = new URLSearchParams()
-    const m = { q: q || undefined, fn: fn ?? undefined, sold: sold ? '1' : undefined, sort: sort === 'name' ? undefined : sort, ...over }
+    const m = { q: q || undefined, fn: fn ?? undefined, sold: sold ? '1' : undefined, mine: mine ? '1' : undefined, sort: sort === 'name' ? undefined : sort, tray: trayQ || undefined, ...over }
     for (const [k, v] of Object.entries(m)) if (v) u.set(k, String(v))
     const s = u.toString()
-    return `/ingredients${s ? `?${s}` : ''}`
+    return `/ingredients${s ? `?${s}` : ''}${hash}`
   }
+  const trayHref = (ids: string[]) => href({ tray: trayString(ids) || undefined }, '#khay')
+  const detailHref = (id: string) => `/ingredients/${id}${trayQ ? `?tray=${encodeURIComponent(trayQ)}` : ''}`
+  const labHref = draft.rows.length ? `/lab?pt=leave_on&f=${encodeURIComponent(labParam(draft))}&src=tray` : null
+  const checkHref = `/ingredients/check?${tray.map((id) => `i=${encodeURIComponent(id)}`).join('&')}`
+  const compareHref = `/ingredients/compare?${tray.slice(0, 4).map((id) => `id=${encodeURIComponent(id)}`).join('&')}`
+  const fmtPct = (n: number) => `${n.toLocaleString('vi-VN', { maximumFractionDigits: 2 })} %`
+  const pantryIds = [...pantry].filter((id) => id !== 'ing_aqua').slice(0, TRAY_MAX)
 
   return (
     <div className="layout-side">
@@ -62,15 +86,31 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
         <header className="page-head">
           <h1>Thư viện nguyên liệu</h1>
           <p className="lead">
-            Tra cứu chức năng, liều thường dùng, pha thêm vào và cảnh báo an toàn của các nguyên liệu đã được duyệt. Thành viên chấm sao
-            và chia sẻ kinh nghiệm dùng, nơi mua cho từng nguyên liệu.
+            Tìm hiểu nguyên liệu, nhặt những thứ bạn muốn dùng vào khay để dựng công thức, và ghi lại nguồn nguyên liệu của riêng bạn.
           </p>
         </header>
 
-        <div className="filter-panel">
+        <ol className="ing-paths" aria-label="Ba cách dùng thư viện nguyên liệu">
+          <li>
+            <a href="#thu-vien"><span className="ing-path-no" aria-hidden>1</span><span><strong>Tìm hiểu</strong>
+              <span className="small">Chức năng, liều, pha, giới hạn pháp lý, đánh giá và nơi bán</span></span></a>
+          </li>
+          <li className={tray.length ? 'on' : undefined}>
+            <a href="#khay"><span className="ing-path-no" aria-hidden>2</span><span><strong>Lên công thức</strong>
+              <span className="small">{tray.length ? `Khay đang có ${tray.length} nguyên liệu` : 'Bấm “+ Khay” để nhặt nguyên liệu, rồi mở Phòng pha chế'}</span></span></a>
+          </li>
+          <li>
+            <Link href="/my/sources"><span className="ing-path-no" aria-hidden>3</span><span><strong>Nguồn riêng</strong>
+              <span className="small">{user && mySources.length ? `${mySources.length} nguồn trong sổ của bạn` : 'Sổ tay nguyên liệu tự tìm nguồn, tự chiết, tự ngâm'}</span></span></Link>
+          </li>
+        </ol>
+
+        <div className="filter-panel" id="thu-vien">
           <form method="get" action="/ingredients" className="filter-top">
             {fn && <input type="hidden" name="fn" value={fn} />}
             {sold && <input type="hidden" name="sold" value="1" />}
+            {mine && <input type="hidden" name="mine" value="1" />}
+            {trayQ && <input type="hidden" name="tray" value={trayQ} />}
             {sort !== 'name' && <input type="hidden" name="sort" value={sort} />}
             <label className="search-pill">
               <Icon name="search" />
@@ -88,14 +128,20 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
             <Link className={`chip${sold ? ' active' : ''}`} href={href({ sold: sold ? undefined : '1' })}>
               <Icon name="storefront" /> Có nơi bán
             </Link>
+            {user && (
+              <Link className={`chip${mine ? ' active' : ''}`} href={href({ mine: mine ? undefined : '1' })}>
+                <Icon name="inventory_2" /> Tôi đang có
+              </Link>
+            )}
             <span className="small muted chip-label">Sắp xếp:</span>
             {Object.entries(SORTS).map(([k, v]) => (
               <Link key={k} className={`chip${sort === k ? ' active' : ''}`} href={href({ sort: k === 'name' ? undefined : k })}>{v}</Link>
             ))}
           </div>
-          {(fn || q || sold) && (
+          {(fn || q || sold || mine) && (
             <p className="small muted mt-s">
-              {[fn ? `Chức năng: ${fnLabel(fn)}` : '', q ? `khớp “${q}”` : '', sold ? 'có nơi bán' : ''].filter(Boolean).join(' · ')} · <Link href="/ingredients">Bỏ lọc</Link>
+              {[fn ? `Chức năng: ${fnLabel(fn)}` : '', q ? `khớp “${q}”` : '', sold ? 'có nơi bán' : '', mine ? 'trong tủ hoặc sổ nguồn của tôi' : ''].filter(Boolean).join(' · ')} ·{' '}
+              <Link href={trayQ ? `/ingredients?tray=${encodeURIComponent(trayQ)}` : '/ingredients'}>Bỏ lọc</Link>
             </p>
           )}
         </div>
@@ -113,17 +159,20 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
           <div className="table-wrap data-table">
             <table>
               <thead>
-                <tr><th>Tên INCI và chức năng</th><th className="num">Liều dùng</th><th>Pha</th><th className="num">Giá / 100 g</th><th>Đánh giá</th></tr>
+                <tr><th>Tên INCI và chức năng</th><th className="num">Liều dùng</th><th>Pha</th><th className="num">Giá / 100 g</th><th>Đánh giá</th><th><span className="sr-only">Khay công thức</span></th></tr>
               </thead>
               <tbody>
                 {items.map((i) => {
                   const s = stats.get(i.id)
                   const c = cheapest.get(i.id)
                   const n = sellers.get(i.id) ?? 0
+                  const inTray = tray.includes(i.id)
                   return (
-                    <tr key={i.id}>
+                    <tr key={i.id} className={inTray ? 'in-tray' : undefined}>
                       <td>
-                        <Link className="row-title" href={`/ingredients/${i.id}`}>{i.name_vi}</Link>
+                        <Link className="row-title" href={detailHref(i.id)}>{i.name_vi}</Link>
+                        {pantry.has(i.id) && <span className="chip mint ml-xs">Trong tủ</span>}
+                        {sourced.has(i.id) && <span className="chip ml-xs">Nguồn riêng</span>}
                         <div className="row-sub">{i.inci_name}{i.functions.length ? ` · ${i.functions.map(fnLabel).join(', ')}` : ''}</div>
                       </td>
                       <td className="num">{doseRange(i.typical_use_min, i.typical_use_max) || <span className="muted">—</span>}</td>
@@ -141,6 +190,18 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
                         )}
                       </td>
                       <td className="mono">{s?.review_count ? <>★ {avg(s.avg_stars)} <span className="muted">({s.review_count})</span></> : <span className="muted">Chưa có</span>}</td>
+                      <td className="tray-cell">
+                        {i.id !== 'ing_aqua' && (inTray || tray.length < TRAY_MAX) && (
+                          <Link
+                            className={`btn pill small-btn${inTray ? '' : ' secondary'}`}
+                            href={trayHref(toggleTray(tray, i.id))}
+                            scroll={false}
+                            aria-label={inTray ? `Bỏ ${i.name_vi} khỏi khay` : `Thêm ${i.name_vi} vào khay công thức`}
+                          >
+                            {inTray ? '✓ Khay' : '+ Khay'}
+                          </Link>
+                        )}
+                      </td>
                     </tr>
                   )
                 })}
@@ -154,6 +215,62 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
       </div>
 
       <aside className="side-panel">
+        <div className="panel tray-panel" id="khay">
+          <div className="panel-head">
+            <span className="spark"><Icon name="science" /></span>
+            <div>
+              <h2>Khay công thức</h2>
+              <p className="small muted">{tray.length ? `${tray.length}/${TRAY_MAX} nguyên liệu · tỷ lệ khởi điểm` : 'Nhặt nguyên liệu để dựng bản nháp'}</p>
+            </div>
+          </div>
+          {trayItems.length === 0 ? (
+            <>
+              <p className="small">
+                Bấm <strong>+ Khay</strong> ở nguyên liệu bạn muốn dùng. Khay dựng tỷ lệ khởi điểm theo liều thường dùng, thêm nước nếu cần,
+                rồi bạn mở trong Phòng pha chế để chỉnh và xem cảnh báo.
+              </p>
+              {pantryIds.length > 0 && (
+                <Link className="btn secondary pill block" href={trayHref(pantryIds)}><Icon name="inventory_2" /> Bắt đầu từ tủ nguyên liệu</Link>
+              )}
+            </>
+          ) : (
+            <>
+              <table className="tray-table">
+                <tbody>
+                  {draft.water > 0 && (
+                    <tr><td>Nước cất <span className="muted small">(phần còn lại)</span></td><td className="num mono">{fmtPct(draft.water)}</td><td /></tr>
+                  )}
+                  {draft.rows.map((r) => (
+                    <tr key={r.id}>
+                      <td><Link href={detailHref(r.id)}>{trayName.get(r.id) ?? r.id}</Link></td>
+                      <td className="num mono">{fmtPct(r.pct)}</td>
+                      <td className="right">
+                        <Link className="tray-x" href={trayHref(tray.filter((x) => x !== r.id))} scroll={false} aria-label={`Bỏ ${trayName.get(r.id) ?? r.id} khỏi khay`}>
+                          <Icon name="close" />
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {draft.notes.length > 0 && (
+                <ul className="tray-notes small">
+                  {draft.notes.map((n) => <li key={n.text} className={n.level === 'warn' ? 'warn-text' : 'muted'}>{n.text}</li>)}
+                </ul>
+              )}
+              {labHref && <Link className="btn pill block" href={labHref}><Icon name="science" /> Mở trong Phòng pha chế</Link>}
+              <div className="row mt-s">
+                <Link className="btn secondary pill small-btn" href={checkHref}><Icon name="compare_arrows" /> Kiểm tra kết hợp</Link>
+                {tray.length >= 2 && <Link className="btn secondary pill small-btn" href={compareHref}>So sánh</Link>}
+              </div>
+              <p className="small muted mt-s">
+                Tỷ lệ chỉ là điểm xuất phát. Khay nằm trong đường dẫn nên bạn có thể lưu hoặc gửi trang này. ·{' '}
+                <Link href={href({ tray: undefined })} scroll={false}>Xoá khay</Link>
+              </p>
+            </>
+          )}
+        </div>
+
         <div className="panel">
           <div className="panel-head">
             <span className="spark"><Icon name="compare_arrows" /></span>
@@ -171,6 +288,8 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
             <li><Link href="/suppliers"><Icon name="storefront" /> Nơi mua nguyên liệu</Link></li>
             <li><Link href="/ingredients/compare"><Icon name="compare_arrows" /> So sánh nguyên liệu</Link></li>
             <li><Link href="/shopping"><Icon name="storefront" /> Giỏ đi chợ nhiều công thức</Link></li>
+            <li><Link href="/my/sources"><Icon name="spa" /> Sổ nguồn nguyên liệu riêng</Link></li>
+            <li><Link href="/my/pantry"><Icon name="inventory_2" /> Tủ nguyên liệu của tôi</Link></li>
             <li><Link href="/ingredients/propose"><Icon name="add_circle" /> Đề xuất nguyên liệu mới</Link></li>
           </ul>
         </div>

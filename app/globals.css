@@ -2185,3 +2185,28 @@ tr.decode-oneline td { font-size: 0.8rem; font-weight: 600; color: var(--muted);
   .dev-flow-text strong { white-space: nowrap; font-size: 0.82rem; }
   .dev-flow-text .small { display: none; }
 }
+
+/* Trang nguyên liệu: ba lối đi, khay công thức */
+.ing-paths { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.ing-paths a { display: flex; gap: 0.6rem; align-items: flex-start; height: 100%; padding: 0.7rem 0.85rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); color: var(--ink); text-decoration: none; }
+.ing-paths a:hover { border-color: var(--accent); }
+.ing-paths a > span:last-child { display: grid; gap: 0.15rem; }
+.ing-paths .small { color: var(--muted); }
+.ing-paths li.on a { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--card)); }
+.ing-path-no { flex: none; display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 0.85rem; }
+.data-table td.tray-cell { text-align: right; white-space: nowrap; }
+.data-table tr.in-tray { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.ml-xs { margin-left: 0.35rem; }
+.tray-table { width: 100%; font-size: 0.9rem; margin: 0 0 0.6rem; border-collapse: collapse; }
+.tray-table td { padding: 0.3rem 0; border-bottom: 1px solid var(--line); }
+.tray-table td.num { text-align: right; padding-left: 0.5rem; }
+.tray-table td.right { width: 1.6rem; text-align: right; }
+.tray-x { color: var(--muted); display: inline-flex; }
+.tray-x:hover { color: var(--danger); }
+.tray-x .icon { font-size: 18px; }
+.tray-notes { margin: 0 0 0.75rem; padding-left: 1.1rem; display: grid; gap: 0.3rem; }
+.source-edit { flex-basis: 100%; }
+.source-edit:not([open]) { flex-basis: auto; }
+.source-edit > summary { list-style: none; display: inline-flex; }
+.source-edit > summary::-webkit-details-marker { display: none; }
+@media (max-width: 640px) { .ing-paths { grid-template-columns: 1fr; } }

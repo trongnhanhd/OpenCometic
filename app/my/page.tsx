@@ -65,6 +65,7 @@ export default async function MyRecipes() {
     ] },
     { title: 'Xưởng của tôi', icon: 'inventory_2', links: [
       { href: '/my/pantry', title: 'Tủ nguyên liệu', hint: 'đang có, hạn dùng' },
+      { href: '/my/sources', title: 'Nguồn nguyên liệu riêng', hint: 'tự tìm, tự chiết, tự ngâm' },
       { href: '/my/equipment', title: 'Bộ dụng cụ', hint: 'công thức làm được ngay' },
       { href: '/my/batches', title: 'Nhật ký mẻ', hint: 'pH, mùi, màu theo tuần' },
       { href: '/my/prices', title: 'Giá của tôi', hint: 'chi phí mỗi mẻ' },
