@@ -6277,6 +6277,95 @@ warnings += [
       "Polylysin chủ yếu diệt vi khuẩn, yếu với nấm men và nấm mốc; không dùng làm chất bảo quản duy nhất.",
       ['src_opencosmetic_editorial']),
 ]
+# v7.0: chất thơm còn thiếu: terpen, lacton, este trái cây và hoa, chất thơm gỗ, xạ hương (kèm cảnh báo methyl eugenol, estragol).
+V70 = [
+    v13('ing_undecanal', 'Undecanal', 'Undecanal', 'Undecanal', ['fragrance'], 'cool_down', 0.001, 0.05, 'plant_or_synthetic', notes='Aldehyd C-11 mùi sạch, sáp, hoa. Dùng vết trong hương xà phòng, hương aldehyd.', allergens=['fragrance']),
+    v13('ing_gamma_nonalactone', 'Gamma-nonalacton', 'gamma-Nonalactone', 'Gamma-Nonalactone', ['fragrance'], 'cool_down', 0.005, 0.2, 'synthetic', notes='Lacton mùi dừa, kem.', allergens=['fragrance']),
+    v13('ing_gamma_undecalactone', 'Gamma-undecalacton', 'gamma-Undecalactone', 'Gamma-Undecalactone', ['fragrance'], 'cool_down', 0.005, 0.2, 'synthetic', notes='Lacton mùi đào. Còn gọi aldehyd C-14.', allergens=['fragrance']),
+    v13('ing_gamma_octalactone', 'Gamma-octalacton', 'gamma-Octalactone', 'Gamma-Octalactone', ['fragrance'], 'cool_down', 0.005, 0.2, 'synthetic', notes='Lacton mùi dừa, thảo mộc.', allergens=['fragrance']),
+    v13('ing_gamma_hexalactone', 'Gamma-hexalacton', 'gamma-Hexalactone', 'Gamma-Hexalactone', ['fragrance'], 'cool_down', 0.005, 0.2, 'synthetic', notes='Lacton mùi ngọt, thảo mộc, coumarin nhẹ.', allergens=['fragrance']),
+    v13('ing_gamma_dodecalactone', 'Gamma-dodecalacton', 'gamma-Dodecalactone', 'Gamma-Dodecalactone', ['fragrance'], 'cool_down', 0.005, 0.2, 'synthetic', notes='Lacton mùi đào, bơ sữa.', allergens=['fragrance']),
+    v13('ing_delta_dodecalactone', 'Delta-dodecalacton', 'delta-Dodecalactone', 'Delta-Dodecalactone', ['fragrance'], 'cool_down', 0.005, 0.2, 'synthetic', notes='Lacton mùi kem, bơ.', allergens=['fragrance']),
+    v13('ing_raspberry_ketone', 'Raspberry keton', 'Raspberry ketone', 'Raspberry Ketone', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Chất thơm mùi mâm xôi.', allergens=['fragrance']),
+    v13('ing_cis_3_hexenyl_acetate', 'Cis-3-hexenyl acetat', 'cis-3-Hexenyl acetate', 'Cis-3-Hexenyl Acetate', ['fragrance'], 'cool_down', 0.005, 0.2, 'plant_or_synthetic', notes='Este mùi lá xanh, chuối non.', allergens=['fragrance']),
+    v13('ing_cis_3_hexenyl_salicylate', 'Cis-3-hexenyl salicylat', 'cis-3-Hexenyl salicylate', 'Cis-3-Hexenyl Salicylate', ['fragrance'], 'cool_down', 0.01, 0.5, 'plant_or_synthetic', notes='Salicylat mùi xanh, hoa.', allergens=['fragrance']),
+    v13('ing_isoamyl_salicylate', 'Isoamyl salicylat', 'Isoamyl salicylate', 'Isoamyl Salicylate', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Salicylat mùi hoa, cỏ ba lá.', allergens=['fragrance']),
+    v13('ing_phenethyl_acetate', 'Phenethyl acetat', 'Phenethyl acetate', 'Phenethyl Acetate', ['fragrance'], 'cool_down', 0.01, 0.5, 'plant_or_synthetic', notes='Este mùi hoa hồng, mật ong.', allergens=['fragrance']),
+    v13('ing_phenethyl_phenylacetate', 'Phenethyl phenylacetat', 'Phenethyl phenylacetate', 'Phenethyl Phenylacetate', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Este mùi mật ong, hồng.', allergens=['fragrance']),
+    v13('ing_styrallyl_acetate', 'Styrallyl acetat', 'Styrallyl acetate', 'Styrallyl Acetate', ['fragrance'], 'cool_down', 0.005, 0.2, 'synthetic', notes='Este mùi dành dành, xanh.', allergens=['fragrance']),
+    v13('ing_benzyl_propionate', 'Benzyl propionat', 'Benzyl propionate', 'Benzyl Propionate', ['fragrance'], 'cool_down', 0.01, 0.3, 'plant_or_synthetic', notes='Este mùi hoa nhài, trái cây.', allergens=['fragrance']),
+    v13('ing_ethyl_phenylacetate', 'Ethyl phenylacetat', 'Ethyl phenylacetate', 'Ethyl Phenylacetate', ['fragrance'], 'cool_down', 0.005, 0.2, 'plant_or_synthetic', notes='Este mùi mật ong ngọt.', allergens=['fragrance']),
+    v13('ing_methyl_anisate', 'Methyl anisat', 'Methyl anisate', 'Methyl Anisate', ['fragrance'], 'cool_down', 0.005, 0.2, 'plant_or_synthetic', notes='Este mùi hồi, hoa.', allergens=['fragrance']),
+    v13('ing_prenyl_acetate', 'Prenyl acetat', 'Prenyl acetate', 'Prenyl Acetate', ['fragrance'], 'cool_down', 0.005, 0.2, 'synthetic', notes='Este mùi trái cây xanh.', allergens=['fragrance']),
+    v13('ing_hexyl_acetate', 'Hexyl acetat', 'Hexyl acetate', 'Hexyl Acetate', ['fragrance'], 'cool_down', 0.005, 0.2, 'plant_or_synthetic', notes='Este mùi lê, táo.', allergens=['fragrance']),
+    v13('ing_isoamyl_butyrate', 'Isoamyl butyrat', 'Isoamyl butyrate', 'Isoamyl Butyrate', ['fragrance'], 'cool_down', 0.005, 0.2, 'synthetic', notes='Este mùi trái cây chín.', allergens=['fragrance']),
+    v13('ing_terpinyl_acetate', 'Terpinyl acetat', 'Terpinyl acetate', 'Terpinyl Acetate', ['fragrance'], 'cool_down', 0.01, 0.5, 'plant_or_synthetic', notes='Este mùi cam bergamot, oải hương.', allergens=['fragrance']),
+    v13('ing_bornyl_acetate', 'Bornyl acetat', 'Bornyl acetate', 'Bornyl Acetate', ['fragrance'], 'cool_down', 0.01, 0.5, 'plant_or_synthetic', notes='Este mùi kim thông, long não.', allergens=['fragrance']),
+    v13('ing_isobornyl_acetate', 'Isobornyl acetat', 'Isobornyl acetate', 'Isobornyl Acetate', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Este mùi kim thông.', allergens=['fragrance']),
+    v13('ing_geranyl_formate', 'Geranyl format', 'Geranyl formate', 'Geranyl Formate', ['fragrance'], 'cool_down', 0.005, 0.2, 'plant_or_synthetic', notes='Este mùi hồng, lá xanh.', allergens=['fragrance']),
+    v13('ing_geranyl_propionate', 'Geranyl propionat', 'Geranyl propionate', 'Geranyl Propionate', ['fragrance'], 'cool_down', 0.005, 0.2, 'plant_or_synthetic', notes='Este mùi hồng trái cây.', allergens=['fragrance']),
+    v13('ing_citronellyl_formate', 'Citronellyl format', 'Citronellyl formate', 'Citronellyl Formate', ['fragrance'], 'cool_down', 0.005, 0.2, 'plant_or_synthetic', notes='Este mùi hồng, lá.', allergens=['fragrance']),
+    v13('ing_citronellyl_propionate', 'Citronellyl propionat', 'Citronellyl propionate', 'Citronellyl Propionate', ['fragrance'], 'cool_down', 0.005, 0.2, 'plant_or_synthetic', notes='Este mùi hồng, trái cây.', allergens=['fragrance']),
+    v13('ing_linalyl_propionate', 'Linalyl propionat', 'Linalyl propionate', 'Linalyl Propionate', ['fragrance'], 'cool_down', 0.005, 0.3, 'plant_or_synthetic', notes='Este mùi cam bergamot, oải hương.', allergens=['fragrance']),
+    v13('ing_cis_jasmone', 'Cis-jasmon', 'cis-Jasmone', 'Cis-Jasmone', ['fragrance'], 'cool_down', 0.001, 0.1, 'plant_or_synthetic', notes='Keton mùi hoa nhài tự nhiên.', allergens=['fragrance']),
+    v13('ing_methyl_jasmonate', 'Methyl jasmonat', 'Methyl jasmonate', 'Methyl Jasmonate', ['fragrance'], 'cool_down', 0.005, 0.2, 'plant_or_synthetic', notes='Este mùi nhài.', allergens=['fragrance']),
+    v13('ing_menthone', 'Menthon', 'Menthone', 'Menthone', ['fragrance'], 'cool_down', 0.01, 0.5, 'plant_or_synthetic', notes='Keton mùi bạc hà.', allergens=['fragrance']),
+    v13('ing_isopulegol', 'Isopulegol', 'Isopulegol', 'Isopulegol', ['fragrance'], 'cool_down', 0.01, 0.5, 'plant_or_synthetic', notes='Chất thơm bạc hà, tạo mát nhẹ.', allergens=['fragrance']),
+    v13('ing_fenchone', 'Fenchon', 'Fenchone', 'Fenchone', ['fragrance'], 'cool_down', 0.005, 0.2, 'plant_or_synthetic', notes='Keton mùi long não, thì là.', allergens=['fragrance']),
+    v13('ing_camphene', 'Camphen', 'Camphene', 'Camphene', ['fragrance'], 'cool_down', 0.01, 0.3, 'plant_or_synthetic', notes='Terpen mùi long não, thông.', allergens=['fragrance']),
+    v13('ing_myrcene', 'Myrcen', 'Myrcene', 'Myrcene', ['fragrance'], 'cool_down', 0.01, 0.3, 'plant_or_synthetic', notes='Terpen mùi nhựa, cỏ. Có trong tinh dầu hoa bia, chanh sả.', allergens=['fragrance']),
+    v13('ing_ocimene', 'Ocimen', 'Ocimene', 'Ocimene', ['fragrance'], 'cool_down', 0.01, 0.3, 'plant_or_synthetic', notes='Terpen mùi xanh, hoa.', allergens=['fragrance']),
+    v13('ing_sabinene', 'Sabinen', 'Sabinene', 'Sabinene', ['fragrance'], 'cool_down', 0.01, 0.3, 'plant_or_synthetic', notes='Terpen mùi gỗ, cay.', allergens=['fragrance']),
+    v13('ing_p_cymene', 'p-Cymen', 'p-Cymene', 'p-Cymene', ['fragrance'], 'cool_down', 0.01, 0.3, 'plant_or_synthetic', notes='Terpen thơm mùi cam quýt, gỗ.', allergens=['fragrance']),
+    v13('ing_bisabolene', 'Bisabolen', 'Bisabolene', 'Bisabolene', ['fragrance'], 'cool_down', 0.01, 0.3, 'plant_or_synthetic', notes='Sesquiterpen mùi nhựa thơm.', allergens=['fragrance']),
+    v13('ing_humulene', 'Humulen', 'Humulene', 'Humulene', ['fragrance'], 'cool_down', 0.01, 0.3, 'plant_or_synthetic', notes='Sesquiterpen mùi gỗ, hoa bia.', allergens=['fragrance']),
+    v13('ing_caryophyllene_oxide', 'Caryophyllen oxid', 'Caryophyllene oxide', 'Caryophyllene Oxide', ['fragrance'], 'cool_down', 0.01, 0.3, 'plant_or_synthetic', notes='Mùi gỗ, gia vị.', allergens=['fragrance']),
+    v13('ing_nootkatone', 'Nootkaton', 'Nootkatone', 'Nootkatone', ['fragrance'], 'cool_down', 0.01, 0.5, 'plant_or_synthetic', notes='Keton mùi bưởi.', allergens=['fragrance']),
+    v13('ing_valencene', 'Valencen', 'Valencene', 'Valencene', ['fragrance'], 'cool_down', 0.01, 0.5, 'plant_or_synthetic', notes='Sesquiterpen mùi cam ngọt, gỗ.', allergens=['fragrance']),
+    v13('ing_cedrol', 'Cedrol', 'Cedrol', 'Cedrol', ['fragrance'], 'cool_down', 0.05, 1.0, 'plant_or_synthetic', notes='Rượu sesquiterpen mùi gỗ tuyết tùng. Giữ hương lâu.', allergens=['fragrance']),
+    v13('ing_methyl_cedryl_ketone', 'Methyl cedryl keton', 'Methyl cedryl ketone', 'Methyl Cedryl Ketone', ['fragrance'], 'cool_down', 0.05, 1.0, 'synthetic', notes='Chất thơm gỗ, hổ phách.', allergens=['fragrance']),
+    v13('ing_guaiyl_acetate', 'Guaiyl acetat', 'Guaiyl acetate', 'Guaiyl Acetate', ['fragrance'], 'cool_down', 0.05, 1.0, 'plant_or_synthetic', notes='Este gỗ, khói, hoa hồng trà.', allergens=['fragrance']),
+    v13('ing_patchouli_alcohol', 'Patchoulol', 'Patchouli alcohol', 'Patchouli Alcohol', ['fragrance'], 'cool_down', 0.05, 1.0, 'plant_or_synthetic', notes='Rượu sesquiterpen mùi hoắc hương. Thành phần chính của tinh dầu hoắc hương.', allergens=['fragrance']),
+    v13('ing_tetrahydromyrcenol', 'Tetrahydromyrcenol', 'Tetrahydromyrcenol', 'Tetrahydromyrcenol', ['fragrance'], 'cool_down', 0.05, 1.0, 'synthetic', notes='Chất thơm mùi cam quýt, tươi. Bền trong xà phòng, nước giặt.', allergens=['fragrance']),
+    v13('ing_rhodinol', 'Rhodinol', 'Rhodinol', 'Rhodinol', ['fragrance'], 'cool_down', 0.01, 0.5, 'plant_or_synthetic', notes='Rượu terpen mùi hoa hồng. Phân đoạn giàu citronellol từ tinh dầu phong lữ.', allergens=['fragrance', 'citronellol']),
+    v13('ing_citronellal', 'Citronellal', 'Citronellal', 'Citronellal', ['fragrance'], 'cool_down', 0.005, 0.2, 'plant_or_synthetic', notes='Aldehyd mùi sả chanh. Thành phần chính tinh dầu sả Java, bạch đàn chanh.', allergens=['fragrance']),
+    v13('ing_phenylacetaldehyde', 'Phenylacetaldehyd', 'Phenylacetaldehyde', 'Phenylacetaldehyde', ['fragrance'], 'cool_down', 0.001, 0.02, 'synthetic', notes='Aldehyd mùi lục bình, hoa.', allergens=['fragrance']),
+    v13('ing_cinnamic_acid', 'Axit cinnamic', 'Cinnamic acid', 'Cinnamic Acid', ['fragrance'], 'cool_down', 0.01, 0.5, 'plant_or_synthetic', notes='Axit thơm nhẹ, cố định hương.', allergens=['fragrance']),
+    v13('ing_carvacrol', 'Carvacrol', 'Carvacrol', 'Carvacrol', ['fragrance'], 'cool_down', 0.005, 0.2, 'plant_or_synthetic', notes='Phenol mùi kinh giới, kháng khuẩn. Thành phần chính tinh dầu oregano.', allergens=['fragrance']),
+    v13('ing_guaiacol', 'Guaiacol', 'Guaiacol', 'Guaiacol', ['fragrance'], 'cool_down', 0.001, 0.05, 'plant_or_synthetic', notes='Phenol mùi khói.', allergens=['fragrance']),
+    v13('ing_skatole', 'Skatol', 'Skatole', 'Skatole', ['fragrance'], 'cool_down', 1e-05, 0.001, 'synthetic', notes='Chất thơm động vật (hoa nhài, cầy hương). Chỉ dùng vết.', allergens=['fragrance']),
+    v13('ing_diphenyl_oxide', 'Diphenyl oxid', 'Diphenyl oxide', 'Diphenyl Oxide', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Chất thơm mùi lá phong lữ, hoa hồng. Bền trong xà phòng.', allergens=['fragrance']),
+    v13('ing_estragole', 'Estragol', 'Estragole', 'Estragole', ['fragrance'], 'cool_down', 0.001, 0.05, 'plant_or_synthetic', notes='Chất thơm mùi ngải giấm, hồi. Có tự nhiên trong tinh dầu húng quế, ngải giấm, hồi.', allergens=['fragrance']),
+    v13('ing_methyl_eugenol', 'Methyl eugenol', 'Methyl eugenol', 'Methyl Eugenol', ['fragrance'], 'cool_down', 0.0001, 0.0002, 'plant_or_synthetic', notes='Chất thơm mùi đinh hương (bị giới hạn). Có tự nhiên trong tinh dầu hoa hồng, húng quế, nguyệt quế.', allergens=['fragrance']),
+]
+for _i, _s in zip(V70, [['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing']]):
+    _i['source_ids'] = _s
+ingredients += V70
+ING.update({i["id"]: i for i in V70})
+warnings += [
+    w("wrn_i_methyl_eugenol", "ingredient", "ing_methyl_eugenol", "danger", "legal",
+      "Methyl eugenol bị EU giới hạn (Phụ lục III/102) vì nghi gây ung thư: tối đa 0,01% trong nước hoa, 0,004% eau de toilette, 0,002% kem thơm, 0,001% sản phẩm rửa trôi và 0,0002% sản phẩm lưu trên da khác. Giới hạn áp cho cả lượng có sẵn trong tinh dầu.",
+      ['src_eu_annex_iii']),
+    w("wrn_i_estragole", "ingredient", "ing_estragole", "warning", "dosage",
+      "Estragol bị đánh giá là chất gây độc gen, gây ung thư trên động vật; IFRA hạn chế. Giữ thấp, tránh dùng cho trẻ em và tính cả lượng có trong tinh dầu húng quế, ngải giấm, hồi.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_phenylacetaldehyde", "ingredient", "ing_phenylacetaldehyde", "warning", "allergy",
+      "Phenylacetaldehyd là chất gây mẫn cảm da, bị IFRA giới hạn; dùng liều rất thấp.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_citronellal", "ingredient", "ing_citronellal", "info", "allergy",
+      "Citronellal có thể gây mẫn cảm da, bị IFRA giới hạn; tính cả lượng từ tinh dầu sả Java và bạch đàn chanh.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_myrcene", "ingredient", "ing_myrcene", "warning", "storage",
+      "Terpen như myrcen, ocimen, camphen dễ oxy hoá thành chất gây dị ứng. Bảo quản kín, mát, thêm chất chống oxy hoá. IARC xếp beta-myrcen nhóm 2B (có thể gây ung thư) khi uống liều cao.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_carvacrol", "ingredient", "ing_carvacrol", "info", "dosage",
+      "Carvacrol nguyên chất gây kích ứng, bỏng da; luôn pha loãng và giữ liều thấp.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_skatole", "ingredient", "ing_skatole", "info", "usage",
+      "Skatol có mùi phân ở nồng độ cao; chỉ dùng vết (pha sẵn dung dịch 1% hoặc 0,1%) để tạo nét hoa trắng.",
+      ['src_opencosmetic_editorial']),
+]
+
 
 
 
@@ -7014,6 +7103,7 @@ ORIGIN.update({i['id']: i.pop('_origin') for i in V66})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V67})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V68})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V69})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V70})
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"

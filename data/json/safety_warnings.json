@@ -11672,5 +11672,124 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_methyl_eugenol",
+    "scope": "ingredient",
+    "target_id": "ing_methyl_eugenol",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Methyl eugenol bị EU giới hạn (Phụ lục III/102) vì nghi gây ung thư: tối đa 0,01% trong nước hoa, 0,004% eau de toilette, 0,002% kem thơm, 0,001% sản phẩm rửa trôi và 0,0002% sản phẩm lưu trên da khác. Giới hạn áp cho cả lượng có sẵn trong tinh dầu.",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_estragole",
+    "scope": "ingredient",
+    "target_id": "ing_estragole",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Estragol bị đánh giá là chất gây độc gen, gây ung thư trên động vật; IFRA hạn chế. Giữ thấp, tránh dùng cho trẻ em và tính cả lượng có trong tinh dầu húng quế, ngải giấm, hồi.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_phenylacetaldehyde",
+    "scope": "ingredient",
+    "target_id": "ing_phenylacetaldehyde",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Phenylacetaldehyd là chất gây mẫn cảm da, bị IFRA giới hạn; dùng liều rất thấp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_citronellal",
+    "scope": "ingredient",
+    "target_id": "ing_citronellal",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "Citronellal có thể gây mẫn cảm da, bị IFRA giới hạn; tính cả lượng từ tinh dầu sả Java và bạch đàn chanh.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_myrcene",
+    "scope": "ingredient",
+    "target_id": "ing_myrcene",
+    "severity": "warning",
+    "category": "storage",
+    "text_vi": "Terpen như myrcen, ocimen, camphen dễ oxy hoá thành chất gây dị ứng. Bảo quản kín, mát, thêm chất chống oxy hoá. IARC xếp beta-myrcen nhóm 2B (có thể gây ung thư) khi uống liều cao.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_carvacrol",
+    "scope": "ingredient",
+    "target_id": "ing_carvacrol",
+    "severity": "info",
+    "category": "dosage",
+    "text_vi": "Carvacrol nguyên chất gây kích ứng, bỏng da; luôn pha loãng và giữ liều thấp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_skatole",
+    "scope": "ingredient",
+    "target_id": "ing_skatole",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Skatol có mùi phân ở nồng độ cao; chỉ dùng vết (pha sẵn dung dịch 1% hoặc 0,1%) để tạo nét hoa trắng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]

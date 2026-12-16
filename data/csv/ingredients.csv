@@ -3540,3 +3540,61 @@ ing_anogeissus_latifolia_gum,Gôm ghatti,Anogeissus Latifolia Gum,Anogeissus Lat
 ing_astragalus_gummifer_gum,Gôm tragacanth,Astragalus Gummifer Gum,Astragalus Gummifer Gum,False,Astragalus Gummifer Gum,thickener,water,0.5,2.0,,plant,True,Gôm thực vật làm đặc truyền thống.,src_cosing
 ing_hydrolyzed_pectin,Pectin thuỷ phân,Hydrolyzed Pectin,Hydrolyzed Pectin,False,Hydrolyzed Pectin,humectant,water,0.5,3.0,,plant_derived_modified,True,Pectin phân tử nhỏ giữ ẩm.,src_cosing
 ing_pisum_sativum_starch,Tinh bột đậu Hà Lan,Pea Starch,Pisum Sativum Starch,False,Pisum Sativum Starch,thickener,water,1.0,5.0,,plant,True,"Tinh bột làm khô thoáng, tạo kết cấu. Dùng trong phấn, dầu gội khô.",src_cosing
+ing_undecanal,Undecanal,Undecanal,Undecanal,False,Undecanal,fragrance,cool_down,0.001,0.05,fragrance,plant_or_synthetic,True,"Aldehyd C-11 mùi sạch, sáp, hoa. Dùng vết trong hương xà phòng, hương aldehyd.",src_cosing
+ing_gamma_nonalactone,Gamma-nonalacton,gamma-Nonalactone,Gamma-Nonalactone,False,Gamma-Nonalactone,fragrance,cool_down,0.005,0.2,fragrance,synthetic,True,"Lacton mùi dừa, kem.",src_cosing
+ing_gamma_undecalactone,Gamma-undecalacton,gamma-Undecalactone,Gamma-Undecalactone,False,Gamma-Undecalactone,fragrance,cool_down,0.005,0.2,fragrance,synthetic,True,Lacton mùi đào. Còn gọi aldehyd C-14.,src_cosing
+ing_gamma_octalactone,Gamma-octalacton,gamma-Octalactone,Gamma-Octalactone,False,Gamma-Octalactone,fragrance,cool_down,0.005,0.2,fragrance,synthetic,True,"Lacton mùi dừa, thảo mộc.",src_cosing
+ing_gamma_hexalactone,Gamma-hexalacton,gamma-Hexalactone,Gamma-Hexalactone,False,Gamma-Hexalactone,fragrance,cool_down,0.005,0.2,fragrance,synthetic,True,"Lacton mùi ngọt, thảo mộc, coumarin nhẹ.",src_cosing
+ing_gamma_dodecalactone,Gamma-dodecalacton,gamma-Dodecalactone,Gamma-Dodecalactone,False,Gamma-Dodecalactone,fragrance,cool_down,0.005,0.2,fragrance,synthetic,True,"Lacton mùi đào, bơ sữa.",src_cosing
+ing_delta_dodecalactone,Delta-dodecalacton,delta-Dodecalactone,Delta-Dodecalactone,False,Delta-Dodecalactone,fragrance,cool_down,0.005,0.2,fragrance,synthetic,True,"Lacton mùi kem, bơ.",src_cosing
+ing_raspberry_ketone,Raspberry keton,Raspberry ketone,Raspberry Ketone,False,Raspberry Ketone,fragrance,cool_down,0.01,0.5,fragrance,synthetic,True,Chất thơm mùi mâm xôi.,src_cosing
+ing_cis_3_hexenyl_acetate,Cis-3-hexenyl acetat,cis-3-Hexenyl acetate,Cis-3-Hexenyl Acetate,False,Cis-3-Hexenyl Acetate,fragrance,cool_down,0.005,0.2,fragrance,plant_or_synthetic,True,"Este mùi lá xanh, chuối non.",src_cosing
+ing_cis_3_hexenyl_salicylate,Cis-3-hexenyl salicylat,cis-3-Hexenyl salicylate,Cis-3-Hexenyl Salicylate,False,Cis-3-Hexenyl Salicylate,fragrance,cool_down,0.01,0.5,fragrance,plant_or_synthetic,True,"Salicylat mùi xanh, hoa.",src_cosing
+ing_isoamyl_salicylate,Isoamyl salicylat,Isoamyl salicylate,Isoamyl Salicylate,False,Isoamyl Salicylate,fragrance,cool_down,0.01,0.5,fragrance,synthetic,True,"Salicylat mùi hoa, cỏ ba lá.",src_cosing
+ing_phenethyl_acetate,Phenethyl acetat,Phenethyl acetate,Phenethyl Acetate,False,Phenethyl Acetate,fragrance,cool_down,0.01,0.5,fragrance,plant_or_synthetic,True,"Este mùi hoa hồng, mật ong.",src_cosing
+ing_phenethyl_phenylacetate,Phenethyl phenylacetat,Phenethyl phenylacetate,Phenethyl Phenylacetate,False,Phenethyl Phenylacetate,fragrance,cool_down,0.01,0.5,fragrance,synthetic,True,"Este mùi mật ong, hồng.",src_cosing
+ing_styrallyl_acetate,Styrallyl acetat,Styrallyl acetate,Styrallyl Acetate,False,Styrallyl Acetate,fragrance,cool_down,0.005,0.2,fragrance,synthetic,True,"Este mùi dành dành, xanh.",src_cosing
+ing_benzyl_propionate,Benzyl propionat,Benzyl propionate,Benzyl Propionate,False,Benzyl Propionate,fragrance,cool_down,0.01,0.3,fragrance,plant_or_synthetic,True,"Este mùi hoa nhài, trái cây.",src_cosing
+ing_ethyl_phenylacetate,Ethyl phenylacetat,Ethyl phenylacetate,Ethyl Phenylacetate,False,Ethyl Phenylacetate,fragrance,cool_down,0.005,0.2,fragrance,plant_or_synthetic,True,Este mùi mật ong ngọt.,src_cosing
+ing_methyl_anisate,Methyl anisat,Methyl anisate,Methyl Anisate,False,Methyl Anisate,fragrance,cool_down,0.005,0.2,fragrance,plant_or_synthetic,True,"Este mùi hồi, hoa.",src_cosing
+ing_prenyl_acetate,Prenyl acetat,Prenyl acetate,Prenyl Acetate,False,Prenyl Acetate,fragrance,cool_down,0.005,0.2,fragrance,synthetic,True,Este mùi trái cây xanh.,src_cosing
+ing_hexyl_acetate,Hexyl acetat,Hexyl acetate,Hexyl Acetate,False,Hexyl Acetate,fragrance,cool_down,0.005,0.2,fragrance,plant_or_synthetic,True,"Este mùi lê, táo.",src_cosing
+ing_isoamyl_butyrate,Isoamyl butyrat,Isoamyl butyrate,Isoamyl Butyrate,False,Isoamyl Butyrate,fragrance,cool_down,0.005,0.2,fragrance,synthetic,True,Este mùi trái cây chín.,src_cosing
+ing_terpinyl_acetate,Terpinyl acetat,Terpinyl acetate,Terpinyl Acetate,False,Terpinyl Acetate,fragrance,cool_down,0.01,0.5,fragrance,plant_or_synthetic,True,"Este mùi cam bergamot, oải hương.",src_cosing
+ing_bornyl_acetate,Bornyl acetat,Bornyl acetate,Bornyl Acetate,False,Bornyl Acetate,fragrance,cool_down,0.01,0.5,fragrance,plant_or_synthetic,True,"Este mùi kim thông, long não.",src_cosing
+ing_isobornyl_acetate,Isobornyl acetat,Isobornyl acetate,Isobornyl Acetate,False,Isobornyl Acetate,fragrance,cool_down,0.01,0.5,fragrance,synthetic,True,Este mùi kim thông.,src_cosing
+ing_geranyl_formate,Geranyl format,Geranyl formate,Geranyl Formate,False,Geranyl Formate,fragrance,cool_down,0.005,0.2,fragrance,plant_or_synthetic,True,"Este mùi hồng, lá xanh.",src_cosing
+ing_geranyl_propionate,Geranyl propionat,Geranyl propionate,Geranyl Propionate,False,Geranyl Propionate,fragrance,cool_down,0.005,0.2,fragrance,plant_or_synthetic,True,Este mùi hồng trái cây.,src_cosing
+ing_citronellyl_formate,Citronellyl format,Citronellyl formate,Citronellyl Formate,False,Citronellyl Formate,fragrance,cool_down,0.005,0.2,fragrance,plant_or_synthetic,True,"Este mùi hồng, lá.",src_cosing
+ing_citronellyl_propionate,Citronellyl propionat,Citronellyl propionate,Citronellyl Propionate,False,Citronellyl Propionate,fragrance,cool_down,0.005,0.2,fragrance,plant_or_synthetic,True,"Este mùi hồng, trái cây.",src_cosing
+ing_linalyl_propionate,Linalyl propionat,Linalyl propionate,Linalyl Propionate,False,Linalyl Propionate,fragrance,cool_down,0.005,0.3,fragrance,plant_or_synthetic,True,"Este mùi cam bergamot, oải hương.",src_cosing
+ing_cis_jasmone,Cis-jasmon,cis-Jasmone,Cis-Jasmone,False,Cis-Jasmone,fragrance,cool_down,0.001,0.1,fragrance,plant_or_synthetic,True,Keton mùi hoa nhài tự nhiên.,src_cosing
+ing_methyl_jasmonate,Methyl jasmonat,Methyl jasmonate,Methyl Jasmonate,False,Methyl Jasmonate,fragrance,cool_down,0.005,0.2,fragrance,plant_or_synthetic,True,Este mùi nhài.,src_cosing
+ing_menthone,Menthon,Menthone,Menthone,False,Menthone,fragrance,cool_down,0.01,0.5,fragrance,plant_or_synthetic,True,Keton mùi bạc hà.,src_cosing
+ing_isopulegol,Isopulegol,Isopulegol,Isopulegol,False,Isopulegol,fragrance,cool_down,0.01,0.5,fragrance,plant_or_synthetic,True,"Chất thơm bạc hà, tạo mát nhẹ.",src_cosing
+ing_fenchone,Fenchon,Fenchone,Fenchone,False,Fenchone,fragrance,cool_down,0.005,0.2,fragrance,plant_or_synthetic,True,"Keton mùi long não, thì là.",src_cosing
+ing_camphene,Camphen,Camphene,Camphene,False,Camphene,fragrance,cool_down,0.01,0.3,fragrance,plant_or_synthetic,True,"Terpen mùi long não, thông.",src_cosing
+ing_myrcene,Myrcen,Myrcene,Myrcene,False,Myrcene,fragrance,cool_down,0.01,0.3,fragrance,plant_or_synthetic,True,"Terpen mùi nhựa, cỏ. Có trong tinh dầu hoa bia, chanh sả.",src_cosing
+ing_ocimene,Ocimen,Ocimene,Ocimene,False,Ocimene,fragrance,cool_down,0.01,0.3,fragrance,plant_or_synthetic,True,"Terpen mùi xanh, hoa.",src_cosing
+ing_sabinene,Sabinen,Sabinene,Sabinene,False,Sabinene,fragrance,cool_down,0.01,0.3,fragrance,plant_or_synthetic,True,"Terpen mùi gỗ, cay.",src_cosing
+ing_p_cymene,p-Cymen,p-Cymene,p-Cymene,False,p-Cymene,fragrance,cool_down,0.01,0.3,fragrance,plant_or_synthetic,True,"Terpen thơm mùi cam quýt, gỗ.",src_cosing
+ing_bisabolene,Bisabolen,Bisabolene,Bisabolene,False,Bisabolene,fragrance,cool_down,0.01,0.3,fragrance,plant_or_synthetic,True,Sesquiterpen mùi nhựa thơm.,src_cosing
+ing_humulene,Humulen,Humulene,Humulene,False,Humulene,fragrance,cool_down,0.01,0.3,fragrance,plant_or_synthetic,True,"Sesquiterpen mùi gỗ, hoa bia.",src_cosing
+ing_caryophyllene_oxide,Caryophyllen oxid,Caryophyllene oxide,Caryophyllene Oxide,False,Caryophyllene Oxide,fragrance,cool_down,0.01,0.3,fragrance,plant_or_synthetic,True,"Mùi gỗ, gia vị.",src_cosing
+ing_nootkatone,Nootkaton,Nootkatone,Nootkatone,False,Nootkatone,fragrance,cool_down,0.01,0.5,fragrance,plant_or_synthetic,True,Keton mùi bưởi.,src_cosing
+ing_valencene,Valencen,Valencene,Valencene,False,Valencene,fragrance,cool_down,0.01,0.5,fragrance,plant_or_synthetic,True,"Sesquiterpen mùi cam ngọt, gỗ.",src_cosing
+ing_cedrol,Cedrol,Cedrol,Cedrol,False,Cedrol,fragrance,cool_down,0.05,1.0,fragrance,plant_or_synthetic,True,Rượu sesquiterpen mùi gỗ tuyết tùng. Giữ hương lâu.,src_cosing
+ing_methyl_cedryl_ketone,Methyl cedryl keton,Methyl cedryl ketone,Methyl Cedryl Ketone,False,Methyl Cedryl Ketone,fragrance,cool_down,0.05,1.0,fragrance,synthetic,True,"Chất thơm gỗ, hổ phách.",src_cosing
+ing_guaiyl_acetate,Guaiyl acetat,Guaiyl acetate,Guaiyl Acetate,False,Guaiyl Acetate,fragrance,cool_down,0.05,1.0,fragrance,plant_or_synthetic,True,"Este gỗ, khói, hoa hồng trà.",src_cosing
+ing_patchouli_alcohol,Patchoulol,Patchouli alcohol,Patchouli Alcohol,False,Patchouli Alcohol,fragrance,cool_down,0.05,1.0,fragrance,plant_or_synthetic,True,Rượu sesquiterpen mùi hoắc hương. Thành phần chính của tinh dầu hoắc hương.,src_cosing
+ing_tetrahydromyrcenol,Tetrahydromyrcenol,Tetrahydromyrcenol,Tetrahydromyrcenol,False,Tetrahydromyrcenol,fragrance,cool_down,0.05,1.0,fragrance,synthetic,True,"Chất thơm mùi cam quýt, tươi. Bền trong xà phòng, nước giặt.",src_cosing
+ing_rhodinol,Rhodinol,Rhodinol,Rhodinol,False,Rhodinol,fragrance,cool_down,0.01,0.5,fragrance | citronellol,plant_or_synthetic,True,Rượu terpen mùi hoa hồng. Phân đoạn giàu citronellol từ tinh dầu phong lữ.,src_cosing
+ing_citronellal,Citronellal,Citronellal,Citronellal,False,Citronellal,fragrance,cool_down,0.005,0.2,fragrance,plant_or_synthetic,True,"Aldehyd mùi sả chanh. Thành phần chính tinh dầu sả Java, bạch đàn chanh.",src_cosing
+ing_phenylacetaldehyde,Phenylacetaldehyd,Phenylacetaldehyde,Phenylacetaldehyde,False,Phenylacetaldehyde,fragrance,cool_down,0.001,0.02,fragrance,synthetic,True,"Aldehyd mùi lục bình, hoa.",src_cosing
+ing_cinnamic_acid,Axit cinnamic,Cinnamic acid,Cinnamic Acid,False,Cinnamic Acid,fragrance,cool_down,0.01,0.5,fragrance,plant_or_synthetic,True,"Axit thơm nhẹ, cố định hương.",src_cosing
+ing_carvacrol,Carvacrol,Carvacrol,Carvacrol,False,Carvacrol,fragrance,cool_down,0.005,0.2,fragrance,plant_or_synthetic,True,"Phenol mùi kinh giới, kháng khuẩn. Thành phần chính tinh dầu oregano.",src_cosing
+ing_guaiacol,Guaiacol,Guaiacol,Guaiacol,False,Guaiacol,fragrance,cool_down,0.001,0.05,fragrance,plant_or_synthetic,True,Phenol mùi khói.,src_cosing
+ing_skatole,Skatol,Skatole,Skatole,False,Skatole,fragrance,cool_down,1e-05,0.001,fragrance,synthetic,True,"Chất thơm động vật (hoa nhài, cầy hương). Chỉ dùng vết.",src_cosing
+ing_diphenyl_oxide,Diphenyl oxid,Diphenyl oxide,Diphenyl Oxide,False,Diphenyl Oxide,fragrance,cool_down,0.01,0.5,fragrance,synthetic,True,"Chất thơm mùi lá phong lữ, hoa hồng. Bền trong xà phòng.",src_cosing
+ing_estragole,Estragol,Estragole,Estragole,False,Estragole,fragrance,cool_down,0.001,0.05,fragrance,plant_or_synthetic,True,"Chất thơm mùi ngải giấm, hồi. Có tự nhiên trong tinh dầu húng quế, ngải giấm, hồi.",src_cosing
+ing_methyl_eugenol,Methyl eugenol,Methyl eugenol,Methyl Eugenol,False,Methyl Eugenol,fragrance,cool_down,0.0001,0.0002,fragrance,plant_or_synthetic,True,"Chất thơm mùi đinh hương (bị giới hạn). Có tự nhiên trong tinh dầu hoa hồng, húng quế, nguyệt quế.",src_cosing

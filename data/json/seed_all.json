@@ -96019,6 +96019,1631 @@
       "status": "approved",
       "origin": "plant",
       "is_vegan": true
+    },
+    {
+      "id": "ing_undecanal",
+      "name_vi": "Undecanal",
+      "name_en": "Undecanal",
+      "inci_name": "Undecanal",
+      "is_blend": false,
+      "inci_components": [
+        "Undecanal"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.05
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Aldehyd C-11 mùi sạch, sáp, hoa. Dùng vết trong hương xà phòng, hương aldehyd.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_gamma_nonalactone",
+      "name_vi": "Gamma-nonalacton",
+      "name_en": "gamma-Nonalactone",
+      "inci_name": "Gamma-Nonalactone",
+      "is_blend": false,
+      "inci_components": [
+        "Gamma-Nonalactone"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Lacton mùi dừa, kem.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_gamma_undecalactone",
+      "name_vi": "Gamma-undecalacton",
+      "name_en": "gamma-Undecalactone",
+      "inci_name": "Gamma-Undecalactone",
+      "is_blend": false,
+      "inci_components": [
+        "Gamma-Undecalactone"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Lacton mùi đào. Còn gọi aldehyd C-14.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_gamma_octalactone",
+      "name_vi": "Gamma-octalacton",
+      "name_en": "gamma-Octalactone",
+      "inci_name": "Gamma-Octalactone",
+      "is_blend": false,
+      "inci_components": [
+        "Gamma-Octalactone"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Lacton mùi dừa, thảo mộc.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_gamma_hexalactone",
+      "name_vi": "Gamma-hexalacton",
+      "name_en": "gamma-Hexalactone",
+      "inci_name": "Gamma-Hexalactone",
+      "is_blend": false,
+      "inci_components": [
+        "Gamma-Hexalactone"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Lacton mùi ngọt, thảo mộc, coumarin nhẹ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_gamma_dodecalactone",
+      "name_vi": "Gamma-dodecalacton",
+      "name_en": "gamma-Dodecalactone",
+      "inci_name": "Gamma-Dodecalactone",
+      "is_blend": false,
+      "inci_components": [
+        "Gamma-Dodecalactone"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Lacton mùi đào, bơ sữa.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_delta_dodecalactone",
+      "name_vi": "Delta-dodecalacton",
+      "name_en": "delta-Dodecalactone",
+      "inci_name": "Delta-Dodecalactone",
+      "is_blend": false,
+      "inci_components": [
+        "Delta-Dodecalactone"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Lacton mùi kem, bơ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_raspberry_ketone",
+      "name_vi": "Raspberry keton",
+      "name_en": "Raspberry ketone",
+      "inci_name": "Raspberry Ketone",
+      "is_blend": false,
+      "inci_components": [
+        "Raspberry Ketone"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Chất thơm mùi mâm xôi.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cis_3_hexenyl_acetate",
+      "name_vi": "Cis-3-hexenyl acetat",
+      "name_en": "cis-3-Hexenyl acetate",
+      "inci_name": "Cis-3-Hexenyl Acetate",
+      "is_blend": false,
+      "inci_components": [
+        "Cis-3-Hexenyl Acetate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Este mùi lá xanh, chuối non.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cis_3_hexenyl_salicylate",
+      "name_vi": "Cis-3-hexenyl salicylat",
+      "name_en": "cis-3-Hexenyl salicylate",
+      "inci_name": "Cis-3-Hexenyl Salicylate",
+      "is_blend": false,
+      "inci_components": [
+        "Cis-3-Hexenyl Salicylate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Salicylat mùi xanh, hoa.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_isoamyl_salicylate",
+      "name_vi": "Isoamyl salicylat",
+      "name_en": "Isoamyl salicylate",
+      "inci_name": "Isoamyl Salicylate",
+      "is_blend": false,
+      "inci_components": [
+        "Isoamyl Salicylate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Salicylat mùi hoa, cỏ ba lá.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_phenethyl_acetate",
+      "name_vi": "Phenethyl acetat",
+      "name_en": "Phenethyl acetate",
+      "inci_name": "Phenethyl Acetate",
+      "is_blend": false,
+      "inci_components": [
+        "Phenethyl Acetate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Este mùi hoa hồng, mật ong.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_phenethyl_phenylacetate",
+      "name_vi": "Phenethyl phenylacetat",
+      "name_en": "Phenethyl phenylacetate",
+      "inci_name": "Phenethyl Phenylacetate",
+      "is_blend": false,
+      "inci_components": [
+        "Phenethyl Phenylacetate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Este mùi mật ong, hồng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_styrallyl_acetate",
+      "name_vi": "Styrallyl acetat",
+      "name_en": "Styrallyl acetate",
+      "inci_name": "Styrallyl Acetate",
+      "is_blend": false,
+      "inci_components": [
+        "Styrallyl Acetate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Este mùi dành dành, xanh.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_benzyl_propionate",
+      "name_vi": "Benzyl propionat",
+      "name_en": "Benzyl propionate",
+      "inci_name": "Benzyl Propionate",
+      "is_blend": false,
+      "inci_components": [
+        "Benzyl Propionate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.3
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Este mùi hoa nhài, trái cây.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ethyl_phenylacetate",
+      "name_vi": "Ethyl phenylacetat",
+      "name_en": "Ethyl phenylacetate",
+      "inci_name": "Ethyl Phenylacetate",
+      "is_blend": false,
+      "inci_components": [
+        "Ethyl Phenylacetate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Este mùi mật ong ngọt.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_methyl_anisate",
+      "name_vi": "Methyl anisat",
+      "name_en": "Methyl anisate",
+      "inci_name": "Methyl Anisate",
+      "is_blend": false,
+      "inci_components": [
+        "Methyl Anisate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Este mùi hồi, hoa.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_prenyl_acetate",
+      "name_vi": "Prenyl acetat",
+      "name_en": "Prenyl acetate",
+      "inci_name": "Prenyl Acetate",
+      "is_blend": false,
+      "inci_components": [
+        "Prenyl Acetate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Este mùi trái cây xanh.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hexyl_acetate",
+      "name_vi": "Hexyl acetat",
+      "name_en": "Hexyl acetate",
+      "inci_name": "Hexyl Acetate",
+      "is_blend": false,
+      "inci_components": [
+        "Hexyl Acetate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Este mùi lê, táo.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_isoamyl_butyrate",
+      "name_vi": "Isoamyl butyrat",
+      "name_en": "Isoamyl butyrate",
+      "inci_name": "Isoamyl Butyrate",
+      "is_blend": false,
+      "inci_components": [
+        "Isoamyl Butyrate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Este mùi trái cây chín.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_terpinyl_acetate",
+      "name_vi": "Terpinyl acetat",
+      "name_en": "Terpinyl acetate",
+      "inci_name": "Terpinyl Acetate",
+      "is_blend": false,
+      "inci_components": [
+        "Terpinyl Acetate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Este mùi cam bergamot, oải hương.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_bornyl_acetate",
+      "name_vi": "Bornyl acetat",
+      "name_en": "Bornyl acetate",
+      "inci_name": "Bornyl Acetate",
+      "is_blend": false,
+      "inci_components": [
+        "Bornyl Acetate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Este mùi kim thông, long não.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_isobornyl_acetate",
+      "name_vi": "Isobornyl acetat",
+      "name_en": "Isobornyl acetate",
+      "inci_name": "Isobornyl Acetate",
+      "is_blend": false,
+      "inci_components": [
+        "Isobornyl Acetate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Este mùi kim thông.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_geranyl_formate",
+      "name_vi": "Geranyl format",
+      "name_en": "Geranyl formate",
+      "inci_name": "Geranyl Formate",
+      "is_blend": false,
+      "inci_components": [
+        "Geranyl Formate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Este mùi hồng, lá xanh.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_geranyl_propionate",
+      "name_vi": "Geranyl propionat",
+      "name_en": "Geranyl propionate",
+      "inci_name": "Geranyl Propionate",
+      "is_blend": false,
+      "inci_components": [
+        "Geranyl Propionate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Este mùi hồng trái cây.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_citronellyl_formate",
+      "name_vi": "Citronellyl format",
+      "name_en": "Citronellyl formate",
+      "inci_name": "Citronellyl Formate",
+      "is_blend": false,
+      "inci_components": [
+        "Citronellyl Formate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Este mùi hồng, lá.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_citronellyl_propionate",
+      "name_vi": "Citronellyl propionat",
+      "name_en": "Citronellyl propionate",
+      "inci_name": "Citronellyl Propionate",
+      "is_blend": false,
+      "inci_components": [
+        "Citronellyl Propionate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Este mùi hồng, trái cây.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_linalyl_propionate",
+      "name_vi": "Linalyl propionat",
+      "name_en": "Linalyl propionate",
+      "inci_name": "Linalyl Propionate",
+      "is_blend": false,
+      "inci_components": [
+        "Linalyl Propionate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.3
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Este mùi cam bergamot, oải hương.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cis_jasmone",
+      "name_vi": "Cis-jasmon",
+      "name_en": "cis-Jasmone",
+      "inci_name": "Cis-Jasmone",
+      "is_blend": false,
+      "inci_components": [
+        "Cis-Jasmone"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.1
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Keton mùi hoa nhài tự nhiên.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_methyl_jasmonate",
+      "name_vi": "Methyl jasmonat",
+      "name_en": "Methyl jasmonate",
+      "inci_name": "Methyl Jasmonate",
+      "is_blend": false,
+      "inci_components": [
+        "Methyl Jasmonate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Este mùi nhài.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_menthone",
+      "name_vi": "Menthon",
+      "name_en": "Menthone",
+      "inci_name": "Menthone",
+      "is_blend": false,
+      "inci_components": [
+        "Menthone"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Keton mùi bạc hà.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_isopulegol",
+      "name_vi": "Isopulegol",
+      "name_en": "Isopulegol",
+      "inci_name": "Isopulegol",
+      "is_blend": false,
+      "inci_components": [
+        "Isopulegol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Chất thơm bạc hà, tạo mát nhẹ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_fenchone",
+      "name_vi": "Fenchon",
+      "name_en": "Fenchone",
+      "inci_name": "Fenchone",
+      "is_blend": false,
+      "inci_components": [
+        "Fenchone"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Keton mùi long não, thì là.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_camphene",
+      "name_vi": "Camphen",
+      "name_en": "Camphene",
+      "inci_name": "Camphene",
+      "is_blend": false,
+      "inci_components": [
+        "Camphene"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.3
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Terpen mùi long não, thông.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_myrcene",
+      "name_vi": "Myrcen",
+      "name_en": "Myrcene",
+      "inci_name": "Myrcene",
+      "is_blend": false,
+      "inci_components": [
+        "Myrcene"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.3
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Terpen mùi nhựa, cỏ. Có trong tinh dầu hoa bia, chanh sả.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ocimene",
+      "name_vi": "Ocimen",
+      "name_en": "Ocimene",
+      "inci_name": "Ocimene",
+      "is_blend": false,
+      "inci_components": [
+        "Ocimene"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.3
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Terpen mùi xanh, hoa.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sabinene",
+      "name_vi": "Sabinen",
+      "name_en": "Sabinene",
+      "inci_name": "Sabinene",
+      "is_blend": false,
+      "inci_components": [
+        "Sabinene"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.3
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Terpen mùi gỗ, cay.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_p_cymene",
+      "name_vi": "p-Cymen",
+      "name_en": "p-Cymene",
+      "inci_name": "p-Cymene",
+      "is_blend": false,
+      "inci_components": [
+        "p-Cymene"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.3
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Terpen thơm mùi cam quýt, gỗ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_bisabolene",
+      "name_vi": "Bisabolen",
+      "name_en": "Bisabolene",
+      "inci_name": "Bisabolene",
+      "is_blend": false,
+      "inci_components": [
+        "Bisabolene"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.3
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Sesquiterpen mùi nhựa thơm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_humulene",
+      "name_vi": "Humulen",
+      "name_en": "Humulene",
+      "inci_name": "Humulene",
+      "is_blend": false,
+      "inci_components": [
+        "Humulene"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.3
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Sesquiterpen mùi gỗ, hoa bia.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_caryophyllene_oxide",
+      "name_vi": "Caryophyllen oxid",
+      "name_en": "Caryophyllene oxide",
+      "inci_name": "Caryophyllene Oxide",
+      "is_blend": false,
+      "inci_components": [
+        "Caryophyllene Oxide"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.3
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Mùi gỗ, gia vị.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_nootkatone",
+      "name_vi": "Nootkaton",
+      "name_en": "Nootkatone",
+      "inci_name": "Nootkatone",
+      "is_blend": false,
+      "inci_components": [
+        "Nootkatone"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Keton mùi bưởi.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_valencene",
+      "name_vi": "Valencen",
+      "name_en": "Valencene",
+      "inci_name": "Valencene",
+      "is_blend": false,
+      "inci_components": [
+        "Valencene"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Sesquiterpen mùi cam ngọt, gỗ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cedrol",
+      "name_vi": "Cedrol",
+      "name_en": "Cedrol",
+      "inci_name": "Cedrol",
+      "is_blend": false,
+      "inci_components": [
+        "Cedrol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 1.0
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Rượu sesquiterpen mùi gỗ tuyết tùng. Giữ hương lâu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_methyl_cedryl_ketone",
+      "name_vi": "Methyl cedryl keton",
+      "name_en": "Methyl cedryl ketone",
+      "inci_name": "Methyl Cedryl Ketone",
+      "is_blend": false,
+      "inci_components": [
+        "Methyl Cedryl Ketone"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 1.0
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Chất thơm gỗ, hổ phách.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_guaiyl_acetate",
+      "name_vi": "Guaiyl acetat",
+      "name_en": "Guaiyl acetate",
+      "inci_name": "Guaiyl Acetate",
+      "is_blend": false,
+      "inci_components": [
+        "Guaiyl Acetate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 1.0
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Este gỗ, khói, hoa hồng trà.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_patchouli_alcohol",
+      "name_vi": "Patchoulol",
+      "name_en": "Patchouli alcohol",
+      "inci_name": "Patchouli Alcohol",
+      "is_blend": false,
+      "inci_components": [
+        "Patchouli Alcohol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 1.0
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Rượu sesquiterpen mùi hoắc hương. Thành phần chính của tinh dầu hoắc hương.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tetrahydromyrcenol",
+      "name_vi": "Tetrahydromyrcenol",
+      "name_en": "Tetrahydromyrcenol",
+      "inci_name": "Tetrahydromyrcenol",
+      "is_blend": false,
+      "inci_components": [
+        "Tetrahydromyrcenol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 1.0
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Chất thơm mùi cam quýt, tươi. Bền trong xà phòng, nước giặt.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_rhodinol",
+      "name_vi": "Rhodinol",
+      "name_en": "Rhodinol",
+      "inci_name": "Rhodinol",
+      "is_blend": false,
+      "inci_components": [
+        "Rhodinol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance",
+        "citronellol"
+      ],
+      "notes": "Rượu terpen mùi hoa hồng. Phân đoạn giàu citronellol từ tinh dầu phong lữ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_citronellal",
+      "name_vi": "Citronellal",
+      "name_en": "Citronellal",
+      "inci_name": "Citronellal",
+      "is_blend": false,
+      "inci_components": [
+        "Citronellal"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Aldehyd mùi sả chanh. Thành phần chính tinh dầu sả Java, bạch đàn chanh.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_phenylacetaldehyde",
+      "name_vi": "Phenylacetaldehyd",
+      "name_en": "Phenylacetaldehyde",
+      "inci_name": "Phenylacetaldehyde",
+      "is_blend": false,
+      "inci_components": [
+        "Phenylacetaldehyde"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.02
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Aldehyd mùi lục bình, hoa.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cinnamic_acid",
+      "name_vi": "Axit cinnamic",
+      "name_en": "Cinnamic acid",
+      "inci_name": "Cinnamic Acid",
+      "is_blend": false,
+      "inci_components": [
+        "Cinnamic Acid"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Axit thơm nhẹ, cố định hương.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_carvacrol",
+      "name_vi": "Carvacrol",
+      "name_en": "Carvacrol",
+      "inci_name": "Carvacrol",
+      "is_blend": false,
+      "inci_components": [
+        "Carvacrol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Phenol mùi kinh giới, kháng khuẩn. Thành phần chính tinh dầu oregano.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_guaiacol",
+      "name_vi": "Guaiacol",
+      "name_en": "Guaiacol",
+      "inci_name": "Guaiacol",
+      "is_blend": false,
+      "inci_components": [
+        "Guaiacol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.05
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Phenol mùi khói.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_skatole",
+      "name_vi": "Skatol",
+      "name_en": "Skatole",
+      "inci_name": "Skatole",
+      "is_blend": false,
+      "inci_components": [
+        "Skatole"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 1e-05,
+        "max": 0.001
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Chất thơm động vật (hoa nhài, cầy hương). Chỉ dùng vết.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_diphenyl_oxide",
+      "name_vi": "Diphenyl oxid",
+      "name_en": "Diphenyl oxide",
+      "inci_name": "Diphenyl Oxide",
+      "is_blend": false,
+      "inci_components": [
+        "Diphenyl Oxide"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Chất thơm mùi lá phong lữ, hoa hồng. Bền trong xà phòng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_estragole",
+      "name_vi": "Estragol",
+      "name_en": "Estragole",
+      "inci_name": "Estragole",
+      "is_blend": false,
+      "inci_components": [
+        "Estragole"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.05
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Chất thơm mùi ngải giấm, hồi. Có tự nhiên trong tinh dầu húng quế, ngải giấm, hồi.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_methyl_eugenol",
+      "name_vi": "Methyl eugenol",
+      "name_en": "Methyl eugenol",
+      "inci_name": "Methyl Eugenol",
+      "is_blend": false,
+      "inci_components": [
+        "Methyl Eugenol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.0001,
+        "max": 0.0002
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Chất thơm mùi đinh hương (bị giới hạn). Có tự nhiên trong tinh dầu hoa hồng, húng quế, nguyệt quế.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
     }
   ],
   "regulatory_limits": [
@@ -119684,6 +121309,125 @@
       "severity": "info",
       "category": "preservation",
       "text_vi": "Polylysin chủ yếu diệt vi khuẩn, yếu với nấm men và nấm mốc; không dùng làm chất bảo quản duy nhất.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_methyl_eugenol",
+      "scope": "ingredient",
+      "target_id": "ing_methyl_eugenol",
+      "severity": "danger",
+      "category": "legal",
+      "text_vi": "Methyl eugenol bị EU giới hạn (Phụ lục III/102) vì nghi gây ung thư: tối đa 0,01% trong nước hoa, 0,004% eau de toilette, 0,002% kem thơm, 0,001% sản phẩm rửa trôi và 0,0002% sản phẩm lưu trên da khác. Giới hạn áp cho cả lượng có sẵn trong tinh dầu.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_estragole",
+      "scope": "ingredient",
+      "target_id": "ing_estragole",
+      "severity": "warning",
+      "category": "dosage",
+      "text_vi": "Estragol bị đánh giá là chất gây độc gen, gây ung thư trên động vật; IFRA hạn chế. Giữ thấp, tránh dùng cho trẻ em và tính cả lượng có trong tinh dầu húng quế, ngải giấm, hồi.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_phenylacetaldehyde",
+      "scope": "ingredient",
+      "target_id": "ing_phenylacetaldehyde",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Phenylacetaldehyd là chất gây mẫn cảm da, bị IFRA giới hạn; dùng liều rất thấp.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_citronellal",
+      "scope": "ingredient",
+      "target_id": "ing_citronellal",
+      "severity": "info",
+      "category": "allergy",
+      "text_vi": "Citronellal có thể gây mẫn cảm da, bị IFRA giới hạn; tính cả lượng từ tinh dầu sả Java và bạch đàn chanh.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_myrcene",
+      "scope": "ingredient",
+      "target_id": "ing_myrcene",
+      "severity": "warning",
+      "category": "storage",
+      "text_vi": "Terpen như myrcen, ocimen, camphen dễ oxy hoá thành chất gây dị ứng. Bảo quản kín, mát, thêm chất chống oxy hoá. IARC xếp beta-myrcen nhóm 2B (có thể gây ung thư) khi uống liều cao.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_carvacrol",
+      "scope": "ingredient",
+      "target_id": "ing_carvacrol",
+      "severity": "info",
+      "category": "dosage",
+      "text_vi": "Carvacrol nguyên chất gây kích ứng, bỏng da; luôn pha loãng và giữ liều thấp.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_skatole",
+      "scope": "ingredient",
+      "target_id": "ing_skatole",
+      "severity": "info",
+      "category": "usage",
+      "text_vi": "Skatol có mùi phân ở nồng độ cao; chỉ dùng vết (pha sẵn dung dịch 1% hoặc 0,1%) để tạo nét hoa trắng.",
       "source_ids": [
         "src_opencosmetic_editorial"
       ],
