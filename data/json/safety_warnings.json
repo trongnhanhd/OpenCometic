@@ -9545,5 +9545,281 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_cyclopentasiloxane",
+    "scope": "ingredient",
+    "target_id": "ing_cyclopentasiloxane",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Cyclopentasiloxane (D5): EU (REACH, Quy định 2024/1328) hạn chế dưới 0,1% trong mỹ phẩm từ 6/6/2026; nên thay bằng silicone, hydrocarbon bay hơi khác.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cyclohexasiloxane",
+    "scope": "ingredient",
+    "target_id": "ing_cyclohexasiloxane",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Cyclohexasiloxane (D6): EU (REACH, Quy định 2024/1328) hạn chế dưới 0,1% trong mỹ phẩm từ 6/6/2026.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hydroxypropyl_methacrylate",
+    "scope": "ingredient",
+    "target_id": "ing_hydroxypropyl_methacrylate",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "HPMA: monome gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_lanolin_alcohol",
+    "scope": "ingredient",
+    "target_id": "ing_lanolin_alcohol",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "Rượu lanolin: gây dị ứng tiếp xúc ở một số người; thử trên vùng da nhỏ.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_arnica_montana_flower_extract",
+    "scope": "ingredient",
+    "target_id": "ing_arnica_montana_flower_extract",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Chiết xuất arnica: họ Cúc, có helenalin gây dị ứng; không bôi lên vết thương hở.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hydrolyzed_wheat_protein",
+    "scope": "ingredient",
+    "target_id": "ing_hydrolyzed_wheat_protein",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "Protein lúa mì thuỷ phân: người dị ứng lúa mì có thể phản ứng; ghi rõ nguồn gốc trên nhãn.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hydrolyzed_milk_protein",
+    "scope": "ingredient",
+    "target_id": "ing_hydrolyzed_milk_protein",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "Protein sữa thuỷ phân: người dị ứng đạm sữa nên tránh.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_mentha_piperita_oil",
+    "scope": "ingredient",
+    "target_id": "ing_mentha_piperita_oil",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Tinh dầu bạc hà: menthol có thể gây co thắt hô hấp ở trẻ nhỏ; không dùng gần mũi, mặt trẻ dưới 6 tuổi. Phải ghi nhãn khi vượt ngưỡng chất gây dị ứng.",
+    "source_ids": [
+      "src_opencosmetic_editorial",
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_mentha_arvensis_leaf_oil",
+    "scope": "ingredient",
+    "target_id": "ing_mentha_arvensis_leaf_oil",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Tinh dầu bạc hà Á: nhiều menthol; không dùng gần mũi, mặt trẻ nhỏ.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_eucalyptus_globulus_leaf_oil",
+    "scope": "ingredient",
+    "target_id": "ing_eucalyptus_globulus_leaf_oil",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Tinh dầu khuynh diệp: 1,8-cineol có thể gây khó thở ở trẻ nhỏ; không dùng gần mũi, mặt trẻ dưới 6 tuổi.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_citrus_limon_peel_oil",
+    "scope": "ingredient",
+    "target_id": "ing_citrus_limon_peel_oil",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Tinh dầu vỏ chanh ép lạnh: furocoumarin gây bỏng nắng; sản phẩm lưu trên da dùng dưới 2% hoặc dùng loại FCF, chưng cất. Phải ghi nhãn khi vượt ngưỡng chất gây dị ứng.",
+    "source_ids": [
+      "src_opencosmetic_editorial",
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cymbopogon_citratus_leaf_oil",
+    "scope": "ingredient",
+    "target_id": "ing_cymbopogon_citratus_leaf_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu sả chanh: citral 70–85% gây mẫn cảm; sản phẩm lưu trên da dùng dưới 0,7%.",
+    "source_ids": [
+      "src_opencosmetic_editorial",
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cinnamomum_zeylanicum_bark_oil",
+    "scope": "ingredient",
+    "target_id": "ing_cinnamomum_zeylanicum_bark_oil",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Tinh dầu vỏ quế: nhiều cinnamal, gây mẫn cảm mạnh; dùng dưới 0,07%, không dùng cho mặt, niêm mạc.",
+    "source_ids": [
+      "src_opencosmetic_editorial",
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_leuconostoc_radish_root_ferment_filtrate",
+    "scope": "ingredient",
+    "target_id": "ing_leuconostoc_radish_root_ferment_filtrate",
+    "severity": "warning",
+    "category": "preservation",
+    "text_vi": "Dịch lên men củ cải: không phải chất bảo quản được EU phê duyệt, hiệu quả yếu với nấm; không dùng làm chất bảo quản duy nhất, nên thử thách bảo quản.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_linum_usitatissimum_seed_oil",
+    "scope": "ingredient",
+    "target_id": "ing_linum_usitatissimum_seed_oil",
+    "severity": "info",
+    "category": "storage",
+    "text_vi": "Dầu hạt lanh: rất dễ ôi; dùng lượng nhỏ, thêm tocopherol, bảo quản lạnh.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_charcoal_powder",
+    "scope": "ingredient",
+    "target_id": "ing_charcoal_powder",
+    "severity": "info",
+    "category": "handling",
+    "text_vi": "Bột than hoạt tính: bột rất mịn, dễ hít phải; đeo khẩu trang khi cân, trộn.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
