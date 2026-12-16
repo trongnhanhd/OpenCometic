@@ -96,3 +96,10 @@ lim_formic_acid_asean,ing_formic_acid,ASEAN,Annex VI,all,0.5,as_is,1.0,Tính the
 lim_sodium_methylparaben_asean,ing_sodium_methylparaben,ASEAN,Annex VI,all,0.4,as_acid,0.793,"Một ester; tổng các paraben 0,8%.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
 lim_oxybenzone,ing_oxybenzone,EU,Annex VI/4,all,6.0,as_is,1.0,"Sản phẩm mặt, tay, môi (trừ xịt); sản phẩm cơ thể 2,2%; 0,5% khi chỉ để bảo vệ sản phẩm.",src_eu_annex_vi,
 lim_drometrizole_trisiloxane,ing_drometrizole_trisiloxane,EU,Annex VI/16,all,15.0,as_is,1.0,,src_eu_annex_vi,
+lim_benzethonium,ing_benzethonium_chloride,EU,Annex V/53,all,0.1,as_is,1.0,Không dùng cho sản phẩm răng miệng.,src_eu_annex_v,
+lim_calcium_sorbate,ing_calcium_sorbate,EU,Annex V/4,all,0.6,as_acid,0.855,Tính theo axit sorbic.,src_eu_annex_v,
+lim_calcium_propionate,ing_calcium_propionate,EU,Annex V/2,all,2.0,as_acid,0.796,Tính theo axit propionic.,src_eu_annex_v,
+lim_benzethonium_asean,ing_benzethonium_chloride,ASEAN,Annex VI,all,0.1,as_is,1.0,Không dùng cho sản phẩm răng miệng.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_calcium_sorbate_asean,ing_calcium_sorbate,ASEAN,Annex VI,all,0.6,as_acid,0.855,Tính theo axit sorbic.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_calcium_propionate_asean,ing_calcium_propionate,ASEAN,Annex VI,all,2.0,as_acid,0.796,Tính theo axit propionic.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_ecamsule,ing_ecamsule,EU,Annex VI/7,all,10.0,as_is,1.0,Tính theo axit.,src_eu_annex_vi,

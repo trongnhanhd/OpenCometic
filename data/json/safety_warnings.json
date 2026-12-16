@@ -1509,5 +1509,93 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_dihydroxyacetone",
+    "scope": "ingredient",
+    "target_id": "ing_dihydroxyacetone",
+    "severity": "warning",
+    "category": "misconception",
+    "text_vi": "DHA (tự nhuộm da): màu rám tạo ra không chống nắng; vẫn phải dùng kem chống nắng. Dùng 3–10%; dạng xịt phải tránh hít, che mắt và môi.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ecamsule",
+    "scope": "ingredient",
+    "target_id": "ing_ecamsule",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Ecamsule: chất lọc UV theo Phụ lục VI EU (tối đa 10% tính theo axit). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm.",
+    "source_ids": [
+      "src_eu_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_benzethonium",
+    "scope": "ingredient",
+    "target_id": "ing_benzethonium_chloride",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Benzethonium clorua: tối đa 0,1%; không dùng cho sản phẩm răng miệng; tránh mắt.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_calcium_sorbate",
+    "scope": "ingredient",
+    "target_id": "ing_calcium_sorbate",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Canxi sorbat: tối đa 0,6% tính theo axit sorbic; chỉ hiệu quả ở pH dưới 5,5.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_calcium_propionate",
+    "scope": "ingredient",
+    "target_id": "ing_calcium_propionate",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Canxi propionat: tối đa 2% tính theo axit propionic.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]

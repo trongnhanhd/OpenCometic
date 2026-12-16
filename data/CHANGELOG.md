@@ -57,6 +57,24 @@
 - `catalog/inci_catalog.csv`: thêm 15 chất phổ biến tiếp theo (Open Beauty Facts), thứ hạng 2758–2772; tổng 2772 (1756 popular).
 - `catalog/catalog_guides.csv`: thêm 71 hướng dẫn (tổng 1998): muối kẽm tan theo Phụ lục III/24 (sửa đổi (EU) 2026/909, tối đa 1% tính theo Zn), kẽm phenolsulfonat (III/25), nhôm zirconi chống mồ hôi (III/50), flo amin cho răng miệng, amoniac (III/4), amit DEA/DIPA, chiết xuất và nước cất thông/bách/linh sam (chỉ số peroxide dưới 10 mmol/L), cùng chiết xuất, nước cất thực vật và chất phổ biến còn lại. Bỏ qua chất có tên trong Phụ lục II (borat, zirconi dioxit, copolymer styrene/acrylat natri), hương liệu, chất màu, thuốc nhuộm tóc.
 
+## v2.16.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm 5 chất có giới hạn hoặc cảnh báo (tổng 899):
+  - DHA tự nhuộm da, kèm cảnh báo rằng màu rám không chống nắng.
+  - Ecamsule (Phụ lục VI/7: 10% tính theo axit).
+  - Benzethonium clorua (V/53: 0,1%).
+  - Canxi sorbat (V/4: 0,6% tính theo axit sorbic).
+  - Canxi propionat (V/2: 2% tính theo axit propionic).
+- 7 giới hạn mới và 5 cảnh báo, quản trị viên đã duyệt trong migration. Migration `20261221200000_ingredient_library_v36.sql`.
+
+## v2.15.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm 41 nguyên liệu (tổng 894):
+  - Hoạt chất: asiaticoside, axit oleanolic, undecylenoyl glycine, niacin.
+  - Sáp tổng hợp và sáp ester; nhũ hoá polyglyceryl không PEG.
+  - Đường giữ ẩm (mannose, nước ép yacon), sphingolipid, glycolipid.
+  - Chiết xuất hoa tầm xuân, chanh dây, tảo bẹ Laminaria.
+  - Chất xử lý bề mặt bột màu, silicone bay hơi nhẹ.
+- Hướng dẫn dùng chuyển từ `catalog/catalog_guides.csv` (còn 1187 sau cả hai đợt). Migration `20261221100000_ingredient_library_v35.sql`.
+
 ## v2.14.0 – 2026-12-16
 - Thư viện nguyên liệu: thêm 6 chất có giới hạn (tổng 853):
   - Natri metabisulfit (Phụ lục V/9, tối đa 0,2% tính theo SO2).

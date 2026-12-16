@@ -1439,6 +1439,52 @@ for _i, _s in zip(V23, [['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], 
     _i['source_ids'] = _s
 ingredients += V23
 ING.update({i["id"]: i for i in V23})
+# v2.4: hoạt chất, sáp tổng hợp, nhũ hoá polyglyceryl, đường giữ ẩm, chiết xuất, chất xử lý bột.
+V24 = [
+    v13('ing_asiaticoside', 'Asiaticoside (hoạt chất rau má)', 'Asiaticoside', 'Asiaticoside', ['active'], 'water', 0.05, 0.5, 'plant', notes='Hoạt chất tinh khiết từ rau má: làm dịu, hỗ trợ phục hồi; hoà tan trong glycol trước.'),
+    v13('ing_c20_40_alkyl_stearate', 'C20-40 alkyl stearat', 'C20-40 alkyl stearate', 'C20-40 Alkyl Stearate', ['wax'], 'oil', 1, 10, 'synthetic', notes='Sáp tổng hợp tạo cấu trúc cho son, mascara.'),
+    v13('ing_glycolipids', 'Glycolipid', 'Glycolipids', 'Glycolipids', ['emollient', 'humectant'], 'water', 0.1, 2, 'plant_or_synthetic', notes='Lipid gắn đường hỗ trợ giữ ẩm và hàng rào da.'),
+    v13('ing_laureth_9', 'Laureth-9 (polidocanol)', 'Laureth-9', 'Laureth-9', ['emulsifier', 'active'], 'water', 0.5, 3, 'synthetic', notes='Chất nhũ hoá có tác dụng giảm ngứa (polidocanol) trong kem dịu da.'),
+    v13('ing_oleanolic_acid', 'Axit oleanolic', 'Oleanolic acid', 'Oleanolic Acid', ['active'], 'oil', 0.05, 0.5, 'plant', notes='Triterpen từ lá ô liu, quảng bá hỗ trợ giảm dầu; tan kém, cần dung môi.'),
+    v13('ing_peg4_dilaurate', 'PEG-4 dilaurat', 'PEG-4 dilaurate', 'PEG-4 Dilaurate', ['emulsifier'], 'oil', 0.5, 3, 'synthetic', notes='Chất nhũ hoá HLB thấp, làm mềm.'),
+    v13('ing_stearyl_stearate', 'Stearyl stearat', 'Stearyl stearate', 'Stearyl Stearate', ['wax', 'emollient'], 'oil', 1, 5, 'plant_derived_modified', notes='Sáp ester làm mềm, tạo cấu trúc mịn.'),
+    v13('ing_sucrose_tetrastearate_triacetate', 'Sucrose tetrastearat triacetat', 'Sucrose tetrastearate triacetate', 'Sucrose Tetrastearate Triacetate', ['emollient'], 'oil', 0.5, 3, 'plant_derived_modified', notes='Ester đường làm mềm, ổn định son.'),
+    v13('ing_triacontanyl_pvp', 'Triacontanyl PVP', 'Triacontanyl PVP', 'Triacontanyl PVP', ['thickener'], 'oil', 0.5, 2, 'synthetic', notes='Polymer tạo màng chống nước cho kem chống nắng, mascara.'),
+    v13('ing_tributyl_citrate', 'Tributyl citrat', 'Tributyl citrate', 'Tributyl Citrate', ['solvent'], 'oil', 1, 10, 'synthetic', notes='Chất hoá dẻo cho sơn móng, dung môi.'),
+    v13('ing_glyceryl_dibehenate', 'Glyceryl dibehenat', 'Glyceryl dibehenate', 'Glyceryl Dibehenate', ['thickener'], 'oil', 1, 5, 'plant_derived_modified', notes='Làm đặc pha dầu, tạo gel dầu (thường kèm tribehenin).'),
+    v13('ing_olive_oil_peg7_esters', 'Dầu ô liu tan nước (PEG-7 ester)', 'Olive oil PEG-7 esters', 'Olive Oil PEG-7 Esters', ['emollient', 'emulsifier'], 'water', 1, 5, 'plant_derived_modified', notes='Bù lipid cho sữa tắm, dầu gội; tan trong nước.'),
+    v13('ing_peg20_glyceryl_triisostearate', 'PEG-20 glyceryl triisostearat', 'PEG-20 glyceryl triisostearate', 'PEG-20 Glyceryl Triisostearate', ['emulsifier'], 'oil', 5, 20, 'synthetic', notes='Chất nhũ hoá cho dầu tẩy trang, giúp dầu tan đi khi gặp nước.'),
+    v13('ing_peg40', 'PEG-40', 'PEG-40', 'PEG-40', ['humectant', 'thickener'], 'water', 1, 5, 'synthetic', notes='Polyethylene glycol, giữ ẩm, làm đặc nhẹ.'),
+    v13('ing_pg10_caprylate', 'Polyglyceryl-10 caprylat', 'Polyglyceryl-10 caprylate', 'Polyglyceryl-10 Caprylate', ['emulsifier'], 'cool_down', 1, 5, 'plant_derived_modified', notes='Chất hoà tan không PEG.'),
+    v13('ing_pg2_diisostearate', 'Polyglyceryl-2 diisostearat', 'Polyglyceryl-2 diisostearate', 'Polyglyceryl-2 Diisostearate', ['emulsifier'], 'oil', 1, 4, 'plant_derived_modified', notes='Nhũ hoá W/O không PEG.'),
+    v13('ing_rosa_canina_flower_extract', 'Chiết xuất hoa tầm xuân', 'Dog rose flower extract', 'Rosa Canina Flower Extract', ['botanical_extract'], 'water', 0.1, 3, 'plant', notes='Chiết xuất hoa tầm xuân chống oxy hoá, làm dịu.'),
+    v13('ing_trideceth_7', 'Trideceth-7', 'Trideceth-7', 'Trideceth-7', ['emulsifier'], 'water', 0.5, 5, 'synthetic', notes='Chất nhũ hoá, làm ướt.'),
+    v13('ing_methyl_cyclohexylpentanol', '2-Methyl 5-cyclohexylpentanol', '2-Methyl 5-cyclohexylpentanol', '2-Methyl 5-Cyclohexylpentanol', ['preservative_booster', 'fragrance'], 'cool_down', 0.1, 0.5, 'synthetic', notes='Chất khử mùi kháng khuẩn nhẹ cho lăn khử mùi.'),
+    v13('ing_bis_cetearyl_amodimethicone', 'Bis-cetearyl amodimethicone', 'Bis-cetearyl amodimethicone', 'Bis-Cetearyl Amodimethicone', ['conditioning'], 'oil', 0.5, 2, 'synthetic', notes='Silicone amino dưỡng tóc, bám vùng hư tổn.'),
+    v13('ing_butyloctanol', 'Butyloctanol', 'Butyloctanol', 'Butyloctanol', ['solvent', 'emollient'], 'oil', 1, 5, 'synthetic', notes='Rượu béo nhánh lỏng, dung môi, làm mềm.'),
+    v13('ing_dilauryl_thiodipropionate', 'Dilauryl thiodipropionat', 'Dilauryl thiodipropionate', 'Dilauryl Thiodipropionate', ['antioxidant'], 'oil', 0.05, 0.5, 'synthetic', notes='Chất chống oxy hoá phụ cho pha dầu, phối tocopherol.'),
+    v13('ing_ethyl_vanillin', 'Ethyl vanillin', 'Ethyl vanillin', 'Ethyl Vanillin', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Hương vani mạnh hơn vanillin; dùng cho son dưỡng, sản phẩm có vị.'),
+    v13('ing_hydrolyzed_corn_starch_octenylsuccinate', 'Tinh bột ngô biến tính thấm hút', 'Hydrolyzed corn starch octenylsuccinate', 'Hydrolyzed Corn Starch Octenylsuccinate', ['thickener'], 'solid', 1, 5, 'plant_derived_modified', notes='Tinh bột biến tính thấm dầu, cho cảm giác khô mịn.'),
+    v13('ing_laminaria_ochroleuca_extract', 'Chiết xuất tảo bẹ Laminaria', 'Laminaria ochroleuca extract', 'Laminaria Ochroleuca Extract', ['botanical_extract'], 'water', 0.1, 3, 'plant', notes='Tảo bẹ, quảng bá bảo vệ da khỏi ánh sáng xanh.'),
+    v13('ing_magnesium_myristate', 'Magie myristat', 'Magnesium myristate', 'Magnesium Myristate', ['thickener'], 'solid', 1, 10, 'plant_derived_modified', notes='Tăng bám, kết dính cho phấn nén.'),
+    v13('ing_mannose', 'Mannose', 'Mannose', 'Mannose', ['humectant'], 'water', 0.1, 2, 'plant', notes='Đường đơn giữ ẩm.'),
+    v13('ing_myristyl_glucoside', 'Myristyl glucosid', 'Myristyl glucoside', 'Myristyl Glucoside', ['emulsifier'], 'oil', 1, 4, 'plant_derived_modified', notes='Nhũ hoá gốc đường (phối myristyl alcohol, Montanov 14).'),
+    v13('ing_passiflora_fruit_extract', 'Chiết xuất quả chanh dây', 'Passion fruit extract', 'Passiflora Incarnata Fruit Extract', ['botanical_extract'], 'water', 0.1, 3, 'plant', notes='Chiết xuất trái cây giữ ẩm.'),
+    v13('ing_pg3_stearate', 'Polyglyceryl-3 stearat', 'Polyglyceryl-3 stearate', 'Polyglyceryl-3 Stearate', ['emulsifier'], 'oil', 1, 4, 'plant_derived_modified', notes='Nhũ hoá O/W không PEG.'),
+    v13('ing_yacon_juice', 'Nước ép củ yacon', 'Yacon root juice', 'Polymnia Sonchifolia Root Juice', ['humectant', 'botanical_extract'], 'water', 0.5, 5, 'plant', notes='Giàu fructooligosaccharide giữ ẩm; dễ hỏng, cần bảo quản tốt.'),
+    v13('ing_sodium_glycolate', 'Natri glycolat', 'Sodium glycolate', 'Sodium Glycolate', ['ph_adjuster'], 'water', 0.1, 2, 'synthetic', notes='Muối của axit glycolic; đệm pH sản phẩm AHA, giảm cay rát.'),
+    v13('ing_sphingolipids', 'Sphingolipid', 'Sphingolipids', 'Sphingolipids', ['emollient'], 'oil', 0.1, 1, 'plant_or_synthetic', notes='Lipid hàng rào da, họ hàng ceramide.'),
+    v13('ing_trisiloxane', 'Trisiloxane', 'Trisiloxane', 'Trisiloxane', ['emollient', 'solvent'], 'oil', 1, 20, 'synthetic', notes='Silicone bay hơi nhẹ, khô nhanh.'),
+    v13('ing_undecylenoyl_glycine', 'Undecylenoyl glycine', 'Undecylenoyl glycine', 'Undecylenoyl Glycine', ['active'], 'water', 0.5, 2, 'plant_derived_modified', notes='Kháng khuẩn, hỗ trợ trị gàu và giảm mụn; cần trung hoà để tan.'),
+    v13('ing_acetylated_lanolin_alcohol', 'Rượu lanolin acetyl hoá', 'Acetylated lanolin alcohol', 'Acetylated Lanolin Alcohol', ['emollient'], 'oil', 1, 10, 'animal', notes='Dẫn xuất lanolin làm mềm, ít dính.', allergens=['lanolin']),
+    v13('ing_hydrolyzed_glycosaminoglycans', 'Glycosaminoglycan thuỷ phân', 'Hydrolyzed glycosaminoglycans', 'Hydrolyzed Glycosaminoglycans', ['humectant'], 'water', 0.5, 3, 'animal', notes='Giữ ẩm giống HA; thường nguồn động vật.'),
+    v13('ing_hydroxypropylammonium_gluconate', 'Hydroxypropylammonium gluconat', 'Hydroxypropylammonium gluconate', 'Hydroxypropylammonium Gluconate', ['humectant', 'conditioning'], 'water', 0.5, 3, 'synthetic', notes='Chất giữ ẩm, dưỡng tóc.'),
+    v13('ing_isopropyl_titanium_triisostearate', 'Isopropyl titan triisostearat', 'Isopropyl titanium triisostearate', 'Isopropyl Titanium Triisostearate', ['thickener'], 'oil', 0.1, 1, 'synthetic', notes='Xử lý bề mặt bột màu, giúp phân tán đều trong dầu.'),
+    v13('ing_niacin', 'Niacin (axit nicotinic)', 'Niacin', 'Niacin', ['active'], 'water', 0.01, 0.1, 'synthetic', notes='Dạng axit của vitamin B3: gây đỏ, nóng da (giãn mạch) ngay ở nồng độ thấp; khác niacinamide.'),
+    v13('ing_poloxamer_338', 'Poloxamer 338', 'Poloxamer 338', 'Poloxamer 338', ['surfactant', 'thickener'], 'water', 1, 10, 'synthetic', notes='Chất hoạt động bề mặt không ion, tạo gel.'),
+]
+ingredients += V24
+ING.update({i["id"]: i for i in V24})
 warnings += [
     w("wrn_i_sodium_metabisulfite", "ingredient", "ing_sodium_metabisulfite", "warning", "allergy",
       "Natri metabisulfit: tối đa 0,2% tính theo SO2 (khoảng 0,3%); có thể gây phản ứng ở người hen nhạy sulfit.", ["src_eu_annex_v", "src_asean_annex_vi"]),
@@ -1456,6 +1502,33 @@ warnings += [
       "Drometrizole trisiloxane: chất lọc UV theo Phụ lục VI EU (tối đa 15%). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm.",
       ["src_eu_annex_vi"]),
 ]
+# v2.5: chất tự nhuộm da DHA (cảnh báo), chất bảo quản Phụ lục V, chất lọc UVA tan nước (Phụ lục VI).
+V25 = [
+    v13('ing_dihydroxyacetone', 'DHA (dihydroxyacetone, tự nhuộm da)', 'Dihydroxyacetone', 'Dihydroxyacetone', ['active'], 'cool_down', 3, 10, 'fermented', notes='Phản ứng với keratin tạo màu rám sau 2–6 giờ; giữ pH 3–5, tránh kim loại và amin. SCCS đánh giá an toàn đến 10% (kem), 14% (xịt chuyên nghiệp phải tránh hít). Màu tự nhuộm không chống nắng.'),
+    v13('ing_ecamsule', 'Ecamsule (Mexoryl SX, lọc UVA tan nước)', 'Ecamsule', 'Terephthalylidene Dicamphor Sulfonic Acid', ['active'], 'water', 1, 10, 'synthetic', notes='Phụ lục VI/7 EU: tối đa 10% tính theo axit. Phải trung hoà (TEA, arginine) để tan trong nước.'),
+    v13('ing_benzethonium_chloride', 'Benzethonium clorua', 'Benzethonium chloride', 'Benzethonium Chloride', ['preservative'], 'water', 0.05, 0.1, 'synthetic', notes='Chất bảo quản Phụ lục V/53: tối đa 0,1%; không dùng cho sản phẩm răng miệng. Gây cay mắt; kỵ chất hoạt động bề mặt anion.'),
+    v13('ing_calcium_sorbate', 'Canxi sorbat', 'Calcium sorbate', 'Calcium Sorbate', ['preservative'], 'water', 0.1, 0.6, 'synthetic', notes='Chất bảo quản Phụ lục V/4: tối đa 0,6% tính theo axit sorbic; chỉ hiệu quả ở pH dưới 5,5.'),
+    v13('ing_calcium_propionate', 'Canxi propionat', 'Calcium propionate', 'Calcium Propionate', ['preservative'], 'water', 0.2, 2, 'synthetic', notes='Chất bảo quản Phụ lục V/2: tối đa 2% tính theo axit propionic; chống nấm, hiệu quả ở pH axit.'),
+]
+for _i, _s in zip(V25, [['src_cosing'], ['src_cosing', 'src_eu_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi']]):
+    _i['source_ids'] = _s
+ingredients += V25
+ING.update({i["id"]: i for i in V25})
+warnings += [
+    w("wrn_i_dihydroxyacetone", "ingredient", "ing_dihydroxyacetone", "warning", "misconception",
+      "DHA (tự nhuộm da): màu rám tạo ra không chống nắng; vẫn phải dùng kem chống nắng. Dùng 3–10%; dạng xịt phải tránh hít, che mắt và môi.",
+      ["src_cosing"]),
+    w("wrn_i_ecamsule", "ingredient", "ing_ecamsule", "danger", "usage",
+      "Ecamsule: chất lọc UV theo Phụ lục VI EU (tối đa 10% tính theo axit). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm.",
+      ["src_eu_annex_vi"]),
+    w("wrn_i_benzethonium", "ingredient", "ing_benzethonium_chloride", "warning", "dosage",
+      "Benzethonium clorua: tối đa 0,1%; không dùng cho sản phẩm răng miệng; tránh mắt.", ["src_eu_annex_v", "src_asean_annex_vi"]),
+    w("wrn_i_calcium_sorbate", "ingredient", "ing_calcium_sorbate", "warning", "dosage",
+      "Canxi sorbat: tối đa 0,6% tính theo axit sorbic; chỉ hiệu quả ở pH dưới 5,5.", ["src_eu_annex_v", "src_asean_annex_vi"]),
+    w("wrn_i_calcium_propionate", "ingredient", "ing_calcium_propionate", "warning", "dosage",
+      "Canxi propionat: tối đa 2% tính theo axit propionic.", ["src_eu_annex_v", "src_asean_annex_vi"]),
+]
+
 
 
 
@@ -1606,6 +1679,21 @@ regulatory_limits += [
          cond="Sản phẩm mặt, tay, môi (trừ xịt); sản phẩm cơ thể 2,2%; 0,5% khi chỉ để bảo vệ sản phẩm."),
     _lim("lim_drometrizole_trisiloxane", "ing_drometrizole_trisiloxane", "EU", "Annex VI/16", "all", 15.0, "src_eu_annex_vi"),
 ]
+# v2.5: chất bảo quản Phụ lục V (EU, ASEAN) và ecamsule (Phụ lục VI, EU).
+for jur, src, pre in (("EU", "src_eu_annex_v", "Annex V"), ("ASEAN", "src_asean_annex_vi", "Annex VI")):
+    sfx = "" if jur == "EU" else "_asean"
+    note = None if jur == "EU" else ASEAN_NOTE
+    r = (lambda n: pre + "/" + n) if jur == "EU" else (lambda n: pre)
+    regulatory_limits += [
+        _lim("lim_benzethonium" + sfx, "ing_benzethonium_chloride", jur, r("53"), "all", 0.1, src, cond="Không dùng cho sản phẩm răng miệng.", note=note),
+        _lim("lim_calcium_sorbate" + sfx, "ing_calcium_sorbate", jur, r("4"), "all", 0.6, src, "as_acid", round(2 * 112.13 / 262.32, 3),
+             cond="Tính theo axit sorbic.", note=note),
+        _lim("lim_calcium_propionate" + sfx, "ing_calcium_propionate", jur, r("2"), "all", 2.0, src, "as_acid", round(2 * 74.08 / 186.22, 3),
+             cond="Tính theo axit propionic.", note=note),
+    ]
+regulatory_limits += [
+    _lim("lim_ecamsule", "ing_ecamsule", "EU", "Annex VI/7", "all", 10.0, "src_eu_annex_vi", cond="Tính theo axit."),
+]
 CHECKED_JURISDICTIONS = ("EU", "ASEAN")
 
 ORIGIN = {"ing_beeswax": "animal", "ing_aqua": "mineral", "ing_citric_acid": "fermented",
@@ -1626,6 +1714,8 @@ ORIGIN.update({i['id']: i.pop('_origin') for i in V20})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V21})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V22})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V23})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V24})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V25})
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"
