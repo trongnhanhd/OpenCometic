@@ -2884,5 +2884,394 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_zinc_ascorbate",
+    "scope": "ingredient",
+    "target_id": "ing_zinc_ascorbate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Kẽm ascorbat: tối đa 1% tính theo kẽm (muối kẽm tan nước).",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_zinc_aspartate",
+    "scope": "ingredient",
+    "target_id": "ing_zinc_aspartate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Kẽm aspartat: tối đa 1% tính theo kẽm (muối kẽm tan nước).",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_zinc_glycinate",
+    "scope": "ingredient",
+    "target_id": "ing_zinc_glycinate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Kẽm glycinat: tối đa 1% tính theo kẽm (muối kẽm tan nước).",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_zinc_cysteinate",
+    "scope": "ingredient",
+    "target_id": "ing_zinc_cysteinate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Kẽm cysteinat: tối đa 1% tính theo kẽm (muối kẽm tan nước).",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_stearalkonium_chloride",
+    "scope": "ingredient",
+    "target_id": "ing_stearalkonium_chloride",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Stearalkonium clorua: dầu gội, dầu xả rửa trôi tối đa 3%; sản phẩm lưu trên da chỉ 0,1% (chất bảo quản). Kích ứng mắt; không phối với chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_peanut_glycerides",
+    "scope": "ingredient",
+    "target_id": "ing_peanut_glycerides",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Glycerid dầu lạc: có nguồn gốc lạc (đậu phộng); người dị ứng lạc nên tránh và cần ghi rõ trên nhãn.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sodium_peanutate",
+    "scope": "ingredient",
+    "target_id": "ing_sodium_peanutate",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Natri peanutat: có nguồn gốc lạc (đậu phộng); người dị ứng lạc nên tránh và cần ghi rõ trên nhãn.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_potassium_peanutate",
+    "scope": "ingredient",
+    "target_id": "ing_potassium_peanutate",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Kali peanutat: có nguồn gốc lạc (đậu phộng); người dị ứng lạc nên tránh và cần ghi rõ trên nhãn.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_peanut_extract",
+    "scope": "ingredient",
+    "target_id": "ing_peanut_extract",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Chiết xuất đậu phộng: có nguồn gốc lạc (đậu phộng); người dị ứng lạc nên tránh và cần ghi rõ trên nhãn.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_peanut_skin_extract",
+    "scope": "ingredient",
+    "target_id": "ing_peanut_skin_extract",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Chiết xuất vỏ lụa đậu phộng: có nguồn gốc lạc (đậu phộng); người dị ứng lạc nên tránh và cần ghi rõ trên nhãn.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_bha_antioxidant",
+    "scope": "ingredient",
+    "target_id": "ing_bha_antioxidant",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "BHA (butylated hydroxyanisole): đang được SCCS rà soát nghi ngờ gây rối loạn nội tiết; giữ dưới 0,1% và ưu tiên tocopherol khi có thể.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_pet_glitter",
+    "scope": "ingredient",
+    "target_id": "ing_pet_glitter",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Hạt nhũ PET: hạt polymer tổng hợp (vi nhựa) bị EU hạn chế theo Quy định 2023/2055; glitter rời bị cấm từ 17/10/2023; trong mỹ phẩm hạn theo loại: rửa trôi 17/10/2027, lưu trên da 17/10/2029, trang điểm, môi, móng 17/10/2035. Nên dùng nhũ khoáng hoặc cellulose.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_potassium_sulfite",
+    "scope": "ingredient",
+    "target_id": "ing_potassium_sulfite",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Kali sulfit: tối đa 0,2% tính theo SO2 tự do; có thể gây phản ứng ở người hen nhạy sulfit.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sodium_bisulfite",
+    "scope": "ingredient",
+    "target_id": "ing_sodium_bisulfite",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Natri bisulfit: tối đa 0,2% tính theo SO2 tự do; có thể gây phản ứng ở người hen nhạy sulfit.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ammonium_sulfite",
+    "scope": "ingredient",
+    "target_id": "ing_ammonium_sulfite",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Amoni sulfit: tối đa 0,2% tính theo SO2 tự do; có thể gây phản ứng ở người hen nhạy sulfit.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ammonium_bisulfite",
+    "scope": "ingredient",
+    "target_id": "ing_ammonium_bisulfite",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Amoni bisulfit: tối đa 0,2% tính theo SO2 tự do; có thể gây phản ứng ở người hen nhạy sulfit.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tetrapotassium_etidronate",
+    "scope": "ingredient",
+    "target_id": "ing_tetrapotassium_etidronate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Tetrakali etidronat: xà phòng tối đa 0,2%, sản phẩm tóc 1,5% (tính theo axit etidronic).",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_potassium_o_phenylphenate",
+    "scope": "ingredient",
+    "target_id": "ing_potassium_o_phenylphenate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Kali o-phenylphenat: tối đa 0,2% với sản phẩm rửa trôi, 0,15% với sản phẩm lưu trên da (tính theo phenol).",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_chlorophene",
+    "scope": "ingredient",
+    "target_id": "ing_chlorophene",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Chlorophene: tối đa 0,2%.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_dibromohexamidine_isethionate",
+    "scope": "ingredient",
+    "target_id": "ing_dibromohexamidine_isethionate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Dibromohexamidine isethionat: tối đa 0,1%.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_glutaral",
+    "scope": "ingredient",
+    "target_id": "ing_glutaral",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Glutaral: tối đa 0,1%, không dùng trong bình xịt; trên 0,05% phải ghi 'chứa glutaral'. Gây kích ứng da, mắt, đường hô hấp và dị ứng tiếp xúc; đeo găng khi pha.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_chloramine_t",
+    "scope": "ingredient",
+    "target_id": "ing_chloramine_t",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Chloramine T: tối đa 0,2%; có thể gây dị ứng hô hấp, tránh hít bột.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
