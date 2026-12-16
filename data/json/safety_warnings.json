@@ -10850,5 +10850,75 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_backhousia_citriodora_leaf_oil",
+    "scope": "ingredient",
+    "target_id": "ing_backhousia_citriodora_leaf_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu chanh sim: citral trên 90%, chất gây mẫn cảm mạnh (phải ghi nhãn ở EU); giữ dưới 0,3%, không dùng cho da nhạy cảm, trẻ em.",
+    "source_ids": [
+      "src_opencosmetic_editorial",
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sodium_hydrosulfite",
+    "scope": "ingredient",
+    "target_id": "ing_sodium_hydrosulfite",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Natri hydrosulfit: tự nóng, có thể tự bốc cháy khi gặp ẩm; giải phóng SO2 khi gặp axit. Bảo quản kín, khô; chỉ dùng trong sản phẩm rửa trôi.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_citrus_grandis_seed_extract",
+    "scope": "ingredient",
+    "target_id": "ing_citrus_grandis_seed_extract",
+    "severity": "info",
+    "category": "misconception",
+    "text_vi": "Chiết xuất hạt bưởi (GSE): nhiều sản phẩm thương mại từng bị phát hiện pha chất bảo quản tổng hợp (benzethonium, triclosan); bản thân chiết xuất không đủ để bảo quản sản phẩm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_melilotus_officinalis_extract",
+    "scope": "ingredient",
+    "target_id": "ing_melilotus_officinalis_extract",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "Chiết xuất melilot chứa coumarin tự nhiên (chất gây dị ứng hương liệu phải ghi nhãn ở EU khi vượt ngưỡng).",
+    "source_ids": [
+      "src_opencosmetic_editorial",
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
