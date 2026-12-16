@@ -817,3 +817,4 @@ lim_methylene_bis_benzotriazolyl_tetramethylbutylphenol,ing_methylene_bis_benzot
 lim_isoamyl_p_methoxycinnamate,ing_isoamyl_p_methoxycinnamate,EU,Annex VI/27,all,10.0,as_is,1.0,,src_eu_annex_vi,
 lim_ethylhexyl_dimethyl_paba,ing_ethylhexyl_dimethyl_paba,EU,Annex VI/8,all,8.0,as_is,1.0,,src_eu_annex_vi,
 lim_2_bromo_2_nitropropane_1_3_diol,ing_2_bromo_2_nitropropane_1_3_diol,EU,Annex V/21,all,0.1,as_is,1.0,Tránh tạo nitrosamin.,src_eu_annex_v,
+lim_cuminum_cyminum_seed_oil,ing_cuminum_cyminum_seed_oil,EU,Annex III/156,leave_on,0.4,as_is,1.0,Tính theo tinh dầu cumin.,src_eu_annex_iii,

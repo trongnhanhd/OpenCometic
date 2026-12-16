@@ -11313,5 +11313,143 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_tagetes_minuta_flower_oil",
+    "scope": "ingredient",
+    "target_id": "ing_tagetes_minuta_flower_oil",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Tinh dầu tagetes: EU giới hạn 0,01% trong sản phẩm lưu trên da, 0,1% trong sản phẩm rửa trôi; không dùng trong sản phẩm chống nắng; alpha-terthienyl gây nhạy cảm ánh sáng.",
+    "source_ids": [
+      "src_opencosmetic_editorial",
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_artemisia_dracunculus_oil",
+    "scope": "ingredient",
+    "target_id": "ing_artemisia_dracunculus_oil",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Tinh dầu ngải giấm nhiều estragole (nghi gây ung thư); giữ dưới 0,1%, không dùng cho trẻ em, phụ nữ mang thai.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hyssopus_officinalis_herb_oil",
+    "scope": "ingredient",
+    "target_id": "ing_hyssopus_officinalis_herb_oil",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Tinh dầu bài hương chứa pinocamphon, có thể gây co giật; không dùng cho trẻ em, phụ nữ mang thai, người động kinh.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_aniba_rosodora_wood_oil",
+    "scope": "ingredient",
+    "target_id": "ing_aniba_rosodora_wood_oil",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Gỗ hồng mộc (Aniba rosaeodora) thuộc phụ lục II CITES; ưu tiên tinh dầu lá ho (linalool) hoặc nguồn có giấy tờ hợp pháp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_aquilaria_agallocha_wood_oil",
+    "scope": "ingredient",
+    "target_id": "ing_aquilaria_agallocha_wood_oil",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Trầm hương (Aquilaria) thuộc phụ lục II CITES; rất dễ bị pha giả; chỉ dùng nguồn trồng có giấy tờ.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cuminum_cyminum_seed_oil",
+    "scope": "ingredient",
+    "target_id": "ing_cuminum_cyminum_seed_oil",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Tinh dầu cumin gây nhạy cảm ánh sáng; EU giới hạn 0,4% trong sản phẩm lưu trên da (Phụ lục III/156).",
+    "source_ids": [
+      "src_opencosmetic_editorial",
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_satureja_montana_oil",
+    "scope": "ingredient",
+    "target_id": "ing_satureja_montana_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu húng núi, xạ hương đỏ nhiều carvacrol, thymol gây kích ứng mạnh; dùng dưới 0,3%, không dùng cho mặt, niêm mạc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_arnica_montana_flower_oil",
+    "scope": "ingredient",
+    "target_id": "ing_arnica_montana_flower_oil",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Dầu arnica: không bôi lên vết thương hở; người dị ứng họ Cúc nên tránh.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]

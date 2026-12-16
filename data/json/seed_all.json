@@ -90580,6 +90580,1449 @@
       "status": "approved",
       "origin": "animal",
       "is_vegan": false
+    },
+    {
+      "id": "ing_abies_grandis_leaf_oil",
+      "name_vi": "Tinh dầu lá linh sam lớn",
+      "name_en": "Grand fir needle oil",
+      "inci_name": "Abies Grandis Leaf Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Abies Grandis Leaf Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "limonene",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương rừng thông. Nhiều beta-pinen, bornyl acetat.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_picea_abies_leaf_oil",
+      "name_vi": "Tinh dầu lá vân sam Na Uy",
+      "name_en": "Norway spruce oil",
+      "inci_name": "Picea Abies Leaf Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Picea Abies Leaf Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "limonene",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương rừng, thông thoáng.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tsuga_canadensis_leaf_oil",
+      "name_vi": "Tinh dầu lá thiết sam Canada",
+      "name_en": "Hemlock spruce oil",
+      "inci_name": "Tsuga Canadensis Leaf Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Tsuga Canadensis Leaf Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "limonene",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương lá kim.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cedrus_deodara_wood_oil",
+      "name_vi": "Tinh dầu gỗ tuyết tùng Himalaya",
+      "name_en": "Himalayan cedarwood oil",
+      "inci_name": "Cedrus Deodara Wood Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Cedrus Deodara Wood Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương gỗ, dưỡng da đầu. Chứa himachalen.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cupressus_funebris_wood_oil",
+      "name_vi": "Tinh dầu gỗ bách Trung Quốc",
+      "name_en": "Chinese cedarwood oil",
+      "inci_name": "Cupressus Funebris Wood Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Cupressus Funebris Wood Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương gỗ, định hương. Chứa cedrol.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_chamaecyparis_obtusa_wood_oil",
+      "name_vi": "Tinh dầu gỗ bách Nhật (hinoki)",
+      "name_en": "Hinoki wood oil",
+      "inci_name": "Chamaecyparis Obtusa Wood Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Chamaecyparis Obtusa Wood Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương gỗ, kháng khuẩn. Chứa hinokitiol (dạng vết).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_fokienia_hodginsii_wood_oil",
+      "name_vi": "Tinh dầu gỗ pơ mu",
+      "name_en": "Siam wood oil",
+      "inci_name": "Fokienia Hodginsii Wood Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Fokienia Hodginsii Wood Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương gỗ. Loài gỗ quý của miền núi phía Bắc Việt Nam; chứa nerolidol.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_bursera_graveolens_wood_oil",
+      "name_vi": "Tinh dầu gỗ thánh (palo santo)",
+      "name_en": "Palo santo oil",
+      "inci_name": "Bursera Graveolens Wood Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Bursera Graveolens Wood Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "limonene",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương gỗ chanh. Nhiều limonene.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_aniba_rosodora_wood_oil",
+      "name_vi": "Tinh dầu gỗ hồng mộc (rosewood)",
+      "name_en": "Rosewood oil",
+      "inci_name": "Aniba Rosodora Wood Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Aniba Rosodora Wood Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "linalool",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương hoa gỗ. Linalool trên 80%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_aquilaria_agallocha_wood_oil",
+      "name_vi": "Tinh dầu trầm hương (oud)",
+      "name_en": "Agarwood oil",
+      "inci_name": "Aquilaria Agallocha Wood Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Aquilaria Agallocha Wood Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương trầm. Rất đắt; dễ bị pha giả.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_myrtus_communis_leaf_oil",
+      "name_vi": "Tinh dầu lá sim châu Âu (myrtle)",
+      "name_en": "Myrtle oil",
+      "inci_name": "Myrtus Communis Leaf Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Myrtus Communis Leaf Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "limonene",
+        "linalool",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu làm sạch, se da. Nhiều 1,8-cineol, alpha-pinen.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_melaleuca_ericifolia_leaf_oil",
+      "name_vi": "Tinh dầu tràm lá thạch nam (rosalina)",
+      "name_en": "Rosalina oil",
+      "inci_name": "Melaleuca Ericifolia Leaf Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Melaleuca Ericifolia Leaf Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "linalool",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu kháng khuẩn dịu. Nhiều linalool; dịu hơn tràm trà.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_kunzea_ericoides_leaf_oil",
+      "name_vi": "Tinh dầu kanuka",
+      "name_en": "Kanuka oil",
+      "inci_name": "Kunzea Ericoides Leaf Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Kunzea Ericoides Leaf Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Tinh dầu kháng khuẩn. Họ hàng với manuka; nhiều alpha-pinen.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_eucalyptus_smithii_leaf_oil",
+      "name_vi": "Tinh dầu khuynh diệp Smith",
+      "name_en": "Gully gum eucalyptus oil",
+      "inci_name": "Eucalyptus Smithii Leaf Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Eucalyptus Smithii Leaf Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "limonene",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu thông thoáng dịu. Nhiều 1,8-cineol.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_eucalyptus_dives_leaf_oil",
+      "name_vi": "Tinh dầu khuynh diệp bạc hà",
+      "name_en": "Peppermint eucalyptus oil",
+      "inci_name": "Eucalyptus Dives Leaf Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Eucalyptus Dives Leaf Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Tinh dầu thông thoáng. Nhiều piperiton, phellandren.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_eucalyptus_staigeriana_leaf_oil",
+      "name_vi": "Tinh dầu khuynh diệp chanh hương",
+      "name_en": "Lemon-scented ironbark oil",
+      "inci_name": "Eucalyptus Staigeriana Leaf Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Eucalyptus Staigeriana Leaf Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "citral",
+        "limonene",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương chanh. Chứa citral, limonene.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tagetes_minuta_flower_oil",
+      "name_vi": "Tinh dầu cúc vạn thọ dại (tagetes)",
+      "name_en": "Tagetes oil",
+      "inci_name": "Tagetes Minuta Flower Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Tagetes Minuta Flower Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.01
+      },
+      "allergens": [
+        "asteraceae",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương trái cây xanh. Chứa tagetone, alpha-terthienyl gây nhạy cảm ánh sáng; họ Cúc.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_artemisia_pallens_oil",
+      "name_vi": "Tinh dầu davana",
+      "name_en": "Davana oil",
+      "inci_name": "Artemisia Pallens Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Artemisia Pallens Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "asteraceae",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương trái cây, rượu. Họ Cúc.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_artemisia_dracunculus_oil",
+      "name_vi": "Tinh dầu ngải giấm (tarragon)",
+      "name_en": "Tarragon oil",
+      "inci_name": "Artemisia Dracunculus Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Artemisia Dracunculus Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.1
+      },
+      "allergens": [
+        "asteraceae",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương hồi. Nhiều estragole; họ Cúc.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_inula_graveolens_flower_oil",
+      "name_vi": "Tinh dầu inula thơm",
+      "name_en": "Sweet inula oil",
+      "inci_name": "Inula Graveolens Flower Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Inula Graveolens Flower Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.5
+      },
+      "allergens": [
+        "asteraceae",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu thông thoáng. Màu xanh lục; họ Cúc.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ormenis_multicaulis_oil",
+      "name_vi": "Tinh dầu cúc La Mã Maroc",
+      "name_en": "Moroccan chamomile oil",
+      "inci_name": "Ormenis Multicaulis Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Ormenis Multicaulis Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "asteraceae",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương cỏ ngọt. Họ Cúc.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_agathosma_betulina_leaf_oil",
+      "name_vi": "Tinh dầu lá buchu",
+      "name_en": "Buchu oil",
+      "inci_name": "Agathosma Betulina Leaf Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Agathosma Betulina Leaf Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương lý chua đen. Chứa diosphenol, pulegone.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_michelia_champaca_flower_oil",
+      "name_vi": "Tinh dầu hoa ngọc lan vàng (champaca)",
+      "name_en": "Golden champaca oil",
+      "inci_name": "Michelia Champaca Flower Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Michelia Champaca Flower Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.3
+      },
+      "allergens": [
+        "linalool",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương hoa ấm.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_pelargonium_capitatum_x_radens_oil",
+      "name_vi": "Tinh dầu phong lữ hồng (rose geranium)",
+      "name_en": "Rose geranium oil",
+      "inci_name": "Pelargonium Capitatum x Radens Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Pelargonium Capitatum x Radens Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "citronellol",
+        "geraniol",
+        "linalool",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu cân bằng da, hương hoa hồng. Nhiều citronellol, geraniol.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ferula_galbaniflua_resin_oil",
+      "name_vi": "Tinh dầu nhựa galbanum",
+      "name_en": "Galbanum oil",
+      "inci_name": "Ferula Galbaniflua Resin Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Ferula Galbaniflua Resin Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương xanh, nhựa. Rất mạnh.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_canarium_luzonicum_gum_oil",
+      "name_vi": "Tinh dầu nhựa trám (elemi)",
+      "name_en": "Elemi oil",
+      "inci_name": "Canarium Luzonicum Gum Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Canarium Luzonicum Gum Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "limonene",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương chanh, nhựa. Nhiều limonene, elemicin.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_styrax_tonkinensis_resin_extract",
+      "name_vi": "Chiết xuất nhựa cánh kiến trắng (an tức hương Xiêm)",
+      "name_en": "Siam benzoin resin extract",
+      "inci_name": "Styrax Tonkinensis Resin Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Styrax Tonkinensis Resin Extract"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 2.0
+      },
+      "allergens": [
+        "benzyl_benzoate",
+        "fragrance"
+      ],
+      "notes": "Nhựa thơm hương vani, định hương. Nguồn chính từ Lào, Việt Nam; chứa benzyl benzoat, vanillin.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_boswellia_sacra_gum_oil",
+      "name_vi": "Tinh dầu nhũ hương Oman",
+      "name_en": "Sacred frankincense oil",
+      "inci_name": "Boswellia Sacra Gum Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Boswellia Sacra Gum Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "limonene",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương nhựa, chống lão hoá. Nhiều alpha-pinen.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_levisticum_officinale_root_oil",
+      "name_vi": "Tinh dầu rễ lovage",
+      "name_en": "Lovage root oil",
+      "inci_name": "Levisticum Officinale Root Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Levisticum Officinale Root Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương thảo mộc ấm. Chứa phthalid.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_anethum_graveolens_seed_oil",
+      "name_vi": "Tinh dầu hạt thì là",
+      "name_en": "Dill seed oil",
+      "inci_name": "Anethum Graveolens Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Anethum Graveolens Seed Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương thảo mộc. Nhiều carvone.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cuminum_cyminum_seed_oil",
+      "name_vi": "Tinh dầu hạt thì là Ai Cập (cumin)",
+      "name_en": "Cumin seed oil",
+      "inci_name": "Cuminum Cyminum Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Cuminum Cyminum Seed Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.4
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương gia vị. Chứa cuminaldehyd; gây nhạy cảm ánh sáng; EU giới hạn 0,4% trong sản phẩm lưu trên da (Phụ lục III/156).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_carum_carvi_fruit_oil",
+      "name_vi": "Tinh dầu hạt caraway",
+      "name_en": "Caraway oil",
+      "inci_name": "Carum Carvi Fruit Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Carum Carvi Fruit Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.5
+      },
+      "allergens": [
+        "limonene",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương gia vị. Nhiều carvone, limonene.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_pimpinella_anisum_fruit_oil",
+      "name_vi": "Tinh dầu hạt tiểu hồi (anise)",
+      "name_en": "Aniseed oil",
+      "inci_name": "Pimpinella Anisum Fruit Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Pimpinella Anisum Fruit Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.5
+      },
+      "allergens": [
+        "anethole",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương hồi. Anethole trên 80%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_myristica_fragrans_kernel_oil",
+      "name_vi": "Tinh dầu nhục đậu khấu",
+      "name_en": "Nutmeg oil",
+      "inci_name": "Myristica Fragrans Kernel Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Myristica Fragrans Kernel Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.5
+      },
+      "allergens": [
+        "eugenol",
+        "limonene",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương gia vị ấm. Chứa myristicin, safrole (dạng vết).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_pimenta_racemosa_leaf_oil",
+      "name_vi": "Tinh dầu nguyệt quế Tây Ấn (bay rum)",
+      "name_en": "West Indian bay oil",
+      "inci_name": "Pimenta Racemosa Leaf Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Pimenta Racemosa Leaf Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.3
+      },
+      "allergens": [
+        "eugenol",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương cay, dưỡng tóc. Nhiều eugenol (trên 50%).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_piper_cubeba_fruit_oil",
+      "name_vi": "Tinh dầu tiêu thất (cubeb)",
+      "name_en": "Cubeb oil",
+      "inci_name": "Piper Cubeba Fruit Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Piper Cubeba Fruit Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương tiêu.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_schinus_molle_fruit_oil",
+      "name_vi": "Tinh dầu tiêu hồng Peru",
+      "name_en": "Pink pepper oil",
+      "inci_name": "Schinus Molle Fruit Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Schinus Molle Fruit Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.5
+      },
+      "allergens": [
+        "limonene",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương tiêu hồng tươi. Nhiều phellandren, limonene.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_thymus_zygis_herb_oil",
+      "name_vi": "Tinh dầu xạ hương đỏ Tây Ban Nha",
+      "name_en": "Red thyme oil",
+      "inci_name": "Thymus Zygis Herb Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Thymus Zygis Herb Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.3
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Tinh dầu kháng khuẩn mạnh. Nhiều thymol, carvacrol.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_satureja_montana_oil",
+      "name_vi": "Tinh dầu húng núi (winter savory)",
+      "name_en": "Winter savory oil",
+      "inci_name": "Satureja Montana Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Satureja Montana Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Tinh dầu kháng khuẩn rất mạnh. Nhiều carvacrol.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_mentha_citrata_leaf_oil",
+      "name_vi": "Tinh dầu bạc hà cam (bergamot mint)",
+      "name_en": "Bergamot mint oil",
+      "inci_name": "Mentha Citrata Leaf Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Mentha Citrata Leaf Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "linalool",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương cam hoa. Nhiều linalyl acetat, linalool.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_lavandula_stoechas_oil",
+      "name_vi": "Tinh dầu oải hương Tây Ban Nha",
+      "name_en": "Spanish lavender oil",
+      "inci_name": "Lavandula Stoechas Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Lavandula Stoechas Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Tinh dầu thông thoáng. Nhiều camphor, fenchone; khác hẳn oải hương thường.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_melissa_officinalis_leaf_oil",
+      "name_vi": "Tinh dầu tía tô đất (melissa)",
+      "name_en": "Melissa oil",
+      "inci_name": "Melissa Officinalis Leaf Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Melissa Officinalis Leaf Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.2
+      },
+      "allergens": [
+        "citral",
+        "citronellol",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu làm dịu, hương chanh. Rất đắt, hay bị pha; nhiều citral.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hyssopus_officinalis_herb_oil",
+      "name_vi": "Tinh dầu bài hương (hyssop)",
+      "name_en": "Hyssop oil",
+      "inci_name": "Hyssopus Officinalis Herb Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Hyssopus Officinalis Herb Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Tinh dầu thông thoáng. Chứa pinocamphon gây co giật.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_citrus_clementina_peel_oil",
+      "name_vi": "Tinh dầu vỏ quýt clementine",
+      "name_en": "Clementine peel oil",
+      "inci_name": "Citrus Clementina Peel Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Citrus Clementina Peel Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "limonene",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu hương cam ngọt. Nhiều limonene.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cinnamomum_camphora_leaf_oil",
+      "name_vi": "Tinh dầu lá long não (ravintsara)",
+      "name_en": "Ravintsara oil",
+      "inci_name": "Cinnamomum Camphora Leaf Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Cinnamomum Camphora Leaf Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "limonene",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu thông thoáng. Hoá học loại cineol; khác tinh dầu gỗ long não.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_arnica_montana_flower_oil",
+      "name_vi": "Dầu ngâm hoa kim sa (arnica)",
+      "name_en": "Arnica infused oil",
+      "inci_name": "Arnica Montana Flower Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Arnica Montana Flower Oil"
+      ],
+      "functions": [
+        "emollient",
+        "botanical_extract"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 50.0
+      },
+      "allergens": [
+        "asteraceae"
+      ],
+      "notes": "Dầu ngâm giảm bầm tím. Hoa ngâm trong dầu thực vật; dùng cho dầu xoa bóp.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_vanilla_planifolia_fruit_oil",
+      "name_vi": "Dầu ngâm vani",
+      "name_en": "Vanilla infused oil",
+      "inci_name": "Vanilla Planifolia Fruit Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Vanilla Planifolia Fruit Oil"
+      ],
+      "functions": [
+        "emollient",
+        "fragrance"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Dầu ngâm quả vani tạo hương. Hương vani nhẹ, tự nhiên.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
     }
   ],
   "regulatory_limits": [
@@ -101215,6 +102658,19 @@
       "acid_factor": 1.0,
       "conditions": "Tránh tạo nitrosamin.",
       "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_cuminum_cyminum_seed_oil",
+      "ingredient_id": "ing_cuminum_cyminum_seed_oil",
+      "jurisdiction": "EU",
+      "ref": "Annex III/156",
+      "product_type": "leave_on",
+      "max_pct": 0.4,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Tính theo tinh dầu cumin.",
+      "source_id": "src_eu_annex_iii",
       "note": null
     }
   ],
@@ -113873,6 +115329,144 @@
       "severity": "info",
       "category": "allergy",
       "text_vi": "Padimate O (dẫn xuất PABA) có thể gây dị ứng, nhạy cảm ánh sáng; ngày nay ít dùng.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_tagetes_minuta_flower_oil",
+      "scope": "ingredient",
+      "target_id": "ing_tagetes_minuta_flower_oil",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Tinh dầu tagetes: EU giới hạn 0,01% trong sản phẩm lưu trên da, 0,1% trong sản phẩm rửa trôi; không dùng trong sản phẩm chống nắng; alpha-terthienyl gây nhạy cảm ánh sáng.",
+      "source_ids": [
+        "src_opencosmetic_editorial",
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_artemisia_dracunculus_oil",
+      "scope": "ingredient",
+      "target_id": "ing_artemisia_dracunculus_oil",
+      "severity": "warning",
+      "category": "usage",
+      "text_vi": "Tinh dầu ngải giấm nhiều estragole (nghi gây ung thư); giữ dưới 0,1%, không dùng cho trẻ em, phụ nữ mang thai.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_hyssopus_officinalis_herb_oil",
+      "scope": "ingredient",
+      "target_id": "ing_hyssopus_officinalis_herb_oil",
+      "severity": "danger",
+      "category": "usage",
+      "text_vi": "Tinh dầu bài hương chứa pinocamphon, có thể gây co giật; không dùng cho trẻ em, phụ nữ mang thai, người động kinh.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_aniba_rosodora_wood_oil",
+      "scope": "ingredient",
+      "target_id": "ing_aniba_rosodora_wood_oil",
+      "severity": "info",
+      "category": "legal",
+      "text_vi": "Gỗ hồng mộc (Aniba rosaeodora) thuộc phụ lục II CITES; ưu tiên tinh dầu lá ho (linalool) hoặc nguồn có giấy tờ hợp pháp.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_aquilaria_agallocha_wood_oil",
+      "scope": "ingredient",
+      "target_id": "ing_aquilaria_agallocha_wood_oil",
+      "severity": "info",
+      "category": "legal",
+      "text_vi": "Trầm hương (Aquilaria) thuộc phụ lục II CITES; rất dễ bị pha giả; chỉ dùng nguồn trồng có giấy tờ.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_cuminum_cyminum_seed_oil",
+      "scope": "ingredient",
+      "target_id": "ing_cuminum_cyminum_seed_oil",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Tinh dầu cumin gây nhạy cảm ánh sáng; EU giới hạn 0,4% trong sản phẩm lưu trên da (Phụ lục III/156).",
+      "source_ids": [
+        "src_opencosmetic_editorial",
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_satureja_montana_oil",
+      "scope": "ingredient",
+      "target_id": "ing_satureja_montana_oil",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Tinh dầu húng núi, xạ hương đỏ nhiều carvacrol, thymol gây kích ứng mạnh; dùng dưới 0,3%, không dùng cho mặt, niêm mạc.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_arnica_montana_flower_oil",
+      "scope": "ingredient",
+      "target_id": "ing_arnica_montana_flower_oil",
+      "severity": "info",
+      "category": "usage",
+      "text_vi": "Dầu arnica: không bôi lên vết thương hở; người dị ứng họ Cúc nên tránh.",
       "source_ids": [
         "src_opencosmetic_editorial"
       ],

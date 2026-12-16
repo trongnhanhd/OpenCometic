@@ -10632,5 +10632,18 @@
     "conditions": "Tránh tạo nitrosamin.",
     "source_id": "src_eu_annex_v",
     "note": null
+  },
+  {
+    "id": "lim_cuminum_cyminum_seed_oil",
+    "ingredient_id": "ing_cuminum_cyminum_seed_oil",
+    "jurisdiction": "EU",
+    "ref": "Annex III/156",
+    "product_type": "leave_on",
+    "max_pct": 0.4,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": "Tính theo tinh dầu cumin.",
+    "source_id": "src_eu_annex_iii",
+    "note": null
   }
 ]

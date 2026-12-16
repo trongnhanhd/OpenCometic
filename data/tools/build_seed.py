@@ -5979,6 +5979,87 @@ warnings += [
       "Padimate O (dẫn xuất PABA) có thể gây dị ứng, nhạy cảm ánh sáng; ngày nay ít dùng.",
       ['src_opencosmetic_editorial']),
 ]
+# v6.6: tinh dầu gỗ, lá kim, họ Sim, họ Cúc, nhựa thơm, gia vị, thảo mộc và dầu ngâm còn thiếu (kèm giới hạn EU và cảnh báo).
+V66 = [
+    v13('ing_abies_grandis_leaf_oil', 'Tinh dầu lá linh sam lớn', 'Grand fir needle oil', 'Abies Grandis Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu hương rừng thông. Nhiều beta-pinen, bornyl acetat.', allergens=['limonene', 'fragrance']),
+    v13('ing_picea_abies_leaf_oil', 'Tinh dầu lá vân sam Na Uy', 'Norway spruce oil', 'Picea Abies Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu hương rừng, thông thoáng.', allergens=['limonene', 'fragrance']),
+    v13('ing_tsuga_canadensis_leaf_oil', 'Tinh dầu lá thiết sam Canada', 'Hemlock spruce oil', 'Tsuga Canadensis Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu hương lá kim.', allergens=['limonene', 'fragrance']),
+    v13('ing_cedrus_deodara_wood_oil', 'Tinh dầu gỗ tuyết tùng Himalaya', 'Himalayan cedarwood oil', 'Cedrus Deodara Wood Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu hương gỗ, dưỡng da đầu. Chứa himachalen.', allergens=['fragrance']),
+    v13('ing_cupressus_funebris_wood_oil', 'Tinh dầu gỗ bách Trung Quốc', 'Chinese cedarwood oil', 'Cupressus Funebris Wood Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu hương gỗ, định hương. Chứa cedrol.', allergens=['fragrance']),
+    v13('ing_chamaecyparis_obtusa_wood_oil', 'Tinh dầu gỗ bách Nhật (hinoki)', 'Hinoki wood oil', 'Chamaecyparis Obtusa Wood Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu hương gỗ, kháng khuẩn. Chứa hinokitiol (dạng vết).', allergens=['fragrance']),
+    v13('ing_fokienia_hodginsii_wood_oil', 'Tinh dầu gỗ pơ mu', 'Siam wood oil', 'Fokienia Hodginsii Wood Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu hương gỗ. Loài gỗ quý của miền núi phía Bắc Việt Nam; chứa nerolidol.', allergens=['fragrance']),
+    v13('ing_bursera_graveolens_wood_oil', 'Tinh dầu gỗ thánh (palo santo)', 'Palo santo oil', 'Bursera Graveolens Wood Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu hương gỗ chanh. Nhiều limonene.', allergens=['limonene', 'fragrance']),
+    v13('ing_aniba_rosodora_wood_oil', 'Tinh dầu gỗ hồng mộc (rosewood)', 'Rosewood oil', 'Aniba Rosodora Wood Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu hương hoa gỗ. Linalool trên 80%.', allergens=['linalool', 'fragrance']),
+    v13('ing_aquilaria_agallocha_wood_oil', 'Tinh dầu trầm hương (oud)', 'Agarwood oil', 'Aquilaria Agallocha Wood Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.01, 0.5, 'plant', notes='Tinh dầu hương trầm. Rất đắt; dễ bị pha giả.', allergens=['fragrance']),
+    v13('ing_myrtus_communis_leaf_oil', 'Tinh dầu lá sim châu Âu (myrtle)', 'Myrtle oil', 'Myrtus Communis Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu làm sạch, se da. Nhiều 1,8-cineol, alpha-pinen.', allergens=['limonene', 'linalool', 'fragrance']),
+    v13('ing_melaleuca_ericifolia_leaf_oil', 'Tinh dầu tràm lá thạch nam (rosalina)', 'Rosalina oil', 'Melaleuca Ericifolia Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu kháng khuẩn dịu. Nhiều linalool; dịu hơn tràm trà.', allergens=['linalool', 'fragrance']),
+    v13('ing_kunzea_ericoides_leaf_oil', 'Tinh dầu kanuka', 'Kanuka oil', 'Kunzea Ericoides Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu kháng khuẩn. Họ hàng với manuka; nhiều alpha-pinen.', allergens=['fragrance']),
+    v13('ing_eucalyptus_smithii_leaf_oil', 'Tinh dầu khuynh diệp Smith', 'Gully gum eucalyptus oil', 'Eucalyptus Smithii Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu thông thoáng dịu. Nhiều 1,8-cineol.', allergens=['limonene', 'fragrance']),
+    v13('ing_eucalyptus_dives_leaf_oil', 'Tinh dầu khuynh diệp bạc hà', 'Peppermint eucalyptus oil', 'Eucalyptus Dives Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu thông thoáng. Nhiều piperiton, phellandren.', allergens=['fragrance']),
+    v13('ing_eucalyptus_staigeriana_leaf_oil', 'Tinh dầu khuynh diệp chanh hương', 'Lemon-scented ironbark oil', 'Eucalyptus Staigeriana Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu hương chanh. Chứa citral, limonene.', allergens=['citral', 'limonene', 'fragrance']),
+    v13('ing_tagetes_minuta_flower_oil', 'Tinh dầu cúc vạn thọ dại (tagetes)', 'Tagetes oil', 'Tagetes Minuta Flower Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.001, 0.01, 'plant', notes='Tinh dầu hương trái cây xanh. Chứa tagetone, alpha-terthienyl gây nhạy cảm ánh sáng; họ Cúc.', allergens=['asteraceae', 'fragrance']),
+    v13('ing_artemisia_pallens_oil', 'Tinh dầu davana', 'Davana oil', 'Artemisia Pallens Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.01, 0.5, 'plant', notes='Tinh dầu hương trái cây, rượu. Họ Cúc.', allergens=['asteraceae', 'fragrance']),
+    v13('ing_artemisia_dracunculus_oil', 'Tinh dầu ngải giấm (tarragon)', 'Tarragon oil', 'Artemisia Dracunculus Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.01, 0.1, 'plant', notes='Tinh dầu hương hồi. Nhiều estragole; họ Cúc.', allergens=['asteraceae', 'fragrance']),
+    v13('ing_inula_graveolens_flower_oil', 'Tinh dầu inula thơm', 'Sweet inula oil', 'Inula Graveolens Flower Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 0.5, 'plant', notes='Tinh dầu thông thoáng. Màu xanh lục; họ Cúc.', allergens=['asteraceae', 'fragrance']),
+    v13('ing_ormenis_multicaulis_oil', 'Tinh dầu cúc La Mã Maroc', 'Moroccan chamomile oil', 'Ormenis Multicaulis Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu hương cỏ ngọt. Họ Cúc.', allergens=['asteraceae', 'fragrance']),
+    v13('ing_agathosma_betulina_leaf_oil', 'Tinh dầu lá buchu', 'Buchu oil', 'Agathosma Betulina Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.01, 0.2, 'plant', notes='Tinh dầu hương lý chua đen. Chứa diosphenol, pulegone.', allergens=['fragrance']),
+    v13('ing_michelia_champaca_flower_oil', 'Tinh dầu hoa ngọc lan vàng (champaca)', 'Golden champaca oil', 'Michelia Champaca Flower Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.01, 0.3, 'plant', notes='Tinh dầu hương hoa ấm.', allergens=['linalool', 'fragrance']),
+    v13('ing_pelargonium_capitatum_x_radens_oil', 'Tinh dầu phong lữ hồng (rose geranium)', 'Rose geranium oil', 'Pelargonium Capitatum x Radens Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu cân bằng da, hương hoa hồng. Nhiều citronellol, geraniol.', allergens=['citronellol', 'geraniol', 'linalool', 'fragrance']),
+    v13('ing_ferula_galbaniflua_resin_oil', 'Tinh dầu nhựa galbanum', 'Galbanum oil', 'Ferula Galbaniflua Resin Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.01, 0.2, 'plant', notes='Tinh dầu hương xanh, nhựa. Rất mạnh.', allergens=['fragrance']),
+    v13('ing_canarium_luzonicum_gum_oil', 'Tinh dầu nhựa trám (elemi)', 'Elemi oil', 'Canarium Luzonicum Gum Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu hương chanh, nhựa. Nhiều limonene, elemicin.', allergens=['limonene', 'fragrance']),
+    v13('ing_styrax_tonkinensis_resin_extract', 'Chiết xuất nhựa cánh kiến trắng (an tức hương Xiêm)', 'Siam benzoin resin extract', 'Styrax Tonkinensis Resin Extract', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 2.0, 'plant', notes='Nhựa thơm hương vani, định hương. Nguồn chính từ Lào, Việt Nam; chứa benzyl benzoat, vanillin.', allergens=['benzyl_benzoate', 'fragrance']),
+    v13('ing_boswellia_sacra_gum_oil', 'Tinh dầu nhũ hương Oman', 'Sacred frankincense oil', 'Boswellia Sacra Gum Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu hương nhựa, chống lão hoá. Nhiều alpha-pinen.', allergens=['limonene', 'fragrance']),
+    v13('ing_levisticum_officinale_root_oil', 'Tinh dầu rễ lovage', 'Lovage root oil', 'Levisticum Officinale Root Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.01, 0.2, 'plant', notes='Tinh dầu hương thảo mộc ấm. Chứa phthalid.', allergens=['fragrance']),
+    v13('ing_anethum_graveolens_seed_oil', 'Tinh dầu hạt thì là', 'Dill seed oil', 'Anethum Graveolens Seed Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 0.5, 'plant', notes='Tinh dầu hương thảo mộc. Nhiều carvone.', allergens=['fragrance']),
+    v13('ing_cuminum_cyminum_seed_oil', 'Tinh dầu hạt thì là Ai Cập (cumin)', 'Cumin seed oil', 'Cuminum Cyminum Seed Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.01, 0.4, 'plant', notes='Tinh dầu hương gia vị. Chứa cuminaldehyd; gây nhạy cảm ánh sáng; EU giới hạn 0,4% trong sản phẩm lưu trên da (Phụ lục III/156).', allergens=['fragrance']),
+    v13('ing_carum_carvi_fruit_oil', 'Tinh dầu hạt caraway', 'Caraway oil', 'Carum Carvi Fruit Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 0.5, 'plant', notes='Tinh dầu hương gia vị. Nhiều carvone, limonene.', allergens=['limonene', 'fragrance']),
+    v13('ing_pimpinella_anisum_fruit_oil', 'Tinh dầu hạt tiểu hồi (anise)', 'Aniseed oil', 'Pimpinella Anisum Fruit Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 0.5, 'plant', notes='Tinh dầu hương hồi. Anethole trên 80%.', allergens=['anethole', 'fragrance']),
+    v13('ing_myristica_fragrans_kernel_oil', 'Tinh dầu nhục đậu khấu', 'Nutmeg oil', 'Myristica Fragrans Kernel Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 0.5, 'plant', notes='Tinh dầu hương gia vị ấm. Chứa myristicin, safrole (dạng vết).', allergens=['eugenol', 'limonene', 'fragrance']),
+    v13('ing_pimenta_racemosa_leaf_oil', 'Tinh dầu nguyệt quế Tây Ấn (bay rum)', 'West Indian bay oil', 'Pimenta Racemosa Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.01, 0.3, 'plant', notes='Tinh dầu hương cay, dưỡng tóc. Nhiều eugenol (trên 50%).', allergens=['eugenol', 'fragrance']),
+    v13('ing_piper_cubeba_fruit_oil', 'Tinh dầu tiêu thất (cubeb)', 'Cubeb oil', 'Piper Cubeba Fruit Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 0.5, 'plant', notes='Tinh dầu hương tiêu.', allergens=['fragrance']),
+    v13('ing_schinus_molle_fruit_oil', 'Tinh dầu tiêu hồng Peru', 'Pink pepper oil', 'Schinus Molle Fruit Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 0.5, 'plant', notes='Tinh dầu hương tiêu hồng tươi. Nhiều phellandren, limonene.', allergens=['limonene', 'fragrance']),
+    v13('ing_thymus_zygis_herb_oil', 'Tinh dầu xạ hương đỏ Tây Ban Nha', 'Red thyme oil', 'Thymus Zygis Herb Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.01, 0.3, 'plant', notes='Tinh dầu kháng khuẩn mạnh. Nhiều thymol, carvacrol.', allergens=['fragrance']),
+    v13('ing_satureja_montana_oil', 'Tinh dầu húng núi (winter savory)', 'Winter savory oil', 'Satureja Montana Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.01, 0.2, 'plant', notes='Tinh dầu kháng khuẩn rất mạnh. Nhiều carvacrol.', allergens=['fragrance']),
+    v13('ing_mentha_citrata_leaf_oil', 'Tinh dầu bạc hà cam (bergamot mint)', 'Bergamot mint oil', 'Mentha Citrata Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu hương cam hoa. Nhiều linalyl acetat, linalool.', allergens=['linalool', 'fragrance']),
+    v13('ing_lavandula_stoechas_oil', 'Tinh dầu oải hương Tây Ban Nha', 'Spanish lavender oil', 'Lavandula Stoechas Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 0.5, 'plant', notes='Tinh dầu thông thoáng. Nhiều camphor, fenchone; khác hẳn oải hương thường.', allergens=['fragrance']),
+    v13('ing_melissa_officinalis_leaf_oil', 'Tinh dầu tía tô đất (melissa)', 'Melissa oil', 'Melissa Officinalis Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.01, 0.2, 'plant', notes='Tinh dầu làm dịu, hương chanh. Rất đắt, hay bị pha; nhiều citral.', allergens=['citral', 'citronellol', 'fragrance']),
+    v13('ing_hyssopus_officinalis_herb_oil', 'Tinh dầu bài hương (hyssop)', 'Hyssop oil', 'Hyssopus Officinalis Herb Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.01, 0.2, 'plant', notes='Tinh dầu thông thoáng. Chứa pinocamphon gây co giật.', allergens=['fragrance']),
+    v13('ing_citrus_clementina_peel_oil', 'Tinh dầu vỏ quýt clementine', 'Clementine peel oil', 'Citrus Clementina Peel Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu hương cam ngọt. Nhiều limonene.', allergens=['limonene', 'fragrance']),
+    v13('ing_cinnamomum_camphora_leaf_oil', 'Tinh dầu lá long não (ravintsara)', 'Ravintsara oil', 'Cinnamomum Camphora Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu thông thoáng. Hoá học loại cineol; khác tinh dầu gỗ long não.', allergens=['limonene', 'fragrance']),
+    v13('ing_arnica_montana_flower_oil', 'Dầu ngâm hoa kim sa (arnica)', 'Arnica infused oil', 'Arnica Montana Flower Oil', ['emollient', 'botanical_extract'], 'oil', 5.0, 50.0, 'plant', notes='Dầu ngâm giảm bầm tím. Hoa ngâm trong dầu thực vật; dùng cho dầu xoa bóp.', allergens=['asteraceae']),
+    v13('ing_vanilla_planifolia_fruit_oil', 'Dầu ngâm vani', 'Vanilla infused oil', 'Vanilla Planifolia Fruit Oil', ['emollient', 'fragrance'], 'oil', 1.0, 20.0, 'plant', notes='Dầu ngâm quả vani tạo hương. Hương vani nhẹ, tự nhiên.', allergens=['fragrance']),
+]
+for _i, _s in zip(V66, [['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens', 'src_eu_annex_iii'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing'], ['src_cosing']]):
+    _i['source_ids'] = _s
+ingredients += V66
+ING.update({i["id"]: i for i in V66})
+warnings += [
+    w("wrn_i_tagetes_minuta_flower_oil", "ingredient", "ing_tagetes_minuta_flower_oil", "warning", "legal",
+      "Tinh dầu tagetes: EU giới hạn 0,01% trong sản phẩm lưu trên da, 0,1% trong sản phẩm rửa trôi; không dùng trong sản phẩm chống nắng; alpha-terthienyl gây nhạy cảm ánh sáng.",
+      ['src_opencosmetic_editorial', 'src_eu_annex_iii']),
+    w("wrn_i_artemisia_dracunculus_oil", "ingredient", "ing_artemisia_dracunculus_oil", "warning", "usage",
+      "Tinh dầu ngải giấm nhiều estragole (nghi gây ung thư); giữ dưới 0,1%, không dùng cho trẻ em, phụ nữ mang thai.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_hyssopus_officinalis_herb_oil", "ingredient", "ing_hyssopus_officinalis_herb_oil", "danger", "usage",
+      "Tinh dầu bài hương chứa pinocamphon, có thể gây co giật; không dùng cho trẻ em, phụ nữ mang thai, người động kinh.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_aniba_rosodora_wood_oil", "ingredient", "ing_aniba_rosodora_wood_oil", "info", "legal",
+      "Gỗ hồng mộc (Aniba rosaeodora) thuộc phụ lục II CITES; ưu tiên tinh dầu lá ho (linalool) hoặc nguồn có giấy tờ hợp pháp.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_aquilaria_agallocha_wood_oil", "ingredient", "ing_aquilaria_agallocha_wood_oil", "info", "legal",
+      "Trầm hương (Aquilaria) thuộc phụ lục II CITES; rất dễ bị pha giả; chỉ dùng nguồn trồng có giấy tờ.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_cuminum_cyminum_seed_oil", "ingredient", "ing_cuminum_cyminum_seed_oil", "warning", "legal",
+      "Tinh dầu cumin gây nhạy cảm ánh sáng; EU giới hạn 0,4% trong sản phẩm lưu trên da (Phụ lục III/156).",
+      ['src_opencosmetic_editorial', 'src_eu_annex_iii']),
+    w("wrn_i_satureja_montana_oil", "ingredient", "ing_satureja_montana_oil", "warning", "allergy",
+      "Tinh dầu húng núi, xạ hương đỏ nhiều carvacrol, thymol gây kích ứng mạnh; dùng dưới 0,3%, không dùng cho mặt, niêm mạc.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_arnica_montana_flower_oil", "ingredient", "ing_arnica_montana_flower_oil", "info", "usage",
+      "Dầu arnica: không bôi lên vết thương hở; người dị ứng họ Cúc nên tránh.",
+      ['src_opencosmetic_editorial']),
+]
+
 
 
 
@@ -6642,6 +6723,10 @@ regulatory_limits += [
     _lim("lim_ethylhexyl_dimethyl_paba", "ing_ethylhexyl_dimethyl_paba", "EU", "Annex VI/8", "all", 8.0, "src_eu_annex_vi"),
     _lim("lim_2_bromo_2_nitropropane_1_3_diol", "ing_2_bromo_2_nitropropane_1_3_diol", "EU", "Annex V/21", "all", 0.1, "src_eu_annex_v", cond="Tránh tạo nitrosamin."),
 ]
+# v6.6: tinh dầu hạt cumin (Phụ lục III/156) 0,4% lưu trên da. Chỉ ghi EU.
+regulatory_limits += [
+    _lim("lim_cuminum_cyminum_seed_oil", "ing_cuminum_cyminum_seed_oil", "EU", "Annex III/156", "leave_on", 0.4, "src_eu_annex_iii", cond="Tính theo tinh dầu cumin."),
+]
 CHECKED_JURISDICTIONS = ("EU", "ASEAN")
 
 ORIGIN = {"ing_beeswax": "animal", "ing_aqua": "mineral", "ing_citric_acid": "fermented",
@@ -6704,6 +6789,7 @@ ORIGIN.update({i['id']: i.pop('_origin') for i in V62})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V63})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V64})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V65})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V66})
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"
