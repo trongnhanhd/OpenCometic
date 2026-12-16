@@ -812,3 +812,4 @@ lim_phenylene_bis_diphenyltriazine,ing_phenylene_bis_diphenyltriazine,EU,Annex V
 lim_methoxypropylamino_cyclohexenylidene_ethoxyethylcyanoacetate,ing_methoxypropylamino_cyclohexenylidene_ethoxyethylcyanoacetate,EU,Annex VI/32,all,3.0,as_is,1.0,Không dùng cho sản phẩm có thể hít vào phổi; không phối với chất tạo nitrosamin.,src_eu_annex_vi,
 lim_silver_citrate,ing_silver_citrate,EU,Annex V/59,all,0.2,as_is,1.0,"Không dùng cho sản phẩm răng miệng, vùng mắt.",src_eu_annex_v,
 lim_ammonium_silver_zinc_aluminum_silicate,ing_ammonium_silver_zinc_aluminum_silicate,EU,Annex V/61,leave_on,1.0,as_is,1.0,"Chỉ phấn nền dạng bột và xịt khử mùi; bạc trong nguyên liệu tối đa 2,5%.",src_eu_annex_v,
+lim_ci_77820,ing_ci_77820,EU,Annex IV/142,leave_on,0.2,as_is,1.0,Chỉ dùng cho sản phẩm môi và phấn mắt; hạt 100 nm đến 1 mm.,src_eu_annex_iv,

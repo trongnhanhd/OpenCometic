@@ -63895,6 +63895,1626 @@
       "status": "approved",
       "origin": "animal",
       "is_vegan": false
+    },
+    {
+      "id": "ing_ci_10006",
+      "name_vi": "Chất màu xanh lục Pigment Green 8",
+      "name_en": "Pigment Green 8",
+      "inci_name": "CI 10006",
+      "is_blend": false,
+      "inci_components": [
+        "CI 10006"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu xanh lục. Phức sắt của nitroso naphthol; dùng cho xà phòng. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/1).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_10020",
+      "name_vi": "Chất màu xanh lục Acid Green 1",
+      "name_en": "Acid Green 1 (Naphthol Green B)",
+      "inci_name": "CI 10020",
+      "is_blend": false,
+      "inci_components": [
+        "CI 10020"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu xanh lục. Phức sắt tan nước. Không dùng cho sản phẩm bôi lên niêm mạc (Phụ lục IV/2).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_11680",
+      "name_vi": "Chất màu vàng Pigment Yellow 1",
+      "name_en": "Pigment Yellow 1 (Hansa Yellow G)",
+      "inci_name": "CI 11680",
+      "is_blend": false,
+      "inci_components": [
+        "CI 11680"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu vàng. Bột màu azo không tan. Không dùng cho sản phẩm bôi lên niêm mạc (Phụ lục IV/4).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_11710",
+      "name_vi": "Chất màu vàng Pigment Yellow 3",
+      "name_en": "Pigment Yellow 3",
+      "inci_name": "CI 11710",
+      "is_blend": false,
+      "inci_components": [
+        "CI 11710"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu vàng. Bột màu azo không tan. Không dùng cho sản phẩm bôi lên niêm mạc (Phụ lục IV/5).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_11725",
+      "name_vi": "Chất màu cam Pigment Orange 1",
+      "name_en": "Pigment Orange 1",
+      "inci_name": "CI 11725",
+      "is_blend": false,
+      "inci_components": [
+        "CI 11725"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu cam. Bột màu azo không tan. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/6).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_11920",
+      "name_vi": "Chất màu cam Solvent Orange 1",
+      "name_en": "Solvent Orange 1",
+      "inci_name": "CI 11920",
+      "is_blend": false,
+      "inci_components": [
+        "CI 11920"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu cam. Màu azo tan dầu.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_12010",
+      "name_vi": "Chất màu đỏ Solvent Red 3",
+      "name_en": "Solvent Red 3",
+      "inci_name": "CI 12010",
+      "is_blend": false,
+      "inci_components": [
+        "CI 12010"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu đỏ. Màu azo tan dầu. Không dùng cho sản phẩm bôi lên niêm mạc (Phụ lục IV/8).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_12120",
+      "name_vi": "Chất màu đỏ Pigment Red 3",
+      "name_en": "Pigment Red 3 (Toluidine Red)",
+      "inci_name": "CI 12120",
+      "is_blend": false,
+      "inci_components": [
+        "CI 12120"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu đỏ. Bột màu azo không tan. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/10).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_12370",
+      "name_vi": "Chất màu đỏ Pigment Red 112",
+      "name_en": "Pigment Red 112",
+      "inci_name": "CI 12370",
+      "is_blend": false,
+      "inci_components": [
+        "CI 12370"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu đỏ. Bột màu naphthol AS. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/11).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_12420",
+      "name_vi": "Chất màu đỏ Pigment Red 7",
+      "name_en": "Pigment Red 7",
+      "inci_name": "CI 12420",
+      "is_blend": false,
+      "inci_components": [
+        "CI 12420"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu đỏ. Bột màu naphthol AS. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/12).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_12480",
+      "name_vi": "Chất màu nâu Pigment Brown 1",
+      "name_en": "Pigment Brown 1",
+      "inci_name": "CI 12480",
+      "is_blend": false,
+      "inci_components": [
+        "CI 12480"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu nâu. Bột màu naphthol AS. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/13).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_12490",
+      "name_vi": "Chất màu đỏ Pigment Red 5",
+      "name_en": "Pigment Red 5",
+      "inci_name": "CI 12490",
+      "is_blend": false,
+      "inci_components": [
+        "CI 12490"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu đỏ. Bột màu naphthol AS; hay gặp trong son, phấn.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_12700",
+      "name_vi": "Chất màu vàng Solvent Yellow 16",
+      "name_en": "Solvent Yellow 16",
+      "inci_name": "CI 12700",
+      "is_blend": false,
+      "inci_components": [
+        "CI 12700"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu vàng. Màu azo pyrazolon tan dầu. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/15).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_13015",
+      "name_vi": "Chất màu vàng Acid Yellow 9",
+      "name_en": "Acid Yellow 9 (Food Yellow 2)",
+      "inci_name": "CI 13015",
+      "is_blend": false,
+      "inci_components": [
+        "CI 13015"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu vàng. Màu azo tan nước.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_14270",
+      "name_vi": "Chất màu cam Acid Orange 6",
+      "name_en": "Acid Orange 6",
+      "inci_name": "CI 14270",
+      "is_blend": false,
+      "inci_components": [
+        "CI 14270"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu cam. Màu azo tan nước.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_14815",
+      "name_vi": "Chất màu đỏ Food Red 1",
+      "name_en": "Food Red 1 (Scarlet GN)",
+      "inci_name": "CI 14815",
+      "is_blend": false,
+      "inci_components": [
+        "CI 14815"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu đỏ. Màu azo tan nước.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_15580",
+      "name_vi": "Chất màu đỏ Pigment Red 51",
+      "name_en": "Pigment Red 51 (lake bari)",
+      "inci_name": "CI 15580",
+      "is_blend": false,
+      "inci_components": [
+        "CI 15580"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Chất màu đỏ. Lake bari không tan.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_15620",
+      "name_vi": "Chất màu đỏ Acid Red 88",
+      "name_en": "Acid Red 88",
+      "inci_name": "CI 15620",
+      "is_blend": false,
+      "inci_components": [
+        "CI 15620"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu đỏ. Màu azo tan nước. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/24).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_15800",
+      "name_vi": "Chất màu đỏ Pigment Red 64",
+      "name_en": "Pigment Red 64 (D&C Red 31)",
+      "inci_name": "CI 15800",
+      "is_blend": false,
+      "inci_components": [
+        "CI 15800"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Chất màu đỏ. Lake canxi không tan. Không dùng cho sản phẩm bôi lên niêm mạc (Phụ lục IV/26).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_16230",
+      "name_vi": "Chất màu cam Acid Orange 10",
+      "name_en": "Acid Orange 10 (Orange G)",
+      "inci_name": "CI 16230",
+      "is_blend": false,
+      "inci_components": [
+        "CI 16230"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu cam. Màu azo tan nước. Không dùng cho sản phẩm bôi lên niêm mạc (Phụ lục IV/34).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_16290",
+      "name_vi": "Chất màu đỏ Acid Red 41",
+      "name_en": "Acid Red 41 (Ponceau 6R)",
+      "inci_name": "CI 16290",
+      "is_blend": false,
+      "inci_components": [
+        "CI 16290"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu đỏ. Màu azo tan nước.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_18050",
+      "name_vi": "Chất màu đỏ Food Red 10",
+      "name_en": "Food Red 10 (Red 2G)",
+      "inci_name": "CI 18050",
+      "is_blend": false,
+      "inci_components": [
+        "CI 18050"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu đỏ. Màu azo tan nước. Không dùng cho sản phẩm bôi lên niêm mạc (Phụ lục IV/38).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_18130",
+      "name_vi": "Chất màu đỏ Acid Red 155",
+      "name_en": "Acid Red 155",
+      "inci_name": "CI 18130",
+      "is_blend": false,
+      "inci_components": [
+        "CI 18130"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu đỏ. Màu azo tan nước. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/39).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_18690",
+      "name_vi": "Chất màu vàng Acid Yellow 121",
+      "name_en": "Acid Yellow 121 (phức crom)",
+      "inci_name": "CI 18690",
+      "is_blend": false,
+      "inci_components": [
+        "CI 18690"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu vàng. Phức kim loại tan nước. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/40).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_18736",
+      "name_vi": "Chất màu đỏ Acid Red 180",
+      "name_en": "Acid Red 180 (phức crom)",
+      "inci_name": "CI 18736",
+      "is_blend": false,
+      "inci_components": [
+        "CI 18736"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu đỏ. Phức kim loại tan nước. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/41).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_18820",
+      "name_vi": "Chất màu vàng Acid Yellow 11",
+      "name_en": "Acid Yellow 11",
+      "inci_name": "CI 18820",
+      "is_blend": false,
+      "inci_components": [
+        "CI 18820"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu vàng. Màu azo pyrazolon tan nước. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/42).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_18965",
+      "name_vi": "Chất màu vàng Acid Yellow 17",
+      "name_en": "Acid Yellow 17",
+      "inci_name": "CI 18965",
+      "is_blend": false,
+      "inci_components": [
+        "CI 18965"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu vàng. Màu azo pyrazolon tan nước.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_20040",
+      "name_vi": "Chất màu vàng Pigment Yellow 16",
+      "name_en": "Pigment Yellow 16",
+      "inci_name": "CI 20040",
+      "is_blend": false,
+      "inci_components": [
+        "CI 20040"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu vàng. Bột màu diazo; tạp chất 3,3'-dimethylbenzidin trong chất màu tối đa 5 ppm. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/45).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_20470",
+      "name_vi": "Chất màu đen xanh Acid Black 1",
+      "name_en": "Acid Black 1 (Amido Black 10B)",
+      "inci_name": "CI 20470",
+      "is_blend": false,
+      "inci_components": [
+        "CI 20470"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu đen xanh. Màu diazo tan nước. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/46).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_21100",
+      "name_vi": "Chất màu vàng Pigment Yellow 13",
+      "name_en": "Pigment Yellow 13",
+      "inci_name": "CI 21100",
+      "is_blend": false,
+      "inci_components": [
+        "CI 21100"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu vàng. Bột màu diazo; tạp chất 3,3'-dimethylbenzidin trong chất màu tối đa 5 ppm. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/47).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_21108",
+      "name_vi": "Chất màu vàng Pigment Yellow 83",
+      "name_en": "Pigment Yellow 83",
+      "inci_name": "CI 21108",
+      "is_blend": false,
+      "inci_components": [
+        "CI 21108"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu vàng. Bột màu diazo; tạp chất 3,3'-dimethylbenzidin trong chất màu tối đa 5 ppm. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/48).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_21230",
+      "name_vi": "Chất màu vàng Solvent Yellow 29",
+      "name_en": "Solvent Yellow 29",
+      "inci_name": "CI 21230",
+      "is_blend": false,
+      "inci_components": [
+        "CI 21230"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu vàng. Màu diazo tan dầu. Không dùng cho sản phẩm bôi lên niêm mạc (Phụ lục IV/49).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_24790",
+      "name_vi": "Chất màu đỏ Acid Red 163",
+      "name_en": "Acid Red 163",
+      "inci_name": "CI 24790",
+      "is_blend": false,
+      "inci_components": [
+        "CI 24790"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu đỏ. Màu diazo tan nước. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/50).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_27755",
+      "name_vi": "Chất màu đen Food Black 2",
+      "name_en": "Food Black 2",
+      "inci_name": "CI 27755",
+      "is_blend": false,
+      "inci_components": [
+        "CI 27755"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu đen. Màu diazo tan nước.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_40215",
+      "name_vi": "Chất màu vàng cam Direct Orange 39",
+      "name_en": "Direct Orange 39",
+      "inci_name": "CI 40215",
+      "is_blend": false,
+      "inci_components": [
+        "CI 40215"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu vàng cam. Màu stilben tan nước. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/54).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_42045",
+      "name_vi": "Chất màu xanh dương Acid Blue 1",
+      "name_en": "Acid Blue 1 (Patent Blue VF)",
+      "inci_name": "CI 42045",
+      "is_blend": false,
+      "inci_components": [
+        "CI 42045"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu xanh dương. Màu triarylmetan tan nước. Không dùng cho sản phẩm bôi lên niêm mạc (Phụ lục IV/59).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_42080",
+      "name_vi": "Chất màu xanh dương Acid Blue 7",
+      "name_en": "Acid Blue 7",
+      "inci_name": "CI 42080",
+      "is_blend": false,
+      "inci_components": [
+        "CI 42080"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu xanh dương. Màu triarylmetan tan nước. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/62).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_42100",
+      "name_vi": "Chất màu xanh lục Acid Green 9",
+      "name_en": "Acid Green 9",
+      "inci_name": "CI 42100",
+      "is_blend": false,
+      "inci_components": [
+        "CI 42100"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu xanh lục. Màu triarylmetan tan nước. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/64).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_42170",
+      "name_vi": "Chất màu xanh lục Acid Green 22",
+      "name_en": "Acid Green 22",
+      "inci_name": "CI 42170",
+      "is_blend": false,
+      "inci_components": [
+        "CI 42170"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu xanh lục. Màu triarylmetan tan nước. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/65).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_42510",
+      "name_vi": "Chất màu đỏ tím Basic Violet 14",
+      "name_en": "Basic Violet 14 (fuchsin)",
+      "inci_name": "CI 42510",
+      "is_blend": false,
+      "inci_components": [
+        "CI 42510"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu đỏ tím. Màu triarylmetan cation. Không dùng cho sản phẩm bôi lên niêm mạc (Phụ lục IV/66).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_42735",
+      "name_vi": "Chất màu xanh dương Acid Blue 104",
+      "name_en": "Acid Blue 104",
+      "inci_name": "CI 42735",
+      "is_blend": false,
+      "inci_components": [
+        "CI 42735"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu xanh dương. Màu triarylmetan tan nước. Không dùng cho sản phẩm bôi lên niêm mạc (Phụ lục IV/68).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_44045",
+      "name_vi": "Chất màu xanh dương Basic Blue 26",
+      "name_en": "Basic Blue 26",
+      "inci_name": "CI 44045",
+      "is_blend": false,
+      "inci_components": [
+        "CI 44045"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu xanh dương. Màu triarylmetan cation. Không dùng cho sản phẩm bôi lên niêm mạc (Phụ lục IV/69).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_44090",
+      "name_vi": "Chất màu xanh lục Food Green 4",
+      "name_en": "Food Green 4 (Green S)",
+      "inci_name": "CI 44090",
+      "is_blend": false,
+      "inci_components": [
+        "CI 44090"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu xanh lục. Màu thực phẩm E142, tan nước.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_45190",
+      "name_vi": "Chất màu tím Acid Violet 9",
+      "name_en": "Acid Violet 9",
+      "inci_name": "CI 45190",
+      "is_blend": false,
+      "inci_components": [
+        "CI 45190"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu tím. Màu xanthen tan nước. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/72).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_45220",
+      "name_vi": "Chất màu đỏ hồng Acid Red 50",
+      "name_en": "Acid Red 50",
+      "inci_name": "CI 45220",
+      "is_blend": false,
+      "inci_components": [
+        "CI 45220"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu đỏ hồng. Màu xanthen tan nước. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/73).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_50325",
+      "name_vi": "Chất màu tím Acid Violet 50",
+      "name_en": "Acid Violet 50",
+      "inci_name": "CI 50325",
+      "is_blend": false,
+      "inci_components": [
+        "CI 50325"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu tím. Màu azin tan nước. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/83).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_50420",
+      "name_vi": "Chất màu đen Acid Black 2",
+      "name_en": "Acid Black 2 (nigrosin sulfonat)",
+      "inci_name": "CI 50420",
+      "is_blend": false,
+      "inci_components": [
+        "CI 50420"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu đen. Màu nigrosin tan nước. Không dùng cho sản phẩm bôi lên niêm mạc (Phụ lục IV/84).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_51319",
+      "name_vi": "Chất màu tím Pigment Violet 23",
+      "name_en": "Pigment Violet 23",
+      "inci_name": "CI 51319",
+      "is_blend": false,
+      "inci_components": [
+        "CI 51319"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu tím. Bột màu dioxazin rất bền. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/85).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_60724",
+      "name_vi": "Chất màu tím Disperse Violet 27",
+      "name_en": "Disperse Violet 27",
+      "inci_name": "CI 60724",
+      "is_blend": false,
+      "inci_components": [
+        "CI 60724"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu tím. Màu anthraquinon. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/88).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_61585",
+      "name_vi": "Chất màu xanh dương Acid Blue 80",
+      "name_en": "Acid Blue 80",
+      "inci_name": "CI 61585",
+      "is_blend": false,
+      "inci_components": [
+        "CI 61585"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu xanh dương. Màu anthraquinon tan nước. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/93).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_69800",
+      "name_vi": "Chất màu xanh dương Pigment Blue 60",
+      "name_en": "Pigment Blue 60 (indanthron)",
+      "inci_name": "CI 69800",
+      "is_blend": false,
+      "inci_components": [
+        "CI 69800"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu xanh dương. Bột màu indanthron rất bền ánh sáng.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_71105",
+      "name_vi": "Chất màu cam Vat Orange 7",
+      "name_en": "Vat Orange 7 (perinon)",
+      "inci_name": "CI 71105",
+      "is_blend": false,
+      "inci_components": [
+        "CI 71105"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu cam. Bột màu perinon. Không dùng cho sản phẩm bôi lên niêm mạc (Phụ lục IV/97).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_73385",
+      "name_vi": "Chất màu tím Vat Violet 1",
+      "name_en": "Vat Violet 1",
+      "inci_name": "CI 73385",
+      "is_blend": false,
+      "inci_components": [
+        "CI 73385"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu tím. Bột màu thioindigo.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_73900",
+      "name_vi": "Chất màu tím đỏ Pigment Violet 19",
+      "name_en": "Pigment Violet 19 (quinacridon)",
+      "inci_name": "CI 73900",
+      "is_blend": false,
+      "inci_components": [
+        "CI 73900"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu tím đỏ. Bột màu quinacridon rất bền. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/102).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_73915",
+      "name_vi": "Chất màu đỏ tím Pigment Red 122",
+      "name_en": "Pigment Red 122 (quinacridon)",
+      "inci_name": "CI 73915",
+      "is_blend": false,
+      "inci_components": [
+        "CI 73915"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu đỏ tím. Bột màu quinacridon rất bền. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/103).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_acid_red_195",
+      "name_vi": "Chất màu đỏ Acid Red 195",
+      "name_en": "Acid Red 195",
+      "inci_name": "Acid Red 195",
+      "is_blend": false,
+      "inci_components": [
+        "Acid Red 195"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu đỏ. Màu azo pyrazolon tan nước. Không dùng cho sản phẩm bôi lên niêm mạc (Phụ lục IV/153).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_75135",
+      "name_vi": "Rubixanthin (chất màu vàng carotenoid)",
+      "name_en": "Rubixanthin",
+      "inci_name": "CI 75135",
+      "is_blend": false,
+      "inci_components": [
+        "CI 75135"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu vàng cam carotenoid. Carotenoid tan dầu (có trong quả tầm xuân); nhạy oxy hoá, ánh sáng.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_75810",
+      "name_vi": "Phức đồng chlorophyll (chất màu xanh lục)",
+      "name_en": "Chlorophyll copper complex",
+      "inci_name": "CI 75810",
+      "is_blend": false,
+      "inci_components": [
+        "CI 75810"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất màu xanh lục tự nhiên. Diệp lục gắn đồng (E141), bền màu hơn diệp lục thường.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ci_77820",
+      "name_vi": "Bột bạc (chất màu)",
+      "name_en": "Silver powder",
+      "inci_name": "CI 77820",
+      "is_blend": false,
+      "inci_components": [
+        "CI 77820"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.2
+      },
+      "allergens": [],
+      "notes": "Chất màu ánh bạc. Bột bạc kích thước 100 nm đến 1 mm (không phải nano); Phụ lục IV/142 (sửa đổi 2026/78): chỉ dùng cho sản phẩm môi và phấn mắt, tối đa 0,2%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_calcium_stearate",
+      "name_vi": "Canxi stearat",
+      "name_en": "Calcium stearate",
+      "inci_name": "Calcium Stearate",
+      "is_blend": false,
+      "inci_components": [
+        "Calcium Stearate"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất chống vón, tạo độ bám cho phấn. Muối canxi của axit stearic; tăng độ bám và trơn cho phấn nén, phấn rời (Phụ lục IV/150).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
     }
   ],
   "regulatory_limits": [
@@ -74466,6 +76086,19 @@
       "conditions": "Chỉ phấn nền dạng bột và xịt khử mùi; bạc trong nguyên liệu tối đa 2,5%.",
       "source_id": "src_eu_annex_v",
       "note": null
+    },
+    {
+      "id": "lim_ci_77820",
+      "ingredient_id": "ing_ci_77820",
+      "jurisdiction": "EU",
+      "ref": "Annex IV/142",
+      "product_type": "leave_on",
+      "max_pct": 0.2,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ dùng cho sản phẩm môi và phấn mắt; hạt 100 nm đến 1 mm.",
+      "source_id": "src_eu_annex_iv",
+      "note": null
     }
   ],
   "equipment": [
@@ -84592,6 +86225,771 @@
       "text_vi": "Kem sữa tươi: rất dễ nhiễm khuẩn và ôi; cần hệ bảo quản mạnh hoặc làm lượng nhỏ, bảo quản lạnh, dùng ngay.",
       "source_ids": [
         "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_10006",
+      "scope": "ingredient",
+      "target_id": "ing_ci_10006",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu xanh lục Pigment Green 8 (CI 10006): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/1).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_10020",
+      "scope": "ingredient",
+      "target_id": "ing_ci_10020",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu xanh lục Acid Green 1 (CI 10020): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/2).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_11680",
+      "scope": "ingredient",
+      "target_id": "ing_ci_11680",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu vàng Pigment Yellow 1 (CI 11680): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/4).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_11710",
+      "scope": "ingredient",
+      "target_id": "ing_ci_11710",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu vàng Pigment Yellow 3 (CI 11710): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/5).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_11725",
+      "scope": "ingredient",
+      "target_id": "ing_ci_11725",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu cam Pigment Orange 1 (CI 11725): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/6).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_12010",
+      "scope": "ingredient",
+      "target_id": "ing_ci_12010",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu đỏ Solvent Red 3 (CI 12010): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/8).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_12120",
+      "scope": "ingredient",
+      "target_id": "ing_ci_12120",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu đỏ Pigment Red 3 (CI 12120): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/10).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_12370",
+      "scope": "ingredient",
+      "target_id": "ing_ci_12370",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu đỏ Pigment Red 112 (CI 12370): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/11).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_12420",
+      "scope": "ingredient",
+      "target_id": "ing_ci_12420",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu đỏ Pigment Red 7 (CI 12420): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/12).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_12480",
+      "scope": "ingredient",
+      "target_id": "ing_ci_12480",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu nâu Pigment Brown 1 (CI 12480): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/13).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_12700",
+      "scope": "ingredient",
+      "target_id": "ing_ci_12700",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu vàng Solvent Yellow 16 (CI 12700): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/15).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_15620",
+      "scope": "ingredient",
+      "target_id": "ing_ci_15620",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu đỏ Acid Red 88 (CI 15620): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/24).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_15800",
+      "scope": "ingredient",
+      "target_id": "ing_ci_15800",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu đỏ Pigment Red 64 (CI 15800): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/26).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_16230",
+      "scope": "ingredient",
+      "target_id": "ing_ci_16230",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu cam Acid Orange 10 (CI 16230): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/34).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_18050",
+      "scope": "ingredient",
+      "target_id": "ing_ci_18050",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu đỏ Food Red 10 (CI 18050): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/38).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_18130",
+      "scope": "ingredient",
+      "target_id": "ing_ci_18130",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu đỏ Acid Red 155 (CI 18130): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/39).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_18690",
+      "scope": "ingredient",
+      "target_id": "ing_ci_18690",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu vàng Acid Yellow 121 (CI 18690): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/40).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_18736",
+      "scope": "ingredient",
+      "target_id": "ing_ci_18736",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu đỏ Acid Red 180 (CI 18736): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/41).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_18820",
+      "scope": "ingredient",
+      "target_id": "ing_ci_18820",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu vàng Acid Yellow 11 (CI 18820): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/42).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_20040",
+      "scope": "ingredient",
+      "target_id": "ing_ci_20040",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu vàng Pigment Yellow 16 (CI 20040): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/45); tạp chất 3,3'-dimethylbenzidin trong chất màu tối đa 5 ppm.",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_20470",
+      "scope": "ingredient",
+      "target_id": "ing_ci_20470",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu đen xanh Acid Black 1 (CI 20470): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/46).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_21100",
+      "scope": "ingredient",
+      "target_id": "ing_ci_21100",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu vàng Pigment Yellow 13 (CI 21100): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/47); tạp chất 3,3'-dimethylbenzidin trong chất màu tối đa 5 ppm.",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_21108",
+      "scope": "ingredient",
+      "target_id": "ing_ci_21108",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu vàng Pigment Yellow 83 (CI 21108): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/48); tạp chất 3,3'-dimethylbenzidin trong chất màu tối đa 5 ppm.",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_21230",
+      "scope": "ingredient",
+      "target_id": "ing_ci_21230",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu vàng Solvent Yellow 29 (CI 21230): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/49).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_24790",
+      "scope": "ingredient",
+      "target_id": "ing_ci_24790",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu đỏ Acid Red 163 (CI 24790): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/50).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_40215",
+      "scope": "ingredient",
+      "target_id": "ing_ci_40215",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu vàng cam Direct Orange 39 (CI 40215): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/54).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_42045",
+      "scope": "ingredient",
+      "target_id": "ing_ci_42045",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu xanh dương Acid Blue 1 (CI 42045): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/59).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_42080",
+      "scope": "ingredient",
+      "target_id": "ing_ci_42080",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu xanh dương Acid Blue 7 (CI 42080): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/62).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_42100",
+      "scope": "ingredient",
+      "target_id": "ing_ci_42100",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu xanh lục Acid Green 9 (CI 42100): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/64).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_42170",
+      "scope": "ingredient",
+      "target_id": "ing_ci_42170",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu xanh lục Acid Green 22 (CI 42170): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/65).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_42510",
+      "scope": "ingredient",
+      "target_id": "ing_ci_42510",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu đỏ tím Basic Violet 14 (CI 42510): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/66).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_42735",
+      "scope": "ingredient",
+      "target_id": "ing_ci_42735",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu xanh dương Acid Blue 104 (CI 42735): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/68).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_44045",
+      "scope": "ingredient",
+      "target_id": "ing_ci_44045",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu xanh dương Basic Blue 26 (CI 44045): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/69).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_45190",
+      "scope": "ingredient",
+      "target_id": "ing_ci_45190",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu tím Acid Violet 9 (CI 45190): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/72).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_45220",
+      "scope": "ingredient",
+      "target_id": "ing_ci_45220",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu đỏ hồng Acid Red 50 (CI 45220): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/73).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_50325",
+      "scope": "ingredient",
+      "target_id": "ing_ci_50325",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu tím Acid Violet 50 (CI 50325): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/83).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_50420",
+      "scope": "ingredient",
+      "target_id": "ing_ci_50420",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu đen Acid Black 2 (CI 50420): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/84).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_51319",
+      "scope": "ingredient",
+      "target_id": "ing_ci_51319",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu tím Pigment Violet 23 (CI 51319): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/85).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_60724",
+      "scope": "ingredient",
+      "target_id": "ing_ci_60724",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu tím Disperse Violet 27 (CI 60724): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/88).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_61585",
+      "scope": "ingredient",
+      "target_id": "ing_ci_61585",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu xanh dương Acid Blue 80 (CI 61585): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/93).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_71105",
+      "scope": "ingredient",
+      "target_id": "ing_ci_71105",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu cam Vat Orange 7 (CI 71105): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/97).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_73900",
+      "scope": "ingredient",
+      "target_id": "ing_ci_73900",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu tím đỏ Pigment Violet 19 (CI 73900): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/102).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_73915",
+      "scope": "ingredient",
+      "target_id": "ing_ci_73915",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu đỏ tím Pigment Red 122 (CI 73915): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/103).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_acid_red_195",
+      "scope": "ingredient",
+      "target_id": "ing_acid_red_195",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chất màu đỏ Acid Red 195 (ACID RED 195): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/153).",
+      "source_ids": [
+        "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_77820",
+      "scope": "ingredient",
+      "target_id": "ing_ci_77820",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Bột bạc CI 77820: chỉ được dùng cho sản phẩm môi và phấn mắt, tối đa 0,2%, kích thước hạt 100 nm đến 1 mm (Phụ lục IV/142, sửa đổi 2026/78).",
+      "source_ids": [
+        "src_eu_annex_iv"
       ],
       "status": "pending_review",
       "created_by": "usr_editorial",

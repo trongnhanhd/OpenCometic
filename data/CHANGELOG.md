@@ -57,6 +57,11 @@
 - `catalog/inci_catalog.csv`: thêm 15 chất phổ biến tiếp theo (Open Beauty Facts), thứ hạng 2758–2772; tổng 2772 (1756 popular).
 - `catalog/catalog_guides.csv`: thêm 71 hướng dẫn (tổng 1998): muối kẽm tan theo Phụ lục III/24 (sửa đổi (EU) 2026/909, tối đa 1% tính theo Zn), kẽm phenolsulfonat (III/25), nhôm zirconi chống mồ hôi (III/50), flo amin cho răng miệng, amoniac (III/4), amit DEA/DIPA, chiết xuất và nước cất thông/bách/linh sam (chỉ số peroxide dưới 10 mmol/L), cùng chiết xuất, nước cất thực vật và chất phổ biến còn lại. Bỏ qua chất có tên trong Phụ lục II (borat, zirconi dioxit, copolymer styrene/acrylat natri), hương liệu, chất màu, thuốc nhuộm tóc.
 
+## v2.41.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm 60 nguyên liệu, tổng 2407. Gồm 56 chất màu Phụ lục IV còn lại: bột màu azo và naphthol (Pigment Red 3, 5, 7, 112, Pigment Yellow 1, 3, 13, 16, 83…), quinacridon (Pigment Violet 19, Pigment Red 122), dioxazin, indanthron, màu tan nước nhóm acid (Acid Blue, Acid Green, Acid Red…), màu thực phẩm Green S, Food Black 2. Trong đó 29 chất chỉ dùng cho sản phẩm rửa trôi và 15 chất không dùng cho sản phẩm bôi lên niêm mạc; 3 bột màu diazo phải có tạp chất 3,3'-dimethylbenzidin dưới 5 ppm.
+- Thêm rubixanthin (CI 75135), phức đồng chlorophyll (CI 75810), bột bạc CI 77820 (Phụ lục IV/142 sửa đổi 2026/78: chỉ cho sản phẩm môi và phấn mắt, tối đa 0,2%) và canxi stearat.
+- Thêm 1 giới hạn EU và 45 cảnh báo, quản trị viên đã duyệt trong migration. Migration `20261223700000_ingredient_library_v61.sql`.
+
 ## v2.40.0 – 2026-12-16
 - Thư viện nguyên liệu: thêm 69 nguyên liệu, tổng 2347. Gồm 29 chiết xuất và tinh dầu lá kim còn lại (linh sam, vân sam, thông, thuja; Phụ lục III, cần chỉ số peroxide dưới 10 mmol/L), 12 este allyl (allyl alcohol tự do dưới 0,1%), 15 thảo mộc thơm (tuyết tùng Atlas, thì là Ai Cập 0,4% sản phẩm lưu lại, đinh hương thân, oải hương lai, thuỷ tiên, tô hợp, opoponax, opopanax).
 - Thêm 13 chất khác: hóa chất móng HEMA và di-HEMA trimethylhexyl dicarbamat (III/313, 314, chỉ dùng chuyên nghiệp), methyl methacrylat, TMPTA; ba chất lọc UV mới (tris-biphenyl triazin 10%, phenylen bis-diphenyltriazin 5%, methoxypropylamino cyclohexenyliden ethoxyethylcyanoacetat 3%); bạc citrat (V/59, 0,2%), amoni bạc kẽm nhôm silicat (V/61, 1%); natri metasilicat, maltol, bơ và kem sữa (dị ứng sữa).

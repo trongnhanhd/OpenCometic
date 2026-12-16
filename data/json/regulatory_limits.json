@@ -10567,5 +10567,18 @@
     "conditions": "Chỉ phấn nền dạng bột và xịt khử mùi; bạc trong nguyên liệu tối đa 2,5%.",
     "source_id": "src_eu_annex_v",
     "note": null
+  },
+  {
+    "id": "lim_ci_77820",
+    "ingredient_id": "ing_ci_77820",
+    "jurisdiction": "EU",
+    "ref": "Annex IV/142",
+    "product_type": "leave_on",
+    "max_pct": 0.2,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": "Chỉ dùng cho sản phẩm môi và phấn mắt; hạt 100 nm đến 1 mm.",
+    "source_id": "src_eu_annex_iv",
+    "note": null
   }
 ]
