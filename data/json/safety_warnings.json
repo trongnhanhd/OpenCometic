@@ -10026,5 +10026,142 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_tosylamide_formaldehyde_resin",
+    "scope": "ingredient",
+    "target_id": "ing_tosylamide_formaldehyde_resin",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Nhựa tosylamide/formaldehyde: chất gây dị ứng tiếp xúc hay gặp trong sơn móng (viêm da quanh móng, mí mắt); tránh cho người dị ứng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_capsicum_annuum_fruit_extract",
+    "scope": "ingredient",
+    "target_id": "ing_capsicum_annuum_fruit_extract",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Chiết xuất ớt: capsaicin gây nóng rát; đeo găng khi pha, tránh mắt, niêm mạc, da tổn thương.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cinnamomum_cassia_bark_extract",
+    "scope": "ingredient",
+    "target_id": "ing_cinnamomum_cassia_bark_extract",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Chiết xuất vỏ quế: chứa cinnamal gây mẫn cảm; dùng dưới 1%, tránh vùng mặt.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cymbopogon_flexuosus_oil",
+    "scope": "ingredient",
+    "target_id": "ing_cymbopogon_flexuosus_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu sả chanh Đông Ấn: nhiều citral gây mẫn cảm; sản phẩm lưu trên da dùng dưới 0,7%.",
+    "source_ids": [
+      "src_opencosmetic_editorial",
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_usnea_barbata_extract",
+    "scope": "ingredient",
+    "target_id": "ing_usnea_barbata_extract",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "Chiết xuất usnea: địa y, axit usnic có thể gây dị ứng tiếp xúc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_retinyl_retinoate",
+    "scope": "ingredient",
+    "target_id": "ing_retinyl_retinoate",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Retinyl retinoat: retinoid, dùng buổi tối và kèm chống nắng; phụ nữ mang thai nên hỏi ý kiến bác sĩ trước khi dùng retinoid.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_capryloyl_salicylic_acid",
+    "scope": "ingredient",
+    "target_id": "ing_capryloyl_salicylic_acid",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Capryloyl salicylic acid: dẫn xuất salicylat; không dùng cho sản phẩm trẻ dưới 3 tuổi.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tetrasodium_edta",
+    "scope": "ingredient",
+    "target_id": "ing_tetrasodium_edta",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Tetranatri EDTA: khó phân huỷ sinh học; có thể thay bằng natri phytat hoặc tetranatri glutamat diacetat (GLDA).",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
