@@ -4956,5 +4956,608 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_sodium_fluoride",
+    "scope": "ingredient",
+    "target_id": "ing_sodium_fluoride",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Natri florua: chỉ dùng cho sản phẩm răng miệng, tổng flo tối đa 0,15% tính theo F; trẻ dưới 6 tuổi dùng lượng bằng hạt đậu, có người lớn giám sát; không nuốt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sodium_monofluorophosphate",
+    "scope": "ingredient",
+    "target_id": "ing_sodium_monofluorophosphate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Natri monofluorophosphat: chỉ dùng cho sản phẩm răng miệng, tổng flo tối đa 0,15% tính theo F; trẻ dưới 6 tuổi dùng lượng bằng hạt đậu, có người lớn giám sát; không nuốt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_stannous_fluoride",
+    "scope": "ingredient",
+    "target_id": "ing_stannous_fluoride",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Thiếc(II) florua: chỉ dùng cho sản phẩm răng miệng, tổng flo tối đa 0,15% tính theo F; trẻ dưới 6 tuổi dùng lượng bằng hạt đậu, có người lớn giám sát; không nuốt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_potassium_fluoride",
+    "scope": "ingredient",
+    "target_id": "ing_potassium_fluoride",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Kali florua: chỉ dùng cho sản phẩm răng miệng, tổng flo tối đa 0,15% tính theo F; trẻ dưới 6 tuổi dùng lượng bằng hạt đậu, có người lớn giám sát; không nuốt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ammonium_monofluorophosphate",
+    "scope": "ingredient",
+    "target_id": "ing_ammonium_monofluorophosphate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Amoni monofluorophosphat: chỉ dùng cho sản phẩm răng miệng, tổng flo tối đa 0,15% tính theo F; trẻ dưới 6 tuổi dùng lượng bằng hạt đậu, có người lớn giám sát; không nuốt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_calcium_fluoride",
+    "scope": "ingredient",
+    "target_id": "ing_calcium_fluoride",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Canxi florua: chỉ dùng cho sản phẩm răng miệng, tổng flo tối đa 0,15% tính theo F; trẻ dưới 6 tuổi dùng lượng bằng hạt đậu, có người lớn giám sát; không nuốt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ammonium_fluoride",
+    "scope": "ingredient",
+    "target_id": "ing_ammonium_fluoride",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Amoni florua: chỉ dùng cho sản phẩm răng miệng, tổng flo tối đa 0,15% tính theo F; trẻ dưới 6 tuổi dùng lượng bằng hạt đậu, có người lớn giám sát; không nuốt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_aluminum_fluoride",
+    "scope": "ingredient",
+    "target_id": "ing_aluminum_fluoride",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Nhôm florua: chỉ dùng cho sản phẩm răng miệng, tổng flo tối đa 0,15% tính theo F; trẻ dưới 6 tuổi dùng lượng bằng hạt đậu, có người lớn giám sát; không nuốt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_magnesium_fluoride",
+    "scope": "ingredient",
+    "target_id": "ing_magnesium_fluoride",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Magie florua: chỉ dùng cho sản phẩm răng miệng, tổng flo tối đa 0,15% tính theo F; trẻ dưới 6 tuổi dùng lượng bằng hạt đậu, có người lớn giám sát; không nuốt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sodium_fluorosilicate",
+    "scope": "ingredient",
+    "target_id": "ing_sodium_fluorosilicate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Natri fluorosilicat: chỉ dùng cho sản phẩm răng miệng, tổng flo tối đa 0,15% tính theo F; trẻ dưới 6 tuổi dùng lượng bằng hạt đậu, có người lớn giám sát; không nuốt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_potassium_fluorosilicate",
+    "scope": "ingredient",
+    "target_id": "ing_potassium_fluorosilicate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Kali fluorosilicat: chỉ dùng cho sản phẩm răng miệng, tổng flo tối đa 0,15% tính theo F; trẻ dưới 6 tuổi dùng lượng bằng hạt đậu, có người lớn giám sát; không nuốt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ammonium_fluorosilicate",
+    "scope": "ingredient",
+    "target_id": "ing_ammonium_fluorosilicate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Amoni fluorosilicat: chỉ dùng cho sản phẩm răng miệng, tổng flo tối đa 0,15% tính theo F; trẻ dưới 6 tuổi dùng lượng bằng hạt đậu, có người lớn giám sát; không nuốt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cetylamine_hydrofluoride",
+    "scope": "ingredient",
+    "target_id": "ing_cetylamine_hydrofluoride",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Cetylamine hydrofluorid: chỉ dùng cho sản phẩm răng miệng, tổng flo tối đa 0,15% tính theo F; trẻ dưới 6 tuổi dùng lượng bằng hạt đậu, có người lớn giám sát; không nuốt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_octadecenyl_ammonium_fluoride",
+    "scope": "ingredient",
+    "target_id": "ing_octadecenyl_ammonium_fluoride",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Octadecenyl-amoni florua: chỉ dùng cho sản phẩm răng miệng, tổng flo tối đa 0,15% tính theo F; trẻ dưới 6 tuổi dùng lượng bằng hạt đậu, có người lớn giám sát; không nuốt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_strontium_chloride_hexahydrate",
+    "scope": "ingredient",
+    "target_id": "ing_strontium_chloride_hexahydrate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Stronti clorua hexahydrat: kem đánh răng tối đa 3,5%, dầu gội và sản phẩm mặt 2,1% (tính theo stronti); không dùng thường xuyên cho trẻ em.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_strontium_chloride",
+    "scope": "ingredient",
+    "target_id": "ing_strontium_chloride",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Stronti clorua: kem đánh răng tối đa 3,5%, dầu gội và sản phẩm mặt 2,1% (tính theo stronti); không dùng thường xuyên cho trẻ em.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_strontium_acetate",
+    "scope": "ingredient",
+    "target_id": "ing_strontium_acetate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Stronti acetat: chỉ kem đánh răng, tối đa 3,5% tính theo stronti; không dùng thường xuyên cho trẻ em.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hydroxyapatite",
+    "scope": "ingredient",
+    "target_id": "ing_hydroxyapatite",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Hydroxyapatit dạng nano: kem đánh răng tối đa 10%, nước súc miệng 0,465%; không dùng dạng có thể hít vào phổi.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_zinc_citrate",
+    "scope": "ingredient",
+    "target_id": "ing_zinc_citrate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Kẽm citrat: tối đa 1% tính theo kẽm (khoảng 2,9% muối); nước súc miệng 0,1%.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_zinc_chloride",
+    "scope": "ingredient",
+    "target_id": "ing_zinc_chloride",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Kẽm clorua: tối đa 1% tính theo kẽm (khoảng 2,1% muối); nước súc miệng 0,1%. Dạng đặc ăn da.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_potassium_chlorate",
+    "scope": "ingredient",
+    "target_id": "ing_potassium_chlorate",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Kali clorat: kem đánh răng tối đa 5%, sản phẩm khác 3%; chất oxy hoá mạnh, dễ cháy nổ khi trộn với chất hữu cơ khô.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sodium_chlorate",
+    "scope": "ingredient",
+    "target_id": "ing_sodium_chlorate",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Natri clorat: kem đánh răng tối đa 5%, sản phẩm khác 3%; chất oxy hoá mạnh, dễ cháy nổ khi trộn với chất hữu cơ khô.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hydrogen_peroxide",
+    "scope": "ingredient",
+    "target_id": "ing_hydrogen_peroxide",
+    "severity": "danger",
+    "category": "handling",
+    "text_vi": "Hydro peroxid: tóc tối đa 12%, da 4%, móng 2%, răng miệng 0,1% (làm trắng răng trên 0,1% chỉ nha sĩ). Dung dịch đặc gây bỏng da, mắt; đeo găng và kính, không dùng cho trẻ em.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hexetidine",
+    "scope": "ingredient",
+    "target_id": "ing_hexetidine",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Hexetidine: tối đa 0,1%.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_triclosan",
+    "scope": "ingredient",
+    "target_id": "ing_triclosan",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Triclosan: tối đa 0,3% và chỉ trong một số loại sản phẩm (kem đánh răng, xà phòng rửa tay, sữa tắm, lăn khử mùi không xịt, phấn mặt, che khuyết điểm, móng); nước súc miệng 0,2%. Nghi ngờ gây rối loạn nội tiết, nên tránh.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_benzoyl_peroxide",
+    "scope": "ingredient",
+    "target_id": "ing_benzoyl_peroxide",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Benzoyl peroxid (móng giả): chỉ dùng trong hệ móng giả chuyên nghiệp, tối đa 0,7% sau khi trộn; tránh tiếp xúc da.",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_p_hydroxyanisole",
+    "scope": "ingredient",
+    "target_id": "ing_p_hydroxyanisole",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "p-Hydroxyanisole: chỉ dùng trong hệ móng giả chuyên nghiệp, tối đa 0,02% sau khi trộn; tránh tiếp xúc da.",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_dimethylol_ethylene_thiourea",
+    "scope": "ingredient",
+    "target_id": "ing_dimethylol_ethylene_thiourea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Dimethylol ethylene thiourea: chỉ sản phẩm tóc và móng, tối đa 2%; không dùng trong bình xịt; giải phóng formaldehyde.",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_acetone",
+    "scope": "ingredient",
+    "target_id": "ing_acetone",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Aceton: rất dễ cháy; pha xa nguồn lửa, nơi thoáng khí, đậy kín; không hít hơi đậm đặc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ethyl_acetate",
+    "scope": "ingredient",
+    "target_id": "ing_ethyl_acetate",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Ethyl acetat: rất dễ cháy; pha xa nguồn lửa, nơi thoáng khí, đậy kín; không hít hơi đậm đặc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_butyl_acetate",
+    "scope": "ingredient",
+    "target_id": "ing_butyl_acetate",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Butyl acetat: rất dễ cháy; pha xa nguồn lửa, nơi thoáng khí, đậy kín; không hít hơi đậm đặc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_n_butyl_alcohol",
+    "scope": "ingredient",
+    "target_id": "ing_n_butyl_alcohol",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "n-Butanol: rất dễ cháy; pha xa nguồn lửa, nơi thoáng khí, đậy kín; không hít hơi đậm đặc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_diacetone_alcohol",
+    "scope": "ingredient",
+    "target_id": "ing_diacetone_alcohol",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Diacetone alcohol: rất dễ cháy; pha xa nguồn lửa, nơi thoáng khí, đậy kín; không hít hơi đậm đặc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_nitrocellulose",
+    "scope": "ingredient",
+    "target_id": "ing_nitrocellulose",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Nitrocellulose: rất dễ cháy; pha xa nguồn lửa, nơi thoáng khí, đậy kín; không hít hơi đậm đặc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]

@@ -51843,5 +51843,1598 @@
     "status": "approved",
     "origin": "synthetic",
     "is_vegan": true
+  },
+  {
+    "id": "ing_sodium_fluoride",
+    "name_vi": "Natri florua",
+    "name_en": "Sodium Fluoride",
+    "inci_name": "Sodium Fluoride",
+    "is_blend": false,
+    "inci_components": [
+      "Sodium Fluoride"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 0.32
+    },
+    "allergens": [],
+    "notes": "Chất chống sâu răng (fluor). EU: tối đa 0,15% tính theo F (khoảng 0,32% NaF) trong sản phẩm vùng miệng. Chỉ dùng cho sản phẩm răng miệng; tổng flo tối đa 0,15% tính theo F. Kem đánh răng 0,1–0,15% F phải ghi cảnh báo cho trẻ dưới 6 tuổi (dùng lượng bằng hạt đậu, có người lớn giám sát).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sodium_monofluorophosphate",
+    "name_vi": "Natri monofluorophosphat (MFP)",
+    "name_en": "Sodium Monofluorophosphate",
+    "inci_name": "Sodium Monofluorophosphate",
+    "is_blend": false,
+    "inci_components": [
+      "Sodium Monofluorophosphate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.3,
+      "max": 1.1
+    },
+    "allergens": [],
+    "notes": "Chất chống sâu răng (fluor). EU: tối đa 0,15% tính theo F (khoảng 1,14% MFP). Chỉ dùng cho sản phẩm răng miệng; tổng flo tối đa 0,15% tính theo F. Kem đánh răng 0,1–0,15% F phải ghi cảnh báo cho trẻ dưới 6 tuổi (dùng lượng bằng hạt đậu, có người lớn giám sát).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_stannous_fluoride",
+    "name_vi": "Thiếc(II) florua",
+    "name_en": "Stannous Fluoride",
+    "inci_name": "Stannous Fluoride",
+    "is_blend": false,
+    "inci_components": [
+      "Stannous Fluoride"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.3,
+      "max": 0.62
+    },
+    "allergens": [],
+    "notes": "Chất chống sâu răng, ê buốt (fluor thiếc). EU: tối đa 0,15% tính theo F (khoảng 0,62% SnF2) trong sản phẩm vùng miệng. Chỉ dùng cho sản phẩm răng miệng; tổng flo tối đa 0,15% tính theo F. Kem đánh răng 0,1–0,15% F phải ghi cảnh báo cho trẻ dưới 6 tuổi (dùng lượng bằng hạt đậu, có người lớn giám sát).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_potassium_fluoride",
+    "name_vi": "Kali florua",
+    "name_en": "Potassium Fluoride",
+    "inci_name": "Potassium Fluoride",
+    "is_blend": false,
+    "inci_components": [
+      "Potassium Fluoride"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 0.45
+    },
+    "allergens": [],
+    "notes": "Nguồn flo chống sâu răng. Chỉ dùng trong sản phẩm vệ sinh răng miệng; tổng flo tối đa 0,15% tính theo F khi phối hợp nhiều hợp chất flo.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ammonium_monofluorophosphate",
+    "name_vi": "Amoni monofluorophosphat",
+    "name_en": "Ammonium Monofluorophosphate",
+    "inci_name": "Ammonium Monofluorophosphate",
+    "is_blend": false,
+    "inci_components": [
+      "Ammonium Monofluorophosphate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.3,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Nguồn flo chống sâu răng. Chỉ dùng trong sản phẩm vệ sinh răng miệng; tổng flo tối đa 0,15% tính theo F khi phối hợp nhiều hợp chất flo.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_calcium_fluoride",
+    "name_vi": "Canxi florua",
+    "name_en": "Calcium Fluoride",
+    "inci_name": "Calcium Fluoride",
+    "is_blend": false,
+    "inci_components": [
+      "Calcium Fluoride"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.15,
+      "max": 0.31
+    },
+    "allergens": [],
+    "notes": "Nguồn flo chống sâu răng. Chỉ dùng trong sản phẩm vệ sinh răng miệng; tối đa 0,15% tính theo F, tổng flo không quá 0,15% khi phối hợp; kem đánh răng 0,1–0,15% F phải ghi cảnh báo dùng cho trẻ em. Khoảng 0.31% muối tương ứng 0,15% F. Chỉ dùng cho sản phẩm răng miệng; tổng flo tối đa 0,15% tính theo F. Kem đánh răng 0,1–0,15% F phải ghi cảnh báo cho trẻ dưới 6 tuổi (dùng lượng bằng hạt đậu, có người lớn giám sát).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ammonium_fluoride",
+    "name_vi": "Amoni florua",
+    "name_en": "Ammonium Fluoride",
+    "inci_name": "Ammonium Fluoride",
+    "is_blend": false,
+    "inci_components": [
+      "Ammonium Fluoride"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.14,
+      "max": 0.29
+    },
+    "allergens": [],
+    "notes": "Nguồn flo chống sâu răng. Chỉ dùng trong sản phẩm vệ sinh răng miệng; tối đa 0,15% tính theo F, tổng flo không quá 0,15% khi phối hợp; kem đánh răng 0,1–0,15% F phải ghi cảnh báo dùng cho trẻ em. Khoảng 0.29% muối tương ứng 0,15% F. Chỉ dùng cho sản phẩm răng miệng; tổng flo tối đa 0,15% tính theo F. Kem đánh răng 0,1–0,15% F phải ghi cảnh báo cho trẻ dưới 6 tuổi (dùng lượng bằng hạt đậu, có người lớn giám sát).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_aluminum_fluoride",
+    "name_vi": "Nhôm florua",
+    "name_en": "Aluminum Fluoride",
+    "inci_name": "Aluminum Fluoride",
+    "is_blend": false,
+    "inci_components": [
+      "Aluminum Fluoride"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.11,
+      "max": 0.22
+    },
+    "allergens": [],
+    "notes": "Nguồn flo chống sâu răng. Chỉ dùng trong sản phẩm vệ sinh răng miệng; tối đa 0,15% tính theo F, tổng flo không quá 0,15% khi phối hợp; kem đánh răng 0,1–0,15% F phải ghi cảnh báo dùng cho trẻ em. Khoảng 0.22% muối tương ứng 0,15% F. Chỉ dùng cho sản phẩm răng miệng; tổng flo tối đa 0,15% tính theo F. Kem đánh răng 0,1–0,15% F phải ghi cảnh báo cho trẻ dưới 6 tuổi (dùng lượng bằng hạt đậu, có người lớn giám sát).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_magnesium_fluoride",
+    "name_vi": "Magie florua",
+    "name_en": "Magnesium Fluoride",
+    "inci_name": "Magnesium Fluoride",
+    "is_blend": false,
+    "inci_components": [
+      "Magnesium Fluoride"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.12,
+      "max": 0.25
+    },
+    "allergens": [],
+    "notes": "Nguồn flo chống sâu răng. Chỉ dùng trong sản phẩm vệ sinh răng miệng; tối đa 0,15% tính theo F, tổng flo không quá 0,15% khi phối hợp; kem đánh răng 0,1–0,15% F phải ghi cảnh báo dùng cho trẻ em. Khoảng 0.25% muối tương ứng 0,15% F. Chỉ dùng cho sản phẩm răng miệng; tổng flo tối đa 0,15% tính theo F. Kem đánh răng 0,1–0,15% F phải ghi cảnh báo cho trẻ dưới 6 tuổi (dùng lượng bằng hạt đậu, có người lớn giám sát).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sodium_fluorosilicate",
+    "name_vi": "Natri fluorosilicat",
+    "name_en": "Sodium Fluorosilicate",
+    "inci_name": "Sodium Fluorosilicate",
+    "is_blend": false,
+    "inci_components": [
+      "Sodium Fluorosilicate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.12,
+      "max": 0.25
+    },
+    "allergens": [],
+    "notes": "Nguồn flo chống sâu răng. Chỉ dùng trong sản phẩm vệ sinh răng miệng; tối đa 0,15% tính theo F, tổng flo không quá 0,15% khi phối hợp; kem đánh răng 0,1–0,15% F phải ghi cảnh báo dùng cho trẻ em. Khoảng 0.25% muối tương ứng 0,15% F. Chỉ dùng cho sản phẩm răng miệng; tổng flo tối đa 0,15% tính theo F. Kem đánh răng 0,1–0,15% F phải ghi cảnh báo cho trẻ dưới 6 tuổi (dùng lượng bằng hạt đậu, có người lớn giám sát).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_potassium_fluorosilicate",
+    "name_vi": "Kali fluorosilicat",
+    "name_en": "Potassium Fluorosilicate",
+    "inci_name": "Potassium Fluorosilicate",
+    "is_blend": false,
+    "inci_components": [
+      "Potassium Fluorosilicate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.14,
+      "max": 0.29
+    },
+    "allergens": [],
+    "notes": "Nguồn flo chống sâu răng. Chỉ dùng trong sản phẩm vệ sinh răng miệng; tối đa 0,15% tính theo F, tổng flo không quá 0,15% khi phối hợp; kem đánh răng 0,1–0,15% F phải ghi cảnh báo dùng cho trẻ em. Khoảng 0.29% muối tương ứng 0,15% F. Chỉ dùng cho sản phẩm răng miệng; tổng flo tối đa 0,15% tính theo F. Kem đánh răng 0,1–0,15% F phải ghi cảnh báo cho trẻ dưới 6 tuổi (dùng lượng bằng hạt đậu, có người lớn giám sát).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ammonium_fluorosilicate",
+    "name_vi": "Amoni fluorosilicat",
+    "name_en": "Ammonium Fluorosilicate",
+    "inci_name": "Ammonium Fluorosilicate",
+    "is_blend": false,
+    "inci_components": [
+      "Ammonium Fluorosilicate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.12,
+      "max": 0.23
+    },
+    "allergens": [],
+    "notes": "Nguồn flo chống sâu răng. Chỉ dùng trong sản phẩm vệ sinh răng miệng; tối đa 0,15% tính theo F, tổng flo không quá 0,15% khi phối hợp; kem đánh răng 0,1–0,15% F phải ghi cảnh báo dùng cho trẻ em. Khoảng 0.23% muối tương ứng 0,15% F. Chỉ dùng cho sản phẩm răng miệng; tổng flo tối đa 0,15% tính theo F. Kem đánh răng 0,1–0,15% F phải ghi cảnh báo cho trẻ dưới 6 tuổi (dùng lượng bằng hạt đậu, có người lớn giám sát).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cetylamine_hydrofluoride",
+    "name_vi": "Cetylamine hydrofluorid (flo amin)",
+    "name_en": "Cetylamine Hydrofluoride",
+    "inci_name": "Cetylamine Hydrofluoride",
+    "is_blend": false,
+    "inci_components": [
+      "Cetylamine Hydrofluoride"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.3,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Flo amin chống sâu răng (kem đánh răng, nước súc miệng). Chỉ dùng trong sản phẩm vệ sinh răng miệng; tối đa 0,15% tính theo F, tổng flo không quá 0,15% khi phối hợp; kem đánh răng 0,1–0,15% F phải ghi cảnh báo dùng cho trẻ em. Khoảng 2% chất tương đương 0,15% F. Chỉ dùng cho sản phẩm răng miệng; tổng flo tối đa 0,15% tính theo F. Kem đánh răng 0,1–0,15% F phải ghi cảnh báo cho trẻ dưới 6 tuổi (dùng lượng bằng hạt đậu, có người lớn giám sát).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_octadecenyl_ammonium_fluoride",
+    "name_vi": "Octadecenyl-amoni florua (flo amin)",
+    "name_en": "Octadecenyl-Ammonium Fluoride",
+    "inci_name": "Octadecenyl-Ammonium Fluoride",
+    "is_blend": false,
+    "inci_components": [
+      "Octadecenyl-Ammonium Fluoride"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.3,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Flo amin chống sâu răng (kem đánh răng, gel). Chỉ dùng trong sản phẩm vệ sinh răng miệng; tối đa 0,15% tính theo F, tổng flo không quá 0,15% khi phối hợp; kem đánh răng 0,1–0,15% F phải ghi cảnh báo dùng cho trẻ em. Khoảng 2,2% chất tương đương 0,15% F. Chỉ dùng cho sản phẩm răng miệng; tổng flo tối đa 0,15% tính theo F. Kem đánh răng 0,1–0,15% F phải ghi cảnh báo cho trẻ dưới 6 tuổi (dùng lượng bằng hạt đậu, có người lớn giám sát).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_strontium_chloride_hexahydrate",
+    "name_vi": "Stronti clorua hexahydrat",
+    "name_en": "Strontium Chloride Hexahydrate",
+    "inci_name": "Strontium Chloride Hexahydrate",
+    "is_blend": false,
+    "inci_components": [
+      "Strontium Chloride Hexahydrate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 2.0,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Giảm ê buốt răng, làm dịu. Phụ lục III/57: kem đánh răng tối đa 3,5% tính theo stronti (khoảng 10,6% muối ngậm nước); dầu gội và sản phẩm mặt tối đa 2,1% stronti; ghi 'Trẻ em không nên dùng thường xuyên'.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_strontium_chloride",
+    "name_vi": "Stronti clorua",
+    "name_en": "Strontium Chloride",
+    "inci_name": "Strontium Chloride",
+    "is_blend": false,
+    "inci_components": [
+      "Strontium Chloride"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 6.0
+    },
+    "allergens": [],
+    "notes": "Giảm ê buốt răng, làm dịu kích ứng. Phụ lục III/57: kem đánh răng tối đa 3,5% tính theo stronti (khoảng 6,3% muối khan); dầu gội và sản phẩm mặt tối đa 2,1% stronti; ghi 'Trẻ em không nên dùng thường xuyên'.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_strontium_acetate",
+    "name_vi": "Stronti acetat",
+    "name_en": "Strontium Acetate",
+    "inci_name": "Strontium Acetate",
+    "is_blend": false,
+    "inci_components": [
+      "Strontium Acetate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 2.0,
+      "max": 8.0
+    },
+    "allergens": [],
+    "notes": "Giảm ê buốt răng. Phụ lục III/58: chỉ sản phẩm răng miệng, tối đa 3,5% tính theo stronti (cộng dồn các muối stronti); ghi 'Trẻ em không nên dùng thường xuyên'.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydroxyapatite",
+    "name_vi": "Hydroxyapatit",
+    "name_en": "Hydroxyapatite",
+    "inci_name": "Hydroxyapatite",
+    "is_blend": false,
+    "inci_components": [
+      "Hydroxyapatite"
+    ],
+    "functions": [
+      "active",
+      "exfoliant"
+    ],
+    "phase_hint": "solid",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Chất tái khoáng, mài nhẹ (kem đánh răng).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_zinc_citrate",
+    "name_vi": "Kẽm citrat",
+    "name_en": "Zinc Citrate",
+    "inci_name": "Zinc Citrate",
+    "is_blend": false,
+    "inci_components": [
+      "Zinc Citrate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Chất chống mảng bám (vùng miệng).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_zinc_chloride",
+    "name_vi": "Kẽm clorua",
+    "name_en": "Zinc Chloride",
+    "inci_name": "Zinc Chloride",
+    "is_blend": false,
+    "inci_components": [
+      "Zinc Chloride"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất làm se, khử mùi hơi thở (vùng miệng). EU: tối đa 1% tính theo kẽm trong kem đánh răng (0,1% trong nước súc miệng), khoảng 2% ZnCl2.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hexetidine",
+    "name_vi": "Hexetidine",
+    "name_en": "Hexetidine",
+    "inci_name": "Hexetidine",
+    "is_blend": false,
+    "inci_components": [
+      "Hexetidine"
+    ],
+    "functions": [
+      "preservative",
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.1
+    },
+    "allergens": [],
+    "notes": "Chất kháng khuẩn (nước súc miệng), bảo quản. EU: tối đa 0,1%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_triclosan",
+    "name_vi": "Triclosan",
+    "name_en": "Triclosan",
+    "inci_name": "Triclosan",
+    "is_blend": false,
+    "inci_components": [
+      "Triclosan"
+    ],
+    "functions": [
+      "preservative",
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 0.3
+    },
+    "allergens": [],
+    "notes": "Chất kháng khuẩn, khử mùi. Phụ lục V/25: tối đa 0,3% và chỉ trong kem đánh răng, xà phòng rửa tay và tắm, lăn khử mùi (không xịt), phấn mặt và che khuyết điểm, sản phẩm làm sạch móng; nước súc miệng tối đa 0,2%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_potassium_chlorate",
+    "name_vi": "Kali clorat",
+    "name_en": "Potassium Chlorate",
+    "inci_name": "Potassium Chlorate",
+    "is_blend": false,
+    "inci_components": [
+      "Potassium Chlorate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chất oxy hoá trong kem đánh răng. Phụ lục III/6: kem đánh răng tối đa 5%, sản phẩm khác tối đa 3%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sodium_chlorate",
+    "name_vi": "Natri clorat",
+    "name_en": "Sodium Chlorate",
+    "inci_name": "Sodium Chlorate",
+    "is_blend": false,
+    "inci_components": [
+      "Sodium Chlorate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Chất oxy hoá, khử mùi. Phụ lục III/6: kem đánh răng tối đa 5%, sản phẩm khác tối đa 3%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydrogen_peroxide",
+    "name_vi": "Hydro peroxid (oxy già)",
+    "name_en": "Hydrogen Peroxide",
+    "inci_name": "Hydrogen Peroxide",
+    "is_blend": false,
+    "inci_components": [
+      "Hydrogen Peroxide"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 12.0
+    },
+    "allergens": [],
+    "notes": "Chất oxy hoá (nhuộm, tẩy tóc, làm trắng răng). EU: tóc tối đa 12%; da 4%; móng 2%; vùng miệng 0,1% (làm trắng răng chuyên nghiệp đến 6%).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cetylpyridinium_chloride",
+    "name_vi": "Cetylpyridinium clorua (CPC)",
+    "name_en": "Cetylpyridinium Chloride",
+    "inci_name": "Cetylpyridinium Chloride",
+    "is_blend": false,
+    "inci_components": [
+      "Cetylpyridinium Chloride"
+    ],
+    "functions": [
+      "active",
+      "preservative"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.1
+    },
+    "allergens": [],
+    "notes": "Chất kháng khuẩn (vùng miệng).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_potassium_nitrate",
+    "name_vi": "Kali nitrat",
+    "name_en": "Potassium Nitrate",
+    "inci_name": "Potassium Nitrate",
+    "is_blend": false,
+    "inci_components": [
+      "Potassium Nitrate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 3.0,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chất giảm ê buốt răng. Mức thường gặp 5% trong kem đánh răng chống ê buốt.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_stannous_chloride",
+    "name_vi": "Thiếc(II) clorua",
+    "name_en": "Stannous Chloride",
+    "inci_name": "Stannous Chloride",
+    "is_blend": false,
+    "inci_components": [
+      "Stannous Chloride"
+    ],
+    "functions": [
+      "antioxidant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất khử, ổn định (vùng miệng).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sodium_saccharin",
+    "name_vi": "Natri saccharin",
+    "name_en": "Sodium Saccharin",
+    "inci_name": "Sodium Saccharin",
+    "is_blend": false,
+    "inci_components": [
+      "Sodium Saccharin"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.3
+    },
+    "allergens": [],
+    "notes": "Chất tạo vị ngọt (kem đánh răng, son). 0,1–0,3% trong kem đánh răng.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_saccharin",
+    "name_vi": "Saccharin",
+    "name_en": "Saccharin",
+    "inci_name": "Saccharin",
+    "is_blend": false,
+    "inci_components": [
+      "Saccharin"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.3
+    },
+    "allergens": [],
+    "notes": "Chất tạo ngọt (vùng miệng).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sucralose",
+    "name_vi": "Sucralose",
+    "name_en": "Sucralose",
+    "inci_name": "Sucralose",
+    "is_blend": false,
+    "inci_components": [
+      "Sucralose"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.1
+    },
+    "allergens": [],
+    "notes": "Chất tạo ngọt (vùng miệng).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_potassium_acesulfame",
+    "name_vi": "Kali acesulfam",
+    "name_en": "Potassium Acesulfame",
+    "inci_name": "Potassium Acesulfame",
+    "is_blend": false,
+    "inci_components": [
+      "Potassium Acesulfame"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.3
+    },
+    "allergens": [],
+    "notes": "Chất tạo ngọt (vùng miệng).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_stevioside",
+    "name_vi": "Steviosid (cỏ ngọt)",
+    "name_en": "Stevioside",
+    "inci_name": "Stevioside",
+    "is_blend": false,
+    "inci_components": [
+      "Stevioside"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.3
+    },
+    "allergens": [],
+    "notes": "Chất tạo ngọt (vùng miệng).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_rebaudioside_a",
+    "name_vi": "Rebaudiosid A (cỏ ngọt)",
+    "name_en": "Rebaudioside A",
+    "inci_name": "Rebaudioside A",
+    "is_blend": false,
+    "inci_components": [
+      "Rebaudioside A"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.3
+    },
+    "allergens": [],
+    "notes": "Chất tạo ngọt (sản phẩm môi, miệng).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_disodium_pyrophosphate",
+    "name_vi": "Dinatri pyrophosphat",
+    "name_en": "Disodium Pyrophosphate",
+    "inci_name": "Disodium Pyrophosphate",
+    "is_blend": false,
+    "inci_components": [
+      "Disodium Pyrophosphate"
+    ],
+    "functions": [
+      "ph_adjuster"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Đệm, tạo phức (vùng miệng).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_tetrasodium_pyrophosphate",
+    "name_vi": "Tetranatri pyrophosphat",
+    "name_en": "Tetrasodium Pyrophosphate",
+    "inci_name": "Tetrasodium Pyrophosphate",
+    "is_blend": false,
+    "inci_components": [
+      "Tetrasodium Pyrophosphate"
+    ],
+    "functions": [
+      "ph_adjuster"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chất chống cao răng, tạo phức.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_tetrapotassium_pyrophosphate",
+    "name_vi": "Tetrakali pyrophosphat",
+    "name_en": "Tetrapotassium Pyrophosphate",
+    "inci_name": "Tetrapotassium Pyrophosphate",
+    "is_blend": false,
+    "inci_components": [
+      "Tetrapotassium Pyrophosphate"
+    ],
+    "functions": [
+      "ph_adjuster"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chất chống cao răng, tạo phức.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sodium_hexametaphosphate",
+    "name_vi": "Natri hexametaphosphat",
+    "name_en": "Sodium Hexametaphosphate",
+    "inci_name": "Sodium Hexametaphosphate",
+    "is_blend": false,
+    "inci_components": [
+      "Sodium Hexametaphosphate"
+    ],
+    "functions": [
+      "ph_adjuster"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất tạo phức, chống cao răng.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pentasodium_triphosphate",
+    "name_vi": "Pentanatri triphosphat",
+    "name_en": "Pentasodium Triphosphate",
+    "inci_name": "Pentasodium Triphosphate",
+    "is_blend": false,
+    "inci_components": [
+      "Pentasodium Triphosphate"
+    ],
+    "functions": [
+      "ph_adjuster"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chất tạo phức, đệm (vùng miệng).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sodium_metaphosphate",
+    "name_vi": "Natri metaphosphat",
+    "name_en": "Sodium Metaphosphate",
+    "inci_name": "Sodium Metaphosphate",
+    "is_blend": false,
+    "inci_components": [
+      "Sodium Metaphosphate"
+    ],
+    "functions": [
+      "ph_adjuster"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chất tạo phức (vùng miệng).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_calcium_glycerophosphate",
+    "name_vi": "Canxi glycerophosphat",
+    "name_en": "Calcium Glycerophosphate",
+    "inci_name": "Calcium Glycerophosphate",
+    "is_blend": false,
+    "inci_components": [
+      "Calcium Glycerophosphate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất tái khoáng (vùng miệng).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_dicalcium_phosphate",
+    "name_vi": "Dicanxi phosphat",
+    "name_en": "Dicalcium Phosphate",
+    "inci_name": "Dicalcium Phosphate",
+    "is_blend": false,
+    "inci_components": [
+      "Dicalcium Phosphate"
+    ],
+    "functions": [
+      "exfoliant",
+      "thickener"
+    ],
+    "phase_hint": "solid",
+    "typical_use_pct": {
+      "min": 20.0,
+      "max": 50.0
+    },
+    "allergens": [],
+    "notes": "Chất mài (kem đánh răng).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_calcium_pyrophosphate",
+    "name_vi": "Canxi pyrophosphat",
+    "name_en": "Calcium Pyrophosphate",
+    "inci_name": "Calcium Pyrophosphate",
+    "is_blend": false,
+    "inci_components": [
+      "Calcium Pyrophosphate"
+    ],
+    "functions": [
+      "exfoliant",
+      "thickener"
+    ],
+    "phase_hint": "solid",
+    "typical_use_pct": {
+      "min": 20.0,
+      "max": 40.0
+    },
+    "allergens": [],
+    "notes": "Chất mài (kem đánh răng có fluor).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_zinc_phosphate",
+    "name_vi": "Kẽm phosphat",
+    "name_en": "Zinc Phosphate",
+    "inci_name": "Zinc Phosphate",
+    "is_blend": false,
+    "inci_components": [
+      "Zinc Phosphate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "solid",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất chống mảng bám (vùng miệng).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sodium_stannate",
+    "name_vi": "Natri stannat",
+    "name_en": "Sodium Stannate",
+    "inci_name": "Sodium Stannate",
+    "is_blend": false,
+    "inci_components": [
+      "Sodium Stannate"
+    ],
+    "functions": [
+      "antioxidant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.1
+    },
+    "allergens": [],
+    "notes": "Chất ổn định hydro peroxid.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_butyl_acetate",
+    "name_vi": "Butyl acetat",
+    "name_en": "Butyl Acetate",
+    "inci_name": "Butyl Acetate",
+    "is_blend": false,
+    "inci_components": [
+      "Butyl Acetate"
+    ],
+    "functions": [
+      "solvent"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 10.0,
+      "max": 40.0
+    },
+    "allergens": [],
+    "notes": "Dung môi sơn móng.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ethyl_acetate",
+    "name_vi": "Ethyl acetat",
+    "name_en": "Ethyl Acetate",
+    "inci_name": "Ethyl Acetate",
+    "is_blend": false,
+    "inci_components": [
+      "Ethyl Acetate"
+    ],
+    "functions": [
+      "solvent"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 10.0,
+      "max": 60.0
+    },
+    "allergens": [],
+    "notes": "Dung môi (sơn, tẩy sơn móng).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acetone",
+    "name_vi": "Aceton",
+    "name_en": "Acetone",
+    "inci_name": "Acetone",
+    "is_blend": false,
+    "inci_components": [
+      "Acetone"
+    ],
+    "functions": [
+      "solvent"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 30.0,
+      "max": 90.0
+    },
+    "allergens": [],
+    "notes": "Dung môi (tẩy sơn móng).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_n_butyl_alcohol",
+    "name_vi": "n-Butanol",
+    "name_en": "N-Butyl Alcohol",
+    "inci_name": "N-Butyl Alcohol",
+    "is_blend": false,
+    "inci_components": [
+      "N-Butyl Alcohol"
+    ],
+    "functions": [
+      "solvent"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Dung môi (sơn móng, sản phẩm khan).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_diacetone_alcohol",
+    "name_vi": "Diacetone alcohol",
+    "name_en": "Diacetone Alcohol",
+    "inci_name": "Diacetone Alcohol",
+    "is_blend": false,
+    "inci_components": [
+      "Diacetone Alcohol"
+    ],
+    "functions": [
+      "solvent"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Dung môi (sơn móng, tẩy sơn).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_nitrocellulose",
+    "name_vi": "Nitrocellulose",
+    "name_en": "Nitrocellulose",
+    "inci_name": "Nitrocellulose",
+    "is_blend": false,
+    "inci_components": [
+      "Nitrocellulose"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 10.0,
+      "max": 20.0
+    },
+    "allergens": [],
+    "notes": "Chất tạo màng sơn móng.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cellulose_acetate",
+    "name_vi": "Cellulose acetat",
+    "name_en": "Cellulose Acetate",
+    "inci_name": "Cellulose Acetate",
+    "is_blend": false,
+    "inci_components": [
+      "Cellulose Acetate"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Polymer tạo màng (sơn móng).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_polyvinyl_butyral",
+    "name_vi": "Polyvinyl butyral",
+    "name_en": "Polyvinyl Butyral",
+    "inci_name": "Polyvinyl Butyral",
+    "is_blend": false,
+    "inci_components": [
+      "Polyvinyl Butyral"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Polymer tạo màng cho sơn móng.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acetyl_tributyl_citrate",
+    "name_vi": "Acetyl tributyl citrat",
+    "name_en": "Acetyl Tributyl Citrate",
+    "inci_name": "Acetyl Tributyl Citrate",
+    "is_blend": false,
+    "inci_components": [
+      "Acetyl Tributyl Citrate"
+    ],
+    "functions": [
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 2.0,
+      "max": 8.0
+    },
+    "allergens": [],
+    "notes": "Chất hoá dẻo (sơn móng).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_trimethylpentanediyl_dibenzoate",
+    "name_vi": "Trimethylpentanediyl dibenzoat",
+    "name_en": "Trimethylpentanediyl Dibenzoate",
+    "inci_name": "Trimethylpentanediyl Dibenzoate",
+    "is_blend": false,
+    "inci_components": [
+      "Trimethylpentanediyl Dibenzoate"
+    ],
+    "functions": [
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Chất hoá dẻo (sơn móng).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sucrose_benzoate",
+    "name_vi": "Sucrose benzoat",
+    "name_en": "Sucrose Benzoate",
+    "inci_name": "Sucrose Benzoate",
+    "is_blend": false,
+    "inci_components": [
+      "Sucrose Benzoate"
+    ],
+    "functions": [
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Chất hoá dẻo (sơn móng).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_benzoyl_peroxide",
+    "name_vi": "Benzoyl peroxid (móng giả)",
+    "name_en": "Benzoyl Peroxide",
+    "inci_name": "Benzoyl Peroxide",
+    "is_blend": false,
+    "inci_components": [
+      "Benzoyl Peroxide"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.3,
+      "max": 0.7
+    },
+    "allergens": [],
+    "notes": "Chất khơi mào trùng hợp cho móng giả. Phụ lục III/94: chỉ hệ móng giả chuyên nghiệp, tối đa 0,7% sau khi trộn; ghi 'Chỉ dùng cho chuyên gia, tránh tiếp xúc da'.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_p_hydroxyanisole",
+    "name_vi": "p-Hydroxyanisole (móng giả)",
+    "name_en": "P-Hydroxyanisole",
+    "inci_name": "p-Hydroxyanisole",
+    "is_blend": false,
+    "inci_components": [
+      "p-Hydroxyanisole"
+    ],
+    "functions": [
+      "antioxidant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.005,
+      "max": 0.02
+    },
+    "allergens": [],
+    "notes": "Chất ức chế trùng hợp cho móng giả. Phụ lục III/95: chỉ hệ móng giả chuyên nghiệp, tối đa 0,02% sau khi trộn.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_dimethylol_ethylene_thiourea",
+    "name_vi": "Dimethylol ethylene thiourea",
+    "name_en": "Dimethylol Ethylene Thiourea",
+    "inci_name": "Dimethylol Ethylene Thiourea",
+    "is_blend": false,
+    "inci_components": [
+      "Dimethylol Ethylene Thiourea"
+    ],
+    "functions": [
+      "preservative"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Chất kháng khuẩn cho sản phẩm tóc, móng. Phụ lục III/44: sản phẩm tóc và móng tối đa 2%; không dùng trong bình xịt; sản phẩm móng pH < 4; ghi 'Chứa dimethylol ethylene thiourea'.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
   }
 ]
