@@ -4619,5 +4619,342 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_lauralkonium_bromide",
+    "scope": "ingredient",
+    "target_id": "ing_lauralkonium_bromide",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Lauralkonium bromide: chỉ làm chất bảo quản, tối đa 0,1% (tính theo benzalkonium clorua); kích ứng mắt.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_myristalkonium_saccharinate",
+    "scope": "ingredient",
+    "target_id": "ing_myristalkonium_saccharinate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Myristalkonium saccharinate: chỉ làm chất bảo quản, tối đa 0,1% (tính theo benzalkonium clorua); kích ứng mắt.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_benzalkonium_saccharinate",
+    "scope": "ingredient",
+    "target_id": "ing_benzalkonium_saccharinate",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Benzalkonium saccharinate: dầu gội, dầu xả rửa trôi tối đa 3%; sản phẩm lưu trên da 0,1% (chất bảo quản). Kích ứng mắt; không phối với chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tallowalkonium_chloride",
+    "scope": "ingredient",
+    "target_id": "ing_tallowalkonium_chloride",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Tallowalkonium chloride: dầu gội, dầu xả rửa trôi tối đa 3%; sản phẩm lưu trên da 0,1% (chất bảo quản). Kích ứng mắt; không phối với chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hydrogenated_tallowalkonium_chloride",
+    "scope": "ingredient",
+    "target_id": "ing_hydrogenated_tallowalkonium_chloride",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Hydrogenated tallowalkonium chloride: dầu gội, dầu xả rửa trôi tối đa 3%; sản phẩm lưu trên da 0,1% (chất bảo quản). Kích ứng mắt; không phối với chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cetearalkonium_bromide",
+    "scope": "ingredient",
+    "target_id": "ing_cetearalkonium_bromide",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Cetearalkonium bromide: dầu gội, dầu xả rửa trôi tối đa 3%; sản phẩm lưu trên da 0,1% (chất bảo quản). Kích ứng mắt; không phối với chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hexamidine",
+    "scope": "ingredient",
+    "target_id": "ing_hexamidine",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Hexamidine: tối đa 0,1%.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hexamidine_paraben",
+    "scope": "ingredient",
+    "target_id": "ing_hexamidine_paraben",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Hexamidine paraben: tối đa 0,1%.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hexamidine_diparaben",
+    "scope": "ingredient",
+    "target_id": "ing_hexamidine_diparaben",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Hexamidine diparaben: tối đa 0,1%.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_silver_chloride",
+    "scope": "ingredient",
+    "target_id": "ing_silver_chloride",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Bạc clorua: tối đa 0,004% tính theo AgCl; không dùng cho trẻ dưới 3 tuổi, sản phẩm răng miệng, mắt và môi.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_mea_o_phenylphenate",
+    "scope": "ingredient",
+    "target_id": "ing_mea_o_phenylphenate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "MEA o-phenylphenat: tối đa 0,2% với sản phẩm rửa trôi, 0,15% với sản phẩm lưu trên da (tính theo phenol); không phối với chất tạo nitrosamin.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_dichlorophene",
+    "scope": "ingredient",
+    "target_id": "ing_dichlorophene",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Dichlorophen: tối đa 0,5%; phải ghi 'chứa dichlorophen' trên nhãn.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_zinc_phenolsulfonate",
+    "scope": "ingredient",
+    "target_id": "ing_zinc_phenolsulfonate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Kẽm phenolsulfonat: chỉ dùng trong sản phẩm khử mùi, chống mồ hôi, nước se, tối đa 6% (dạng khan); tránh mắt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tea_phenylbenzimidazole_sulfonate",
+    "scope": "ingredient",
+    "target_id": "ing_tea_phenylbenzimidazole_sulfonate",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "TEA-phenylbenzimidazole sulfonat: chất lọc UV theo Phụ lục VI EU (tối đa 8% tính theo axit; muối TEA trong sản phẩm lưu trên da tối đa 2,5%). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm.",
+    "source_ids": [
+      "src_eu_annex_vi",
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_polyacrylamidomethyl_benzylidene_camphor",
+    "scope": "ingredient",
+    "target_id": "ing_polyacrylamidomethyl_benzylidene_camphor",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Polyacrylamidomethyl benzylidene camphor: chất lọc UV theo Phụ lục VI EU (tối đa 6%). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm.",
+    "source_ids": [
+      "src_eu_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_nylon_6",
+    "scope": "ingredient",
+    "target_id": "ing_nylon_6",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Nylon-6: hạt polymer tổng hợp (vi nhựa) bị EU hạn chế theo Quy định 2023/2055: rửa trôi đến 17/10/2027, lưu trên da 17/10/2029, trang điểm, môi, móng 17/10/2035.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_nylon_611",
+    "scope": "ingredient",
+    "target_id": "ing_nylon_611",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Nylon-611: hạt polymer tổng hợp (vi nhựa) bị EU hạn chế theo Quy định 2023/2055: rửa trôi đến 17/10/2027, lưu trên da 17/10/2029, trang điểm, môi, móng 17/10/2035.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_peanut_oil_peg_6_esters",
+    "scope": "ingredient",
+    "target_id": "ing_peanut_oil_peg_6_esters",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Peanut oil PEG-6 esters: có nguồn gốc lạc (đậu phộng); người dị ứng lạc nên tránh và cần ghi rõ trên nhãn.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sodium_peanutamphoacetate",
+    "scope": "ingredient",
+    "target_id": "ing_sodium_peanutamphoacetate",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Sodium peanutamphoacetate: có nguồn gốc lạc (đậu phộng); người dị ứng lạc nên tránh và cần ghi rõ trên nhãn.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]

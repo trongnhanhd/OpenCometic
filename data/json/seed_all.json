@@ -49764,6 +49764,2187 @@
       "status": "approved",
       "origin": "synthetic",
       "is_vegan": true
+    },
+    {
+      "id": "ing_lauryl_dimethicone_peg_15_crosspolymer",
+      "name_vi": "Lauryl Dimethicone PEG-15 Crosspolymer",
+      "name_en": "Lauryl Dimethicone PEG-15 Crosspolymer",
+      "inci_name": "Lauryl Dimethicone PEG-15 Crosspolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Lauryl Dimethicone PEG-15 Crosspolymer"
+      ],
+      "functions": [
+        "emulsifier",
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Gel silicone nhũ hoá, làm đặc pha dầu. Nguyên liệu chứa PEG: giới hạn vết diethylene glycol theo Phụ lục III.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_peg_15_lauryl_dimethicone_crosspolymer",
+      "name_vi": "PEG-15/Lauryl Dimethicone Crosspolymer",
+      "name_en": "PEG-15/Lauryl Dimethicone Crosspolymer",
+      "inci_name": "PEG-15/Lauryl Dimethicone Crosspolymer",
+      "is_blend": false,
+      "inci_components": [
+        "PEG-15/Lauryl Dimethicone Crosspolymer"
+      ],
+      "functions": [
+        "thickener",
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Gel silicone làm đặc, mịn da. Nguyên liệu chứa PEG: giới hạn vết diethylene glycol theo Phụ lục III.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_bis_isobutyl_peg_15_amodimethicone_copolymer",
+      "name_vi": "Bis-Isobutyl PEG-15/Amodimethicone Copolymer",
+      "name_en": "Bis-Isobutyl PEG-15/Amodimethicone Copolymer",
+      "inci_name": "Bis-Isobutyl PEG-15/Amodimethicone Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Bis-Isobutyl PEG-15/Amodimethicone Copolymer"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Silicone amino tan nước dưỡng tóc. Nguyên liệu chứa PEG: vết diethylene glycol tối đa 0,1% (Phụ lục III).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_bis_isobutyl_peg_ppg_20_35_amodimethicone_copolymer",
+      "name_vi": "Bis-Isobutyl PEG/PPG-20/35/Amodimethicone Copolymer",
+      "name_en": "Bis-Isobutyl PEG/PPG-20/35/Amodimethicone Copolymer",
+      "inci_name": "Bis-Isobutyl PEG/PPG-20/35/Amodimethicone Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Bis-Isobutyl PEG/PPG-20/35/Amodimethicone Copolymer"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Silicone amino dưỡng tóc. Nguyên liệu chứa PEG: vết diethylene glycol tối đa 0,1% (Phụ lục III).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_bis_isobutyl_peg_24_ppg_7_dimethicone_copolymer",
+      "name_vi": "Bis-Isobutyl PEG-24/PPG-7/Dimethicone Copolymer",
+      "name_en": "Bis-Isobutyl PEG-24/PPG-7/Dimethicone Copolymer",
+      "inci_name": "Bis-Isobutyl PEG-24/PPG-7/Dimethicone Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Bis-Isobutyl PEG-24/PPG-7/Dimethicone Copolymer"
+      ],
+      "functions": [
+        "conditioning",
+        "humectant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Silicone tạo màng, giữ ẩm. Nguyên liệu chứa PEG: vết diethylene glycol tối đa 0,1% (Phụ lục III).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_bis_isobutyl_peg_ppg_10_7_dimethicone_copolymer",
+      "name_vi": "Bis-Isobutyl PEG/PPG-10/7/Dimethicone Copolymer",
+      "name_en": "Bis-Isobutyl PEG/PPG-10/7/Dimethicone Copolymer",
+      "inci_name": "Bis-Isobutyl PEG/PPG-10/7/Dimethicone Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Bis-Isobutyl PEG/PPG-10/7/Dimethicone Copolymer"
+      ],
+      "functions": [
+        "emulsifier"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Silicone nhũ hoá. Nguyên liệu chứa PEG: vết diethylene glycol tối đa 0,1% (Phụ lục III).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_lauryl_dimethicone_peg_10_phosphate",
+      "name_vi": "Lauryl Dimethicone PEG-10 Phosphate",
+      "name_en": "Lauryl Dimethicone PEG-10 Phosphate",
+      "inci_name": "Lauryl Dimethicone PEG-10 Phosphate",
+      "is_blend": false,
+      "inci_components": [
+        "Lauryl Dimethicone PEG-10 Phosphate"
+      ],
+      "functions": [
+        "emulsifier",
+        "emollient"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Silicone phosphat nhũ hoá, làm mềm. Nguyên liệu chứa PEG: vết diethylene glycol tối đa 0,1% (Phụ lục III).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_epsilon_caprolactone_peg_ppg_23_34_copolymer",
+      "name_vi": "Epsilon Caprolactone PEG/PPG-23/34 Copolymer",
+      "name_en": "Epsilon Caprolactone PEG/PPG-23/34 Copolymer",
+      "inci_name": "Epsilon Caprolactone PEG/PPG-23/34 Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Epsilon Caprolactone PEG/PPG-23/34 Copolymer"
+      ],
+      "functions": [
+        "conditioning",
+        "emollient"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polymer làm mềm, dưỡng tóc. Nguyên liệu chứa PEG: vết diethylene glycol tối đa 0,1% (Phụ lục III).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_methoxy_peg_100_polyepsilon_caprolactone",
+      "name_vi": "Methoxy PEG-100/Polyepsilon Caprolactone",
+      "name_en": "Methoxy PEG-100/Polyepsilon Caprolactone",
+      "inci_name": "Methoxy PEG-100/Polyepsilon Caprolactone",
+      "is_blend": false,
+      "inci_components": [
+        "Methoxy PEG-100/Polyepsilon Caprolactone"
+      ],
+      "functions": [
+        "humectant",
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polymer giữ ẩm, hoạt động bề mặt. Nguyên liệu chứa PEG: vết diethylene glycol tối đa 0,1% (Phụ lục III).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_methoxy_peg_114_polyepsilon_caprolactone",
+      "name_vi": "Methoxy PEG-114/Polyepsilon Caprolactone",
+      "name_en": "Methoxy PEG-114/Polyepsilon Caprolactone",
+      "inci_name": "Methoxy PEG-114/Polyepsilon Caprolactone",
+      "is_blend": false,
+      "inci_components": [
+        "Methoxy PEG-114/Polyepsilon Caprolactone"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polymer tạo màng, dưỡng tóc. Nguyên liệu chứa PEG: vết diethylene glycol tối đa 0,1% (Phụ lục III).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_peg_90_polyepsilon_caprolactone",
+      "name_vi": "PEG-90/Polyepsilon Caprolactone",
+      "name_en": "PEG-90/Polyepsilon Caprolactone",
+      "inci_name": "PEG-90/Polyepsilon Caprolactone",
+      "is_blend": false,
+      "inci_components": [
+        "PEG-90/Polyepsilon Caprolactone"
+      ],
+      "functions": [
+        "emulsifier",
+        "humectant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polymer nhũ hoá, giữ ẩm. Nguyên liệu chứa PEG: vết diethylene glycol tối đa 0,1% (Phụ lục III).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ppg_1_peg_9_lauryl_glycol_ether",
+      "name_vi": "PPG-1-PEG-9 Lauryl Glycol Ether",
+      "name_en": "PPG-1-PEG-9 Lauryl Glycol Ether",
+      "inci_name": "PPG-1-PEG-9 Lauryl Glycol Ether",
+      "is_blend": false,
+      "inci_components": [
+        "PPG-1-PEG-9 Lauryl Glycol Ether"
+      ],
+      "functions": [
+        "emulsifier",
+        "solvent"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Chất hoà tan hương liệu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_acrylamide_sodium_acryloyldimethyltaurate_copolymer",
+      "name_vi": "Acrylamide/Sodium Acryloyldimethyltaurate Copolymer",
+      "name_en": "Acrylamide/Sodium Acryloyldimethyltaurate Copolymer",
+      "inci_name": "Acrylamide/Sodium Acryloyldimethyltaurate Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Acrylamide/Sodium Acryloyldimethyltaurate Copolymer"
+      ],
+      "functions": [
+        "thickener",
+        "emulsifier"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polymer làm đặc, ổn định nhũ tương. Polyacrylamide: dư lượng acrylamide trong nguyên liệu phải đạt giới hạn Phụ lục III. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide trong sản phẩm lưu trên cơ thể tối đa 0,1 mg/kg, sản phẩm khác 0,5 mg/kg; mua nguyên liệu có chứng nhận.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_acrylate_sodium_acryloyldimethyl_taurate_acrylamide_copolymer",
+      "name_vi": "Sodium Acrylate/Sodium Acryloyldimethyl Taurate/Acrylamide Copolymer",
+      "name_en": "Sodium Acrylate/Sodium Acryloyldimethyl Taurate/Acrylamide Copolymer",
+      "inci_name": "Sodium Acrylate/Sodium Acryloyldimethyl Taurate/Acrylamide Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Acrylate/Sodium Acryloyldimethyl Taurate/Acrylamide Copolymer"
+      ],
+      "functions": [
+        "thickener",
+        "emulsifier"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polymer làm đặc, ổn định nhũ tương (dạng phân tán). Polyacrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu nhà cung cấp chứng nhận. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide trong sản phẩm lưu trên cơ thể tối đa 0,1 mg/kg, sản phẩm khác 0,5 mg/kg; mua nguyên liệu có chứng nhận.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_acryloyldimethyl_taurate_acrylamide_vp_copolymer",
+      "name_vi": "Sodium Acryloyldimethyl Taurate/Acrylamide/VP Copolymer",
+      "name_en": "Sodium Acryloyldimethyl Taurate/Acrylamide/VP Copolymer",
+      "inci_name": "Sodium Acryloyldimethyl Taurate/Acrylamide/VP Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Acryloyldimethyl Taurate/Acrylamide/VP Copolymer"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polymer làm đặc, ổn định nhũ tương. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu nhà cung cấp chứng nhận. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide trong sản phẩm lưu trên cơ thể tối đa 0,1 mg/kg, sản phẩm khác 0,5 mg/kg; mua nguyên liệu có chứng nhận.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_acrylamide_sodium_acryloyldimethyltaurate_acrylic_acid_copolymer",
+      "name_vi": "Acrylamide/Sodium Acryloyldimethyltaurate/Acrylic Acid Copolymer",
+      "name_en": "Acrylamide/Sodium Acryloyldimethyltaurate/Acrylic Acid Copolymer",
+      "inci_name": "Acrylamide/Sodium Acryloyldimethyltaurate/Acrylic Acid Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Acrylamide/Sodium Acryloyldimethyltaurate/Acrylic Acid Copolymer"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polymer làm đặc, tạo màng. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu nhà cung cấp chứng nhận. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide trong sản phẩm lưu trên cơ thể tối đa 0,1 mg/kg, sản phẩm khác 0,5 mg/kg; mua nguyên liệu có chứng nhận.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_acrylamide_sodium_acrylate_copolymer",
+      "name_vi": "Acrylamide/Sodium Acrylate Copolymer",
+      "name_en": "Acrylamide/Sodium Acrylate Copolymer",
+      "inci_name": "Acrylamide/Sodium Acrylate Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Acrylamide/Sodium Acrylate Copolymer"
+      ],
+      "functions": [
+        "thickener",
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polymer tạo màng, chống tĩnh điện. Polyacrylamide: dư lượng acrylamide trong nguyên liệu phải đạt giới hạn Phụ lục III. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide trong sản phẩm lưu trên cơ thể tối đa 0,1 mg/kg, sản phẩm khác 0,5 mg/kg; mua nguyên liệu có chứng nhận.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_acrylamide_ammonium_acrylate_copolymer",
+      "name_vi": "Acrylamide/Ammonium Acrylate Copolymer",
+      "name_en": "Acrylamide/Ammonium Acrylate Copolymer",
+      "inci_name": "Acrylamide/Ammonium Acrylate Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Acrylamide/Ammonium Acrylate Copolymer"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polymer tạo màng, giữ nếp. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu nhà cung cấp chứng nhận. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide trong sản phẩm lưu trên cơ thể tối đa 0,1 mg/kg, sản phẩm khác 0,5 mg/kg; mua nguyên liệu có chứng nhận.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_acrylamidopropyltrimonium_chloride_acrylamide_copolymer",
+      "name_vi": "Acrylamidopropyltrimonium Chloride/Acrylamide Copolymer",
+      "name_en": "Acrylamidopropyltrimonium Chloride/Acrylamide Copolymer",
+      "inci_name": "Acrylamidopropyltrimonium Chloride/Acrylamide Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Acrylamidopropyltrimonium Chloride/Acrylamide Copolymer"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polymer cation chống tĩnh điện, giữ nếp. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu nhà cung cấp chứng nhận. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide trong sản phẩm lưu trên cơ thể tối đa 0,1 mg/kg, sản phẩm khác 0,5 mg/kg; mua nguyên liệu có chứng nhận.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_acrylamide_ethalkonium_chloride_acrylate_copolymer",
+      "name_vi": "Acrylamide/Ethalkonium Chloride Acrylate Copolymer",
+      "name_en": "Acrylamide/Ethalkonium Chloride Acrylate Copolymer",
+      "inci_name": "Acrylamide/Ethalkonium Chloride Acrylate Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Acrylamide/Ethalkonium Chloride Acrylate Copolymer"
+      ],
+      "functions": [
+        "conditioning",
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polymer cation dưỡng tóc, làm đặc. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu nhà cung cấp chứng nhận. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide trong sản phẩm lưu trên cơ thể tối đa 0,1 mg/kg, sản phẩm khác 0,5 mg/kg; mua nguyên liệu có chứng nhận.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_starch_acrylates_acrylamide_copolymer",
+      "name_vi": "Starch/Acrylates/Acrylamide Copolymer",
+      "name_en": "Starch/Acrylates/Acrylamide Copolymer",
+      "inci_name": "Starch/Acrylates/Acrylamide Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Starch/Acrylates/Acrylamide Copolymer"
+      ],
+      "functions": [
+        "thickener",
+        "humectant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.2,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Polymer hút nước, làm đặc. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu nhà cung cấp chứng nhận. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide trong sản phẩm lưu trên cơ thể tối đa 0,1 mg/kg, sản phẩm khác 0,5 mg/kg; mua nguyên liệu có chứng nhận.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_corn_starch_acrylamide_sodium_acrylate_copolymer",
+      "name_vi": "Corn Starch/Acrylamide/Sodium Acrylate Copolymer",
+      "name_en": "Corn Starch/Acrylamide/Sodium Acrylate Copolymer",
+      "inci_name": "Corn Starch/Acrylamide/Sodium Acrylate Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Corn Starch/Acrylamide/Sodium Acrylate Copolymer"
+      ],
+      "functions": [
+        "thickener",
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polymer tinh bột tạo màng, dưỡng tóc. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu nhà cung cấp chứng nhận. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide trong sản phẩm lưu trên cơ thể tối đa 0,1 mg/kg, sản phẩm khác 0,5 mg/kg; mua nguyên liệu có chứng nhận.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_polyquaternium_5",
+      "name_vi": "Polyquaternium-5",
+      "name_en": "Polyquaternium-5",
+      "inci_name": "Polyquaternium-5",
+      "is_blend": false,
+      "inci_components": [
+        "Polyquaternium-5"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polymer cation dưỡng, chống tĩnh điện. Polyacrylamide: dư lượng acrylamide trong nguyên liệu phải đạt giới hạn Phụ lục III. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide trong sản phẩm lưu trên cơ thể tối đa 0,1 mg/kg, sản phẩm khác 0,5 mg/kg; mua nguyên liệu có chứng nhận.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_polyquaternium_32",
+      "name_vi": "Polyquaternium-32",
+      "name_en": "Polyquaternium-32",
+      "inci_name": "Polyquaternium-32",
+      "is_blend": false,
+      "inci_components": [
+        "Polyquaternium-32"
+      ],
+      "functions": [
+        "conditioning",
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polymer cation làm đặc, dưỡng tóc. Polyacrylamide: dư lượng acrylamide trong nguyên liệu phải đạt giới hạn Phụ lục III. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide trong sản phẩm lưu trên cơ thể tối đa 0,1 mg/kg, sản phẩm khác 0,5 mg/kg; mua nguyên liệu có chứng nhận.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_polyquaternium_33",
+      "name_vi": "Polyquaternium-33",
+      "name_en": "Polyquaternium-33",
+      "inci_name": "Polyquaternium-33",
+      "is_blend": false,
+      "inci_components": [
+        "Polyquaternium-33"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.2,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Polymer cation chống tĩnh điện. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu nhà cung cấp chứng nhận. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide trong sản phẩm lưu trên cơ thể tối đa 0,1 mg/kg, sản phẩm khác 0,5 mg/kg; mua nguyên liệu có chứng nhận.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_polyquaternium_43",
+      "name_vi": "Polyquaternium-43",
+      "name_en": "Polyquaternium-43",
+      "inci_name": "Polyquaternium-43",
+      "is_blend": false,
+      "inci_components": [
+        "Polyquaternium-43"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.2,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Polymer cation tạo màng. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu nhà cung cấp chứng nhận. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide trong sản phẩm lưu trên cơ thể tối đa 0,1 mg/kg, sản phẩm khác 0,5 mg/kg; mua nguyên liệu có chứng nhận.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_polyquaternium_53",
+      "name_vi": "Polyquaternium-53",
+      "name_en": "Polyquaternium-53",
+      "inci_name": "Polyquaternium-53",
+      "is_blend": false,
+      "inci_components": [
+        "Polyquaternium-53"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.2,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Polymer cation dưỡng tóc. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu nhà cung cấp chứng nhận. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide trong sản phẩm lưu trên cơ thể tối đa 0,1 mg/kg, sản phẩm khác 0,5 mg/kg; mua nguyên liệu có chứng nhận.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_polyquaternium_63",
+      "name_vi": "Polyquaternium-63",
+      "name_en": "Polyquaternium-63",
+      "inci_name": "Polyquaternium-63",
+      "is_blend": false,
+      "inci_components": [
+        "Polyquaternium-63"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.2,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Polymer cation dưỡng tóc và da. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu nhà cung cấp chứng nhận. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide trong sản phẩm lưu trên cơ thể tối đa 0,1 mg/kg, sản phẩm khác 0,5 mg/kg; mua nguyên liệu có chứng nhận.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_polyquaternium_94",
+      "name_vi": "Polyquaternium-94",
+      "name_en": "Polyquaternium-94",
+      "inci_name": "Polyquaternium-94",
+      "is_blend": false,
+      "inci_components": [
+        "Polyquaternium-94"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polymer cation giữ nếp, dưỡng tóc. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu nhà cung cấp chứng nhận. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide trong sản phẩm lưu trên cơ thể tối đa 0,1 mg/kg, sản phẩm khác 0,5 mg/kg; mua nguyên liệu có chứng nhận.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_polyquaternium_55",
+      "name_vi": "Polyquaternium-55",
+      "name_en": "Polyquaternium-55",
+      "inci_name": "Polyquaternium-55",
+      "is_blend": false,
+      "inci_components": [
+        "Polyquaternium-55"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polymer tạo nếp tóc.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_polyquaternium_68",
+      "name_vi": "Polyquaternium-68",
+      "name_en": "Polyquaternium-68",
+      "inci_name": "Polyquaternium-68",
+      "is_blend": false,
+      "inci_components": [
+        "Polyquaternium-68"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polymer tạo nếp tóc.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_poly_c10_30_alkyl_acrylate",
+      "name_vi": "Poly C10-30 Alkyl Acrylate",
+      "name_en": "Poly C10-30 Alkyl Acrylate",
+      "inci_name": "Poly C10-30 Alkyl Acrylate",
+      "is_blend": false,
+      "inci_components": [
+        "Poly C10-30 Alkyl Acrylate"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Polymer tạo cấu trúc pha dầu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_lauralkonium_bromide",
+      "name_vi": "Lauralkonium Bromide",
+      "name_en": "Lauralkonium Bromide",
+      "inci_name": "Lauralkonium Bromide",
+      "is_blend": false,
+      "inci_components": [
+        "Lauralkonium Bromide"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.02,
+        "max": 0.1
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản, kháng khuẩn amoni bậc bốn. Nhóm benzalkonium (Phụ lục V/54): làm chất bảo quản tối đa 0,1% tính theo benzalkonium chloride; dầu xả rửa trôi tối đa 3% (Phụ lục III/65), phần mạch C14 trở xuống không quá 0,1%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_myristalkonium_saccharinate",
+      "name_vi": "Myristalkonium Saccharinate",
+      "name_en": "Myristalkonium Saccharinate",
+      "inci_name": "Myristalkonium Saccharinate",
+      "is_blend": false,
+      "inci_components": [
+        "Myristalkonium Saccharinate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.02,
+        "max": 0.1
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản, kháng khuẩn amoni bậc bốn. Nhóm benzalkonium (Phụ lục V/54): làm chất bảo quản tối đa 0,1% tính theo benzalkonium chloride; dầu xả rửa trôi tối đa 3% (Phụ lục III/65), phần mạch C14 trở xuống không quá 0,1%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_benzalkonium_saccharinate",
+      "name_vi": "Benzalkonium Saccharinate",
+      "name_en": "Benzalkonium Saccharinate",
+      "inci_name": "Benzalkonium Saccharinate",
+      "is_blend": false,
+      "inci_components": [
+        "Benzalkonium Saccharinate"
+      ],
+      "functions": [
+        "preservative",
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.02,
+        "max": 0.1
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản, kháng khuẩn amoni bậc bốn. Nhóm benzalkonium (Phụ lục V/54): làm chất bảo quản tối đa 0,1% tính theo benzalkonium chloride; dầu xả rửa trôi tối đa 3% (Phụ lục III/65), phần mạch C14 trở xuống không quá 0,1%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tallowalkonium_chloride",
+      "name_vi": "Tallowalkonium Chloride",
+      "name_en": "Tallowalkonium Chloride",
+      "inci_name": "Tallowalkonium Chloride",
+      "is_blend": false,
+      "inci_components": [
+        "Tallowalkonium Chloride"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Chất dưỡng tóc cation, chống tĩnh điện. Nhóm benzalkonium (Phụ lục V/54): làm chất bảo quản tối đa 0,1% tính theo benzalkonium chloride; dầu xả rửa trôi tối đa 3% (Phụ lục III/65), phần mạch C14 trở xuống không quá 0,1%. Mức trên 0,1% chỉ cho dầu xả rửa trôi.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
+    },
+    {
+      "id": "ing_hydrogenated_tallowalkonium_chloride",
+      "name_vi": "Hydrogenated Tallowalkonium Chloride",
+      "name_en": "Hydrogenated Tallowalkonium Chloride",
+      "inci_name": "Hydrogenated Tallowalkonium Chloride",
+      "is_blend": false,
+      "inci_components": [
+        "Hydrogenated Tallowalkonium Chloride"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Chất dưỡng tóc cation, chống tĩnh điện. Nhóm benzalkonium (Phụ lục V/54): làm chất bảo quản tối đa 0,1% tính theo benzalkonium chloride; dầu xả rửa trôi tối đa 3% (Phụ lục III/65), phần mạch C14 trở xuống không quá 0,1%. Mức trên 0,1% chỉ cho dầu xả rửa trôi.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
+    },
+    {
+      "id": "ing_cetearalkonium_bromide",
+      "name_vi": "Cetearalkonium Bromide",
+      "name_en": "Cetearalkonium Bromide",
+      "inci_name": "Cetearalkonium Bromide",
+      "is_blend": false,
+      "inci_components": [
+        "Cetearalkonium Bromide"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Chất dưỡng tóc cation, chống tĩnh điện. Nhóm benzalkonium (Phụ lục V/54): làm chất bảo quản tối đa 0,1% tính theo benzalkonium chloride; dầu xả rửa trôi tối đa 3% (Phụ lục III/65), phần mạch C14 trở xuống không quá 0,1%. Mức trên 0,1% chỉ cho dầu xả rửa trôi.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tallowtrimonium_chloride",
+      "name_vi": "Tallowtrimonium Chloride",
+      "name_en": "Tallowtrimonium Chloride",
+      "inci_name": "Tallowtrimonium Chloride",
+      "is_blend": false,
+      "inci_components": [
+        "Tallowtrimonium Chloride"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Chất dưỡng tóc cation, chống tĩnh điện. Nhóm alkyl trimethyl ammonium (Phụ lục V/44): khi dùng để bảo quản tối đa 0,1%; mức cao hơn chỉ dùng cho mục đích dưỡng tóc, chống tĩnh điện và phải thể hiện rõ trên sản phẩm.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
+    },
+    {
+      "id": "ing_hydrogenated_tallowtrimonium_chloride",
+      "name_vi": "Hydrogenated Tallowtrimonium Chloride",
+      "name_en": "Hydrogenated Tallowtrimonium Chloride",
+      "inci_name": "Hydrogenated Tallowtrimonium Chloride",
+      "is_blend": false,
+      "inci_components": [
+        "Hydrogenated Tallowtrimonium Chloride"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Chất dưỡng tóc cation, chống tĩnh điện. Nhóm alkyl trimethyl ammonium (Phụ lục V/44): khi dùng để bảo quản tối đa 0,1%; mức cao hơn chỉ dùng cho mục đích dưỡng tóc, chống tĩnh điện và phải thể hiện rõ trên sản phẩm.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
+    },
+    {
+      "id": "ing_steartrimonium_bromide",
+      "name_vi": "Steartrimonium Bromide",
+      "name_en": "Steartrimonium Bromide",
+      "inci_name": "Steartrimonium Bromide",
+      "is_blend": false,
+      "inci_components": [
+        "Steartrimonium Bromide"
+      ],
+      "functions": [
+        "conditioning",
+        "preservative"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.1
+      },
+      "allergens": [],
+      "notes": "Chất dưỡng tóc, bảo quản cation. EU: tối đa 0,1% khi làm chất bảo quản.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_laurtrimonium_bromide",
+      "name_vi": "Laurtrimonium Bromide",
+      "name_en": "Laurtrimonium Bromide",
+      "inci_name": "Laurtrimonium Bromide",
+      "is_blend": false,
+      "inci_components": [
+        "Laurtrimonium Bromide"
+      ],
+      "functions": [
+        "preservative",
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.02,
+        "max": 0.1
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản, chống tĩnh điện cation. Chất bảo quản Phụ lục V: dùng trong giới hạn của phụ lục, nên phối hợp với chất bảo quản khác để phổ rộng. Tối đa 0,1% khi dùng bảo quản.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_myrtrimonium_bromide",
+      "name_vi": "Myrtrimonium Bromide",
+      "name_en": "Myrtrimonium Bromide",
+      "inci_name": "Myrtrimonium Bromide",
+      "is_blend": false,
+      "inci_components": [
+        "Myrtrimonium Bromide"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.02,
+        "max": 0.1
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản cation. Chất bảo quản Phụ lục V: dùng trong giới hạn của phụ lục, nên phối hợp với chất bảo quản khác để phổ rộng. Tối đa 0,1% khi dùng bảo quản.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hexamidine",
+      "name_vi": "Hexamidine",
+      "name_en": "Hexamidine",
+      "inci_name": "Hexamidine",
+      "is_blend": false,
+      "inci_components": [
+        "Hexamidine"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.1
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản, kháng khuẩn. Chất bảo quản Phụ lục V: dùng trong giới hạn của phụ lục, nên phối hợp với chất bảo quản khác để phổ rộng. Tối đa 0,1%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hexamidine_paraben",
+      "name_vi": "Hexamidine Paraben",
+      "name_en": "Hexamidine Paraben",
+      "inci_name": "Hexamidine Paraben",
+      "is_blend": false,
+      "inci_components": [
+        "Hexamidine Paraben"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.1
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản. Phụ lục V/47: tối đa 0,1%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hexamidine_diparaben",
+      "name_vi": "Hexamidine Diparaben",
+      "name_en": "Hexamidine Diparaben",
+      "inci_name": "Hexamidine Diparaben",
+      "is_blend": false,
+      "inci_components": [
+        "Hexamidine Diparaben"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.1
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản. Phụ lục V/47: tối đa 0,1%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_silver_chloride",
+      "name_vi": "Silver Chloride",
+      "name_en": "Silver Chloride",
+      "inci_name": "Silver Chloride",
+      "is_blend": false,
+      "inci_components": [
+        "Silver Chloride"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.004
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản (bạc clorua trên titan dioxit). Phụ lục V/52: tối đa 0,004% tính theo AgCl; không dùng cho trẻ dưới 3 tuổi, sản phẩm miệng, mắt và môi.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_mea_o_phenylphenate",
+      "name_vi": "MEA O-Phenylphenate",
+      "name_en": "MEA O-Phenylphenate",
+      "inci_name": "MEA o-Phenylphenate",
+      "is_blend": false,
+      "inci_components": [
+        "MEA o-Phenylphenate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.15
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản phenol. Phụ lục V/7: tối đa 0,2% (rửa trôi) và 0,15% (lưu trên da) tính theo phenol, cộng dồn với o-phenylphenol. Chất có nhóm amin (Phụ lục III/60–61): không phối hợp với chất tạo nitrosamin (nitrit, bronopol); nguyên liệu cần đạt giới hạn amin bậc hai và nitrosamin.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_dichlorophene",
+      "name_vi": "Dichlorophene",
+      "name_en": "Dichlorophene",
+      "inci_name": "Dichlorophene",
+      "is_blend": false,
+      "inci_components": [
+        "Dichlorophene"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất kháng khuẩn, khử mùi. Phụ lục III/11: tối đa 0,5%; ghi 'Chứa dichlorophen'.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_zinc_phenolsulfonate",
+      "name_vi": "Zinc Phenolsulfonate",
+      "name_en": "Zinc Phenolsulfonate",
+      "inci_name": "Zinc Phenolsulfonate",
+      "is_blend": false,
+      "inci_components": [
+        "Zinc Phenolsulfonate"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 4.0
+      },
+      "allergens": [],
+      "notes": "Chất se, khử mùi (lăn khử mùi, nước se lỗ chân lông). Phụ lục III/25: chỉ dùng trong sản phẩm khử mùi, chống mồ hôi và nước se da, tối đa 6% (tính theo chất khan); ghi 'Tránh tiếp xúc với mắt'.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_zinc_glutamate",
+      "name_vi": "Zinc Glutamate",
+      "name_en": "Zinc Glutamate",
+      "inci_name": "Zinc Glutamate",
+      "is_blend": false,
+      "inci_components": [
+        "Zinc Glutamate"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Kẽm amino axit: khử mùi, dưỡng da. Muối kẽm tan trong nước (Phụ lục III/24, sửa đổi (EU) 2026/909): tối đa 1% tính theo Zn; kem đánh răng cho trẻ 6–12 tháng 0,72%, nước súc miệng cho trẻ trên 6 tuổi 0,1%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_zinc_magnesium_aspartate",
+      "name_vi": "Zinc Magnesium Aspartate",
+      "name_en": "Zinc Magnesium Aspartate",
+      "inci_name": "Zinc Magnesium Aspartate",
+      "is_blend": false,
+      "inci_components": [
+        "Zinc Magnesium Aspartate"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Khoáng amino axit hỗ trợ hàng rào da. Muối kẽm tan trong nước (Phụ lục III/24, sửa đổi (EU) 2026/909): tối đa 1% tính theo Zn; kem đánh răng cho trẻ 6–12 tháng 0,72%, nước súc miệng cho trẻ trên 6 tuổi 0,1%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_zinc_hydrolyzed_collagen",
+      "name_vi": "Zinc Hydrolyzed Collagen",
+      "name_en": "Zinc Hydrolyzed Collagen",
+      "inci_name": "Zinc Hydrolyzed Collagen",
+      "is_blend": false,
+      "inci_components": [
+        "Zinc Hydrolyzed Collagen"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.2,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Protein kẽm dưỡng da và tóc, chống tĩnh điện. Muối kẽm tan trong nước (Phụ lục III/24, sửa đổi (EU) 2026/909): tối đa 1% tính theo Zn; kem đánh răng cho trẻ 6–12 tháng 0,72%, nước súc miệng cho trẻ trên 6 tuổi 0,1%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
+    },
+    {
+      "id": "ing_zinc_undecylenoyl_hydrolyzed_wheat_protein",
+      "name_vi": "Zinc Undecylenoyl Hydrolyzed Wheat Protein",
+      "name_en": "Zinc Undecylenoyl Hydrolyzed Wheat Protein",
+      "inci_name": "Zinc Undecylenoyl Hydrolyzed Wheat Protein",
+      "is_blend": false,
+      "inci_components": [
+        "Zinc Undecylenoyl Hydrolyzed Wheat Protein"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [
+        "gluten"
+      ],
+      "notes": "Protein acyl kẽm: dưỡng tóc, hỗ trợ chống gàu. Muối kẽm tan trong nước (Phụ lục III/24, sửa đổi (EU) 2026/909): tối đa 1% tính theo Zn; kem đánh răng cho trẻ 6–12 tháng 0,72%, nước súc miệng cho trẻ trên 6 tuổi 0,1%. Có gluten lúa mì: ghi rõ cho người dị ứng.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_zinc_coceth_sulfate",
+      "name_vi": "Zinc Coceth Sulfate",
+      "name_en": "Zinc Coceth Sulfate",
+      "inci_name": "Zinc Coceth Sulfate",
+      "is_blend": false,
+      "inci_components": [
+        "Zinc Coceth Sulfate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 2.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt anion dịu, hỗ trợ da dầu (rửa trôi). Muối kẽm tan trong nước (Phụ lục III/24, sửa đổi (EU) 2026/909): tối đa 1% tính theo Zn; kem đánh răng cho trẻ 6–12 tháng 0,72%, nước súc miệng cho trẻ trên 6 tuổi 0,1%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_zinc_coco_sulfate",
+      "name_vi": "Zinc Coco-Sulfate",
+      "name_en": "Zinc Coco-Sulfate",
+      "inci_name": "Zinc Coco-Sulfate",
+      "is_blend": false,
+      "inci_components": [
+        "Zinc Coco-Sulfate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 2.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt anion dịu, hỗ trợ da dầu (rửa trôi). Muối kẽm tan trong nước (Phụ lục III/24, sửa đổi (EU) 2026/909): tối đa 1% tính theo Zn; kem đánh răng cho trẻ 6–12 tháng 0,72%, nước súc miệng cho trẻ trên 6 tuổi 0,1%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_zinc_cetyl_phosphate",
+      "name_vi": "Sodium Zinc Cetyl Phosphate",
+      "name_en": "Sodium Zinc Cetyl Phosphate",
+      "inci_name": "Sodium Zinc Cetyl Phosphate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Zinc Cetyl Phosphate"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Bột điều tiết dầu, se, làm mịn (kem nền, kem chống nắng). Muối kẽm tan trong nước (Phụ lục III/24, sửa đổi (EU) 2026/909): tối đa 1% tính theo Zn; kem đánh răng cho trẻ 6–12 tháng 0,72%, nước súc miệng cho trẻ trên 6 tuổi 0,1%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_lactobacillus_milk_manganese_zinc_ferment_lysate",
+      "name_vi": "Lactobacillus/Milk/Manganese/Zinc Ferment Lysate",
+      "name_en": "Lactobacillus/Milk/Manganese/Zinc Ferment Lysate",
+      "inci_name": "Lactobacillus/Milk/Manganese/Zinc Ferment Lysate",
+      "is_blend": false,
+      "inci_components": [
+        "Lactobacillus/Milk/Manganese/Zinc Ferment Lysate"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [
+        "milk"
+      ],
+      "notes": "Dịch lên men giàu khoáng: dưỡng, hỗ trợ hàng rào da. Theo nồng độ chiết xuất của nhà cung cấp. Muối kẽm tan trong nước (Phụ lục III/24, sửa đổi (EU) 2026/909): tối đa 1% tính theo Zn; kem đánh răng cho trẻ 6–12 tháng 0,72%, nước súc miệng cho trẻ trên 6 tuổi 0,1%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_lactobacillus_lac_calcium_phosphorous_magnesium_zinc_ferment",
+      "name_vi": "Lactobacillus Lac/Calcium/Phosphorous/Magnesium/Zinc Ferment",
+      "name_en": "Lactobacillus Lac/Calcium/Phosphorous/Magnesium/Zinc Ferment",
+      "inci_name": "Lactobacillus Lac/Calcium/Phosphorous/Magnesium/Zinc Ferment",
+      "is_blend": false,
+      "inci_components": [
+        "Lactobacillus Lac/Calcium/Phosphorous/Magnesium/Zinc Ferment"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [
+        "milk"
+      ],
+      "notes": "Dịch lên men giàu khoáng: dưỡng, hỗ trợ hàng rào da. Theo nồng độ chiết xuất của nhà cung cấp. Muối kẽm tan trong nước (Phụ lục III/24, sửa đổi (EU) 2026/909): tối đa 1% tính theo Zn; kem đánh răng cho trẻ 6–12 tháng 0,72%, nước súc miệng cho trẻ trên 6 tuổi 0,1%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_porphyridium_zinc_ferment",
+      "name_vi": "Porphyridium/Zinc Ferment",
+      "name_en": "Porphyridium/Zinc Ferment",
+      "inci_name": "Porphyridium/Zinc Ferment",
+      "is_blend": false,
+      "inci_components": [
+        "Porphyridium/Zinc Ferment"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dịch lên men giàu khoáng: dưỡng, hỗ trợ hàng rào da. Theo nồng độ chiết xuất của nhà cung cấp. Muối kẽm tan trong nước (Phụ lục III/24, sửa đổi (EU) 2026/909): tối đa 1% tính theo Zn; kem đánh răng cho trẻ 6–12 tháng 0,72%, nước súc miệng cho trẻ trên 6 tuổi 0,1%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_saccharomyces_zinc_iron_germanium_copper_magnesium_silicon_ferment",
+      "name_vi": "Saccharomyces/Zinc/Iron/Germanium/Copper/Magnesium/Silicon Ferment",
+      "name_en": "Saccharomyces/Zinc/Iron/Germanium/Copper/Magnesium/Silicon Ferment",
+      "inci_name": "Saccharomyces/Zinc/Iron/Germanium/Copper/Magnesium/Silicon Ferment",
+      "is_blend": false,
+      "inci_components": [
+        "Saccharomyces/Zinc/Iron/Germanium/Copper/Magnesium/Silicon Ferment"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dịch lên men giàu khoáng: dưỡng, hỗ trợ hàng rào da. Theo nồng độ chiết xuất của nhà cung cấp. Muối kẽm tan trong nước (Phụ lục III/24, sửa đổi (EU) 2026/909): tối đa 1% tính theo Zn; kem đánh răng cho trẻ 6–12 tháng 0,72%, nước súc miệng cho trẻ trên 6 tuổi 0,1%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tea_phenylbenzimidazole_sulfonate",
+      "name_vi": "TEA-Phenylbenzimidazole Sulfonate",
+      "name_en": "TEA-Phenylbenzimidazole Sulfonate",
+      "inci_name": "TEA-Phenylbenzimidazole Sulfonate",
+      "is_blend": false,
+      "inci_components": [
+        "TEA-Phenylbenzimidazole Sulfonate"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 2.5
+      },
+      "allergens": [],
+      "notes": "Màng lọc UVB tan nước. Phụ lục VI/6: tối đa 8% tính theo axit phenylbenzimidazole sulfonic, nhưng muối TEA trong kem chống nắng lưu trên da bị giới hạn 2,5% (Phụ lục III/62); cần SPF cao hơn thì dùng dạng axit trung hoà bằng natri hydroxit hoặc arginine. Muối TEA/TIPA, amin bậc ba (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5% (tính theo chất); không phối hợp chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_vi",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_polyacrylamidomethyl_benzylidene_camphor",
+      "name_vi": "Polyacrylamidomethyl Benzylidene Camphor",
+      "name_en": "Polyacrylamidomethyl Benzylidene Camphor",
+      "inci_name": "Polyacrylamidomethyl Benzylidene Camphor",
+      "is_blend": false,
+      "inci_components": [
+        "Polyacrylamidomethyl Benzylidene Camphor"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 6.0
+      },
+      "allergens": [],
+      "notes": "Chất lọc UVB. Chất lọc UV Phụ lục VI, tối đa 6%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_etocrylene",
+      "name_vi": "Etocrylene",
+      "name_en": "Etocrylene",
+      "inci_name": "Etocrylene",
+      "is_blend": false,
+      "inci_components": [
+        "Etocrylene"
+      ],
+      "functions": [
+        "antioxidant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất hấp thụ UV bảo vệ sản phẩm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_benzotriazolyl_butylphenol_sulfonate",
+      "name_vi": "Sodium Benzotriazolyl Butylphenol Sulfonate",
+      "name_en": "Sodium Benzotriazolyl Butylphenol Sulfonate",
+      "inci_name": "Sodium Benzotriazolyl Butylphenol Sulfonate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Benzotriazolyl Butylphenol Sulfonate"
+      ],
+      "functions": [
+        "antioxidant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất hấp thụ UV bảo vệ màu sản phẩm. Không phải chất lọc UV theo Phụ lục VI.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_lactoperoxidase",
+      "name_vi": "Lactoperoxidase",
+      "name_en": "Lactoperoxidase",
+      "inci_name": "Lactoperoxidase",
+      "is_blend": false,
+      "inci_components": [
+        "Lactoperoxidase"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.05
+      },
+      "allergens": [
+        "milk"
+      ],
+      "notes": "Enzyme trong hệ bảo quản tự nhiên (vùng miệng). Hệ enzyme kháng khuẩn (lactoperoxidase, glucose oxidase, thiocyanat) dùng cùng nhau theo nhà cung cấp.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
+    },
+    {
+      "id": "ing_potassium_thiocyanate",
+      "name_vi": "Potassium Thiocyanate",
+      "name_en": "Potassium Thiocyanate",
+      "inci_name": "Potassium Thiocyanate",
+      "is_blend": false,
+      "inci_components": [
+        "Potassium Thiocyanate"
+      ],
+      "functions": [
+        "preservative_booster"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.1
+      },
+      "allergens": [],
+      "notes": "Chất phối hợp hệ enzyme lactoperoxidase. Hệ enzyme kháng khuẩn (lactoperoxidase, glucose oxidase, thiocyanat) dùng cùng nhau theo nhà cung cấp.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_amyloglucosidase",
+      "name_vi": "Amyloglucosidase",
+      "name_en": "Amyloglucosidase",
+      "inci_name": "Amyloglucosidase",
+      "is_blend": false,
+      "inci_components": [
+        "Amyloglucosidase"
+      ],
+      "functions": [
+        "preservative_booster"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.05
+      },
+      "allergens": [],
+      "notes": "Enzyme trong hệ bảo quản tự nhiên. Hệ enzyme kháng khuẩn (lactoperoxidase, glucose oxidase, thiocyanat) dùng cùng nhau theo nhà cung cấp.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hamamelis_virginiana_flower_water",
+      "name_vi": "Hamamelis Virginiana Flower Water",
+      "name_en": "Hamamelis Virginiana Flower Water",
+      "inci_name": "Hamamelis Virginiana Flower Water",
+      "is_blend": false,
+      "inci_components": [
+        "Hamamelis Virginiana Flower Water"
+      ],
+      "functions": [
+        "botanical_extract",
+        "solvent"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 30.0
+      },
+      "allergens": [],
+      "notes": "Nước cất hoa phỉ (làm se, dịu).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_salvia_triloba_leaf_extract",
+      "name_vi": "Salvia Triloba Leaf Extract",
+      "name_en": "Salvia Triloba Leaf Extract",
+      "inci_name": "Salvia Triloba Leaf Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Salvia Triloba Leaf Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất xô thơm Hy Lạp (vùng miệng). Theo nồng độ chiết xuất của nhà cung cấp.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_acacia_arabica_stem_bark_extract",
+      "name_vi": "Acacia Arabica Stem Bark Extract",
+      "name_en": "Acacia Arabica Stem Bark Extract",
+      "inci_name": "Acacia Arabica Stem Bark Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Acacia Arabica Stem Bark Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất vỏ keo (vùng miệng). Theo nồng độ chiết xuất của nhà cung cấp.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_eucalyptol",
+      "name_vi": "Eucalyptol",
+      "name_en": "Eucalyptol",
+      "inci_name": "Eucalyptol",
+      "is_blend": false,
+      "inci_components": [
+        "Eucalyptol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất làm mát, thơm (kem đánh răng, dầu xoa).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_dodecylbenzenesulfonate",
+      "name_vi": "Sodium Dodecylbenzenesulfonate",
+      "name_en": "Sodium Dodecylbenzenesulfonate",
+      "inci_name": "Sodium Dodecylbenzenesulfonate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Dodecylbenzenesulfonate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 3.0,
+        "max": 15.0
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt anion mạnh.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_disodium_lauryl_phenyl_ether_disulfonate",
+      "name_vi": "Disodium Lauryl Phenyl Ether Disulfonate",
+      "name_en": "Disodium Lauryl Phenyl Ether Disulfonate",
+      "inci_name": "Disodium Lauryl Phenyl Ether Disulfonate",
+      "is_blend": false,
+      "inci_components": [
+        "Disodium Lauryl Phenyl Ether Disulfonate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt anion.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_peanut_oil_peg_6_esters",
+      "name_vi": "Peanut Oil PEG-6 Esters",
+      "name_en": "Peanut Oil PEG-6 Esters",
+      "inci_name": "Peanut Oil PEG-6 Esters",
+      "is_blend": false,
+      "inci_components": [
+        "Peanut Oil PEG-6 Esters"
+      ],
+      "functions": [
+        "emollient",
+        "emulsifier"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 5.0
+      },
+      "allergens": [
+        "peanut"
+      ],
+      "notes": "Dầu lạc PEG hoá tan nước, làm mềm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_peanutamphoacetate",
+      "name_vi": "Sodium Peanutamphoacetate",
+      "name_en": "Sodium Peanutamphoacetate",
+      "inci_name": "Sodium Peanutamphoacetate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Peanutamphoacetate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 3.0,
+        "max": 15.0
+      },
+      "allergens": [
+        "peanut"
+      ],
+      "notes": "Chất hoạt động bề mặt lưỡng tính dịu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_calcium_sulfate",
+      "name_vi": "Calcium Sulfate",
+      "name_en": "Calcium Sulfate",
+      "inci_name": "Calcium Sulfate",
+      "is_blend": false,
+      "inci_components": [
+        "Calcium Sulfate"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Bột độn, mài nhẹ (phấn, kem đánh răng).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_nylon_6",
+      "name_vi": "Nylon-6",
+      "name_en": "Nylon-6",
+      "inci_name": "Nylon-6",
+      "is_blend": false,
+      "inci_components": [
+        "Nylon-6"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Bột nylon (mịn, mờ).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_nylon_611",
+      "name_vi": "Nylon-611",
+      "name_en": "Nylon-611",
+      "inci_name": "Nylon-611",
+      "is_blend": false,
+      "inci_components": [
+        "Nylon-611"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Bột nylon (mịn, mờ).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
     }
   ],
   "regulatory_limits": [
@@ -56890,6 +59071,513 @@
       "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
       "source_id": "src_asean_annex_vi",
       "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tea_phenylbenzimidazole_sulfonate",
+      "ingredient_id": "ing_tea_phenylbenzimidazole_sulfonate",
+      "jurisdiction": "EU",
+      "ref": "Annex VI/6",
+      "product_type": "all",
+      "max_pct": 8.0,
+      "basis": "as_acid",
+      "acid_factor": 0.648,
+      "conditions": "Tính theo axit.",
+      "source_id": "src_eu_annex_vi",
+      "note": null
+    },
+    {
+      "id": "lim_tea_phenylbenzimidazole_sulfonate_leave",
+      "ingredient_id": "ing_tea_phenylbenzimidazole_sulfonate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Muối TEA: sản phẩm lưu trên da tối đa 2,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_polyacrylamidomethyl_benzylidene_camphor",
+      "ingredient_id": "ing_polyacrylamidomethyl_benzylidene_camphor",
+      "jurisdiction": "EU",
+      "ref": "Annex VI/11",
+      "product_type": "all",
+      "max_pct": 6.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_vi",
+      "note": null
+    },
+    {
+      "id": "lim_lauralkonium_bromide",
+      "ingredient_id": "ing_lauralkonium_bromide",
+      "jurisdiction": "EU",
+      "ref": "Annex V/54",
+      "product_type": "all",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ làm chất bảo quản; tính theo benzalkonium clorua.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_myristalkonium_saccharinate",
+      "ingredient_id": "ing_myristalkonium_saccharinate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/54",
+      "product_type": "all",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ làm chất bảo quản; tính theo benzalkonium clorua.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_benzalkonium_saccharinate_leave",
+      "ingredient_id": "ing_benzalkonium_saccharinate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/54",
+      "product_type": "leave_on",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Làm chất bảo quản; tính theo benzalkonium clorua.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_benzalkonium_saccharinate_rinse",
+      "ingredient_id": "ing_benzalkonium_saccharinate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/65",
+      "product_type": "rinse_off",
+      "max_pct": 3.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Dầu gội, dầu xả rửa trôi; phần mạch C14 trở xuống không quá 0,1%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_tallowalkonium_chloride_leave",
+      "ingredient_id": "ing_tallowalkonium_chloride",
+      "jurisdiction": "EU",
+      "ref": "Annex V/54",
+      "product_type": "leave_on",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Làm chất bảo quản; tính theo benzalkonium clorua.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_tallowalkonium_chloride_rinse",
+      "ingredient_id": "ing_tallowalkonium_chloride",
+      "jurisdiction": "EU",
+      "ref": "Annex III/65",
+      "product_type": "rinse_off",
+      "max_pct": 3.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Dầu gội, dầu xả rửa trôi; phần mạch C14 trở xuống không quá 0,1%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_hydrogenated_tallowalkonium_chloride_leave",
+      "ingredient_id": "ing_hydrogenated_tallowalkonium_chloride",
+      "jurisdiction": "EU",
+      "ref": "Annex V/54",
+      "product_type": "leave_on",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Làm chất bảo quản; tính theo benzalkonium clorua.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_hydrogenated_tallowalkonium_chloride_rinse",
+      "ingredient_id": "ing_hydrogenated_tallowalkonium_chloride",
+      "jurisdiction": "EU",
+      "ref": "Annex III/65",
+      "product_type": "rinse_off",
+      "max_pct": 3.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Dầu gội, dầu xả rửa trôi; phần mạch C14 trở xuống không quá 0,1%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_cetearalkonium_bromide_leave",
+      "ingredient_id": "ing_cetearalkonium_bromide",
+      "jurisdiction": "EU",
+      "ref": "Annex V/54",
+      "product_type": "leave_on",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Làm chất bảo quản; tính theo benzalkonium clorua.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_cetearalkonium_bromide_rinse",
+      "ingredient_id": "ing_cetearalkonium_bromide",
+      "jurisdiction": "EU",
+      "ref": "Annex III/65",
+      "product_type": "rinse_off",
+      "max_pct": 3.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Dầu gội, dầu xả rửa trôi; phần mạch C14 trở xuống không quá 0,1%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_hexamidine",
+      "ingredient_id": "ing_hexamidine",
+      "jurisdiction": "EU",
+      "ref": "Annex V/47",
+      "product_type": "all",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_hexamidine_paraben",
+      "ingredient_id": "ing_hexamidine_paraben",
+      "jurisdiction": "EU",
+      "ref": "Annex V/47",
+      "product_type": "all",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_hexamidine_diparaben",
+      "ingredient_id": "ing_hexamidine_diparaben",
+      "jurisdiction": "EU",
+      "ref": "Annex V/47",
+      "product_type": "all",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_silver_chloride",
+      "ingredient_id": "ing_silver_chloride",
+      "jurisdiction": "EU",
+      "ref": "Annex V/52",
+      "product_type": "all",
+      "max_pct": 0.004,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Tính theo AgCl (dạng 20% AgCl trên TiO2); không dùng cho trẻ dưới 3 tuổi, sản phẩm răng miệng, mắt, môi.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_mea_o_phenylphenate_rinse",
+      "ingredient_id": "ing_mea_o_phenylphenate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/7",
+      "product_type": "rinse_off",
+      "max_pct": 0.2,
+      "basis": "as_acid",
+      "acid_factor": 0.736,
+      "conditions": "Tính theo phenol.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_mea_o_phenylphenate_leave",
+      "ingredient_id": "ing_mea_o_phenylphenate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/7",
+      "product_type": "leave_on",
+      "max_pct": 0.15,
+      "basis": "as_acid",
+      "acid_factor": 0.736,
+      "conditions": "Tính theo phenol.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_dichlorophene",
+      "ingredient_id": "ing_dichlorophene",
+      "jurisdiction": "EU",
+      "ref": "Annex III/11",
+      "product_type": "all",
+      "max_pct": 0.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Ghi \"chứa dichlorophen\".",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_zinc_phenolsulfonate",
+      "ingredient_id": "ing_zinc_phenolsulfonate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/25",
+      "product_type": "leave_on",
+      "max_pct": 6.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ sản phẩm khử mùi, chống mồ hôi, nước se; tính theo dạng khan; tránh mắt.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_lauralkonium_bromide_asean",
+      "ingredient_id": "ing_lauralkonium_bromide",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ làm chất bảo quản; tính theo benzalkonium clorua.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_myristalkonium_saccharinate_asean",
+      "ingredient_id": "ing_myristalkonium_saccharinate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ làm chất bảo quản; tính theo benzalkonium clorua.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_benzalkonium_saccharinate_leave_asean",
+      "ingredient_id": "ing_benzalkonium_saccharinate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "leave_on",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Làm chất bảo quản; tính theo benzalkonium clorua.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_benzalkonium_saccharinate_rinse_asean",
+      "ingredient_id": "ing_benzalkonium_saccharinate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "rinse_off",
+      "max_pct": 3.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Dầu gội, dầu xả rửa trôi; phần mạch C14 trở xuống không quá 0,1%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tallowalkonium_chloride_leave_asean",
+      "ingredient_id": "ing_tallowalkonium_chloride",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "leave_on",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Làm chất bảo quản; tính theo benzalkonium clorua.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tallowalkonium_chloride_rinse_asean",
+      "ingredient_id": "ing_tallowalkonium_chloride",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "rinse_off",
+      "max_pct": 3.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Dầu gội, dầu xả rửa trôi; phần mạch C14 trở xuống không quá 0,1%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_hydrogenated_tallowalkonium_chloride_leave_asean",
+      "ingredient_id": "ing_hydrogenated_tallowalkonium_chloride",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "leave_on",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Làm chất bảo quản; tính theo benzalkonium clorua.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_hydrogenated_tallowalkonium_chloride_rinse_asean",
+      "ingredient_id": "ing_hydrogenated_tallowalkonium_chloride",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "rinse_off",
+      "max_pct": 3.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Dầu gội, dầu xả rửa trôi; phần mạch C14 trở xuống không quá 0,1%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_cetearalkonium_bromide_leave_asean",
+      "ingredient_id": "ing_cetearalkonium_bromide",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "leave_on",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Làm chất bảo quản; tính theo benzalkonium clorua.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_cetearalkonium_bromide_rinse_asean",
+      "ingredient_id": "ing_cetearalkonium_bromide",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "rinse_off",
+      "max_pct": 3.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Dầu gội, dầu xả rửa trôi; phần mạch C14 trở xuống không quá 0,1%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_hexamidine_asean",
+      "ingredient_id": "ing_hexamidine",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_hexamidine_paraben_asean",
+      "ingredient_id": "ing_hexamidine_paraben",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_hexamidine_diparaben_asean",
+      "ingredient_id": "ing_hexamidine_diparaben",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_silver_chloride_asean",
+      "ingredient_id": "ing_silver_chloride",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.004,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Tính theo AgCl (dạng 20% AgCl trên TiO2); không dùng cho trẻ dưới 3 tuổi, sản phẩm răng miệng, mắt, môi.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_mea_o_phenylphenate_rinse_asean",
+      "ingredient_id": "ing_mea_o_phenylphenate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "rinse_off",
+      "max_pct": 0.2,
+      "basis": "as_acid",
+      "acid_factor": 0.736,
+      "conditions": "Tính theo phenol.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_mea_o_phenylphenate_leave_asean",
+      "ingredient_id": "ing_mea_o_phenylphenate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "leave_on",
+      "max_pct": 0.15,
+      "basis": "as_acid",
+      "acid_factor": 0.736,
+      "conditions": "Tính theo phenol.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_dichlorophene_asean",
+      "ingredient_id": "ing_dichlorophene",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "all",
+      "max_pct": 0.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Ghi \"chứa dichlorophen\".",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_zinc_phenolsulfonate_asean",
+      "ingredient_id": "ing_zinc_phenolsulfonate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 6.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ sản phẩm khử mùi, chống mồ hôi, nước se; tính theo dạng khan; tránh mắt.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
     }
   ],
   "equipment": [
@@ -62855,6 +65543,343 @@
       "source_ids": [
         "src_eu_annex_iii",
         "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_lauralkonium_bromide",
+      "scope": "ingredient",
+      "target_id": "ing_lauralkonium_bromide",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Lauralkonium bromide: chỉ làm chất bảo quản, tối đa 0,1% (tính theo benzalkonium clorua); kích ứng mắt.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_myristalkonium_saccharinate",
+      "scope": "ingredient",
+      "target_id": "ing_myristalkonium_saccharinate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Myristalkonium saccharinate: chỉ làm chất bảo quản, tối đa 0,1% (tính theo benzalkonium clorua); kích ứng mắt.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_benzalkonium_saccharinate",
+      "scope": "ingredient",
+      "target_id": "ing_benzalkonium_saccharinate",
+      "severity": "warning",
+      "category": "dosage",
+      "text_vi": "Benzalkonium saccharinate: dầu gội, dầu xả rửa trôi tối đa 3%; sản phẩm lưu trên da 0,1% (chất bảo quản). Kích ứng mắt; không phối với chất hoạt động bề mặt anion.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_tallowalkonium_chloride",
+      "scope": "ingredient",
+      "target_id": "ing_tallowalkonium_chloride",
+      "severity": "warning",
+      "category": "dosage",
+      "text_vi": "Tallowalkonium chloride: dầu gội, dầu xả rửa trôi tối đa 3%; sản phẩm lưu trên da 0,1% (chất bảo quản). Kích ứng mắt; không phối với chất hoạt động bề mặt anion.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_hydrogenated_tallowalkonium_chloride",
+      "scope": "ingredient",
+      "target_id": "ing_hydrogenated_tallowalkonium_chloride",
+      "severity": "warning",
+      "category": "dosage",
+      "text_vi": "Hydrogenated tallowalkonium chloride: dầu gội, dầu xả rửa trôi tối đa 3%; sản phẩm lưu trên da 0,1% (chất bảo quản). Kích ứng mắt; không phối với chất hoạt động bề mặt anion.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_cetearalkonium_bromide",
+      "scope": "ingredient",
+      "target_id": "ing_cetearalkonium_bromide",
+      "severity": "warning",
+      "category": "dosage",
+      "text_vi": "Cetearalkonium bromide: dầu gội, dầu xả rửa trôi tối đa 3%; sản phẩm lưu trên da 0,1% (chất bảo quản). Kích ứng mắt; không phối với chất hoạt động bề mặt anion.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_hexamidine",
+      "scope": "ingredient",
+      "target_id": "ing_hexamidine",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Hexamidine: tối đa 0,1%.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_hexamidine_paraben",
+      "scope": "ingredient",
+      "target_id": "ing_hexamidine_paraben",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Hexamidine paraben: tối đa 0,1%.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_hexamidine_diparaben",
+      "scope": "ingredient",
+      "target_id": "ing_hexamidine_diparaben",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Hexamidine diparaben: tối đa 0,1%.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_silver_chloride",
+      "scope": "ingredient",
+      "target_id": "ing_silver_chloride",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Bạc clorua: tối đa 0,004% tính theo AgCl; không dùng cho trẻ dưới 3 tuổi, sản phẩm răng miệng, mắt và môi.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_mea_o_phenylphenate",
+      "scope": "ingredient",
+      "target_id": "ing_mea_o_phenylphenate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "MEA o-phenylphenat: tối đa 0,2% với sản phẩm rửa trôi, 0,15% với sản phẩm lưu trên da (tính theo phenol); không phối với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_dichlorophene",
+      "scope": "ingredient",
+      "target_id": "ing_dichlorophene",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Dichlorophen: tối đa 0,5%; phải ghi 'chứa dichlorophen' trên nhãn.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_zinc_phenolsulfonate",
+      "scope": "ingredient",
+      "target_id": "ing_zinc_phenolsulfonate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Kẽm phenolsulfonat: chỉ dùng trong sản phẩm khử mùi, chống mồ hôi, nước se, tối đa 6% (dạng khan); tránh mắt.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_tea_phenylbenzimidazole_sulfonate",
+      "scope": "ingredient",
+      "target_id": "ing_tea_phenylbenzimidazole_sulfonate",
+      "severity": "danger",
+      "category": "usage",
+      "text_vi": "TEA-phenylbenzimidazole sulfonat: chất lọc UV theo Phụ lục VI EU (tối đa 8% tính theo axit; muối TEA trong sản phẩm lưu trên da tối đa 2,5%). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm.",
+      "source_ids": [
+        "src_eu_annex_vi",
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_polyacrylamidomethyl_benzylidene_camphor",
+      "scope": "ingredient",
+      "target_id": "ing_polyacrylamidomethyl_benzylidene_camphor",
+      "severity": "danger",
+      "category": "usage",
+      "text_vi": "Polyacrylamidomethyl benzylidene camphor: chất lọc UV theo Phụ lục VI EU (tối đa 6%). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm.",
+      "source_ids": [
+        "src_eu_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_nylon_6",
+      "scope": "ingredient",
+      "target_id": "ing_nylon_6",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Nylon-6: hạt polymer tổng hợp (vi nhựa) bị EU hạn chế theo Quy định 2023/2055: rửa trôi đến 17/10/2027, lưu trên da 17/10/2029, trang điểm, môi, móng 17/10/2035.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_nylon_611",
+      "scope": "ingredient",
+      "target_id": "ing_nylon_611",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Nylon-611: hạt polymer tổng hợp (vi nhựa) bị EU hạn chế theo Quy định 2023/2055: rửa trôi đến 17/10/2027, lưu trên da 17/10/2029, trang điểm, môi, móng 17/10/2035.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_peanut_oil_peg_6_esters",
+      "scope": "ingredient",
+      "target_id": "ing_peanut_oil_peg_6_esters",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Peanut oil PEG-6 esters: có nguồn gốc lạc (đậu phộng); người dị ứng lạc nên tránh và cần ghi rõ trên nhãn.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_sodium_peanutamphoacetate",
+      "scope": "ingredient",
+      "target_id": "ing_sodium_peanutamphoacetate",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Sodium peanutamphoacetate: có nguồn gốc lạc (đậu phộng); người dị ứng lạc nên tránh và cần ghi rõ trên nhãn.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
       ],
       "status": "pending_review",
       "created_by": "usr_editorial",
