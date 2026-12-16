@@ -16533,6 +16533,486 @@
       "status": "approved",
       "origin": "plant",
       "is_vegan": true
+    },
+    {
+      "id": "ing_cetrimonium_chloride",
+      "name_vi": "Cetrimonium clorua (CTAC)",
+      "name_en": "Cetrimonium chloride",
+      "inci_name": "Cetrimonium Chloride",
+      "is_blend": false,
+      "inci_components": [
+        "Cetrimonium Chloride"
+      ],
+      "functions": [
+        "conditioning",
+        "emulsifier"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.2,
+        "max": 2.5
+      },
+      "allergens": [],
+      "notes": "Phụ lục III/286 EU: dầu xả rửa trôi tối đa 2,5%, lưu trên tóc 1%, lưu trên mặt 0,5% (tính theo chất hoạt động, cộng dồn với steartrimonium clorua). Hàng thương mại thường là dung dịch 30%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_behentrimonium_chloride",
+      "name_vi": "Behentrimonium clorua (BTAC)",
+      "name_en": "Behentrimonium chloride",
+      "inci_name": "Behentrimonium Chloride",
+      "is_blend": false,
+      "inci_components": [
+        "Behentrimonium Chloride"
+      ],
+      "functions": [
+        "conditioning",
+        "emulsifier"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5
+      },
+      "allergens": [],
+      "notes": "Phụ lục III/287 EU: dầu xả rửa trôi tối đa 5%, sản phẩm lưu trên tóc hoặc mặt 3% (cộng dồn với cetrimonium, steartrimonium clorua).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_salicylate",
+      "name_vi": "Natri salicylat",
+      "name_en": "Sodium salicylate",
+      "inci_name": "Sodium Salicylate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Salicylate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/3: tối đa 0,5% tính theo axit salicylic; không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_propylparaben",
+      "name_vi": "Propylparaben",
+      "name_en": "Propylparaben",
+      "inci_name": "Propylparaben",
+      "is_blend": false,
+      "inci_components": [
+        "Propylparaben"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.14
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/12a: tối đa 0,14% (tính theo axit, cộng với butylparaben); tổng paraben 0,8%; không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_piroctone_olamine",
+      "name_vi": "Piroctone olamine (chống gàu)",
+      "name_en": "Piroctone olamine",
+      "inci_name": "Piroctone Olamine",
+      "is_blend": false,
+      "inci_components": [
+        "Piroctone Olamine"
+      ],
+      "functions": [
+        "active",
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1
+      },
+      "allergens": [],
+      "notes": "Phụ lục V/35 EU: rửa trôi tối đa 1%, sản phẩm khác 0,5%. Muối amin: không phối với chất tạo nitrosamin (Phụ lục III/61).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_climbazole",
+      "name_vi": "Climbazole (chống gàu)",
+      "name_en": "Climbazole",
+      "inci_name": "Climbazole",
+      "is_blend": false,
+      "inci_components": [
+        "Climbazole"
+      ],
+      "functions": [
+        "active",
+        "preservative"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.2,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Phụ lục V/32 EU: dầu gội rửa trôi tối đa 0,5%; lotion tóc, kem mặt, sản phẩm chân 0,2%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_o_cymen_5_ol",
+      "name_vi": "o-Cymen-5-ol",
+      "name_en": "o-Cymen-5-ol",
+      "inci_name": "o-Cymen-5-ol",
+      "is_blend": false,
+      "inci_components": [
+        "o-Cymen-5-ol"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.1
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/38: tối đa 0,1%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ethyl_lauroyl_arginate",
+      "name_vi": "Ethyl lauroyl arginat HCl (LAE)",
+      "name_en": "Ethyl lauroyl arginate HCl",
+      "inci_name": "Ethyl Lauroyl Arginate HCl",
+      "is_blend": false,
+      "inci_components": [
+        "Ethyl Lauroyl Arginate HCl"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.4
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/58: tối đa 0,4% (nước súc miệng 0,15%); không dùng cho trẻ dưới 10 tuổi, son môi, sản phẩm răng miệng khác, dạng xịt.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_spearmint_oil",
+      "name_vi": "Tinh dầu bạc hà lục (spearmint)",
+      "name_en": "Spearmint leaf oil",
+      "inci_name": "Mentha Viridis Leaf Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Mentha Viridis Leaf Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 1
+      },
+      "allergens": [
+        "limonene",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu: giàu carvone, chứa limonene – các chất gây dị ứng phải ghi nhãn.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cypress_oil",
+      "name_vi": "Tinh dầu bách (cypress)",
+      "name_en": "Cypress leaf oil",
+      "inci_name": "Cupressus Sempervirens Leaf Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Cupressus Sempervirens Leaf Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 1
+      },
+      "allergens": [
+        "limonene",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu thuộc Phụ lục III/123 EU: chỉ số peroxide dưới 10 mmol/L; chứa limonene phải ghi nhãn.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_siberian_fir_oil",
+      "name_vi": "Tinh dầu lá linh sam Siberia",
+      "name_en": "Siberian fir needle oil",
+      "inci_name": "Abies Sibirica Needle Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Abies Sibirica Needle Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 1
+      },
+      "allergens": [
+        "limonene",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu thuộc Phụ lục III/106 EU: chỉ số peroxide dưới 10 mmol/L; chứa limonene phải ghi nhãn.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_scots_pine_oil",
+      "name_vi": "Tinh dầu lá thông Scotland",
+      "name_en": "Scots pine leaf oil",
+      "inci_name": "Pinus Sylvestris Leaf Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Pinus Sylvestris Leaf Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 1
+      },
+      "allergens": [
+        "limonene",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu thuộc Phụ lục III/110 EU: chỉ số peroxide dưới 10 mmol/L; chứa limonene phải ghi nhãn. Dễ oxy hoá thành chất gây mẫn cảm.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_virginia_cedarwood_oil",
+      "name_vi": "Tinh dầu gỗ tuyết tùng Virginia",
+      "name_en": "Virginia cedarwood oil",
+      "inci_name": "Juniperus Virginiana Wood Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Juniperus Virginiana Wood Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 1
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Tinh dầu thuộc danh sách chất gây dị ứng hương liệu (EU 2023/1545): phải ghi tên trên nhãn khi vượt ngưỡng.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_rose_oil",
+      "name_vi": "Tinh dầu hoa hồng trăm cánh",
+      "name_en": "Cabbage rose flower oil",
+      "inci_name": "Rosa Centifolia Flower Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Rosa Centifolia Flower Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.2
+      },
+      "allergens": [
+        "citronellol",
+        "geraniol",
+        "eugenol",
+        "linalool",
+        "farnesol",
+        "fragrance"
+      ],
+      "notes": "Tinh dầu: chứa citronellol, geraniol, eugenol, linalool, farnesol; bản thân tinh dầu thuộc danh sách chất gây dị ứng hương liệu (EU 2023/1545) phải ghi nhãn.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_carrot_seed_oil",
+      "name_vi": "Tinh dầu hạt cà rốt",
+      "name_en": "Carrot seed oil",
+      "inci_name": "Daucus Carota Sativa Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Daucus Carota Sativa Seed Oil"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Tinh dầu (không phải dầu nền): mùi đất, chứa chất gây dị ứng phải ghi nhãn.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_calendula_oil",
+      "name_vi": "Dầu ngâm hoa cúc vạn thọ (calendula)",
+      "name_en": "Calendula flower oil",
+      "inci_name": "Calendula Officinalis Flower Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Calendula Officinalis Flower Oil"
+      ],
+      "functions": [
+        "emollient",
+        "botanical_extract"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 10
+      },
+      "allergens": [],
+      "notes": "Có thể gây dị ứng ở người dị ứng họ Cúc.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
     }
   ],
   "regulatory_limits": [
@@ -16988,6 +17468,318 @@
       "basis": "as_acid",
       "acid_factor": 0.831,
       "conditions": "Tổng các paraben tối đa 0,8% (tính theo axit).",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_ctac_rinse",
+      "ingredient_id": "ing_cetrimonium_chloride",
+      "jurisdiction": "EU",
+      "ref": "Annex III/286",
+      "product_type": "rinse_off",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm tóc rửa trôi; cộng dồn với steartrimonium clorua. Khi làm chất bảo quản: 0,1% (Phụ lục V/44).",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_ctac_leave",
+      "ingredient_id": "ing_cetrimonium_chloride",
+      "jurisdiction": "EU",
+      "ref": "Annex III/286",
+      "product_type": "leave_on",
+      "max_pct": 1.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên tóc 1%, lưu trên mặt 0,5%; cộng dồn với steartrimonium clorua.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_btac_rinse",
+      "ingredient_id": "ing_behentrimonium_chloride",
+      "jurisdiction": "EU",
+      "ref": "Annex III/287",
+      "product_type": "rinse_off",
+      "max_pct": 5.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm tóc rửa trôi; cộng dồn với cetrimonium, steartrimonium clorua.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_btac_leave",
+      "ingredient_id": "ing_behentrimonium_chloride",
+      "jurisdiction": "EU",
+      "ref": "Annex III/287",
+      "product_type": "leave_on",
+      "max_pct": 3.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên tóc hoặc mặt; cộng dồn với cetrimonium, steartrimonium clorua.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_sodium_salicylate",
+      "ingredient_id": "ing_sodium_salicylate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/3",
+      "product_type": "all",
+      "max_pct": 0.5,
+      "basis": "as_acid",
+      "acid_factor": 0.863,
+      "conditions": "Không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_propylparaben",
+      "ingredient_id": "ing_propylparaben",
+      "jurisdiction": "EU",
+      "ref": "Annex V/12a",
+      "product_type": "all",
+      "max_pct": 0.14,
+      "basis": "as_acid",
+      "acid_factor": 0.766,
+      "conditions": "Cộng với butylparaben; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_piroctone_rinse",
+      "ingredient_id": "ing_piroctone_olamine",
+      "jurisdiction": "EU",
+      "ref": "Annex V/35",
+      "product_type": "rinse_off",
+      "max_pct": 1.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_piroctone_leave",
+      "ingredient_id": "ing_piroctone_olamine",
+      "jurisdiction": "EU",
+      "ref": "Annex V/35",
+      "product_type": "leave_on",
+      "max_pct": 0.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_climbazole_rinse",
+      "ingredient_id": "ing_climbazole",
+      "jurisdiction": "EU",
+      "ref": "Annex V/32",
+      "product_type": "rinse_off",
+      "max_pct": 0.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Dầu gội rửa trôi.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_climbazole_leave",
+      "ingredient_id": "ing_climbazole",
+      "jurisdiction": "EU",
+      "ref": "Annex V/32",
+      "product_type": "leave_on",
+      "max_pct": 0.2,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Lotion tóc, kem mặt, sản phẩm chân.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_o_cymen_5_ol",
+      "ingredient_id": "ing_o_cymen_5_ol",
+      "jurisdiction": "EU",
+      "ref": "Annex V/38",
+      "product_type": "all",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_lae",
+      "ingredient_id": "ing_ethyl_lauroyl_arginate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/58",
+      "product_type": "all",
+      "max_pct": 0.4,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Nước súc miệng 0,15%. Không dùng cho trẻ dưới 10 tuổi, son môi, sản phẩm răng miệng khác, dạng xịt.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_ctac_rinse_asean",
+      "ingredient_id": "ing_cetrimonium_chloride",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "rinse_off",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm tóc rửa trôi; cộng dồn với steartrimonium clorua. Khi làm chất bảo quản: 0,1% (Phụ lục V/44).",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_ctac_leave_asean",
+      "ingredient_id": "ing_cetrimonium_chloride",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 1.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên tóc 1%, lưu trên mặt 0,5%; cộng dồn với steartrimonium clorua.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_btac_rinse_asean",
+      "ingredient_id": "ing_behentrimonium_chloride",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "rinse_off",
+      "max_pct": 5.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm tóc rửa trôi; cộng dồn với cetrimonium, steartrimonium clorua.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_btac_leave_asean",
+      "ingredient_id": "ing_behentrimonium_chloride",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 3.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên tóc hoặc mặt; cộng dồn với cetrimonium, steartrimonium clorua.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_sodium_salicylate_asean",
+      "ingredient_id": "ing_sodium_salicylate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.5,
+      "basis": "as_acid",
+      "acid_factor": 0.863,
+      "conditions": "Không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_propylparaben_asean",
+      "ingredient_id": "ing_propylparaben",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.14,
+      "basis": "as_acid",
+      "acid_factor": 0.766,
+      "conditions": "Cộng với butylparaben; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_piroctone_rinse_asean",
+      "ingredient_id": "ing_piroctone_olamine",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "rinse_off",
+      "max_pct": 1.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_piroctone_leave_asean",
+      "ingredient_id": "ing_piroctone_olamine",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "leave_on",
+      "max_pct": 0.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_climbazole_rinse_asean",
+      "ingredient_id": "ing_climbazole",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "rinse_off",
+      "max_pct": 0.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Dầu gội rửa trôi.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_climbazole_leave_asean",
+      "ingredient_id": "ing_climbazole",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "leave_on",
+      "max_pct": 0.2,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Lotion tóc, kem mặt, sản phẩm chân.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_o_cymen_5_ol_asean",
+      "ingredient_id": "ing_o_cymen_5_ol",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_lae_asean",
+      "ingredient_id": "ing_ethyl_lauroyl_arginate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.4,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Nước súc miệng 0,15%. Không dùng cho trẻ dưới 10 tuổi, son môi, sản phẩm răng miệng khác, dạng xịt.",
       "source_id": "src_asean_annex_vi",
       "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
     }
@@ -19038,6 +19830,269 @@
       "severity": "warning",
       "category": "allergy",
       "text_vi": "Tinh dầu tuyết tùng Atlas: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.",
+      "source_ids": [
+        "src_eu_allergens"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ctac",
+      "scope": "ingredient",
+      "target_id": "ing_cetrimonium_chloride",
+      "severity": "warning",
+      "category": "dosage",
+      "text_vi": "Cetrimonium clorua: dầu xả rửa trôi tối đa 2,5%, lưu trên tóc 1%, lưu trên mặt 0,5% (tính theo chất hoạt động; dung dịch 30% thì nhân khoảng 3,3 lần). Gây cay mắt mạnh.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_btac",
+      "scope": "ingredient",
+      "target_id": "ing_behentrimonium_chloride",
+      "severity": "warning",
+      "category": "dosage",
+      "text_vi": "Behentrimonium clorua: dầu xả rửa trôi tối đa 5%, sản phẩm lưu trên tóc hoặc mặt 3% (cộng dồn với cetrimonium, steartrimonium clorua). Tránh mắt.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_sodium_salicylate",
+      "scope": "ingredient",
+      "target_id": "ing_sodium_salicylate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Natri salicylat: tối đa 0,5% tính theo axit; không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_propylparaben",
+      "scope": "ingredient",
+      "target_id": "ing_propylparaben",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Propylparaben: tối đa 0,14% (tính theo axit, cộng với butylparaben); không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi; nhãn sản phẩm trẻ em phải ghi 'Không dùng cho vùng quấn tã'.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_piroctone",
+      "scope": "ingredient",
+      "target_id": "ing_piroctone_olamine",
+      "severity": "warning",
+      "category": "dosage",
+      "text_vi": "Piroctone olamine: rửa trôi tối đa 1%, sản phẩm khác 0,5%. Không phối với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_climbazole",
+      "scope": "ingredient",
+      "target_id": "ing_climbazole",
+      "severity": "warning",
+      "category": "dosage",
+      "text_vi": "Climbazole: dầu gội rửa trôi tối đa 0,5%; lotion tóc, kem mặt, sản phẩm chân 0,2%.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_o_cymen_5_ol",
+      "scope": "ingredient",
+      "target_id": "ing_o_cymen_5_ol",
+      "severity": "warning",
+      "category": "dosage",
+      "text_vi": "o-Cymen-5-ol: tối đa 0,1% trong sản phẩm hoàn chỉnh.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_lae",
+      "scope": "ingredient",
+      "target_id": "ing_ethyl_lauroyl_arginate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Ethyl lauroyl arginat HCl: tối đa 0,4%; không dùng cho trẻ dưới 10 tuổi, son môi, sản phẩm răng miệng (trừ nước súc miệng 0,15%), dạng xịt.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_spearmint_oil",
+      "scope": "ingredient",
+      "target_id": "ing_spearmint_oil",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Tinh dầu bạc hà lục: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.",
+      "source_ids": [
+        "src_eu_allergens"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_cypress_oil",
+      "scope": "ingredient",
+      "target_id": "ing_cypress_oil",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Tinh dầu bách: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/123).",
+      "source_ids": [
+        "src_eu_allergens"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_siberian_fir_oil",
+      "scope": "ingredient",
+      "target_id": "ing_siberian_fir_oil",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Tinh dầu linh sam Siberia: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/106).",
+      "source_ids": [
+        "src_eu_allergens"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_scots_pine_oil",
+      "scope": "ingredient",
+      "target_id": "ing_scots_pine_oil",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Tinh dầu thông Scotland: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/110).",
+      "source_ids": [
+        "src_eu_allergens"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_virginia_cedarwood_oil",
+      "scope": "ingredient",
+      "target_id": "ing_virginia_cedarwood_oil",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Tinh dầu tuyết tùng Virginia: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.",
+      "source_ids": [
+        "src_eu_allergens"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_rose_oil",
+      "scope": "ingredient",
+      "target_id": "ing_rose_oil",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Tinh dầu hoa hồng trăm cánh: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.",
+      "source_ids": [
+        "src_eu_allergens"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_carrot_seed_oil",
+      "scope": "ingredient",
+      "target_id": "ing_carrot_seed_oil",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Tinh dầu hạt cà rốt: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.",
       "source_ids": [
         "src_eu_allergens"
       ],

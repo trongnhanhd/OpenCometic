@@ -119,3 +119,23 @@ delete from public.inci_catalog_guides where inci_key in (
   'sodiumdehydroacetate',
   'sorbicacid'
 );
+
+-- Quản trị viên đã duyệt 18 cảnh báo này (16/12/2026). Chỉ chuyển những cảnh báo còn chờ duyệt; ghi lại vào moderation_events
+-- giống review_warning(). seed.sql vẫn để mọi cảnh báo ở trạng thái chờ duyệt cho bản cài mới.
+with admin as (
+  select id from public.profiles where role = 'admin' order by created_at limit 1
+), upd as (
+  update public.safety_warnings w
+     set status = 'approved',
+         reviewed_by = (select id from admin),
+         reviewed_at = now(),
+         review_note = 'Quản trị viên duyệt khi bổ sung thư viện nguyên liệu v2.8.0.'
+   where w.status = 'pending_review'
+     and w.id in ('wrn_i_benzoic_acid', 'wrn_i_sorbic_acid', 'wrn_i_potassium_benzoate', 'wrn_i_sodium_dehydroacetate',
+                  'wrn_i_parabens', 'wrn_i_ethylparaben', 'wrn_i_rosemary_oil', 'wrn_i_geranium_oil', 'wrn_i_roman_chamomile_oil',
+                  'wrn_i_ylang_ylang_oil', 'wrn_i_palmarosa_oil', 'wrn_i_cornmint_oil', 'wrn_i_eucalyptus_oil', 'wrn_i_lavandin_oil',
+                  'wrn_i_sweet_orange_oil', 'wrn_i_litsea_oil', 'wrn_i_neroli_oil', 'wrn_i_cedarwood_oil')
+  returning w.id, w.reviewed_by
+)
+insert into public.moderation_events (entity_type, entity_id, from_status, to_status, actor_id, note)
+select 'warning', id, 'pending_review', 'approved', reviewed_by, 'Quản trị viên duyệt khi bổ sung thư viện nguyên liệu v2.8.0.' from upd;

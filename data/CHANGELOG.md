@@ -57,10 +57,14 @@
 - `catalog/inci_catalog.csv`: thêm 15 chất phổ biến tiếp theo (Open Beauty Facts), thứ hạng 2758–2772; tổng 2772 (1756 popular).
 - `catalog/catalog_guides.csv`: thêm 71 hướng dẫn (tổng 1998): muối kẽm tan theo Phụ lục III/24 (sửa đổi (EU) 2026/909, tối đa 1% tính theo Zn), kẽm phenolsulfonat (III/25), nhôm zirconi chống mồ hôi (III/50), flo amin cho răng miệng, amoniac (III/4), amit DEA/DIPA, chiết xuất và nước cất thông/bách/linh sam (chỉ số peroxide dưới 10 mmol/L), cùng chiết xuất, nước cất thực vật và chất phổ biến còn lại. Bỏ qua chất có tên trong Phụ lục II (borat, zirconi dioxit, copolymer styrene/acrylat natri), hương liệu, chất màu, thuốc nhuộm tóc.
 
+## v2.9.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm 16 nguyên liệu có giới hạn pháp lý hoặc cảnh báo dị ứng (tổng 636): cetrimonium clorua và behentrimonium clorua (Phụ lục III/286–287), natri salicylat, propylparaben, o-cymen-5-ol, ethyl lauroyl arginat HCl (Phụ lục V), piroctone olamine và climbazole chống gàu, tinh dầu bạc hà lục, bách, linh sam Siberia, thông Scotland (Phụ lục III, chỉ số peroxide), tuyết tùng Virginia, hoa hồng trăm cánh, hạt cà rốt, dầu ngâm calendula.
+- 24 giới hạn mới (EU + ASEAN) và 15 cảnh báo (quản trị viên đã duyệt trong migration). Migration `20261220500000_ingredient_library_v29.sql`.
+
 ## v2.8.0 – 2026-12-16
 - Thư viện nguyên liệu: thêm 6 chất bảo quản được phép (axit benzoic, axit sorbic, kali benzoat, natri dehydroacetat, methylparaben, ethylparaben) và 12 tinh dầu (hương thảo, phong lữ, cúc La Mã, ngọc lan tây, palmarosa, bạc hà Á, khuynh diệp, lavandin, vỏ cam ngọt, màng tang, neroli, tuyết tùng Atlas). Tổng 620.
 - Giới hạn pháp lý EU (Phụ lục V) và ASEAN (Phụ lục VI) cho 6 chất bảo quản, quy về axit (`acid_factor`): benzoic 0,5% lưu trên da, 2,5% rửa trôi; sorbic 0,6%; kali benzoat 0,5% theo axit; dehydroacetat 0,6% theo axit, cấm dạng xịt; methyl/ethylparaben 0,4% mỗi chất, tổng paraben 0,8%.
-- 18 cảnh báo mới (chờ duyệt): liều tối đa cho chất bảo quản; ghi nhãn chất gây dị ứng hương liệu theo (EU) 2023/1545 cho tinh dầu (0,001% lưu trên da, 0,01% rửa trôi); tinh dầu tuyết tùng theo Phụ lục III/122.
+- 18 cảnh báo mới (quản trị viên đã duyệt trong migration; seed.sql vẫn để chờ duyệt): liều tối đa cho chất bảo quản; ghi nhãn chất gây dị ứng hương liệu theo (EU) 2023/1545 cho tinh dầu (0,001% lưu trên da, 0,01% rửa trôi); tinh dầu tuyết tùng theo Phụ lục III/122.
 - Không thêm tinh dầu họ cam chanh có furocoumarin (chanh, bergamot) và tinh dầu có giới hạn chất cấm. Migration `20261220400000_ingredient_library_v28.sql`.
 
 ## v2.7.0 – 2026-12-16

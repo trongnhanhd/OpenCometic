@@ -42,7 +42,7 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 | ✅ | Kiểm thử tự động cho cơ sở dữ liệu (chặn xuất bản, tự duyệt, RLS, `validate_recipe`) | M | `scripts/test-db.sh`, hơn 110 kiểm thử |
 | ✅ | Sửa lỗi sau review 11/12: giới hạn cộng dồn, hệ bảo quản phổ rộng, chặn ghi tắt qua API, kiểm tra lại khi xuất bản, đề xuất cảnh báo của thành viên, cấm tự duyệt/tự xuất bản, open redirect | M | Migration `20261211020000_review_fixes.sql` |
 | ✅ | GitHub Actions: kiểm tra kiểu, build, kiểm thử SQL, `build_seed.py` cho mỗi PR | S | `.github/workflows/ci.yml` |
-| ⬜ | Duyệt nội dung mẫu: đọc 41 cảnh báo, đối chiếu bản ASEAN Annex VI mới nhất, xuất bản 8 công thức | M | Việc chuyên môn của quản trị viên |
+| ⬜ | Duyệt nội dung mẫu: đọc 23 cảnh báo mẫu, đối chiếu bản ASEAN Annex VI mới nhất, xuất bản 8 công thức | M | Việc chuyên môn của quản trị viên |
 | ✅ | Trang chính sách quyền riêng tư và điều khoản sử dụng | S | `/privacy`, `/terms` |
 | ✅ | Trang lỗi, trang 404, metadata chia sẻ mạng xã hội, sitemap, robots.txt | S | `app/not-found.tsx`, `app/error.tsx`, `app/sitemap.ts`, `app/robots.ts` |
 | ✅ | Chống spam cơ bản: giới hạn tần suất bình luận (30/giờ), mẻ làm thử (20/ngày), bài và trả lời cộng đồng, đánh giá, báo cáo | M | CAPTCHA khi đăng nhập làm sau (cần khoá Turnstile/hCaptcha) |
@@ -137,7 +137,7 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 | ✅ | Kho INCI v1.2: thêm 48 nguyên liệu hay dùng (74 tổng), giới hạn EU / ASEAN cho benzyl alcohol, axit dehydroacetic, chlorphenesin, axit salicylic, retinol, alpha-arbutin; phân tích pháp lý mỗi lần một khu vực |
 | ✅ | Danh mục INCI 1000 chất phổ biến nhất (CosIng, xếp hạng theo Open Beauty Facts): nhận diện tên, chức năng, phụ lục hạn chế EU, chất dị ứng hương liệu phải ghi nhãn |
 | ✅ | Bổ sung quy định EU cho danh mục: 810 mục Phụ lục II–VI (CosIng 13/10/2026), mức tối đa theo dạng sản phẩm, 1016 chất bị quản lý ngoài top 1000, danh sách dị ứng hương liệu theo 2023/1545 |
-| ✅ | Khoảng dùng và cách dùng cho danh mục: 1460 chất biên tập riêng (538 chất đã chuyển vào thư viện ở v2.4.0–v2.8.0) (9 đợt, gồm 756 chất phổ biến ngoài top 1000 và chất bảo quản, lọc UV, chất hạn chế theo Phụ lục III–VI), các chất còn lại theo nhóm chức năng CosIng, cắt theo mức tối đa EU |
+| ✅ | Khoảng dùng và cách dùng cho danh mục: 1450 chất biên tập riêng (548 chất đã chuyển vào thư viện ở v2.4.0–v2.9.0) (9 đợt, gồm 756 chất phổ biến ngoài top 1000 và chất bảo quản, lọc UV, chất hạn chế theo Phụ lục III–VI), các chất còn lại theo nhóm chức năng CosIng, cắt theo mức tối đa EU |
 | ⬜ | Giới hạn ASEAN / Việt Nam, Trung Quốc, Hàn Quốc… cho các chất chỉ có trong danh mục; mở rộng hướng dẫn biên tập riêng | L | |
 | ✅ | Dữ liệu mỹ phẩm chức năng Hàn Quốc: danh mục 45 hoạt chất MFDS (bảng kr_functional_actives, chưa hiển thị trên trang) |
 | ⬜ | Mỹ phẩm chức năng Hàn Quốc: thêm nhóm nhuộm tóc, tẩy lông, da khô / viêm da cơ địa, rạn da; theo dõi bản sửa đổi Phụ lục 4 |
@@ -184,5 +184,5 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 ## Việc tiếp theo ngay
 
 1. Tạo dự án Supabase, triển khai Vercel và cấu hình SMTP (giai đoạn 1, cần tài khoản của chủ dự án).
-2. Duyệt 41 cảnh báo mẫu và xuất bản 8 công thức đầu tiên.
+2. Duyệt 23 cảnh báo mẫu và xuất bản 8 công thức đầu tiên.
 3. Đánh dấu nhận xét hữu ích, bảng xếp hạng công thức và nguyên liệu (tiếp mục “Chia sẻ và đánh giá”).

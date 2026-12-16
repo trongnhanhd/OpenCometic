@@ -1087,6 +1087,65 @@ warnings += [
                        ("ing_sweet_orange_oil", "Tinh dầu vỏ cam ngọt"), ("ing_litsea_oil", "Tinh dầu màng tang"),
                        ("ing_neroli_oil", "Tinh dầu neroli"), ("ing_cedarwood_oil", "Tinh dầu tuyết tùng Atlas")]
 ]
+# v1.8: chất dưỡng tóc cation, chất bảo quản và chất trị gàu có giới hạn (EU Phụ lục III/V, ASEAN), thêm tinh dầu kèm cảnh báo.
+V18 = [
+    v13('ing_cetrimonium_chloride', 'Cetrimonium clorua (CTAC)', 'Cetrimonium chloride', 'Cetrimonium Chloride', ['conditioning', 'emulsifier'], 'water', 0.2, 2.5, 'synthetic', notes='Phụ lục III/286 EU: dầu xả rửa trôi tối đa 2,5%, lưu trên tóc 1%, lưu trên mặt 0,5% (tính theo chất hoạt động, cộng dồn với steartrimonium clorua). Hàng thương mại thường là dung dịch 30%.'),
+    v13('ing_behentrimonium_chloride', 'Behentrimonium clorua (BTAC)', 'Behentrimonium chloride', 'Behentrimonium Chloride', ['conditioning', 'emulsifier'], 'oil', 0.5, 5, 'plant_derived_modified', notes='Phụ lục III/287 EU: dầu xả rửa trôi tối đa 5%, sản phẩm lưu trên tóc hoặc mặt 3% (cộng dồn với cetrimonium, steartrimonium clorua).'),
+    v13('ing_sodium_salicylate', 'Natri salicylat', 'Sodium salicylate', 'Sodium Salicylate', ['preservative'], 'water', 0.1, 0.5, 'synthetic', notes='Chất bảo quản Phụ lục V/3: tối đa 0,5% tính theo axit salicylic; không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.'),
+    v13('ing_propylparaben', 'Propylparaben', 'Propylparaben', 'Propylparaben', ['preservative'], 'water', 0.05, 0.14, 'synthetic', notes='Chất bảo quản Phụ lục V/12a: tối đa 0,14% (tính theo axit, cộng với butylparaben); tổng paraben 0,8%; không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.'),
+    v13('ing_piroctone_olamine', 'Piroctone olamine (chống gàu)', 'Piroctone olamine', 'Piroctone Olamine', ['active', 'preservative'], 'water', 0.1, 1, 'synthetic', notes='Phụ lục V/35 EU: rửa trôi tối đa 1%, sản phẩm khác 0,5%. Muối amin: không phối với chất tạo nitrosamin (Phụ lục III/61).'),
+    v13('ing_climbazole', 'Climbazole (chống gàu)', 'Climbazole', 'Climbazole', ['active', 'preservative'], 'oil', 0.2, 0.5, 'synthetic', notes='Phụ lục V/32 EU: dầu gội rửa trôi tối đa 0,5%; lotion tóc, kem mặt, sản phẩm chân 0,2%.'),
+    v13('ing_o_cymen_5_ol', 'o-Cymen-5-ol', 'o-Cymen-5-ol', 'o-Cymen-5-ol', ['preservative'], 'cool_down', 0.05, 0.1, 'synthetic', notes='Chất bảo quản Phụ lục V/38: tối đa 0,1%.'),
+    v13('ing_ethyl_lauroyl_arginate', 'Ethyl lauroyl arginat HCl (LAE)', 'Ethyl lauroyl arginate HCl', 'Ethyl Lauroyl Arginate HCl', ['preservative'], 'water', 0.1, 0.4, 'synthetic', notes='Chất bảo quản Phụ lục V/58: tối đa 0,4% (nước súc miệng 0,15%); không dùng cho trẻ dưới 10 tuổi, son môi, sản phẩm răng miệng khác, dạng xịt.'),
+    v13('ing_spearmint_oil', 'Tinh dầu bạc hà lục (spearmint)', 'Spearmint leaf oil', 'Mentha Viridis Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 1, 'plant', notes='Tinh dầu: giàu carvone, chứa limonene – các chất gây dị ứng phải ghi nhãn.', allergens=['limonene', 'fragrance']),
+    v13('ing_cypress_oil', 'Tinh dầu bách (cypress)', 'Cypress leaf oil', 'Cupressus Sempervirens Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 1, 'plant', notes='Tinh dầu thuộc Phụ lục III/123 EU: chỉ số peroxide dưới 10 mmol/L; chứa limonene phải ghi nhãn.', allergens=['limonene', 'fragrance']),
+    v13('ing_siberian_fir_oil', 'Tinh dầu lá linh sam Siberia', 'Siberian fir needle oil', 'Abies Sibirica Needle Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 1, 'plant', notes='Tinh dầu thuộc Phụ lục III/106 EU: chỉ số peroxide dưới 10 mmol/L; chứa limonene phải ghi nhãn.', allergens=['limonene', 'fragrance']),
+    v13('ing_scots_pine_oil', 'Tinh dầu lá thông Scotland', 'Scots pine leaf oil', 'Pinus Sylvestris Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 1, 'plant', notes='Tinh dầu thuộc Phụ lục III/110 EU: chỉ số peroxide dưới 10 mmol/L; chứa limonene phải ghi nhãn. Dễ oxy hoá thành chất gây mẫn cảm.', allergens=['limonene', 'fragrance']),
+    v13('ing_virginia_cedarwood_oil', 'Tinh dầu gỗ tuyết tùng Virginia', 'Virginia cedarwood oil', 'Juniperus Virginiana Wood Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 1, 'plant', notes='Tinh dầu thuộc danh sách chất gây dị ứng hương liệu (EU 2023/1545): phải ghi tên trên nhãn khi vượt ngưỡng.', allergens=['fragrance']),
+    v13('ing_rose_oil', 'Tinh dầu hoa hồng trăm cánh', 'Cabbage rose flower oil', 'Rosa Centifolia Flower Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.01, 0.2, 'plant', notes='Tinh dầu: chứa citronellol, geraniol, eugenol, linalool, farnesol; bản thân tinh dầu thuộc danh sách chất gây dị ứng hương liệu (EU 2023/1545) phải ghi nhãn.', allergens=['citronellol', 'geraniol', 'eugenol', 'linalool', 'farnesol', 'fragrance']),
+    v13('ing_carrot_seed_oil', 'Tinh dầu hạt cà rốt', 'Carrot seed oil', 'Daucus Carota Sativa Seed Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1, 'plant', notes='Tinh dầu (không phải dầu nền): mùi đất, chứa chất gây dị ứng phải ghi nhãn.', allergens=['fragrance']),
+    v13('ing_calendula_oil', 'Dầu ngâm hoa cúc vạn thọ (calendula)', 'Calendula flower oil', 'Calendula Officinalis Flower Oil', ['emollient', 'botanical_extract'], 'oil', 1, 10, 'plant', notes='Có thể gây dị ứng ở người dị ứng họ Cúc.'),
+]
+for _i, _s in zip(V18, [['src_cosing', 'src_eu_annex_iii', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens', 'src_eu_annex_iii'], ['src_cosing', 'src_eu_allergens', 'src_eu_annex_iii'], ['src_cosing', 'src_eu_allergens', 'src_eu_annex_iii'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing']]):
+    _i['source_ids'] = _s
+ingredients += V18
+ING.update({i["id"]: i for i in V18})
+warnings += [
+    w("wrn_i_ctac", "ingredient", "ing_cetrimonium_chloride", "warning", "dosage",
+      "Cetrimonium clorua: dầu xả rửa trôi tối đa 2,5%, lưu trên tóc 1%, lưu trên mặt 0,5% (tính theo chất hoạt động; dung dịch 30% thì nhân khoảng 3,3 lần). Gây cay mắt mạnh.",
+      ["src_eu_annex_iii", "src_asean_annex_vi"]),
+    w("wrn_i_btac", "ingredient", "ing_behentrimonium_chloride", "warning", "dosage",
+      "Behentrimonium clorua: dầu xả rửa trôi tối đa 5%, sản phẩm lưu trên tóc hoặc mặt 3% (cộng dồn với cetrimonium, steartrimonium clorua). Tránh mắt.",
+      ["src_eu_annex_iii", "src_asean_annex_vi"]),
+    w("wrn_i_sodium_salicylate", "ingredient", "ing_sodium_salicylate", "warning", "legal",
+      "Natri salicylat: tối đa 0,5% tính theo axit; không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.",
+      ["src_eu_annex_v", "src_asean_annex_vi"]),
+    w("wrn_i_propylparaben", "ingredient", "ing_propylparaben", "warning", "legal",
+      "Propylparaben: tối đa 0,14% (tính theo axit, cộng với butylparaben); không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi; nhãn sản phẩm trẻ em phải ghi 'Không dùng cho vùng quấn tã'.",
+      ["src_eu_annex_v", "src_asean_annex_vi"]),
+    w("wrn_i_piroctone", "ingredient", "ing_piroctone_olamine", "warning", "dosage",
+      "Piroctone olamine: rửa trôi tối đa 1%, sản phẩm khác 0,5%. Không phối với chất tạo nitrosamin.", ["src_eu_annex_v", "src_asean_annex_vi"]),
+    w("wrn_i_climbazole", "ingredient", "ing_climbazole", "warning", "dosage",
+      "Climbazole: dầu gội rửa trôi tối đa 0,5%; lotion tóc, kem mặt, sản phẩm chân 0,2%.", ["src_eu_annex_v", "src_asean_annex_vi"]),
+    w("wrn_i_o_cymen_5_ol", "ingredient", "ing_o_cymen_5_ol", "warning", "dosage",
+      "o-Cymen-5-ol: tối đa 0,1% trong sản phẩm hoàn chỉnh.", ["src_eu_annex_v", "src_asean_annex_vi"]),
+    w("wrn_i_lae", "ingredient", "ing_ethyl_lauroyl_arginate", "warning", "legal",
+      "Ethyl lauroyl arginat HCl: tối đa 0,4%; không dùng cho trẻ dưới 10 tuổi, son môi, sản phẩm răng miệng (trừ nước súc miệng 0,15%), dạng xịt.",
+      ["src_eu_annex_v", "src_asean_annex_vi"]),
+] + [
+    w("wrn_i_" + _id[4:], "ingredient", _id, "warning", "allergy",
+      _name + ": tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). "
+      "Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng." + _extra, ["src_eu_allergens"])
+    for _id, _name, _extra in [
+        ("ing_spearmint_oil", "Tinh dầu bạc hà lục", ""),
+        ("ing_cypress_oil", "Tinh dầu bách", " Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/123)."),
+        ("ing_siberian_fir_oil", "Tinh dầu linh sam Siberia", " Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/106)."),
+        ("ing_scots_pine_oil", "Tinh dầu thông Scotland", " Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/110)."),
+        ("ing_virginia_cedarwood_oil", "Tinh dầu tuyết tùng Virginia", ""),
+        ("ing_rose_oil", "Tinh dầu hoa hồng trăm cánh", ""),
+        ("ing_carrot_seed_oil", "Tinh dầu hạt cà rốt", "")]
+]
+
 ORIGIN_V12 = {"ing_sodium_hyaluronate": "fermented", "ing_propanediol": "fermented", "ing_butylene_glycol": "synthetic",
               "ing_sodium_pca": "plant_or_synthetic", "ing_urea": "synthetic", "ing_allantoin": "synthetic", "ing_betaine": "plant",
               "ing_squalane": "plant_derived_modified", "ing_cct": "plant_derived_modified", "ing_ipm": "plant_derived_modified",
@@ -1143,6 +1202,34 @@ for jur, src, pre in (("EU", "src_eu_annex_v", "Annex V"), ("ASEAN", "src_asean_
         _lim("lim_ethylparaben" + sfx, "ing_ethylparaben", jur, r("12"), "all", 0.4, src, "as_acid", round(138.12 / 166.17, 3),
              cond="Tổng các paraben tối đa 0,8% (tính theo axit).", note=note),
     ]
+# v1.8: giới hạn chất dưỡng tóc cation (Phụ lục III), chất bảo quản và chống gàu (Phụ lục V); ASEAN cùng mức.
+for jur, src, pre, src3, pre3 in (("EU", "src_eu_annex_v", "Annex V", "src_eu_annex_iii", "Annex III"),
+                                  ("ASEAN", "src_asean_annex_vi", "Annex VI", "src_asean_annex_vi", "Annex III")):
+    sfx = "" if jur == "EU" else "_asean"
+    note = None if jur == "EU" else ASEAN_NOTE
+    r = (lambda n: pre + "/" + n) if jur == "EU" else (lambda n: pre)
+    r3 = (lambda n: pre3 + "/" + n) if jur == "EU" else (lambda n: pre3)
+    regulatory_limits += [
+        _lim("lim_ctac_rinse" + sfx, "ing_cetrimonium_chloride", jur, r3("286"), "rinse_off", 2.5, src3,
+             cond="Sản phẩm tóc rửa trôi; cộng dồn với steartrimonium clorua. Khi làm chất bảo quản: 0,1% (Phụ lục V/44).", note=note),
+        _lim("lim_ctac_leave" + sfx, "ing_cetrimonium_chloride", jur, r3("286"), "leave_on", 1.0, src3,
+             cond="Sản phẩm lưu trên tóc 1%, lưu trên mặt 0,5%; cộng dồn với steartrimonium clorua.", note=note),
+        _lim("lim_btac_rinse" + sfx, "ing_behentrimonium_chloride", jur, r3("287"), "rinse_off", 5.0, src3,
+             cond="Sản phẩm tóc rửa trôi; cộng dồn với cetrimonium, steartrimonium clorua.", note=note),
+        _lim("lim_btac_leave" + sfx, "ing_behentrimonium_chloride", jur, r3("287"), "leave_on", 3.0, src3,
+             cond="Sản phẩm lưu trên tóc hoặc mặt; cộng dồn với cetrimonium, steartrimonium clorua.", note=note),
+        _lim("lim_sodium_salicylate" + sfx, "ing_sodium_salicylate", jur, r("3"), "all", 0.5, src, "as_acid", round(138.12 / 160.10, 3),
+             cond="Không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.", note=note),
+        _lim("lim_propylparaben" + sfx, "ing_propylparaben", jur, r("12a"), "all", 0.14, src, "as_acid", round(138.12 / 180.20, 3),
+             cond="Cộng với butylparaben; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.", note=note),
+        _lim("lim_piroctone_rinse" + sfx, "ing_piroctone_olamine", jur, r("35"), "rinse_off", 1.0, src, note=note),
+        _lim("lim_piroctone_leave" + sfx, "ing_piroctone_olamine", jur, r("35"), "leave_on", 0.5, src, note=note),
+        _lim("lim_climbazole_rinse" + sfx, "ing_climbazole", jur, r("32"), "rinse_off", 0.5, src, cond="Dầu gội rửa trôi.", note=note),
+        _lim("lim_climbazole_leave" + sfx, "ing_climbazole", jur, r("32"), "leave_on", 0.2, src, cond="Lotion tóc, kem mặt, sản phẩm chân.", note=note),
+        _lim("lim_o_cymen_5_ol" + sfx, "ing_o_cymen_5_ol", jur, r("38"), "all", 0.1, src, note=note),
+        _lim("lim_lae" + sfx, "ing_ethyl_lauroyl_arginate", jur, r("58"), "all", 0.4, src,
+             cond="Nước súc miệng 0,15%. Không dùng cho trẻ dưới 10 tuổi, son môi, sản phẩm răng miệng khác, dạng xịt.", note=note),
+    ]
 CHECKED_JURISDICTIONS = ("EU", "ASEAN")
 
 ORIGIN = {"ing_beeswax": "animal", "ing_aqua": "mineral", "ing_citric_acid": "fermented",
@@ -1157,6 +1244,7 @@ ORIGIN.update({i['id']: i.pop('_origin') for i in V14})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V15})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V16})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V17})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V18})
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"

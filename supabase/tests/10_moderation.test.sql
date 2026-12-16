@@ -19,8 +19,8 @@ select tests.eq((select display_name from public.profiles where id = '00000000-0
 
 -- ---------------------------------------------------------------- dữ liệu mẫu
 select tests.eq((select count(*) from public.recipes)::int, 8, 'seed: 8 công thức');
-select tests.eq((select count(*) from public.ingredients)::int, 620, 'seed: 620 nguyên liệu');
-select tests.eq((select count(*) from public.safety_warnings where status = 'pending_review')::int, 41, 'seed: 41 cảnh báo đều chờ duyệt');
+select tests.eq((select count(*) from public.ingredients)::int, 636, 'seed: 636 nguyên liệu');
+select tests.eq((select count(*) from public.safety_warnings where status = 'pending_review')::int, 23, 'seed: 23 cảnh báo mẫu chờ duyệt');
 select tests.eq((select count(*) from public.recipes where status = 'published')::int, 0, 'seed không xuất bản công thức nào');
 select tests.eq((select count(*) from public.recipes r, public.validate_recipe(r.id) v where v.level = 'error')::int, 0, 'mọi công thức mẫu đạt validate_recipe');
 select tests.eq(public.recipe_publish_blockers('rcp_lip_balm'), array['wrn_i_almond'], 'blocker son môi qua nguyên liệu hạnh nhân');
@@ -47,8 +47,9 @@ select tests.eq(public.unique_recipe_slug('Son dưỡng môi sáp ong'), 'son-du
 set role anon;
 select set_config('request.jwt.claims', '{"role":"anon"}', false);
 select tests.eq((select count(*) from public.recipes)::int, 0, 'khách không thấy công thức chưa xuất bản');
-select tests.eq((select count(*) from public.safety_warnings)::int, 6, 'khách thấy 6 cảnh báo nguy hiểm đang chờ (kèm nhãn)');
-select tests.eq((select count(*) from public.ingredients)::int, 620, 'khách đọc được dữ liệu tham chiếu');
+select tests.eq((select count(*) from public.safety_warnings where status = 'pending_review')::int, 6, 'khách thấy 6 cảnh báo nguy hiểm đang chờ (kèm nhãn)');
+select tests.eq((select count(*) from public.safety_warnings where status = 'approved' and id like 'wrn_i_%' and target_id in ('ing_methylparaben', 'ing_ylang_ylang_oil'))::int, 2, 'khách thấy cảnh báo pháp lý đã duyệt của nguyên liệu mới');
+select tests.eq((select count(*) from public.ingredients)::int, 636, 'khách đọc được dữ liệu tham chiếu');
 select tests.throws($$select public.save_recipe('{"title_vi":"abc"}')$$, 'permission denied', 'khách không gọi được save_recipe');
 select tests.throws($$select public.review_warning('wrn_i_almond','approved')$$, 'permission denied', 'khách không gọi được review_warning');
 select tests.throws($$select * from public.validate_recipe('rcp_lip_balm')$$, 'Không tìm thấy', 'khách không xem kiểm tra của bản chưa xuất bản');

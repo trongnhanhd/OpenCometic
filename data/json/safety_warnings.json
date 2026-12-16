@@ -704,5 +704,268 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_ctac",
+    "scope": "ingredient",
+    "target_id": "ing_cetrimonium_chloride",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Cetrimonium clorua: dầu xả rửa trôi tối đa 2,5%, lưu trên tóc 1%, lưu trên mặt 0,5% (tính theo chất hoạt động; dung dịch 30% thì nhân khoảng 3,3 lần). Gây cay mắt mạnh.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_btac",
+    "scope": "ingredient",
+    "target_id": "ing_behentrimonium_chloride",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Behentrimonium clorua: dầu xả rửa trôi tối đa 5%, sản phẩm lưu trên tóc hoặc mặt 3% (cộng dồn với cetrimonium, steartrimonium clorua). Tránh mắt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sodium_salicylate",
+    "scope": "ingredient",
+    "target_id": "ing_sodium_salicylate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Natri salicylat: tối đa 0,5% tính theo axit; không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_propylparaben",
+    "scope": "ingredient",
+    "target_id": "ing_propylparaben",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Propylparaben: tối đa 0,14% (tính theo axit, cộng với butylparaben); không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi; nhãn sản phẩm trẻ em phải ghi 'Không dùng cho vùng quấn tã'.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_piroctone",
+    "scope": "ingredient",
+    "target_id": "ing_piroctone_olamine",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Piroctone olamine: rửa trôi tối đa 1%, sản phẩm khác 0,5%. Không phối với chất tạo nitrosamin.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_climbazole",
+    "scope": "ingredient",
+    "target_id": "ing_climbazole",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Climbazole: dầu gội rửa trôi tối đa 0,5%; lotion tóc, kem mặt, sản phẩm chân 0,2%.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_o_cymen_5_ol",
+    "scope": "ingredient",
+    "target_id": "ing_o_cymen_5_ol",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "o-Cymen-5-ol: tối đa 0,1% trong sản phẩm hoàn chỉnh.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_lae",
+    "scope": "ingredient",
+    "target_id": "ing_ethyl_lauroyl_arginate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Ethyl lauroyl arginat HCl: tối đa 0,4%; không dùng cho trẻ dưới 10 tuổi, son môi, sản phẩm răng miệng (trừ nước súc miệng 0,15%), dạng xịt.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_spearmint_oil",
+    "scope": "ingredient",
+    "target_id": "ing_spearmint_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu bạc hà lục: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cypress_oil",
+    "scope": "ingredient",
+    "target_id": "ing_cypress_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu bách: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/123).",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_siberian_fir_oil",
+    "scope": "ingredient",
+    "target_id": "ing_siberian_fir_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu linh sam Siberia: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/106).",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_scots_pine_oil",
+    "scope": "ingredient",
+    "target_id": "ing_scots_pine_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu thông Scotland: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/110).",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_virginia_cedarwood_oil",
+    "scope": "ingredient",
+    "target_id": "ing_virginia_cedarwood_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu tuyết tùng Virginia: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_rose_oil",
+    "scope": "ingredient",
+    "target_id": "ing_rose_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu hoa hồng trăm cánh: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_carrot_seed_oil",
+    "scope": "ingredient",
+    "target_id": "ing_carrot_seed_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu hạt cà rốt: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
