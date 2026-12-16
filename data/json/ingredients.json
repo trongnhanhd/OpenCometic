@@ -80152,5 +80152,1372 @@
     "status": "approved",
     "origin": "plant",
     "is_vegan": true
+  },
+  {
+    "id": "ing_dimethylbenzyl_carbinyl_acetate",
+    "name_vi": "Dimethylbenzyl carbinyl acetat (DMBCA)",
+    "name_en": "Dimethylbenzyl carbinyl acetate",
+    "inci_name": "Dimethylbenzyl Carbinyl Acetate",
+    "is_blend": false,
+    "inci_components": [
+      "Dimethylbenzyl Carbinyl Acetate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 1.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương hoa, trái cây (lê, mận). Thuộc danh sách chất gây dị ứng hương liệu bổ sung của EU (Quy định 2023/1545). Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_trimethylcyclopentenyl_methylisopentenol",
+    "name_vi": "Trimethylcyclopentenyl methylisopentenol (Javanol, Ebanol)",
+    "name_en": "Trimethylcyclopentenyl methylisopentenol",
+    "inci_name": "Trimethylcyclopentenyl Methylisopentenol",
+    "is_blend": false,
+    "inci_components": [
+      "Trimethylcyclopentenyl Methylisopentenol"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.2
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương gỗ đàn hương. Rất mạnh, chỉ cần lượng nhỏ; thuộc danh sách chất gây dị ứng hương liệu bổ sung của EU. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_methyl_dihydrojasmonate",
+    "name_vi": "Methyl dihydrojasmonat (Hedione)",
+    "name_en": "Methyl dihydrojasmonate",
+    "inci_name": "Methyl Dihydrojasmonate",
+    "is_blend": false,
+    "inci_components": [
+      "Methyl Dihydrojasmonate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương hoa nhài tươi, khuếch tán. Một trong những hợp chất hương dùng nhiều nhất; nhẹ, ít gây dị ứng. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_dihydromyrcenol",
+    "name_vi": "Dihydromyrcenol",
+    "name_en": "Dihydromyrcenol",
+    "inci_name": "Dihydromyrcenol",
+    "is_blend": false,
+    "inci_components": [
+      "Dihydromyrcenol"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương cam chanh, kim loại, sạch. Phổ biến trong nước hoa nam. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_tetrahydrolinalool",
+    "name_vi": "Tetrahydrolinalool",
+    "name_en": "Tetrahydrolinalool",
+    "inci_name": "Tetrahydrolinalool",
+    "is_blend": false,
+    "inci_components": [
+      "Tetrahydrolinalool"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương hoa gỗ nhẹ, bền. Bền trong môi trường kiềm (xà phòng) hơn linalool. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ethyl_linalool",
+    "name_vi": "Ethyl linalool",
+    "name_en": "Ethyl linalool",
+    "inci_name": "Ethyl Linalool",
+    "is_blend": false,
+    "inci_components": [
+      "Ethyl Linalool"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương hoa tươi. Thay linalool, ít bị oxy hoá hơn. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_benzyl_acetate",
+    "name_vi": "Benzyl acetat",
+    "name_en": "Benzyl acetate",
+    "inci_name": "Benzyl Acetate",
+    "is_blend": false,
+    "inci_components": [
+      "Benzyl Acetate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương hoa nhài, trái cây. Thành phần chính của hương nhài tự nhiên. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_heliotropine",
+    "name_vi": "Heliotropin (piperonal)",
+    "name_en": "Heliotropine",
+    "inci_name": "Heliotropine",
+    "is_blend": false,
+    "inci_components": [
+      "Heliotropine"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 1.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương hạnh nhân, phấn, vani. Có thể đổi màu sản phẩm theo thời gian. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ethyl_maltol",
+    "name_vi": "Ethyl maltol",
+    "name_en": "Ethyl maltol",
+    "inci_name": "Ethyl Maltol",
+    "is_blend": false,
+    "inci_components": [
+      "Ethyl Maltol"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương kẹo đường, kẹo bông. Rất ngọt; dễ làm vàng sản phẩm có sắt. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cedryl_acetate",
+    "name_vi": "Cedryl acetat",
+    "name_en": "Cedryl acetate",
+    "inci_name": "Cedryl Acetate",
+    "is_blend": false,
+    "inci_components": [
+      "Cedryl Acetate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương gỗ tuyết tùng khô. Định hương. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_vetiveryl_acetate",
+    "name_vi": "Vetiveryl acetat",
+    "name_en": "Vetiveryl acetate",
+    "inci_name": "Vetiveryl Acetate",
+    "is_blend": false,
+    "inci_components": [
+      "Vetiveryl Acetate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương gỗ, cỏ hương bài mịn. Làm từ tinh dầu cỏ hương bài. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_oxacyclohexadecen_2_one",
+    "name_vi": "Habanolide (xạ hương macrocyclic)",
+    "name_en": "Oxacyclohexadecen-2-one",
+    "inci_name": "Oxacyclohexadecen-2-One",
+    "is_blend": false,
+    "inci_components": [
+      "Oxacyclohexadecen-2-One"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Xạ hương trắng, sạch. Xạ hương tổng hợp macrocyclic, phân huỷ sinh học tốt hơn xạ hương polycyclic. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pentadecalactone",
+    "name_vi": "Pentadecalacton (Exaltolide)",
+    "name_en": "Pentadecalactone",
+    "inci_name": "Pentadecalactone",
+    "is_blend": false,
+    "inci_components": [
+      "Pentadecalactone"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Xạ hương ấm. Xạ hương macrocyclic. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_methylenedioxyphenyl_methylpropanal",
+    "name_vi": "Helional",
+    "name_en": "Methylenedioxyphenyl methylpropanal",
+    "inci_name": "Methylenedioxyphenyl Methylpropanal",
+    "is_blend": false,
+    "inci_components": [
+      "Methylenedioxyphenyl Methylpropanal"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương biển, dưa, cỏ xanh. Hạn chế theo IFRA. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_methylbenzodioxepinone",
+    "name_vi": "Calone (hương biển)",
+    "name_en": "Methylbenzodioxepinone",
+    "inci_name": "Methylbenzodioxepinone",
+    "is_blend": false,
+    "inci_components": [
+      "Methylbenzodioxepinone"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.1
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương biển, dưa hấu. Rất mạnh; dùng lượng rất nhỏ. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ethyl_methylphenylglycidate",
+    "name_vi": "Ethyl methylphenylglycidat (aldehyde C-16)",
+    "name_en": "Ethyl methylphenylglycidate",
+    "inci_name": "Ethyl Methylphenylglycidate",
+    "is_blend": false,
+    "inci_components": [
+      "Ethyl Methylphenylglycidate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương dâu tây.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cyclamen_aldehyde",
+    "name_vi": "Cyclamen aldehyde",
+    "name_en": "Cyclamen aldehyde",
+    "inci_name": "Cyclamen Aldehyde",
+    "is_blend": false,
+    "inci_components": [
+      "Cyclamen Aldehyde"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương hoa tươi, xanh. Thay thế lilial (đã bị cấm ở EU). Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_alpha_ionone",
+    "name_vi": "Alpha-ionon",
+    "name_en": "Alpha-ionone",
+    "inci_name": "Alpha-Ionone",
+    "is_blend": false,
+    "inci_components": [
+      "Alpha-Ionone"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương hoa violet, phấn.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_beta_ionone",
+    "name_vi": "Beta-ionon",
+    "name_en": "Beta-ionone",
+    "inci_name": "Beta-Ionone",
+    "is_blend": false,
+    "inci_components": [
+      "Beta-Ionone"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương violet gỗ, quả mâm xôi.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_isobutyl_quinoline",
+    "name_vi": "Isobutyl quinolin",
+    "name_en": "Isobutyl quinoline",
+    "inci_name": "Isobutyl Quinoline",
+    "is_blend": false,
+    "inci_components": [
+      "Isobutyl Quinoline"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.1
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương da thuộc, đất. Rất mạnh. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_indole",
+    "name_vi": "Indol",
+    "name_en": "Indole",
+    "inci_name": "Indole",
+    "is_blend": false,
+    "inci_components": [
+      "Indole"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.05
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương hoa trắng (nhài) ở nồng độ thấp. Đậm đặc có mùi khó chịu; dễ làm vàng sản phẩm. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_isoamyl_acetate",
+    "name_vi": "Isoamyl acetat",
+    "name_en": "Isoamyl acetate",
+    "inci_name": "Isoamyl Acetate",
+    "is_blend": false,
+    "inci_components": [
+      "Isoamyl Acetate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương chuối, lê. Dễ bay hơi; dễ cháy. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ethyl_butyrate",
+    "name_vi": "Ethyl butyrat",
+    "name_en": "Ethyl butyrate",
+    "inci_name": "Ethyl Butyrate",
+    "is_blend": false,
+    "inci_components": [
+      "Ethyl Butyrate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương dứa, trái cây. Dễ bay hơi; dễ cháy. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_methyl_anthranilate",
+    "name_vi": "Methyl anthranilat",
+    "name_en": "Methyl anthranilate",
+    "inci_name": "Methyl Anthranilate",
+    "is_blend": false,
+    "inci_components": [
+      "Methyl Anthranilate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương hoa cam, nho. Có ở tinh dầu hoa cam; có thể gây nhạy cảm ánh sáng. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cis_3_hexenol",
+    "name_vi": "Cis-3-hexenol (rượu lá)",
+    "name_en": "Cis-3-hexenol",
+    "inci_name": "Cis-3-Hexenol",
+    "is_blend": false,
+    "inci_components": [
+      "Cis-3-Hexenol"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.2
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương cỏ mới cắt. Rất mạnh; dùng lượng nhỏ. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_citronellyl_acetate",
+    "name_vi": "Citronellyl acetat",
+    "name_en": "Citronellyl acetate",
+    "inci_name": "Citronellyl Acetate",
+    "is_blend": false,
+    "inci_components": [
+      "Citronellyl Acetate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương hoa hồng, cam chanh.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_neryl_acetate",
+    "name_vi": "Neryl acetat",
+    "name_en": "Neryl acetate",
+    "inci_name": "Neryl Acetate",
+    "is_blend": false,
+    "inci_components": [
+      "Neryl Acetate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương hoa cam, mật ong.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_nerol",
+    "name_vi": "Nerol",
+    "name_en": "Nerol",
+    "inci_name": "Nerol",
+    "is_blend": false,
+    "inci_components": [
+      "Nerol"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương hoa hồng tươi. Đồng phân của geraniol. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_nerolidol",
+    "name_vi": "Nerolidol",
+    "name_en": "Nerolidol",
+    "inci_name": "Nerolidol",
+    "is_blend": false,
+    "inci_components": [
+      "Nerolidol"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương hoa gỗ, định hương. Có trong tinh dầu hoa cam, gỗ hồng. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_eugenyl_acetate",
+    "name_vi": "Eugenyl acetat",
+    "name_en": "Eugenyl acetate",
+    "inci_name": "Eugenyl Acetate",
+    "is_blend": false,
+    "inci_components": [
+      "Eugenyl Acetate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương đinh hương dịu. Có trong tinh dầu đinh hương. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_phenoxyethyl_isobutyrate",
+    "name_vi": "Phenoxyethyl isobutyrat",
+    "name_en": "Phenoxyethyl isobutyrate",
+    "inci_name": "Phenoxyethyl Isobutyrate",
+    "is_blend": false,
+    "inci_components": [
+      "Phenoxyethyl Isobutyrate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương hoa hồng nhẹ, định hương.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cinnamyl_acetate",
+    "name_vi": "Cinnamyl acetat",
+    "name_en": "Cinnamyl acetate",
+    "inci_name": "Cinnamyl Acetate",
+    "is_blend": false,
+    "inci_components": [
+      "Cinnamyl Acetate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương quế ngọt, hoa.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_anisyl_acetate",
+    "name_vi": "Anisyl acetat",
+    "name_en": "Anisyl acetate",
+    "inci_name": "Anisyl Acetate",
+    "is_blend": false,
+    "inci_components": [
+      "Anisyl Acetate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương hoa, trái cây, vani.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_anisaldehyde",
+    "name_vi": "Anisaldehyde",
+    "name_en": "Anisaldehyde",
+    "inci_name": "Anisaldehyde",
+    "is_blend": false,
+    "inci_components": [
+      "Anisaldehyde"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương hoa táo gai, cỏ ba lá.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_methyl_cinnamate",
+    "name_vi": "Methyl cinnamat",
+    "name_en": "Methyl cinnamate",
+    "inci_name": "Methyl Cinnamate",
+    "is_blend": false,
+    "inci_components": [
+      "Methyl Cinnamate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương dâu tây, gia vị.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ethyl_cinnamate",
+    "name_vi": "Ethyl cinnamat",
+    "name_en": "Ethyl cinnamate",
+    "inci_name": "Ethyl Cinnamate",
+    "is_blend": false,
+    "inci_components": [
+      "Ethyl Cinnamate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương nhựa thơm ngọt.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_gamma_decalactone",
+    "name_vi": "Gamma-decalacton",
+    "name_en": "Gamma-decalactone",
+    "inci_name": "Gamma-Decalactone",
+    "is_blend": false,
+    "inci_components": [
+      "Gamma-Decalactone"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương đào. Có trong trái cây; có thể sản xuất bằng lên men. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_delta_decalactone",
+    "name_vi": "Delta-decalacton",
+    "name_en": "Delta-decalactone",
+    "inci_name": "Delta-Decalactone",
+    "is_blend": false,
+    "inci_components": [
+      "Delta-Decalactone"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương kem, dừa, sữa.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_decanal",
+    "name_vi": "Decanal (aldehyde C-10)",
+    "name_en": "Decanal",
+    "inci_name": "Decanal",
+    "is_blend": false,
+    "inci_components": [
+      "Decanal"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.2
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương vỏ cam. Có trong tinh dầu cam. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_octanal",
+    "name_vi": "Octanal (aldehyde C-8)",
+    "name_en": "Octanal",
+    "inci_name": "Octanal",
+    "is_blend": false,
+    "inci_components": [
+      "Octanal"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.2
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương vỏ cam chanh.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_nonanal",
+    "name_vi": "Nonanal (aldehyde C-9)",
+    "name_en": "Nonanal",
+    "inci_name": "Nonanal",
+    "is_blend": false,
+    "inci_components": [
+      "Nonanal"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.2
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Hương hoa hồng, sáp.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_diethyl_phthalate",
+    "name_vi": "Diethyl phthalat (DEP)",
+    "name_en": "Diethyl phthalate",
+    "inci_name": "Diethyl Phthalate",
+    "is_blend": false,
+    "inci_components": [
+      "Diethyl Phthalate"
+    ],
+    "functions": [
+      "solvent"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dung môi pha hương, chất biến tính cồn. Được phép dùng ở EU; khác các phthalat bị cấm (DBP, DEHP). Nhiều thương hiệu chủ động tránh.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_gaultheria_procumbens_leaf_oil",
+    "name_vi": "Tinh dầu lá lộc đề (wintergreen)",
+    "name_en": "Wintergreen oil",
+    "inci_name": "Gaultheria Procumbens Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Gaultheria Procumbens Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.06
+    },
+    "allergens": [
+      "methyl_salicylate",
+      "fragrance"
+    ],
+    "notes": "Tinh dầu làm ấm, giảm đau trong dầu xoa. Trên 95% methyl salicylat; EU giới hạn methyl salicylat (Phụ lục III/324): 0,06% trong sản phẩm lưu trên da và rửa trôi, nên tinh dầu cũng chỉ khoảng 0,06%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_methylene_bis_benzotriazolyl_tetramethylbutylphenol",
+    "name_vi": "Bisoctrizol (Tinosorb M)",
+    "name_en": "Methylene bis-benzotriazolyl tetramethylbutylphenol",
+    "inci_name": "Methylene Bis-Benzotriazolyl Tetramethylbutylphenol",
+    "is_blend": false,
+    "inci_components": [
+      "Methylene Bis-Benzotriazolyl Tetramethylbutylphenol"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Chất lọc UV phổ rộng (UVA, UVB) dạng hạt. Hạt hữu cơ vừa hấp thụ vừa phản xạ tia UV; rất bền ánh sáng.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_vp_hexadecene_copolymer",
+    "name_vi": "Đồng trùng hợp VP/hexadecene",
+    "name_en": "VP/hexadecene copolymer",
+    "inci_name": "VP/Hexadecene Copolymer",
+    "is_blend": false,
+    "inci_components": [
+      "VP/Hexadecene Copolymer"
+    ],
+    "functions": [
+      "thickener",
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Polyme tạo màng chịu nước. Giúp kem chống nắng, mascara chống trôi; phân tán bột màu.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_vp_eicosene_copolymer",
+    "name_vi": "Đồng trùng hợp VP/eicosene",
+    "name_en": "VP/eicosene copolymer",
+    "inci_name": "VP/Eicosene Copolymer",
+    "is_blend": false,
+    "inci_components": [
+      "VP/Eicosene Copolymer"
+    ],
+    "functions": [
+      "thickener",
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Polyme tạo màng chịu nước. Dạng sáp; dùng cho son lâu trôi, chống nắng chịu nước.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_phthalic_anhydride_trimellitic_anhydride_glycols_copolymer",
+    "name_vi": "Nhựa polyester sơn móng",
+    "name_en": "Phthalic anhydride/trimellitic anhydride/glycols copolymer",
+    "inci_name": "Phthalic Anhydride/Trimellitic Anhydride/Glycols Copolymer",
+    "is_blend": false,
+    "inci_components": [
+      "Phthalic Anhydride/Trimellitic Anhydride/Glycols Copolymer"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 5.0,
+      "max": 15.0
+    },
+    "allergens": [],
+    "notes": "Nhựa tạo màng bám dính trong sơn móng. Thay thế nhựa tosylamide/formaldehyde trong sơn móng \"không độc\".",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_manganese_pca",
+    "name_vi": "Mangan PCA",
+    "name_en": "Manganese PCA",
+    "inci_name": "Manganese PCA",
+    "is_blend": false,
+    "inci_components": [
+      "Manganese PCA"
+    ],
+    "functions": [
+      "active",
+      "humectant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Muối khoáng của PCA, dưỡng ẩm. Cung cấp mangan, hỗ trợ chống oxy hoá.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_myristoyl_nonapeptide_3",
+    "name_vi": "Myristoyl nonapeptide-3",
+    "name_en": "Myristoyl nonapeptide-3",
+    "inci_name": "Myristoyl Nonapeptide-3",
+    "is_blend": false,
+    "inci_components": [
+      "Myristoyl Nonapeptide-3"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Peptide dưỡng mi, mày. Thường bán dạng dung dịch; dùng trong serum dưỡng mi.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
   }
 ]

@@ -5426,6 +5426,86 @@ warnings += [
       "Dầu hạt điều nhuộm: màu cam bixin nhuộm da, vải; dùng lượng nhỏ khi tạo màu.",
       ['src_opencosmetic_editorial']),
 ]
+# v5.9: hợp chất hương liệu tổng hợp phổ biến (aroma chemical), polyme tạo màng, chất lọc UV còn thiếu (kèm giới hạn EU và cảnh báo).
+V59 = [
+    v13('ing_dimethylbenzyl_carbinyl_acetate', 'Dimethylbenzyl carbinyl acetat (DMBCA)', 'Dimethylbenzyl carbinyl acetate', 'Dimethylbenzyl Carbinyl Acetate', ['fragrance'], 'cool_down', 0.01, 1.0, 'synthetic', notes='Hương hoa, trái cây (lê, mận). Thuộc danh sách chất gây dị ứng hương liệu bổ sung của EU (Quy định 2023/1545). Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_trimethylcyclopentenyl_methylisopentenol', 'Trimethylcyclopentenyl methylisopentenol (Javanol, Ebanol)', 'Trimethylcyclopentenyl methylisopentenol', 'Trimethylcyclopentenyl Methylisopentenol', ['fragrance'], 'cool_down', 0.001, 0.2, 'synthetic', notes='Hương gỗ đàn hương. Rất mạnh, chỉ cần lượng nhỏ; thuộc danh sách chất gây dị ứng hương liệu bổ sung của EU. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_methyl_dihydrojasmonate', 'Methyl dihydrojasmonat (Hedione)', 'Methyl dihydrojasmonate', 'Methyl Dihydrojasmonate', ['fragrance'], 'cool_down', 0.05, 2.0, 'synthetic', notes='Hương hoa nhài tươi, khuếch tán. Một trong những hợp chất hương dùng nhiều nhất; nhẹ, ít gây dị ứng. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_dihydromyrcenol', 'Dihydromyrcenol', 'Dihydromyrcenol', 'Dihydromyrcenol', ['fragrance'], 'cool_down', 0.05, 2.0, 'synthetic', notes='Hương cam chanh, kim loại, sạch. Phổ biến trong nước hoa nam. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_tetrahydrolinalool', 'Tetrahydrolinalool', 'Tetrahydrolinalool', 'Tetrahydrolinalool', ['fragrance'], 'cool_down', 0.05, 2.0, 'synthetic', notes='Hương hoa gỗ nhẹ, bền. Bền trong môi trường kiềm (xà phòng) hơn linalool. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_ethyl_linalool', 'Ethyl linalool', 'Ethyl linalool', 'Ethyl Linalool', ['fragrance'], 'cool_down', 0.05, 2.0, 'synthetic', notes='Hương hoa tươi. Thay linalool, ít bị oxy hoá hơn. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_benzyl_acetate', 'Benzyl acetat', 'Benzyl acetate', 'Benzyl Acetate', ['fragrance'], 'cool_down', 0.05, 2.0, 'synthetic', notes='Hương hoa nhài, trái cây. Thành phần chính của hương nhài tự nhiên. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_heliotropine', 'Heliotropin (piperonal)', 'Heliotropine', 'Heliotropine', ['fragrance'], 'cool_down', 0.01, 1.0, 'synthetic', notes='Hương hạnh nhân, phấn, vani. Có thể đổi màu sản phẩm theo thời gian. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_ethyl_maltol', 'Ethyl maltol', 'Ethyl maltol', 'Ethyl Maltol', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Hương kẹo đường, kẹo bông. Rất ngọt; dễ làm vàng sản phẩm có sắt. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_cedryl_acetate', 'Cedryl acetat', 'Cedryl acetate', 'Cedryl Acetate', ['fragrance'], 'cool_down', 0.05, 2.0, 'synthetic', notes='Hương gỗ tuyết tùng khô. Định hương. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_vetiveryl_acetate', 'Vetiveryl acetat', 'Vetiveryl acetate', 'Vetiveryl Acetate', ['fragrance'], 'cool_down', 0.05, 1.0, 'plant_derived_modified', notes='Hương gỗ, cỏ hương bài mịn. Làm từ tinh dầu cỏ hương bài. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_oxacyclohexadecen_2_one', 'Habanolide (xạ hương macrocyclic)', 'Oxacyclohexadecen-2-one', 'Oxacyclohexadecen-2-One', ['fragrance'], 'cool_down', 0.05, 2.0, 'synthetic', notes='Xạ hương trắng, sạch. Xạ hương tổng hợp macrocyclic, phân huỷ sinh học tốt hơn xạ hương polycyclic. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_pentadecalactone', 'Pentadecalacton (Exaltolide)', 'Pentadecalactone', 'Pentadecalactone', ['fragrance'], 'cool_down', 0.05, 1.0, 'synthetic', notes='Xạ hương ấm. Xạ hương macrocyclic. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_methylenedioxyphenyl_methylpropanal', 'Helional', 'Methylenedioxyphenyl methylpropanal', 'Methylenedioxyphenyl Methylpropanal', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Hương biển, dưa, cỏ xanh. Hạn chế theo IFRA. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_methylbenzodioxepinone', 'Calone (hương biển)', 'Methylbenzodioxepinone', 'Methylbenzodioxepinone', ['fragrance'], 'cool_down', 0.001, 0.1, 'synthetic', notes='Hương biển, dưa hấu. Rất mạnh; dùng lượng rất nhỏ. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_ethyl_methylphenylglycidate', 'Ethyl methylphenylglycidat (aldehyde C-16)', 'Ethyl methylphenylglycidate', 'Ethyl Methylphenylglycidate', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Hương dâu tây.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_cyclamen_aldehyde', 'Cyclamen aldehyde', 'Cyclamen aldehyde', 'Cyclamen Aldehyde', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Hương hoa tươi, xanh. Thay thế lilial (đã bị cấm ở EU). Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_alpha_ionone', 'Alpha-ionon', 'Alpha-ionone', 'Alpha-Ionone', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Hương hoa violet, phấn.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_beta_ionone', 'Beta-ionon', 'Beta-ionone', 'Beta-Ionone', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Hương violet gỗ, quả mâm xôi.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_isobutyl_quinoline', 'Isobutyl quinolin', 'Isobutyl quinoline', 'Isobutyl Quinoline', ['fragrance'], 'cool_down', 0.001, 0.1, 'synthetic', notes='Hương da thuộc, đất. Rất mạnh. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_indole', 'Indol', 'Indole', 'Indole', ['fragrance'], 'cool_down', 0.001, 0.05, 'synthetic', notes='Hương hoa trắng (nhài) ở nồng độ thấp. Đậm đặc có mùi khó chịu; dễ làm vàng sản phẩm. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_isoamyl_acetate', 'Isoamyl acetat', 'Isoamyl acetate', 'Isoamyl Acetate', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Hương chuối, lê. Dễ bay hơi; dễ cháy. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_ethyl_butyrate', 'Ethyl butyrat', 'Ethyl butyrate', 'Ethyl Butyrate', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Hương dứa, trái cây. Dễ bay hơi; dễ cháy. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_methyl_anthranilate', 'Methyl anthranilat', 'Methyl anthranilate', 'Methyl Anthranilate', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Hương hoa cam, nho. Có ở tinh dầu hoa cam; có thể gây nhạy cảm ánh sáng. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_cis_3_hexenol', 'Cis-3-hexenol (rượu lá)', 'Cis-3-hexenol', 'Cis-3-Hexenol', ['fragrance'], 'cool_down', 0.001, 0.2, 'synthetic', notes='Hương cỏ mới cắt. Rất mạnh; dùng lượng nhỏ. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_citronellyl_acetate', 'Citronellyl acetat', 'Citronellyl acetate', 'Citronellyl Acetate', ['fragrance'], 'cool_down', 0.05, 1.0, 'synthetic', notes='Hương hoa hồng, cam chanh.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_neryl_acetate', 'Neryl acetat', 'Neryl acetate', 'Neryl Acetate', ['fragrance'], 'cool_down', 0.05, 1.0, 'synthetic', notes='Hương hoa cam, mật ong.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_nerol', 'Nerol', 'Nerol', 'Nerol', ['fragrance'], 'cool_down', 0.05, 1.0, 'synthetic', notes='Hương hoa hồng tươi. Đồng phân của geraniol. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_nerolidol', 'Nerolidol', 'Nerolidol', 'Nerolidol', ['fragrance'], 'cool_down', 0.05, 1.0, 'synthetic', notes='Hương hoa gỗ, định hương. Có trong tinh dầu hoa cam, gỗ hồng. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_eugenyl_acetate', 'Eugenyl acetat', 'Eugenyl acetate', 'Eugenyl Acetate', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Hương đinh hương dịu. Có trong tinh dầu đinh hương. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_phenoxyethyl_isobutyrate', 'Phenoxyethyl isobutyrat', 'Phenoxyethyl isobutyrate', 'Phenoxyethyl Isobutyrate', ['fragrance'], 'cool_down', 0.05, 2.0, 'synthetic', notes='Hương hoa hồng nhẹ, định hương.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_cinnamyl_acetate', 'Cinnamyl acetat', 'Cinnamyl acetate', 'Cinnamyl Acetate', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Hương quế ngọt, hoa.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_anisyl_acetate', 'Anisyl acetat', 'Anisyl acetate', 'Anisyl Acetate', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Hương hoa, trái cây, vani.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_anisaldehyde', 'Anisaldehyde', 'Anisaldehyde', 'Anisaldehyde', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Hương hoa táo gai, cỏ ba lá.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_methyl_cinnamate', 'Methyl cinnamat', 'Methyl cinnamate', 'Methyl Cinnamate', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Hương dâu tây, gia vị.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_ethyl_cinnamate', 'Ethyl cinnamat', 'Ethyl cinnamate', 'Ethyl Cinnamate', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Hương nhựa thơm ngọt.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_gamma_decalactone', 'Gamma-decalacton', 'Gamma-decalactone', 'Gamma-Decalactone', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Hương đào. Có trong trái cây; có thể sản xuất bằng lên men. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_delta_decalactone', 'Delta-decalacton', 'Delta-decalactone', 'Delta-Decalactone', ['fragrance'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Hương kem, dừa, sữa.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_decanal', 'Decanal (aldehyde C-10)', 'Decanal', 'Decanal', ['fragrance'], 'cool_down', 0.001, 0.2, 'synthetic', notes='Hương vỏ cam. Có trong tinh dầu cam. Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_octanal', 'Octanal (aldehyde C-8)', 'Octanal', 'Octanal', ['fragrance'], 'cool_down', 0.001, 0.2, 'synthetic', notes='Hương vỏ cam chanh.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_nonanal', 'Nonanal (aldehyde C-9)', 'Nonanal', 'Nonanal', ['fragrance'], 'cool_down', 0.001, 0.2, 'synthetic', notes='Hương hoa hồng, sáp.  Phần trăm ở đây là trong sản phẩm cuối; trong công thức nước hoa có thể cao hơn nhiều, tuân theo IFRA.', allergens=['fragrance']),
+    v13('ing_diethyl_phthalate', 'Diethyl phthalat (DEP)', 'Diethyl phthalate', 'Diethyl Phthalate', ['solvent'], 'cool_down', 0.1, 5.0, 'synthetic', notes='Dung môi pha hương, chất biến tính cồn. Được phép dùng ở EU; khác các phthalat bị cấm (DBP, DEHP). Nhiều thương hiệu chủ động tránh.'),
+    v13('ing_gaultheria_procumbens_leaf_oil', 'Tinh dầu lá lộc đề (wintergreen)', 'Wintergreen oil', 'Gaultheria Procumbens Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.01, 0.06, 'plant', notes='Tinh dầu làm ấm, giảm đau trong dầu xoa. Trên 95% methyl salicylat; EU giới hạn methyl salicylat (Phụ lục III/324): 0,06% trong sản phẩm lưu trên da và rửa trôi, nên tinh dầu cũng chỉ khoảng 0,06%.', allergens=['methyl_salicylate', 'fragrance']),
+    v13('ing_methylene_bis_benzotriazolyl_tetramethylbutylphenol', 'Bisoctrizol (Tinosorb M)', 'Methylene bis-benzotriazolyl tetramethylbutylphenol', 'Methylene Bis-Benzotriazolyl Tetramethylbutylphenol', ['active'], 'water', 1.0, 10.0, 'synthetic', notes='Chất lọc UV phổ rộng (UVA, UVB) dạng hạt. Hạt hữu cơ vừa hấp thụ vừa phản xạ tia UV; rất bền ánh sáng.'),
+    v13('ing_vp_hexadecene_copolymer', 'Đồng trùng hợp VP/hexadecene', 'VP/hexadecene copolymer', 'VP/Hexadecene Copolymer', ['thickener', 'emollient'], 'oil', 0.5, 3.0, 'synthetic', notes='Polyme tạo màng chịu nước. Giúp kem chống nắng, mascara chống trôi; phân tán bột màu.'),
+    v13('ing_vp_eicosene_copolymer', 'Đồng trùng hợp VP/eicosene', 'VP/eicosene copolymer', 'VP/Eicosene Copolymer', ['thickener', 'emollient'], 'oil', 0.5, 3.0, 'synthetic', notes='Polyme tạo màng chịu nước. Dạng sáp; dùng cho son lâu trôi, chống nắng chịu nước.'),
+    v13('ing_phthalic_anhydride_trimellitic_anhydride_glycols_copolymer', 'Nhựa polyester sơn móng', 'Phthalic anhydride/trimellitic anhydride/glycols copolymer', 'Phthalic Anhydride/Trimellitic Anhydride/Glycols Copolymer', ['thickener'], 'oil', 5.0, 15.0, 'synthetic', notes='Nhựa tạo màng bám dính trong sơn móng. Thay thế nhựa tosylamide/formaldehyde trong sơn móng "không độc".'),
+    v13('ing_manganese_pca', 'Mangan PCA', 'Manganese PCA', 'Manganese PCA', ['active', 'humectant'], 'water', 0.1, 1.0, 'synthetic', notes='Muối khoáng của PCA, dưỡng ẩm. Cung cấp mangan, hỗ trợ chống oxy hoá.'),
+    v13('ing_myristoyl_nonapeptide_3', 'Myristoyl nonapeptide-3', 'Myristoyl nonapeptide-3', 'Myristoyl Nonapeptide-3', ['active'], 'cool_down', 0.5, 5.0, 'synthetic', notes='Peptide dưỡng mi, mày. Thường bán dạng dung dịch; dùng trong serum dưỡng mi.'),
+]
+for _i, _s in zip(V59, [['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing', 'src_eu_annex_iii'], ['src_cosing', 'src_eu_annex_vi'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing']]):
+    _i['source_ids'] = _s
+ingredients += V59
+ING.update({i["id"]: i for i in V59})
+warnings += [
+    w("wrn_i_dimethylbenzyl_carbinyl_acetate", "ingredient", "ing_dimethylbenzyl_carbinyl_acetate", "info", "legal",
+      "DMBCA nằm trong danh sách chất gây dị ứng hương liệu bổ sung của EU (Quy định 2023/1545): phải ghi tên trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi); áp dụng cho sản phẩm mới từ 31/7/2026.",
+      ['src_opencosmetic_editorial', 'src_eu_allergens']),
+    w("wrn_i_trimethylcyclopentenyl_methylisopentenol", "ingredient", "ing_trimethylcyclopentenyl_methylisopentenol", "info", "legal",
+      "Javanol, Ebanol (trimethylcyclopentenyl methylisopentenol) nằm trong danh sách chất gây dị ứng hương liệu bổ sung của EU: ghi tên trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+      ['src_opencosmetic_editorial', 'src_eu_allergens']),
+    w("wrn_i_methyl_anthranilate", "ingredient", "ing_methyl_anthranilate", "warning", "process",
+      "Methyl anthranilat: có thể tạo nitrosamin khi phối với amin (TEA, DEA…); EU yêu cầu không phối với chất tạo nitrosamin và hạn chế trong sản phẩm chống nắng.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_gaultheria_procumbens_leaf_oil", "ingredient", "ing_gaultheria_procumbens_leaf_oil", "danger", "usage",
+      "Tinh dầu lộc đề: trên 95% methyl salicylat, độc nếu nuốt (một thìa có thể gây tử vong cho trẻ); không dùng cho trẻ dưới 6 tuổi, người dị ứng aspirin, phụ nữ mang thai; EU giới hạn methyl salicylat 0,06% (Phụ lục III/324).",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_diethyl_phthalate", "ingredient", "ing_diethyl_phthalate", "info", "misconception",
+      "Diethyl phthalat (DEP) được phép dùng ở EU; khác các phthalat bị cấm (DBP, DEHP, BBP). Nhiều thương hiệu tránh dùng vì mối lo ngại về nội tiết.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_isoamyl_acetate", "ingredient", "ing_isoamyl_acetate", "info", "handling",
+      "Isoamyl acetat, ethyl butyrat: dễ bay hơi, dễ cháy; đậy kín, xa nguồn nhiệt.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_methylene_bis_benzotriazolyl_tetramethylbutylphenol", "ingredient", "ing_methylene_bis_benzotriazolyl_tetramethylbutylphenol", "info", "legal",
+      "Bisoctrizol (Tinosorb M): được phép đến 10% ở EU (Phụ lục VI/23); dạng nano không dùng trong sản phẩm xịt. Sản phẩm chống nắng cần đo SPF thực tế.",
+      ['src_opencosmetic_editorial', 'src_eu_annex_vi']),
+]
+
 
 
 
@@ -6072,6 +6152,10 @@ regulatory_limits += [
 regulatory_limits += [
     _lim("lim_ci_77820", "ing_ci_77820", "EU", "Annex IV/142", "leave_on", 0.2, "src_eu_annex_iv", cond="Chỉ dùng cho sản phẩm môi và phấn mắt; hạt 100 nm đến 1 mm."),
 ]
+# v5.9: bisoctrizol (Tinosorb M, Phụ lục VI/23) 10%. Chỉ ghi EU.
+regulatory_limits += [
+    _lim("lim_methylene_bis_benzotriazolyl_tetramethylbutylphenol", "ing_methylene_bis_benzotriazolyl_tetramethylbutylphenol", "EU", "Annex VI/23", "all", 10.0, "src_eu_annex_vi", cond="Cả dạng nano đạt tiêu chuẩn; dạng nano không dùng trong sản phẩm xịt."),
+]
 CHECKED_JURISDICTIONS = ("EU", "ASEAN")
 
 ORIGIN = {"ing_beeswax": "animal", "ing_aqua": "mineral", "ing_citric_acid": "fermented",
@@ -6127,6 +6211,7 @@ ORIGIN.update({i['id']: i.pop('_origin') for i in V55})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V56})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V57})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V58})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V59})
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"

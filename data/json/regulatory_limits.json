@@ -10580,5 +10580,18 @@
     "conditions": "Chỉ dùng cho sản phẩm môi và phấn mắt; hạt 100 nm đến 1 mm.",
     "source_id": "src_eu_annex_iv",
     "note": null
+  },
+  {
+    "id": "lim_methylene_bis_benzotriazolyl_tetramethylbutylphenol",
+    "ingredient_id": "ing_methylene_bis_benzotriazolyl_tetramethylbutylphenol",
+    "jurisdiction": "EU",
+    "ref": "Annex VI/23",
+    "product_type": "all",
+    "max_pct": 10.0,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": "Cả dạng nano đạt tiêu chuẩn; dạng nano không dùng trong sản phẩm xịt.",
+    "source_id": "src_eu_annex_vi",
+    "note": null
   }
 ]

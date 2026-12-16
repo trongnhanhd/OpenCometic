@@ -10728,5 +10728,127 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_dimethylbenzyl_carbinyl_acetate",
+    "scope": "ingredient",
+    "target_id": "ing_dimethylbenzyl_carbinyl_acetate",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "DMBCA nằm trong danh sách chất gây dị ứng hương liệu bổ sung của EU (Quy định 2023/1545): phải ghi tên trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi); áp dụng cho sản phẩm mới từ 31/7/2026.",
+    "source_ids": [
+      "src_opencosmetic_editorial",
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_trimethylcyclopentenyl_methylisopentenol",
+    "scope": "ingredient",
+    "target_id": "ing_trimethylcyclopentenyl_methylisopentenol",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Javanol, Ebanol (trimethylcyclopentenyl methylisopentenol) nằm trong danh sách chất gây dị ứng hương liệu bổ sung của EU: ghi tên trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_opencosmetic_editorial",
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_methyl_anthranilate",
+    "scope": "ingredient",
+    "target_id": "ing_methyl_anthranilate",
+    "severity": "warning",
+    "category": "process",
+    "text_vi": "Methyl anthranilat: có thể tạo nitrosamin khi phối với amin (TEA, DEA…); EU yêu cầu không phối với chất tạo nitrosamin và hạn chế trong sản phẩm chống nắng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_gaultheria_procumbens_leaf_oil",
+    "scope": "ingredient",
+    "target_id": "ing_gaultheria_procumbens_leaf_oil",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Tinh dầu lộc đề: trên 95% methyl salicylat, độc nếu nuốt (một thìa có thể gây tử vong cho trẻ); không dùng cho trẻ dưới 6 tuổi, người dị ứng aspirin, phụ nữ mang thai; EU giới hạn methyl salicylat 0,06% (Phụ lục III/324).",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_diethyl_phthalate",
+    "scope": "ingredient",
+    "target_id": "ing_diethyl_phthalate",
+    "severity": "info",
+    "category": "misconception",
+    "text_vi": "Diethyl phthalat (DEP) được phép dùng ở EU; khác các phthalat bị cấm (DBP, DEHP, BBP). Nhiều thương hiệu tránh dùng vì mối lo ngại về nội tiết.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_isoamyl_acetate",
+    "scope": "ingredient",
+    "target_id": "ing_isoamyl_acetate",
+    "severity": "info",
+    "category": "handling",
+    "text_vi": "Isoamyl acetat, ethyl butyrat: dễ bay hơi, dễ cháy; đậy kín, xa nguồn nhiệt.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_methylene_bis_benzotriazolyl_tetramethylbutylphenol",
+    "scope": "ingredient",
+    "target_id": "ing_methylene_bis_benzotriazolyl_tetramethylbutylphenol",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Bisoctrizol (Tinosorb M): được phép đến 10% ở EU (Phụ lục VI/23); dạng nano không dùng trong sản phẩm xịt. Sản phẩm chống nắng cần đo SPF thực tế.",
+    "source_ids": [
+      "src_opencosmetic_editorial",
+      "src_eu_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
