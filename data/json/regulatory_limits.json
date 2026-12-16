@@ -9995,5 +9995,83 @@
     "conditions": "Tính cho tổng citral. Sản phẩm rửa trôi da, tóc 1,2%.",
     "source_id": "src_eu_annex_iii",
     "note": null
+  },
+  {
+    "id": "lim_liquidambar_orientalis_balsam_oil",
+    "ingredient_id": "ing_liquidambar_orientalis_balsam_oil",
+    "jurisdiction": "EU",
+    "ref": "Annex III/180",
+    "product_type": "all",
+    "max_pct": 0.6,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": null,
+    "source_id": "src_eu_annex_iii",
+    "note": null
+  },
+  {
+    "id": "lim_liquidambar_styraciflua_oil",
+    "ingredient_id": "ing_liquidambar_styraciflua_oil",
+    "jurisdiction": "EU",
+    "ref": "Annex III/181",
+    "product_type": "all",
+    "max_pct": 0.6,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": null,
+    "source_id": "src_eu_annex_iii",
+    "note": null
+  },
+  {
+    "id": "lim_commiphora_erythrea_glabrescens_gum_oil",
+    "ingredient_id": "ing_commiphora_erythrea_glabrescens_gum_oil",
+    "jurisdiction": "EU",
+    "ref": "Annex III/183",
+    "product_type": "all",
+    "max_pct": 0.6,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": null,
+    "source_id": "src_eu_annex_iii",
+    "note": null
+  },
+  {
+    "id": "lim_opopanax_chironium_resin_extract",
+    "ingredient_id": "ing_opopanax_chironium_resin_extract",
+    "jurisdiction": "EU",
+    "ref": "Annex III/184",
+    "product_type": "all",
+    "max_pct": 0.6,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": null,
+    "source_id": "src_eu_annex_iii",
+    "note": null
+  },
+  {
+    "id": "lim_myroxylon_balsamum_pereirae_balsam_extract",
+    "ingredient_id": "ing_myroxylon_balsamum_pereirae_balsam_extract",
+    "jurisdiction": "EU",
+    "ref": "Annex III/154",
+    "product_type": "all",
+    "max_pct": 0.4,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": "Chỉ chiết xuất và sản phẩm chưng cất; nhựa thô bị cấm.",
+    "source_id": "src_eu_annex_iii",
+    "note": null
+  },
+  {
+    "id": "lim_myroxylon_balsamum_pereirae_balsam_oil",
+    "ingredient_id": "ing_myroxylon_balsamum_pereirae_balsam_oil",
+    "jurisdiction": "EU",
+    "ref": "Annex III/154",
+    "product_type": "all",
+    "max_pct": 0.4,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": "Chỉ chiết xuất và sản phẩm chưng cất; nhựa thô bị cấm.",
+    "source_id": "src_eu_annex_iii",
+    "note": null
   }
 ]

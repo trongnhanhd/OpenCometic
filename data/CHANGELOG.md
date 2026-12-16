@@ -57,6 +57,10 @@
 - `catalog/inci_catalog.csv`: thêm 15 chất phổ biến tiếp theo (Open Beauty Facts), thứ hạng 2758–2772; tổng 2772 (1756 popular).
 - `catalog/catalog_guides.csv`: thêm 71 hướng dẫn (tổng 1998): muối kẽm tan theo Phụ lục III/24 (sửa đổi (EU) 2026/909, tối đa 1% tính theo Zn), kẽm phenolsulfonat (III/25), nhôm zirconi chống mồ hôi (III/50), flo amin cho răng miệng, amoniac (III/4), amit DEA/DIPA, chiết xuất và nước cất thông/bách/linh sam (chỉ số peroxide dưới 10 mmol/L), cùng chiết xuất, nước cất thực vật và chất phổ biến còn lại. Bỏ qua chất có tên trong Phụ lục II (borat, zirconi dioxit, copolymer styrene/acrylat natri), hương liệu, chất màu, thuốc nhuộm tóc.
 
+## v2.38.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm 43 tinh dầu và chiết xuất thơm, tổng 2240. Gồm 20 tinh dầu, chiết xuất lá kim và terpen (linh sam, thông, vân sam, thuja, bách, tuyết tùng, turpentine, 3-carene; Phụ lục III/103–126, nguyên liệu cần chỉ số peroxide dưới 10 mmol/L), 6 nhựa thơm có mức tối đa (tô hợp, opoponax, opopanax 0,6%; nhựa Peru tinh chế 0,4%) và 17 tinh dầu, chiết xuất gây dị ứng phải ghi nhãn (ngọc lan tây, quế cassia, cam đắng, hoa cam, bergamot, đinh hương, nhài, oải hương, thuỷ tiên, hoa hồng, đàn hương).
+- Mỗi chất gắn tag dị ứng của tinh dầu và các thành phần chính (limonene, linalool, eugenol…). Thêm 6 giới hạn EU và 13 cảnh báo (bergamot gây nhạy cảm ánh sáng, thujone, cassia và đinh hương gây mẫn cảm, nhựa Peru thô bị cấm), quản trị viên đã duyệt trong migration. Migration `20261223400000_ingredient_library_v58.sql`.
+
 ## v2.37.0 – 2026-12-16
 - Thư viện nguyên liệu: thêm 51 chất thơm, tổng 2197. Gồm 48 chất gây dị ứng hương liệu phải ghi nhãn ở EU (Phụ lục III, Quy định 2023/1545) như limonene, linalool, citronellol, geraniol, hexyl cinnamal, coumarin, eugenol, citral, vanillin, rêu sồi; cùng hexyl salicylat, parfum và aroma. Mỗi chất gắn tag dị ứng của chính nó (geranial, neral ghi nhãn là citral; alpha-damascone là rose_ketones) để trình phân tích báo yêu cầu ghi nhãn.
 - Không thêm butylphenyl methylpropional (lilial) và HICC vì đã bị cấm (Phụ lục II).

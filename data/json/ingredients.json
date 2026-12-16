@@ -59258,5 +59258,1385 @@
     "status": "approved",
     "origin": "synthetic",
     "is_vegan": true
+  },
+  {
+    "id": "ing_abies_alba_leaf_oil",
+    "name_vi": "Tinh dầu lá linh sam bạc",
+    "name_en": "Silver fir leaf oil",
+    "inci_name": "Abies Alba Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Abies Alba Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "limonene",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi rừng thông, tươi mát. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/103); dễ oxy hoá thành chất gây mẫn cảm, bảo quản kín, tối, thêm tocopherol.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_abies_alba_needle_oil",
+    "name_vi": "Tinh dầu kim linh sam bạc",
+    "name_en": "Silver fir needle oil",
+    "inci_name": "Abies Alba Needle Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Abies Alba Needle Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "limonene",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi rừng thông, tươi mát. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/103); dễ oxy hoá thành chất gây mẫn cảm, bảo quản kín, tối, thêm tocopherol.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_abies_alba_cone_extract",
+    "name_vi": "Chiết xuất quả linh sam bạc",
+    "name_en": "Silver fir cone extract",
+    "inci_name": "Abies Alba Cone Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Abies Alba Cone Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Chiết xuất thơm. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/103); dễ oxy hoá thành chất gây mẫn cảm, bảo quản kín, tối, thêm tocopherol.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_abies_pectinata_oil",
+    "name_vi": "Tinh dầu linh sam (pectinata)",
+    "name_en": "Fir oil",
+    "inci_name": "Abies Pectinata Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Abies Pectinata Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "limonene",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi rừng thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/105); dễ oxy hoá thành chất gây mẫn cảm, bảo quản kín, tối, thêm tocopherol.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_abies_balsamea_needle_oil",
+    "name_vi": "Tinh dầu kim linh sam balsam",
+    "name_en": "Balsam fir needle oil",
+    "inci_name": "Abies Balsamea Needle Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Abies Balsamea Needle Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "limonene",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi nhựa thông ngọt. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/107); dễ oxy hoá thành chất gây mẫn cảm, bảo quản kín, tối, thêm tocopherol.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_abies_balsamea_resin",
+    "name_vi": "Nhựa linh sam balsam (Canada balsam)",
+    "name_en": "Balsam fir resin",
+    "inci_name": "Abies Balsamea Resin",
+    "is_blend": false,
+    "inci_components": [
+      "Abies Balsamea Resin"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Nhựa thơm, tạo màng. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/107); dễ oxy hoá thành chất gây mẫn cảm, bảo quản kín, tối, thêm tocopherol.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_mugo_pumilio_twig_leaf_oil",
+    "name_vi": "Tinh dầu lá thông núi lùn",
+    "name_en": "Dwarf mountain pine oil",
+    "inci_name": "Pinus Mugo Pumilio Twig Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Mugo Pumilio Twig Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "limonene",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/108); dễ oxy hoá thành chất gây mẫn cảm, bảo quản kín, tối, thêm tocopherol.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_mugo_leaf_oil",
+    "name_vi": "Tinh dầu lá thông núi (pinus mugo)",
+    "name_en": "Mountain pine leaf oil",
+    "inci_name": "Pinus Mugo Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Mugo Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "pinus_mugo",
+      "limonene",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi thông. Phụ lục III/109: chỉ số peroxide dưới 10 mmol/L; ghi nhãn là 'Pinus Mugo' khi vượt ngưỡng chất gây dị ứng.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_sylvestris_twig_leaf_oil",
+    "name_vi": "Tinh dầu cành lá thông Scotland",
+    "name_en": "Scots pine twig leaf oil",
+    "inci_name": "Pinus Sylvestris Twig Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Sylvestris Twig Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "limonene",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/110); dễ oxy hoá thành chất gây mẫn cảm, bảo quản kín, tối, thêm tocopherol.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_sylvestris_cone_extract",
+    "name_vi": "Chiết xuất quả thông Scotland",
+    "name_en": "Scots pine cone extract",
+    "inci_name": "Pinus Sylvestris Cone Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Sylvestris Cone Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Chiết xuất thơm, chống oxy hoá. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/110); dễ oxy hoá thành chất gây mẫn cảm, bảo quản kín, tối, thêm tocopherol.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_pinaster_twig_leaf_oil",
+    "name_vi": "Tinh dầu lá thông biển",
+    "name_en": "Maritime pine twig leaf oil",
+    "inci_name": "Pinus Pinaster Twig Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Pinaster Twig Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "limonene",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/113); dễ oxy hoá thành chất gây mẫn cảm, bảo quản kín, tối, thêm tocopherol.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_palustris_oil",
+    "name_vi": "Tinh dầu thông lá dài",
+    "name_en": "Longleaf pine oil",
+    "inci_name": "Pinus Palustris Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Palustris Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "limonene",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi thông, nhựa. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/112); dễ oxy hoá thành chất gây mẫn cảm, bảo quản kín, tối, thêm tocopherol.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_cembra_twig_leaf_oil",
+    "name_vi": "Tinh dầu lá thông đá Thuỵ Sĩ",
+    "name_en": "Swiss stone pine oil",
+    "inci_name": "Pinus Cembra Twig Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Cembra Twig Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "limonene",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi thông ngọt. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/116); dễ oxy hoá thành chất gây mẫn cảm, bảo quản kín, tối, thêm tocopherol.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_pumila_twig_leaf_oil",
+    "name_vi": "Tinh dầu lá thông lùn Siberia",
+    "name_en": "Dwarf Siberian pine oil",
+    "inci_name": "Pinus Pumila Twig Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Pumila Twig Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "pinus_pumila",
+      "limonene",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi thông. Phụ lục III/114: chỉ số peroxide dưới 10 mmol/L; ghi nhãn là 'Pinus Pumila' khi vượt ngưỡng chất gây dị ứng.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_picea_mariana_leaf_oil",
+    "name_vi": "Tinh dầu lá vân sam đen",
+    "name_en": "Black spruce leaf oil",
+    "inci_name": "Picea Mariana Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Picea Mariana Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "limonene",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi nhựa thông, balsam. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/118); dễ oxy hoá thành chất gây mẫn cảm, bảo quản kín, tối, thêm tocopherol.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_thuja_occidentalis_leaf_oil",
+    "name_vi": "Tinh dầu lá trắc bá diệp Mỹ (thuja)",
+    "name_en": "Thuja leaf oil",
+    "inci_name": "Thuja Occidentalis Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Thuja Occidentalis Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.2
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi long não, gỗ. Chứa nhiều thujone (độc thần kinh); dùng lượng rất thấp, không dùng cho phụ nữ mang thai, trẻ em. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/119); dễ oxy hoá thành chất gây mẫn cảm, bảo quản kín, tối, thêm tocopherol.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cupressus_sempervirens_leaf_nut_stem_oil",
+    "name_vi": "Tinh dầu bách (lá, quả, cành)",
+    "name_en": "Cypress oil",
+    "inci_name": "Cupressus Sempervirens Leaf/Nut/Stem Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Cupressus Sempervirens Leaf/Nut/Stem Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "limonene",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi gỗ, nhựa; làm se. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/123); dễ oxy hoá thành chất gây mẫn cảm, bảo quản kín, tối, thêm tocopherol.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cedrus_atlantica_wood_extract",
+    "name_vi": "Chiết xuất gỗ tuyết tùng Atlas",
+    "name_en": "Atlas cedar wood extract",
+    "inci_name": "Cedrus Atlantica Wood Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Cedrus Atlantica Wood Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "cedrus_atlantica",
+      "fragrance"
+    ],
+    "notes": "Mùi gỗ. Phụ lục III/122: ghi nhãn là 'Cedrus Atlantica Oil/Extract' khi vượt ngưỡng chất gây dị ứng.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_turpentine",
+    "name_vi": "Tinh dầu thông (turpentine)",
+    "name_en": "Turpentine",
+    "inci_name": "Turpentine",
+    "is_blend": false,
+    "inci_components": [
+      "Turpentine"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.5
+    },
+    "allergens": [
+      "turpentine",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi nhựa thông, tạo cảm giác ấm. Phụ lục III/124–126: chỉ số peroxide dưới 10 mmol/L; chất gây dị ứng phải ghi nhãn.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_3_carene",
+    "name_vi": "3-Carene",
+    "name_en": "3-Carene",
+    "inci_name": "3-Carene",
+    "is_blend": false,
+    "inci_components": [
+      "3-Carene"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Terpen mùi thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/121); dễ oxy hoá thành chất gây mẫn cảm, bảo quản kín, tối, thêm tocopherol.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_liquidambar_orientalis_balsam_oil",
+    "name_vi": "Tinh dầu nhựa tô hợp phương Đông (styrax)",
+    "name_en": "Oriental styrax balsam oil",
+    "inci_name": "Liquidambar Orientalis Balsam Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Liquidambar Orientalis Balsam Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.6
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi nhựa thơm ngọt. Phụ lục III/180: tối đa 0,6%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_liquidambar_styraciflua_oil",
+    "name_vi": "Tinh dầu tô hợp Mỹ (styrax)",
+    "name_en": "American styrax oil",
+    "inci_name": "Liquidambar Styraciflua Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Liquidambar Styraciflua Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.6
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi nhựa thơm ngọt. Phụ lục III/181: tối đa 0,6%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_commiphora_erythrea_glabrescens_gum_oil",
+    "name_vi": "Tinh dầu nhựa opoponax (bisabol myrrh)",
+    "name_en": "Opoponax gum oil",
+    "inci_name": "Commiphora Erythrea Glabrescens Gum Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Commiphora Erythrea Glabrescens Gum Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.6
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi nhựa ngọt, ấm. Phụ lục III/183: tối đa 0,6%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_opopanax_chironium_resin_extract",
+    "name_vi": "Chiết xuất nhựa opopanax",
+    "name_en": "Opopanax resin extract",
+    "inci_name": "Opopanax Chironium Resin Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Opopanax Chironium Resin Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.6
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi nhựa thơm. Phụ lục III/184: tối đa 0,6%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_myroxylon_balsamum_pereirae_balsam_extract",
+    "name_vi": "Chiết xuất nhựa Peru (đã tinh chế)",
+    "name_en": "Peru balsam extract",
+    "inci_name": "Myroxylon Balsamum Pereirae Balsam Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Myroxylon Balsamum Pereirae Balsam Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.4
+    },
+    "allergens": [
+      "myroxylon_pereirae",
+      "benzyl_benzoate",
+      "benzyl_cinnamate",
+      "fragrance"
+    ],
+    "notes": "Mùi vani, quế. Phụ lục III/154: chiết xuất và sản phẩm chưng cất tối đa 0,4%; nhựa thô bị cấm (Phụ lục II/1136). Chất gây dị ứng phải ghi nhãn là 'Myroxylon Pereirae Oil/Extract'.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_myroxylon_balsamum_pereirae_balsam_oil",
+    "name_vi": "Tinh dầu nhựa Peru (chưng cất)",
+    "name_en": "Peru balsam oil",
+    "inci_name": "Myroxylon Balsamum Pereirae Balsam Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Myroxylon Balsamum Pereirae Balsam Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.4
+    },
+    "allergens": [
+      "myroxylon_pereirae",
+      "benzyl_benzoate",
+      "benzyl_cinnamate",
+      "fragrance"
+    ],
+    "notes": "Mùi vani, quế. Phụ lục III/154: tối đa 0,4%; nhựa thô bị cấm (Phụ lục II/1136). Chất gây dị ứng phải ghi nhãn.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cananga_odorata_flower_extract",
+    "name_vi": "Chiết xuất hoa ngọc lan tây",
+    "name_en": "Ylang ylang flower extract",
+    "inci_name": "Cananga Odorata Flower Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Cananga Odorata Flower Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.5
+    },
+    "allergens": [
+      "cananga_odorata",
+      "linalool",
+      "benzyl_benzoate",
+      "geraniol",
+      "fragrance"
+    ],
+    "notes": "Mùi hoa ngọt. Tinh dầu thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cinnamomum_cassia_leaf_oil",
+    "name_vi": "Tinh dầu lá quế Trung Hoa (cassia)",
+    "name_en": "Cassia leaf oil",
+    "inci_name": "Cinnamomum Cassia Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Cinnamomum Cassia Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.1
+    },
+    "allergens": [
+      "cinnamomum_cassia",
+      "cinnamal",
+      "coumarin",
+      "fragrance"
+    ],
+    "notes": "Mùi quế. Chứa nhiều cinnamal và coumarin, chất gây mẫn cảm mạnh; dùng lượng rất thấp, không dùng cho vùng mặt. Tinh dầu thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_citrus_aurantium_amara_peel_oil",
+    "name_vi": "Tinh dầu vỏ cam đắng",
+    "name_en": "Bitter orange peel oil",
+    "inci_name": "Citrus Aurantium Amara Peel Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Citrus Aurantium Amara Peel Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "citrus_aurantium_amara_peel_oil",
+      "limonene",
+      "fragrance"
+    ],
+    "notes": "Mùi cam. Có thể gây nhạy cảm ánh sáng (furocoumarin) ở sản phẩm lưu trên da. Tinh dầu thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_citrus_aurantium_dulcis_flower_oil",
+    "name_vi": "Tinh dầu hoa cam ngọt",
+    "name_en": "Sweet orange flower oil",
+    "inci_name": "Citrus Aurantium Dulcis Flower Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Citrus Aurantium Dulcis Flower Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.5
+    },
+    "allergens": [
+      "citrus_aurantium_dulcis_flower_oil",
+      "linalool",
+      "limonene",
+      "fragrance"
+    ],
+    "notes": "Mùi hoa cam. Tinh dầu thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_citrus_aurantium_bergamia_peel_oil",
+    "name_vi": "Tinh dầu vỏ cam bergamot",
+    "name_en": "Bergamot peel oil",
+    "inci_name": "Citrus Aurantium Bergamia Peel Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Citrus Aurantium Bergamia Peel Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "citrus_aurantium_bergamia_peel_oil",
+      "limonene",
+      "linalool",
+      "linalyl_acetate",
+      "fragrance"
+    ],
+    "notes": "Mùi cam chanh, hoa. Chứa bergapten (furocoumarin) gây nhạy cảm ánh sáng, bỏng nắng; sản phẩm lưu trên da nên dùng loại không furocoumarin (FCF). Tinh dầu thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_citrus_aurantium_bergamia_fruit_oil",
+    "name_vi": "Tinh dầu quả cam bergamot",
+    "name_en": "Bergamot fruit oil",
+    "inci_name": "Citrus Aurantium Bergamia Fruit Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Citrus Aurantium Bergamia Fruit Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "limonene",
+      "linalool",
+      "linalyl_acetate",
+      "fragrance"
+    ],
+    "notes": "Mùi cam chanh, hoa. Chứa bergapten gây nhạy cảm ánh sáng; sản phẩm lưu trên da nên dùng loại FCF.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_eugenia_caryophyllus_flower_oil",
+    "name_vi": "Tinh dầu nụ đinh hương",
+    "name_en": "Clove bud oil",
+    "inci_name": "Eugenia Caryophyllus Flower Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Eugenia Caryophyllus Flower Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "eugenia_caryophyllus",
+      "eugenol",
+      "beta_caryophyllene",
+      "fragrance"
+    ],
+    "notes": "Mùi đinh hương. Chứa nhiều eugenol, gây kích ứng niêm mạc và mẫn cảm. Tinh dầu thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_eugenia_caryophyllus_leaf_oil",
+    "name_vi": "Tinh dầu lá đinh hương",
+    "name_en": "Clove leaf oil",
+    "inci_name": "Eugenia Caryophyllus Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Eugenia Caryophyllus Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "eugenia_caryophyllus",
+      "eugenol",
+      "beta_caryophyllene",
+      "fragrance"
+    ],
+    "notes": "Mùi đinh hương. Chứa nhiều eugenol, gây kích ứng niêm mạc và mẫn cảm. Tinh dầu thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_jasminum_officinale_flower_extract",
+    "name_vi": "Chiết xuất hoa nhài",
+    "name_en": "Jasmine flower extract",
+    "inci_name": "Jasminum Officinale Flower Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Jasminum Officinale Flower Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "jasminum_officinale",
+      "linalool",
+      "benzyl_benzoate",
+      "fragrance"
+    ],
+    "notes": "Mùi hoa nhài. Tinh dầu thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_lavandula_angustifolia_flower_leaf_stem_extract",
+    "name_vi": "Chiết xuất hoa, lá oải hương",
+    "name_en": "Lavender flower/leaf/stem extract",
+    "inci_name": "Lavandula Angustifolia Flower/Leaf/Stem Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Lavandula Angustifolia Flower/Leaf/Stem Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 2.0
+    },
+    "allergens": [
+      "lavandula_angustifolia",
+      "linalool",
+      "linalyl_acetate",
+      "fragrance"
+    ],
+    "notes": "Mùi oải hương, làm dịu. Tinh dầu thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_lavandula_hybrida_flower_extract",
+    "name_vi": "Chiết xuất hoa lavandin",
+    "name_en": "Lavandin flower extract",
+    "inci_name": "Lavandula Hybrida Flower Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Lavandula Hybrida Flower Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 2.0
+    },
+    "allergens": [
+      "lavandula_hybrida",
+      "linalool",
+      "linalyl_acetate",
+      "fragrance"
+    ],
+    "notes": "Mùi oải hương, long não nhẹ. Tinh dầu thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_narcissus_poeticus_extract",
+    "name_vi": "Chiết xuất hoa thuỷ tiên",
+    "name_en": "Narcissus extract",
+    "inci_name": "Narcissus Poeticus Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Narcissus Poeticus Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.2
+    },
+    "allergens": [
+      "narcissus",
+      "fragrance"
+    ],
+    "notes": "Mùi hoa nồng. Tinh dầu thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_rosa_alba_flower_extract",
+    "name_vi": "Chiết xuất hoa hồng trắng",
+    "name_en": "White rose flower extract",
+    "inci_name": "Rosa Alba Flower Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Rosa Alba Flower Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "rosa_alba",
+      "citronellol",
+      "geraniol",
+      "fragrance"
+    ],
+    "notes": "Mùi hoa hồng. Tinh dầu thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_rosa_gallica_flower_oil",
+    "name_vi": "Tinh dầu hoa hồng Pháp",
+    "name_en": "French rose flower oil",
+    "inci_name": "Rosa Gallica Flower Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Rosa Gallica Flower Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.2
+    },
+    "allergens": [
+      "rosa_gallica",
+      "citronellol",
+      "geraniol",
+      "eugenol",
+      "fragrance"
+    ],
+    "notes": "Mùi hoa hồng. Tinh dầu thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_rosa_rugosa_flower_oil",
+    "name_vi": "Tinh dầu hoa hồng dại Nhật",
+    "name_en": "Rugosa rose flower oil",
+    "inci_name": "Rosa Rugosa Flower Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Rosa Rugosa Flower Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.2
+    },
+    "allergens": [
+      "rosa_rugosa",
+      "citronellol",
+      "geraniol",
+      "fragrance"
+    ],
+    "notes": "Mùi hoa hồng. Tinh dầu thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_rosa_canina_flower_oil",
+    "name_vi": "Tinh dầu hoa tầm xuân",
+    "name_en": "Dog rose flower oil",
+    "inci_name": "Rosa Canina Flower Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Rosa Canina Flower Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.2
+    },
+    "allergens": [
+      "rosa_canina",
+      "citronellol",
+      "geraniol",
+      "fragrance"
+    ],
+    "notes": "Mùi hoa hồng nhẹ. Tinh dầu thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_santalum_album",
+    "name_vi": "Đàn hương trắng",
+    "name_en": "Sandalwood",
+    "inci_name": "Santalum Album",
+    "is_blend": false,
+    "inci_components": [
+      "Santalum Album"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "santalol",
+      "fragrance"
+    ],
+    "notes": "Mùi gỗ đàn hương; dùng dạng bột hoặc chiết xuất. Chứa santalol (chất gây dị ứng phải ghi nhãn).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
   }
 ]

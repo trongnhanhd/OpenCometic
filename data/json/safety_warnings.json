@@ -7556,5 +7556,226 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_liquidambar_orientalis_balsam_oil",
+    "scope": "ingredient",
+    "target_id": "ing_liquidambar_orientalis_balsam_oil",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Tinh dầu tô hợp phương Đông: tối đa 0,6% (Phụ lục III/180).",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_liquidambar_styraciflua_oil",
+    "scope": "ingredient",
+    "target_id": "ing_liquidambar_styraciflua_oil",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Tinh dầu tô hợp Mỹ: tối đa 0,6% (Phụ lục III/181).",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_commiphora_erythrea_glabrescens_gum_oil",
+    "scope": "ingredient",
+    "target_id": "ing_commiphora_erythrea_glabrescens_gum_oil",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Tinh dầu opoponax: tối đa 0,6% (Phụ lục III/183).",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_opopanax_chironium_resin_extract",
+    "scope": "ingredient",
+    "target_id": "ing_opopanax_chironium_resin_extract",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Chiết xuất opopanax: tối đa 0,6% (Phụ lục III/184).",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_myroxylon_balsamum_pereirae_balsam_extract",
+    "scope": "ingredient",
+    "target_id": "ing_myroxylon_balsamum_pereirae_balsam_extract",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Nhựa Peru: chỉ dùng chiết xuất, sản phẩm chưng cất, tối đa 0,4%; nhựa thô bị cấm (Phụ lục II/1136). Chất gây mẫn cảm mạnh.",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_myroxylon_balsamum_pereirae_balsam_oil",
+    "scope": "ingredient",
+    "target_id": "ing_myroxylon_balsamum_pereirae_balsam_oil",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Tinh dầu nhựa Peru: tối đa 0,4%; nhựa thô bị cấm (Phụ lục II/1136). Chất gây mẫn cảm mạnh.",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_thuja_occidentalis_leaf_oil",
+    "scope": "ingredient",
+    "target_id": "ing_thuja_occidentalis_leaf_oil",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Tinh dầu thuja: chứa nhiều thujone (độc thần kinh); dùng dưới 0,2%, không dùng cho phụ nữ mang thai, trẻ em; nguyên liệu cần chỉ số peroxide dưới 10 mmol/L.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_turpentine",
+    "scope": "ingredient",
+    "target_id": "ing_turpentine",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu thông (turpentine): chất gây mẫn cảm khi bị oxy hoá; chỉ số peroxide dưới 10 mmol/L, ghi nhãn khi vượt ngưỡng chất gây dị ứng.",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_citrus_aurantium_bergamia_peel_oil",
+    "scope": "ingredient",
+    "target_id": "ing_citrus_aurantium_bergamia_peel_oil",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Tinh dầu bergamot: bergapten gây bỏng nắng, đốm sắc tố; sản phẩm lưu trên da dùng loại không furocoumarin (FCF), sản phẩm chống nắng phải có furocoumarin dưới 1 mg/kg (Phụ lục II/358).",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_citrus_aurantium_bergamia_fruit_oil",
+    "scope": "ingredient",
+    "target_id": "ing_citrus_aurantium_bergamia_fruit_oil",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Tinh dầu quả bergamot: bergapten gây bỏng nắng, đốm sắc tố; sản phẩm lưu trên da dùng loại không furocoumarin (FCF).",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cinnamomum_cassia_leaf_oil",
+    "scope": "ingredient",
+    "target_id": "ing_cinnamomum_cassia_leaf_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu cassia: nhiều cinnamal và coumarin, gây mẫn cảm mạnh; dùng dưới 0,1%, tránh vùng mặt và niêm mạc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_eugenia_caryophyllus_flower_oil",
+    "scope": "ingredient",
+    "target_id": "ing_eugenia_caryophyllus_flower_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu nụ đinh hương: nhiều eugenol, kích ứng niêm mạc và gây mẫn cảm; dùng dưới 0,5%.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_eugenia_caryophyllus_leaf_oil",
+    "scope": "ingredient",
+    "target_id": "ing_eugenia_caryophyllus_leaf_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu lá đinh hương: nhiều eugenol, kích ứng niêm mạc và gây mẫn cảm; dùng dưới 0,5%.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
