@@ -10163,5 +10163,142 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_pueraria_mirifica_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_pueraria_mirifica_root_extract",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Sâm tố nữ (Pueraria mirifica): chứa miroestrol, phytoestrogen rất mạnh; không dùng cho phụ nữ mang thai, cho con bú, trẻ em, người có bệnh liên quan nội tiết.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cinnamomum_loureiroi_bark_oil",
+    "scope": "ingredient",
+    "target_id": "ing_cinnamomum_loureiroi_bark_oil",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Tinh dầu quế Việt Nam: trên 80% cinnamal, gây mẫn cảm rất mạnh; dùng dưới 0,05%, không dùng cho mặt, niêm mạc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_illicium_verum_fruit_oil",
+    "scope": "ingredient",
+    "target_id": "ing_illicium_verum_fruit_oil",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Tinh dầu hoa hồi: nhiều anethole (chất gây dị ứng phải ghi nhãn); không dùng cho phụ nữ mang thai, trẻ nhỏ.",
+    "source_ids": [
+      "src_opencosmetic_editorial",
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_melaleuca_cajuputi_leaf_oil",
+    "scope": "ingredient",
+    "target_id": "ing_melaleuca_cajuputi_leaf_oil",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Tinh dầu tràm: nhiều 1,8-cineol; không bôi gần mũi, mặt trẻ dưới 6 tuổi.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_momordica_cochinchinensis_aril_oil",
+    "scope": "ingredient",
+    "target_id": "ing_momordica_cochinchinensis_aril_oil",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Dầu gấc: màu đỏ cam đậm nhuộm da, vải; dùng dưới 10%, rất dễ oxy hoá.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_aquilaria_crassna_wood_extract",
+    "scope": "ingredient",
+    "target_id": "ing_aquilaria_crassna_wood_extract",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Trầm hương (Aquilaria): loài thuộc phụ lục II CITES; chỉ dùng nguồn trồng có giấy tờ hợp pháp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cocos_nucifera_water",
+    "scope": "ingredient",
+    "target_id": "ing_cocos_nucifera_water",
+    "severity": "warning",
+    "category": "preservation",
+    "text_vi": "Nước dừa: giàu đường, rất dễ nhiễm khuẩn; cần hệ bảo quản phổ rộng hoặc làm lượng nhỏ, bảo quản lạnh.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_citrus_hystrix_peel_oil",
+    "scope": "ingredient",
+    "target_id": "ing_citrus_hystrix_peel_oil",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Tinh dầu vỏ chanh Thái ép lạnh: có thể gây nhạy cảm ánh sáng; sản phẩm lưu trên da nên dùng lượng thấp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
