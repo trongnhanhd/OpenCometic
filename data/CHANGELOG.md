@@ -57,6 +57,18 @@
 - `catalog/inci_catalog.csv`: thêm 15 chất phổ biến tiếp theo (Open Beauty Facts), thứ hạng 2758–2772; tổng 2772 (1756 popular).
 - `catalog/catalog_guides.csv`: thêm 71 hướng dẫn (tổng 1998): muối kẽm tan theo Phụ lục III/24 (sửa đổi (EU) 2026/909, tối đa 1% tính theo Zn), kẽm phenolsulfonat (III/25), nhôm zirconi chống mồ hôi (III/50), flo amin cho răng miệng, amoniac (III/4), amit DEA/DIPA, chiết xuất và nước cất thông/bách/linh sam (chỉ số peroxide dưới 10 mmol/L), cùng chiết xuất, nước cất thực vật và chất phổ biến còn lại. Bỏ qua chất có tên trong Phụ lục II (borat, zirconi dioxit, copolymer styrene/acrylat natri), hương liệu, chất màu, thuốc nhuộm tóc.
 
+## v2.24.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm long não (camphor), tổng 1477. Kèm cảnh báo nguy hiểm khi nuốt và khi dùng cho trẻ nhỏ, quản trị viên đã duyệt trong migration. Migration `20261222000000_ingredient_library_v44.sql`.
+
+## v2.23.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm 218 nguyên liệu (tổng 1476), gồm phần lớn các chất còn lại trong danh mục có hướng dẫn dùng:
+  - Polymer và silicone dưỡng tóc; nhũ hoá ethoxylat và polyglyceryl.
+  - Chất làm sạch anion, lưỡng tính, xà phòng.
+  - Ester, sáp; bột khoáng (bo nitrua, thạch anh); chất chống mồ hôi nhôm.
+  - Enzyme, chất tạo phức, nước cất và chiết xuất thực vật.
+- Sửa tên INCI PEG-160M và PEG-180M (viết hoa chữ M) trong v39 và v41.
+- Hướng dẫn dùng chuyển từ `catalog/catalog_guides.csv` (còn 609 sau cả hai đợt, chủ yếu là chất màu, hương liệu, chất cho sản phẩm răng miệng, móng, tóc chuyên dụng và chất bị hạn chế). Migration `20261221900000_ingredient_library_v43.sql`.
+
 ## v2.22.0 – 2026-12-16
 - Thư viện nguyên liệu: thêm hexyl nicotinat (tạo ấm) và nhôm clorua (chống mồ hôi), tổng 1258. Kèm 2 cảnh báo cách dùng do dự án viết, quản trị viên đã duyệt trong migration. Migration `20261221800000_ingredient_library_v42.sql`.
 
