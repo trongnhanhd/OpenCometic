@@ -57793,6 +57793,1582 @@
       "status": "approved",
       "origin": "synthetic",
       "is_vegan": true
+    },
+    {
+      "id": "ing_limonene",
+      "name_vi": "Limonene",
+      "name_en": "Limonene",
+      "inci_name": "Limonene",
+      "is_blend": false,
+      "inci_components": [
+        "Limonene"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [
+        "limonene",
+        "fragrance"
+      ],
+      "notes": "Mùi cam chanh; có nhiều trong tinh dầu cam, chanh. Dễ oxy hoá thành chất gây mẫn cảm; nguyên liệu cần chỉ số peroxide dưới 20 mmol/L, nên thêm chất chống oxy hoá. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_linalool",
+      "name_vi": "Linalool",
+      "name_en": "Linalool",
+      "inci_name": "Linalool",
+      "is_blend": false,
+      "inci_components": [
+        "Linalool"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [
+        "linalool",
+        "fragrance"
+      ],
+      "notes": "Mùi hoa oải hương, gỗ hồng; có nhiều trong tinh dầu oải hương. Dễ oxy hoá thành chất gây mẫn cảm; nguyên liệu cần chỉ số peroxide dưới 20 mmol/L. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_citronellol",
+      "name_vi": "Citronellol",
+      "name_en": "Citronellol",
+      "inci_name": "Citronellol",
+      "is_blend": false,
+      "inci_components": [
+        "Citronellol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [
+        "citronellol",
+        "fragrance"
+      ],
+      "notes": "Mùi hoa hồng; có trong tinh dầu hoa hồng, phong lữ. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_geraniol",
+      "name_vi": "Geraniol",
+      "name_en": "Geraniol",
+      "inci_name": "Geraniol",
+      "is_blend": false,
+      "inci_components": [
+        "Geraniol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [
+        "geraniol",
+        "fragrance"
+      ],
+      "notes": "Mùi hoa hồng; có trong tinh dầu hoa hồng, sả hoa hồng, phong lữ. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hexyl_cinnamal",
+      "name_vi": "Hexyl cinnamal",
+      "name_en": "Hexyl cinnamal",
+      "inci_name": "Hexyl Cinnamal",
+      "is_blend": false,
+      "inci_components": [
+        "Hexyl Cinnamal"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [
+        "hexyl_cinnamal",
+        "fragrance"
+      ],
+      "notes": "Mùi hoa nhài tổng hợp, rất phổ biến trong hương liệu. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_coumarin",
+      "name_vi": "Coumarin",
+      "name_en": "Coumarin",
+      "inci_name": "Coumarin",
+      "is_blend": false,
+      "inci_components": [
+        "Coumarin"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "coumarin",
+        "fragrance"
+      ],
+      "notes": "Mùi cỏ khô, vani; có trong đậu tonka. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_alpha_isomethyl_ionone",
+      "name_vi": "Alpha-isomethyl ionone",
+      "name_en": "Alpha-isomethyl ionone",
+      "inci_name": "Alpha-Isomethyl Ionone",
+      "is_blend": false,
+      "inci_components": [
+        "Alpha-Isomethyl Ionone"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [
+        "alpha_isomethyl_ionone",
+        "fragrance"
+      ],
+      "notes": "Mùi hoa violet, phấn. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_benzyl_benzoate",
+      "name_vi": "Benzyl benzoat",
+      "name_en": "Benzyl benzoate",
+      "inci_name": "Benzyl Benzoate",
+      "is_blend": false,
+      "inci_components": [
+        "Benzyl Benzoate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [
+        "benzyl_benzoate",
+        "fragrance"
+      ],
+      "notes": "Chất định hương, dung môi cho hương; có trong nhựa benzoin, tinh dầu ngọc lan tây. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_eugenol",
+      "name_vi": "Eugenol",
+      "name_en": "Eugenol",
+      "inci_name": "Eugenol",
+      "is_blend": false,
+      "inci_components": [
+        "Eugenol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "eugenol",
+        "fragrance"
+      ],
+      "notes": "Mùi đinh hương; có nhiều trong tinh dầu đinh hương, quế lá. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tetramethyl_acetyloctahydronaphthalenes",
+      "name_vi": "Tetramethyl acetyloctahydronaphthalenes (Iso E Super)",
+      "name_en": "Tetramethyl acetyloctahydronaphthalenes",
+      "inci_name": "Tetramethyl Acetyloctahydronaphthalenes",
+      "is_blend": false,
+      "inci_components": [
+        "Tetramethyl Acetyloctahydronaphthalenes"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 2.0
+      },
+      "allergens": [
+        "tetramethyl_acetyloctahydronaphthalenes",
+        "fragrance"
+      ],
+      "notes": "Mùi gỗ, hổ phách mềm. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_linalyl_acetate",
+      "name_vi": "Linalyl acetat",
+      "name_en": "Linalyl acetate",
+      "inci_name": "Linalyl Acetate",
+      "is_blend": false,
+      "inci_components": [
+        "Linalyl Acetate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [
+        "linalyl_acetate",
+        "fragrance"
+      ],
+      "notes": "Mùi oải hương, cam bergamot. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_vanillin",
+      "name_vi": "Vanillin",
+      "name_en": "Vanillin",
+      "inci_name": "Vanillin",
+      "is_blend": false,
+      "inci_components": [
+        "Vanillin"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [
+        "vanillin",
+        "fragrance"
+      ],
+      "notes": "Mùi vani; có thể làm sẫm màu sản phẩm theo thời gian. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_pinene",
+      "name_vi": "Pinene",
+      "name_en": "Pinene",
+      "inci_name": "Pinene",
+      "is_blend": false,
+      "inci_components": [
+        "Pinene"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [
+        "pinene",
+        "fragrance"
+      ],
+      "notes": "Mùi thông; có trong tinh dầu thông, hương thảo. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_terpineol",
+      "name_vi": "Terpineol",
+      "name_en": "Terpineol",
+      "inci_name": "Terpineol",
+      "is_blend": false,
+      "inci_components": [
+        "Terpineol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [
+        "terpineol",
+        "fragrance"
+      ],
+      "notes": "Mùi hoa tử đinh hương; có trong tinh dầu tràm, thông. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_amyl_cinnamal",
+      "name_vi": "Amyl cinnamal",
+      "name_en": "Amyl cinnamal",
+      "inci_name": "Amyl Cinnamal",
+      "is_blend": false,
+      "inci_components": [
+        "Amyl Cinnamal"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [
+        "amyl_cinnamal",
+        "fragrance"
+      ],
+      "notes": "Mùi hoa nhài. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hexamethylindanopyran",
+      "name_vi": "Hexamethylindanopyran (galaxolide)",
+      "name_en": "Hexamethylindanopyran",
+      "inci_name": "Hexamethylindanopyran",
+      "is_blend": false,
+      "inci_components": [
+        "Hexamethylindanopyran"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 2.0
+      },
+      "allergens": [
+        "hexamethylindanopyran",
+        "fragrance"
+      ],
+      "notes": "Xạ hương tổng hợp, mùi sạch. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cinnamal",
+      "name_vi": "Cinnamal (aldehyde quế)",
+      "name_en": "Cinnamal",
+      "inci_name": "Cinnamal",
+      "is_blend": false,
+      "inci_components": [
+        "Cinnamal"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.1
+      },
+      "allergens": [
+        "cinnamal",
+        "fragrance"
+      ],
+      "notes": "Mùi quế; có nhiều trong tinh dầu vỏ quế. Chất gây mẫn cảm mạnh, kích ứng da. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cinnamyl_alcohol",
+      "name_vi": "Cinnamyl alcohol",
+      "name_en": "Cinnamyl alcohol",
+      "inci_name": "Cinnamyl Alcohol",
+      "is_blend": false,
+      "inci_components": [
+        "Cinnamyl Alcohol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "cinnamyl_alcohol",
+        "fragrance"
+      ],
+      "notes": "Mùi hoa dạ lan hương, quế nhẹ. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_geranyl_acetate",
+      "name_vi": "Geranyl acetat",
+      "name_en": "Geranyl acetate",
+      "inci_name": "Geranyl Acetate",
+      "is_blend": false,
+      "inci_components": [
+        "Geranyl Acetate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [
+        "geranyl_acetate",
+        "fragrance"
+      ],
+      "notes": "Mùi hoa hồng, trái cây. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_farnesol",
+      "name_vi": "Farnesol",
+      "name_en": "Farnesol",
+      "inci_name": "Farnesol",
+      "is_blend": false,
+      "inci_components": [
+        "Farnesol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "farnesol",
+        "fragrance"
+      ],
+      "notes": "Mùi hoa; còn có tác dụng khử mùi. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_anethole",
+      "name_vi": "Anethole",
+      "name_en": "Anethole",
+      "inci_name": "Anethole",
+      "is_blend": false,
+      "inci_components": [
+        "Anethole"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "anethole",
+        "fragrance"
+      ],
+      "notes": "Mùi hồi; có trong tinh dầu hồi, thì là. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_carvone",
+      "name_vi": "Carvone",
+      "name_en": "Carvone",
+      "inci_name": "Carvone",
+      "is_blend": false,
+      "inci_components": [
+        "Carvone"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "carvone",
+        "fragrance"
+      ],
+      "notes": "Mùi bạc hà lục hoặc thì là tuỳ đồng phân. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_amyl_salicylate",
+      "name_vi": "Amyl salicylat",
+      "name_en": "Amyl salicylate",
+      "inci_name": "Amyl Salicylate",
+      "is_blend": false,
+      "inci_components": [
+        "Amyl Salicylate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [
+        "amyl_salicylate",
+        "fragrance"
+      ],
+      "notes": "Mùi hoa lan, cỏ. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_beta_caryophyllene",
+      "name_vi": "Beta-caryophyllene",
+      "name_en": "Beta-caryophyllene",
+      "inci_name": "Beta-Caryophyllene",
+      "is_blend": false,
+      "inci_components": [
+        "Beta-Caryophyllene"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [
+        "beta_caryophyllene",
+        "fragrance"
+      ],
+      "notes": "Mùi gỗ cay; có trong tinh dầu đinh hương, tiêu. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_acetylcedrene",
+      "name_vi": "Acetyl cedrene",
+      "name_en": "Acetylcedrene",
+      "inci_name": "Acetylcedrene",
+      "is_blend": false,
+      "inci_components": [
+        "Acetylcedrene"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [
+        "acetylcedrene",
+        "fragrance"
+      ],
+      "notes": "Mùi gỗ tuyết tùng. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_benzaldehyde",
+      "name_vi": "Benzaldehyd",
+      "name_en": "Benzaldehyde",
+      "inci_name": "Benzaldehyde",
+      "is_blend": false,
+      "inci_components": [
+        "Benzaldehyde"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.2
+      },
+      "allergens": [
+        "benzaldehyde",
+        "fragrance"
+      ],
+      "notes": "Mùi hạnh nhân đắng, anh đào. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_anise_alcohol",
+      "name_vi": "Anise alcohol",
+      "name_en": "Anise alcohol",
+      "inci_name": "Anise Alcohol",
+      "is_blend": false,
+      "inci_components": [
+        "Anise Alcohol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "anise_alcohol",
+        "fragrance"
+      ],
+      "notes": "Mùi hoa, hồi nhẹ. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_benzyl_cinnamate",
+      "name_vi": "Benzyl cinnamat",
+      "name_en": "Benzyl cinnamate",
+      "inci_name": "Benzyl Cinnamate",
+      "is_blend": false,
+      "inci_components": [
+        "Benzyl Cinnamate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "benzyl_cinnamate",
+        "fragrance"
+      ],
+      "notes": "Mùi nhựa thơm ngọt; có trong nhựa Peru, tolu. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_terpinolene",
+      "name_vi": "Terpinolene",
+      "name_en": "Terpinolene",
+      "inci_name": "Terpinolene",
+      "is_blend": false,
+      "inci_components": [
+        "Terpinolene"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "terpinolene",
+        "fragrance"
+      ],
+      "notes": "Mùi thông, cam chanh. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_alpha_terpinene",
+      "name_vi": "Alpha-terpinene",
+      "name_en": "Alpha-terpinene",
+      "inci_name": "Alpha-Terpinene",
+      "is_blend": false,
+      "inci_components": [
+        "Alpha-Terpinene"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "alpha_terpinene",
+        "fragrance"
+      ],
+      "notes": "Mùi cam chanh, gỗ; có trong tinh dầu tràm trà. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_isoeugenyl_acetate",
+      "name_vi": "Isoeugenyl acetat",
+      "name_en": "Isoeugenyl acetate",
+      "inci_name": "Isoeugenyl Acetate",
+      "is_blend": false,
+      "inci_components": [
+        "Isoeugenyl Acetate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "isoeugenyl_acetate",
+        "fragrance"
+      ],
+      "notes": "Mùi đinh hương ngọt. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_trimethylbenzenepropanol",
+      "name_vi": "Trimethylbenzenepropanol (majantol)",
+      "name_en": "Trimethylbenzenepropanol",
+      "inci_name": "Trimethylbenzenepropanol",
+      "is_blend": false,
+      "inci_components": [
+        "Trimethylbenzenepropanol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [
+        "trimethylbenzenepropanol",
+        "fragrance"
+      ],
+      "notes": "Mùi hoa linh lan. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_amylcinnamyl_alcohol",
+      "name_vi": "Amylcinnamyl alcohol",
+      "name_en": "Amylcinnamyl alcohol",
+      "inci_name": "Amylcinnamyl Alcohol",
+      "is_blend": false,
+      "inci_components": [
+        "Amylcinnamyl Alcohol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "amylcinnamyl_alcohol",
+        "fragrance"
+      ],
+      "notes": "Mùi hoa. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hexadecanolactone",
+      "name_vi": "Hexadecanolactone",
+      "name_en": "Hexadecanolactone",
+      "inci_name": "Hexadecanolactone",
+      "is_blend": false,
+      "inci_components": [
+        "Hexadecanolactone"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [
+        "hexadecanolactone",
+        "fragrance"
+      ],
+      "notes": "Xạ hương vòng lacton. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_salicylaldehyde",
+      "name_vi": "Salicylaldehyd",
+      "name_en": "Salicylaldehyde",
+      "inci_name": "Salicylaldehyde",
+      "is_blend": false,
+      "inci_components": [
+        "Salicylaldehyde"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.1
+      },
+      "allergens": [
+        "salicylaldehyde",
+        "fragrance"
+      ],
+      "notes": "Mùi hạnh nhân, phenol. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_santalol",
+      "name_vi": "Santalol",
+      "name_en": "Santalol",
+      "inci_name": "Santalol",
+      "is_blend": false,
+      "inci_components": [
+        "Santalol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [
+        "santalol",
+        "fragrance"
+      ],
+      "notes": "Mùi gỗ đàn hương; thành phần chính của tinh dầu đàn hương. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sclareol",
+      "name_vi": "Sclareol",
+      "name_en": "Sclareol",
+      "inci_name": "Sclareol",
+      "is_blend": false,
+      "inci_components": [
+        "Sclareol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "sclareol",
+        "fragrance"
+      ],
+      "notes": "Mùi hổ phách; từ cây xô thơm. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_evernia_prunastri_extract",
+      "name_vi": "Chiết xuất rêu sồi (oakmoss)",
+      "name_en": "Oakmoss extract",
+      "inci_name": "Evernia Prunastri Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Evernia Prunastri Extract"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.1
+      },
+      "allergens": [
+        "evernia_prunastri",
+        "fragrance"
+      ],
+      "notes": "Mùi rêu, đất; chất định hương chypre. Chất gây mẫn cảm mạnh. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_evernia_furfuracea_lichen_extract",
+      "name_vi": "Chiết xuất địa y treemoss",
+      "name_en": "Treemoss extract",
+      "inci_name": "Evernia Furfuracea Lichen Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Evernia Furfuracea Lichen Extract"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.1
+      },
+      "allergens": [
+        "evernia_furfuracea",
+        "fragrance"
+      ],
+      "notes": "Mùi rêu, gỗ. Chất gây mẫn cảm mạnh. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_benzyl_salicylate",
+      "name_vi": "Benzyl salicylat",
+      "name_en": "Benzyl salicylate",
+      "inci_name": "Benzyl Salicylate",
+      "is_blend": false,
+      "inci_components": [
+        "Benzyl Salicylate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "benzyl_salicylate",
+        "fragrance"
+      ],
+      "notes": "Chất định hương, mùi hoa nhẹ. Phụ lục III/75: nước hoa 4%, sữa dưỡng thể 0,7%, sản phẩm lưu trên da khác 0,5%, sữa tắm 1,3%, sản phẩm rửa trôi khác 0,5%, trang điểm mặt 0,2%. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_citral",
+      "name_vi": "Citral",
+      "name_en": "Citral",
+      "inci_name": "Citral",
+      "is_blend": false,
+      "inci_components": [
+        "Citral"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.15
+      },
+      "allergens": [
+        "citral",
+        "fragrance"
+      ],
+      "notes": "Mùi chanh sả; có nhiều trong tinh dầu sả chanh, màng tang. Phụ lục III/70: lưu trên da 0,15%, son 0,11%, khử mùi 0,032%, rửa trôi 1,2%. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_geranial",
+      "name_vi": "Geranial (citral a)",
+      "name_en": "Geranial",
+      "inci_name": "Geranial",
+      "is_blend": false,
+      "inci_components": [
+        "Geranial"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.15
+      },
+      "allergens": [
+        "citral",
+        "fragrance"
+      ],
+      "notes": "Đồng phân của citral; ghi nhãn chung là 'Citral'. Giới hạn Phụ lục III/70 tính cho tổng citral. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_neral",
+      "name_vi": "Neral (citral b)",
+      "name_en": "Neral",
+      "inci_name": "Neral",
+      "is_blend": false,
+      "inci_components": [
+        "Neral"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.15
+      },
+      "allergens": [
+        "citral",
+        "fragrance"
+      ],
+      "notes": "Đồng phân của citral; ghi nhãn chung là 'Citral'. Giới hạn Phụ lục III/70 tính cho tổng citral. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hydroxycitronellal",
+      "name_vi": "Hydroxycitronellal",
+      "name_en": "Hydroxycitronellal",
+      "inci_name": "Hydroxycitronellal",
+      "is_blend": false,
+      "inci_components": [
+        "Hydroxycitronellal"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [
+        "hydroxycitronellal",
+        "fragrance"
+      ],
+      "notes": "Mùi hoa linh lan. Phụ lục III/72: tối đa 1%. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_isoeugenol",
+      "name_vi": "Isoeugenol",
+      "name_en": "Isoeugenol",
+      "inci_name": "Isoeugenol",
+      "is_blend": false,
+      "inci_components": [
+        "Isoeugenol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.02
+      },
+      "allergens": [
+        "isoeugenol",
+        "fragrance"
+      ],
+      "notes": "Mùi đinh hương, hoa cẩm chướng. Phụ lục III/73: tối đa 0,02%; chất gây mẫn cảm mạnh. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_methyl_2_octynoate",
+      "name_vi": "Methyl 2-octynoat",
+      "name_en": "Methyl 2-octynoate",
+      "inci_name": "Methyl 2-Octynoate",
+      "is_blend": false,
+      "inci_components": [
+        "Methyl 2-Octynoate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.01
+      },
+      "allergens": [
+        "methyl_2_octynoate",
+        "fragrance"
+      ],
+      "notes": "Mùi lá violet. Phụ lục III/89: tối đa 0,01% khi dùng riêng. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_alpha_damascone",
+      "name_vi": "Alpha-damascone",
+      "name_en": "Alpha-damascone",
+      "inci_name": "Alpha-Damascone",
+      "is_blend": false,
+      "inci_components": [
+        "Alpha-Damascone"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.02
+      },
+      "allergens": [
+        "rose_ketones",
+        "fragrance"
+      ],
+      "notes": "Mùi hoa hồng, táo. Phụ lục III/157: tối đa 0,02%; ghi nhãn là 'Rose Ketones'. Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_methyl_salicylate",
+      "name_vi": "Methyl salicylat (dầu gió đông)",
+      "name_en": "Methyl salicylate",
+      "inci_name": "Methyl Salicylate",
+      "is_blend": false,
+      "inci_components": [
+        "Methyl Salicylate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.06
+      },
+      "allergens": [
+        "methyl_salicylate",
+        "fragrance"
+      ],
+      "notes": "Mùi dầu gió, giảm đau. Phụ lục III/324: lưu trên da và rửa trôi 0,06%, son 0,03%, kem đánh răng 2,52%; không dùng cho trẻ dưới 6 tuổi (trừ kem đánh răng). Chất gây dị ứng hương liệu: tại EU phải ghi tên trên nhãn khi vượt 0,001% (sản phẩm lưu trên da) hoặc 0,01% (rửa trôi).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hexyl_salicylate",
+      "name_vi": "Hexyl salicylat",
+      "name_en": "Hexyl salicylate",
+      "inci_name": "Hexyl Salicylate",
+      "is_blend": false,
+      "inci_components": [
+        "Hexyl Salicylate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.3
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Mùi hoa xanh. Phụ lục III/380: lưu trên da 0,3%, rửa trôi 0,5%, nước hoa 2%; không dùng cho trẻ dưới 3 tuổi (trừ một số sản phẩm).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_parfum",
+      "name_vi": "Hương liệu (parfum)",
+      "name_en": "Fragrance",
+      "inci_name": "Parfum",
+      "is_blend": false,
+      "inci_components": [
+        "Parfum"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Tên chung cho hỗn hợp hương; ghi riêng tên các chất gây dị ứng khi vượt ngưỡng ghi nhãn. Yêu cầu bảng thành phần chất gây dị ứng (IFRA) từ nhà cung cấp.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_aroma",
+      "name_vi": "Hương vị (aroma)",
+      "name_en": "Flavour",
+      "inci_name": "Aroma",
+      "is_blend": false,
+      "inci_components": [
+        "Aroma"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Tên chung cho hương vị trong son, kem đánh răng; ghi riêng chất gây dị ứng khi vượt ngưỡng.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_allergens"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
     }
   ],
   "regulatory_limits": [
@@ -67584,6 +69160,214 @@
       "conditions": "Chỉ sản phẩm rửa trôi; 5 ppm.",
       "source_id": "src_eu_annex_iv",
       "note": null
+    },
+    {
+      "id": "lim_benzyl_salicylate_leave",
+      "ingredient_id": "ing_benzyl_salicylate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/75",
+      "product_type": "leave_on",
+      "max_pct": 0.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da, tóc 0,5%; sữa dưỡng thể 0,7%; nước hoa 4%; trang điểm mặt 0,2%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_benzyl_salicylate_rinse",
+      "ingredient_id": "ing_benzyl_salicylate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/75",
+      "product_type": "rinse_off",
+      "max_pct": 0.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Rửa trôi 0,5%; sữa tắm 1,3%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_hydroxycitronellal",
+      "ingredient_id": "ing_hydroxycitronellal",
+      "jurisdiction": "EU",
+      "ref": "Annex III/72",
+      "product_type": "all",
+      "max_pct": 1.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_isoeugenol",
+      "ingredient_id": "ing_isoeugenol",
+      "jurisdiction": "EU",
+      "ref": "Annex III/73",
+      "product_type": "all",
+      "max_pct": 0.02,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_methyl_2_octynoate",
+      "ingredient_id": "ing_methyl_2_octynoate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/89",
+      "product_type": "all",
+      "max_pct": 0.01,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Khi dùng riêng; dùng cùng methyl octine carbonate thì tổng 0,01% và riêng methyl octine carbonate 0,002%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_alpha_damascone",
+      "ingredient_id": "ing_alpha_damascone",
+      "jurisdiction": "EU",
+      "ref": "Annex III/157",
+      "product_type": "all",
+      "max_pct": 0.02,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_methyl_salicylate_leave",
+      "ingredient_id": "ing_methyl_salicylate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/324",
+      "product_type": "leave_on",
+      "max_pct": 0.06,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Lưu trên da 0,06%; trang điểm mặt 0,05%; son 0,03%; vùng mắt 0,002%. Không dùng cho trẻ dưới 6 tuổi.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_methyl_salicylate_rinse",
+      "ingredient_id": "ing_methyl_salicylate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/324",
+      "product_type": "rinse_off",
+      "max_pct": 0.06,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Rửa trôi 0,06%; nước rửa tay 0,6%; kem đánh răng 2,52%. Không dùng cho trẻ dưới 6 tuổi (trừ kem đánh răng).",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_hexyl_salicylate_leave",
+      "ingredient_id": "ing_hexyl_salicylate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/380",
+      "product_type": "leave_on",
+      "max_pct": 0.3,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Lưu trên da 0,3%; nước hoa 2%. Không dùng cho trẻ dưới 3 tuổi.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_hexyl_salicylate_rinse",
+      "ingredient_id": "ing_hexyl_salicylate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/380",
+      "product_type": "rinse_off",
+      "max_pct": 0.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Rửa trôi 0,5%; sữa tắm, dầu gội, nước rửa tay 0,1%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_citral_leave",
+      "ingredient_id": "ing_citral",
+      "jurisdiction": "EU",
+      "ref": "Annex III/70",
+      "product_type": "leave_on",
+      "max_pct": 0.15,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Tính cho tổng citral. Lưu trên da 0,15%; son 0,11%; khử mùi 0,032%; vùng mắt, trang điểm mặt 0,65%; nước hoa 0,6%; tóc lưu lại 1,2%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_citral_rinse",
+      "ingredient_id": "ing_citral",
+      "jurisdiction": "EU",
+      "ref": "Annex III/70",
+      "product_type": "rinse_off",
+      "max_pct": 1.2,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Tính cho tổng citral. Sản phẩm rửa trôi da, tóc 1,2%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_geranial_leave",
+      "ingredient_id": "ing_geranial",
+      "jurisdiction": "EU",
+      "ref": "Annex III/70",
+      "product_type": "leave_on",
+      "max_pct": 0.15,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Tính cho tổng citral. Lưu trên da 0,15%; son 0,11%; khử mùi 0,032%; vùng mắt, trang điểm mặt 0,65%; nước hoa 0,6%; tóc lưu lại 1,2%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_geranial_rinse",
+      "ingredient_id": "ing_geranial",
+      "jurisdiction": "EU",
+      "ref": "Annex III/70",
+      "product_type": "rinse_off",
+      "max_pct": 1.2,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Tính cho tổng citral. Sản phẩm rửa trôi da, tóc 1,2%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_neral_leave",
+      "ingredient_id": "ing_neral",
+      "jurisdiction": "EU",
+      "ref": "Annex III/70",
+      "product_type": "leave_on",
+      "max_pct": 0.15,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Tính cho tổng citral. Lưu trên da 0,15%; son 0,11%; khử mùi 0,032%; vùng mắt, trang điểm mặt 0,65%; nước hoa 0,6%; tóc lưu lại 1,2%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_neral_rinse",
+      "ingredient_id": "ing_neral",
+      "jurisdiction": "EU",
+      "ref": "Annex III/70",
+      "product_type": "rinse_off",
+      "max_pct": 1.2,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Tính cho tổng citral. Sản phẩm rửa trôi da, tóc 1,2%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
     }
   ],
   "equipment": [
@@ -76214,6 +77998,278 @@
       "text_vi": "CI 77891 là titan dioxit: dạng bột có thể hít (phấn rời, xịt) phải theo điều kiện Phụ lục IV/143; dạng nano theo Phụ lục VI/27a.",
       "source_ids": [
         "src_eu_annex_iv"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_limonene",
+      "scope": "ingredient",
+      "target_id": "ing_limonene",
+      "severity": "info",
+      "category": "storage",
+      "text_vi": "Limonene: dễ oxy hoá thành chất gây mẫn cảm; dùng nguyên liệu có chỉ số peroxide dưới 20 mmol/L, đậy kín, thêm tocopherol.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_linalool",
+      "scope": "ingredient",
+      "target_id": "ing_linalool",
+      "severity": "info",
+      "category": "storage",
+      "text_vi": "Linalool: dễ oxy hoá thành chất gây mẫn cảm; dùng nguyên liệu có chỉ số peroxide dưới 20 mmol/L, đậy kín, thêm tocopherol.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_cinnamal",
+      "scope": "ingredient",
+      "target_id": "ing_cinnamal",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Cinnamal: chất gây mẫn cảm da mạnh; dùng lượng rất nhỏ, ghi nhãn khi vượt 0,001% (lưu trên da).",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_evernia_prunastri_extract",
+      "scope": "ingredient",
+      "target_id": "ing_evernia_prunastri_extract",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Rêu sồi: chất gây mẫn cảm mạnh; atranol và chloroatranol bị cấm (Phụ lục II), chỉ dùng loại đã loại bỏ hai chất này, có chứng nhận.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_evernia_furfuracea_lichen_extract",
+      "scope": "ingredient",
+      "target_id": "ing_evernia_furfuracea_lichen_extract",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Treemoss: chất gây mẫn cảm mạnh; atranol và chloroatranol bị cấm (Phụ lục II), chỉ dùng loại đã loại bỏ hai chất này, có chứng nhận.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_benzyl_salicylate",
+      "scope": "ingredient",
+      "target_id": "ing_benzyl_salicylate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Benzyl salicylat: lưu trên da 0,5% (sữa dưỡng thể 0,7%, trang điểm mặt 0,2%), nước hoa 4%, rửa trôi 0,5% (sữa tắm 1,3%).",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_citral",
+      "scope": "ingredient",
+      "target_id": "ing_citral",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Citral: lưu trên da 0,15%, son 0,11%, khử mùi 0,032%, rửa trôi 1,2%; tính chung với geranial, neral.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_geranial",
+      "scope": "ingredient",
+      "target_id": "ing_geranial",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Geranial: tính chung vào citral (lưu trên da 0,15%, son 0,11%, khử mùi 0,032%, rửa trôi 1,2%); ghi nhãn là 'Citral'.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_neral",
+      "scope": "ingredient",
+      "target_id": "ing_neral",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Neral: tính chung vào citral (lưu trên da 0,15%, son 0,11%, khử mùi 0,032%, rửa trôi 1,2%); ghi nhãn là 'Citral'.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_hydroxycitronellal",
+      "scope": "ingredient",
+      "target_id": "ing_hydroxycitronellal",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Hydroxycitronellal: tối đa 1%.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_isoeugenol",
+      "scope": "ingredient",
+      "target_id": "ing_isoeugenol",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Isoeugenol: tối đa 0,02%; chất gây mẫn cảm mạnh.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_methyl_2_octynoate",
+      "scope": "ingredient",
+      "target_id": "ing_methyl_2_octynoate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Methyl 2-octynoat: tối đa 0,01% khi dùng riêng.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_alpha_damascone",
+      "scope": "ingredient",
+      "target_id": "ing_alpha_damascone",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Alpha-damascone: tối đa 0,02%; ghi nhãn là 'Rose Ketones'.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_methyl_salicylate",
+      "scope": "ingredient",
+      "target_id": "ing_methyl_salicylate",
+      "severity": "danger",
+      "category": "legal",
+      "text_vi": "Methyl salicylat: lưu trên da và rửa trôi 0,06%, son 0,03%; không dùng cho trẻ dưới 6 tuổi (trừ kem đánh răng). Độc khi nuốt lượng lớn.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_hexyl_salicylate",
+      "scope": "ingredient",
+      "target_id": "ing_hexyl_salicylate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Hexyl salicylat: lưu trên da 0,3%, rửa trôi 0,5% (sữa tắm, dầu gội 0,1%), nước hoa 2%; không dùng cho trẻ dưới 3 tuổi.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_parfum",
+      "scope": "ingredient",
+      "target_id": "ing_parfum",
+      "severity": "info",
+      "category": "legal",
+      "text_vi": "Hương liệu (parfum): ghi riêng tên chất gây dị ứng khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi); yêu cầu chứng nhận IFRA và bảng chất gây dị ứng từ nhà cung cấp.",
+      "source_ids": [
+        "src_eu_allergens"
       ],
       "status": "pending_review",
       "created_by": "usr_editorial",
