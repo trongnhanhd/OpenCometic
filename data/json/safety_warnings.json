@@ -5559,5 +5559,844 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_ammonium_thioglycolate",
+    "scope": "ingredient",
+    "target_id": "ing_ammonium_thioglycolate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Amoni thioglycolat: chỉ dùng trong sản phẩm uốn, duỗi tóc, tẩy lông, uốn mi; tối đa 8% tính theo axit thioglycolic (chuyên nghiệp 11%, tẩy lông 5%, tóc rửa trôi 2%). Gây mẫn cảm; đeo găng, tránh mắt, nếu dính mắt rửa ngay; ghi 'Chứa thioglycolat'.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_calcium_thioglycolate",
+    "scope": "ingredient",
+    "target_id": "ing_calcium_thioglycolate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Canxi thioglycolat: chỉ dùng trong sản phẩm uốn, duỗi tóc, tẩy lông, uốn mi; tối đa 8% tính theo axit thioglycolic (chuyên nghiệp 11%, tẩy lông 5%, tóc rửa trôi 2%). Gây mẫn cảm; đeo găng, tránh mắt, nếu dính mắt rửa ngay; ghi 'Chứa thioglycolat'.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_potassium_thioglycolate",
+    "scope": "ingredient",
+    "target_id": "ing_potassium_thioglycolate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Kali thioglycolat: chỉ dùng trong sản phẩm uốn, duỗi tóc, tẩy lông, uốn mi; tối đa 8% tính theo axit thioglycolic (chuyên nghiệp 11%, tẩy lông 5%, tóc rửa trôi 2%). Gây mẫn cảm; đeo găng, tránh mắt, nếu dính mắt rửa ngay; ghi 'Chứa thioglycolat'.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ethanolamine_thioglycolate",
+    "scope": "ingredient",
+    "target_id": "ing_ethanolamine_thioglycolate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Ethanolamine thioglycolat: chỉ dùng trong sản phẩm uốn, duỗi tóc, tẩy lông, uốn mi; tối đa 8% tính theo axit thioglycolic (chuyên nghiệp 11%, tẩy lông 5%, tóc rửa trôi 2%). Gây mẫn cảm; đeo găng, tránh mắt, nếu dính mắt rửa ngay; ghi 'Chứa thioglycolat'.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_magnesium_thioglycolate",
+    "scope": "ingredient",
+    "target_id": "ing_magnesium_thioglycolate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Magie thioglycolat: chỉ dùng trong sản phẩm uốn, duỗi tóc, tẩy lông, uốn mi; tối đa 8% tính theo axit thioglycolic (chuyên nghiệp 11%, tẩy lông 5%, tóc rửa trôi 2%). Gây mẫn cảm; đeo găng, tránh mắt, nếu dính mắt rửa ngay; ghi 'Chứa thioglycolat'.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_strontium_thioglycolate",
+    "scope": "ingredient",
+    "target_id": "ing_strontium_thioglycolate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Stronti thioglycolat: chỉ dùng trong sản phẩm uốn, duỗi tóc, tẩy lông, uốn mi; tối đa 8% tính theo axit thioglycolic (chuyên nghiệp 11%, tẩy lông 5%, tóc rửa trôi 2%). Gây mẫn cảm; đeo găng, tránh mắt, nếu dính mắt rửa ngay; ghi 'Chứa thioglycolat'.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sodium_thioglycolate",
+    "scope": "ingredient",
+    "target_id": "ing_sodium_thioglycolate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Natri thioglycolat: chỉ dùng trong sản phẩm uốn, duỗi tóc, tẩy lông, uốn mi; tối đa 8% tính theo axit thioglycolic (chuyên nghiệp 11%, tẩy lông 5%, tóc rửa trôi 2%). Gây mẫn cảm; đeo găng, tránh mắt, nếu dính mắt rửa ngay; ghi 'Chứa thioglycolat'.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_thioglycolic_acid",
+    "scope": "ingredient",
+    "target_id": "ing_thioglycolic_acid",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Axit thioglycolic: chỉ dùng trong sản phẩm uốn, duỗi tóc, tẩy lông, uốn mi; tối đa 8% tính theo axit thioglycolic (chuyên nghiệp 11%, tẩy lông 5%, tóc rửa trôi 2%). Gây mẫn cảm; đeo găng, tránh mắt, nếu dính mắt rửa ngay; ghi 'Chứa thioglycolat'.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_glyceryl_thioglycolate",
+    "scope": "ingredient",
+    "target_id": "ing_glyceryl_thioglycolate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Glyceryl thioglycolat: chỉ dùng trong sản phẩm uốn, duỗi tóc, tối đa 8% tính theo axit thioglycolic (chuyên nghiệp 11%), pH 6–9,5. Có thể gây mẫn cảm khi tiếp xúc da; đeo găng, tránh mắt; ghi 'Chứa thioglycolat'.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ethyl_thioglycolate",
+    "scope": "ingredient",
+    "target_id": "ing_ethyl_thioglycolate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Ethyl thioglycolat: chỉ dùng trong sản phẩm uốn, duỗi tóc, tối đa 8% tính theo axit thioglycolic (chuyên nghiệp 11%), pH 6–9,5. Có thể gây mẫn cảm khi tiếp xúc da; đeo găng, tránh mắt; ghi 'Chứa thioglycolat'.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_methyl_thioglycolate",
+    "scope": "ingredient",
+    "target_id": "ing_methyl_thioglycolate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Methyl thioglycolat: chỉ dùng trong sản phẩm uốn, duỗi tóc, tối đa 8% tính theo axit thioglycolic (chuyên nghiệp 11%), pH 6–9,5. Có thể gây mẫn cảm khi tiếp xúc da; đeo găng, tránh mắt; ghi 'Chứa thioglycolat'.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_butyl_thioglycolate",
+    "scope": "ingredient",
+    "target_id": "ing_butyl_thioglycolate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Butyl thioglycolat: chỉ dùng trong sản phẩm uốn, duỗi tóc, tối đa 8% tính theo axit thioglycolic (chuyên nghiệp 11%), pH 6–9,5. Có thể gây mẫn cảm khi tiếp xúc da; đeo găng, tránh mắt; ghi 'Chứa thioglycolat'.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_isopropyl_thioglycolate",
+    "scope": "ingredient",
+    "target_id": "ing_isopropyl_thioglycolate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Isopropyl thioglycolat: chỉ dùng trong sản phẩm uốn, duỗi tóc, tối đa 8% tính theo axit thioglycolic (chuyên nghiệp 11%), pH 6–9,5. Có thể gây mẫn cảm khi tiếp xúc da; đeo găng, tránh mắt; ghi 'Chứa thioglycolat'.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_isooctyl_thioglycolate",
+    "scope": "ingredient",
+    "target_id": "ing_isooctyl_thioglycolate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Isooctyl thioglycolat: chỉ dùng trong sản phẩm uốn, duỗi tóc, tối đa 8% tính theo axit thioglycolic (chuyên nghiệp 11%), pH 6–9,5. Có thể gây mẫn cảm khi tiếp xúc da; đeo găng, tránh mắt; ghi 'Chứa thioglycolat'.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ethanolamine_dithiodiglycolate",
+    "scope": "ingredient",
+    "target_id": "ing_ethanolamine_dithiodiglycolate",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Ethanolamine dithiodiglycolat: chỉ dùng kèm thuốc uốn, duỗi tóc; đeo găng, tránh mắt. Có nhóm amin, không phối hợp với chất tạo nitrosamin.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_mea_thiolactate",
+    "scope": "ingredient",
+    "target_id": "ing_mea_thiolactate",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "MEA-thiolactat: chất khử uốn tóc, có thể gây kích ứng, mẫn cảm; đeo găng, tránh mắt. Có nhóm amin, không phối hợp với chất tạo nitrosamin.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sodium_sulfide",
+    "scope": "ingredient",
+    "target_id": "ing_sodium_sulfide",
+    "severity": "danger",
+    "category": "handling",
+    "text_vi": "Natri sulfua: chỉ dùng trong kem tẩy lông, tối đa 2% tính theo lưu huỳnh, pH đến 12,7. Kiềm mạnh, gây bỏng da và mắt; gặp axit giải phóng khí H2S độc. Để xa tầm tay trẻ em.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_potassium_sulfide",
+    "scope": "ingredient",
+    "target_id": "ing_potassium_sulfide",
+    "severity": "danger",
+    "category": "handling",
+    "text_vi": "Kali sulfua: chỉ dùng trong kem tẩy lông, tối đa 2% tính theo lưu huỳnh, pH đến 12,7. Kiềm mạnh, gây bỏng da và mắt; gặp axit giải phóng khí H2S độc. Để xa tầm tay trẻ em.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_lithium_sulfide",
+    "scope": "ingredient",
+    "target_id": "ing_lithium_sulfide",
+    "severity": "danger",
+    "category": "handling",
+    "text_vi": "Liti sulfua: chỉ dùng trong kem tẩy lông, tối đa 2% tính theo lưu huỳnh, pH đến 12,7. Kiềm mạnh, gây bỏng da và mắt; gặp axit giải phóng khí H2S độc. Để xa tầm tay trẻ em.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_calcium_sulfide",
+    "scope": "ingredient",
+    "target_id": "ing_calcium_sulfide",
+    "severity": "danger",
+    "category": "handling",
+    "text_vi": "Canxi sulfua: chỉ dùng trong kem tẩy lông, tối đa 6% tính theo lưu huỳnh, pH đến 12,7. Kiềm mạnh, gây bỏng da và mắt; gặp axit giải phóng khí H2S độc. Để xa tầm tay trẻ em.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_strontium_sulfide",
+    "scope": "ingredient",
+    "target_id": "ing_strontium_sulfide",
+    "severity": "danger",
+    "category": "handling",
+    "text_vi": "Stronti sulfua: chỉ dùng trong kem tẩy lông, tối đa 6% tính theo lưu huỳnh, pH đến 12,7. Kiềm mạnh, gây bỏng da và mắt; gặp axit giải phóng khí H2S độc. Để xa tầm tay trẻ em.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_magnesium_sulfide",
+    "scope": "ingredient",
+    "target_id": "ing_magnesium_sulfide",
+    "severity": "danger",
+    "category": "handling",
+    "text_vi": "Magie sulfua: chỉ dùng trong kem tẩy lông, tối đa 6% tính theo lưu huỳnh, pH đến 12,7. Kiềm mạnh, gây bỏng da và mắt; gặp axit giải phóng khí H2S độc. Để xa tầm tay trẻ em.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_oxalic_acid",
+    "scope": "ingredient",
+    "target_id": "ing_oxalic_acid",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Axit oxalic: chỉ dùng trong sản phẩm tóc chuyên nghiệp, tối đa 5%; ghi 'Chỉ dùng cho chuyên gia'. Độc khi nuốt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sodium_oxalate",
+    "scope": "ingredient",
+    "target_id": "ing_sodium_oxalate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Natri oxalat: chỉ dùng trong sản phẩm tóc chuyên nghiệp, tối đa 5%; ghi 'Chỉ dùng cho chuyên gia'. Độc khi nuốt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_dipotassium_oxalate",
+    "scope": "ingredient",
+    "target_id": "ing_dipotassium_oxalate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Dikali oxalat: chỉ dùng trong sản phẩm tóc chuyên nghiệp, tối đa 5%; ghi 'Chỉ dùng cho chuyên gia'. Độc khi nuốt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_diethyl_oxalate",
+    "scope": "ingredient",
+    "target_id": "ing_diethyl_oxalate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Diethyl oxalat: chỉ dùng trong sản phẩm tóc chuyên nghiệp, tối đa 5%; ghi 'Chỉ dùng cho chuyên gia'. Độc khi nuốt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_dimethyl_oxalate",
+    "scope": "ingredient",
+    "target_id": "ing_dimethyl_oxalate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Dimethyl oxalat: chỉ dùng trong sản phẩm tóc chuyên nghiệp, tối đa 5%; ghi 'Chỉ dùng cho chuyên gia'. Độc khi nuốt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_dibutyl_oxalate",
+    "scope": "ingredient",
+    "target_id": "ing_dibutyl_oxalate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Dibutyl oxalat: chỉ dùng trong sản phẩm tóc chuyên nghiệp, tối đa 5%; ghi 'Chỉ dùng cho chuyên gia'. Độc khi nuốt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_diisopropyl_oxalate",
+    "scope": "ingredient",
+    "target_id": "ing_diisopropyl_oxalate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Diisopropyl oxalat: chỉ dùng trong sản phẩm tóc chuyên nghiệp, tối đa 5%; ghi 'Chỉ dùng cho chuyên gia'. Độc khi nuốt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_aluminum_zirconium_trichlorohydrate",
+    "scope": "ingredient",
+    "target_id": "ing_aluminum_zirconium_trichlorohydrate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Nhôm zirconi trichlorohydrat: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% (phức khan) và 5,4% zirconi; không dùng dạng xịt; ghi 'Không bôi lên da bị kích ứng, tổn thương'.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_aluminum_zirconium_pentachlorohydrex_gly",
+    "scope": "ingredient",
+    "target_id": "ing_aluminum_zirconium_pentachlorohydrex_gly",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Nhôm zirconi pentachlorohydrex gly: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% (phức khan) và 5,4% zirconi; không dùng dạng xịt; ghi 'Không bôi lên da bị kích ứng, tổn thương'.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_aluminum_zirconium_tetrachlorohydrex_peg",
+    "scope": "ingredient",
+    "target_id": "ing_aluminum_zirconium_tetrachlorohydrex_peg",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Nhôm zirconi tetrachlorohydrex PEG: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% (phức khan) và 5,4% zirconi; không dùng dạng xịt; ghi 'Không bôi lên da bị kích ứng, tổn thương'.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_aluminum_zirconium_tetrachlorohydrex_pg",
+    "scope": "ingredient",
+    "target_id": "ing_aluminum_zirconium_tetrachlorohydrex_pg",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Nhôm zirconi tetrachlorohydrex PG: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% (phức khan) và 5,4% zirconi; không dùng dạng xịt; ghi 'Không bôi lên da bị kích ứng, tổn thương'.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_strontium_hydroxide",
+    "scope": "ingredient",
+    "target_id": "ing_strontium_hydroxide",
+    "severity": "danger",
+    "category": "handling",
+    "text_vi": "Stronti hydroxit: chỉ chỉnh pH kem tẩy lông, tối đa 3,5% tính theo stronti, pH đến 12,7. Kiềm mạnh, ăn mòn; tránh mắt, để xa tầm tay trẻ em.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_lithium_hydroxide",
+    "scope": "ingredient",
+    "target_id": "ing_lithium_hydroxide",
+    "severity": "danger",
+    "category": "handling",
+    "text_vi": "Liti hydroxit: duỗi tóc tối đa 2% (dùng chung) hoặc 4,5% (chuyên nghiệp) tính theo NaOH; chỉnh pH kem tẩy lông pH < 12,7, sản phẩm khác pH < 11. Kiềm mạnh, dính mắt có thể gây mù; để xa tầm tay trẻ em.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ammonia",
+    "scope": "ingredient",
+    "target_id": "ing_ammonia",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Amoniac: tối đa 6% tính theo NH3, trên 2% ghi 'Chứa amoniac'. Hơi hắc kích ứng mắt, đường hô hấp; làm nơi thoáng khí.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_butoxydiglycol",
+    "scope": "ingredient",
+    "target_id": "ing_butoxydiglycol",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Butoxydiglycol: chỉ làm dung môi trong thuốc nhuộm tóc, tối đa 9%; không dùng trong bình xịt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_butoxyethanol",
+    "scope": "ingredient",
+    "target_id": "ing_butoxyethanol",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Butoxyethanol: chỉ làm dung môi trong thuốc nhuộm tóc, tối đa 4% (nhuộm oxy hoá) hoặc 2% (không oxy hoá); không dùng trong bình xịt.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_oxyquinoline_sulfate",
+    "scope": "ingredient",
+    "target_id": "ing_oxyquinoline_sulfate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Oxyquinoline sulfat: chỉ làm chất ổn định hydro peroxid trong sản phẩm tóc, tối đa 0,3% (rửa trôi) hoặc 0,03% (lưu lại) tính theo base; mọi mục đích khác bị cấm (Phụ lục II/395).",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sodium_nitrite",
+    "scope": "ingredient",
+    "target_id": "ing_sodium_nitrite",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Natri nitrit: chỉ làm chất chống gỉ, tối đa 0,2%; không dùng cùng amin bậc hai, bậc ba (DEA, TEA, MEA…) vì tạo nitrosamin gây ung thư.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_nitromethane",
+    "scope": "ingredient",
+    "target_id": "ing_nitromethane",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Nitromethan: chỉ làm chất chống gỉ, tối đa 0,3%; dễ cháy.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_methyl_alcohol",
+    "scope": "ingredient",
+    "target_id": "ing_methyl_alcohol",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Methanol: chỉ làm chất biến tính cồn, tối đa 5% so với lượng ethanol hoặc isopropanol. Rất độc khi nuốt hoặc hít, có thể gây mù; không dùng làm dung môi.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_propane",
+    "scope": "ingredient",
+    "target_id": "ing_propane",
+    "severity": "danger",
+    "category": "handling",
+    "text_vi": "Propan: cực kỳ dễ cháy; chỉ nạp vào bình áp lực bằng thiết bị chuyên dụng, không pha tại nhà. Không xịt gần lửa, không hít.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_butane",
+    "scope": "ingredient",
+    "target_id": "ing_butane",
+    "severity": "danger",
+    "category": "handling",
+    "text_vi": "Butan: cực kỳ dễ cháy; chỉ nạp vào bình áp lực bằng thiết bị chuyên dụng, không pha tại nhà. Không xịt gần lửa, không hít.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_isobutane",
+    "scope": "ingredient",
+    "target_id": "ing_isobutane",
+    "severity": "danger",
+    "category": "handling",
+    "text_vi": "Isobutan: cực kỳ dễ cháy; chỉ nạp vào bình áp lực bằng thiết bị chuyên dụng, không pha tại nhà. Không xịt gần lửa, không hít.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_dimethyl_ether",
+    "scope": "ingredient",
+    "target_id": "ing_dimethyl_ether",
+    "severity": "danger",
+    "category": "handling",
+    "text_vi": "Dimethyl ether: cực kỳ dễ cháy; chỉ nạp vào bình áp lực bằng thiết bị chuyên dụng, không pha tại nhà. Không xịt gần lửa, không hít.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_isopentane",
+    "scope": "ingredient",
+    "target_id": "ing_isopentane",
+    "severity": "danger",
+    "category": "handling",
+    "text_vi": "Isopentan: cực kỳ dễ cháy; chỉ nạp vào bình áp lực bằng thiết bị chuyên dụng, không pha tại nhà. Không xịt gần lửa, không hít.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
