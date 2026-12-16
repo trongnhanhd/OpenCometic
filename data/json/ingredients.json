@@ -39682,7 +39682,7 @@
       "max": 0.5
     },
     "allergens": [],
-    "notes": "Phụ lục V/5: tối đa 0,5% tính theo axit formic. Dùng làm chất đệm và hỗ trợ bảo quản.",
+    "notes": "Phụ lục V/14: tối đa 0,5% tính theo axit formic. Dùng làm chất đệm và hỗ trợ bảo quản.",
     "source_ids": [
       "src_cosing",
       "src_eu_annex_v",
@@ -39878,7 +39878,7 @@
       "max": 0.5
     },
     "allergens": [],
-    "notes": "Chất bảo quản, kháng khuẩn Phụ lục V/39: tối đa 0,5%. Hoà trong glycol hoặc pha dầu; có thể gây dị ứng tiếp xúc.",
+    "notes": "Chất bảo quản, kháng khuẩn Phụ lục V/26: tối đa 0,5%. Hoà trong glycol hoặc pha dầu; có thể gây dị ứng tiếp xúc.",
     "source_ids": [
       "src_cosing",
       "src_eu_annex_v",
@@ -42609,34 +42609,6 @@
     "is_vegan": true
   },
   {
-    "id": "ing_chlorophene",
-    "name_vi": "Chlorophene",
-    "name_en": "Chlorophene",
-    "inci_name": "Chlorophene",
-    "is_blend": false,
-    "inci_components": [
-      "Chlorophene"
-    ],
-    "functions": [
-      "preservative"
-    ],
-    "phase_hint": "oil",
-    "typical_use_pct": {
-      "min": 0.05,
-      "max": 0.2
-    },
-    "allergens": [],
-    "notes": "Chất bảo quản phenol Phụ lục V/40: tối đa 0,2%.",
-    "source_ids": [
-      "src_cosing",
-      "src_eu_annex_v",
-      "src_asean_annex_vi"
-    ],
-    "status": "approved",
-    "origin": "synthetic",
-    "is_vegan": true
-  },
-  {
     "id": "ing_dibromohexamidine_isethionate",
     "name_vi": "Dibromohexamidine isethionat",
     "name_en": "Dibromohexamidine isethionate",
@@ -42716,6 +42688,1099 @@
       "src_cosing",
       "src_eu_annex_iii",
       "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_azg_tetra_gly",
+    "name_vi": "Nhôm zirconi tetrachlorohydrex gly",
+    "name_en": "Aluminum zirconium tetrachlorohydrex gly",
+    "inci_name": "Aluminum Zirconium Tetrachlorohydrex Gly",
+    "is_blend": false,
+    "inci_components": [
+      "Aluminum Zirconium Tetrachlorohydrex Gly"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 10,
+      "max": 20
+    },
+    "allergens": [],
+    "notes": "Hoạt chất chống mồ hôi mạnh nhất trong nhóm, dùng cho sáp lăn, lăn khô. Phụ lục III/50: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% tính theo phức khan và 5,4% tính theo zirconi; tỉ lệ Al:Zr 2–10; không dùng dạng xịt. Không bôi lên da bị kích ứng, tổn thương.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_azg_tri_gly",
+    "name_vi": "Nhôm zirconi trichlorohydrex gly",
+    "name_en": "Aluminum zirconium trichlorohydrex gly",
+    "inci_name": "Aluminum Zirconium Trichlorohydrex Gly",
+    "is_blend": false,
+    "inci_components": [
+      "Aluminum Zirconium Trichlorohydrex Gly"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 10,
+      "max": 20
+    },
+    "allergens": [],
+    "notes": "Hoạt chất chống mồ hôi. Phụ lục III/50: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% tính theo phức khan và 5,4% tính theo zirconi; tỉ lệ Al:Zr 2–10; không dùng dạng xịt. Không bôi lên da bị kích ứng, tổn thương.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_azg_octa_gly",
+    "name_vi": "Nhôm zirconi octachlorohydrex gly",
+    "name_en": "Aluminum zirconium octachlorohydrex gly",
+    "inci_name": "Aluminum Zirconium Octachlorohydrex Gly",
+    "is_blend": false,
+    "inci_components": [
+      "Aluminum Zirconium Octachlorohydrex Gly"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 10,
+      "max": 20
+    },
+    "allergens": [],
+    "notes": "Hoạt chất chống mồ hôi. Phụ lục III/50: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% tính theo phức khan và 5,4% tính theo zirconi; tỉ lệ Al:Zr 2–10; không dùng dạng xịt. Không bôi lên da bị kích ứng, tổn thương.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_az_pentachlorohydrate",
+    "name_vi": "Nhôm zirconi pentachlorohydrat",
+    "name_en": "Aluminum zirconium pentachlorohydrate",
+    "inci_name": "Aluminum Zirconium Pentachlorohydrate",
+    "is_blend": false,
+    "inci_components": [
+      "Aluminum Zirconium Pentachlorohydrate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 10,
+      "max": 20
+    },
+    "allergens": [],
+    "notes": "Hoạt chất chống mồ hôi dạng dung dịch, hợp lăn nước. Phụ lục III/50: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% tính theo phức khan và 5,4% tính theo zirconi; tỉ lệ Al:Zr 2–10; không dùng dạng xịt. Không bôi lên da bị kích ứng, tổn thương.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_az_tetrachlorohydrate",
+    "name_vi": "Nhôm zirconi tetrachlorohydrat",
+    "name_en": "Aluminum zirconium tetrachlorohydrate",
+    "inci_name": "Aluminum Zirconium Tetrachlorohydrate",
+    "is_blend": false,
+    "inci_components": [
+      "Aluminum Zirconium Tetrachlorohydrate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 10,
+      "max": 20
+    },
+    "allergens": [],
+    "notes": "Hoạt chất chống mồ hôi. Phụ lục III/50: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% tính theo phức khan và 5,4% tính theo zirconi; tỉ lệ Al:Zr 2–10; không dùng dạng xịt. Không bôi lên da bị kích ứng, tổn thương.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_az_octachlorohydrate",
+    "name_vi": "Nhôm zirconi octachlorohydrat",
+    "name_en": "Aluminum zirconium octachlorohydrate",
+    "inci_name": "Aluminum Zirconium Octachlorohydrate",
+    "is_blend": false,
+    "inci_components": [
+      "Aluminum Zirconium Octachlorohydrate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 10,
+      "max": 20
+    },
+    "allergens": [],
+    "notes": "Hoạt chất chống mồ hôi. Phụ lục III/50: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% tính theo phức khan và 5,4% tính theo zirconi; tỉ lệ Al:Zr 2–10; không dùng dạng xịt. Không bôi lên da bị kích ứng, tổn thương.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_lauralkonium_chloride",
+    "name_vi": "Lauralkonium clorua",
+    "name_en": "Lauralkonium chloride",
+    "inci_name": "Lauralkonium Chloride",
+    "is_blend": false,
+    "inci_components": [
+      "Lauralkonium Chloride"
+    ],
+    "functions": [
+      "preservative",
+      "conditioning"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.1
+    },
+    "allergens": [],
+    "notes": "Thành phần C12 của benzalkonium clorua, kháng khuẩn mạnh. Phụ lục V/54: chỉ làm chất bảo quản, tối đa 0,1% (tính theo benzalkonium clorua). Kích ứng mắt; không phối với chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_myristalkonium_chloride",
+    "name_vi": "Myristalkonium clorua",
+    "name_en": "Myristalkonium chloride",
+    "inci_name": "Myristalkonium Chloride",
+    "is_blend": false,
+    "inci_components": [
+      "Myristalkonium Chloride"
+    ],
+    "functions": [
+      "preservative",
+      "conditioning"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.1
+    },
+    "allergens": [],
+    "notes": "Thành phần C14 của benzalkonium clorua. Phụ lục V/54: chỉ làm chất bảo quản, tối đa 0,1% (tính theo benzalkonium clorua). Kích ứng mắt; không phối với chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cocoalkonium_chloride",
+    "name_vi": "Cocoalkonium clorua",
+    "name_en": "Cocoalkonium chloride",
+    "inci_name": "Cocoalkonium Chloride",
+    "is_blend": false,
+    "inci_components": [
+      "Cocoalkonium Chloride"
+    ],
+    "functions": [
+      "preservative",
+      "conditioning"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.1
+    },
+    "allergens": [],
+    "notes": "Benzalkonium mạch dừa. Nhóm benzalkonium: làm chất bảo quản tối đa 0,1% (Phụ lục V/54); dầu gội, dầu xả rửa trôi đến 3% (Phụ lục III/65). Kích ứng mắt; không phối với chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cetalkonium_chloride",
+    "name_vi": "Cetalkonium clorua",
+    "name_en": "Cetalkonium chloride",
+    "inci_name": "Cetalkonium Chloride",
+    "is_blend": false,
+    "inci_components": [
+      "Cetalkonium Chloride"
+    ],
+    "functions": [
+      "preservative",
+      "conditioning"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.1
+    },
+    "allergens": [],
+    "notes": "Thành phần C16 của benzalkonium clorua, dùng trong gel bôi miệng, nhỏ mắt. Nhóm benzalkonium: làm chất bảo quản tối đa 0,1% (Phụ lục V/54); dầu gội, dầu xả rửa trôi đến 3% (Phụ lục III/65). Kích ứng mắt; không phối với chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cetrimonium_bromide",
+    "name_vi": "Cetrimonium bromua (CTAB)",
+    "name_en": "Cetrimonium bromide",
+    "inci_name": "Cetrimonium Bromide",
+    "is_blend": false,
+    "inci_components": [
+      "Cetrimonium Bromide"
+    ],
+    "functions": [
+      "conditioning",
+      "preservative"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2
+    },
+    "allergens": [],
+    "notes": "Chất dưỡng tóc cation, kháng khuẩn. Nhóm alkyl trimethyl ammonium (Phụ lục V/44): làm chất bảo quản tối đa 0,1%; mức cao hơn chỉ cho mục đích dưỡng tóc, chống tĩnh điện. Kích ứng mắt; không phối với chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_laurtrimonium_chloride",
+    "name_vi": "Laurtrimonium clorua",
+    "name_en": "Laurtrimonium chloride",
+    "inci_name": "Laurtrimonium Chloride",
+    "is_blend": false,
+    "inci_components": [
+      "Laurtrimonium Chloride"
+    ],
+    "functions": [
+      "conditioning",
+      "preservative"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2
+    },
+    "allergens": [],
+    "notes": "Chất dưỡng, chống tĩnh điện mạch ngắn, dễ tan nước. Nhóm alkyl trimethyl ammonium (Phụ lục V/44): làm chất bảo quản tối đa 0,1%; mức cao hơn chỉ cho mục đích dưỡng tóc, chống tĩnh điện. Kích ứng mắt; không phối với chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cocotrimonium_chloride",
+    "name_vi": "Cocotrimonium clorua",
+    "name_en": "Cocotrimonium chloride",
+    "inci_name": "Cocotrimonium Chloride",
+    "is_blend": false,
+    "inci_components": [
+      "Cocotrimonium Chloride"
+    ],
+    "functions": [
+      "conditioning",
+      "preservative"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2
+    },
+    "allergens": [],
+    "notes": "Chất dưỡng tóc cation mạch dừa. Nhóm alkyl trimethyl ammonium (Phụ lục V/44): làm chất bảo quản tối đa 0,1%; mức cao hơn chỉ cho mục đích dưỡng tóc, chống tĩnh điện. Kích ứng mắt; không phối với chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ceteartrimonium_chloride",
+    "name_vi": "Ceteartrimonium clorua",
+    "name_en": "Ceteartrimonium chloride",
+    "inci_name": "Ceteartrimonium Chloride",
+    "is_blend": false,
+    "inci_components": [
+      "Ceteartrimonium Chloride"
+    ],
+    "functions": [
+      "conditioning",
+      "preservative"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 2
+    },
+    "allergens": [],
+    "notes": "Chất dưỡng tóc cation mạch C16–18. Nhóm alkyl trimethyl ammonium (Phụ lục V/44): làm chất bảo quản tối đa 0,1%; mức cao hơn chỉ cho mục đích dưỡng tóc, chống tĩnh điện. Kích ứng mắt; không phối với chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_soytrimonium_chloride",
+    "name_vi": "Soytrimonium clorua",
+    "name_en": "Soytrimonium chloride",
+    "inci_name": "Soytrimonium Chloride",
+    "is_blend": false,
+    "inci_components": [
+      "Soytrimonium Chloride"
+    ],
+    "functions": [
+      "conditioning"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 2
+    },
+    "allergens": [],
+    "notes": "Chất dưỡng tóc cation mạch đậu nành. Nhóm alkyl trimethyl ammonium (Phụ lục V/44): làm chất bảo quản tối đa 0,1%; mức cao hơn chỉ cho mục đích dưỡng tóc, chống tĩnh điện. Kích ứng mắt; không phối với chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydrogenated_palmtrimonium_chloride",
+    "name_vi": "Hydrogenated palmtrimonium clorua",
+    "name_en": "Hydrogenated palmtrimonium chloride",
+    "inci_name": "Hydrogenated Palmtrimonium Chloride",
+    "is_blend": false,
+    "inci_components": [
+      "Hydrogenated Palmtrimonium Chloride"
+    ],
+    "functions": [
+      "conditioning"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 2
+    },
+    "allergens": [],
+    "notes": "Chất dưỡng tóc cation mạch cọ hydro hoá. Nhóm alkyl trimethyl ammonium (Phụ lục V/44): làm chất bảo quản tối đa 0,1%; mức cao hơn chỉ cho mục đích dưỡng tóc, chống tĩnh điện. Kích ứng mắt; không phối với chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_methyl_benzoate",
+    "name_vi": "Methyl benzoat",
+    "name_en": "Methyl benzoate",
+    "inci_name": "Methyl Benzoate",
+    "is_blend": false,
+    "inci_components": [
+      "Methyl Benzoate"
+    ],
+    "functions": [
+      "fragrance",
+      "solvent"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Mùi thơm hoa (ylang); dung môi. Este benzoat (Phụ lục V/1a): khi dùng để bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ethyl_benzoate",
+    "name_vi": "Ethyl benzoat",
+    "name_en": "Ethyl benzoate",
+    "inci_name": "Ethyl Benzoate",
+    "is_blend": false,
+    "inci_components": [
+      "Ethyl Benzoate"
+    ],
+    "functions": [
+      "fragrance",
+      "solvent"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Mùi trái cây; dung môi. Este benzoat (Phụ lục V/1a): khi dùng để bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_propyl_benzoate",
+    "name_vi": "Propyl benzoat",
+    "name_en": "Propyl benzoate",
+    "inci_name": "Propyl Benzoate",
+    "is_blend": false,
+    "inci_components": [
+      "Propyl Benzoate"
+    ],
+    "functions": [
+      "emollient",
+      "solvent"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Este nhẹ làm dung môi, làm mềm. Este benzoat (Phụ lục V/1a): khi dùng để bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_isopropyl_benzoate",
+    "name_vi": "Isopropyl benzoat",
+    "name_en": "Isopropyl benzoate",
+    "inci_name": "Isopropyl Benzoate",
+    "is_blend": false,
+    "inci_components": [
+      "Isopropyl Benzoate"
+    ],
+    "functions": [
+      "emollient",
+      "solvent"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Este nhẹ làm dung môi, làm mềm. Este benzoat (Phụ lục V/1a): khi dùng để bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_butyl_benzoate",
+    "name_vi": "Butyl benzoat",
+    "name_en": "Butyl benzoate",
+    "inci_name": "Butyl Benzoate",
+    "is_blend": false,
+    "inci_components": [
+      "Butyl Benzoate"
+    ],
+    "functions": [
+      "emollient",
+      "solvent"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Este làm dung môi cho chất lọc UV, làm mềm. Este benzoat (Phụ lục V/1a): khi dùng để bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_isobutyl_benzoate",
+    "name_vi": "Isobutyl benzoat",
+    "name_en": "Isobutyl benzoate",
+    "inci_name": "Isobutyl Benzoate",
+    "is_blend": false,
+    "inci_components": [
+      "Isobutyl Benzoate"
+    ],
+    "functions": [
+      "emollient",
+      "solvent"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Este làm dung môi, làm mềm. Este benzoat (Phụ lục V/1a): khi dùng để bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_phenyl_benzoate",
+    "name_vi": "Phenyl benzoat",
+    "name_en": "Phenyl benzoate",
+    "inci_name": "Phenyl Benzoate",
+    "is_blend": false,
+    "inci_components": [
+      "Phenyl Benzoate"
+    ],
+    "functions": [
+      "solvent"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Este rắn dùng làm chất hoá dẻo, dung môi. Este benzoat (Phụ lục V/1a): khi dùng để bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_phmb",
+    "name_vi": "PHMB (polyaminopropyl biguanide)",
+    "name_en": "Polyaminopropyl biguanide",
+    "inci_name": "Polyaminopropyl Biguanide",
+    "is_blend": false,
+    "inci_components": [
+      "Polyaminopropyl Biguanide"
+    ],
+    "functions": [
+      "preservative"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.1
+    },
+    "allergens": [],
+    "notes": "Chất bảo quản phổ rộng Phụ lục V/28: tối đa 0,1%; không dùng cho sản phẩm có thể hít vào phổi (xịt). Kỵ chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_chlorhexidine",
+    "name_vi": "Chlorhexidine (dạng base)",
+    "name_en": "Chlorhexidine",
+    "inci_name": "Chlorhexidine",
+    "is_blend": false,
+    "inci_components": [
+      "Chlorhexidine"
+    ],
+    "functions": [
+      "preservative",
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.3
+    },
+    "allergens": [],
+    "notes": "Chất kháng khuẩn Phụ lục V/42: tối đa 0,3% tính theo chlorhexidine. Kỵ chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_chlorhexidine_dihydrochloride",
+    "name_vi": "Chlorhexidine dihydroclorua",
+    "name_en": "Chlorhexidine dihydrochloride",
+    "inci_name": "Chlorhexidine Dihydrochloride",
+    "is_blend": false,
+    "inci_components": [
+      "Chlorhexidine Dihydrochloride"
+    ],
+    "functions": [
+      "preservative",
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.3
+    },
+    "allergens": [],
+    "notes": "Chất kháng khuẩn Phụ lục V/42: tối đa 0,3% tính theo chlorhexidine. Ít tan trong nước hơn dạng digluconat.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_zinc_sulfate",
+    "name_vi": "Kẽm sulfat",
+    "name_en": "Zinc sulfate",
+    "inci_name": "Zinc Sulfate",
+    "is_blend": false,
+    "inci_components": [
+      "Zinc Sulfate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1
+    },
+    "allergens": [],
+    "notes": "Se khít, kháng khuẩn; dùng trong nước hoa hồng da dầu, kem đánh răng. Phụ lục III/24: tối đa 1% tính theo kẽm.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_quinine",
+    "name_vi": "Quinin (vỏ canh-ki-na)",
+    "name_en": "Quinine",
+    "inci_name": "Quinine",
+    "is_blend": false,
+    "inci_components": [
+      "Quinine"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Dưỡng tóc truyền thống. Phụ lục III/21: sản phẩm tóc rửa trôi 0,5%, lưu trên tóc 0,2% (tính theo quinin base).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_diaminopyrimidine_oxide",
+    "name_vi": "Diaminopyrimidine oxide",
+    "name_en": "Diaminopyrimidine oxide",
+    "inci_name": "Diaminopyrimidine Oxide",
+    "is_blend": false,
+    "inci_components": [
+      "Diaminopyrimidine Oxide"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 1.5
+    },
+    "allergens": [],
+    "notes": "Hoạt chất dưỡng da đầu, hỗ trợ chân tóc (gần với minoxidil nhưng không phải thuốc). Phụ lục III: chỉ sản phẩm tóc, tối đa 1,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_benzophenone_5",
+    "name_vi": "Benzophenone-5 (natri sulisobenzone)",
+    "name_en": "Benzophenone-5",
+    "inci_name": "Benzophenone-5",
+    "is_blend": false,
+    "inci_components": [
+      "Benzophenone-5"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 5
+    },
+    "allergens": [],
+    "notes": "Chất hấp thụ UV tan nước, chủ yếu chống phai màu sản phẩm. Phụ lục VI/22: tối đa 5% tính theo axit.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_camphor_benzalkonium_methosulfate",
+    "name_vi": "Camphor benzalkonium methosulfat (lọc UVB)",
+    "name_en": "Camphor benzalkonium methosulfate",
+    "inci_name": "Camphor Benzalkonium Methosulfate",
+    "is_blend": false,
+    "inci_components": [
+      "Camphor Benzalkonium Methosulfate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 1,
+      "max": 6
+    },
+    "allergens": [],
+    "notes": "Chất lọc UVB cation tan nước. Phụ lục VI/2: tối đa 6%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_calcium_hydroxide",
+    "name_vi": "Canxi hydroxit (vôi tôi)",
+    "name_en": "Calcium hydroxide",
+    "inci_name": "Calcium Hydroxide",
+    "is_blend": false,
+    "inci_components": [
+      "Calcium Hydroxide"
+    ],
+    "functions": [
+      "ph_adjuster"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 1
+    },
+    "allergens": [],
+    "notes": "Kiềm mạnh. Phụ lục III/15c: thuốc duỗi tóc hai thành phần tối đa 7%; kem tẩy lông pH ≤ 12,7; mục đích khác chỉ để chỉnh pH.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_chlorophyllin_copper",
+    "name_vi": "Phức đồng chlorophyllin",
+    "name_en": "Chlorophyllin-copper complex",
+    "inci_name": "Chlorophyllin-Copper Complex",
+    "is_blend": false,
+    "inci_components": [
+      "Chlorophyllin-Copper Complex"
+    ],
+    "functions": [
+      "antioxidant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu xanh lá (CI 75810, Phụ lục IV) tan nước; khử mùi, chống oxy hoá.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_tin_oxide",
+    "name_vi": "Thiếc oxit",
+    "name_en": "Tin oxide",
+    "inci_name": "Tin Oxide",
+    "is_blend": false,
+    "inci_components": [
+      "Tin Oxide"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "solid",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1
+    },
+    "allergens": [],
+    "notes": "Lớp phủ khoáng trong bột ánh ngọc trai (giúp TiO2 bám đều trên mica); thường có sẵn trong nguyên liệu nhũ.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_lysine",
+    "name_vi": "Lysine",
+    "name_en": "Lysine",
+    "inci_name": "Lysine",
+    "is_blend": false,
+    "inci_components": [
+      "Lysine"
+    ],
+    "functions": [
+      "humectant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2
+    },
+    "allergens": [],
+    "notes": "Axit amin thiết yếu: giữ ẩm, thành phần NMF; đệm pH kiềm nhẹ.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "fermented",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_oat_meal_extract",
+    "name_vi": "Chiết xuất bột yến mạch",
+    "name_en": "Oat meal extract",
+    "inci_name": "Avena Sativa Meal Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Avena Sativa Meal Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5
+    },
+    "allergens": [
+      "gluten"
+    ],
+    "notes": "Làm dịu da ngứa, kích ứng; giàu beta-glucan.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sodium_silicate",
+    "name_vi": "Natri silicat (thuỷ tinh lỏng)",
+    "name_en": "Sodium silicate",
+    "inci_name": "Sodium Silicate",
+    "is_blend": false,
+    "inci_components": [
+      "Sodium Silicate"
+    ],
+    "functions": [
+      "ph_adjuster"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1
+    },
+    "allergens": [],
+    "notes": "Đệm kiềm, chống ăn mòn; dùng trong xà phòng, bột giặt. Dung dịch đặc ăn da.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_denatonium_benzoate",
+    "name_vi": "Denatonium benzoat (chất đắng)",
+    "name_en": "Denatonium benzoate",
+    "inci_name": "Denatonium Benzoate",
+    "is_blend": false,
+    "inci_components": [
+      "Denatonium Benzoate"
+    ],
+    "functions": [
+      "solvent"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0005,
+      "max": 0.005
+    },
+    "allergens": [],
+    "notes": "Chất đắng nhất được biết, dùng biến tính cồn và chống trẻ em nuốt; thường có sẵn trong cồn biến tính.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_bis_aminopropyl_diglycol_dimaleate",
+    "name_vi": "Bis-aminopropyl diglycol dimaleat (bảo vệ liên kết tóc)",
+    "name_en": "Bis-aminopropyl diglycol dimaleate",
+    "inci_name": "Bis-Aminopropyl Diglycol Dimaleate",
+    "is_blend": false,
+    "inci_components": [
+      "Bis-Aminopropyl Diglycol Dimaleate"
+    ],
+    "functions": [
+      "conditioning"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3
+    },
+    "allergens": [],
+    "notes": "Nối lại liên kết disulfide bị đứt khi tẩy, uốn; dùng trong sản phẩm phục hồi tóc.",
+    "source_ids": [
+      "src_cosing"
     ],
     "status": "approved",
     "origin": "synthetic",

@@ -2216,14 +2216,14 @@ V34 = [
     v13('ing_sodium_undecylenate', 'Natri undecylenat', 'Sodium undecylenate', 'Sodium Undecylenate', ['preservative'], 'water', 0.05, 0.2, 'plant_derived_modified', notes='Chất bảo quản Phụ lục V/18: tối đa 0,2% tính theo axit undecylenic; chống nấm, thường phối hợp với chất bảo quản khác.'),
     v13('ing_potassium_undecylenate', 'Kali undecylenat', 'Potassium undecylenate', 'Potassium Undecylenate', ['preservative'], 'water', 0.05, 0.2, 'plant_derived_modified', notes='Chất bảo quản Phụ lục V/18: tối đa 0,2% tính theo axit undecylenic; chống nấm, thường phối hợp với chất bảo quản khác.'),
     v13('ing_calcium_undecylenate', 'Canxi undecylenat', 'Calcium undecylenate', 'Calcium Undecylenate', ['preservative'], 'solid', 0.05, 0.2, 'plant_derived_modified', notes='Chất bảo quản Phụ lục V/18: tối đa 0,2% tính theo axit undecylenic; chống nấm, thường phối hợp với chất bảo quản khác. Dạng bột, dùng trong phấn chân.'),
-    v13('ing_sodium_formate', 'Natri format', 'Sodium formate', 'Sodium Formate', ['preservative', 'ph_adjuster'], 'water', 0.05, 0.5, 'synthetic', notes='Phụ lục V/5: tối đa 0,5% tính theo axit formic. Dùng làm chất đệm và hỗ trợ bảo quản.'),
+    v13('ing_sodium_formate', 'Natri format', 'Sodium formate', 'Sodium Formate', ['preservative', 'ph_adjuster'], 'water', 0.05, 0.5, 'synthetic', notes='Phụ lục V/14: tối đa 0,5% tính theo axit formic. Dùng làm chất đệm và hỗ trợ bảo quản.'),
     v13('ing_potassium_salicylate', 'Kali salicylat', 'Potassium salicylate', 'Potassium Salicylate', ['preservative'], 'water', 0.1, 0.5, 'synthetic', notes='Chất bảo quản Phụ lục V/3: tối đa 0,5% tính theo axit salicylic; không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), dạng xịt, sản phẩm răng miệng.'),
     v13('ing_magnesium_salicylate', 'Magie salicylat', 'Magnesium salicylate', 'Magnesium Salicylate', ['preservative'], 'water', 0.1, 0.5, 'synthetic', notes='Chất bảo quản Phụ lục V/3: tối đa 0,5% tính theo axit salicylic; không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), dạng xịt, sản phẩm răng miệng.'),
     v13('ing_calcium_salicylate', 'Canxi salicylat', 'Calcium salicylate', 'Calcium Salicylate', ['preservative'], 'water', 0.1, 0.5, 'synthetic', notes='Chất bảo quản Phụ lục V/3: tối đa 0,5% tính theo axit salicylic; không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), dạng xịt, sản phẩm răng miệng.'),
     v13('ing_calcium_benzoate', 'Canxi benzoat', 'Calcium benzoate', 'Calcium Benzoate', ['preservative'], 'water', 0.2, 0.5, 'synthetic', notes='Chất bảo quản Phụ lục V/1a: tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%); chỉ hiệu quả ở pH ≤ 5,5.'),
     v13('ing_ammonium_benzoate', 'Amoni benzoat', 'Ammonium benzoate', 'Ammonium Benzoate', ['preservative'], 'water', 0.2, 0.5, 'synthetic', notes='Chất bảo quản Phụ lục V/1a: tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%); chỉ hiệu quả ở pH ≤ 5,5.'),
     v13('ing_magnesium_benzoate', 'Magie benzoat', 'Magnesium benzoate', 'Magnesium Benzoate', ['preservative'], 'water', 0.2, 0.5, 'synthetic', notes='Chất bảo quản Phụ lục V/1a: tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%); chỉ hiệu quả ở pH ≤ 5,5.'),
-    v13('ing_chloroxylenol', 'Chloroxylenol (PCMX)', 'Chloroxylenol', 'Chloroxylenol', ['preservative'], 'oil', 0.1, 0.5, 'synthetic', notes='Chất bảo quản, kháng khuẩn Phụ lục V/39: tối đa 0,5%. Hoà trong glycol hoặc pha dầu; có thể gây dị ứng tiếp xúc.'),
+    v13('ing_chloroxylenol', 'Chloroxylenol (PCMX)', 'Chloroxylenol', 'Chloroxylenol', ['preservative'], 'oil', 0.1, 0.5, 'synthetic', notes='Chất bảo quản, kháng khuẩn Phụ lục V/26: tối đa 0,5%. Hoà trong glycol hoặc pha dầu; có thể gây dị ứng tiếp xúc.'),
     v13('ing_hexamidine_diisethionate', 'Hexamidine diisethionat', 'Hexamidine diisethionate', 'Hexamidine Diisethionate', ['preservative', 'active'], 'water', 0.01, 0.1, 'synthetic', notes='Chất bảo quản, kháng khuẩn Phụ lục V/47: tối đa 0,1% (tính theo hexamidine); hay dùng cho da mụn, gàu.'),
     v13('ing_phenoxyisopropanol', 'Phenoxyisopropanol', 'Phenoxyisopropanol', 'Phenoxyisopropanol', ['preservative'], 'cool_down', 0.5, 1, 'synthetic', notes='Chất bảo quản Phụ lục V/43: tối đa 1%, chỉ sản phẩm rửa trôi.'),
     v13('ing_sodium_sulfite', 'Natri sulfit', 'Sodium sulfite', 'Sodium Sulfite', ['antioxidant', 'preservative'], 'water', 0.05, 0.3, 'synthetic', notes='Phụ lục V/9 (sulfit vô cơ): làm chất bảo quản tối đa 0,2% tính theo SO2 tự do (khoảng 0,4% natri sulfit). Chất chống oxy hoá, khử; mùi lưu huỳnh.'),
@@ -2523,12 +2523,11 @@ V36 = [
     v13('ing_ammonium_bisulfite', 'Amoni bisulfit', 'Ammonium bisulfite', 'Ammonium Bisulfite', ['antioxidant', 'preservative'], 'water', 0.05, 0.3, 'synthetic', notes='Phụ lục V/9 (sulfit vô cơ): làm chất bảo quản tối đa 0,2% tính theo SO2 tự do.'),
     v13('ing_tetrapotassium_etidronate', 'Tetrakali etidronat', 'Tetrapotassium etidronate', 'Tetrapotassium Etidronate', ['ph_adjuster'], 'water', 0.05, 0.2, 'synthetic', notes='Chất tạo phức cho xà phòng lỏng (chống ôi). Phụ lục III/53: xà phòng 0,2%, sản phẩm tóc 1,5% (tính theo axit etidronic).'),
     v13('ing_potassium_o_phenylphenate', 'Kali o-phenylphenat', 'Potassium o-phenylphenate', 'Potassium o-Phenylphenate', ['preservative'], 'water', 0.05, 0.15, 'synthetic', notes='Chất bảo quản phenol Phụ lục V/7: rửa trôi 0,2%, lưu trên da 0,15% (tính theo phenol).'),
-    v13('ing_chlorophene', 'Chlorophene', 'Chlorophene', 'Chlorophene', ['preservative'], 'oil', 0.05, 0.2, 'synthetic', notes='Chất bảo quản phenol Phụ lục V/40: tối đa 0,2%.'),
     v13('ing_dibromohexamidine_isethionate', 'Dibromohexamidine isethionat', 'Dibromohexamidine isethionate', 'Dibromohexamidine Isethionate', ['preservative', 'active'], 'water', 0.05, 0.1, 'synthetic', notes='Chất bảo quản, kháng khuẩn Phụ lục V/15: tối đa 0,1%.'),
     v13('ing_glutaral', 'Glutaral (glutaraldehyd)', 'Glutaral', 'Glutaral', ['preservative'], 'cool_down', 0.02, 0.1, 'synthetic', notes='Chất bảo quản Phụ lục V/48: tối đa 0,1%; không dùng trong bình xịt; trên 0,05% phải ghi "chứa glutaral".'),
     v13('ing_chloramine_t', 'Chloramine T', 'Chloramine T', 'Chloramine T', ['preservative'], 'water', 0.05, 0.2, 'synthetic', notes='Chất kháng khuẩn Phụ lục III/5: tối đa 0,2%.'),
 ]
-for _i, _s in zip(V36, [['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi']]):
+for _i, _s in zip(V36, [['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi']]):
     _i['source_ids'] = _s
 ingredients += V36
 ING.update({i["id"]: i for i in V36})
@@ -2587,9 +2586,6 @@ warnings += [
     w("wrn_i_potassium_o_phenylphenate", "ingredient", "ing_potassium_o_phenylphenate", "warning", "legal",
       "Kali o-phenylphenat: tối đa 0,2% với sản phẩm rửa trôi, 0,15% với sản phẩm lưu trên da (tính theo phenol).",
       ['src_eu_annex_v', 'src_asean_annex_vi']),
-    w("wrn_i_chlorophene", "ingredient", "ing_chlorophene", "warning", "legal",
-      "Chlorophene: tối đa 0,2%.",
-      ['src_eu_annex_v', 'src_asean_annex_vi']),
     w("wrn_i_dibromohexamidine_isethionate", "ingredient", "ing_dibromohexamidine_isethionate", "warning", "legal",
       "Dibromohexamidine isethionat: tối đa 0,1%.",
       ['src_eu_annex_v', 'src_asean_annex_vi']),
@@ -2600,6 +2596,136 @@ warnings += [
       "Chloramine T: tối đa 0,2%; có thể gây dị ứng hô hấp, tránh hít bột.",
       ['src_eu_annex_iii', 'src_asean_annex_vi']),
 ]
+# v3.7: chất chống mồ hôi nhôm-zirconi, nhóm benzalkonium và alkyl trimethyl ammonium, este benzoat, PHMB, chlorhexidine, quinine, chất lọc UV còn lại và một số chất khác (kèm giới hạn, cảnh báo).
+V37 = [
+    v13('ing_azg_tetra_gly', 'Nhôm zirconi tetrachlorohydrex gly', 'Aluminum zirconium tetrachlorohydrex gly', 'Aluminum Zirconium Tetrachlorohydrex Gly', ['active'], 'water', 10, 20, 'synthetic', notes='Hoạt chất chống mồ hôi mạnh nhất trong nhóm, dùng cho sáp lăn, lăn khô. Phụ lục III/50: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% tính theo phức khan và 5,4% tính theo zirconi; tỉ lệ Al:Zr 2–10; không dùng dạng xịt. Không bôi lên da bị kích ứng, tổn thương.'),
+    v13('ing_azg_tri_gly', 'Nhôm zirconi trichlorohydrex gly', 'Aluminum zirconium trichlorohydrex gly', 'Aluminum Zirconium Trichlorohydrex Gly', ['active'], 'water', 10, 20, 'synthetic', notes='Hoạt chất chống mồ hôi. Phụ lục III/50: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% tính theo phức khan và 5,4% tính theo zirconi; tỉ lệ Al:Zr 2–10; không dùng dạng xịt. Không bôi lên da bị kích ứng, tổn thương.'),
+    v13('ing_azg_octa_gly', 'Nhôm zirconi octachlorohydrex gly', 'Aluminum zirconium octachlorohydrex gly', 'Aluminum Zirconium Octachlorohydrex Gly', ['active'], 'water', 10, 20, 'synthetic', notes='Hoạt chất chống mồ hôi. Phụ lục III/50: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% tính theo phức khan và 5,4% tính theo zirconi; tỉ lệ Al:Zr 2–10; không dùng dạng xịt. Không bôi lên da bị kích ứng, tổn thương.'),
+    v13('ing_az_pentachlorohydrate', 'Nhôm zirconi pentachlorohydrat', 'Aluminum zirconium pentachlorohydrate', 'Aluminum Zirconium Pentachlorohydrate', ['active'], 'water', 10, 20, 'synthetic', notes='Hoạt chất chống mồ hôi dạng dung dịch, hợp lăn nước. Phụ lục III/50: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% tính theo phức khan và 5,4% tính theo zirconi; tỉ lệ Al:Zr 2–10; không dùng dạng xịt. Không bôi lên da bị kích ứng, tổn thương.'),
+    v13('ing_az_tetrachlorohydrate', 'Nhôm zirconi tetrachlorohydrat', 'Aluminum zirconium tetrachlorohydrate', 'Aluminum Zirconium Tetrachlorohydrate', ['active'], 'water', 10, 20, 'synthetic', notes='Hoạt chất chống mồ hôi. Phụ lục III/50: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% tính theo phức khan và 5,4% tính theo zirconi; tỉ lệ Al:Zr 2–10; không dùng dạng xịt. Không bôi lên da bị kích ứng, tổn thương.'),
+    v13('ing_az_octachlorohydrate', 'Nhôm zirconi octachlorohydrat', 'Aluminum zirconium octachlorohydrate', 'Aluminum Zirconium Octachlorohydrate', ['active'], 'water', 10, 20, 'synthetic', notes='Hoạt chất chống mồ hôi. Phụ lục III/50: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% tính theo phức khan và 5,4% tính theo zirconi; tỉ lệ Al:Zr 2–10; không dùng dạng xịt. Không bôi lên da bị kích ứng, tổn thương.'),
+    v13('ing_lauralkonium_chloride', 'Lauralkonium clorua', 'Lauralkonium chloride', 'Lauralkonium Chloride', ['preservative', 'conditioning'], 'water', 0.05, 0.1, 'synthetic', notes='Thành phần C12 của benzalkonium clorua, kháng khuẩn mạnh. Phụ lục V/54: chỉ làm chất bảo quản, tối đa 0,1% (tính theo benzalkonium clorua). Kích ứng mắt; không phối với chất hoạt động bề mặt anion.'),
+    v13('ing_myristalkonium_chloride', 'Myristalkonium clorua', 'Myristalkonium chloride', 'Myristalkonium Chloride', ['preservative', 'conditioning'], 'water', 0.05, 0.1, 'synthetic', notes='Thành phần C14 của benzalkonium clorua. Phụ lục V/54: chỉ làm chất bảo quản, tối đa 0,1% (tính theo benzalkonium clorua). Kích ứng mắt; không phối với chất hoạt động bề mặt anion.'),
+    v13('ing_cocoalkonium_chloride', 'Cocoalkonium clorua', 'Cocoalkonium chloride', 'Cocoalkonium Chloride', ['preservative', 'conditioning'], 'water', 0.05, 0.1, 'plant_derived_modified', notes='Benzalkonium mạch dừa. Nhóm benzalkonium: làm chất bảo quản tối đa 0,1% (Phụ lục V/54); dầu gội, dầu xả rửa trôi đến 3% (Phụ lục III/65). Kích ứng mắt; không phối với chất hoạt động bề mặt anion.'),
+    v13('ing_cetalkonium_chloride', 'Cetalkonium clorua', 'Cetalkonium chloride', 'Cetalkonium Chloride', ['preservative', 'conditioning'], 'water', 0.05, 0.1, 'synthetic', notes='Thành phần C16 của benzalkonium clorua, dùng trong gel bôi miệng, nhỏ mắt. Nhóm benzalkonium: làm chất bảo quản tối đa 0,1% (Phụ lục V/54); dầu gội, dầu xả rửa trôi đến 3% (Phụ lục III/65). Kích ứng mắt; không phối với chất hoạt động bề mặt anion.'),
+    v13('ing_cetrimonium_bromide', 'Cetrimonium bromua (CTAB)', 'Cetrimonium bromide', 'Cetrimonium Bromide', ['conditioning', 'preservative'], 'water', 0.1, 2, 'synthetic', notes='Chất dưỡng tóc cation, kháng khuẩn. Nhóm alkyl trimethyl ammonium (Phụ lục V/44): làm chất bảo quản tối đa 0,1%; mức cao hơn chỉ cho mục đích dưỡng tóc, chống tĩnh điện. Kích ứng mắt; không phối với chất hoạt động bề mặt anion.'),
+    v13('ing_laurtrimonium_chloride', 'Laurtrimonium clorua', 'Laurtrimonium chloride', 'Laurtrimonium Chloride', ['conditioning', 'preservative'], 'water', 0.1, 2, 'synthetic', notes='Chất dưỡng, chống tĩnh điện mạch ngắn, dễ tan nước. Nhóm alkyl trimethyl ammonium (Phụ lục V/44): làm chất bảo quản tối đa 0,1%; mức cao hơn chỉ cho mục đích dưỡng tóc, chống tĩnh điện. Kích ứng mắt; không phối với chất hoạt động bề mặt anion.'),
+    v13('ing_cocotrimonium_chloride', 'Cocotrimonium clorua', 'Cocotrimonium chloride', 'Cocotrimonium Chloride', ['conditioning', 'preservative'], 'water', 0.1, 2, 'plant_derived_modified', notes='Chất dưỡng tóc cation mạch dừa. Nhóm alkyl trimethyl ammonium (Phụ lục V/44): làm chất bảo quản tối đa 0,1%; mức cao hơn chỉ cho mục đích dưỡng tóc, chống tĩnh điện. Kích ứng mắt; không phối với chất hoạt động bề mặt anion.'),
+    v13('ing_ceteartrimonium_chloride', 'Ceteartrimonium clorua', 'Ceteartrimonium chloride', 'Ceteartrimonium Chloride', ['conditioning', 'preservative'], 'water', 0.5, 2, 'synthetic', notes='Chất dưỡng tóc cation mạch C16–18. Nhóm alkyl trimethyl ammonium (Phụ lục V/44): làm chất bảo quản tối đa 0,1%; mức cao hơn chỉ cho mục đích dưỡng tóc, chống tĩnh điện. Kích ứng mắt; không phối với chất hoạt động bề mặt anion.'),
+    v13('ing_soytrimonium_chloride', 'Soytrimonium clorua', 'Soytrimonium chloride', 'Soytrimonium Chloride', ['conditioning'], 'oil', 0.5, 2, 'plant_derived_modified', notes='Chất dưỡng tóc cation mạch đậu nành. Nhóm alkyl trimethyl ammonium (Phụ lục V/44): làm chất bảo quản tối đa 0,1%; mức cao hơn chỉ cho mục đích dưỡng tóc, chống tĩnh điện. Kích ứng mắt; không phối với chất hoạt động bề mặt anion.'),
+    v13('ing_hydrogenated_palmtrimonium_chloride', 'Hydrogenated palmtrimonium clorua', 'Hydrogenated palmtrimonium chloride', 'Hydrogenated Palmtrimonium Chloride', ['conditioning'], 'oil', 0.5, 2, 'plant_derived_modified', notes='Chất dưỡng tóc cation mạch cọ hydro hoá. Nhóm alkyl trimethyl ammonium (Phụ lục V/44): làm chất bảo quản tối đa 0,1%; mức cao hơn chỉ cho mục đích dưỡng tóc, chống tĩnh điện. Kích ứng mắt; không phối với chất hoạt động bề mặt anion.'),
+    v13('ing_methyl_benzoate', 'Methyl benzoat', 'Methyl benzoate', 'Methyl Benzoate', ['fragrance', 'solvent'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Mùi thơm hoa (ylang); dung môi. Este benzoat (Phụ lục V/1a): khi dùng để bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%).'),
+    v13('ing_ethyl_benzoate', 'Ethyl benzoat', 'Ethyl benzoate', 'Ethyl Benzoate', ['fragrance', 'solvent'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Mùi trái cây; dung môi. Este benzoat (Phụ lục V/1a): khi dùng để bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%).'),
+    v13('ing_propyl_benzoate', 'Propyl benzoat', 'Propyl benzoate', 'Propyl Benzoate', ['emollient', 'solvent'], 'oil', 0.1, 0.5, 'synthetic', notes='Este nhẹ làm dung môi, làm mềm. Este benzoat (Phụ lục V/1a): khi dùng để bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%).'),
+    v13('ing_isopropyl_benzoate', 'Isopropyl benzoat', 'Isopropyl benzoate', 'Isopropyl Benzoate', ['emollient', 'solvent'], 'oil', 0.1, 0.5, 'synthetic', notes='Este nhẹ làm dung môi, làm mềm. Este benzoat (Phụ lục V/1a): khi dùng để bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%).'),
+    v13('ing_butyl_benzoate', 'Butyl benzoat', 'Butyl benzoate', 'Butyl Benzoate', ['emollient', 'solvent'], 'oil', 0.1, 0.5, 'synthetic', notes='Este làm dung môi cho chất lọc UV, làm mềm. Este benzoat (Phụ lục V/1a): khi dùng để bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%).'),
+    v13('ing_isobutyl_benzoate', 'Isobutyl benzoat', 'Isobutyl benzoate', 'Isobutyl Benzoate', ['emollient', 'solvent'], 'oil', 0.1, 0.5, 'synthetic', notes='Este làm dung môi, làm mềm. Este benzoat (Phụ lục V/1a): khi dùng để bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%).'),
+    v13('ing_phenyl_benzoate', 'Phenyl benzoat', 'Phenyl benzoate', 'Phenyl Benzoate', ['solvent'], 'oil', 0.1, 0.5, 'synthetic', notes='Este rắn dùng làm chất hoá dẻo, dung môi. Este benzoat (Phụ lục V/1a): khi dùng để bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%).'),
+    v13('ing_phmb', 'PHMB (polyaminopropyl biguanide)', 'Polyaminopropyl biguanide', 'Polyaminopropyl Biguanide', ['preservative'], 'cool_down', 0.05, 0.1, 'synthetic', notes='Chất bảo quản phổ rộng Phụ lục V/28: tối đa 0,1%; không dùng cho sản phẩm có thể hít vào phổi (xịt). Kỵ chất hoạt động bề mặt anion.'),
+    v13('ing_chlorhexidine', 'Chlorhexidine (dạng base)', 'Chlorhexidine', 'Chlorhexidine', ['preservative', 'active'], 'water', 0.05, 0.3, 'synthetic', notes='Chất kháng khuẩn Phụ lục V/42: tối đa 0,3% tính theo chlorhexidine. Kỵ chất hoạt động bề mặt anion.'),
+    v13('ing_chlorhexidine_dihydrochloride', 'Chlorhexidine dihydroclorua', 'Chlorhexidine dihydrochloride', 'Chlorhexidine Dihydrochloride', ['preservative', 'active'], 'water', 0.05, 0.3, 'synthetic', notes='Chất kháng khuẩn Phụ lục V/42: tối đa 0,3% tính theo chlorhexidine. Ít tan trong nước hơn dạng digluconat.'),
+    v13('ing_zinc_sulfate', 'Kẽm sulfat', 'Zinc sulfate', 'Zinc Sulfate', ['active'], 'water', 0.1, 1, 'mineral', notes='Se khít, kháng khuẩn; dùng trong nước hoa hồng da dầu, kem đánh răng. Phụ lục III/24: tối đa 1% tính theo kẽm.'),
+    v13('ing_quinine', 'Quinin (vỏ canh-ki-na)', 'Quinine', 'Quinine', ['active'], 'cool_down', 0.1, 0.5, 'plant', notes='Dưỡng tóc truyền thống. Phụ lục III/21: sản phẩm tóc rửa trôi 0,5%, lưu trên tóc 0,2% (tính theo quinin base).'),
+    v13('ing_diaminopyrimidine_oxide', 'Diaminopyrimidine oxide', 'Diaminopyrimidine oxide', 'Diaminopyrimidine Oxide', ['active'], 'cool_down', 0.5, 1.5, 'synthetic', notes='Hoạt chất dưỡng da đầu, hỗ trợ chân tóc (gần với minoxidil nhưng không phải thuốc). Phụ lục III: chỉ sản phẩm tóc, tối đa 1,5%.'),
+    v13('ing_benzophenone_5', 'Benzophenone-5 (natri sulisobenzone)', 'Benzophenone-5', 'Benzophenone-5', ['active'], 'water', 0.1, 5, 'synthetic', notes='Chất hấp thụ UV tan nước, chủ yếu chống phai màu sản phẩm. Phụ lục VI/22: tối đa 5% tính theo axit.'),
+    v13('ing_camphor_benzalkonium_methosulfate', 'Camphor benzalkonium methosulfat (lọc UVB)', 'Camphor benzalkonium methosulfate', 'Camphor Benzalkonium Methosulfate', ['active'], 'water', 1, 6, 'synthetic', notes='Chất lọc UVB cation tan nước. Phụ lục VI/2: tối đa 6%.'),
+    v13('ing_calcium_hydroxide', 'Canxi hydroxit (vôi tôi)', 'Calcium hydroxide', 'Calcium Hydroxide', ['ph_adjuster'], 'water', 0.01, 1, 'mineral', notes='Kiềm mạnh. Phụ lục III/15c: thuốc duỗi tóc hai thành phần tối đa 7%; kem tẩy lông pH ≤ 12,7; mục đích khác chỉ để chỉnh pH.'),
+    v13('ing_chlorophyllin_copper', 'Phức đồng chlorophyllin', 'Chlorophyllin-copper complex', 'Chlorophyllin-Copper Complex', ['antioxidant'], 'water', 0.01, 0.5, 'plant_derived_modified', notes='Chất màu xanh lá (CI 75810, Phụ lục IV) tan nước; khử mùi, chống oxy hoá.'),
+    v13('ing_tin_oxide', 'Thiếc oxit', 'Tin oxide', 'Tin Oxide', ['thickener'], 'solid', 0.1, 1, 'mineral', notes='Lớp phủ khoáng trong bột ánh ngọc trai (giúp TiO2 bám đều trên mica); thường có sẵn trong nguyên liệu nhũ.'),
+    v13('ing_lysine', 'Lysine', 'Lysine', 'Lysine', ['humectant'], 'water', 0.1, 2, 'fermented', notes='Axit amin thiết yếu: giữ ẩm, thành phần NMF; đệm pH kiềm nhẹ.'),
+    v13('ing_oat_meal_extract', 'Chiết xuất bột yến mạch', 'Oat meal extract', 'Avena Sativa Meal Extract', ['botanical_extract'], 'cool_down', 0.5, 5, 'plant', notes='Làm dịu da ngứa, kích ứng; giàu beta-glucan.', allergens=['gluten']),
+    v13('ing_sodium_silicate', 'Natri silicat (thuỷ tinh lỏng)', 'Sodium silicate', 'Sodium Silicate', ['ph_adjuster'], 'water', 0.1, 1, 'mineral', notes='Đệm kiềm, chống ăn mòn; dùng trong xà phòng, bột giặt. Dung dịch đặc ăn da.'),
+    v13('ing_denatonium_benzoate', 'Denatonium benzoat (chất đắng)', 'Denatonium benzoate', 'Denatonium Benzoate', ['solvent'], 'water', 0.0005, 0.005, 'synthetic', notes='Chất đắng nhất được biết, dùng biến tính cồn và chống trẻ em nuốt; thường có sẵn trong cồn biến tính.'),
+    v13('ing_bis_aminopropyl_diglycol_dimaleate', 'Bis-aminopropyl diglycol dimaleat (bảo vệ liên kết tóc)', 'Bis-aminopropyl diglycol dimaleate', 'Bis-Aminopropyl Diglycol Dimaleate', ['conditioning'], 'cool_down', 0.5, 3, 'synthetic', notes='Nối lại liên kết disulfide bị đứt khi tẩy, uốn; dùng trong sản phẩm phục hồi tóc.'),
+]
+for _i, _s in zip(V37, [['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii'], ['src_cosing', 'src_eu_annex_vi'], ['src_cosing', 'src_eu_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing']]):
+    _i['source_ids'] = _s
+ingredients += V37
+ING.update({i["id"]: i for i in V37})
+warnings += [
+    w("wrn_i_azg_tetra_gly", "ingredient", "ing_azg_tetra_gly", "warning", "legal",
+      "Nhôm zirconi tetrachlorohydrex gly: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% (phức khan), zirconi 5,4%; không dạng xịt, không bôi lên da bị kích ứng hoặc tổn thương.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_azg_tri_gly", "ingredient", "ing_azg_tri_gly", "warning", "legal",
+      "Nhôm zirconi trichlorohydrex gly: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% (phức khan), zirconi 5,4%; không dạng xịt, không bôi lên da bị kích ứng hoặc tổn thương.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_azg_octa_gly", "ingredient", "ing_azg_octa_gly", "warning", "legal",
+      "Nhôm zirconi octachlorohydrex gly: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% (phức khan), zirconi 5,4%; không dạng xịt, không bôi lên da bị kích ứng hoặc tổn thương.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_az_pentachlorohydrate", "ingredient", "ing_az_pentachlorohydrate", "warning", "legal",
+      "Nhôm zirconi pentachlorohydrat: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% (phức khan), zirconi 5,4%; không dạng xịt, không bôi lên da bị kích ứng hoặc tổn thương.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_az_tetrachlorohydrate", "ingredient", "ing_az_tetrachlorohydrate", "warning", "legal",
+      "Nhôm zirconi tetrachlorohydrat: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% (phức khan), zirconi 5,4%; không dạng xịt, không bôi lên da bị kích ứng hoặc tổn thương.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_az_octachlorohydrate", "ingredient", "ing_az_octachlorohydrate", "warning", "legal",
+      "Nhôm zirconi octachlorohydrat: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% (phức khan), zirconi 5,4%; không dạng xịt, không bôi lên da bị kích ứng hoặc tổn thương.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_lauralkonium_chloride", "ingredient", "ing_lauralkonium_chloride", "warning", "legal",
+      "Lauralkonium clorua: chỉ làm chất bảo quản, tối đa 0,1% (tính theo benzalkonium clorua). Kích ứng mắt mạnh; không phối với chất hoạt động bề mặt anion.",
+      ['src_eu_annex_v', 'src_asean_annex_vi']),
+    w("wrn_i_myristalkonium_chloride", "ingredient", "ing_myristalkonium_chloride", "warning", "legal",
+      "Myristalkonium clorua: chỉ làm chất bảo quản, tối đa 0,1% (tính theo benzalkonium clorua). Kích ứng mắt mạnh; không phối với chất hoạt động bề mặt anion.",
+      ['src_eu_annex_v', 'src_asean_annex_vi']),
+    w("wrn_i_cocoalkonium_chloride", "ingredient", "ing_cocoalkonium_chloride", "warning", "dosage",
+      "Cocoalkonium clorua: làm chất bảo quản tối đa 0,1%; dầu gội, dầu xả rửa trôi tối đa 3%. Kích ứng mắt mạnh; không phối với chất hoạt động bề mặt anion.",
+      ['src_eu_annex_v', 'src_eu_annex_iii']),
+    w("wrn_i_cetalkonium_chloride", "ingredient", "ing_cetalkonium_chloride", "warning", "dosage",
+      "Cetalkonium clorua: làm chất bảo quản tối đa 0,1%; dầu gội, dầu xả rửa trôi tối đa 3%. Kích ứng mắt mạnh; không phối với chất hoạt động bề mặt anion.",
+      ['src_eu_annex_v', 'src_eu_annex_iii']),
+    w("wrn_i_methyl_benzoate", "ingredient", "ing_methyl_benzoate", "info", "legal",
+      "Methyl benzoat: khi dùng làm chất bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%), cộng dồn với các benzoat khác.",
+      ['src_eu_annex_v', 'src_asean_annex_vi']),
+    w("wrn_i_ethyl_benzoate", "ingredient", "ing_ethyl_benzoate", "info", "legal",
+      "Ethyl benzoat: khi dùng làm chất bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%), cộng dồn với các benzoat khác.",
+      ['src_eu_annex_v', 'src_asean_annex_vi']),
+    w("wrn_i_propyl_benzoate", "ingredient", "ing_propyl_benzoate", "info", "legal",
+      "Propyl benzoat: khi dùng làm chất bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%), cộng dồn với các benzoat khác.",
+      ['src_eu_annex_v', 'src_asean_annex_vi']),
+    w("wrn_i_isopropyl_benzoate", "ingredient", "ing_isopropyl_benzoate", "info", "legal",
+      "Isopropyl benzoat: khi dùng làm chất bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%), cộng dồn với các benzoat khác.",
+      ['src_eu_annex_v', 'src_asean_annex_vi']),
+    w("wrn_i_butyl_benzoate", "ingredient", "ing_butyl_benzoate", "info", "legal",
+      "Butyl benzoat: khi dùng làm chất bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%), cộng dồn với các benzoat khác.",
+      ['src_eu_annex_v', 'src_asean_annex_vi']),
+    w("wrn_i_isobutyl_benzoate", "ingredient", "ing_isobutyl_benzoate", "info", "legal",
+      "Isobutyl benzoat: khi dùng làm chất bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%), cộng dồn với các benzoat khác.",
+      ['src_eu_annex_v', 'src_asean_annex_vi']),
+    w("wrn_i_phenyl_benzoate", "ingredient", "ing_phenyl_benzoate", "info", "legal",
+      "Phenyl benzoat: khi dùng làm chất bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%), cộng dồn với các benzoat khác.",
+      ['src_eu_annex_v', 'src_asean_annex_vi']),
+    w("wrn_i_phmb", "ingredient", "ing_phmb", "warning", "legal",
+      "PHMB: tối đa 0,1%; không dùng cho sản phẩm dạng xịt có thể hít vào phổi.",
+      ['src_eu_annex_v', 'src_asean_annex_vi']),
+    w("wrn_i_chlorhexidine", "ingredient", "ing_chlorhexidine", "warning", "legal",
+      "Chlorhexidine: tối đa 0,3%; tránh mắt, tai giữa.",
+      ['src_eu_annex_v', 'src_asean_annex_vi']),
+    w("wrn_i_chlorhexidine_dihydrochloride", "ingredient", "ing_chlorhexidine_dihydrochloride", "warning", "legal",
+      "Chlorhexidine dihydroclorua: tối đa 0,3% tính theo chlorhexidine (khoảng 0,34%); tránh mắt, tai giữa.",
+      ['src_eu_annex_v', 'src_asean_annex_vi']),
+    w("wrn_i_zinc_sulfate", "ingredient", "ing_zinc_sulfate", "warning", "legal",
+      "Kẽm sulfat: tối đa 1% tính theo kẽm (khoảng 2,5% dạng khan, 4,4% dạng heptahydrat).",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_quinine", "ingredient", "ing_quinine", "warning", "legal",
+      "Quinin: chỉ dùng cho sản phẩm tóc, rửa trôi tối đa 0,5%, lưu trên tóc 0,2% (tính theo quinin base); có thể gây dị ứng.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_diaminopyrimidine_oxide", "ingredient", "ing_diaminopyrimidine_oxide", "warning", "legal",
+      "Diaminopyrimidine oxide: chỉ dùng cho sản phẩm tóc, tối đa 1,5%.",
+      ['src_eu_annex_iii']),
+    w("wrn_i_benzophenone_5", "ingredient", "ing_benzophenone_5", "danger", "usage",
+      "Benzophenone-5: chất lọc UV theo Phụ lục VI EU (tối đa 5% tính theo axit). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+      ['src_eu_annex_vi']),
+    w("wrn_i_camphor_benzalkonium_methosulfate", "ingredient", "ing_camphor_benzalkonium_methosulfate", "danger", "usage",
+      "Camphor benzalkonium methosulfat: chất lọc UV theo Phụ lục VI EU (tối đa 6%). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+      ['src_eu_annex_vi']),
+    w("wrn_i_calcium_hydroxide", "ingredient", "ing_calcium_hydroxide", "warning", "handling",
+      "Canxi hydroxit: kiềm mạnh gây bỏng da, mắt; đeo găng và kính. Chỉ dùng chỉnh pH, hoặc trong thuốc duỗi tóc hai thành phần tối đa 7%.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_sodium_silicate", "ingredient", "ing_sodium_silicate", "warning", "handling",
+      "Natri silicat: dung dịch đặc có tính kiềm, ăn da; đeo găng và kính khi pha.",
+      ['src_opencosmetic_editorial']),
+]
+
 
 
 
@@ -2810,7 +2936,7 @@ for jur, src, pre in (("EU", "src_eu_annex_v", "Annex V"), ("ASEAN", "src_asean_
         ("ing_sodium_undecylenate", "18", "all", 0.2, 184.28 / 206.26, None),
         ("ing_potassium_undecylenate", "18", "all", 0.2, 184.28 / 222.37, None),
         ("ing_calcium_undecylenate", "18", "all", 0.2, 2 * 184.28 / 406.62, None),
-        ("ing_sodium_formate", "5", "all", 0.5, 46.03 / 68.01, "Tính theo axit formic."),
+        ("ing_sodium_formate", "14", "all", 0.5, 46.03 / 68.01, "Tính theo axit formic."),
         ("ing_potassium_salicylate", "3", "all", 0.5, 138.12 / 176.21, _sa),
         ("ing_magnesium_salicylate", "3", "all", 0.5, 2 * 138.12 / 298.53, _sa),
         ("ing_calcium_salicylate", "3", "all", 0.5, 2 * 138.12 / 314.31, _sa),
@@ -2820,7 +2946,7 @@ for jur, src, pre in (("EU", "src_eu_annex_v", "Annex V"), ("ASEAN", "src_asean_
         ("ing_calcium_benzoate", "1a", "rinse_off", 2.5, 2 * 122.12 / 282.31, "Cộng dồn với các benzoat khác."),
         ("ing_ammonium_benzoate", "1a", "rinse_off", 2.5, 122.12 / 139.15, "Cộng dồn với các benzoat khác."),
         ("ing_magnesium_benzoate", "1a", "rinse_off", 2.5, 2 * 122.12 / 266.53, "Cộng dồn với các benzoat khác."),
-        ("ing_chloroxylenol", "39", "all", 0.5, 1.0, None),
+        ("ing_chloroxylenol", "26", "all", 0.5, 1.0, None),
         ("ing_hexamidine_diisethionate", "47", "all", 0.1, 354.46 / 622.75, "Tính theo hexamidine."),
         ("ing_phenoxyisopropanol", "43", "rinse_off", 1.0, 1.0, "Chỉ sản phẩm rửa trôi."),
         ("ing_sodium_sulfite", "9", "all", 0.2, 64.07 / 126.04, "Tính theo SO2 tự do."),
@@ -2877,7 +3003,7 @@ for jur, src, pre, src3, pre3 in (("EU", "src_eu_annex_v", "Annex V", "src_eu_an
         _lim("lim_o_phenylphenol_leave" + sfx, "ing_o_phenylphenol", jur, r("7"), "leave_on", 0.15, src, cond="Tính theo phenol.", note=note),
         _lim("lim_4_hydroxybenzoic_acid" + sfx, "ing_4_hydroxybenzoic_acid", jur, r("12"), "all", 0.4, src, cond="Một chất; tổng các paraben 0,8% (tính theo axit).", note=note),
     ]
-# v3.6: muối kẽm (Phụ lục III/24), stearalkonium clorua (III/65, V/54), sulfit, o-phenylphenat, chlorophene, dibromohexamidine, glutaral (Phụ lục V), etidronat (III/53), chloramine T (III/5); ASEAN cùng mức.
+# v3.6: muối kẽm (Phụ lục III/24), stearalkonium clorua (III/65, V/54), sulfit, o-phenylphenat, dibromohexamidine, glutaral (Phụ lục V), etidronat (III/53), chloramine T (III/5); ASEAN cùng mức.
 for jur, src, pre, src3, pre3 in (("EU", "src_eu_annex_v", "Annex V", "src_eu_annex_iii", "Annex III"),
                                   ("ASEAN", "src_asean_annex_vi", "Annex VI", "src_asean_annex_vi", "Annex III")):
     sfx = "" if jur == "EU" else "_asean"
@@ -2902,10 +3028,47 @@ for jur, src, pre, src3, pre3 in (("EU", "src_eu_annex_v", "Annex V", "src_eu_an
              cond="Sản phẩm tóc 1,5%; xà phòng 0,2% (tính theo axit etidronic).", note=note),
         _lim("lim_potassium_o_phenylphenate_rinse" + sfx, "ing_potassium_o_phenylphenate", jur, r("7"), "rinse_off", 0.2, src, "as_acid", round(170.21 / 208.30, 3), cond="Tính theo phenol.", note=note),
         _lim("lim_potassium_o_phenylphenate_leave" + sfx, "ing_potassium_o_phenylphenate", jur, r("7"), "leave_on", 0.15, src, "as_acid", round(170.21 / 208.30, 3), cond="Tính theo phenol.", note=note),
-        _lim("lim_chlorophene" + sfx, "ing_chlorophene", jur, r("40"), "all", 0.2, src, note=note),
         _lim("lim_dibromohexamidine" + sfx, "ing_dibromohexamidine_isethionate", jur, r("15"), "all", 0.1, src, note=note),
         _lim("lim_glutaral" + sfx, "ing_glutaral", jur, r("48"), "all", 0.1, src, cond="Không dùng trong bình xịt; trên 0,05% ghi \"chứa glutaral\".", note=note),
         _lim("lim_chloramine_t" + sfx, "ing_chloramine_t", jur, r3("5"), "all", 0.2, src3, note=note),
+    ]
+# v3.7: nhôm-zirconi (III/50), nhóm benzalkonium (V/54, III/65), este benzoat (V/1a), PHMB (V/28), chlorhexidine (V/42), kẽm sulfat (III/24), quinine (III/21), canxi hydroxit (III/15d); ASEAN cùng mức. Diaminopyrimidine oxide (III/93) và chất lọc UV (VI) chỉ EU. Chlorophene đã ở Phụ lục II nên không đưa vào thư viện.
+regulatory_limits += [
+    _lim("lim_diaminopyrimidine_oxide", "ing_diaminopyrimidine_oxide", "EU", "Annex III/93", "all", 1.5, "src_eu_annex_iii", cond="Chỉ sản phẩm tóc."),
+    _lim("lim_benzophenone_5", "ing_benzophenone_5", "EU", "Annex VI/22", "all", 5.0, "src_eu_annex_vi", "as_acid", round(308.31 / 330.29, 3), cond="Tính theo axit (benzophenone-4)."),
+    _lim("lim_camphor_benzalkonium_methosulfate", "ing_camphor_benzalkonium_methosulfate", "EU", "Annex VI/2", "all", 6.0, "src_eu_annex_vi"),
+]
+for jur, src, pre, src3, pre3 in (("EU", "src_eu_annex_v", "Annex V", "src_eu_annex_iii", "Annex III"),
+                                  ("ASEAN", "src_asean_annex_vi", "Annex VI", "src_asean_annex_vi", "Annex III")):
+    sfx = "" if jur == "EU" else "_asean"
+    note = None if jur == "EU" else ASEAN_NOTE
+    r = (lambda n: pre + "/" + n) if jur == "EU" else (lambda n: pre)
+    r3 = (lambda n: pre3 + "/" + n) if jur == "EU" else (lambda n: pre3)
+    _az = "Chỉ sản phẩm chống mồ hôi, không dạng xịt; tính theo phức khan; zirconi tối đa 5,4%."
+    for _id in ("ing_azg_tetra_gly", "ing_azg_tri_gly", "ing_azg_octa_gly", "ing_az_pentachlorohydrate", "ing_az_tetrachlorohydrate", "ing_az_octachlorohydrate"):
+        regulatory_limits.append(_lim("lim_" + _id[4:] + sfx, _id, jur, r3("50"), "leave_on", 20.0, src3, cond=_az, note=note))
+    for _id in ("ing_lauralkonium_chloride", "ing_myristalkonium_chloride"):
+        regulatory_limits.append(_lim("lim_" + _id[4:] + sfx, _id, jur, r("54"), "all", 0.1, src, cond="Chỉ làm chất bảo quản; tính theo benzalkonium clorua (không thuộc Phụ lục III/65).", note=note))
+    for _id in ("ing_cocoalkonium_chloride", "ing_cetalkonium_chloride"):
+        regulatory_limits += [
+            _lim("lim_" + _id[4:] + "_leave" + sfx, _id, jur, r("54"), "leave_on", 0.1, src, cond="Làm chất bảo quản; tính theo benzalkonium clorua.", note=note),
+            _lim("lim_" + _id[4:] + "_rinse" + sfx, _id, jur, r("54") if jur == "ASEAN" else "Annex III/65", "rinse_off", 3.0,
+                 src if jur == "ASEAN" else "src_eu_annex_iii", cond="Dầu gội, dầu xả rửa trôi; sản phẩm rửa trôi khác 0,1%.", note=note),
+        ]
+    for _id, _mw in (("ing_methyl_benzoate", 136.15), ("ing_ethyl_benzoate", 150.17), ("ing_propyl_benzoate", 164.20), ("ing_isopropyl_benzoate", 164.20),
+                     ("ing_butyl_benzoate", 178.23), ("ing_isobutyl_benzoate", 178.23), ("ing_phenyl_benzoate", 198.22)):
+        regulatory_limits += [
+            _lim("lim_" + _id[4:] + "_leave" + sfx, _id, jur, r("1a"), "leave_on", 0.5, src, "as_acid", round(122.12 / _mw, 3), cond="Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.", note=note),
+            _lim("lim_" + _id[4:] + "_rinse" + sfx, _id, jur, r("1a"), "rinse_off", 2.5, src, "as_acid", round(122.12 / _mw, 3), cond="Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.", note=note),
+        ]
+    regulatory_limits += [
+        _lim("lim_phmb" + sfx, "ing_phmb", jur, r("28"), "all", 0.1, src, cond="Không dùng cho sản phẩm có thể hít vào phổi.", note=note),
+        _lim("lim_chlorhexidine_base" + sfx, "ing_chlorhexidine", jur, r("42"), "all", 0.3, src, note=note),
+        _lim("lim_chlorhexidine_dihydrochloride" + sfx, "ing_chlorhexidine_dihydrochloride", jur, r("42"), "all", 0.3, src, "as_acid", round(505.45 / 578.37, 3), cond="Tính theo chlorhexidine.", note=note),
+        _lim("lim_zinc_sulfate" + sfx, "ing_zinc_sulfate", jur, r3("24"), "all", 1.0, src3, "as_acid", round(65.38 / 161.47, 3), cond="Tính theo kẽm (dạng khan).", note=note),
+        _lim("lim_quinine_rinse" + sfx, "ing_quinine", jur, r3("21"), "rinse_off", 0.5, src3, cond="Sản phẩm tóc rửa trôi; tính theo quinin base.", note=note),
+        _lim("lim_quinine_leave" + sfx, "ing_quinine", jur, r3("21"), "leave_on", 0.2, src3, cond="Sản phẩm lưu trên tóc; tính theo quinin base.", note=note),
+        _lim("lim_calcium_hydroxide" + sfx, "ing_calcium_hydroxide", jur, r3("15c"), "all", 7.0, src3, cond="Thuốc duỗi tóc hai thành phần; sản phẩm khác chỉ để chỉnh pH (kem tẩy lông pH ≤ 12,7).", note=note),
     ]
 CHECKED_JURISDICTIONS = ("EU", "ASEAN")
 
@@ -2940,6 +3103,7 @@ ORIGIN.update({i['id']: i.pop('_origin') for i in V33})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V34})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V35})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V36})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V37})
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"

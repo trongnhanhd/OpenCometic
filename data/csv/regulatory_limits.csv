@@ -127,7 +127,7 @@ lim_undecylenic_acid,ing_undecylenic_acid,EU,Annex V/18,all,0.2,as_is,1.0,,src_e
 lim_sodium_undecylenate,ing_sodium_undecylenate,EU,Annex V/18,all,0.2,as_acid,0.893,,src_eu_annex_v,
 lim_potassium_undecylenate,ing_potassium_undecylenate,EU,Annex V/18,all,0.2,as_acid,0.829,,src_eu_annex_v,
 lim_calcium_undecylenate,ing_calcium_undecylenate,EU,Annex V/18,all,0.2,as_acid,0.906,,src_eu_annex_v,
-lim_sodium_formate,ing_sodium_formate,EU,Annex V/5,all,0.5,as_acid,0.677,Tính theo axit formic.,src_eu_annex_v,
+lim_sodium_formate,ing_sodium_formate,EU,Annex V/14,all,0.5,as_acid,0.677,Tính theo axit formic.,src_eu_annex_v,
 lim_potassium_salicylate,ing_potassium_salicylate,EU,Annex V/3,all,0.5,as_acid,0.784,"Không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.",src_eu_annex_v,
 lim_magnesium_salicylate,ing_magnesium_salicylate,EU,Annex V/3,all,0.5,as_acid,0.925,"Không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.",src_eu_annex_v,
 lim_calcium_salicylate,ing_calcium_salicylate,EU,Annex V/3,all,0.5,as_acid,0.879,"Không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.",src_eu_annex_v,
@@ -137,7 +137,7 @@ lim_magnesium_benzoate_leave,ing_magnesium_benzoate,EU,Annex V/1a,leave_on,0.5,a
 lim_calcium_benzoate_rinse,ing_calcium_benzoate,EU,Annex V/1a,rinse_off,2.5,as_acid,0.865,Cộng dồn với các benzoat khác.,src_eu_annex_v,
 lim_ammonium_benzoate_rinse,ing_ammonium_benzoate,EU,Annex V/1a,rinse_off,2.5,as_acid,0.878,Cộng dồn với các benzoat khác.,src_eu_annex_v,
 lim_magnesium_benzoate_rinse,ing_magnesium_benzoate,EU,Annex V/1a,rinse_off,2.5,as_acid,0.916,Cộng dồn với các benzoat khác.,src_eu_annex_v,
-lim_chloroxylenol,ing_chloroxylenol,EU,Annex V/39,all,0.5,as_is,1.0,,src_eu_annex_v,
+lim_chloroxylenol,ing_chloroxylenol,EU,Annex V/26,all,0.5,as_is,1.0,,src_eu_annex_v,
 lim_hexamidine_diisethionate,ing_hexamidine_diisethionate,EU,Annex V/47,all,0.1,as_acid,0.569,Tính theo hexamidine.,src_eu_annex_v,
 lim_phenoxyisopropanol,ing_phenoxyisopropanol,EU,Annex V/43,rinse_off,1.0,as_is,1.0,Chỉ sản phẩm rửa trôi.,src_eu_annex_v,
 lim_sodium_sulfite,ing_sodium_sulfite,EU,Annex V/9,all,0.2,as_acid,0.508,Tính theo SO2 tự do.,src_eu_annex_v,
@@ -231,7 +231,6 @@ lim_ammonium_bisulfite,ing_ammonium_bisulfite,EU,Annex V/9,all,0.2,as_acid,0.646
 lim_tetrapotassium_etidronate,ing_tetrapotassium_etidronate,EU,Annex III/53,all,1.5,as_acid,0.575,"Sản phẩm tóc 1,5%; xà phòng 0,2% (tính theo axit etidronic).",src_eu_annex_iii,
 lim_potassium_o_phenylphenate_rinse,ing_potassium_o_phenylphenate,EU,Annex V/7,rinse_off,0.2,as_acid,0.817,Tính theo phenol.,src_eu_annex_v,
 lim_potassium_o_phenylphenate_leave,ing_potassium_o_phenylphenate,EU,Annex V/7,leave_on,0.15,as_acid,0.817,Tính theo phenol.,src_eu_annex_v,
-lim_chlorophene,ing_chlorophene,EU,Annex V/40,all,0.2,as_is,1.0,,src_eu_annex_v,
 lim_dibromohexamidine,ing_dibromohexamidine_isethionate,EU,Annex V/15,all,0.1,as_is,1.0,,src_eu_annex_v,
 lim_glutaral,ing_glutaral,EU,Annex V/48,all,0.1,as_is,1.0,"Không dùng trong bình xịt; trên 0,05% ghi ""chứa glutaral"".",src_eu_annex_v,
 lim_chloramine_t,ing_chloramine_t,EU,Annex III/5,all,0.2,as_is,1.0,,src_eu_annex_iii,
@@ -248,7 +247,75 @@ lim_ammonium_bisulfite_asean,ing_ammonium_bisulfite,ASEAN,Annex VI,all,0.2,as_ac
 lim_tetrapotassium_etidronate_asean,ing_tetrapotassium_etidronate,ASEAN,Annex III,all,1.5,as_acid,0.575,"Sản phẩm tóc 1,5%; xà phòng 0,2% (tính theo axit etidronic).",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
 lim_potassium_o_phenylphenate_rinse_asean,ing_potassium_o_phenylphenate,ASEAN,Annex VI,rinse_off,0.2,as_acid,0.817,Tính theo phenol.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
 lim_potassium_o_phenylphenate_leave_asean,ing_potassium_o_phenylphenate,ASEAN,Annex VI,leave_on,0.15,as_acid,0.817,Tính theo phenol.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
-lim_chlorophene_asean,ing_chlorophene,ASEAN,Annex VI,all,0.2,as_is,1.0,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
 lim_dibromohexamidine_asean,ing_dibromohexamidine_isethionate,ASEAN,Annex VI,all,0.1,as_is,1.0,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
 lim_glutaral_asean,ing_glutaral,ASEAN,Annex VI,all,0.1,as_is,1.0,"Không dùng trong bình xịt; trên 0,05% ghi ""chứa glutaral"".",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
 lim_chloramine_t_asean,ing_chloramine_t,ASEAN,Annex III,all,0.2,as_is,1.0,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_diaminopyrimidine_oxide,ing_diaminopyrimidine_oxide,EU,Annex III/93,all,1.5,as_is,1.0,Chỉ sản phẩm tóc.,src_eu_annex_iii,
+lim_benzophenone_5,ing_benzophenone_5,EU,Annex VI/22,all,5.0,as_acid,0.933,Tính theo axit (benzophenone-4).,src_eu_annex_vi,
+lim_camphor_benzalkonium_methosulfate,ing_camphor_benzalkonium_methosulfate,EU,Annex VI/2,all,6.0,as_is,1.0,,src_eu_annex_vi,
+lim_azg_tetra_gly,ing_azg_tetra_gly,EU,Annex III/50,leave_on,20.0,as_is,1.0,"Chỉ sản phẩm chống mồ hôi, không dạng xịt; tính theo phức khan; zirconi tối đa 5,4%.",src_eu_annex_iii,
+lim_azg_tri_gly,ing_azg_tri_gly,EU,Annex III/50,leave_on,20.0,as_is,1.0,"Chỉ sản phẩm chống mồ hôi, không dạng xịt; tính theo phức khan; zirconi tối đa 5,4%.",src_eu_annex_iii,
+lim_azg_octa_gly,ing_azg_octa_gly,EU,Annex III/50,leave_on,20.0,as_is,1.0,"Chỉ sản phẩm chống mồ hôi, không dạng xịt; tính theo phức khan; zirconi tối đa 5,4%.",src_eu_annex_iii,
+lim_az_pentachlorohydrate,ing_az_pentachlorohydrate,EU,Annex III/50,leave_on,20.0,as_is,1.0,"Chỉ sản phẩm chống mồ hôi, không dạng xịt; tính theo phức khan; zirconi tối đa 5,4%.",src_eu_annex_iii,
+lim_az_tetrachlorohydrate,ing_az_tetrachlorohydrate,EU,Annex III/50,leave_on,20.0,as_is,1.0,"Chỉ sản phẩm chống mồ hôi, không dạng xịt; tính theo phức khan; zirconi tối đa 5,4%.",src_eu_annex_iii,
+lim_az_octachlorohydrate,ing_az_octachlorohydrate,EU,Annex III/50,leave_on,20.0,as_is,1.0,"Chỉ sản phẩm chống mồ hôi, không dạng xịt; tính theo phức khan; zirconi tối đa 5,4%.",src_eu_annex_iii,
+lim_lauralkonium_chloride,ing_lauralkonium_chloride,EU,Annex V/54,all,0.1,as_is,1.0,Chỉ làm chất bảo quản; tính theo benzalkonium clorua (không thuộc Phụ lục III/65).,src_eu_annex_v,
+lim_myristalkonium_chloride,ing_myristalkonium_chloride,EU,Annex V/54,all,0.1,as_is,1.0,Chỉ làm chất bảo quản; tính theo benzalkonium clorua (không thuộc Phụ lục III/65).,src_eu_annex_v,
+lim_cocoalkonium_chloride_leave,ing_cocoalkonium_chloride,EU,Annex V/54,leave_on,0.1,as_is,1.0,Làm chất bảo quản; tính theo benzalkonium clorua.,src_eu_annex_v,
+lim_cocoalkonium_chloride_rinse,ing_cocoalkonium_chloride,EU,Annex III/65,rinse_off,3.0,as_is,1.0,"Dầu gội, dầu xả rửa trôi; sản phẩm rửa trôi khác 0,1%.",src_eu_annex_iii,
+lim_cetalkonium_chloride_leave,ing_cetalkonium_chloride,EU,Annex V/54,leave_on,0.1,as_is,1.0,Làm chất bảo quản; tính theo benzalkonium clorua.,src_eu_annex_v,
+lim_cetalkonium_chloride_rinse,ing_cetalkonium_chloride,EU,Annex III/65,rinse_off,3.0,as_is,1.0,"Dầu gội, dầu xả rửa trôi; sản phẩm rửa trôi khác 0,1%.",src_eu_annex_iii,
+lim_methyl_benzoate_leave,ing_methyl_benzoate,EU,Annex V/1a,leave_on,0.5,as_acid,0.897,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_eu_annex_v,
+lim_methyl_benzoate_rinse,ing_methyl_benzoate,EU,Annex V/1a,rinse_off,2.5,as_acid,0.897,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_eu_annex_v,
+lim_ethyl_benzoate_leave,ing_ethyl_benzoate,EU,Annex V/1a,leave_on,0.5,as_acid,0.813,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_eu_annex_v,
+lim_ethyl_benzoate_rinse,ing_ethyl_benzoate,EU,Annex V/1a,rinse_off,2.5,as_acid,0.813,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_eu_annex_v,
+lim_propyl_benzoate_leave,ing_propyl_benzoate,EU,Annex V/1a,leave_on,0.5,as_acid,0.744,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_eu_annex_v,
+lim_propyl_benzoate_rinse,ing_propyl_benzoate,EU,Annex V/1a,rinse_off,2.5,as_acid,0.744,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_eu_annex_v,
+lim_isopropyl_benzoate_leave,ing_isopropyl_benzoate,EU,Annex V/1a,leave_on,0.5,as_acid,0.744,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_eu_annex_v,
+lim_isopropyl_benzoate_rinse,ing_isopropyl_benzoate,EU,Annex V/1a,rinse_off,2.5,as_acid,0.744,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_eu_annex_v,
+lim_butyl_benzoate_leave,ing_butyl_benzoate,EU,Annex V/1a,leave_on,0.5,as_acid,0.685,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_eu_annex_v,
+lim_butyl_benzoate_rinse,ing_butyl_benzoate,EU,Annex V/1a,rinse_off,2.5,as_acid,0.685,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_eu_annex_v,
+lim_isobutyl_benzoate_leave,ing_isobutyl_benzoate,EU,Annex V/1a,leave_on,0.5,as_acid,0.685,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_eu_annex_v,
+lim_isobutyl_benzoate_rinse,ing_isobutyl_benzoate,EU,Annex V/1a,rinse_off,2.5,as_acid,0.685,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_eu_annex_v,
+lim_phenyl_benzoate_leave,ing_phenyl_benzoate,EU,Annex V/1a,leave_on,0.5,as_acid,0.616,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_eu_annex_v,
+lim_phenyl_benzoate_rinse,ing_phenyl_benzoate,EU,Annex V/1a,rinse_off,2.5,as_acid,0.616,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_eu_annex_v,
+lim_phmb,ing_phmb,EU,Annex V/28,all,0.1,as_is,1.0,Không dùng cho sản phẩm có thể hít vào phổi.,src_eu_annex_v,
+lim_chlorhexidine_base,ing_chlorhexidine,EU,Annex V/42,all,0.3,as_is,1.0,,src_eu_annex_v,
+lim_chlorhexidine_dihydrochloride,ing_chlorhexidine_dihydrochloride,EU,Annex V/42,all,0.3,as_acid,0.874,Tính theo chlorhexidine.,src_eu_annex_v,
+lim_zinc_sulfate,ing_zinc_sulfate,EU,Annex III/24,all,1.0,as_acid,0.405,Tính theo kẽm (dạng khan).,src_eu_annex_iii,
+lim_quinine_rinse,ing_quinine,EU,Annex III/21,rinse_off,0.5,as_is,1.0,Sản phẩm tóc rửa trôi; tính theo quinin base.,src_eu_annex_iii,
+lim_quinine_leave,ing_quinine,EU,Annex III/21,leave_on,0.2,as_is,1.0,Sản phẩm lưu trên tóc; tính theo quinin base.,src_eu_annex_iii,
+lim_calcium_hydroxide,ing_calcium_hydroxide,EU,Annex III/15c,all,7.0,as_is,1.0,"Thuốc duỗi tóc hai thành phần; sản phẩm khác chỉ để chỉnh pH (kem tẩy lông pH ≤ 12,7).",src_eu_annex_iii,
+lim_azg_tetra_gly_asean,ing_azg_tetra_gly,ASEAN,Annex III,leave_on,20.0,as_is,1.0,"Chỉ sản phẩm chống mồ hôi, không dạng xịt; tính theo phức khan; zirconi tối đa 5,4%.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_azg_tri_gly_asean,ing_azg_tri_gly,ASEAN,Annex III,leave_on,20.0,as_is,1.0,"Chỉ sản phẩm chống mồ hôi, không dạng xịt; tính theo phức khan; zirconi tối đa 5,4%.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_azg_octa_gly_asean,ing_azg_octa_gly,ASEAN,Annex III,leave_on,20.0,as_is,1.0,"Chỉ sản phẩm chống mồ hôi, không dạng xịt; tính theo phức khan; zirconi tối đa 5,4%.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_az_pentachlorohydrate_asean,ing_az_pentachlorohydrate,ASEAN,Annex III,leave_on,20.0,as_is,1.0,"Chỉ sản phẩm chống mồ hôi, không dạng xịt; tính theo phức khan; zirconi tối đa 5,4%.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_az_tetrachlorohydrate_asean,ing_az_tetrachlorohydrate,ASEAN,Annex III,leave_on,20.0,as_is,1.0,"Chỉ sản phẩm chống mồ hôi, không dạng xịt; tính theo phức khan; zirconi tối đa 5,4%.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_az_octachlorohydrate_asean,ing_az_octachlorohydrate,ASEAN,Annex III,leave_on,20.0,as_is,1.0,"Chỉ sản phẩm chống mồ hôi, không dạng xịt; tính theo phức khan; zirconi tối đa 5,4%.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_lauralkonium_chloride_asean,ing_lauralkonium_chloride,ASEAN,Annex VI,all,0.1,as_is,1.0,Chỉ làm chất bảo quản; tính theo benzalkonium clorua (không thuộc Phụ lục III/65).,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_myristalkonium_chloride_asean,ing_myristalkonium_chloride,ASEAN,Annex VI,all,0.1,as_is,1.0,Chỉ làm chất bảo quản; tính theo benzalkonium clorua (không thuộc Phụ lục III/65).,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_cocoalkonium_chloride_leave_asean,ing_cocoalkonium_chloride,ASEAN,Annex VI,leave_on,0.1,as_is,1.0,Làm chất bảo quản; tính theo benzalkonium clorua.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_cocoalkonium_chloride_rinse_asean,ing_cocoalkonium_chloride,ASEAN,Annex VI,rinse_off,3.0,as_is,1.0,"Dầu gội, dầu xả rửa trôi; sản phẩm rửa trôi khác 0,1%.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_cetalkonium_chloride_leave_asean,ing_cetalkonium_chloride,ASEAN,Annex VI,leave_on,0.1,as_is,1.0,Làm chất bảo quản; tính theo benzalkonium clorua.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_cetalkonium_chloride_rinse_asean,ing_cetalkonium_chloride,ASEAN,Annex VI,rinse_off,3.0,as_is,1.0,"Dầu gội, dầu xả rửa trôi; sản phẩm rửa trôi khác 0,1%.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_methyl_benzoate_leave_asean,ing_methyl_benzoate,ASEAN,Annex VI,leave_on,0.5,as_acid,0.897,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_methyl_benzoate_rinse_asean,ing_methyl_benzoate,ASEAN,Annex VI,rinse_off,2.5,as_acid,0.897,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_ethyl_benzoate_leave_asean,ing_ethyl_benzoate,ASEAN,Annex VI,leave_on,0.5,as_acid,0.813,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_ethyl_benzoate_rinse_asean,ing_ethyl_benzoate,ASEAN,Annex VI,rinse_off,2.5,as_acid,0.813,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_propyl_benzoate_leave_asean,ing_propyl_benzoate,ASEAN,Annex VI,leave_on,0.5,as_acid,0.744,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_propyl_benzoate_rinse_asean,ing_propyl_benzoate,ASEAN,Annex VI,rinse_off,2.5,as_acid,0.744,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_isopropyl_benzoate_leave_asean,ing_isopropyl_benzoate,ASEAN,Annex VI,leave_on,0.5,as_acid,0.744,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_isopropyl_benzoate_rinse_asean,ing_isopropyl_benzoate,ASEAN,Annex VI,rinse_off,2.5,as_acid,0.744,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_butyl_benzoate_leave_asean,ing_butyl_benzoate,ASEAN,Annex VI,leave_on,0.5,as_acid,0.685,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_butyl_benzoate_rinse_asean,ing_butyl_benzoate,ASEAN,Annex VI,rinse_off,2.5,as_acid,0.685,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_isobutyl_benzoate_leave_asean,ing_isobutyl_benzoate,ASEAN,Annex VI,leave_on,0.5,as_acid,0.685,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_isobutyl_benzoate_rinse_asean,ing_isobutyl_benzoate,ASEAN,Annex VI,rinse_off,2.5,as_acid,0.685,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_phenyl_benzoate_leave_asean,ing_phenyl_benzoate,ASEAN,Annex VI,leave_on,0.5,as_acid,0.616,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_phenyl_benzoate_rinse_asean,ing_phenyl_benzoate,ASEAN,Annex VI,rinse_off,2.5,as_acid,0.616,Khi dùng làm chất bảo quản; cộng dồn với các benzoat khác.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_phmb_asean,ing_phmb,ASEAN,Annex VI,all,0.1,as_is,1.0,Không dùng cho sản phẩm có thể hít vào phổi.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_chlorhexidine_base_asean,ing_chlorhexidine,ASEAN,Annex VI,all,0.3,as_is,1.0,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_chlorhexidine_dihydrochloride_asean,ing_chlorhexidine_dihydrochloride,ASEAN,Annex VI,all,0.3,as_acid,0.874,Tính theo chlorhexidine.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_zinc_sulfate_asean,ing_zinc_sulfate,ASEAN,Annex III,all,1.0,as_acid,0.405,Tính theo kẽm (dạng khan).,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_quinine_rinse_asean,ing_quinine,ASEAN,Annex III,rinse_off,0.5,as_is,1.0,Sản phẩm tóc rửa trôi; tính theo quinin base.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_quinine_leave_asean,ing_quinine,ASEAN,Annex III,leave_on,0.2,as_is,1.0,Sản phẩm lưu trên tóc; tính theo quinin base.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_calcium_hydroxide_asean,ing_calcium_hydroxide,ASEAN,Annex III,all,7.0,as_is,1.0,"Thuốc duỗi tóc hai thành phần; sản phẩm khác chỉ để chỉnh pH (kem tẩy lông pH ≤ 12,7).",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.

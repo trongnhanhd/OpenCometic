@@ -1,4 +1,4 @@
--- OpenCosmetic – thư viện nguyên liệu (dữ liệu v2.27.0): 37 nguyên liệu (muối kẽm, chiết xuất thông, bách, nguyên liệu từ lạc, chất bảo quản có giới hạn),
+-- OpenCosmetic – thư viện nguyên liệu (dữ liệu v2.27.0): 36 nguyên liệu (muối kẽm, chiết xuất thông, bách, nguyên liệu từ lạc, chất bảo quản có giới hạn),
 -- kèm giới hạn EU, ASEAN và cảnh báo (quản trị viên đã duyệt). Cùng dữ liệu với supabase/seed.sql; chạy lại an toàn.
 
 insert into public.ingredients (id, name_vi, name_en, inci_name, is_blend, inci_components, functions, phase_hint, typical_use_min, typical_use_max, allergens, notes, origin, is_vegan, status, source_ids) values
@@ -35,7 +35,6 @@ insert into public.ingredients (id, name_vi, name_en, inci_name, is_blend, inci_
   ('ing_ammonium_bisulfite', 'Amoni bisulfit', 'Ammonium bisulfite', 'Ammonium Bisulfite', false, array['Ammonium Bisulfite']::text[], array['antioxidant', 'preservative']::text[], 'water', 0.05, 0.3, '{}'::text[], 'Phụ lục V/9 (sulfit vô cơ): làm chất bảo quản tối đa 0,2% tính theo SO2 tự do.', 'synthetic', true, 'approved', array['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi']::text[]),
   ('ing_tetrapotassium_etidronate', 'Tetrakali etidronat', 'Tetrapotassium etidronate', 'Tetrapotassium Etidronate', false, array['Tetrapotassium Etidronate']::text[], array['ph_adjuster']::text[], 'water', 0.05, 0.2, '{}'::text[], 'Chất tạo phức cho xà phòng lỏng (chống ôi). Phụ lục III/53: xà phòng 0,2%, sản phẩm tóc 1,5% (tính theo axit etidronic).', 'synthetic', true, 'approved', array['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi']::text[]),
   ('ing_potassium_o_phenylphenate', 'Kali o-phenylphenat', 'Potassium o-phenylphenate', 'Potassium o-Phenylphenate', false, array['Potassium o-Phenylphenate']::text[], array['preservative']::text[], 'water', 0.05, 0.15, '{}'::text[], 'Chất bảo quản phenol Phụ lục V/7: rửa trôi 0,2%, lưu trên da 0,15% (tính theo phenol).', 'synthetic', true, 'approved', array['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi']::text[]),
-  ('ing_chlorophene', 'Chlorophene', 'Chlorophene', 'Chlorophene', false, array['Chlorophene']::text[], array['preservative']::text[], 'oil', 0.05, 0.2, '{}'::text[], 'Chất bảo quản phenol Phụ lục V/40: tối đa 0,2%.', 'synthetic', true, 'approved', array['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi']::text[]),
   ('ing_dibromohexamidine_isethionate', 'Dibromohexamidine isethionat', 'Dibromohexamidine isethionate', 'Dibromohexamidine Isethionate', false, array['Dibromohexamidine Isethionate']::text[], array['preservative', 'active']::text[], 'water', 0.05, 0.1, '{}'::text[], 'Chất bảo quản, kháng khuẩn Phụ lục V/15: tối đa 0,1%.', 'synthetic', true, 'approved', array['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi']::text[]),
   ('ing_glutaral', 'Glutaral (glutaraldehyd)', 'Glutaral', 'Glutaral', false, array['Glutaral']::text[], array['preservative']::text[], 'cool_down', 0.02, 0.1, '{}'::text[], 'Chất bảo quản Phụ lục V/48: tối đa 0,1%; không dùng trong bình xịt; trên 0,05% phải ghi "chứa glutaral".', 'synthetic', true, 'approved', array['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi']::text[]),
   ('ing_chloramine_t', 'Chloramine T', 'Chloramine T', 'Chloramine T', false, array['Chloramine T']::text[], array['preservative']::text[], 'water', 0.05, 0.2, '{}'::text[], 'Chất kháng khuẩn Phụ lục III/5: tối đa 0,2%.', 'synthetic', true, 'approved', array['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi']::text[])
@@ -56,7 +55,6 @@ insert into public.regulatory_limits (id, ingredient_id, jurisdiction, ref, prod
   ('lim_tetrapotassium_etidronate', 'ing_tetrapotassium_etidronate', 'EU', 'Annex III/53', 'all', 1.5, 'as_acid', 0.575, 'Sản phẩm tóc 1,5%; xà phòng 0,2% (tính theo axit etidronic).', 'src_eu_annex_iii', null),
   ('lim_potassium_o_phenylphenate_rinse', 'ing_potassium_o_phenylphenate', 'EU', 'Annex V/7', 'rinse_off', 0.2, 'as_acid', 0.817, 'Tính theo phenol.', 'src_eu_annex_v', null),
   ('lim_potassium_o_phenylphenate_leave', 'ing_potassium_o_phenylphenate', 'EU', 'Annex V/7', 'leave_on', 0.15, 'as_acid', 0.817, 'Tính theo phenol.', 'src_eu_annex_v', null),
-  ('lim_chlorophene', 'ing_chlorophene', 'EU', 'Annex V/40', 'all', 0.2, 'as_is', 1.0, null, 'src_eu_annex_v', null),
   ('lim_dibromohexamidine', 'ing_dibromohexamidine_isethionate', 'EU', 'Annex V/15', 'all', 0.1, 'as_is', 1.0, null, 'src_eu_annex_v', null),
   ('lim_glutaral', 'ing_glutaral', 'EU', 'Annex V/48', 'all', 0.1, 'as_is', 1.0, 'Không dùng trong bình xịt; trên 0,05% ghi "chứa glutaral".', 'src_eu_annex_v', null),
   ('lim_chloramine_t', 'ing_chloramine_t', 'EU', 'Annex III/5', 'all', 0.2, 'as_is', 1.0, null, 'src_eu_annex_iii', null),
@@ -73,7 +71,6 @@ insert into public.regulatory_limits (id, ingredient_id, jurisdiction, ref, prod
   ('lim_tetrapotassium_etidronate_asean', 'ing_tetrapotassium_etidronate', 'ASEAN', 'Annex III', 'all', 1.5, 'as_acid', 0.575, 'Sản phẩm tóc 1,5%; xà phòng 0,2% (tính theo axit etidronic).', 'src_asean_annex_vi', 'Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.'),
   ('lim_potassium_o_phenylphenate_rinse_asean', 'ing_potassium_o_phenylphenate', 'ASEAN', 'Annex VI', 'rinse_off', 0.2, 'as_acid', 0.817, 'Tính theo phenol.', 'src_asean_annex_vi', 'Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.'),
   ('lim_potassium_o_phenylphenate_leave_asean', 'ing_potassium_o_phenylphenate', 'ASEAN', 'Annex VI', 'leave_on', 0.15, 'as_acid', 0.817, 'Tính theo phenol.', 'src_asean_annex_vi', 'Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.'),
-  ('lim_chlorophene_asean', 'ing_chlorophene', 'ASEAN', 'Annex VI', 'all', 0.2, 'as_is', 1.0, null, 'src_asean_annex_vi', 'Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.'),
   ('lim_dibromohexamidine_asean', 'ing_dibromohexamidine_isethionate', 'ASEAN', 'Annex VI', 'all', 0.1, 'as_is', 1.0, null, 'src_asean_annex_vi', 'Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.'),
   ('lim_glutaral_asean', 'ing_glutaral', 'ASEAN', 'Annex VI', 'all', 0.1, 'as_is', 1.0, 'Không dùng trong bình xịt; trên 0,05% ghi "chứa glutaral".', 'src_asean_annex_vi', 'Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.'),
   ('lim_chloramine_t_asean', 'ing_chloramine_t', 'ASEAN', 'Annex III', 'all', 0.2, 'as_is', 1.0, null, 'src_asean_annex_vi', 'Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.')
@@ -99,7 +96,6 @@ insert into public.safety_warnings (id, scope, target_id, severity, category, te
   ('wrn_i_ammonium_bisulfite', 'ingredient', 'ing_ammonium_bisulfite', 'warning', 'allergy', 'Amoni bisulfit: tối đa 0,2% tính theo SO2 tự do; có thể gây phản ứng ở người hen nhạy sulfit.', array['src_eu_annex_v', 'src_asean_annex_vi']::text[], null, 'Nhóm biên tập OpenCosmetic', '2026-12-11T00:00:00Z', null),
   ('wrn_i_tetrapotassium_etidronate', 'ingredient', 'ing_tetrapotassium_etidronate', 'warning', 'legal', 'Tetrakali etidronat: xà phòng tối đa 0,2%, sản phẩm tóc 1,5% (tính theo axit etidronic).', array['src_eu_annex_iii', 'src_asean_annex_vi']::text[], null, 'Nhóm biên tập OpenCosmetic', '2026-12-11T00:00:00Z', null),
   ('wrn_i_potassium_o_phenylphenate', 'ingredient', 'ing_potassium_o_phenylphenate', 'warning', 'legal', 'Kali o-phenylphenat: tối đa 0,2% với sản phẩm rửa trôi, 0,15% với sản phẩm lưu trên da (tính theo phenol).', array['src_eu_annex_v', 'src_asean_annex_vi']::text[], null, 'Nhóm biên tập OpenCosmetic', '2026-12-11T00:00:00Z', null),
-  ('wrn_i_chlorophene', 'ingredient', 'ing_chlorophene', 'warning', 'legal', 'Chlorophene: tối đa 0,2%.', array['src_eu_annex_v', 'src_asean_annex_vi']::text[], null, 'Nhóm biên tập OpenCosmetic', '2026-12-11T00:00:00Z', null),
   ('wrn_i_dibromohexamidine_isethionate', 'ingredient', 'ing_dibromohexamidine_isethionate', 'warning', 'legal', 'Dibromohexamidine isethionat: tối đa 0,1%.', array['src_eu_annex_v', 'src_asean_annex_vi']::text[], null, 'Nhóm biên tập OpenCosmetic', '2026-12-11T00:00:00Z', null),
   ('wrn_i_glutaral', 'ingredient', 'ing_glutaral', 'warning', 'handling', 'Glutaral: tối đa 0,1%, không dùng trong bình xịt; trên 0,05% phải ghi ''chứa glutaral''. Gây kích ứng da, mắt, đường hô hấp và dị ứng tiếp xúc; đeo găng khi pha.', array['src_eu_annex_v', 'src_asean_annex_vi']::text[], null, 'Nhóm biên tập OpenCosmetic', '2026-12-11T00:00:00Z', null),
   ('wrn_i_chloramine_t', 'ingredient', 'ing_chloramine_t', 'warning', 'legal', 'Chloramine T: tối đa 0,2%; có thể gây dị ứng hô hấp, tránh hít bột.', array['src_eu_annex_iii', 'src_asean_annex_vi']::text[], null, 'Nhóm biên tập OpenCosmetic', '2026-12-11T00:00:00Z', null)
@@ -140,7 +136,6 @@ insert into public.ingredient_guides (ingredient_id, role_vi, ph_min, ph_max, ph
   ('ing_ammonium_bisulfite', 'Chất chống oxy hoá, chất khử', null, null, null, 'Pha nước.', '{}'::text[], null, 'Có thể gây phản ứng ở người nhạy cảm sulfit; tránh phối hợp chất oxy hoá.', null, 'Sulfit vô cơ (Phụ lục V/9): làm chất bảo quản tối đa 0,2% tính theo SO2 tự do; dùng chống oxy hoá trong thuốc nhuộm oxy hoá, duỗi tóc hoặc tự rám theo giới hạn riêng của Phụ lục III/99.', '{}'::text[]),
   ('ing_tetrapotassium_etidronate', 'Chất tạo phức (ổn định peroxide, xà phòng)', null, null, null, 'Pha nước.', '{}'::text[], null, null, null, 'Phụ lục III/53: sản phẩm tóc tối đa 1,5%, xà phòng tối đa 0,2% tính theo axit etidronic.', '{}'::text[]),
   ('ing_potassium_o_phenylphenate', 'Chất bảo quản phenol', null, null, null, 'Pha nước.', '{}'::text[], null, 'Dùng trong giới hạn phụ lục; nên phối hợp chất bảo quản khác để phổ rộng.', null, 'Phụ lục V/7: tối đa 0,2% (rửa trôi) và 0,15% (lưu trên da) tính theo phenol, cộng dồn với o-phenylphenol.', '{}'::text[]),
-  ('ing_chlorophene', 'Chất bảo quản phenol', null, null, null, 'Pha nước.', '{}'::text[], null, 'Dùng trong giới hạn phụ lục; nên phối hợp chất bảo quản khác để phổ rộng.', null, 'Phụ lục V/40: tối đa 0,2%.', '{}'::text[]),
   ('ing_dibromohexamidine_isethionate', 'Chất bảo quản, kháng khuẩn', null, null, null, 'Pha nước.', '{}'::text[], null, 'Dùng trong giới hạn phụ lục; nên phối hợp chất bảo quản khác để phổ rộng.', null, 'Phụ lục V/15: tối đa 0,1%.', '{}'::text[]),
   ('ing_glutaral', 'Chất bảo quản', null, null, null, 'Pha nước.', '{}'::text[], null, 'Dùng trong giới hạn phụ lục; nên phối hợp chất bảo quản khác để phổ rộng.', null, 'Phụ lục V/48: tối đa 0,1%; không dùng trong bình xịt; ghi ''Chứa glutaral'' khi trên 0,05%.', '{}'::text[]),
   ('ing_chloramine_t', 'Chất kháng khuẩn', null, null, null, 'Pha nước.', '{}'::text[], null, 'Có thể gây mẫn cảm.', null, 'Phụ lục III/5: tối đa 0,2%.', '{}'::text[])
@@ -181,7 +176,6 @@ insert into public.ingredient_skin_traits (ingredient_id, traits, full_pct, come
   ('ing_ammonium_bisulfite', '{}'::text[], null, null),
   ('ing_tetrapotassium_etidronate', '{}'::text[], null, null),
   ('ing_potassium_o_phenylphenate', '{}'::text[], null, null),
-  ('ing_chlorophene', '{}'::text[], null, null),
   ('ing_dibromohexamidine_isethionate', '{}'::text[], null, null),
   ('ing_glutaral', '{}'::text[], null, null),
   ('ing_chloramine_t', '{}'::text[], null, null)
@@ -196,7 +190,6 @@ delete from public.inci_catalog_guides where inci_key in (
   'arachishypogaeaseedcoatextract',
   'bha',
   'chloraminet',
-  'chlorophene',
   'cupressussempervirensbarkextract',
   'cupressussempervirensfruitextract',
   'cupressussempervirensleafextract',
@@ -236,7 +229,7 @@ with admin as (
      set status = 'approved', reviewed_by = (select id from admin), reviewed_at = now(),
          review_note = 'Quản trị viên duyệt khi bổ sung thư viện nguyên liệu v2.27.0.'
    where w.status = 'pending_review'
-     and w.id in ('wrn_i_zinc_ascorbate', 'wrn_i_zinc_aspartate', 'wrn_i_zinc_glycinate', 'wrn_i_zinc_cysteinate', 'wrn_i_stearalkonium_chloride', 'wrn_i_peanut_glycerides', 'wrn_i_sodium_peanutate', 'wrn_i_potassium_peanutate', 'wrn_i_peanut_extract', 'wrn_i_peanut_skin_extract', 'wrn_i_bha_antioxidant', 'wrn_i_pet_glitter', 'wrn_i_potassium_sulfite', 'wrn_i_sodium_bisulfite', 'wrn_i_ammonium_sulfite', 'wrn_i_ammonium_bisulfite', 'wrn_i_tetrapotassium_etidronate', 'wrn_i_potassium_o_phenylphenate', 'wrn_i_chlorophene', 'wrn_i_dibromohexamidine_isethionate', 'wrn_i_glutaral', 'wrn_i_chloramine_t')
+     and w.id in ('wrn_i_zinc_ascorbate', 'wrn_i_zinc_aspartate', 'wrn_i_zinc_glycinate', 'wrn_i_zinc_cysteinate', 'wrn_i_stearalkonium_chloride', 'wrn_i_peanut_glycerides', 'wrn_i_sodium_peanutate', 'wrn_i_potassium_peanutate', 'wrn_i_peanut_extract', 'wrn_i_peanut_skin_extract', 'wrn_i_bha_antioxidant', 'wrn_i_pet_glitter', 'wrn_i_potassium_sulfite', 'wrn_i_sodium_bisulfite', 'wrn_i_ammonium_sulfite', 'wrn_i_ammonium_bisulfite', 'wrn_i_tetrapotassium_etidronate', 'wrn_i_potassium_o_phenylphenate', 'wrn_i_dibromohexamidine_isethionate', 'wrn_i_glutaral', 'wrn_i_chloramine_t')
   returning w.id, w.reviewed_by
 )
 insert into public.moderation_events (entity_type, entity_id, from_status, to_status, actor_id, note)

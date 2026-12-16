@@ -57,10 +57,15 @@
 - `catalog/inci_catalog.csv`: thêm 15 chất phổ biến tiếp theo (Open Beauty Facts), thứ hạng 2758–2772; tổng 2772 (1756 popular).
 - `catalog/catalog_guides.csv`: thêm 71 hướng dẫn (tổng 1998): muối kẽm tan theo Phụ lục III/24 (sửa đổi (EU) 2026/909, tối đa 1% tính theo Zn), kẽm phenolsulfonat (III/25), nhôm zirconi chống mồ hôi (III/50), flo amin cho răng miệng, amoniac (III/4), amit DEA/DIPA, chiết xuất và nước cất thông/bách/linh sam (chỉ số peroxide dưới 10 mmol/L), cùng chiết xuất, nước cất thực vật và chất phổ biến còn lại. Bỏ qua chất có tên trong Phụ lục II (borat, zirconi dioxit, copolymer styrene/acrylat natri), hương liệu, chất màu, thuốc nhuộm tóc.
 
+## v2.28.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm 39 nguyên liệu, tổng 1648. Gồm 6 hoạt chất chống mồ hôi nhôm-zirconi (Phụ lục III/50), 4 chất nhóm benzalkonium, 6 chất nhóm alkyl trimethyl ammonium, 7 este benzoat, PHMB, chlorhexidine và dihydroclorua, kẽm sulfat, quinin, diaminopyrimidine oxide, benzophenone-5, camphor benzalkonium methosulfat, canxi hydroxit, phức đồng chlorophyllin, thiếc oxit, lysine, chiết xuất bột yến mạch, natri silicat, denatonium benzoat, bis-aminopropyl diglycol dimaleat.
+- Thêm 69 giới hạn pháp lý và 27 cảnh báo, quản trị viên đã duyệt trong migration. Danh mục còn 438 hướng dẫn biên tập riêng. Migration `20261222400000_ingredient_library_v48.sql`.
+- Sửa: chlorophene đã ở Phụ lục II (cấm) nên bỏ khỏi đợt v2.27.0 và sửa hướng dẫn danh mục; tham chiếu natri format là Phụ lục V/14, chloroxylenol là V/26 (trước ghi nhầm V/5, V/39); lauralkonium và myristalkonium clorua chỉ được dùng làm chất bảo quản 0,1% (không thuộc Phụ lục III/65).
+
 ## v2.27.0 – 2026-12-16
-- Thư viện nguyên liệu: thêm 37 nguyên liệu, tổng 1610. Gồm 5 muối kẽm (ascorbat, aspartat, glycinat, cysteinat, hyaluronat), stearalkonium clorua, 10 chiết xuất và nước cất thông, bách, linh sam, 5 nguyên liệu từ lạc (kèm dị ứng `peanut`), BHA, dầu thực vật, vinyl dimethicone, chất làm sáng quang học, hạt nhũ PET, sợi rayon.
-- Chất có giới hạn: 4 sulfit, tetrakali etidronat, kali o-phenylphenat, chlorophene, dibromohexamidine isethionat, glutaral, chloramine T.
-- Thêm 34 giới hạn pháp lý và 22 cảnh báo, quản trị viên đã duyệt trong migration. Danh mục còn 476 hướng dẫn biên tập riêng. Migration `20261222300000_ingredient_library_v47.sql`.
+- Thư viện nguyên liệu: thêm 36 nguyên liệu, tổng 1609. Gồm 5 muối kẽm (ascorbat, aspartat, glycinat, cysteinat, hyaluronat), stearalkonium clorua, 10 chiết xuất và nước cất thông, bách, linh sam, 5 nguyên liệu từ lạc (kèm dị ứng `peanut`), BHA, dầu thực vật, vinyl dimethicone, chất làm sáng quang học, hạt nhũ PET, sợi rayon.
+- Chất có giới hạn: 4 sulfit, tetrakali etidronat, kali o-phenylphenat, dibromohexamidine isethionat, glutaral, chloramine T.
+- Thêm 32 giới hạn pháp lý và 21 cảnh báo, quản trị viên đã duyệt trong migration. Danh mục còn 477 hướng dẫn biên tập riêng. Migration `20261222300000_ingredient_library_v47.sql`.
 
 ## v2.26.0 – 2026-12-16
 - Thư viện nguyên liệu: thêm 56 nguyên liệu, tổng 1573. Gồm 22 chiết xuất và nước ép (bơ hạt mỡ, tre gai, yến mạch, rễ rau má, chồi thông, mật ong...), lycopene, beta-caroten, TBHQ, palmitoyl tripeptide-1, C15-19 alkane, bột (nylon-12, PMMA, borosilicat, bari sulfat, magie carbonat), polyethylene, este và sáp cho son.

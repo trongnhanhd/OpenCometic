@@ -3203,24 +3203,6 @@
     "review_note": null
   },
   {
-    "id": "wrn_i_chlorophene",
-    "scope": "ingredient",
-    "target_id": "ing_chlorophene",
-    "severity": "warning",
-    "category": "legal",
-    "text_vi": "Chlorophene: tối đa 0,2%.",
-    "source_ids": [
-      "src_eu_annex_v",
-      "src_asean_annex_vi"
-    ],
-    "status": "pending_review",
-    "created_by": "usr_editorial",
-    "created_at": "2026-12-11T00:00:00Z",
-    "reviewed_by": null,
-    "reviewed_at": null,
-    "review_note": null
-  },
-  {
     "id": "wrn_i_dibromohexamidine_isethionate",
     "scope": "ingredient",
     "target_id": "ing_dibromohexamidine_isethionate",
@@ -3266,6 +3248,488 @@
     "source_ids": [
       "src_eu_annex_iii",
       "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_azg_tetra_gly",
+    "scope": "ingredient",
+    "target_id": "ing_azg_tetra_gly",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Nhôm zirconi tetrachlorohydrex gly: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% (phức khan), zirconi 5,4%; không dạng xịt, không bôi lên da bị kích ứng hoặc tổn thương.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_azg_tri_gly",
+    "scope": "ingredient",
+    "target_id": "ing_azg_tri_gly",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Nhôm zirconi trichlorohydrex gly: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% (phức khan), zirconi 5,4%; không dạng xịt, không bôi lên da bị kích ứng hoặc tổn thương.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_azg_octa_gly",
+    "scope": "ingredient",
+    "target_id": "ing_azg_octa_gly",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Nhôm zirconi octachlorohydrex gly: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% (phức khan), zirconi 5,4%; không dạng xịt, không bôi lên da bị kích ứng hoặc tổn thương.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_az_pentachlorohydrate",
+    "scope": "ingredient",
+    "target_id": "ing_az_pentachlorohydrate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Nhôm zirconi pentachlorohydrat: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% (phức khan), zirconi 5,4%; không dạng xịt, không bôi lên da bị kích ứng hoặc tổn thương.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_az_tetrachlorohydrate",
+    "scope": "ingredient",
+    "target_id": "ing_az_tetrachlorohydrate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Nhôm zirconi tetrachlorohydrat: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% (phức khan), zirconi 5,4%; không dạng xịt, không bôi lên da bị kích ứng hoặc tổn thương.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_az_octachlorohydrate",
+    "scope": "ingredient",
+    "target_id": "ing_az_octachlorohydrate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Nhôm zirconi octachlorohydrat: chỉ dùng trong sản phẩm chống mồ hôi, tối đa 20% (phức khan), zirconi 5,4%; không dạng xịt, không bôi lên da bị kích ứng hoặc tổn thương.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_lauralkonium_chloride",
+    "scope": "ingredient",
+    "target_id": "ing_lauralkonium_chloride",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Lauralkonium clorua: chỉ làm chất bảo quản, tối đa 0,1% (tính theo benzalkonium clorua). Kích ứng mắt mạnh; không phối với chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_myristalkonium_chloride",
+    "scope": "ingredient",
+    "target_id": "ing_myristalkonium_chloride",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Myristalkonium clorua: chỉ làm chất bảo quản, tối đa 0,1% (tính theo benzalkonium clorua). Kích ứng mắt mạnh; không phối với chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cocoalkonium_chloride",
+    "scope": "ingredient",
+    "target_id": "ing_cocoalkonium_chloride",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Cocoalkonium clorua: làm chất bảo quản tối đa 0,1%; dầu gội, dầu xả rửa trôi tối đa 3%. Kích ứng mắt mạnh; không phối với chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cetalkonium_chloride",
+    "scope": "ingredient",
+    "target_id": "ing_cetalkonium_chloride",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Cetalkonium clorua: làm chất bảo quản tối đa 0,1%; dầu gội, dầu xả rửa trôi tối đa 3%. Kích ứng mắt mạnh; không phối với chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_methyl_benzoate",
+    "scope": "ingredient",
+    "target_id": "ing_methyl_benzoate",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Methyl benzoat: khi dùng làm chất bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%), cộng dồn với các benzoat khác.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ethyl_benzoate",
+    "scope": "ingredient",
+    "target_id": "ing_ethyl_benzoate",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Ethyl benzoat: khi dùng làm chất bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%), cộng dồn với các benzoat khác.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_propyl_benzoate",
+    "scope": "ingredient",
+    "target_id": "ing_propyl_benzoate",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Propyl benzoat: khi dùng làm chất bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%), cộng dồn với các benzoat khác.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_isopropyl_benzoate",
+    "scope": "ingredient",
+    "target_id": "ing_isopropyl_benzoate",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Isopropyl benzoat: khi dùng làm chất bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%), cộng dồn với các benzoat khác.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_butyl_benzoate",
+    "scope": "ingredient",
+    "target_id": "ing_butyl_benzoate",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Butyl benzoat: khi dùng làm chất bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%), cộng dồn với các benzoat khác.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_isobutyl_benzoate",
+    "scope": "ingredient",
+    "target_id": "ing_isobutyl_benzoate",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Isobutyl benzoat: khi dùng làm chất bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%), cộng dồn với các benzoat khác.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_phenyl_benzoate",
+    "scope": "ingredient",
+    "target_id": "ing_phenyl_benzoate",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Phenyl benzoat: khi dùng làm chất bảo quản tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%), cộng dồn với các benzoat khác.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_phmb",
+    "scope": "ingredient",
+    "target_id": "ing_phmb",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "PHMB: tối đa 0,1%; không dùng cho sản phẩm dạng xịt có thể hít vào phổi.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_chlorhexidine",
+    "scope": "ingredient",
+    "target_id": "ing_chlorhexidine",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Chlorhexidine: tối đa 0,3%; tránh mắt, tai giữa.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_chlorhexidine_dihydrochloride",
+    "scope": "ingredient",
+    "target_id": "ing_chlorhexidine_dihydrochloride",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Chlorhexidine dihydroclorua: tối đa 0,3% tính theo chlorhexidine (khoảng 0,34%); tránh mắt, tai giữa.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_zinc_sulfate",
+    "scope": "ingredient",
+    "target_id": "ing_zinc_sulfate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Kẽm sulfat: tối đa 1% tính theo kẽm (khoảng 2,5% dạng khan, 4,4% dạng heptahydrat).",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_quinine",
+    "scope": "ingredient",
+    "target_id": "ing_quinine",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Quinin: chỉ dùng cho sản phẩm tóc, rửa trôi tối đa 0,5%, lưu trên tóc 0,2% (tính theo quinin base); có thể gây dị ứng.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_diaminopyrimidine_oxide",
+    "scope": "ingredient",
+    "target_id": "ing_diaminopyrimidine_oxide",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Diaminopyrimidine oxide: chỉ dùng cho sản phẩm tóc, tối đa 1,5%.",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_benzophenone_5",
+    "scope": "ingredient",
+    "target_id": "ing_benzophenone_5",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Benzophenone-5: chất lọc UV theo Phụ lục VI EU (tối đa 5% tính theo axit). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+    "source_ids": [
+      "src_eu_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_camphor_benzalkonium_methosulfate",
+    "scope": "ingredient",
+    "target_id": "ing_camphor_benzalkonium_methosulfate",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Camphor benzalkonium methosulfat: chất lọc UV theo Phụ lục VI EU (tối đa 6%). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+    "source_ids": [
+      "src_eu_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_calcium_hydroxide",
+    "scope": "ingredient",
+    "target_id": "ing_calcium_hydroxide",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Canxi hydroxit: kiềm mạnh gây bỏng da, mắt; đeo găng và kính. Chỉ dùng chỉnh pH, hoặc trong thuốc duỗi tóc hai thành phần tối đa 7%.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sodium_silicate",
+    "scope": "ingredient",
+    "target_id": "ing_sodium_silicate",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Natri silicat: dung dịch đặc có tính kiềm, ăn da; đeo găng và kính khi pha.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
     ],
     "status": "pending_review",
     "created_by": "usr_editorial",
