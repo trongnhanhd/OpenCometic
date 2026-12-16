@@ -5143,6 +5143,105 @@ warnings += [
       "EGF tái tổ hợp (sh-oligopeptid-1): rất nhạy nhiệt, vi sinh; bảo quản lạnh, dùng hệ bảo quản phù hợp.",
       ['src_opencosmetic_editorial']),
 ]
+# v5.6: este làm mềm, silicone, polyme, chất nhũ hoá, chất hoạt động bề mặt và hoá chất sơn gel móng còn thiếu (kèm cảnh báo).
+V56 = [
+    v13('ing_peg_4_trimethylolpropane_triacrylate', 'PEG-4 trimethylolpropane triacrylat', 'PEG-4 Trimethylolpropane Triacrylate', 'PEG-4 Trimethylolpropane Triacrylate', ['thickener'], 'oil', 1.0, 30.0, 'synthetic', notes='Monome liên kết chéo cho sơn gel. Acrylat gây mẫn cảm mạnh khi chưa đóng rắn.'),
+    v13('ing_hexanediol_dimethacrylate', 'Hexanediol dimethacrylat', 'Hexanediol Dimethacrylate', 'Hexanediol Dimethacrylate', ['thickener'], 'oil', 1.0, 30.0, 'synthetic', notes='Monome liên kết chéo cho sơn gel. Methacrylat gây mẫn cảm khi chưa đóng rắn.'),
+    v13('ing_trimethylolpropane_trimethacrylate', 'Trimethylolpropane trimethacrylat', 'Trimethylolpropane Trimethacrylate', 'Trimethylolpropane Trimethacrylate', ['thickener'], 'oil', 1.0, 30.0, 'synthetic', notes='Monome liên kết chéo cho sơn gel. Methacrylat gây mẫn cảm khi chưa đóng rắn.'),
+    v13('ing_pentaerythrityl_tetraacrylate', 'Pentaerythrityl tetraacrylat', 'Pentaerythrityl Tetraacrylate', 'Pentaerythrityl Tetraacrylate', ['thickener'], 'oil', 1.0, 20.0, 'synthetic', notes='Monome liên kết chéo cho sơn gel. Acrylat gây mẫn cảm mạnh khi chưa đóng rắn.'),
+    v13('ing_pentaerythrityl_triacrylate', 'Pentaerythrityl triacrylat', 'Pentaerythrityl Triacrylate', 'Pentaerythrityl Triacrylate', ['thickener'], 'oil', 1.0, 20.0, 'synthetic', notes='Monome liên kết chéo cho sơn gel. Acrylat gây mẫn cảm mạnh khi chưa đóng rắn.'),
+    v13('ing_pentaerythrityl_tetramercaptopropionate', 'Pentaerythrityl tetramercaptopropionat', 'Pentaerythrityl Tetramercaptopropionate', 'Pentaerythrityl Tetramercaptopropionate', ['thickener'], 'oil', 1.0, 10.0, 'synthetic', notes='Chất liên kết thiol cho sơn gel. Giảm ức chế oxy khi đóng rắn; mùi lưu huỳnh.'),
+    v13('ing_isobornyl_methacrylate', 'Isobornyl methacrylat', 'Isobornyl Methacrylate', 'Isobornyl Methacrylate', ['thickener'], 'oil', 1.0, 30.0, 'synthetic', notes='Monome cho sơn gel, đắp móng. Methacrylat gây mẫn cảm khi chưa đóng rắn.'),
+    v13('ing_ethyl_methacrylate', 'Ethyl methacrylat (EMA)', 'Ethyl Methacrylate', 'Ethyl Methacrylate', ['thickener'], 'oil', 10.0, 90.0, 'synthetic', notes='Monome đắp móng bột-nước. Thay MMA trong đắp móng; vẫn gây mẫn cảm, dễ cháy.'),
+    v13('ing_hydroxycyclohexyl_phenyl_ketone', 'Hydroxycyclohexyl phenyl keton', 'Hydroxycyclohexyl Phenyl Ketone', 'Hydroxycyclohexyl Phenyl Ketone', ['thickener'], 'oil', 0.5, 5.0, 'synthetic', notes='Chất khơi mào quang hoá cho sơn gel. Giúp gel đóng rắn dưới đèn UV.'),
+    v13('ing_triisostearyl_citrate', 'Triisostearyl citrat', 'Triisostearyl Citrate', 'Triisostearyl Citrate', ['emollient'], 'oil', 1.0, 20.0, 'synthetic', notes='Este đặc, tạo độ bóng cho son. Thay dầu thầu dầu trong son bóng.'),
+    v13('ing_trimethylolpropane_triisostearate', 'Trimethylolpropane triisostearat', 'Trimethylolpropane Triisostearate', 'Trimethylolpropane Triisostearate', ['emollient'], 'oil', 1.0, 20.0, 'synthetic', notes='Este đặc, bóng. Phân tán bột màu tốt.'),
+    v13('ing_propylene_glycol_dicaprylate_dicaprate', 'Propylene glycol dicaprylat/dicaprat', 'Propylene Glycol Dicaprylate/Dicaprate', 'Propylene Glycol Dicaprylate/Dicaprate', ['emollient'], 'oil', 1.0, 20.0, 'plant_derived_modified', notes='Este làm mềm nhẹ. Khô thoáng; hoà tan chất lọc UV.'),
+    v13('ing_diethylhexyl_succinate', 'Diethylhexyl succinat', 'Diethylhexyl Succinate', 'Diethylhexyl Succinate', ['emollient'], 'oil', 1.0, 15.0, 'synthetic', notes='Este làm mềm nhẹ, không nhờn. Thay silicone bay hơi.'),
+    v13('ing_bis_diglyceryl_polyacyladipate_1', 'Bis-diglyceryl polyacyladipat-1', 'Bis-Diglyceryl Polyacyladipate-1', 'Bis-Diglyceryl Polyacyladipate-1', ['emollient'], 'oil', 1.0, 10.0, 'plant_derived_modified', notes='Este đặc thay lanolin. Bám tốt cho son dưỡng.'),
+    v13('ing_behenyl_dimer_dilinoleate', 'Behenyl dimer dilinoleat', 'Behenyl Dimer Dilinoleate', 'Behenyl Dimer Dilinoleate', ['emollient'], 'oil', 1.0, 10.0, 'plant_derived_modified', notes='Este đặc tạo màng. Tạo độ bám cho son lì.'),
+    v13('ing_c6_14_olefin', 'Olefin C6-14', 'C6-14 Olefin', 'C6-14 Olefin', ['emollient', 'solvent'], 'oil', 1.0, 20.0, 'synthetic', notes='Hydrocarbon nhẹ. Làm mềm nhẹ, khô nhanh.'),
+    v13('ing_hydrogenated_styrene_isoprene_copolymer', 'Hydrogenated styrene/isoprene copolymer', 'Hydrogenated Styrene/Isoprene Copolymer', 'Hydrogenated Styrene/Isoprene Copolymer', ['thickener'], 'oil', 0.5, 5.0, 'synthetic', notes='Polyme tạo gel dầu. Làm đặc dầu khoáng, dầu tẩy trang dạng gel.'),
+    v13('ing_ethylene_propylene_styrene_copolymer', 'Ethylene/propylene/styrene copolymer', 'Ethylene/Propylene/Styrene Copolymer', 'Ethylene/Propylene/Styrene Copolymer', ['thickener'], 'oil', 0.5, 5.0, 'synthetic', notes='Polyme tạo gel dầu. Hay đi kèm hydrogenated polyisobutene (Versagel).'),
+    v13('ing_butylene_ethylene_styrene_copolymer', 'Butylene/ethylene/styrene copolymer', 'Butylene/Ethylene/Styrene Copolymer', 'Butylene/Ethylene/Styrene Copolymer', ['thickener'], 'oil', 0.5, 5.0, 'synthetic', notes='Polyme tạo gel dầu. Hay đi kèm ethylene/propylene/styrene copolymer.'),
+    v13('ing_glyceryl_hydroxystearate', 'Glyceryl hydroxystearat', 'Glyceryl Hydroxystearate', 'Glyceryl Hydroxystearate', ['thickener', 'emollient'], 'oil', 1.0, 5.0, 'plant_derived_modified', notes='Chất làm đặc pha dầu. Tạo cấu trúc cho son, sáp.'),
+    v13('ing_ricinoleic_acid', 'Axit ricinoleic', 'Ricinoleic Acid', 'Ricinoleic Acid', ['emollient'], 'oil', 0.5, 5.0, 'plant', notes='Axit béo chính của dầu thầu dầu. Dùng trong xà phòng, sản phẩm tóc.'),
+    v13('ing_disiloxane', 'Disiloxan', 'Disiloxane', 'Disiloxane', ['emollient', 'solvent'], 'cool_down', 1.0, 30.0, 'synthetic', notes='Silicone bay hơi rất nhanh. Không để lại màng; thay D5.'),
+    v13('ing_caprylyl_trimethicone', 'Caprylyl trimethicone', 'Caprylyl Trimethicone', 'Caprylyl Trimethicone', ['emollient'], 'oil', 1.0, 20.0, 'synthetic', notes='Silicone nhẹ, tán tốt. Hoà tan chất lọc UV, bột màu.'),
+    v13('ing_cetyl_dimethicone', 'Cetyl dimethicone', 'Cetyl Dimethicone', 'Cetyl Dimethicone', ['emollient'], 'oil', 1.0, 10.0, 'synthetic', notes='Silicone gắn alkyl, làm mềm. Tương hợp tốt với dầu hữu cơ.'),
+    v13('ing_peg_ppg_18_18_dimethicone', 'PEG/PPG-18/18 dimethicone', 'PEG/PPG-18/18 Dimethicone', 'PEG/PPG-18/18 Dimethicone', ['emulsifier'], 'oil', 1.0, 3.0, 'synthetic', notes='Chất nhũ hoá nước trong silicone. Thường bán dạng hỗn hợp với cyclopentasiloxane.'),
+    v13('ing_dimethicone_peg_10_15_crosspolymer', 'Dimethicone/PEG-10/15 crosspolymer', 'Dimethicone/PEG-10/15 Crosspolymer', 'Dimethicone/PEG-10/15 Crosspolymer', ['emulsifier', 'thickener'], 'oil', 1.0, 5.0, 'synthetic', notes='Gel silicone nhũ hoá W/Si. Tạo kem nền W/Si mịn.'),
+    v13('ing_vinyl_dimethicone_methicone_silsesquioxane_crosspolymer', 'Bột silicone vinyl dimethicone/methicone silsesquioxane', 'Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer', 'Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer', ['thickener'], 'oil', 1.0, 10.0, 'synthetic', notes='Bột silicone mịn, soft focus. Tạo cảm giác mịn, giảm bóng.'),
+    v13('ing_methicone_silsesquioxane_crosspolymer', 'Methicone silsesquioxane crosspolymer', 'Methicone Silsesquioxane Crosspolymer', 'Methicone Silsesquioxane Crosspolymer', ['thickener'], 'oil', 1.0, 10.0, 'synthetic', notes='Bột silicone mịn. Giảm bóng, cảm giác khô.'),
+    v13('ing_bis_hydroxyethoxypropyl_dimethicone', 'Bis-hydroxyethoxypropyl dimethicone', 'Bis-Hydroxyethoxypropyl Dimethicone', 'Bis-Hydroxyethoxypropyl Dimethicone', ['conditioning', 'emollient'], 'oil', 0.5, 5.0, 'synthetic', notes='Silicone dưỡng mượt. Phân tán được trong nước.'),
+    v13('ing_amodimethicone_morpholinomethyl_silsesquioxane_copolymer', 'Amodimethicone/morpholinomethyl silsesquioxane copolymer', 'Amodimethicone/Morpholinomethyl Silsesquioxane Copolymer', 'Amodimethicone/Morpholinomethyl Silsesquioxane Copolymer', ['conditioning'], 'water', 0.5, 3.0, 'synthetic', notes='Silicone amin dưỡng tóc hư. Bám chọn lọc lên vùng tóc hư.'),
+    v13('ing_butoxy_peg_4_pg_amodimethicone', 'Butoxy PEG-4 PG-amodimethicone', 'Butoxy PEG-4 PG-Amodimethicone', 'Butoxy PEG-4 PG-Amodimethicone', ['conditioning'], 'water', 0.5, 3.0, 'synthetic', notes='Silicone amin dưỡng tóc. Dùng trong dầu xả.'),
+    v13('ing_divinyldimethicone_dimethicone_copolymer', 'Divinyldimethicone/dimethicone copolymer', 'Divinyldimethicone/Dimethicone Copolymer', 'Divinyldimethicone/Dimethicone Copolymer', ['conditioning'], 'water', 0.5, 5.0, 'synthetic', notes='Nhũ tương silicone phân tử lớn. Bán dạng nhũ tương; dưỡng mượt tóc.'),
+    v13('ing_sorbitan_palmitate', 'Sorbitan palmitat', 'Sorbitan Palmitate', 'Sorbitan Palmitate', ['co_emulsifier'], 'oil', 1.0, 5.0, 'plant_derived_modified', notes='Chất đồng nhũ hoá (HLB 6,7). Phối với polysorbate 40.'),
+    v13('ing_sorbitan_trioleate', 'Sorbitan trioleat', 'Sorbitan Trioleate', 'Sorbitan Trioleate', ['emulsifier'], 'oil', 1.0, 5.0, 'plant_derived_modified', notes='Chất nhũ hoá W/O (HLB 1,8). Dùng cho nhũ tương nước trong dầu.'),
+    v13('ing_peg_8_isostearate', 'PEG-8 isostearat', 'PEG-8 Isostearate', 'PEG-8 Isostearate', ['emulsifier'], 'water', 0.5, 5.0, 'synthetic', notes='Chất nhũ hoá, hoà tan. Hoà tan dầu nhẹ.'),
+    v13('ing_peg_55_propylene_glycol_oleate', 'PEG-55 propylene glycol oleat', 'PEG-55 Propylene Glycol Oleate', 'PEG-55 Propylene Glycol Oleate', ['thickener'], 'water', 0.5, 3.0, 'synthetic', notes='Chất làm đặc cho dầu gội. Làm đặc chất hoạt động bề mặt.'),
+    v13('ing_peg_18_glyceryl_oleate_cocoate', 'PEG-18 glyceryl oleat/cocoat', 'PEG-18 Glyceryl Oleate/Cocoate', 'PEG-18 Glyceryl Oleate/Cocoate', ['thickener', 'emollient'], 'water', 0.5, 3.0, 'synthetic', notes='Chất làm đặc, làm mềm cho dầu gội. Bổ sung độ ẩm cho sản phẩm làm sạch.'),
+    v13('ing_steareth_10', 'Steareth-10', 'Steareth-10', 'Steareth-10', ['emulsifier'], 'oil', 1.0, 5.0, 'synthetic', notes='Chất nhũ hoá O/W. Phối với steareth-2.'),
+    v13('ing_ceteth_10', 'Ceteth-10', 'Ceteth-10', 'Ceteth-10', ['emulsifier'], 'oil', 1.0, 5.0, 'synthetic', notes='Chất nhũ hoá O/W.'),
+    v13('ing_deceth_7', 'Deceth-7', 'Deceth-7', 'Deceth-7', ['emulsifier', 'surfactant'], 'water', 0.5, 5.0, 'synthetic', notes='Chất nhũ hoá, làm ướt. Hoà tan, làm sạch nhẹ.'),
+    v13('ing_polyglyceryl_3_dicitrate_stearate', 'Polyglyceryl-3 dicitrat/stearat', 'Polyglyceryl-3 Dicitrate/Stearate', 'Polyglyceryl-3 Dicitrate/Stearate', ['emulsifier'], 'oil', 2.0, 4.0, 'plant_derived_modified', notes='Chất nhũ hoá tự nhiên O/W. Không PEG, tạo kem mềm.'),
+    v13('ing_polyglyceryl_5_laurate', 'Polyglyceryl-5 laurat', 'Polyglyceryl-5 Laurate', 'Polyglyceryl-5 Laurate', ['emulsifier'], 'water', 1.0, 5.0, 'plant_derived_modified', notes='Chất hoà tan, làm sạch dịu. Không PEG.'),
+    v13('ing_polyglyceryl_4_laurate_sebacate', 'Polyglyceryl-4 laurat/sebacat', 'Polyglyceryl-4 Laurate/Sebacate', 'Polyglyceryl-4 Laurate/Sebacate', ['emulsifier'], 'water', 1.0, 5.0, 'plant_derived_modified', notes='Chất hoà tan tinh dầu tự nhiên. Thường phối với polyglyceryl-6 caprylat/caprat.'),
+    v13('ing_polyglyceryl_6_caprylate_caprate', 'Polyglyceryl-6 caprylat/caprat', 'Polyglyceryl-6 Caprylate/Caprate', 'Polyglyceryl-6 Caprylate/Caprate', ['emulsifier'], 'water', 1.0, 5.0, 'plant_derived_modified', notes='Chất hoà tan tự nhiên. Không PEG.'),
+    v13('ing_capryloyl_glycerin_sebacic_acid_copolymer', 'Capryloyl glycerin/sebacic acid copolymer', 'Capryloyl Glycerin/Sebacic Acid Copolymer', 'Capryloyl Glycerin/Sebacic Acid Copolymer', ['emollient'], 'oil', 1.0, 10.0, 'plant_derived_modified', notes='Polyme làm mềm thay silicone. Tạo cảm giác mượt, nguồn thực vật.'),
+    v13('ing_sodium_laureth_5_carboxylate', 'Natri laureth-5 carboxylat', 'Sodium Laureth-5 Carboxylate', 'Sodium Laureth-5 Carboxylate', ['surfactant'], 'water', 2.0, 10.0, 'synthetic', notes='Chất hoạt động bề mặt dịu.'),
+    v13('ing_sodium_laureth_13_carboxylate', 'Natri laureth-13 carboxylat', 'Sodium Laureth-13 Carboxylate', 'Sodium Laureth-13 Carboxylate', ['surfactant'], 'water', 2.0, 10.0, 'synthetic', notes='Chất hoạt động bề mặt rất dịu. Dùng cho sản phẩm trẻ em.'),
+    v13('ing_sodium_lauroyl_aspartate', 'Natri lauroyl aspartat', 'Sodium Lauroyl Aspartate', 'Sodium Lauroyl Aspartate', ['surfactant'], 'water', 2.0, 15.0, 'plant_derived_modified', notes='Chất hoạt động bề mặt axit amin.'),
+    v13('ing_sodium_lauroyl_hydrolyzed_silk', 'Natri lauroyl hydrolyzed silk', 'Sodium Lauroyl Hydrolyzed Silk', 'Sodium Lauroyl Hydrolyzed Silk', ['surfactant', 'conditioning'], 'water', 1.0, 10.0, 'animal', notes='Chất làm sạch dịu từ protein tơ tằm.'),
+    v13('ing_babassuamidopropyl_betaine', 'Babassuamidopropyl betain', 'Babassuamidopropyl Betaine', 'Babassuamidopropyl Betaine', ['surfactant'], 'water', 2.0, 15.0, 'plant_derived_modified', notes='Chất hoạt động bề mặt lưỡng tính. Từ dầu babassu; thay cocamidopropyl betaine.'),
+    v13('ing_capryl_capramidopropyl_betaine', 'Capryl/capramidopropyl betain', 'Capryl/Capramidopropyl Betaine', 'Capryl/Capramidopropyl Betaine', ['surfactant'], 'water', 2.0, 15.0, 'plant_derived_modified', notes='Chất hoạt động bề mặt lưỡng tính chuỗi ngắn. Ít bọt, làm sạch dịu.'),
+    v13('ing_cocamidopropyl_dimethylamine', 'Cocamidopropyl dimethylamin', 'Cocamidopropyl Dimethylamine', 'Cocamidopropyl Dimethylamine', ['conditioning'], 'water', 0.5, 3.0, 'plant_derived_modified', notes='Chất dưỡng tóc (cation khi pH thấp). Hay gặp trong dầu xả.'),
+    v13('ing_myristamine_oxide', 'Myristamin oxid', 'Myristamine Oxide', 'Myristamine Oxide', ['surfactant'], 'water', 1.0, 5.0, 'synthetic', notes='Chất tăng bọt.'),
+    v13('ing_sodium_cocoyl_methyl_isethionate', 'Natri cocoyl methyl isethionat', 'Sodium Cocoyl Methyl Isethionate', 'Sodium Cocoyl Methyl Isethionate', ['surfactant'], 'water', 2.0, 15.0, 'plant_derived_modified', notes='Chất hoạt động bề mặt dịu, tan tốt.'),
+    v13('ing_sodium_oleoyl_isethionate', 'Natri oleoyl isethionat', 'Sodium Oleoyl Isethionate', 'Sodium Oleoyl Isethionate', ['surfactant'], 'water', 2.0, 15.0, 'plant_derived_modified', notes='Chất hoạt động bề mặt dịu, ít khô.'),
+    v13('ing_sodium_lauryl_sarcosinate', 'Natri lauryl sarcosinat', 'Sodium Lauryl Sarcosinate', 'Sodium Lauryl Sarcosinate', ['surfactant'], 'water', 2.0, 15.0, 'synthetic', notes='Chất hoạt động bề mặt nhiều bọt.'),
+    v13('ing_sodium_cumenesulfonate', 'Natri cumenesulfonat', 'Sodium Cumenesulfonate', 'Sodium Cumenesulfonate', ['solvent'], 'water', 0.5, 5.0, 'synthetic', notes='Chất hydrotrope giảm nhớt. Giúp hoà tan, chỉnh độ nhớt chất tẩy rửa.'),
+    v13('ing_polyacrylate_13', 'Polyacrylate-13', 'Polyacrylate-13', 'Polyacrylate-13', ['thickener'], 'water', 0.5, 3.0, 'synthetic', notes='Polyme làm đặc dạng lỏng. Thành phần của chất làm đặc lỏng Sepiplus 400 (cùng polyisobutene, polysorbate 20).'),
+    v13('ing_sodium_acrylate_sodium_acryloyldimethyl_taurate_copolymer', 'Sodium acrylate/sodium acryloyldimethyl taurate copolymer', 'Sodium Acrylate/Sodium Acryloyldimethyl Taurate Copolymer', 'Sodium Acrylate/Sodium Acryloyldimethyl Taurate Copolymer', ['thickener', 'emulsifier'], 'water', 0.5, 3.0, 'synthetic', notes='Polyme làm đặc dạng lỏng. Thường bán kèm isohexadecane, polysorbate 80 (Simulgel EG).'),
+    v13('ing_glyceryl_acrylate_acrylic_acid_copolymer', 'Glyceryl acrylate/acrylic acid copolymer', 'Glyceryl Acrylate/Acrylic Acid Copolymer', 'Glyceryl Acrylate/Acrylic Acid Copolymer', ['humectant'], 'water', 1.0, 10.0, 'synthetic', notes='Polyme giữ ẩm. Tạo cảm giác mượt, giữ nước.'),
+    v13('ing_hydrolyzed_wheat_starch', 'Tinh bột lúa mì thuỷ phân', 'Hydrolyzed Wheat Starch', 'Hydrolyzed Wheat Starch', ['humectant'], 'water', 0.5, 3.0, 'plant_derived_modified', notes='Chất giữ ẩm, tạo màng nhẹ. Có nguồn gốc lúa mì.', allergens=['wheat']),
+    v13('ing_tetrahydroxypropyl_ethylenediamine', 'Tetrahydroxypropyl ethylenediamin', 'Tetrahydroxypropyl Ethylenediamine', 'Tetrahydroxypropyl Ethylenediamine', ['ph_adjuster'], 'water', 0.1, 2.0, 'synthetic', notes='Chất điều chỉnh pH, tạo phức. Hay dùng trong sản phẩm trị mụn với axit salicylic.'),
+    v13('ing_stearyl_triethoxysilane', 'Stearyl triethoxysilan', 'Stearyl Triethoxysilane', 'Stearyl Triethoxysilane', ['emollient'], 'oil', 0.5, 3.0, 'synthetic', notes='Chất xử lý bề mặt bột màu. Giúp bột màu kỵ nước, dễ phân tán.'),
+    v13('ing_oxidized_glutathione', 'Glutathion oxy hoá', 'Oxidized Glutathione', 'Oxidized Glutathione', ['active'], 'water', 0.1, 2.0, 'fermented', notes='Hoạt chất làm sáng. Dạng oxy hoá, bền hơn glutathion khử.'),
+    v13('ing_citronellyl_methylcrotonate', 'Citronellyl methylcrotonat', 'Citronellyl Methylcrotonate', 'Citronellyl Methylcrotonate', ['fragrance'], 'cool_down', 0.1, 2.0, 'synthetic', notes='Chất tạo hương hoa, trái cây.', allergens=['fragrance']),
+]
+for _i, _s in zip(V56, [['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing']]):
+    _i['source_ids'] = _s
+ingredients += V56
+ING.update({i["id"]: i for i in V56})
+warnings += [
+    w("wrn_i_peg_4_trimethylolpropane_triacrylate", "ingredient", "ing_peg_4_trimethylolpropane_triacrylate", "warning", "allergy",
+      "PEG-4 TMPTA: gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian bằng đèn phù hợp.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_hexanediol_dimethacrylate", "ingredient", "ing_hexanediol_dimethacrylate", "warning", "allergy",
+      "Hexanediol dimethacrylat: gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian bằng đèn phù hợp.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_trimethylolpropane_trimethacrylate", "ingredient", "ing_trimethylolpropane_trimethacrylate", "warning", "allergy",
+      "TMPTMA: gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian bằng đèn phù hợp.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_pentaerythrityl_tetraacrylate", "ingredient", "ing_pentaerythrityl_tetraacrylate", "warning", "allergy",
+      "Pentaerythrityl tetraacrylat: gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian bằng đèn phù hợp.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_pentaerythrityl_triacrylate", "ingredient", "ing_pentaerythrityl_triacrylate", "warning", "allergy",
+      "Pentaerythrityl triacrylat: gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian bằng đèn phù hợp.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_isobornyl_methacrylate", "ingredient", "ing_isobornyl_methacrylate", "warning", "allergy",
+      "Isobornyl methacrylat: gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian bằng đèn phù hợp.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_ethyl_methacrylate", "ingredient", "ing_ethyl_methacrylate", "warning", "allergy",
+      "Ethyl methacrylat: gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian bằng đèn phù hợp.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_disiloxane", "ingredient", "ing_disiloxane", "info", "handling",
+      "Disiloxan: rất dễ bay hơi, dễ cháy; tránh lửa, pha ở nơi thoáng.",
+      ['src_opencosmetic_editorial']),
+]
+
 
 
 
@@ -5838,6 +5937,7 @@ ORIGIN.update({i['id']: i.pop('_origin') for i in V52})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V53})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V54})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V55})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V56})
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"

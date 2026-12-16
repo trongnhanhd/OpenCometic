@@ -75032,6 +75032,1709 @@
       "status": "approved",
       "origin": "plant",
       "is_vegan": true
+    },
+    {
+      "id": "ing_peg_4_trimethylolpropane_triacrylate",
+      "name_vi": "PEG-4 trimethylolpropane triacrylat",
+      "name_en": "PEG-4 Trimethylolpropane Triacrylate",
+      "inci_name": "PEG-4 Trimethylolpropane Triacrylate",
+      "is_blend": false,
+      "inci_components": [
+        "PEG-4 Trimethylolpropane Triacrylate"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 30.0
+      },
+      "allergens": [],
+      "notes": "Monome liên kết chéo cho sơn gel. Acrylat gây mẫn cảm mạnh khi chưa đóng rắn.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hexanediol_dimethacrylate",
+      "name_vi": "Hexanediol dimethacrylat",
+      "name_en": "Hexanediol Dimethacrylate",
+      "inci_name": "Hexanediol Dimethacrylate",
+      "is_blend": false,
+      "inci_components": [
+        "Hexanediol Dimethacrylate"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 30.0
+      },
+      "allergens": [],
+      "notes": "Monome liên kết chéo cho sơn gel. Methacrylat gây mẫn cảm khi chưa đóng rắn.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_trimethylolpropane_trimethacrylate",
+      "name_vi": "Trimethylolpropane trimethacrylat",
+      "name_en": "Trimethylolpropane Trimethacrylate",
+      "inci_name": "Trimethylolpropane Trimethacrylate",
+      "is_blend": false,
+      "inci_components": [
+        "Trimethylolpropane Trimethacrylate"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 30.0
+      },
+      "allergens": [],
+      "notes": "Monome liên kết chéo cho sơn gel. Methacrylat gây mẫn cảm khi chưa đóng rắn.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_pentaerythrityl_tetraacrylate",
+      "name_vi": "Pentaerythrityl tetraacrylat",
+      "name_en": "Pentaerythrityl Tetraacrylate",
+      "inci_name": "Pentaerythrityl Tetraacrylate",
+      "is_blend": false,
+      "inci_components": [
+        "Pentaerythrityl Tetraacrylate"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Monome liên kết chéo cho sơn gel. Acrylat gây mẫn cảm mạnh khi chưa đóng rắn.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_pentaerythrityl_triacrylate",
+      "name_vi": "Pentaerythrityl triacrylat",
+      "name_en": "Pentaerythrityl Triacrylate",
+      "inci_name": "Pentaerythrityl Triacrylate",
+      "is_blend": false,
+      "inci_components": [
+        "Pentaerythrityl Triacrylate"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Monome liên kết chéo cho sơn gel. Acrylat gây mẫn cảm mạnh khi chưa đóng rắn.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_pentaerythrityl_tetramercaptopropionate",
+      "name_vi": "Pentaerythrityl tetramercaptopropionat",
+      "name_en": "Pentaerythrityl Tetramercaptopropionate",
+      "inci_name": "Pentaerythrityl Tetramercaptopropionate",
+      "is_blend": false,
+      "inci_components": [
+        "Pentaerythrityl Tetramercaptopropionate"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Chất liên kết thiol cho sơn gel. Giảm ức chế oxy khi đóng rắn; mùi lưu huỳnh.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_isobornyl_methacrylate",
+      "name_vi": "Isobornyl methacrylat",
+      "name_en": "Isobornyl Methacrylate",
+      "inci_name": "Isobornyl Methacrylate",
+      "is_blend": false,
+      "inci_components": [
+        "Isobornyl Methacrylate"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 30.0
+      },
+      "allergens": [],
+      "notes": "Monome cho sơn gel, đắp móng. Methacrylat gây mẫn cảm khi chưa đóng rắn.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ethyl_methacrylate",
+      "name_vi": "Ethyl methacrylat (EMA)",
+      "name_en": "Ethyl Methacrylate",
+      "inci_name": "Ethyl Methacrylate",
+      "is_blend": false,
+      "inci_components": [
+        "Ethyl Methacrylate"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 10.0,
+        "max": 90.0
+      },
+      "allergens": [],
+      "notes": "Monome đắp móng bột-nước. Thay MMA trong đắp móng; vẫn gây mẫn cảm, dễ cháy.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hydroxycyclohexyl_phenyl_ketone",
+      "name_vi": "Hydroxycyclohexyl phenyl keton",
+      "name_en": "Hydroxycyclohexyl Phenyl Ketone",
+      "inci_name": "Hydroxycyclohexyl Phenyl Ketone",
+      "is_blend": false,
+      "inci_components": [
+        "Hydroxycyclohexyl Phenyl Ketone"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất khơi mào quang hoá cho sơn gel. Giúp gel đóng rắn dưới đèn UV.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_triisostearyl_citrate",
+      "name_vi": "Triisostearyl citrat",
+      "name_en": "Triisostearyl Citrate",
+      "inci_name": "Triisostearyl Citrate",
+      "is_blend": false,
+      "inci_components": [
+        "Triisostearyl Citrate"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Este đặc, tạo độ bóng cho son. Thay dầu thầu dầu trong son bóng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_trimethylolpropane_triisostearate",
+      "name_vi": "Trimethylolpropane triisostearat",
+      "name_en": "Trimethylolpropane Triisostearate",
+      "inci_name": "Trimethylolpropane Triisostearate",
+      "is_blend": false,
+      "inci_components": [
+        "Trimethylolpropane Triisostearate"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Este đặc, bóng. Phân tán bột màu tốt.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_propylene_glycol_dicaprylate_dicaprate",
+      "name_vi": "Propylene glycol dicaprylat/dicaprat",
+      "name_en": "Propylene Glycol Dicaprylate/Dicaprate",
+      "inci_name": "Propylene Glycol Dicaprylate/Dicaprate",
+      "is_blend": false,
+      "inci_components": [
+        "Propylene Glycol Dicaprylate/Dicaprate"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Este làm mềm nhẹ. Khô thoáng; hoà tan chất lọc UV.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_diethylhexyl_succinate",
+      "name_vi": "Diethylhexyl succinat",
+      "name_en": "Diethylhexyl Succinate",
+      "inci_name": "Diethylhexyl Succinate",
+      "is_blend": false,
+      "inci_components": [
+        "Diethylhexyl Succinate"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 15.0
+      },
+      "allergens": [],
+      "notes": "Este làm mềm nhẹ, không nhờn. Thay silicone bay hơi.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_bis_diglyceryl_polyacyladipate_1",
+      "name_vi": "Bis-diglyceryl polyacyladipat-1",
+      "name_en": "Bis-Diglyceryl Polyacyladipate-1",
+      "inci_name": "Bis-Diglyceryl Polyacyladipate-1",
+      "is_blend": false,
+      "inci_components": [
+        "Bis-Diglyceryl Polyacyladipate-1"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Este đặc thay lanolin. Bám tốt cho son dưỡng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_behenyl_dimer_dilinoleate",
+      "name_vi": "Behenyl dimer dilinoleat",
+      "name_en": "Behenyl Dimer Dilinoleate",
+      "inci_name": "Behenyl Dimer Dilinoleate",
+      "is_blend": false,
+      "inci_components": [
+        "Behenyl Dimer Dilinoleate"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Este đặc tạo màng. Tạo độ bám cho son lì.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_c6_14_olefin",
+      "name_vi": "Olefin C6-14",
+      "name_en": "C6-14 Olefin",
+      "inci_name": "C6-14 Olefin",
+      "is_blend": false,
+      "inci_components": [
+        "C6-14 Olefin"
+      ],
+      "functions": [
+        "emollient",
+        "solvent"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Hydrocarbon nhẹ. Làm mềm nhẹ, khô nhanh.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hydrogenated_styrene_isoprene_copolymer",
+      "name_vi": "Hydrogenated styrene/isoprene copolymer",
+      "name_en": "Hydrogenated Styrene/Isoprene Copolymer",
+      "inci_name": "Hydrogenated Styrene/Isoprene Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Hydrogenated Styrene/Isoprene Copolymer"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Polyme tạo gel dầu. Làm đặc dầu khoáng, dầu tẩy trang dạng gel.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ethylene_propylene_styrene_copolymer",
+      "name_vi": "Ethylene/propylene/styrene copolymer",
+      "name_en": "Ethylene/Propylene/Styrene Copolymer",
+      "inci_name": "Ethylene/Propylene/Styrene Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Ethylene/Propylene/Styrene Copolymer"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Polyme tạo gel dầu. Hay đi kèm hydrogenated polyisobutene (Versagel).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_butylene_ethylene_styrene_copolymer",
+      "name_vi": "Butylene/ethylene/styrene copolymer",
+      "name_en": "Butylene/Ethylene/Styrene Copolymer",
+      "inci_name": "Butylene/Ethylene/Styrene Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Butylene/Ethylene/Styrene Copolymer"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Polyme tạo gel dầu. Hay đi kèm ethylene/propylene/styrene copolymer.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_glyceryl_hydroxystearate",
+      "name_vi": "Glyceryl hydroxystearat",
+      "name_en": "Glyceryl Hydroxystearate",
+      "inci_name": "Glyceryl Hydroxystearate",
+      "is_blend": false,
+      "inci_components": [
+        "Glyceryl Hydroxystearate"
+      ],
+      "functions": [
+        "thickener",
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất làm đặc pha dầu. Tạo cấu trúc cho son, sáp.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ricinoleic_acid",
+      "name_vi": "Axit ricinoleic",
+      "name_en": "Ricinoleic Acid",
+      "inci_name": "Ricinoleic Acid",
+      "is_blend": false,
+      "inci_components": [
+        "Ricinoleic Acid"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Axit béo chính của dầu thầu dầu. Dùng trong xà phòng, sản phẩm tóc.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_disiloxane",
+      "name_vi": "Disiloxan",
+      "name_en": "Disiloxane",
+      "inci_name": "Disiloxane",
+      "is_blend": false,
+      "inci_components": [
+        "Disiloxane"
+      ],
+      "functions": [
+        "emollient",
+        "solvent"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 30.0
+      },
+      "allergens": [],
+      "notes": "Silicone bay hơi rất nhanh. Không để lại màng; thay D5.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_caprylyl_trimethicone",
+      "name_vi": "Caprylyl trimethicone",
+      "name_en": "Caprylyl Trimethicone",
+      "inci_name": "Caprylyl Trimethicone",
+      "is_blend": false,
+      "inci_components": [
+        "Caprylyl Trimethicone"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Silicone nhẹ, tán tốt. Hoà tan chất lọc UV, bột màu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cetyl_dimethicone",
+      "name_vi": "Cetyl dimethicone",
+      "name_en": "Cetyl Dimethicone",
+      "inci_name": "Cetyl Dimethicone",
+      "is_blend": false,
+      "inci_components": [
+        "Cetyl Dimethicone"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Silicone gắn alkyl, làm mềm. Tương hợp tốt với dầu hữu cơ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_peg_ppg_18_18_dimethicone",
+      "name_vi": "PEG/PPG-18/18 dimethicone",
+      "name_en": "PEG/PPG-18/18 Dimethicone",
+      "inci_name": "PEG/PPG-18/18 Dimethicone",
+      "is_blend": false,
+      "inci_components": [
+        "PEG/PPG-18/18 Dimethicone"
+      ],
+      "functions": [
+        "emulsifier"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Chất nhũ hoá nước trong silicone. Thường bán dạng hỗn hợp với cyclopentasiloxane.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_dimethicone_peg_10_15_crosspolymer",
+      "name_vi": "Dimethicone/PEG-10/15 crosspolymer",
+      "name_en": "Dimethicone/PEG-10/15 Crosspolymer",
+      "inci_name": "Dimethicone/PEG-10/15 Crosspolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Dimethicone/PEG-10/15 Crosspolymer"
+      ],
+      "functions": [
+        "emulsifier",
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Gel silicone nhũ hoá W/Si. Tạo kem nền W/Si mịn.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_vinyl_dimethicone_methicone_silsesquioxane_crosspolymer",
+      "name_vi": "Bột silicone vinyl dimethicone/methicone silsesquioxane",
+      "name_en": "Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer",
+      "inci_name": "Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Bột silicone mịn, soft focus. Tạo cảm giác mịn, giảm bóng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_methicone_silsesquioxane_crosspolymer",
+      "name_vi": "Methicone silsesquioxane crosspolymer",
+      "name_en": "Methicone Silsesquioxane Crosspolymer",
+      "inci_name": "Methicone Silsesquioxane Crosspolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Methicone Silsesquioxane Crosspolymer"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Bột silicone mịn. Giảm bóng, cảm giác khô.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_bis_hydroxyethoxypropyl_dimethicone",
+      "name_vi": "Bis-hydroxyethoxypropyl dimethicone",
+      "name_en": "Bis-Hydroxyethoxypropyl Dimethicone",
+      "inci_name": "Bis-Hydroxyethoxypropyl Dimethicone",
+      "is_blend": false,
+      "inci_components": [
+        "Bis-Hydroxyethoxypropyl Dimethicone"
+      ],
+      "functions": [
+        "conditioning",
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Silicone dưỡng mượt. Phân tán được trong nước.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_amodimethicone_morpholinomethyl_silsesquioxane_copolymer",
+      "name_vi": "Amodimethicone/morpholinomethyl silsesquioxane copolymer",
+      "name_en": "Amodimethicone/Morpholinomethyl Silsesquioxane Copolymer",
+      "inci_name": "Amodimethicone/Morpholinomethyl Silsesquioxane Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Amodimethicone/Morpholinomethyl Silsesquioxane Copolymer"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Silicone amin dưỡng tóc hư. Bám chọn lọc lên vùng tóc hư.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_butoxy_peg_4_pg_amodimethicone",
+      "name_vi": "Butoxy PEG-4 PG-amodimethicone",
+      "name_en": "Butoxy PEG-4 PG-Amodimethicone",
+      "inci_name": "Butoxy PEG-4 PG-Amodimethicone",
+      "is_blend": false,
+      "inci_components": [
+        "Butoxy PEG-4 PG-Amodimethicone"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Silicone amin dưỡng tóc. Dùng trong dầu xả.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_divinyldimethicone_dimethicone_copolymer",
+      "name_vi": "Divinyldimethicone/dimethicone copolymer",
+      "name_en": "Divinyldimethicone/Dimethicone Copolymer",
+      "inci_name": "Divinyldimethicone/Dimethicone Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Divinyldimethicone/Dimethicone Copolymer"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Nhũ tương silicone phân tử lớn. Bán dạng nhũ tương; dưỡng mượt tóc.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sorbitan_palmitate",
+      "name_vi": "Sorbitan palmitat",
+      "name_en": "Sorbitan Palmitate",
+      "inci_name": "Sorbitan Palmitate",
+      "is_blend": false,
+      "inci_components": [
+        "Sorbitan Palmitate"
+      ],
+      "functions": [
+        "co_emulsifier"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất đồng nhũ hoá (HLB 6,7). Phối với polysorbate 40.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sorbitan_trioleate",
+      "name_vi": "Sorbitan trioleat",
+      "name_en": "Sorbitan Trioleate",
+      "inci_name": "Sorbitan Trioleate",
+      "is_blend": false,
+      "inci_components": [
+        "Sorbitan Trioleate"
+      ],
+      "functions": [
+        "emulsifier"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất nhũ hoá W/O (HLB 1,8). Dùng cho nhũ tương nước trong dầu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_peg_8_isostearate",
+      "name_vi": "PEG-8 isostearat",
+      "name_en": "PEG-8 Isostearate",
+      "inci_name": "PEG-8 Isostearate",
+      "is_blend": false,
+      "inci_components": [
+        "PEG-8 Isostearate"
+      ],
+      "functions": [
+        "emulsifier"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất nhũ hoá, hoà tan. Hoà tan dầu nhẹ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_peg_55_propylene_glycol_oleate",
+      "name_vi": "PEG-55 propylene glycol oleat",
+      "name_en": "PEG-55 Propylene Glycol Oleate",
+      "inci_name": "PEG-55 Propylene Glycol Oleate",
+      "is_blend": false,
+      "inci_components": [
+        "PEG-55 Propylene Glycol Oleate"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Chất làm đặc cho dầu gội. Làm đặc chất hoạt động bề mặt.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_peg_18_glyceryl_oleate_cocoate",
+      "name_vi": "PEG-18 glyceryl oleat/cocoat",
+      "name_en": "PEG-18 Glyceryl Oleate/Cocoate",
+      "inci_name": "PEG-18 Glyceryl Oleate/Cocoate",
+      "is_blend": false,
+      "inci_components": [
+        "PEG-18 Glyceryl Oleate/Cocoate"
+      ],
+      "functions": [
+        "thickener",
+        "emollient"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Chất làm đặc, làm mềm cho dầu gội. Bổ sung độ ẩm cho sản phẩm làm sạch.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_steareth_10",
+      "name_vi": "Steareth-10",
+      "name_en": "Steareth-10",
+      "inci_name": "Steareth-10",
+      "is_blend": false,
+      "inci_components": [
+        "Steareth-10"
+      ],
+      "functions": [
+        "emulsifier"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất nhũ hoá O/W. Phối với steareth-2.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ceteth_10",
+      "name_vi": "Ceteth-10",
+      "name_en": "Ceteth-10",
+      "inci_name": "Ceteth-10",
+      "is_blend": false,
+      "inci_components": [
+        "Ceteth-10"
+      ],
+      "functions": [
+        "emulsifier"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất nhũ hoá O/W.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_deceth_7",
+      "name_vi": "Deceth-7",
+      "name_en": "Deceth-7",
+      "inci_name": "Deceth-7",
+      "is_blend": false,
+      "inci_components": [
+        "Deceth-7"
+      ],
+      "functions": [
+        "emulsifier",
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất nhũ hoá, làm ướt. Hoà tan, làm sạch nhẹ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_polyglyceryl_3_dicitrate_stearate",
+      "name_vi": "Polyglyceryl-3 dicitrat/stearat",
+      "name_en": "Polyglyceryl-3 Dicitrate/Stearate",
+      "inci_name": "Polyglyceryl-3 Dicitrate/Stearate",
+      "is_blend": false,
+      "inci_components": [
+        "Polyglyceryl-3 Dicitrate/Stearate"
+      ],
+      "functions": [
+        "emulsifier"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 2.0,
+        "max": 4.0
+      },
+      "allergens": [],
+      "notes": "Chất nhũ hoá tự nhiên O/W. Không PEG, tạo kem mềm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_polyglyceryl_5_laurate",
+      "name_vi": "Polyglyceryl-5 laurat",
+      "name_en": "Polyglyceryl-5 Laurate",
+      "inci_name": "Polyglyceryl-5 Laurate",
+      "is_blend": false,
+      "inci_components": [
+        "Polyglyceryl-5 Laurate"
+      ],
+      "functions": [
+        "emulsifier"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất hoà tan, làm sạch dịu. Không PEG.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_polyglyceryl_4_laurate_sebacate",
+      "name_vi": "Polyglyceryl-4 laurat/sebacat",
+      "name_en": "Polyglyceryl-4 Laurate/Sebacate",
+      "inci_name": "Polyglyceryl-4 Laurate/Sebacate",
+      "is_blend": false,
+      "inci_components": [
+        "Polyglyceryl-4 Laurate/Sebacate"
+      ],
+      "functions": [
+        "emulsifier"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất hoà tan tinh dầu tự nhiên. Thường phối với polyglyceryl-6 caprylat/caprat.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_polyglyceryl_6_caprylate_caprate",
+      "name_vi": "Polyglyceryl-6 caprylat/caprat",
+      "name_en": "Polyglyceryl-6 Caprylate/Caprate",
+      "inci_name": "Polyglyceryl-6 Caprylate/Caprate",
+      "is_blend": false,
+      "inci_components": [
+        "Polyglyceryl-6 Caprylate/Caprate"
+      ],
+      "functions": [
+        "emulsifier"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất hoà tan tự nhiên. Không PEG.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_capryloyl_glycerin_sebacic_acid_copolymer",
+      "name_vi": "Capryloyl glycerin/sebacic acid copolymer",
+      "name_en": "Capryloyl Glycerin/Sebacic Acid Copolymer",
+      "inci_name": "Capryloyl Glycerin/Sebacic Acid Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Capryloyl Glycerin/Sebacic Acid Copolymer"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Polyme làm mềm thay silicone. Tạo cảm giác mượt, nguồn thực vật.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_laureth_5_carboxylate",
+      "name_vi": "Natri laureth-5 carboxylat",
+      "name_en": "Sodium Laureth-5 Carboxylate",
+      "inci_name": "Sodium Laureth-5 Carboxylate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Laureth-5 Carboxylate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 2.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt dịu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_laureth_13_carboxylate",
+      "name_vi": "Natri laureth-13 carboxylat",
+      "name_en": "Sodium Laureth-13 Carboxylate",
+      "inci_name": "Sodium Laureth-13 Carboxylate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Laureth-13 Carboxylate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 2.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt rất dịu. Dùng cho sản phẩm trẻ em.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_lauroyl_aspartate",
+      "name_vi": "Natri lauroyl aspartat",
+      "name_en": "Sodium Lauroyl Aspartate",
+      "inci_name": "Sodium Lauroyl Aspartate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Lauroyl Aspartate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 2.0,
+        "max": 15.0
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt axit amin.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_lauroyl_hydrolyzed_silk",
+      "name_vi": "Natri lauroyl hydrolyzed silk",
+      "name_en": "Sodium Lauroyl Hydrolyzed Silk",
+      "inci_name": "Sodium Lauroyl Hydrolyzed Silk",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Lauroyl Hydrolyzed Silk"
+      ],
+      "functions": [
+        "surfactant",
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Chất làm sạch dịu từ protein tơ tằm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
+    },
+    {
+      "id": "ing_babassuamidopropyl_betaine",
+      "name_vi": "Babassuamidopropyl betain",
+      "name_en": "Babassuamidopropyl Betaine",
+      "inci_name": "Babassuamidopropyl Betaine",
+      "is_blend": false,
+      "inci_components": [
+        "Babassuamidopropyl Betaine"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 2.0,
+        "max": 15.0
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt lưỡng tính. Từ dầu babassu; thay cocamidopropyl betaine.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_capryl_capramidopropyl_betaine",
+      "name_vi": "Capryl/capramidopropyl betain",
+      "name_en": "Capryl/Capramidopropyl Betaine",
+      "inci_name": "Capryl/Capramidopropyl Betaine",
+      "is_blend": false,
+      "inci_components": [
+        "Capryl/Capramidopropyl Betaine"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 2.0,
+        "max": 15.0
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt lưỡng tính chuỗi ngắn. Ít bọt, làm sạch dịu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cocamidopropyl_dimethylamine",
+      "name_vi": "Cocamidopropyl dimethylamin",
+      "name_en": "Cocamidopropyl Dimethylamine",
+      "inci_name": "Cocamidopropyl Dimethylamine",
+      "is_blend": false,
+      "inci_components": [
+        "Cocamidopropyl Dimethylamine"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Chất dưỡng tóc (cation khi pH thấp). Hay gặp trong dầu xả.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_myristamine_oxide",
+      "name_vi": "Myristamin oxid",
+      "name_en": "Myristamine Oxide",
+      "inci_name": "Myristamine Oxide",
+      "is_blend": false,
+      "inci_components": [
+        "Myristamine Oxide"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất tăng bọt.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_cocoyl_methyl_isethionate",
+      "name_vi": "Natri cocoyl methyl isethionat",
+      "name_en": "Sodium Cocoyl Methyl Isethionate",
+      "inci_name": "Sodium Cocoyl Methyl Isethionate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Cocoyl Methyl Isethionate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 2.0,
+        "max": 15.0
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt dịu, tan tốt.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_oleoyl_isethionate",
+      "name_vi": "Natri oleoyl isethionat",
+      "name_en": "Sodium Oleoyl Isethionate",
+      "inci_name": "Sodium Oleoyl Isethionate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Oleoyl Isethionate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 2.0,
+        "max": 15.0
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt dịu, ít khô.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_lauryl_sarcosinate",
+      "name_vi": "Natri lauryl sarcosinat",
+      "name_en": "Sodium Lauryl Sarcosinate",
+      "inci_name": "Sodium Lauryl Sarcosinate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Lauryl Sarcosinate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 2.0,
+        "max": 15.0
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt nhiều bọt.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_cumenesulfonate",
+      "name_vi": "Natri cumenesulfonat",
+      "name_en": "Sodium Cumenesulfonate",
+      "inci_name": "Sodium Cumenesulfonate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Cumenesulfonate"
+      ],
+      "functions": [
+        "solvent"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất hydrotrope giảm nhớt. Giúp hoà tan, chỉnh độ nhớt chất tẩy rửa.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_polyacrylate_13",
+      "name_vi": "Polyacrylate-13",
+      "name_en": "Polyacrylate-13",
+      "inci_name": "Polyacrylate-13",
+      "is_blend": false,
+      "inci_components": [
+        "Polyacrylate-13"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polyme làm đặc dạng lỏng. Thành phần của chất làm đặc lỏng Sepiplus 400 (cùng polyisobutene, polysorbate 20).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_acrylate_sodium_acryloyldimethyl_taurate_copolymer",
+      "name_vi": "Sodium acrylate/sodium acryloyldimethyl taurate copolymer",
+      "name_en": "Sodium Acrylate/Sodium Acryloyldimethyl Taurate Copolymer",
+      "inci_name": "Sodium Acrylate/Sodium Acryloyldimethyl Taurate Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Acrylate/Sodium Acryloyldimethyl Taurate Copolymer"
+      ],
+      "functions": [
+        "thickener",
+        "emulsifier"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polyme làm đặc dạng lỏng. Thường bán kèm isohexadecane, polysorbate 80 (Simulgel EG).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_glyceryl_acrylate_acrylic_acid_copolymer",
+      "name_vi": "Glyceryl acrylate/acrylic acid copolymer",
+      "name_en": "Glyceryl Acrylate/Acrylic Acid Copolymer",
+      "inci_name": "Glyceryl Acrylate/Acrylic Acid Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Glyceryl Acrylate/Acrylic Acid Copolymer"
+      ],
+      "functions": [
+        "humectant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Polyme giữ ẩm. Tạo cảm giác mượt, giữ nước.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hydrolyzed_wheat_starch",
+      "name_vi": "Tinh bột lúa mì thuỷ phân",
+      "name_en": "Hydrolyzed Wheat Starch",
+      "inci_name": "Hydrolyzed Wheat Starch",
+      "is_blend": false,
+      "inci_components": [
+        "Hydrolyzed Wheat Starch"
+      ],
+      "functions": [
+        "humectant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [
+        "wheat"
+      ],
+      "notes": "Chất giữ ẩm, tạo màng nhẹ. Có nguồn gốc lúa mì.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tetrahydroxypropyl_ethylenediamine",
+      "name_vi": "Tetrahydroxypropyl ethylenediamin",
+      "name_en": "Tetrahydroxypropyl Ethylenediamine",
+      "inci_name": "Tetrahydroxypropyl Ethylenediamine",
+      "is_blend": false,
+      "inci_components": [
+        "Tetrahydroxypropyl Ethylenediamine"
+      ],
+      "functions": [
+        "ph_adjuster"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Chất điều chỉnh pH, tạo phức. Hay dùng trong sản phẩm trị mụn với axit salicylic.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_stearyl_triethoxysilane",
+      "name_vi": "Stearyl triethoxysilan",
+      "name_en": "Stearyl Triethoxysilane",
+      "inci_name": "Stearyl Triethoxysilane",
+      "is_blend": false,
+      "inci_components": [
+        "Stearyl Triethoxysilane"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Chất xử lý bề mặt bột màu. Giúp bột màu kỵ nước, dễ phân tán.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_oxidized_glutathione",
+      "name_vi": "Glutathion oxy hoá",
+      "name_en": "Oxidized Glutathione",
+      "inci_name": "Oxidized Glutathione",
+      "is_blend": false,
+      "inci_components": [
+        "Oxidized Glutathione"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Hoạt chất làm sáng. Dạng oxy hoá, bền hơn glutathion khử.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_citronellyl_methylcrotonate",
+      "name_vi": "Citronellyl methylcrotonat",
+      "name_en": "Citronellyl Methylcrotonate",
+      "inci_name": "Citronellyl Methylcrotonate",
+      "is_blend": false,
+      "inci_components": [
+        "Citronellyl Methylcrotonate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 2.0
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Chất tạo hương hoa, trái cây.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
     }
   ],
   "regulatory_limits": [
@@ -97328,6 +99031,142 @@
       "severity": "info",
       "category": "usage",
       "text_vi": "EGF tái tổ hợp (sh-oligopeptid-1): rất nhạy nhiệt, vi sinh; bảo quản lạnh, dùng hệ bảo quản phù hợp.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_peg_4_trimethylolpropane_triacrylate",
+      "scope": "ingredient",
+      "target_id": "ing_peg_4_trimethylolpropane_triacrylate",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "PEG-4 TMPTA: gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian bằng đèn phù hợp.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_hexanediol_dimethacrylate",
+      "scope": "ingredient",
+      "target_id": "ing_hexanediol_dimethacrylate",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Hexanediol dimethacrylat: gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian bằng đèn phù hợp.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_trimethylolpropane_trimethacrylate",
+      "scope": "ingredient",
+      "target_id": "ing_trimethylolpropane_trimethacrylate",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "TMPTMA: gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian bằng đèn phù hợp.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_pentaerythrityl_tetraacrylate",
+      "scope": "ingredient",
+      "target_id": "ing_pentaerythrityl_tetraacrylate",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Pentaerythrityl tetraacrylat: gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian bằng đèn phù hợp.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_pentaerythrityl_triacrylate",
+      "scope": "ingredient",
+      "target_id": "ing_pentaerythrityl_triacrylate",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Pentaerythrityl triacrylat: gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian bằng đèn phù hợp.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_isobornyl_methacrylate",
+      "scope": "ingredient",
+      "target_id": "ing_isobornyl_methacrylate",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Isobornyl methacrylat: gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian bằng đèn phù hợp.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ethyl_methacrylate",
+      "scope": "ingredient",
+      "target_id": "ing_ethyl_methacrylate",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Ethyl methacrylat: gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian bằng đèn phù hợp.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_disiloxane",
+      "scope": "ingredient",
+      "target_id": "ing_disiloxane",
+      "severity": "info",
+      "category": "handling",
+      "text_vi": "Disiloxan: rất dễ bay hơi, dễ cháy; tránh lửa, pha ở nơi thoáng.",
       "source_ids": [
         "src_opencosmetic_editorial"
       ],

@@ -10368,5 +10368,141 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_peg_4_trimethylolpropane_triacrylate",
+    "scope": "ingredient",
+    "target_id": "ing_peg_4_trimethylolpropane_triacrylate",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "PEG-4 TMPTA: gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian bằng đèn phù hợp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hexanediol_dimethacrylate",
+    "scope": "ingredient",
+    "target_id": "ing_hexanediol_dimethacrylate",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Hexanediol dimethacrylat: gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian bằng đèn phù hợp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_trimethylolpropane_trimethacrylate",
+    "scope": "ingredient",
+    "target_id": "ing_trimethylolpropane_trimethacrylate",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "TMPTMA: gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian bằng đèn phù hợp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_pentaerythrityl_tetraacrylate",
+    "scope": "ingredient",
+    "target_id": "ing_pentaerythrityl_tetraacrylate",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Pentaerythrityl tetraacrylat: gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian bằng đèn phù hợp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_pentaerythrityl_triacrylate",
+    "scope": "ingredient",
+    "target_id": "ing_pentaerythrityl_triacrylate",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Pentaerythrityl triacrylat: gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian bằng đèn phù hợp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_isobornyl_methacrylate",
+    "scope": "ingredient",
+    "target_id": "ing_isobornyl_methacrylate",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Isobornyl methacrylat: gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian bằng đèn phù hợp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ethyl_methacrylate",
+    "scope": "ingredient",
+    "target_id": "ing_ethyl_methacrylate",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Ethyl methacrylat: gây dị ứng acrylat vĩnh viễn khi gel chưa đóng rắn dính da; chỉ dùng chuyên nghiệp, đóng rắn đủ thời gian bằng đèn phù hợp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_disiloxane",
+    "scope": "ingredient",
+    "target_id": "ing_disiloxane",
+    "severity": "info",
+    "category": "handling",
+    "text_vi": "Disiloxan: rất dễ bay hơi, dễ cháy; tránh lửa, pha ở nơi thoáng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
