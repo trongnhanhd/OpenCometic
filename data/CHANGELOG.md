@@ -57,6 +57,18 @@
 - `catalog/inci_catalog.csv`: thêm 15 chất phổ biến tiếp theo (Open Beauty Facts), thứ hạng 2758–2772; tổng 2772 (1756 popular).
 - `catalog/catalog_guides.csv`: thêm 71 hướng dẫn (tổng 1998): muối kẽm tan theo Phụ lục III/24 (sửa đổi (EU) 2026/909, tối đa 1% tính theo Zn), kẽm phenolsulfonat (III/25), nhôm zirconi chống mồ hôi (III/50), flo amin cho răng miệng, amoniac (III/4), amit DEA/DIPA, chiết xuất và nước cất thông/bách/linh sam (chỉ số peroxide dưới 10 mmol/L), cùng chiết xuất, nước cất thực vật và chất phổ biến còn lại. Bỏ qua chất có tên trong Phụ lục II (borat, zirconi dioxit, copolymer styrene/acrylat natri), hương liệu, chất màu, thuốc nhuộm tóc.
 
+## v2.22.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm hexyl nicotinat (tạo ấm) và nhôm clorua (chống mồ hôi), tổng 1258. Kèm 2 cảnh báo cách dùng do dự án viết, quản trị viên đã duyệt trong migration. Migration `20261221800000_ingredient_library_v42.sql`.
+
+## v2.21.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm 146 nguyên liệu (tổng 1256):
+  - Ester, triglycerid và sáp ester; mỡ động vật cho xà phòng, dầu emu.
+  - Nhũ hoá PEG và polyglyceryl; chất làm sạch dịu (axit amin, carboxylat, lưỡng tính).
+  - Chất dưỡng tóc cation, keratin cation.
+  - Ceramide 2 (NS) và AG, peptide, EGCG glucosid, canxi ascorbat, amoni lactat, calamine, zeolit.
+  - Chiết xuất thực vật và tảo.
+- Hướng dẫn dùng chuyển từ `catalog/catalog_guides.csv` (còn 828 sau cả hai đợt). Migration `20261221700000_ingredient_library_v41.sql`.
+
 ## v2.20.0 – 2026-12-16
 - Thư viện nguyên liệu: thêm 6 chất kèm cảnh báo cách dùng (tổng 1110):
   - Retinal, retinyl propionat, HPR: retinoid, kèm cảnh báo cho phụ nữ mang thai.
