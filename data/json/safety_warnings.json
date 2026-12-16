@@ -11451,5 +11451,73 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_vanda_coerulea_extract",
+    "scope": "ingredient",
+    "target_id": "ing_vanda_coerulea_extract",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Lan Vanda xanh thuộc phụ lục II CITES; nguyên liệu mỹ phẩm phải từ nuôi cấy có giấy tờ.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_aloe_ferox_leaf_extract",
+    "scope": "ingredient",
+    "target_id": "ing_aloe_ferox_leaf_extract",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Lô hội Cape: phần nhựa vàng chứa aloin (anthraquinon) có thể gây kích ứng; nên dùng loại đã khử aloin.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_laurus_nobilis_leaf_extract",
+    "scope": "ingredient",
+    "target_id": "ing_laurus_nobilis_leaf_extract",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "Lá nguyệt quế có thể chứa costunolid (sesquiterpen lacton) gây mẫn cảm; người dị ứng họ Cúc có thể dị ứng chéo.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_vitis_vinifera_fruit_cell_extract",
+    "scope": "ingredient",
+    "target_id": "ing_vitis_vinifera_fruit_cell_extract",
+    "severity": "info",
+    "category": "misconception",
+    "text_vi": "Tế bào gốc thực vật không thay thế hay kích hoạt tế bào gốc da người; chủ yếu đóng vai trò chống oxy hoá.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
