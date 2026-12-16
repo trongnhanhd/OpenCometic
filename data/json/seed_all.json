@@ -43887,6 +43887,1332 @@
       "status": "approved",
       "origin": "synthetic",
       "is_vegan": true
+    },
+    {
+      "id": "ing_tea_lauryl_sulfate",
+      "name_vi": "TEA-lauryl sulfat",
+      "name_en": "TEA-lauryl sulfate",
+      "inci_name": "TEA-Lauryl Sulfate",
+      "is_blend": false,
+      "inci_components": [
+        "TEA-Lauryl Sulfate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5,
+        "max": 15
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt anion dạng lỏng, dịu hơn SLS một chút; dùng trong dầu gội, sữa tắm rửa trôi. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tea_laureth_sulfate",
+      "name_vi": "TEA-laureth sulfat",
+      "name_en": "TEA-laureth sulfate",
+      "inci_name": "TEA-Laureth Sulfate",
+      "is_blend": false,
+      "inci_components": [
+        "TEA-Laureth Sulfate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5,
+        "max": 15
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt anion tạo bọt, dịu hơn TEA-lauryl sulfat. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tea_coco_sulfate",
+      "name_vi": "TEA-coco sulfat",
+      "name_en": "TEA-coco-sulfate",
+      "inci_name": "TEA-Coco-Sulfate",
+      "is_blend": false,
+      "inci_components": [
+        "TEA-Coco-Sulfate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5,
+        "max": 15
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt anion từ dầu dừa, tạo bọt mạnh. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tipa_lauryl_sulfate",
+      "name_vi": "TIPA-lauryl sulfat",
+      "name_en": "TIPA-lauryl sulfate",
+      "inci_name": "TIPA-Lauryl Sulfate",
+      "is_blend": false,
+      "inci_components": [
+        "TIPA-Lauryl Sulfate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5,
+        "max": 15
+      },
+      "allergens": [],
+      "notes": "Muối triisopropanolamin của lauryl sulfat, giữ lỏng tốt ở nhiệt độ thấp. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tea_dodecylbenzenesulfonate",
+      "name_vi": "TEA-dodecylbenzen sulfonat",
+      "name_en": "TEA-dodecylbenzenesulfonate",
+      "inci_name": "TEA-Dodecylbenzenesulfonate",
+      "is_blend": false,
+      "inci_components": [
+        "TEA-Dodecylbenzenesulfonate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 3,
+        "max": 15
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt anion làm sạch mạnh, khử dầu; dùng trong dầu gội cho tóc dầu. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tea_cocoyl_glutamate",
+      "name_vi": "TEA-cocoyl glutamat",
+      "name_en": "TEA-cocoyl glutamate",
+      "inci_name": "TEA-Cocoyl Glutamate",
+      "is_blend": false,
+      "inci_components": [
+        "TEA-Cocoyl Glutamate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 3,
+        "max": 15
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt acyl amino axit dịu, hợp sữa rửa mặt, dầu gội dịu nhẹ. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tea_lauroyl_glutamate",
+      "name_vi": "TEA-lauroyl glutamat",
+      "name_en": "TEA-lauroyl glutamate",
+      "inci_name": "TEA-Lauroyl Glutamate",
+      "is_blend": false,
+      "inci_components": [
+        "TEA-Lauroyl Glutamate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 3,
+        "max": 15
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt acyl amino axit dịu. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tea_cocoyl_glycinate",
+      "name_vi": "TEA-cocoyl glycinat",
+      "name_en": "TEA-cocoyl glycinate",
+      "inci_name": "TEA-Cocoyl Glycinate",
+      "is_blend": false,
+      "inci_components": [
+        "TEA-Cocoyl Glycinate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 3,
+        "max": 15
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt acyl amino axit, bọt mịn, cảm giác sạch không khô căng. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tea_cocoyl_alaninate",
+      "name_vi": "TEA-cocoyl alaninat",
+      "name_en": "TEA-cocoyl alaninate",
+      "inci_name": "TEA-Cocoyl Alaninate",
+      "is_blend": false,
+      "inci_components": [
+        "TEA-Cocoyl Alaninate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 3,
+        "max": 15
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt acyl amino axit rất dịu, hợp da nhạy cảm. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tea_cocoyl_sarcosinate",
+      "name_vi": "TEA-cocoyl sarcosinat",
+      "name_en": "TEA-cocoyl sarcosinate",
+      "inci_name": "TEA-Cocoyl Sarcosinate",
+      "is_blend": false,
+      "inci_components": [
+        "TEA-Cocoyl Sarcosinate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 3,
+        "max": 12
+      },
+      "allergens": [],
+      "notes": "Sarcosinat tạo bọt mịn, dưỡng tóc. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tea_lauroyl_sarcosinate",
+      "name_vi": "TEA-lauroyl sarcosinat",
+      "name_en": "TEA-lauroyl sarcosinate",
+      "inci_name": "TEA-Lauroyl Sarcosinate",
+      "is_blend": false,
+      "inci_components": [
+        "TEA-Lauroyl Sarcosinate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 3,
+        "max": 12
+      },
+      "allergens": [],
+      "notes": "Sarcosinat tạo bọt mịn, dịu. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tea_cocoyl_hydrolyzed_collagen",
+      "name_vi": "TEA-cocoyl collagen thuỷ phân",
+      "name_en": "TEA-cocoyl hydrolyzed collagen",
+      "inci_name": "TEA-Cocoyl Hydrolyzed Collagen",
+      "is_blend": false,
+      "inci_components": [
+        "TEA-Cocoyl Hydrolyzed Collagen"
+      ],
+      "functions": [
+        "surfactant",
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 2,
+        "max": 10
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt acyl protein, làm sạch dịu và dưỡng tóc. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
+    },
+    {
+      "id": "ing_tea_cocoate",
+      "name_vi": "TEA-cocoat (xà phòng TEA dầu dừa)",
+      "name_en": "TEA-cocoate",
+      "inci_name": "TEA-Cocoate",
+      "is_blend": false,
+      "inci_components": [
+        "TEA-Cocoate"
+      ],
+      "functions": [
+        "surfactant",
+        "emulsifier"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 2,
+        "max": 10
+      },
+      "allergens": [],
+      "notes": "Xà phòng TEA: làm sạch, tạo bọt, nhũ hoá; dạng lỏng ở pH thấp hơn xà phòng natri, kali. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tea_oleate",
+      "name_vi": "TEA-oleat",
+      "name_en": "TEA-oleate",
+      "inci_name": "TEA-Oleate",
+      "is_blend": false,
+      "inci_components": [
+        "TEA-Oleate"
+      ],
+      "functions": [
+        "surfactant",
+        "emulsifier"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 2,
+        "max": 10
+      },
+      "allergens": [],
+      "notes": "Xà phòng TEA từ axit oleic: làm sạch, nhũ hoá. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tea_stearate",
+      "name_vi": "TEA-stearat",
+      "name_en": "TEA-stearate",
+      "inci_name": "TEA-Stearate",
+      "is_blend": false,
+      "inci_components": [
+        "TEA-Stearate"
+      ],
+      "functions": [
+        "emulsifier"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 2.5
+      },
+      "allergens": [],
+      "notes": "Chất nhũ hoá anion cổ điển cho kem, kem cạo râu; có thể tạo tại chỗ từ axit stearic và triethanolamine. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tipa_stearate",
+      "name_vi": "TIPA-stearat",
+      "name_en": "TIPA-stearate",
+      "inci_name": "TIPA-Stearate",
+      "is_blend": false,
+      "inci_components": [
+        "TIPA-Stearate"
+      ],
+      "functions": [
+        "emulsifier"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 2.5
+      },
+      "allergens": [],
+      "notes": "Chất nhũ hoá anion cho kem. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tea_isostearate",
+      "name_vi": "TEA-isostearat",
+      "name_en": "TEA-isostearate",
+      "inci_name": "TEA-Isostearate",
+      "is_blend": false,
+      "inci_components": [
+        "TEA-Isostearate"
+      ],
+      "functions": [
+        "emulsifier"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 2.5
+      },
+      "allergens": [],
+      "notes": "Chất nhũ hoá anion, lỏng hơn TEA-stearat. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tea_lauryl_phosphate",
+      "name_vi": "TEA-lauryl phosphat",
+      "name_en": "TEA-lauryl phosphate",
+      "inci_name": "TEA-Lauryl Phosphate",
+      "is_blend": false,
+      "inci_components": [
+        "TEA-Lauryl Phosphate"
+      ],
+      "functions": [
+        "surfactant",
+        "emulsifier"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 8
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt phosphat, nhũ hoá; dịu với da. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tea_carbomer",
+      "name_vi": "TEA-carbomer (gel trung hoà sẵn)",
+      "name_en": "TEA-carbomer",
+      "inci_name": "TEA-Carbomer",
+      "is_blend": false,
+      "inci_components": [
+        "TEA-Carbomer"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.2,
+        "max": 1
+      },
+      "allergens": [],
+      "notes": "Carbomer đã trung hoà sẵn bằng TEA, chỉ cần phân tán là thành gel. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_triisopropanolamine",
+      "name_vi": "Triisopropanolamine (TIPA)",
+      "name_en": "Triisopropanolamine",
+      "inci_name": "Triisopropanolamine",
+      "is_blend": false,
+      "inci_components": [
+        "Triisopropanolamine"
+      ],
+      "functions": [
+        "ph_adjuster"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1
+      },
+      "allergens": [],
+      "notes": "Kiềm hữu cơ trung hoà carbomer, axit béo; mùi nhẹ hơn TEA. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tea_sorbate",
+      "name_vi": "TEA-sorbat",
+      "name_en": "TEA-sorbate",
+      "inci_name": "TEA-Sorbate",
+      "is_blend": false,
+      "inci_components": [
+        "TEA-Sorbate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.6
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/4: tối đa 0,6% tính theo axit sorbic; hiệu quả ở pH ≤ 5,5. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tea_undecylenate",
+      "name_vi": "TEA-undecylenat",
+      "name_en": "TEA-undecylenate",
+      "inci_name": "TEA-Undecylenate",
+      "is_blend": false,
+      "inci_components": [
+        "TEA-Undecylenate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.2
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản, chống nấm Phụ lục V/18: tối đa 0,2% tính theo axit undecylenic. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_lauramide_dea",
+      "name_vi": "Lauramide DEA",
+      "name_en": "Lauramide DEA",
+      "inci_name": "Lauramide DEA",
+      "is_blend": false,
+      "inci_components": [
+        "Lauramide DEA"
+      ],
+      "functions": [
+        "surfactant",
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 5
+      },
+      "allergens": [],
+      "notes": "Tăng bọt, làm đặc dầu gội, sữa tắm. Dialkanolamit (Phụ lục III/60): amin bậc hai tối đa 0,5% trong sản phẩm, nitrosamin tối đa 50 µg/kg; không phối với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_oleamide_dea",
+      "name_vi": "Oleamide DEA",
+      "name_en": "Oleamide DEA",
+      "inci_name": "Oleamide DEA",
+      "is_blend": false,
+      "inci_components": [
+        "Oleamide DEA"
+      ],
+      "functions": [
+        "surfactant",
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 4
+      },
+      "allergens": [],
+      "notes": "Tăng bọt, làm đặc, làm mềm. Dialkanolamit (Phụ lục III/60): amin bậc hai tối đa 0,5% trong sản phẩm, nitrosamin tối đa 50 µg/kg; không phối với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_linoleamide_dea",
+      "name_vi": "Linoleamide DEA",
+      "name_en": "Linoleamide DEA",
+      "inci_name": "Linoleamide DEA",
+      "is_blend": false,
+      "inci_components": [
+        "Linoleamide DEA"
+      ],
+      "functions": [
+        "surfactant",
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 4
+      },
+      "allergens": [],
+      "notes": "Tăng bọt, dưỡng tóc. Dialkanolamit (Phụ lục III/60): amin bậc hai tối đa 0,5% trong sản phẩm, nitrosamin tối đa 50 µg/kg; không phối với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_myristamide_dea",
+      "name_vi": "Myristamide DEA",
+      "name_en": "Myristamide DEA",
+      "inci_name": "Myristamide DEA",
+      "is_blend": false,
+      "inci_components": [
+        "Myristamide DEA"
+      ],
+      "functions": [
+        "surfactant",
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 5
+      },
+      "allergens": [],
+      "notes": "Tăng bọt, làm đặc dầu gội, sữa tắm. Dialkanolamit (Phụ lục III/60): amin bậc hai tối đa 0,5% trong sản phẩm, nitrosamin tối đa 50 µg/kg; không phối với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_soyamide_dea",
+      "name_vi": "Soyamide DEA",
+      "name_en": "Soyamide DEA",
+      "inci_name": "Soyamide DEA",
+      "is_blend": false,
+      "inci_components": [
+        "Soyamide DEA"
+      ],
+      "functions": [
+        "surfactant",
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 5
+      },
+      "allergens": [],
+      "notes": "Tăng bọt, làm đặc dầu gội, sữa tắm. Dialkanolamit (Phụ lục III/60): amin bậc hai tối đa 0,5% trong sản phẩm, nitrosamin tối đa 50 µg/kg; không phối với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_olivamide_dea",
+      "name_vi": "Olivamide DEA",
+      "name_en": "Olivamide DEA",
+      "inci_name": "Olivamide DEA",
+      "is_blend": false,
+      "inci_components": [
+        "Olivamide DEA"
+      ],
+      "functions": [
+        "surfactant",
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 5
+      },
+      "allergens": [],
+      "notes": "Tăng bọt, làm đặc, dưỡng nhẹ. Dialkanolamit (Phụ lục III/60): amin bậc hai tối đa 0,5% trong sản phẩm, nitrosamin tối đa 50 µg/kg; không phối với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cocamide_dipa",
+      "name_vi": "Cocamide DIPA",
+      "name_en": "Cocamide DIPA",
+      "inci_name": "Cocamide DIPA",
+      "is_blend": false,
+      "inci_components": [
+        "Cocamide DIPA"
+      ],
+      "functions": [
+        "surfactant",
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 5
+      },
+      "allergens": [],
+      "notes": "Tăng bọt, làm đặc; dạng lỏng dễ pha hơn cocamide MEA. Dialkanolamit (Phụ lục III/60): amin bậc hai tối đa 0,5% trong sản phẩm, nitrosamin tối đa 50 µg/kg; không phối với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_lauramide_dipa",
+      "name_vi": "Lauramide DIPA",
+      "name_en": "Lauramide DIPA",
+      "inci_name": "Lauramide DIPA",
+      "is_blend": false,
+      "inci_components": [
+        "Lauramide DIPA"
+      ],
+      "functions": [
+        "surfactant",
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 4
+      },
+      "allergens": [],
+      "notes": "Tăng bọt, làm đặc, nhũ hoá. Dialkanolamit (Phụ lục III/60): amin bậc hai tối đa 0,5% trong sản phẩm, nitrosamin tối đa 50 µg/kg; không phối với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_babassuamide_mea",
+      "name_vi": "Babassuamide MEA",
+      "name_en": "Babassuamide MEA",
+      "inci_name": "Babassuamide MEA",
+      "is_blend": false,
+      "inci_components": [
+        "Babassuamide MEA"
+      ],
+      "functions": [
+        "surfactant",
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 4
+      },
+      "allergens": [],
+      "notes": "Tăng bọt, làm đặc từ dầu babassu; dạng vảy, cần đun. Có nhóm monoalkanolamin (Phụ lục III/61): không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sunfloweramide_mea",
+      "name_vi": "Sunfloweramide MEA",
+      "name_en": "Sunfloweramide MEA",
+      "inci_name": "Sunfloweramide MEA",
+      "is_blend": false,
+      "inci_components": [
+        "Sunfloweramide MEA"
+      ],
+      "functions": [
+        "surfactant",
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 4
+      },
+      "allergens": [],
+      "notes": "Tăng bọt, làm đặc từ dầu hướng dương; dạng vảy, cần đun. Có nhóm monoalkanolamin (Phụ lục III/61): không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_mea_lauryl_sulfate",
+      "name_vi": "MEA-lauryl sulfat",
+      "name_en": "MEA-lauryl sulfate",
+      "inci_name": "MEA-Lauryl Sulfate",
+      "is_blend": false,
+      "inci_components": [
+        "MEA-Lauryl Sulfate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5,
+        "max": 15
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt anion tạo bọt. Có nhóm monoalkanolamin (Phụ lục III/61): không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_mea_laureth_sulfate",
+      "name_vi": "MEA-laureth sulfat",
+      "name_en": "MEA-laureth sulfate",
+      "inci_name": "MEA-Laureth Sulfate",
+      "is_blend": false,
+      "inci_components": [
+        "MEA-Laureth Sulfate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5,
+        "max": 15
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt anion tạo bọt, dịu hơn dạng sulfat. Có nhóm monoalkanolamin (Phụ lục III/61): không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_mipa_lauryl_sulfate",
+      "name_vi": "MIPA-lauryl sulfat",
+      "name_en": "MIPA-lauryl sulfate",
+      "inci_name": "MIPA-Lauryl Sulfate",
+      "is_blend": false,
+      "inci_components": [
+        "MIPA-Lauryl Sulfate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5,
+        "max": 15
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt anion tạo bọt, giữ lỏng tốt. Có nhóm monoalkanolamin (Phụ lục III/61): không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_mipa_laureth_sulfate",
+      "name_vi": "MIPA-laureth sulfat",
+      "name_en": "MIPA-laureth sulfate",
+      "inci_name": "MIPA-Laureth Sulfate",
+      "is_blend": false,
+      "inci_components": [
+        "MIPA-Laureth Sulfate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5,
+        "max": 15
+      },
+      "allergens": [],
+      "notes": "Chất hoạt động bề mặt anion tạo bọt. Có nhóm monoalkanolamin (Phụ lục III/61): không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_mea_cocoate",
+      "name_vi": "MEA-cocoat (xà phòng MEA)",
+      "name_en": "MEA-cocoate",
+      "inci_name": "MEA-Cocoate",
+      "is_blend": false,
+      "inci_components": [
+        "MEA-Cocoate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 2,
+        "max": 10
+      },
+      "allergens": [],
+      "notes": "Xà phòng MEA làm sạch, tạo bọt. Có nhóm monoalkanolamin (Phụ lục III/61): không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_mea_benzoate",
+      "name_vi": "MEA-benzoat",
+      "name_en": "MEA-benzoate",
+      "inci_name": "MEA-Benzoate",
+      "is_blend": false,
+      "inci_components": [
+        "MEA-Benzoate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/1a: tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%); hiệu quả ở pH ≤ 5,5. Có nhóm monoalkanolamin (Phụ lục III/61): không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_mea_undecylenate",
+      "name_vi": "MEA-undecylenat",
+      "name_en": "MEA-undecylenate",
+      "inci_name": "MEA-Undecylenate",
+      "is_blend": false,
+      "inci_components": [
+        "MEA-Undecylenate"
+      ],
+      "functions": [
+        "preservative",
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.2
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản, chống nấm Phụ lục V/18: tối đa 0,2% tính theo axit undecylenic. Có nhóm monoalkanolamin (Phụ lục III/61): không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_isopropanolamine",
+      "name_vi": "Isopropanolamine (MIPA)",
+      "name_en": "Isopropanolamine",
+      "inci_name": "Isopropanolamine",
+      "is_blend": false,
+      "inci_components": [
+        "Isopropanolamine"
+      ],
+      "functions": [
+        "ph_adjuster"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1
+      },
+      "allergens": [],
+      "notes": "Kiềm hữu cơ trung hoà carbomer, axit béo. Có nhóm monoalkanolamin (Phụ lục III/61): không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_dimethyl_stearamine",
+      "name_vi": "Dimethyl stearamine",
+      "name_en": "Dimethyl stearamine",
+      "inci_name": "Dimethyl Stearamine",
+      "is_blend": false,
+      "inci_components": [
+        "Dimethyl Stearamine"
+      ],
+      "functions": [
+        "conditioning",
+        "emulsifier"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 2.5
+      },
+      "allergens": [],
+      "notes": "Amin bậc ba dưỡng tóc; trung hoà bằng axit lactic hoặc citric để thành cation. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_dimethyl_behenamine",
+      "name_vi": "Dimethyl behenamine",
+      "name_en": "Dimethyl behenamine",
+      "inci_name": "Dimethyl Behenamine",
+      "is_blend": false,
+      "inci_components": [
+        "Dimethyl Behenamine"
+      ],
+      "functions": [
+        "conditioning",
+        "emulsifier"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 2.5
+      },
+      "allergens": [],
+      "notes": "Amin bậc ba dưỡng tóc, gỡ rối mạnh; trung hoà bằng axit lactic. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cetyl_pg_hydroxyethyl_palmitamide",
+      "name_vi": "Cetyl-PG hydroxyethyl palmitamide (ceramide giả)",
+      "name_en": "Cetyl-PG hydroxyethyl palmitamide",
+      "inci_name": "Cetyl-PG Hydroxyethyl Palmitamide",
+      "is_blend": false,
+      "inci_components": [
+        "Cetyl-PG Hydroxyethyl Palmitamide"
+      ],
+      "functions": [
+        "active",
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 2
+      },
+      "allergens": [],
+      "notes": "Ceramide tổng hợp (pseudo-ceramide) phục hồi hàng rào da, rẻ và bền hơn ceramide tự nhiên; cho vào pha dầu nóng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_peg_ppg_18_6_dimethicone",
+      "name_vi": "PEG/PPG-18/6 dimethicone",
+      "name_en": "PEG/PPG-18/6 dimethicone",
+      "inci_name": "PEG/PPG-18/6 Dimethicone",
+      "is_blend": false,
+      "inci_components": [
+        "PEG/PPG-18/6 Dimethicone"
+      ],
+      "functions": [
+        "emollient",
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5
+      },
+      "allergens": [],
+      "notes": "Silicone tan nước, làm mềm, giảm cảm giác nhờn và dính.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_peg10_lauryl_dimethicone_crosspolymer",
+      "name_vi": "PEG-10/lauryl dimethicone crosspolymer",
+      "name_en": "PEG-10/lauryl dimethicone crosspolymer",
+      "inci_name": "PEG-10/Lauryl Dimethicone Crosspolymer",
+      "is_blend": false,
+      "inci_components": [
+        "PEG-10/Lauryl Dimethicone Crosspolymer"
+      ],
+      "functions": [
+        "emulsifier",
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 10
+      },
+      "allergens": [],
+      "notes": "Gel silicone nhũ hoá nước trong dầu, làm đặc pha dầu, cảm giác mịn.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_lauryl_peg9_pdms_dimethicone",
+      "name_vi": "Lauryl PEG-9 polydimethylsiloxyethyl dimethicone",
+      "name_en": "Lauryl PEG-9 polydimethylsiloxyethyl dimethicone",
+      "inci_name": "Lauryl PEG-9 Polydimethylsiloxyethyl Dimethicone",
+      "is_blend": false,
+      "inci_components": [
+        "Lauryl PEG-9 Polydimethylsiloxyethyl Dimethicone"
+      ],
+      "functions": [
+        "emulsifier"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 3
+      },
+      "allergens": [],
+      "notes": "Chất nhũ hoá nước trong dầu gốc silicone, hợp kem nền, kem chống nắng dạng W/O.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_bis_isobutyl_peg14_amodimethicone",
+      "name_vi": "Bis-isobutyl PEG-14/amodimethicone copolymer",
+      "name_en": "Bis-isobutyl PEG-14/amodimethicone copolymer",
+      "inci_name": "Bis-Isobutyl PEG-14/Amodimethicone Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Bis-Isobutyl PEG-14/Amodimethicone Copolymer"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3
+      },
+      "allergens": [],
+      "notes": "Silicone amino tan nước dưỡng tóc, bám vào phần tóc hư tổn, dùng được trong dầu gội trong.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
     }
   ],
   "regulatory_limits": [
@@ -48047,6 +49373,708 @@
       "basis": "as_is",
       "acid_factor": 1.0,
       "conditions": "Thuốc duỗi tóc hai thành phần; sản phẩm khác chỉ để chỉnh pH (kem tẩy lông pH ≤ 12,7).",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tea_lauryl_sulfate_leave",
+      "ingredient_id": "ing_tea_lauryl_sulfate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_tea_laureth_sulfate_leave",
+      "ingredient_id": "ing_tea_laureth_sulfate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_tea_coco_sulfate_leave",
+      "ingredient_id": "ing_tea_coco_sulfate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_tipa_lauryl_sulfate_leave",
+      "ingredient_id": "ing_tipa_lauryl_sulfate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_tea_dodecylbenzenesulfonate_leave",
+      "ingredient_id": "ing_tea_dodecylbenzenesulfonate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_tea_cocoyl_glutamate_leave",
+      "ingredient_id": "ing_tea_cocoyl_glutamate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_tea_lauroyl_glutamate_leave",
+      "ingredient_id": "ing_tea_lauroyl_glutamate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_tea_cocoyl_glycinate_leave",
+      "ingredient_id": "ing_tea_cocoyl_glycinate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_tea_cocoyl_alaninate_leave",
+      "ingredient_id": "ing_tea_cocoyl_alaninate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_tea_cocoyl_sarcosinate_leave",
+      "ingredient_id": "ing_tea_cocoyl_sarcosinate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_tea_lauroyl_sarcosinate_leave",
+      "ingredient_id": "ing_tea_lauroyl_sarcosinate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_tea_cocoyl_hydrolyzed_collagen_leave",
+      "ingredient_id": "ing_tea_cocoyl_hydrolyzed_collagen",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_tea_cocoate_leave",
+      "ingredient_id": "ing_tea_cocoate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_tea_oleate_leave",
+      "ingredient_id": "ing_tea_oleate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_tea_stearate_leave",
+      "ingredient_id": "ing_tea_stearate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_tipa_stearate_leave",
+      "ingredient_id": "ing_tipa_stearate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_tea_isostearate_leave",
+      "ingredient_id": "ing_tea_isostearate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_tea_lauryl_phosphate_leave",
+      "ingredient_id": "ing_tea_lauryl_phosphate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_tea_carbomer_leave",
+      "ingredient_id": "ing_tea_carbomer",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_triisopropanolamine_leave",
+      "ingredient_id": "ing_triisopropanolamine",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_dimethyl_stearamine_leave",
+      "ingredient_id": "ing_dimethyl_stearamine",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_dimethyl_behenamine_leave",
+      "ingredient_id": "ing_dimethyl_behenamine",
+      "jurisdiction": "EU",
+      "ref": "Annex III/62",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_tea_sorbate",
+      "ingredient_id": "ing_tea_sorbate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/4",
+      "product_type": "all",
+      "max_pct": 0.6,
+      "basis": "as_acid",
+      "acid_factor": 0.429,
+      "conditions": "Tính theo axit sorbic.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_tea_undecylenate",
+      "ingredient_id": "ing_tea_undecylenate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/18",
+      "product_type": "all",
+      "max_pct": 0.2,
+      "basis": "as_acid",
+      "acid_factor": 0.553,
+      "conditions": "Tính theo axit undecylenic.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_mea_undecylenate",
+      "ingredient_id": "ing_mea_undecylenate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/18",
+      "product_type": "all",
+      "max_pct": 0.2,
+      "basis": "as_acid",
+      "acid_factor": 0.751,
+      "conditions": "Tính theo axit undecylenic.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_mea_benzoate_leave",
+      "ingredient_id": "ing_mea_benzoate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/1a",
+      "product_type": "leave_on",
+      "max_pct": 0.5,
+      "basis": "as_acid",
+      "acid_factor": 0.667,
+      "conditions": "Tính theo axit benzoic; cộng dồn với các benzoat khác.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_mea_benzoate_rinse",
+      "ingredient_id": "ing_mea_benzoate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/1a",
+      "product_type": "rinse_off",
+      "max_pct": 2.5,
+      "basis": "as_acid",
+      "acid_factor": 0.667,
+      "conditions": "Tính theo axit benzoic; cộng dồn với các benzoat khác.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_tea_lauryl_sulfate_leave_asean",
+      "ingredient_id": "ing_tea_lauryl_sulfate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tea_laureth_sulfate_leave_asean",
+      "ingredient_id": "ing_tea_laureth_sulfate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tea_coco_sulfate_leave_asean",
+      "ingredient_id": "ing_tea_coco_sulfate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tipa_lauryl_sulfate_leave_asean",
+      "ingredient_id": "ing_tipa_lauryl_sulfate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tea_dodecylbenzenesulfonate_leave_asean",
+      "ingredient_id": "ing_tea_dodecylbenzenesulfonate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tea_cocoyl_glutamate_leave_asean",
+      "ingredient_id": "ing_tea_cocoyl_glutamate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tea_lauroyl_glutamate_leave_asean",
+      "ingredient_id": "ing_tea_lauroyl_glutamate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tea_cocoyl_glycinate_leave_asean",
+      "ingredient_id": "ing_tea_cocoyl_glycinate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tea_cocoyl_alaninate_leave_asean",
+      "ingredient_id": "ing_tea_cocoyl_alaninate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tea_cocoyl_sarcosinate_leave_asean",
+      "ingredient_id": "ing_tea_cocoyl_sarcosinate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tea_lauroyl_sarcosinate_leave_asean",
+      "ingredient_id": "ing_tea_lauroyl_sarcosinate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tea_cocoyl_hydrolyzed_collagen_leave_asean",
+      "ingredient_id": "ing_tea_cocoyl_hydrolyzed_collagen",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tea_cocoate_leave_asean",
+      "ingredient_id": "ing_tea_cocoate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tea_oleate_leave_asean",
+      "ingredient_id": "ing_tea_oleate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tea_stearate_leave_asean",
+      "ingredient_id": "ing_tea_stearate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tipa_stearate_leave_asean",
+      "ingredient_id": "ing_tipa_stearate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tea_isostearate_leave_asean",
+      "ingredient_id": "ing_tea_isostearate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tea_lauryl_phosphate_leave_asean",
+      "ingredient_id": "ing_tea_lauryl_phosphate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tea_carbomer_leave_asean",
+      "ingredient_id": "ing_tea_carbomer",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_triisopropanolamine_leave_asean",
+      "ingredient_id": "ing_triisopropanolamine",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_dimethyl_stearamine_leave_asean",
+      "ingredient_id": "ing_dimethyl_stearamine",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_dimethyl_behenamine_leave_asean",
+      "ingredient_id": "ing_dimethyl_behenamine",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "leave_on",
+      "max_pct": 2.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tea_sorbate_asean",
+      "ingredient_id": "ing_tea_sorbate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.6,
+      "basis": "as_acid",
+      "acid_factor": 0.429,
+      "conditions": "Tính theo axit sorbic.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_tea_undecylenate_asean",
+      "ingredient_id": "ing_tea_undecylenate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.2,
+      "basis": "as_acid",
+      "acid_factor": 0.553,
+      "conditions": "Tính theo axit undecylenic.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_mea_undecylenate_asean",
+      "ingredient_id": "ing_mea_undecylenate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.2,
+      "basis": "as_acid",
+      "acid_factor": 0.751,
+      "conditions": "Tính theo axit undecylenic.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_mea_benzoate_leave_asean",
+      "ingredient_id": "ing_mea_benzoate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "leave_on",
+      "max_pct": 0.5,
+      "basis": "as_acid",
+      "acid_factor": 0.667,
+      "conditions": "Tính theo axit benzoic; cộng dồn với các benzoat khác.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_mea_benzoate_rinse_asean",
+      "ingredient_id": "ing_mea_benzoate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "rinse_off",
+      "max_pct": 2.5,
+      "basis": "as_acid",
+      "acid_factor": 0.667,
+      "conditions": "Tính theo axit benzoic; cộng dồn với các benzoat khác.",
       "source_id": "src_asean_annex_vi",
       "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
     }
@@ -53132,6 +55160,348 @@
       "text_vi": "Natri silicat: dung dịch đặc có tính kiềm, ăn da; đeo găng và kính khi pha.",
       "source_ids": [
         "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_tea_stearate",
+      "scope": "ingredient",
+      "target_id": "ing_tea_stearate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "TEA-stearat: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_tipa_stearate",
+      "scope": "ingredient",
+      "target_id": "ing_tipa_stearate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "TIPA-stearat: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_tea_isostearate",
+      "scope": "ingredient",
+      "target_id": "ing_tea_isostearate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "TEA-isostearat: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_tea_carbomer",
+      "scope": "ingredient",
+      "target_id": "ing_tea_carbomer",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "TEA-carbomer: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_triisopropanolamine",
+      "scope": "ingredient",
+      "target_id": "ing_triisopropanolamine",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Triisopropanolamine: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_lauramide_dea",
+      "scope": "ingredient",
+      "target_id": "ing_lauramide_dea",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Lauramide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_oleamide_dea",
+      "scope": "ingredient",
+      "target_id": "ing_oleamide_dea",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Oleamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_linoleamide_dea",
+      "scope": "ingredient",
+      "target_id": "ing_linoleamide_dea",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Linoleamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_myristamide_dea",
+      "scope": "ingredient",
+      "target_id": "ing_myristamide_dea",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Myristamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_soyamide_dea",
+      "scope": "ingredient",
+      "target_id": "ing_soyamide_dea",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Soyamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_olivamide_dea",
+      "scope": "ingredient",
+      "target_id": "ing_olivamide_dea",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Olivamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_cocamide_dipa",
+      "scope": "ingredient",
+      "target_id": "ing_cocamide_dipa",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Cocamide DIPA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_lauramide_dipa",
+      "scope": "ingredient",
+      "target_id": "ing_lauramide_dipa",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Lauramide DIPA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_dimethyl_stearamine",
+      "scope": "ingredient",
+      "target_id": "ing_dimethyl_stearamine",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Dimethyl stearamine: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_dimethyl_behenamine",
+      "scope": "ingredient",
+      "target_id": "ing_dimethyl_behenamine",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Dimethyl behenamine: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_tea_sorbate",
+      "scope": "ingredient",
+      "target_id": "ing_tea_sorbate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "TEA-sorbat: tối đa 0,6% tính theo axit sorbic; không phối với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_tea_undecylenate",
+      "scope": "ingredient",
+      "target_id": "ing_tea_undecylenate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "TEA-undecylenat: tối đa 0,2% tính theo axit undecylenic; không phối với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_mea_undecylenate",
+      "scope": "ingredient",
+      "target_id": "ing_mea_undecylenate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "MEA-undecylenat: tối đa 0,2% tính theo axit undecylenic; không phối với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_mea_benzoate",
+      "scope": "ingredient",
+      "target_id": "ing_mea_benzoate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "MEA-benzoat: tối đa 0,5% tính theo axit benzoic với sản phẩm lưu trên da, 2,5% với sản phẩm rửa trôi; không phối với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
       ],
       "status": "pending_review",
       "created_by": "usr_editorial",

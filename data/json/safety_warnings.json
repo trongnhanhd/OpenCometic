@@ -3737,5 +3737,347 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_tea_stearate",
+    "scope": "ingredient",
+    "target_id": "ing_tea_stearate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "TEA-stearat: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tipa_stearate",
+    "scope": "ingredient",
+    "target_id": "ing_tipa_stearate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "TIPA-stearat: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tea_isostearate",
+    "scope": "ingredient",
+    "target_id": "ing_tea_isostearate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "TEA-isostearat: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tea_carbomer",
+    "scope": "ingredient",
+    "target_id": "ing_tea_carbomer",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "TEA-carbomer: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_triisopropanolamine",
+    "scope": "ingredient",
+    "target_id": "ing_triisopropanolamine",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Triisopropanolamine: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_lauramide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_lauramide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Lauramide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_oleamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_oleamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Oleamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_linoleamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_linoleamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Linoleamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_myristamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_myristamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Myristamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_soyamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_soyamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Soyamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_olivamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_olivamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Olivamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cocamide_dipa",
+    "scope": "ingredient",
+    "target_id": "ing_cocamide_dipa",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Cocamide DIPA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_lauramide_dipa",
+    "scope": "ingredient",
+    "target_id": "ing_lauramide_dipa",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Lauramide DIPA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_dimethyl_stearamine",
+    "scope": "ingredient",
+    "target_id": "ing_dimethyl_stearamine",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Dimethyl stearamine: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_dimethyl_behenamine",
+    "scope": "ingredient",
+    "target_id": "ing_dimethyl_behenamine",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Dimethyl behenamine: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tea_sorbate",
+    "scope": "ingredient",
+    "target_id": "ing_tea_sorbate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "TEA-sorbat: tối đa 0,6% tính theo axit sorbic; không phối với chất tạo nitrosamin.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tea_undecylenate",
+    "scope": "ingredient",
+    "target_id": "ing_tea_undecylenate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "TEA-undecylenat: tối đa 0,2% tính theo axit undecylenic; không phối với chất tạo nitrosamin.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_mea_undecylenate",
+    "scope": "ingredient",
+    "target_id": "ing_mea_undecylenate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "MEA-undecylenat: tối đa 0,2% tính theo axit undecylenic; không phối với chất tạo nitrosamin.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_mea_benzoate",
+    "scope": "ingredient",
+    "target_id": "ing_mea_benzoate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "MEA-benzoat: tối đa 0,5% tính theo axit benzoic với sản phẩm lưu trên da, 2,5% với sản phẩm rửa trôi; không phối với chất tạo nitrosamin.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]

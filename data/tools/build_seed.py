@@ -2725,6 +2725,120 @@ warnings += [
       "Natri silicat: dung dịch đặc có tính kiềm, ăn da; đeo găng và kính khi pha.",
       ['src_opencosmetic_editorial']),
 ]
+# v3.8: muối TEA/TIPA (Phụ lục III/62), amit DEA/DIPA (III/60), muối MEA/MIPA (III/61), amin bậc ba, ceramide tổng hợp, silicone PEG (kèm giới hạn, cảnh báo).
+V38 = [
+    v13('ing_tea_lauryl_sulfate', 'TEA-lauryl sulfat', 'TEA-lauryl sulfate', 'TEA-Lauryl Sulfate', ['surfactant'], 'water', 5, 15, 'plant_derived_modified', notes='Chất hoạt động bề mặt anion dạng lỏng, dịu hơn SLS một chút; dùng trong dầu gội, sữa tắm rửa trôi. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_tea_laureth_sulfate', 'TEA-laureth sulfat', 'TEA-laureth sulfate', 'TEA-Laureth Sulfate', ['surfactant'], 'water', 5, 15, 'plant_derived_modified', notes='Chất hoạt động bề mặt anion tạo bọt, dịu hơn TEA-lauryl sulfat. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_tea_coco_sulfate', 'TEA-coco sulfat', 'TEA-coco-sulfate', 'TEA-Coco-Sulfate', ['surfactant'], 'water', 5, 15, 'plant_derived_modified', notes='Chất hoạt động bề mặt anion từ dầu dừa, tạo bọt mạnh. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_tipa_lauryl_sulfate', 'TIPA-lauryl sulfat', 'TIPA-lauryl sulfate', 'TIPA-Lauryl Sulfate', ['surfactant'], 'water', 5, 15, 'plant_derived_modified', notes='Muối triisopropanolamin của lauryl sulfat, giữ lỏng tốt ở nhiệt độ thấp. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_tea_dodecylbenzenesulfonate', 'TEA-dodecylbenzen sulfonat', 'TEA-dodecylbenzenesulfonate', 'TEA-Dodecylbenzenesulfonate', ['surfactant'], 'water', 3, 15, 'synthetic', notes='Chất hoạt động bề mặt anion làm sạch mạnh, khử dầu; dùng trong dầu gội cho tóc dầu. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_tea_cocoyl_glutamate', 'TEA-cocoyl glutamat', 'TEA-cocoyl glutamate', 'TEA-Cocoyl Glutamate', ['surfactant'], 'water', 3, 15, 'plant_derived_modified', notes='Chất hoạt động bề mặt acyl amino axit dịu, hợp sữa rửa mặt, dầu gội dịu nhẹ. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_tea_lauroyl_glutamate', 'TEA-lauroyl glutamat', 'TEA-lauroyl glutamate', 'TEA-Lauroyl Glutamate', ['surfactant'], 'water', 3, 15, 'plant_derived_modified', notes='Chất hoạt động bề mặt acyl amino axit dịu. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_tea_cocoyl_glycinate', 'TEA-cocoyl glycinat', 'TEA-cocoyl glycinate', 'TEA-Cocoyl Glycinate', ['surfactant'], 'water', 3, 15, 'plant_derived_modified', notes='Chất hoạt động bề mặt acyl amino axit, bọt mịn, cảm giác sạch không khô căng. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_tea_cocoyl_alaninate', 'TEA-cocoyl alaninat', 'TEA-cocoyl alaninate', 'TEA-Cocoyl Alaninate', ['surfactant'], 'water', 3, 15, 'plant_derived_modified', notes='Chất hoạt động bề mặt acyl amino axit rất dịu, hợp da nhạy cảm. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_tea_cocoyl_sarcosinate', 'TEA-cocoyl sarcosinat', 'TEA-cocoyl sarcosinate', 'TEA-Cocoyl Sarcosinate', ['surfactant'], 'water', 3, 12, 'plant_derived_modified', notes='Sarcosinat tạo bọt mịn, dưỡng tóc. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_tea_lauroyl_sarcosinate', 'TEA-lauroyl sarcosinat', 'TEA-lauroyl sarcosinate', 'TEA-Lauroyl Sarcosinate', ['surfactant'], 'water', 3, 12, 'plant_derived_modified', notes='Sarcosinat tạo bọt mịn, dịu. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_tea_cocoyl_hydrolyzed_collagen', 'TEA-cocoyl collagen thuỷ phân', 'TEA-cocoyl hydrolyzed collagen', 'TEA-Cocoyl Hydrolyzed Collagen', ['surfactant', 'conditioning'], 'water', 2, 10, 'animal', notes='Chất hoạt động bề mặt acyl protein, làm sạch dịu và dưỡng tóc. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_tea_cocoate', 'TEA-cocoat (xà phòng TEA dầu dừa)', 'TEA-cocoate', 'TEA-Cocoate', ['surfactant', 'emulsifier'], 'water', 2, 10, 'plant_derived_modified', notes='Xà phòng TEA: làm sạch, tạo bọt, nhũ hoá; dạng lỏng ở pH thấp hơn xà phòng natri, kali. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_tea_oleate', 'TEA-oleat', 'TEA-oleate', 'TEA-Oleate', ['surfactant', 'emulsifier'], 'water', 2, 10, 'plant_derived_modified', notes='Xà phòng TEA từ axit oleic: làm sạch, nhũ hoá. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_tea_stearate', 'TEA-stearat', 'TEA-stearate', 'TEA-Stearate', ['emulsifier'], 'oil', 1, 2.5, 'plant_derived_modified', notes='Chất nhũ hoá anion cổ điển cho kem, kem cạo râu; có thể tạo tại chỗ từ axit stearic và triethanolamine. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_tipa_stearate', 'TIPA-stearat', 'TIPA-stearate', 'TIPA-Stearate', ['emulsifier'], 'oil', 1, 2.5, 'plant_derived_modified', notes='Chất nhũ hoá anion cho kem. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_tea_isostearate', 'TEA-isostearat', 'TEA-isostearate', 'TEA-Isostearate', ['emulsifier'], 'oil', 1, 2.5, 'plant_derived_modified', notes='Chất nhũ hoá anion, lỏng hơn TEA-stearat. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_tea_lauryl_phosphate', 'TEA-lauryl phosphat', 'TEA-lauryl phosphate', 'TEA-Lauryl Phosphate', ['surfactant', 'emulsifier'], 'water', 1, 8, 'plant_derived_modified', notes='Chất hoạt động bề mặt phosphat, nhũ hoá; dịu với da. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_tea_carbomer', 'TEA-carbomer (gel trung hoà sẵn)', 'TEA-carbomer', 'TEA-Carbomer', ['thickener'], 'water', 0.2, 1, 'synthetic', notes='Carbomer đã trung hoà sẵn bằng TEA, chỉ cần phân tán là thành gel. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_triisopropanolamine', 'Triisopropanolamine (TIPA)', 'Triisopropanolamine', 'Triisopropanolamine', ['ph_adjuster'], 'water', 0.1, 1, 'synthetic', notes='Kiềm hữu cơ trung hoà carbomer, axit béo; mùi nhẹ hơn TEA. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_tea_sorbate', 'TEA-sorbat', 'TEA-sorbate', 'TEA-Sorbate', ['preservative'], 'water', 0.1, 0.6, 'synthetic', notes='Chất bảo quản Phụ lục V/4: tối đa 0,6% tính theo axit sorbic; hiệu quả ở pH ≤ 5,5. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_tea_undecylenate', 'TEA-undecylenat', 'TEA-undecylenate', 'TEA-Undecylenate', ['preservative'], 'water', 0.1, 0.2, 'plant_derived_modified', notes='Chất bảo quản, chống nấm Phụ lục V/18: tối đa 0,2% tính theo axit undecylenic. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_lauramide_dea', 'Lauramide DEA', 'Lauramide DEA', 'Lauramide DEA', ['surfactant', 'thickener'], 'water', 1, 5, 'plant_derived_modified', notes='Tăng bọt, làm đặc dầu gội, sữa tắm. Dialkanolamit (Phụ lục III/60): amin bậc hai tối đa 0,5% trong sản phẩm, nitrosamin tối đa 50 µg/kg; không phối với chất tạo nitrosamin.'),
+    v13('ing_oleamide_dea', 'Oleamide DEA', 'Oleamide DEA', 'Oleamide DEA', ['surfactant', 'thickener'], 'water', 1, 4, 'plant_derived_modified', notes='Tăng bọt, làm đặc, làm mềm. Dialkanolamit (Phụ lục III/60): amin bậc hai tối đa 0,5% trong sản phẩm, nitrosamin tối đa 50 µg/kg; không phối với chất tạo nitrosamin.'),
+    v13('ing_linoleamide_dea', 'Linoleamide DEA', 'Linoleamide DEA', 'Linoleamide DEA', ['surfactant', 'thickener'], 'water', 1, 4, 'plant_derived_modified', notes='Tăng bọt, dưỡng tóc. Dialkanolamit (Phụ lục III/60): amin bậc hai tối đa 0,5% trong sản phẩm, nitrosamin tối đa 50 µg/kg; không phối với chất tạo nitrosamin.'),
+    v13('ing_myristamide_dea', 'Myristamide DEA', 'Myristamide DEA', 'Myristamide DEA', ['surfactant', 'thickener'], 'water', 1, 5, 'plant_derived_modified', notes='Tăng bọt, làm đặc dầu gội, sữa tắm. Dialkanolamit (Phụ lục III/60): amin bậc hai tối đa 0,5% trong sản phẩm, nitrosamin tối đa 50 µg/kg; không phối với chất tạo nitrosamin.'),
+    v13('ing_soyamide_dea', 'Soyamide DEA', 'Soyamide DEA', 'Soyamide DEA', ['surfactant', 'thickener'], 'water', 1, 5, 'plant_derived_modified', notes='Tăng bọt, làm đặc dầu gội, sữa tắm. Dialkanolamit (Phụ lục III/60): amin bậc hai tối đa 0,5% trong sản phẩm, nitrosamin tối đa 50 µg/kg; không phối với chất tạo nitrosamin.'),
+    v13('ing_olivamide_dea', 'Olivamide DEA', 'Olivamide DEA', 'Olivamide DEA', ['surfactant', 'thickener'], 'water', 1, 5, 'plant_derived_modified', notes='Tăng bọt, làm đặc, dưỡng nhẹ. Dialkanolamit (Phụ lục III/60): amin bậc hai tối đa 0,5% trong sản phẩm, nitrosamin tối đa 50 µg/kg; không phối với chất tạo nitrosamin.'),
+    v13('ing_cocamide_dipa', 'Cocamide DIPA', 'Cocamide DIPA', 'Cocamide DIPA', ['surfactant', 'thickener'], 'water', 1, 5, 'plant_derived_modified', notes='Tăng bọt, làm đặc; dạng lỏng dễ pha hơn cocamide MEA. Dialkanolamit (Phụ lục III/60): amin bậc hai tối đa 0,5% trong sản phẩm, nitrosamin tối đa 50 µg/kg; không phối với chất tạo nitrosamin.'),
+    v13('ing_lauramide_dipa', 'Lauramide DIPA', 'Lauramide DIPA', 'Lauramide DIPA', ['surfactant', 'thickener'], 'water', 1, 4, 'plant_derived_modified', notes='Tăng bọt, làm đặc, nhũ hoá. Dialkanolamit (Phụ lục III/60): amin bậc hai tối đa 0,5% trong sản phẩm, nitrosamin tối đa 50 µg/kg; không phối với chất tạo nitrosamin.'),
+    v13('ing_babassuamide_mea', 'Babassuamide MEA', 'Babassuamide MEA', 'Babassuamide MEA', ['surfactant', 'thickener'], 'water', 1, 4, 'plant_derived_modified', notes='Tăng bọt, làm đặc từ dầu babassu; dạng vảy, cần đun. Có nhóm monoalkanolamin (Phụ lục III/61): không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5%.'),
+    v13('ing_sunfloweramide_mea', 'Sunfloweramide MEA', 'Sunfloweramide MEA', 'Sunfloweramide MEA', ['surfactant', 'thickener'], 'water', 1, 4, 'plant_derived_modified', notes='Tăng bọt, làm đặc từ dầu hướng dương; dạng vảy, cần đun. Có nhóm monoalkanolamin (Phụ lục III/61): không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5%.'),
+    v13('ing_mea_lauryl_sulfate', 'MEA-lauryl sulfat', 'MEA-lauryl sulfate', 'MEA-Lauryl Sulfate', ['surfactant'], 'water', 5, 15, 'plant_derived_modified', notes='Chất hoạt động bề mặt anion tạo bọt. Có nhóm monoalkanolamin (Phụ lục III/61): không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5%.'),
+    v13('ing_mea_laureth_sulfate', 'MEA-laureth sulfat', 'MEA-laureth sulfate', 'MEA-Laureth Sulfate', ['surfactant'], 'water', 5, 15, 'plant_derived_modified', notes='Chất hoạt động bề mặt anion tạo bọt, dịu hơn dạng sulfat. Có nhóm monoalkanolamin (Phụ lục III/61): không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5%.'),
+    v13('ing_mipa_lauryl_sulfate', 'MIPA-lauryl sulfat', 'MIPA-lauryl sulfate', 'MIPA-Lauryl Sulfate', ['surfactant'], 'water', 5, 15, 'plant_derived_modified', notes='Chất hoạt động bề mặt anion tạo bọt, giữ lỏng tốt. Có nhóm monoalkanolamin (Phụ lục III/61): không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5%.'),
+    v13('ing_mipa_laureth_sulfate', 'MIPA-laureth sulfat', 'MIPA-laureth sulfate', 'MIPA-Laureth Sulfate', ['surfactant'], 'water', 5, 15, 'plant_derived_modified', notes='Chất hoạt động bề mặt anion tạo bọt. Có nhóm monoalkanolamin (Phụ lục III/61): không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5%.'),
+    v13('ing_mea_cocoate', 'MEA-cocoat (xà phòng MEA)', 'MEA-cocoate', 'MEA-Cocoate', ['surfactant'], 'water', 2, 10, 'plant_derived_modified', notes='Xà phòng MEA làm sạch, tạo bọt. Có nhóm monoalkanolamin (Phụ lục III/61): không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5%.'),
+    v13('ing_mea_benzoate', 'MEA-benzoat', 'MEA-benzoate', 'MEA-Benzoate', ['preservative'], 'water', 0.1, 0.5, 'synthetic', notes='Chất bảo quản Phụ lục V/1a: tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%); hiệu quả ở pH ≤ 5,5. Có nhóm monoalkanolamin (Phụ lục III/61): không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5%.'),
+    v13('ing_mea_undecylenate', 'MEA-undecylenat', 'MEA-undecylenate', 'MEA-Undecylenate', ['preservative', 'surfactant'], 'water', 0.1, 0.2, 'plant_derived_modified', notes='Chất bảo quản, chống nấm Phụ lục V/18: tối đa 0,2% tính theo axit undecylenic. Có nhóm monoalkanolamin (Phụ lục III/61): không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5%.'),
+    v13('ing_isopropanolamine', 'Isopropanolamine (MIPA)', 'Isopropanolamine', 'Isopropanolamine', ['ph_adjuster'], 'water', 0.1, 1, 'synthetic', notes='Kiềm hữu cơ trung hoà carbomer, axit béo. Có nhóm monoalkanolamin (Phụ lục III/61): không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5%.'),
+    v13('ing_dimethyl_stearamine', 'Dimethyl stearamine', 'Dimethyl stearamine', 'Dimethyl Stearamine', ['conditioning', 'emulsifier'], 'oil', 0.5, 2.5, 'plant_derived_modified', notes='Amin bậc ba dưỡng tóc; trung hoà bằng axit lactic hoặc citric để thành cation. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_dimethyl_behenamine', 'Dimethyl behenamine', 'Dimethyl behenamine', 'Dimethyl Behenamine', ['conditioning', 'emulsifier'], 'oil', 0.5, 2.5, 'plant_derived_modified', notes='Amin bậc ba dưỡng tóc, gỡ rối mạnh; trung hoà bằng axit lactic. Muối trialkanolamin (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%.'),
+    v13('ing_cetyl_pg_hydroxyethyl_palmitamide', 'Cetyl-PG hydroxyethyl palmitamide (ceramide giả)', 'Cetyl-PG hydroxyethyl palmitamide', 'Cetyl-PG Hydroxyethyl Palmitamide', ['active', 'emollient'], 'oil', 0.1, 2, 'synthetic', notes='Ceramide tổng hợp (pseudo-ceramide) phục hồi hàng rào da, rẻ và bền hơn ceramide tự nhiên; cho vào pha dầu nóng.'),
+    v13('ing_peg_ppg_18_6_dimethicone', 'PEG/PPG-18/6 dimethicone', 'PEG/PPG-18/6 dimethicone', 'PEG/PPG-18/6 Dimethicone', ['emollient', 'conditioning'], 'water', 0.5, 5, 'synthetic', notes='Silicone tan nước, làm mềm, giảm cảm giác nhờn và dính.'),
+    v13('ing_peg10_lauryl_dimethicone_crosspolymer', 'PEG-10/lauryl dimethicone crosspolymer', 'PEG-10/lauryl dimethicone crosspolymer', 'PEG-10/Lauryl Dimethicone Crosspolymer', ['emulsifier', 'thickener'], 'oil', 1, 10, 'synthetic', notes='Gel silicone nhũ hoá nước trong dầu, làm đặc pha dầu, cảm giác mịn.'),
+    v13('ing_lauryl_peg9_pdms_dimethicone', 'Lauryl PEG-9 polydimethylsiloxyethyl dimethicone', 'Lauryl PEG-9 polydimethylsiloxyethyl dimethicone', 'Lauryl PEG-9 Polydimethylsiloxyethyl Dimethicone', ['emulsifier'], 'oil', 1, 3, 'synthetic', notes='Chất nhũ hoá nước trong dầu gốc silicone, hợp kem nền, kem chống nắng dạng W/O.'),
+    v13('ing_bis_isobutyl_peg14_amodimethicone', 'Bis-isobutyl PEG-14/amodimethicone copolymer', 'Bis-isobutyl PEG-14/amodimethicone copolymer', 'Bis-Isobutyl PEG-14/Amodimethicone Copolymer', ['conditioning'], 'water', 0.5, 3, 'synthetic', notes='Silicone amino tan nước dưỡng tóc, bám vào phần tóc hư tổn, dùng được trong dầu gội trong.'),
+]
+for _i, _s in zip(V38, [['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing']]):
+    _i['source_ids'] = _s
+ingredients += V38
+ING.update({i["id"]: i for i in V38})
+warnings += [
+    w("wrn_i_tea_stearate", "ingredient", "ing_tea_stearate", "warning", "legal",
+      "TEA-stearat: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_tipa_stearate", "ingredient", "ing_tipa_stearate", "warning", "legal",
+      "TIPA-stearat: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_tea_isostearate", "ingredient", "ing_tea_isostearate", "warning", "legal",
+      "TEA-isostearat: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_tea_carbomer", "ingredient", "ing_tea_carbomer", "warning", "legal",
+      "TEA-carbomer: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_triisopropanolamine", "ingredient", "ing_triisopropanolamine", "warning", "legal",
+      "Triisopropanolamine: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_lauramide_dea", "ingredient", "ing_lauramide_dea", "warning", "legal",
+      "Lauramide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_oleamide_dea", "ingredient", "ing_oleamide_dea", "warning", "legal",
+      "Oleamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_linoleamide_dea", "ingredient", "ing_linoleamide_dea", "warning", "legal",
+      "Linoleamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_myristamide_dea", "ingredient", "ing_myristamide_dea", "warning", "legal",
+      "Myristamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_soyamide_dea", "ingredient", "ing_soyamide_dea", "warning", "legal",
+      "Soyamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_olivamide_dea", "ingredient", "ing_olivamide_dea", "warning", "legal",
+      "Olivamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_cocamide_dipa", "ingredient", "ing_cocamide_dipa", "warning", "legal",
+      "Cocamide DIPA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_lauramide_dipa", "ingredient", "ing_lauramide_dipa", "warning", "legal",
+      "Lauramide DIPA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_dimethyl_stearamine", "ingredient", "ing_dimethyl_stearamine", "warning", "legal",
+      "Dimethyl stearamine: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_dimethyl_behenamine", "ingredient", "ing_dimethyl_behenamine", "warning", "legal",
+      "Dimethyl behenamine: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_tea_sorbate", "ingredient", "ing_tea_sorbate", "warning", "legal",
+      "TEA-sorbat: tối đa 0,6% tính theo axit sorbic; không phối với chất tạo nitrosamin.",
+      ['src_eu_annex_v', 'src_asean_annex_vi']),
+    w("wrn_i_tea_undecylenate", "ingredient", "ing_tea_undecylenate", "warning", "legal",
+      "TEA-undecylenat: tối đa 0,2% tính theo axit undecylenic; không phối với chất tạo nitrosamin.",
+      ['src_eu_annex_v', 'src_asean_annex_vi']),
+    w("wrn_i_mea_undecylenate", "ingredient", "ing_mea_undecylenate", "warning", "legal",
+      "MEA-undecylenat: tối đa 0,2% tính theo axit undecylenic; không phối với chất tạo nitrosamin.",
+      ['src_eu_annex_v', 'src_asean_annex_vi']),
+    w("wrn_i_mea_benzoate", "ingredient", "ing_mea_benzoate", "warning", "legal",
+      "MEA-benzoat: tối đa 0,5% tính theo axit benzoic với sản phẩm lưu trên da, 2,5% với sản phẩm rửa trôi; không phối với chất tạo nitrosamin.",
+      ['src_eu_annex_v', 'src_asean_annex_vi']),
+]
+
 
 
 
@@ -3070,6 +3184,26 @@ for jur, src, pre, src3, pre3 in (("EU", "src_eu_annex_v", "Annex V", "src_eu_an
         _lim("lim_quinine_leave" + sfx, "ing_quinine", jur, r3("21"), "leave_on", 0.2, src3, cond="Sản phẩm lưu trên tóc; tính theo quinin base.", note=note),
         _lim("lim_calcium_hydroxide" + sfx, "ing_calcium_hydroxide", jur, r3("15c"), "all", 7.0, src3, cond="Thuốc duỗi tóc hai thành phần; sản phẩm khác chỉ để chỉnh pH (kem tẩy lông pH ≤ 12,7).", note=note),
     ]
+# v3.8: muối TEA/TIPA và amin bậc ba (Phụ lục III/62, sản phẩm lưu trên da 2,5%), muối sorbat, undecylenat, benzoat TEA/MEA (Phụ lục V); ASEAN cùng mức.
+for jur, src, pre, src3, pre3 in (("EU", "src_eu_annex_v", "Annex V", "src_eu_annex_iii", "Annex III"),
+                                  ("ASEAN", "src_asean_annex_vi", "Annex VI", "src_asean_annex_vi", "Annex III")):
+    sfx = "" if jur == "EU" else "_asean"
+    note = None if jur == "EU" else ASEAN_NOTE
+    r = (lambda n: pre + "/" + n) if jur == "EU" else (lambda n: pre)
+    r3 = (lambda n: pre3 + "/" + n) if jur == "EU" else (lambda n: pre3)
+    _t = "Sản phẩm lưu trên da; không dùng với chất tạo nitrosamin; nguyên liệu tinh khiết ≥ 99%, amin bậc hai ≤ 0,5%."
+    for _id in ("ing_tea_lauryl_sulfate", "ing_tea_laureth_sulfate", "ing_tea_coco_sulfate", "ing_tipa_lauryl_sulfate", "ing_tea_dodecylbenzenesulfonate",
+                "ing_tea_cocoyl_glutamate", "ing_tea_lauroyl_glutamate", "ing_tea_cocoyl_glycinate", "ing_tea_cocoyl_alaninate", "ing_tea_cocoyl_sarcosinate",
+                "ing_tea_lauroyl_sarcosinate", "ing_tea_cocoyl_hydrolyzed_collagen", "ing_tea_cocoate", "ing_tea_oleate", "ing_tea_stearate", "ing_tipa_stearate",
+                "ing_tea_isostearate", "ing_tea_lauryl_phosphate", "ing_tea_carbomer", "ing_triisopropanolamine", "ing_dimethyl_stearamine", "ing_dimethyl_behenamine"):
+        regulatory_limits.append(_lim("lim_" + _id[4:] + "_leave" + sfx, _id, jur, r3("62"), "leave_on", 2.5, src3, cond=_t, note=note))
+    regulatory_limits += [
+        _lim("lim_tea_sorbate" + sfx, "ing_tea_sorbate", jur, r("4"), "all", 0.6, src, "as_acid", round(112.13 / 261.32, 3), cond="Tính theo axit sorbic.", note=note),
+        _lim("lim_tea_undecylenate" + sfx, "ing_tea_undecylenate", jur, r("18"), "all", 0.2, src, "as_acid", round(184.28 / 333.47, 3), cond="Tính theo axit undecylenic.", note=note),
+        _lim("lim_mea_undecylenate" + sfx, "ing_mea_undecylenate", jur, r("18"), "all", 0.2, src, "as_acid", round(184.28 / 245.36, 3), cond="Tính theo axit undecylenic.", note=note),
+        _lim("lim_mea_benzoate_leave" + sfx, "ing_mea_benzoate", jur, r("1a"), "leave_on", 0.5, src, "as_acid", round(122.12 / 183.20, 3), cond="Tính theo axit benzoic; cộng dồn với các benzoat khác.", note=note),
+        _lim("lim_mea_benzoate_rinse" + sfx, "ing_mea_benzoate", jur, r("1a"), "rinse_off", 2.5, src, "as_acid", round(122.12 / 183.20, 3), cond="Tính theo axit benzoic; cộng dồn với các benzoat khác.", note=note),
+    ]
 CHECKED_JURISDICTIONS = ("EU", "ASEAN")
 
 ORIGIN = {"ing_beeswax": "animal", "ing_aqua": "mineral", "ing_citric_acid": "fermented",
@@ -3104,6 +3238,7 @@ ORIGIN.update({i['id']: i.pop('_origin') for i in V34})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V35})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V36})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V37})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V38})
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"
