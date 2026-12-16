@@ -11005,5 +11005,73 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_pterocarpus_santalinus_wood_extract",
+    "scope": "ingredient",
+    "target_id": "ing_pterocarpus_santalinus_wood_extract",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Đàn hương đỏ (Pterocarpus santalinus) thuộc phụ lục II CITES; chỉ dùng nguồn có giấy tờ hợp pháp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_eurycoma_longifolia_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_eurycoma_longifolia_root_extract",
+    "severity": "info",
+    "category": "misconception",
+    "text_vi": "Mật nhân (tongkat ali) được quảng cáo tăng testosterone khi uống; bôi ngoài da không có tác dụng nội tiết.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cordyceps_sinensis_extract",
+    "scope": "ingredient",
+    "target_id": "ing_cordyceps_sinensis_extract",
+    "severity": "info",
+    "category": "misconception",
+    "text_vi": "Đông trùng hạ thảo tự nhiên rất hiếm và đắt; nguyên liệu mỹ phẩm hầu hết là sinh khối nuôi cấy (thường là Cordyceps militaris), hiệu quả trên da chưa được chứng minh rõ.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tabebuia_impetiginosa_bark_extract",
+    "scope": "ingredient",
+    "target_id": "ing_tabebuia_impetiginosa_bark_extract",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Chiết xuất pau d'arco chứa lapachol có thể gây kích ứng ở nồng độ cao; giữ dưới 2%.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
