@@ -20,3 +20,17 @@ lim_salicylic,ing_salicylic_acid,EU,Annex III/98,all,2.0,as_is,1.0,"3,0% với s
 lim_salicylic_asean,ing_salicylic_acid,ASEAN,Annex III,all,2.0,as_is,1.0,"3,0% với sản phẩm tóc rửa trôi.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
 lim_retinol,ing_retinol,EU,Annex III (Reg. 2024/996),all,0.3,as_is,1.0,"Tính theo retinol tương đương; 0,05% với sữa dưỡng thể.",src_eu_2024_996,
 lim_alpha_arbutin,ing_alpha_arbutin,EU,Annex III (Reg. 2024/996),leave_on,2.0,as_is,1.0,"2% với kem mặt; 0,5% với sữa dưỡng thể.",src_eu_2024_996,
+lim_benzoic_acid_rinse,ing_benzoic_acid,EU,Annex V/1,rinse_off,2.5,as_acid,1.0,"1,7% với sản phẩm răng miệng.",src_eu_annex_v,
+lim_benzoic_acid_leave,ing_benzoic_acid,EU,Annex V/1,leave_on,0.5,as_acid,1.0,,src_eu_annex_v,
+lim_sorbic_acid,ing_sorbic_acid,EU,Annex V/4,all,0.6,as_acid,1.0,,src_eu_annex_v,
+lim_potassium_benzoate,ing_potassium_benzoate,EU,Annex V/1a,all,0.5,as_acid,0.762,Cộng dồn với các benzoat khác.,src_eu_annex_v,
+lim_sodium_dehydroacetate,ing_sodium_dehydroacetate,EU,Annex V/13,all,0.6,as_acid,0.884,Không dùng trong bình xịt (aerosol).,src_eu_annex_v,
+lim_methylparaben,ing_methylparaben,EU,Annex V/12,all,0.4,as_acid,0.908,"Tổng các paraben tối đa 0,8% (tính theo axit).",src_eu_annex_v,
+lim_ethylparaben,ing_ethylparaben,EU,Annex V/12,all,0.4,as_acid,0.831,"Tổng các paraben tối đa 0,8% (tính theo axit).",src_eu_annex_v,
+lim_benzoic_acid_rinse_asean,ing_benzoic_acid,ASEAN,Annex VI,rinse_off,2.5,as_acid,1.0,"1,7% với sản phẩm răng miệng.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_benzoic_acid_leave_asean,ing_benzoic_acid,ASEAN,Annex VI,leave_on,0.5,as_acid,1.0,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_sorbic_acid_asean,ing_sorbic_acid,ASEAN,Annex VI,all,0.6,as_acid,1.0,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_potassium_benzoate_asean,ing_potassium_benzoate,ASEAN,Annex VI,all,0.5,as_acid,0.762,Cộng dồn với các benzoat khác.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_sodium_dehydroacetate_asean,ing_sodium_dehydroacetate,ASEAN,Annex VI,all,0.6,as_acid,0.884,Không dùng trong bình xịt (aerosol).,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_methylparaben_asean,ing_methylparaben,ASEAN,Annex VI,all,0.4,as_acid,0.908,"Tổng các paraben tối đa 0,8% (tính theo axit).",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_ethylparaben_asean,ing_ethylparaben,ASEAN,Annex VI,all,0.4,as_acid,0.831,"Tổng các paraben tối đa 0,8% (tính theo axit).",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.

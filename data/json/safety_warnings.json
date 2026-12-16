@@ -392,5 +392,317 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_benzoic_acid",
+    "scope": "ingredient",
+    "target_id": "ing_benzoic_acid",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Axit benzoic: tối đa 0,5% với sản phẩm lưu trên da, 2,5% với sản phẩm rửa trôi (1,7% với sản phẩm răng miệng); chỉ hiệu quả ở pH ≤ 5,5.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sorbic_acid",
+    "scope": "ingredient",
+    "target_id": "ing_sorbic_acid",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Axit sorbic: tối đa 0,6%, tính chung với các muối sorbat; chỉ hiệu quả ở pH ≤ 5,5.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_potassium_benzoate",
+    "scope": "ingredient",
+    "target_id": "ing_potassium_benzoate",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Kali benzoat: tối đa 0,5% tính theo axit benzoic (khoảng 0,65% muối); cộng dồn với các benzoat khác; chỉ hiệu quả ở pH ≤ 5,5.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sodium_dehydroacetate",
+    "scope": "ingredient",
+    "target_id": "ing_sodium_dehydroacetate",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Natri dehydroacetat: tối đa 0,6% tính theo axit dehydroacetic; không dùng trong sản phẩm dạng xịt.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_parabens",
+    "scope": "ingredient",
+    "target_id": "ing_methylparaben",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Methylparaben: tối đa 0,4% (tính theo axit) khi dùng một paraben; tổng các paraben tối đa 0,8%.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ethylparaben",
+    "scope": "ingredient",
+    "target_id": "ing_ethylparaben",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Ethylparaben: tối đa 0,4% (tính theo axit) khi dùng một paraben; tổng các paraben tối đa 0,8%.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_rosemary_oil",
+    "scope": "ingredient",
+    "target_id": "ing_rosemary_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu hương thảo: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_geranium_oil",
+    "scope": "ingredient",
+    "target_id": "ing_geranium_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu phong lữ: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_roman_chamomile_oil",
+    "scope": "ingredient",
+    "target_id": "ing_roman_chamomile_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu cúc La Mã: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ylang_ylang_oil",
+    "scope": "ingredient",
+    "target_id": "ing_ylang_ylang_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu ngọc lan tây: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_palmarosa_oil",
+    "scope": "ingredient",
+    "target_id": "ing_palmarosa_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu palmarosa: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cornmint_oil",
+    "scope": "ingredient",
+    "target_id": "ing_cornmint_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu bạc hà Á: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_eucalyptus_oil",
+    "scope": "ingredient",
+    "target_id": "ing_eucalyptus_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu khuynh diệp: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_lavandin_oil",
+    "scope": "ingredient",
+    "target_id": "ing_lavandin_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu lavandin: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sweet_orange_oil",
+    "scope": "ingredient",
+    "target_id": "ing_sweet_orange_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu vỏ cam ngọt: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_litsea_oil",
+    "scope": "ingredient",
+    "target_id": "ing_litsea_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu màng tang: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_neroli_oil",
+    "scope": "ingredient",
+    "target_id": "ing_neroli_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu neroli: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cedarwood_oil",
+    "scope": "ingredient",
+    "target_id": "ing_cedarwood_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu tuyết tùng Atlas: tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]

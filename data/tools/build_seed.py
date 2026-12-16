@@ -1036,6 +1036,57 @@ V16 = [
 ]
 ingredients += V16
 ING.update({i["id"]: i for i in V16})
+# v1.7: chất bảo quản được phép (Phụ lục V EU, Phụ lục VI ASEAN) và tinh dầu, kèm giới hạn pháp lý và cảnh báo (chờ duyệt).
+V17 = [
+    v13('ing_benzoic_acid', 'Axit benzoic', 'Benzoic acid', 'Benzoic Acid', ['preservative'], 'water', 0.1, 0.5, 'synthetic', notes='Chất bảo quản Phụ lục V: lưu trên da tối đa 0,5%, rửa trôi 2,5%; chỉ hiệu quả ở pH ≤ 5,5.'),
+    v13('ing_sorbic_acid', 'Axit sorbic', 'Sorbic acid', 'Sorbic Acid', ['preservative'], 'water', 0.1, 0.6, 'synthetic', notes='Chất bảo quản Phụ lục V: tối đa 0,6%; chỉ hiệu quả ở pH ≤ 5,5.'),
+    v13('ing_potassium_benzoate', 'Kali benzoat', 'Potassium benzoate', 'Potassium Benzoate', ['preservative'], 'water', 0.2, 0.6, 'synthetic', notes='Chất bảo quản Phụ lục V: tối đa 0,5% tính theo axit benzoic (khoảng 0,65% muối); chỉ hiệu quả ở pH ≤ 5,5.'),
+    v13('ing_sodium_dehydroacetate', 'Natri dehydroacetat', 'Sodium dehydroacetate', 'Sodium Dehydroacetate', ['preservative'], 'water', 0.1, 0.6, 'synthetic', notes='Chất bảo quản Phụ lục V: tối đa 0,6% tính theo axit; không dùng cho sản phẩm dạng xịt.'),
+    v13('ing_methylparaben', 'Methylparaben', 'Methylparaben', 'Methylparaben', ['preservative'], 'water', 0.1, 0.4, 'synthetic', notes='Chất bảo quản Phụ lục V: tối đa 0,4% (tính theo axit) cho một paraben, tổng các paraben tối đa 0,8%.'),
+    v13('ing_ethylparaben', 'Ethylparaben', 'Ethylparaben', 'Ethylparaben', ['preservative'], 'water', 0.1, 0.4, 'synthetic', notes='Chất bảo quản Phụ lục V: tối đa 0,4% (tính theo axit) cho một paraben, tổng các paraben tối đa 0,8%.'),
+    v13('ing_rosemary_oil', 'Tinh dầu hương thảo', 'Rosemary leaf oil', 'Rosmarinus Officinalis Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1, 'plant', notes='Tinh dầu: chứa chất gây dị ứng hương liệu phải ghi nhãn (limonene, linalool, camphor). Không dùng cho người động kinh.', allergens=['limonene', 'linalool', 'fragrance']),
+    v13('ing_geranium_oil', 'Tinh dầu phong lữ (geranium)', 'Geranium flower oil', 'Pelargonium Graveolens Flower Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 0.5, 'plant', notes='Tinh dầu: giàu citronellol, geraniol, linalool – các chất gây dị ứng phải ghi nhãn.', allergens=['citronellol', 'geraniol', 'linalool', 'fragrance']),
+    v13('ing_roman_chamomile_oil', 'Tinh dầu cúc La Mã', 'Roman chamomile oil', 'Anthemis Nobilis Flower Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 0.5, 'plant', notes='Tinh dầu: có thể gây dị ứng với người dị ứng họ Cúc; chứa chất gây dị ứng phải ghi nhãn.', allergens=['fragrance']),
+    v13('ing_ylang_ylang_oil', 'Tinh dầu ngọc lan tây (ylang ylang)', 'Ylang ylang flower oil', 'Cananga Odorata Flower Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 0.5, 'plant', notes='Tinh dầu: chứa linalool, benzyl benzoat, benzyl salicylat, geraniol, farnesol, isoeugenol – các chất gây dị ứng phải ghi nhãn; dễ gây mẫn cảm.', allergens=['linalool', 'benzyl_benzoate', 'benzyl_salicylate', 'geraniol', 'farnesol', 'isoeugenol', 'fragrance']),
+    v13('ing_palmarosa_oil', 'Tinh dầu palmarosa', 'Palmarosa oil', 'Cymbopogon Martini Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 0.5, 'plant', notes='Tinh dầu: giàu geraniol, chứa linalool – các chất gây dị ứng phải ghi nhãn.', allergens=['geraniol', 'linalool', 'fragrance']),
+    v13('ing_cornmint_oil', 'Tinh dầu bạc hà Á', 'Cornmint leaf oil', 'Mentha Arvensis Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 1, 'plant', notes='Tinh dầu: tạo mát mạnh, chứa limonene phải ghi nhãn. Không dùng cho trẻ nhỏ, tránh vùng mắt.', allergens=['limonene', 'fragrance']),
+    v13('ing_eucalyptus_oil', 'Tinh dầu khuynh diệp (bạch đàn)', 'Eucalyptus leaf oil', 'Eucalyptus Globulus Leaf/Twig Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 1, 'plant', notes='Tinh dầu: giàu eucalyptol, chứa limonene phải ghi nhãn. Không dùng gần mũi trẻ nhỏ.', allergens=['limonene', 'fragrance']),
+    v13('ing_lavandin_oil', 'Tinh dầu oải hương lai (lavandin)', 'Lavandin oil', 'Lavandula Intermedia Flower/Leaf/Stem Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1, 'plant', notes='Tinh dầu: chứa linalool, linalyl acetat, camphor, limonene – các chất gây dị ứng phải ghi nhãn.', allergens=['linalool', 'limonene', 'fragrance']),
+    v13('ing_sweet_orange_oil', 'Tinh dầu vỏ cam ngọt', 'Sweet orange peel oil', 'Citrus Aurantium Dulcis Peel Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1, 'plant', notes='Tinh dầu: gần như toàn bộ là limonene, chứa linalool, citral – phải ghi nhãn; limonene oxy hoá dễ gây mẫn cảm.', allergens=['limonene', 'linalool', 'citral', 'fragrance']),
+    v13('ing_litsea_oil', 'Tinh dầu màng tang (litsea)', 'Litsea cubeba fruit oil', 'Litsea Cubeba Fruit Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 0.3, 'plant', notes='Tinh dầu: giàu citral (chất gây mẫn cảm mạnh), chứa limonene, geraniol, linalool – phải ghi nhãn; giữ mức thấp.', allergens=['citral', 'limonene', 'geraniol', 'linalool', 'fragrance']),
+    v13('ing_neroli_oil', 'Tinh dầu hoa cam đắng (neroli)', 'Neroli oil', 'Citrus Aurantium Amara Flower Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 0.5, 'plant', notes='Tinh dầu: chứa linalool, limonene, geraniol, farnesol – các chất gây dị ứng phải ghi nhãn.', allergens=['linalool', 'limonene', 'geraniol', 'farnesol', 'fragrance']),
+    v13('ing_cedarwood_oil', 'Tinh dầu tuyết tùng Atlas', 'Atlas cedarwood oil', 'Cedrus Atlantica Bark Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 1, 'plant', notes="Tinh dầu thuộc Phụ lục III/122 EU: phải ghi 'Cedrus Atlantica Oil/Extract' trong bảng thành phần khi vượt ngưỡng ghi nhãn chất gây dị ứng.", allergens=['fragrance']),
+]
+for _i, _s in zip(V17, [['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens', 'src_eu_annex_iii']]):
+    _i['source_ids'] = _s
+ingredients += V17
+ING.update({i["id"]: i for i in V17})
+warnings += [
+    w("wrn_i_benzoic_acid", "ingredient", "ing_benzoic_acid", "warning", "dosage",
+      "Axit benzoic: tối đa 0,5% với sản phẩm lưu trên da, 2,5% với sản phẩm rửa trôi (1,7% với sản phẩm răng miệng); chỉ hiệu quả ở pH ≤ 5,5.",
+      ["src_eu_annex_v", "src_asean_annex_vi"]),
+    w("wrn_i_sorbic_acid", "ingredient", "ing_sorbic_acid", "warning", "dosage",
+      "Axit sorbic: tối đa 0,6%, tính chung với các muối sorbat; chỉ hiệu quả ở pH ≤ 5,5.", ["src_eu_annex_v", "src_asean_annex_vi"]),
+    w("wrn_i_potassium_benzoate", "ingredient", "ing_potassium_benzoate", "warning", "dosage",
+      "Kali benzoat: tối đa 0,5% tính theo axit benzoic (khoảng 0,65% muối); cộng dồn với các benzoat khác; chỉ hiệu quả ở pH ≤ 5,5.",
+      ["src_eu_annex_v", "src_asean_annex_vi"]),
+    w("wrn_i_sodium_dehydroacetate", "ingredient", "ing_sodium_dehydroacetate", "warning", "dosage",
+      "Natri dehydroacetat: tối đa 0,6% tính theo axit dehydroacetic; không dùng trong sản phẩm dạng xịt.", ["src_eu_annex_v", "src_asean_annex_vi"]),
+    w("wrn_i_parabens", "ingredient", "ing_methylparaben", "warning", "dosage",
+      "Methylparaben: tối đa 0,4% (tính theo axit) khi dùng một paraben; tổng các paraben tối đa 0,8%.", ["src_eu_annex_v", "src_asean_annex_vi"]),
+    w("wrn_i_ethylparaben", "ingredient", "ing_ethylparaben", "warning", "dosage",
+      "Ethylparaben: tối đa 0,4% (tính theo axit) khi dùng một paraben; tổng các paraben tối đa 0,8%.", ["src_eu_annex_v", "src_asean_annex_vi"]),
+] + [
+    w("wrn_i_" + _id[4:], "ingredient", _id, "warning", "allergy",
+      _name + ": tinh dầu chứa chất gây dị ứng hương liệu; phải ghi tên chất gây dị ứng trên nhãn khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi). "
+      "Không dùng nguyên chất, thử trên vùng da nhỏ trước khi dùng.", ["src_eu_allergens"])
+    for _id, _name in [("ing_rosemary_oil", "Tinh dầu hương thảo"), ("ing_geranium_oil", "Tinh dầu phong lữ"),
+                       ("ing_roman_chamomile_oil", "Tinh dầu cúc La Mã"), ("ing_ylang_ylang_oil", "Tinh dầu ngọc lan tây"),
+                       ("ing_palmarosa_oil", "Tinh dầu palmarosa"), ("ing_cornmint_oil", "Tinh dầu bạc hà Á"),
+                       ("ing_eucalyptus_oil", "Tinh dầu khuynh diệp"), ("ing_lavandin_oil", "Tinh dầu lavandin"),
+                       ("ing_sweet_orange_oil", "Tinh dầu vỏ cam ngọt"), ("ing_litsea_oil", "Tinh dầu màng tang"),
+                       ("ing_neroli_oil", "Tinh dầu neroli"), ("ing_cedarwood_oil", "Tinh dầu tuyết tùng Atlas")]
+]
 ORIGIN_V12 = {"ing_sodium_hyaluronate": "fermented", "ing_propanediol": "fermented", "ing_butylene_glycol": "synthetic",
               "ing_sodium_pca": "plant_or_synthetic", "ing_urea": "synthetic", "ing_allantoin": "synthetic", "ing_betaine": "plant",
               "ing_squalane": "plant_derived_modified", "ing_cct": "plant_derived_modified", "ing_ipm": "plant_derived_modified",
@@ -1073,6 +1124,25 @@ regulatory_limits += [
     _lim("lim_alpha_arbutin", "ing_alpha_arbutin", "EU", "Annex III (Reg. 2024/996)", "leave_on", 2.0, "src_eu_2024_996",
          cond="2% với kem mặt; 0,5% với sữa dưỡng thể."),
 ]
+# v1.7: giới hạn chất bảo quản mới (EU Phụ lục V, ASEAN Phụ lục VI cùng mức). acid_factor quy muối/este về axit.
+for jur, src, pre in (("EU", "src_eu_annex_v", "Annex V"), ("ASEAN", "src_asean_annex_vi", "Annex VI")):
+    sfx = "" if jur == "EU" else "_asean"
+    note = None if jur == "EU" else ASEAN_NOTE
+    r = (lambda n: pre + "/" + n) if jur == "EU" else (lambda n: pre)
+    regulatory_limits += [
+        _lim("lim_benzoic_acid_rinse" + sfx, "ing_benzoic_acid", jur, r("1"), "rinse_off", 2.5, src, "as_acid", 1.0,
+             cond="1,7% với sản phẩm răng miệng.", note=note),
+        _lim("lim_benzoic_acid_leave" + sfx, "ing_benzoic_acid", jur, r("1"), "leave_on", 0.5, src, "as_acid", 1.0, note=note),
+        _lim("lim_sorbic_acid" + sfx, "ing_sorbic_acid", jur, r("4"), "all", 0.6, src, "as_acid", 1.0, note=note),
+        _lim("lim_potassium_benzoate" + sfx, "ing_potassium_benzoate", jur, r("1a"), "all", 0.5, src, "as_acid", round(122.12 / 160.21, 3),
+             cond="Cộng dồn với các benzoat khác.", note=note),
+        _lim("lim_sodium_dehydroacetate" + sfx, "ing_sodium_dehydroacetate", jur, r("13"), "all", 0.6, src, "as_acid", round(168.15 / 190.13, 3),
+             cond="Không dùng trong bình xịt (aerosol).", note=note),
+        _lim("lim_methylparaben" + sfx, "ing_methylparaben", jur, r("12"), "all", 0.4, src, "as_acid", round(138.12 / 152.15, 3),
+             cond="Tổng các paraben tối đa 0,8% (tính theo axit).", note=note),
+        _lim("lim_ethylparaben" + sfx, "ing_ethylparaben", jur, r("12"), "all", 0.4, src, "as_acid", round(138.12 / 166.17, 3),
+             cond="Tổng các paraben tối đa 0,8% (tính theo axit).", note=note),
+    ]
 CHECKED_JURISDICTIONS = ("EU", "ASEAN")
 
 ORIGIN = {"ing_beeswax": "animal", "ing_aqua": "mineral", "ing_citric_acid": "fermented",
@@ -1086,6 +1156,7 @@ ORIGIN.update({i['id']: i.pop('_origin') for i in V13})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V14})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V15})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V16})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V17})
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"

@@ -15883,5 +15883,562 @@
     "status": "approved",
     "origin": "plant",
     "is_vegan": true
+  },
+  {
+    "id": "ing_benzoic_acid",
+    "name_vi": "Axit benzoic",
+    "name_en": "Benzoic acid",
+    "inci_name": "Benzoic Acid",
+    "is_blend": false,
+    "inci_components": [
+      "Benzoic Acid"
+    ],
+    "functions": [
+      "preservative"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất bảo quản Phụ lục V: lưu trên da tối đa 0,5%, rửa trôi 2,5%; chỉ hiệu quả ở pH ≤ 5,5.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sorbic_acid",
+    "name_vi": "Axit sorbic",
+    "name_en": "Sorbic acid",
+    "inci_name": "Sorbic Acid",
+    "is_blend": false,
+    "inci_components": [
+      "Sorbic Acid"
+    ],
+    "functions": [
+      "preservative"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 0.6
+    },
+    "allergens": [],
+    "notes": "Chất bảo quản Phụ lục V: tối đa 0,6%; chỉ hiệu quả ở pH ≤ 5,5.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_potassium_benzoate",
+    "name_vi": "Kali benzoat",
+    "name_en": "Potassium benzoate",
+    "inci_name": "Potassium Benzoate",
+    "is_blend": false,
+    "inci_components": [
+      "Potassium Benzoate"
+    ],
+    "functions": [
+      "preservative"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.2,
+      "max": 0.6
+    },
+    "allergens": [],
+    "notes": "Chất bảo quản Phụ lục V: tối đa 0,5% tính theo axit benzoic (khoảng 0,65% muối); chỉ hiệu quả ở pH ≤ 5,5.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sodium_dehydroacetate",
+    "name_vi": "Natri dehydroacetat",
+    "name_en": "Sodium dehydroacetate",
+    "inci_name": "Sodium Dehydroacetate",
+    "is_blend": false,
+    "inci_components": [
+      "Sodium Dehydroacetate"
+    ],
+    "functions": [
+      "preservative"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 0.6
+    },
+    "allergens": [],
+    "notes": "Chất bảo quản Phụ lục V: tối đa 0,6% tính theo axit; không dùng cho sản phẩm dạng xịt.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_methylparaben",
+    "name_vi": "Methylparaben",
+    "name_en": "Methylparaben",
+    "inci_name": "Methylparaben",
+    "is_blend": false,
+    "inci_components": [
+      "Methylparaben"
+    ],
+    "functions": [
+      "preservative"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 0.4
+    },
+    "allergens": [],
+    "notes": "Chất bảo quản Phụ lục V: tối đa 0,4% (tính theo axit) cho một paraben, tổng các paraben tối đa 0,8%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ethylparaben",
+    "name_vi": "Ethylparaben",
+    "name_en": "Ethylparaben",
+    "inci_name": "Ethylparaben",
+    "is_blend": false,
+    "inci_components": [
+      "Ethylparaben"
+    ],
+    "functions": [
+      "preservative"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 0.4
+    },
+    "allergens": [],
+    "notes": "Chất bảo quản Phụ lục V: tối đa 0,4% (tính theo axit) cho một paraben, tổng các paraben tối đa 0,8%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_rosemary_oil",
+    "name_vi": "Tinh dầu hương thảo",
+    "name_en": "Rosemary leaf oil",
+    "inci_name": "Rosmarinus Officinalis Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Rosmarinus Officinalis Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1
+    },
+    "allergens": [
+      "limonene",
+      "linalool",
+      "fragrance"
+    ],
+    "notes": "Tinh dầu: chứa chất gây dị ứng hương liệu phải ghi nhãn (limonene, linalool, camphor). Không dùng cho người động kinh.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_geranium_oil",
+    "name_vi": "Tinh dầu phong lữ (geranium)",
+    "name_en": "Geranium flower oil",
+    "inci_name": "Pelargonium Graveolens Flower Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Pelargonium Graveolens Flower Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.5
+    },
+    "allergens": [
+      "citronellol",
+      "geraniol",
+      "linalool",
+      "fragrance"
+    ],
+    "notes": "Tinh dầu: giàu citronellol, geraniol, linalool – các chất gây dị ứng phải ghi nhãn.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_roman_chamomile_oil",
+    "name_vi": "Tinh dầu cúc La Mã",
+    "name_en": "Roman chamomile oil",
+    "inci_name": "Anthemis Nobilis Flower Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Anthemis Nobilis Flower Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Tinh dầu: có thể gây dị ứng với người dị ứng họ Cúc; chứa chất gây dị ứng phải ghi nhãn.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ylang_ylang_oil",
+    "name_vi": "Tinh dầu ngọc lan tây (ylang ylang)",
+    "name_en": "Ylang ylang flower oil",
+    "inci_name": "Cananga Odorata Flower Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Cananga Odorata Flower Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.5
+    },
+    "allergens": [
+      "linalool",
+      "benzyl_benzoate",
+      "benzyl_salicylate",
+      "geraniol",
+      "farnesol",
+      "isoeugenol",
+      "fragrance"
+    ],
+    "notes": "Tinh dầu: chứa linalool, benzyl benzoat, benzyl salicylat, geraniol, farnesol, isoeugenol – các chất gây dị ứng phải ghi nhãn; dễ gây mẫn cảm.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_palmarosa_oil",
+    "name_vi": "Tinh dầu palmarosa",
+    "name_en": "Palmarosa oil",
+    "inci_name": "Cymbopogon Martini Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Cymbopogon Martini Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.5
+    },
+    "allergens": [
+      "geraniol",
+      "linalool",
+      "fragrance"
+    ],
+    "notes": "Tinh dầu: giàu geraniol, chứa linalool – các chất gây dị ứng phải ghi nhãn.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cornmint_oil",
+    "name_vi": "Tinh dầu bạc hà Á",
+    "name_en": "Cornmint leaf oil",
+    "inci_name": "Mentha Arvensis Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Mentha Arvensis Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1
+    },
+    "allergens": [
+      "limonene",
+      "fragrance"
+    ],
+    "notes": "Tinh dầu: tạo mát mạnh, chứa limonene phải ghi nhãn. Không dùng cho trẻ nhỏ, tránh vùng mắt.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_eucalyptus_oil",
+    "name_vi": "Tinh dầu khuynh diệp (bạch đàn)",
+    "name_en": "Eucalyptus leaf oil",
+    "inci_name": "Eucalyptus Globulus Leaf/Twig Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Eucalyptus Globulus Leaf/Twig Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1
+    },
+    "allergens": [
+      "limonene",
+      "fragrance"
+    ],
+    "notes": "Tinh dầu: giàu eucalyptol, chứa limonene phải ghi nhãn. Không dùng gần mũi trẻ nhỏ.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_lavandin_oil",
+    "name_vi": "Tinh dầu oải hương lai (lavandin)",
+    "name_en": "Lavandin oil",
+    "inci_name": "Lavandula Intermedia Flower/Leaf/Stem Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Lavandula Intermedia Flower/Leaf/Stem Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1
+    },
+    "allergens": [
+      "linalool",
+      "limonene",
+      "fragrance"
+    ],
+    "notes": "Tinh dầu: chứa linalool, linalyl acetat, camphor, limonene – các chất gây dị ứng phải ghi nhãn.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sweet_orange_oil",
+    "name_vi": "Tinh dầu vỏ cam ngọt",
+    "name_en": "Sweet orange peel oil",
+    "inci_name": "Citrus Aurantium Dulcis Peel Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Citrus Aurantium Dulcis Peel Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1
+    },
+    "allergens": [
+      "limonene",
+      "linalool",
+      "citral",
+      "fragrance"
+    ],
+    "notes": "Tinh dầu: gần như toàn bộ là limonene, chứa linalool, citral – phải ghi nhãn; limonene oxy hoá dễ gây mẫn cảm.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_litsea_oil",
+    "name_vi": "Tinh dầu màng tang (litsea)",
+    "name_en": "Litsea cubeba fruit oil",
+    "inci_name": "Litsea Cubeba Fruit Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Litsea Cubeba Fruit Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.3
+    },
+    "allergens": [
+      "citral",
+      "limonene",
+      "geraniol",
+      "linalool",
+      "fragrance"
+    ],
+    "notes": "Tinh dầu: giàu citral (chất gây mẫn cảm mạnh), chứa limonene, geraniol, linalool – phải ghi nhãn; giữ mức thấp.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_neroli_oil",
+    "name_vi": "Tinh dầu hoa cam đắng (neroli)",
+    "name_en": "Neroli oil",
+    "inci_name": "Citrus Aurantium Amara Flower Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Citrus Aurantium Amara Flower Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.5
+    },
+    "allergens": [
+      "linalool",
+      "limonene",
+      "geraniol",
+      "farnesol",
+      "fragrance"
+    ],
+    "notes": "Tinh dầu: chứa linalool, limonene, geraniol, farnesol – các chất gây dị ứng phải ghi nhãn.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cedarwood_oil",
+    "name_vi": "Tinh dầu tuyết tùng Atlas",
+    "name_en": "Atlas cedarwood oil",
+    "inci_name": "Cedrus Atlantica Bark Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Cedrus Atlantica Bark Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Tinh dầu thuộc Phụ lục III/122 EU: phải ghi 'Cedrus Atlantica Oil/Extract' trong bảng thành phần khi vượt ngưỡng ghi nhãn chất gây dị ứng.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
   }
 ]
