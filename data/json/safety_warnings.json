@@ -9821,5 +9821,210 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_arachis_hypogaea_oil",
+    "scope": "ingredient",
+    "target_id": "ing_arachis_hypogaea_oil",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Dầu đậu phộng: protein đậu phộng trong nguyên liệu tối đa 0,5 ppm (Phụ lục III/306); dùng loại tinh luyện, ghi rõ trên nhãn cho người dị ứng.",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_propolis_extract",
+    "scope": "ingredient",
+    "target_id": "ing_propolis_extract",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Keo ong: chất gây dị ứng tiếp xúc khá thường gặp; tránh cho người dị ứng sản phẩm ong, thử trên vùng da nhỏ.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hypericum_perforatum_flower_extract",
+    "scope": "ingredient",
+    "target_id": "ing_hypericum_perforatum_flower_extract",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Chiết xuất ban Âu (St John's wort): hypericin có thể gây nhạy cảm ánh sáng; tránh nắng sau khi bôi.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_origanum_vulgare_leaf_oil",
+    "scope": "ingredient",
+    "target_id": "ing_origanum_vulgare_leaf_oil",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Tinh dầu oregano: nhiều carvacrol, rất kích ứng da và niêm mạc; dùng dưới 0,2%, không dùng cho mặt, trẻ em.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_thymus_vulgaris_leaf_oil",
+    "scope": "ingredient",
+    "target_id": "ing_thymus_vulgaris_leaf_oil",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Tinh dầu cỏ xạ hương (loại thymol): kích ứng da; dùng dưới 0,5%.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_foeniculum_vulgare_fruit_oil",
+    "scope": "ingredient",
+    "target_id": "ing_foeniculum_vulgare_fruit_oil",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Tinh dầu tiểu hồi: chứa estragole; không dùng cho phụ nữ mang thai, trẻ nhỏ.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ocimum_basilicum_oil",
+    "scope": "ingredient",
+    "target_id": "ing_ocimum_basilicum_oil",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Tinh dầu húng quế: loại methyl chavicol chứa estragole, methyl eugenol (Phụ lục III/102 giới hạn methyl eugenol); chọn loại linalool.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_laurus_nobilis_leaf_oil",
+    "scope": "ingredient",
+    "target_id": "ing_laurus_nobilis_leaf_oil",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Tinh dầu lá nguyệt quế: gây mẫn cảm, phải ghi nhãn khi vượt ngưỡng chất gây dị ứng; dầu từ hạt nguyệt quế bị cấm.",
+    "source_ids": [
+      "src_opencosmetic_editorial",
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_melaleuca_viridiflora_leaf_oil",
+    "scope": "ingredient",
+    "target_id": "ing_melaleuca_viridiflora_leaf_oil",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Tinh dầu tràm gió: nhiều 1,8-cineol; không dùng gần mũi, mặt trẻ dưới 6 tuổi.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_curcuma_longa_root_powder",
+    "scope": "ingredient",
+    "target_id": "ing_curcuma_longa_root_powder",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Bột nghệ: nhuộm vàng da, vải, dụng cụ; dùng dưới 5% và rửa sạch.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_borago_officinalis_seed_oil",
+    "scope": "ingredient",
+    "target_id": "ing_borago_officinalis_seed_oil",
+    "severity": "info",
+    "category": "storage",
+    "text_vi": "Dầu hạt lưu ly: rất dễ ôi; thêm tocopherol, bảo quản lạnh, dùng nhanh.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_elaeis_guineensis_oil",
+    "scope": "ingredient",
+    "target_id": "ing_elaeis_guineensis_oil",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Dầu cọ: nên chọn nguồn có chứng nhận bền vững (RSPO) để hạn chế phá rừng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
