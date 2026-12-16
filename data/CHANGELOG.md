@@ -57,6 +57,10 @@
 - `catalog/inci_catalog.csv`: thêm 15 chất phổ biến tiếp theo (Open Beauty Facts), thứ hạng 2758–2772; tổng 2772 (1756 popular).
 - `catalog/catalog_guides.csv`: thêm 71 hướng dẫn (tổng 1998): muối kẽm tan theo Phụ lục III/24 (sửa đổi (EU) 2026/909, tối đa 1% tính theo Zn), kẽm phenolsulfonat (III/25), nhôm zirconi chống mồ hôi (III/50), flo amin cho răng miệng, amoniac (III/4), amit DEA/DIPA, chiết xuất và nước cất thông/bách/linh sam (chỉ số peroxide dưới 10 mmol/L), cùng chiết xuất, nước cất thực vật và chất phổ biến còn lại. Bỏ qua chất có tên trong Phụ lục II (borat, zirconi dioxit, copolymer styrene/acrylat natri), hương liệu, chất màu, thuốc nhuộm tóc.
 
+## v2.36.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm 42 chất màu Phụ lục IV, tổng 2146. Gồm CI 77891 (tên chất màu của titan dioxit), 8 màu khoáng (oxit sắt nâu, đất màu, than xương, than cốc, xanh coban, mangan phosphat, nền lake), 7 màu tự nhiên và carotenoid (apocarotenal, crocetin, indigo, alizarin…), 8 màu thực phẩm tan nước (ponceau, azorubin, amaranth, erythrosin, xanh patent…), 6 lake cho son và 12 màu có điều kiện dùng: 3 không dùng vùng mắt, 4 không dùng cho niêm mạc, 5 chỉ dùng cho sản phẩm rửa trôi (gồm 2 chất chỉ thị pH).
+- Thêm 2 giới hạn EU (CI 45396 tối đa 1% trong son, CI 42520 tối đa 5 ppm chỉ rửa trôi) và 16 cảnh báo về điều kiện dùng, quản trị viên đã duyệt trong migration. Migration `20261223200000_ingredient_library_v56.sql`.
+
 ## v2.35.0 – 2026-12-16
 - Thêm chức năng nguyên liệu `colorant` (Tạo màu) và nguồn `src_eu_annex_iv` (Phụ lục IV, danh sách chất màu được phép).
 - Thư viện nguyên liệu: thêm 40 chất màu, tổng 2104. Gồm 13 chất màu khoáng và ánh kim (oxit sắt đỏ, vàng, đen; ultramarine; oxit và hydroxit crom; xanh Phổ; tím mangan; muội than; bismuth oxychlorid; bột vàng, đồng, nhôm), 8 màu tự nhiên (carmin, curcumin, annatto, canthaxanthin, anthocyanin, caramel, riboflavin, màu ớt paprika) và 19 màu tổng hợp, lake dùng cho son, phấn, xà phòng.

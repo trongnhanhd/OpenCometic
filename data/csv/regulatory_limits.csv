@@ -750,3 +750,5 @@ lim_liquidambar_orientalis_resin_extract_asean,ing_liquidambar_orientalis_resin_
 lim_ci_12085,ing_ci_12085,EU,Annex IV/9,all,3.0,as_is,1.0,,src_eu_annex_iv,
 lim_ci_15630,ing_ci_15630,EU,Annex IV/25,all,3.0,as_is,1.0,,src_eu_annex_iv,
 lim_ci_45350,ing_ci_45350,EU,Annex IV/74,all,6.0,as_is,1.0,,src_eu_annex_iv,
+lim_ci_45396,ing_ci_45396,EU,Annex IV/77,leave_on,1.0,as_is,1.0,"Trong son chỉ dùng dạng axit tự do, tối đa 1%.",src_eu_annex_iv,
+lim_ci_42520,ing_ci_42520,EU,Annex IV/67,rinse_off,0.0005,as_is,1.0,Chỉ sản phẩm rửa trôi; 5 ppm.,src_eu_annex_iv,

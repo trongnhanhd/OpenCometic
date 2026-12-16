@@ -56548,5 +56548,1139 @@
     "status": "approved",
     "origin": "synthetic",
     "is_vegan": true
+  },
+  {
+    "id": "ing_ci_77891",
+    "name_vi": "Titan dioxit (chất màu trắng)",
+    "name_en": "Titanium dioxide (colorant)",
+    "inci_name": "CI 77891",
+    "is_blend": false,
+    "inci_components": [
+      "CI 77891"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 25.0
+    },
+    "allergens": [],
+    "notes": "Chất màu trắng, tạo độ che phủ. Cùng chất với Titanium Dioxide; tên CI dùng khi làm chất màu. Dạng nano và dạng bột có thể hít phải theo điều kiện Phụ lục IV/143.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_77489",
+    "name_vi": "Oxit sắt (nâu)",
+    "name_en": "Iron oxide",
+    "inci_name": "CI 77489",
+    "is_blend": false,
+    "inci_components": [
+      "CI 77489"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 20.0
+    },
+    "allergens": [],
+    "notes": "Chất màu khoáng nâu. Oxit sắt hỗn hợp màu nâu; bền ánh sáng.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_77015",
+    "name_vi": "Nhôm silicat nhuộm oxit sắt",
+    "name_en": "Aluminum silicate coloured with ferric oxide",
+    "inci_name": "CI 77015",
+    "is_blend": false,
+    "inci_components": [
+      "CI 77015"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "solid",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 20.0
+    },
+    "allergens": [],
+    "notes": "Đất màu đỏ nâu. Đất sét nhuộm oxit sắt; dùng cho mặt nạ, phấn.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_77267",
+    "name_vi": "Than xương",
+    "name_en": "Bone charcoal",
+    "inci_name": "CI 77267",
+    "is_blend": false,
+    "inci_components": [
+      "CI 77267"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chất màu đen từ xương động vật. Nguồn gốc động vật, không thuần chay.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "animal",
+    "is_vegan": false
+  },
+  {
+    "id": "ing_ci_77268_1",
+    "name_vi": "Than cốc (coke black)",
+    "name_en": "Coke black",
+    "inci_name": "CI 77268:1",
+    "is_blend": false,
+    "inci_components": [
+      "CI 77268:1"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chất màu đen. Màu đen từ than cốc.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_77346",
+    "name_vi": "Coban nhôm oxit (xanh coban)",
+    "name_en": "Cobalt aluminum oxide",
+    "inci_name": "CI 77346",
+    "is_blend": false,
+    "inci_components": [
+      "CI 77346"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Chất màu khoáng xanh dương. Bền nhiệt, bền kiềm; hợp xà phòng, phấn mắt.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_77745",
+    "name_vi": "Mangan phosphat",
+    "name_en": "Manganese phosphate",
+    "inci_name": "CI 77745",
+    "is_blend": false,
+    "inci_components": [
+      "CI 77745"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Chất màu khoáng hồng tím nhạt. Màu hồng nhạt.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_77002",
+    "name_vi": "Nhôm hydroxit sulfat",
+    "name_en": "Aluminium hydroxide sulphate",
+    "inci_name": "CI 77002",
+    "is_blend": false,
+    "inci_components": [
+      "CI 77002"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "solid",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Chất nền trắng cho lake. Chất nền trong suốt để làm lake màu.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_40820",
+    "name_vi": "Apocarotenal (beta-apo-8'-carotenal)",
+    "name_en": "Apocarotenal",
+    "inci_name": "CI 40820",
+    "is_blend": false,
+    "inci_components": [
+      "CI 40820"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu cam đỏ carotenoid. Tan dầu, nhạy oxy hoá, ánh sáng.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_40825",
+    "name_vi": "Ethyl apocarotenoat",
+    "name_en": "Ethyl apocarotenoate",
+    "inci_name": "CI 40825",
+    "is_blend": false,
+    "inci_components": [
+      "CI 40825"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu cam carotenoid. Tan dầu, nhạy oxy hoá, ánh sáng.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_75100",
+    "name_vi": "Crocetin (màu nghệ tây)",
+    "name_en": "Crocetin",
+    "inci_name": "CI 75100",
+    "is_blend": false,
+    "inci_components": [
+      "CI 75100"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu vàng cam tự nhiên. Màu từ nghệ tây, dành dành; kém bền ánh sáng.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_73000",
+    "name_vi": "Indigo (chàm)",
+    "name_en": "Indigo",
+    "inci_name": "CI 73000",
+    "is_blend": false,
+    "inci_components": [
+      "CI 73000"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Chất màu xanh chàm. Không tan nước; dùng cho xà phòng, phấn.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "plant_or_synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_73015",
+    "name_vi": "Indigo carmin (FD&C Blue 2)",
+    "name_en": "Indigo carmine",
+    "inci_name": "CI 73015",
+    "is_blend": false,
+    "inci_components": [
+      "CI 73015"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu xanh chàm tan nước. Kém bền ánh sáng và kiềm.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_58000",
+    "name_vi": "Alizarin",
+    "name_en": "Alizarin",
+    "inci_name": "CI 58000",
+    "is_blend": false,
+    "inci_components": [
+      "CI 58000"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất màu đỏ (rễ thiến thảo). Đổi màu theo pH.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "plant_or_synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_69825",
+    "name_vi": "Xanh indanthrone clo hoá",
+    "name_en": "Dichloroindanthrone blue",
+    "inci_name": "CI 69825",
+    "is_blend": false,
+    "inci_components": [
+      "CI 69825"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Chất màu xanh dương bền. Rất bền ánh sáng.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_14700",
+    "name_vi": "Đỏ ponceau SX (FD&C Red 4)",
+    "name_en": "Ponceau SX",
+    "inci_name": "CI 14700",
+    "is_blend": false,
+    "inci_components": [
+      "CI 14700"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu đỏ tan nước. Tan nước.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_14720",
+    "name_vi": "Azorubin (carmoisine)",
+    "name_en": "Azorubine",
+    "inci_name": "CI 14720",
+    "is_blend": false,
+    "inci_components": [
+      "CI 14720"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu đỏ tan nước. Màu thực phẩm E122.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_16255",
+    "name_vi": "Ponceau 4R",
+    "name_en": "Ponceau 4R",
+    "inci_name": "CI 16255",
+    "is_blend": false,
+    "inci_components": [
+      "CI 16255"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu đỏ tan nước. Màu thực phẩm E124.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_16185",
+    "name_vi": "Amaranth (Acid Red 27)",
+    "name_en": "Amaranth",
+    "inci_name": "CI 16185",
+    "is_blend": false,
+    "inci_components": [
+      "CI 16185"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu đỏ tím tan nước. Màu thực phẩm E123.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_28440",
+    "name_vi": "Đen brilliant (black PN)",
+    "name_en": "Brilliant black",
+    "inci_name": "CI 28440",
+    "is_blend": false,
+    "inci_components": [
+      "CI 28440"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu đen tím tan nước. Màu thực phẩm E151.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_42051",
+    "name_vi": "Xanh patent V",
+    "name_en": "Patent blue V",
+    "inci_name": "CI 42051",
+    "is_blend": false,
+    "inci_components": [
+      "CI 42051"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu xanh dương tan nước. Màu thực phẩm E131.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_45430",
+    "name_vi": "Erythrosin",
+    "name_en": "Erythrosine",
+    "inci_name": "CI 45430",
+    "is_blend": false,
+    "inci_components": [
+      "CI 45430"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu hồng đỏ tan nước. Màu thực phẩm E127; bay màu dưới ánh sáng.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_15880",
+    "name_vi": "Đỏ D&C 34 (lake canxi)",
+    "name_en": "Red 34",
+    "inci_name": "CI 15880",
+    "is_blend": false,
+    "inci_components": [
+      "CI 15880"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Chất màu đỏ sẫm. Dùng cho son, phấn má.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_15865",
+    "name_vi": "Đỏ lithol rubine (lake)",
+    "name_en": "Pigment Red 48",
+    "inci_name": "CI 15865",
+    "is_blend": false,
+    "inci_components": [
+      "CI 15865"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Chất màu đỏ. Dùng cho son.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_15525",
+    "name_vi": "Đỏ lake canxi natri",
+    "name_en": "Pigment Red 68",
+    "inci_name": "CI 15525",
+    "is_blend": false,
+    "inci_components": [
+      "CI 15525"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Chất màu đỏ cam. Dùng cho son, phấn.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_15980",
+    "name_vi": "Vàng cam lake",
+    "name_en": "Orange 2 lake",
+    "inci_name": "CI 15980",
+    "is_blend": false,
+    "inci_components": [
+      "CI 15980"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu cam. Tan nước.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_45370",
+    "name_vi": "Cam D&C 5 (dibromofluorescein)",
+    "name_en": "Orange 5",
+    "inci_name": "CI 45370",
+    "is_blend": false,
+    "inci_components": [
+      "CI 45370"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Chất màu cam hồng. Dạng axit đổi màu theo pH da (son đổi màu).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_45396",
+    "name_vi": "Cam D&C 10, 11 (dinitrofluorescein)",
+    "name_en": "Orange 10/11",
+    "inci_name": "CI 45396",
+    "is_blend": false,
+    "inci_components": [
+      "CI 45396"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất màu cam cho son. Phụ lục IV/77: trong son chỉ dạng axit tự do, tối đa 1%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_61565",
+    "name_vi": "Xanh lục D&C 6 (tan dầu)",
+    "name_en": "Green 6",
+    "inci_name": "CI 61565",
+    "is_blend": false,
+    "inci_components": [
+      "CI 61565"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu xanh lục tan dầu. Tan dầu; dùng cho dầu tắm, son dưỡng.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_15510",
+    "name_vi": "Cam D&C 4 (Acid Orange 7)",
+    "name_en": "Orange 4",
+    "inci_name": "CI 15510",
+    "is_blend": false,
+    "inci_components": [
+      "CI 15510"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu cam tan nước. Tan nước. Không dùng cho sản phẩm vùng mắt (Phụ lục IV/21).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_10316",
+    "name_vi": "Vàng naphthol (Ext. D&C Yellow 7)",
+    "name_en": "Acid Yellow 1",
+    "inci_name": "CI 10316",
+    "is_blend": false,
+    "inci_components": [
+      "CI 10316"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu vàng tan nước. Tan nước. Không dùng cho sản phẩm vùng mắt (Phụ lục IV/3).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_45405",
+    "name_vi": "Đỏ phloxine kali",
+    "name_en": "Red 27 potassium",
+    "inci_name": "CI 45405",
+    "is_blend": false,
+    "inci_components": [
+      "CI 45405"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu hồng tan nước. Tan nước. Không dùng cho sản phẩm vùng mắt (Phụ lục IV/78).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_60730",
+    "name_vi": "Tím anthraquinone tan nước (Ext. D&C Violet 2)",
+    "name_en": "Acid Violet 43",
+    "inci_name": "CI 60730",
+    "is_blend": false,
+    "inci_components": [
+      "CI 60730"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu tím tan nước. Tan nước; hay dùng cho dầu gội, sữa tắm. Không dùng cho sản phẩm bôi lên niêm mạc (Phụ lục IV/90).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_26100",
+    "name_vi": "Đỏ D&C 17 (Sudan III)",
+    "name_en": "Red 17",
+    "inci_name": "CI 26100",
+    "is_blend": false,
+    "inci_components": [
+      "CI 26100"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu đỏ tan dầu. Tan dầu; dùng cho dầu tắm. Không dùng cho sản phẩm bôi lên niêm mạc (Phụ lục IV/51).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_59040",
+    "name_vi": "Pyranin (D&C Green 8)",
+    "name_en": "Pyranine",
+    "inci_name": "CI 59040",
+    "is_blend": false,
+    "inci_components": [
+      "CI 59040"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.1
+    },
+    "allergens": [],
+    "notes": "Chất màu xanh huỳnh quang tan nước. Huỳnh quang vàng xanh. Không dùng cho sản phẩm bôi lên niêm mạc (Phụ lục IV/87).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_47000",
+    "name_vi": "Vàng quinolin tan dầu (D&C Yellow 11)",
+    "name_en": "Yellow 11",
+    "inci_name": "CI 47000",
+    "is_blend": false,
+    "inci_components": [
+      "CI 47000"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu vàng tan dầu. Tan dầu. Không dùng cho sản phẩm bôi lên niêm mạc (Phụ lục IV/81).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_45100",
+    "name_vi": "Đỏ sulforhodamine (Acid Red 52)",
+    "name_en": "Acid Red 52",
+    "inci_name": "CI 45100",
+    "is_blend": false,
+    "inci_components": [
+      "CI 45100"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu hồng tan nước. Tan nước; dùng cho sữa tắm, xà phòng. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/71).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_74180",
+    "name_vi": "Xanh phthalocyanine tan nước (Direct Blue 86)",
+    "name_en": "Direct Blue 86",
+    "inci_name": "CI 74180",
+    "is_blend": false,
+    "inci_components": [
+      "CI 74180"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu xanh dương tan nước. Tan nước, bền. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/106).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_62045",
+    "name_vi": "Xanh Acid Blue 62",
+    "name_en": "Acid Blue 62",
+    "inci_name": "CI 62045",
+    "is_blend": false,
+    "inci_components": [
+      "CI 62045"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất màu xanh dương tan nước. Tan nước. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/94).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ci_42520",
+    "name_vi": "Tím cơ bản 2 (Basic Violet 2)",
+    "name_en": "Basic Violet 2",
+    "inci_name": "CI 42520",
+    "is_blend": false,
+    "inci_components": [
+      "CI 42520"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0001,
+      "max": 0.0005
+    },
+    "allergens": [],
+    "notes": "Chất màu tím. Phụ lục IV/67: chỉ sản phẩm rửa trôi, tối đa 5 ppm (0,0005%). Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/67).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_bromothymol_blue",
+    "name_vi": "Xanh bromothymol",
+    "name_en": "Bromothymol blue",
+    "inci_name": "Bromothymol Blue",
+    "is_blend": false,
+    "inci_components": [
+      "Bromothymol Blue"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0005,
+      "max": 0.01
+    },
+    "allergens": [],
+    "notes": "Chất chỉ thị pH (vàng, xanh). Đổi màu từ vàng sang xanh quanh pH 6–7,6. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/151).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_bromocresol_green",
+    "name_vi": "Xanh bromocresol",
+    "name_en": "Bromocresol green",
+    "inci_name": "Bromocresol Green",
+    "is_blend": false,
+    "inci_components": [
+      "Bromocresol Green"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0005,
+      "max": 0.01
+    },
+    "allergens": [],
+    "notes": "Chất chỉ thị pH (vàng, xanh). Đổi màu từ vàng sang xanh quanh pH 3,8–5,4. Chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/152).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iv"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
   }
 ]

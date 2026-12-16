@@ -396,3 +396,19 @@ wrn_i_ci_12085,ingredient,ing_ci_12085,warning,legal,CI 12085: tối đa 3% tron
 wrn_i_ci_15630,ingredient,ing_ci_15630,warning,legal,CI 15630: tối đa 3% trong sản phẩm (Phụ lục IV/25).,pending_review,,,src_eu_annex_iv
 wrn_i_ci_45350,ingredient,ing_ci_45350,info,legal,Uranin (CI 45350): tối đa 6% trong sản phẩm (Phụ lục IV/74).,pending_review,,,src_eu_annex_iv
 wrn_i_ci_19140,ingredient,ing_ci_19140,info,allergy,Tartrazin: một số người nhạy cảm (mẩn ngứa); ghi rõ trên nhãn.,pending_review,,,src_opencosmetic_editorial
+wrn_i_ci_15510,ingredient,ing_ci_15510,warning,legal,Cam D&C 4 (CI 15510): không dùng cho sản phẩm vùng mắt (Phụ lục IV/21).,pending_review,,,src_eu_annex_iv
+wrn_i_ci_10316,ingredient,ing_ci_10316,warning,legal,Vàng naphthol (CI 10316): không dùng cho sản phẩm vùng mắt (Phụ lục IV/3).,pending_review,,,src_eu_annex_iv
+wrn_i_ci_45405,ingredient,ing_ci_45405,warning,legal,Đỏ phloxine kali (CI 45405): không dùng cho sản phẩm vùng mắt (Phụ lục IV/78).,pending_review,,,src_eu_annex_iv
+wrn_i_ci_60730,ingredient,ing_ci_60730,warning,legal,"Tím anthraquinone tan nước (CI 60730): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/90).",pending_review,,,src_eu_annex_iv
+wrn_i_ci_26100,ingredient,ing_ci_26100,warning,legal,"Đỏ D&C 17 (CI 26100): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/51).",pending_review,,,src_eu_annex_iv
+wrn_i_ci_59040,ingredient,ing_ci_59040,warning,legal,"Pyranin (CI 59040): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/87).",pending_review,,,src_eu_annex_iv
+wrn_i_ci_47000,ingredient,ing_ci_47000,warning,legal,"Vàng quinolin tan dầu (CI 47000): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/81).",pending_review,,,src_eu_annex_iv
+wrn_i_ci_45100,ingredient,ing_ci_45100,warning,legal,"Đỏ sulforhodamine (CI 45100): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/71).",pending_review,,,src_eu_annex_iv
+wrn_i_ci_74180,ingredient,ing_ci_74180,warning,legal,"Xanh phthalocyanine tan nước (CI 74180): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/106).",pending_review,,,src_eu_annex_iv
+wrn_i_ci_62045,ingredient,ing_ci_62045,warning,legal,"Xanh Acid Blue 62 (CI 62045): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/94).",pending_review,,,src_eu_annex_iv
+wrn_i_ci_42520,ingredient,ing_ci_42520,warning,legal,"Tím cơ bản 2 (CI 42520): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/67), tối đa 5 ppm.",pending_review,,,src_eu_annex_iv
+wrn_i_bromothymol_blue,ingredient,ing_bromothymol_blue,warning,legal,"Xanh bromothymol (BROMOTHYMOL BLUE): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/151).",pending_review,,,src_eu_annex_iv
+wrn_i_bromocresol_green,ingredient,ing_bromocresol_green,warning,legal,"Xanh bromocresol (BROMOCRESOL GREEN): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/152).",pending_review,,,src_eu_annex_iv
+wrn_i_ci_45396,ingredient,ing_ci_45396,warning,legal,"CI 45396: trong son chỉ dùng dạng axit tự do, tối đa 1% (Phụ lục IV/77).",pending_review,,,src_eu_annex_iv
+wrn_i_ci_77267,ingredient,ing_ci_77267,info,usage,"Than xương: nguồn gốc động vật, không thuần chay.",pending_review,,,src_opencosmetic_editorial
+wrn_i_ci_77891,ingredient,ing_ci_77891,info,legal,"CI 77891 là titan dioxit: dạng bột có thể hít (phấn rời, xịt) phải theo điều kiện Phụ lục IV/143; dạng nano theo Phụ lục VI/27a.",pending_review,,,src_eu_annex_iv

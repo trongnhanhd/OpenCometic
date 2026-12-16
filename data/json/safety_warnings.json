@@ -7012,5 +7012,277 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_15510",
+    "scope": "ingredient",
+    "target_id": "ing_ci_15510",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Cam D&C 4 (CI 15510): không dùng cho sản phẩm vùng mắt (Phụ lục IV/21).",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_10316",
+    "scope": "ingredient",
+    "target_id": "ing_ci_10316",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Vàng naphthol (CI 10316): không dùng cho sản phẩm vùng mắt (Phụ lục IV/3).",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_45405",
+    "scope": "ingredient",
+    "target_id": "ing_ci_45405",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Đỏ phloxine kali (CI 45405): không dùng cho sản phẩm vùng mắt (Phụ lục IV/78).",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_60730",
+    "scope": "ingredient",
+    "target_id": "ing_ci_60730",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Tím anthraquinone tan nước (CI 60730): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/90).",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_26100",
+    "scope": "ingredient",
+    "target_id": "ing_ci_26100",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Đỏ D&C 17 (CI 26100): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/51).",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_59040",
+    "scope": "ingredient",
+    "target_id": "ing_ci_59040",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Pyranin (CI 59040): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/87).",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_47000",
+    "scope": "ingredient",
+    "target_id": "ing_ci_47000",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Vàng quinolin tan dầu (CI 47000): không dùng cho sản phẩm bôi lên niêm mạc (son môi, sản phẩm vùng kín, vùng mắt) (Phụ lục IV/81).",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_45100",
+    "scope": "ingredient",
+    "target_id": "ing_ci_45100",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Đỏ sulforhodamine (CI 45100): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/71).",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_74180",
+    "scope": "ingredient",
+    "target_id": "ing_ci_74180",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Xanh phthalocyanine tan nước (CI 74180): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/106).",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_62045",
+    "scope": "ingredient",
+    "target_id": "ing_ci_62045",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Xanh Acid Blue 62 (CI 62045): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/94).",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_42520",
+    "scope": "ingredient",
+    "target_id": "ing_ci_42520",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Tím cơ bản 2 (CI 42520): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/67), tối đa 5 ppm.",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_bromothymol_blue",
+    "scope": "ingredient",
+    "target_id": "ing_bromothymol_blue",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Xanh bromothymol (BROMOTHYMOL BLUE): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/151).",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_bromocresol_green",
+    "scope": "ingredient",
+    "target_id": "ing_bromocresol_green",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Xanh bromocresol (BROMOCRESOL GREEN): chỉ dùng cho sản phẩm rửa trôi (xà phòng, sữa tắm, dầu gội) (Phụ lục IV/152).",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_45396",
+    "scope": "ingredient",
+    "target_id": "ing_ci_45396",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "CI 45396: trong son chỉ dùng dạng axit tự do, tối đa 1% (Phụ lục IV/77).",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_77267",
+    "scope": "ingredient",
+    "target_id": "ing_ci_77267",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Than xương: nguồn gốc động vật, không thuần chay.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_77891",
+    "scope": "ingredient",
+    "target_id": "ing_ci_77891",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "CI 77891 là titan dioxit: dạng bột có thể hít (phấn rời, xịt) phải theo điều kiện Phụ lục IV/143; dạng nano theo Phụ lục VI/27a.",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]

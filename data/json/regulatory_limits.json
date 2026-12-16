@@ -9761,5 +9761,31 @@
     "conditions": null,
     "source_id": "src_eu_annex_iv",
     "note": null
+  },
+  {
+    "id": "lim_ci_45396",
+    "ingredient_id": "ing_ci_45396",
+    "jurisdiction": "EU",
+    "ref": "Annex IV/77",
+    "product_type": "leave_on",
+    "max_pct": 1.0,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": "Trong son chỉ dùng dạng axit tự do, tối đa 1%.",
+    "source_id": "src_eu_annex_iv",
+    "note": null
+  },
+  {
+    "id": "lim_ci_42520",
+    "ingredient_id": "ing_ci_42520",
+    "jurisdiction": "EU",
+    "ref": "Annex IV/67",
+    "product_type": "rinse_off",
+    "max_pct": 0.0005,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": "Chỉ sản phẩm rửa trôi; 5 ppm.",
+    "source_id": "src_eu_annex_iv",
+    "note": null
   }
 ]
