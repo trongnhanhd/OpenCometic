@@ -11073,5 +11073,73 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_hypericum_perforatum_oil",
+    "scope": "ingredient",
+    "target_id": "ing_hypericum_perforatum_oil",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Dầu cỏ ban (St John's wort) chứa hypericin gây nhạy cảm ánh sáng; không dùng trong sản phẩm bôi ban ngày hoặc trước khi ra nắng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_angelica_archangelica_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_angelica_archangelica_root_extract",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Chiết xuất rễ bạch chỉ châu Âu chứa furocoumarin gây nhạy cảm ánh sáng; dùng lượng thấp, ưu tiên sản phẩm rửa trôi.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_anacardium_occidentale_nut_oil",
+    "scope": "ingredient",
+    "target_id": "ing_anacardium_occidentale_nut_oil",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "Dầu hạt điều: người dị ứng hạt cây nên tránh. Đừng nhầm với dầu vỏ hạt điều (CNSL) chứa axit anacardic gây bỏng, viêm da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_crocus_sativus_stigma_extract",
+    "scope": "ingredient",
+    "target_id": "ing_crocus_sativus_stigma_extract",
+    "severity": "info",
+    "category": "misconception",
+    "text_vi": "Saffron là gia vị đắt nhất, thường bị làm giả hoặc pha trộn; yêu cầu nhà cung cấp cung cấp chứng nhận hàm lượng crocin.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
