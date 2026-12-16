@@ -11553,5 +11553,124 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_hydrolyzed_wheat_gluten",
+    "scope": "ingredient",
+    "target_id": "ing_hydrolyzed_wheat_gluten",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Protein lúa mì thuỷ phân trong xà phòng đã gây hàng nghìn ca dị ứng lúa mì (gồm sốc phản vệ khi ăn) tại Nhật năm 2010. SCCS khuyến cáo chỉ dùng loại có phân tử nhỏ, ít peptide gây dị ứng; tránh cho người dị ứng lúa mì hoặc bệnh celiac.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hydrolyzed_sesame_protein",
+    "scope": "ingredient",
+    "target_id": "ing_hydrolyzed_sesame_protein",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "Nguồn mè, một dị nguyên thực phẩm phổ biến; ghi rõ trên nhãn.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hydrolyzed_egg_protein",
+    "scope": "ingredient",
+    "target_id": "ing_hydrolyzed_egg_protein",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "Nguồn trứng; người dị ứng trứng nên tránh.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hydrolyzed_casein",
+    "scope": "ingredient",
+    "target_id": "ing_hydrolyzed_casein",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "Protein sữa; người dị ứng sữa bò nên tránh, nhất là trên da tổn thương.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hydrolyzed_yogurt_protein",
+    "scope": "ingredient",
+    "target_id": "ing_hydrolyzed_yogurt_protein",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "Protein sữa; người dị ứng sữa bò nên tránh.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_lipase",
+    "scope": "ingredient",
+    "target_id": "ing_lipase",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Bột enzym có thể gây mẫn cảm đường hô hấp khi hít phải; đeo khẩu trang, tránh tạo bụi khi cân.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_polylysine",
+    "scope": "ingredient",
+    "target_id": "ing_polylysine",
+    "severity": "info",
+    "category": "preservation",
+    "text_vi": "Polylysin chủ yếu diệt vi khuẩn, yếu với nấm men và nấm mốc; không dùng làm chất bảo quản duy nhất.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]

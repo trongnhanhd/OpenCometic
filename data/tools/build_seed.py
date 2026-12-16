@@ -6190,6 +6190,94 @@ warnings += [
       "Polyme keo xịt tóc dạng axit cần trung hoà (thường bằng aminomethyl propanol) mới tan và tạo màng đúng.",
       ['src_opencosmetic_editorial']),
 ]
+# v6.9: ceramide, phospholipid, peptide, protein thuỷ phân, axit amin, đường và polysaccharid còn thiếu (kèm cảnh báo dị ứng protein).
+V69 = [
+    v13('ing_ceramide_nds', 'Ceramide NDS', 'Ceramide NDS', 'Ceramide NDS', ['active', 'emollient'], 'oil', 0.05, 1.0, 'synthetic', notes='Ceramide dihydro hàng rào da.'),
+    v13('ing_ceramide_ads', 'Ceramide ADS', 'Ceramide ADS', 'Ceramide ADS', ['active', 'emollient'], 'oil', 0.05, 1.0, 'synthetic', notes='Ceramide alpha-hydroxy dihydro.'),
+    v13('ing_caprooyl_sphingosine', 'Caprooyl sphingosin', 'Caprooyl Sphingosine', 'Caprooyl Sphingosine', ['active', 'emollient'], 'oil', 0.05, 0.5, 'synthetic', notes='Tiền chất ceramide chuỗi ngắn. Kích thích da tự tổng hợp ceramide.'),
+    v13('ing_hydrogenated_lysolecithin', 'Lysolecithin hydro hoá', 'Hydrogenated Lysolecithin', 'Hydrogenated Lysolecithin', ['emulsifier'], 'water', 0.5, 3.0, 'plant_derived_modified', notes='Chất nhũ hoá phospholipid bền oxy hoá. Tạo nhũ dạng tinh thể lỏng giống lipid da.'),
+    v13('ing_hydroxylated_lecithin', 'Lecithin hydroxyl hoá', 'Hydroxylated Lecithin', 'Hydroxylated Lecithin', ['emulsifier'], 'oil', 0.5, 3.0, 'plant_derived_modified', notes='Chất nhũ hoá lecithin tăng tính ưa nước.'),
+    v13('ing_hydrogenated_phosphatidylcholine', 'Phosphatidylcholin hydro hoá', 'Hydrogenated Phosphatidylcholine', 'Hydrogenated Phosphatidylcholine', ['emulsifier', 'emollient'], 'oil', 0.5, 3.0, 'plant_derived_modified', notes='Phospholipid tạo liposome, nhũ dạng lamellar. Bền oxy hoá hơn lecithin thường.'),
+    v13('ing_phosphatidylserine', 'Phosphatidylserin', 'Phosphatidylserine', 'Phosphatidylserine', ['emollient', 'active'], 'oil', 0.1, 1.0, 'plant_derived_modified', notes='Phospholipid dưỡng da, làm dịu.'),
+    v13('ing_methyl_gentisate', 'Methyl gentisat', 'Methyl Gentisate', 'Methyl Gentisate', ['active'], 'water', 0.5, 2.0, 'synthetic', notes='Hoạt chất làm sáng da ức chế tyrosinase. Ester của axit gentisic, có trong rễ long đởm.'),
+    v13('ing_paeonol', 'Paeonol', 'Paeonol', 'Paeonol', ['active', 'antioxidant'], 'cool_down', 0.1, 1.0, 'synthetic', notes='Hoạt chất làm dịu, làm sáng từ mẫu đơn bì. Hoà tan trước trong glycol.'),
+    v13('ing_acetyl_glutamine', 'Acetyl glutamin', 'Acetyl Glutamine', 'Acetyl Glutamine', ['active', 'humectant'], 'water', 0.5, 3.0, 'synthetic', notes='Dẫn chất axit amin dưỡng ẩm, phục hồi.'),
+    v13('ing_cetyl_tranexamate_mesylate', 'Cetyl tranexamat mesylat', 'Cetyl Tranexamate Mesylate', 'Cetyl Tranexamate Mesylate', ['active'], 'cool_down', 0.5, 3.0, 'synthetic', notes='Tiền chất axit tranexamic thân dầu, làm sáng da. Thấm tốt hơn axit tranexamic, chuyển hoá trong da.'),
+    v13('ing_methylsilanol_mannuronate', 'Methylsilanol mannuronat', 'Methylsilanol Mannuronate', 'Methylsilanol Mannuronate', ['active', 'humectant'], 'cool_down', 1.0, 6.0, 'synthetic', notes='Silic hữu cơ gắn alginat, dưỡng ẩm, săn da.'),
+    v13('ing_acetyl_cysteine', 'Acetyl cystein', 'Acetyl Cysteine', 'Acetyl Cysteine', ['active', 'antioxidant'], 'cool_down', 0.5, 2.0, 'synthetic', notes='Chất chống oxy hoá, tiền chất glutathion.'),
+    v13('ing_sebacic_acid', 'Axit sebacic', 'Sebacic Acid', 'Sebacic Acid', ['ph_adjuster'], 'water', 0.1, 1.0, 'plant_derived_modified', notes='Diacid điều chỉnh pH, tạo đệm.'),
+    v13('ing_glucose_glutamate', 'Glucose glutamat', 'Glucose Glutamate', 'Glucose Glutamate', ['humectant'], 'water', 1.0, 5.0, 'plant_derived_modified', notes='Chất giữ ẩm từ đường và axit amin.'),
+    v13('ing_decapeptide_12', 'Decapeptide-12', 'Decapeptide-12', 'Decapeptide-12', ['active'], 'cool_down', 0.0005, 0.01, 'synthetic', notes='Peptide làm sáng da ức chế tyrosinase. Bán ở dạng dung dịch pha loãng sẵn; % là peptide nguyên chất.'),
+    v13('ing_tetrapeptide_30', 'Tetrapeptide-30', 'Tetrapeptide-30', 'Tetrapeptide-30', ['active'], 'cool_down', 0.0005, 0.01, 'synthetic', notes='Peptide làm đều màu da. Bán ở dạng dung dịch pha loãng sẵn.'),
+    v13('ing_trifluoroacetyl_tripeptide_2', 'Trifluoroacetyl tripeptide-2', 'Trifluoroacetyl Tripeptide-2', 'Trifluoroacetyl Tripeptide-2', ['active'], 'cool_down', 0.0005, 0.01, 'synthetic', notes='Peptide chống chảy xệ, giảm progerin. Bán ở dạng dung dịch pha loãng sẵn.'),
+    v13('ing_pentapeptide_3', 'Pentapeptide-3', 'Pentapeptide-3', 'Pentapeptide-3', ['active'], 'cool_down', 0.0005, 0.01, 'synthetic', notes='Peptide giãn cơ biểu cảm.'),
+    v13('ing_oligopeptide_2', 'Oligopeptide-2', 'Oligopeptide-2', 'Oligopeptide-2', ['active'], 'cool_down', 0.0001, 0.005, 'synthetic', notes='Peptide tái tạo (giống IGF).'),
+    v13('ing_soluble_collagen', 'Collagen hoà tan', 'Soluble Collagen', 'Soluble Collagen', ['humectant', 'conditioning'], 'cool_down', 0.5, 5.0, 'animal', notes='Collagen nguyên phân tử tạo màng giữ ẩm. Phân tử lớn, không thấm qua da; nguồn cá hoặc bò.'),
+    v13('ing_hydrolyzed_fibronectin', 'Fibronectin thuỷ phân', 'Hydrolyzed Fibronectin', 'Hydrolyzed Fibronectin', ['conditioning', 'humectant'], 'cool_down', 0.5, 3.0, 'animal', notes='Protein thuỷ phân tạo màng săn da.'),
+    v13('ing_hydrolyzed_hemp_seed_protein', 'Protein hạt gai dầu thuỷ phân', 'Hydrolyzed Hemp Seed Protein', 'Hydrolyzed Hemp Seed Protein', ['conditioning', 'humectant'], 'cool_down', 0.5, 3.0, 'plant_derived_modified', notes='Protein thực vật dưỡng tóc.'),
+    v13('ing_hydrolyzed_rice_bran_protein', 'Protein cám gạo thuỷ phân', 'Hydrolyzed Rice Bran Protein', 'Hydrolyzed Rice Bran Protein', ['conditioning', 'humectant'], 'cool_down', 0.5, 3.0, 'plant_derived_modified', notes='Protein thực vật dưỡng tóc, làm dịu.'),
+    v13('ing_hydrolyzed_barley_protein', 'Protein lúa mạch thuỷ phân', 'Hydrolyzed Barley Protein', 'Hydrolyzed Barley Protein', ['conditioning', 'humectant'], 'cool_down', 0.5, 3.0, 'plant_derived_modified', notes='Protein thực vật dưỡng tóc.'),
+    v13('ing_hydrolyzed_sesame_protein', 'Protein mè thuỷ phân', 'Hydrolyzed Sesame Protein', 'Hydrolyzed Sesame Protein', ['conditioning', 'humectant'], 'cool_down', 0.5, 3.0, 'plant_derived_modified', notes='Protein thực vật dưỡng tóc, dưỡng da.'),
+    v13('ing_hydrolyzed_amaranth_protein', 'Protein dền thuỷ phân', 'Hydrolyzed Amaranth Protein', 'Hydrolyzed Amaranth Protein', ['conditioning', 'humectant'], 'cool_down', 0.5, 3.0, 'plant_derived_modified', notes='Protein thực vật dưỡng tóc.'),
+    v13('ing_hydrolyzed_avocado_protein', 'Protein bơ thuỷ phân', 'Hydrolyzed Avocado Protein', 'Hydrolyzed Avocado Protein', ['conditioning', 'humectant'], 'cool_down', 0.5, 3.0, 'plant_derived_modified', notes='Protein thực vật dưỡng tóc, dưỡng da.'),
+    v13('ing_hydrolyzed_wheat_gluten', 'Gluten lúa mì thuỷ phân', 'Hydrolyzed Wheat Gluten', 'Hydrolyzed Wheat Gluten', ['conditioning', 'humectant'], 'cool_down', 0.5, 3.0, 'plant_derived_modified', notes='Protein lúa mì thuỷ phân tạo màng.'),
+    v13('ing_hydrolyzed_yogurt_protein', 'Protein sữa chua thuỷ phân', 'Hydrolyzed Yogurt Protein', 'Hydrolyzed Yogurt Protein', ['conditioning', 'humectant'], 'cool_down', 0.5, 3.0, 'animal', notes='Protein sữa dưỡng da, dưỡng tóc.'),
+    v13('ing_hydrolyzed_casein', 'Casein thuỷ phân', 'Hydrolyzed Casein', 'Hydrolyzed Casein', ['conditioning', 'humectant'], 'cool_down', 0.5, 3.0, 'animal', notes='Protein sữa thuỷ phân dưỡng tóc.'),
+    v13('ing_hydrolyzed_egg_protein', 'Protein trứng thuỷ phân', 'Hydrolyzed Egg Protein', 'Hydrolyzed Egg Protein', ['conditioning', 'humectant'], 'cool_down', 0.5, 3.0, 'animal', notes='Protein trứng dưỡng tóc.'),
+    v13('ing_tryptophan', 'Tryptophan', 'Tryptophan', 'Tryptophan', ['humectant', 'active'], 'water', 0.05, 0.5, 'synthetic', notes='Axit amin thuộc nhân tố giữ ẩm tự nhiên.'),
+    v13('ing_asparagine', 'Asparagin', 'Asparagine', 'Asparagine', ['humectant'], 'water', 0.05, 0.5, 'synthetic', notes='Axit amin giữ ẩm.'),
+    v13('ing_lipase', 'Lipase', 'Lipase', 'Lipase', ['active'], 'cool_down', 0.1, 1.0, 'fermented', notes='Enzym phân giải bã nhờn. Dùng trong bột rửa mặt enzym.'),
+    v13('ing_arabinose', 'Arabinose', 'Arabinose', 'Arabinose', ['humectant'], 'water', 0.5, 3.0, 'plant', notes='Đường đơn giữ ẩm.'),
+    v13('ing_galactose', 'Galactose', 'Galactose', 'Galactose', ['humectant'], 'water', 0.5, 3.0, 'plant', notes='Đường đơn giữ ẩm.'),
+    v13('ing_ribose', 'Ribose', 'Ribose', 'Ribose', ['humectant'], 'water', 0.5, 3.0, 'fermented', notes='Đường đơn giữ ẩm, hỗ trợ năng lượng tế bào.'),
+    v13('ing_tagatose', 'Tagatose', 'Tagatose', 'Tagatose', ['humectant'], 'water', 0.5, 3.0, 'plant_derived_modified', notes='Đường hiếm giữ ẩm.'),
+    v13('ing_lactitol', 'Lactitol', 'Lactitol', 'Lactitol', ['humectant'], 'water', 1.0, 5.0, 'plant_derived_modified', notes='Polyol giữ ẩm.'),
+    v13('ing_raffinose', 'Raffinose', 'Raffinose', 'Raffinose', ['humectant'], 'water', 0.5, 3.0, 'plant', notes='Oligosaccharid giữ ẩm, prebiotic.'),
+    v13('ing_chitin', 'Chitin', 'Chitin', 'Chitin', ['thickener', 'active'], 'water', 0.1, 2.0, 'animal', notes='Polysaccharid từ vỏ giáp xác hoặc nấm.'),
+    v13('ing_curdlan', 'Curdlan', 'Curdlan', 'Curdlan', ['thickener'], 'water', 0.2, 2.0, 'fermented', notes='Polysaccharid lên men tạo gel khi đun.'),
+    v13('ing_schizophyllan', 'Schizophyllan', 'Schizophyllan', 'Schizophyllan', ['humectant', 'active'], 'water', 0.05, 0.5, 'fermented', notes='Beta-glucan từ nấm chẻ, làm dịu, giữ ẩm.'),
+    v13('ing_alginic_acid', 'Axit alginic', 'Alginic Acid', 'Alginic Acid', ['thickener'], 'water', 0.5, 3.0, 'plant', notes='Polysaccharid tảo nâu làm đặc. Không tan trong nước; tan khi trung hoà thành alginat.'),
+    v13('ing_calcium_alginate', 'Canxi alginat', 'Calcium Alginate', 'Calcium Alginate', ['thickener'], 'water', 1.0, 10.0, 'plant', notes='Alginat tạo gel cứng (mặt nạ dẻo).'),
+    v13('ing_sodium_chondroitin_sulfate', 'Natri chondroitin sulfat', 'Sodium Chondroitin Sulfate', 'Sodium Chondroitin Sulfate', ['humectant'], 'water', 0.1, 1.0, 'animal', notes='Glycosaminoglycan giữ ẩm.'),
+    v13('ing_polylysine', 'Polylysin', 'Polylysine', 'Polylysine', ['preservative_booster'], 'water', 0.05, 0.3, 'fermented', notes='Polyme lysin kháng khuẩn từ lên men. Phổ chính là vi khuẩn; cần phối hợp chất chống nấm.'),
+    v13('ing_welan_gum', 'Gôm welan', 'Welan Gum', 'Welan Gum', ['thickener'], 'water', 0.1, 1.0, 'fermented', notes='Gôm vi sinh ổn định huyền phù. Giữ hạt lơ lửng, chịu muối và pH rộng.'),
+    v13('ing_diutan_gum', 'Gôm diutan', 'Diutan Gum', 'Diutan Gum', ['thickener'], 'water', 0.1, 1.0, 'fermented', notes='Gôm vi sinh làm đặc, giữ huyền phù.'),
+    v13('ing_succinoglycan', 'Succinoglycan', 'Succinoglycan', 'Succinoglycan', ['thickener'], 'water', 0.1, 1.0, 'fermented', notes='Polysaccharid vi sinh tạo gel trong, mượt.'),
+    v13('ing_xanthan_gum_crosspolymer', 'Xanthan gum crosspolymer', 'Xanthan Gum Crosspolymer', 'Xanthan Gum Crosspolymer', ['thickener'], 'water', 0.2, 1.0, 'plant_derived_modified', notes='Xanthan liên kết chéo, kết cấu ít nhớt dính.'),
+    v13('ing_sterculia_urens_gum', 'Gôm karaya', 'Sterculia Urens Gum', 'Sterculia Urens Gum', ['thickener'], 'water', 0.5, 3.0, 'plant', notes='Gôm thực vật làm đặc, bám dính.'),
+    v13('ing_anogeissus_latifolia_gum', 'Gôm ghatti', 'Anogeissus Latifolia Gum', 'Anogeissus Latifolia Gum', ['thickener', 'emulsifier'], 'water', 0.5, 3.0, 'plant', notes='Gôm thực vật ổn định nhũ.'),
+    v13('ing_astragalus_gummifer_gum', 'Gôm tragacanth', 'Astragalus Gummifer Gum', 'Astragalus Gummifer Gum', ['thickener'], 'water', 0.5, 2.0, 'plant', notes='Gôm thực vật làm đặc truyền thống.'),
+    v13('ing_hydrolyzed_pectin', 'Pectin thuỷ phân', 'Hydrolyzed Pectin', 'Hydrolyzed Pectin', ['humectant'], 'water', 0.5, 3.0, 'plant_derived_modified', notes='Pectin phân tử nhỏ giữ ẩm.'),
+    v13('ing_pisum_sativum_starch', 'Tinh bột đậu Hà Lan', 'Pea Starch', 'Pisum Sativum Starch', ['thickener'], 'water', 1.0, 5.0, 'plant', notes='Tinh bột làm khô thoáng, tạo kết cấu. Dùng trong phấn, dầu gội khô.'),
+]
+for _i, _s in zip(V69, [['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing']]):
+    _i['source_ids'] = _s
+ingredients += V69
+ING.update({i["id"]: i for i in V69})
+warnings += [
+    w("wrn_i_hydrolyzed_wheat_gluten", "ingredient", "ing_hydrolyzed_wheat_gluten", "warning", "allergy",
+      "Protein lúa mì thuỷ phân trong xà phòng đã gây hàng nghìn ca dị ứng lúa mì (gồm sốc phản vệ khi ăn) tại Nhật năm 2010. SCCS khuyến cáo chỉ dùng loại có phân tử nhỏ, ít peptide gây dị ứng; tránh cho người dị ứng lúa mì hoặc bệnh celiac.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_hydrolyzed_sesame_protein", "ingredient", "ing_hydrolyzed_sesame_protein", "info", "allergy",
+      "Nguồn mè, một dị nguyên thực phẩm phổ biến; ghi rõ trên nhãn.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_hydrolyzed_egg_protein", "ingredient", "ing_hydrolyzed_egg_protein", "info", "allergy",
+      "Nguồn trứng; người dị ứng trứng nên tránh.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_hydrolyzed_casein", "ingredient", "ing_hydrolyzed_casein", "info", "allergy",
+      "Protein sữa; người dị ứng sữa bò nên tránh, nhất là trên da tổn thương.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_hydrolyzed_yogurt_protein", "ingredient", "ing_hydrolyzed_yogurt_protein", "info", "allergy",
+      "Protein sữa; người dị ứng sữa bò nên tránh.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_lipase", "ingredient", "ing_lipase", "warning", "handling",
+      "Bột enzym có thể gây mẫn cảm đường hô hấp khi hít phải; đeo khẩu trang, tránh tạo bụi khi cân.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_polylysine", "ingredient", "ing_polylysine", "info", "preservation",
+      "Polylysin chủ yếu diệt vi khuẩn, yếu với nấm men và nấm mốc; không dùng làm chất bảo quản duy nhất.",
+      ['src_opencosmetic_editorial']),
+]
+
 
 
 
@@ -6925,6 +7013,7 @@ ORIGIN.update({i['id']: i.pop('_origin') for i in V65})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V66})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V67})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V68})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V69})
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"

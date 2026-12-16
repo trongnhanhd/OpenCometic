@@ -94401,5 +94401,1512 @@
     "status": "approved",
     "origin": "synthetic",
     "is_vegan": true
+  },
+  {
+    "id": "ing_ceramide_nds",
+    "name_vi": "Ceramide NDS",
+    "name_en": "Ceramide NDS",
+    "inci_name": "Ceramide NDS",
+    "is_blend": false,
+    "inci_components": [
+      "Ceramide NDS"
+    ],
+    "functions": [
+      "active",
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Ceramide dihydro hàng rào da.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ceramide_ads",
+    "name_vi": "Ceramide ADS",
+    "name_en": "Ceramide ADS",
+    "inci_name": "Ceramide ADS",
+    "is_blend": false,
+    "inci_components": [
+      "Ceramide ADS"
+    ],
+    "functions": [
+      "active",
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Ceramide alpha-hydroxy dihydro.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_caprooyl_sphingosine",
+    "name_vi": "Caprooyl sphingosin",
+    "name_en": "Caprooyl Sphingosine",
+    "inci_name": "Caprooyl Sphingosine",
+    "is_blend": false,
+    "inci_components": [
+      "Caprooyl Sphingosine"
+    ],
+    "functions": [
+      "active",
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Tiền chất ceramide chuỗi ngắn. Kích thích da tự tổng hợp ceramide.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydrogenated_lysolecithin",
+    "name_vi": "Lysolecithin hydro hoá",
+    "name_en": "Hydrogenated Lysolecithin",
+    "inci_name": "Hydrogenated Lysolecithin",
+    "is_blend": false,
+    "inci_components": [
+      "Hydrogenated Lysolecithin"
+    ],
+    "functions": [
+      "emulsifier"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Chất nhũ hoá phospholipid bền oxy hoá. Tạo nhũ dạng tinh thể lỏng giống lipid da.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydroxylated_lecithin",
+    "name_vi": "Lecithin hydroxyl hoá",
+    "name_en": "Hydroxylated Lecithin",
+    "inci_name": "Hydroxylated Lecithin",
+    "is_blend": false,
+    "inci_components": [
+      "Hydroxylated Lecithin"
+    ],
+    "functions": [
+      "emulsifier"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Chất nhũ hoá lecithin tăng tính ưa nước.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydrogenated_phosphatidylcholine",
+    "name_vi": "Phosphatidylcholin hydro hoá",
+    "name_en": "Hydrogenated Phosphatidylcholine",
+    "inci_name": "Hydrogenated Phosphatidylcholine",
+    "is_blend": false,
+    "inci_components": [
+      "Hydrogenated Phosphatidylcholine"
+    ],
+    "functions": [
+      "emulsifier",
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Phospholipid tạo liposome, nhũ dạng lamellar. Bền oxy hoá hơn lecithin thường.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_phosphatidylserine",
+    "name_vi": "Phosphatidylserin",
+    "name_en": "Phosphatidylserine",
+    "inci_name": "Phosphatidylserine",
+    "is_blend": false,
+    "inci_components": [
+      "Phosphatidylserine"
+    ],
+    "functions": [
+      "emollient",
+      "active"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Phospholipid dưỡng da, làm dịu.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_methyl_gentisate",
+    "name_vi": "Methyl gentisat",
+    "name_en": "Methyl Gentisate",
+    "inci_name": "Methyl Gentisate",
+    "is_blend": false,
+    "inci_components": [
+      "Methyl Gentisate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Hoạt chất làm sáng da ức chế tyrosinase. Ester của axit gentisic, có trong rễ long đởm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_paeonol",
+    "name_vi": "Paeonol",
+    "name_en": "Paeonol",
+    "inci_name": "Paeonol",
+    "is_blend": false,
+    "inci_components": [
+      "Paeonol"
+    ],
+    "functions": [
+      "active",
+      "antioxidant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Hoạt chất làm dịu, làm sáng từ mẫu đơn bì. Hoà tan trước trong glycol.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acetyl_glutamine",
+    "name_vi": "Acetyl glutamin",
+    "name_en": "Acetyl Glutamine",
+    "inci_name": "Acetyl Glutamine",
+    "is_blend": false,
+    "inci_components": [
+      "Acetyl Glutamine"
+    ],
+    "functions": [
+      "active",
+      "humectant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Dẫn chất axit amin dưỡng ẩm, phục hồi.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cetyl_tranexamate_mesylate",
+    "name_vi": "Cetyl tranexamat mesylat",
+    "name_en": "Cetyl Tranexamate Mesylate",
+    "inci_name": "Cetyl Tranexamate Mesylate",
+    "is_blend": false,
+    "inci_components": [
+      "Cetyl Tranexamate Mesylate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Tiền chất axit tranexamic thân dầu, làm sáng da. Thấm tốt hơn axit tranexamic, chuyển hoá trong da.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_methylsilanol_mannuronate",
+    "name_vi": "Methylsilanol mannuronat",
+    "name_en": "Methylsilanol Mannuronate",
+    "inci_name": "Methylsilanol Mannuronate",
+    "is_blend": false,
+    "inci_components": [
+      "Methylsilanol Mannuronate"
+    ],
+    "functions": [
+      "active",
+      "humectant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 6.0
+    },
+    "allergens": [],
+    "notes": "Silic hữu cơ gắn alginat, dưỡng ẩm, săn da.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acetyl_cysteine",
+    "name_vi": "Acetyl cystein",
+    "name_en": "Acetyl Cysteine",
+    "inci_name": "Acetyl Cysteine",
+    "is_blend": false,
+    "inci_components": [
+      "Acetyl Cysteine"
+    ],
+    "functions": [
+      "active",
+      "antioxidant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Chất chống oxy hoá, tiền chất glutathion.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sebacic_acid",
+    "name_vi": "Axit sebacic",
+    "name_en": "Sebacic Acid",
+    "inci_name": "Sebacic Acid",
+    "is_blend": false,
+    "inci_components": [
+      "Sebacic Acid"
+    ],
+    "functions": [
+      "ph_adjuster"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Diacid điều chỉnh pH, tạo đệm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_glucose_glutamate",
+    "name_vi": "Glucose glutamat",
+    "name_en": "Glucose Glutamate",
+    "inci_name": "Glucose Glutamate",
+    "is_blend": false,
+    "inci_components": [
+      "Glucose Glutamate"
+    ],
+    "functions": [
+      "humectant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chất giữ ẩm từ đường và axit amin.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_decapeptide_12",
+    "name_vi": "Decapeptide-12",
+    "name_en": "Decapeptide-12",
+    "inci_name": "Decapeptide-12",
+    "is_blend": false,
+    "inci_components": [
+      "Decapeptide-12"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.0005,
+      "max": 0.01
+    },
+    "allergens": [],
+    "notes": "Peptide làm sáng da ức chế tyrosinase. Bán ở dạng dung dịch pha loãng sẵn; % là peptide nguyên chất.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_tetrapeptide_30",
+    "name_vi": "Tetrapeptide-30",
+    "name_en": "Tetrapeptide-30",
+    "inci_name": "Tetrapeptide-30",
+    "is_blend": false,
+    "inci_components": [
+      "Tetrapeptide-30"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.0005,
+      "max": 0.01
+    },
+    "allergens": [],
+    "notes": "Peptide làm đều màu da. Bán ở dạng dung dịch pha loãng sẵn.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_trifluoroacetyl_tripeptide_2",
+    "name_vi": "Trifluoroacetyl tripeptide-2",
+    "name_en": "Trifluoroacetyl Tripeptide-2",
+    "inci_name": "Trifluoroacetyl Tripeptide-2",
+    "is_blend": false,
+    "inci_components": [
+      "Trifluoroacetyl Tripeptide-2"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.0005,
+      "max": 0.01
+    },
+    "allergens": [],
+    "notes": "Peptide chống chảy xệ, giảm progerin. Bán ở dạng dung dịch pha loãng sẵn.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pentapeptide_3",
+    "name_vi": "Pentapeptide-3",
+    "name_en": "Pentapeptide-3",
+    "inci_name": "Pentapeptide-3",
+    "is_blend": false,
+    "inci_components": [
+      "Pentapeptide-3"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.0005,
+      "max": 0.01
+    },
+    "allergens": [],
+    "notes": "Peptide giãn cơ biểu cảm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_oligopeptide_2",
+    "name_vi": "Oligopeptide-2",
+    "name_en": "Oligopeptide-2",
+    "inci_name": "Oligopeptide-2",
+    "is_blend": false,
+    "inci_components": [
+      "Oligopeptide-2"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.0001,
+      "max": 0.005
+    },
+    "allergens": [],
+    "notes": "Peptide tái tạo (giống IGF).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_soluble_collagen",
+    "name_vi": "Collagen hoà tan",
+    "name_en": "Soluble Collagen",
+    "inci_name": "Soluble Collagen",
+    "is_blend": false,
+    "inci_components": [
+      "Soluble Collagen"
+    ],
+    "functions": [
+      "humectant",
+      "conditioning"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Collagen nguyên phân tử tạo màng giữ ẩm. Phân tử lớn, không thấm qua da; nguồn cá hoặc bò.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "animal",
+    "is_vegan": false
+  },
+  {
+    "id": "ing_hydrolyzed_fibronectin",
+    "name_vi": "Fibronectin thuỷ phân",
+    "name_en": "Hydrolyzed Fibronectin",
+    "inci_name": "Hydrolyzed Fibronectin",
+    "is_blend": false,
+    "inci_components": [
+      "Hydrolyzed Fibronectin"
+    ],
+    "functions": [
+      "conditioning",
+      "humectant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Protein thuỷ phân tạo màng săn da.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "animal",
+    "is_vegan": false
+  },
+  {
+    "id": "ing_hydrolyzed_hemp_seed_protein",
+    "name_vi": "Protein hạt gai dầu thuỷ phân",
+    "name_en": "Hydrolyzed Hemp Seed Protein",
+    "inci_name": "Hydrolyzed Hemp Seed Protein",
+    "is_blend": false,
+    "inci_components": [
+      "Hydrolyzed Hemp Seed Protein"
+    ],
+    "functions": [
+      "conditioning",
+      "humectant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Protein thực vật dưỡng tóc.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydrolyzed_rice_bran_protein",
+    "name_vi": "Protein cám gạo thuỷ phân",
+    "name_en": "Hydrolyzed Rice Bran Protein",
+    "inci_name": "Hydrolyzed Rice Bran Protein",
+    "is_blend": false,
+    "inci_components": [
+      "Hydrolyzed Rice Bran Protein"
+    ],
+    "functions": [
+      "conditioning",
+      "humectant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Protein thực vật dưỡng tóc, làm dịu.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydrolyzed_barley_protein",
+    "name_vi": "Protein lúa mạch thuỷ phân",
+    "name_en": "Hydrolyzed Barley Protein",
+    "inci_name": "Hydrolyzed Barley Protein",
+    "is_blend": false,
+    "inci_components": [
+      "Hydrolyzed Barley Protein"
+    ],
+    "functions": [
+      "conditioning",
+      "humectant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Protein thực vật dưỡng tóc.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydrolyzed_sesame_protein",
+    "name_vi": "Protein mè thuỷ phân",
+    "name_en": "Hydrolyzed Sesame Protein",
+    "inci_name": "Hydrolyzed Sesame Protein",
+    "is_blend": false,
+    "inci_components": [
+      "Hydrolyzed Sesame Protein"
+    ],
+    "functions": [
+      "conditioning",
+      "humectant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Protein thực vật dưỡng tóc, dưỡng da.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydrolyzed_amaranth_protein",
+    "name_vi": "Protein dền thuỷ phân",
+    "name_en": "Hydrolyzed Amaranth Protein",
+    "inci_name": "Hydrolyzed Amaranth Protein",
+    "is_blend": false,
+    "inci_components": [
+      "Hydrolyzed Amaranth Protein"
+    ],
+    "functions": [
+      "conditioning",
+      "humectant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Protein thực vật dưỡng tóc.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydrolyzed_avocado_protein",
+    "name_vi": "Protein bơ thuỷ phân",
+    "name_en": "Hydrolyzed Avocado Protein",
+    "inci_name": "Hydrolyzed Avocado Protein",
+    "is_blend": false,
+    "inci_components": [
+      "Hydrolyzed Avocado Protein"
+    ],
+    "functions": [
+      "conditioning",
+      "humectant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Protein thực vật dưỡng tóc, dưỡng da.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydrolyzed_wheat_gluten",
+    "name_vi": "Gluten lúa mì thuỷ phân",
+    "name_en": "Hydrolyzed Wheat Gluten",
+    "inci_name": "Hydrolyzed Wheat Gluten",
+    "is_blend": false,
+    "inci_components": [
+      "Hydrolyzed Wheat Gluten"
+    ],
+    "functions": [
+      "conditioning",
+      "humectant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Protein lúa mì thuỷ phân tạo màng.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydrolyzed_yogurt_protein",
+    "name_vi": "Protein sữa chua thuỷ phân",
+    "name_en": "Hydrolyzed Yogurt Protein",
+    "inci_name": "Hydrolyzed Yogurt Protein",
+    "is_blend": false,
+    "inci_components": [
+      "Hydrolyzed Yogurt Protein"
+    ],
+    "functions": [
+      "conditioning",
+      "humectant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Protein sữa dưỡng da, dưỡng tóc.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "animal",
+    "is_vegan": false
+  },
+  {
+    "id": "ing_hydrolyzed_casein",
+    "name_vi": "Casein thuỷ phân",
+    "name_en": "Hydrolyzed Casein",
+    "inci_name": "Hydrolyzed Casein",
+    "is_blend": false,
+    "inci_components": [
+      "Hydrolyzed Casein"
+    ],
+    "functions": [
+      "conditioning",
+      "humectant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Protein sữa thuỷ phân dưỡng tóc.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "animal",
+    "is_vegan": false
+  },
+  {
+    "id": "ing_hydrolyzed_egg_protein",
+    "name_vi": "Protein trứng thuỷ phân",
+    "name_en": "Hydrolyzed Egg Protein",
+    "inci_name": "Hydrolyzed Egg Protein",
+    "is_blend": false,
+    "inci_components": [
+      "Hydrolyzed Egg Protein"
+    ],
+    "functions": [
+      "conditioning",
+      "humectant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Protein trứng dưỡng tóc.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "animal",
+    "is_vegan": false
+  },
+  {
+    "id": "ing_tryptophan",
+    "name_vi": "Tryptophan",
+    "name_en": "Tryptophan",
+    "inci_name": "Tryptophan",
+    "is_blend": false,
+    "inci_components": [
+      "Tryptophan"
+    ],
+    "functions": [
+      "humectant",
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Axit amin thuộc nhân tố giữ ẩm tự nhiên.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_asparagine",
+    "name_vi": "Asparagin",
+    "name_en": "Asparagine",
+    "inci_name": "Asparagine",
+    "is_blend": false,
+    "inci_components": [
+      "Asparagine"
+    ],
+    "functions": [
+      "humectant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Axit amin giữ ẩm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_lipase",
+    "name_vi": "Lipase",
+    "name_en": "Lipase",
+    "inci_name": "Lipase",
+    "is_blend": false,
+    "inci_components": [
+      "Lipase"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Enzym phân giải bã nhờn. Dùng trong bột rửa mặt enzym.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "fermented",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_arabinose",
+    "name_vi": "Arabinose",
+    "name_en": "Arabinose",
+    "inci_name": "Arabinose",
+    "is_blend": false,
+    "inci_components": [
+      "Arabinose"
+    ],
+    "functions": [
+      "humectant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Đường đơn giữ ẩm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_galactose",
+    "name_vi": "Galactose",
+    "name_en": "Galactose",
+    "inci_name": "Galactose",
+    "is_blend": false,
+    "inci_components": [
+      "Galactose"
+    ],
+    "functions": [
+      "humectant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Đường đơn giữ ẩm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ribose",
+    "name_vi": "Ribose",
+    "name_en": "Ribose",
+    "inci_name": "Ribose",
+    "is_blend": false,
+    "inci_components": [
+      "Ribose"
+    ],
+    "functions": [
+      "humectant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Đường đơn giữ ẩm, hỗ trợ năng lượng tế bào.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "fermented",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_tagatose",
+    "name_vi": "Tagatose",
+    "name_en": "Tagatose",
+    "inci_name": "Tagatose",
+    "is_blend": false,
+    "inci_components": [
+      "Tagatose"
+    ],
+    "functions": [
+      "humectant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Đường hiếm giữ ẩm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_lactitol",
+    "name_vi": "Lactitol",
+    "name_en": "Lactitol",
+    "inci_name": "Lactitol",
+    "is_blend": false,
+    "inci_components": [
+      "Lactitol"
+    ],
+    "functions": [
+      "humectant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Polyol giữ ẩm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_raffinose",
+    "name_vi": "Raffinose",
+    "name_en": "Raffinose",
+    "inci_name": "Raffinose",
+    "is_blend": false,
+    "inci_components": [
+      "Raffinose"
+    ],
+    "functions": [
+      "humectant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Oligosaccharid giữ ẩm, prebiotic.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_chitin",
+    "name_vi": "Chitin",
+    "name_en": "Chitin",
+    "inci_name": "Chitin",
+    "is_blend": false,
+    "inci_components": [
+      "Chitin"
+    ],
+    "functions": [
+      "thickener",
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Polysaccharid từ vỏ giáp xác hoặc nấm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "animal",
+    "is_vegan": false
+  },
+  {
+    "id": "ing_curdlan",
+    "name_vi": "Curdlan",
+    "name_en": "Curdlan",
+    "inci_name": "Curdlan",
+    "is_blend": false,
+    "inci_components": [
+      "Curdlan"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.2,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Polysaccharid lên men tạo gel khi đun.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "fermented",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_schizophyllan",
+    "name_vi": "Schizophyllan",
+    "name_en": "Schizophyllan",
+    "inci_name": "Schizophyllan",
+    "is_blend": false,
+    "inci_components": [
+      "Schizophyllan"
+    ],
+    "functions": [
+      "humectant",
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Beta-glucan từ nấm chẻ, làm dịu, giữ ẩm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "fermented",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_alginic_acid",
+    "name_vi": "Axit alginic",
+    "name_en": "Alginic Acid",
+    "inci_name": "Alginic Acid",
+    "is_blend": false,
+    "inci_components": [
+      "Alginic Acid"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Polysaccharid tảo nâu làm đặc. Không tan trong nước; tan khi trung hoà thành alginat.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_calcium_alginate",
+    "name_vi": "Canxi alginat",
+    "name_en": "Calcium Alginate",
+    "inci_name": "Calcium Alginate",
+    "is_blend": false,
+    "inci_components": [
+      "Calcium Alginate"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Alginat tạo gel cứng (mặt nạ dẻo).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sodium_chondroitin_sulfate",
+    "name_vi": "Natri chondroitin sulfat",
+    "name_en": "Sodium Chondroitin Sulfate",
+    "inci_name": "Sodium Chondroitin Sulfate",
+    "is_blend": false,
+    "inci_components": [
+      "Sodium Chondroitin Sulfate"
+    ],
+    "functions": [
+      "humectant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Glycosaminoglycan giữ ẩm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "animal",
+    "is_vegan": false
+  },
+  {
+    "id": "ing_polylysine",
+    "name_vi": "Polylysin",
+    "name_en": "Polylysine",
+    "inci_name": "Polylysine",
+    "is_blend": false,
+    "inci_components": [
+      "Polylysine"
+    ],
+    "functions": [
+      "preservative_booster"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.3
+    },
+    "allergens": [],
+    "notes": "Polyme lysin kháng khuẩn từ lên men. Phổ chính là vi khuẩn; cần phối hợp chất chống nấm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "fermented",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_welan_gum",
+    "name_vi": "Gôm welan",
+    "name_en": "Welan Gum",
+    "inci_name": "Welan Gum",
+    "is_blend": false,
+    "inci_components": [
+      "Welan Gum"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Gôm vi sinh ổn định huyền phù. Giữ hạt lơ lửng, chịu muối và pH rộng.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "fermented",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_diutan_gum",
+    "name_vi": "Gôm diutan",
+    "name_en": "Diutan Gum",
+    "inci_name": "Diutan Gum",
+    "is_blend": false,
+    "inci_components": [
+      "Diutan Gum"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Gôm vi sinh làm đặc, giữ huyền phù.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "fermented",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_succinoglycan",
+    "name_vi": "Succinoglycan",
+    "name_en": "Succinoglycan",
+    "inci_name": "Succinoglycan",
+    "is_blend": false,
+    "inci_components": [
+      "Succinoglycan"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Polysaccharid vi sinh tạo gel trong, mượt.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "fermented",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_xanthan_gum_crosspolymer",
+    "name_vi": "Xanthan gum crosspolymer",
+    "name_en": "Xanthan Gum Crosspolymer",
+    "inci_name": "Xanthan Gum Crosspolymer",
+    "is_blend": false,
+    "inci_components": [
+      "Xanthan Gum Crosspolymer"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.2,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Xanthan liên kết chéo, kết cấu ít nhớt dính.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sterculia_urens_gum",
+    "name_vi": "Gôm karaya",
+    "name_en": "Sterculia Urens Gum",
+    "inci_name": "Sterculia Urens Gum",
+    "is_blend": false,
+    "inci_components": [
+      "Sterculia Urens Gum"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Gôm thực vật làm đặc, bám dính.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_anogeissus_latifolia_gum",
+    "name_vi": "Gôm ghatti",
+    "name_en": "Anogeissus Latifolia Gum",
+    "inci_name": "Anogeissus Latifolia Gum",
+    "is_blend": false,
+    "inci_components": [
+      "Anogeissus Latifolia Gum"
+    ],
+    "functions": [
+      "thickener",
+      "emulsifier"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Gôm thực vật ổn định nhũ.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_astragalus_gummifer_gum",
+    "name_vi": "Gôm tragacanth",
+    "name_en": "Astragalus Gummifer Gum",
+    "inci_name": "Astragalus Gummifer Gum",
+    "is_blend": false,
+    "inci_components": [
+      "Astragalus Gummifer Gum"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Gôm thực vật làm đặc truyền thống.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydrolyzed_pectin",
+    "name_vi": "Pectin thuỷ phân",
+    "name_en": "Hydrolyzed Pectin",
+    "inci_name": "Hydrolyzed Pectin",
+    "is_blend": false,
+    "inci_components": [
+      "Hydrolyzed Pectin"
+    ],
+    "functions": [
+      "humectant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Pectin phân tử nhỏ giữ ẩm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pisum_sativum_starch",
+    "name_vi": "Tinh bột đậu Hà Lan",
+    "name_en": "Pea Starch",
+    "inci_name": "Pisum Sativum Starch",
+    "is_blend": false,
+    "inci_components": [
+      "Pisum Sativum Starch"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Tinh bột làm khô thoáng, tạo kết cấu. Dùng trong phấn, dầu gội khô.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
   }
 ]
