@@ -57,6 +57,22 @@
 - `catalog/inci_catalog.csv`: thêm 15 chất phổ biến tiếp theo (Open Beauty Facts), thứ hạng 2758–2772; tổng 2772 (1756 popular).
 - `catalog/catalog_guides.csv`: thêm 71 hướng dẫn (tổng 1998): muối kẽm tan theo Phụ lục III/24 (sửa đổi (EU) 2026/909, tối đa 1% tính theo Zn), kẽm phenolsulfonat (III/25), nhôm zirconi chống mồ hôi (III/50), flo amin cho răng miệng, amoniac (III/4), amit DEA/DIPA, chiết xuất và nước cất thông/bách/linh sam (chỉ số peroxide dưới 10 mmol/L), cùng chiết xuất, nước cất thực vật và chất phổ biến còn lại. Bỏ qua chất có tên trong Phụ lục II (borat, zirconi dioxit, copolymer styrene/acrylat natri), hương liệu, chất màu, thuốc nhuộm tóc.
 
+## v2.18.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm 4 chất có giới hạn theo Quy định (EU) 2024/996 (tổng 981):
+  - Retinyl acetat: 0,3% retinol tương đương.
+  - Axit kojic: 1%, chỉ cho sản phẩm bôi mặt, tay.
+  - Genistein: 0,007%.
+  - Daidzein: 0,02%.
+- 4 giới hạn EU và 4 cảnh báo, quản trị viên đã duyệt trong migration. Migration `20261221400000_ingredient_library_v38.sql`.
+
+## v2.17.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm 78 nguyên liệu (tổng 977):
+  - Nhũ hoá polyglyceryl không PEG; chất làm sạch dịu (sarcosinat, laureth-5 axit carboxylic, magie laureth sulfat).
+  - Đường và axit amin giữ ẩm; ester và dầu bay hơi nhẹ (dodecane, C9-12 alkane).
+  - Chất tạo mát không mùi (WS-3, Frescolat MGA); ceramide 1, melatonin, lactoferrin.
+  - Chiết xuất liền mộc, việt quất dại, tara.
+- Hướng dẫn dùng chuyển từ `catalog/catalog_guides.csv` (còn 1105 sau cả hai đợt). Migration `20261221300000_ingredient_library_v37.sql`.
+
 ## v2.16.0 – 2026-12-16
 - Thư viện nguyên liệu: thêm 5 chất có giới hạn hoặc cảnh báo (tổng 899):
   - DHA tự nhuộm da, kèm cảnh báo rằng màu rám không chống nắng.

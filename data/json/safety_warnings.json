@@ -1597,5 +1597,73 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_retinyl_acetate",
+    "scope": "ingredient",
+    "target_id": "ing_retinyl_acetate",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Retinyl acetat: tối đa 0,3% retinol tương đương (khoảng 0,34%) cho mặt và tay, lotion cơ thể 0,05%. Phụ nữ mang thai nên hỏi bác sĩ; dùng ban đêm, chống nắng ban ngày.",
+    "source_ids": [
+      "src_eu_2024_996"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_kojic_acid",
+    "scope": "ingredient",
+    "target_id": "ing_kojic_acid",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Axit kojic: tối đa 1%, chỉ cho sản phẩm bôi mặt, tay (EU 2024/996); có thể gây kích ứng, dị ứng; thử trên vùng da nhỏ trước.",
+    "source_ids": [
+      "src_eu_2024_996"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_genistein",
+    "scope": "ingredient",
+    "target_id": "ing_genistein",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Genistein: tối đa 0,007% (EU 2024/996); tính theo hàm lượng genistein trong dung dịch pha sẵn.",
+    "source_ids": [
+      "src_eu_2024_996"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_daidzein",
+    "scope": "ingredient",
+    "target_id": "ing_daidzein",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Daidzein: tối đa 0,02% (EU 2024/996); tính theo hàm lượng daidzein trong dung dịch pha sẵn.",
+    "source_ids": [
+      "src_eu_2024_996"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]

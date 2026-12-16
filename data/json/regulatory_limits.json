@@ -1350,5 +1350,57 @@
     "conditions": "Tính theo axit.",
     "source_id": "src_eu_annex_vi",
     "note": null
+  },
+  {
+    "id": "lim_retinyl_acetate",
+    "ingredient_id": "ing_retinyl_acetate",
+    "jurisdiction": "EU",
+    "ref": "Annex III (Reg. 2024/996)",
+    "product_type": "all",
+    "max_pct": 0.3,
+    "basis": "as_acid",
+    "acid_factor": 0.872,
+    "conditions": "Tính theo retinol tương đương; lotion cơ thể 0,05%.",
+    "source_id": "src_eu_2024_996",
+    "note": null
+  },
+  {
+    "id": "lim_kojic_acid",
+    "ingredient_id": "ing_kojic_acid",
+    "jurisdiction": "EU",
+    "ref": "Annex III (Reg. 2024/996)",
+    "product_type": "all",
+    "max_pct": 1.0,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": "Chỉ sản phẩm bôi mặt, tay.",
+    "source_id": "src_eu_2024_996",
+    "note": null
+  },
+  {
+    "id": "lim_genistein",
+    "ingredient_id": "ing_genistein",
+    "jurisdiction": "EU",
+    "ref": "Annex III (Reg. 2024/996)",
+    "product_type": "all",
+    "max_pct": 0.007,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": null,
+    "source_id": "src_eu_2024_996",
+    "note": null
+  },
+  {
+    "id": "lim_daidzein",
+    "ingredient_id": "ing_daidzein",
+    "jurisdiction": "EU",
+    "ref": "Annex III (Reg. 2024/996)",
+    "product_type": "all",
+    "max_pct": 0.02,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": null,
+    "source_id": "src_eu_2024_996",
+    "note": null
   }
 ]

@@ -91,3 +91,7 @@ wrn_i_ecamsule,ingredient,ing_ecamsule,danger,usage,"Ecamsule: chất lọc UV t
 wrn_i_benzethonium,ingredient,ing_benzethonium_chloride,warning,dosage,"Benzethonium clorua: tối đa 0,1%; không dùng cho sản phẩm răng miệng; tránh mắt.",pending_review,,,src_eu_annex_v | src_asean_annex_vi
 wrn_i_calcium_sorbate,ingredient,ing_calcium_sorbate,warning,dosage,"Canxi sorbat: tối đa 0,6% tính theo axit sorbic; chỉ hiệu quả ở pH dưới 5,5.",pending_review,,,src_eu_annex_v | src_asean_annex_vi
 wrn_i_calcium_propionate,ingredient,ing_calcium_propionate,warning,dosage,Canxi propionat: tối đa 2% tính theo axit propionic.,pending_review,,,src_eu_annex_v | src_asean_annex_vi
+wrn_i_retinyl_acetate,ingredient,ing_retinyl_acetate,warning,dosage,"Retinyl acetat: tối đa 0,3% retinol tương đương (khoảng 0,34%) cho mặt và tay, lotion cơ thể 0,05%. Phụ nữ mang thai nên hỏi bác sĩ; dùng ban đêm, chống nắng ban ngày.",pending_review,,,src_eu_2024_996
+wrn_i_kojic_acid,ingredient,ing_kojic_acid,warning,legal,"Axit kojic: tối đa 1%, chỉ cho sản phẩm bôi mặt, tay (EU 2024/996); có thể gây kích ứng, dị ứng; thử trên vùng da nhỏ trước.",pending_review,,,src_eu_2024_996
+wrn_i_genistein,ingredient,ing_genistein,warning,dosage,"Genistein: tối đa 0,007% (EU 2024/996); tính theo hàm lượng genistein trong dung dịch pha sẵn.",pending_review,,,src_eu_2024_996
+wrn_i_daidzein,ingredient,ing_daidzein,warning,dosage,"Daidzein: tối đa 0,02% (EU 2024/996); tính theo hàm lượng daidzein trong dung dịch pha sẵn.",pending_review,,,src_eu_2024_996

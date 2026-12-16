@@ -103,3 +103,7 @@ lim_benzethonium_asean,ing_benzethonium_chloride,ASEAN,Annex VI,all,0.1,as_is,1.
 lim_calcium_sorbate_asean,ing_calcium_sorbate,ASEAN,Annex VI,all,0.6,as_acid,0.855,Tính theo axit sorbic.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
 lim_calcium_propionate_asean,ing_calcium_propionate,ASEAN,Annex VI,all,2.0,as_acid,0.796,Tính theo axit propionic.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
 lim_ecamsule,ing_ecamsule,EU,Annex VI/7,all,10.0,as_is,1.0,Tính theo axit.,src_eu_annex_vi,
+lim_retinyl_acetate,ing_retinyl_acetate,EU,Annex III (Reg. 2024/996),all,0.3,as_acid,0.872,"Tính theo retinol tương đương; lotion cơ thể 0,05%.",src_eu_2024_996,
+lim_kojic_acid,ing_kojic_acid,EU,Annex III (Reg. 2024/996),all,1.0,as_is,1.0,"Chỉ sản phẩm bôi mặt, tay.",src_eu_2024_996,
+lim_genistein,ing_genistein,EU,Annex III (Reg. 2024/996),all,0.007,as_is,1.0,,src_eu_2024_996,
+lim_daidzein,ing_daidzein,EU,Annex III (Reg. 2024/996),all,0.02,as_is,1.0,,src_eu_2024_996,
