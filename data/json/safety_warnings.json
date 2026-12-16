@@ -11519,5 +11519,39 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_cyclotetrasiloxane",
+    "scope": "ingredient",
+    "target_id": "ing_cyclotetrasiloxane",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "D4 (cyclotetrasiloxan) độc tính sinh sản nhóm 2, tồn lưu trong môi trường; REACH cấm vượt 0,1% trong mỹ phẩm rửa trôi từ 2020 và mọi mỹ phẩm từ 6/6/2026. Không cố ý thêm vào công thức.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_va_crotonates_vinyl_neodecanoate_copolymer",
+    "scope": "ingredient",
+    "target_id": "ing_va_crotonates_vinyl_neodecanoate_copolymer",
+    "severity": "info",
+    "category": "process",
+    "text_vi": "Polyme keo xịt tóc dạng axit cần trung hoà (thường bằng aminomethyl propanol) mới tan và tạo màng đúng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]

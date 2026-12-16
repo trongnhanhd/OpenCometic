@@ -6134,6 +6134,63 @@ warnings += [
       "Tế bào gốc thực vật không thay thế hay kích hoạt tế bào gốc da người; chủ yếu đóng vai trò chống oxy hoá.",
       ['src_opencosmetic_editorial']),
 ]
+# v6.8: polyquaternium, chất dưỡng tóc cation, polyme tạo kiểu tóc, chất làm đặc acrylat, silicone, chất hoạt động bề mặt và nhựa sơn móng còn thiếu (kèm cảnh báo).
+V68 = [
+    v13('ing_polyquaternium_24', 'Polyquaternium-24', 'Polyquaternium-24', 'Polyquaternium-24', ['conditioning'], 'water', 0.1, 1.0, 'synthetic', notes='Polyme cation dưỡng da, tóc. Cellulose biến tính cation kỵ nước.'),
+    v13('ing_polyquaternium_28', 'Polyquaternium-28', 'Polyquaternium-28', 'Polyquaternium-28', ['conditioning', 'thickener'], 'water', 0.5, 3.0, 'synthetic', notes='Polyme cation tạo kiểu, dưỡng tóc.'),
+    v13('ing_polyquaternium_46', 'Polyquaternium-46', 'Polyquaternium-46', 'Polyquaternium-46', ['conditioning', 'thickener'], 'water', 0.5, 3.0, 'synthetic', notes='Polyme cation giữ nếp tóc. Dùng trong mousse, gel tóc.'),
+    v13('ing_polyquaternium_59', 'Polyquaternium-59', 'Polyquaternium-59', 'Polyquaternium-59', ['conditioning'], 'water', 0.5, 3.0, 'synthetic', notes='Polyme cation phục hồi tóc hư tổn.'),
+    v13('ing_polyquaternium_69', 'Polyquaternium-69', 'Polyquaternium-69', 'Polyquaternium-69', ['conditioning', 'thickener'], 'water', 0.5, 3.0, 'synthetic', notes='Polyme giữ nếp chống ẩm. Giữ nếp tóc xoăn trong thời tiết ẩm.'),
+    v13('ing_polyquaternium_72', 'Polyquaternium-72', 'Polyquaternium-72', 'Polyquaternium-72', ['conditioning'], 'water', 0.1, 1.0, 'synthetic', notes='Polyme cation dưỡng tóc, dưỡng da.'),
+    v13('ing_polyquaternium_74', 'Polyquaternium-74', 'Polyquaternium-74', 'Polyquaternium-74', ['conditioning'], 'water', 0.1, 1.0, 'synthetic', notes='Polyme cation tăng độ dày tóc.'),
+    v13('ing_cassia_hydroxypropyltrimonium_chloride', 'Cassia hydroxypropyltrimonium clorid', 'Cassia Hydroxypropyltrimonium Chloride', 'Cassia Hydroxypropyltrimonium Chloride', ['conditioning'], 'water', 0.1, 0.5, 'plant_derived_modified', notes='Polysaccharid cation dưỡng tóc trong dầu gội. Thay guar cation; tạo kết tủa dưỡng khi pha loãng.'),
+    v13('ing_dicocoylethyl_hydroxyethylmonium_methosulfate', 'Dicocoylethyl hydroxyethylmonium methosulfat', 'Dicocoylethyl Hydroxyethylmonium Methosulfate', 'Dicocoylethyl Hydroxyethylmonium Methosulfate', ['conditioning'], 'oil', 0.5, 3.0, 'synthetic', notes='Esterquat dưỡng tóc phân huỷ sinh học.'),
+    v13('ing_babassuamidopropalkonium_chloride', 'Babassuamidopropalkonium clorid', 'Babassuamidopropalkonium Chloride', 'Babassuamidopropalkonium Chloride', ['conditioning'], 'water', 0.5, 3.0, 'plant_derived_modified', notes='Chất dưỡng tóc cation từ dầu babassu.'),
+    v13('ing_quaternium_18', 'Quaternium-18', 'Quaternium-18', 'Quaternium-18', ['conditioning'], 'oil', 0.5, 2.0, 'synthetic', notes='Chất cation chống tĩnh điện. Dùng để biến tính đất sét (hectorit).'),
+    v13('ing_bis_hydroxy_methoxy_amodimethicone', 'Bis-hydroxy/methoxy amodimethicone', 'Bis-Hydroxy/Methoxy Amodimethicone', 'Bis-Hydroxy/Methoxy Amodimethicone', ['conditioning'], 'water', 0.5, 3.0, 'synthetic', notes='Silicone amin dưỡng tóc dạng nhũ. Bám chọn lọc vùng tóc hư tổn.'),
+    v13('ing_vp_dmapa_acrylates_copolymer', 'Đồng trùng hợp VP/DMAPA acrylat', 'VP/DMAPA Acrylates Copolymer', 'VP/DMAPA Acrylates Copolymer', ['thickener'], 'water', 1.0, 5.0, 'synthetic', notes='Polyme giữ nếp tóc.'),
+    v13('ing_vinyl_caprolactam_vp_dimethylaminoethyl_methacrylate_copolymer', 'Đồng trùng hợp vinyl caprolactam/VP/DMAEMA', 'Vinyl Caprolactam/VP/Dimethylaminoethyl Methacrylate Copolymer', 'Vinyl Caprolactam/VP/Dimethylaminoethyl Methacrylate Copolymer', ['thickener'], 'water', 1.0, 5.0, 'synthetic', notes='Polyme giữ nếp tóc chống ẩm. Dùng trong gel, mousse.'),
+    v13('ing_acrylates_hydroxyesters_acrylates_copolymer', 'Đồng trùng hợp acrylat/hydroxyester acrylat', 'Acrylates/Hydroxyesters Acrylates Copolymer', 'Acrylates/Hydroxyesters Acrylates Copolymer', ['thickener'], 'water', 1.0, 5.0, 'synthetic', notes='Polyme tạo màng giữ nếp.'),
+    v13('ing_acrylates_octylacrylamide_copolymer', 'Đồng trùng hợp acrylat/octylacrylamid', 'Acrylates/Octylacrylamide Copolymer', 'Acrylates/Octylacrylamide Copolymer', ['thickener'], 'cool_down', 1.0, 5.0, 'synthetic', notes='Polyme tạo màng chịu nước. Dùng trong keo xịt tóc, kem chống nắng chịu nước.'),
+    v13('ing_va_crotonates_vinyl_neodecanoate_copolymer', 'Đồng trùng hợp VA/crotonat/vinyl neodecanoat', 'VA/Crotonates/Vinyl Neodecanoate Copolymer', 'VA/Crotonates/Vinyl Neodecanoate Copolymer', ['thickener'], 'cool_down', 1.0, 5.0, 'synthetic', notes='Polyme keo xịt tóc. Cần trung hoà bằng AMP.'),
+    v13('ing_pvm_ma_copolymer', 'Đồng trùng hợp PVM/MA', 'PVM/MA Copolymer', 'PVM/MA Copolymer', ['thickener'], 'water', 0.5, 3.0, 'synthetic', notes='Polyme tạo màng, bám dính. Dùng trong kem đánh răng, keo dán răng giả.'),
+    v13('ing_butyl_ester_of_pvm_ma_copolymer', 'Butyl ester của PVM/MA', 'Butyl Ester of PVM/MA Copolymer', 'Butyl Ester of PVM/MA Copolymer', ['thickener'], 'cool_down', 1.0, 5.0, 'synthetic', notes='Polyme keo xịt tóc.'),
+    v13('ing_ethyl_ester_of_pvm_ma_copolymer', 'Ethyl ester của PVM/MA', 'Ethyl Ester of PVM/MA Copolymer', 'Ethyl Ester of PVM/MA Copolymer', ['thickener'], 'cool_down', 1.0, 5.0, 'synthetic', notes='Polyme keo xịt tóc.'),
+    v13('ing_polyimide_1', 'Polyimid-1', 'Polyimide-1', 'Polyimide-1', ['thickener'], 'cool_down', 0.5, 3.0, 'synthetic', notes='Polyme giữ nếp chống ẩm.'),
+    v13('ing_polyurethane_14', 'Polyurethane-14', 'Polyurethane-14', 'Polyurethane-14', ['thickener'], 'water', 0.5, 3.0, 'synthetic', notes='Polyme tạo màng giữ nếp. Thường bán kèm AMP-acrylat.'),
+    v13('ing_polyurethane_34', 'Polyurethane-34', 'Polyurethane-34', 'Polyurethane-34', ['thickener'], 'water', 0.5, 3.0, 'synthetic', notes='Polyme tạo màng mềm dẻo. Dùng trong mascara, kem tạo kiểu.'),
+    v13('ing_polyurethane_48', 'Polyurethane-48', 'Polyurethane-48', 'Polyurethane-48', ['thickener'], 'water', 0.5, 3.0, 'synthetic', notes='Polyme tạo màng giữ nếp tóc.'),
+    v13('ing_acrylates_beheneth_25_methacrylate_copolymer', 'Đồng trùng hợp acrylat/beheneth-25 methacrylat', 'Acrylates/Beheneth-25 Methacrylate Copolymer', 'Acrylates/Beheneth-25 Methacrylate Copolymer', ['thickener'], 'water', 0.5, 5.0, 'synthetic', notes='Polyme làm đặc kích hoạt bằng kiềm. Tạo gel trong cho sữa tắm, dầu gội.'),
+    v13('ing_ammonium_acryloyldimethyltaurate_beheneth_25_methacrylate_crosspolymer', 'Ammonium acryloyldimethyltaurat/beheneth-25 methacrylat crosspolymer', 'Ammonium Acryloyldimethyltaurate/Beheneth-25 Methacrylate Crosspolymer', 'Ammonium Acryloyldimethyltaurate/Beheneth-25 Methacrylate Crosspolymer', ['thickener'], 'water', 0.5, 2.0, 'synthetic', notes='Chất làm đặc rắc trực tiếp. Tạo gel, ổn định nhũ không cần trung hoà.'),
+    v13('ing_sodium_polyacrylate_starch', 'Tinh bột natri polyacrylat', 'Sodium Polyacrylate Starch', 'Sodium Polyacrylate Starch', ['thickener'], 'water', 0.5, 3.0, 'synthetic', notes='Polyme siêu hút nước.'),
+    v13('ing_polyacrylate_33', 'Polyacrylate-33', 'Polyacrylate-33', 'Polyacrylate-33', ['thickener'], 'water', 0.5, 3.0, 'synthetic', notes='Polyme làm đặc kích hoạt bằng kiềm.'),
+    v13('ing_sodium_acrylates_c10_30_alkyl_acrylate_crosspolymer', 'Natri acrylat/C10-30 alkyl acrylat crosspolymer', 'Sodium Acrylates/C10-30 Alkyl Acrylate Crosspolymer', 'Sodium Acrylates/C10-30 Alkyl Acrylate Crosspolymer', ['thickener', 'emulsifier'], 'water', 0.2, 1.0, 'synthetic', notes='Polyme làm đặc, ổn định nhũ đã trung hoà sẵn.'),
+    v13('ing_cetearyl_dimethicone_crosspolymer', 'Cetearyl dimethicone crosspolymer', 'Cetearyl Dimethicone Crosspolymer', 'Cetearyl Dimethicone Crosspolymer', ['emollient', 'thickener'], 'oil', 1.0, 5.0, 'synthetic', notes='Silicone đàn hồi tạo cảm giác mịn. Làm đặc pha dầu.'),
+    v13('ing_lauryl_dimethicone', 'Lauryl dimethicone', 'Lauryl Dimethicone', 'Lauryl Dimethicone', ['emollient'], 'oil', 1.0, 5.0, 'synthetic', notes='Silicone alkyl tương thích dầu.'),
+    v13('ing_cyclotetrasiloxane', 'Cyclotetrasiloxan (D4)', 'Cyclotetrasiloxane', 'Cyclotetrasiloxane', ['emollient'], 'oil', 0.01, 0.1, 'synthetic', notes='Silicone vòng bay hơi (hạn chế). Hiện hầu như chỉ còn ở dạng tạp chất trong silicone khác.'),
+    v13('ing_sodium_cocoyl_sarcosinate', 'Natri cocoyl sarcosinat', 'Sodium Cocoyl Sarcosinate', 'Sodium Cocoyl Sarcosinate', ['surfactant'], 'water', 3.0, 15.0, 'plant_derived_modified', notes='Chất hoạt động bề mặt dịu, bọt dày. Thay SLS.'),
+    v13('ing_sodium_cocoyl_hydrolyzed_amaranth_protein', 'Natri cocoyl protein dền thuỷ phân', 'Sodium Cocoyl Hydrolyzed Amaranth Protein', 'Sodium Cocoyl Hydrolyzed Amaranth Protein', ['surfactant', 'conditioning'], 'water', 2.0, 10.0, 'plant_derived_modified', notes='Chất hoạt động bề mặt từ protein, rất dịu.'),
+    v13('ing_sodium_cocoamphopropionate', 'Natri cocoamphopropionat', 'Sodium Cocoamphopropionate', 'Sodium Cocoamphopropionate', ['surfactant'], 'water', 2.0, 10.0, 'plant_derived_modified', notes='Chất hoạt động bề mặt lưỡng tính dịu.'),
+    v13('ing_sodium_cocoyl_threoninate', 'Natri cocoyl threoninat', 'Sodium Cocoyl Threoninate', 'Sodium Cocoyl Threoninate', ['surfactant'], 'water', 2.0, 10.0, 'plant_derived_modified', notes='Chất hoạt động bề mặt axit amin dịu.'),
+    v13('ing_sucrose_palmitate', 'Sucrose palmitat', 'Sucrose Palmitate', 'Sucrose Palmitate', ['emulsifier'], 'water', 1.0, 5.0, 'plant_derived_modified', notes='Chất nhũ hoá từ đường, HLB cao.'),
+    v13('ing_raffinose_myristate', 'Raffinose myristat', 'Raffinose Myristate', 'Raffinose Myristate', ['emulsifier', 'emollient'], 'oil', 0.5, 3.0, 'plant_derived_modified', notes='Este đường làm mềm, tạo màng.'),
+    v13('ing_cellulose_acetate_butyrate', 'Cellulose acetat butyrat', 'Cellulose Acetate Butyrate', 'Cellulose Acetate Butyrate', ['thickener'], 'oil', 5.0, 15.0, 'plant_derived_modified', notes='Nhựa tạo màng sơn móng.'),
+    v13('ing_adipic_acid_neopentyl_glycol_trimellitic_anhydride_copolymer', 'Nhựa polyester adipic/neopentyl glycol/trimellitic', 'Adipic Acid/Neopentyl Glycol/Trimellitic Anhydride Copolymer', 'Adipic Acid/Neopentyl Glycol/Trimellitic Anhydride Copolymer', ['thickener'], 'oil', 5.0, 15.0, 'synthetic', notes='Nhựa bám dính sơn móng. Thay nhựa tosylamide/formaldehyde.'),
+    v13('ing_glyceryl_tribenzoate', 'Glyceryl tribenzoat', 'Glyceryl Tribenzoate', 'Glyceryl Tribenzoate', ['emollient'], 'oil', 1.0, 5.0, 'synthetic', notes='Chất hoá dẻo sơn móng không phthalat.'),
+]
+for _i, _s in zip(V68, [['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing']]):
+    _i['source_ids'] = _s
+ingredients += V68
+ING.update({i["id"]: i for i in V68})
+warnings += [
+    w("wrn_i_cyclotetrasiloxane", "ingredient", "ing_cyclotetrasiloxane", "danger", "legal",
+      "D4 (cyclotetrasiloxan) độc tính sinh sản nhóm 2, tồn lưu trong môi trường; REACH cấm vượt 0,1% trong mỹ phẩm rửa trôi từ 2020 và mọi mỹ phẩm từ 6/6/2026. Không cố ý thêm vào công thức.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_va_crotonates_vinyl_neodecanoate_copolymer", "ingredient", "ing_va_crotonates_vinyl_neodecanoate_copolymer", "info", "process",
+      "Polyme keo xịt tóc dạng axit cần trung hoà (thường bằng aminomethyl propanol) mới tan và tạo màng đúng.",
+      ['src_opencosmetic_editorial']),
+]
+
 
 
 
@@ -6867,6 +6924,7 @@ ORIGIN.update({i['id']: i.pop('_origin') for i in V64})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V65})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V66})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V67})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V68})
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"
