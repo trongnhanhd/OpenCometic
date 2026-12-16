@@ -2056,6 +2056,1930 @@
       "status": "approved",
       "origin": "plant",
       "is_vegan": true
+    },
+    {
+      "id": "ing_avocado_oil",
+      "name_vi": "Dầu bơ",
+      "name_en": "Avocado oil",
+      "inci_name": "Persea Gratissima Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Persea Gratissima Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 20
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_macadamia_oil",
+      "name_vi": "Dầu mắc ca",
+      "name_en": "Macadamia seed oil",
+      "inci_name": "Macadamia Ternifolia Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Macadamia Ternifolia Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 20
+      },
+      "allergens": [
+        "tree_nut"
+      ],
+      "notes": "Nguồn gốc hạt cây: cảnh báo người dị ứng hạt.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_apricot_kernel_oil",
+      "name_vi": "Dầu nhân hạt mơ",
+      "name_en": "Apricot kernel oil",
+      "inci_name": "Prunus Armeniaca Kernel Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Prunus Armeniaca Kernel Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 20
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_soybean_oil",
+      "name_vi": "Dầu đậu nành",
+      "name_en": "Soybean oil",
+      "inci_name": "Glycine Soja Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Glycine Soja Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 20
+      },
+      "allergens": [
+        "soy"
+      ],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_evening_primrose_oil",
+      "name_vi": "Dầu hoa anh thảo",
+      "name_en": "Evening primrose oil",
+      "inci_name": "Oenothera Biennis Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Oenothera Biennis Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 10
+      },
+      "allergens": [],
+      "notes": "Rất dễ ôi: thêm khi đã nguội, kèm tocopherol.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_wheat_germ_oil",
+      "name_vi": "Dầu mầm lúa mì",
+      "name_en": "Wheat germ oil",
+      "inci_name": "Triticum Vulgare Germ Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Triticum Vulgare Germ Oil"
+      ],
+      "functions": [
+        "emollient",
+        "antioxidant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 10
+      },
+      "allergens": [
+        "gluten"
+      ],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_camellia_oil",
+      "name_vi": "Dầu hạt trà hoa",
+      "name_en": "Camellia seed oil",
+      "inci_name": "Camellia Japonica Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Camellia Japonica Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 20
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_babassu_oil",
+      "name_vi": "Dầu babassu",
+      "name_en": "Babassu oil",
+      "inci_name": "Orbignya Oleifera Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Orbignya Oleifera Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 20
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_meadowfoam_oil",
+      "name_vi": "Dầu meadowfoam",
+      "name_en": "Meadowfoam seed oil",
+      "inci_name": "Limnanthes Alba Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Limnanthes Alba Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 15
+      },
+      "allergens": [],
+      "notes": "Rất bền oxy hoá, giúp kéo dài hạn dùng của hỗn hợp dầu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_baobab_oil",
+      "name_vi": "Dầu baobab",
+      "name_en": "Baobab seed oil",
+      "inci_name": "Adansonia Digitata Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Adansonia Digitata Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 20
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tamanu_oil",
+      "name_vi": "Dầu mù u (tamanu)",
+      "name_en": "Tamanu oil",
+      "inci_name": "Calophyllum Inophyllum Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Calophyllum Inophyllum Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 10
+      },
+      "allergens": [],
+      "notes": "Mùi mạnh; thử trên vùng da nhỏ trước.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_neem_oil",
+      "name_vi": "Dầu neem",
+      "name_en": "Neem seed oil",
+      "inci_name": "Melia Azadirachta Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Melia Azadirachta Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 10
+      },
+      "allergens": [],
+      "notes": "Mùi rất mạnh.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cocoa_butter",
+      "name_vi": "Bơ ca cao",
+      "name_en": "Cocoa butter",
+      "inci_name": "Theobroma Cacao Seed Butter",
+      "is_blend": false,
+      "inci_components": [
+        "Theobroma Cacao Seed Butter"
+      ],
+      "functions": [
+        "butter",
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 2,
+        "max": 30
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_mango_butter",
+      "name_vi": "Bơ xoài",
+      "name_en": "Mango butter",
+      "inci_name": "Mangifera Indica Seed Butter",
+      "is_blend": false,
+      "inci_components": [
+        "Mangifera Indica Seed Butter"
+      ],
+      "functions": [
+        "butter",
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 20
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_murumuru_butter",
+      "name_vi": "Bơ murumuru",
+      "name_en": "Murumuru butter",
+      "inci_name": "Astrocaryum Murumuru Seed Butter",
+      "is_blend": false,
+      "inci_components": [
+        "Astrocaryum Murumuru Seed Butter"
+      ],
+      "functions": [
+        "butter",
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 10
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cupuacu_butter",
+      "name_vi": "Bơ cupuaçu",
+      "name_en": "Cupuacu butter",
+      "inci_name": "Theobroma Grandiflorum Seed Butter",
+      "is_blend": false,
+      "inci_components": [
+        "Theobroma Grandiflorum Seed Butter"
+      ],
+      "functions": [
+        "butter",
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 15
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_rice_bran_wax",
+      "name_vi": "Sáp cám gạo",
+      "name_en": "Rice bran wax",
+      "inci_name": "Oryza Sativa Bran Wax",
+      "is_blend": false,
+      "inci_components": [
+        "Oryza Sativa Bran Wax"
+      ],
+      "functions": [
+        "wax",
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 10
+      },
+      "allergens": [],
+      "notes": "Thay sáp ong trong công thức thuần chay; đun chảy khoảng 80 °C.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_carnauba_wax",
+      "name_vi": "Sáp carnauba",
+      "name_en": "Carnauba wax",
+      "inci_name": "Copernicia Cerifera Wax",
+      "is_blend": false,
+      "inci_components": [
+        "Copernicia Cerifera Wax"
+      ],
+      "functions": [
+        "wax",
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 10
+      },
+      "allergens": [],
+      "notes": "Sáp cứng, nhiệt nóng chảy khoảng 85 °C; dùng ít hơn sáp ong.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_c1215_alkyl_benzoate",
+      "name_vi": "C12-15 alkyl benzoate",
+      "name_en": "C12-15 alkyl benzoate",
+      "inci_name": "C12-15 Alkyl Benzoate",
+      "is_blend": false,
+      "inci_components": [
+        "C12-15 Alkyl Benzoate"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 2,
+        "max": 15
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_dicaprylyl_carbonate",
+      "name_vi": "Dicaprylyl carbonate",
+      "name_en": "Dicaprylyl carbonate",
+      "inci_name": "Dicaprylyl Carbonate",
+      "is_blend": false,
+      "inci_components": [
+        "Dicaprylyl Carbonate"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 2,
+        "max": 15
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_isopropyl_palmitate",
+      "name_vi": "Isopropyl palmitate",
+      "name_en": "Isopropyl palmitate",
+      "inci_name": "Isopropyl Palmitate",
+      "is_blend": false,
+      "inci_components": [
+        "Isopropyl Palmitate"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 15
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cholesterol",
+      "name_vi": "Cholesterol",
+      "name_en": "Cholesterol",
+      "inci_name": "Cholesterol",
+      "is_blend": false,
+      "inci_components": [
+        "Cholesterol"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1
+      },
+      "allergens": [],
+      "notes": "Thường phối ceramide và axit béo để phục hồi hàng rào da.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_lactate",
+      "name_vi": "Natri lactat",
+      "name_en": "Sodium lactate",
+      "inci_name": "Sodium Lactate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Lactate"
+      ],
+      "functions": [
+        "humectant",
+        "ph_adjuster"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_trehalose",
+      "name_vi": "Trehalose",
+      "name_en": "Trehalose",
+      "inci_name": "Trehalose",
+      "is_blend": false,
+      "inci_components": [
+        "Trehalose"
+      ],
+      "functions": [
+        "humectant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sorbitol",
+      "name_vi": "Sorbitol",
+      "name_en": "Sorbitol",
+      "inci_name": "Sorbitol",
+      "is_blend": false,
+      "inci_components": [
+        "Sorbitol"
+      ],
+      "functions": [
+        "humectant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 10
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_pentylene_glycol",
+      "name_vi": "Pentylene glycol",
+      "name_en": "Pentylene glycol",
+      "inci_name": "Pentylene Glycol",
+      "is_blend": false,
+      "inci_components": [
+        "Pentylene Glycol"
+      ],
+      "functions": [
+        "humectant",
+        "preservative_booster"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 5
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_polyglutamate",
+      "name_vi": "Natri polyglutamat (PGA)",
+      "name_en": "Sodium polyglutamate",
+      "inci_name": "Sodium Polyglutamate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Polyglutamate"
+      ],
+      "functions": [
+        "humectant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 1
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_honey",
+      "name_vi": "Mật ong",
+      "name_en": "Honey",
+      "inci_name": "Honey",
+      "is_blend": false,
+      "inci_components": [
+        "Honey"
+      ],
+      "functions": [
+        "humectant"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5
+      },
+      "allergens": [],
+      "notes": "Thêm khi dưới 40 °C; không phù hợp công thức thuần chay.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
+    },
+    {
+      "id": "ing_inulin",
+      "name_vi": "Inulin",
+      "name_en": "Inulin",
+      "inci_name": "Inulin",
+      "is_blend": false,
+      "inci_components": [
+        "Inulin"
+      ],
+      "functions": [
+        "humectant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cellulose_gum",
+      "name_vi": "Cellulose gum (CMC)",
+      "name_en": "Cellulose gum",
+      "inci_name": "Cellulose Gum",
+      "is_blend": false,
+      "inci_components": [
+        "Cellulose Gum"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.3,
+        "max": 2
+      },
+      "allergens": [],
+      "notes": "Rắc vào nước khi khuấy mạnh, hoặc phân tán trong glycerin trước.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_guar_gum",
+      "name_vi": "Gôm guar",
+      "name_en": "Guar gum",
+      "inci_name": "Cyamopsis Tetragonoloba Gum",
+      "is_blend": false,
+      "inci_components": [
+        "Cyamopsis Tetragonoloba Gum"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.2,
+        "max": 2
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_gellan_gum",
+      "name_vi": "Gôm gellan",
+      "name_en": "Gellan gum",
+      "inci_name": "Gellan Gum",
+      "is_blend": false,
+      "inci_components": [
+        "Gellan Gum"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1
+      },
+      "allergens": [],
+      "notes": "Phân tán vào nước nóng; giữ được hạt lơ lửng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_agar",
+      "name_vi": "Thạch agar",
+      "name_en": "Agar",
+      "inci_name": "Agar",
+      "is_blend": false,
+      "inci_components": [
+        "Agar"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.2,
+        "max": 2
+      },
+      "allergens": [],
+      "notes": "Đun sôi trong nước cho tan rồi để nguội đông lại.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_bentonite",
+      "name_vi": "Đất sét bentonite",
+      "name_en": "Bentonite clay",
+      "inci_name": "Bentonite",
+      "is_blend": false,
+      "inci_components": [
+        "Bentonite"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 50
+      },
+      "allergens": [],
+      "notes": "Rắc vào nước, để ngậm nước rồi mới khuấy; tránh dụng cụ kim loại phản ứng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tapioca_starch",
+      "name_vi": "Tinh bột sắn",
+      "name_en": "Tapioca starch",
+      "inci_name": "Tapioca Starch",
+      "is_blend": false,
+      "inci_components": [
+        "Tapioca Starch"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 10
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_glyceryl_stearate_se",
+      "name_vi": "Glyceryl stearate SE (tự nhũ)",
+      "name_en": "Glyceryl stearate SE",
+      "inci_name": "Glyceryl Stearate SE",
+      "is_blend": false,
+      "inci_components": [
+        "Glyceryl Stearate SE"
+      ],
+      "functions": [
+        "emulsifier"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 2,
+        "max": 6
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_pg3_methylglucose_distearate",
+      "name_vi": "Polyglyceryl-3 methylglucose distearate",
+      "name_en": "Polyglyceryl-3 methylglucose distearate",
+      "inci_name": "Polyglyceryl-3 Methylglucose Distearate",
+      "is_blend": false,
+      "inci_components": [
+        "Polyglyceryl-3 Methylglucose Distearate"
+      ],
+      "functions": [
+        "emulsifier"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 2,
+        "max": 4
+      },
+      "allergens": [],
+      "notes": "Chất nhũ hoá O/W không PEG; đun pha dầu 75–80 °C.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_stearoyl_glutamate",
+      "name_vi": "Sodium stearoyl glutamate",
+      "name_en": "Sodium stearoyl glutamate",
+      "inci_name": "Sodium Stearoyl Glutamate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Stearoyl Glutamate"
+      ],
+      "functions": [
+        "emulsifier",
+        "co_emulsifier"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.3,
+        "max": 2
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_stearyl_alcohol",
+      "name_vi": "Cồn béo stearyl",
+      "name_en": "Stearyl alcohol",
+      "inci_name": "Stearyl Alcohol",
+      "is_blend": false,
+      "inci_components": [
+        "Stearyl Alcohol"
+      ],
+      "functions": [
+        "co_emulsifier",
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_behenyl_alcohol",
+      "name_vi": "Cồn béo behenyl",
+      "name_en": "Behenyl alcohol",
+      "inci_name": "Behenyl Alcohol",
+      "is_blend": false,
+      "inci_components": [
+        "Behenyl Alcohol"
+      ],
+      "functions": [
+        "co_emulsifier",
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_polysorbate80",
+      "name_vi": "Polysorbate 80",
+      "name_en": "Polysorbate 80",
+      "inci_name": "Polysorbate 80",
+      "is_blend": false,
+      "inci_components": [
+        "Polysorbate 80"
+      ],
+      "functions": [
+        "emulsifier"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5
+      },
+      "allergens": [],
+      "notes": "Chất hoà tan dầu và tinh dầu vào nước; trộn trước với dầu rồi mới cho nước.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_polyglyceryl4_caprate",
+      "name_vi": "Polyglyceryl-4 caprate",
+      "name_en": "Polyglyceryl-4 caprate",
+      "inci_name": "Polyglyceryl-4 Caprate",
+      "is_blend": false,
+      "inci_components": [
+        "Polyglyceryl-4 Caprate"
+      ],
+      "functions": [
+        "emulsifier"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5
+      },
+      "allergens": [],
+      "notes": "Chất hoà tan không PEG cho toner, nước hoa hồng có tinh dầu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_cocoyl_glutamate",
+      "name_vi": "Sodium cocoyl glutamate",
+      "name_en": "Sodium cocoyl glutamate",
+      "inci_name": "Sodium Cocoyl Glutamate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Cocoyl Glutamate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 3,
+        "max": 15
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_lauroyl_sarcosinate",
+      "name_vi": "Sodium lauroyl sarcosinate",
+      "name_en": "Sodium lauroyl sarcosinate",
+      "inci_name": "Sodium Lauroyl Sarcosinate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Lauroyl Sarcosinate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 2,
+        "max": 15
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_coco_betaine",
+      "name_vi": "Coco-betaine",
+      "name_en": "Coco-betaine",
+      "inci_name": "Coco-Betaine",
+      "is_blend": false,
+      "inci_components": [
+        "Coco-Betaine"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 2,
+        "max": 10
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_cocoamphoacetate",
+      "name_vi": "Sodium cocoamphoacetate",
+      "name_en": "Sodium cocoamphoacetate",
+      "inci_name": "Sodium Cocoamphoacetate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Cocoamphoacetate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 2,
+        "max": 10
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_slmi",
+      "name_vi": "Sodium lauroyl methyl isethionate",
+      "name_en": "Sodium lauroyl methyl isethionate",
+      "inci_name": "Sodium Lauroyl Methyl Isethionate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Lauroyl Methyl Isethionate"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 3,
+        "max": 15
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_glda",
+      "name_vi": "GLDA (tetrasodium glutamate diacetate)",
+      "name_en": "Tetrasodium glutamate diacetate",
+      "inci_name": "Tetrasodium Glutamate Diacetate",
+      "is_blend": false,
+      "inci_components": [
+        "Tetrasodium Glutamate Diacetate"
+      ],
+      "functions": [
+        "preservative_booster"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.2
+      },
+      "allergens": [],
+      "notes": "Chất tạo phức phân huỷ sinh học, thay EDTA.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_levulinate",
+      "name_vi": "Natri levulinat",
+      "name_en": "Sodium levulinate",
+      "inci_name": "Sodium Levulinate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Levulinate"
+      ],
+      "functions": [
+        "preservative_booster"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.3,
+        "max": 1
+      },
+      "allergens": [],
+      "notes": "Chỉ hỗ trợ; vẫn cần hệ bảo quản đủ phổ cho sản phẩm có nước.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_anisate",
+      "name_vi": "Natri anisat",
+      "name_en": "Sodium anisate",
+      "inci_name": "Sodium Anisate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Anisate"
+      ],
+      "functions": [
+        "preservative_booster"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.3
+      },
+      "allergens": [],
+      "notes": "Chỉ hỗ trợ chống nấm; hiệu quả ở pH dưới 5,5.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_glyceryl_caprylate",
+      "name_vi": "Glyceryl caprylate",
+      "name_en": "Glyceryl caprylate",
+      "inci_name": "Glyceryl Caprylate",
+      "is_blend": false,
+      "inci_components": [
+        "Glyceryl Caprylate"
+      ],
+      "functions": [
+        "preservative_booster",
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.3,
+        "max": 1
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hydroxyacetophenone",
+      "name_vi": "Hydroxyacetophenone",
+      "name_en": "Hydroxyacetophenone",
+      "inci_name": "Hydroxyacetophenone",
+      "is_blend": false,
+      "inci_components": [
+        "Hydroxyacetophenone"
+      ],
+      "functions": [
+        "antioxidant",
+        "preservative_booster"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.3,
+        "max": 1
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_arginine",
+      "name_vi": "Arginine",
+      "name_en": "Arginine",
+      "inci_name": "Arginine",
+      "is_blend": false,
+      "inci_components": [
+        "Arginine"
+      ],
+      "functions": [
+        "ph_adjuster",
+        "humectant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 2
+      },
+      "allergens": [],
+      "notes": "Kiềm nhẹ, dùng trung hoà carbomer hoặc nâng pH thay xút.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_potassium_hydroxide",
+      "name_vi": "Kali hydroxit",
+      "name_en": "Potassium hydroxide",
+      "inci_name": "Potassium Hydroxide",
+      "is_blend": false,
+      "inci_components": [
+        "Potassium Hydroxide"
+      ],
+      "functions": [
+        "ph_adjuster"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": null,
+      "allergens": [],
+      "notes": "Ăn mòn: pha loãng trước, găng tay và kính bảo hộ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_citrate",
+      "name_vi": "Natri citrat",
+      "name_en": "Sodium citrate",
+      "inci_name": "Sodium Citrate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Citrate"
+      ],
+      "functions": [
+        "ph_adjuster"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1
+      },
+      "allergens": [],
+      "notes": "Phối axit citric để làm hệ đệm giữ pH ổn định.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tocopheryl_acetate",
+      "name_vi": "Vitamin E acetat",
+      "name_en": "Tocopheryl acetate",
+      "inci_name": "Tocopheryl Acetate",
+      "is_blend": false,
+      "inci_components": [
+        "Tocopheryl Acetate"
+      ],
+      "functions": [
+        "active",
+        "antioxidant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 2
+      },
+      "allergens": [],
+      "notes": "Bền hơn tocopherol nhưng chống ôi dầu kém hơn; thêm khi dưới 60 °C.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ascorbyl_palmitate",
+      "name_vi": "Ascorbyl palmitate",
+      "name_en": "Ascorbyl palmitate",
+      "inci_name": "Ascorbyl Palmitate",
+      "is_blend": false,
+      "inci_components": [
+        "Ascorbyl Palmitate"
+      ],
+      "functions": [
+        "antioxidant"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.2
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_bisabolol",
+      "name_vi": "Bisabolol",
+      "name_en": "Bisabolol",
+      "inci_name": "Bisabolol",
+      "is_blend": false,
+      "inci_components": [
+        "Bisabolol"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_caffeine",
+      "name_vi": "Caffeine",
+      "name_en": "Caffeine",
+      "inci_name": "Caffeine",
+      "is_blend": false,
+      "inci_components": [
+        "Caffeine"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3
+      },
+      "allergens": [],
+      "notes": "Hoà trong nước ấm; tan kém ở nồng độ cao.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ceramide_np",
+      "name_vi": "Ceramide NP",
+      "name_en": "Ceramide NP",
+      "inci_name": "Ceramide NP",
+      "is_blend": false,
+      "inci_components": [
+        "Ceramide NP"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 1
+      },
+      "allergens": [],
+      "notes": "Hoà tan hoàn toàn trong pha dầu nóng rồi mới nhũ hoá, tránh kết tinh.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_ascorbyl_phosphate",
+      "name_vi": "Natri ascorbyl phosphat (SAP)",
+      "name_en": "Sodium ascorbyl phosphate",
+      "inci_name": "Sodium Ascorbyl Phosphate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Ascorbyl Phosphate"
+      ],
+      "functions": [
+        "active",
+        "antioxidant"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 5
+      },
+      "allergens": [],
+      "notes": "Dẫn xuất vitamin C bền; giữ pH khoảng 6–7.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ethyl_ascorbic_acid",
+      "name_vi": "3-O-Ethyl ascorbic acid",
+      "name_en": "3-O-Ethyl ascorbic acid",
+      "inci_name": "3-O-Ethyl Ascorbic Acid",
+      "is_blend": false,
+      "inci_components": [
+        "3-O-Ethyl Ascorbic Acid"
+      ],
+      "functions": [
+        "active",
+        "antioxidant"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ascorbyl_glucoside",
+      "name_vi": "Ascorbyl glucoside",
+      "name_en": "Ascorbyl glucoside",
+      "inci_name": "Ascorbyl Glucoside",
+      "is_blend": false,
+      "inci_components": [
+        "Ascorbyl Glucoside"
+      ],
+      "functions": [
+        "active",
+        "antioxidant"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 2
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_mandelic_acid",
+      "name_vi": "Axit mandelic",
+      "name_en": "Mandelic acid",
+      "inci_name": "Mandelic Acid",
+      "is_blend": false,
+      "inci_components": [
+        "Mandelic Acid"
+      ],
+      "functions": [
+        "active",
+        "exfoliant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 2,
+        "max": 10
+      },
+      "allergens": [],
+      "notes": "AHA phân tử lớn, dịu hơn axit glycolic; chỉnh pH sau cùng và dùng kem chống nắng ban ngày.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ectoin",
+      "name_vi": "Ectoin",
+      "name_en": "Ectoin",
+      "inci_name": "Ectoin",
+      "is_blend": false,
+      "inci_components": [
+        "Ectoin"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 2
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_bakuchiol",
+      "name_vi": "Bakuchiol",
+      "name_en": "Bakuchiol",
+      "inci_name": "Bakuchiol",
+      "is_blend": false,
+      "inci_components": [
+        "Bakuchiol"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 2
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_madecassoside",
+      "name_vi": "Madecassoside (hoạt chất rau má)",
+      "name_en": "Madecassoside",
+      "inci_name": "Madecassoside",
+      "is_blend": false,
+      "inci_components": [
+        "Madecassoside"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_zinc_gluconate",
+      "name_vi": "Kẽm gluconat",
+      "name_en": "Zinc gluconate",
+      "inci_name": "Zinc Gluconate",
+      "is_blend": false,
+      "inci_components": [
+        "Zinc Gluconate"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_chamomile_extract",
+      "name_vi": "Chiết xuất cúc La Mã",
+      "name_en": "Chamomile extract",
+      "inci_name": "Chamomilla Recutita Flower Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Chamomilla Recutita Flower Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 3
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_oat_extract",
+      "name_vi": "Chiết xuất yến mạch",
+      "name_en": "Oat kernel extract",
+      "inci_name": "Avena Sativa Kernel Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Avena Sativa Kernel Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_licorice_extract",
+      "name_vi": "Chiết xuất rễ cam thảo",
+      "name_en": "Licorice root extract",
+      "inci_name": "Glycyrrhiza Inflata Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Glycyrrhiza Inflata Root Extract"
+      ],
+      "functions": [
+        "botanical_extract",
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": null,
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_rose_water",
+      "name_vi": "Nước cất hoa hồng",
+      "name_en": "Rose flower water",
+      "inci_name": "Rosa Damascena Flower Water",
+      "is_blend": false,
+      "inci_components": [
+        "Rosa Damascena Flower Water"
+      ],
+      "functions": [
+        "solvent",
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5,
+        "max": 90
+      },
+      "allergens": [],
+      "notes": "Thay một phần nước; dễ nhiễm khuẩn, vẫn cần chất bảo quản.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_aloe_powder",
+      "name_vi": "Bột nha đam cô đặc",
+      "name_en": "Aloe leaf juice powder",
+      "inci_name": "Aloe Barbadensis Leaf Juice Powder",
+      "is_blend": false,
+      "inci_components": [
+        "Aloe Barbadensis Leaf Juice Powder"
+      ],
+      "functions": [
+        "botanical_extract",
+        "humectant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1
+      },
+      "allergens": [],
+      "notes": "Bột cô đặc: 0,5% thường tương đương khoảng 100 phần nước nha đam (theo tỉ lệ cô đặc của nhà cung cấp).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
     }
   ],
   "regulatory_limits": [

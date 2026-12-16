@@ -56,3 +56,9 @@
 ## v2.3.0 – 2026-12-12
 - `catalog/inci_catalog.csv`: thêm 15 chất phổ biến tiếp theo (Open Beauty Facts), thứ hạng 2758–2772; tổng 2772 (1756 popular).
 - `catalog/catalog_guides.csv`: thêm 71 hướng dẫn (tổng 1998): muối kẽm tan theo Phụ lục III/24 (sửa đổi (EU) 2026/909, tối đa 1% tính theo Zn), kẽm phenolsulfonat (III/25), nhôm zirconi chống mồ hôi (III/50), flo amin cho răng miệng, amoniac (III/4), amit DEA/DIPA, chiết xuất và nước cất thông/bách/linh sam (chỉ số peroxide dưới 10 mmol/L), cùng chiết xuất, nước cất thực vật và chất phổ biến còn lại. Bỏ qua chất có tên trong Phụ lục II (borat, zirconi dioxit, copolymer styrene/acrylat natri), hương liệu, chất màu, thuốc nhuộm tóc.
+
+## v2.4.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm 73 nguyên liệu hay dùng khi tự làm (tổng 147). Gồm dầu, bơ và sáp thực vật; este làm mềm; chất giữ ẩm; chất làm đặc và tạo gel; chất nhũ hoá và hoà tan không PEG; chất hoạt động bề mặt dịu; chất tạo phức, hỗ trợ bảo quản và chỉnh pH; dẫn xuất vitamin C và các hoạt chất; chiết xuất và nước cất hoa.
+- Mọi chất đều có trong danh mục INCI (`catalog/inci_catalog.csv`, nguồn CosIng). Khoảng dùng lấy theo `catalog/catalog_guides.csv`; tên tiếng Việt và ghi chú do dự án viết. Không lấy dữ liệu từ trang tra cứu thương mại nào.
+- Hướng dẫn dùng của 73 chất này chuyển từ `catalog/catalog_guides.csv` (còn 1925) sang thư viện (`ingredient_guides`); thêm đặc tính với da (`ingredient_skin_traits`). Migration `20261220000000_ingredient_library_v24.sql`.
+- Không thêm chất bảo quản nằm trong Phụ lục V, chất lọc UV hay tinh dầu, vì các nhóm này cần thêm giới hạn pháp lý và cảnh báo trước khi đưa vào thư viện.

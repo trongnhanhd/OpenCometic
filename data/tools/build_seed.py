@@ -445,6 +445,126 @@ V12 = [
 ]
 ingredients += V12
 ING.update({i["id"]: i for i in V12})
+# v1.3: bổ sung 73 nguyên liệu hay dùng khi tự làm, chọn từ danh mục INCI (CosIng, Ủy ban châu Âu) và hướng dẫn dùng
+# trong data/catalog/catalog_guides.csv (biên tập của dự án). Tên tiếng Việt và ghi chú do dự án viết.
+def v13(id, name_vi, name_en, inci, functions, phase, lo, hi, origin, notes=None, allergens=None):
+    i = ing(id, name_vi, name_en, inci, functions, phase, {"min": lo, "max": hi} if lo is not None else None, notes=notes, allergens=allergens)
+    i["_origin"] = origin
+    return i
+
+V13 = [
+    # Dầu, bơ, sáp
+    v13("ing_avocado_oil", "Dầu bơ", "Avocado oil", "Persea Gratissima Oil", ["emollient"], "oil", 1, 20, "plant"),
+    v13("ing_macadamia_oil", "Dầu mắc ca", "Macadamia seed oil", "Macadamia Ternifolia Seed Oil", ["emollient"], "oil", 1, 20, "plant",
+        allergens=["tree_nut"], notes="Nguồn gốc hạt cây: cảnh báo người dị ứng hạt."),
+    v13("ing_apricot_kernel_oil", "Dầu nhân hạt mơ", "Apricot kernel oil", "Prunus Armeniaca Kernel Oil", ["emollient"], "oil", 1, 20, "plant"),
+    v13("ing_soybean_oil", "Dầu đậu nành", "Soybean oil", "Glycine Soja Oil", ["emollient"], "oil", 1, 20, "plant", allergens=["soy"]),
+    v13("ing_evening_primrose_oil", "Dầu hoa anh thảo", "Evening primrose oil", "Oenothera Biennis Oil", ["emollient"], "cool_down", 1, 10, "plant",
+        notes="Rất dễ ôi: thêm khi đã nguội, kèm tocopherol."),
+    v13("ing_wheat_germ_oil", "Dầu mầm lúa mì", "Wheat germ oil", "Triticum Vulgare Germ Oil", ["emollient", "antioxidant"], "oil", 1, 10, "plant",
+        allergens=["gluten"]),
+    v13("ing_camellia_oil", "Dầu hạt trà hoa", "Camellia seed oil", "Camellia Japonica Seed Oil", ["emollient"], "oil", 1, 20, "plant"),
+    v13("ing_babassu_oil", "Dầu babassu", "Babassu oil", "Orbignya Oleifera Seed Oil", ["emollient"], "oil", 1, 20, "plant"),
+    v13("ing_meadowfoam_oil", "Dầu meadowfoam", "Meadowfoam seed oil", "Limnanthes Alba Seed Oil", ["emollient"], "oil", 1, 15, "plant",
+        notes="Rất bền oxy hoá, giúp kéo dài hạn dùng của hỗn hợp dầu."),
+    v13("ing_baobab_oil", "Dầu baobab", "Baobab seed oil", "Adansonia Digitata Seed Oil", ["emollient"], "oil", 1, 20, "plant"),
+    v13("ing_tamanu_oil", "Dầu mù u (tamanu)", "Tamanu oil", "Calophyllum Inophyllum Seed Oil", ["emollient"], "oil", 1, 10, "plant",
+        notes="Mùi mạnh; thử trên vùng da nhỏ trước."),
+    v13("ing_neem_oil", "Dầu neem", "Neem seed oil", "Melia Azadirachta Seed Oil", ["emollient"], "oil", 0.5, 10, "plant", notes="Mùi rất mạnh."),
+    v13("ing_cocoa_butter", "Bơ ca cao", "Cocoa butter", "Theobroma Cacao Seed Butter", ["butter", "emollient"], "oil", 2, 30, "plant"),
+    v13("ing_mango_butter", "Bơ xoài", "Mango butter", "Mangifera Indica Seed Butter", ["butter", "emollient"], "oil", 1, 20, "plant"),
+    v13("ing_murumuru_butter", "Bơ murumuru", "Murumuru butter", "Astrocaryum Murumuru Seed Butter", ["butter", "emollient"], "oil", 1, 10, "plant"),
+    v13("ing_cupuacu_butter", "Bơ cupuaçu", "Cupuacu butter", "Theobroma Grandiflorum Seed Butter", ["butter", "emollient"], "oil", 1, 15, "plant"),
+    v13("ing_rice_bran_wax", "Sáp cám gạo", "Rice bran wax", "Oryza Sativa Bran Wax", ["wax", "thickener"], "oil", 1, 10, "plant",
+        notes="Thay sáp ong trong công thức thuần chay; đun chảy khoảng 80 °C."),
+    v13("ing_carnauba_wax", "Sáp carnauba", "Carnauba wax", "Copernicia Cerifera Wax", ["wax", "thickener"], "oil", 1, 10, "plant",
+        notes="Sáp cứng, nhiệt nóng chảy khoảng 85 °C; dùng ít hơn sáp ong."),
+    # Ester làm mềm
+    v13("ing_c1215_alkyl_benzoate", "C12-15 alkyl benzoate", "C12-15 alkyl benzoate", "C12-15 Alkyl Benzoate", ["emollient"], "oil", 2, 15, "synthetic"),
+    v13("ing_dicaprylyl_carbonate", "Dicaprylyl carbonate", "Dicaprylyl carbonate", "Dicaprylyl Carbonate", ["emollient"], "oil", 2, 15, "plant_derived_modified"),
+    v13("ing_isopropyl_palmitate", "Isopropyl palmitate", "Isopropyl palmitate", "Isopropyl Palmitate", ["emollient"], "oil", 1, 15, "plant_derived_modified"),
+    v13("ing_cholesterol", "Cholesterol", "Cholesterol", "Cholesterol", ["emollient"], "oil", 0.1, 1, "plant_or_synthetic",
+        notes="Thường phối ceramide và axit béo để phục hồi hàng rào da."),
+    # Giữ ẩm
+    v13("ing_sodium_lactate", "Natri lactat", "Sodium lactate", "Sodium Lactate", ["humectant", "ph_adjuster"], "water", 0.5, 5, "fermented"),
+    v13("ing_trehalose", "Trehalose", "Trehalose", "Trehalose", ["humectant"], "water", 0.5, 5, "fermented"),
+    v13("ing_sorbitol", "Sorbitol", "Sorbitol", "Sorbitol", ["humectant"], "water", 1, 10, "plant_derived_modified"),
+    v13("ing_pentylene_glycol", "Pentylene glycol", "Pentylene glycol", "Pentylene Glycol", ["humectant", "preservative_booster"], "water", 1, 5, "plant_or_synthetic"),
+    v13("ing_sodium_polyglutamate", "Natri polyglutamat (PGA)", "Sodium polyglutamate", "Sodium Polyglutamate", ["humectant"], "water", 0.05, 1, "fermented"),
+    v13("ing_honey", "Mật ong", "Honey", "Honey", ["humectant"], "cool_down", 0.5, 5, "animal",
+        notes="Thêm khi dưới 40 °C; không phù hợp công thức thuần chay."),
+    v13("ing_inulin", "Inulin", "Inulin", "Inulin", ["humectant"], "water", 0.5, 5, "plant"),
+    # Làm đặc, tạo gel
+    v13("ing_cellulose_gum", "Cellulose gum (CMC)", "Cellulose gum", "Cellulose Gum", ["thickener"], "water", 0.3, 2, "plant_derived_modified",
+        notes="Rắc vào nước khi khuấy mạnh, hoặc phân tán trong glycerin trước."),
+    v13("ing_guar_gum", "Gôm guar", "Guar gum", "Cyamopsis Tetragonoloba Gum", ["thickener"], "water", 0.2, 2, "plant"),
+    v13("ing_gellan_gum", "Gôm gellan", "Gellan gum", "Gellan Gum", ["thickener"], "water", 0.1, 1, "fermented",
+        notes="Phân tán vào nước nóng; giữ được hạt lơ lửng."),
+    v13("ing_agar", "Thạch agar", "Agar", "Agar", ["thickener"], "water", 0.2, 2, "plant", notes="Đun sôi trong nước cho tan rồi để nguội đông lại."),
+    v13("ing_bentonite", "Đất sét bentonite", "Bentonite clay", "Bentonite", ["thickener"], "solid", 1, 50, "mineral",
+        notes="Rắc vào nước, để ngậm nước rồi mới khuấy; tránh dụng cụ kim loại phản ứng."),
+    v13("ing_tapioca_starch", "Tinh bột sắn", "Tapioca starch", "Tapioca Starch", ["thickener"], "solid", 1, 10, "plant"),
+    # Nhũ hoá, đồng nhũ hoá, hoà tan
+    v13("ing_glyceryl_stearate_se", "Glyceryl stearate SE (tự nhũ)", "Glyceryl stearate SE", "Glyceryl Stearate SE", ["emulsifier"], "oil", 2, 6, "plant_derived_modified"),
+    v13("ing_pg3_methylglucose_distearate", "Polyglyceryl-3 methylglucose distearate", "Polyglyceryl-3 methylglucose distearate",
+        "Polyglyceryl-3 Methylglucose Distearate", ["emulsifier"], "oil", 2, 4, "plant_derived_modified", notes="Chất nhũ hoá O/W không PEG; đun pha dầu 75–80 °C."),
+    v13("ing_sodium_stearoyl_glutamate", "Sodium stearoyl glutamate", "Sodium stearoyl glutamate", "Sodium Stearoyl Glutamate", ["emulsifier", "co_emulsifier"], "water", 0.3, 2, "plant_derived_modified"),
+    v13("ing_stearyl_alcohol", "Cồn béo stearyl", "Stearyl alcohol", "Stearyl Alcohol", ["co_emulsifier", "thickener"], "oil", 0.5, 5, "plant_derived_modified"),
+    v13("ing_behenyl_alcohol", "Cồn béo behenyl", "Behenyl alcohol", "Behenyl Alcohol", ["co_emulsifier", "thickener"], "oil", 0.5, 5, "plant_derived_modified"),
+    v13("ing_polysorbate80", "Polysorbate 80", "Polysorbate 80", "Polysorbate 80", ["emulsifier"], "water", 0.5, 5, "plant_derived_modified",
+        notes="Chất hoà tan dầu và tinh dầu vào nước; trộn trước với dầu rồi mới cho nước."),
+    v13("ing_polyglyceryl4_caprate", "Polyglyceryl-4 caprate", "Polyglyceryl-4 caprate", "Polyglyceryl-4 Caprate", ["emulsifier"], "water", 0.5, 5, "plant_derived_modified",
+        notes="Chất hoà tan không PEG cho toner, nước hoa hồng có tinh dầu."),
+    # Hoạt động bề mặt
+    v13("ing_sodium_cocoyl_glutamate", "Sodium cocoyl glutamate", "Sodium cocoyl glutamate", "Sodium Cocoyl Glutamate", ["surfactant"], "water", 3, 15, "plant_derived_modified"),
+    v13("ing_sodium_lauroyl_sarcosinate", "Sodium lauroyl sarcosinate", "Sodium lauroyl sarcosinate", "Sodium Lauroyl Sarcosinate", ["surfactant"], "water", 2, 15, "plant_derived_modified"),
+    v13("ing_coco_betaine", "Coco-betaine", "Coco-betaine", "Coco-Betaine", ["surfactant"], "water", 2, 10, "plant_derived_modified"),
+    v13("ing_sodium_cocoamphoacetate", "Sodium cocoamphoacetate", "Sodium cocoamphoacetate", "Sodium Cocoamphoacetate", ["surfactant"], "water", 2, 10, "plant_derived_modified"),
+    v13("ing_slmi", "Sodium lauroyl methyl isethionate", "Sodium lauroyl methyl isethionate", "Sodium Lauroyl Methyl Isethionate", ["surfactant"], "water", 3, 15, "plant_derived_modified"),
+    # Tăng hiệu lực bảo quản, tạo phức, chỉnh pH
+    v13("ing_glda", "GLDA (tetrasodium glutamate diacetate)", "Tetrasodium glutamate diacetate", "Tetrasodium Glutamate Diacetate", ["preservative_booster"], "water", 0.05, 0.2, "plant_derived_modified",
+        notes="Chất tạo phức phân huỷ sinh học, thay EDTA."),
+    v13("ing_sodium_levulinate", "Natri levulinat", "Sodium levulinate", "Sodium Levulinate", ["preservative_booster"], "water", 0.3, 1, "plant_derived_modified",
+        notes="Chỉ hỗ trợ; vẫn cần hệ bảo quản đủ phổ cho sản phẩm có nước."),
+    v13("ing_sodium_anisate", "Natri anisat", "Sodium anisate", "Sodium Anisate", ["preservative_booster"], "water", 0.1, 0.3, "plant_derived_modified",
+        notes="Chỉ hỗ trợ chống nấm; hiệu quả ở pH dưới 5,5."),
+    v13("ing_glyceryl_caprylate", "Glyceryl caprylate", "Glyceryl caprylate", "Glyceryl Caprylate", ["preservative_booster", "emollient"], "oil", 0.3, 1, "plant_derived_modified"),
+    v13("ing_hydroxyacetophenone", "Hydroxyacetophenone", "Hydroxyacetophenone", "Hydroxyacetophenone", ["antioxidant", "preservative_booster"], "water", 0.3, 1, "synthetic"),
+    v13("ing_arginine", "Arginine", "Arginine", "Arginine", ["ph_adjuster", "humectant"], "water", 0.1, 2, "fermented",
+        notes="Kiềm nhẹ, dùng trung hoà carbomer hoặc nâng pH thay xút."),
+    v13("ing_potassium_hydroxide", "Kali hydroxit", "Potassium hydroxide", "Potassium Hydroxide", ["ph_adjuster"], "water", None, None, "mineral",
+        notes="Ăn mòn: pha loãng trước, găng tay và kính bảo hộ."),
+    v13("ing_sodium_citrate", "Natri citrat", "Sodium citrate", "Sodium Citrate", ["ph_adjuster"], "water", 0.1, 1, "fermented",
+        notes="Phối axit citric để làm hệ đệm giữ pH ổn định."),
+    # Chống oxy hoá, hoạt chất
+    v13("ing_tocopheryl_acetate", "Vitamin E acetat", "Tocopheryl acetate", "Tocopheryl Acetate", ["active", "antioxidant"], "oil", 0.1, 2, "plant_or_synthetic",
+        notes="Bền hơn tocopherol nhưng chống ôi dầu kém hơn; thêm khi dưới 60 °C."),
+    v13("ing_ascorbyl_palmitate", "Ascorbyl palmitate", "Ascorbyl palmitate", "Ascorbyl Palmitate", ["antioxidant"], "oil", 0.01, 0.2, "synthetic"),
+    v13("ing_bisabolol", "Bisabolol", "Bisabolol", "Bisabolol", ["active"], "cool_down", 0.1, 1, "plant_or_synthetic"),
+    v13("ing_caffeine", "Caffeine", "Caffeine", "Caffeine", ["active"], "water", 0.5, 3, "synthetic", notes="Hoà trong nước ấm; tan kém ở nồng độ cao."),
+    v13("ing_ceramide_np", "Ceramide NP", "Ceramide NP", "Ceramide NP", ["active"], "oil", 0.05, 1, "fermented",
+        notes="Hoà tan hoàn toàn trong pha dầu nóng rồi mới nhũ hoá, tránh kết tinh."),
+    v13("ing_sodium_ascorbyl_phosphate", "Natri ascorbyl phosphat (SAP)", "Sodium ascorbyl phosphate", "Sodium Ascorbyl Phosphate", ["active", "antioxidant"], "cool_down", 1, 5, "synthetic",
+        notes="Dẫn xuất vitamin C bền; giữ pH khoảng 6–7."),
+    v13("ing_ethyl_ascorbic_acid", "3-O-Ethyl ascorbic acid", "3-O-Ethyl ascorbic acid", "3-O-Ethyl Ascorbic Acid", ["active", "antioxidant"], "cool_down", 0.5, 3, "synthetic"),
+    v13("ing_ascorbyl_glucoside", "Ascorbyl glucoside", "Ascorbyl glucoside", "Ascorbyl Glucoside", ["active", "antioxidant"], "cool_down", 0.5, 2, "synthetic"),
+    v13("ing_mandelic_acid", "Axit mandelic", "Mandelic acid", "Mandelic Acid", ["active", "exfoliant"], "water", 2, 10, "synthetic",
+        notes="AHA phân tử lớn, dịu hơn axit glycolic; chỉnh pH sau cùng và dùng kem chống nắng ban ngày."),
+    v13("ing_ectoin", "Ectoin", "Ectoin", "Ectoin", ["active"], "water", 0.1, 2, "fermented"),
+    v13("ing_bakuchiol", "Bakuchiol", "Bakuchiol", "Bakuchiol", ["active"], "oil", 0.5, 2, "plant"),
+    v13("ing_madecassoside", "Madecassoside (hoạt chất rau má)", "Madecassoside", "Madecassoside", ["active"], "cool_down", 0.05, 0.5, "plant"),
+    v13("ing_zinc_gluconate", "Kẽm gluconat", "Zinc gluconate", "Zinc Gluconate", ["active"], "water", 0.1, 1, "synthetic"),
+    # Chiết xuất, nước cất
+    v13("ing_chamomile_extract", "Chiết xuất cúc La Mã", "Chamomile extract", "Chamomilla Recutita Flower Extract", ["botanical_extract"], "cool_down", 0.1, 3, "plant"),
+    v13("ing_oat_extract", "Chiết xuất yến mạch", "Oat kernel extract", "Avena Sativa Kernel Extract", ["botanical_extract"], "cool_down", 0.5, 3, "plant"),
+    v13("ing_licorice_extract", "Chiết xuất rễ cam thảo", "Licorice root extract", "Glycyrrhiza Inflata Root Extract", ["botanical_extract", "active"], "cool_down", 0.05, 0.5, "plant"),
+    v13("ing_rose_water", "Nước cất hoa hồng", "Rose flower water", "Rosa Damascena Flower Water", ["solvent", "botanical_extract"], "water", 5, 90, "plant",
+        notes="Thay một phần nước; dễ nhiễm khuẩn, vẫn cần chất bảo quản."),
+    v13("ing_aloe_powder", "Bột nha đam cô đặc", "Aloe leaf juice powder", "Aloe Barbadensis Leaf Juice Powder", ["botanical_extract", "humectant"], "water", 0.1, 1, "plant",
+        notes="Bột cô đặc: 0,5% thường tương đương khoảng 100 phần nước nha đam (theo tỉ lệ cô đặc của nhà cung cấp)."),
+]
+ingredients += V13
+ING.update({i["id"]: i for i in V13})
 ORIGIN_V12 = {"ing_sodium_hyaluronate": "fermented", "ing_propanediol": "fermented", "ing_butylene_glycol": "synthetic",
               "ing_sodium_pca": "plant_or_synthetic", "ing_urea": "synthetic", "ing_allantoin": "synthetic", "ing_betaine": "plant",
               "ing_squalane": "plant_derived_modified", "ing_cct": "plant_derived_modified", "ing_ipm": "plant_derived_modified",
@@ -491,6 +611,7 @@ ORIGIN = {"ing_beeswax": "animal", "ing_aqua": "mineral", "ing_citric_acid": "fe
           "ing_decyl_glucoside": "plant_derived_modified", "ing_olivate_blend": "plant_derived_modified",
           "ing_cetearyl_alcohol": "plant_derived_modified", "ing_xanthan": "fermented", "ing_tocopherol": "plant_or_synthetic"}
 ORIGIN.update(ORIGIN_V12)
+ORIGIN.update({i['id']: i.pop('_origin') for i in V13})
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"
