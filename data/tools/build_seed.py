@@ -3607,6 +3607,111 @@ warnings += [
       "Isopentan: cực kỳ dễ cháy; chỉ nạp vào bình áp lực bằng thiết bị chuyên dụng, không pha tại nhà. Không xịt gần lửa, không hít.",
       ['src_opencosmetic_editorial']),
 ]
+# v4.3: talc, vaseline, sáp vi tinh thể, đất sét, MCI, polymer acrylamide, chất bảo quản giải phóng formaldehyde còn lại, peroxid kim loại, oxalat và thioglycolat còn lại (kèm giới hạn, cảnh báo).
+V43 = [
+    v13('ing_talc', 'Talc (bột tan)', 'Talc', 'Talc', ['thickener'], 'solid', 5.0, 90.0, 'mineral', notes='Bột thấm hút, độn. Nền phấn phủ đến khoảng 90%; kem: 1–5%.'),
+    v13('ing_petrolatum', 'Vaseline (petrolatum)', 'Petrolatum', 'Petrolatum', ['emollient'], 'oil', 1.0, 30.0, 'mineral', notes='Vaseline (khoá ẩm). 5–30% trong kem nứt nẻ; đến 100% trong sáp dưỡng.'),
+    v13('ing_argilla', 'Đất sét (argilla)', 'Argilla', 'Argilla', ['thickener'], 'solid', 10.0, 50.0, 'mineral', notes='Đất sét (mặt nạ).'),
+    v13('ing_egg', 'Trứng', 'Egg', 'Egg', ['conditioning'], 'water', 0.5, 5.0, 'animal', notes='Trứng (dưỡng tóc).', allergens=['egg']),
+    v13('ing_oryza_sativa_cera', 'Sáp gạo', 'Oryza sativa cera', 'Oryza Sativa Cera', ['wax'], 'oil', 1.0, 10.0, 'plant', notes='Sáp gạo (tạo cấu trúc).'),
+    v13('ing_hypochlorous_acid', 'Axit hypochlorơ', 'Hypochlorous acid', 'Hypochlorous Acid', ['active'], 'water', 0.005, 0.02, 'synthetic', notes='Axit hypochlorơ (làm sạch, kháng khuẩn). Dung dịch điện hoá pha sẵn; không tự pha.'),
+    v13('ing_methylchloroisothiazolinone', 'Methylchloroisothiazolinone (MCI)', 'Methylchloroisothiazolinone', 'Methylchloroisothiazolinone', ['preservative'], 'cool_down', 0.0005, 0.0015, 'synthetic', notes='Chất bảo quản (hỗn hợp MCI/MI). Chỉ dùng hỗn hợp 3:1 với MI, sản phẩm rửa trôi, tối đa 0,0015% (EU).'),
+    v13('ing_cupressus_sempervirens_leaf_stem_extract', 'Chiết xuất lá và cành bách', 'Cupressus sempervirens leaf/stem extract', 'Cupressus Sempervirens Leaf/Stem Extract', ['botanical_extract'], 'water', 0.1, 3.0, 'plant', notes='Chiết xuất bách: se, dưỡng da. Theo nồng độ chiết xuất của nhà cung cấp. Dẫn xuất thông, bách, linh sam (Phụ lục III/103–123): nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L; bảo quản kín, tránh ánh sáng, nên thêm chất chống oxy hoá.'),
+    v13('ing_sodium_nitrate', 'Natri nitrat', 'Sodium nitrate', 'Sodium Nitrate', ['antioxidant'], 'water', 0.05, 0.3, 'mineral', notes='Chất chống ăn mòn bình xịt.'),
+    v13('ing_magnesium_nitrate', 'Magie nitrat', 'Magnesium nitrate', 'Magnesium Nitrate', ['antioxidant'], 'water', 0.01, 0.1, 'mineral', notes='Chất ổn định trong nguyên liệu isothiazolinone. Thường có sẵn trong nguyên liệu, không thêm riêng.'),
+    v13('ing_acrylamide_ethyltrimonium_chloride_acrylate_ethalkonium_chloride_acrylate_copolymer', 'Copolymer acrylamide cation dưỡng tóc, da', 'Acrylamide/ethyltrimonium chloride acrylate/ethalkonium chloride acrylate copolymer', 'Acrylamide/Ethyltrimonium Chloride Acrylate/Ethalkonium Chloride Acrylate Copolymer', ['conditioning', 'thickener'], 'water', 0.5, 3.0, 'synthetic', notes='Polymer cation dưỡng tóc và da. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu nhà cung cấp chứng nhận.'),
+    v13('ing_acrylamides_dmapa_acrylates_methoxy_peg_methacrylate_copolymer', 'Copolymer acrylamide giữ nếp tóc', 'Acrylamides/DMAPA acrylates/methoxy PEG methacrylate copolymer', 'Acrylamides/DMAPA Acrylates/Methoxy PEG Methacrylate Copolymer', ['conditioning', 'thickener'], 'water', 1.0, 5.0, 'synthetic', notes='Polymer giữ nếp tóc. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu nhà cung cấp chứng nhận.'),
+    v13('ing_aminoethylpropanediol_acrylates_acrylamide_copolymer', 'Copolymer acrylamide giữ nếp tóc (aminoethylpropanediol)', 'Aminoethylpropanediol-acrylates/acrylamide copolymer', 'Aminoethylpropanediol-Acrylates/Acrylamide Copolymer', ['conditioning', 'thickener'], 'water', 1.0, 5.0, 'synthetic', notes='Polymer giữ nếp tóc. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu nhà cung cấp chứng nhận.'),
+    v13('ing_gelatin_lysine_polyacrylamide_hydroxypropyltrimonium_chloride', 'Gelatin/lysine/polyacrylamide cation', 'Gelatin/lysine/polyacrylamide hydroxypropyltrimonium chloride', 'Gelatin/Lysine/Polyacrylamide Hydroxypropyltrimonium Chloride', ['conditioning', 'thickener'], 'water', 0.5, 3.0, 'synthetic', notes='Protein cation dưỡng tóc. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu nhà cung cấp chứng nhận.'),
+    v13('ing_calcium_thioglycolate_hydroxide', 'Canxi thioglycolat hydroxit', 'Calcium thioglycolate hydroxide', 'Calcium Thioglycolate Hydroxide', ['active'], 'water', 2.0, 5.0, 'synthetic', notes="Chất tẩy lông. Phụ lục III/2a: kem tẩy lông tối đa 5% tính theo axit thioglycolic, pH 7–12,7; ghi 'Chứa thioglycolat', tránh mắt."),
+    v13('ing_barium_sulfide', 'Bari sulfua', 'Barium sulfide', 'Barium Sulfide', ['active'], 'water', 1.0, 5.0, 'mineral', notes='Chất tẩy lông. Phụ lục III/23: chỉ kem tẩy lông, tối đa 6% tính theo lưu huỳnh, pH đến 12,7; để xa tầm tay trẻ em, tránh mắt.'),
+    v13('ing_diisobutyl_oxalate', 'Diisobutyl oxalat', 'Diisobutyl oxalate', 'Diisobutyl Oxalate', ['active'], 'water', 0.5, 5.0, 'synthetic', notes='Este oxalat. Phụ lục III/3: chỉ sản phẩm tóc chuyên nghiệp, tối đa 5%.'),
+    v13('ing_dipropyl_oxalate', 'Dipropyl oxalat', 'Dipropyl oxalate', 'Dipropyl Oxalate', ['active'], 'water', 0.5, 5.0, 'synthetic', notes='Este oxalat. Phụ lục III/3: chỉ sản phẩm tóc chuyên nghiệp, tối đa 5%.'),
+    v13('ing_dilithium_oxalate', 'Diliti oxalat', 'Dilithium oxalate', 'Dilithium Oxalate', ['active'], 'water', 0.5, 5.0, 'mineral', notes='Muối oxalat. Phụ lục III/3: chỉ sản phẩm tóc chuyên nghiệp, tối đa 5%.'),
+    v13('ing_calcium_peroxide', 'Canxi peroxid', 'Calcium peroxide', 'Calcium Peroxide', ['active'], 'solid', 0.5, 5.0, 'mineral', notes='Chất oxy hoá rắn, gặp nước giải phóng hydro peroxid. Phụ lục III/12: giới hạn tính theo H2O2 (tóc 12%, da 4%, móng 2%, răng miệng 0,1%).'),
+    v13('ing_magnesium_peroxide', 'Magie peroxid', 'Magnesium peroxide', 'Magnesium Peroxide', ['active'], 'solid', 0.5, 5.0, 'mineral', notes='Chất oxy hoá rắn, gặp nước giải phóng hydro peroxid. Phụ lục III/12: giới hạn tính theo H2O2 (tóc 12%, da 4%, móng 2%, răng miệng 0,1%).'),
+    v13('ing_methenamine', 'Methenamine (hexamethylenetetramine)', 'Methenamine', 'Methenamine', ['preservative'], 'cool_down', 0.05, 0.15, 'synthetic', notes="Chất bảo quản giải phóng formaldehyde. Phụ lục V/30: tối đa 0,15%; ghi 'giải phóng formaldehyde' khi formaldehyde tự do ≥ 0,001%."),
+    v13('ing_5_bromo_5_nitro_1_3_dioxane', '5-Bromo-5-nitro-1,3-dioxane (bronidox)', '5-bromo-5-nitro-1,3-dioxane', '5-Bromo-5-Nitro-1,3-Dioxane', ['preservative'], 'cool_down', 0.05, 0.1, 'synthetic', notes='Chất bảo quản giải phóng formaldehyde. Phụ lục V/20: chỉ sản phẩm rửa trôi, tối đa 0,1%; tránh tạo nitrosamin.'),
+    v13('ing_7_ethylbicyclooxazolidine', '7-Ethylbicyclooxazolidine', '7-ethylbicyclooxazolidine', '7-Ethylbicyclooxazolidine', ['preservative'], 'cool_down', 0.1, 0.3, 'synthetic', notes='Chất bảo quản giải phóng formaldehyde. Phụ lục V/49: tối đa 0,3%; không dùng cho sản phẩm răng miệng hay niêm mạc.'),
+    v13('ing_benzylhemiformal', 'Benzylhemiformal', 'Benzylhemiformal', 'Benzylhemiformal', ['preservative'], 'cool_down', 0.05, 0.15, 'synthetic', notes='Chất bảo quản giải phóng formaldehyde. Phụ lục V/55: chỉ sản phẩm rửa trôi, tối đa 0,15%.'),
+    v13('ing_liquidambar_orientalis_resin_extract', 'Chiết xuất nhựa cây tô hợp (styrax)', 'Liquidambar orientalis resin extract', 'Liquidambar Orientalis Resin Extract', ['botanical_extract', 'fragrance'], 'oil', 0.05, 0.6, 'plant', notes='Nhựa thơm (styrax). Phụ lục III/180: tối đa 0,6%; có thể gây mẫn cảm da.'),
+]
+for _i, _s in zip(V43, [['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_opencosmetic_editorial'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing', 'src_opencosmetic_editorial'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing'], ['src_cosing'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi']]):
+    _i['source_ids'] = _s
+ingredients += V43
+ING.update({i["id"]: i for i in V43})
+warnings += [
+    w("wrn_i_talc", "ingredient", "ing_talc", "warning", "legal",
+      "Talc: phấn rôm cho trẻ dưới 3 tuổi phải ghi 'Để phấn xa mũi và miệng trẻ'. Chỉ dùng loại mỹ phẩm không lẫn amiăng (yêu cầu giấy chứng nhận của nhà cung cấp); tránh hít bột.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_petrolatum", "ingredient", "ing_petrolatum", "warning", "legal",
+      "Vaseline: EU cấm loại chưa rõ quy trình tinh chế (Phụ lục II/904); chỉ dùng loại tinh chế đạt dược điển (USP, Ph. Eur.) có chứng nhận không gây ung thư từ nhà cung cấp.",
+      ['src_cosing']),
+    w("wrn_i_hypochlorous_acid", "ingredient", "ing_hypochlorous_acid", "warning", "handling",
+      "Axit hypochlorơ: dùng dung dịch điện hoá pha sẵn, không tự pha từ thuốc tẩy; kém bền, tránh ánh sáng và kim loại; không trộn với axit hay amoniac.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_methylchloroisothiazolinone", "ingredient", "ing_methylchloroisothiazolinone", "danger", "legal",
+      "MCI: chỉ dùng dạng hỗn hợp MCI/MI 3:1 trong sản phẩm rửa trôi, tối đa 0,0015% hỗn hợp. Chất gây dị ứng tiếp xúc mạnh; không dùng cho sản phẩm lưu trên da.",
+      ['src_eu_annex_v', 'src_asean_annex_vi']),
+    w("wrn_i_cupressus_sempervirens_leaf_stem_extract", "ingredient", "ing_cupressus_sempervirens_leaf_stem_extract", "info", "legal",
+      "Chiết xuất lá, cành bách: nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/123); hỏi nhà cung cấp chứng nhận.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_sodium_nitrate", "ingredient", "ing_sodium_nitrate", "info", "handling",
+      "Natri nitrat: chất oxy hoá; không phối với amin bậc hai, bậc ba.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_magnesium_nitrate", "ingredient", "ing_magnesium_nitrate", "info", "handling",
+      "Magie nitrat: thường có sẵn trong nguyên liệu isothiazolinone; không thêm riêng, không phối với amin.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_calcium_thioglycolate_hydroxide", "ingredient", "ing_calcium_thioglycolate_hydroxide", "warning", "legal",
+      "Canxi thioglycolat hydroxit: chỉ kem tẩy lông, tối đa 5% tính theo axit thioglycolic, pH 7–12,7. Gây mẫn cảm; tránh mắt, ghi 'Chứa thioglycolat'.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_barium_sulfide", "ingredient", "ing_barium_sulfide", "danger", "handling",
+      "Bari sulfua: chỉ kem tẩy lông, tối đa 6% tính theo lưu huỳnh, pH đến 12,7. Kiềm mạnh, gây bỏng; gặp axit giải phóng H2S độc. Để xa tầm tay trẻ em.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_calcium_peroxide", "ingredient", "ing_calcium_peroxide", "warning", "handling",
+      "Canxi peroxid: giải phóng H2O2 khi gặp nước; tóc 12%, da 4%, móng 2%, răng miệng 0,1% tính theo H2O2. Đeo găng, tránh mắt.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_magnesium_peroxide", "ingredient", "ing_magnesium_peroxide", "warning", "handling",
+      "Magie peroxid: giải phóng H2O2 khi gặp nước; tóc 12%, da 4%, móng 2%, răng miệng 0,1% tính theo H2O2. Đeo găng, tránh mắt.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_methenamine", "ingredient", "ing_methenamine", "warning", "legal",
+      "Methenamine: tối đa 0,15%; giải phóng formaldehyde, ghi nhãn khi formaldehyde tự do ≥ 0,001%.",
+      ['src_eu_annex_v', 'src_asean_annex_vi']),
+    w("wrn_i_5_bromo_5_nitro_1_3_dioxane", "ingredient", "ing_5_bromo_5_nitro_1_3_dioxane", "warning", "legal",
+      "5-Bromo-5-nitro-1,3-dioxane: chỉ sản phẩm rửa trôi, tối đa 0,1%; không dùng cùng amin (tạo nitrosamin); giải phóng formaldehyde.",
+      ['src_eu_annex_v', 'src_asean_annex_vi']),
+    w("wrn_i_7_ethylbicyclooxazolidine", "ingredient", "ing_7_ethylbicyclooxazolidine", "warning", "legal",
+      "7-Ethylbicyclooxazolidine: tối đa 0,3%; không dùng cho sản phẩm răng miệng, niêm mạc; giải phóng formaldehyde.",
+      ['src_eu_annex_v', 'src_asean_annex_vi']),
+    w("wrn_i_benzylhemiformal", "ingredient", "ing_benzylhemiformal", "warning", "legal",
+      "Benzylhemiformal: chỉ sản phẩm rửa trôi, tối đa 0,15%; giải phóng formaldehyde.",
+      ['src_eu_annex_v', 'src_asean_annex_vi']),
+    w("wrn_i_liquidambar_orientalis_resin_extract", "ingredient", "ing_liquidambar_orientalis_resin_extract", "warning", "legal",
+      "Nhựa tô hợp (styrax): tối đa 0,6%; có thể gây mẫn cảm da.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_diisobutyl_oxalate", "ingredient", "ing_diisobutyl_oxalate", "warning", "legal",
+      "Diisobutyl oxalat: chỉ sản phẩm tóc chuyên nghiệp, tối đa 5%; ghi 'Chỉ dùng cho chuyên gia'.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_dipropyl_oxalate", "ingredient", "ing_dipropyl_oxalate", "warning", "legal",
+      "Dipropyl oxalat: chỉ sản phẩm tóc chuyên nghiệp, tối đa 5%; ghi 'Chỉ dùng cho chuyên gia'.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_dilithium_oxalate", "ingredient", "ing_dilithium_oxalate", "warning", "legal",
+      "Diliti oxalat: chỉ sản phẩm tóc chuyên nghiệp, tối đa 5%; ghi 'Chỉ dùng cho chuyên gia'.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_acrylamide_ethyltrimonium_chloride_acrylate_ethalkonium_chloride_acrylate_copolymer", "ingredient", "ing_acrylamide_ethyltrimonium_chloride_acrylate_ethalkonium_chloride_acrylate_copolymer", "info", "legal",
+      "Polymer acrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu chứng nhận từ nhà cung cấp.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_acrylamides_dmapa_acrylates_methoxy_peg_methacrylate_copolymer", "ingredient", "ing_acrylamides_dmapa_acrylates_methoxy_peg_methacrylate_copolymer", "info", "legal",
+      "Polymer acrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu chứng nhận từ nhà cung cấp.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_aminoethylpropanediol_acrylates_acrylamide_copolymer", "ingredient", "ing_aminoethylpropanediol_acrylates_acrylamide_copolymer", "info", "legal",
+      "Polymer acrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu chứng nhận từ nhà cung cấp.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+    w("wrn_i_gelatin_lysine_polyacrylamide_hydroxypropyltrimonium_chloride", "ingredient", "ing_gelatin_lysine_polyacrylamide_hydroxypropyltrimonium_chloride", "info", "legal",
+      "Polymer acrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu chứng nhận từ nhà cung cấp.",
+      ['src_eu_annex_iii', 'src_asean_annex_vi']),
+]
+
 
 
 
@@ -4110,6 +4215,32 @@ for jur, src3, pre3 in (("EU", "src_eu_annex_iii", "Annex III"), ("ASEAN", "src_
         _lim("lim_nitromethane" + sfx, "ing_nitromethane", jur, r3("18"), "all", 0.3, src3, cond="Chỉ làm chất chống gỉ.", note=note),
         _lim("lim_methyl_alcohol" + sfx, "ing_methyl_alcohol", jur, r3("52"), "all", 5.0, src3, cond="Chỉ làm chất biến tính; tối đa 5% so với lượng ethanol hoặc isopropanol (không phải so với cả sản phẩm).", note=note),
     ]
+# v4.3: MCI (Phụ lục V/39), methenamine (V/30), bronidox (V/20), 7-ethylbicyclooxazolidine (V/49), benzylhemiformal (V/55), canxi thioglycolat hydroxit (III/2a),
+# bari sulfua (III/23b), oxalat (III/3), canxi và magie peroxid (III/12, tính theo H2O2), nhựa tô hợp (III/180); ASEAN cùng mức.
+for jur, src, pre, src3, pre3 in (("EU", "src_eu_annex_v", "Annex V", "src_eu_annex_iii", "Annex III"),
+                                  ("ASEAN", "src_asean_annex_vi", "Annex VI", "src_asean_annex_vi", "Annex III")):
+    sfx = "" if jur == "EU" else "_asean"
+    note = None if jur == "EU" else ASEAN_NOTE
+    r = (lambda n: pre + "/" + n) if jur == "EU" else (lambda n: pre)
+    r3 = (lambda n: pre3 + "/" + n) if jur == "EU" else (lambda n: pre3)
+    _h2o2 = "Tính theo H2O2 giải phóng. Tóc 12%; da 4%; móng 2%; răng miệng 0,1%."
+    for _id in ("ing_diisobutyl_oxalate", "ing_dipropyl_oxalate", "ing_dilithium_oxalate"):
+        regulatory_limits.append(_lim("lim_" + _id[4:] + sfx, _id, jur, r3("3"), "all", 5.0, src3, cond="Chỉ sản phẩm tóc dùng chuyên nghiệp.", note=note))
+    regulatory_limits += [
+        _lim("lim_methylchloroisothiazolinone" + sfx, "ing_methylchloroisothiazolinone", jur, r("39"), "rinse_off", 0.0015, src,
+             cond="Chỉ hỗn hợp MCI/MI tỉ lệ 3:1, sản phẩm rửa trôi; giới hạn tính cho cả hỗn hợp. Không dùng cùng MI riêng lẻ.", note=note),
+        _lim("lim_methenamine" + sfx, "ing_methenamine", jur, r("30"), "all", 0.15, src, note=note),
+        _lim("lim_5_bromo_5_nitro_1_3_dioxane" + sfx, "ing_5_bromo_5_nitro_1_3_dioxane", jur, r("20"), "rinse_off", 0.1, src, cond="Tránh tạo nitrosamin.", note=note),
+        _lim("lim_7_ethylbicyclooxazolidine" + sfx, "ing_7_ethylbicyclooxazolidine", jur, r("49"), "all", 0.3, src, cond="Không dùng cho sản phẩm răng miệng, niêm mạc.", note=note),
+        _lim("lim_benzylhemiformal" + sfx, "ing_benzylhemiformal", jur, r("55"), "rinse_off", 0.15, src, note=note),
+        _lim("lim_calcium_thioglycolate_hydroxide" + sfx, "ing_calcium_thioglycolate_hydroxide", jur, r3("2a"), "all", 5.0, src3,
+             cond="Tính theo axit thioglycolic (ở đây tính cả muối, an toàn hơn). Kem tẩy lông 5%, pH 7–12,7.", note=note),
+        _lim("lim_barium_sulfide" + sfx, "ing_barium_sulfide", jur, r3("23b"), "all", 6.0, src3, "as_acid", 0.189,
+             cond="Chỉ kem tẩy lông, pH đến 12,7; tính theo lưu huỳnh.", note=note),
+        _lim("lim_calcium_peroxide" + sfx, "ing_calcium_peroxide", jur, r3("12"), "all", 12.0, src3, "as_acid", 0.472, cond=_h2o2, note=note),
+        _lim("lim_magnesium_peroxide" + sfx, "ing_magnesium_peroxide", jur, r3("12"), "all", 12.0, src3, "as_acid", 0.604, cond=_h2o2, note=note),
+        _lim("lim_liquidambar_orientalis_resin_extract" + sfx, "ing_liquidambar_orientalis_resin_extract", jur, r3("180"), "all", 0.6, src3, note=note),
+    ]
 CHECKED_JURISDICTIONS = ("EU", "ASEAN")
 
 ORIGIN = {"ing_beeswax": "animal", "ing_aqua": "mineral", "ing_citric_acid": "fermented",
@@ -4149,6 +4280,7 @@ ORIGIN.update({i['id']: i.pop('_origin') for i in V39})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V40})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V41})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V42})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V43})
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"

@@ -54847,6 +54847,729 @@
       "status": "approved",
       "origin": "synthetic",
       "is_vegan": true
+    },
+    {
+      "id": "ing_talc",
+      "name_vi": "Talc (bột tan)",
+      "name_en": "Talc",
+      "inci_name": "Talc",
+      "is_blend": false,
+      "inci_components": [
+        "Talc"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 90.0
+      },
+      "allergens": [],
+      "notes": "Bột thấm hút, độn. Nền phấn phủ đến khoảng 90%; kem: 1–5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_petrolatum",
+      "name_vi": "Vaseline (petrolatum)",
+      "name_en": "Petrolatum",
+      "inci_name": "Petrolatum",
+      "is_blend": false,
+      "inci_components": [
+        "Petrolatum"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 30.0
+      },
+      "allergens": [],
+      "notes": "Vaseline (khoá ẩm). 5–30% trong kem nứt nẻ; đến 100% trong sáp dưỡng.",
+      "source_ids": [
+        "src_cosing",
+        "src_opencosmetic_editorial"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_argilla",
+      "name_vi": "Đất sét (argilla)",
+      "name_en": "Argilla",
+      "inci_name": "Argilla",
+      "is_blend": false,
+      "inci_components": [
+        "Argilla"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 10.0,
+        "max": 50.0
+      },
+      "allergens": [],
+      "notes": "Đất sét (mặt nạ).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_egg",
+      "name_vi": "Trứng",
+      "name_en": "Egg",
+      "inci_name": "Egg",
+      "is_blend": false,
+      "inci_components": [
+        "Egg"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [
+        "egg"
+      ],
+      "notes": "Trứng (dưỡng tóc).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
+    },
+    {
+      "id": "ing_oryza_sativa_cera",
+      "name_vi": "Sáp gạo",
+      "name_en": "Oryza sativa cera",
+      "inci_name": "Oryza Sativa Cera",
+      "is_blend": false,
+      "inci_components": [
+        "Oryza Sativa Cera"
+      ],
+      "functions": [
+        "wax"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Sáp gạo (tạo cấu trúc).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hypochlorous_acid",
+      "name_vi": "Axit hypochlorơ",
+      "name_en": "Hypochlorous acid",
+      "inci_name": "Hypochlorous Acid",
+      "is_blend": false,
+      "inci_components": [
+        "Hypochlorous Acid"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.005,
+        "max": 0.02
+      },
+      "allergens": [],
+      "notes": "Axit hypochlorơ (làm sạch, kháng khuẩn). Dung dịch điện hoá pha sẵn; không tự pha.",
+      "source_ids": [
+        "src_cosing",
+        "src_opencosmetic_editorial"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_methylchloroisothiazolinone",
+      "name_vi": "Methylchloroisothiazolinone (MCI)",
+      "name_en": "Methylchloroisothiazolinone",
+      "inci_name": "Methylchloroisothiazolinone",
+      "is_blend": false,
+      "inci_components": [
+        "Methylchloroisothiazolinone"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.0005,
+        "max": 0.0015
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản (hỗn hợp MCI/MI). Chỉ dùng hỗn hợp 3:1 với MI, sản phẩm rửa trôi, tối đa 0,0015% (EU).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cupressus_sempervirens_leaf_stem_extract",
+      "name_vi": "Chiết xuất lá và cành bách",
+      "name_en": "Cupressus sempervirens leaf/stem extract",
+      "inci_name": "Cupressus Sempervirens Leaf/Stem Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Cupressus Sempervirens Leaf/Stem Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất bách: se, dưỡng da. Theo nồng độ chiết xuất của nhà cung cấp. Dẫn xuất thông, bách, linh sam (Phụ lục III/103–123): nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L; bảo quản kín, tránh ánh sáng, nên thêm chất chống oxy hoá.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_nitrate",
+      "name_vi": "Natri nitrat",
+      "name_en": "Sodium nitrate",
+      "inci_name": "Sodium Nitrate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Nitrate"
+      ],
+      "functions": [
+        "antioxidant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.3
+      },
+      "allergens": [],
+      "notes": "Chất chống ăn mòn bình xịt.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_magnesium_nitrate",
+      "name_vi": "Magie nitrat",
+      "name_en": "Magnesium nitrate",
+      "inci_name": "Magnesium Nitrate",
+      "is_blend": false,
+      "inci_components": [
+        "Magnesium Nitrate"
+      ],
+      "functions": [
+        "antioxidant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.1
+      },
+      "allergens": [],
+      "notes": "Chất ổn định trong nguyên liệu isothiazolinone. Thường có sẵn trong nguyên liệu, không thêm riêng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_acrylamide_ethyltrimonium_chloride_acrylate_ethalkonium_chloride_acrylate_copolymer",
+      "name_vi": "Copolymer acrylamide cation dưỡng tóc, da",
+      "name_en": "Acrylamide/ethyltrimonium chloride acrylate/ethalkonium chloride acrylate copolymer",
+      "inci_name": "Acrylamide/Ethyltrimonium Chloride Acrylate/Ethalkonium Chloride Acrylate Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Acrylamide/Ethyltrimonium Chloride Acrylate/Ethalkonium Chloride Acrylate Copolymer"
+      ],
+      "functions": [
+        "conditioning",
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polymer cation dưỡng tóc và da. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu nhà cung cấp chứng nhận.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_acrylamides_dmapa_acrylates_methoxy_peg_methacrylate_copolymer",
+      "name_vi": "Copolymer acrylamide giữ nếp tóc",
+      "name_en": "Acrylamides/DMAPA acrylates/methoxy PEG methacrylate copolymer",
+      "inci_name": "Acrylamides/DMAPA Acrylates/Methoxy PEG Methacrylate Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Acrylamides/DMAPA Acrylates/Methoxy PEG Methacrylate Copolymer"
+      ],
+      "functions": [
+        "conditioning",
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Polymer giữ nếp tóc. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu nhà cung cấp chứng nhận.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_aminoethylpropanediol_acrylates_acrylamide_copolymer",
+      "name_vi": "Copolymer acrylamide giữ nếp tóc (aminoethylpropanediol)",
+      "name_en": "Aminoethylpropanediol-acrylates/acrylamide copolymer",
+      "inci_name": "Aminoethylpropanediol-Acrylates/Acrylamide Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Aminoethylpropanediol-Acrylates/Acrylamide Copolymer"
+      ],
+      "functions": [
+        "conditioning",
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Polymer giữ nếp tóc. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu nhà cung cấp chứng nhận.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_gelatin_lysine_polyacrylamide_hydroxypropyltrimonium_chloride",
+      "name_vi": "Gelatin/lysine/polyacrylamide cation",
+      "name_en": "Gelatin/lysine/polyacrylamide hydroxypropyltrimonium chloride",
+      "inci_name": "Gelatin/Lysine/Polyacrylamide Hydroxypropyltrimonium Chloride",
+      "is_blend": false,
+      "inci_components": [
+        "Gelatin/Lysine/Polyacrylamide Hydroxypropyltrimonium Chloride"
+      ],
+      "functions": [
+        "conditioning",
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Protein cation dưỡng tóc. Polyacrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu nhà cung cấp chứng nhận.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_calcium_thioglycolate_hydroxide",
+      "name_vi": "Canxi thioglycolat hydroxit",
+      "name_en": "Calcium thioglycolate hydroxide",
+      "inci_name": "Calcium Thioglycolate Hydroxide",
+      "is_blend": false,
+      "inci_components": [
+        "Calcium Thioglycolate Hydroxide"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 2.0,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất tẩy lông. Phụ lục III/2a: kem tẩy lông tối đa 5% tính theo axit thioglycolic, pH 7–12,7; ghi 'Chứa thioglycolat', tránh mắt.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_barium_sulfide",
+      "name_vi": "Bari sulfua",
+      "name_en": "Barium sulfide",
+      "inci_name": "Barium Sulfide",
+      "is_blend": false,
+      "inci_components": [
+        "Barium Sulfide"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất tẩy lông. Phụ lục III/23: chỉ kem tẩy lông, tối đa 6% tính theo lưu huỳnh, pH đến 12,7; để xa tầm tay trẻ em, tránh mắt.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_diisobutyl_oxalate",
+      "name_vi": "Diisobutyl oxalat",
+      "name_en": "Diisobutyl oxalate",
+      "inci_name": "Diisobutyl Oxalate",
+      "is_blend": false,
+      "inci_components": [
+        "Diisobutyl Oxalate"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Este oxalat. Phụ lục III/3: chỉ sản phẩm tóc chuyên nghiệp, tối đa 5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_dipropyl_oxalate",
+      "name_vi": "Dipropyl oxalat",
+      "name_en": "Dipropyl oxalate",
+      "inci_name": "Dipropyl Oxalate",
+      "is_blend": false,
+      "inci_components": [
+        "Dipropyl Oxalate"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Este oxalat. Phụ lục III/3: chỉ sản phẩm tóc chuyên nghiệp, tối đa 5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_dilithium_oxalate",
+      "name_vi": "Diliti oxalat",
+      "name_en": "Dilithium oxalate",
+      "inci_name": "Dilithium Oxalate",
+      "is_blend": false,
+      "inci_components": [
+        "Dilithium Oxalate"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Muối oxalat. Phụ lục III/3: chỉ sản phẩm tóc chuyên nghiệp, tối đa 5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_calcium_peroxide",
+      "name_vi": "Canxi peroxid",
+      "name_en": "Calcium peroxide",
+      "inci_name": "Calcium Peroxide",
+      "is_blend": false,
+      "inci_components": [
+        "Calcium Peroxide"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất oxy hoá rắn, gặp nước giải phóng hydro peroxid. Phụ lục III/12: giới hạn tính theo H2O2 (tóc 12%, da 4%, móng 2%, răng miệng 0,1%).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_magnesium_peroxide",
+      "name_vi": "Magie peroxid",
+      "name_en": "Magnesium peroxide",
+      "inci_name": "Magnesium Peroxide",
+      "is_blend": false,
+      "inci_components": [
+        "Magnesium Peroxide"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất oxy hoá rắn, gặp nước giải phóng hydro peroxid. Phụ lục III/12: giới hạn tính theo H2O2 (tóc 12%, da 4%, móng 2%, răng miệng 0,1%).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_methenamine",
+      "name_vi": "Methenamine (hexamethylenetetramine)",
+      "name_en": "Methenamine",
+      "inci_name": "Methenamine",
+      "is_blend": false,
+      "inci_components": [
+        "Methenamine"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.15
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản giải phóng formaldehyde. Phụ lục V/30: tối đa 0,15%; ghi 'giải phóng formaldehyde' khi formaldehyde tự do ≥ 0,001%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_5_bromo_5_nitro_1_3_dioxane",
+      "name_vi": "5-Bromo-5-nitro-1,3-dioxane (bronidox)",
+      "name_en": "5-bromo-5-nitro-1,3-dioxane",
+      "inci_name": "5-Bromo-5-Nitro-1,3-Dioxane",
+      "is_blend": false,
+      "inci_components": [
+        "5-Bromo-5-Nitro-1,3-Dioxane"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.1
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản giải phóng formaldehyde. Phụ lục V/20: chỉ sản phẩm rửa trôi, tối đa 0,1%; tránh tạo nitrosamin.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_7_ethylbicyclooxazolidine",
+      "name_vi": "7-Ethylbicyclooxazolidine",
+      "name_en": "7-ethylbicyclooxazolidine",
+      "inci_name": "7-Ethylbicyclooxazolidine",
+      "is_blend": false,
+      "inci_components": [
+        "7-Ethylbicyclooxazolidine"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.3
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản giải phóng formaldehyde. Phụ lục V/49: tối đa 0,3%; không dùng cho sản phẩm răng miệng hay niêm mạc.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_benzylhemiformal",
+      "name_vi": "Benzylhemiformal",
+      "name_en": "Benzylhemiformal",
+      "inci_name": "Benzylhemiformal",
+      "is_blend": false,
+      "inci_components": [
+        "Benzylhemiformal"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.15
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản giải phóng formaldehyde. Phụ lục V/55: chỉ sản phẩm rửa trôi, tối đa 0,15%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_liquidambar_orientalis_resin_extract",
+      "name_vi": "Chiết xuất nhựa cây tô hợp (styrax)",
+      "name_en": "Liquidambar orientalis resin extract",
+      "inci_name": "Liquidambar Orientalis Resin Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Liquidambar Orientalis Resin Extract"
+      ],
+      "functions": [
+        "botanical_extract",
+        "fragrance"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.6
+      },
+      "allergens": [],
+      "notes": "Nhựa thơm (styrax). Phụ lục III/180: tối đa 0,6%; có thể gây mẫn cảm da.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
     }
   ],
   "regulatory_limits": [
@@ -64235,6 +64958,344 @@
       "conditions": "Chỉ làm chất biến tính; tối đa 5% so với lượng ethanol hoặc isopropanol (không phải so với cả sản phẩm).",
       "source_id": "src_asean_annex_vi",
       "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_diisobutyl_oxalate",
+      "ingredient_id": "ing_diisobutyl_oxalate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/3",
+      "product_type": "all",
+      "max_pct": 5.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ sản phẩm tóc dùng chuyên nghiệp.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_dipropyl_oxalate",
+      "ingredient_id": "ing_dipropyl_oxalate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/3",
+      "product_type": "all",
+      "max_pct": 5.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ sản phẩm tóc dùng chuyên nghiệp.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_dilithium_oxalate",
+      "ingredient_id": "ing_dilithium_oxalate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/3",
+      "product_type": "all",
+      "max_pct": 5.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ sản phẩm tóc dùng chuyên nghiệp.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_methylchloroisothiazolinone",
+      "ingredient_id": "ing_methylchloroisothiazolinone",
+      "jurisdiction": "EU",
+      "ref": "Annex V/39",
+      "product_type": "rinse_off",
+      "max_pct": 0.0015,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ hỗn hợp MCI/MI tỉ lệ 3:1, sản phẩm rửa trôi; giới hạn tính cho cả hỗn hợp. Không dùng cùng MI riêng lẻ.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_methenamine",
+      "ingredient_id": "ing_methenamine",
+      "jurisdiction": "EU",
+      "ref": "Annex V/30",
+      "product_type": "all",
+      "max_pct": 0.15,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_5_bromo_5_nitro_1_3_dioxane",
+      "ingredient_id": "ing_5_bromo_5_nitro_1_3_dioxane",
+      "jurisdiction": "EU",
+      "ref": "Annex V/20",
+      "product_type": "rinse_off",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Tránh tạo nitrosamin.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_7_ethylbicyclooxazolidine",
+      "ingredient_id": "ing_7_ethylbicyclooxazolidine",
+      "jurisdiction": "EU",
+      "ref": "Annex V/49",
+      "product_type": "all",
+      "max_pct": 0.3,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Không dùng cho sản phẩm răng miệng, niêm mạc.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_benzylhemiformal",
+      "ingredient_id": "ing_benzylhemiformal",
+      "jurisdiction": "EU",
+      "ref": "Annex V/55",
+      "product_type": "rinse_off",
+      "max_pct": 0.15,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_calcium_thioglycolate_hydroxide",
+      "ingredient_id": "ing_calcium_thioglycolate_hydroxide",
+      "jurisdiction": "EU",
+      "ref": "Annex III/2a",
+      "product_type": "all",
+      "max_pct": 5.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Tính theo axit thioglycolic (ở đây tính cả muối, an toàn hơn). Kem tẩy lông 5%, pH 7–12,7.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_barium_sulfide",
+      "ingredient_id": "ing_barium_sulfide",
+      "jurisdiction": "EU",
+      "ref": "Annex III/23b",
+      "product_type": "all",
+      "max_pct": 6.0,
+      "basis": "as_acid",
+      "acid_factor": 0.189,
+      "conditions": "Chỉ kem tẩy lông, pH đến 12,7; tính theo lưu huỳnh.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_calcium_peroxide",
+      "ingredient_id": "ing_calcium_peroxide",
+      "jurisdiction": "EU",
+      "ref": "Annex III/12",
+      "product_type": "all",
+      "max_pct": 12.0,
+      "basis": "as_acid",
+      "acid_factor": 0.472,
+      "conditions": "Tính theo H2O2 giải phóng. Tóc 12%; da 4%; móng 2%; răng miệng 0,1%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_magnesium_peroxide",
+      "ingredient_id": "ing_magnesium_peroxide",
+      "jurisdiction": "EU",
+      "ref": "Annex III/12",
+      "product_type": "all",
+      "max_pct": 12.0,
+      "basis": "as_acid",
+      "acid_factor": 0.604,
+      "conditions": "Tính theo H2O2 giải phóng. Tóc 12%; da 4%; móng 2%; răng miệng 0,1%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_liquidambar_orientalis_resin_extract",
+      "ingredient_id": "ing_liquidambar_orientalis_resin_extract",
+      "jurisdiction": "EU",
+      "ref": "Annex III/180",
+      "product_type": "all",
+      "max_pct": 0.6,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_diisobutyl_oxalate_asean",
+      "ingredient_id": "ing_diisobutyl_oxalate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "all",
+      "max_pct": 5.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ sản phẩm tóc dùng chuyên nghiệp.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_dipropyl_oxalate_asean",
+      "ingredient_id": "ing_dipropyl_oxalate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "all",
+      "max_pct": 5.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ sản phẩm tóc dùng chuyên nghiệp.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_dilithium_oxalate_asean",
+      "ingredient_id": "ing_dilithium_oxalate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "all",
+      "max_pct": 5.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ sản phẩm tóc dùng chuyên nghiệp.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_methylchloroisothiazolinone_asean",
+      "ingredient_id": "ing_methylchloroisothiazolinone",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "rinse_off",
+      "max_pct": 0.0015,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ hỗn hợp MCI/MI tỉ lệ 3:1, sản phẩm rửa trôi; giới hạn tính cho cả hỗn hợp. Không dùng cùng MI riêng lẻ.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_methenamine_asean",
+      "ingredient_id": "ing_methenamine",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.15,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_5_bromo_5_nitro_1_3_dioxane_asean",
+      "ingredient_id": "ing_5_bromo_5_nitro_1_3_dioxane",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "rinse_off",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Tránh tạo nitrosamin.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_7_ethylbicyclooxazolidine_asean",
+      "ingredient_id": "ing_7_ethylbicyclooxazolidine",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.3,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Không dùng cho sản phẩm răng miệng, niêm mạc.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_benzylhemiformal_asean",
+      "ingredient_id": "ing_benzylhemiformal",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "rinse_off",
+      "max_pct": 0.15,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_calcium_thioglycolate_hydroxide_asean",
+      "ingredient_id": "ing_calcium_thioglycolate_hydroxide",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "all",
+      "max_pct": 5.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Tính theo axit thioglycolic (ở đây tính cả muối, an toàn hơn). Kem tẩy lông 5%, pH 7–12,7.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_barium_sulfide_asean",
+      "ingredient_id": "ing_barium_sulfide",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "all",
+      "max_pct": 6.0,
+      "basis": "as_acid",
+      "acid_factor": 0.189,
+      "conditions": "Chỉ kem tẩy lông, pH đến 12,7; tính theo lưu huỳnh.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_calcium_peroxide_asean",
+      "ingredient_id": "ing_calcium_peroxide",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "all",
+      "max_pct": 12.0,
+      "basis": "as_acid",
+      "acid_factor": 0.472,
+      "conditions": "Tính theo H2O2 giải phóng. Tóc 12%; da 4%; móng 2%; răng miệng 0,1%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_magnesium_peroxide_asean",
+      "ingredient_id": "ing_magnesium_peroxide",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "all",
+      "max_pct": 12.0,
+      "basis": "as_acid",
+      "acid_factor": 0.604,
+      "conditions": "Tính theo H2O2 giải phóng. Tóc 12%; da 4%; móng 2%; răng miệng 0,1%.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_liquidambar_orientalis_resin_extract_asean",
+      "ingredient_id": "ing_liquidambar_orientalis_resin_extract",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex III",
+      "product_type": "all",
+      "max_pct": 0.6,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
     }
   ],
   "equipment": [
@@ -71979,6 +73040,416 @@
       "text_vi": "Isopentan: cực kỳ dễ cháy; chỉ nạp vào bình áp lực bằng thiết bị chuyên dụng, không pha tại nhà. Không xịt gần lửa, không hít.",
       "source_ids": [
         "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_talc",
+      "scope": "ingredient",
+      "target_id": "ing_talc",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Talc: phấn rôm cho trẻ dưới 3 tuổi phải ghi 'Để phấn xa mũi và miệng trẻ'. Chỉ dùng loại mỹ phẩm không lẫn amiăng (yêu cầu giấy chứng nhận của nhà cung cấp); tránh hít bột.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_petrolatum",
+      "scope": "ingredient",
+      "target_id": "ing_petrolatum",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Vaseline: EU cấm loại chưa rõ quy trình tinh chế (Phụ lục II/904); chỉ dùng loại tinh chế đạt dược điển (USP, Ph. Eur.) có chứng nhận không gây ung thư từ nhà cung cấp.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_hypochlorous_acid",
+      "scope": "ingredient",
+      "target_id": "ing_hypochlorous_acid",
+      "severity": "warning",
+      "category": "handling",
+      "text_vi": "Axit hypochlorơ: dùng dung dịch điện hoá pha sẵn, không tự pha từ thuốc tẩy; kém bền, tránh ánh sáng và kim loại; không trộn với axit hay amoniac.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_methylchloroisothiazolinone",
+      "scope": "ingredient",
+      "target_id": "ing_methylchloroisothiazolinone",
+      "severity": "danger",
+      "category": "legal",
+      "text_vi": "MCI: chỉ dùng dạng hỗn hợp MCI/MI 3:1 trong sản phẩm rửa trôi, tối đa 0,0015% hỗn hợp. Chất gây dị ứng tiếp xúc mạnh; không dùng cho sản phẩm lưu trên da.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_cupressus_sempervirens_leaf_stem_extract",
+      "scope": "ingredient",
+      "target_id": "ing_cupressus_sempervirens_leaf_stem_extract",
+      "severity": "info",
+      "category": "legal",
+      "text_vi": "Chiết xuất lá, cành bách: nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/123); hỏi nhà cung cấp chứng nhận.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_sodium_nitrate",
+      "scope": "ingredient",
+      "target_id": "ing_sodium_nitrate",
+      "severity": "info",
+      "category": "handling",
+      "text_vi": "Natri nitrat: chất oxy hoá; không phối với amin bậc hai, bậc ba.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_magnesium_nitrate",
+      "scope": "ingredient",
+      "target_id": "ing_magnesium_nitrate",
+      "severity": "info",
+      "category": "handling",
+      "text_vi": "Magie nitrat: thường có sẵn trong nguyên liệu isothiazolinone; không thêm riêng, không phối với amin.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_calcium_thioglycolate_hydroxide",
+      "scope": "ingredient",
+      "target_id": "ing_calcium_thioglycolate_hydroxide",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Canxi thioglycolat hydroxit: chỉ kem tẩy lông, tối đa 5% tính theo axit thioglycolic, pH 7–12,7. Gây mẫn cảm; tránh mắt, ghi 'Chứa thioglycolat'.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_barium_sulfide",
+      "scope": "ingredient",
+      "target_id": "ing_barium_sulfide",
+      "severity": "danger",
+      "category": "handling",
+      "text_vi": "Bari sulfua: chỉ kem tẩy lông, tối đa 6% tính theo lưu huỳnh, pH đến 12,7. Kiềm mạnh, gây bỏng; gặp axit giải phóng H2S độc. Để xa tầm tay trẻ em.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_calcium_peroxide",
+      "scope": "ingredient",
+      "target_id": "ing_calcium_peroxide",
+      "severity": "warning",
+      "category": "handling",
+      "text_vi": "Canxi peroxid: giải phóng H2O2 khi gặp nước; tóc 12%, da 4%, móng 2%, răng miệng 0,1% tính theo H2O2. Đeo găng, tránh mắt.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_magnesium_peroxide",
+      "scope": "ingredient",
+      "target_id": "ing_magnesium_peroxide",
+      "severity": "warning",
+      "category": "handling",
+      "text_vi": "Magie peroxid: giải phóng H2O2 khi gặp nước; tóc 12%, da 4%, móng 2%, răng miệng 0,1% tính theo H2O2. Đeo găng, tránh mắt.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_methenamine",
+      "scope": "ingredient",
+      "target_id": "ing_methenamine",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Methenamine: tối đa 0,15%; giải phóng formaldehyde, ghi nhãn khi formaldehyde tự do ≥ 0,001%.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_5_bromo_5_nitro_1_3_dioxane",
+      "scope": "ingredient",
+      "target_id": "ing_5_bromo_5_nitro_1_3_dioxane",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "5-Bromo-5-nitro-1,3-dioxane: chỉ sản phẩm rửa trôi, tối đa 0,1%; không dùng cùng amin (tạo nitrosamin); giải phóng formaldehyde.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_7_ethylbicyclooxazolidine",
+      "scope": "ingredient",
+      "target_id": "ing_7_ethylbicyclooxazolidine",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "7-Ethylbicyclooxazolidine: tối đa 0,3%; không dùng cho sản phẩm răng miệng, niêm mạc; giải phóng formaldehyde.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_benzylhemiformal",
+      "scope": "ingredient",
+      "target_id": "ing_benzylhemiformal",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Benzylhemiformal: chỉ sản phẩm rửa trôi, tối đa 0,15%; giải phóng formaldehyde.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_liquidambar_orientalis_resin_extract",
+      "scope": "ingredient",
+      "target_id": "ing_liquidambar_orientalis_resin_extract",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Nhựa tô hợp (styrax): tối đa 0,6%; có thể gây mẫn cảm da.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_diisobutyl_oxalate",
+      "scope": "ingredient",
+      "target_id": "ing_diisobutyl_oxalate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Diisobutyl oxalat: chỉ sản phẩm tóc chuyên nghiệp, tối đa 5%; ghi 'Chỉ dùng cho chuyên gia'.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_dipropyl_oxalate",
+      "scope": "ingredient",
+      "target_id": "ing_dipropyl_oxalate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Dipropyl oxalat: chỉ sản phẩm tóc chuyên nghiệp, tối đa 5%; ghi 'Chỉ dùng cho chuyên gia'.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_dilithium_oxalate",
+      "scope": "ingredient",
+      "target_id": "ing_dilithium_oxalate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Diliti oxalat: chỉ sản phẩm tóc chuyên nghiệp, tối đa 5%; ghi 'Chỉ dùng cho chuyên gia'.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_acrylamide_ethyltrimonium_chloride_acrylate_ethalkonium_chloride_acrylate_copolymer",
+      "scope": "ingredient",
+      "target_id": "ing_acrylamide_ethyltrimonium_chloride_acrylate_ethalkonium_chloride_acrylate_copolymer",
+      "severity": "info",
+      "category": "legal",
+      "text_vi": "Polymer acrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu chứng nhận từ nhà cung cấp.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_acrylamides_dmapa_acrylates_methoxy_peg_methacrylate_copolymer",
+      "scope": "ingredient",
+      "target_id": "ing_acrylamides_dmapa_acrylates_methoxy_peg_methacrylate_copolymer",
+      "severity": "info",
+      "category": "legal",
+      "text_vi": "Polymer acrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu chứng nhận từ nhà cung cấp.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_aminoethylpropanediol_acrylates_acrylamide_copolymer",
+      "scope": "ingredient",
+      "target_id": "ing_aminoethylpropanediol_acrylates_acrylamide_copolymer",
+      "severity": "info",
+      "category": "legal",
+      "text_vi": "Polymer acrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu chứng nhận từ nhà cung cấp.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_gelatin_lysine_polyacrylamide_hydroxypropyltrimonium_chloride",
+      "scope": "ingredient",
+      "target_id": "ing_gelatin_lysine_polyacrylamide_hydroxypropyltrimonium_chloride",
+      "severity": "info",
+      "category": "legal",
+      "text_vi": "Polymer acrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu chứng nhận từ nhà cung cấp.",
+      "source_ids": [
+        "src_eu_annex_iii",
+        "src_asean_annex_vi"
       ],
       "status": "pending_review",
       "created_by": "usr_editorial",
