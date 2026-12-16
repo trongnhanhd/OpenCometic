@@ -57,6 +57,10 @@
 - `catalog/inci_catalog.csv`: thêm 15 chất phổ biến tiếp theo (Open Beauty Facts), thứ hạng 2758–2772; tổng 2772 (1756 popular).
 - `catalog/catalog_guides.csv`: thêm 71 hướng dẫn (tổng 1998): muối kẽm tan theo Phụ lục III/24 (sửa đổi (EU) 2026/909, tối đa 1% tính theo Zn), kẽm phenolsulfonat (III/25), nhôm zirconi chống mồ hôi (III/50), flo amin cho răng miệng, amoniac (III/4), amit DEA/DIPA, chiết xuất và nước cất thông/bách/linh sam (chỉ số peroxide dưới 10 mmol/L), cùng chiết xuất, nước cất thực vật và chất phổ biến còn lại. Bỏ qua chất có tên trong Phụ lục II (borat, zirconi dioxit, copolymer styrene/acrylat natri), hương liệu, chất màu, thuốc nhuộm tóc.
 
+## v2.10.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm 55 nguyên liệu (tổng 691). Gồm chất hoà tan tinh dầu (PEG-60 dầu thầu dầu hydro hoá, polysorbate 85, polyglyceryl-4 laurat), chất nhũ hoá họ PEG và ceteareth/steareth, chất làm đặc cho hệ tạo bọt (PEG-150 distearat, PEG-120 methyl glucose dioleat, cocamide MEA), polymer dưỡng và giữ nếp tóc (polyquaternium-37, polyquaternium-11, PVP), PVA cho mặt nạ lột, cồn ethanol và cồn biến tính, dầu bay hơi (isododecane, C13-14 isoparaffin), bột độn và thấm hút (silica ngậm nước, cellulose, dextrin, đất tảo cát, bột tơ tằm), chất hoạt động bề mặt dịu và một số hoạt chất (beta-sitosterol, canxi pantothenat, GABA).
+- Chỉ chọn chất không có tên trong Phụ lục II–VI của EU. Hướng dẫn dùng chuyển từ `catalog/catalog_guides.csv` (còn 1395) sang thư viện. Migration `20261220600000_ingredient_library_v30.sql`.
+
 ## v2.9.0 – 2026-12-16
 - Thư viện nguyên liệu: thêm 16 nguyên liệu có giới hạn pháp lý hoặc cảnh báo dị ứng (tổng 636): cetrimonium clorua và behentrimonium clorua (Phụ lục III/286–287), natri salicylat, propylparaben, o-cymen-5-ol, ethyl lauroyl arginat HCl (Phụ lục V), piroctone olamine và climbazole chống gàu, tinh dầu bạc hà lục, bách, linh sam Siberia, thông Scotland (Phụ lục III, chỉ số peroxide), tuyết tùng Virginia, hoa hồng trăm cánh, hạt cà rốt, dầu ngâm calendula.
 - 24 giới hạn mới (EU + ASEAN) và 15 cảnh báo (quản trị viên đã duyệt trong migration). Migration `20261220500000_ingredient_library_v29.sql`.

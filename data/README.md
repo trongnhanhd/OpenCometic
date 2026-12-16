@@ -6,7 +6,7 @@
 - `tools/build_seed.py`: sinh lại JSON/CSV và kiểm tra tổng 100%, chất bảo quản, pH, giới hạn pháp lý.
   Chạy: `python3 tools/build_seed.py <thư-mục-đầu-ra> schema/` (cần `pip install jsonschema`)
 
-Trạng thái (v2.9.0): 8 công thức, 636 nguyên liệu, 56 cảnh báo, 15 tag; giới hạn pháp lý EU, ASEAN và Hàn Quốc. Có JSON Schema trong `schema/`. Tất cả công thức và cảnh báo đang ở trạng thái `pending_review`, chờ quản trị viên duyệt.
+Trạng thái (v2.10.0): 8 công thức, 691 nguyên liệu, 56 cảnh báo, 15 tag; giới hạn pháp lý EU, ASEAN và Hàn Quốc. Có JSON Schema trong `schema/`. Tất cả công thức và cảnh báo đang ở trạng thái `pending_review`, chờ quản trị viên duyệt.
 Giấy phép dữ liệu đề xuất: CC BY-SA 4.0.
 
 `catalog/inci_catalog.csv`: danh mục 1000 tên INCI xuất hiện nhiều nhất trên nhãn mỹ phẩm (cùng dữ liệu với bảng `inci_catalog`).
@@ -20,7 +20,7 @@ của Quy định (EC) 1223/2009, tách từ bản xuất CosIng cập nhật 13
 chỉ điền khi văn bản có đúng một con số. Phần dạng sản phẩm, điều kiện và cảnh báo giữ nguyên tiếng Anh. Nguồn: CosIng, Ủy ban châu Âu
 (tái sử dụng có ghi nguồn).
 
-`catalog/catalog_guides.csv`: hướng dẫn dùng biên tập cho 1450 chất trong danh mục (chất đã vào thư viện dùng hướng dẫn của thư viện) (vai trò, khoảng dùng phổ biến, pH, cách thêm, cần tránh), CC BY-SA 4.0. Khoảng dùng là mức thường gặp trong công thức và tài liệu nhà cung cấp, đã đối chiếu mức tối đa EU; cần kiểm tra TDS của nguyên liệu cụ thể.
+`catalog/catalog_guides.csv`: hướng dẫn dùng biên tập cho 1395 chất trong danh mục (chất đã vào thư viện dùng hướng dẫn của thư viện) (vai trò, khoảng dùng phổ biến, pH, cách thêm, cần tránh), CC BY-SA 4.0. Khoảng dùng là mức thường gặp trong công thức và tài liệu nhà cung cấp, đã đối chiếu mức tối đa EU; cần kiểm tra TDS của nguyên liệu cụ thể.
 
 **Lưu ý:** công thức là khung phổ thông do nhóm biên tập soạn, chưa qua kiểm nghiệm vi sinh hay độ ổn định.
 Giới hạn chất bảo quản đã đối chiếu EU 1223/2009 Annex V và ASEAN Annex VI rev.12 (2012). Nên kiểm tra bản sửa đổi ASEAN mới nhất trước khi duyệt.
