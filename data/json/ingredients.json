@@ -83319,5 +83319,1423 @@
     "status": "approved",
     "origin": "synthetic",
     "is_vegan": true
+  },
+  {
+    "id": "ing_chaenomeles_sinensis_fruit_extract",
+    "name_vi": "Chiết xuất quả mộc qua",
+    "name_en": "Chinese quince fruit extract",
+    "inci_name": "Chaenomeles Sinensis Fruit Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Chaenomeles Sinensis Fruit Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất se khít lỗ chân lông. Giàu polyphenol, axit hữu cơ. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_citrus_unshiu_peel_extract",
+    "name_vi": "Chiết xuất vỏ quýt Jeju (trần bì)",
+    "name_en": "Satsuma mandarin peel extract",
+    "inci_name": "Citrus Unshiu Peel Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Citrus Unshiu Peel Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất làm sáng, chống oxy hoá. Giàu hesperidin, vitamin C; phổ biến trong mỹ phẩm Hàn Quốc. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_rosa_multiflora_fruit_extract",
+    "name_vi": "Chiết xuất quả tầm xuân",
+    "name_en": "Multiflora rose fruit extract",
+    "inci_name": "Rosa Multiflora Fruit Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Rosa Multiflora Fruit Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất chống viêm. Dùng trong mỹ phẩm Nhật Bản. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sophora_japonica_flower_extract",
+    "name_vi": "Chiết xuất hoa hoè",
+    "name_en": "Japanese pagoda tree flower extract",
+    "inci_name": "Sophora Japonica Flower Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Sophora Japonica Flower Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất bền thành mạch. Rất giàu rutin, quercetin. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_angelica_acutiloba_root_extract",
+    "name_vi": "Chiết xuất rễ đương quy Nhật",
+    "name_en": "Japanese angelica root extract",
+    "inci_name": "Angelica Acutiloba Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Angelica Acutiloba Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất tăng tuần hoàn, dưỡng tóc. Dùng trong mỹ phẩm Nhật Bản. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_angelica_dahurica_root_extract",
+    "name_vi": "Chiết xuất rễ bạch chỉ",
+    "name_en": "Dahurian angelica root extract",
+    "inci_name": "Angelica Dahurica Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Angelica Dahurica Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất làm sáng da (Đông y). Chứa furocoumarin (imperatorin) gây nhạy cảm ánh sáng. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_atractylodes_macrocephala_root_extract",
+    "name_vi": "Chiết xuất bạch truật",
+    "name_en": "Atractylodes root extract",
+    "inci_name": "Atractylodes Macrocephala Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Atractylodes Macrocephala Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất làm sáng, chống viêm. Có trong bài thuốc \"thất bạch\" làm trắng da Đông y. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_poria_cocos_sclerotium_extract",
+    "name_vi": "Chiết xuất phục linh",
+    "name_en": "Poria mushroom extract",
+    "inci_name": "Poria Cocos Sclerotium Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Poria Cocos Sclerotium Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất dưỡng ẩm, làm sáng. Polysaccharid từ nấm; có trong bài \"thất bạch\". Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "fermented",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_rehmannia_glutinosa_root_extract",
+    "name_vi": "Chiết xuất sinh địa",
+    "name_en": "Rehmannia root extract",
+    "inci_name": "Rehmannia Glutinosa Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Rehmannia Glutinosa Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất dưỡng ẩm, chống lão hoá. Chứa catalpol. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cnidium_officinale_root_extract",
+    "name_vi": "Chiết xuất xuyên khung",
+    "name_en": "Cnidium root extract",
+    "inci_name": "Cnidium Officinale Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Cnidium Officinale Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất tăng tuần hoàn, dưỡng tóc. Dùng trong dầu gội thảo dược Hàn Quốc. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_dioscorea_villosa_root_extract",
+    "name_vi": "Chiết xuất củ khoai mỡ dại (wild yam)",
+    "name_en": "Wild yam root extract",
+    "inci_name": "Dioscorea Villosa Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Dioscorea Villosa Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất làm dịu. Chứa diosgenin; cơ thể không tự chuyển diosgenin thành progesterone. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_schisandra_chinensis_fruit_extract",
+    "name_vi": "Chiết xuất quả ngũ vị tử",
+    "name_en": "Schisandra fruit extract",
+    "inci_name": "Schisandra Chinensis Fruit Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Schisandra Chinensis Fruit Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất chống oxy hoá. Chứa lignan (schisandrin). Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cornus_officinalis_fruit_extract",
+    "name_vi": "Chiết xuất quả sơn thù du",
+    "name_en": "Cornelian cherry fruit extract",
+    "inci_name": "Cornus Officinalis Fruit Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Cornus Officinalis Fruit Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất chống oxy hoá. Chứa loganin, axit ursolic. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_prunus_mume_fruit_extract",
+    "name_vi": "Chiết xuất quả mơ Nhật (ô mai)",
+    "name_en": "Japanese apricot fruit extract",
+    "inci_name": "Prunus Mume Fruit Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Prunus Mume Fruit Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất axit hữu cơ, làm sạch. Giàu axit citric, malic. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sasa_quelpaertensis_leaf_extract",
+    "name_vi": "Chiết xuất lá tre Jeju",
+    "name_en": "Jeju bamboo leaf extract",
+    "inci_name": "Sasa Quelpaertensis Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Sasa Quelpaertensis Leaf Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất làm dịu, chống oxy hoá.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hovenia_dulcis_fruit_extract",
+    "name_vi": "Chiết xuất quả khúng khéng (chỉ cụ)",
+    "name_en": "Japanese raisin tree fruit extract",
+    "inci_name": "Hovenia Dulcis Fruit Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Hovenia Dulcis Fruit Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất chống oxy hoá. Chứa dihydromyricetin. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_bletilla_striata_root_extract",
+    "name_vi": "Chiết xuất bạch cập",
+    "name_en": "Bletilla root extract",
+    "inci_name": "Bletilla Striata Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Bletilla Striata Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất giàu polysaccharid, làm lành. Chất nhầy tạo màng giữ ẩm. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_polygonatum_officinale_rhizome_root_extract",
+    "name_vi": "Chiết xuất ngọc trúc",
+    "name_en": "Solomon's seal rhizome extract",
+    "inci_name": "Polygonatum Officinale Rhizome/Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Polygonatum Officinale Rhizome/Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất dưỡng ẩm.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_phellodendron_amurense_bark_extract",
+    "name_vi": "Chiết xuất vỏ hoàng bá",
+    "name_en": "Amur cork tree bark extract",
+    "inci_name": "Phellodendron Amurense Bark Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Phellodendron Amurense Bark Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất kháng khuẩn, chống viêm. Chứa berberin (màu vàng). Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_lithospermum_erythrorhizon_root_extract",
+    "name_vi": "Chiết xuất rễ tử thảo",
+    "name_en": "Purple gromwell root extract",
+    "inci_name": "Lithospermum Erythrorhizon Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Lithospermum Erythrorhizon Root Extract"
+    ],
+    "functions": [
+      "botanical_extract",
+      "colorant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất làm lành, tạo màu tím đỏ. Chứa shikonin; dùng truyền thống trong cao \"shiunko\" Nhật. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_rheum_palmatum_root_extract",
+    "name_vi": "Chiết xuất đại hoàng",
+    "name_en": "Rhubarb root extract",
+    "inci_name": "Rheum Palmatum Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Rheum Palmatum Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất kháng khuẩn. Chứa anthraquinon (emodin, rhein). Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sanguisorba_officinalis_root_extract",
+    "name_vi": "Chiết xuất rễ địa du",
+    "name_en": "Great burnet root extract",
+    "inci_name": "Sanguisorba Officinalis Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Sanguisorba Officinalis Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất se da, chống viêm. Giàu tanin. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_agrimonia_eupatoria_extract",
+    "name_vi": "Chiết xuất long nha thảo (agrimony)",
+    "name_en": "Agrimony extract",
+    "inci_name": "Agrimonia Eupatoria Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Agrimonia Eupatoria Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất se da.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_chrysanthemum_indicum_flower_extract",
+    "name_vi": "Chiết xuất cúc hoa vàng",
+    "name_en": "Indian chrysanthemum flower extract",
+    "inci_name": "Chrysanthemum Indicum Flower Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Chrysanthemum Indicum Flower Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [
+      "asteraceae"
+    ],
+    "notes": "Chiết xuất làm dịu, chống viêm. Họ Cúc. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_chrysanthemum_morifolium_flower_extract",
+    "name_vi": "Chiết xuất hoa cúc (cúc trà)",
+    "name_en": "Florist's chrysanthemum flower extract",
+    "inci_name": "Chrysanthemum Morifolium Flower Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Chrysanthemum Morifolium Flower Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [
+      "asteraceae"
+    ],
+    "notes": "Chiết xuất làm dịu. Họ Cúc. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hibiscus_syriacus_flower_extract",
+    "name_vi": "Chiết xuất hoa dâm bụt Hàn (mugunghwa)",
+    "name_en": "Rose of Sharon flower extract",
+    "inci_name": "Hibiscus Syriacus Flower Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Hibiscus Syriacus Flower Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất dưỡng ẩm.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_camellia_japonica_flower_extract",
+    "name_vi": "Chiết xuất hoa trà Nhật",
+    "name_en": "Camellia flower extract",
+    "inci_name": "Camellia Japonica Flower Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Camellia Japonica Flower Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất chống oxy hoá, dưỡng ẩm.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_paeonia_lactiflora_flower_extract",
+    "name_vi": "Chiết xuất hoa thược dược trắng",
+    "name_en": "White peony flower extract",
+    "inci_name": "Paeonia Lactiflora Flower Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Paeonia Lactiflora Flower Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất làm sáng.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_rosa_rugosa_flower_extract",
+    "name_vi": "Chiết xuất hoa hồng mai khôi",
+    "name_en": "Rugosa rose flower extract",
+    "inci_name": "Rosa Rugosa Flower Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Rosa Rugosa Flower Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất chống oxy hoá.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_prunus_persica_flower_extract",
+    "name_vi": "Chiết xuất hoa đào",
+    "name_en": "Peach blossom extract",
+    "inci_name": "Prunus Persica Flower Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Prunus Persica Flower Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất làm sáng, dưỡng ẩm.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_camellia_sinensis_flower_extract",
+    "name_vi": "Chiết xuất hoa trà",
+    "name_en": "Tea flower extract",
+    "inci_name": "Camellia Sinensis Flower Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Camellia Sinensis Flower Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất chống oxy hoá.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_artemisia_capillaris_extract",
+    "name_vi": "Chiết xuất nhân trần",
+    "name_en": "Capillary wormwood extract",
+    "inci_name": "Artemisia Capillaris Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Artemisia Capillaris Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [
+      "asteraceae"
+    ],
+    "notes": "Chiết xuất làm dịu da mụn. Họ Cúc. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_densiflora_leaf_extract",
+    "name_vi": "Chiết xuất lá thông đỏ Hàn",
+    "name_en": "Korean red pine needle extract",
+    "inci_name": "Pinus Densiflora Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Densiflora Leaf Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất chống oxy hoá, kháng khuẩn.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_panax_ginseng_berry_extract",
+    "name_vi": "Chiết xuất quả nhân sâm",
+    "name_en": "Ginseng berry extract",
+    "inci_name": "Panax Ginseng Berry Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Panax Ginseng Berry Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất chống lão hoá. Giàu ginsenosid Re. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_opuntia_coccinellifera_fruit_extract",
+    "name_vi": "Chiết xuất quả xương rồng Jeju",
+    "name_en": "Jeju cactus fruit extract",
+    "inci_name": "Opuntia Coccinellifera Fruit Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Opuntia Coccinellifera Fruit Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất dưỡng ẩm, chống oxy hoá.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_dendrobium_nobile_stem_extract",
+    "name_vi": "Chiết xuất thạch hộc",
+    "name_en": "Dendrobium orchid stem extract",
+    "inci_name": "Dendrobium Nobile Stem Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Dendrobium Nobile Stem Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất dưỡng ẩm. Polysaccharid từ lan. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_physalis_angulata_extract",
+    "name_vi": "Chiết xuất cây tầm bóp",
+    "name_en": "Cutleaf groundcherry extract",
+    "inci_name": "Physalis Angulata Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Physalis Angulata Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất làm dịu da nhạy cảm. Chứa physalin. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_lupinus_albus_seed_extract",
+    "name_vi": "Chiết xuất hạt đậu lupin",
+    "name_en": "White lupin seed extract",
+    "inci_name": "Lupinus Albus Seed Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Lupinus Albus Seed Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [
+      "lupin"
+    ],
+    "notes": "Chiết xuất săn chắc. Người dị ứng lạc có thể dị ứng chéo với lupin. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_oryza_sativa_extract",
+    "name_vi": "Chiết xuất gạo",
+    "name_en": "Rice extract",
+    "inci_name": "Oryza Sativa Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Oryza Sativa Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất làm sáng, dưỡng ẩm. Giàu axit ferulic, gamma-oryzanol. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_bambusa_vulgaris_water",
+    "name_vi": "Nước tre",
+    "name_en": "Bamboo water",
+    "inci_name": "Bambusa Vulgaris Water",
+    "is_blend": false,
+    "inci_components": [
+      "Bambusa Vulgaris Water"
+    ],
+    "functions": [
+      "solvent",
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 5.0,
+      "max": 50.0
+    },
+    "allergens": [],
+    "notes": "Nhựa tre thay một phần nước. Giàu silica, khoáng; dễ nhiễm khuẩn, cần hệ bảo quản.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_euglena_gracilis_polysaccharide",
+    "name_vi": "Polysaccharid tảo euglena",
+    "name_en": "Euglena polysaccharide",
+    "inci_name": "Euglena Gracilis Polysaccharide",
+    "is_blend": false,
+    "inci_components": [
+      "Euglena Gracilis Polysaccharide"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Beta-glucan từ vi tảo, dưỡng ẩm. Chứa paramylon. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "fermented",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_dunaliella_salina_extract",
+    "name_vi": "Chiết xuất vi tảo dunaliella",
+    "name_en": "Dunaliella extract",
+    "inci_name": "Dunaliella Salina Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Dunaliella Salina Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất giàu beta-carotene. Màu cam. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_laminaria_japonica_extract",
+    "name_vi": "Chiết xuất tảo bẹ kombu",
+    "name_en": "Kombu extract",
+    "inci_name": "Laminaria Japonica Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Laminaria Japonica Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất tảo giữ ẩm. Giàu alginat, fucoidan, iod. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ecklonia_cava_extract",
+    "name_vi": "Chiết xuất tảo nâu Ecklonia",
+    "name_en": "Ecklonia cava extract",
+    "inci_name": "Ecklonia Cava Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Ecklonia Cava Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất chống oxy hoá. Giàu phlorotannin (dieckol). Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hizikia_fusiforme_extract",
+    "name_vi": "Chiết xuất tảo hijiki",
+    "name_en": "Hijiki extract",
+    "inci_name": "Hizikia Fusiforme Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Hizikia Fusiforme Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất dưỡng tóc. Dùng trong dầu gội Nhật Bản. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_codium_tomentosum_extract",
+    "name_vi": "Chiết xuất tảo lông nhung",
+    "name_en": "Codium extract",
+    "inci_name": "Codium Tomentosum Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Codium Tomentosum Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất giữ ẩm.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_enteromorpha_compressa_extract",
+    "name_vi": "Chiết xuất tảo xanh enteromorpha",
+    "name_en": "Enteromorpha extract",
+    "inci_name": "Enteromorpha Compressa Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Enteromorpha Compressa Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất dưỡng ẩm.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_porphyridium_cruentum_extract",
+    "name_vi": "Chiết xuất vi tảo đỏ porphyridium",
+    "name_en": "Porphyridium extract",
+    "inci_name": "Porphyridium Cruentum Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Porphyridium Cruentum Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Polysaccharid sulfat giữ ẩm, làm dịu.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_gelidium_cartilagineum_extract",
+    "name_vi": "Chiết xuất tảo thạch",
+    "name_en": "Gelidium extract",
+    "inci_name": "Gelidium Cartilagineum Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Gelidium Cartilagineum Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất tảo giữ ẩm. Nguồn agar. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_corallina_officinalis_extract",
+    "name_vi": "Chiết xuất tảo đỏ san hô",
+    "name_en": "Coral weed extract",
+    "inci_name": "Corallina Officinalis Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Corallina Officinalis Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất giàu khoáng.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_caulerpa_lentillifera_extract",
+    "name_vi": "Chiết xuất rong nho",
+    "name_en": "Sea grape extract",
+    "inci_name": "Caulerpa Lentillifera Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Caulerpa Lentillifera Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất giữ ẩm, giàu khoáng. Rong nho phổ biến ở miền Trung Việt Nam. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sodium_dna",
+    "name_vi": "Natri DNA (PDRN)",
+    "name_en": "Sodium DNA",
+    "inci_name": "Sodium DNA",
+    "is_blend": false,
+    "inci_components": [
+      "Sodium DNA"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "fish"
+    ],
+    "notes": "Hoạt chất phục hồi da (PDRN). Thường chiết từ tinh hoàn cá hồi; nổi tiếng trong mỹ phẩm Hàn Quốc. Dạng bôi có bằng chứng hạn chế hơn dạng tiêm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "animal",
+    "is_vegan": false
+  },
+  {
+    "id": "ing_guaiazulene",
+    "name_vi": "Guaiazulen",
+    "name_en": "Guaiazulene",
+    "inci_name": "Guaiazulene",
+    "is_blend": false,
+    "inci_components": [
+      "Guaiazulene"
+    ],
+    "functions": [
+      "active",
+      "colorant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.1
+    },
+    "allergens": [],
+    "notes": "Hoạt chất làm dịu màu xanh. Tạo màu xanh lam; dùng trong toner làm dịu, kem giảm đỏ.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_or_synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_spongilla_lacustris_powder",
+    "name_vi": "Bột gai bọt biển nước ngọt (spicule)",
+    "name_en": "Spongilla spicule powder",
+    "inci_name": "Spongilla Lacustris Powder",
+    "is_blend": false,
+    "inci_components": [
+      "Spongilla Lacustris Powder"
+    ],
+    "functions": [
+      "exfoliant",
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Gai siêu nhỏ tạo vi tổn thương, tăng hấp thu. Gai silica siêu nhỏ cắm vào lớp sừng; dùng cách quãng.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "animal",
+    "is_vegan": false
   }
 ]

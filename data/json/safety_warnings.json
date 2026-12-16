@@ -10920,5 +10920,90 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_angelica_dahurica_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_angelica_dahurica_root_extract",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Chiết xuất bạch chỉ chứa furocoumarin (imperatorin, isoimperatorin) gây nhạy cảm ánh sáng; dùng lượng thấp, ưu tiên sản phẩm ban đêm hoặc rửa trôi, kèm chống nắng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_spongilla_lacustris_powder",
+    "scope": "ingredient",
+    "target_id": "ing_spongilla_lacustris_powder",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Spicule (gai bọt biển): tạo vi tổn thương gây châm chích, đỏ, bong; không dùng cho da nhạy cảm, đang viêm, quanh mắt; không kết hợp retinoid, AHA mạnh; dùng cách quãng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sodium_dna",
+    "scope": "ingredient",
+    "target_id": "ing_sodium_dna",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "PDRN (natri DNA) thường chiết từ cá hồi; người dị ứng cá nên thận trọng. Hiệu quả dạng bôi kém hơn nhiều so với dạng tiêm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_dioscorea_villosa_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_dioscorea_villosa_root_extract",
+    "severity": "info",
+    "category": "misconception",
+    "text_vi": "Wild yam chứa diosgenin nhưng da và cơ thể không tự chuyển nó thành progesterone; kem “progesterone tự nhiên” từ wild yam không có tác dụng nội tiết.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_lupinus_albus_seed_extract",
+    "scope": "ingredient",
+    "target_id": "ing_lupinus_albus_seed_extract",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "Lupin là chất gây dị ứng thực phẩm ở EU; người dị ứng lạc có thể dị ứng chéo.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
