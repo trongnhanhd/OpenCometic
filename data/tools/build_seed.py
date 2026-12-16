@@ -5834,6 +5834,79 @@ warnings += [
       "Saffron là gia vị đắt nhất, thường bị làm giả hoặc pha trộn; yêu cầu nhà cung cấp cung cấp chứng nhận hàm lượng crocin.",
       ['src_opencosmetic_editorial']),
 ]
+# v6.4: hoạt chất tinh khiết (polyphenol, flavonoid, carotenoid, triterpen), dẫn xuất vitamin, peptide, lipid hàng rào da, este và chất nhũ hoá còn thiếu (kèm cảnh báo).
+V64 = [
+    v13('ing_hesperidin', 'Hesperidin', 'Hesperidin', 'Hesperidin', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Flavonoid bền thành mạch. Từ vỏ cam; tan rất kém, thường dùng dạng methyl chalcon hoặc glucosid.'),
+    v13('ing_diosmin', 'Diosmin', 'Diosmin', 'Diosmin', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant_derived_modified', notes='Flavonoid giảm bọng, quầng thâm. Dùng trong kem mắt, kem chân.'),
+    v13('ing_naringenin', 'Naringenin', 'Naringenin', 'Naringenin', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Flavonoid chống viêm. Từ bưởi.'),
+    v13('ing_luteolin', 'Luteolin', 'Luteolin', 'Luteolin', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Flavonoid chống viêm, chống oxy hoá.'),
+    v13('ing_kaempferol', 'Kaempferol', 'Kaempferol', 'Kaempferol', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Flavonoid chống oxy hoá.'),
+    v13('ing_equol', 'Equol', 'Equol', 'Equol', ['active', 'antioxidant'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Isoflavone chống lão hoá. Chất chuyển hoá của daidzein (đậu nành); phytoestrogen.'),
+    v13('ing_pterostilbene', 'Pterostilben', 'Pterostilbene', 'Pterostilbene', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'synthetic', notes='Stilben chống oxy hoá, bền hơn resveratrol. Từ việt quất.'),
+    v13('ing_piceatannol', 'Piceatannol', 'Piceatannol', 'Piceatannol', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Stilben làm sáng, chống oxy hoá. Từ hạt chanh dây.'),
+    v13('ing_polydatin', 'Polydatin', 'Polydatin', 'Polydatin', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Glucosid của resveratrol. Tan trong nước tốt hơn resveratrol.'),
+    v13('ing_phloretin', 'Phloretin', 'Phloretin', 'Phloretin', ['active', 'antioxidant'], 'cool_down', 0.5, 2.0, 'plant', notes='Polyphenol chống oxy hoá, phối với vitamin C. Từ vỏ táo; thường phối với vitamin C, ferulic.'),
+    v13('ing_chlorogenic_acid', 'Axit chlorogenic', 'Chlorogenic acid', 'Chlorogenic Acid', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Polyphenol chống oxy hoá. Có nhiều trong cà phê xanh.'),
+    v13('ing_caffeic_acid', 'Axit caffeic', 'Caffeic acid', 'Caffeic Acid', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Axit phenolic chống oxy hoá.'),
+    v13('ing_gallic_acid', 'Axit gallic', 'Gallic acid', 'Gallic Acid', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Axit phenolic se da, chống oxy hoá. Dễ oxy hoá chuyển nâu.'),
+    v13('ing_rosmarinic_acid', 'Axit rosmarinic', 'Rosmarinic acid', 'Rosmarinic Acid', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Polyphenol chống viêm, chống oxy hoá. Từ hương thảo, tía tô.'),
+    v13('ing_carnosic_acid', 'Axit carnosic', 'Carnosic acid', 'Carnosic Acid', ['antioxidant'], 'oil', 0.02, 0.2, 'plant', notes='Chất chống oxy hoá tan trong dầu. Thành phần chính của chiết xuất hương thảo chống ôi dầu.'),
+    v13('ing_hydroxytyrosol', 'Hydroxytyrosol', 'Hydroxytyrosol', 'Hydroxytyrosol', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Polyphenol chống oxy hoá rất mạnh. Từ ô liu.'),
+    v13('ing_oleuropein', 'Oleuropein', 'Oleuropein', 'Oleuropein', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Polyphenol chống oxy hoá. Từ lá ô liu.'),
+    v13('ing_epigallocatechin_gallate', 'Epigallocatechin gallat (EGCG)', 'Epigallocatechin gallate', 'Epigallocatechin Gallate', ['active', 'antioxidant'], 'cool_down', 0.1, 2.0, 'plant', notes='Catechin trà xanh chống oxy hoá, kiềm dầu. Rất dễ oxy hoá chuyển nâu; bảo quản kín, tránh sáng.'),
+    v13('ing_lutein', 'Lutein', 'Lutein', 'Lutein', ['active', 'antioxidant'], 'oil', 0.01, 0.5, 'plant', notes='Carotenoid chống ánh sáng xanh. Màu vàng cam.'),
+    v13('ing_zeaxanthin', 'Zeaxanthin', 'Zeaxanthin', 'Zeaxanthin', ['active', 'antioxidant'], 'oil', 0.01, 0.5, 'plant', notes='Carotenoid chống oxy hoá. Màu vàng cam.'),
+    v13('ing_fucoxanthin', 'Fucoxanthin', 'Fucoxanthin', 'Fucoxanthin', ['active', 'antioxidant'], 'oil', 0.01, 0.5, 'plant', notes='Carotenoid từ tảo nâu, chống oxy hoá. Màu cam.'),
+    v13('ing_pyrroloquinoline_quinone', 'Pyrroloquinolin quinon (PQQ)', 'Pyrroloquinoline quinone', 'Pyrroloquinoline Quinone', ['active', 'antioxidant'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Chất chống oxy hoá hỗ trợ ty thể. Màu đỏ nâu.'),
+    v13('ing_spermidine', 'Spermidin', 'Spermidine', 'Spermidine', ['active'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Polyamin kích thích tự thực (autophagy). Mới trong mỹ phẩm chống lão hoá.'),
+    v13('ing_ursolic_acid', 'Axit ursolic', 'Ursolic acid', 'Ursolic Acid', ['active'], 'oil', 0.1, 1.0, 'plant', notes='Triterpen chống viêm, hỗ trợ collagen. Từ vỏ táo, hương thảo.'),
+    v13('ing_betulinic_acid', 'Axit betulinic', 'Betulinic acid', 'Betulinic Acid', ['active'], 'oil', 0.1, 1.0, 'plant', notes='Triterpen chống viêm. Từ vỏ bạch dương.'),
+    v13('ing_betulin', 'Betulin', 'Betulin', 'Betulin', ['active', 'thickener'], 'oil', 0.5, 5.0, 'plant', notes='Triterpen làm lành, tạo gel dầu. Từ vỏ bạch dương; tạo oleogel.'),
+    v13('ing_capsaicin', 'Capsaicin', 'Capsaicin', 'Capsaicin', ['active'], 'oil', 0.001, 0.025, 'plant_or_synthetic', notes='Hoạt chất làm nóng, giảm đau. Từ ớt; rất cay.'),
+    v13('ing_tocopheryl_phosphate', 'Tocopheryl phosphat', 'Tocopheryl phosphate', 'Tocopheryl Phosphate', ['active', 'antioxidant'], 'cool_down', 0.1, 2.0, 'synthetic', notes='Vitamin E tan trong nước.'),
+    v13('ing_aminopropyl_ascorbyl_phosphate', 'Aminopropyl ascorbyl phosphat', 'Aminopropyl ascorbyl phosphate', 'Aminopropyl Ascorbyl Phosphate', ['active', 'antioxidant'], 'cool_down', 0.5, 5.0, 'synthetic', notes='Dẫn xuất vitamin C bền, tan trong nước.'),
+    v13('ing_pyridoxine_hcl', 'Pyridoxin HCl (vitamin B6)', 'Pyridoxine HCl', 'Pyridoxine HCl', ['active'], 'cool_down', 0.1, 1.0, 'synthetic', notes='Vitamin B6 hỗ trợ da dầu. Dùng trong dầu gội, sản phẩm da dầu.'),
+    v13('ing_pyridoxine_dipalmitate', 'Pyridoxin dipalmitat', 'Pyridoxine dipalmitate', 'Pyridoxine Dipalmitate', ['active'], 'oil', 0.1, 1.0, 'synthetic', notes='Vitamin B6 tan trong dầu.'),
+    v13('ing_nicotinamide_mononucleotide', 'Nicotinamid mononucleotid (NMN)', 'Nicotinamide mononucleotide', 'Nicotinamide Mononucleotide', ['active'], 'cool_down', 0.1, 2.0, 'synthetic', notes='Tiền chất NAD+ chống lão hoá. Bằng chứng khi bôi ngoài da còn hạn chế.'),
+    v13('ing_hexapeptide_10', 'Hexapeptide-10 (Serilesine)', 'Hexapeptide-10', 'Hexapeptide-10', ['active'], 'cool_down', 0.001, 0.01, 'synthetic', notes='Peptide săn chắc.'),
+    v13('ing_oligopeptide_68', 'Oligopeptide-68', 'Oligopeptide-68', 'Oligopeptide-68', ['active'], 'cool_down', 0.001, 0.01, 'synthetic', notes='Peptide làm sáng da.'),
+    v13('ing_copper_lysinate_prolinate', 'Đồng lysinat/prolinat', 'Copper lysinate/prolinate', 'Copper Lysinate/Prolinate', ['active'], 'cool_down', 0.05, 0.5, 'synthetic', notes='Phức đồng hỗ trợ collagen. Có màu xanh.'),
+    v13('ing_dimethoxytolyl_propylresorcinol', 'Dimethoxytolyl propylresorcinol (UP302)', 'Dimethoxytolyl propylresorcinol', 'Dimethoxytolyl Propylresorcinol', ['active'], 'cool_down', 0.05, 0.5, 'synthetic', notes='Chất làm sáng ức chế tyrosinase.'),
+    v13('ing_acetyl_zingerone', 'Acetyl zingeron', 'Acetyl zingerone', 'Acetyl Zingerone', ['active', 'antioxidant'], 'cool_down', 0.5, 1.0, 'synthetic', notes='Chất chống oxy hoá bền ánh sáng. Từ gừng.'),
+    v13('ing_hydroxyphenyl_propamidobenzoic_acid', 'Hydroxyphenyl propamidobenzoic acid', 'Hydroxyphenyl propamidobenzoic acid', 'Hydroxyphenyl Propamidobenzoic Acid', ['active'], 'cool_down', 0.01, 0.1, 'synthetic', notes='Hoạt chất giảm ngứa, làm dịu. Mô phỏng avenanthramid của yến mạch.'),
+    v13('ing_dihydroavenanthramide_d', 'Dihydroavenanthramid D', 'Dihydroavenanthramide D', 'Dihydroavenanthramide D', ['active'], 'cool_down', 0.001, 0.01, 'synthetic', notes='Hoạt chất giảm ngứa, chống viêm.'),
+    v13('ing_palmitamide_mea', 'Palmitamid MEA (PEA)', 'Palmitamide MEA', 'Palmitamide MEA', ['active', 'emollient'], 'oil', 0.1, 1.0, 'synthetic', notes='Lipid giảm ngứa, làm dịu. Dùng cho da khô, chàm.'),
+    v13('ing_hydroxypropyl_bispalmitamide_mea', 'Hydroxypropyl bispalmitamid MEA', 'Hydroxypropyl bispalmitamide MEA', 'Hydroxypropyl Bispalmitamide Mea', ['active', 'emollient'], 'oil', 0.1, 2.0, 'synthetic', notes='Ceramide giả (pseudo-ceramide).'),
+    v13('ing_ceramide_as', 'Ceramide AS', 'Ceramide AS', 'Ceramide AS', ['active', 'emollient'], 'oil', 0.01, 0.5, 'synthetic', notes='Ceramide hàng rào da.'),
+    v13('ing_sphinganine', 'Sphinganin', 'Sphinganine', 'Sphinganine', ['active'], 'oil', 0.01, 0.2, 'synthetic', notes='Tiền chất ceramide, kháng khuẩn.'),
+    v13('ing_magnesium_lactate', 'Magie lactat', 'Magnesium lactate', 'Magnesium Lactate', ['humectant'], 'cool_down', 0.1, 1.0, 'synthetic', notes='Muối khoáng giữ ẩm.'),
+    v13('ing_manganese_gluconate', 'Mangan gluconat', 'Manganese gluconate', 'Manganese Gluconate', ['active'], 'cool_down', 0.1, 1.0, 'synthetic', notes='Muối khoáng hỗ trợ chống oxy hoá.'),
+    v13('ing_palmitoleic_acid', 'Axit palmitoleic', 'Palmitoleic acid', 'Palmitoleic Acid', ['emollient', 'active'], 'oil', 0.5, 5.0, 'plant_derived_modified', notes='Axit béo omega-7. Có trong dầu hắc mai biển, mắc ca.'),
+    v13('ing_hemisqualane', 'Hemisqualan', 'Hemisqualane', 'Hemisqualane', ['emollient'], 'oil', 1.0, 30.0, 'plant_derived_modified', notes='Dầu rất nhẹ, bay hơi (thay silicone vòng). Từ mía lên men.'),
+    v13('ing_oleyl_oleate', 'Oleyl oleat', 'Oleyl oleate', 'Oleyl Oleate', ['emollient'], 'oil', 1.0, 10.0, 'plant_derived_modified', notes='Este lỏng giống sáp jojoba.'),
+    v13('ing_erucyl_oleate', 'Erucyl oleat', 'Erucyl oleate', 'Erucyl Oleate', ['emollient'], 'oil', 1.0, 10.0, 'plant_derived_modified', notes='Este giống dầu jojoba.'),
+    v13('ing_methyl_glucose_dioleate', 'Methyl glucose dioleat', 'Methyl glucose dioleate', 'Methyl Glucose Dioleate', ['emulsifier'], 'oil', 1.0, 5.0, 'plant_derived_modified', notes='Chất nhũ hoá N/D từ đường.'),
+    v13('ing_polyglyceryl_5_oleate', 'Polyglyceryl-5 oleat', 'Polyglyceryl-5 oleate', 'Polyglyceryl-5 Oleate', ['emulsifier'], 'oil', 1.0, 5.0, 'plant_derived_modified', notes='Chất nhũ hoá, hoà tan không PEG.'),
+]
+for _i, _s in zip(V64, [['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing']]):
+    _i['source_ids'] = _s
+ingredients += V64
+ING.update({i["id"]: i for i in V64})
+warnings += [
+    w("wrn_i_capsaicin", "ingredient", "ing_capsaicin", "danger", "handling",
+      "Capsaicin tinh khiết gây bỏng rát dữ dội; đeo găng, khẩu trang khi cân; giữ dưới 0,025% trong sản phẩm; không dùng cho mặt, niêm mạc, trẻ em.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_epigallocatechin_gallate", "ingredient", "ing_epigallocatechin_gallate", "info", "storage",
+      "EGCG rất dễ oxy hoá làm sản phẩm chuyển nâu; dùng bao bì kín khí, tránh sáng, pH dưới 5.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_nicotinamide_mononucleotide", "ingredient", "ing_nicotinamide_mononucleotide", "info", "misconception",
+      "NMN được quảng cáo chống lão hoá khi uống; bằng chứng tác dụng khi bôi ngoài da còn rất hạn chế.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_equol", "ingredient", "ing_equol", "info", "usage",
+      "Equol là phytoestrogen; thận trọng với sản phẩm cho phụ nữ mang thai, người có bệnh liên quan nội tiết.",
+      ['src_opencosmetic_editorial']),
+]
+
 
 
 
@@ -6549,6 +6622,7 @@ ORIGIN.update({i['id']: i.pop('_origin') for i in V60})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V61})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V62})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V63})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V64})
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"

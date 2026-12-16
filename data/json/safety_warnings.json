@@ -11141,5 +11141,73 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_capsaicin",
+    "scope": "ingredient",
+    "target_id": "ing_capsaicin",
+    "severity": "danger",
+    "category": "handling",
+    "text_vi": "Capsaicin tinh khiết gây bỏng rát dữ dội; đeo găng, khẩu trang khi cân; giữ dưới 0,025% trong sản phẩm; không dùng cho mặt, niêm mạc, trẻ em.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_epigallocatechin_gallate",
+    "scope": "ingredient",
+    "target_id": "ing_epigallocatechin_gallate",
+    "severity": "info",
+    "category": "storage",
+    "text_vi": "EGCG rất dễ oxy hoá làm sản phẩm chuyển nâu; dùng bao bì kín khí, tránh sáng, pH dưới 5.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_nicotinamide_mononucleotide",
+    "scope": "ingredient",
+    "target_id": "ing_nicotinamide_mononucleotide",
+    "severity": "info",
+    "category": "misconception",
+    "text_vi": "NMN được quảng cáo chống lão hoá khi uống; bằng chứng tác dụng khi bôi ngoài da còn rất hạn chế.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_equol",
+    "scope": "ingredient",
+    "target_id": "ing_equol",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Equol là phytoestrogen; thận trọng với sản phẩm cho phụ nữ mang thai, người có bệnh liên quan nội tiết.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
