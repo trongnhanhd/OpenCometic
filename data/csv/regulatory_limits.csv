@@ -107,3 +107,79 @@ lim_retinyl_acetate,ing_retinyl_acetate,EU,Annex III (Reg. 2024/996),all,0.3,as_
 lim_kojic_acid,ing_kojic_acid,EU,Annex III (Reg. 2024/996),all,1.0,as_is,1.0,"Chỉ sản phẩm bôi mặt, tay.",src_eu_2024_996,
 lim_genistein,ing_genistein,EU,Annex III (Reg. 2024/996),all,0.007,as_is,1.0,,src_eu_2024_996,
 lim_daidzein,ing_daidzein,EU,Annex III (Reg. 2024/996),all,0.02,as_is,1.0,,src_eu_2024_996,
+lim_sodium_paraben,ing_sodium_paraben,EU,Annex V/12,all,0.4,as_acid,0.863,"Một chất; tổng các paraben 0,8% (tính theo axit).",src_eu_annex_v,
+lim_potassium_paraben,ing_potassium_paraben,EU,Annex V/12,all,0.4,as_acid,0.784,"Một chất; tổng các paraben 0,8% (tính theo axit).",src_eu_annex_v,
+lim_calcium_paraben,ing_calcium_paraben,EU,Annex V/12,all,0.4,as_acid,0.879,"Một chất; tổng các paraben 0,8% (tính theo axit).",src_eu_annex_v,
+lim_potassium_methylparaben,ing_potassium_methylparaben,EU,Annex V/12,all,0.4,as_acid,0.726,"Một chất; tổng các paraben 0,8% (tính theo axit).",src_eu_annex_v,
+lim_sodium_ethylparaben,ing_sodium_ethylparaben,EU,Annex V/12,all,0.4,as_acid,0.734,"Một chất; tổng các paraben 0,8% (tính theo axit).",src_eu_annex_v,
+lim_potassium_ethylparaben,ing_potassium_ethylparaben,EU,Annex V/12,all,0.4,as_acid,0.676,"Một chất; tổng các paraben 0,8% (tính theo axit).",src_eu_annex_v,
+lim_sodium_propylparaben,ing_sodium_propylparaben,EU,Annex V/12a,all,0.14,as_acid,0.683,"Cộng với propyl-, butylparaben và muối; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",src_eu_annex_v,
+lim_potassium_propylparaben,ing_potassium_propylparaben,EU,Annex V/12a,all,0.14,as_acid,0.633,"Cộng với propyl-, butylparaben và muối; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",src_eu_annex_v,
+lim_sodium_butylparaben,ing_sodium_butylparaben,EU,Annex V/12a,all,0.14,as_acid,0.639,"Cộng với propyl-, butylparaben và muối; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",src_eu_annex_v,
+lim_potassium_butylparaben,ing_potassium_butylparaben,EU,Annex V/12a,all,0.14,as_acid,0.595,"Cộng với propyl-, butylparaben và muối; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",src_eu_annex_v,
+lim_propionic_acid,ing_propionic_acid,EU,Annex V/2,all,2.0,as_is,1.0,,src_eu_annex_v,
+lim_sodium_propionate,ing_sodium_propionate,EU,Annex V/2,all,2.0,as_acid,0.771,,src_eu_annex_v,
+lim_potassium_propionate,ing_potassium_propionate,EU,Annex V/2,all,2.0,as_acid,0.66,,src_eu_annex_v,
+lim_ammonium_propionate,ing_ammonium_propionate,EU,Annex V/2,all,2.0,as_acid,0.813,,src_eu_annex_v,
+lim_magnesium_propionate,ing_magnesium_propionate,EU,Annex V/2,all,2.0,as_acid,0.869,,src_eu_annex_v,
+lim_sodium_sorbate,ing_sodium_sorbate,EU,Annex V/4,all,0.6,as_acid,0.836,,src_eu_annex_v,
+lim_undecylenic_acid,ing_undecylenic_acid,EU,Annex V/18,all,0.2,as_is,1.0,,src_eu_annex_v,
+lim_sodium_undecylenate,ing_sodium_undecylenate,EU,Annex V/18,all,0.2,as_acid,0.893,,src_eu_annex_v,
+lim_potassium_undecylenate,ing_potassium_undecylenate,EU,Annex V/18,all,0.2,as_acid,0.829,,src_eu_annex_v,
+lim_calcium_undecylenate,ing_calcium_undecylenate,EU,Annex V/18,all,0.2,as_acid,0.906,,src_eu_annex_v,
+lim_sodium_formate,ing_sodium_formate,EU,Annex V/5,all,0.5,as_acid,0.677,Tính theo axit formic.,src_eu_annex_v,
+lim_potassium_salicylate,ing_potassium_salicylate,EU,Annex V/3,all,0.5,as_acid,0.784,"Không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.",src_eu_annex_v,
+lim_magnesium_salicylate,ing_magnesium_salicylate,EU,Annex V/3,all,0.5,as_acid,0.925,"Không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.",src_eu_annex_v,
+lim_calcium_salicylate,ing_calcium_salicylate,EU,Annex V/3,all,0.5,as_acid,0.879,"Không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.",src_eu_annex_v,
+lim_calcium_benzoate_leave,ing_calcium_benzoate,EU,Annex V/1a,leave_on,0.5,as_acid,0.865,Cộng dồn với các benzoat khác.,src_eu_annex_v,
+lim_ammonium_benzoate_leave,ing_ammonium_benzoate,EU,Annex V/1a,leave_on,0.5,as_acid,0.878,Cộng dồn với các benzoat khác.,src_eu_annex_v,
+lim_magnesium_benzoate_leave,ing_magnesium_benzoate,EU,Annex V/1a,leave_on,0.5,as_acid,0.916,Cộng dồn với các benzoat khác.,src_eu_annex_v,
+lim_calcium_benzoate_rinse,ing_calcium_benzoate,EU,Annex V/1a,rinse_off,2.5,as_acid,0.865,Cộng dồn với các benzoat khác.,src_eu_annex_v,
+lim_ammonium_benzoate_rinse,ing_ammonium_benzoate,EU,Annex V/1a,rinse_off,2.5,as_acid,0.878,Cộng dồn với các benzoat khác.,src_eu_annex_v,
+lim_magnesium_benzoate_rinse,ing_magnesium_benzoate,EU,Annex V/1a,rinse_off,2.5,as_acid,0.916,Cộng dồn với các benzoat khác.,src_eu_annex_v,
+lim_chloroxylenol,ing_chloroxylenol,EU,Annex V/39,all,0.5,as_is,1.0,,src_eu_annex_v,
+lim_hexamidine_diisethionate,ing_hexamidine_diisethionate,EU,Annex V/47,all,0.1,as_acid,0.569,Tính theo hexamidine.,src_eu_annex_v,
+lim_phenoxyisopropanol,ing_phenoxyisopropanol,EU,Annex V/43,rinse_off,1.0,as_is,1.0,Chỉ sản phẩm rửa trôi.,src_eu_annex_v,
+lim_sodium_sulfite,ing_sodium_sulfite,EU,Annex V/9,all,0.2,as_acid,0.508,Tính theo SO2 tự do.,src_eu_annex_v,
+lim_potassium_metabisulfite,ing_potassium_metabisulfite,EU,Annex V/9,all,0.2,as_acid,0.576,Tính theo SO2 tự do.,src_eu_annex_v,
+lim_sodium_paraben_asean,ing_sodium_paraben,ASEAN,Annex VI,all,0.4,as_acid,0.863,"Một chất; tổng các paraben 0,8% (tính theo axit).",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_potassium_paraben_asean,ing_potassium_paraben,ASEAN,Annex VI,all,0.4,as_acid,0.784,"Một chất; tổng các paraben 0,8% (tính theo axit).",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_calcium_paraben_asean,ing_calcium_paraben,ASEAN,Annex VI,all,0.4,as_acid,0.879,"Một chất; tổng các paraben 0,8% (tính theo axit).",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_potassium_methylparaben_asean,ing_potassium_methylparaben,ASEAN,Annex VI,all,0.4,as_acid,0.726,"Một chất; tổng các paraben 0,8% (tính theo axit).",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_sodium_ethylparaben_asean,ing_sodium_ethylparaben,ASEAN,Annex VI,all,0.4,as_acid,0.734,"Một chất; tổng các paraben 0,8% (tính theo axit).",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_potassium_ethylparaben_asean,ing_potassium_ethylparaben,ASEAN,Annex VI,all,0.4,as_acid,0.676,"Một chất; tổng các paraben 0,8% (tính theo axit).",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_sodium_propylparaben_asean,ing_sodium_propylparaben,ASEAN,Annex VI,all,0.14,as_acid,0.683,"Cộng với propyl-, butylparaben và muối; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_potassium_propylparaben_asean,ing_potassium_propylparaben,ASEAN,Annex VI,all,0.14,as_acid,0.633,"Cộng với propyl-, butylparaben và muối; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_sodium_butylparaben_asean,ing_sodium_butylparaben,ASEAN,Annex VI,all,0.14,as_acid,0.639,"Cộng với propyl-, butylparaben và muối; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_potassium_butylparaben_asean,ing_potassium_butylparaben,ASEAN,Annex VI,all,0.14,as_acid,0.595,"Cộng với propyl-, butylparaben và muối; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_propionic_acid_asean,ing_propionic_acid,ASEAN,Annex VI,all,2.0,as_is,1.0,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_sodium_propionate_asean,ing_sodium_propionate,ASEAN,Annex VI,all,2.0,as_acid,0.771,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_potassium_propionate_asean,ing_potassium_propionate,ASEAN,Annex VI,all,2.0,as_acid,0.66,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_ammonium_propionate_asean,ing_ammonium_propionate,ASEAN,Annex VI,all,2.0,as_acid,0.813,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_magnesium_propionate_asean,ing_magnesium_propionate,ASEAN,Annex VI,all,2.0,as_acid,0.869,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_sodium_sorbate_asean,ing_sodium_sorbate,ASEAN,Annex VI,all,0.6,as_acid,0.836,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_undecylenic_acid_asean,ing_undecylenic_acid,ASEAN,Annex VI,all,0.2,as_is,1.0,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_sodium_undecylenate_asean,ing_sodium_undecylenate,ASEAN,Annex VI,all,0.2,as_acid,0.893,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_potassium_undecylenate_asean,ing_potassium_undecylenate,ASEAN,Annex VI,all,0.2,as_acid,0.829,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_calcium_undecylenate_asean,ing_calcium_undecylenate,ASEAN,Annex VI,all,0.2,as_acid,0.906,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_sodium_formate_asean,ing_sodium_formate,ASEAN,Annex VI,all,0.5,as_acid,0.677,Tính theo axit formic.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_potassium_salicylate_asean,ing_potassium_salicylate,ASEAN,Annex VI,all,0.5,as_acid,0.784,"Không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_magnesium_salicylate_asean,ing_magnesium_salicylate,ASEAN,Annex VI,all,0.5,as_acid,0.925,"Không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_calcium_salicylate_asean,ing_calcium_salicylate,ASEAN,Annex VI,all,0.5,as_acid,0.879,"Không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_calcium_benzoate_leave_asean,ing_calcium_benzoate,ASEAN,Annex VI,leave_on,0.5,as_acid,0.865,Cộng dồn với các benzoat khác.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_ammonium_benzoate_leave_asean,ing_ammonium_benzoate,ASEAN,Annex VI,leave_on,0.5,as_acid,0.878,Cộng dồn với các benzoat khác.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_magnesium_benzoate_leave_asean,ing_magnesium_benzoate,ASEAN,Annex VI,leave_on,0.5,as_acid,0.916,Cộng dồn với các benzoat khác.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_calcium_benzoate_rinse_asean,ing_calcium_benzoate,ASEAN,Annex VI,rinse_off,2.5,as_acid,0.865,Cộng dồn với các benzoat khác.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_ammonium_benzoate_rinse_asean,ing_ammonium_benzoate,ASEAN,Annex VI,rinse_off,2.5,as_acid,0.878,Cộng dồn với các benzoat khác.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_magnesium_benzoate_rinse_asean,ing_magnesium_benzoate,ASEAN,Annex VI,rinse_off,2.5,as_acid,0.916,Cộng dồn với các benzoat khác.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_chloroxylenol_asean,ing_chloroxylenol,ASEAN,Annex VI,all,0.5,as_is,1.0,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_hexamidine_diisethionate_asean,ing_hexamidine_diisethionate,ASEAN,Annex VI,all,0.1,as_acid,0.569,Tính theo hexamidine.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_phenoxyisopropanol_asean,ing_phenoxyisopropanol,ASEAN,Annex VI,rinse_off,1.0,as_is,1.0,Chỉ sản phẩm rửa trôi.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_sodium_sulfite_asean,ing_sodium_sulfite,ASEAN,Annex VI,all,0.2,as_acid,0.508,Tính theo SO2 tự do.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_potassium_metabisulfite_asean,ing_potassium_metabisulfite,ASEAN,Annex VI,all,0.2,as_acid,0.576,Tính theo SO2 tự do.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_sodium_ensulizole,ing_sodium_ensulizole,EU,Annex VI/6,all,8.0,as_acid,0.926,Tính theo axit.,src_eu_annex_vi,
+lim_potassium_ensulizole,ing_potassium_ensulizole,EU,Annex VI/6,all,8.0,as_acid,0.878,Tính theo axit.,src_eu_annex_vi,
+lim_bisdisulizole_disodium,ing_bisdisulizole_disodium,EU,Annex VI/24,all,10.0,as_acid,0.935,Tính theo axit.,src_eu_annex_vi,
+lim_benzylidene_camphor_sulfonic_acid,ing_benzylidene_camphor_sulfonic_acid,EU,Annex VI/9,all,6.0,as_is,1.0,,src_eu_annex_vi,
+lim_polysilicone_15,ing_polysilicone_15,EU,Annex VI/26,all,10.0,as_is,1.0,,src_eu_annex_vi,
+lim_peg_25_paba,ing_peg_25_paba,EU,Annex VI/13,all,10.0,as_is,1.0,,src_eu_annex_vi,

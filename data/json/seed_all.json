@@ -39204,6 +39204,1120 @@
       "status": "approved",
       "origin": "plant_or_synthetic",
       "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_paraben",
+      "name_vi": "Natri paraben (natri 4-hydroxybenzoat)",
+      "name_en": "Sodium paraben",
+      "inci_name": "Sodium Paraben",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Paraben"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.4
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/12: tối đa 0,4% tính theo axit cho một chất; tổng các paraben 0,8%. Dạng muối tan nước nhưng làm tăng pH; cho vào pha nước rồi chỉnh pH.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_potassium_paraben",
+      "name_vi": "Kali paraben",
+      "name_en": "Potassium paraben",
+      "inci_name": "Potassium Paraben",
+      "is_blend": false,
+      "inci_components": [
+        "Potassium Paraben"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.4
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/12: tối đa 0,4% tính theo axit cho một chất; tổng các paraben 0,8%. Dạng muối tan nước nhưng làm tăng pH; cho vào pha nước rồi chỉnh pH.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_calcium_paraben",
+      "name_vi": "Canxi paraben",
+      "name_en": "Calcium paraben",
+      "inci_name": "Calcium Paraben",
+      "is_blend": false,
+      "inci_components": [
+        "Calcium Paraben"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.4
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/12: tối đa 0,4% tính theo axit cho một chất; tổng các paraben 0,8%. Dạng muối tan nước nhưng làm tăng pH; cho vào pha nước rồi chỉnh pH.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_potassium_methylparaben",
+      "name_vi": "Kali methylparaben",
+      "name_en": "Potassium methylparaben",
+      "inci_name": "Potassium Methylparaben",
+      "is_blend": false,
+      "inci_components": [
+        "Potassium Methylparaben"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.4
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/12: tối đa 0,4% tính theo axit cho một chất; tổng các paraben 0,8%. Dạng muối tan nước nhưng làm tăng pH; cho vào pha nước rồi chỉnh pH.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_ethylparaben",
+      "name_vi": "Natri ethylparaben",
+      "name_en": "Sodium ethylparaben",
+      "inci_name": "Sodium Ethylparaben",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Ethylparaben"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.4
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/12: tối đa 0,4% tính theo axit cho một chất; tổng các paraben 0,8%. Dạng muối tan nước nhưng làm tăng pH; cho vào pha nước rồi chỉnh pH.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_potassium_ethylparaben",
+      "name_vi": "Kali ethylparaben",
+      "name_en": "Potassium ethylparaben",
+      "inci_name": "Potassium Ethylparaben",
+      "is_blend": false,
+      "inci_components": [
+        "Potassium Ethylparaben"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.4
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/12: tối đa 0,4% tính theo axit cho một chất; tổng các paraben 0,8%. Dạng muối tan nước nhưng làm tăng pH; cho vào pha nước rồi chỉnh pH.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_propylparaben",
+      "name_vi": "Natri propylparaben",
+      "name_en": "Sodium propylparaben",
+      "inci_name": "Sodium Propylparaben",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Propylparaben"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.02,
+        "max": 0.14
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/12a: tổng propyl- và butylparaben tối đa 0,14% tính theo axit; không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi. Dạng muối tan nước, làm tăng pH.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_potassium_propylparaben",
+      "name_vi": "Kali propylparaben",
+      "name_en": "Potassium propylparaben",
+      "inci_name": "Potassium Propylparaben",
+      "is_blend": false,
+      "inci_components": [
+        "Potassium Propylparaben"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.02,
+        "max": 0.14
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/12a: tổng propyl- và butylparaben tối đa 0,14% tính theo axit; không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi. Dạng muối tan nước, làm tăng pH.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_butylparaben",
+      "name_vi": "Natri butylparaben",
+      "name_en": "Sodium butylparaben",
+      "inci_name": "Sodium Butylparaben",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Butylparaben"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.02,
+        "max": 0.14
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/12a: tổng propyl- và butylparaben tối đa 0,14% tính theo axit; không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi. Dạng muối tan nước, làm tăng pH.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_potassium_butylparaben",
+      "name_vi": "Kali butylparaben",
+      "name_en": "Potassium butylparaben",
+      "inci_name": "Potassium Butylparaben",
+      "is_blend": false,
+      "inci_components": [
+        "Potassium Butylparaben"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.02,
+        "max": 0.14
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/12a: tổng propyl- và butylparaben tối đa 0,14% tính theo axit; không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi. Dạng muối tan nước, làm tăng pH.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_propionic_acid",
+      "name_vi": "Axit propionic",
+      "name_en": "Propionic acid",
+      "inci_name": "Propionic Acid",
+      "is_blend": false,
+      "inci_components": [
+        "Propionic Acid"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.2,
+        "max": 2
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/2: tối đa 2% tính theo axit propionic; chống nấm, chỉ hiệu quả ở pH ≤ 5,5. Nên phối với chất bảo quản chống khuẩn. Dạng lỏng mùi chua gắt, ăn mòn khi đậm đặc.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_propionate",
+      "name_vi": "Natri propionat",
+      "name_en": "Sodium propionate",
+      "inci_name": "Sodium Propionate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Propionate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.2,
+        "max": 2
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/2: tối đa 2% tính theo axit propionic; chống nấm, chỉ hiệu quả ở pH ≤ 5,5. Nên phối với chất bảo quản chống khuẩn.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_potassium_propionate",
+      "name_vi": "Kali propionat",
+      "name_en": "Potassium propionate",
+      "inci_name": "Potassium Propionate",
+      "is_blend": false,
+      "inci_components": [
+        "Potassium Propionate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.2,
+        "max": 2
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/2: tối đa 2% tính theo axit propionic; chống nấm, chỉ hiệu quả ở pH ≤ 5,5. Nên phối với chất bảo quản chống khuẩn.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ammonium_propionate",
+      "name_vi": "Amoni propionat",
+      "name_en": "Ammonium propionate",
+      "inci_name": "Ammonium Propionate",
+      "is_blend": false,
+      "inci_components": [
+        "Ammonium Propionate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.2,
+        "max": 2
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/2: tối đa 2% tính theo axit propionic; chống nấm, chỉ hiệu quả ở pH ≤ 5,5. Nên phối với chất bảo quản chống khuẩn.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_magnesium_propionate",
+      "name_vi": "Magie propionat",
+      "name_en": "Magnesium propionate",
+      "inci_name": "Magnesium Propionate",
+      "is_blend": false,
+      "inci_components": [
+        "Magnesium Propionate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.2,
+        "max": 2
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/2: tối đa 2% tính theo axit propionic; chống nấm, chỉ hiệu quả ở pH ≤ 5,5. Nên phối với chất bảo quản chống khuẩn.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_sorbate",
+      "name_vi": "Natri sorbat",
+      "name_en": "Sodium sorbate",
+      "inci_name": "Sodium Sorbate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Sorbate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.6
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/4: tối đa 0,6% tính theo axit sorbic; chống nấm, hiệu quả ở pH ≤ 5,5. Kém bền hơn kali sorbat, dễ oxy hoá ngả vàng.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_undecylenic_acid",
+      "name_vi": "Axit undecylenic",
+      "name_en": "Undecylenic acid",
+      "inci_name": "Undecylenic Acid",
+      "is_blend": false,
+      "inci_components": [
+        "Undecylenic Acid"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.2
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/18: tối đa 0,2% tính theo axit undecylenic; chống nấm, thường phối hợp với chất bảo quản khác. Dạng dầu, có nguồn gốc dầu thầu dầu.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_undecylenate",
+      "name_vi": "Natri undecylenat",
+      "name_en": "Sodium undecylenate",
+      "inci_name": "Sodium Undecylenate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Undecylenate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.2
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/18: tối đa 0,2% tính theo axit undecylenic; chống nấm, thường phối hợp với chất bảo quản khác.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_potassium_undecylenate",
+      "name_vi": "Kali undecylenat",
+      "name_en": "Potassium undecylenate",
+      "inci_name": "Potassium Undecylenate",
+      "is_blend": false,
+      "inci_components": [
+        "Potassium Undecylenate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.2
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/18: tối đa 0,2% tính theo axit undecylenic; chống nấm, thường phối hợp với chất bảo quản khác.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_calcium_undecylenate",
+      "name_vi": "Canxi undecylenat",
+      "name_en": "Calcium undecylenate",
+      "inci_name": "Calcium Undecylenate",
+      "is_blend": false,
+      "inci_components": [
+        "Calcium Undecylenate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.2
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/18: tối đa 0,2% tính theo axit undecylenic; chống nấm, thường phối hợp với chất bảo quản khác. Dạng bột, dùng trong phấn chân.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_formate",
+      "name_vi": "Natri format",
+      "name_en": "Sodium formate",
+      "inci_name": "Sodium Formate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Formate"
+      ],
+      "functions": [
+        "preservative",
+        "ph_adjuster"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Phụ lục V/5: tối đa 0,5% tính theo axit formic. Dùng làm chất đệm và hỗ trợ bảo quản.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_potassium_salicylate",
+      "name_vi": "Kali salicylat",
+      "name_en": "Potassium salicylate",
+      "inci_name": "Potassium Salicylate",
+      "is_blend": false,
+      "inci_components": [
+        "Potassium Salicylate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/3: tối đa 0,5% tính theo axit salicylic; không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), dạng xịt, sản phẩm răng miệng.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_magnesium_salicylate",
+      "name_vi": "Magie salicylat",
+      "name_en": "Magnesium salicylate",
+      "inci_name": "Magnesium Salicylate",
+      "is_blend": false,
+      "inci_components": [
+        "Magnesium Salicylate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/3: tối đa 0,5% tính theo axit salicylic; không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), dạng xịt, sản phẩm răng miệng.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_calcium_salicylate",
+      "name_vi": "Canxi salicylat",
+      "name_en": "Calcium salicylate",
+      "inci_name": "Calcium Salicylate",
+      "is_blend": false,
+      "inci_components": [
+        "Calcium Salicylate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/3: tối đa 0,5% tính theo axit salicylic; không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), dạng xịt, sản phẩm răng miệng.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_calcium_benzoate",
+      "name_vi": "Canxi benzoat",
+      "name_en": "Calcium benzoate",
+      "inci_name": "Calcium Benzoate",
+      "is_blend": false,
+      "inci_components": [
+        "Calcium Benzoate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.2,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/1a: tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%); chỉ hiệu quả ở pH ≤ 5,5.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ammonium_benzoate",
+      "name_vi": "Amoni benzoat",
+      "name_en": "Ammonium benzoate",
+      "inci_name": "Ammonium Benzoate",
+      "is_blend": false,
+      "inci_components": [
+        "Ammonium Benzoate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.2,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/1a: tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%); chỉ hiệu quả ở pH ≤ 5,5.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_magnesium_benzoate",
+      "name_vi": "Magie benzoat",
+      "name_en": "Magnesium benzoate",
+      "inci_name": "Magnesium Benzoate",
+      "is_blend": false,
+      "inci_components": [
+        "Magnesium Benzoate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.2,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/1a: tối đa 0,5% tính theo axit benzoic (rửa trôi 2,5%); chỉ hiệu quả ở pH ≤ 5,5.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_chloroxylenol",
+      "name_vi": "Chloroxylenol (PCMX)",
+      "name_en": "Chloroxylenol",
+      "inci_name": "Chloroxylenol",
+      "is_blend": false,
+      "inci_components": [
+        "Chloroxylenol"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản, kháng khuẩn Phụ lục V/39: tối đa 0,5%. Hoà trong glycol hoặc pha dầu; có thể gây dị ứng tiếp xúc.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hexamidine_diisethionate",
+      "name_vi": "Hexamidine diisethionat",
+      "name_en": "Hexamidine diisethionate",
+      "inci_name": "Hexamidine Diisethionate",
+      "is_blend": false,
+      "inci_components": [
+        "Hexamidine Diisethionate"
+      ],
+      "functions": [
+        "preservative",
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.1
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản, kháng khuẩn Phụ lục V/47: tối đa 0,1% (tính theo hexamidine); hay dùng cho da mụn, gàu.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_phenoxyisopropanol",
+      "name_vi": "Phenoxyisopropanol",
+      "name_en": "Phenoxyisopropanol",
+      "inci_name": "Phenoxyisopropanol",
+      "is_blend": false,
+      "inci_components": [
+        "Phenoxyisopropanol"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 1
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản Phụ lục V/43: tối đa 1%, chỉ sản phẩm rửa trôi.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_sulfite",
+      "name_vi": "Natri sulfit",
+      "name_en": "Sodium sulfite",
+      "inci_name": "Sodium Sulfite",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Sulfite"
+      ],
+      "functions": [
+        "antioxidant",
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.3
+      },
+      "allergens": [],
+      "notes": "Phụ lục V/9 (sulfit vô cơ): làm chất bảo quản tối đa 0,2% tính theo SO2 tự do (khoảng 0,4% natri sulfit). Chất chống oxy hoá, khử; mùi lưu huỳnh.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_potassium_metabisulfite",
+      "name_vi": "Kali metabisulfit",
+      "name_en": "Potassium metabisulfite",
+      "inci_name": "Potassium Metabisulfite",
+      "is_blend": false,
+      "inci_components": [
+        "Potassium Metabisulfite"
+      ],
+      "functions": [
+        "antioxidant",
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.3
+      },
+      "allergens": [],
+      "notes": "Phụ lục V/9 (sulfit vô cơ): làm chất bảo quản tối đa 0,2% tính theo SO2 tự do (khoảng 0,35% kali metabisulfit). Chất chống oxy hoá; mùi lưu huỳnh.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_ensulizole",
+      "name_vi": "Natri ensulizole (lọc UVB tan nước)",
+      "name_en": "Sodium phenylbenzimidazole sulfonate",
+      "inci_name": "Sodium Phenylbenzimidazole Sulfonate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Phenylbenzimidazole Sulfonate"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 8
+      },
+      "allergens": [],
+      "notes": "Phụ lục VI/6 EU: tối đa 8% tính theo axit phenylbenzimidazole sulfonic. Giữ pH 7–8, kết tủa ở pH axit.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_potassium_ensulizole",
+      "name_vi": "Kali ensulizole (lọc UVB tan nước)",
+      "name_en": "Potassium phenylbenzimidazole sulfonate",
+      "inci_name": "Potassium Phenylbenzimidazole Sulfonate",
+      "is_blend": false,
+      "inci_components": [
+        "Potassium Phenylbenzimidazole Sulfonate"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 8
+      },
+      "allergens": [],
+      "notes": "Phụ lục VI/6 EU: tối đa 8% tính theo axit. Giữ pH 7–8, kết tủa ở pH axit.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_bisdisulizole_disodium",
+      "name_vi": "Bisdisulizole dinatri (Neo Heliopan AP, lọc UVA tan nước)",
+      "name_en": "Bisdisulizole disodium",
+      "inci_name": "Disodium Phenyl Dibenzimidazole Tetrasulfonate",
+      "is_blend": false,
+      "inci_components": [
+        "Disodium Phenyl Dibenzimidazole Tetrasulfonate"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 10
+      },
+      "allergens": [],
+      "notes": "Phụ lục VI/24 EU: tối đa 10% tính theo axit. Lọc UVA ngắn; giữ pH 7–8.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_benzylidene_camphor_sulfonic_acid",
+      "name_vi": "Axit benzylidene camphor sulfonic (lọc UVB)",
+      "name_en": "Benzylidene camphor sulfonic acid",
+      "inci_name": "Benzylidene Camphor Sulfonic Acid",
+      "is_blend": false,
+      "inci_components": [
+        "Benzylidene Camphor Sulfonic Acid"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 6
+      },
+      "allergens": [],
+      "notes": "Phụ lục VI/9 EU: tối đa 6% tính theo axit. Phải trung hoà để tan trong nước.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_polysilicone_15",
+      "name_vi": "Polysilicone-15 (Parsol SLX, lọc UVB polymer)",
+      "name_en": "Polysilicone-15",
+      "inci_name": "Polysilicone-15",
+      "is_blend": false,
+      "inci_components": [
+        "Polysilicone-15"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 10
+      },
+      "allergens": [],
+      "notes": "Phụ lục VI/26 EU: tối đa 10%. Polymer silicone mang nhóm lọc UVB, ít thấm qua da; cho vào pha dầu.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_peg_25_paba",
+      "name_vi": "PEG-25 PABA (lọc UVB)",
+      "name_en": "PEG-25 PABA",
+      "inci_name": "PEG-25 PABA",
+      "is_blend": false,
+      "inci_components": [
+        "PEG-25 PABA"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 10
+      },
+      "allergens": [],
+      "notes": "Phụ lục VI/13 EU: tối đa 10%. Dẫn xuất PABA tan nước; người dị ứng PABA nên tránh.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_erythrulose",
+      "name_vi": "Erythrulose (tự rám, dùng cùng DHA)",
+      "name_en": "Erythrulose",
+      "inci_name": "Erythrulose",
+      "is_blend": false,
+      "inci_components": [
+        "Erythrulose"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 1,
+        "max": 3
+      },
+      "allergens": [],
+      "notes": "Đường keto tạo màu rám chậm hơn DHA (24–48 giờ) nhưng đều và bền màu hơn; thường phối 1 phần erythrulose với 2–3 phần DHA. Giữ pH 3–5, cho vào pha nguội dưới 40 °C.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_guanine",
+      "name_vi": "Guanine (ánh ngọc trai tự nhiên)",
+      "name_en": "Guanine",
+      "inci_name": "Guanine",
+      "is_blend": false,
+      "inci_components": [
+        "Guanine"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 2
+      },
+      "allergens": [],
+      "notes": "Tinh thể lấy từ vảy cá (CI 75170, Phụ lục IV EU), tạo ánh ngọc trai trong son, phấn, sữa tắm; phân tán vào nền, không tan.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
     }
   ],
   "regulatory_limits": [
@@ -40609,6 +41723,994 @@
       "acid_factor": 1.0,
       "conditions": null,
       "source_id": "src_eu_2024_996",
+      "note": null
+    },
+    {
+      "id": "lim_sodium_paraben",
+      "ingredient_id": "ing_sodium_paraben",
+      "jurisdiction": "EU",
+      "ref": "Annex V/12",
+      "product_type": "all",
+      "max_pct": 0.4,
+      "basis": "as_acid",
+      "acid_factor": 0.863,
+      "conditions": "Một chất; tổng các paraben 0,8% (tính theo axit).",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_potassium_paraben",
+      "ingredient_id": "ing_potassium_paraben",
+      "jurisdiction": "EU",
+      "ref": "Annex V/12",
+      "product_type": "all",
+      "max_pct": 0.4,
+      "basis": "as_acid",
+      "acid_factor": 0.784,
+      "conditions": "Một chất; tổng các paraben 0,8% (tính theo axit).",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_calcium_paraben",
+      "ingredient_id": "ing_calcium_paraben",
+      "jurisdiction": "EU",
+      "ref": "Annex V/12",
+      "product_type": "all",
+      "max_pct": 0.4,
+      "basis": "as_acid",
+      "acid_factor": 0.879,
+      "conditions": "Một chất; tổng các paraben 0,8% (tính theo axit).",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_potassium_methylparaben",
+      "ingredient_id": "ing_potassium_methylparaben",
+      "jurisdiction": "EU",
+      "ref": "Annex V/12",
+      "product_type": "all",
+      "max_pct": 0.4,
+      "basis": "as_acid",
+      "acid_factor": 0.726,
+      "conditions": "Một chất; tổng các paraben 0,8% (tính theo axit).",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_sodium_ethylparaben",
+      "ingredient_id": "ing_sodium_ethylparaben",
+      "jurisdiction": "EU",
+      "ref": "Annex V/12",
+      "product_type": "all",
+      "max_pct": 0.4,
+      "basis": "as_acid",
+      "acid_factor": 0.734,
+      "conditions": "Một chất; tổng các paraben 0,8% (tính theo axit).",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_potassium_ethylparaben",
+      "ingredient_id": "ing_potassium_ethylparaben",
+      "jurisdiction": "EU",
+      "ref": "Annex V/12",
+      "product_type": "all",
+      "max_pct": 0.4,
+      "basis": "as_acid",
+      "acid_factor": 0.676,
+      "conditions": "Một chất; tổng các paraben 0,8% (tính theo axit).",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_sodium_propylparaben",
+      "ingredient_id": "ing_sodium_propylparaben",
+      "jurisdiction": "EU",
+      "ref": "Annex V/12a",
+      "product_type": "all",
+      "max_pct": 0.14,
+      "basis": "as_acid",
+      "acid_factor": 0.683,
+      "conditions": "Cộng với propyl-, butylparaben và muối; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_potassium_propylparaben",
+      "ingredient_id": "ing_potassium_propylparaben",
+      "jurisdiction": "EU",
+      "ref": "Annex V/12a",
+      "product_type": "all",
+      "max_pct": 0.14,
+      "basis": "as_acid",
+      "acid_factor": 0.633,
+      "conditions": "Cộng với propyl-, butylparaben và muối; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_sodium_butylparaben",
+      "ingredient_id": "ing_sodium_butylparaben",
+      "jurisdiction": "EU",
+      "ref": "Annex V/12a",
+      "product_type": "all",
+      "max_pct": 0.14,
+      "basis": "as_acid",
+      "acid_factor": 0.639,
+      "conditions": "Cộng với propyl-, butylparaben và muối; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_potassium_butylparaben",
+      "ingredient_id": "ing_potassium_butylparaben",
+      "jurisdiction": "EU",
+      "ref": "Annex V/12a",
+      "product_type": "all",
+      "max_pct": 0.14,
+      "basis": "as_acid",
+      "acid_factor": 0.595,
+      "conditions": "Cộng với propyl-, butylparaben và muối; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_propionic_acid",
+      "ingredient_id": "ing_propionic_acid",
+      "jurisdiction": "EU",
+      "ref": "Annex V/2",
+      "product_type": "all",
+      "max_pct": 2.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_sodium_propionate",
+      "ingredient_id": "ing_sodium_propionate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/2",
+      "product_type": "all",
+      "max_pct": 2.0,
+      "basis": "as_acid",
+      "acid_factor": 0.771,
+      "conditions": null,
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_potassium_propionate",
+      "ingredient_id": "ing_potassium_propionate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/2",
+      "product_type": "all",
+      "max_pct": 2.0,
+      "basis": "as_acid",
+      "acid_factor": 0.66,
+      "conditions": null,
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_ammonium_propionate",
+      "ingredient_id": "ing_ammonium_propionate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/2",
+      "product_type": "all",
+      "max_pct": 2.0,
+      "basis": "as_acid",
+      "acid_factor": 0.813,
+      "conditions": null,
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_magnesium_propionate",
+      "ingredient_id": "ing_magnesium_propionate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/2",
+      "product_type": "all",
+      "max_pct": 2.0,
+      "basis": "as_acid",
+      "acid_factor": 0.869,
+      "conditions": null,
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_sodium_sorbate",
+      "ingredient_id": "ing_sodium_sorbate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/4",
+      "product_type": "all",
+      "max_pct": 0.6,
+      "basis": "as_acid",
+      "acid_factor": 0.836,
+      "conditions": null,
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_undecylenic_acid",
+      "ingredient_id": "ing_undecylenic_acid",
+      "jurisdiction": "EU",
+      "ref": "Annex V/18",
+      "product_type": "all",
+      "max_pct": 0.2,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_sodium_undecylenate",
+      "ingredient_id": "ing_sodium_undecylenate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/18",
+      "product_type": "all",
+      "max_pct": 0.2,
+      "basis": "as_acid",
+      "acid_factor": 0.893,
+      "conditions": null,
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_potassium_undecylenate",
+      "ingredient_id": "ing_potassium_undecylenate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/18",
+      "product_type": "all",
+      "max_pct": 0.2,
+      "basis": "as_acid",
+      "acid_factor": 0.829,
+      "conditions": null,
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_calcium_undecylenate",
+      "ingredient_id": "ing_calcium_undecylenate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/18",
+      "product_type": "all",
+      "max_pct": 0.2,
+      "basis": "as_acid",
+      "acid_factor": 0.906,
+      "conditions": null,
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_sodium_formate",
+      "ingredient_id": "ing_sodium_formate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/5",
+      "product_type": "all",
+      "max_pct": 0.5,
+      "basis": "as_acid",
+      "acid_factor": 0.677,
+      "conditions": "Tính theo axit formic.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_potassium_salicylate",
+      "ingredient_id": "ing_potassium_salicylate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/3",
+      "product_type": "all",
+      "max_pct": 0.5,
+      "basis": "as_acid",
+      "acid_factor": 0.784,
+      "conditions": "Không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_magnesium_salicylate",
+      "ingredient_id": "ing_magnesium_salicylate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/3",
+      "product_type": "all",
+      "max_pct": 0.5,
+      "basis": "as_acid",
+      "acid_factor": 0.925,
+      "conditions": "Không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_calcium_salicylate",
+      "ingredient_id": "ing_calcium_salicylate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/3",
+      "product_type": "all",
+      "max_pct": 0.5,
+      "basis": "as_acid",
+      "acid_factor": 0.879,
+      "conditions": "Không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_calcium_benzoate_leave",
+      "ingredient_id": "ing_calcium_benzoate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/1a",
+      "product_type": "leave_on",
+      "max_pct": 0.5,
+      "basis": "as_acid",
+      "acid_factor": 0.865,
+      "conditions": "Cộng dồn với các benzoat khác.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_ammonium_benzoate_leave",
+      "ingredient_id": "ing_ammonium_benzoate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/1a",
+      "product_type": "leave_on",
+      "max_pct": 0.5,
+      "basis": "as_acid",
+      "acid_factor": 0.878,
+      "conditions": "Cộng dồn với các benzoat khác.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_magnesium_benzoate_leave",
+      "ingredient_id": "ing_magnesium_benzoate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/1a",
+      "product_type": "leave_on",
+      "max_pct": 0.5,
+      "basis": "as_acid",
+      "acid_factor": 0.916,
+      "conditions": "Cộng dồn với các benzoat khác.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_calcium_benzoate_rinse",
+      "ingredient_id": "ing_calcium_benzoate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/1a",
+      "product_type": "rinse_off",
+      "max_pct": 2.5,
+      "basis": "as_acid",
+      "acid_factor": 0.865,
+      "conditions": "Cộng dồn với các benzoat khác.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_ammonium_benzoate_rinse",
+      "ingredient_id": "ing_ammonium_benzoate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/1a",
+      "product_type": "rinse_off",
+      "max_pct": 2.5,
+      "basis": "as_acid",
+      "acid_factor": 0.878,
+      "conditions": "Cộng dồn với các benzoat khác.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_magnesium_benzoate_rinse",
+      "ingredient_id": "ing_magnesium_benzoate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/1a",
+      "product_type": "rinse_off",
+      "max_pct": 2.5,
+      "basis": "as_acid",
+      "acid_factor": 0.916,
+      "conditions": "Cộng dồn với các benzoat khác.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_chloroxylenol",
+      "ingredient_id": "ing_chloroxylenol",
+      "jurisdiction": "EU",
+      "ref": "Annex V/39",
+      "product_type": "all",
+      "max_pct": 0.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_hexamidine_diisethionate",
+      "ingredient_id": "ing_hexamidine_diisethionate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/47",
+      "product_type": "all",
+      "max_pct": 0.1,
+      "basis": "as_acid",
+      "acid_factor": 0.569,
+      "conditions": "Tính theo hexamidine.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_phenoxyisopropanol",
+      "ingredient_id": "ing_phenoxyisopropanol",
+      "jurisdiction": "EU",
+      "ref": "Annex V/43",
+      "product_type": "rinse_off",
+      "max_pct": 1.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ sản phẩm rửa trôi.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_sodium_sulfite",
+      "ingredient_id": "ing_sodium_sulfite",
+      "jurisdiction": "EU",
+      "ref": "Annex V/9",
+      "product_type": "all",
+      "max_pct": 0.2,
+      "basis": "as_acid",
+      "acid_factor": 0.508,
+      "conditions": "Tính theo SO2 tự do.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_potassium_metabisulfite",
+      "ingredient_id": "ing_potassium_metabisulfite",
+      "jurisdiction": "EU",
+      "ref": "Annex V/9",
+      "product_type": "all",
+      "max_pct": 0.2,
+      "basis": "as_acid",
+      "acid_factor": 0.576,
+      "conditions": "Tính theo SO2 tự do.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_sodium_paraben_asean",
+      "ingredient_id": "ing_sodium_paraben",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.4,
+      "basis": "as_acid",
+      "acid_factor": 0.863,
+      "conditions": "Một chất; tổng các paraben 0,8% (tính theo axit).",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_potassium_paraben_asean",
+      "ingredient_id": "ing_potassium_paraben",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.4,
+      "basis": "as_acid",
+      "acid_factor": 0.784,
+      "conditions": "Một chất; tổng các paraben 0,8% (tính theo axit).",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_calcium_paraben_asean",
+      "ingredient_id": "ing_calcium_paraben",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.4,
+      "basis": "as_acid",
+      "acid_factor": 0.879,
+      "conditions": "Một chất; tổng các paraben 0,8% (tính theo axit).",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_potassium_methylparaben_asean",
+      "ingredient_id": "ing_potassium_methylparaben",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.4,
+      "basis": "as_acid",
+      "acid_factor": 0.726,
+      "conditions": "Một chất; tổng các paraben 0,8% (tính theo axit).",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_sodium_ethylparaben_asean",
+      "ingredient_id": "ing_sodium_ethylparaben",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.4,
+      "basis": "as_acid",
+      "acid_factor": 0.734,
+      "conditions": "Một chất; tổng các paraben 0,8% (tính theo axit).",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_potassium_ethylparaben_asean",
+      "ingredient_id": "ing_potassium_ethylparaben",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.4,
+      "basis": "as_acid",
+      "acid_factor": 0.676,
+      "conditions": "Một chất; tổng các paraben 0,8% (tính theo axit).",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_sodium_propylparaben_asean",
+      "ingredient_id": "ing_sodium_propylparaben",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.14,
+      "basis": "as_acid",
+      "acid_factor": 0.683,
+      "conditions": "Cộng với propyl-, butylparaben và muối; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_potassium_propylparaben_asean",
+      "ingredient_id": "ing_potassium_propylparaben",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.14,
+      "basis": "as_acid",
+      "acid_factor": 0.633,
+      "conditions": "Cộng với propyl-, butylparaben và muối; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_sodium_butylparaben_asean",
+      "ingredient_id": "ing_sodium_butylparaben",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.14,
+      "basis": "as_acid",
+      "acid_factor": 0.639,
+      "conditions": "Cộng với propyl-, butylparaben và muối; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_potassium_butylparaben_asean",
+      "ingredient_id": "ing_potassium_butylparaben",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.14,
+      "basis": "as_acid",
+      "acid_factor": 0.595,
+      "conditions": "Cộng với propyl-, butylparaben và muối; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_propionic_acid_asean",
+      "ingredient_id": "ing_propionic_acid",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 2.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_sodium_propionate_asean",
+      "ingredient_id": "ing_sodium_propionate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 2.0,
+      "basis": "as_acid",
+      "acid_factor": 0.771,
+      "conditions": null,
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_potassium_propionate_asean",
+      "ingredient_id": "ing_potassium_propionate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 2.0,
+      "basis": "as_acid",
+      "acid_factor": 0.66,
+      "conditions": null,
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_ammonium_propionate_asean",
+      "ingredient_id": "ing_ammonium_propionate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 2.0,
+      "basis": "as_acid",
+      "acid_factor": 0.813,
+      "conditions": null,
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_magnesium_propionate_asean",
+      "ingredient_id": "ing_magnesium_propionate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 2.0,
+      "basis": "as_acid",
+      "acid_factor": 0.869,
+      "conditions": null,
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_sodium_sorbate_asean",
+      "ingredient_id": "ing_sodium_sorbate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.6,
+      "basis": "as_acid",
+      "acid_factor": 0.836,
+      "conditions": null,
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_undecylenic_acid_asean",
+      "ingredient_id": "ing_undecylenic_acid",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.2,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_sodium_undecylenate_asean",
+      "ingredient_id": "ing_sodium_undecylenate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.2,
+      "basis": "as_acid",
+      "acid_factor": 0.893,
+      "conditions": null,
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_potassium_undecylenate_asean",
+      "ingredient_id": "ing_potassium_undecylenate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.2,
+      "basis": "as_acid",
+      "acid_factor": 0.829,
+      "conditions": null,
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_calcium_undecylenate_asean",
+      "ingredient_id": "ing_calcium_undecylenate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.2,
+      "basis": "as_acid",
+      "acid_factor": 0.906,
+      "conditions": null,
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_sodium_formate_asean",
+      "ingredient_id": "ing_sodium_formate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.5,
+      "basis": "as_acid",
+      "acid_factor": 0.677,
+      "conditions": "Tính theo axit formic.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_potassium_salicylate_asean",
+      "ingredient_id": "ing_potassium_salicylate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.5,
+      "basis": "as_acid",
+      "acid_factor": 0.784,
+      "conditions": "Không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_magnesium_salicylate_asean",
+      "ingredient_id": "ing_magnesium_salicylate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.5,
+      "basis": "as_acid",
+      "acid_factor": 0.925,
+      "conditions": "Không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_calcium_salicylate_asean",
+      "ingredient_id": "ing_calcium_salicylate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.5,
+      "basis": "as_acid",
+      "acid_factor": 0.879,
+      "conditions": "Không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), sản phẩm răng miệng, dạng xịt.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_calcium_benzoate_leave_asean",
+      "ingredient_id": "ing_calcium_benzoate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "leave_on",
+      "max_pct": 0.5,
+      "basis": "as_acid",
+      "acid_factor": 0.865,
+      "conditions": "Cộng dồn với các benzoat khác.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_ammonium_benzoate_leave_asean",
+      "ingredient_id": "ing_ammonium_benzoate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "leave_on",
+      "max_pct": 0.5,
+      "basis": "as_acid",
+      "acid_factor": 0.878,
+      "conditions": "Cộng dồn với các benzoat khác.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_magnesium_benzoate_leave_asean",
+      "ingredient_id": "ing_magnesium_benzoate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "leave_on",
+      "max_pct": 0.5,
+      "basis": "as_acid",
+      "acid_factor": 0.916,
+      "conditions": "Cộng dồn với các benzoat khác.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_calcium_benzoate_rinse_asean",
+      "ingredient_id": "ing_calcium_benzoate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "rinse_off",
+      "max_pct": 2.5,
+      "basis": "as_acid",
+      "acid_factor": 0.865,
+      "conditions": "Cộng dồn với các benzoat khác.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_ammonium_benzoate_rinse_asean",
+      "ingredient_id": "ing_ammonium_benzoate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "rinse_off",
+      "max_pct": 2.5,
+      "basis": "as_acid",
+      "acid_factor": 0.878,
+      "conditions": "Cộng dồn với các benzoat khác.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_magnesium_benzoate_rinse_asean",
+      "ingredient_id": "ing_magnesium_benzoate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "rinse_off",
+      "max_pct": 2.5,
+      "basis": "as_acid",
+      "acid_factor": 0.916,
+      "conditions": "Cộng dồn với các benzoat khác.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_chloroxylenol_asean",
+      "ingredient_id": "ing_chloroxylenol",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_hexamidine_diisethionate_asean",
+      "ingredient_id": "ing_hexamidine_diisethionate",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.1,
+      "basis": "as_acid",
+      "acid_factor": 0.569,
+      "conditions": "Tính theo hexamidine.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_phenoxyisopropanol_asean",
+      "ingredient_id": "ing_phenoxyisopropanol",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "rinse_off",
+      "max_pct": 1.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ sản phẩm rửa trôi.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_sodium_sulfite_asean",
+      "ingredient_id": "ing_sodium_sulfite",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.2,
+      "basis": "as_acid",
+      "acid_factor": 0.508,
+      "conditions": "Tính theo SO2 tự do.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_potassium_metabisulfite_asean",
+      "ingredient_id": "ing_potassium_metabisulfite",
+      "jurisdiction": "ASEAN",
+      "ref": "Annex VI",
+      "product_type": "all",
+      "max_pct": 0.2,
+      "basis": "as_acid",
+      "acid_factor": 0.576,
+      "conditions": "Tính theo SO2 tự do.",
+      "source_id": "src_asean_annex_vi",
+      "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+    },
+    {
+      "id": "lim_sodium_ensulizole",
+      "ingredient_id": "ing_sodium_ensulizole",
+      "jurisdiction": "EU",
+      "ref": "Annex VI/6",
+      "product_type": "all",
+      "max_pct": 8.0,
+      "basis": "as_acid",
+      "acid_factor": 0.926,
+      "conditions": "Tính theo axit.",
+      "source_id": "src_eu_annex_vi",
+      "note": null
+    },
+    {
+      "id": "lim_potassium_ensulizole",
+      "ingredient_id": "ing_potassium_ensulizole",
+      "jurisdiction": "EU",
+      "ref": "Annex VI/6",
+      "product_type": "all",
+      "max_pct": 8.0,
+      "basis": "as_acid",
+      "acid_factor": 0.878,
+      "conditions": "Tính theo axit.",
+      "source_id": "src_eu_annex_vi",
+      "note": null
+    },
+    {
+      "id": "lim_bisdisulizole_disodium",
+      "ingredient_id": "ing_bisdisulizole_disodium",
+      "jurisdiction": "EU",
+      "ref": "Annex VI/24",
+      "product_type": "all",
+      "max_pct": 10.0,
+      "basis": "as_acid",
+      "acid_factor": 0.935,
+      "conditions": "Tính theo axit.",
+      "source_id": "src_eu_annex_vi",
+      "note": null
+    },
+    {
+      "id": "lim_benzylidene_camphor_sulfonic_acid",
+      "ingredient_id": "ing_benzylidene_camphor_sulfonic_acid",
+      "jurisdiction": "EU",
+      "ref": "Annex VI/9",
+      "product_type": "all",
+      "max_pct": 6.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_vi",
+      "note": null
+    },
+    {
+      "id": "lim_polysilicone_15",
+      "ingredient_id": "ing_polysilicone_15",
+      "jurisdiction": "EU",
+      "ref": "Annex VI/26",
+      "product_type": "all",
+      "max_pct": 10.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_vi",
+      "note": null
+    },
+    {
+      "id": "lim_peg_25_paba",
+      "ingredient_id": "ing_peg_25_paba",
+      "jurisdiction": "EU",
+      "ref": "Annex VI/13",
+      "product_type": "all",
+      "max_pct": 10.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_vi",
       "note": null
     }
   ],
@@ -43772,6 +45874,701 @@
       "severity": "danger",
       "category": "usage",
       "text_vi": "Long não: độc khi nuốt và có thể gây co giật ở trẻ nhỏ; không dùng cho trẻ dưới 2 tuổi, không bôi gần mũi trẻ em hoặc lên da tổn thương; giữ dưới 3% trong sản phẩm tự làm.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_sodium_paraben",
+      "scope": "ingredient",
+      "target_id": "ing_sodium_paraben",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Natri paraben: tối đa 0,4% tính theo axit; tổng các paraben 0,8%.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_potassium_paraben",
+      "scope": "ingredient",
+      "target_id": "ing_potassium_paraben",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Kali paraben: tối đa 0,4% tính theo axit; tổng các paraben 0,8%.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_calcium_paraben",
+      "scope": "ingredient",
+      "target_id": "ing_calcium_paraben",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Canxi paraben: tối đa 0,4% tính theo axit; tổng các paraben 0,8%.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_potassium_methylparaben",
+      "scope": "ingredient",
+      "target_id": "ing_potassium_methylparaben",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Kali methylparaben: tối đa 0,4% tính theo axit; tổng các paraben 0,8%.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_sodium_ethylparaben",
+      "scope": "ingredient",
+      "target_id": "ing_sodium_ethylparaben",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Natri ethylparaben: tối đa 0,4% tính theo axit; tổng các paraben 0,8%.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_potassium_ethylparaben",
+      "scope": "ingredient",
+      "target_id": "ing_potassium_ethylparaben",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Kali ethylparaben: tối đa 0,4% tính theo axit; tổng các paraben 0,8%.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_sodium_propylparaben",
+      "scope": "ingredient",
+      "target_id": "ing_sodium_propylparaben",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Natri propylparaben: tổng propyl- và butylparaben tối đa 0,14% tính theo axit; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_potassium_propylparaben",
+      "scope": "ingredient",
+      "target_id": "ing_potassium_propylparaben",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Kali propylparaben: tổng propyl- và butylparaben tối đa 0,14% tính theo axit; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_sodium_butylparaben",
+      "scope": "ingredient",
+      "target_id": "ing_sodium_butylparaben",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Natri butylparaben: tổng propyl- và butylparaben tối đa 0,14% tính theo axit; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_potassium_butylparaben",
+      "scope": "ingredient",
+      "target_id": "ing_potassium_butylparaben",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Kali butylparaben: tổng propyl- và butylparaben tối đa 0,14% tính theo axit; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_propionic_acid",
+      "scope": "ingredient",
+      "target_id": "ing_propionic_acid",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Axit propionic: tối đa 2% tính theo axit propionic. Dạng đậm đặc ăn mòn, đeo găng và kính khi pha.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_sodium_propionate",
+      "scope": "ingredient",
+      "target_id": "ing_sodium_propionate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Natri propionat: tối đa 2% tính theo axit propionic.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_potassium_propionate",
+      "scope": "ingredient",
+      "target_id": "ing_potassium_propionate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Kali propionat: tối đa 2% tính theo axit propionic.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ammonium_propionate",
+      "scope": "ingredient",
+      "target_id": "ing_ammonium_propionate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Amoni propionat: tối đa 2% tính theo axit propionic.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_magnesium_propionate",
+      "scope": "ingredient",
+      "target_id": "ing_magnesium_propionate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Magie propionat: tối đa 2% tính theo axit propionic.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_sodium_sorbate",
+      "scope": "ingredient",
+      "target_id": "ing_sodium_sorbate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Natri sorbat: tối đa 0,6% tính theo axit sorbic; chỉ hiệu quả ở pH ≤ 5,5.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_undecylenic_acid",
+      "scope": "ingredient",
+      "target_id": "ing_undecylenic_acid",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Axit undecylenic: tối đa 0,2% tính theo axit undecylenic.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_sodium_undecylenate",
+      "scope": "ingredient",
+      "target_id": "ing_sodium_undecylenate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Natri undecylenat: tối đa 0,2% tính theo axit undecylenic.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_potassium_undecylenate",
+      "scope": "ingredient",
+      "target_id": "ing_potassium_undecylenate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Kali undecylenat: tối đa 0,2% tính theo axit undecylenic.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_calcium_undecylenate",
+      "scope": "ingredient",
+      "target_id": "ing_calcium_undecylenate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Canxi undecylenat: tối đa 0,2% tính theo axit undecylenic.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_sodium_formate",
+      "scope": "ingredient",
+      "target_id": "ing_sodium_formate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Natri format: tối đa 0,5% tính theo axit formic.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_potassium_salicylate",
+      "scope": "ingredient",
+      "target_id": "ing_potassium_salicylate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Kali salicylat: tối đa 0,5% tính theo axit salicylic; không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), dạng xịt.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_magnesium_salicylate",
+      "scope": "ingredient",
+      "target_id": "ing_magnesium_salicylate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Magie salicylat: tối đa 0,5% tính theo axit salicylic; không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), dạng xịt.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_calcium_salicylate",
+      "scope": "ingredient",
+      "target_id": "ing_calcium_salicylate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Canxi salicylat: tối đa 0,5% tính theo axit salicylic; không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), dạng xịt.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_calcium_benzoate",
+      "scope": "ingredient",
+      "target_id": "ing_calcium_benzoate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Canxi benzoat: tối đa 0,5% tính theo axit benzoic với sản phẩm lưu trên da, 2,5% với sản phẩm rửa trôi; cộng dồn với các benzoat khác.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ammonium_benzoate",
+      "scope": "ingredient",
+      "target_id": "ing_ammonium_benzoate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Amoni benzoat: tối đa 0,5% tính theo axit benzoic với sản phẩm lưu trên da, 2,5% với sản phẩm rửa trôi; cộng dồn với các benzoat khác.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_magnesium_benzoate",
+      "scope": "ingredient",
+      "target_id": "ing_magnesium_benzoate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Magie benzoat: tối đa 0,5% tính theo axit benzoic với sản phẩm lưu trên da, 2,5% với sản phẩm rửa trôi; cộng dồn với các benzoat khác.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_chloroxylenol",
+      "scope": "ingredient",
+      "target_id": "ing_chloroxylenol",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Chloroxylenol: tối đa 0,5%; có thể gây dị ứng tiếp xúc, tránh mắt.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_hexamidine_diisethionate",
+      "scope": "ingredient",
+      "target_id": "ing_hexamidine_diisethionate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Hexamidine diisethionat: tối đa 0,1% tính theo hexamidine.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_phenoxyisopropanol",
+      "scope": "ingredient",
+      "target_id": "ing_phenoxyisopropanol",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Phenoxyisopropanol: tối đa 1%, chỉ dùng cho sản phẩm rửa trôi.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_sodium_sulfite",
+      "scope": "ingredient",
+      "target_id": "ing_sodium_sulfite",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Natri sulfit: tối đa 0,2% tính theo SO2 tự do; có thể gây phản ứng ở người hen nhạy sulfit.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_potassium_metabisulfite",
+      "scope": "ingredient",
+      "target_id": "ing_potassium_metabisulfite",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Kali metabisulfit: tối đa 0,2% tính theo SO2 tự do; có thể gây phản ứng ở người hen nhạy sulfit.",
+      "source_ids": [
+        "src_eu_annex_v",
+        "src_asean_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_sodium_ensulizole",
+      "scope": "ingredient",
+      "target_id": "ing_sodium_ensulizole",
+      "severity": "danger",
+      "category": "usage",
+      "text_vi": "Natri ensulizole: chất lọc UV theo Phụ lục VI EU (tối đa 8% tính theo axit). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+      "source_ids": [
+        "src_eu_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_potassium_ensulizole",
+      "scope": "ingredient",
+      "target_id": "ing_potassium_ensulizole",
+      "severity": "danger",
+      "category": "usage",
+      "text_vi": "Kali ensulizole: chất lọc UV theo Phụ lục VI EU (tối đa 8% tính theo axit). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+      "source_ids": [
+        "src_eu_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_bisdisulizole_disodium",
+      "scope": "ingredient",
+      "target_id": "ing_bisdisulizole_disodium",
+      "severity": "danger",
+      "category": "usage",
+      "text_vi": "Bisdisulizole dinatri: chất lọc UV theo Phụ lục VI EU (tối đa 10% tính theo axit). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+      "source_ids": [
+        "src_eu_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_benzylidene_camphor_sulfonic_acid",
+      "scope": "ingredient",
+      "target_id": "ing_benzylidene_camphor_sulfonic_acid",
+      "severity": "danger",
+      "category": "usage",
+      "text_vi": "Axit benzylidene camphor sulfonic: chất lọc UV theo Phụ lục VI EU (tối đa 6% tính theo axit). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+      "source_ids": [
+        "src_eu_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_polysilicone_15",
+      "scope": "ingredient",
+      "target_id": "ing_polysilicone_15",
+      "severity": "danger",
+      "category": "usage",
+      "text_vi": "Polysilicone-15: chất lọc UV theo Phụ lục VI EU (tối đa 10%). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+      "source_ids": [
+        "src_eu_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_peg_25_paba",
+      "scope": "ingredient",
+      "target_id": "ing_peg_25_paba",
+      "severity": "danger",
+      "category": "usage",
+      "text_vi": "PEG-25 PABA: chất lọc UV theo Phụ lục VI EU (tối đa 10%). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+      "source_ids": [
+        "src_eu_annex_vi"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_erythrulose",
+      "scope": "ingredient",
+      "target_id": "ing_erythrulose",
+      "severity": "warning",
+      "category": "usage",
+      "text_vi": "Erythrulose: màu rám không chống nắng; vẫn cần kem chống nắng. Rửa tay sau khi thoa để tránh lòng bàn tay bị nhuộm màu.",
       "source_ids": [
         "src_opencosmetic_editorial"
       ],

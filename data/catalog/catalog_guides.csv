@@ -37,7 +37,6 @@ DIACETONE ALCOHOL,"Dung môi (sơn móng, tẩy sơn)",1,10,,,,Trộn với dung
 LACTOBACILLUS,Lợi khuẩn bất hoạt / lysate (cân bằng hệ vi sinh da),0.5,5,Theo nồng độ chiết xuất của nhà cung cấp.,4,7,"Pha nguội, dưới 40 °C.",,Nguyên liệu thương mại thường đã có chất bảo quản.
 TRIMETHYLPENTANEDIYL DIBENZOATE,Chất hoá dẻo (sơn móng),1,10,,,,Trộn với dung môi.,,
 CHONDRUS CRISPUS,"Rêu Ireland (carrageenan) làm đặc, giữ ẩm",0.2,2,,,,Phân tán vào nước ấm.,,
-SODIUM SULFITE,"Chất chống oxy hoá, bảo quản",0.05,0.3,"EU: khi làm chất bảo quản tối đa 0,2% tính theo SO2 tự do (khoảng 0,4% Na2SO3).",,,Pha nước.,Có thể gây phản ứng ở người nhạy cảm sulfit.,
 LYSINE,Axit amin dưỡng ẩm,0.05,1,,,,Pha nước.,,
 COCOS NUCIFERA FRUIT EXTRACT,Chiết xuất / nước dừa (giữ ẩm),0.5,5,Theo nồng độ chiết xuất của nhà cung cấp.,,,"Pha nguội, dưới 40 °C.",,
 STANNOUS FLUORIDE,"Chất chống sâu răng, ê buốt (fluor thiếc)",0.3,0.62,"EU: tối đa 0,15% tính theo F (khoảng 0,62% SnF2) trong sản phẩm vùng miệng.",,,Pha khan hoặc hệ ít nước.,Chỉ cho sản phẩm vùng miệng; có thể gây ố răng.,
@@ -78,39 +77,14 @@ CETRIMONIUM BROMIDE,"Chất dưỡng tóc cation, bảo quản",0.05,0.1,"EU: t�
 GLYCERYL ROSINATE,"Nhựa tạo màng, bám (son)",1,10,,,,Đun chảy trong pha dầu.,Nhựa thông có thể gây dị ứng.,
 ALOE BARBADENSIS LEAF POWDER,Bột lô hội cô đặc (pha lại thành gel),0.1,1,"Bột cô đặc 200:1 – 0,5% tương đương 100% gel.",,,Pha nước.,,
 4-HYDROXYBENZOIC ACID,Chất bảo quản (axit của paraben),0.1,0.4,"EU: 0,4% (tính theo axit) cho một chất, tổng 0,8% khi phối paraben.",3,7,Hoà trong glycol hoặc pha nước nóng.,,Thời hạn thực tế cần thử thách vi sinh.
-SODIUM PARABEN,Chất bảo quản (muối paraben),0.1,0.4,"EU: 0,4% (tính theo axit) cho một chất, tổng 0,8%.",,,Pha nước.,Muối kiềm làm tăng pH.,Thời hạn thực tế cần thử thách vi sinh.
-SODIUM ETHYLPARABEN,Chất bảo quản (paraben dạng muối),0.1,0.4,"EU: 0,4% (tính theo axit) cho một ester, tổng 0,8%.",,,Pha nước.,Muối kiềm làm tăng pH.,Thời hạn thực tế cần thử thách vi sinh.
-POTASSIUM METHYLPARABEN,Chất bảo quản (paraben dạng muối),0.1,0.4,"EU: 0,4% (tính theo axit) cho một ester, tổng 0,8%.",,,Pha nước.,Muối kiềm làm tăng pH.,Thời hạn thực tế cần thử thách vi sinh.
-POTASSIUM ETHYLPARABEN,Chất bảo quản (paraben dạng muối),0.1,0.4,"EU: 0,4% (tính theo axit) cho một ester, tổng 0,8%.",,,Pha nước.,Muối kiềm làm tăng pH.,Thời hạn thực tế cần thử thách vi sinh.
-SODIUM PROPYLPARABEN,Chất bảo quản (paraben dạng muối),0.02,0.14,"EU: tổng propyl- và butylparaben tối đa 0,14% (tính theo axit).",,,Pha nước.,EU: cấm trong sản phẩm lưu cho vùng mặc tã trẻ dưới 3 tuổi.,Thời hạn thực tế cần thử thách vi sinh.
-SODIUM BUTYLPARABEN,Chất bảo quản (paraben dạng muối),0.02,0.14,"EU: tổng propyl- và butylparaben tối đa 0,14% (tính theo axit).",,,Pha nước.,EU: cấm trong sản phẩm lưu cho vùng mặc tã trẻ dưới 3 tuổi.,Thời hạn thực tế cần thử thách vi sinh.
-CALCIUM BENZOATE,Chất bảo quản (muối benzoat),0.2,0.5,"EU: 0,5% tính theo axit.",3,5.5,Pha nước.,Chỉ hiệu quả ở pH axit.,Thời hạn thực tế cần thử thách vi sinh.
-AMMONIUM BENZOATE,Chất bảo quản (muối benzoat),0.2,0.5,"EU: 0,5% tính theo axit.",3,5.5,Pha nước.,Chỉ hiệu quả ở pH axit.,Thời hạn thực tế cần thử thách vi sinh.
-PROPIONIC ACID,Chất bảo quản (chống nấm),0.2,2,EU: tối đa 2% tính theo axit.,3,5.5,Pha nước.,Mùi chua mạnh.,Thời hạn thực tế cần thử thách vi sinh.
-SODIUM PROPIONATE,Chất bảo quản (chống nấm),0.2,2,EU: tối đa 2% tính theo axit.,3,5.5,Pha nước.,,Thời hạn thực tế cần thử thách vi sinh.
-SODIUM SORBATE,Chất bảo quản (chống nấm),0.1,0.6,"EU: tối đa 0,6% tính theo axit.",3,5.5,Pha nước.,,Thời hạn thực tế cần thử thách vi sinh.
-UNDECYLENIC ACID,"Chất bảo quản, chống nấm",0.05,0.2,"EU: tối đa 0,2% tính theo axit khi làm chất bảo quản.",,,Pha dầu.,,Thời hạn thực tế cần thử thách vi sinh.
-SODIUM UNDECYLENATE,"Chất bảo quản, chống nấm",0.05,0.2,"EU: tối đa 0,2% tính theo axit.",,,Pha nước.,,Thời hạn thực tế cần thử thách vi sinh.
-POTASSIUM UNDECYLENATE,"Chất bảo quản, chống nấm",0.05,0.2,"EU: tối đa 0,2% tính theo axit.",,,Pha nước.,,Thời hạn thực tế cần thử thách vi sinh.
-SODIUM FORMATE,"Chất đệm, bảo quản",0.05,0.5,"EU: tối đa 0,5% tính theo axit formic.",,,Pha nước.,,
-POTASSIUM SALICYLATE,Chất bảo quản (muối salicylat),0.1,0.5,"EU: 0,5% tính theo axit.",3,5.5,Pha nước.,"Không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), không dùng cho sản phẩm vùng miệng.",Thời hạn thực tế cần thử thách vi sinh.
-MAGNESIUM SALICYLATE,Chất bảo quản (muối salicylat),0.1,0.5,"EU: 0,5% tính theo axit.",3,5.5,Pha nước.,"Không dùng cho trẻ dưới 3 tuổi (trừ dầu gội), không dùng cho sản phẩm vùng miệng.",Thời hạn thực tế cần thử thách vi sinh.
-CHLOROXYLENOL,"Chất bảo quản, kháng khuẩn (PCMX)",0.1,0.5,"EU: tối đa 0,5%.",,,Hoà trong glycol hoặc pha dầu.,"Có thể gây kích ứng, dị ứng.",Thời hạn thực tế cần thử thách vi sinh.
 DICHLOROBENZYL ALCOHOL,Chất bảo quản,0.05,0.15,"EU: tối đa 0,15%.",,,"Pha nguội, dưới 40 °C.",,Thời hạn thực tế cần thử thách vi sinh.
 CHLOROBUTANOL,Chất bảo quản,0.1,0.5,"EU: tối đa 0,5%.",,,"Pha nguội, dưới 40 °C.","EU: không dùng trong bình xịt; ghi ""Contains chlorobutanol"".",Thời hạn thực tế cần thử thách vi sinh.
-HEXAMIDINE DIISETHIONATE,"Chất bảo quản, kháng khuẩn (da mụn)",0.01,0.1,"EU: tối đa 0,1%.",,,Pha nước.,,Thời hạn thực tế cần thử thách vi sinh.
 HEXETIDINE,"Chất kháng khuẩn (nước súc miệng), bảo quản",0.05,0.1,"EU: tối đa 0,1%.",,,Pha nước.,,Thời hạn thực tế cần thử thách vi sinh.
 LAURTRIMONIUM CHLORIDE,"Chất dưỡng, bảo quản cation",0.05,0.1,"EU: tối đa 0,1% khi làm chất bảo quản.",,,Pha nước.,Kỵ chất hoạt động bề mặt anion.,
 STEARTRIMONIUM BROMIDE,"Chất dưỡng tóc, bảo quản cation",0.05,0.1,"EU: tối đa 0,1% khi làm chất bảo quản.",,,Pha dầu nóng.,Kỵ chất hoạt động bề mặt anion.,
 CETEARTRIMONIUM CHLORIDE,"Chất dưỡng tóc, bảo quản cation",0.05,0.1,"EU: tối đa 0,1% khi làm chất bảo quản.",,,Pha dầu nóng.,Kỵ chất hoạt động bề mặt anion.,
 COCOTRIMONIUM CHLORIDE,"Chất dưỡng, bảo quản cation",0.05,0.1,"EU: tối đa 0,1% khi làm chất bảo quản.",,,Pha nước.,Kỵ chất hoạt động bề mặt anion.,
 CHLORHEXIDINE,"Chất kháng khuẩn, bảo quản",0.05,0.3,"EU: tối đa 0,3% tính theo chlorhexidine.",,,Pha nước.,Kỵ chất anion; có thể gây ố răng.,Thời hạn thực tế cần thử thách vi sinh.
-SODIUM PHENYLBENZIMIDAZOLE SULFONATE,Chất lọc UVB tan nước (ensulizole dạng muối),1,8,EU: tối đa 8% tính theo axit.,7,8,Pha nước; trung hoà về pH ≥ 7.,Kết tủa ở pH axit.,
-POTASSIUM PHENYLBENZIMIDAZOLE SULFONATE,Chất lọc UVB tan nước,1,8,EU: tối đa 8% tính theo axit.,7,8,Pha nước.,Kết tủa ở pH axit.,
-DISODIUM PHENYL DIBENZIMIDAZOLE TETRASULFONATE,Chất lọc UVA tan nước,1,10,EU: tối đa 10% tính theo axit.,7,8,Pha nước.,,
-BENZYLIDENE CAMPHOR SULFONIC ACID,Chất lọc UV,1,6,EU: tối đa 6% tính theo axit.,,,Pha nước.,,
-POLYSILICONE-15,Chất lọc UVB polymer,1,10,EU: tối đa 10%.,,,Pha dầu.,,
-PEG-25 PABA,Chất lọc UVB,1,10,EU: tối đa 10%.,,,Pha nước.,,
 BENZOPHENONE-5,"Chất lọc UV, chống phai màu sản phẩm",0.1,5,EU: tối đa 5% tính theo axit.,,,Pha nước.,,
 CAMPHOR BENZALKONIUM METHOSULFATE,Chất lọc UVB,1,6,EU: tối đa 6%.,,,Pha nước.,,
 SODIUM DODECYLBENZENESULFONATE,Chất hoạt động bề mặt anion mạnh,3,15,,6,8,Pha nước.,Có thể khô da; ít dùng cho mặt.,
@@ -201,21 +175,9 @@ CETALKONIUM CHLORIDE,"Chất bảo quản, kháng khuẩn cation",0.02,0.1,"Ch�
 LAURTRIMONIUM BROMIDE,"Chất bảo quản, chống tĩnh điện cation",0.02,0.1,"Chất bảo quản Phụ lục V: dùng trong giới hạn của phụ lục, nên phối hợp với chất bảo quản khác để phổ rộng. Tối đa 0,1% khi dùng bảo quản.",,,Pha nước.,Không phối hợp với chất hoạt động bề mặt anion.,
 MYRTRIMONIUM BROMIDE,Chất bảo quản cation,0.02,0.1,"Chất bảo quản Phụ lục V: dùng trong giới hạn của phụ lục, nên phối hợp với chất bảo quản khác để phổ rộng. Tối đa 0,1% khi dùng bảo quản.",,,Pha nước.,Không phối hợp với chất hoạt động bề mặt anion.,
 HEXAMIDINE,"Chất bảo quản, kháng khuẩn",0.01,0.1,"Chất bảo quản Phụ lục V: dùng trong giới hạn của phụ lục, nên phối hợp với chất bảo quản khác để phổ rộng. Tối đa 0,1%.",,,Pha nước.,,
-CALCIUM UNDECYLENATE,"Chất bảo quản, chống nấm",0.1,0.2,"Chất bảo quản Phụ lục V: dùng trong giới hạn của phụ lục, nên phối hợp với chất bảo quản khác để phổ rộng. Tối đa 0,2% tính theo axit.",,,Pha nước.,,
-CALCIUM SALICYLATE,Chất bảo quản,0.1,0.5,"Chất bảo quản Phụ lục V: dùng trong giới hạn của phụ lục, nên phối hợp với chất bảo quản khác để phổ rộng. Tối đa 0,5% tính theo axit; không dùng cho trẻ dưới 3 tuổi (trừ dầu gội).",3,5.5,Pha nước.,,
-POTASSIUM PROPIONATE,Chất bảo quản,0.5,2,"Chất bảo quản Phụ lục V: dùng trong giới hạn của phụ lục, nên phối hợp với chất bảo quản khác để phổ rộng. Tối đa 2% tính theo axit.",3,5.5,Pha nước.,,
-AMMONIUM PROPIONATE,Chất bảo quản,0.5,2,"Chất bảo quản Phụ lục V: dùng trong giới hạn của phụ lục, nên phối hợp với chất bảo quản khác để phổ rộng. Tối đa 2% tính theo axit.",3,5.5,Pha nước.,,
-MAGNESIUM PROPIONATE,Chất bảo quản,0.5,2,"Chất bảo quản Phụ lục V: dùng trong giới hạn của phụ lục, nên phối hợp với chất bảo quản khác để phổ rộng. Tối đa 2% tính theo axit.",3,5.5,Pha nước.,,
-POTASSIUM PARABEN,Chất bảo quản (muối paraben),0.1,0.4,"Chất bảo quản Phụ lục V: dùng trong giới hạn của phụ lục, nên phối hợp với chất bảo quản khác để phổ rộng. Tối đa 0,4% tính theo axit cho một paraben, 0,8% khi phối hợp.",,,Pha nước.,,
-CALCIUM PARABEN,Chất bảo quản (muối paraben),0.1,0.4,"Chất bảo quản Phụ lục V: dùng trong giới hạn của phụ lục, nên phối hợp với chất bảo quản khác để phổ rộng. Tối đa 0,4% tính theo axit cho một paraben, 0,8% khi phối hợp.",,,Pha nước.,,
-POTASSIUM BUTYLPARABEN,Chất bảo quản (muối butylparaben),0.05,0.14,"Chất bảo quản Phụ lục V: dùng trong giới hạn của phụ lục, nên phối hợp với chất bảo quản khác để phổ rộng. Butyl và propylparaben cộng lại tối đa 0,14% tính theo axit.",,,Pha nước.,Không dùng trong sản phẩm lưu trên vùng quấn tã của trẻ dưới 3 tuổi.,
-POTASSIUM PROPYLPARABEN,Chất bảo quản (muối propylparaben),0.05,0.14,"Chất bảo quản Phụ lục V: dùng trong giới hạn của phụ lục, nên phối hợp với chất bảo quản khác để phổ rộng. Butyl và propylparaben cộng lại tối đa 0,14% tính theo axit.",,,Pha nước.,Không dùng trong sản phẩm lưu trên vùng quấn tã của trẻ dưới 3 tuổi.,
-PHENOXYISOPROPANOL,"Chất bảo quản, dung môi",0.5,1,"Chất bảo quản Phụ lục V: dùng trong giới hạn của phụ lục, nên phối hợp với chất bảo quản khác để phổ rộng. Chỉ sản phẩm rửa trôi, tối đa 1% (bảo quản).",,,"Pha nguội, dưới 40 °C.",,
-POTASSIUM METABISULFITE,"Chất chống oxy hoá, khử",0.05,0.3,"Tối đa 0,2% tính theo SO2 tự do khi bảo quản; dùng nhiều trong thuốc nhuộm tóc theo Phụ lục III.",,,Pha nước.,,
 POLYACRYLAMIDOMETHYL BENZYLIDENE CAMPHOR,Chất lọc UVB,1,6,"Chất lọc UV Phụ lục VI, tối đa 6%.",,,Pha dầu.,,
 BARIUM SULFATE,"Bột độn, làm mờ (phấn)",1,10,,,,Trộn bột hoặc phân tán.,,
 CALCIUM SULFATE,"Bột độn, mài nhẹ (phấn, kem đánh răng)",1,10,,,,Trộn bột hoặc phân tán.,,
-GUANINE,Chất tạo ánh ngọc trai tự nhiên,0.1,2,,,,Trộn bột hoặc phân tán.,,
 TIN OXIDE,Lớp phủ khoáng trong bột ánh ngọc trai,0.1,2,,,,Trộn bột hoặc phân tán.,,
 MAGNESIUM NITRATE,Chất ổn định trong nguyên liệu isothiazolinone,0.01,0.1,"Thường có sẵn trong nguyên liệu, không thêm riêng.",,,Pha nước.,,
 DENATONIUM BENZOATE,"Chất tạo vị đắng (biến tính cồn, chống nuốt)",0.0005,0.005,Thường đi kèm cồn biến tính.,,,Pha nước.,,
@@ -235,7 +197,6 @@ DI-C12-13 ALKYL MALATE,"Chất làm mềm, phân tán bột màu",1,10,,,,Pha d�
 HYDROGENATED MICROCRYSTALLINE CERA,Sáp vi tinh thể tạo cấu trúc,1,10,,,,Pha dầu 75–80 °C.,,
 SODIUM HYALURONATE DIMETHYLSILANOL,Hyaluronat gắn silanol (giữ ẩm),1,5,,,,Pha nước.,,
 SERICA,"Tơ tằm (dưỡng, mượt)",0.1,2,,,,Pha nước.,,
-ERYTHRULOSE,"Chất tạo màu da nâu (tự rám, dùng cùng DHA)",1,3,,3,5,"Pha nguội, dưới 40 °C.",,
 BETAINE SALICYLATE,Dẫn xuất BHA dịu (tẩy tế bào chết),1,3.5,"Tính theo axit salicylic không quá 2% (khoảng 3,5% betaine salicylate).",3.5,4.5,Pha nước.,Không dùng cho trẻ dưới 3 tuổi; dùng kem chống nắng.,
 HYPOCHLOROUS ACID,"Axit hypochlorơ (làm sạch, kháng khuẩn)",0.005,0.02,Dung dịch điện hoá pha sẵn; không tự pha.,4,6,Pha nước.,Không phối hợp với hoạt chất khác; bảo quản tránh sáng.,
 HAMAMELIS VIRGINIANA FLOWER WATER,"Nước cất hoa phỉ (làm se, dịu)",5,30,,,,Pha nước.,,
@@ -480,7 +441,6 @@ ISOPROPYL BENZOATE,"Este benzoat: dung môi, làm mềm, hỗ trợ bảo quản
 PROPYL BENZOATE,"Este benzoat: dung môi, làm mềm, hỗ trợ bảo quản",0.1,0.5,"Muối và este benzoat (Phụ lục V/1a): khi dùng để bảo quản tối đa 0,5% tính theo axit benzoic; hiệu quả ở pH dưới 5,5.",,,Pha dầu.,,
 METHYL BENZOATE,"Este benzoat: dung môi, làm mềm, hỗ trợ bảo quản",0.1,0.5,"Muối và este benzoat (Phụ lục V/1a): khi dùng để bảo quản tối đa 0,5% tính theo axit benzoic; hiệu quả ở pH dưới 5,5.",,,Pha dầu.,,
 PHENYL BENZOATE,"Este benzoat: dung môi, làm mềm, hỗ trợ bảo quản",0.1,0.5,"Muối và este benzoat (Phụ lục V/1a): khi dùng để bảo quản tối đa 0,5% tính theo axit benzoic; hiệu quả ở pH dưới 5,5.",,,Pha dầu.,,
-MAGNESIUM BENZOATE,Chất bảo quản,0.1,0.5,"Muối và este benzoat (Phụ lục V/1a): khi dùng để bảo quản tối đa 0,5% tính theo axit benzoic; hiệu quả ở pH dưới 5,5.",3.5,5.5,Pha nước.,,
 DIBROMOHEXAMIDINE ISETHIONATE,"Chất bảo quản, kháng khuẩn",0.05,0.1,"Phụ lục V/15: tối đa 0,1%.",,,Pha nước.,Dùng trong giới hạn phụ lục; nên phối hợp chất bảo quản khác để phổ rộng.,
 HEXAMIDINE PARABEN,Chất bảo quản,0.05,0.1,"Phụ lục V/47: tối đa 0,1%.",,,Pha nước.,Dùng trong giới hạn phụ lục; nên phối hợp chất bảo quản khác để phổ rộng.,
 HEXAMIDINE DIPARABEN,Chất bảo quản,0.05,0.1,"Phụ lục V/47: tối đa 0,1%.",,,Pha nước.,Dùng trong giới hạn phụ lục; nên phối hợp chất bảo quản khác để phổ rộng.,

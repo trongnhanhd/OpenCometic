@@ -57,6 +57,10 @@
 - `catalog/inci_catalog.csv`: thêm 15 chất phổ biến tiếp theo (Open Beauty Facts), thứ hạng 2758–2772; tổng 2772 (1756 popular).
 - `catalog/catalog_guides.csv`: thêm 71 hướng dẫn (tổng 1998): muối kẽm tan theo Phụ lục III/24 (sửa đổi (EU) 2026/909, tối đa 1% tính theo Zn), kẽm phenolsulfonat (III/25), nhôm zirconi chống mồ hôi (III/50), flo amin cho răng miệng, amoniac (III/4), amit DEA/DIPA, chiết xuất và nước cất thông/bách/linh sam (chỉ số peroxide dưới 10 mmol/L), cùng chiết xuất, nước cất thực vật và chất phổ biến còn lại. Bỏ qua chất có tên trong Phụ lục II (borat, zirconi dioxit, copolymer styrene/acrylat natri), hương liệu, chất màu, thuốc nhuộm tóc.
 
+## v2.25.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm 40 nguyên liệu có giới hạn, tổng 1517. Gồm 10 muối paraben, axit propionic và 4 muối propionat, natri sorbat, axit undecylenic và 3 muối, natri format, 3 muối salicylat, 3 muối benzoat, chloroxylenol, hexamidine diisethionat, phenoxyisopropanol, natri sulfit, kali metabisulfit (Phụ lục V, EU và ASEAN cùng mức), 6 chất lọc UV dạng muối hoặc polymer (Phụ lục VI, chỉ EU), erythrulose và guanine.
+- Thêm 76 giới hạn pháp lý (quy về axit khi là muối) và 39 cảnh báo, quản trị viên đã duyệt trong migration. Danh mục còn 569 hướng dẫn biên tập riêng. Migration `20261222100000_ingredient_library_v45.sql`.
+
 ## v2.24.0 – 2026-12-16
 - Thư viện nguyên liệu: thêm long não (camphor), tổng 1477. Kèm cảnh báo nguy hiểm khi nuốt và khi dùng cho trẻ nhỏ, quản trị viên đã duyệt trong migration. Migration `20261222000000_ingredient_library_v44.sql`.
 
