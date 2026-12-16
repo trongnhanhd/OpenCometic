@@ -1665,5 +1665,107 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_retinal",
+    "scope": "ingredient",
+    "target_id": "ing_retinal",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Retinal: retinoid mạnh, dễ kích ứng; bắt đầu 0,02–0,05%, dùng ban đêm và chống nắng ban ngày. Phụ nữ mang thai hoặc cho con bú không nên dùng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_retinyl_propionate",
+    "scope": "ingredient",
+    "target_id": "ing_retinyl_propionate",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Retinyl propionat: retinoid; dùng ban đêm, chống nắng ban ngày. Phụ nữ mang thai nên hỏi bác sĩ.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hpr",
+    "scope": "ingredient",
+    "target_id": "ing_hpr",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "HPR: retinoid; tính nồng độ theo hoạt chất (dung dịch 10% dùng 1% thì chỉ có 0,1% HPR). Phụ nữ mang thai hoặc cho con bú không nên dùng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sulfur",
+    "scope": "ingredient",
+    "target_id": "ing_sulfur",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Lưu huỳnh: làm khô và có thể kích ứng; chỉ bôi vùng có mụn, không dùng chung lần với retinoid hoặc benzoyl peroxid.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_methyl_nicotinate",
+    "scope": "ingredient",
+    "target_id": "ing_methyl_nicotinate",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Methyl nicotinat: gây đỏ, nóng da mạnh; không quá 0,5%, không dùng trên mặt, da tổn thương hay cho trẻ em.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_capsicum",
+    "scope": "ingredient",
+    "target_id": "ing_capsicum_extract",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Chiết xuất ớt: gây nóng rát; đeo găng khi pha, tránh mắt, niêm mạc, da tổn thương; không dùng cho trẻ em.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
