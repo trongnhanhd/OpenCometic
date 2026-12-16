@@ -60749,6 +60749,1087 @@
       "status": "approved",
       "origin": "plant",
       "is_vegan": true
+    },
+    {
+      "id": "ing_allyl_caproate",
+      "name_vi": "Allyl caproat",
+      "name_en": "Allyl caproate",
+      "inci_name": "Allyl Caproate",
+      "is_blend": false,
+      "inci_components": [
+        "Allyl Caproate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.1
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Mùi dứa. Este allyl: lượng allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/140).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_allyl_cyclohexylpropionate",
+      "name_vi": "Allyl cyclohexylpropionat",
+      "name_en": "Allyl cyclohexylpropionate",
+      "inci_name": "Allyl Cyclohexylpropionate",
+      "is_blend": false,
+      "inci_components": [
+        "Allyl Cyclohexylpropionate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.1
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Mùi dứa ngọt. Este allyl: lượng allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/138).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_allyl_heptanoate",
+      "name_vi": "Allyl heptanoat",
+      "name_en": "Allyl heptanoate",
+      "inci_name": "Allyl Heptanoate",
+      "is_blend": false,
+      "inci_components": [
+        "Allyl Heptanoate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.1
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Mùi trái cây, dứa. Este allyl: lượng allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/139).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_allyl_phenoxyacetate",
+      "name_vi": "Allyl phenoxyacetat",
+      "name_en": "Allyl phenoxyacetate",
+      "inci_name": "Allyl Phenoxyacetate",
+      "is_blend": false,
+      "inci_components": [
+        "Allyl Phenoxyacetate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.1
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Mùi mật ong, dứa. Este allyl: lượng allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/143).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_allyl_isovalerate",
+      "name_vi": "Allyl isovalerat",
+      "name_en": "Allyl isovalerate",
+      "inci_name": "Allyl Isovalerate",
+      "is_blend": false,
+      "inci_components": [
+        "Allyl Isovalerate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.1
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Mùi táo, trái cây. Este allyl: lượng allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/141).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_isoamyl_allylglycolate",
+      "name_vi": "Isoamyl allylglycolat",
+      "name_en": "Isoamyl allylglycolate",
+      "inci_name": "Isoamyl Allylglycolate",
+      "is_blend": false,
+      "inci_components": [
+        "Isoamyl Allylglycolate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Mùi trái cây, galbanum. Este allyl: lượng allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/147).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_allyl_heptine_carbonate",
+      "name_vi": "Allyl heptine carbonat",
+      "name_en": "Allyl heptine carbonate",
+      "inci_name": "Allyl Heptine Carbonate",
+      "is_blend": false,
+      "inci_components": [
+        "Allyl Heptine Carbonate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.0005,
+        "max": 0.002
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Mùi lá xanh. Phụ lục III/152: tối đa 0,002%; không dùng cùng este axit 2-alkynoic khác.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_amylcyclopentenone",
+      "name_vi": "Amylcyclopentenon",
+      "name_en": "Amylcyclopentenone",
+      "inci_name": "Amylcyclopentenone",
+      "is_blend": false,
+      "inci_components": [
+        "Amylcyclopentenone"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.1
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Mùi hoa nhài. Phụ lục III/153: tối đa 0,1%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_4_tert_butyldihydrocinnamaldehyde",
+      "name_vi": "4-tert-Butyldihydrocinnamaldehyd (bourgeonal)",
+      "name_en": "Bourgeonal",
+      "inci_name": "4-tert-Butyldihydrocinnamaldehyde",
+      "is_blend": false,
+      "inci_components": [
+        "4-tert-Butyldihydrocinnamaldehyde"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.6
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Mùi hoa linh lan. Phụ lục III/155: tối đa 0,6%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_rose_ketone_5",
+      "name_vi": "Rose ketone-5",
+      "name_en": "Rose ketone-5",
+      "inci_name": "Rose Ketone-5",
+      "is_blend": false,
+      "inci_components": [
+        "Rose Ketone-5"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.02
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Mùi hoa hồng, trái cây. Phụ lục III/164: tối đa 0,02%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_perillaldehyde",
+      "name_vi": "Perillaldehyd",
+      "name_en": "Perillaldehyde",
+      "inci_name": "Perillaldehyde",
+      "is_blend": false,
+      "inci_components": [
+        "Perillaldehyde"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.1
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Mùi tía tô. Phụ lục III/169: tối đa 0,1% (trừ sản phẩm răng miệng).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_isobergamate",
+      "name_vi": "Isobergamat",
+      "name_en": "Isobergamate",
+      "inci_name": "Isobergamate",
+      "is_blend": false,
+      "inci_components": [
+        "Isobergamate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.1
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Mùi bergamot. Phụ lục III/170: tối đa 0,1%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_scentenal",
+      "name_vi": "Scentenal",
+      "name_en": "Scentenal",
+      "inci_name": "Scentenal",
+      "is_blend": false,
+      "inci_components": [
+        "Scentenal"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Mùi aldehyde, ozone. Phụ lục III/171: tối đa 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_3_methylnon_2_enenitrile",
+      "name_vi": "3-Methylnon-2-enenitril",
+      "name_en": "3-Methylnon-2-enenitrile",
+      "inci_name": "3-Methylnon-2-Enenitrile",
+      "is_blend": false,
+      "inci_components": [
+        "3-Methylnon-2-Enenitrile"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Mùi cam, lá xanh. Phụ lục III/172: tối đa 0,2%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_amylvinylcarbinyl_acetate",
+      "name_vi": "Amylvinylcarbinyl acetat",
+      "name_en": "Amylvinylcarbinyl acetate",
+      "inci_name": "Amylvinylcarbinyl Acetate",
+      "is_blend": false,
+      "inci_components": [
+        "Amylvinylcarbinyl Acetate"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.3
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Mùi nấm, oải hương. Phụ lục III/174: tối đa 0,3% (trừ răng miệng).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_isocyclogeraniol",
+      "name_vi": "Isocyclogeraniol",
+      "name_en": "Isocyclogeraniol",
+      "inci_name": "Isocyclogeraniol",
+      "is_blend": false,
+      "inci_components": [
+        "Isocyclogeraniol"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Mùi lá xanh, gỗ. Phụ lục III/176: tối đa 0,5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_2_hexylidenecyclopentanone",
+      "name_vi": "2-Hexylidenecyclopentanon",
+      "name_en": "2-Hexylidenecyclopentanone",
+      "inci_name": "2-Hexylidenecyclopentanone",
+      "is_blend": false,
+      "inci_components": [
+        "2-Hexylidenecyclopentanone"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.06
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Mùi trái cây, hoa. Phụ lục III/177: tối đa 0,06% (trừ răng miệng).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_methylheptadienone",
+      "name_vi": "Methylheptadienon",
+      "name_en": "Methylheptadienone",
+      "inci_name": "Methylheptadienone",
+      "is_blend": false,
+      "inci_components": [
+        "Methylheptadienone"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.0005,
+        "max": 0.002
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Mùi xanh, cam chanh. Phụ lục III/178: tối đa 0,002% (trừ răng miệng).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_p_methylhydrocinnamic_aldehyde",
+      "name_vi": "p-Methylhydrocinnamic aldehyd",
+      "name_en": "p-Methylhydrocinnamic aldehyde",
+      "inci_name": "p-Methylhydrocinnamic Aldehyde",
+      "is_blend": false,
+      "inci_components": [
+        "p-Methylhydrocinnamic Aldehyde"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.2
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Mùi hoa, xanh. Phụ lục III/179: tối đa 0,2%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_acetyl_hexamethyl_indan",
+      "name_vi": "Acetyl hexamethyl indan (xạ hương phantolide)",
+      "name_en": "Acetyl hexamethyl indan",
+      "inci_name": "Acetyl Hexamethyl Indan",
+      "is_blend": false,
+      "inci_components": [
+        "Acetyl Hexamethyl Indan"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 2.0
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Xạ hương đa vòng. Phụ lục III/134: sản phẩm lưu trên da tối đa 2%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_acetyl_hexamethyl_tetralin",
+      "name_vi": "Acetyl hexamethyl tetralin (xạ hương tonalide)",
+      "name_en": "Acetyl hexamethyl tetralin",
+      "inci_name": "Acetyl Hexamethyl Tetralin",
+      "is_blend": false,
+      "inci_components": [
+        "Acetyl Hexamethyl Tetralin"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.1
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Xạ hương đa vòng. Phụ lục III/182: lưu trên da 0,1% (sản phẩm cồn 1%, nước hoa 2,5%, kem thơm 0,5%), rửa trôi 0,2%; không dùng cho sản phẩm răng miệng.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_musk_xylene",
+      "name_vi": "Xạ hương xylen",
+      "name_en": "Musk xylene",
+      "inci_name": "Musk Xylene",
+      "is_blend": false,
+      "inci_components": [
+        "Musk Xylene"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.03
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Xạ hương nitro. Phụ lục III/96: nước hoa 1%, eau de toilette 0,4%, sản phẩm khác 0,03%; không dùng cho sản phẩm răng miệng. Chất đáng lo ngại về môi trường.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_musk_ketone",
+      "name_vi": "Xạ hương keton",
+      "name_en": "Musk ketone",
+      "inci_name": "Musk Ketone",
+      "is_blend": false,
+      "inci_components": [
+        "Musk Ketone"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.042
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Xạ hương nitro. Phụ lục III/97: nước hoa 1,4%, eau de toilette 0,56%, sản phẩm khác 0,042%; không dùng cho sản phẩm răng miệng.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_gamma_terpinene",
+      "name_vi": "Gamma-terpinene",
+      "name_en": "Gamma-terpinene",
+      "inci_name": "Gamma-Terpinene",
+      "is_blend": false,
+      "inci_components": [
+        "Gamma-Terpinene"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Terpen mùi cam chanh, gỗ. Phụ lục III/132: nguyên liệu cần chỉ số peroxide dưới 10 mmol/L.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_terpene_alcohols_acetates",
+      "name_vi": "Acetat của rượu terpen",
+      "name_en": "Terpene alcohols acetates",
+      "inci_name": "Terpene Alcohols Acetates",
+      "is_blend": false,
+      "inci_components": [
+        "Terpene Alcohols Acetates"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Hỗn hợp acetat terpen mùi gỗ, hoa. Phụ lục III/127: chỉ số peroxide dưới 10 mmol/L.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "plant_or_synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_triclocarban",
+      "name_vi": "Triclocarban",
+      "name_en": "Triclocarban",
+      "inci_name": "Triclocarban",
+      "is_blend": false,
+      "inci_components": [
+        "Triclocarban"
+      ],
+      "functions": [
+        "preservative",
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.2
+      },
+      "allergens": [],
+      "notes": "Chất kháng khuẩn (xà phòng). Phụ lục V/23: làm chất bảo quản tối đa 0,2% (không dùng cho nước súc miệng); Phụ lục III/100: sản phẩm rửa trôi tối đa 1,5%. Nghi ngờ gây rối loạn nội tiết.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_hydroxymethylglycinate",
+      "name_vi": "Natri hydroxymethylglycinat",
+      "name_en": "Sodium hydroxymethylglycinate",
+      "inci_name": "Sodium Hydroxymethylglycinate",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium Hydroxymethylglycinate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản giải phóng formaldehyde. Phụ lục V/51: tối đa 0,5%. Giải phóng formaldehyde; ghi nhãn khi formaldehyde tự do ≥ 0,001%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_glyoxal",
+      "name_vi": "Glyoxal",
+      "name_en": "Glyoxal",
+      "inci_name": "Glyoxal",
+      "is_blend": false,
+      "inci_components": [
+        "Glyoxal"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.01
+      },
+      "allergens": [],
+      "notes": "Tạp chất, chất liên kết. Phụ lục III/194: tối đa 100 mg/kg (0,01%) trong sản phẩm.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_toluene",
+      "name_vi": "Toluen",
+      "name_en": "Toluene",
+      "inci_name": "Toluene",
+      "is_blend": false,
+      "inci_components": [
+        "Toluene"
+      ],
+      "functions": [
+        "solvent"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 25.0
+      },
+      "allergens": [],
+      "notes": "Dung môi sơn móng. Phụ lục III/185: chỉ sơn móng, tối đa 25%; ghi 'Để xa tầm tay trẻ em, chỉ dùng cho người lớn'.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_urea_peroxide",
+      "name_vi": "Ure peroxid (carbamide peroxide)",
+      "name_en": "Urea peroxide",
+      "inci_name": "Urea Peroxide",
+      "is_blend": false,
+      "inci_components": [
+        "Urea Peroxide"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Chất giải phóng hydro peroxid (làm trắng răng, tóc). Phụ lục III/12: tính theo H2O2 giải phóng (khoảng 36% khối lượng). Tóc 12%, da 4%, móng 2%, răng miệng 0,1%; làm trắng răng 0,1–6% chỉ qua nha sĩ.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_pvp_hydrogen_peroxide",
+      "name_vi": "PVP-hydro peroxid",
+      "name_en": "PVP-hydrogen peroxide",
+      "inci_name": "PVP-Hydrogen Peroxide",
+      "is_blend": false,
+      "inci_components": [
+        "PVP-Hydrogen Peroxide"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Phức giải phóng hydro peroxid. Phụ lục III/12: tính theo H2O2 giải phóng (tuỳ hàm lượng của nhà cung cấp, thường khoảng 20%). Tóc 12%, da 4%, móng 2%, răng miệng 0,1%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_zinc_peroxide",
+      "name_vi": "Kẽm peroxid",
+      "name_en": "Zinc peroxide",
+      "inci_name": "Zinc Peroxide",
+      "is_blend": false,
+      "inci_components": [
+        "Zinc Peroxide"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất oxy hoá, giải phóng hydro peroxid. Phụ lục III/12: tính theo H2O2 giải phóng; đồng thời theo giới hạn kẽm (Phụ lục III/24).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_strontium_peroxide",
+      "name_vi": "Stronti peroxid",
+      "name_en": "Strontium peroxide",
+      "inci_name": "Strontium Peroxide",
+      "is_blend": false,
+      "inci_components": [
+        "Strontium Peroxide"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất oxy hoá cho thuốc tẩy tóc chuyên nghiệp. Phụ lục III/64: chỉ sản phẩm tóc rửa trôi chuyên nghiệp, tối đa 4,5% tính theo stronti; đồng thời theo giới hạn H2O2 (III/12).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_zinc_salicylate",
+      "name_vi": "Kẽm salicylat",
+      "name_en": "Zinc salicylate",
+      "inci_name": "Zinc Salicylate",
+      "is_blend": false,
+      "inci_components": [
+        "Zinc Salicylate"
+      ],
+      "functions": [
+        "active",
+        "preservative_booster"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Muối kẽm kháng khuẩn, làm se. Phụ lục III/24: tối đa 1% tính theo kẽm (nước súc miệng 0,1%).",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_zinc_thiosalicylate",
+      "name_vi": "Kẽm thiosalicylat",
+      "name_en": "Zinc thiosalicylate",
+      "inci_name": "Zinc Thiosalicylate",
+      "is_blend": false,
+      "inci_components": [
+        "Zinc Thiosalicylate"
+      ],
+      "functions": [
+        "antioxidant",
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Muối kẽm chống oxy hoá, dưỡng tóc. Phụ lục III/24: tối đa 1% tính theo kẽm.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ciclopirox_olamine",
+      "name_vi": "Ciclopirox olamine",
+      "name_en": "Ciclopirox olamine",
+      "inci_name": "Ciclopirox Olamine",
+      "is_blend": false,
+      "inci_components": [
+        "Ciclopirox Olamine"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Hoạt chất trị gàu, nấm da đầu. Có nhóm amin (Phụ lục III/61): không dùng với chất tạo nitrosamin, amin bậc hai tối đa 0,5%. Dùng trong dầu gội trị gàu 0,5–1%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_diethyl_caprylamide",
+      "name_vi": "Diethyl caprylamide",
+      "name_en": "Diethyl caprylamide",
+      "inci_name": "Diethyl Caprylamide",
+      "is_blend": false,
+      "inci_components": [
+        "Diethyl Caprylamide"
+      ],
+      "functions": [
+        "solvent",
+        "fragrance"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Dung môi, chất che mùi. Amit (Phụ lục III/60): không dùng với chất tạo nitrosamin; amin bậc hai trong nguyên liệu tối đa 5%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tea_acrylates_acrylonitrogens_copolymer",
+      "name_vi": "TEA-acrylates/acrylonitrogens copolymer",
+      "name_en": "TEA-acrylates/acrylonitrogens copolymer",
+      "inci_name": "TEA-Acrylates/Acrylonitrogens Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "TEA-Acrylates/Acrylonitrogens Copolymer"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polymer tạo màng, giữ nếp. Muối TEA (Phụ lục III/62): sản phẩm lưu trên da tối đa 2,5% TEA; không dùng với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
     }
   ],
   "regulatory_limits": [
@@ -70826,6 +71907,370 @@
       "conditions": "Chỉ chiết xuất và sản phẩm chưng cất; nhựa thô bị cấm.",
       "source_id": "src_eu_annex_iii",
       "note": null
+    },
+    {
+      "id": "lim_allyl_heptine_carbonate",
+      "ingredient_id": "ing_allyl_heptine_carbonate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/152",
+      "product_type": "all",
+      "max_pct": 0.002,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Không dùng cùng este axit 2-alkynoic khác (ví dụ methyl heptine carbonate).",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_amylcyclopentenone",
+      "ingredient_id": "ing_amylcyclopentenone",
+      "jurisdiction": "EU",
+      "ref": "Annex III/153",
+      "product_type": "all",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_4_tert_butyldihydrocinnamaldehyde",
+      "ingredient_id": "ing_4_tert_butyldihydrocinnamaldehyde",
+      "jurisdiction": "EU",
+      "ref": "Annex III/155",
+      "product_type": "all",
+      "max_pct": 0.6,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_rose_ketone_5",
+      "ingredient_id": "ing_rose_ketone_5",
+      "jurisdiction": "EU",
+      "ref": "Annex III/164",
+      "product_type": "all",
+      "max_pct": 0.02,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_perillaldehyde",
+      "ingredient_id": "ing_perillaldehyde",
+      "jurisdiction": "EU",
+      "ref": "Annex III/169",
+      "product_type": "all",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Trừ sản phẩm răng miệng.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_isobergamate",
+      "ingredient_id": "ing_isobergamate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/170",
+      "product_type": "all",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_scentenal",
+      "ingredient_id": "ing_scentenal",
+      "jurisdiction": "EU",
+      "ref": "Annex III/171",
+      "product_type": "all",
+      "max_pct": 0.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_3_methylnon_2_enenitrile",
+      "ingredient_id": "ing_3_methylnon_2_enenitrile",
+      "jurisdiction": "EU",
+      "ref": "Annex III/172",
+      "product_type": "all",
+      "max_pct": 0.2,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_amylvinylcarbinyl_acetate",
+      "ingredient_id": "ing_amylvinylcarbinyl_acetate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/174",
+      "product_type": "all",
+      "max_pct": 0.3,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Trừ sản phẩm răng miệng.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_isocyclogeraniol",
+      "ingredient_id": "ing_isocyclogeraniol",
+      "jurisdiction": "EU",
+      "ref": "Annex III/176",
+      "product_type": "all",
+      "max_pct": 0.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_2_hexylidenecyclopentanone",
+      "ingredient_id": "ing_2_hexylidenecyclopentanone",
+      "jurisdiction": "EU",
+      "ref": "Annex III/177",
+      "product_type": "all",
+      "max_pct": 0.06,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Trừ sản phẩm răng miệng.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_methylheptadienone",
+      "ingredient_id": "ing_methylheptadienone",
+      "jurisdiction": "EU",
+      "ref": "Annex III/178",
+      "product_type": "all",
+      "max_pct": 0.002,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Trừ sản phẩm răng miệng.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_p_methylhydrocinnamic_aldehyde",
+      "ingredient_id": "ing_p_methylhydrocinnamic_aldehyde",
+      "jurisdiction": "EU",
+      "ref": "Annex III/179",
+      "product_type": "all",
+      "max_pct": 0.2,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_acetyl_hexamethyl_indan",
+      "ingredient_id": "ing_acetyl_hexamethyl_indan",
+      "jurisdiction": "EU",
+      "ref": "Annex III/134",
+      "product_type": "leave_on",
+      "max_pct": 2.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_acetyl_hexamethyl_tetralin",
+      "ingredient_id": "ing_acetyl_hexamethyl_tetralin",
+      "jurisdiction": "EU",
+      "ref": "Annex III/182",
+      "product_type": "leave_on",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Sản phẩm cồn 1%, nước hoa 2,5%, kem thơm 0,5%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_musk_xylene",
+      "ingredient_id": "ing_musk_xylene",
+      "jurisdiction": "EU",
+      "ref": "Annex III/96",
+      "product_type": "all",
+      "max_pct": 0.03,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Nước hoa 1%, eau de toilette 0,4%; không dùng cho răng miệng.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_musk_ketone",
+      "ingredient_id": "ing_musk_ketone",
+      "jurisdiction": "EU",
+      "ref": "Annex III/97",
+      "product_type": "all",
+      "max_pct": 0.042,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Nước hoa 1,4%, eau de toilette 0,56%; không dùng cho răng miệng.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_acetyl_hexamethyl_tetralin_rinse",
+      "ingredient_id": "ing_acetyl_hexamethyl_tetralin",
+      "jurisdiction": "EU",
+      "ref": "Annex III/182",
+      "product_type": "rinse_off",
+      "max_pct": 0.2,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_triclocarban",
+      "ingredient_id": "ing_triclocarban",
+      "jurisdiction": "EU",
+      "ref": "Annex V/23",
+      "product_type": "all",
+      "max_pct": 0.2,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Làm chất bảo quản; không dùng cho nước súc miệng. Ngoài mục đích bảo quản: sản phẩm rửa trôi 1,5% (Phụ lục III/100).",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_sodium_hydroxymethylglycinate",
+      "ingredient_id": "ing_sodium_hydroxymethylglycinate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/51",
+      "product_type": "all",
+      "max_pct": 0.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_glyoxal",
+      "ingredient_id": "ing_glyoxal",
+      "jurisdiction": "EU",
+      "ref": "Annex III/194",
+      "product_type": "all",
+      "max_pct": 0.01,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "100 mg/kg.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_toluene",
+      "ingredient_id": "ing_toluene",
+      "jurisdiction": "EU",
+      "ref": "Annex III/185",
+      "product_type": "all",
+      "max_pct": 25.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ sản phẩm móng.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_urea_peroxide",
+      "ingredient_id": "ing_urea_peroxide",
+      "jurisdiction": "EU",
+      "ref": "Annex III/12",
+      "product_type": "all",
+      "max_pct": 12.0,
+      "basis": "as_acid",
+      "acid_factor": 0.362,
+      "conditions": "Tính theo H2O2 giải phóng. Tóc 12%; da 4%; móng 2%; răng miệng 0,1%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_pvp_hydrogen_peroxide",
+      "ingredient_id": "ing_pvp_hydrogen_peroxide",
+      "jurisdiction": "EU",
+      "ref": "Annex III/12",
+      "product_type": "all",
+      "max_pct": 12.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Tính theo H2O2 giải phóng (ở đây tính cả phức, an toàn hơn). Tóc 12%; da 4%; móng 2%; răng miệng 0,1%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_zinc_peroxide",
+      "ingredient_id": "ing_zinc_peroxide",
+      "jurisdiction": "EU",
+      "ref": "Annex III/12",
+      "product_type": "all",
+      "max_pct": 12.0,
+      "basis": "as_acid",
+      "acid_factor": 0.349,
+      "conditions": "Tính theo H2O2 giải phóng; kẽm tối đa 1% (III/24).",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_strontium_peroxide",
+      "ingredient_id": "ing_strontium_peroxide",
+      "jurisdiction": "EU",
+      "ref": "Annex III/64",
+      "product_type": "rinse_off",
+      "max_pct": 4.5,
+      "basis": "as_acid",
+      "acid_factor": 0.732,
+      "conditions": "Chỉ sản phẩm tóc rửa trôi chuyên nghiệp; tính theo stronti.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_zinc_salicylate",
+      "ingredient_id": "ing_zinc_salicylate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/24",
+      "product_type": "all",
+      "max_pct": 1.0,
+      "basis": "as_acid",
+      "acid_factor": 0.193,
+      "conditions": "Tính theo kẽm; nước súc miệng 0,1%.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_zinc_thiosalicylate",
+      "ingredient_id": "ing_zinc_thiosalicylate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/24",
+      "product_type": "all",
+      "max_pct": 1.0,
+      "basis": "as_acid",
+      "acid_factor": 0.176,
+      "conditions": "Tính theo kẽm.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
     }
   ],
   "equipment": [
@@ -79949,6 +81394,584 @@
       "text_vi": "Tinh dầu lá đinh hương: nhiều eugenol, kích ứng niêm mạc và gây mẫn cảm; dùng dưới 0,5%.",
       "source_ids": [
         "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_allyl_caproate",
+      "scope": "ingredient",
+      "target_id": "ing_allyl_caproate",
+      "severity": "info",
+      "category": "legal",
+      "text_vi": "Allyl caproat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/140); yêu cầu chứng nhận từ nhà cung cấp.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_allyl_cyclohexylpropionate",
+      "scope": "ingredient",
+      "target_id": "ing_allyl_cyclohexylpropionate",
+      "severity": "info",
+      "category": "legal",
+      "text_vi": "Allyl cyclohexylpropionat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/138); yêu cầu chứng nhận từ nhà cung cấp.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_allyl_heptanoate",
+      "scope": "ingredient",
+      "target_id": "ing_allyl_heptanoate",
+      "severity": "info",
+      "category": "legal",
+      "text_vi": "Allyl heptanoat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/139); yêu cầu chứng nhận từ nhà cung cấp.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_allyl_phenoxyacetate",
+      "scope": "ingredient",
+      "target_id": "ing_allyl_phenoxyacetate",
+      "severity": "info",
+      "category": "legal",
+      "text_vi": "Allyl phenoxyacetat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/143); yêu cầu chứng nhận từ nhà cung cấp.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_allyl_isovalerate",
+      "scope": "ingredient",
+      "target_id": "ing_allyl_isovalerate",
+      "severity": "info",
+      "category": "legal",
+      "text_vi": "Allyl isovalerat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/141); yêu cầu chứng nhận từ nhà cung cấp.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_isoamyl_allylglycolate",
+      "scope": "ingredient",
+      "target_id": "ing_isoamyl_allylglycolate",
+      "severity": "info",
+      "category": "legal",
+      "text_vi": "Isoamyl allylglycolat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/147); yêu cầu chứng nhận từ nhà cung cấp.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_allyl_heptine_carbonate",
+      "scope": "ingredient",
+      "target_id": "ing_allyl_heptine_carbonate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Phụ lục III/152: tối đa 0,002%; không dùng cùng este axit 2-alkynoic khác.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_amylcyclopentenone",
+      "scope": "ingredient",
+      "target_id": "ing_amylcyclopentenone",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Phụ lục III/153: tối đa 0,1%.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_4_tert_butyldihydrocinnamaldehyde",
+      "scope": "ingredient",
+      "target_id": "ing_4_tert_butyldihydrocinnamaldehyde",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Phụ lục III/155: tối đa 0,6%.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_rose_ketone_5",
+      "scope": "ingredient",
+      "target_id": "ing_rose_ketone_5",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Phụ lục III/164: tối đa 0,02%.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_perillaldehyde",
+      "scope": "ingredient",
+      "target_id": "ing_perillaldehyde",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Phụ lục III/169: tối đa 0,1% (trừ sản phẩm răng miệng).",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_isobergamate",
+      "scope": "ingredient",
+      "target_id": "ing_isobergamate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Phụ lục III/170: tối đa 0,1%.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_scentenal",
+      "scope": "ingredient",
+      "target_id": "ing_scentenal",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Phụ lục III/171: tối đa 0,5%.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_3_methylnon_2_enenitrile",
+      "scope": "ingredient",
+      "target_id": "ing_3_methylnon_2_enenitrile",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Phụ lục III/172: tối đa 0,2%.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_amylvinylcarbinyl_acetate",
+      "scope": "ingredient",
+      "target_id": "ing_amylvinylcarbinyl_acetate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Phụ lục III/174: tối đa 0,3% (trừ răng miệng).",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_isocyclogeraniol",
+      "scope": "ingredient",
+      "target_id": "ing_isocyclogeraniol",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Phụ lục III/176: tối đa 0,5%.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_2_hexylidenecyclopentanone",
+      "scope": "ingredient",
+      "target_id": "ing_2_hexylidenecyclopentanone",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Phụ lục III/177: tối đa 0,06% (trừ răng miệng).",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_methylheptadienone",
+      "scope": "ingredient",
+      "target_id": "ing_methylheptadienone",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Phụ lục III/178: tối đa 0,002% (trừ răng miệng).",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_p_methylhydrocinnamic_aldehyde",
+      "scope": "ingredient",
+      "target_id": "ing_p_methylhydrocinnamic_aldehyde",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Phụ lục III/179: tối đa 0,2%.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_acetyl_hexamethyl_indan",
+      "scope": "ingredient",
+      "target_id": "ing_acetyl_hexamethyl_indan",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Phụ lục III/134: sản phẩm lưu trên da tối đa 2%.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_acetyl_hexamethyl_tetralin",
+      "scope": "ingredient",
+      "target_id": "ing_acetyl_hexamethyl_tetralin",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Phụ lục III/182: lưu trên da 0,1% (sản phẩm cồn 1%, nước hoa 2,5%, kem thơm 0,5%), rửa trôi 0,2%; không dùng cho sản phẩm răng miệng.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_musk_xylene",
+      "scope": "ingredient",
+      "target_id": "ing_musk_xylene",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Phụ lục III/96: nước hoa 1%, eau de toilette 0,4%, sản phẩm khác 0,03%; không dùng cho sản phẩm răng miệng. Chất đáng lo ngại về môi trường.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_musk_ketone",
+      "scope": "ingredient",
+      "target_id": "ing_musk_ketone",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Phụ lục III/97: nước hoa 1,4%, eau de toilette 0,56%, sản phẩm khác 0,042%; không dùng cho sản phẩm răng miệng.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_triclocarban",
+      "scope": "ingredient",
+      "target_id": "ing_triclocarban",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Triclocarban: làm chất bảo quản tối đa 0,2%, không dùng cho nước súc miệng; sản phẩm rửa trôi tối đa 1,5%. Nghi ngờ gây rối loạn nội tiết, nên tránh.",
+      "source_ids": [
+        "src_eu_annex_v"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_sodium_hydroxymethylglycinate",
+      "scope": "ingredient",
+      "target_id": "ing_sodium_hydroxymethylglycinate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Natri hydroxymethylglycinat: tối đa 0,5%; giải phóng formaldehyde, ghi nhãn khi formaldehyde tự do ≥ 0,001%.",
+      "source_ids": [
+        "src_eu_annex_v"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_glyoxal",
+      "scope": "ingredient",
+      "target_id": "ing_glyoxal",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Glyoxal: tối đa 100 mg/kg (0,01%) trong sản phẩm; chất gây mẫn cảm.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_toluene",
+      "scope": "ingredient",
+      "target_id": "ing_toluene",
+      "severity": "danger",
+      "category": "handling",
+      "text_vi": "Toluen: chỉ dùng trong sơn móng, tối đa 25%; rất dễ cháy, độc khi hít; để xa tầm tay trẻ em, chỉ dùng cho người lớn.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_urea_peroxide",
+      "scope": "ingredient",
+      "target_id": "ing_urea_peroxide",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Ure peroxid: tính theo H2O2 giải phóng (khoảng 36% khối lượng); tóc 12%, da 4%, móng 2%, răng miệng 0,1% (làm trắng răng 0,1–6% chỉ qua nha sĩ). Đeo găng, tránh mắt.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_pvp_hydrogen_peroxide",
+      "scope": "ingredient",
+      "target_id": "ing_pvp_hydrogen_peroxide",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "PVP-hydro peroxid: tính theo H2O2 giải phóng; tóc 12%, da 4%, móng 2%, răng miệng 0,1%. Tránh mắt.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_zinc_peroxide",
+      "scope": "ingredient",
+      "target_id": "ing_zinc_peroxide",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Kẽm peroxid: tính theo H2O2 giải phóng; đồng thời kẽm tối đa 1%.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_strontium_peroxide",
+      "scope": "ingredient",
+      "target_id": "ing_strontium_peroxide",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Stronti peroxid: chỉ sản phẩm tóc rửa trôi chuyên nghiệp, tối đa 4,5% tính theo stronti; đeo găng, tránh mắt.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_zinc_salicylate",
+      "scope": "ingredient",
+      "target_id": "ing_zinc_salicylate",
+      "severity": "info",
+      "category": "legal",
+      "text_vi": "Kẽm salicylat: tối đa 1% tính theo kẽm; tính cả salicylat vào giới hạn axit salicylic.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ciclopirox_olamine",
+      "scope": "ingredient",
+      "target_id": "ing_ciclopirox_olamine",
+      "severity": "info",
+      "category": "legal",
+      "text_vi": "Ciclopirox olamine: có nhóm amin, không dùng với chất tạo nitrosamin; amin bậc hai trong nguyên liệu tối đa 0,5%.",
+      "source_ids": [
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_tea_acrylates_acrylonitrogens_copolymer",
+      "scope": "ingredient",
+      "target_id": "ing_tea_acrylates_acrylonitrogens_copolymer",
+      "severity": "info",
+      "category": "legal",
+      "text_vi": "Copolymer muối TEA: sản phẩm lưu trên da tối đa 2,5% TEA; không dùng với chất tạo nitrosamin.",
+      "source_ids": [
+        "src_eu_annex_iii"
       ],
       "status": "pending_review",
       "created_by": "usr_editorial",

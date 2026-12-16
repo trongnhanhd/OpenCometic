@@ -441,3 +441,37 @@ wrn_i_citrus_aurantium_bergamia_fruit_oil,ingredient,ing_citrus_aurantium_bergam
 wrn_i_cinnamomum_cassia_leaf_oil,ingredient,ing_cinnamomum_cassia_leaf_oil,warning,allergy,"Tinh dầu cassia: nhiều cinnamal và coumarin, gây mẫn cảm mạnh; dùng dưới 0,1%, tránh vùng mặt và niêm mạc.",pending_review,,,src_opencosmetic_editorial
 wrn_i_eugenia_caryophyllus_flower_oil,ingredient,ing_eugenia_caryophyllus_flower_oil,warning,allergy,"Tinh dầu nụ đinh hương: nhiều eugenol, kích ứng niêm mạc và gây mẫn cảm; dùng dưới 0,5%.",pending_review,,,src_opencosmetic_editorial
 wrn_i_eugenia_caryophyllus_leaf_oil,ingredient,ing_eugenia_caryophyllus_leaf_oil,warning,allergy,"Tinh dầu lá đinh hương: nhiều eugenol, kích ứng niêm mạc và gây mẫn cảm; dùng dưới 0,5%.",pending_review,,,src_opencosmetic_editorial
+wrn_i_allyl_caproate,ingredient,ing_allyl_caproate,info,legal,"Allyl caproat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/140); yêu cầu chứng nhận từ nhà cung cấp.",pending_review,,,src_eu_annex_iii
+wrn_i_allyl_cyclohexylpropionate,ingredient,ing_allyl_cyclohexylpropionate,info,legal,"Allyl cyclohexylpropionat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/138); yêu cầu chứng nhận từ nhà cung cấp.",pending_review,,,src_eu_annex_iii
+wrn_i_allyl_heptanoate,ingredient,ing_allyl_heptanoate,info,legal,"Allyl heptanoat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/139); yêu cầu chứng nhận từ nhà cung cấp.",pending_review,,,src_eu_annex_iii
+wrn_i_allyl_phenoxyacetate,ingredient,ing_allyl_phenoxyacetate,info,legal,"Allyl phenoxyacetat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/143); yêu cầu chứng nhận từ nhà cung cấp.",pending_review,,,src_eu_annex_iii
+wrn_i_allyl_isovalerate,ingredient,ing_allyl_isovalerate,info,legal,"Allyl isovalerat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/141); yêu cầu chứng nhận từ nhà cung cấp.",pending_review,,,src_eu_annex_iii
+wrn_i_isoamyl_allylglycolate,ingredient,ing_isoamyl_allylglycolate,info,legal,"Isoamyl allylglycolat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/147); yêu cầu chứng nhận từ nhà cung cấp.",pending_review,,,src_eu_annex_iii
+wrn_i_allyl_heptine_carbonate,ingredient,ing_allyl_heptine_carbonate,warning,legal,"Phụ lục III/152: tối đa 0,002%; không dùng cùng este axit 2-alkynoic khác.",pending_review,,,src_eu_annex_iii
+wrn_i_amylcyclopentenone,ingredient,ing_amylcyclopentenone,warning,legal,"Phụ lục III/153: tối đa 0,1%.",pending_review,,,src_eu_annex_iii
+wrn_i_4_tert_butyldihydrocinnamaldehyde,ingredient,ing_4_tert_butyldihydrocinnamaldehyde,warning,legal,"Phụ lục III/155: tối đa 0,6%.",pending_review,,,src_eu_annex_iii
+wrn_i_rose_ketone_5,ingredient,ing_rose_ketone_5,warning,legal,"Phụ lục III/164: tối đa 0,02%.",pending_review,,,src_eu_annex_iii
+wrn_i_perillaldehyde,ingredient,ing_perillaldehyde,warning,legal,"Phụ lục III/169: tối đa 0,1% (trừ sản phẩm răng miệng).",pending_review,,,src_eu_annex_iii
+wrn_i_isobergamate,ingredient,ing_isobergamate,warning,legal,"Phụ lục III/170: tối đa 0,1%.",pending_review,,,src_eu_annex_iii
+wrn_i_scentenal,ingredient,ing_scentenal,warning,legal,"Phụ lục III/171: tối đa 0,5%.",pending_review,,,src_eu_annex_iii
+wrn_i_3_methylnon_2_enenitrile,ingredient,ing_3_methylnon_2_enenitrile,warning,legal,"Phụ lục III/172: tối đa 0,2%.",pending_review,,,src_eu_annex_iii
+wrn_i_amylvinylcarbinyl_acetate,ingredient,ing_amylvinylcarbinyl_acetate,warning,legal,"Phụ lục III/174: tối đa 0,3% (trừ răng miệng).",pending_review,,,src_eu_annex_iii
+wrn_i_isocyclogeraniol,ingredient,ing_isocyclogeraniol,warning,legal,"Phụ lục III/176: tối đa 0,5%.",pending_review,,,src_eu_annex_iii
+wrn_i_2_hexylidenecyclopentanone,ingredient,ing_2_hexylidenecyclopentanone,warning,legal,"Phụ lục III/177: tối đa 0,06% (trừ răng miệng).",pending_review,,,src_eu_annex_iii
+wrn_i_methylheptadienone,ingredient,ing_methylheptadienone,warning,legal,"Phụ lục III/178: tối đa 0,002% (trừ răng miệng).",pending_review,,,src_eu_annex_iii
+wrn_i_p_methylhydrocinnamic_aldehyde,ingredient,ing_p_methylhydrocinnamic_aldehyde,warning,legal,"Phụ lục III/179: tối đa 0,2%.",pending_review,,,src_eu_annex_iii
+wrn_i_acetyl_hexamethyl_indan,ingredient,ing_acetyl_hexamethyl_indan,warning,legal,Phụ lục III/134: sản phẩm lưu trên da tối đa 2%.,pending_review,,,src_eu_annex_iii
+wrn_i_acetyl_hexamethyl_tetralin,ingredient,ing_acetyl_hexamethyl_tetralin,warning,legal,"Phụ lục III/182: lưu trên da 0,1% (sản phẩm cồn 1%, nước hoa 2,5%, kem thơm 0,5%), rửa trôi 0,2%; không dùng cho sản phẩm răng miệng.",pending_review,,,src_eu_annex_iii
+wrn_i_musk_xylene,ingredient,ing_musk_xylene,warning,legal,"Phụ lục III/96: nước hoa 1%, eau de toilette 0,4%, sản phẩm khác 0,03%; không dùng cho sản phẩm răng miệng. Chất đáng lo ngại về môi trường.",pending_review,,,src_eu_annex_iii
+wrn_i_musk_ketone,ingredient,ing_musk_ketone,warning,legal,"Phụ lục III/97: nước hoa 1,4%, eau de toilette 0,56%, sản phẩm khác 0,042%; không dùng cho sản phẩm răng miệng.",pending_review,,,src_eu_annex_iii
+wrn_i_triclocarban,ingredient,ing_triclocarban,warning,legal,"Triclocarban: làm chất bảo quản tối đa 0,2%, không dùng cho nước súc miệng; sản phẩm rửa trôi tối đa 1,5%. Nghi ngờ gây rối loạn nội tiết, nên tránh.",pending_review,,,src_eu_annex_v
+wrn_i_sodium_hydroxymethylglycinate,ingredient,ing_sodium_hydroxymethylglycinate,warning,legal,"Natri hydroxymethylglycinat: tối đa 0,5%; giải phóng formaldehyde, ghi nhãn khi formaldehyde tự do ≥ 0,001%.",pending_review,,,src_eu_annex_v
+wrn_i_glyoxal,ingredient,ing_glyoxal,warning,legal,"Glyoxal: tối đa 100 mg/kg (0,01%) trong sản phẩm; chất gây mẫn cảm.",pending_review,,,src_eu_annex_iii
+wrn_i_toluene,ingredient,ing_toluene,danger,handling,"Toluen: chỉ dùng trong sơn móng, tối đa 25%; rất dễ cháy, độc khi hít; để xa tầm tay trẻ em, chỉ dùng cho người lớn.",pending_review,,,src_eu_annex_iii
+wrn_i_urea_peroxide,ingredient,ing_urea_peroxide,warning,legal,"Ure peroxid: tính theo H2O2 giải phóng (khoảng 36% khối lượng); tóc 12%, da 4%, móng 2%, răng miệng 0,1% (làm trắng răng 0,1–6% chỉ qua nha sĩ). Đeo găng, tránh mắt.",pending_review,,,src_eu_annex_iii
+wrn_i_pvp_hydrogen_peroxide,ingredient,ing_pvp_hydrogen_peroxide,warning,legal,"PVP-hydro peroxid: tính theo H2O2 giải phóng; tóc 12%, da 4%, móng 2%, răng miệng 0,1%. Tránh mắt.",pending_review,,,src_eu_annex_iii
+wrn_i_zinc_peroxide,ingredient,ing_zinc_peroxide,warning,legal,Kẽm peroxid: tính theo H2O2 giải phóng; đồng thời kẽm tối đa 1%.,pending_review,,,src_eu_annex_iii
+wrn_i_strontium_peroxide,ingredient,ing_strontium_peroxide,warning,legal,"Stronti peroxid: chỉ sản phẩm tóc rửa trôi chuyên nghiệp, tối đa 4,5% tính theo stronti; đeo găng, tránh mắt.",pending_review,,,src_eu_annex_iii
+wrn_i_zinc_salicylate,ingredient,ing_zinc_salicylate,info,legal,Kẽm salicylat: tối đa 1% tính theo kẽm; tính cả salicylat vào giới hạn axit salicylic.,pending_review,,,src_eu_annex_iii
+wrn_i_ciclopirox_olamine,ingredient,ing_ciclopirox_olamine,info,legal,"Ciclopirox olamine: có nhóm amin, không dùng với chất tạo nitrosamin; amin bậc hai trong nguyên liệu tối đa 0,5%.",pending_review,,,src_eu_annex_iii
+wrn_i_tea_acrylates_acrylonitrogens_copolymer,ingredient,ing_tea_acrylates_acrylonitrogens_copolymer,info,legal,"Copolymer muối TEA: sản phẩm lưu trên da tối đa 2,5% TEA; không dùng với chất tạo nitrosamin.",pending_review,,,src_eu_annex_iii
