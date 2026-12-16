@@ -73606,5 +73606,1320 @@
     "status": "approved",
     "origin": "plant",
     "is_vegan": true
+  },
+  {
+    "id": "ing_acetyl_tetrapeptide_9",
+    "name_vi": "Acetyl tetrapeptid-9",
+    "name_en": "Acetyl tetrapeptide-9",
+    "inci_name": "Acetyl Tetrapeptide-9",
+    "is_blend": false,
+    "inci_components": [
+      "Acetyl Tetrapeptide-9"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Peptid tăng mật độ da. Kích thích lumican, collagen I. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acetyl_dipeptide_1_cetyl_ester",
+    "name_vi": "Acetyl dipeptid-1 cetyl ester",
+    "name_en": "Acetyl dipeptide-1 cetyl ester",
+    "inci_name": "Acetyl Dipeptide-1 Cetyl Ester",
+    "is_blend": false,
+    "inci_components": [
+      "Acetyl Dipeptide-1 Cetyl Ester"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Peptid làm dịu, giảm châm chích. Giảm cảm giác khó chịu ở da nhạy cảm. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_dipeptide_2",
+    "name_vi": "Dipeptid-2",
+    "name_en": "Dipeptide-2",
+    "inci_name": "Dipeptide-2",
+    "is_blend": false,
+    "inci_components": [
+      "Dipeptide-2"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Peptid giảm bọng mắt. Dùng cho kem mắt. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hexapeptide_9",
+    "name_vi": "Hexapeptid-9",
+    "name_en": "Hexapeptide-9",
+    "inci_name": "Hexapeptide-9",
+    "is_blend": false,
+    "inci_components": [
+      "Hexapeptide-9"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Peptid tăng collagen. Đoạn peptid collagen. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_nonapeptide_1",
+    "name_vi": "Nonapeptid-1",
+    "name_en": "Nonapeptide-1",
+    "inci_name": "Nonapeptide-1",
+    "is_blend": false,
+    "inci_components": [
+      "Nonapeptide-1"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Peptid làm sáng da. Cạnh tranh thụ thể MC1R, giảm tạo melanin. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sh_oligopeptide_1",
+    "name_vi": "sh-Oligopeptid-1 (EGF)",
+    "name_en": "sh-Oligopeptide-1",
+    "inci_name": "sh-Oligopeptide-1",
+    "is_blend": false,
+    "inci_components": [
+      "sh-Oligopeptide-1"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.0001,
+      "max": 0.01
+    },
+    "allergens": [],
+    "notes": "Yếu tố tăng trưởng biểu bì tái tổ hợp. Dạng tái tổ hợp của EGF người; nhạy nhiệt, dùng lượng rất nhỏ. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sh_polypeptide_1",
+    "name_vi": "sh-Polypeptid-1 (bFGF)",
+    "name_en": "sh-Polypeptide-1",
+    "inci_name": "sh-Polypeptide-1",
+    "is_blend": false,
+    "inci_components": [
+      "sh-Polypeptide-1"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.0001,
+      "max": 0.01
+    },
+    "allergens": [],
+    "notes": "Yếu tố tăng trưởng nguyên bào sợi tái tổ hợp. Nhạy nhiệt, dùng lượng rất nhỏ. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_oligopeptide_10",
+    "name_vi": "Oligopeptid-10",
+    "name_en": "Oligopeptide-10",
+    "inci_name": "Oligopeptide-10",
+    "is_blend": false,
+    "inci_components": [
+      "Oligopeptide-10"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Peptid kháng khuẩn hỗ trợ trị mụn. Peptid kháng khuẩn tổng hợp. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_palmitoyl_tripeptide_8",
+    "name_vi": "Palmitoyl tripeptid-8",
+    "name_en": "Palmitoyl tripeptide-8",
+    "inci_name": "Palmitoyl Tripeptide-8",
+    "is_blend": false,
+    "inci_components": [
+      "Palmitoyl Tripeptide-8"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Peptid làm dịu đỏ da. Giảm phản ứng viêm thần kinh. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pentapeptide_18",
+    "name_vi": "Pentapeptid-18 (Leuphasyl)",
+    "name_en": "Pentapeptide-18",
+    "inci_name": "Pentapeptide-18",
+    "is_blend": false,
+    "inci_components": [
+      "Pentapeptide-18"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Peptid giảm nếp nhăn động. Hay phối với acetyl hexapeptid-8. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_tetrapeptide_21",
+    "name_vi": "Tetrapeptid-21",
+    "name_en": "Tetrapeptide-21",
+    "inci_name": "Tetrapeptide-21",
+    "is_blend": false,
+    "inci_components": [
+      "Tetrapeptide-21"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Peptid tăng collagen. Kích thích collagen, axit hyaluronic. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_tripeptide_1",
+    "name_vi": "Tripeptid-1 (GHK)",
+    "name_en": "Tripeptide-1",
+    "inci_name": "Tripeptide-1",
+    "is_blend": false,
+    "inci_components": [
+      "Tripeptide-1"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Peptid phục hồi da. Dạng không gắn đồng của GHK. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_myristoyl_hexapeptide_16",
+    "name_vi": "Myristoyl hexapeptid-16",
+    "name_en": "Myristoyl hexapeptide-16",
+    "inci_name": "Myristoyl Hexapeptide-16",
+    "is_blend": false,
+    "inci_components": [
+      "Myristoyl Hexapeptide-16"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Peptid dưỡng mi, lông mày. Dùng trong serum dưỡng mi. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_palmitoyl_oligopeptide",
+    "name_vi": "Palmitoyl oligopeptid",
+    "name_en": "Palmitoyl oligopeptide",
+    "inci_name": "Palmitoyl Oligopeptide",
+    "is_blend": false,
+    "inci_components": [
+      "Palmitoyl Oligopeptide"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Peptid tăng collagen. Thường đi kèm palmitoyl tetrapeptid-7 (Matrixyl 3000). Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_lactobacillus_soybean_ferment_extract",
+    "name_vi": "Dịch lên men đậu nành bởi Lactobacillus",
+    "name_en": "Lactobacillus/soybean ferment extract",
+    "inci_name": "Lactobacillus/Soybean Ferment Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Lactobacillus/Soybean Ferment Extract"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Dịch lên men dưỡng, làm sáng. Chứa isoflavone dạng tự do, peptid.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "fermented",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_lactobacillus_punica_granatum_fruit_ferment_extract",
+    "name_vi": "Dịch lên men lựu bởi Lactobacillus",
+    "name_en": "Lactobacillus/pomegranate ferment extract",
+    "inci_name": "Lactobacillus/Punica Granatum Fruit Ferment Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Lactobacillus/Punica Granatum Fruit Ferment Extract"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Dịch lên men chống oxy hoá. Polyphenol lựu lên men.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "fermented",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_saccharomyces_rice_ferment_filtrate",
+    "name_vi": "Dịch lọc lên men gạo bởi nấm men",
+    "name_en": "Saccharomyces/rice ferment filtrate",
+    "inci_name": "Saccharomyces/Rice Ferment Filtrate",
+    "is_blend": false,
+    "inci_components": [
+      "Saccharomyces/Rice Ferment Filtrate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 5.0,
+      "max": 50.0
+    },
+    "allergens": [],
+    "notes": "Dịch lên men gạo (sake) làm sáng, dưỡng ẩm. Giàu axit amin, axit hữu cơ.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "fermented",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_streptococcus_thermophilus_ferment",
+    "name_vi": "Dịch lên men Streptococcus thermophilus",
+    "name_en": "Streptococcus thermophilus ferment",
+    "inci_name": "Streptococcus Thermophilus Ferment",
+    "is_blend": false,
+    "inci_components": [
+      "Streptococcus Thermophilus Ferment"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Dịch lên men hỗ trợ ceramid. Hỗ trợ tổng hợp ceramid, hàng rào da.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "fermented",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_aspergillus_ferment",
+    "name_vi": "Dịch lên men Aspergillus",
+    "name_en": "Aspergillus ferment",
+    "inci_name": "Aspergillus Ferment",
+    "is_blend": false,
+    "inci_components": [
+      "Aspergillus Ferment"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Dịch lên men dưỡng. Nấm men koji; chứa enzyme, axit kojic tự nhiên ở lượng nhỏ.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "fermented",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_bacillus_ferment",
+    "name_vi": "Dịch lên men Bacillus",
+    "name_en": "Bacillus ferment",
+    "inci_name": "Bacillus Ferment",
+    "is_blend": false,
+    "inci_components": [
+      "Bacillus Ferment"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dịch lên men có enzyme. Chứa enzyme protease, tẩy da chết nhẹ.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "fermented",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_vibrio_alginolyticus_ferment_filtrate",
+    "name_vi": "Dịch lọc lên men Vibrio alginolyticus",
+    "name_en": "Vibrio alginolyticus ferment filtrate",
+    "inci_name": "Vibrio Alginolyticus Ferment Filtrate",
+    "is_blend": false,
+    "inci_components": [
+      "Vibrio Alginolyticus Ferment Filtrate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dịch lên men biển giữ ẩm, làm dịu. Exopolysaccharid từ vi khuẩn biển.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "fermented",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ascorbyl_methylsilanol_pectinate",
+    "name_vi": "Ascorbyl methylsilanol pectinat",
+    "name_en": "Ascorbyl methylsilanol pectinate",
+    "inci_name": "Ascorbyl Methylsilanol Pectinate",
+    "is_blend": false,
+    "inci_components": [
+      "Ascorbyl Methylsilanol Pectinate"
+    ],
+    "functions": [
+      "antioxidant",
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 6.0
+    },
+    "allergens": [],
+    "notes": "Vitamin C gắn silanol. Dẫn xuất vitamin C bền, ít kích ứng.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_glyceryl_ascorbate",
+    "name_vi": "Glyceryl ascorbat",
+    "name_en": "Glyceryl ascorbate",
+    "inci_name": "Glyceryl Ascorbate",
+    "is_blend": false,
+    "inci_components": [
+      "Glyceryl Ascorbate"
+    ],
+    "functions": [
+      "antioxidant",
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dẫn xuất vitamin C giữ ẩm. Bền hơn axit ascorbic, có khả năng giữ ẩm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_tocopheryl_linoleate",
+    "name_vi": "Tocopheryl linoleat",
+    "name_en": "Tocopheryl linoleate",
+    "inci_name": "Tocopheryl Linoleate",
+    "is_blend": false,
+    "inci_components": [
+      "Tocopheryl Linoleate"
+    ],
+    "functions": [
+      "antioxidant",
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Vitamin E gắn axit linoleic. Bền, dưỡng da khô.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_tocopheryl_nicotinate",
+    "name_vi": "Tocopheryl nicotinat",
+    "name_en": "Tocopheryl nicotinate",
+    "inci_name": "Tocopheryl Nicotinate",
+    "is_blend": false,
+    "inci_components": [
+      "Tocopheryl Nicotinate"
+    ],
+    "functions": [
+      "antioxidant",
+      "active"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Vitamin E gắn niacin. Tăng vi tuần hoàn nhẹ.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sodium_tocopheryl_phosphate",
+    "name_vi": "Natri tocopheryl phosphat",
+    "name_en": "Sodium tocopheryl phosphate",
+    "inci_name": "Sodium Tocopheryl Phosphate",
+    "is_blend": false,
+    "inci_components": [
+      "Sodium Tocopheryl Phosphate"
+    ],
+    "functions": [
+      "antioxidant",
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Vitamin E tan nước. Hợp da mụn; tan trong nước.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_retinyl_linoleate",
+    "name_vi": "Retinyl linoleat",
+    "name_en": "Retinyl linoleate",
+    "inci_name": "Retinyl Linoleate",
+    "is_blend": false,
+    "inci_components": [
+      "Retinyl Linoleate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Este retinol. Retinoid nhẹ; nhạy ánh sáng, oxy.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_phylloquinone",
+    "name_vi": "Phylloquinon (vitamin K1)",
+    "name_en": "Phylloquinone",
+    "inci_name": "Phylloquinone",
+    "is_blend": false,
+    "inci_components": [
+      "Phylloquinone"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Vitamin K cho vùng mắt. Dùng cho kem quầng thâm, vết bầm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_dimethylmethoxy_chromanol",
+    "name_vi": "Dimethylmethoxy chromanol",
+    "name_en": "Dimethylmethoxy chromanol",
+    "inci_name": "Dimethylmethoxy Chromanol",
+    "is_blend": false,
+    "inci_components": [
+      "Dimethylmethoxy Chromanol"
+    ],
+    "functions": [
+      "antioxidant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất chống oxy hoá mạnh. Bảo vệ lipid khỏi oxy hoá; dùng lượng rất nhỏ.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ethylhexyl_ferulate",
+    "name_vi": "Ethylhexyl ferulat",
+    "name_en": "Ethylhexyl ferulate",
+    "inci_name": "Ethylhexyl Ferulate",
+    "is_blend": false,
+    "inci_components": [
+      "Ethylhexyl Ferulate"
+    ],
+    "functions": [
+      "antioxidant"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Dẫn xuất axit ferulic tan dầu. Chống oxy hoá, hỗ trợ chống nắng.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_haematococcus_pluvialis_extract",
+    "name_vi": "Chiết xuất tảo đỏ Haematococcus",
+    "name_en": "Haematococcus extract",
+    "inci_name": "Haematococcus Pluvialis Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Haematococcus Pluvialis Extract"
+    ],
+    "functions": [
+      "antioxidant",
+      "botanical_extract"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Nguồn astaxanthin tự nhiên. Chống oxy hoá rất mạnh.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ellagic_acid",
+    "name_vi": "Axit ellagic",
+    "name_en": "Ellagic acid",
+    "inci_name": "Ellagic Acid",
+    "is_blend": false,
+    "inci_components": [
+      "Ellagic Acid"
+    ],
+    "functions": [
+      "antioxidant",
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất chống oxy hoá, làm sáng. Khó tan; thường phân tán trong glycol.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_or_synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_rutin",
+    "name_vi": "Rutin",
+    "name_en": "Rutin",
+    "inci_name": "Rutin",
+    "is_blend": false,
+    "inci_components": [
+      "Rutin"
+    ],
+    "functions": [
+      "antioxidant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Flavonoid chống oxy hoá. Bền thành mạch.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hesperidin_methyl_chalcone",
+    "name_vi": "Hesperidin methyl chalcon",
+    "name_en": "Hesperidin methyl chalcone",
+    "inci_name": "Hesperidin Methyl Chalcone",
+    "is_blend": false,
+    "inci_components": [
+      "Hesperidin Methyl Chalcone"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Hoạt chất giảm quầng thâm, bọng mắt. Tăng bền thành mạch; dùng cho kem mắt.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_troxerutin",
+    "name_vi": "Troxerutin",
+    "name_en": "Troxerutin",
+    "inci_name": "Troxerutin",
+    "is_blend": false,
+    "inci_components": [
+      "Troxerutin"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Hoạt chất bền thành mạch. Dùng cho kem chân, vùng đỏ.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_glabridin",
+    "name_vi": "Glabridin",
+    "name_en": "Glabridin",
+    "inci_name": "Glabridin",
+    "is_blend": false,
+    "inci_components": [
+      "Glabridin"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Hoạt chất làm sáng từ cam thảo. Ức chế tyrosinase, kháng viêm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_licochalcone_a",
+    "name_vi": "Licochalcon A",
+    "name_en": "Licochalcone A",
+    "inci_name": "Licochalcone A",
+    "is_blend": false,
+    "inci_components": [
+      "Licochalcone A"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Hoạt chất làm dịu đỏ da. Từ rễ cam thảo Glycyrrhiza inflata.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_butylresorcinol",
+    "name_vi": "Butylresorcinol (Rucinol)",
+    "name_en": "Butylresorcinol",
+    "inci_name": "Butylresorcinol",
+    "is_blend": false,
+    "inci_components": [
+      "Butylresorcinol"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Hoạt chất làm sáng mạnh. Ức chế tyrosinase mạnh.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_kojic_dipalmitate",
+    "name_vi": "Kojic dipalmitat",
+    "name_en": "Kojic dipalmitate",
+    "inci_name": "Kojic Dipalmitate",
+    "is_blend": false,
+    "inci_components": [
+      "Kojic Dipalmitate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Dẫn xuất axit kojic bền. Bền ánh sáng, nhiệt hơn axit kojic; tan dầu.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cetyl_tranexamate_hcl",
+    "name_vi": "Cetyl tranexamat HCl",
+    "name_en": "Cetyl tranexamate HCl",
+    "inci_name": "Cetyl Tranexamate HCl",
+    "is_blend": false,
+    "inci_components": [
+      "Cetyl Tranexamate HCl"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Dẫn xuất axit tranexamic thấm tốt. Làm sáng, giảm nám.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_diacetyl_boldine",
+    "name_vi": "Diacetyl boldin",
+    "name_en": "Diacetyl boldine",
+    "inci_name": "Diacetyl Boldine",
+    "is_blend": false,
+    "inci_components": [
+      "Diacetyl Boldine"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Hoạt chất làm sáng. Điều hoà tế bào sắc tố.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_glycyrrhizic_acid",
+    "name_vi": "Axit glycyrrhizic",
+    "name_en": "Glycyrrhizic acid",
+    "inci_name": "Glycyrrhizic Acid",
+    "is_blend": false,
+    "inci_components": [
+      "Glycyrrhizic Acid"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Hoạt chất làm dịu. Từ cam thảo; giảm đỏ, kích ứng.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydroxyectoine",
+    "name_vi": "Hydroxyectoin",
+    "name_en": "Hydroxyectoine",
+    "inci_name": "Hydroxyectoine",
+    "is_blend": false,
+    "inci_components": [
+      "Hydroxyectoine"
+    ],
+    "functions": [
+      "humectant",
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.3,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Chất bảo vệ tế bào, giữ ẩm. Họ hàng của ectoin.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "fermented",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydroxyproline",
+    "name_vi": "Hydroxyprolin",
+    "name_en": "Hydroxyproline",
+    "inci_name": "Hydroxyproline",
+    "is_blend": false,
+    "inci_components": [
+      "Hydroxyproline"
+    ],
+    "functions": [
+      "humectant",
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Axit amin của collagen. Giữ ẩm, hỗ trợ collagen.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ornithine",
+    "name_vi": "Ornithin",
+    "name_en": "Ornithine",
+    "inci_name": "Ornithine",
+    "is_blend": false,
+    "inci_components": [
+      "Ornithine"
+    ],
+    "functions": [
+      "humectant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Axit amin giữ ẩm. ",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_fucose",
+    "name_vi": "Fucose",
+    "name_en": "Fucose",
+    "inci_name": "Fucose",
+    "is_blend": false,
+    "inci_components": [
+      "Fucose"
+    ],
+    "functions": [
+      "humectant",
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Đường làm dịu, giữ ẩm. Thường dạng giàu fucose từ lên men.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_derived_modified",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_potassium_hyaluronate",
+    "name_vi": "Kali hyaluronat",
+    "name_en": "Potassium hyaluronate",
+    "inci_name": "Potassium Hyaluronate",
+    "is_blend": false,
+    "inci_components": [
+      "Potassium Hyaluronate"
+    ],
+    "functions": [
+      "humectant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Muối kali của axit hyaluronic. Giữ ẩm như natri hyaluronat.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "fermented",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pyruvic_acid",
+    "name_vi": "Axit pyruvic",
+    "name_en": "Pyruvic acid",
+    "inci_name": "Pyruvic Acid",
+    "is_blend": false,
+    "inci_components": [
+      "Pyruvic Acid"
+    ],
+    "functions": [
+      "exfoliant",
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Axit tẩy da chết mạnh (peel). Alpha-keto acid; kích ứng mạnh, hơi cay mũi.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acmella_oleracea_extract",
+    "name_vi": "Chiết xuất cúc áo (nụ áo vàng)",
+    "name_en": "Acmella extract",
+    "inci_name": "Acmella Oleracea Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Acmella Oleracea Extract"
+    ],
+    "functions": [
+      "botanical_extract",
+      "active"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 2.0
+    },
+    "allergens": [
+      "asteraceae"
+    ],
+    "notes": "Chiết xuất giảm nếp nhăn tự nhiên. Chứa spilanthol, gây tê nhẹ; họ Cúc.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_polypodium_leucotomos_extract",
+    "name_vi": "Chiết xuất dương xỉ Polypodium",
+    "name_en": "Polypodium leucotomos extract",
+    "inci_name": "Polypodium Leucotomos Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Polypodium Leucotomos Extract"
+    ],
+    "functions": [
+      "botanical_extract",
+      "antioxidant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất chống oxy hoá, hỗ trợ chống nắng. Không thay được chất chống nắng.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
   }
 ]

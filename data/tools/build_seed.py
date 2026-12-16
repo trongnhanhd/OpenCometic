@@ -5072,6 +5072,78 @@ warnings += [
       "Tinh dầu vỏ chanh Thái ép lạnh: có thể gây nhạy cảm ánh sáng; sản phẩm lưu trên da nên dùng lượng thấp.",
       ['src_opencosmetic_editorial']),
 ]
+# v5.5: peptid, dịch lên men, vitamin và chất chống oxy hoá, hoạt chất làm sáng, làm dịu còn thiếu (kèm cảnh báo).
+V55 = [
+    v13('ing_acetyl_tetrapeptide_9', 'Acetyl tetrapeptid-9', 'Acetyl tetrapeptide-9', 'Acetyl Tetrapeptide-9', ['active'], 'cool_down', 1.0, 5.0, 'synthetic', notes='Peptid tăng mật độ da. Kích thích lumican, collagen I. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.'),
+    v13('ing_acetyl_dipeptide_1_cetyl_ester', 'Acetyl dipeptid-1 cetyl ester', 'Acetyl dipeptide-1 cetyl ester', 'Acetyl Dipeptide-1 Cetyl Ester', ['active'], 'cool_down', 0.5, 3.0, 'synthetic', notes='Peptid làm dịu, giảm châm chích. Giảm cảm giác khó chịu ở da nhạy cảm. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.'),
+    v13('ing_dipeptide_2', 'Dipeptid-2', 'Dipeptide-2', 'Dipeptide-2', ['active'], 'cool_down', 1.0, 5.0, 'synthetic', notes='Peptid giảm bọng mắt. Dùng cho kem mắt. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.'),
+    v13('ing_hexapeptide_9', 'Hexapeptid-9', 'Hexapeptide-9', 'Hexapeptide-9', ['active'], 'cool_down', 1.0, 5.0, 'synthetic', notes='Peptid tăng collagen. Đoạn peptid collagen. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.'),
+    v13('ing_nonapeptide_1', 'Nonapeptid-1', 'Nonapeptide-1', 'Nonapeptide-1', ['active'], 'cool_down', 1.0, 5.0, 'synthetic', notes='Peptid làm sáng da. Cạnh tranh thụ thể MC1R, giảm tạo melanin. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.'),
+    v13('ing_sh_oligopeptide_1', 'sh-Oligopeptid-1 (EGF)', 'sh-Oligopeptide-1', 'sh-Oligopeptide-1', ['active'], 'cool_down', 0.0001, 0.01, 'synthetic', notes='Yếu tố tăng trưởng biểu bì tái tổ hợp. Dạng tái tổ hợp của EGF người; nhạy nhiệt, dùng lượng rất nhỏ. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.'),
+    v13('ing_sh_polypeptide_1', 'sh-Polypeptid-1 (bFGF)', 'sh-Polypeptide-1', 'sh-Polypeptide-1', ['active'], 'cool_down', 0.0001, 0.01, 'synthetic', notes='Yếu tố tăng trưởng nguyên bào sợi tái tổ hợp. Nhạy nhiệt, dùng lượng rất nhỏ. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.'),
+    v13('ing_oligopeptide_10', 'Oligopeptid-10', 'Oligopeptide-10', 'Oligopeptide-10', ['active'], 'cool_down', 0.5, 3.0, 'synthetic', notes='Peptid kháng khuẩn hỗ trợ trị mụn. Peptid kháng khuẩn tổng hợp. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.'),
+    v13('ing_palmitoyl_tripeptide_8', 'Palmitoyl tripeptid-8', 'Palmitoyl tripeptide-8', 'Palmitoyl Tripeptide-8', ['active'], 'cool_down', 1.0, 5.0, 'synthetic', notes='Peptid làm dịu đỏ da. Giảm phản ứng viêm thần kinh. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.'),
+    v13('ing_pentapeptide_18', 'Pentapeptid-18 (Leuphasyl)', 'Pentapeptide-18', 'Pentapeptide-18', ['active'], 'cool_down', 1.0, 5.0, 'synthetic', notes='Peptid giảm nếp nhăn động. Hay phối với acetyl hexapeptid-8. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.'),
+    v13('ing_tetrapeptide_21', 'Tetrapeptid-21', 'Tetrapeptide-21', 'Tetrapeptide-21', ['active'], 'cool_down', 1.0, 5.0, 'synthetic', notes='Peptid tăng collagen. Kích thích collagen, axit hyaluronic. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.'),
+    v13('ing_tripeptide_1', 'Tripeptid-1 (GHK)', 'Tripeptide-1', 'Tripeptide-1', ['active'], 'cool_down', 1.0, 5.0, 'synthetic', notes='Peptid phục hồi da. Dạng không gắn đồng của GHK. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.'),
+    v13('ing_myristoyl_hexapeptide_16', 'Myristoyl hexapeptid-16', 'Myristoyl hexapeptide-16', 'Myristoyl Hexapeptide-16', ['active'], 'cool_down', 1.0, 5.0, 'synthetic', notes='Peptid dưỡng mi, lông mày. Dùng trong serum dưỡng mi. Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.'),
+    v13('ing_palmitoyl_oligopeptide', 'Palmitoyl oligopeptid', 'Palmitoyl oligopeptide', 'Palmitoyl Oligopeptide', ['active'], 'cool_down', 1.0, 5.0, 'synthetic', notes='Peptid tăng collagen. Thường đi kèm palmitoyl tetrapeptid-7 (Matrixyl 3000). Thường bán dạng dung dịch pha loãng; mức dùng ở đây tính theo dung dịch thương mại, theo hướng dẫn nhà cung cấp.'),
+    v13('ing_lactobacillus_soybean_ferment_extract', 'Dịch lên men đậu nành bởi Lactobacillus', 'Lactobacillus/soybean ferment extract', 'Lactobacillus/Soybean Ferment Extract', ['active'], 'cool_down', 1.0, 10.0, 'fermented', notes='Dịch lên men dưỡng, làm sáng. Chứa isoflavone dạng tự do, peptid.'),
+    v13('ing_lactobacillus_punica_granatum_fruit_ferment_extract', 'Dịch lên men lựu bởi Lactobacillus', 'Lactobacillus/pomegranate ferment extract', 'Lactobacillus/Punica Granatum Fruit Ferment Extract', ['active'], 'cool_down', 1.0, 10.0, 'fermented', notes='Dịch lên men chống oxy hoá. Polyphenol lựu lên men.'),
+    v13('ing_saccharomyces_rice_ferment_filtrate', 'Dịch lọc lên men gạo bởi nấm men', 'Saccharomyces/rice ferment filtrate', 'Saccharomyces/Rice Ferment Filtrate', ['active'], 'cool_down', 5.0, 50.0, 'fermented', notes='Dịch lên men gạo (sake) làm sáng, dưỡng ẩm. Giàu axit amin, axit hữu cơ.'),
+    v13('ing_streptococcus_thermophilus_ferment', 'Dịch lên men Streptococcus thermophilus', 'Streptococcus thermophilus ferment', 'Streptococcus Thermophilus Ferment', ['active'], 'cool_down', 1.0, 10.0, 'fermented', notes='Dịch lên men hỗ trợ ceramid. Hỗ trợ tổng hợp ceramid, hàng rào da.'),
+    v13('ing_aspergillus_ferment', 'Dịch lên men Aspergillus', 'Aspergillus ferment', 'Aspergillus Ferment', ['active'], 'cool_down', 1.0, 10.0, 'fermented', notes='Dịch lên men dưỡng. Nấm men koji; chứa enzyme, axit kojic tự nhiên ở lượng nhỏ.'),
+    v13('ing_bacillus_ferment', 'Dịch lên men Bacillus', 'Bacillus ferment', 'Bacillus Ferment', ['active'], 'cool_down', 0.5, 5.0, 'fermented', notes='Dịch lên men có enzyme. Chứa enzyme protease, tẩy da chết nhẹ.'),
+    v13('ing_vibrio_alginolyticus_ferment_filtrate', 'Dịch lọc lên men Vibrio alginolyticus', 'Vibrio alginolyticus ferment filtrate', 'Vibrio Alginolyticus Ferment Filtrate', ['active'], 'cool_down', 0.5, 5.0, 'fermented', notes='Dịch lên men biển giữ ẩm, làm dịu. Exopolysaccharid từ vi khuẩn biển.'),
+    v13('ing_ascorbyl_methylsilanol_pectinate', 'Ascorbyl methylsilanol pectinat', 'Ascorbyl methylsilanol pectinate', 'Ascorbyl Methylsilanol Pectinate', ['antioxidant', 'active'], 'cool_down', 1.0, 6.0, 'synthetic', notes='Vitamin C gắn silanol. Dẫn xuất vitamin C bền, ít kích ứng.'),
+    v13('ing_glyceryl_ascorbate', 'Glyceryl ascorbat', 'Glyceryl ascorbate', 'Glyceryl Ascorbate', ['antioxidant', 'active'], 'water', 0.5, 5.0, 'synthetic', notes='Dẫn xuất vitamin C giữ ẩm. Bền hơn axit ascorbic, có khả năng giữ ẩm.'),
+    v13('ing_tocopheryl_linoleate', 'Tocopheryl linoleat', 'Tocopheryl linoleate', 'Tocopheryl Linoleate', ['antioxidant', 'emollient'], 'oil', 0.1, 2.0, 'synthetic', notes='Vitamin E gắn axit linoleic. Bền, dưỡng da khô.'),
+    v13('ing_tocopheryl_nicotinate', 'Tocopheryl nicotinat', 'Tocopheryl nicotinate', 'Tocopheryl Nicotinate', ['antioxidant', 'active'], 'oil', 0.1, 2.0, 'synthetic', notes='Vitamin E gắn niacin. Tăng vi tuần hoàn nhẹ.'),
+    v13('ing_sodium_tocopheryl_phosphate', 'Natri tocopheryl phosphat', 'Sodium tocopheryl phosphate', 'Sodium Tocopheryl Phosphate', ['antioxidant', 'active'], 'water', 0.1, 2.0, 'synthetic', notes='Vitamin E tan nước. Hợp da mụn; tan trong nước.'),
+    v13('ing_retinyl_linoleate', 'Retinyl linoleat', 'Retinyl linoleate', 'Retinyl Linoleate', ['active'], 'oil', 0.05, 0.5, 'synthetic', notes='Este retinol. Retinoid nhẹ; nhạy ánh sáng, oxy.'),
+    v13('ing_phylloquinone', 'Phylloquinon (vitamin K1)', 'Phylloquinone', 'Phylloquinone', ['active'], 'oil', 0.1, 1.0, 'synthetic', notes='Vitamin K cho vùng mắt. Dùng cho kem quầng thâm, vết bầm.'),
+    v13('ing_dimethylmethoxy_chromanol', 'Dimethylmethoxy chromanol', 'Dimethylmethoxy chromanol', 'Dimethylmethoxy Chromanol', ['antioxidant'], 'oil', 0.01, 0.5, 'synthetic', notes='Chất chống oxy hoá mạnh. Bảo vệ lipid khỏi oxy hoá; dùng lượng rất nhỏ.'),
+    v13('ing_ethylhexyl_ferulate', 'Ethylhexyl ferulat', 'Ethylhexyl ferulate', 'Ethylhexyl Ferulate', ['antioxidant'], 'oil', 0.5, 3.0, 'synthetic', notes='Dẫn xuất axit ferulic tan dầu. Chống oxy hoá, hỗ trợ chống nắng.'),
+    v13('ing_haematococcus_pluvialis_extract', 'Chiết xuất tảo đỏ Haematococcus', 'Haematococcus extract', 'Haematococcus Pluvialis Extract', ['antioxidant', 'botanical_extract'], 'oil', 0.05, 1.0, 'plant', notes='Nguồn astaxanthin tự nhiên. Chống oxy hoá rất mạnh.'),
+    v13('ing_ellagic_acid', 'Axit ellagic', 'Ellagic acid', 'Ellagic Acid', ['antioxidant', 'active'], 'cool_down', 0.1, 1.0, 'plant_or_synthetic', notes='Chất chống oxy hoá, làm sáng. Khó tan; thường phân tán trong glycol.'),
+    v13('ing_rutin', 'Rutin', 'Rutin', 'Rutin', ['antioxidant'], 'cool_down', 0.1, 1.0, 'plant', notes='Flavonoid chống oxy hoá. Bền thành mạch.'),
+    v13('ing_hesperidin_methyl_chalcone', 'Hesperidin methyl chalcon', 'Hesperidin methyl chalcone', 'Hesperidin Methyl Chalcone', ['active'], 'cool_down', 0.1, 1.0, 'plant_derived_modified', notes='Hoạt chất giảm quầng thâm, bọng mắt. Tăng bền thành mạch; dùng cho kem mắt.'),
+    v13('ing_troxerutin', 'Troxerutin', 'Troxerutin', 'Troxerutin', ['active'], 'cool_down', 0.5, 2.0, 'plant_derived_modified', notes='Hoạt chất bền thành mạch. Dùng cho kem chân, vùng đỏ.'),
+    v13('ing_glabridin', 'Glabridin', 'Glabridin', 'Glabridin', ['active'], 'cool_down', 0.01, 0.5, 'plant', notes='Hoạt chất làm sáng từ cam thảo. Ức chế tyrosinase, kháng viêm.'),
+    v13('ing_licochalcone_a', 'Licochalcon A', 'Licochalcone A', 'Licochalcone A', ['active'], 'cool_down', 0.01, 0.5, 'plant', notes='Hoạt chất làm dịu đỏ da. Từ rễ cam thảo Glycyrrhiza inflata.'),
+    v13('ing_butylresorcinol', 'Butylresorcinol (Rucinol)', 'Butylresorcinol', 'Butylresorcinol', ['active'], 'cool_down', 0.1, 0.5, 'synthetic', notes='Hoạt chất làm sáng mạnh. Ức chế tyrosinase mạnh.'),
+    v13('ing_kojic_dipalmitate', 'Kojic dipalmitat', 'Kojic dipalmitate', 'Kojic Dipalmitate', ['active'], 'oil', 0.5, 3.0, 'synthetic', notes='Dẫn xuất axit kojic bền. Bền ánh sáng, nhiệt hơn axit kojic; tan dầu.'),
+    v13('ing_cetyl_tranexamate_hcl', 'Cetyl tranexamat HCl', 'Cetyl tranexamate HCl', 'Cetyl Tranexamate HCl', ['active'], 'cool_down', 0.5, 2.0, 'synthetic', notes='Dẫn xuất axit tranexamic thấm tốt. Làm sáng, giảm nám.'),
+    v13('ing_diacetyl_boldine', 'Diacetyl boldin', 'Diacetyl boldine', 'Diacetyl Boldine', ['active'], 'oil', 0.1, 1.0, 'synthetic', notes='Hoạt chất làm sáng. Điều hoà tế bào sắc tố.'),
+    v13('ing_glycyrrhizic_acid', 'Axit glycyrrhizic', 'Glycyrrhizic acid', 'Glycyrrhizic Acid', ['active'], 'water', 0.1, 1.0, 'plant', notes='Hoạt chất làm dịu. Từ cam thảo; giảm đỏ, kích ứng.'),
+    v13('ing_hydroxyectoine', 'Hydroxyectoin', 'Hydroxyectoine', 'Hydroxyectoine', ['humectant', 'active'], 'water', 0.3, 2.0, 'fermented', notes='Chất bảo vệ tế bào, giữ ẩm. Họ hàng của ectoin.'),
+    v13('ing_hydroxyproline', 'Hydroxyprolin', 'Hydroxyproline', 'Hydroxyproline', ['humectant', 'active'], 'water', 0.5, 2.0, 'synthetic', notes='Axit amin của collagen. Giữ ẩm, hỗ trợ collagen.'),
+    v13('ing_ornithine', 'Ornithin', 'Ornithine', 'Ornithine', ['humectant'], 'water', 0.1, 1.0, 'synthetic', notes='Axit amin giữ ẩm. '),
+    v13('ing_fucose', 'Fucose', 'Fucose', 'Fucose', ['humectant', 'active'], 'water', 0.5, 3.0, 'plant_derived_modified', notes='Đường làm dịu, giữ ẩm. Thường dạng giàu fucose từ lên men.'),
+    v13('ing_potassium_hyaluronate', 'Kali hyaluronat', 'Potassium hyaluronate', 'Potassium Hyaluronate', ['humectant'], 'water', 0.05, 1.0, 'fermented', notes='Muối kali của axit hyaluronic. Giữ ẩm như natri hyaluronat.'),
+    v13('ing_pyruvic_acid', 'Axit pyruvic', 'Pyruvic acid', 'Pyruvic Acid', ['exfoliant', 'active'], 'water', 0.5, 10.0, 'synthetic', notes='Axit tẩy da chết mạnh (peel). Alpha-keto acid; kích ứng mạnh, hơi cay mũi.'),
+    v13('ing_acmella_oleracea_extract', 'Chiết xuất cúc áo (nụ áo vàng)', 'Acmella extract', 'Acmella Oleracea Extract', ['botanical_extract', 'active'], 'cool_down', 0.5, 2.0, 'plant', notes='Chiết xuất giảm nếp nhăn tự nhiên. Chứa spilanthol, gây tê nhẹ; họ Cúc.', allergens=['asteraceae']),
+    v13('ing_polypodium_leucotomos_extract', 'Chiết xuất dương xỉ Polypodium', 'Polypodium leucotomos extract', 'Polypodium Leucotomos Extract', ['botanical_extract', 'antioxidant'], 'cool_down', 0.5, 3.0, 'plant', notes='Chiết xuất chống oxy hoá, hỗ trợ chống nắng. Không thay được chất chống nắng.'),
+]
+for _i, _s in zip(V55, [['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing']]):
+    _i['source_ids'] = _s
+ingredients += V55
+ING.update({i["id"]: i for i in V55})
+warnings += [
+    w("wrn_i_pyruvic_acid", "ingredient", "ing_pyruvic_acid", "danger", "usage",
+      "Axit pyruvic: tẩy da chết rất mạnh; nồng độ peel chỉ dùng chuyên nghiệp, không tự làm tại nhà. Sản phẩm có axit phải kèm khuyến cáo chống nắng.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_butylresorcinol", "ingredient", "ing_butylresorcinol", "info", "allergy",
+      "Butylresorcinol: có thể gây kích ứng, viêm da tiếp xúc; thử trên vùng nhỏ.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_retinyl_linoleate", "ingredient", "ing_retinyl_linoleate", "info", "usage",
+      "Retinyl linoleat: retinoid, dùng buổi tối, kèm chống nắng; phụ nữ mang thai nên hỏi ý kiến bác sĩ trước khi dùng retinoid.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_sh_oligopeptide_1", "ingredient", "ing_sh_oligopeptide_1", "info", "usage",
+      "EGF tái tổ hợp (sh-oligopeptid-1): rất nhạy nhiệt, vi sinh; bảo quản lạnh, dùng hệ bảo quản phù hợp.",
+      ['src_opencosmetic_editorial']),
+]
+
 
 
 
@@ -5765,6 +5837,7 @@ ORIGIN.update({i['id']: i.pop('_origin') for i in V51})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V52})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V53})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V54})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V55})
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"

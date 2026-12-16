@@ -10300,5 +10300,73 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_pyruvic_acid",
+    "scope": "ingredient",
+    "target_id": "ing_pyruvic_acid",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Axit pyruvic: tẩy da chết rất mạnh; nồng độ peel chỉ dùng chuyên nghiệp, không tự làm tại nhà. Sản phẩm có axit phải kèm khuyến cáo chống nắng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_butylresorcinol",
+    "scope": "ingredient",
+    "target_id": "ing_butylresorcinol",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "Butylresorcinol: có thể gây kích ứng, viêm da tiếp xúc; thử trên vùng nhỏ.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_retinyl_linoleate",
+    "scope": "ingredient",
+    "target_id": "ing_retinyl_linoleate",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Retinyl linoleat: retinoid, dùng buổi tối, kèm chống nắng; phụ nữ mang thai nên hỏi ý kiến bác sĩ trước khi dùng retinoid.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sh_oligopeptide_1",
+    "scope": "ingredient",
+    "target_id": "ing_sh_oligopeptide_1",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "EGF tái tổ hợp (sh-oligopeptid-1): rất nhạy nhiệt, vi sinh; bảo quản lạnh, dùng hệ bảo quản phù hợp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
