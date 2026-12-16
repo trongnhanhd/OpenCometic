@@ -57,6 +57,12 @@
 - `catalog/inci_catalog.csv`: thêm 15 chất phổ biến tiếp theo (Open Beauty Facts), thứ hạng 2758–2772; tổng 2772 (1756 popular).
 - `catalog/catalog_guides.csv`: thêm 71 hướng dẫn (tổng 1998): muối kẽm tan theo Phụ lục III/24 (sửa đổi (EU) 2026/909, tối đa 1% tính theo Zn), kẽm phenolsulfonat (III/25), nhôm zirconi chống mồ hôi (III/50), flo amin cho răng miệng, amoniac (III/4), amit DEA/DIPA, chiết xuất và nước cất thông/bách/linh sam (chỉ số peroxide dưới 10 mmol/L), cùng chiết xuất, nước cất thực vật và chất phổ biến còn lại. Bỏ qua chất có tên trong Phụ lục II (borat, zirconi dioxit, copolymer styrene/acrylat natri), hương liệu, chất màu, thuốc nhuộm tóc.
 
+## v2.40.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm 69 nguyên liệu, tổng 2347. Gồm 29 chiết xuất và tinh dầu lá kim còn lại (linh sam, vân sam, thông, thuja; Phụ lục III, cần chỉ số peroxide dưới 10 mmol/L), 12 este allyl (allyl alcohol tự do dưới 0,1%), 15 thảo mộc thơm (tuyết tùng Atlas, thì là Ai Cập 0,4% sản phẩm lưu lại, đinh hương thân, oải hương lai, thuỷ tiên, tô hợp, opoponax, opopanax).
+- Thêm 13 chất khác: hóa chất móng HEMA và di-HEMA trimethylhexyl dicarbamat (III/313, 314, chỉ dùng chuyên nghiệp), methyl methacrylat, TMPTA; ba chất lọc UV mới (tris-biphenyl triazin 10%, phenylen bis-diphenyltriazin 5%, methoxypropylamino cyclohexenyliden ethoxyethylcyanoacetat 3%); bạc citrat (V/59, 0,2%), amoni bạc kẽm nhôm silicat (V/61, 1%); natri metasilicat, maltol, bơ và kem sữa (dị ứng sữa).
+- Không thêm 4-MBC, benzophenon, bạc keo, imidazol, dimethyltolylamin, oxyquinolin, borat và TPO vì đã bị cấm (Phụ lục II).
+- Thêm 10 giới hạn EU và 25 cảnh báo, quản trị viên đã duyệt trong migration. Migration `20261223600000_ingredient_library_v60.sql`.
+
 ## v2.39.0 – 2026-12-16
 - Thư viện nguyên liệu: thêm 38 nguyên liệu, tổng 2278. Gồm 25 chất thơm: 6 este allyl (allyl alcohol tự do dưới 0,1%), 17 chất có mức tối đa ở Phụ lục III (allyl heptine carbonat 0,002%, methylheptadienon 0,002%, rose ketone-5 0,02%, bourgeonal 0,6%, xạ hương xylen và keton, xạ hương phantolide và tonalide…), gamma-terpinene và acetat terpen (chỉ số peroxide). Thêm 13 chất khác: triclocarban (V/23), natri hydroxymethylglycinat (V/51), glyoxal (III/194), toluen cho sơn móng (III/185), ure peroxid, PVP-hydro peroxid, kẽm và stronti peroxid (III/12, 64), kẽm salicylat và thiosalicylat (III/24), ciclopirox olamine, diethyl caprylamide, copolymer muối TEA.
 - Không thêm các borat (natri, kali, kẽm borat, natri perborat, MEA-borat…) vì đã bị cấm (Phụ lục II/1396), và chất PFAS.

@@ -61719,5 +61719,2070 @@
     "status": "approved",
     "origin": "synthetic",
     "is_vegan": true
+  },
+  {
+    "id": "ing_abies_alba_leaf_cera",
+    "name_vi": "Sáp lá linh sam bạc",
+    "name_en": "Abies alba leaf cera",
+    "inci_name": "Abies Alba Leaf Cera",
+    "is_blend": false,
+    "inci_components": [
+      "Abies Alba Leaf Cera"
+    ],
+    "functions": [
+      "wax",
+      "fragrance"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Sáp từ lá, tạo màng, mùi nhẹ. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/103); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_abies_alba_needle_extract",
+    "name_vi": "Chiết xuất kim linh sam bạc",
+    "name_en": "Abies alba needle extract",
+    "inci_name": "Abies Alba Needle Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Abies Alba Needle Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/103); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_abies_balsamea_balsam_extract",
+    "name_vi": "Chiết xuất nhựa linh sam balsam",
+    "name_en": "Abies balsamea balsam extract",
+    "inci_name": "Abies Balsamea Balsam Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Abies Balsamea Balsam Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/107); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_abies_balsamea_extract",
+    "name_vi": "Chiết xuất linh sam balsam",
+    "name_en": "Abies balsamea extract",
+    "inci_name": "Abies Balsamea Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Abies Balsamea Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/107); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_abies_balsamea_needle_extract",
+    "name_vi": "Chiết xuất kim linh sam balsam",
+    "name_en": "Abies balsamea needle extract",
+    "inci_name": "Abies Balsamea Needle Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Abies Balsamea Needle Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/107); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_abies_pectinata_needle_extract",
+    "name_vi": "Chiết xuất kim linh sam",
+    "name_en": "Abies pectinata needle extract",
+    "inci_name": "Abies Pectinata Needle Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Abies Pectinata Needle Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/105); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_abies_pectinata_needle_oil",
+    "name_vi": "Tinh dầu kim linh sam",
+    "name_en": "Abies pectinata needle oil",
+    "inci_name": "Abies Pectinata Needle Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Abies Pectinata Needle Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "limonene",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/105); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_abies_sibirica_needle_extract",
+    "name_vi": "Chiết xuất kim linh sam Siberia",
+    "name_en": "Abies sibirica needle extract",
+    "inci_name": "Abies Sibirica Needle Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Abies Sibirica Needle Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/106); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_abies_sibirica_oil",
+    "name_vi": "Tinh dầu linh sam Siberia",
+    "name_en": "Abies sibirica oil",
+    "inci_name": "Abies Sibirica Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Abies Sibirica Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "limonene",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/106); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_picea_mariana_leaf_extract",
+    "name_vi": "Chiết xuất lá vân sam đen",
+    "name_en": "Picea mariana leaf extract",
+    "inci_name": "Picea Mariana Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Picea Mariana Leaf Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/118); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_cembra_twig_leaf_extract",
+    "name_vi": "Chiết xuất cành lá thông đá Thuỵ Sĩ",
+    "name_en": "Pinus cembra twig leaf extract",
+    "inci_name": "Pinus Cembra Twig Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Cembra Twig Leaf Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/116); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_cembra_twig_leaf_extract_acetylated",
+    "name_vi": "Chiết xuất cành lá thông đá Thuỵ Sĩ đã acetyl hoá",
+    "name_en": "Pinus cembra twig leaf extract acetylated",
+    "inci_name": "Pinus Cembra Twig Leaf Extract Acetylated",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Cembra Twig Leaf Extract Acetylated"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/117); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_mugo_pumilio_twig_leaf_extract",
+    "name_vi": "Chiết xuất cành lá thông núi lùn",
+    "name_en": "Pinus mugo pumilio twig leaf extract",
+    "inci_name": "Pinus Mugo Pumilio Twig Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Mugo Pumilio Twig Leaf Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/108); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_mugo_twig_leaf_extract",
+    "name_vi": "Chiết xuất cành lá thông núi",
+    "name_en": "Pinus mugo twig leaf extract",
+    "inci_name": "Pinus Mugo Twig Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Mugo Twig Leaf Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "pinus_mugo",
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/109); dễ oxy hoá, bảo quản kín, tối. Ghi nhãn là 'Pinus Mugo' khi vượt ngưỡng chất gây dị ứng.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_mugo_twig_oil",
+    "name_vi": "Tinh dầu cành thông núi",
+    "name_en": "Pinus mugo twig oil",
+    "inci_name": "Pinus Mugo Twig Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Mugo Twig Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "pinus_mugo",
+      "limonene",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/109); dễ oxy hoá, bảo quản kín, tối. Ghi nhãn là 'Pinus Mugo' khi vượt ngưỡng chất gây dị ứng.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_nigra_twig_leaf_extract",
+    "name_vi": "Chiết xuất cành lá thông đen",
+    "name_en": "Pinus nigra twig leaf extract",
+    "inci_name": "Pinus Nigra Twig Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Nigra Twig Leaf Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/111); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_nigra_twig_leaf_oil",
+    "name_vi": "Tinh dầu cành lá thông đen",
+    "name_en": "Pinus nigra twig leaf oil",
+    "inci_name": "Pinus Nigra Twig Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Nigra Twig Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "limonene",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/111); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_palustris_twig_leaf_extract",
+    "name_vi": "Chiết xuất cành lá thông lá dài",
+    "name_en": "Pinus palustris twig leaf extract",
+    "inci_name": "Pinus Palustris Twig Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Palustris Twig Leaf Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/112); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_palustris_twig_leaf_oil",
+    "name_vi": "Tinh dầu cành lá thông lá dài",
+    "name_en": "Pinus palustris twig leaf oil",
+    "inci_name": "Pinus Palustris Twig Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Palustris Twig Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "limonene",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/112); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_pinaster_twig_leaf_extract",
+    "name_vi": "Chiết xuất cành lá thông biển",
+    "name_en": "Pinus pinaster twig leaf extract",
+    "inci_name": "Pinus Pinaster Twig Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Pinaster Twig Leaf Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/113); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_pumila_twig_leaf_extract",
+    "name_vi": "Chiết xuất cành lá thông lùn Siberia",
+    "name_en": "Pinus pumila twig leaf extract",
+    "inci_name": "Pinus Pumila Twig Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Pumila Twig Leaf Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "pinus_pumila",
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/114); dễ oxy hoá, bảo quản kín, tối. Ghi nhãn là 'Pinus Pumila' khi vượt ngưỡng chất gây dị ứng.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_species_twig_leaf_extract",
+    "name_vi": "Chiết xuất cành lá thông (nhiều loài)",
+    "name_en": "Pinus species twig leaf extract",
+    "inci_name": "Pinus Species Twig Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Species Twig Leaf Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/115); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_species_twig_leaf_oil",
+    "name_vi": "Tinh dầu cành lá thông (nhiều loài)",
+    "name_en": "Pinus species twig leaf oil",
+    "inci_name": "Pinus Species Twig Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Species Twig Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "limonene",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/115); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_strobus_cone_extract",
+    "name_vi": "Chiết xuất quả thông trắng",
+    "name_en": "Pinus strobus cone extract",
+    "inci_name": "Pinus Strobus Cone Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Strobus Cone Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/115); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_strobus_twig_oil",
+    "name_vi": "Tinh dầu cành thông trắng",
+    "name_en": "Pinus strobus twig oil",
+    "inci_name": "Pinus Strobus Twig Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Strobus Twig Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "limonene",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/115); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pinus_sylvestris_twig_leaf_extract",
+    "name_vi": "Chiết xuất cành lá thông Scotland",
+    "name_en": "Pinus sylvestris twig leaf extract",
+    "inci_name": "Pinus Sylvestris Twig Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Pinus Sylvestris Twig Leaf Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/110); dễ oxy hoá, bảo quản kín, tối.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_thuja_occidentalis_bark_extract",
+    "name_vi": "Chiết xuất vỏ trắc bá diệp Mỹ (thuja)",
+    "name_en": "Thuja occidentalis bark extract",
+    "inci_name": "Thuja Occidentalis Bark Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Thuja Occidentalis Bark Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/119); dễ oxy hoá, bảo quản kín, tối. Chứa thujone; dùng lượng thấp, không dùng cho phụ nữ mang thai, trẻ em.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_thuja_occidentalis_root_extract",
+    "name_vi": "Chiết xuất rễ trắc bá diệp Mỹ (thuja)",
+    "name_en": "Thuja occidentalis root extract",
+    "inci_name": "Thuja Occidentalis Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Thuja Occidentalis Root Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/119); dễ oxy hoá, bảo quản kín, tối. Chứa thujone; dùng lượng thấp, không dùng cho phụ nữ mang thai, trẻ em.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_thuja_occidentalis_stem_oil",
+    "name_vi": "Tinh dầu thân trắc bá diệp Mỹ (thuja)",
+    "name_en": "Thuja occidentalis stem oil",
+    "inci_name": "Thuja Occidentalis Stem Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Thuja Occidentalis Stem Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.2
+    },
+    "allergens": [
+      "limonene",
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Mùi lá kim, nhựa thông. Nguyên liệu phải có chỉ số peroxide dưới 10 mmol/L (Phụ lục III/119); dễ oxy hoá, bảo quản kín, tối. Chứa thujone; dùng lượng thấp, không dùng cho phụ nữ mang thai, trẻ em.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_allyl_2_methylbutoxyacetate",
+    "name_vi": "Allyl 2-methylbutoxyacetat",
+    "name_en": "Allyl 2-methylbutoxyacetate",
+    "inci_name": "Allyl 2-Methylbutoxyacetate",
+    "is_blend": false,
+    "inci_components": [
+      "Allyl 2-Methylbutoxyacetate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.1
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi trái cây, xanh. Este allyl: lượng allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/148).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_allyl_3_5_5_trimethylhexanoate",
+    "name_vi": "Allyl 3,5,5-trimethylhexanoat",
+    "name_en": "Allyl 3,5,5-trimethylhexanoate",
+    "inci_name": "Allyl 3,5,5-Trimethylhexanoate",
+    "is_blend": false,
+    "inci_components": [
+      "Allyl 3,5,5-Trimethylhexanoate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.1
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi trái cây. Este allyl: lượng allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/145).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_allyl_butyrate",
+    "name_vi": "Allyl butyrat",
+    "name_en": "Allyl butyrate",
+    "inci_name": "Allyl Butyrate",
+    "is_blend": false,
+    "inci_components": [
+      "Allyl Butyrate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.1
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi dứa, táo. Este allyl: lượng allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/135).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_allyl_cinnamate",
+    "name_vi": "Allyl cinnamat",
+    "name_en": "Allyl cinnamate",
+    "inci_name": "Allyl Cinnamate",
+    "is_blend": false,
+    "inci_components": [
+      "Allyl Cinnamate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.1
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi trái cây, nhựa. Este allyl: lượng allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/136).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_allyl_cyclohexylacetate",
+    "name_vi": "Allyl cyclohexylacetat",
+    "name_en": "Allyl cyclohexylacetate",
+    "inci_name": "Allyl Cyclohexylacetate",
+    "is_blend": false,
+    "inci_components": [
+      "Allyl Cyclohexylacetate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.1
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi dứa. Este allyl: lượng allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/137).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_allyl_cyclohexyloxyacetate",
+    "name_vi": "Allyl cyclohexyloxyacetat",
+    "name_en": "Allyl cyclohexyloxyacetate",
+    "inci_name": "Allyl Cyclohexyloxyacetate",
+    "is_blend": false,
+    "inci_components": [
+      "Allyl Cyclohexyloxyacetate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.1
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi galbanum, dứa. Este allyl: lượng allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/146).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_allyl_nonanoate",
+    "name_vi": "Allyl nonanoat",
+    "name_en": "Allyl nonanoate",
+    "inci_name": "Allyl Nonanoate",
+    "is_blend": false,
+    "inci_components": [
+      "Allyl Nonanoate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.1
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi trái cây, cognac. Este allyl: lượng allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/149).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_allyl_octanoate",
+    "name_vi": "Allyl octanoat",
+    "name_en": "Allyl octanoate",
+    "inci_name": "Allyl Octanoate",
+    "is_blend": false,
+    "inci_components": [
+      "Allyl Octanoate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.1
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi dứa. Este allyl: lượng allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/142).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_allyl_phenethyl_ether",
+    "name_vi": "Allyl phenethyl ether",
+    "name_en": "Allyl phenethyl ether",
+    "inci_name": "Allyl Phenethyl Ether",
+    "is_blend": false,
+    "inci_components": [
+      "Allyl Phenethyl Ether"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.1
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi hoa, trái cây. Este allyl: lượng allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/151a).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_allyl_phenylacetate",
+    "name_vi": "Allyl phenylacetat",
+    "name_en": "Allyl phenylacetate",
+    "inci_name": "Allyl Phenylacetate",
+    "is_blend": false,
+    "inci_components": [
+      "Allyl Phenylacetate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.1
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi mật ong. Este allyl: lượng allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/144).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_allyl_propionate",
+    "name_vi": "Allyl propionat",
+    "name_en": "Allyl propionate",
+    "inci_name": "Allyl Propionate",
+    "is_blend": false,
+    "inci_components": [
+      "Allyl Propionate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.1
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi trái cây. Este allyl: lượng allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/150).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_allyl_trimethylhexanoate",
+    "name_vi": "Allyl trimethylhexanoat",
+    "name_en": "Allyl trimethylhexanoate",
+    "inci_name": "Allyl Trimethylhexanoate",
+    "is_blend": false,
+    "inci_components": [
+      "Allyl Trimethylhexanoate"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.001,
+      "max": 0.1
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi trái cây. Este allyl: lượng allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/151).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cedrus_atlantica_bark_extract",
+    "name_vi": "Chiết xuất vỏ tuyết tùng Atlas",
+    "name_en": "Atlas cedar bark extract",
+    "inci_name": "Cedrus Atlantica Bark Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Cedrus Atlantica Bark Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "cedrus_atlantica",
+      "fragrance"
+    ],
+    "notes": "Mùi gỗ. Phụ lục III/122: ghi nhãn là 'Cedrus Atlantica Oil/Extract'. Chiết xuất thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cedrus_atlantica_bark_water",
+    "name_vi": "Nước cất vỏ tuyết tùng Atlas",
+    "name_en": "Atlas cedar bark water",
+    "inci_name": "Cedrus Atlantica Bark Water",
+    "is_blend": false,
+    "inci_components": [
+      "Cedrus Atlantica Bark Water"
+    ],
+    "functions": [
+      "solvent",
+      "fragrance"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 20.0
+    },
+    "allergens": [
+      "cedrus_atlantica",
+      "fragrance"
+    ],
+    "notes": "Nước cất thơm mùi gỗ. Phụ lục III/122: ghi nhãn là 'Cedrus Atlantica Oil/Extract'. Chiết xuất thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cedrus_atlantica_leaf_extract",
+    "name_vi": "Chiết xuất lá tuyết tùng Atlas",
+    "name_en": "Atlas cedar leaf extract",
+    "inci_name": "Cedrus Atlantica Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Cedrus Atlantica Leaf Extract"
+    ],
+    "functions": [
+      "botanical_extract",
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "cedrus_atlantica",
+      "fragrance"
+    ],
+    "notes": "Dưỡng da, tóc. Phụ lục III/122: ghi nhãn là 'Cedrus Atlantica Oil/Extract'. Chiết xuất thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cuminum_cyminum_fruit_extract",
+    "name_vi": "Chiết xuất quả thì là Ai Cập (cumin)",
+    "name_en": "Cumin fruit extract",
+    "inci_name": "Cuminum Cyminum Fruit Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Cuminum Cyminum Fruit Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.4
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Mùi cay ấm. Phụ lục III/156: sản phẩm lưu trên da tối đa 0,4% tính theo tinh dầu cumin; gây nhạy cảm ánh sáng.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cuminum_cyminum_seed_powder",
+    "name_vi": "Bột hạt thì là Ai Cập (cumin)",
+    "name_en": "Cumin seed powder",
+    "inci_name": "Cuminum Cyminum Seed Powder",
+    "is_blend": false,
+    "inci_components": [
+      "Cuminum Cyminum Seed Powder"
+    ],
+    "functions": [
+      "botanical_extract",
+      "exfoliant"
+    ],
+    "phase_hint": "solid",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Bột hạt dùng cho mặt nạ, tẩy da chết. Phụ lục III/156: sản phẩm lưu trên da tối đa 0,4% tính theo tinh dầu cumin.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_eugenia_caryophyllus_stem_oil",
+    "name_vi": "Tinh dầu cành đinh hương",
+    "name_en": "Clove stem oil",
+    "inci_name": "Eugenia Caryophyllus Stem Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Eugenia Caryophyllus Stem Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "eugenia_caryophyllus",
+      "eugenol",
+      "fragrance"
+    ],
+    "notes": "Mùi đinh hương; nhiều eugenol, kích ứng niêm mạc. Chiết xuất thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_lavandula_hybrida_extract",
+    "name_vi": "Chiết xuất lavandin",
+    "name_en": "Lavandin extract",
+    "inci_name": "Lavandula Hybrida Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Lavandula Hybrida Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 2.0
+    },
+    "allergens": [
+      "lavandula_hybrida",
+      "linalool",
+      "linalyl_acetate",
+      "fragrance"
+    ],
+    "notes": "Mùi oải hương, long não. Chiết xuất thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_lavandula_intermedia_extract",
+    "name_vi": "Chiết xuất oải hương lai (intermedia)",
+    "name_en": "Lavandin extract",
+    "inci_name": "Lavandula Intermedia Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Lavandula Intermedia Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 2.0
+    },
+    "allergens": [
+      "lavandula_intermedia",
+      "linalool",
+      "linalyl_acetate",
+      "fragrance"
+    ],
+    "notes": "Mùi oải hương. Chiết xuất thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_lavandula_intermedia_flower_leaf_stem_extract",
+    "name_vi": "Chiết xuất hoa, lá oải hương lai",
+    "name_en": "Lavandin flower/leaf/stem extract",
+    "inci_name": "Lavandula Intermedia Flower/Leaf/Stem Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Lavandula Intermedia Flower/Leaf/Stem Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 2.0
+    },
+    "allergens": [
+      "lavandula_intermedia",
+      "linalool",
+      "linalyl_acetate",
+      "fragrance"
+    ],
+    "notes": "Mùi oải hương. Chiết xuất thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_narcissus_jonquilla_extract",
+    "name_vi": "Chiết xuất hoa thuỷ tiên jonquil",
+    "name_en": "Jonquil extract",
+    "inci_name": "Narcissus Jonquilla Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Narcissus Jonquilla Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.2
+    },
+    "allergens": [
+      "narcissus",
+      "fragrance"
+    ],
+    "notes": "Mùi hoa nồng. Chiết xuất thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_narcissus_pseudo_narcissus_flower_extract",
+    "name_vi": "Chiết xuất hoa thuỷ tiên vàng",
+    "name_en": "Daffodil flower extract",
+    "inci_name": "Narcissus Pseudo-Narcissus Flower Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Narcissus Pseudo-Narcissus Flower Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.2
+    },
+    "allergens": [
+      "narcissus",
+      "fragrance"
+    ],
+    "notes": "Mùi hoa. Chiết xuất thuộc danh sách chất gây dị ứng hương liệu: tại EU phải ghi tên khi vượt 0,001% (lưu trên da) hoặc 0,01% (rửa trôi).",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_juniperus_virginiana",
+    "name_vi": "Tuyết tùng đỏ Virginia",
+    "name_en": "Virginia cedar",
+    "inci_name": "Juniperus Virginiana",
+    "is_blend": false,
+    "inci_components": [
+      "Juniperus Virginiana"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 1.0
+    },
+    "allergens": [
+      "juniperus_virginiana",
+      "fragrance"
+    ],
+    "notes": "Gỗ, tinh dầu mùi tuyết tùng; tinh dầu gỗ thuộc danh sách chất gây dị ứng phải ghi nhãn.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_liquidambar_styraciflua_balsam_extract",
+    "name_vi": "Chiết xuất nhựa tô hợp Mỹ",
+    "name_en": "American styrax balsam extract",
+    "inci_name": "Liquidambar Styraciflua Balsam Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Liquidambar Styraciflua Balsam Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.6
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Nhựa thơm ngọt. Phụ lục III/181: tối đa 0,6%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_commiphora_erythrea_glabrescens_gum_extract",
+    "name_vi": "Chiết xuất nhựa opoponax",
+    "name_en": "Opoponax gum extract",
+    "inci_name": "Commiphora Erythrea Glabrescens Gum Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Commiphora Erythrea Glabrescens Gum Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.6
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Nhựa thơm ấm. Phụ lục III/183: tối đa 0,6%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_opopanax_chironium_resin_steam_distilled_oil",
+    "name_vi": "Tinh dầu nhựa opopanax",
+    "name_en": "Opopanax resin oil",
+    "inci_name": "Opopanax Chironium Resin Steam-Distilled Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Opopanax Chironium Resin Steam-Distilled Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.6
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Nhựa thơm. Phụ lục III/184: tối đa 0,6%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hema",
+    "name_vi": "HEMA (hydroxyethyl methacrylat)",
+    "name_en": "HEMA",
+    "inci_name": "HEMA",
+    "is_blend": false,
+    "inci_components": [
+      "HEMA"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 30.0
+    },
+    "allergens": [],
+    "notes": "Monome sơn gel, đắp móng. Phụ lục III/313: chỉ sản phẩm móng, chỉ dùng chuyên nghiệp; ghi 'Chỉ dùng chuyên nghiệp. Có thể gây dị ứng'. Chất gây mẫn cảm mạnh khi chưa đóng rắn.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_di_hema_trimethylhexyl_dicarbamate",
+    "name_vi": "Di-HEMA trimethylhexyl dicarbamat",
+    "name_en": "Di-HEMA trimethylhexyl dicarbamate",
+    "inci_name": "Di-HEMA Trimethylhexyl Dicarbamate",
+    "is_blend": false,
+    "inci_components": [
+      "Di-HEMA Trimethylhexyl Dicarbamate"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 5.0,
+      "max": 60.0
+    },
+    "allergens": [],
+    "notes": "Oligome urethane acrylat cho sơn gel. Phụ lục III/314: chỉ sản phẩm móng, chỉ dùng chuyên nghiệp; ghi 'Chỉ dùng chuyên nghiệp. Có thể gây dị ứng'.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_methyl_methacrylate",
+    "name_vi": "Methyl methacrylat (MMA)",
+    "name_en": "Methyl methacrylate",
+    "inci_name": "Methyl Methacrylate",
+    "is_blend": false,
+    "inci_components": [
+      "Methyl Methacrylate"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 20.0
+    },
+    "allergens": [],
+    "notes": "Monome đắp móng (bột, nước). Monome dễ bay hơi, mùi mạnh, gây mẫn cảm; nhiều bang ở Mỹ cấm dùng MMA lỏng trong đắp móng. Nên dùng ethyl methacrylat thay thế.",
+    "source_ids": [
+      "src_cosing",
+      "src_opencosmetic_editorial"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_trimethylolpropane_triacrylate",
+    "name_vi": "Trimethylolpropane triacrylat (TMPTA)",
+    "name_en": "Trimethylolpropane triacrylate",
+    "inci_name": "Trimethylolpropane Triacrylate",
+    "is_blend": false,
+    "inci_components": [
+      "Trimethylolpropane Triacrylate"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 20.0
+    },
+    "allergens": [],
+    "notes": "Monome liên kết chéo cho sơn gel. Acrylat gây mẫn cảm mạnh khi chưa đóng rắn; chỉ dùng chuyên nghiệp.",
+    "source_ids": [
+      "src_cosing",
+      "src_opencosmetic_editorial"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_tris_biphenyl_triazine",
+    "name_vi": "Tris-biphenyl triazine (lọc UV)",
+    "name_en": "Tris-biphenyl triazine",
+    "inci_name": "Tris-Biphenyl Triazine",
+    "is_blend": false,
+    "inci_components": [
+      "Tris-Biphenyl Triazine"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Chất lọc UVB, UVA2 dạng nano. Phụ lục VI/29: tối đa 10%; chỉ dạng nano đạt tiêu chuẩn (kích thước hạt trung bình > 80 nm, độ tinh khiết ≥ 98%); không dùng dạng xịt.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_phenylene_bis_diphenyltriazine",
+    "name_vi": "Phenylene bis-diphenyltriazine (lọc UV)",
+    "name_en": "Phenylene bis-diphenyltriazine",
+    "inci_name": "Phenylene Bis-Diphenyltriazine",
+    "is_blend": false,
+    "inci_components": [
+      "Phenylene Bis-Diphenyltriazine"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chất lọc UVB dạng hạt. Phụ lục VI/31: tối đa 5%; không dùng cho sản phẩm có thể hít vào phổi.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_methoxypropylamino_cyclohexenylidene_ethoxyethylcyanoacetate",
+    "name_vi": "Methoxypropylamino cyclohexenylidene ethoxyethylcyanoacetat (lọc UVA1)",
+    "name_en": "Methoxypropylamino cyclohexenylidene ethoxyethylcyanoacetate",
+    "inci_name": "Methoxypropylamino Cyclohexenylidene Ethoxyethylcyanoacetate",
+    "is_blend": false,
+    "inci_components": [
+      "Methoxypropylamino Cyclohexenylidene Ethoxyethylcyanoacetate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Chất lọc UVA1 tan dầu. Phụ lục VI/32: tối đa 3%; không dùng cho sản phẩm có thể hít vào phổi; nitrosamin tối đa 50 µg/kg.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_vi"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_silver_citrate",
+    "name_vi": "Bạc citrat",
+    "name_en": "Silver citrate",
+    "inci_name": "Silver Citrate",
+    "is_blend": false,
+    "inci_components": [
+      "Silver Citrate"
+    ],
+    "functions": [
+      "preservative"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.2
+    },
+    "allergens": [],
+    "notes": "Chất bảo quản, khử mùi gốc bạc. Phụ lục V/59: tối đa 0,2% (tương ứng 0,0024% bạc); không dùng cho sản phẩm răng miệng, vùng mắt.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ammonium_silver_zinc_aluminum_silicate",
+    "name_vi": "Amoni bạc kẽm nhôm silicat",
+    "name_en": "Ammonium silver zinc aluminum silicate",
+    "inci_name": "Ammonium Silver Zinc Aluminum Silicate",
+    "is_blend": false,
+    "inci_components": [
+      "Ammonium Silver Zinc Aluminum Silicate"
+    ],
+    "functions": [
+      "preservative"
+    ],
+    "phase_hint": "solid",
+    "typical_use_pct": {
+      "min": 0.2,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất bảo quản dạng bột gốc bạc. Phụ lục V/61: chỉ xịt khử mùi và phấn nền dạng bột (tối đa 1%); hàm lượng bạc trong nguyên liệu không quá 2,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_v"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sodium_metasilicate",
+    "name_vi": "Natri metasilicat",
+    "name_en": "Sodium metasilicate",
+    "inci_name": "Sodium Metasilicate",
+    "is_blend": false,
+    "inci_components": [
+      "Sodium Metasilicate"
+    ],
+    "functions": [
+      "ph_adjuster"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chất kiềm, đệm trong bột tẩy tóc. Kiềm mạnh, ăn da; dùng trong bột tẩy tóc, chất tẩy rửa. Đeo găng, tránh mắt.",
+    "source_ids": [
+      "src_cosing",
+      "src_opencosmetic_editorial"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_maltol",
+    "name_vi": "Maltol",
+    "name_en": "Maltol",
+    "inci_name": "Maltol",
+    "is_blend": false,
+    "inci_components": [
+      "Maltol"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Chất tạo hương caramel, che mùi. Mùi caramel, bánh nướng; dùng làm chất che mùi.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant_or_synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_butter",
+    "name_vi": "Bơ sữa",
+    "name_en": "Butter",
+    "inci_name": "Butter",
+    "is_blend": false,
+    "inci_components": [
+      "Butter"
+    ],
+    "functions": [
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 20.0
+    },
+    "allergens": [
+      "milk"
+    ],
+    "notes": "Bơ sữa bò (làm mềm). Chất béo sữa, làm mềm da; dễ ôi, chứa protein sữa.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "animal",
+    "is_vegan": false
+  },
+  {
+    "id": "ing_cream",
+    "name_vi": "Kem sữa",
+    "name_en": "Cream",
+    "inci_name": "Cream",
+    "is_blend": false,
+    "inci_components": [
+      "Cream"
+    ],
+    "functions": [
+      "emollient",
+      "conditioning"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 20.0
+    },
+    "allergens": [
+      "milk"
+    ],
+    "notes": "Kem sữa tươi (làm mềm, dưỡng). Kem sữa tươi; rất dễ nhiễm khuẩn, cần hệ bảo quản mạnh.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "animal",
+    "is_vegan": false
   }
 ]

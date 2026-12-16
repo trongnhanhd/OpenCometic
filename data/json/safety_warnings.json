@@ -8355,5 +8355,430 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_allyl_2_methylbutoxyacetate",
+    "scope": "ingredient",
+    "target_id": "ing_allyl_2_methylbutoxyacetate",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Allyl 2-methylbutoxyacetat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/148).",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_allyl_3_5_5_trimethylhexanoate",
+    "scope": "ingredient",
+    "target_id": "ing_allyl_3_5_5_trimethylhexanoate",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Allyl 3,5,5-trimethylhexanoat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/145).",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_allyl_butyrate",
+    "scope": "ingredient",
+    "target_id": "ing_allyl_butyrate",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Allyl butyrat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/135).",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_allyl_cinnamate",
+    "scope": "ingredient",
+    "target_id": "ing_allyl_cinnamate",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Allyl cinnamat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/136).",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_allyl_cyclohexylacetate",
+    "scope": "ingredient",
+    "target_id": "ing_allyl_cyclohexylacetate",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Allyl cyclohexylacetat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/137).",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_allyl_cyclohexyloxyacetate",
+    "scope": "ingredient",
+    "target_id": "ing_allyl_cyclohexyloxyacetate",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Allyl cyclohexyloxyacetat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/146).",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_allyl_nonanoate",
+    "scope": "ingredient",
+    "target_id": "ing_allyl_nonanoate",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Allyl nonanoat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/149).",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_allyl_octanoate",
+    "scope": "ingredient",
+    "target_id": "ing_allyl_octanoate",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Allyl octanoat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/142).",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_allyl_phenethyl_ether",
+    "scope": "ingredient",
+    "target_id": "ing_allyl_phenethyl_ether",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Allyl phenethyl ether: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/151a).",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_allyl_phenylacetate",
+    "scope": "ingredient",
+    "target_id": "ing_allyl_phenylacetate",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Allyl phenylacetat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/144).",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_allyl_propionate",
+    "scope": "ingredient",
+    "target_id": "ing_allyl_propionate",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Allyl propionat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/150).",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_allyl_trimethylhexanoate",
+    "scope": "ingredient",
+    "target_id": "ing_allyl_trimethylhexanoate",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Allyl trimethylhexanoat: allyl alcohol tự do trong nguyên liệu phải dưới 0,1% (Phụ lục III/151).",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hema",
+    "scope": "ingredient",
+    "target_id": "ing_hema",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "HEMA: chỉ dùng chuyên nghiệp trong sản phẩm móng; ghi 'Chỉ dùng chuyên nghiệp. Có thể gây dị ứng'. Gel chưa đóng rắn dính da gây dị ứng acrylat vĩnh viễn; đóng rắn đủ thời gian bằng đèn phù hợp.",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_di_hema_trimethylhexyl_dicarbamate",
+    "scope": "ingredient",
+    "target_id": "ing_di_hema_trimethylhexyl_dicarbamate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Di-HEMA trimethylhexyl dicarbamat: chỉ dùng chuyên nghiệp trong sản phẩm móng; ghi 'Chỉ dùng chuyên nghiệp. Có thể gây dị ứng'.",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_methyl_methacrylate",
+    "scope": "ingredient",
+    "target_id": "ing_methyl_methacrylate",
+    "severity": "danger",
+    "category": "handling",
+    "text_vi": "MMA: monome dễ bay hơi, gây mẫn cảm, có thể làm hỏng móng; nhiều nơi cấm dùng dạng lỏng để đắp móng. Nên dùng ethyl methacrylat.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_trimethylolpropane_triacrylate",
+    "scope": "ingredient",
+    "target_id": "ing_trimethylolpropane_triacrylate",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "TMPTA: acrylat gây mẫn cảm mạnh khi chưa đóng rắn; tránh dính da, chỉ dùng chuyên nghiệp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_thuja_occidentalis_stem_oil",
+    "scope": "ingredient",
+    "target_id": "ing_thuja_occidentalis_stem_oil",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Tinh dầu thân thuja: chứa thujone (độc thần kinh); dùng dưới 0,2%, không dùng cho phụ nữ mang thai, trẻ em.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cuminum_cyminum_fruit_extract",
+    "scope": "ingredient",
+    "target_id": "ing_cuminum_cyminum_fruit_extract",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Chiết xuất cumin: sản phẩm lưu trên da tối đa 0,4% tính theo tinh dầu cumin; gây nhạy cảm ánh sáng.",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tris_biphenyl_triazine",
+    "scope": "ingredient",
+    "target_id": "ing_tris_biphenyl_triazine",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Tris-biphenyl triazine: tối đa 10%; chỉ dạng nano đạt tiêu chuẩn, không dùng dạng xịt.",
+    "source_ids": [
+      "src_eu_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_phenylene_bis_diphenyltriazine",
+    "scope": "ingredient",
+    "target_id": "ing_phenylene_bis_diphenyltriazine",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Phenylene bis-diphenyltriazine: tối đa 5%; không dùng cho sản phẩm có thể hít vào phổi.",
+    "source_ids": [
+      "src_eu_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_methoxypropylamino_cyclohexenylidene_ethoxyethylcyanoacetate",
+    "scope": "ingredient",
+    "target_id": "ing_methoxypropylamino_cyclohexenylidene_ethoxyethylcyanoacetate",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Chất lọc UVA1 (Phụ lục VI/32): tối đa 3%; không dùng dạng có thể hít; không phối với chất tạo nitrosamin.",
+    "source_ids": [
+      "src_eu_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_silver_citrate",
+    "scope": "ingredient",
+    "target_id": "ing_silver_citrate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Bạc citrat: tối đa 0,2%; không dùng cho sản phẩm răng miệng, vùng mắt.",
+    "source_ids": [
+      "src_eu_annex_v"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ammonium_silver_zinc_aluminum_silicate",
+    "scope": "ingredient",
+    "target_id": "ing_ammonium_silver_zinc_aluminum_silicate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Amoni bạc kẽm nhôm silicat: chỉ xịt khử mùi và phấn nền dạng bột, tối đa 1%.",
+    "source_ids": [
+      "src_eu_annex_v"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sodium_metasilicate",
+    "scope": "ingredient",
+    "target_id": "ing_sodium_metasilicate",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Natri metasilicat: kiềm mạnh, ăn da; đeo găng, tránh mắt.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cream",
+    "scope": "ingredient",
+    "target_id": "ing_cream",
+    "severity": "warning",
+    "category": "preservation",
+    "text_vi": "Kem sữa tươi: rất dễ nhiễm khuẩn và ôi; cần hệ bảo quản mạnh hoặc làm lượng nhỏ, bảo quản lạnh, dùng ngay.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
