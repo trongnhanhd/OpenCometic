@@ -146,3 +146,189 @@ ing_oat_extract,Chiết xuất yến mạch,Oat kernel extract,Avena Sativa Kern
 ing_licorice_extract,Chiết xuất rễ cam thảo,Licorice root extract,Glycyrrhiza Inflata Root Extract,False,Glycyrrhiza Inflata Root Extract,botanical_extract | active,cool_down,0.05,0.5,,plant,True,,src_cosing
 ing_rose_water,Nước cất hoa hồng,Rose flower water,Rosa Damascena Flower Water,False,Rosa Damascena Flower Water,solvent | botanical_extract,water,5,90,,plant,True,"Thay một phần nước; dễ nhiễm khuẩn, vẫn cần chất bảo quản.",src_cosing
 ing_aloe_powder,Bột nha đam cô đặc,Aloe leaf juice powder,Aloe Barbadensis Leaf Juice Powder,False,Aloe Barbadensis Leaf Juice Powder,botanical_extract | humectant,water,0.1,1,,plant,True,"Bột cô đặc: 0,5% thường tương đương khoảng 100 phần nước nha đam (theo tỉ lệ cô đặc của nhà cung cấp).",src_cosing
+ing_rosa_rubiginosa_oil,Dầu hạt tầm xuân Rubiginosa,Rosa rubiginosa seed oil,Rosa Rubiginosa Seed Oil,False,Rosa Rubiginosa Seed Oil,emollient,cool_down,1,20,,plant,True,"Dễ ôi: thêm khi đã nguội, kèm tocopherol.",src_cosing
+ing_rosa_moschata_oil,Dầu hạt hồng xạ,Musk rose seed oil,Rosa Moschata Seed Oil,False,Rosa Moschata Seed Oil,emollient,cool_down,1,10,,plant,True,"Dễ ôi: thêm khi đã nguội, kèm tocopherol.",src_cosing
+ing_kukui_oil,Dầu hạt lai (kukui),Kukui nut oil,Aleurites Moluccanus Seed Oil,False,Aleurites Moluccanus Seed Oil,emollient,oil,1,20,tree_nut,plant,True,,src_cosing
+ing_pracaxi_oil,Dầu pracaxi,Pracaxi oil,Pentaclethra Macroloba Seed Oil,False,Pentaclethra Macroloba Seed Oil,emollient,oil,1,10,,plant,True,,src_cosing
+ing_walnut_oil,Dầu óc chó,Walnut oil,Juglans Regia Seed Oil,False,Juglans Regia Seed Oil,emollient,oil,1,15,tree_nut,plant,True,Nguồn gốc hạt cây: cảnh báo người dị ứng hạt.,src_cosing
+ing_cranberry_seed_oil,Dầu hạt nam việt quất,Cranberry seed oil,Vaccinium Macrocarpon Seed Oil,False,Vaccinium Macrocarpon Seed Oil,emollient | antioxidant,oil,1,10,,plant,True,,src_cosing
+ing_raspberry_seed_oil,Dầu hạt mâm xôi,Red raspberry seed oil,Rubus Idaeus Seed Oil,False,Rubus Idaeus Seed Oil,emollient,cool_down,1,10,,plant,True,Không phải chất chống nắng dù hay bị quảng cáo như vậy.,src_cosing
+ing_passionfruit_oil,Dầu hạt chanh dây,Passion fruit seed oil,Passiflora Edulis Seed Oil,False,Passiflora Edulis Seed Oil,emollient,oil,1,15,,plant,True,,src_cosing
+ing_plum_kernel_oil,Dầu nhân hạt mận,Plum kernel oil,Prunus Domestica Seed Oil,False,Prunus Domestica Seed Oil,emollient,oil,1,15,,plant,True,,src_cosing
+ing_peach_kernel_oil,Dầu nhân hạt đào,Peach kernel oil,Prunus Persica Kernel Oil,False,Prunus Persica Kernel Oil,emollient,oil,1,20,,plant,True,,src_cosing
+ing_cherry_kernel_oil,Dầu nhân hạt anh đào,Cherry kernel oil,Prunus Cerasus Seed Oil,False,Prunus Cerasus Seed Oil,emollient,oil,1,15,,plant,True,,src_cosing
+ing_buriti_oil,Dầu buriti,Buriti fruit oil,Mauritia Flexuosa Fruit Oil,False,Mauritia Flexuosa Fruit Oil,emollient | antioxidant,oil,0.5,5,,plant,True,"Màu cam đậm, dùng lượng nhỏ.",src_cosing
+ing_oat_oil,Dầu yến mạch,Oat kernel oil,Avena Sativa Kernel Oil,False,Avena Sativa Kernel Oil,emollient,oil,1,10,gluten,plant,True,,src_cosing
+ing_rapeseed_oil,Dầu hạt cải,Rapeseed oil,Brassica Campestris Seed Oil,False,Brassica Campestris Seed Oil,emollient,oil,1,20,,plant,True,,src_cosing
+ing_canola_oil,Dầu canola,Canola oil,Canola Oil,False,Canola Oil,emollient,oil,1,30,,plant,True,,src_cosing
+ing_blueberry_seed_oil,Dầu hạt việt quất,Blueberry seed oil,Vaccinium Corymbosum Seed Oil,False,Vaccinium Corymbosum Seed Oil,emollient,oil,1,10,,plant,True,,src_cosing
+ing_high_oleic_sunflower_oil,Dầu hướng dương giàu oleic,High-oleic sunflower oil,Helianthus Annuus Hybrid Oil,False,Helianthus Annuus Hybrid Oil,emollient,oil,1,30,,plant,True,Bền oxy hoá hơn dầu hướng dương thường.,src_cosing
+ing_shea_oil,Dầu shea (phần lỏng),Shea oil,Butyrospermum Parkii Oil,False,Butyrospermum Parkii Oil,emollient,oil,1,20,,plant,True,,src_cosing
+ing_illipe_butter,Bơ illipe,Illipe butter,Shorea Stenoptera Seed Butter,False,Shorea Stenoptera Seed Butter,butter | emollient,oil,2,20,,plant,True,"Cứng, hợp son dưỡng và bánh bơ.",src_cosing
+ing_sal_butter,Bơ sal,Sal butter,Shorea Robusta Seed Butter,False,Shorea Robusta Seed Butter,butter | emollient,oil,2,20,,plant,True,,src_cosing
+ing_olive_unsaponifiables,Phần không xà phòng hoá của dầu ô liu,Olive oil unsaponifiables,Olea Europaea Oil Unsaponifiables,False,Olea Europaea Oil Unsaponifiables,emollient,oil,0.5,3,,plant,True,,src_cosing
+ing_jojoba_esters,Este jojoba,Jojoba esters,Jojoba Esters,False,Jojoba Esters,emollient,oil,1,10,,plant_derived_modified,True,,src_cosing
+ing_candelilla_wax,Sáp candelilla,Candelilla wax,Candelilla Cera,False,Candelilla Cera,wax | thickener,oil,2,15,,plant,True,Thay sáp ong cho công thức thuần chay; dùng khoảng một nửa lượng sáp ong.,src_cosing
+ing_sunflower_wax,Sáp hướng dương,Sunflower wax,Helianthus Annuus Seed Cera,False,Helianthus Annuus Seed Cera,wax | thickener,oil,1,10,,plant,True,,src_cosing
+ing_japan_wax,Sáp quả sơn (Japan wax),Japan wax,Rhus Succedanea Fruit Cera,False,Rhus Succedanea Fruit Cera,wax | thickener,oil,1,10,,plant,True,,src_cosing
+ing_mimosa_wax,Sáp hoa mimosa,Mimosa flower wax,Acacia Decurrens Flower Cera,False,Acacia Decurrens Flower Cera,wax,oil,0.5,5,,plant,True,"Có mùi hoa, chứa thành phần hương tự nhiên.",src_cosing
+ing_lanolin,Lanolin (mỡ lông cừu),Lanolin,Lanolin,False,Lanolin,emollient,oil,1,20,,animal,False,Không thuần chay; một số người dị ứng lanolin.,src_cosing
+ing_isononyl_isononanoate,Este isononyl isononanoat,Isononyl isononanoate,Isononyl Isononanoate,False,Isononyl Isononanoate,emollient,oil,1,15,,synthetic,True,,src_cosing
+ing_cetearyl_ethylhexanoate,Este cetearyl ethylhexanoat,Cetearyl ethylhexanoate,Cetearyl Ethylhexanoate,False,Cetearyl Ethylhexanoate,emollient,oil,1,15,,synthetic,True,,src_cosing
+ing_ethylhexyl_stearate,Este ethylhexyl stearat,Ethylhexyl stearate,Ethylhexyl Stearate,False,Ethylhexyl Stearate,emollient,oil,1,15,,synthetic,True,,src_cosing
+ing_cetyl_palmitate,Sáp este cetyl palmitat,Cetyl palmitate,Cetyl Palmitate,False,Cetyl Palmitate,emollient | thickener,oil,0.5,5,,plant_or_synthetic,True,,src_cosing
+ing_myristyl_myristate,Este myristyl myristat,Myristyl myristate,Myristyl Myristate,False,Myristyl Myristate,emollient | thickener,oil,1,5,,plant_or_synthetic,True,,src_cosing
+ing_dicaprylyl_ether,Dicaprylyl ether,Dicaprylyl ether,Dicaprylyl Ether,False,Dicaprylyl Ether,emollient,oil,2,15,,synthetic,True,,src_cosing
+ing_diisopropyl_sebacate,Diisopropyl sebacat,Diisopropyl sebacate,Diisopropyl Sebacate,False,Diisopropyl Sebacate,emollient,oil,1,10,,synthetic,True,,src_cosing
+ing_hexyl_laurate,Este hexyl laurat,Hexyl laurate,Hexyl Laurate,False,Hexyl Laurate,emollient,oil,1,10,,synthetic,True,,src_cosing
+ing_isoamyl_laurate,Este isoamyl laurat (thay silicone),Isoamyl laurate,Isoamyl Laurate,False,Isoamyl Laurate,emollient,oil,1,15,,plant_derived_modified,True,,src_cosing
+ing_isoamyl_cocoate,Este isoamyl cocoat,Isoamyl cocoate,Isoamyl Cocoate,False,Isoamyl Cocoate,emollient,oil,1,15,,plant_derived_modified,True,,src_cosing
+ing_caprylyl_caprylate,Este caprylyl caprylat,Caprylyl caprylate,Caprylyl Caprylate,False,Caprylyl Caprylate,emollient,oil,1,10,,plant_derived_modified,True,,src_cosing
+ing_ethylhexyl_olivate,Este ethylhexyl olivat,Ethylhexyl olivate,Ethylhexyl Olivate,False,Ethylhexyl Olivate,emollient,oil,1,10,,plant_derived_modified,True,,src_cosing
+ing_shea_ethyl_esters,Este ethyl của bơ shea,Shea butter ethyl esters,Shea Butter Ethyl Esters,False,Shea Butter Ethyl Esters,emollient,oil,1,10,,plant_derived_modified,True,,src_cosing
+ing_diisostearyl_malate,Diisostearyl malat,Diisostearyl malate,Diisostearyl Malate,False,Diisostearyl Malate,emollient,oil,5,30,,synthetic,True,Tạo độ bóng cho son.,src_cosing
+ing_triheptanoin,Triheptanoin,Triheptanoin,Triheptanoin,False,Triheptanoin,emollient,oil,1,10,,plant_or_synthetic,True,,src_cosing
+ing_propanediol_dicaprylate,Propanediol dicaprylat,Propanediol dicaprylate,Propanediol Dicaprylate,False,Propanediol Dicaprylate,emollient,oil,1,10,,plant_derived_modified,True,,src_cosing
+ing_decyl_oleate,Este decyl oleat,Decyl oleate,Decyl Oleate,False,Decyl Oleate,emollient,oil,1,15,,plant_or_synthetic,True,,src_cosing
+ing_cetyl_ethylhexanoate,Este cetyl ethylhexanoat,Cetyl ethylhexanoate,Cetyl Ethylhexanoate,False,Cetyl Ethylhexanoate,emollient,oil,1,15,,synthetic,True,,src_cosing
+ing_diisopropyl_adipate,Diisopropyl adipat,Diisopropyl adipate,Diisopropyl Adipate,False,Diisopropyl Adipate,emollient,oil,1,10,,synthetic,True,,src_cosing
+ing_c1315_alkane,C13-15 alkane (thay silicone),C13-15 alkane,C13-15 Alkane,False,C13-15 Alkane,emollient,oil,1,20,,plant_derived_modified,True,,src_cosing
+ing_coconut_alkanes,Alkane dừa (thay silicone),Coconut alkanes,Coconut Alkanes,False,Coconut Alkanes,emollient,oil,1,20,,plant_derived_modified,True,,src_cosing
+ing_amodimethicone,Amodimethicone,Amodimethicone,Amodimethicone,False,Amodimethicone,conditioning,cool_down,0.5,3,,synthetic,True,"Silicone dưỡng tóc, bám vào phần tóc hư tổn.",src_cosing
+ing_palmitic_acid,Axit palmitic,Palmitic acid,Palmitic Acid,False,Palmitic Acid,co_emulsifier | thickener,oil,1,10,,plant_or_synthetic,True,,src_cosing
+ing_oleic_acid,Axit oleic,Oleic acid,Oleic Acid,False,Oleic Acid,emollient,oil,0.5,5,,plant_or_synthetic,True,,src_cosing
+ing_linoleic_acid,Axit linoleic,Linoleic acid,Linoleic Acid,False,Linoleic Acid,emollient | active,oil,0.1,2,,plant,True,,src_cosing
+ing_myristyl_alcohol,Cồn béo myristyl,Myristyl alcohol,Myristyl Alcohol,False,Myristyl Alcohol,co_emulsifier | thickener,oil,0.5,3,,plant_or_synthetic,True,,src_cosing
+ing_propylene_glycol,Propylene glycol,Propylene glycol,Propylene Glycol,False,Propylene Glycol,humectant | solvent,water,1,10,,synthetic,True,,src_cosing
+ing_xylitol,Xylitol,Xylitol,Xylitol,False,Xylitol,humectant,water,1,5,,plant_derived_modified,True,,src_cosing
+ing_hyaluronic_acid,Axit hyaluronic,Hyaluronic acid,Hyaluronic Acid,False,Hyaluronic Acid,humectant,water,0.05,1,,fermented,True,,src_cosing
+ing_hydrolyzed_sodium_hyaluronate,HA thuỷ phân (phân tử thấp),Hydrolyzed sodium hyaluronate,Hydrolyzed Sodium Hyaluronate,False,Hydrolyzed Sodium Hyaluronate,humectant,water,0.01,0.5,,fermented,True,,src_cosing
+ing_sodium_acetylated_hyaluronate,HA acetyl hoá,Sodium acetylated hyaluronate,Sodium Acetylated Hyaluronate,False,Sodium Acetylated Hyaluronate,humectant,water,0.01,0.1,,fermented,True,,src_cosing
+ing_saccharide_isomerate,Saccharide isomerate,Saccharide isomerate,Saccharide Isomerate,False,Saccharide Isomerate,humectant,water,1,5,,plant_derived_modified,True,,src_cosing
+ing_erythritol,Erythritol,Erythritol,Erythritol,False,Erythritol,humectant,water,0.5,5,,fermented,True,,src_cosing
+ing_diglycerin,Diglycerin,Diglycerin,Diglycerin,False,Diglycerin,humectant,water,1,5,,plant_or_synthetic,True,,src_cosing
+ing_hydroxyethyl_urea,Hydroxyethyl urea,Hydroxyethyl urea,Hydroxyethyl Urea,False,Hydroxyethyl Urea,humectant,water,1,10,,synthetic,True,,src_cosing
+ing_isopentyldiol,Isopentyldiol,Isopentyldiol,Isopentyldiol,False,Isopentyldiol,humectant | solvent,water,1,5,,synthetic,True,,src_cosing
+ing_methylpropanediol,Methylpropanediol,Methylpropanediol,Methylpropanediol,False,Methylpropanediol,solvent | humectant,water,1,10,,synthetic,True,,src_cosing
+ing_beta_glucan,Beta-glucan,Beta-glucan,Beta-Glucan,False,Beta-Glucan,humectant | active,water,0.1,2,,plant,True,,src_cosing
+ing_tremella_extract,Chiết xuất nấm tuyết,Snow mushroom extract,Tremella Fuciformis Sporocarp Extract,False,Tremella Fuciformis Sporocarp Extract,botanical_extract | humectant,water,0.1,3,,plant,True,,src_cosing
+ing_biosaccharide_gum1,Biosaccharide gum-1,Biosaccharide gum-1,Biosaccharide Gum-1,False,Biosaccharide Gum-1,humectant,water,1,5,,fermented,True,,src_cosing
+ing_carrageenan,Carrageenan (rong sụn),Carrageenan,Carrageenan,False,Carrageenan,thickener,water,0.2,1.5,,plant,True,,src_cosing
+ing_hpmc,HPMC (hydroxypropyl methylcellulose),Hydroxypropyl methylcellulose,Hydroxypropyl Methylcellulose,False,Hydroxypropyl Methylcellulose,thickener,water,0.2,2,,plant_derived_modified,True,,src_cosing
+ing_algin,Alginat (natri alginat),Algin,Algin,False,Algin,thickener,water,0.5,3,,plant,True,,src_cosing
+ing_pectin,Pectin,Pectin,Pectin,False,Pectin,thickener,water,0.2,2,,plant,True,,src_cosing
+ing_konjac_powder,Bột nưa (konjac),Konjac root powder,Amorphophallus Konjac Root Powder,False,Amorphophallus Konjac Root Powder,thickener,water,0.5,5,,plant,True,,src_cosing
+ing_aristoflex_avc,Ammonium acryloyldimethyltaurate (gel nhanh),Ammonium polyacryloyldimethyl taurate,Ammonium Polyacryloyldimethyl Taurate,False,Ammonium Polyacryloyldimethyl Taurate,thickener,water,0.3,2,,synthetic,True,,src_cosing
+ing_hectorite,Đất sét hectorit,Hectorite,Hectorite,False,Hectorite,thickener,water,0.5,3,,mineral,True,,src_cosing
+ing_magnesium_sulfate,Muối Epsom (magie sulfat),Epsom salt,Magnesium Sulfate,False,Magnesium Sulfate,thickener,solid,0.5,1,,mineral,True,Dùng làm muối tắm; trong nhũ tương nước trong dầu giúp ổn định.,src_cosing
+ing_sea_salt,Muối biển,Sea salt,Sea Salt,False,Sea Salt,exfoliant,solid,1,50,,mineral,True,,src_cosing
+ing_silica,Silica (bột mịn),Silica,Silica,False,Silica,thickener,solid,0.5,10,,mineral,True,Bột rất mịn: đeo khẩu trang khi cân.,src_cosing
+ing_arrowroot_powder,Bột hoàng tinh (arrowroot),Arrowroot powder,Maranta Arundinacea Root Powder,False,Maranta Arundinacea Root Powder,thickener,solid,1,20,,plant,True,,src_cosing
+ing_rice_powder,Bột gạo,Rice powder,Oryza Sativa Powder,False,Oryza Sativa Powder,thickener,solid,1,20,,plant,True,,src_cosing
+ing_oat_flour,Bột yến mạch,Oat flour,Avena Sativa Kernel Flour,False,Avena Sativa Kernel Flour,botanical_extract,solid,1,10,gluten,plant,True,,src_cosing
+ing_colloidal_oatmeal,Yến mạch keo,Colloidal oatmeal,Colloidal Oatmeal,False,Colloidal Oatmeal,active | botanical_extract,water,1,5,gluten,plant,True,,src_cosing
+ing_illite_clay,Đất sét xanh (illit),Green clay (illite),Illite,False,Illite,thickener,solid,10,50,,mineral,True,,src_cosing
+ing_rhassoul_clay,Đất sét rhassoul,Rhassoul clay,Moroccan Lava Clay,False,Moroccan Lava Clay,thickener,solid,10,50,,mineral,True,,src_cosing
+ing_walnut_shell_powder,Bột vỏ óc chó,Walnut shell powder,Juglans Regia Shell Powder,False,Juglans Regia Shell Powder,exfoliant,solid,1,5,tree_nut,plant,True,"Hạt cứng: chỉ dùng cho cơ thể, không chà mặt.",src_cosing
+ing_apricot_seed_powder,Bột hạt mơ,Apricot seed powder,Prunus Armeniaca Seed Powder,False,Prunus Armeniaca Seed Powder,exfoliant,solid,1,5,,plant,True,"Hạt cứng: chỉ dùng cho cơ thể, không chà mặt.",src_cosing
+ing_pumice,Bột đá bọt,Pumice,Pumice,False,Pumice,exfoliant,solid,2,20,,mineral,True,"Chỉ dùng cho bàn tay, bàn chân.",src_cosing
+ing_coffee_powder,Bột cà phê,Coffee powder,Coffea Arabica Seed Powder,False,Coffea Arabica Seed Powder,exfoliant,solid,5,30,,plant,True,,src_cosing
+ing_bamboo_powder,Bột thân tre,Bamboo stem powder,Bambusa Arundinacea Stem Powder,False,Bambusa Arundinacea Stem Powder,exfoliant,solid,0.5,5,,plant,True,,src_cosing
+ing_irish_moss_powder,Bột rêu Ireland (sea moss),Irish moss powder,Chondrus Crispus Powder,False,Chondrus Crispus Powder,thickener,water,0.5,5,,plant,True,,src_cosing
+ing_potassium_cetyl_phosphate,Kali cetyl phosphat,Potassium cetyl phosphate,Potassium Cetyl Phosphate,False,Potassium Cetyl Phosphate,emulsifier,oil,0.5,3,,synthetic,True,,src_cosing
+ing_pg3_diisostearate,Polyglyceryl-3 diisostearat (nhũ nước trong dầu),Polyglyceryl-3 diisostearate,Polyglyceryl-3 Diisostearate,False,Polyglyceryl-3 Diisostearate,emulsifier,oil,1,5,,plant_derived_modified,True,,src_cosing
+ing_pg2_dipolyhydroxystearate,Polyglyceryl-2 dipolyhydroxystearat (nhũ nước trong dầu),Polyglyceryl-2 dipolyhydroxystearate,Polyglyceryl-2 Dipolyhydroxystearate,False,Polyglyceryl-2 Dipolyhydroxystearate,emulsifier,oil,1,4,,plant_derived_modified,True,,src_cosing
+ing_sodium_stearoyl_lactylate,Natri stearoyl lactylat,Sodium stearoyl lactylate,Sodium Stearoyl Lactylate,False,Sodium Stearoyl Lactylate,co_emulsifier | emulsifier,oil,0.5,3,,plant_derived_modified,True,,src_cosing
+ing_methyl_glucose_sesquistearate,Methyl glucose sesquistearat,Methyl glucose sesquistearate,Methyl Glucose Sesquistearate,False,Methyl Glucose Sesquistearate,emulsifier,oil,1,3,,plant_derived_modified,True,,src_cosing
+ing_pg6_distearate,Polyglyceryl-6 distearat,Polyglyceryl-6 distearate,Polyglyceryl-6 Distearate,False,Polyglyceryl-6 Distearate,emulsifier,oil,1,4,,plant_derived_modified,True,,src_cosing
+ing_sucrose_cocoate,Sucrose cocoat,Sucrose cocoate,Sucrose Cocoate,False,Sucrose Cocoate,emulsifier | surfactant,water,0.5,5,,plant_derived_modified,True,,src_cosing
+ing_polysorbate60,Polysorbate 60,Polysorbate 60,Polysorbate 60,False,Polysorbate 60,emulsifier,water,0.5,5,,synthetic,True,,src_cosing
+ing_pg10_laurate,Polyglyceryl-10 laurat (chất hoà tan),Polyglyceryl-10 laurate,Polyglyceryl-10 Laurate,False,Polyglyceryl-10 Laurate,emulsifier,cool_down,1,5,,plant_derived_modified,True,,src_cosing
+ing_pg6_caprylate,Polyglyceryl-6 caprylat (chất hoà tan),Polyglyceryl-6 caprylate,Polyglyceryl-6 Caprylate,False,Polyglyceryl-6 Caprylate,emulsifier,cool_down,1,5,,plant_derived_modified,True,,src_cosing
+ing_caprylyl_capryl_glucoside,Caprylyl/capryl glucoside,Caprylyl/capryl glucoside,Caprylyl/Capryl Glucoside,False,Caprylyl/Capryl Glucoside,surfactant | emulsifier,water,1,10,,plant_derived_modified,True,,src_cosing
+ing_sles,SLES (natri laureth sulfat),Sodium laureth sulfate,Sodium Laureth Sulfate,False,Sodium Laureth Sulfate,surfactant,water,5,15,,synthetic,True,Phối với betaine để dịu hơn.,src_cosing
+ing_sls,SLS (natri lauryl sulfat),Sodium lauryl sulfate,Sodium Lauryl Sulfate,False,Sodium Lauryl Sulfate,surfactant,water,1,12,,synthetic,True,Tẩy rửa mạnh: không hợp da nhạy cảm; bột mịn gây kích ứng đường thở khi cân.,src_cosing
+ing_aos,Natri C14-16 olefin sulfonat (AOS),Sodium C14-16 olefin sulfonate,Sodium C14-16 Olefin Sulfonate,False,Sodium C14-16 Olefin Sulfonate,surfactant,water,5,15,,synthetic,True,,src_cosing
+ing_sodium_coco_sulfate,Natri coco-sulfat,Sodium coco-sulfate,Sodium Coco-Sulfate,False,Sodium Coco-Sulfate,surfactant,solid,5,15,,plant_derived_modified,True,,src_cosing
+ing_sodium_methyl_cocoyl_taurate,Natri methyl cocoyl taurat,Sodium methyl cocoyl taurate,Sodium Methyl Cocoyl Taurate,False,Sodium Methyl Cocoyl Taurate,surfactant,water,3,15,,plant_derived_modified,True,,src_cosing
+ing_disodium_cocoamphodiacetate,Dinatri cocoamphodiacetat,Disodium cocoamphodiacetate,Disodium Cocoamphodiacetate,False,Disodium Cocoamphodiacetate,surfactant,water,2,10,,plant_derived_modified,True,,src_cosing
+ing_cocamidopropyl_hydroxysultaine,Cocamidopropyl hydroxysultaine,Cocamidopropyl hydroxysultaine,Cocamidopropyl Hydroxysultaine,False,Cocamidopropyl Hydroxysultaine,surfactant,water,2,10,,plant_derived_modified,True,,src_cosing
+ing_sodium_lauroyl_isethionate,Natri lauroyl isethionat (SLI),Sodium lauroyl isethionate,Sodium Lauroyl Isethionate,False,Sodium Lauroyl Isethionate,surfactant,solid,5,50,,plant_derived_modified,True,,src_cosing
+ing_sodium_cocoyl_glycinate,Natri cocoyl glycinat,Sodium cocoyl glycinate,Sodium Cocoyl Glycinate,False,Sodium Cocoyl Glycinate,surfactant,water,3,15,,plant_derived_modified,True,,src_cosing
+ing_disodium_laureth_sulfosuccinate,Dinatri laureth sulfosuccinat,Disodium laureth sulfosuccinate,Disodium Laureth Sulfosuccinate,False,Disodium Laureth Sulfosuccinate,surfactant,water,2,10,,synthetic,True,,src_cosing
+ing_disodium_lauryl_sulfosuccinate,Dinatri lauryl sulfosuccinat,Disodium lauryl sulfosuccinate,Disodium Lauryl Sulfosuccinate,False,Disodium Lauryl Sulfosuccinate,surfactant,solid,3,15,,synthetic,True,"Hay dùng trong bom tắm, thanh tạo bọt.",src_cosing
+ing_slsa,Natri lauryl sulfoacetat (SLSA),Sodium lauryl sulfoacetate,Sodium Lauryl Sulfoacetate,False,Sodium Lauryl Sulfoacetate,surfactant,solid,3,15,,synthetic,True,Bột mịn: đeo khẩu trang khi cân.,src_cosing
+ing_sodium_lauroamphoacetate,Natri lauroamphoacetat,Sodium lauroamphoacetate,Sodium Lauroamphoacetate,False,Sodium Lauroamphoacetate,surfactant,water,3,15,,plant_derived_modified,True,,src_cosing
+ing_potassium_cocoate,Xà phòng kali dầu dừa (xà phòng lỏng),Potassium cocoate,Potassium Cocoate,False,Potassium Cocoate,surfactant,water,10,40,,plant_derived_modified,True,"pH kiềm (khoảng 9–10), không chỉnh xuống axit được.",src_cosing
+ing_sodium_olivate,Xà phòng natri dầu ô liu,Sodium olivate,Sodium Olivate,False,Sodium Olivate,surfactant,solid,10,40,,plant_derived_modified,True,,src_cosing
+ing_sodium_cocoate,Xà phòng natri dầu dừa,Sodium cocoate,Sodium Cocoate,False,Sodium Cocoate,surfactant,solid,10,40,,plant_derived_modified,True,,src_cosing
+ing_quillaja_extract,Chiết xuất vỏ quillaja (saponin),Quillaja bark extract,Quillaja Saponaria Bark Extract,False,Quillaja Saponaria Bark Extract,surfactant | botanical_extract,water,0.5,5,,plant,True,,src_cosing
+ing_soapwort_extract,Chiết xuất cỏ xà phòng,Soapwort leaf extract,Saponaria Officinalis Leaf Extract,False,Saponaria Officinalis Leaf Extract,surfactant | botanical_extract,water,0.5,5,,plant,True,,src_cosing
+ing_shikakai_extract,Chiết xuất quả shikakai,Shikakai fruit extract,Acacia Concinna Fruit Extract,False,Acacia Concinna Fruit Extract,surfactant | botanical_extract,water,0.5,5,,plant,True,,src_cosing
+ing_guar_hpc,Guar cation (guar hydroxypropyltrimonium chloride),Guar hydroxypropyltrimonium chloride,Guar Hydroxypropyltrimonium Chloride,False,Guar Hydroxypropyltrimonium Chloride,conditioning | thickener,water,0.1,0.5,,plant_derived_modified,True,,src_cosing
+ing_stearamidopropyl_dimethylamine,Stearamidopropyl dimethylamine,Stearamidopropyl dimethylamine,Stearamidopropyl Dimethylamine,False,Stearamidopropyl Dimethylamine,conditioning | emulsifier,oil,0.5,3,,synthetic,True,"Cần axit (lactic, citric) để chuyển sang dạng cation.",src_cosing
+ing_hydrolyzed_silk,Lụa thuỷ phân,Hydrolyzed silk,Hydrolyzed Silk,False,Hydrolyzed Silk,conditioning | humectant,cool_down,0.1,2,,animal,False,,src_cosing
+ing_hydrolyzed_collagen,Collagen thuỷ phân,Hydrolyzed collagen,Hydrolyzed Collagen,False,Hydrolyzed Collagen,conditioning | humectant,cool_down,0.5,5,,animal,False,,src_cosing
+ing_keratin,Keratin,Keratin,Keratin,False,Keratin,conditioning,cool_down,0.1,2,,animal,False,,src_cosing
+ing_hydrolyzed_quinoa,Protein diêm mạch thuỷ phân,Hydrolyzed quinoa,Hydrolyzed Quinoa,False,Hydrolyzed Quinoa,conditioning,cool_down,0.1,2,,plant,True,,src_cosing
+ing_hydrolyzed_oats,Protein yến mạch thuỷ phân,Hydrolyzed oats,Hydrolyzed Oats,False,Hydrolyzed Oats,conditioning,cool_down,0.1,2,gluten,plant,True,,src_cosing
+ing_trisodium_edds,Trinatri EDDS (tạo phức phân huỷ sinh học),Trisodium ethylenediamine disuccinate,Trisodium Ethylenediamine Disuccinate,False,Trisodium Ethylenediamine Disuccinate,preservative_booster,water,0.05,0.3,,synthetic,True,,src_cosing
+ing_sodium_gluconate,Natri gluconat,Sodium gluconate,Sodium Gluconate,False,Sodium Gluconate,preservative_booster,water,0.1,0.5,,fermented,True,,src_cosing
+ing_phytic_acid,Axit phytic,Phytic acid,Phytic Acid,False,Phytic Acid,preservative_booster | ph_adjuster,water,0.05,0.2,,plant,True,,src_cosing
+ing_malic_acid,Axit malic,Malic acid,Malic Acid,False,Malic Acid,ph_adjuster | exfoliant,water,0.05,1,,plant_or_synthetic,True,,src_cosing
+ing_tartaric_acid,Axit tartaric,Tartaric acid,Tartaric Acid,False,Tartaric Acid,ph_adjuster,water,0.05,0.5,,plant_or_synthetic,True,,src_cosing
+ing_glycolic_acid,Axit glycolic (AHA),Glycolic acid,Glycolic Acid,False,Glycolic Acid,active | exfoliant,water,1,10,,synthetic,True,Tăng nhạy cảm với nắng: dùng kèm kem chống nắng.,src_cosing
+ing_sodium_carbonate,Natri carbonat (soda),Sodium carbonate,Sodium Carbonate,False,Sodium Carbonate,ph_adjuster,water,0.1,5,,mineral,True,Kiềm mạnh: đeo găng khi pha.,src_cosing
+ing_caprylhydroxamic_acid,Axit caprylhydroxamic,Caprylhydroxamic acid,Caprylhydroxamic Acid,False,Caprylhydroxamic Acid,preservative_booster,cool_down,0.1,0.3,,synthetic,True,,src_cosing
+ing_glyceryl_undecylenate,Glyceryl undecylenat,Glyceryl undecylenate,Glyceryl Undecylenate,False,Glyceryl Undecylenate,preservative_booster | emollient,oil,0.3,1,,plant_derived_modified,True,,src_cosing
+ing_glyceryl_laurate,Glyceryl laurat,Glyceryl laurate,Glyceryl Laurate,False,Glyceryl Laurate,preservative_booster | emollient,oil,0.5,3,,plant_derived_modified,True,,src_cosing
+ing_capryloyl_glycine,Capryloyl glycine,Capryloyl glycine,Capryloyl Glycine,False,Capryloyl Glycine,active | preservative_booster,cool_down,0.5,2,,synthetic,True,,src_cosing
+ing_p_anisic_acid,Axit p-anisic,p-Anisic acid,p-Anisic Acid,False,p-Anisic Acid,preservative_booster,cool_down,0.1,0.3,,plant_or_synthetic,True,,src_cosing
+ing_phenethyl_alcohol,Phenethyl alcohol,Phenethyl alcohol,Phenethyl Alcohol,False,Phenethyl Alcohol,preservative_booster,cool_down,0.2,1,,synthetic,True,Có mùi hoa hồng nhẹ.,src_cosing
+ing_hexylglycerin,Hexylglycerin,Hexylglycerin,Hexylglycerin,False,Hexylglycerin,preservative_booster | humectant,cool_down,0.3,1,,synthetic,True,,src_cosing
+ing_bht,BHT,Butylated hydroxytoluene,BHT,False,BHT,antioxidant,oil,0.01,0.1,,synthetic,True,,src_cosing
+ing_thd_ascorbate,Vitamin C tan trong dầu (tetrahexyldecyl ascorbat),Tetrahexyldecyl ascorbate,Tetrahexyldecyl Ascorbate,False,Tetrahexyldecyl Ascorbate,active | antioxidant,cool_down,0.5,3,,synthetic,True,,src_cosing
+ing_magnesium_ascorbyl_phosphate,Magie ascorbyl phosphat (MAP),Magnesium ascorbyl phosphate,Magnesium Ascorbyl Phosphate,False,Magnesium Ascorbyl Phosphate,active | antioxidant,water,0.5,3,,synthetic,True,,src_cosing
+ing_ferulic_acid,Axit ferulic,Ferulic acid,Ferulic Acid,False,Ferulic Acid,antioxidant,cool_down,0.2,1,,plant,True,,src_cosing
+ing_resveratrol,Resveratrol,Resveratrol,Resveratrol,False,Resveratrol,antioxidant | active,cool_down,0.1,1,,plant,True,,src_cosing
+ing_coenzyme_q10,Coenzyme Q10 (ubiquinone),Coenzyme Q10,Ubiquinone,False,Ubiquinone,antioxidant | active,oil,0.03,1,,fermented,True,,src_cosing
+ing_glutathione,Glutathione,Glutathione,Glutathione,False,Glutathione,antioxidant | active,cool_down,0.1,2,,fermented,True,,src_cosing
+ing_alpha_lipoic_acid,Axit alpha-lipoic,Alpha-lipoic acid,Thioctic Acid,False,Thioctic Acid,antioxidant,cool_down,0.1,1,,synthetic,True,,src_cosing
+ing_tetrahydrocurcumin,Tetrahydrocurcumin,Tetrahydrocurcumin,Tetrahydrodiferuloylmethane,False,Tetrahydrodiferuloylmethane,antioxidant | active,cool_down,0.1,1,,plant_derived_modified,True,,src_cosing
+ing_tranexamic_acid,Axit tranexamic,Tranexamic acid,Tranexamic Acid,False,Tranexamic Acid,active,water,2,3,,synthetic,True,,src_cosing
+ing_azelaic_acid,Axit azelaic,Azelaic acid,Azelaic Acid,False,Azelaic Acid,active,water,1,10,,synthetic,True,Khó tan: cần phân tán kỹ hoặc dùng dạng muối kali azeloyl diglycinat.,src_cosing
+ing_potassium_azeloyl_diglycinate,Kali azeloyl diglycinat,Potassium azeloyl diglycinate,Potassium Azeloyl Diglycinate,False,Potassium Azeloyl Diglycinate,active,water,1,5,,synthetic,True,,src_cosing
+ing_acetyl_glucosamine,N-acetyl glucosamine,Acetyl glucosamine,Acetyl Glucosamine,False,Acetyl Glucosamine,active,water,1,4,,synthetic,True,,src_cosing
+ing_biotin,Biotin (vitamin B7),Biotin,Biotin,False,Biotin,active,water,0.01,0.6,,synthetic,True,,src_cosing
+ing_pro_xylane,Hydroxypropyl tetrahydropyrantriol,Hydroxypropyl tetrahydropyrantriol,Hydroxypropyl Tetrahydropyrantriol,False,Hydroxypropyl Tetrahydropyrantriol,active | humectant,water,0.5,3,,synthetic,True,,src_cosing
+ing_palmitoyl_pentapeptide4,Peptide palmitoyl pentapeptide-4,Palmitoyl pentapeptide-4,Palmitoyl Pentapeptide-4,False,Palmitoyl Pentapeptide-4,active,cool_down,0.0002,0.001,,synthetic,True,Thường bán dạng dung dịch pha sẵn; tính theo dung dịch.,src_cosing
+ing_palmitoyl_tetrapeptide7,Peptide palmitoyl tetrapeptide-7,Palmitoyl tetrapeptide-7,Palmitoyl Tetrapeptide-7,False,Palmitoyl Tetrapeptide-7,active,cool_down,0.0001,0.001,,synthetic,True,Thường bán dạng dung dịch pha sẵn; tính theo dung dịch.,src_cosing
+ing_acetyl_octapeptide3,Peptide acetyl octapeptide-3,Acetyl octapeptide-3,Acetyl Octapeptide-3,False,Acetyl Octapeptide-3,active,cool_down,0.001,0.01,,synthetic,True,Thường bán dạng dung dịch pha sẵn; tính theo dung dịch.,src_cosing
+ing_ceramide_ap,Ceramide AP,Ceramide AP,Ceramide AP,False,Ceramide AP,active,oil,0.05,1,,synthetic,True,,src_cosing
+ing_ceramide_eop,Ceramide EOP,Ceramide EOP,Ceramide EOP,False,Ceramide EOP,active,oil,0.01,0.5,,synthetic,True,,src_cosing
+ing_phytosterols,Phytosterol,Phytosterols,Phytosterols,False,Phytosterols,emollient | active,oil,0.1,1,,plant,True,,src_cosing
+ing_dipotassium_glycyrrhizate,Dikali glycyrrhizat (từ cam thảo),Dipotassium glycyrrhizate,Dipotassium Glycyrrhizate,False,Dipotassium Glycyrrhizate,active,water,0.1,0.5,,plant_derived_modified,True,,src_cosing
+ing_lactobionic_acid,Axit lactobionic (PHA),Lactobionic acid,Lactobionic Acid,False,Lactobionic Acid,active | exfoliant,water,2,10,,synthetic,True,,src_cosing
+ing_snail_secretion,Dịch nhầy ốc sên,Snail secretion filtrate,Snail Secretion Filtrate,False,Snail Secretion Filtrate,active,water,1,50,,animal,False,Không thuần chay.,src_cosing
+ing_galactomyces,Dịch lên men galactomyces,Galactomyces ferment filtrate,Galactomyces Ferment Filtrate,False,Galactomyces Ferment Filtrate,active,water,10,90,,fermented,True,,src_cosing
+ing_bifida_ferment,Dịch ly giải lên men bifida,Bifida ferment lysate,Bifida Ferment Lysate,False,Bifida Ferment Lysate,active,water,1,10,,fermented,True,,src_cosing
+ing_rice_ferment,Dịch lên men gạo (sake),Rice ferment filtrate,Rice Ferment Filtrate,False,Rice Ferment Filtrate,active,water,1,20,,fermented,True,,src_cosing
+ing_goat_milk,Sữa dê,Goat milk,Goat Milk,False,Goat Milk,active,water,1,10,milk,animal,False,Không thuần chay; dễ hỏng: cần hệ bảo quản mạnh hoặc chỉ dùng trong xà phòng.,src_cosing
+ing_menthyl_lactate,Menthyl lactat (tạo mát),Menthyl lactate,Menthyl Lactate,False,Menthyl Lactate,active,cool_down,0.1,1,,synthetic,True,,src_cosing
+ing_roman_chamomile_water,Nước cất hoa cúc La Mã,Roman chamomile flower water,Anthemis Nobilis Flower Water,False,Anthemis Nobilis Flower Water,solvent | botanical_extract,water,5,90,,plant,True,,src_cosing
+ing_neroli_water,Nước cất hoa cam đắng (neroli),Neroli flower water,Citrus Aurantium Amara Flower Water,False,Citrus Aurantium Amara Flower Water,solvent | botanical_extract,water,5,90,,plant,True,,src_cosing
+ing_cornflower_water,Nước cất hoa xa cúc lam,Cornflower water,Centaurea Cyanus Flower Water,False,Centaurea Cyanus Flower Water,solvent | botanical_extract,water,5,90,,plant,True,,src_cosing
+ing_rosemary_water,Nước cất lá hương thảo,Rosemary leaf water,Rosmarinus Officinalis Leaf Water,False,Rosmarinus Officinalis Leaf Water,solvent | botanical_extract,water,5,30,,plant,True,,src_cosing
+ing_coconut_water,Nước dừa,Coconut water,Cocos Nucifera Fruit Juice,False,Cocos Nucifera Fruit Juice,solvent | botanical_extract,water,1,20,,plant,True,Dễ hỏng: cần hệ bảo quản đủ mạnh.,src_cosing
+ing_birch_sap,Nhựa cây bạch dương,Birch sap,Betula Alba Juice,False,Betula Alba Juice,solvent | botanical_extract,water,5,90,,plant,True,,src_cosing
+ing_ginkgo_extract,Chiết xuất lá bạch quả,Ginkgo leaf extract,Ginkgo Biloba Leaf Extract,False,Ginkgo Biloba Leaf Extract,botanical_extract | antioxidant,water,0.1,2,,plant,True,,src_cosing
+ing_acai_extract,Chiết xuất quả açaí,Açaí fruit extract,Euterpe Oleracea Fruit Extract,False,Euterpe Oleracea Fruit Extract,botanical_extract | antioxidant,water,0.1,2,,plant,True,,src_cosing
+ing_lotus_extract,Chiết xuất hoa sen,Lotus flower extract,Nelumbo Nucifera Flower Extract,False,Nelumbo Nucifera Flower Extract,botanical_extract,water,0.1,2,,plant,True,,src_cosing
+ing_neem_leaf_extract,Chiết xuất lá neem,Neem leaf extract,Melia Azadirachta Leaf Extract,False,Melia Azadirachta Leaf Extract,botanical_extract,water,0.1,3,,plant,True,,src_cosing
+ing_rooibos_extract,Chiết xuất trà rooibos,Rooibos leaf extract,Aspalathus Linearis Leaf Extract,False,Aspalathus Linearis Leaf Extract,botanical_extract | antioxidant,water,0.1,3,,plant,True,,src_cosing
+ing_white_peony_extract,Chiết xuất rễ bạch thược,White peony root extract,Paeonia Albiflora Root Extract,False,Paeonia Albiflora Root Extract,botanical_extract,water,0.1,3,,plant,True,,src_cosing
+ing_honeysuckle_extract,Chiết xuất hoa kim ngân,Honeysuckle flower extract,Lonicera Japonica Flower Extract,False,Lonicera Japonica Flower Extract,botanical_extract,water,0.1,3,,plant,True,,src_cosing
+ing_carrot_root_extract,Chiết xuất củ cà rốt,Carrot root extract,Daucus Carota Sativa Root Extract,False,Daucus Carota Sativa Root Extract,botanical_extract | antioxidant,oil,0.1,3,,plant,True,,src_cosing
+ing_nettle,Tầm ma,Nettle,Urtica Dioica,False,Urtica Dioica,botanical_extract,water,0.1,3,,plant,True,,src_cosing
+ing_burdock_extract,Chiết xuất rễ ngưu bàng,Burdock root extract,Arctium Majus Root Extract,False,Arctium Majus Root Extract,botanical_extract,water,0.1,3,,plant,True,,src_cosing
+ing_bladderwrack,Tảo nâu Fucus,Bladderwrack,Fucus Vesiculosus,False,Fucus Vesiculosus,botanical_extract,water,0.1,3,,plant,True,,src_cosing
