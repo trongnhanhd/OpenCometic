@@ -10504,5 +10504,73 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_lavandula_angustifolia_flower_water",
+    "scope": "ingredient",
+    "target_id": "ing_lavandula_angustifolia_flower_water",
+    "severity": "info",
+    "category": "preservation",
+    "text_vi": "Nước cất thảo mộc (hydrosol): dễ nhiễm khuẩn, nấm; bảo quản lạnh, dùng nhanh và luôn dùng hệ bảo quản khi phối vào sản phẩm chứa nước.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_allium_sativum_bulb_extract",
+    "scope": "ingredient",
+    "target_id": "ing_allium_sativum_bulb_extract",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Chiết xuất tỏi: có thể gây viêm da tiếp xúc, bỏng hoá học nếu dùng tỏi tươi đắp trực tiếp; chỉ dùng chiết xuất chuẩn hoá, lượng nhỏ.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_santalum_album_wood_powder",
+    "scope": "ingredient",
+    "target_id": "ing_santalum_album_wood_powder",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Bột gỗ đàn hương: loài bị khai thác hạn chế; chỉ dùng nguồn có giấy tờ hợp pháp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_beta_vulgaris_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_beta_vulgaris_root_extract",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Chiết xuất củ dền: màu betanin kém bền với nhiệt, ánh sáng, pH; dễ phai trong sản phẩm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
