@@ -57,6 +57,25 @@
 - `catalog/inci_catalog.csv`: thêm 15 chất phổ biến tiếp theo (Open Beauty Facts), thứ hạng 2758–2772; tổng 2772 (1756 popular).
 - `catalog/catalog_guides.csv`: thêm 71 hướng dẫn (tổng 1998): muối kẽm tan theo Phụ lục III/24 (sửa đổi (EU) 2026/909, tối đa 1% tính theo Zn), kẽm phenolsulfonat (III/25), nhôm zirconi chống mồ hôi (III/50), flo amin cho răng miệng, amoniac (III/4), amit DEA/DIPA, chiết xuất và nước cất thông/bách/linh sam (chỉ số peroxide dưới 10 mmol/L), cùng chiết xuất, nước cất thực vật và chất phổ biến còn lại. Bỏ qua chất có tên trong Phụ lục II (borat, zirconi dioxit, copolymer styrene/acrylat natri), hương liệu, chất màu, thuốc nhuộm tóc.
 
+## v2.14.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm 6 chất có giới hạn (tổng 853):
+  - Natri metabisulfit (Phụ lục V/9, tối đa 0,2% tính theo SO2).
+  - Benzalkonium clorua (V/54: 0,1%; III/65: dầu gội, dầu xả rửa trôi 3%).
+  - Axit formic (V/14: 0,5%).
+  - Natri methylparaben (V/12: 0,4% tính theo axit).
+  - Oxybenzone (Phụ lục VI/4: mặt, tay, môi 6%; cơ thể 2,2%).
+  - Drometrizole trisiloxane (VI/16: 15%).
+- 12 giới hạn mới và 6 cảnh báo, quản trị viên đã duyệt trong migration. Migration `20261221000000_ingredient_library_v34.sql`.
+
+## v2.13.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm 68 nguyên liệu (tổng 847):
+  - Nhũ hoá không PEG (arachidyl glucosid, C12-20 alkyl glucosid, polyglyceryl-6/-10, dicetyl phosphat).
+  - Đường và axit amin giữ ẩm (rhamnose, maltose, lactose, phenylalanine).
+  - Axit béo (caprylic, capric, isostearic, linolenic), ester làm mềm.
+  - Phospholipid tổng hợp làm dịu, chất hoạt động bề mặt sulfolaurat, protein lúa mì cation.
+  - Kẽm ricinoleat và magie hydroxit cho khử mùi.
+- Hướng dẫn dùng chuyển từ `catalog/catalog_guides.csv` (còn 1233 sau cả hai đợt). Migration `20261220900000_ingredient_library_v33.sql`.
+
 ## v2.12.0 – 2026-12-16
 - Thư viện nguyên liệu: thêm 25 nguyên liệu có giới hạn pháp lý (tổng 779):
   - Chất trung hoà: triethanolamine (Phụ lục III/62, lưu trên da tối đa 2,5%), aminomethyl propanol, ethanolamine, tromethamine (III/61).

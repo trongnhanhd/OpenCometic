@@ -84,3 +84,15 @@ lim_ensulizole,ing_ensulizole,EU,Annex VI/6,all,8.0,as_is,1.0,Tính theo axit.,s
 lim_benzophenone_4,ing_benzophenone_4,EU,Annex VI/22,all,5.0,as_is,1.0,Tính theo axit.,src_eu_annex_vi,
 lim_titanium_dioxide,ing_titanium_dioxide,EU,Annex VI/27,all,25.0,as_is,1.0,Dạng nano theo VI/27a; không dùng cho sản phẩm có thể hít vào phổi.,src_eu_annex_vi,
 lim_zinc_oxide,ing_zinc_oxide,EU,Annex VI/30,all,25.0,as_is,1.0,Không dùng cho sản phẩm có thể hít vào phổi.,src_eu_annex_vi,
+lim_sodium_metabisulfite,ing_sodium_metabisulfite,EU,Annex V/9,all,0.2,as_acid,0.674,Tính theo SO2 tự do.,src_eu_annex_v,
+lim_bac_leave,ing_benzalkonium_chloride,EU,Annex V/54,leave_on,0.1,as_is,1.0,,src_eu_annex_v,
+lim_bac_rinse,ing_benzalkonium_chloride,EU,Annex III/65,rinse_off,3.0,as_is,1.0,"Dầu gội, dầu xả rửa trôi; sản phẩm rửa trôi khác 0,1% (chất bảo quản).",src_eu_annex_iii,
+lim_formic_acid,ing_formic_acid,EU,Annex V/14,all,0.5,as_is,1.0,Tính theo axit.,src_eu_annex_v,
+lim_sodium_methylparaben,ing_sodium_methylparaben,EU,Annex V/12,all,0.4,as_acid,0.793,"Một ester; tổng các paraben 0,8%.",src_eu_annex_v,
+lim_sodium_metabisulfite_asean,ing_sodium_metabisulfite,ASEAN,Annex VI,all,0.2,as_acid,0.674,Tính theo SO2 tự do.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_bac_leave_asean,ing_benzalkonium_chloride,ASEAN,Annex VI,leave_on,0.1,as_is,1.0,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_bac_rinse_asean,ing_benzalkonium_chloride,ASEAN,Annex VI,rinse_off,3.0,as_is,1.0,"Dầu gội, dầu xả rửa trôi; sản phẩm rửa trôi khác 0,1% (chất bảo quản).",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_formic_acid_asean,ing_formic_acid,ASEAN,Annex VI,all,0.5,as_is,1.0,Tính theo axit.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_sodium_methylparaben_asean,ing_sodium_methylparaben,ASEAN,Annex VI,all,0.4,as_acid,0.793,"Một ester; tổng các paraben 0,8%.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_oxybenzone,ing_oxybenzone,EU,Annex VI/4,all,6.0,as_is,1.0,"Sản phẩm mặt, tay, môi (trừ xịt); sản phẩm cơ thể 2,2%; 0,5% khi chỉ để bảo vệ sản phẩm.",src_eu_annex_vi,
+lim_drometrizole_trisiloxane,ing_drometrizole_trisiloxane,EU,Annex VI/16,all,15.0,as_is,1.0,,src_eu_annex_vi,
