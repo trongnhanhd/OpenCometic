@@ -89349,6 +89349,1237 @@
       "status": "approved",
       "origin": "plant_derived_modified",
       "is_vegan": true
+    },
+    {
+      "id": "ing_rosa_damascena_flower_cera",
+      "name_vi": "Sáp hoa hồng",
+      "name_en": "Rose flower wax",
+      "inci_name": "Rosa Damascena Flower Cera",
+      "is_blend": false,
+      "inci_components": [
+        "Rosa Damascena Flower Cera"
+      ],
+      "functions": [
+        "wax",
+        "fragrance"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 10.0
+      },
+      "allergens": [
+        "citronellol",
+        "geraniol",
+        "fragrance"
+      ],
+      "notes": "Sáp hoa thơm (phần sáp còn lại khi chiết absolute). Dùng cho nước hoa khô, son dưỡng; mùi hoa nhẹ, bền.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_jasminum_grandiflorum_flower_cera",
+      "name_vi": "Sáp hoa nhài",
+      "name_en": "Jasmine flower wax",
+      "inci_name": "Jasminum Grandiflorum Flower Cera",
+      "is_blend": false,
+      "inci_components": [
+        "Jasminum Grandiflorum Flower Cera"
+      ],
+      "functions": [
+        "wax",
+        "fragrance"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 10.0
+      },
+      "allergens": [
+        "benzyl_benzoate",
+        "fragrance"
+      ],
+      "notes": "Sáp hoa thơm (phần sáp còn lại khi chiết absolute). Dùng cho nước hoa khô, son dưỡng; mùi hoa nhẹ, bền.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_lavandula_angustifolia_flower_cera",
+      "name_vi": "Sáp hoa oải hương",
+      "name_en": "Lavender flower wax",
+      "inci_name": "Lavandula Angustifolia Flower Cera",
+      "is_blend": false,
+      "inci_components": [
+        "Lavandula Angustifolia Flower Cera"
+      ],
+      "functions": [
+        "wax",
+        "fragrance"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 10.0
+      },
+      "allergens": [
+        "linalool",
+        "fragrance"
+      ],
+      "notes": "Sáp hoa thơm (phần sáp còn lại khi chiết absolute). Dùng cho nước hoa khô, son dưỡng; mùi hoa nhẹ, bền.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_polianthes_tuberosa_flower_cera",
+      "name_vi": "Sáp hoa huệ",
+      "name_en": "Tuberose flower wax",
+      "inci_name": "Polianthes Tuberosa Flower Cera",
+      "is_blend": false,
+      "inci_components": [
+        "Polianthes Tuberosa Flower Cera"
+      ],
+      "functions": [
+        "wax",
+        "fragrance"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 10.0
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Sáp hoa thơm (phần sáp còn lại khi chiết absolute). Dùng cho nước hoa khô, son dưỡng; mùi hoa nhẹ, bền.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_citrus_aurantium_dulcis_peel_cera",
+      "name_vi": "Sáp vỏ cam",
+      "name_en": "Orange peel wax",
+      "inci_name": "Citrus Aurantium Dulcis Peel Cera",
+      "is_blend": false,
+      "inci_components": [
+        "Citrus Aurantium Dulcis Peel Cera"
+      ],
+      "functions": [
+        "wax",
+        "fragrance"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 10.0
+      },
+      "allergens": [
+        "limonene",
+        "fragrance"
+      ],
+      "notes": "Sáp hoa thơm (phần sáp còn lại khi chiết absolute). Dùng cho nước hoa khô, son dưỡng; mùi hoa nhẹ, bền. Màu vàng cam.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_c18_36_acid_triglyceride",
+      "name_vi": "Triglycerid axit C18-36",
+      "name_en": "C18-36 acid triglyceride",
+      "inci_name": "C18-36 Acid Triglyceride",
+      "is_blend": false,
+      "inci_components": [
+        "C18-36 Acid Triglyceride"
+      ],
+      "functions": [
+        "wax",
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Sáp thực vật cứng thay sáp ong. Tạo độ cứng cho son, sáp.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_brassica_napus_seed_oil",
+      "name_vi": "Dầu hạt cải (canola)",
+      "name_en": "Canola oil",
+      "inci_name": "Brassica Napus Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Brassica Napus Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 50.0
+      },
+      "allergens": [],
+      "notes": "Dầu nền rẻ, giàu oleic. Dùng nhiều trong xà phòng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_gossypium_herbaceum_seed_oil",
+      "name_vi": "Dầu hạt bông",
+      "name_en": "Cottonseed oil",
+      "inci_name": "Gossypium Herbaceum Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Gossypium Herbaceum Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 30.0
+      },
+      "allergens": [],
+      "notes": "Dầu nền giàu linoleic.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hydrogenated_cottonseed_oil",
+      "name_vi": "Dầu hạt bông hydro hoá",
+      "name_en": "Hydrogenated cottonseed oil",
+      "inci_name": "Hydrogenated Cottonseed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Hydrogenated Cottonseed Oil"
+      ],
+      "functions": [
+        "butter",
+        "thickener"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Chất béo cứng tạo độ đặc.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sepiolite",
+      "name_vi": "Sepiolit",
+      "name_en": "Sepiolite",
+      "inci_name": "Sepiolite",
+      "is_blend": false,
+      "inci_components": [
+        "Sepiolite"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Khoáng sét hút dầu. Dạng sợi; dùng cho mặt nạ, phấn.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_attapulgite",
+      "name_vi": "Attapulgit",
+      "name_en": "Attapulgite",
+      "inci_name": "Attapulgite",
+      "is_blend": false,
+      "inci_components": [
+        "Attapulgite"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Khoáng sét làm đặc, hút dầu. Giữ huyền phù bột.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_solum_fullonum",
+      "name_vi": "Đất tẩy (Fuller's earth)",
+      "name_en": "Fuller's earth",
+      "inci_name": "Solum Fullonum",
+      "is_blend": false,
+      "inci_components": [
+        "Solum Fullonum"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 50.0
+      },
+      "allergens": [],
+      "notes": "Đất sét hút dầu mạnh. Dùng cho mặt nạ da dầu, dầu gội khô.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_maris_limus",
+      "name_vi": "Bùn biển (bùn Biển Chết)",
+      "name_en": "Sea mud",
+      "inci_name": "Maris Limus",
+      "is_blend": false,
+      "inci_components": [
+        "Maris Limus"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 10.0,
+        "max": 100.0
+      },
+      "allergens": [],
+      "notes": "Bùn khoáng làm sạch, giàu khoáng. Dùng cho mặt nạ, quấn bùn.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sericite",
+      "name_vi": "Sericit",
+      "name_en": "Sericite",
+      "inci_name": "Sericite",
+      "is_blend": false,
+      "inci_components": [
+        "Sericite"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 50.0
+      },
+      "allergens": [],
+      "notes": "Bột khoáng mịn, mượt cho phấn. Một dạng mica hạt nhỏ; tạo độ bám, mờ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_platinum_powder",
+      "name_vi": "Bột bạch kim",
+      "name_en": "Platinum powder",
+      "inci_name": "Platinum Powder",
+      "is_blend": false,
+      "inci_components": [
+        "Platinum Powder"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.1
+      },
+      "allergens": [],
+      "notes": "Bột kim loại quý (mang tính quảng cáo). Tác dụng chống lão hoá chưa được chứng minh.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_colloidal_platinum",
+      "name_vi": "Bạch kim keo",
+      "name_en": "Colloidal platinum",
+      "inci_name": "Colloidal Platinum",
+      "is_blend": false,
+      "inci_components": [
+        "Colloidal Platinum"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.1
+      },
+      "allergens": [],
+      "notes": "Bạch kim dạng keo (mang tính quảng cáo). Thường là hạt nano.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_colloidal_gold",
+      "name_vi": "Vàng keo",
+      "name_en": "Colloidal gold",
+      "inci_name": "Colloidal Gold",
+      "is_blend": false,
+      "inci_components": [
+        "Colloidal Gold"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.1
+      },
+      "allergens": [],
+      "notes": "Vàng dạng keo (mang tính quảng cáo). Thường là hạt nano; màu đỏ tía.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_diamond_powder",
+      "name_vi": "Bột kim cương",
+      "name_en": "Diamond powder",
+      "inci_name": "Diamond Powder",
+      "is_blend": false,
+      "inci_components": [
+        "Diamond Powder"
+      ],
+      "functions": [
+        "exfoliant"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Bột tạo hiệu ứng ánh sáng, tẩy da chết rất mịn. Chủ yếu mang tính quảng cáo.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sapphire_powder",
+      "name_vi": "Bột sapphire",
+      "name_en": "Sapphire powder",
+      "inci_name": "Sapphire Powder",
+      "is_blend": false,
+      "inci_components": [
+        "Sapphire Powder"
+      ],
+      "functions": [
+        "exfoliant"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Bột đá quý (mang tính quảng cáo). Thành phần chính là nhôm oxit.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ruby_powder",
+      "name_vi": "Bột hồng ngọc",
+      "name_en": "Ruby powder",
+      "inci_name": "Ruby Powder",
+      "is_blend": false,
+      "inci_components": [
+        "Ruby Powder"
+      ],
+      "functions": [
+        "exfoliant"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Bột đá quý (mang tính quảng cáo). Thành phần chính là nhôm oxit.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_malachite_extract",
+      "name_vi": "Chiết xuất malachit",
+      "name_en": "Malachite extract",
+      "inci_name": "Malachite Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Malachite Extract"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Khoáng giàu đồng, chống oxy hoá. Màu xanh lục.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_amethyst_powder",
+      "name_vi": "Bột thạch anh tím",
+      "name_en": "Amethyst powder",
+      "inci_name": "Amethyst Powder",
+      "is_blend": false,
+      "inci_components": [
+        "Amethyst Powder"
+      ],
+      "functions": [
+        "exfoliant"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Bột đá quý (mang tính quảng cáo). Thành phần chính là silica.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_fullerenes",
+      "name_vi": "Fulleren",
+      "name_en": "Fullerenes",
+      "inci_name": "Fullerenes",
+      "is_blend": false,
+      "inci_components": [
+        "Fullerenes"
+      ],
+      "functions": [
+        "antioxidant",
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.0001,
+        "max": 0.01
+      },
+      "allergens": [],
+      "notes": "Chất chống oxy hoá dạng lồng carbon. Thường bán dạng phức với PVP hoặc dầu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_methyl_methacrylate_crosspolymer",
+      "name_vi": "Methyl methacrylat crosspolymer",
+      "name_en": "Methyl methacrylate crosspolymer",
+      "inci_name": "Methyl Methacrylate Crosspolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Methyl Methacrylate Crosspolymer"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Hạt cầu tạo mờ, mịn. Làm mờ lỗ chân lông, giảm bóng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hdi_trimethylol_hexyllactone_crosspolymer",
+      "name_vi": "HDI/trimethylol hexyllacton crosspolymer",
+      "name_en": "HDI/trimethylol hexyllactone crosspolymer",
+      "inci_name": "HDI/Trimethylol Hexyllactone Crosspolymer",
+      "is_blend": false,
+      "inci_components": [
+        "HDI/Trimethylol Hexyllactone Crosspolymer"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Hạt cầu mềm làm mờ, tạo cảm giác mịn. Thường bán kèm silica.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_corn_starch_modified",
+      "name_vi": "Tinh bột ngô biến tính",
+      "name_en": "Corn starch modified",
+      "inci_name": "Corn Starch Modified",
+      "is_blend": false,
+      "inci_components": [
+        "Corn Starch Modified"
+      ],
+      "functions": [
+        "thickener"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 30.0
+      },
+      "allergens": [],
+      "notes": "Bột hút dầu, tạo cảm giác khô. Thay talc trong phấn, dầu gội khô.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_trifolium_pratense_flower_extract",
+      "name_vi": "Chiết xuất hoa cỏ ba lá đỏ",
+      "name_en": "Red clover flower extract",
+      "inci_name": "Trifolium Pratense Flower Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Trifolium Pratense Flower Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất chứa biochanin A, giảm rụng tóc. Isoflavone; thành phần của các phức hợp chống rụng tóc. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_pygeum_africanum_bark_extract",
+      "name_vi": "Chiết xuất vỏ mận châu Phi (pygeum)",
+      "name_en": "Pygeum bark extract",
+      "inci_name": "Pygeum Africanum Bark Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Pygeum Africanum Bark Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất ức chế 5-alpha reductase. Loài trong phụ lục II CITES. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cucurbita_pepo_seed_extract",
+      "name_vi": "Chiết xuất hạt bí ngô",
+      "name_en": "Pumpkin seed extract",
+      "inci_name": "Cucurbita Pepo Seed Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Cucurbita Pepo Seed Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất hỗ trợ giảm rụng tóc. Giàu phytosterol, kẽm. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cinchona_succirubra_bark_extract",
+      "name_vi": "Chiết xuất vỏ canh-ki-na",
+      "name_en": "Red cinchona bark extract",
+      "inci_name": "Cinchona Succirubra Bark Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Cinchona Succirubra Bark Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất bổ tóc truyền thống. Chứa quinin, chất bị EU giới hạn (Phụ lục III/21: 0,5% dầu gội, 0,2% lotion tóc, tính theo quinin). Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_biochanin_a",
+      "name_vi": "Biochanin A",
+      "name_en": "Biochanin A",
+      "inci_name": "Biochanin A",
+      "is_blend": false,
+      "inci_components": [
+        "Biochanin A"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Isoflavone giảm rụng tóc. Phytoestrogen nhẹ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_procyanidin_b_2",
+      "name_vi": "Procyanidin B-2",
+      "name_en": "Procyanidin B-2",
+      "inci_name": "Procyanidin B-2",
+      "is_blend": false,
+      "inci_components": [
+        "Procyanidin B-2"
+      ],
+      "functions": [
+        "active",
+        "antioxidant"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Polyphenol kích thích mọc tóc. Từ vỏ táo.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_pyrrolidinyl_diaminopyrimidine_oxide",
+      "name_vi": "Pyrrolidinyl diaminopyrimidin oxit (Triaminodil)",
+      "name_en": "Pyrrolidinyl diaminopyrimidine oxide",
+      "inci_name": "Pyrrolidinyl Diaminopyrimidine Oxide",
+      "is_blend": false,
+      "inci_components": [
+        "Pyrrolidinyl Diaminopyrimidine Oxide"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 1.5
+      },
+      "allergens": [],
+      "notes": "Hoạt chất giảm rụng tóc. Cấu trúc gần minoxidil nhưng là chất mỹ phẩm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_benzyl_nicotinate",
+      "name_vi": "Benzyl nicotinat",
+      "name_en": "Benzyl nicotinate",
+      "inci_name": "Benzyl Nicotinate",
+      "is_blend": false,
+      "inci_components": [
+        "Benzyl Nicotinate"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất làm ấm, tăng vi tuần hoàn. Dùng trong lotion kích thích mọc tóc, kem làm ấm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_micrococcus_lysate",
+      "name_vi": "Dịch ly giải Micrococcus",
+      "name_en": "Micrococcus lysate",
+      "inci_name": "Micrococcus Lysate",
+      "is_blend": false,
+      "inci_components": [
+        "Micrococcus Lysate"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Enzyme sửa chữa DNA (endonuclease). Thường bán dạng liposome.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_arabidopsis_thaliana_extract",
+      "name_vi": "Chiết xuất cải Arabidopsis",
+      "name_en": "Arabidopsis extract",
+      "inci_name": "Arabidopsis Thaliana Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Arabidopsis Thaliana Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất chứa enzyme sửa chữa DNA. Thường bán dạng liposome. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_isoamyl_p_methoxycinnamate",
+      "name_vi": "Isoamyl p-methoxycinnamat (amiloxate)",
+      "name_en": "Isoamyl p-methoxycinnamate",
+      "inci_name": "Isoamyl p-Methoxycinnamate",
+      "is_blend": false,
+      "inci_components": [
+        "Isoamyl p-Methoxycinnamate"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 2.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Chất lọc UVB tan trong dầu.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ethylhexyl_dimethyl_paba",
+      "name_vi": "Ethylhexyl dimethyl PABA (padimate O)",
+      "name_en": "Ethylhexyl dimethyl PABA",
+      "inci_name": "Ethylhexyl Dimethyl PABA",
+      "is_blend": false,
+      "inci_components": [
+        "Ethylhexyl Dimethyl PABA"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 2.0,
+        "max": 8.0
+      },
+      "allergens": [],
+      "notes": "Chất lọc UVB tan trong dầu.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_vi"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_2_bromo_2_nitropropane_1_3_diol",
+      "name_vi": "Bronopol",
+      "name_en": "2-Bromo-2-nitropropane-1,3-diol",
+      "inci_name": "2-Bromo-2-Nitropropane-1,3-Diol",
+      "is_blend": false,
+      "inci_components": [
+        "2-Bromo-2-Nitropropane-1,3-Diol"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.1
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản phổ rộng.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_v"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_apis_mellifera_venom",
+      "name_vi": "Nọc ong",
+      "name_en": "Bee venom",
+      "inci_name": "Apis Mellifera Venom",
+      "is_blend": false,
+      "inci_components": [
+        "Apis Mellifera Venom"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.1
+      },
+      "allergens": [
+        "bee_venom"
+      ],
+      "notes": "Nọc ong gây phản ứng làm căng da. Chứa melittin; tác dụng \"botox tự nhiên\" chưa được chứng minh rõ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
+    },
+    {
+      "id": "ing_mink_oil",
+      "name_vi": "Dầu chồn",
+      "name_en": "Mink oil",
+      "inci_name": "Mink Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Mink Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Dầu động vật giàu palmitoleic. Nhiều thương hiệu tránh dùng vì lý do đạo đức.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
+    },
+    {
+      "id": "ing_lard",
+      "name_vi": "Mỡ lợn",
+      "name_en": "Lard",
+      "inci_name": "Lard",
+      "is_blend": false,
+      "inci_components": [
+        "Lard"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 10.0,
+        "max": 60.0
+      },
+      "allergens": [],
+      "notes": "Chất béo xà phòng truyền thống. Tạo bánh xà phòng cứng, bọt kem.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
+    },
+    {
+      "id": "ing_hydrolyzed_sericin",
+      "name_vi": "Sericin thuỷ phân",
+      "name_en": "Hydrolyzed sericin",
+      "inci_name": "Hydrolyzed Sericin",
+      "is_blend": false,
+      "inci_components": [
+        "Hydrolyzed Sericin"
+      ],
+      "functions": [
+        "conditioning",
+        "humectant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Protein tơ tằm thuỷ phân dưỡng ẩm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
+    },
+    {
+      "id": "ing_hydrolyzed_potato_protein",
+      "name_vi": "Protein khoai tây thuỷ phân",
+      "name_en": "Hydrolyzed potato protein",
+      "inci_name": "Hydrolyzed Potato Protein",
+      "is_blend": false,
+      "inci_components": [
+        "Hydrolyzed Potato Protein"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Protein thực vật dưỡng tóc.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_casein",
+      "name_vi": "Casein",
+      "name_en": "Casein",
+      "inci_name": "Casein",
+      "is_blend": false,
+      "inci_components": [
+        "Casein"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [
+        "milk"
+      ],
+      "notes": "Protein sữa tạo màng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
+    },
+    {
+      "id": "ing_buttermilk_powder",
+      "name_vi": "Bột sữa bơ",
+      "name_en": "Buttermilk powder",
+      "inci_name": "Buttermilk Powder",
+      "is_blend": false,
+      "inci_components": [
+        "Buttermilk Powder"
+      ],
+      "functions": [
+        "active",
+        "conditioning"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [
+        "milk"
+      ],
+      "notes": "Bột sữa chứa axit lactic dịu nhẹ. Dùng cho mặt nạ, bom tắm, xà phòng sữa.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
     }
   ],
   "regulatory_limits": [
@@ -99945,6 +101176,45 @@
       "acid_factor": 1.0,
       "conditions": "Cả dạng nano đạt tiêu chuẩn; dạng nano không dùng trong sản phẩm xịt.",
       "source_id": "src_eu_annex_vi",
+      "note": null
+    },
+    {
+      "id": "lim_isoamyl_p_methoxycinnamate",
+      "ingredient_id": "ing_isoamyl_p_methoxycinnamate",
+      "jurisdiction": "EU",
+      "ref": "Annex VI/27",
+      "product_type": "all",
+      "max_pct": 10.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_vi",
+      "note": null
+    },
+    {
+      "id": "lim_ethylhexyl_dimethyl_paba",
+      "ingredient_id": "ing_ethylhexyl_dimethyl_paba",
+      "jurisdiction": "EU",
+      "ref": "Annex VI/8",
+      "product_type": "all",
+      "max_pct": 8.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_vi",
+      "note": null
+    },
+    {
+      "id": "lim_2_bromo_2_nitropropane_1_3_diol",
+      "ingredient_id": "ing_2_bromo_2_nitropropane_1_3_diol",
+      "jurisdiction": "EU",
+      "ref": "Annex V/21",
+      "product_type": "all",
+      "max_pct": 0.1,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Tránh tạo nitrosamin.",
+      "source_id": "src_eu_annex_v",
       "note": null
     }
   ],
@@ -112499,6 +113769,110 @@
       "severity": "info",
       "category": "usage",
       "text_vi": "Equol là phytoestrogen; thận trọng với sản phẩm cho phụ nữ mang thai, người có bệnh liên quan nội tiết.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_2_bromo_2_nitropropane_1_3_diol",
+      "scope": "ingredient",
+      "target_id": "ing_2_bromo_2_nitropropane_1_3_diol",
+      "severity": "warning",
+      "category": "process",
+      "text_vi": "Bronopol: EU giới hạn 0,1% (Phụ lục V/21); không phối với amin (TEA, DEA, MEA) vì tạo nitrosamin; có thể giải phóng formaldehyd khi phân huỷ.",
+      "source_ids": [
+        "src_opencosmetic_editorial",
+        "src_eu_annex_v"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_apis_mellifera_venom",
+      "scope": "ingredient",
+      "target_id": "ing_apis_mellifera_venom",
+      "severity": "danger",
+      "category": "allergy",
+      "text_vi": "Nọc ong: người dị ứng ong có thể bị sốc phản vệ; luôn thử trên vùng nhỏ, ghi rõ trên nhãn.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_cinchona_succirubra_bark_extract",
+      "scope": "ingredient",
+      "target_id": "ing_cinchona_succirubra_bark_extract",
+      "severity": "info",
+      "category": "legal",
+      "text_vi": "Chiết xuất canh-ki-na chứa quinin; EU giới hạn quinin 0,5% trong dầu gội và 0,2% trong lotion tóc (Phụ lục III/21).",
+      "source_ids": [
+        "src_opencosmetic_editorial",
+        "src_eu_annex_iii"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_platinum_powder",
+      "scope": "ingredient",
+      "target_id": "ing_platinum_powder",
+      "severity": "info",
+      "category": "misconception",
+      "text_vi": "Bột, keo kim loại quý và đá quý (bạch kim, vàng, kim cương, sapphire, hồng ngọc, thạch anh tím) chủ yếu mang tính quảng cáo; chưa có bằng chứng chống lão hoá.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_pygeum_africanum_bark_extract",
+      "scope": "ingredient",
+      "target_id": "ing_pygeum_africanum_bark_extract",
+      "severity": "info",
+      "category": "legal",
+      "text_vi": "Pygeum (Prunus africana) thuộc phụ lục II CITES; chỉ dùng nguồn có giấy tờ hợp pháp.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ethylhexyl_dimethyl_paba",
+      "scope": "ingredient",
+      "target_id": "ing_ethylhexyl_dimethyl_paba",
+      "severity": "info",
+      "category": "allergy",
+      "text_vi": "Padimate O (dẫn xuất PABA) có thể gây dị ứng, nhạy cảm ánh sáng; ngày nay ít dùng.",
       "source_ids": [
         "src_opencosmetic_editorial"
       ],

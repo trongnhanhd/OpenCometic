@@ -11209,5 +11209,109 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_2_bromo_2_nitropropane_1_3_diol",
+    "scope": "ingredient",
+    "target_id": "ing_2_bromo_2_nitropropane_1_3_diol",
+    "severity": "warning",
+    "category": "process",
+    "text_vi": "Bronopol: EU giới hạn 0,1% (Phụ lục V/21); không phối với amin (TEA, DEA, MEA) vì tạo nitrosamin; có thể giải phóng formaldehyd khi phân huỷ.",
+    "source_ids": [
+      "src_opencosmetic_editorial",
+      "src_eu_annex_v"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_apis_mellifera_venom",
+    "scope": "ingredient",
+    "target_id": "ing_apis_mellifera_venom",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Nọc ong: người dị ứng ong có thể bị sốc phản vệ; luôn thử trên vùng nhỏ, ghi rõ trên nhãn.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cinchona_succirubra_bark_extract",
+    "scope": "ingredient",
+    "target_id": "ing_cinchona_succirubra_bark_extract",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Chiết xuất canh-ki-na chứa quinin; EU giới hạn quinin 0,5% trong dầu gội và 0,2% trong lotion tóc (Phụ lục III/21).",
+    "source_ids": [
+      "src_opencosmetic_editorial",
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_platinum_powder",
+    "scope": "ingredient",
+    "target_id": "ing_platinum_powder",
+    "severity": "info",
+    "category": "misconception",
+    "text_vi": "Bột, keo kim loại quý và đá quý (bạch kim, vàng, kim cương, sapphire, hồng ngọc, thạch anh tím) chủ yếu mang tính quảng cáo; chưa có bằng chứng chống lão hoá.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_pygeum_africanum_bark_extract",
+    "scope": "ingredient",
+    "target_id": "ing_pygeum_africanum_bark_extract",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Pygeum (Prunus africana) thuộc phụ lục II CITES; chỉ dùng nguồn có giấy tờ hợp pháp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ethylhexyl_dimethyl_paba",
+    "scope": "ingredient",
+    "target_id": "ing_ethylhexyl_dimethyl_paba",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "Padimate O (dẫn xuất PABA) có thể gây dị ứng, nhạy cảm ánh sáng; ngày nay ít dùng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]

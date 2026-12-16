@@ -10593,5 +10593,44 @@
     "conditions": "Cả dạng nano đạt tiêu chuẩn; dạng nano không dùng trong sản phẩm xịt.",
     "source_id": "src_eu_annex_vi",
     "note": null
+  },
+  {
+    "id": "lim_isoamyl_p_methoxycinnamate",
+    "ingredient_id": "ing_isoamyl_p_methoxycinnamate",
+    "jurisdiction": "EU",
+    "ref": "Annex VI/27",
+    "product_type": "all",
+    "max_pct": 10.0,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": null,
+    "source_id": "src_eu_annex_vi",
+    "note": null
+  },
+  {
+    "id": "lim_ethylhexyl_dimethyl_paba",
+    "ingredient_id": "ing_ethylhexyl_dimethyl_paba",
+    "jurisdiction": "EU",
+    "ref": "Annex VI/8",
+    "product_type": "all",
+    "max_pct": 8.0,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": null,
+    "source_id": "src_eu_annex_vi",
+    "note": null
+  },
+  {
+    "id": "lim_2_bromo_2_nitropropane_1_3_diol",
+    "ingredient_id": "ing_2_bromo_2_nitropropane_1_3_diol",
+    "jurisdiction": "EU",
+    "ref": "Annex V/21",
+    "product_type": "all",
+    "max_pct": 0.1,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": "Tránh tạo nitrosamin.",
+    "source_id": "src_eu_annex_v",
+    "note": null
   }
 ]

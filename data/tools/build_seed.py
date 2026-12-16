@@ -5906,6 +5906,80 @@ warnings += [
       "Equol là phytoestrogen; thận trọng với sản phẩm cho phụ nữ mang thai, người có bệnh liên quan nội tiết.",
       ['src_opencosmetic_editorial']),
 ]
+# v6.5: sáp hoa, dầu nền, khoáng sét, bột đá quý và kim loại quý, polyme trang điểm, hoạt chất mọc tóc, nguyên liệu động vật, chất lọc UV và chất bảo quản còn thiếu (kèm giới hạn EU và cảnh báo).
+V65 = [
+    v13('ing_rosa_damascena_flower_cera', 'Sáp hoa hồng', 'Rose flower wax', 'Rosa Damascena Flower Cera', ['wax', 'fragrance'], 'oil', 0.5, 10.0, 'plant', notes='Sáp hoa thơm (phần sáp còn lại khi chiết absolute). Dùng cho nước hoa khô, son dưỡng; mùi hoa nhẹ, bền.', allergens=['citronellol', 'geraniol', 'fragrance']),
+    v13('ing_jasminum_grandiflorum_flower_cera', 'Sáp hoa nhài', 'Jasmine flower wax', 'Jasminum Grandiflorum Flower Cera', ['wax', 'fragrance'], 'oil', 0.5, 10.0, 'plant', notes='Sáp hoa thơm (phần sáp còn lại khi chiết absolute). Dùng cho nước hoa khô, son dưỡng; mùi hoa nhẹ, bền.', allergens=['benzyl_benzoate', 'fragrance']),
+    v13('ing_lavandula_angustifolia_flower_cera', 'Sáp hoa oải hương', 'Lavender flower wax', 'Lavandula Angustifolia Flower Cera', ['wax', 'fragrance'], 'oil', 0.5, 10.0, 'plant', notes='Sáp hoa thơm (phần sáp còn lại khi chiết absolute). Dùng cho nước hoa khô, son dưỡng; mùi hoa nhẹ, bền.', allergens=['linalool', 'fragrance']),
+    v13('ing_polianthes_tuberosa_flower_cera', 'Sáp hoa huệ', 'Tuberose flower wax', 'Polianthes Tuberosa Flower Cera', ['wax', 'fragrance'], 'oil', 0.5, 10.0, 'plant', notes='Sáp hoa thơm (phần sáp còn lại khi chiết absolute). Dùng cho nước hoa khô, son dưỡng; mùi hoa nhẹ, bền.', allergens=['fragrance']),
+    v13('ing_citrus_aurantium_dulcis_peel_cera', 'Sáp vỏ cam', 'Orange peel wax', 'Citrus Aurantium Dulcis Peel Cera', ['wax', 'fragrance'], 'oil', 0.5, 10.0, 'plant', notes='Sáp hoa thơm (phần sáp còn lại khi chiết absolute). Dùng cho nước hoa khô, son dưỡng; mùi hoa nhẹ, bền. Màu vàng cam.', allergens=['limonene', 'fragrance']),
+    v13('ing_c18_36_acid_triglyceride', 'Triglycerid axit C18-36', 'C18-36 acid triglyceride', 'C18-36 Acid Triglyceride', ['wax', 'thickener'], 'oil', 1.0, 10.0, 'plant_derived_modified', notes='Sáp thực vật cứng thay sáp ong. Tạo độ cứng cho son, sáp.'),
+    v13('ing_brassica_napus_seed_oil', 'Dầu hạt cải (canola)', 'Canola oil', 'Brassica Napus Seed Oil', ['emollient'], 'oil', 5.0, 50.0, 'plant', notes='Dầu nền rẻ, giàu oleic. Dùng nhiều trong xà phòng.'),
+    v13('ing_gossypium_herbaceum_seed_oil', 'Dầu hạt bông', 'Cottonseed oil', 'Gossypium Herbaceum Seed Oil', ['emollient'], 'oil', 5.0, 30.0, 'plant', notes='Dầu nền giàu linoleic.'),
+    v13('ing_hydrogenated_cottonseed_oil', 'Dầu hạt bông hydro hoá', 'Hydrogenated cottonseed oil', 'Hydrogenated Cottonseed Oil', ['butter', 'thickener'], 'oil', 1.0, 10.0, 'plant_derived_modified', notes='Chất béo cứng tạo độ đặc.'),
+    v13('ing_sepiolite', 'Sepiolit', 'Sepiolite', 'Sepiolite', ['thickener'], 'solid', 1.0, 20.0, 'mineral', notes='Khoáng sét hút dầu. Dạng sợi; dùng cho mặt nạ, phấn.'),
+    v13('ing_attapulgite', 'Attapulgit', 'Attapulgite', 'Attapulgite', ['thickener'], 'solid', 1.0, 20.0, 'mineral', notes='Khoáng sét làm đặc, hút dầu. Giữ huyền phù bột.'),
+    v13('ing_solum_fullonum', "Đất tẩy (Fuller's earth)", "Fuller's earth", 'Solum Fullonum', ['thickener'], 'solid', 5.0, 50.0, 'mineral', notes='Đất sét hút dầu mạnh. Dùng cho mặt nạ da dầu, dầu gội khô.'),
+    v13('ing_maris_limus', 'Bùn biển (bùn Biển Chết)', 'Sea mud', 'Maris Limus', ['botanical_extract'], 'solid', 10.0, 100.0, 'mineral', notes='Bùn khoáng làm sạch, giàu khoáng. Dùng cho mặt nạ, quấn bùn.'),
+    v13('ing_sericite', 'Sericit', 'Sericite', 'Sericite', ['thickener'], 'solid', 5.0, 50.0, 'mineral', notes='Bột khoáng mịn, mượt cho phấn. Một dạng mica hạt nhỏ; tạo độ bám, mờ.'),
+    v13('ing_platinum_powder', 'Bột bạch kim', 'Platinum powder', 'Platinum Powder', ['colorant'], 'solid', 0.001, 0.1, 'mineral', notes='Bột kim loại quý (mang tính quảng cáo). Tác dụng chống lão hoá chưa được chứng minh.'),
+    v13('ing_colloidal_platinum', 'Bạch kim keo', 'Colloidal platinum', 'Colloidal Platinum', ['active'], 'cool_down', 0.001, 0.1, 'mineral', notes='Bạch kim dạng keo (mang tính quảng cáo). Thường là hạt nano.'),
+    v13('ing_colloidal_gold', 'Vàng keo', 'Colloidal gold', 'Colloidal Gold', ['active'], 'cool_down', 0.001, 0.1, 'mineral', notes='Vàng dạng keo (mang tính quảng cáo). Thường là hạt nano; màu đỏ tía.'),
+    v13('ing_diamond_powder', 'Bột kim cương', 'Diamond powder', 'Diamond Powder', ['exfoliant'], 'solid', 0.01, 1.0, 'mineral', notes='Bột tạo hiệu ứng ánh sáng, tẩy da chết rất mịn. Chủ yếu mang tính quảng cáo.'),
+    v13('ing_sapphire_powder', 'Bột sapphire', 'Sapphire powder', 'Sapphire Powder', ['exfoliant'], 'solid', 0.01, 1.0, 'mineral', notes='Bột đá quý (mang tính quảng cáo). Thành phần chính là nhôm oxit.'),
+    v13('ing_ruby_powder', 'Bột hồng ngọc', 'Ruby powder', 'Ruby Powder', ['exfoliant'], 'solid', 0.01, 1.0, 'mineral', notes='Bột đá quý (mang tính quảng cáo). Thành phần chính là nhôm oxit.'),
+    v13('ing_malachite_extract', 'Chiết xuất malachit', 'Malachite extract', 'Malachite Extract', ['active'], 'cool_down', 0.01, 1.0, 'mineral', notes='Khoáng giàu đồng, chống oxy hoá. Màu xanh lục.'),
+    v13('ing_amethyst_powder', 'Bột thạch anh tím', 'Amethyst powder', 'Amethyst Powder', ['exfoliant'], 'solid', 0.01, 1.0, 'mineral', notes='Bột đá quý (mang tính quảng cáo). Thành phần chính là silica.'),
+    v13('ing_fullerenes', 'Fulleren', 'Fullerenes', 'Fullerenes', ['antioxidant', 'active'], 'cool_down', 0.0001, 0.01, 'synthetic', notes='Chất chống oxy hoá dạng lồng carbon. Thường bán dạng phức với PVP hoặc dầu.'),
+    v13('ing_methyl_methacrylate_crosspolymer', 'Methyl methacrylat crosspolymer', 'Methyl methacrylate crosspolymer', 'Methyl Methacrylate Crosspolymer', ['thickener'], 'solid', 1.0, 10.0, 'synthetic', notes='Hạt cầu tạo mờ, mịn. Làm mờ lỗ chân lông, giảm bóng.'),
+    v13('ing_hdi_trimethylol_hexyllactone_crosspolymer', 'HDI/trimethylol hexyllacton crosspolymer', 'HDI/trimethylol hexyllactone crosspolymer', 'HDI/Trimethylol Hexyllactone Crosspolymer', ['thickener'], 'solid', 1.0, 10.0, 'synthetic', notes='Hạt cầu mềm làm mờ, tạo cảm giác mịn. Thường bán kèm silica.'),
+    v13('ing_corn_starch_modified', 'Tinh bột ngô biến tính', 'Corn starch modified', 'Corn Starch Modified', ['thickener'], 'solid', 1.0, 30.0, 'plant_derived_modified', notes='Bột hút dầu, tạo cảm giác khô. Thay talc trong phấn, dầu gội khô.'),
+    v13('ing_trifolium_pratense_flower_extract', 'Chiết xuất hoa cỏ ba lá đỏ', 'Red clover flower extract', 'Trifolium Pratense Flower Extract', ['botanical_extract'], 'cool_down', 0.5, 5.0, 'plant', notes='Chiết xuất chứa biochanin A, giảm rụng tóc. Isoflavone; thành phần của các phức hợp chống rụng tóc. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_pygeum_africanum_bark_extract', 'Chiết xuất vỏ mận châu Phi (pygeum)', 'Pygeum bark extract', 'Pygeum Africanum Bark Extract', ['botanical_extract'], 'cool_down', 0.5, 5.0, 'plant', notes='Chiết xuất ức chế 5-alpha reductase. Loài trong phụ lục II CITES. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_cucurbita_pepo_seed_extract', 'Chiết xuất hạt bí ngô', 'Pumpkin seed extract', 'Cucurbita Pepo Seed Extract', ['botanical_extract'], 'cool_down', 0.5, 5.0, 'plant', notes='Chiết xuất hỗ trợ giảm rụng tóc. Giàu phytosterol, kẽm. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_cinchona_succirubra_bark_extract', 'Chiết xuất vỏ canh-ki-na', 'Red cinchona bark extract', 'Cinchona Succirubra Bark Extract', ['botanical_extract'], 'cool_down', 0.1, 2.0, 'plant', notes='Chiết xuất bổ tóc truyền thống. Chứa quinin, chất bị EU giới hạn (Phụ lục III/21: 0,5% dầu gội, 0,2% lotion tóc, tính theo quinin). Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_biochanin_a', 'Biochanin A', 'Biochanin A', 'Biochanin A', ['active'], 'cool_down', 0.01, 0.5, 'plant', notes='Isoflavone giảm rụng tóc. Phytoestrogen nhẹ.'),
+    v13('ing_procyanidin_b_2', 'Procyanidin B-2', 'Procyanidin B-2', 'Procyanidin B-2', ['active', 'antioxidant'], 'cool_down', 0.1, 1.0, 'plant', notes='Polyphenol kích thích mọc tóc. Từ vỏ táo.'),
+    v13('ing_pyrrolidinyl_diaminopyrimidine_oxide', 'Pyrrolidinyl diaminopyrimidin oxit (Triaminodil)', 'Pyrrolidinyl diaminopyrimidine oxide', 'Pyrrolidinyl Diaminopyrimidine Oxide', ['active'], 'cool_down', 0.5, 1.5, 'synthetic', notes='Hoạt chất giảm rụng tóc. Cấu trúc gần minoxidil nhưng là chất mỹ phẩm.'),
+    v13('ing_benzyl_nicotinate', 'Benzyl nicotinat', 'Benzyl nicotinate', 'Benzyl Nicotinate', ['active'], 'cool_down', 0.01, 0.5, 'synthetic', notes='Chất làm ấm, tăng vi tuần hoàn. Dùng trong lotion kích thích mọc tóc, kem làm ấm.'),
+    v13('ing_micrococcus_lysate', 'Dịch ly giải Micrococcus', 'Micrococcus lysate', 'Micrococcus Lysate', ['active'], 'cool_down', 0.5, 3.0, 'fermented', notes='Enzyme sửa chữa DNA (endonuclease). Thường bán dạng liposome.'),
+    v13('ing_arabidopsis_thaliana_extract', 'Chiết xuất cải Arabidopsis', 'Arabidopsis extract', 'Arabidopsis Thaliana Extract', ['botanical_extract'], 'cool_down', 0.5, 5.0, 'plant', notes='Chiết xuất chứa enzyme sửa chữa DNA. Thường bán dạng liposome. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_isoamyl_p_methoxycinnamate', 'Isoamyl p-methoxycinnamat (amiloxate)', 'Isoamyl p-methoxycinnamate', 'Isoamyl p-Methoxycinnamate', ['active'], 'oil', 2.0, 10.0, 'synthetic', notes='Chất lọc UVB tan trong dầu.'),
+    v13('ing_ethylhexyl_dimethyl_paba', 'Ethylhexyl dimethyl PABA (padimate O)', 'Ethylhexyl dimethyl PABA', 'Ethylhexyl Dimethyl PABA', ['active'], 'oil', 2.0, 8.0, 'synthetic', notes='Chất lọc UVB tan trong dầu.'),
+    v13('ing_2_bromo_2_nitropropane_1_3_diol', 'Bronopol', '2-Bromo-2-nitropropane-1,3-diol', '2-Bromo-2-Nitropropane-1,3-Diol', ['preservative'], 'cool_down', 0.01, 0.1, 'synthetic', notes='Chất bảo quản phổ rộng.'),
+    v13('ing_apis_mellifera_venom', 'Nọc ong', 'Bee venom', 'Apis Mellifera Venom', ['active'], 'cool_down', 0.01, 0.1, 'animal', notes='Nọc ong gây phản ứng làm căng da. Chứa melittin; tác dụng "botox tự nhiên" chưa được chứng minh rõ.', allergens=['bee_venom']),
+    v13('ing_mink_oil', 'Dầu chồn', 'Mink oil', 'Mink Oil', ['emollient'], 'oil', 1.0, 10.0, 'animal', notes='Dầu động vật giàu palmitoleic. Nhiều thương hiệu tránh dùng vì lý do đạo đức.'),
+    v13('ing_lard', 'Mỡ lợn', 'Lard', 'Lard', ['emollient'], 'oil', 10.0, 60.0, 'animal', notes='Chất béo xà phòng truyền thống. Tạo bánh xà phòng cứng, bọt kem.'),
+    v13('ing_hydrolyzed_sericin', 'Sericin thuỷ phân', 'Hydrolyzed sericin', 'Hydrolyzed Sericin', ['conditioning', 'humectant'], 'water', 0.5, 3.0, 'animal', notes='Protein tơ tằm thuỷ phân dưỡng ẩm.'),
+    v13('ing_hydrolyzed_potato_protein', 'Protein khoai tây thuỷ phân', 'Hydrolyzed potato protein', 'Hydrolyzed Potato Protein', ['conditioning'], 'water', 0.5, 3.0, 'plant_derived_modified', notes='Protein thực vật dưỡng tóc.'),
+    v13('ing_casein', 'Casein', 'Casein', 'Casein', ['conditioning'], 'water', 0.5, 5.0, 'animal', notes='Protein sữa tạo màng.', allergens=['milk']),
+    v13('ing_buttermilk_powder', 'Bột sữa bơ', 'Buttermilk powder', 'Buttermilk Powder', ['active', 'conditioning'], 'solid', 1.0, 10.0, 'animal', notes='Bột sữa chứa axit lactic dịu nhẹ. Dùng cho mặt nạ, bom tắm, xà phòng sữa.', allergens=['milk']),
+]
+for _i, _s in zip(V65, [['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing', 'src_eu_annex_vi'], ['src_cosing', 'src_eu_annex_vi'], ['src_cosing', 'src_eu_annex_v'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing']]):
+    _i['source_ids'] = _s
+ingredients += V65
+ING.update({i["id"]: i for i in V65})
+warnings += [
+    w("wrn_i_2_bromo_2_nitropropane_1_3_diol", "ingredient", "ing_2_bromo_2_nitropropane_1_3_diol", "warning", "process",
+      "Bronopol: EU giới hạn 0,1% (Phụ lục V/21); không phối với amin (TEA, DEA, MEA) vì tạo nitrosamin; có thể giải phóng formaldehyd khi phân huỷ.",
+      ['src_opencosmetic_editorial', 'src_eu_annex_v']),
+    w("wrn_i_apis_mellifera_venom", "ingredient", "ing_apis_mellifera_venom", "danger", "allergy",
+      "Nọc ong: người dị ứng ong có thể bị sốc phản vệ; luôn thử trên vùng nhỏ, ghi rõ trên nhãn.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_cinchona_succirubra_bark_extract", "ingredient", "ing_cinchona_succirubra_bark_extract", "info", "legal",
+      "Chiết xuất canh-ki-na chứa quinin; EU giới hạn quinin 0,5% trong dầu gội và 0,2% trong lotion tóc (Phụ lục III/21).",
+      ['src_opencosmetic_editorial', 'src_eu_annex_iii']),
+    w("wrn_i_platinum_powder", "ingredient", "ing_platinum_powder", "info", "misconception",
+      "Bột, keo kim loại quý và đá quý (bạch kim, vàng, kim cương, sapphire, hồng ngọc, thạch anh tím) chủ yếu mang tính quảng cáo; chưa có bằng chứng chống lão hoá.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_pygeum_africanum_bark_extract", "ingredient", "ing_pygeum_africanum_bark_extract", "info", "legal",
+      "Pygeum (Prunus africana) thuộc phụ lục II CITES; chỉ dùng nguồn có giấy tờ hợp pháp.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_ethylhexyl_dimethyl_paba", "ingredient", "ing_ethylhexyl_dimethyl_paba", "info", "allergy",
+      "Padimate O (dẫn xuất PABA) có thể gây dị ứng, nhạy cảm ánh sáng; ngày nay ít dùng.",
+      ['src_opencosmetic_editorial']),
+]
+
 
 
 
@@ -6562,6 +6636,12 @@ regulatory_limits += [
 regulatory_limits += [
     _lim("lim_methylene_bis_benzotriazolyl_tetramethylbutylphenol", "ing_methylene_bis_benzotriazolyl_tetramethylbutylphenol", "EU", "Annex VI/23", "all", 10.0, "src_eu_annex_vi", cond="Cả dạng nano đạt tiêu chuẩn; dạng nano không dùng trong sản phẩm xịt."),
 ]
+# v6.5: isoamyl p-methoxycinnamat (Phụ lục VI/27) 10%; ethylhexyl dimethyl PABA (VI/8) 8%; bronopol (V/21) 0,1%. Chỉ ghi EU.
+regulatory_limits += [
+    _lim("lim_isoamyl_p_methoxycinnamate", "ing_isoamyl_p_methoxycinnamate", "EU", "Annex VI/27", "all", 10.0, "src_eu_annex_vi"),
+    _lim("lim_ethylhexyl_dimethyl_paba", "ing_ethylhexyl_dimethyl_paba", "EU", "Annex VI/8", "all", 8.0, "src_eu_annex_vi"),
+    _lim("lim_2_bromo_2_nitropropane_1_3_diol", "ing_2_bromo_2_nitropropane_1_3_diol", "EU", "Annex V/21", "all", 0.1, "src_eu_annex_v", cond="Tránh tạo nitrosamin."),
+]
 CHECKED_JURISDICTIONS = ("EU", "ASEAN")
 
 ORIGIN = {"ing_beeswax": "animal", "ing_aqua": "mineral", "ing_citric_acid": "fermented",
@@ -6623,6 +6703,7 @@ ORIGIN.update({i['id']: i.pop('_origin') for i in V61})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V62})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V63})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V64})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V65})
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"

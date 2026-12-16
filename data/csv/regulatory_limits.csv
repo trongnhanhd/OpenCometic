@@ -814,3 +814,6 @@ lim_silver_citrate,ing_silver_citrate,EU,Annex V/59,all,0.2,as_is,1.0,"Không d�
 lim_ammonium_silver_zinc_aluminum_silicate,ing_ammonium_silver_zinc_aluminum_silicate,EU,Annex V/61,leave_on,1.0,as_is,1.0,"Chỉ phấn nền dạng bột và xịt khử mùi; bạc trong nguyên liệu tối đa 2,5%.",src_eu_annex_v,
 lim_ci_77820,ing_ci_77820,EU,Annex IV/142,leave_on,0.2,as_is,1.0,Chỉ dùng cho sản phẩm môi và phấn mắt; hạt 100 nm đến 1 mm.,src_eu_annex_iv,
 lim_methylene_bis_benzotriazolyl_tetramethylbutylphenol,ing_methylene_bis_benzotriazolyl_tetramethylbutylphenol,EU,Annex VI/23,all,10.0,as_is,1.0,Cả dạng nano đạt tiêu chuẩn; dạng nano không dùng trong sản phẩm xịt.,src_eu_annex_vi,
+lim_isoamyl_p_methoxycinnamate,ing_isoamyl_p_methoxycinnamate,EU,Annex VI/27,all,10.0,as_is,1.0,,src_eu_annex_vi,
+lim_ethylhexyl_dimethyl_paba,ing_ethylhexyl_dimethyl_paba,EU,Annex VI/8,all,8.0,as_is,1.0,,src_eu_annex_vi,
+lim_2_bromo_2_nitropropane_1_3_diol,ing_2_bromo_2_nitropropane_1_3_diol,EU,Annex V/21,all,0.1,as_is,1.0,Tránh tạo nitrosamin.,src_eu_annex_v,
