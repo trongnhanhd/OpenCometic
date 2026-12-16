@@ -58,3 +58,29 @@ lim_climbazole_rinse_asean,ing_climbazole,ASEAN,Annex VI,rinse_off,0.5,as_is,1.0
 lim_climbazole_leave_asean,ing_climbazole,ASEAN,Annex VI,leave_on,0.2,as_is,1.0,"Lotion tóc, kem mặt, sản phẩm chân.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
 lim_o_cymen_5_ol_asean,ing_o_cymen_5_ol,ASEAN,Annex VI,all,0.1,as_is,1.0,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
 lim_lae_asean,ing_ethyl_lauroyl_arginate,ASEAN,Annex VI,all,0.4,as_is,1.0,"Nước súc miệng 0,15%. Không dùng cho trẻ dưới 10 tuổi, son môi, sản phẩm răng miệng khác, dạng xịt.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_retinyl_palmitate,ing_retinyl_palmitate,EU,Annex III (Reg. 2024/996),all,0.3,as_acid,0.546,"Tính theo retinol tương đương; lotion cơ thể 0,05%.",src_eu_2024_996,
+lim_tea_leave,ing_triethanolamine,EU,Annex III/62,leave_on,2.5,as_is,1.0,"Không dùng với chất tạo nitrosamin; độ tinh khiết tối thiểu 99%, amin bậc hai tối đa 0,5%.",src_eu_annex_iii,
+lim_butylparaben,ing_butylparaben,EU,Annex V/12,all,0.14,as_acid,0.711,"Cộng với propylparaben; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",src_eu_annex_v,
+lim_ipbc_rinse,ing_ipbc,EU,Annex V/56,rinse_off,0.02,as_is,1.0,"Không dùng cho trẻ dưới 3 tuổi trừ sữa tắm, dầu gội.",src_eu_annex_v,
+lim_ipbc_leave,ing_ipbc,EU,Annex V/56,leave_on,0.01,as_is,1.0,"Lăn khử mùi 0,0075%; không dùng cho lotion, kem dưỡng thể, sản phẩm môi và răng miệng.",src_eu_annex_v,
+lim_mi_rinse,ing_methylisothiazolinone,EU,Annex V/57,rinse_off,0.0015,as_is,1.0,Chỉ sản phẩm rửa trôi.,src_eu_annex_v,
+lim_chlorhexidine,ing_chlorhexidine_digluconate,EU,Annex V/42,all,0.3,as_acid,0.563,Tính theo chlorhexidine.,src_eu_annex_v,
+lim_tea_leave_asean,ing_triethanolamine,ASEAN,Annex III,leave_on,2.5,as_is,1.0,"Không dùng với chất tạo nitrosamin; độ tinh khiết tối thiểu 99%, amin bậc hai tối đa 0,5%.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_butylparaben_asean,ing_butylparaben,ASEAN,Annex VI,all,0.14,as_acid,0.711,"Cộng với propylparaben; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_ipbc_rinse_asean,ing_ipbc,ASEAN,Annex VI,rinse_off,0.02,as_is,1.0,"Không dùng cho trẻ dưới 3 tuổi trừ sữa tắm, dầu gội.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_ipbc_leave_asean,ing_ipbc,ASEAN,Annex VI,leave_on,0.01,as_is,1.0,"Lăn khử mùi 0,0075%; không dùng cho lotion, kem dưỡng thể, sản phẩm môi và răng miệng.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_mi_rinse_asean,ing_methylisothiazolinone,ASEAN,Annex VI,rinse_off,0.0015,as_is,1.0,Chỉ sản phẩm rửa trôi.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_chlorhexidine_asean,ing_chlorhexidine_digluconate,ASEAN,Annex VI,all,0.3,as_acid,0.563,Tính theo chlorhexidine.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_avobenzone,ing_avobenzone,EU,Annex VI/8,all,5.0,as_is,1.0,,src_eu_annex_vi,
+lim_octocrylene,ing_octocrylene,EU,Annex VI/10,all,10.0,as_is,1.0,Xịt có khí đẩy 9%.,src_eu_annex_vi,
+lim_ethylhexyl_salicylate,ing_ethylhexyl_salicylate,EU,Annex VI/20,all,5.0,as_is,1.0,,src_eu_annex_vi,
+lim_homosalate,ing_homosalate,EU,Annex VI/3,all,7.34,as_is,1.0,"Chỉ sản phẩm bôi mặt, trừ dạng xịt có khí đẩy.",src_eu_annex_vi,
+lim_octinoxate,ing_octinoxate,EU,Annex VI/12,all,10.0,as_is,1.0,,src_eu_annex_vi,
+lim_ethylhexyl_triazone,ing_ethylhexyl_triazone,EU,Annex VI/15,all,5.0,as_is,1.0,,src_eu_annex_vi,
+lim_bemotrizinol,ing_bemotrizinol,EU,Annex VI/25,all,10.0,as_is,1.0,,src_eu_annex_vi,
+lim_dhhb,ing_dhhb,EU,Annex VI/28,all,10.0,as_is,1.0,,src_eu_annex_vi,
+lim_iscotrizinol,ing_iscotrizinol,EU,Annex VI/17,all,10.0,as_is,1.0,,src_eu_annex_vi,
+lim_ensulizole,ing_ensulizole,EU,Annex VI/6,all,8.0,as_is,1.0,Tính theo axit.,src_eu_annex_vi,
+lim_benzophenone_4,ing_benzophenone_4,EU,Annex VI/22,all,5.0,as_is,1.0,Tính theo axit.,src_eu_annex_vi,
+lim_titanium_dioxide,ing_titanium_dioxide,EU,Annex VI/27,all,25.0,as_is,1.0,Dạng nano theo VI/27a; không dùng cho sản phẩm có thể hít vào phổi.,src_eu_annex_vi,
+lim_zinc_oxide,ing_zinc_oxide,EU,Annex VI/30,all,25.0,as_is,1.0,Không dùng cho sản phẩm có thể hít vào phổi.,src_eu_annex_vi,

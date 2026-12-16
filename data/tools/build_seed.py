@@ -374,6 +374,9 @@ sources += [
     {"id": "src_eu_2024_996", "title": "Commission Regulation (EU) 2024/996 – vitamin A, alpha-arbutin, arbutin and other substances",
      "publisher": "EUR-Lex", "url": "https://eur-lex.europa.eu/eli/reg/2024/996/oj", "type": "regulation", "accessed": "2026-12-11",
      "note": "Giới hạn retinol (tính theo retinol tương đương) áp dụng theo lộ trình của quy định."},
+    {"id": "src_eu_annex_vi", "title": "Regulation (EC) No 1223/2009, Annex VI – list of UV filters allowed in cosmetic products",
+     "publisher": "EUR-Lex", "url": "https://eur-lex.europa.eu/eli/reg/2009/1223/oj", "type": "regulation", "accessed": "2026-12-16",
+     "note": "Đối chiếu bản hợp nhất mới nhất (gồm Quy định 2022/1176 về homosalate, octocrylene, benzophenone-3)."},
 ]
 V12 = [
     ing("ing_sodium_hyaluronate", "Natri hyaluronat (HA)", "Sodium hyaluronate", "Sodium Hyaluronate", ["humectant"], "water", {"min": 0.05, "max": 1},
@@ -1170,6 +1173,74 @@ V19 = [
 ]
 ingredients += V19
 ING.update({i["id"]: i for i in V19})
+# v2.0: chất phổ biến trong mỹ phẩm thương mại: nhũ hoá, làm đặc pha dầu, dung môi, bột khoáng, xà phòng, polymer, chất hỗ trợ.
+V20 = [
+    v13('ing_edta_acid', 'EDTA (axit)', 'EDTA', 'EDTA', ['preservative_booster'], 'water', 0.05, 0.2, 'synthetic', notes='Dạng axit ít tan; thường dùng muối dinatri hoặc tetranatri EDTA. Khó phân huỷ sinh học, có thể thay bằng natri phytat.'),
+    v13('ing_mica', 'Mica (bột khoáng ánh)', 'Mica', 'Mica', ['thickener'], 'solid', 1, 30, 'mineral', notes='Bột khoáng tạo ánh và độ trượt trong phấn, son, bột nhũ. Chọn nguồn có cam kết không dùng lao động trẻ em.'),
+    v13('ing_menthol', 'Menthol (tinh thể bạc hà)', 'Menthol', 'Menthol', ['active', 'fragrance'], 'cool_down', 0.05, 1, 'plant_or_synthetic', notes='Tạo cảm giác mát, giảm ngứa; hoà tan vào pha dầu hoặc cồn trước. Trên 1% dễ gây cay rát, tránh vùng mắt và trẻ nhỏ.'),
+    v13('ing_glyceryl_oleate', 'Glyceryl oleat', 'Glyceryl oleate', 'Glyceryl Oleate', ['emulsifier', 'emollient'], 'oil', 0.5, 5, 'plant_derived_modified', notes='Đồng nhũ hoá W/O, bù lipid trong sữa tắm, dầu tẩy trang.'),
+    v13('ing_octyldodecanol', 'Octyldodecanol', 'Octyldodecanol', 'Octyldodecanol', ['emollient'], 'oil', 1, 15, 'plant_derived_modified', notes='Rượu béo lỏng, không nhờn; hay dùng trong son và kem nền.'),
+    v13('ing_isopropyl_alcohol', 'Cồn isopropyl', 'Isopropyl alcohol', 'Isopropyl Alcohol', ['solvent'], 'cool_down', 1, 70, 'synthetic', notes='Dễ cháy; làm khô da hơn ethanol. Dùng chủ yếu cho sản phẩm vệ sinh, tẩy sơn.'),
+    v13('ing_disteardimonium_hectorite', 'Disteardimonium hectorit', 'Disteardimonium hectorite', 'Disteardimonium Hectorite', ['thickener'], 'oil', 0.5, 3, 'mineral', notes='Đất sét hữu cơ làm đặc pha dầu, chống lắng bột; cần hoạt hoá bằng propylene carbonate hoặc cồn và khuấy mạnh.'),
+    v13('ing_dipropylene_glycol', 'Dipropylene glycol', 'Dipropylene glycol', 'Dipropylene Glycol', ['solvent', 'humectant'], 'water', 1, 10, 'synthetic', notes='Dung môi cho hương liệu và chiết xuất.'),
+    v13('ing_pentaerythrityl_hydroxyhydrocinnamate', 'Chất chống oxy hoá pha dầu (Tinogard TT)', 'Pentaerythrityl tetra-di-t-butyl hydroxyhydrocinnamate', 'Pentaerythrityl Tetra-di-t-Butyl Hydroxyhydrocinnamate', ['antioxidant'], 'oil', 0.02, 0.2, 'synthetic', notes='Chống ôi dầu rất hiệu quả ở 0,02–0,1%; thêm vào pha dầu trước khi đun.'),
+    v13('ing_propylene_carbonate', 'Propylene carbonat', 'Propylene carbonate', 'Propylene Carbonate', ['solvent'], 'oil', 0.3, 2, 'synthetic', notes='Chất hoạt hoá đất sét hữu cơ (hectorit, bentonit) trong pha dầu.'),
+    v13('ing_hexylene_glycol', 'Hexylene glycol', 'Hexylene glycol', 'Hexylene Glycol', ['solvent', 'humectant'], 'water', 0.5, 5, 'synthetic', notes='Dung môi, giảm độ nhớt; hỗ trợ bảo quản nhẹ.'),
+    v13('ing_laureth_4', 'Laureth-4', 'Laureth-4', 'Laureth-4', ['emulsifier'], 'oil', 0.5, 5, 'synthetic', notes='Chất nhũ hoá HLB thấp, hoà tan dầu trong dầu tẩy trang.'),
+    v13('ing_hydrogenated_palm_glycerides_citrate', 'Glyceride cọ hydro hoá citrat', 'Hydrogenated palm glycerides citrate', 'Hydrogenated Palm Glycerides Citrate', ['antioxidant'], 'oil', 0.05, 0.5, 'plant_derived_modified', notes='Chất hỗ trợ chống oxy hoá, thường bán kèm tocopherol và lecithin (Oxynex).'),
+    v13('ing_aluminum_hydroxide', 'Nhôm hydroxit', 'Aluminum hydroxide', 'Aluminum Hydroxide', ['thickener'], 'solid', 0.5, 5, 'mineral', notes='Làm đục, phủ bề mặt bột màu; không phải chất giảm tiết mồ hôi.'),
+    v13('ing_sodium_bicarbonate', 'Natri bicarbonat (baking soda)', 'Sodium bicarbonate', 'Sodium Bicarbonate', ['ph_adjuster', 'exfoliant'], 'solid', 0.5, 10, 'mineral', notes='Đệm kiềm, khử mùi, tạo sủi bọt với axit citric (viên sủi bồn tắm). pH khoảng 8,3: không dùng nhiều cho da mặt.'),
+    v13('ing_ethylhexyl_palmitate', 'Ethylhexyl palmitat', 'Ethylhexyl palmitate', 'Ethylhexyl Palmitate', ['emollient'], 'oil', 1, 15, 'plant_derived_modified', notes='Ester khô nhanh, thay dầu khoáng; có thể gây bít tắc ở da dễ mụn.'),
+    v13('ing_sodium_xylenesulfonate', 'Natri xylensulfonat', 'Sodium xylenesulfonate', 'Sodium Xylenesulfonate', ['solvent'], 'water', 0.5, 3, 'synthetic', notes='Chất tăng tan, giảm độ nhớt hệ tạo bọt.'),
+    v13('ing_alumina', 'Alumina (nhôm oxit)', 'Alumina', 'Alumina', ['thickener', 'exfoliant'], 'solid', 0.5, 10, 'mineral', notes='Bột thấm hút, hạt mài vi điểm (microdermabrasion).'),
+    v13('ing_triethyl_citrate', 'Triethyl citrat', 'Triethyl citrate', 'Triethyl Citrate', ['solvent'], 'cool_down', 0.5, 5, 'synthetic', notes='Khử mùi (ức chế enzyme vi khuẩn), dung môi hương, chất hoá dẻo sơn móng.'),
+    v13('ing_paraffin', 'Sáp paraffin', 'Paraffin', 'Paraffin', ['wax'], 'oil', 1, 20, 'mineral', notes='Sáp dầu mỏ tinh chế; tạo độ cứng cho son, dùng ủ tay chân (parafin bath).'),
+    v13('ing_silica_dimethyl_silylate', 'Silica dimethyl silylat', 'Silica dimethyl silylate', 'Silica Dimethyl Silylate', ['thickener'], 'oil', 0.5, 5, 'mineral', notes='Làm đặc dầu thành gel, chống chảy son; bột rất nhẹ, tránh hít.'),
+    v13('ing_sodium_sulfate', 'Natri sulfat', 'Sodium sulfate', 'Sodium Sulfate', ['thickener'], 'water', 0.5, 5, 'mineral', notes='Muối chỉnh độ nhớt và độn trong bột tắm.'),
+    v13('ing_trimethylsiloxysilicate', 'Trimethylsiloxysilicate', 'Trimethylsiloxysilicate', 'Trimethylsiloxysilicate', ['thickener'], 'oil', 1, 10, 'synthetic', notes='Nhựa silicone tạo màng lâu trôi cho son, kem nền, chống nắng.'),
+    v13('ing_sodium_palmate', 'Natri palmat (xà phòng cọ)', 'Sodium palmate', 'Sodium Palmate', ['surfactant'], 'solid', 20, 80, 'plant_derived_modified', notes='Thành phần xà phòng bánh từ dầu cọ xà phòng hoá; pH 9–10.'),
+    v13('ing_sodium_palm_kernelate', 'Natri palm kernelat', 'Sodium palm kernelate', 'Sodium Palm Kernelate', ['surfactant'], 'solid', 10, 40, 'plant_derived_modified', notes='Xà phòng từ dầu nhân cọ, cho bọt nhiều.'),
+    v13('ing_trideceth_10', 'Trideceth-10', 'Trideceth-10', 'Trideceth-10', ['emulsifier'], 'water', 0.5, 5, 'synthetic', notes='Chất nhũ hoá, hoà tan dầu thơm.'),
+    v13('ing_hydroxypropyl_guar_htc', 'Guar cation hydroxypropyl', 'Hydroxypropyl guar hydroxypropyltrimonium chloride', 'Hydroxypropyl Guar Hydroxypropyltrimonium Chloride', ['conditioning'], 'water', 0.1, 0.5, 'plant_derived_modified', notes='Polymer cation dưỡng tóc, tạo màng nhẹ trong dầu gội 2 trong 1.'),
+    v13('ing_cetearyl_glucoside', 'Cetearyl glucosid', 'Cetearyl glucoside', 'Cetearyl Glucoside', ['emulsifier'], 'oil', 1, 5, 'plant_derived_modified', notes='Nhũ hoá O/W gốc đường, thường bán kèm cetearyl alcohol (Montanov 68).'),
+    v13('ing_triethoxycaprylylsilane', 'Triethoxycaprylylsilane', 'Triethoxycaprylylsilane', 'Triethoxycaprylylsilane', ['thickener'], 'solid', 0.1, 2, 'synthetic', notes='Phủ bề mặt bột màu, kẽm oxit để chống vón và dễ phân tán trong dầu.'),
+    v13('ing_dibutyl_adipate', 'Dibutyl adipat', 'Dibutyl adipate', 'Dibutyl Adipate', ['emollient', 'solvent'], 'oil', 1, 10, 'synthetic', notes='Ester rất nhẹ, hoà tan chất lọc UV dạng tinh thể.'),
+    v13('ing_polybutene', 'Polybutene', 'Polybutene', 'Polybutene', ['emollient'], 'oil', 5, 40, 'synthetic', notes='Polymer lỏng rất dẻo, tạo độ bóng và bám cho son bóng.'),
+    v13('ing_levulinic_acid', 'Axit levulinic', 'Levulinic acid', 'Levulinic Acid', ['preservative_booster'], 'water', 0.1, 0.5, 'plant', notes='Axit hữu cơ hỗ trợ bảo quản, thường phối với natri levulinat, p-anisic acid; cần pH dưới 5,5.'),
+    v13('ing_myristic_acid', 'Axit myristic', 'Myristic acid', 'Myristic Acid', ['surfactant', 'emulsifier'], 'oil', 1, 15, 'plant', notes='Axit béo C14 cho bọt dày trong sữa rửa mặt dạng xà phòng (trung hoà bằng KOH).'),
+    v13('ing_steareth_20', 'Steareth-20', 'Steareth-20', 'Steareth-20', ['emulsifier'], 'oil', 1, 4, 'synthetic', notes='HLB khoảng 15; chất nhũ hoá O/W, hoà tan.'),
+    v13('ing_pantolactone', 'Pantolacton', 'Pantolactone', 'Pantolactone', ['humectant'], 'water', 0.1, 1, 'synthetic', notes='Chất giữ ẩm liên quan vitamin B5.'),
+    v13('ing_behentrimonium_methosulfate', 'Behentrimonium methosulfat', 'Behentrimonium methosulfate', 'Behentrimonium Methosulfate', ['conditioning', 'emulsifier'], 'oil', 1, 5, 'plant_derived_modified', notes='Thành phần hoạt động của BTMS; dưỡng tóc cation dịu hơn behentrimonium clorua.'),
+    v13('ing_poloxamer_407', 'Poloxamer 407', 'Poloxamer 407', 'Poloxamer 407', ['thickener', 'surfactant'], 'water', 1, 20, 'synthetic', notes='Tạo gel nhiệt (đặc lại khi ấm), chất làm sạch rất dịu cho nước tẩy trang, dung dịch kính áp tròng.'),
+    v13('ing_peg200_hydrogenated_glyceryl_palmate', 'PEG-200 glyceryl palmat hydro hoá', 'PEG-200 hydrogenated glyceryl palmate', 'PEG-200 Hydrogenated Glyceryl Palmate', ['thickener'], 'water', 0.5, 3, 'plant_derived_modified', notes='Làm đặc sữa tắm, thường bán kèm PEG-7 glyceryl cocoate (Rewoderm).'),
+    v13('ing_ppg5_ceteth_20', 'PPG-5-ceteth-20', 'PPG-5-ceteth-20', 'PPG-5-Ceteth-20', ['emulsifier'], 'cool_down', 0.5, 3, 'synthetic', notes='Chất hoà tan tinh dầu, hương liệu cho sản phẩm trong suốt.'),
+    v13('ing_adipic_acid', 'Axit adipic', 'Adipic acid', 'Adipic Acid', ['ph_adjuster'], 'water', 0.05, 0.5, 'synthetic', notes='Axit hữu cơ chỉnh pH, chất đệm.'),
+    v13('ing_sorbitan_olivate', 'Sorbitan olivat', 'Sorbitan olivate', 'Sorbitan Olivate', ['emulsifier'], 'oil', 1, 5, 'plant_derived_modified', notes='Thành phần của Olivem 1000 (cùng cetearyl olivate); tạo cấu trúc tinh thể lỏng.'),
+    v13('ing_cetearyl_olivate', 'Cetearyl olivat', 'Cetearyl olivate', 'Cetearyl Olivate', ['emulsifier'], 'oil', 1, 5, 'plant_derived_modified', notes='Thành phần của Olivem 1000 (cùng sorbitan olivate).'),
+    v13('ing_sodium_isethionate', 'Natri isethionat', 'Sodium isethionate', 'Sodium Isethionate', ['surfactant'], 'water', 1, 10, 'synthetic', notes='Thành phần phụ của thanh rửa mặt syndet, giảm độ cứng nước.'),
+    v13('ing_peg_45m', 'PEG-45M (polyethylene oxide)', 'PEG-45M', 'PEG-45M', ['thickener'], 'water', 0.1, 1, 'synthetic', notes='Polymer rất dài, cho cảm giác trơn, tạo dây; dùng 0,1–0,5% trong sữa rửa mặt, gel cạo râu.'),
+    v13('ing_stearalkonium_bentonite', 'Stearalkonium bentonit', 'Stearalkonium bentonite', 'Stearalkonium Bentonite', ['thickener'], 'oil', 1, 5, 'mineral', notes='Đất sét hữu cơ làm đặc pha dầu (sơn móng, son); cần chất hoạt hoá phân cực.'),
+    v13('ing_hydrogenated_polydecene', 'Polydecene hydro hoá', 'Hydrogenated polydecene', 'Hydrogenated Polydecene', ['emollient'], 'oil', 1, 20, 'synthetic', notes='Dầu tổng hợp thay dầu khoáng, trơ, không mùi, bền oxy hoá.'),
+    v13('ing_tribehenin', 'Tribehenin', 'Tribehenin', 'Tribehenin', ['thickener', 'wax'], 'oil', 0.5, 5, 'plant_derived_modified', notes='Làm đặc và tạo cấu trúc pha dầu (son, sáp), chống tách dầu.'),
+    v13('ing_calcium_chloride', 'Canxi clorua', 'Calcium chloride', 'Calcium Chloride', ['thickener'], 'water', 0.1, 1, 'mineral', notes='Muối chỉnh độ nhớt; tạo gel với natri alginat (mặt nạ dẻo).'),
+    v13('ing_ceteareth_25', 'Ceteareth-25', 'Ceteareth-25', 'Ceteareth-25', ['emulsifier'], 'oil', 1, 4, 'plant_derived_modified', notes='HLB khoảng 16; nhũ hoá O/W, hoà tan.'),
+    v13('ing_threonine', 'Threonine', 'Threonine', 'Threonine', ['humectant'], 'water', 0.05, 1, 'fermented', notes='Axit amin thuộc NMF, giữ ẩm.'),
+    v13('ing_cyclodextrin', 'Cyclodextrin', 'Cyclodextrin', 'Cyclodextrin', ['active'], 'water', 0.5, 5, 'fermented', notes='Phân tử vòng bao hoạt chất, hấp thụ mùi; dùng trong khử mùi, dầu gội khô.'),
+    v13('ing_perlite', 'Perlit', 'Perlite', 'Perlite', ['exfoliant'], 'solid', 1, 10, 'mineral', notes='Bột khoáng núi lửa thấm dầu, hạt mài nhẹ. Tránh hít bụi.'),
+    v13('ing_arachidyl_alcohol', 'Arachidyl alcohol', 'Arachidyl alcohol', 'Arachidyl Alcohol', ['thickener', 'co_emulsifier'], 'oil', 0.5, 3, 'plant_derived_modified', notes='Rượu béo C20, thường bán kèm behenyl alcohol và arachidyl glucoside (Montanov 202).'),
+    v13('ing_peg4_rapeseedamide', 'PEG-4 rapeseedamide', 'PEG-4 rapeseedamide', 'PEG-4 Rapeseedamide', ['thickener', 'surfactant'], 'water', 0.5, 3, 'plant_derived_modified', notes='Làm đặc, tăng bọt; thay thế cocamide DEA.'),
+    v13('ing_lauryl_alcohol', 'Lauryl alcohol', 'Lauryl alcohol', 'Lauryl Alcohol', ['co_emulsifier', 'emollient'], 'oil', 0.5, 3, 'plant_derived_modified', notes='Rượu béo C12, đồng nhũ hoá và làm mềm.'),
+    v13('ing_oleamido_octadecanediol', 'Ceramide giả (2-oleamido-1,3-octadecanediol)', '2-Oleamido-1,3-octadecanediol', '2-Oleamido-1,3-Octadecanediol', ['emollient', 'active'], 'oil', 0.1, 1, 'synthetic', notes='Pseudo-ceramide hỗ trợ phục hồi hàng rào da.'),
+    v13('ing_bis_aminopropyl_dimethicone', 'Bis-aminopropyl dimethicone', 'Bis-aminopropyl dimethicone', 'Bis-Aminopropyl Dimethicone', ['conditioning'], 'oil', 0.5, 2, 'synthetic', notes='Silicone amino bám vào vùng tóc hư tổn, giảm rối.'),
+    v13('ing_vanilla_extract', 'Chiết xuất quả vani', 'Vanilla fruit extract', 'Vanilla Planifolia Fruit Extract', ['botanical_extract', 'fragrance'], 'cool_down', 0.1, 2, 'plant', notes='Tạo hương vani nhẹ và chống oxy hoá; dạng chiết dầu hay dùng cho son dưỡng.'),
+    v13('ing_decylene_glycol', 'Decylene glycol', 'Decylene glycol', 'Decylene Glycol', ['preservative_booster'], 'cool_down', 0.1, 0.5, 'synthetic', notes='Diol kháng khuẩn nhẹ, hỗ trợ bảo quản và khử mùi.'),
+    v13('ing_zinc_carbonate', 'Kẽm carbonat', 'Zinc carbonate', 'Zinc Carbonate', ['thickener'], 'solid', 0.5, 5, 'mineral', notes='Bột làm đục, làm dịu (calamine chứa kẽm carbonat).'),
+    v13('ing_cocamide_mipa', 'Cocamide MIPA', 'Cocamide MIPA', 'Cocamide MIPA', ['surfactant', 'thickener'], 'water', 1, 4, 'plant_derived_modified', notes='Tăng bọt, làm đặc dầu gội; dạng vảy, đun 60–70 °C.'),
+    v13('ing_calcium_carbonate', 'Canxi carbonat', 'Calcium carbonate', 'Calcium Carbonate', ['exfoliant', 'thickener'], 'solid', 5, 50, 'mineral', notes='Bột độn, hạt mài trong kem đánh răng, phấn; cũng là chất màu trắng (Phụ lục IV).'),
+    v13('ing_magnesium_stearate', 'Magie stearat', 'Magnesium stearate', 'Magnesium Stearate', ['thickener'], 'solid', 1, 10, 'plant_derived_modified', notes='Tăng bám và kết dính cho phấn nén; chất màu được phép (Phụ lục IV).'),
+]
+ingredients += V20
+ING.update({i["id"]: i for i in V20})
 warnings += [
     w("wrn_i_ctac", "ingredient", "ing_cetrimonium_chloride", "warning", "dosage",
       "Cetrimonium clorua: dầu xả rửa trôi tối đa 2,5%, lưu trên tóc 1%, lưu trên mặt 0,5% (tính theo chất hoạt động; dung dịch 30% thì nhân khoảng 3,3 lần). Gây cay mắt mạnh.",
@@ -1205,6 +1276,84 @@ warnings += [
         ("ing_rose_oil", "Tinh dầu hoa hồng trăm cánh", ""),
         ("ing_carrot_seed_oil", "Tinh dầu hạt cà rốt", "")]
 ]
+# v2.1: chất có giới hạn: amin trung hoà (Phụ lục III/61–62), amit DEA, polymer acrylamide (III/66), chất bảo quản Phụ lục V, retinyl palmitat, 13 chất lọc UV (Phụ lục VI).
+V21 = [
+    v13('ing_triethanolamine', 'Triethanolamine (TEA)', 'Triethanolamine', 'Triethanolamine', ['ph_adjuster'], 'water', 0.1, 2.5, 'synthetic', notes='Phụ lục III/62 EU: sản phẩm lưu trên da tối đa 2,5%; không dùng với chất tạo nitrosamin; độ tinh khiết tối thiểu 99%, amin bậc hai tối đa 0,5%.'),
+    v13('ing_aminomethyl_propanol', 'Aminomethyl propanol (AMP)', 'Aminomethyl propanol', 'Aminomethyl Propanol', ['ph_adjuster'], 'water', 0.05, 1, 'synthetic', notes='Phụ lục III/61 EU (monoalkanolamin): không dùng với chất tạo nitrosamin; amin bậc hai tối đa 0,5%. Trung hoà carbomer rất hiệu quả.'),
+    v13('ing_ethanolamine', 'Ethanolamine (MEA)', 'Ethanolamine', 'Ethanolamine', ['ph_adjuster'], 'water', 0.1, 1, 'synthetic', notes='Phụ lục III/61 EU (monoalkanolamin): không dùng với chất tạo nitrosamin; amin bậc hai tối đa 0,5%. Có mùi amoniac, dùng chủ yếu trong thuốc nhuộm tóc.'),
+    v13('ing_tromethamine', 'Tromethamine (Tris)', 'Tromethamine', 'Tromethamine', ['ph_adjuster'], 'water', 0.1, 2, 'synthetic', notes='Phụ lục III/61 EU (monoalkanolamin): không dùng với chất tạo nitrosamin; amin bậc hai tối đa 0,5%. Chất đệm pH dịu.'),
+    v13('ing_cocamide_dea', 'Cocamide DEA', 'Cocamide DEA', 'Cocamide DEA', ['surfactant', 'thickener'], 'water', 1, 4, 'plant_derived_modified', notes='Phụ lục III/60 EU (dialkanolamit axit béo): amin bậc hai tối đa 0,5% trong sản phẩm; nguyên liệu tinh khiết tối thiểu 99%; nitrosamin tối đa 50 µg/kg; không dùng với chất tạo nitrosamin. Nên thay bằng cocamide MEA hoặc PEG-4 rapeseedamide.'),
+    v13('ing_polyquaternium_7', 'Polyquaternium-7', 'Polyquaternium-7', 'Polyquaternium-7', ['conditioning'], 'water', 0.2, 2, 'synthetic', notes='Phụ lục III/66 EU (polyacrylamide): acrylamide tồn dư tối đa 0,1 mg/kg trong sản phẩm lưu trên cơ thể, 0,5 mg/kg trong sản phẩm khác. Mua nguyên liệu có phiếu kiểm nghiệm acrylamide.'),
+    v13('ing_polyacrylamide', 'Polyacrylamide', 'Polyacrylamide', 'Polyacrylamide', ['thickener'], 'water', 1, 3, 'synthetic', notes='Phụ lục III/66 EU: acrylamide tồn dư tối đa 0,1 mg/kg trong sản phẩm lưu trên cơ thể, 0,5 mg/kg trong sản phẩm khác. Thường bán dạng hỗn hợp với C13-14 isoparaffin và laureth-7.'),
+    v13('ing_butylparaben', 'Butylparaben', 'Butylparaben', 'Butylparaben', ['preservative'], 'water', 0.02, 0.14, 'synthetic', notes='Chất bảo quản Phụ lục V/12: tối đa 0,14% tính theo axit, cộng với propylparaben; tổng paraben 0,8%; không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.'),
+    v13('ing_ipbc', 'IPBC (iodopropynyl butylcarbamat)', 'Iodopropynyl butylcarbamate', 'Iodopropynyl Butylcarbamate', ['preservative'], 'cool_down', 0.005, 0.02, 'synthetic', notes='Chất bảo quản Phụ lục V/56: rửa trôi tối đa 0,02%, lưu trên da 0,01%, lăn khử mùi 0,0075%; không dùng cho sản phẩm môi, răng miệng, lotion và kem dưỡng thể, trẻ dưới 3 tuổi (trừ sữa tắm, dầu gội).'),
+    v13('ing_methylisothiazolinone', 'Methylisothiazolinone (MI)', 'Methylisothiazolinone', 'Methylisothiazolinone', ['preservative'], 'cool_down', 0.0005, 0.0015, 'synthetic', notes='Chất bảo quản Phụ lục V/57: chỉ dùng cho sản phẩm rửa trôi, tối đa 0,0015%. Chất gây mẫn cảm da mạnh; cấm trong sản phẩm lưu trên da.'),
+    v13('ing_chlorhexidine_digluconate', 'Chlorhexidine digluconat', 'Chlorhexidine digluconate', 'Chlorhexidine Digluconate', ['preservative', 'active'], 'cool_down', 0.05, 0.3, 'synthetic', notes='Chất bảo quản Phụ lục V/42: tối đa 0,3% tính theo chlorhexidine (khoảng 0,53% dạng digluconat). Kỵ chất hoạt động bề mặt anion.'),
+    v13('ing_retinyl_palmitate', 'Retinyl palmitat (vitamin A ester)', 'Retinyl palmitate', 'Retinyl Palmitate', ['active', 'antioxidant'], 'oil', 0.05, 0.5, 'synthetic', notes='Quy định (EU) 2024/996: tối đa 0,3% retinol tương đương (khoảng 0,55% retinyl palmitat) cho mặt, tay và sản phẩm rửa trôi; lotion cơ thể 0,05% retinol tương đương. Dịu hơn retinol, dùng ban đêm.'),
+    v13('ing_avobenzone', 'Avobenzone (lọc UVA)', 'Avobenzone', 'Butyl Methoxydibenzoylmethane', ['active'], 'oil', 2, 5, 'synthetic', notes='Phụ lục VI/8 EU: tối đa 5%. Kém bền ánh sáng, cần phối octocrylene hoặc bemotrizinol; kỵ kẽm oxit và titan dioxit không phủ.'),
+    v13('ing_octocrylene', 'Octocrylene (lọc UVB)', 'Octocrylene', 'Octocrylene', ['active'], 'oil', 2, 10, 'synthetic', notes='Phụ lục VI/10 EU: tối đa 10% (xịt có khí đẩy 9%). Làm bền avobenzone.'),
+    v13('ing_ethylhexyl_salicylate', 'Ethylhexyl salicylat (octisalate)', 'Ethylhexyl salicylate', 'Ethylhexyl Salicylate', ['active'], 'oil', 2, 5, 'synthetic', notes='Phụ lục VI/20 EU: tối đa 5%.'),
+    v13('ing_homosalate', 'Homosalate (lọc UVB)', 'Homosalate', 'Homosalate', ['active'], 'oil', 1, 7.34, 'synthetic', notes='Phụ lục VI/3 EU (Quy định 2022/1176): tối đa 7,34% và chỉ dùng cho sản phẩm bôi mặt, trừ dạng xịt có khí đẩy.'),
+    v13('ing_octinoxate', 'Octinoxate (lọc UVB)', 'Octinoxate', 'Ethylhexyl Methoxycinnamate', ['active'], 'oil', 2, 10, 'synthetic', notes='Phụ lục VI/12 EU: tối đa 10%. Kém bền ánh sáng khi phối avobenzone.'),
+    v13('ing_ethylhexyl_triazone', 'Ethylhexyl triazone (lọc UVB)', 'Ethylhexyl triazone', 'Ethylhexyl Triazone', ['active'], 'oil', 1, 5, 'synthetic', notes='Phụ lục VI/15 EU: tối đa 5%. Hiệu quả cao, bền ánh sáng; cần dung môi ester để tan.'),
+    v13('ing_bemotrizinol', 'Bemotrizinol (lọc UV phổ rộng)', 'Bemotrizinol', 'Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine', ['active'], 'oil', 1, 10, 'synthetic', notes='Phụ lục VI/25 EU: tối đa 10%. Phổ rộng UVA và UVB, rất bền ánh sáng.'),
+    v13('ing_dhhb', 'DHHB (lọc UVA)', 'Diethylamino hydroxybenzoyl hexyl benzoate', 'Diethylamino Hydroxybenzoyl Hexyl Benzoate', ['active'], 'oil', 1, 10, 'synthetic', notes='Phụ lục VI/28 EU: tối đa 10%. Lọc UVA bền ánh sáng.'),
+    v13('ing_iscotrizinol', 'Iscotrizinol (lọc UVB)', 'Diethylhexyl butamido triazone', 'Diethylhexyl Butamido Triazone', ['active'], 'oil', 1, 10, 'synthetic', notes='Phụ lục VI/17 EU: tối đa 10%.'),
+    v13('ing_ensulizole', 'Ensulizole (lọc UVB tan nước)', 'Ensulizole', 'Phenylbenzimidazole Sulfonic Acid', ['active'], 'water', 1, 8, 'synthetic', notes='Phụ lục VI/6 EU: tối đa 8% tính theo axit. Phải trung hoà (TEA, arginine) mới tan trong nước.'),
+    v13('ing_benzophenone_4', 'Benzophenone-4 (sulisobenzone)', 'Benzophenone-4', 'Benzophenone-4', ['active'], 'water', 1, 5, 'synthetic', notes='Phụ lục VI/22 EU: tối đa 5% tính theo axit. Cũng dùng để chống phai màu sản phẩm.'),
+    v13('ing_titanium_dioxide', 'Titan dioxit (lọc UV vật lý)', 'Titanium dioxide', 'Titanium Dioxide', ['active'], 'oil', 2, 25, 'mineral', notes='Phụ lục VI/27 EU: tối đa 25% khi dùng làm chất lọc UV; dạng nano phải theo điều kiện VI/27a và không dùng cho sản phẩm có thể hít vào phổi. Cũng là chất màu trắng (Phụ lục IV).'),
+    v13('ing_zinc_oxide', 'Kẽm oxit (lọc UV vật lý)', 'Zinc oxide', 'Zinc Oxide', ['active'], 'oil', 5, 25, 'mineral', notes='Phụ lục VI/30 EU: tối đa 25%; không dùng cho sản phẩm có thể hít vào phổi (xịt, phấn bột). Cũng làm dịu da, dùng trong kem chống hăm.'),
+]
+for _i, _s in zip(V21, [['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_iii', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_annex_v', 'src_asean_annex_vi'], ['src_cosing', 'src_eu_2024_996'], ['src_cosing', 'src_eu_annex_vi'], ['src_cosing', 'src_eu_annex_vi'], ['src_cosing', 'src_eu_annex_vi'], ['src_cosing', 'src_eu_annex_vi'], ['src_cosing', 'src_eu_annex_vi'], ['src_cosing', 'src_eu_annex_vi'], ['src_cosing', 'src_eu_annex_vi'], ['src_cosing', 'src_eu_annex_vi'], ['src_cosing', 'src_eu_annex_vi'], ['src_cosing', 'src_eu_annex_vi'], ['src_cosing', 'src_eu_annex_vi'], ['src_cosing', 'src_eu_annex_vi'], ['src_cosing', 'src_eu_annex_vi']]):
+    _i['source_ids'] = _s
+ingredients += V21
+ING.update({i["id"]: i for i in V21})
+warnings += [
+    w("wrn_i_tea", "ingredient", "ing_triethanolamine", "warning", "legal",
+      "Triethanolamine: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin (ví dụ chất bảo quản giải phóng formaldehyde, bronopol).",
+      ["src_eu_annex_iii", "src_asean_annex_vi"]),
+] + [
+    w("wrn_i_" + _id[4:], "ingredient", _id, "warning", "legal",
+      _name + ": thuộc Phụ lục III/61 EU; không phối với chất tạo nitrosamin, nguyên liệu có amin bậc hai tối đa 0,5%.", ["src_eu_annex_iii", "src_asean_annex_vi"])
+    for _id, _name in [("ing_aminomethyl_propanol", "Aminomethyl propanol"), ("ing_ethanolamine", "Ethanolamine"), ("ing_tromethamine", "Tromethamine")]
+] + [
+    w("wrn_i_cocamide_dea", "ingredient", "ing_cocamide_dea", "warning", "legal",
+      "Cocamide DEA: không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5% trong sản phẩm, nitrosamin tối đa 50 µg/kg. Nên thay bằng cocamide MEA.",
+      ["src_eu_annex_iii", "src_asean_annex_vi"]),
+] + [
+    w("wrn_i_" + _id[4:], "ingredient", _id, "warning", "legal",
+      _name + ": acrylamide tồn dư tối đa 0,1 mg/kg (sản phẩm lưu trên cơ thể) hoặc 0,5 mg/kg (sản phẩm khác); chỉ mua nguyên liệu có phiếu kiểm nghiệm.",
+      ["src_eu_annex_iii", "src_asean_annex_vi"])
+    for _id, _name in [("ing_polyquaternium_7", "Polyquaternium-7"), ("ing_polyacrylamide", "Polyacrylamide")]
+] + [
+    w("wrn_i_butylparaben", "ingredient", "ing_butylparaben", "warning", "legal",
+      "Butylparaben: tối đa 0,14% (tính theo axit, cộng với propylparaben); không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",
+      ["src_eu_annex_v", "src_asean_annex_vi"]),
+    w("wrn_i_ipbc", "ingredient", "ing_ipbc", "warning", "legal",
+      "IPBC: rửa trôi tối đa 0,02%, lưu trên da 0,01%; không dùng cho sản phẩm môi, răng miệng, lotion và kem dưỡng thể, trẻ dưới 3 tuổi (trừ sữa tắm, dầu gội).",
+      ["src_eu_annex_v", "src_asean_annex_vi"]),
+    w("wrn_i_methylisothiazolinone", "ingredient", "ing_methylisothiazolinone", "danger", "allergy",
+      "Methylisothiazolinone: chất gây mẫn cảm da mạnh. Chỉ dùng cho sản phẩm rửa trôi, tối đa 0,0015%; cấm trong sản phẩm lưu trên da.",
+      ["src_eu_annex_v", "src_asean_annex_vi"]),
+    w("wrn_i_chlorhexidine", "ingredient", "ing_chlorhexidine_digluconate", "warning", "dosage",
+      "Chlorhexidine digluconat: tối đa 0,3% tính theo chlorhexidine (khoảng 0,53% digluconat); tránh mắt, tai giữa.",
+      ["src_eu_annex_v", "src_asean_annex_vi"]),
+    w("wrn_i_retinyl_palmitate", "ingredient", "ing_retinyl_palmitate", "warning", "dosage",
+      "Retinyl palmitat: tối đa 0,3% retinol tương đương (khoảng 0,55%) cho mặt và tay, lotion cơ thể 0,05%. Phụ nữ mang thai nên hỏi bác sĩ; dùng ban đêm, chống nắng ban ngày.",
+      ["src_eu_2024_996"]),
+] + [
+    w("wrn_i_" + _id[4:], "ingredient", _id, "danger", "usage",
+      _name + ": chất lọc UV theo Phụ lục VI EU (tối đa " + _mx + "). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+      ["src_eu_annex_vi"])
+    for _id, _name, _mx in [
+        ("ing_avobenzone", "Avobenzone", "5%"), ("ing_octocrylene", "Octocrylene", "10%"),
+        ("ing_ethylhexyl_salicylate", "Ethylhexyl salicylat", "5%"), ("ing_homosalate", "Homosalate", "7,34%, chỉ sản phẩm bôi mặt"),
+        ("ing_octinoxate", "Octinoxate", "10%"), ("ing_ethylhexyl_triazone", "Ethylhexyl triazone", "5%"),
+        ("ing_bemotrizinol", "Bemotrizinol", "10%"), ("ing_dhhb", "DHHB", "10%"), ("ing_iscotrizinol", "Iscotrizinol", "10%"),
+        ("ing_ensulizole", "Ensulizole", "8% tính theo axit"), ("ing_benzophenone_4", "Benzophenone-4", "5% tính theo axit"),
+        ("ing_titanium_dioxide", "Titan dioxit", "25%; không dùng dạng có thể hít vào phổi"), ("ing_zinc_oxide", "Kẽm oxit", "25%; không dùng dạng có thể hít vào phổi")]
+]
+
 
 ORIGIN_V12 = {"ing_sodium_hyaluronate": "fermented", "ing_propanediol": "fermented", "ing_butylene_glycol": "synthetic",
               "ing_sodium_pca": "plant_or_synthetic", "ing_urea": "synthetic", "ing_allantoin": "synthetic", "ing_betaine": "plant",
@@ -1290,6 +1439,49 @@ for jur, src, pre, src3, pre3 in (("EU", "src_eu_annex_v", "Annex V", "src_eu_an
         _lim("lim_lae" + sfx, "ing_ethyl_lauroyl_arginate", jur, r("58"), "all", 0.4, src,
              cond="Nước súc miệng 0,15%. Không dùng cho trẻ dưới 10 tuổi, son môi, sản phẩm răng miệng khác, dạng xịt.", note=note),
     ]
+# v2.1: amin trung hoà (Phụ lục III/62), chất bảo quản (Phụ lục V), retinyl palmitat (2024/996), chất lọc UV (Phụ lục VI, chỉ EU).
+regulatory_limits += [
+    _lim("lim_retinyl_palmitate", "ing_retinyl_palmitate", "EU", "Annex III (Reg. 2024/996)", "all", 0.3, "src_eu_2024_996", "as_acid", round(286.45 / 524.86, 3),
+         cond="Tính theo retinol tương đương; lotion cơ thể 0,05%."),
+]
+for jur, src, pre, src3, pre3 in (("EU", "src_eu_annex_v", "Annex V", "src_eu_annex_iii", "Annex III"),
+                                  ("ASEAN", "src_asean_annex_vi", "Annex VI", "src_asean_annex_vi", "Annex III")):
+    sfx = "" if jur == "EU" else "_asean"
+    note = None if jur == "EU" else ASEAN_NOTE
+    r = (lambda n: pre + "/" + n) if jur == "EU" else (lambda n: pre)
+    r3 = (lambda n: pre3 + "/" + n) if jur == "EU" else (lambda n: pre3)
+    regulatory_limits += [
+        _lim("lim_tea_leave" + sfx, "ing_triethanolamine", jur, r3("62"), "leave_on", 2.5, src3,
+             cond="Không dùng với chất tạo nitrosamin; độ tinh khiết tối thiểu 99%, amin bậc hai tối đa 0,5%.", note=note),
+        _lim("lim_butylparaben" + sfx, "ing_butylparaben", jur, r("12"), "all", 0.14, src, "as_acid", round(138.12 / 194.23, 3),
+             cond="Cộng với propylparaben; tổng các paraben 0,8%. Không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.", note=note),
+        _lim("lim_ipbc_rinse" + sfx, "ing_ipbc", jur, r("56"), "rinse_off", 0.02, src,
+             cond="Không dùng cho trẻ dưới 3 tuổi trừ sữa tắm, dầu gội.", note=note),
+        _lim("lim_ipbc_leave" + sfx, "ing_ipbc", jur, r("56"), "leave_on", 0.01, src,
+             cond="Lăn khử mùi 0,0075%; không dùng cho lotion, kem dưỡng thể, sản phẩm môi và răng miệng.", note=note),
+        _lim("lim_mi_rinse" + sfx, "ing_methylisothiazolinone", jur, r("57"), "rinse_off", 0.0015, src,
+             cond="Chỉ sản phẩm rửa trôi.", note=note),
+        _lim("lim_chlorhexidine" + sfx, "ing_chlorhexidine_digluconate", jur, r("42"), "all", 0.3, src, "as_acid", round(505.45 / 897.76, 3),
+             cond="Tính theo chlorhexidine.", note=note),
+    ]
+regulatory_limits += [
+    _lim("lim_" + _id[4:], _id, "EU", "Annex VI/" + _ref, "all", _mx, "src_eu_annex_vi", cond=_cond)
+    for _id, _ref, _mx, _cond in [
+        ("ing_avobenzone", "8", 5.0, None),
+        ("ing_octocrylene", "10", 10.0, "Xịt có khí đẩy 9%."),
+        ("ing_ethylhexyl_salicylate", "20", 5.0, None),
+        ("ing_homosalate", "3", 7.34, "Chỉ sản phẩm bôi mặt, trừ dạng xịt có khí đẩy."),
+        ("ing_octinoxate", "12", 10.0, None),
+        ("ing_ethylhexyl_triazone", "15", 5.0, None),
+        ("ing_bemotrizinol", "25", 10.0, None),
+        ("ing_dhhb", "28", 10.0, None),
+        ("ing_iscotrizinol", "17", 10.0, None),
+        ("ing_ensulizole", "6", 8.0, "Tính theo axit."),
+        ("ing_benzophenone_4", "22", 5.0, "Tính theo axit."),
+        ("ing_titanium_dioxide", "27", 25.0, "Dạng nano theo VI/27a; không dùng cho sản phẩm có thể hít vào phổi."),
+        ("ing_zinc_oxide", "30", 25.0, "Không dùng cho sản phẩm có thể hít vào phổi."),
+    ]
+]
 CHECKED_JURISDICTIONS = ("EU", "ASEAN")
 
 ORIGIN = {"ing_beeswax": "animal", "ing_aqua": "mineral", "ing_citric_acid": "fermented",
@@ -1306,6 +1498,8 @@ ORIGIN.update({i['id']: i.pop('_origin') for i in V16})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V17})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V18})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V19})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V20})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V21})
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"

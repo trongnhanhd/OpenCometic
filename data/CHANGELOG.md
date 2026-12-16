@@ -57,6 +57,25 @@
 - `catalog/inci_catalog.csv`: thêm 15 chất phổ biến tiếp theo (Open Beauty Facts), thứ hạng 2758–2772; tổng 2772 (1756 popular).
 - `catalog/catalog_guides.csv`: thêm 71 hướng dẫn (tổng 1998): muối kẽm tan theo Phụ lục III/24 (sửa đổi (EU) 2026/909, tối đa 1% tính theo Zn), kẽm phenolsulfonat (III/25), nhôm zirconi chống mồ hôi (III/50), flo amin cho răng miệng, amoniac (III/4), amit DEA/DIPA, chiết xuất và nước cất thông/bách/linh sam (chỉ số peroxide dưới 10 mmol/L), cùng chiết xuất, nước cất thực vật và chất phổ biến còn lại. Bỏ qua chất có tên trong Phụ lục II (borat, zirconi dioxit, copolymer styrene/acrylat natri), hương liệu, chất màu, thuốc nhuộm tóc.
 
+## v2.12.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm 25 nguyên liệu có giới hạn pháp lý (tổng 779):
+  - Chất trung hoà: triethanolamine (Phụ lục III/62, lưu trên da tối đa 2,5%), aminomethyl propanol, ethanolamine, tromethamine (III/61).
+  - Cocamide DEA (III/60), polyquaternium-7 và polyacrylamide (III/66, giới hạn acrylamide tồn dư).
+  - Chất bảo quản Phụ lục V: butylparaben, IPBC, methylisothiazolinone (chỉ rửa trôi), chlorhexidine digluconat.
+  - Retinyl palmitat theo Quy định (EU) 2024/996.
+  - 13 chất lọc UV Phụ lục VI: avobenzone, octocrylene, octisalate, homosalate, octinoxate, ethylhexyl triazone, bemotrizinol, DHHB, iscotrizinol, ensulizole, benzophenone-4, titan dioxit, kẽm oxit.
+- 26 giới hạn mới (Phụ lục III và V có cả mức ASEAN; chất lọc UV chỉ có mức EU) và 25 cảnh báo, quản trị viên đã duyệt trong migration. Mỗi chất lọc UV có cảnh báo rằng kem chống nắng tự làm không thể biết SPF nếu không đo ở phòng thí nghiệm.
+- Thêm nguồn `src_eu_annex_vi`. Migration `20261220800000_ingredient_library_v32.sql`.
+
+## v2.11.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm 63 nguyên liệu (tổng 754):
+  - Nhũ hoá: cetearyl glucosid, sorbitan/cetearyl olivat, steareth-20, ceteareth-25.
+  - Làm đặc pha dầu: đất sét hữu cơ, tribehenin, silica silylat.
+  - Dung môi, bột khoáng: mica, alumina, perlit, canxi carbonat, magie stearat.
+  - Xà phòng cọ, chất hoạt động bề mặt dịu, polymer dưỡng tóc.
+  - Chất chống oxy hoá và hỗ trợ bảo quản; menthol, ceramide giả, chiết xuất vani.
+- Hướng dẫn dùng chuyển từ `catalog/catalog_guides.csv` sang thư viện; danh mục còn 1307 sau cả hai đợt. Migration `20261220700000_ingredient_library_v31.sql`.
+
 ## v2.10.0 – 2026-12-16
 - Thư viện nguyên liệu: thêm 55 nguyên liệu (tổng 691). Gồm chất hoà tan tinh dầu (PEG-60 dầu thầu dầu hydro hoá, polysorbate 85, polyglyceryl-4 laurat), chất nhũ hoá họ PEG và ceteareth/steareth, chất làm đặc cho hệ tạo bọt (PEG-150 distearat, PEG-120 methyl glucose dioleat, cocamide MEA), polymer dưỡng và giữ nếp tóc (polyquaternium-37, polyquaternium-11, PVP), PVA cho mặt nạ lột, cồn ethanol và cồn biến tính, dầu bay hơi (isododecane, C13-14 isoparaffin), bột độn và thấm hút (silica ngậm nước, cellulose, dextrin, đất tảo cát, bột tơ tằm), chất hoạt động bề mặt dịu và một số hoạt chất (beta-sitosterol, canxi pantothenat, GABA).
 - Chỉ chọn chất không có tên trong Phụ lục II–VI của EU. Hướng dẫn dùng chuyển từ `catalog/catalog_guides.csv` (còn 1395) sang thư viện. Migration `20261220600000_ingredient_library_v30.sql`.

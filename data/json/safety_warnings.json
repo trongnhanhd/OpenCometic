@@ -967,5 +967,441 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_tea",
+    "scope": "ingredient",
+    "target_id": "ing_triethanolamine",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Triethanolamine: sản phẩm lưu trên da tối đa 2,5%; không phối với chất tạo nitrosamin (ví dụ chất bảo quản giải phóng formaldehyde, bronopol).",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_aminomethyl_propanol",
+    "scope": "ingredient",
+    "target_id": "ing_aminomethyl_propanol",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Aminomethyl propanol: thuộc Phụ lục III/61 EU; không phối với chất tạo nitrosamin, nguyên liệu có amin bậc hai tối đa 0,5%.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ethanolamine",
+    "scope": "ingredient",
+    "target_id": "ing_ethanolamine",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Ethanolamine: thuộc Phụ lục III/61 EU; không phối với chất tạo nitrosamin, nguyên liệu có amin bậc hai tối đa 0,5%.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tromethamine",
+    "scope": "ingredient",
+    "target_id": "ing_tromethamine",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Tromethamine: thuộc Phụ lục III/61 EU; không phối với chất tạo nitrosamin, nguyên liệu có amin bậc hai tối đa 0,5%.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cocamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_cocamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Cocamide DEA: không phối với chất tạo nitrosamin; amin bậc hai tối đa 0,5% trong sản phẩm, nitrosamin tối đa 50 µg/kg. Nên thay bằng cocamide MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_polyquaternium_7",
+    "scope": "ingredient",
+    "target_id": "ing_polyquaternium_7",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Polyquaternium-7: acrylamide tồn dư tối đa 0,1 mg/kg (sản phẩm lưu trên cơ thể) hoặc 0,5 mg/kg (sản phẩm khác); chỉ mua nguyên liệu có phiếu kiểm nghiệm.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_polyacrylamide",
+    "scope": "ingredient",
+    "target_id": "ing_polyacrylamide",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Polyacrylamide: acrylamide tồn dư tối đa 0,1 mg/kg (sản phẩm lưu trên cơ thể) hoặc 0,5 mg/kg (sản phẩm khác); chỉ mua nguyên liệu có phiếu kiểm nghiệm.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_butylparaben",
+    "scope": "ingredient",
+    "target_id": "ing_butylparaben",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Butylparaben: tối đa 0,14% (tính theo axit, cộng với propylparaben); không dùng cho sản phẩm lưu trên vùng quấn tã trẻ dưới 3 tuổi.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ipbc",
+    "scope": "ingredient",
+    "target_id": "ing_ipbc",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "IPBC: rửa trôi tối đa 0,02%, lưu trên da 0,01%; không dùng cho sản phẩm môi, răng miệng, lotion và kem dưỡng thể, trẻ dưới 3 tuổi (trừ sữa tắm, dầu gội).",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_methylisothiazolinone",
+    "scope": "ingredient",
+    "target_id": "ing_methylisothiazolinone",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Methylisothiazolinone: chất gây mẫn cảm da mạnh. Chỉ dùng cho sản phẩm rửa trôi, tối đa 0,0015%; cấm trong sản phẩm lưu trên da.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_chlorhexidine",
+    "scope": "ingredient",
+    "target_id": "ing_chlorhexidine_digluconate",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Chlorhexidine digluconat: tối đa 0,3% tính theo chlorhexidine (khoảng 0,53% digluconat); tránh mắt, tai giữa.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_retinyl_palmitate",
+    "scope": "ingredient",
+    "target_id": "ing_retinyl_palmitate",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Retinyl palmitat: tối đa 0,3% retinol tương đương (khoảng 0,55%) cho mặt và tay, lotion cơ thể 0,05%. Phụ nữ mang thai nên hỏi bác sĩ; dùng ban đêm, chống nắng ban ngày.",
+    "source_ids": [
+      "src_eu_2024_996"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_avobenzone",
+    "scope": "ingredient",
+    "target_id": "ing_avobenzone",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Avobenzone: chất lọc UV theo Phụ lục VI EU (tối đa 5%). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+    "source_ids": [
+      "src_eu_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_octocrylene",
+    "scope": "ingredient",
+    "target_id": "ing_octocrylene",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Octocrylene: chất lọc UV theo Phụ lục VI EU (tối đa 10%). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+    "source_ids": [
+      "src_eu_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ethylhexyl_salicylate",
+    "scope": "ingredient",
+    "target_id": "ing_ethylhexyl_salicylate",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Ethylhexyl salicylat: chất lọc UV theo Phụ lục VI EU (tối đa 5%). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+    "source_ids": [
+      "src_eu_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_homosalate",
+    "scope": "ingredient",
+    "target_id": "ing_homosalate",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Homosalate: chất lọc UV theo Phụ lục VI EU (tối đa 7,34%, chỉ sản phẩm bôi mặt). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+    "source_ids": [
+      "src_eu_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_octinoxate",
+    "scope": "ingredient",
+    "target_id": "ing_octinoxate",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Octinoxate: chất lọc UV theo Phụ lục VI EU (tối đa 10%). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+    "source_ids": [
+      "src_eu_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ethylhexyl_triazone",
+    "scope": "ingredient",
+    "target_id": "ing_ethylhexyl_triazone",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Ethylhexyl triazone: chất lọc UV theo Phụ lục VI EU (tối đa 5%). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+    "source_ids": [
+      "src_eu_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_bemotrizinol",
+    "scope": "ingredient",
+    "target_id": "ing_bemotrizinol",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Bemotrizinol: chất lọc UV theo Phụ lục VI EU (tối đa 10%). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+    "source_ids": [
+      "src_eu_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_dhhb",
+    "scope": "ingredient",
+    "target_id": "ing_dhhb",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "DHHB: chất lọc UV theo Phụ lục VI EU (tối đa 10%). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+    "source_ids": [
+      "src_eu_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_iscotrizinol",
+    "scope": "ingredient",
+    "target_id": "ing_iscotrizinol",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Iscotrizinol: chất lọc UV theo Phụ lục VI EU (tối đa 10%). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+    "source_ids": [
+      "src_eu_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ensulizole",
+    "scope": "ingredient",
+    "target_id": "ing_ensulizole",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Ensulizole: chất lọc UV theo Phụ lục VI EU (tối đa 8% tính theo axit). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+    "source_ids": [
+      "src_eu_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_benzophenone_4",
+    "scope": "ingredient",
+    "target_id": "ing_benzophenone_4",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Benzophenone-4: chất lọc UV theo Phụ lục VI EU (tối đa 5% tính theo axit). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+    "source_ids": [
+      "src_eu_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_titanium_dioxide",
+    "scope": "ingredient",
+    "target_id": "ing_titanium_dioxide",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Titan dioxit: chất lọc UV theo Phụ lục VI EU (tối đa 25%; không dùng dạng có thể hít vào phổi). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+    "source_ids": [
+      "src_eu_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_zinc_oxide",
+    "scope": "ingredient",
+    "target_id": "ing_zinc_oxide",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Kẽm oxit: chất lọc UV theo Phụ lục VI EU (tối đa 25%; không dùng dạng có thể hít vào phổi). Kem chống nắng tự làm không thể biết SPF, PA nếu không đo ở phòng thí nghiệm; không dựa vào sản phẩm tự làm để chống nắng.",
+    "source_ids": [
+      "src_eu_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
