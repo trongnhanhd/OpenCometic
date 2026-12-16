@@ -2513,5 +2513,376 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_nylon_12",
+    "scope": "ingredient",
+    "target_id": "ing_nylon_12",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Nylon-12: hạt polymer tổng hợp (vi nhựa) bị EU hạn chế theo Quy định 2023/2055: sản phẩm rửa trôi phải ngừng từ 17/10/2027, sản phẩm lưu trên da từ 17/10/2029, trang điểm, môi, móng từ 17/10/2035; hạt tẩy da chết đã bị cấm từ 10/2023.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_pmma",
+    "scope": "ingredient",
+    "target_id": "ing_pmma",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "PMMA: hạt polymer tổng hợp (vi nhựa) bị EU hạn chế theo Quy định 2023/2055: sản phẩm rửa trôi phải ngừng từ 17/10/2027, sản phẩm lưu trên da từ 17/10/2029, trang điểm, môi, móng từ 17/10/2035; hạt tẩy da chết đã bị cấm từ 10/2023.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_polyethylene",
+    "scope": "ingredient",
+    "target_id": "ing_polyethylene",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Polyethylene: hạt polymer tổng hợp (vi nhựa) bị EU hạn chế theo Quy định 2023/2055: sản phẩm rửa trôi phải ngừng từ 17/10/2027, sản phẩm lưu trên da từ 17/10/2029, trang điểm, môi, móng từ 17/10/2035; hạt tẩy da chết đã bị cấm từ 10/2023.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_glyceryl_rosinate",
+    "scope": "ingredient",
+    "target_id": "ing_glyceryl_rosinate",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Glyceryl rosinat: dẫn xuất nhựa thông (colophony), chất gây dị ứng tiếp xúc phổ biến; thử trên vùng da nhỏ trước.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ethoxydiglycol",
+    "scope": "ingredient",
+    "target_id": "ing_ethoxydiglycol",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Ethoxydiglycol: tối đa 2,6% với sản phẩm lưu trên da (không dùng dạng xịt), 10% với sản phẩm rửa trôi.",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_etidronic_acid",
+    "scope": "ingredient",
+    "target_id": "ing_etidronic_acid",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Axit etidronic: sản phẩm tóc tối đa 1,5%, xà phòng tối đa 0,2%.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tetrasodium_etidronate",
+    "scope": "ingredient",
+    "target_id": "ing_tetrasodium_etidronate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Tetranatri etidronat: xà phòng tối đa 0,2%, sản phẩm tóc 1,5% (tính theo axit etidronic).",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_disodium_etidronate",
+    "scope": "ingredient",
+    "target_id": "ing_disodium_etidronate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Dinatri etidronat: xà phòng tối đa 0,2%, sản phẩm tóc 1,5% (tính theo axit etidronic).",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_zinc_lactate",
+    "scope": "ingredient",
+    "target_id": "ing_zinc_lactate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Kẽm lactat: tối đa 1% tính theo kẽm (khoảng 3,7% kẽm lactat).",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_zinc_acetate",
+    "scope": "ingredient",
+    "target_id": "ing_zinc_acetate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Kẽm acetat: tối đa 1% tính theo kẽm (khoảng 2,8% kẽm acetat).",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_dmdm_hydantoin",
+    "scope": "ingredient",
+    "target_id": "ing_dmdm_hydantoin",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "DMDM hydantoin: tối đa 0,6%; giải phóng formaldehyde, dễ gây dị ứng tiếp xúc; phải ghi 'giải phóng formaldehyde' trên nhãn khi formaldehyde ≥ 0,001%. Người làm tại nhà nên chọn hệ bảo quản khác.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_imidazolidinyl_urea",
+    "scope": "ingredient",
+    "target_id": "ing_imidazolidinyl_urea",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Imidazolidinyl urea: tối đa 0,6%; giải phóng formaldehyde, dễ gây dị ứng tiếp xúc; phải ghi 'giải phóng formaldehyde' trên nhãn khi formaldehyde ≥ 0,001%. Người làm tại nhà nên chọn hệ bảo quản khác.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_diazolidinyl_urea",
+    "scope": "ingredient",
+    "target_id": "ing_diazolidinyl_urea",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Diazolidinyl urea: tối đa 0,5%; giải phóng formaldehyde, dễ gây dị ứng tiếp xúc; phải ghi 'giải phóng formaldehyde' trên nhãn khi formaldehyde ≥ 0,001%. Người làm tại nhà nên chọn hệ bảo quản khác.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ammonium_hydroxide",
+    "scope": "ingredient",
+    "target_id": "ing_ammonium_hydroxide",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Amoni hydroxit: tối đa 6% tính theo NH3; hơi amoniac gây kích ứng mắt, mũi; pha ở nơi thoáng, đeo găng và kính.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_chlorobutanol",
+    "scope": "ingredient",
+    "target_id": "ing_chlorobutanol",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Chlorobutanol: tối đa 0,5%; không dùng trong bình xịt; phải ghi 'chứa chlorobutanol' trên nhãn.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_dichlorobenzyl_alcohol",
+    "scope": "ingredient",
+    "target_id": "ing_dichlorobenzyl_alcohol",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Dichlorobenzyl alcohol: tối đa 0,15%.",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_o_phenylphenol",
+    "scope": "ingredient",
+    "target_id": "ing_o_phenylphenol",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "o-Phenylphenol: tối đa 0,2% với sản phẩm rửa trôi, 0,15% với sản phẩm lưu trên da (tính theo phenol).",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_steartrimonium_chloride",
+    "scope": "ingredient",
+    "target_id": "ing_steartrimonium_chloride",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Steartrimonium clorua: tóc rửa trôi tối đa 2,5%, lưu trên tóc 1%, lưu trên mặt 0,5% (cộng dồn với cetrimonium clorua); kích ứng mắt, không phối với chất hoạt động bề mặt anion.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_4_hydroxybenzoic_acid",
+    "scope": "ingredient",
+    "target_id": "ing_4_hydroxybenzoic_acid",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Axit 4-hydroxybenzoic: tối đa 0,4%; tổng các paraben và muối 0,8% (tính theo axit).",
+    "source_ids": [
+      "src_eu_annex_v",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_selenium_sulfide",
+    "scope": "ingredient",
+    "target_id": "ing_selenium_sulfide",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Selen sulfua: chỉ dùng trong dầu gội trị gàu, tối đa 1%; độc nếu nuốt, tránh mắt và da tổn thương; rửa sạch sau 2–3 phút, không dùng cho trẻ em.",
+    "source_ids": [
+      "src_eu_annex_iii"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_betaine_salicylate",
+    "scope": "ingredient",
+    "target_id": "ing_betaine_salicylate",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Betaine salicylat: giữ lượng tương đương axit salicylic ≤ 2% (khoảng 3,5%); không dùng cho trẻ dưới 3 tuổi; dùng kem chống nắng ban ngày.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]

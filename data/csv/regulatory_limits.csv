@@ -183,3 +183,38 @@ lim_bisdisulizole_disodium,ing_bisdisulizole_disodium,EU,Annex VI/24,all,10.0,as
 lim_benzylidene_camphor_sulfonic_acid,ing_benzylidene_camphor_sulfonic_acid,EU,Annex VI/9,all,6.0,as_is,1.0,,src_eu_annex_vi,
 lim_polysilicone_15,ing_polysilicone_15,EU,Annex VI/26,all,10.0,as_is,1.0,,src_eu_annex_vi,
 lim_peg_25_paba,ing_peg_25_paba,EU,Annex VI/13,all,10.0,as_is,1.0,,src_eu_annex_vi,
+lim_ethoxydiglycol_leave,ing_ethoxydiglycol,EU,Annex III/297,leave_on,2.6,as_is,1.0,"Không dùng dạng xịt; thuốc nhuộm tóc oxy hoá 7%, không oxy hoá 5%; tạp chất ethylene glycol tối đa 0,2%.",src_eu_annex_iii,
+lim_ethoxydiglycol_rinse,ing_ethoxydiglycol,EU,Annex III/297,rinse_off,10.0,as_is,1.0,Sản phẩm rửa trôi trừ thuốc nhuộm tóc.,src_eu_annex_iii,
+lim_selenium_sulfide,ing_selenium_sulfide,EU,Annex III/49,rinse_off,1.0,as_is,1.0,Chỉ dầu gội trị gàu.,src_eu_annex_iii,
+lim_etidronic_acid,ing_etidronic_acid,EU,Annex III/53,all,1.5,as_is,1.0,"Sản phẩm tóc 1,5%; xà phòng 0,2% (tính theo axit etidronic).",src_eu_annex_iii,
+lim_tetrasodium_etidronate,ing_tetrasodium_etidronate,EU,Annex III/53,all,1.5,as_acid,0.701,"Sản phẩm tóc 1,5%; xà phòng 0,2% (tính theo axit etidronic).",src_eu_annex_iii,
+lim_disodium_etidronate,ing_disodium_etidronate,EU,Annex III/53,all,1.5,as_acid,0.824,"Sản phẩm tóc 1,5%; xà phòng 0,2% (tính theo axit etidronic).",src_eu_annex_iii,
+lim_zinc_lactate,ing_zinc_lactate,EU,Annex III/24,all,1.0,as_acid,0.268,Tính theo kẽm.,src_eu_annex_iii,
+lim_zinc_acetate,ing_zinc_acetate,EU,Annex III/24,all,1.0,as_acid,0.356,Tính theo kẽm.,src_eu_annex_iii,
+lim_ammonium_hydroxide,ing_ammonium_hydroxide,EU,Annex III/4,all,6.0,as_acid,0.486,Tính theo NH3.,src_eu_annex_iii,
+lim_stac_rinse,ing_steartrimonium_chloride,EU,Annex III/286,rinse_off,2.5,as_is,1.0,"Sản phẩm tóc rửa trôi; cộng dồn với cetrimonium clorua. Khi làm chất bảo quản: 0,1% (Phụ lục V/44).",src_eu_annex_iii,
+lim_stac_leave,ing_steartrimonium_chloride,EU,Annex III/286,leave_on,1.0,as_is,1.0,"Sản phẩm lưu trên tóc 1%, lưu trên mặt 0,5%; cộng dồn với cetrimonium clorua.",src_eu_annex_iii,
+lim_dmdm_hydantoin,ing_dmdm_hydantoin,EU,Annex V/33,all,0.6,as_is,1.0,"Phải ghi ""giải phóng formaldehyde"" khi tổng formaldehyde giải phóng ≥ 0,001%.",src_eu_annex_v,
+lim_imidazolidinyl_urea,ing_imidazolidinyl_urea,EU,Annex V/27,all,0.6,as_is,1.0,"Phải ghi ""giải phóng formaldehyde"" khi tổng formaldehyde giải phóng ≥ 0,001%.",src_eu_annex_v,
+lim_diazolidinyl_urea,ing_diazolidinyl_urea,EU,Annex V/46,all,0.5,as_is,1.0,"Phải ghi ""giải phóng formaldehyde"" khi tổng formaldehyde giải phóng ≥ 0,001%.",src_eu_annex_v,
+lim_chlorobutanol,ing_chlorobutanol,EU,Annex V/11,all,0.5,as_is,1.0,"Không dùng trong bình xịt; ghi ""chứa chlorobutanol"".",src_eu_annex_v,
+lim_dichlorobenzyl_alcohol,ing_dichlorobenzyl_alcohol,EU,Annex V/22,all,0.15,as_is,1.0,,src_eu_annex_v,
+lim_o_phenylphenol_rinse,ing_o_phenylphenol,EU,Annex V/7,rinse_off,0.2,as_is,1.0,Tính theo phenol.,src_eu_annex_v,
+lim_o_phenylphenol_leave,ing_o_phenylphenol,EU,Annex V/7,leave_on,0.15,as_is,1.0,Tính theo phenol.,src_eu_annex_v,
+lim_4_hydroxybenzoic_acid,ing_4_hydroxybenzoic_acid,EU,Annex V/12,all,0.4,as_is,1.0,"Một chất; tổng các paraben 0,8% (tính theo axit).",src_eu_annex_v,
+lim_etidronic_acid_asean,ing_etidronic_acid,ASEAN,Annex III,all,1.5,as_is,1.0,"Sản phẩm tóc 1,5%; xà phòng 0,2% (tính theo axit etidronic).",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_tetrasodium_etidronate_asean,ing_tetrasodium_etidronate,ASEAN,Annex III,all,1.5,as_acid,0.701,"Sản phẩm tóc 1,5%; xà phòng 0,2% (tính theo axit etidronic).",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_disodium_etidronate_asean,ing_disodium_etidronate,ASEAN,Annex III,all,1.5,as_acid,0.824,"Sản phẩm tóc 1,5%; xà phòng 0,2% (tính theo axit etidronic).",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_zinc_lactate_asean,ing_zinc_lactate,ASEAN,Annex III,all,1.0,as_acid,0.268,Tính theo kẽm.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_zinc_acetate_asean,ing_zinc_acetate,ASEAN,Annex III,all,1.0,as_acid,0.356,Tính theo kẽm.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_ammonium_hydroxide_asean,ing_ammonium_hydroxide,ASEAN,Annex III,all,6.0,as_acid,0.486,Tính theo NH3.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_stac_rinse_asean,ing_steartrimonium_chloride,ASEAN,Annex III,rinse_off,2.5,as_is,1.0,"Sản phẩm tóc rửa trôi; cộng dồn với cetrimonium clorua. Khi làm chất bảo quản: 0,1% (Phụ lục V/44).",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_stac_leave_asean,ing_steartrimonium_chloride,ASEAN,Annex III,leave_on,1.0,as_is,1.0,"Sản phẩm lưu trên tóc 1%, lưu trên mặt 0,5%; cộng dồn với cetrimonium clorua.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_dmdm_hydantoin_asean,ing_dmdm_hydantoin,ASEAN,Annex VI,all,0.6,as_is,1.0,"Phải ghi ""giải phóng formaldehyde"" khi tổng formaldehyde giải phóng ≥ 0,001%.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_imidazolidinyl_urea_asean,ing_imidazolidinyl_urea,ASEAN,Annex VI,all,0.6,as_is,1.0,"Phải ghi ""giải phóng formaldehyde"" khi tổng formaldehyde giải phóng ≥ 0,001%.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_diazolidinyl_urea_asean,ing_diazolidinyl_urea,ASEAN,Annex VI,all,0.5,as_is,1.0,"Phải ghi ""giải phóng formaldehyde"" khi tổng formaldehyde giải phóng ≥ 0,001%.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_chlorobutanol_asean,ing_chlorobutanol,ASEAN,Annex VI,all,0.5,as_is,1.0,"Không dùng trong bình xịt; ghi ""chứa chlorobutanol"".",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_dichlorobenzyl_alcohol_asean,ing_dichlorobenzyl_alcohol,ASEAN,Annex VI,all,0.15,as_is,1.0,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_o_phenylphenol_rinse_asean,ing_o_phenylphenol,ASEAN,Annex VI,rinse_off,0.2,as_is,1.0,Tính theo phenol.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_o_phenylphenol_leave_asean,ing_o_phenylphenol,ASEAN,Annex VI,leave_on,0.15,as_is,1.0,Tính theo phenol.,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_4_hydroxybenzoic_acid_asean,ing_4_hydroxybenzoic_acid,ASEAN,Annex VI,all,0.4,as_is,1.0,"Một chất; tổng các paraben 0,8% (tính theo axit).",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
