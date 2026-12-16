@@ -34,7 +34,7 @@ sources = [
 # ---------------------------------------------------------------- ingredients
 # function codes: solvent, humectant, thickener, emollient, butter, wax, antioxidant,
 # emulsifier, co_emulsifier, conditioning, preservative, preservative_booster, ph_adjuster,
-# active, surfactant, exfoliant, fragrance, botanical_extract
+# active, surfactant, exfoliant, fragrance, botanical_extract, colorant
 def ing(id, name_vi, name_en, inci, functions, phase_hint, typical=None, components=None, notes=None, src=None, allergens=None):
     return {"id": id, "name_vi": name_vi, "name_en": name_en, "inci_name": inci,
             "is_blend": components is not None, "inci_components": components or [inci],
@@ -3711,6 +3711,92 @@ warnings += [
       "Polymer acrylamide (Phụ lục III/66): dư lượng acrylamide tối đa 0,1 mg/kg với sản phẩm lưu trên cơ thể, 0,5 mg/kg với sản phẩm khác; yêu cầu chứng nhận từ nhà cung cấp.",
       ['src_eu_annex_iii', 'src_asean_annex_vi']),
 ]
+# v4.4: chất màu mỹ phẩm (Phụ lục IV EU): oxit sắt, ultramarine, oxit crom, chất màu ánh kim, màu tự nhiên, màu tổng hợp và lake dùng cho son, phấn, xà phòng (kèm giới hạn, cảnh báo).
+V44 = [
+    v13('ing_ci_77491', 'Oxit sắt đỏ', 'Iron oxide red', 'CI 77491', ['colorant'], 'oil', 0.1, 20.0, 'mineral', notes='Chất màu khoáng đỏ, nâu đỏ. Màu đỏ gạch, bền ánh sáng; dùng cho son, phấn má, kem nền, xà phòng.'),
+    v13('ing_ci_77492', 'Oxit sắt vàng', 'Iron oxide yellow', 'CI 77492', ['colorant'], 'oil', 0.1, 20.0, 'mineral', notes='Chất màu khoáng vàng. Màu vàng đất; phối với đỏ, đen để ra màu da cho kem nền, phấn.'),
+    v13('ing_ci_77499', 'Oxit sắt đen', 'Iron oxide black', 'CI 77499', ['colorant'], 'oil', 0.1, 20.0, 'mineral', notes='Chất màu khoáng đen. Màu đen; dùng cho mascara, kẻ mắt, chỉnh tông màu da.'),
+    v13('ing_ci_77007', 'Ultramarine (xanh, tím, hồng)', 'Ultramarines', 'CI 77007', ['colorant'], 'oil', 0.1, 20.0, 'mineral', notes='Chất màu khoáng xanh, tím, hồng. Không bền trong môi trường axit (pH dưới 6 có thể bay màu, mùi lưu huỳnh); hợp xà phòng, phấn mắt.'),
+    v13('ing_ci_77288', 'Oxit crom xanh', 'Chromium oxide green', 'CI 77288', ['colorant'], 'oil', 0.1, 10.0, 'mineral', notes='Chất màu khoáng xanh rêu. Phải không chứa ion cromat (Phụ lục IV/129).'),
+    v13('ing_ci_77289', 'Hydroxit crom xanh', 'Chromium hydroxide green', 'CI 77289', ['colorant'], 'oil', 0.1, 10.0, 'mineral', notes='Chất màu khoáng xanh lục lam. Phải không chứa ion cromat (Phụ lục IV/130).'),
+    v13('ing_ci_77510', 'Xanh Phổ (sắt amoni ferrocyanid)', 'Ferric ammonium ferrocyanide', 'CI 77510', ['colorant'], 'oil', 0.1, 10.0, 'mineral', notes='Chất màu khoáng xanh dương đậm. Phải không chứa ion cyanid tự do; không bền trong môi trường kiềm, không hợp xà phòng.'),
+    v13('ing_ci_77742', 'Tím mangan', 'Manganese violet', 'CI 77742', ['colorant'], 'oil', 0.1, 10.0, 'mineral', notes='Chất màu khoáng tím. Không bền trong môi trường kiềm mạnh.'),
+    v13('ing_ci_77266', 'Muội than (carbon black)', 'Carbon black', 'CI 77266', ['colorant'], 'oil', 0.1, 5.0, 'mineral', notes='Chất màu đen. Dạng nano chỉ dùng theo điều kiện Phụ lục IV/126a (tối đa 10%, không dùng dạng có thể hít).'),
+    v13('ing_ci_77163', 'Bismuth oxychlorid', 'Bismuth oxychloride', 'CI 77163', ['colorant'], 'solid', 1.0, 30.0, 'mineral', notes='Bột ánh ngọc trai, tăng độ bám. Tạo ánh ngọc trai mờ trong phấn; một số người bị ngứa.'),
+    v13('ing_ci_77480', 'Bột vàng (vàng kim loại)', 'Gold', 'CI 77480', ['colorant'], 'oil', 0.01, 1.0, 'mineral', notes='Chất màu ánh kim vàng. Dùng lượng nhỏ để tạo ánh kim.'),
+    v13('ing_ci_77400', 'Bột đồng', 'Copper powder', 'CI 77400', ['colorant'], 'oil', 0.1, 5.0, 'mineral', notes='Chất màu ánh kim đồng. Dễ xỉn màu do oxy hoá.'),
+    v13('ing_ci_77000', 'Bột nhôm', 'Aluminum powder', 'CI 77000', ['colorant'], 'oil', 0.1, 5.0, 'mineral', notes='Chất màu ánh kim bạc. Bột kim loại mịn dễ cháy khi khô; tránh hít bụi.'),
+    v13('ing_ci_75470', 'Carmin (đỏ son từ rệp son)', 'Carmine', 'CI 75470', ['colorant'], 'oil', 0.1, 5.0, 'animal', notes='Chất màu đỏ tự nhiên từ côn trùng. Nguồn gốc động vật (rệp son), không thuần chay; có thể gây dị ứng.'),
+    v13('ing_ci_75300', 'Curcumin (vàng nghệ)', 'Curcumin', 'CI 75300', ['colorant'], 'oil', 0.01, 0.5, 'plant', notes='Chất màu vàng tự nhiên. Tan trong dầu, cồn; bay màu dưới ánh sáng; nhuộm vàng da, quần áo nếu dùng nhiều.'),
+    v13('ing_ci_75120', 'Annatto (màu điều)', 'Annatto', 'CI 75120', ['colorant'], 'oil', 0.01, 1.0, 'plant', notes='Chất màu cam tự nhiên. Hạt điều nhuộm ngâm dầu cho màu cam vàng; dùng cho son, xà phòng.'),
+    v13('ing_ci_40850', 'Canthaxanthin', 'Canthaxanthin', 'CI 40850', ['colorant'], 'oil', 0.01, 0.5, 'synthetic', notes='Chất màu cam đỏ carotenoid. Tan trong dầu, nhạy oxy hoá và ánh sáng.'),
+    v13('ing_anthocyanins', 'Anthocyanin (màu từ hoa quả tím)', 'Anthocyanins', 'Anthocyanins', ['colorant'], 'water', 0.05, 1.0, 'plant', notes='Chất màu đỏ tím tự nhiên đổi màu theo pH. Đỏ ở pH thấp, tím đến xanh ở pH trung tính, kiềm; kém bền nhiệt và ánh sáng.'),
+    v13('ing_caramel', 'Caramel (màu đường thắng)', 'Caramel', 'Caramel', ['colorant'], 'water', 0.05, 2.0, 'plant', notes='Chất màu nâu. Tan nước; dùng cho dầu gội, sữa tắm màu nâu.'),
+    v13('ing_riboflavin', 'Riboflavin (vitamin B2)', 'Riboflavin', 'Riboflavin', ['colorant'], 'water', 0.001, 0.1, 'synthetic', notes='Chất màu vàng tan nước. Huỳnh quang vàng; bay màu dưới ánh sáng.'),
+    v13('ing_capsanthin_capsorubin', 'Capsanthin, capsorubin (màu ớt paprika)', 'Capsanthin/capsorubin', 'Capsanthin/Capsorubin', ['colorant'], 'oil', 0.01, 0.5, 'plant', notes='Chất màu đỏ cam tự nhiên. Tan trong dầu, nhạy ánh sáng.'),
+    v13('ing_ci_15850', 'Đỏ D&C 6, 7 (lake)', 'Red 6/7 (lake)', 'CI 15850', ['colorant'], 'oil', 0.1, 5.0, 'synthetic', notes='Chất màu đỏ (son, phấn má). Màu đỏ hồng phổ biến trong son.'),
+    v13('ing_ci_45410', 'Đỏ D&C 27, 28 (phloxine)', 'Red 27/28', 'CI 45410', ['colorant'], 'oil', 0.1, 3.0, 'synthetic', notes='Chất màu hồng đậm. Dạng axit đổi màu khi gặp da (son đổi màu).'),
+    v13('ing_ci_45380', 'Đỏ D&C 21, 22 (eosin)', 'Red 21/22 (eosin)', 'CI 45380', ['colorant'], 'oil', 0.1, 3.0, 'synthetic', notes='Chất màu hồng cam. Dạng axit đổi màu theo pH da.'),
+    v13('ing_ci_17200', 'Đỏ D&C 33', 'Red 33', 'CI 17200', ['colorant'], 'water', 0.01, 3.0, 'synthetic', notes='Chất màu đỏ mâm xôi. Tan nước; dạng lake dùng cho son.'),
+    v13('ing_ci_16035', 'Đỏ allura (FD&C Red 40)', 'Allura red', 'CI 16035', ['colorant'], 'water', 0.001, 0.5, 'synthetic', notes='Chất màu đỏ tan nước. Dạng tan nước cho sữa tắm, xà phòng; dạng lake cho son.'),
+    v13('ing_ci_15985', 'Vàng hoàng hôn (FD&C Yellow 6)', 'Sunset yellow', 'CI 15985', ['colorant'], 'water', 0.001, 0.5, 'synthetic', notes='Chất màu cam vàng. Dạng tan nước hoặc lake.'),
+    v13('ing_ci_19140', 'Tartrazin (FD&C Yellow 5)', 'Tartrazine', 'CI 19140', ['colorant'], 'water', 0.001, 0.5, 'synthetic', notes='Chất màu vàng chanh. Một số người nhạy cảm với tartrazin.'),
+    v13('ing_ci_47005', 'Vàng quinolin (D&C Yellow 10)', 'Quinoline yellow', 'CI 47005', ['colorant'], 'water', 0.001, 0.5, 'synthetic', notes='Chất màu vàng xanh. Tan nước.'),
+    v13('ing_ci_42090', 'Xanh brilliant (FD&C Blue 1)', 'Brilliant blue', 'CI 42090', ['colorant'], 'water', 0.001, 0.5, 'synthetic', notes='Chất màu xanh dương. Tan nước; dạng lake cho phấn.'),
+    v13('ing_ci_42053', 'Xanh lục nhanh (FD&C Green 3)', 'Fast green', 'CI 42053', ['colorant'], 'water', 0.001, 0.5, 'synthetic', notes='Chất màu xanh lục lam. Tan nước.'),
+    v13('ing_ci_61570', 'Xanh lục D&C 5', 'Green 5', 'CI 61570', ['colorant'], 'water', 0.001, 0.5, 'synthetic', notes='Chất màu xanh lục. Tan nước, bền kiềm; hợp xà phòng.'),
+    v13('ing_ci_60725', 'Tím D&C 2', 'Violet 2', 'CI 60725', ['colorant'], 'oil', 0.001, 0.5, 'synthetic', notes='Chất màu tím tan dầu. Tan dầu; dùng cho dầu tắm, son dưỡng màu tím.'),
+    v13('ing_ci_74160', 'Xanh phthalocyanine (pigment blue 15)', 'Phthalocyanine blue', 'CI 74160', ['colorant'], 'oil', 0.01, 3.0, 'synthetic', notes='Chất màu xanh dương bền. Bền ánh sáng, kiềm; hợp xà phòng.'),
+    v13('ing_ci_74260', 'Xanh lục phthalocyanine (pigment green 7)', 'Phthalocyanine green', 'CI 74260', ['colorant'], 'oil', 0.01, 3.0, 'synthetic', notes='Chất màu xanh lục bền. Không dùng cho sản phẩm vùng mắt (Phụ lục IV/107).'),
+    v13('ing_ci_73360', 'Đỏ D&C 30 (thioindigo)', 'Red 30', 'CI 73360', ['colorant'], 'oil', 0.01, 3.0, 'synthetic', notes='Chất màu hồng đỏ bền. Bền kiềm; hợp xà phòng, son.'),
+    v13('ing_ci_12085', 'Đỏ D&C 36', 'Red 36', 'CI 12085', ['colorant'], 'oil', 0.01, 3.0, 'synthetic', notes='Chất màu đỏ cam. Phụ lục IV/9: tối đa 3% trong sản phẩm.'),
+    v13('ing_ci_15630', 'Đỏ D&C 8, 9 (lithol red)', 'Lithol red', 'CI 15630', ['colorant'], 'oil', 0.01, 3.0, 'synthetic', notes='Chất màu đỏ cam. Phụ lục IV/25: tối đa 3% trong sản phẩm.'),
+    v13('ing_ci_45350', 'Uranin (fluorescein natri)', 'Uranine', 'CI 45350', ['colorant'], 'water', 0.001, 0.5, 'synthetic', notes='Chất màu vàng huỳnh quang. Phụ lục IV/74: tối đa 6% trong sản phẩm.'),
+    v13('ing_ci_74100', 'Xanh phthalocyanine không kim loại', 'Metal-free phthalocyanine blue', 'CI 74100', ['colorant'], 'oil', 0.01, 1.0, 'synthetic', notes='Chất màu xanh dương. Phụ lục IV/104: chỉ dùng cho sản phẩm rửa trôi.'),
+]
+for _i, _s in zip(V44, [['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv'], ['src_cosing', 'src_eu_annex_iv']]):
+    _i['source_ids'] = _s
+ingredients += V44
+ING.update({i["id"]: i for i in V44})
+warnings += [
+    w("wrn_i_ci_75470", "ingredient", "ing_ci_75470", "warning", "allergy",
+      "Carmin: nguồn gốc côn trùng (không thuần chay); có thể gây dị ứng, kể cả phản ứng nặng ở người nhạy cảm.",
+      ['src_eu_annex_iv']),
+    w("wrn_i_ci_77288", "ingredient", "ing_ci_77288", "info", "legal",
+      "Oxit crom xanh: chỉ dùng loại không chứa ion cromat (Phụ lục IV/129).",
+      ['src_eu_annex_iv']),
+    w("wrn_i_ci_77289", "ingredient", "ing_ci_77289", "info", "legal",
+      "Hydroxit crom xanh: chỉ dùng loại không chứa ion cromat (Phụ lục IV/130).",
+      ['src_eu_annex_iv']),
+    w("wrn_i_ci_77510", "ingredient", "ing_ci_77510", "info", "legal",
+      "Xanh Phổ: chỉ dùng loại không chứa ion cyanid tự do (Phụ lục IV/138); không dùng trong xà phòng vì kiềm làm hỏng màu.",
+      ['src_eu_annex_iv']),
+    w("wrn_i_ci_77266", "ingredient", "ing_ci_77266", "warning", "legal",
+      "Muội than: dạng nano chỉ dùng tối đa 10% và không dùng trong sản phẩm có thể hít vào phổi (Phụ lục IV/126a); cần độ tinh khiết trên 97%.",
+      ['src_eu_annex_iv']),
+    w("wrn_i_ci_77000", "ingredient", "ing_ci_77000", "warning", "handling",
+      "Bột nhôm: bụi kim loại mịn dễ cháy, tránh hít; đậy kín, xa nguồn lửa.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_ci_74260", "ingredient", "ing_ci_74260", "warning", "legal",
+      "Xanh lục phthalocyanine (CI 74260): không dùng cho sản phẩm vùng mắt (Phụ lục IV/107).",
+      ['src_eu_annex_iv']),
+    w("wrn_i_ci_74100", "ingredient", "ing_ci_74100", "warning", "legal",
+      "CI 74100: chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/104).",
+      ['src_eu_annex_iv']),
+    w("wrn_i_ci_12085", "ingredient", "ing_ci_12085", "warning", "legal",
+      "CI 12085: tối đa 3% trong sản phẩm (Phụ lục IV/9).",
+      ['src_eu_annex_iv']),
+    w("wrn_i_ci_15630", "ingredient", "ing_ci_15630", "warning", "legal",
+      "CI 15630: tối đa 3% trong sản phẩm (Phụ lục IV/25).",
+      ['src_eu_annex_iv']),
+    w("wrn_i_ci_45350", "ingredient", "ing_ci_45350", "info", "legal",
+      "Uranin (CI 45350): tối đa 6% trong sản phẩm (Phụ lục IV/74).",
+      ['src_eu_annex_iv']),
+    w("wrn_i_ci_19140", "ingredient", "ing_ci_19140", "info", "allergy",
+      "Tartrazin: một số người nhạy cảm (mẩn ngứa); ghi rõ trên nhãn.",
+      ['src_opencosmetic_editorial']),
+]
+
 
 
 
@@ -4241,6 +4327,15 @@ for jur, src, pre, src3, pre3 in (("EU", "src_eu_annex_v", "Annex V", "src_eu_an
         _lim("lim_magnesium_peroxide" + sfx, "ing_magnesium_peroxide", jur, r3("12"), "all", 12.0, src3, "as_acid", 0.604, cond=_h2o2, note=note),
         _lim("lim_liquidambar_orientalis_resin_extract" + sfx, "ing_liquidambar_orientalis_resin_extract", jur, r3("180"), "all", 0.6, src3, note=note),
     ]
+# v4.4: chất màu (Phụ lục IV EU). Mức tối đa: CI 12085 (IV/9) 3%, CI 15630 (IV/25) 3%, CI 45350 (IV/74) 6%. Chưa đối chiếu ASEAN Annex IV nên chỉ ghi EU.
+sources.append({"id": "src_eu_annex_iv", "title": "Regulation (EC) No 1223/2009, Annex IV – list of colorants allowed in cosmetic products",
+                "publisher": "EUR-Lex", "url": "https://eur-lex.europa.eu/eli/reg/2009/1223/oj", "type": "regulation", "accessed": "2026-12-16",
+                "note": "Chỉ chất màu có trong Phụ lục IV mới được dùng; đối chiếu điều kiện dùng (vùng mắt, niêm mạc, rửa trôi) và tiêu chuẩn tinh khiết."})
+regulatory_limits += [
+    _lim("lim_ci_12085", "ing_ci_12085", "EU", "Annex IV/9", "all", 3.0, "src_eu_annex_iv"),
+    _lim("lim_ci_15630", "ing_ci_15630", "EU", "Annex IV/25", "all", 3.0, "src_eu_annex_iv"),
+    _lim("lim_ci_45350", "ing_ci_45350", "EU", "Annex IV/74", "all", 6.0, "src_eu_annex_iv"),
+]
 CHECKED_JURISDICTIONS = ("EU", "ASEAN")
 
 ORIGIN = {"ing_beeswax": "animal", "ing_aqua": "mineral", "ing_citric_acid": "fermented",
@@ -4281,6 +4376,7 @@ ORIGIN.update({i['id']: i.pop('_origin') for i in V40})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V41})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V42})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V43})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V44})
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"

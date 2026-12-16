@@ -18,6 +18,7 @@ export const ING_FUNCTION: Record<string, string> = {
   conditioning: 'Dưỡng (tóc, da)',
   wax: 'Sáp',
   butter: 'Bơ thực vật',
+  colorant: 'Tạo màu',
 }
 export const ING_PHASE: Record<string, string> = {
   water: 'Pha nước',

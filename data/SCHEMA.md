@@ -29,7 +29,7 @@ Trong JSON, `phases`, `items` và `steps` được lồng trong recipe cho dễ 
 | inci_name | string | Tên INCI chuẩn, đối chiếu với CosIng |
 | is_blend | bool | `true` nếu là hỗn hợp thương mại (vd. BTMS-50) |
 | inci_components | string[] | Các INCI thành phần, dùng để ghi nhãn |
-| functions | enum[] | solvent, humectant, thickener, emollient, butter, wax, antioxidant, emulsifier, co_emulsifier, conditioning, preservative, preservative_booster, ph_adjuster, active, surfactant, exfoliant, fragrance, botanical_extract |
+| functions | enum[] | solvent, humectant, thickener, emollient, butter, wax, antioxidant, emulsifier, co_emulsifier, conditioning, preservative, preservative_booster, ph_adjuster, active, surfactant, exfoliant, fragrance, botanical_extract, colorant |
 | phase_hint | enum | water, oil, cool_down, solid |
 | typical_use_pct | {min,max} \| null | Khoảng dùng thông thường (không phải giới hạn pháp lý) |
 | allergens | string[] | vd. `tree_nut`, `linalool` |

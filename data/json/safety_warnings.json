@@ -6808,5 +6808,209 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_75470",
+    "scope": "ingredient",
+    "target_id": "ing_ci_75470",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Carmin: nguồn gốc côn trùng (không thuần chay); có thể gây dị ứng, kể cả phản ứng nặng ở người nhạy cảm.",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_77288",
+    "scope": "ingredient",
+    "target_id": "ing_ci_77288",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Oxit crom xanh: chỉ dùng loại không chứa ion cromat (Phụ lục IV/129).",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_77289",
+    "scope": "ingredient",
+    "target_id": "ing_ci_77289",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Hydroxit crom xanh: chỉ dùng loại không chứa ion cromat (Phụ lục IV/130).",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_77510",
+    "scope": "ingredient",
+    "target_id": "ing_ci_77510",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Xanh Phổ: chỉ dùng loại không chứa ion cyanid tự do (Phụ lục IV/138); không dùng trong xà phòng vì kiềm làm hỏng màu.",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_77266",
+    "scope": "ingredient",
+    "target_id": "ing_ci_77266",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Muội than: dạng nano chỉ dùng tối đa 10% và không dùng trong sản phẩm có thể hít vào phổi (Phụ lục IV/126a); cần độ tinh khiết trên 97%.",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_77000",
+    "scope": "ingredient",
+    "target_id": "ing_ci_77000",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Bột nhôm: bụi kim loại mịn dễ cháy, tránh hít; đậy kín, xa nguồn lửa.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_74260",
+    "scope": "ingredient",
+    "target_id": "ing_ci_74260",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Xanh lục phthalocyanine (CI 74260): không dùng cho sản phẩm vùng mắt (Phụ lục IV/107).",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_74100",
+    "scope": "ingredient",
+    "target_id": "ing_ci_74100",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "CI 74100: chỉ dùng cho sản phẩm rửa trôi (Phụ lục IV/104).",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_12085",
+    "scope": "ingredient",
+    "target_id": "ing_ci_12085",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "CI 12085: tối đa 3% trong sản phẩm (Phụ lục IV/9).",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_15630",
+    "scope": "ingredient",
+    "target_id": "ing_ci_15630",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "CI 15630: tối đa 3% trong sản phẩm (Phụ lục IV/25).",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_45350",
+    "scope": "ingredient",
+    "target_id": "ing_ci_45350",
+    "severity": "info",
+    "category": "legal",
+    "text_vi": "Uranin (CI 45350): tối đa 6% trong sản phẩm (Phụ lục IV/74).",
+    "source_ids": [
+      "src_eu_annex_iv"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ci_19140",
+    "scope": "ingredient",
+    "target_id": "ing_ci_19140",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "Tartrazin: một số người nhạy cảm (mẩn ngứa); ghi rõ trên nhãn.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]

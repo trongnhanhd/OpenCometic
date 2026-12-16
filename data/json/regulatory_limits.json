@@ -9722,5 +9722,44 @@
     "conditions": null,
     "source_id": "src_asean_annex_vi",
     "note": "Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt."
+  },
+  {
+    "id": "lim_ci_12085",
+    "ingredient_id": "ing_ci_12085",
+    "jurisdiction": "EU",
+    "ref": "Annex IV/9",
+    "product_type": "all",
+    "max_pct": 3.0,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": null,
+    "source_id": "src_eu_annex_iv",
+    "note": null
+  },
+  {
+    "id": "lim_ci_15630",
+    "ingredient_id": "ing_ci_15630",
+    "jurisdiction": "EU",
+    "ref": "Annex IV/25",
+    "product_type": "all",
+    "max_pct": 3.0,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": null,
+    "source_id": "src_eu_annex_iv",
+    "note": null
+  },
+  {
+    "id": "lim_ci_45350",
+    "ingredient_id": "ing_ci_45350",
+    "jurisdiction": "EU",
+    "ref": "Annex IV/74",
+    "product_type": "all",
+    "max_pct": 6.0,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": null,
+    "source_id": "src_eu_annex_iv",
+    "note": null
   }
 ]

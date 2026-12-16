@@ -747,3 +747,6 @@ lim_barium_sulfide_asean,ing_barium_sulfide,ASEAN,Annex III,all,6.0,as_acid,0.18
 lim_calcium_peroxide_asean,ing_calcium_peroxide,ASEAN,Annex III,all,12.0,as_acid,0.472,"Tính theo H2O2 giải phóng. Tóc 12%; da 4%; móng 2%; răng miệng 0,1%.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
 lim_magnesium_peroxide_asean,ing_magnesium_peroxide,ASEAN,Annex III,all,12.0,as_acid,0.604,"Tính theo H2O2 giải phóng. Tóc 12%; da 4%; móng 2%; răng miệng 0,1%.",src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
 lim_liquidambar_orientalis_resin_extract_asean,ing_liquidambar_orientalis_resin_extract,ASEAN,Annex III,all,0.6,as_is,1.0,,src_asean_annex_vi,Theo ACD (cùng mức với EU cho chất này); kiểm tra bản sửa đổi mới nhất của ASEAN trước khi duyệt.
+lim_ci_12085,ing_ci_12085,EU,Annex IV/9,all,3.0,as_is,1.0,,src_eu_annex_iv,
+lim_ci_15630,ing_ci_15630,EU,Annex IV/25,all,3.0,as_is,1.0,,src_eu_annex_iv,
+lim_ci_45350,ing_ci_45350,EU,Annex IV/74,all,6.0,as_is,1.0,,src_eu_annex_iv,
