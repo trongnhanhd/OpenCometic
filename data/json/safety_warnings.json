@@ -4079,5 +4079,545 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_almondamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_almondamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Almondamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_apricotamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_apricotamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Apricotamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_avocadamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_avocadamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Avocadamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_babassuamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_babassuamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Babassuamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_behenamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_behenamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Behenamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_capramide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_capramide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Capramide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cornamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_cornamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Cornamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cornamide_cocamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_cornamide_cocamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Cornamide/Cocamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hydrogenated_tallowamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_hydrogenated_tallowamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Hydrogenated Tallowamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_isostearamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_isostearamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Isostearamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_lanolinamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_lanolinamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Lanolinamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_lauramide_myristamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_lauramide_myristamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Lauramide/Myristamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_lecithinamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_lecithinamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Lecithinamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_minkamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_minkamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Minkamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_palm_kernelamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_palm_kernelamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Palm Kernelamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_palmamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_palmamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Palmamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_palmitamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_palmitamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Palmitamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ricebranamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_ricebranamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Ricebranamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ricinoleamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_ricinoleamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Ricinoleamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sesamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_sesamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Sesamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_stearamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_stearamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Stearamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tallamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_tallamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Tallamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tallowamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_tallowamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Tallowamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_wheat_germamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_wheat_germamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Wheat Germamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_undecylenamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_undecylenamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Undecylenamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_avocadamide_dipa",
+    "scope": "ingredient",
+    "target_id": "ing_avocadamide_dipa",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Avocadamide DIPA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_oleamide_dipa",
+    "scope": "ingredient",
+    "target_id": "ing_oleamide_dipa",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Oleamide DIPA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sesamide_dipa",
+    "scope": "ingredient",
+    "target_id": "ing_sesamide_dipa",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Sesamide DIPA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_lactamide_dea",
+    "scope": "ingredient",
+    "target_id": "ing_lactamide_dea",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Lactamide DEA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_myristamide_dipa",
+    "scope": "ingredient",
+    "target_id": "ing_myristamide_dipa",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Myristamide DIPA: dialkanolamit; không phối với chất tạo nitrosamin (nitrit, bronopol, chất giải phóng formaldehyde); amin bậc hai tối đa 0,5%, nitrosamin tối đa 50 µg/kg. Nên ưu tiên amit MEA.",
+    "source_ids": [
+      "src_eu_annex_iii",
+      "src_asean_annex_vi"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]

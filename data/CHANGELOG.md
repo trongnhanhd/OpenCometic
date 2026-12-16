@@ -57,6 +57,10 @@
 - `catalog/inci_catalog.csv`: thêm 15 chất phổ biến tiếp theo (Open Beauty Facts), thứ hạng 2758–2772; tổng 2772 (1756 popular).
 - `catalog/catalog_guides.csv`: thêm 71 hướng dẫn (tổng 1998): muối kẽm tan theo Phụ lục III/24 (sửa đổi (EU) 2026/909, tối đa 1% tính theo Zn), kẽm phenolsulfonat (III/25), nhôm zirconi chống mồ hôi (III/50), flo amin cho răng miệng, amoniac (III/4), amit DEA/DIPA, chiết xuất và nước cất thông/bách/linh sam (chỉ số peroxide dưới 10 mmol/L), cùng chiết xuất, nước cất thực vật và chất phổ biến còn lại. Bỏ qua chất có tên trong Phụ lục II (borat, zirconi dioxit, copolymer styrene/acrylat natri), hương liệu, chất màu, thuốc nhuộm tóc.
 
+## v2.30.0 – 2026-12-16
+- Thư viện nguyên liệu: thêm 158 nguyên liệu, tổng 1853 — toàn bộ phần còn lại của nhóm có amin trong danh mục: muối TEA/TIPA (sulfat, acyl amino axit, acyl protein, xà phòng, phosphat, polymer), amin bậc ba và muối amin dưỡng tóc, 30 amit DEA/DIPA, chất có nhóm MEA/MIPA/AMP (amit, sulfat, carboxylat, protein acyl hoá, polymer giữ nếp), ceramide tổng hợp cetyl-PG hydroxyethyl decanamide.
+- Thêm 174 giới hạn pháp lý (Phụ lục III/62, sản phẩm lưu trên da 2,5%, EU và ASEAN) cho 87 chất và 30 cảnh báo nitrosamin cho amit DEA/DIPA, quản trị viên đã duyệt trong migration. Danh mục còn 233 hướng dẫn biên tập riêng. Migration `20261222600000_ingredient_library_v50.sql`.
+
 ## v2.29.0 – 2026-12-16
 - Thư viện nguyên liệu: thêm 47 nguyên liệu có nhóm amin hoặc silicone PEG, tổng 1695. Gồm 20 muối TEA/TIPA (sulfat, acyl amino axit, sarcosinat, xà phòng, stearat, TEA-carbomer, triisopropanolamine), TEA-sorbat, TEA-undecylenat, 8 amit DEA/DIPA, 2 amit MEA, 5 muối MEA/MIPA, MEA-benzoat, MEA-undecylenat, isopropanolamine, 2 amin bậc ba dưỡng tóc, ceramide tổng hợp cetyl-PG hydroxyethyl palmitamide và 4 silicone PEG.
 - Thêm 54 giới hạn pháp lý (Phụ lục III/62 sản phẩm lưu trên da 2,5%; Phụ lục V cho muối bảo quản) và 19 cảnh báo về nitrosamin và giới hạn, quản trị viên đã duyệt trong migration. Danh mục còn 391 hướng dẫn biên tập riêng. Migration `20261222500000_ingredient_library_v49.sql`.
