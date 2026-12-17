@@ -12114,5 +12114,56 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_populus_nigra_bud_extract",
+    "scope": "ingredient",
+    "target_id": "ing_populus_nigra_bud_extract",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Nhựa chồi dương đen là nguồn gốc của keo ong; người dị ứng keo ong hoặc balsam Peru có thể phản ứng chéo. Thử trên vùng da nhỏ.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_galium_odoratum_extract",
+    "scope": "ingredient",
+    "target_id": "ing_galium_odoratum_extract",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "Cỏ woodruff chứa coumarin, chất gây dị ứng hương liệu phải ghi nhãn tại EU khi vượt ngưỡng (0,001% lưu trên da, 0,01% rửa trôi).",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tropaeolum_majus_extract",
+    "scope": "ingredient",
+    "target_id": "ing_tropaeolum_majus_extract",
+    "severity": "info",
+    "category": "dosage",
+    "text_vi": "Sen cạn chứa benzyl isothiocyanat có thể gây kích ứng ở nồng độ cao; giữ liều thấp trên da nhạy cảm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
