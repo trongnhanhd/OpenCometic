@@ -115442,5 +115442,1721 @@
     "status": "approved",
     "origin": "plant",
     "is_vegan": true
+  },
+  {
+    "id": "ing_asparagus_racemosus_root_extract",
+    "name_vi": "Shatavari (thiên môn chùm)",
+    "name_en": "Asparagus Racemosus Root Extract",
+    "inci_name": "Asparagus Racemosus Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Asparagus Racemosus Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu Ayurveda dưỡng ẩm, làm dịu. Rễ shatavari, một trong những vị bổ âm chính của Ayurveda. Giàu saponin và polysaccharide nên cho cảm giác mềm mượt; hợp với kem dưỡng da khô.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sida_cordifolia_extract",
+    "name_vi": "Bala (ké hoa vàng)",
+    "name_en": "Sida Cordifolia Extract",
+    "inci_name": "Sida Cordifolia Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Sida Cordifolia Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu Ayurveda làm dịu, phục hồi. Toàn cây bala, dùng trong dầu xoa bóp Ayurveda. Lưu ý cây chứa ephedrine tự nhiên nên nhiều nước hạn chế dùng đường uống; bôi ngoài da thì không có cảnh báo tương tự.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_picrorhiza_kurroa_root_extract",
+    "name_vi": "Katuki (hoàng liên Himalaya)",
+    "name_en": "Picrorhiza Kurroa Root Extract",
+    "inci_name": "Picrorhiza Kurroa Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Picrorhiza Kurroa Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu Ayurveda kháng viêm, chống oxy hoá. Rễ katuki, chứa picroside. Dùng cho sản phẩm làm dịu da viêm; cây thuộc diện bị đe doạ nên hãy chọn nguồn trồng có chứng nhận.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_holarrhena_antidysenterica_bark_extract",
+    "name_vi": "Kutaja (mức hoa trắng)",
+    "name_en": "Holarrhena Antidysenterica Bark Extract",
+    "inci_name": "Holarrhena Antidysenterica Bark Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Holarrhena Antidysenterica Bark Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu kháng khuẩn, làm se. Vỏ cây mức hoa trắng, chứa conessine. Dùng cho sản phẩm da dầu và da mụn ở mức thấp.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_operculina_turpethum_root_extract",
+    "name_vi": "Trivrit (bìm tía)",
+    "name_en": "Operculina Turpethum Root Extract",
+    "inci_name": "Operculina Turpethum Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Operculina Turpethum Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu Ayurveda thanh lọc. Rễ trivrit, trong Ayurveda là vị tẩy nhẹ. Dùng ngoài da cho sản phẩm làm sạch sâu, ở mức thấp.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cissus_quadrangularis_stem_extract",
+    "name_vi": "Hadjod (hồ đằng bốn cạnh)",
+    "name_en": "Cissus Quadrangularis Stem Extract",
+    "inci_name": "Cissus Quadrangularis Stem Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Cissus Quadrangularis Stem Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu hỗ trợ phục hồi mô. Thân hồ đằng bốn cạnh, Ayurveda dùng cho xương khớp. Trong mỹ phẩm dùng cho kem xoa bóp và sản phẩm làm dịu.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_gymnema_sylvestre_leaf_extract",
+    "name_vi": "Gymnema (dây thìa canh)",
+    "name_en": "Gymnema Sylvestre Leaf Extract",
+    "inci_name": "Gymnema Sylvestre Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Gymnema Sylvestre Leaf Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu chống oxy hoá, làm se. Lá dây thìa canh, giàu axit gymnemic và tanin. Trong mỹ phẩm dùng cho sản phẩm da dầu.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_salacia_reticulata_extract",
+    "name_vi": "Salacia (chi chùm bao)",
+    "name_en": "Salacia Reticulata Extract",
+    "inci_name": "Salacia Reticulata Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Salacia Reticulata Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu chống oxy hoá. Chiết xuất rễ và thân salacia, giàu polyphenol. Dùng cho sản phẩm chống oxy hoá và làm dịu.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_coleus_forskohlii_root_extract",
+    "name_vi": "Coleus (húng chanh Ấn Độ)",
+    "name_en": "Coleus Forskohlii Root Extract",
+    "inci_name": "Coleus Forskohlii Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Coleus Forskohlii Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu chứa forskolin. Rễ coleus, nguồn forskolin. Trong mỹ phẩm dùng cho sản phẩm săn chắc; hiệu quả làm thon gọn chưa có bằng chứng vững.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_terminalia_arjuna_bark_extract",
+    "name_vi": "Arjuna (chiêu liêu arjuna)",
+    "name_en": "Terminalia Arjuna Bark Extract",
+    "inci_name": "Terminalia Arjuna Bark Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Terminalia Arjuna Bark Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu giàu tanin, làm se và chống oxy hoá. Vỏ cây arjuna, rất giàu tanin và axit arjunolic. Dùng cho toner se khít và sản phẩm chống oxy hoá; dịch chiết cho màu nâu.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_saraca_indica_bark_extract",
+    "name_vi": "Ashoka (vô ưu)",
+    "name_en": "Saraca Indica Bark Extract",
+    "inci_name": "Saraca Indica Bark Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Saraca Indica Bark Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu làm se, chống oxy hoá. Vỏ cây vô ưu, Ayurveda dùng cho sức khoẻ phụ nữ. Chứa tanin và flavonoid; dùng cho sản phẩm làm se.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_symplocos_racemosa_bark_extract",
+    "name_vi": "Lodhra (dung)",
+    "name_en": "Symplocos Racemosa Bark Extract",
+    "inci_name": "Symplocos Racemosa Bark Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Symplocos Racemosa Bark Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu làm se, làm sáng da. Vỏ cây lodhra, vị thuốc Ayurveda quen dùng cho da. Giàu tanin nên làm se lỗ chân lông.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_berberis_aristata_root_extract",
+    "name_vi": "Daruharidra (hoàng liên gai)",
+    "name_en": "Berberis Aristata Root Extract",
+    "inci_name": "Berberis Aristata Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Berberis Aristata Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu kháng khuẩn giàu berberin. Rễ hoàng liên gai Ấn Độ, nguồn berberin. Dịch chiết nhuộm vàng; dùng cho sản phẩm da mụn.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_bauhinia_variegata_bark_extract",
+    "name_vi": "Kanchanar (móng bò sọc)",
+    "name_en": "Bauhinia Variegata Bark Extract",
+    "inci_name": "Bauhinia Variegata Bark Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Bauhinia Variegata Bark Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu làm se, kháng viêm. Vỏ cây móng bò sọc. Chứa tanin và flavonoid; dùng cho sản phẩm làm se và làm dịu.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ficus_benghalensis_bark_extract",
+    "name_vi": "Vỏ cây đa búp đỏ",
+    "name_en": "Ficus Benghalensis Bark Extract",
+    "inci_name": "Ficus Benghalensis Bark Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Ficus Benghalensis Bark Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu làm se, se khít lỗ chân lông. Vỏ cây đa, giàu tanin. Trong Ayurveda dùng cho da dầu và tóc; dịch chiết cho màu nâu nhạt.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ficus_religiosa_bark_extract",
+    "name_vi": "Vỏ cây bồ đề",
+    "name_en": "Ficus Religiosa Bark Extract",
+    "inci_name": "Ficus Religiosa Bark Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Ficus Religiosa Bark Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu làm se, kháng khuẩn. Vỏ cây bồ đề, dùng như vỏ đa trong Ayurveda. Giàu tanin nên làm se nhẹ.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_woodfordia_fruticosa_flower_extract",
+    "name_vi": "Dhataki (sâm đại hành Ấn)",
+    "name_en": "Woodfordia Fruticosa Flower Extract",
+    "inci_name": "Woodfordia Fruticosa Flower Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Woodfordia Fruticosa Flower Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất hoa giàu tanin. Hoa dhataki, trong Ayurveda dùng để lên men các chế phẩm asava. Giàu tanin và anthocyanin, cho màu đỏ nhạt.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sphaeranthus_indicus_flower_extract",
+    "name_vi": "Gorakhmundi (cúc cầu Ấn Độ)",
+    "name_en": "Sphaeranthus Indicus Flower Extract",
+    "inci_name": "Sphaeranthus Indicus Flower Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Sphaeranthus Indicus Flower Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất hoa kháng viêm. Hoa gorakhmundi, Ayurveda dùng cho bệnh ngoài da. Dịch chiết dùng cho sản phẩm làm dịu da ngứa.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_justicia_adhatoda_leaf_extract",
+    "name_vi": "Vasaka (xuân tiết)",
+    "name_en": "Justicia Adhatoda Leaf Extract",
+    "inci_name": "Justicia Adhatoda Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Justicia Adhatoda Leaf Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu kháng viêm, làm dịu. Lá vasaka, chứa vasicine. Dùng cho sản phẩm làm dịu da và chăm sóc da đầu.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_vitex_negundo_leaf_extract",
+    "name_vi": "Ngũ trảo (mẫu kinh)",
+    "name_en": "Vitex Negundo Leaf Extract",
+    "inci_name": "Vitex Negundo Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Vitex Negundo Leaf Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu kháng viêm, giảm ngứa. Lá ngũ trảo, thuốc nam và Ayurveda đều dùng để xông và tắm cho da ngứa. Dịch chiết hợp với sữa tắm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ocimum_tenuiflorum_leaf_extract",
+    "name_vi": "Hương nhu tía (tulsi)",
+    "name_en": "Ocimum Tenuiflorum Leaf Extract",
+    "inci_name": "Ocimum Tenuiflorum Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Ocimum Tenuiflorum Leaf Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu kháng khuẩn, chống oxy hoá. Lá tulsi, vị thuốc thiêng của Ayurveda. Chứa eugenol nên có mùi đinh hương nhẹ và là chất gây dị ứng phải khai báo khi vượt ngưỡng.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cinnamomum_tamala_leaf_extract",
+    "name_vi": "Lá quế Ấn Độ (tejpat)",
+    "name_en": "Cinnamomum Tamala Leaf Extract",
+    "inci_name": "Cinnamomum Tamala Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Cinnamomum Tamala Leaf Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu ấm, kháng khuẩn. Lá quế Ấn Độ. Chứa eugenol và cinnamaldehyde, đều là chất gây dị ứng phải khai báo; dùng mức thấp.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_piper_cubeba_fruit_extract",
+    "name_vi": "Tiêu thất (cubeb)",
+    "name_en": "Piper Cubeba Fruit Extract",
+    "inci_name": "Piper Cubeba Fruit Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Piper Cubeba Fruit Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu kháng khuẩn, tạo hương. Quả tiêu thất. Chứa tinh dầu cay nhẹ; dùng mức thấp cho sản phẩm da đầu và hương ấm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_piper_retrofractum_fruit_extract",
+    "name_vi": "Tiêu lốt (tất bạt)",
+    "name_en": "Piper Retrofractum Fruit Extract",
+    "inci_name": "Piper Retrofractum Fruit Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Piper Retrofractum Fruit Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu ấm, kích thích tuần hoàn. Quả tiêu lốt, chứa piperine. Dùng cho dầu xoa bóp ở mức thấp vì gây nóng rát nếu quá liều.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_plantago_ovata_seed_extract",
+    "name_vi": "Hạt mã đề Ấn (isabgol)",
+    "name_en": "Plantago Ovata Seed Extract",
+    "inci_name": "Plantago Ovata Seed Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Plantago Ovata Seed Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất hạt tạo nhầy, dưỡng ẩm. Hạt isabgol, tạo chất nhầy rất mạnh khi gặp nước. Dùng cho mặt nạ và gel dưỡng ẩm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sesbania_grandiflora_leaf_extract",
+    "name_vi": "Lá so đũa",
+    "name_en": "Sesbania Grandiflora Leaf Extract",
+    "inci_name": "Sesbania Grandiflora Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Sesbania Grandiflora Leaf Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu làm dịu, chống oxy hoá. Lá so đũa, vừa là rau ăn vừa là thuốc nam. Dịch chiết dùng cho sản phẩm làm dịu da.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_feronia_limonia_fruit_extract",
+    "name_vi": "Quả cần thăng",
+    "name_en": "Feronia Limonia Fruit Extract",
+    "inci_name": "Feronia Limonia Fruit Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Feronia Limonia Fruit Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất quả giàu axit hữu cơ. Quả cần thăng, Ayurveda dùng cho tiêu hoá và da. Chứa axit hữu cơ nên hơi hạ pH công thức.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_elettaria_cardamomum_seed_extract",
+    "name_vi": "Chiết xuất hạt bạch đậu khấu",
+    "name_en": "Elettaria Cardamomum Seed Extract",
+    "inci_name": "Elettaria Cardamomum Seed Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Elettaria Cardamomum Seed Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất hạt kháng khuẩn, tạo hương. Hạt bạch đậu khấu dạng chiết xuất, dịu hơn tinh dầu. Dùng cho sản phẩm hương ấm và nước súc miệng.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_aquilaria_agallocha_wood_extract",
+    "name_vi": "Trầm hương (chiết xuất gỗ)",
+    "name_en": "Aquilaria Agallocha Wood Extract",
+    "inci_name": "Aquilaria Agallocha Wood Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Aquilaria Agallocha Wood Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất gỗ quý, tạo hương. Chiết xuất gỗ trầm. Loài này nằm trong phụ lục CITES nên phải mua từ nguồn trồng có giấy tờ.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cyperus_scariosus_root_extract",
+    "name_vi": "Nagarmotha (hương phụ Ấn)",
+    "name_en": "Cyperus Scariosus Root Extract",
+    "inci_name": "Cyperus Scariosus Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Cyperus Scariosus Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu tạo hương gỗ đất. Rễ nagarmotha, họ hàng với hương phụ. Mùi gỗ đất đặc trưng, dùng trong nước hoa Ấn Độ.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cyperus_esculentus_root_extract",
+    "name_vi": "Củ gấu dầu (tiger nut)",
+    "name_en": "Cyperus Esculentus Root Extract",
+    "inci_name": "Cyperus Esculentus Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Cyperus Esculentus Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất củ dưỡng ẩm. Củ gấu dầu, giàu tinh bột và dầu. Dùng cho sản phẩm dưỡng ẩm và tẩy tế bào chết nhẹ.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_nardostachys_jatamansi_root_extract",
+    "name_vi": "Cam tùng (jatamansi)",
+    "name_en": "Nardostachys Jatamansi Root Extract",
+    "inci_name": "Nardostachys Jatamansi Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Nardostachys Jatamansi Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu an thần, tạo hương. Rễ cam tùng, hương đất ấm, Ayurveda dùng cho giấc ngủ. Loài bị đe doạ và nằm trong CITES, nên chọn nguồn trồng.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_valeriana_wallichii_root_extract",
+    "name_vi": "Nữ lang Himalaya",
+    "name_en": "Valeriana Wallichii Root Extract",
+    "inci_name": "Valeriana Wallichii Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Valeriana Wallichii Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu an thần, tạo hương. Rễ nữ lang Himalaya (tagara). Mùi nồng đặc trưng; dùng mức thấp cho sản phẩm thư giãn.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_vetiveria_zizanoides_root_extract",
+    "name_vi": "Chiết xuất rễ cỏ hương bài",
+    "name_en": "Vetiveria Zizanoides Root Extract",
+    "inci_name": "Vetiveria Zizanoides Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Vetiveria Zizanoides Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất rễ làm dịu, tạo hương. Rễ cỏ hương bài dạng chiết xuất, dịu hơn tinh dầu. Dùng cho sản phẩm làm mát và hương gỗ.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_rubia_tinctorum_root_extract",
+    "name_vi": "Thiến thảo châu Âu",
+    "name_en": "Rubia Tinctorum Root Extract",
+    "inci_name": "Rubia Tinctorum Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Rubia Tinctorum Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất rễ tạo màu đỏ. Rễ thiến thảo châu Âu, nguồn alizarin. Dùng làm chất tạo màu tự nhiên; lưu ý một số anthraquinon trong rễ bị nghi gây đột biến nên không dùng cho sản phẩm lưu lại lâu trên da.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acacia_catechu_gum",
+    "name_vi": "Gôm cánh kiến (keo cao)",
+    "name_en": "Acacia Catechu Gum",
+    "inci_name": "Acacia Catechu Gum",
+    "is_blend": false,
+    "inci_components": [
+      "Acacia Catechu Gum"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Gôm tạo màng, làm se. Gôm từ cây keo cao. Tạo màng mỏng và làm se; dùng cho mặt nạ lột nhẹ và sản phẩm se khít.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acacia_catechu_wood_extract",
+    "name_vi": "Cao gỗ keo cao (catechu)",
+    "name_en": "Acacia Catechu Wood Extract",
+    "inci_name": "Acacia Catechu Wood Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Acacia Catechu Wood Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất gỗ giàu catechin. Cao gỗ keo cao, rất giàu catechin và tanin. Dùng cho sản phẩm chống oxy hoá và làm se; cho màu nâu đỏ.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_mimosa_pudica_extract",
+    "name_vi": "Cây trinh nữ (xấu hổ)",
+    "name_en": "Mimosa Pudica Extract",
+    "inci_name": "Mimosa Pudica Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Mimosa Pudica Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dược liệu làm dịu, làm se. Toàn cây trinh nữ, thuốc nam dùng cho mất ngủ và ngoài da. Dịch chiết có tanin nên làm se nhẹ.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pseudowintera_colorata_leaf_extract",
+    "name_vi": "Horopito (tiêu rừng New Zealand)",
+    "name_en": "Pseudowintera Colorata Leaf Extract",
+    "inci_name": "Pseudowintera Colorata Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Pseudowintera Colorata Leaf Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất lá kháng nấm. Lá horopito, chứa polygodial có hoạt tính kháng nấm men. Dùng cho sản phẩm da đầu và da có nấm; vị rất cay nên tránh niêm mạc.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_moringa_concanensis_seed_oil",
+    "name_vi": "Dầu hạt chùm ngây Konkan",
+    "name_en": "Moringa Concanensis Seed Oil",
+    "inci_name": "Moringa Concanensis Seed Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Moringa Concanensis Seed Oil"
+    ],
+    "functions": [
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 5.0,
+      "max": 100.0
+    },
+    "allergens": [],
+    "notes": "Dầu nền giàu axit behenic. Dầu hạt một loài chùm ngây khác M. oleifera. Rất bền với oxy hoá, mùi nhẹ, hợp với dầu dưỡng và massage.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_celastrus_paniculatus_seed_oil",
+    "name_vi": "Dầu hạt dây sâm nam (jyotishmati)",
+    "name_en": "Celastrus Paniculatus Seed Oil",
+    "inci_name": "Celastrus Paniculatus Seed Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Celastrus Paniculatus Seed Oil"
+    ],
+    "functions": [
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Dầu nền ấm, dùng cho da đầu. Dầu hạt jyotishmati, Ayurveda dùng xoa bóp và dưỡng tóc. Dầu gây cảm giác nóng nhẹ nên pha loãng trong dầu nền khác.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_madhuca_longifolia_seed_oil",
+    "name_vi": "Dầu hạt mahua",
+    "name_en": "Madhuca Longifolia Seed Oil",
+    "inci_name": "Madhuca Longifolia Seed Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Madhuca Longifolia Seed Oil"
+    ],
+    "functions": [
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 5.0,
+      "max": 100.0
+    },
+    "allergens": [],
+    "notes": "Dầu nền đặc, giàu axit oleic và stearic. Dầu hạt mahua, đặc ở nhiệt độ phòng như bơ mềm. Dùng cho xà phòng, bơ dưỡng thể và sản phẩm cho da rất khô.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_schleichera_oleosa_seed_oil",
+    "name_vi": "Dầu hạt kusum",
+    "name_en": "Schleichera Oleosa Seed Oil",
+    "inci_name": "Schleichera Oleosa Seed Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Schleichera Oleosa Seed Oil"
+    ],
+    "functions": [
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 5.0,
+      "max": 50.0
+    },
+    "allergens": [],
+    "notes": "Dầu nền giàu axit arachidic. Dầu hạt kusum (macassar), Ayurveda dùng cho tóc và da đầu. Mùi hạt rõ; nên khử mùi hoặc phối hương.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_jatropha_curcas_seed_oil",
+    "name_vi": "Dầu hạt cọc rào",
+    "name_en": "Jatropha Curcas Seed Oil",
+    "inci_name": "Jatropha Curcas Seed Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Jatropha Curcas Seed Oil"
+    ],
+    "functions": [
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Dầu nền công nghiệp, chỉ dùng loại đã tinh chế. Dầu hạt cọc rào, chủ yếu dùng làm nhiên liệu sinh học. Hạt chứa curcin và phorbol ester rất độc; chỉ dùng dầu đã tinh chế kỹ và có phiếu kiểm phorbol ester.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_shorea_robusta_resin",
+    "name_vi": "Nhựa cây sal",
+    "name_en": "Shorea Robusta Resin",
+    "inci_name": "Shorea Robusta Resin",
+    "is_blend": false,
+    "inci_components": [
+      "Shorea Robusta Resin"
+    ],
+    "functions": [
+      "wax"
+    ],
+    "phase_hint": "solid",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Nhựa tạo màng, tạo hương. Nhựa cây sal, Ấn Độ dùng làm hương và dán. Trong mỹ phẩm dùng làm chất tạo màng và hương nhựa ấm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_halloysite",
+    "name_vi": "Đất sét halloysite",
+    "name_en": "Halloysite",
+    "inci_name": "Halloysite",
+    "is_blend": false,
+    "inci_components": [
+      "Halloysite"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "solid",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 20.0
+    },
+    "allergens": [],
+    "notes": "Đất sét dạng ống, hút dầu nhẹ. Khoáng sét dạng ống nano tự nhiên. Hút dầu nhẹ hơn bentonite, cho cảm giác mượt; dùng cho mặt nạ và phấn.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ostrea_shell_powder",
+    "name_vi": "Bột vỏ hàu (mẫu lệ)",
+    "name_en": "Ostrea Shell Powder",
+    "inci_name": "Ostrea Shell Powder",
+    "is_blend": false,
+    "inci_components": [
+      "Ostrea Shell Powder"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "solid",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Bột khoáng kiềm, hút ẩm. Vỏ hàu nghiền mịn, trong đông y là mẫu lệ. Chủ yếu là canxi cacbonat nên làm tăng pH; dùng cho phấn phủ và mặt nạ bột.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_haematite",
+    "name_vi": "Khoáng hematit",
+    "name_en": "Haematite",
+    "inci_name": "Haematite",
+    "is_blend": false,
+    "inci_components": [
+      "Haematite"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "solid",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Khoáng oxit sắt tạo màu đỏ nâu. Khoáng hematit, dạng oxit sắt tự nhiên. Cho màu đỏ nâu; nguyên liệu tự nhiên có thể lẫn kim loại nặng nên cần phiếu kiểm.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_magnetite",
+    "name_vi": "Khoáng magnetit",
+    "name_en": "Magnetite",
+    "inci_name": "Magnetite",
+    "is_blend": false,
+    "inci_components": [
+      "Magnetite"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "solid",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Khoáng oxit sắt từ tính, tạo màu đen. Khoáng magnetit, oxit sắt từ tính, cho màu đen xám. Dùng cho mặt nạ từ tính và trang điểm; cần phiếu kiểm kim loại nặng.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_coral_powder",
+    "name_vi": "Bột san hô",
+    "name_en": "Coral Powder",
+    "inci_name": "Coral Powder",
+    "is_blend": false,
+    "inci_components": [
+      "Coral Powder"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "solid",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 10.0
+    },
+    "allergens": [],
+    "notes": "Bột khoáng từ san hô. San hô nghiền, chủ yếu là canxi cacbonat. Khai thác san hô phá huỷ rạn và nhiều loài nằm trong CITES; bột vỏ hàu hay canxi cacbonat tổng hợp cho kết quả tương đương.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "animal",
+    "is_vegan": false
+  },
+  {
+    "id": "ing_arsenic_trisulfide",
+    "name_vi": "Hùng hoàng (thạch tín vàng)",
+    "name_en": "Arsenic Trisulfide",
+    "inci_name": "Arsenic Trisulfide",
+    "is_blend": false,
+    "inci_components": [
+      "Arsenic Trisulfide"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "solid",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Khoáng vật chứa asen. Hùng hoàng là asen sulfua, trong đông y từng dùng bôi ngoài cho ghẻ lở và rắn cắn. Asen thấm qua da, gây sừng hoá, tổn thương thần kinh và ung thư da.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_mercuric_sulfide",
+    "name_vi": "Chu sa (thần sa)",
+    "name_en": "Mercuric Sulfide",
+    "inci_name": "Mercuric Sulfide",
+    "is_blend": false,
+    "inci_components": [
+      "Mercuric Sulfide"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "solid",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Khoáng vật chứa thuỷ ngân. Chu sa là thuỷ ngân sulfua, từng được dùng làm chất màu đỏ và vị thuốc an thần. Thuỷ ngân tích luỹ trong cơ thể, gây độc thần kinh và tổn thương thận.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_lead_oxide",
+    "name_vi": "Mật đà tăng (chì oxit)",
+    "name_en": "Lead Oxide",
+    "inci_name": "Lead Oxide",
+    "is_blend": false,
+    "inci_components": [
+      "Lead Oxide"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "solid",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Khoáng vật chứa chì. Chì oxit từng có trong cao dán đông y và trong kohl vẽ mắt truyền thống. Chì gây độc thần kinh, đặc biệt nguy hiểm cho trẻ em và thai nhi.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_abrus_precatorius_seed_extract",
+    "name_vi": "Hạt cam thảo dây (tương tư tử)",
+    "name_en": "Abrus Precatorius Seed Extract",
+    "inci_name": "Abrus Precatorius Seed Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Abrus Precatorius Seed Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Hạt chứa độc tố abrin. Hạt cam thảo dây chứa abrin, một trong những độc tố thực vật mạnh nhất, cùng nhóm với ricin. Vài hạt nhai nát đủ gây tử vong.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_semecarpus_anacardium_nut_extract",
+    "name_vi": "Bhallataka (sơn đào Ấn Độ)",
+    "name_en": "Semecarpus Anacardium Nut Extract",
+    "inci_name": "Semecarpus Anacardium Nut Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Semecarpus Anacardium Nut Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Hạt chứa nhựa gây bỏng da. Nhựa vỏ hạt bhallataka chứa urushiol, cùng họ với cây sơn và cây thường xuân độc, gây viêm da bỏng rộp nặng. Ayurveda chỉ dùng sau khi khử độc công phu.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_strychnos_nux_vomica_seed_extract",
+    "name_vi": "Mã tiền",
+    "name_en": "Strychnos Nux-Vomica Seed Extract",
+    "inci_name": "Strychnos Nux-Vomica Seed Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Strychnos Nux-Vomica Seed Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Hạt chứa strychnine. Hạt mã tiền chứa strychnine và brucine, gây co giật và tử vong ở liều rất nhỏ. Đông y dùng ngoài da sau khi chế biến, nhưng liều lượng cực kỳ nghiêm ngặt.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_datura_metel_leaf_extract",
+    "name_vi": "Cà độc dược",
+    "name_en": "Datura Metel Leaf Extract",
+    "inci_name": "Datura Metel Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Datura Metel Leaf Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Cây chứa alkaloid kháng cholinergic. Lá cà độc dược chứa scopolamine và atropine. Hấp thu qua da đủ gây giãn đồng tử, khô miệng, lú lẫn; đã có ca ngộ độc do đắp lá.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_gloriosa_superba_extract",
+    "name_vi": "Ngót nghẻo (hoa huệ lửa)",
+    "name_en": "Gloriosa Superba Extract",
+    "inci_name": "Gloriosa Superba Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Gloriosa Superba Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Cây chứa colchicine. Toàn cây ngót nghẻo chứa colchicine, độc tố gây suy tuỷ và rụng tóc toàn thân. Củ rất hay bị nhầm là củ ăn được.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_nerium_indicum_leaf_extract",
+    "name_vi": "Trúc đào",
+    "name_en": "Nerium Indicum Leaf Extract",
+    "inci_name": "Nerium Indicum Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Nerium Indicum Leaf Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Cây chứa glycosid tim. Lá trúc đào chứa oleandrin, glycosid tim gây loạn nhịp. Mọi bộ phận đều độc, kể cả khói khi đốt.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_plumbago_zeylanica_root_extract",
+    "name_vi": "Bạch hoa xà (đuôi công)",
+    "name_en": "Plumbago Zeylanica Root Extract",
+    "inci_name": "Plumbago Zeylanica Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Plumbago Zeylanica Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.1
+    },
+    "allergens": [],
+    "notes": "Dược liệu chứa plumbagin, gây rộp da. Rễ bạch hoa xà chứa plumbagin, chất có hoạt tính mạnh nhưng gây rộp da và độc tế bào. Ayurveda dùng ngoài da ở liều rất thấp sau chế biến.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_calotropis_gigantea_leaf_extract",
+    "name_vi": "Bồng bồng (bòng bong lá lớn)",
+    "name_en": "Calotropis Gigantea Leaf Extract",
+    "inci_name": "Calotropis Gigantea Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Calotropis Gigantea Leaf Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Dược liệu có nhựa mủ gây kích ứng. Lá bồng bồng, thuốc nam dùng đắp ngoài. Nhựa mủ chứa glycosid tim và gây bỏng rát mắt; chỉ dùng chiết xuất đã loại mủ.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_euphorbia_neriifolia_extract",
+    "name_vi": "Xương rồng ba cạnh",
+    "name_en": "Euphorbia Neriifolia Extract",
+    "inci_name": "Euphorbia Neriifolia Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Euphorbia Neriifolia Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Dược liệu có nhựa mủ gây kích ứng mạnh. Xương rồng ba cạnh, thuốc nam dùng đắp ngoài. Nhựa mủ họ Euphorbia gây bỏng da và tổn thương mắt nặng.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_saussurea_costus_root_extract",
+    "name_vi": "Vân mộc hương (costus)",
+    "name_en": "Saussurea Costus Root Extract",
+    "inci_name": "Saussurea Costus Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Saussurea Costus Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.1
+    },
+    "allergens": [],
+    "notes": "Dược liệu tạo hương, gây dị ứng tiếp xúc. Rễ costus, chứa costunolide. Tinh dầu costus bị cấm làm hương liệu ở EU vì gây dị ứng tiếp xúc mạnh; loài này cũng nằm trong phụ lục I của CITES.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_anacyclus_pyrethrum_root_extract",
+    "name_vi": "Thạch thảo Ấn (akarkara)",
+    "name_en": "Anacyclus Pyrethrum Root Extract",
+    "inci_name": "Anacyclus Pyrethrum Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Anacyclus Pyrethrum Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Dược liệu gây tê và kích thích tiết nước bọt. Rễ akarkara, chứa alkylamide gây tê râm ran. Dùng trong kem đánh răng và sản phẩm răng miệng ở mức rất thấp.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cannabis_sativa_leaf_extract",
+    "name_vi": "Chiết xuất lá cần sa",
+    "name_en": "Cannabis Sativa Leaf Extract",
+    "inci_name": "Cannabis Sativa Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Cannabis Sativa Leaf Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất lá, vướng quy định pháp luật. Chiết xuất lá cần sa khác với dầu hạt gai dầu: lá có thể chứa THC. Việt Nam cấm cần sa, nên nguyên liệu này không được phép dùng trong nước.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ricinus_communis_leaf_extract",
+    "name_vi": "Chiết xuất lá thầu dầu",
+    "name_en": "Ricinus Communis Leaf Extract",
+    "inci_name": "Ricinus Communis Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Ricinus Communis Leaf Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất lá, cần kiểm ricin. Lá thầu dầu, thuốc nam dùng đắp ngoài. Hạt thầu dầu chứa ricin cực độc; lá thì không, nhưng nguyên liệu cần đảm bảo không lẫn hạt.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
   }
 ]

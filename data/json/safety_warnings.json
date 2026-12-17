@@ -18744,5 +18744,311 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_jatropha_curcas_seed_oil",
+    "scope": "ingredient",
+    "target_id": "ing_jatropha_curcas_seed_oil",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Dầu hạt cọc rào: Dầu hạt cọc rào ép từ hạt chứa curcin và phorbol ester rất độc. Chỉ dùng dầu đã tinh chế có phiếu kiểm phorbol ester; không tự ép hạt tại nhà.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_coral_powder",
+    "scope": "ingredient",
+    "target_id": "ing_coral_powder",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Bột san hô: Bột san hô lấy từ rạn san hô, nhiều loài nằm trong phụ lục CITES và việc khai thác bị cấm ở nhiều nơi. Hãy dùng bột vỏ hàu hoặc canxi cacbonat thay thế.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_arsenic_trisulfide",
+    "scope": "ingredient",
+    "target_id": "ing_arsenic_trisulfide",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Hùng hoàng (thạch tín vàng): Hùng hoàng là hợp chất asen. Asen thấm qua da và gây sừng hoá, tổn thương thần kinh cùng ung thư da; không có ngưỡng an toàn trong mỹ phẩm. Không dùng dưới bất kỳ dạng nào.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_mercuric_sulfide",
+    "scope": "ingredient",
+    "target_id": "ing_mercuric_sulfide",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Chu sa (thần sa): Chu sa là hợp chất thuỷ ngân. Thuỷ ngân tích luỹ trong cơ thể, gây độc thần kinh và tổn thương thận vĩnh viễn; bị cấm trong mỹ phẩm ở Việt Nam và EU. Không dùng dưới bất kỳ dạng nào, kể cả làm màu đỏ.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_lead_oxide",
+    "scope": "ingredient",
+    "target_id": "ing_lead_oxide",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Mật đà tăng (chì oxit): Chì oxit gây độc thần kinh và không có ngưỡng an toàn, nhất là với trẻ em và phụ nữ mang thai. Kohl vẽ mắt truyền thống chứa chì là nguyên nhân nhiều ca ngộ độc ở trẻ. Không dùng dưới bất kỳ dạng nào.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_abrus_precatorius_seed_extract",
+    "scope": "ingredient",
+    "target_id": "ing_abrus_precatorius_seed_extract",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Hạt cam thảo dây (tương tư tử): Hạt cam thảo dây chứa abrin, độc tố cùng nhóm với ricin, chỉ vài hạt nhai nát đã có thể gây tử vong. Không dùng trong mỹ phẩm dưới bất kỳ dạng nào. Chỉ phần dây và lá mới là vị thuốc, và cũng không dành cho mỹ phẩm tự làm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_semecarpus_anacardium_nut_extract",
+    "scope": "ingredient",
+    "target_id": "ing_semecarpus_anacardium_nut_extract",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Bhallataka (sơn đào Ấn Độ): Bhallataka chứa urushiol, chất gây viêm da bỏng rộp nặng, cùng nhóm với nhựa cây sơn. Không dùng trong mỹ phẩm; tiếp xúc trực tiếp có thể để lại sẹo.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_strychnos_nux_vomica_seed_extract",
+    "scope": "ingredient",
+    "target_id": "ing_strychnos_nux_vomica_seed_extract",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Mã tiền: Mã tiền chứa strychnine, chất độc gây co giật và tử vong ở liều rất nhỏ, và hấp thu được qua da bị tổn thương. Không dùng trong mỹ phẩm tự làm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_datura_metel_leaf_extract",
+    "scope": "ingredient",
+    "target_id": "ing_datura_metel_leaf_extract",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Cà độc dược: Cà độc dược chứa scopolamine và atropine, hấp thu qua da đủ gây giãn đồng tử, lú lẫn và tim nhanh. Đã có ca ngộ độc do đắp lá ngoài da. Không dùng trong mỹ phẩm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_gloriosa_superba_extract",
+    "scope": "ingredient",
+    "target_id": "ing_gloriosa_superba_extract",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Ngót nghẻo (hoa huệ lửa): Ngót nghẻo chứa colchicine, độc tố gây suy tuỷ, tổn thương đa cơ quan và rụng tóc toàn thân, không có thuốc giải. Không dùng trong mỹ phẩm dưới bất kỳ dạng nào.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_nerium_indicum_leaf_extract",
+    "scope": "ingredient",
+    "target_id": "ing_nerium_indicum_leaf_extract",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Trúc đào: Trúc đào chứa oleandrin, glycosid tim gây loạn nhịp và có thể gây tử vong. Mọi bộ phận đều độc, kể cả khói khi đốt. Không dùng trong mỹ phẩm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_plumbago_zeylanica_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_plumbago_zeylanica_root_extract",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Bạch hoa xà (đuôi công): Bạch hoa xà chứa plumbagin gây rộp da, độc tế bào và có thể gây sảy thai. Không dùng cho sản phẩm lưu lại trên da, không dùng cho phụ nữ mang thai; nếu dùng thì chỉ ở mức dưới 0,1% trong sản phẩm rửa trôi.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_calotropis_gigantea_leaf_extract",
+    "scope": "ingredient",
+    "target_id": "ing_calotropis_gigantea_leaf_extract",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Bồng bồng (bòng bong lá lớn): Nhựa mủ cây bồng bồng chứa glycosid tim, gây bỏng rát da và tổn thương giác mạc nếu bắn vào mắt. Chỉ dùng chiết xuất thương mại đã loại mủ, ở mức thấp, và tuyệt đối tránh vùng mắt.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_euphorbia_neriifolia_extract",
+    "scope": "ingredient",
+    "target_id": "ing_euphorbia_neriifolia_extract",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Xương rồng ba cạnh: Nhựa mủ xương rồng ba cạnh gây bỏng da và có thể gây mù nếu bắn vào mắt. Chỉ dùng chiết xuất đã loại mủ, ở mức thấp, và tránh hoàn toàn vùng mắt.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_saussurea_costus_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_saussurea_costus_root_extract",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Vân mộc hương (costus): Rễ costus chứa costunolide, chất gây dị ứng tiếp xúc mạnh; tinh dầu costus bị cấm làm hương liệu ở EU. Loài này nằm trong phụ lục I của CITES nên buôn bán bị hạn chế nghiêm ngặt. Không dùng cho sản phẩm lưu lại trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_anacyclus_pyrethrum_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_anacyclus_pyrethrum_root_extract",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Thạch thảo Ấn (akarkara): Akarkara chứa alkylamide gây tê và kích ứng niêm mạc. Chỉ dùng mức rất thấp, tránh vùng mắt và không dùng cho trẻ nhỏ.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cannabis_sativa_leaf_extract",
+    "scope": "ingredient",
+    "target_id": "ing_cannabis_sativa_leaf_extract",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Chiết xuất lá cần sa: Việt Nam xếp cần sa vào danh mục chất ma tuý bị cấm, nên chiết xuất lá cần sa không được phép dùng hay nhập khẩu dù hàm lượng THC thấp. Dầu hạt gai dầu (Cannabis Sativa Seed Oil) là nguyên liệu khác và vẫn dùng được.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ricinus_communis_leaf_extract",
+    "scope": "ingredient",
+    "target_id": "ing_ricinus_communis_leaf_extract",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Chiết xuất lá thầu dầu: Hạt thầu dầu chứa ricin, một trong những độc tố mạnh nhất. Lá không chứa ricin nhưng chỉ nên dùng chiết xuất thương mại có cam kết không lẫn hạt; không tự nấu cao từ cây nhà.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
