@@ -2363,3 +2363,4 @@ tr.decode-oneline td { font-size: 0.8rem; font-weight: 600; color: var(--muted);
 @media (max-width: 640px) { .template-two, .template-sections ol, .template-tools { grid-template-columns: 1fr; columns: 1; } }
 .template-grid { margin-bottom: 2rem; }
 .template-sections { margin-bottom: 1.5rem; }
+.notice.danger > .icon { flex: none; font-size: 1.25rem; line-height: 1.4; }
