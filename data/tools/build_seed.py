@@ -6431,6 +6431,84 @@ warnings += [
       "Santalol (alpha, beta) thuộc danh sách chất gây dị ứng hương liệu EU phải ghi nhãn từ 2023 khi vượt ngưỡng.",
       ['src_eu_allergens']),
 ]
+# v7.2: este làm mềm, chất nhũ hoá, silicone, polyme và bột trang điểm, hoạt chất thực vật tinh khiết còn thiếu (kèm cảnh báo vi nhựa, gallat).
+V72 = [
+    v13('ing_isocetyl_ethylhexanoate', 'Isocetyl ethylhexanoat', 'Isocetyl Ethylhexanoate', 'Isocetyl Ethylhexanoate', ['emollient'], 'oil', 2.0, 15.0, 'synthetic', notes='Este làm mềm nhẹ, khô thoáng.'),
+    v13('ing_isodecyl_isononanoate', 'Isodecyl isononanoat', 'Isodecyl Isononanoate', 'Isodecyl Isononanoate', ['emollient'], 'oil', 2.0, 15.0, 'synthetic', notes='Este làm mềm rất nhẹ, lan tốt.'),
+    v13('ing_ethylhexyl_hydroxystearate', 'Ethylhexyl hydroxystearat', 'Ethylhexyl Hydroxystearate', 'Ethylhexyl Hydroxystearate', ['emollient'], 'oil', 1.0, 10.0, 'synthetic', notes='Este làm mềm, phân tán bột màu. Giúp bột màu thấm ướt trong son, kem nền.'),
+    v13('ing_cetyl_myristate', 'Cetyl myristat', 'Cetyl Myristate', 'Cetyl Myristate', ['emollient', 'thickener'], 'oil', 1.0, 5.0, 'plant_derived_modified', notes='Este sáp làm mềm, tăng độ đặc.'),
+    v13('ing_butyl_stearate', 'Butyl stearat', 'Butyl Stearate', 'Butyl Stearate', ['emollient'], 'oil', 1.0, 10.0, 'synthetic', notes='Este làm mềm, chất hoá dẻo sơn móng.'),
+    v13('ing_decyltetradecanol', 'Decyltetradecanol', 'Decyltetradecanol', 'Decyltetradecanol', ['emollient'], 'oil', 1.0, 10.0, 'synthetic', notes='Rượu Guerbet lỏng làm mềm. Không bị oxy hoá, không nhờn dính.'),
+    v13('ing_isoeicosane', 'Isoeicosan', 'Isoeicosane', 'Isoeicosane', ['emollient'], 'oil', 2.0, 20.0, 'synthetic', notes='Hydrocarbon nhẹ, tạo cảm giác mịn. Thay silicone trong son, kem nền.'),
+    v13('ing_polyglyceryl_10_diisostearate', 'Polyglyceryl-10 diisostearat', 'Polyglyceryl-10 Diisostearate', 'Polyglyceryl-10 Diisostearate', ['emulsifier'], 'oil', 1.0, 5.0, 'plant_derived_modified', notes='Chất nhũ hoá, làm sạch dạng dầu. Dùng trong dầu tẩy trang.'),
+    v13('ing_polyglyceryl_10_pentastearate', 'Polyglyceryl-10 pentastearat', 'Polyglyceryl-10 Pentastearate', 'Polyglyceryl-10 Pentastearate', ['emulsifier'], 'oil', 1.0, 4.0, 'plant_derived_modified', notes='Chất nhũ hoá lamellar không PEG. Thường dùng cùng behenyl alcohol, natri stearoyl lactylat.'),
+    v13('ing_sucrose_tristearate', 'Sucrose tristearat', 'Sucrose Tristearate', 'Sucrose Tristearate', ['emulsifier'], 'oil', 1.0, 4.0, 'plant_derived_modified', notes='Chất nhũ hoá từ đường, HLB thấp.'),
+    v13('ing_sucrose_dilaurate', 'Sucrose dilaurat', 'Sucrose Dilaurate', 'Sucrose Dilaurate', ['emulsifier', 'surfactant'], 'water', 1.0, 5.0, 'plant_derived_modified', notes='Chất nhũ hoá, làm sạch dịu từ đường.'),
+    v13('ing_isosteareth_20', 'Isosteareth-20', 'Isosteareth-20', 'Isosteareth-20', ['emulsifier'], 'water', 0.5, 5.0, 'synthetic', notes='Chất nhũ hoá, hoà tan HLB cao.'),
+    v13('ing_peg_8_stearate', 'PEG-8 stearat', 'PEG-8 Stearate', 'PEG-8 Stearate', ['emulsifier'], 'oil', 1.0, 5.0, 'synthetic', notes='Chất nhũ hoá dầu trong nước.'),
+    v13('ing_peg_8_caprylic_capric_glycerides', 'PEG-8 caprylic/capric glycerid', 'PEG-8 Caprylic/Capric Glycerides', 'PEG-8 Caprylic/Capric Glycerides', ['emulsifier', 'surfactant'], 'water', 1.0, 10.0, 'synthetic', notes='Chất hoà tan, làm sạch dịu. Dùng trong nước tẩy trang, gel tẩy trang.'),
+    v13('ing_bis_peg_ppg_14_14_dimethicone', 'Bis-PEG/PPG-14/14 dimethicone', 'Bis-Peg/PPG-14/14 Dimethicone', 'Bis-PEG/PPG-14/14 Dimethicone', ['emulsifier'], 'oil', 0.5, 3.0, 'synthetic', notes='Chất nhũ hoá silicone nước trong dầu.'),
+    v13('ing_dimethicone_polyglycerin_3_crosspolymer', 'Dimethicone/polyglycerin-3 crosspolymer', 'Dimethicone/Polyglycerin-3 Crosspolymer', 'Dimethicone/Polyglycerin-3 Crosspolymer', ['emollient', 'thickener'], 'oil', 1.0, 10.0, 'synthetic', notes='Gel silicone đàn hồi, tạo nhũ.'),
+    v13('ing_behenyl_dimethicone', 'Behenyl dimethicone', 'Behenyl Dimethicone', 'Behenyl Dimethicone', ['emollient', 'wax'], 'oil', 1.0, 5.0, 'synthetic', notes='Sáp silicone tương thích dầu. Tăng độ cứng cho son, sáp.'),
+    v13('ing_trimethylpentaphenyl_trisiloxane', 'Trimethylpentaphenyl trisiloxan', 'Trimethylpentaphenyl Trisiloxane', 'Trimethylpentaphenyl Trisiloxane', ['emollient'], 'oil', 2.0, 20.0, 'synthetic', notes='Silicone tạo độ bóng cao cho son.'),
+    v13('ing_trimethylsilylamodimethicone', 'Trimethylsilylamodimethicone', 'Trimethylsilylamodimethicone', 'Trimethylsilylamodimethicone', ['conditioning'], 'oil', 0.5, 3.0, 'synthetic', notes='Silicone amin dưỡng tóc.'),
+    v13('ing_phenylpropyldimethylsiloxysilicate', 'Phenylpropyldimethylsiloxysilicat', 'Phenylpropyldimethylsiloxysilicate', 'Phenylpropyldimethylsiloxysilicate', ['thickener'], 'oil', 2.0, 15.0, 'synthetic', notes='Nhựa silicone tạo màng bóng, lâu trôi. Dùng trong son lâu trôi.'),
+    v13('ing_hydrogenated_styrene_methylstyrene_indene_copolymer', 'Nhựa styren/methylstyren/inden hydro hoá', 'Hydrogenated Styrene/Methylstyrene/Indene Copolymer', 'Hydrogenated Styrene/Methylstyrene/Indene Copolymer', ['thickener'], 'oil', 1.0, 10.0, 'synthetic', notes='Nhựa tạo màng, tăng độ bám cho son.'),
+    v13('ing_quaternium_18_bentonite', 'Quaternium-18 bentonit', 'Quaternium-18 Bentonite', 'Quaternium-18 Bentonite', ['thickener'], 'oil', 1.0, 5.0, 'mineral', notes='Đất sét biến tính làm đặc pha dầu. Cần chất hoạt hoá phân cực (propylene carbonat, cồn).'),
+    v13('ing_polyurethane_11', 'Polyurethane-11', 'Polyurethane-11', 'Polyurethane-11', ['thickener'], 'solid', 1.0, 10.0, 'synthetic', notes='Bột polyme cầu tạo cảm giác mịn.'),
+    v13('ing_polypropylene', 'Polypropylen', 'Polypropylene', 'Polypropylene', ['thickener'], 'solid', 1.0, 10.0, 'synthetic', notes='Bột polyme độn, tẩy tế bào chết.'),
+    v13('ing_ethylene_va_copolymer', 'Đồng trùng hợp ethylen/VA', 'Ethylene/VA Copolymer', 'Ethylene/VA Copolymer', ['thickener'], 'oil', 1.0, 10.0, 'synthetic', notes='Polyme tạo màng, làm đặc pha dầu.'),
+    v13('ing_ethylene_acrylic_acid_copolymer', 'Đồng trùng hợp ethylen/axit acrylic', 'Ethylene/Acrylic Acid Copolymer', 'Ethylene/Acrylic Acid Copolymer', ['thickener', 'wax'], 'oil', 1.0, 5.0, 'synthetic', notes='Sáp polyme tạo cấu trúc son, mascara.'),
+    v13('ing_polybutylene_terephthalate', 'Polybutylen terephthalat (nhũ nhựa)', 'Polybutylene Terephthalate', 'Polybutylene Terephthalate', ['colorant'], 'solid', 0.5, 10.0, 'synthetic', notes='Hạt nhũ nhựa (glitter).'),
+    v13('ing_polyethylene_isoterephthalate', 'Polyethylen isoterephthalat (nhũ nhựa)', 'Polyethylene Isoterephthalate', 'Polyethylene Isoterephthalate', ['colorant'], 'solid', 0.5, 10.0, 'synthetic', notes='Hạt nhũ nhựa (glitter).'),
+    v13('ing_calcium_titanium_borosilicate', 'Canxi titan borosilicat', 'Calcium Titanium Borosilicate', 'Calcium Titanium Borosilicate', ['colorant'], 'solid', 1.0, 20.0, 'mineral', notes='Nền ngọc trai thuỷ tinh, ánh lấp lánh. Thay nhũ nhựa.'),
+    v13('ing_aluminum_calcium_sodium_silicate', 'Nhôm canxi natri silicat', 'Aluminum Calcium Sodium Silicate', 'Aluminum Calcium Sodium Silicate', ['thickener'], 'solid', 1.0, 10.0, 'mineral', notes='Bột khoáng chống vón, độn.'),
+    v13('ing_diethylenetriamine_pentamethylene_phosphonic_acid', 'Axit DTPMP (chất tạo phức phosphonat)', 'Diethylenetriamine Pentamethylene Phosphonic Acid', 'Diethylenetriamine Pentamethylene Phosphonic Acid', ['preservative_booster'], 'water', 0.05, 0.3, 'synthetic', notes='Chất tạo phức kim loại mạnh. Dùng trong thuốc nhuộm, uốn tóc để ổn định peroxid.'),
+    v13('ing_myricetin', 'Myricetin', 'Myricetin', 'Myricetin', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Flavonoid chống oxy hoá.'),
+    v13('ing_fisetin', 'Fisetin', 'Fisetin', 'Fisetin', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Flavonoid chống oxy hoá, chống lão hoá. Có trong dâu tây, táo.'),
+    v13('ing_silymarin', 'Silymarin', 'Silymarin', 'Silymarin', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Phức flavonolignan cúc gai chống oxy hoá.'),
+    v13('ing_taxifolin', 'Taxifolin', 'Taxifolin', 'Taxifolin', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Flavonoid chống oxy hoá (dihydroquercetin).'),
+    v13('ing_dihydromyricetin', 'Dihydromyricetin', 'Dihydromyricetin', 'Dihydromyricetin', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Flavonoid chống oxy hoá từ chè dây.'),
+    v13('ing_baicalin', 'Baicalin', 'Baicalin', 'Baicalin', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Flavonoid hoàng cầm, chống viêm, chống oxy hoá.'),
+    v13('ing_baicalein', 'Baicalein', 'Baicalein', 'Baicalein', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Flavonoid hoàng cầm, chống viêm.'),
+    v13('ing_phlorizin', 'Phlorizin', 'Phlorizin', 'Phlorizin', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Polyphenol từ táo, làm sáng da. Tiền chất phloretin.'),
+    v13('ing_oxyresveratrol', 'Oxyresveratrol', 'Oxyresveratrol', 'Oxyresveratrol', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Stilbenoid làm sáng da mạnh. Có trong dâu tằm, mít.'),
+    v13('ing_mangiferin', 'Mangiferin', 'Mangiferin', 'Mangiferin', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Polyphenol từ xoài, chống oxy hoá.'),
+    v13('ing_magnolol', 'Magnolol', 'Magnolol', 'Magnolol', ['active', 'antioxidant'], 'cool_down', 0.01, 0.5, 'plant', notes='Hoạt chất mộc lan kháng khuẩn, chống viêm. Dùng cho da mụn, chăm sóc răng miệng.'),
+    v13('ing_honokiol', 'Honokiol', 'Honokiol', 'Honokiol', ['active', 'antioxidant'], 'cool_down', 0.01, 0.5, 'plant', notes='Hoạt chất mộc lan kháng khuẩn, chống viêm.'),
+    v13('ing_piperine', 'Piperin', 'Piperine', 'Piperine', ['active'], 'cool_down', 0.01, 0.2, 'plant', notes='Alkaloid tiêu đen kích thích tuần hoàn.'),
+    v13('ing_matrine', 'Matrin', 'Matrine', 'Matrine', ['active'], 'cool_down', 0.05, 0.5, 'plant', notes='Alkaloid khổ sâm chống viêm, kháng khuẩn.'),
+    v13('ing_p_coumaric_acid', 'Axit p-coumaric', 'p-Coumaric acid', 'p-Coumaric Acid', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Axit phenolic chống oxy hoá, làm sáng.'),
+    v13('ing_sinapic_acid', 'Axit sinapic', 'Sinapic acid', 'Sinapic Acid', ['active', 'antioxidant'], 'cool_down', 0.05, 1.0, 'plant', notes='Axit phenolic chống oxy hoá.'),
+    v13('ing_stigmasterol', 'Stigmasterol', 'Stigmasterol', 'Stigmasterol', ['emollient', 'active'], 'cool_down', 0.1, 2.0, 'plant', notes='Phytosterol phục hồi hàng rào da.'),
+    v13('ing_octyl_gallate', 'Octyl gallat', 'Octyl Gallate', 'Octyl Gallate', ['antioxidant'], 'oil', 0.005, 0.05, 'synthetic', notes='Chất chống oxy hoá pha dầu.'),
+    v13('ing_dodecyl_gallate', 'Dodecyl gallat', 'Dodecyl Gallate', 'Dodecyl Gallate', ['antioxidant'], 'oil', 0.005, 0.05, 'synthetic', notes='Chất chống oxy hoá pha dầu.'),
+]
+for _i, _s in zip(V72, [['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing']]):
+    _i['source_ids'] = _s
+ingredients += V72
+ING.update({i["id"]: i for i in V72})
+warnings += [
+    w("wrn_i_polybutylene_terephthalate", "ingredient", "ing_polybutylene_terephthalate", "danger", "legal",
+      "Hạt polyme tổng hợp rắn (vi nhựa) bị EU hạn chế theo REACH (Quy định 2023/2055): glitter nhựa rời bị cấm từ 17/10/2023; sản phẩm rửa trôi từ 10/2027, lưu trên da từ 10/2029, trang điểm, son, sơn móng từ 10/2035 (hoặc phải ghi nhãn). Ưu tiên nhũ khoáng, borosilicat, cellulose.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_polyethylene_isoterephthalate", "ingredient", "ing_polyethylene_isoterephthalate", "danger", "legal",
+      "Hạt polyme tổng hợp rắn (vi nhựa) bị EU hạn chế theo REACH (Quy định 2023/2055): glitter nhựa rời bị cấm từ 17/10/2023; sản phẩm rửa trôi từ 10/2027, lưu trên da từ 10/2029, trang điểm, son, sơn móng từ 10/2035 (hoặc phải ghi nhãn). Ưu tiên nhũ khoáng, borosilicat, cellulose.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_polypropylene", "ingredient", "ing_polypropylene", "warning", "legal",
+      "Hạt polyme tổng hợp rắn (vi nhựa) bị EU hạn chế theo REACH (Quy định 2023/2055): glitter nhựa rời bị cấm từ 17/10/2023; sản phẩm rửa trôi từ 10/2027, lưu trên da từ 10/2029, trang điểm, son, sơn móng từ 10/2035 (hoặc phải ghi nhãn). Ưu tiên nhũ khoáng, borosilicat, cellulose.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_octyl_gallate", "ingredient", "ing_octyl_gallate", "warning", "allergy",
+      "Octyl gallat và dodecyl gallat là chất gây mẫn cảm da đã biết (viêm da tiếp xúc ở son môi, kem). Ưu tiên tocopherol, chiết xuất hương thảo.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_dodecyl_gallate", "ingredient", "ing_dodecyl_gallate", "warning", "allergy",
+      "Dodecyl gallat là chất gây mẫn cảm da đã biết; ưu tiên tocopherol, chiết xuất hương thảo.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_isosteareth_20", "ingredient", "ing_isosteareth_20", "info", "process",
+      "Chất nhũ hoá ethoxyl hoá (PEG, -eth) có thể chứa vết 1,4-dioxan; chọn nhà cung cấp có kiểm soát tạp chất.",
+      ['src_opencosmetic_editorial']),
+]
+
 
 
 
@@ -7172,6 +7250,7 @@ ORIGIN.update({i['id']: i.pop('_origin') for i in V68})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V69})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V70})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V71})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V72})
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"

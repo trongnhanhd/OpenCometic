@@ -11893,5 +11893,107 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_polybutylene_terephthalate",
+    "scope": "ingredient",
+    "target_id": "ing_polybutylene_terephthalate",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Hạt polyme tổng hợp rắn (vi nhựa) bị EU hạn chế theo REACH (Quy định 2023/2055): glitter nhựa rời bị cấm từ 17/10/2023; sản phẩm rửa trôi từ 10/2027, lưu trên da từ 10/2029, trang điểm, son, sơn móng từ 10/2035 (hoặc phải ghi nhãn). Ưu tiên nhũ khoáng, borosilicat, cellulose.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_polyethylene_isoterephthalate",
+    "scope": "ingredient",
+    "target_id": "ing_polyethylene_isoterephthalate",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Hạt polyme tổng hợp rắn (vi nhựa) bị EU hạn chế theo REACH (Quy định 2023/2055): glitter nhựa rời bị cấm từ 17/10/2023; sản phẩm rửa trôi từ 10/2027, lưu trên da từ 10/2029, trang điểm, son, sơn móng từ 10/2035 (hoặc phải ghi nhãn). Ưu tiên nhũ khoáng, borosilicat, cellulose.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_polypropylene",
+    "scope": "ingredient",
+    "target_id": "ing_polypropylene",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Hạt polyme tổng hợp rắn (vi nhựa) bị EU hạn chế theo REACH (Quy định 2023/2055): glitter nhựa rời bị cấm từ 17/10/2023; sản phẩm rửa trôi từ 10/2027, lưu trên da từ 10/2029, trang điểm, son, sơn móng từ 10/2035 (hoặc phải ghi nhãn). Ưu tiên nhũ khoáng, borosilicat, cellulose.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_octyl_gallate",
+    "scope": "ingredient",
+    "target_id": "ing_octyl_gallate",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Octyl gallat và dodecyl gallat là chất gây mẫn cảm da đã biết (viêm da tiếp xúc ở son môi, kem). Ưu tiên tocopherol, chiết xuất hương thảo.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_dodecyl_gallate",
+    "scope": "ingredient",
+    "target_id": "ing_dodecyl_gallate",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Dodecyl gallat là chất gây mẫn cảm da đã biết; ưu tiên tocopherol, chiết xuất hương thảo.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_isosteareth_20",
+    "scope": "ingredient",
+    "target_id": "ing_isosteareth_20",
+    "severity": "info",
+    "category": "process",
+    "text_vi": "Chất nhũ hoá ethoxyl hoá (PEG, -eth) có thể chứa vết 1,4-dioxan; chọn nhà cung cấp có kiểm soát tạp chất.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
