@@ -12165,5 +12165,668 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_4_methylbenzylidene_camphor",
+    "scope": "ingredient",
+    "target_id": "ing_4_methylbenzylidene_camphor",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "4-Methylbenzyliden camphor: không được dùng trong mỹ phẩm tại EU. Phụ lục II/1730. Từng là lọc UV (Enzacamene); bị cấm vì nghi gây rối loạn nội tiết. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_3_benzylidene_camphor",
+    "scope": "ingredient",
+    "target_id": "ing_3_benzylidene_camphor",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "3-Benzyliden camphor: không được dùng trong mỹ phẩm tại EU. Phụ lục II/1379. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_zinc_pyrithione",
+    "scope": "ingredient",
+    "target_id": "ing_zinc_pyrithione",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Kẽm pyrithion: không được dùng trong mỹ phẩm tại EU. Phụ lục II/1670 (từ 1/3/2022). Trước đây dùng trong dầu gội trị gàu; nay EU cấm hoàn toàn do độc tính sinh sản. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_quaternium_15",
+    "scope": "ingredient",
+    "target_id": "ing_quaternium_15",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Quaternium-15: không được dùng trong mỹ phẩm tại EU. Phụ lục II/1385. Chất gây dị ứng tiếp xúc mạnh. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_chloroacetamide",
+    "scope": "ingredient",
+    "target_id": "ing_chloroacetamide",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Cloroacetamid: không được dùng trong mỹ phẩm tại EU. Phụ lục II/1387. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_chlorophene",
+    "scope": "ingredient",
+    "target_id": "ing_chlorophene",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Clorofen: không được dùng trong mỹ phẩm tại EU. Phụ lục II/1602. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_butylphenyl_methylpropional",
+    "scope": "ingredient",
+    "target_id": "ing_butylphenyl_methylpropional",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Butylphenyl methylpropional (Lilial): không được dùng trong mỹ phẩm tại EU. Phụ lục II/1666 (từ 1/3/2022). Bị phân loại độc tính sinh sản nhóm 1B. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hydroxyisohexyl_3_cyclohexene_carboxaldehyde",
+    "scope": "ingredient",
+    "target_id": "ing_hydroxyisohexyl_3_cyclohexene_carboxaldehyde",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Hydroxyisohexyl 3-cyclohexen carboxaldehyd (Lyral): không được dùng trong mỹ phẩm tại EU. Phụ lục II/1380 (từ 8/2021). Chất gây dị ứng hương liệu mạnh. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_benzophenone",
+    "scope": "ingredient",
+    "target_id": "ing_benzophenone",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Benzophenon: không được dùng trong mỹ phẩm tại EU. Phụ lục II/1703 (từ 1/9/2023). Không nhầm với benzophenone-3, -4 vẫn được phép theo Phụ lục VI. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_paba",
+    "scope": "ingredient",
+    "target_id": "ing_paba",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "PABA (axit 4-aminobenzoic): không được dùng trong mỹ phẩm tại EU. Phụ lục II/167. Các este như ethylhexyl dimethyl PABA (Padimate O) vẫn được phép theo Phụ lục VI/8. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hydroquinone",
+    "scope": "ingredient",
+    "target_id": "ing_hydroquinone",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Hydroquinon: không được dùng trong mỹ phẩm tại EU. Phụ lục II/1339; chỉ được dùng tối đa 0,02% trong hệ móng giả chuyên nghiệp (Phụ lục III/14). Vẫn bị bán trái phép trong kem trộn làm trắng. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_trimethylbenzoyl_diphenylphosphine_oxide",
+    "scope": "ingredient",
+    "target_id": "ing_trimethylbenzoyl_diphenylphosphine_oxide",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Trimethylbenzoyl diphenylphosphin oxid (TPO): không được dùng trong mỹ phẩm tại EU. Phụ lục II/1731 (từ 1/9/2025). Bị phân loại độc tính sinh sản nhóm 1B. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_methylthiophenyl_morpholino_isobutanone",
+    "scope": "ingredient",
+    "target_id": "ing_methylthiophenyl_morpholino_isobutanone",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Methylthiophenyl morpholino isobutanon: không được dùng trong mỹ phẩm tại EU. Phụ lục II/1592. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_benzyl_dimethylamino_morpholinophenyl_butanone",
+    "scope": "ingredient",
+    "target_id": "ing_benzyl_dimethylamino_morpholinophenyl_butanone",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Benzyl dimethylamino morpholinophenyl butanon: không được dùng trong mỹ phẩm tại EU. Phụ lục II/1614. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_methoxyethyl_acrylate",
+    "scope": "ingredient",
+    "target_id": "ing_methoxyethyl_acrylate",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Methoxyethyl acrylat: không được dùng trong mỹ phẩm tại EU. Phụ lục II/1668. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_dimethyltolylamine",
+    "scope": "ingredient",
+    "target_id": "ing_dimethyltolylamine",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Dimethyltolylamin: không được dùng trong mỹ phẩm tại EU. Phụ lục II/1745. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_methyl_pyrrolidone",
+    "scope": "ingredient",
+    "target_id": "ing_methyl_pyrrolidone",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Methyl pyrrolidon (NMP): không được dùng trong mỹ phẩm tại EU. Phụ lục II/1393. Độc tính sinh sản. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ethyl_pyrrolidone",
+    "scope": "ingredient",
+    "target_id": "ing_ethyl_pyrrolidone",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Ethyl pyrrolidon (NEP): không được dùng trong mỹ phẩm tại EU. Phụ lục II/1562. Độc tính sinh sản. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_styrene",
+    "scope": "ingredient",
+    "target_id": "ing_styrene",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Styren: không được dùng trong mỹ phẩm tại EU. Phụ lục II/1575. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_vinyl_acetate",
+    "scope": "ingredient",
+    "target_id": "ing_vinyl_acetate",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Vinyl acetat: không được dùng trong mỹ phẩm tại EU. Phụ lục II/1565. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_acetaldehyde",
+    "scope": "ingredient",
+    "target_id": "ing_acetaldehyde",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Acetaldehyd: không được dùng trong mỹ phẩm tại EU. Phụ lục II/1391. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tetrahydrofurfuryl_alcohol",
+    "scope": "ingredient",
+    "target_id": "ing_tetrahydrofurfuryl_alcohol",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Tetrahydrofurfuryl alcohol: không được dùng trong mỹ phẩm tại EU. Phụ lục II/1576. Độc tính sinh sản. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_methylene_glycol",
+    "scope": "ingredient",
+    "target_id": "ing_methylene_glycol",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Methylen glycol: không được dùng trong mỹ phẩm tại EU. Phụ lục II/1579. Từng dùng trong sản phẩm duỗi tóc keratin. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_imidazole",
+    "scope": "ingredient",
+    "target_id": "ing_imidazole",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Imidazol: không được dùng trong mỹ phẩm tại EU. Phụ lục II/1589. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sodium_borate",
+    "scope": "ingredient",
+    "target_id": "ing_sodium_borate",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Natri borat (borax): không được dùng trong mỹ phẩm tại EU. Phụ lục II/1396 (muối và este của axit boric). Công thức “sáp ong + borax” cũ không còn hợp lệ ở EU. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ergocalciferol",
+    "scope": "ingredient",
+    "target_id": "ing_ergocalciferol",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Ergocalciferol (vitamin D2): không được dùng trong mỹ phẩm tại EU. Phụ lục II/335 (vitamin D2 và D3). Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cholecalciferol",
+    "scope": "ingredient",
+    "target_id": "ing_cholecalciferol",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Cholecalciferol (vitamin D3): không được dùng trong mỹ phẩm tại EU. Phụ lục II/335. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_colloidal_silver",
+    "scope": "ingredient",
+    "target_id": "ing_colloidal_silver",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Bạc keo: không được dùng trong mỹ phẩm tại EU. Phụ lục II/1727 (bạc nano và bạc dạng khối). Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_platinum",
+    "scope": "ingredient",
+    "target_id": "ing_platinum",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Bạch kim: không được dùng trong mỹ phẩm tại EU. Phụ lục II/1729. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_datura_stramonium_leaf_extract",
+    "scope": "ingredient",
+    "target_id": "ing_datura_stramonium_leaf_extract",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Chiết xuất lá cà độc dược: không được dùng trong mỹ phẩm tại EU. Phụ lục II/301. Chứa alkaloid tropan độc (atropin, scopolamin). Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_mentha_pulegium_oil",
+    "scope": "ingredient",
+    "target_id": "ing_mentha_pulegium_oil",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Tinh dầu bạc hà hăng (pennyroyal): không được dùng trong mỹ phẩm tại EU. Thuộc danh mục chất cấm của EU. Chứa pulegone gây độc gan, từng gây ngộ độc nặng khi uống. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ficus_carica_leaf_extract",
+    "scope": "ingredient",
+    "target_id": "ing_ficus_carica_leaf_extract",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Chiết xuất lá sung (vả): không được dùng trong mỹ phẩm tại EU. Thuộc danh mục chất cấm của EU. Chứa furocoumarin gây bỏng nắng nặng (viêm da ánh nắng thực vật). Dầu ép từ hạt sung thì vẫn dùng được. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_areca_catechu_seed_extract",
+    "scope": "ingredient",
+    "target_id": "ing_areca_catechu_seed_extract",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Chiết xuất hạt cau: không được dùng trong mỹ phẩm tại EU. Thuộc danh mục chất cấm của EU. Hạt cau (arecolin) bị IARC xếp nhóm 1 gây ung thư ở người. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_lippia_citriodora_leaf_oil",
+    "scope": "ingredient",
+    "target_id": "ing_lippia_citriodora_leaf_oil",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Tinh dầu cỏ roi ngựa chanh (verbena): không được dùng trong mỹ phẩm tại EU. Thuộc danh mục chất cấm của EU khi dùng làm thành phần hương liệu (gây mẫn cảm mạnh). Chiết xuất lá nước hoặc nước cất vẫn có mục riêng. Mục này chỉ để tra cứu, nhận diện trên nhãn và kiểm tra công thức cũ; nếu công thức của bạn có chất này, hãy thay thế.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sodium_hydroxymethylglycinate_ban",
+    "scope": "ingredient",
+    "target_id": "ing_sodium_hydroxymethylglycinate",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Natri hydroxymethylglycinat đã chuyển sang Phụ lục II (chất cấm) của EU: không còn được dùng làm chất bảo quản. Các mức 0,5% trong tài liệu cũ không còn hiệu lực; thay bằng hệ bảo quản khác.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_pentasodium_pentetate",
+    "scope": "ingredient",
+    "target_id": "ing_pentasodium_pentetate",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Pentanatri pentetat thuộc Phụ lục II/1721 (chất cấm) của EU. Thay bằng natri phytat, tetranatri glutamat diacetat hoặc natri gluconat.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_colloidal_gold",
+    "scope": "ingredient",
+    "target_id": "ing_colloidal_gold",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Vàng keo dạng nano thuộc Phụ lục II/1728 (chất cấm) của EU; vàng dạng khối cũng bị liệt kê. Không dùng trong mỹ phẩm bán tại EU.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ethylhexyl_ethylhexanoate",
+    "scope": "ingredient",
+    "target_id": "ing_ethylhexyl_ethylhexanoate",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Ethylhexyl ethylhexanoat thuộc Phụ lục II/1491 (chất cấm) của EU từ 2024 (độc tính sinh sản). Thay bằng ethylhexyl palmitat, coco-caprylat, dầu nền khác.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_trimethylolpropane_triacrylate_ban",
+    "scope": "ingredient",
+    "target_id": "ing_trimethylolpropane_triacrylate",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Trimethylolpropan triacrylat thuộc Phụ lục II/1718 (chất cấm) của EU: không được dùng trong mỹ phẩm, kể cả gel móng. Monome acrylat chưa trùng hợp hết gây dị ứng tiếp xúc mạnh ở móng và da quanh móng.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]

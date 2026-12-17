@@ -103780,5 +103780,901 @@
     "status": "approved",
     "origin": "plant",
     "is_vegan": true
+  },
+  {
+    "id": "ing_4_methylbenzylidene_camphor",
+    "name_vi": "4-Methylbenzyliden camphor",
+    "name_en": "4-Methylbenzylidene camphor",
+    "inci_name": "4-Methylbenzylidene Camphor",
+    "is_blend": false,
+    "inci_components": [
+      "4-Methylbenzylidene Camphor"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Lọc UV cũ, đã bị cấm. Phụ lục II/1730. Từng là lọc UV (Enzacamene); bị cấm vì nghi gây rối loạn nội tiết.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_3_benzylidene_camphor",
+    "name_vi": "3-Benzyliden camphor",
+    "name_en": "3-Benzylidene camphor",
+    "inci_name": "3-Benzylidene Camphor",
+    "is_blend": false,
+    "inci_components": [
+      "3-Benzylidene Camphor"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Lọc UV cũ, đã bị cấm. Phụ lục II/1379.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_zinc_pyrithione",
+    "name_vi": "Kẽm pyrithion",
+    "name_en": "Zinc pyrithione",
+    "inci_name": "Zinc Pyrithione",
+    "is_blend": false,
+    "inci_components": [
+      "Zinc Pyrithione"
+    ],
+    "functions": [
+      "preservative"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất chống gàu, kháng nấm, đã bị cấm. Phụ lục II/1670 (từ 1/3/2022). Trước đây dùng trong dầu gội trị gàu; nay EU cấm hoàn toàn do độc tính sinh sản.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_quaternium_15",
+    "name_vi": "Quaternium-15",
+    "name_en": "Quaternium-15",
+    "inci_name": "Quaternium-15",
+    "is_blend": false,
+    "inci_components": [
+      "Quaternium-15"
+    ],
+    "functions": [
+      "preservative"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất bảo quản giải phóng formaldehyd, đã bị cấm. Phụ lục II/1385. Chất gây dị ứng tiếp xúc mạnh.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_chloroacetamide",
+    "name_vi": "Cloroacetamid",
+    "name_en": "Chloroacetamide",
+    "inci_name": "Chloroacetamide",
+    "is_blend": false,
+    "inci_components": [
+      "Chloroacetamide"
+    ],
+    "functions": [
+      "preservative"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất bảo quản cũ, đã bị cấm. Phụ lục II/1387.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_chlorophene",
+    "name_vi": "Clorofen",
+    "name_en": "Chlorophene",
+    "inci_name": "Chlorophene",
+    "is_blend": false,
+    "inci_components": [
+      "Chlorophene"
+    ],
+    "functions": [
+      "preservative"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất kháng khuẩn, đã bị cấm. Phụ lục II/1602.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_butylphenyl_methylpropional",
+    "name_vi": "Butylphenyl methylpropional (Lilial)",
+    "name_en": "Butylphenyl methylpropional",
+    "inci_name": "Butylphenyl Methylpropional",
+    "is_blend": false,
+    "inci_components": [
+      "Butylphenyl Methylpropional"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Chất thơm mùi linh lan, đã bị cấm. Phụ lục II/1666 (từ 1/3/2022). Bị phân loại độc tính sinh sản nhóm 1B.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydroxyisohexyl_3_cyclohexene_carboxaldehyde",
+    "name_vi": "Hydroxyisohexyl 3-cyclohexen carboxaldehyd (Lyral)",
+    "name_en": "Hydroxyisohexyl 3-cyclohexene carboxaldehyde",
+    "inci_name": "Hydroxyisohexyl 3-Cyclohexene Carboxaldehyde",
+    "is_blend": false,
+    "inci_components": [
+      "Hydroxyisohexyl 3-Cyclohexene Carboxaldehyde"
+    ],
+    "functions": [
+      "fragrance"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Chất thơm mùi linh lan, đã bị cấm. Phụ lục II/1380 (từ 8/2021). Chất gây dị ứng hương liệu mạnh.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_benzophenone",
+    "name_vi": "Benzophenon",
+    "name_en": "Benzophenone",
+    "inci_name": "Benzophenone",
+    "is_blend": false,
+    "inci_components": [
+      "Benzophenone"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất hấp thụ UV, bảo vệ bao bì, đã bị cấm. Phụ lục II/1703 (từ 1/9/2023). Không nhầm với benzophenone-3, -4 vẫn được phép theo Phụ lục VI.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_paba",
+    "name_vi": "PABA (axit 4-aminobenzoic)",
+    "name_en": "4-Aminobenzoic acid",
+    "inci_name": "Paba",
+    "is_blend": false,
+    "inci_components": [
+      "Paba"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Lọc UV cũ, đã bị cấm. Phụ lục II/167. Các este như ethylhexyl dimethyl PABA (Padimate O) vẫn được phép theo Phụ lục VI/8.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydroquinone",
+    "name_vi": "Hydroquinon",
+    "name_en": "Hydroquinone",
+    "inci_name": "Hydroquinone",
+    "is_blend": false,
+    "inci_components": [
+      "Hydroquinone"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất làm trắng da, bị cấm trong mỹ phẩm. Phụ lục II/1339; chỉ được dùng tối đa 0,02% trong hệ móng giả chuyên nghiệp (Phụ lục III/14). Vẫn bị bán trái phép trong kem trộn làm trắng.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_trimethylbenzoyl_diphenylphosphine_oxide",
+    "name_vi": "Trimethylbenzoyl diphenylphosphin oxid (TPO)",
+    "name_en": "Trimethylbenzoyl diphenylphosphine oxide",
+    "inci_name": "Trimethylbenzoyl Diphenylphosphine Oxide",
+    "is_blend": false,
+    "inci_components": [
+      "Trimethylbenzoyl Diphenylphosphine Oxide"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất khơi mào quang trùng hợp cho gel móng, đã bị cấm. Phụ lục II/1731 (từ 1/9/2025). Bị phân loại độc tính sinh sản nhóm 1B.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_methylthiophenyl_morpholino_isobutanone",
+    "name_vi": "Methylthiophenyl morpholino isobutanon",
+    "name_en": "Methylthiophenyl morpholino isobutanone",
+    "inci_name": "Methylthiophenyl Morpholino Isobutanone",
+    "is_blend": false,
+    "inci_components": [
+      "Methylthiophenyl Morpholino Isobutanone"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất khơi mào quang trùng hợp, đã bị cấm. Phụ lục II/1592.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_benzyl_dimethylamino_morpholinophenyl_butanone",
+    "name_vi": "Benzyl dimethylamino morpholinophenyl butanon",
+    "name_en": "Benzyl dimethylamino morpholinophenyl butanone",
+    "inci_name": "Benzyl Dimethylamino Morpholinophenyl Butanone",
+    "is_blend": false,
+    "inci_components": [
+      "Benzyl Dimethylamino Morpholinophenyl Butanone"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất khơi mào quang trùng hợp, đã bị cấm. Phụ lục II/1614.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_methoxyethyl_acrylate",
+    "name_vi": "Methoxyethyl acrylat",
+    "name_en": "Methoxyethyl acrylate",
+    "inci_name": "Methoxyethyl Acrylate",
+    "is_blend": false,
+    "inci_components": [
+      "Methoxyethyl Acrylate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Monome acrylat, đã bị cấm. Phụ lục II/1668.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_dimethyltolylamine",
+    "name_vi": "Dimethyltolylamin",
+    "name_en": "Dimethyl-p-toluidine",
+    "inci_name": "Dimethyltolylamine",
+    "is_blend": false,
+    "inci_components": [
+      "Dimethyltolylamine"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất xúc tác keo móng, đã bị cấm. Phụ lục II/1745.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_methyl_pyrrolidone",
+    "name_vi": "Methyl pyrrolidon (NMP)",
+    "name_en": "N-Methyl-2-pyrrolidone",
+    "inci_name": "Methyl Pyrrolidone",
+    "is_blend": false,
+    "inci_components": [
+      "Methyl Pyrrolidone"
+    ],
+    "functions": [
+      "solvent"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Dung môi mạnh, đã bị cấm. Phụ lục II/1393. Độc tính sinh sản.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ethyl_pyrrolidone",
+    "name_vi": "Ethyl pyrrolidon (NEP)",
+    "name_en": "N-Ethyl-2-pyrrolidone",
+    "inci_name": "Ethyl Pyrrolidone",
+    "is_blend": false,
+    "inci_components": [
+      "Ethyl Pyrrolidone"
+    ],
+    "functions": [
+      "solvent"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Dung môi mạnh, đã bị cấm. Phụ lục II/1562. Độc tính sinh sản.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_styrene",
+    "name_vi": "Styren",
+    "name_en": "Styrene",
+    "inci_name": "Styrene",
+    "is_blend": false,
+    "inci_components": [
+      "Styrene"
+    ],
+    "functions": [
+      "solvent"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Monome, đã bị cấm. Phụ lục II/1575.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_vinyl_acetate",
+    "name_vi": "Vinyl acetat",
+    "name_en": "Vinyl acetate",
+    "inci_name": "Vinyl Acetate",
+    "is_blend": false,
+    "inci_components": [
+      "Vinyl Acetate"
+    ],
+    "functions": [
+      "solvent"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Monome, đã bị cấm. Phụ lục II/1565.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acetaldehyde",
+    "name_vi": "Acetaldehyd",
+    "name_en": "Acetaldehyde",
+    "inci_name": "Acetaldehyde",
+    "is_blend": false,
+    "inci_components": [
+      "Acetaldehyde"
+    ],
+    "functions": [
+      "solvent"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Dung môi, chất thơm, đã bị cấm. Phụ lục II/1391.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_tetrahydrofurfuryl_alcohol",
+    "name_vi": "Tetrahydrofurfuryl alcohol",
+    "name_en": "Tetrahydrofurfuryl alcohol",
+    "inci_name": "Tetrahydrofurfuryl Alcohol",
+    "is_blend": false,
+    "inci_components": [
+      "Tetrahydrofurfuryl Alcohol"
+    ],
+    "functions": [
+      "solvent"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Dung môi, đã bị cấm. Phụ lục II/1576. Độc tính sinh sản.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_methylene_glycol",
+    "name_vi": "Methylen glycol",
+    "name_en": "Methylene glycol",
+    "inci_name": "Methylene Glycol",
+    "is_blend": false,
+    "inci_components": [
+      "Methylene Glycol"
+    ],
+    "functions": [
+      "preservative"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Dạng hydrat của formaldehyd, đã bị cấm. Phụ lục II/1579. Từng dùng trong sản phẩm duỗi tóc keratin.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_imidazole",
+    "name_vi": "Imidazol",
+    "name_en": "Imidazole",
+    "inci_name": "Imidazole",
+    "is_blend": false,
+    "inci_components": [
+      "Imidazole"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất trung gian, đã bị cấm. Phụ lục II/1589.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_sodium_borate",
+    "name_vi": "Natri borat (borax)",
+    "name_en": "Sodium borate",
+    "inci_name": "Sodium Borate",
+    "is_blend": false,
+    "inci_components": [
+      "Sodium Borate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất đệm, nhũ hoá sáp ong truyền thống, đã bị cấm. Phụ lục II/1396 (muối và este của axit boric). Công thức “sáp ong + borax” cũ không còn hợp lệ ở EU.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ergocalciferol",
+    "name_vi": "Ergocalciferol (vitamin D2)",
+    "name_en": "Ergocalciferol",
+    "inci_name": "Ergocalciferol",
+    "is_blend": false,
+    "inci_components": [
+      "Ergocalciferol"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Vitamin D2, bị cấm trong mỹ phẩm. Phụ lục II/335 (vitamin D2 và D3).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cholecalciferol",
+    "name_vi": "Cholecalciferol (vitamin D3)",
+    "name_en": "Cholecalciferol",
+    "inci_name": "Cholecalciferol",
+    "is_blend": false,
+    "inci_components": [
+      "Cholecalciferol"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Vitamin D3, bị cấm trong mỹ phẩm. Phụ lục II/335.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "animal",
+    "is_vegan": false
+  },
+  {
+    "id": "ing_colloidal_silver",
+    "name_vi": "Bạc keo",
+    "name_en": "Colloidal silver",
+    "inci_name": "Colloidal Silver",
+    "is_blend": false,
+    "inci_components": [
+      "Colloidal Silver"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất kháng khuẩn quảng cáo, bị cấm. Phụ lục II/1727 (bạc nano và bạc dạng khối).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_platinum",
+    "name_vi": "Bạch kim",
+    "name_en": "Platinum",
+    "inci_name": "Platinum",
+    "is_blend": false,
+    "inci_components": [
+      "Platinum"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Kim loại quý trong mỹ phẩm quảng cáo, dạng nano bị cấm. Phụ lục II/1729.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_datura_stramonium_leaf_extract",
+    "name_vi": "Chiết xuất lá cà độc dược",
+    "name_en": "Datura stramonium leaf extract",
+    "inci_name": "Datura Stramonium Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Datura Stramonium Leaf Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất thực vật bị cấm. Phụ lục II/301. Chứa alkaloid tropan độc (atropin, scopolamin).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_mentha_pulegium_oil",
+    "name_vi": "Tinh dầu bạc hà hăng (pennyroyal)",
+    "name_en": "Pennyroyal oil",
+    "inci_name": "Mentha Pulegium Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Mentha Pulegium Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Tinh dầu bị cấm. Thuộc danh mục chất cấm của EU. Chứa pulegone gây độc gan, từng gây ngộ độc nặng khi uống.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ficus_carica_leaf_extract",
+    "name_vi": "Chiết xuất lá sung (vả)",
+    "name_en": "Fig leaf extract",
+    "inci_name": "Ficus Carica Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Ficus Carica Leaf Extract"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất bị cấm. Thuộc danh mục chất cấm của EU. Chứa furocoumarin gây bỏng nắng nặng (viêm da ánh nắng thực vật). Dầu ép từ hạt sung thì vẫn dùng được.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_areca_catechu_seed_extract",
+    "name_vi": "Chiết xuất hạt cau",
+    "name_en": "Areca nut extract",
+    "inci_name": "Areca Catechu Seed Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Areca Catechu Seed Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chiết xuất bị cấm. Thuộc danh mục chất cấm của EU. Hạt cau (arecolin) bị IARC xếp nhóm 1 gây ung thư ở người.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_lippia_citriodora_leaf_oil",
+    "name_vi": "Tinh dầu cỏ roi ngựa chanh (verbena)",
+    "name_en": "Lemon verbena oil",
+    "inci_name": "Lippia Citriodora Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Lippia Citriodora Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [
+      "fragrance",
+      "citral"
+    ],
+    "notes": "Tinh dầu bị cấm khi dùng làm hương liệu. Thuộc danh mục chất cấm của EU khi dùng làm thành phần hương liệu (gây mẫn cảm mạnh). Chiết xuất lá nước hoặc nước cất vẫn có mục riêng.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
   }
 ]
