@@ -2021,6 +2021,8 @@ a.flow-step:hover { border-color: var(--accent); }
 .nav-group.active > summary { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
 .nav-group.active > summary .icon { color: var(--accent); font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
 .nav-panel.group-panel { min-width: 320px; max-width: 360px; padding: 0.45rem; }
+/* Cầu nối vô hình qua khe 8px giữa icon và bảng, để rê chuột xuống bảng không làm bảng đóng */
+.nav-panel.group-panel::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
 .group-panel-head { display: flex; gap: 0.55rem; align-items: flex-start; padding: 0.45rem 0.65rem 0.55rem; margin-bottom: 0.25rem; border-bottom: 1px solid var(--line); }
 .group-panel-head > .icon { font-size: 24px; color: var(--accent); flex: none; margin-top: 0.05rem; }
 .nav-panel.group-panel a { display: grid; gap: 0.05rem; padding: 0.4rem 0.65rem; }
