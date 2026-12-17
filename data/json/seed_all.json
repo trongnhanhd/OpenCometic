@@ -106224,6 +106224,1165 @@
       "status": "approved",
       "origin": "plant",
       "is_vegan": true
+    },
+    {
+      "id": "ing_ci_75130",
+      "name_vi": "CI 75130 (carotenoid)",
+      "name_en": "Carotene",
+      "inci_name": "Ci 75130",
+      "is_blend": false,
+      "inci_components": [
+        "Ci 75130"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất màu vàng cam (beta-apo-8'-carotenal và nhóm caroten). Phụ lục IV/111.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cochineal",
+      "name_vi": "Cochineal (carmine)",
+      "name_en": "Cochineal",
+      "inci_name": "Cochineal",
+      "is_blend": false,
+      "inci_components": [
+        "Cochineal"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Chất màu đỏ từ rệp son. Phụ lục IV/115. Cùng nhóm với carmine, CI 75470; nguồn gốc côn trùng.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
+    },
+    {
+      "id": "ing_pigment_red_57_1",
+      "name_vi": "Pigment Red 57:1 (CI 15850:1)",
+      "name_en": "Pigment Red 57:1",
+      "inci_name": "Pigment Red 57:1",
+      "is_blend": false,
+      "inci_components": [
+        "Pigment Red 57:1"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất màu đỏ hồng cho son. Phụ lục IV/27. Phụ lục III/296 giới hạn 0,4% khi dùng làm chất nhuộm tóc.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_acid_blue_74_aluminum_lake",
+      "name_vi": "Acid Blue 74 aluminum lake (indigotin lake)",
+      "name_en": "Acid Blue 74 aluminum lake",
+      "inci_name": "Acid Blue 74 Aluminum Lake",
+      "is_blend": false,
+      "inci_components": [
+        "Acid Blue 74 Aluminum Lake"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Chất màu xanh chàm dạng lake. Phụ lục IV/99.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_acid_red_27_aluminum_lake",
+      "name_vi": "Acid Red 27 aluminum lake (amaranth lake)",
+      "name_en": "Acid Red 27 aluminum lake",
+      "inci_name": "Acid Red 27 Aluminum Lake",
+      "is_blend": false,
+      "inci_components": [
+        "Acid Red 27 Aluminum Lake"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "solid",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Chất màu đỏ dạng lake. Phụ lục IV/33 cho phép dùng làm chất màu, nhưng Phụ lục II/1350 cấm dùng làm chất nhuộm tóc.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iv"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_trans_rose_ketone_5",
+      "name_vi": "trans-Rose keton-5",
+      "name_en": "trans-Rose ketone-5",
+      "inci_name": "Trans-Rose Ketone-5",
+      "is_blend": false,
+      "inci_components": [
+        "Trans-Rose Ketone-5"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.02
+      },
+      "allergens": [
+        "rose_ketones",
+        "fragrance"
+      ],
+      "notes": "Chất thơm mùi hoa hồng. Phụ lục III/159: tối đa 0,02%; ghi nhãn là Rose Ketones.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_furfural",
+      "name_vi": "Furfural",
+      "name_en": "Furfural",
+      "inci_name": "Furfural",
+      "is_blend": false,
+      "inci_components": [
+        "Furfural"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.0001,
+        "max": 0.001
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Chất thơm mùi hạnh nhân, caramel. Phụ lục III/312: tối đa 0,001% trong thành phẩm.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_6_methyl_coumarin",
+      "name_vi": "6-Methyl coumarin",
+      "name_en": "6-Methyl coumarin",
+      "inci_name": "6-Methyl Coumarin",
+      "is_blend": false,
+      "inci_components": [
+        "6-Methyl Coumarin"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.0001,
+        "max": 0.003
+      },
+      "allergens": [
+        "coumarin",
+        "fragrance"
+      ],
+      "notes": "Chất thơm mùi cỏ khô, vani. Phụ lục III/46: chỉ dùng trong sản phẩm vùng miệng, tối đa 0,003%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_evernia_prunastri_lichen_extract",
+      "name_vi": "Chiết xuất địa y rêu sồi",
+      "name_en": "Oak moss lichen extract",
+      "inci_name": "Evernia Prunastri Lichen Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Evernia Prunastri Lichen Extract"
+      ],
+      "functions": [
+        "fragrance",
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.1
+      },
+      "allergens": [
+        "evernia_prunastri",
+        "fragrance"
+      ],
+      "notes": "Hương rêu, gỗ, định hương cho nước hoa. Phụ lục III/91. Atranol và cloroatranol trong rêu sồi phải dưới 2 ppm.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_pinus_nigra_bud_needle_extract",
+      "name_vi": "Chiết xuất chồi, lá thông đen",
+      "name_en": "Black pine bud extract",
+      "inci_name": "Pinus Nigra Bud/Needle Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Pinus Nigra Bud/Needle Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 1.0
+      },
+      "allergens": [
+        "limonene",
+        "pinene"
+      ],
+      "notes": "Chiết xuất hương thông, làm sạch. Phụ lục III/111: giới hạn áp cho terpen tự do trong nguyên liệu, không phải cho thành phẩm.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_terpenes_and_terpenoids_sinpine",
+      "name_vi": "Terpen và terpenoid (sinpine)",
+      "name_en": "Terpenes and terpenoids (sinpine)",
+      "inci_name": "Terpenes And Terpenoids Sinpine",
+      "is_blend": false,
+      "inci_components": [
+        "Terpenes And Terpenoids Sinpine"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 0.5
+      },
+      "allergens": [
+        "limonene",
+        "fragrance"
+      ],
+      "notes": "Hỗn hợp terpen từ nhựa thông, hương thông. Phụ lục III/130: hàm lượng peroxid phải dưới 10 mmol/L.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_1_methyl_4_methylvinyl_cyclohexene",
+      "name_vi": "1-Methyl-4-methylvinyl-cyclohexen (dl-limonene)",
+      "name_en": "dl-Limonene",
+      "inci_name": "1-Methyl-4-Methylvinyl-Cyclohexene",
+      "is_blend": false,
+      "inci_components": [
+        "1-Methyl-4-Methylvinyl-Cyclohexene"
+      ],
+      "functions": [
+        "fragrance"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.01,
+        "max": 1.0
+      },
+      "allergens": [
+        "limonene",
+        "fragrance"
+      ],
+      "notes": "Chất thơm hương cam chanh. Phụ lục III/88: hàm lượng peroxid phải dưới 20 mmol/L.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_arachis_hypogaea_flour",
+      "name_vi": "Bột lạc (đậu phộng)",
+      "name_en": "Peanut flour",
+      "inci_name": "Arachis Hypogaea Flour",
+      "is_blend": false,
+      "inci_components": [
+        "Arachis Hypogaea Flour"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 10.0
+      },
+      "allergens": [
+        "peanut"
+      ],
+      "notes": "Bột thực vật, tẩy tế bào chết, làm mặt nạ. Phụ lục III/306: tổng protein lạc phải dưới 0,5 ppm.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sulfated_peanut_oil",
+      "name_vi": "Dầu lạc sulfat hoá",
+      "name_en": "Sulfated peanut oil",
+      "inci_name": "Sulfated Peanut Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Sulfated Peanut Oil"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [
+        "peanut"
+      ],
+      "notes": "Chất hoạt động bề mặt từ dầu lạc. Phụ lục III/306: tổng protein lạc phải dưới 0,5 ppm.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_silver_nitrate",
+      "name_vi": "Bạc nitrat",
+      "name_en": "Silver nitrate",
+      "inci_name": "Silver Nitrate",
+      "is_blend": false,
+      "inci_components": [
+        "Silver Nitrate"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 0.0
+      },
+      "allergens": [],
+      "notes": "Chất nhuộm lông mi, chân mày. Phụ lục III/48: chỉ dùng để nhuộm lông mi và lông mày, tối đa 4%. Bắt buộc ghi “Contains silver nitrate. Rinse eyes immediately if product comes into contact with them.”",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "mineral",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_thimerosal",
+      "name_vi": "Thimerosal (thiomersal)",
+      "name_en": "Thimerosal",
+      "inci_name": "Thimerosal",
+      "is_blend": false,
+      "inci_components": [
+        "Thimerosal"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 0.0
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản thuỷ ngân cho sản phẩm vùng mắt. Phụ lục V/16: chỉ cho sản phẩm vùng mắt, tối đa 0,007% tính theo Hg. Bắt buộc ghi “Contains Thiomersal”.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_phenyl_mercuric_acetate",
+      "name_vi": "Phenyl thuỷ ngân acetat",
+      "name_en": "Phenylmercuric acetate",
+      "inci_name": "Phenyl Mercuric Acetate",
+      "is_blend": false,
+      "inci_components": [
+        "Phenyl Mercuric Acetate"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 0.0
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản thuỷ ngân cho sản phẩm vùng mắt. Phụ lục V/17: chỉ cho sản phẩm vùng mắt, tối đa 0,007% tính theo Hg. Bắt buộc ghi “Contains Phenylmercuric compounds”.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_p_phenylenediamine",
+      "name_vi": "p-Phenylenediamin (PPD)",
+      "name_en": "p-Phenylenediamine",
+      "inci_name": "P-Phenylenediamine",
+      "is_blend": false,
+      "inci_components": [
+        "P-Phenylenediamine"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Chất nhuộm tóc gốc (oxy hoá), cho màu nâu đen. Phụ lục III/8: tối đa 2% tính theo bazơ tự do sau khi trộn với chất oxy hoá; chỉ cho thuốc nhuộm tóc. Nhuộm lông mi chỉ dành cho thợ chuyên nghiệp.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_toluene_2_5_diamine",
+      "name_vi": "Toluene-2,5-diamin",
+      "name_en": "Toluene-2,5-diamine",
+      "inci_name": "Toluene-2,5-Diamine",
+      "is_blend": false,
+      "inci_components": [
+        "Toluene-2,5-Diamine"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Chất nhuộm tóc gốc, cho màu nâu. Phụ lục III/9: tối đa 2% tính theo bazơ tự do sau khi trộn; chỉ cho thuốc nhuộm tóc.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_p_aminophenol",
+      "name_vi": "p-Aminophenol",
+      "name_en": "p-Aminophenol",
+      "inci_name": "P-Aminophenol",
+      "is_blend": false,
+      "inci_components": [
+        "P-Aminophenol"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 0.9
+      },
+      "allergens": [],
+      "notes": "Chất nhuộm tóc gốc, cho tông đỏ cam. Phụ lục III/272: chỉ dùng trong thuốc nhuộm tóc; mức tối đa sau khi trộn theo quy định.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_m_aminophenol",
+      "name_vi": "m-Aminophenol",
+      "name_en": "m-Aminophenol",
+      "inci_name": "M-Aminophenol",
+      "is_blend": false,
+      "inci_components": [
+        "M-Aminophenol"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 1.2
+      },
+      "allergens": [],
+      "notes": "Chất ghép màu (coupler) cho tông nâu đỏ. Phụ lục III/217: chỉ dùng trong thuốc nhuộm tóc.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_4_amino_m_cresol",
+      "name_vi": "4-Amino-m-cresol",
+      "name_en": "4-Amino-m-cresol",
+      "inci_name": "4-Amino-M-Cresol",
+      "is_blend": false,
+      "inci_components": [
+        "4-Amino-M-Cresol"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 1.5
+      },
+      "allergens": [],
+      "notes": "Chất ghép màu cho tông đỏ. Phụ lục III/244: chỉ dùng trong thuốc nhuộm tóc.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_4_amino_2_hydroxytoluene",
+      "name_vi": "4-Amino-2-hydroxytoluene",
+      "name_en": "4-Amino-2-hydroxytoluene",
+      "inci_name": "4-Amino-2-Hydroxytoluene",
+      "is_blend": false,
+      "inci_components": [
+        "4-Amino-2-Hydroxytoluene"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 1.5
+      },
+      "allergens": [],
+      "notes": "Chất ghép màu cho tông đỏ nâu. Phụ lục III/241: chỉ dùng trong thuốc nhuộm tóc.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_resorcinol",
+      "name_vi": "Resorcinol",
+      "name_en": "Resorcinol",
+      "inci_name": "Resorcinol",
+      "is_blend": false,
+      "inci_components": [
+        "Resorcinol"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất ghép màu, cho tông vàng nâu. Phụ lục III/22: trong thuốc nhuộm tóc tối đa 1,25% (loại chuyên nghiệp 2,5%); nước dưỡng tóc và dầu gội tối đa 0,5%. Bắt buộc ghi “Contains resorcinol”.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_2_methylresorcinol",
+      "name_vi": "2-Methylresorcinol",
+      "name_en": "2-Methylresorcinol",
+      "inci_name": "2-Methylresorcinol",
+      "is_blend": false,
+      "inci_components": [
+        "2-Methylresorcinol"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 1.8
+      },
+      "allergens": [],
+      "notes": "Chất ghép màu cho tông xanh lục, nâu. Phụ lục III/243: thuốc nhuộm không oxy hoá tối đa 1,8%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_4_chlororesorcinol",
+      "name_vi": "4-Clororesorcinol",
+      "name_en": "4-Chlororesorcinol",
+      "inci_name": "4-Chlororesorcinol",
+      "is_blend": false,
+      "inci_components": [
+        "4-Chlororesorcinol"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 2.5
+      },
+      "allergens": [],
+      "notes": "Chất ghép màu cho tông vàng, nâu. Phụ lục III/199: chỉ dùng trong thuốc nhuộm tóc oxy hoá.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_2_amino_4_hydroxyethylaminoanisole",
+      "name_vi": "2-Amino-4-hydroxyethylaminoanisol",
+      "name_en": "2-Amino-4-hydroxyethylaminoanisole",
+      "inci_name": "2-Amino-4-Hydroxyethylaminoanisole",
+      "is_blend": false,
+      "inci_components": [
+        "2-Amino-4-Hydroxyethylaminoanisole"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 1.5
+      },
+      "allergens": [],
+      "notes": "Chất nhuộm tóc gốc cho tông tím, xanh. Phụ lục III/245: chỉ dùng trong thuốc nhuộm tóc oxy hoá.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_phenyl_methyl_pyrazolone",
+      "name_vi": "Phenyl methyl pyrazolon",
+      "name_en": "Phenyl methyl pyrazolone",
+      "inci_name": "Phenyl Methyl Pyrazolone",
+      "is_blend": false,
+      "inci_components": [
+        "Phenyl Methyl Pyrazolone"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 0.25
+      },
+      "allergens": [],
+      "notes": "Chất ghép màu cho tông vàng. Phụ lục III/228: chỉ dùng trong thuốc nhuộm tóc oxy hoá.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_2_6_diaminopyridine",
+      "name_vi": "2,6-Diaminopyridin",
+      "name_en": "2,6-Diaminopyridine",
+      "inci_name": "2,6-Diaminopyridine",
+      "is_blend": false,
+      "inci_components": [
+        "2,6-Diaminopyridine"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 0.15
+      },
+      "allergens": [],
+      "notes": "Chất ghép màu cho tông xanh, tím. Phụ lục III/285: chỉ dùng trong thuốc nhuộm tóc; nhuộm lông mi dành cho thợ chuyên nghiệp.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tetraaminopyrimidine_sulfate",
+      "name_vi": "Tetraaminopyrimidin sulfat",
+      "name_en": "Tetraaminopyrimidine sulfate",
+      "inci_name": "Tetraaminopyrimidine Sulfate",
+      "is_blend": false,
+      "inci_components": [
+        "Tetraaminopyrimidine Sulfate"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Chất ghép màu cho tông vàng. Phụ lục III/200: thuốc nhuộm oxy hoá tối đa 3,4% (sau khi trộn), không oxy hoá tối đa 2,0%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hc_red_no_3",
+      "name_vi": "HC Red No. 3",
+      "name_en": "HC Red No. 3",
+      "inci_name": "Hc Red No. 3",
+      "is_blend": false,
+      "inci_components": [
+        "Hc Red No. 3"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Chất nhuộm tóc trực tiếp màu đỏ. Phụ lục III/266: thuốc nhuộm không oxy hoá tối đa 3,0%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hc_blue_no_2",
+      "name_vi": "HC Blue No. 2",
+      "name_en": "HC Blue No. 2",
+      "inci_name": "Hc Blue No. 2",
+      "is_blend": false,
+      "inci_components": [
+        "Hc Blue No. 2"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 2.8
+      },
+      "allergens": [],
+      "notes": "Chất nhuộm tóc trực tiếp màu xanh. Phụ lục III/247: tối đa 2,8%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hc_yellow_no_2",
+      "name_vi": "HC Yellow No. 2",
+      "name_en": "HC Yellow No. 2",
+      "inci_name": "Hc Yellow No. 2",
+      "is_blend": false,
+      "inci_components": [
+        "Hc Yellow No. 2"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Chất nhuộm tóc trực tiếp màu vàng. Phụ lục III/255: thuốc nhuộm không oxy hoá tối đa 1,0%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_basic_red_76",
+      "name_vi": "Basic Red 76",
+      "name_en": "Basic Red 76",
+      "inci_name": "Basic Red 76",
+      "is_blend": false,
+      "inci_components": [
+        "Basic Red 76"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Chất nhuộm tóc trực tiếp cation, màu đỏ. Phụ lục III/267: thuốc nhuộm không oxy hoá tối đa 2,0%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_basic_brown_17",
+      "name_vi": "Basic Brown 17",
+      "name_en": "Basic Brown 17",
+      "inci_name": "Basic Brown 17",
+      "is_blend": false,
+      "inci_components": [
+        "Basic Brown 17"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Chất nhuộm tóc trực tiếp cation, màu nâu. Phụ lục III/304: thuốc nhuộm không oxy hoá tối đa 2,0%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_basic_yellow_57",
+      "name_vi": "Basic Yellow 57",
+      "name_en": "Basic Yellow 57",
+      "inci_name": "Basic Yellow 57",
+      "is_blend": false,
+      "inci_components": [
+        "Basic Yellow 57"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Chất nhuộm tóc trực tiếp cation, màu vàng. Phụ lục III/262: thuốc nhuộm không oxy hoá tối đa 2,0%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hydroxyethyl_p_phenylenediamine_sulfate",
+      "name_vi": "Hydroxyethyl-p-phenylenediamin sulfat",
+      "name_en": "Hydroxyethyl-p-phenylenediamine sulfate",
+      "inci_name": "Hydroxyethyl-P-Phenylenediamine Sulfate",
+      "is_blend": false,
+      "inci_components": [
+        "Hydroxyethyl-P-Phenylenediamine Sulfate"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Chất nhuộm tóc gốc cho tông xanh đen. Phụ lục III/206: chỉ dùng trong thuốc nhuộm tóc oxy hoá.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_1_3_bis_2_4_diaminophenoxy_propane",
+      "name_vi": "1,3-Bis-(2,4-diaminophenoxy)propan",
+      "name_en": "1,3-Bis-(2,4-diaminophenoxy)propane",
+      "inci_name": "1,3-Bis-(2,4-Diaminophenoxy)propane",
+      "is_blend": false,
+      "inci_components": [
+        "1,3-Bis-(2,4-Diaminophenoxy)propane"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 1.2
+      },
+      "allergens": [],
+      "notes": "Chất ghép màu cho tông xanh, tím. Phụ lục III/202, 226: chỉ dùng trong thuốc nhuộm tóc.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_6_hydroxyindole",
+      "name_vi": "6-Hydroxyindol",
+      "name_en": "6-Hydroxyindole",
+      "inci_name": "6-Hydroxyindole",
+      "is_blend": false,
+      "inci_components": [
+        "6-Hydroxyindole"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất ghép màu tự nhiên hoá cho tông nâu. Phụ lục III/209: chỉ dùng trong thuốc nhuộm tóc oxy hoá.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_dihydroxyindole",
+      "name_vi": "Dihydroxyindol",
+      "name_en": "Dihydroxyindole",
+      "inci_name": "Dihydroxyindole",
+      "is_blend": false,
+      "inci_components": [
+        "Dihydroxyindole"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất tạo màu kiểu melanin cho tông nâu đen. Phụ lục III/207: chỉ dùng trong thuốc nhuộm tóc.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_indigofera_tinctoria_leaf_powder",
+      "name_vi": "Bột lá chàm (indigo)",
+      "name_en": "Indigofera tinctoria leaf powder",
+      "inci_name": "Indigofera Tinctoria Leaf Powder",
+      "is_blend": false,
+      "inci_components": [
+        "Indigofera Tinctoria Leaf Powder"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 25.0
+      },
+      "allergens": [],
+      "notes": "Bột nhuộm tóc thực vật cho tông xanh đen. Phụ lục III/320: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 25%.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_lawsonia_inermis_leaf_powder",
+      "name_vi": "Bột lá móng (henna)",
+      "name_en": "Henna leaf powder",
+      "inci_name": "Lawsonia Inermis Leaf Powder",
+      "is_blend": false,
+      "inci_components": [
+        "Lawsonia Inermis Leaf Powder"
+      ],
+      "functions": [
+        "colorant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 25.0
+      },
+      "allergens": [],
+      "notes": "Bột nhuộm tóc, móng truyền thống cho tông cam đỏ. Henna nguyên chất chỉ cho màu cam đỏ. Mọi loại “henna đen” cho màu đen đều có thêm chất nhuộm oxy hoá.",
+      "source_ids": [
+        "src_cosing",
+        "src_eu_annex_iii"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
     }
   ],
   "regulatory_limits": [
@@ -116897,6 +118056,240 @@
       "basis": "as_is",
       "acid_factor": 1.0,
       "conditions": "Tính theo methyl salicylat (tinh dầu này gần như toàn methyl salicylat); không dùng cho trẻ em.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_trans_rose_ketone_5",
+      "ingredient_id": "ing_trans_rose_ketone_5",
+      "jurisdiction": "EU",
+      "ref": "Annex III/159",
+      "product_type": "all",
+      "max_pct": 0.02,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_furfural",
+      "ingredient_id": "ing_furfural",
+      "jurisdiction": "EU",
+      "ref": "Annex III/312",
+      "product_type": "all",
+      "max_pct": 0.001,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": null,
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_6_methyl_coumarin",
+      "ingredient_id": "ing_6_methyl_coumarin",
+      "jurisdiction": "EU",
+      "ref": "Annex III/46",
+      "product_type": "all",
+      "max_pct": 0.003,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ dùng trong sản phẩm vùng miệng.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_silver_nitrate",
+      "ingredient_id": "ing_silver_nitrate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/48",
+      "product_type": "all",
+      "max_pct": 4.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ để nhuộm lông mi, lông mày; bắt buộc ghi cảnh báo rửa mắt ngay khi dính sản phẩm.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_thimerosal",
+      "ingredient_id": "ing_thimerosal",
+      "jurisdiction": "EU",
+      "ref": "Annex V/16",
+      "product_type": "all",
+      "max_pct": 0.007,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ cho sản phẩm vùng mắt; tính theo Hg.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_phenyl_mercuric_acetate",
+      "ingredient_id": "ing_phenyl_mercuric_acetate",
+      "jurisdiction": "EU",
+      "ref": "Annex V/17",
+      "product_type": "all",
+      "max_pct": 0.007,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ cho sản phẩm vùng mắt; tính theo Hg.",
+      "source_id": "src_eu_annex_v",
+      "note": null
+    },
+    {
+      "id": "lim_resorcinol",
+      "ingredient_id": "ing_resorcinol",
+      "jurisdiction": "EU",
+      "ref": "Annex III/22",
+      "product_type": "all",
+      "max_pct": 0.5,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Nước dưỡng tóc và dầu gội 0,5%; thuốc nhuộm tóc 1,25% sau khi trộn (loại chuyên nghiệp 2,5%).",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_2_methylresorcinol",
+      "ingredient_id": "ing_2_methylresorcinol",
+      "jurisdiction": "EU",
+      "ref": "Annex III/243",
+      "product_type": "all",
+      "max_pct": 1.8,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Thuốc nhuộm tóc không oxy hoá.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_basic_red_76",
+      "ingredient_id": "ing_basic_red_76",
+      "jurisdiction": "EU",
+      "ref": "Annex III/267",
+      "product_type": "all",
+      "max_pct": 2.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Thuốc nhuộm tóc không oxy hoá.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_basic_brown_17",
+      "ingredient_id": "ing_basic_brown_17",
+      "jurisdiction": "EU",
+      "ref": "Annex III/304",
+      "product_type": "all",
+      "max_pct": 2.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Thuốc nhuộm tóc không oxy hoá.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_basic_yellow_57",
+      "ingredient_id": "ing_basic_yellow_57",
+      "jurisdiction": "EU",
+      "ref": "Annex III/262",
+      "product_type": "all",
+      "max_pct": 2.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Thuốc nhuộm tóc không oxy hoá.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_hc_red_no_3",
+      "ingredient_id": "ing_hc_red_no_3",
+      "jurisdiction": "EU",
+      "ref": "Annex III/266",
+      "product_type": "all",
+      "max_pct": 3.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Thuốc nhuộm tóc không oxy hoá.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_hc_blue_no_2",
+      "ingredient_id": "ing_hc_blue_no_2",
+      "jurisdiction": "EU",
+      "ref": "Annex III/247",
+      "product_type": "all",
+      "max_pct": 2.8,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Thuốc nhuộm tóc.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_hc_yellow_no_2",
+      "ingredient_id": "ing_hc_yellow_no_2",
+      "jurisdiction": "EU",
+      "ref": "Annex III/255",
+      "product_type": "all",
+      "max_pct": 1.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Thuốc nhuộm tóc không oxy hoá.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_tetraaminopyrimidine_sulfate",
+      "ingredient_id": "ing_tetraaminopyrimidine_sulfate",
+      "jurisdiction": "EU",
+      "ref": "Annex III/200",
+      "product_type": "all",
+      "max_pct": 2.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Thuốc nhuộm tóc không oxy hoá 2,0%; loại oxy hoá 3,4% sau khi trộn.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_indigofera_tinctoria_leaf_powder",
+      "ingredient_id": "ing_indigofera_tinctoria_leaf_powder",
+      "jurisdiction": "EU",
+      "ref": "Annex III/320",
+      "product_type": "all",
+      "max_pct": 25.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Chỉ dùng trong thuốc nhuộm tóc không oxy hoá.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_p_phenylenediamine",
+      "ingredient_id": "ing_p_phenylenediamine",
+      "jurisdiction": "EU",
+      "ref": "Annex III/8",
+      "product_type": "all",
+      "max_pct": 2.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Tính theo bazơ tự do, sau khi trộn với chất oxy hoá; chỉ cho thuốc nhuộm tóc.",
+      "source_id": "src_eu_annex_iii",
+      "note": null
+    },
+    {
+      "id": "lim_toluene_2_5_diamine",
+      "ingredient_id": "ing_toluene_2_5_diamine",
+      "jurisdiction": "EU",
+      "ref": "Annex III/9",
+      "product_type": "all",
+      "max_pct": 2.0,
+      "basis": "as_is",
+      "acid_factor": 1.0,
+      "conditions": "Tính theo bazơ tự do, sau khi trộn; chỉ cho thuốc nhuộm tóc.",
       "source_id": "src_eu_annex_iii",
       "note": null
     }
@@ -131989,6 +133382,720 @@
       "severity": "warning",
       "category": "dosage",
       "text_vi": "Lá liên mộc (comfrey) chứa alkaloid pyrrolizidin gây độc gan. Chỉ dùng chiết xuất đã loại PA, không bôi lên da trầy xước, không dùng cho trẻ em và phụ nữ mang thai, không dùng liên tục quá 4–6 tuần.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_ci_75130",
+      "scope": "ingredient",
+      "target_id": "ing_ci_75130",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "CI 75130 (carotenoid): Bột màu: đeo khẩu trang khi cân, tránh hít bụi. Phụ lục IV/111.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_cochineal",
+      "scope": "ingredient",
+      "target_id": "ing_cochineal",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Cochineal (carmine): Bột màu: đeo khẩu trang khi cân, tránh hít bụi. Phụ lục IV/115. Cùng nhóm với carmine, CI 75470; nguồn gốc côn trùng.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_pigment_red_57_1",
+      "scope": "ingredient",
+      "target_id": "ing_pigment_red_57_1",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Pigment Red 57:1 (CI 15850:1): Bột màu: đeo khẩu trang khi cân, tránh hít bụi. Phụ lục IV/27. Phụ lục III/296 giới hạn 0,4% khi dùng làm chất nhuộm tóc.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_acid_blue_74_aluminum_lake",
+      "scope": "ingredient",
+      "target_id": "ing_acid_blue_74_aluminum_lake",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Acid Blue 74 aluminum lake (indigotin lake): Bột màu: đeo khẩu trang khi cân, tránh hít bụi. Phụ lục IV/99.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_acid_red_27_aluminum_lake",
+      "scope": "ingredient",
+      "target_id": "ing_acid_red_27_aluminum_lake",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Acid Red 27 aluminum lake (amaranth lake): Bột màu: đeo khẩu trang khi cân, tránh hít bụi. Phụ lục IV/33 cho phép dùng làm chất màu, nhưng Phụ lục II/1350 cấm dùng làm chất nhuộm tóc.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_trans_rose_ketone_5",
+      "scope": "ingredient",
+      "target_id": "ing_trans_rose_ketone_5",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "trans-Rose keton-5: Chất gây mẫn cảm; EU giới hạn 0,02%. Phụ lục III/159: tối đa 0,02%; ghi nhãn là Rose Ketones.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_furfural",
+      "scope": "ingredient",
+      "target_id": "ing_furfural",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Furfural: EU giới hạn rất thấp (0,001%); gây kích ứng mắt, hô hấp. Phụ lục III/312: tối đa 0,001% trong thành phẩm.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_6_methyl_coumarin",
+      "scope": "ingredient",
+      "target_id": "ing_6_methyl_coumarin",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "6-Methyl coumarin: Chỉ được dùng trong sản phẩm vùng miệng ở mức 0,003%; gây nhạy cảm ánh sáng. Phụ lục III/46: chỉ dùng trong sản phẩm vùng miệng, tối đa 0,003%.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_evernia_prunastri_lichen_extract",
+      "scope": "ingredient",
+      "target_id": "ing_evernia_prunastri_lichen_extract",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Chiết xuất địa y rêu sồi: Chất gây dị ứng hương liệu phải ghi nhãn; dùng loại đã giảm atranol. Phụ lục III/91. Atranol và cloroatranol trong rêu sồi phải dưới 2 ppm.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_pinus_nigra_bud_needle_extract",
+      "scope": "ingredient",
+      "target_id": "ing_pinus_nigra_bud_needle_extract",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Chiết xuất chồi, lá thông đen: Terpen bị oxy hoá gây mẫn cảm; bảo quản kín, mát. Phụ lục III/111: giới hạn áp cho terpen tự do trong nguyên liệu, không phải cho thành phẩm.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_terpenes_and_terpenoids_sinpine",
+      "scope": "ingredient",
+      "target_id": "ing_terpenes_and_terpenoids_sinpine",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Terpen và terpenoid (sinpine): Chỉ dùng loại có chỉ số peroxid thấp; terpen oxy hoá gây viêm da tiếp xúc. Phụ lục III/130: hàm lượng peroxid phải dưới 10 mmol/L.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_1_methyl_4_methylvinyl_cyclohexene",
+      "scope": "ingredient",
+      "target_id": "ing_1_methyl_4_methylvinyl_cyclohexene",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "1-Methyl-4-methylvinyl-cyclohexen (dl-limonene): Chỉ dùng loại có chỉ số peroxid thấp; dạng oxy hoá gây mẫn cảm mạnh. Phụ lục III/88: hàm lượng peroxid phải dưới 20 mmol/L.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_arachis_hypogaea_flour",
+      "scope": "ingredient",
+      "target_id": "ing_arachis_hypogaea_flour",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Bột lạc (đậu phộng): Dị nguyên lạc: chỉ dùng nguyên liệu có chứng nhận protein lạc dưới 0,5 ppm; ghi rõ trên nhãn. Phụ lục III/306: tổng protein lạc phải dưới 0,5 ppm.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_sulfated_peanut_oil",
+      "scope": "ingredient",
+      "target_id": "ing_sulfated_peanut_oil",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Dầu lạc sulfat hoá: Dị nguyên lạc: yêu cầu chứng nhận protein lạc dưới 0,5 ppm. Phụ lục III/306: tổng protein lạc phải dưới 0,5 ppm.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_silver_nitrate",
+      "scope": "ingredient",
+      "target_id": "ing_silver_nitrate",
+      "severity": "danger",
+      "category": "legal",
+      "text_vi": "Bạc nitrat: Không dùng trong mỹ phẩm tự làm: gây bỏng hoá học, nhuộm đen da vĩnh viễn, rất nguy hiểm cho mắt. Phụ lục III/48: chỉ dùng để nhuộm lông mi và lông mày, tối đa 4%. Bắt buộc ghi “Contains silver nitrate. Rinse eyes immediately if product comes into contact with them.”",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_thimerosal",
+      "scope": "ingredient",
+      "target_id": "ing_thimerosal",
+      "severity": "danger",
+      "category": "legal",
+      "text_vi": "Thimerosal (thiomersal): Hợp chất thuỷ ngân hữu cơ, độc thần kinh; không dùng trong mỹ phẩm tự làm. Phụ lục V/16: chỉ cho sản phẩm vùng mắt, tối đa 0,007% tính theo Hg. Bắt buộc ghi “Contains Thiomersal”.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_phenyl_mercuric_acetate",
+      "scope": "ingredient",
+      "target_id": "ing_phenyl_mercuric_acetate",
+      "severity": "danger",
+      "category": "legal",
+      "text_vi": "Phenyl thuỷ ngân acetat: Hợp chất thuỷ ngân, độc thần kinh và độc thận; không dùng trong mỹ phẩm tự làm. Phụ lục V/17: chỉ cho sản phẩm vùng mắt, tối đa 0,007% tính theo Hg. Bắt buộc ghi “Contains Phenylmercuric compounds”.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_p_phenylenediamine",
+      "scope": "ingredient",
+      "target_id": "ing_p_phenylenediamine",
+      "severity": "danger",
+      "category": "allergy",
+      "text_vi": "p-Phenylenediamin (PPD): Chất gây dị ứng mạnh: có thể gây viêm da, phù mặt, sốc phản vệ. Luôn thử mẫn cảm 48 giờ trước khi nhuộm. Tuyệt đối không dùng để xăm “henna đen” trên da. Phụ lục III/8: tối đa 2% tính theo bazơ tự do sau khi trộn với chất oxy hoá; chỉ cho thuốc nhuộm tóc. Nhuộm lông mi chỉ dành cho thợ chuyên nghiệp.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_toluene_2_5_diamine",
+      "scope": "ingredient",
+      "target_id": "ing_toluene_2_5_diamine",
+      "severity": "danger",
+      "category": "allergy",
+      "text_vi": "Toluene-2,5-diamin: Chất gây dị ứng mạnh, phản ứng chéo với PPD; bắt buộc thử mẫn cảm trước khi nhuộm. Phụ lục III/9: tối đa 2% tính theo bazơ tự do sau khi trộn; chỉ cho thuốc nhuộm tóc.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_p_aminophenol",
+      "scope": "ingredient",
+      "target_id": "ing_p_aminophenol",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "p-Aminophenol: Gây mẫn cảm da; chỉ dùng trong thuốc nhuộm tóc, không bôi lên da. Phụ lục III/272: chỉ dùng trong thuốc nhuộm tóc; mức tối đa sau khi trộn theo quy định.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_m_aminophenol",
+      "scope": "ingredient",
+      "target_id": "ing_m_aminophenol",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "m-Aminophenol: Gây mẫn cảm da; chỉ dùng trong thuốc nhuộm tóc. Phụ lục III/217: chỉ dùng trong thuốc nhuộm tóc.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_4_amino_m_cresol",
+      "scope": "ingredient",
+      "target_id": "ing_4_amino_m_cresol",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "4-Amino-m-cresol: Gây mẫn cảm da; chỉ dùng trong thuốc nhuộm tóc. Phụ lục III/244: chỉ dùng trong thuốc nhuộm tóc.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_4_amino_2_hydroxytoluene",
+      "scope": "ingredient",
+      "target_id": "ing_4_amino_2_hydroxytoluene",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "4-Amino-2-hydroxytoluene: Gây mẫn cảm da; chỉ dùng trong thuốc nhuộm tóc. Phụ lục III/241: chỉ dùng trong thuốc nhuộm tóc.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_resorcinol",
+      "scope": "ingredient",
+      "target_id": "ing_resorcinol",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Resorcinol: Gây kích ứng, mẫn cảm và ảnh hưởng tuyến giáp ở liều cao; không dùng ngoài mục đích nhuộm, dưỡng tóc. Phụ lục III/22: trong thuốc nhuộm tóc tối đa 1,25% (loại chuyên nghiệp 2,5%); nước dưỡng tóc và dầu gội tối đa 0,5%. Bắt buộc ghi “Contains resorcinol”.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_2_methylresorcinol",
+      "scope": "ingredient",
+      "target_id": "ing_2_methylresorcinol",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "2-Methylresorcinol: Gây mẫn cảm da; chỉ dùng trong thuốc nhuộm tóc. Phụ lục III/243: thuốc nhuộm không oxy hoá tối đa 1,8%.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_4_chlororesorcinol",
+      "scope": "ingredient",
+      "target_id": "ing_4_chlororesorcinol",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "4-Clororesorcinol: Gây mẫn cảm da; chỉ dùng trong thuốc nhuộm tóc. Phụ lục III/199: chỉ dùng trong thuốc nhuộm tóc oxy hoá.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_2_amino_4_hydroxyethylaminoanisole",
+      "scope": "ingredient",
+      "target_id": "ing_2_amino_4_hydroxyethylaminoanisole",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "2-Amino-4-hydroxyethylaminoanisol: Gây mẫn cảm da; chỉ dùng trong thuốc nhuộm tóc. Phụ lục III/245: chỉ dùng trong thuốc nhuộm tóc oxy hoá.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_phenyl_methyl_pyrazolone",
+      "scope": "ingredient",
+      "target_id": "ing_phenyl_methyl_pyrazolone",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Phenyl methyl pyrazolon: Chỉ dùng trong thuốc nhuộm tóc. Phụ lục III/228: chỉ dùng trong thuốc nhuộm tóc oxy hoá.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_2_6_diaminopyridine",
+      "scope": "ingredient",
+      "target_id": "ing_2_6_diaminopyridine",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "2,6-Diaminopyridin: Gây mẫn cảm; không tự nhuộm lông mi, chân mày tại nhà. Phụ lục III/285: chỉ dùng trong thuốc nhuộm tóc; nhuộm lông mi dành cho thợ chuyên nghiệp.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_tetraaminopyrimidine_sulfate",
+      "scope": "ingredient",
+      "target_id": "ing_tetraaminopyrimidine_sulfate",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Tetraaminopyrimidin sulfat: Chỉ dùng trong thuốc nhuộm tóc. Phụ lục III/200: thuốc nhuộm oxy hoá tối đa 3,4% (sau khi trộn), không oxy hoá tối đa 2,0%.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_hc_red_no_3",
+      "scope": "ingredient",
+      "target_id": "ing_hc_red_no_3",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "HC Red No. 3: Chỉ dùng trong thuốc nhuộm tóc; không phối với hệ tạo nitrosamin (nitrit). Phụ lục III/266: thuốc nhuộm không oxy hoá tối đa 3,0%.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_hc_blue_no_2",
+      "scope": "ingredient",
+      "target_id": "ing_hc_blue_no_2",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "HC Blue No. 2: Chỉ dùng trong thuốc nhuộm tóc; không phối với hệ tạo nitrosamin. Phụ lục III/247: tối đa 2,8%.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_hc_yellow_no_2",
+      "scope": "ingredient",
+      "target_id": "ing_hc_yellow_no_2",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "HC Yellow No. 2: Chỉ dùng trong thuốc nhuộm tóc; không phối với hệ tạo nitrosamin. Phụ lục III/255: thuốc nhuộm không oxy hoá tối đa 1,0%.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_basic_red_76",
+      "scope": "ingredient",
+      "target_id": "ing_basic_red_76",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Basic Red 76: Chỉ dùng trong thuốc nhuộm tóc. Phụ lục III/267: thuốc nhuộm không oxy hoá tối đa 2,0%.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_basic_brown_17",
+      "scope": "ingredient",
+      "target_id": "ing_basic_brown_17",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Basic Brown 17: Chỉ dùng trong thuốc nhuộm tóc. Phụ lục III/304: thuốc nhuộm không oxy hoá tối đa 2,0%.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_basic_yellow_57",
+      "scope": "ingredient",
+      "target_id": "ing_basic_yellow_57",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Basic Yellow 57: Chỉ dùng trong thuốc nhuộm tóc. Phụ lục III/262: thuốc nhuộm không oxy hoá tối đa 2,0%.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_hydroxyethyl_p_phenylenediamine_sulfate",
+      "scope": "ingredient",
+      "target_id": "ing_hydroxyethyl_p_phenylenediamine_sulfate",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Hydroxyethyl-p-phenylenediamin sulfat: Gây mẫn cảm, phản ứng chéo với PPD; bắt buộc thử mẫn cảm trước khi nhuộm. Phụ lục III/206: chỉ dùng trong thuốc nhuộm tóc oxy hoá.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_1_3_bis_2_4_diaminophenoxy_propane",
+      "scope": "ingredient",
+      "target_id": "ing_1_3_bis_2_4_diaminophenoxy_propane",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "1,3-Bis-(2,4-diaminophenoxy)propan: Gây mẫn cảm da; chỉ dùng trong thuốc nhuộm tóc. Phụ lục III/202, 226: chỉ dùng trong thuốc nhuộm tóc.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_6_hydroxyindole",
+      "scope": "ingredient",
+      "target_id": "ing_6_hydroxyindole",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "6-Hydroxyindol: Chỉ dùng trong thuốc nhuộm tóc. Phụ lục III/209: chỉ dùng trong thuốc nhuộm tóc oxy hoá.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_dihydroxyindole",
+      "scope": "ingredient",
+      "target_id": "ing_dihydroxyindole",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Dihydroxyindol: Chỉ dùng trong thuốc nhuộm tóc. Phụ lục III/207: chỉ dùng trong thuốc nhuộm tóc.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_indigofera_tinctoria_leaf_powder",
+      "scope": "ingredient",
+      "target_id": "ing_indigofera_tinctoria_leaf_powder",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Bột lá chàm (indigo): Chỉ dùng để nhuộm tóc, tối đa 25%. Bột chàm bán kèm “henna đen” nhiều khi bị pha PPD: chỉ mua loại ghi rõ thành phần. Phụ lục III/320: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 25%.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_lawsonia_inermis_leaf_powder",
+      "scope": "ingredient",
+      "target_id": "ing_lawsonia_inermis_leaf_powder",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Bột lá móng (henna): Không dùng để xăm “henna đen” trên da: loại đó chứa PPD và gây dị ứng, sẹo vĩnh viễn. Henna nguyên chất cũng gây tan máu ở người thiếu men G6PD, nhất là trẻ sơ sinh. Henna nguyên chất chỉ cho màu cam đỏ. Mọi loại “henna đen” cho màu đen đều có thêm chất nhuộm oxy hoá.",
       "source_ids": [
         "src_opencosmetic_editorial"
       ],
