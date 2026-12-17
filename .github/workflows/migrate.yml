@@ -1,0 +1,86 @@
+name: Áp migration lên cơ sở dữ liệu thật
+
+# Chạy tay (Actions → "Áp migration lên cơ sở dữ liệu thật" → Run workflow) khi deploy.
+# Dùng chung khoá bí mật SUPABASE_DB_URL với job sao lưu (xem backup.yml, docs/BACKUP.md).
+# - from: chỉ áp các file supabase/migrations có tên (phiên bản) >= giá trị này.
+# - dry_run: true thì chạy toàn bộ các file trong MỘT giao dịch rồi ROLLBACK để thử, không đổi gì.
+# Khi chạy thật, mỗi file là một giao dịch riêng; file nào đã ghi trong supabase_migrations.schema_migrations thì bỏ qua,
+# chạy xong thì ghi phiên bản vào bảng đó. Lỗi ở file nào thì dừng ở file đó (các file trước đã áp vẫn giữ).
+
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: 'Phiên bản đầu tiên cần áp (14 chữ số, ví dụ 20261220000000)'
+        required: true
+        default: '20261220000000'
+      dry_run:
+        description: 'Chỉ chạy thử rồi hoàn tác'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: migrate
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    name: psql áp migration
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      FROM: ${{ inputs.from }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Kiểm tra đầu vào
+        run: |
+          [ -n "$SUPABASE_DB_URL" ] || { echo "::error::Chưa cài SUPABASE_DB_URL"; exit 1; }
+          [[ "$FROM" =~ ^[0-9]{14}$ ]] || { echo "::error::from phải là 14 chữ số"; exit 1; }
+
+      - name: Cài psql 17
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-client-17
+
+      - name: Áp migration
+        run: |
+          set -euo pipefail
+          PSQL=/usr/lib/postgresql/17/bin/psql
+          url="$(printf '%s' "$SUPABASE_DB_URL" | tr -d '[:space:]')"
+          run() { "$PSQL" "$url" -X -q -v ON_ERROR_STOP=1 "$@" 2> "$RUNNER_TEMP/err.txt" || {
+            # Lỗi có thể chứa chuỗi kết nối: che trước khi in
+            sed -E 's#postgres(ql)?://[^ ]*#postgresql://***#g' "$RUNNER_TEMP/err.txt" | head -20; exit 1; }; }
+          applied="$(run -At -c "select version from supabase_migrations.schema_migrations")"
+          files=()
+          for f in supabase/migrations/*.sql; do
+            v="$(basename "$f" | cut -d_ -f1)"; n="$(basename "$f" .sql | cut -d_ -f2-)"
+            [[ "$v" < "$FROM" ]] && continue
+            grep -qx "$v" <<< "$applied" && { echo "Bỏ qua (đã áp): $f"; continue; }
+            files+=("$f")
+          done
+          echo "Số file cần áp: ${#files[@]}"
+          [ "${#files[@]}" -gt 0 ] || exit 0
+          if [ "$DRY_RUN" = "true" ]; then
+            { echo 'begin;'; for f in "${files[@]}"; do echo "\\echo $f"; cat "$f"; echo; done; echo 'rollback;'; } > "$RUNNER_TEMP/all.sql"
+            run -f "$RUNNER_TEMP/all.sql"
+            echo "::notice::Chạy thử ${#files[@]} file thành công, đã hoàn tác."
+          else
+            for f in "${files[@]}"; do
+              v="$(basename "$f" | cut -d_ -f1)"; n="$(basename "$f" .sql | cut -d_ -f2-)"
+              { echo 'begin;'; cat "$f"; echo;
+                echo "insert into supabase_migrations.schema_migrations (version, name) values ('$v', '$n') on conflict do nothing;";
+                echo 'commit;'; } > "$RUNNER_TEMP/one.sql"
+              run -f "$RUNNER_TEMP/one.sql"
+              echo "Đã áp: $f"
+            done
+            echo "::notice::Đã áp ${#files[@]} file."
+          fi
+          rm -f "$RUNNER_TEMP/err.txt"
