@@ -2327,3 +2327,17 @@ tr.decode-oneline td { font-size: 0.8rem; font-weight: 600; color: var(--muted);
 .chip.active.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
 .pager { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.75rem; text-align: center; margin: 0.75rem 0 1rem; }
 .side-panel .tool-list.tool-list-inline a { display: flex; gap: 0.55rem; padding: 0.4rem 0.5rem; font-size: 0.92rem; }
+
+/* Giải mã nhãn: tên chất mở bảng thông tin, phân trang, danh mục INCI */
+.ing-name-link { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 30%, transparent); text-underline-offset: 3px; }
+.ing-name-link:hover { color: var(--accent); text-decoration-color: currentColor; }
+.pager-pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; margin-top: 0.4rem; }
+.pager-pages .chip { min-width: 2.1rem; justify-content: center; padding: 0.15rem 0.5rem; }
+.notice.danger { background: var(--danger-bg); border-color: #f3c7c9; color: var(--danger); display: flex; gap: 0.5rem; align-items: flex-start; }
+.inci-title { overflow-wrap: anywhere; }
+.inci-info .analyze-h3:first-child { margin-top: 0; }
+.inci-annex .eu-group { border-top: 1px solid var(--line); padding: 0.6rem 0; }
+.inci-annex .eu-group:first-child { border-top: 0; padding-top: 0; }
+.letter-chips { margin-top: 0.75rem; gap: 0.3rem; }
+.letter-chips .chip { min-width: 2rem; justify-content: center; padding: 0.15rem 0.45rem; }
+.inci-list td:first-child { overflow-wrap: anywhere; }
