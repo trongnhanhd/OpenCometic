@@ -30,6 +30,7 @@ for (const t of FORMULA_TEMPLATES) {
   if (t.water) ok(t.ph !== null, `${t.slug}: có khoảng pH`)
   for (const id of t.tools) ok(tools.has(id), `${t.slug}: dụng cụ ${id} có trong bảng equipment`)
   ok(t.stability.codes.includes('R'), `${t.slug}: bộ thử ổn định có lọ đối chứng R`)
+  ok((t.group === 'creative') === !!t.idea, `${t.slug}: mẫu ý tưởng mới có phần ý tưởng (và chỉ nhóm đó)`)
   ok(!!t.notRecommended === (t.starter.length === 0), `${t.slug}: chỉ mẫu không khuyến nghị mới thiếu công thức khởi điểm`)
 
   const rows = starterRows(t)

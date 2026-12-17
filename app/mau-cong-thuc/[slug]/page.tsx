@@ -67,6 +67,13 @@ export default async function TemplatePage({ params }: Props) {
         )}
       </header>
 
+      {t.idea && (
+        <div className="card tonal template-idea">
+          <strong><Icon name="auto_awesome" /> Ý tưởng sản phẩm</strong>
+          <p className="small">{t.idea}</p>
+          <p className="small muted">Mẫu thử nghiệm: chưa có sản phẩm tương tự để đối chiếu, nên thử ổn định và thử trên da kỹ hơn các mẫu quen thuộc.</p>
+        </div>
+      )}
       {t.notRecommended && (
         <p className="notice danger"><Icon name="warning" /> <span>{t.notRecommended}</span></p>
       )}

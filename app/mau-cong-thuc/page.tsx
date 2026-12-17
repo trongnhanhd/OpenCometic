@@ -42,10 +42,12 @@ export default function TemplatesPage() {
               {list.map((t) => (
                 <Link key={t.slug} href={`/mau-cong-thuc/${t.slug}`} className={`card template-card${t.notRecommended ? ' template-warn' : ''}`}>
                   <h3>{t.name}</h3>
-                  <p className="small muted">{t.summary}</p>
+                  <p className="small muted">{t.idea ? t.idea.split('. ')[0] + '.' : t.summary}</p>
                   <div className="chips">
                     {t.notRecommended ? (
                       <span className="chip danger"><Icon name="warning" /> Không khuyến nghị tự làm</span>
+                    ) : t.idea ? (
+                      <span className="chip mint"><Icon name="auto_awesome" /> Ý tưởng mới</span>
                     ) : (
                       <span className="chip">{t.level}</span>
                     )}

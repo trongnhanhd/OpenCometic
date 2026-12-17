@@ -2364,3 +2364,5 @@ tr.decode-oneline td { font-size: 0.8rem; font-weight: 600; color: var(--muted);
 .template-grid { margin-bottom: 2rem; }
 .template-sections { margin-bottom: 1.5rem; }
 .notice.danger > .icon { flex: none; font-size: 1.25rem; line-height: 1.4; }
+.template-idea { margin-bottom: 1rem; display: grid; gap: 0.3rem; }
+.template-idea strong { display: flex; align-items: center; gap: 0.4rem; color: var(--accent); }
