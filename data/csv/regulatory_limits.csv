@@ -818,3 +818,5 @@ lim_isoamyl_p_methoxycinnamate,ing_isoamyl_p_methoxycinnamate,EU,Annex VI/27,all
 lim_ethylhexyl_dimethyl_paba,ing_ethylhexyl_dimethyl_paba,EU,Annex VI/8,all,8.0,as_is,1.0,,src_eu_annex_vi,
 lim_2_bromo_2_nitropropane_1_3_diol,ing_2_bromo_2_nitropropane_1_3_diol,EU,Annex V/21,all,0.1,as_is,1.0,Tránh tạo nitrosamin.,src_eu_annex_v,
 lim_cuminum_cyminum_seed_oil,ing_cuminum_cyminum_seed_oil,EU,Annex III/156,leave_on,0.4,as_is,1.0,Tính theo tinh dầu cumin.,src_eu_annex_iii,
+lim_cuminum_cyminum_fruit_oil,ing_cuminum_cyminum_fruit_oil,EU,Annex III/156,leave_on,0.4,as_is,1.0,Tính theo tinh dầu cumin.,src_eu_annex_iii,
+lim_betula_lenta_bark_oil,ing_betula_lenta_bark_oil,EU,Annex III/324,leave_on,0.06,as_is,1.0,Tính theo methyl salicylat (tinh dầu này gần như toàn methyl salicylat); không dùng cho trẻ em.,src_eu_annex_iii,

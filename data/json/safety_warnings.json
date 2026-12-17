@@ -12828,5 +12828,923 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_citrus_aurantium_bergamia_peel_oil_expressed",
+    "scope": "ingredient",
+    "target_id": "ing_citrus_aurantium_bergamia_peel_oil_expressed",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Tinh dầu vỏ cam bergamot ép lạnh: Gây bỏng nắng, sạm da khi ra nắng. Không dùng quá 0,4% trên da sẽ phơi nắng; ưu tiên loại FCF. Chứa bergapten (5-MOP). IFRA giới hạn 0,4% cho sản phẩm lưu trên da; loại đã loại bergapten (FCF) thì không giới hạn.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_citrus_limon_peel_oil_expressed",
+    "scope": "ingredient",
+    "target_id": "ing_citrus_limon_peel_oil_expressed",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Tinh dầu vỏ chanh vàng ép lạnh: Gây nhạy cảm ánh sáng; tránh dùng trước khi ra nắng. IFRA giới hạn khoảng 2% cho sản phẩm lưu trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_citrus_paradisi_peel_oil_expressed",
+    "scope": "ingredient",
+    "target_id": "ing_citrus_paradisi_peel_oil_expressed",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Tinh dầu vỏ bưởi chùm ép lạnh: Gây nhạy cảm ánh sáng; tránh dùng trước khi ra nắng. IFRA giới hạn khoảng 4% cho sản phẩm lưu trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_citrus_aurantifolia_peel_oil_expressed",
+    "scope": "ingredient",
+    "target_id": "ing_citrus_aurantifolia_peel_oil_expressed",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Tinh dầu vỏ chanh ta ép lạnh: Gây bỏng nắng nặng; ưu tiên loại cất hơi nước (distilled) không chứa furocoumarin. IFRA giới hạn khoảng 0,7% cho sản phẩm lưu trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_angelica_archangelica_root_oil",
+    "scope": "ingredient",
+    "target_id": "ing_angelica_archangelica_root_oil",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Tinh dầu rễ bạch chỉ châu Âu: Gây nhạy cảm ánh sáng; tránh dùng trước khi ra nắng. Chứa furocoumarin. IFRA giới hạn khoảng 0,8% cho sản phẩm lưu trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cuminum_cyminum_fruit_oil",
+    "scope": "ingredient",
+    "target_id": "ing_cuminum_cyminum_fruit_oil",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Tinh dầu hạt thìa là Ai Cập (cumin): Gây nhạy cảm ánh sáng; EU giới hạn 0,4% cho sản phẩm lưu trên da. Phụ lục III/156 của EU: tối đa 0,4% trong sản phẩm lưu trên da, tính theo tinh dầu cumin.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cnidium_monnieri_fruit_extract",
+    "scope": "ingredient",
+    "target_id": "ing_cnidium_monnieri_fruit_extract",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Chiết xuất xà sàng tử: Có thể gây nhạy cảm ánh sáng và kích ứng; dùng liều thấp, thử trên vùng da nhỏ, tránh trước khi ra nắng. Chứa osthole và coumarin có thể làm da nhạy cảm với ánh nắng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ammi_visnaga_fruit_extract",
+    "scope": "ingredient",
+    "target_id": "ing_ammi_visnaga_fruit_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất quả khellin (Ammi visnaga): Chỉ dùng trong điều trị bạch biến có bác sĩ theo dõi; không dùng trong mỹ phẩm tự làm. Chứa khellin, một furanochromone làm da nhạy cảm với tia UV.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ammi_majus_seed_extract",
+    "scope": "ingredient",
+    "target_id": "ing_ammi_majus_seed_extract",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Chiết xuất hạt Ammi majus: Không thêm vào công thức. Furocoumarin trong mỹ phẩm bị EU hạn chế rất chặt (Phụ lục II/358); 8-MOP là thuốc quang hoá trị, không phải nguyên liệu mỹ phẩm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_psoralea_corylifolia_seed_extract",
+    "scope": "ingredient",
+    "target_id": "ing_psoralea_corylifolia_seed_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất hạt bổ cốt chỉ: Không thêm vào công thức. Không nhầm với bakuchiol tinh khiết: bakuchiol đã tách khỏi psoralen và vẫn dùng được (xem mục riêng).",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_ruta_graveolens_extract",
+    "scope": "ingredient",
+    "target_id": "ing_ruta_graveolens_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất cửu lý hương (rue): Không thêm vào công thức. Chứa nhiều furocoumanin; chỉ cần tiếp xúc rồi ra nắng là phồng rộp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_pastinaca_sativa_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_pastinaca_sativa_root_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất rễ củ cải vàng (parsnip): Không thêm vào công thức. Nhiều furocoumarin, nhất là ở cây hoang dã.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_heracleum_sphondylium_extract",
+    "scope": "ingredient",
+    "target_id": "ing_heracleum_sphondylium_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất cây hogweed: Không thêm vào công thức. Nhựa cây gây bỏng nắng kéo dài nhiều tháng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hypericum_perforatum_extract",
+    "scope": "ingredient",
+    "target_id": "ing_hypericum_perforatum_extract",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Chiết xuất cỏ thánh John: Có thể gây nhạy cảm ánh sáng ở liều cao; tránh dùng trước khi phơi nắng lâu. Chứa hypericin làm da nhạy cảm với ánh sáng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_symphytum_officinale_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_symphytum_officinale_root_extract",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Chiết xuất rễ liên mộc (comfrey): Chỉ dùng loại đã loại PA. Không bôi lên da trầy xước, không dùng cho trẻ em, phụ nữ mang thai; không dùng liên tục quá 4–6 tuần. Rễ chứa nhiều alkaloid pyrrolizidin (PA) hơn lá.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tussilago_farfara_leaf_extract",
+    "scope": "ingredient",
+    "target_id": "ing_tussilago_farfara_leaf_extract",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Chiết xuất lá khoản đông (coltsfoot): Chỉ dùng loại đã loại PA, không bôi lên da tổn thương; tránh cho phụ nữ mang thai. Họ Cúc; chứa alkaloid pyrrolizidin.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_petasites_hybridus_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_petasites_hybridus_root_extract",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Chiết xuất rễ bơ gai (butterbur): Chỉ dùng loại đã loại PA (ghi rõ PA-free); tránh cho phụ nữ mang thai. Họ Cúc; chứa alkaloid pyrrolizidin.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_borago_officinalis_extract",
+    "scope": "ingredient",
+    "target_id": "ing_borago_officinalis_extract",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Chiết xuất cây lưu ly (borage): Chọn loại đã loại PA; không bôi lên da trầy xước. Phần thân lá chứa alkaloid pyrrolizidin; dầu ép từ hạt thì không.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_echium_plantagineum_extract",
+    "scope": "ingredient",
+    "target_id": "ing_echium_plantagineum_extract",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Chiết xuất cây echium: Chọn loại đã loại PA; không bôi lên da tổn thương. Chứa alkaloid pyrrolizidin; dầu hạt echium thì không.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_senecio_vulgaris_extract",
+    "scope": "ingredient",
+    "target_id": "ing_senecio_vulgaris_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất cúc cải (groundsel): Không thêm vào công thức. Họ Cúc. Không dùng trong mỹ phẩm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_heliotropium_europaeum_extract",
+    "scope": "ingredient",
+    "target_id": "ing_heliotropium_europaeum_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất cây vòi voi châu Âu: Không thêm vào công thức. Cùng họ với vòi voi Việt Nam, cũng chứa PA.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_larrea_tridentata_extract",
+    "scope": "ingredient",
+    "target_id": "ing_larrea_tridentata_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất chaparral: Không thêm vào công thức. FDA và nhiều nước đã cảnh báo; không dùng trong mỹ phẩm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_teucrium_chamaedrys_extract",
+    "scope": "ingredient",
+    "target_id": "ing_teucrium_chamaedrys_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất germander: Không thêm vào công thức. Không dùng trong mỹ phẩm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_aristolochia_clematitis_extract",
+    "scope": "ingredient",
+    "target_id": "ing_aristolochia_clematitis_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất mộc hương nam (Aristolochia): Không thêm vào công thức. IARC nhóm 1. Mọi loài Aristolochia (phòng kỷ, mộc thông kiểu cũ) đều bị cấm dùng cho người.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_chelidonium_majus_extract",
+    "scope": "ingredient",
+    "target_id": "ing_chelidonium_majus_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất bạch khuất thái (hoàng liên gai): Không dùng trong mỹ phẩm tự làm; nhựa tươi gây bỏng rát và loét da. Nhựa vàng chứa alkaloid; đã có báo cáo viêm gan khi uống.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sanguinaria_canadensis_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_sanguinaria_canadensis_root_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất rễ huyết căn (bloodroot): Không thêm vào công thức. Từng bị bán dưới dạng “kem trị ung thư da” và gây sẹo lõm, mất mô vĩnh viễn.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_dictamnus_dasycarpus_root_bark_extract",
+    "scope": "ingredient",
+    "target_id": "ing_dictamnus_dasycarpus_root_bark_extract",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Chiết xuất bạch tiên bì: Dùng liều thấp ngoài da, tránh trước khi ra nắng; không dùng cho phụ nữ mang thai. Có báo cáo tổn thương gan khi dùng đường uống; chứa dictamnine gây nhạy cảm ánh sáng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_actaea_racemosa_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_actaea_racemosa_root_extract",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Chiết xuất thăng ma đen (black cohosh): Chỉ dùng ngoài da liều thấp; không dùng cho người có bệnh gan. Đã có báo cáo tổn thương gan khi uống; EMA yêu cầu cảnh báo.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_toxicodendron_vernicifluum_extract",
+    "scope": "ingredient",
+    "target_id": "ing_toxicodendron_vernicifluum_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất cây sơn ta: Không thêm vào công thức. Cùng nhóm với cây thường xuân độc; gây phồng rộp kéo dài.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_euphorbia_peplus_extract",
+    "scope": "ingredient",
+    "target_id": "ing_euphorbia_peplus_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất cỏ sữa petty spurge: Không thêm vào công thức. Nhựa mủ họ Thầu dầu gây tổn thương mắt nặng nếu bắn vào.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_phytolacca_americana_fruit_extract",
+    "scope": "ingredient",
+    "target_id": "ing_phytolacca_americana_fruit_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất quả thương lục Mỹ: Không thêm vào công thức. Không dùng trong mỹ phẩm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_bryonia_alba_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_bryonia_alba_root_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất rễ bryonia: Không thêm vào công thức. Không dùng trong mỹ phẩm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_arum_maculatum_extract",
+    "scope": "ingredient",
+    "target_id": "ing_arum_maculatum_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất ráy dại (arum): Không thêm vào công thức. Không dùng trong mỹ phẩm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_nicotiana_tabacum_leaf_extract",
+    "scope": "ingredient",
+    "target_id": "ing_nicotiana_tabacum_leaf_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất lá thuốc lá: Không thêm vào công thức. Không dùng trong mỹ phẩm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_armoracia_rusticana_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_armoracia_rusticana_root_extract",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Chiết xuất rễ cải ngựa (horseradish): Gây đỏ, rát và phồng da ở liều cao; không dùng cho da nhạy cảm, tránh vùng mắt. Giải phóng allyl isothiocyanat cay nóng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sinapis_alba_seed_extract",
+    "scope": "ingredient",
+    "target_id": "ing_sinapis_alba_seed_extract",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Chiết xuất hạt mù tạt trắng: Có thể gây bỏng hoá học nếu ủ lâu trên da; không dùng dạng đắp kéo dài. Glucosinolat chuyển thành chất cay khi gặp nước.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_satureja_hortensis_oil",
+    "scope": "ingredient",
+    "target_id": "ing_satureja_hortensis_oil",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Tinh dầu húng mùa hè (summer savory): Gây kích ứng, bỏng da; pha rất loãng. Giàu carvacrol, thymol.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_betula_lenta_bark_oil",
+    "scope": "ingredient",
+    "target_id": "ing_betula_lenta_bark_oil",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Tinh dầu vỏ bạch dương ngọt: Methyl salicylat bị EU giới hạn (Phụ lục III/324, khoảng 0,06% cho nhiều dạng sản phẩm). Không dùng cho trẻ em, người dị ứng aspirin, phụ nữ mang thai. Gần như toàn methyl salicylat, giống tinh dầu lộc đề.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_sassafras_officinale_oil",
+    "scope": "ingredient",
+    "target_id": "ing_sassafras_officinale_oil",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "Tinh dầu sassafras: Không thêm vào công thức. Safrol bị EU hạn chế rất chặt (Phụ lục II/360): chỉ chấp nhận hàm lượng tự nhiên rất thấp trong tinh dầu khác.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_juniperus_sabina_leaf_extract",
+    "scope": "ingredient",
+    "target_id": "ing_juniperus_sabina_leaf_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất bách xù savin: Không thêm vào công thức. Không dùng trong mỹ phẩm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tanacetum_vulgare_extract",
+    "scope": "ingredient",
+    "target_id": "ing_tanacetum_vulgare_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất cúc ngải (tansy): Không dùng trong mỹ phẩm tự làm; thujon gây co giật, sảy thai. Họ Cúc; chứa thujon độc thần kinh.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_artemisia_absinthium_extract",
+    "scope": "ingredient",
+    "target_id": "ing_artemisia_absinthium_extract",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Chiết xuất ngải đắng (wormwood): Giữ liều thấp vì thujon độc thần kinh; không dùng cho phụ nữ mang thai, trẻ em, người động kinh. Họ Cúc; chứa thujon.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_thuja_occidentalis_leaf_extract",
+    "scope": "ingredient",
+    "target_id": "ing_thuja_occidentalis_leaf_extract",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Chiết xuất lá trắc bá Mỹ (thuja): Giữ liều thấp; không dùng cho phụ nữ mang thai, trẻ em, người động kinh. Chứa thujon.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_acorus_gramineus_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_acorus_gramineus_root_extract",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Chiết xuất thạch xương bồ: Giữ liều thấp: beta-asaron bị nghi gây ung thư. Không dùng cho phụ nữ mang thai, trẻ em. Chứa asaron; loài này ít beta-asaron hơn Acorus calamus.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_acorus_calamus_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_acorus_calamus_root_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất xương bồ (calamus): Không thêm vào công thức. Chủng Ấn Độ (tetraploid) có beta-asaron rất cao; EU cấm dùng trong thực phẩm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_xanthium_sibiricum_fruit_extract",
+    "scope": "ingredient",
+    "target_id": "ing_xanthium_sibiricum_fruit_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất thương nhĩ tử: Không thêm vào công thức. Đã có ca tử vong do dùng quá liều trong y học cổ truyền.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_pharbitis_nil_seed_extract",
+    "scope": "ingredient",
+    "target_id": "ing_pharbitis_nil_seed_extract",
+    "severity": "danger",
+    "category": "dosage",
+    "text_vi": "Chiết xuất khiên ngưu tử: Không thêm vào công thức. Không dùng trong mỹ phẩm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_pinellia_ternata_tuber_extract",
+    "scope": "ingredient",
+    "target_id": "ing_pinellia_ternata_tuber_extract",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Chiết xuất bán hạ: Chỉ dùng nguyên liệu đã bào chế đúng cách; củ sống gây bỏng rát niêm mạc. Củ sống chứa tinh thể canxi oxalat gây rát bỏng, sưng họng; chỉ dùng loại đã bào chế.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_stemona_japonica_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_stemona_japonica_root_extract",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Chiết xuất bách bộ: Chỉ dùng ngoài da, không để trẻ nuốt phải; tránh vùng mắt. Chứa alkaloid stemonin độc với côn trùng và với người nếu uống.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hydrastis_canadensis_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_hydrastis_canadensis_root_extract",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Chiết xuất hoàng liên gai Canada (goldenseal): Yêu cầu chứng từ CITES và nguồn trồng; berberin nhuộm vàng. Không dùng cho phụ nữ mang thai, trẻ sơ sinh. Loài hoang dã bị khai thác quá mức, thuộc Phụ lục II CITES.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cistanche_deserticola_extract",
+    "scope": "ingredient",
+    "target_id": "ing_cistanche_deserticola_extract",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Chiết xuất nhục thung dung: Yêu cầu chứng từ CITES, ưu tiên nguồn trồng. Loài thuộc Phụ lục II CITES.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_saussurea_involucrata_extract",
+    "scope": "ingredient",
+    "target_id": "ing_saussurea_involucrata_extract",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Chiết xuất tuyết liên: Yêu cầu chứng từ CITES và nguồn nuôi cấy mô, không mua hàng hái hoang dã. Loài nguy cấp, thuộc Phụ lục II CITES; họ Cúc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_paris_polyphylla_rhizome_extract",
+    "scope": "ingredient",
+    "target_id": "ing_paris_polyphylla_rhizome_extract",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Chiết xuất thất diệp nhất chi hoa: Yêu cầu chứng từ CITES; saponin gây kích ứng da, giữ liều thấp. Loài bị khai thác quá mức, thuộc Phụ lục II CITES từ 2023; saponin gây kích ứng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_comfrey_extract_pa",
+    "scope": "ingredient",
+    "target_id": "ing_comfrey_extract",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Lá liên mộc (comfrey) chứa alkaloid pyrrolizidin gây độc gan. Chỉ dùng chiết xuất đã loại PA, không bôi lên da trầy xước, không dùng cho trẻ em và phụ nữ mang thai, không dùng liên tục quá 4–6 tuần.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]

@@ -10645,5 +10645,31 @@
     "conditions": "Tính theo tinh dầu cumin.",
     "source_id": "src_eu_annex_iii",
     "note": null
+  },
+  {
+    "id": "lim_cuminum_cyminum_fruit_oil",
+    "ingredient_id": "ing_cuminum_cyminum_fruit_oil",
+    "jurisdiction": "EU",
+    "ref": "Annex III/156",
+    "product_type": "leave_on",
+    "max_pct": 0.4,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": "Tính theo tinh dầu cumin.",
+    "source_id": "src_eu_annex_iii",
+    "note": null
+  },
+  {
+    "id": "lim_betula_lenta_bark_oil",
+    "ingredient_id": "ing_betula_lenta_bark_oil",
+    "jurisdiction": "EU",
+    "ref": "Annex III/324",
+    "product_type": "leave_on",
+    "max_pct": 0.06,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": "Tính theo methyl salicylat (tinh dầu này gần như toàn methyl salicylat); không dùng cho trẻ em.",
+    "source_id": "src_eu_annex_iii",
+    "note": null
   }
 ]
