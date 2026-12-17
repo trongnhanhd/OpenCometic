@@ -2016,6 +2016,8 @@ a.flow-step:hover { border-color: var(--accent); }
 /* Thanh đầu trang: mỗi nhóm tính năng một menu, icon trên tên ngắn */
 .nav-group > summary { flex-direction: column; gap: 0.05rem; padding: 0.3rem 0.65rem; border-radius: 12px; font-size: 0.78rem; font-weight: 600; line-height: 1.15; color: var(--muted); }
 .nav-group > summary::after { display: none; }
+/* Icon nhóm là liên kết thật nằm trong summary: dùng display: contents để giữ bố cục cột của summary */
+.nav-group > summary > a { display: contents; color: inherit; text-decoration: none; }
 .nav-group > summary .icon { font-size: 22px; color: var(--ink); transition: color var(--ease-state); }
 .nav-group > summary:hover .icon, .nav-group[open] > summary .icon { color: var(--accent); }
 .nav-group.active > summary { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
