@@ -3581,7 +3581,7 @@
     "review_note": null
   },
   {
-    "id": "wrn_i_chlorhexidine",
+    "id": "wrn_i_chlorhexidine_base",
     "scope": "ingredient",
     "target_id": "ing_chlorhexidine",
     "severity": "warning",
@@ -14451,6 +14451,1808 @@
     "severity": "warning",
     "category": "allergy",
     "text_vi": "Bột lá móng (henna): Không dùng để xăm “henna đen” trên da: loại đó chứa PPD và gây dị ứng, sẹo vĩnh viễn. Henna nguyên chất cũng gây tan máu ở người thiếu men G6PD, nhất là trẻ sơ sinh. Henna nguyên chất chỉ cho màu cam đỏ. Mọi loại “henna đen” cho màu đen đều có thêm chất nhuộm oxy hoá.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_1_naphthol",
+    "scope": "ingredient",
+    "target_id": "ing_1_naphthol",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "1-Naphthol: Phụ lục III/16: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_diethylene_glycol_dimer_dilinoleic_acid_copolymer",
+    "scope": "ingredient",
+    "target_id": "ing_diethylene_glycol_dimer_dilinoleic_acid_copolymer",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Diethylene Glycol/Dimer Dilinoleic Acid Copolymer: Phụ lục III/186: tối đa 0,1%. Giới hạn áp cho vết tạp chất trong nguyên liệu. Dùng đúng giới hạn của Phụ lục III; kiểm tra tài liệu nhà cung cấp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_diethylene_glycol_dmap_acrylamide_peg_180_hdi_copolymer",
+    "scope": "ingredient",
+    "target_id": "ing_diethylene_glycol_dmap_acrylamide_peg_180_hdi_copolymer",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Diethylene Glycol/DMAP Acrylamide/PEG-180/HDI Copolymer: Phụ lục III/186: tối đa 0,1%. Giới hạn áp cho vết tạp chất trong nguyên liệu. Dùng đúng giới hạn của Phụ lục III; kiểm tra tài liệu nhà cung cấp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_acid_yellow_23_aluminum_lake",
+    "scope": "ingredient",
+    "target_id": "ing_acid_yellow_23_aluminum_lake",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Acid Yellow 23 Aluminum Lake: Phụ lục III/189: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_acid_blue_9",
+    "scope": "ingredient",
+    "target_id": "ing_acid_blue_9",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Acid Blue 9: Phụ lục III/190: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_acid_blue_9_aluminum_lake",
+    "scope": "ingredient",
+    "target_id": "ing_acid_blue_9_aluminum_lake",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Acid Blue 9 Aluminum Lake: Phụ lục III/190: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_acid_blue_9_ammonium_salt",
+    "scope": "ingredient",
+    "target_id": "ing_acid_blue_9_ammonium_salt",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Acid Blue 9 Ammonium Salt: Phụ lục III/190: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_curry_red",
+    "scope": "ingredient",
+    "target_id": "ing_curry_red",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Curry Red: Phụ lục III/191: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,4%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_acid_red_18",
+    "scope": "ingredient",
+    "target_id": "ing_acid_red_18",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Acid Red 18: Phụ lục III/192: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_acid_red_18_aluminum_lake",
+    "scope": "ingredient",
+    "target_id": "ing_acid_red_18_aluminum_lake",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Acid Red 18 Aluminum Lake: Phụ lục III/192: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_acid_red_52",
+    "scope": "ingredient",
+    "target_id": "ing_acid_red_52",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Acid Red 52: Phụ lục III/193: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,6%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_acid_blue_62",
+    "scope": "ingredient",
+    "target_id": "ing_acid_blue_62",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Acid Blue 62: Phụ lục III/195: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_blue_no_11",
+    "scope": "ingredient",
+    "target_id": "ing_hc_blue_no_11",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Blue No. 11: Phụ lục III/196: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 2%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_n_n_bis_2_hydroxyethyl_p_phenylenediamine_sulfate",
+    "scope": "ingredient",
+    "target_id": "ing_n_n_bis_2_hydroxyethyl_p_phenylenediamine_sulfate",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "N, N-Bis(2-Hydroxyethyl)-p-Phenylenediamine Sulfate: Phụ lục III/198: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_violet_no_2",
+    "scope": "ingredient",
+    "target_id": "ing_hc_violet_no_2",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Violet No. 2: Phụ lục III/200: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 2%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_2_chloro_6_ethylamino_4_nitrophenol",
+    "scope": "ingredient",
+    "target_id": "ing_2_chloro_6_ethylamino_4_nitrophenol",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "2-Chloro-6-Ethylamino-4-Nitrophenol: Phụ lục III/201: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 3%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_dihydroxyindoline_hbr",
+    "scope": "ingredient",
+    "target_id": "ing_dihydroxyindoline_hbr",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Dihydroxyindoline HBr: Phụ lục III/204: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 2%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_4_hydroxypropylamino_3_nitrophenol",
+    "scope": "ingredient",
+    "target_id": "ing_4_hydroxypropylamino_3_nitrophenol",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "4-Hydroxypropylamino-3-Nitrophenol: Phụ lục III/205: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 2,6%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_5_amino_4_chloro_o_cresol_hcl",
+    "scope": "ingredient",
+    "target_id": "ing_5_amino_4_chloro_o_cresol_hcl",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "5-Amino-4-Chloro-o-Cresol HCl: Phụ lục III/208: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_orange_no_2",
+    "scope": "ingredient",
+    "target_id": "ing_hc_orange_no_2",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Orange No. 2: Phụ lục III/208: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_isatin",
+    "scope": "ingredient",
+    "target_id": "ing_isatin",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Isatin: Phụ lục III/210: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1,6%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_2_amino_3_hydroxypyridine",
+    "scope": "ingredient",
+    "target_id": "ing_2_amino_3_hydroxypyridine",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "2-Amino-3-Hydroxypyridine: Phụ lục III/211: chỉ dùng trong thuốc nhuộm tóc không oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_1_acetoxy_2_methylnaphthalene",
+    "scope": "ingredient",
+    "target_id": "ing_1_acetoxy_2_methylnaphthalene",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "1-Acetoxy-2-Methylnaphthalene: Phụ lục III/212: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_2_methyl_1_naphthol",
+    "scope": "ingredient",
+    "target_id": "ing_2_methyl_1_naphthol",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "2-Methyl-1-Naphthol: Phụ lục III/213: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_acid_yellow_1",
+    "scope": "ingredient",
+    "target_id": "ing_acid_yellow_1",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Acid Yellow 1: Phụ lục III/214: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,2%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_4_amino_3_nitrophenol",
+    "scope": "ingredient",
+    "target_id": "ing_4_amino_3_nitrophenol",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "4-Amino-3-Nitrophenol: Phụ lục III/215: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_2_7_naphthalenediol",
+    "scope": "ingredient",
+    "target_id": "ing_2_7_naphthalenediol",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "2,7-Naphthalenediol: Phụ lục III/216: chỉ dùng trong thuốc nhuộm tóc oxy hoá, tối đa 1%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_m_aminophenol_hcl",
+    "scope": "ingredient",
+    "target_id": "ing_m_aminophenol_hcl",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "m-Aminophenol HCl: Phụ lục III/217: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_m_aminophenol_sulfate",
+    "scope": "ingredient",
+    "target_id": "ing_m_aminophenol_sulfate",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "m-Aminophenol Sulfate: Phụ lục III/217: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_2_6_dihydroxy_3_4_dimethylpyridine",
+    "scope": "ingredient",
+    "target_id": "ing_2_6_dihydroxy_3_4_dimethylpyridine",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "2,6-Dihydroxy-3,4-Dimethylpyridine: Phụ lục III/218: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hydroxyethyl_2_nitro_p_toluidine",
+    "scope": "ingredient",
+    "target_id": "ing_hydroxyethyl_2_nitro_p_toluidine",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hydroxyethyl-2-Nitro-p-Toluidine: Phụ lục III/221: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_2_hydroxyethyl_picramic_acid",
+    "scope": "ingredient",
+    "target_id": "ing_2_hydroxyethyl_picramic_acid",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "2-Hydroxyethyl Picramic Acid: Phụ lục III/222: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 2%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_p_methylaminophenol",
+    "scope": "ingredient",
+    "target_id": "ing_p_methylaminophenol",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "p-Methylaminophenol: Phụ lục III/223: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_blue_no_12",
+    "scope": "ingredient",
+    "target_id": "ing_hc_blue_no_12",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Blue No. 12: Phụ lục III/225: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_1_3_bis_2_4_diaminophenoxy_propane_hcl",
+    "scope": "ingredient",
+    "target_id": "ing_1_3_bis_2_4_diaminophenoxy_propane_hcl",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "1,3-Bis-(2,4-Diaminophenoxy) Propane HCl: Phụ lục III/226: chỉ dùng trong thuốc nhuộm tóc không oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_3_amino_2_4_dichlorophenol",
+    "scope": "ingredient",
+    "target_id": "ing_3_amino_2_4_dichlorophenol",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "3-Amino-2,4-Dichlorophenol: Phụ lục III/227: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_2_methyl_5_hydroxyethylaminophenol",
+    "scope": "ingredient",
+    "target_id": "ing_2_methyl_5_hydroxyethylaminophenol",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "2-Methyl-5-Hydroxyethylaminophenol: Phụ lục III/229: chỉ dùng trong thuốc nhuộm tóc không oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hydroxybenzomorpholine",
+    "scope": "ingredient",
+    "target_id": "ing_hydroxybenzomorpholine",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hydroxybenzomorpholine: Phụ lục III/230: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_yellow_no_10",
+    "scope": "ingredient",
+    "target_id": "ing_hc_yellow_no_10",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Yellow No. 10: Phụ lục III/231: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,1%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_2_6_dimethoxy_3_5_pyridinediamine_hcl",
+    "scope": "ingredient",
+    "target_id": "ing_2_6_dimethoxy_3_5_pyridinediamine_hcl",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "2,6-Dimethoxy-3,5-Pyridinediamine HCl: Phụ lục III/232: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_violet_no_1",
+    "scope": "ingredient",
+    "target_id": "ing_hc_violet_no_1",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Violet No. 1: Phụ lục III/234: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,28%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_3_methylamino_4_nitrophenoxyethanol",
+    "scope": "ingredient",
+    "target_id": "ing_3_methylamino_4_nitrophenoxyethanol",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "3-Methylamino-4-Nitrophenoxyethanol: Phụ lục III/235: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,15%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_2_hydroxyethylamino_5_nitroanisole",
+    "scope": "ingredient",
+    "target_id": "ing_2_hydroxyethylamino_5_nitroanisole",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "2-Hydroxyethylamino-5-Nitroanisole: Phụ lục III/236: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,2%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_red_no_13",
+    "scope": "ingredient",
+    "target_id": "ing_hc_red_no_13",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Red No. 13: Phụ lục III/237: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 2,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_1_5_naphthalenediol",
+    "scope": "ingredient",
+    "target_id": "ing_1_5_naphthalenediol",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "1,5-Naphthalenediol: Phụ lục III/238: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_zinc_dibutyldithiocarbamate",
+    "scope": "ingredient",
+    "target_id": "ing_zinc_dibutyldithiocarbamate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Zinc Dibutyldithiocarbamate: Phụ lục III/24: muối kẽm tan trong nước, tối đa 1% tính theo kẽm trong kem đánh răng cho người trên 1 tuổi, 0,72% cho trẻ 6–12 tháng, 0,1% trong nước súc miệng cho người trên 6 tuổi. Chỉ dùng trong sản phẩm vùng miệng theo đúng giới hạn; không nuốt.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_zinc_formaldehyde_sulfoxylate",
+    "scope": "ingredient",
+    "target_id": "ing_zinc_formaldehyde_sulfoxylate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Zinc Formaldehyde Sulfoxylate: Phụ lục III/24: muối kẽm tan trong nước, tối đa 1% tính theo kẽm trong kem đánh răng cho người trên 1 tuổi, 0,72% cho trẻ 6–12 tháng, 0,1% trong nước súc miệng cho người trên 6 tuổi. Chỉ dùng trong sản phẩm vùng miệng theo đúng giới hạn; không nuốt.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_zinc_pentadecene_tricarboxylate",
+    "scope": "ingredient",
+    "target_id": "ing_zinc_pentadecene_tricarboxylate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Zinc Pentadecene Tricarboxylate: Phụ lục III/24: muối kẽm tan trong nước, tối đa 1% tính theo kẽm trong kem đánh răng cho người trên 1 tuổi, 0,72% cho trẻ 6–12 tháng, 0,1% trong nước súc miệng cho người trên 6 tuổi. Chỉ dùng trong sản phẩm vùng miệng theo đúng giới hạn; không nuốt.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_4_nitro_o_phenylenediamine",
+    "scope": "ingredient",
+    "target_id": "ing_4_nitro_o_phenylenediamine",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "4-Nitro-o-Phenylenediamine: Phụ lục III/240: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_2_4_diaminophenoxyethanol_hcl",
+    "scope": "ingredient",
+    "target_id": "ing_2_4_diaminophenoxyethanol_hcl",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "2,4-Diaminophenoxyethanol HCl: Phụ lục III/242: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_2_amino_4_hydroxyethylaminoanisole_sulfate",
+    "scope": "ingredient",
+    "target_id": "ing_2_amino_4_hydroxyethylaminoanisole_sulfate",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "2-Amino-4-Hydroxyethylaminoanisole Sulfate: Phụ lục III/245: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hydroxyethyl_3_4_methylenedioxyaniline_hcl",
+    "scope": "ingredient",
+    "target_id": "ing_hydroxyethyl_3_4_methylenedioxyaniline_hcl",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hydroxyethyl-3,4-Methylenedioxyaniline HCl: Phụ lục III/246: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_3_nitro_p_hydroxyethylaminophenol",
+    "scope": "ingredient",
+    "target_id": "ing_3_nitro_p_hydroxyethylaminophenol",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "3-Nitro-p-Hydroxyethylaminophenol: Phụ lục III/248: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1,85%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_4_nitrophenyl_aminoethylurea",
+    "scope": "ingredient",
+    "target_id": "ing_4_nitrophenyl_aminoethylurea",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "4-Nitrophenyl Aminoethylurea: Phụ lục III/249: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_red_no_10",
+    "scope": "ingredient",
+    "target_id": "ing_hc_red_no_10",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Red No. 10: Phụ lục III/250: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_red_no_11",
+    "scope": "ingredient",
+    "target_id": "ing_hc_red_no_11",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Red No. 11: Phụ lục III/250: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_red_no_7",
+    "scope": "ingredient",
+    "target_id": "ing_hc_red_no_7",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Red No. 7: Phụ lục III/251: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_2_amino_6_chloro_4_nitrophenol",
+    "scope": "ingredient",
+    "target_id": "ing_2_amino_6_chloro_4_nitrophenol",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "2-Amino-6-Chloro-4-Nitrophenol: Phụ lục III/252: chỉ dùng trong thuốc nhuộm tóc oxy hoá, tối đa 2%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_yellow_no_4",
+    "scope": "ingredient",
+    "target_id": "ing_hc_yellow_no_4",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Yellow No. 4: Phụ lục III/253: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_acid_red_33",
+    "scope": "ingredient",
+    "target_id": "ing_acid_red_33",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Acid Red 33: Phụ lục III/254: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_orange_no_1",
+    "scope": "ingredient",
+    "target_id": "ing_hc_orange_no_1",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Orange No. 1: Phụ lục III/256: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_red_no_1",
+    "scope": "ingredient",
+    "target_id": "ing_hc_red_no_1",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Red No. 1: Phụ lục III/258: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_yellow_no_9",
+    "scope": "ingredient",
+    "target_id": "ing_hc_yellow_no_9",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Yellow No. 9: Phụ lục III/259: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_yellow_no_7",
+    "scope": "ingredient",
+    "target_id": "ing_hc_yellow_no_7",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Yellow No. 7: Phụ lục III/260: chỉ dùng trong thuốc nhuộm tóc oxy hoá, tối đa 0,25%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_yellow_no_13",
+    "scope": "ingredient",
+    "target_id": "ing_hc_yellow_no_13",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Hc Yellow No. 13: Phụ lục III/261. Dùng đúng giới hạn của Phụ lục III; kiểm tra tài liệu nhà cung cấp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_disperse_black_9",
+    "scope": "ingredient",
+    "target_id": "ing_disperse_black_9",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Disperse Black 9: Phụ lục III/263: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,3%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_blue_no_14",
+    "scope": "ingredient",
+    "target_id": "ing_hc_blue_no_14",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Blue No. 14: Phụ lục III/264: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,3%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_disperse_violet_1",
+    "scope": "ingredient",
+    "target_id": "ing_disperse_violet_1",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Disperse Violet 1: Phụ lục III/265: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_2_amino_5_ethylphenol_hcl",
+    "scope": "ingredient",
+    "target_id": "ing_2_amino_5_ethylphenol_hcl",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "2-Amino-5-Ethylphenol HCl: Phụ lục III/269: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_basic_red_51",
+    "scope": "ingredient",
+    "target_id": "ing_basic_red_51",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Basic Red 51: Phụ lục III/269: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_acid_red_92",
+    "scope": "ingredient",
+    "target_id": "ing_acid_red_92",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Acid Red 92: Phụ lục III/270: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,4%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_1_hydroxyethyl_4_5_diamino_pyrazole_sulfate",
+    "scope": "ingredient",
+    "target_id": "ing_1_hydroxyethyl_4_5_diamino_pyrazole_sulfate",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "1-Hydroxyethyl 4,5-Diamino Pyrazole Sulfate: Phụ lục III/273: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_4_formyl_1_methylquinolinium_p_toluenesulfonate",
+    "scope": "ingredient",
+    "target_id": "ing_4_formyl_1_methylquinolinium_p_toluenesulfonate",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "4-Formyl-1-Methylquinolinium-p-Toluenesulfonate: Phụ lục III/274: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_basic_yellow_87",
+    "scope": "ingredient",
+    "target_id": "ing_basic_yellow_87",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Basic Yellow 87: Phụ lục III/275: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_basic_orange_31",
+    "scope": "ingredient",
+    "target_id": "ing_basic_orange_31",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Basic Orange 31: Phụ lục III/276: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_basic_violet_2",
+    "scope": "ingredient",
+    "target_id": "ing_basic_violet_2",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Basic Violet 2: Phụ lục III/278: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_2_3_diaminodihydropyrazolo_pyrazolone_dimethosulfonate",
+    "scope": "ingredient",
+    "target_id": "ing_2_3_diaminodihydropyrazolo_pyrazolone_dimethosulfonate",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "2,3-Diaminodihydropyrazolo Pyrazolone Dimethosulfonate: Phụ lục III/279: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_2_nitro_5_glyceryl_methylaniline",
+    "scope": "ingredient",
+    "target_id": "ing_2_nitro_5_glyceryl_methylaniline",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "2-Nitro-5-Glyceryl Methylaniline: Phụ lục III/281: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_5_amino_6_chloro_o_cresol",
+    "scope": "ingredient",
+    "target_id": "ing_5_amino_6_chloro_o_cresol",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "5-Amino-6-Chloro-o-Cresol: Phụ lục III/283: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_2_2_methylenebis_4_aminophenol_hcl",
+    "scope": "ingredient",
+    "target_id": "ing_2_2_methylenebis_4_aminophenol_hcl",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "2,2'-Methylenebis-4-Aminophenol HCl: Phụ lục III/284: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_blue_no_17",
+    "scope": "ingredient",
+    "target_id": "ing_hc_blue_no_17",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Blue No. 17: Phụ lục III/288: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 2%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_blue_no_15",
+    "scope": "ingredient",
+    "target_id": "ing_hc_blue_no_15",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Blue No. 15: Phụ lục III/289: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,2%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hydroxyanthraquinone_aminopropyl_methyl_morpholinium_methosulfate",
+    "scope": "ingredient",
+    "target_id": "ing_hydroxyanthraquinone_aminopropyl_methyl_morpholinium_methosulfate",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hydroxyanthraquinone-Aminopropyl Methyl Morpholinium Methosulfate: Phụ lục III/293: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_disperse_red_17",
+    "scope": "ingredient",
+    "target_id": "ing_disperse_red_17",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Disperse Red 17: Phụ lục III/294: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,2%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_pigment_red_57",
+    "scope": "ingredient",
+    "target_id": "ing_pigment_red_57",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Pigment Red 57: Phụ lục III/296: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,4%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_red_no_17",
+    "scope": "ingredient",
+    "target_id": "ing_hc_red_no_17",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Red No. 17: Phụ lục III/298: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_yellow_no_17",
+    "scope": "ingredient",
+    "target_id": "ing_hc_yellow_no_17",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Yellow No. 17: Phụ lục III/299: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_1_hexyl_4_5_diamino_pyrazole_sulfate",
+    "scope": "ingredient",
+    "target_id": "ing_1_hexyl_4_5_diamino_pyrazole_sulfate",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "1-Hexyl 4,5-Diamino Pyrazole Sulfate: Phụ lục III/300: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_2_5_6_triamino_4_pyrimidinol_sulfate",
+    "scope": "ingredient",
+    "target_id": "ing_2_5_6_triamino_4_pyrimidinol_sulfate",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "2,5,6-Triamino-4-Pyrimidinol Sulfate: Phụ lục III/301: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hydroxyethoxy_aminopyrazolopyridine_hcl",
+    "scope": "ingredient",
+    "target_id": "ing_hydroxyethoxy_aminopyrazolopyridine_hcl",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hydroxyethoxy Aminopyrazolopyridine HCl: Phụ lục III/302: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_3_amino_2_6_dimethylphenol",
+    "scope": "ingredient",
+    "target_id": "ing_3_amino_2_6_dimethylphenol",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "3-Amino-2,6-Dimethylphenol: Phụ lục III/303: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_basic_blue_124",
+    "scope": "ingredient",
+    "target_id": "ing_basic_blue_124",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Basic Blue 124: Phụ lục III/305: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_dimethylpiperazinium_aminopyrazolopyridine_hcl",
+    "scope": "ingredient",
+    "target_id": "ing_dimethylpiperazinium_aminopyrazolopyridine_hcl",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Dimethylpiperazinium Aminopyrazolopyridine HCl: Phụ lục III/315: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_methylimidazoliumpropyl_p_phenylenediamine_hcl",
+    "scope": "ingredient",
+    "target_id": "ing_methylimidazoliumpropyl_p_phenylenediamine_hcl",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Methylimidazoliumpropyl p-Phenylenediamine HCl: Phụ lục III/316: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_orange_no_6",
+    "scope": "ingredient",
+    "target_id": "ing_hc_orange_no_6",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Orange No. 6: Phụ lục III/317: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_acid_orange_7",
+    "scope": "ingredient",
+    "target_id": "ing_acid_orange_7",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Acid Orange 7: Phụ lục III/318: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tetrabromophenol_blue",
+    "scope": "ingredient",
+    "target_id": "ing_tetrabromophenol_blue",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Tetrabromophenol Blue: Phụ lục III/319: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,2%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_acid_yellow_3",
+    "scope": "ingredient",
+    "target_id": "ing_acid_yellow_3",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Acid Yellow 3: Phụ lục III/326: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_blue_no_18",
+    "scope": "ingredient",
+    "target_id": "ing_hc_blue_no_18",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Blue No. 18: Phụ lục III/383: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,35%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_yellow_no_16",
+    "scope": "ingredient",
+    "target_id": "ing_hc_yellow_no_16",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Yellow No. 16: Phụ lục III/385: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hc_red_no_18",
+    "scope": "ingredient",
+    "target_id": "ing_hc_red_no_18",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "Hc Red No. 18: Phụ lục III/386: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_mea_sulfite",
+    "scope": "ingredient",
+    "target_id": "ing_mea_sulfite",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "MEA-Sulfite: Phụ lục III/61. Dùng đúng giới hạn của Phụ lục III; kiểm tra tài liệu nhà cung cấp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tea_c8_18_perfluoroalkylethyl_phosphate",
+    "scope": "ingredient",
+    "target_id": "ing_tea_c8_18_perfluoroalkylethyl_phosphate",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "TEA-C8-18 Perfluoroalkylethyl Phosphate: Phụ lục III/62: tối đa 2,5%. Dùng đúng giới hạn của Phụ lục III; kiểm tra tài liệu nhà cung cấp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_poly_oxymethylene_melamine_acrylates_acrylamide",
+    "scope": "ingredient",
+    "target_id": "ing_poly_oxymethylene_melamine_acrylates_acrylamide",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Poly[Oxymethylene Melamine Acrylates/Acrylamide]: Phụ lục III/66. Dùng đúng giới hạn của Phụ lục III; kiểm tra tài liệu nhà cung cấp.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_n_n_bis_2_hydroxyethyl_2_nitro_p_phenylenediamine",
+    "scope": "ingredient",
+    "target_id": "ing_n_n_bis_2_hydroxyethyl_2_nitro_p_phenylenediamine",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "N, N'-Bis(2-Hydroxyethyl)-2-Nitro-p-Phenylenediamine: Phụ lục III/8c: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1,5%. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_2_6_dihydroxyethylaminotoluene",
+    "scope": "ingredient",
+    "target_id": "ing_2_6_dihydroxyethylaminotoluene",
+    "severity": "danger",
+    "category": "allergy",
+    "text_vi": "2,6-Dihydroxyethylaminotoluene: Phụ lục III/9: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục. Chỉ dùng trong thuốc nhuộm tóc, pha theo đúng tỉ lệ nhà sản xuất. Thuốc nhuộm tóc có thể gây dị ứng nặng: thử mẫn cảm 48 giờ trước mỗi lần nhuộm, không tự nhuộm lông mi hay chân mày, không dùng để xăm “henna đen” trên da.",
     "source_ids": [
       "src_opencosmetic_editorial"
     ],

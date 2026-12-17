@@ -107272,5 +107272,2867 @@
     "status": "approved",
     "origin": "synthetic",
     "is_vegan": true
+  },
+  {
+    "id": "ing_1_naphthol",
+    "name_vi": "1-Naphthol",
+    "name_en": "1-Naphthol",
+    "inci_name": "1-Naphthol",
+    "is_blend": false,
+    "inci_components": [
+      "1-Naphthol"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/16: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_diethylene_glycol_dimer_dilinoleic_acid_copolymer",
+    "name_vi": "Diethylene Glycol/Dimer Dilinoleic Acid Copolymer",
+    "name_en": "Diethylene Glycol/Dimer Dilinoleic Acid Copolymer",
+    "inci_name": "Diethylene Glycol/Dimer Dilinoleic Acid Copolymer",
+    "is_blend": false,
+    "inci_components": [
+      "Diethylene Glycol/Dimer Dilinoleic Acid Copolymer"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.1
+    },
+    "allergens": [],
+    "notes": "Chất bị hạn chế theo Phụ lục III. Phụ lục III/186: tối đa 0,1%. Giới hạn áp cho vết tạp chất trong nguyên liệu.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_diethylene_glycol_dmap_acrylamide_peg_180_hdi_copolymer",
+    "name_vi": "Diethylene Glycol/DMAP Acrylamide/PEG-180/HDI Copolymer",
+    "name_en": "Diethylene Glycol/DMAP Acrylamide/PEG-180/HDI Copolymer",
+    "inci_name": "Diethylene Glycol/Dmap Acrylamide/Peg-180/Hdi Copolymer",
+    "is_blend": false,
+    "inci_components": [
+      "Diethylene Glycol/Dmap Acrylamide/Peg-180/Hdi Copolymer"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.1
+    },
+    "allergens": [],
+    "notes": "Chất bị hạn chế theo Phụ lục III. Phụ lục III/186: tối đa 0,1%. Giới hạn áp cho vết tạp chất trong nguyên liệu.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acid_yellow_23_aluminum_lake",
+    "name_vi": "Acid Yellow 23 Aluminum Lake",
+    "name_en": "Acid Yellow 23 Aluminum Lake",
+    "inci_name": "Acid Yellow 23 Aluminum Lake",
+    "is_blend": false,
+    "inci_components": [
+      "Acid Yellow 23 Aluminum Lake"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/189: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acid_blue_9",
+    "name_vi": "Acid Blue 9",
+    "name_en": "Acid Blue 9",
+    "inci_name": "Acid Blue 9",
+    "is_blend": false,
+    "inci_components": [
+      "Acid Blue 9"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/190: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acid_blue_9_aluminum_lake",
+    "name_vi": "Acid Blue 9 Aluminum Lake",
+    "name_en": "Acid Blue 9 Aluminum Lake",
+    "inci_name": "Acid Blue 9 Aluminum Lake",
+    "is_blend": false,
+    "inci_components": [
+      "Acid Blue 9 Aluminum Lake"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/190: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acid_blue_9_ammonium_salt",
+    "name_vi": "Acid Blue 9 Ammonium Salt",
+    "name_en": "Acid Blue 9 Ammonium Salt",
+    "inci_name": "Acid Blue 9 Ammonium Salt",
+    "is_blend": false,
+    "inci_components": [
+      "Acid Blue 9 Ammonium Salt"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/190: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_curry_red",
+    "name_vi": "Curry Red",
+    "name_en": "Curry Red",
+    "inci_name": "Curry Red",
+    "is_blend": false,
+    "inci_components": [
+      "Curry Red"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.4
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/191: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,4%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acid_red_18",
+    "name_vi": "Acid Red 18",
+    "name_en": "Acid Red 18",
+    "inci_name": "Acid Red 18",
+    "is_blend": false,
+    "inci_components": [
+      "Acid Red 18"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/192: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acid_red_18_aluminum_lake",
+    "name_vi": "Acid Red 18 Aluminum Lake",
+    "name_en": "Acid Red 18 Aluminum Lake",
+    "inci_name": "Acid Red 18 Aluminum Lake",
+    "is_blend": false,
+    "inci_components": [
+      "Acid Red 18 Aluminum Lake"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/192: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acid_red_52",
+    "name_vi": "Acid Red 52",
+    "name_en": "Acid Red 52",
+    "inci_name": "Acid Red 52",
+    "is_blend": false,
+    "inci_components": [
+      "Acid Red 52"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.6
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/193: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,6%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acid_blue_62",
+    "name_vi": "Acid Blue 62",
+    "name_en": "Acid Blue 62",
+    "inci_name": "Acid Blue 62",
+    "is_blend": false,
+    "inci_components": [
+      "Acid Blue 62"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/195: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_blue_no_11",
+    "name_vi": "HC Blue No. 11",
+    "name_en": "HC Blue No. 11",
+    "inci_name": "HC Blue No. 11",
+    "is_blend": false,
+    "inci_components": [
+      "HC Blue No. 11"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/196: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 2%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_n_n_bis_2_hydroxyethyl_p_phenylenediamine_sulfate",
+    "name_vi": "N,N-Bis(2-Hydroxyethyl)-p-Phenylenediamine Sulfate",
+    "name_en": "N,N-Bis(2-Hydroxyethyl)-p-Phenylenediamine Sulfate",
+    "inci_name": "N,N-Bis(2-Hydroxyethyl)-P-Phenylenediamine Sulfate",
+    "is_blend": false,
+    "inci_components": [
+      "N,N-Bis(2-Hydroxyethyl)-P-Phenylenediamine Sulfate"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/198: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_violet_no_2",
+    "name_vi": "HC Violet No. 2",
+    "name_en": "HC Violet No. 2",
+    "inci_name": "HC Violet No. 2",
+    "is_blend": false,
+    "inci_components": [
+      "HC Violet No. 2"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/200: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 2%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_2_chloro_6_ethylamino_4_nitrophenol",
+    "name_vi": "2-Chloro-6-Ethylamino-4-Nitrophenol",
+    "name_en": "2-Chloro-6-Ethylamino-4-Nitrophenol",
+    "inci_name": "2-Chloro-6-Ethylamino-4-Nitrophenol",
+    "is_blend": false,
+    "inci_components": [
+      "2-Chloro-6-Ethylamino-4-Nitrophenol"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/201: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 3%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_dihydroxyindoline_hbr",
+    "name_vi": "Dihydroxyindoline HBr",
+    "name_en": "Dihydroxyindoline HBr",
+    "inci_name": "Dihydroxyindoline Hbr",
+    "is_blend": false,
+    "inci_components": [
+      "Dihydroxyindoline Hbr"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/204: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 2%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_4_hydroxypropylamino_3_nitrophenol",
+    "name_vi": "4-Hydroxypropylamino-3-Nitrophenol",
+    "name_en": "4-Hydroxypropylamino-3-Nitrophenol",
+    "inci_name": "4-Hydroxypropylamino-3-Nitrophenol",
+    "is_blend": false,
+    "inci_components": [
+      "4-Hydroxypropylamino-3-Nitrophenol"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 2.6
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/205: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 2,6%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_5_amino_4_chloro_o_cresol_hcl",
+    "name_vi": "5-Amino-4-Chloro-o-Cresol HCl",
+    "name_en": "5-Amino-4-Chloro-o-Cresol HCl",
+    "inci_name": "5-Amino-4-Chloro-O-Cresol HCl",
+    "is_blend": false,
+    "inci_components": [
+      "5-Amino-4-Chloro-O-Cresol HCl"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/208: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_orange_no_2",
+    "name_vi": "HC Orange No. 2",
+    "name_en": "HC Orange No. 2",
+    "inci_name": "HC Orange No. 2",
+    "is_blend": false,
+    "inci_components": [
+      "HC Orange No. 2"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/208: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_isatin",
+    "name_vi": "Isatin",
+    "name_en": "Isatin",
+    "inci_name": "Isatin",
+    "is_blend": false,
+    "inci_components": [
+      "Isatin"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.6
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/210: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1,6%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_2_amino_3_hydroxypyridine",
+    "name_vi": "2-Amino-3-Hydroxypyridine",
+    "name_en": "2-Amino-3-Hydroxypyridine",
+    "inci_name": "2-Amino-3-Hydroxypyridine",
+    "is_blend": false,
+    "inci_components": [
+      "2-Amino-3-Hydroxypyridine"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc. Phụ lục III/211: chỉ dùng trong thuốc nhuộm tóc không oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_1_acetoxy_2_methylnaphthalene",
+    "name_vi": "1-Acetoxy-2-Methylnaphthalene",
+    "name_en": "1-Acetoxy-2-Methylnaphthalene",
+    "inci_name": "1-Acetoxy-2-Methylnaphthalene",
+    "is_blend": false,
+    "inci_components": [
+      "1-Acetoxy-2-Methylnaphthalene"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/212: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_2_methyl_1_naphthol",
+    "name_vi": "2-Methyl-1-Naphthol",
+    "name_en": "2-Methyl-1-Naphthol",
+    "inci_name": "2-Methyl-1-Naphthol",
+    "is_blend": false,
+    "inci_components": [
+      "2-Methyl-1-Naphthol"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/213: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acid_yellow_1",
+    "name_vi": "Acid Yellow 1",
+    "name_en": "Acid Yellow 1",
+    "inci_name": "Acid Yellow 1",
+    "is_blend": false,
+    "inci_components": [
+      "Acid Yellow 1"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.2
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/214: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,2%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_4_amino_3_nitrophenol",
+    "name_vi": "4-Amino-3-Nitrophenol",
+    "name_en": "4-Amino-3-Nitrophenol",
+    "inci_name": "4-Amino-3-Nitrophenol",
+    "is_blend": false,
+    "inci_components": [
+      "4-Amino-3-Nitrophenol"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/215: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_2_7_naphthalenediol",
+    "name_vi": "2,7-Naphthalenediol",
+    "name_en": "2,7-Naphthalenediol",
+    "inci_name": "2,7-Naphthalenediol",
+    "is_blend": false,
+    "inci_components": [
+      "2,7-Naphthalenediol"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/216: chỉ dùng trong thuốc nhuộm tóc oxy hoá, tối đa 1%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_m_aminophenol_hcl",
+    "name_vi": "m-Aminophenol HCl",
+    "name_en": "m-Aminophenol HCl",
+    "inci_name": "M-Aminophenol HCl",
+    "is_blend": false,
+    "inci_components": [
+      "M-Aminophenol HCl"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/217: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_m_aminophenol_sulfate",
+    "name_vi": "m-Aminophenol Sulfate",
+    "name_en": "m-Aminophenol Sulfate",
+    "inci_name": "M-Aminophenol Sulfate",
+    "is_blend": false,
+    "inci_components": [
+      "M-Aminophenol Sulfate"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/217: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_2_6_dihydroxy_3_4_dimethylpyridine",
+    "name_vi": "2,6-Dihydroxy-3,4-Dimethylpyridine",
+    "name_en": "2,6-Dihydroxy-3,4-Dimethylpyridine",
+    "inci_name": "2,6-Dihydroxy-3,4-Dimethylpyridine",
+    "is_blend": false,
+    "inci_components": [
+      "2,6-Dihydroxy-3,4-Dimethylpyridine"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/218: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydroxyethyl_2_nitro_p_toluidine",
+    "name_vi": "Hydroxyethyl-2-Nitro-p-Toluidine",
+    "name_en": "Hydroxyethyl-2-Nitro-p-Toluidine",
+    "inci_name": "Hydroxyethyl-2-Nitro-P-Toluidine",
+    "is_blend": false,
+    "inci_components": [
+      "Hydroxyethyl-2-Nitro-P-Toluidine"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/221: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_2_hydroxyethyl_picramic_acid",
+    "name_vi": "2-Hydroxyethyl Picramic Acid",
+    "name_en": "2-Hydroxyethyl Picramic Acid",
+    "inci_name": "2-Hydroxyethyl Picramic Acid",
+    "is_blend": false,
+    "inci_components": [
+      "2-Hydroxyethyl Picramic Acid"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/222: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 2%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_p_methylaminophenol",
+    "name_vi": "p-Methylaminophenol",
+    "name_en": "p-Methylaminophenol",
+    "inci_name": "P-Methylaminophenol",
+    "is_blend": false,
+    "inci_components": [
+      "P-Methylaminophenol"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/223: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_blue_no_12",
+    "name_vi": "HC Blue No. 12",
+    "name_en": "HC Blue No. 12",
+    "inci_name": "HC Blue No. 12",
+    "is_blend": false,
+    "inci_components": [
+      "HC Blue No. 12"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/225: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_1_3_bis_2_4_diaminophenoxy_propane_hcl",
+    "name_vi": "1,3-Bis-(2,4-Diaminophenoxy) Propane HCl",
+    "name_en": "1,3-Bis-(2,4-Diaminophenoxy) Propane HCl",
+    "inci_name": "1,3-Bis-(2,4-Diaminophenoxy) Propane HCl",
+    "is_blend": false,
+    "inci_components": [
+      "1,3-Bis-(2,4-Diaminophenoxy) Propane HCl"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/226: chỉ dùng trong thuốc nhuộm tóc không oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_3_amino_2_4_dichlorophenol",
+    "name_vi": "3-Amino-2,4-Dichlorophenol",
+    "name_en": "3-Amino-2,4-Dichlorophenol",
+    "inci_name": "3-Amino-2,4-Dichlorophenol",
+    "is_blend": false,
+    "inci_components": [
+      "3-Amino-2,4-Dichlorophenol"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/227: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_2_methyl_5_hydroxyethylaminophenol",
+    "name_vi": "2-Methyl-5-Hydroxyethylaminophenol",
+    "name_en": "2-Methyl-5-Hydroxyethylaminophenol",
+    "inci_name": "2-Methyl-5-Hydroxyethylaminophenol",
+    "is_blend": false,
+    "inci_components": [
+      "2-Methyl-5-Hydroxyethylaminophenol"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc. Phụ lục III/229: chỉ dùng trong thuốc nhuộm tóc không oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydroxybenzomorpholine",
+    "name_vi": "Hydroxybenzomorpholine",
+    "name_en": "Hydroxybenzomorpholine",
+    "inci_name": "Hydroxybenzomorpholine",
+    "is_blend": false,
+    "inci_components": [
+      "Hydroxybenzomorpholine"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/230: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_yellow_no_10",
+    "name_vi": "HC Yellow No. 10",
+    "name_en": "HC Yellow No. 10",
+    "inci_name": "HC Yellow No. 10",
+    "is_blend": false,
+    "inci_components": [
+      "HC Yellow No. 10"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.1
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/231: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,1%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_2_6_dimethoxy_3_5_pyridinediamine_hcl",
+    "name_vi": "2,6-Dimethoxy-3,5-Pyridinediamine HCl",
+    "name_en": "2,6-Dimethoxy-3,5-Pyridinediamine HCl",
+    "inci_name": "2,6-Dimethoxy-3,5-Pyridinediamine HCl",
+    "is_blend": false,
+    "inci_components": [
+      "2,6-Dimethoxy-3,5-Pyridinediamine HCl"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/232: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_violet_no_1",
+    "name_vi": "HC Violet No. 1",
+    "name_en": "HC Violet No. 1",
+    "inci_name": "HC Violet No. 1",
+    "is_blend": false,
+    "inci_components": [
+      "HC Violet No. 1"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.28
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/234: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,28%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_3_methylamino_4_nitrophenoxyethanol",
+    "name_vi": "3-Methylamino-4-Nitrophenoxyethanol",
+    "name_en": "3-Methylamino-4-Nitrophenoxyethanol",
+    "inci_name": "3-Methylamino-4-Nitrophenoxyethanol",
+    "is_blend": false,
+    "inci_components": [
+      "3-Methylamino-4-Nitrophenoxyethanol"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.15
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/235: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,15%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_2_hydroxyethylamino_5_nitroanisole",
+    "name_vi": "2-Hydroxyethylamino-5-Nitroanisole",
+    "name_en": "2-Hydroxyethylamino-5-Nitroanisole",
+    "inci_name": "2-Hydroxyethylamino-5-Nitroanisole",
+    "is_blend": false,
+    "inci_components": [
+      "2-Hydroxyethylamino-5-Nitroanisole"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.2
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/236: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,2%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_red_no_13",
+    "name_vi": "HC Red No. 13",
+    "name_en": "HC Red No. 13",
+    "inci_name": "HC Red No. 13",
+    "is_blend": false,
+    "inci_components": [
+      "HC Red No. 13"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 2.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/237: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 2,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_1_5_naphthalenediol",
+    "name_vi": "1,5-Naphthalenediol",
+    "name_en": "1,5-Naphthalenediol",
+    "inci_name": "1,5-Naphthalenediol",
+    "is_blend": false,
+    "inci_components": [
+      "1,5-Naphthalenediol"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/238: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_zinc_dibutyldithiocarbamate",
+    "name_vi": "Zinc Dibutyldithiocarbamate",
+    "name_en": "Zinc Dibutyldithiocarbamate",
+    "inci_name": "Zinc Dibutyldithiocarbamate",
+    "is_blend": false,
+    "inci_components": [
+      "Zinc Dibutyldithiocarbamate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Muối dùng trong sản phẩm vùng miệng. Phụ lục III/24: muối kẽm tan trong nước, tối đa 1% tính theo kẽm trong kem đánh răng cho người trên 1 tuổi, 0,72% cho trẻ 6–12 tháng, 0,1% trong nước súc miệng cho người trên 6 tuổi.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_zinc_formaldehyde_sulfoxylate",
+    "name_vi": "Zinc Formaldehyde Sulfoxylate",
+    "name_en": "Zinc Formaldehyde Sulfoxylate",
+    "inci_name": "Zinc Formaldehyde Sulfoxylate",
+    "is_blend": false,
+    "inci_components": [
+      "Zinc Formaldehyde Sulfoxylate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Muối dùng trong sản phẩm vùng miệng. Phụ lục III/24: muối kẽm tan trong nước, tối đa 1% tính theo kẽm trong kem đánh răng cho người trên 1 tuổi, 0,72% cho trẻ 6–12 tháng, 0,1% trong nước súc miệng cho người trên 6 tuổi.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_zinc_pentadecene_tricarboxylate",
+    "name_vi": "Zinc Pentadecene Tricarboxylate",
+    "name_en": "Zinc Pentadecene Tricarboxylate",
+    "inci_name": "Zinc Pentadecene Tricarboxylate",
+    "is_blend": false,
+    "inci_components": [
+      "Zinc Pentadecene Tricarboxylate"
+    ],
+    "functions": [
+      "active"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Muối dùng trong sản phẩm vùng miệng. Phụ lục III/24: muối kẽm tan trong nước, tối đa 1% tính theo kẽm trong kem đánh răng cho người trên 1 tuổi, 0,72% cho trẻ 6–12 tháng, 0,1% trong nước súc miệng cho người trên 6 tuổi.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "mineral",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_4_nitro_o_phenylenediamine",
+    "name_vi": "4-Nitro-o-Phenylenediamine",
+    "name_en": "4-Nitro-o-Phenylenediamine",
+    "inci_name": "4-Nitro-O-Phenylenediamine",
+    "is_blend": false,
+    "inci_components": [
+      "4-Nitro-O-Phenylenediamine"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/240: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_2_4_diaminophenoxyethanol_hcl",
+    "name_vi": "2,4-Diaminophenoxyethanol HCl",
+    "name_en": "2,4-Diaminophenoxyethanol HCl",
+    "inci_name": "2,4-Diaminophenoxyethanol HCl",
+    "is_blend": false,
+    "inci_components": [
+      "2,4-Diaminophenoxyethanol HCl"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/242: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_2_amino_4_hydroxyethylaminoanisole_sulfate",
+    "name_vi": "2-Amino-4-Hydroxyethylaminoanisole Sulfate",
+    "name_en": "2-Amino-4-Hydroxyethylaminoanisole Sulfate",
+    "inci_name": "2-Amino-4-Hydroxyethylaminoanisole Sulfate",
+    "is_blend": false,
+    "inci_components": [
+      "2-Amino-4-Hydroxyethylaminoanisole Sulfate"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/245: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydroxyethyl_3_4_methylenedioxyaniline_hcl",
+    "name_vi": "Hydroxyethyl-3,4-Methylenedioxyaniline HCl",
+    "name_en": "Hydroxyethyl-3,4-Methylenedioxyaniline HCl",
+    "inci_name": "Hydroxyethyl-3,4-Methylenedioxyaniline HCl",
+    "is_blend": false,
+    "inci_components": [
+      "Hydroxyethyl-3,4-Methylenedioxyaniline HCl"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/246: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_3_nitro_p_hydroxyethylaminophenol",
+    "name_vi": "3-Nitro-p-Hydroxyethylaminophenol",
+    "name_en": "3-Nitro-p-Hydroxyethylaminophenol",
+    "inci_name": "3-Nitro-P-Hydroxyethylaminophenol",
+    "is_blend": false,
+    "inci_components": [
+      "3-Nitro-P-Hydroxyethylaminophenol"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.85
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/248: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1,85%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_4_nitrophenyl_aminoethylurea",
+    "name_vi": "4-Nitrophenyl Aminoethylurea",
+    "name_en": "4-Nitrophenyl Aminoethylurea",
+    "inci_name": "4-Nitrophenyl Aminoethylurea",
+    "is_blend": false,
+    "inci_components": [
+      "4-Nitrophenyl Aminoethylurea"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/249: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_red_no_10",
+    "name_vi": "HC Red No. 10",
+    "name_en": "HC Red No. 10",
+    "inci_name": "HC Red No. 10",
+    "is_blend": false,
+    "inci_components": [
+      "HC Red No. 10"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/250: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_red_no_11",
+    "name_vi": "HC Red No. 11",
+    "name_en": "HC Red No. 11",
+    "inci_name": "HC Red No. 11",
+    "is_blend": false,
+    "inci_components": [
+      "HC Red No. 11"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/250: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_red_no_7",
+    "name_vi": "HC Red No. 7",
+    "name_en": "HC Red No. 7",
+    "inci_name": "HC Red No. 7",
+    "is_blend": false,
+    "inci_components": [
+      "HC Red No. 7"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/251: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_2_amino_6_chloro_4_nitrophenol",
+    "name_vi": "2-Amino-6-Chloro-4-Nitrophenol",
+    "name_en": "2-Amino-6-Chloro-4-Nitrophenol",
+    "inci_name": "2-Amino-6-Chloro-4-Nitrophenol",
+    "is_blend": false,
+    "inci_components": [
+      "2-Amino-6-Chloro-4-Nitrophenol"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/252: chỉ dùng trong thuốc nhuộm tóc oxy hoá, tối đa 2%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_yellow_no_4",
+    "name_vi": "HC Yellow No. 4",
+    "name_en": "HC Yellow No. 4",
+    "inci_name": "HC Yellow No. 4",
+    "is_blend": false,
+    "inci_components": [
+      "HC Yellow No. 4"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/253: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acid_red_33",
+    "name_vi": "Acid Red 33",
+    "name_en": "Acid Red 33",
+    "inci_name": "Acid Red 33",
+    "is_blend": false,
+    "inci_components": [
+      "Acid Red 33"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/254: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_orange_no_1",
+    "name_vi": "HC Orange No. 1",
+    "name_en": "HC Orange No. 1",
+    "inci_name": "HC Orange No. 1",
+    "is_blend": false,
+    "inci_components": [
+      "HC Orange No. 1"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/256: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_red_no_1",
+    "name_vi": "HC Red No. 1",
+    "name_en": "HC Red No. 1",
+    "inci_name": "HC Red No. 1",
+    "is_blend": false,
+    "inci_components": [
+      "HC Red No. 1"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/258: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_yellow_no_9",
+    "name_vi": "HC Yellow No. 9",
+    "name_en": "HC Yellow No. 9",
+    "inci_name": "HC Yellow No. 9",
+    "is_blend": false,
+    "inci_components": [
+      "HC Yellow No. 9"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/259: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_yellow_no_7",
+    "name_vi": "HC Yellow No. 7",
+    "name_en": "HC Yellow No. 7",
+    "inci_name": "HC Yellow No. 7",
+    "is_blend": false,
+    "inci_components": [
+      "HC Yellow No. 7"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.25
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/260: chỉ dùng trong thuốc nhuộm tóc oxy hoá, tối đa 0,25%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_yellow_no_13",
+    "name_vi": "HC Yellow No. 13",
+    "name_en": "HC Yellow No. 13",
+    "inci_name": "HC Yellow No. 13",
+    "is_blend": false,
+    "inci_components": [
+      "HC Yellow No. 13"
+    ],
+    "functions": [
+      "surfactant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất bị hạn chế theo Phụ lục III. Phụ lục III/261.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_disperse_black_9",
+    "name_vi": "Disperse Black 9",
+    "name_en": "Disperse Black 9",
+    "inci_name": "Disperse Black 9",
+    "is_blend": false,
+    "inci_components": [
+      "Disperse Black 9"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.3
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/263: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,3%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_blue_no_14",
+    "name_vi": "HC Blue No. 14",
+    "name_en": "HC Blue No. 14",
+    "inci_name": "HC Blue No. 14",
+    "is_blend": false,
+    "inci_components": [
+      "HC Blue No. 14"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.3
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/264: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,3%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_disperse_violet_1",
+    "name_vi": "Disperse Violet 1",
+    "name_en": "Disperse Violet 1",
+    "inci_name": "Disperse Violet 1",
+    "is_blend": false,
+    "inci_components": [
+      "Disperse Violet 1"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/265: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_2_amino_5_ethylphenol_hcl",
+    "name_vi": "2-Amino-5-Ethylphenol HCl",
+    "name_en": "2-Amino-5-Ethylphenol HCl",
+    "inci_name": "2-Amino-5-Ethylphenol HCl",
+    "is_blend": false,
+    "inci_components": [
+      "2-Amino-5-Ethylphenol HCl"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/269: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_basic_red_51",
+    "name_vi": "Basic Red 51",
+    "name_en": "Basic Red 51",
+    "inci_name": "Basic Red 51",
+    "is_blend": false,
+    "inci_components": [
+      "Basic Red 51"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/269: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acid_red_92",
+    "name_vi": "Acid Red 92",
+    "name_en": "Acid Red 92",
+    "inci_name": "Acid Red 92",
+    "is_blend": false,
+    "inci_components": [
+      "Acid Red 92"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.4
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/270: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,4%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_1_hydroxyethyl_4_5_diamino_pyrazole_sulfate",
+    "name_vi": "1-Hydroxyethyl 4,5-Diamino Pyrazole Sulfate",
+    "name_en": "1-Hydroxyethyl 4,5-Diamino Pyrazole Sulfate",
+    "inci_name": "1-Hydroxyethyl 4,5-Diamino Pyrazole Sulfate",
+    "is_blend": false,
+    "inci_components": [
+      "1-Hydroxyethyl 4,5-Diamino Pyrazole Sulfate"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/273: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_4_formyl_1_methylquinolinium_p_toluenesulfonate",
+    "name_vi": "4-Formyl-1-Methylquinolinium-p-Toluenesulfonate",
+    "name_en": "4-Formyl-1-Methylquinolinium-p-Toluenesulfonate",
+    "inci_name": "4-Formyl-1-Methylquinolinium-P-Toluenesulfonate",
+    "is_blend": false,
+    "inci_components": [
+      "4-Formyl-1-Methylquinolinium-P-Toluenesulfonate"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/274: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_basic_yellow_87",
+    "name_vi": "Basic Yellow 87",
+    "name_en": "Basic Yellow 87",
+    "inci_name": "Basic Yellow 87",
+    "is_blend": false,
+    "inci_components": [
+      "Basic Yellow 87"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/275: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_basic_orange_31",
+    "name_vi": "Basic Orange 31",
+    "name_en": "Basic Orange 31",
+    "inci_name": "Basic Orange 31",
+    "is_blend": false,
+    "inci_components": [
+      "Basic Orange 31"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/276: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_basic_violet_2",
+    "name_vi": "Basic Violet 2",
+    "name_en": "Basic Violet 2",
+    "inci_name": "Basic Violet 2",
+    "is_blend": false,
+    "inci_components": [
+      "Basic Violet 2"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/278: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_2_3_diaminodihydropyrazolo_pyrazolone_dimethosulfonate",
+    "name_vi": "2,3-Diaminodihydropyrazolo Pyrazolone Dimethosulfonate",
+    "name_en": "2,3-Diaminodihydropyrazolo Pyrazolone Dimethosulfonate",
+    "inci_name": "2,3-Diaminodihydropyrazolo Pyrazolone Dimethosulfonate",
+    "is_blend": false,
+    "inci_components": [
+      "2,3-Diaminodihydropyrazolo Pyrazolone Dimethosulfonate"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/279: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_2_nitro_5_glyceryl_methylaniline",
+    "name_vi": "2-Nitro-5-Glyceryl Methylaniline",
+    "name_en": "2-Nitro-5-Glyceryl Methylaniline",
+    "inci_name": "2-Nitro-5-Glyceryl Methylaniline",
+    "is_blend": false,
+    "inci_components": [
+      "2-Nitro-5-Glyceryl Methylaniline"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/281: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_5_amino_6_chloro_o_cresol",
+    "name_vi": "5-Amino-6-Chloro-o-Cresol",
+    "name_en": "5-Amino-6-Chloro-o-Cresol",
+    "inci_name": "5-Amino-6-Chloro-O-Cresol",
+    "is_blend": false,
+    "inci_components": [
+      "5-Amino-6-Chloro-O-Cresol"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/283: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_2_2_methylenebis_4_aminophenol_hcl",
+    "name_vi": "2,2'-Methylenebis-4-Aminophenol HCl",
+    "name_en": "2,2'-Methylenebis-4-Aminophenol HCl",
+    "inci_name": "2,2'-Methylenebis-4-Aminophenol HCl",
+    "is_blend": false,
+    "inci_components": [
+      "2,2'-Methylenebis-4-Aminophenol HCl"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/284: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_blue_no_17",
+    "name_vi": "HC Blue No. 17",
+    "name_en": "HC Blue No. 17",
+    "inci_name": "HC Blue No. 17",
+    "is_blend": false,
+    "inci_components": [
+      "HC Blue No. 17"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/288: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 2%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_blue_no_15",
+    "name_vi": "HC Blue No. 15",
+    "name_en": "HC Blue No. 15",
+    "inci_name": "HC Blue No. 15",
+    "is_blend": false,
+    "inci_components": [
+      "HC Blue No. 15"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.2
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/289: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,2%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydroxyanthraquinone_aminopropyl_methyl_morpholinium_methosulfate",
+    "name_vi": "Hydroxyanthraquinone-Aminopropyl Methyl Morpholinium Methosulfate",
+    "name_en": "Hydroxyanthraquinone-Aminopropyl Methyl Morpholinium Methosulfate",
+    "inci_name": "Hydroxyanthraquinone-Aminopropyl Methyl Morpholinium Methosulfate",
+    "is_blend": false,
+    "inci_components": [
+      "Hydroxyanthraquinone-Aminopropyl Methyl Morpholinium Methosulfate"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/293: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_disperse_red_17",
+    "name_vi": "Disperse Red 17",
+    "name_en": "Disperse Red 17",
+    "inci_name": "Disperse Red 17",
+    "is_blend": false,
+    "inci_components": [
+      "Disperse Red 17"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.2
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/294: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,2%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pigment_red_57",
+    "name_vi": "Pigment Red 57",
+    "name_en": "Pigment Red 57",
+    "inci_name": "Pigment Red 57",
+    "is_blend": false,
+    "inci_components": [
+      "Pigment Red 57"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.4
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/296: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,4%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_red_no_17",
+    "name_vi": "HC Red No. 17",
+    "name_en": "HC Red No. 17",
+    "inci_name": "HC Red No. 17",
+    "is_blend": false,
+    "inci_components": [
+      "HC Red No. 17"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/298: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_yellow_no_17",
+    "name_vi": "HC Yellow No. 17",
+    "name_en": "HC Yellow No. 17",
+    "inci_name": "HC Yellow No. 17",
+    "is_blend": false,
+    "inci_components": [
+      "HC Yellow No. 17"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/299: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_1_hexyl_4_5_diamino_pyrazole_sulfate",
+    "name_vi": "1-Hexyl 4,5-Diamino Pyrazole Sulfate",
+    "name_en": "1-Hexyl 4,5-Diamino Pyrazole Sulfate",
+    "inci_name": "1-Hexyl 4,5-Diamino Pyrazole Sulfate",
+    "is_blend": false,
+    "inci_components": [
+      "1-Hexyl 4,5-Diamino Pyrazole Sulfate"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/300: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_2_5_6_triamino_4_pyrimidinol_sulfate",
+    "name_vi": "2,5,6-Triamino-4-Pyrimidinol Sulfate",
+    "name_en": "2,5,6-Triamino-4-Pyrimidinol Sulfate",
+    "inci_name": "2,5,6-Triamino-4-Pyrimidinol Sulfate",
+    "is_blend": false,
+    "inci_components": [
+      "2,5,6-Triamino-4-Pyrimidinol Sulfate"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/301: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hydroxyethoxy_aminopyrazolopyridine_hcl",
+    "name_vi": "Hydroxyethoxy Aminopyrazolopyridine HCl",
+    "name_en": "Hydroxyethoxy Aminopyrazolopyridine HCl",
+    "inci_name": "Hydroxyethoxy Aminopyrazolopyridine HCl",
+    "is_blend": false,
+    "inci_components": [
+      "Hydroxyethoxy Aminopyrazolopyridine HCl"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/302: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_3_amino_2_6_dimethylphenol",
+    "name_vi": "3-Amino-2,6-Dimethylphenol",
+    "name_en": "3-Amino-2,6-Dimethylphenol",
+    "inci_name": "3-Amino-2,6-Dimethylphenol",
+    "is_blend": false,
+    "inci_components": [
+      "3-Amino-2,6-Dimethylphenol"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/303: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_basic_blue_124",
+    "name_vi": "Basic Blue 124",
+    "name_en": "Basic Blue 124",
+    "inci_name": "Basic Blue 124",
+    "is_blend": false,
+    "inci_components": [
+      "Basic Blue 124"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/305: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_dimethylpiperazinium_aminopyrazolopyridine_hcl",
+    "name_vi": "Dimethylpiperazinium Aminopyrazolopyridine HCl",
+    "name_en": "Dimethylpiperazinium Aminopyrazolopyridine HCl",
+    "inci_name": "Dimethylpiperazinium Aminopyrazolopyridine HCl",
+    "is_blend": false,
+    "inci_components": [
+      "Dimethylpiperazinium Aminopyrazolopyridine HCl"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/315: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_methylimidazoliumpropyl_p_phenylenediamine_hcl",
+    "name_vi": "Methylimidazoliumpropyl p-Phenylenediamine HCl",
+    "name_en": "Methylimidazoliumpropyl p-Phenylenediamine HCl",
+    "inci_name": "Methylimidazoliumpropyl P-Phenylenediamine HCl",
+    "is_blend": false,
+    "inci_components": [
+      "Methylimidazoliumpropyl P-Phenylenediamine HCl"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/316: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_orange_no_6",
+    "name_vi": "HC Orange No. 6",
+    "name_en": "HC Orange No. 6",
+    "inci_name": "HC Orange No. 6",
+    "is_blend": false,
+    "inci_components": [
+      "HC Orange No. 6"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/317: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acid_orange_7",
+    "name_vi": "Acid Orange 7",
+    "name_en": "Acid Orange 7",
+    "inci_name": "Acid Orange 7",
+    "is_blend": false,
+    "inci_components": [
+      "Acid Orange 7"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/318: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_tetrabromophenol_blue",
+    "name_vi": "Tetrabromophenol Blue",
+    "name_en": "Tetrabromophenol Blue",
+    "inci_name": "Tetrabromophenol Blue",
+    "is_blend": false,
+    "inci_components": [
+      "Tetrabromophenol Blue"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.2
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/319: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,2%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_acid_yellow_3",
+    "name_vi": "Acid Yellow 3",
+    "name_en": "Acid Yellow 3",
+    "inci_name": "Acid Yellow 3",
+    "is_blend": false,
+    "inci_components": [
+      "Acid Yellow 3"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/326: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_blue_no_18",
+    "name_vi": "HC Blue No. 18",
+    "name_en": "HC Blue No. 18",
+    "inci_name": "HC Blue No. 18",
+    "is_blend": false,
+    "inci_components": [
+      "HC Blue No. 18"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.35
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/383: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,35%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_yellow_no_16",
+    "name_vi": "HC Yellow No. 16",
+    "name_en": "HC Yellow No. 16",
+    "inci_name": "HC Yellow No. 16",
+    "is_blend": false,
+    "inci_components": [
+      "HC Yellow No. 16"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/385: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hc_red_no_18",
+    "name_vi": "HC Red No. 18",
+    "name_en": "HC Red No. 18",
+    "inci_name": "HC Red No. 18",
+    "is_blend": false,
+    "inci_components": [
+      "HC Red No. 18"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/386: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 0,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_mea_sulfite",
+    "name_vi": "MEA-Sulfite",
+    "name_en": "MEA-Sulfite",
+    "inci_name": "Mea-Sulfite",
+    "is_blend": false,
+    "inci_components": [
+      "Mea-Sulfite"
+    ],
+    "functions": [
+      "surfactant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất bị hạn chế theo Phụ lục III. Phụ lục III/61.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_tea_c8_18_perfluoroalkylethyl_phosphate",
+    "name_vi": "TEA-C8-18 Perfluoroalkylethyl Phosphate",
+    "name_en": "TEA-C8-18 Perfluoroalkylethyl Phosphate",
+    "inci_name": "Tea-C8-18 Perfluoroalkylethyl Phosphate",
+    "is_blend": false,
+    "inci_components": [
+      "Tea-C8-18 Perfluoroalkylethyl Phosphate"
+    ],
+    "functions": [
+      "surfactant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 2.5
+    },
+    "allergens": [],
+    "notes": "Chất bị hạn chế theo Phụ lục III. Phụ lục III/62: tối đa 2,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_poly_oxymethylene_melamine_acrylates_acrylamide",
+    "name_vi": "Poly[Oxymethylene Melamine Acrylates/Acrylamide]",
+    "name_en": "Poly[Oxymethylene Melamine Acrylates/Acrylamide]",
+    "inci_name": "Poly[oxymethylene Melamine Acrylates/Acrylamide]",
+    "is_blend": false,
+    "inci_components": [
+      "Poly[oxymethylene Melamine Acrylates/Acrylamide]"
+    ],
+    "functions": [
+      "thickener"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất bị hạn chế theo Phụ lục III. Phụ lục III/66.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_n_n_bis_2_hydroxyethyl_2_nitro_p_phenylenediamine",
+    "name_vi": "N, N'-Bis(2-Hydroxyethyl)-2-Nitro-p-Phenylenediamine",
+    "name_en": "N, N'-Bis(2-Hydroxyethyl)-2-Nitro-p-Phenylenediamine",
+    "inci_name": "N, N'-Bis(2-Hydroxyethyl)-2-Nitro-P-Phenylenediamine",
+    "is_blend": false,
+    "inci_components": [
+      "N, N'-Bis(2-Hydroxyethyl)-2-Nitro-P-Phenylenediamine"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 1.5
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc trực tiếp, không oxy hoá. Phụ lục III/8c: chỉ dùng trong thuốc nhuộm tóc không oxy hoá, tối đa 1,5%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_2_6_dihydroxyethylaminotoluene",
+    "name_vi": "2,6-Dihydroxyethylaminotoluene",
+    "name_en": "2,6-Dihydroxyethylaminotoluene",
+    "inci_name": "2,6-Dihydroxyethylaminotoluene",
+    "is_blend": false,
+    "inci_components": [
+      "2,6-Dihydroxyethylaminotoluene"
+    ],
+    "functions": [
+      "colorant"
+    ],
+    "phase_hint": "water",
+    "typical_use_pct": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "allergens": [],
+    "notes": "Chất nhuộm tóc oxy hoá (gốc màu hoặc chất ghép). Phụ lục III/9: chỉ dùng trong thuốc nhuộm tóc oxy hoá; trần cụ thể phụ thuộc dạng sản phẩm và tỉ lệ pha, xem phụ lục.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_annex_iii"
+    ],
+    "status": "approved",
+    "origin": "synthetic",
+    "is_vegan": true
   }
 ]
