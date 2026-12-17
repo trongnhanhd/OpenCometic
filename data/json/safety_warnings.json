@@ -11995,5 +11995,73 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_rhodiola_rosea_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_rhodiola_rosea_root_extract",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Rhodiola rosea thuộc Phụ lục II CITES từ 2023: rễ và chiết xuất rễ mua bán quốc tế cần giấy phép CITES. Yêu cầu nhà cung cấp chứng từ hợp pháp, ưu tiên nguồn trồng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_arnebia_euchroma_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_arnebia_euchroma_root_extract",
+    "severity": "info",
+    "category": "dosage",
+    "text_vi": "Tử thảo (họ Vòi voi) có thể chứa alkaloid pyrrolizidin độc gan; chọn chiết xuất đã kiểm tra hàm lượng PA, không dùng trên da tổn thương rộng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_coptis_chinensis_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_coptis_chinensis_root_extract",
+    "severity": "info",
+    "category": "process",
+    "text_vi": "Berberin trong hoàng liên nhuộm vàng sản phẩm và có thể làm ố vải; tính đến màu khi phối công thức.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_zanthoxylum_bungeanum_fruit_extract",
+    "scope": "ingredient",
+    "target_id": "ing_zanthoxylum_bungeanum_fruit_extract",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Sanshool gây cảm giác tê, ran như kiến bò; thử trước trên vùng da nhỏ, tránh mắt và niêm mạc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
