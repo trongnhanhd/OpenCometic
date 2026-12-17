@@ -117269,6 +117269,1389 @@
       "status": "approved",
       "origin": "plant",
       "is_vegan": true
+    },
+    {
+      "id": "ing_decapeptide_4",
+      "name_vi": "Decapeptide-4",
+      "name_en": "Decapeptide-4",
+      "inci_name": "Decapeptide-4",
+      "is_blend": false,
+      "inci_components": [
+        "Decapeptide-4"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.0001,
+        "max": 0.01
+      },
+      "allergens": [],
+      "notes": "Peptide tín hiệu hỗ trợ tóc và da. Peptide mười axit amin, hay có trong tinh chất dưỡng mi và tinh chất da đầu. Dùng ở mức rất thấp theo phiếu kỹ thuật.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sh_polypeptide_9",
+      "name_vi": "sh-Polypeptide-9",
+      "name_en": "sh-Polypeptide-9",
+      "inci_name": "sh-Polypeptide-9",
+      "is_blend": false,
+      "inci_components": [
+        "sh-Polypeptide-9"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 0.0
+      },
+      "allergens": [],
+      "notes": "Peptide tái tổ hợp (VEGF). Peptide tái tổ hợp mô phỏng yếu tố tăng trưởng nội mô mạch. EU xếp nhóm rh-/sh- vào diện sản phẩm nguồn gốc người ở Phụ lục II, nên nguyên liệu này không được phép ở thị trường EU.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_heptapeptide_15_palmitate",
+      "name_vi": "Heptapeptide-15 palmitat",
+      "name_en": "Heptapeptide-15 Palmitate",
+      "inci_name": "Heptapeptide-15 Palmitate",
+      "is_blend": false,
+      "inci_components": [
+        "Heptapeptide-15 Palmitate"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.001,
+        "max": 0.05
+      },
+      "allergens": [],
+      "notes": "Peptide làm dịu, hỗ trợ hàng rào da. Peptide bảy axit amin gắn đuôi palmitat để thấm tốt hơn qua lớp sừng. Dùng cho sản phẩm làm dịu da nhạy cảm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_arginine_lysine_polypeptide",
+      "name_vi": "Polypeptide arginin/lysin",
+      "name_en": "Arginine/Lysine Polypeptide",
+      "inci_name": "Arginine/Lysine Polypeptide",
+      "is_blend": false,
+      "inci_components": [
+        "Arginine/Lysine Polypeptide"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Polypeptide dưỡng ẩm, dưỡng tóc. Chuỗi polypeptide từ hai axit amin kiềm, mang điện dương nên bám tốt lên tóc và da. Dùng trong dầu xả và sản phẩm cấp ẩm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_yeast_beta_glucan",
+      "name_vi": "Beta-glucan từ men",
+      "name_en": "Yeast Beta-Glucan",
+      "inci_name": "Yeast Beta-Glucan",
+      "is_blend": false,
+      "inci_components": [
+        "Yeast Beta-Glucan"
+      ],
+      "functions": [
+        "humectant",
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Polysaccharide làm dịu, dưỡng ẩm. Beta-glucan chiết từ thành tế bào men bia, chuỗi 1,3/1,6 khác với beta-glucan yến mạch. Làm dịu da đỏ và tạo màng giữ ẩm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_pentylene_glycol_caprylate",
+      "name_vi": "Pentylene glycol caprylat",
+      "name_en": "Pentylene Glycol Caprylate",
+      "inci_name": "Pentylene Glycol Caprylate",
+      "is_blend": false,
+      "inci_components": [
+        "Pentylene Glycol Caprylate"
+      ],
+      "functions": [
+        "preservative_booster"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Chất tăng cường bảo quản, dưỡng ẩm nhẹ. Este của pentylene glycol với axit caprylic. Không tính là chất bảo quản theo Phụ lục V nhưng hỗ trợ hệ bảo quản và giảm mùi; cần phối với chất bảo quản thật.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_propanediol_caprylate",
+      "name_vi": "Propanediol caprylat",
+      "name_en": "Propanediol Caprylate",
+      "inci_name": "Propanediol Caprylate",
+      "is_blend": false,
+      "inci_components": [
+        "Propanediol Caprylate"
+      ],
+      "functions": [
+        "preservative_booster",
+        "emollient"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Chất tăng cường bảo quản, làm mềm. Este của propanediol với axit caprylic, dùng như chất hỗ trợ bảo quản gốc thực vật. Cho cảm giác nhẹ, hợp với sản phẩm da dầu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_glyceryl_caprylate_caprate",
+      "name_vi": "Glyceryl caprylat/caprat",
+      "name_en": "Glyceryl Caprylate/Caprate",
+      "inci_name": "Glyceryl Caprylate/Caprate",
+      "is_blend": false,
+      "inci_components": [
+        "Glyceryl Caprylate/Caprate"
+      ],
+      "functions": [
+        "preservative_booster",
+        "co_emulsifier"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.3,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Chất tăng cường bảo quản, đồng nhũ hoá. Hỗn hợp monoglycerid của axit caprylic và capric. Vừa hỗ trợ bảo quản vừa giúp ổn định nhũ tương; có thể làm nhũ tương lỏng hơn nếu dùng quá tay.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_octenidine_hcl",
+      "name_vi": "Octenidin HCl",
+      "name_en": "Octenidine HCl",
+      "inci_name": "Octenidine HCl",
+      "is_blend": false,
+      "inci_components": [
+        "Octenidine HCl"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.05,
+        "max": 0.1
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản kháng khuẩn phổ rộng. Chất kháng khuẩn cation, quen thuộc trong sát trùng y tế. EU cho phép dùng làm chất bảo quản mỹ phẩm với trần rất thấp; hãy tra số mục hiện hành trong Phụ lục V trước khi dùng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_anisic_acid",
+      "name_vi": "Axit anisic",
+      "name_en": "Anisic Acid",
+      "inci_name": "Anisic Acid",
+      "is_blend": false,
+      "inci_components": [
+        "Anisic Acid"
+      ],
+      "functions": [
+        "preservative"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.1,
+        "max": 0.5
+      },
+      "allergens": [],
+      "notes": "Chất bảo quản gốc tự nhiên. Axit p-metoxybenzoic, có sẵn trong hoa hồi. Chỉ hiệu quả ở pH dưới khoảng 5, thường đi cùng axit levulinic.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_lactobacillus_ferment_lysate_filtrate",
+      "name_vi": "Dịch lọc ly giải lên men lactobacillus",
+      "name_en": "Lactobacillus Ferment Lysate Filtrate",
+      "inci_name": "Lactobacillus Ferment Lysate Filtrate",
+      "is_blend": false,
+      "inci_components": [
+        "Lactobacillus Ferment Lysate Filtrate"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Dịch lên men làm dịu, cân bằng hệ vi sinh da. Dịch lọc sau khi phá vỡ tế bào lactobacillus, chứa peptide và axit lactic nhẹ. Dùng cho sản phẩm phục hồi hàng rào da.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_lactobacillus_rice_ferment",
+      "name_vi": "Dịch lên men gạo với lactobacillus",
+      "name_en": "Lactobacillus/Rice Ferment",
+      "inci_name": "Lactobacillus/Rice Ferment",
+      "is_blend": false,
+      "inci_components": [
+        "Lactobacillus/Rice Ferment"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Dịch lên men dưỡng ẩm, làm sáng. Gạo lên men bằng lactobacillus, giàu axit amin và axit hữu cơ nhẹ. Quen thuộc trong mỹ phẩm Hàn, Nhật.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_saccharomyces_barley_seed_ferment_filtrate",
+      "name_vi": "Dịch lọc lên men hạt đại mạch với men bia",
+      "name_en": "Saccharomyces/Barley Seed Ferment Filtrate",
+      "inci_name": "Saccharomyces/Barley Seed Ferment Filtrate",
+      "is_blend": false,
+      "inci_components": [
+        "Saccharomyces/Barley Seed Ferment Filtrate"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Dịch lên men chống oxy hoá. Hạt đại mạch lên men bằng men bia, chứa beta-glucan và axit amin. Dùng cho sản phẩm làm dịu và cấp ẩm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_pichia_ferment_lysate_filtrate",
+      "name_vi": "Dịch lọc ly giải lên men pichia",
+      "name_en": "Pichia Ferment Lysate Filtrate",
+      "inci_name": "Pichia Ferment Lysate Filtrate",
+      "is_blend": false,
+      "inci_components": [
+        "Pichia Ferment Lysate Filtrate"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Dịch lên men hỗ trợ phục hồi. Dịch lọc từ men pichia, hay dùng trong sản phẩm phục hồi da sau laser hay peel.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_zymomonas_ferment_extract",
+      "name_vi": "Chiết xuất lên men zymomonas",
+      "name_en": "Zymomonas Ferment Extract",
+      "inci_name": "Zymomonas Ferment Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Zymomonas Ferment Extract"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Dịch lên men làm dịu da dầu. Vi khuẩn zymomonas lên men đường, cho chiết xuất dùng trong sản phẩm cân bằng da dầu và lỗ chân lông.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "fermented",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sargassum_filipendula_extract",
+      "name_vi": "Chiết xuất rong mơ filipendula",
+      "name_en": "Sargassum Filipendula Extract",
+      "inci_name": "Sargassum Filipendula Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Sargassum Filipendula Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất tảo nâu dưỡng ẩm. Rong mơ chứa fucoidan và alginat, tạo màng giữ ẩm. Dùng cho mặt nạ và kem dưỡng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sargassum_fusiforme_extract",
+      "name_vi": "Chiết xuất rong hijiki",
+      "name_en": "Sargassum Fusiforme Extract",
+      "inci_name": "Sargassum Fusiforme Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Sargassum Fusiforme Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất tảo nâu chống oxy hoá. Rong hijiki, giàu khoáng và fucoidan. Lưu ý rong hijiki ăn vào có thể chứa asen vô cơ cao; nguyên liệu mỹ phẩm cần phiếu kiểm kim loại nặng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_gracilaria_verrucosa_extract",
+      "name_vi": "Chiết xuất rong câu chỉ vàng",
+      "name_en": "Gracilaria Verrucosa Extract",
+      "inci_name": "Gracilaria Verrucosa Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Gracilaria Verrucosa Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất tảo đỏ tạo màng. Rong câu, nguồn agar truyền thống của Việt Nam. Chiết xuất tạo màng mềm và giữ ẩm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_kappaphycus_alvarezii_extract",
+      "name_vi": "Chiết xuất rong sụn",
+      "name_en": "Kappaphycus Alvarezii Extract",
+      "inci_name": "Kappaphycus Alvarezii Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Kappaphycus Alvarezii Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất tảo đỏ tạo đặc, dưỡng ẩm. Rong sụn, nguồn carrageenan. Chiết xuất vừa giữ ẩm vừa làm đặc nhẹ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_spirulina_platensis_extract",
+      "name_vi": "Chiết xuất tảo xoắn spirulina",
+      "name_en": "Spirulina Platensis Extract",
+      "inci_name": "Spirulina Platensis Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Spirulina Platensis Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất vi tảo giàu phycocyanin. Tảo xoắn dạng chiết xuất, giàu phycocyanin xanh lam và axit amin. Màu xanh dễ phai dưới ánh sáng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_nostoc_commune_extract",
+      "name_vi": "Chiết xuất tảo nostoc",
+      "name_en": "Nostoc Commune Extract",
+      "inci_name": "Nostoc Commune Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Nostoc Commune Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất vi khuẩn lam giữ ẩm. Nostoc tạo khối keo giữ nước rất tốt nên dùng cho sản phẩm cấp ẩm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_artemia_extract",
+      "name_vi": "Chiết xuất artemia",
+      "name_en": "Artemia Extract",
+      "inci_name": "Artemia Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Artemia Extract"
+      ],
+      "functions": [
+        "active"
+      ],
+      "phase_hint": "cool_down",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất sinh vật biển hỗ trợ phục hồi. Chiết xuất từ trứng artemia, loại tôm nước mặn. Nguồn gốc giáp xác nên không thuần chay và có thể gây dị ứng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
+    },
+    {
+      "id": "ing_annona_squamosa_fruit_extract",
+      "name_vi": "Chiết xuất quả na",
+      "name_en": "Annona Squamosa Fruit Extract",
+      "inci_name": "Annona Squamosa Fruit Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Annona Squamosa Fruit Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất quả giàu vitamin C và đường. Quả na, giàu vitamin C và đường tự nhiên nên giữ ẩm nhẹ. Hạt na có độc nên chỉ dùng chiết xuất từ thịt quả.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_artocarpus_heterophyllus_seed_extract",
+      "name_vi": "Chiết xuất hạt mít",
+      "name_en": "Artocarpus Heterophyllus Seed Extract",
+      "inci_name": "Artocarpus Heterophyllus Seed Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Artocarpus Heterophyllus Seed Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất hạt giàu tinh bột, làm mềm. Hạt mít, giàu tinh bột và lectin. Chiết xuất dùng cho sản phẩm làm mềm và mặt nạ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_baccaurea_ramiflora_fruit_extract",
+      "name_vi": "Chiết xuất quả dâu da đất",
+      "name_en": "Baccaurea Ramiflora Fruit Extract",
+      "inci_name": "Baccaurea Ramiflora Fruit Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Baccaurea Ramiflora Fruit Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất quả chống oxy hoá. Quả dâu da đất, chua nhẹ, giàu vitamin C và polyphenol. Dùng cho sản phẩm làm sáng da.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_canarium_album_fruit_extract",
+      "name_vi": "Chiết xuất quả trám trắng",
+      "name_en": "Canarium Album Fruit Extract",
+      "inci_name": "Canarium Album Fruit Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Canarium Album Fruit Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất quả làm se, kháng khuẩn. Quả trám trắng, đông y gọi là thanh quả, dùng cho viêm họng. Giàu tanin nên làm se nhẹ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_diospyros_kaki_leaf_extract",
+      "name_vi": "Chiết xuất lá hồng",
+      "name_en": "Diospyros Kaki Leaf Extract",
+      "inci_name": "Diospyros Kaki Leaf Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Diospyros Kaki Leaf Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất lá giàu tanin và vitamin C. Lá hồng, Nhật Bản dùng làm trà. Giàu tanin và vitamin C; dùng cho sản phẩm khử mùi và se khít.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_durio_zibethinus_fruit_extract",
+      "name_vi": "Chiết xuất quả sầu riêng",
+      "name_en": "Durio Zibethinus Fruit Extract",
+      "inci_name": "Durio Zibethinus Fruit Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Durio Zibethinus Fruit Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất quả dưỡng ẩm. Thịt quả sầu riêng, giàu đường và chất béo nên dưỡng ẩm tốt. Mùi rất mạnh nên cần khử mùi hoặc phối hương kỹ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_manilkara_zapota_fruit_extract",
+      "name_vi": "Chiết xuất quả sapôchê",
+      "name_en": "Manilkara Zapota Fruit Extract",
+      "inci_name": "Manilkara Zapota Fruit Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Manilkara Zapota Fruit Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất quả chống oxy hoá. Quả sapôchê chín, giàu polyphenol và đường. Quả xanh nhiều nhựa mủ nên chỉ dùng quả chín.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_nephelium_lappaceum_peel_extract",
+      "name_vi": "Chiết xuất vỏ chôm chôm",
+      "name_en": "Nephelium Lappaceum Peel Extract",
+      "inci_name": "Nephelium Lappaceum Peel Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Nephelium Lappaceum Peel Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất vỏ giàu polyphenol. Vỏ chôm chôm, phần thường bị bỏ đi, lại rất giàu ellagitannin và geraniin. Dùng cho sản phẩm chống oxy hoá.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sandoricum_koetjape_fruit_extract",
+      "name_vi": "Chiết xuất quả sấu đỏ (kơ nia)",
+      "name_en": "Sandoricum Koetjape Fruit Extract",
+      "inci_name": "Sandoricum Koetjape Fruit Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Sandoricum Koetjape Fruit Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất quả làm se. Quả sấu đỏ, chua và chát, giàu axit hữu cơ cùng tanin. Dùng cho toner se khít.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_spondias_dulcis_fruit_extract",
+      "name_vi": "Chiết xuất quả cóc",
+      "name_en": "Spondias Dulcis Fruit Extract",
+      "inci_name": "Spondias Dulcis Fruit Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Spondias Dulcis Fruit Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất quả giàu vitamin C. Quả cóc, rất giàu vitamin C và axit hữu cơ. Hạ pH công thức nên cần đo lại pH sau khi thêm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_syzygium_samarangense_fruit_extract",
+      "name_vi": "Chiết xuất quả mận (roi)",
+      "name_en": "Syzygium Samarangense Fruit Extract",
+      "inci_name": "Syzygium Samarangense Fruit Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Syzygium Samarangense Fruit Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất quả làm mát, dưỡng ẩm. Quả mận miền Nam, nhiều nước và flavonoid nhẹ. Dùng cho toner làm mát.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ziziphus_mauritiana_fruit_extract",
+      "name_vi": "Chiết xuất quả táo ta",
+      "name_en": "Ziziphus Mauritiana Fruit Extract",
+      "inci_name": "Ziziphus Mauritiana Fruit Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Ziziphus Mauritiana Fruit Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất quả dưỡng ẩm, chống oxy hoá. Quả táo ta, giàu vitamin C và polysaccharide. Dùng cho sản phẩm cấp ẩm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_antidesma_bunius_fruit_extract",
+      "name_vi": "Chiết xuất quả chòi mòi",
+      "name_en": "Antidesma Bunius Fruit Extract",
+      "inci_name": "Antidesma Bunius Fruit Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Antidesma Bunius Fruit Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất quả giàu anthocyanin. Quả chòi mòi chín đỏ tím, giàu anthocyanin. Vừa chống oxy hoá vừa cho màu tự nhiên; màu đổi theo pH.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_limnophila_aromatica_extract",
+      "name_vi": "Chiết xuất rau om (ngò om)",
+      "name_en": "Limnophila Aromatica Extract",
+      "inci_name": "Limnophila Aromatica Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Limnophila Aromatica Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất rau thơm kháng khuẩn. Rau om, rau thơm quen thuộc của miền Tây. Chứa tinh dầu nhẹ; dùng cho sản phẩm làm dịu và khử mùi.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_polyscias_fruticosa_leaf_extract",
+      "name_vi": "Chiết xuất lá đinh lăng",
+      "name_en": "Polyscias Fruticosa Leaf Extract",
+      "inci_name": "Polyscias Fruticosa Leaf Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Polyscias Fruticosa Leaf Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất lá giàu saponin. Lá đinh lăng, được gọi là nhân sâm của người nghèo. Giàu saponin nên tạo bọt nhẹ và hỗ trợ dưỡng tóc.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_premna_serratifolia_leaf_extract",
+      "name_vi": "Chiết xuất lá vọng cách",
+      "name_en": "Premna Serratifolia Leaf Extract",
+      "inci_name": "Premna Serratifolia Leaf Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Premna Serratifolia Leaf Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất lá kháng viêm. Lá vọng cách, thuốc nam dùng cho gan và tiêu hoá. Dịch chiết dùng cho sản phẩm làm dịu da.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_gnetum_gnemon_leaf_extract",
+      "name_vi": "Chiết xuất lá gắm (bét)",
+      "name_en": "Gnetum Gnemon Leaf Extract",
+      "inci_name": "Gnetum Gnemon Leaf Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Gnetum Gnemon Leaf Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất lá giàu stilbene. Lá cây gắm, chứa resveratrol và gnetin. Dùng cho sản phẩm chống oxy hoá và làm sáng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sesbania_sesban_leaf_extract",
+      "name_vi": "Chiết xuất lá điên điển",
+      "name_en": "Sesbania Sesban Leaf Extract",
+      "inci_name": "Sesbania Sesban Leaf Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Sesbania Sesban Leaf Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất lá làm dịu. Lá điên điển, họ hàng với so đũa, mọc nhiều ở Đồng bằng sông Cửu Long. Dịch chiết dùng cho sản phẩm làm dịu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_talinum_fruticosum_leaf_extract",
+      "name_vi": "Chiết xuất rau sam đất",
+      "name_en": "Talinum Fruticosum Leaf Extract",
+      "inci_name": "Talinum Fruticosum Leaf Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Talinum Fruticosum Leaf Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất rau giàu chất nhầy. Rau sam đất, nhiều chất nhầy và khoáng. Dùng cho sản phẩm cấp ẩm và làm dịu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_piper_sarmentosum_leaf_extract",
+      "name_vi": "Chiết xuất lá lốt",
+      "name_en": "Piper Sarmentosum Leaf Extract",
+      "inci_name": "Piper Sarmentosum Leaf Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Piper Sarmentosum Leaf Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất lá kháng khuẩn, ấm. Lá lốt, vừa là rau vừa là thuốc nam cho đau nhức. Chứa tinh dầu nhẹ; dùng cho dầu xoa bóp và sản phẩm làm dịu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ayapana_triplinervis_leaf_extract",
+      "name_vi": "Chiết xuất lá bả dột (ayapana)",
+      "name_en": "Ayapana Triplinervis Leaf Extract",
+      "inci_name": "Ayapana Triplinervis Leaf Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Ayapana Triplinervis Leaf Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất lá cầm máu, làm dịu. Lá bả dột, thuốc nam dùng cho vết thương. Dịch chiết dùng cho sản phẩm làm dịu da.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cratoxylum_formosum_leaf_extract",
+      "name_vi": "Chiết xuất lá thành ngạnh",
+      "name_en": "Cratoxylum Formosum Leaf Extract",
+      "inci_name": "Cratoxylum Formosum Leaf Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Cratoxylum Formosum Leaf Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất lá chống oxy hoá. Lá non cây thành ngạnh, miền Bắc dùng pha trà. Giàu polyphenol và xanthone.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_phrynium_placentarium_leaf_extract",
+      "name_vi": "Chiết xuất lá dong",
+      "name_en": "Phrynium Placentarium Leaf Extract",
+      "inci_name": "Phrynium Placentarium Leaf Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Phrynium Placentarium Leaf Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất lá làm dịu, kháng khuẩn. Lá dong gói bánh chưng, chứa flavonoid và tanin nhẹ. Dịch chiết dùng cho sản phẩm làm dịu da.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_smilax_china_root_extract",
+      "name_vi": "Chiết xuất rễ kim cang",
+      "name_en": "Smilax China Root Extract",
+      "inci_name": "Smilax China Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Smilax China Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu thanh nhiệt, làm se. Rễ kim cang, họ hàng với thổ phục linh. Giàu saponin và tanin; dùng cho sản phẩm da dầu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_blumea_balsamifera_leaf_extract",
+      "name_vi": "Chiết xuất lá đại bi (từ bi)",
+      "name_en": "Blumea Balsamifera Leaf Extract",
+      "inci_name": "Blumea Balsamifera Leaf Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Blumea Balsamifera Leaf Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu chứa borneol, làm mát. Lá đại bi là nguồn mai hoa băng phiến (borneol) truyền thống. Mát và thơm nhưng borneol với camphor không an toàn cho trẻ nhỏ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_stephania_rotunda_extract",
+      "name_vi": "Chiết xuất củ bình vôi",
+      "name_en": "Stephania Rotunda Extract",
+      "inci_name": "Stephania Rotunda Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Stephania Rotunda Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu chứa rotundin (L-tetrahydropalmatin). Củ bình vôi là nguồn rotundin, hoạt chất an thần được bào chế thành thuốc. Dùng ngoài da không có tác dụng an thần nhưng vẫn là hoạt chất thuốc.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sodium_c4_12_olefin_maleic_acid_copolymer",
+      "name_vi": "Natri C4-12 olefin/axit maleic copolymer",
+      "name_en": "Sodium C4-12 Olefin/Maleic Acid Copolymer",
+      "inci_name": "Sodium C4-12 Olefin/Maleic Acid Copolymer",
+      "is_blend": false,
+      "inci_components": [
+        "Sodium C4-12 Olefin/Maleic Acid Copolymer"
+      ],
+      "functions": [
+        "surfactant"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Polymer hỗ trợ tạo bọt, phân tán. Copolymer anion giúp phân tán và giữ bọt trong dầu gội. Cũng hỗ trợ giảm bám cặn canxi từ nước cứng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_disodium_ethylene_dicarboxymethyl_cysteinate",
+      "name_vi": "Dinatri ethylene dicarboxymethyl cysteinat",
+      "name_en": "Disodium Ethylene Dicarboxymethyl Cysteinate",
+      "inci_name": "Disodium Ethylene Dicarboxymethyl Cysteinate",
+      "is_blend": false,
+      "inci_components": [
+        "Disodium Ethylene Dicarboxymethyl Cysteinate"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Hoạt chất phục hồi liên kết tóc. Hoạt chất gắn lại liên kết disulfide bị đứt sau khi tẩy hay uốn tóc, cùng nhóm với các sản phẩm phục hồi liên kết.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "synthetic",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_brassicyl_isoleucinate_esylate",
+      "name_vi": "Brassicyl isoleucinat esylat",
+      "name_en": "Brassicyl Isoleucinate Esylate",
+      "inci_name": "Brassicyl Isoleucinate Esylate",
+      "is_blend": false,
+      "inci_components": [
+        "Brassicyl Isoleucinate Esylate"
+      ],
+      "functions": [
+        "conditioning",
+        "emulsifier"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất dưỡng tóc cation gốc cải dầu. Chất dưỡng cation làm từ dầu cải và axit amin isoleucin, thay cho behentrimonium. Cần pH dưới 4,5 để mang điện dương.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_brassicyl_valinate_esylate",
+      "name_vi": "Brassicyl valinat esylat",
+      "name_en": "Brassicyl Valinate Esylate",
+      "inci_name": "Brassicyl Valinate Esylate",
+      "is_blend": false,
+      "inci_components": [
+        "Brassicyl Valinate Esylate"
+      ],
+      "functions": [
+        "conditioning",
+        "emulsifier"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chất dưỡng tóc cation gốc cải dầu. Giống brassicyl isoleucinat nhưng dùng axit amin valin. Tạo nhũ tương dầu xả nhẹ, dễ xả sạch; cần pH dưới 4,5.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant_derived_modified",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hydrolyzed_keratin_pg_propyl_methylsilanediol",
+      "name_vi": "Keratin thuỷ phân gắn silanediol",
+      "name_en": "Hydrolyzed Keratin PG-Propyl Methylsilanediol",
+      "inci_name": "Hydrolyzed Keratin PG-Propyl Methylsilanediol",
+      "is_blend": false,
+      "inci_components": [
+        "Hydrolyzed Keratin PG-Propyl Methylsilanediol"
+      ],
+      "functions": [
+        "conditioning"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Protein tóc gắn silicon, phục hồi tóc hư. Keratin thuỷ phân gắn nhóm silanediol nên bám lâu hơn trên sợi tóc. Nguồn gốc động vật (lông cừu hoặc lông vũ) nên không thuần chay.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
     }
   ],
   "regulatory_limits": [
@@ -149586,6 +150969,125 @@
       "severity": "warning",
       "category": "usage",
       "text_vi": "Chiết xuất lá thầu dầu: Hạt thầu dầu chứa ricin, một trong những độc tố mạnh nhất. Lá không chứa ricin nhưng chỉ nên dùng chiết xuất thương mại có cam kết không lẫn hạt; không tự nấu cao từ cây nhà.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_sh_polypeptide_9",
+      "scope": "ingredient",
+      "target_id": "ing_sh_polypeptide_9",
+      "severity": "danger",
+      "category": "legal",
+      "text_vi": "sh-Polypeptide-9: sh-Polypeptide-9 thuộc nhóm peptide tái tổ hợp mà EU xếp vào Phụ lục II (sản phẩm nguồn gốc người), nên không được phép dùng trong mỹ phẩm ở thị trường EU. Hiệu quả “yếu tố tăng trưởng” bôi ngoài da cũng chưa có bằng chứng vững.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_octenidine_hcl",
+      "scope": "ingredient",
+      "target_id": "ing_octenidine_hcl",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Octenidin HCl: Octenidin HCl là chất bảo quản bị giới hạn nồng độ theo Phụ lục V của EU, và là chất cation nên mất tác dụng khi gặp chất hoạt động bề mặt anion. Tra giới hạn hiện hành trước khi dùng và không tự nâng liều.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_anisic_acid",
+      "scope": "ingredient",
+      "target_id": "ing_anisic_acid",
+      "severity": "warning",
+      "category": "dosage",
+      "text_vi": "Axit anisic: Axit anisic chỉ diệt khuẩn ở pH dưới khoảng 5 và yếu với nấm mốc, nên không dùng làm chất bảo quản duy nhất cho sản phẩm có nước. Đây là chất bảo quản bị giới hạn nồng độ theo Phụ lục V của EU.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_artemia_extract",
+      "scope": "ingredient",
+      "target_id": "ing_artemia_extract",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Chiết xuất artemia: Chiết xuất artemia có nguồn gốc giáp xác: không thuần chay và có thể gây dị ứng cho người mẫn cảm với tôm cua. Ghi rõ trên nhãn và thử một vùng da nhỏ trước.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_blumea_balsamifera_leaf_extract",
+      "scope": "ingredient",
+      "target_id": "ing_blumea_balsamifera_leaf_extract",
+      "severity": "warning",
+      "category": "usage",
+      "text_vi": "Chiết xuất lá đại bi (từ bi): Lá đại bi chứa borneol và camphor, có thể gây co thắt thanh quản ở trẻ nhỏ. Không dùng cho sản phẩm dành cho trẻ dưới 6 tuổi và tránh vùng quanh mũi miệng.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_stephania_rotunda_extract",
+      "scope": "ingredient",
+      "target_id": "ing_stephania_rotunda_extract",
+      "severity": "warning",
+      "category": "legal",
+      "text_vi": "Chiết xuất củ bình vôi: Củ bình vôi chứa rotundin, hoạt chất được đăng ký làm thuốc an thần, và một số loài cùng chi chứa alkaloid độc. Không quảng cáo công dụng an thần cho mỹ phẩm và chỉ dùng chiết xuất có giám định loài.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_hydrolyzed_keratin_pg_propyl_methylsilanediol",
+      "scope": "ingredient",
+      "target_id": "ing_hydrolyzed_keratin_pg_propyl_methylsilanediol",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Keratin thuỷ phân gắn silanediol: Keratin thuỷ phân có nguồn gốc động vật (lông cừu hoặc lông vũ) nên không thuần chay, và protein thuỷ phân có thể gây dị ứng ở người mẫn cảm. Ghi rõ trên nhãn.",
       "source_ids": [
         "src_opencosmetic_editorial"
       ],

@@ -19050,5 +19050,124 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_sh_polypeptide_9",
+    "scope": "ingredient",
+    "target_id": "ing_sh_polypeptide_9",
+    "severity": "danger",
+    "category": "legal",
+    "text_vi": "sh-Polypeptide-9: sh-Polypeptide-9 thuộc nhóm peptide tái tổ hợp mà EU xếp vào Phụ lục II (sản phẩm nguồn gốc người), nên không được phép dùng trong mỹ phẩm ở thị trường EU. Hiệu quả “yếu tố tăng trưởng” bôi ngoài da cũng chưa có bằng chứng vững.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_octenidine_hcl",
+    "scope": "ingredient",
+    "target_id": "ing_octenidine_hcl",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Octenidin HCl: Octenidin HCl là chất bảo quản bị giới hạn nồng độ theo Phụ lục V của EU, và là chất cation nên mất tác dụng khi gặp chất hoạt động bề mặt anion. Tra giới hạn hiện hành trước khi dùng và không tự nâng liều.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_anisic_acid",
+    "scope": "ingredient",
+    "target_id": "ing_anisic_acid",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Axit anisic: Axit anisic chỉ diệt khuẩn ở pH dưới khoảng 5 và yếu với nấm mốc, nên không dùng làm chất bảo quản duy nhất cho sản phẩm có nước. Đây là chất bảo quản bị giới hạn nồng độ theo Phụ lục V của EU.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_artemia_extract",
+    "scope": "ingredient",
+    "target_id": "ing_artemia_extract",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Chiết xuất artemia: Chiết xuất artemia có nguồn gốc giáp xác: không thuần chay và có thể gây dị ứng cho người mẫn cảm với tôm cua. Ghi rõ trên nhãn và thử một vùng da nhỏ trước.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_blumea_balsamifera_leaf_extract",
+    "scope": "ingredient",
+    "target_id": "ing_blumea_balsamifera_leaf_extract",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Chiết xuất lá đại bi (từ bi): Lá đại bi chứa borneol và camphor, có thể gây co thắt thanh quản ở trẻ nhỏ. Không dùng cho sản phẩm dành cho trẻ dưới 6 tuổi và tránh vùng quanh mũi miệng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_stephania_rotunda_extract",
+    "scope": "ingredient",
+    "target_id": "ing_stephania_rotunda_extract",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Chiết xuất củ bình vôi: Củ bình vôi chứa rotundin, hoạt chất được đăng ký làm thuốc an thần, và một số loài cùng chi chứa alkaloid độc. Không quảng cáo công dụng an thần cho mỹ phẩm và chỉ dùng chiết xuất có giám định loài.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_hydrolyzed_keratin_pg_propyl_methylsilanediol",
+    "scope": "ingredient",
+    "target_id": "ing_hydrolyzed_keratin_pg_propyl_methylsilanediol",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Keratin thuỷ phân gắn silanediol: Keratin thuỷ phân có nguồn gốc động vật (lông cừu hoặc lông vũ) nên không thuần chay, và protein thuỷ phân có thể gây dị ứng ở người mẫn cảm. Ghi rõ trên nhãn.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]

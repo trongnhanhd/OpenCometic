@@ -57,6 +57,15 @@
 - `catalog/inci_catalog.csv`: thêm 15 chất phổ biến tiếp theo (Open Beauty Facts), thứ hạng 2758–2772; tổng 2772 (1756 popular).
 - `catalog/catalog_guides.csv`: thêm 71 hướng dẫn (tổng 1998): muối kẽm tan theo Phụ lục III/24 (sửa đổi (EU) 2026/909, tối đa 1% tính theo Zn), kẽm phenolsulfonat (III/25), nhôm zirconi chống mồ hôi (III/50), flo amin cho răng miệng, amoniac (III/4), amit DEA/DIPA, chiết xuất và nước cất thông/bách/linh sam (chỉ số peroxide dưới 10 mmol/L), cùng chiết xuất, nước cất thực vật và chất phổ biến còn lại. Bỏ qua chất có tên trong Phụ lục II (borat, zirconi dioxit, copolymer styrene/acrylat natri), hương liệu, chất màu, thuốc nhuộm tóc.
 
+## v2.74.0 – 2026-12-17
+- Thư viện nguyên liệu: thêm 53 nguyên liệu, tổng 4391.
+- Peptide và hoạt chất: decapeptide-4, heptapeptide-15 palmitat, polypeptide arginin/lysin, beta-glucan từ men. Riêng sh-polypeptide-9 được thêm với mức 0% và cảnh báo pháp lý, vì EU xếp nhóm peptide tái tổ hợp sh-/rh- vào Phụ lục II.
+- Chất bảo quản và chất hỗ trợ bảo quản: octenidin HCl, axit anisic, pentylene glycol caprylat, propanediol caprylat, glyceryl caprylat/caprat. Hai chất đầu kèm cảnh báo về giới hạn nồng độ và điều kiện pH.
+- Dịch lên men và tảo: dịch lọc ly giải lactobacillus, gạo lên men lactobacillus, đại mạch lên men men bia, pichia, zymomonas; rong mơ, rong hijiki, rong câu chỉ vàng, rong sụn, tảo xoắn, tảo nostoc và chiết xuất artemia (cảnh báo dị ứng giáp xác).
+- Trái cây và rau thơm Việt Nam: na, hạt mít, dâu da đất, trám trắng, lá hồng, sầu riêng, sapôchê, vỏ chôm chôm, sấu đỏ, cóc, mận, táo ta, chòi mòi, rau om, lá đinh lăng, lá vọng cách, lá gắm, lá điên điển, rau sam đất, lá lốt, lá bả dột, lá thành ngạnh, lá dong, rễ kim cang. Lá đại bi kèm cảnh báo borneol không dùng cho trẻ nhỏ, củ bình vôi kèm cảnh báo rotundin là hoạt chất thuốc.
+- Chăm sóc tóc: natri C4-12 olefin/axit maleic copolymer, dinatri ethylene dicarboxymethyl cysteinat (phục hồi liên kết disulfide), brassicyl isoleucinat và valinat esylat (chất dưỡng cation gốc cải dầu), keratin thuỷ phân gắn silanediol kèm cảnh báo nguồn gốc động vật.
+- Tổng 7 cảnh báo mới, quản trị viên đã duyệt trong migration. Migration `20261227000000_ingredient_library_v94.sql`.
+
 ## v2.73.0 – 2026-12-17
 - Thư viện nguyên liệu: thêm 66 nguyên liệu, tổng 4338, gồm dược liệu Ayurveda, khoáng vật cổ truyền và những vị thuốc có độc.
 - Ayurveda và thuốc nam: shatavari, bala, katuki, kutaja, trivrit, hadjod, dây thìa canh, salacia, coleus, arjuna, ashoka, lodhra, hoàng liên gai, móng bò sọc, vỏ đa, vỏ bồ đề, dhataki, gorakhmundi, vasaka, ngũ trảo, tulsi, lá quế Ấn Độ, tiêu thất, tiêu lốt, isabgol, lá so đũa, quả cần thăng, bạch đậu khấu, trầm hương, nagarmotha, củ gấu dầu, cam tùng, nữ lang Himalaya, rễ cỏ hương bài, thiến thảo châu Âu, gôm và cao keo cao, cây trinh nữ, horopito.
