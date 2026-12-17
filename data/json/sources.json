@@ -86,5 +86,23 @@
     "type": "regulation",
     "accessed": "2026-12-11",
     "note": "Giới hạn retinol (tính theo retinol tương đương) áp dụng theo lộ trình của quy định."
+  },
+  {
+    "id": "src_eu_annex_vi",
+    "title": "Regulation (EC) No 1223/2009, Annex VI – list of UV filters allowed in cosmetic products",
+    "publisher": "EUR-Lex",
+    "url": "https://eur-lex.europa.eu/eli/reg/2009/1223/oj",
+    "type": "regulation",
+    "accessed": "2026-12-16",
+    "note": "Đối chiếu bản hợp nhất mới nhất (gồm Quy định 2022/1176 về homosalate, octocrylene, benzophenone-3)."
+  },
+  {
+    "id": "src_eu_annex_iv",
+    "title": "Regulation (EC) No 1223/2009, Annex IV – list of colorants allowed in cosmetic products",
+    "publisher": "EUR-Lex",
+    "url": "https://eur-lex.europa.eu/eli/reg/2009/1223/oj",
+    "type": "regulation",
+    "accessed": "2026-12-16",
+    "note": "Chỉ chất màu có trong Phụ lục IV mới được dùng; đối chiếu điều kiện dùng (vùng mắt, niêm mạc, rửa trôi) và tiêu chuẩn tinh khiết."
   }
 ]

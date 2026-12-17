@@ -49,6 +49,7 @@ const FALLBACK: [string, number][] = [
   ['preservative', 1],
   ['ph_adjuster', 0.1],
   ['fragrance', 0.3],
+  ['colorant', 0.1],
   ['antioxidant', 0.5],
   ['preservative_booster', 0.5],
   ['active', 2],

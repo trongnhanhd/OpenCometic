@@ -90,8 +90,12 @@ export default async function PantryPage() {
             <IngredientNamesBox id="pantry-names" name="names" rows={3} options={nameOptions}
               label="Gõ hoặc dán tên nguyên liệu (tiếng Việt, tiếng Anh hoặc INCI), mỗi dòng một tên hoặc cách nhau bằng dấu phẩy. Tên chưa có trong thư viện vẫn được lưu vào tủ dưới dạng nguyên liệu tự nhập."
               placeholder={'Glycerin, Dầu dừa, Niacinamide\nTinh dầu bưởi tự chưng'} />
-            <div><button className="btn pill small-btn" type="submit"><Icon name="add_circle" /> Thêm vào tủ</button></div>
+            <div className="row wrap-row">
+              <button className="btn pill small-btn" type="submit"><Icon name="add_circle" /> Thêm vào tủ</button>
+              <Link className="btn secondary pill small-btn" href="/ingredients#thu-vien"><Icon name="biotech" /> Chọn từ Thư viện nguyên liệu</Link>
+            </div>
           </form>
+          <p className="tiny muted m-0">Trong Thư viện nguyên liệu, bấm “+ Tủ” ở từng dòng (hoặc “Thêm vào tủ nguyên liệu” trên trang nguyên liệu) để thêm vào đây.</p>
         </section>
         {(expired.length > 0 || soon.length > 0) && (
           <div className="status-card mb-m">

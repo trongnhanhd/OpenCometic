@@ -162,8 +162,17 @@ export function buildIndex(ings: AnalyzeIngredient[]) {
   for (const [k, v] of Object.entries(ALIASES)) if (ings.some((i) => i.id === v)) idx.set(k, v)
   for (const i of ings) {
     for (const n of [i.name_vi, i.name_en, i.inci_name]) if (n) idx.set(normalize(n), i.id)
-    // "Aqua (Water)", "Aqua/Water"
-    for (const part of i.inci_name.split(/[/()]/)) if (part.trim().length > 2 && !i.is_blend) idx.set(normalize(part), i.id)
+  }
+  // Tên phụ trong ngoặc ở cuối: "Aqua (Water)". Không tách theo "/" vì INCI dùng "/" cho tên ghép
+  // (Caprylic/Capric Triglyceride, Saccharomyces/Zinc/… Ferment): tách ra sẽ nhận nhầm "Zinc" thành dịch lên men.
+  // Tên phụ không ghi đè tên chính của chất khác.
+  for (const i of ings) {
+    const m = i.is_blend ? null : /^(.+?)\s+\(([^()]+)\)$/.exec(i.inci_name.trim())
+    if (!m || /^and$/i.test(m[2].trim())) continue
+    for (const part of [m[1], m[2]]) {
+      const k = normalize(part)
+      if (part.trim().length > 2 && !idx.has(k)) idx.set(k, i.id)
+    }
   }
   return idx
 }
@@ -305,7 +314,7 @@ export const FUNCTION_GUIDES: [string, FnGuide][] = [
   ['masking', { role: 'Chất che mùi', min: 0.01, max: 1, phase: 'Pha nguội.' }],
 ]
 
-function catalogUsage(
+export function catalogUsage(
   e: CatalogEntry,
   guide: CatalogGuide | undefined,
   eu: EuEval[],
@@ -435,7 +444,7 @@ export type AnalysisResult = {
 }
 
 /** Mục Phụ lục II chỉ cấm khi kèm điều kiện (ngoại lệ, độ tinh khiết, tạp chất…) */
-const CONDITIONAL_BAN = /exception|except|unless|other than|provided|purity|impurit|trace|content of|when |if |containing more than|in concentrations? (above|exceeding)/i
+export const CONDITIONAL_BAN = /exception|except|unless|other than|provided|purity|impurit|trace|content of|when |if |containing more than|in concentrations? (above|exceeding)/i
 
 /** Chất trong danh mục thuộc Phụ lục II: cấm tuyệt đối → fail; cấm có điều kiện → warn. */
 export function annexIIHazards(catalog: CatalogHit[]): HazardHit[] {

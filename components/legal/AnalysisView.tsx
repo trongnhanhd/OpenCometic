@@ -75,7 +75,7 @@ export default function AnalysisView({
           <tbody>
             {result.items.map((it) => (
               <tr key={it.ing.id}>
-                <td><strong>{it.ing.inci_name}</strong><div className="muted">{it.ing.name_vi}</div></td>
+                <td><Link className="ing-name-link" href={`/ingredients/${it.ing.id}`}><strong>{it.ing.inci_name}</strong></Link><div className="muted">{it.ing.name_vi}</div></td>
                 <td className="num">
                   {fmtPct(it.pct)}
                   {it.typical === 'above' && <div className="verdict warn">Trên mức thường dùng</div>}
@@ -119,7 +119,7 @@ export default function AnalysisView({
           .map((it) => (
             <section key={it.ing.id} className="card analyze-guide">
               <h4>
-                {it.ing.inci_name} <span className="count-pill">{fmtPct(it.pct)}</span>
+                <Link className="ing-name-link" href={`/ingredients/${it.ing.id}`}>{it.ing.inci_name}</Link> <span className="count-pill">{fmtPct(it.pct)}</span>
               </h4>
               {it.guide && <p className="small muted guide-role">{it.guide.role_vi}</p>}
 
@@ -204,7 +204,7 @@ export default function AnalysisView({
                 {result.catalog.map((c) => (
                   <tr key={c.entry.inci_key + c.line.raw}>
                     <td>
-                      <strong>{c.entry.inci_name}</strong>
+                      <Link className="ing-name-link" href={`/giai-ma-nhan/inci/${c.entry.inci_key}`}><strong>{c.entry.inci_name}</strong></Link>
                       {c.entry.cas && <div className="muted">CAS {c.entry.cas}</div>}
                     </td>
                     <td>{fmtPct(c.line.pct)}</td>
@@ -257,7 +257,7 @@ export default function AnalysisView({
                     return (
                       <section key={c.entry.inci_key + c.line.raw} className="card analyze-guide">
                         <h4>
-                          {c.entry.inci_name} <span className="count-pill">{fmtPct(c.line.pct)}</span>
+                          <Link className="ing-name-link" href={`/giai-ma-nhan/inci/${c.entry.inci_key}`}>{c.entry.inci_name}</Link> <span className="count-pill">{fmtPct(c.line.pct)}</span>
                         </h4>
                         <p className="small guide-role">
                           {u.role}

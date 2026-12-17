@@ -71,3 +71,30 @@ export async function deleteCustomEquipment(form: FormData) {
   revalidatePath('/my/equipment')
   redirect('/my/equipment#them-dung-cu')
 }
+
+/** Thêm hoặc bỏ dụng cụ ngay từ trang Dụng cụ và thao tác (một món, hoặc cả bộ tối thiểu). */
+export async function toggleEquipmentItem(form: FormData) {
+  const supabase = await createClient()
+  const b = String(form.get('back') ?? '')
+  const back = /^\/(?!\/)[^\s\\]*$/.test(b) && b.length <= 300 ? b : '/equipment'
+  const { data } = await supabase.auth.getUser()
+  if (!data.user) redirect(`/login?next=${encodeURIComponent(back)}`)
+  const ids = [...new Set(form.getAll('equipment_id').map(String).filter((x) => EQ.test(x)))].slice(0, 100)
+  if (!ids.length) redirect(back)
+  const add = form.get('op') !== 'remove'
+  let err = ''
+  if (add) {
+    const { data: rows } = await supabase.from('user_equipment').select('equipment_id').in('equipment_id', ids)
+    const have = new Set((rows ?? []).map((r) => r.equipment_id as string))
+    const fresh = ids.filter((x) => !have.has(x))
+    if (fresh.length) err = (await supabase.from('user_equipment').insert(fresh.map((equipment_id) => ({ equipment_id })))).error?.message ?? ''
+    await setFlash(err ? 'err' : 'ok', err ? `Không lưu được: ${err}` : fresh.length
+      ? `Đã thêm ${fresh.length} dụng cụ vào bộ dụng cụ của bạn.` : 'Các dụng cụ này đã có trong bộ dụng cụ.')
+  } else {
+    err = (await supabase.from('user_equipment').delete().in('equipment_id', ids)).error?.message ?? ''
+    await setFlash(err ? 'err' : 'ok', err ? `Không lưu được: ${err}` : 'Đã bỏ khỏi bộ dụng cụ.')
+  }
+  revalidatePath('/my/equipment')
+  revalidatePath('/equipment')
+  redirect(back)
+}

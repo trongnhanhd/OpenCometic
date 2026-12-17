@@ -37,6 +37,7 @@ export const FUNCTION_EN: Record<string, string> = {
   conditioning: 'Conditioning',
   wax: 'Wax',
   butter: 'Butter',
+  colorant: 'Colorant',
 }
 export const SEVERITY_EN: Record<string, string> = { info: 'Note', warning: 'Warning', danger: 'Danger' }
 export const en = (map: Record<string, string>, key: string | null | undefined) => (key ? map[key] ?? key.replace(/_/g, ' ') : '')
