@@ -113603,6 +113603,1956 @@
       "status": "approved",
       "origin": "mineral",
       "is_vegan": true
+    },
+    {
+      "id": "ing_angelica_pubescens_root_extract",
+      "name_vi": "Độc hoạt",
+      "name_en": "Angelica Pubescens Root Extract",
+      "inci_name": "Angelica Pubescens Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Angelica Pubescens Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu trừ phong thấp, làm dịu. Rễ độc hoạt, vị thuốc trừ phong thấp quen thuộc. Chứa coumarin nên có thể làm da nhạy nắng; dùng ở mức thấp cho sản phẩm rửa trôi hoặc dầu xoa bóp.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_notopterygium_incisum_root_extract",
+      "name_vi": "Khương hoạt",
+      "name_en": "Notopterygium Incisum Root Extract",
+      "inci_name": "Notopterygium Incisum Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Notopterygium Incisum Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu trừ phong, giảm đau. Rễ khương hoạt, thường đi cặp với độc hoạt trong bài thuốc xoa bóp. Mùi hắc đặc trưng, nên dùng mức thấp.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_saposhnikovia_divaricata_root_extract",
+      "name_vi": "Phòng phong",
+      "name_en": "Saposhnikovia Divaricata Root Extract",
+      "inci_name": "Saposhnikovia Divaricata Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Saposhnikovia Divaricata Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu giải biểu, làm dịu da. Rễ phòng phong. Trong mỹ phẩm dùng cho sản phẩm làm dịu da kích ứng, hay đi cùng hoàng cầm và cam thảo.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_acanthopanax_gracilistylus_bark_extract",
+      "name_vi": "Ngũ gia bì",
+      "name_en": "Acanthopanax Gracilistylus Bark Extract",
+      "inci_name": "Acanthopanax Gracilistylus Bark Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Acanthopanax Gracilistylus Bark Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu trừ phong thấp. Vỏ rễ ngũ gia bì chân chim. Dùng trong dầu xoa bóp và sản phẩm cho da mỏi; đừng nhầm với ngũ gia bì gai (Eleutherococcus).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_siegesbeckia_orientalis_extract",
+      "name_vi": "Hy thiêm",
+      "name_en": "Siegesbeckia Orientalis Extract",
+      "inci_name": "Siegesbeckia Orientalis Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Siegesbeckia Orientalis Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu trừ phong thấp, kháng viêm. Toàn cây hy thiêm, vị thuốc nam phổ biến cho đau nhức xương khớp. Trong mỹ phẩm dùng cho kem xoa bóp.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_clematis_chinensis_root_extract",
+      "name_vi": "Uy linh tiên",
+      "name_en": "Clematis Chinensis Root Extract",
+      "inci_name": "Clematis Chinensis Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Clematis Chinensis Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu trừ phong thấp. Rễ uy linh tiên. Cây tươi thuộc họ Mao lương có chất gây rộp da, nên chỉ dùng dạng chiết xuất đã qua chế biến và ở mức thấp.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_gentiana_macrophylla_root_extract",
+      "name_vi": "Tần giao",
+      "name_en": "Gentiana Macrophylla Root Extract",
+      "inci_name": "Gentiana Macrophylla Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Gentiana Macrophylla Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu trừ phong thấp, kháng viêm. Rễ tần giao, chứa gentiopicroside. Dùng trong sản phẩm làm dịu da đỏ và kem xoa bóp.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_gentiana_scabra_root_extract",
+      "name_vi": "Long đởm thảo",
+      "name_en": "Gentiana Scabra Root Extract",
+      "inci_name": "Gentiana Scabra Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Gentiana Scabra Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu thanh nhiệt, kháng khuẩn. Rễ long đởm thảo, vị rất đắng. Trong mỹ phẩm dùng cho da dầu và da viêm; nước ngâm có màu vàng nhạt.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hedyotis_diffusa_extract",
+      "name_vi": "Bạch hoa xà thiệt thảo",
+      "name_en": "Hedyotis Diffusa Extract",
+      "inci_name": "Hedyotis Diffusa Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Hedyotis Diffusa Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu thanh nhiệt giải độc. Toàn cây bạch hoa xà thiệt thảo. Trong mỹ phẩm dùng cho da mụn viêm, thường phối với kim ngân hoa.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_scutellaria_barbata_extract",
+      "name_vi": "Bán chi liên",
+      "name_en": "Scutellaria Barbata Extract",
+      "inci_name": "Scutellaria Barbata Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Scutellaria Barbata Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu thanh nhiệt giải độc. Toàn cây bán chi liên, họ hàng với hoàng cầm. Dùng cho sản phẩm da mụn và da nhạy cảm vì có flavonoid kháng viêm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_elephantopus_scaber_extract",
+      "name_vi": "Cúc chỉ thiên",
+      "name_en": "Elephantopus Scaber Extract",
+      "inci_name": "Elephantopus Scaber Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Elephantopus Scaber Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu thanh nhiệt, kháng khuẩn. Toàn cây cúc chỉ thiên, thuốc nam quen dùng cho mụn nhọt. Dịch chiết nước dùng cho toner da dầu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_pluchea_indica_leaf_extract",
+      "name_vi": "Cúc tần",
+      "name_en": "Pluchea Indica Leaf Extract",
+      "inci_name": "Pluchea Indica Leaf Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Pluchea Indica Leaf Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu làm dịu, kháng khuẩn. Lá cúc tần, cây hàng rào quen thuộc ở Việt Nam, hay dùng để xông. Dịch chiết dùng cho sản phẩm làm dịu da.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_wedelia_chinensis_extract",
+      "name_vi": "Sài đất",
+      "name_en": "Wedelia Chinensis Extract",
+      "inci_name": "Wedelia Chinensis Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Wedelia Chinensis Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu thanh nhiệt, làm dịu mụn nhọt. Toàn cây sài đất, vị thuốc nam kinh điển cho rôm sảy và mụn nhọt. Rất hợp với sữa tắm và gel làm dịu cho da trẻ em từ 3 tuổi.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_bidens_pilosa_extract",
+      "name_vi": "Đơn buốt (xuyến chi)",
+      "name_en": "Bidens Pilosa Extract",
+      "inci_name": "Bidens Pilosa Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Bidens Pilosa Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu kháng viêm, làm dịu. Toàn cây đơn buốt. Dịch chiết dùng cho sản phẩm làm dịu da ngứa; dễ kiếm và rẻ nên hay thấy trong mỹ phẩm thủ công.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_clerodendrum_trichotomum_leaf_extract",
+      "name_vi": "Bạch đồng nữ",
+      "name_en": "Clerodendrum Trichotomum Leaf Extract",
+      "inci_name": "Clerodendrum Trichotomum Leaf Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Clerodendrum Trichotomum Leaf Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu kháng viêm, làm dịu da. Lá bạch đồng nữ, thuốc nam dùng cho viêm da và ngứa. Dịch chiết nước dùng cho toner và gel làm dịu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_rhinacanthus_nasutus_leaf_extract",
+      "name_vi": "Bạch hạc (kiến cò)",
+      "name_en": "Rhinacanthus Nasutus Leaf Extract",
+      "inci_name": "Rhinacanthus Nasutus Leaf Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Rhinacanthus Nasutus Leaf Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu kháng nấm ngoài da. Lá và rễ bạch hạc, dân gian dùng ngâm rượu bôi hắc lào. Chứa rhinacanthin; dùng cho sản phẩm hỗ trợ da nấm nhưng không thay thuốc.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_mallotus_apelta_leaf_extract",
+      "name_vi": "Bùm bụp",
+      "name_en": "Mallotus Apelta Leaf Extract",
+      "inci_name": "Mallotus Apelta Leaf Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Mallotus Apelta Leaf Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu làm se, kháng khuẩn. Lá bùm bụp, thuốc nam dùng cho vết thương ngoài da. Dịch chiết có tanin nên làm se nhẹ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ardisia_japonica_extract",
+      "name_vi": "Bình địa mộc (tử kim ngưu)",
+      "name_en": "Ardisia Japonica Extract",
+      "inci_name": "Ardisia Japonica Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Ardisia Japonica Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu kháng viêm. Toàn cây bình địa mộc. Dùng trong sản phẩm làm dịu da và chăm sóc da đầu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_phyllanthus_amarus_extract",
+      "name_vi": "Diệp hạ châu đắng",
+      "name_en": "Phyllanthus Amarus Extract",
+      "inci_name": "Phyllanthus Amarus Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Phyllanthus Amarus Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu thanh nhiệt, chống oxy hoá. Toàn cây diệp hạ châu đắng, giàu phyllanthin và tanin. Dùng cho sản phẩm da dầu, da mụn.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_agrimonia_pilosa_extract",
+      "name_vi": "Tiên hạc thảo",
+      "name_en": "Agrimonia Pilosa Extract",
+      "inci_name": "Agrimonia Pilosa Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Agrimonia Pilosa Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu cầm máu, làm se. Toàn cây tiên hạc thảo, giàu tanin nên làm se lỗ chân lông và cầm máu vết xước nhỏ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_polygonum_aviculare_extract",
+      "name_vi": "Biển súc",
+      "name_en": "Polygonum Aviculare Extract",
+      "inci_name": "Polygonum Aviculare Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Polygonum Aviculare Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu lợi tiểu, kháng khuẩn. Toàn cây biển súc, chứa flavonoid và tanin. Trong mỹ phẩm dùng cho da dầu và sản phẩm vệ sinh.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_pyrrosia_lingua_leaf_extract",
+      "name_vi": "Thạch vĩ",
+      "name_en": "Pyrrosia Lingua Leaf Extract",
+      "inci_name": "Pyrrosia Lingua Leaf Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Pyrrosia Lingua Leaf Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu thanh nhiệt, làm dịu. Lá thạch vĩ, một loại dương xỉ mọc bám đá. Dịch chiết dùng cho sản phẩm làm dịu da và chăm sóc da đầu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_lygodium_japonicum_extract",
+      "name_vi": "Hải kim sa (bòng bong)",
+      "name_en": "Lygodium Japonicum Extract",
+      "inci_name": "Lygodium Japonicum Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Lygodium Japonicum Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu thanh nhiệt, lợi tiểu. Toàn cây bòng bong. Dịch chiết dùng cho sản phẩm làm dịu da; bào tử mịn nên tránh hít phải khi cân.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_desmodium_styracifolium_extract",
+      "name_vi": "Kim tiền thảo",
+      "name_en": "Desmodium Styracifolium Extract",
+      "inci_name": "Desmodium Styracifolium Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Desmodium Styracifolium Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu thanh nhiệt, kháng viêm. Toàn cây kim tiền thảo. Dịch chiết dùng cho sản phẩm làm dịu da và da dầu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_fibraurea_recisa_stem_extract",
+      "name_vi": "Hoàng đằng",
+      "name_en": "Fibraurea Recisa Stem Extract",
+      "inci_name": "Fibraurea Recisa Stem Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Fibraurea Recisa Stem Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu kháng khuẩn giàu berberin. Thân hoàng đằng, nguồn berberin truyền thống. Dịch chiết nhuộm vàng rõ rệt nên cân nhắc với sản phẩm sáng màu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_coscinium_fenestratum_stem_extract",
+      "name_vi": "Vàng đắng",
+      "name_en": "Coscinium Fenestratum Stem Extract",
+      "inci_name": "Coscinium Fenestratum Stem Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Coscinium Fenestratum Stem Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu kháng khuẩn giàu berberin. Thân vàng đắng, nguồn berberin chính ở Việt Nam. Như hoàng đằng, dịch chiết nhuộm vàng mạnh.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_trichosanthes_kirilowii_root_extract",
+      "name_vi": "Thiên hoa phấn",
+      "name_en": "Trichosanthes Kirilowii Root Extract",
+      "inci_name": "Trichosanthes Kirilowii Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Trichosanthes Kirilowii Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu thanh nhiệt, dưỡng ẩm. Rễ qua lâu, giàu tinh bột và polysaccharide nên tạo cảm giác mềm mượt. Dùng cho mặt nạ và kem dưỡng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_belamcanda_chinensis_root_extract",
+      "name_vi": "Xạ can (rẻ quạt)",
+      "name_en": "Belamcanda Chinensis Root Extract",
+      "inci_name": "Belamcanda Chinensis Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Belamcanda Chinensis Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu kháng viêm, chống oxy hoá. Thân rễ rẻ quạt, chứa isoflavonoid như tectorigenin. Dùng cho sản phẩm da mụn và làm dịu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_asparagus_cochinchinensis_root_extract",
+      "name_vi": "Thiên môn đông",
+      "name_en": "Asparagus Cochinchinensis Root Extract",
+      "inci_name": "Asparagus Cochinchinensis Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Asparagus Cochinchinensis Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 10.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu bổ âm, dưỡng ẩm. Rễ củ thiên môn đông, giàu polysaccharide giữ nước. Rất hợp với toner và mặt nạ cho da khô.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_rehmannia_chinensis_root_extract",
+      "name_vi": "Địa hoàng",
+      "name_en": "Rehmannia Chinensis Root Extract",
+      "inci_name": "Rehmannia Chinensis Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Rehmannia Chinensis Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu bổ huyết, làm dịu. Rễ địa hoàng, chứa catalpol và iridoid. Dùng cho sản phẩm làm dịu và phục hồi hàng rào da.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_glehnia_littoralis_root_extract",
+      "name_vi": "Bắc sa sâm",
+      "name_en": "Glehnia Littoralis Root Extract",
+      "inci_name": "Glehnia Littoralis Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Glehnia Littoralis Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu bổ âm, làm dịu. Rễ bắc sa sâm. Trong mỹ phẩm Hàn Quốc hay dùng cho dòng dưỡng ẩm và làm dịu da khô.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_adenophora_stricta_root_extract",
+      "name_vi": "Nam sa sâm",
+      "name_en": "Adenophora Stricta Root Extract",
+      "inci_name": "Adenophora Stricta Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Adenophora Stricta Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu bổ âm, dưỡng ẩm. Rễ nam sa sâm, dùng thay bắc sa sâm. Giàu polysaccharide, hợp với sản phẩm cấp ẩm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_morus_alba_fruit_extract",
+      "name_vi": "Tang thầm (quả dâu)",
+      "name_en": "Morus Alba Fruit Extract",
+      "inci_name": "Morus Alba Fruit Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Morus Alba Fruit Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất quả giàu anthocyanin. Quả dâu tằm chín, giàu anthocyanin và axit hữu cơ. Dùng cho sản phẩm chống oxy hoá; màu tím dễ bạc theo thời gian.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ziziphus_jujuba_seed_extract",
+      "name_vi": "Toan táo nhân",
+      "name_en": "Ziziphus Jujuba Seed Extract",
+      "inci_name": "Ziziphus Jujuba Seed Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Ziziphus Jujuba Seed Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu dưỡng tâm, làm dịu. Hạt táo chua, vị thuốc an thần quen thuộc. Trong mỹ phẩm dùng cho sản phẩm thư giãn ban đêm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_nelumbo_nucifera_stamen_extract",
+      "name_vi": "Liên tu (nhị sen)",
+      "name_en": "Nelumbo Nucifera Stamen Extract",
+      "inci_name": "Nelumbo Nucifera Stamen Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Nelumbo Nucifera Stamen Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất hoa giàu flavonoid. Nhị sen, giàu flavonoid và tanin nhẹ. Dùng cho toner se khít và sản phẩm chống oxy hoá.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_typha_angustifolia_pollen_extract",
+      "name_vi": "Bồ hoàng",
+      "name_en": "Typha Angustifolia Pollen Extract",
+      "inci_name": "Typha Angustifolia Pollen Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Typha Angustifolia Pollen Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu cầm máu, làm dịu. Phấn hoa cỏ nến. Dùng cho sản phẩm làm dịu; người dị ứng phấn hoa nên tránh.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_celosia_cristata_flower_extract",
+      "name_vi": "Mào gà đỏ",
+      "name_en": "Celosia Cristata Flower Extract",
+      "inci_name": "Celosia Cristata Flower Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Celosia Cristata Flower Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Chiết xuất hoa làm se, cầm máu. Hoa mào gà đỏ, thuốc nam dùng cầm máu. Dịch chiết có tanin nên làm se nhẹ và cho màu hồng tự nhiên.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_eucommia_ulmoides_bark_extract",
+      "name_vi": "Đỗ trọng (vỏ)",
+      "name_en": "Eucommia Ulmoides Bark Extract",
+      "inci_name": "Eucommia Ulmoides Bark Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Eucommia Ulmoides Bark Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu bổ can thận, chống oxy hoá. Vỏ đỗ trọng, chứa lignan và axit chlorogenic. Dùng cho sản phẩm chống lão hoá và dầu gội dưỡng tóc.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_drynaria_fortunei_rhizome_extract",
+      "name_vi": "Cốt toái bổ",
+      "name_en": "Drynaria Fortunei Rhizome Extract",
+      "inci_name": "Drynaria Fortunei Rhizome Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Drynaria Fortunei Rhizome Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu bổ thận, dưỡng tóc. Thân rễ cốt toái bổ, chứa naringin. Hay có mặt trong tinh chất dưỡng tóc và sản phẩm chống rụng tóc.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_curculigo_orchioides_root_extract",
+      "name_vi": "Tiên mao (sâm cau)",
+      "name_en": "Curculigo Orchioides Root Extract",
+      "inci_name": "Curculigo Orchioides Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Curculigo Orchioides Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu bổ dương, chống oxy hoá. Thân rễ sâm cau. Vị thuốc có độc tính nhẹ khi dùng trong; ngoài da chỉ dùng mức thấp cho sản phẩm dưỡng tóc.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_alpinia_oxyphylla_fruit_extract",
+      "name_vi": "Ích trí nhân",
+      "name_en": "Alpinia Oxyphylla Fruit Extract",
+      "inci_name": "Alpinia Oxyphylla Fruit Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Alpinia Oxyphylla Fruit Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu ấm, chống oxy hoá. Quả ích trí nhân, họ gừng. Chứa tinh dầu và diarylheptanoid; dùng mức thấp vì mùi mạnh.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_spatholobus_suberectus_stem_extract",
+      "name_vi": "Kê huyết đằng",
+      "name_en": "Spatholobus Suberectus Stem Extract",
+      "inci_name": "Spatholobus Suberectus Stem Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Spatholobus Suberectus Stem Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu bổ huyết, chống oxy hoá. Thân kê huyết đằng, nhựa đỏ như máu. Giàu catechin và procyanidin, dùng cho sản phẩm chống oxy hoá.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_alisma_orientale_root_extract",
+      "name_vi": "Trạch tả",
+      "name_en": "Alisma Orientale Root Extract",
+      "inci_name": "Alisma Orientale Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Alisma Orientale Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu lợi thuỷ, làm dịu. Thân rễ trạch tả, chứa triterpen alisol. Dùng cho sản phẩm làm dịu da phù nề và mắt.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_plantago_asiatica_seed_extract",
+      "name_vi": "Xa tiền tử",
+      "name_en": "Plantago Asiatica Seed Extract",
+      "inci_name": "Plantago Asiatica Seed Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Plantago Asiatica Seed Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu lợi thuỷ, dưỡng ẩm. Hạt mã đề, tạo chất nhầy khi gặp nước nên cho cảm giác mượt. Dùng cho mặt nạ và gel dưỡng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cassia_obtusifolia_seed_extract",
+      "name_vi": "Thảo quyết minh",
+      "name_en": "Cassia Obtusifolia Seed Extract",
+      "inci_name": "Cassia Obtusifolia Seed Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Cassia Obtusifolia Seed Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu thanh nhiệt, chống oxy hoá. Hạt muồng rang, chứa anthraquinon. Dịch chiết có màu nâu; dùng mức thấp cho sản phẩm dưỡng tóc và da đầu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_equisetum_hiemale_extract",
+      "name_vi": "Mộc tặc",
+      "name_en": "Equisetum Hiemale Extract",
+      "inci_name": "Equisetum Hiemale Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Equisetum Hiemale Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu giàu silic, làm se. Thân cỏ tháp bút, giàu silic hữu cơ. Dùng cho sản phẩm dưỡng tóc và móng, giống như cỏ đuôi ngựa.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_aucklandia_lappa_root_extract",
+      "name_vi": "Mộc hương",
+      "name_en": "Aucklandia Lappa Root Extract",
+      "inci_name": "Aucklandia Lappa Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Aucklandia Lappa Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu hành khí, kháng khuẩn. Rễ mộc hương, chứa costunolide. Vị thuốc này là chất gây dị ứng tiếp xúc đã biết (costus root), nên dùng mức rất thấp.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_vladimiria_souliei_root_extract",
+      "name_vi": "Xuyên mộc hương",
+      "name_en": "Vladimiria Souliei Root Extract",
+      "inci_name": "Vladimiria Souliei Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Vladimiria Souliei Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu hành khí. Rễ xuyên mộc hương, dùng thay mộc hương. Cùng nhóm lacton sesquiterpen dễ gây dị ứng tiếp xúc.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_lindera_aggregata_root_extract",
+      "name_vi": "Ô dược",
+      "name_en": "Lindera Aggregata Root Extract",
+      "inci_name": "Lindera Aggregata Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Lindera Aggregata Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu hành khí, chống oxy hoá. Rễ ô dược, giàu sesquiterpen và flavonoid. Dùng cho sản phẩm chống oxy hoá và dầu xoa bóp.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_caesalpinia_sappan_wood_extract",
+      "name_vi": "Tô mộc (gỗ vang)",
+      "name_en": "Caesalpinia Sappan Wood Extract",
+      "inci_name": "Caesalpinia Sappan Wood Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Caesalpinia Sappan Wood Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu hoạt huyết, tạo màu. Gỗ vang, cho brazilin màu đỏ cam. Vừa là dược liệu hoạt huyết vừa là chất tạo màu tự nhiên; màu đổi theo pH.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_dalbergia_odorifera_wood_extract",
+      "name_vi": "Giáng hương",
+      "name_en": "Dalbergia Odorifera Wood Extract",
+      "inci_name": "Dalbergia Odorifera Wood Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Dalbergia Odorifera Wood Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu hoạt huyết, tạo hương gỗ. Lõi gỗ giáng hương, chứa flavonoid và tinh dầu thơm. Dùng cho sản phẩm hương gỗ ấm và dầu xoa bóp.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_curcuma_aromatica_root_extract",
+      "name_vi": "Nghệ trắng (uất kim)",
+      "name_en": "Curcuma Aromatica Root Extract",
+      "inci_name": "Curcuma Aromatica Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Curcuma Aromatica Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu hoạt huyết, chống oxy hoá. Thân rễ nghệ trắng, ít curcumin hơn nghệ vàng nên ít nhuộm màu. Dùng cho sản phẩm làm dịu và mờ thâm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_evodia_rutaecarpa_fruit_extract",
+      "name_vi": "Ngô thù du",
+      "name_en": "Evodia Rutaecarpa Fruit Extract",
+      "inci_name": "Evodia Rutaecarpa Fruit Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Evodia Rutaecarpa Fruit Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu ấm, kháng khuẩn. Quả ngô thù du, chứa evodiamine. Vị thuốc có độc tính nhẹ nên chỉ dùng mức thấp ngoài da.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_acorus_tatarinowii_rhizome_extract",
+      "name_vi": "Thạch xương bồ",
+      "name_en": "Acorus Tatarinowii Rhizome Extract",
+      "inci_name": "Acorus Tatarinowii Rhizome Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Acorus Tatarinowii Rhizome Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 2.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu khai khiếu, kháng khuẩn. Thân rễ thạch xương bồ. Tinh dầu chứa asaron, chất bị hạn chế trong thực phẩm; dùng dạng chiết xuất nước ở mức thấp.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_amomum_villosum_seed_extract",
+      "name_vi": "Sa nhân (hạt)",
+      "name_en": "Amomum Villosum Seed Extract",
+      "inci_name": "Amomum Villosum Seed Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Amomum Villosum Seed Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu ấm, tạo hương. Hạt sa nhân, họ gừng, mùi long não nhẹ. Dùng mức thấp cho sản phẩm có hương ấm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_amomum_tsao_ko_fruit_extract",
+      "name_vi": "Thảo quả",
+      "name_en": "Amomum Tsao-Ko Fruit Extract",
+      "inci_name": "Amomum Tsao-Ko Fruit Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Amomum Tsao-Ko Fruit Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu ấm, chống oxy hoá. Quả thảo quả, quen thuộc trong ẩm thực. Chiết xuất dùng cho sản phẩm hương ấm và dầu xoa bóp.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_aster_tataricus_root_extract",
+      "name_vi": "Tử uyển",
+      "name_en": "Aster Tataricus Root Extract",
+      "inci_name": "Aster Tataricus Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Aster Tataricus Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu nhuận phế, làm dịu. Rễ tử uyển, chứa saponin và shionone. Trong mỹ phẩm dùng cho sản phẩm làm dịu da.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tussilago_farfara_flower_extract",
+      "name_vi": "Khoản đông hoa",
+      "name_en": "Tussilago Farfara Flower Extract",
+      "inci_name": "Tussilago Farfara Flower Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Tussilago Farfara Flower Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu làm dịu, chống oxy hoá. Nụ hoa khoản đông. Cây chứa alkaloid pyrrolizidine độc với gan nếu dùng trong; ngoài da chỉ dùng chiết xuất đã khử alkaloid.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_stemona_sessilifolia_root_extract",
+      "name_vi": "Bách bộ",
+      "name_en": "Stemona Sessilifolia Root Extract",
+      "inci_name": "Stemona Sessilifolia Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Stemona Sessilifolia Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu diệt chấy rận, kháng khuẩn. Rễ bách bộ, dân gian dùng gội đầu trị chấy. Chứa alkaloid stemonine có độc; dùng ngoài da ở mức thấp và không nuốt.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_eriobotrya_japonica_leaf_extract",
+      "name_vi": "Tỳ bà diệp",
+      "name_en": "Eriobotrya Japonica Leaf Extract",
+      "inci_name": "Eriobotrya Japonica Leaf Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Eriobotrya Japonica Leaf Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu làm dịu, kháng viêm. Lá tỳ bà, chứa axit ursolic và tormentic. Hay dùng trong mỹ phẩm Nhật cho sản phẩm làm dịu và da mụn.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_vitex_trifolia_fruit_extract",
+      "name_vi": "Mạn kinh tử",
+      "name_en": "Vitex Trifolia Fruit Extract",
+      "inci_name": "Vitex Trifolia Fruit Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Vitex Trifolia Fruit Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu sơ phong, làm dịu. Quả mạn kinh tử, chứa flavonoid và tinh dầu nhẹ. Dùng cho sản phẩm làm dịu da đầu và giảm ngứa.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_vitex_rotundifolia_fruit_extract",
+      "name_vi": "Mạn kinh tử lá đơn",
+      "name_en": "Vitex Rotundifolia Fruit Extract",
+      "inci_name": "Vitex Rotundifolia Fruit Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Vitex Rotundifolia Fruit Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu sơ phong, chống oxy hoá. Quả của loài mạn kinh lá đơn, dùng như mạn kinh tử. Chứa vitexicarpin có hoạt tính kháng viêm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_leonurus_sibiricus_extract",
+      "name_vi": "Ích mẫu Siberia",
+      "name_en": "Leonurus Sibiricus Extract",
+      "inci_name": "Leonurus Sibiricus Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Leonurus Sibiricus Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 5.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu hoạt huyết, làm dịu. Toàn cây ích mẫu Siberia, dùng như ích mẫu. Trong mỹ phẩm dùng cho sản phẩm làm dịu và phục hồi da.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_bombyx_extract",
+      "name_vi": "Bạch cương tàm",
+      "name_en": "Bombyx Extract",
+      "inci_name": "Bombyx Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Bombyx Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu từ tằm, làm sáng da. Tằm nhiễm nấm Beauveria, vị thuốc cổ truyền dùng cho nám và mụn. Nguồn gốc côn trùng nên không thuần chay và có thể gây dị ứng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
+    },
+    {
+      "id": "ing_cryptotympana_pustulata_extract",
+      "name_vi": "Thuyền thoái (xác ve sầu)",
+      "name_en": "Cryptotympana Pustulata Extract",
+      "inci_name": "Cryptotympana Pustulata Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Cryptotympana Pustulata Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 3.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu giảm ngứa. Xác lột của ve sầu, vị thuốc cổ truyền cho mày đay và ngứa. Thành phần chính là chitin; nguồn gốc côn trùng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "animal",
+      "is_vegan": false
+    },
+    {
+      "id": "ing_aristolochia_fangchi_root_extract",
+      "name_vi": "Quảng phòng kỷ",
+      "name_en": "Aristolochia Fangchi Root Extract",
+      "inci_name": "Aristolochia Fangchi Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Aristolochia Fangchi Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 0.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu chứa axit aristolochic. Rễ quảng phòng kỷ chứa axit aristolochic, chất gây suy thận không hồi phục và ung thư đường tiết niệu. Bị cấm dùng làm thuốc ở nhiều nước sau hàng loạt ca suy thận ở Bỉ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_asarum_sieboldii_root_extract",
+      "name_vi": "Tế tân",
+      "name_en": "Asarum Sieboldii Root Extract",
+      "inci_name": "Asarum Sieboldii Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Asarum Sieboldii Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 0.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu chứa axit aristolochic và safrol. Rễ tế tân chứa lượng nhỏ axit aristolochic cùng safrol và methyl eugenol. Đông y dùng liều rất thấp và có kiểm soát; mỹ phẩm thì không có ngưỡng an toàn.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_stephania_tetrandra_root_extract",
+      "name_vi": "Phấn phòng kỷ",
+      "name_en": "Stephania Tetrandra Root Extract",
+      "inci_name": "Stephania Tetrandra Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Stephania Tetrandra Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 0.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu dễ bị lẫn với cây chứa axit aristolochic. Phấn phòng kỷ bản thân không chứa axit aristolochic, nhưng trên thị trường rất hay bị lẫn hoặc thay bằng Aristolochia fangchi. Vụ ngộ độc thận ở Bỉ chính là do nhầm lẫn này.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_akebia_quinata_stem_extract",
+      "name_vi": "Mộc thông",
+      "name_en": "Akebia Quinata Stem Extract",
+      "inci_name": "Akebia Quinata Stem Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Akebia Quinata Stem Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 0.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu dễ bị thay bằng cây chứa axit aristolochic. Mộc thông thật (Akebia) không độc, nhưng tên “mộc thông” trên thị trường nhiều khi là Aristolochia manshuriensis, chứa axit aristolochic.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_tripterygium_wilfordii_root_extract",
+      "name_vi": "Lôi công đằng",
+      "name_en": "Tripterygium Wilfordii Root Extract",
+      "inci_name": "Tripterygium Wilfordii Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Tripterygium Wilfordii Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 0.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu có độc tính cao. Rễ lôi công đằng chứa triptolide, độc với tim, gan, thận và gây vô sinh. Ngay trong đông y cũng chỉ dùng chế phẩm chuẩn hoá có giám sát.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_croton_tiglium_seed_extract",
+      "name_vi": "Ba đậu",
+      "name_en": "Croton Tiglium Seed Extract",
+      "inci_name": "Croton Tiglium Seed Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Croton Tiglium Seed Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 0.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu gây rộp da mạnh. Hạt ba đậu chứa dầu croton và phorbol ester, gây rộp da, bỏng rát niêm mạc và là chất thúc đẩy ung thư trong nghiên cứu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_arisaema_amurense_extract",
+      "name_vi": "Thiên nam tinh",
+      "name_en": "Arisaema Amurense Extract",
+      "inci_name": "Arisaema Amurense Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Arisaema Amurense Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 0.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu có độc, gây rát niêm mạc. Củ thiên nam tinh chứa tinh thể canxi oxalat hình kim, gây rát bỏng miệng và da. Đông y chỉ dùng sau khi chế biến kỹ với gừng và phèn.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_anthriscus_sylvestris_root_extract",
+      "name_vi": "Sơn hồ la bặc",
+      "name_en": "Anthriscus Sylvestris Root Extract",
+      "inci_name": "Anthriscus Sylvestris Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Anthriscus Sylvestris Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.0,
+        "max": 0.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu chứa lignan độc tế bào. Rễ sơn hồ la bặc chứa deoxypodophyllotoxin, lignan độc tế bào họ hàng với podophyllotoxin dùng trị mụn cóc theo đơn.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_semiaquilegia_adoxoides_root_extract",
+      "name_vi": "Thiên quỳ tử",
+      "name_en": "Semiaquilegia Adoxoides Root Extract",
+      "inci_name": "Semiaquilegia Adoxoides Root Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Semiaquilegia Adoxoides Root Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu thanh nhiệt, có độc tính nhẹ. Rễ thiên quỳ tử, họ Mao lương. Cả họ này chứa chất gây rộp da khi còn tươi nên chỉ dùng chiết xuất đã chế biến, ở mức thấp.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_xanthium_strumarium_fruit_extract",
+      "name_vi": "Thương nhĩ tử",
+      "name_en": "Xanthium Strumarium Fruit Extract",
+      "inci_name": "Xanthium Strumarium Fruit Extract",
+      "is_blend": false,
+      "inci_components": [
+        "Xanthium Strumarium Fruit Extract"
+      ],
+      "functions": [
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 0.5,
+        "max": 1.0
+      },
+      "allergens": [],
+      "notes": "Dược liệu thông mũi, có độc tính. Quả ké đầu ngựa, dân gian dùng cho viêm mũi và mẩn ngứa. Hạt và mầm non chứa carboxyatractyloside độc với gan nên không được nuốt.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
     }
   ],
   "regulatory_limits": [
@@ -145325,6 +147275,295 @@
       "severity": "warning",
       "category": "legal",
       "text_vi": "Bạc dạng bột: Phụ lục III/379: bạc dạng bột (kích thước hạt từ 100 nm đến 1 mm) chỉ dùng cho kem đánh răng và nước súc miệng; nước súc miệng tối đa 0,05%. Chỉ dùng cho kem đánh răng và nước súc miệng theo đúng giới hạn; không dùng làm chất bảo quản cho sản phẩm bôi da. Bạc keo uống vào gây xám da vĩnh viễn (argyria).",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_angelica_pubescens_root_extract",
+      "scope": "ingredient",
+      "target_id": "ing_angelica_pubescens_root_extract",
+      "severity": "warning",
+      "category": "usage",
+      "text_vi": "Độc hoạt: Độc hoạt chứa coumarin, có thể làm da nhạy nắng. Dùng cho sản phẩm rửa trôi hoặc dầu xoa bóp, hạn chế bôi rồi ra nắng.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_clematis_chinensis_root_extract",
+      "scope": "ingredient",
+      "target_id": "ing_clematis_chinensis_root_extract",
+      "severity": "warning",
+      "category": "usage",
+      "text_vi": "Uy linh tiên: Uy linh tiên tươi chứa protoanemonin gây rộp da. Chỉ dùng chiết xuất thương mại đã qua chế biến, không tự ngâm cây tươi.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_curculigo_orchioides_root_extract",
+      "scope": "ingredient",
+      "target_id": "ing_curculigo_orchioides_root_extract",
+      "severity": "warning",
+      "category": "usage",
+      "text_vi": "Tiên mao (sâm cau): Sâm cau có độc tính nhẹ nếu dùng trong, và không dành cho phụ nữ mang thai. Ngoài da chỉ dùng mức thấp và tránh vùng niêm mạc.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_tussilago_farfara_flower_extract",
+      "scope": "ingredient",
+      "target_id": "ing_tussilago_farfara_flower_extract",
+      "severity": "warning",
+      "category": "usage",
+      "text_vi": "Khoản đông hoa: Khoản đông hoa chứa alkaloid pyrrolizidine độc với gan. Chỉ dùng chiết xuất ghi rõ đã khử alkaloid (PA-free), không tự nấu cao, và tránh dùng cho phụ nữ mang thai.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_stemona_sessilifolia_root_extract",
+      "scope": "ingredient",
+      "target_id": "ing_stemona_sessilifolia_root_extract",
+      "severity": "warning",
+      "category": "usage",
+      "text_vi": "Bách bộ: Bách bộ chứa alkaloid có độc nếu nuốt phải. Chỉ dùng cho sản phẩm gội rửa trôi, không dùng cho trẻ nhỏ và không để dính vào miệng.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_bombyx_extract",
+      "scope": "ingredient",
+      "target_id": "ing_bombyx_extract",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Bạch cương tàm: Bạch cương tàm là dược liệu từ tằm: không thuần chay và có thể gây dị ứng cho người mẫn cảm với protein côn trùng. Thử một vùng da nhỏ trước khi dùng.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_cryptotympana_pustulata_extract",
+      "scope": "ingredient",
+      "target_id": "ing_cryptotympana_pustulata_extract",
+      "severity": "warning",
+      "category": "allergy",
+      "text_vi": "Thuyền thoái (xác ve sầu): Thuyền thoái là xác ve sầu: không thuần chay và có thể gây dị ứng cho người mẫn cảm với giáp xác hay côn trùng. Thử một vùng da nhỏ trước khi dùng.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_aristolochia_fangchi_root_extract",
+      "scope": "ingredient",
+      "target_id": "ing_aristolochia_fangchi_root_extract",
+      "severity": "danger",
+      "category": "usage",
+      "text_vi": "Quảng phòng kỷ: Quảng phòng kỷ chứa axit aristolochic, chất gây suy thận không hồi phục và ung thư đường tiết niệu, đã bị cấm làm thuốc ở nhiều nước. Không dùng trong mỹ phẩm, kể cả bôi ngoài da.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_asarum_sieboldii_root_extract",
+      "scope": "ingredient",
+      "target_id": "ing_asarum_sieboldii_root_extract",
+      "severity": "danger",
+      "category": "usage",
+      "text_vi": "Tế tân: Tế tân chứa axit aristolochic (độc thận) cùng safrol và methyl eugenol, đều là chất bị hạn chế nghiêm ngặt trong mỹ phẩm. Không dùng trong mỹ phẩm tự làm.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_stephania_tetrandra_root_extract",
+      "scope": "ingredient",
+      "target_id": "ing_stephania_tetrandra_root_extract",
+      "severity": "danger",
+      "category": "usage",
+      "text_vi": "Phấn phòng kỷ: Phấn phòng kỷ rất hay bị lẫn với quảng phòng kỷ chứa axit aristolochic, nguyên nhân của hàng loạt ca suy thận. Không dùng trong mỹ phẩm tự làm nếu không có kết quả kiểm định từng lô.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_akebia_quinata_stem_extract",
+      "scope": "ingredient",
+      "target_id": "ing_akebia_quinata_stem_extract",
+      "severity": "danger",
+      "category": "usage",
+      "text_vi": "Mộc thông: Tên “mộc thông” trên thị trường nhiều khi là Aristolochia manshuriensis chứa axit aristolochic gây suy thận. Không dùng trong mỹ phẩm tự làm nếu không có giám định loài.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_tripterygium_wilfordii_root_extract",
+      "scope": "ingredient",
+      "target_id": "ing_tripterygium_wilfordii_root_extract",
+      "severity": "danger",
+      "category": "usage",
+      "text_vi": "Lôi công đằng: Lôi công đằng chứa triptolide, độc với tim, gan, thận và ảnh hưởng khả năng sinh sản. Không dùng trong mỹ phẩm dưới bất kỳ dạng nào.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_croton_tiglium_seed_extract",
+      "scope": "ingredient",
+      "target_id": "ing_croton_tiglium_seed_extract",
+      "severity": "danger",
+      "category": "usage",
+      "text_vi": "Ba đậu: Ba đậu chứa phorbol ester gây rộp da nặng và được dùng làm chất thúc đẩy ung thư trong nghiên cứu. Không dùng trong mỹ phẩm dưới bất kỳ dạng nào.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_arisaema_amurense_extract",
+      "scope": "ingredient",
+      "target_id": "ing_arisaema_amurense_extract",
+      "severity": "danger",
+      "category": "usage",
+      "text_vi": "Thiên nam tinh: Thiên nam tinh chứa tinh thể canxi oxalat hình kim gây rát bỏng da và niêm mạc. Không dùng trong mỹ phẩm tự làm.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_anthriscus_sylvestris_root_extract",
+      "scope": "ingredient",
+      "target_id": "ing_anthriscus_sylvestris_root_extract",
+      "severity": "danger",
+      "category": "usage",
+      "text_vi": "Sơn hồ la bặc: Sơn hồ la bặc chứa deoxypodophyllotoxin, lignan độc tế bào. Không dùng trong mỹ phẩm; các chất cùng nhóm chỉ được dùng làm thuốc theo đơn.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_semiaquilegia_adoxoides_root_extract",
+      "scope": "ingredient",
+      "target_id": "ing_semiaquilegia_adoxoides_root_extract",
+      "severity": "warning",
+      "category": "usage",
+      "text_vi": "Thiên quỳ tử: Thiên quỳ tử thuộc họ Mao lương, họ cây chứa protoanemonin gây rộp da khi tươi. Chỉ dùng chiết xuất thương mại đã chế biến và ở mức thấp; không tự ngâm cây tươi.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_xanthium_strumarium_fruit_extract",
+      "scope": "ingredient",
+      "target_id": "ing_xanthium_strumarium_fruit_extract",
+      "severity": "warning",
+      "category": "usage",
+      "text_vi": "Thương nhĩ tử: Thương nhĩ tử chứa carboxyatractyloside độc với gan nếu nuốt phải, và quả có gai dễ gây xước da. Chỉ dùng chiết xuất lọc kỹ cho sản phẩm rửa trôi, tránh xa tầm tay trẻ em.",
       "source_ids": [
         "src_opencosmetic_editorial"
       ],

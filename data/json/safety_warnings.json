@@ -18455,5 +18455,294 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_angelica_pubescens_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_angelica_pubescens_root_extract",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Độc hoạt: Độc hoạt chứa coumarin, có thể làm da nhạy nắng. Dùng cho sản phẩm rửa trôi hoặc dầu xoa bóp, hạn chế bôi rồi ra nắng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_clematis_chinensis_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_clematis_chinensis_root_extract",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Uy linh tiên: Uy linh tiên tươi chứa protoanemonin gây rộp da. Chỉ dùng chiết xuất thương mại đã qua chế biến, không tự ngâm cây tươi.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_curculigo_orchioides_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_curculigo_orchioides_root_extract",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Tiên mao (sâm cau): Sâm cau có độc tính nhẹ nếu dùng trong, và không dành cho phụ nữ mang thai. Ngoài da chỉ dùng mức thấp và tránh vùng niêm mạc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tussilago_farfara_flower_extract",
+    "scope": "ingredient",
+    "target_id": "ing_tussilago_farfara_flower_extract",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Khoản đông hoa: Khoản đông hoa chứa alkaloid pyrrolizidine độc với gan. Chỉ dùng chiết xuất ghi rõ đã khử alkaloid (PA-free), không tự nấu cao, và tránh dùng cho phụ nữ mang thai.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_stemona_sessilifolia_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_stemona_sessilifolia_root_extract",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Bách bộ: Bách bộ chứa alkaloid có độc nếu nuốt phải. Chỉ dùng cho sản phẩm gội rửa trôi, không dùng cho trẻ nhỏ và không để dính vào miệng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_bombyx_extract",
+    "scope": "ingredient",
+    "target_id": "ing_bombyx_extract",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Bạch cương tàm: Bạch cương tàm là dược liệu từ tằm: không thuần chay và có thể gây dị ứng cho người mẫn cảm với protein côn trùng. Thử một vùng da nhỏ trước khi dùng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_cryptotympana_pustulata_extract",
+    "scope": "ingredient",
+    "target_id": "ing_cryptotympana_pustulata_extract",
+    "severity": "warning",
+    "category": "allergy",
+    "text_vi": "Thuyền thoái (xác ve sầu): Thuyền thoái là xác ve sầu: không thuần chay và có thể gây dị ứng cho người mẫn cảm với giáp xác hay côn trùng. Thử một vùng da nhỏ trước khi dùng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_aristolochia_fangchi_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_aristolochia_fangchi_root_extract",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Quảng phòng kỷ: Quảng phòng kỷ chứa axit aristolochic, chất gây suy thận không hồi phục và ung thư đường tiết niệu, đã bị cấm làm thuốc ở nhiều nước. Không dùng trong mỹ phẩm, kể cả bôi ngoài da.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_asarum_sieboldii_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_asarum_sieboldii_root_extract",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Tế tân: Tế tân chứa axit aristolochic (độc thận) cùng safrol và methyl eugenol, đều là chất bị hạn chế nghiêm ngặt trong mỹ phẩm. Không dùng trong mỹ phẩm tự làm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_stephania_tetrandra_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_stephania_tetrandra_root_extract",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Phấn phòng kỷ: Phấn phòng kỷ rất hay bị lẫn với quảng phòng kỷ chứa axit aristolochic, nguyên nhân của hàng loạt ca suy thận. Không dùng trong mỹ phẩm tự làm nếu không có kết quả kiểm định từng lô.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_akebia_quinata_stem_extract",
+    "scope": "ingredient",
+    "target_id": "ing_akebia_quinata_stem_extract",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Mộc thông: Tên “mộc thông” trên thị trường nhiều khi là Aristolochia manshuriensis chứa axit aristolochic gây suy thận. Không dùng trong mỹ phẩm tự làm nếu không có giám định loài.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tripterygium_wilfordii_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_tripterygium_wilfordii_root_extract",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Lôi công đằng: Lôi công đằng chứa triptolide, độc với tim, gan, thận và ảnh hưởng khả năng sinh sản. Không dùng trong mỹ phẩm dưới bất kỳ dạng nào.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_croton_tiglium_seed_extract",
+    "scope": "ingredient",
+    "target_id": "ing_croton_tiglium_seed_extract",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Ba đậu: Ba đậu chứa phorbol ester gây rộp da nặng và được dùng làm chất thúc đẩy ung thư trong nghiên cứu. Không dùng trong mỹ phẩm dưới bất kỳ dạng nào.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_arisaema_amurense_extract",
+    "scope": "ingredient",
+    "target_id": "ing_arisaema_amurense_extract",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Thiên nam tinh: Thiên nam tinh chứa tinh thể canxi oxalat hình kim gây rát bỏng da và niêm mạc. Không dùng trong mỹ phẩm tự làm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_anthriscus_sylvestris_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_anthriscus_sylvestris_root_extract",
+    "severity": "danger",
+    "category": "usage",
+    "text_vi": "Sơn hồ la bặc: Sơn hồ la bặc chứa deoxypodophyllotoxin, lignan độc tế bào. Không dùng trong mỹ phẩm; các chất cùng nhóm chỉ được dùng làm thuốc theo đơn.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_semiaquilegia_adoxoides_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_semiaquilegia_adoxoides_root_extract",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Thiên quỳ tử: Thiên quỳ tử thuộc họ Mao lương, họ cây chứa protoanemonin gây rộp da khi tươi. Chỉ dùng chiết xuất thương mại đã chế biến và ở mức thấp; không tự ngâm cây tươi.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_xanthium_strumarium_fruit_extract",
+    "scope": "ingredient",
+    "target_id": "ing_xanthium_strumarium_fruit_extract",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Thương nhĩ tử: Thương nhĩ tử chứa carboxyatractyloside độc với gan nếu nuốt phải, và quả có gai dễ gây xước da. Chỉ dùng chiết xuất lọc kỹ cho sản phẩm rửa trôi, tránh xa tầm tay trẻ em.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
