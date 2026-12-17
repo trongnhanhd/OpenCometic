@@ -6574,6 +6574,68 @@ warnings += [
       "Sanshool gây cảm giác tê, ran như kiến bò; thử trước trên vùng da nhỏ, tránh mắt và niêm mạc.",
       ['src_opencosmetic_editorial']),
 ]
+# v7.4: nước cất thảo mộc (hydrosol) và dầu hạt quả còn thiếu (kèm cảnh báo).
+V74 = [
+    v13('ing_myrtus_communis_leaf_water', 'Nước cất lá sim châu Âu (myrtle)', 'Myrtle hydrosol', 'Myrtus Communis Leaf Water', ['solvent', 'botanical_extract'], 'water', 5.0, 50.0, 'plant', notes='Nước cân bằng da dầu, se lỗ chân lông.'),
+    v13('ing_ocimum_basilicum_leaf_water', 'Nước cất lá húng quế', 'Basil hydrosol', 'Ocimum Basilicum Leaf Water', ['solvent', 'botanical_extract'], 'water', 5.0, 50.0, 'plant', notes='Nước làm sạch, kháng khuẩn nhẹ.'),
+    v13('ing_sambucus_nigra_flower_water', 'Nước cất hoa cơm cháy', 'Elderflower water', 'Sambucus Nigra Flower Water', ['solvent', 'botanical_extract'], 'water', 5.0, 50.0, 'plant', notes='Nước làm dịu, làm sáng da.'),
+    v13('ing_achillea_millefolium_flower_water', 'Nước cất hoa cỏ thi', 'Yarrow hydrosol', 'Achillea Millefolium Flower Water', ['solvent', 'botanical_extract'], 'water', 5.0, 50.0, 'plant', notes='Nước làm dịu da kích ứng. Họ Cúc.', allergens=['asteraceae']),
+    v13('ing_calendula_officinalis_flower_water', 'Nước cất hoa cúc xu xi', 'Calendula hydrosol', 'Calendula Officinalis Flower Water', ['solvent', 'botanical_extract'], 'water', 5.0, 50.0, 'plant', notes='Nước làm dịu, làm lành. Họ Cúc.', allergens=['asteraceae']),
+    v13('ing_jasminum_officinale_flower_water', 'Nước cất hoa nhài', 'Jasmine water', 'Jasminum Officinale Flower Water', ['solvent', 'botanical_extract'], 'water', 5.0, 50.0, 'plant', notes='Nước hoa thơm, làm dịu.', allergens=['fragrance']),
+    v13('ing_coriandrum_sativum_fruit_water', 'Nước cất hạt ngò', 'Coriander seed hydrosol', 'Coriandrum Sativum Fruit Water', ['solvent', 'botanical_extract'], 'water', 5.0, 50.0, 'plant', notes='Nước làm sạch, hương cay ngọt.'),
+    v13('ing_foeniculum_vulgare_water', 'Nước cất tiểu hồi', 'Fennel hydrosol', 'Foeniculum Vulgare Water', ['solvent', 'botanical_extract'], 'water', 5.0, 50.0, 'plant', notes='Nước săn da, làm dịu.'),
+    v13('ing_cymbopogon_citratus_leaf_water', 'Nước cất lá sả', 'Lemongrass hydrosol', 'Cymbopogon Citratus Leaf Water', ['solvent', 'botanical_extract'], 'water', 5.0, 50.0, 'plant', notes='Nước làm sạch, khử mùi.'),
+    v13('ing_litsea_cubeba_fruit_water', 'Nước cất màng tang', 'May chang hydrosol', 'Litsea Cubeba Fruit Water', ['solvent', 'botanical_extract'], 'water', 5.0, 50.0, 'plant', notes='Nước làm sạch da dầu, hương chanh.'),
+    v13('ing_laurus_nobilis_leaf_water', 'Nước cất lá nguyệt quế', 'Bay laurel hydrosol', 'Laurus Nobilis Leaf Water', ['solvent', 'botanical_extract'], 'water', 5.0, 50.0, 'plant', notes='Nước làm sạch da đầu, kháng khuẩn.'),
+    v13('ing_hibiscus_sabdariffa_flower_water', 'Nước cất hoa atiso đỏ', 'Roselle flower water', 'Hibiscus Sabdariffa Flower Water', ['solvent', 'botanical_extract'], 'water', 5.0, 50.0, 'plant', notes='Nước chống oxy hoá, làm sáng.'),
+    v13('ing_nelumbo_nucifera_flower_water', 'Nước cất hoa sen', 'Lotus flower water', 'Nelumbo Nucifera Flower Water', ['solvent', 'botanical_extract'], 'water', 5.0, 50.0, 'plant', notes='Nước làm dịu, cân bằng ẩm.'),
+    v13('ing_houttuynia_cordata_water', 'Nước cất diếp cá', 'Houttuynia water', 'Houttuynia Cordata Water', ['solvent', 'botanical_extract'], 'water', 5.0, 50.0, 'plant', notes='Nước làm dịu da mụn. Phổ biến trong toner Hàn Quốc.'),
+    v13('ing_pyrus_malus_fruit_water', 'Nước cất táo', 'Apple fruit water', 'Pyrus Malus Fruit Water', ['solvent', 'botanical_extract'], 'water', 5.0, 50.0, 'plant', notes='Nước dưỡng ẩm, hương táo.'),
+    v13('ing_citrus_limon_fruit_water', 'Nước cất chanh vàng', 'Lemon fruit water', 'Citrus Limon Fruit Water', ['solvent', 'botanical_extract'], 'water', 5.0, 50.0, 'plant', notes='Nước làm sạch, làm sáng. Nước cất không chứa furocoumarin như tinh dầu vỏ chanh ép lạnh.'),
+    v13('ing_acer_saccharum_sap', 'Nhựa cây phong đường', 'Maple sap', 'Acer Saccharum Sap', ['solvent', 'botanical_extract'], 'water', 10.0, 80.0, 'plant', notes='Nước dưỡng ẩm giàu khoáng, đường. Thay nước trong toner, essence.'),
+    v13('ing_vaccinium_myrtillus_seed_oil', 'Dầu hạt việt quất đen (bilberry)', 'Bilberry seed oil', 'Vaccinium Myrtillus Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu giàu omega-3, chống oxy hoá.'),
+    v13('ing_vaccinium_vitis_idaea_seed_oil', 'Dầu hạt nam việt quất đỏ (lingonberry)', 'Lingonberry seed oil', 'Vaccinium Vitis-Idaea Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu nhẹ giàu omega-3, 6.'),
+    v13('ing_rubus_chamaemorus_seed_oil', 'Dầu hạt mâm xôi vàng Bắc Âu (cloudberry)', 'Cloudberry seed oil', 'Rubus Chamaemorus Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu chống oxy hoá, phục hồi. Giàu tocotrienol.'),
+    v13('ing_rubus_fruticosus_seed_oil', 'Dầu hạt mâm xôi đen', 'Blackberry seed oil', 'Rubus Fruticosus Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu nhẹ giàu linoleic.'),
+    v13('ing_ribes_rubrum_seed_oil', 'Dầu hạt lý chua đỏ', 'Redcurrant seed oil', 'Ribes Rubrum Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu chứa GLA, omega-3.'),
+    v13('ing_pyrus_malus_seed_oil', 'Dầu hạt táo', 'Apple seed oil', 'Pyrus Malus Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu nhẹ, mùi hạnh nhân, chống lão hoá.'),
+    v13('ing_momordica_charantia_seed_oil', 'Dầu hạt mướp đắng', 'Bitter melon seed oil', 'Momordica Charantia Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu giàu axit eleostearic, dưỡng da.'),
+    v13('ing_carica_papaya_seed_oil', 'Dầu hạt đu đủ', 'Papaya seed oil', 'Carica Papaya Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu nhẹ, làm mềm da.'),
+    v13('ing_ficus_carica_seed_oil', 'Dầu hạt sung (vả)', 'Fig seed oil', 'Ficus Carica Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu giàu omega-3, chống oxy hoá. Dầu ép hạt, khác lá sung bị cấm.'),
+    v13('ing_passiflora_incarnata_seed_oil', 'Dầu hạt lạc tiên', 'Maypop seed oil', 'Passiflora Incarnata Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu nhẹ giàu linoleic.'),
+    v13('ing_actinidia_chinensis_seed_oil', 'Dầu hạt kiwi', 'Kiwi seed oil', 'Actinidia Chinensis Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu giàu omega-3 (ALA trên 60%).'),
+    v13('ing_lycium_barbarum_seed_oil', 'Dầu hạt kỷ tử', 'Goji seed oil', 'Lycium Barbarum Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu chống oxy hoá, giàu carotenoid.'),
+    v13('ing_aronia_melanocarpa_seed_oil', 'Dầu hạt aronia', 'Aronia seed oil', 'Aronia Melanocarpa Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu nhẹ giàu linoleic.'),
+    v13('ing_sambucus_nigra_seed_oil', 'Dầu hạt cơm cháy', 'Elderberry seed oil', 'Sambucus Nigra Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu giàu omega-3.'),
+    v13('ing_citrus_paradisi_seed_oil', 'Dầu hạt bưởi chùm', 'Grapefruit seed oil', 'Citrus Paradisi Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu nhẹ giàu linoleic. Dầu ép hạt, không gây nhạy cảm ánh sáng như tinh dầu vỏ.'),
+    v13('ing_citrus_limon_seed_oil', 'Dầu hạt chanh vàng', 'Lemon seed oil', 'Citrus Limon Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu nhẹ, thấm nhanh.'),
+    v13('ing_citrus_aurantium_dulcis_seed_oil', 'Dầu hạt cam ngọt', 'Sweet orange seed oil', 'Citrus Aurantium Dulcis Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu nhẹ giàu linoleic.'),
+    v13('ing_citrus_junos_seed_oil', 'Dầu hạt yuzu', 'Yuzu seed oil', 'Citrus Junos Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu dưỡng ẩm, làm dịu.'),
+    v13('ing_nephelium_lappaceum_seed_oil', 'Dầu (bơ) hạt chôm chôm', 'Rambutan seed oil', 'Nephelium Lappaceum Seed Oil', ['emollient'], 'oil', 2.0, 15.0, 'plant', notes='Chất béo rắn giàu arachidic, oleic. Sệt ở nhiệt độ phòng.'),
+    v13('ing_lunaria_annua_seed_oil', 'Dầu hạt cây trăng bạc (honesty)', 'Honesty seed oil', 'Lunaria Annua Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu giàu axit nervonic, erucic, bền oxy hoá.'),
+    v13('ing_silybum_marianum_seed_oil', 'Dầu hạt cúc gai', 'Milk thistle seed oil', 'Silybum Marianum Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu nhẹ, chống oxy hoá. Họ Cúc.', allergens=['asteraceae']),
+    v13('ing_coffea_robusta_seed_oil', 'Dầu hạt cà phê robusta', 'Robusta coffee seed oil', 'Coffea Robusta Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu chống oxy hoá, chăm sóc vùng mắt. Ép từ hạt xanh.'),
+    v13('ing_carya_illinoinensis_seed_oil', 'Dầu hạt hồ đào pecan', 'Pecan oil', 'Carya Illinoinensis Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu dưỡng ẩm, làm mềm. Hạt cây.', allergens=['tree_nut']),
+    v13('ing_pinus_koraiensis_seed_oil', 'Dầu hạt thông Hàn', 'Korean pine nut oil', 'Pinus Koraiensis Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu chứa axit pinolenic. Hạt cây.', allergens=['tree_nut']),
+    v13('ing_pinus_sibirica_seed_oil', 'Dầu hạt thông Siberia', 'Siberian pine nut oil', 'Pinus Sibirica Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu giàu axit pinolenic, tocopherol. Hạt cây.', allergens=['tree_nut']),
+    v13('ing_castanea_sativa_seed_oil', 'Dầu hạt dẻ châu Âu', 'Sweet chestnut oil', 'Castanea Sativa Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu dưỡng ẩm nhẹ. Hạt cây.', allergens=['tree_nut']),
+]
+for _i, _s in zip(V74, [['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing']]):
+    _i['source_ids'] = _s
+ingredients += V74
+ING.update({i["id"]: i for i in V74})
+warnings += [
+    w("wrn_i_acer_saccharum_sap", "ingredient", "ing_acer_saccharum_sap", "warning", "preservation",
+      "Nhựa cây phong giàu đường nên lên men, nhiễm vi sinh rất nhanh: dùng loại đã tiệt trùng, có chất bảo quản, và bảo quản lạnh.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_laurus_nobilis_leaf_water", "ingredient", "ing_laurus_nobilis_leaf_water", "info", "allergy",
+      "Nguyệt quế là chất gây mẫn cảm đã biết (tinh dầu bị IFRA giới hạn); nước cất ít hoạt chất hơn nhưng vẫn nên thử trên da nhạy cảm.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_lunaria_annua_seed_oil", "ingredient", "ing_lunaria_annua_seed_oil", "info", "usage",
+      "Dầu hạt trăng bạc giàu axit erucic: dùng ngoài da an toàn, không dùng làm thực phẩm.",
+      ['src_opencosmetic_editorial']),
+]
+
 
 
 
@@ -7319,6 +7381,7 @@ ORIGIN.update({i['id']: i.pop('_origin') for i in V70})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V71})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V72})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V73})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V74})
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"

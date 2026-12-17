@@ -101240,6 +101240,1157 @@
       "status": "approved",
       "origin": "plant",
       "is_vegan": true
+    },
+    {
+      "id": "ing_myrtus_communis_leaf_water",
+      "name_vi": "Nước cất lá sim châu Âu (myrtle)",
+      "name_en": "Myrtle hydrosol",
+      "inci_name": "Myrtus Communis Leaf Water",
+      "is_blend": false,
+      "inci_components": [
+        "Myrtus Communis Leaf Water"
+      ],
+      "functions": [
+        "solvent",
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 50.0
+      },
+      "allergens": [],
+      "notes": "Nước cân bằng da dầu, se lỗ chân lông.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ocimum_basilicum_leaf_water",
+      "name_vi": "Nước cất lá húng quế",
+      "name_en": "Basil hydrosol",
+      "inci_name": "Ocimum Basilicum Leaf Water",
+      "is_blend": false,
+      "inci_components": [
+        "Ocimum Basilicum Leaf Water"
+      ],
+      "functions": [
+        "solvent",
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 50.0
+      },
+      "allergens": [],
+      "notes": "Nước làm sạch, kháng khuẩn nhẹ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sambucus_nigra_flower_water",
+      "name_vi": "Nước cất hoa cơm cháy",
+      "name_en": "Elderflower water",
+      "inci_name": "Sambucus Nigra Flower Water",
+      "is_blend": false,
+      "inci_components": [
+        "Sambucus Nigra Flower Water"
+      ],
+      "functions": [
+        "solvent",
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 50.0
+      },
+      "allergens": [],
+      "notes": "Nước làm dịu, làm sáng da.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_achillea_millefolium_flower_water",
+      "name_vi": "Nước cất hoa cỏ thi",
+      "name_en": "Yarrow hydrosol",
+      "inci_name": "Achillea Millefolium Flower Water",
+      "is_blend": false,
+      "inci_components": [
+        "Achillea Millefolium Flower Water"
+      ],
+      "functions": [
+        "solvent",
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 50.0
+      },
+      "allergens": [
+        "asteraceae"
+      ],
+      "notes": "Nước làm dịu da kích ứng. Họ Cúc.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_calendula_officinalis_flower_water",
+      "name_vi": "Nước cất hoa cúc xu xi",
+      "name_en": "Calendula hydrosol",
+      "inci_name": "Calendula Officinalis Flower Water",
+      "is_blend": false,
+      "inci_components": [
+        "Calendula Officinalis Flower Water"
+      ],
+      "functions": [
+        "solvent",
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 50.0
+      },
+      "allergens": [
+        "asteraceae"
+      ],
+      "notes": "Nước làm dịu, làm lành. Họ Cúc.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_jasminum_officinale_flower_water",
+      "name_vi": "Nước cất hoa nhài",
+      "name_en": "Jasmine water",
+      "inci_name": "Jasminum Officinale Flower Water",
+      "is_blend": false,
+      "inci_components": [
+        "Jasminum Officinale Flower Water"
+      ],
+      "functions": [
+        "solvent",
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 50.0
+      },
+      "allergens": [
+        "fragrance"
+      ],
+      "notes": "Nước hoa thơm, làm dịu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_coriandrum_sativum_fruit_water",
+      "name_vi": "Nước cất hạt ngò",
+      "name_en": "Coriander seed hydrosol",
+      "inci_name": "Coriandrum Sativum Fruit Water",
+      "is_blend": false,
+      "inci_components": [
+        "Coriandrum Sativum Fruit Water"
+      ],
+      "functions": [
+        "solvent",
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 50.0
+      },
+      "allergens": [],
+      "notes": "Nước làm sạch, hương cay ngọt.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_foeniculum_vulgare_water",
+      "name_vi": "Nước cất tiểu hồi",
+      "name_en": "Fennel hydrosol",
+      "inci_name": "Foeniculum Vulgare Water",
+      "is_blend": false,
+      "inci_components": [
+        "Foeniculum Vulgare Water"
+      ],
+      "functions": [
+        "solvent",
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 50.0
+      },
+      "allergens": [],
+      "notes": "Nước săn da, làm dịu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_cymbopogon_citratus_leaf_water",
+      "name_vi": "Nước cất lá sả",
+      "name_en": "Lemongrass hydrosol",
+      "inci_name": "Cymbopogon Citratus Leaf Water",
+      "is_blend": false,
+      "inci_components": [
+        "Cymbopogon Citratus Leaf Water"
+      ],
+      "functions": [
+        "solvent",
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 50.0
+      },
+      "allergens": [],
+      "notes": "Nước làm sạch, khử mùi.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_litsea_cubeba_fruit_water",
+      "name_vi": "Nước cất màng tang",
+      "name_en": "May chang hydrosol",
+      "inci_name": "Litsea Cubeba Fruit Water",
+      "is_blend": false,
+      "inci_components": [
+        "Litsea Cubeba Fruit Water"
+      ],
+      "functions": [
+        "solvent",
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 50.0
+      },
+      "allergens": [],
+      "notes": "Nước làm sạch da dầu, hương chanh.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_laurus_nobilis_leaf_water",
+      "name_vi": "Nước cất lá nguyệt quế",
+      "name_en": "Bay laurel hydrosol",
+      "inci_name": "Laurus Nobilis Leaf Water",
+      "is_blend": false,
+      "inci_components": [
+        "Laurus Nobilis Leaf Water"
+      ],
+      "functions": [
+        "solvent",
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 50.0
+      },
+      "allergens": [],
+      "notes": "Nước làm sạch da đầu, kháng khuẩn.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_hibiscus_sabdariffa_flower_water",
+      "name_vi": "Nước cất hoa atiso đỏ",
+      "name_en": "Roselle flower water",
+      "inci_name": "Hibiscus Sabdariffa Flower Water",
+      "is_blend": false,
+      "inci_components": [
+        "Hibiscus Sabdariffa Flower Water"
+      ],
+      "functions": [
+        "solvent",
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 50.0
+      },
+      "allergens": [],
+      "notes": "Nước chống oxy hoá, làm sáng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_nelumbo_nucifera_flower_water",
+      "name_vi": "Nước cất hoa sen",
+      "name_en": "Lotus flower water",
+      "inci_name": "Nelumbo Nucifera Flower Water",
+      "is_blend": false,
+      "inci_components": [
+        "Nelumbo Nucifera Flower Water"
+      ],
+      "functions": [
+        "solvent",
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 50.0
+      },
+      "allergens": [],
+      "notes": "Nước làm dịu, cân bằng ẩm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_houttuynia_cordata_water",
+      "name_vi": "Nước cất diếp cá",
+      "name_en": "Houttuynia water",
+      "inci_name": "Houttuynia Cordata Water",
+      "is_blend": false,
+      "inci_components": [
+        "Houttuynia Cordata Water"
+      ],
+      "functions": [
+        "solvent",
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 50.0
+      },
+      "allergens": [],
+      "notes": "Nước làm dịu da mụn. Phổ biến trong toner Hàn Quốc.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_pyrus_malus_fruit_water",
+      "name_vi": "Nước cất táo",
+      "name_en": "Apple fruit water",
+      "inci_name": "Pyrus Malus Fruit Water",
+      "is_blend": false,
+      "inci_components": [
+        "Pyrus Malus Fruit Water"
+      ],
+      "functions": [
+        "solvent",
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 50.0
+      },
+      "allergens": [],
+      "notes": "Nước dưỡng ẩm, hương táo.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_citrus_limon_fruit_water",
+      "name_vi": "Nước cất chanh vàng",
+      "name_en": "Lemon fruit water",
+      "inci_name": "Citrus Limon Fruit Water",
+      "is_blend": false,
+      "inci_components": [
+        "Citrus Limon Fruit Water"
+      ],
+      "functions": [
+        "solvent",
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 5.0,
+        "max": 50.0
+      },
+      "allergens": [],
+      "notes": "Nước làm sạch, làm sáng. Nước cất không chứa furocoumarin như tinh dầu vỏ chanh ép lạnh.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_acer_saccharum_sap",
+      "name_vi": "Nhựa cây phong đường",
+      "name_en": "Maple sap",
+      "inci_name": "Acer Saccharum Sap",
+      "is_blend": false,
+      "inci_components": [
+        "Acer Saccharum Sap"
+      ],
+      "functions": [
+        "solvent",
+        "botanical_extract"
+      ],
+      "phase_hint": "water",
+      "typical_use_pct": {
+        "min": 10.0,
+        "max": 80.0
+      },
+      "allergens": [],
+      "notes": "Nước dưỡng ẩm giàu khoáng, đường. Thay nước trong toner, essence.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_vaccinium_myrtillus_seed_oil",
+      "name_vi": "Dầu hạt việt quất đen (bilberry)",
+      "name_en": "Bilberry seed oil",
+      "inci_name": "Vaccinium Myrtillus Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Vaccinium Myrtillus Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Dầu giàu omega-3, chống oxy hoá.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_vaccinium_vitis_idaea_seed_oil",
+      "name_vi": "Dầu hạt nam việt quất đỏ (lingonberry)",
+      "name_en": "Lingonberry seed oil",
+      "inci_name": "Vaccinium Vitis-Idaea Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Vaccinium Vitis-Idaea Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Dầu nhẹ giàu omega-3, 6.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_rubus_chamaemorus_seed_oil",
+      "name_vi": "Dầu hạt mâm xôi vàng Bắc Âu (cloudberry)",
+      "name_en": "Cloudberry seed oil",
+      "inci_name": "Rubus Chamaemorus Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Rubus Chamaemorus Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Dầu chống oxy hoá, phục hồi. Giàu tocotrienol.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_rubus_fruticosus_seed_oil",
+      "name_vi": "Dầu hạt mâm xôi đen",
+      "name_en": "Blackberry seed oil",
+      "inci_name": "Rubus Fruticosus Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Rubus Fruticosus Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Dầu nhẹ giàu linoleic.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ribes_rubrum_seed_oil",
+      "name_vi": "Dầu hạt lý chua đỏ",
+      "name_en": "Redcurrant seed oil",
+      "inci_name": "Ribes Rubrum Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Ribes Rubrum Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Dầu chứa GLA, omega-3.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_pyrus_malus_seed_oil",
+      "name_vi": "Dầu hạt táo",
+      "name_en": "Apple seed oil",
+      "inci_name": "Pyrus Malus Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Pyrus Malus Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Dầu nhẹ, mùi hạnh nhân, chống lão hoá.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_momordica_charantia_seed_oil",
+      "name_vi": "Dầu hạt mướp đắng",
+      "name_en": "Bitter melon seed oil",
+      "inci_name": "Momordica Charantia Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Momordica Charantia Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Dầu giàu axit eleostearic, dưỡng da.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_carica_papaya_seed_oil",
+      "name_vi": "Dầu hạt đu đủ",
+      "name_en": "Papaya seed oil",
+      "inci_name": "Carica Papaya Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Carica Papaya Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Dầu nhẹ, làm mềm da.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_ficus_carica_seed_oil",
+      "name_vi": "Dầu hạt sung (vả)",
+      "name_en": "Fig seed oil",
+      "inci_name": "Ficus Carica Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Ficus Carica Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Dầu giàu omega-3, chống oxy hoá. Dầu ép hạt, khác lá sung bị cấm.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_passiflora_incarnata_seed_oil",
+      "name_vi": "Dầu hạt lạc tiên",
+      "name_en": "Maypop seed oil",
+      "inci_name": "Passiflora Incarnata Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Passiflora Incarnata Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Dầu nhẹ giàu linoleic.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_actinidia_chinensis_seed_oil",
+      "name_vi": "Dầu hạt kiwi",
+      "name_en": "Kiwi seed oil",
+      "inci_name": "Actinidia Chinensis Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Actinidia Chinensis Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Dầu giàu omega-3 (ALA trên 60%).",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_lycium_barbarum_seed_oil",
+      "name_vi": "Dầu hạt kỷ tử",
+      "name_en": "Goji seed oil",
+      "inci_name": "Lycium Barbarum Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Lycium Barbarum Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Dầu chống oxy hoá, giàu carotenoid.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_aronia_melanocarpa_seed_oil",
+      "name_vi": "Dầu hạt aronia",
+      "name_en": "Aronia seed oil",
+      "inci_name": "Aronia Melanocarpa Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Aronia Melanocarpa Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Dầu nhẹ giàu linoleic.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_sambucus_nigra_seed_oil",
+      "name_vi": "Dầu hạt cơm cháy",
+      "name_en": "Elderberry seed oil",
+      "inci_name": "Sambucus Nigra Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Sambucus Nigra Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Dầu giàu omega-3.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_citrus_paradisi_seed_oil",
+      "name_vi": "Dầu hạt bưởi chùm",
+      "name_en": "Grapefruit seed oil",
+      "inci_name": "Citrus Paradisi Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Citrus Paradisi Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Dầu nhẹ giàu linoleic. Dầu ép hạt, không gây nhạy cảm ánh sáng như tinh dầu vỏ.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_citrus_limon_seed_oil",
+      "name_vi": "Dầu hạt chanh vàng",
+      "name_en": "Lemon seed oil",
+      "inci_name": "Citrus Limon Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Citrus Limon Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Dầu nhẹ, thấm nhanh.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_citrus_aurantium_dulcis_seed_oil",
+      "name_vi": "Dầu hạt cam ngọt",
+      "name_en": "Sweet orange seed oil",
+      "inci_name": "Citrus Aurantium Dulcis Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Citrus Aurantium Dulcis Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Dầu nhẹ giàu linoleic.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_citrus_junos_seed_oil",
+      "name_vi": "Dầu hạt yuzu",
+      "name_en": "Yuzu seed oil",
+      "inci_name": "Citrus Junos Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Citrus Junos Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Dầu dưỡng ẩm, làm dịu.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_nephelium_lappaceum_seed_oil",
+      "name_vi": "Dầu (bơ) hạt chôm chôm",
+      "name_en": "Rambutan seed oil",
+      "inci_name": "Nephelium Lappaceum Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Nephelium Lappaceum Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 2.0,
+        "max": 15.0
+      },
+      "allergens": [],
+      "notes": "Chất béo rắn giàu arachidic, oleic. Sệt ở nhiệt độ phòng.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_lunaria_annua_seed_oil",
+      "name_vi": "Dầu hạt cây trăng bạc (honesty)",
+      "name_en": "Honesty seed oil",
+      "inci_name": "Lunaria Annua Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Lunaria Annua Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Dầu giàu axit nervonic, erucic, bền oxy hoá.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_silybum_marianum_seed_oil",
+      "name_vi": "Dầu hạt cúc gai",
+      "name_en": "Milk thistle seed oil",
+      "inci_name": "Silybum Marianum Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Silybum Marianum Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [
+        "asteraceae"
+      ],
+      "notes": "Dầu nhẹ, chống oxy hoá. Họ Cúc.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_coffea_robusta_seed_oil",
+      "name_vi": "Dầu hạt cà phê robusta",
+      "name_en": "Robusta coffee seed oil",
+      "inci_name": "Coffea Robusta Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Coffea Robusta Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [],
+      "notes": "Dầu chống oxy hoá, chăm sóc vùng mắt. Ép từ hạt xanh.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_carya_illinoinensis_seed_oil",
+      "name_vi": "Dầu hạt hồ đào pecan",
+      "name_en": "Pecan oil",
+      "inci_name": "Carya Illinoinensis Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Carya Illinoinensis Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [
+        "tree_nut"
+      ],
+      "notes": "Dầu dưỡng ẩm, làm mềm. Hạt cây.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_pinus_koraiensis_seed_oil",
+      "name_vi": "Dầu hạt thông Hàn",
+      "name_en": "Korean pine nut oil",
+      "inci_name": "Pinus Koraiensis Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Pinus Koraiensis Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [
+        "tree_nut"
+      ],
+      "notes": "Dầu chứa axit pinolenic. Hạt cây.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_pinus_sibirica_seed_oil",
+      "name_vi": "Dầu hạt thông Siberia",
+      "name_en": "Siberian pine nut oil",
+      "inci_name": "Pinus Sibirica Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Pinus Sibirica Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [
+        "tree_nut"
+      ],
+      "notes": "Dầu giàu axit pinolenic, tocopherol. Hạt cây.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
+    },
+    {
+      "id": "ing_castanea_sativa_seed_oil",
+      "name_vi": "Dầu hạt dẻ châu Âu",
+      "name_en": "Sweet chestnut oil",
+      "inci_name": "Castanea Sativa Seed Oil",
+      "is_blend": false,
+      "inci_components": [
+        "Castanea Sativa Seed Oil"
+      ],
+      "functions": [
+        "emollient"
+      ],
+      "phase_hint": "oil",
+      "typical_use_pct": {
+        "min": 1.0,
+        "max": 20.0
+      },
+      "allergens": [
+        "tree_nut"
+      ],
+      "notes": "Dầu dưỡng ẩm nhẹ. Hạt cây.",
+      "source_ids": [
+        "src_cosing"
+      ],
+      "status": "approved",
+      "origin": "plant",
+      "is_vegan": true
     }
   ],
   "regulatory_limits": [
@@ -125296,6 +126447,57 @@
       "severity": "info",
       "category": "usage",
       "text_vi": "Sanshool gây cảm giác tê, ran như kiến bò; thử trước trên vùng da nhỏ, tránh mắt và niêm mạc.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_acer_saccharum_sap",
+      "scope": "ingredient",
+      "target_id": "ing_acer_saccharum_sap",
+      "severity": "warning",
+      "category": "preservation",
+      "text_vi": "Nhựa cây phong giàu đường nên lên men, nhiễm vi sinh rất nhanh: dùng loại đã tiệt trùng, có chất bảo quản, và bảo quản lạnh.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_laurus_nobilis_leaf_water",
+      "scope": "ingredient",
+      "target_id": "ing_laurus_nobilis_leaf_water",
+      "severity": "info",
+      "category": "allergy",
+      "text_vi": "Nguyệt quế là chất gây mẫn cảm đã biết (tinh dầu bị IFRA giới hạn); nước cất ít hoạt chất hơn nhưng vẫn nên thử trên da nhạy cảm.",
+      "source_ids": [
+        "src_opencosmetic_editorial"
+      ],
+      "status": "pending_review",
+      "created_by": "usr_editorial",
+      "created_at": "2026-12-11T00:00:00Z",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": null
+    },
+    {
+      "id": "wrn_i_lunaria_annua_seed_oil",
+      "scope": "ingredient",
+      "target_id": "ing_lunaria_annua_seed_oil",
+      "severity": "info",
+      "category": "usage",
+      "text_vi": "Dầu hạt trăng bạc giàu axit erucic: dùng ngoài da an toàn, không dùng làm thực phẩm.",
       "source_ids": [
         "src_opencosmetic_editorial"
       ],

@@ -6,7 +6,7 @@
 - `tools/build_seed.py`: sinh lại JSON/CSV và kiểm tra tổng 100%, chất bảo quản, pH, giới hạn pháp lý.
   Chạy: `python3 tools/build_seed.py <thư-mục-đầu-ra> schema/` (cần `pip install jsonschema`)
 
-Trạng thái (v2.64.0): 8 công thức, 3733 nguyên liệu, 693 cảnh báo, 15 tag; giới hạn pháp lý EU, ASEAN và Hàn Quốc. Có JSON Schema trong `schema/`. Tất cả công thức và cảnh báo đang ở trạng thái `pending_review`, chờ quản trị viên duyệt.
+Trạng thái (v2.65.0): 8 công thức, 3776 nguyên liệu, 696 cảnh báo, 15 tag; giới hạn pháp lý EU, ASEAN và Hàn Quốc. Có JSON Schema trong `schema/`. Tất cả công thức và cảnh báo đang ở trạng thái `pending_review`, chờ quản trị viên duyệt.
 Giấy phép dữ liệu đề xuất: CC BY-SA 4.0.
 
 `catalog/inci_catalog.csv`: danh mục 1000 tên INCI xuất hiện nhiều nhất trên nhãn mỹ phẩm (cùng dữ liệu với bảng `inci_catalog`).

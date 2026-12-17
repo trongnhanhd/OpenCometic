@@ -12063,5 +12063,56 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_acer_saccharum_sap",
+    "scope": "ingredient",
+    "target_id": "ing_acer_saccharum_sap",
+    "severity": "warning",
+    "category": "preservation",
+    "text_vi": "Nhựa cây phong giàu đường nên lên men, nhiễm vi sinh rất nhanh: dùng loại đã tiệt trùng, có chất bảo quản, và bảo quản lạnh.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_laurus_nobilis_leaf_water",
+    "scope": "ingredient",
+    "target_id": "ing_laurus_nobilis_leaf_water",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "Nguyệt quế là chất gây mẫn cảm đã biết (tinh dầu bị IFRA giới hạn); nước cất ít hoạt chất hơn nhưng vẫn nên thử trên da nhạy cảm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_lunaria_annua_seed_oil",
+    "scope": "ingredient",
+    "target_id": "ing_lunaria_annua_seed_oil",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Dầu hạt trăng bạc giàu axit erucic: dùng ngoài da an toàn, không dùng làm thực phẩm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
