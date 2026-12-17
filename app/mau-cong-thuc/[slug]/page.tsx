@@ -6,7 +6,7 @@ import PrintButton from '@/app/recipes/[slug]/print/PrintButton'
 import { getViewer } from '@/lib/supabase/server'
 import { fmtPct } from '@/lib/analyze'
 import { SAMPLES } from '@/lib/stability'
-import { labParam, starterRows, templateBySlug } from '@/lib/formula-templates'
+import { labParam, starterRows, templateBySlug, TEMPLATE_CATEGORIES } from '@/lib/formula-templates'
 
 export const dynamic = 'force-dynamic'
 type Props = { params: Promise<{ slug: string }> }
@@ -47,7 +47,8 @@ export default async function TemplatePage({ params }: Props) {
     <>
       <nav className="crumbs small no-print" aria-label="Đường dẫn">
         <Link href="/my">Xưởng của tôi</Link><span aria-hidden="true">/</span>
-        <Link href="/mau-cong-thuc">Mẫu hồ sơ công thức</Link><span aria-hidden="true">/</span><span>{t.name}</span>
+        <Link href="/mau-cong-thuc">Mẫu hồ sơ công thức</Link><span aria-hidden="true">/</span>
+        <Link href={`/mau-cong-thuc#${t.category}`}>{TEMPLATE_CATEGORIES[t.category].label}</Link><span aria-hidden="true">/</span><span>{t.name}</span>
       </nav>
       <header className="page-head">
         <span className="chip doc-eyebrow"><Icon name="inventory_2" /> Mẫu hồ sơ công thức</span>

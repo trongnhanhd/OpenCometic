@@ -31,6 +31,8 @@ export type FormulaTemplate = {
   name: string
   /** nhóm hiển thị */
   group: 'skin' | 'body' | 'clean' | 'hair' | 'creative' | 'special'
+  /** loại sản phẩm theo chức năng, dùng để xếp danh sách mẫu */
+  category: TemplateCategory
   /** ý tưởng sản phẩm mới: vì sao làm, nhu cầu nào chưa có sản phẩm đáp ứng */
   idea?: string
   productType: 'leave_on' | 'rinse_off'
@@ -62,6 +64,22 @@ export type FormulaTemplate = {
   /** công thức khởi điểm để mở trong phòng pha chế; nước (ing_aqua) lấy phần còn lại */
   starter: { id: string; pct: number }[]
 }
+
+/** Loại sản phẩm theo chức năng, theo thứ tự hiển thị trên trang danh sách */
+export const TEMPLATE_CATEGORIES = {
+  'duong-mat': { label: 'Dưỡng da mặt', hint: 'Kem, gel, serum, toner, mặt nạ, xịt dưỡng.' },
+  'lam-sach': { label: 'Làm sạch, tẩy trang', hint: 'Sữa rửa mặt, tẩy trang, sữa tắm, gel rửa tay.' },
+  'trang-diem-nen': { label: 'Trang điểm nền', hint: 'Kem nền, phấn nền, phấn phủ, che khuyết điểm, má hồng, tạo khối.' },
+  'trang-diem-mat': { label: 'Trang điểm mắt, mi, mày', hint: 'Mascara, phấn mắt, chân mày, gel chải mi.' },
+  'moi': { label: 'Son môi, dưỡng môi', hint: 'Son dưỡng, son màu, son bóng, son tint, mặt nạ môi.' },
+  'toc': { label: 'Tóc, da đầu, râu', hint: 'Dầu gội, dầu xả, dưỡng tóc, tạo kiểu, da đầu, râu.' },
+  'duong-the': { label: 'Dưỡng thể, tay, chân', hint: 'Sữa dưỡng thể, kem tay, kem chân, tẩy da chết cơ thể.' },
+  'bao-ve': { label: 'Bảo vệ, làm dịu da, cạo và khử mùi', hint: 'Chống nắng, sau nắng, chống ma sát, chống hăm, côn trùng đốt, cạo râu, wax, khử mùi.' },
+  'massage': { label: 'Dầu massage', hint: 'Dầu, kem, gel, thỏi massage cơ thể, mặt, da đầu.' },
+  'khac': { label: 'Hương thơm, móng, vùng kín và khác', hint: 'Sáp thơm, dưỡng móng, vùng kín, trẻ nhỏ, chiết lẻ.' },
+  'thu-thuat': { label: 'Thủ thuật, sơ cứu tự làm', hint: 'Chỉ có cảnh báo: việc nên để cơ sở y tế, người có chuyên môn làm.' },
+} as const
+export type TemplateCategory = keyof typeof TEMPLATE_CATEGORIES
 
 export const TEMPLATE_GROUPS: Record<FormulaTemplate['group'], string> = {
   skin: 'Chăm sóc da mặt',
@@ -107,7 +125,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-duong-am',
     name: 'Kem dưỡng ẩm (nhũ tương dầu trong nước)',
-    group: 'skin', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'skin', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Trung bình',
     summary: 'Kem mặt nhẹ, thấm nhanh, hợp khí hậu nóng ẩm. Nền cho hầu hết kem dưỡng có hoạt chất.',
     climate: [HOT_HUMID, 'Giữ tổng dầu 10–18 % cho da dầu, hỗn hợp; da khô hoặc phòng máy lạnh cả ngày có thể lên 20–25 %.', SEASON],
     usage: ['Lưu trên da mặt, sáng và tối, sau toner/serum.', 'Lấy bằng tay nhiều lần mỗi ngày: nguy cơ nhiễm khuẩn cao, cần hệ bảo quản phổ rộng.', 'Thường dùng dưới kem chống nắng: tránh quá nhờn gây vón.'],
@@ -143,7 +161,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-duong-am',
     name: 'Gel dưỡng ẩm (gốc nước, không dầu)',
-    group: 'skin', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'skin', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Dễ',
     summary: 'Gel trong, mát, không bết. Hợp da dầu, mùa hè, hoặc làm lớp dưỡng ẩm dưới kem.',
     climate: [HOT_HUMID, 'Không dầu nên hợp nhất với trời nóng; trời hanh khô (miền Bắc mùa đông) nên phủ thêm kem.'],
     usage: ['Lưu trên da, có thể dùng nhiều lần mỗi ngày.', 'Hay để tủ lạnh cho mát: vẫn phải có chất bảo quản.'],
@@ -176,7 +194,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'serum-goc-nuoc',
     name: 'Serum hoạt chất gốc nước',
-    group: 'skin', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'skin', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Trung bình',
     summary: 'Serum lỏng tập trung một nhóm hoạt chất (niacinamide, rau má, HA). Dùng trước kem.',
     climate: [HOT_HUMID, 'Hoạt chất dễ oxy hoá (vitamin C, chiết xuất) nhanh hỏng hơn ở 35 °C: dùng chai tối, mẻ nhỏ.'],
     usage: ['Vài giọt, lưu trên da, sáng hoặc tối.', 'Hay dùng cùng sản phẩm khác: tránh trùng hoạt chất mạnh (AHA, retinoid, vitamin C cùng lúc).'],
@@ -210,7 +228,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'nuoc-can-bang',
     name: 'Nước cân bằng (toner)',
-    group: 'skin', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'skin', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Dễ',
     summary: 'Lỏng như nước, cấp ẩm nhẹ sau rửa mặt. Mẫu dễ nhất cho người mới.',
     climate: [HOT_HUMID, 'Toner rất loãng, gần như toàn nước: môi trường lý tưởng cho vi sinh nếu bảo quản yếu.'],
     usage: ['Lưu trên da, dùng bông hoặc vỗ tay, 1–2 lần mỗi ngày.', 'Bông và tay chạm miệng chai nhiều lần.'],
@@ -237,7 +255,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-duong-da',
     name: 'Dầu dưỡng da (khan, trộn nguội)',
-    group: 'skin', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'skin', category: 'duong-mat', productType: 'leave_on', water: false, level: 'Dễ',
     summary: 'Hỗn hợp dầu thực vật, không nước nên không cần chất bảo quản. Lo chính là dầu bị ôi.',
     climate: ['Nóng làm dầu nhiều axit béo không no (tầm xuân, hướng dương) ôi nhanh: thêm vitamin E, chai tối, mẻ nhỏ.', 'Không cần chất bảo quản nếu giữ khô.'],
     usage: ['Vài giọt buổi tối, hoặc trộn vào kem.', 'Dùng tay khô; không để nước vào chai.'],
@@ -262,7 +280,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-duong-moi',
     name: 'Son dưỡng môi (sáp, nấu chảy)',
-    group: 'body', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'body', category: 'moi', productType: 'leave_on', water: false, level: 'Dễ',
     summary: 'Thỏi sáp và dầu, không nước. Vấn đề chính ở Việt Nam là chảy mềm khi trời nóng.',
     climate: ['Để trong túi, xe máy dễ lên 40–50 °C: tăng sáp (candelilla cứng hơn sáp ong) hoặc bơ ca cao.', 'Mùa lạnh khô: tăng dầu để thỏi mềm, dễ tán.'],
     usage: ['Bôi lên môi nhiều lần mỗi ngày; một phần bị nuốt.', 'Chỉ dùng nguyên liệu an toàn khi ăn phải lượng nhỏ.'],
@@ -289,7 +307,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sua-duong-the',
     name: 'Sữa dưỡng thể (lotion lỏng)',
-    group: 'body', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'body', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     summary: 'Nhũ tương lỏng, ít dầu, thấm nhanh để không dính áo trong thời tiết nóng.',
     climate: [HOT_HUMID, 'Dùng nhiều sau tắm trong phòng tắm ẩm: chai bơm, đậy kín.'],
     usage: ['Bôi lượng lớn lên toàn thân, ngày 1–2 lần.', 'Diện tích lớn: hạn chế hương liệu, tinh dầu vì tổng lượng hấp thu cao.'],
@@ -317,7 +335,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sua-rua-mat',
     name: 'Sữa rửa mặt dạng gel dịu nhẹ',
-    group: 'clean', productType: 'rinse_off', water: true, level: 'Trung bình',
+    group: 'clean', category: 'lam-sach', productType: 'rinse_off', water: true, level: 'Trung bình',
     summary: 'Gel làm sạch bằng chất hoạt động bề mặt dịu (glucoside, betaine), ít khô căng.',
     climate: [HOT_HUMID, 'Để trong phòng tắm: nước bắn vào miệng chai làm loãng chất bảo quản.'],
     usage: ['Rửa trôi sau 30–60 giây, 1–2 lần mỗi ngày.', 'Có thể dính vào mắt: tránh chất kích ứng mạnh.'],
@@ -345,7 +363,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-goi',
     name: 'Dầu gội dịu nhẹ',
-    group: 'hair', productType: 'rinse_off', water: true, level: 'Trung bình',
+    group: 'hair', category: 'toc', productType: 'rinse_off', water: true, level: 'Trung bình',
     summary: 'Dầu gội không sulfat, có chất dưỡng cation để tóc không rối.',
     climate: [HOT_HUMID, 'Trời nóng gội hằng ngày: chất làm sạch dịu, tránh làm khô da đầu.'],
     usage: ['Rửa trôi, dùng lượng lớn, gần như hằng ngày.', 'Chai để trong phòng tắm, nước dễ lọt vào.'],
@@ -373,7 +391,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-xa',
     name: 'Dầu xả (nhũ tương cation, rửa trôi)',
-    group: 'hair', productType: 'rinse_off', water: true, level: 'Trung bình',
+    group: 'hair', category: 'toc', productType: 'rinse_off', water: true, level: 'Trung bình',
     summary: 'Kem xả dùng chất nhũ hoá cation (behentrimonium), gỡ rối và làm mềm tóc.',
     climate: [HOT_HUMID],
     usage: ['Thoa lên thân tóc 1–3 phút rồi xả sạch.'],
@@ -400,7 +418,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'mat-na-dat-set',
     name: 'Mặt nạ đất sét dạng bột (pha khi dùng)',
-    group: 'skin', productType: 'rinse_off', water: false, level: 'Dễ',
+    group: 'skin', category: 'duong-mat', productType: 'rinse_off', water: false, level: 'Dễ',
     summary: 'Bột khô, trộn nước ngay khi dùng. Tránh làm sẵn dạng ướt vì rất dễ nhiễm vi sinh.',
     climate: ['Bột hút ẩm trong mùa nồm: hũ kín, gói hút ẩm, thìa khô.'],
     usage: ['Trộn 1 phần bột với 1–2 phần nước, đắp 5–10 phút rồi rửa.', '1–2 lần mỗi tuần.'],
@@ -424,7 +442,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-tay-trang',
     name: 'Dầu tẩy trang (khan, nhũ hoá khi gặp nước)',
-    group: 'clean', productType: 'rinse_off', water: false, level: 'Dễ',
+    group: 'clean', category: 'lam-sach', productType: 'rinse_off', water: false, level: 'Dễ',
     summary: 'Dầu hoà tan kem chống nắng, trang điểm; có chất nhũ hoá để gặp nước thì thành sữa và rửa sạch, không để lại màng dầu.',
     climate: ['Không nước nên không cần chất bảo quản, nhưng chai để trong phòng tắm dễ bị nước lọt vào: dùng vòi bơm, đậy kín.', 'Trời nóng dầu dễ ôi: vitamin E, chai tối màu.'],
     usage: ['Thoa lên mặt khô 30–60 giây, thêm ít nước cho nhũ hoá rồi rửa sạch; sau đó rửa lại bằng sữa rửa mặt.', 'Dùng gần mắt: tránh tinh dầu, hương.'],
@@ -451,7 +469,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'nuoc-tay-trang',
     name: 'Nước tẩy trang (micellar)',
-    group: 'clean', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'clean', category: 'lam-sach', productType: 'leave_on', water: true, level: 'Dễ',
     summary: 'Nước có chất hoạt động bề mặt rất dịu, lau bằng bông. Nhiều người không rửa lại nên tính như sản phẩm lưu trên da.',
     climate: [HOT_HUMID, 'Gần như toàn nước, lại hay đổ ra bông: bảo quản phải đủ mạnh.'],
     usage: ['Thấm bông, lau mặt và mắt, có thể không rửa lại.', 'Dùng vùng mắt: tránh hương, tinh dầu; giới hạn vi sinh vùng mắt chặt hơn.'],
@@ -479,7 +497,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-mat',
     name: 'Kem mắt nhẹ',
-    group: 'skin', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'skin', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Trung bình',
     summary: 'Nhũ tương mỏng nhẹ cho vùng da quanh mắt, ít dầu để không bị kê mắt (hạt milia).',
     climate: [HOT_HUMID, 'Vùng mắt đổ mồ hôi, dễ trôi: giữ dầu thấp, kết cấu mỏng.'],
     usage: ['Lượng bằng hạt gạo, vỗ nhẹ quanh hốc mắt, sáng và tối.', 'Có thể vào mắt: tránh chất gây cay, hương, tinh dầu.'],
@@ -508,7 +526,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'toner-aha',
     name: 'Nước tẩy tế bào chết AHA',
-    group: 'skin', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'skin', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Nâng cao',
     summary: 'Toner axit glycolic nồng độ thấp. Hiệu quả và độ kích ứng phụ thuộc pH, nên bắt buộc có bút đo pH.',
     climate: ['Nắng mạnh quanh năm: AHA làm da nhạy nắng hơn, bắt buộc kem chống nắng ban ngày.', HOT_HUMID],
     usage: ['Lau hoặc vỗ lên da buổi tối, 2–3 lần mỗi tuần lúc đầu.', 'Không dùng cùng retinoid, vitamin C axit trong cùng buổi.'],
@@ -537,7 +555,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'serum-vitamin-c',
     name: 'Serum vitamin C (axit ascorbic)',
-    group: 'skin', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'skin', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Nâng cao',
     summary: 'Axit ascorbic trong nước hỏng rất nhanh (ngả vàng, nâu). Làm mẻ nhỏ dùng trong vài tuần.',
     climate: ['Ở 30–35 °C, serum vitamin C gốc nước có thể ngả màu sau 1–3 tuần: mẻ 10–20 g, giữ tủ lạnh.', HOT_HUMID],
     usage: ['Vài giọt buổi sáng, sau đó kem dưỡng và kem chống nắng.', 'Có thể châm chích lúc đầu do pH thấp.'],
@@ -566,7 +584,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'mat-na-ngu',
     name: 'Mặt nạ ngủ dạng gel',
-    group: 'skin', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'skin', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Dễ',
     summary: 'Lớp gel dày giữ ẩm qua đêm, dùng thay bước kem cuối 2–3 tối mỗi tuần.',
     climate: [HOT_HUMID, 'Phòng máy lạnh ban đêm làm da mất nước: hợp mẫu này.'],
     usage: ['Lớp mỏng sau cùng buổi tối, để qua đêm.', 'Hay lấy bằng tay từ hũ: dùng thìa hoặc chuyển sang tuýp.'],
@@ -593,7 +611,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-tay',
     name: 'Kem tay',
-    group: 'body', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'body', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     summary: 'Kem giàu hơn kem mặt, có urea và dimethicone tạo lớp bảo vệ, thấm nhanh để cầm đồ không trơn.',
     climate: [HOT_HUMID, 'Rửa tay, dùng nước rửa tay khô nhiều lần mỗi ngày: cần lớp bảo vệ bền.'],
     usage: ['Bôi nhiều lần mỗi ngày, sau khi rửa tay.', 'Hay mang theo trong túi, xe: thử lọ nóng 40–45 °C kỹ.'],
@@ -621,7 +639,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'bo-duong-the',
     name: 'Bơ dưỡng thể (khan)',
-    group: 'body', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'body', category: 'duong-the', productType: 'leave_on', water: false, level: 'Dễ',
     summary: 'Bơ thực vật đánh bông, không nước. Ở Việt Nam bơ hạt mỡ chảy từ khoảng 32–35 °C nên phải tính chuyện để mát.',
     climate: ['Phòng không máy lạnh mùa hè dễ trên 32 °C: bơ chảy rồi đông lại thành hạt sạn. Để nơi mát hoặc tăng bơ ca cao.', 'Không cần chất bảo quản nếu giữ khô.'],
     usage: ['Bôi lượng nhỏ lên da ẩm sau tắm, xoa kỹ.', 'Lấy bằng tay ướt từ hũ: nước lọt vào, nên dùng thìa.'],
@@ -648,7 +666,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'tay-da-chet-duong',
     name: 'Tẩy da chết cơ thể bằng đường',
-    group: 'body', productType: 'rinse_off', water: false, level: 'Dễ',
+    group: 'body', category: 'duong-the', productType: 'rinse_off', water: false, level: 'Dễ',
     summary: 'Hạt đường trong dầu, có chất nhũ hoá để dầu trôi khi tắm. Dùng cho thân, không dùng cho mặt.',
     climate: ['Mùa nồm, phòng tắm ẩm: đường hút ẩm, chảy nước, dễ mốc. Hũ kín, thìa khô.'],
     usage: ['Lấy bằng thìa khô, chà nhẹ lên da ướt rồi xả sạch, 1–2 lần mỗi tuần.', 'Dầu làm sàn nhà tắm trơn: cảnh báo trên nhãn.'],
@@ -674,7 +692,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sua-tam',
     name: 'Sữa tắm dịu nhẹ',
-    group: 'clean', productType: 'rinse_off', water: true, level: 'Trung bình',
+    group: 'clean', category: 'lam-sach', productType: 'rinse_off', water: true, level: 'Trung bình',
     summary: 'Gel tắm từ chất làm sạch dịu, ít làm khô da khi tắm nhiều lần mỗi ngày trong mùa nóng.',
     climate: [HOT_HUMID, 'Tắm 2 lần mỗi ngày: chọn chất làm sạch dịu để da không khô căng.'],
     usage: ['Rửa trôi, lượng lớn, toàn thân.', 'Chai ở phòng tắm, hay bị nước vào.'],
@@ -702,7 +720,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-duong-toc',
     name: 'Dầu dưỡng tóc (khan)',
-    group: 'hair', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'hair', category: 'toc', productType: 'leave_on', water: false, level: 'Dễ',
     summary: 'Vài giọt cho ngọn tóc khô xơ, có dimethicone để bóng và không bết.',
     climate: ['Nóng ẩm làm tóc xù: dầu nhẹ, lượng ít.', 'Dầu dễ ôi khi để gần cửa sổ: chai tối màu.'],
     usage: ['1–3 giọt cho ngọn tóc ẩm hoặc khô, không bôi da đầu.'],
@@ -729,7 +747,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-u-toc',
     name: 'Kem ủ tóc (rửa trôi)',
-    group: 'hair', productType: 'rinse_off', water: true, level: 'Trung bình',
+    group: 'hair', category: 'toc', productType: 'rinse_off', water: true, level: 'Trung bình',
     summary: 'Đặc và giàu hơn dầu xả: ủ 5–15 phút cho tóc hư tổn.',
     climate: [HOT_HUMID],
     usage: ['Thoa thân và ngọn tóc, ủ 5–15 phút, xả sạch; 1–2 lần mỗi tuần.'],
@@ -756,7 +774,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-da-mun',
     name: 'Gel dưỡng cho da dầu, mụn',
-    group: 'skin', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'skin', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Dễ',
     summary: 'Gel không dầu với niacinamide, kẽm PCA và nước cây phỉ: giảm nhờn, dịu da mụn, không bít lỗ chân lông.',
     climate: [HOT_HUMID, 'Da tiết dầu nhiều hơn khi nóng: kết cấu gel thấm nhanh, không để lại màng.'],
     usage: ['Lưu trên da sáng, tối; có thể dùng thay kem dưỡng vào mùa hè.', 'Hay chạm tay lên vùng mụn: bảo quản phổ rộng.'],
@@ -783,7 +801,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'serum-bha',
     name: 'Serum BHA (axit salicylic)',
-    group: 'skin', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'skin', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Nâng cao',
     summary: 'Axit salicylic làm sạch lỗ chân lông. Khó tan trong nước nên phải hoà trong glycol trước; giới hạn EU 2 % cho sản phẩm lưu trên da.',
     climate: ['Nắng mạnh: dùng buổi tối, ban ngày bắt buộc kem chống nắng.', HOT_HUMID],
     usage: ['Vài giọt buổi tối, 2–4 lần mỗi tuần lúc đầu, tránh vùng mắt.', 'Không dùng cùng buổi với AHA, retinoid.'],
@@ -811,7 +829,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-phuc-hoi',
     name: 'Kem phục hồi hàng rào da (ceramide)',
-    group: 'skin', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'skin', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Nâng cao',
     summary: 'Ceramide, cholesterol, axit béo theo tỷ lệ gần lớp lipid của da, cho da khô, da sau treatment, da kích ứng.',
     climate: [HOT_HUMID, 'Máy lạnh và nắng làm da mất nước qua biểu bì: kem phục hồi hợp cả da dầu bị mất nước.'],
     usage: ['Lưu trên da tối, hoặc cả ngày khi da đang kích ứng.'],
@@ -841,7 +859,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'xit-khoang',
     name: 'Xịt dưỡng da (face mist)',
-    group: 'skin', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'skin', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Dễ',
     summary: 'Xịt nước hoa hồng có chất giữ ẩm, dùng nhiều lần trong ngày ở phòng máy lạnh hoặc sau nắng.',
     climate: [HOT_HUMID, 'Hay mang theo người, để trong cặp, xe: lọ nóng là điều kiện thử quan trọng.'],
     usage: ['Xịt cách mặt 20–30 cm, nhiều lần mỗi ngày, cả lên lớp trang điểm.'],
@@ -867,7 +885,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-cao-rau',
     name: 'Gel cạo râu (không bọt)',
-    group: 'body', productType: 'rinse_off', water: true, level: 'Dễ',
+    group: 'body', category: 'bao-ve', productType: 'rinse_off', water: true, level: 'Dễ',
     summary: 'Gel trơn trong suốt giúp dao lướt và nhìn rõ đường cạo; dùng được cho cạo lông chân, tay.',
     climate: [HOT_HUMID, 'Để trong phòng tắm: chai nắp kín, tránh nước vào.'],
     usage: ['Thoa lên da ướt, cạo, rửa sạch.', 'Dùng trên da vừa bị dao cạo làm tổn thương nhẹ: không thêm chất kích ứng.'],
@@ -895,7 +913,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'duong-sau-cao-rau',
     name: 'Dưỡng sau cạo râu (không cồn)',
-    group: 'body', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'body', category: 'bao-ve', productType: 'leave_on', water: true, level: 'Trung bình',
     summary: 'Lotion nhẹ làm dịu da sau cạo, thay nước sau cạo nhiều cồn gây rát.',
     climate: [HOT_HUMID],
     usage: ['Thoa lên da vừa cạo, lưu trên da.', 'Da đang có vết xước nhỏ: tránh hương, tinh dầu, cồn.'],
@@ -923,7 +941,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'lan-khu-mui',
     name: 'Lăn khử mùi gốc nước (không nhôm)',
-    group: 'body', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'body', category: 'bao-ve', productType: 'leave_on', water: true, level: 'Trung bình',
     summary: 'Khử mùi bằng kẽm ricinoleat và triethyl citrate; không chặn mồ hôi như sản phẩm chứa muối nhôm.',
     climate: ['Ra mồ hôi nhiều quanh năm: lăn khử mùi chỉ giảm mùi, không làm khô nách.', HOT_HUMID],
     usage: ['Lăn lên nách sạch, khô, 1–2 lần mỗi ngày.', 'Da nách hay bị cạo, nhổ: dễ rát.'],
@@ -951,7 +969,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-bong',
     name: 'Son bóng (lip gloss)',
-    group: 'body', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'body', category: 'moi', productType: 'leave_on', water: false, level: 'Dễ',
     summary: 'Dầu đặc bóng cho môi, ít sáp, đựng tuýp có cọ.',
     climate: ['Trời nóng son loãng, chảy: tăng sáp hoặc dầu đặc (polyisobutene).'],
     usage: ['Thoa lên môi nhiều lần, một phần bị nuốt.'],
@@ -978,7 +996,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-massage',
     name: 'Dầu massage cơ thể',
-    group: 'body', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'body', category: 'massage', productType: 'leave_on', water: false, level: 'Dễ',
     summary: 'Dầu trơn lâu cho massage, có thể thêm tinh dầu nồng độ thấp.',
     climate: ['Dầu dừa ở Việt Nam thường lỏng (đông dưới khoảng 24 °C): mùa lạnh miền Bắc có thể đông trong chai.', 'Chai tối, tránh nắng.'],
     usage: ['Lượng lớn trên diện tích da rộng: tổng tinh dầu thấp (≤ 1–2 %).'],
@@ -1003,7 +1021,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'xit-duong-toc',
     name: 'Xịt dưỡng tóc không xả',
-    group: 'hair', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'hair', category: 'toc', productType: 'leave_on', water: true, level: 'Dễ',
     summary: 'Xịt gỡ rối, giữ ẩm cho tóc sau gội, không bết.',
     climate: [HOT_HUMID, 'Độ ẩm cao làm tóc xù: chất dưỡng cation giúp tóc vào nếp.'],
     usage: ['Xịt lên tóc ẩm sau gội, không xả lại.'],
@@ -1031,7 +1049,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-goi-tri-gau',
     name: 'Dầu gội giảm gàu (piroctone olamine)',
-    group: 'hair', productType: 'rinse_off', water: true, level: 'Trung bình',
+    group: 'hair', category: 'toc', productType: 'rinse_off', water: true, level: 'Trung bình',
     summary: 'Dầu gội dịu có piroctone olamine chống nấm gây gàu. Piroctone olamine được phép tới 1 % trong sản phẩm rửa trôi (EU).',
     climate: [HOT_HUMID, 'Mồ hôi, bã nhờn da đầu nhiều khi nóng: gàu do nấm Malassezia dễ bùng.'],
     usage: ['Gội, để bọt trên da đầu 2–3 phút rồi xả; 2–3 lần mỗi tuần.'],
@@ -1059,7 +1077,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'thoi-duong-di-xe-may',
     name: 'Thỏi dưỡng chắn gió bụi cho người đi xe máy',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'bao-ve', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Người đi xe máy hằng ngày bị gió, bụi, nắng làm khô rát gò má, môi, mu bàn tay. Một thỏi sáp nhỏ bỏ cốp xe, thoa lên vùng hở trước khi chạy, không cần tay sạch như hũ kem.',
     summary: 'Thỏi sáp khan, mềm, có squalane và ceramide, tạo lớp màng mỏng trên vùng da hở. Không phải kem chống nắng.',
     climate: ['Cốp xe giữa trưa có thể lên 50–60 °C: tăng sáp candelilla, thử lọ 45 °C kỹ; ghi "không để trong cốp lúc nắng gắt" nếu không đạt.', 'Bụi đường bám vào màng dầu: lớp mỏng, rửa mặt kỹ khi về.'],
@@ -1089,7 +1107,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'tonic-da-dau-mu-bao-hiem',
     name: 'Tonic da đầu cho người đội mũ bảo hiểm',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'toc', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Đội mũ bảo hiểm nhiều giờ trong nắng làm da đầu bí, ngứa, có mùi, gàu bùng lên giữa hai lần gội. Một tonic xịt thẳng lên da đầu lúc tháo mũ: mát, giảm ngứa và nấm gàu mà không cần gội.',
     summary: 'Dung dịch xịt da đầu không xả: menthol làm mát, kẽm PCA giảm nhờn, piroctone olamine liều thấp chống nấm gàu.',
     climate: [HOT_HUMID, 'Mồ hôi trong mũ kín tạo môi trường ấm ẩm cho nấm Malassezia.'],
@@ -1118,7 +1136,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-diu-sau-muoi-dot',
     name: 'Gel làm dịu da sau muỗi đốt',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'creative', category: 'bao-ve', productType: 'leave_on', water: true, level: 'Dễ',
     idea: 'Muỗi đốt quanh năm ở Việt Nam; người lớn hay gãi đến trầy. Một gel mát nhỏ bôi lên nốt đốt để đỡ ngứa, đỡ gãi. Là mỹ phẩm làm dịu da, không phải thuốc, không chống muỗi.',
     summary: 'Gel lô hội có menthol liều thấp làm mát, panthenol và allantoin làm dịu. Tuýp nhỏ mang theo.',
     climate: [HOT_HUMID, 'Mùa mưa nhiều muỗi; để tủ lạnh dùng càng mát.'],
@@ -1147,7 +1165,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'serum-hai-lop',
     name: 'Serum hai lớp dầu–nước (lắc trước khi dùng)',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Một chai thay cả serum và dầu dưỡng: lớp nước mang hoạt chất tan nước, lớp dầu mang squalane. Không cần chất nhũ hoá, ít thành phần, tỷ lệ dầu chỉnh được theo mùa (mùa hè ít dầu, mùa đông nhiều dầu).',
     summary: 'Hai lớp tách rõ trong chai trong, lắc thành giọt li ti khi dùng. Hợp người muốn công thức tối giản.',
     climate: [HOT_HUMID, 'Mùa hè: lớp dầu 15–20 %; mùa đông miền Bắc: 25–35 %.'],
@@ -1175,7 +1193,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-chong-ham',
     name: 'Phấn thực vật chống hăm, chống dính da',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'bao-ve', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Nóng ẩm làm nách, bẹn, đùi, dưới ngực luôn ẩm và cọ xát gây hăm. Phấn rôm cũ thường dùng talc; mẫu này dùng tinh bột và đất sét, kèm kẽm oxit tạo lớp bảo vệ.',
     summary: 'Bột khô, rắc hoặc dặm bằng bông phấn lên vùng da gấp. Không dùng cho trẻ nhỏ.',
     climate: ['Độ ẩm cao làm bột vón: hũ kín, gói hút ẩm.', 'Mùa hè ra mồ hôi nhiều: dặm lại sau khi lau khô.'],
@@ -1200,7 +1218,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sap-chong-ma-sat',
     name: 'Sáp chống ma sát dạng thỏi',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'bao-ve', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Mặc váy, quần soóc trời nóng, đi bộ nhiều, chạy bộ: đùi trong và gót chân cọ rát. Một thỏi sáp trơn có silicone tạo lớp trượt, bôi trước khi ra đường, không dính như kem.',
     summary: 'Thỏi sáp khan, trơn, ít nhờn, có bột giảm bóng.',
     climate: ['Trời nóng làm thỏi mềm: dùng candelilla, thử lọ 45 °C.', 'Mồ hôi làm lớp sáp trôi dần: bôi lại sau vài giờ.'],
@@ -1230,7 +1248,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-got-chan-urea',
     name: 'Kem gót chân nứt cho người đi dép cả ngày',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Đi dép lê, dép tông cả ngày, chân tiếp xúc bụi và nước mưa làm gót dày sừng, nứt. Kem urea 10 % đậm đặc bôi buổi tối kèm tất mỏng.',
     summary: 'Kem đặc có urea 10 % làm mềm lớp sừng, kèm dầu và dimethicone khoá ẩm.',
     climate: [HOT_HUMID, 'Mùa mưa chân ướt lâu, mùa khô nứt nhiều: dùng quanh năm.'],
@@ -1259,7 +1277,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'bot-rua-mat-gao',
     name: 'Bột rửa mặt gạo – yến mạch (pha nước khi dùng)',
-    group: 'creative', productType: 'rinse_off', water: false, level: 'Dễ',
+    group: 'creative', category: 'lam-sach', productType: 'rinse_off', water: false, level: 'Dễ',
     idea: 'Gạo là nguyên liệu quen của người Việt. Làm dạng bột khô thay vì sữa rửa mặt nước: không cần chất bảo quản, nhẹ để mang đi du lịch, chỉnh độ đặc mỗi lần pha.',
     summary: 'Bột chất làm sạch dạng rắn (SCI) với bột gạo, yến mạch, kaolin; thêm vài giọt nước trong lòng bàn tay thành bọt kem.',
     climate: ['Bột hút ẩm mùa nồm: hũ kín, thìa khô.'],
@@ -1284,7 +1302,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-diu-da-khau-trang',
     name: 'Gel dịu da vùng đeo khẩu trang',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'creative', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Dễ',
     idea: 'Đeo khẩu trang khi đi xe, đi làm cả ngày làm vùng mũi, cằm, má bí, nóng, nổi mụn li ti. Một gel rất mỏng bôi trước khi đeo, không để lại dầu bít trong khẩu trang.',
     summary: 'Gel nhẹ với rau má, madecassoside, kẽm PCA, beta-glucan: dịu, giảm nhờn, không dầu.',
     climate: [HOT_HUMID, 'Hơi thở trong khẩu trang làm vùng da ẩm, ấm liên tục.'],
@@ -1313,7 +1331,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'xit-lam-mat-di-nang',
     name: 'Xịt làm mát da cho người làm việc ngoài trời',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'creative', category: 'bao-ve', productType: 'leave_on', water: true, level: 'Dễ',
     idea: 'Thợ xây, shipper, người bán hàng rong làm việc dưới nắng 35–38 °C. Một chai xịt mát lên cổ, gáy, cánh tay giúp dễ chịu tức thì và cấp ẩm cho da đi nắng.',
     summary: 'Xịt lô hội và nước bạc hà, menthol liều rất thấp. Không phải chống nắng, không thay việc uống nước, nghỉ mát.',
     climate: ['Chai để trong túi dưới nắng: thử lọ 45 °C; chai trắng đục.', HOT_HUMID],
@@ -1342,7 +1360,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sap-vuot-toc-chong-am',
     name: 'Sáp vuốt tóc thực vật chịu ẩm',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'toc', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Sáp vuốt tóc gốc nước dễ xẹp khi độ ẩm 80–90 %. Sáp khan từ sáp thực vật và dầu thầu dầu giữ nếp tốt hơn trong không khí ẩm, rửa được bằng dầu gội.',
     summary: 'Pomade khan, giữ nếp vừa, bóng nhẹ, không cồn.',
     climate: ['Độ ẩm cao: sáp khan không hút nước nên giữ nếp lâu hơn.', 'Trời nóng sáp mềm: tăng candelilla.'],
@@ -1370,7 +1388,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-tam-mua-dong',
     name: 'Dầu tắm dưỡng ẩm cho mùa đông miền Bắc',
-    group: 'creative', productType: 'rinse_off', water: false, level: 'Dễ',
+    group: 'creative', category: 'lam-sach', productType: 'rinse_off', water: false, level: 'Dễ',
     idea: 'Mùa đông miền Bắc hanh khô, tắm nước nóng làm da ngứa, bong vảy. Dầu tắm thay sữa tắm: gặp nước thành sữa, làm sạch nhẹ và để lại lớp dầu mỏng sau khi lau.',
     summary: 'Dầu có chất nhũ hoá và chất làm sạch tan dầu; không nước nên không cần chất bảo quản.',
     climate: ['Chỉ hợp mùa đông, nơi lạnh khô; mùa hè miền Nam sẽ thấy nhờn.', 'Chai trong phòng tắm: vòi bơm, tránh nước vào.'],
@@ -1398,7 +1416,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-bao-ve-tay-truoc-viec-uot',
     name: 'Kem bảo vệ tay trước khi làm việc ướt',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'bao-ve', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Thợ làm móng, thợ gội đầu, người bán hàng ăn, người rửa bát thuê ngâm tay trong nước, xà phòng cả ngày. Kem dưỡng thường bôi sau khi tay đã hỏng; mẫu này bôi trước ca làm để tạo lớp chắn nước, như "găng tay mỏng".',
     summary: 'Kem nhẹ, nhiều dimethicone và glycerin, thấm nhanh để cầm đồ không trơn; bôi lại sau mỗi giờ nghỉ.',
     climate: [HOT_HUMID, 'Tay ướt liên tục cộng nóng ẩm dễ nấm kẽ tay: giữ kẽ tay khô sau ca làm.'],
@@ -1427,7 +1445,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'lam-sach-khong-xa-nguoi-nam-lau',
     name: 'Lotion làm sạch không cần xả cho người nằm lâu',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'lam-sach', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Nhiều gia đình chăm người già, người bệnh nằm một chỗ, tắm bằng khăn ướt và xà phòng rồi lau lại nhiều lần làm da khô, dễ loét. Một lotion làm sạch rất dịu, thấm khăn lau rồi để khô, không cần xả.',
     summary: 'Dung dịch nhũ nhẹ: chất làm sạch không ion liều thấp, glycerin, panthenol; lau bằng khăn mềm.',
     climate: [HOT_HUMID, 'Người nằm lâu ra mồ hôi lưng, mông: làm sạch nhẹ nhiều lần trong ngày.'],
@@ -1456,7 +1474,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sap-bao-ve-chan-tay-lam-ruong',
     name: 'Sáp bảo vệ chân tay cho người làm ruộng, lội nước',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'bao-ve', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Người làm ruộng, nuôi trồng thuỷ sản, đi lội nước mùa lũ ngâm chân tay nhiều giờ, da nhăn, nứt, nấm kẽ. Một loại sáp đặc kỵ nước bôi trước khi xuống nước, rẻ, không cần chất bảo quản.',
     summary: 'Sáp khan từ vaselin, sáp ong, kẽm oxit, dimethicone: lớp chắn nước bền hơn kem.',
     climate: ['Ngâm nước đồng, nước lũ: chỉ giảm ngấm nước, không ngăn được vi khuẩn, giun sán.', 'Trời nóng sáp mềm: hũ để bóng râm.'],
@@ -1484,7 +1502,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-duong-dau-gac',
     name: 'Son dưỡng màu cam từ dầu gấc',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Gấc là quả quen thuộc của Việt Nam, dầu gấc giàu beta-caroten tự có màu cam đỏ. Dùng dầu gấc làm son dưỡng có màu nhẹ, không cần chất màu tổng hợp.',
     summary: 'Son dưỡng thỏi với 5 % dầu gấc cho màu cam trong, kèm vitamin E giữ màu.',
     climate: ['Beta-caroten bạc màu dưới nắng và nhiệt: ống son đục, mẻ nhỏ.', 'Trời nóng: tăng sáp candelilla.'],
@@ -1512,7 +1530,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'xit-duong-toc-vo-buoi',
     name: 'Xịt dưỡng tóc vỏ bưởi (bản trung thực)',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'creative', category: 'toc', productType: 'leave_on', water: true, level: 'Dễ',
     idea: 'Xịt bưởi rất phổ biến ở Việt Nam nhưng thường tự nấu, không chất bảo quản, hỏng sau vài ngày, và hay quảng cáo "mọc tóc". Mẫu này giữ mùi bưởi quen thuộc, có bảo quản, dưỡng tóc, và nói rõ chưa có bằng chứng làm mọc tóc.',
     summary: 'Xịt nước có tinh dầu vỏ bưởi liều thấp đã hoà tan, panthenol, chất dưỡng.',
     climate: [HOT_HUMID, 'Nước bưởi tự nấu không bảo quản ở 30 °C hỏng trong 2–3 ngày.'],
@@ -1541,7 +1559,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-rua-tay-nghe-rua-nhieu',
     name: 'Gel rửa tay cho người rửa tay vài chục lần mỗi ngày',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Trung bình',
+    group: 'creative', category: 'lam-sach', productType: 'rinse_off', water: true, level: 'Trung bình',
     idea: 'Điều dưỡng, đầu bếp, người bán đồ ăn, cô nuôi dạy trẻ rửa tay 20–50 lần mỗi ngày bằng xà phòng thường, tay khô nứt. Một gel rửa tay dịu, nhiều chất giữ ẩm, để ở bồn rửa nơi làm việc.',
     summary: 'Gel làm sạch dịu với glucoside, betaine, glycerin cao, chất bổ sung lipid.',
     climate: [HOT_HUMID],
@@ -1570,7 +1588,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'tam-goi-sau-bien-ho-boi',
     name: 'Gel tắm gội sau khi tắm biển, bơi hồ clo',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Trung bình',
+    group: 'creative', category: 'lam-sach', productType: 'rinse_off', water: true, level: 'Trung bình',
     idea: 'Sau tắm biển, bơi hồ, tóc và da đọng muối, clo, ion kim loại làm tóc xơ, ngả màu, da khô. Một chai 2 trong 1 mang theo đi biển, có chất tạo phức giữ ion kim loại và natri thiosulfat trung hoà clo còn sót.',
     summary: 'Gel tắm gội dịu, thêm chất tạo phức và natri thiosulfat, chất dưỡng cation nhẹ.',
     climate: ['Mùa du lịch biển nắng gắt: tóc khô do muối, nắng, clo cùng lúc.', HOT_HUMID],
@@ -1599,7 +1617,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'thoi-tay-trang-du-lich',
     name: 'Thỏi tẩy trang khan cho du lịch',
-    group: 'creative', productType: 'rinse_off', water: false, level: 'Dễ',
+    group: 'creative', category: 'lam-sach', productType: 'rinse_off', water: false, level: 'Dễ',
     idea: 'Dầu tẩy trang dạng lỏng dễ đổ, bị giới hạn khi mang lên máy bay. Ép thành thỏi rắn: vuốt thẳng lên mặt, gặp nước thành sữa, không cần bông.',
     summary: 'Thỏi sáp mềm gồm dầu, chất nhũ hoá tan dầu, sáp tạo hình.',
     climate: ['Trời nóng thỏi mềm: tăng sáp, ống to.', 'Không nước nên không cần chất bảo quản; nắp kín tránh nước.'],
@@ -1629,7 +1647,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-mat-dan-van-phong',
     name: 'Gel mát mắt cho người làm việc với màn hình',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Dân văn phòng nhìn màn hình cả ngày trong phòng máy lạnh, vùng mắt khô, sưng nhẹ buổi sáng. Gel không dầu để tủ lạnh, vỗ quanh hốc mắt cho mát.',
     summary: 'Gel nước dưa leo, caffeine, panthenol; không dầu, không hương.',
     climate: ['Phòng máy lạnh khô: thêm HA.', 'Để tủ lạnh cho cảm giác mát hơn.'],
@@ -1658,7 +1676,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'bot-kho-chan',
     name: 'Bột khô chân cho người đi giày cả ngày',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'bao-ve', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Công nhân, nhân viên bảo vệ, học sinh đi giày kín 8–10 giờ trong trời nóng: chân ướt mồ hôi, có mùi, dễ nấm kẽ. Bột rắc vào kẽ chân và giày giúp khô thoáng.',
     summary: 'Bột tinh bột, kaolin, kẽm oxit, chút tinh dầu tràm trà cho mùi sạch.',
     climate: ['Mùa mưa giày ướt lâu: phơi giày, thay tất, bột chỉ hỗ trợ.'],
@@ -1684,7 +1702,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-than-bung-me-bau',
     name: 'Kem dưỡng vùng bụng cho mẹ bầu (không tinh dầu)',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Nhiều kem "chống rạn" bán cho mẹ bầu có tinh dầu, hương liệu và lời hứa không có cơ sở. Mẫu này chỉ làm đúng việc có thể làm: giữ ẩm, đỡ ngứa da bụng căng, không hương, không tinh dầu, không hoạt chất cần tránh khi mang thai.',
     summary: 'Kem giàu bơ hạt mỡ, dầu hạnh nhân, glycerin, panthenol; không mùi.',
     climate: [HOT_HUMID, 'Bụng bầu ra mồ hôi: kem thấm nhanh, không quá nhờn ban ngày.'],
@@ -1713,7 +1731,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-goi-kho-bot-gao',
     name: 'Dầu gội khô bột gạo cho ngày mưa, ngày ốm',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'toc', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Người ốm nằm lâu, mẹ sau sinh theo lệ kiêng gội, hay ngày nồm gội xong tóc không khô nổi: ai cũng có lúc không gội được. Dầu gội khô bán sẵn thường dạng xịt có khí đẩy và cồn. Mẫu này là bột gạo, tinh bột ngô rắc chân tóc rồi chải ra, không cần nước.',
     summary: 'Bột tinh bột gạo, ngô, sắn và kaolin hút dầu chân tóc; chút tinh dầu oải hương.',
     climate: [HOT_HUMID, 'Mùa nồm: bột hút ẩm, dễ vón; đóng chai kín, để nơi khô.'],
@@ -1738,7 +1756,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'but-dau-duong-vien-mong',
     name: 'Bút dầu dưỡng viền móng cho người rửa tay nhiều',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'khac', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Thợ làm móng, nhân viên y tế, đầu bếp rửa tay và sát khuẩn hàng chục lần một ngày: da quanh móng xước, khóe móng bong da. Kem tay bị rửa trôi ngay. Dầu nhỏ trong bút đầu cọ chỉ chấm vào viền móng, thấm nhanh, không trơn tay khi làm việc.',
     summary: 'Dầu jojoba, dầu trà, squalane, dầu thầu dầu; không hương để không vướng mùi lên khách hay thức ăn.',
     climate: ['Nóng: dầu khô thấm nhanh hợp hơn bơ đặc.', 'Phòng máy lạnh, mùa hanh: chấm 2–3 lần mỗi ngày.'],
@@ -1763,7 +1781,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sap-tram-giu-am-nguoi-lon',
     name: 'Sáp dầu tràm giữ ấm cho người lớn',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'khac', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Dầu tràm là thói quen của nhiều gia đình Việt, nhưng hay bị bôi cho trẻ sơ sinh, đúng nhóm dễ gặp nguy cơ nhất với 1,8-cineol. Mẫu này đưa dầu tràm vào sáp mềm cho người lớn: ít bay hơi, ít cay mắt hơn dầu lỏng, kèm nhãn ghi rõ không dùng cho trẻ nhỏ.',
     summary: 'Sáp ong, bơ hạt mỡ, dầu dừa, dầu hướng dương; tinh dầu tràm 1 %, tinh dầu gừng 0,5 %.',
     climate: ['Miền Bắc mùa đông, đi xe máy sáng sớm: xoa ngực, lưng, lòng bàn chân cho cảm giác ấm.', 'Trên 32 °C sáp mềm: thêm sáp ong 2–3 %.'],
@@ -1788,7 +1806,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-mat-chan-dung-lau',
     name: 'Gel mát chân cho người đứng cả ngày',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Giáo viên, nhân viên bán hàng, công nhân đứng máy đứng 8–10 giờ trong trời nóng: tối về chân nặng, nóng. Kem chân trên thị trường thường dày, dầu. Mẫu này là gel nước tan nhanh, có menthol cho cảm giác mát, xoa từ cổ chân lên bắp chân.',
     summary: 'Gel nước có cây phỉ, chiết xuất hạt dẻ ngựa, menthol 0,3 %, panthenol.',
     climate: [HOT_HUMID, 'Để tủ lạnh 15 phút trước khi xoa cho mát hơn.'],
@@ -1817,7 +1835,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-duong-hat-dieu-mau',
     name: 'Son dưỡng màu cam từ dầu hạt điều màu',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Hạt điều màu là gia vị quen trong bếp miền Nam. Dầu hạt điều màu cho son dưỡng sắc cam đào tự nhiên, không cần bột màu tổng hợp. Mẫu dành cho người muốn môi có chút màu mà vẫn đơn giản như son dưỡng.',
     summary: 'Sáp ong, bơ hạt mỡ, dầu thầu dầu, dầu hướng dương; dầu hạt điều màu 8 % cho màu cam nhẹ.',
     climate: ['Trên 32 °C: thêm sáp ong 2 % để thỏi không mềm.'],
@@ -1843,7 +1861,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-duong-rau-kho-thoang',
     name: 'Dầu dưỡng râu nhẹ cho trời nóng',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'toc', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Dầu dưỡng râu phần lớn làm cho khí hậu lạnh: dầu nặng, mùi gỗ đậm. Ở Việt Nam, đi xe máy giữa trời 35 °C, râu bôi dầu nặng dính bụi và bết. Mẫu này dùng dầu khô thấm nhanh, mùi sả chanh rất nhẹ.',
     summary: 'Jojoba, hemisqualane, dầu trà, dầu MCT; tinh dầu sả chanh 0,2 %.',
     climate: [HOT_HUMID, 'Đi đường nhiều bụi: dùng ít, tối rửa mặt kỹ.'],
@@ -1867,7 +1885,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-goi-bo-ket-diu-nhe',
     name: 'Dầu gội bồ kết dịu nhẹ (bản giữ được lâu)',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Trung bình',
+    group: 'creative', category: 'toc', productType: 'rinse_off', water: true, level: 'Trung bình',
     idea: 'Nước bồ kết nấu ở nhà thơm quen nhưng hỏng sau 1–2 ngày, cay mắt, ít bọt. Mẫu này giữ chiết xuất bồ kết và hương vỏ bưởi, thêm chất làm sạch dịu từ glucoside và chất bảo quản để dùng được vài tháng.',
     summary: 'Coco glucoside, CAPB, chiết xuất bồ kết, polyquaternium-10; hương vỏ bưởi; bảo quản natri benzoat ở pH 5.',
     climate: [HOT_HUMID, SEASON],
@@ -1897,7 +1915,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'mat-na-nghe-khong-o-vang',
     name: 'Mặt nạ bột nghệ không ố vàng',
-    group: 'creative', productType: 'rinse_off', water: false, level: 'Dễ',
+    group: 'creative', category: 'duong-mat', productType: 'rinse_off', water: false, level: 'Dễ',
     idea: 'Đắp nghệ tươi hay tinh bột nghệ là thói quen phổ biến nhưng nhuộm vàng da, khăn, gối; trộn sẵn với mật ong, sữa chua thì hỏng sau vài giờ. Mẫu này dùng tetrahydrocurcumin, dẫn xuất không màu của curcumin, trong nền bột đất sét và gạo khô; mỗi lần chỉ pha một lượng đủ đắp.',
     summary: 'Bột khô: kaolin, bentonite, bột gạo, tinh bột ngô; tetrahydrocurcumin 0,5 %.',
     climate: [SEASON, 'Bột hút ẩm: đậy chặt, dùng thìa khô.'],
@@ -1922,7 +1940,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sua-gel-duong-the-dem-nong',
     name: 'Sữa gel dưỡng thể mát cho đêm nóng',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Nhiều nhà ngủ không máy lạnh, đêm hè 30 °C, cúp điện là mồ hôi ướt lưng. Sữa dưỡng thể thông thường bôi xong càng bí. Mẫu này là sữa gel rất loãng, ít dầu, có menthyl lactat mát nhẹ không cay như menthol, bôi sau tắm tối.',
     summary: 'Nhũ tương loãng 9 % dầu; nha đam, natri PCA, panthenol; menthyl lactat 0,5 %.',
     climate: [HOT_HUMID, 'Đêm oi: dùng lượng mỏng, chủ yếu tay, chân, lưng.'],
@@ -1952,7 +1970,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'nuoc-gao-on-dinh',
     name: 'Nước gạo dưỡng da bản không lên men',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'creative', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Dễ',
     idea: 'Rửa mặt bằng nước vo gạo là mẹo quen, nhưng nước vo để qua đêm chua lên, đầy vi khuẩn, nhiều người nổi mụn mà không biết vì sao. Mẫu này giữ cái hay của gạo bằng chiết xuất gạo đã chuẩn hoá, thêm niacinamide, có chất bảo quản để dùng hằng ngày.',
     summary: 'Nước cân bằng có chiết xuất gạo 3 %, niacinamide 3 %, panthenol, glycerin.',
     climate: [HOT_HUMID, 'Không để chai trong phòng tắm có nắng chiếu.'],
@@ -1980,7 +1998,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-rua-tay-khu-mui-tanh',
     name: 'Gel rửa tay khử mùi tanh cho người làm bếp, bán cá',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Trung bình',
+    group: 'creative', category: 'lam-sach', productType: 'rinse_off', water: true, level: 'Trung bình',
     idea: 'Người bán cá, làm mắm, sơ chế hải sản, đầu bếp quán ăn rửa tay bằng xà phòng thường xong vẫn còn mùi tanh. Mùi tanh cá chủ yếu là các amin có tính kiềm nhẹ, nên một chất làm sạch có pH hơi axit giữ chúng lại trong nước rửa tốt hơn. Mẫu này là gel rửa tay pH 4,5–5 có chút hương sả.',
     summary: 'Decyl glucoside, CAPB, natri cocoyl glutamat ở pH 4,5–5; hương sả chanh; panthenol.',
     climate: [HOT_HUMID, 'Để gần bồn rửa: chai vòi nhấn, không để nước lọt vào chai.'],
@@ -2010,7 +2028,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-duong-da-nguoi-cao-tuoi',
     name: 'Kem dưỡng thân cho ông bà ngứa khô về đêm',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Người cao tuổi da mỏng, ít dầu, mùa đông hay ngứa về đêm, gãi tới trầy. Con cháu thường mua kem có hương thơm hoặc dầu gió bôi cho ông bà. Mẫu này là kem không hương, có ceramide và bột yến mạch, đựng chai bơm to để tay run vẫn lấy được.',
     summary: 'Kem dầu trong nước 22 % pha dầu; ceramide NP, bột yến mạch keo, niacinamide, panthenol; không hương.',
     climate: ['Miền Bắc mùa đông, phòng sưởi, máy lạnh: bôi 2 lần mỗi ngày.', 'Miền Nam: dùng lượng mỏng, buổi tối.'],
@@ -2041,7 +2059,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-bao-ve-vung-ta-nguoi-lon',
     name: 'Sáp kẽm bảo vệ da vùng tã cho người lớn nằm lâu',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'bao-ve', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Kem chống hăm có rất nhiều cho em bé, nhưng người già, người bệnh phải mặc tã cũng bị hăm, đỏ da và người chăm thường dùng tạm kem em bé tuýp nhỏ. Mẫu này là sáp kẽm khan nước, hũ to, đi cùng mẫu Làm sạch không xả cho người nằm lâu.',
     summary: 'Sáp dầu khan nước: vaselin, bơ hạt mỡ, dầu hướng dương, sáp ong; kẽm oxit 15 %.',
     climate: [HOT_HUMID, 'Trời nóng, nằm nhiều: thay tã sớm, để da khô thoáng vài phút trước khi bôi.'],
@@ -2066,7 +2084,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sua-tam-la-ngai-tia-to',
     name: 'Sữa tắm lá ngải, tía tô, gừng cho ngày lạnh',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Trung bình',
+    group: 'creative', category: 'lam-sach', productType: 'rinse_off', water: true, level: 'Trung bình',
     idea: 'Nồi nước lá tắm (ngải cứu, tía tô, gừng, sả) là thói quen ngày lạnh và sau sinh ở nhiều vùng, nhưng nấu mất công và không để được lâu. Mẫu này đưa mùi và cảm giác ấm đó vào sữa tắm dịu, dùng hằng ngày được.',
     summary: 'Sữa tắm glucoside, CAPB; chiết xuất ngải cứu, tía tô, gừng; tinh dầu gừng 0,3 %.',
     climate: ['Miền Bắc mùa đông: tắm nước ấm, lau khô nhanh.', HOT_HUMID],
@@ -2097,7 +2115,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-kiem-dau-bo-tui',
     name: 'Phấn bột gạo kiềm dầu bỏ túi, không talc',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Trưa nắng, mặt bóng dầu sau 2–3 giờ ngoài đường. Phấn phủ bán sẵn phần nhiều có talc, có màu không hợp mọi tông da. Mẫu này là phấn trong suốt từ tinh bột gạo, kaolin và silica, không màu, không hương, dặm lại trên lớp kem chống nắng.',
     summary: 'Bột không màu: tinh bột gạo, kaolin, silica, tinh bột ngô, kẽm stearat bám da.',
     climate: [HOT_HUMID, 'Mùa nồm: bột hút ẩm, đậy kín, để kèm gói hút ẩm.'],
@@ -2122,7 +2140,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'thoi-huong-bac-ha-bo-tui',
     name: 'Thỏi hương bạc hà bỏ túi (không phải dầu gió)',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'khac', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Nhiều người quen xoa dầu gió lên thái dương, cổ tay chỉ vì thích mùi bạc hà mát, không phải vì bệnh. Dầu gió là thuốc, nhiều tinh dầu, dễ đổ, dễ dính mắt. Mẫu này là thỏi sáp nhỏ, menthol và tinh dầu bạc hà ở mức thấp, chỉ để tạo mùi và cảm giác mát.',
     summary: 'Thỏi sáp ong, bơ hạt mỡ, dầu dừa; menthol 1 %, tinh dầu bạc hà 1 %.',
     climate: ['Trên 32 °C: thêm sáp ong 2–3 % để thỏi không mềm trong túi.'],
@@ -2147,7 +2165,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sap-thom-hoa-ngoc-lan-nhai',
     name: 'Sáp thơm hoa ngọc lan, hoa nhài',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'khac', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Nước hoa phần lớn mang mùi hoa phương Tây. Ngọc lan và nhài là hai mùi hoa quen của sân nhà Việt mà ít sản phẩm có. Mẫu này là sáp thơm bỏ túi, hương nhẹ vì giữ tinh dầu thấp để tránh dị ứng, chấm lên cổ tay, sau tai.',
     summary: 'Sáp ong, jojoba, dầu MCT; tinh dầu ngọc lan và chiết xuất hoa nhài 0,5 % mỗi loại.',
     climate: ['Nóng: hương bay nhanh, chấm lại sau vài giờ.', 'Trên 32 °C: thêm sáp ong 2–3 %.'],
@@ -2172,7 +2190,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'tay-da-chet-ca-phe-kho',
     name: 'Tẩy da chết cà phê khô không mốc',
-    group: 'creative', productType: 'rinse_off', water: false, level: 'Dễ',
+    group: 'creative', category: 'duong-the', productType: 'rinse_off', water: false, level: 'Dễ',
     idea: 'Việt Nam uống cà phê mỗi ngày, bã cà phê thành nguyên liệu tẩy da chết tự trộn quen thuộc. Nhưng bã còn ướt trộn dầu dừa mốc sau 2–3 ngày, dầu làm trơn sàn nhà tắm và đọng ở cống. Mẫu này dùng bột cà phê khô, đường, dầu và chất nhũ hoá để dầu trôi theo nước.',
     summary: 'Bột cà phê khô, đường, dầu dừa, dầu hướng dương, dầu hạt cà phê; PEG-7 glyceryl cocoate giúp dầu rửa trôi.',
     climate: [SEASON, 'Không để hũ mở trong phòng tắm: nước vào là mốc.'],
@@ -2197,7 +2215,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-rua-mat-cong-truong',
     name: 'Gel rửa mặt và tay cho người làm công trường',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Trung bình',
+    group: 'creative', category: 'lam-sach', productType: 'rinse_off', water: true, level: 'Trung bình',
     idea: 'Thợ xây, thợ hồ cuối ngày mặt và tay phủ bụi xi măng, thường rửa bằng xà phòng giặt hay nước rửa chén nên da khô nứt. Bụi xi măng có tính kiềm. Mẫu này là gel rửa dịu ở pH hơi axit, dùng được cho cả mặt và tay, kèm hướng dẫn an toàn với xi măng ướt.',
     summary: 'Natri cocoyl glycinat, CAPB, decyl glucoside ở pH 5–5,5; panthenol, allantoin.',
     climate: [HOT_HUMID, 'Để ở lán trại: chai nhựa dày, vòi nhấn, tránh nắng trực tiếp.'],
@@ -2226,7 +2244,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-nha-dam-sau-nang',
     name: 'Gel nha đam sau nắng thay nha đam cắt tươi',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'creative', category: 'bao-ve', productType: 'leave_on', water: true, level: 'Dễ',
     idea: 'Đi biển về đỏ rát, nhiều người cắt lá nha đam ngoài vườn bôi trực tiếp. Nhựa vàng sát vỏ lá (có aloin) gây kích ứng, còn gel tươi hỏng sau vài giờ. Mẫu này dùng nước ép nha đam đã xử lý, thêm panthenol và chút chất làm mát, cất tủ lạnh để dùng cả mùa hè.',
     summary: 'Gel nha đam 50 %, panthenol 2 %, allantoin, menthyl lactat 0,3 %.',
     climate: [HOT_HUMID, 'Cất tủ lạnh, lấy ra bôi cho mát hơn.'],
@@ -2254,7 +2272,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sap-duong-canh-mui-khi-so-mui',
     name: 'Sáp dưỡng cánh mũi cho ngày sổ mũi',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'duong-mat', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Cảm cúm, viêm mũi dị ứng mùa giao mùa: lau mũi hàng chục lần một ngày, cánh mũi và vùng dưới mũi đỏ rát, bong da. Người ta thường bôi dầu gió hay son dưỡng có bạc hà, càng rát thêm. Mẫu này là thỏi sáp mềm không hương, không bạc hà, chỉ để che chở vùng da bị chà xát.',
     summary: 'Thỏi sáp mềm: lanolin, bơ hạt mỡ, squalane, sáp candelilla; không hương, không tinh dầu.',
     climate: ['Giao mùa, mùa đông miền Bắc: hanh khô cộng lau mũi nhiều.', 'Trên 32 °C: thêm sáp 1–2 %.'],
@@ -2279,7 +2297,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-ngu-ngay-cho-nguoi-lam-ca-dem',
     name: 'Kem "ngủ ngày" cho người làm ca đêm',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Công nhân ca đêm, điều dưỡng, bảo vệ, tài xế đường dài đi ngủ lúc trời sáng. Mặt nạ ngủ, kem đêm thường có AHA, retinol: dùng vào ban ngày, nằm cạnh cửa sổ là phơi da đã mỏng đi ra nắng. Mẫu này là kem dưỡng bôi trước giấc ngủ ban ngày, chỉ dùng hoạt chất không làm da nhạy nắng.',
     summary: 'Kem nhẹ có niacinamide, panthenol, ceramide NP, beta-glucan; không AHA, không retinoid.',
     climate: [HOT_HUMID, 'Phòng ngủ ban ngày nóng, không máy lạnh: bôi lớp mỏng.'],
@@ -2310,7 +2328,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-duong-nguoi-nieng-rang',
     name: 'Son dưỡng cho người niềng răng',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Niềng răng làm môi căng ra, khô và nứt khoé miệng, mắc cài cọ vào môi trong. Son dưỡng thường có bạc hà, hương, chất tạo màu, chạm vào chỗ trầy thì rát. Mẫu này là son không hương, nhiều lanolin, mềm để thoa nhiều lần khi đang đeo niềng.',
     summary: 'Son mềm: lanolin, bơ hạt mỡ, dầu thầu dầu, sáp ong; không hương, không bạc hà.',
     climate: ['Phòng máy lạnh, ngủ há miệng: thoa dày trước khi ngủ.'],
@@ -2335,7 +2353,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'nuoc-kho-tay-ra-mo-hoi',
     name: 'Nước khô tay cho người ra mồ hôi tay',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'bao-ve', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Học sinh làm bài thi giấy ướt nhoè, người gõ phím, chơi đàn, cầm vô lăng ướt tay giữa trời nóng. Sản phẩm giảm mồ hôi phần lớn làm cho nách. Mẫu này là nước lau tay có nhôm chlorohydrat, bôi buổi tối khi tay khô để giảm mồ hôi hôm sau.',
     summary: 'Dung dịch nhôm chlorohydrat 10 % trong nước và cồn, có nước cây phỉ; không hương.',
     climate: [HOT_HUMID],
@@ -2365,7 +2383,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'serum-chong-xu-toc-ngay-nom',
     name: 'Serum dầu chống xù tóc ngày nồm',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'toc', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Độ ẩm 90–100 % những ngày nồm miền Bắc hay mưa miền Nam làm tóc hút nước, phồng, xù. Serum dưỡng tóc thường viết cho khí hậu khô, nhiều silicone nặng, bết ngay trong trời nóng. Mẫu này là dầu nhẹ, chút dimethicone, phủ mỏng lên thân tóc để chậm hút ẩm.',
     summary: 'Dầu trà, hemisqualane, squalane, coco caprylate, dimethicone 5 %.',
     climate: [SEASON, 'Nồm ẩm: dùng trên tóc khô; trời khô hanh: dùng trên tóc ẩm.'],
@@ -2389,7 +2407,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sap-duong-chai-tay-tap-ta',
     name: 'Sáp giữ chai tay mềm cho người tập tạ, chơi đàn',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Người tập tạ, leo núi, chơi cầu lông, đánh đàn guitar cần vết chai để tay không phồng, nhưng chai khô cứng thì nứt, rách khi tập. Kem tay thường làm chai mềm nhũn hoặc trơn tay. Mẫu này là sáp dùng buổi tối, giữ chai dẻo, sáng ra không còn trơn.',
     summary: 'Bơ hạt mỡ, lanolin, sáp ong, dầu hướng dương, dầu MCT.',
     climate: ['Hanh khô: chai dễ nứt, bôi mỗi tối.', 'Trên 32 °C: thêm sáp ong 2 %.'],
@@ -2414,7 +2432,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-duong-da-dau-cao-troc',
     name: 'Gel dưỡng da đầu cạo trọc',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'toc', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Nam giới cạo đầu cho mát, nhà sư, người vừa xạ trị xong: da đầu cạo bóng dầu, ngứa khi lông mọc, dễ đỏ sau cạo. Kem dưỡng mặt bôi lên đầu thì bóng nhờn. Mẫu này là gel nước khô nhanh, cho da đầu mờ, dịu.',
     summary: 'Gel nước có nha đam, niacinamide, kẽm PCA, panthenol; không dầu, không hương.',
     climate: [HOT_HUMID, 'Trời nắng: gel không chống nắng, đội mũ rộng vành.'],
@@ -2442,7 +2460,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sua-duong-the-huong-la-dua',
     name: 'Sữa dưỡng thể hương lá dứa',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Lá dứa (lá nếp) là mùi của bánh, xôi, chè trong ký ức nhiều người Việt nhưng gần như không có trong mỹ phẩm. Mẫu này dùng chiết xuất lá dứa và gạo trong sữa dưỡng thể nhẹ, mùi dịu, không thêm hương liệu tổng hợp.',
     summary: 'Sữa dưỡng thể 12 % dầu; chiết xuất lá dứa 3 %, chiết xuất gạo 2 %, glycerin, panthenol.',
     climate: [HOT_HUMID, SEASON],
@@ -2472,7 +2490,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'nuoc-can-bang-hoa-sen',
     name: 'Nước cân bằng hoa sen cho da nhạy cảm',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'creative', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Dễ',
     idea: 'Nước hoa hồng gần như đồng nghĩa với toner, trong khi sen là hoa của Việt Nam và nước cất hoa sen có mùi rất nhẹ. Mẫu này là nước cân bằng không cồn, không tinh dầu, dùng nước cất hoa sen thay phần lớn nước, cho da nhạy cảm vốn dễ kích ứng với hương.',
     summary: 'Nước cất hoa sen 40 %, chiết xuất lá sen, panthenol, allantoin, glycerin; không cồn, không hương.',
     climate: [HOT_HUMID, 'Phòng máy lạnh: dùng thêm buổi trưa.'],
@@ -2500,7 +2518,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'xit-khu-mui-toc-sau-an-lau-nuong',
     name: 'Xịt giảm mùi khói cho tóc sau khi ăn lẩu, đồ nướng',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'toc', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Ăn lẩu, nướng, đứng bếp than xong là tóc và khăn ám mùi khói tới sáng hôm sau, nhất là người không tiện gội tối. Xịt thơm tóc thường chỉ đè thêm mùi nước hoa lên mùi khói. Mẫu này dùng hydroxypropyl cyclodextrin, phân tử hình vòng giữ bớt phân tử mùi, kèm hương vỏ bưởi rất nhẹ.',
     summary: 'Xịt nước có hydroxypropyl cyclodextrin 2 %, cồn 15 %, panthenol; hương vỏ bưởi 0,2 %.',
     climate: [HOT_HUMID],
@@ -2530,7 +2548,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-go-keo-cao-dan',
     name: 'Dầu gỡ cao dán cho người cao tuổi',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'khac', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Nhiều ông bà dán cao giảm đau mỗi ngày. Da người già mỏng, giật miếng cao ra là đỏ, có khi rách da, nhất là người đang uống thuốc chống đông. Mẫu này là dầu lỏng thấm vào mép miếng dán cho keo mềm ra, gỡ nhẹ không kéo da.',
     summary: 'Dầu hướng dương, dầu MCT, coco caprylate, isododecane làm mềm keo; không hương.',
     climate: ['Trời nóng, mồ hôi: keo bám chặt hơn, để dầu thấm lâu hơn 1–2 phút.'],
@@ -2554,7 +2572,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-truot-cao-gio',
     name: 'Dầu trượt dịu khi cạo gió, massage lưng',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'massage', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Cạo gió là thói quen lâu đời ở nhiều gia đình. Người ta hay dùng dầu gió (là thuốc, nhiều tinh dầu, rát) hoặc dầu ăn. Mẫu này không cổ vũ cạo gió, nhưng nếu gia đình vẫn làm thì dùng dầu trượt êm, ít tinh dầu, kèm hướng dẫn để cạo nhẹ tay và biết khi nào phải đi khám thay vì cạo.',
     summary: 'Dầu hướng dương, dầu dừa, dầu MCT; tinh dầu tràm 1 %, gừng 0,5 %.',
     climate: ['Ngày lạnh, mưa: làm trong phòng kín gió, lau khô người sau khi xong.'],
@@ -2579,7 +2597,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-goi-bot-bo-hon',
     name: 'Dầu gội bột bồ hòn pha nước khi dùng',
-    group: 'creative', productType: 'rinse_off', water: false, level: 'Dễ',
+    group: 'creative', category: 'toc', productType: 'rinse_off', water: false, level: 'Dễ',
     idea: 'Quả bồ hòn từng là "xà phòng" của bà, của mẹ. Dầu gội chai vừa nặng, vừa 70–80 % là nước phải thêm chất bảo quản. Mẫu này là bột khô gồm bột bồ hòn và chất làm sạch dạng bột, mang đi xa nhẹ, mỗi lần pha một thìa với nước.',
     summary: 'Bột SCI, bột quả bồ hòn, bột gạo, kaolin, tinh bột ngô; hương vỏ bưởi.',
     climate: [SEASON, 'Bột hút ẩm: đậy kín, không để nước lọt vào hũ.'],
@@ -2605,7 +2623,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sua-tam-goi-vung-nuoc-phen',
     name: 'Sữa tắm gội cho vùng nước phèn, nước cứng',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Trung bình',
+    group: 'creative', category: 'lam-sach', productType: 'rinse_off', water: true, level: 'Trung bình',
     idea: 'Nhiều vùng miền Tây, ven biển, vùng giếng khoan dùng nước phèn, nước cứng: xà phòng khó lên bọt, tóc xơ, da rít, khăn ố vàng. Sản phẩm thường không tính tới chuyện này. Mẫu này thêm chất tạo phức giữ bớt sắt, canxi trong nước để chất làm sạch làm việc dễ hơn, dùng cho cả tóc và thân.',
     summary: 'Decyl glucoside, CAPB, natri cocoyl glutamat; GLDA và natri phytat tạo phức kim loại; polyquaternium-10.',
     climate: [HOT_HUMID, 'Nước giếng có mùi tanh sắt, váng vàng: nên lọc nước trước.'],
@@ -2635,7 +2653,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'lotion-da-ga-canh-tay',
     name: 'Lotion urea cho da gà ở cánh tay, đùi',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Da gà (dày sừng nang lông) ở mặt sau cánh tay, đùi rất phổ biến ở người trẻ, nhiều người chà xát mạnh hoặc mua kem đặc trị đắt tiền. Mẫu này là lotion urea 10 % thoa đều mỗi ngày, mỏng nhẹ cho khí hậu nóng.',
     summary: 'Lotion 16 % pha dầu; urea 10 %, glycerin, panthenol.',
     climate: [HOT_HUMID, 'Mùa hanh khô: da gà rõ hơn, thoa 2 lần mỗi ngày.'],
@@ -2664,7 +2682,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sua-rua-mat-tuoi-day-thi',
     name: 'Sữa rửa mặt đầu tiên cho tuổi dậy thì',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Trung bình',
+    group: 'creative', category: 'lam-sach', productType: 'rinse_off', water: true, level: 'Trung bình',
     idea: 'Học sinh 11–15 tuổi bắt đầu đổ dầu, nổi mụn, rồi bắt chước quy trình 10 bước, tẩy da chết hạt, thậm chí kem trộn trên mạng. Mẫu này là sữa rửa mặt dịu, ít bọt, kèm hướng dẫn đơn giản để bố mẹ và con dùng: rửa mặt, kem chống nắng, đủ.',
     summary: 'Gel rửa amino axit: natri cocoyl glycinat, CAPB, coco glucoside; kẽm PCA, panthenol; không hương.',
     climate: [HOT_HUMID, 'Đi học về mồ hôi, bụi: rửa mặt 2 lần mỗi ngày là đủ.'],
@@ -2693,7 +2711,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'nuoc-ngam-chan-gung-sa',
     name: 'Nước ngâm chân gừng sả đậm đặc',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Dễ',
+    group: 'creative', category: 'duong-the', productType: 'rinse_off', water: true, level: 'Dễ',
     idea: 'Ngâm chân nước gừng, sả, muối buổi tối là thói quen của nhiều người, nhưng giã gừng, đun sả mỗi tối mất công. Mẫu này là nước đậm đặc, mỗi lần chỉ rót một nắp vào chậu nước ấm.',
     summary: 'Dung dịch đậm đặc: chiết xuất gừng, tinh dầu sả chanh và gừng hoà tan bằng polysorbate 20; propanediol.',
     climate: ['Miền Bắc mùa đông: ngâm nước ấm 37–40 °C, 10–15 phút.'],
@@ -2722,7 +2740,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-duong-vung-cao',
     name: 'Kem dưỡng cho vùng cao lạnh, gió (Sa Pa, Hà Giang, Đà Lạt)',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Mỹ phẩm ở Việt Nam gần như đều làm cho đồng bằng nóng ẩm. Ở vùng cao, mùa đông 0–10 °C, gió khô, nắng trên núi mạnh hơn: má nẻ đỏ, môi nứt, tay cước. Mẫu này là kem dày, nhiều lipid, chịu được đông đá, cho người dân và du khách vùng cao.',
     summary: 'Kem 28 % pha dầu: bơ hạt mỡ, dầu hướng dương, squalane, ceramide NP, cholesterol; glycerin 5 %, panthenol.',
     climate: ['Mùa đông vùng cao 0–10 °C, có ngày băng giá: thử lọ đông–rã đông kỹ.', 'Gió khô: bôi trước khi ra ngoài, sau khi rửa mặt.'],
@@ -2752,7 +2770,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-duong-long-may',
     name: 'Dầu dưỡng lông mày có chổi (bản trung thực)',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'trang-diem-mat', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Bôi dầu dừa, dầu thầu dầu "cho mi dài, mày rậm" là mẹo truyền tai rất phổ biến, nhiều người chấm cả vào bờ mi rồi bị nhoè mắt, viêm bờ mi. Mẫu này là dầu chải mày có chổi, chỉ dùng cho lông mày, nói rõ là dưỡng và chải nếp, không làm mọc lông.',
     summary: 'Dầu thầu dầu, jojoba, squalane; không hương, không tinh dầu.',
     climate: ['Nóng: dùng buổi tối, sáng rửa mặt.'],
@@ -2777,7 +2795,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'xit-bha-mun-lung',
     name: 'Xịt BHA cho lưng, ngực hay nổi mụn ngày nóng',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Nâng cao',
     idea: 'Mồ hôi, áo đồng phục bí, ba lô đè: lưng và ngực nổi mụn nhỏ cả mùa hè, mà lưng thì tự bôi không tới. Toner BHA cho mặt đựng chai nhỏ, đổ ra tay thì phí. Mẫu này là xịt có axit salicylic 1,5 %, phun từ xa lên lưng sau tắm.',
     summary: 'Xịt nước–cồn có axit salicylic 1,5 % ở pH 3,5–4,2; glycerin, panthenol.',
     climate: [HOT_HUMID, 'Mùa hè, tập thể thao: tắm và thay áo sớm sau khi ra mồ hôi.'],
@@ -2807,7 +2825,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-rua-tay-tho-sua-xe',
     name: 'Gel rửa tay có hạt cho thợ sửa xe, thay thế rửa bằng xăng',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Nâng cao',
+    group: 'creative', category: 'lam-sach', productType: 'rinse_off', water: true, level: 'Nâng cao',
     idea: 'Thợ sửa xe máy, thợ cơ khí, tài xế tự thay nhớt thường rửa tay bằng xăng hoặc dầu hoả vì xà phòng không sạch nhớt. Xăng làm khô nứt da, ngấm qua da và dễ bắt lửa. Mẫu này là gel có dầu hoà tan nhớt, hạt đá bọt cọ vết bẩn, và chất làm sạch để xả trôi cả dầu lẫn nhớt.',
     summary: 'Gel chất làm sạch có coco caprylate hoà dầu nhớt, bột đá bọt và vỏ óc chó; glycerin, panthenol.',
     climate: [HOT_HUMID, 'Để ở xưởng: chai vòi to, đậy kín, không để gần xăng dầu.'],
@@ -2838,7 +2856,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sua-tam-mat-bac-ha',
     name: 'Sữa tắm mát bạc hà cho ngày 38 °C',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Trung bình',
+    group: 'creative', category: 'lam-sach', productType: 'rinse_off', water: true, level: 'Trung bình',
     idea: 'Mùa nóng miền Bắc, miền Trung có ngày 38–40 °C, nhiều nhà tắm vài lần mỗi ngày. Sữa tắm thông thường nhiều dầu dưỡng, tắm xong vẫn thấy dính. Mẫu này là sữa tắm nhẹ có menthol, tắm xong da mát, không bít.',
     summary: 'Sữa tắm glucoside, CAPB; menthol 0,3 %, tinh dầu bạc hà 0,3 %, nước lá bạc hà.',
     climate: [HOT_HUMID, 'Ngày nắng nóng, gió Lào miền Trung: tắm nước mát, không quá lạnh khi vừa đi nắng về.'],
@@ -2868,7 +2886,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'lotion-sau-thao-bot',
     name: 'Lotion cho da bong vảy sau khi tháo bột, tháo nẹp',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Sau 4–8 tuần bó bột, tay chân tháo ra phủ lớp da chết dày, khô, ngứa, lông dài; nhiều người cạy, kỳ mạnh tới trầy. Gần như không có sản phẩm nào nói về giai đoạn này. Mẫu này là lotion urea nhẹ, kèm hướng dẫn làm bong da từ từ.',
     summary: 'Lotion urea 5 %, glycerin, bột yến mạch keo, panthenol; không hương.',
     climate: [HOT_HUMID],
@@ -2898,7 +2916,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'xit-giu-lop-trang-diem',
     name: 'Xịt giữ lớp trang điểm cho ngày nóng ẩm',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Cô dâu chụp ảnh ngoài trời, người đi đám cưới, nhân viên bán hàng trang điểm từ sáng: 2 giờ sau lớp phấn đã loang vì mồ hôi. Xịt khoá nền bán sẵn phần lớn của nước ngoài, viết cho khí hậu mát. Mẫu này dùng PVP tạo màng mỏng và cồn cho khô nhanh.',
     summary: 'Xịt nước–cồn có PVP 2 % tạo màng, glycerin ít, panthenol.',
     climate: [HOT_HUMID, 'Trời rất ẩm: xịt mỏng 2 lớp, chờ khô giữa hai lớp.'],
@@ -2927,7 +2945,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sua-duong-the-khong-o-ao-lua',
     name: 'Sữa dưỡng thể khô nhanh, không ố áo dài lụa',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Nâng cao',
     idea: 'Mặc áo dài lụa, áo sơ mi lụa đi làm, đi tiệc: bôi sữa dưỡng thể xong thì dầu thấm ra vải thành vệt ố ở cổ, nách, cánh tay. Mẫu này giữ pha dầu thấp, dùng dầu khô nhanh và bột tinh bột hút bề mặt, cho da mềm mà vải không loang.',
     summary: 'Sữa dưỡng 8 % pha dầu nhẹ (hemisqualane, coco caprylate), tinh bột ngô biến tính, glycerin, natri PCA.',
     climate: [HOT_HUMID, 'Đổ mồ hôi nhiều: bôi lớp mỏng, chờ 5 phút mới mặc áo.'],
@@ -2958,7 +2976,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sap-tay-trang-san-khau',
     name: 'Sáp tẩy trang cho lớp phấn sân khấu, cải lương',
-    group: 'creative', productType: 'rinse_off', water: false, level: 'Trung bình',
+    group: 'creative', category: 'lam-sach', productType: 'rinse_off', water: false, level: 'Trung bình',
     idea: 'Nghệ sĩ cải lương, hát bội, múa rối, diễn viên, cô dâu: lớp phấn dày, chì kẻ đậm, son lì, có khi cả màu vẽ mặt, tẩy bằng nước tẩy trang thì phải chà mãi. Mẫu này là sáp tẩy trang nhiều dầu, có chất nhũ hoá để gặp nước là thành sữa, rửa sạch mà không phải kỳ cọ.',
     summary: 'Sáp khan: dầu hướng dương, dầu MCT, sáp ong; PEG-7 glyceryl cocoate và polysorbate 80 giúp nhũ hoá khi rửa.',
     climate: ['Trên 32 °C sáp mềm: thêm sáp ong 2 %; để hộp trong túi đồ diễn, tránh nắng.'],
@@ -2984,7 +3002,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-duong-co-mau-tong-da-viet',
     name: 'Kem dưỡng có màu theo tông da Việt',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: true, level: 'Nâng cao',
     idea: 'Kem nền, kem dưỡng có màu nhập khẩu thường quá trắng hoặc quá hồng so với da ngăm vàng của nhiều người Việt. Mẫu này là kem dưỡng mỏng nhẹ có oxit sắt vàng, đỏ, đen với titan dioxit, chỉnh tỉ lệ để ra tông da của mình.',
     summary: 'Kem 15 % pha dầu; titan dioxit 4 % và oxit sắt làm màu; niacinamide, glycerin.',
     climate: [HOT_HUMID, 'Da dầu, ngày nóng: giảm pha dầu, dặm thêm phấn kiềm dầu.'],
@@ -3015,7 +3033,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-duong-diu-moi-an-cay',
     name: 'Son dưỡng dịu môi cho người ăn cay, ăn chua',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Bún bò, mì cay, ốc, xoài lắc muối ớt: ăn xong môi rát, khoé miệng đỏ. Son dưỡng phổ biến lại có bạc hà, quế, hương trái cây làm rát thêm. Mẫu này là son không hương, có bisabolol từ hoa cúc, dùng sau bữa ăn và trước khi ngủ.',
     summary: 'Son mềm: sáp ong, bơ hạt mỡ, lanolin, dầu thầu dầu; bisabolol 0,5 %.',
     climate: ['Trên 32 °C: thêm sáp ong 2 %.'],
@@ -3040,7 +3058,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-duong-chan-nguoi-tieu-duong',
     name: 'Kem dưỡng bàn chân cho người tiểu đường',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Người tiểu đường hay khô nứt gót, da chân mỏng, cảm giác kém nên vết nứt nhỏ thành vết loét lúc nào không biết. Kem gót chân bán sẵn thường có axit mạnh, hương liệu, hoặc được bôi cả kẽ ngón. Mẫu này là kem urea vừa phải, không hương, đi kèm thói quen soi bàn chân mỗi tối.',
     summary: 'Kem urea 10 %, glycerin, panthenol, ceramide AP; không hương, không axit tẩy.',
     climate: [HOT_HUMID, 'Đi dép quanh năm: gót chân dày, nứt nhanh hơn đi giày.'],
@@ -3070,7 +3088,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'xit-chong-tinh-dien-toc-mua-hanh',
     name: 'Xịt chống tóc bay tĩnh điện mùa hanh',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'creative', category: 'toc', productType: 'leave_on', water: true, level: 'Dễ',
     idea: 'Mùa hanh khô miền Bắc, mặc áo len, đội mũ, ngồi phòng máy sưởi: tóc dựng, bay, dính vào mặt. Sản phẩm tóc ở Việt Nam chủ yếu chống ẩm, ít ai nghĩ tới tĩnh điện. Mẫu này là xịt nước có polyquaternium mang điện dương và glycerin giữ ẩm cho tóc.',
     summary: 'Xịt nước có polyquaternium-7, glycerin, panthenol, protein lụa thuỷ phân.',
     climate: ['Miền Bắc tháng 11–1, độ ẩm có ngày dưới 50 %: dùng mỗi sáng.', 'Mùa nồm không cần dùng.'],
@@ -3098,7 +3116,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'mat-na-dat-set-da-dau',
     name: 'Mặt nạ đất sét cho da đầu đội mũ bảo hiểm',
-    group: 'creative', productType: 'rinse_off', water: false, level: 'Dễ',
+    group: 'creative', category: 'toc', productType: 'rinse_off', water: false, level: 'Dễ',
     idea: 'Da đầu đội mũ bảo hiểm cả ngày ra nhiều dầu, mồ hôi, bụi; gội hằng ngày vẫn thấy bết chân tóc. Mặt nạ đất sét thường chỉ làm cho mặt. Mẫu này là bột đất sét pha nước, đắp lên da đầu 10 phút trước khi gội, 1 lần mỗi tuần.',
     summary: 'Bột kaolin, đất sét rhassoul, bột gạo; chút tinh dầu bạc hà cho mát.',
     climate: [HOT_HUMID, SEASON],
@@ -3124,7 +3142,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-duong-khi-dung-thuoc-tri-mun',
     name: 'Kem dưỡng đi kèm khi đang dùng thuốc trị mụn',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Người đang bôi thuốc trị mụn theo đơn (adapalene, benzoyl peroxide, tretinoin) thường bong, đỏ, rát vài tuần đầu và bỏ thuốc giữa chừng. Họ hay tự mua thêm serum AHA, BHA, vitamin C làm da rát hơn. Mẫu này là kem dưỡng tối giản, không hoạt chất mạnh, chỉ để giữ ẩm cho da chịu được thuốc.',
     summary: 'Kem nhẹ có ceramide NP, cholesterol, glycerin, panthenol; không hương, không axit, không retinoid.',
     climate: [HOT_HUMID, 'Phòng máy lạnh: da bong nhiều hơn, dùng 2 lần mỗi ngày.'],
@@ -3154,7 +3172,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'bot-tay-da-chet-enzyme-du-du',
     name: 'Bột tẩy da chết enzyme đu đủ thay cho đắp đu đủ xanh',
-    group: 'creative', productType: 'rinse_off', water: false, level: 'Trung bình',
+    group: 'creative', category: 'duong-mat', productType: 'rinse_off', water: false, level: 'Trung bình',
     idea: 'Đắp đu đủ xanh, dứa giã cho "da mịn" là mẹo dân gian, nhưng nhựa tươi lúc mạnh lúc yếu, có người rát đỏ, có người không thấy gì. Mẫu này dùng enzyme papain (từ đu đủ) và bromelain (từ dứa) đã chuẩn hoá, trộn trong bột gạo khô; pha nước ấm khi dùng, đắp vài phút.',
     summary: 'Bột: bột gạo, tinh bột ngô, kaolin; papain 0,5 %, bromelain 0,3 %.',
     climate: [SEASON, 'Enzyme mất tác dụng khi ẩm: đậy kín, gói hút ẩm, để nơi mát.'],
@@ -3179,7 +3197,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'xit-lam-moi-toc-xoan',
     name: 'Xịt làm mới tóc xoăn, tóc uốn giữa ngày',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'creative', category: 'toc', productType: 'leave_on', water: true, level: 'Dễ',
     idea: 'Tóc uốn, tóc xoăn tự nhiên sáng đẹp, trưa sau khi đội mũ bảo hiểm thì bẹp, rối. Gội lại thì không tiện. Mẫu này là xịt nước nhẹ có nha đam, glycerin, polyquaternium để làm ẩm lọn xoăn, vò lại là có nếp.',
     summary: 'Xịt nước có nha đam, glycerin, polyquaternium-10, panthenol.',
     climate: [HOT_HUMID, 'Nồm ẩm: giảm glycerin còn 1 % để tóc không phồng.'],
@@ -3206,7 +3224,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sap-chai-long-may',
     name: 'Sáp chải lông mày trong suốt cho ngày nóng',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'trang-diem-mat', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Gel chải mày bán sẵn gốc nước, ra mồ hôi là lông mày rũ. Sáp kẻ mày lại có màu. Mẫu này là thỏi sáp trong suốt trong hộp nhỏ, quẹt chổi lấy sáp rồi chải mày cho dựng nếp, không màu, dùng được với chì kẻ.',
     summary: 'Sáp candelilla, sáp ong, dầu thầu dầu, jojoba; không màu, không hương.',
     climate: [HOT_HUMID, 'Trên 32 °C: tăng candelilla 2 % cho sáp cứng hơn.'],
@@ -3231,7 +3249,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sap-bao-ve-da-nguoi-di-bien',
     name: 'Sáp bảo vệ da cho ngư dân, người đi biển dài ngày',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'bao-ve', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Ngư dân, lính đảo, người làm trên tàu: gió mặn, nắng, nước biển cả ngày, môi nứt, mu bàn tay nứt, gò má bỏng gió. Trên tàu không có chỗ để lọ kem có nước. Mẫu này là thỏi sáp dày không cần bảo quản, bỏ túi áo, dùng cho môi, mu tay, gò má, vành tai.',
     summary: 'Thỏi sáp: vaselin, sáp ong, lanolin, bơ hạt mỡ, dầu hướng dương; kẽm oxit 10 % tạo lớp che.',
     climate: ['Gió mặn, nắng biển: bôi lại sau khi tay ướt, sau mỗi ca.', 'Trên 32 °C: tăng sáp ong 2 %.'],
@@ -3256,7 +3274,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sua-rua-mat-kem-mua-dong',
     name: 'Sữa rửa mặt dạng kem cho mùa đông miền Bắc',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Trung bình',
+    group: 'creative', category: 'lam-sach', productType: 'rinse_off', water: true, level: 'Trung bình',
     idea: 'Gần như mọi sữa rửa mặt ở Việt Nam đều làm cho trời nóng: nhiều bọt, sạch dầu. Tới tháng 12, tháng 1 ở miền Bắc, rửa mặt nước ấm với gel tạo bọt là mặt căng rát, bong vảy quanh mũi. Mẫu này là sữa rửa dạng kem, nhiều dầu, rất ít chất tạo bọt, rửa xong da vẫn mềm.',
     summary: 'Nhũ tương 19 % dầu (dầu hạnh nhân, dầu hướng dương) với 5 % coco glucoside; glycerin, panthenol.',
     climate: ['Miền Bắc tháng 11–3, hanh khô, rửa mặt nước ấm.', 'Mùa nồm, mùa hè: chuyển về sữa rửa mặt dạng gel.'],
@@ -3285,7 +3303,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-duong-da-dang-cai-kem-tron',
     name: 'Kem dưỡng tối giản cho da đang ngưng kem trộn',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Nhiều người dùng kem trộn có corticoid nhiều tháng, ngưng thì mặt đỏ, rát, nổi mụn, nóng bừng, rồi lại quay về kem trộn vì sợ. Ngoài thuốc của bác sĩ, họ cần một loại kem rất ít thành phần để da không bị kích ứng thêm. Mẫu này chỉ có chất giữ ẩm và lipid giống da: không hương, không tinh dầu, không chiết xuất, không hoạt chất.',
     summary: 'Kem 14 % pha dầu: squalane, bơ hạt mỡ, ceramide NP, cholesterol; glycerin, panthenol.',
     climate: [HOT_HUMID, 'Nóng làm da đỏ bừng hơn: ở phòng mát, rửa mặt nước mát.'],
@@ -3315,7 +3333,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'lotion-dau-goi-khuyu-tay-sam',
     name: 'Lotion cho đầu gối, khuỷu tay chai sạm',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Ngồi xổm, quỳ lễ, chống khuỷu tay lên bàn học, bàn làm việc nhiều năm: đầu gối, khuỷu tay, mắt cá dày chai và sạm. Nhiều người chà chanh, kem đánh răng hay tẩy mạnh. Mẫu này là lotion urea và niacinamide, dùng đều mỗi tối, kèm lời nhắc bớt tì đè.',
     summary: 'Lotion urea 5 %, niacinamide 4 %, bơ hạt mỡ, glycerin.',
     climate: [HOT_HUMID, 'Mùa hanh: chai khô, nứt hơn, dùng 2 lần mỗi ngày.'],
@@ -3344,7 +3362,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-goi-diu-me-sau-sinh',
     name: 'Dầu gội dịu cho mẹ sau sinh',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Trung bình',
+    group: 'creative', category: 'toc', productType: 'rinse_off', water: true, level: 'Trung bình',
     idea: 'Sau sinh, nhiều mẹ kiêng gội lâu, rồi 2–4 tháng sau tóc rụng từng nắm và hoảng hốt mua thuốc mọc tóc. Bé nằm sát mẹ nên mẹ cũng ngại mùi nồng. Mẫu này là dầu gội dịu, không hương, có protein thuỷ phân, đi kèm thông tin thật về rụng tóc sau sinh.',
     summary: 'Coco glucoside, CAPB, polyquaternium-10, protein lúa mì thuỷ phân, panthenol; không hương.',
     climate: [HOT_HUMID, 'Gội bằng nước ấm, sấy khô tóc ngay, nhất là mùa đông, mùa nồm.'],
@@ -3373,7 +3391,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-cao-tiem-hot-toc-via-he',
     name: 'Gel cạo cho tiệm hớt tóc vỉa hè (kèm quy tắc vệ sinh)',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Trung bình',
+    group: 'creative', category: 'bao-ve', productType: 'rinse_off', water: true, level: 'Trung bình',
     idea: 'Tiệm hớt tóc vỉa hè, tiệm cắt tóc nam vẫn cạo mặt, cạo gáy bằng chén xà phòng đánh bọt dùng chung và dao lam. Mẫu này là gel cạo trong, đựng chai bơm để mỗi khách lấy riêng, đi kèm quy tắc vệ sinh dụng cụ để tránh lây bệnh qua máu.',
     summary: 'Gel cạo trong: nha đam, glycerin, HEC, polyquaternium-7, natri lauroyl lactylat, panthenol, allantoin.',
     climate: [HOT_HUMID, 'Để trong hộp kín, tránh nắng, bụi đường.'],
@@ -3402,7 +3420,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-vuot-toc-goc-nuoc',
     name: 'Kem vuốt tóc gốc nước, gội một lần là sạch',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'toc', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Học sinh, sinh viên, dân văn phòng nam dùng sáp vuốt tóc gốc dầu, sáp: gội 2–3 lần vẫn còn bết, da đầu bít, nổi mụn chân tóc. Mẫu này là kem vuốt gốc nước, giữ nếp vừa phải trong ngày nóng, gội một lần bằng dầu gội thường là sạch.',
     summary: 'Kem gốc nước: cetearyl alcohol, behentrimonium methosulfat, VP/VA copolymer giữ nếp; glycerin, panthenol.',
     climate: [HOT_HUMID, 'Nồm ẩm: nếp giữ kém hơn sáp, chấp nhận đánh đổi để da đầu thoáng.'],
@@ -3431,7 +3449,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'nuoc-can-bang-la-tia-to',
     name: 'Nước cân bằng lá tía tô cho da dầu',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'creative', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Dễ',
     idea: 'Tía tô là rau thơm quen của bữa cơm Việt, nước lá tía tô cũng hay được dùng để xông, rửa mặt theo kinh nghiệm. Mẫu này đưa chiết xuất lá tía tô vào nước cân bằng không cồn cho da dầu, cùng niacinamide và kẽm PCA ở liều nhẹ.',
     summary: 'Nước cân bằng có chiết xuất lá tía tô 2 %, niacinamide 3 %, kẽm PCA, glycerin.',
     climate: [HOT_HUMID],
@@ -3459,7 +3477,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-diu-da-sau-lay-nhan-mun',
     name: 'Gel dịu da sau khi lấy nhân mụn',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Lấy nhân mụn ở spa, tiệm gội đầu hay tự nặn ở nhà rất phổ biến; xong thường được đắp mặt nạ thảo dược không rõ nguồn, hoặc bôi kem dùng chung. Mẫu này là gel tối giản, đóng tuýp nhỏ dùng riêng, kèm quy tắc để việc lấy nhân bớt hại da.',
     summary: 'Gel nước: chiết xuất rau má, madecassoside, panthenol, allantoin, beta-glucan; không hương, không cồn.',
     climate: [HOT_HUMID, 'Sau khi lấy nhân: tránh nắng, mồ hôi, mũ bảo hiểm bẩn trong 24 giờ.'],
@@ -3488,7 +3506,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-goi-ha-thu-o-trung-thuc',
     name: 'Dầu gội hà thủ ô (bản trung thực)',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Trung bình',
+    group: 'creative', category: 'toc', productType: 'rinse_off', water: true, level: 'Trung bình',
     idea: 'Dầu gội "hà thủ ô đen tóc, mọc tóc" bán rất nhiều, có loại nhuộm sẵn màu đen để người dùng tưởng tóc đen lại. Nhiều người còn nấu hà thủ ô uống. Mẫu này giữ chiết xuất hà thủ ô cho người thích thảo mộc quen, nhưng nói rõ: đây là dầu gội dịu, không làm đen tóc, và hà thủ ô uống có nguy cơ hại gan.',
     summary: 'Coco glucoside, CAPB, polyquaternium-10; chiết xuất hà thủ ô 2 %, panthenol; không thuốc nhuộm.',
     climate: [HOT_HUMID, SEASON],
@@ -3517,7 +3535,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-duong-da-sachi',
     name: 'Dầu dưỡng da mặt từ dầu sachi',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'creative', category: 'duong-mat', productType: 'leave_on', water: false, level: 'Trung bình',
     idea: 'Sachi (Sacha inchi) được trồng nhiều ở Tây Bắc, Tây Nguyên, chủ yếu bán làm hạt rang và dầu ăn. Dầu sachi rất giàu omega-3, nhẹ, thấm nhanh, hợp da dầu hơn dầu dừa, nhưng cũng ôi nhanh. Mẫu này là dầu mặt dùng dầu sachi Việt, kèm cách giữ cho dầu khỏi ôi trong khí hậu nóng.',
     summary: 'Dầu sachi 30 %, jojoba, squalane, dầu MCT; tocopherol 0,6 %.',
     climate: [HOT_HUMID, 'Omega-3 ôi rất nhanh khi nóng: cất tủ lạnh sau khi mở, dùng hết trong 3 tháng.'],
@@ -3541,7 +3559,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-duong-the-huong-tram',
     name: 'Dầu dưỡng thể hương trầm cho người lớn tuổi',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Mùi trầm gắn với nhà thờ họ, bàn thờ, ông bà; nhiều người lớn tuổi thích mùi này hơn mùi nước hoa. Da người già lại khô, bong vảy sau tắm. Mẫu này là dầu dưỡng thể nhẹ có chút tinh dầu trầm, thoa sau tắm.',
     summary: 'Dầu hướng dương, dầu cám gạo, dầu MCT; tinh dầu trầm 0,3 %.',
     climate: ['Mùa đông, mùa hanh: thoa ngay sau tắm khi da còn ẩm.', 'Mùa nóng: thoa ít, chủ yếu tay chân.'],
@@ -3566,7 +3584,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-nuoc-chong-tron-tay',
     name: 'Phấn nước chống trơn tay khi tập xà, leo núi, chơi cầu lông',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'bao-ve', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Trời nóng ẩm, tập xà đơn, leo núi trong nhà, cầm vợt cầu lông là tay ướt trơn. Phấn bột rắc thì bay bụi khắp phòng tập, hít vào khó chịu. Mẫu này là phấn nước: magie cacbonat trong cồn, bôi lên tay, cồn bay hơi để lại lớp phấn mỏng bám chắc, ít bụi.',
     summary: 'Huyền phù magie cacbonat 20 % trong cồn 70 %, PVP làm chất kết dính.',
     climate: [HOT_HUMID, 'Độ ẩm cao: cần bôi lại thường hơn.'],
@@ -3594,7 +3612,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'nuoc-dang-bo-can-mong',
     name: 'Nước đắng bôi móng giúp bỏ thói cắn móng',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'khac', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Cắn móng tay, cắn da quanh móng khi căng thẳng, khi chơi game, khi học bài: móng cụt, da quanh móng rách, sưng. Sản phẩm vị đắng thường dạng sơn móng có dung môi nặng mùi. Mẫu này là dung dịch nước–cồn gần như không mùi, có denatonium benzoat, chất đắng nhất được biết, chỉ cần vài phần triệu.',
     summary: 'Dung dịch nước–cồn có denatonium benzoat 0,003 %, glycerin, panthenol.',
     climate: [HOT_HUMID],
@@ -3622,7 +3640,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-ngu-may-lanh',
     name: 'Kem dưỡng mỏng cho người ngủ máy lạnh cả đêm',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Ở thành phố, ngoài trời 35 °C nhưng ngủ máy lạnh 8 tiếng mỗi đêm: sáng dậy da căng, môi khô, mắt khô. Kem đêm dày thì bí khi điều hoà tắt nửa đêm, kem gel thì không đủ. Mẫu này là kem mỏng nhiều chất giữ ẩm, ít dầu, cho cả hai tình huống.',
     summary: 'Kem 11 % pha dầu; glycerin 5 %, natri PCA, natri hyaluronat, panthenol.',
     climate: ['Phòng máy lạnh 24–26 °C ban đêm, ngoài trời nóng ẩm.', 'Đặt máy 26–28 °C, hướng gió không thổi thẳng vào mặt.'],
@@ -3651,7 +3669,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-tay-bao-bi-nguoi-khiem-thi',
     name: 'Kem tay có bao bì dễ nhận biết cho người khiếm thị',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Người khiếm thị phải phân biệt kem tay, dầu gội, kem đánh răng bằng cách sờ và ngửi; tuýp nào cũng giống nhau, hạn dùng in chữ nhỏ không đọc được. Phần sáng tạo của mẫu này nằm ở bao bì: hình dạng, vạch nổi, chữ nổi, nhãn đọc được bằng điện thoại. Công thức là kem tay không hương, để mùi không lẫn với sản phẩm khác.',
     summary: 'Kem tay không hương 17 % pha dầu, glycerin, panthenol; bao bì có vạch nổi, chữ nổi, mã QR đọc hạn dùng.',
     climate: [HOT_HUMID],
@@ -3681,7 +3699,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-duong-nen-da-co-dia-nguoi-lon',
     name: 'Kem dưỡng nền cho người lớn da cơ địa, da chàm khô',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Người lớn bị viêm da cơ địa (chàm) cần bôi kem dưỡng nhiều lần mỗi ngày, cả năm, nhưng kem dưỡng chuyên dụng nhập khẩu đắt. Nhiều người chuyển sang dầu dừa, kem có hương rồi bùng ngứa. Mẫu này là kem dưỡng nền giá thấp, ít thành phần, không hương, không tinh dầu, nhiều lipid, để dùng song song với thuốc bác sĩ kê.',
     summary: 'Kem 24 % pha dầu: bơ hạt mỡ, dầu hướng dương, squalane, ceramide NP, cholesterol; glycerin 5 %, bột yến mạch keo.',
     climate: [HOT_HUMID, 'Mùa hanh, phòng máy lạnh: bôi ít nhất 2–3 lần mỗi ngày.', 'Mùa nóng, mồ hôi: tắm nhanh nước mát, bôi ngay sau tắm.'],
@@ -3711,7 +3729,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'thoi-duong-the-cho-nguoi-tay-yeu',
     name: 'Thỏi dưỡng thể dạng lăn cho người tay yếu, tay run',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Người già tay run, người sau tai biến, người viêm khớp khó bóp tuýp, mở nắp vặn, xoa kem từ hũ. Mẫu này là thỏi dưỡng thể khan nước trong ống đẩy to như lăn khử mùi: cầm cả bàn tay, lăn thẳng lên da, không cần lấy kem ra tay.',
     summary: 'Thỏi sáp ong, bơ hạt mỡ, bơ ca cao, dầu hướng dương; không hương.',
     climate: ['Trên 32 °C: tăng sáp ong 2–3 % để thỏi không mềm.', 'Mùa đông: thỏi cứng, cầm trong tay vài giây cho ấm.'],
@@ -3736,7 +3754,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sap-bao-ve-tay-nguoi-day-xe-lan',
     name: 'Sáp bảo vệ lòng bàn tay cho người dùng xe lăn',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'bao-ve', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Người tự đẩy xe lăn cả ngày: lòng bàn tay, ngón cái chai, phồng, nứt; trời mưa tay ướt bẩn từ bánh xe. Gần như không ai làm sản phẩm cho nhu cầu này. Mẫu này là sáp dày bôi buổi tối cho lòng bàn tay, đi cùng hướng dẫn chăm tay và găng đẩy xe.',
     summary: 'Sáp: lanolin, sáp ong, bơ hạt mỡ, dầu hướng dương, dầu MCT.',
     climate: [HOT_HUMID, 'Trời mưa: rửa tay ngay sau khi đẩy xe qua đường bẩn, lau khô.'],
@@ -3761,7 +3779,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'tinh-chat-mat-na-nen-dung-mot-lan',
     name: 'Tinh chất đổ mặt nạ nén, mỗi lọ dùng một lần',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Mặt nạ giấy bán sẵn đắt nếu đắp hằng ngày, nên nhiều người mua viên mặt nạ nén rồi ngâm vào nước máy, nước hoa hồng tự làm, thậm chí ngâm sẵn cả hộp để trong tủ lạnh. Mẫu này là tinh chất chia sẵn lọ nhỏ 15–20 ml, mỗi lọ đổ cho một viên nén ngay trước khi đắp, phần thừa bỏ đi.',
     summary: 'Tinh chất nước: glycerin, natri hyaluronat, panthenol, niacinamide, trehalose; chia lọ dùng một lần.',
     climate: [HOT_HUMID, 'Không ngâm sẵn mặt nạ nhiều ngày: vi khuẩn mọc nhanh trên giấy ướt.'],
@@ -3790,7 +3808,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-tay-nguoi-lam-kho-lanh',
     name: 'Kem tay cho người làm kho lạnh, chế biến hải sản đông lạnh',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Công nhân kho lạnh, xưởng cấp đông tôm cá làm việc ở 0 đến -20 °C, tay ướt trong găng, rồi ra ngoài trời 35 °C. Da tay đi qua lạnh khô, ướt, nóng nhiều lần một ca nên nứt đầu ngón, nẻ mu bàn tay. Kem tay thông thường mỏng, chóng hết. Mẫu này là kem giàu lipid hơn, có urea và lanolin, bôi trước ca và sau ca, không thay cho găng tay giữ ấm.',
     summary: 'Kem 26 % pha dầu: bơ hạt mỡ, lanolin, dầu hướng dương; urea 5 %, glycerin 5 %, panthenol, allantoin.',
     climate: [HOT_HUMID, 'Chênh lệch kho lạnh và ngoài trời rất lớn: kem phải qua thử tủ đông (mẫu F) không tách lớp.'],
@@ -3819,7 +3837,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sap-chong-co-xat-sau-vanh-tai',
     name: 'Sáp chống cọ xát sau vành tai cho người đeo khẩu trang, kính, mũ cả ngày',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'bao-ve', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Sau vành tai là chỗ quai khẩu trang, gọng kính, quai mũ bảo hiểm cùng cọ vào. Người đeo cả ngày (nhân viên y tế, công nhân, shipper) hay bị đỏ, rát, nứt ở nếp sau tai mà ít sản phẩm nào làm riêng cho chỗ này. Mẫu này là thỏi sáp nhỏ như thỏi son, không hương, tạo lớp trơn mỏng để quai trượt thay vì cọ.',
     summary: 'Thỏi sáp candelilla, bơ hạt mỡ, jojoba, squalane; bisabolol 0,3 %; không hương.',
     climate: ['Trên 32 °C: thỏi mềm, tăng candelilla 1–2 %.', 'Mồ hôi nhiều: bôi lại sau khi lau khô sau tai.'],
@@ -3847,7 +3865,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-duong-hinh-xam-da-lanh',
     name: 'Kem dưỡng vùng da có hình xăm đã lành',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Nhiều người có hình xăm nhưng sản phẩm "dưỡng hình xăm" trên thị trường thường quảng cáo "giữ màu mực" mà không có cơ sở. Mẫu này nói thẳng: da đủ ẩm làm hình nhìn rõ nét hơn vì bề mặt da mịn, nhưng thứ thật sự làm phai mực là nắng. Kem không hương, nhẹ, cho hình xăm đã lành hẳn, đi kèm lời khuyên che nắng.',
     summary: 'Kem nhẹ 18 % pha dầu: squalane, dầu bơ hạt mỡ, triglyceride; panthenol, bisabolol; không hương.',
     climate: [HOT_HUMID, 'Nắng mạnh: che hình xăm bằng áo, dùng kem chống nắng mua có nhãn khi phải để lộ.'],
@@ -3876,7 +3894,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-tay-tham-nhanh-nguoi-thu-ngan',
     name: 'Kem tay thấm nhanh, không trơn cho người đếm tiền, cầm giấy tờ',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Thu ngân, nhân viên ngân hàng, kế toán, người bán vé số, thợ in đếm tiền, lật giấy cả ngày: đầu ngón tay khô, nứt, nhưng bôi kem tay thường thì trơn, dính giấy, để lại vết dầu trên tiền và màn hình. Mẫu này là kem gel ít dầu, dùng este nhẹ thấm nhanh và tinh bột sắn cho cảm giác khô ráo, để đầu ngón vẫn bám giấy sau 1–2 phút.',
     summary: 'Kem gel 7 % pha dầu (isoamyl laurate), glycerin, betain, natri PCA; dimethicone 1 %, tinh bột sắn 2 %.',
     climate: [HOT_HUMID, 'Tay ra mồ hôi: tinh bột giúp bớt dính; vẫn nên lau tay khô trước khi bôi.'],
@@ -3906,7 +3924,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'xit-diu-da-dau-toc-tet',
     name: 'Xịt dịu da đầu cho người tết tóc, tóc nối, khó gội thường xuyên',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'creative', category: 'toc', productType: 'leave_on', water: true, level: 'Dễ',
     idea: 'Người tết tóc bím, tết sát da đầu, nối tóc, hay người nằm viện, đi rừng nhiều ngày không gội được thường ngứa, khô rát da đầu giữa các đường ngôi. Thoa dầu lên da đầu là thói quen phổ biến nhưng dầu có thể làm nặng thêm gàu, viêm da tiết bã. Mẫu này là nước xịt không dầu, có vòi phun nhỏ đi theo đường ngôi, làm mát nhẹ, không cần xả.',
     summary: 'Xịt nước không dầu: glycerin, betain, niacinamide 2 %, panthenol, allantoin; làm mát nhẹ bằng menthoxypropanediol 0,3 %.',
     climate: [HOT_HUMID, 'Mồ hôi đọng giữa các bím tóc: xịt sau khi da đầu khô, không ủ ẩm.'],
@@ -3936,7 +3954,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-tay-tho-lam-nail',
     name: 'Kem tay và viền móng cho thợ làm nail',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Thợ nail rửa tay, lau acetone, dũa bột móng cả ngày; da tay và viền móng của chính họ khô nứt, trong khi sản phẩm dưỡng ở tiệm là để bán cho khách. Mẫu này là kem tay cho người thợ, thấm nhanh để không dính vào dụng cụ, đi kèm những lời nhắc nghề nghiệp: găng nitrile, thông gió, và dấu hiệu dị ứng acrylate, bệnh da hay gặp nhất ở nghề này.',
     summary: 'Kem 19 % pha dầu: jojoba, bơ hạt mỡ, squalane; glycerin 4 %, panthenol, allantoin; không hương.',
     climate: [HOT_HUMID, 'Tiệm máy lạnh đóng kín: da tay khô nhanh hơn, hơi dung môi đọng lại, cần quạt hút.'],
@@ -3965,7 +3983,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-nuoc-duong-canh-mui-nguoi-tho-oxy',
     name: 'Gel nước dưỡng cánh mũi cho người thở oxy tại nhà',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'creative', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Dễ',
     idea: 'Người già, người bệnh phổi thở oxy qua gọng mũi nhiều giờ mỗi ngày bị khô, nứt cánh mũi và vành tai chỗ dây tì. Thói quen phổ biến là bôi vaselin, dầu, dầu gió, và đó là điều nên tránh: chất dầu gần dòng oxy làm tăng nguy cơ bắt lửa. Mẫu này là gel hoàn toàn gốc nước, không dầu, không hương, không tinh dầu.',
     summary: 'Gel nước không dầu: glycerin, HEC, natri hyaluronat, panthenol, allantoin.',
     climate: ['Phòng máy lạnh, oxy khô: cánh mũi nứt nhanh, bôi nhiều lần trong ngày.'],
@@ -3992,7 +4010,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-rua-chan-sau-loi-nuoc-ngap',
     name: 'Gel rửa chân sau khi lội nước ngập',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Dễ',
+    group: 'creative', category: 'lam-sach', productType: 'rinse_off', water: true, level: 'Dễ',
     idea: 'Mùa mưa ở TP.HCM, Hà Nội, miền Trung, người đi làm, học sinh, shipper phải lội nước ngập lẫn nước cống. Về nhà ai cũng rửa chân, nhưng thường bằng xà phòng giặt hay nước rửa chén, làm da khô nứt, rồi lại lội tiếp hôm sau. Mẫu này là gel rửa dịu, mát nhẹ, để ở cửa nhà, đi kèm thẻ nhắc những việc quan trọng hơn: lau khô kẽ chân, xem có vết thương không, và dấu hiệu cần đi khám.',
     summary: 'Gel rửa 20 % chất hoạt động bề mặt dịu (glutamate, betain, glucoside), glycerin, menthol 0,1 %.',
     climate: ['Mùa mưa ngập: chân ướt nhiều giờ, kẽ chân dễ trợt, nấm.', SEASON],
@@ -4021,7 +4039,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-tron-thao-nhan-ket',
     name: 'Gel trơn giúp tháo nhẫn bị kẹt',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Dễ',
+    group: 'creative', category: 'khac', productType: 'rinse_off', water: true, level: 'Dễ',
     idea: 'Nhẫn kẹt khi ngón tay sưng vì trời nóng, mang thai, tăng cân là chuyện rất hay gặp; người ta thường bôi xà phòng, dầu ăn, rồi xoay mạnh làm ngón càng sưng. Mẫu này là một tuýp gel nước rất trơn, không dầu (dễ rửa, không làm nhẫn trượt khỏi tay rơi mất), đi kèm hướng dẫn tháo nhẫn đúng cách và mốc thời gian phải đi cắt nhẫn.',
     summary: 'Gel nước trơn: glycerin 5 %, HEC 1,5 %; không hương.',
     climate: ['Trời nóng, ăn mặn, đứng lâu: ngón tay dễ sưng, nhẫn kẹt.'],
@@ -4048,7 +4066,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-rua-tay-sau-son-nha',
     name: 'Dầu rửa tay sau khi sơn nhà, sửa máy, thay cho xăng, dầu hoả',
-    group: 'creative', productType: 'rinse_off', water: false, level: 'Dễ',
+    group: 'creative', category: 'lam-sach', productType: 'rinse_off', water: false, level: 'Dễ',
     idea: 'Cuối năm nhà nhà sơn sửa, thợ sơn và người tự sơn thường rửa tay bằng xăng, dầu hoả, thinner cho nhanh sạch. Các dung môi này làm da khô nứt, thấm qua da và bốc hơi ngay sát mặt. Mẫu này là dầu rửa có chất nhũ hoá và hạt đường: dầu làm mềm vết sơn dầu, dầu nhớt, sơn nước còn ướt; nước xả cuốn đi thành dạng sữa; đường giúp chà nhẹ.',
     summary: 'Dầu rửa 75 % dầu nền và este, 10 % chất nhũ hoá, 25 % đường cát mịn.',
     climate: ['Trên 30 °C: đường dễ lắng, khuấy hoặc lắc trước khi dùng.', 'Phòng tắm ẩm: đậy kín, không để nước vào hũ.'],
@@ -4075,7 +4093,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sap-bao-ve-khoe-mieng-nguoi-deo-rang-gia',
     name: 'Sáp bảo vệ khoé miệng cho người lớn tuổi, người đeo răng giả',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Người lớn tuổi, nhất là người đeo răng giả, hay bị nứt khoé miệng vì nước bọt đọng ở nếp khoé môi cả ngày. Son dưỡng thường bôi lên môi chứ không chú ý khoé miệng, lại hay có hương, vị ngọt khiến người dùng liếm môi. Mẫu này là sáp không mùi vị, đặc hơn son, chấm đúng vào khoé miệng để nước bọt không ngấm vào da.',
     summary: 'Sáp ong, bơ hạt mỡ, lanolin, dầu hướng dương; bisabolol 0,3 %; không hương, không vị.',
     climate: ['Trên 32 °C: tăng sáp ong 1–2 %.', 'Mùa hanh: bôi thêm lên cả môi.'],
@@ -4103,7 +4121,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-diu-da-sau-wax-long',
     name: 'Lotion dịu da sau khi wax, nhổ lông',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'bao-ve', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Wax lông chân, nách, ria mép ở nhà ngày càng phổ biến, nhưng sản phẩm sau wax thường là dầu thơm hoặc gel có cồn, bôi vào da vừa bị giật lông thì rát. Mẫu này là lotion mỏng không hương, không cồn, không axit, để làm dịu và giữ ẩm cho da trong 1–2 ngày sau wax, đi kèm những điều nên tránh trong thời gian đó.',
     summary: 'Lotion 11 % pha dầu: squalane, triglyceride; panthenol 2 %, chiết xuất rau má, allantoin, bisabolol.',
     climate: [HOT_HUMID, 'Nắng: không phơi vùng vừa wax trong 24–48 giờ.'],
@@ -4132,7 +4150,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-duong-am-nguoi-chay-than',
     name: 'Kem dưỡng ẩm không mùi cho người chạy thận nhân tạo',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Người chạy thận nhân tạo rất hay bị da khô và ngứa, có người ngứa mất ngủ. Ngứa này có nhiều nguyên nhân cần bác sĩ thận xử trí, nhưng da khô làm ngứa nặng thêm, và dưỡng ẩm đều đặn là việc người bệnh tự làm được. Mẫu này là kem dưỡng nền giàu lipid, không hương, có bột yến mạch keo, đóng chai bơm to để cả nhà dùng hằng ngày, với ghi chú về vùng cầu nối tay.',
     summary: 'Kem 22 % pha dầu: bơ hạt mỡ, dầu hướng dương, squalane; glycerin 5 %, yến mạch keo 1 %, panthenol.',
     climate: [HOT_HUMID, 'Phòng chạy thận, phòng ngủ máy lạnh: da khô nhanh, bôi 2 lần mỗi ngày.'],
@@ -4161,7 +4179,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-tay-tho-cat-toc',
     name: 'Kem tay cho thợ cắt tóc, chống tóc vụn đâm vào kẽ ngón',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Thợ cắt tóc nam, thợ hớt tóc vỉa hè cầm kéo, tông-đơ cả ngày; tóc vụn ngắn, cứng có thể đâm vào da kẽ ngón tay, có khi tạo thành ổ viêm nhỏ, một bệnh nghề nghiệp ít người biết. Mẫu này là kem tay có dimethicone tạo lớp trơn mỏng giúp tóc vụn dễ trôi khỏi da hơn khi phủi, rửa, kết hợp giữ ẩm cho da tay rửa nhiều. Nó chỉ giảm bớt, không ngăn được hoàn toàn.',
     summary: 'Kem 13 % pha dầu, dimethicone 3 %, glycerin 3 %, panthenol; không hương.',
     climate: [HOT_HUMID, 'Mồ hôi tay làm tóc vụn dính vào da nhiều hơn: lau khô tay giữa các khách.'],
@@ -4190,7 +4208,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-duong-mom-cut-nguoi-dung-chan-gia',
     name: 'Kem dưỡng mỏm cụt bôi buổi tối cho người dùng chân tay giả',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Người dùng chân giả, tay giả mang lớp lót silicone nhiều giờ, da mỏm cụt ra mồ hôi, bí, rồi khô nứt khi tháo. Kem dưỡng bôi buổi sáng làm lớp lót trơn, tuột, nên người dùng thường bỏ hẳn việc dưỡng. Mẫu này là kem nhẹ không hương chỉ dùng buổi tối, sau khi tháo chân giả và rửa mỏm cụt, để da kịp thấm qua đêm.',
     summary: 'Kem nhẹ 12,5 % pha dầu: squalane, triglyceride; glycerin, panthenol, allantoin; không hương.',
     climate: [HOT_HUMID, 'Mồ hôi trong lớp lót: rửa mỏm cụt và lớp lót mỗi tối, phơi lót khô.'],
@@ -4219,7 +4237,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-rua-sau-phun-thuoc-tru-sau',
     name: 'Gel rửa tay, mặt cho nông dân sau khi phun thuốc trừ sâu',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Dễ',
+    group: 'creative', category: 'lam-sach', productType: 'rinse_off', water: true, level: 'Dễ',
     idea: 'Nông dân phun thuốc trừ sâu thường rửa tay qua loa bằng nước kênh, hay chỉ rửa khi về đến nhà, rồi ăn uống, hút thuốc ngay ngoài ruộng. Mẫu này là chai gel rửa dịu mang theo ra đồng, nhưng phần quan trọng là tấm thẻ in kèm chai: các bước làm sạch đúng thứ tự và dấu hiệu ngộ độc cần đi cấp cứu. Gel chỉ giúp rửa sạch hơn nước lã, không trung hoà hay giải độc thuốc trừ sâu.',
     summary: 'Gel rửa 20 % chất hoạt động bề mặt dịu (glutamate, betain, decyl glucosid), glycerin; không hương.',
     climate: ['Nắng nóng, mồ hôi: thuốc trừ sâu dính trên da ướt dễ thấm hơn, rửa ngay sau khi phun.'],
@@ -4249,7 +4267,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-am-dau-ngon-cam-ung',
     name: 'Gel ẩm đầu ngón không dầu cho người khô tay, điện thoại khó nhận vân tay',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Dễ',
     idea: 'Người lớn tuổi, người da khô, người làm việc với giấy, xi măng thường có đầu ngón rất khô: vuốt màn hình cảm ứng không nhạy, máy chấm công, điện thoại, ngân hàng không nhận vân tay. Kem tay chứa dầu thì để lại vệt trên màn hình. Mẫu này là gel giữ ẩm hoàn toàn không dầu, thấm nhanh, chỉ bôi đầu ngón, để da đủ ẩm cho cảm biến nhận tốt hơn.',
     summary: 'Gel nước không dầu: glycerin 5 %, betain 3 %, hydroxyethyl urea 3 %, natri PCA, panthenol.',
     climate: ['Mùa hanh, phòng máy lạnh: đầu ngón khô nhanh, bôi trước khi chấm công, mở khoá.'],
@@ -4276,7 +4294,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'nuoc-rua-tay-nguoi-deo-kinh-ap-trong',
     name: 'Nước rửa tay không dầu, không hương cho người đeo kính áp tròng',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Dễ',
+    group: 'creative', category: 'lam-sach', productType: 'rinse_off', water: true, level: 'Dễ',
     idea: 'Người đeo kính áp tròng được dặn rửa tay trước khi đeo, tháo kính, nhưng nước rửa tay thông dụng lại thường có dầu dưỡng, lanolin, hương liệu bám lại trên đầu ngón, dính lên mặt kính làm mờ, cộm, kích ứng mắt. Mẫu này là nước rửa tay tối giản: chất hoạt động bề mặt dịu, không dầu, không hương, không màu, xả sạch không để lớp nhờn, để cạnh hộp đựng kính.',
     summary: 'Gel rửa 18 % chất hoạt động bề mặt dịu, glycerin 1 %; không dầu, không hương, không màu.',
     climate: [HOT_HUMID],
@@ -4305,7 +4323,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-rua-tay-sau-khi-lam-ot',
     name: 'Dầu rửa tay sau khi làm ớt, cắt ớt hiểm',
-    group: 'creative', productType: 'rinse_off', water: false, level: 'Dễ',
+    group: 'creative', category: 'lam-sach', productType: 'rinse_off', water: false, level: 'Dễ',
     idea: 'Người bán bún, phở, người làm tương ớt, muối ớt cắt cả ký ớt hiểm mỗi ngày; tay nóng rát nhiều giờ, lỡ dụi mắt, chạm kính áp tròng thì càng khổ. Chất cay trong ớt tan trong dầu, rửa bằng nước lã hầu như không trôi. Mẫu này là dầu rửa có chất nhũ hoá: xoa lên tay khô cho dầu hoà chất cay, rồi xả nước thành sữa và rửa lại bằng xà phòng.',
     summary: 'Dầu rửa 90 % dầu nền và este, 10 % chất nhũ hoá; không hương.',
     climate: ['Trên 30 °C: dầu loãng, dễ chảy; đậy kín, để chỗ mát.'],
@@ -4332,7 +4350,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-mat-sau-khi-cham-sau-rom',
     name: 'Gel mát dùng sau khi gỡ lông sâu róm, chạm lá han',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'creative', category: 'bao-ve', productType: 'leave_on', water: true, level: 'Dễ',
     idea: 'Mùa sâu róm, trẻ con, người làm vườn, người đi rẫy bị lông sâu dính vào da, ngứa rát nổi mẩn; bị lá han, lá ngứa cũng vậy. Nhiều người chà, gãi, đắp lá, làm lông găm sâu hơn. Mẫu này là một bộ nhỏ: cuộn băng dính để gỡ lông sâu trước, rồi gel nha đam có menthol làm mát. Gel chỉ làm dễ chịu, không giải độc, không trị dị ứng.',
     summary: 'Gel nha đam 20 %, glycerin, HEC, panthenol, allantoin, menthol 0,2 %; kèm băng dính gỡ lông sâu.',
     climate: [HOT_HUMID, 'Đầu mùa mưa, cây ra lá non: sâu róm nhiều.'],
@@ -4362,7 +4380,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'bot-rua-mat-bom-san-nguoi-gia',
     name: 'Bọt rửa mặt bơm sẵn, không cay mắt cho người già',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Dễ',
+    group: 'creative', category: 'lam-sach', productType: 'rinse_off', water: true, level: 'Dễ',
     idea: 'Người già mắt kém, tay yếu khó tạo bọt sữa rửa mặt, hay để bọt chảy vào mắt, và thường quay về rửa mặt bằng xà phòng cục. Mẫu này là nước rửa loãng đựng trong chai bơm tạo bọt: nhấn một lần ra bọt sẵn, nhẹ, dùng chất hoạt động bề mặt lưỡng tính ít cay mắt, không hương.',
     summary: 'Nước rửa 8 % chất hoạt động bề mặt dịu (coco betain, natri cocoyl glutamat), glycerin; chai bơm tạo bọt.',
     climate: [HOT_HUMID, 'Mùa lạnh: rửa bằng nước ấm, không nóng.'],
@@ -4392,7 +4410,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sap-chan-mau-nhuom-vien-toc',
     name: 'Sáp chắn màu bôi viền tóc, vành tai trước khi nhuộm tóc',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'toc', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Người tự nhuộm tóc ở nhà, nhất là nhuộm phủ bạc hằng tháng, hay bị thuốc nhuộm dính lên trán, thái dương, vành tai, để lại vệt đen nhiều ngày; nhiều người lấy xăng, cồn, kem đánh răng chà cho sạch. Mẫu này là thỏi sáp dày, lăn dọc viền tóc và vành tai trước khi nhuộm để thuốc khó bám vào da, sau đó lau đi cùng vết màu. Sáp không ngăn được dị ứng thuốc nhuộm: vẫn phải thử phản ứng da 48 giờ.',
     summary: 'Thỏi sáp ong, candelilla, bơ hạt mỡ, dầu hướng dương; không hương.',
     climate: ['Trên 32 °C: thỏi mềm, cất tủ mát trước khi dùng.'],
@@ -4419,7 +4437,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-duong-khong-dinh-khau-trang',
     name: 'Son dưỡng lì, ít dính vào khẩu trang',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Trung bình',
     idea: 'Người đeo khẩu trang cả ngày (nhân viên y tế, công nhân, người đi xe máy) có môi khô nứt nhưng ngại bôi son dưỡng vì son bóng dính lên mặt trong khẩu trang, vừa bẩn vừa bết. Mẫu này là son dưỡng nhiều sáp, có bột silica cho bề mặt lì, bôi mỏng rồi mím môi, để lớp dưỡng ở lại trên môi nhiều hơn là trên khẩu trang. Chỉ là giảm dính, không phải không dính.',
     summary: 'Thỏi son sáp candelilla, sáp ong, bơ hạt mỡ, jojoba, squalane; silica 5 % cho bề mặt lì.',
     climate: ['Trên 32 °C: tăng candelilla 1–2 %.', 'Hơi thở ẩm trong khẩu trang: bôi lại sau khi ăn uống.'],
@@ -4447,7 +4465,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sap-bao-ve-mu-ban-chan-xe-so',
     name: 'Sáp bảo vệ mu bàn chân trái cho người đi xe số',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'bao-ve', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Người đi xe số ở Việt Nam gạt cần số bằng mu bàn chân trái hàng chục lần mỗi ngày, nhiều người đi dép, nên mu bàn chân trái thường dày sừng, thâm, trầy, khác hẳn chân phải. Mẫu này là thỏi sáp nhỏ bôi lên mu bàn chân trước khi đi xe để cần số trượt thay vì miết vào da, đi kèm gợi ý đơn giản hơn: mang giày, hoặc bọc cần số bằng ống cao su mềm.',
     summary: 'Thỏi sáp ong, lanolin, bơ hạt mỡ, dầu hướng dương; không hương.',
     climate: ['Trên 32 °C: tăng sáp ong 1–2 %.', 'Mưa: lau khô chân rồi mới bôi.'],
@@ -4474,7 +4492,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'lotion-boi-lung-nguoi-song-mot-minh',
     name: 'Lotion bôi lưng kèm cây lăn cho người già sống một mình',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Da lưng người già rất hay khô ngứa, nhất là mùa hanh, nhưng người sống một mình, người vai cứng không tự với tới lưng; ngứa thì lấy đũa, que gãi đến trầy. Mẫu này là lotion loãng vừa đủ để thấm vào cây lăn bôi lưng cán dài (loại xốp hoặc vải), không hương, có bột yến mạch keo, để người dùng tự bôi được cả lưng.',
     summary: 'Lotion 13 % pha dầu: dầu hướng dương, squalane; glycerin 4 %, yến mạch keo 1 %, panthenol; không hương.',
     climate: [HOT_HUMID, 'Mùa hanh, gió bấc: bôi ngay sau tắm, ngày 1–2 lần.'],
@@ -4504,7 +4522,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-tay-mua-tet-goi-banh-lam-mut',
     name: 'Kem tay mùa Tết cho người gói bánh chưng, làm mứt, dọn nhà',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Tuần trước Tết, tay người nội trợ và người làm hàng Tết làm việc liên tục: rửa lá dong, ngâm gạo nếp, gọt gừng làm mứt, nhúng tay nước đường, lau dọn với nước tẩy rửa, lại đúng mùa hanh khô miền Bắc. Mẫu này là kem tay có dimethicone tạo lớp bảo vệ mỏng, bôi được giữa các lượt việc, đi kèm những lời nhắc riêng cho mùa Tết: găng khi gọt gừng, ớt; cẩn thận nồi bánh, nồi mứt.',
     summary: 'Kem 17 % pha dầu: bơ hạt mỡ, dầu hướng dương; dimethicone 2 %, glycerin 4 %, panthenol, allantoin; không hương.',
     climate: ['Mùa hanh khô miền Bắc cuối năm: tay nứt nhanh, bôi sau mỗi lần rửa.', HOT_HUMID],
@@ -4533,7 +4551,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sap-da-nang-ba-lo-phuot',
     name: 'Sáp đa năng một hộp cho người đi phượt, leo núi nhiều ngày',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'bao-ve', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Người đi phượt Hà Giang, leo Fansipan, trekking Tà Xùa mang theo son dưỡng, kem nẻ, kem gót chân, sáp chống cọ xát: bốn thứ, ba lô thêm nặng. Mẫu này là một hộp sáp khan nước, không hương, dùng được cho môi khô, cánh mũi nứt vì gió lạnh, gót chân, và chỗ quai ba lô, đùi cọ xát. Sáp không có nước nên không cần chất bảo quản, chịu được rung lắc, nóng lạnh trên đường.',
     summary: 'Sáp ong, lanolin, bơ hạt mỡ, dầu hướng dương, squalane; bisabolol 0,3 %; không hương.',
     climate: ['Vùng núi mùa đông, gió lạnh khô: môi, mũi, gót nứt nhanh.', 'Ngày nắng nóng dưới xuôi: sáp mềm, cất trong túi kín giữa ba lô.'],
@@ -4561,7 +4579,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-rua-tay-it-bot-vung-kho-han',
     name: 'Gel rửa tay ít bọt, xả nhanh cho vùng khô hạn, thiếu nước',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Dễ',
+    group: 'creative', category: 'lam-sach', productType: 'rinse_off', water: true, level: 'Dễ',
     idea: 'Mùa khô ở Ninh Thuận, Tây Nguyên, đồng bằng sông Cửu Long khi xâm nhập mặn, nhiều nhà phải mua nước, chắt chiu từng gáo; xà phòng nhiều bọt cần nhiều nước để xả nên người ta bớt rửa tay. Mẫu này là gel rửa tay ít chất hoạt động bề mặt, ít bọt, xả sạch với ít nước hơn, để việc rửa tay trước khi ăn không bị bỏ qua. Vẫn cần nước sạch; gel không thay được nước.',
     summary: 'Gel rửa 9 % chất hoạt động bề mặt (decyl glucosid, natri cocoyl glutamat), glycerin 2 %; ít bọt.',
     climate: ['Mùa khô, hạn mặn: nước dùng hạn chế.', 'Nước nhiễm mặn, nhiễm phèn: vẫn rửa được nhưng nên xả lại bằng nước sạch nhất có.'],
@@ -4590,7 +4608,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'lotion-calamine-nguoi-mac-ao-mua',
     name: 'Lotion calamine làm dịu rôm sảy cho người mặc áo mưa, đồ bảo hộ cả ngày',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'bao-ve', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Mùa mưa, shipper, công nhân, người bán hàng rong mặc áo mưa nilon hoặc đồ bảo hộ kín nhiều giờ; mồ hôi không thoát được nên lưng, ngực, cổ nổi rôm sảy ngứa rát. Phấn rôm dạng bột bết lại khi ướt, lại bay bụi. Mẫu này là lotion calamine dạng sữa lắc, bôi lên rồi khô thành lớp mỏng, có chút menthol làm mát, để dùng buổi tối sau khi tắm. Phần quan trọng hơn vẫn là thay áo khô, để da thoáng.',
     summary: 'Lotion lắc calamine 8 %, glycerin 3 %, panthenol 1 %, menthol 0,1 %; không hương.',
     climate: [HOT_HUMID, 'Mùa mưa: áo mưa, đồ bảo hộ giữ mồ hôi nhiều giờ.'],
@@ -4620,7 +4638,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-bha-cam-tran-nguoi-doi-mu-fullface',
     name: 'Gel BHA nhẹ cho cằm, trán người đội mũ bảo hiểm fullface',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'creative', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Nâng cao',
     idea: 'Người đi xe phân khối lớn, shipper đội mũ fullface hay mũ có quai cằm dày cả ngày thường nổi mụn đúng chỗ đệm mũ, quai cằm tì vào: trán, má, cằm. Đây là mụn do cọ xát, bí, mồ hôi, và đệm mũ bẩn làm nặng thêm. Mẫu này là gel BHA 1 % chỉ bôi vùng tì đè, nhẹ hơn serum BHA thường, đi kèm thói quen quan trọng nhất: giặt lót mũ, quai cằm.',
     summary: 'Gel nước axit salicylic 1 % trong propanediol, glycerin, allantoin; pH 3,5–4.',
     climate: [HOT_HUMID, 'Mồ hôi dưới đệm mũ: rửa mặt sau mỗi chuyến dài.'],
@@ -4649,7 +4667,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'bo-u-tay-qua-dem-gang-cotton',
     name: 'Bộ ủ tay qua đêm kèm găng cotton cho người già nứt nẻ mùa đông',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Mùa đông miền Bắc, tay người già nứt nẻ đầu ngón, kẽ móng, có khi rớm máu; bôi kem ban ngày lại rửa trôi ngay. Mẫu này là một bộ: hũ sáp ủ khan nước giàu lanolin, bơ hạt mỡ, đi kèm đôi găng cotton mỏng. Tối bôi lớp dày, đeo găng đi ngủ để sáp không dính chăn gối và ở lại trên da suốt đêm.',
     summary: 'Sáp ủ: bơ hạt mỡ 30 %, lanolin 15 %, dầu hướng dương, squalane, sáp ong 10 %; kèm găng cotton.',
     climate: ['Mùa đông, gió mùa khô: dùng mỗi tối.', 'Trời nồm, nóng: dùng 2–3 tối mỗi tuần, găng dễ bí.'],
@@ -4677,7 +4695,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-tay-giao-vien-bui-phan',
     name: 'Kem tay cho giáo viên dạy bảng phấn',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'duong-the', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Nhiều trường ở Việt Nam vẫn dạy bằng bảng đen, phấn viết. Bụi phấn (thạch cao, đá vôi) hút dầu và ẩm trên da, nên tay giáo viên khô ráp, nứt đầu ngón, đặc biệt mùa hanh; bôi kem nhờn thì phấn bết vào tay, bám lên giáo án. Mẫu này là kem tay thấm nhanh, ít dầu, có dimethicone tạo lớp mỏng, bôi đầu giờ và sau mỗi lần rửa tay giữa tiết.',
     summary: 'Kem 11 % pha dầu: squalane, triglyceride; dimethicone 2 %, glycerin 4 %, betain 2 %, panthenol.',
     climate: [HOT_HUMID, 'Mùa hanh khô miền Bắc: tay khô nứt nhanh hơn vì bụi phấn.'],
@@ -4706,7 +4724,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'nuoc-rua-co-mut-trang-diem',
     name: 'Nước rửa cọ, mút trang điểm dịu cho da',
-    group: 'creative', productType: 'rinse_off', water: true, level: 'Dễ',
+    group: 'creative', category: 'trang-diem-nen', productType: 'rinse_off', water: true, level: 'Dễ',
     idea: 'Cọ, mút tán kem nền dùng hằng ngày nhưng ít người rửa thường xuyên; cặn kem, dầu, tế bào da tích lại thành môi trường cho vi khuẩn, nấm mốc, rồi được tán thẳng lên mặt. Người rửa thì hay dùng nước rửa chén, xà phòng giặt, làm hỏng lông cọ và để lại chất tẩy trên mút. Mẫu này là nước rửa có thêm chất nhũ hoá để kéo cặn kem nền, dầu, xả sạch, dịu với da tay.',
     summary: 'Nước rửa 16 % chất hoạt động bề mặt dịu (coco glucosid, coco betain, glutamat), polysorbate 20, glycerin.',
     climate: [HOT_HUMID, 'Nóng ẩm: mút ẩm để trong túi kín mốc rất nhanh; phơi khô thoáng sau khi rửa.'],
@@ -4735,7 +4753,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-massage-tu-nhu-hoa-khong-o-khan',
     name: 'Dầu massage tự nhũ hoá, ít ố khăn cho spa nhỏ',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'creative', category: 'massage', productType: 'leave_on', water: false, level: 'Trung bình',
     idea: 'Spa nhỏ, tiệm massage gia đình, người làm massage tại nhà khách đều gặp chung một chuyện: dầu massage thấm vào khăn, ga giường, giặt xà phòng thường không sạch, để lâu ôi và ố vàng, khăn phải thay sớm. Mẫu này là dầu massage có thêm chất nhũ hoá: khi massage vẫn trơn như dầu thường, nhưng gặp nước thì tan thành sữa, nên da khách rửa nhanh hơn và khăn giặt dễ sạch hơn. Giảm ố chứ không hết ố.',
     summary: 'Dầu hướng dương, dầu cám gạo, triglyceride 89 %; chất nhũ hoá 10 %; tinh dầu sả chanh 0,3 %.',
     climate: ['Nóng ẩm: khăn dính dầu để trong giỏ kín dễ ôi; giặt trong ngày.', 'Dưới khoảng 20 °C: dầu có thể hơi đục, để ấm lại là trong.'],
@@ -4764,7 +4782,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-massage-me-bau-khong-tinh-dau',
     name: 'Dầu massage cho mẹ bầu, không hương, không tinh dầu',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'massage', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Người nhà hay xoa lưng, bắp chân cho mẹ bầu buổi tối, nhưng dầu massage ngoài chợ thường có tinh dầu, hương liệu, mùi mạnh làm mẹ bầu buồn nôn; dầu dừa thì đông lại mùa lạnh. Mẫu này là dầu không hương, không tinh dầu, dùng dầu trà, dầu hướng dương, jojoba, đi kèm điều quan trọng hơn: những dấu hiệu khi đang mang thai mà không được xoa bóp, phải đi khám.',
     summary: 'Dầu hướng dương 50 %, dầu hạt trà 20 %, dầu cám gạo 20 %, jojoba; không hương, không tinh dầu.',
     climate: ['Mùa lạnh miền Bắc: dầu không đông như dầu dừa.', 'Chai tối, tránh nắng.'],
@@ -4791,7 +4809,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-massage-cham-soc-nguoi-gia',
     name: 'Dầu massage cho người chăm sóc người già da mỏng',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'massage', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Con cháu xoa bóp tay chân cho ông bà nằm nhiều, người già da mỏng như giấy, dễ bầm, dễ rách khi xoa bằng dầu đặc, dầu gió. Mẫu này là dầu trượt dài, ít ma sát, không hương, có squalane và jojoba, kèm hướng dẫn cho người chăm sóc: chỗ nào được xoa, chỗ nào không được xoa.',
     summary: 'Dầu hướng dương, squalane, triglyceride, jojoba; không hương, trượt dài, ít ma sát.',
     climate: ['Phòng máy lạnh, mùa đông: da người già khô, bong vảy cẳng chân.', 'Chai tối, tránh nắng.'],
@@ -4818,7 +4836,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'thoi-massage-chan-tan-tren-da',
     name: 'Thỏi massage chân tan trên da, không đổ, không cần chai',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'massage', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Massage chân buổi tối bằng dầu thì dầu chảy xuống sàn, dính chăn; mang dầu đi du lịch thì sợ đổ ra túi. Mẫu này là thỏi rắn từ bơ hạt mỡ, bơ ca cao, sáp ong, cứng ở nhiệt độ phòng, tan ra khi xoa lên da ấm. Không cần chai lọ: đóng trong hộp thiếc hoặc giấy sáp, cầm thỏi xoa thẳng lên bàn chân, bắp chân.',
     summary: 'Thỏi bơ hạt mỡ 35 %, bơ ca cao 25 %, sáp ong 15 %, dầu cám gạo; không hương.',
     climate: ['Trên 32 °C: thỏi mềm, cất hộp kín, để chỗ mát.', 'Mùa đông: thỏi cứng, cầm trong tay vài giây cho ấm.'],
@@ -4846,7 +4864,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-massage-mat-sau-van-dong',
     name: 'Dầu massage mát nhẹ sau chạy bộ, đá bóng',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'massage', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Người chạy bộ, đá bóng phong trào, đạp xe cuối tuần hay xoa dầu nóng, cao xoa lên khắp bắp chân, đùi sau khi tập; trời nóng ẩm mà xoa dầu nóng thì rát, bí. Mẫu này là dầu massage trơn nhẹ có menthol và tinh dầu bạc hà ở mức thấp, cho cảm giác mát khi xoa bóp thả lỏng. Cảm giác mát không phải là chữa đau, không chữa chấn thương.',
     summary: 'Dầu hướng dương, triglyceride, dầu hạt nho; menthol 0,5 %, tinh dầu bạc hà 0,3 %.',
     climate: [HOT_HUMID, 'Trời nóng: mát dễ chịu hơn dầu nóng; vẫn tắm trước khi xoa.'],
@@ -4873,7 +4891,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-massage-huong-viet',
     name: 'Dầu massage hương Việt: hoa ngọc lan, sả chanh, hoắc hương',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'creative', category: 'massage', productType: 'leave_on', water: false, level: 'Trung bình',
     idea: 'Spa Việt thường dùng dầu nhập với mùi oải hương, khuynh diệp giống hệt spa ở nơi khác. Mẫu này dùng dầu nền và mùi hương quen thuộc của Việt Nam: dầu hạt trà (sở), dầu cám gạo, hương hoa ngọc lan, sả chanh, một chút hoắc hương, ở tổng nồng độ tinh dầu 0,5 %, đủ thơm mà vẫn trong mức an toàn cho dầu bôi diện rộng.',
     summary: 'Dầu hạt trà 30 %, dầu cám gạo 30 %, dầu hướng dương, triglyceride; tinh dầu ngọc lan, sả chanh, hoắc hương tổng 0,5 %.',
     climate: ['Chai tối, tránh nắng: tinh dầu họ cam, sả dễ oxy hoá, sinh chất gây dị ứng.', 'Dưới khoảng 18 °C: dầu hạt trà có thể hơi đục.'],
@@ -4901,7 +4919,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-massage-mat-gua-sha',
     name: 'Dầu massage mặt nhẹ dùng với đá gua sha, cây lăn',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'massage', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Massage mặt bằng đá gua sha, cây lăn ngọc đang phổ biến, nhưng nhiều người dùng dầu dừa, dầu massage toàn thân hay dầu có tinh dầu cho mặt rồi nổi mụn, rát. Mẫu này là dầu mặt mỏng, trượt nhẹ, dùng squalane, jojoba, este nhẹ, không hương, không tinh dầu, để đá trượt êm mà da không bị kéo. Massage làm thư giãn, không "nâng cơ", không "thải độc".',
     summary: 'Jojoba 40 %, hemisqualane 24,5 %, squalane 20 %, coco-caprylate 15 %; bisabolol 0,2 %; không hương.',
     climate: [HOT_HUMID, 'Da dầu, nóng ẩm: dùng ít, massage xong lau bớt hoặc rửa mặt.'],
@@ -4928,7 +4946,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-massage-da-dau-truoc-goi',
     name: 'Dầu massage da đầu trước khi gội, dễ xả',
-    group: 'creative', productType: 'rinse_off', water: false, level: 'Dễ',
+    group: 'creative', category: 'massage', productType: 'rinse_off', water: false, level: 'Dễ',
     idea: 'Gội đầu dưỡng sinh, massage da đầu ở tiệm gội đang rất phổ biến; ở nhà nhiều người ủ dầu dừa, dầu bưởi lên da đầu rồi gội hai ba lần vẫn bết. Mẫu này là dầu massage da đầu có chất nhũ hoá: massage trên tóc khô 5–10 phút, rồi làm ướt là dầu tan thành sữa, gội một lần là sạch hơn. Đây là dầu để massage thư giãn trước khi gội, không phải thuốc mọc tóc.',
     summary: 'Dầu cám gạo 54 %, jojoba 20 %, triglyceride; chất nhũ hoá 10 %; không hương.',
     climate: [HOT_HUMID, 'Tóc dầu, nóng ẩm: massage ngắn, gội ngay sau đó, không ủ qua đêm.'],
@@ -4957,7 +4975,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-massage-khong-dau-da-dau',
     name: 'Gel massage không dầu cho da dầu, lưng hay nổi mụn',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'creative', category: 'massage', productType: 'leave_on', water: true, level: 'Dễ',
     idea: 'Người da dầu, lưng hay nổi mụn, thanh thiếu niên tập thể thao thường ngại massage vì dầu làm bí, nổi mụn thêm, nhất là mùa nóng. Mẫu này là gel massage gốc nước, không dầu, trượt nhờ HEC và glycerin, massage xong da khô ráo, không cần tắm lại. Gel khô nhanh hơn dầu nên người massage nhúng tay vào chút nước để gel trơn lại.',
     summary: 'Gel nước: glycerin 5 %, propanediol 4 %, HEC 1,5 %, panthenol; không dầu, không hương.',
     climate: [HOT_HUMID, 'Mùa nóng: dễ chịu hơn dầu, không bí.'],
@@ -4984,7 +5002,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-massage-loang-nguoi-nhieu-long',
     name: 'Dầu massage loãng, không vướng lông cho người nhiều lông',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'massage', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Massage cho người nhiều lông (lưng, ngực, chân nam giới) bằng dầu đặc hay sáp thì tay bị vướng, lông bị kéo, đau, dễ viêm nang lông, và dầu bết lại trong lông khó tắm sạch. Mẫu này là dầu loãng, nhiều este nhẹ, trượt qua lông dễ hơn, ít bết, không hương.',
     summary: 'Dầu hướng dương 49,5 %, triglyceride 20 %, coco-caprylate 15 %, isoamyl laurate 15 %; không hương.',
     climate: [HOT_HUMID, 'Nóng ẩm: dùng ít, lau bớt sau khi massage.'],
@@ -5011,7 +5029,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-massage-chan-tiem-massage',
     name: 'Kem massage chân cho tiệm massage chân, gội đầu dưỡng sinh',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'massage', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Tiệm massage chân, ngâm chân thảo dược ở Việt Nam thường dùng dầu hoặc kem không nhãn, mỗi ngày massage hàng chục đôi chân, tay thợ nứt nẻ, khăn dính dầu. Mẫu này là kem massage nhiều dầu (32 %), trượt lâu hơn kem dưỡng thường, ít chảy hơn dầu, có chút menthol cho mát chân, đóng chai bơm để không nhúng tay vào hũ chung giữa các khách.',
     summary: 'Kem 32 % pha dầu: dầu hướng dương, bơ hạt mỡ, triglyceride; glycerin, menthol 0,2 %.',
     climate: [HOT_HUMID, 'Tiệm đông khách, nóng ẩm: chai bơm, không dùng hũ.'],
@@ -5040,7 +5058,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-massage-dac-khong-chay',
     name: 'Dầu massage dạng đặc trong hũ, không chảy ra ga gối',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'massage', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Massage cho nhau ở nhà, trên giường hay sofa, dầu lỏng hay đổ, chảy theo lưng xuống ga gối, chai đổ là loang cả mảng. Mẫu này làm dầu đặc nhẹ bằng một ít sáp ong: trong hũ là khối mềm như thạch, lấy bằng đầu ngón tay, xoa giữa hai bàn tay là tan thành dầu, trượt như dầu thường nhưng ít nhỏ giọt hơn. Không hương, ai thích mùi thì dùng mẫu Dầu massage cơ thể.',
     summary: 'Dầu hướng dương 55 %, dầu trà 20 %, triglyceride, jojoba; sáp ong 5 %; không hương.',
     climate: [HOT_HUMID, 'Trời nóng trên 30 °C dầu mềm, gần lỏng hơn; mùa lạnh miền Bắc cứng hơn, xoa lâu hơn một chút là tan.'],
@@ -5067,7 +5085,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-massage-seo-da-lanh',
     name: 'Dầu massage sẹo đã lành, không hương',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'massage', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Sau mổ, sau bỏng, sau sinh mổ, bác sĩ hay chuyên viên phục hồi chức năng thường dặn massage sẹo khi vết thương đã liền hẳn. Nhiều người lại mua dầu "xoá sẹo" đắt tiền hoặc chà chanh, nghệ, hành tây lên sẹo. Mẫu này chỉ là dầu trơn, không hương, không tinh dầu, để ngón tay trượt êm khi massage sẹo theo hướng dẫn. Điều giúp sẹo mềm, phẳng hơn là massage đều đặn, che nắng, và miếng dán hoặc gel silicone khi bác sĩ khuyên dùng; dầu này không tự làm mờ sẹo.',
     summary: 'Jojoba 44 %, squalane, hemisqualane, coco-caprylate; bisabolol 0,5 %; không hương, không tinh dầu.',
     climate: [HOT_HUMID, 'Sẹo mới dễ thâm khi ra nắng: che bằng quần áo, băng dán, kem chống nắng khi sẹo đã liền.'],
@@ -5094,7 +5112,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-lan-co-vai-gay-van-phong',
     name: 'Dầu lăn massage cổ vai gáy không mùi cho dân văn phòng',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'massage', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Ngồi máy tính cả ngày, nhiều người xoa dầu gió, cao xoa lên gáy ngay tại chỗ làm: mùi bạc hà, long não lan khắp phòng máy lạnh, đồng nghiệp khó chịu, da gáy rát. Mẫu này là dầu lăn không mùi, mỏng, thấm nhanh, lăn vài đường rồi tự massage 2–3 phút mà không dính cổ áo nhiều. Nó chỉ giúp tay trượt khi xoa bóp; điều giúp đỡ mỏi là đứng dậy, giãn cơ, chỉnh ghế và màn hình.',
     summary: 'Hemisqualane 30 %, triglyceride, jojoba, isoamyl laurate, coco-caprylate; không hương, không menthol.',
     climate: [HOT_HUMID, 'Phòng máy lạnh khô: lăn ít, massage tới khi gần thấm hết.'],
@@ -5121,7 +5139,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sua-massage-body-mua-nong',
     name: 'Sữa massage toàn thân cho spa mùa nóng, ít nhờn',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'massage', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Mùa nóng, nhiều khách spa ngại massage dầu: ra về người còn nhờn, mặc áo dính dầu, ra mồ hôi bết. Mẫu này là sữa massage dạng lotion lỏng có 28 % dầu và một ít dimethicone: đủ trơn cho 20–30 phút massage, phần nước bay bớt, phần dầu còn lại mỏng, lau khăn ấm là gọn. Không hương mặc định; không ghi "tan mỡ", "giảm cân".',
     summary: 'Lotion 28 % dầu: dầu hướng dương, triglyceride, coco-caprylate; dimethicone 2 %, glycerin 3 %.',
     climate: [HOT_HUMID, 'Phòng massage máy lạnh: sữa lạnh, ủ chai trong cốc nước ấm trước khi dùng.'],
@@ -5150,7 +5168,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-truot-giac-hoi-coc-silicone',
     name: 'Dầu trượt cho giác hơi di động bằng cốc silicone',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'massage', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Giác hơi bằng cốc silicone bóp tay đang được nhiều người mua về tự làm ở nhà, kéo cốc trượt dọc lưng, đùi. Dầu massage thường quá loãng: cốc mất lực hút, tuột liên tục; dầu gió thì rát. Mẫu này pha thêm dầu thầu dầu cho dầu sánh hơn, giữ kín miệng cốc khi trượt, không hương. Giác hơi chỉ là một kiểu massage; vết đỏ tím sau đó là mao mạch dưới da bị vỡ, không phải "độc tố", "gió" thoát ra.',
     summary: 'Dầu hướng dương 59,5 %, dầu thầu dầu 20 %, triglyceride, jojoba; không hương.',
     climate: [HOT_HUMID, 'Lưng ra mồ hôi làm cốc dễ tuột: lau khô da trước khi thoa dầu.'],
@@ -5177,7 +5195,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-lan-massage-vung-mat',
     name: 'Gel không dầu dùng với cây lăn massage vùng mắt',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'massage', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Nhiều người lăn cây lăn đá, cây lăn kim loại quanh mắt buổi sáng, thoa dầu mặt hoặc serum có hương lên trước. Dầu quanh mắt dễ trôi vào mắt gây mờ, cay; tinh dầu, hương liệu làm rát mí mắt. Mẫu này là gel nước không dầu, không hương, chỉ để cây lăn trượt êm. Phần làm mắt bớt sưng buổi sáng chủ yếu đến từ cây lăn mát; mẫu không thêm caffeine và không ghi "xoá thâm", "hết bọng mắt".',
     summary: 'Gel nước: glycerin 3 %, propanediol 3 %, HEC; panthenol 1 %, allantoin; không hương, không dầu.',
     climate: [HOT_HUMID, 'Cất cây lăn trong tủ lạnh ngăn mát (không ngăn đá) cho mát hơn.'],
@@ -5204,7 +5222,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-kho-massage-khong-dau',
     name: 'Phấn khô massage cho người không dùng được dầu, thợ ra mồ hôi tay',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'massage', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Có khách bị mụn lưng, da rất dầu hay dị ứng nhiều loại dầu; có thợ massage tay ra mồ hôi nhiều, làm dầu nhớp, trượt mất lực. Massage khô (ấn, bóp, day qua da) chỉ cần một lớp phấn mỏng để tay không rít, không dính mồ hôi. Mẫu này là phấn không talc từ đất sét trắng và tinh bột, không hương; rắc ra tay thợ trước, không rắc lên người khách.',
     summary: 'Kaolin 45 %, tinh bột gạo 30 %, tinh bột ngô 20 %, magie stearat 5 %; không talc, không hương.',
     climate: ['Độ ẩm cao làm bột vón: hũ kín, gói hút ẩm.', 'Phòng nóng, thợ ra mồ hôi nhiều: lau khô tay rồi dặm lại.'],
@@ -5229,7 +5247,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-massage-bung-thu-gian',
     name: 'Dầu massage bụng thư giãn, hương gừng nhẹ',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'massage', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Nhiều người hay xoa bụng theo chiều kim đồng hồ khi đầy bụng, ăn khó tiêu, hay xoa dầu gió, dầu nóng lên bụng rồi bị rát. Mẫu này là dầu massage bụng trơn, có chút tinh dầu gừng 0,5 % cho mùi ấm, đủ thấp để thoa trên vùng bụng rộng. Xoa bụng có thể giúp thư giãn, dễ chịu hơn ở một số người; dầu không chữa táo bón, đầy hơi, không "tan mỡ bụng".',
     summary: 'Dầu cám gạo 50 %, dầu hướng dương, triglyceride; tinh dầu gừng 0,5 %.',
     climate: [HOT_HUMID, 'Mùa lạnh: xoa hai bàn tay cho ấm trước khi massage.'],
@@ -5256,7 +5274,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-phu-mau-da-ngam',
     name: 'Phấn phủ có màu cho da ngăm, tự chỉnh tông bằng oxit sắt',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Trung bình',
     idea: 'Nhiều phấn phủ bán sẵn chỉ có tông sáng, da ngăm, da nâu dặm vào bị trắng bệch, xám mặt, nhất là khi chụp ảnh có đèn flash. Mẫu này là phấn phủ trong, nhẹ màu, nền sericite và tinh bột gạo, nhuộm bằng ba oxit sắt (vàng, đỏ, đen) để tự chỉnh cho khớp màu da. Không dùng titan dioxit, nên phấn không làm trắng mặt; độ che phủ thấp, chủ yếu kiềm dầu và làm đều màu nhẹ.',
     summary: 'Sericite 45 %, tinh bột gạo 25 %, kaolin, silica, kẽm stearat; oxit sắt vàng, đỏ, đen tổng 3 %.',
     climate: [HOT_HUMID, 'Mùa nồm: bột hút ẩm, đậy kín, để kèm gói hút ẩm.'],
@@ -5286,7 +5304,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-che-chan-toc-bac',
     name: 'Phấn che chân tóc bạc giữa hai lần nhuộm, cho người dị ứng thuốc nhuộm',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'creative', category: 'toc', productType: 'leave_on', water: false, level: 'Trung bình',
     idea: 'Nhiều người tóc bạc chân tóc nhuộm 3–4 tuần một lần; người đã dị ứng thuốc nhuộm (PPD) thì không nhuộm được nữa nhưng vẫn ngại lộ chân tóc bạc ở đường ngôi, thái dương. Mẫu này là phấn màu đen nâu chấm lên chân tóc bằng cọ, bám tạm thời, gội là trôi, không có thuốc nhuộm oxy hoá. Không phải "trị tóc bạc", chỉ che tạm trong ngày.',
     summary: 'Sericite, mica; oxit sắt đen 14 %, đỏ, vàng; kẽm stearat, dimethicone giúp bám tóc.',
     climate: [HOT_HUMID, 'Ra mồ hôi đầu, dầm mưa: phấn có thể lem xuống trán, cổ áo; mang theo giấy lau.'],
@@ -5316,7 +5334,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-nen-chong-ham-khong-bay-bui',
     name: 'Phấn chống hăm dạng nén, không bay bụi cho người bị hen, người chăm bệnh',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'creative', category: 'bao-ve', productType: 'leave_on', water: false, level: 'Trung bình',
     idea: 'Phấn rôm rắc bay bụi khắp phòng; người bị hen, bệnh phổi, người già nằm lâu, và người chăm sóc hít phải hằng ngày. Mẫu này lấy ý tưởng phấn chống hăm nhưng nén thành bánh bằng một ít dầu: thoa bằng bông phấn, gần như không bay bụi, mang đi làm cũng không đổ.',
     summary: 'Bánh phấn nén: kaolin 40 %, tinh bột ngô 30 %, bột củ dong, magie stearat, kẽm oxit 5 %; jojoba, dimethicone làm chất kết dính.',
     climate: [HOT_HUMID, 'Mùa nồm: bánh phấn hút ẩm, mềm; đậy kín, để nơi khô.'],
@@ -5346,7 +5364,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-nen-nen-ben-mo-hoi-da-dau',
     name: 'Phấn nền nén kiềm dầu, bền mồ hôi cho da dầu',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Nâng cao',
     idea: 'Da dầu ở xứ nóng ẩm: phấn nền thường trôi sau vài giờ, mồ hôi chảy thành vệt, tinh bột trong phấn gặp mồ hôi bị vón, lốm đốm. Mẫu này là phấn nền nén không tinh bột, dùng các bột kỵ nước (lauroyl lysine, kẽm stearat, polymethylsilsesquioxane) và chất kết dính silicone, nên nước, mồ hôi đọng thành giọt trên lớp phấn thay vì thấm vào. Đây là "bền mồ hôi, chịu nước nhẹ", không phải chống nước hoàn toàn: lau mạnh, bơi, rửa mặt vẫn trôi.',
     summary: 'Sericite, mica, lauroyl lysine 8 %, polymethylsilsesquioxane 6 %, silica, boron nitride; titan dioxit 8 %, oxit sắt 4 %; kết dính bằng caprylyl methicone, dimethicone.',
     climate: [HOT_HUMID, 'Mùa nồm: bánh phấn hút ẩm; đậy kín, cất nơi khô.', 'Đi nắng: phấn không thay kem chống nắng.'],
@@ -5377,7 +5395,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-phu-khoa-nen-khong-tinh-bot',
     name: 'Phấn phủ khoá nền bền mồ hôi, không tinh bột cho da dầu',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Trung bình',
     idea: 'Phấn phủ có tinh bột gạo, tinh bột ngô kiềm dầu tốt lúc đầu, nhưng tinh bột hút nước: gặp mồ hôi là vón, lốm đốm, mốc màu. Mẫu này bỏ hẳn tinh bột, dùng silica và polymethylsilsesquioxane để hút dầu, nylon và boron nitride cho mịn, lauroyl lysine và kẽm stearat để lớp phấn kỵ nước, khoá lớp nền bên dưới lâu hơn trong ngày nóng. Không màu, không hương.',
     summary: 'Bột không màu: sericite 50 %, nylon-12 10 %, silica 10 %, polymethylsilsesquioxane 10 %, lauroyl lysine, kẽm stearat, boron nitride, mica.',
     climate: [HOT_HUMID, 'Mùa nồm: đậy kín, để kèm gói hút ẩm.'],
@@ -5405,7 +5423,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-ma-hong-ben-mo-hoi',
     name: 'Phấn má hồng nén bền mồ hôi cho da dầu',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Trung bình',
     idea: 'Da dầu, trời nóng: má hồng thường "biến mất" sau buổi trưa, hoặc loang thành vệt khi lau mồ hôi. Mẫu này là phấn má nén cùng nền kỵ nước như phấn nền bền mồ hôi: lauroyl lysine, kẽm stearat, polymethylsilsesquioxane, chất kết dính silicone và ester nhẹ. Màu hồng đất từ oxit sắt đỏ và một ít màu đỏ D&C 7, hợp với da vàng, da ngăm.',
     summary: 'Sericite, mica 22 %, lauroyl lysine, kẽm stearat; oxit sắt đỏ 2 %, đỏ CI 15850 1 %; kết dính caprylyl methicone, isononyl isononanoate.',
     climate: [HOT_HUMID, 'Mùa nồm: đậy kín, cất nơi khô.'],
@@ -5435,7 +5453,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-che-seo-tham-do-phu-cao',
     name: 'Phấn che sẹo phẳng, vết thâm sau mụn, độ che phủ cao',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Nâng cao',
     idea: 'Sẹo phẳng, vết thâm sau mụn, vết thâm sau bỏng nhỏ thường cần lớp che dày hơn phấn nền; kem che khuyết điểm lại dễ trôi trên da dầu. Mẫu này là phấn nén nhiều chất màu (titan dioxit 15 %, oxit sắt 7 %) và nhiều chất kết dính hơn phấn thường, chấm bằng cọ nhỏ hoặc mút hơi ẩm để lên lớp dày như kem, khô lại thành lớp lì bền mồ hôi. Chỉ che tạm thời, không làm mờ sẹo; sẹo lõm sâu vẫn thấy bóng.',
     summary: 'Phấn nén che phủ cao: titan dioxit 15 %, oxit sắt vàng, đỏ, đen 7 %; sericite, mica, lauroyl lysine; kết dính caprylyl methicone, isononyl isononanoate.',
     climate: [HOT_HUMID, 'Mùa nồm: đậy kín; không để mút ướt trong hộp.'],
@@ -5465,7 +5483,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-chinh-mau-xanh-che-seo-do',
     name: 'Phấn chỉnh màu xanh lá che sẹo đỏ, nốt mụn đỏ',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Trung bình',
     idea: 'Sẹo mới lành còn hồng đỏ, nốt mụn đỏ, vùng đỏ quanh cánh mũi: phủ phấn nền dày vẫn lộ màu đỏ, lại thành mảng xám. Xanh lá là màu đối của đỏ: chấm một lớp rất mỏng phấn xanh trước, màu đỏ dịu đi, sau đó chỉ cần phấn nền mỏng. Mẫu này dùng oxit crom xanh, một ít titan dioxit làm màu xanh nhạt, nền bền mồ hôi. Bước chỉnh màu chỉ dùng chấm nhỏ, không phủ cả mặt.',
     summary: 'Phấn nén: oxit crom xanh 3 %, titan dioxit 6 %; sericite, mica, lauroyl lysine; kết dính caprylyl methicone, isononyl isononanoate.',
     climate: [HOT_HUMID, 'Mùa nồm: đậy kín, cất nơi khô.'],
@@ -5495,7 +5513,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-phu-mau-che-vung-da-mat-sac-to',
     name: 'Phấn phủ màu da che mảng bạch biến, sẹo mất sắc tố',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Nâng cao',
     idea: 'Mảng bạch biến, sẹo bỏng, sẹo mổ mất màu trắng hơn da xung quanh: phấn nền thường có titan dioxit nên che vào càng trắng, lộ rõ hơn. Mẫu này làm ngược lại: không có titan dioxit, nhiều oxit sắt (10 %) để "thêm màu" vào vùng trắng, nền kỵ nước để bền mồ hôi. Đây là phấn che tạm cho đều màu, không chữa bạch biến; nhiều người thấy tự tin hơn khi có cách che an toàn.',
     summary: 'Phấn không titan dioxit: oxit sắt vàng 6 %, đỏ 2,5 %, đen 1,5 %; sericite, mica, lauroyl lysine; kết dính caprylyl methicone, isononyl isononanoate.',
     climate: [HOT_HUMID, 'Vùng da mất sắc tố rất dễ cháy nắng: luôn bôi kem chống nắng trước, che kín khi ra nắng.'],
@@ -5525,7 +5543,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-mat-nau-li-mi-mat-dau',
     name: 'Phấn mắt nâu lì không gợn nếp cho mí mắt dầu',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'creative', category: 'trang-diem-mat', productType: 'leave_on', water: false, level: 'Trung bình',
     idea: 'Mí mắt dầu, trời nóng: phấn mắt gợn thành vệt ở nếp mí sau vài giờ, lem xuống bọng mắt. Mẫu này là phấn mắt nâu lì một màu, chỉ dùng oxit sắt (nhóm màu dùng được quanh mắt), nền kỵ nước, không nhũ, không hương; một màu nâu trung tính dùng được để tán mí, kẻ mắt bằng cọ ướt, hoặc tô chân mày.',
     summary: 'Phấn nén: oxit sắt đỏ, vàng 3 %, đen 2 %; sericite, mica 25 %, lauroyl lysine, kẽm stearat; kết dính caprylyl methicone, isononyl isononanoate.',
     climate: [HOT_HUMID, 'Mùa nồm: đậy kín.'],
@@ -5555,7 +5573,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-tao-khoi-nau-lanh-da-vang',
     name: 'Phấn tạo khối nâu lạnh cho da vàng, không ngả cam',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Trung bình',
     idea: 'Nhiều phấn tạo khối, phấn bronzer có tông nâu cam, nâu đỏ: trên da vàng châu Á dễ thành vệt cam, bẩn mặt, nhất là dưới đèn điện. Bóng đổ thật trên mặt có màu nâu xám hơi lạnh. Mẫu này pha oxit sắt vàng, đỏ, đen theo tỉ lệ nhiều đen hơn phấn má, cho màu nâu xám lì, nền kỵ nước bền mồ hôi.',
     summary: 'Phấn nén lì: oxit sắt vàng 4 %, đen 2,5 %, đỏ 2 %; sericite, mica, lauroyl lysine; kết dính caprylyl methicone, isononyl isononanoate.',
     climate: [HOT_HUMID, 'Mùa nồm: đậy kín, cất nơi khô.'],
@@ -5585,7 +5603,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-bat-sang-min-khong-hat-nhu',
     name: 'Phấn bắt sáng mịn, không hạt nhũ, mica tổng hợp',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Trung bình',
     idea: 'Phấn bắt sáng giá rẻ hay có hạt nhũ to, nhũ nhựa: lên ảnh lấp lánh lộ rõ lỗ chân lông, vào mắt thì cộm. Mẫu này cho ánh sáng mịn như da căng bóng thay vì lấp lánh: mica tổng hợp (fluorphlogopite) phẳng, trong, ít kim loại nặng hơn mica tự nhiên; boron nitride cho ánh mờ mịn; một chút oxit sắt vàng cho màu sâm panh hợp da vàng. Không có hạt nhũ phủ màu, nên ánh nhẹ hơn phấn nhũ bán sẵn.',
     summary: 'Mica tổng hợp 40 %, mica 25 %, sericite, boron nitride 6 %; oxit sắt vàng 0,5 %; kết dính caprylyl methicone, isononyl isononanoate.',
     climate: [HOT_HUMID, 'Da dầu: bắt sáng chỉ ở gò má cao, tránh vùng chữ T (dễ trông bóng dầu).'],
@@ -5615,7 +5633,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-chinh-mau-cam-che-vung-rau-xanh',
     name: 'Phấn chỉnh màu cam che vùng râu xanh cho nam, người chuyển giới',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Trung bình',
     idea: 'Người râu rậm cạo sát vẫn còn vùng xanh xám ở cằm, mép, má: phủ kem nền dày vẫn lộ màu xám, chỗ chân râu lại vón. Đây là nỗi ngại của nhiều nam giới khi lên hình, và của nhiều người chuyển giới nữ trong sinh hoạt hằng ngày. Cam là màu đối của xanh xám: chấm mỏng phấn cam lên vùng râu trước, rồi phủ phấn nền mỏng. Mẫu này dạng phấn nén nền kỵ nước, ít vón ở chân râu hơn kem.',
     summary: 'Phấn nén màu cam đào: titan dioxit 8 %, oxit sắt vàng 4,5 %, đỏ 2,5 %; sericite, mica, lauroyl lysine; kết dính caprylyl methicone, isononyl isononanoate.',
     climate: [HOT_HUMID, 'Ra mồ hôi vùng cằm, mép: thấm bằng giấy, dặm lại mỏng.'],
@@ -5645,7 +5663,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-nen-khong-dong-nep-da-kho-lon-tuoi',
     name: 'Phấn nén không đọng nếp nhăn cho da khô, da lớn tuổi',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Trung bình',
     idea: 'Phấn kiềm dầu làm cho da dầu thì trên da khô, da lớn tuổi lại đọng vào nếp nhăn, khoé mắt, làm da trông khô, già hơn. Mẫu này làm ngược với phấn da dầu: ít bột hút dầu (không silica, không polymethylsilsesquioxane), nhiều chất kết dính dưỡng (squalane, jojoba) và boron nitride cho ánh mịn, màu nhẹ để làm đều da chứ không che dày.',
     summary: 'Sericite, mica, boron nitride 8 %, lauroyl lysine, magie stearat; titan dioxit 3 %, oxit sắt 2 %; kết dính squalane 6 %, jojoba, dimethicone.',
     climate: ['Mùa hanh khô miền Bắc, phòng máy lạnh: dưỡng ẩm kỹ trước khi dặm phấn.', 'Mùa nồm: đậy kín.'],
@@ -5675,7 +5693,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-chan-may-nau-xam-toc-den',
     name: 'Phấn chân mày nâu xám cho người tóc đen',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'creative', category: 'trang-diem-mat', productType: 'leave_on', water: false, level: 'Trung bình',
     idea: 'Người tóc đen dùng chì mày đen thì chân mày đậm cứng như vẽ; dùng nâu thường thì ngả đỏ, lệch với tóc. Màu hợp nhất với tóc đen châu Á thường là nâu xám, nâu đen nhạt. Mẫu này là phấn chân mày nâu xám, nền kỵ nước không lem khi đổ mồ hôi trán, tô bằng cọ xéo cho sợi mày tự nhiên, lấp chỗ thưa.',
     summary: 'Phấn nén: oxit sắt đen 6 %, vàng 3 %, đỏ 1,5 %; sericite, mica, lauroyl lysine, kẽm stearat; kết dính caprylyl methicone, isononyl isononanoate.',
     climate: [HOT_HUMID, 'Trán đổ mồ hôi: chải lại chân mày bằng chuốt sạch, thấm mồ hôi trước khi dặm lại.'],
@@ -5705,7 +5723,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'ma-hong-thoi-kem-chuyen-phan',
     name: 'Má hồng dạng thỏi kem chuyển phấn, dùng được cho môi',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Nâng cao',
     idea: 'Má hồng phấn trên da khô dễ loang lổ, má hồng kem lại trôi trên da dầu. Dạng "kem chuyển phấn" là thỏi sáp mềm: thoa như kem, tán bằng ngón tay, vài phút sau khô lại mịn như phấn nhờ bột trong công thức. Một thỏi bỏ túi, dùng được cho má và môi (màu oxit sắt đỏ và đỏ D&C 7 đều dùng được cho môi). Không hương, không nước.',
     summary: 'Thỏi khan: sáp candelilla 10 %, jojoba, squalane, isononyl isononanoate, caprylyl methicone; sericite 25 %, boron nitride, polymethylsilsesquioxane; oxit sắt đỏ 3 %, đỏ CI 15850 1 %.',
     climate: [HOT_HUMID, 'Để trong cốp xe, túi xách ngoài nắng: thỏi mềm, gãy. Thử mẫu H ở 45 °C; mềm quá thì tăng candelilla lên 12 %.'],
@@ -5737,7 +5755,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-nen-khoang-toi-gian-da-nhay-cam',
     name: 'Phấn nền khoáng tối giản cho da nhạy cảm, da mụn',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Trung bình',
     idea: 'Da nhạy cảm, da đang trị mụn bằng thuốc bôi thường rát với kem nền nhiều thành phần, hương liệu, dầu. Phấn "khoáng" bán sẵn lại hay có bismuth oxychloride, chất cho ánh ngọc nhưng hay gây ngứa ở một số người. Mẫu này chỉ có tám thành phần: sericite, mica, kaolin, magie stearat, titan dioxit và ba oxit sắt, không dầu, không hương, không bismuth; dạng bột rời dùng với cọ.',
     summary: 'Bột rời: sericite 50 %, mica 20 %, kaolin 13 %, magie stearat 4 %; titan dioxit 8 %, oxit sắt 5 %. Không dầu, không hương, không bismuth oxychloride.',
     climate: [HOT_HUMID, 'Mùa nồm: đậy kín, để kèm gói hút ẩm.'],
@@ -5765,7 +5783,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-phu-chup-anh-khong-trang-flash',
     name: 'Phấn phủ chụp ảnh cưới, kỷ yếu không bị trắng mặt khi chụp đèn flash',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Trung bình',
     idea: 'Ảnh cưới, ảnh kỷ yếu chụp đèn flash: mặt cô dâu, học sinh trắng bệch hơn cổ, dưới mắt có mảng trắng, vì phấn phủ nhiều silica, titan dioxit phản xạ ánh flash. Mẫu này là phấn phủ hơi có màu, không silica, không titan dioxit, kiềm dầu bằng nylon và PMMA, nền kỵ nước; dặm mỏng vẫn đủ giảm bóng mà không bị "trắng flash".',
     summary: 'Bột rời: sericite 50 %, mica 18 %, nylon-12 10 %, PMMA 8 %, lauroyl lysine, kẽm stearat; oxit sắt 2 % cho màu da nhẹ. Không silica, không titan dioxit.',
     climate: [HOT_HUMID, 'Chụp ngoài trời nóng: thấm dầu bằng giấy trước khi dặm lại.'],
@@ -5793,7 +5811,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-li-do-gach-da-vang',
     name: 'Son thỏi lì màu đỏ gạch cho da vàng, chỉ dùng màu được phép cho môi',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Nâng cao',
     idea: 'Son tự làm trên mạng hay dùng sáp màu, phẩm màu thực phẩm, bột màu thủ công, hoặc bột "son handmade" không rõ nguồn. Mẫu này là son thỏi lì màu đỏ gạch, hợp da vàng, chỉ dùng chất màu được phép cho môi (oxit sắt đỏ, vàng, đỏ D&C 7, titan dioxit), có dầu thầu dầu cho son bám và nghiền màu đúng cách để không lợn cợn. Không ghi "không chì" khi chưa có kết quả phân tích; hãy mua chất màu có phiếu phân tích kim loại nặng.',
     summary: 'Thỏi son: candelilla 10 %, carnauba 4 %, dầu thầu dầu 30 %, octyldodecanol, jojoba, squalane, bơ hạt mỡ; oxit sắt đỏ 4 %, đỏ CI 15850 2 %, vàng, titan dioxit; silica 4 % cho bề mặt lì.',
     climate: [HOT_HUMID, 'Trên 32 °C hoặc để trong túi xách ngoài nắng: thỏi mềm, cong; thử mẫu H ở 45 °C, mềm thì tăng carnauba lên 5–6 %.'],
@@ -5824,7 +5842,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'mat-na-ngu-moi-nguoi-ngu-ha-mieng',
     name: 'Mặt nạ ngủ môi cho người ngủ há miệng, nằm máy lạnh',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Người ngủ há miệng (nghẹt mũi, ngáy, nằm máy lạnh cả đêm, đeo máy thở CPAP) sáng dậy môi khô nứt, khoé môi rát. Son dưỡng thường mỏng, chỉ giữ được vài giờ. Mẫu này là lớp dưỡng đặc cho ban đêm: lanolin, bơ hạt mỡ, bơ xoài, sáp ong, đóng tuýp để không nhúng ngón tay vào hũ. Mẫu cũng nhắc người ngáy to, hay ngưng thở khi ngủ nên đi khám, vì môi khô chỉ là phần nhỏ của vấn đề.',
     summary: 'Sáp mềm ban đêm: lanolin 20 %, bơ hạt mỡ 25 %, bơ xoài, jojoba, squalane, sáp ong 8 %; bisabolol, tocopherol; không hương.',
     climate: ['Phòng máy lạnh khô: thêm máy tạo ẩm hoặc chậu nước trong phòng.', 'Trên 32 °C: tuýp mềm hơn, vẫn dùng được.'],
@@ -5851,7 +5869,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'tay-da-chet-moi-duong-dang-sap',
     name: 'Tẩy da chết môi bằng đường, dạng sáp không chảy',
-    group: 'creative', productType: 'rinse_off', water: false, level: 'Dễ',
+    group: 'creative', category: 'moi', productType: 'rinse_off', water: false, level: 'Dễ',
     idea: 'Nhiều người chà môi bằng bàn chải đánh răng, chanh, muối, baking soda cho "hết thâm, hết bong": môi rát, nứt thêm. Lớp da bong trên môi thường cần dưỡng hơn là chà. Mẫu này là tẩy da chết môi bằng đường mịn trong sáp mềm, dùng nhẹ tay, tối đa một lần mỗi tuần, trước khi tô son lì, và luôn dưỡng lại ngay sau đó. Đường tan trong nước bọt, ít trầy hơn muối, hạt nhựa.',
     summary: 'Đường mịn 50 % trong sáp mềm: bơ hạt mỡ, jojoba, dầu thầu dầu, sáp ong 4 %; tocopherol.',
     climate: [HOT_HUMID, 'Nóng ẩm: đường hút ẩm, tan dần trong hũ; đậy kín, dùng thìa khô.'],
@@ -5880,7 +5898,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-duong-khong-mui-vi-nguoi-hay-liem-moi',
     name: 'Son dưỡng không mùi, không vị cho người hay liếm môi',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Người hay liếm môi (nhất là khi trời hanh, khi căng thẳng, trẻ lớn) bị viêm da quanh môi: một viền đỏ, khô, sậm màu quanh miệng. Son dưỡng có vị kẹo, bạc hà, quế, mật ong lại khiến người ta liếm nhiều hơn, và bạc hà, quế còn gây rát. Mẫu này cố ý không mùi, không vị, không đường, đặc và bám lâu, bôi cả viền da quanh môi để làm lớp chắn nước bọt.',
     summary: 'Thỏi son: sáp ong 18 %, candelilla 6 %, lanolin 15 %, bơ hạt mỡ 20 %, jojoba, squalane; không hương, không vị.',
     climate: ['Mùa hanh khô miền Bắc, phòng máy lạnh: bôi lại nhiều lần trong ngày.', 'Trên 32 °C: tăng candelilla 1–2 %.'],
@@ -5908,7 +5926,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-tint-gel-nuoc-it-kho-moi',
     name: 'Son tint gel nước ít khô môi, màu từ chất nhuộm được phép cho môi',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: true, level: 'Nâng cao',
     idea: 'Son tint dạng nước giữ màu lâu vì chất màu tan trong nước nhuộm nhẹ lớp sừng của môi, nhưng nhiều loại có cồn, nhanh khô môi, bong vảy. Mẫu này là tint dạng gel nước không cồn, có glycerin, propanediol, panthenol giữ ẩm, màu đỏ san hô từ chất màu tan nước được phép cho môi. Không dùng eosin, phloxine (nhóm màu "đổi màu theo pH" có thể gây viêm môi khi ra nắng ở một số người).',
     summary: 'Gel nước không cồn: glycerin 5 %, propanediol 5 %, HEC 1 %, panthenol 1 %; màu tan nước CI 17200 0,4 %, CI 16035 0,1 %, CI 15985 0,05 %.',
     climate: [HOT_HUMID, 'Nóng ẩm: tint gốc nước dễ nhiễm vi sinh nếu đầu cọ chạm môi rồi nhúng lại nhiều lần; dùng chai có đầu cọ, đậy kín.'],
@@ -5938,7 +5956,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-duong-moi-khong-dinh-toc-di-xe-may',
     name: 'Dầu dưỡng môi bóng nhẹ, không dính tóc khi đi xe máy',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Son bóng, dầu dưỡng môi đang được ưa chuộng, nhưng đi xe máy, trời gió, tóc dài cứ dính vào môi, kéo cả lớp son. Độ dính thường đến từ polybutene và nhiều dầu thầu dầu. Mẫu này là dầu môi bóng nhẹ, ít dính: dầu thầu dầu giảm còn 15 %, phần còn lại là jojoba, squalane, octyldodecanol, polyisobuten hydro hoá, đủ bóng mà tóc ít bám hơn. Không hương, không vị.',
     summary: 'Dầu môi: jojoba 35 %, squalane 20 %, octyldodecanol, dầu thầu dầu 15 %, polyisobuten hydro hoá 15 %; tocopherol.',
     climate: [HOT_HUMID, 'Nắng nóng: dầu môi không chống nắng; môi hay phơi nắng nên che bằng khẩu trang vải.'],
@@ -5965,7 +5983,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-duong-nguoi-thoi-ken-sao',
     name: 'Son dưỡng mỏng không trơn cho người thổi kèn, thổi sáo',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Người chơi kèn đồng, kèn clarinet, sáo trúc, harmonica tập nhiều giờ mỗi ngày, môi khô nứt, chai ở vùng tiếp xúc. Son dưỡng thường làm môi trơn, tuột khỏi miệng kèn, có vị, có hương lẫn vào hơi thổi. Mẫu này là son dưỡng mỏng, ít sáp, không hương, không vị, không thêm bột hay hạt, bôi sau giờ tập và trước khi ngủ; trước khi tập chỉ bôi thật mỏng rồi thấm bớt.',
     summary: 'Thỏi son mềm: sáp ong 12 %, candelilla 4 %, bơ hạt mỡ, bơ xoài, jojoba 30 %, squalane 20 %; không hương, không vị.',
     climate: ['Phòng tập máy lạnh khô: uống đủ nước, bôi sau mỗi buổi tập.', 'Trên 32 °C: thỏi mềm, tăng candelilla 1 %.'],
@@ -5993,7 +6011,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sap-chong-lem-vien-moi',
     name: 'Sáp trong chống lem son ra nếp nhăn quanh môi',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Nâng cao',
     idea: 'Người lớn tuổi, người hút thuốc lâu năm có nếp nhăn dọc quanh môi: son màu, nhất là son bóng, son kem, loang theo nếp nhăn thành những tia màu. Mẫu này là thỏi sáp trong, cứng, nhiều sáp và bột silica: kẻ một đường quanh viền môi trước khi tô son, tạo bờ chắn để son ít lem ra ngoài. Không màu, nên dùng được với mọi màu son.',
     summary: 'Thỏi sáp cứng không màu: candelilla 15 %, ozokerit 10 %, carnauba 8 %, sáp vi tinh thể 8 %; silica 8 %; dầu thầu dầu, octyldodecanol, jojoba.',
     climate: [HOT_HUMID, 'Thỏi cứng chịu nóng tốt hơn son thường; thử mẫu H ở 45 °C.'],
@@ -6023,7 +6041,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-duong-nguoi-uong-thuoc-tri-mun-isotretinoin',
     name: 'Son dưỡng đặc cho người đang uống thuốc trị mụn isotretinoin',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Trung bình',
     idea: 'Gần như ai uống isotretinoin (thuốc trị mụn nặng do bác sĩ kê) cũng bị khô môi, bong môi, nứt khoé, nhiều người phải bôi son dưỡng cả chục lần mỗi ngày. Son dưỡng có hương, bạc hà, axit, "tẩy da chết" lúc này làm môi rát hơn. Mẫu này là son dưỡng đặc, không hương, không hoạt chất: vaseline, lanolin, bơ hạt mỡ, kèm ceramide và cholesterol. Nó chỉ giúp môi đỡ khô trong thời gian dùng thuốc, không thay lời dặn của bác sĩ.',
     summary: 'Hũ hoặc tuýp sáp đặc: vaseline 30 %, lanolin 15 %, bơ hạt mỡ 20 %, sáp ong, squalane, jojoba; ceramide NP 0,2 %, cholesterol 0,3 %; không hương.',
     climate: ['Phòng máy lạnh, mùa hanh: bôi dày hơn, dùng máy tạo ẩm khi ngủ.', 'Trên 32 °C: tuýp mềm hơn, vẫn dùng được.'],
@@ -6050,7 +6068,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-duong-co-mau-tu-nhien-cho-nam',
     name: 'Son dưỡng có màu tự nhiên cho nam, môi tái hoặc thâm nhẹ',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Trung bình',
     idea: 'Nhiều nam giới môi tái, môi thâm nhẹ, trông mệt khi lên hình, đi phỏng vấn, nhưng ngại tô son. Mẫu này là son dưỡng lì có một chút màu nâu hồng từ oxit sắt (tổng 1 %), đủ làm môi trông hồng hào tự nhiên, không bóng, không thấy "tô son". Không hương, không vị.',
     summary: 'Thỏi son dưỡng: sáp ong 15 %, candelilla 6 %, bơ hạt mỡ, bơ xoài, jojoba, squalane; oxit sắt đỏ 0,6 %, vàng 0,3 %, đen 0,1 %.',
     climate: [HOT_HUMID, 'Trên 32 °C: tăng candelilla 1–2 %.'],
@@ -6080,7 +6098,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sap-chan-gio-muoi-cho-moi-ngu-dan',
     name: 'Sáp chắn gió, nước biển cho môi ngư dân, người làm biển',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Ngư dân, người nuôi trồng thuỷ sản, lái tàu, thợ lặn, người làm muối: môi phơi gió, nước biển, nắng cả ngày, nứt nẻ, bong vảy, có người môi dưới bạc trắng, sần lâu năm. Mẫu này là sáp môi đặc, bám lâu khi gặp nước (sáp ong, lanolin, vaseline, bơ ca cao), đựng thỏi để cất túi áo. Sáp chỉ chắn gió và nước; chống nắng cho môi vẫn cần son dưỡng có SPF bán sẵn và khăn che mặt.',
     summary: 'Thỏi sáp đặc: sáp ong 20 %, candelilla 5 %, lanolin 20 %, vaseline 25 %, bơ ca cao 10 %, jojoba; không hương.',
     climate: [HOT_HUMID, 'Nắng trên biển rất mạnh (nước phản chiếu): che môi bằng khăn, mũ rộng vành; son dưỡng SPF bán sẵn bôi lại mỗi 2 giờ.'],
@@ -6108,7 +6126,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-duong-thuan-chay-khong-sap-ong',
     name: 'Son dưỡng thuần chay, không sáp ong, không lanolin',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Trung bình',
     idea: 'Phần lớn son dưỡng có sáp ong, lanolin (từ lông cừu), đôi khi squalane từ gan cá mập. Người ăn chay trường, người theo lối sống thuần chay, người dị ứng sản phẩm từ ong muốn một thỏi son dưỡng không có thành phần từ động vật. Mẫu này dùng sáp candelilla, sáp gạo, sáp hướng dương thay sáp ong, bơ hạt mỡ, bơ xoài, jojoba và hemisqualane từ mía. Thuần chay không có nghĩa là tốt hơn cho môi; nó chỉ hợp với lựa chọn của người dùng.',
     summary: 'Thỏi son: candelilla 12 %, sáp gạo 6 %, sáp hướng dương 4 %, bơ hạt mỡ 20 %, bơ xoài 10 %, jojoba 35 %, hemisqualane 12,5 %.',
     climate: [HOT_HUMID, 'Sáp thực vật cứng hơn sáp ong nhưng dễ giòn: trên 32 °C vẫn giữ thỏi tốt; mùa lạnh có thể khó lên son, bôi chậm.'],
@@ -6136,7 +6154,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'khay-son-cho-tho-trang-diem',
     name: 'Khay son kem dùng cọ cho thợ trang điểm, mỗi khách một lượng riêng',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Nâng cao',
     idea: 'Thợ trang điểm cưới, trang điểm văn nghệ thường tô thẳng một thỏi son cho cả chục người, dễ lây mụn rộp môi, nấm, vi khuẩn. Mẫu này là son dạng kem mềm đổ vào khay nhiều ô: thợ lấy son ra bằng thìa nhỏ sạch lên khay trộn riêng cho từng khách, tô bằng cọ của khách đó, pha được màu ngay trên khay. Màu khởi điểm là đỏ hồng đất; mẫu có cách làm thêm các ô màu khác.',
     summary: 'Son kem khan: dầu thầu dầu 25 %, octyldodecanol, jojoba, bơ hạt mỡ, squalane, candelilla 8 %, ozokerit 5 %; silica 5 %; oxit sắt đỏ 3 %, đỏ CI 15850 2 %, titan dioxit, oxit sắt vàng.',
     climate: [HOT_HUMID, 'Tiệm, xe đi đám cưới nóng: son kem mềm hơn, vẫn lấy được bằng thìa; cất khay nơi mát.'],
@@ -6167,7 +6185,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-duong-moi-goc-nuoc-nguoi-nam-lau',
     name: 'Gel dưỡng môi gốc nước cho người nằm lâu, người thở oxy',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Người già nằm lâu, người bệnh thở bằng miệng, người thở oxy tại nhà hay khô môi nứt nẻ; người chăm thường bôi vaseline hay son dưỡng sáp. Với người đang thở oxy, nhiều nhà cung cấp oxy và nhân viên y tế khuyên dùng sản phẩm gốc nước quanh mũi miệng. Mẫu này là gel nước không dầu: glycerin, betain, natri hyaluronat, panthenol, nha đam, bôi bằng tăm bông sạch khi chăm sóc miệng hằng ngày. Không có hương, không vị.',
     summary: 'Gel nước không dầu: nha đam 10 %, glycerin 5 %, betain 3 %, HEC, natri hyaluronat 0,1 %, panthenol 1 %; không hương.',
     climate: [HOT_HUMID, 'Phòng máy lạnh, quạt thổi thẳng: môi khô nhanh hơn, bôi nhiều lần.'],
@@ -6194,7 +6212,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-duong-huong-vani-khong-tinh-dau-bat-nang',
     name: 'Son dưỡng hương vani, ca cao, không tinh dầu cam chanh bắt nắng',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Nhiều người thích son dưỡng có mùi, và công thức trên mạng hay nhỏ tinh dầu cam, chanh, bưởi, bergamot, bạc hà, quế. Tinh dầu cam chanh ép lạnh có thể gây phản ứng với nắng (môi thâm, rát), bạc hà, quế dễ kích ứng. Mẫu này lấy mùi từ dầu ngâm vani và bơ ca cao thô (mùi sô cô la tự nhiên), không thêm tinh dầu, cho người thích son dưỡng có mùi nhẹ.',
     summary: 'Thỏi son: sáp ong 15 %, candelilla 5 %, bơ ca cao 15 %, bơ hạt mỡ 15 %, dầu ngâm vani 10 %, jojoba, squalane.',
     climate: [HOT_HUMID, 'Bơ ca cao chảy ở khoảng 34 °C: trên 32 °C tăng candelilla 1–2 %, không để trong túi quần.'],
@@ -6223,7 +6241,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-duong-thoi-to-cho-nguoi-tay-run',
     name: 'Son dưỡng thỏi to, mềm, dễ cầm cho người tay run, người lớn tuổi',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Người bị Parkinson, run tay, viêm khớp ngón tay, người lớn tuổi rất khó cầm ống son nhỏ, vặn nắp, bôi đúng viền môi; bôi phải ấn mạnh vì thỏi cứng. Mẫu này là son dưỡng mềm hơn (ít sáp), đổ vào ống thỏi to 15 g có thể quấn băng chống trượt, lướt nhẹ là lên son, không cần ấn. Không màu nên bôi lệch viền cũng không sao.',
     summary: 'Thỏi to mềm: sáp ong 12 %, candelilla 5 %, bơ hạt mỡ 25 %, bơ xoài 10 %, jojoba 27,5 %, squalane 20 %; không hương.',
     climate: [HOT_HUMID, 'Thỏi mềm: trên 32 °C cất nơi mát, đậy nắp kỹ; tăng candelilla 1–2 % nếu thỏi cong.'],
@@ -6251,7 +6269,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-kem-li-ben-mau-khi-an-uong',
     name: 'Son kem lì bền màu khi ăn uống nhẹ, không cần đun',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Nâng cao',
     idea: 'Son kem lì "lâu trôi" bán sẵn giữ màu nhờ dung môi bay hơi (isododecane) và nhựa silicone tạo màng: tô xong, dung môi bay đi, lớp màu khô lại bám môi. Mẫu này làm theo nguyên lý đó ở mức vừa phải (isododecane 30 %, nhựa trimethylsiloxysilicate 10 %), kèm dầu giữ ẩm để môi bớt khô, trộn nguội không cần đun. Bền hơn son thỏi khi uống nước, ăn nhẹ; ăn đồ nhiều dầu vẫn trôi.',
     summary: 'Son kem: isododecane 30 %, trimethylsiloxysilicate 10 %, caprylyl methicone, isononyl isononanoate, octyldodecanol; silica 8 %, polymethylsilsesquioxane; oxit sắt đỏ 4 %, đỏ CI 15850 3 %, titan dioxit, oxit sắt vàng.',
     climate: [HOT_HUMID, 'Nóng: dung môi bay hơi nhanh hơn, đậy nắp ngay sau khi lấy son; không để chai trong cốp xe (dễ cháy).'],
@@ -6282,7 +6300,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-nude-nau-cho-da-ngam',
     name: 'Son nude nâu cho da ngăm, không làm môi tái xám',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Nâng cao',
     idea: 'Son "nude" bán sẵn thường pha nhiều titan dioxit cho màu be hồng: trên da ngăm, môi trông tái xám, nhợt như ốm. Màu nude hợp da ngăm là nâu ấm, nâu caramel, gần màu môi tự nhiên. Mẫu này không dùng titan dioxit, chỉ dùng oxit sắt đỏ, vàng và một chút đen cho màu nâu ấm, nền son thỏi có dầu thầu dầu để bám.',
     summary: 'Thỏi son: candelilla 10 %, carnauba 3 %, dầu thầu dầu 30 %, octyldodecanol, jojoba, bơ hạt mỡ, squalane; oxit sắt đỏ 3 %, vàng 3 %, đen 0,8 %; silica 3 %. Không titan dioxit.',
     climate: [HOT_HUMID, 'Trên 32 °C: tăng carnauba lên 4–5 %.'],
@@ -6313,7 +6331,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'sap-ne-moi-ma-tre-vung-cao',
     name: 'Sáp nẻ môi, nẻ má cho trẻ vùng cao mùa đông (trên 3 tuổi)',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Mùa đông ở vùng núi phía Bắc, nhiều trẻ đi học đường xa trong gió lạnh, má nẻ đỏ, môi nứt chảy máu. Mẫu này là thỏi sáp to, rẻ, nguyên liệu dễ mua (sáp ong, vaseline, dầu hướng dương, lanolin, bơ hạt mỡ), không hương, bôi được cả môi và má, đựng thỏi để trẻ tự bôi mà không nhúng tay vào hũ. Dùng cho trẻ trên 3 tuổi.',
     summary: 'Thỏi sáp 15 g: sáp ong 15 %, vaseline 30 %, dầu hướng dương 30 %, lanolin 15 %, bơ hạt mỡ; không hương.',
     climate: ['Gió lạnh, khô: bôi trước khi ra đường, che khăn, đội mũ; rửa mặt bằng nước ấm, không quá nóng.'],
@@ -6341,7 +6359,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-duong-cho-nguoi-di-ung-lac-hat',
     name: 'Son dưỡng cho người dị ứng lạc, hạt cây (không dầu lạc, hạnh nhân, mắc ca)',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'creative', category: 'moi', productType: 'leave_on', water: false, level: 'Dễ',
     idea: 'Một số son dưỡng, nhất là son handmade, có dầu lạc, dầu hạnh nhân, mắc ca, argan, bơ hạt mỡ. Người dị ứng lạc, hạt cây bôi lên môi, sát miệng, có thể bị ngứa, sưng môi. Mẫu này cố ý tránh các dầu từ lạc và hạt cây, kể cả bơ hạt mỡ (thận trọng), dùng sáp ong, candelilla, bơ xoài, dầu hướng dương, jojoba, squalane. Không phải là cam kết "không gây dị ứng": người dị ứng nặng vẫn phải hỏi bác sĩ và đọc nguồn gốc từng nguyên liệu.',
     summary: 'Thỏi son: sáp ong 12 %, candelilla 8 %, bơ xoài 15 %, dầu hướng dương 30 %, jojoba 20 %, squalane; không dầu lạc, hạnh nhân, mắc ca, argan, bơ hạt mỡ.',
     climate: [HOT_HUMID, 'Trên 32 °C: tăng candelilla 1–2 %.'],
@@ -6369,7 +6387,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-nen-long-mong-da-dau-nong-am',
     name: 'Kem nền lỏng mỏng nhẹ cho da dầu, ngày nóng ẩm',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: true, level: 'Nâng cao',
     idea: 'Kem nền phổ biến thường nhiều dầu, silicone bay hơi và bột, hợp phòng máy lạnh hơn là trời 35 °C, độ ẩm 80 %: sau 2–3 giờ da dầu bóng nhờn, nền xuống tông, vón ở cánh mũi. Mẫu này là kem nền nhũ tương dầu trong nước, tổng dầu chỉ khoảng 7 %, thêm silica và bột nylon hút dầu, độ che vừa phải để lớp nền mỏng, dễ dặm lại. Màu pha từ titan dioxit và ba oxit sắt, có hướng dẫn chỉnh tông theo da.',
     summary: 'Nhũ tương dầu trong nước: dầu 7 % (dicaprylyl carbonate, dimethicone), silica 2 %, nylon-12 2 %; màu titan dioxit 7 %, oxit sắt vàng, đỏ, đen; glycerin, butylene glycol.',
     climate: [HOT_HUMID, 'Nóng ẩm: lớp nền mỏng ít trôi hơn lớp dày; da dầu nên dặm lại bằng giấy thấm dầu rồi phấn phủ, không chồng thêm kem nền.', SEASON],
@@ -6409,7 +6427,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-nen-ben-mo-hoi-lam-ngoai-troi',
     name: 'Kem nền bền mồ hôi cho người làm việc ngoài trời, đám cưới ngày nắng',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: true, level: 'Nâng cao',
     idea: 'Cô dâu chụp ảnh ngoài trời, người bán hàng, hướng dẫn viên, MC sự kiện cần lớp nền đứng 6–8 giờ dưới nắng, nhưng kem nền dầu trong nước gặp mồ hôi là trôi thành vệt. Mẫu này là nhũ tương nước trong dầu: pha ngoài là dầu và silicone nên mồ hôi khó cuốn đi, thêm nhựa trimethylsiloxysilicate tạo màng. Tất cả là thành phần làm tại nhà được, không dùng silicone vòng D5. Bền hơn kem nền thường, nhưng chưa thử thì không ghi "chống nước".',
     summary: 'Nhũ tương nước trong dầu: chất nhũ hoá cetyl PEG/PPG-10/1 dimethicone 2,5 %, caprylyl methicone 10 %, isononyl isononanoate 8 %, trimethylsiloxysilicate 3 %; màu titan dioxit 8 %, oxit sắt; nước có muối 1 %.',
     climate: [HOT_HUMID, 'Nắng gắt, mồ hôi nhiều: thấm mồ hôi bằng khăn giấy ấn nhẹ, không lau chà; dặm phấn phủ mỏng.'],
@@ -6449,7 +6467,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-che-phu-bach-bien-tay-mat',
     name: 'Kem che phủ mảng bạch biến ở tay, mặt (không titan dioxit)',
-    group: 'creative', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Nâng cao',
     idea: 'Kem che phủ chuyên dụng cho bạch biến ít người biết, đắt, khó mua. Kem nền thường thì có titan dioxit nên bôi lên mảng trắng lại càng trắng. Mẫu này là kem khan đặc, không titan dioxit, nhiều oxit sắt để "thêm màu" vào vùng da trắng, độ bám cao để dùng cả ở mu bàn tay, cổ tay là chỗ hay chạm nước. Dùng kèm mẫu Phấn phủ màu da che mảng bạch biến, sẹo mất sắc tố để khoá lớp kem. Đây là cách che tạm, không chữa bạch biến.',
     summary: 'Kem khan: sáp vi tinh thể 6 %, candelilla 4 %; isononyl isononanoate, octyldodecanol, polyisobuten hydro hoá, caprylyl methicone, trimethylsiloxysilicate; oxit sắt 10,7 %, kaolin 15 %, silica 5 %; không titan dioxit.',
     climate: ['Nóng 30–38 °C: kem khan mềm đi; giữ hũ nơi mát, tránh để trong cốp xe.', 'Mồ hôi nhiều: phủ phấn mỏng để kem bám lâu hơn.'],
@@ -6486,7 +6504,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'mascara-khong-lem-mi-mat-dau',
     name: 'Mascara đen không lem quầng mắt cho mí mắt dầu, ngày nóng ẩm',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'creative', category: 'trang-diem-mat', productType: 'leave_on', water: true, level: 'Nâng cao',
     idea: 'Mí mắt dầu cộng trời nóng ẩm là nguyên nhân hay gặp nhất khiến mascara lem thành quầng đen dưới mắt sau vài giờ: dầu da làm mềm lớp sáp, mồ hôi kéo màu xuống. Mẫu này là mascara kem nhũ tương sáp kiểu cổ điển, không có dầu lỏng, thêm polymer acrylat tạo màng và nhựa PVP để màu bám vào sợi mi. Không có sợi nối mi, không hương. Bền hơn khi trời nóng, nhưng không phải mascara chống nước.',
     summary: 'Nhũ tương sáp: sáp ong 8 %, carnauba 5 %, sáp cám gạo 3 %, axit stearic 4 % + triethanolamin 1,5 %; oxit sắt đen 10 %; acrylates copolymer 4 %, PVP 2 %, gôm acacia 2 %.',
     climate: [HOT_HUMID, 'Nóng ẩm: mascara có nước là nơi vi khuẩn phát triển nếu chổi dính vào mắt rồi cắm lại; đóng chặt nắp, không để trong xe nóng.'],
@@ -6526,7 +6544,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'mascara-nau-mat-nhay-cam-kinh-ap-trong',
     name: 'Mascara nâu không sợi, không hương cho mắt nhạy cảm, người đeo kính áp tròng',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'creative', category: 'trang-diem-mat', productType: 'leave_on', water: true, level: 'Nâng cao',
     idea: 'Người đeo kính áp tròng hay mắt nhạy cảm thường khó chịu vì vụn mascara, sợi nối mi rơi vào mắt, mắc dưới kính. Mẫu này là mascara màu nâu (nhẹ nhàng hơn đen, hợp đi làm), không sợi, không hương, không tinh dầu, ít sáp hơn bản thường để ít bong vụn, dùng chất nhũ hoá không ion thay cho xà phòng triethanolamin. Mục tiêu là ít rơi vụn, dễ tẩy, chứ không làm mi dài hay cong vượt trội.',
     summary: 'Nhũ tương sáp nhẹ: glyceryl stearate SE 4 %, cetearyl alcohol 2 %, sáp ong 6 %, carnauba 4 %; oxit sắt đen 4 %, đỏ 2 %, vàng 2 %; gôm acacia 3 %, PVP 2 %; không sợi, không hương.',
     climate: [HOT_HUMID, 'Máy lạnh làm mắt khô: người đeo kính áp tròng nên chải mascara sau khi đã đeo kính, tránh chải sát bờ mi.'],
@@ -6567,7 +6585,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'gel-chai-mi-may-trong-suot',
     name: 'Gel chải mi, mày trong suốt (mascara không màu)',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'creative', category: 'trang-diem-mat', productType: 'leave_on', water: true, level: 'Dễ',
     idea: 'Nhiều người, cả nam giới, chỉ cần mi và mày gọn, đen bóng tự nhiên chứ không cần màu. Mascara trong suốt bán sẵn ít mẫu, còn mẹo dùng vaseline, dầu dừa bôi mi thì dễ nhoè mắt. Mẫu này là gel nước trong, PVP giữ nếp nhẹ, panthenol và tơ tằm thuỷ phân cho sợi mềm, không dầu, không sáp nên ít lem. Ghi đúng sự thật: giữ nếp, làm sợi trông bóng, không làm mi mọc dài.',
     summary: 'Gel nước: PVP 3 %, HEC 1 %, glycerin 3 %, panthenol 1 %, tơ tằm thuỷ phân 0,5 %; không dầu, không màu, không hương.',
     climate: [HOT_HUMID, 'Nóng ẩm: gel nước dễ nhiễm khuẩn nếu chổi chạm mắt rồi cắm lại; đóng chặt nắp, bỏ sau 3 tháng.'],
@@ -6601,7 +6619,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-nen-mong-tong-nau-da-ngam',
     name: 'Kem nền mỏng tông nâu ấm cho da ngăm, không ngả xám',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: true, level: 'Nâng cao',
     idea: 'Người da ngăm, da nâu thường mua kem nền tông sáng nhất có sẵn, hoặc tông "tối" nhưng nhiều titan dioxit nên lên da bị xám, tro. Mẫu này là kem nền mỏng (skin tint) gốc gel kem, titan dioxit chỉ 2 %, phần lớn màu đến từ oxit sắt vàng, đỏ, đen, để da đều màu mà vẫn ấm. Có hướng dẫn chỉnh tông: da ngả vàng ô liu, da ngả đỏ nâu.',
     summary: 'Gel kem nhẹ: titan dioxit 2 %, oxit sắt vàng 3 %, đỏ 1,2 %, đen 0,6 %; coco-caprylate 5 %, squalane 3 %, olivate 3 %; glycerin, propanediol; tạo đặc sodium polyacryloyldimethyl taurate 1 %.',
     climate: [HOT_HUMID, 'Nắng gắt: da ngăm vẫn cần kem chống nắng; kem nền mỏng không thay được.', SEASON],
@@ -6640,7 +6658,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-nen-duong-da-kho-nguoi-lon-tuoi',
     name: 'Kem nền dưỡng ẩm cho da khô, người lớn tuổi, không đọng nếp nhăn',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: true, level: 'Nâng cao',
     idea: 'Người trên 50 tuổi, da khô thường thấy kem nền "lì, kiềm dầu" làm da bong vảy, bột đọng vào nếp nhăn quanh mắt, miệng, trông già hơn. Mẫu này đi ngược xu hướng kiềm dầu: nhiều dầu dưỡng hơn (khoảng 16 %), có glycerin, natri hyaluronat, panthenol; không silica, không kaolin; chỉ 2 % bột polymethylsilsesquioxane để làm mờ nhẹ. Độ che vừa, lớp nền ẩm, mềm.',
     summary: 'Nhũ tương dầu trong nước: squalane 5 %, jojoba 4 %, bơ hạt mỡ 2 %; glycerin 5 %, natri hyaluronat 0,1 %, panthenol 1 %; titan dioxit 5 %, oxit sắt; polymethylsilsesquioxane 2 %.',
     climate: [HOT_HUMID, 'Phòng máy lạnh cả ngày làm da khô hơn: kem nền dưỡng hợp hơn kem nền lì.', SEASON],
@@ -6679,7 +6697,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-nen-chup-anh-khong-loa-flash',
     name: 'Kem nền chụp ảnh không loá trắng khi chụp đèn flash',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'creative', category: 'trang-diem-nen', productType: 'leave_on', water: true, level: 'Nâng cao',
     idea: 'Ảnh cưới, kỷ yếu, sự kiện hay bị "mặt trắng bệch, cổ tối" khi chụp đèn flash. Nguyên nhân thường là bột silica, mica, kem chống nắng khoáng và phấn phủ trong suốt dày dội ánh sáng flash lại. Mẫu này là kem nền không silica, không mica, không nhũ, chỉ có kaolin để làm lì nhẹ, độ che vừa, để chụp flash không bị loá. Có bước thử bằng đèn flash điện thoại trước ngày chụp.',
     summary: 'Nhũ tương dầu trong nước: titan dioxit 8 %, oxit sắt; kaolin 5 %; isononyl isononanoate 6 %, dimethicone 2 %; không silica, không mica.',
     climate: [HOT_HUMID, 'Chụp ngoài trời nắng nóng: thấm mồ hôi bằng giấy, dặm lại bằng phấn có màu thay vì phấn phủ trong suốt.'],
@@ -6718,7 +6736,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'mascara-de-rua-bang-nuoc-am',
     name: 'Mascara gốc gôm dễ rửa bằng nước ấm, cho mắt khó chịu với nước tẩy trang',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'trang-diem-mat', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Nhiều người thấy cay, xót mắt khi tẩy mascara bằng nước tẩy trang, dầu tẩy trang, hoặc chà mạnh làm rụng mi. Mẫu này là mascara gốc gôm và polymer tan trong nước (gôm acacia, PVP, VP/VA copolymer), rất ít sáp, nên rửa được bằng nước ấm và sữa rửa mặt. Đổi lại, mascara này dễ lem khi khóc, mưa, mồ hôi nhiều: hợp đi làm trong phòng, không hợp đi nắng.',
     summary: 'Gel mascara: gôm acacia 5 %, PVP 4 %, VP/VA copolymer 4 %, HEC 1,5 %, glycerin 3 %; ít sáp (sáp ong 3 %, glyceryl stearate SE 3 %); oxit sắt đen 8 %.',
     climate: [HOT_HUMID, 'Mưa, mồ hôi, nước mắt làm mascara này lem; ngày nắng, đi xa nên chọn mẫu mascara không lem.'],
@@ -6758,7 +6776,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'mascara-chan-may-nau-xam-toc-den',
     name: 'Mascara chân mày nâu xám cho người tóc đen',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'creative', category: 'trang-diem-mat', productType: 'leave_on', water: true, level: 'Trung bình',
     idea: 'Tóc đen mà kẻ mày nâu đỏ hay đen tuyền đều trông "vẽ", cứng. Mascara chân mày nâu xám vừa phủ màu lên sợi lông, vừa giữ nếp, hợp người mày thưa nhạt màu đầu, mày rậm nhưng dựng ngược. Mẫu này là gel có màu từ oxit sắt đen, đỏ, vàng (không đen tuyền), PVP, VP/VA copolymer và acrylates copolymer giữ nếp. Dùng kèm mẫu Phấn chân mày nâu xám cho người tóc đen để lấp chỗ thưa.',
     summary: 'Gel màu: oxit sắt đen 1,5 %, vàng 0,6 %, đỏ 0,4 %; PVP 3 %, VP/VA copolymer 2 %, acrylates copolymer 2 %, HEC 1,2 %, glycerin 3 %, panthenol 0,5 %.',
     climate: [HOT_HUMID, 'Mồ hôi trán: chải lớp mỏng, đợi khô hẳn; lớp dày dễ chảy màu khi đổ mồ hôi nhiều.'],
@@ -6795,7 +6813,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'mascara-xanh-navy-mat-nau-den',
     name: 'Mascara xanh navy cho mắt nâu đen đi tiệc',
-    group: 'creative', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'creative', category: 'trang-diem-mat', productType: 'leave_on', water: true, level: 'Nâng cao',
     idea: 'Mascara màu ít có trên thị trường, lại hay là loại màu sặc sỡ khó dùng. Xanh navy (xanh đen) trông gần như đen ở xa, nhưng gần thì làm lòng trắng mắt trông trắng hơn, mắt nâu đen ấm hơn: hợp đi tiệc, chụp ảnh. Mẫu dùng xanh ultramarine (CI 77007) và oxit sắt đen, đều là màu được phép dùng quanh mắt. Ultramarine kém bền trong môi trường axit, nên mẫu giữ pH hơi kiềm bằng hệ xà phòng stearat.',
     summary: 'Nhũ tương sáp: sáp ong 7 %, carnauba 4 %, axit stearic 4 % + triethanolamin 1,5 %; ultramarine 6 %, oxit sắt đen 3 %; acrylates copolymer 3 %, PVP 2 %.',
     climate: [HOT_HUMID, 'Nóng ẩm: đóng chặt nắp; mascara có nước để nơi nóng nhanh hỏng.'],
@@ -6835,7 +6853,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-trang-da-cap-toc',
     name: 'Kem trắng da cấp tốc, kem trộn',
-    group: 'special', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'special', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Nâng cao',
     notRecommended:
       'Không làm và không dùng. Kem "trắng nhanh trong vài ngày" thường chứa hydroquinon, thuỷ ngân hoặc corticoid: cả ba đều bị cấm trong mỹ phẩm tại Việt Nam, ASEAN và EU. Thuỷ ngân gây ngộ độc thận, thần kinh; corticoid bôi lâu gây teo da, giãn mạch, mụn, lệ thuộc thuốc. Muốn làm sáng da an toàn: dùng mẫu kem dưỡng hoặc serum với niacinamide, alpha-arbutin, axit tranexamic ở liều thường dùng, và kem chống nắng hằng ngày.',
     summary: 'Cảnh báo về các chất cấm hay gặp trong kem trộn; không có công thức.',
@@ -6861,7 +6879,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dung-dich-ve-sinh',
     name: 'Dung dịch vệ sinh vùng kín',
-    group: 'special', productType: 'rinse_off', water: true, level: 'Nâng cao',
+    group: 'special', category: 'khac', productType: 'rinse_off', water: true, level: 'Nâng cao',
     notRecommended:
       'Không nên tự làm. Sản phẩm tiếp xúc niêm mạc nên giới hạn vi sinh chặt hơn, phải có kiểm nghiệm vi sinh và đánh giá an toàn; pH và chất bảo quản sai có thể làm mất cân bằng vi khuẩn có lợi, gây viêm. Không thêm tinh dầu, trầu không, phèn chua đậm đặc. Có triệu chứng ngứa, mùi lạ, khí hư bất thường thì đi khám, không tự xử lý bằng sản phẩm.',
     summary: 'Chỉ để tham khảo vì sao cần thận trọng; không có công thức.',
@@ -6887,7 +6905,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'san-pham-tre-nho',
     name: 'Sản phẩm cho trẻ dưới 3 tuổi',
-    group: 'special', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'special', category: 'khac', productType: 'leave_on', water: true, level: 'Nâng cao',
     notRecommended:
       'Không nên tự làm mỹ phẩm cho trẻ dưới 3 tuổi để dùng thường xuyên hay để bán. Da trẻ mỏng và hấp thu nhiều hơn theo cân nặng; giới hạn vi sinh cho nhóm này chặt hơn sản phẩm thông thường; nhiều tinh dầu, hương liệu, chất bảo quản phải tránh hoặc có giới hạn riêng (ví dụ salicylic acid không dùng cho trẻ dưới 3 tuổi trừ dầu gội). Dùng sản phẩm đã có kiểm nghiệm vi sinh và đánh giá an toàn.',
     summary: 'Chỉ để tham khảo vì sao cần thận trọng; không có công thức khởi điểm.',
@@ -6913,7 +6931,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-chong-nang',
     name: 'Kem chống nắng',
-    group: 'special', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'special', category: 'bao-ve', productType: 'leave_on', water: true, level: 'Nâng cao',
     notRecommended:
       'Không nên tự làm kem chống nắng để dùng thay sản phẩm thương mại. Chỉ số SPF, PA phụ thuộc cách hạt kẽm oxit, titan dioxit phân tán và phải đo bằng thiết bị (ISO 24444, ISO 24443); kem tự làm thường chỉ đạt một phần nhỏ SPF tính trên giấy, dễ gây cháy nắng và tăng nguy cơ ung thư da. Bán kem chống nắng không có kết quả đo SPF là ghi nhãn sai.',
     summary: 'Chỉ để tham khảo cấu trúc; không có công thức khởi điểm.',
@@ -6939,7 +6957,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'xit-chong-muoi-tinh-dau',
     name: 'Xịt chống muỗi tự pha từ tinh dầu',
-    group: 'special', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'special', category: 'bao-ve', productType: 'leave_on', water: true, level: 'Trung bình',
     notRecommended:
       'Không khuyến nghị tự pha để chống muỗi. Sản phẩm bôi da có công dụng xua muỗi không phải mỹ phẩm: tại Việt Nam nó được quản lý như chế phẩm diệt côn trùng dùng trong gia dụng và y tế (Nghị định 91/2016/NĐ-CP và các lần sửa đổi), tại EU theo quy định về chế phẩm diệt khuẩn, diệt côn trùng (biocide). Tinh dầu sả, sả chanh chỉ xua muỗi trong thời gian ngắn rồi bay hơi, nên người dùng tưởng được bảo vệ trong khi muỗi vằn truyền sốt xuất huyết vẫn đốt. Muốn tăng thời gian thì phải tăng tinh dầu lên nhiều phần trăm, vượt xa mức an toàn cho da (citral, geraniol gây mẫn cảm). Nên dùng sản phẩm đã đăng ký có DEET, icaridin (picaridin), IR3535 hoặc PMD theo hướng dẫn trên nhãn, kết hợp mặc áo dài tay, ngủ màn, dọn nơi nước đọng.',
     summary: 'Cảnh báo vì sao xịt tinh dầu tự pha không đủ chống muỗi; không có công thức.',
@@ -6965,7 +6983,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-boi-bong-po-xe-may',
     name: 'Kem tự chế bôi bỏng pô xe máy',
-    group: 'special', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'special', category: 'thu-thuat', productType: 'leave_on', water: true, level: 'Nâng cao',
     notRecommended:
       'Không tự làm và không bôi kem tự chế lên vết bỏng. Bỏng pô xe máy là bỏng nhiệt do kim loại nóng vài trăm độ áp vào da: vết nhỏ nhưng thường sâu, dễ nhiễm trùng và để sẹo. Sơ cứu đúng: xả vết bỏng dưới vòi nước mát (không dùng nước đá) khoảng 20 phút, tháo nhẫn, giày, quần áo chật quanh vết bỏng nếu không dính vào da, che bằng gạc sạch hoặc màng bọc thực phẩm, rồi đến cơ sở y tế. Không bôi kem đánh răng, nước mắm, lòng trắng trứng, mỡ trăn, dầu ăn, dầu gió, kem tự chế: chúng giữ nhiệt, làm bẩn vết thương và khiến bác sĩ khó đánh giá độ sâu. Thuốc bôi bỏng là thuốc, dùng theo chỉ định của nhân viên y tế.',
     summary: 'Cảnh báo và hướng dẫn sơ cứu; không có công thức.',
@@ -6989,7 +7007,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-ngam-la-tuoi-tu-lam',
     name: 'Dầu ngâm lá, hoa, củ tươi tự làm',
-    group: 'special', productType: 'leave_on', water: false, level: 'Trung bình',
+    group: 'special', category: 'duong-mat', productType: 'leave_on', water: false, level: 'Trung bình',
     notRecommended:
       'Không khuyến nghị ngâm lá, hoa, củ tươi (sả, hương nhu, lá bưởi, hoa bưởi, gừng, nghệ, gấc tươi…) vào dầu dừa, dầu ăn rồi cất dùng dần. Nước trong nguyên liệu tươi lắng xuống đáy lọ, cùng đất cát và vi sinh bám trên lá là chỗ cho nấm mốc, vi khuẩn phát triển; dầu thì ôi nhanh trong trời nóng. Lọ dầu nhìn trong vẫn có thể đã nhiễm. Nếu muốn dầu ngâm: dùng thảo mộc phơi hoặc sấy khô hoàn toàn, ngâm trong dầu sạch, lọc kỹ qua vải mịn, thêm tocopherol 0,5 %, đựng chai khô, dùng trong 1–3 tháng; hoặc dùng chiết xuất, tinh dầu có nguồn gốc từ nhà cung cấp mỹ phẩm, đã có liều dùng trong thư viện nguyên liệu.',
     summary: 'Cảnh báo vì sao dầu ngâm nguyên liệu tươi dễ hỏng; gợi ý cách làm với thảo mộc khô.',
@@ -7013,7 +7031,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'mat-na-tu-tron-do-an',
     name: 'Mặt nạ tự trộn từ chanh, trứng, baking soda, kem đánh răng',
-    group: 'special', productType: 'rinse_off', water: true, level: 'Dễ',
+    group: 'special', category: 'duong-mat', productType: 'rinse_off', water: true, level: 'Dễ',
     notRecommended:
       'Không khuyến nghị các công thức đắp mặt trộn từ đồ bếp hay gặp trên mạng. Nước cốt chanh, vỏ chanh có furocoumarin: bôi rồi ra nắng có thể gây bỏng rộp và thâm sạm kéo dài nhiều tháng (viêm da do thực vật và ánh sáng). Chanh còn có pH khoảng 2, rát và bong da. Baking soda có pH khoảng 8–9, kem đánh răng có chất tạo bọt, hương bạc hà và đôi khi fluor: cả hai làm hỏng hàng rào da, đỏ rát, nổi mụn. Trứng sống có thể mang Salmonella, dễ dính vào miệng, mắt khi đắp. Sữa chua, cà chua, dưa leo, mật ong trộn sẵn để tủ lạnh hỏng sau vài giờ. Muốn đắp mặt: dùng mẫu Mặt nạ đất sét, Mặt nạ bột nghệ không ố vàng hoặc Mặt nạ ngủ, pha từng lần.',
     summary: 'Cảnh báo các mẹo đắp mặt bằng đồ bếp; không có công thức.',
@@ -7037,7 +7055,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-tay-long-tu-che',
     name: 'Kem tẩy lông tự chế bằng vôi, hoá chất',
-    group: 'special', productType: 'rinse_off', water: true, level: 'Nâng cao',
+    group: 'special', category: 'bao-ve', productType: 'rinse_off', water: true, level: 'Nâng cao',
     notRecommended:
       'Không tự pha kem tẩy lông. Kem tẩy lông làm đứt sợi lông bằng muối thioglycolat trong môi trường kiềm mạnh; EU chỉ cho phép thioglycolat trong sản phẩm tẩy lông tới 5 % và pH không quá 12,7, kèm cảnh báo bắt buộc trên nhãn. Ở nhà không đo và giữ được mức pH đó, còn mẹo dân gian dùng vôi tôi (canxi hydroxit), tro bếp hay xút có thể gây bỏng kiềm sâu, để sẹo, nhất là ở nách, bẹn. Nên chọn: dao cạo với gel cạo, wax đường (đường, nước cốt chanh nấu, không bôi lên da rồi ra nắng), hoặc kem tẩy lông bán sẵn đã công bố, thử trước 24 giờ ở mặt trong cổ tay và để đúng thời gian ghi trên nhãn.',
     summary: 'Cảnh báo vì sao không tự pha kem tẩy lông; gợi ý cách thay thế.',
@@ -7061,7 +7079,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'nhuom-henna-den',
     name: 'Henna đen, thuốc nhuộm "thảo dược" phủ bạc tự trộn',
-    group: 'special', productType: 'rinse_off', water: false, level: 'Nâng cao',
+    group: 'special', category: 'toc', productType: 'rinse_off', water: false, level: 'Nâng cao',
     notRecommended:
       'Không vẽ "henna đen" lên da và không tự trộn bột nhuộm đen "thảo dược" không rõ nguồn. Henna thật (lá móng, Lawsonia inermis) chỉ cho màu cam đỏ; muốn ra màu đen nhanh, người bán thường trộn p-phenylenediamin (PPD), chất nhuộm tóc oxy hoá. PPD bị cấm dùng trên da, lông mày, hình xăm; trong thuốc nhuộm tóc tại EU chỉ được tối đa 2 % sau khi pha và phải có cảnh báo dị ứng. Vẽ PPD lên da có thể gây phồng rộp, sẹo, và làm cơ thể dị ứng PPD suốt đời: lần sau nhuộm tóc có thể sưng mặt, phải cấp cứu. Muốn nhuộm phủ bạc: dùng thuốc nhuộm đã công bố, thử dị ứng sau tai 48 giờ mỗi lần; muốn dùng lá móng thì chấp nhận màu cam đỏ, mua bột henna nguyên chất có nguồn, thử dị ứng trước.',
     summary: 'Cảnh báo henna đen và bột nhuộm đen tự trộn; không có công thức.',
@@ -7085,7 +7103,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'khan-uot-tu-lam',
     name: 'Khăn ướt tự làm cho em bé, cho cả nhà',
-    group: 'special', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'special', category: 'lam-sach', productType: 'leave_on', water: true, level: 'Nâng cao',
     notRecommended:
       'Không khuyến nghị tự làm khăn ướt, nhất là cho em bé. Khăn giấy ngâm dung dịch trong hộp là môi trường gần như lý tưởng cho vi sinh: rất nhiều nước, nhiều bề mặt, mở nắp lấy tay mỗi lần dùng. Khăn ướt bán sẵn phải qua thử thách hệ bảo quản và kiểm vi sinh; hệ bảo quản tự pha ở nhà thường không đủ, còn tăng chất bảo quản thì dễ kích ứng da bé (trước đây methylisothiazolinone trong khăn ướt đã gây nhiều ca dị ứng tới mức bị cấm trong sản phẩm lưu trên da tại EU). Với em bé: dùng khăn vải mềm giặt sạch, nhúng nước ấm, mỗi lần một khăn, rồi thấm khô; khi đi ra ngoài dùng khăn ướt bán sẵn có công bố, không hương.',
     summary: 'Cảnh báo vì sao khăn ướt tự làm dễ nhiễm khuẩn; gợi ý cách thay thế.',
@@ -7109,7 +7127,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'tam-trang-tu-che',
     name: 'Tắm trắng tự chế, ủ trắng bằng oxy già và kem kích trắng',
-    group: 'special', productType: 'rinse_off', water: true, level: 'Nâng cao',
+    group: 'special', category: 'duong-the', productType: 'rinse_off', water: true, level: 'Nâng cao',
     notRecommended:
       'Không tự làm và không tắm trắng. Các gói "tắm trắng", "ủ trắng" ở spa nhỏ hay bán online thường trộn kem "kích trắng" không rõ thành phần với oxy già (hydro peroxit), bột tẩy hoặc thuốc tẩy tóc rồi ủ khắp người. Oxy già trong sản phẩm bôi da tại EU bị giới hạn tối đa 4 %, còn nồng độ trong các hỗn hợp tự pha thì không ai biết: có thể gây bỏng, rát, bong da diện rộng. Cái "trắng" sau khi tắm chủ yếu là lông bị tẩy màu và lớp da ngoài bị bong, vài tuần sau da sạm lại, thậm chí sạm hơn sau khi ra nắng. Kem "kích trắng" trộn kèm có thể chứa hydroquinon, thuỷ ngân, corticoid như kem trộn. Muốn da đều màu: kem chống nắng mỗi ngày, mặc áo khi đi nắng, và mẫu Sữa dưỡng thể hoặc Serum có niacinamide ở liều thường dùng.',
     summary: 'Cảnh báo về tắm trắng, ủ trắng tự pha; không có công thức.',
@@ -7133,7 +7151,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'tron-thuoc-vao-my-pham',
     name: 'Trộn thuốc vào kem, dầu gội tự làm',
-    group: 'special', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'special', category: 'khac', productType: 'leave_on', water: true, level: 'Nâng cao',
     notRecommended:
       'Không trộn thuốc vào mỹ phẩm tự làm. Hay gặp nhất: tán thuốc kháng sinh, corticoid (dexamethason, clobetasol), tretinoin vào kem dưỡng để "trị mụn, trắng da"; đổ minoxidil, ketoconazole vào dầu gội để "mọc tóc, trị gàu". Những chất này là thuốc: liều, vùng bôi và thời gian dùng phải theo đơn, và phần lớn bị cấm trong mỹ phẩm tại Việt Nam, ASEAN và EU. Trộn vào kem thì không biết nồng độ, không biết thuốc có bền trong kem không, và cả nhà có thể dùng chung. Corticoid bôi lâu gây teo da, giãn mạch, mụn, lệ thuộc thuốc; tretinoin gây kích ứng và không được dùng khi mang thai; kháng sinh bôi kéo dài làm vi khuẩn kháng thuốc; minoxidil có thể chảy vào mắt, mọc lông mặt, và nguy hiểm nếu trẻ em hay thú nuôi liếm phải. Nếu đang dùng thuốc: dùng riêng theo đơn, và chọn mỹ phẩm dịu, không hoạt chất mạnh để dùng kèm.',
     summary: 'Cảnh báo về trộn thuốc vào kem, dầu gội; không có công thức.',
@@ -7157,7 +7175,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'tinh-dau-nguyen-chat-boi-truc-tiep',
     name: 'Bôi tinh dầu nguyên chất lên da, chấm mụn, nhỏ rốn',
-    group: 'special', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'special', category: 'duong-mat', productType: 'leave_on', water: false, level: 'Dễ',
     notRecommended:
       'Không bôi tinh dầu nguyên chất (chưa pha loãng) lên da. Hay gặp: chấm tinh dầu tràm trà nguyên chất lên mụn, xoa tinh dầu sả, bạc hà, khuynh diệp lên ngực, mũi trẻ, nhỏ tinh dầu vào rốn "chữa bệnh", nhỏ vào nước tắm không có chất hoà tan. Tinh dầu nguyên chất có thể gây bỏng rát, viêm da, và làm da mẫn cảm vĩnh viễn với chính tinh dầu đó, nhất là tinh dầu đã cũ bị oxy hoá. Tinh dầu cam, chanh, bergamot nguyên chất trên da rồi ra nắng gây bỏng và thâm. Bạc hà, khuynh diệp, long não gần mũi trẻ nhỏ có thể gây co thắt đường thở; trẻ uống nhầm vài ml tinh dầu có thể ngộ độc nặng. Nhỏ rốn không có bằng chứng tác dụng. Dùng tinh dầu thì pha loãng theo liều trong thư viện nguyên liệu (thường dưới 1 % với sản phẩm lưu trên da), qua chất mang như dầu nền hoặc chất hoà tan.',
     summary: 'Cảnh báo dùng tinh dầu nguyên chất trên da; chỉ cách pha loãng an toàn.',
@@ -7181,7 +7199,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'mat-na-lot-keo-sua',
     name: 'Mặt nạ lột mụn đầu đen tự trộn bằng keo sữa',
-    group: 'special', productType: 'rinse_off', water: true, level: 'Dễ',
+    group: 'special', category: 'duong-mat', productType: 'rinse_off', water: true, level: 'Dễ',
     notRecommended:
       'Không trộn keo sữa (keo dán giấy PVA), keo nến, than hoạt tính hay bột gelatin rồi đắp lên mũi để lột mụn đầu đen. Keo văn phòng phẩm không phải mỹ phẩm: không kiểm vi sinh, có thể chứa chất bảo quản dễ gây dị ứng. Khi lột, lớp màng kéo theo lông tơ và lớp sừng ngoài cùng nhiều hơn là nhân mụn; da đỏ, rát, lỗ chân lông nhìn sạch được vài giờ rồi lại đầy. Gelatin, keo nến nấu nóng còn có thể gây bỏng. Muốn giảm mụn đầu đen: rửa mặt dịu, dùng BHA ở liều thường dùng hoặc mặt nạ đất sét, và lấy nhân ở nơi có dụng cụ vô trùng.',
     summary: 'Cảnh báo mặt nạ lột tự trộn bằng keo; không có công thức.',
@@ -7205,7 +7223,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dap-la-thuoc-nam-len-mat',
     name: 'Đắp lá, thuốc nam tự giã lên mặt, lên vết thương',
-    group: 'special', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'special', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Dễ',
     notRecommended:
       'Không khuyến nghị giã lá tươi, củ tươi đắp lên mặt để trị mụn, nám, hay đắp lên vết thương, vết bỏng. Lá vườn mang đất, phân bón, vi khuẩn (kể cả vi khuẩn uốn ván khi đắp lên vết thương hở); nhựa một số lá như trầu không, lá ớt, cây xương rồng, lá móng có thể gây viêm da, phồng rộp. Các loại "thuốc nam trị nám, trị mụn" bán online không nhãn, không công bố đã nhiều lần bị phát hiện trộn corticoid, hydroquinon, thậm chí thuỷ ngân: da đẹp lên nhanh rồi phụ thuộc thuốc. Thảo mộc trong mỹ phẩm nên ở dạng chiết xuất đã chuẩn hoá, có nguồn, với liều trong thư viện nguyên liệu; mụn, nám, vết thương cần được khám và điều trị đúng.',
     summary: 'Cảnh báo đắp lá tươi, thuốc nam không nhãn; không có công thức.',
@@ -7229,7 +7247,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'peel-axit-nong-do-cao-tai-nha',
     name: 'Peel da tại nhà bằng axit nồng độ cao',
-    group: 'special', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'special', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Nâng cao',
     notRecommended:
       'Không tự peel da bằng axit nồng độ cao mua online (glycolic 30–70 %, TCA, dung dịch Jessner, "peel tảo", "thay da sinh học" không rõ thành phần). Các mức này là thủ thuật do bác sĩ da liễu làm, có trung hoà, theo dõi và xử trí biến chứng. Tự làm ở nhà dễ bỏng hoá chất, nhiễm trùng, sẹo; da châu Á như da người Việt đặc biệt dễ thâm sau viêm, vệt thâm có thể kéo dài nhiều tháng, nhất là khi ra nắng ngay sau đó. Với người dùng tự làm, các hướng dẫn an toàn thường giữ AHA ở mức không quá 10 % và pH không dưới 3,5; thư viện nguyên liệu cũng giới hạn glycolic tối đa 10 %. Muốn tẩy tế bào chết: dùng mẫu Toner AHA hoặc Serum BHA ở liều thường dùng, và chống nắng mỗi ngày.',
     summary: 'Cảnh báo peel axit nồng độ cao tại nhà; chỉ về mẫu AHA, BHA liều an toàn.',
@@ -7253,7 +7271,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'lan-kim-cay-trang-tai-nha',
     name: 'Lăn kim, "cấy trắng", "cấy tảo" tại nhà và spa không phép',
-    group: 'special', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'special', category: 'thu-thuat', productType: 'leave_on', water: true, level: 'Nâng cao',
     notRecommended:
       'Không tự lăn kim, dùng bút kim ở nhà, và không làm các dịch vụ "cấy trắng", "cấy phấn", "cấy tảo", "cấy collagen" ở nơi không phải cơ sở y tế. Kim tạo hàng nghìn vết thủng trên da: nếu kim, tay, da không vô trùng, hoặc "tinh chất" bôi lên không phải loại vô trùng dùng cho da tổn thương, vi khuẩn có thể vào sâu, gây nhiễm trùng, nổi cục u hạt, sẹo, thâm kéo dài. Mỹ phẩm, kể cả mẫu trong Xưởng, được làm để bôi lên da lành, không phải để đưa xuống dưới da. Các thủ thuật vi kim là việc của bác sĩ da liễu với dụng cụ vô trùng dùng một lần.',
     summary: 'Cảnh báo lăn kim tại nhà, dịch vụ "cấy" không phép; không có công thức.',
@@ -7277,7 +7295,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'nuoc-hoa-cho-em-be',
     name: 'Nước hoa, xịt thơm, phấn thơm cho em bé',
-    group: 'special', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'special', category: 'khac', productType: 'leave_on', water: true, level: 'Dễ',
     notRecommended:
       'Không khuyến nghị tự pha nước hoa, xịt thơm hay phấn rôm có mùi thơm cho trẻ sơ sinh và trẻ nhỏ. Da trẻ mỏng, hấp thu nhiều hơn so với cân nặng, và hương liệu, tinh dầu là nhóm hay gây viêm da tiếp xúc, mẫn cảm kéo dài; cồn trong xịt thơm làm khô, rát da. Xịt gần mặt, phấn bay bụi có thể làm trẻ hít vào, kích ứng đường thở. Mùi thơm không làm em bé sạch hơn hay khoẻ hơn; trẻ chỉ cần tắm bằng sữa tắm dịu không mùi và dưỡng ẩm khi da khô. Nếu người lớn muốn dùng nước hoa, xịt lên quần áo của mình, tránh bế trẻ áp mặt vào chỗ vừa xịt.',
     summary: 'Cảnh báo hương liệu, tinh dầu cho trẻ nhỏ; khuyên dùng loại không mùi.',
@@ -7301,7 +7319,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'boi-dau-tam-nang-cho-da-nau',
     name: 'Bôi dầu dừa, dầu ăn rồi tắm nắng cho da nâu',
-    group: 'special', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'special', category: 'bao-ve', productType: 'leave_on', water: false, level: 'Dễ',
     notRecommended:
       'Không bôi dầu dừa, dầu ăn, dầu baby hay "dầu tắm nắng" tự pha rồi nằm phơi nắng để da rám nâu nhanh. Dầu không chống được tia UV đáng kể; lớp dầu bóng còn làm người ta nằm nắng lâu hơn, dễ cháy nắng, phồng rộp. Da rám nâu chính là dấu hiệu da đã bị tia UV làm tổn thương: về lâu dài gây nám, đốm nâu, lão hoá sớm và tăng nguy cơ ung thư da. Ở Việt Nam chỉ số UV giữa trưa thường ở mức rất cao đến cực cao, chỉ vài chục phút là đủ bỏng. Muốn da màu nâu: dùng sản phẩm tạo màu không cần nắng (chứa DHA) mua có nhãn, và vẫn chống nắng khi ra ngoài.',
     summary: 'Cảnh báo tắm nắng với dầu; không có công thức.',
@@ -7325,7 +7343,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'tron-nhieu-serum-hoat-chat',
     name: 'Trộn chung nhiều serum hoạt chất vào một lọ',
-    group: 'special', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'special', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Nâng cao',
     notRecommended:
       'Không đổ chung retinol, AHA, BHA, vitamin C, niacinamide, benzoyl peroxid… vào một lọ để "dùng một lần cho đủ". Mỗi serum được làm ở một pH riêng: vitamin C axit ascorbic cần pH thấp, retinol và niacinamide ở pH gần trung tính, AHA cần pH 3,5–4. Trộn lại thì pH ra một mức giữa chừng, có chất mất tác dụng, có chất bị phân huỷ nhanh hơn (vitamin C, retinol dễ oxy hoá), hệ bảo quản và chất tạo đặc có thể bị phá. Cộng dồn nhiều hoạt chất mạnh trên cùng vùng da còn dễ gây đỏ, bong, rát, nhất là khi trời nắng. Muốn dùng nhiều hoạt chất: dùng từng sản phẩm riêng, xen kẽ sáng tối hoặc ngày, thử từng thứ một, và chống nắng.',
     summary: 'Cảnh báo trộn serum hoạt chất; gợi ý dùng xen kẽ.',
@@ -7349,7 +7367,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-danh-rang-len-mun-vet-bong',
     name: 'Bôi kem đánh răng lên mụn, lên vết bỏng',
-    group: 'special', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'special', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Dễ',
     notRecommended:
       'Không chấm kem đánh răng lên mụn qua đêm, và không bôi kem đánh răng, nước mắm, lòng trắng trứng, dầu ăn, mỡ trăn lên vết bỏng. Kem đánh răng được làm cho răng: chất tạo bọt, hương bạc hà, fluor, chất mài mòn, độ pH kiềm có thể làm da quanh mụn đỏ rát, bong, để lại vết thâm lâu hơn chính cái mụn. Trên vết bỏng, các thứ này giữ nhiệt lại trong da, dễ nhiễm trùng và che mất mức độ bỏng khi đến khám. Sơ cứu bỏng nhiệt: xả nước mát sạch (không phải nước đá) khoảng 20 phút, tháo nhẫn, đồng hồ, che bằng gạc sạch.',
     summary: 'Cảnh báo dùng kem đánh răng, mẹo dân gian cho mụn và bỏng; chỉ cách sơ cứu bỏng.',
@@ -7373,7 +7391,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'chanh-baking-soda-tri-tham-nach',
     name: 'Chà chanh, baking soda để trị thâm nách, thâm bẹn',
-    group: 'special', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'special', category: 'duong-the', productType: 'leave_on', water: true, level: 'Dễ',
     notRecommended:
       'Không chà chanh, giấm, baking soda, muối, bột nghệ trộn chanh lên nách, bẹn, cổ để "tẩy thâm". Nước chanh rất chua, có chất làm da nhạy nắng, dễ gây bỏng rát rồi để lại vết thâm sậm hơn. Baking soda lại có tính kiềm, phá lớp bảo vệ của da. Chà xát mạnh ở vùng nếp gấp vốn đã bị cọ xát gây viêm, mà viêm lại sinh thâm. Thâm nách thường do cạo, nhổ lông, cọ xát áo, lăn khử mùi gây kích ứng; giảm những thứ đó mới là hướng đúng. Một dạng thâm khác cần chú ý: da nách, gáy, bẹn sẫm màu, dày, sờ như nhung, có thể là dấu hiệu kháng insulin hoặc tiểu đường, nên đi khám và thử đường huyết.',
     summary: 'Cảnh báo chà chanh, baking soda vùng nếp gấp; chỉ dấu hiệu cần đi khám.',
@@ -7397,7 +7415,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'tay-toc-oxy-gia-tai-nha',
     name: 'Tẩy tóc tại nhà bằng oxy già, bột tẩy không nhãn',
-    group: 'special', productType: 'rinse_off', water: true, level: 'Nâng cao',
+    group: 'special', category: 'toc', productType: 'rinse_off', water: true, level: 'Nâng cao',
     notRecommended:
       'Không tự pha thuốc tẩy tóc bằng oxy già mua ngoài (nhất là loại công nghiệp 30–50 %), trộn với amoniac, bột tẩy không nhãn hay xà phòng. Theo quy định mỹ phẩm EU và ASEAN, hydrogen peroxide trong sản phẩm cho tóc tối đa 12 % (40 vol) và phải ghi cảnh báo; nồng độ cao hơn có thể làm bỏng da đầu, rụng tóc từng mảng, và gây tổn thương nặng nếu bắn vào mắt. Thuốc tẩy ủ trong túi nilon, dưới nắng hoặc máy sấy sinh nhiệt mạnh hơn. Muốn tẩy tóc: làm ở tiệm, hoặc dùng bộ sản phẩm có nhãn tiếng Việt, số công bố, làm thử phản ứng da 48 giờ trước, đeo găng tay, kính.',
     summary: 'Cảnh báo tự pha thuốc tẩy tóc; không có công thức.',
@@ -7421,7 +7439,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'my-pham-tu-lam-khi-xa-tri-hoa-tri',
     name: 'Mỹ phẩm tự làm cho người đang xạ trị, hoá trị',
-    group: 'special', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'special', category: 'khac', productType: 'leave_on', water: true, level: 'Nâng cao',
     notRecommended:
       'Xưởng không đưa công thức tự làm để bôi lên vùng da đang xạ trị hay cho người đang hoá trị. Da vùng xạ trị có thể đỏ, bong, trợt như bỏng nắng nặng; nhiều bệnh viện có hướng dẫn riêng về loại kem được bôi, thời điểm bôi so với giờ chiếu xạ. Khi hoá trị, bạch cầu có lúc xuống thấp, một lọ kem tự làm nhiễm khuẩn (điều khó biết khi làm ở nhà) có thể gây nhiễm trùng nặng. Thuốc hoá trị, thuốc nhắm trúng đích còn gây những phản ứng da riêng như nổi mụn, nứt đầu ngón, bong da tay chân cần được bác sĩ xử trí. Người thân muốn giúp: hỏi điều dưỡng, bác sĩ ung bướu loại kem dưỡng không mùi được phép dùng, mua sản phẩm có nhãn, mỗi người một tuýp.',
     summary: 'Cảnh báo mỹ phẩm tự làm khi điều trị ung thư; chỉ hỏi đội điều trị.',
@@ -7445,7 +7463,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-danh-rang-tu-lam',
     name: 'Kem đánh răng tự làm, than hoạt tính, baking soda, chanh',
-    group: 'special', productType: 'rinse_off', water: true, level: 'Dễ',
+    group: 'special', category: 'khac', productType: 'rinse_off', water: true, level: 'Dễ',
     notRecommended:
       'Không khuyến nghị tự làm kem đánh răng hay đánh răng bằng than hoạt tính, baking soda, chanh, muối hột, vỏ cau. Kem tự làm thường không có fluor, thành phần đã được chứng minh giúp ngừa sâu răng; dùng lâu thay kem có fluor là bỏ đi lớp bảo vệ chính. Than hoạt tính, muối hạt to mài mòn men răng, làm răng ê buốt; chanh, giấm có tính axit làm mòn men. Răng nhìn trắng hơn vài ngày là do mài lớp ố, không phải tẩy trắng an toàn. Hãy dùng kem đánh răng có fluor mua có nhãn, đánh 2 lần mỗi ngày; trẻ nhỏ dùng lượng bằng hạt gạo (dưới 3 tuổi) hoặc hạt đậu (3–6 tuổi) và có người lớn trông.',
     summary: 'Cảnh báo kem đánh răng tự làm; khuyên dùng kem có fluor.',
@@ -7469,7 +7487,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'lau-mat-bang-con-nuoc-rua-tay-kho',
     name: 'Lau mặt bằng cồn, nước rửa tay khô để trị mụn, sát khuẩn',
-    group: 'special', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'special', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Dễ',
     notRecommended:
       'Không lau mặt bằng cồn 70–90 độ, nước rửa tay khô hay nước sát khuẩn để "làm khô mụn", "sát khuẩn da". Cồn nồng độ cao làm bay lớp dầu bảo vệ, da rát, bong, đỏ; da bị kích ứng có thể tiết dầu nhiều hơn và mụn viêm lâu lành, để thâm. Nước rửa tay khô được làm cho da tay, thường có hương, chất làm đặc không dành cho mặt; loại không rõ nguồn còn có thể lẫn methanol, chất độc khi hấp thu. Cồn bắn vào mắt gây bỏng giác mạc. Với mụn: rửa mặt dịu ngày 2 lần, dùng sản phẩm BHA, niacinamide ở liều thường dùng; mụn nhiều, mụn bọc, để sẹo: đi khám.',
     summary: 'Cảnh báo dùng cồn, nước rửa tay khô trên mặt; chỉ hướng chăm mụn.',
@@ -7493,7 +7511,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'ngam-chan-nuoc-nong-nguoi-tieu-duong',
     name: 'Ngâm chân nước nóng, nước muối, lá cho người tiểu đường',
-    group: 'special', productType: 'rinse_off', water: true, level: 'Dễ',
+    group: 'special', category: 'thu-thuat', productType: 'rinse_off', water: true, level: 'Dễ',
     notRecommended:
       'Người tiểu đường không nên ngâm chân nước nóng, nước muối, nước lá, nước gừng sả lâu, và không dùng các mẫu ngâm chân thông thường trong Xưởng. Tiểu đường lâu năm làm giảm cảm giác ở bàn chân: nước bỏng mà vẫn thấy "ấm vừa", nhiều người chỉ phát hiện phồng rộp khi đã muộn. Ngâm lâu làm da mềm bở, khô nứt sau đó, dễ thành vết loét; vết loét ở chân người tiểu đường lành chậm, dễ nhiễm trùng. Thay vào đó: rửa chân nước ấm (người nhà thử bằng khuỷu tay hoặc nhiệt kế, dưới khoảng 37 °C) trong vài phút, lau khô kẽ chân, xem bàn chân mỗi ngày, bôi kem dưỡng tránh kẽ ngón.',
     summary: 'Cảnh báo ngâm chân nóng ở người tiểu đường; chỉ cách chăm chân an toàn.',
@@ -7517,7 +7535,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'rua-tay-bang-xang-dau-hoa',
     name: 'Rửa tay bằng xăng, dầu hoả, thinner, axeton',
-    group: 'special', productType: 'rinse_off', water: false, level: 'Dễ',
+    group: 'special', category: 'lam-sach', productType: 'rinse_off', water: false, level: 'Dễ',
     notRecommended:
       'Không rửa tay, lau da bằng xăng, dầu hoả, dầu diesel, thinner, xăng thơm hay axeton công nghiệp để tẩy sơn, dầu nhớt, keo. Các dung môi này hoà tan lớp dầu bảo vệ của da, gây khô nứt, viêm da; một số chất như benzen trong xăng có thể thấm qua da, và hít hơi trong phòng kín gây chóng mặt, buồn nôn. Rửa xong tay vẫn dính dung môi, gặp lửa thuốc lá, bếp gas dễ bắt cháy. Thay vào đó: đeo găng khi làm, lau bớt bằng giẻ khô, dùng dầu rửa tay hoặc chất tẩy rửa tay cho thợ có nhãn, rồi rửa xà phòng.',
     summary: 'Cảnh báo dùng dung môi rửa tay; chỉ về mẫu Dầu rửa tay sau sơn.',
@@ -7541,7 +7559,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'nhuom-mi-long-may-tai-nha',
     name: 'Tự nhuộm lông mi, lông mày bằng thuốc nhuộm tóc',
-    group: 'special', productType: 'rinse_off', water: true, level: 'Nâng cao',
+    group: 'special', category: 'trang-diem-mat', productType: 'rinse_off', water: true, level: 'Nâng cao',
     notRecommended:
       'Không dùng thuốc nhuộm tóc, henna, hay bộ nhuộm mi mua online không nhãn để tự nhuộm lông mi, lông mày ở nhà. Thuốc nhuộm tóc thường chứa PPD và chất oxy hoá, có thể gây dị ứng nặng làm sưng mí, chảy nước mắt; dính vào mắt có thể làm tổn thương giác mạc. Cơ quan Quản lý Thực phẩm và Dược phẩm Mỹ (FDA) chưa cho phép chất màu nào để nhuộm vĩnh viễn lông mi, lông mày. Ở những nơi cho phép, việc này thường dành cho người làm nghề, có thử phản ứng da trước 48 giờ. Muốn lông mày đậm hơn: dùng chì, bột kẻ mày; lông mi: mascara, tẩy trang kỹ mỗi tối.',
     summary: 'Cảnh báo tự nhuộm mi, mày; gợi ý dùng mỹ phẩm trang điểm.',
@@ -7565,7 +7583,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'tay-not-ruoi-mun-coc-tai-nha',
     name: 'Tẩy nốt ruồi, mụn cóc, mụn thịt tại nhà bằng kem, vôi, tỏi',
-    group: 'special', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'special', category: 'thu-thuat', productType: 'leave_on', water: true, level: 'Nâng cao',
     notRecommended:
       'Không dùng kem tẩy nốt ruồi bán online, vôi tôi, tỏi giã, axit chấm, bút đốt điện mua mạng để tự tẩy nốt ruồi, mụn cóc, mụn thịt. Các loại kem "tẩy nốt ruồi" thường là chất ăn mòn mạnh, để lại vết bỏng, sẹo lõm, sẹo lồi. Nguy hiểm hơn: một nốt ruồi bị đốt mất không còn để bác sĩ xem, trong khi có những nốt cần sinh thiết vì có thể là ung thư da; tẩy dở dang còn làm chậm phát hiện. Mụn cóc do virus, chấm vôi tỏi dễ lan sang vùng da xung quanh. Hãy đi khám da liễu để được xem nốt và chọn cách loại bỏ phù hợp.',
     summary: 'Cảnh báo tự tẩy nốt ruồi, mụn cóc; chỉ dấu hiệu nốt ruồi cần khám.',
@@ -7589,7 +7607,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'thuoc-moc-toc-tu-che-gung-toi-ot',
     name: 'Thuốc mọc tóc tự chế bằng gừng, tỏi, ớt, hành',
-    group: 'special', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'special', category: 'toc', productType: 'leave_on', water: true, level: 'Dễ',
     notRecommended:
       'Không khuyến nghị xoa gừng, tỏi, ớt, hành giã hay ngâm rượu lên da đầu để "kích thích mọc tóc". Tỏi, ớt, hành có thể gây bỏng rát, viêm da tiếp xúc, phồng rộp da đầu; rượu ngâm làm khô, bong da đầu. Cảm giác nóng rát không có nghĩa là thuốc đang tác dụng. Rụng tóc có nhiều nguyên nhân rất khác nhau: rụng tóc kiểu nam, kiểu nữ, rụng tóc từng mảng, sau sốt hay sau sinh, thiếu sắt, bệnh tuyến giáp, nấm da đầu. Mỗi loại cần cách xử lý riêng, có loại cần thuốc bác sĩ kê. Mỹ phẩm trong Xưởng chỉ chăm sóc tóc và da đầu, không làm mọc tóc.',
     summary: 'Cảnh báo thuốc mọc tóc tự chế; chỉ nguyên nhân rụng tóc cần khám.',
@@ -7613,7 +7631,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'xong-mat-noi-nuoc-soi',
     name: 'Xông mặt bằng nồi nước sôi, nồi lá',
-    group: 'special', productType: 'rinse_off', water: true, level: 'Dễ',
+    group: 'special', category: 'duong-mat', productType: 'rinse_off', water: true, level: 'Dễ',
     notRecommended:
       'Không khuyến nghị trùm khăn xông mặt trên nồi nước vừa sôi, nồi lá xông, để "mở lỗ chân lông", "thải độc da". Hơi nước sát mặt và nồi nước sôi có thể gây bỏng mặt, bỏng mắt; trẻ nhỏ, người già, người đang mệt dễ làm đổ nồi. Hơi nóng làm giãn mạch, khiến da đỏ, giãn mao mạch, chàm và mụn viêm nặng hơn; lỗ chân lông không "mở ra, đóng lại" như lời quảng cáo. Tinh dầu, lá thơm trong nồi xông có thể kích ứng mắt, đường thở. Muốn làm sạch da: rửa mặt bằng nước ấm và sữa rửa mặt dịu là đủ.',
     summary: 'Cảnh báo xông mặt nồi nước sôi; chỉ cách làm sạch dịu.',
@@ -7637,7 +7655,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'vet-sua-dot-nuoc-tieu-cat',
     name: 'Chà cát, tưới nước tiểu, nước ngọt lên vết sứa đốt',
-    group: 'special', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'special', category: 'thu-thuat', productType: 'leave_on', water: true, level: 'Dễ',
     notRecommended:
       'Không chà cát, chà khăn, tưới nước tiểu hay dội nước ngọt lên vết sứa đốt, và không bôi kem, dầu tự làm lên đó. Trên da còn bám những túi nọc nhỏ li ti của xúc tu; chà xát hay đổi sang nước ngọt có thể làm chúng phóng thêm nọc. Nước tiểu không có tác dụng như lời đồn. Một số loài sứa ở biển Việt Nam có nọc rất mạnh, có thể gây khó thở, rối loạn nhịp tim. Sơ cứu thường dùng: lên bờ, rửa bằng nhiều nước biển, gỡ xúc tu bằng nhíp hoặc mép thẻ nhựa (đeo găng nếu có), báo cứu hộ bãi biển; làm theo hướng dẫn của nhân viên y tế tại chỗ.',
     summary: 'Cảnh báo mẹo dân gian khi bị sứa đốt; chỉ cách sơ cứu và dấu hiệu cấp cứu.',
@@ -7661,7 +7679,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'tri-chay-bang-dau-hoa-thuoc-tru-sau',
     name: 'Trị chấy bằng dầu hoả, xăng, thuốc trừ sâu',
-    group: 'special', productType: 'rinse_off', water: true, level: 'Dễ',
+    group: 'special', category: 'toc', productType: 'rinse_off', water: true, level: 'Dễ',
     notRecommended:
       'Không gội, ủ đầu bằng dầu hoả, xăng, thuốc trừ sâu, thuốc diệt gián, thuốc bôi ghẻ cho gia súc để trị chấy, nhất là cho trẻ em. Các chất này có thể gây bỏng da đầu, ngộ độc khi thấm qua da hoặc hít phải, và rất dễ bắt lửa. Đã có trẻ bị bỏng nặng khi đầu tóc còn dầu hoả lại gần bếp, nến. Cách an toàn: chải ướt tóc với dầu xả bằng lược bí răng sát nhiều lần trong 2 tuần; hoặc dùng thuốc trị chấy bán ở nhà thuốc theo đúng hướng dẫn và độ tuổi, hỏi dược sĩ trước khi dùng cho trẻ nhỏ, phụ nữ có thai. Giặt nóng gối, mũ, lược; kiểm tra cả nhà.',
     summary: 'Cảnh báo trị chấy bằng dầu hoả, thuốc trừ sâu; chỉ cách an toàn.',
@@ -7685,7 +7703,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'duoi-ep-toc-tai-nha-formaldehyde',
     name: 'Duỗi, ép, "phục hồi keratin" tại nhà bằng thuốc không nhãn',
-    group: 'special', productType: 'rinse_off', water: true, level: 'Nâng cao',
+    group: 'special', category: 'toc', productType: 'rinse_off', water: true, level: 'Nâng cao',
     notRecommended:
       'Không tự duỗi, ép tóc, "phục hồi keratin", "ủ tảo duỗi" tại nhà bằng thuốc mua online không nhãn. Một số sản phẩm duỗi kiểu keratin chứa formaldehyde hoặc chất giải phóng formaldehyde: khi là, sấy ở nhiệt cao, hơi formaldehyde bốc lên gây cay mắt, khó thở; EU đã cấm formaldehyde làm thành phần mỹ phẩm. Thuốc duỗi dạng kiềm mạnh (hydroxide, thioglycolat) để quá giờ có thể gây bỏng da đầu, rụng tóc. Muốn duỗi: làm ở tiệm có thông gió, hỏi rõ thành phần, tránh sản phẩm ghi "keratin" mà không công bố thành phần; không làm khi da đầu trầy, khi mang thai.',
     summary: 'Cảnh báo duỗi, ép tóc tại nhà bằng thuốc không nhãn; nhắc formaldehyde.',
@@ -7709,7 +7727,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'nau-sap-duong-wax-long-tai-nha',
     name: 'Nấu sáp đường, sáp ong wax lông tại nhà',
-    group: 'special', productType: 'rinse_off', water: false, level: 'Nâng cao',
+    group: 'special', category: 'bao-ve', productType: 'rinse_off', water: false, level: 'Nâng cao',
     notRecommended:
       'Xưởng không đưa công thức nấu sáp đường (đường, chanh nấu tới màu cánh gián) hay sáp ong để tự wax lông. Đường nấu lên trên 110–120 °C, rất dính, dính lên da là bỏng sâu và khó gỡ; nhiều ca bỏng xảy ra khi thử độ nóng bằng tay, khi nồi đổ, khi hâm lại bằng lò vi sóng làm sáp nóng không đều. Wax vùng kín, nách, mặt còn dễ làm rách da, viêm nang lông. Nếu vẫn muốn wax: mua sáp có nhãn, hâm bằng nồi hâm có kiểm nhiệt, thử trên cổ tay trong mỗi lần, hoặc làm ở tiệm.',
     summary: 'Cảnh báo nấu sáp wax tại nhà; chỉ cách giảm nguy cơ bỏng.',
@@ -7733,7 +7751,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'nan-mun-bang-kim-tai-nha',
     name: 'Nặn mụn bằng kim khâu, tăm, móng tay tại nhà',
-    group: 'special', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'special', category: 'thu-thuat', productType: 'leave_on', water: true, level: 'Dễ',
     notRecommended:
       'Không nặn mụn bằng móng tay, kim khâu, tăm, ghim, đầu bút, nhất là mụn viêm đỏ, mụn bọc. Dụng cụ không vô trùng đưa vi khuẩn vào sâu, nặn mạnh làm vỡ nang lông xuống dưới da, mụn sưng to hơn, lâu lành, để lại thâm và sẹo rỗ. Mụn viêm, mụn mủ ở vùng quanh mũi, môi trên nếu bị nặn mạnh có thể gây nhiễm trùng lan rộng, dù hiếm. Mụn đầu đen, đầu trắng nhỏ có thể để BHA làm thông dần; mụn viêm nhiều, mụn bọc nên khám da liễu, lấy nhân ở nơi có dụng cụ vô trùng.',
     summary: 'Cảnh báo tự nặn mụn bằng dụng cụ không vô trùng; không có công thức.',
@@ -7757,7 +7775,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phan-phu-tu-lam-tu-bot-cong-nghiep',
     name: 'Phấn phủ, phấn rôm tự làm từ bột talc, bột đá, bột màu công nghiệp',
-    group: 'special', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'special', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Dễ',
     notRecommended:
       'Không tự trộn phấn phủ, phấn rôm, phấn mắt từ bột talc, bột đá, bột màu, nhũ mua ở chợ hoá chất, tiệm sơn, tiệm làm đồ thủ công. Bột công nghiệp không được kiểm như nguyên liệu mỹ phẩm: talc có thể lẫn amiăng, bột màu có thể chứa chì, crom, cadimi, nhũ kim loại có cạnh sắc làm trầy mắt. Bột mịn bay bụi khi phủi dễ bị hít vào phổi, nhất là ở trẻ nhỏ. Phấn trong Xưởng chỉ dùng bột, màu có cấp mỹ phẩm, có nguồn rõ ràng.',
     summary: 'Cảnh báo phấn tự trộn từ bột công nghiệp; không có công thức.',
@@ -7781,7 +7799,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'chiet-le-my-pham',
     name: 'Chiết lẻ, sang chai mỹ phẩm để bán hoặc dùng thử',
-    group: 'special', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'special', category: 'khac', productType: 'leave_on', water: true, level: 'Dễ',
     notRecommended:
       'Không khuyến nghị chiết lẻ serum, kem, nước hoa, toner từ chai lớn sang lọ nhỏ để bán "dùng thử" hay chia nhau dùng. Sản phẩm được kiểm vi sinh và hệ bảo quản trong bao bì gốc, kín; mỗi lần mở nắp, rót qua phễu, chai lọ không tiệt trùng, tay, không khí đều có thể đưa vi khuẩn, nấm mốc vào. Lọ chiết thường mất nhãn, mất hạn dùng, số lô, thành phần, cảnh báo; người mua không biết mình đang bôi gì, hết hạn khi nào, và cũng khó truy nguồn khi bị kích ứng. Hàng chiết lẻ còn là chỗ dễ lẫn hàng giả. Muốn thử: xin mẫu thử đóng gói sẵn của hãng, mua cỡ nhỏ chính hãng.',
     summary: 'Cảnh báo chiết lẻ mỹ phẩm; chỉ rủi ro vi sinh và mất thông tin nhãn.',
@@ -7805,7 +7823,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'boi-voi-dau-gio-vet-ong-dot',
     name: 'Bôi vôi, dầu gió, xăng lên vết ong đốt, rết cắn',
-    group: 'special', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'special', category: 'thu-thuat', productType: 'leave_on', water: true, level: 'Dễ',
     notRecommended:
       'Không bôi vôi, dầu gió, xăng, nước tỏi, kem đánh răng hay chanh lên vết ong đốt, kiến ba khoang, rết cắn. Vôi và xăng gây bỏng hoá chất chồng lên vết đốt; dầu gió, tinh dầu làm da rát, dễ viêm. Với ong mật, nên gạt ngòi ra bằng mép thẻ cứng (không bóp), rửa xà phòng và nước, chườm mát. Với kiến ba khoang: rửa ngay bằng xà phòng, không dụi, không chà. Điều quan trọng nhất là nhận ra phản ứng nguy hiểm: ong vò vẽ, ong bắp cày đốt nhiều nốt có thể gây suy thận, sốc; dị ứng nặng có thể xảy ra chỉ sau một nốt.',
     summary: 'Cảnh báo mẹo dân gian khi bị ong đốt, côn trùng cắn; chỉ dấu hiệu cấp cứu.',
@@ -7829,7 +7847,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'nuoc-hoa-hong-tu-chung-cat',
     name: 'Nước hoa hồng tự chưng cất bằng nồi cơm, không chất bảo quản',
-    group: 'special', productType: 'leave_on', water: true, level: 'Trung bình',
+    group: 'special', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Trung bình',
     notRecommended:
       'Không khuyến nghị tự chưng nước hoa hồng, nước lá bằng nồi cơm điện, nồi hấp úp bát rồi đóng chai xịt mặt hằng ngày mà không có chất bảo quản. Nước chưng cất ở nhà không vô trùng: nồi, bát hứng, chai, tay đều mang vi khuẩn, và nước hoa gần như không có gì ngăn vi sinh phát triển; sau vài ngày ở nhiệt độ phòng có thể đã nhiễm khuẩn dù nhìn vẫn trong. Hoa mua ở chợ thường được phun thuốc bảo vệ thực vật. Xịt lên mặt, quanh mắt nhiều lần mỗi ngày là đưa thẳng vi sinh lên da. Muốn dùng nước cất thực vật: mua loại có nhãn, hoặc làm theo mẫu có chất bảo quản và thử vi sinh.',
     summary: 'Cảnh báo nước hoa hồng tự chưng không bảo quản; chỉ về mẫu có bảo quản.',
@@ -7853,7 +7871,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'boi-con-asa-bsi-len-mat',
     name: 'Bôi cồn ASA, cồn BSI, thuốc hắc lào lên mặt, vùng kín',
-    group: 'special', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'special', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Dễ',
     notRecommended:
       'Không tự bôi cồn ASA, cồn BSI, thuốc hắc lào dạng cồn mua ở hiệu thuốc lên mặt, bẹn, vùng kín để trị "nấm", "lang ben", mụn hay ngứa. Đây là thuốc bôi chứa axit salicylic, axit benzoic nồng độ cao trong cồn, dành cho vùng da dày như tay chân, có hướng dẫn riêng. Bôi lên da mỏng ở mặt, nếp gấp dễ gây bỏng rát, bong trợt, thâm kéo dài. Nhiều mảng đỏ ngứa ở mặt, bẹn không phải nấm (có thể chàm, viêm da tiết bã, vảy nến); bôi nhầm thuốc làm bệnh nặng thêm. Đi khám để biết đúng bệnh, dùng thuốc theo chỉ định.',
     summary: 'Cảnh báo bôi cồn ASA, BSI lên da mỏng; không có công thức.',
@@ -7877,7 +7895,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'tron-kem-chong-nang-voi-kem-duong',
     name: 'Trộn kem chống nắng với kem dưỡng, kem nền cho dễ bôi',
-    group: 'special', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'special', category: 'bao-ve', productType: 'leave_on', water: true, level: 'Dễ',
     notRecommended:
       'Không trộn kem chống nắng với kem dưỡng, kem nền, serum trong lòng bàn tay hay vào chung một lọ cho "đỡ bết", "đỡ trắng". Chỉ số SPF được đo với một lượng kem chống nắng khá dày, khoảng 2 mg trên mỗi cm² da; pha loãng ra thì mỗi cm² da chỉ còn một phần lượng đó, và mức bảo vệ có thể giảm nhiều hơn tỉ lệ pha. Trộn còn có thể làm hạt chống nắng vô cơ vón cục, lớp phủ không đều. Kem nền, phấn có ghi SPF cũng thường được bôi quá mỏng để đạt đúng chỉ số. Hãy bôi kem dưỡng trước, đợi thấm, rồi bôi kem chống nắng riêng với đủ lượng, bôi lại sau 2 giờ ở ngoài nắng.',
     summary: 'Cảnh báo pha loãng kem chống nắng; chỉ cách bôi đúng lượng.',
@@ -7901,7 +7919,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'tiem-truyen-trang-da',
     name: 'Tiêm, truyền "trắng da" glutathione, vitamin C tại spa',
-    group: 'special', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'special', category: 'thu-thuat', productType: 'leave_on', water: true, level: 'Nâng cao',
     notRecommended:
       'Không tiêm, truyền "trắng da", "thải độc" bằng glutathione, vitamin C liều cao, "tế bào gốc" ở spa, thẩm mỹ viện hay tại nhà. Chưa có cơ quan quản lý lớn nào phê duyệt tiêm, truyền glutathione để làm trắng da; hiệu quả không được chứng minh đầy đủ. Đưa thuốc thẳng vào mạch máu ở nơi không phải cơ sở y tế có nguy cơ sốc phản vệ, nhiễm trùng, thuốc giả, thuốc nhiễm bẩn, và không có người cấp cứu kịp. Vitamin C liều cao còn có thể nguy hiểm với người có bệnh thận hay thiếu men G6PD. Đây cũng không phải mỹ phẩm: Xưởng chỉ làm sản phẩm bôi ngoài da.',
     summary: 'Cảnh báo tiêm, truyền trắng da ngoài cơ sở y tế; không có công thức.',
@@ -7925,7 +7943,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'tu-xo-khuyen-tai-tai-nha',
     name: 'Tự xỏ khuyên tai, khuyên mũi tại nhà bằng kim khâu',
-    group: 'special', productType: 'leave_on', water: true, level: 'Nâng cao',
+    group: 'special', category: 'thu-thuat', productType: 'leave_on', water: true, level: 'Nâng cao',
     notRecommended:
       'Không tự xỏ khuyên tai, sụn tai, mũi, rốn bằng kim khâu, kim băng hơ lửa, súng bắn khuyên mua online, và không bôi kem, dầu, nghệ, tinh dầu tự làm lên lỗ xỏ mới. Lỗ xỏ là vết thương hở xuyên da; kim không vô trùng, khuyên bằng kim loại rẻ tiền có nickel dễ gây nhiễm trùng, dị ứng, sẹo lồi. Xỏ ở sụn tai mà nhiễm trùng có thể làm biến dạng vành tai. Xỏ ở nơi dùng kim vô trùng dùng một lần, khuyên titan hoặc thép phẫu thuật; chăm sóc lỗ xỏ bằng nước muối sinh lý theo hướng dẫn của người xỏ.',
     summary: 'Cảnh báo tự xỏ khuyên tại nhà, bôi đồ tự làm lên lỗ xỏ mới; không có công thức.',
@@ -7949,7 +7967,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'lan-khu-mui-tu-lam-baking-soda',
     name: 'Lăn khử mùi tự làm bằng baking soda, dầu dừa',
-    group: 'special', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'special', category: 'bao-ve', productType: 'leave_on', water: false, level: 'Dễ',
     notRecommended:
       'Không khuyến nghị công thức lăn khử mùi "tự nhiên" phổ biến trên mạng: baking soda trộn dầu dừa, bột ngô, tinh dầu. Baking soda có tính kiềm, bôi lên da nách mỏng, ẩm, hay cọ xát mỗi ngày thường gây đỏ rát, ngứa, bong, thâm; da nách vừa cạo, nhổ lông càng dễ bị. Nhiều tinh dầu thêm vào để "khử khuẩn" làm kích ứng nặng hơn. Muốn khử mùi không nhôm: dùng mẫu Lăn khử mùi trong Xưởng, có liều nguyên liệu đã tính và pH phù hợp với da.',
     summary: 'Cảnh báo lăn khử mùi baking soda tự làm; chỉ về mẫu có liều an toàn.',
@@ -7973,7 +7991,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'up-mat-vao-nuoc-da',
     name: 'Úp mặt vào chậu nước đá, chà đá lạnh lên mặt',
-    group: 'special', productType: 'leave_on', water: true, level: 'Dễ',
+    group: 'special', category: 'duong-mat', productType: 'leave_on', water: true, level: 'Dễ',
     notRecommended:
       'Không khuyến nghị úp mặt vào chậu nước đá nhiều phút, hay chà trực tiếp viên đá lên da để "se khít lỗ chân lông", "giảm sưng". Lạnh làm da tái đi và trông mịn hơn trong ít phút, nhưng không thu nhỏ lỗ chân lông lâu dài. Áp đá trực tiếp lâu có thể gây bỏng lạnh, da đỏ rát, phồng; da đang giãn mao mạch, đỏ mặt dễ nặng hơn khi bị lạnh nóng đột ngột. Người có bệnh tim, huyết áp, hen không nên úp mặt vào nước đá vì phản xạ lạnh có thể làm tim chậm đột ngột, khó thở. Muốn giảm bọng mắt buổi sáng: chườm khăn mát vài phút, ngủ đủ, bớt ăn mặn buổi tối.',
     summary: 'Cảnh báo úp mặt nước đá, chà đá lên da; không có công thức.',
@@ -7997,7 +8015,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'xoa-dau-nong-cao-xoa-dien-rong',
     name: 'Xoa dầu nóng, cao xoa, dầu gió lên diện rộng, ủ kín, chườm nóng',
-    group: 'special', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'special', category: 'massage', productType: 'leave_on', water: false, level: 'Dễ',
     notRecommended:
       'Không xoa dầu nóng, cao xoa, dầu gió, "dầu xoa bóp" lên cả lưng, cả hai chân rồi quấn nilon, đắp chăn, chườm túi nóng, và không tự pha thêm tinh dầu, long não, methyl salicylat cho "nóng hơn". Nhiều loại dầu xoa bóp chứa methyl salicylat (tinh dầu lộc đề xanh), long não, menthol ở nồng độ thuốc; bôi diện rộng, ủ kín hay chườm nóng làm da hấp thu nhiều hơn, có thể gây bỏng và ngộ độc salicylat (ù tai, buồn nôn, thở nhanh), nhất là ở người già, trẻ em, người đang dùng thuốc chống đông. Trẻ nhỏ uống nhầm vài ml dầu chứa methyl salicylat hay long não có thể ngộ độc nặng. Đây là thuốc, không phải mỹ phẩm: dùng đúng diện tích, đúng số lần ghi trên hộp.',
     summary: 'Cảnh báo dùng dầu nóng, cao xoa diện rộng, ủ kín; không có công thức.',
@@ -8021,7 +8039,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dau-nong-ngam-ot-gung-tan-mo',
     name: 'Dầu nóng tự ngâm ớt, gừng để massage "tan mỡ bụng"',
-    group: 'special', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'special', category: 'massage', productType: 'leave_on', water: false, level: 'Dễ',
     notRecommended:
       'Không tự ngâm ớt, gừng, rượu, long não vào dầu để massage bụng, đùi "tan mỡ", rồi quấn nilon, đeo đai nịt. Không có loại dầu bôi nào làm tan mỡ dưới da; cảm giác nóng là do chất cay kích thích đầu dây thần kinh, mồ hôi ra nhiều là mất nước chứ không phải mất mỡ. Dầu ngâm ớt tự làm không biết nồng độ chất cay, có thể gây bỏng rát, phồng rộp, nhất là khi ủ kín; dầu ngâm gừng tươi, tỏi để lâu ở nhiệt độ phòng còn có nguy cơ nhiễm vi khuẩn. Trong thư viện nguyên liệu, chiết xuất ớt chỉ được dùng ở mức rất thấp (liều thường dùng tối đa 0,5 %) cũng vì lý do này. Giảm mỡ cần ăn uống, vận động; béo bụng nhiều nên khám để kiểm tra đường huyết, mỡ máu.',
     summary: 'Cảnh báo dầu nóng tự ngâm ớt, gừng "tan mỡ"; không có công thức.',
@@ -8045,7 +8063,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'nen-massage-tu-lam',
     name: 'Nến massage tự làm từ sáp nến, tinh dầu thơm phòng',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'massage', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không tự làm nến massage (thắp nến cho chảy rồi đổ sáp lên da) từ sáp nến, paraffin, sáp đậu nành mua ở tiệm làm nến và tinh dầu thơm phòng. Sáp nến công nghiệp, hương liệu làm nến, phẩm màu nến không được làm để bôi lên da. Sáp nến thường nóng chảy ở nhiệt cao, mép quanh bấc còn nóng hơn; đổ lên da có thể gây bỏng, nhất là khi tắt lửa chưa đủ lâu. Ngọn lửa cạnh khăn, tóc, chai dầu massage là nguy cơ cháy. Muốn massage ấm: làm ấm chai dầu massage trong cốc nước ấm, thử trên cổ tay trước.',
     summary: 'Cảnh báo nến massage tự làm từ sáp, hương liệu làm nến; không có công thức.',
@@ -8069,7 +8087,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'massage-cho-be-bang-dau-o-liu-dau-gio',
     name: 'Massage cho bé bằng dầu ô liu, dầu dừa tự ép, dầu gió, dầu tràm',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'massage', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không tự pha dầu massage cho trẻ sơ sinh, trẻ nhỏ, và không xoa dầu gió, dầu nóng, cao xoa, dầu tràm, tinh dầu bạc hà, khuynh diệp, long não lên người trẻ. Long não, menthol, tinh dầu nhiều 1,8-cineol bôi gần mũi trẻ nhỏ có thể gây khó thở, co thắt đường thở; nuốt phải long não có thể gây co giật. Dầu ô liu hay được bôi cho bé, nhưng một thử nghiệm ở Anh trên trẻ sơ sinh khoẻ mạnh (Đại học Manchester) thấy nhóm bôi dầu ô liu hoặc dầu hướng dương có lớp lipid hàng rào da phát triển kém hơn nhóm không bôi dầu; chưa có bằng chứng dầu massage làm da bé khoẻ hơn. Dầu dừa, dầu lạc ép thủ công không rõ vệ sinh, nhanh ôi. Massage, vuốt ve bé vẫn tốt cho gắn kết: có thể massage bằng tay không; da bé khô thì hỏi bác sĩ nhi khoa về kem dưỡng không mùi dành cho trẻ sơ sinh.',
     summary: 'Cảnh báo bôi dầu ô liu, dầu tự ép, dầu gió, dầu tràm khi massage cho trẻ nhỏ; không có công thức.',
@@ -8093,7 +8111,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dung-dau-massage-lam-gel-boi-tron',
     name: 'Dùng dầu massage, dầu dừa, vaseline làm gel bôi trơn',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'khac', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không dùng dầu massage, dầu dừa, dầu em bé (dầu khoáng), vaseline, kem dưỡng hay tự pha gel làm chất bôi trơn khi quan hệ. Dầu và chất béo làm bao cao su latex yếu đi rất nhanh: thử nghiệm với dầu khoáng cho thấy bao cao su mất phần lớn độ bền chỉ sau khoảng một phút, dễ rách, mất tác dụng ngừa thai và phòng lây bệnh qua đường tình dục. Dầu, tinh dầu, hương liệu đưa vào âm đạo, hậu môn có thể gây kích ứng; một nghiên cứu ở Mỹ thấy người dùng dầu trong âm đạo hay bị nấm hơn, người dùng vaseline hay bị viêm âm đạo do vi khuẩn hơn. Gel tự pha từ nha đam, tinh bột, nước không kiểm soát vi sinh, pH, độ thẩm thấu. Nên dùng gel bôi trơn gốc nước hoặc gốc silicone bán sẵn, có nhãn rõ ràng, ghi dùng được với bao cao su.',
     summary: 'Cảnh báo dùng dầu massage, dầu dừa, vaseline làm chất bôi trơn; không có công thức.',
@@ -8117,7 +8135,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-dau-massage-no-nguc-tu-lam',
     name: 'Kem, dầu massage nở ngực tự làm',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'massage', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không khuyến nghị tự làm hay mua kem, dầu "nở ngực". Chưa có loại kem, dầu bôi hay cách massage nào được chứng minh làm ngực to lên lâu dài; mô vú lớn lên chủ yếu theo nội tiết, cân nặng, tuổi, thai kỳ. Công thức trên mạng hay dùng cỏ cà ri, đu đủ, mầm đậu nành, hoa bia, sắn dây với lý do "có estrogen thực vật"; bôi ngoài da không làm tăng mô tuyến vú. Sâm tố nữ (Pueraria mirifica) có hoạt tính giống estrogen mạnh, không nên tự dùng, nhất là người có bệnh vú, u xơ tử cung, đang mang thai, cho con bú. Sản phẩm nở ngực trôi nổi có thể chứa chất không ghi trên nhãn. Massage mạnh, chườm nóng, hút bằng cốc chân không có thể gây bầm, vỡ mạch, giãn da. Massage ngực nhẹ để tự khám vú hằng tháng thì nên làm, với kem dưỡng thường.',
     summary: 'Cảnh báo kem, dầu, massage "nở ngực" tự làm; không có công thức.',
@@ -8141,7 +8159,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'chuom-muoi-rang-da-nong-khi-massage',
     name: 'Chườm muối rang, đá nóng, túi thảo dược quay lò vi sóng khi massage',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'massage', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không tự rang muối, hâm đá, quay túi thảo dược bằng lò vi sóng rồi chườm, lăn trực tiếp lên da khi massage, nhất là bụng mẹ sau sinh, người già, người tiểu đường, người tê bì chân tay, người vừa uống rượu, người dễ ngủ quên. Lõi muối, đá có thể nóng hơn nhiều so với lớp vải bên ngoài; lò vi sóng làm nóng không đều, tạo điểm rất nóng bên trong túi. Chườm lâu ở nhiệt độ chỉ hơi nóng vẫn có thể gây bỏng; chườm nóng lặp lại nhiều tuần có thể để lại mảng da lưới nâu đỏ. Người sau sinh, sau mổ, tê bì cảm nhận nhiệt kém nên thường phát hiện bỏng muộn. Muốn ấm khi massage: túi chườm nước ấm hoặc túi chườm điện có điều chỉnh nhiệt, bọc khăn, thử trên cổ tay, tối đa 15–20 phút mỗi lần, không nằm đè lên túi, không ngủ cùng túi.',
     summary: 'Cảnh báo chườm muối rang, đá nóng, túi thảo dược tự hâm khi massage; không có công thức.',
@@ -8165,7 +8183,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'rac-phan-rom-vung-kin',
     name: 'Rắc phấn rôm, phấn thơm lên vùng kín, băng vệ sinh',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'khac', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không rắc phấn rôm, phấn thơm, bột talc lên vùng kín (âm hộ, bẹn sát âm hộ), băng vệ sinh, quần lót, bao cao su, màng ngăn. Năm 2024 Cơ quan Nghiên cứu Ung thư Quốc tế (IARC) xếp talc vào nhóm "có thể gây ung thư ở người" (nhóm 2A), một phần dựa trên các nghiên cứu thấy dùng phấn talc ở vùng kín liên quan với ung thư buồng trứng; bằng chứng trên người còn hạn chế, nhưng không có lý do để mạo hiểm. Phấn tinh bột ở vùng ẩm có thể nuôi nấm; hương liệu gây kích ứng niêm mạc. Muốn giữ khô: mặc quần lót cotton, thay băng vệ sinh 4–6 giờ một lần, lau khô sau khi tắm. Phấn chống hăm trong Xưởng chỉ dùng cho nếp bẹn, đùi, không dùng cho âm hộ.',
     summary: 'Cảnh báo rắc phấn talc, phấn thơm lên vùng kín; không có công thức.',
@@ -8189,7 +8207,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'rac-phan-bot-len-vet-thuong-ron-be',
     name: 'Rắc phấn rôm, bột thuốc nam, bột kháng sinh lên vết thương, rốn em bé',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'thu-thuat', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không rắc phấn rôm, tinh bột, bột nghệ, bột thuốc nam, bột than, bột kháng sinh tán từ viên thuốc lên vết thương hở, vết bỏng, vết loét, vết mổ, và rốn em bé chưa rụng. Bột không vô khuẩn, đóng thành lớp vảy giữ dịch bên dưới, khó nhìn thấy dấu hiệu nhiễm trùng; bột còn sót trong vết thương có thể gây viêm kéo dài, sẹo xấu. Bột kháng sinh tán ra không đúng liều, dễ gây dị ứng và kháng thuốc. Rốn trẻ sơ sinh: giữ sạch, khô, thoáng theo hướng dẫn nhân viên y tế, không đắp, không rắc gì. Vết thương nhỏ: rửa nước sạch, che băng sạch.',
     summary: 'Cảnh báo rắc phấn, bột lên vết thương, rốn trẻ sơ sinh; không có công thức.',
@@ -8213,7 +8231,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'xit-keo-toc-len-mat-khoa-trang-diem',
     name: 'Xịt keo xịt tóc lên mặt để giữ lớp trang điểm',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không xịt keo xịt tóc lên mặt để "khoá" lớp trang điểm cho da dầu, dù mẹo này hay được chia sẻ. Keo xịt tóc thường có nhiều cồn, nhựa tạo màng cứng, hương liệu, và khí đẩy dễ cháy; sản phẩm được làm và đánh giá an toàn cho tóc, không phải cho da mặt, mắt. Xịt gần mặt dễ bay vào mắt gây cay, đỏ, viêm kết mạc; hít phải hạt sương gây ho, khó thở, nhất là người hen; lớp màng cứng làm da khô căng, bít lỗ chân lông. Xịt cạnh bật lửa, bếp, máy sấy, đầu thuốc lá có thể bắt lửa. Muốn lớp trang điểm bền hơn: phấn phủ khoá nền không tinh bột, thấm dầu bằng giấy, xịt khoá nền làm cho mặt.',
     summary: 'Cảnh báo xịt keo xịt tóc lên mặt để giữ lớp trang điểm; không có công thức.',
@@ -8237,7 +8255,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'tu-tron-oxit-vao-phan-de-chong-nang',
     name: 'Tự trộn kẽm oxit, titan dioxit vào phấn để làm phấn chống nắng',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'bao-ve', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không tự trộn bột kẽm oxit, titan dioxit vào phấn rồi gọi là "phấn chống nắng", và không dùng phấn có SPF làm lớp chống nắng chính. Chỉ số SPF, PA chỉ biết được khi đo bằng phương pháp chuẩn; bột tự trộn phân tán không đều, có chỗ dày chỗ hở. Lượng phấn người ta thường dặm ít hơn nhiều so với lượng 2 mg/cm² dùng khi đo SPF, nên kể cả phấn có SPF thật cũng chỉ cho một phần nhỏ mức bảo vệ ghi trên hộp. Bột kẽm oxit, titan dioxit mịn bay bụi khi cân, trộn, dễ hít vào phổi. Chống nắng cho da dầu: kem hoặc gel chống nắng bán sẵn kết cấu mỏng, đủ lượng, bôi lại; phấn chỉ để dặm thêm và kiềm dầu.',
     summary: 'Cảnh báo tự trộn kẽm oxit, titan vào phấn làm "phấn chống nắng"; không có công thức.',
@@ -8261,7 +8279,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phun-xam-che-seo-bach-bien-khong-phep',
     name: 'Phun xăm, cấy màu da che sẹo, bạch biến ở cơ sở không phép',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'thu-thuat', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không phun xăm, "cấy màu da", "xăm che sẹo" ở tiệm, spa không có phép hoặc tự làm tại nhà bằng mực xăm mua trên mạng. Đưa mực vào da bằng kim là thủ thuật xâm lấn: dụng cụ không vô khuẩn có thể lây viêm gan B, C, HIV, nhiễm trùng da; mực không rõ nguồn có thể chứa kim loại nặng, gây dị ứng, u hạt, đổi màu theo thời gian (màu da xăm lên có thể ngả xám, cam, hồng và rất khó xoá). Ở người bạch biến, vết kim có thể làm mảng trắng lan rộng hơn. Sẹo lồi, sẹo phì đại bị kim đâm có thể to thêm. Muốn che: dùng phấn, kem che phủ tạm thời; muốn điều trị sẹo, bạch biến: khám bác sĩ da liễu.',
     summary: 'Cảnh báo phun xăm, cấy màu che sẹo, bạch biến không phép; không có công thức.',
@@ -8285,7 +8303,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dung-chung-phan-co-son-tester',
     name: 'Dùng chung phấn, cọ, mút trang điểm, thử son tester trực tiếp',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không dùng chung phấn mắt, mascara, kẻ mắt, son, cọ, mút trang điểm, và không thoa thẳng son, phấn tester ở cửa hàng lên môi, mắt. Mỹ phẩm và dụng cụ đã chạm da, niêm mạc có thể mang vi khuẩn, virus, nấm từ người này sang người khác: đau mắt đỏ, lẹo, mụn rộp môi (herpes), chốc lở, nấm. Phấn khô không có nước nhưng bề mặt bánh phấn, đầu cọ, mút ẩm vẫn giữ vi sinh vật một thời gian. Thợ trang điểm cần bộ dụng cụ riêng cho từng khách hoặc vệ sinh giữa các khách, lấy phấn, son ra khay hay đầu que dùng một lần.',
     summary: 'Cảnh báo dùng chung đồ trang điểm và thử tester trực tiếp; không có công thức.',
@@ -8309,7 +8327,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'bo-trang-diem-do-choi-cho-tre',
     name: 'Bộ trang điểm đồ chơi cho trẻ, trang điểm văn nghệ cho bé bằng phấn không nhãn',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không mua bộ trang điểm đồ chơi, hộp phấn mắt, phấn má giá rẻ không nhãn, không rõ nơi sản xuất cho trẻ; không trang điểm dày cho bé đi văn nghệ bằng phấn không rõ nguồn. Năm 2019, Cơ quan Quản lý Thực phẩm và Dược phẩm Mỹ (FDA) từng tìm thấy amiăng trong một số sản phẩm trang điểm có talc bán cho trẻ em và tuổi teen. Phấn, son đồ chơi có thể dùng bột màu không được phép, nhiễm kim loại nặng. Trẻ hay liếm môi, dụi mắt, nên nuốt và dính vào mắt nhiều hơn người lớn. Nếu cần trang điểm cho bé đi diễn: lớp thật mỏng, dùng sản phẩm có nhãn đầy đủ, tẩy trang ngay sau khi diễn.',
     summary: 'Cảnh báo bộ trang điểm đồ chơi, phấn không nhãn cho trẻ; không có công thức.',
@@ -8333,7 +8351,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'ke-mat-kohl-surma-co-chi',
     name: 'Kẻ mắt kohl, surma, kajal truyền thống có chì',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'trang-diem-mat', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không dùng và không tự làm kẻ mắt dạng bột kohl, surma, kajal truyền thống (hay được bán ở cửa hàng đồ Ấn Độ, Trung Đông, trên mạng, đôi khi quảng cáo "tự nhiên", "làm sáng mắt", "tốt cho mắt trẻ"). Nhiều loại có thành phần chính là chì sulfua (galena) hoặc nhiễm chì nặng; FDA Mỹ cảnh báo ngộ độc chì từ các sản phẩm này và không cho phép chúng làm phụ gia màu. Chì hấp thu qua niêm mạc mắt, qua tay đưa lên miệng, đặc biệt nguy hiểm với trẻ nhỏ và phụ nữ có thai: ảnh hưởng não, máu, thận, có thể không có triệu chứng rõ. Không bôi bất kỳ loại kẻ mắt nào cho trẻ sơ sinh. Muốn kẻ mắt đen: chì kẻ mắt, phấn mắt có nhãn, dùng oxit sắt đen.',
     summary: 'Cảnh báo kẻ mắt kohl, surma, kajal có chì; không có công thức.',
@@ -8357,7 +8375,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'dan-mi-gia-bang-keo-502',
     name: 'Dán mi giả, đá, kim tuyến lên mặt bằng keo 502, keo văn phòng phẩm',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'trang-diem-mat', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không dùng keo 502 (keo dán sắt, cyanoacrylate), keo sữa, keo nến, keo dán giấy để dán mi giả, đá, kim tuyến lên mí mắt, mặt. Keo 502 khô rất nhanh, dính chặt da với da, có thể dán dính hai mí mắt, dính lông mi vào nhau, làm trầy giác mạc khi cố gỡ; hơi keo cay mắt. Keo văn phòng phẩm không được làm và đánh giá an toàn cho da, mắt. Keo dán mi cũng có thể gây dị ứng; người nối mi ở tiệm hay gặp dị ứng với keo nối mi. Dùng keo dán mi bán cho mục đích này, thử trên da tay trước, không bôi lên chân mi sát mắt.',
     summary: 'Cảnh báo dùng keo 502, keo văn phòng phẩm dán mi giả, đá lên mặt; không có công thức.',
@@ -8381,7 +8399,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 've-mat-hoa-trang-bang-mau-acrylic',
     name: 'Vẽ mặt, hoá trang Halloween bằng màu acrylic, sơn nước, bút lông dầu',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không vẽ mặt, vẽ người, hoá trang Halloween, cổ động bóng đá bằng màu acrylic, màu vẽ tranh, sơn nước, sơn xịt, bút lông dầu, bút dạ, mực in. Các loại màu này làm để sơn lên tường, giấy, vải: có thể chứa chất màu không được phép trên da, dung môi, chất diệt khuẩn trong sơn gây dị ứng, kim loại nặng; lớp sơn khô bít da, khó rửa, phải chà mạnh. Gần mắt, môi càng nguy hiểm. Nhãn "không độc" trên màu vẽ của trẻ em nghĩa là an toàn nếu lỡ nuốt một ít khi vẽ, không có nghĩa là được bôi lên da. Dùng màu vẽ mặt (face paint) có nhãn mỹ phẩm, thử trên da tay trước, tẩy bằng dầu và nước ấm.',
     summary: 'Cảnh báo vẽ mặt, hoá trang bằng màu acrylic, sơn, bút lông dầu; không có công thức.',
@@ -8405,7 +8423,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-tu-lam-tu-but-sap-mau',
     name: 'Son tự làm từ bút sáp màu, phấn mắt, phẩm màu thực phẩm',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'moi', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không làm son bằng cách nấu chảy bút sáp màu (crayon) của trẻ em với dầu dừa, hay trộn phấn mắt, nhũ, phẩm màu thực phẩm, màu vẽ vào son dưỡng. Bút sáp màu làm để vẽ lên giấy: sáp và chất màu không được chọn theo quy định cho mỹ phẩm dùng trên môi, có thể có màu không được phép, tạp chất kim loại; nhãn "không độc" chỉ nghĩa là ít hại nếu trẻ lỡ nuốt một chút khi chơi, không phải để bôi môi mỗi ngày. Son bị nuốt một phần mỗi ngày nên chất màu phải là loại được phép cho môi. Phấn mắt có thể chứa màu không được phép trên môi; phẩm màu thực phẩm tan trong nước, loang, không bám trong sáp. Muốn son có màu: dùng chất màu mỹ phẩm được phép cho môi, như mẫu Son thỏi lì màu đỏ gạch.',
     summary: 'Cảnh báo son tự làm từ bút sáp màu, phấn mắt, phẩm màu thực phẩm; không có công thức.',
@@ -8429,7 +8447,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'lam-day-moi-bang-ot-que-but-tiem-khong-kim',
     name: 'Làm môi dày bằng son ớt, quế tự chế và bút tiêm filler không kim',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'moi', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không tự làm "son căng môi" bằng ớt, tinh dầu quế, gừng, bạc hà liều cao, và không dùng bút tiêm filler không kim (hyaluron pen) tại nhà hay ở spa. Son ớt, quế làm môi sưng vì bị kích ứng: rát, có thể bỏng, phồng rộp, viêm môi kéo dài; quế là chất hay gây dị ứng. Bút tiêm không kim bắn axit hyaluronic vào môi bằng áp lực, không kiểm soát được độ sâu, lượng: FDA Mỹ năm 2021 cảnh báo không dùng các thiết bị này vì có thể gây tắc mạch máu, hoại tử mô, mù mắt, nhiễm trùng, sẹo; filler bán trôi nổi không rõ nguồn càng nguy hiểm. Môi căng tạm thời an toàn: tẩy da chết nhẹ, dưỡng, son bóng; muốn tiêm filler thì chỉ ở cơ sở y tế có phép, do bác sĩ làm.',
     summary: 'Cảnh báo son căng môi tự chế từ ớt, quế và bút tiêm filler không kim; không có công thức.',
@@ -8453,7 +8471,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'khu-tham-moi-bang-chanh-kem-tron',
     name: 'Khử thâm môi bằng chanh, kem trộn, son khử thâm không nhãn',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'moi', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không tự "khử thâm môi" bằng chanh, giấm, baking soda, oxy già, kem trộn, kem trắng da cho mặt, hay son, gel "khử thâm" không nhãn bán trên mạng, spa. Môi không có lớp sừng dày như da: axit, chất tẩy làm môi bong, rát, nứt, có thể viêm rồi thâm thêm. Sản phẩm khử thâm trôi nổi có thể chứa hydroquinon, thuỷ ngân, corticoid, đều bị cấm trong mỹ phẩm; môi lại là nơi dễ nuốt sản phẩm. Thâm môi có nhiều nguyên nhân: nắng, hút thuốc, liếm môi, dị ứng son, thuốc, đôi khi bệnh nội tiết; nên tìm nguyên nhân thay vì tẩy. Cách an toàn: bỏ thuốc lá, che nắng cho môi, dưỡng môi, ngưng son gây kích ứng; thâm nhiều hoặc mới xuất hiện thì khám da liễu.',
     summary: 'Cảnh báo khử thâm môi bằng chanh, kem trộn, son khử thâm không nhãn; không có công thức.',
@@ -8477,7 +8495,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'phun-moi-khong-phep-cham-sau-phun-bang-nghe',
     name: 'Phun môi ở tiệm không phép, chăm sau phun bằng nghệ, mật ong, son tự làm',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'moi', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không phun, xăm môi ở tiệm không phép hoặc tự học phun tại nhà, và không chăm môi sau phun bằng nghệ, mật ong, nha đam tươi, son dưỡng tự làm, "son kích màu" không nhãn. Phun môi là đưa mực vào da bằng kim: dụng cụ không vô khuẩn có thể lây viêm gan B, C, HIV, nhiễm trùng; mực không rõ nguồn có thể gây dị ứng, u hạt, đổi màu. Người từng bị mụn rộp môi có thể bị tái phát nặng sau phun; bác sĩ có thể cho thuốc dự phòng trước khi làm. Bôi nghệ, mật ong, lá tươi lên môi đang trầy dễ nhiễm khuẩn. Sau phun: làm theo hướng dẫn của cơ sở có phép, giữ sạch, dùng sản phẩm có nhãn, không bóc vảy.',
     summary: 'Cảnh báo phun môi không phép và chăm sau phun bằng nghệ, mật ong, son tự làm; không có công thức.',
@@ -8501,7 +8519,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'chua-mun-rop-moi-bang-kem-danh-rang',
     name: 'Chữa mụn rộp môi bằng kem đánh răng, cồn, chanh, nặn mụn nước',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'moi', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không bôi kem đánh răng, cồn, chanh, tỏi, tinh dầu tràm trà nguyên chất lên mụn rộp môi (chùm mụn nước nhỏ, rát, thường ở viền môi), và không nặn, chích mụn nước. Mụn rộp môi do virus herpes simplex: các cách trên không diệt được virus mà làm bỏng rát, trầy da, dễ nhiễm khuẩn và để lại thâm. Nặn mụn làm dịch chứa virus dính tay, lây sang mắt, ngón tay, người khác. Mụn rộp thường tự lành sau 7–10 ngày; thuốc kháng virus (kem hoặc uống) do dược sĩ, bác sĩ hướng dẫn giúp rút ngắn nếu dùng sớm. Không hôn trẻ sơ sinh, người đang điều trị ung thư, người suy giảm miễn dịch khi đang có mụn rộp.',
     summary: 'Cảnh báo chữa mụn rộp môi bằng kem đánh răng, cồn, chanh, nặn mụn; không có công thức.',
@@ -8525,7 +8543,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-gia-re-khong-nhan-khong-cong-bo',
     name: 'Son giá rẻ không nhãn, son "xách tay" nghi giả, son handmade bán online không công bố',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'moi', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không mua và không bán son không nhãn, nhãn không có tiếng Việt, son "xách tay" giá rẻ bất thường, hay son handmade tự làm đem bán online khi chưa công bố sản phẩm mỹ phẩm. Son bị nuốt một phần mỗi ngày: son giả, son trôi nổi có thể dùng chất màu không được phép cho môi, nhiễm chì, kim loại nặng, vi sinh; không ai chịu trách nhiệm khi bị dị ứng. Ở Việt Nam, mỹ phẩm lưu hành phải được công bố và có số tiếp nhận phiếu công bố; có thể tra cứu số này trên cổng thông tin của Cục Quản lý Dược. Son tự làm theo các mẫu trong Xưởng là để dùng cho bản thân; muốn bán phải làm hồ sơ công bố, sản xuất ở cơ sở đủ điều kiện, có kiểm nghiệm.',
     summary: 'Cảnh báo son không nhãn, son nghi giả, son handmade bán online không công bố; không có công thức.',
@@ -8549,7 +8567,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'boi-vaseline-son-sap-khi-tho-oxy',
     name: 'Bôi vaseline, son sáp, dầu quanh mũi miệng khi đang thở oxy',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'moi', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Người đang thở oxy (máy tạo oxy, bình oxy tại nhà) không nên tự bôi vaseline, son sáp, dầu, kem gốc dầu quanh mũi, miệng, ống thở khi chưa hỏi nhân viên y tế hoặc nhà cung cấp oxy. Nhiều nơi khuyến cáo dùng sản phẩm gốc nước, vì oxy làm lửa bùng mạnh hơn và sản phẩm gốc dầu là chất dễ cháy; dầu, vaseline còn có thể làm hỏng một số loại ống thở. Nguy hiểm lớn nhất vẫn là lửa: hút thuốc, bật lửa, bếp ga, nến, nhang gần người đang thở oxy. Môi khô: dùng gel gốc nước, như mẫu Gel dưỡng môi gốc nước cho người nằm lâu, người thở oxy.',
     summary: 'Cảnh báo bôi vaseline, son sáp, dầu quanh mũi miệng khi đang thở oxy; không có công thức.',
@@ -8573,7 +8591,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'thu-son-co-chi-bang-nhan-vang',
     name: 'Thử son có chì bằng cách quẹt lên nhẫn vàng, nhẫn bạc',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'moi', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không tin cách "thử son có chì": quẹt son lên mu bàn tay rồi chà nhẫn vàng, nhẫn bạc, thấy vệt đen là "có chì". Vệt đen chỉ là kim loại của nhẫn bị mài ra, dính vào bột màu, sáp, silica trong son; son tốt cũng có thể ra vệt đen, son nhiễm chì có thể không ra vệt gì. Không có cách thử tại nhà nào biết được hàm lượng chì; chỉ phòng kiểm nghiệm đo được. Mẹo này làm người dùng yên tâm sai với son trôi nổi, hoặc nghi ngờ sai son tốt. Cách thực tế: mua son có nhãn tiếng Việt, đơn vị chịu trách nhiệm, số tiếp nhận phiếu công bố; người tự làm son chỉ dùng chất màu cấp mỹ phẩm có phiếu phân tích kim loại nặng.',
     summary: 'Cảnh báo mẹo thử son có chì bằng nhẫn vàng, nhẫn bạc; không có công thức.',
@@ -8597,7 +8615,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'son-mau-tu-chiet-cu-den-thanh-long-la-cam',
     name: 'Son màu tự chiết từ củ dền, thanh long, lá cẩm, hoa đậu biếc',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'moi', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không làm son bằng cách ép nước củ dền, thanh long, lá cẩm, hoa đậu biếc, dâm bụt rồi trộn vào sáp, dầu. Màu từ các loại này tan trong nước, không tan trong dầu, sáp: trộn vào son sẽ tách giọt, vón, màu loang, và phần nước ẩn trong thỏi son là nơi nấm mốc, vi khuẩn phát triển, nhất là khi không có chất bảo quản. Màu tự nhiên này cũng nhanh phai, đổi màu khi gặp ánh sáng, nhiệt, pH (lá cẩm, đậu biếc đổi tím, xanh, hồng theo pH). Son bị nuốt một phần, nên sản phẩm mốc nguy hiểm hơn kem bôi da. "Từ thiên nhiên" không có nghĩa là an toàn hơn. Muốn son màu tự nhiên: dùng dầu gấc, dầu hạt điều màu (tan trong dầu), hoặc chất màu mỹ phẩm được phép cho môi.',
     summary: 'Cảnh báo son màu tự chiết từ củ dền, thanh long, lá cẩm, đậu biếc; không có công thức.',
@@ -8621,7 +8639,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'nau-lai-son-cu-tron-bang-son',
     name: 'Nấu lại son cũ, son gãy, trộn nhiều thỏi thành bảng son',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'moi', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không gom son cũ, son hết hạn, son gãy, son của nhiều người rồi nấu chảy, trộn vào khay để làm "bảng son" dùng tiếp hay đem bán, tặng. Son đã dùng có vi khuẩn, virus từ môi (kể cả virus mụn rộp); đun cách thuỷ nhanh không đủ để làm sạch, còn nấu lâu thì dầu trong son ôi nhanh hơn. Son hết hạn có dầu đã ôi, mùi lạ, dễ kích ứng. Trộn son của nhiều hãng có thể làm tách dầu, đổ mồ hôi. Son gãy của chính mình còn hạn: có thể ấn lại vào ống, hoặc lấy bằng cọ riêng dùng tiếp cho bản thân; không trộn với son người khác.',
     summary: 'Cảnh báo nấu lại son cũ, son hết hạn, son nhiều người thành bảng son; không có công thức.',
@@ -8645,7 +8663,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'mascara-tu-che-than-hoat-tinh-nha-dam',
     name: 'Mascara tự chế từ than hoạt tính, gel nha đam, dầu dừa',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'trang-diem-mat', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không tự làm mascara bằng cách bóc viên than hoạt tính trộn với gel nha đam, dầu dừa, sáp ong. Than trong viên uống không phải chất màu mỹ phẩm: chất màu đen dùng quanh mắt phải đạt độ tinh khiết riêng, hạt đủ mịn và đều, còn than viên có hạt thô, sắc cạnh, dễ rơi vào mắt gây cộm, xước giác mạc. Gel nha đam tươi hay mua lẻ có nhiều nước mà công thức tự chế không có chất bảo quản, nên trong vài ngày đã có vi khuẩn, nấm; chổi chải sát bờ mi đưa thẳng vi sinh vào mắt, có thể gây viêm kết mạc, viêm giác mạc, nguy hiểm nhất với người đeo kính áp tròng. Dầu dừa làm mascara lem thành quầng ngay khi trời nóng. Mắt là vùng không nên thử nghiệm.',
     summary: 'Cảnh báo mascara tự chế từ than hoạt tính, nha đam, dầu dừa; không có công thức.',
@@ -8669,7 +8687,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'serum-moc-mi-tu-pha-thuoc-nho-mat',
     name: 'Serum mọc mi tự pha từ thuốc nhỏ mắt trị glôcôm, serum mi có prostaglandin',
-    group: 'special', productType: 'leave_on', water: false, level: 'Nâng cao',
+    group: 'special', category: 'trang-diem-mat', productType: 'leave_on', water: false, level: 'Nâng cao',
     notRecommended:
       'Không tự pha serum dài mi bằng thuốc nhỏ mắt trị glôcôm (bimatoprost, latanoprost, travoprost), cũng không dùng serum mi xách tay không rõ thành phần có chất tương tự prostaglandin. Các chất này đúng là làm mi dài, dày hơn, nên mới được bán lẻ, nhưng chúng là thuốc: tác dụng phụ đã ghi nhận gồm đỏ mắt, ngứa, khô mắt, sạm da mí mắt, sạm mống mắt (có thể vĩnh viễn), lõm mỡ quanh hốc mắt làm mắt trũng, mọc lông ngoài vùng bôi. Chúng còn làm hạ nhãn áp, có thể làm sai số đo khi khám glôcôm. Uỷ ban khoa học về an toàn người tiêu dùng của EU (SCCS) đã đánh giá các chất này trong sản phẩm mi và chỉ chấp nhận ở nồng độ rất thấp; tự pha từ chai thuốc thì không đo được nồng độ. Ngưng dùng thì mi dài cũng mất dần.',
     summary: 'Cảnh báo tự pha serum mọc mi từ thuốc nhỏ mắt và serum mi có prostaglandin; không có công thức.',
@@ -8693,7 +8711,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'lam-loang-mascara-kho-bang-nuoc-nuoc-bot',
     name: 'Làm loãng mascara khô bằng nước, nước bọt, dầu, nước mắt nhân tạo',
-    group: 'special', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'special', category: 'trang-diem-mat', productType: 'leave_on', water: false, level: 'Dễ',
     notRecommended:
       'Không cứu mascara đã khô bằng cách nhỏ nước, nhổ nước bọt, thêm dầu dừa, dầu em bé hay nước mắt nhân tạo vào ống. Mascara khô thường là mascara đã mở lâu, bọt khí và vi sinh đã vào nhiều lần qua chổi. Nước máy, nước bọt mang thêm vi khuẩn (nước bọt có rất nhiều), đồng thời pha loãng chất bảo quản xuống dưới mức có tác dụng; dầu làm hỏng nhũ tương, mascara lem quầng. Cũng không bơm chổi lên xuống nhiều lần (đưa thêm không khí vào làm khô nhanh hơn) và không dùng chung mascara, kể cả với người thân. Mascara khô, vón, đổi mùi là lúc nên bỏ; mỹ phẩm vùng mắt thường được khuyên dùng trong khoảng 3 tháng sau khi mở.',
     summary: 'Cảnh báo pha loãng mascara khô, dùng chung mascara; không có công thức.',
@@ -8717,7 +8735,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'kem-nen-tu-nhien-bot-ca-cao-que-nghe',
     name: 'Kem nền "tự nhiên" trộn bột ca cao, quế, nghệ, bột ngô vào kem dưỡng',
-    group: 'special', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'special', category: 'trang-diem-nen', productType: 'leave_on', water: false, level: 'Dễ',
     notRecommended:
       'Không tự làm kem nền bằng cách trộn bột ca cao, bột quế, bột nghệ, nhục đậu khấu, bột ngô vào kem dưỡng hay kem chống nắng. Bột quế và nhục đậu khấu chứa chất thơm dễ gây kích ứng, dị ứng (quế có thể gây rát đỏ, phồng rộp ở da mặt); nghệ nhuộm vàng da, quần áo. Bột thực phẩm không được tiệt trùng, thường mang sẵn bào tử vi khuẩn, nấm mốc; ca cao, bột ngô là thức ăn cho vi sinh, và thêm bột vào kem dưỡng làm hệ bảo quản của kem không còn đủ mạnh. Màu không đều, dễ vón, đổi màu sau vài ngày, và lượng bột khác nhau mỗi lần trộn. Trộn vào kem chống nắng còn làm lớp chống nắng không đều, mất tác dụng ở nhiều chỗ.',
     summary: 'Cảnh báo kem nền tự trộn bột ca cao, quế, nghệ, bột ngô vào kem dưỡng; không có công thức.',
@@ -8741,7 +8759,7 @@ export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     slug: 'uon-mi-bang-thia-kep-mi-ho-nong',
     name: 'Uốn mi bằng thìa hơ nóng, kẹp mi hơ bật lửa, máy sấy',
-    group: 'special', productType: 'leave_on', water: false, level: 'Dễ',
+    group: 'special', category: 'trang-diem-mat', productType: 'leave_on', water: false, level: 'Dễ',
     notRecommended:
       'Không uốn mi bằng thìa hơ nóng, kẹp mi hơ bằng bật lửa hay máy sấy tóc. Da mí mắt là vùng da mỏng nhất cơ thể, kim loại nóng chỉ cần chạm nhẹ là bỏng; nhiệt độ thìa, kẹp sau khi hơ không đo được, sợi mi có thể cháy, gãy, rụng cả mảng. Tay cầm vật nóng sát mắt mà giật mình là chạm vào giác mạc. Mascara chống nước, mascara có dung môi bay hơi ở gần lửa còn có thể bắt lửa. Mi mất đi vài tháng mới mọc lại, có khi mọc lệch.',
     summary: 'Cảnh báo uốn mi bằng thìa hơ nóng, kẹp mi hơ lửa; không có công thức.',
