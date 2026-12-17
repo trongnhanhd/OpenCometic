@@ -3,7 +3,8 @@ import Icon from '@/components/Icon'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
-import { CHECK_SELECT, CHECK_WEEKS, checkSummary, dueWeeks, recipeChoices, type MakeCheck } from '@/lib/batches'
+import { CHECK_SELECT, CHECK_WEEKS, checkSummary, dueWeeks, type MakeCheck } from '@/lib/batches'
+import { loadMakeChoices } from '@/lib/batch-choices'
 import { daysSince, dueDays, type SampleCode } from '@/lib/stability'
 import { addMake, deleteMake, saveCheck } from './actions'
 
@@ -12,7 +13,8 @@ export const metadata = { title: 'Nhật ký mẻ', robots: { index: false } }
 
 type Make = { id: number; recipe_id: string; batch_g: number | null; ph_measured: number | null; note: string | null; made_on: string; recipe: { slug: string; title_vi: string; contains_water: boolean } | null }
 
-export default async function BatchesPage() {
+export default async function BatchesPage({ searchParams }: { searchParams: Promise<{ recipe?: string }> }) {
+  const sp = await searchParams
   const { supabase, user } = await getViewer()
   if (!user) redirect('/login?next=/my/batches')
   const { data } = await supabase
@@ -22,8 +24,10 @@ export default async function BatchesPage() {
     .order('made_on', { ascending: false })
     .limit(100)
   const makes = (data ?? []) as unknown as Make[]
-  const { data: recData } = await supabase.from('recipes').select('id, slug, title_vi').eq('status', 'published').order('title_vi').limit(2000)
-  const choices = recipeChoices((recData ?? []) as { id: string; slug: string; title_vi: string }[])
+  const { library: choices, shared } = await loadMakeChoices(supabase, user.id)
+  // Mở từ trang công thức (“Thêm vào nhật ký mẻ”): điền sẵn công thức
+  const presetShared = shared.find((c) => c.id === sp.recipe)?.id ?? ''
+  const presetLib = presetShared ? '' : choices.find((c) => c.id === sp.recipe)?.label ?? ''
   const { data: checkData } = makes.length
     ? await supabase.from('make_checks').select(CHECK_SELECT).in('make_id', makes.map((m) => m.id)).order('week')
     : { data: [] }
@@ -67,18 +71,37 @@ export default async function BatchesPage() {
         <h2 id="them-me-h" className="aside-title"><Icon name="add_circle" /> Thêm mẻ</h2>
         <form action={addMake} className="add-make">
           <datalist id="recipe-options">{choices.map((c) => <option key={c.id} value={c.label} />)}</datalist>
-          <label className="field"><span>Công thức đã làm</span>
-            <input name="recipe" list="recipe-options" required autoComplete="off" placeholder="Gõ tên công thức rồi chọn trong gợi ý" maxLength={300} />
-          </label>
+          <div className="make-source">
+            <label className="field"><span>Công thức trong Thư viện công thức</span>
+              <input name="recipe" list="recipe-options" autoComplete="off" placeholder="Gõ tên công thức rồi chọn trong gợi ý" maxLength={300} defaultValue={presetLib} />
+            </label>
+            {shared.length > 0 && (
+              <>
+                <span className="small muted make-or">hoặc</span>
+                <label className="field"><span>Công thức được chia sẻ với bạn ({shared.length})</span>
+                  <select name="shared" defaultValue={presetShared}>
+                    <option value="">Không chọn</option>
+                    {shared.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+                  </select>
+                </label>
+              </>
+            )}
+          </div>
           <div className="batch-fields">
             <label className="field"><span>Ngày làm</span><input name="made_on" type="date" max={today} defaultValue={today} /></label>
             <label className="field"><span>Khối lượng mẻ (g)</span><input name="batch_g" inputMode="decimal" className="input-xs" /></label>
             <label className="field"><span>pH lúc làm</span><input name="ph" inputMode="decimal" className="input-xs" /></label>
             <label className="field grow"><span>Ghi chú</span><input name="note" maxLength={2000} placeholder="Đổi gì so với công thức, cảm nhận ban đầu…" /></label>
           </div>
-          <div><button className="btn pill small-btn" type="submit"><Icon name="add_circle" /> Thêm vào nhật ký</button></div>
+          <div className="row wrap-row">
+            <button className="btn pill small-btn" type="submit"><Icon name="add_circle" /> Thêm vào nhật ký</button>
+            <Link className="btn secondary pill small-btn" href="/recipes"><Icon name="search" /> Tìm trong Thư viện công thức</Link>
+          </div>
         </form>
-        <p className="tiny muted m-0">Chỉ ghi được mẻ của công thức đã xuất bản. Công thức nháp của bạn: xuất bản xong rồi ghi mẻ.</p>
+        <p className="tiny muted m-0">
+          Chọn công thức từ Thư viện công thức{shared.length > 0 ? ' hoặc công thức được chia sẻ riêng cho bạn' : ''}. Trên trang mỗi công thức cũng có nút “Thêm vào nhật ký mẻ”.
+          Chỉ ghi được mẻ của công thức đã xuất bản; công thức nháp của bạn: xuất bản xong rồi ghi mẻ.
+        </p>
       </section>
       {todayList.length > 0 && (
         <section className="status-card due-card today-card" aria-label="Hôm nay cần kiểm tra">

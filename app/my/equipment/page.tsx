@@ -60,7 +60,10 @@ export default async function MyEquipmentPage() {
           <IngredientNamesBox id="equip-names" name="names" rows={3} options={list.map((e) => ({ id: e.id, label: e.name_vi }))}
             label="Gõ hoặc dán tên dụng cụ, mỗi dòng một tên hoặc cách nhau bằng dấu phẩy. Tên có trong danh mục sẽ được đánh dấu; tên khác lưu là dụng cụ tự thêm."
             placeholder={'Cân điện tử, nhiệt kế\nKhuôn silicon, máy đánh trứng mini'} />
-          <div><button className="btn pill small-btn" type="submit"><Icon name="add_circle" /> Thêm vào bộ dụng cụ</button></div>
+          <div className="row wrap-row">
+            <button className="btn pill small-btn" type="submit"><Icon name="add_circle" /> Thêm vào bộ dụng cụ</button>
+            <Link className="btn secondary pill small-btn" href="/equipment"><Icon name="handyman" /> Chọn từ Dụng cụ và thao tác</Link>
+          </div>
         </form>
         {custom.length > 0 && (
           <div className="mt-s">

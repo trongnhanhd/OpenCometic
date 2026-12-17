@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
-import { recipeChoices } from '@/lib/batches'
+import { loadMakeChoices } from '@/lib/batch-choices'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
 function ph(f: FormData) {
@@ -54,16 +54,22 @@ export async function deleteMake(form: FormData) {
   redirect('/my/batches')
 }
 
-/** Thêm mẻ từ trang Nhật ký mẻ: chọn công thức đã xuất bản theo tên, ngày làm, khối lượng, pH. */
+/**
+ * Thêm mẻ từ trang Nhật ký mẻ: chọn công thức trong Thư viện công thức (gõ tên) hoặc trong các công thức
+ * được chia sẻ riêng cho bạn, kèm ngày làm, khối lượng, pH.
+ */
 export async function addMake(form: FormData) {
   const supabase = await createClient()
   const { data } = await supabase.auth.getUser()
   if (!data.user) redirect('/login?next=/my/batches')
+  const { library, shared } = await loadMakeChoices(supabase, data.user.id)
+  const sharedId = str(form, 'shared')
   const typed = str(form, 'recipe').toLowerCase()
-  const { data: recs } = await supabase.from('recipes').select('id, slug, title_vi').eq('status', 'published').order('title_vi').limit(2000)
-  const pick = recipeChoices((recs ?? []) as { id: string; slug: string; title_vi: string }[]).find((r) => r.label.toLowerCase() === typed)
+  const pick = sharedId
+    ? shared.find((r) => r.id === sharedId)
+    : library.find((r) => r.label.toLowerCase() === typed) ?? shared.find((r) => r.label.toLowerCase() === typed)
   if (!pick) {
-    await setFlash('err', 'Chọn một công thức đã xuất bản trong danh sách gợi ý.')
+    await setFlash('err', 'Chọn một công thức trong Thư viện công thức (gõ tên rồi chọn trong gợi ý) hoặc trong danh sách được chia sẻ với bạn.')
     redirect('/my/batches#them-me')
   }
   const batch = Number(str(form, 'batch_g').replace(',', '.'))

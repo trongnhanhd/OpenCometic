@@ -29,7 +29,10 @@ const PLACEHOLDER = 'Aqua, Glycerin, Niacinamide, Butylene Glycol, 1,2-Hexanedio
 const CLAIM_CLS = { error: 'fail', warn: 'warn', ok: 'pass' } as const
 const CLAIM_LABEL = { error: 'Không được dùng', warn: 'Cần xem lại', ok: 'Có cơ sở' } as const
 
-type SP = { f?: string; pt?: string; kv?: string; ph?: string; recipe?: string; c?: string; id?: string }
+type SP = { f?: string; pt?: string; kv?: string; ph?: string; recipe?: string; c?: string; id?: string; trang?: string }
+
+/** Số thành phần mỗi trang trong bảng ước lượng */
+const PER_PAGE = 50
 
 export default async function DecodePage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
@@ -107,6 +110,17 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
   let view: Awaited<ReturnType<typeof buildView>> | null = null
   if (canShow) view = await buildView(supabase, text, productType, ph, regions.filter((g) => g.code === kv), claim, rules)
 
+  // Phân trang bảng ước lượng: giữ nguyên các tham số khác, chỉ đổi ?trang=
+  const rowCount = view?.decode?.rows.length ?? 0
+  const pages = Math.max(1, Math.ceil(rowCount / PER_PAGE))
+  const page = Math.min(Math.max(1, Number(sp.trang) || 1), pages)
+  const pageHref = (n: number) => {
+    const q = new URLSearchParams()
+    for (const [k, v] of Object.entries(sp)) if (k !== 'trang' && typeof v === 'string' && v) q.set(k, v)
+    if (n > 1) q.set('trang', String(n))
+    return `/giai-ma-nhan?${q.toString()}#uoc-luong`
+  }
+
   const loginNext = `/giai-ma-nhan${text ? `?f=${encodeURIComponent(text.slice(0, 1500))}` : ''}`
   return (
     <>
@@ -129,6 +143,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
             <span className="chip"><Icon name="monitoring" /> Gói Miễn phí: {FREE_LIMIT} nhãn mỗi tháng</span>
           )}
           <Link className="chip" href="/legal"><Icon name="gavel" /> Quy định 6 khu vực</Link>
+          <Link className="chip" href="/giai-ma-nhan/danh-muc"><Icon name="search" /> Danh mục INCI</Link>
         </div>
       </header>
       <p className="notice small legal-disclaimer"><Icon name="warning" /> <span>{LEGAL_DISCLAIMER}</span></p>
@@ -195,12 +210,27 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
         <section id="ket-qua" className="analyze-result">
           {view.decode && (
             <>
-              <div className="section-head"><h2>Ước lượng tỷ lệ</h2><span className="count-pill">{view.decode.rows.length} thành phần</span></div>
+              <div className="section-head" id="uoc-luong"><h2>Ước lượng tỷ lệ</h2><span className="count-pill">{view.decode.rows.length} thành phần</span></div>
               <p className="muted small">
                 Trên nhãn, các chất trên 1% ghi theo thứ tự giảm dần; chất từ 1% trở xuống ghi sau, thứ tự bất kỳ. Khoảng dưới đây ghép thứ tự đó với
                 liều thường dùng của từng chất và tổng 100%. Đây là ước lượng, không phải công thức thật của nhà sản xuất.
               </p>
-              <DecodeTable decode={view.decode} meta={view.meta} />
+              <p className="muted small">Bấm tên một chất để mở bảng thông tin của chất đó.</p>
+              <DecodeTable decode={view.decode} meta={view.meta} from={(page - 1) * PER_PAGE} to={page * PER_PAGE} />
+              {pages > 1 && (
+                <nav className="pager" aria-label="Phân trang thành phần">
+                  {page > 1 ? <Link className="btn secondary pill small-btn" href={pageHref(page - 1)}>‹ Trước</Link> : <span />}
+                  <span className="small muted">
+                    Trang <strong>{page}</strong>/{pages} · {(page - 1) * PER_PAGE + 1}–{Math.min(page * PER_PAGE, rowCount)} trong {rowCount} thành phần
+                    <span className="pager-pages">
+                      {Array.from({ length: pages }, (_, i) => i + 1).map((n) =>
+                        n === page ? <strong key={n} className="chip active">{n}</strong> : <Link key={n} className="chip" href={pageHref(n)}>{n}</Link>,
+                      )}
+                    </span>
+                  </span>
+                  {page < pages ? <Link className="btn secondary pill small-btn" href={pageHref(page + 1)}>Sau ›</Link> : <span />}
+                </nav>
+              )}
               <div className="row wrap-row decode-actions">
                 {view.banned ? (
                   <span className="verdict fail">Nhãn có chất cấm: không mở trong phòng pha chế</span>
@@ -268,7 +298,8 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
   )
 }
 
-type Meta = { source: 'library' | 'catalog' | 'unknown'; role: string }
+/** href: bảng thông tin của chất (thư viện → /ingredients/id, chỉ có trong danh mục → /giai-ma-nhan/inci/khoá) */
+type Meta = { source: 'library' | 'catalog' | 'unknown'; role: string; href: string | null }
 
 async function buildView(
   supabase: Awaited<ReturnType<typeof getViewer>>['supabase'],
@@ -287,10 +318,15 @@ async function buildView(
 
   const meta: Meta[] = lines.map((l) => {
     const it = itemByLine.get(l)
-    if (it) return { source: 'library', role: it.ing.functions.map((f) => ING_FUNCTION[f] ?? f).slice(0, 2).join(', ') }
+    if (it) return { source: 'library', role: it.ing.functions.map((f) => ING_FUNCTION[f] ?? f).slice(0, 2).join(', '), href: `/ingredients/${it.ing.id}` }
     const c = catByLine.get(l)
-    if (c) return { source: 'catalog', role: c.usage?.role ?? (c.entry.functions.map((f) => CATALOG_FN_VI[f] ?? f).slice(0, 2).join(', ') || '') }
-    return { source: 'unknown', role: '' }
+    if (c)
+      return {
+        source: 'catalog',
+        role: c.usage?.role ?? (c.entry.functions.map((f) => CATALOG_FN_VI[f] ?? f).slice(0, 2).join(', ') || ''),
+        href: `/giai-ma-nhan/inci/${c.entry.inci_key}`,
+      }
+    return { source: 'unknown', role: '', href: null }
   })
 
   const hasPct = lines.some((l) => l.pct !== null)
@@ -372,7 +408,7 @@ async function buildView(
   }
 }
 
-function DecodeTable({ decode, meta }: { decode: DecodeResult; meta: Meta[] }) {
+function DecodeTable({ decode, meta, from, to }: { decode: DecodeResult; meta: Meta[]; from: number; to: number }) {
   const top = Math.max(...decode.rows.map((r) => r.hi), 1)
   // thang căn bậc hai để chất 0,5% vẫn nhìn thấy cạnh chất 80%
   const x = (v: number) => `${(Math.sqrt(Math.max(v, 0) / top) * 100).toFixed(1)}%`
@@ -390,16 +426,23 @@ function DecodeTable({ decode, meta }: { decode: DecodeResult; meta: Meta[] }) {
           </tr>
         </thead>
         <tbody>
-          {decode.rows.map((r, i) => (
+          {decode.rows.slice(from, to).map((r, j) => {
+            const i = from + j
+            const m = meta[i]
+            return (
             <FragmentRow key={i} showLine={i === decode.oneLine && i > 0}>
               <tr className={r.belowOne ? 'decode-below' : undefined}>
                 <td className="num muted">{i + 1}</td>
                 <td>
-                  <strong>{r.name}</strong>
-                  {meta[i].source === 'unknown' && <div className="muted">Chưa có dữ liệu liều dùng</div>}
+                  {m.href ? (
+                    <Link className="ing-name-link" href={m.href}><strong>{r.name}</strong></Link>
+                  ) : (
+                    <strong>{r.name}</strong>
+                  )}
+                  {m.source === 'unknown' && <div className="muted">Chưa có trong thư viện và danh mục INCI</div>}
                   {r.conflict && <div className="verdict warn">Thứ tự trên nhãn lệch liều thường dùng</div>}
                 </td>
-                <td>{meta[i].role || <span className="muted">–</span>}</td>
+                <td>{m.role || <span className="muted">–</span>}</td>
                 <td className="decode-bar-col">
                   <div className="decode-bar" role="img" aria-label={`Từ ${fmtPct(r.lo)} đến ${fmtPct(r.hi)}, ước lượng ${fmtPct(r.est)}`}>
                     <span className="decode-range" style={{ left: x(r.lo), width: `calc(${x(r.hi)} - ${x(r.lo)} + 2px)` }} />
@@ -411,7 +454,8 @@ function DecodeTable({ decode, meta }: { decode: DecodeResult; meta: Meta[] }) {
                 <td><span className={`verdict ${r.confidence === 'high' ? 'pass' : r.confidence === 'medium' ? 'info' : 'warn'}`}>{CONFIDENCE_VI[r.confidence]}</span></td>
               </tr>
             </FragmentRow>
-          ))}
+            )
+          })}
         </tbody>
       </table>
     </div>
