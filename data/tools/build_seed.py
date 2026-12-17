@@ -6365,6 +6365,73 @@ warnings += [
       "Skatol có mùi phân ở nồng độ cao; chỉ dùng vết (pha sẵn dung dịch 1% hoặc 0,1%) để tạo nét hoa trắng.",
       ['src_opencosmetic_editorial']),
 ]
+# v7.1: thảo mộc, tinh dầu, dầu và bơ bản địa Úc, Nam Mỹ và châu Phi còn thiếu (kèm cảnh báo).
+V71 = [
+    v13('ing_kunzea_ambigua_leaf_oil', 'Tinh dầu kunzea', 'Kunzea oil', 'Kunzea Ambigua Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu làm dịu cơ, da. Nhiều alpha-pinen, 1,8-cineol; bản địa Tasmania.', allergens=['pinene', 'fragrance']),
+    v13('ing_backhousia_anisata_leaf_oil', 'Tinh dầu lá sim hồi (aniseed myrtle)', 'Aniseed myrtle oil', 'Backhousia Anisata Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.01, 0.3, 'plant', notes='Tinh dầu hương hồi ngọt. Anethole trên 90%.', allergens=['anethole', 'fragrance']),
+    v13('ing_santalum_spicatum_wood_oil', 'Tinh dầu đàn hương Úc', 'Australian sandalwood oil', 'Santalum Spicatum Wood Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 2.0, 'plant', notes='Tinh dầu hương gỗ, định hương. Chứa santalol; trồng bền vững thay đàn hương Ấn.', allergens=['santalol', 'fragrance']),
+    v13('ing_callitris_intratropica_wood_oil', 'Tinh dầu bách xanh Úc (blue cypress)', 'Blue cypress oil', 'Callitris Intratropica Wood Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu hương gỗ, làm dịu. Màu xanh lam nhờ guaiazulen.', allergens=['fragrance']),
+    v13('ing_leptospermum_petersonii_oil', 'Tinh dầu tràm trà hương chanh', 'Lemon-scented tea tree oil', 'Leptospermum Petersonii Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 0.5, 'plant', notes='Tinh dầu hương chanh, kháng khuẩn. Nhiều citral.', allergens=['citral', 'geraniol', 'fragrance']),
+    v13('ing_eremophila_mitchellii_wood_oil', 'Tinh dầu gỗ buddha', 'Buddha wood oil', 'Eremophila Mitchellii Wood Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Tinh dầu hương gỗ khói, định hương. Chứa eremophilon.', allergens=['fragrance']),
+    v13('ing_davidsonia_pruriens_fruit_extract', 'Chiết xuất mận Davidson', 'Davidson plum extract', 'Davidsonia Pruriens Fruit Extract', ['botanical_extract', 'antioxidant'], 'cool_down', 0.5, 5.0, 'plant', notes='Chống oxy hoá, làm sáng. Giàu anthocyanin. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_syzygium_luehmannii_fruit_extract', 'Chiết xuất quả riberry', 'Riberry extract', 'Syzygium Luehmannii Fruit Extract', ['botanical_extract', 'antioxidant'], 'cool_down', 0.5, 5.0, 'plant', notes='Chống oxy hoá. Giàu anthocyanin, axit folic. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_tasmannia_lanceolata_fruit_extract', 'Chiết xuất tiêu núi Tasmania', 'Tasmanian pepperberry extract', 'Tasmannia Lanceolata Fruit Extract', ['botanical_extract', 'antioxidant'], 'cool_down', 0.1, 2.0, 'plant', notes='Chống oxy hoá, làm dịu. Chứa polygodial cay; dùng liều thấp. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_microcitrus_australasica_fruit_extract', 'Chiết xuất chanh ngón tay', 'Finger lime extract', 'Microcitrus Australasica Fruit Extract', ['botanical_extract'], 'cool_down', 1.0, 5.0, 'plant', notes='Tẩy tế bào chết nhẹ (AHA tự nhiên). Giàu axit hữu cơ, vitamin C. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_buddleja_davidii_extract', 'Chiết xuất bướm bướm (Buddleja)', 'Butterfly bush extract', 'Buddleja Davidii Extract', ['botanical_extract', 'antioxidant'], 'cool_down', 0.5, 5.0, 'plant', notes='Chống oxy hoá, làm dịu. Chứa verbascosid. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_peumus_boldus_leaf_extract', 'Chiết xuất lá boldo', 'Boldo leaf extract', 'Peumus Boldus Leaf Extract', ['botanical_extract', 'antioxidant'], 'cool_down', 0.5, 3.0, 'plant', notes='Chống oxy hoá, làm sáng. Chứa boldine. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_aristotelia_chilensis_fruit_extract', 'Chiết xuất quả maqui', 'Maqui berry extract', 'Aristotelia Chilensis Fruit Extract', ['botanical_extract', 'antioxidant'], 'cool_down', 0.5, 5.0, 'plant', notes='Chống oxy hoá mạnh. Giàu delphinidin. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_ugni_molinae_fruit_extract', 'Chiết xuất quả murta', 'Murtilla extract', 'Ugni Molinae Fruit Extract', ['botanical_extract', 'antioxidant'], 'cool_down', 0.5, 5.0, 'plant', notes='Chống oxy hoá, săn da. Quả mọng Chile. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_buddleja_globosa_extract', 'Chiết xuất matico Chile', 'Matico extract', 'Buddleja Globosa Extract', ['botanical_extract'], 'cool_down', 0.5, 5.0, 'plant', notes='Làm lành, làm dịu da. Dùng truyền thống cho vết thương. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_byrsonima_crassifolia_fruit_extract', 'Chiết xuất quả nance', 'Nance fruit extract', 'Byrsonima Crassifolia Fruit Extract', ['botanical_extract'], 'cool_down', 0.5, 5.0, 'plant', notes='Chống oxy hoá, dưỡng ẩm.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_pouteria_lucuma_fruit_extract', 'Chiết xuất quả lucuma', 'Lucuma extract', 'Pouteria Lucuma Fruit Extract', ['botanical_extract'], 'cool_down', 0.5, 5.0, 'plant', notes='Làm lành, dưỡng ẩm.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_prosopis_juliflora_pod_extract', 'Chiết xuất quả mesquite', 'Mesquite pod extract', 'Prosopis Juliflora Pod Extract', ['botanical_extract'], 'cool_down', 0.5, 5.0, 'plant', notes='Dưỡng ẩm, làm dịu.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_schinus_terebinthifolius_fruit_extract', 'Chiết xuất quả tiêu hồng', 'Pink pepper extract', 'Schinus Terebinthifolius Fruit Extract', ['botanical_extract', 'antioxidant'], 'cool_down', 0.5, 5.0, 'plant', notes='Chống oxy hoá, giảm sưng.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_carapa_guaianensis_seed_oil', 'Dầu andiroba', 'Andiroba oil', 'Carapa Guaianensis Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu làm dịu, phục hồi da. Đông đặc dưới 25 °C; vị đắng do limonoid.'),
+    v13('ing_gevuina_avellana_seed_oil', 'Dầu hạt phỉ Chile', 'Chilean hazelnut oil', 'Gevuina Avellana Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu nhẹ, giàu axit palmitoleic. Chứa omega-7, chống nắng nhẹ theo truyền thống.'),
+    v13('ing_eriocephalus_punctulatus_flower_oil', 'Tinh dầu cúc Cape', 'Cape chamomile oil', 'Eriocephalus Punctulatus Flower Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 0.5, 'plant', notes='Tinh dầu làm dịu, hương táo. Họ Cúc.', allergens=['asteraceae', 'fragrance']),
+    v13('ing_helichrysum_splendidum_flower_oil', 'Tinh dầu cúc bất tử Nam Phi', 'Cape everlasting oil', 'Helichrysum Splendidum Flower Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 0.5, 'plant', notes='Tinh dầu làm dịu da. Họ Cúc.', allergens=['asteraceae', 'fragrance']),
+    v13('ing_tarchonanthus_camphoratus_leaf_oil', 'Tinh dầu lá long não hoang (wild camphor bush)', 'Wild camphor bush oil', 'Tarchonanthus Camphoratus Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 0.5, 'plant', notes='Tinh dầu thông thoáng. Chứa long não, 1,8-cineol; họ Cúc.', allergens=['asteraceae', 'fragrance']),
+    v13('ing_lippia_javanica_leaf_oil', 'Tinh dầu cỏ chanh châu Phi (fever tea)', 'Lemon bush oil', 'Lippia Javanica Leaf Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.05, 0.5, 'plant', notes='Tinh dầu hương chanh, xua côn trùng. Chứa myrcenon, ipsenon.', allergens=['fragrance']),
+    v13('ing_artemisia_afra_oil', 'Tinh dầu ngải châu Phi', 'African wormwood oil', 'Artemisia Afra Oil', ['fragrance', 'botanical_extract'], 'cool_down', 0.01, 0.1, 'plant', notes='Tinh dầu kháng khuẩn. Chứa thujon, 1,8-cineol; họ Cúc.', allergens=['asteraceae', 'fragrance']),
+    v13('ing_pelargonium_sidoides_root_extract', 'Chiết xuất rễ phong lữ Nam Phi', 'African geranium root extract', 'Pelargonium Sidoides Root Extract', ['botanical_extract'], 'cool_down', 0.5, 5.0, 'plant', notes='Kháng khuẩn, làm dịu. Nguồn hoang dã bị khai thác mạnh; ưu tiên nguồn trồng. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_hypoxis_hemerocallidea_root_extract', 'Chiết xuất khoai tây châu Phi', 'African potato extract', 'Hypoxis Hemerocallidea Root Extract', ['botanical_extract'], 'cool_down', 0.5, 5.0, 'plant', notes='Làm dịu, chống viêm. Chứa hypoxosid. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_aframomum_melegueta_seed_extract', 'Chiết xuất hạt tiêu Guinea', 'Grains of paradise extract', 'Aframomum Melegueta Seed Extract', ['botanical_extract'], 'cool_down', 0.1, 1.0, 'plant', notes='Làm ấm, kích thích tuần hoàn. Chứa 6-paradol cay. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_cola_acuminata_seed_extract', 'Chiết xuất hạt cola', 'Kola nut extract', 'Cola Acuminata Seed Extract', ['botanical_extract'], 'cool_down', 0.5, 5.0, 'plant', notes='Làm săn, giảm bọng mắt. Chứa cafein, theobromin. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_combretum_micranthum_leaf_extract', 'Chiết xuất lá kinkeliba', 'Kinkeliba leaf extract', 'Combretum Micranthum Leaf Extract', ['botanical_extract', 'antioxidant'], 'cool_down', 0.5, 5.0, 'plant', notes='Chống oxy hoá, làm dịu. Cây trà truyền thống Tây Phi. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_balanites_aegyptiaca_seed_oil', 'Dầu hạt chà là sa mạc', 'Desert date oil', 'Balanites Aegyptiaca Seed Oil', ['emollient'], 'oil', 1.0, 20.0, 'plant', notes='Dầu dưỡng nhẹ, giàu linoleic. Chứa saponin tự nhiên.'),
+    v13('ing_pentadesma_butyracea_seed_butter', 'Bơ kpangnan', 'Kpangnan butter', 'Pentadesma Butyracea Seed Butter', ['butter', 'emollient'], 'oil', 2.0, 25.0, 'plant', notes='Bơ cứng vừa, giàu stearic. Tây Phi; giống bơ hạt mỡ.'),
+    v13('ing_allanblackia_floribunda_seed_butter', 'Bơ allanblackia', 'Allanblackia butter', 'Allanblackia Floribunda Seed Butter', ['butter', 'emollient'], 'oil', 2.0, 25.0, 'plant', notes='Bơ cứng giàu stearic, oleic. Điểm nóng chảy gần nhiệt độ cơ thể.'),
+    v13('ing_echinacea_angustifolia_root_extract', 'Chiết xuất rễ cúc dầu lá hẹp', 'Narrow-leaf echinacea root extract', 'Echinacea Angustifolia Root Extract', ['botanical_extract'], 'cool_down', 0.5, 5.0, 'plant', notes='Làm lành, chống viêm. Họ Cúc. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).', allergens=['asteraceae']),
+    v13('ing_serenoa_serrulata_fruit_oil', 'Dầu quả cọ lùn (saw palmetto)', 'Saw palmetto fruit oil', 'Serenoa Serrulata Fruit Oil', ['emollient'], 'oil', 0.5, 5.0, 'plant', notes='Dầu kiểm soát dầu, chăm sóc da đầu. Giàu axit lauric, phytosterol.'),
+    v13('ing_yucca_schidigera_stem_extract', 'Chiết xuất thân yucca', 'Yucca stem extract', 'Yucca Schidigera Stem Extract', ['botanical_extract', 'surfactant'], 'cool_down', 0.5, 5.0, 'plant', notes='Saponin làm sạch tự nhiên. Tạo bọt nhẹ. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_simmondsia_chinensis_leaf_extract', 'Chiết xuất lá jojoba', 'Jojoba leaf extract', 'Simmondsia Chinensis Leaf Extract', ['botanical_extract'], 'cool_down', 0.5, 5.0, 'plant', notes='Chống oxy hoá, làm dịu.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+    v13('ing_opuntia_ficus_indica_flower_extract', 'Chiết xuất hoa xương rồng lê gai', 'Prickly pear flower extract', 'Opuntia Ficus-Indica Flower Extract', ['botanical_extract'], 'cool_down', 0.5, 5.0, 'plant', notes='Làm dịu, dưỡng ẩm.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).'),
+]
+for _i, _s in zip(V71, [['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing', 'src_eu_allergens'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing'], ['src_cosing']]):
+    _i['source_ids'] = _s
+ingredients += V71
+ING.update({i["id"]: i for i in V71})
+warnings += [
+    w("wrn_i_artemisia_afra_oil", "ingredient", "ing_artemisia_afra_oil", "warning", "dosage",
+      "Tinh dầu ngải châu Phi chứa thujon (độc thần kinh). Giữ dưới 0,1%, không dùng cho phụ nữ mang thai, cho con bú, trẻ em và người động kinh.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_backhousia_anisata_leaf_oil", "ingredient", "ing_backhousia_anisata_leaf_oil", "info", "allergy",
+      "Tinh dầu sim hồi gần như toàn anethole, một chất gây dị ứng hương liệu phải ghi nhãn tại EU; anethole bị oxy hoá thì tăng khả năng gây mẫn cảm.",
+      ['src_eu_allergens']),
+    w("wrn_i_leptospermum_petersonii_oil", "ingredient", "ing_leptospermum_petersonii_oil", "info", "allergy",
+      "Tinh dầu tràm trà hương chanh giàu citral, chất gây mẫn cảm da bị IFRA giới hạn; tính citral từ tinh dầu này vào tổng lượng citral.",
+      ['src_eu_allergens']),
+    w("wrn_i_tarchonanthus_camphoratus_leaf_oil", "ingredient", "ing_tarchonanthus_camphoratus_leaf_oil", "info", "usage",
+      "Chứa long não và 1,8-cineol: tránh cho trẻ nhỏ, không thoa gần mũi miệng trẻ em.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_pelargonium_sidoides_root_extract", "ingredient", "ing_pelargonium_sidoides_root_extract", "info", "usage",
+      "Pelargonium sidoides bị khai thác quá mức ngoài tự nhiên ở Nam Phi; chọn nhà cung cấp có chứng nhận nguồn trồng hoặc thu hái bền vững.",
+      ['src_opencosmetic_editorial']),
+    w("wrn_i_santalum_spicatum_wood_oil", "ingredient", "ing_santalum_spicatum_wood_oil", "info", "allergy",
+      "Santalol (alpha, beta) thuộc danh sách chất gây dị ứng hương liệu EU phải ghi nhãn từ 2023 khi vượt ngưỡng.",
+      ['src_eu_allergens']),
+]
+
 
 
 
@@ -7104,6 +7171,7 @@ ORIGIN.update({i['id']: i.pop('_origin') for i in V67})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V68})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V69})
 ORIGIN.update({i['id']: i.pop('_origin') for i in V70})
+ORIGIN.update({i['id']: i.pop('_origin') for i in V71})
 for i in ingredients:
     i["origin"] = ORIGIN.get(i["id"], "plant")
     i["is_vegan"] = i["origin"] != "animal"

@@ -11791,5 +11791,107 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_i_artemisia_afra_oil",
+    "scope": "ingredient",
+    "target_id": "ing_artemisia_afra_oil",
+    "severity": "warning",
+    "category": "dosage",
+    "text_vi": "Tinh dầu ngải châu Phi chứa thujon (độc thần kinh). Giữ dưới 0,1%, không dùng cho phụ nữ mang thai, cho con bú, trẻ em và người động kinh.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_backhousia_anisata_leaf_oil",
+    "scope": "ingredient",
+    "target_id": "ing_backhousia_anisata_leaf_oil",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "Tinh dầu sim hồi gần như toàn anethole, một chất gây dị ứng hương liệu phải ghi nhãn tại EU; anethole bị oxy hoá thì tăng khả năng gây mẫn cảm.",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_leptospermum_petersonii_oil",
+    "scope": "ingredient",
+    "target_id": "ing_leptospermum_petersonii_oil",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "Tinh dầu tràm trà hương chanh giàu citral, chất gây mẫn cảm da bị IFRA giới hạn; tính citral từ tinh dầu này vào tổng lượng citral.",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_tarchonanthus_camphoratus_leaf_oil",
+    "scope": "ingredient",
+    "target_id": "ing_tarchonanthus_camphoratus_leaf_oil",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Chứa long não và 1,8-cineol: tránh cho trẻ nhỏ, không thoa gần mũi miệng trẻ em.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_pelargonium_sidoides_root_extract",
+    "scope": "ingredient",
+    "target_id": "ing_pelargonium_sidoides_root_extract",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Pelargonium sidoides bị khai thác quá mức ngoài tự nhiên ở Nam Phi; chọn nhà cung cấp có chứng nhận nguồn trồng hoặc thu hái bền vững.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_i_santalum_spicatum_wood_oil",
+    "scope": "ingredient",
+    "target_id": "ing_santalum_spicatum_wood_oil",
+    "severity": "info",
+    "category": "allergy",
+    "text_vi": "Santalol (alpha, beta) thuộc danh sách chất gây dị ứng hương liệu EU phải ghi nhãn từ 2023 khi vượt ngưỡng.",
+    "source_ids": [
+      "src_eu_allergens"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]

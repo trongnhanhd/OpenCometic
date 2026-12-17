@@ -97533,5 +97533,1086 @@
     "status": "approved",
     "origin": "plant_or_synthetic",
     "is_vegan": true
+  },
+  {
+    "id": "ing_kunzea_ambigua_leaf_oil",
+    "name_vi": "Tinh dầu kunzea",
+    "name_en": "Kunzea oil",
+    "inci_name": "Kunzea Ambigua Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Kunzea Ambigua Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [
+      "pinene",
+      "fragrance"
+    ],
+    "notes": "Tinh dầu làm dịu cơ, da. Nhiều alpha-pinen, 1,8-cineol; bản địa Tasmania.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_backhousia_anisata_leaf_oil",
+    "name_vi": "Tinh dầu lá sim hồi (aniseed myrtle)",
+    "name_en": "Aniseed myrtle oil",
+    "inci_name": "Backhousia Anisata Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Backhousia Anisata Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.3
+    },
+    "allergens": [
+      "anethole",
+      "fragrance"
+    ],
+    "notes": "Tinh dầu hương hồi ngọt. Anethole trên 90%.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_santalum_spicatum_wood_oil",
+    "name_vi": "Tinh dầu đàn hương Úc",
+    "name_en": "Australian sandalwood oil",
+    "inci_name": "Santalum Spicatum Wood Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Santalum Spicatum Wood Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [
+      "santalol",
+      "fragrance"
+    ],
+    "notes": "Tinh dầu hương gỗ, định hương. Chứa santalol; trồng bền vững thay đàn hương Ấn.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_callitris_intratropica_wood_oil",
+    "name_vi": "Tinh dầu bách xanh Úc (blue cypress)",
+    "name_en": "Blue cypress oil",
+    "inci_name": "Callitris Intratropica Wood Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Callitris Intratropica Wood Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Tinh dầu hương gỗ, làm dịu. Màu xanh lam nhờ guaiazulen.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_leptospermum_petersonii_oil",
+    "name_vi": "Tinh dầu tràm trà hương chanh",
+    "name_en": "Lemon-scented tea tree oil",
+    "inci_name": "Leptospermum Petersonii Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Leptospermum Petersonii Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.5
+    },
+    "allergens": [
+      "citral",
+      "geraniol",
+      "fragrance"
+    ],
+    "notes": "Tinh dầu hương chanh, kháng khuẩn. Nhiều citral.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_eremophila_mitchellii_wood_oil",
+    "name_vi": "Tinh dầu gỗ buddha",
+    "name_en": "Buddha wood oil",
+    "inci_name": "Eremophila Mitchellii Wood Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Eremophila Mitchellii Wood Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Tinh dầu hương gỗ khói, định hương. Chứa eremophilon.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_davidsonia_pruriens_fruit_extract",
+    "name_vi": "Chiết xuất mận Davidson",
+    "name_en": "Davidson plum extract",
+    "inci_name": "Davidsonia Pruriens Fruit Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Davidsonia Pruriens Fruit Extract"
+    ],
+    "functions": [
+      "botanical_extract",
+      "antioxidant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chống oxy hoá, làm sáng. Giàu anthocyanin. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_syzygium_luehmannii_fruit_extract",
+    "name_vi": "Chiết xuất quả riberry",
+    "name_en": "Riberry extract",
+    "inci_name": "Syzygium Luehmannii Fruit Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Syzygium Luehmannii Fruit Extract"
+    ],
+    "functions": [
+      "botanical_extract",
+      "antioxidant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chống oxy hoá. Giàu anthocyanin, axit folic. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_tasmannia_lanceolata_fruit_extract",
+    "name_vi": "Chiết xuất tiêu núi Tasmania",
+    "name_en": "Tasmanian pepperberry extract",
+    "inci_name": "Tasmannia Lanceolata Fruit Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Tasmannia Lanceolata Fruit Extract"
+    ],
+    "functions": [
+      "botanical_extract",
+      "antioxidant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 2.0
+    },
+    "allergens": [],
+    "notes": "Chống oxy hoá, làm dịu. Chứa polygodial cay; dùng liều thấp. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_microcitrus_australasica_fruit_extract",
+    "name_vi": "Chiết xuất chanh ngón tay",
+    "name_en": "Finger lime extract",
+    "inci_name": "Microcitrus Australasica Fruit Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Microcitrus Australasica Fruit Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Tẩy tế bào chết nhẹ (AHA tự nhiên). Giàu axit hữu cơ, vitamin C. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_buddleja_davidii_extract",
+    "name_vi": "Chiết xuất bướm bướm (Buddleja)",
+    "name_en": "Butterfly bush extract",
+    "inci_name": "Buddleja Davidii Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Buddleja Davidii Extract"
+    ],
+    "functions": [
+      "botanical_extract",
+      "antioxidant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chống oxy hoá, làm dịu. Chứa verbascosid. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_peumus_boldus_leaf_extract",
+    "name_vi": "Chiết xuất lá boldo",
+    "name_en": "Boldo leaf extract",
+    "inci_name": "Peumus Boldus Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Peumus Boldus Leaf Extract"
+    ],
+    "functions": [
+      "botanical_extract",
+      "antioxidant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 3.0
+    },
+    "allergens": [],
+    "notes": "Chống oxy hoá, làm sáng. Chứa boldine. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_aristotelia_chilensis_fruit_extract",
+    "name_vi": "Chiết xuất quả maqui",
+    "name_en": "Maqui berry extract",
+    "inci_name": "Aristotelia Chilensis Fruit Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Aristotelia Chilensis Fruit Extract"
+    ],
+    "functions": [
+      "botanical_extract",
+      "antioxidant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chống oxy hoá mạnh. Giàu delphinidin. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_ugni_molinae_fruit_extract",
+    "name_vi": "Chiết xuất quả murta",
+    "name_en": "Murtilla extract",
+    "inci_name": "Ugni Molinae Fruit Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Ugni Molinae Fruit Extract"
+    ],
+    "functions": [
+      "botanical_extract",
+      "antioxidant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chống oxy hoá, săn da. Quả mọng Chile. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_buddleja_globosa_extract",
+    "name_vi": "Chiết xuất matico Chile",
+    "name_en": "Matico extract",
+    "inci_name": "Buddleja Globosa Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Buddleja Globosa Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Làm lành, làm dịu da. Dùng truyền thống cho vết thương. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_byrsonima_crassifolia_fruit_extract",
+    "name_vi": "Chiết xuất quả nance",
+    "name_en": "Nance fruit extract",
+    "inci_name": "Byrsonima Crassifolia Fruit Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Byrsonima Crassifolia Fruit Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chống oxy hoá, dưỡng ẩm.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pouteria_lucuma_fruit_extract",
+    "name_vi": "Chiết xuất quả lucuma",
+    "name_en": "Lucuma extract",
+    "inci_name": "Pouteria Lucuma Fruit Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Pouteria Lucuma Fruit Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Làm lành, dưỡng ẩm.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_prosopis_juliflora_pod_extract",
+    "name_vi": "Chiết xuất quả mesquite",
+    "name_en": "Mesquite pod extract",
+    "inci_name": "Prosopis Juliflora Pod Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Prosopis Juliflora Pod Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dưỡng ẩm, làm dịu.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_schinus_terebinthifolius_fruit_extract",
+    "name_vi": "Chiết xuất quả tiêu hồng",
+    "name_en": "Pink pepper extract",
+    "inci_name": "Schinus Terebinthifolius Fruit Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Schinus Terebinthifolius Fruit Extract"
+    ],
+    "functions": [
+      "botanical_extract",
+      "antioxidant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chống oxy hoá, giảm sưng.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_carapa_guaianensis_seed_oil",
+    "name_vi": "Dầu andiroba",
+    "name_en": "Andiroba oil",
+    "inci_name": "Carapa Guaianensis Seed Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Carapa Guaianensis Seed Oil"
+    ],
+    "functions": [
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 20.0
+    },
+    "allergens": [],
+    "notes": "Dầu làm dịu, phục hồi da. Đông đặc dưới 25 °C; vị đắng do limonoid.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_gevuina_avellana_seed_oil",
+    "name_vi": "Dầu hạt phỉ Chile",
+    "name_en": "Chilean hazelnut oil",
+    "inci_name": "Gevuina Avellana Seed Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Gevuina Avellana Seed Oil"
+    ],
+    "functions": [
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 20.0
+    },
+    "allergens": [],
+    "notes": "Dầu nhẹ, giàu axit palmitoleic. Chứa omega-7, chống nắng nhẹ theo truyền thống.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_eriocephalus_punctulatus_flower_oil",
+    "name_vi": "Tinh dầu cúc Cape",
+    "name_en": "Cape chamomile oil",
+    "inci_name": "Eriocephalus Punctulatus Flower Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Eriocephalus Punctulatus Flower Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.5
+    },
+    "allergens": [
+      "asteraceae",
+      "fragrance"
+    ],
+    "notes": "Tinh dầu làm dịu, hương táo. Họ Cúc.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_helichrysum_splendidum_flower_oil",
+    "name_vi": "Tinh dầu cúc bất tử Nam Phi",
+    "name_en": "Cape everlasting oil",
+    "inci_name": "Helichrysum Splendidum Flower Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Helichrysum Splendidum Flower Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.5
+    },
+    "allergens": [
+      "asteraceae",
+      "fragrance"
+    ],
+    "notes": "Tinh dầu làm dịu da. Họ Cúc.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_tarchonanthus_camphoratus_leaf_oil",
+    "name_vi": "Tinh dầu lá long não hoang (wild camphor bush)",
+    "name_en": "Wild camphor bush oil",
+    "inci_name": "Tarchonanthus Camphoratus Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Tarchonanthus Camphoratus Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.5
+    },
+    "allergens": [
+      "asteraceae",
+      "fragrance"
+    ],
+    "notes": "Tinh dầu thông thoáng. Chứa long não, 1,8-cineol; họ Cúc.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_lippia_javanica_leaf_oil",
+    "name_vi": "Tinh dầu cỏ chanh châu Phi (fever tea)",
+    "name_en": "Lemon bush oil",
+    "inci_name": "Lippia Javanica Leaf Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Lippia Javanica Leaf Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.05,
+      "max": 0.5
+    },
+    "allergens": [
+      "fragrance"
+    ],
+    "notes": "Tinh dầu hương chanh, xua côn trùng. Chứa myrcenon, ipsenon.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_artemisia_afra_oil",
+    "name_vi": "Tinh dầu ngải châu Phi",
+    "name_en": "African wormwood oil",
+    "inci_name": "Artemisia Afra Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Artemisia Afra Oil"
+    ],
+    "functions": [
+      "fragrance",
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.01,
+      "max": 0.1
+    },
+    "allergens": [
+      "asteraceae",
+      "fragrance"
+    ],
+    "notes": "Tinh dầu kháng khuẩn. Chứa thujon, 1,8-cineol; họ Cúc.",
+    "source_ids": [
+      "src_cosing",
+      "src_eu_allergens"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pelargonium_sidoides_root_extract",
+    "name_vi": "Chiết xuất rễ phong lữ Nam Phi",
+    "name_en": "African geranium root extract",
+    "inci_name": "Pelargonium Sidoides Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Pelargonium Sidoides Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Kháng khuẩn, làm dịu. Nguồn hoang dã bị khai thác mạnh; ưu tiên nguồn trồng. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_hypoxis_hemerocallidea_root_extract",
+    "name_vi": "Chiết xuất khoai tây châu Phi",
+    "name_en": "African potato extract",
+    "inci_name": "Hypoxis Hemerocallidea Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Hypoxis Hemerocallidea Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Làm dịu, chống viêm. Chứa hypoxosid. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_aframomum_melegueta_seed_extract",
+    "name_vi": "Chiết xuất hạt tiêu Guinea",
+    "name_en": "Grains of paradise extract",
+    "inci_name": "Aframomum Melegueta Seed Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Aframomum Melegueta Seed Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.1,
+      "max": 1.0
+    },
+    "allergens": [],
+    "notes": "Làm ấm, kích thích tuần hoàn. Chứa 6-paradol cay. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_cola_acuminata_seed_extract",
+    "name_vi": "Chiết xuất hạt cola",
+    "name_en": "Kola nut extract",
+    "inci_name": "Cola Acuminata Seed Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Cola Acuminata Seed Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Làm săn, giảm bọng mắt. Chứa cafein, theobromin. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_combretum_micranthum_leaf_extract",
+    "name_vi": "Chiết xuất lá kinkeliba",
+    "name_en": "Kinkeliba leaf extract",
+    "inci_name": "Combretum Micranthum Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Combretum Micranthum Leaf Extract"
+    ],
+    "functions": [
+      "botanical_extract",
+      "antioxidant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chống oxy hoá, làm dịu. Cây trà truyền thống Tây Phi. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_balanites_aegyptiaca_seed_oil",
+    "name_vi": "Dầu hạt chà là sa mạc",
+    "name_en": "Desert date oil",
+    "inci_name": "Balanites Aegyptiaca Seed Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Balanites Aegyptiaca Seed Oil"
+    ],
+    "functions": [
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 1.0,
+      "max": 20.0
+    },
+    "allergens": [],
+    "notes": "Dầu dưỡng nhẹ, giàu linoleic. Chứa saponin tự nhiên.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_pentadesma_butyracea_seed_butter",
+    "name_vi": "Bơ kpangnan",
+    "name_en": "Kpangnan butter",
+    "inci_name": "Pentadesma Butyracea Seed Butter",
+    "is_blend": false,
+    "inci_components": [
+      "Pentadesma Butyracea Seed Butter"
+    ],
+    "functions": [
+      "butter",
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 2.0,
+      "max": 25.0
+    },
+    "allergens": [],
+    "notes": "Bơ cứng vừa, giàu stearic. Tây Phi; giống bơ hạt mỡ.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_allanblackia_floribunda_seed_butter",
+    "name_vi": "Bơ allanblackia",
+    "name_en": "Allanblackia butter",
+    "inci_name": "Allanblackia Floribunda Seed Butter",
+    "is_blend": false,
+    "inci_components": [
+      "Allanblackia Floribunda Seed Butter"
+    ],
+    "functions": [
+      "butter",
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 2.0,
+      "max": 25.0
+    },
+    "allergens": [],
+    "notes": "Bơ cứng giàu stearic, oleic. Điểm nóng chảy gần nhiệt độ cơ thể.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_echinacea_angustifolia_root_extract",
+    "name_vi": "Chiết xuất rễ cúc dầu lá hẹp",
+    "name_en": "Narrow-leaf echinacea root extract",
+    "inci_name": "Echinacea Angustifolia Root Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Echinacea Angustifolia Root Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [
+      "asteraceae"
+    ],
+    "notes": "Làm lành, chống viêm. Họ Cúc. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_serenoa_serrulata_fruit_oil",
+    "name_vi": "Dầu quả cọ lùn (saw palmetto)",
+    "name_en": "Saw palmetto fruit oil",
+    "inci_name": "Serenoa Serrulata Fruit Oil",
+    "is_blend": false,
+    "inci_components": [
+      "Serenoa Serrulata Fruit Oil"
+    ],
+    "functions": [
+      "emollient"
+    ],
+    "phase_hint": "oil",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Dầu kiểm soát dầu, chăm sóc da đầu. Giàu axit lauric, phytosterol.",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_yucca_schidigera_stem_extract",
+    "name_vi": "Chiết xuất thân yucca",
+    "name_en": "Yucca stem extract",
+    "inci_name": "Yucca Schidigera Stem Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Yucca Schidigera Stem Extract"
+    ],
+    "functions": [
+      "botanical_extract",
+      "surfactant"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Saponin làm sạch tự nhiên. Tạo bọt nhẹ. Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_simmondsia_chinensis_leaf_extract",
+    "name_vi": "Chiết xuất lá jojoba",
+    "name_en": "Jojoba leaf extract",
+    "inci_name": "Simmondsia Chinensis Leaf Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Simmondsia Chinensis Leaf Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Chống oxy hoá, làm dịu.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
+  },
+  {
+    "id": "ing_opuntia_ficus_indica_flower_extract",
+    "name_vi": "Chiết xuất hoa xương rồng lê gai",
+    "name_en": "Prickly pear flower extract",
+    "inci_name": "Opuntia Ficus-Indica Flower Extract",
+    "is_blend": false,
+    "inci_components": [
+      "Opuntia Ficus-Indica Flower Extract"
+    ],
+    "functions": [
+      "botanical_extract"
+    ],
+    "phase_hint": "cool_down",
+    "typical_use_pct": {
+      "min": 0.5,
+      "max": 5.0
+    },
+    "allergens": [],
+    "notes": "Làm dịu, dưỡng ẩm.  Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc glycol).",
+    "source_ids": [
+      "src_cosing"
+    ],
+    "status": "approved",
+    "origin": "plant",
+    "is_vegan": true
   }
 ]
