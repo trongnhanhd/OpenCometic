@@ -912,3 +912,7 @@ lim_hc_yellow_no_16,ing_hc_yellow_no_16,EU,Annex III/385,all,1.5,as_is,1.0,"Ch�
 lim_hc_red_no_18,ing_hc_red_no_18,EU,Annex III/386,all,0.5,as_is,1.0,"Chỉ dùng trong thuốc nhuộm tóc: (a) loại oxy hoá, (b) loại không oxy hoá.",src_eu_annex_iii,
 lim_tea_c8_18_perfluoroalkylethyl_phosphate,ing_tea_c8_18_perfluoroalkylethyl_phosphate,EU,Annex III/62,all,2.5,as_is,1.0,"(a) sản phẩm lưu lại, (b) sản phẩm rửa trôi.",src_eu_annex_iii,
 lim_n_n_bis_2_hydroxyethyl_2_nitro_p_phenylenediamine,ing_n_n_bis_2_hydroxyethyl_2_nitro_p_phenylenediamine,EU,Annex III/8c,all,1.5,as_is,1.0,"Chỉ dùng trong thuốc nhuộm tóc: (a) loại oxy hoá, (b) loại không oxy hoá.",src_eu_annex_iii,
+lim_silver_powder,ing_silver,EU,Annex III/379,all,0.05,as_is,1.0,Nước súc miệng; chỉ dùng cho sản phẩm răng miệng.,src_eu_annex_iii,
+lim_phenyl_mercuric_benzoate,ing_phenyl_mercuric_benzoate,EU,Annex V/17,all,0.007,as_is,1.0,Chỉ sản phẩm vùng mắt; tính theo thuỷ ngân.,src_eu_annex_v,
+lim_phenyl_mercuric_bromide,ing_phenyl_mercuric_bromide,EU,Annex V/17,all,0.007,as_is,1.0,Chỉ sản phẩm vùng mắt; tính theo thuỷ ngân.,src_eu_annex_v,
+lim_myroxylon_pereirae_oil,ing_myroxylon_pereirae_oil,EU,Annex III/154,all,0.4,as_is,1.0,Chỉ chiết xuất và dịch cất; cấm dùng dầu làm hương liệu.,src_eu_annex_iii,

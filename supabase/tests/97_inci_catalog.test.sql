@@ -33,11 +33,13 @@ end $$;
 select tests.eq((select inci_name from public.inci_catalog where inci_key = 'aqua'), 'AQUA'::text, 'thành viên thường không sửa được danh mục');
 select tests.eq((select count(*) from public.inci_catalog_guides)::int, 0, 'thành viên thường không đọc hướng dẫn dùng');
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c1","role":"authenticated"}', false);
-select tests.eq((select count(*) from public.inci_catalog_guides)::int, 33, 'premium đọc 33 hướng dẫn dùng');
+select tests.eq((select count(*) from public.inci_catalog_guides)::int, 32, 'premium đọc 32 hướng dẫn dùng');
 select tests.eq((select count(*) from public.inci_catalog_guides g
                   where exists (select 1 from public.ingredients i where regexp_replace(lower(i.inci_name), '[^a-z0-9]', '', 'g') = g.inci_key))::int, 0, 'hướng dẫn danh mục không trùng chất trong thư viện');
 select tests.eq((select count(*) from public.inci_catalog_guides where inci_key = 'chlorophene')::int, 0, 'clorofen đã chuyển vào thư viện nên không còn ở hướng dẫn danh mục');
 select tests.eq((select typical_use_max from public.ingredients where id = 'ing_chlorophene'), 0::numeric, 'clorofen bị cấm: tối đa 0%');
+select tests.eq((select count(*) from public.inci_catalog_guides where inci_key = 'cyclomethicone')::int, 0, 'cyclomethicone đã chuyển vào thư viện nên không còn ở hướng dẫn danh mục');
+select tests.eq((select typical_use_max from public.ingredients where id = 'ing_cyclomethicone'), 0::numeric, 'cyclomethicone (D4) bị cấm: tối đa 0%');
 reset role;
 \o
 \echo 'TẤT CẢ KIỂM THỬ (DANH MỤC INCI) ĐẠT'

@@ -11867,5 +11867,57 @@
     "conditions": "Chỉ dùng trong thuốc nhuộm tóc: (a) loại oxy hoá, (b) loại không oxy hoá.",
     "source_id": "src_eu_annex_iii",
     "note": null
+  },
+  {
+    "id": "lim_silver_powder",
+    "ingredient_id": "ing_silver",
+    "jurisdiction": "EU",
+    "ref": "Annex III/379",
+    "product_type": "all",
+    "max_pct": 0.05,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": "Nước súc miệng; chỉ dùng cho sản phẩm răng miệng.",
+    "source_id": "src_eu_annex_iii",
+    "note": null
+  },
+  {
+    "id": "lim_phenyl_mercuric_benzoate",
+    "ingredient_id": "ing_phenyl_mercuric_benzoate",
+    "jurisdiction": "EU",
+    "ref": "Annex V/17",
+    "product_type": "all",
+    "max_pct": 0.007,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": "Chỉ sản phẩm vùng mắt; tính theo thuỷ ngân.",
+    "source_id": "src_eu_annex_v",
+    "note": null
+  },
+  {
+    "id": "lim_phenyl_mercuric_bromide",
+    "ingredient_id": "ing_phenyl_mercuric_bromide",
+    "jurisdiction": "EU",
+    "ref": "Annex V/17",
+    "product_type": "all",
+    "max_pct": 0.007,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": "Chỉ sản phẩm vùng mắt; tính theo thuỷ ngân.",
+    "source_id": "src_eu_annex_v",
+    "note": null
+  },
+  {
+    "id": "lim_myroxylon_pereirae_oil",
+    "ingredient_id": "ing_myroxylon_pereirae_oil",
+    "jurisdiction": "EU",
+    "ref": "Annex III/154",
+    "product_type": "all",
+    "max_pct": 0.4,
+    "basis": "as_is",
+    "acid_factor": 1.0,
+    "conditions": "Chỉ chiết xuất và dịch cất; cấm dùng dầu làm hương liệu.",
+    "source_id": "src_eu_annex_iii",
+    "note": null
   }
 ]
