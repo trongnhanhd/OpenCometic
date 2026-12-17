@@ -2304,3 +2304,26 @@ tr.decode-oneline td { font-size: 0.8rem; font-weight: 600; color: var(--muted);
 .danger-zone { border-color: #f3c7c9; }
 .danger-zone h2 .icon { color: var(--danger); }
 .danger-zone .account-more > summary { color: var(--danger); }
+
+/* Thư viện nguyên liệu: duyệt theo nhóm, dòng gọn, phân trang */
+.ing-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.6rem; margin: 0 0 1.25rem; }
+.ing-group { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); padding: 0.75rem 0.9rem; color: var(--ink); text-decoration: none; }
+.ing-group h2 { display: flex; align-items: center; gap: 0.4rem; font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; margin: 0 0 0.5rem; }
+.ing-group h2 .icon { color: var(--accent); font-size: 1.15rem; }
+.ing-group-fns { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.ing-group-fns a { font-size: 0.8rem; padding: 0.15rem 0.55rem; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; white-space: nowrap; }
+.ing-group-fns a:hover { border-color: var(--accent); color: var(--accent); }
+.ing-group-fns a .mono { color: var(--muted); font-size: 0.75rem; margin-left: 0.15rem; }
+.ing-group-ban { border-color: #f3c7c9; background: var(--danger-bg); }
+.ing-group-ban h2, .ing-group-ban h2 .icon { color: var(--danger); }
+.ing-group-ban p { margin: 0; color: var(--ink); }
+.ing-group-ban:hover { border-color: var(--danger); }
+.ing-list-title { font-family: var(--font-body); font-size: 1rem; font-weight: 600; margin: 0 0 0.5rem; }
+.ing-lib td { padding-top: 0.55rem; padding-bottom: 0.55rem; }
+.ing-lib th { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.ing-lib .row-sub { margin-top: 0.05rem; }
+.ing-lib .row-rating { font-size: 0.78rem; color: var(--muted); margin-left: 0.4rem; }
+.ing-lib .tray-cell { white-space: nowrap; text-align: right; }
+.chip.active.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+.pager { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.75rem; text-align: center; margin: 0.75rem 0 1rem; }
+.side-panel .tool-list.tool-list-inline a { display: flex; gap: 0.55rem; padding: 0.4rem 0.5rem; font-size: 0.92rem; }
