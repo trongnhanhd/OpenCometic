@@ -438,3 +438,8 @@
 - Mọi chất đều có trong danh mục INCI (`catalog/inci_catalog.csv`, nguồn CosIng). Khoảng dùng lấy theo `catalog/catalog_guides.csv`; tên tiếng Việt và ghi chú do dự án viết. Không lấy dữ liệu từ trang tra cứu thương mại nào.
 - Hướng dẫn dùng của 73 chất này chuyển từ `catalog/catalog_guides.csv` (còn 1925) sang thư viện (`ingredient_guides`); thêm đặc tính với da (`ingredient_skin_traits`). Migration `20261220000000_ingredient_library_v24.sql`.
 - Không thêm chất bảo quản nằm trong Phụ lục V, chất lọc UV hay tinh dầu, vì các nhóm này cần thêm giới hạn pháp lý và cảnh báo trước khi đưa vào thư viện.
+
+## v2.75.0 – 2026-12-18
+- Thêm 29 công thức mở (tổng 37) trong `tools/recipes_v2.py`: môi 4 (tẩy da chết môi, son thuần chay candelilla, son có màu oxit sắt, dầu dưỡng môi), da mặt 8 (gel rửa mặt, dầu tẩy trang, mặt nạ kaolin, serum hyaluronic, kem dưỡng da dầu, dầu dưỡng mặt, nước hoa hồng, serum caffeine vùng mắt), da 4 (gel rau má, kem tay, sáp cúc vạn thọ, xịt dưỡng ẩm), tóc 5 (dầu gội, dầu dưỡng tóc, xịt dưỡng không xả, kem ủ, dầu gội khô), cơ thể 5 (sáp dưỡng dạng thỏi, dầu massage, scrub cà phê, kem bơ ca cao, nước rửa tay) và khác 3 (muối ngâm chân, sáp khử mùi, viên sủi bồn tắm).
+- Chỉ dùng nguyên liệu đã có trong thư viện. Mọi công thức đạt kiểm tra tổng 100%, bảo quản, pH, giới hạn EU/ASEAN và `validate_recipe`. Công thức có nước dùng phenoxyethanol + ethylhexylglycerin (pH 4,5–6,5) hoặc natri benzoat + kali sorbat (pH ≤ 5,5).
+- Thêm 45 cảnh báo mức công thức (13 cảnh báo bảo quản mức nguy hiểm cho công thức có nước), tất cả ở trạng thái `pending_review`. Migration `20261227300000_open_recipes_v2.sql`.

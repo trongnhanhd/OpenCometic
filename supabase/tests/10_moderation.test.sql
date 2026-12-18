@@ -18,9 +18,9 @@ select tests.eq((select count(*) from public.profiles)::int, 4, 'trigger tạo h
 select tests.eq((select display_name from public.profiles where id = '00000000-0000-0000-0000-0000000000a1'), 'Admin', 'lấy tên hiển thị từ metadata');
 
 -- ---------------------------------------------------------------- dữ liệu mẫu
-select tests.eq((select count(*) from public.recipes)::int, 8, 'seed: 8 công thức');
+select tests.eq((select count(*) from public.recipes)::int, 37, 'seed: 37 công thức');
 select tests.eq((select count(*) from public.ingredients)::int, 4391, 'seed: 4391 nguyên liệu');
-select tests.eq((select count(*) from public.safety_warnings where status = 'pending_review')::int, 23, 'seed: 23 cảnh báo mẫu chờ duyệt');
+select tests.eq((select count(*) from public.safety_warnings where status = 'pending_review')::int, 68, 'seed: 68 cảnh báo mẫu chờ duyệt');
 select tests.eq((select count(*) from public.recipes where status = 'published')::int, 0, 'seed không xuất bản công thức nào');
 select tests.eq((select count(*) from public.recipes r, public.validate_recipe(r.id) v where v.level = 'error')::int, 0, 'mọi công thức mẫu đạt validate_recipe');
 select tests.eq(public.recipe_publish_blockers('rcp_lip_balm'), array['wrn_i_almond'], 'blocker son môi qua nguyên liệu hạnh nhân');
@@ -38,7 +38,7 @@ select tests.eq((select count(*) from snap s join public.recipes r using (id)
                    and s.requires_heating = r.requires_heating and s.preservative_system = r.preservative_system
                    and s.requires_allergen_labelling = r.requires_allergen_labelling and s.search_text = r.search_text
                    and s.tags = (select array_agg(tag_id order by tag_id) from public.recipe_tags t where t.recipe_id = r.id))::int,
-                8, 'refresh_recipe_derived khớp build_seed.py trên 8 công thức');
+                37, 'refresh_recipe_derived khớp build_seed.py trên 37 công thức');
 
 select tests.eq(public.unique_recipe_slug('Xịt khoáng hoa hồng Đà Lạt'), 'xit-khoang-hoa-hong-da-lat', 'slug tiếng Việt không dấu');
 select tests.eq(public.unique_recipe_slug('Son dưỡng môi sáp ong'), 'son-duong-moi-sap-ong-2', 'slug trùng được thêm hậu tố');
@@ -47,7 +47,7 @@ select tests.eq(public.unique_recipe_slug('Son dưỡng môi sáp ong'), 'son-du
 set role anon;
 select set_config('request.jwt.claims', '{"role":"anon"}', false);
 select tests.eq((select count(*) from public.recipes)::int, 0, 'khách không thấy công thức chưa xuất bản');
-select tests.eq((select count(*) from public.safety_warnings where status = 'pending_review')::int, 6, 'khách thấy 6 cảnh báo nguy hiểm đang chờ (kèm nhãn)');
+select tests.eq((select count(*) from public.safety_warnings where status = 'pending_review')::int, 19, 'khách thấy 19 cảnh báo nguy hiểm đang chờ (kèm nhãn)');
 select tests.eq((select count(*) from public.safety_warnings where status = 'approved' and id like 'wrn_i_%' and target_id in ('ing_methylparaben', 'ing_ylang_ylang_oil'))::int, 2, 'khách thấy cảnh báo pháp lý đã duyệt của nguyên liệu mới');
 select tests.eq((select count(*) from public.ingredients)::int, 4391, 'khách đọc được dữ liệu tham chiếu');
 select tests.throws($$select public.save_recipe('{"title_vi":"abc"}')$$, 'permission denied', 'khách không gọi được save_recipe');

@@ -41,3 +41,145 @@ rcp_sugar_scrub,1,Sát khuẩn và lau khô dụng cụ.
 rcp_sugar_scrub,2,Làm mềm dầu dừa (nếu đông) rồi trộn với dầu hướng dương và vitamin E.
 rcp_sugar_scrub,3,Trộn đều với đường.
 rcp_sugar_scrub,4,"Cho vào hũ khô, đậy kín; dùng thìa khô để lấy sản phẩm."
+rcp_lip_scrub,1,Sát khuẩn và lau khô dụng cụ.
+rcp_lip_scrub,2,"Làm mềm bơ hạt mỡ và dầu dừa cách thủy ở 40–50 °C, thêm dầu jojoba và vitamin E."
+rcp_lip_scrub,3,Để nguội đến khi hơi sệt rồi trộn đều với đường mịn.
+rcp_lip_scrub,4,"Cho vào hũ nhỏ khô, đậy kín."
+rcp_lip_scrub,5,"Dùng: chà nhẹ lên môi ẩm 30 giây, lau sạch rồi thoa son dưỡng."
+rcp_vegan_lip_balm,1,Sát khuẩn dụng cụ.
+rcp_vegan_lip_balm,2,Đun chảy pha A cách thủy đến khi sáp candelilla tan hết (khoảng 80 °C).
+rcp_vegan_lip_balm,3,"Nhấc khỏi bếp, để hạ còn khoảng 65 °C rồi thêm vitamin E, khuấy đều."
+rcp_vegan_lip_balm,4,"Rót nhanh vào tuýp son, để đông ở nhiệt độ phòng rồi mới đậy nắp."
+rcp_tinted_lip_balm,1,Sát khuẩn dụng cụ.
+rcp_tinted_lip_balm,2,"Nghiền bột oxit sắt với dầu thầu dầu (pha A) bằng thìa trên mặt kính đến khi mịn, không còn hạt."
+rcp_tinted_lip_balm,3,"Đun chảy pha B cách thủy ở khoảng 70 °C, thêm pha A, khuấy đều."
+rcp_tinted_lip_balm,4,"Để hạ còn khoảng 60 °C, thêm vitamin E, khuấy kỹ để màu không lắng."
+rcp_tinted_lip_balm,5,"Rót vào tuýp son, để đông rồi đậy nắp. Thử màu trên mu bàn tay trước khi rót hết mẻ."
+rcp_lip_oil,1,"Sát khuẩn và lau khô dụng cụ, chai có đầu cọ."
+rcp_lip_oil,2,"Cân lần lượt các loại dầu vào cốc, khuấy đều."
+rcp_lip_oil,3,"Rót vào chai có đầu cọ, đậy kín."
+rcp_gel_cleanser,1,Sát khuẩn dụng cụ.
+rcp_gel_cleanser,2,"Hòa tan natri benzoat và kali sorbat trong nước, thêm nước lô hội (pha A)."
+rcp_gel_cleanser,3,"Thêm lần lượt các chất làm sạch (pha B), khuấy chậm để tránh tạo bọt."
+rcp_gel_cleanser,4,"Phân tán xanthan trong glycerin (pha C) rồi đổ vào, khuấy đến khi gel đều."
+rcp_gel_cleanser,5,"Đo pH, nhỏ dung dịch axit citric từng giọt đến pH 5,0–5,5."
+rcp_gel_cleanser,6,Để yên cho tan bọt rồi đóng chai bơm.
+rcp_cleansing_oil,1,"Sát khuẩn và lau thật khô dụng cụ, chai bơm."
+rcp_cleansing_oil,2,"Cân các loại dầu vào cốc, thêm polysorbate 80 và vitamin E, khuấy đều."
+rcp_cleansing_oil,3,"Thử: nhỏ vài giọt vào nước, hỗn hợp phải chuyển màu sữa."
+rcp_cleansing_oil,4,"Rót vào chai bơm khô, đậy kín."
+rcp_cleansing_oil,5,"Dùng: massage lên mặt khô, thêm chút nước cho nhũ hóa rồi rửa sạch."
+rcp_clay_mask,1,Sát khuẩn và lau khô dụng cụ.
+rcp_clay_mask,2,"Đeo khẩu trang, cân các loại bột vào hũ khô, đậy nắp lắc đều."
+rcp_clay_mask,3,"Dùng: trộn khoảng 1 thìa bột với nước sạch hoặc nước hoa hồng thành hỗn hợp sệt, đắp 10 phút rồi rửa sạch trước khi khô hẳn."
+rcp_clay_mask,4,"Bỏ phần đã trộn nước còn thừa, không cất lại."
+rcp_ha_serum,1,Sát khuẩn dụng cụ.
+rcp_ha_serum,2,"Rắc từ từ natri hyaluronat vào glycerin, khuấy cho thấm đều."
+rcp_ha_serum,3,"Thêm nước, panthenol, betaine, natri PCA, allantoin; khuấy rồi để yên 1–2 giờ cho natri hyaluronat nở hết."
+rcp_ha_serum,4,"Thêm phenoxyethanol và ethylhexylglycerin, khuấy kỹ."
+rcp_ha_serum,5,"Đo pH, chỉnh về 5,0–6,0."
+rcp_ha_serum,6,Đóng chai nhỏ giọt đã sát khuẩn.
+rcp_gel_cream,1,Sát khuẩn dụng cụ.
+rcp_gel_cream,2,Phân tán xanthan trong glycerin rồi cho vào nước (pha A).
+rcp_gel_cream,3,"Đun riêng pha A và pha B cách thủy đến 70–75 °C, giữ 20 phút."
+rcp_gel_cream,4,"Đổ pha B vào pha A, xay bằng máy xay cầm tay 1–2 phút."
+rcp_gel_cream,5,Khuấy nhẹ trong lúc nguội; dưới 40 °C thêm pha C (trừ axit citric).
+rcp_gel_cream,6,"Đo pH, chỉnh về 5,0–6,0; cân lại và bù nước bay hơi, đóng chai bơm."
+rcp_face_oil,1,"Sát khuẩn và lau khô dụng cụ, chai thủy tinh tối màu có ống nhỏ giọt."
+rcp_face_oil,2,"Cân lần lượt các loại dầu, thêm vitamin E, khuấy nhẹ."
+rcp_face_oil,3,"Rót vào chai tối màu, đậy kín."
+rcp_face_oil,4,Dùng: 2–3 giọt sau bước dưỡng ẩm buổi tối.
+rcp_rose_toner,1,Sát khuẩn dụng cụ.
+rcp_rose_toner,2,"Hòa tan glycerin, betaine, panthenol và allantoin vào nước, thêm nước cất hoa hồng."
+rcp_rose_toner,3,"Thêm phenoxyethanol và ethylhexylglycerin, khuấy kỹ đến khi tan hết."
+rcp_rose_toner,4,"Đo pH, chỉnh về 5,0–6,0."
+rcp_rose_toner,5,Đóng chai xịt hoặc chai nắp nhỏ đã sát khuẩn.
+rcp_eye_serum,1,Sát khuẩn dụng cụ.
+rcp_eye_serum,2,"Làm ấm nước đến 40–50 °C, hòa tan hết caffeine (pha A)."
+rcp_eye_serum,3,"Phân tán xanthan và natri hyaluronat trong glycerin, đổ vào pha A cùng panthenol, khuấy đến khi thành gel."
+rcp_eye_serum,4,"Để nguội dưới 35 °C, thêm chất bảo quản."
+rcp_eye_serum,5,"Đo pH, chỉnh về 5,0–6,0; đóng chai có đầu lăn hoặc ống nhỏ giọt."
+rcp_centella_gel,1,Sát khuẩn dụng cụ.
+rcp_centella_gel,2,"Hòa tan allantoin và panthenol trong nước, thêm nước lô hội và chiết xuất rau má."
+rcp_centella_gel,3,"Phân tán xanthan trong glycerin, đổ vào, khuấy đến khi thành gel trong."
+rcp_centella_gel,4,"Thêm chất bảo quản, khuấy kỹ."
+rcp_centella_gel,5,"Đo pH, chỉnh về 5,0–6,0; đóng tuýp hoặc chai bơm."
+rcp_hand_cream,1,Sát khuẩn dụng cụ.
+rcp_hand_cream,2,"Phân tán xanthan trong glycerin, cho vào nước cùng allantoin (pha A)."
+rcp_hand_cream,3,"Đun riêng pha A và pha B đến 70–75 °C, giữ 20 phút."
+rcp_hand_cream,4,"Đổ pha B vào pha A, xay 1–2 phút."
+rcp_hand_cream,5,Khuấy trong lúc nguội; dưới 40 °C thêm pha C (trừ axit citric).
+rcp_hand_cream,6,"Đo và chỉnh pH 5,0–6,0, bù nước bay hơi, đóng tuýp."
+rcp_calendula_balm,1,Sát khuẩn dụng cụ.
+rcp_calendula_balm,2,Đun chảy pha A cách thủy ở khoảng 70 °C.
+rcp_calendula_balm,3,"Nhấc ra, để hạ còn khoảng 60 °C, thêm vitamin E."
+rcp_calendula_balm,4,"Rót vào hũ thiếc hoặc hũ thủy tinh, để đông rồi đậy nắp."
+rcp_hydrating_mist,1,Sát khuẩn dụng cụ và chai xịt phun sương.
+rcp_hydrating_mist,2,"Hòa tan glycerin, natri PCA, panthenol trong nước, thêm nước lô hội."
+rcp_hydrating_mist,3,"Thêm chất bảo quản, khuấy kỹ."
+rcp_hydrating_mist,4,"Đo pH, chỉnh về 5,0–6,0; đóng chai xịt."
+rcp_gentle_shampoo,1,Sát khuẩn dụng cụ.
+rcp_gentle_shampoo,2,Hòa tan chất bảo quản trong nước (pha A).
+rcp_gentle_shampoo,3,"Thêm chất làm sạch (pha B), khuấy chậm tránh tạo bọt."
+rcp_gentle_shampoo,4,"Phân tán guar và xanthan trong glycerin, đổ vào cùng panthenol, khuấy đến khi đặc đều."
+rcp_gentle_shampoo,5,"Đo pH, nhỏ axit citric đến 5,0–5,5."
+rcp_gentle_shampoo,6,Để yên cho tan bọt rồi đóng chai.
+rcp_hair_oil,1,Sát khuẩn và lau khô dụng cụ.
+rcp_hair_oil,2,"Cân lần lượt các loại dầu, thêm vitamin E, khuấy nhẹ."
+rcp_hair_oil,3,Rót vào chai có vòi nhỏ giọt hoặc vòi bơm.
+rcp_hair_oil,4,Dùng: 2–4 giọt xoa đều lòng bàn tay rồi vuốt lên ngọn tóc.
+rcp_leave_in_spray,1,Sát khuẩn dụng cụ.
+rcp_leave_in_spray,2,Đun riêng pha A và pha B đến 70–75 °C (đeo khẩu trang khi cân BTMS).
+rcp_leave_in_spray,3,"Đổ pha B vào pha A, xay 1 phút."
+rcp_leave_in_spray,4,Khuấy trong lúc nguội; dưới 40 °C thêm pha C (trừ axit citric).
+rcp_leave_in_spray,5,"Đo và chỉnh pH 4,5–5,5, bù nước bay hơi, đóng chai xịt."
+rcp_hair_mask,1,Sát khuẩn dụng cụ.
+rcp_hair_mask,2,"Đun riêng pha A và pha B đến 70–75 °C, giữ 20 phút."
+rcp_hair_mask,3,"Đổ pha B vào pha A, xay 1–2 phút."
+rcp_hair_mask,4,Khuấy trong lúc nguội; dưới 40 °C thêm pha C (trừ axit citric).
+rcp_hair_mask,5,"Đo và chỉnh pH 4,0–5,0, bù nước bay hơi, đóng hũ."
+rcp_hair_mask,6,"Dùng: thoa lên tóc sau khi gội, ủ 5–10 phút rồi xả sạch."
+rcp_dry_shampoo,1,Sát khuẩn và lau khô dụng cụ.
+rcp_dry_shampoo,2,"Đeo khẩu trang, cân các loại bột vào hũ khô, đậy nắp lắc đều."
+rcp_dry_shampoo,3,Cho vào lọ có nắp rắc hoặc dùng cọ phấn.
+rcp_dry_shampoo,4,"Dùng: rắc ít bột lên chân tóc, để 2–3 phút rồi chải và vỗ bỏ phần thừa."
+rcp_lotion_bar,1,Sát khuẩn dụng cụ và khuôn silicone.
+rcp_lotion_bar,2,Đun chảy pha A cách thủy ở khoảng 70 °C.
+rcp_lotion_bar,3,"Để hạ còn khoảng 60 °C, thêm vitamin E."
+rcp_lotion_bar,4,"Rót vào khuôn, để đông vài giờ rồi lấy ra, bọc giấy sáp."
+rcp_lotion_bar,5,"Dùng: xoa thỏi lên da, hơi ấm cơ thể sẽ làm tan một lớp mỏng."
+rcp_massage_oil,1,Sát khuẩn và lau khô dụng cụ.
+rcp_massage_oil,2,"Cân các loại dầu nền và vitamin E, khuấy đều."
+rcp_massage_oil,3,"Thêm tinh dầu oải hương sau cùng, khuấy nhẹ."
+rcp_massage_oil,4,Rót vào chai tối màu có vòi bơm.
+rcp_coffee_scrub,1,Sát khuẩn và lau khô dụng cụ.
+rcp_coffee_scrub,2,Làm mềm dầu dừa (nếu đông) rồi trộn với dầu hướng dương và vitamin E.
+rcp_coffee_scrub,3,"Trộn đều bột cà phê khô và đường, đổ dầu vào trộn đến khi ẩm đều."
+rcp_coffee_scrub,4,"Cho vào hũ khô, đậy kín; lấy bằng thìa khô."
+rcp_cocoa_body_cream,1,Sát khuẩn dụng cụ.
+rcp_cocoa_body_cream,2,"Phân tán xanthan trong glycerin, cho vào nước (pha A)."
+rcp_cocoa_body_cream,3,"Đun riêng pha A và pha B đến 70–75 °C, giữ 20 phút."
+rcp_cocoa_body_cream,4,"Đổ pha B vào pha A, xay 1–2 phút."
+rcp_cocoa_body_cream,5,Khuấy trong lúc nguội; dưới 40 °C thêm pha C (trừ axit citric).
+rcp_cocoa_body_cream,6,"Đo và chỉnh pH 5,0–6,0, bù nước bay hơi, đóng hũ hoặc chai bơm."
+rcp_hand_wash,1,Sát khuẩn dụng cụ.
+rcp_hand_wash,2,Hòa tan chất bảo quản trong nước (pha A).
+rcp_hand_wash,3,"Thêm chất làm sạch, khuấy chậm."
+rcp_hand_wash,4,"Phân tán xanthan trong glycerin, đổ vào, khuấy đến khi đặc đều."
+rcp_hand_wash,5,"Đo pH, nhỏ axit citric đến 5,0–5,5."
+rcp_hand_wash,6,"Thêm tinh dầu sả chanh nếu dùng, khuấy nhẹ, để tan bọt rồi đóng chai bơm."
+rcp_bath_salt,1,Sát khuẩn và lau khô dụng cụ.
+rcp_bath_salt,2,Trộn tinh dầu oải hương với dầu hướng dương (pha B).
+rcp_bath_salt,3,"Trộn đều các loại muối, rưới pha B lên và đảo kỹ."
+rcp_bath_salt,4,"Cho vào hũ thủy tinh khô, đậy kín."
+rcp_bath_salt,5,"Dùng: hòa 2–3 thìa vào chậu nước ấm, ngâm chân 15 phút."
+rcp_deodorant_balm,1,Sát khuẩn dụng cụ.
+rcp_deodorant_balm,2,Đun chảy pha A cách thủy ở khoảng 80 °C đến khi sáp và kẽm ricinoleat tan hết.
+rcp_deodorant_balm,3,"Để hạ còn khoảng 50 °C, rây pha B vào, khuấy đều đến khi không còn vón."
+rcp_deodorant_balm,4,"Rót vào hũ hoặc ống lăn dạng thỏi, khuấy nhẹ trong lúc đông để bột không lắng."
+rcp_deodorant_balm,5,"Dùng: lấy một lượng bằng hạt đậu, xoa đều lên vùng da khô."
+rcp_bath_bomb,1,Sát khuẩn và lau thật khô dụng cụ; làm ở nơi khô ráo.
+rcp_bath_bomb,2,"Đeo găng, kính và khẩu trang; rây và trộn đều pha A."
+rcp_bath_bomb,3,"Làm chảy dầu dừa (dưới 35 °C), thêm tinh dầu cam rồi rưới từ từ vào pha A, bóp đều đến khi nắm lại được như cát ẩm."
+rcp_bath_bomb,4,"Nếu quá khô, xịt rất ít cồn 70% (không dùng nước) rồi trộn tiếp."
+rcp_bath_bomb,5,"Nén chặt vào khuôn, để khô 24 giờ rồi lấy ra, bọc kín."

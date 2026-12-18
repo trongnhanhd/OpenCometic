@@ -19169,5 +19169,770 @@
     "reviewed_by": null,
     "reviewed_at": null,
     "review_note": null
+  },
+  {
+    "id": "wrn_r2_lip_scrub_1",
+    "scope": "recipe",
+    "target_id": "rcp_lip_scrub",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Không chà khi môi nứt chảy máu hoặc đang bị nhiệt miệng; chỉ dùng 1–2 lần mỗi tuần.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_lip_scrub_2",
+    "scope": "recipe",
+    "target_id": "rcp_lip_scrub",
+    "severity": "info",
+    "category": "storage",
+    "text_vi": "Sản phẩm khan: dùng tay khô hoặc thìa khô để lấy, không để nước lọt vào hũ.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_vegan_lip_balm_1",
+    "scope": "recipe",
+    "target_id": "rcp_vegan_lip_balm",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Sáp nóng chảy ở khoảng 80 °C có thể gây bỏng: không để trẻ em thao tác, không đun trực tiếp trên lửa.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_tinted_lip_balm_1",
+    "scope": "recipe",
+    "target_id": "rcp_tinted_lip_balm",
+    "severity": "warning",
+    "category": "legal",
+    "text_vi": "Chỉ dùng oxit sắt đạt chuẩn mỹ phẩm (cosmetic grade), không dùng bột màu thủ công hay màu thực phẩm chưa được phép dùng cho môi.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_tinted_lip_balm_2",
+    "scope": "recipe",
+    "target_id": "rcp_tinted_lip_balm",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Sáp nóng chảy có thể gây bỏng; đeo khẩu trang khi cân bột màu mịn.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_lip_oil_1",
+    "scope": "recipe",
+    "target_id": "rcp_lip_oil",
+    "severity": "info",
+    "category": "storage",
+    "text_vi": "Dầu tầm xuân dễ ôi: giữ chai kín, tránh nắng và dùng trong 12 tháng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_gel_cleanser_1",
+    "scope": "recipe",
+    "target_id": "rcp_gel_cleanser",
+    "severity": "danger",
+    "category": "preservation",
+    "text_vi": "Có nước: hệ bảo quản benzoat/sorbat chỉ có tác dụng khi pH ≤ 5,5, bắt buộc đo pH. Không pha thêm nước sau khi đóng chai.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_gel_cleanser_2",
+    "scope": "recipe",
+    "target_id": "rcp_gel_cleanser",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Tránh vùng mắt; nếu dính mắt, rửa ngay bằng nhiều nước. Coco-glucoside nguyên chất có tính kiềm: đeo kính và găng khi pha.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_cleansing_oil_1",
+    "scope": "recipe",
+    "target_id": "rcp_cleansing_oil",
+    "severity": "info",
+    "category": "storage",
+    "text_vi": "Sản phẩm khan: không để nước lọt vào chai; nếu bị lẫn nước thì phải dùng hết trong vài ngày.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_cleansing_oil_2",
+    "scope": "recipe",
+    "target_id": "rcp_cleansing_oil",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Tránh để dầu vào mắt; nếu cay mắt, rửa bằng nhiều nước sạch.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_clay_mask_1",
+    "scope": "recipe",
+    "target_id": "rcp_clay_mask",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Đeo khẩu trang khi cân và trộn bột mịn để tránh hít bụi.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_clay_mask_2",
+    "scope": "recipe",
+    "target_id": "rcp_clay_mask",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Chỉ trộn với nước ngay trước khi dùng và bỏ phần thừa: bột đã ướt không có chất bảo quản.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_ha_serum_1",
+    "scope": "recipe",
+    "target_id": "rcp_ha_serum",
+    "severity": "danger",
+    "category": "preservation",
+    "text_vi": "Có nước: bắt buộc giữ đúng hệ bảo quản và đo pH sau khi pha. Hủy nếu đổi màu, đổi mùi, tách lớp hoặc có đốm mốc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_gel_cream_1",
+    "scope": "recipe",
+    "target_id": "rcp_gel_cream",
+    "severity": "danger",
+    "category": "preservation",
+    "text_vi": "Có nước: bắt buộc giữ đúng hệ bảo quản và đo pH sau khi pha. Hủy nếu đổi màu, đổi mùi, tách lớp hoặc có đốm mốc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_gel_cream_2",
+    "scope": "recipe",
+    "target_id": "rcp_gel_cream",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Niacinamide có thể gây ửng đỏ tạm thời ở da nhạy cảm; thử trên vùng nhỏ trước.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_face_oil_1",
+    "scope": "recipe",
+    "target_id": "rcp_face_oil",
+    "severity": "info",
+    "category": "storage",
+    "text_vi": "Dầu tầm xuân dễ ôi: dùng chai tối màu, để nơi mát và bỏ đi nếu có mùi dầu cũ.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_rose_toner_1",
+    "scope": "recipe",
+    "target_id": "rcp_rose_toner",
+    "severity": "danger",
+    "category": "preservation",
+    "text_vi": "Có nước: bắt buộc giữ đúng hệ bảo quản và đo pH sau khi pha. Hủy nếu đổi màu, đổi mùi, tách lớp hoặc có đốm mốc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_eye_serum_1",
+    "scope": "recipe",
+    "target_id": "rcp_eye_serum",
+    "severity": "danger",
+    "category": "preservation",
+    "text_vi": "Có nước: bắt buộc giữ đúng hệ bảo quản và đo pH sau khi pha. Hủy nếu đổi màu, đổi mùi, tách lớp hoặc có đốm mốc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_eye_serum_2",
+    "scope": "recipe",
+    "target_id": "rcp_eye_serum",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Chỉ thoa dọc xương hốc mắt, không thoa sát mi hay vào mắt; ngưng dùng nếu cay hoặc đỏ.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_centella_gel_1",
+    "scope": "recipe",
+    "target_id": "rcp_centella_gel",
+    "severity": "danger",
+    "category": "preservation",
+    "text_vi": "Có nước: bắt buộc giữ đúng hệ bảo quản và đo pH sau khi pha. Hủy nếu đổi màu, đổi mùi, tách lớp hoặc có đốm mốc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_hand_cream_1",
+    "scope": "recipe",
+    "target_id": "rcp_hand_cream",
+    "severity": "danger",
+    "category": "preservation",
+    "text_vi": "Có nước: bắt buộc giữ đúng hệ bảo quản và đo pH sau khi pha. Hủy nếu đổi màu, đổi mùi, tách lớp hoặc có đốm mốc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_calendula_balm_1",
+    "scope": "recipe",
+    "target_id": "rcp_calendula_balm",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Không bôi lên vết thương hở, vết bỏng hay da nhiễm trùng; người dị ứng họ cúc nên thử trước.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_calendula_balm_2",
+    "scope": "recipe",
+    "target_id": "rcp_calendula_balm",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Sáp nóng chảy có thể gây bỏng: không đun trực tiếp trên lửa.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_hydrating_mist_1",
+    "scope": "recipe",
+    "target_id": "rcp_hydrating_mist",
+    "severity": "danger",
+    "category": "preservation",
+    "text_vi": "Có nước: bắt buộc giữ đúng hệ bảo quản và đo pH sau khi pha. Hủy nếu đổi màu, đổi mùi, tách lớp hoặc có đốm mốc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_hydrating_mist_2",
+    "scope": "recipe",
+    "target_id": "rcp_hydrating_mist",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Nhắm mắt khi xịt lên mặt; không xịt vào mắt hay mũi.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_gentle_shampoo_1",
+    "scope": "recipe",
+    "target_id": "rcp_gentle_shampoo",
+    "severity": "danger",
+    "category": "preservation",
+    "text_vi": "Có nước: hệ bảo quản benzoat/sorbat chỉ có tác dụng khi pH ≤ 5,5, bắt buộc đo pH. Không pha thêm nước sau khi đóng chai.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_gentle_shampoo_2",
+    "scope": "recipe",
+    "target_id": "rcp_gentle_shampoo",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Chất làm sạch gây cay mắt; nếu dính mắt, rửa ngay bằng nhiều nước.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_hair_oil_1",
+    "scope": "recipe",
+    "target_id": "rcp_hair_oil",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Dùng ít ở ngọn tóc; tránh chân tóc nếu da đầu dầu.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_leave_in_spray_1",
+    "scope": "recipe",
+    "target_id": "rcp_leave_in_spray",
+    "severity": "danger",
+    "category": "preservation",
+    "text_vi": "Có nước: bắt buộc giữ đúng hệ bảo quản và đo pH sau khi pha. Hủy nếu đổi màu, đổi mùi, tách lớp hoặc có đốm mốc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_leave_in_spray_2",
+    "scope": "recipe",
+    "target_id": "rcp_leave_in_spray",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Tránh xịt vào mắt; nhắm mắt hoặc che mặt khi xịt.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_hair_mask_1",
+    "scope": "recipe",
+    "target_id": "rcp_hair_mask",
+    "severity": "danger",
+    "category": "preservation",
+    "text_vi": "Có nước: bắt buộc giữ đúng hệ bảo quản và đo pH sau khi pha. Hủy nếu đổi màu, đổi mùi, tách lớp hoặc có đốm mốc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_hair_mask_2",
+    "scope": "recipe",
+    "target_id": "rcp_hair_mask",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Tránh dây vào mắt; xả sạch sau khi ủ.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_dry_shampoo_1",
+    "scope": "recipe",
+    "target_id": "rcp_dry_shampoo",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Đeo khẩu trang khi trộn; khi dùng, rắc gần chân tóc để tránh hít bụi bột.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_lotion_bar_1",
+    "scope": "recipe",
+    "target_id": "rcp_lotion_bar",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Sáp nóng chảy có thể gây bỏng: không để trẻ em thao tác.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_massage_oil_1",
+    "scope": "recipe",
+    "target_id": "rcp_massage_oil",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Không dùng cho mặt, cho trẻ dưới 3 tuổi hay phụ nữ mang thai khi chưa hỏi bác sĩ; dầu làm sàn trơn, cẩn thận khi đứng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_coffee_scrub_1",
+    "scope": "recipe",
+    "target_id": "rcp_coffee_scrub",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Không dùng cho mặt hoặc da trầy xước; dầu làm sàn nhà tắm trơn trượt. Bột cà phê có thể làm tắc cống: dùng lưới lọc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_coffee_scrub_2",
+    "scope": "recipe",
+    "target_id": "rcp_coffee_scrub",
+    "severity": "info",
+    "category": "storage",
+    "text_vi": "Chỉ dùng bột cà phê khô, chưa pha; bã cà phê ướt sẽ mốc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_cocoa_body_cream_1",
+    "scope": "recipe",
+    "target_id": "rcp_cocoa_body_cream",
+    "severity": "danger",
+    "category": "preservation",
+    "text_vi": "Có nước: bắt buộc giữ đúng hệ bảo quản và đo pH sau khi pha. Hủy nếu đổi màu, đổi mùi, tách lớp hoặc có đốm mốc.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_hand_wash_1",
+    "scope": "recipe",
+    "target_id": "rcp_hand_wash",
+    "severity": "danger",
+    "category": "preservation",
+    "text_vi": "Có nước: hệ bảo quản benzoat/sorbat chỉ có tác dụng khi pH ≤ 5,5, bắt buộc đo pH. Không pha thêm nước sau khi đóng chai.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_hand_wash_2",
+    "scope": "recipe",
+    "target_id": "rcp_hand_wash",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Tránh dây vào mắt. Tinh dầu sả chanh chứa citral, có thể gây kích ứng da nhạy cảm.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_bath_salt_1",
+    "scope": "recipe",
+    "target_id": "rcp_bath_salt",
+    "severity": "info",
+    "category": "usage",
+    "text_vi": "Không ngâm khi bàn chân có vết thương hở; người tiểu đường hoặc rối loạn tuần hoàn nên hỏi bác sĩ trước.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_deodorant_balm_1",
+    "scope": "recipe",
+    "target_id": "rcp_deodorant_balm",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Không dùng ngay sau khi cạo hoặc trên da trầy xước; ngưng dùng nếu ngứa đỏ. Đây là sản phẩm khử mùi, không phải chống mồ hôi.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_deodorant_balm_2",
+    "scope": "recipe",
+    "target_id": "rcp_deodorant_balm",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Đeo khẩu trang khi rây bột mịn; sáp nóng chảy có thể gây bỏng.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_bath_bomb_1",
+    "scope": "recipe",
+    "target_id": "rcp_bath_bomb",
+    "severity": "warning",
+    "category": "handling",
+    "text_vi": "Axit citric và baking soda dạng bột gây kích ứng mắt và đường thở: đeo kính và khẩu trang khi rây.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
+  },
+  {
+    "id": "wrn_r2_bath_bomb_2",
+    "scope": "recipe",
+    "target_id": "rcp_bath_bomb",
+    "severity": "warning",
+    "category": "usage",
+    "text_vi": "Dầu làm bồn tắm trơn: cẩn thận khi đứng dậy; rửa sạch bồn sau khi dùng. Không dùng cho trẻ nhỏ khi không có người lớn.",
+    "source_ids": [
+      "src_opencosmetic_editorial"
+    ],
+    "status": "pending_review",
+    "created_by": "usr_editorial",
+    "created_at": "2026-12-11T00:00:00Z",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": null
   }
 ]
