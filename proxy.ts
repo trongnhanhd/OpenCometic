@@ -1,9 +1,18 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
+import { guard } from '@/lib/bot-guard'
 
-// Làm mới phiên đăng nhập Supabase ở mỗi request.
+// Chặn bot cào dữ liệu, giới hạn tần suất, rồi làm mới phiên đăng nhập Supabase ở mỗi request.
 export async function proxy(request: NextRequest) {
+  // Chặn bot cào dữ liệu và giới hạn tần suất trước khi làm việc khác
+  const g = guard(request.nextUrl.pathname, request.method, request.headers)
+  if (!g.ok) {
+    return new NextResponse(g.message, {
+      status: g.status,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', ...(g.retryAfter ? { 'Retry-After': String(g.retryAfter) } : {}) },
+    })
+  }
   let response = NextResponse.next({ request })
   if (!SUPABASE_URL || !SUPABASE_KEY) return response
 

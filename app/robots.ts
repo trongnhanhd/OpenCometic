@@ -1,14 +1,25 @@
 import type { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/supabase/env'
 
+/** Bot thu thập dữ liệu huấn luyện AI và bot cào SEO: không được vào trang nào (proxy.ts cũng chặn) */
+const NO_SCRAPE = [
+  'GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'CCBot', 'ClaudeBot', 'Claude-Web', 'anthropic-ai', 'Bytespider', 'PerplexityBot',
+  'Google-Extended', 'Applebot-Extended', 'meta-externalagent', 'FacebookBot', 'Diffbot', 'Omgilibot', 'img2dataset', 'cohere-ai',
+  'AI2Bot', 'YouBot', 'Timpibot', 'ImagesiftBot', 'Amazonbot', 'PetalBot', 'AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'DataForSeoBot',
+]
+
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-      // Trang cá nhân, quản trị, đăng nhập và API không cần lập chỉ mục
-      disallow: ['/admin', '/my', '/login', '/auth/', '/api/', '/exclusive/', '/recipes/new', '/community/new', '/*/edit', '/*/print'],
-    },
+    rules: [
+      {
+        userAgent: '*',
+        allow: '/',
+        // Trang cá nhân, quản trị, đăng nhập và API không cần lập chỉ mục
+        disallow: ['/admin', '/my', '/login', '/auth/', '/api/', '/exclusive/', '/recipes/new', '/community/new', '/*/edit', '/*/print'],
+        crawlDelay: 2,
+      },
+      { userAgent: NO_SCRAPE, disallow: '/' },
+    ],
     sitemap: `${SITE_URL}/sitemap.xml`,
   }
 }

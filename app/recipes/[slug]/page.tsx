@@ -40,6 +40,8 @@ import { addToCollection } from '@/app/collections/actions'
 import { changeStatusAction, forkRecipeAction, setVisibilityAction } from '../editor-actions'
 import { addComment, deleteComment, logMake, moderateComment, proposeWarning, toggleFavorite } from './actions'
 import DevFlow from '@/components/DevFlow'
+import ProtectedContent from '@/components/ProtectedContent'
+import { viewerMark } from '@/lib/protect'
 
 export const dynamic = 'force-dynamic'
 
@@ -232,7 +234,9 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
     r.ph_min ?? null,
   )
 
-  return (
+  // Công thức Pro và độc quyền: chặn sao chép và đóng dấu chìm tên người xem (tác giả và ban quản trị không bị chặn)
+  const protect = (isPremiumRecipe || r.visibility === 'exclusive') && !locked && !isAuthor && !isStaff
+  const page = (
     <article>
       <nav className="crumbs small" aria-label="Đường dẫn">
         {isPremiumRecipe ? <Link href="/nang-cap">Công thức Pro</Link> : <Link href="/">Công thức mở</Link>}
@@ -964,4 +968,5 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       </section>
     </article>
   )
+  return protect ? <ProtectedContent owner={viewerMark(user, profile)}>{page}</ProtectedContent> : page
 }

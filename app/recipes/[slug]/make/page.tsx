@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import ProtectedContent from '@/components/ProtectedContent'
+import { viewerMark } from '@/lib/protect'
 import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe } from '@/lib/recipes'
 import { buildFlow, phaseKind } from '@/lib/process'
@@ -17,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function MakePage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ batch?: string }> }) {
   const { slug } = await params
   const { batch: b } = await searchParams
-  const { supabase, user, isPremium } = await getViewer()
+  const { supabase, user, profile, isStaff, isPremium } = await getViewer()
   const r = await loadRecipe(supabase, slug)
   if (!r) notFound()
   if (r.visibility === 'premium' && !isPremium && r.author_id !== user?.id) {
@@ -53,7 +55,8 @@ export default async function MakePage({ params, searchParams }: { params: Promi
       key: String(it.id), name: it.ingredient.name_vi, pct: Number(it.percentage), is_qs: it.is_qs, is_optional: it.is_optional, note: it.note,
     })),
   }))
-  return (
+  const protect = (r.visibility === 'premium' || r.visibility === 'exclusive') && r.author_id !== user?.id && !isStaff
+  const page = (
     <>
       <nav className="crumbs small" aria-label="Đường dẫn">
         <Link href="/recipes">Công thức</Link><span aria-hidden="true">/</span>
@@ -83,4 +86,5 @@ export default async function MakePage({ params, searchParams }: { params: Promi
       )}
     </>
   )
+  return protect ? <ProtectedContent owner={viewerMark(user, profile)}>{page}</ProtectedContent> : page
 }

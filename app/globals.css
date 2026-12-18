@@ -2372,3 +2372,19 @@ tr.decode-oneline td { font-size: 0.8rem; font-weight: 600; color: var(--muted);
 .notice.danger > .icon { flex: none; font-size: 1.25rem; line-height: 1.4; }
 .template-idea { margin-bottom: 1rem; display: grid; gap: 0.3rem; }
 .template-idea strong { display: flex; align-items: center; gap: 0.4rem; color: var(--accent); }
+
+/* Nội dung trả phí: chặn bôi đen/sao chép, dấu chìm tên người xem, không in (trừ phiếu pha chế) */
+.protected { position: relative; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.protected :is(input, textarea, select, [contenteditable='true']) { -webkit-user-select: text; user-select: text; }
+.protected-mark {
+  position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none;
+  display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4.5rem 3rem; padding: 2rem;
+  color: var(--ink); opacity: 0.045; font-size: 0.85rem; font-weight: 600; white-space: nowrap;
+}
+.protected-mark span { transform: rotate(-24deg); }
+.protected-print { display: none; }
+@media print {
+  .protected:not(.allow-print) > :not(.protected-print) { display: none !important; }
+  .protected-print { display: block; font-weight: 600; }
+  .protected.allow-print .protected-mark { opacity: 0.08; }
+}
