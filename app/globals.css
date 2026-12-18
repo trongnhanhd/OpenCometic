@@ -2430,3 +2430,5 @@ tr.decode-oneline td { font-size: 0.8rem; font-weight: 600; color: var(--muted);
 .order-steps { list-style: none; display: flex; gap: 4px; padding: 0; margin: 8px 0; font-size: 0.8rem; }
 .order-steps li { flex: 1; padding: 4px 6px; border-top: 3px solid var(--line, #ddd); color: var(--muted, #777); }
 .order-steps li.done { border-top-color: var(--accent, #2e7d5b); color: inherit; font-weight: 600; }
+.self-kit-box summary { cursor: pointer; }
+.self-kit { margin-top: 8px; }
