@@ -1,13 +1,18 @@
 import type { NextConfig } from 'next'
 
-// Header bảo mật cơ bản. Chưa đặt CSP đầy đủ cho script vì Next.js cần script nội tuyến (cần nonce).
+// Header bảo mật cơ bản. Script chỉ được tải từ chính trang (chặn script lạ chèn từ tên miền khác);
+// vẫn phải cho script nội tuyến vì Next.js cần, muốn chặt hơn phải dùng nonce.
+const dev = process.env.NODE_ENV !== 'production'
+const scriptSrc = `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''}`
 const securityHeaders = [
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
   { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
-  { key: 'Content-Security-Policy', value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" },
+  { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
+  { key: 'X-Permitted-Cross-Domain-Policies', value: 'none' },
+  { key: 'Content-Security-Policy', value: `frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; ${scriptSrc}; worker-src 'self'` },
 ]
 
 const nextConfig: NextConfig = {
