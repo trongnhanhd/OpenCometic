@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Icon from '@/components/Icon'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
-import { PRICE_STAT_SELECT, SUPPLIER_SELECT, cheapestCounts, host, per100g, reviewStats, type PriceStat, type Supplier } from '@/lib/suppliers'
+import { PRICE_STAT_SELECT, SUPPLIER_SELECT, cheapestCounts, host, loadActivePartners, per100g, reviewStats, type PriceStat, type Supplier } from '@/lib/suppliers'
 import { submitSupplier } from './actions'
 import AreaPicker from '@/components/AreaPicker'
 import { REGION, loadProvinces, myArea } from '@/lib/sharing'
@@ -14,7 +14,7 @@ export const metadata = {
   alternates: { canonical: '/suppliers' },
 }
 
-export default async function SuppliersPage({ searchParams }: { searchParams: Promise<{ q?: string; tinh?: string; ship?: string; ing?: string; sort?: string }> }) {
+export default async function SuppliersPage({ searchParams }: { searchParams: Promise<{ q?: string; tinh?: string; ship?: string; ing?: string; sort?: string; lk?: string }> }) {
   const sp = await searchParams
   const { supabase, user } = await getViewer()
   const [{ data }, { data: reviewRows }, { data: countRows }, { data: statRows }] = await Promise.all([
@@ -40,7 +40,8 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
   const rating = reviewStats((reviewRows ?? []) as { supplier_id: number; stars: number }[])
   const ingCount = new Map<number, number>()
   for (const r of carries) ingCount.set(r.supplier_id, (ingCount.get(r.supplier_id) ?? 0) + 1)
-  const [provinces, area] = await Promise.all([loadProvinces(supabase), myArea(supabase, user?.id)])
+  const [provinces, area, partners] = await Promise.all([loadProvinces(supabase), myArea(supabase, user?.id), loadActivePartners(supabase)])
+  const isPartner = (s: Supplier) => partners.has(s.id)
   const provName = new Map(provinces.map((p) => [p.code, p.name_vi]))
   const usedProv = new Set(all.map((s) => s.province).filter(Boolean) as string[])
   const tinh = sp.tinh && provName.has(sp.tinh) ? sp.tinh : ''
@@ -49,6 +50,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
     .filter((s) => !q || s.name.toLowerCase().includes(q) || (s.description ?? '').toLowerCase().includes(q))
     .filter((s) => !tinh || s.province === tinh)
     .filter((s) => sp.ship !== '1' || s.ships_nationwide)
+    .filter((s) => sp.lk !== '1' || isPartner(s))
     .filter((s) => !ing || sellsIng.has(s.id))
     .sort((a, b) => {
       const near = !tinh && area ? Number(b.province === area) - Number(a.province === area) : 0
@@ -101,6 +103,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
               {Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select>
             <label className="check-pill"><input type="checkbox" name="ship" value="1" defaultChecked={sp.ship === '1'} /> Giao toàn quốc</label>
+            <label className="check-pill"><input type="checkbox" name="lk" value="1" defaultChecked={sp.lk === '1'} /> Cửa hàng liên kết</label>
             <button className="btn" type="submit">Lọc</button>
           </div>
         </form>
@@ -125,6 +128,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
                     </div>
                   </div>
                   <div className="chips">
+                    {isPartner(s) && <span className="chip partner-chip" title="Chủ cửa hàng đã xác minh và tự cập nhật thông tin"><Icon name="verified" fill /> Liên kết</span>}
                     {area && s.province === area && <span className="chip mint">Gần bạn</span>}
                     {(cheapFor.get(s.id) ?? 0) > 0 && <span className="chip mint">Rẻ nhất cho {cheapFor.get(s.id)} món</span>}
                     {s.ships_nationwide && <span className="chip">Giao toàn quốc</span>}
@@ -173,6 +177,16 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
           </div>
           <Link className="btn secondary pill block" href="/sharing">Xem tin chia lẻ</Link>
           <Link className="btn secondary pill block mt-s" href="/group-buys">Mua chung gói lớn</Link>
+        </div>
+        <div className="panel">
+          <div className="panel-head">
+            <span className="spark"><Icon name="verified" /></span>
+            <div>
+              <h2>Bạn là chủ cửa hàng?</h2>
+              <p className="small muted">Dành cho gói Pro: tự cập nhật bảng giá</p>
+            </div>
+          </div>
+          <Link className="btn secondary pill block" href="/suppliers/lien-ket">Cửa hàng liên kết</Link>
         </div>
         <div className="panel" id="gui">
           <div className="panel-head">

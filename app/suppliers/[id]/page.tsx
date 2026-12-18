@@ -7,9 +7,10 @@ import Icon from '@/components/Icon'
 import UserLink from '@/components/UserLink'
 import { fmtTime, initials } from '@/lib/forum'
 import { stars } from '@/lib/ingredients'
-import { PRICE_STAT_SELECT, SUPPLIER_SELECT, SUPPLIER_STATUS, cheapestByIngredient, fmtDay, fmtGram, host, per100g, type PriceStat, type Supplier } from '@/lib/suppliers'
+import { LISTING_SELECT, PRICE_STAT_SELECT, SUPPLIER_SELECT, SUPPLIER_STATUS, cheapestByIngredient, fmtDay, fmtGram, goHref, host, isStale, loadActivePartners, listingVndPerG, per100g, type Listing, type PriceStat, type Supplier } from '@/lib/suppliers'
 import { formatVnd } from '@/lib/labels'
 import { addSupplierIngredient, deleteSupplierPrice, deleteSupplierReview, hideSupplierPrice, hideSupplierReview, moderateSupplier, removeSupplierIngredient, saveSupplierPrice, saveSupplierReview } from '../actions'
+import { hideListing } from '../partner-actions'
 
 export const dynamic = 'force-dynamic'
 
@@ -37,13 +38,17 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
   const { data } = await supabase.from('suppliers').select(SUPPLIER_SELECT).eq('id', id).maybeSingle()
   const s = data as Supplier | null
   if (!s) notFound()
-  const [{ data: ingRows }, { data: reviewRows }, { data: allIngs }, { data: statRows }, { data: priceRows }] = await Promise.all([
+  const partner = (await loadActivePartners(supabase, [s.id])).has(s.id)
+  const [{ data: ingRows }, { data: reviewRows }, { data: allIngs }, { data: statRows }, { data: priceRows }, { data: listingRows }] = await Promise.all([
     supabase.from('supplier_ingredients').select('ingredient_id, added_by, ingredient:ingredients(name_vi, inci_name)').eq('supplier_id', s.id),
     supabase.from('supplier_reviews').select('user_id, stars, body, status, updated_at, author:profiles(display_name)').eq('supplier_id', s.id).order('updated_at', { ascending: false }),
     user && s.status === 'visible' ? supabase.from('ingredients').select('id, name_vi, inci_name').order('name_vi').limit(1000) : Promise.resolve({ data: [] }),
     supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).eq('supplier_id', s.id),
     user ? supabase.from('supplier_prices').select('ingredient_id, user_id, price_vnd, pack_g, note, status, reported_on').eq('supplier_id', s.id) : Promise.resolve({ data: [] }),
+    partner ? supabase.from('supplier_listings').select(`${LISTING_SELECT}, ingredient:ingredients(name_vi, inci_name)`).eq('supplier_id', s.id) : Promise.resolve({ data: [] }),
   ])
+  const listings = ((listingRows ?? []) as unknown as (Listing & { ingredient: { name_vi: string; inci_name: string } | null })[])
+    .sort((a, b) => (a.ingredient?.name_vi ?? '').localeCompare(b.ingredient?.name_vi ?? '', 'vi') || Number(a.pack_g) - Number(b.pack_g))
   const statOf = new Map(((statRows ?? []) as PriceStat[]).map((x) => [x.ingredient_id, x]))
   const pricedIds = [...statOf.keys()]
   const { data: otherRows } = pricedIds.length ? await supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', pricedIds) : { data: [] }
@@ -70,6 +75,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
   const listed = new Set(ings.map((i) => i.ingredient_id))
   const options = ((allIngs ?? []) as { id: string; name_vi: string; inci_name: string }[]).filter((i) => !listed.has(i.id))
   const isOwner = !!user && s.created_by === user.id
+  const isPartnerOwner = !!user && s.owner_id === user.id
   const { data: gbRows } = s.status === 'visible'
     ? await supabase.from('group_buys').select('id, ingredient_id, pack_g, pack_price_vnd, shipping_vnd, deadline, province, ingredient:ingredients(name_vi)').eq('supplier_id', s.id).eq('status', 'open').order('deadline').limit(20)
     : { data: [] }
@@ -77,7 +83,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
   const { data: provRow } = s.province ? await supabase.from('vn_provinces').select('name_vi').eq('code', s.province).maybeSingle() : { data: null }
   const provinceName = (provRow?.name_vi as string | undefined) ?? null
 
-  const canReview = !!user && s.status === 'visible' && !isOwner && mine?.status !== 'hidden'
+  const canReview = !!user && s.status === 'visible' && !isOwner && !isPartnerOwner && mine?.status !== 'hidden'
 
   return (
     <div className="layout-side">
@@ -89,7 +95,9 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
           <div className="supplier-hero-main">
             <div className="chips">
               {(provinceName || s.city) && <span className="chip">{provinceName ?? s.city}</span>}
+              {partner && <span className="chip partner-chip"><Icon name="verified" fill /> Cửa hàng liên kết</span>}
               {s.ships_nationwide && <span className="chip mint">Giao toàn quốc</span>}
+              {partner && s.offers_coa && <span className="chip">Có COA</span>}
               {s.status !== 'visible' && <span className="chip danger">{SUPPLIER_STATUS[s.status]}</span>}
             </div>
             <h1>{s.name}</h1>
@@ -102,6 +110,53 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
           <div><dt>Nguyên liệu có bán</dt><dd>{ings.length}</dd></div>
           <div><dt>Rẻ nhất cho</dt><dd>{cheapestHere}<small> món</small></dd></div>
         </dl>
+
+        {partner && (listings.length > 0 || isPartnerOwner) && (
+          <section className="detail-section">
+            <div className="section-head">
+              <h2 id="bang-gia">Bảng giá niêm yết</h2>
+              <span className="count-pill">{listings.length}</span>
+              {isPartnerOwner && <Link className="btn secondary pill small-btn" href={`/suppliers/${s.id}/quan-ly#bang-gia`}><Icon name="edit" /> Cập nhật</Link>}
+            </div>
+            {listings.length === 0 ? (
+              <p className="muted small">Bạn chưa đăng dòng giá nào. <Link href={`/suppliers/${s.id}/quan-ly#bang-gia`}>Thêm bảng giá</Link>.</p>
+            ) : (
+              <div className="table-wrap data-table">
+                <table className="price-table">
+                  <thead><tr><th>Nguyên liệu</th><th className="num">Gói</th><th className="num">Giá / 100 g</th><th><span className="sr-only">Mua</span></th></tr></thead>
+                  <tbody>
+                    {listings.map((l) => (
+                      <tr key={l.id} className={l.status === 'hidden' ? 'hidden-item' : undefined}>
+                        <td>
+                          <Link className="row-title" href={`/ingredients/${l.ingredient_id}#noi-mua`}>{l.ingredient?.name_vi ?? l.ingredient_id}</Link>
+                          <div className="row-sub">
+                            {l.title ?? l.ingredient?.inci_name}{l.note && <> · {l.note}</>}
+                            {!l.in_stock && <span className="chip small-chip ml-s">Hết hàng</span>}
+                            {isStale(l.updated_at) && <span className="chip small-chip ml-s">Có thể đã cũ</span>}
+                            {l.status === 'hidden' && <span className="chip danger small-chip ml-s">Đã ẩn</span>}
+                          </div>
+                        </td>
+                        <td className="num"><span className="mono-num">{formatVnd(l.price_vnd)}</span><div className="row-sub">{fmtGram(l.pack_g)}</div></td>
+                        <td className="num mono-num">{per100g(listingVndPerG(l))}</td>
+                        <td className="price-actions"><div className="price-actions-inner">
+                          {l.product_url && l.in_stock && <a className="btn pill small-btn" href={goHref(s.id, l.id)} rel="nofollow noopener" target="_blank"><Icon name="shopping_cart" /> Mua</a>}
+                          {isStaff && (
+                            <form action={hideListing} className="inline">
+                              <input type="hidden" name="supplier_id" value={s.id} />
+                              <input type="hidden" name="listing_id" value={l.id} />
+                              <button className="linkish small" type="submit" name="status" value={l.status === 'hidden' ? 'visible' : 'hidden'}>{l.status === 'hidden' ? 'Hiện lại' : 'Ẩn'}</button>
+                            </form>
+                          )}
+                        </div></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            <p className="small muted">Giá do cửa hàng tự niêm yết, cập nhật lần cuối {listings.length ? new Date(Math.max(...listings.map((l) => new Date(l.updated_at).getTime()))).toLocaleDateString('vi-VN') : '–'}. Báo giá của cộng đồng ở bảng dưới là nguồn độc lập để đối chiếu.</p>
+          </section>
+        )}
 
         <section className="detail-section">
           <div className="section-head"><h2 id="nguyen-lieu">Nguyên liệu có bán</h2><span className="count-pill">{ings.length}</span></div>
@@ -139,7 +194,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
                         <td className="num">{st ? <><span className="mono-num">{formatVnd(st.last_price_vnd)}</span><div className="row-sub">{fmtGram(st.last_pack_g)}</div></> : '–'}</td>
                         <td className="muted small">{st ? fmtDay(st.last_reported_on) : ''}</td>
                         <td className="price-actions"><div className="price-actions-inner">
-                          {user && s.status === 'visible' && (
+                          {user && s.status === 'visible' && !isPartnerOwner && (
                             <details className="price-pop">
                               <summary className="btn secondary pill small-btn">{mineP ? 'Sửa giá' : 'Báo giá'}</summary>
                               <form action={saveSupplierPrice} className="card pop-form price-form">
@@ -269,10 +324,33 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
           <dl className="kv">
             {(s.province || s.city) && <><dt>Khu vực</dt><dd>{[provinceName, s.city].filter(Boolean).join(' · ')}</dd></>}
             <dt>Giao hàng</dt><dd>{s.ships_nationwide ? 'Toàn quốc' : 'Hỏi cửa hàng'}</dd>
-            {s.url && <><dt>Trang web</dt><dd><a href={s.url} rel="nofollow noopener ugc" target="_blank">{host(s.url)}</a></dd></>}
+            {s.url && <><dt>Trang web</dt><dd><a href={partner ? goHref(s.id) : s.url} rel={partner ? 'nofollow noopener' : 'nofollow noopener ugc'} target="_blank">{host(s.url)}</a></dd></>}
+            {partner && s.contact && <><dt>Liên hệ</dt><dd>{s.contact}</dd></>}
+            {partner && <><dt>COA</dt><dd>{s.offers_coa ? 'Có, khi khách hỏi' : 'Chưa cam kết'}</dd></>}
           </dl>
-          <p className="small muted mt-s">Thông tin do cộng đồng đóng góp. Hãy hỏi COA và hạn dùng khi mua.</p>
+          <p className="small muted mt-s">
+            {partner ? 'Thông tin do chủ cửa hàng cập nhật và đã được xác minh. ' : 'Thông tin do cộng đồng đóng góp. '}Hãy hỏi COA và hạn dùng khi mua.
+          </p>
         </div>
+
+        {isPartnerOwner && (
+          <div className="card panel tonal">
+            <h3 className="aside-title"><Icon name="verified" /> Bạn là chủ cửa hàng này</h3>
+            {partner
+              ? <p className="small">Cập nhật thông tin, bảng giá niêm yết và xem lượt bấm.</p>
+              : <p className="small">Gói Pro của bạn đã hết hạn nên huy hiệu và bảng giá đang tạm ẩn. <Link href="/nang-cap#goi">Gia hạn Pro</Link> để hiện lại.</p>}
+            <Link className="btn pill block" href={`/suppliers/${s.id}/quan-ly`}>Trang quản lý</Link>
+          </div>
+        )}
+        {isStaff && s.owner_id && !isPartnerOwner && (
+          <p className="small"><Link href={`/suppliers/${s.id}/quan-ly`}>Xem trang quản lý của cửa hàng</Link></p>
+        )}
+        {!s.owner_id && s.status === 'visible' && (
+          <div className="card panel small">
+            <h3 className="aside-title"><Icon name="storefront" /> Bạn là chủ cửa hàng?</h3>
+            <p className="m-0">Thành viên gói Pro liên kết cửa hàng để tự cập nhật thông tin, đăng bảng giá kèm link mua và xem lượt khách bấm sang. <Link href={`/suppliers/lien-ket?ch=${s.id}`}>Tìm hiểu và gửi yêu cầu</Link>.</p>
+          </div>
+        )}
 
         {canReview && (
           <form action={saveSupplierReview} className="card panel review-form">
