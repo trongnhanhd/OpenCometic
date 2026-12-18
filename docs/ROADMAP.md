@@ -147,6 +147,7 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 | ✅ | Quy chế điều hành: trang `/governance` (vai trò, kháng nghị, bầu điều hành viên); kháng nghị (`/my/appeals`, `/admin/appeals`); đề cử / tự ứng cử, nhận lời, phiếu công khai 14 ngày, quản trị viên quyết định (`/admin/nominations`) |
 | ✅ | Giám sát lỗi tự quản: lỗi trình duyệt và máy chủ (`instrumentation.ts`) gộp theo dấu vân tay, trang `/admin/errors`; hiệu năng (Sentry hoặc tương đương) để sau |
 | ✅ | Danh bạ nơi mua nguyên liệu do cộng đồng đóng góp (`/suppliers`): duyệt trước khi hiện, ghi nguyên liệu có bán, đánh giá 1–5 sao; mục "Nơi mua" trên trang nguyên liệu |
+| ✅ | Cửa hàng liên kết (`/suppliers/lien-ket`): chủ cửa hàng xác minh bằng mã, tự cập nhật thông tin, đăng bảng giá niêm yết kèm link mua, xem lượt bấm 30 ngày; miễn phí, không ảnh hưởng thứ hạng |
 | ✅ | Công cụ kiểm tra kết hợp nguyên liệu (`/ingredients/check`): cấu trúc công thức (thiếu bảo quản / nhũ hoá), giới hạn pháp lý; premium: khoảng pH chung, cặp nên dùng, điều cần tránh, nồng độ theo tác dụng |
 | ✅ | Giao diện mới: thanh menu gọn (menu "Khám phá", menu tài khoản, chuông thông báo, menu điện thoại), chân trang chia cột |
 | ✅ | Chế độ tối (theo máy hoặc tự chọn) và cài như ứng dụng (PWA): manifest, biểu tượng, xem lại công thức / nguyên liệu đã mở khi mất mạng (`public/sw.js`) |

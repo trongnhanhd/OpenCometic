@@ -37,7 +37,11 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const { count: pendingProposals } = await supabase.from('ingredient_proposals').select('id', { count: 'exact', head: true }).eq('status', 'pending')
   const { count: pendingSubs } = await supabase.from('ingredient_substitutes').select('id', { count: 'exact', head: true }).eq('status', 'pending')
   const { count: openAppeals } = await supabase.from('appeals').select('id', { count: 'exact', head: true }).eq('status', 'open')
-  const { count: pendingSuppliers } = await supabase.from('suppliers').select('id', { count: 'exact', head: true }).eq('status', 'pending')
+  const [{ count: pendingSupplierRows }, { count: pendingClaims }] = await Promise.all([
+    supabase.from('suppliers').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+    supabase.from('supplier_claims').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+  ])
+  const pendingSuppliers = (pendingSupplierRows ?? 0) + (pendingClaims ?? 0)
   const { count: openNominations } = await supabase.from('moderator_nominations').select('id', { count: 'exact', head: true }).eq('status', 'open')
   const { count: pendingPhotos } = await supabase.from('recipe_photos').select('id', { count: 'exact', head: true }).eq('status', 'pending')
   const [{ data: recipes }, { data: warnings }, { data: events }, { data: ingredients }, { data: profiles }] = await Promise.all([
@@ -80,7 +84,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     { href: '/admin/reports', title: 'Báo cáo vi phạm', hint: 'đang mở', icon: 'warning', count: openReports },
     { href: '/admin/ingredients', title: 'Đề xuất nguyên liệu', hint: 'chờ duyệt', icon: 'science', count: (pendingProposals ?? 0) + (pendingSubs ?? 0) },
     { href: '/admin/photos', title: 'Ảnh thành phẩm', hint: 'chờ duyệt', icon: 'face', count: pendingPhotos },
-    { href: '/admin/suppliers', title: 'Cửa hàng', hint: 'chờ duyệt', icon: 'storefront', count: pendingSuppliers },
+    { href: '/admin/suppliers', title: 'Cửa hàng', hint: 'chờ duyệt, liên kết', icon: 'storefront', count: pendingSuppliers },
     { href: '/admin/community', title: 'Tin luật, tin tức', hint: 'chờ đối chiếu nguồn', icon: 'forum', count: null },
     { href: '/admin/appeals', title: 'Kháng nghị', hint: 'đang chờ', icon: 'history', count: openAppeals, admin: true },
     { href: '/admin/nominations', title: 'Đề cử điều hành viên', hint: 'đang mở', icon: 'groups', count: openNominations, admin: true },

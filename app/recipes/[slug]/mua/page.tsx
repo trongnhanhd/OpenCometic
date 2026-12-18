@@ -8,7 +8,7 @@ import { formatVnd } from '@/lib/labels'
 import { shortfall } from '@/lib/ingredients'
 import { OFFER_KIND, fmtAmount, myArea, offerPrice } from '@/lib/sharing'
 import { KIT_SELECT, kitPrice, shipText, type Kit } from '@/lib/kits'
-import { PRICE_STAT_SELECT, fmtGram, per100g, type PriceStat } from '@/lib/suppliers'
+import { LISTING_SELECT, PRICE_STAT_SELECT, cheapestListing, fmtGram, goHref, listingVndPerG, per100g, type Listing, type PriceStat } from '@/lib/suppliers'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Đi chợ nguyên liệu', robots: { index: false } }
@@ -48,11 +48,14 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
 
   const items = r.phases.flatMap((p) => p.items.map((i) => ({ ...i, phase: p.code, grams: (Number(i.percentage) * batch) / 100 })))
   const ids = [...new Set(items.map((i) => i.ingredient.id))]
-  const [{ data: statRows }, { data: carryRows }, { data: pantryRows }] = await Promise.all([
+  const [{ data: statRows }, { data: carryRows }, { data: pantryRows }, { data: listingRows }] = await Promise.all([
     supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', ids),
     supabase.from('supplier_ingredients').select('ingredient_id, supplier:suppliers(id, name, city, ships_nationwide, status)').in('ingredient_id', ids),
     user ? supabase.from('my_pantry').select('ingredient_id, amount_g').in('ingredient_id', ids) : Promise.resolve({ data: [] }),
+    supabase.from('supplier_listings').select(LISTING_SELECT).in('ingredient_id', ids).eq('status', 'visible').eq('in_stock', true),
   ])
+  // Giá niêm yết của cửa hàng liên kết: chỉ dùng khi nguyên liệu chưa có báo giá của cộng đồng
+  const listed = cheapestListing((listingRows ?? []) as Listing[])
   const stats = (statRows ?? []) as PriceStat[]
   const carries = ((carryRows ?? []) as unknown as { ingredient_id: string; supplier: (Shop & { status: string }) | null }[])
     .filter((c) => c.supplier && c.supplier.status === 'visible')
@@ -74,18 +77,19 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
 
   const rows = items.map((i) => {
     const b = best.get(i.ingredient.id)
+    const l = b ? undefined : listed.get(i.ingredient.id)
     const inPantry = pantry.has(i.ingredient.id)
     const amt = pantry.get(i.ingredient.id) ?? null
     const total = needTotal.get(i.ingredient.id) ?? i.grams
     // Phần thiếu chia theo tỷ lệ của dòng này trong tổng nhu cầu
     const buy = inPantry ? (shortfall(total, amt) * i.grams) / Math.max(total, 1e-9) : i.grams
     const have = inPantry && buy <= 1e-9
-    return { ...i, best: b, buy, amt, partial: inPantry && !have, cost: b ? Number(b.median_vnd_per_g) * buy : null, have, sellers: sellerCount.get(i.ingredient.id) ?? 0 }
+    return { ...i, best: b, buy, amt, partial: inPantry && !have, listing: l, cost: b ? Number(b.median_vnd_per_g) * buy : l ? listingVndPerG(l) * buy : null, have, sellers: sellerCount.get(i.ingredient.id) ?? 0 }
   })
   const toBuy = rows.filter((x) => !x.have)
   const priced = toBuy.filter((x) => x.cost != null)
   const total = priced.reduce((n, x) => n + x.cost!, 0)
-  const packTotal = priced.reduce((n, x) => n + Number(x.best!.last_price_vnd), 0)
+  const packTotal = priced.reduce((n, x) => n + Number(x.best ? x.best.last_price_vnd : x.listing!.price_vnd), 0)
 
   // Mua ở ít chỗ nhất: cửa hàng có nhiều nguyên liệu cần mua nhất
   const need = new Set(toBuy.map((x) => x.ingredient.id))
@@ -173,6 +177,14 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
                           <Link href={`/suppliers/${x.best.supplier_id}`}>{shopName(x.best.supplier_id)}</Link>
                           <div className="row-sub">{per100g(x.best.median_vnd_per_g)} / 100 g · gói {fmtGram(x.best.last_pack_g)} {formatVnd(x.best.last_price_vnd)}</div>
                         </>
+                      ) : x.listing ? (
+                        <>
+                          <Link href={`/suppliers/${x.listing.supplier_id}`}>{shopName(x.listing.supplier_id)}</Link>
+                          <div className="row-sub">
+                            Giá niêm yết {per100g(listingVndPerG(x.listing))} / 100 g · gói {fmtGram(x.listing.pack_g)} {formatVnd(x.listing.price_vnd)}
+                            {x.listing.product_url && <> · <a href={goHref(x.listing.supplier_id, x.listing.id)} rel="nofollow noopener" target="_blank">Mua</a></>}
+                          </div>
+                        </>
                       ) : x.sellers > 0 ? (
                         <span className="small">{x.sellers} cửa hàng có bán, <Link href={`/ingredients/${x.ingredient.id}#noi-mua`}>chưa có giá</Link></span>
                       ) : (
@@ -186,7 +198,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
             </table>
           </div>
           <p className="small muted">
-            Chi phí tính theo trung vị giá mỗi gam ở cửa hàng rẻ nhất, chưa gồm phí giao hàng. Nước cất và nguyên liệu phổ thông có thể mua ở hiệu thuốc.
+            Chi phí tính theo trung vị giá mỗi gam ở cửa hàng rẻ nhất, chưa gồm phí giao hàng. Nguyên liệu chưa có báo giá của cộng đồng thì dùng giá niêm yết của cửa hàng liên kết. Nước cất và nguyên liệu phổ thông có thể mua ở hiệu thuốc.
             {user ? <> Đánh dấu nguyên liệu đã có trong <Link href="/my/pantry">tủ nguyên liệu</Link> để bỏ khỏi danh sách.</> : <> <Link href={`/login?next=/recipes/${r.slug}/mua`}>Đăng nhập</Link> để bỏ qua nguyên liệu đã có trong tủ.</>}
           </p>
         </section>
