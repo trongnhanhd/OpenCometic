@@ -117,7 +117,7 @@ export default async function TemplatesPage({ searchParams }: { searchParams: Pr
                     {t.notRecommended ? (
                       <span className="chip danger"><Icon name="warning" /> Không khuyến nghị tự làm</span>
                     ) : t.idea ? (
-                      <span className="chip mint"><Icon name="auto_awesome" /> Ý tưởng mới</span>
+                      <><span className="chip mint"><Icon name="auto_awesome" /> Ý tưởng mới</span><span className="badge premium">Pro</span></>
                     ) : (
                       <span className="chip">{t.level}</span>
                     )}
