@@ -9,6 +9,8 @@ import Icon from '@/components/Icon'
 import WatchButton from '@/components/WatchButton'
 import UserLink from '@/components/UserLink'
 import { notFound } from 'next/navigation'
+import ProtectedContent from '@/components/ProtectedContent'
+import { viewerMark } from '@/lib/protect'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import ReportButton from '@/components/ReportButton'
@@ -88,7 +90,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
   const inTray = tray.includes(id)
   const nextTray = trayString(toggleTray(tray, id))
   const trayHref = `/ingredients${nextTray ? `?tray=${encodeURIComponent(nextTray)}` : ''}#khay`
-  const { supabase, user, isStaff, isPremium } = await getViewer()
+  const { supabase, user, profile, isStaff, isPremium } = await getViewer()
   const { data: ingData } = await supabase
     .from('ingredients')
     .select('id, name_vi, name_en, inci_name, is_blend, inci_components, functions, phase_hint, typical_use_min, typical_use_max, allergens, notes, origin, is_vegan, status, source_ids')
@@ -334,7 +336,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
           <h2>Hướng dẫn dùng</h2>
           {isPremium ? (
             guide || ranges.length ? (
-              <>
+              <ProtectedContent owner={isStaff ? 'Ban quản trị' : viewerMark(user, profile)}>
                 {guide && (
                   <dl className="facts">
                     <dt>Vai trò</dt><dd>{guide.role_vi}</dd>
@@ -356,7 +358,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
                     </tbody>
                   </table>
                 )}
-              </>
+              </ProtectedContent>
             ) : (
               <p className="muted small">Chưa có hướng dẫn biên tập cho nguyên liệu này.</p>
             )
