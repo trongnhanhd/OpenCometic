@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation'
 import Icon from '@/components/Icon'
 import PrintButton from '@/app/recipes/[slug]/print/PrintButton'
 import { getViewer } from '@/lib/supabase/server'
+import ProtectedContent from '@/components/ProtectedContent'
+import { viewerMark } from '@/lib/protect'
 import { fmtPct } from '@/lib/analyze'
 import { SAMPLES } from '@/lib/stability'
 import { labParam, starterRows, templateBySlug, TEMPLATE_CATEGORIES } from '@/lib/formula-templates'
@@ -26,7 +28,36 @@ const num = (n: number) => String(n).replace('.', ',')
 export default async function TemplatePage({ params }: Props) {
   const t = templateBySlug((await params).slug)
   if (!t) notFound()
-  const { supabase, user } = await getViewer()
+  const { supabase, user, profile, isStaff, isPremium } = await getViewer()
+  // Mẫu ý tưởng mới chỉ dành cho thành viên Pro: người khác chỉ thấy tên, tóm tắt và câu đầu của ý tưởng
+  const ideaPro = !!t.idea && !t.notRecommended
+  if (ideaPro && !isPremium) {
+    return (
+      <>
+        <nav className="crumbs small" aria-label="Đường dẫn">
+          <Link href="/my">Xưởng của tôi</Link><span aria-hidden="true">/</span>
+          <Link href="/mau-cong-thuc">Mẫu hồ sơ công thức</Link><span aria-hidden="true">/</span><span>{t.name}</span>
+        </nav>
+        <header className="page-head">
+          <span className="chip doc-eyebrow"><Icon name="auto_awesome" /> Ý tưởng mới · Pro</span>
+          <h1>{t.name}</h1>
+          <p className="lead">{t.summary}</p>
+        </header>
+        <div className="card tonal template-idea">
+          <strong><Icon name="auto_awesome" /> Ý tưởng sản phẩm</strong>
+          <p className="small">{t.idea!.split('. ')[0]}.</p>
+        </div>
+        <div className="card paywall">
+          <p className="mt-0">
+            Mẫu ý tưởng mới dành cho thành viên Pro: đầy đủ ý tưởng, khoảng % từng pha, pH, cách làm, dụng cụ, cách thử ổn định, vi sinh và công
+            thức khởi điểm mở thẳng trong phòng pha chế.
+          </p>
+          {user ? <Link className="btn" href="/nang-cap#goi">Nâng cấp Pro</Link> : <Link className="btn" href={`/login?next=/mau-cong-thuc/${t.slug}`}>Đăng nhập để nâng cấp Pro</Link>}
+        </div>
+        <p className="small"><Link href="/mau-cong-thuc?xem=co-ban">← Xem các mẫu cơ bản miễn phí</Link></p>
+      </>
+    )
+  }
   const rows = starterRows(t)
   const ids = [...new Set(rows.map((r) => r.id))]
   const [{ data: ingData }, { data: eqData }, { data: mineData }] = await Promise.all([
@@ -43,7 +74,7 @@ export default async function TemplatePage({ params }: Props) {
   if (t.ph) q.set('ph', String(Math.round(((t.ph[0] + t.ph[1]) / 2) * 10) / 10))
   const labHref = `/lab?${q.toString()}`
 
-  return (
+  const page = (
     <>
       <nav className="crumbs small no-print" aria-label="Đường dẫn">
         <Link href="/my">Xưởng của tôi</Link><span aria-hidden="true">/</span>
@@ -202,4 +233,6 @@ export default async function TemplatePage({ params }: Props) {
       </p>
     </>
   )
+  // Mẫu Pro: chặn sao chép, đóng dấu chìm tên người xem (vẫn in được để mang vào bếp)
+  return ideaPro && !isStaff ? <ProtectedContent owner={viewerMark(user, profile)} allowPrint>{page}</ProtectedContent> : page
 }
