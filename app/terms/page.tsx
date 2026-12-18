@@ -6,7 +6,7 @@ export const metadata = { title: 'Điều khoản sử dụng' }
 
 export default function TermsPage() {
   return (
-    <DocLayout title="Điều khoản sử dụng" eyebrow="Pháp lý" icon="gavel" updated="12/12/2026" toc={[{ id: 've-opencosmetic', label: '1. Về OpenCosmetic' }, { id: 'khong-phai-tu-van-y-te-hay-chung-nhan-an-toan', label: '2. Không phải tư vấn y tế hay chứng nhận an toàn' }, { id: 'ban-san-pham-tu-lam', label: '3. Bán sản phẩm tự làm' }, { id: 'noi-dung-ban-dang', label: '4. Nội dung bạn đăng' }, { id: 'cong-thuc-premium-va-doc-quyen', label: '5. Công thức Pro và độc quyền' }, { id: 'tai-khoan', label: '6. Tài khoản' }, { id: 'thay-doi-dieu-khoan', label: '7. Thay đổi điều khoản' }, { id: 'lien-he', label: '8. Liên hệ' }]}>
+    <DocLayout title="Điều khoản sử dụng" eyebrow="Pháp lý" icon="gavel" updated="18/12/2026" toc={[{ id: 've-opencosmetic', label: '1. Về OpenCosmetic' }, { id: 'khong-phai-tu-van-y-te-hay-chung-nhan-an-toan', label: '2. Không phải tư vấn y tế hay chứng nhận an toàn' }, { id: 'ban-san-pham-tu-lam', label: '3. Bán sản phẩm tự làm' }, { id: 'noi-dung-ban-dang', label: '4. Nội dung bạn đăng' }, { id: 'cong-thuc-premium-va-doc-quyen', label: '5. Công thức Pro và độc quyền' }, { id: 'tai-khoan', label: '6. Tài khoản' }, { id: 'thay-doi-dieu-khoan', label: '7. Thay đổi điều khoản' }, { id: 'lien-he', label: '8. Liên hệ' }]}>
         <h2 id="ve-opencosmetic">1. Về OpenCosmetic</h2>
         <p>
           OpenCosmetic là cộng đồng chia sẻ công thức mỹ phẩm tự làm. Khi dùng trang web, bạn đồng ý với các điều khoản dưới đây và{' '}
@@ -38,6 +38,14 @@ export default function TermsPage() {
         <ul>
           <li>Công thức Pro chỉ dành cho thành viên có gói Pro còn hạn; không chia sẻ lại nội dung Pro.</li>
           <li>Công thức độc quyền được thiết kế cho cá nhân người đặt, chỉ dùng cá nhân, không chia sẻ lại hay bán.</li>
+          <li>
+            Trang và bản tải công thức Pro, độc quyền mang dấu chìm tên tài khoản người xem. Chép, chụp, in hay đăng lại nội dung này ở nơi khác
+            có thể bị khoá tài khoản và chấm dứt gói mà không hoàn tiền.
+          </li>
+          <li>
+            Không dùng bot, công cụ cào hay tài khoản dùng chung để thu thập hàng loạt nội dung, kể cả để huấn luyện AI. Công thức mở lấy qua{' '}
+            <Link href="/developers">dữ liệu mở</Link>; truy cập tự động vào các trang khác sẽ bị chặn.
+          </li>
           <li>Giá và cách thanh toán của từng gói được ghi tại trang <Link href="/nang-cap">Pro</Link> và <Link href="/?tab=pro&dat=1">Đặt thiết kế</Link>. Có vướng mắc về thanh toán, hãy liên hệ quản trị viên.</li>
         </ul>
 

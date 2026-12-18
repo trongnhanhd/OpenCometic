@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { getViewer } from '@/lib/supabase/server'
 import { grams, loadRecipe } from '@/lib/recipes'
+import { viewerMark } from '@/lib/protect'
 
 const cell = (v: string | number | null | undefined) => {
   const s = v == null ? '' : String(v)
@@ -12,7 +13,7 @@ const cell = (v: string | number | null | undefined) => {
 /** Bảng thành phần dạng CSV (mở được bằng Excel / Google Sheets): pha, nguyên liệu, INCI, %, gam theo mẻ. */
 export async function GET(request: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const { supabase, user, isPremium } = await getViewer()
+  const { supabase, user, profile, isPremium } = await getViewer()
   const r = await loadRecipe(supabase, slug)
   if (!r) return NextResponse.json({ error: 'Không tìm thấy công thức' }, { status: 404 })
   if (r.visibility === 'premium' && !isPremium && r.author_id !== user?.id) {
@@ -30,6 +31,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     ['Phiên bản', r.version],
     ['Giấy phép', r.license],
     ['Nguồn', `${request.nextUrl.origin}/recipes/${r.slug}`],
+    // Bản tải công thức Pro/độc quyền ghi tên người tải để truy vết khi bị chia sẻ lại
+    ...(r.visibility !== 'public' && r.author_id !== user?.id ? [['Cấp cho', `${viewerMark(user, profile)} (không được chia sẻ lại)`]] : []),
   ]
   const csv = '﻿' + rows.map((row) => row.map(cell).join(',')).join('\r\n') + '\r\n'
   return new NextResponse(csv, {

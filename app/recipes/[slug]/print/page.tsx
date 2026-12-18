@@ -10,6 +10,8 @@ import Warnings from '@/components/Warnings'
 import EquipIcon from '@/components/make/EquipIcon'
 import { ProcessMap } from '@/components/make/Process'
 import PrintButton from './PrintButton'
+import ProtectedContent from '@/components/ProtectedContent'
+import { viewerMark } from '@/lib/protect'
 
 export const dynamic = 'force-dynamic'
 
@@ -33,7 +35,7 @@ export default async function PrintPage({
 }) {
   const { slug } = await params
   const { batch: b } = await searchParams
-  const { supabase, user, isPremium } = await getViewer()
+  const { supabase, user, profile, isStaff, isPremium } = await getViewer()
   const r = await loadRecipe(supabase, slug)
   if (!r) notFound()
   if (r.visibility === 'premium' && !isPremium && r.author_id !== user?.id) {
@@ -63,7 +65,8 @@ export default async function PrintPage({
   const pro = isPremium
   const today = new Date().toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })
 
-  return (
+  const protect = (r.visibility === 'premium' || r.visibility === 'exclusive') && r.author_id !== user?.id && !isStaff
+  const page = (
     <article className="sheet">
       <div className="no-print row mb-m sheet-tools">
         <PrintButton />
@@ -216,4 +219,5 @@ export default async function PrintPage({
       </p>
     </article>
   )
+  return protect ? <ProtectedContent owner={viewerMark(user, profile)} allowPrint>{page}</ProtectedContent> : page
 }
