@@ -2388,3 +2388,10 @@ tr.decode-oneline td { font-size: 0.8rem; font-weight: 600; color: var(--muted);
   .protected-print { display: block; font-weight: 600; }
   .protected.allow-print .protected-mark { opacity: 0.08; }
 }
+
+/* Bộ kit bán kèm công thức */
+.kit-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px 12px; margin-top: 6px; }
+.kit-ship { align-self: end; padding-bottom: 10px; }
+.kit-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.kit-row { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.kit-row .kit-price { font-weight: 700; white-space: nowrap; }

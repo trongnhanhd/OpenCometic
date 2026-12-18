@@ -32,7 +32,7 @@ export async function saveFeedback(form: FormData) {
   const kind = str(form, 'kind')
   const ref_id = Number(str(form, 'ref_id'))
   const to_user = str(form, 'to_user')
-  if (!['offer', 'group_buy', 'wanted'].includes(kind) || !Number.isInteger(ref_id) || !UUID.test(to_user)) await done(back, 'err', 'Đánh giá không hợp lệ.')
+  if (!['offer', 'group_buy', 'wanted', 'kit'].includes(kind) || !Number.isInteger(ref_id) || !UUID.test(to_user)) await done(back, 'err', 'Đánh giá không hợp lệ.')
   const positive = str(form, 'positive') === '1'
   const comment = str(form, 'comment').slice(0, 300) || null
   const { data: existing } = await supabase.from('exchange_feedback').select('id').eq('kind', kind).eq('ref_id', ref_id).eq('from_user', uid).eq('to_user', to_user).maybeSingle()

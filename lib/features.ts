@@ -64,6 +64,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     items: [
       { key: 'suppliers', href: '/suppliers', label: 'Nơi mua', desc: 'Danh bạ cửa hàng, giá theo 100 g, lọc theo tỉnh', access: 'open' },
       { key: 'sharing', href: '/sharing', label: 'Chia lẻ và tin cần', desc: 'Thành viên gần bạn chia phần dư hoặc tìm nguyên liệu', access: 'open' },
+      { key: 'kits', href: '/kits', label: 'Bộ kit theo công thức', desc: 'Bộ nguyên liệu cân sẵn cho từng công thức, thành viên đăng bán', access: 'open', free: 'Xem và đặt mua', premium: 'Đăng bán bộ kit' },
       { key: 'group_buys', href: '/group-buys', label: 'Mua chung', desc: 'Chia gói lớn theo gam với thành viên cùng tỉnh', access: 'open' },
       { key: 'shopping', href: '/shopping', label: 'Giỏ đi chợ', desc: 'Gộp nguyên liệu của nhiều công thức, trừ phần đã có', access: 'open' },
       { key: 'watches', href: '/my/watches', label: 'Theo dõi nguyên liệu', desc: 'Báo khi có hàng, giảm giá hoặc tin chia lẻ gần bạn', access: 'member', hideInMenu: true },
@@ -120,6 +121,7 @@ export const PLAN_LIMITS: { label: string; free: string; premium: string }[] = [
   { label: 'Phiếu pha chế', free: 'Cảnh báo, bảng cân, các bước', premium: 'Thêm dụng cụ, sơ đồ, cân thực tế, nhật ký mẻ' },
   { label: 'Hồ sơ PIF', free: 'Danh mục kiểm tra mức sẵn sàng', premium: 'Lập, lưu, tải tệp, in hồ sơ' },
   { label: 'Đặt thiết kế', free: 'Không', premium: 'Công thức thiết kế riêng theo hồ sơ da' },
+  { label: 'Bộ kit theo công thức', free: 'Xem và đặt mua', premium: 'Đăng bán bộ kit cho công thức mở và công thức Pro' },
 ]
 
 export const menuGroups = () => FEATURE_GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => !i.hideInMenu) }))
@@ -144,6 +146,7 @@ export const PLAN_HIGHLIGHTS: { free: { title: string; text: string }[]; pro: { 
     { title: 'Phiên bản và phiếu mẻ', text: 'So sánh chi tiết từng nguyên liệu, diễn biến tỷ lệ; phiếu pha chế mẻ đầy đủ có nhật ký' },
     { title: 'Hướng dẫn nguyên liệu', text: 'pH hiệu quả, nồng độ tối ưu theo tác dụng, nên kết hợp, cần tránh' },
     { title: 'Nhãn, pháp lý và đặt thiết kế', text: 'Giải mã nhãn không giới hạn, giới hạn từng chất tại 6 khu vực; đặt công thức thiết kế riêng theo hồ sơ da' },
+    { title: 'Bán bộ kit', text: 'Đăng bán bộ nguyên liệu cân sẵn cho công thức bạn làm thành thạo; nhận đơn, trả lời và được người mua đánh giá' },
     { title: 'Hồ sơ PIF', text: 'Bản nháp hồ sơ thông tin sản phẩm ASEAN: phiếu công bố nháp, COA, SDS, phiếu kiểm nghiệm, danh mục việc còn thiếu' },
   ],
 }
