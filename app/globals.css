@@ -2432,3 +2432,13 @@ tr.decode-oneline td { font-size: 0.8rem; font-weight: 600; color: var(--muted);
 .order-steps li.done { border-top-color: var(--accent, #2e7d5b); color: inherit; font-weight: 600; }
 .self-kit-box summary { cursor: pointer; }
 .self-kit { margin-top: 8px; }
+
+/* Cửa hàng liên kết */
+.chip.partner-chip { display: inline-flex; align-items: center; gap: 0.2rem; background: #eef2fb; color: var(--info); border-color: transparent; }
+.chip.partner-chip .icon { font-size: 0.95rem; }
+.listing-packs { list-style: none; margin: 0.3rem 0 0; padding: 0; display: grid; gap: 0.1rem; }
+.click-bars { display: grid; grid-template-columns: repeat(14, 1fr); gap: 0.3rem; align-items: end; height: 120px; padding: 0.5rem 0; }
+.click-bar { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 0.2rem; }
+.click-bar span { display: block; width: 100%; min-height: 2px; border-radius: 4px 4px 0 0; background: var(--accent); }
+.click-bar small { font-size: 0.7rem; color: var(--muted); }
+:is(:root[data-theme='dark'], :root.auto-dark) .chip.partner-chip { background: rgba(143, 187, 232, 0.15); }
