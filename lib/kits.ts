@@ -14,6 +14,9 @@ export type Kit = {
   includes_packaging: boolean
   province: string
   ships_nationwide: boolean
+  ship_fee_vnd: number | null
+  prep_days: number
+  pay_methods: string[]
   status: string
   hidden_reason: string | null
   created_at: string
@@ -21,24 +24,48 @@ export type Kit = {
   recipe: { slug: string; title_vi: string; visibility: string } | null
 }
 export const KIT_SELECT =
-  'id, recipe_id, seller_id, title, description, batch_g, price_vnd, excluded_ids, includes_equipment, includes_packaging, province, ships_nationwide, status, hidden_reason, created_at, seller:profiles!recipe_kits_seller_id_fkey(display_name), recipe:recipes(slug, title_vi, visibility)'
+  'id, recipe_id, seller_id, title, description, batch_g, price_vnd, excluded_ids, includes_equipment, includes_packaging, province, ships_nationwide, ship_fee_vnd, prep_days, pay_methods, status, hidden_reason, created_at, seller:profiles!recipe_kits_seller_id_fkey(display_name), recipe:recipes(slug, title_vi, visibility)'
 
 export const KIT_STATUS: Record<string, string> = { open: 'Đang bán', sold_out: 'Tạm hết hàng', paused: 'Tạm dừng', hidden: 'Bị ẩn' }
-export const KIT_REQUEST_STATUS: Record<string, string> = { pending: 'Chờ người bán', accepted: 'Đã nhận đơn', declined: 'Chưa nhận', withdrawn: 'Đã rút' }
+export const KIT_REQUEST_STATUS: Record<string, string> = {
+  pending: 'Chờ xác nhận', accepted: 'Đã xác nhận', shipped: 'Đang giao', received: 'Đã nhận hàng', declined: 'Người bán từ chối', withdrawn: 'Đã huỷ',
+}
+/** Các bước của một đơn, để vẽ thanh tiến trình */
+export const ORDER_STEPS = ['pending', 'accepted', 'shipped', 'received'] as const
+export const PAY_METHOD: Record<string, string> = { cod: 'Trả tiền khi nhận hàng (COD)', transfer: 'Chuyển khoản' }
+export const PAY_SHORT: Record<string, string> = { cod: 'COD', transfer: 'Chuyển khoản' }
 
 export type KitRequest = {
   id: number
   kit_id: number
   user_id: string
   quantity: number
-  message: string
+  message: string | null
   contact: string | null
   status: string
   seller_reply: string | null
+  recipient: string | null
+  phone: string | null
+  province: string | null
+  address: string | null
+  payment: string | null
+  unit_price_vnd: number | null
+  ship_fee_vnd: number | null
+  tracking_code: string | null
+  shipped_at: string | null
+  received_at: string | null
   created_at: string
   buyer?: { display_name: string } | null
 }
-export const KIT_REQUEST_SELECT = 'id, kit_id, user_id, quantity, message, contact, status, seller_reply, created_at, buyer:profiles!kit_requests_user_id_fkey(display_name)'
+export const KIT_REQUEST_SELECT =
+  'id, kit_id, user_id, quantity, message, contact, status, seller_reply, recipient, phone, province, address, payment, unit_price_vnd, ship_fee_vnd, tracking_code, shipped_at, received_at, created_at, buyer:profiles!kit_requests_user_id_fkey(display_name)'
+
+/** Tổng tiền một đơn: giá chốt × số bộ + phí gửi (null khi phí gửi thoả thuận sau) */
+export function orderTotal(o: { quantity: number; unit_price_vnd: number | null; ship_fee_vnd: number | null }, fallbackPrice = 0) {
+  const goods = Number(o.unit_price_vnd ?? fallbackPrice) * o.quantity
+  return { goods, ship: o.ship_fee_vnd == null ? null : Number(o.ship_fee_vnd), total: goods + Number(o.ship_fee_vnd ?? 0) }
+}
+export const shipText = (fee: number | null) => (fee == null ? 'thoả thuận' : fee === 0 ? 'miễn phí' : formatVnd(fee))
 
 export const kitPrice = (k: { price_vnd: number }) => (Number(k.price_vnd) === 0 ? 'Tặng' : formatVnd(Number(k.price_vnd)))
 

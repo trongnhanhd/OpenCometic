@@ -5,15 +5,15 @@ import Icon from '@/components/Icon'
 import Flash from '@/components/Flash'
 import UserLink from '@/components/UserLink'
 import TrustBadge from '@/components/TrustBadge'
-import FeedbackForm from '@/components/FeedbackForm'
+import KitOrderCard from '@/components/KitOrderCard'
 import KitForm from '@/components/KitForm'
 import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe } from '@/lib/recipes'
 import { fmtTime } from '@/lib/forum'
 import { loadProvinces } from '@/lib/sharing'
 import { loadTrust, myFeedback } from '@/lib/trust'
-import { KIT_REQUEST_SELECT, KIT_REQUEST_STATUS, KIT_SELECT, KIT_STATUS, fmtBatch, kitIncludes, kitPrice, type Kit, type KitRequest } from '@/lib/kits'
-import { answerKitRequest, deleteKit, hideKit, requestKit, setKitStatus, updateKit, withdrawKitRequest } from '../actions'
+import { KIT_REQUEST_SELECT, KIT_SELECT, KIT_STATUS, PAY_SHORT, fmtBatch, kitIncludes, kitPrice, shipText, type Kit, type KitRequest } from '@/lib/kits'
+import { deleteKit, hideKit, setKitStatus, updateKit } from '../actions'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Bộ kit nguyên liệu', robots: { index: false } }
@@ -34,12 +34,12 @@ export default async function KitPage({ params, searchParams }: { params: Promis
   const [r, provinces, { data: reqData }, { data: countData }] = await Promise.all([
     loadRecipe(supabase, k.recipe.slug),
     loadProvinces(supabase),
-    user ? supabase.from('kit_requests').select(KIT_REQUEST_SELECT).eq('kit_id', id).order('created_at') : Promise.resolve({ data: [] }),
+    user ? supabase.from('kit_requests').select(KIT_REQUEST_SELECT).eq('kit_id', id).order('created_at', { ascending: false }) : Promise.resolve({ data: [] }),
     supabase.from('kit_request_counts').select('accepted').eq('kit_id', id).maybeSingle(),
   ])
   if (!r) notFound()
   const reqs = (reqData ?? []) as unknown as KitRequest[]
-  const mine = reqs.find((x) => x.user_id === user?.id) ?? null
+  const mine = isSeller ? [] : reqs.filter((x) => x.user_id === user?.id)
   const [trust, given] = await Promise.all([loadTrust(supabase, [k.seller_id, ...reqs.map((x) => x.user_id)]), myFeedback(supabase, user?.id, 'kit', id)])
   const provName = new Map(provinces.map((p) => [p.code, p.name_vi]))
   const excluded = new Set(k.excluded_ids)
@@ -118,67 +118,32 @@ export default async function KitPage({ params, searchParams }: { params: Promis
               <p className="small muted">Làm theo các bước và cảnh báo ở <Link href={`/recipes/${r.slug}`}>trang công thức</Link>. OpenCosmetic không trung gian thanh toán; người mua và người bán tự thoả thuận.</p>
             </section>
 
-            <section className="detail-section" aria-labelledby="dat">
-              <h2 id="dat">{isSeller ? `Đơn đặt (${reqs.length})` : 'Đặt mua bộ kit'}</h2>
-              {!user && <p><Link href={`/login?next=${encodeURIComponent(back)}`}>Đăng nhập</Link> để đặt mua.</p>}
-
-              {user && !isSeller && !mine && k.status === 'open' && (
-                <form action={requestKit} className="card stack">
-                  <input type="hidden" name="kit_id" value={k.id} />
-                  <label className="field"><span>Số bộ</span><input name="quantity" type="number" min={1} max={20} defaultValue={1} required /></label>
-                  <label className="field"><span>Lời nhắn</span><textarea name="message" required rows={3} maxLength={500} placeholder="Địa chỉ nhận (tỉnh, quận), thời gian cần, câu hỏi về nguyên liệu…" /></label>
-                  <label className="field"><span>Cách liên hệ <span className="muted">(chỉ người bán thấy)</span></span><input name="contact" maxLength={120} placeholder="Zalo, Messenger hoặc số điện thoại" /></label>
-                  <button className="btn pill" type="submit">Gửi yêu cầu đặt</button>
+            <section className="detail-section" aria-labelledby="don">
+              <h2 id="don">{isSeller ? `Đơn đặt (${reqs.length})` : 'Mua bộ kit'}</h2>
+              {!isSeller && (k.status === 'open' ? (
+                <form action={`/kits/${k.id}/mua`} method="get" className="card buy-box">
+                  <div>
+                    <strong className="mono kit-price">{kitPrice(k)}</strong> <span className="small muted">/ bộ · phí gửi {shipText(k.ship_fee_vnd)}</span>
+                    <div className="small muted">{k.pay_methods.map((m) => PAY_SHORT[m]).join(' hoặc ')} · gửi trong khoảng {k.prep_days} ngày</div>
+                  </div>
+                  <label className="field inline-field"><span className="sr-only">Số bộ</span><input name="sl" type="number" min={1} max={20} defaultValue={1} className="input-xs" /></label>
+                  <button className="btn pill" type="submit"><Icon name="shopping_cart" /> Mua ngay</button>
                 </form>
+              ) : <p className="muted">Bộ kit này đang không nhận đặt.</p>)}
+              {!user && !isSeller && <p className="small muted">Cần <Link href={`/login?next=${encodeURIComponent(`/kits/${k.id}/mua`)}`}>đăng nhập</Link> để đặt mua.</p>}
+              {(isSeller ? reqs : mine).length > 0 && (
+                <>
+                  {!isSeller && <h3 className="h3-size mt-m">Đơn của bạn</h3>}
+                  <ul className="forum-list">
+                    {(isSeller ? reqs : mine).map((x) => (
+                      <KitOrderCard key={x.id} o={x} role={isSeller ? 'seller' : 'buyer'} kit={k} provName={provName} back={`${back}#don-${x.id}`}
+                        trust={trust.get(isSeller ? x.user_id : k.seller_id)} feedback={given.get(isSeller ? x.user_id : k.seller_id) ?? null} />
+                    ))}
+                  </ul>
+                </>
               )}
-              {user && !isSeller && !mine && k.status !== 'open' && <p className="muted">Bộ kit này đang không nhận đặt.</p>}
-              {mine && (
-                <div className="card">
-                  <p className="m-0"><strong>Đơn của bạn ({mine.quantity} bộ): {KIT_REQUEST_STATUS[mine.status]}</strong> <span className="muted small">· {fmtTime(mine.created_at)}</span></p>
-                  <p className="prewrap small">{mine.message}</p>
-                  {mine.seller_reply && <p className="status-card on small m-0"><Icon name="chat_bubble_outline" /> <span><strong>Người bán trả lời:</strong> {mine.seller_reply}</span></p>}
-                  {mine.status === 'accepted' && (
-                    <FeedbackForm kind="kit" refId={k.id} toUser={k.seller_id} toName={k.seller?.display_name ?? 'người bán'} back={back} existing={given.get(k.seller_id)} />
-                  )}
-                  {mine.status === 'pending' && (
-                    <form action={withdrawKitRequest} className="mt-s">
-                      <input type="hidden" name="kit_id" value={k.id} />
-                      <button className="btn secondary pill small-btn" type="submit">Rút yêu cầu</button>
-                    </form>
-                  )}
-                </div>
-              )}
-
-              {isSeller && (reqs.length === 0 ? (
-                <p className="muted">Chưa có đơn đặt. Bạn sẽ nhận thông báo khi có.</p>
-              ) : (
-                <ul className="forum-list">
-                  {reqs.map((x) => (
-                    <li key={x.id} className="card">
-                      <div className="post-head">
-                        <div className="post-who"><UserLink id={x.user_id} name={x.buyer?.display_name} /><TrustBadge t={trust.get(x.user_id)} /> <span className="muted small">· {x.quantity} bộ · {fmtTime(x.created_at)}</span></div>
-                        <span className={`chip${x.status === 'accepted' ? ' mint' : ''}`}>{KIT_REQUEST_STATUS[x.status]}</span>
-                      </div>
-                      <p className="prewrap">{x.message}</p>
-                      {x.contact && <p className="small m-0"><strong>Liên hệ:</strong> {x.contact}</p>}
-                      {x.status === 'accepted' && (
-                        <FeedbackForm kind="kit" refId={k.id} toUser={x.user_id} toName={x.buyer?.display_name ?? 'người mua'} back={back} existing={given.get(x.user_id)} />
-                      )}
-                      {x.status !== 'withdrawn' && (
-                        <form action={answerKitRequest} className="stack mt-s">
-                          <input type="hidden" name="id" value={x.id} />
-                          <input type="hidden" name="kit_id" value={k.id} />
-                          <label className="field"><span className="sr-only">Trả lời</span><input name="seller_reply" maxLength={500} defaultValue={x.seller_reply ?? ''} placeholder="Tổng tiền gồm phí gửi, cách thanh toán, ngày gửi…" /></label>
-                          <div className="row-actions">
-                            <button className="btn pill small-btn" type="submit" name="status" value="accepted">Nhận đơn</button>
-                            <button className="btn secondary pill small-btn" type="submit" name="status" value="declined">Từ chối</button>
-                          </div>
-                        </form>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              ))}
+              {isSeller && reqs.length === 0 && <p className="muted">Chưa có đơn. Bạn sẽ nhận thông báo khi có.</p>}
+              {user && <p className="small"><Link href={isSeller ? '/my/orders?ban=1' : '/my/orders'}>Mọi đơn {isSeller ? 'bán' : 'mua'} bộ kit của tôi</Link></p>}
             </section>
           </>
         )}
@@ -222,7 +187,7 @@ export default async function KitPage({ params, searchParams }: { params: Promis
           <ul className="tight-list m-0">
             <li>Hỏi hãng, số lô và hạn dùng của chất bảo quản, hoạt chất.</li>
             <li>Kiểm tra mỗi gói có nhãn tên và khối lượng; cân lại trước khi làm.</li>
-            <li>Thoả thuận rõ tổng tiền và phí gửi; không chuyển tiền trước cho người lạ chưa có đánh giá.</li>
+            <li>Chọn COD nếu người bán chưa có đánh giá; không chuyển tiền trước cho người lạ.</li>
           </ul>
         </div>
         <p className="small muted"><Link href={`/recipes/${r.slug}#bo-kit`}>Bộ kit khác cho công thức này</Link></p>

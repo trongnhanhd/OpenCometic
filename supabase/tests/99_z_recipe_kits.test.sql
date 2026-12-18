@@ -45,7 +45,12 @@ select tests.eq((select price_vnd from public.recipe_kits where id = :k1)::int, 
 -- c3 gói Miễn phí xem được cả hai và đặt mua
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c3","role":"authenticated"}', false);
 select tests.eq((select count(*) from public.recipe_kits where recipe_id = :'rid')::int, 2, 'một công thức có nhiều bộ kit');
-insert into public.kit_requests (kit_id, quantity, message, contact) values (:k1, 2, 'Gửi về Cầu Giấy giúp mình', 'Zalo 09xx');
+select tests.throws(format($$insert into public.kit_requests (kit_id, quantity) values (%s, 1)$$, :k1), 'địa chỉ', 'đơn cần thông tin giao hàng');
+select tests.throws(format($$insert into public.kit_requests (kit_id, recipient, phone, province, address, payment) values (%s, 'Lan', '0901234567', 'ha-noi', '12 Cầu Giấy', 'bank')$$, :k1), 'không nhận', 'cách thanh toán phải hợp lệ');
+insert into public.kit_requests (kit_id, quantity, message, recipient, phone, province, address, payment)
+  values (:k1, 2, 'Gửi giờ hành chính', 'Lan', '0901 234 567', 'ha-noi', '12 Cầu Giấy, Hà Nội', 'cod');
+select tests.eq((select unit_price_vnd from public.kit_requests)::int, 120000, 'chốt giá lúc đặt');
+select tests.throws(format($$insert into public.kit_requests (kit_id, recipient, phone, province, address, payment) values (%s, 'Lan', '0901234567', 'ha-noi', '12 Cầu Giấy', 'cod')$$, :k1), 'duplicate', 'mỗi lúc một đơn chờ cho cùng bộ kit');
 update public.kit_requests set status = 'accepted';
 select tests.eq((select status from public.kit_requests), 'pending', 'người đặt không tự nhận đơn');
 
@@ -55,11 +60,25 @@ set role authenticated;
 
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c1","role":"authenticated"}', false);
 select tests.throws(format($$insert into public.kit_requests (kit_id, message) values (%s, 'mua')$$, :k1), 'chính bạn', 'không tự đặt kit mình');
-select tests.eq((select contact from public.kit_requests), 'Zalo 09xx', 'người bán thấy cách liên hệ');
-update public.kit_requests set status = 'accepted', seller_reply = 'Tổng 250k gồm ship', quantity = 9;
-select tests.eq((select status || '|' || quantity from public.kit_requests), 'accepted|2', 'người bán nhận đơn, không sửa số bộ');
+select tests.eq((select phone from public.kit_requests), '0901 234 567', 'người bán thấy số điện thoại');
+update public.kit_requests set status = 'shipped';
+select tests.eq((select status from public.kit_requests), 'pending', 'chưa xác nhận thì chưa gửi được');
+update public.kit_requests set status = 'accepted', seller_reply = 'Tổng 250k gồm ship', quantity = 9, address = 'khác';
+select tests.eq((select status || '|' || quantity || '|' || address from public.kit_requests), 'accepted|2|12 Cầu Giấy, Hà Nội', 'người bán xác nhận đơn, không sửa số bộ, địa chỉ');
+update public.kit_requests set status = 'shipped', tracking_code = 'GHN123';
+select tests.ok((select status = 'shipped' and tracking_code = 'GHN123' and shipped_at is not null from public.kit_requests), 'người bán báo đã gửi kèm mã vận đơn');
+update public.kit_requests set status = 'received';
+select tests.eq((select status from public.kit_requests), 'shipped', 'người bán không tự báo đã nhận');
 insert into public.exchange_feedback (kind, ref_id, to_user, positive) values ('kit', :k1, '00000000-0000-0000-0000-0000000000c3', true);
 select tests.eq((select count(*) from public.exchange_feedback where kind = 'kit')::int, 1, 'đánh giá sau giao dịch bộ kit');
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c3","role":"authenticated"}', false);
+update public.kit_requests set status = 'withdrawn';
+select tests.eq((select status from public.kit_requests), 'shipped', 'đã gửi thì không huỷ được');
+update public.kit_requests set status = 'received';
+select tests.ok((select status = 'received' and received_at is not null from public.kit_requests), 'người mua báo đã nhận hàng');
+reset role;
+select tests.eq((select count(*) from public.notifications where kind = 'sharing' and user_id = '00000000-0000-0000-0000-0000000000c3')::int, 3, 'báo người mua khi xác nhận, khi gửi và khi được đánh giá');
+set role authenticated;
 
 set role anon;
 select set_config('request.jwt.claims', '', false);

@@ -92,6 +92,7 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
                 <div className="offer-foot small">
                   <span className="muted">{k.seller?.display_name ?? 'Thành viên'}<TrustBadge t={trust.get(k.seller_id)} /> · {fmtTime(k.created_at)}</span>
                 </div>
+                {k.seller_id !== user?.id && <Link className="btn pill small-btn" href={`/kits/${k.id}/mua`}><Icon name="shopping_cart" /> Mua nhanh</Link>}
               </li>
             ))}
           </ul>
@@ -122,7 +123,7 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
               <ul className="tight-list small">
                 {myReqs.map((x) => (
                   <li key={x.id}>
-                    Bạn đặt {x.quantity} bộ <Link href={`/kits/${x.kit_id}`}>{x.kit?.title ?? `bộ kit #${x.kit_id}`}</Link>: <strong>{KIT_REQUEST_STATUS[x.status]}</strong> <span className="muted">· {fmtTime(x.created_at)}</span>
+                    Bạn đặt {x.quantity} bộ <Link href={`/my/orders?don=${x.id}#don-${x.id}`}>{x.kit?.title ?? `bộ kit #${x.kit_id}`}</Link>: <strong>{KIT_REQUEST_STATUS[x.status]}</strong> <span className="muted">· {fmtTime(x.created_at)}</span>
                   </li>
                 ))}
               </ul>
@@ -132,6 +133,15 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
       </div>
 
       <aside className="side-panel">
+        {user && (
+          <div className="card panel">
+            <h2 className="aside-title"><Icon name="local_shipping" /> Đơn của tôi</h2>
+            <ul className="tool-list">
+              <li><Link href="/my/orders">Đơn mua bộ kit</Link></li>
+              {mine.length > 0 && <li><Link href="/my/orders?ban=1">Đơn khách đặt bộ kit của tôi</Link></li>}
+            </ul>
+          </div>
+        )}
         <div className="card panel">
           <h2 className="aside-title"><Icon name="add_circle" /> Đăng bán bộ kit</h2>
           <p className="small m-0">

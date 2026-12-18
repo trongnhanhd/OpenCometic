@@ -7,6 +7,7 @@ import { loadRecipe } from '@/lib/recipes'
 import { formatVnd } from '@/lib/labels'
 import { shortfall } from '@/lib/ingredients'
 import { OFFER_KIND, fmtAmount, myArea, offerPrice } from '@/lib/sharing'
+import { KIT_SELECT, kitPrice, shipText, type Kit } from '@/lib/kits'
 import { PRICE_STAT_SELECT, fmtGram, per100g, type PriceStat } from '@/lib/suppliers'
 
 export const dynamic = 'force-dynamic'
@@ -106,6 +107,9 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
     .filter((o) => !area || o.province === area)
     .slice(0, 6)
   const ingNameOf = new Map(rows.map((x) => [x.ingredient.id, x.ingredient.name_vi]))
+  // Bộ kit cân sẵn cho công thức này (mua nhanh thay vì đi chợ từng món)
+  const { data: kitData } = await supabase.from('recipe_kits').select(KIT_SELECT).eq('recipe_id', r.id).eq('status', 'open').order('price_vnd').limit(3)
+  const kits = ((kitData ?? []) as unknown as Kit[]).filter((k) => k.seller_id !== user?.id)
 
   return (
     <article>
@@ -128,6 +132,21 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
         <div><dt>Nếu mua mỗi thứ một gói</dt><dd className="mono-num">{priced.length ? formatVnd(packTotal) : '–'}</dd></div>
         <div><dt>Chưa có giá</dt><dd>{toBuy.length - priced.length}</dd></div>
       </dl>
+
+      {kits.length > 0 && (
+        <div className="card buy-banner">
+          <Icon name="shopping_cart" />
+          <div>
+            <strong>Mua nhanh: bộ kit đã cân sẵn</strong>
+            <ul className="tight-list small m-0">
+              {kits.map((k) => (
+                <li key={k.id}><Link href={`/kits/${k.id}`}>{k.title}</Link>: <strong className="mono">{kitPrice(k)}</strong> cho {Number(k.batch_g)} g, phí gửi {shipText(k.ship_fee_vnd)}</li>
+              ))}
+            </ul>
+          </div>
+          <Link className="btn pill small-btn" href={`/kits/${kits[0].id}/mua`}>Mua bộ rẻ nhất</Link>
+        </div>
+      )}
 
       <div className="layout-side">
         <section>

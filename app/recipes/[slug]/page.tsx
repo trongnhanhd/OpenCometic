@@ -17,7 +17,7 @@ import { endorseRecipe, withdrawEndorsement } from './endorse-actions'
 import { ENDORSEMENT_SELECT, type Endorsement } from '@/lib/endorsements'
 import { SITE_URL } from '@/lib/supabase/env'
 import {
-  CATEGORY, COST, DIFFICULTY, EXCLUSIVE_LICENSE_NAME, LICENSE_NAME, LICENSE_URL, PREMIUM_LICENSE_NAME, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, SKIN_TYPE, WARNING_CATEGORY, label,
+  CATEGORY, COST, DIFFICULTY, EXCLUSIVE_LICENSE_NAME, LICENSE_NAME, LICENSE_URL, PREMIUM_LICENSE_NAME, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, SKIN_TYPE, WARNING_CATEGORY, formatVnd, label,
 } from '@/lib/labels'
 import Warnings from '@/components/Warnings'
 import Hazards from '@/components/Hazards'
@@ -32,7 +32,8 @@ import { checkProcess } from '@/lib/process-check'
 import type { SkinScore } from '@/lib/skin'
 import { REGION_CODES, regionName, regionVerdict, type LegalRegion, type LegalRow } from '@/lib/legal'
 import Flash from '@/components/Flash'
-import { KIT_SELECT, fmtBatch, kitIncludes, kitPrice, type Kit } from '@/lib/kits'
+import SelfKit, { type SelfKitRow } from '@/components/SelfKit'
+import { KIT_SELECT, fmtBatch, kitIncludes, kitPrice, shipText, type Kit } from '@/lib/kits'
 import Icon from '@/components/Icon'
 import RecipeReviews, { type MyReview, type RecipeReview, type ReviewSummary } from '@/components/RecipeReviews'
 import BatchCalculator from './BatchCalculator'
@@ -204,6 +205,28 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
     ? await supabase.from('recipe_kits').select(KIT_SELECT).eq('recipe_id', r.id).in('status', ['open', 'sold_out']).order('price_vnd').limit(30)
     : { data: [] }
   const kits = (kitData ?? []) as unknown as Kit[]
+  const openKits = kits.filter((k) => k.status === 'open')
+  // Bộ kit tự gom (mọi công thức đều có): nguyên liệu cần mua cho một mẻ chuẩn và nơi mua rẻ nhất
+  const commStats = (commData ?? []) as PriceStat[]
+  const cheapest = cheapestByIngredient(commStats)
+  const shopIds = [...new Set([...cheapest.values()].map((c) => c.supplierId))]
+  const { data: shopData } = shopIds.length ? await supabase.from('suppliers').select('id, name, city, status').in('id', shopIds) : { data: [] }
+  const shopOf = new Map(((shopData ?? []) as { id: number; name: string; city: string | null; status: string }[]).filter((x) => x.status === 'visible').map((x) => [x.id, x]))
+  const kitBatch = Number(r.default_batch_g ?? 100)
+  const selfKitRows: SelfKitRow[] = r.phases.flatMap((p) => p.items.map((i) => {
+    const c = cheapest.get(i.ingredient.id)
+    const shop = c ? shopOf.get(c.supplierId) ?? null : null
+    const st = c ? commStats.find((x) => x.ingredient_id === i.ingredient.id && x.supplier_id === c.supplierId) : undefined
+    return {
+      key: i.id, phase: p.code, ingredientId: i.ingredient.id, name: i.ingredient.name_vi, inci: i.ingredient.inci_name,
+      grams: i.is_qs ? null : (Number(i.percentage) * kitBatch) / 100, qs: i.is_qs, optional: i.is_optional,
+      shop: shop ? { id: shop.id, name: shop.name, city: shop.city } : null,
+      vndPerG: shop && c ? c.vndPerG : null,
+      packPrice: shop && st ? Number(st.last_price_vnd) : null,
+      packG: shop && st ? Number(st.last_pack_g) : null,
+    }
+  }))
+  const selfKitEstimate = selfKitRows.reduce((n, x) => n + (x.vndPerG != null && x.grams != null ? x.vndPerG * x.grams : 0), 0)
 
   const flow = buildFlow(r)
   const myKit = user ? new Set(((await supabase.from('user_equipment').select('equipment_id')).data ?? []).map((x) => x.equipment_id as string)) : null
@@ -434,6 +457,34 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           {r.estimated_shelf_life_months != null && <div><dt>Hạn dùng</dt><dd className="mono">{r.estimated_shelf_life_months} tháng</dd></div>}
         </dl>
       </header>
+      {openKits.length > 0 && (
+        <div className="card buy-banner no-print">
+          <Icon name="shopping_cart" />
+          <div>
+            <strong>Mua bộ kit cân sẵn, nhận về là làm</strong>
+            <div className="small muted">{openKits.length} bộ kit từ {kitPrice(openKits[0])} · không phải mua cả chai lớn cho một mẻ nhỏ</div>
+          </div>
+          <div className="row-actions">
+            <Link className="btn pill small-btn" href={`/kits/${openKits[0].id}/mua`}>Mua nhanh</Link>
+            {openKits.length > 1 && <Link className="btn secondary pill small-btn" href="#bo-kit">So sánh {openKits.length} bộ</Link>}
+          </div>
+        </div>
+      )}
+      {openKits.length === 0 && selfKitRows.length > 0 && (
+        <div className="card buy-banner no-print">
+          <Icon name="shopping_cart" />
+          <div>
+            <strong>Bộ kit cho công thức này: {selfKitRows.length} nguyên liệu</strong>
+            <div className="small muted">
+              Mẻ {kitBatch} g{selfKitEstimate > 0 && <> · ước tính {formatVnd(Math.round(selfKitEstimate / 100) * 100)}</>} · kèm nơi mua rẻ nhất từng món
+            </div>
+          </div>
+          <div className="row-actions">
+            <Link className="btn pill small-btn" href="#bo-kit">Xem bộ kit</Link>
+            <Link className="btn secondary pill small-btn" href={`/recipes/${r.slug}/mua`}>Đi chợ</Link>
+          </div>
+        </div>
+      )}
       {published && r.visibility !== 'exclusive' && <ShareButtons url={`${SITE_URL}/recipes/${r.slug}`} title={r.title_vi} />}
       {(published || archived) && (
         <div className="row small no-print recipe-actions">
@@ -764,36 +815,43 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         </section>
       )}
 
-      {kitEligible && (
-        <section id="bo-kit" className="no-print">
-          <h2>Bộ kit nguyên liệu</h2>
-          <p className="small muted">
-            Bộ nguyên liệu cân sẵn để làm công thức này, do thành viên Pro đăng bán. Đặt mua rồi làm theo các bước ở trên.
-          </p>
-          {kits.length === 0 ? (
-            <p className="muted small">Chưa có bộ kit nào cho công thức này.</p>
-          ) : (
+      <section id="bo-kit" className="no-print">
+        <h2>Bộ kit nguyên liệu</h2>
+        {kits.length > 0 && (
+          <>
+            <h3 className="h3-size">Bộ kit đóng gói sẵn</h3>
+            <p className="small muted">Nguyên liệu đã cân sẵn, do thành viên Pro đăng bán. Đặt mua rồi làm theo các bước ở trên.</p>
             <ul className="kit-list">
               {kits.map((k) => (
                 <li key={k.id} className="card kit-row">
                   <div>
                     <Link className="title" href={`/kits/${k.id}`}><strong>{k.title}</strong></Link>
                     {k.status === 'sold_out' && <span className="chip"> Tạm hết hàng</span>}
-                    <div className="small muted">{fmtBatch(k.batch_g)} thành phẩm · {kitIncludes(k)} · {k.seller?.display_name ?? 'Thành viên'}</div>
+                    <div className="small muted">{fmtBatch(k.batch_g)} thành phẩm · {kitIncludes(k)} · phí gửi {shipText(k.ship_fee_vnd)} · {k.seller?.display_name ?? 'Thành viên'}</div>
                   </div>
-                  <span className="kit-price mono">{kitPrice(k)}</span>
+                  <div className="row-actions">
+                    <span className="kit-price mono">{kitPrice(k)}</span>
+                    {k.status === 'open' && k.seller_id !== user?.id && <Link className="btn pill small-btn" href={`/kits/${k.id}/mua`}>Mua nhanh</Link>}
+                  </div>
                 </li>
               ))}
             </ul>
-          )}
+          </>
+        )}
+        <details className="card self-kit-box" open={openKits.length === 0}>
+          <summary><strong>{openKits.length ? 'Hoặc tự gom bộ kit' : 'Tự gom bộ kit'}</strong> <span className="small muted">· danh sách cần mua và nơi mua rẻ nhất</span></summary>
+          {openKits.length === 0 && <p className="small muted mt-s">Chưa có ai bán bộ kit đóng gói sẵn cho công thức này. Đây là bộ kit tự gom: mua đủ các món dưới đây là làm được một mẻ.</p>}
+          <SelfKit slug={r.slug} batch={kitBatch} rows={selfKitRows} inciOnly={r.inci_label ?? []} equipment={r.equipment} lockedNote={locked} />
+        </details>
+        {kitEligible && (
           <p className="small mt-s">
             {isPremium
-              ? <Link className="btn secondary pill small-btn" href={`/kits/new?recipe=${r.slug}`}><Icon name="add_circle" /> Đăng bán bộ kit</Link>
-              : <>Bạn làm thành thạo công thức này? <Link href="/nang-cap#goi">Thành viên Pro</Link> đăng bán được bộ kit.</>}
+              ? <Link className="btn secondary pill small-btn" href={`/kits/new?recipe=${r.slug}`}><Icon name="add_circle" /> Đăng bán bộ kit đóng gói sẵn</Link>
+              : <>Bạn làm thành thạo công thức này? <Link href="/nang-cap#goi">Thành viên Pro</Link> đăng bán được bộ kit đóng gói sẵn.</>}
             {' '}<Link href="/kits">Xem mọi bộ kit</Link>
           </p>
-        </section>
-      )}
+        )}
+      </section>
 
       {(photos.length > 0 || (published && user)) && (
         <section id="anh">
