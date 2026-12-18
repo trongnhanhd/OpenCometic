@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 /** Uy tín trao đổi nguyên liệu (view member_trust) */
 export type Trust = { user_id: string; positive: number; negative: number; people: number }
-export type FeedbackKind = 'offer' | 'group_buy' | 'wanted'
+export type FeedbackKind = 'offer' | 'group_buy' | 'wanted' | 'kit'
 export type Feedback = {
   id: number
   kind: FeedbackKind
@@ -17,9 +17,9 @@ export type Feedback = {
   author?: { display_name: string } | null
 }
 export const FEEDBACK_SELECT = 'id, kind, ref_id, from_user, to_user, positive, comment, status, hidden_reason, created_at, author:profiles!exchange_feedback_from_user_fkey(display_name)'
-export const FEEDBACK_KIND: Record<string, string> = { offer: 'Chia lẻ', group_buy: 'Mua chung', wanted: 'Tin cần' }
+export const FEEDBACK_KIND: Record<string, string> = { offer: 'Chia lẻ', group_buy: 'Mua chung', wanted: 'Tin cần', kit: 'Bộ kit' }
 export const feedbackLink = (kind: string, ref: number) =>
-  (kind === 'offer' ? '/sharing/' : kind === 'group_buy' ? '/group-buys/' : '/sharing/wanted/') + ref
+  (kind === 'offer' ? '/sharing/' : kind === 'group_buy' ? '/group-buys/' : kind === 'kit' ? '/kits/' : '/sharing/wanted/') + ref
 
 export async function loadTrust(supabase: SupabaseClient, ids: (string | null | undefined)[]) {
   const uniq = [...new Set(ids.filter((x): x is string => !!x))]

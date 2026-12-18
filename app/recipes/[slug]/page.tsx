@@ -32,6 +32,7 @@ import { checkProcess } from '@/lib/process-check'
 import type { SkinScore } from '@/lib/skin'
 import { REGION_CODES, regionName, regionVerdict, type LegalRegion, type LegalRow } from '@/lib/legal'
 import Flash from '@/components/Flash'
+import { KIT_SELECT, fmtBatch, kitIncludes, kitPrice, type Kit } from '@/lib/kits'
 import Icon from '@/components/Icon'
 import RecipeReviews, { type MyReview, type RecipeReview, type ReviewSummary } from '@/components/RecipeReviews'
 import BatchCalculator from './BatchCalculator'
@@ -197,6 +198,12 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const { data: myColData } = user && published ? await supabase.from('collections').select('id, title').eq('user_id', user.id).order('updated_at', { ascending: false }) : { data: [] }
   const myCols = (myColData ?? []) as { id: number; title: string }[]
   const ext = (extStats ?? null) as ReviewSummary | null
+  // Bộ kit nguyên liệu do thành viên Pro đăng bán (công thức mở và công thức Pro đã xuất bản)
+  const kitEligible = published && (r.visibility === 'public' || r.visibility === 'premium')
+  const { data: kitData } = kitEligible
+    ? await supabase.from('recipe_kits').select(KIT_SELECT).eq('recipe_id', r.id).in('status', ['open', 'sold_out']).order('price_vnd').limit(30)
+    : { data: [] }
+  const kits = (kitData ?? []) as unknown as Kit[]
 
   const flow = buildFlow(r)
   const myKit = user ? new Set(((await supabase.from('user_equipment').select('equipment_id')).data ?? []).map((x) => x.equipment_id as string)) : null
@@ -754,6 +761,37 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               </form>
             </details>
           )}
+        </section>
+      )}
+
+      {kitEligible && (
+        <section id="bo-kit" className="no-print">
+          <h2>Bộ kit nguyên liệu</h2>
+          <p className="small muted">
+            Bộ nguyên liệu cân sẵn để làm công thức này, do thành viên Pro đăng bán. Đặt mua rồi làm theo các bước ở trên.
+          </p>
+          {kits.length === 0 ? (
+            <p className="muted small">Chưa có bộ kit nào cho công thức này.</p>
+          ) : (
+            <ul className="kit-list">
+              {kits.map((k) => (
+                <li key={k.id} className="card kit-row">
+                  <div>
+                    <Link className="title" href={`/kits/${k.id}`}><strong>{k.title}</strong></Link>
+                    {k.status === 'sold_out' && <span className="chip"> Tạm hết hàng</span>}
+                    <div className="small muted">{fmtBatch(k.batch_g)} thành phẩm · {kitIncludes(k)} · {k.seller?.display_name ?? 'Thành viên'}</div>
+                  </div>
+                  <span className="kit-price mono">{kitPrice(k)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="small mt-s">
+            {isPremium
+              ? <Link className="btn secondary pill small-btn" href={`/kits/new?recipe=${r.slug}`}><Icon name="add_circle" /> Đăng bán bộ kit</Link>
+              : <>Bạn làm thành thạo công thức này? <Link href="/nang-cap#goi">Thành viên Pro</Link> đăng bán được bộ kit.</>}
+            {' '}<Link href="/kits">Xem mọi bộ kit</Link>
+          </p>
         </section>
       )}
 
