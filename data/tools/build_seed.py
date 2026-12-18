@@ -9486,6 +9486,13 @@ META = {  # skin types, active time (minutes), relative cost tier, storage
     "rcp_sugar_scrub": (["normal", "dry"], 10, "low", "Giữ khô, đậy kín"),
 }
 
+# ---------------------------------------------------------------- v2.75 thêm 29 công thức mở (recipes_v2.py)
+import recipes_v2
+_r2, _m2, _w2 = recipes_v2.build(recipe, item)
+recipes += _r2
+META.update(_m2)
+warnings += [w(wid, "recipe", target, sev, cat, text) for wid, target, sev, cat, text in _w2]
+
 def inci_label(r):
     """INCI list for the label: >1% descending, then <=1%, then q.s. pH adjusters.
     Blend components inherit the blend % (approximate: check supplier composition).

@@ -7,6 +7,7 @@ import { plainPattern } from '@/lib/search'
 import Icon, { type IconName } from '@/components/Icon'
 import ProTab from '@/components/recipes/ProTab'
 import RankStrip from '@/components/recipes/RankStrip'
+import OpenShowcase from '@/components/recipes/OpenShowcase'
 import { redirect } from 'next/navigation'
 
 export const dynamic = 'force-dynamic'
@@ -56,7 +57,7 @@ async function Library({ sp }: { sp: Search }) {
   let query = supabase
     .from('recipes')
     .select(
-      'id, slug, title_vi, title_en, description_vi, category, product_type, difficulty, allergen_flags, target_regions' +
+      'id, slug, title_vi, title_en, description_vi, category, product_type, difficulty, allergen_flags, target_regions, reviewed_at, forked_from' +
         (sp.tag ? ', recipe_tags!inner(tag_id)' : ''),
     )
     .eq('status', 'published')
@@ -80,6 +81,7 @@ async function Library({ sp }: { sp: Search }) {
   type Row = {
     id: string; slug: string; title_vi: string; title_en: string | null; description_vi: string | null
     category: string; product_type: string; difficulty: string; allergen_flags: string[]; target_regions: string[]
+    reviewed_at: string | null; forked_from: string | null
   }
   type Stat = { recipe_id: string; avg_stars: number | null; rating_count: number; make_count: number }
   // Lọc theo loại da: chỉ giữ công thức từ mức "Cân nhắc" trở lên, xếp điểm cao trước
@@ -105,6 +107,7 @@ async function Library({ sp }: { sp: Search }) {
 
   return (
     <div>
+        {!filtered && !error && rows.length > 0 && <OpenShowcase recipes={rows} stats={stats} />}
 
         <form className="filter-panel" method="get">
           <div className="filter-top">
