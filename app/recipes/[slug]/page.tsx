@@ -32,7 +32,7 @@ import { checkProcess } from '@/lib/process-check'
 import type { SkinScore } from '@/lib/skin'
 import { REGION_CODES, regionName, regionVerdict, type LegalRegion, type LegalRow } from '@/lib/legal'
 import Flash from '@/components/Flash'
-import { KIT_SELECT, fmtBatch, kitIncludes, kitPrice, type Kit } from '@/lib/kits'
+import { KIT_SELECT, fmtBatch, kitIncludes, kitPrice, shipText, type Kit } from '@/lib/kits'
 import Icon from '@/components/Icon'
 import RecipeReviews, { type MyReview, type RecipeReview, type ReviewSummary } from '@/components/RecipeReviews'
 import BatchCalculator from './BatchCalculator'
@@ -204,6 +204,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
     ? await supabase.from('recipe_kits').select(KIT_SELECT).eq('recipe_id', r.id).in('status', ['open', 'sold_out']).order('price_vnd').limit(30)
     : { data: [] }
   const kits = (kitData ?? []) as unknown as Kit[]
+  const openKits = kits.filter((k) => k.status === 'open')
 
   const flow = buildFlow(r)
   const myKit = user ? new Set(((await supabase.from('user_equipment').select('equipment_id')).data ?? []).map((x) => x.equipment_id as string)) : null
@@ -434,6 +435,19 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           {r.estimated_shelf_life_months != null && <div><dt>Hạn dùng</dt><dd className="mono">{r.estimated_shelf_life_months} tháng</dd></div>}
         </dl>
       </header>
+      {openKits.length > 0 && (
+        <div className="card buy-banner no-print">
+          <Icon name="shopping_cart" />
+          <div>
+            <strong>Mua bộ kit cân sẵn, nhận về là làm</strong>
+            <div className="small muted">{openKits.length} bộ kit từ {kitPrice(openKits[0])} · không phải mua cả chai lớn cho một mẻ nhỏ</div>
+          </div>
+          <div className="row-actions">
+            <Link className="btn pill small-btn" href={`/kits/${openKits[0].id}/mua`}>Mua nhanh</Link>
+            {openKits.length > 1 && <Link className="btn secondary pill small-btn" href="#bo-kit">So sánh {openKits.length} bộ</Link>}
+          </div>
+        </div>
+      )}
       {published && r.visibility !== 'exclusive' && <ShareButtons url={`${SITE_URL}/recipes/${r.slug}`} title={r.title_vi} />}
       {(published || archived) && (
         <div className="row small no-print recipe-actions">
@@ -779,9 +793,12 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
                   <div>
                     <Link className="title" href={`/kits/${k.id}`}><strong>{k.title}</strong></Link>
                     {k.status === 'sold_out' && <span className="chip"> Tạm hết hàng</span>}
-                    <div className="small muted">{fmtBatch(k.batch_g)} thành phẩm · {kitIncludes(k)} · {k.seller?.display_name ?? 'Thành viên'}</div>
+                    <div className="small muted">{fmtBatch(k.batch_g)} thành phẩm · {kitIncludes(k)} · phí gửi {shipText(k.ship_fee_vnd)} · {k.seller?.display_name ?? 'Thành viên'}</div>
                   </div>
-                  <span className="kit-price mono">{kitPrice(k)}</span>
+                  <div className="row-actions">
+                    <span className="kit-price mono">{kitPrice(k)}</span>
+                    {k.status === 'open' && k.seller_id !== user?.id && <Link className="btn pill small-btn" href={`/kits/${k.id}/mua`}>Mua nhanh</Link>}
+                  </div>
                 </li>
               ))}
             </ul>

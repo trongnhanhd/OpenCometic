@@ -35,6 +35,12 @@ async function readKit(form: FormData, back: string) {
   if (!(batch > 0 && batch <= 100000)) await done(back, 'err', 'Lượng thành phẩm phải từ 1 đến 100.000 g.')
   if (!priceRaw || !(Number.isInteger(price) && price >= 0 && price <= 100000000)) await done(back, 'err', 'Giá không hợp lệ (nhập 0 nếu tặng).')
   if (!PROV.test(province)) await done(back, 'err', 'Hãy chọn tỉnh, thành phố gửi hàng.')
+  const shipRaw = str(form, 'ship_fee_vnd').replace(/[.\s]/g, '')
+  const ship = shipRaw ? Number(shipRaw) : null
+  if (ship != null && !(Number.isInteger(ship) && ship >= 0 && ship <= 10000000)) await done(back, 'err', 'Phí gửi không hợp lệ.')
+  const prep = Math.min(30, Math.max(0, Math.trunc(Number(str(form, 'prep_days'))) || 0))
+  const pay = form.getAll('pay_methods').map(String).filter((x) => x === 'cod' || x === 'transfer')
+  if (!pay.length) await done(back, 'err', 'Hãy chọn ít nhất một cách nhận thanh toán.')
   const excluded = [...new Set(form.getAll('excluded').map(String).filter((x) => ING.test(x)))].slice(0, 60)
   return {
     title,
@@ -46,6 +52,9 @@ async function readKit(form: FormData, back: string) {
     includes_packaging: form.get('includes_packaging') === 'on',
     province,
     ships_nationwide: form.get('ships_nationwide') === 'on',
+    ship_fee_vnd: ship,
+    prep_days: prep,
+    pay_methods: [...new Set(pay)],
   }
 }
 
@@ -99,32 +108,63 @@ export async function hideKit(form: FormData) {
   await done(`/kits/${id}`, error ? 'err' : 'ok', error ? error.message : show ? 'Đã bỏ ẩn; bộ kit ở trạng thái tạm dừng cho tới khi người bán mở lại.' : 'Đã ẩn bộ kit và báo người bán.')
 }
 
-export async function requestKit(form: FormData) {
+const PHONE = /^\+?[0-9 .-]{8,20}$/
+
+/** Đặt mua bộ kit: thông tin giao hàng, cách thanh toán */
+export async function placeOrder(form: FormData) {
   const id = Number(str(form, 'kit_id'))
-  const { supabase } = await signedIn(`/kits/${id}`)
-  const message = str(form, 'message').slice(0, 500)
+  const back = `/kits/${id}/mua`
+  const { supabase } = await signedIn(back)
   const quantity = Math.min(20, Math.max(1, Math.trunc(Number(str(form, 'quantity'))) || 1))
-  if (!message) await done(`/kits/${id}#dat`, 'err', 'Hãy viết vài dòng cho người bán.')
-  const { error } = await supabase.from('kit_requests').insert({ kit_id: id, quantity, message, contact: str(form, 'contact').slice(0, 120) || null })
-  await done(`/kits/${id}#dat`, error ? 'err' : 'ok',
-    error ? (error.code === '23505' ? 'Bạn đã gửi yêu cầu đặt bộ kit này rồi.' : error.message) : 'Đã gửi yêu cầu đặt. Bạn sẽ nhận thông báo khi người bán trả lời.')
-}
-
-export async function withdrawKitRequest(form: FormData) {
-  const id = Number(str(form, 'kit_id'))
-  const { supabase, uid } = await signedIn(`/kits/${id}`)
-  const { error } = await supabase.from('kit_requests').update({ status: 'withdrawn' }).eq('kit_id', id).eq('user_id', uid)
-  await done(`/kits/${id}#dat`, error ? 'err' : 'ok', error ? error.message : 'Đã rút yêu cầu đặt.')
-}
-
-export async function answerKitRequest(form: FormData) {
-  const kitId = Number(str(form, 'kit_id'))
-  const { supabase } = await signedIn(`/kits/${kitId}`)
-  const status = str(form, 'status')
-  if (!['accepted', 'declined'].includes(status)) await done(`/kits/${kitId}#dat`, 'err', 'Trạng thái không hợp lệ.')
-  const { error } = await supabase
+  const recipient = str(form, 'recipient').slice(0, 80)
+  const phone = str(form, 'phone')
+  const province = str(form, 'province')
+  const address = str(form, 'address').slice(0, 300)
+  const payment = str(form, 'payment')
+  if (recipient.length < 2) await done(back, 'err', 'Hãy nhập tên người nhận.')
+  if (!PHONE.test(phone)) await done(back, 'err', 'Số điện thoại không hợp lệ.')
+  if (!PROV.test(province)) await done(back, 'err', 'Hãy chọn tỉnh, thành phố nhận hàng.')
+  if (address.length < 5) await done(back, 'err', 'Hãy nhập địa chỉ giao hàng (số nhà, đường, phường, quận).')
+  if (!['cod', 'transfer'].includes(payment)) await done(back, 'err', 'Hãy chọn cách thanh toán.')
+  const { data, error } = await supabase
     .from('kit_requests')
-    .update({ status, seller_reply: str(form, 'seller_reply').slice(0, 500) || null })
-    .eq('id', Number(str(form, 'id')))
-  await done(`/kits/${kitId}#dat`, error ? 'err' : 'ok', error ? error.message : status === 'accepted' ? 'Đã nhận đơn và báo người đặt.' : 'Đã trả lời người đặt.')
+    .insert({ kit_id: id, quantity, recipient, phone, province, address, payment, message: str(form, 'message').slice(0, 500) || null })
+    .select('id')
+    .single()
+  if (error) await done(back, 'err', error.code === '23505' ? 'Bạn đang có một đơn chờ xác nhận cho bộ kit này.' : error.message)
+  revalidatePath('/my/orders')
+  await done(`/my/orders?don=${data!.id}`, 'ok', 'Đã đặt hàng. Người bán sẽ xác nhận đơn; bạn nhận thông báo ở mỗi bước.')
+}
+
+/** Người mua: huỷ đơn còn chờ, hoặc báo đã nhận hàng */
+export async function buyerUpdateOrder(form: FormData) {
+  const id = Number(str(form, 'id'))
+  const back = backTo(form, '/my/orders')
+  const { supabase } = await signedIn(back)
+  const status = str(form, 'status')
+  if (!['withdrawn', 'received'].includes(status)) await done(back, 'err', 'Thao tác không hợp lệ.')
+  const { error } = await supabase.from('kit_requests').update({ status }).eq('id', id)
+  revalidatePath('/my/orders')
+  await done(back, error ? 'err' : 'ok', error ? error.message : status === 'received' ? 'Đã xác nhận nhận hàng. Hãy đánh giá người bán nhé.' : 'Đã huỷ đơn.')
+}
+
+/** Người bán: xác nhận, từ chối, báo đã gửi (kèm mã vận đơn), trả lời */
+export async function sellerUpdateOrder(form: FormData) {
+  const id = Number(str(form, 'id'))
+  const back = backTo(form, '/my/orders?ban=1')
+  const { supabase } = await signedIn(back)
+  const status = str(form, 'status')
+  if (!['accepted', 'declined', 'shipped'].includes(status)) await done(back, 'err', 'Thao tác không hợp lệ.')
+  const patch: Record<string, string | null> = { status, seller_reply: str(form, 'seller_reply').slice(0, 500) || null }
+  if (status === 'shipped') patch.tracking_code = str(form, 'tracking_code').slice(0, 80) || null
+  const { error } = await supabase.from('kit_requests').update(patch).eq('id', id)
+  revalidatePath('/my/orders')
+  await done(back, error ? 'err' : 'ok', error ? error.message
+    : status === 'accepted' ? 'Đã xác nhận đơn và báo người mua.' : status === 'shipped' ? 'Đã báo người mua là hàng đã gửi.' : 'Đã từ chối đơn.')
+}
+
+/** Trang quay về sau khi lưu, chỉ nhận đường dẫn nội bộ */
+const backTo = (f: FormData, fallback: string) => {
+  const b = str(f, 'back')
+  return b.startsWith('/') && !b.startsWith('//') ? b : fallback
 }
