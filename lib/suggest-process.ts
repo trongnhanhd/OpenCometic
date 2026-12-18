@@ -37,13 +37,13 @@ export type SuggestInput = {
   phMax?: number | null
 }
 
-export type Role = 'water' | 'oil' | 'solid' | 'emulsifier' | 'thickener' | 'surfactant' | 'cool' | 'ph'
+export type Role = 'water' | 'oil' | 'solid' | 'powder' | 'emulsifier' | 'thickener' | 'surfactant' | 'cool' | 'ph'
 export type ProductKind = 'emulsion' | 'anhydrous_melt' | 'anhydrous_cold' | 'aqueous' | 'cleanser' | 'two_phase'
 
 export const KIND_VI: Record<ProductKind, string> = {
   emulsion: 'Nhũ tương (kem, lotion)',
   anhydrous_melt: 'Sản phẩm khan có nấu chảy (son, sáp, bơ dưỡng)',
-  anhydrous_cold: 'Sản phẩm khan trộn nguội (dầu dưỡng)',
+  anhydrous_cold: 'Sản phẩm khan trộn nguội (dầu dưỡng, bột, muối)',
   aqueous: 'Sản phẩm gốc nước (toner, gel, serum)',
   cleanser: 'Sản phẩm làm sạch (sữa rửa, dầu gội)',
   two_phase: 'Hai lớp nước và dầu (lắc trước khi dùng)',
@@ -82,6 +82,8 @@ const RX = {
   preservative: /phenoxyethanol|benzoate|sorbate|benzyl alcohol|dehydroacetic|euxyl|geogard|leucidal|cosgard|optiphen|sharomix|bảo quản|preserv|ethylhexylglycerin|caprylyl glycol|1,2-hexanediol/i,
   cool: /tinh dầu|essential oil|\bparfum\b|fragrance|hương|vitamin|tocopherol|niacinamide|panthenol|extract|chiết xuất|ascorbi|retin|peptide|hyaluron|allantoin|ceramide|probiotic|ferment|bakuchiol|tranexamic|arbutin|centella|aloe/i,
   oil: /\boil\b|dầu|squalane|squalan|caprylic\/capric|triglyceride|ester|isopropyl|dimethicone|jojoba/i,
+  // Muối sulfat vô cơ (muối Epsom…) không phải chất hoạt động bề mặt dù tên có “sulfate”
+  mineralSalt: /^(magnesium|zinc|copper|calcium|aluminium|aluminum|iron|ferrous|sodium|potassium|ammonium) sulfate$/i,
   humectant: /glycerin|propanediol|butylene glycol|propylene glycol|sorbitol|\burea\b|\bure\b|betaine$|sodium pca|honey|mật ong/i,
 }
 
@@ -96,7 +98,9 @@ export function roleOf(it: SuggestItem): Role {
   if (f.has('preservative') || f.has('fragrance') || RX.preservative.test(n)) return 'cool'
   if (it.phase === 'cool_down') return 'cool'
   if (f.has('emulsifier') || f.has('co_emulsifier') || RX.emulsifier.test(n)) return 'emulsifier'
-  if (f.has('surfactant') || RX.surfactant.test(n)) return 'surfactant'
+  if (f.has('surfactant') || (RX.surfactant.test(n) && !RX.mineralSalt.test(n.trim()))) return 'surfactant'
+  // Bột khô (đất sét, tinh bột, muối, đường…): không nấu chảy, trộn vào sau
+  if ((it.phase === 'solid' || RX.mineralSalt.test(n.trim())) && !f.has('wax') && !f.has('butter') && !RX.solid.test(n)) return 'powder'
   if (f.has('thickener') && it.phase !== 'oil' && it.phase !== 'solid' && !f.has('wax')) {
     if (RX.solid.test(n)) return 'solid'
     return 'thickener'
@@ -156,14 +160,20 @@ export function suggestProcess(input: SuggestInput): SuggestResult {
   const surf = idx((r) => r === 'surfactant')
   const cool = idx((r) => r === 'cool')
   const ph = idx((r) => r === 'ph')
+  const powder = idx((r) => r === 'powder')
 
   const hasWater = water.length > 0 || surf.length > 0
+  // Sản phẩm khan: chất tạo đặc (muối…) và chất chỉnh pH dạng bột (axit citric, baking soda) chỉ là bột trộn vào
+  if (!hasWater) {
+    powder.push(...thick.splice(0), ...ph.splice(0))
+    powder.sort((a, b) => a - b)
+  }
   const hasOil = oil.length + solid.length > 0
   const kind: ProductKind =
     surf.length > 0 && hasWater ? 'cleanser'
     : hasWater && (hasOil || emul.length > 0) && emul.length > 0 ? 'emulsion'
     : hasWater && hasOil ? 'two_phase'
-    : hasWater || thick.length > 0 ? 'aqueous'
+    : hasWater ? 'aqueous'
     : solid.length > 0 || emul.length > 0 ? 'anhydrous_melt'
     : 'anhydrous_cold'
 
@@ -191,7 +201,7 @@ export function suggestProcess(input: SuggestInput): SuggestResult {
   }
 
   if (kind === 'emulsion') {
-    A = add('Pha nước', [...water, ...thick], [70, 75])
+    A = add('Pha nước', [...water, ...thick, ...powder], [70, 75])
     B = add('Pha dầu', [...oil, ...solid, ...emul], [70, 75])
     C = add('Pha nguội (dưới 40 °C)', cool, null)
     if (A) thickStep(`pha ${A}`)
@@ -200,17 +210,23 @@ export function suggestProcess(input: SuggestInput): SuggestResult {
     steps.push('Đặt cốc vào chậu nước mát, khuấy nhẹ liên tục để nguội đều tới dưới 40 °C. Kem sẽ đặc dần khi nguội.')
   } else if (kind === 'anhydrous_melt') {
     A = add('Pha nấu chảy', [...solid, ...emul, ...oil], [70, 75])
+    B = add('Pha bột (thêm khi đã nguội bớt)', powder, null)
     C = add('Pha nguội (dưới 40 °C)', cool, null)
     const hasButter = solid.some((i) => /butter|\bbơ\b|shea|cocoa/i.test(items[i].name))
     steps.push(`Đun cách thuỷ pha ${A} ở khoảng 70 °C tới khi sáp và bơ chảy hoàn toàn, khuấy đều.`)
     if (hasButter) notes.push('Bơ thực vật (shea, cacao) nấu chảy rồi để nguội chậm dễ bị lợn cợn: sau khi thêm pha nguội nên làm lạnh nhanh (tủ lạnh 15–20 phút).')
-    steps.push(C ? 'Nhấc khỏi bếp, khuấy nhẹ cho nguội bớt tới khoảng 40 °C (hỗn hợp vẫn lỏng).' : 'Nhấc khỏi bếp, khuấy đều.')
+    steps.push(C || B ? 'Nhấc khỏi bếp, khuấy nhẹ cho nguội bớt tới khoảng 40 °C (hỗn hợp vẫn lỏng).' : 'Nhấc khỏi bếp, khuấy đều.')
+    if (B) steps.push(`Rây pha ${B} vào từng ít một, khuấy đều cho tới khi không còn vón cục.`)
   } else if (kind === 'anhydrous_cold') {
     A = add('Pha dầu', oil, null)
+    B = add('Pha bột', powder, null)
     C = add('Pha thêm sau', cool, null)
-    steps.push(`Trộn đều các nguyên liệu pha ${A ?? 'dầu'} ở nhiệt độ phòng.`)
+    if (A) steps.push(`Trộn đều các nguyên liệu pha ${A} ở nhiệt độ phòng.`)
+    if (B) steps.push(A
+      ? `Trộn đều pha ${B} trong một cốc khô, rồi đổ từ từ pha ${A} vào, trộn tới khi đều (đeo khẩu trang khi rây bột mịn).`
+      : `Rây và trộn thật đều các chất của pha ${B} trong cốc khô (đeo khẩu trang khi rây bột mịn).`)
   } else if (kind === 'cleanser') {
-    A = add('Pha nước và chất làm sạch', [...water, ...thick, ...surf], null)
+    A = add('Pha nước và chất làm sạch', [...water, ...thick, ...powder, ...surf], null)
     B = add('Pha dầu', [...oil, ...solid, ...emul], solid.length ? [60, 70] : null)
     C = add('Pha nguội (dưới 40 °C)', cool, null)
     if (A) thickStep(`phần nước của pha ${A}`)
@@ -219,7 +235,7 @@ export function suggestProcess(input: SuggestInput): SuggestResult {
       ? `Đun cách thuỷ pha ${B} tới khi chảy, đun ấm pha ${A} tới cùng nhiệt độ rồi đổ pha ${B} vào pha ${A}, khuấy chậm.`
       : `Thêm pha ${B} vào pha ${A}, khuấy chậm tới khi đồng nhất.`)
   } else if (kind === 'two_phase') {
-    A = add('Pha nước', [...water, ...thick], null)
+    A = add('Pha nước', [...water, ...thick, ...powder], null)
     B = add('Pha dầu', [...oil, ...solid], solid.length ? [60, 70] : null)
     C = add('Pha nguội (dưới 40 °C)', cool, null)
     notes.push('Có cả nước và dầu nhưng chưa có chất nhũ hoá: sản phẩm sẽ tách hai lớp. Thêm chất nhũ hoá nếu muốn làm kem/lotion, hoặc giữ dạng hai lớp và ghi “lắc đều trước khi dùng”.')
@@ -227,7 +243,7 @@ export function suggestProcess(input: SuggestInput): SuggestResult {
     steps.push(`Trộn đều pha ${A ?? 'nước'} và pha ${B} riêng từng pha${solid.length ? ` (đun cách thuỷ pha ${B} tới khi chảy)` : ''}.`)
   } else {
     // gốc nước
-    A = add('Pha nước', [...water, ...thick], null)
+    A = add('Pha nước', [...water, ...thick, ...powder], null)
     C = add('Pha nguội (hoạt chất, bảo quản)', cool, null)
     if (A) thickStep(`pha ${A}`)
     steps.push(`Khuấy đều pha ${A ?? 'nước'} tới khi các chất tan hết, dung dịch trong (hoặc gel mịn).`)

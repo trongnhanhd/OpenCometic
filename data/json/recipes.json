@@ -1300,7 +1300,7 @@
       },
       {
         "code": "B",
-        "name_vi": "Hạt tẩy",
+        "name_vi": "Hạt tẩy (trộn khi đã nguội)",
         "temperature_c": null,
         "items": [
           {
@@ -2907,7 +2907,7 @@
       },
       {
         "code": "C",
-        "name_vi": "Bảo quản và chỉnh pH",
+        "name_vi": "Pha nguội: bảo quản và chỉnh pH",
         "temperature_c": {
           "max": 35
         },
