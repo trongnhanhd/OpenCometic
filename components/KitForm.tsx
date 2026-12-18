@@ -1,5 +1,5 @@
 import type { Province } from '@/lib/sharing'
-import type { Kit } from '@/lib/kits'
+import { PAY_METHOD, type Kit } from '@/lib/kits'
 
 /** Biểu mẫu đăng / sửa bộ kit. ingredients: nguyên liệu trong công thức để người bán đánh dấu phần không kèm. */
 export default function KitForm({ action, provinces, ingredients, area, defaultBatch, hidden, kit, submit }: {
@@ -48,6 +48,16 @@ export default function KitForm({ action, provinces, ingredients, area, defaultB
         </label>
         <label className="check-line small kit-ship"><input type="checkbox" name="ships_nationwide" defaultChecked={kit?.ships_nationwide ?? true} /> <span>Gửi hàng toàn quốc</span></label>
       </div>
+      <div className="form-row">
+        <label className="field"><span>Phí gửi mỗi đơn (đồng)</span><input name="ship_fee_vnd" inputMode="numeric" defaultValue={kit?.ship_fee_vnd != null ? String(kit.ship_fee_vnd) : ''} placeholder="Để trống nếu thoả thuận" /></label>
+        <label className="field"><span>Chuẩn bị trong (ngày)</span><input name="prep_days" type="number" min={0} max={30} defaultValue={kit?.prep_days ?? 2} /></label>
+      </div>
+      <fieldset>
+        <legend className="small">Nhận thanh toán</legend>
+        {Object.entries(PAY_METHOD).map(([k, v]) => (
+          <label key={k} className="check-line small"><input type="checkbox" name="pay_methods" value={k} defaultChecked={kit ? kit.pay_methods.includes(k) : true} /> <span>{v}</span></label>
+        ))}
+      </fieldset>
       <label className="field"><span>Mô tả</span><textarea name="description" rows={5} maxLength={2000} defaultValue={kit?.description ?? ''} placeholder="Nguồn nguyên liệu (hãng, số lô), cách đóng gói, hạn dùng, phí gửi, thời gian chuẩn bị…" /></label>
       {!kit && (
         <label className="check-line small">
