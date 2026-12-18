@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { OFFER_KIND, fmtAmount, loadProvinces, myArea, offerPrice } from '@/lib/sharing'
 import { gbDay, gbPerG } from '@/lib/groupbuys'
 import { formatVnd } from '@/lib/labels'
-import { LISTING_SELECT, PRICE_STAT_SELECT, fmtDay, fmtGram, goHref, isStale, listingVndPerG, per100g, type Listing, type PriceStat } from '@/lib/suppliers'
+import { LISTING_SELECT, PRICE_STAT_SELECT, fmtDay, fmtGram, goHref, isStale, listingVndPerG, loadActivePartners, per100g, type Listing, type PriceStat } from '@/lib/suppliers'
 import Icon from '@/components/Icon'
 import WatchButton from '@/components/WatchButton'
 import UserLink from '@/components/UserLink'
@@ -176,6 +176,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
       if (pa || pb) return pa ? -1 : 1
       return a.name.localeCompare(b.name, 'vi')
     })
+  const partners = await loadActivePartners(supabase, sellers.filter((x) => x.owner_id).map((x) => x.id))
   const cheapest = sellers.find((x) => priceOf.has(x.id))
   const warnings = (warnData ?? []) as Warning[]
   const shownWarnings = isStaff ? warnings : warnings.filter((w) => w.status === 'approved' || (w.severity === 'danger' && w.status !== 'rejected'))
@@ -543,7 +544,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
                       <tr key={x.id}>
                         <td>
                           <Link className="row-title" href={`/suppliers/${x.id}`}>{x.name}</Link>
-                          {x.owner_id && <span className="chip partner-chip small-chip ml-s" title="Chủ cửa hàng đã xác minh"><Icon name="verified" fill /> Liên kết</span>}
+                          {partners.has(x.id) && <span className="chip partner-chip small-chip ml-s" title="Chủ cửa hàng đã xác minh"><Icon name="verified" fill /> Liên kết</span>}
                           <div className="row-sub">
                             {[x.province ? provName.get(x.province) : x.city, x.ships_nationwide ? 'giao toàn quốc' : null].filter(Boolean).join(' · ')}
                             {area && x.province === area && <span className="chip mint small-chip ml-s">Gần bạn</span>}

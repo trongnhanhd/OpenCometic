@@ -7,7 +7,7 @@ import Icon from '@/components/Icon'
 import UserLink from '@/components/UserLink'
 import { fmtTime, initials } from '@/lib/forum'
 import { stars } from '@/lib/ingredients'
-import { LISTING_SELECT, PRICE_STAT_SELECT, SUPPLIER_SELECT, SUPPLIER_STATUS, cheapestByIngredient, fmtDay, fmtGram, goHref, host, isPartner, isStale, listingVndPerG, per100g, type Listing, type PriceStat, type Supplier } from '@/lib/suppliers'
+import { LISTING_SELECT, PRICE_STAT_SELECT, SUPPLIER_SELECT, SUPPLIER_STATUS, cheapestByIngredient, fmtDay, fmtGram, goHref, host, isStale, loadActivePartners, listingVndPerG, per100g, type Listing, type PriceStat, type Supplier } from '@/lib/suppliers'
 import { formatVnd } from '@/lib/labels'
 import { addSupplierIngredient, deleteSupplierPrice, deleteSupplierReview, hideSupplierPrice, hideSupplierReview, moderateSupplier, removeSupplierIngredient, saveSupplierPrice, saveSupplierReview } from '../actions'
 import { hideListing } from '../partner-actions'
@@ -38,7 +38,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
   const { data } = await supabase.from('suppliers').select(SUPPLIER_SELECT).eq('id', id).maybeSingle()
   const s = data as Supplier | null
   if (!s) notFound()
-  const partner = isPartner(s)
+  const partner = (await loadActivePartners(supabase, [s.id])).has(s.id)
   const [{ data: ingRows }, { data: reviewRows }, { data: allIngs }, { data: statRows }, { data: priceRows }, { data: listingRows }] = await Promise.all([
     supabase.from('supplier_ingredients').select('ingredient_id, added_by, ingredient:ingredients(name_vi, inci_name)').eq('supplier_id', s.id),
     supabase.from('supplier_reviews').select('user_id, stars, body, status, updated_at, author:profiles(display_name)').eq('supplier_id', s.id).order('updated_at', { ascending: false }),
@@ -336,17 +336,19 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
         {isPartnerOwner && (
           <div className="card panel tonal">
             <h3 className="aside-title"><Icon name="verified" /> Bạn là chủ cửa hàng này</h3>
-            <p className="small">Cập nhật thông tin, bảng giá niêm yết và xem lượt bấm.</p>
+            {partner
+              ? <p className="small">Cập nhật thông tin, bảng giá niêm yết và xem lượt bấm.</p>
+              : <p className="small">Gói Pro của bạn đã hết hạn nên huy hiệu và bảng giá đang tạm ẩn. <Link href="/nang-cap#goi">Gia hạn Pro</Link> để hiện lại.</p>}
             <Link className="btn pill block" href={`/suppliers/${s.id}/quan-ly`}>Trang quản lý</Link>
           </div>
         )}
-        {isStaff && partner && !isPartnerOwner && (
+        {isStaff && s.owner_id && !isPartnerOwner && (
           <p className="small"><Link href={`/suppliers/${s.id}/quan-ly`}>Xem trang quản lý của cửa hàng</Link></p>
         )}
-        {!partner && s.status === 'visible' && (
+        {!s.owner_id && s.status === 'visible' && (
           <div className="card panel small">
             <h3 className="aside-title"><Icon name="storefront" /> Bạn là chủ cửa hàng?</h3>
-            <p className="m-0">Liên kết miễn phí để tự cập nhật thông tin, đăng bảng giá kèm link mua và xem lượt khách bấm sang. <Link href={`/suppliers/lien-ket?ch=${s.id}`}>Tìm hiểu và gửi yêu cầu</Link>.</p>
+            <p className="m-0">Thành viên gói Pro liên kết cửa hàng để tự cập nhật thông tin, đăng bảng giá kèm link mua và xem lượt khách bấm sang. <Link href={`/suppliers/lien-ket?ch=${s.id}`}>Tìm hiểu và gửi yêu cầu</Link>.</p>
           </div>
         )}
 

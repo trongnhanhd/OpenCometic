@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Icon from '@/components/Icon'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
-import { PRICE_STAT_SELECT, SUPPLIER_SELECT, cheapestCounts, host, isPartner, per100g, reviewStats, type PriceStat, type Supplier } from '@/lib/suppliers'
+import { PRICE_STAT_SELECT, SUPPLIER_SELECT, cheapestCounts, host, loadActivePartners, per100g, reviewStats, type PriceStat, type Supplier } from '@/lib/suppliers'
 import { submitSupplier } from './actions'
 import AreaPicker from '@/components/AreaPicker'
 import { REGION, loadProvinces, myArea } from '@/lib/sharing'
@@ -40,7 +40,8 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
   const rating = reviewStats((reviewRows ?? []) as { supplier_id: number; stars: number }[])
   const ingCount = new Map<number, number>()
   for (const r of carries) ingCount.set(r.supplier_id, (ingCount.get(r.supplier_id) ?? 0) + 1)
-  const [provinces, area] = await Promise.all([loadProvinces(supabase), myArea(supabase, user?.id)])
+  const [provinces, area, partners] = await Promise.all([loadProvinces(supabase), myArea(supabase, user?.id), loadActivePartners(supabase)])
+  const isPartner = (s: Supplier) => partners.has(s.id)
   const provName = new Map(provinces.map((p) => [p.code, p.name_vi]))
   const usedProv = new Set(all.map((s) => s.province).filter(Boolean) as string[])
   const tinh = sp.tinh && provName.has(sp.tinh) ? sp.tinh : ''
@@ -182,7 +183,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
             <span className="spark"><Icon name="verified" /></span>
             <div>
               <h2>Bạn là chủ cửa hàng?</h2>
-              <p className="small muted">Liên kết miễn phí, tự cập nhật bảng giá</p>
+              <p className="small muted">Dành cho gói Pro: tự cập nhật bảng giá</p>
             </div>
           </div>
           <Link className="btn secondary pill block" href="/suppliers/lien-ket">Cửa hàng liên kết</Link>

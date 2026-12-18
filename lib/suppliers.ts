@@ -101,7 +101,14 @@ export type Listing = {
 }
 export const LISTING_SELECT = 'id, supplier_id, ingredient_id, title, pack_g, price_vnd, product_url, in_stock, note, status, updated_at'
 
-export const isPartner = (s: { owner_id?: string | null } | null | undefined) => !!s?.owner_id
+/** Cửa hàng liên kết đang hoạt động (đã duyệt, có chủ, chủ còn gói Pro), theo view partner_suppliers */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export async function loadActivePartners(supabase: { from: (t: string) => any }, ids?: number[]) {
+  let q = supabase.from('partner_suppliers').select('supplier_id')
+  if (ids) q = q.in('supplier_id', ids.length ? ids : [0])
+  const { data } = await q
+  return new Set(((data ?? []) as { supplier_id: number }[]).map((r) => r.supplier_id))
+}
 export const listingVndPerG = (l: Pick<Listing, 'price_vnd' | 'pack_g'>) => l.price_vnd / Number(l.pack_g)
 
 /** Giá niêm yết chưa cập nhật quá 90 ngày thì coi là có thể đã cũ */

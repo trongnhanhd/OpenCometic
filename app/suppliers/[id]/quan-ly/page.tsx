@@ -17,7 +17,7 @@ type Click = { listing_id: number; day: string; clicks: number }
 export default async function ManageSupplierPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   if (!/^\d{1,18}$/.test(id)) notFound()
-  const { supabase, user, isStaff } = await getViewer()
+  const { supabase, user, isStaff, isPremium } = await getViewer()
   if (!user) redirect(`/login?next=/suppliers/${id}/quan-ly`)
   const { data } = await supabase.from('suppliers').select(SUPPLIER_SELECT).eq('id', id).maybeSingle()
   const s = data as Supplier | null
@@ -65,6 +65,12 @@ export default async function ManageSupplierPage({ params }: { params: Promise<{
         </header>
         <Flash />
         {!s.owner_id && <p className="status-card small"><Icon name="warning" /><span>Cửa hàng này chưa có chủ liên kết.</span></p>}
+        {isOwner && !isPremium && (
+          <p className="status-card small">
+            <Icon name="warning" />
+            <span>Gói Pro của bạn đã hết hạn: huy hiệu, bảng giá niêm yết và việc đếm lượt bấm đang tạm ẩn, bạn chưa sửa được thông tin. <Link href="/nang-cap#goi">Gia hạn Pro</Link> để hiện lại, dữ liệu vẫn được giữ.</span>
+          </p>
+        )}
 
         <dl className="hero-stats">
           <div><dt>Lượt bấm 30 ngày</dt><dd>{totalClicks}</dd></div>
@@ -155,7 +161,7 @@ export default async function ManageSupplierPage({ params }: { params: Promise<{
           <label className="field"><span>Giới thiệu</span><textarea name="description" rows={4} maxLength={1000} defaultValue={s.description ?? ''} /></label>
           <label className="small"><input type="checkbox" name="ships_nationwide" defaultChecked={s.ships_nationwide} /> Giao hàng toàn quốc</label>
           <label className="small"><input type="checkbox" name="offers_coa" defaultChecked={!!s.offers_coa} /> Cung cấp COA (phiếu kiểm nghiệm) khi khách hỏi</label>
-          <button className="btn pill" type="submit" disabled={!isOwner}>Lưu thông tin</button>
+          <button className="btn pill" type="submit" disabled={!isOwner || !isPremium}>Lưu thông tin</button>
           <p className="small muted m-0">Muốn đổi website? Báo ban quản trị qua <Link href="/reports">trang Báo cáo</Link>, vì website là căn cứ xác minh.</p>
         </form>
 

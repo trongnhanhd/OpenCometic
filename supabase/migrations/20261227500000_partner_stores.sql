@@ -1,4 +1,6 @@
 -- Cửa hàng liên kết: chủ cửa hàng trong danh bạ nhận quyền quản lý trang của mình sau khi được xác minh.
+--   * Chỉ thành viên gói Pro được liên kết cửa hàng. Hết gói Pro thì huy hiệu, bảng giá niêm yết và việc đếm lượt bấm
+--     tạm ẩn (chủ cửa hàng vẫn xem được trang quản lý); gia hạn là hiện lại, không mất dữ liệu.
 --   * supplier_claims: thành viên gửi yêu cầu liên kết cho một cửa hàng đã duyệt, kèm mã xác minh do hệ thống tạo
 --     (đặt mã lên website hoặc trang bán hàng chính thức) và cách liên hệ chỉ ban quản trị thấy. Điều hành viên duyệt
 --     hoặc từ chối (cần lý do). Mỗi cửa hàng một chủ; mỗi thành viên quản lý tối đa 3 cửa hàng.
@@ -20,6 +22,13 @@ create index suppliers_owner_idx on public.suppliers (owner_id) where owner_id i
 drop policy suppliers_read on public.suppliers;
 create policy suppliers_read on public.suppliers for select
   using (status = 'visible' or created_by = auth.uid() or owner_id = auth.uid() or public.is_staff());
+
+-- Cửa hàng liên kết đang hoạt động: đã duyệt, có chủ và chủ còn gói Pro (không lộ ngày hết hạn)
+create or replace view public.partner_suppliers with (security_invoker = false) as
+  select s.id as supplier_id, s.partner_since
+  from public.suppliers s
+  where s.status = 'visible' and s.owner_id is not null and public.user_has_pro(s.owner_id);
+grant select on public.partner_suppliers to anon, authenticated;
 
 -- Chủ cửa hàng có phải người đang đăng nhập không (dùng trong RLS và trigger)
 create or replace function public.owns_supplier(p_supplier bigint)
@@ -53,6 +62,9 @@ returns trigger language plpgsql security definer set search_path = '' as $fn$
 declare
   s public.suppliers;
 begin
+  if not public.is_premium() then
+    raise exception 'Chỉ thành viên gói Pro mới liên kết được cửa hàng';
+  end if;
   new.user_id := auth.uid();
   new.status := 'pending';
   new.review_note := null;
@@ -125,6 +137,9 @@ begin
     if s.owner_id is not null then
       raise exception 'Cửa hàng đã có chủ liên kết, hãy gỡ liên kết cũ trước';
     end if;
+    if not public.user_has_pro(c.user_id) then
+      raise exception 'Người gửi không còn gói Pro, chưa duyệt được';
+    end if;
     if (select count(*) from public.suppliers where owner_id = c.user_id) >= 3 then
       raise exception 'Thành viên này đã quản lý 3 cửa hàng';
     end if;
@@ -185,6 +200,9 @@ returns void language plpgsql security definer set search_path = '' as $fn$
 begin
   if not public.owns_supplier(p_id) then
     raise exception 'Chỉ chủ cửa hàng liên kết được sửa thông tin';
+  end if;
+  if not public.is_premium() then
+    raise exception 'Gói Pro đã hết hạn, hãy gia hạn để sửa thông tin cửa hàng';
   end if;
   if p_province is not null and not exists (select 1 from public.vn_provinces where code = p_province) then
     raise exception 'Tỉnh, thành phố không hợp lệ';
@@ -254,6 +272,9 @@ begin
     if not public.owns_supplier(new.supplier_id) then
       raise exception 'Chỉ chủ cửa hàng liên kết được đăng giá niêm yết';
     end if;
+    if not public.is_premium() then
+      raise exception 'Gói Pro đã hết hạn, hãy gia hạn để cập nhật bảng giá';
+    end if;
     if tg_op = 'INSERT' then
       new.status := 'visible';
       if (select count(*) from public.supplier_listings where supplier_id = new.supplier_id) >= 500 then
@@ -288,7 +309,8 @@ create trigger supplier_listings_after_insert after insert on public.supplier_li
 
 alter table public.supplier_listings enable row level security;
 create policy supplier_listings_read on public.supplier_listings for select
-  using ((status = 'visible' and exists (select 1 from public.suppliers s where s.id = supplier_id and s.status = 'visible' and s.owner_id is not null))
+  using ((status = 'visible' and exists (select 1 from public.suppliers s where s.id = supplier_id and s.status = 'visible'
+                                          and s.owner_id is not null and public.user_has_pro(s.owner_id)))
          or public.owns_supplier(supplier_id) or public.is_staff());
 create policy supplier_listings_insert on public.supplier_listings for insert to authenticated
   with check (public.owns_supplier(supplier_id) or public.is_staff());
@@ -350,19 +372,21 @@ revoke all on public.supplier_clicks from anon, authenticated;
 grant select on public.supplier_clicks to authenticated;
 
 -- Trả về link đích (link sản phẩm hoặc website cửa hàng) và đếm một lượt bấm. Chỉ cửa hàng đã duyệt;
--- chỉ đếm cho cửa hàng liên kết. Chủ cửa hàng và ban quản trị bấm thì không đếm.
+-- chỉ đếm cho cửa hàng liên kết đang hoạt động (chủ còn gói Pro). Chủ cửa hàng và ban quản trị bấm thì không đếm.
 create or replace function public.supplier_go(p_supplier bigint, p_listing bigint default null)
 returns text language plpgsql security definer set search_path = '' as $fn$
 declare
   s public.suppliers;
   target text;
   lid bigint := 0;
+  active boolean;
 begin
   select * into s from public.suppliers where id = p_supplier and status = 'visible';
   if s.id is null then
     return null;
   end if;
-  if p_listing is not null and s.owner_id is not null then
+  active := s.owner_id is not null and public.user_has_pro(s.owner_id);
+  if p_listing is not null and active then
     select product_url, id into target, lid from public.supplier_listings
     where id = p_listing and supplier_id = s.id and status = 'visible' and product_url is not null;
   end if;
@@ -373,7 +397,7 @@ begin
   if target is null then
     return null;
   end if;
-  if s.owner_id is not null and auth.uid() is distinct from s.owner_id and not coalesce(public.is_staff(), false) then
+  if active and auth.uid() is distinct from s.owner_id and not coalesce(public.is_staff(), false) then
     insert into public.supplier_clicks (supplier_id, listing_id, day, clicks) values (s.id, lid, current_date, 1)
     on conflict (supplier_id, listing_id, day) do update set clicks = public.supplier_clicks.clicks + 1;
   end if;

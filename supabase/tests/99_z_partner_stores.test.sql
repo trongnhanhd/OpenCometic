@@ -17,6 +17,12 @@ select (select id from public.suppliers)::text as sid \gset
 
 -- c2 (chủ thật) chưa gửi được khi cửa hàng chưa duyệt
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c2","role":"authenticated"}', false);
+select tests.throws(format($$insert into public.supplier_claims (supplier_id, proof, contact) values (%s, 'Mã đặt ở chân trang web', 'zalo 0900000000')$$, :sid), 'gói Pro', 'chưa có gói Pro thì chưa liên kết được');
+reset role;
+select set_config('request.jwt.claims', '', false);
+update public.profiles set premium_until = now() + interval '30 days' where id = '00000000-0000-0000-0000-0000000000c2';
+set role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c2","role":"authenticated"}', false);
 select tests.throws(format($$insert into public.supplier_claims (supplier_id, proof, contact) values (%s, 'Mã đặt ở chân trang web', 'zalo 0900000000')$$, :sid), 'chưa được duyệt', 'chỉ liên kết cửa hàng đã duyệt');
 
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000b1","role":"authenticated"}', false);
@@ -79,6 +85,24 @@ select tests.eq(public.supplier_go(:sid, :lid), 'https://shop-lk.vn/dau-hanh-nha
 select tests.eq(public.supplier_go(:sid, 999999), 'https://www.shop-lk.vn', 'link lạ thì về website cửa hàng');
 select tests.throws($$select * from public.supplier_clicks$$, 'permission', 'khách không đọc lượt bấm');
 select tests.throws($$select * from public.supplier_claims$$, 'permission', 'khách không đọc yêu cầu liên kết');
+select tests.eq((select count(*) from public.partner_suppliers)::int, 1, 'khách thấy cửa hàng liên kết đang hoạt động');
+
+-- Chủ hết gói Pro: tạm ẩn bảng giá, không đếm lượt bấm, không sửa được
+reset role;
+select set_config('request.jwt.claims', '', false);
+update public.profiles set premium_until = now() - interval '1 day' where id = '00000000-0000-0000-0000-0000000000c2';
+set role anon;
+select tests.eq((select count(*) from public.supplier_listings)::int, 0, 'hết Pro thì ẩn bảng giá');
+select tests.eq((select count(*) from public.partner_suppliers)::int, 0, 'hết Pro thì mất huy hiệu');
+select tests.eq(public.supplier_go(:sid, :lid), 'https://www.shop-lk.vn', 'hết Pro thì link về website');
+set role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c2","role":"authenticated"}', false);
+select tests.eq((select count(*) from public.supplier_listings)::int, 2, 'chủ vẫn thấy bảng giá của mình');
+select tests.throws($$update public.supplier_listings set price_vnd = 60000 where pack_g = 100$$, 'gói Pro', 'hết Pro thì không sửa giá');
+select tests.throws(format($$select public.update_partner_supplier(%s, 'Tên mới', null, null, true, null, null, true)$$, :sid), 'gói Pro', 'hết Pro thì không sửa thông tin');
+reset role;
+select set_config('request.jwt.claims', '', false);
+update public.profiles set premium_until = now() + interval '30 days' where id = '00000000-0000-0000-0000-0000000000c2';
 
 set role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c2","role":"authenticated"}', false);
@@ -98,6 +122,7 @@ select tests.ok((select owner_id is null and not offers_coa from public.supplier
 
 reset role;
 select set_config('request.jwt.claims', '', false);
+update public.profiles set premium_until = null where id = '00000000-0000-0000-0000-0000000000c2';
 delete from public.suppliers;
 delete from public.notifications;
 delete from public.moderation_events where entity_type = 'supplier';

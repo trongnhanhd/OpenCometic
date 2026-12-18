@@ -10,7 +10,7 @@ import { submitClaim, withdrawClaim } from '../partner-actions'
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Cửa hàng liên kết',
-  description: 'Chủ cửa hàng nguyên liệu mỹ phẩm liên kết với OpenCosmetic: quản lý trang cửa hàng, đăng bảng giá niêm yết, xem lượt khách bấm sang. Miễn phí.',
+  description: 'Chủ cửa hàng nguyên liệu mỹ phẩm có gói Pro liên kết với OpenCosmetic: quản lý trang cửa hàng, đăng bảng giá niêm yết, xem lượt khách bấm sang.',
   alternates: { canonical: '/suppliers/lien-ket' },
 }
 
@@ -19,12 +19,12 @@ type Shop = { id: number; name: string; url: string | null; owner_id: string | n
 
 export default async function PartnerProgramPage({ searchParams }: { searchParams: Promise<{ ch?: string }> }) {
   const sp = await searchParams
-  const { supabase, user } = await getViewer()
+  const { supabase, user, isPremium } = await getViewer()
   const [{ data: shopRows }, { data: claimRows }, { data: ownRows }, { count: partnerCount }] = await Promise.all([
     user ? supabase.from('suppliers').select('id, name, url, owner_id').eq('status', 'visible').is('owner_id', null).order('name').limit(500) : Promise.resolve({ data: [] }),
     user ? supabase.from('supplier_claims').select('id, supplier_id, verify_code, status, review_note, created_at, supplier:suppliers(name, url)').eq('user_id', user.id).order('created_at', { ascending: false }).limit(20) : Promise.resolve({ data: [] }),
     user ? supabase.from('suppliers').select('id, name').eq('owner_id', user.id) : Promise.resolve({ data: [] }),
-    supabase.from('suppliers').select('id', { count: 'exact', head: true }).eq('status', 'visible').not('owner_id', 'is', null),
+    supabase.from('partner_suppliers').select('supplier_id', { count: 'exact', head: true }),
   ])
   const shops = (shopRows ?? []) as Shop[]
   const claims = (claimRows ?? []) as unknown as Claim[]
@@ -39,8 +39,9 @@ export default async function PartnerProgramPage({ searchParams }: { searchParam
         <header className="page-head">
           <h1>Cửa hàng liên kết</h1>
           <p className="lead">
-            Bạn bán nguyên liệu làm mỹ phẩm? Liên kết cửa hàng của bạn trong danh bạ để tự quản lý thông tin, đăng bảng giá niêm yết
-            kèm link mua và xem có bao nhiêu người bấm sang cửa hàng. Hiện có {partnerCount ?? 0} cửa hàng liên kết.
+            Bạn bán nguyên liệu làm mỹ phẩm? Thành viên <Link href="/nang-cap#goi">gói Pro</Link> liên kết được cửa hàng của mình trong danh bạ
+            để tự quản lý thông tin, đăng bảng giá niêm yết kèm link mua và xem có bao nhiêu người bấm sang cửa hàng.
+            Hiện có {partnerCount ?? 0} cửa hàng liên kết.
           </p>
         </header>
         <Flash />
@@ -59,7 +60,8 @@ export default async function PartnerProgramPage({ searchParams }: { searchParam
         <section className="detail-section">
           <h2>Nguyên tắc</h2>
           <ul className="tight-list">
-            <li>Miễn phí. OpenCosmetic không thu phí, không nhận hoa hồng, không bán vị trí.</li>
+            <li>Dành cho thành viên gói Pro, không thu thêm phí. OpenCosmetic không nhận hoa hồng, không bán vị trí.</li>
+            <li>Gói Pro hết hạn thì huy hiệu, bảng giá và thống kê tạm ẩn; gia hạn là hiện lại, không mất dữ liệu.</li>
             <li>Liên kết không đẩy cửa hàng lên đầu: thứ tự vẫn theo khu vực, giá và đánh giá của cộng đồng.</li>
             <li>Báo giá và đánh giá của cộng đồng vẫn độc lập. Chủ cửa hàng không báo giá hay đánh giá cửa hàng mình.</li>
             <li>Giá niêm yết phải là giá thật đang bán. Ban quản trị ẩn dòng giá sai và gỡ liên kết nếu vi phạm nhiều lần.</li>
@@ -70,6 +72,7 @@ export default async function PartnerProgramPage({ searchParams }: { searchParam
         <section className="detail-section">
           <h2>Cách liên kết</h2>
           <ol className="tight-list">
+            <li>Đăng ký <Link href="/nang-cap#goi">gói Pro</Link> nếu chưa có.</li>
             <li>Tìm cửa hàng của bạn trong <Link href="/suppliers">danh bạ</Link>. Chưa có thì <Link href="/suppliers#gui">gửi cửa hàng</Link> và chờ duyệt.</li>
             <li>Gửi yêu cầu liên kết ở khung bên cạnh. Bạn nhận một <strong>mã xác minh</strong> dạng <code>oc-xxxxxxxxxx</code>.</li>
             <li>Đặt mã lên website (chân trang hoặc trang giới thiệu) hoặc đăng lên trang bán hàng chính thức, rồi ghi chỗ đặt mã vào yêu cầu.</li>
@@ -117,6 +120,11 @@ export default async function PartnerProgramPage({ searchParams }: { searchParam
           <h3 className="aside-title"><Icon name="verified" /> Gửi yêu cầu liên kết</h3>
           {!user ? (
             <p className="small m-0"><Link href="/login?next=/suppliers/lien-ket">Đăng nhập</Link> để liên kết cửa hàng của bạn.</p>
+          ) : !isPremium ? (
+            <>
+              <p className="small">Liên kết cửa hàng dành cho thành viên gói Pro.</p>
+              <Link className="btn pill block" href="/nang-cap#goi">Nâng cấp Pro</Link>
+            </>
           ) : shops.length === 0 ? (
             <p className="small m-0">Chưa có cửa hàng nào chờ liên kết. <Link href="/suppliers#gui">Gửi cửa hàng của bạn</Link> trước.</p>
           ) : (
