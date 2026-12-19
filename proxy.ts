@@ -2,8 +2,10 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { SITE_URL, SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
 import { guard } from '@/lib/bot-guard'
+import { requiresLogin } from '@/lib/login-gate'
 
 // Chặn bot cào dữ liệu, giới hạn tần suất, rồi làm mới phiên đăng nhập Supabase ở mỗi request.
+// Khách chưa đăng nhập vào trang công thức / mua nguyên liệu được đưa sang trang đăng nhập rồi quay lại đúng trang.
 export async function proxy(request: NextRequest) {
   // Bản production chỉ phục vụ ở tên miền chính (NEXT_PUBLIC_SITE_URL, ví dụ https://opencometic.com).
   // Ai vào bằng địa chỉ *.vercel.app thì chuyển hẳn (308) sang tên miền chính, giữ nguyên đường dẫn.
@@ -34,7 +36,21 @@ export async function proxy(request: NextRequest) {
       },
     },
   })
-  await supabase.auth.getUser()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  const { pathname, search } = request.nextUrl
+  if (!user && requiresLogin(pathname)) {
+    const login = request.nextUrl.clone()
+    login.pathname = '/login'
+    login.search = ''
+    login.searchParams.set('next', pathname + search)
+    const redirect = NextResponse.redirect(login)
+    // Giữ cookie phiên vừa làm mới (nếu có) khi chuyển hướng.
+    response.cookies.getAll().forEach((c) => redirect.cookies.set(c))
+    return redirect
+  }
   return response
 }
 
