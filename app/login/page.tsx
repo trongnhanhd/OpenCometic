@@ -5,6 +5,7 @@ import { setFlash } from '@/lib/flash'
 import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
 import { LogoSvg } from '@/lib/brand-icon'
+import { gateMessage } from '@/lib/login-gate'
 
 export const metadata = { title: 'Đăng nhập' }
 
@@ -23,9 +24,9 @@ async function sendLink(form: FormData) {
   })
   if (error) {
     await setFlash('err', error.message)
-    redirect('/login')
+    redirect(`/login?next=${encodeURIComponent(next)}`)
   }
-  redirect('/login?sent=1')
+  redirect(`/login?sent=1&next=${encodeURIComponent(next)}`)
 }
 
 // Nhà cung cấp đăng nhập mạng xã hội đang bật (phải bật tương ứng trong Supabase → Authentication → Providers).
@@ -62,13 +63,14 @@ async function signInWith(form: FormData) {
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; sent?: string }> }) {
   const sp = await searchParams
+  const gate = gateMessage(sp.next)
   return (
     <div className="auth-wrap">
       <div className="card auth-card">
         <div className="auth-brand">
           <span className="logo-mark big"><LogoSvg size="100%" /></span>
           <h1>Đăng nhập</h1>
-          <p className="muted">Lưu công thức, ghi nhật ký mẻ và tham gia thảo luận cùng cộng đồng.</p>
+          <p className="muted">{gate ?? 'Lưu công thức, ghi nhật ký mẻ và tham gia thảo luận cùng cộng đồng.'}</p>
         </div>
         {sp.sent && (
           <div className="auth-sent">
