@@ -241,8 +241,18 @@ Lưu ý: dữ liệu mẫu chưa qua kiểm nghiệm vi sinh hay độ ổn đ�
 
 1. Đẩy thư mục này lên một repo GitHub.
 2. Trên <https://vercel.com>: **Add New → Project**, chọn repo. Vercel tự nhận Next.js.
-3. Thêm biến môi trường: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, và `NEXT_PUBLIC_SITE_URL` (ví dụ `https://opencosmetic.vercel.app`).
+3. Thêm biến môi trường: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, và `NEXT_PUBLIC_SITE_URL` (bản chính thức: `https://opencometic.com`).
 4. Bấm **Deploy**. Sau đó quay lại Supabase cập nhật **Site URL** và **Redirect URLs** theo tên miền mới.
+
+### Tên miền riêng (opencometic.com)
+
+1. Vercel → Project → **Settings → Domains**: thêm `opencometic.com` và `www.opencometic.com`, chọn chuyển `www` về `opencometic.com`.
+2. Ở nơi quản lý DNS của tên miền, tạo đúng các bản ghi Vercel hiển thị (thường là bản ghi `A` cho `@` và `CNAME` cho `www` trỏ về Vercel). Vercel tự cấp chứng chỉ HTTPS khi DNS đã trỏ đúng.
+3. Vercel → **Settings → Environment Variables**: đặt `NEXT_PUBLIC_SITE_URL=https://opencometic.com` cho Production rồi **Redeploy** (biến `NEXT_PUBLIC_*` được gắn lúc build).
+4. Supabase → **Authentication → URL Configuration**: Site URL `https://opencometic.com`, thêm Redirect URL `https://opencometic.com/auth/callback`.
+5. Nếu bật Google/Facebook: thêm `https://opencometic.com` vào Authorized JavaScript origins (Google) và App Domains (Facebook). Callback vẫn là địa chỉ `supabase.co`, không đổi.
+
+Khi `NEXT_PUBLIC_SITE_URL` là tên miền riêng, bản production tự chuyển (308) mọi truy cập vào địa chỉ `*.vercel.app` sang tên miền đó, giữ nguyên đường dẫn.
 
 Gói Free của Supabase tạm dừng project sau khoảng một tuần không có truy cập; vào dashboard để bật lại, hoặc nâng gói khi có người dùng thường xuyên.
 

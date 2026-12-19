@@ -1,10 +1,15 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
-import { SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
+import { SITE_URL, SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
 import { guard } from '@/lib/bot-guard'
 
 // Chặn bot cào dữ liệu, giới hạn tần suất, rồi làm mới phiên đăng nhập Supabase ở mỗi request.
 export async function proxy(request: NextRequest) {
+  // Bản production chỉ phục vụ ở tên miền chính (NEXT_PUBLIC_SITE_URL, ví dụ https://opencometic.com).
+  // Ai vào bằng địa chỉ *.vercel.app thì chuyển hẳn (308) sang tên miền chính, giữ nguyên đường dẫn.
+  const canonical = canonicalRedirect(request)
+  if (canonical) return canonical
+
   // Chặn bot cào dữ liệu và giới hạn tần suất trước khi làm việc khác
   const g = guard(request.nextUrl.pathname, request.method, request.headers)
   if (!g.ok) {
@@ -31,6 +36,23 @@ export async function proxy(request: NextRequest) {
   })
   await supabase.auth.getUser()
   return response
+}
+
+const CANONICAL_HOST = (() => {
+  try {
+    const u = new URL(SITE_URL)
+    return u.protocol === 'https:' && !u.hostname.endsWith('.vercel.app') ? u.host : null
+  } catch {
+    return null
+  }
+})()
+
+function canonicalRedirect(request: NextRequest) {
+  if (process.env.VERCEL_ENV !== 'production' || !CANONICAL_HOST) return null
+  const host = (request.headers.get('host') ?? '').toLowerCase()
+  if (!host.endsWith('.vercel.app')) return null
+  const target = new URL(request.nextUrl.pathname + request.nextUrl.search, `https://${CANONICAL_HOST}`)
+  return NextResponse.redirect(target, 308)
 }
 
 export const config = {
