@@ -3,7 +3,8 @@ import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
 import { PREMIUM_LICENSE_NAME, formatVnd } from '@/lib/labels'
-import { PAYMENT, paymentConfigured, vietQrUrl } from '@/lib/payment'
+import { PAYMENT, autoConfirm, paymentConfigured, transferMemo, vietQrUrl } from '@/lib/payment'
+import PaymentWatcher from '@/components/PaymentWatcher'
 import { cancelPremiumOrder, subscribePremium } from './actions'
 import PlanTable from '@/components/PlanTable'
 import { PLAN_HIGHLIGHTS } from '@/lib/features'
@@ -126,7 +127,9 @@ export default async function UpgradePage() {
           </div>
         </div>
         <p className="small muted">
-          Thanh toán bằng chuyển khoản ngân hàng; ban quản trị xác nhận khi nhận được tiền (thường trong một ngày làm việc).
+          {autoConfirm()
+            ? 'Thanh toán bằng chuyển khoản ngân hàng qua mã QR; gói Pro tự kích hoạt khi tiền về.'
+            : 'Thanh toán bằng chuyển khoản ngân hàng; ban quản trị xác nhận khi nhận được tiền (thường trong một ngày làm việc).'}
           Công thức Pro dùng theo điều khoản “{PREMIUM_LICENSE_NAME}”: tự làm cho bản thân, không chia sẻ lại công thức.
         </p>
       </section>
@@ -140,6 +143,7 @@ export default async function UpgradePage() {
       {user && orderList.length > 0 && (
         <section id="don" className="premium-section">
           <div className="section-head"><h2>Đơn đăng ký của bạn</h2><span className="count-pill">{orderList.length}</span></div>
+          {pending.length > 0 && autoConfirm() && <PaymentWatcher />}
           {pending.map((o) => (
             <div key={o.id} className="card pay-card">
               {paymentConfigured() && (
@@ -153,12 +157,15 @@ export default async function UpgradePage() {
                   <dl className="kv pay-kv">
                     <dt>Số tài khoản</dt><dd><strong>{PAYMENT.accountNo}</strong>{PAYMENT.accountName && <> ({PAYMENT.accountName})</>}</dd>
                     <dt>Số tiền</dt><dd><strong>{formatVnd(o.price_vnd)}</strong></dd>
-                    <dt>Nội dung</dt><dd><code>{o.payment_code}</code></dd>
+                    <dt>Nội dung</dt><dd><code>{transferMemo(o.payment_code)}</code></dd>
                   </dl>
                 ) : (
                   <p className="small">Ban quản trị sẽ gửi thông tin chuyển khoản. Khi chuyển, ghi nội dung <code>{o.payment_code}</code>.</p>
                 )}
-                <p className="small muted">Quét mã bằng ứng dụng ngân hàng, hoặc chuyển tay với đúng số tiền và nội dung trên.</p>
+                <p className="small muted">
+                  Quét mã bằng ứng dụng ngân hàng, hoặc chuyển tay với đúng số tiền và nội dung trên.
+                  {autoConfirm() && ' Gói Pro tự kích hoạt trong khoảng một phút sau khi tiền về, trang này tự cập nhật.'}
+                </p>
                 <form action={cancelPremiumOrder}>
                   <input type="hidden" name="id" value={o.id} />
                   <button className="btn secondary pill small-btn danger-btn" type="submit">Huỷ đơn này</button>

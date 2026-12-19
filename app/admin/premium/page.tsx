@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import { formatVnd, isFuture } from '@/lib/labels'
-import { paymentConfigured } from '@/lib/payment'
+import { autoConfirm, paymentConfigured } from '@/lib/payment'
 import { savePlan, updatePremiumOrder } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -14,6 +14,11 @@ type Order = {
 }
 type Plan = { id: string; name_vi: string; months: number; price_vnd: number; active: boolean }
 type Member = { id: string; display_name: string; premium_until: string }
+type BankTx = {
+  id: number; gateway: string | null; transaction_at: string | null; amount_vnd: number; content: string | null
+  payment_code: string | null; result: string; note: string | null; premium_order_id: string | null; custom_request_id: string | null
+}
+const TX_RESULT: Record<string, string> = { applied: 'Đã tự xác nhận', partial: 'Chưa đủ tiền', review: 'Cần xem' }
 
 function OrderAction({ id, action, text, secondary }: { id: string; action: string; text: string; secondary?: boolean }) {
   return (
@@ -30,14 +35,18 @@ export default async function AdminPremium() {
   if (!user) redirect('/login?next=/admin/premium')
   if (!isStaff) return <p className="error">Trang này chỉ dành cho điều hành viên và quản trị viên.</p>
 
-  const [{ data: pending }, { data: recent }, { data: plans }, { data: members }] = await Promise.all([
+  const [{ data: pending }, { data: recent }, { data: plans }, { data: members }, { data: txs }] = await Promise.all([
     supabase.from('premium_orders').select('*, member:profiles!premium_orders_member_id_fkey(display_name)')
       .eq('status', 'pending').order('created_at'),
     supabase.from('premium_orders').select('*, member:profiles!premium_orders_member_id_fkey(display_name)')
       .neq('status', 'pending').order('created_at', { ascending: false }).limit(20),
     supabase.from('premium_plans').select('id, name_vi, months, price_vnd, active').order('position'),
     supabase.rpc('premium_members'),
+    supabase.from('bank_transactions')
+      .select('id, gateway, transaction_at, amount_vnd, content, payment_code, result, note, premium_order_id, custom_request_id')
+      .order('created_at', { ascending: false }).limit(30),
   ])
+  const txList = (txs ?? []) as BankTx[]
   const pendingList = (pending ?? []) as unknown as Order[]
   const recentList = (recent ?? []) as unknown as Order[]
   const planList = (plans ?? []) as Plan[]
@@ -80,6 +89,28 @@ export default async function AdminPremium() {
         </table>
       )}
       <p className="muted small">Chỉ bấm “Đã nhận tiền” sau khi thấy giao dịch có đúng số tiền và nội dung chuyển khoản trong tài khoản ngân hàng.</p>
+
+      <h2 id="giao-dich">Giao dịch SePay gần đây</h2>
+      {!autoConfirm() && (
+        <p className="muted small">Chưa bật SePay (NEXT_PUBLIC_SEPAY_ENABLED=1). Khi bật, mỗi khoản tiền vào được ghi ở đây và đơn đủ tiền tự xác nhận.</p>
+      )}
+      {txList.length === 0 ? <p className="muted">Chưa có giao dịch nào.</p> : (
+        <table className="small">
+          <thead><tr><th>Thời gian</th><th>Ngân hàng</th><th className="num">Số tiền</th><th>Nội dung</th><th>Mã đơn</th><th>Kết quả</th></tr></thead>
+          <tbody>
+            {txList.map((t) => (
+              <tr key={t.id}>
+                <td>{t.transaction_at ? new Date(t.transaction_at).toLocaleString('vi-VN') : '–'}</td>
+                <td>{t.gateway ?? '–'}</td>
+                <td className="num">{formatVnd(t.amount_vnd)}</td>
+                <td>{t.content}</td>
+                <td>{t.custom_request_id ? <a href={`/exclusive/${t.custom_request_id}`}>{t.payment_code}</a> : t.payment_code ?? '–'}</td>
+                <td><span className={`chip${t.result === 'applied' ? ' mint' : t.result === 'review' ? ' danger' : ''}`}>{TX_RESULT[t.result] ?? t.result}</span>{t.note && <div className="muted">{t.note}</div>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
 
       <h2>Thành viên Pro ({memberList.filter((m) => isFuture(m.premium_until)).length} còn hạn)</h2>
       {memberList.length === 0 ? <p className="muted">Chưa có thành viên Pro.</p> : (
