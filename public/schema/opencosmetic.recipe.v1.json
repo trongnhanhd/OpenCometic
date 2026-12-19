@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://open-cometic-7xeg.vercel.app/schema/opencosmetic.recipe.v1.json",
+  "$id": "https://opencometic.com/schema/opencosmetic.recipe.v1.json",
   "title": "OpenCosmetic recipe export, format_version 1",
   "description": "Một công thức như /api/recipes/{slug} trả về, và mỗi phần tử trong mảng recipes của /api/export.",
   "type": "object",
