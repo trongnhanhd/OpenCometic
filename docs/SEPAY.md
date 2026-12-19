@@ -29,6 +29,8 @@ Không bật SePay thì mọi thứ chạy như cũ: ban quản trị bấm "Đ�
    - Kiểu chứng thực: *API Key*, dán khoá ở bước 3
    - Content type: `application/json`, bỏ qua nếu nội dung không có mã thanh toán: *Không* (để admin thấy cả giao dịch lạ)
 6. **Vercel → Environment Variables (Production)**: đặt `NEXT_PUBLIC_SEPAY_ENABLED=1`, rồi deploy lại.
+   Khi bật, mã QR trên trang thanh toán được tạo bằng trình tạo QR của SePay (`vietqr.app/img`) với số tiền và nội dung có sẵn.
+   `NEXT_PUBLIC_PAYMENT_BANK_ID` nên là mã BIN của ngân hàng (VietinBank: `970415`) để dùng được với cả hai trình tạo QR.
    Nếu ngân hàng bắt buộc tiền tố nội dung (VietinBank cá nhân / hộ kinh doanh: `SEVQR`), đặt thêm
    `NEXT_PUBLIC_PAYMENT_MEMO_PREFIX=SEVQR`.
 7. **Thử**: tạo một đơn gói Pro, chuyển đúng số tiền và nội dung, hoặc dùng "Gửi thử webhook" của SePay với nội dung
