@@ -22,6 +22,9 @@ const OPEN_DATA = /^\/(api\/export|api\/recipes\/|schema\/)/
 /** Bot nào cũng phải đọc được robots.txt để biết mình bị cấm */
 const ALWAYS = /^\/(robots\.txt|manifest\.webmanifest)$/
 
+/** Webhook của cổng thanh toán: máy chủ SePay gọi bằng thư viện HTTP, có khoá API riêng */
+const WEBHOOKS = /^\/api\/sepay\/webhook$/
+
 /** Số yêu cầu tối đa mỗi phút cho một IP */
 // Trang để rộng vì nhiều người có thể dùng chung một IP (mạng di động, văn phòng)
 const LIMITS = { page: 240, data: 20 } as const
@@ -53,7 +56,7 @@ export type GuardResult = { ok: true } | { ok: false; status: 403 | 429; message
  * nên bật thêm luật giới hạn tần suất của tường lửa Vercel cho chắc.
  */
 export function guard(pathname: string, method: string, headers: Headers, now = Date.now()): GuardResult {
-  if (ALWAYS.test(pathname)) return { ok: true }
+  if (ALWAYS.test(pathname) || WEBHOOKS.test(pathname)) return { ok: true }
   const ua = headers.get('user-agent') ?? ''
   const isData = OPEN_DATA.test(pathname)
   if (!isData && (!ua.trim() || BLOCKED_UA.test(ua))) {

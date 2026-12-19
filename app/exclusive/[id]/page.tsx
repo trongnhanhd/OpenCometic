@@ -5,7 +5,8 @@ import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
 import RequestProfile, { type CustomRequest } from '@/components/RequestProfile'
 import { REQUEST_STATUS, REQUEST_TYPE, SHIPS, formatVnd, label } from '@/lib/labels'
-import { PAYMENT, paymentConfigured, vietQrUrl } from '@/lib/payment'
+import { PAYMENT, autoConfirm, paymentConfigured, transferMemo, vietQrUrl } from '@/lib/payment'
+import PaymentWatcher from '@/components/PaymentWatcher'
 import { cancelRequest, updateShipping } from '../actions'
 
 export const dynamic = 'force-dynamic'
@@ -70,12 +71,19 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
                   <dl className="kv pay-kv">
                     <dt>Số tài khoản</dt><dd><strong>{PAYMENT.accountNo}</strong>{PAYMENT.accountName && <> ({PAYMENT.accountName})</>}</dd>
                     <dt>Số tiền</dt><dd><strong>{formatVnd(q.price_vnd)}</strong></dd>
-                    <dt>Nội dung</dt><dd><code>{q.payment_code}</code></dd>
+                    <dt>Nội dung</dt><dd><code>{transferMemo(q.payment_code)}</code></dd>
                   </dl>
                 ) : (
                   <p className="small">Ban quản trị sẽ gửi thông tin chuyển khoản. Khi chuyển, ghi nội dung <code>{q.payment_code}</code>.</p>
                 )}
-                <p className="small muted">Sau khi nhận được tiền, ban quản trị xác nhận và bắt đầu thiết kế. Việc này có thể mất đến một ngày làm việc.</p>
+                {autoConfirm() ? (
+                  <>
+                    <PaymentWatcher />
+                    <p className="small muted">Thanh toán được xác nhận tự động trong khoảng một phút sau khi tiền về; trang này tự cập nhật.</p>
+                  </>
+                ) : (
+                  <p className="small muted">Sau khi nhận được tiền, ban quản trị xác nhận và bắt đầu thiết kế. Việc này có thể mất đến một ngày làm việc.</p>
+                )}
               </div>
             </div>
           )}
