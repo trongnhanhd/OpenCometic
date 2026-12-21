@@ -1,11 +1,11 @@
 import Link from 'next/link'
 import { getViewer } from '@/lib/supabase/server'
-import { plainPattern } from '@/lib/search'
+import { readLibrary } from '@/lib/library-load'
 import Icon, { type IconName } from '@/components/Icon'
 import AutoSubmitSelect from '@/components/AutoSubmitSelect'
 import DevFlow from '@/components/DevFlow'
 import { PRICE_STAT_SELECT, cheapestByIngredient, per100g, type PriceStat } from '@/lib/suppliers'
-import { ING_FUNCTION, ING_PHASE, avg, doseRange, fnLabel, type LibraryIngredient, type ReviewStats } from '@/lib/ingredients'
+import { ING_FUNCTION, ING_PHASE, avg, doseRange, fnLabel, type ReviewStats } from '@/lib/ingredients'
 import { togglePantryItem } from '@/app/my/pantry/actions'
 import Flash from '@/components/Flash'
 import { TRAY_MAX, draftFromTray, labParam, parseTray, toggleTray, trayString } from '@/lib/tray'
@@ -44,29 +44,8 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
   const tray = parseTray(sp.tray)
   const trayQ = trayString(tray)
 
-  // PostgREST trả tối đa 1000 dòng mỗi lần, nên đọc theo từng khúc để không mất nguyên liệu
-  const readAll = async () => {
-    const rows: LibraryIngredient[] = []
-    for (let from = 0; ; from += 1000) {
-      let query = supabase
-        .from('ingredients')
-        .select('id, name_vi, name_en, inci_name, functions, phase_hint, typical_use_min, typical_use_max, allergens, is_vegan')
-        .eq('status', 'approved')
-        .order('name_vi')
-        .order('id')
-      if (q) query = query.ilike('search_plain', plainPattern(q))
-      if (fn) query = query.contains('functions', [fn])
-      if (ban) query = query.eq('typical_use_max', 0)
-      else if (!q) query = query.or('typical_use_max.is.null,typical_use_max.gt.0')
-      const { data, error } = await query.range(from, from + 999)
-      if (error) return { data: rows, error }
-      rows.push(...((data ?? []) as LibraryIngredient[]))
-      if ((data ?? []).length < 1000) return { data: rows, error: null }
-    }
-  }
-
   const [{ data, error }, { count: bannedCount }, { data: statData }, { data: priceData }, { data: sellerData }, { data: pantryData }, { data: srcData }, { data: trayData }] = await Promise.all([
-    readAll(),
+    readLibrary({ q, fn, ban }),
     supabase.from('ingredients').select('id', { count: 'exact', head: true }).eq('status', 'approved').eq('typical_use_max', 0),
     supabase.from('ingredient_review_stats').select('ingredient_id, review_count, avg_stars'),
     supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT),

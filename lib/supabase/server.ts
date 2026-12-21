@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
+import { cache } from 'react'
 import { isFuture } from '../labels'
 import { SUPABASE_KEY, SUPABASE_URL, assertEnv } from './env'
 
@@ -31,8 +32,11 @@ export function createPublicClient() {
 
 export type Profile = { id: string; display_name: string; role: 'member' | 'moderator' | 'admin'; expert_title: string | null }
 
-/** Người dùng hiện tại và hồ sơ (null nếu chưa đăng nhập). */
-export async function getViewer() {
+/**
+ * Người dùng hiện tại và hồ sơ (null nếu chưa đăng nhập).
+ * Dùng chung kết quả trong một lần dựng trang: menu, metadata và trang chỉ hỏi máy chủ một lần.
+ */
+export const getViewer = cache(async () => {
   const supabase = await createClient()
   const { data } = await supabase.auth.getUser()
   const user = data.user
@@ -53,4 +57,4 @@ export async function getViewer() {
     /** Ban quản trị hoặc gói Pro còn hạn: xem đủ nội dung công thức Pro */
     isPremium: isStaff || isFuture(until as string | null),
   }
-}
+})
