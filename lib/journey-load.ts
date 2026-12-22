@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { nextDossierItem, savedJourney, type Journey, type SavedMake } from './journey'
+import { pendingReminders, vnToday, type Reminders } from './reminders'
 import { missingLabel, progress } from './pif'
 import { DOSSIER_SELECT, loadReadiness, normSnapshot, type DossierRow } from './pif-load'
 import { daysSince, dueDays, nextDay, type SampleCode } from './stability'
@@ -15,7 +16,7 @@ async function scoreDossier(supabase: SupabaseClient, id: string) {
   const { rules } = await loadReadiness(supabase, snap, d)
   const onlyNumber = missingLabel(snap, d).join() === 'notification_no'
   const p = progress(rules)
-  return { ok: p.ok, total: p.total, next: nextDossierItem(rules, onlyNumber), onlyNumber }
+  return { ok: p.ok, total: p.total, next: nextDossierItem(rules, onlyNumber, pendingReminders(d.reminders, vnToday()).map((x) => x.no)), onlyNumber }
 }
 
 /** Bản đồ của các công thức do người dùng này soạn, theo mã công thức. Lỗi kiểm tra tự động và mục hồ sơ còn thiếu chỉ tính khi xem một công thức (withChecks). */
@@ -25,7 +26,7 @@ export async function loadJourneys(supabase: SupabaseClient, userId: string, rec
   const ids = recipes.map((r) => r.id)
   const [{ data: makeRows }, { data: dossiers }] = await Promise.all([
     supabase.from('recipe_makes').select('id, recipe_id, made_on').eq('user_id', userId).in('recipe_id', ids).order('made_on', { ascending: false }).limit(200),
-    supabase.from('pif_dossiers').select('id, recipe_id, status').eq('owner_id', userId).in('recipe_id', ids).neq('status', 'archived').order('updated_at', { ascending: false }),
+    supabase.from('pif_dossiers').select('id, recipe_id, status, reminders').eq('owner_id', userId).in('recipe_id', ids).neq('status', 'archived').order('updated_at', { ascending: false }),
   ])
   const makes = (makeRows ?? []) as { id: number; recipe_id: string; made_on: string }[]
   const makeIds = makes.map((m) => m.id)
@@ -52,7 +53,7 @@ export async function loadJourneys(supabase: SupabaseClient, userId: string, rec
   }
   await Promise.all(recipes.map(async (r) => {
     const { data: checks } = withChecks && r.status === 'draft' ? await supabase.rpc('validate_recipe', { p_recipe_id: r.id }) : { data: null }
-    const dossier = ((dossiers ?? []) as { id: string; recipe_id: string; status: string }[]).find((d) => d.recipe_id === r.id) ?? null
+    const dossier = ((dossiers ?? []) as { id: string; recipe_id: string; status: string; reminders: Reminders | null }[]).find((d) => d.recipe_id === r.id) ?? null
     const score = withChecks && dossier && dossier.status !== 'ready' ? await scoreDossier(supabase, dossier.id) : null
     const j = savedJourney({
       slug: r.slug,

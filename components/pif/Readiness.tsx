@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
+import Icon from '@/components/Icon'
 import { PART_VI, STATUS_VI, progress, type Rule, type Status } from '@/lib/pif'
 
 const CLS: Record<Status, string> = { ok: 'pass', missing: 'warn', fail: 'fail' }
@@ -40,7 +41,7 @@ export function PifProgress({ rules }: { rules: Rule[] }) {
  * Danh mục kiểm tra mức sẵn sàng: không đạt trước, rồi thiếu, rồi đạt.
  * panel: bảng bổ sung của từng mục chưa đạt, bấm cả dòng để mở. action: nút dưới dòng khi chưa có hồ sơ để điền.
  */
-export function PifChecklist({ rules, panel, action }: { rules: Rule[]; panel?: (r: Rule) => ReactNode; action?: (r: Rule) => ReactNode }) {
+export function PifChecklist({ rules, panel, action, booked }: { rules: Rule[]; /** nhãn ngày hẹn của mục, ví dụ "Hẹn 5/1" */ booked?: (r: Rule) => string | undefined; panel?: (r: Rule) => ReactNode; action?: (r: Rule) => ReactNode }) {
   return (
     <ul className="pif-rules">
       {sortRules(rules).map((r) => {
@@ -49,6 +50,7 @@ export function PifChecklist({ rules, panel, action }: { rules: Rule[]; panel?: 
         const text = (
           <>
             <strong>{r.title}</strong> <span className="muted small">· Phần {r.part}</span>
+            {open && booked?.(r) && <> <span className="chip"><Icon name="history" /> {booked(r)}</span></>}
             <span className="small block">{r.detail}</span>
           </>
         )

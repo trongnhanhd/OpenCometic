@@ -1,10 +1,11 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { CLAIM_RULE_SELECT, checkClaims, type ClaimHit, type ClaimRule } from './claims'
 import { conclude, daysSince, type SampleCode, type StabSample, type Texture } from './stability'
+import type { Reminders } from './reminders'
 import { readiness, type Dossier, type Limit, type PifTest, type Snapshot, type TestKind } from './pif'
 
 export const DOSSIER_SELECT =
-  'id, recipe_id, recipe_version, snapshot, brand, product_name, net_content, batch_code_rule, shelf_life_months, notification_no, benefits_vi, usage_vi, sensitive_use, claim_text, claim_evidence, responsible, manufacturer, gmp_path, stability_make_id, safety_report_path, assessor_name, assessor_cv_path, safety_signed_on, efficacy_path, template_ref, status, created_at, updated_at'
+  'id, recipe_id, recipe_version, snapshot, brand, product_name, net_content, batch_code_rule, shelf_life_months, notification_no, benefits_vi, usage_vi, sensitive_use, claim_text, claim_evidence, responsible, manufacturer, gmp_path, stability_make_id, safety_report_path, assessor_name, assessor_cv_path, safety_signed_on, efficacy_path, template_ref, reminders, status, created_at, updated_at'
 
 export type DossierRow = Dossier & {
   id: string
@@ -15,6 +16,8 @@ export type DossierRow = Dossier & {
   claim_text: string | null
   efficacy_path: string | null
   template_ref: string
+  /** ngày hẹn làm tiếp của từng mục */
+  reminders: Reminders | null
   status: 'draft' | 'ready' | 'archived'
   created_at: string
   updated_at: string

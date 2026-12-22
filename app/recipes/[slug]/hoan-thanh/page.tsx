@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import Icon, { type IconName } from '@/components/Icon'
+import DateList from '@/components/journey/DateList'
 import RecipeJourney, { NextCard } from '@/components/journey/RecipeJourney'
 import { STOPS } from '@/lib/journey'
 import { loadJourneys } from '@/lib/journey-load'
@@ -23,7 +24,8 @@ export default async function FinishPage({ params }: { params: Promise<{ slug: s
 
   const base = `/recipes/${r.slug}`
   const made = journey.stops.find((s) => s.key === 'make')!.done
-  const waits = journey.stops.flatMap((s) => (s.wait ? [s.key === 'review' ? 'điều hành viên duyệt công thức' : s.wait.replace('Kiểm tra', 'kiểm tra mẻ ngày')] : []))
+  const waits = journey.stops.flatMap((s) => (s.wait ? [s.key === 'review' ? 'điều hành viên duyệt công thức' : s.key === 'dossier' ? 'các mục hồ sơ đã hẹn' : s.wait.replace('Kiểm tra', 'kiểm tra mẻ ngày')] : []))
+  const dates = journey.dates ?? []
   const head = journey.finished && waits.length
     ? { title: 'Phần của bạn đã xong', text: `Hồ sơ sẵn sàng. Còn lại: ${waits.join(', ')}.` }
     : journey.finished
@@ -50,6 +52,14 @@ export default async function FinishPage({ params }: { params: Promise<{ slug: s
         <p className="lead">{r.title_vi}. {head.text}</p>
       </header>
       {!journey.finished && <NextCard journey={{ ...journey, alt: undefined }} />}
+
+      {dates.length > 0 && (
+        <>
+          <h2 id="lich-hen">Lịch hẹn</h2>
+          <DateList dates={dates} />
+          <p className="small muted">Tới ngày, trang báo ở chuông thông báo khi bạn mở trang.</p>
+        </>
+      )}
 
       <h2>Dùng kết quả</h2>
       <div className="tile-grid">

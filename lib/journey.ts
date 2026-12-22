@@ -2,6 +2,7 @@
  * Bản đồ tạo công thức: 9 chặng từ yêu cầu tới hồ sơ, và một việc nên làm tiếp theo ở mỗi thời điểm.
  * Hàm thuần, dùng ở trình soạn (theo nội dung đang gõ) và ở các trang sau khi lưu; kiểm thử ở scripts/check-journey.mts.
  */
+import { pendingReminders, shortDay, vnToday, type Reminders } from './reminders.ts'
 import { CHECK_WEEKS, dueWeeks } from './batches.ts'
 import { fnLabel } from './ingredients.ts'
 
@@ -39,7 +40,9 @@ export type Task = {
   href?: string
 }
 export type Stop = { key: StopKey; done: boolean; now: boolean; /** số việc bắt buộc còn lại */ left: number; /** đang chờ (người duyệt, ngày kiểm tra), không chặn chặng sau: chữ hiện dưới tên chặng */ wait?: string; href?: string }
-export type Journey = { stops: Stop[]; /** đã đi hết: hồ sơ sẵn sàng */ finished?: boolean; task: Task; alt?: { text: string; href: string } }
+/** Một ngày hẹn sắp tới: kiểm tra mẻ hoặc bổ sung mục hồ sơ */
+export type Appointment = { day: string; text: string; href: string }
+export type Journey = { /** lịch hẹn sắp tới, gần trước */ dates?: Appointment[]; stops: Stop[]; /** đã đi hết: hồ sơ sẵn sàng */ finished?: boolean; task: Task; alt?: { text: string; href: string } }
 
 export type EditorState = {
   step: number
@@ -142,7 +145,7 @@ export type SavedState = {
   errors: number | null
   makes: SavedMake[]
   /** next: mục nên bổ sung trước; null khi mọi mục đạt; bỏ trống khi chưa chấm hồ sơ */
-  dossier: { id: string; status: string; ok?: number; total?: number; next?: number | null; /** nhãn chỉ còn thiếu số tiếp nhận, thứ có sau khi công bố */ onlyNumber?: boolean } | null
+  dossier: { id: string; status: string; ok?: number; total?: number; next?: number | null; /** nhãn chỉ còn thiếu số tiếp nhận, thứ có sau khi công bố */ onlyNumber?: boolean; reminders?: Reminders | null } | null
 }
 
 /** Thứ tự bổ sung hồ sơ: mục tự điền được trước, giấy tờ xin nơi bán, phiếu kiểm nghiệm, sau cùng là đánh giá an toàn (cần đủ các mục kia) */
@@ -160,9 +163,9 @@ const DOSSIER_TASK: Record<number, { text: string; why: string }> = {
   10: { text: 'sửa lời quảng cáo', why: 'Mỗi công dụng cần căn cứ, không dùng lời của thuốc.' },
 }
 /** onlyNumber: nhãn chỉ còn thiếu số tiếp nhận phiếu công bố, thứ có sau khi nộp, nên để mục 8 sau cùng cho khỏi kẹt */
-export function nextDossierItem(rules: { no: number; status: string }[], onlyNumber = false): number | null {
+export function nextDossierItem(rules: { no: number; status: string }[], onlyNumber = false, /** mục đã hẹn ngày sau */ later: number[] = []): number | null {
   const order = onlyNumber ? [...DOSSIER_ORDER.filter((no) => no !== 8), 8] : DOSSIER_ORDER
-  return order.find((no) => rules.some((r) => r.no === no && r.status !== 'ok')) ?? null
+  return order.find((no) => rules.some((r) => r.no === no && r.status !== 'ok' && !later.includes(no))) ?? null
 }
 const NUMBER_TASK = { text: 'điền số tiếp nhận công bố', why: 'Mục cuối: nộp phiếu công bố, được cấp số thì điền vào.' }
 
@@ -188,6 +191,10 @@ export function savedJourney(r: SavedState, today = new Date()): Journey | null 
   const nextDay = makes.length && !due ? nextCheckDay(makes) : null
   const finish = `${base}/hoan-thanh`
   const finished = !!makes.length && !due && r.dossier?.status === 'ready' && !editable
+  const day = vnToday(today)
+  const booked = r.dossier && r.dossier.status !== 'ready' ? pendingReminders(r.dossier.reminders, day) : []
+  // Mọi mục chưa đạt của hồ sơ đều đã hẹn ngày sau
+  const allLater = r.dossier?.next === null && booked.length > 0 && r.dossier.ok !== r.dossier.total
   const watched = makes.some((m) => m.weeks.some((w) => w >= 4) || m.stabDay >= 28)
 
   let task: Task
@@ -213,9 +220,12 @@ export function savedJourney(r: SavedState, today = new Date()): Journey | null 
   } else if (r.dossier) {
     // Mẻ còn đang theo dõi cũng không phải đợi: làm hồ sơ song song
     const { ok, total, next, onlyNumber } = r.dossier
+    const came = next && r.dossier.reminders?.[next] ? 'Đến hẹn: ' : `Hồ sơ ${ok}/${total}: `
     const item = next === 8 && onlyNumber ? NUMBER_TASK : next ? DOSSIER_TASK[next] : undefined
-    task = item
-      ? { stop: 'dossier', text: `Hồ sơ ${ok}/${total}: ${item.text}`, why: item.why, cta: 'Bổ sung', href: `/my/pif/${r.dossier.id}#muc-${next}` }
+    task = allLater
+      ? { stop: 'dossier', text: `Đã hẹn các mục còn lại, gần nhất ${shortDay(booked[0].day)}`, why: 'Tới ngày trang báo ở chuông thông báo. Phần làm được ngay bạn đã làm hết.', cta: 'Xem lịch hẹn', href: `${finish}#lich-hen` }
+      : item
+      ? { stop: 'dossier', text: `${came}${item.text}`, why: item.why, cta: 'Bổ sung', href: `/my/pif/${r.dossier.id}#muc-${next}` }
       : next === null
         ? { stop: 'dossier', text: 'Hồ sơ đủ mục, đánh dấu sẵn sàng', why: 'Bước cuối cùng của bản đồ.', cta: 'Đến nút đánh dấu', href: `/my/pif/${r.dossier.id}#danh-dau` }
         : { stop: 'dossier', text: 'Điền tiếp hồ sơ sản phẩm', why: 'Trang chỉ ra từng mục còn thiếu.', cta: 'Mở hồ sơ', href: pif }
@@ -232,23 +242,29 @@ export function savedJourney(r: SavedState, today = new Date()): Journey | null 
     watch: { done: watched, href: makes.length ? `/my/batches/${makes[0].id}` : undefined },
     dossier: { done: r.dossier?.status === 'ready', href: pif },
   }
-  const dm = (d: string) => `${Number(d.slice(8))}/${Number(d.slice(5, 7))}`
   const wait: Partial<Record<StopKey, string>> = {
     review: r.status === 'pending_review' ? 'Đang chờ duyệt' : undefined,
-    watch: !watched && nextDay ? `Kiểm tra ${dm(nextDay)}` : undefined,
+    watch: !watched && nextDay ? `Kiểm tra ${shortDay(nextDay)}` : undefined,
+    dossier: booked.length ? `Hẹn ${shortDay(booked[0].day)}` : undefined,
   }
+  const idle = task.stop === 'dossier' && allLater
+  const dates: Appointment[] = [
+    ...(nextDay && nextDay > day ? [{ day: nextDay, text: 'Kiểm tra mẻ thử', href: `/my/batches/${makes[0].id}` }] : []),
+    ...booked.map((b) => ({ day: b.day, text: b.no === 8 && r.dossier!.onlyNumber ? 'Điền số tiếp nhận công bố' : cap(DOSSIER_TASK[b.no]?.text ?? 'bổ sung hồ sơ'), href: `/my/pif/${r.dossier!.id}#muc-${b.no}` })),
+  ].sort((a, b) => a.day.localeCompare(b.day))
   return {
     task,
     alt,
     finished,
+    dates,
     stops: STOPS.map((s, i) => {
       const l = later[s.key]
       return {
         key: s.key,
         done: l ? l.done : true,
-        now: !finished && s.key === task.stop,
+        now: !finished && !idle && s.key === task.stop,
         left: s.key === 'review' ? r.errors ?? 0 : 0,
-        wait: s.key === task.stop ? undefined : wait[s.key],
+        wait: s.key === task.stop && !idle ? undefined : wait[s.key],
         href: l ? l.href : editable ? `${base}/edit#${at[i]}` : undefined,
       }
     }),

@@ -59,7 +59,7 @@ async function Nav() {
     : [null, { suppliers: false, kits: false, group_buys: false }]
   const groups = menuGroups(market)
   const unread = viewer?.user
-    ? (await viewer.supabase.from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null)).count ?? 0
+    ? Number((await viewer.supabase.rpc('unread_notifications')).data ?? 0)
     : 0
   const user = viewer?.user
   const staff = viewer?.isStaff

@@ -2378,8 +2378,12 @@ details[open] > summary > .pif-add::after { content: ' ▴'; }
 .finish-list > li.done > .icon { color: var(--accent); }
 .finish-list > li.wait > .icon, .finish-list > li.wait > .muted { color: var(--warn); }
 .finish-list > li > .muted { margin-left: auto; }
+.finish-list > li > .when { flex: none; min-width: 3.2rem; font-weight: 700; color: var(--warn); }
+.pif-later { border-top: 1px solid var(--line); padding-top: 0.7rem; align-items: center; }
+.pif-later input { width: auto; }
 .pif-card h3[id], #me-thu { scroll-margin-top: 96px; }
 #danh-dau { scroll-margin-top: 45vh; }
+#lich-hen { scroll-margin-top: 6rem; }
 .next-stop + p { margin-top: 0.75rem; }
 @media (max-width: 640px) { .next-stop > div:not(.row) { flex-basis: calc(100% - 3rem); } }
 .jtask { display: grid; gap: 0.35rem; padding: 0.8rem 0.9rem; margin-bottom: 1rem; border-radius: var(--radius); background: color-mix(in srgb, var(--accent) 9%, var(--card)); }

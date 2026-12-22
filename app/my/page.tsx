@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import Icon, { type IconName } from '@/components/Icon'
+import DateList from '@/components/journey/DateList'
 import RecipeTabs from '@/components/recipes/RecipeTabs'
 import { loadMarketOpen } from '@/lib/market-open'
 import { RECIPE_STATUS, SEVERITY, WARNING_CATEGORY, WARNING_STATUS, label } from '@/lib/labels'
@@ -67,6 +68,7 @@ export default async function MyRecipes() {
   })
   const recipes = data ?? []
   const journeys = await loadJourneys(supabase, user.id, recipes)
+  const dates = recipes.flatMap((r) => (journeys.get(r.id)?.dates ?? []).map((d) => ({ ...d, note: r.title_vi }))).sort((a, b) => a.day.localeCompare(b.day))
   // Ghi chú duyệt mới nhất của các công thức bị trả về
   const rejected = recipes.filter((r) => r.status === 'rejected')
   const notes = new Map<string, string>()
@@ -237,6 +239,12 @@ export default async function MyRecipes() {
             ))}
           </ul>
           {todos.length > 8 && <p className="small muted m-0 mt-s">Còn {todos.length - 8} việc nữa ở <Link href="/my/batches">Nhật ký mẻ</Link> và <Link href="/my/sources">Sổ nguồn</Link>.</p>}
+        </section>
+      )}
+      {dates.length > 0 && (
+        <section className="mb-l" aria-labelledby="lich-hen">
+          <h2 id="lich-hen">Lịch hẹn</h2>
+          <DateList dates={dates.slice(0, 5)} />
         </section>
       )}
       <RecipeTabs label="Các phần của trang Của tôi" tabs={[

@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
 import { parseResult, progress, type TestKind } from '@/lib/pif'
 import { DOSSIER_SELECT, loadReadiness, normSnapshot, type DossierRow } from '@/lib/pif-load'
+import { addDays, shortDay, vnToday, WAIT_DAYS } from '@/lib/reminders'
 import { PIF_BUCKET, PIF_MAX_BYTES, PIF_MIME, sniffDoc } from '@/lib/pif-files'
 
 const str = (f: FormData, k: string, max = 300) => String(f.get(k) ?? '').trim().slice(0, max)
@@ -22,7 +23,20 @@ async function auth(back: string) {
   return { supabase, uid: data.user.id }
 }
 
+/** Mục đã đạt thì bỏ ngày hẹn, để không báo hẹn việc đã xong */
+async function pruneReminders(id: string) {
+  const supabase = await createClient()
+  const { data } = await supabase.from('pif_dossiers').select(DOSSIER_SELECT).eq('id', id).maybeSingle()
+  const d = data as unknown as DossierRow | null
+  if (!d?.reminders || !Object.keys(d.reminders).length) return
+  const { rules } = await loadReadiness(supabase, normSnapshot(d.snapshot), d)
+  const open = new Set(rules.filter((r) => r.status !== 'ok').map((r) => String(r.no)))
+  const keep = Object.fromEntries(Object.entries(d.reminders).filter(([no]) => open.has(no)))
+  if (Object.keys(keep).length !== Object.keys(d.reminders).length) await supabase.from('pif_dossiers').update({ reminders: keep }).eq('id', id)
+}
+
 async function done(id: string, kind: 'ok' | 'err', msg: string, hash = ''): Promise<never> {
+  if (kind === 'ok') await pruneReminders(id)
   await setFlash(kind, msg)
   revalidatePath(`/my/pif/${id}`)
   redirect(`/my/pif/${id}${hash}`)
@@ -239,6 +253,26 @@ export async function linkStability(form: FormData) {
   const { error } = await supabase.from('pif_dossiers').update({ stability_make_id: Number.isInteger(makeId) && makeId > 0 ? makeId : null }).eq('id', id)
   if (error) await done(id, 'err', error.message, '#the-3')
   await done(id, 'ok', makeId > 0 ? 'Đã gắn bộ mẫu tự thử.' : 'Đã bỏ gắn bộ mẫu.', '#the-3')
+}
+
+/** Hẹn ngày làm tiếp một mục phải chờ; để trống ngày là bỏ hẹn */
+export async function setReminder(form: FormData) {
+  const id = dossierId(form)
+  const no = Number(str(form, 'no', 2))
+  const { supabase } = await auth(`/my/pif/${id}`)
+  if (!WAIT_DAYS[no]) redirect(`/my/pif/${id}`)
+  const clear = str(form, 'clear', 1) === '1'
+  const day = isoDate(str(form, 'day', 10))
+  const today = vnToday()
+  if (!clear && (!day || day <= today || day > addDays(today, 366))) await done(id, 'err', 'Chọn ngày hẹn từ ngày mai tới một năm sau.', `#muc-${no}`)
+  const { data } = await supabase.from('pif_dossiers').select('reminders').eq('id', id).maybeSingle()
+  if (!data) redirect('/my/pif')
+  const reminders = { ...((data.reminders ?? {}) as Record<string, string>) }
+  delete reminders[no]
+  if (!clear) reminders[no] = day!
+  const { data: saved, error } = await supabase.from('pif_dossiers').update({ reminders }).eq('id', id).select('id')
+  if (error || !saved?.length) await done(id, 'err', error?.message ?? 'Cần gói Pro để sửa hồ sơ.', `#muc-${no}`)
+  await done(id, 'ok', clear ? 'Đã bỏ hẹn.' : `Đã hẹn ngày ${shortDay(day!)}. Tới ngày trang báo ở chuông thông báo.`, clear ? `#muc-${no}` : '#san-sang')
 }
 
 /** Đổi trạng thái: chỉ 'ready' khi mọi mục kiểm tra đều đạt (CSDL chặn thêm phần đánh giá an toàn) */

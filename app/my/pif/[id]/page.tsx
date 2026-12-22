@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import ReminderForm from '@/components/pif/ReminderForm'
+import { shortDay, vnToday } from '@/lib/reminders'
 import RecipeJourney from '@/components/journey/RecipeJourney'
 import { notFound, redirect } from 'next/navigation'
 import Icon from '@/components/Icon'
@@ -113,7 +115,13 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
         {canEdit && !p.ready && <p className="small muted">Bấm vào mục thiếu hoặc không đạt để mở bảng bổ sung ngay tại đây.</p>}
         <PifChecklist
           rules={rules}
-          panel={canEdit ? (x) => <FixPanel rule={x} dossier={d} snap={snap} materials={materials} claimHits={claimHits} signed={signed} today={today} /> : undefined}
+          booked={(x) => (d.reminders?.[x.no] ? (d.reminders[x.no] > vnToday() ? 'Hẹn ' : 'Đến hẹn ') + shortDay(d.reminders[x.no]) : undefined)}
+          panel={canEdit ? (x) => (
+            <>
+              <FixPanel rule={x} dossier={d} snap={snap} materials={materials} claimHits={claimHits} signed={signed} today={today} />
+              <ReminderForm id={d.id} no={x.no} day={d.reminders?.[x.no]} />
+            </>
+          ) : undefined}
         />
         <OpenOnHash />
         {canEdit && (
