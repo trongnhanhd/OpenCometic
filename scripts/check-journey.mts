@@ -2,7 +2,7 @@
  * Kiểm thử bản đồ tạo công thức (lib/journey.ts):
  *   node scripts/check-journey.mts
  */
-import { editorJourney, nextDossierItem, pickJourney, savedJourney, startJourney, STOPS, type EditorState, type SavedState } from '../lib/journey.ts'
+import { draftJourney, editorJourney, nextDossierItem, pickJourney, savedJourney, startJourney, STOPS, type EditorState, type SavedState } from '../lib/journey.ts'
 
 let failed = 0
 const eq = (got: unknown, want: unknown, msg: string) => {
@@ -38,6 +38,17 @@ eq(at({ step: 4 }, full).act, { do: 'save' }, 'đủ hết thì lưu')
 eq(at({ step: 4, title: '' }, full).text, 'Chặng 1: đặt tên công thức', 'bước cuối nhắc việc còn thiếu ở chặng trước')
 eq(editorJourney({ ...full, step: 1 }).stops.map((s) => s.done), [true, true, true, true, false, false, false, false, false], 'chặng đã xong')
 eq(editorJourney({ ...empty, step: 0 }).stops[2].done, false, 'chưa có nguyên liệu thì cách làm chưa xong')
+
+const dot = (e: Partial<EditorState>, b = full, saved?: string) => { const n = editorJourney({ ...b, ...e }, [], saved).stops.flatMap((s, i) => (s.now ? [i + 1] : [])); return n.length === 1 ? n[0] : n }
+eq(dot({}, empty), 1, 'chấm: mới mở thì ở chặng 1')
+eq(dot({ title: 'Gel' }, empty), 2, 'chấm: có tên là sang chặng 2, dù còn mục tuỳ chọn và vẫn đang mở bước 1')
+eq(dot({ steps: 0 }), 3, 'chấm: đủ 100% thì sang chặng 3')
+eq(dot({ step: 1, unpriced: 3 }), 5, 'chấm: có cách làm thì sang chặng 5, giá là tuỳ chọn')
+eq(dot({ step: 4, title: '' }), 1, 'chấm: quên tên thì quay về chặng 1')
+eq(dot({}, full, 'gel'), 6, 'chấm: đã lưu, không sửa gì thêm thì ở chặng 6')
+eq(draftJourney(editorJourney({ ...empty, title: 'Gel' }).stops).stops.findIndex((s) => s.now), 1, 'thẻ khác theo đúng chấm của bản đang soạn')
+
+eq(editorJourney({ ...full, step: 2 }).stops[4].guide?.act, { do: 'save' }, 'soạn xong khi đang ở bước 3: chặng 5 có nút lưu')
 
 console.log('Sau khi lưu')
 const today = new Date('2026-12-22T05:00:00Z')
@@ -77,7 +88,17 @@ const old = { ...make, made_on: '2026-11-10', weeks: [1, 4] }
 eq(go({ status: 'published', makes: [old] })?.task.stop, 'dossier', 'theo dõi đủ 4 tuần: sang hồ sơ')
 eq(go({ status: 'published', makes: [old], dossier: { id: 'x', status: 'ready' } })?.task.text, 'Đã xong bản đồ', 'hồ sơ sẵn sàng: đi hết')
 eq(go({ status: 'archived' }), null, 'bản cũ không có bản đồ')
-eq(go({})?.stops.filter((s) => s.now).length, 1, 'luôn đúng một chặng hiện tại')
+const dots = (r: Partial<SavedState>) => go(r)!.stops.filter((s) => s.now).map((s) => s.key).join()
+eq(dots({}), 'review', 'nháp: đúng một chấm, ở gửi duyệt')
+eq(dots({ status: 'pending_review' }), 'make', 'đã gửi: chấm sang làm mẻ')
+eq(dots({ status: 'pending_review', makes: [make] }), '', 'đã có mẻ, chưa lập hồ sơ: hết việc bắt buộc, không còn chấm')
+eq(dots({ status: 'pending_review', makes: [make], dossier: { id: 'x', status: 'draft', next: 7 } }), 'dossier', 'đang làm hồ sơ: chấm ở hồ sơ')
+eq(dots({ status: 'pending_review', makes: [make], dossier: { id: 'x', status: 'draft', next: 7 }, closed: true }), '', 'bấm kết thúc: không còn chấm dù hồ sơ dở')
+eq(dots({ status: 'published', makes: [{ ...make, made_on: '2026-12-10' }], closed: true }), '', 'đã kết thúc: mẻ tới hạn cũng không bật chấm')
+eq(go({ status: 'published', makes: [{ ...make, made_on: '2026-12-10' }], closed: true })!.stops[7].guide?.href, '/my/batches/7#nhat-ky', 'nhưng chặng 8 vẫn mời ghi kết quả')
+eq(dots({ status: 'draft', makes: [make], closed: true }), 'review', 'sửa lại công thức đã kết thúc: nhắc tiếp')
+eq(dots({ status: 'published', makes: [old], dossier: { id: 'x', status: 'ready' } }), '', 'hồ sơ sẵn sàng: không còn chấm')
+eq(go({ status: 'pending_review', makes: [make] })?.alt?.end, 'gel', 'nút kết thúc ghi nhận đúng công thức')
 eq(go({})?.stops.length, STOPS.length, 'đủ chín chặng')
 
 console.log('Bấm từng chặng')
@@ -105,10 +126,14 @@ const js = new Map([
   ['a', go({ status: 'published', makes: [old], dossier: { id: 'x', status: 'ready' } })!], ['b', go({ status: 'published', makes: [old] })!],
   ['c', go({})!], ['d', go({ status: 'pending_review' })!],
 ])
-eq(pickJourney(list, js, '', '')?.slug, 'nhap', 'bỏ qua công thức đã xong hoặc chỉ để dùng')
-eq(pickJourney(list, js, '', 'cho')?.slug, 'cho', 'ưu tiên công thức làm gần nhất')
-eq(pickJourney(list, js, 'xong', 'cho')?.slug, 'xong', 'đang mở trang của công thức nào thì theo công thức đó')
-eq(pickJourney(list.slice(0, 2), js, '', 'xong'), null, 'không còn gì dở thì không nhắc')
+const pick = (l: typeof list, open: string, last: string) => { const p = pickJourney(l, js, open, last); return `${p.follow?.slug ?? '-'}/${p.resume?.slug ?? '-'}` }
+eq(pick(list, '', ''), 'nhap/-', 'máy mới: công thức còn dở sửa gần nhất')
+eq(pick(list, '', 'cho'), 'cho/-', 'ưu tiên công thức làm gần nhất')
+eq(pick(list, 'xong', 'cho'), 'xong/-', 'đang mở trang của công thức nào thì theo công thức đó')
+eq(pick(list, '', 'xong'), '-/nhap', 'vừa xong: không nhảy sang công thức khác, chỉ gợi ý')
+eq(pick(list.slice(0, 2), '', 'xong'), '-/-', 'không còn gì dở thì không gợi ý')
+eq(startJourney({ rest: true }).stops.some((s) => s.now), false, 'vừa xong: bản đồ mời tạo mới, không có chấm')
+eq(startJourney().stops.filter((s) => s.now).length, 1, 'chưa có công thức nào: chấm ở chặng 1')
 
 if (failed) { console.error(`\n${failed} kiểm tra không đạt`); process.exit(1) }
 console.log('\nĐạt tất cả')

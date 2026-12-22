@@ -1,41 +1,62 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
-import { startJourney, type Journey } from '@/lib/journey'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { draftJourney, startJourney, type Journey } from '@/lib/journey'
 import JourneyBar from './JourneyBar'
-import { LAST_KEY } from './OwnMap'
+import { DRAFT_KEY, LAST_KEY, type OpenDraft } from './OwnMap'
 
-type Current = { slug: string; title: string; journey: Journey } | null
+/** slug, title: công thức đang theo; bỏ trống khi không có gì đang làm dở */
+type Current = { slug?: string; title?: string; journey: Journey } | null
 const FRESH_MS = 20_000
+const DRAFT_MS = 12 * 3600_000
 const START = startJourney()
+/** Trang có bản đồ riêng: việc làm ở đó có thể đổi tiến độ, nên trang sau phải đọc lại */
+const OWN = /^\/(recipes\/|my\/(batches|pif)(\/|$))/
+
+const read = (key: string) => { try { return localStorage.getItem(key) ?? '' } catch { return '' } }
+/** Bản đang soạn ở thẻ khác; để quá lâu thì coi như đã bỏ */
+const readDraft = () => {
+  const raw = read(DRAFT_KEY)
+  try { return raw && Date.now() - (JSON.parse(raw) as { at: number }).at < DRAFT_MS ? raw : '' } catch { return '' }
+}
+const listen = (cb: () => void) => { window.addEventListener('storage', cb); return () => window.removeEventListener('storage', cb) }
 
 /**
- * Bản đồ ở mọi trang của web chưa có bản đồ riêng: bám theo công thức đang xem, hoặc công thức làm dở gần nhất.
- * Chưa có công thức nào thì là bản đồ giới thiệu chín chặng.
+ * Bản đồ ở mọi trang của web chưa có bản đồ riêng: bám theo công thức đang xem, rồi công thức mới đang soạn ở thẻ khác,
+ * rồi công thức làm gần nhất. Chưa có công thức nào, hoặc vừa làm xong, thì là bản đồ mời tạo công thức mới.
  */
 export default function SiteJourney({ signedIn }: { signedIn: boolean }) {
   const path = usePathname()
   const slug = path.match(/^\/recipes\/([^/]+)/)?.[1] ?? ''
   const [current, setCurrent] = useState<Current | undefined>(undefined)
-  const loaded = useRef({ at: 0, slug: '' })
+  const loaded = useRef({ at: 0, slug: '', last: '' })
+  const raw = useSyncExternalStore(listen, readDraft, () => '')
+  const draft = useMemo(() => {
+    if (!raw) return null
+    const d = JSON.parse(raw) as OpenDraft
+    return { title: d.title, journey: draftJourney(d.stops) }
+  }, [raw])
   useEffect(() => {
     if (!signedIn) return
-    // Trang có bản đồ riêng: việc làm ở đó có thể đổi tiến độ, nên trang sau phải đọc lại
-    if (document.querySelector('[data-own-map]')) { loaded.current.at = 0; return }
-    if (Date.now() - loaded.current.at < FRESH_MS && loaded.current.slug === slug) return
-    let last = ''
-    try { last = localStorage.getItem(LAST_KEY) ?? '' } catch { /* chế độ riêng tư: lấy công thức sửa gần nhất */ }
+    const own = OWN.test(path)
+    if (own) loaded.current.at = 0
     const ctl = new AbortController()
-    fetch(`/my/ban-do?${new URLSearchParams({ slug: decodeURIComponent(slug), last })}`, { signal: ctl.signal })
-      .then((r) => (r.ok ? (r.json() as Promise<Current>) : null))
-      .then((c) => { loaded.current = { at: Date.now(), slug }; setCurrent(c) })
-      .catch(() => { /* mất mạng: giữ bản đồ đang có, chưa có thì hiện bản đồ giới thiệu */ if (!ctl.signal.aborted) setCurrent((c) => c ?? null) })
-    return () => ctl.abort()
+    const load = () => {
+      if (own && document.querySelector('[data-own-map]')) return
+      const last = read(LAST_KEY)
+      if (Date.now() - loaded.current.at < FRESH_MS && loaded.current.slug === slug && loaded.current.last === last) return
+      fetch(`/my/ban-do?${new URLSearchParams({ slug: decodeURIComponent(slug), last })}`, { signal: ctl.signal })
+        .then((r) => (r.ok ? (r.json() as Promise<Current>) : null))
+        .then((c) => { loaded.current = { at: own ? 0 : Date.now(), slug, last }; setCurrent(c) })
+        .catch(() => { /* mất mạng: giữ bản đồ đang có, chưa có thì hiện bản đồ giới thiệu */ if (!ctl.signal.aborted) setCurrent((c) => c ?? null) })
+    }
+    // Vừa chuyển trang thì dấu bản đồ riêng của trang cũ có thể còn nằm lại, nên chờ một nhịp rồi mới xem
+    const timer = setTimeout(load, own ? 400 : 0)
+    return () => { clearTimeout(timer); ctl.abort() }
   }, [path, slug, signedIn])
+  if (signedIn && draft) return <JourneyBar key={path} journey={draft.journey} name={draft.title || 'Công thức mới'} className="site" />
   // Đang đọc lần đầu thì chưa hiện gì, chỉ giữ chỗ để nội dung không nhảy khi bản đồ hiện ra
   if (signedIn && current === undefined) return <span className="jbar site" hidden />
-  return current
-    ? <JourneyBar key={path} journey={current.journey} name={current.title} slug={current.slug} className="site" />
-    : <JourneyBar key={path} journey={START} className="site" />
+  return <JourneyBar key={path} journey={current?.journey ?? START} name={current?.title} slug={current?.slug} className="site" />
 }
