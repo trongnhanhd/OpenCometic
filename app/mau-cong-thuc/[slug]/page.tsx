@@ -101,7 +101,7 @@ export default async function TemplatePage({ params }: Props) {
         </div>
         {!t.notRecommended && (
           <div className="row wrap-row no-print template-actions">
-            <Link className="btn pill" href={labHref}><Icon name="science" /> Mở công thức khởi điểm trong phòng pha chế</Link>
+            <Link className="btn pill" href={labHref}><Icon name="science" /> Mở trong phòng pha chế</Link>
             <PrintButton />
           </div>
         )}
