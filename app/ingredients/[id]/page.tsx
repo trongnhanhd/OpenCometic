@@ -240,6 +240,9 @@ export default async function IngredientPage({ params, searchParams }: { params:
           <div><dt>Công thức dùng</dt><dd className="mono">{usedIn.length}</dd></div>
           {limits.length > 0 && <div><dt>Giới hạn pháp lý</dt><dd className="mono">{limits.length} <small>khu vực</small></dd></div>}
         </dl>
+        {shownWarnings.length > 0 && (
+          <p className="small"><a className="safety-link" href="#an-toan"><Icon name="warning" /> Đọc {shownWarnings.length} cảnh báo an toàn của nguyên liệu này</a></p>
+        )}
       </header>
       {ing.status === 'approved' && id !== 'ing_aqua' && (
         <div className="row wrap-row mb-s">
@@ -265,9 +268,6 @@ export default async function IngredientPage({ params, searchParams }: { params:
 
       <div className="layout-2">
         <div>
-          <h2>Cảnh báo an toàn</h2>
-          {shownWarnings.length ? <Warnings warnings={shownWarnings} showAll /> : <p className="muted">Chưa có cảnh báo riêng cho nguyên liệu này. Vẫn đọc cảnh báo chung của từng công thức.</p>}
-
           {labIng && fitScores.length > 0 && (
             <section className="ing-fit" aria-labelledby="hop-da">
               <h2 id="hop-da">Hợp với loại da nào?</h2>
@@ -716,6 +716,11 @@ export default async function IngredientPage({ params, searchParams }: { params:
             </div>
           </div>
         ))}
+      </section>
+
+      <section id="an-toan">
+        <h2>Cảnh báo an toàn</h2>
+        {shownWarnings.length ? <Warnings warnings={shownWarnings} showAll /> : <p className="muted">Chưa có cảnh báo riêng cho nguyên liệu này. Vẫn đọc cảnh báo chung của từng công thức.</p>}
       </section>
     </article>
   )
