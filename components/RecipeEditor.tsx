@@ -12,6 +12,9 @@ import {
 import type { DesignPlan } from '@/lib/design-plan'
 import { autoRole, fnLabel, nextRole } from '@/lib/ingredients'
 import type { LabIngredient } from '@/lib/lab'
+import { EDITOR_STOPS, editorJourney, STOPS, type Act } from '@/lib/journey'
+import JourneyBar from './journey/JourneyBar'
+import JourneyMap from './journey/JourneyMap'
 import IngredientPick, { pickOptions } from './IngredientPick'
 import BriefStep from './recipes/design/BriefStep'
 import ComparePanel, { LegalChip, type Target } from './recipes/design/ComparePanel'
@@ -46,7 +49,8 @@ type Props = {
   isPro?: boolean
 }
 
-const STEPS = ['Yêu cầu', 'Thành phần', 'Cách làm', 'Giá và bộ kit', 'Kiểm tra']
+/** Năm bước của trình soạn là năm chặng đầu của bản đồ */
+const STEPS = STOPS.slice(0, EDITOR_STOPS).map((x) => x.title)
 const FORMULA_STEP = 1
 const COST_STEP = 3
 const WATER = 'ing_aqua'
@@ -429,6 +433,58 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
     ...(badClaims ? [{ ok: false, text: `${badClaims} lời quảng cáo không được dùng`, at: 'ed-use' }] : []),
   ]
   const passed = checks.filter((c) => c.ok).length
+  const needEquip = procIssues.flatMap((c) => c.addEquip ?? [])
+  const procNotes = procIssues.filter((c) => !c.addEquip)
+  const [skipped, setSkipped] = useState<string[]>([])
+  const journey = editorJourney({
+    step,
+    title: s.title_vi,
+    skinTypes: s.skin_types.length,
+    items: allItems.length,
+    noPct: allItems.filter((i) => !i.is_qs && i.percentage === '').length,
+    total: round3(total),
+    hasQsWater: qsCount > 0,
+    hazards: failHazards,
+    legal: legalBad.length,
+    missing: roles,
+    steps: stepCount,
+    suggesting: !!suggest,
+    needsPh: s.contains_water && (s.ph_min === '' || s.ph_max === ''),
+    noEquip: needEquip.length,
+    processIssues: procNotes.length,
+    unpriced: costItems.filter((i) => !prices.has(i.id)).length,
+    badClaims,
+  }, skipped)
+  const { task } = journey
+  /** Đưa người dùng tới đúng chỗ của việc cần làm, đặt con trỏ vào ô trống đầu tiên và làm nổi khung đó */
+  function point(id: string) {
+    setTimeout(() => {
+      const el = document.getElementById(id)
+      if (!el) return
+      reveal(el)
+      setTimeout(() => {
+        const fields = [...el.querySelectorAll<HTMLInputElement>('input:not([type=checkbox]):not([type=radio]), textarea')]
+        ;(fields.find((f) => !f.value && f.offsetParent) ?? null)?.focus({ preventScroll: true })
+        el.animate([{ boxShadow: '0 0 0 3px var(--accent)' }, { boxShadow: '0 0 0 3px transparent' }], { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1600, easing: 'ease-in' })
+      }, 60)
+    }, 0)
+  }
+  function act(a: Act) {
+    if (a.do === 'step') goTo(a.step)
+    else if (a.do === 'show') {
+      if (a.at === 'ed-buy') setStep(COST_STEP)
+      point(a.at)
+    } else if (a.do === 'compare') { setStep(FORMULA_STEP); compare({ fn: a.fn }) }
+    else if (a.do === 'fillWater') fillQs()
+    else if (a.do === 'suggest') { setStep(2); makeSuggestion(); point('ed-suggest') }
+    else if (a.do === 'applySuggest') { applySuggestion(); point('ed-steps') }
+    else if (a.do === 'addEquip') set('equipment_ids', [...new Set([...s.equipment_ids, ...needEquip])])
+    else form.current?.requestSubmit()
+  }
+  const skip = () => setSkipped((prev) => [...prev, task.text])
+  const stepOf = (at: string) => (at === 'ed-info' ? 0 : at === 'ed-formula' ? FORMULA_STEP : at === 'ed-use' ? 4 : 2)
+  // Chỉ liệt kê mục chưa đạt: bước cuối xem lại tất cả, các bước khác xem phần của chính bước đó
+  const shown = checks.filter((c) => !c.ok && (step === STEPS.length - 1 || stepOf(c.at) === step))
 
   return (
     <form ref={form} noValidate onSubmit={submit} className="editor editor-layout"
@@ -438,7 +494,9 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
       <ol className="editor-steps no-print" aria-label="Các bước tạo công thức">
         {STEPS.map((t, i) => (
           <li key={t}>
-            <button type="button" className={step === i ? 'active' : undefined} aria-current={step === i ? 'step' : undefined} onClick={() => goTo(i)}>{i + 1}. {t}</button>
+            <button type="button" className={step === i ? 'active' : journey.stops[i].done ? 'done' : undefined} aria-current={step === i ? 'step' : undefined} onClick={() => goTo(i)}>
+              {i + 1}. {t}{journey.stops[i].done && <Icon name="check_circle" fill label="đã xong" />}
+            </button>
           </li>
         ))}
       </ol>
@@ -560,7 +618,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
             {qsCount > 0 && !totalOk && <button type="button" className="btn small" onClick={fillQs}>Tính nước vừa đủ</button>}
           </div>
           {hazards.length > 0 && (
-            <div className="mt-s">
+            <div className="mt-s" id="ed-hazards">
               <strong className="small">Chất cấm và phối hợp cần xem lại</strong>
               <Hazards hazards={hazards} />
               {hazards.some((h) => h.level === 'fail') && (
@@ -584,7 +642,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
             </button>
           </div>
           {suggest && (
-            <div className="card suggest-preview wide">
+            <div className="card suggest-preview wide" id="ed-suggest">
               <SuggestedProcess result={suggest} names={flatItems.map((it) => nameOf(it).trim())} pcts={flatItems.map((it) => it.percentage)} />
               <p className="small muted">
                 Dùng gợi ý sẽ chia lại thành phần thành {suggest.phases.length} pha như trên ({KIND_VI[suggest.kind].toLowerCase()}), thay các bước hiện có
@@ -606,6 +664,20 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
             </div>
           ))}
           <button type="button" className="add-row wide" onClick={() => set('steps', [...s.steps, ''])}><Icon name="add_circle" /> Thêm bước</button>
+          {stepCount > 0 && procIssues.length > 0 && (
+            <div className="wide proc-issues" id="ed-proc">
+              <strong className="small">Lưu ý về quy trình</strong>
+              <ul className="live-checks">
+                {procNotes.map((c) => <li key={c.text} className={c.level === 'warn' ? 'warn' : 'info'}><Icon name="warning" /> <span>{c.text}</span></li>)}
+                {needEquip.length > 0 && (
+                  <li className="info"><Icon name="handyman" /> <span>
+                    Các bước cần dụng cụ chưa có trong danh sách: {needEquip.map((id) => (equipment.find((e) => e.id === id)?.label ?? id)).join(', ')}.{' '}
+                    <button type="button" className="link-btn" onClick={() => act({ do: 'addEquip' })}>Thêm tất cả</button>
+                  </span></li>
+                )}
+              </ul>
+            </div>
+          )}
           {allItems.length > 0 && (
             <details className="wide process-preview">
               <summary>Xem trước sơ đồ thứ tự chế tạo</summary>
@@ -636,7 +708,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
         </details>
       </div>
 
-      <div className={`editor-step${step === COST_STEP ? '' : ' off'}`} data-step={COST_STEP}>
+      <div className={`editor-step${step === COST_STEP ? '' : ' off'}`} data-step={COST_STEP} id="ed-cost">
         {step === COST_STEP && (
           <CostStep items={costItems} unmatched={allItems.length - costItems.length} offers={offers} onOffer={addOffer} target={s.design.target_100g}
             kit={s.design.kit} setKit={setKit} savings={savings} onSwap={(x) => swap(x.from.id, x.to)} />
@@ -750,48 +822,46 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
       <aside className={`editor-side${step === STEPS.length - 1 ? '' : ' not-last'}`}>
         <div className="panel">
           <div className="panel-head">
-            <span className="spark"><Icon name="monitoring" /></span>
+            <span className="spark"><Icon name="explore" /></span>
             <div>
-              <h2>Kiểm tra</h2>
-              <p className="small muted">Cập nhật khi bạn sửa công thức</p>
+              <h2>Bản đồ</h2>
+              <p className="small muted">Chặng {step + 1}/{STOPS.length}: {STEPS[step]}</p>
             </div>
           </div>
-          <div className="live-stats">
-            <div className="stat-box"><span className="small muted">Tổng tỷ lệ</span><strong className={`mono ${totalOk ? 'accent' : 'error-text'}`}>{Math.round(total * 100) / 100}%</strong></div>
-            <div className="stat-box"><span className="small muted">Đạt kiểm tra</span><strong className="mono">{passed}/{checks.length}</strong></div>
+          <div className="jtask" aria-live="polite">
+            <span className="tiny muted">Việc tiếp theo</span>
+            <strong>{task.text}</strong>
+            <p className="small muted m-0">{task.why}</p>
+            <div className="row">
+              {task.cta && task.act && <button type="button" className="btn pill small" disabled={pending} onClick={() => act(task.act!)}>{task.cta}</button>}
+              {task.soft && <button type="button" className="link-btn small" onClick={skip}>Bỏ qua</button>}
+            </div>
           </div>
-          {qsCount > 0 && !totalOk && <button type="button" className="btn secondary pill block" onClick={fillQs}>Tính nước vừa đủ</button>}
-          <ul className="live-checks">
-            {checks.map((c) => (
-              <li key={c.text} className={c.ok ? 'pass' : c.warn ? 'warn' : 'fail'}>
-                <Icon name={c.ok ? 'verified' : 'warning'} fill={c.ok} />{' '}
-                {c.ok ? c.text : <button type="button" className="link-btn" onClick={() => { const el = document.getElementById(c.at); if (el) reveal(el) }}>{c.text}</button>}
-              </li>
-            ))}
-          </ul>
-          {procIssues.length > 0 && (
-            <div className="proc-issues">
-              <h3 className="small">Quy trình ({procIssues.length})</h3>
+          <JourneyMap stops={journey.stops} onGo={goTo}>
+            {shown.length > 0 && (
               <ul className="live-checks">
-                {procIssues.map((c) => (
-                  <li key={c.text} className={c.level === 'warn' ? 'warn' : 'info'}>
-                    <Icon name="warning" /> <span>{c.text}{c.addEquip && (
-                      <> <button type="button" className="link-btn" onClick={() => toggle('equipment_ids', c.addEquip!)}>Thêm vào dụng cụ</button></>
-                    )}</span>
+                {shown.map((c) => (
+                  <li key={c.text} className={c.warn ? 'warn' : 'fail'}>
+                    <Icon name="warning" /> <button type="button" className="link-btn" onClick={() => point(c.at)}>{c.text}</button>
                   </li>
                 ))}
               </ul>
-            </div>
-          )}
+            )}
+            {procIssues.length > 0 && step === STEPS.length - 1 && (
+              <p className="small jmap-note"><button type="button" className="link-btn" onClick={() => point('ed-proc')}>{procIssues.length} lưu ý về quy trình</button></p>
+            )}
+          </JourneyMap>
+          <p className="small jsum"><span>Tổng tỷ lệ <strong className={`mono ${totalOk ? 'accent' : 'error-text'}`}>{Math.round(total * 100) / 100}%</strong></span><span>Đạt kiểm tra <strong className="mono">{passed}/{checks.length}</strong></span></p>
           <p className="small muted">
             {unmatched.length > 0 && <><span className="warn-text">{unmatched.length} nguyên liệu tự nhập chưa có trong thư viện.</span><br /></>}
             {allItems.length} nguyên liệu trong {s.phases.length} pha{s.ph_min !== '' && s.ph_max !== '' ? <> · pH <span className="mono">{s.ph_min}–{s.ph_max}</span></> : null}
           </p>
           {error && <p className="error small">{error}</p>}
           <button className="btn pill block" type="submit" disabled={pending}>{pending ? 'Đang lưu…' : 'Lưu nháp'}</button>
-          <p className="small muted mb-0">Sau khi lưu, xem kết quả kiểm tra đầy đủ và bấm “Gửi duyệt” trên trang công thức.</p>
+          <p className="small muted mb-0">Lưu bất cứ lúc nào. Sau khi lưu, bản đồ dẫn tiếp sang gửi duyệt và làm mẻ thử.</p>
         </div>
       </aside>
+      <JourneyBar journey={journey} onAct={act} onGo={goTo} onSkip={skip} className="editor-only" />
     </form>
   )
 }

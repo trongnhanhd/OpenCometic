@@ -12,7 +12,7 @@ import {
 import { saveCheck } from '../actions'
 import { createPlan, deletePlan, saveMakeSources, saveStabCheck } from './actions'
 import { SOURCE_STAGE } from '@/lib/sources'
-import DevFlow from '@/components/DevFlow'
+import RecipeJourney from '@/components/journey/RecipeJourney'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Mẻ của tôi', robots: { index: false } }
@@ -95,7 +95,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
       <nav className="crumbs small" aria-label="Đường dẫn">
         <Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><Link href="/my/batches">Nhật ký mẻ</Link><span aria-hidden="true">/</span><span>Mẻ {vnDate(m.made_on)}</span>
       </nav>
-      {m.recipe?.author_id === user.id && <DevFlow current={4} slug={m.recipe.slug} />}
+      <RecipeJourney slug={m.recipe?.slug} />
       <header className="page-head">
         <h1>{m.recipe ? m.recipe.title_vi : 'Mẻ đã làm'}</h1>
         <p className="lead">

@@ -43,7 +43,7 @@ import PhHelper from './PhHelper'
 import { addToCollection } from '@/app/collections/actions'
 import { changeStatusAction, forkRecipeAction, setVisibilityAction } from '../editor-actions'
 import { addComment, deleteComment, logMake, moderateComment, proposeWarning, toggleFavorite } from './actions'
-import DevFlow from '@/components/DevFlow'
+import RecipeJourney from '@/components/journey/RecipeJourney'
 import ProtectedContent from '@/components/ProtectedContent'
 import { viewerMark } from '@/lib/protect'
 import { autoRole } from '@/lib/ingredients'
@@ -806,6 +806,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         {isPremiumRecipe ? <Link href="/nang-cap">Công thức Pro</Link> : <Link href="/">Công thức mở</Link>}
         <span aria-hidden="true">/</span><span>{r.title_vi}</span>
       </nav>
+      {isAuthor && <RecipeJourney slug={r.slug} />}
 
       {archived && (
         <div className="notice status-notice">
@@ -853,7 +854,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       )}
 
       {showChecks && (
-        <div className="card validation tool-card">
+        <div className="card validation tool-card" id="gui-duyet">
           <h3 className="aside-title"><Icon name="verified" /> Kiểm tra tự động</h3>
           {checkList.length === 0 ? (
             <p className="small m-s">Đạt tất cả quy tắc: tổng 100%, chất bảo quản, pH, giới hạn EU/ASEAN.</p>
@@ -931,7 +932,6 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       )}
       <Flash />
 
-      {isAuthor && <DevFlow current={3} slug={r.slug} />}
       <header className="recipe-hero">
         <div className="hero-badges">
           {r.visibility === 'exclusive' && <span className="badge">Công thức độc quyền</span>}

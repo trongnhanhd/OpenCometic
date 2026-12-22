@@ -3,7 +3,6 @@ import { IngredientField } from '@/components/IngredientPick'
 import { redirect } from 'next/navigation'
 import Icon from '@/components/Icon'
 import Flash from '@/components/Flash'
-import DevFlow from '@/components/DevFlow'
 import { getViewer } from '@/lib/supabase/server'
 import { loadApproved } from '@/lib/approved-ingredients'
 import { RESEARCH_PROMPTS, SOURCE_KIND, SOURCE_SELECT, SOURCE_STAGE, costPer100g, loadSourceUsage, sourceExpiry, verdictText, type MySource } from '@/lib/sources'
@@ -96,7 +95,6 @@ export default async function MySourcesPage({ searchParams }: { searchParams: Pr
   return (
     <>
       <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Nguồn nguyên liệu riêng</span></nav>
-      <DevFlow current={1} />
       <header className="page-head">
         <h1>Nguồn nguyên liệu riêng</h1>
         <p className="lead">

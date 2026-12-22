@@ -5,7 +5,7 @@ import { loadLabData } from '@/lib/lab-load'
 import { ACTIVES } from '@/lib/skin-research'
 import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
 import FormulaLab, { type LabProfile } from '@/components/lab/FormulaLab'
-import DevFlow from '@/components/DevFlow'
+import RecipeJourney from '@/components/journey/RecipeJourney'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
@@ -62,7 +62,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
 
   return (
     <>
-      {user && r?.author_id === user.id && <DevFlow current={2} slug={sp.recipe} />}
+      {user && r?.author_id === user.id && <RecipeJourney slug={sp.recipe} />}
       <header className="page-head">
         <h1>Phòng pha chế</h1>
         <p className="lead">
