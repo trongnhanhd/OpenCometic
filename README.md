@@ -18,7 +18,6 @@ Tài liệu: [Kiến trúc](docs/ARCHITECTURE.md) · [Lộ trình phát triển]
 | `/recipes/[slug]` | Cảnh báo an toàn, bảng thành phần có máy tính quy đổi gam theo mẻ, cách làm, dụng cụ, nhãn INCI, giấy phép và dòng ghi nguồn. Bình luận, đánh giá chi tiết (sao, dễ làm, cảm giác trên da / tóc, độ ổn định, số tuần đã dùng, loại da của người đánh giá, nhận xét; lọc theo loại da; người đã làm thử có nhãn và được xếp trước; điều hành viên ẩn đánh giá), “Tôi đã làm thử”, lưu công thức yêu thích, đề xuất cảnh báo mới (migration `20261212100000_recipe_reviews_favorites.sql`) |
 | `/recipes/[slug]/print` | Bản in có ô đánh dấu đã cân, dùng “In / Lưu PDF” của trình duyệt |
 | `/api/recipes/[slug]?batch=50` | Tải công thức dạng JSON, kèm giấy phép và dòng ghi nguồn |
-| `/api/export` | Tải toàn bộ công thức đã xuất bản trong một file |
 | `/recipes/new`, `/recipes/[slug]/edit` | Thành viên soạn công thức: pha, nguyên liệu, %, nút “Tính nước vừa đủ”, các bước, dụng cụ, tag. Lưu thành nháp |
 | `/my` | Công thức của tôi và trạng thái; công thức bị trả về hiện ghi chú của người duyệt và nút “Sửa và gửi lại”; cảnh báo tôi đề xuất (sửa cảnh báo “cần sửa” rồi gửi lại) |
 | `/my/favorites` | Công thức yêu thích của tôi (chỉ mình xem) |
@@ -158,7 +157,7 @@ Thành viên vào `/exclusive`, chọn một trong ba gói rồi gửi hồ sơ 
 1. **Báo giá:** nhập giá (VNĐ) và ghi chú. Thành viên thấy mã VietQR với đúng số tiền và nội dung chuyển khoản là mã yêu cầu (`OC…`).
 2. **Xác nhận đã nhận tiền** khi thấy tiền vào tài khoản với đúng nội dung.
 3. **Soạn công thức** bằng trình soạn thảo như bình thường, rồi **gắn** bản nháp vào yêu cầu. Công thức chuyển thành độc quyền:
-   chỉ người đặt và ban quản trị xem được, giấy phép "chỉ dùng cá nhân", không phái sinh ra công khai được, không có trong `/api/export`.
+   chỉ người đặt và ban quản trị xem được, giấy phép "chỉ dùng cá nhân", không phái sinh ra công khai được.
 4. **Gửi duyệt**, một điều hành viên khác duyệt cảnh báo và xuất bản (quy tắc không tự xuất bản vẫn áp dụng).
 5. Gói 1: viết **ghi chú thiết kế** rồi bấm **Giao**. Gói 2: ghi chú thiết kế, cân nguyên liệu, bấm **Đã gửi bộ nguyên liệu** kèm mã vận đơn, rồi **Khách đã nhận hàng**. Gói 3: làm sản phẩm, **Đã gửi sản phẩm**, rồi **Khách đã nhận hàng**.
 
@@ -174,7 +173,7 @@ Tài khoản nhận tiền đặt bằng biến môi trường trên Vercel: `NE
 | Ai soạn | Cộng đồng đóng góp | Ban biên tập (ban quản trị chuyển bản nháp sang premium) |
 | Ai xem đủ | Mọi người | Thành viên có gói premium còn hạn và ban quản trị |
 | Người chưa đăng ký thấy | – | Tên, mô tả, công dụng, cách dùng, đối tượng, chống chỉ định, nhãn INCI, cảnh báo |
-| Giấy phép | CC BY-SA 4.0 | Chỉ thành viên premium, không phái sinh, không có trong `/api/export` |
+| Giấy phép | CC BY-SA 4.0 | Chỉ thành viên premium, không phái sinh |
 
 Công thức premium chỉ gửi duyệt và xuất bản được khi đạt đủ 13 tiêu chuẩn (`premium_check`, cơ sở dữ liệu tự chặn):
 
@@ -285,4 +284,3 @@ Xem đầy đủ trong [docs/ROADMAP.md](docs/ROADMAP.md). Một số việc g�
 
 - Trang quản lý thư viện nguyên liệu và giới hạn pháp lý cho quản trị viên (hiện sửa qua Supabase Table Editor); thành viên đề xuất nguyên liệu mới.
 - Chống spam: giới hạn tần suất bình luận, CAPTCHA khi đăng ký (Supabase hỗ trợ hCaptcha/Turnstile).
-- Đồng bộ công thức đã xuất bản ra một repo GitHub để mọi người gửi đề xuất sửa bằng pull request.

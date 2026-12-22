@@ -88,7 +88,6 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       { key: 'feed', href: '/feed', label: 'Bảng tin', desc: 'Hoạt động của người bạn theo dõi', access: 'member' },
       { key: 'guide', href: '/guide', label: 'Hướng dẫn cho người mới', desc: 'An toàn, vệ sinh, cân đo, bảo quản', access: 'open' },
       { key: 'governance', href: '/governance', label: 'Quy chế và minh bạch', desc: 'Cách kiểm duyệt, đề cử điều hành viên, số liệu kiểm duyệt', access: 'open' },
-      { key: 'developers', href: '/developers', label: 'Dữ liệu mở và API', desc: 'Tải dữ liệu, API công thức', access: 'open' },
     ],
   },
 ]

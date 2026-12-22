@@ -43,8 +43,7 @@ export default async function EnglishHome() {
       <p className="card tonal en-note small">
         <Icon name="explore" />
         <span>The site is written in Vietnamese. These English pages show the formula itself (INCI names, percentages, phases and key
-        parameters). Step-by-step instructions and safety notes are on the Vietnamese page of each formula. You can also download
-        everything as JSON from the <Link href="/developers">open data API</Link>.</span>
+        parameters). Step-by-step instructions and safety notes are on the Vietnamese page of each formula.</span>
       </p>
       {rows.length === 0 && <p className="empty-state">No published formulas yet.</p>}
       {groups.map((g) => {

@@ -21,7 +21,7 @@ Một cộng đồng nguồn mở nơi mọi người **xem, tải về và tự
 | N2b | Bản đã xuất bản là bất biến | Không sửa trực tiếp; thay đổi đi qua bản sao (`fork_recipe`): phiên bản mới của tác giả thay bản cũ khi được duyệt, bản cũ chuyển `archived` |
 | N3 | Không giấu rủi ro | Cảnh báo “Nguy hiểm” chờ duyệt vẫn hiển thị kèm nhãn |
 | N4 | Mọi thay đổi trạng thái đều truy vết được | Bảng `moderation_events` |
-| N5 | Dữ liệu là nguồn mở, ứng dụng là một cách hiển thị | Bộ dữ liệu gốc trong `data/`, xuất JSON đầy đủ qua `/api/export` |
+| N5 | Dữ liệu là nguồn mở, ứng dụng là một cách hiển thị | Bộ dữ liệu gốc trong `data/`, tải từng công thức dạng JSON, CSV |
 | N6 | Chi phí vận hành gần bằng 0 giai đoạn đầu | Vercel + Supabase gói miễn phí, không có máy chủ riêng |
 | N7 | Tiếng Việt trước | Nội dung `*_vi`, giao diện tiếng Việt; tiếng Anh là trường phụ |
 
@@ -61,7 +61,6 @@ app/                          Next.js App Router
   my/                         Công thức của tôi
   admin/                      Kiểm duyệt: cảnh báo, công thức, lịch sử, vai trò
   api/recipes/[slug]/         Tải một công thức (JSON)
-  api/export/                 Tải toàn bộ công thức đã xuất bản
   login/, auth/               Đăng nhập bằng liên kết email, callback, đăng xuất
   about/                      Giới thiệu, giấy phép, miễn trừ
 components/                   RecipeEditor (client), Warnings
@@ -170,7 +169,6 @@ Hàm `review_warning()` dùng cho trang quản trị; trigger `safety_warnings_g
 | Đường dẫn | Nội dung |
 |---|---|
 | `GET /api/recipes/{slug}?batch=50` | `opencosmetic.recipe` v1: thành phần kèm gam, các bước, nhãn INCI, cảnh báo, giấy phép và dòng ghi nguồn |
-| `GET /api/export` | `opencosmetic.bundle` v1: mọi công thức đã xuất bản |
 | Supabase REST (`/rest/v1/...`) | Dùng được trực tiếp với khóa công khai, chịu cùng RLS |
 
 Định dạng có trường `format_version`; thay đổi không tương thích phải tăng số phiên bản.
@@ -180,7 +178,7 @@ Hàm `review_warning()` dùng cho trang quản trị; trigger `safety_warnings_g
 - Không có bí mật trong repo. `.env.local` chỉ chứa URL và khóa công khai.
 - Hàm `security definer` đều đặt `search_path = ''` và tự kiểm tra quyền ở đầu hàm.
 - Đăng nhập không mật khẩu (magic link, PKCE). Cần SMTP riêng trước khi mở cho người dùng thật.
-- Sao lưu: Supabase gói miễn phí không có sao lưu theo thời điểm; `/api/export` và `pg_dump` định kỳ là phương án tạm.
+- Sao lưu: Supabase gói miễn phí không có sao lưu theo thời điểm; `pg_dump` định kỳ là phương án tạm.
 
 ## 10. Kiểm thử hiện có
 

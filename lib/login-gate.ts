@@ -1,7 +1,7 @@
 /**
  * Những trang chỉ thành viên đã đăng nhập mới xem được: chi tiết công thức (kể cả bản tiếng Anh)
  * và mọi trang mua nguyên liệu (bộ kit, giỏ đi chợ, mua chung, nơi mua).
- * Danh sách công thức, cộng đồng, danh mục nguyên liệu và API dữ liệu mở vẫn công khai.
+ * Danh sách công thức, cộng đồng và danh mục nguyên liệu vẫn công khai.
  */
 const GATED = [
   /^\/recipes\/.+/,
