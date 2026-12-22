@@ -94,29 +94,21 @@ export default async function MyEquipmentPage() {
       )}
 
       <form action={saveMyEquipment}>
-        {EQUIP_CATEGORY_ORDER.map((cat) => {
-          const items = list.filter((e) => e.category === cat)
-          if (!items.length) return null
-          return (
-            <section key={cat}>
-              <h2 className="h3-size">{EQUIP_CATEGORY[cat]}</h2>
-              <ul className="tool-grid">
-                {items.map((e) => (
-                  <li key={e.id}>
-                    <label className="tool kit-tool">
-                      <input type="checkbox" name="eq" value={e.id} defaultChecked={have.has(e.id)} />
-                      <EquipIcon id={e.id} size={44} />
-                      <span className="small"><strong>{e.name_vi}</strong>
-                        {EQUIP_GUIDE[e.id]?.essential === 'all' && <span className="tiny muted block">bộ tối thiểu</span>}
-                        {unlock.get(e.id) && !have.has(e.id) ? <span className="tiny block accent">mở thêm {unlock.get(e.id)} công thức</span> : null}
-                      </span>
-                    </label>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )
-        })}
+        <h2 className="h3-size">Dụng cụ</h2>
+        <ul className="tool-grid">
+          {EQUIP_CATEGORY_ORDER.flatMap((cat) => list.filter((e) => e.category === cat)).map((e) => (
+            <li key={e.id}>
+              <label className="tool kit-tool">
+                <input type="checkbox" name="eq" value={e.id} defaultChecked={have.has(e.id)} />
+                <EquipIcon id={e.id} size={44} />
+                <span className="small"><strong>{e.name_vi}</strong>
+                  <span className="tiny muted block">{EQUIP_CATEGORY[e.category!]}{EQUIP_GUIDE[e.id]?.essential === 'all' && ' · bộ tối thiểu'}</span>
+                  {unlock.get(e.id) && !have.has(e.id) ? <span className="tiny block accent">mở thêm {unlock.get(e.id)} công thức</span> : null}
+                </span>
+              </label>
+            </li>
+          ))}
+        </ul>
         <div className="row sticky-save">
           <button className="btn" type="submit">Lưu bộ dụng cụ</button>
           <Link className="small" href="/equipment">Cách dùng từng dụng cụ</Link>

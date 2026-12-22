@@ -92,42 +92,33 @@ export default async function EquipmentPage() {
       </section>
 
       <h2>Dụng cụ</h2>
-      {EQUIP_CATEGORY_ORDER.map((cat) => {
-        const items = list.filter((e) => e.category === cat)
-        if (!items.length) return null
-        return (
-          <section key={cat} className="equip-cat">
-            <h3>{EQUIP_CATEGORY[cat]}</h3>
-            <div className="equip-cards">
-              {items.map((e) => {
-                const g = EQUIP_GUIDE[e.id]
-                return (
-                  <article key={e.id} id={e.id} className="card equip-card">
-                    <div className="equip-head">
-                      <EquipIcon id={e.id} size={56} title={e.name_vi} />
-                      <div>
-                        <h4 className="m-0">{e.name_vi}</h4>
-                        <div className="tiny muted">{count.get(e.id) ? `Dùng trong ${count.get(e.id)} công thức` : 'Chưa có công thức nào ghi'}{g?.essential && ' · nên có'}</div>
-                      </div>
-                    </div>
-                    {toggle(e)}
-                    {e.note && <p className="small m-xs">{e.note}</p>}
-                    {g && (
-                      <>
-                        <div className="small"><strong>Cách dùng</strong></div>
-                        <ol className="small tight-list">{g.use.map((u) => <li key={u}>{u}</li>)}</ol>
-                        <div className="small"><strong className="warn-text">Lỗi hay gặp</strong></div>
-                        <ul className="small tight-list">{g.mistakes.map((u) => <li key={u}>{u}</li>)}</ul>
-                        {g.buy && <p className="tiny muted m-0">Nên mua: {g.buy}</p>}
-                      </>
-                    )}
-                  </article>
-                )
-              })}
-            </div>
-          </section>
-        )
-      })}
+      <div className="equip-cards">
+        {EQUIP_CATEGORY_ORDER.flatMap((cat) => list.filter((e) => e.category === cat)).map((e) => {
+          const g = EQUIP_GUIDE[e.id]
+          return (
+            <article key={e.id} id={e.id} className="card equip-card">
+              <div className="equip-head">
+                <EquipIcon id={e.id} size={56} title={e.name_vi} />
+                <div>
+                  <h3 className="m-0">{e.name_vi}</h3>
+                  <div className="tiny muted">{EQUIP_CATEGORY[e.category!]} · {count.get(e.id) ? `dùng trong ${count.get(e.id)} công thức` : 'chưa có công thức nào ghi'}{g?.essential && ' · nên có'}</div>
+                </div>
+              </div>
+              {toggle(e)}
+              {e.note && <p className="small m-xs">{e.note}</p>}
+              {g && (
+                <>
+                  <div className="small"><strong>Cách dùng</strong></div>
+                  <ol className="small tight-list">{g.use.map((u) => <li key={u}>{u}</li>)}</ol>
+                  <div className="small"><strong className="warn-text">Lỗi hay gặp</strong></div>
+                  <ul className="small tight-list">{g.mistakes.map((u) => <li key={u}>{u}</li>)}</ul>
+                  {g.buy && <p className="tiny muted m-0">Nên mua: {g.buy}</p>}
+                </>
+              )}
+            </article>
+          )
+        })}
+      </div>
 
       <h2>Thao tác</h2>
       <div className="tech-cards">
