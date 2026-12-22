@@ -1,0 +1,44 @@
+name: Chép cơ sở dữ liệu sang Singapore
+
+# Chạy tay để chép dự án Supabase ở Tokyo sang dự án mới ở Singapore rồi đối chiếu hai bên.
+# Dự án Tokyo chỉ được đọc; dự án Singapore bị thay hoàn toàn. Xem docs/CHUYEN-VUNG.md.
+# Cần thêm khoá bí mật SUPABASE_DB_URL_SG: chuỗi Session pooler của dự án Singapore, có mật khẩu.
+
+on:
+  workflow_dispatch:
+    inputs:
+      allow_dst_sessions:
+        description: 'Vẫn ghi đè dù dự án Singapore đã có người đăng nhập (chỉ dùng khi đó là lần đăng nhập thử)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: migrate
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    name: Chép và đối chiếu
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cài công cụ PostgreSQL 17
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-client-17
+
+      - name: Chép và đối chiếu
+        run: scripts/copy-region.sh
+        env:
+          SRC_URL: ${{ secrets.SUPABASE_DB_URL }}
+          DST_URL: ${{ secrets.SUPABASE_DB_URL_SG }}
+          SRC_REF: ssydjzrxpywvrabbpllm
+          DST_REF: sfpvladjsubecaplrggh
+          ALLOW_DST_SESSIONS: ${{ inputs.allow_dst_sessions }}
