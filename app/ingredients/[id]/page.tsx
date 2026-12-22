@@ -362,14 +362,17 @@ export default async function IngredientPage({ params, searchParams }: { params:
                   </dl>
                 )}
                 {ranges.length > 0 && (
-                  <table className="small">
-                    <thead><tr><th>Tác dụng</th><th className="num">Khoảng tối ưu</th><th>Ghi chú</th></tr></thead>
-                    <tbody>
+                  <>
+                    <p className="small range-title"><strong>Khoảng tối ưu theo tác dụng</strong></p>
+                    <ul className="range-list small">
                       {ranges.map((r) => (
-                        <tr key={r.id}><td>{r.effect_vi}</td><td className="num">{num(r.min_pct)}–{num(r.max_pct)}%</td><td>{r.note_vi}</td></tr>
+                        <li key={r.id}>
+                          <div>{r.effect_vi}{r.note_vi && <div className="muted">{r.note_vi}</div>}</div>
+                          <div className="range-value"><strong>{num(r.min_pct)}–{num(r.max_pct)}%</strong></div>
+                        </li>
                       ))}
-                    </tbody>
-                  </table>
+                    </ul>
+                  </>
                 )}
               </ProtectedContent>
             ) : (
