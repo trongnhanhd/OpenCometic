@@ -612,6 +612,29 @@ a.chip:hover { border-color: var(--accent); }
   .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
   .hero-stats > div { min-width: 0; }
 }
+.recipe-hero h1 { font-size: 2.25rem; line-height: 1.17; letter-spacing: -0.5px; margin: 0; }
+@media (max-width: 640px) { .recipe-hero h1 { font-size: 1.7rem; } }
+.recipe-cta { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 1rem 0; position: relative; }
+.recipe-cta > a.small { display: inline-flex; align-items: center; gap: 0.3rem; }
+.recipe-cta > a.small .icon { font-size: 18px; }
+#an-toan { scroll-margin-top: 80px; }
+.recipe-more > summary { list-style: none; display: inline-block; cursor: pointer; }
+.recipe-more > summary::-webkit-details-marker { display: none; }
+.recipe-more-body { position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 20; margin: 0; box-shadow: var(--shadow-pop); display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.recipe-more-body > div { display: grid; gap: 0.45rem; align-content: start; justify-items: start; }
+.recipe-more-body > .share { grid-column: 1 / -1; display: flex; }
+.recipe-tabs .hub-tabs { position: sticky; top: 68px; z-index: 5; background: var(--bg); }
+.hub-tabs button { flex: none; padding: 0.7rem 0.9rem; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
+.hub-tabs button:hover { color: var(--accent); }
+.hub-tabs button.active { color: var(--accent); border-bottom-color: var(--accent); }
+@media (max-width: 900px) { .recipe-tabs .hub-tabs { top: 60px; } }
+@media (max-width: 640px) { .hub-tabs button { padding: 0.7rem 0.42rem; font-size: 0.86rem; } }
+.recipe-panel [id], #cong-cu { scroll-margin-top: 130px; }
+@media screen { .recipe-panel.off { display: none; } }
+/* Cảnh báo luôn hiện đủ; máy tính xếp hai cột cho gọn */
+#an-toan .warning-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 0.6rem; }
+#an-toan .warning-list > .warning { margin: 0; }
+.recipe-steps li { margin-bottom: 0.6rem; }
 .recipe-aside { display: grid; gap: 1rem; align-content: start; }
 .recipe-aside .license { margin-top: 0 !important; border-radius: var(--radius-lg); }
 .recipe-aside .legal-cta h3 { font-size: 1rem; font-family: var(--font-body); font-weight: 600; margin: 0; display: flex; gap: 0.4rem; align-items: center; }

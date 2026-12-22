@@ -65,7 +65,7 @@ export default async function HistoryPage({ params }: { params: Promise<{ slug: 
         {r.status === 'published' && !draftNext && (
           <p className="small mb-0">
             {isAuthor ? 'Có phản hồi mới hoặc muốn chỉnh công thức? ' : 'Muốn biến tấu công thức này? '}
-            <Link href={`/recipes/${r.slug}#cong-dong`}>{isAuthor ? 'Tạo phiên bản mới' : 'Tạo bản phái sinh'}</Link> từ trang công thức; bản đang xuất bản giữ nguyên tới khi bản mới được duyệt.
+            <Link href={`/recipes/${r.slug}#cong-cu`}>{isAuthor ? 'Tạo phiên bản mới' : 'Tạo bản phái sinh'}</Link> từ trang công thức; bản đang xuất bản giữ nguyên tới khi bản mới được duyệt.
             {' '}<Link href={`/recipes/${r.slug}/optimize`}>Xem gợi ý cải tiến</Link>.
           </p>
         )}

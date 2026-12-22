@@ -35,6 +35,7 @@ import Flash from '@/components/Flash'
 import SelfKit, { type SelfKitRow } from '@/components/SelfKit'
 import { KIT_SELECT, fmtBatch, kitIncludes, kitPrice, shipText, type Kit } from '@/lib/kits'
 import Icon from '@/components/Icon'
+import RecipeTabs from '@/components/recipes/RecipeTabs'
 import RecipeReviews, { type MyReview, type RecipeReview, type ReviewSummary } from '@/components/RecipeReviews'
 import BatchCalculator from './BatchCalculator'
 import PhHelper from './PhHelper'
@@ -264,658 +265,274 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
     r.ph_min ?? null,
   )
 
-  // Công thức Pro và độc quyền: chặn sao chép và đóng dấu chìm tên người xem (tác giả và ban quản trị không bị chặn)
-  const protect = (isPremiumRecipe || r.visibility === 'exclusive') && !locked && !isAuthor && !isStaff
-  const page = (
-    <article>
-      <nav className="crumbs small" aria-label="Đường dẫn">
-        {isPremiumRecipe ? <Link href="/nang-cap">Công thức Pro</Link> : <Link href="/">Công thức mở</Link>}
-        <span aria-hidden="true">/</span><span>{r.title_vi}</span>
-      </nav>
+  const canMake = !locked && r.steps.length > 0
+  const feedbackCount = (stats?.rating_count ?? 0) + ((comments ?? []) as { status: string }[]).filter((c) => c.status === 'visible').length
 
-      {archived && (
-        <div className="notice status-notice">
-          <strong>Đây là phiên bản cũ (phiên bản {r.version}).</strong>{' '}
-          {r.successor ? (
-            <>Đã có <Link href={`/recipes/${r.successor.slug}`}>phiên bản {r.successor.version}</Link>. Hãy dùng bản mới nhất khi làm. <Link href={`/recipes/${r.slug}/history`}>Xem lịch sử phiên bản</Link>.</>
-          ) : (
-            <>Công thức này đã được lưu trữ và không còn được khuyến nghị.</>
-          )}
-        </div>
-      )}
-
-      {!published && !archived && (
-        <div className="notice status-notice">
-          <strong>Trạng thái: {label(RECIPE_STATUS, r.status)}.</strong> Chỉ tác giả và điều hành viên thấy trang này.
-          {(blockers as string[] | null)?.length ? (
-            <> Chưa thể xuất bản vì còn {(blockers as string[]).length} cảnh báo nguy hiểm chưa duyệt: {(blockers as string[]).join(', ')}.</>
-          ) : (
-            <> Không còn cảnh báo nguy hiểm nào chặn xuất bản.</>
-          )}
-          {isStaff && <> <Link href="/admin">Mở trang kiểm duyệt</Link>.</>}
-          {r.status === 'rejected' && isAuthor && (
-            <div className="mt-s">
-              Điều hành viên đã trả công thức về để sửa. Bấm <Link href={`/recipes/${r.slug}/edit`}>Sửa</Link>: khi lưu, công thức chuyển về nháp,
-              sau đó bạn gửi duyệt lại.
-            </div>
-          )}
-          {lastNote && (
-            <div className="review-note mt-s">
-              <strong>Ghi chú của người duyệt</strong> <span className="muted small">({label(RECIPE_STATUS, lastNote.to_status)}, {new Date(lastNote.created_at).toLocaleString('vi-VN')})</span>
-              <div className="prewrap">{lastNote.note}</div>
-              {reviewNotes.length > 1 && (
-                <details className="small">
-                  <summary>Ghi chú trước ({reviewNotes.length - 1})</summary>
-                  <ul>
-                    {reviewNotes.slice(1).map((n, i) => (
-                      <li key={i}>{new Date(n.created_at).toLocaleString('vi-VN')} · {label(RECIPE_STATUS, n.to_status)}: {n.note}</li>
-                    ))}
-                  </ul>
-                </details>
-              )}
-            </div>
-          )}
-        </div>
-      )}
-
-      {showChecks && (
-        <div className="card validation tool-card">
-          <h3 className="aside-title"><Icon name="verified" /> Kiểm tra tự động</h3>
-          {checkList.length === 0 ? (
-            <p className="small m-s">Đạt tất cả quy tắc: tổng 100%, chất bảo quản, pH, giới hạn EU/ASEAN.</p>
-          ) : (
-            <ul className="small">
-              {checkList.map((c, i) => (
-                <li key={i} className={c.level === 'error' ? 'error-item' : 'notice-item'}>
-                  {c.level === 'error' ? 'Lỗi: ' : 'Lưu ý: '}{c.message}
-                </li>
-              ))}
-            </ul>
-          )}
-          <div className="row">
-            {canEdit && <Link className="btn secondary small pill" href={`/recipes/${r.slug}/edit`}>Sửa</Link>}
-            {(isStaff || isAuthor) && r.visibility !== 'exclusive' && <Link className="btn secondary small pill" href={`/recipes/${r.slug}/translate`}>Dịch tiếng Anh</Link>}
-            {r.status === 'draft' && (isAuthor || isStaff) && (
-              <form action={changeStatusAction}>
-                <input type="hidden" name="id" value={r.id} />
-                <input type="hidden" name="slug" value={r.slug} />
-                <input type="hidden" name="status" value="pending_review" />
-                <button className="btn small pill" type="submit" disabled={checkErrors.length > 0 || premiumMissing > 0}>Gửi duyệt</button>
-              </form>
-            )}
-            {r.status === 'pending_review' && isAuthor && (
-              <form action={changeStatusAction}>
-                <input type="hidden" name="id" value={r.id} />
-                <input type="hidden" name="slug" value={r.slug} />
-                <input type="hidden" name="status" value="draft" />
-                <button className="btn secondary small pill" type="submit">Rút về nháp để sửa</button>
-              </form>
-            )}
-          </div>
-          {r.contains_water && r.status === 'draft' && (
-            <p className="muted small mb-0">
-              Khi gửi duyệt, hệ thống tự thêm một cảnh báo bảo quản mức nguy hiểm. Công thức chỉ được xuất bản sau khi cảnh báo này được duyệt.
+  const ingredientsTab = (
+    <div className="layout-2">
+      <div>
+        {locked ? (
+          <div className="card paywall">
+            <h2 className="mt-0">Công thức chi tiết dành cho thành viên Pro</h2>
+            <p>
+              Tỷ lệ từng thành phần theo pha và nhiệt độ, quy trình từng bước, danh sách dụng cụ, công cụ tính theo khối lượng mẻ,
+              bản in và file tải về chỉ mở cho thành viên Pro.
             </p>
-          )}
-        </div>
-      )}
-      {premiumList.length > 0 && (
-        <div className="card premium-standards tool-card">
-          <h3 className="aside-title"><Icon name="auto_awesome" /> Tiêu chuẩn công thức Pro{' '}
-          <span className={`chip ${premiumMissing ? 'danger' : 'mint'}`}>
-            {premiumMissing ? `Còn thiếu ${premiumMissing}/${premiumList.length}` : `Đạt ${premiumList.length}/${premiumList.length}`}
-          </span></h3>
-          <div className="standards-grid">
-            {premiumGroups.map((g) => (
-              <div key={g}>
-                <div className="small"><strong>{g}</strong></div>
-                <ul className="small standards">
-                  {premiumList.filter((c) => c.group_vi === g).map((c) => (
-                    <li key={c.code} className={c.ok ? 'pass' : 'fail'}>{c.ok ? '✓' : '✗'} {c.requirement_vi}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <div className="row">
+              {user ? (
+                <Link className="btn" href="/nang-cap#goi">Nâng cấp Pro</Link>
+              ) : (
+                <Link className="btn" href={`/login?next=/recipes/${r.slug}`}>Đăng nhập để nâng cấp Pro</Link>
+              )}
+              <Link className="btn secondary" href="/nang-cap">Xem các công thức Pro</Link>
+            </div>
           </div>
-          <p className="muted small mb-0">
-            Công thức Pro chỉ gửi duyệt và xuất bản được khi đạt đủ các tiêu chuẩn trên.
-          </p>
-        </div>
-      )}
-      {isStaff && !published && !archived && r.visibility !== 'exclusive' && (
-        <form action={setVisibilityAction} className="small no-print row tool-row">
-          <input type="hidden" name="id" value={r.id} />
-          <input type="hidden" name="slug" value={r.slug} />
-          <input type="hidden" name="visibility" value={isPremiumRecipe ? 'public' : 'premium'} />
-          <button className="btn secondary small pill" type="submit">
-            {isPremiumRecipe ? 'Chuyển thành công thức mở' : 'Chuyển thành công thức Pro'}
-          </button>
-          <span className="muted">
-            Loại hiện tại: {isPremiumRecipe ? 'công thức Pro (chỉ thành viên Pro xem đủ)' : 'công thức mở (CC BY-SA 4.0)'}. Chỉ đổi được trước khi xuất bản.
-          </span>
-        </form>
-      )}
-      {published && user && (r.visibility === 'public' || isStaff) && (
-        <form action={forkRecipeAction} className="small no-print row tool-row">
-          <input type="hidden" name="id" value={r.id} />
-          <input type="hidden" name="slug" value={r.slug} />
-          <button className="btn secondary small pill" type="submit">
-            {isAuthor ? `Tạo phiên bản mới (phiên bản ${r.version + 1})` : 'Tạo bản phái sinh'}
-          </button>
-          <span className="muted">
-            {isAuthor
-              ? 'Công thức đã xuất bản không sửa trực tiếp. Bản sao được duyệt lại rồi mới thay bản hiện tại.'
-              : 'Sao chép công thức thành bản nháp của bạn, tự ghi nguồn bản gốc theo CC BY-SA.'}
-          </span>
-        </form>
-      )}
+        ) : (
+          <>
+            <h2 className="sr-only">Thành phần</h2>
+            <BatchCalculator slug={r.slug} phases={calcPhases} defaultBatch={r.default_batch_g} prices={myPrices} community={communityPrices} />
+            {r.contains_water && r.ph_min != null && r.ph_max != null && <PhHelper min={Number(r.ph_min)} max={Number(r.ph_max)} defaultBatch={r.default_batch_g} />}
+          </>
+        )}
 
-      <Flash />
+        <h2>Nhãn thành phần (INCI)</h2>
+        <p className="small">{r.inci_label.join(', ')}</p>
+        <p className="muted small">Thứ tự tự sinh: trên 1% giảm dần, từ 1% trở xuống xếp sau, chất chỉnh pH cuối cùng.</p>
 
-      {isAuthor && <DevFlow current={3} slug={r.slug} />}
-      <header className="recipe-hero">
-        <div className="hero-badges">
-          {r.visibility === 'exclusive' && <span className="badge">Công thức độc quyền</span>}
-          {isPremiumRecipe && <span className="badge premium">Pro</span>}
-          {endorsements.length > 0 && <a href="#tham-dinh" className="badge endorsed">✓ Đã thẩm định bởi {endorsements.length} chuyên gia</a>}
-        </div>
-        <div className="hero-title">
-          <h1>{r.title_vi}</h1>
-          <Link className="version-pill mono" href={`/recipes/${r.slug}/history`} title={`Phiên bản ${r.version}: xem lịch sử phiên bản`}>v{r.version}</Link>
-        </div>
-        {r.title_en && <div className="hero-en">{r.title_en}</div>}
-        {r.description_vi && <p className="lead">{r.description_vi}</p>}
-        {r.origin && (
-          <div className="muted small">
-            {r.is_new_version ? `Phiên bản ${r.version}, thay cho ` : 'Bản phái sinh của '}
-            <Link href={`/recipes/${r.origin.slug}`}>
-              {r.is_new_version ? `phiên bản ${r.origin.version}` : `“${r.origin.title_vi}” – ${r.origin.author_display}`}
-            </Link>
-            {' · '}<Link href={`/recipes/${r.slug}/compare`}>{r.is_new_version ? 'Xem thay đổi' : 'So sánh với bản gốc'}</Link>
-            {forkTree && <> · <a href="#cay-phai-sinh">Xem cây phái sinh</a></>}
-            {r.is_new_version && <> · <Link href={`/recipes/${r.slug}/history`}>Lịch sử phiên bản</Link></>}
+        {(r.benefits_vi || r.usage_vi || r.target_users_vi) && (
+          <div className="recipe-details">
+            {r.benefits_vi && <><h2>Công dụng</h2><p className="prewrap">{r.benefits_vi}</p></>}
+            {r.usage_vi && <><h2>Cách dùng</h2><p className="prewrap">{r.usage_vi}</p></>}
+            {r.target_users_vi && <><h2>Đối tượng sử dụng</h2><p className="prewrap">{r.target_users_vi}</p></>}
           </div>
         )}
-        {!r.origin && forkTree && (
-          <div className="muted small">
-            Có {forkTree.size - 1} bản phái sinh từ công thức này · <a href="#cay-phai-sinh">Xem cây phái sinh</a>
-          </div>
-        )}
-        <div className="chips">
-          <span className="chip big">{label(CATEGORY, r.category)}</span>
-          <span className="chip big">{label(DIFFICULTY, r.difficulty)}</span>
-          <span className="chip big">{label(PRODUCT_TYPE, r.product_type)}</span>
-          {r.tags.map((t) => <Link key={t.id} className="chip big" href={`/?tag=${t.id}`}>{t.label_vi}</Link>)}
-          {r.allergen_flags.map((a) => <span key={a} className="chip danger">Dị ứng: {a}</span>)}
-        </div>
-        <dl className="hero-stats">
-          <div><dt>Đánh giá</dt><dd className="mono">{stats?.rating_count ? <>★ {Number(stats.avg_stars).toFixed(1)}<small> ({stats.rating_count})</small></> : '—'}</dd></div>
-          <div><dt>Đã làm thử</dt><dd className="mono">{stats?.make_count ?? 0}</dd></div>
-          {r.ph_min != null && <div><dt>pH mục tiêu</dt><dd className="mono accent">{r.ph_min}–{r.ph_max}</dd></div>}
-          <div><dt>Mẻ chuẩn</dt><dd className="mono">{r.default_batch_g} g</dd></div>
-          {r.active_time_min != null && <div><dt>Thời gian làm</dt><dd className="mono">~{r.active_time_min} phút</dd></div>}
-          {r.estimated_shelf_life_months != null && <div><dt>Hạn dùng</dt><dd className="mono">{r.estimated_shelf_life_months} tháng</dd></div>}
-        </dl>
-      </header>
-      {openKits.length > 0 && (
-        <div className="card buy-banner no-print">
-          <Icon name="shopping_cart" />
-          <div>
-            <strong>Mua bộ kit cân sẵn, nhận về là làm</strong>
-            <div className="small muted">{openKits.length} bộ kit từ {kitPrice(openKits[0])} · không phải mua cả chai lớn cho một mẻ nhỏ</div>
-          </div>
-          <div className="row-actions">
-            <Link className="btn pill small-btn" href={`/kits/${openKits[0].id}/mua`}>Mua nhanh</Link>
-            {openKits.length > 1 && <Link className="btn secondary pill small-btn" href="#bo-kit">So sánh {openKits.length} bộ</Link>}
-          </div>
-        </div>
-      )}
-      {openKits.length === 0 && selfKitRows.length > 0 && (
-        <div className="card buy-banner no-print">
-          <Icon name="shopping_cart" />
-          <div>
-            <strong>Bộ kit cho công thức này: {selfKitRows.length} nguyên liệu</strong>
-            <div className="small muted">
-              Mẻ {kitBatch} g{selfKitEstimate > 0 && <> · ước tính {formatVnd(Math.round(selfKitEstimate / 100) * 100)}</>} · kèm nơi mua rẻ nhất từng món
-            </div>
-          </div>
-          <div className="row-actions">
-            <Link className="btn pill small-btn" href="#bo-kit">Xem bộ kit</Link>
-            <Link className="btn secondary pill small-btn" href={`/recipes/${r.slug}/mua`}>Đi chợ</Link>
-          </div>
-        </div>
-      )}
-      {published && r.visibility !== 'exclusive' && <ShareButtons url={`${SITE_URL}/recipes/${r.slug}`} title={r.title_vi} />}
-      {(published || archived) && (
-        <div className="row small no-print recipe-actions">
-          {user ? (
-            <form action={toggleFavorite}>
-              <input type="hidden" name="slug" value={r.slug} />
-              <input type="hidden" name="recipe_id" value={r.id} />
-              <input type="hidden" name="on" value={isFavorite ? '0' : '1'} />
-              <button className="btn secondary small pill" type="submit">{isFavorite ? '♥ Đã lưu yêu thích' : '♡ Lưu vào yêu thích'}</button>
-            </form>
-          ) : (
-            <Link href={`/login?next=/recipes/${r.slug}`}>Đăng nhập để lưu công thức yêu thích</Link>
-          )}
-          {isFavorite && <Link href="/my/favorites">Xem công thức yêu thích</Link>}
-          <Link className="btn secondary small pill" href={`/recipes/${r.slug}/optimize`}>Tối ưu và cải tiến</Link>
-          <Link className="btn secondary small pill" href={`/recipes/${r.slug}/history`}>Lịch sử phiên bản</Link>
-          {(isAuthor || r.visibility === 'public') ? (
-            <Link className="btn secondary small pill" href={`/my/pif?recipe=${r.slug}#xem-truoc`}>Lập hồ sơ PIF</Link>
-          ) : (
-            <span className="btn secondary small pill" aria-disabled="true" title="Công thức Pro và Đặt thiết kế cần giấy phép thương mại">Hồ sơ PIF: cần giấy phép thương mại, sắp có</span>
-          )}
-          {user && published && (
-            <details>
-              <summary>Lưu vào bộ sưu tập</summary>
-              <form action={addToCollection} className="card stack small pop-form">
-                <input type="hidden" name="slug" value={r.slug} />
-                <input type="hidden" name="recipe_id" value={r.id} />
-                {myCols.length > 0 && (
-                  <select name="collection_id" defaultValue={myCols[0].id}>
-                    {myCols.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
-                  </select>
-                )}
-                <input name="new_title" maxLength={100} placeholder={myCols.length ? 'hoặc tạo bộ mới: tên bộ' : 'Tên bộ sưu tập mới'} required={myCols.length === 0} />
-                <input name="note" maxLength={300} placeholder="Ghi chú (không bắt buộc)" />
-                <button className="btn small-btn" type="submit">Lưu</button>
-              </form>
-            </details>
-          )}
-          {user && !isAuthor && published && <ReportButton type="recipe" id={r.id} back={`/recipes/${r.slug}`} label="Báo cáo công thức" />}
-        </div>
-      )}
-
-      <div className="layout-2">
-        <div>
-          <h2>Cảnh báo an toàn</h2>
-          {hazards.length > 0 && (
+        <section id="bo-kit" className="no-print">
+          <h2>Mua nguyên liệu</h2>
+          {kits.length > 0 && (
             <>
-              <p className="small mb-0"><strong>Kiểm tra tự động chất cấm và phối hợp</strong></p>
-              <Hazards hazards={hazards} />
-              {hazards.some((h) => h.level === 'fail') && (
-                <details className="small"><summary>Xem quy tắc chất cấm và giới hạn cộng dồn</summary><HazardRules heading="h3" /></details>
-              )}
-            </>
-          )}
-          <Warnings warnings={r.warnings} showAll={isStaff} />
-
-          {(r.benefits_vi || r.usage_vi || r.target_users_vi || r.contraindications_vi) && (
-            <div className="recipe-details">
-              {r.benefits_vi && <><h2>Công dụng</h2><p className="prewrap">{r.benefits_vi}</p></>}
-              {r.usage_vi && <><h2>Cách dùng</h2><p className="prewrap">{r.usage_vi}</p></>}
-              {r.target_users_vi && <><h2>Đối tượng sử dụng</h2><p className="prewrap">{r.target_users_vi}</p></>}
-              {r.contraindications_vi && <><h2>Không dùng cho / thận trọng</h2><p className="prewrap">{r.contraindications_vi}</p></>}
-            </div>
-          )}
-
-          <SkinCompat scores={(skinData ?? []) as SkinScore[]} declared={r.skin_types.filter((x) => x in SKIN_TYPE)} feedback={(fbSummary ?? []) as FeedbackSummary[]} />
-          {((skinData ?? []) as SkinScore[]).length > 0 && (
-            <ProfileFit
-              slug={r.slug}
-              recipeId={r.id}
-              loggedIn={!!user}
-              canFeedback={published || archived}
-              profiles={profiles}
-              current={currentProfile}
-              fit={fit}
-              mine={(myFb ?? null) as MyFeedback | null}
-            />
-          )}
-
-          {locked ? (
-            <div className="card paywall">
-              <h2 className="mt-0">Công thức chi tiết dành cho thành viên Pro</h2>
-              <p>
-                Tỷ lệ từng thành phần theo pha và nhiệt độ, quy trình từng bước, danh sách dụng cụ, công cụ tính theo khối lượng mẻ,
-                bản in và file tải về chỉ mở cho thành viên Pro.
-              </p>
-              <div className="row">
-                {user ? (
-                  <Link className="btn" href="/nang-cap#goi">Nâng cấp Pro</Link>
-                ) : (
-                  <Link className="btn" href={`/login?next=/recipes/${r.slug}`}>Đăng nhập để nâng cấp Pro</Link>
-                )}
-                <Link className="btn secondary" href="/nang-cap">Xem các công thức Pro</Link>
-              </div>
-            </div>
-          ) : (
-            <>
-              <h2>Thành phần</h2>
-              <BatchCalculator slug={r.slug} phases={calcPhases} defaultBatch={r.default_batch_g} prices={myPrices} community={communityPrices} />
-              {r.contains_water && r.ph_min != null && r.ph_max != null && <PhHelper min={Number(r.ph_min)} max={Number(r.ph_max)} defaultBatch={r.default_batch_g} />}
-
-              <h2 id="quy-trinh">Thứ tự chế tạo</h2>
-              <ProcessMap flow={flow} />
-              {procNotes.length > 0 && (
-                <ul className="proc-notes">
-                  {procNotes.map((n) => <li key={n.text} className={n.level}>{n.level === 'warn' ? 'Lưu ý: ' : ''}{n.text}</li>)}
-                </ul>
-              )}
-              {tempProf && (
-                <>
-                  <h3>Nhiệt độ theo thời gian</h3>
-                  <TempChart p={tempProf} />
-                </>
-              )}
-
-              <h2>Cách làm</h2>
-              <ol>{r.steps.map((s) => <li key={s.step_no}>{s.text_vi}</li>)}</ol>
-              {r.steps.length > 0 && (
-                <p><Link className="btn" href={`/recipes/${r.slug}/make`}>Bắt đầu làm từng bước</Link> <Link className="btn secondary" href={`/recipes/${r.slug}/print`}>In phiếu pha chế</Link>{' '}
-                  {r.status === 'published' && <><Link className="btn secondary" href={user ? `/my/batches?recipe=${encodeURIComponent(r.id)}#them-me` : `/login?next=${encodeURIComponent(`/my/batches?recipe=${r.id}`)}`}>Thêm vào nhật ký mẻ</Link>{' '}</>}
-                  <span className="muted small">Dụng cụ, lượng cân theo mẻ, nhiệt độ và hẹn giờ cho từng bước; bản in có ô ghi chép mẻ.</span></p>
-              )}
-
-              <h2>Dụng cụ</h2>
-              {myKit && myKit.size > 0 && r.equipment.length > 0 && (
-                <p className={`small ${kitMissing.length ? 'notice' : 'ok-text'}`}>
-                  {kitMissing.length
-                    ? <>Bạn có {r.equipment.length - kitMissing.length}/{r.equipment.length} dụng cụ. Còn thiếu: <strong>{kitMissing.map((e) => e.name_vi).join(', ')}</strong>.</>
-                    : <>Bạn có đủ {r.equipment.length} dụng cụ cho công thức này.</>}{' '}
-                  <Link href="/my/equipment">Bộ dụng cụ của tôi</Link>
-                </p>
-              )}
-              <ul className="equip-list">
-                {r.equipment.map((e) => (
-                  <li key={e.id} className={myKit && myKit.size ? (myKit.has(e.id) ? 'have' : 'lack') : ''}>
-                    <EquipIcon id={e.id} size={36} />
-                    <span>{e.name_vi}{e.note && <span className="muted small"> – {e.note}</span>}
-                      {myKit && myKit.size > 0 && <span className="tiny block">{myKit.has(e.id) ? '✓ Bạn có' : '✕ Còn thiếu'}</span>}
-                    </span>
+              <h3 className="h3-size">Bộ kit đóng gói sẵn</h3>
+              <p className="small muted">Nguyên liệu đã cân sẵn, do thành viên Pro đăng bán. Đặt mua rồi làm theo các bước ở trên.</p>
+              <ul className="kit-list">
+                {kits.map((k) => (
+                  <li key={k.id} className="card kit-row">
+                    <div>
+                      <Link className="title" href={`/kits/${k.id}`}><strong>{k.title}</strong></Link>
+                      {k.status === 'sold_out' && <span className="chip"> Tạm hết hàng</span>}
+                      <div className="small muted">{fmtBatch(k.batch_g)} thành phẩm · {kitIncludes(k)} · phí gửi {shipText(k.ship_fee_vnd)} · {k.seller?.display_name ?? 'Thành viên'}</div>
+                    </div>
+                    <div className="row-actions">
+                      <span className="kit-price mono">{kitPrice(k)}</span>
+                      {k.status === 'open' && k.seller_id !== user?.id && <Link className="btn pill small-btn" href={`/kits/${k.id}/mua`}>Mua nhanh</Link>}
+                    </div>
                   </li>
                 ))}
               </ul>
-              <p className="small"><Link href="/equipment">Cách dùng dụng cụ và các thao tác cơ bản</Link>{user && (!myKit || !myKit.size) && <> · <Link href="/my/equipment">Đánh dấu dụng cụ bạn có</Link></>}</p>
             </>
           )}
-
-          <section id="tuan-thu" className="compliance">
-            <h2>Tuân thủ pháp lý</h2>
-            <p className="small">
-              {r.target_regions?.length
-                ? <>Tác giả xác nhận công thức hướng tới khung pháp lý: <strong>{r.target_regions.map(regionName).join(', ')}</strong>.</>
-                : <>Tác giả chưa chọn khu vực pháp lý áp dụng.</>}
+          <details className="card self-kit-box">
+            <summary><strong>{openKits.length ? 'Hoặc tự gom bộ kit' : 'Tự gom bộ kit'}</strong> <span className="small muted">· {selfKitRows.length} nguyên liệu cho mẻ {kitBatch} g{selfKitEstimate > 0 && <>, ước tính {formatVnd(Math.round(selfKitEstimate / 100) * 100)}</>}</span></summary>
+            {openKits.length === 0 && <p className="small muted mt-s">Chưa có ai bán bộ kit đóng gói sẵn cho công thức này. Đây là bộ kit tự gom: mua đủ các món dưới đây là làm được một mẻ.</p>}
+            <SelfKit slug={r.slug} batch={kitBatch} rows={selfKitRows} inciOnly={r.inci_label ?? []} equipment={r.equipment} lockedNote={locked} />
+          </details>
+          {kitEligible && (
+            <p className="small mt-s">
+              {isPremium
+                ? <Link className="btn secondary pill small-btn" href={`/kits/new?recipe=${r.slug}`}><Icon name="add_circle" /> Đăng bán bộ kit đóng gói sẵn</Link>
+                : <>Bạn làm thành thạo công thức này? <Link href="/nang-cap#goi">Thành viên Pro</Link> đăng bán được bộ kit đóng gói sẵn.</>}
+              {' '}<Link href="/kits">Xem mọi bộ kit</Link>
             </p>
-            <form method="get" action={`/recipes/${r.slug}#tuan-thu`} className="row small no-print">
-              <span>Xem theo khu vực:</span>
-              {REGION_CODES.map((c) => (
-                <label key={c} className="check"><input type="checkbox" name="kv" value={c} defaultChecked={viewRegions.includes(c)} /> {regionName(c)}</label>
-              ))}
-              <button className="btn secondary small pill" type="submit">Xem</button>
-            </form>
-            <table className="small">
-              <thead><tr><th>Khu vực</th><th>Khung pháp lý áp dụng</th><th>Đánh giá</th></tr></thead>
-              <tbody>
-                {viewRegions.map((c) => {
-                  const g = regionInfo.get(c)
-                  const rows = legalRows.filter((x) => x.region_code === c)
-                  const v = regionVerdict(rows)
-                  return (
-                    <tr key={c}>
-                      <td><strong>{regionName(c)}</strong>{r.target_regions?.includes(c) && <div className="muted">tác giả đã chọn</div>}</td>
-                      <td>{g?.framework_vi}<div className="muted">{g?.authority_vi}</div></td>
-                      <td>
-                        {isPremium && !locked ? (
-                          <><span className={`verdict ${v.cls}`}>{v.text}</span>{' '}<Link href={`/recipes/${r.slug}/legal#${c.toLowerCase()}`}>Chi tiết</Link></>
-                        ) : (
-                          <span className="muted">Dành cho thành viên Pro</span>
-                        )}
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-            {!isPremium && (
-              <p className="small">
-                <Link href="/nang-cap#goi">Nâng cấp Pro</Link> để xem công thức đạt hay không đạt theo giới hạn thành phần của từng khu vực.
-              </p>
-            )}
-            <p className="muted small">
-              Đánh giá chỉ xét giới hạn thành phần (chất bảo quản, chất gây dị ứng…) trong dữ liệu OpenCosmetic; muốn bán sản phẩm vẫn cần
-              hoàn tất thủ tục công bố / đăng ký và ghi nhãn của thị trường đó. Không phải tư vấn pháp lý.
-            </p>
-          </section>
-
-          <h2>Nhãn thành phần (INCI)</h2>
-          <p className="small">{r.inci_label.join(', ')}</p>
-          <p className="muted small">Thứ tự tự sinh: trên 1% giảm dần, từ 1% trở xuống xếp sau, chất chỉnh pH cuối cùng.</p>
-        </div>
-
-        <aside className="recipe-aside">
-          <div className="panel">
-            <div className="panel-head">
-              <span className="spark"><Icon name="science" /></span>
-              <div>
-                <h2>Thông số công thức</h2>
-                <p className="small muted">Bảo quản, pH và tác giả</p>
-              </div>
-            </div>
-            <dl className="facts">
-              {r.ph_min != null && <><dt>pH mục tiêu</dt><dd>{r.ph_min}–{r.ph_max}</dd></>}
-              <dt>Chứa nước</dt><dd>{r.contains_water ? 'Có, bắt buộc chất bảo quản' : 'Không'}</dd>
-              {r.preservative_system.length > 0 && <><dt>Hệ bảo quản</dt><dd>{r.preservative_system.join(', ')}</dd></>}
-              {r.estimated_shelf_life_months != null && <><dt>Hạn dùng ước tính</dt><dd>{r.estimated_shelf_life_months} tháng</dd></>}
-              {r.storage_vi && <><dt>Bảo quản</dt><dd>{r.storage_vi}</dd></>}
-              {r.active_time_min != null && <><dt>Thời gian làm</dt><dd>~{r.active_time_min} phút</dd></>}
-              {r.cost_tier && <><dt>Chi phí</dt><dd>{label(COST, r.cost_tier)}</dd></>}
-              {r.skin_types.length > 0 && <><dt>Tác giả đề xuất</dt><dd>{r.skin_types.map((s) => label(SKIN, s)).join(', ')}</dd></>}
-              <dt>Thuần chay</dt><dd>{r.is_vegan ? 'Có' : 'Không'}</dd>
-              <dt>Tác giả</dt><dd>{r.author_id ? <UserLink id={r.author_id} name={r.author_display} /> : r.author_display}</dd>
-              <dt>Phiên bản</dt><dd>{r.version}</dd>
-            </dl>
-
-          </div>
-
-          {recipeIngIds.length > 0 && (
-            <div className="card no-print">
-              <h3 className="aside-title"><Icon name="tune" /> Cải tiến công thức này</h3>
-              <ul className="tool-list">
-                <li><Link href={`/lab?recipe=${r.slug}`}><Icon name="science" /> Sửa thử tỷ lệ trong Phòng pha chế</Link></li>
-                <li><Link href={`/ingredients?tray=${encodeURIComponent(remixTray)}#khay`}><Icon name="biotech" /> Đưa nguyên liệu vào khay, thêm bớt chất</Link></li>
-                <li><Link href={`/shopping?r=${encodeURIComponent(`${r.slug}:${Math.round(Number(r.default_batch_g ?? 100))}`)}`}><Icon name="shopping_cart" /> Đi chợ cho một mẻ</Link></li>
-              </ul>
-              {mySources.length > 0 && (
-                <>
-                  <p className="small m-0 mt-s"><strong>Bạn có nguồn riêng</strong> cho nguyên liệu trong công thức:</p>
-                  <ul className="small m-0">
-                    {mySources.map((x) => (
-                      <li key={x.id}>
-                        <Link href={`/my/sources#nguon-${x.id}`}>{x.name}</Link>
-                        <span className="muted"> · thay {ingNameOf.get(x.ingredient_id) ?? x.ingredient_id} · {(SOURCE_STAGE[x.stage] ?? x.stage).toLowerCase()}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="small muted m-0 mt-s">Làm mẻ rồi ghi nguồn ở trang mẻ để so kết quả với hàng mua.</p>
-                </>
-              )}
-            </div>
           )}
-
-          <div className="card legal-cta no-print">
-            <h3><Icon name="verified" /> Pháp lý và chức năng</h3>
-            <p className="small m-s">
-              Đối chiếu thành phần với quy định Mỹ, EU, ASEAN, Trung Quốc, Hàn Quốc, Việt Nam, kèm khoảng nồng độ và pH tối ưu{isPremium ? '.' : ' (dành cho thành viên Pro).'}
-            </p>
-            <div className="row">
-              <Link className="btn secondary small pill" href={`/recipes/${r.slug}/legal`}>Tra cứu pháp lý</Link>
-              <Link className="btn secondary small pill" href={`/giai-ma-nhan?recipe=${r.slug}#ket-qua`}>Phân tích khoảng tối ưu</Link>
-            </div>
-          </div>
-
-          {isPremiumRecipe ? (
-          <div className="license">
-            <strong>Công thức Pro · {PREMIUM_LICENSE_NAME}.</strong> Công thức do ban biên tập OpenCosmetic soạn và kiểm tra theo bộ
-            tiêu chuẩn Pro (công thức, quy trình, công dụng, đối tượng sử dụng). Thành viên Pro được tự làm để dùng cho bản thân;
-            không chia sẻ lại công thức.
-          </div>
-          ) : r.visibility === 'exclusive' ? (
-          <div className="license">
-            <strong>Công thức độc quyền · {EXCLUSIVE_LICENSE_NAME}.</strong> Công thức được thiết kế riêng theo hồ sơ da của người đặt.
-            Chỉ dùng cho bản thân; không chia sẻ lại, không bán công thức hay sản phẩm làm từ công thức này.
-            {r.request_id && (isStaff || user?.id === r.exclusive_for) && (
-              <div className="mt-s"><Link href={`/exclusive/${r.request_id}`}>Xem yêu cầu và hồ sơ da</Link></div>
-            )}
-          </div>
-          ) : (
-          <div className="license">
-            <strong>Giấy phép {LICENSE_NAME}.</strong> Bạn được tự do sao chép, chỉnh sửa và chia sẻ lại công thức này, kể cả
-            cho mục đích thương mại, miễn là ghi nguồn và chia sẻ bản phái sinh theo cùng giấy phép.{' '}
-            <a href={LICENSE_URL} rel="license">Xem giấy phép</a>
-            <div className="muted mt-s">
-              Ghi nguồn: “{r.title_vi}” – {r.author_display}, OpenCosmetic, phiên bản {r.version}
-              {r.origin && !r.is_new_version && <>; phái sinh từ “{r.origin.title_vi}” – {r.origin.author_display}</>}.
-            </div>
-          </div>
-          )}
-        </aside>
+        </section>
       </div>
 
-      {forkTree && <ForkTree tree={forkTree} currentId={r.id} currentSlug={r.slug} />}
-
-      {(endorsements.length > 0 || canEndorse) && (
-        <section id="tham-dinh">
-          <h2>Thẩm định chuyên môn</h2>
-          <p className="small muted">
-            Chuyên gia (dược sĩ, kỹ sư hoá mỹ phẩm…) do ban quản trị xác minh đọc công thức và ghi nhận xét. Thẩm định không thay cho kiểm nghiệm
-            vi sinh hay độ ổn định.
-          </p>
-          <ul className="forum-list">
-            {endorsements.map((e) => (
-              <li key={e.id} className="card">
-                <strong><UserLink id={e.expert_id} name={e.expert?.display_name} /></strong>
-                {e.expert?.expert_title && <span className="chip">{e.expert.expert_title}</span>}
-                <span className="small muted"> · phiên bản {e.version} · {new Date(e.created_at).toLocaleDateString('vi-VN')}</span>
-                {e.version !== r.version && <span className="small muted"> (công thức đã sửa sau khi thẩm định)</span>}
-                <div className="prewrap small">{e.note}</div>
-                {(e.expert_id === user?.id || isAdmin) && (
-                  <form action={withdrawEndorsement}>
-                    <input type="hidden" name="slug" value={r.slug} />
-                    <input type="hidden" name="id" value={e.id} />
-                    <button className="btn secondary small-btn" type="submit">{e.expert_id === user?.id ? 'Rút lại thẩm định' : 'Gỡ thẩm định'}</button>
-                  </form>
-                )}
-              </li>
-            ))}
-          </ul>
-          {canEndorse && (
-            <details>
-              <summary>Thẩm định công thức này</summary>
-              <form action={endorseRecipe} className="card stack small pop-form wide">
-                <input type="hidden" name="slug" value={r.slug} />
-                <input type="hidden" name="recipe_id" value={r.id} />
-                <textarea name="note" required minLength={20} maxLength={2000} rows={4}
-                  placeholder="Nhận xét: tỉ lệ, hệ bảo quản, pH, độ an toàn, điều kiện dùng; điểm cần lưu ý." />
-                <button className="btn" type="submit">Ghi nhận thẩm định</button>
-              </form>
-            </details>
+      <aside className="recipe-aside">
+        <div className="panel">
+          <div className="panel-head">
+            <span className="spark"><Icon name="science" /></span>
+            <div>
+              <h2>Thông số công thức</h2>
+              <p className="small muted">Bảo quản, pH và tác giả</p>
+            </div>
+          </div>
+          <dl className="facts">
+            {r.ph_min != null && <><dt>pH mục tiêu</dt><dd>{r.ph_min}–{r.ph_max}</dd></>}
+            <dt>Chứa nước</dt><dd>{r.contains_water ? 'Có, bắt buộc chất bảo quản' : 'Không'}</dd>
+            {r.preservative_system.length > 0 && <><dt>Hệ bảo quản</dt><dd>{r.preservative_system.join(', ')}</dd></>}
+            {r.estimated_shelf_life_months != null && <><dt>Hạn dùng ước tính</dt><dd>{r.estimated_shelf_life_months} tháng</dd></>}
+            {r.storage_vi && <><dt>Bảo quản</dt><dd>{r.storage_vi}</dd></>}
+            {r.active_time_min != null && <><dt>Thời gian làm</dt><dd>~{r.active_time_min} phút</dd></>}
+            {r.cost_tier && <><dt>Chi phí</dt><dd>{label(COST, r.cost_tier)}</dd></>}
+            {r.skin_types.length > 0 && <><dt>Tác giả đề xuất</dt><dd>{r.skin_types.map((s) => label(SKIN, s)).join(', ')}</dd></>}
+            <dt>Thuần chay</dt><dd>{r.is_vegan ? 'Có' : 'Không'}</dd>
+            <dt>Mẻ chuẩn</dt><dd>{r.default_batch_g} g</dd>
+            <dt>Tác giả</dt><dd>{r.author_id ? <UserLink id={r.author_id} name={r.author_display} /> : r.author_display}</dd>
+            <dt>Phiên bản</dt><dd><Link href={`/recipes/${r.slug}/history`}>{r.version}</Link></dd>
+            {r.tags.length > 0 && <><dt>Nhãn</dt><dd>{r.tags.map((t, i) => <span key={t.id}>{i > 0 && ', '}<Link href={`/?tag=${t.id}`}>{t.label_vi}</Link></span>)}</dd></>}
+          </dl>
+        </div>
+        {mySources.length > 0 && (
+          <div className="card no-print">
+              <p className="small m-0 mt-s"><strong>Bạn có nguồn riêng</strong> cho nguyên liệu trong công thức:</p>
+              <ul className="small m-0">
+                {mySources.map((x) => (
+                  <li key={x.id}>
+                    <Link href={`/my/sources#nguon-${x.id}`}>{x.name}</Link>
+                    <span className="muted"> · thay {ingNameOf.get(x.ingredient_id) ?? x.ingredient_id} · {(SOURCE_STAGE[x.stage] ?? x.stage).toLowerCase()}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="small muted m-0 mt-s">Làm mẻ rồi ghi nguồn ở trang mẻ để so kết quả với hàng mua.</p>
+          </div>
+        )}
+        {isPremiumRecipe ? (
+        <div className="license">
+          <strong>Công thức Pro · {PREMIUM_LICENSE_NAME}.</strong> Công thức do ban biên tập OpenCosmetic soạn và kiểm tra theo bộ
+          tiêu chuẩn Pro (công thức, quy trình, công dụng, đối tượng sử dụng). Thành viên Pro được tự làm để dùng cho bản thân;
+          không chia sẻ lại công thức.
+        </div>
+        ) : r.visibility === 'exclusive' ? (
+        <div className="license">
+          <strong>Công thức độc quyền · {EXCLUSIVE_LICENSE_NAME}.</strong> Công thức được thiết kế riêng theo hồ sơ da của người đặt.
+          Chỉ dùng cho bản thân; không chia sẻ lại, không bán công thức hay sản phẩm làm từ công thức này.
+          {r.request_id && (isStaff || user?.id === r.exclusive_for) && (
+            <div className="mt-s"><Link href={`/exclusive/${r.request_id}`}>Xem yêu cầu và hồ sơ da</Link></div>
           )}
-        </section>
-      )}
+        </div>
+        ) : (
+        <div className="license">
+          <strong>Giấy phép {LICENSE_NAME}.</strong> Bạn được tự do sao chép, chỉnh sửa và chia sẻ lại công thức này, kể cả
+          cho mục đích thương mại, miễn là ghi nguồn và chia sẻ bản phái sinh theo cùng giấy phép.{' '}
+          <a href={LICENSE_URL} rel="license">Xem giấy phép</a>
+          <div className="muted mt-s">
+            Ghi nguồn: “{r.title_vi}” – {r.author_display}, OpenCosmetic, phiên bản {r.version}
+            {r.origin && !r.is_new_version && <>; phái sinh từ “{r.origin.title_vi}” – {r.origin.author_display}</>}.
+          </div>
+        </div>
+        )}
+      </aside>
+    </div>
+  )
 
-      <section id="bo-kit" className="no-print">
-        <h2>Bộ kit nguyên liệu</h2>
-        {kits.length > 0 && (
+  const stepsTab = (
+    <>
+      <h2 className="sr-only">Cách làm</h2>
+      {procNotes.length > 0 && (
+        <ul className="proc-notes">
+          {procNotes.map((n) => <li key={n.text} className={n.level}>{n.level === 'warn' ? 'Lưu ý: ' : ''}{n.text}</li>)}
+        </ul>
+      )}
+      <ol className="recipe-steps">{r.steps.map((s) => <li key={s.step_no}>{s.text_vi}</li>)}</ol>
+      {canMake && <p className="no-print"><Link className="btn pill" href={`/recipes/${r.slug}/make`}>Bắt đầu làm từng bước</Link> <span className="muted small">Có lượng cân theo mẻ, nhiệt độ và hẹn giờ.</span></p>}
+
+      <h2>Dụng cụ</h2>
+      {myKit && myKit.size > 0 && r.equipment.length > 0 && (
+        <p className={`small ${kitMissing.length ? 'notice' : 'ok-text'}`}>
+          {kitMissing.length
+            ? <>Bạn có {r.equipment.length - kitMissing.length}/{r.equipment.length} dụng cụ. Còn thiếu: <strong>{kitMissing.map((e) => e.name_vi).join(', ')}</strong>.</>
+            : <>Bạn có đủ {r.equipment.length} dụng cụ cho công thức này.</>}{' '}
+          <Link href="/my/equipment">Bộ dụng cụ của tôi</Link>
+        </p>
+      )}
+      <ul className="equip-list">
+        {r.equipment.map((e) => (
+          <li key={e.id} className={myKit && myKit.size ? (myKit.has(e.id) ? 'have' : 'lack') : ''}>
+            <EquipIcon id={e.id} size={36} />
+            <span>{e.name_vi}{e.note && <span className="muted small"> – {e.note}</span>}
+              {myKit && myKit.size > 0 && <span className="tiny block">{myKit.has(e.id) ? '✓ Bạn có' : '✕ Còn thiếu'}</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="small"><Link href="/equipment">Cách dùng dụng cụ và các thao tác cơ bản</Link>{user && (!myKit || !myKit.size) && <> · <Link href="/my/equipment">Đánh dấu dụng cụ bạn có</Link></>}</p>
+
+      <details id="quy-trinh" className="card">
+        <summary><strong>Sơ đồ thứ tự các pha và nhiệt độ</strong></summary>
+        <ProcessMap flow={flow} />
+        {tempProf && (
           <>
-            <h3 className="h3-size">Bộ kit đóng gói sẵn</h3>
-            <p className="small muted">Nguyên liệu đã cân sẵn, do thành viên Pro đăng bán. Đặt mua rồi làm theo các bước ở trên.</p>
-            <ul className="kit-list">
-              {kits.map((k) => (
-                <li key={k.id} className="card kit-row">
-                  <div>
-                    <Link className="title" href={`/kits/${k.id}`}><strong>{k.title}</strong></Link>
-                    {k.status === 'sold_out' && <span className="chip"> Tạm hết hàng</span>}
-                    <div className="small muted">{fmtBatch(k.batch_g)} thành phẩm · {kitIncludes(k)} · phí gửi {shipText(k.ship_fee_vnd)} · {k.seller?.display_name ?? 'Thành viên'}</div>
-                  </div>
-                  <div className="row-actions">
-                    <span className="kit-price mono">{kitPrice(k)}</span>
-                    {k.status === 'open' && k.seller_id !== user?.id && <Link className="btn pill small-btn" href={`/kits/${k.id}/mua`}>Mua nhanh</Link>}
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <h3>Nhiệt độ theo thời gian</h3>
+            <TempChart p={tempProf} />
           </>
         )}
-        <details className="card self-kit-box" open={openKits.length === 0}>
-          <summary><strong>{openKits.length ? 'Hoặc tự gom bộ kit' : 'Tự gom bộ kit'}</strong> <span className="small muted">· danh sách cần mua và nơi mua rẻ nhất</span></summary>
-          {openKits.length === 0 && <p className="small muted mt-s">Chưa có ai bán bộ kit đóng gói sẵn cho công thức này. Đây là bộ kit tự gom: mua đủ các món dưới đây là làm được một mẻ.</p>}
-          <SelfKit slug={r.slug} batch={kitBatch} rows={selfKitRows} inciOnly={r.inci_label ?? []} equipment={r.equipment} lockedNote={locked} />
-        </details>
-        {kitEligible && (
-          <p className="small mt-s">
-            {isPremium
-              ? <Link className="btn secondary pill small-btn" href={`/kits/new?recipe=${r.slug}`}><Icon name="add_circle" /> Đăng bán bộ kit đóng gói sẵn</Link>
-              : <>Bạn làm thành thạo công thức này? <Link href="/nang-cap#goi">Thành viên Pro</Link> đăng bán được bộ kit đóng gói sẵn.</>}
-            {' '}<Link href="/kits">Xem mọi bộ kit</Link>
-          </p>
-        )}
-      </section>
+      </details>
+    </>
+  )
 
-      {(photos.length > 0 || (published && user)) && (
-        <section id="anh">
-          <h2>Ảnh thành phẩm</h2>
-          {photos.length === 0 && <p className="muted small">Chưa có ảnh. Làm thử rồi chia sẻ ảnh thành phẩm của bạn nhé.</p>}
-          <div className="photo-grid">
-            {photos.map((p) => {
-              const url = photoUrls.get(p.path)
+  const fitTab = (
+    <>
+      <div id="loai-da">
+        <SkinCompat scores={(skinData ?? []) as SkinScore[]} declared={r.skin_types.filter((x) => x in SKIN_TYPE)} feedback={(fbSummary ?? []) as FeedbackSummary[]} />
+        {((skinData ?? []) as SkinScore[]).length > 0 && (
+          <ProfileFit
+            slug={r.slug}
+            recipeId={r.id}
+            loggedIn={!!user}
+            canFeedback={published || archived}
+            profiles={profiles}
+            current={currentProfile}
+            fit={fit}
+            mine={(myFb ?? null) as MyFeedback | null}
+          />
+        )}
+      </div>
+      <section id="tuan-thu" className="compliance">
+        <h2>Tuân thủ pháp lý</h2>
+        <p className="small">
+          {r.target_regions?.length
+            ? <>Tác giả xác nhận công thức hướng tới khung pháp lý: <strong>{r.target_regions.map(regionName).join(', ')}</strong>.</>
+            : <>Tác giả chưa chọn khu vực pháp lý áp dụng.</>}
+        </p>
+        <form method="get" action={`/recipes/${r.slug}#tuan-thu`} className="row small no-print">
+          <span>Xem theo khu vực:</span>
+          {REGION_CODES.map((c) => (
+            <label key={c} className="check"><input type="checkbox" name="kv" value={c} defaultChecked={viewRegions.includes(c)} /> {regionName(c)}</label>
+          ))}
+          <button className="btn secondary small pill" type="submit">Xem</button>
+        </form>
+        <table className="small">
+          <thead><tr><th>Khu vực</th><th>Khung pháp lý áp dụng</th><th>Đánh giá</th></tr></thead>
+          <tbody>
+            {viewRegions.map((c) => {
+              const g = regionInfo.get(c)
+              const rows = legalRows.filter((x) => x.region_code === c)
+              const v = regionVerdict(rows)
               return (
-                <figure key={p.id} className={`photo${p.status !== 'visible' ? ' pending' : ''}`}>
-                  {url ? (
-                    <a href={url} target="_blank" rel="noopener noreferrer">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={url} alt={p.caption ?? `Ảnh ${r.title_vi}`} loading="lazy" />
-                    </a>
-                  ) : (
-                    <div className="photo-missing small muted">Không tải được ảnh</div>
-                  )}
-                  <figcaption className="small">
-                    {p.caption && <>{p.caption} · </>}
-                    <UserLink id={p.user_id} name={p.author?.display_name} />
-                    {p.status === 'pending' && <> · <strong>chờ duyệt</strong></>}
-                    {p.status === 'hidden' && <> · <strong>đã ẩn</strong></>}
-                  </figcaption>
-                  <div className="row-actions small">
-                    {(user?.id === p.user_id || isStaff) && (
-                      <form action={deletePhoto}><input type="hidden" name="slug" value={r.slug} /><input type="hidden" name="id" value={p.id} /><button className="linkish" type="submit">Xoá</button></form>
+                <tr key={c}>
+                  <td><strong>{regionName(c)}</strong>{r.target_regions?.includes(c) && <div className="muted">tác giả đã chọn</div>}</td>
+                  <td>{g?.framework_vi}<div className="muted">{g?.authority_vi}</div></td>
+                  <td>
+                    {isPremium && !locked ? (
+                      <><span className={`verdict ${v.cls}`}>{v.text}</span>{' '}<Link href={`/recipes/${r.slug}/legal#${c.toLowerCase()}`}>Chi tiết</Link></>
+                    ) : (
+                      <span className="muted">Dành cho thành viên Pro</span>
                     )}
-                    {isStaff && p.status !== 'visible' && (
-                      <form action={moderatePhotoAction}><input type="hidden" name="slug" value={r.slug} /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="status" value="visible" /><button className="linkish" type="submit">Duyệt</button></form>
-                    )}
-                    {isStaff && p.status === 'visible' && (
-                      <form action={moderatePhotoAction}><input type="hidden" name="slug" value={r.slug} /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="status" value="hidden" /><button className="linkish" type="submit">Ẩn</button></form>
-                    )}
-                    {user && user.id !== p.user_id && p.status === 'visible' && <ReportButton type="photo" id={p.id} back={`/recipes/${r.slug}#anh`} />}
-                  </div>
-                </figure>
+                  </td>
+                </tr>
               )
             })}
-          </div>
-          {published && user && (
-            <details className="no-print mt-s">
-              <summary>Đăng ảnh thành phẩm</summary>
-              <form action={uploadPhoto} className="card stack small pop-form">
-                <input type="hidden" name="slug" value={r.slug} />
-                <input type="hidden" name="recipe_id" value={r.id} />
-                <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required />
-                <input name="caption" maxLength={300} placeholder="Chú thích (không bắt buộc)" />
-                {myMakes.length > 0 && (
-                  <select name="make_id" defaultValue="">
-                    <option value="">Không gắn với mẻ nào</option>
-                    {myMakes.map((m) => <option key={m.id} value={m.id}>Mẻ ngày {m.made_on}{m.batch_g ? `, ${m.batch_g} g` : ''}</option>)}
-                  </select>
-                )}
-                <p className="muted m-0">JPEG, PNG hoặc WebP, tối đa 3 MB. Ảnh hiện công khai sau khi điều hành viên duyệt. Không đăng ảnh có khuôn mặt hay thông tin cá nhân của người khác.</p>
-                <div><button className="btn small-btn" type="submit">Tải ảnh lên</button></div>
-              </form>
-            </details>
-          )}
-        </section>
-      )}
+          </tbody>
+        </table>
+        {!isPremium && (
+          <p className="small">
+            <Link href="/nang-cap#goi">Nâng cấp Pro</Link> để xem công thức đạt hay không đạt theo giới hạn thành phần của từng khu vực.
+          </p>
+        )}
+        <p className="muted small">
+          Đánh giá chỉ xét giới hạn thành phần (chất bảo quản, chất gây dị ứng…) trong dữ liệu OpenCosmetic; muốn bán sản phẩm vẫn cần
+          hoàn tất thủ tục công bố / đăng ký và ghi nhãn của thị trường đó. Không phải tư vấn pháp lý.
+        </p>
+        <div className="row no-print">
+          <Link className="btn secondary small pill" href={`/recipes/${r.slug}/legal`}>Tra cứu 6 khu vực</Link>
+          <Link className="btn secondary small pill" href={`/giai-ma-nhan?recipe=${r.slug}#ket-qua`}>Phân tích khoảng tối ưu</Link>
+        </div>
+      </section>
+    </>
+  )
 
+  const communityTab = (
+    <>
       <section id="cong-dong">
-        <h2>Cộng đồng</h2>
+        <h2 className="sr-only">Đánh giá và bình luận</h2>
         {published && (
           <p className="small">
             <Link href={`/community?recipe=${encodeURIComponent(r.id)}`}>Thảo luận về công thức này</Link> ·{' '}
@@ -1062,6 +679,396 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           </details>
         )}
       </section>
+
+      {(photos.length > 0 || (published && user)) && (
+        <section id="anh">
+          <h2>Ảnh thành phẩm</h2>
+          {photos.length === 0 && <p className="muted small">Chưa có ảnh. Làm thử rồi chia sẻ ảnh thành phẩm của bạn nhé.</p>}
+          <div className="photo-grid">
+            {photos.map((p) => {
+              const url = photoUrls.get(p.path)
+              return (
+                <figure key={p.id} className={`photo${p.status !== 'visible' ? ' pending' : ''}`}>
+                  {url ? (
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={url} alt={p.caption ?? `Ảnh ${r.title_vi}`} loading="lazy" />
+                    </a>
+                  ) : (
+                    <div className="photo-missing small muted">Không tải được ảnh</div>
+                  )}
+                  <figcaption className="small">
+                    {p.caption && <>{p.caption} · </>}
+                    <UserLink id={p.user_id} name={p.author?.display_name} />
+                    {p.status === 'pending' && <> · <strong>chờ duyệt</strong></>}
+                    {p.status === 'hidden' && <> · <strong>đã ẩn</strong></>}
+                  </figcaption>
+                  <div className="row-actions small">
+                    {(user?.id === p.user_id || isStaff) && (
+                      <form action={deletePhoto}><input type="hidden" name="slug" value={r.slug} /><input type="hidden" name="id" value={p.id} /><button className="linkish" type="submit">Xoá</button></form>
+                    )}
+                    {isStaff && p.status !== 'visible' && (
+                      <form action={moderatePhotoAction}><input type="hidden" name="slug" value={r.slug} /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="status" value="visible" /><button className="linkish" type="submit">Duyệt</button></form>
+                    )}
+                    {isStaff && p.status === 'visible' && (
+                      <form action={moderatePhotoAction}><input type="hidden" name="slug" value={r.slug} /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="status" value="hidden" /><button className="linkish" type="submit">Ẩn</button></form>
+                    )}
+                    {user && user.id !== p.user_id && p.status === 'visible' && <ReportButton type="photo" id={p.id} back={`/recipes/${r.slug}#anh`} />}
+                  </div>
+                </figure>
+              )
+            })}
+          </div>
+          {published && user && (
+            <details className="no-print mt-s">
+              <summary>Đăng ảnh thành phẩm</summary>
+              <form action={uploadPhoto} className="card stack small pop-form">
+                <input type="hidden" name="slug" value={r.slug} />
+                <input type="hidden" name="recipe_id" value={r.id} />
+                <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required />
+                <input name="caption" maxLength={300} placeholder="Chú thích (không bắt buộc)" />
+                {myMakes.length > 0 && (
+                  <select name="make_id" defaultValue="">
+                    <option value="">Không gắn với mẻ nào</option>
+                    {myMakes.map((m) => <option key={m.id} value={m.id}>Mẻ ngày {m.made_on}{m.batch_g ? `, ${m.batch_g} g` : ''}</option>)}
+                  </select>
+                )}
+                <p className="muted m-0">JPEG, PNG hoặc WebP, tối đa 3 MB. Ảnh hiện công khai sau khi điều hành viên duyệt. Không đăng ảnh có khuôn mặt hay thông tin cá nhân của người khác.</p>
+                <div><button className="btn small-btn" type="submit">Tải ảnh lên</button></div>
+              </form>
+            </details>
+          )}
+        </section>
+      )}
+
+      {(endorsements.length > 0 || canEndorse) && (
+        <section id="tham-dinh">
+          <h2>Thẩm định chuyên môn</h2>
+          <p className="small muted">
+            Chuyên gia (dược sĩ, kỹ sư hoá mỹ phẩm…) do ban quản trị xác minh đọc công thức và ghi nhận xét. Thẩm định không thay cho kiểm nghiệm
+            vi sinh hay độ ổn định.
+          </p>
+          <ul className="forum-list">
+            {endorsements.map((e) => (
+              <li key={e.id} className="card">
+                <strong><UserLink id={e.expert_id} name={e.expert?.display_name} /></strong>
+                {e.expert?.expert_title && <span className="chip">{e.expert.expert_title}</span>}
+                <span className="small muted"> · phiên bản {e.version} · {new Date(e.created_at).toLocaleDateString('vi-VN')}</span>
+                {e.version !== r.version && <span className="small muted"> (công thức đã sửa sau khi thẩm định)</span>}
+                <div className="prewrap small">{e.note}</div>
+                {(e.expert_id === user?.id || isAdmin) && (
+                  <form action={withdrawEndorsement}>
+                    <input type="hidden" name="slug" value={r.slug} />
+                    <input type="hidden" name="id" value={e.id} />
+                    <button className="btn secondary small-btn" type="submit">{e.expert_id === user?.id ? 'Rút lại thẩm định' : 'Gỡ thẩm định'}</button>
+                  </form>
+                )}
+              </li>
+            ))}
+          </ul>
+          {canEndorse && (
+            <details>
+              <summary>Thẩm định công thức này</summary>
+              <form action={endorseRecipe} className="card stack small pop-form wide">
+                <input type="hidden" name="slug" value={r.slug} />
+                <input type="hidden" name="recipe_id" value={r.id} />
+                <textarea name="note" required minLength={20} maxLength={2000} rows={4}
+                  placeholder="Nhận xét: tỉ lệ, hệ bảo quản, pH, độ an toàn, điều kiện dùng; điểm cần lưu ý." />
+                <button className="btn" type="submit">Ghi nhận thẩm định</button>
+              </form>
+            </details>
+          )}
+        </section>
+      )}
+
+      {forkTree && <ForkTree tree={forkTree} currentId={r.id} currentSlug={r.slug} />}
+    </>
+  )
+
+  // Công thức Pro và độc quyền: chặn sao chép và đóng dấu chìm tên người xem (tác giả và ban quản trị không bị chặn)
+  const protect = (isPremiumRecipe || r.visibility === 'exclusive') && !locked && !isAuthor && !isStaff
+  const page = (
+    <article>
+      <nav className="crumbs small" aria-label="Đường dẫn">
+        {isPremiumRecipe ? <Link href="/nang-cap">Công thức Pro</Link> : <Link href="/">Công thức mở</Link>}
+        <span aria-hidden="true">/</span><span>{r.title_vi}</span>
+      </nav>
+
+      {archived && (
+        <div className="notice status-notice">
+          <strong>Đây là phiên bản cũ (phiên bản {r.version}).</strong>{' '}
+          {r.successor ? (
+            <>Đã có <Link href={`/recipes/${r.successor.slug}`}>phiên bản {r.successor.version}</Link>. Hãy dùng bản mới nhất khi làm. <Link href={`/recipes/${r.slug}/history`}>Xem lịch sử phiên bản</Link>.</>
+          ) : (
+            <>Công thức này đã được lưu trữ và không còn được khuyến nghị.</>
+          )}
+        </div>
+      )}
+
+      {!published && !archived && (
+        <div className="notice status-notice">
+          <strong>Trạng thái: {label(RECIPE_STATUS, r.status)}.</strong> Chỉ tác giả và điều hành viên thấy trang này.
+          {(blockers as string[] | null)?.length ? (
+            <> Chưa thể xuất bản vì còn {(blockers as string[]).length} cảnh báo nguy hiểm chưa duyệt: {(blockers as string[]).join(', ')}.</>
+          ) : (
+            <> Không còn cảnh báo nguy hiểm nào chặn xuất bản.</>
+          )}
+          {isStaff && <> <Link href="/admin">Mở trang kiểm duyệt</Link>.</>}
+          {r.status === 'rejected' && isAuthor && (
+            <div className="mt-s">
+              Điều hành viên đã trả công thức về để sửa. Bấm <Link href={`/recipes/${r.slug}/edit`}>Sửa</Link>: khi lưu, công thức chuyển về nháp,
+              sau đó bạn gửi duyệt lại.
+            </div>
+          )}
+          {lastNote && (
+            <div className="review-note mt-s">
+              <strong>Ghi chú của người duyệt</strong> <span className="muted small">({label(RECIPE_STATUS, lastNote.to_status)}, {new Date(lastNote.created_at).toLocaleString('vi-VN')})</span>
+              <div className="prewrap">{lastNote.note}</div>
+              {reviewNotes.length > 1 && (
+                <details className="small">
+                  <summary>Ghi chú trước ({reviewNotes.length - 1})</summary>
+                  <ul>
+                    {reviewNotes.slice(1).map((n, i) => (
+                      <li key={i}>{new Date(n.created_at).toLocaleString('vi-VN')} · {label(RECIPE_STATUS, n.to_status)}: {n.note}</li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {showChecks && (
+        <div className="card validation tool-card">
+          <h3 className="aside-title"><Icon name="verified" /> Kiểm tra tự động</h3>
+          {checkList.length === 0 ? (
+            <p className="small m-s">Đạt tất cả quy tắc: tổng 100%, chất bảo quản, pH, giới hạn EU/ASEAN.</p>
+          ) : (
+            <ul className="small">
+              {checkList.map((c, i) => (
+                <li key={i} className={c.level === 'error' ? 'error-item' : 'notice-item'}>
+                  {c.level === 'error' ? 'Lỗi: ' : 'Lưu ý: '}{c.message}
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="row">
+            {canEdit && <Link className="btn secondary small pill" href={`/recipes/${r.slug}/edit`}>Sửa</Link>}
+            {(isStaff || isAuthor) && r.visibility !== 'exclusive' && <Link className="btn secondary small pill" href={`/recipes/${r.slug}/translate`}>Dịch tiếng Anh</Link>}
+            {r.status === 'draft' && (isAuthor || isStaff) && (
+              <form action={changeStatusAction}>
+                <input type="hidden" name="id" value={r.id} />
+                <input type="hidden" name="slug" value={r.slug} />
+                <input type="hidden" name="status" value="pending_review" />
+                <button className="btn small pill" type="submit" disabled={checkErrors.length > 0 || premiumMissing > 0}>Gửi duyệt</button>
+              </form>
+            )}
+            {r.status === 'pending_review' && isAuthor && (
+              <form action={changeStatusAction}>
+                <input type="hidden" name="id" value={r.id} />
+                <input type="hidden" name="slug" value={r.slug} />
+                <input type="hidden" name="status" value="draft" />
+                <button className="btn secondary small pill" type="submit">Rút về nháp để sửa</button>
+              </form>
+            )}
+          </div>
+          {r.contains_water && r.status === 'draft' && (
+            <p className="muted small mb-0">
+              Khi gửi duyệt, hệ thống tự thêm một cảnh báo bảo quản mức nguy hiểm. Công thức chỉ được xuất bản sau khi cảnh báo này được duyệt.
+            </p>
+          )}
+        </div>
+      )}
+      {premiumList.length > 0 && (
+        <div className="card premium-standards tool-card">
+          <h3 className="aside-title"><Icon name="auto_awesome" /> Tiêu chuẩn công thức Pro{' '}
+          <span className={`chip ${premiumMissing ? 'danger' : 'mint'}`}>
+            {premiumMissing ? `Còn thiếu ${premiumMissing}/${premiumList.length}` : `Đạt ${premiumList.length}/${premiumList.length}`}
+          </span></h3>
+          <div className="standards-grid">
+            {premiumGroups.map((g) => (
+              <div key={g}>
+                <div className="small"><strong>{g}</strong></div>
+                <ul className="small standards">
+                  {premiumList.filter((c) => c.group_vi === g).map((c) => (
+                    <li key={c.code} className={c.ok ? 'pass' : 'fail'}>{c.ok ? '✓' : '✗'} {c.requirement_vi}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="muted small mb-0">
+            Công thức Pro chỉ gửi duyệt và xuất bản được khi đạt đủ các tiêu chuẩn trên.
+          </p>
+        </div>
+      )}
+      {isStaff && !published && !archived && r.visibility !== 'exclusive' && (
+        <form action={setVisibilityAction} className="small no-print row tool-row">
+          <input type="hidden" name="id" value={r.id} />
+          <input type="hidden" name="slug" value={r.slug} />
+          <input type="hidden" name="visibility" value={isPremiumRecipe ? 'public' : 'premium'} />
+          <button className="btn secondary small pill" type="submit">
+            {isPremiumRecipe ? 'Chuyển thành công thức mở' : 'Chuyển thành công thức Pro'}
+          </button>
+          <span className="muted">
+            Loại hiện tại: {isPremiumRecipe ? 'công thức Pro (chỉ thành viên Pro xem đủ)' : 'công thức mở (CC BY-SA 4.0)'}. Chỉ đổi được trước khi xuất bản.
+          </span>
+        </form>
+      )}
+      <Flash />
+
+      {isAuthor && <DevFlow current={3} slug={r.slug} />}
+      <header className="recipe-hero">
+        <div className="hero-badges">
+          {r.visibility === 'exclusive' && <span className="badge">Công thức độc quyền</span>}
+          {isPremiumRecipe && <span className="badge premium">Pro</span>}
+          {endorsements.length > 0 && <a href="#tham-dinh" className="badge endorsed">✓ Đã thẩm định bởi {endorsements.length} chuyên gia</a>}
+        </div>
+        <h1>{r.title_vi}</h1>
+        {r.description_vi && <p className="lead">{r.description_vi}</p>}
+        <p className="small muted m-0">
+          {label(CATEGORY, r.category)} · {label(PRODUCT_TYPE, r.product_type)}
+          {!!stats?.rating_count && <> · <a href="#danh-gia">★ {Number(stats.avg_stars).toFixed(1)} ({stats.rating_count} đánh giá)</a></>}
+          {!!stats?.make_count && <> · {stats.make_count} lượt làm thử</>}
+        </p>
+        {r.origin && (
+          <div className="muted small">
+            {r.is_new_version ? `Phiên bản ${r.version}, thay cho ` : 'Bản phái sinh của '}
+            <Link href={`/recipes/${r.origin.slug}`}>
+              {r.is_new_version ? `phiên bản ${r.origin.version}` : `“${r.origin.title_vi}” – ${r.origin.author_display}`}
+            </Link>
+            {' · '}<Link href={`/recipes/${r.slug}/compare`}>{r.is_new_version ? 'Xem thay đổi' : 'So sánh với bản gốc'}</Link>
+            {forkTree && <> · <a href="#cay-phai-sinh">Xem cây phái sinh</a></>}
+            {r.is_new_version && <> · <Link href={`/recipes/${r.slug}/history`}>Lịch sử phiên bản</Link></>}
+          </div>
+        )}
+        {!r.origin && forkTree && (
+          <div className="muted small">
+            Có {forkTree.size - 1} bản phái sinh từ công thức này · <a href="#cay-phai-sinh">Xem cây phái sinh</a>
+          </div>
+        )}
+        <dl className="hero-stats">
+          <div><dt>Độ khó</dt><dd>{label(DIFFICULTY, r.difficulty)}</dd></div>
+          {r.active_time_min != null && <div><dt>Thời gian làm</dt><dd className="mono">~{r.active_time_min} phút</dd></div>}
+          {r.ph_min != null && <div><dt>pH mục tiêu</dt><dd className="mono">{r.ph_min}–{r.ph_max}</dd></div>}
+          {r.estimated_shelf_life_months != null && <div><dt>Hạn dùng</dt><dd className="mono">{r.estimated_shelf_life_months} tháng</dd></div>}
+        </dl>
+      </header>
+
+      {(published || archived || canMake) && (
+        <div className="recipe-cta no-print">
+          {canMake && <Link className="btn pill" href={`/recipes/${r.slug}/make`}>Bắt đầu làm</Link>}
+          {(published || archived) && (<>
+          {user ? (
+            <form action={toggleFavorite}>
+              <input type="hidden" name="slug" value={r.slug} />
+              <input type="hidden" name="recipe_id" value={r.id} />
+              <input type="hidden" name="on" value={isFavorite ? '0' : '1'} />
+              <button className="btn secondary pill" type="submit">{isFavorite ? '♥ Đã lưu' : '♡ Lưu'}</button>
+            </form>
+          ) : (
+            <Link className="btn secondary pill" href={`/login?next=/recipes/${r.slug}`}>♡ Lưu</Link>
+          )}
+          </>)}
+          <details id="cong-cu" className="recipe-more" data-menu>
+            <summary className="btn secondary pill">Thêm</summary>
+            <div className="card recipe-more-body">
+              <div>
+                <strong>Làm và mua</strong>
+                {!locked && <Link href={`/recipes/${r.slug}/print`}>In phiếu pha chế</Link>}
+                <Link href={`/recipes/${r.slug}/mua`}>Đi chợ cho một mẻ</Link>
+                {published && <Link href={user ? `/my/batches?recipe=${encodeURIComponent(r.id)}#them-me` : `/login?next=${encodeURIComponent(`/my/batches?recipe=${r.id}`)}`}>Thêm vào nhật ký mẻ</Link>}
+                {isFavorite && <Link href="/my/favorites">Xem công thức đã lưu</Link>}
+              </div>
+              <div>
+                <strong>Cải tiến</strong>
+                {recipeIngIds.length > 0 && <Link href={`/lab?recipe=${r.slug}`}>Sửa thử tỷ lệ trong Phòng pha chế</Link>}
+                {recipeIngIds.length > 0 && <Link href={`/ingredients?tray=${encodeURIComponent(remixTray)}#khay`}>Đưa nguyên liệu vào khay</Link>}
+                <Link href={`/recipes/${r.slug}/optimize`}>Tối ưu và cải tiến</Link>
+                {published && user && (r.visibility === 'public' || isStaff) && (
+                  <form action={forkRecipeAction} className="small">
+                    <input type="hidden" name="id" value={r.id} />
+                    <input type="hidden" name="slug" value={r.slug} />
+                    <button className="btn secondary small pill" type="submit">
+                      {isAuthor ? `Tạo phiên bản mới (phiên bản ${r.version + 1})` : 'Tạo bản phái sinh'}
+                    </button>
+                    <span className="muted">
+                      {isAuthor
+                        ? 'Công thức đã xuất bản không sửa trực tiếp. Bản sao được duyệt lại rồi mới thay bản hiện tại.'
+                        : 'Sao chép công thức thành bản nháp của bạn, tự ghi nguồn bản gốc theo CC BY-SA.'}
+                    </span>
+                  </form>
+                )}
+              </div>
+              <div>
+                <strong>Hồ sơ</strong>
+                <Link href={`/recipes/${r.slug}/history`}>Lịch sử phiên bản</Link>
+                {isAuthor || r.visibility === 'public'
+                  ? <Link href={`/my/pif?recipe=${r.slug}#xem-truoc`}>Lập hồ sơ sản phẩm (PIF)</Link>
+                  : <span className="muted small">Hồ sơ sản phẩm (PIF): cần giấy phép thương mại, sắp có</span>}
+                {user && published && (
+                  <details>
+                    <summary>Lưu vào bộ sưu tập</summary>
+                    <form action={addToCollection} className="card stack small pop-form">
+                      <input type="hidden" name="slug" value={r.slug} />
+                      <input type="hidden" name="recipe_id" value={r.id} />
+                      {myCols.length > 0 && (
+                        <select name="collection_id" defaultValue={myCols[0].id}>
+                          {myCols.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
+                        </select>
+                      )}
+                      <input name="new_title" maxLength={100} placeholder={myCols.length ? 'hoặc tạo bộ mới: tên bộ' : 'Tên bộ sưu tập mới'} required={myCols.length === 0} />
+                      <input name="note" maxLength={300} placeholder="Ghi chú (không bắt buộc)" />
+                      <button className="btn small-btn" type="submit">Lưu</button>
+                    </form>
+                  </details>
+                )}
+                {user && !isAuthor && published && <ReportButton type="recipe" id={r.id} back={`/recipes/${r.slug}`} label="Báo cáo công thức" />}
+              </div>
+              {published && r.visibility !== 'exclusive' && <ShareButtons url={`${SITE_URL}/recipes/${r.slug}`} title={r.title_vi} />}
+            </div>
+          </details>
+          <a className="small" href="#an-toan"><Icon name="warning" /> Đọc cảnh báo an toàn trước khi làm</a>
+        </div>
+      )}
+      <section id="an-toan" aria-labelledby="an-toan-tieu-de">
+        <h2 id="an-toan-tieu-de">Cảnh báo an toàn</h2>
+        {r.allergen_flags.length > 0 && <p className="small"><span className="chip danger">Dị ứng: {r.allergen_flags.join(', ')}</span></p>}
+        {r.contraindications_vi && <div className="notice"><strong>Không dùng cho / thận trọng:</strong> <span className="prewrap">{r.contraindications_vi}</span></div>}
+        {hazards.length > 0 && (
+          <>
+            <p className="small mb-0"><strong>Kiểm tra tự động chất cấm và phối hợp</strong></p>
+            <Hazards hazards={hazards} />
+            {hazards.some((h) => h.level === 'fail') && (
+              <details className="small"><summary>Xem quy tắc chất cấm và giới hạn cộng dồn</summary><HazardRules heading="h3" /></details>
+            )}
+          </>
+        )}
+        <Warnings warnings={r.warnings} showAll={isStaff} />
+      </section>
+      {openKits.length > 0 && (
+        <div className="card buy-banner no-print">
+          <Icon name="shopping_cart" />
+          <div>
+            <strong>Mua bộ kit cân sẵn, nhận về là làm</strong>
+            <div className="small muted">{openKits.length} bộ kit từ {kitPrice(openKits[0])} · không phải mua cả chai lớn cho một mẻ nhỏ</div>
+          </div>
+          <div className="row-actions">
+            <Link className="btn pill small-btn" href={`/kits/${openKits[0].id}/mua`}>Mua nhanh</Link>
+            {openKits.length > 1 && <Link className="btn secondary pill small-btn" href="#bo-kit">So sánh {openKits.length} bộ</Link>}
+          </div>
+        </div>
+      )}
+
+      <RecipeTabs
+        tabs={[
+          { key: 'thanh-phan', label: 'Thành phần', content: ingredientsTab },
+          ...(locked ? [] : [{ key: 'cach-lam', label: 'Cách làm', content: stepsTab }]),
+          { key: 'hop-da-phap-ly', label: 'Da và pháp lý', content: fitTab },
+          { key: 'cong-dong-danh-gia', label: `Đánh giá${feedbackCount ? ` (${feedbackCount})` : ''}`, content: communityTab },
+        ]}
+      />
     </article>
   )
   return protect ? <ProtectedContent owner={viewerMark(user, profile)}>{page}</ProtectedContent> : page

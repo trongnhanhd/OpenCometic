@@ -1,0 +1,75 @@
+'use client'
+
+import { useSearchParams } from 'next/navigation'
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+
+export type RecipeTab = { key: string; label: string; content: ReactNode }
+
+/**
+ * Bốn thẻ của trang công thức. Mọi thẻ đều có sẵn trong HTML (máy tìm kiếm và bản in đọc được), chỉ ẩn thẻ không chọn.
+ * Liên kết có #neo (từ trang khác hay trong trang) tự mở đúng thẻ, mở cả mục <details> đang gập, rồi cuộn tới.
+ */
+export default function RecipeTabs({ tabs }: { tabs: RecipeTab[] }) {
+  const [active, setActive] = useState(tabs[0].key)
+  const [goal, setGoal] = useState<{ id: string } | null>(null)
+  const root = useRef<HTMLDivElement>(null)
+  const query = useSearchParams().toString()
+
+  useEffect(() => {
+    const open = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1))
+      const el = id ? document.getElementById(id) : null
+      if (!el) return
+      for (let d = el.closest('details'); d; d = d.parentElement?.closest('details') ?? null) d.open = true
+      const panel = el.closest<HTMLElement>('[data-tab]')
+      if (panel?.dataset.tab) setActive(panel.dataset.tab)
+      setGoal({ id })
+    }
+    // Next.js đổi địa chỉ mà không phát hashchange, nên nghe thêm lượt bấm vào liên kết cùng trang
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element).closest?.('a')
+      if (a?.hash && a.pathname === window.location.pathname) setTimeout(open, 0)
+    }
+    const first = setTimeout(open, 0)
+    window.addEventListener('hashchange', open)
+    document.addEventListener('click', onClick)
+    return () => {
+      clearTimeout(first)
+      window.removeEventListener('hashchange', open)
+      document.removeEventListener('click', onClick)
+    }
+  }, [query])
+
+  // Cuộn sau khi thẻ đã hiện ra
+  useEffect(() => { if (goal) document.getElementById(goal.id)?.scrollIntoView() }, [goal])
+
+  const onKey = (e: KeyboardEvent, i: number) => {
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+    if (!step) return
+    e.preventDefault()
+    const next = tabs[(i + step + tabs.length) % tabs.length].key
+    setActive(next)
+    root.current?.querySelector<HTMLElement>(`#the-${next}`)?.focus()
+  }
+
+  return (
+    <div ref={root} className="recipe-tabs">
+      <div className="hub-tabs no-print" role="tablist" aria-label="Nội dung công thức">
+        {tabs.map((t, i) => (
+          <button
+            key={t.key} id={`the-${t.key}`} type="button" role="tab" aria-selected={t.key === active} aria-controls={`muc-${t.key}`}
+            tabIndex={t.key === active ? 0 : -1} className={t.key === active ? 'active' : undefined}
+            onClick={() => setActive(t.key)} onKeyDown={(e) => onKey(e, i)}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+      {tabs.map((t) => (
+        <div key={t.key} id={`muc-${t.key}`} data-tab={t.key} role="tabpanel" aria-labelledby={`the-${t.key}`} className={`recipe-panel${t.key === active ? '' : ' off'}`}>
+          {t.content}
+        </div>
+      ))}
+    </div>
+  )
+}
