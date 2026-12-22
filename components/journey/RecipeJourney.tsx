@@ -4,16 +4,14 @@ import { getViewer } from '@/lib/supabase/server'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import JourneyBar from './JourneyBar'
-import JourneyMap from './JourneyMap'
 import OwnMap from './OwnMap'
 
 /**
- * Bản đồ của một công thức đã lưu, chỉ hiện với chính người soạn: hàng chặng ở đầu trang và thanh việc tiếp theo ở cuối màn hình.
+ * Bản đồ của một công thức đã lưu, chỉ hiện với chính người soạn: một hàng biểu tượng ở góc dưới màn hình.
  * card: thêm khung việc tiếp theo ngay trong trang, cho trang cần chỉ rõ lối sang chặng sau.
  * next: thay việc tiếp theo khi trang đang mở chính là nơi làm việc đó, để nút không dẫn về chỗ đang đứng.
- * bar=false ở trang đã có nút riêng cho việc tiếp theo (làm từng bước, hoàn thành): chỉ còn nút nhỏ mở bản đồ.
  */
-export default async function RecipeJourney({ slug, bar = true, card = false, next }: { slug: string | null | undefined; bar?: boolean; card?: boolean; next?: Partial<Task> }) {
+export default async function RecipeJourney({ slug, card = false, next }: { slug: string | null | undefined; card?: boolean; next?: Partial<Task> }) {
   if (!slug) return null
   const { supabase, user } = await getViewer()
   if (!user) return null
@@ -26,9 +24,8 @@ export default async function RecipeJourney({ slug, bar = true, card = false, ne
   return (
     <>
       <OwnMap slug={r.slug} />
-      <div className="jline no-print"><JourneyMap stops={journey.stops} layout="line" /></div>
       {card && <NextCard journey={journey} />}
-      <JourneyBar journey={journey} pill={!bar} />
+      <JourneyBar journey={journey} />
     </>
   )
 }

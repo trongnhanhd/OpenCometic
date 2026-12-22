@@ -46,7 +46,7 @@ export default async function FinishPage({ params }: { params: Promise<{ slug: s
       <nav className="crumbs small" aria-label="Đường dẫn">
         <Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><Link href={base}>{r.title_vi}</Link><span aria-hidden="true">/</span><span>Hoàn thành</span>
       </nav>
-      <RecipeJourney slug={r.slug} bar={false} />
+      <RecipeJourney slug={r.slug} />
       <header className="page-head">
         <h1>{head.title}</h1>
         <p className="lead">{r.title_vi}. {head.text}</p>

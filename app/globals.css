@@ -2340,34 +2340,6 @@ details[open] > summary > .pif-add::after { content: ' ▴'; }
 .pif-mat { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.4rem; align-items: center; }
 
 /* Bản đồ tạo công thức: hàng ngang ở đầu trang, cột dọc trong trình soạn, thanh việc tiếp theo ở cuối màn hình */
-.jmap { list-style: none; padding: 0; margin: 0; }
-.jmap > li > button { display: flex; gap: 0.6rem; align-items: center; width: 100%; font: inherit; text-align: left; color: var(--ink); text-decoration: none; background: none; border: 0; padding: 0; }
-.jmap > li > button { cursor: pointer; }
-.jmap > li > button:hover strong { color: var(--accent); text-decoration: underline; }
-.jmap-dot { flex: none; position: relative; z-index: 1; display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 2px solid var(--line); background: var(--card); color: var(--muted); font-size: 0.8rem; font-weight: 600; }
-.jmap > li.done .jmap-dot { border: 0; color: var(--accent); }
-.jmap > li.done .jmap-dot .icon { font-size: 1.6rem; }
-.jmap > li.left .jmap-dot { border-color: var(--warn); color: var(--warn); }
-.jmap > li.now .jmap-dot { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
-.jmap-text { display: grid; line-height: 1.3; min-width: 0; }
-.jmap-text strong { font-size: 0.9rem; font-weight: 600; }
-.jmap-hint { font-size: 0.78rem; color: var(--muted); }
-.jmap > li.now .jmap-text strong { color: var(--accent); }
-.jmap > li.left .jmap-hint { color: var(--warn); }
-.jmap.list > li { position: relative; padding-bottom: 0.55rem; }
-.jmap.list > li:not(:last-child)::before { content: ''; position: absolute; left: calc(0.8rem - 1px); top: 1.6rem; bottom: 0; width: 2px; background: var(--line); }
-.jmap.list > li.done:not(:last-child)::before { background: var(--accent); }
-.jmap.list .live-checks, .jmap.list .jmap-note { margin: 0.45rem 0 0.2rem 2.2rem; }
-.jmap.list .link-btn { text-align: left; }
-.jline { margin: 0.5rem 0 1.25rem; }
-.jmap.line { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); }
-.jmap.line > li { position: relative; }
-.jmap.line > li > button { flex-direction: column; gap: 0.35rem; text-align: center; padding: 0 0.25rem; }
-.jmap.line > li:not(:first-child)::before { content: ''; position: absolute; top: calc(0.8rem - 1px); right: calc(50% + 0.8rem); width: calc(100% - 1.6rem); height: 2px; background: var(--line); }
-.jmap.line > li.done::before, .jmap.line > li.now::before { background: var(--accent); }
-.jmap > li.wait .jmap-dot { border-color: var(--warn); color: var(--warn); }
-.jmap > li.wait .jmap-hint { color: var(--warn); }
-.jmap.line > li.wait::before { background: var(--accent); }
 .next-stop { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; margin-top: 0.9rem; padding: 0.85rem 1rem; border-radius: var(--radius-lg); background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
 .next-stop > .icon { font-size: 26px; color: var(--accent); }
 .next-stop > div:not(.row) { flex: 1 1 16rem; min-width: 0; }
@@ -2387,39 +2359,34 @@ details[open] > summary > .pif-add::after { content: ' ▴'; }
 #cong-thuc-cua-toi { scroll-margin-top: 11rem; }
 .next-stop + p { margin-top: 0.75rem; }
 @media (max-width: 640px) { .next-stop > div:not(.row) { flex-basis: calc(100% - 3rem); } }
-.jtask { display: grid; gap: 0.35rem; padding: 0.8rem 0.9rem; margin-bottom: 1rem; border-radius: var(--radius); background: color-mix(in srgb, var(--accent) 9%, var(--card)); }
-.jtask .row { margin-top: 0.25rem; gap: 0.9rem; }
 .jsum { display: flex; justify-content: space-between; gap: 0.5rem; border-top: 1px solid var(--line); padding-top: 0.6rem; margin: 0.4rem 0; }
-.jbar { position: fixed; z-index: 40; left: 50%; bottom: 1rem; transform: translateX(-50%); width: max-content; min-width: 22rem; max-width: min(40rem, calc(100vw - 2rem)); display: flex; align-items: center; gap: 0.8rem; padding: 0.4rem 0.5rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 6px 24px rgb(0 0 0 / 0.16); }
-.jbar.min { width: auto; min-width: 0; left: auto; right: 1rem; transform: none; padding: 0; border: 0; background: none; border-radius: 999px; }
-.jbar-no { flex: none; display: inline-flex; align-items: center; gap: 0.35rem; font: inherit; font-weight: 600; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--card)); border: 0; border-radius: 999px; padding: 0.5rem 0.75rem; cursor: pointer; }
-.jbar-text { flex: 1; min-width: 0; line-height: 1.3; font-size: 0.95rem; }
-.jbar-alt { display: inline-block; margin-top: 0.6rem; }
-.jbar-act { flex: none; display: flex; align-items: center; gap: 0.8rem; }
-.jbar-map { position: absolute; left: 0; right: 0; bottom: calc(100% + 0.5rem); max-height: min(34rem, 65vh); overflow-y: auto; padding: 1rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 6px 24px rgb(0 0 0 / 0.16); }
-.jbar-map-head { display: flex; justify-content: space-between; gap: 0.75rem; align-items: baseline; margin-bottom: 0.9rem; }
-.jbar.min .jbar-map { left: auto; width: min(20rem, calc(100vw - 1rem)); }
+/* Bản đồ: hàng biểu tượng ở góc dưới, trỏ vào chặng nào thì khung phía trên nói chặng đó */
+.jbar { position: fixed; z-index: 40; right: 1rem; bottom: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.16); }
+.jbar ol { list-style: none; display: flex; gap: 0.2rem; margin: 0; padding: 0.3rem; }
+.jbar li { position: relative; }
+.jbar li > button { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.jbar li .icon { font-size: 1.35rem; }
+.jbar li.done > button { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+.jbar li.now > button { color: var(--accent-ink); background: var(--accent); }
+.jbar li.on > button { outline: 2px solid var(--accent); outline-offset: 1px; }
+.jbar li.todo::after { content: ''; position: absolute; top: 0.1rem; right: 0.1rem; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--warn); border: 2px solid var(--card); }
+.jbar-tip { position: absolute; right: 0; bottom: 100%; width: 100%; padding-bottom: 0.4rem; }
+.jbar-card { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; align-items: center; justify-content: space-between; padding: 0.7rem 0.9rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 6px 24px rgb(0 0 0 / 0.16); font-size: 0.9rem; line-height: 1.35; }
+.jbar-text { display: grid; flex: 1 1 9rem; min-width: 0; }
+.jbar-name { font-size: 0.78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jbar-act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; }
+@media (max-width: 900px) {
+  .jbar { right: 0.5rem; bottom: calc(68px + env(safe-area-inset-bottom)); max-width: calc(100vw - 1rem); }
+  .jbar ol { gap: 0.1rem; padding: 0.25rem; }
+  .jbar li > button { width: min(2.4rem, calc((100vw - 2.6rem) / 9)); }
+}
+@media print { .jbar { display: none; } }
 /* Trang có bản đồ riêng thì thanh chung nhường chỗ */
 body:has([data-own-map]) .jbar.site { display: none; }
-.jmap-guide { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; align-items: center; justify-content: space-between; padding: 0.5rem 0.7rem; border-radius: var(--radius); background: color-mix(in srgb, var(--accent) 9%, var(--card)); }
-.jmap-guide strong { font-size: 0.92rem; }
-.jmap.list .jmap-guide { margin: 0.45rem 0 0.2rem 2.2rem; }
-.jline .jmap-guide { margin: 0.8rem auto 0; width: fit-content; }
-.jmap > li.open .jmap-text strong { text-decoration: underline; text-underline-offset: 0.2em; }
 main:has(.jbar) { padding-bottom: 1rem; }
-body:has(.jbar) footer.site { padding-bottom: 6.5rem; }
-/* Trong trình soạn trên màn hình rộng, bản đồ nằm ở cột bên nên không cần thanh dưới */
-@media (min-width: 1025px) { .jbar.editor-only { display: none; } .editor-side { max-height: calc(100vh - 112px); overflow-y: auto; scrollbar-width: thin; } }
-@media (max-width: 1024px) { .editor-side .jtask { display: none; } }
-@media (max-width: 900px) {
-  .jline { display: none; }
-  .jbar { bottom: calc(68px + env(safe-area-inset-bottom)); width: calc(100vw - 1rem); min-width: 0; max-width: none; gap: 0.6rem; padding: 0.4rem 0.5rem; }
-  .jbar.min { right: 0.5rem; }
-  .jbar-text { font-size: 0.88rem; }
-  .jbar-no { padding: 0.45rem 0.6rem; }
-  .jbar-map { max-height: 60vh; }
-}
-@media print { .jbar, .jline { display: none; } }
+body:has(.jbar) footer.site { padding-bottom: 5.5rem; }
+/* Cột bên chừa chỗ cho bản đồ ở góc dưới */
+@media (min-width: 1025px) { .editor-side { max-height: calc(100vh - 112px - 3.5rem); overflow-y: auto; scrollbar-width: thin; } }
 
 /* Trang nguyên liệu: ba lối đi, khay công thức */
 .ing-paths { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }

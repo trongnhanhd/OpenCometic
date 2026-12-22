@@ -14,7 +14,7 @@ const START = startJourney()
 
 /**
  * Bản đồ ở mọi trang chưa có bản đồ riêng: bám theo công thức đang xem, hoặc công thức làm dở gần nhất.
- * Chưa có công thức nào thì chỉ là một nút nhỏ mở bản đồ giới thiệu chín chặng.
+ * Chưa có công thức nào thì là bản đồ giới thiệu chín chặng.
  */
 export default function SiteJourney({ signedIn }: { signedIn: boolean }) {
   const path = usePathname()
@@ -40,5 +40,5 @@ export default function SiteJourney({ signedIn }: { signedIn: boolean }) {
   if (hidden || (signedIn && current === undefined)) return null
   return current
     ? <JourneyBar key={path} journey={current.journey} name={current.title} className="site" />
-    : <JourneyBar key={path} journey={START} pill className="site" />
+    : <JourneyBar key={path} journey={START} className="site" />
 }

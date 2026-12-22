@@ -14,7 +14,6 @@ import { autoRole, fnLabel, nextRole } from '@/lib/ingredients'
 import type { LabIngredient } from '@/lib/lab'
 import { EDITOR_STOPS, editorJourney, STOPS, type Act } from '@/lib/journey'
 import JourneyBar from './journey/JourneyBar'
-import JourneyMap from './journey/JourneyMap'
 import OwnMap from './journey/OwnMap'
 import IngredientPick, { pickOptions } from './IngredientPick'
 import BriefStep from './recipes/design/BriefStep'
@@ -813,33 +812,24 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
       <aside className={`editor-side${step === STEPS.length - 1 ? '' : ' not-last'}`}>
         <div className="panel">
           <div className="panel-head">
-            <span className="spark"><Icon name="explore" /></span>
+            <span className="spark"><Icon name="science" /></span>
             <div>
-              <h2>Bản đồ</h2>
-              <p className="small muted">Chặng {step + 1}/{STOPS.length}</p>
+              <h2>Tóm tắt</h2>
+              <p className="small muted">Chặng {step + 1}/{STOPS.length}: {STEPS[step]}</p>
             </div>
           </div>
-          <div className="jtask" aria-live="polite">
-            <strong>{task.text}</strong>
-            <div className="row">
-              {task.cta && task.act && <button type="button" className="btn pill small" disabled={pending} onClick={() => act(task.act!)}>{task.cta}</button>}
-              {task.soft && <button type="button" className="link-btn small" onClick={skip}>Bỏ qua</button>}
-            </div>
-          </div>
-          <JourneyMap stops={journey.stops} onGo={goTo} onAct={act}>
-            {shown.length > 0 && (
-              <ul className="live-checks">
-                {shown.map((c) => (
-                  <li key={c.text} className={c.warn ? 'warn' : 'fail'}>
-                    <Icon name="warning" /> <button type="button" className="link-btn" onClick={() => point(c.at)}>{c.text}</button>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {procIssues.length > 0 && step === STEPS.length - 1 && (
-              <p className="small jmap-note"><button type="button" className="link-btn" onClick={() => point('ed-proc')}>{procIssues.length} lưu ý về quy trình</button></p>
-            )}
-          </JourneyMap>
+          {shown.length > 0 && (
+            <ul className="live-checks">
+              {shown.map((c) => (
+                <li key={c.text} className={c.warn ? 'warn' : 'fail'}>
+                  <Icon name="warning" /> <button type="button" className="link-btn" onClick={() => point(c.at)}>{c.text}</button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {procIssues.length > 0 && step === STEPS.length - 1 && (
+            <p className="small"><button type="button" className="link-btn" onClick={() => point('ed-proc')}>{procIssues.length} lưu ý về quy trình</button></p>
+          )}
           <p className="small jsum"><span>Tổng tỷ lệ <strong className={`mono ${totalOk ? 'accent' : 'error-text'}`}>{Math.round(total * 100) / 100}%</strong></span><span>Đạt kiểm tra <strong className="mono">{passed}/{checks.length}</strong></span></p>
           <p className="small muted">
             {unmatched.length > 0 && <><span className="warn-text">{unmatched.length} nguyên liệu tự nhập chưa có trong thư viện.</span><br /></>}
@@ -850,7 +840,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
         </div>
       </aside>
       <OwnMap />
-      <JourneyBar journey={journey} onAct={act} onGo={goTo} onSkip={skip} className="editor-only" />
+      <JourneyBar journey={journey} onAct={act} onGo={goTo} onSkip={skip} />
     </form>
   )
 }

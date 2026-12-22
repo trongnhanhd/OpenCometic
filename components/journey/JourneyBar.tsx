@@ -2,87 +2,109 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
-import Icon from '@/components/Icon'
-import { STOPS, type Act, type Journey } from '@/lib/journey'
-import JourneyMap, { TaskButton } from './JourneyMap'
+import { useEffect, useId, useRef, useState } from 'react'
+import Icon, { type IconName } from '@/components/Icon'
+import { EDITOR_STOPS, STOPS, type Act, type Journey, type Stop, type StopKey, type Task } from '@/lib/journey'
 
-const KEY = 'oc-ban-do'
-const EVENT = 'oc-ban-do'
-const readMin = () => { try { return localStorage.getItem(KEY) === 'min' } catch { return false } }
-const listen = (cb: () => void) => { window.addEventListener(EVENT, cb); return () => window.removeEventListener(EVENT, cb) }
+const ICONS: Record<StopKey, IconName> = {
+  brief: 'assignment', formula: 'science', steps: 'blender', cost: 'payments', check: 'visibility',
+  review: 'verified', make: 'handyman', watch: 'monitoring', dossier: 'menu_book',
+}
+const stateText = (s: Stop, optional?: boolean) => (s.now ? 'chặng đang làm' : s.wait ? s.wait.toLowerCase() : s.left ? `còn ${s.left} việc` : s.done ? 'xong' : optional ? 'không bắt buộc' : 'chưa làm')
 
-/** Thanh đi theo người dùng ở cuối màn hình: đang ở chặng nào, việc tiếp theo là gì, một nút để làm; mở ra là cả bản đồ */
-export default function JourneyBar({ journey, onAct, onGo, onSkip, className, name, pill = false }: {
+/** Nút làm một việc của bản đồ: gửi biểu mẫu trong trang, làm ngay trong trình soạn, hoặc mở trang cần tới. Đang ở đúng trang đó thì không có nút. */
+function TaskButton({ task, onAct, onDone }: { task: Task; onAct?: (a: Act) => void; onDone: () => void }) {
+  const path = usePathname()
+  if (!task.cta) return null
+  if (task.form) return <button type="submit" form={task.form} className="btn pill small" onClick={onDone}>{task.cta}</button>
+  if (task.act) return onAct ? <button type="button" className="btn pill small" onClick={() => { onDone(); onAct(task.act!) }}>{task.cta}</button> : null
+  const [target, hash] = (task.href ?? '').split('#')
+  if (!task.href || (!hash && target === path)) return null
+  return <Link className="btn pill small" href={task.href} onClick={onDone}>{task.cta}</Link>
+}
+
+/**
+ * Bản đồ 9 chặng: một hàng biểu tượng luôn nằm ở góc dưới bên phải.
+ * Trỏ chuột (hoặc dùng phím Tab) tới một chặng thì hiện tên, việc cần làm và nút làm ngay; chạm hoặc bấm thì giữ khung đó mở.
+ */
+export default function JourneyBar({ journey, name, onAct, onGo, onSkip, className }: {
   journey: Journey
-  /** tên công thức, ghi ở đầu bản đồ khi trang không thuộc công thức đó */
+  /** tên công thức, ở trang không thuộc công thức đó */
   name?: string
-  /** chỉ một nút nhỏ mở bản đồ */
-  pill?: boolean
   onAct?: (a: Act) => void
+  /** trong trình soạn: bấm một chặng đầu thì mở bước đó mà không rời trang */
   onGo?: (step: number) => void
   /** bỏ qua việc không bắt buộc */
   onSkip?: () => void
   className?: string
 }) {
-  const { task, alt, stops } = journey
+  const { task, alt, stops, finished } = journey
   const path = usePathname()
-  const [open, setOpen] = useState(false)
-  const min = useSyncExternalStore(listen, readMin, () => false)
-  const mapId = useId()
-  const box = useRef<HTMLDivElement>(null)
+  const id = useId()
+  const box = useRef<HTMLElement>(null)
+  const [hover, setHover] = useState(-1)
+  const [pin, setPin] = useState(-1)
+  const at = hover >= 0 ? hover : pin
+  const close = () => { setHover(-1); setPin(-1) }
   useEffect(() => {
-    if (!open) return
-    const close = (e: Event) => {
-      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !box.current?.contains(e.target as Node)) setOpen(false)
+    if (at < 0) return
+    const away = (e: Event) => {
+      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !box.current?.contains(e.target as Node)) { setHover(-1); setPin(-1) }
     }
-    document.addEventListener('keydown', close)
-    document.addEventListener('pointerdown', close)
-    return () => { document.removeEventListener('keydown', close); document.removeEventListener('pointerdown', close) }
-  }, [open])
-  function shrink(v: boolean) {
-    try { localStorage.setItem(KEY, v ? 'min' : 'max') } catch { /* chế độ riêng tư: chỉ không nhớ được lựa chọn */ }
-    window.dispatchEvent(new Event(EVENT))
-    setOpen(false)
-  }
-  const no = stops.findIndex((s) => s.now) + 1 || STOPS.length
-  const map = open && (
-    <div className="jbar-map" id={mapId}>
-      <div className="jbar-map-head">
-        <strong>{name ?? 'Bản đồ'}</strong>
-        {!pill && <button type="button" className="link-btn small" aria-label="Ẩn thanh bản đồ" onClick={() => shrink(true)}>Ẩn</button>}
-      </div>
-      <JourneyMap stops={stops} openNow onGo={onGo && ((i) => { setOpen(false); onGo(i) })} onAct={onAct} onDone={() => setOpen(false)} />
-      {alt && alt.href !== path && <Link className="small jbar-alt" href={alt.href} onClick={() => setOpen(false)}>{alt.text}</Link>}
-    </div>
-  )
+    document.addEventListener('keydown', away)
+    document.addEventListener('pointerdown', away)
+    return () => { document.removeEventListener('keydown', away); document.removeEventListener('pointerdown', away) }
+  }, [at])
 
-  if (pill) {
-    return (
-      <div ref={box} className={`jbar min no-print ${className ?? ''}`}>
-        {map}
-        <button type="button" className="btn pill small" aria-expanded={open} aria-controls={mapId} onClick={() => setOpen(!open)}><Icon name="explore" /> Bản đồ</button>
-      </div>
-    )
-  }
-  if (min) {
-    return (
-      <div className={`jbar min no-print ${className ?? ''}`}>
-        <button type="button" className="btn pill small" onClick={() => shrink(false)}><Icon name="explore" /> Bản đồ</button>
-      </div>
-    )
-  }
+  const stop = stops[at]
+  const main = stop?.key === task.stop && (stop.now || finished)
+  const guide = main ? task : stop?.guide
+  const text = stop && (guide?.text ?? (stop.left ? `Còn ${stop.left} việc` : STOPS[at].hint))
   return (
-    <div ref={box} className={`jbar no-print ${className ?? ''}`} role="region" aria-label="Việc tiếp theo">
-      {map}
-      <button type="button" className="jbar-no" aria-expanded={open} aria-controls={mapId} onClick={() => setOpen(!open)}>
-        <Icon name="explore" /> <span className="mono">{no}/{STOPS.length}</span><span className="sr-only"> Mở bản đồ</span>
-      </button>
-      <strong className="jbar-text" aria-live="polite">{task.text}</strong>
-      <div className="jbar-act">
-        {task.soft && onSkip && <button type="button" className="link-btn small" onClick={onSkip}>Bỏ qua</button>}
-        <TaskButton task={task} onAct={onAct} />
-      </div>
-    </div>
+    <nav
+      ref={box}
+      className={`jbar no-print ${className ?? ''}`}
+      aria-label="Bản đồ tạo công thức"
+      onPointerLeave={(e) => { if (e.pointerType === 'mouse') setHover(-1) }}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHover(-1) }}
+    >
+      {stop && (
+        <div className="jbar-tip" id={id}>
+          <div className="jbar-card">
+            <div className="jbar-text" role="status">
+              {name && <span className="jbar-name">{name}</span>}
+              <strong>{at + 1}. {STOPS[at].title}</strong>
+              {text !== STOPS[at].title && <span>{text}</span>}
+            </div>
+            <div className="jbar-act">
+              {main && (task.soft && onSkip
+                ? <button type="button" className="link-btn small" onClick={onSkip}>Bỏ qua</button>
+                : alt && alt.href !== path && <Link className="small" href={alt.href} onClick={close}>{alt.text}</Link>)}
+              {guide && <TaskButton task={guide} onAct={onAct} onDone={close} />}
+            </div>
+          </div>
+        </div>
+      )}
+      <ol>
+        {stops.map((s, i) => {
+          const step = !!onGo && i < EDITOR_STOPS && !s.now
+          return (
+            <li key={s.key} className={[s.now ? 'now' : '', s.done ? 'done' : '', (s.left && !s.now) || s.wait ? 'todo' : '', at === i ? 'on' : ''].filter(Boolean).join(' ')} aria-current={s.now ? 'step' : undefined}>
+              <button
+                type="button"
+                aria-label={`${i + 1}. ${STOPS[i].title}, ${stateText(s, STOPS[i].optional)}`}
+                aria-expanded={at === i}
+                aria-controls={at === i ? id : undefined}
+                onPointerEnter={(e) => { if (e.pointerType === 'mouse') setHover(i) }}
+                onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) setHover(i) }}
+                onClick={() => { if (step) { onGo!(i); setPin(i) } else setPin(pin === i ? -1 : i) }}
+              >
+                <Icon name={ICONS[s.key]} fill={s.now} />
+              </button>
+            </li>
+          )
+        })}
+      </ol>
+    </nav>
   )
 }
