@@ -78,7 +78,7 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
             {shared.length > 0 && (
               <>
                 <span className="small muted make-or">hoặc</span>
-                <label className="field"><span>Công thức được chia sẻ với bạn ({shared.length})</span>
+                <label className="field"><span>Công thức riêng: bạn đang soạn hoặc được chia sẻ ({shared.length})</span>
                   <select name="shared" defaultValue={presetShared}>
                     <option value="">Không chọn</option>
                     {shared.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
@@ -99,8 +99,8 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
           </div>
         </form>
         <p className="tiny muted m-0">
-          Chọn công thức từ Thư viện công thức{shared.length > 0 ? ' hoặc công thức được chia sẻ riêng cho bạn' : ''}. Trên trang mỗi công thức cũng có nút “Thêm vào nhật ký mẻ”.
-          Chỉ ghi được mẻ của công thức đã xuất bản; công thức nháp của bạn: xuất bản xong rồi ghi mẻ.
+          Chọn công thức từ Thư viện công thức{shared.length > 0 ? ' hoặc công thức riêng' : ''}. Trên trang mỗi công thức cũng có nút “Thêm vào nhật ký mẻ”.
+          Mẻ của công thức chưa xuất bản chỉ bạn và điều hành viên thấy.
         </p>
       </section>
       {todayList.length > 0 && (

@@ -218,7 +218,7 @@ export function readiness(inp: ReadinessInput): Rule[] {
     no: 6, part: 'III', title: 'Báo cáo ổn định (bắt buộc khi hạn dùng dưới 30 tháng)',
     status: !needStab || st ? 'ok' : 'missing',
     detail: st ? 'Đã có báo cáo ổn định của phòng thí nghiệm.' : !needStab ? `Hạn dùng ${shelf} tháng: không bắt buộc.` : `${shelf == null ? 'Chưa ghi hạn dùng.' : `Hạn dùng ${shelf} tháng.`}${homeNote || ' Chưa có báo cáo ổn định.'}`,
-    fix: !needStab || st ? undefined : home ? { href: `/my/batches/${home.makeId}`, label: 'Xem bộ mẫu tự thử' } : { href: '/my/batches', label: 'Mở nhật ký mẻ' },
+    fix: !needStab || st ? undefined : home ? { href: `/my/batches/${home.makeId}`, label: 'Xem bộ mẫu tự thử' } : { href: `/recipes/${slug}/make`, label: 'Làm mẻ thử' },
   })
 
   // 7. COA, SDS, IFRA
