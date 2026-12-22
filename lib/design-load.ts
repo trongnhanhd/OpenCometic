@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { unstable_cache } from 'next/cache'
 import type { Offer } from './costing'
-import type { DesignData, LegalArea, LegalLimit } from './design'
+import type { DesignData, Germ, LegalArea, LegalLimit } from './design'
 import { FORMULA_TEMPLATES, starterRows } from './formula-templates'
 import { scorePct } from './ingredient-match'
 import { skinScores } from './lab'
@@ -10,24 +10,26 @@ import { readAll } from './read-all'
 import { createPublicClient } from './supabase/server'
 import { LISTING_SELECT, PRICE_STAT_SELECT, type Listing, type PriceStat } from './suppliers'
 
-async function readRules(): Promise<{ limits: LegalLimit[]; areas: LegalArea[]; uses: Record<string, number> }> {
+async function readRules(): Promise<{ limits: LegalLimit[]; areas: LegalArea[]; uses: Record<string, number>; covers: Record<string, Germ[]> }> {
   const db = createPublicClient()
-  const [limits, areas, usage] = await Promise.all([
+  const [limits, areas, usage, cov] = await Promise.all([
     readAll<{ ingredient_id: string; jurisdiction: string; product_type: LegalLimit['t']; max_pct: number; acid_factor: number; ref: string | null }>((a, b) =>
       db.from('regulatory_limits').select('ingredient_id, jurisdiction, product_type, max_pct, acid_factor, ref').order('id').range(a, b)),
     db.from('legal_regions').select('code, name_vi, limit_jurisdictions, limits_status').order('position'),
     readAll<{ ingredient_id: string; recipe_count: number }>((a, b) => db.from('ingredient_usage').select('ingredient_id, recipe_count').order('ingredient_id').range(a, b)),
+    db.from('preservative_coverage').select('ingredient_id, covers'),
   ])
   // Báo lỗi thay vì trả thiếu, để không lưu đệm danh sách giới hạn bị cụt
-  const failed = limits.error ?? areas.error ?? usage.error
+  const failed = limits.error ?? areas.error ?? usage.error ?? cov.error
   if (failed) throw new Error((failed as { message?: string }).message ?? 'Không đọc được giới hạn pháp lý')
   return {
     limits: limits.data.map((l) => ({ id: l.ingredient_id, j: l.jurisdiction, t: l.product_type, max: Number(l.max_pct), factor: Number(l.acid_factor), ref: l.ref })),
     areas: (areas.data ?? []).map((r) => ({ code: r.code as string, name: r.name_vi as string, jurisdictions: r.limit_jurisdictions as string[], status: r.limits_status as string })),
     uses: Object.fromEntries(usage.data.map((u) => [u.ingredient_id, Number(u.recipe_count)])),
+    covers: Object.fromEntries((cov.data ?? []).map((c) => [c.ingredient_id as string, c.covers as Germ[]])),
   }
 }
-const cachedRules = unstable_cache(readRules, ['design-rules'], { revalidate: 300, tags: ['ingredients'] })
+const cachedRules = unstable_cache(readRules, ['design-rules-2'], { revalidate: 300, tags: ['ingredients'] })
 
 export async function loadDesignData(): Promise<DesignData | null> {
   try {
@@ -43,7 +45,7 @@ export async function loadDesignData(): Promise<DesignData | null> {
       const scores = skinScores([{ ing: i, pct: scorePct(i) }], lab, 'leave_on', null)
       extra[i.id] = [scores.map((s) => s.score), i.is_vegan ? 1 : 0, uses.get(i.id) ?? 0, i.allergens]
     }
-    return { extra, limits: rules.limits, areas: rules.areas }
+    return { extra, limits: rules.limits, areas: rules.areas, covers: rules.covers }
   } catch (e) {
     console.error(e)
     return null

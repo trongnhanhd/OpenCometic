@@ -95,7 +95,7 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
           </div>
           <div className="row wrap-row">
             <button className="btn pill small-btn" type="submit"><Icon name="add_circle" /> Thêm vào nhật ký</button>
-            <Link className="btn secondary pill small-btn" href="/recipes"><Icon name="search" /> Tìm trong Thư viện công thức</Link>
+            <Link className="btn secondary pill small-btn" href="/"><Icon name="search" /> Tìm trong Thư viện công thức</Link>
           </div>
         </form>
         <p className="tiny muted m-0">

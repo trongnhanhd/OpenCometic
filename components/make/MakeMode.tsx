@@ -127,7 +127,9 @@ export default function MakeMode(props: {
   const info = cur > 0 ? infos[cur - 1] : null
   const step = cur > 0 ? steps[cur - 1] : null
   const tech = info?.technique ? techniqueById(info.technique) : null
-  const shownPhases = info && info.technique !== 't_emulsify' ? phases.filter((p) => info.phases.includes(p.code)) : []
+  // Bước cân chung ("cân riêng từng nguyên liệu") không nêu pha nào: hiện lượng cân của mọi pha
+  const weighAll = !!step && !info?.phases.length && /(^|\s)cân\s.*(nguyên liệu|từng (chất|pha))/i.test(step.text_vi)
+  const shownPhases = info && info.technique !== 't_emulsify' ? phases.filter((p) => weighAll || info.phases.includes(p.code)) : []
   const allDone = done.size === total && total > 0
   const toPif = allDone ? props.pifHref : null
 

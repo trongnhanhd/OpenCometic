@@ -9,7 +9,7 @@ import { progress } from '@/lib/pif'
 import { DOSSIER_SELECT, activeDossierId, loadReadiness, normSnapshot, scopeError, type DossierRow } from '@/lib/pif-load'
 import type { Snapshot } from '@/lib/pif'
 import { createDossier } from './actions'
-import TrialStep, { type TrialMake } from '@/components/pif/TrialStep'
+import TrialStep, { hasSamples, type TrialMake } from '@/components/pif/TrialStep'
 import RecipeJourney from '@/components/journey/RecipeJourney'
 
 export const dynamic = 'force-dynamic'
@@ -60,7 +60,14 @@ export default async function PifListPage({ searchParams }: { searchParams: Prom
       <nav className="crumbs small" aria-label="Đường dẫn">
         <Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Hồ sơ sản phẩm (PIF)</span>
       </nav>
-      <RecipeJourney slug={preview?.recipe.slug} />
+      <RecipeJourney
+        slug={preview?.recipe.slug}
+        next={preview && !preview.dossier && preview.rules.length > 0
+          ? isPremium
+            ? { text: 'Lưu thành hồ sơ', why: 'Lưu rồi bổ sung từng mục còn thiếu lúc nào cũng được.', cta: 'Lưu hồ sơ', href: undefined, form: 'luu-ho-so' }
+            : { text: 'Lưu hồ sơ cần gói Pro', why: 'Danh sách mục còn thiếu bên dưới xem miễn phí. Chỉ làm để dùng thì kết thúc ở đây được.', cta: 'Xem gói Pro', href: '/nang-cap#goi' }
+          : undefined}
+      />
       <header className="page-head">
         <h1>Hồ sơ sản phẩm (PIF)</h1>
         <p className="lead">
@@ -68,18 +75,18 @@ export default async function PifListPage({ searchParams }: { searchParams: Prom
           Trang không công bố sản phẩm và không thay cho đánh giá an toàn có chữ ký.
         </p>
       </header>
-      <Flash />
+      <div className="pif-flash"><Flash /></div>
 
       {preview && (
         <section className="card pif-preview" id="xem-truoc">
           <div className="section-head">
             <h2 className="mt-0">{preview.recipe.title_vi} <span className="muted small">phiên bản {preview.dossier?.recipe_version ?? preview.recipe.version}</span></h2>
             {preview.dossier && <Link className="btn pill" href={`/my/pif/${preview.dossier.id}#san-sang`}>Mở hồ sơ để bổ sung</Link>}
-            {!preview.dossier && isPremium && preview.rules.length > 0 && (
-              <form action={createDossier}>
+            {!preview.dossier && isPremium && preview.rules.length > 0 && !preview.makes.some(hasSamples) && (
+              <form action={createDossier} id="luu-ho-so">
                 <input type="hidden" name="recipe_id" value={preview.recipe.id} />
                 <input type="hidden" name="slug" value={preview.recipe.slug} />
-                <button className="btn pill" type="submit"><Icon name="add_circle" /> Lập hồ sơ</button>
+                <button className="btn pill" type="submit"><Icon name="add_circle" /> Lưu hồ sơ</button>
               </form>
             )}
           </div>
@@ -87,7 +94,7 @@ export default async function PifListPage({ searchParams }: { searchParams: Prom
             <p className="status-card"><Icon name="lock" /><span>{preview.scope ?? 'Không đọc được công thức này.'}</span></p>
           ) : (
             <>
-              <TrialStep slug={preview.recipe.slug} makes={preview.makes} linkedId={preview.dossier?.stability_make_id} linkHref={preview.dossier && isPremium ? `/my/pif/${preview.dossier.id}#on-dinh` : undefined} />
+              <TrialStep slug={preview.recipe.slug} makes={preview.makes} linkedId={preview.dossier?.stability_make_id} save={isPremium ? { id: preview.dossier?.id, recipeId: preview.recipe.id } : undefined} />
               <PifProgress rules={preview.rules} />
               <p className="small muted">
                 {preview.dossier

@@ -20,7 +20,12 @@ export type DesignIng = {
   skin: number[]
   /** số công thức mở và mẫu đang dùng */
   uses: number
+  /** chất bảo quản này chống được gì; bỏ trống khi chưa tải dữ liệu */
+  covers?: Germ[]
 }
+/** Công thức có nước phải chống được cả hai mới gửi duyệt được */
+export type Germ = 'bacteria' | 'fungi'
+const GERMS: Record<Germ, string> = { bacteria: 'vi khuẩn', fungi: 'nấm' }
 export const SKIN_KEYS = ['dry', 'oily', 'combination', 'normal', 'sensitive']
 
 export type LegalLimit = { id: string; j: string; t: 'all' | 'leave_on' | 'rinse_off'; max: number; factor: number; ref: string | null }
@@ -31,6 +36,8 @@ export type DesignData = {
   extra: Record<string, [number[], 0 | 1, number, string[]]>
   limits: LegalLimit[]
   areas: LegalArea[]
+  /** phổ chống vi sinh của từng chất bảo quản */
+  covers?: Record<string, Germ[]>
 }
 /** Khu vực ai cũng xem được kết luận khi soạn; khu vực khác thuộc gói Pro như trang Pháp lý */
 export const OPEN_AREAS = ['VN', 'ASEAN', 'EU']
@@ -134,6 +141,9 @@ export function findCandidates(o: {
   sort?: SortBy
 }): Candidate[] {
   const list: Candidate[] = []
+  // Vi sinh mà các chất bảo quản đang có chưa chống được
+  const open = o.fn !== 'preservative' ? [] : (Object.keys(GERMS) as Germ[])
+    .filter((g) => !o.ings.some((i) => o.used.has(i.id) && i.id !== o.replace?.ing.id && i.covers?.includes(g)))
   for (const ing of o.ings) {
     if (!ing.functions.includes(o.fn) || o.used.has(ing.id) || ing.max === 0 || breaksRule(ing, o.brief.avoid)) continue
     const cap = legalMax(checkLegal(ing, 0, o.brief.kind, o.brief.areas, o.limits))
@@ -151,6 +161,7 @@ export function findCandidates(o: {
       + (o.replace && ing.phase === o.replace.ing.phase ? 12 : 0)
       + (!o.replace && o.phase && ing.phase === o.phase ? 12 : 0)
       - (o.fn === 'thickener' && (ing.max ?? 0) > 15 ? 25 : 0) // bột, sáp dùng lượng lớn: không phải chất tạo đặc chính
+      + (open.length && open.every((g) => ing.covers?.includes(g)) ? 60 : 0) // chọn xong là đủ phổ, gửi duyệt được
       + (owned ? 8 : 0)
       + (price !== null ? 4 : 0)
       - (legal === 'check' ? 6 : 0)
@@ -185,13 +196,20 @@ export function findSavings(o: Omit<Parameters<typeof findCandidates>[0], 'fn' |
 }
 
 /** Vai trò công thức còn thiếu, theo những gì đang có */
-export function missingRoles(items: { functions: string[]; phase: string | null; id: string }[], hasWater: boolean, kind: ProductKind): { fn: string; why: string }[] {
+export function missingRoles(items: { functions: string[]; phase: string | null; id: string; covers?: Germ[]; min?: number | null; pct?: number }[], hasWater: boolean, kind: ProductKind): { fn: string; why: string }[] {
   const has = (...f: string[]) => items.some((i) => i.functions.some((x) => f.includes(x)))
   const water = hasWater || items.some((i) => i.id === 'ing_aqua')
   const oil = items.some((i) => i.phase === 'oil' || i.phase === 'solid')
   const out: { fn: string; why: string }[] = []
   if (!items.length) return out
   if (water && !has('preservative')) out.push({ fn: 'preservative', why: 'có nước nên cần chất bảo quản' })
+  const kept = items.filter((i) => i.functions.includes('preservative'))
+  if (water && kept.length && kept.every((i) => i.covers)) {
+    // Dưới liều thường dùng thì không tính, giống khi máy chủ kiểm; chưa điền tỷ lệ thì chưa xét liều
+    const strong = kept.filter((i) => !i.pct || i.pct >= (i.min ?? 0))
+    const left = (Object.keys(GERMS) as Germ[]).filter((g) => !strong.some((i) => i.covers?.includes(g)))
+    if (left.length) out.push({ fn: 'preservative', why: `chất bảo quản đang có chưa chống được ${left.map((g) => GERMS[g]).join(' và ')} ở tỷ lệ này` })
+  }
   if (water && oil && !has('emulsifier', 'surfactant')) out.push({ fn: 'emulsifier', why: 'có cả dầu và nước' })
   if (kind === 'rinse_off' && water && !has('surfactant', 'emulsifier')) out.push({ fn: 'surfactant', why: 'sản phẩm rửa trôi' })
   if (water && !has('humectant')) out.push({ fn: 'humectant', why: 'giữ ẩm cho da' })

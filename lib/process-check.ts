@@ -54,7 +54,7 @@ export function checkProcess(r: CheckInput): ProcessIssue[] {
   // 4. Bước thiếu
   if (heated.length >= 2 && !/xay|nhũ hoá|nhũ hóa|đổ pha|gộp|trộn pha/i.test(all))
     out.push({ level: 'warn', text: `Có ${heated.length} pha đun nhưng chưa có bước gộp và nhũ hoá (đổ pha nào vào pha nào, xay bao lâu).` })
-  if (kinds.includes('cool') && !/nguội|dưới\s*\d{2}\s*°|(^|\s)hạ(\s|$)/i.test(all))
+  if (heated.length && kinds.includes('cool') && !/nguội|dưới\s*\d{2}\s*°|(^|\s)hạ(\s|$)/i.test(all))
     out.push({ level: 'warn', text: 'Có pha nguội nhưng các bước chưa nói chờ hạ nhiệt (thường dưới 40 °C) mới thêm vào.' })
   if (r.contains_water && !/\bpH\b/.test(all)) out.push({ level: 'warn', text: 'Công thức có nước nhưng chưa có bước đo và chỉnh pH.' })
   if (!/sát khuẩn|vệ sinh|cồn\s*70/i.test(all)) out.push({ level: 'info', text: 'Chưa có bước vệ sinh, sát khuẩn dụng cụ ở đầu quy trình.' })

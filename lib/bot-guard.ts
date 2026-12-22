@@ -27,7 +27,8 @@ const WEBHOOKS = /^\/api\/sepay\/webhook$/
 
 /** Số yêu cầu tối đa mỗi phút cho một IP */
 // Trang để rộng vì nhiều người có thể dùng chung một IP (mạng di động, văn phòng)
-const LIMITS = { page: 240, data: 20 } as const
+// soft: phần trang do chính trình duyệt đang mở trang gọi nền (tải trước liên kết, chuyển trang), một lần bấm có thể sinh hơn chục yêu cầu
+const LIMITS = { page: 240, soft: 1800, data: 20 } as const
 const WINDOW_MS = 60_000
 
 type Bucket = { start: number; count: number }
@@ -63,9 +64,10 @@ export function guard(pathname: string, method: string, headers: Headers, now = 
   }
   // Chỉ đếm yêu cầu đọc; gửi form (POST) đã có giới hạn riêng ở từng thao tác
   if (method !== 'GET' && method !== 'HEAD') return { ok: true }
-  // Next.js tự tải trước các liên kết đang hiện trên màn hình: không tính vào giới hạn
-  if (headers.get('next-router-prefetch')) return { ok: true }
-  const kind = DOWNLOADS.test(pathname) ? 'data' : 'page'
+  // Next.js tự tải trước các liên kết đang hiện trên màn hình. Trong proxy, Next đã gỡ các header rsc và next-router-prefetch
+  // nên phải nhận ra bằng header của trình duyệt: gọi nền cùng trang thì đếm riêng với mức rộng hơn.
+  const background = headers.get('sec-fetch-dest') === 'empty' && headers.get('sec-fetch-site') === 'same-origin'
+  const kind = DOWNLOADS.test(pathname) ? 'data' : background ? 'soft' : 'page'
   const r = hit(`${kind}:${clientIp(headers)}`, LIMITS[kind], now)
   if (!r.ok) return { ok: false, status: 429, message: 'Bạn truy cập quá nhanh. Hãy thử lại sau ít phút.', retryAfter: r.retry }
   return { ok: true }

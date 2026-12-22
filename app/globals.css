@@ -1465,7 +1465,7 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .input-xs { width: 5.5rem !important; }
 .input-l { width: 14rem !important; min-width: 14rem !important; }
 .select-m { max-width: 280px !important; }
-.step-input { flex: 1; min-height: 44px; }
+.step-input { flex: 1; min-height: 44px; field-sizing: content; }
 .center-row { justify-content: center !important; }
 .wrap-row { flex-wrap: wrap; gap: 0.5rem 0.8rem; }
 .end-row { align-items: flex-end; }
@@ -2384,6 +2384,7 @@ details[open] > summary > .pif-add::after { content: ' ▴'; }
 .pif-card h3[id], #me-thu { scroll-margin-top: 96px; }
 #danh-dau { scroll-margin-top: 45vh; }
 #lich-hen { scroll-margin-top: 6rem; }
+#cong-thuc-cua-toi { scroll-margin-top: 11rem; }
 .next-stop + p { margin-top: 0.75rem; }
 @media (max-width: 640px) { .next-stop > div:not(.row) { flex-basis: calc(100% - 3rem); } }
 .jtask { display: grid; gap: 0.35rem; padding: 0.8rem 0.9rem; margin-bottom: 1rem; border-radius: var(--radius); background: color-mix(in srgb, var(--accent) 9%, var(--card)); }

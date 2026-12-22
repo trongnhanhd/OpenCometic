@@ -40,7 +40,7 @@ export default async function HistoryPage({ params }: { params: Promise<{ slug: 
   return (
     <article className="history">
       <nav className="crumbs small" aria-label="Đường dẫn">
-        <Link href="/recipes">Công thức</Link><span aria-hidden="true">/</span>
+        <Link href="/">Công thức</Link><span aria-hidden="true">/</span>
         <Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link><span aria-hidden="true">/</span><span>Lịch sử phiên bản</span>
       </nav>
       <header className="page-head">

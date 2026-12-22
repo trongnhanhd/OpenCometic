@@ -66,7 +66,7 @@ export default async function MakePage({ params, searchParams }: { params: Promi
   const page = (
     <>
       <nav className="crumbs small" aria-label="Đường dẫn">
-        <Link href="/recipes">Công thức</Link><span aria-hidden="true">/</span>
+        <Link href="/">Công thức</Link><span aria-hidden="true">/</span>
         <Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link><span aria-hidden="true">/</span><span>Làm từng bước</span>
       </nav>
       <RecipeJourney slug={r.slug} bar={false} />

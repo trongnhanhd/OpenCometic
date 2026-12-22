@@ -1,4 +1,5 @@
 import { HEAVY_METALS, PATHOGENS, type TestKind } from '@/lib/pif'
+import FileInput from './FileInput'
 import { addTest, uploadFile } from '@/app/my/pif/actions'
 
 /** back: mục kiểm tra cần quay lại sau khi lưu (muc-<số>); bỏ trống thì về đúng thẻ I đến IV */
@@ -18,7 +19,7 @@ export function FileSlot({ id, target, label: text, path, url, need, canEdit, ba
           <input type="hidden" name="id" value={id} />
           <input type="hidden" name="target" value={target} />
           <Back back={back} />
-          <input type="file" name="file" accept="application/pdf,image/jpeg,image/png" required aria-label={`Tệp ${text}`} />
+          <FileInput label={`Tệp ${text}`} />
           <button className="btn small secondary" type="submit">{path ? 'Thay' : 'Tải lên'}</button>
         </form>
       )}
