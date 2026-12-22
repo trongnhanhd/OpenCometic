@@ -2,15 +2,20 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useId, useRef, useState, type CSSProperties, type FocusEvent, type PointerEvent } from 'react'
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type FocusEvent, type PointerEvent } from 'react'
 import Icon, { type IconName } from '@/components/Icon'
+import { PART_EVENT } from '@/components/recipes/RecipeTabs'
+import { placeOf, subsOf } from '@/lib/site-map'
 import { EDITOR_STOPS, STOPS, type Act, type Journey, type Stop, type StopKey, type Task } from '@/lib/journey'
 
 const ICONS: Record<StopKey, IconName> = {
   brief: 'assignment', formula: 'science', steps: 'blender', cost: 'payments', check: 'visibility',
   review: 'verified', make: 'handyman', watch: 'monitoring', dossier: 'menu_book',
 }
-const stateText = (s: Stop, optional?: boolean) => (s.now ? 'chặng đang làm' : s.wait ? s.wait.toLowerCase() : s.left ? `còn ${s.left} việc` : s.done ? 'xong' : optional ? 'không bắt buộc' : 'chưa làm')
+const stateText = (s: Stop, optional?: boolean) => (s.now ? 'việc tiếp theo ở đây' : s.wait ? s.wait.toLowerCase() : s.left ? `còn ${s.left} việc` : s.done ? 'xong' : optional ? 'không bắt buộc' : 'chưa làm')
+
+const listenPart = (cb: () => void) => { window.addEventListener(PART_EVENT, cb); return () => window.removeEventListener(PART_EVENT, cb) }
+const readPart = () => document.querySelector<HTMLElement>('[data-part]')?.dataset.part ?? ''
 
 /** Nút làm một việc của bản đồ: gửi biểu mẫu trong trang, làm ngay trong trình soạn, hoặc mở trang cần tới. Đang ở đúng trang đó thì không có nút. */
 function TaskButton({ task, onAct, onDone }: { task: Task; onAct?: (a: Act) => void; onDone: () => void }) {
@@ -25,13 +30,16 @@ function TaskButton({ task, onAct, onDone }: { task: Task; onAct?: (a: Act) => v
 
 /**
  * Bản đồ 9 chặng: cột biểu tượng luôn nằm ở mép trái trang; trên màn hình nhỏ là một hàng ngang ở dưới.
- * Trỏ chuột (hoặc dùng phím Tab) tới một chặng thì hiện tên, việc cần làm và nút làm ngay; bấm thì tới đúng chỗ của chặng đó.
+ * Ô tô đậm là nơi đang đứng: trang nào của web cũng thuộc một chặng (lib/site-map.ts). Chấm nhỏ là chặng có việc tiếp theo.
+ * Trỏ chuột (hoặc dùng phím Tab) tới một chặng thì hiện tên, các bước nhỏ, việc cần làm và nút làm ngay; bấm thì tới đúng chỗ của chặng đó.
  * Màn hình chạm không có trỏ chuột: chạm lần đầu để xem, chạm lần nữa để đi tới. Chặng chưa có nơi để tới thì giữ khung mở.
  */
-export default function JourneyBar({ journey, name, onAct, onGo, onSkip, className }: {
+export default function JourneyBar({ journey, name, slug, onAct, onGo, onSkip, className }: {
   journey: Journey
   /** tên công thức, ở trang không thuộc công thức đó */
   name?: string
+  /** công thức của người xem mà bản đồ đang bám theo */
+  slug?: string
   onAct?: (a: Act) => void
   /** trong trình soạn: bấm một chặng đầu thì mở bước đó mà không rời trang */
   onGo?: (step: number) => void
@@ -58,9 +66,18 @@ export default function JourneyBar({ journey, name, onAct, onGo, onSkip, classNa
     return () => { document.removeEventListener('keydown', away); document.removeEventListener('pointerdown', away) }
   }, [at])
 
+  const part = useSyncExternalStore(listenPart, readPart, () => '')
+  const open = path.match(/^\/recipes\/(?!new$)([^/]+)/)?.[1]
+  const found = placeOf(path, part)
+  // Trong trình soạn, bước đang mở chính là nơi đang đứng
+  const here = onGo ? stops.findIndex((s) => s.now) : found?.stop ?? -1
+  // Đang soạn dở thì mở bước nhỏ ở thẻ mới, để không mất phần chưa lưu
+  const unsaved = !!onGo && !stops[EDITOR_STOPS].href
+
   const stop = stops[at]
   const main = stop?.key === task.stop && (stop.now || finished)
   const guide = main ? task : stop?.guide
+  const subs = stop ? subsOf(at, open && decodeURIComponent(open), slug) : []
   const text = stop && (guide?.text ?? (stop.left ? `Còn ${stop.left} việc` : STOPS[at].hint))
   return (
     <nav
@@ -84,24 +101,32 @@ export default function JourneyBar({ journey, name, onAct, onGo, onSkip, classNa
                 : alt && alt.href !== path && <Link className="small" href={alt.href} onClick={close}>{alt.text}</Link>)}
               {guide && <TaskButton task={guide} onAct={onAct} onDone={close} />}
             </div>
+            {subs.length > 0 && (
+              <ul className="jbar-subs" aria-label="Các bước nhỏ">
+                {subs.map(({ sub, href }) => {
+                  const on = !onGo && sub === found?.sub
+                  return <li key={sub.title}><Link href={href} className={on ? 'on' : undefined} aria-current={on ? 'location' : undefined} target={unsaved ? '_blank' : undefined} onClick={close}>{sub.title}</Link></li>
+                })}
+              </ul>
+            )}
           </div>
         </div>
       )}
       <ol>
         {stops.map((s, i) => {
           const step = !!onGo && i < EDITOR_STOPS
-          const icon = <Icon name={ICONS[s.key]} fill={s.now} />
+          const icon = <Icon name={ICONS[s.key]} fill={here === i} />
           const common = {
-            'aria-label': `${i + 1}. ${STOPS[i].title}, ${stateText(s, STOPS[i].optional)}`,
+            'aria-label': `${i + 1}. ${STOPS[i].title}, ${here === i ? 'bạn đang ở đây, ' : ''}${stateText(s, STOPS[i].optional)}`,
             'aria-controls': at === i ? id : undefined,
             onPointerDown: (e: PointerEvent) => { touch.current = e.pointerType === 'touch' },
             onPointerEnter: (e: PointerEvent) => { if (e.pointerType === 'mouse') setHover(i) },
             onFocus: (e: FocusEvent) => { if (e.currentTarget.matches(':focus-visible')) setHover(i) },
           }
           return (
-            <li key={s.key} className={[s.now ? 'now' : '', s.done ? 'done' : '', (s.left && !s.now) || s.wait ? 'todo' : '', at === i ? 'on' : ''].filter(Boolean).join(' ')} aria-current={s.now ? 'step' : undefined}>
+            <li key={s.key} className={[here === i ? 'here' : '', s.now ? 'now' : '', s.done ? 'done' : '', (s.left && !s.now) || s.wait ? 'todo' : '', at === i ? 'on' : ''].filter(Boolean).join(' ')} aria-current={here === i ? 'location' : undefined}>
               {!step && s.href
-                ? <Link {...common} href={s.href} onClick={(e) => { if (touch.current && pin !== i) { e.preventDefault(); setPin(i) } else close() }}>{icon}</Link>
+                ? <Link {...common} href={s.href} onClick={(e) => { if (touch.current && pin !== i) { e.preventDefault(); e.nativeEvent.stopImmediatePropagation(); setPin(i) } else close() }}>{icon}</Link>
                 : <button {...common} type="button" aria-expanded={at === i} onClick={() => { if (step) onGo!(i); setPin(!step && pin === i ? -1 : i) }}>{icon}</button>}
             </li>
           )

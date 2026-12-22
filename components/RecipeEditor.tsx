@@ -843,7 +843,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
         </div>
       </aside>
       <OwnMap />
-      <JourneyBar journey={journey} onAct={act} onGo={goTo} onSkip={skip} />
+      <JourneyBar journey={journey} slug={slug} onAct={act} onGo={goTo} onSkip={skip} />
     </form>
   )
 }
