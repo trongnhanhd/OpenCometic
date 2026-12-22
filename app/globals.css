@@ -611,9 +611,8 @@ a.chip:hover { border-color: var(--accent); }
 }
 .recipe-hero h1 { font-size: 2.25rem; line-height: 1.17; letter-spacing: -0.5px; margin: 0; }
 @media (max-width: 640px) { .recipe-hero h1 { font-size: 1.7rem; } }
-.recipe-cta { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 1rem 0; position: relative; }
-.recipe-cta > a.small, .safety-link { display: inline-flex; align-items: center; gap: 0.3rem; }
-.recipe-cta > a.small .icon, .safety-link .icon { font-size: 18px; }
+.safety-link { display: inline-flex; align-items: center; gap: 0.3rem; }
+.safety-link .icon { font-size: 18px; }
 #an-toan { scroll-margin-top: 80px; }
 .editor-step[id], #xem-truoc, #san-sang, #gui-duyet, #nhat-ky, #thu-nhanh { scroll-margin-top: 90px; }
 .recipe-more > summary { list-style: none; display: inline-block; cursor: pointer; }
@@ -627,19 +626,20 @@ a.chip:hover { border-color: var(--accent); }
 .hub-tabs button.active { color: var(--accent); border-bottom-color: var(--accent); }
 @media (max-width: 900px) { .recipe-tabs .hub-tabs { top: 60px; } }
 @media (max-width: 640px) { .hub-tabs button { padding: 0.7rem 0.42rem; font-size: 0.86rem; } }
-.recipe-panel, .recipe-panel [id], #cong-cu { scroll-margin-top: 130px; }
+.recipe-panel, .recipe-panel [id], .recipe-panel #gui-duyet, .recipe-panel #an-toan, #cong-cu { scroll-margin-top: 130px; }
 @media screen { .recipe-panel.off { display: none; } }
 /* Cảnh báo luôn hiện đủ; máy tính xếp hai cột cho gọn */
-#an-toan .warning-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 0.6rem; }
-#an-toan .warning-list > .warning { margin: 0; }
+.tab-warnings { margin-top: 1.5rem; }
+.tab-warnings .warning-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 0.6rem; }
+.tab-warnings .warning-list > .warning { margin: 0; }
 .recipe-steps li { margin-bottom: 0.6rem; }
 .recipe-aside { display: grid; gap: 1rem; align-content: start; }
 .recipe-aside .license { margin-top: 0 !important; border-radius: var(--radius-lg); }
 .recipe-aside .legal-cta h3 { font-size: 1rem; font-family: var(--font-body); font-weight: 600; margin: 0; display: flex; gap: 0.4rem; align-items: center; }
 .recipe-aside .legal-cta h3 .icon { color: var(--accent); }
 .panel dl.facts { font-size: 0.9rem; gap: 0.55rem 1rem; }
-.formula-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; margin: 0.5rem 0 1rem; }
-.formula-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; background: var(--surface-low); border-bottom: 1px solid var(--line); }
+.formula-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); margin: 0.5rem 0 1rem; }
+.formula-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; background: var(--surface-low); border-bottom: 1px solid var(--line); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
 .formula-head h3 { margin: 0; font-size: 1.1rem; }
 .formula-head > span { white-space: nowrap; }
 .formula-toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--line); }
@@ -667,7 +667,14 @@ a.chip:hover { border-color: var(--accent); }
 .phase-badge.p-c { background: color-mix(in srgb, var(--coral) 16%, var(--card)); color: var(--tertiary); }
 .pct-box { display: inline-block; min-width: 4.5rem; text-align: center; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 0.2rem 0.6rem; background: var(--surface-low); font-family: var(--font-mono); }
 .formula-card > p { margin: 0.75rem 1.25rem; }
-.formula-actions { padding: 0 1.25rem 1.1rem; }
+.formula-actions { padding: 0 1.25rem 1.1rem; position: relative; }
+.formula-tools { position: relative; margin-top: 0.75rem; }
+.formula-actions > .recipe-more > summary { display: block; text-align: center; }
+.formula-actions .recipe-more-body { left: 1.25rem; right: 1.25rem; text-align: left; white-space: normal; }
+.finish-list.bare { padding: 0; }
+.finish-list.bare > li > .icon { flex: none; }
+.finish-list.bare > li > a { flex: 0 0 9rem; }
+@media (max-width: 640px) { .finish-list.bare > li > a { flex-basis: 6.5rem; } }
 /* Các nút chia đều hàng, không để hở cuối hàng */
 .formula-actions > * { flex: 1 1 30%; justify-content: center; text-align: center; white-space: nowrap; }
 .formula-actions .btn { padding-inline: 0.6rem; }
