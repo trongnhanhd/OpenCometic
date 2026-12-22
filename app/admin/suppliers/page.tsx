@@ -16,12 +16,15 @@ export default async function AdminSuppliersPage() {
   const { supabase, user, isStaff } = await getViewer()
   if (!user) redirect('/login?next=/admin/suppliers')
   if (!isStaff) return <p className="error">Trang này chỉ dành cho ban quản trị.</p>
-  const { data } = await supabase.from('suppliers').select(`${SUPPLIER_SELECT}, author:profiles(display_name)`).eq('status', 'pending').order('created_at')
+  // suppliers có hai khoá tới profiles (người gửi, chủ liên kết) nên phải nêu rõ khoá, thiếu thì cả danh sách báo lỗi
+  const { data, error } = await supabase.from('suppliers').select(`${SUPPLIER_SELECT}, author:profiles!suppliers_created_by_fkey(display_name)`).eq('status', 'pending').order('created_at')
   const items = (data ?? []) as unknown as (Supplier & { author: { display_name: string } | null })[]
-  const { data: claimData } = await supabase.from('supplier_claims')
+  const { data: claimData, error: claimError } = await supabase.from('supplier_claims')
     .select('id, supplier_id, user_id, verify_code, proof, contact, created_at, supplier:suppliers(name, url, owner_id), author:profiles!supplier_claims_user_id_fkey(display_name)')
     .eq('status', 'pending').order('created_at')
   type Claim = { id: number; supplier_id: number; user_id: string; verify_code: string; proof: string; contact: string; created_at: string; supplier: { name: string; url: string | null; owner_id: string | null } | null; author: { display_name: string } | null }
+  const failed = error ?? claimError
+  if (failed) console.error(failed)
   const claims = (claimData ?? []) as unknown as Claim[]
 
   return (
@@ -34,13 +37,14 @@ export default async function AdminSuppliersPage() {
       </p>
       </header>
       <Flash />
+      {failed && <p className="error">Chưa đọc được hết danh sách chờ duyệt: {failed.message}</p>}
       <section className="detail-section">
         <div className="section-head"><h2 id="lien-ket">Yêu cầu liên kết</h2><span className="count-pill">{claims.length}</span></div>
         <p className="small muted">
           Mở website hoặc trang bán hàng của cửa hàng, tìm đúng mã xác minh ở chỗ người gửi ghi. Không thấy mã thì liên hệ qua cách người gửi để lại
           (ưu tiên email theo tên miền cửa hàng). Từ chối cần ghi lý do.
         </p>
-        {claims.length === 0 && <p className="muted">Không có yêu cầu liên kết nào chờ duyệt.</p>}
+        {!claimError && claims.length === 0 && <p className="muted">Không có yêu cầu liên kết nào chờ duyệt.</p>}
         <ul className="forum-list">
           {claims.map((c) => (
             <li key={c.id} className="card">
@@ -63,7 +67,7 @@ export default async function AdminSuppliersPage() {
       </section>
 
       <h2>Cửa hàng chờ duyệt</h2>
-      {items.length === 0 && <p className="muted">Không có cửa hàng nào chờ duyệt.</p>}
+      {!error && items.length === 0 && <p className="muted">Không có cửa hàng nào chờ duyệt.</p>}
       <ul className="forum-list">
         {items.map((s) => (
           <li key={s.id} className="card">
