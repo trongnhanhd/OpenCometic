@@ -1033,21 +1033,6 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           <a className="small" href="#an-toan"><Icon name="warning" /> Đọc cảnh báo an toàn trước khi làm</a>
         </div>
       )}
-      <section id="an-toan" aria-labelledby="an-toan-tieu-de">
-        <h2 id="an-toan-tieu-de">Cảnh báo an toàn</h2>
-        {r.allergen_flags.length > 0 && <p className="small"><span className="chip danger">Dị ứng: {r.allergen_flags.join(', ')}</span></p>}
-        {r.contraindications_vi && <div className="notice"><strong>Không dùng cho / thận trọng:</strong> <span className="prewrap">{r.contraindications_vi}</span></div>}
-        {hazards.length > 0 && (
-          <>
-            <p className="small mb-0"><strong>Kiểm tra tự động chất cấm và phối hợp</strong></p>
-            <Hazards hazards={hazards} />
-            {hazards.some((h) => h.level === 'fail') && (
-              <details className="small"><summary>Xem quy tắc chất cấm và giới hạn cộng dồn</summary><HazardRules heading="h3" /></details>
-            )}
-          </>
-        )}
-        <Warnings warnings={r.warnings} showAll={isStaff} />
-      </section>
       {openKits.length > 0 && (
         <div className="card buy-banner no-print">
           <Icon name="shopping_cart" />
@@ -1070,6 +1055,23 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           { key: 'cong-dong-danh-gia', label: `Đánh giá${feedbackCount ? ` (${feedbackCount})` : ''}`, content: communityTab },
         ]}
       />
+
+      {/* Cuối trang, ngoài các thẻ: đang mở thẻ nào cũng thấy; đầu trang có liên kết dẫn xuống */}
+      <section id="an-toan" aria-labelledby="an-toan-tieu-de">
+        <h2 id="an-toan-tieu-de">Cảnh báo an toàn</h2>
+        {r.allergen_flags.length > 0 && <p className="small"><span className="chip danger">Dị ứng: {r.allergen_flags.join(', ')}</span></p>}
+        {r.contraindications_vi && <div className="notice"><strong>Không dùng cho / thận trọng:</strong> <span className="prewrap">{r.contraindications_vi}</span></div>}
+        {hazards.length > 0 && (
+          <>
+            <p className="small mb-0"><strong>Kiểm tra tự động chất cấm và phối hợp</strong></p>
+            <Hazards hazards={hazards} />
+            {hazards.some((h) => h.level === 'fail') && (
+              <details className="small"><summary>Xem quy tắc chất cấm và giới hạn cộng dồn</summary><HazardRules heading="h3" /></details>
+            )}
+          </>
+        )}
+        <Warnings warnings={r.warnings} showAll={isStaff} />
+      </section>
     </article>
   )
   return protect ? <ProtectedContent owner={viewerMark(user, profile)}>{page}</ProtectedContent> : page

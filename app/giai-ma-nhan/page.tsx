@@ -148,7 +148,6 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
           <Link className="chip" href="/giai-ma-nhan/danh-muc"><Icon name="search" /> Danh mục INCI</Link>
         </div>
       </header>
-      <p className="notice small legal-disclaimer"><Icon name="warning" /> <span>{LEGAL_DISCLAIMER}</span></p>
 
       <form method="get" action="/giai-ma-nhan#ket-qua" className="card post-form analyze-form">
         {fromRecipe && (
@@ -297,6 +296,8 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
           </ul>
         </section>
       )}
+
+      <p className="notice small legal-disclaimer"><Icon name="warning" /> <span>{LEGAL_DISCLAIMER}</span></p>
     </>
   )
 }

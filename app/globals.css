@@ -614,8 +614,8 @@ a.chip:hover { border-color: var(--accent); }
 .recipe-hero h1 { font-size: 2.25rem; line-height: 1.17; letter-spacing: -0.5px; margin: 0; }
 @media (max-width: 640px) { .recipe-hero h1 { font-size: 1.7rem; } }
 .recipe-cta { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 1rem 0; position: relative; }
-.recipe-cta > a.small { display: inline-flex; align-items: center; gap: 0.3rem; }
-.recipe-cta > a.small .icon { font-size: 18px; }
+.recipe-cta > a.small, .safety-link { display: inline-flex; align-items: center; gap: 0.3rem; }
+.recipe-cta > a.small .icon, .safety-link .icon { font-size: 18px; }
 #an-toan { scroll-margin-top: 80px; }
 .recipe-more > summary { list-style: none; display: inline-block; cursor: pointer; }
 .recipe-more > summary::-webkit-details-marker { display: none; }
