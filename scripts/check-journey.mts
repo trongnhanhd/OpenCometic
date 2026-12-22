@@ -92,6 +92,13 @@ eq(guides({ status: 'draft' })[2]?.href, '/recipes/gel/edit#ed-steps', 'nháp: m
 eq(editorJourney(full).stops.slice(5).every((s) => s.guide?.act?.do === 'save'), true, 'trong trình soạn: chặng sau cần lưu trước')
 eq(startJourney().stops.every((s) => s.guide?.href === '/recipes/new'), true, 'chưa có công thức: chặng nào cũng mời tạo')
 
+console.log('Nơi của từng chặng')
+const places = (r: Partial<SavedState>) => go(r)!.stops.map((s) => s.href)
+for (const status of ['draft', 'rejected', 'pending_review', 'published']) eq(new Set(places({ status })).size, 9, `${status}: mỗi chặng tới một nơi riêng`)
+eq(places({ status: 'published' })[1], '/recipes/gel#muc-thanh-phan', 'không sửa được nữa: tới phần đó trên trang công thức')
+eq(editorJourney(full, [], 'gel').stops.slice(5).every((s) => !!s.href), true, 'trình soạn chưa sửa gì thêm: chặng sau mở được ngay')
+eq(editorJourney(full).stops.slice(5).some((s) => s.href), false, 'trình soạn còn thay đổi: chặng sau chờ lưu')
+
 console.log('Bản đồ ở mọi trang')
 const list = [{ id: 'a', slug: 'xong', status: 'published' }, { id: 'b', slug: 'de-dung', status: 'published' }, { id: 'c', slug: 'nhap', status: 'draft' }, { id: 'd', slug: 'cho', status: 'pending_review' }]
 const js = new Map([

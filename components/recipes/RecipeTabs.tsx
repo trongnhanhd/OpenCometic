@@ -16,8 +16,8 @@ export default function RecipeTabs({ tabs, label = 'Nội dung công thức' }: 
   const query = useSearchParams().toString()
 
   useEffect(() => {
-    const open = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1))
+    const open = (hash: string) => {
+      const id = decodeURIComponent(hash.slice(1))
       const el = id ? document.getElementById(id) : null
       if (!el) return
       for (let d = el.closest('details'); d; d = d.parentElement?.closest('details') ?? null) d.open = true
@@ -25,17 +25,18 @@ export default function RecipeTabs({ tabs, label = 'Nội dung công thức' }: 
       if (panel?.dataset.tab) setActive(panel.dataset.tab)
       setGoal({ id })
     }
-    // Next.js đổi địa chỉ mà không phát hashchange, nên nghe thêm lượt bấm vào liên kết cùng trang
+    // Next.js đổi địa chỉ mà không phát hashchange, có khi đổi muộn, nên nghe lượt bấm và lấy #neo từ chính liên kết
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element).closest?.('a')
-      if (a?.hash && a.pathname === window.location.pathname) setTimeout(open, 0)
+      if (a?.hash && a.pathname === window.location.pathname) setTimeout(open, 0, a.hash)
     }
-    const first = setTimeout(open, 0)
-    window.addEventListener('hashchange', open)
+    const onHash = () => open(window.location.hash)
+    const first = setTimeout(onHash, 0)
+    window.addEventListener('hashchange', onHash)
     document.addEventListener('click', onClick)
     return () => {
       clearTimeout(first)
-      window.removeEventListener('hashchange', open)
+      window.removeEventListener('hashchange', onHash)
       document.removeEventListener('click', onClick)
     }
   }, [query])
