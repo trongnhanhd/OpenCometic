@@ -21,6 +21,8 @@ const parseNum = (s: string) => {
   const n = Number(s.replace(',', '.'))
   return s.trim() === '' || !Number.isFinite(n) ? null : n
 }
+/** Số vấn đề da hiện sẵn, phần còn lại nằm sau nút Xem thêm */
+const FIRST_CONCERNS = 6
 const MANUAL: ProfileInput = {
   skin_type: 'combination', sensitivity: 'low', concerns: [], preferences: [], allergies: null, pregnant_or_nursing: false,
   age_group: null, climate_zone: null, sun_exposure: null,
@@ -60,6 +62,7 @@ export default function FormulaLab(props: {
   const [phText, setPhText] = useState(props.initialPh != null ? String(props.initialPh).replace('.', ',') : '')
   const ph = parseNum(phText)
   const [copied, setCopied] = useState(false)
+  const [allConcerns, setAllConcerns] = useState(false)
 
   // Phân tích
   const items = useMemo(() => mergeRows(rows, data), [rows, data])
@@ -146,6 +149,57 @@ export default function FormulaLab(props: {
   const editorHref = `/recipes/new?lab=${encodeURIComponent(encodeRows(rows))}&pt=${pt}${ph != null ? `&ph=${ph}` : ''}`
   const profileName = props.profiles.find((p) => p.id === profileId)?.name
 
+  const extraCount = profile.preferences.length + (profile.allergies?.trim() ? 1 : 0) + (profile.pregnant_or_nursing ? 1 : 0)
+  const shownConcerns = Object.entries(CONCERN).filter(([k], i) => k !== 'other' && (allConcerns || i < FIRST_CONCERNS || profile.concerns.includes(k)))
+  const profileSummary = [
+    label(SKIN_TYPE, profile.skin_type),
+    label(SENSITIVITY, profile.sensitivity).toLowerCase(),
+    ...profile.concerns.filter((c) => c !== 'other').map((c) => label(CONCERN, c).toLowerCase()),
+    ...(profile.pregnant_or_nursing ? ['đang mang thai hoặc cho con bú'] : []),
+    ...(profile.allergies?.trim() ? [`dị ứng: ${profile.allergies.trim()}`] : []),
+  ].join(' · ')
+  const profileFields = (
+    <>
+      <div className="lab-grid2">
+        <label className="small">Loại da<br />
+          <select value={profile.skin_type} onChange={(e) => edit({ skin_type: e.target.value })}>
+            {Object.entries(SKIN_TYPE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          </select>
+        </label>
+        <label className="small">Độ nhạy cảm<br />
+          <select value={profile.sensitivity} onChange={(e) => edit({ sensitivity: e.target.value })}>
+            {Object.entries(SENSITIVITY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          </select>
+        </label>
+      </div>
+      <div>
+        <p className="small m-0">Vấn đề da</p>
+        <div className="chip-picks">
+          {shownConcerns.map(([k, v]) => (
+            <label key={k} className={`chip${profile.concerns.includes(k) ? ' on' : ''}`}>
+              <input type="checkbox" checked={profile.concerns.includes(k)} onChange={() => toggle('concerns', k)} /> {v}
+            </label>
+          ))}
+          {!allConcerns && <button type="button" className="link-btn small" onClick={() => setAllConcerns(true)}>Xem thêm</button>}
+        </div>
+      </div>
+      <details className="lab-more">
+        <summary className="small">Dị ứng, mang thai, ưu tiên{extraCount > 0 && ` (đã chọn ${extraCount})`}</summary>
+        <div className="chip-picks">
+          {Object.entries(PREFERENCE).map(([k, v]) => (
+            <label key={k} className={`chip${profile.preferences.includes(k) ? ' on' : ''}`}>
+              <input type="checkbox" checked={profile.preferences.includes(k)} onChange={() => toggle('preferences', k)} /> {v}
+            </label>
+          ))}
+        </div>
+        <label className="small">Dị ứng đã biết (cách nhau bằng dấu phẩy)<br />
+          <input value={profile.allergies ?? ''} onChange={(e) => edit({ allergies: e.target.value || null })} placeholder="ví dụ: tràm trà, lanolin" />
+        </label>
+        <label className="small row"><input type="checkbox" checked={profile.pregnant_or_nursing} onChange={(e) => edit({ pregnant_or_nursing: e.target.checked })} /> Đang mang thai hoặc cho con bú</label>
+      </details>
+    </>
+  )
+
   return (
     <div className="lab">
       <div className="lab-form">
@@ -165,40 +219,16 @@ export default function FormulaLab(props: {
                 : <><Link href="/login?next=/lab">Đăng nhập</Link> để dùng hồ sơ da đã lưu, hoặc nhập tay bên dưới.</>}
             </p>
           )}
-          <div className="lab-grid2">
-            <label className="small">Loại da<br />
-              <select value={profile.skin_type} onChange={(e) => edit({ skin_type: e.target.value })}>
-                {Object.entries(SKIN_TYPE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-              </select>
-            </label>
-            <label className="small">Độ nhạy cảm<br />
-              <select value={profile.sensitivity} onChange={(e) => edit({ sensitivity: e.target.value })}>
-                {Object.entries(SENSITIVITY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-              </select>
-            </label>
-          </div>
-          <details className="lab-more" open={profile.concerns.length === 0}>
-            <summary className="small">Vấn đề da ({profile.concerns.length}), ưu tiên ({profile.preferences.length}), dị ứng</summary>
-            <div className="chip-picks">
-              {Object.entries(CONCERN).filter(([k]) => k !== 'other').map(([k, v]) => (
-                <label key={k} className={`chip${profile.concerns.includes(k) ? ' on' : ''}`}>
-                  <input type="checkbox" checked={profile.concerns.includes(k)} onChange={() => toggle('concerns', k)} /> {v}
-                </label>
-              ))}
-            </div>
-            <div className="chip-picks">
-              {Object.entries(PREFERENCE).map(([k, v]) => (
-                <label key={k} className={`chip${profile.preferences.includes(k) ? ' on' : ''}`}>
-                  <input type="checkbox" checked={profile.preferences.includes(k)} onChange={() => toggle('preferences', k)} /> {v}
-                </label>
-              ))}
-            </div>
-            <label className="small">Dị ứng đã biết (cách nhau bằng dấu phẩy)<br />
-              <input value={profile.allergies ?? ''} onChange={(e) => edit({ allergies: e.target.value || null })} placeholder="ví dụ: tràm trà, lanolin" />
-            </label>
-            <label className="small row"><input type="checkbox" checked={profile.pregnant_or_nursing} onChange={(e) => edit({ pregnant_or_nursing: e.target.checked })} /> Đang mang thai hoặc cho con bú</label>
-          </details>
-          {profileId && <p className="muted small m-0">Thay đổi ở đây chỉ để thử, không sửa hồ sơ đã lưu.</p>}
+          {profileId ? (
+            <>
+              <p className="small muted m-0">{profileSummary}</p>
+              <details className="lab-more">
+                <summary className="small">Đổi tạm để thử</summary>
+                {profileFields}
+                <p className="muted small">Thay đổi ở đây không sửa hồ sơ đã lưu.</p>
+              </details>
+            </>
+          ) : profileFields}
         </fieldset>
 
         {/* Công thức */}
@@ -279,7 +309,7 @@ export default function FormulaLab(props: {
                   </div>
                 </div>
                 <ol className="lab-steps small">
-                  <li>Điểm loại da {label(SKIN_TYPE, profile.skin_type).toLowerCase()}: <strong>{fit.skinScore}</strong>{profile.sensitivity !== 'low' && <> · da nhạy cảm: <strong>{fit.sensScore}</strong> → pha {fit.blend}</>}</li>
+                  <li>Điểm cho {label(SKIN_TYPE, profile.skin_type).toLowerCase()}: <strong>{fit.skinScore}</strong>{profile.sensitivity !== 'low' && <> · da nhạy cảm: <strong>{fit.sensScore}</strong> → pha {fit.blend}</>}</li>
                   <li>Hỗ trợ vấn đề da: {fit.matched.length ? fit.matched.map((c) => label(CONCERN, c).toLowerCase()).join(', ') : 'chưa có'} → <strong>+{fit.bonus}</strong> (4 điểm mỗi vấn đề, tối đa 12)</li>
                   {fit.conflicts.length > 0 && <li className="error-text">Trái với hồ sơ → giới hạn tối đa 40</li>}
                 </ol>
@@ -313,14 +343,17 @@ export default function FormulaLab(props: {
 
             <EmulsionBlock items={items} data={data} pt={pt} onApply={loadRows} />
 
-            <div className="lab-charts">
-              <SkinScoreBars scores={scores} mine={profile.skin_type} />
-              <ContributionChart key={profile.skin_type} scores={scores} initial={profile.skin_type} />
-              {doses.length > 0 && <TraitDoseChart doses={doses} needed={needed} />}
-              {actives.length > 0 && <ActiveDoseChart doses={actives} />}
-              {phInfo.bands.length > 0 && <PhWindowChart bands={phInfo.bands} window={phInfo.window} ph={ph} />}
-              <CompositionBar groups={comp} />
-            </div>
+            <details className="card lab-fold">
+              <summary>Biểu đồ chi tiết <span className="small muted">điểm theo loại da, liều hoạt chất, pH, thành phần</span></summary>
+              <div className="lab-charts">
+                <SkinScoreBars scores={scores} mine={profile.skin_type} />
+                <ContributionChart key={profile.skin_type} scores={scores} initial={profile.skin_type} />
+                {doses.length > 0 && <TraitDoseChart doses={doses} needed={needed} />}
+                {actives.length > 0 && <ActiveDoseChart doses={actives} />}
+                {phInfo.bands.length > 0 && <PhWindowChart bands={phInfo.bands} window={phInfo.window} ph={ph} />}
+                <CompositionBar groups={comp} />
+              </div>
+            </details>
             <LabFeel
               key={profile.skin_type}
               items={items}

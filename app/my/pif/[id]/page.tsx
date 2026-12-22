@@ -14,7 +14,7 @@ import {
 } from '../actions'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Hồ sơ PIF', robots: { index: false } }
+export const metadata = { title: 'Hồ sơ sản phẩm (PIF)', robots: { index: false } }
 
 const STATUS = { draft: { cls: 'info', text: 'Bản nháp' }, ready: { cls: 'pass', text: 'Sẵn sàng' }, archived: { cls: 'warn', text: 'Lưu trữ' } } as const
 const vn = (x: number) => (Math.round(x * 1000) / 1000).toLocaleString('vi-VN')
@@ -94,7 +94,7 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
   return (
     <>
       <nav className="crumbs small" aria-label="Đường dẫn">
-        <Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><Link href="/my/pif">Hồ sơ PIF</Link><span aria-hidden="true">/</span><span>{d.product_name || r.title_vi}</span>
+        <Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><Link href="/my/pif">Hồ sơ sản phẩm (PIF)</Link><span aria-hidden="true">/</span><span>{d.product_name || r.title_vi}</span>
       </nav>
       <DevFlow current={5} slug={r.slug} />
       <header className="page-head">

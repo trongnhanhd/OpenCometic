@@ -64,10 +64,9 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
     <>
       {user && r?.author_id === user.id && <DevFlow current={2} slug={sp.recipe} />}
       <header className="page-head">
-        <h1>Phòng pha chế theo hồ sơ da</h1>
+        <h1>Phòng pha chế</h1>
         <p className="lead">
-          Chọn hồ sơ da, nạp khung gợi ý hoặc tự nhập tỷ lệ. Mỗi lần sửa, điểm hợp da, biểu đồ đặc tính, liều hoạt chất, cửa sổ pH và
-          cảnh báo được tính lại ngay, kèm giải thích vì sao và cách sửa.
+          Nhập nguyên liệu và tỷ lệ để xem ngay công thức có hợp da không, cần cẩn thận điều gì và sửa thế nào.
         </p>
       </header>
       <FormulaLab

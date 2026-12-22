@@ -4,6 +4,7 @@
  * Khối "Pha" trong phòng pha chế: HLB cần của pha dầu, HLB hiện tại của chất nhũ hoá, gợi ý cặp nhũ hoá,
  * và lượng chất bảo quản bị pha dầu "giữ lại". Chỉ hiện khi công thức có cả nước và dầu.
  */
+import Term from '@/components/Term'
 import { blendHlb, KIND_VI, preservativeDose, requiredHlb, suggestPairs, type HlbItem } from '@/lib/hlb'
 import type { LabData, Merged, ProductType } from '@/lib/lab'
 
@@ -63,11 +64,11 @@ export default function EmulsionBlock({ items, data, pt, onApply }: {
           <dd><strong>{vn(req.oilPct)}%</strong></dd>
         </div>
         <div>
-          <dt>HLB cần</dt>
+          <dt><Term k="hlb_can">HLB cần</Term></dt>
           <dd>{target != null ? <><strong>{vn(target, 1)}</strong> <span className="muted small">(khoảng {vn(target - 1, 1)}–{vn(target + 1, 1)})</span></> : <span className="muted">chưa đủ dữ liệu</span>}</dd>
         </div>
         <div>
-          <dt>HLB chất nhũ hoá</dt>
+          <dt><Term k="hlb">HLB chất nhũ hoá</Term></dt>
           <dd>
             {blend.value != null ? <strong>{vn(blend.value, 1)}</strong> : <span className="muted">chưa có</span>}
             {blend.value != null && target != null && (

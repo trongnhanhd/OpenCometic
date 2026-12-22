@@ -78,7 +78,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       { key: 'equipment', href: '/equipment', label: 'Dụng cụ và thao tác', desc: 'Dụng cụ, kỹ thuật pha chế, thứ tự các pha', access: 'open' },
       { key: 'batches', href: '/my/batches', label: 'Nhật ký mẻ', desc: 'Mẻ đã làm, thử ổn định nhanh, hôm nay cần kiểm tra', access: 'member', free: 'Bộ mẫu, nhắc mốc, kết luận', premium: 'Thêm biểu đồ pH và khối lượng theo ngày' },
       { key: 'prices', href: '/my/prices', label: 'Giá của tôi', desc: 'Giá bạn mua, so với giá cộng đồng', access: 'member' },
-      { key: 'pif', href: '/my/pif', label: 'Hồ sơ PIF', desc: 'Bản nháp hồ sơ thông tin sản phẩm ASEAN, danh mục việc còn thiếu trước khi gia công', access: 'premium', free: 'Xem danh mục kiểm tra mức sẵn sàng', premium: 'Lập, lưu, tải COA, SDS, phiếu kiểm nghiệm, in hồ sơ' },
+      { key: 'pif', href: '/my/pif', label: 'Hồ sơ sản phẩm (PIF)', desc: 'Bản nháp hồ sơ thông tin sản phẩm ASEAN, danh mục việc còn thiếu trước khi gia công', access: 'premium', free: 'Xem danh mục kiểm tra mức sẵn sàng', premium: 'Lập, lưu, tải COA, SDS, phiếu kiểm nghiệm, in hồ sơ' },
     ],
   },
   {
@@ -103,7 +103,7 @@ export const RECIPE_TOOLS: Feature[] = [
   { key: 'feedback', href: '', label: 'Đánh giá, làm thử, ghi hợp / không hợp với da', desc: '', access: 'member' },
   { key: 'claims', href: '', label: 'Kiểm tra lời quảng cáo trên nhãn', desc: '', access: 'open' },
   { key: 'recipe_legal', href: '', label: 'Kiểm tra pháp lý công thức 6 khu vực', desc: '', access: 'premium' },
-  { key: 'pif', href: '', label: 'Lập hồ sơ PIF từ công thức', desc: '', access: 'premium', free: 'Danh mục kiểm tra mức sẵn sàng', premium: 'Lập và in hồ sơ' },
+  { key: 'pif', href: '', label: 'Lập hồ sơ sản phẩm (PIF) từ công thức', desc: '', access: 'premium', free: 'Danh mục kiểm tra mức sẵn sàng', premium: 'Lập và in hồ sơ' },
 ]
 
 /** Giới hạn khác nhau giữa hai gói (đồng bộ với CSDL: skin_profile_limit, chính sách RLS is_premium) */
@@ -118,7 +118,7 @@ export const PLAN_LIMITS: { label: string; free: string; premium: string }[] = [
   { label: 'Học từ phản hồi da', free: 'Lưu phản hồi, xem tổng', premium: 'Chỉ ra nguyên liệu nghi ngờ, tự chỉnh xếp hạng' },
   { label: 'Thử ổn định nhanh', free: 'Bộ mẫu 5 điều kiện, nhắc mốc, kết luận', premium: 'Thêm biểu đồ pH và khối lượng' },
   { label: 'Phiếu pha chế', free: 'Cảnh báo, bảng cân, các bước', premium: 'Thêm dụng cụ, sơ đồ, cân thực tế, nhật ký mẻ' },
-  { label: 'Hồ sơ PIF', free: 'Danh mục kiểm tra mức sẵn sàng', premium: 'Lập, lưu, tải tệp, in hồ sơ' },
+  { label: 'Hồ sơ sản phẩm (PIF)', free: 'Danh mục kiểm tra mức sẵn sàng', premium: 'Lập, lưu, tải tệp, in hồ sơ' },
   { label: 'Đặt thiết kế', free: 'Không', premium: 'Công thức thiết kế riêng theo hồ sơ da' },
   { label: 'Bộ kit theo công thức', free: 'Xem và đặt mua', premium: 'Đăng bán bộ kit cho công thức mở và công thức Pro' },
 ]
@@ -207,6 +207,6 @@ export const PLAN_HIGHLIGHTS: { free: { title: string; text: string }[]; pro: { 
     { title: 'Hướng dẫn nguyên liệu', text: 'pH hiệu quả, nồng độ tối ưu theo tác dụng, nên kết hợp, cần tránh' },
     { title: 'Nhãn, pháp lý và đặt thiết kế', text: 'Phân tích thành phần không giới hạn, giới hạn từng chất tại 6 khu vực; đặt công thức thiết kế riêng theo hồ sơ da' },
     { title: 'Bán bộ kit', text: 'Đăng bán bộ nguyên liệu cân sẵn cho công thức bạn làm thành thạo; nhận đơn, trả lời và được người mua đánh giá' },
-    { title: 'Hồ sơ PIF', text: 'Bản nháp hồ sơ thông tin sản phẩm ASEAN: phiếu công bố nháp, COA, SDS, phiếu kiểm nghiệm, danh mục việc còn thiếu' },
+    { title: 'Hồ sơ sản phẩm (PIF)', text: 'Bản nháp hồ sơ thông tin sản phẩm ASEAN: phiếu công bố nháp, COA, SDS, phiếu kiểm nghiệm, danh mục việc còn thiếu' },
   ],
 }

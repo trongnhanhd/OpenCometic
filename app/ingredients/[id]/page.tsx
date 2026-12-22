@@ -1,4 +1,5 @@
 import { KIND_VI } from '@/lib/hlb'
+import Term from '@/components/Term'
 import { IngredientField } from '@/components/IngredientPick'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -222,7 +223,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
       {ing.status !== 'approved' && <p className="notice">Nguyên liệu này chưa được duyệt; chỉ ban quản trị thấy trang này.</p>}
       <header className="recipe-hero">
         <h1 className="hero-name">{ing.name_vi}</h1>
-        <div className="hero-inci"><span className="mono">INCI</span> {ing.inci_name}{ing.name_en && ing.name_en !== ing.name_vi && ing.name_en !== ing.inci_name ? <span className="muted"> · {ing.name_en}</span> : null}</div>
+        <div className="hero-inci"><Term k="inci" /> {ing.inci_name}{ing.name_en && ing.name_en !== ing.name_vi && ing.name_en !== ing.inci_name ? <span className="muted"> · {ing.name_en}</span> : null}</div>
         {ing.notes && <p className="lead prewrap">{ing.notes}</p>}
         <div className="chips">
           {ing.functions.map((f) => <Link key={f} className="chip big" href={`/ingredients?fn=${f}`}>{fnLabel(f)}</Link>)}
@@ -233,8 +234,8 @@ export default async function IngredientPage({ params, searchParams }: { params:
           <div><dt>Liều thường dùng</dt><dd className="mono">{range || '—'}</dd></div>
           {guide && (guide.ph_min != null || guide.ph_max != null) && isPremium && <div><dt>pH hiệu quả</dt><dd className="mono accent">{guide.ph_min ?? '?'}–{guide.ph_max ?? '?'}</dd></div>}
           <div><dt>Đánh giá</dt><dd className="mono">{stat?.review_count ? <>★ {avg(stat.avg_stars)}<small> ({stat.review_count})</small></> : '—'}</dd></div>
-          {hlbInfo?.hlb != null && <div><dt>HLB</dt><dd className="mono">{num(hlbInfo.hlb)}</dd></div>}
-          {hlbInfo?.required_hlb != null && <div><dt>HLB cần</dt><dd className="mono">{num(hlbInfo.required_hlb)}</dd></div>}
+          {hlbInfo?.hlb != null && <div><dt><Term k="hlb" /></dt><dd className="mono">{num(hlbInfo.hlb)}</dd></div>}
+          {hlbInfo?.required_hlb != null && <div><dt><Term k="hlb_can" /></dt><dd className="mono">{num(hlbInfo.required_hlb)}</dd></div>}
           {traits?.comedogenic != null && <div><dt>Bít tắc</dt><dd className="mono">{traits.comedogenic}/5</dd></div>}
           <div><dt>Công thức dùng</dt><dd className="mono">{usedIn.length}</dd></div>
           {limits.length > 0 && <div><dt>Giới hạn pháp lý</dt><dd className="mono">{limits.length} <small>khu vực</small></dd></div>}
@@ -335,8 +336,8 @@ export default async function IngredientPage({ params, searchParams }: { params:
               <h2>Pha dầu và nước</h2>
               <dl className="facts">
                 <dt>Nhóm</dt><dd>{KIND_VI[hlbInfo.kind]}</dd>
-                {hlbInfo.hlb != null && <><dt>HLB</dt><dd>{num(hlbInfo.hlb)}{hlbInfo.kind === 'lc' || hlbInfo.kind === 'cationic' ? <span className="muted small"> (không dùng để tính cặp nhũ hoá)</span> : null}</dd></>}
-                {hlbInfo.required_hlb != null && <><dt>HLB cần</dt><dd>{num(hlbInfo.required_hlb)} <span className="muted small">để nhũ hoá dầu trong nước</span></dd></>}
+                {hlbInfo.hlb != null && <><dt><Term k="hlb" /></dt><dd>{num(hlbInfo.hlb)}{hlbInfo.kind === 'lc' || hlbInfo.kind === 'cationic' ? <span className="muted small"> (không dùng để tính cặp nhũ hoá)</span> : null}</dd></>}
+                {hlbInfo.required_hlb != null && <><dt><Term k="hlb_can" /></dt><dd>{num(hlbInfo.required_hlb)} <span className="muted small">để nhũ hoá dầu trong nước</span></dd></>}
                 {hlbInfo.partition_k != null && <><dt>Phân bố dầu/nước</dt><dd>K ≈ {num(hlbInfo.partition_k)} <span className="muted small">(có dầu thì phần lớn chất này tan sang pha dầu)</span></dd></>}
                 {hlbInfo.note && <><dt>Ghi chú</dt><dd>{hlbInfo.note}</dd></>}
                 {hlbInfo.source_url && <><dt>Nguồn</dt><dd><a href={hlbInfo.source_url} target="_blank" rel="noreferrer">{new URL(hlbInfo.source_url).hostname}</a></dd></>}
