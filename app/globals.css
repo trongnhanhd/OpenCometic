@@ -2503,3 +2503,16 @@ tr.decode-oneline td { font-size: 0.8rem; font-weight: 600; color: var(--muted);
 .click-bar span { display: block; width: 100%; min-height: 2px; border-radius: 4px 4px 0 0; background: var(--accent); }
 .click-bar small { font-size: 0.7rem; color: var(--muted); }
 :is(:root[data-theme='dark'], :root.auto-dark) .chip.partner-chip { background: rgba(143, 187, 232, 0.15); }
+
+/* Thuật ngữ chạm để xem giải thích */
+.term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: help; text-decoration: underline dotted; text-underline-offset: 0.2em; }
+.term:hover { color: var(--accent); }
+.term-pop { max-width: min(24rem, calc(100vw - 2rem)); margin: auto; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); color: var(--ink); font: 400 1rem/1.55 var(--font-body); text-align: left; white-space: normal; box-shadow: 0 12px 32px rgb(0 0 0 / 0.18); }
+.term-pop:popover-open { display: grid; gap: 0.6rem; justify-items: start; }
+.term-pop::backdrop { background: rgb(0 0 0 / 0.25); }
+
+/* Phòng pha chế: phần xem thêm */
+.lab-fold > summary { cursor: pointer; font-weight: 600; }
+.lab-fold > summary .small { font-weight: 400; margin-left: 0.4rem; }
+.lab-fold[open] > summary { margin-bottom: 1rem; }
+.lab-fold > .lab-feel { margin-top: 0; }

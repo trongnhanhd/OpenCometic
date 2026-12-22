@@ -12,10 +12,10 @@ export function flowSteps(slug?: string | null) {
   const s = slug ? encodeURIComponent(slug) : null
   return [
     { no: 1, title: 'Ý tưởng', hint: 'Nguyên liệu, nguồn riêng, nhãn', href: '/ingredients' },
-    { no: 2, title: 'Pha', hint: 'Phòng pha chế, HLB, bảo quản', href: s ? `/lab?recipe=${s}` : '/lab' },
+    { no: 2, title: 'Pha', hint: 'Phòng pha chế, tỷ lệ, bảo quản', href: s ? `/lab?recipe=${s}` : '/lab' },
     { no: 3, title: 'Công thức', hint: 'Đăng, phiên bản, nhãn', href: s ? `/recipes/${s}` : '/recipes/new' },
     { no: 4, title: 'Làm và thử', hint: 'Đi chợ, ghi mẻ, thử ổn định', href: s ? `/recipes/${s}/make` : '/my/batches' },
-    { no: 5, title: 'Hồ sơ', hint: 'Hồ sơ PIF trước khi gia công', href: s ? `/my/pif?recipe=${s}#xem-truoc` : '/my/pif' },
+    { no: 5, title: 'Hồ sơ', hint: 'Hồ sơ sản phẩm trước khi gia công', href: s ? `/my/pif?recipe=${s}#xem-truoc` : '/my/pif' },
   ] as const
 }
 

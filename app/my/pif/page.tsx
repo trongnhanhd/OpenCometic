@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Term from '@/components/Term'
 import { redirect } from 'next/navigation'
 import Icon from '@/components/Icon'
 import Flash from '@/components/Flash'
@@ -11,7 +12,7 @@ import { createDossier } from './actions'
 import DevFlow from '@/components/DevFlow'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Hồ sơ PIF', robots: { index: false } }
+export const metadata = { title: 'Hồ sơ sản phẩm (PIF)', robots: { index: false } }
 
 const STATUS = { draft: { cls: 'info', text: 'Bản nháp' }, ready: { cls: 'pass', text: 'Sẵn sàng' }, archived: { cls: 'warn', text: 'Lưu trữ' } } as const
 const vnDate = (s: string) => new Date(s).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })
@@ -57,13 +58,13 @@ export default async function PifListPage({ searchParams }: { searchParams: Prom
   return (
     <>
       <nav className="crumbs small" aria-label="Đường dẫn">
-        <Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Hồ sơ PIF</span>
+        <Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Hồ sơ sản phẩm (PIF)</span>
       </nav>
       <DevFlow current={5} slug={preview?.recipe.slug ?? null} />
       <header className="page-head">
-        <h1>Hồ sơ PIF</h1>
+        <h1>Hồ sơ sản phẩm (PIF)</h1>
         <p className="lead">
-          Bản nháp hồ sơ thông tin sản phẩm (PIF) theo ASEAN và danh sách việc còn thiếu, để mang tới xưởng gia công đạt CGMP-ASEAN.
+          Bản nháp hồ sơ theo quy định ASEAN (<Term k="pif">PIF là gì?</Term>) và danh sách việc còn thiếu, để mang tới xưởng gia công đạt CGMP-ASEAN.
           Trang không công bố sản phẩm và không thay cho đánh giá an toàn có chữ ký.
         </p>
       </header>

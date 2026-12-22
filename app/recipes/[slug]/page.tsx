@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Term from '@/components/Term'
 import Link from 'next/link'
 import { SOURCE_STAGE } from '@/lib/sources'
 import { PRICE_STAT_SELECT, cheapestByIngredient, type PriceStat } from '@/lib/suppliers'
@@ -295,7 +296,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           </>
         )}
 
-        <h2>Nhãn thành phần (INCI)</h2>
+        <h2>Nhãn thành phần (<Term k="inci" />)</h2>
         <p className="small">{r.inci_label.join(', ')}</p>
         <p className="muted small">Thứ tự tự sinh: trên 1% giảm dần, từ 1% trở xuống xếp sau, chất chỉnh pH cuối cùng.</p>
 

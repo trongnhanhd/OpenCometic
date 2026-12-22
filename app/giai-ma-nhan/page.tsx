@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Term from '@/components/Term'
 import { TRAY_MAX, trayString } from '@/lib/tray'
 import { redirect } from 'next/navigation'
 import type { Metadata } from 'next'
@@ -162,6 +163,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
           label="Bảng thành phần (dán nguyên dòng trên nhãn, hoặc mỗi dòng: tên INCI ; %)"
           placeholder={PLACEHOLDER}
         />
+        <p className="small muted m-0"><Term k="inci">INCI là gì?</Term></p>
         <label className="field"><span>Lời quảng cáo trên bao bì (không bắt buộc)</span>
           <textarea name="c" rows={2} maxLength={MAX_CLAIM} defaultValue={claim} placeholder="ví dụ: Dưỡng ẩm, làm sáng da, chiết xuất rau má, không chất bảo quản" />
         </label>
