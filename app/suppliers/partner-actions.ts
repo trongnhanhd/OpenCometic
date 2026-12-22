@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
+import { parseGrams, parseVnd } from '@/lib/price-import'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
 const idOf = (f: FormData, k: string) => (/^\d{1,18}$/.test(str(f, k)) ? str(f, k) : '0')
@@ -21,10 +22,6 @@ async function signedIn(next: string) {
   if (!data.user) redirect(`/login?next=${encodeURIComponent(next)}`)
   return { supabase, uid: data.user.id }
 }
-
-/** Chuẩn hoá giá do người dùng gõ: "85.000", "85 000", "85000" */
-const parseVnd = (v: string) => Math.round(Number(v.replace(/[.\s]/g, '').replace(',', '.')))
-const parseGram = (v: string) => Number(v.replace(/\s/g, '').replace(',', '.'))
 
 export async function submitClaim(form: FormData) {
   const id = idOf(form, 'supplier_id')
@@ -80,16 +77,23 @@ export async function updatePartnerProfile(form: FormData) {
   await done(back, error ? 'err' : 'ok', error ? (error.code === '23514' ? 'Tên 2–120 ký tự, liên hệ 3–120 ký tự.' : error.message) : 'Đã lưu thông tin cửa hàng.')
 }
 
-export async function saveListing(form: FormData) {
+export type ListingState = { error: string; values: Record<string, string> } | null
+
+/** Lỗi thì trả về kèm chữ đã gõ để form giữ nguyên; lưu được thì tải lại bảng giá */
+export async function saveListing(_prev: ListingState, form: FormData): Promise<ListingState> {
+  const fail = (error: string): ListingState => ({
+    error, values: Object.fromEntries(['title', 'price_vnd', 'pack_g', 'product_url', 'note', 'in_stock'].map((k) => [k, str(form, k)])),
+  })
   const id = idOf(form, 'supplier_id')
   const back = `/suppliers/${id}/quan-ly#bang-gia`
   const { supabase } = await signedIn(back)
   const price = parseVnd(str(form, 'price_vnd'))
-  const pack = parseGram(str(form, 'pack_g'))
-  if (!(price >= 1000 && price <= 100_000_000)) await done(back, 'err', 'Giá gói từ 1.000 đ đến 100 triệu đ.')
-  if (!(pack > 0 && pack <= 100_000)) await done(back, 'err', 'Khối lượng gói từ 0 đến 100.000 g.')
+  const pack = parseGrams(str(form, 'pack_g'))
+  if (price === null || price < 1000 || price > 100_000_000) return fail('Giá gói từ 1.000 đ đến 100 triệu đ, ví dụ 85000 hoặc 85k.')
+  if (pack === null || pack > 100_000) return fail('Khối lượng gói tới 100 kg, ví dụ 100, 500 g hoặc 1 kg.')
+  if (!str(form, 'ingredient_id')) return fail('Hãy chọn nguyên liệu trong danh sách gợi ý.')
   const url = str(form, 'product_url')
-  if (url && !/^https:\/\/\S+$/.test(url)) await done(back, 'err', 'Link sản phẩm phải bắt đầu bằng https://')
+  if (url && !/^https:\/\/\S+$/.test(url)) return fail('Link sản phẩm phải bắt đầu bằng https://')
   const fields = {
     title: str(form, 'title').slice(0, 160) || null,
     pack_g: pack,
@@ -102,11 +106,10 @@ export async function saveListing(form: FormData) {
   const { error } = listingId !== '0'
     ? await supabase.from('supplier_listings').update(fields).eq('id', listingId).eq('supplier_id', id)
     : await supabase.from('supplier_listings').insert({ supplier_id: Number(id), ingredient_id: str(form, 'ingredient_id'), ...fields })
+  if (error) return fail(error.code === '23505' ? 'Đã có dòng giá cho nguyên liệu và khối lượng gói này, hãy sửa dòng đó.' : error.code === '23503' ? 'Không tìm thấy nguyên liệu.' : error.message)
   revalidatePath(`/suppliers/${id}`)
-  if (!error && str(form, 'ingredient_id')) revalidatePath(`/ingredients/${str(form, 'ingredient_id')}`)
-  await done(back, error ? 'err' : 'ok', error
-    ? (error.code === '23505' ? 'Đã có dòng giá cho nguyên liệu và khối lượng gói này, hãy sửa dòng đó.' : error.code === '23503' ? 'Không tìm thấy nguyên liệu.' : error.message)
-    : 'Đã lưu giá niêm yết.')
+  revalidatePath(`/ingredients/${str(form, 'ingredient_id')}`)
+  return done(back, 'ok', 'Đã lưu giá niêm yết.')
 }
 
 export async function deleteListing(form: FormData) {

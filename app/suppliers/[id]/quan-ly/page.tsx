@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { IngredientField } from '@/components/IngredientPick'
+import ListingForm from '@/components/suppliers/ListingForm'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
@@ -8,7 +8,7 @@ import Icon from '@/components/Icon'
 import { formatVnd } from '@/lib/labels'
 import { loadProvinces } from '@/lib/sharing'
 import { LISTING_SELECT, SUPPLIER_SELECT, fmtGram, host, isStale, lastDays, listingVndPerG, per100g, type Listing, type Supplier } from '@/lib/suppliers'
-import { deleteListing, saveListing, unlinkPartner, updatePartnerProfile } from '../../partner-actions'
+import { deleteListing, unlinkPartner, updatePartnerProfile } from '../../partner-actions'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Quản lý cửa hàng', robots: { index: false } }
@@ -62,7 +62,7 @@ export default async function ManageSupplierPage({ params }: { params: Promise<{
           <h1>Quản lý cửa hàng</h1>
           <p className="lead">{s.name}{s.url ? <> · {host(s.url)}</> : null}{!isOwner && <> · <span className="chip">Bạn đang xem với quyền ban quản trị</span></>}</p>
         </header>
-        <Flash />
+        <div className="pif-flash"><Flash /></div>
         {!s.owner_id && <p className="status-card small"><Icon name="warning" /><span>Cửa hàng này chưa có chủ liên kết.</span></p>}
         {isOwner && !isPremium && (
           <p className="status-card small">
@@ -114,10 +114,10 @@ export default async function ManageSupplierPage({ params }: { params: Promise<{
                         </div>
                       </td>
                       <td className="num"><span className="mono-num">{formatVnd(l.price_vnd)}</span><div className="row-sub">{fmtGram(l.pack_g)}</div></td>
-                      <td className="num mono-num">{per100g(listingVndPerG(l))}</td>
+                      <td className="num mono-num per-100">{per100g(listingVndPerG(l))}</td>
                       <td className="num mono-num">{clicksOf.get(l.id) ?? 0}</td>
                       <td className="price-actions"><div className="price-actions-inner">
-                        <details className="price-pop">
+                        <details className="price-pop" key={l.updated_at}>
                           <summary className="btn secondary pill small-btn">Sửa</summary>
                           <ListingForm supplierId={s.id} listing={l} />
                         </details>
@@ -135,7 +135,7 @@ export default async function ManageSupplierPage({ params }: { params: Promise<{
           )}
           <div className="card panel mt-s">
             <h3 className="aside-title"><Icon name="add_circle" /> Thêm dòng giá</h3>
-            <ListingForm supplierId={s.id} />
+            <ListingForm key={listings.map((l) => l.id).join()} supplierId={s.id} />
           </div>
           <p className="small muted">
             Mỗi cỡ gói một dòng. Link sản phẩm phải thuộc {s.url ? host(s.url) : 'website của cửa hàng'} hoặc Shopee, Lazada, Tiki, Sendo, TikTok Shop.
@@ -178,32 +178,5 @@ export default async function ManageSupplierPage({ params }: { params: Promise<{
         </div>
       </aside>
     </div>
-  )
-}
-
-function ListingForm({ supplierId, listing }: { supplierId: number; listing?: Listing }) {
-  return (
-    <form action={saveListing} className={listing ? 'card pop-form price-form' : 'stack'}>
-      <input type="hidden" name="supplier_id" value={supplierId} />
-      {listing ? (
-        <>
-          <input type="hidden" name="listing_id" value={listing.id} />
-          <input type="hidden" name="ingredient_id" value={listing.ingredient_id} />
-        </>
-      ) : (
-        <label className="field"><span>Nguyên liệu *</span>
-          <IngredientField name="ingredient_id" required />
-        </label>
-      )}
-      <label className="field"><span>Tên sản phẩm trên cửa hàng</span><input name="title" maxLength={160} defaultValue={listing?.title ?? ''} placeholder="Tuỳ chọn" /></label>
-      <div className="form-row">
-        <label className="field"><span>Giá gói (đ) *</span><input name="price_vnd" inputMode="numeric" required defaultValue={listing?.price_vnd ?? ''} placeholder="85000" /></label>
-        <label className="field"><span>Khối lượng gói (g) *</span><input name="pack_g" inputMode="decimal" required defaultValue={listing ? Number(listing.pack_g) : ''} placeholder="100" /></label>
-      </div>
-      <label className="field"><span>Link sản phẩm</span><input name="product_url" type="url" pattern="https://.*" maxLength={500} defaultValue={listing?.product_url ?? ''} placeholder="https://…" /></label>
-      <label className="field"><span>Ghi chú</span><input name="note" maxLength={200} defaultValue={listing?.note ?? ''} placeholder="Xuất xứ, hãng, có COA…" /></label>
-      <label className="small"><input type="checkbox" name="in_stock" defaultChecked={listing ? listing.in_stock : true} /> Còn hàng</label>
-      <button className="btn pill small-btn" type="submit">{listing ? 'Lưu' : 'Thêm dòng giá'}</button>
-    </form>
   )
 }

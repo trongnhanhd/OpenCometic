@@ -136,7 +136,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
                           </div>
                         </td>
                         <td className="num"><span className="mono-num">{formatVnd(l.price_vnd)}</span><div className="row-sub">{fmtGram(l.pack_g)}</div></td>
-                        <td className="num mono-num">{per100g(listingVndPerG(l))}</td>
+                        <td className="num mono-num per-100">{per100g(listingVndPerG(l))}</td>
                         <td className="price-actions"><div className="price-actions-inner">
                           {l.product_url && l.in_stock && <a className="btn pill small-btn" href={goHref(s.id, l.id)} rel="nofollow noopener" target="_blank"><Icon name="shopping_cart" /> Mua</a>}
                           {isStaff && (

@@ -20,15 +20,17 @@ type Shop = { id: number; name: string; url: string | null; owner_id: string | n
 export default async function PartnerProgramPage({ searchParams }: { searchParams: Promise<{ ch?: string }> }) {
   const sp = await searchParams
   const { supabase, user, isPremium } = await getViewer()
-  const [{ data: shopRows }, { data: claimRows }, { data: ownRows }, { count: partnerCount }] = await Promise.all([
+  const [{ data: shopRows }, { data: claimRows }, { data: ownRows }, { data: waitRows }, { count: partnerCount }] = await Promise.all([
     user ? supabase.from('suppliers').select('id, name, url, owner_id').eq('status', 'visible').is('owner_id', null).order('name').limit(500) : Promise.resolve({ data: [] }),
     user ? supabase.from('supplier_claims').select('id, supplier_id, verify_code, status, review_note, created_at, supplier:suppliers(name, url)').eq('user_id', user.id).order('created_at', { ascending: false }).limit(20) : Promise.resolve({ data: [] }),
     user ? supabase.from('suppliers').select('id, name').eq('owner_id', user.id) : Promise.resolve({ data: [] }),
+    user ? supabase.from('suppliers').select('id, name').eq('created_by', user.id).eq('status', 'pending').order('created_at') : Promise.resolve({ data: [] }),
     supabase.from('partner_suppliers').select('supplier_id', { count: 'exact', head: true }),
   ])
   const shops = (shopRows ?? []) as Shop[]
   const claims = (claimRows ?? []) as unknown as Claim[]
   const own = (ownRows ?? []) as { id: number; name: string }[]
+  const waiting = (waitRows ?? []) as { id: number; name: string }[]
   const pendingFor = new Set(claims.filter((c) => c.status === 'pending').map((c) => c.supplier_id))
   const chosen = shops.some((s) => String(s.id) === sp.ch) ? sp.ch : ''
 
@@ -118,6 +120,9 @@ export default async function PartnerProgramPage({ searchParams }: { searchParam
         )}
         <div className="card panel" id="gui-yeu-cau">
           <h3 className="aside-title"><Icon name="verified" /> Gửi yêu cầu liên kết</h3>
+          {waiting.length > 0 && (
+            <p className="status-card small"><Icon name="history" /><span>{waiting.map((w, i) => <span key={w.id}>{i > 0 && ', '}<Link href={`/suppliers/${w.id}`}>{w.name}</Link></span>)} đang chờ điều hành viên duyệt. Duyệt xong bạn nhận thông báo rồi gửi yêu cầu liên kết ở đây.</span></p>
+          )}
           {!user ? (
             <p className="small m-0"><Link href="/login?next=/suppliers/lien-ket">Đăng nhập</Link> để liên kết cửa hàng của bạn.</p>
           ) : !isPremium ? (
@@ -125,7 +130,7 @@ export default async function PartnerProgramPage({ searchParams }: { searchParam
               <p className="small">Liên kết cửa hàng dành cho thành viên gói Pro.</p>
               <Link className="btn pill block" href="/nang-cap#goi">Nâng cấp Pro</Link>
             </>
-          ) : shops.length === 0 ? (
+          ) : shops.length === 0 ? waiting.length > 0 ? null : (
             <p className="small m-0">Chưa có cửa hàng nào chờ liên kết. <Link href="/suppliers#gui">Gửi cửa hàng của bạn</Link> trước.</p>
           ) : (
             <form action={submitClaim} className="stack">
