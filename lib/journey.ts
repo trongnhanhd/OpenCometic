@@ -37,6 +37,8 @@ export type Task = {
   /** nên làm nhưng bỏ qua được */
   soft?: boolean
   act?: Act
+  /** id của biểu mẫu trong trang mà nút sẽ gửi */
+  form?: string
   href?: string
 }
 export type Stop = { key: StopKey; done: boolean; now: boolean; /** số việc bắt buộc còn lại */ left: number; /** đang chờ (người duyệt, ngày kiểm tra), không chặn chặng sau: chữ hiện dưới tên chặng */ wait?: string; href?: string }

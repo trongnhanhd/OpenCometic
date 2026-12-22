@@ -61,6 +61,17 @@ eq(startPct({ min: 1, max: 10 }, null, 20), 10, 'thay nguyên liệu thì đưa 
 eq(findSavings({ ...base, items: [{ ing: ings[0], pct: 5 }], used: new Set(['a']) }).map((x) => [x.to.ing.id, x.save]), [['b', 300]], 'gợi ý loại rẻ hơn, tính tiền giảm cho 100 g')
 eq(findSavings({ ...base, items: [{ ing: ings[1], pct: 5 }], used: new Set(['b']) }), [], 'không gợi ý loại đắt hơn')
 eq(missingRoles([{ id: 'ing_aqua', functions: ['solvent'], phase: 'water' }, ings[0]], false, 'leave_on').map((r) => r.fn), ['preservative', 'emulsifier', 'humectant', 'thickener', 'antioxidant'], 'nhắc vai trò còn thiếu của nhũ tương')
+const keep = (id: string, covers: DesignIng['covers'], over: Partial<DesignIng> = {}) => ing(id, { functions: ['preservative'], phase: 'water', min: 0.1, max: 0.5, covers, ...over })
+const sorbate = keep('sorbate', ['fungi'], { skin: [95, 95, 95, 95, 95], uses: 20 })
+const benzyl = keep('benzyl', ['bacteria'], { uses: 5 })
+const phenoxy = keep('phenoxy', ['bacteria', 'fungi'])
+const noLimit = { ...base, ings: [sorbate, benzyl, phenoxy], brief: { ...brief, areas: [] }, fn: 'preservative' }
+eq(findCandidates(noLimit)[0].ing.id, 'phenoxy', 'chưa có chất bảo quản thì ưu tiên chất chống được cả vi khuẩn lẫn nấm')
+eq(findCandidates({ ...noLimit, used: new Set(['sorbate']) }).map((c) => c.ing.id).sort(), ['benzyl', 'phenoxy'], 'đã có chất chống nấm thì đưa ra chất chống vi khuẩn')
+const kept = (i: DesignIng, pct: number) => missingRoles([{ id: 'ing_aqua', functions: ['solvent'], phase: 'water' }, { ...i, pct }], true, 'leave_on').find((r) => r.fn === 'preservative')?.why ?? ''
+eq(kept(sorbate, 0.2), 'chất bảo quản đang có chưa chống được vi khuẩn ở tỷ lệ này', 'nhắc khi chất bảo quản chưa đủ phổ')
+eq(kept(phenoxy, 0.05), 'chất bảo quản đang có chưa chống được vi khuẩn và nấm ở tỷ lệ này', 'nhắc khi chất bảo quản dưới liều')
+eq([kept(phenoxy, 0.2), kept({ ...sorbate, covers: undefined }, 0.2)], ['', ''], 'đủ phổ hoặc chưa tải dữ liệu thì không nhắc')
 
 console.log('Giá vốn và nơi mua')
 const offer = (ingredient_id: string, supplier: string, price_vnd: number, pack_g: number): Offer => ({ ingredient_id, supplier, price_vnd, pack_g, kind: 'mine' })

@@ -1465,7 +1465,7 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .input-xs { width: 5.5rem !important; }
 .input-l { width: 14rem !important; min-width: 14rem !important; }
 .select-m { max-width: 280px !important; }
-.step-input { flex: 1; min-height: 44px; }
+.step-input { flex: 1; min-height: 44px; field-sizing: content; }
 .center-row { justify-content: center !important; }
 .wrap-row { flex-wrap: wrap; gap: 0.5rem 0.8rem; }
 .end-row { align-items: flex-end; }

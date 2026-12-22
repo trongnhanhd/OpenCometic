@@ -19,10 +19,11 @@ export default function HomeStart() {
       </div>
       <div className="card">
         <h2><Icon name="handyman" /> Tự pha lần đầu</h2>
-        <p className="small muted">Đọc hướng dẫn an toàn, rồi chọn một công thức dễ.</p>
+        <p className="small muted">Đọc hướng dẫn an toàn, rồi chọn một công thức dễ hoặc tự tạo.</p>
         <span className="home-go-row">
           <Link className="home-go" href="/guide">Hướng dẫn</Link>
           <Link className="home-go" href="/?difficulty=beginner">Công thức dễ</Link>
+          <Link className="home-go" href="/recipes/new">Tạo công thức</Link>
         </span>
       </div>
     </section>

@@ -186,7 +186,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
       const [skin, vegan, uses, allergens] = data?.extra[i.id] ?? [[], 1, 0, []]
       return [i.id, {
         id: i.id, name: i.names?.[0] ?? i.label, inci: i.inci ?? '', functions: i.functions ?? [], phase: i.phase_hint,
-        min: i.typicalMin ?? null, max: i.typicalMax ?? null, vegan: vegan === 1, allergens, skin, uses,
+        min: i.typicalMin ?? null, max: i.typicalMax ?? null, vegan: vegan === 1, allergens, skin, uses, covers: data?.covers ? data.covers[i.id] ?? [] : undefined,
       }]
     })),
     [ingredients, data],
@@ -259,7 +259,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
       phases: prev.phases.map((p) => ({ ...p, items: p.items.map((i) => (i.ingredient_id === from ? { ...i, ingredient_id: c.ing.id, name: ingById.get(c.ing.id)?.label ?? c.ing.name, note: nextRole(i.note, fnsOf(from), c.ing.functions) } : i)) })),
     }))
   const dosed = [...sumOf].flatMap(([id, pct]) => { const ing = library.get(id); return ing ? [{ ing, pct }] : [] })
-  const roles = missingRoles(dosed.map((d) => d.ing), s.contains_water, kind)
+  const roles = missingRoles(dosed.map((d) => ({ ...d.ing, pct: d.pct })), s.contains_water, kind)
   const savings = step === COST_STEP && data ? findSavings({ ings: libraryList, brief, limits, prices, owned: ownedSet, used: usedSet, items: dosed }) : []
   const criteria = [
     s.skin_types.length ? s.skin_types.map((k) => label(SKIN, k)).join(', ') : 'mọi loại da',

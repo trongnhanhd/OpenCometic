@@ -85,7 +85,7 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
       <nav className="crumbs small" aria-label="Đường dẫn">
         <Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><Link href="/my/pif">Hồ sơ sản phẩm (PIF)</Link><span aria-hidden="true">/</span><span>{d.product_name || r.title_vi}</span>
       </nav>
-      <RecipeJourney slug={r.slug} card={d.status === 'ready'} />
+      <RecipeJourney slug={r.slug} card={d.status === 'ready'} next={canEdit && p.ready && d.status !== 'ready' ? { cta: 'Đánh dấu sẵn sàng', href: undefined, form: 'xong-ho-so' } : undefined} />
       <header className="page-head">
         <h1>{d.product_name || r.title_vi} <span className={`verdict ${STATUS[d.status].cls}`}>{STATUS[d.status].text}</span></h1>
         <p className="lead">
@@ -127,7 +127,7 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
         {canEdit && (
           <div className="row" id="danh-dau">
             {d.status !== 'ready' && (
-              <form action={setStatus}>
+              <form id="xong-ho-so" action={setStatus}>
                 <input type="hidden" name="id" value={d.id} />
                 <input type="hidden" name="status" value="ready" />
                 <button className="btn pill" type="submit" disabled={!p.ready}><Icon name="check_circle" /> Đánh dấu sẵn sàng</button>

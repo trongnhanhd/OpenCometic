@@ -72,7 +72,9 @@ export default function JourneyBar({ journey, onAct, onGo, onSkip, className }: 
       </div>
       <div className="jbar-act">
         {task.soft && onSkip ? <button type="button" className="link-btn small" onClick={onSkip}>Bỏ qua</button> : alt && alt.href !== path && <Link className="small jbar-alt" href={alt.href}>{alt.text}</Link>}
-        {task.cta && !here && (task.act && onAct
+        {task.cta && !here && (task.form
+          ? <button type="submit" form={task.form} className="btn pill small">{task.cta}</button>
+          : task.act && onAct
           ? <button type="button" className="btn pill small" onClick={() => onAct(task.act!)}>{task.cta}</button>
           : task.href && <Link className="btn pill small" href={task.href}>{task.cta}</Link>)}
       </div>
