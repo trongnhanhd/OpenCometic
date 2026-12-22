@@ -46,7 +46,7 @@ export default async function EditRecipePage({ params }: { params: Promise<{ slu
           <Link href={`/recipes/${r.origin.slug}`}>{r.origin.title_vi}</Link>.
         </p>
       )}
-      <RecipeEditor initial={design ? { ...initial, design } : initial} {...options} isPro={isPremium} />
+      <RecipeEditor initial={design ? { ...initial, design } : initial} {...options} isPro={isPremium} slug={slug} />
     </>
   )
 }

@@ -32,6 +32,15 @@ const ABOUT: Record<StopKey, string> = {
 }
 /** Năm chặng đầu là năm bước của trình soạn */
 export const EDITOR_STOPS = 5
+/** Ô mở đầu mỗi bước trong trình soạn */
+const EDITOR_AT = ['ed-info', 'ed-formula', 'ed-steps', 'ed-cost', 'ed-about']
+/** Phần tương ứng trên trang công thức khi không sửa được nữa */
+const PAGE_AT = ['#loai-da', '#muc-thanh-phan', '#muc-cach-lam', '/mua', '#an-toan']
+const recipeBase = (slug: string) => `/recipes/${encodeURIComponent(slug)}`
+/** Nơi của chặng 6 tới 9 khi chỉ biết công thức; các trang đó tự mở đúng mẻ, đúng hồ sơ */
+const laterHref = (k: StopKey, slug: string): string | undefined => ({
+  review: `${recipeBase(slug)}#gui-duyet`, make: `${recipeBase(slug)}/make`, watch: '/my/batches', dossier: `/my/pif?recipe=${encodeURIComponent(slug)}#xem-truoc`,
+} as Partial<Record<StopKey, string>>)[k]
 export const stopIndex = (k: StopKey) => STOPS.findIndex((s) => s.key === k)
 
 /** Việc mà nút bấm trong trình soạn làm thay người dùng */
@@ -53,7 +62,7 @@ export type Task = {
   form?: string
   href?: string
 }
-export type Stop = { key: StopKey; done: boolean; now: boolean; /** số việc bắt buộc còn lại */ left: number; /** đang chờ (người duyệt, ngày kiểm tra), không chặn chặng sau: chữ hiện dưới tên chặng */ wait?: string; href?: string; /** việc cần làm khi bấm vào chặng này */ guide?: Task }
+export type Stop = { key: StopKey; done: boolean; now: boolean; /** số việc bắt buộc còn lại */ left: number; /** đang chờ (người duyệt, ngày kiểm tra), không chặn chặng sau: chữ hiện dưới tên chặng */ wait?: string; /** nơi của chặng: bấm biểu tượng là tới đó */ href?: string; /** việc cần làm ở chặng này */ guide?: Task }
 /** Một ngày hẹn sắp tới: kiểm tra mẻ hoặc bổ sung mục hồ sơ */
 export type Appointment = { day: string; text: string; href: string }
 export type Journey = { /** hồ sơ đang dùng của công thức */ dossier?: { id: string; status: string }; /** lịch hẹn sắp tới, gần trước */ dates?: Appointment[]; stops: Stop[]; /** đã đi hết: hồ sơ sẵn sàng */ finished?: boolean; task: Task; alt?: { text: string; href: string } }
@@ -124,7 +133,7 @@ export function editorTasks(e: EditorState): Task[] {
 }
 
 /** Việc tiếp theo trong trình soạn, bám theo bước người dùng đang mở */
-export function editorJourney(e: EditorState, skipped: string[] = []): Journey {
+export function editorJourney(e: EditorState, skipped: string[] = [], /** công thức đã lưu và chưa sửa gì thêm: các chặng sau mở được ngay */ saved?: string): Journey {
   const tasks = editorTasks(e).filter((t) => !t.soft || !skipped.includes(t.text))
   const here = STOPS[e.step].key
   const hard = tasks.filter((t) => !t.soft)
@@ -149,14 +158,14 @@ export function editorJourney(e: EditorState, skipped: string[] = []): Journey {
     cost: !!e.items && !left('formula') && !e.unpriced,
   }
   // Các chặng sau cần công thức đã lưu
-  const later = (k: StopKey): Task => ({ stop: k, text: 'Lưu công thức trước', why: `${ABOUT[k]} Chặng này mở sau khi lưu.`, cta: 'Lưu nháp', act: { do: 'save' } })
-  return { task, stops: STOPS.map((s, i) => ({ key: s.key, done: !!done[s.key], now: s.key === here, left: left(s.key), guide: i < EDITOR_STOPS ? undefined : later(s.key) })) }
+  const later = (k: StopKey): Task => saved ? { stop: k, text: STOPS[stopIndex(k)].hint, why: ABOUT[k], cta: 'Mở', href: laterHref(k, saved) } : ({ stop: k, text: 'Lưu công thức trước', why: `${ABOUT[k]} Chặng này mở sau khi lưu.`, cta: 'Lưu nháp', act: { do: 'save' } })
+  return { task, stops: STOPS.map((s, i) => ({ key: s.key, done: !!done[s.key], now: s.key === here, left: left(s.key), href: saved && laterHref(s.key, saved), guide: i < EDITOR_STOPS ? undefined : later(s.key) })) }
 }
 
 /** Bản đồ giới thiệu khi chưa có công thức nào đang làm */
 export function startJourney(): Journey {
   const start = (k: StopKey): Task => ({ stop: k, text: STOPS[stopIndex(k)].hint, why: ABOUT[k], cta: 'Tạo công thức', href: '/recipes/new' })
-  return { task: { ...start('brief'), text: 'Tạo công thức đầu tiên' }, stops: STOPS.map((s, i) => ({ key: s.key, done: false, now: i === 0, left: 0, guide: start(s.key) })) }
+  return { task: { ...start('brief'), text: 'Tạo công thức đầu tiên' }, stops: STOPS.map((s, i) => ({ key: s.key, done: false, now: i === 0, left: 0, href: i < EDITOR_STOPS ? `/recipes/new#${EDITOR_AT[i]}` : undefined, guide: start(s.key) })) }
 }
 
 /**
@@ -217,7 +226,7 @@ export function nextCheckDay(makes: SavedMake[]): string | null {
 /** Bản đồ của công thức đã lưu. Trả về null khi công thức không còn đi tiếp (bản cũ đã lưu trữ). */
 export function savedJourney(r: SavedState, today = new Date()): Journey | null {
   if (!['draft', 'rejected', 'pending_review', 'published'].includes(r.status)) return null
-  const base = `/recipes/${encodeURIComponent(r.slug)}`
+  const base = recipeBase(r.slug)
   const editable = r.status === 'draft' || r.status === 'rejected'
   const published = r.status === 'published'
   const review = `${base}#gui-duyet`
@@ -271,11 +280,10 @@ export function savedJourney(r: SavedState, today = new Date()): Journey | null 
     alt = { text: 'Chỉ để dùng, kết thúc', href: finish }
   }
 
-  const at = ['ed-info', 'ed-formula', 'ed-steps', 'ed-cost', 'ed-about']
   const later: Partial<Record<StopKey, { done: boolean; href?: string }>> = {
-    review: { done: published, href: published ? undefined : review },
+    review: { done: published, href: published ? base : review },
     make: { done: makes.length > 0, href: `${base}/make` },
-    watch: { done: watched, href: makes.length ? `/my/batches/${makes[0].id}` : undefined },
+    watch: { done: watched, href: makes.length ? `/my/batches/${makes[0].id}` : '/my/batches' },
     dossier: { done: r.dossier?.status === 'ready', href: pif },
   }
   const wait: Partial<Record<StopKey, string>> = {
@@ -289,7 +297,7 @@ export function savedJourney(r: SavedState, today = new Date()): Journey | null 
     if (k === task.stop) return task
     const t = (text: string, why: string, cta: string, href: string): Task => ({ stop: k, text, why, cta, href })
     if (i < EDITOR_STOPS) {
-      if (editable) return t(`Sửa ${STOPS[i].title.toLowerCase()}`, ABOUT[k], 'Mở trình soạn', `${base}/edit#${at[i]}`)
+      if (editable) return t(`Sửa ${STOPS[i].title.toLowerCase()}`, ABOUT[k], 'Mở trình soạn', `${base}/edit#${EDITOR_AT[i]}`)
       return published
         ? t('Đã xuất bản', 'Trang gợi ý chỗ nên cải tiến dựa trên mẻ và đánh giá.', 'Cải tiến', `${base}/optimize`)
         : t('Rút về nháp để sửa', 'Bấm “Rút về nháp để sửa” ở trang công thức. Sửa xong thì gửi duyệt lại.', 'Đến nút rút', review)
@@ -327,7 +335,7 @@ export function savedJourney(r: SavedState, today = new Date()): Journey | null 
         now: !finished && !idle && s.key === task.stop,
         left: s.key === 'review' ? r.errors ?? 0 : 0,
         wait: s.key === task.stop && !idle ? undefined : wait[s.key],
-        href: l ? l.href : editable ? `${base}/edit#${at[i]}` : undefined,
+        href: l ? l.href : editable ? `${base}/edit#${EDITOR_AT[i]}` : `${base}${PAGE_AT[i]}`,
         guide: guide(s.key, i),
       }
     }),

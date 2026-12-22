@@ -615,7 +615,7 @@ a.chip:hover { border-color: var(--accent); }
 .recipe-cta > a.small, .safety-link { display: inline-flex; align-items: center; gap: 0.3rem; }
 .recipe-cta > a.small .icon, .safety-link .icon { font-size: 18px; }
 #an-toan { scroll-margin-top: 80px; }
-#gui-duyet, #nhat-ky, #thu-nhanh { scroll-margin-top: 90px; }
+.editor-step[id], #xem-truoc, #san-sang, #gui-duyet, #nhat-ky, #thu-nhanh { scroll-margin-top: 90px; }
 .recipe-more > summary { list-style: none; display: inline-block; cursor: pointer; }
 .recipe-more > summary::-webkit-details-marker { display: none; }
 .recipe-more-body { position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 20; margin: 0; box-shadow: var(--shadow-pop); display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
@@ -627,7 +627,7 @@ a.chip:hover { border-color: var(--accent); }
 .hub-tabs button.active { color: var(--accent); border-bottom-color: var(--accent); }
 @media (max-width: 900px) { .recipe-tabs .hub-tabs { top: 60px; } }
 @media (max-width: 640px) { .hub-tabs button { padding: 0.7rem 0.42rem; font-size: 0.86rem; } }
-.recipe-panel [id], #cong-cu { scroll-margin-top: 130px; }
+.recipe-panel, .recipe-panel [id], #cong-cu { scroll-margin-top: 130px; }
 @media screen { .recipe-panel.off { display: none; } }
 /* Cảnh báo luôn hiện đủ; máy tính xếp hai cột cho gọn */
 #an-toan .warning-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 0.6rem; }
@@ -2366,7 +2366,7 @@ details[open] > summary > .pif-add::after { content: ' ▴'; }
 .jbar li { position: relative; }
 .jbar li:not(:first-child)::before { content: ''; position: absolute; left: calc(50% - 1px); bottom: 100%; width: 2px; height: var(--g); background: var(--line); }
 .jbar li.done::before, .jbar li.now::before { background: var(--accent); }
-.jbar li > button { display: grid; place-items: center; width: var(--s); height: var(--s); padding: 0; border: 2px solid var(--line); border-radius: 50%; background: var(--card); color: var(--muted); cursor: pointer; }
+.jbar li > :is(a, button) { display: grid; place-items: center; width: var(--s); height: var(--s); padding: 0; border: 2px solid var(--line); border-radius: 50%; background: var(--card); color: var(--muted); cursor: pointer; text-decoration: none; }
 .jbar li .icon { font-size: 1.2rem; }
 .jbar li.done > button { color: var(--accent); border-color: var(--accent); }
 .jbar li.todo > button { color: var(--warn); border-color: var(--warn); }

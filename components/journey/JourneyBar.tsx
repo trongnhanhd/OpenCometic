@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useId, useRef, useState, type CSSProperties, type FocusEvent, type PointerEvent } from 'react'
 import Icon, { type IconName } from '@/components/Icon'
 import { EDITOR_STOPS, STOPS, type Act, type Journey, type Stop, type StopKey, type Task } from '@/lib/journey'
 
@@ -25,7 +25,8 @@ function TaskButton({ task, onAct, onDone }: { task: Task; onAct?: (a: Act) => v
 
 /**
  * Bản đồ 9 chặng: cột biểu tượng luôn nằm ở mép trái trang; trên màn hình nhỏ là một hàng ngang ở dưới.
- * Trỏ chuột (hoặc dùng phím Tab) tới một chặng thì hiện tên, việc cần làm và nút làm ngay; chạm hoặc bấm thì giữ khung đó mở.
+ * Trỏ chuột (hoặc dùng phím Tab) tới một chặng thì hiện tên, việc cần làm và nút làm ngay; bấm thì tới đúng chỗ của chặng đó.
+ * Màn hình chạm không có trỏ chuột: chạm lần đầu để xem, chạm lần nữa để đi tới. Chặng chưa có nơi để tới thì giữ khung mở.
  */
 export default function JourneyBar({ journey, name, onAct, onGo, onSkip, className }: {
   journey: Journey
@@ -44,6 +45,7 @@ export default function JourneyBar({ journey, name, onAct, onGo, onSkip, classNa
   const box = useRef<HTMLElement>(null)
   const [hover, setHover] = useState(-1)
   const [pin, setPin] = useState(-1)
+  const touch = useRef(false)
   const at = hover >= 0 ? hover : pin
   const close = () => { setHover(-1); setPin(-1) }
   useEffect(() => {
@@ -87,20 +89,20 @@ export default function JourneyBar({ journey, name, onAct, onGo, onSkip, classNa
       )}
       <ol>
         {stops.map((s, i) => {
-          const step = !!onGo && i < EDITOR_STOPS && !s.now
+          const step = !!onGo && i < EDITOR_STOPS
+          const icon = <Icon name={ICONS[s.key]} fill={s.now} />
+          const common = {
+            'aria-label': `${i + 1}. ${STOPS[i].title}, ${stateText(s, STOPS[i].optional)}`,
+            'aria-controls': at === i ? id : undefined,
+            onPointerDown: (e: PointerEvent) => { touch.current = e.pointerType === 'touch' },
+            onPointerEnter: (e: PointerEvent) => { if (e.pointerType === 'mouse') setHover(i) },
+            onFocus: (e: FocusEvent) => { if (e.currentTarget.matches(':focus-visible')) setHover(i) },
+          }
           return (
             <li key={s.key} className={[s.now ? 'now' : '', s.done ? 'done' : '', (s.left && !s.now) || s.wait ? 'todo' : '', at === i ? 'on' : ''].filter(Boolean).join(' ')} aria-current={s.now ? 'step' : undefined}>
-              <button
-                type="button"
-                aria-label={`${i + 1}. ${STOPS[i].title}, ${stateText(s, STOPS[i].optional)}`}
-                aria-expanded={at === i}
-                aria-controls={at === i ? id : undefined}
-                onPointerEnter={(e) => { if (e.pointerType === 'mouse') setHover(i) }}
-                onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) setHover(i) }}
-                onClick={() => { if (step) { onGo!(i); setPin(i) } else setPin(pin === i ? -1 : i) }}
-              >
-                <Icon name={ICONS[s.key]} fill={s.now} />
-              </button>
+              {!step && s.href
+                ? <Link {...common} href={s.href} onClick={(e) => { if (touch.current && pin !== i) { e.preventDefault(); setPin(i) } else close() }}>{icon}</Link>
+                : <button {...common} type="button" aria-expanded={at === i} onClick={() => { if (step) onGo!(i); setPin(!step && pin === i ? -1 : i) }}>{icon}</button>}
             </li>
           )
         })}

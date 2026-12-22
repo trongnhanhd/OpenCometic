@@ -47,6 +47,8 @@ type Props = {
   /** nguyên liệu đã có trong tủ */
   owned?: string[]
   isPro?: boolean
+  /** đường dẫn của công thức đã lưu đang sửa */
+  slug?: string
 }
 
 /** Năm bước của trình soạn là năm chặng đầu của bản đồ */
@@ -73,8 +75,9 @@ function fillRoles(s: EditorState, ingredients: Props['ingredients']): EditorSta
   return { ...s, phases: s.phases.map((p) => ({ ...p, items: p.items.map((i) => (i.note.trim() ? i : { ...i, note: autoRole(fns.get(i.ingredient_id) ?? []) })) })) }
 }
 
-export default function RecipeEditor({ initial, ingredients, equipment, tags, claimRules = [], offers: initialOffers = [], owned = [], isPro = false }: Props) {
+export default function RecipeEditor({ initial, ingredients, equipment, tags, claimRules = [], offers: initialOffers = [], owned = [], isPro = false, slug }: Props) {
   const [s, setS] = useState<EditorState>(() => fillRoles(initial, ingredients))
+  const [start] = useState(s)
   const [error, setError] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
   const [step, setStep] = useState(initial.id ? 1 : 0)
@@ -454,7 +457,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
     processIssues: procNotes.length,
     unpriced: costItems.filter((i) => !prices.has(i.id)).length,
     badClaims,
-  }, skipped)
+  }, skipped, slug && (s === start || JSON.stringify(s) === JSON.stringify(start)) ? slug : undefined)
   const { task } = journey
   /** Đưa người dùng tới đúng chỗ của việc cần làm, đặt con trỏ vào ô trống đầu tiên và làm nổi khung đó */
   function point(id: string) {
