@@ -339,7 +339,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
         <div className="panel">
           <h2 className="aside-title"><Icon name="search" /> Tra cứu thêm</h2>
           <ul className="tool-list tool-list-inline">
-            <li><Link href="/giai-ma-nhan"><Icon name="verified" /> Giải mã nhãn: danh mục INCI hơn 2700 chất</Link></li>
+            <li><Link href="/giai-ma-nhan"><Icon name="verified" /> Phân tích thành phần mỹ phẩm: danh mục INCI hơn 2700 chất</Link></li>
             <li><Link href="/suppliers"><Icon name="storefront" /> Nơi mua nguyên liệu</Link></li>
             <li><Link href="/ingredients/compare"><Icon name="compare_arrows" /> So sánh nguyên liệu</Link></li>
             <li><Link href="/shopping"><Icon name="storefront" /> Giỏ đi chợ nhiều công thức</Link></li>

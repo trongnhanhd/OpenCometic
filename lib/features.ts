@@ -31,12 +31,12 @@ export const ACCESS_LABEL: Record<Access, string> = { open: 'Mọi người', me
 
 export const FEATURE_GROUPS: FeatureGroup[] = [
   {
-    key: 'recipes', short: 'Công thức', label: 'Công thức', icon: 'science', desc: 'Tìm, làm theo, đăng công thức, giải mã nhãn',
+    key: 'recipes', short: 'Công thức', label: 'Công thức', icon: 'science', desc: 'Tìm, làm theo, đăng công thức, phân tích thành phần',
     items: [
       { key: 'library', href: '/', label: 'Thư viện công thức mở', desc: 'Tìm, lọc theo loại da; xếp hạng công thức và nguyên liệu', access: 'open' },
       { key: 'top', href: '/#xep-hang', label: 'Xếp hạng', desc: 'Công thức theo điểm ★, nguyên liệu dùng nhiều nhất', access: 'open', hideInMenu: true },
       { key: 'new', href: '/recipes/new', label: 'Đăng công thức', desc: 'Chỉ cần nhập thành phần: chia pha, cách làm gợi ý, kiểm tra an toàn tự động, gửi duyệt', access: 'member' },
-      { key: 'decode', href: '/giai-ma-nhan', label: 'Giải mã nhãn INCI', desc: 'Ước lượng tỷ lệ từ nhãn, chất cấm, kiểm tra lời quảng cáo', access: 'member', free: '5 nhãn mỗi tháng', premium: 'Không giới hạn, thêm giới hạn từng chất theo 6 khu vực' },
+      { key: 'decode', href: '/giai-ma-nhan', label: 'Phân tích thành phần mỹ phẩm', desc: 'Ước lượng tỷ lệ từ nhãn, chất cấm, kiểm tra lời quảng cáo', access: 'member', free: '5 nhãn mỗi tháng', premium: 'Không giới hạn, thêm giới hạn từng chất theo 6 khu vực' },
       { key: 'saved', href: '/my/collections', label: 'Bộ sưu tập và yêu thích', desc: 'Lưu công thức, gom thành bộ sưu tập chia sẻ được', access: 'member', hideInMenu: true },
       { key: 'premium_recipes', href: '/?tab=pro', label: 'Công thức Pro', desc: 'Công thức do ban biên tập soạn theo 13 tiêu chuẩn', access: 'premium', free: 'Xem tên, công dụng, nhãn INCI, cảnh báo' , premium: 'Xem đủ tỷ lệ, quy trình, bản in, file tải' },
       { key: 'exclusive', href: '/?tab=pro&dat=1', label: 'Đặt thiết kế', desc: 'Công thức thiết kế riêng theo hồ sơ da', access: 'premium' },
@@ -113,7 +113,7 @@ export const PLAN_LIMITS: { label: string; free: string; premium: string }[] = [
   { label: 'Hồ sơ da', free: '1', premium: '10' },
   { label: 'Công thức Pro', free: 'Tên, công dụng, INCI, cảnh báo', premium: 'Đầy đủ, in, tải file' },
   { label: 'Hướng dẫn dùng nguyên liệu', free: 'Không', premium: 'pH, nồng độ tối ưu, kết hợp' },
-  { label: 'Giải mã nhãn INCI', free: '5 nhãn mỗi tháng', premium: 'Không giới hạn' },
+  { label: 'Phân tích thành phần mỹ phẩm', free: '5 nhãn mỗi tháng', premium: 'Không giới hạn' },
   { label: 'Pháp lý', free: 'Tóm tắt 6 khu vực, chất cấm trong nhãn', premium: 'Giới hạn từng chất theo khu vực, pháp lý từng công thức' },
   { label: 'Tối ưu công thức', free: 'Xem phân tích và tên gợi ý', premium: 'Gợi ý chi tiết, áp dụng vào phòng pha chế' },
   { label: 'So sánh phiên bản', free: 'Dòng thời gian, số thay đổi', premium: 'Diễn biến tỷ lệ, so sánh từng nguyên liệu và bước' },
@@ -136,7 +136,7 @@ export const PLAN_HIGHLIGHTS: { free: { title: string; text: string }[]; pro: { 
     { title: 'Thư viện công thức mở', text: 'Đọc, làm từng bước, in bản cơ bản, đăng và chia sẻ công thức theo CC BY-SA 4.0' },
     { title: 'Phòng pha chế', text: 'Tự phối công thức, kiểm tra tổng 100%, chất bảo quản, pH, cảm giác và độ hấp thụ' },
     { title: 'Làn da', text: '1 hồ sơ da, xếp hạng nguyên liệu hợp da, ghi phản hồi hợp / không hợp' },
-    { title: 'Nguyên liệu và an toàn', text: 'Tra cứu, so sánh nguyên liệu, giải mã 5 nhãn INCI mỗi tháng, tóm tắt pháp lý 6 khu vực' },
+    { title: 'Nguyên liệu và an toàn', text: 'Tra cứu, so sánh nguyên liệu, phân tích thành phần 5 nhãn mỗi tháng, tóm tắt pháp lý 6 khu vực' },
     { title: 'Mua và xưởng', text: 'Giá nơi bán, mua chung, chia sẻ nguyên liệu, kho và dụng cụ của tôi' },
     { title: 'Công cụ công thức', text: 'Xem phân tích tối ưu, dòng thời gian phiên bản, tên các gợi ý cải tiến' },
   ],
@@ -146,7 +146,7 @@ export const PLAN_HIGHLIGHTS: { free: { title: string; text: string }[]; pro: { 
     { title: 'Học từ phản hồi da', text: 'Chỉ ra nguyên liệu nghi gây không hợp, tự chỉnh xếp hạng; lưu tới 10 hồ sơ da' },
     { title: 'Phiên bản và phiếu mẻ', text: 'So sánh chi tiết từng nguyên liệu, diễn biến tỷ lệ; phiếu pha chế mẻ đầy đủ có nhật ký' },
     { title: 'Hướng dẫn nguyên liệu', text: 'pH hiệu quả, nồng độ tối ưu theo tác dụng, nên kết hợp, cần tránh' },
-    { title: 'Nhãn, pháp lý và đặt thiết kế', text: 'Giải mã nhãn không giới hạn, giới hạn từng chất tại 6 khu vực; đặt công thức thiết kế riêng theo hồ sơ da' },
+    { title: 'Nhãn, pháp lý và đặt thiết kế', text: 'Phân tích thành phần không giới hạn, giới hạn từng chất tại 6 khu vực; đặt công thức thiết kế riêng theo hồ sơ da' },
     { title: 'Bán bộ kit', text: 'Đăng bán bộ nguyên liệu cân sẵn cho công thức bạn làm thành thạo; nhận đơn, trả lời và được người mua đánh giá' },
     { title: 'Hồ sơ PIF', text: 'Bản nháp hồ sơ thông tin sản phẩm ASEAN: phiếu công bố nháp, COA, SDS, phiếu kiểm nghiệm, danh mục việc còn thiếu' },
   ],

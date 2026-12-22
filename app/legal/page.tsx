@@ -49,7 +49,7 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
       <div className="card status-card on legal-cta">
         <Icon name="biotech" />
         <span>
-          <strong>Muốn kiểm tra một danh sách INCI hay nhãn sản phẩm?</strong> Dùng <Link href="/giai-ma-nhan">Giải mã nhãn INCI</Link>: ước lượng tỷ lệ,
+          <strong>Muốn kiểm tra một danh sách INCI hay nhãn sản phẩm?</strong> Dùng <Link href="/giai-ma-nhan">Phân tích thành phần mỹ phẩm</Link>: ước lượng tỷ lệ,
           chất cấm, lời quảng cáo và giới hạn theo khu vực.
         </span>
       </div>

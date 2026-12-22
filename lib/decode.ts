@@ -1,5 +1,5 @@
 /**
- * Giải mã nhãn INCI: ước lượng khoảng % của từng thành phần chỉ từ thứ tự trên nhãn.
+ * Phân tích thành phần mỹ phẩm: ước lượng khoảng % của từng thành phần chỉ từ thứ tự trên nhãn.
  *
  * Cơ sở: trên nhãn mỹ phẩm (EU 1223/2009 điều 19, ASEAN, Việt Nam), các thành phần trên 1% ghi theo thứ tự
  * giảm dần; các thành phần từ 1% trở xuống ghi sau, theo thứ tự bất kỳ. Từ đó:
