@@ -25,7 +25,11 @@ select tests.eq((select count(*) from public.stability_checks where mold)::int, 
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c2","role":"authenticated"}', false);
 select tests.eq((select count(*) from public.stability_plans)::int, 0, 'người khác không thấy bộ mẫu');
 select tests.eq((select count(*) from public.stability_checks)::int, 0, 'người khác không thấy lần kiểm tra');
-select tests.throws($$insert into public.stability_plans (make_id) select id from public.recipe_makes where note = 'stab-test'$$, 'row-level security', 'không tạo bộ mẫu cho mẻ người khác');
+-- Lấy mã bằng quyền quản trị: người khác có thể không thấy mẻ, khi đó câu select rỗng và không thử được quyền ghi
+reset role;
+select id as mid from public.recipe_makes where note = 'stab-test' \gset
+set role authenticated;
+select tests.throws('insert into public.stability_plans (make_id) values (' || quote_literal(:'mid') || ')', 'row-level security', 'không tạo bộ mẫu cho mẻ người khác');
 reset role;
 select min(id) as sid from public.stability_samples \gset
 set role authenticated;

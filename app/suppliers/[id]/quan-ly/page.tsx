@@ -161,7 +161,7 @@ export default async function ManageSupplierPage({ params }: { params: Promise<{
           <label className="small"><input type="checkbox" name="ships_nationwide" defaultChecked={s.ships_nationwide} /> Giao hàng toàn quốc</label>
           <label className="small"><input type="checkbox" name="offers_coa" defaultChecked={!!s.offers_coa} /> Cung cấp COA (phiếu kiểm nghiệm) khi khách hỏi</label>
           <button className="btn pill" type="submit" disabled={!isOwner || !isPremium}>Lưu thông tin</button>
-          <p className="small muted m-0">Muốn đổi website? Báo ban quản trị qua <Link href="/reports">trang Báo cáo</Link>, vì website là căn cứ xác minh.</p>
+          <p className="small muted m-0">Website là căn cứ xác minh nên chỉ ban quản trị đổi được. Muốn đổi, hãy <Link href="/community/new?c=question">đăng bài ở mục Hỏi đáp</Link>, ghi tên cửa hàng và địa chỉ website mới. Bài hiện công khai.</p>
         </form>
 
         <div className="card panel tonal small">
