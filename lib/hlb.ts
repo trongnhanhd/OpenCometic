@@ -18,7 +18,7 @@ const r1 = (x: number) => Math.round(x * 10) / 10
 const r2 = (x: number) => Math.round(x * 100) / 100
 
 const isEmulsifier = (i: HlbItem) => i.functions.includes('emulsifier')
-/** Chất béo của pha dầu: dầu, bơ, sáp, rượu béo, silicone (không tính chất nhũ hoá chính và hoạt chất) */
+/** Chất béo của pha dầu: dầu, bơ, sáp, cồn béo, silicone (không tính chất nhũ hoá chính và hoạt chất) */
 const isOilPhase = (i: HlbItem) =>
   !isEmulsifier(i) && !i.functions.includes('active') && !i.functions.includes('preservative') && i.info?.kind !== 'preservative' &&
   (i.phase_hint === 'oil' || i.info?.kind === 'oil')

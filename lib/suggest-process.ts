@@ -230,7 +230,7 @@ export function suggestProcess(input: SuggestInput): SuggestResult {
     B = add('Pha dầu', [...oil, ...solid, ...emul], solid.length ? [60, 70] : null)
     C = add('Pha nguội (dưới 40 °C)', cool, null)
     if (A) thickStep(`phần nước của pha ${A}`)
-    steps.push(`Cho chất hoạt động bề mặt vào phần nước của pha ${A}, khuấy chậm bằng muỗng (không xay, không đánh mạnh) để tránh tạo bọt.`)
+    steps.push(`Cho chất hoạt động bề mặt vào phần nước của pha ${A}, khuấy chậm bằng thìa (không xay, không đánh mạnh) để tránh tạo bọt.`)
     if (B) steps.push(solid.length
       ? `Đun cách thuỷ pha ${B} tới khi chảy, đun ấm pha ${A} tới cùng nhiệt độ rồi đổ pha ${B} vào pha ${A}, khuấy chậm.`
       : `Thêm pha ${B} vào pha ${A}, khuấy chậm tới khi đồng nhất.`)

@@ -9,7 +9,7 @@
  *     sàn của dòng i không thấp hơn sàn dòng i+1.
  *  4. Ràng buộc tổng 100%: trần mỗi dòng ≤ 100 − tổng sàn các dòng khác; sàn ≥ 100 − tổng trần các dòng khác.
  *  5. Ước lượng điểm: giữa khoảng, ép giảm dần bằng PAVA (gộp các cặp kề nhau vi phạm), rồi cân tổng 100%
- *     (nước lấy phần còn lại; công thức khan thì co giãn theo tỉ lệ).
+ *     (nước lấy phần còn lại; công thức khan thì co giãn theo tỷ lệ).
  * Kết quả là ước lượng, không phải công thức thật. Độ tin cậy cho biết khoảng hẹp hay rộng.
  *
  * File này không import gì để kiểm thử chạy thẳng bằng Node (scripts/check-label.mts).

@@ -167,7 +167,7 @@ export default async function InciInfoPage({ params }: Props) {
 
       <p className="notice small legal-disclaimer"><Icon name="warning" /> <span>{LEGAL_DISCLAIMER}</span></p>
       <p className="muted small">
-        Chất này chưa có trong thư viện nguyên liệu biên tập nên chưa có giới hạn riêng theo từng khu vực. Nguồn: CosIng (Ủy ban châu Âu) qua{' '}
+        Chất này chưa có trong thư viện nguyên liệu biên tập nên chưa có giới hạn riêng theo từng khu vực. Nguồn: CosIng (Uỷ ban châu Âu) qua{' '}
         <a href="https://github.com/openfoodfacts/openfoodfacts-server" target="_blank" rel="noopener noreferrer">Open Food Facts</a>; số sản phẩm theo{' '}
         <a href="https://world.openbeautyfacts.org" target="_blank" rel="noopener noreferrer">Open Beauty Facts</a> (ODbL).
       </p>

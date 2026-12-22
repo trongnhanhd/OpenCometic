@@ -298,7 +298,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
 
         <h2>Nhãn thành phần (<Term k="inci" />)</h2>
         <p className="small">{r.inci_label.join(', ')}</p>
-        <p className="muted small">Thứ tự tự sinh: trên 1% giảm dần, từ 1% trở xuống xếp sau, chất chỉnh pH cuối cùng.</p>
+        <p className="muted small">Thứ tự được sắp tự động: trên 1% giảm dần, từ 1% trở xuống xếp sau, chất chỉnh pH cuối cùng.</p>
 
         {(r.benefits_vi || r.usage_vi || r.target_users_vi) && (
           <div className="recipe-details">
@@ -577,7 +577,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
                 {r.contains_water && <input name="ph_measured" inputMode="decimal" placeholder="pH đo được" className="input-s" />}
                 <button className="btn small pill" type="submit">Ghi lại</button>
               </div>
-              <textarea name="note" placeholder="Kết quả, mẹo, điều chỉnh (tùy chọn)" className="mt-s note-input" />
+              <textarea name="note" placeholder="Kết quả, mẹo, điều chỉnh (tuỳ chọn)" className="mt-s note-input" />
               <label className="small check-line mt-xs">
                 <input type="checkbox" name="deduct" value="1" defaultChecked />
                 <span>Trừ lượng đã dùng khỏi <Link href="/my/pantry#chi-tiet">tủ nguyên liệu</Link> <span className="muted">(chỉ món có ghi lượng còn lại)</span></span>
@@ -774,7 +774,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
                 <input type="hidden" name="slug" value={r.slug} />
                 <input type="hidden" name="recipe_id" value={r.id} />
                 <textarea name="note" required minLength={20} maxLength={2000} rows={4}
-                  placeholder="Nhận xét: tỉ lệ, hệ bảo quản, pH, độ an toàn, điều kiện dùng; điểm cần lưu ý." />
+                  placeholder="Nhận xét: tỷ lệ, hệ bảo quản, pH, độ an toàn, điều kiện dùng; điểm cần lưu ý." />
                 <button className="btn" type="submit">Ghi nhận thẩm định</button>
               </form>
             </details>

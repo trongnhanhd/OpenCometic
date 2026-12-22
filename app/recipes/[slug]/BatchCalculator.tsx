@@ -154,7 +154,7 @@ function PhaseRows({ phase, g, cost, shared }: { phase: Phase; g: (n: number) =>
           <td>
             <Link className="row-title" href={`/ingredients/${i.ingredient_id}`}>{i.name_vi}</Link>
             {i.is_qs && <span className="muted small"> (vừa đủ)</span>}
-            {i.is_optional && <span className="muted small"> (tùy chọn)</span>}
+            {i.is_optional && <span className="muted small"> (tuỳ chọn)</span>}
             <div className="row-sub">{i.inci_name}{i.note ? ` · ${i.note}` : ''}</div>
           </td>
           <td className="num"><span className="pct-box">{i.percentage}</span></td>

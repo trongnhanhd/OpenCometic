@@ -470,7 +470,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
               </div>
               <div className="table-wrap phase-table">
               <table>
-                <thead><tr><th>Nguyên liệu</th><th className="num">Tỷ lệ (%)</th><th>Vừa đủ</th><th>Tùy chọn</th><th>Vai trò / ghi chú</th><th /></tr></thead>
+                <thead><tr><th>Nguyên liệu</th><th className="num">Tỷ lệ (%)</th><th>Vừa đủ</th><th>Tuỳ chọn</th><th>Vai trò / ghi chú</th><th /></tr></thead>
                 <tbody>
                   {p.items.map((it, ii) => {
                     const ing = ingById.get(it.ingredient_id)

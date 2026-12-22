@@ -181,7 +181,7 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
                   <button className="btn pill small-btn" type="submit">Lưu</button>
                 </div>
               </form>
-              <p className="muted small batch-meta">Ghi lại cùng tuần sẽ thay bản cũ. Có mốc thì bỏ sản phẩm, không dùng tiếp.</p>
+              <p className="muted small batch-meta">Ghi lại cùng tuần sẽ thay bản cũ. Thấy nấm mốc thì bỏ sản phẩm, không dùng tiếp.</p>
             </details>
             <form action={deleteMake} className="batch-delete">
               <input type="hidden" name="id" value={m.id} />

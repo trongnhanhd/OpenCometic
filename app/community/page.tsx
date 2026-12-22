@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import UserLink from '@/components/UserLink'
 import { getViewer } from '@/lib/supabase/server'
-import { plainPattern } from '@/lib/search'
+import { plainPatterns } from '@/lib/search'
 import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
 import { FORUM_CATEGORIES, FORUM_CATEGORY, FORUM_POST_SELECT, FORUM_STATUS, PAGE_SIZE, fmtTime, forumLabel, initials, type ForumPost } from '@/lib/forum'
@@ -28,7 +28,7 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
     .order('last_activity_at', { ascending: false })
     .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1)
   if (cat) query = query.eq('category', cat)
-  if (q) query = query.ilike('search_plain', plainPattern(q))
+  if (q) query = query.ilikeAnyOf('search_plain', plainPatterns(q))
   if (sp.recipe) query = query.eq('recipe_id', sp.recipe)
   if (sp.ingredient) query = query.eq('ingredient_id', sp.ingredient)
   if (sp.mine && user) query = query.eq('author_id', user.id)

@@ -189,7 +189,7 @@ export default function AnalysisView({
           <h3 className="analyze-h3">Nhận diện qua danh mục INCI</h3>
           <p className="muted small">
             Các thành phần dưới đây chưa có trong thư viện biên tập nên chưa có giới hạn riêng theo khu vực. Chức năng và
-            quy định EU theo các Phụ lục II–VI trên CosIng (Ủy ban châu Âu, cập nhật 13/10/2026), giữ nguyên tiếng Anh ở phần dạng
+            quy định EU theo các Phụ lục II–VI trên CosIng (Uỷ ban châu Âu, cập nhật 13/10/2026), giữ nguyên tiếng Anh ở phần dạng
             sản phẩm và điều kiện; khu vực khác EU hãy đối chiếu văn bản gốc.
           </p>
           <div className="table-wrap data-table">

@@ -5,7 +5,7 @@ import { getViewer } from '@/lib/supabase/server'
 import { CATALOG_FN_VI, normalize } from '@/lib/analyze'
 import { ING_FUNCTION } from '@/lib/ingredients'
 import { readAll } from '@/lib/read-all'
-import { plainPattern } from '@/lib/search'
+import { plainPattern, plainPatterns } from '@/lib/search'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
@@ -48,7 +48,7 @@ export default async function InciCatalogPage({ searchParams }: { searchParams: 
   const [lib, cat, links] = await Promise.all([
     readAll<LibRow>((a, b) => {
       let query = supabase.from('ingredients').select('id, inci_name, name_vi, functions, typical_use_max').eq('status', 'approved').order('id')
-      if (q) query = query.ilike('search_plain', qPlain)
+      if (q) query = query.ilikeAnyOf('search_plain', plainPatterns(q))
       else if (letter && letter !== '#') query = query.ilike('inci_name', `${letter}%`)
       return query.range(a, b)
     }),
@@ -194,7 +194,7 @@ export default async function InciCatalogPage({ searchParams }: { searchParams: 
         </nav>
       )}
       <p className="muted small">
-        Nguồn danh mục: CosIng (Ủy ban châu Âu) qua{' '}
+        Nguồn danh mục: CosIng (Uỷ ban châu Âu) qua{' '}
         <a href="https://github.com/openfoodfacts/openfoodfacts-server" target="_blank" rel="noopener noreferrer">Open Food Facts</a>. Chất trong
         thư viện có thêm liều dùng, giới hạn theo 6 khu vực và cảnh báo biên tập.
       </p>

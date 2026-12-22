@@ -84,7 +84,7 @@ export function conclude(samples: StabSample[], ph0: number | null, containsWate
       title: `Có mốc ở lọ ${moldIn.join(', ')}`,
       why: 'Hệ bảo quản không đủ mạnh hoặc mẻ bị nhiễm khi làm. Bỏ cả mẻ, không dùng tiếp.',
       fix: containsWater
-        ? 'Dùng chất bảo quản phổ rộng ở liều khuyến nghị, kiểm tra pH nằm trong khoảng hiệu quả của chất bảo quản, khử trùng dụng cụ và chai lọ bằng cồn 70%.'
+        ? 'Dùng chất bảo quản phổ rộng ở liều khuyến nghị, kiểm tra pH nằm trong khoảng hiệu quả của chất bảo quản, sát khuẩn dụng cụ và chai lọ bằng cồn 70%.'
         : 'Công thức khan nhưng vẫn mốc: có thể lẫn nước khi dùng hoặc khi làm. Dùng thìa sạch, đậy kín, cân nhắc thêm chất bảo quản cho sản phẩm có thể dính nước.',
     })
 
@@ -155,7 +155,7 @@ export function conclude(samples: StabSample[], ph0: number | null, containsWate
           level: Math.abs(last.ph - base) >= 1 ? 'fail' : 'warn', code, lab: true,
           title: `pH trôi ${vn(base)} → ${vn(last.ph)} ở lọ ${code} (ngày ${last.day})`,
           why: 'pH thay đổi làm chất bảo quản và hoạt chất mất hiệu lực; thường do hoạt chất phân huỷ hoặc thiếu hệ đệm.',
-          fix: 'Thêm hệ đệm (natri citrat với acid citric), chỉnh pH lại sau khi để ổn định 24 giờ, kiểm tra hoạt chất kém bền.',
+          fix: 'Thêm hệ đệm (natri citrat với axit citric), chỉnh pH lại sau khi để ổn định 24 giờ, kiểm tra hoạt chất kém bền.',
         })
         break
       }
@@ -189,7 +189,7 @@ export function conclude(samples: StabSample[], ph0: number | null, containsWate
         level: 'pass', code: null, lab: false,
         title: `Đạt thử nhanh: ${hDays >= 28 ? `${hDays} ngày ở 40–45 °C` : `${rDays} ngày ở nhiệt độ phòng`}${fDone ? ', qua 3 chu kỳ đông–rã đông' : ''}`,
         why: 'Không thấy tách lớp, mốc, đổi màu mùi hay pH trôi. Theo kinh nghiệm, 4 tuần ổn định ở 40–45 °C thường tương ứng vài tháng ở nhiệt độ phòng.',
-        fix: 'Đây là thử tự làm tại nhà. Muốn bán, cần kiểm nghiệm độ ổn định và thử thách vi sinh ở phòng thí nghiệm.',
+        fix: 'Đây là thử tự làm tại nhà. Muốn bán, cần kiểm nghiệm độ ổn định và thử hiệu lực bảo quản ở phòng thí nghiệm.',
       })
     else if (samples.some((s) => s.checks.length))
       out.push({

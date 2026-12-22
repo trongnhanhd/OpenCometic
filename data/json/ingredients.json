@@ -479,7 +479,7 @@
   },
   {
     "id": "ing_aloe",
-    "name_vi": "Nước ép lá lô hội",
+    "name_vi": "Nước ép lá nha đam",
     "name_en": "Aloe vera leaf juice",
     "inci_name": "Aloe Barbadensis Leaf Juice",
     "is_blend": false,
@@ -2020,7 +2020,7 @@
   },
   {
     "id": "ing_apricot_kernel_oil",
-    "name_vi": "Dầu nhân hạt mơ",
+    "name_vi": "Dầu hạt mơ",
     "name_en": "Apricot kernel oil",
     "inci_name": "Prunus Armeniaca Kernel Oil",
     "is_blend": false,
@@ -18500,7 +18500,7 @@
       "max": 15
     },
     "allergens": [],
-    "notes": "Rượu béo lỏng, không nhờn; hay dùng trong son và kem nền.",
+    "notes": "Cồn béo lỏng, không nhờn; hay dùng trong son và kem nền.",
     "source_ids": [
       "src_cosing"
     ],
@@ -19758,7 +19758,7 @@
       "max": 3
     },
     "allergens": [],
-    "notes": "Rượu béo C20, thường bán kèm behenyl alcohol và arachidyl glucoside (Montanov 202).",
+    "notes": "Cồn béo C20, thường bán kèm behenyl alcohol và arachidyl glucoside (Montanov 202).",
     "source_ids": [
       "src_cosing"
     ],
@@ -19812,7 +19812,7 @@
       "max": 3
     },
     "allergens": [],
-    "notes": "Rượu béo C12, đồng nhũ hoá và làm mềm.",
+    "notes": "Cồn béo C12, đồng nhũ hoá và làm mềm.",
     "source_ids": [
       "src_cosing"
     ],
@@ -21217,7 +21217,7 @@
       "max": 10
     },
     "allergens": [],
-    "notes": "Rượu béo lỏng, làm mềm, tăng thấm.",
+    "notes": "Cồn béo lỏng, làm mềm, tăng thấm.",
     "source_ids": [
       "src_cosing"
     ],
@@ -21411,7 +21411,7 @@
   },
   {
     "id": "ing_c14_22_alcohols",
-    "name_vi": "Rượu béo C14-22",
+    "name_vi": "Cồn béo C14-22",
     "name_en": "C14-22 alcohols",
     "inci_name": "C14-22 Alcohols",
     "is_blend": false,
@@ -23232,7 +23232,7 @@
       "max": 5
     },
     "allergens": [],
-    "notes": "Rượu béo nhánh lỏng, dung môi, làm mềm.",
+    "notes": "Cồn béo nhánh lỏng, dung môi, làm mềm.",
     "source_ids": [
       "src_cosing"
     ],
@@ -24220,7 +24220,7 @@
   },
   {
     "id": "ing_c20_22_alcohols",
-    "name_vi": "Rượu béo C20-22",
+    "name_vi": "Cồn béo C20-22",
     "name_en": "C20-22 alcohols",
     "inci_name": "C20-22 Alcohols",
     "is_blend": false,
@@ -25497,7 +25497,7 @@
       "max": 5
     },
     "allergens": [],
-    "notes": "Rượu béo lỏng, làm mềm.",
+    "notes": "Cồn béo lỏng, làm mềm.",
     "source_ids": [
       "src_cosing"
     ],
@@ -37209,7 +37209,7 @@
       "max": 3
     },
     "allergens": [],
-    "notes": "Rượu béo làm mềm.",
+    "notes": "Cồn béo làm mềm.",
     "source_ids": [
       "src_cosing"
     ],
@@ -68782,7 +68782,7 @@
   },
   {
     "id": "ing_aloe_barbadensis_leaf_extract",
-    "name_vi": "Chiết xuất lá lô hội",
+    "name_vi": "Chiết xuất lá nha đam",
     "name_en": "Aloe leaf extract",
     "inci_name": "Aloe Barbadensis Leaf Extract",
     "is_blend": false,
@@ -68798,7 +68798,7 @@
       "max": 10.0
     },
     "allergens": [],
-    "notes": "Chiết xuất làm dịu, dưỡng ẩm. Khác nước lô hội (leaf juice). Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc dầu).",
+    "notes": "Chiết xuất làm dịu, dưỡng ẩm. Khác nước nha đam (leaf juice). Dùng theo hướng dẫn nhà cung cấp (chiết xuất nước, glycerin hoặc dầu).",
     "source_ids": [
       "src_cosing"
     ],
@@ -76899,7 +76899,7 @@
   },
   {
     "id": "ing_aloe_barbadensis_leaf_water",
-    "name_vi": "Nước lá lô hội",
+    "name_vi": "Nước lá nha đam",
     "name_en": "Aloe leaf water",
     "inci_name": "Aloe Barbadensis Leaf Water",
     "is_blend": false,
@@ -92673,7 +92673,7 @@
   },
   {
     "id": "ing_aloe_ferox_leaf_extract",
-    "name_vi": "Chiết xuất lô hội Cape",
+    "name_vi": "Chiết xuất nha đam Cape",
     "name_en": "Cape aloe leaf extract",
     "inci_name": "Aloe Ferox Leaf Extract",
     "is_blend": false,

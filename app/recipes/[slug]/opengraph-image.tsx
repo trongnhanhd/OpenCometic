@@ -37,7 +37,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     // thiếu cấu hình hoặc lỗi mạng: vẽ ảnh chung
   }
   const footer = premium ? 'Công thức Pro · OpenCosmetic' : 'Giấy phép CC BY-SA 4.0 · Có cảnh báo an toàn được kiểm duyệt'
-  const text = ['Open Cosmetic', title, ...chips, rating, footer].join('')
+  const text = ['OpenCosmetic', title, ...chips, rating, footer].join('')
   const font = await loadVietnameseFont(text)
 
   return new ImageResponse(
@@ -51,7 +51,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 34, color: '#006B4E' }}>
           <BrandMark size={48} rounded />
-          Open Cosmetic
+          OpenCosmetic
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
           <div style={{ display: 'flex', fontSize: title.length > 60 ? 54 : 68, lineHeight: 1.15 }}>{title}</div>

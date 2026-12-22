@@ -32,7 +32,7 @@ export function labToEditor(rows: { id: string; pct: number }[], ings: Ing[], pt
     ph_min: ph != null ? String(ph) : '',
     ph_max: ph != null ? String(ph) : '',
     steps: [
-      'Vệ sinh dụng cụ, bình chứa bằng cồn 70° và để khô. Đeo găng tay, khẩu trang.',
+      'Vệ sinh dụng cụ, bình chứa bằng cồn 70% và để khô. Đeo găng tay, khẩu trang.',
       ...phases.map((p, i) => `Pha ${'ABC'[i]} – ${p.name}: cân ${p.items.map((r) => byId.get(r.id)!.name_vi).join(', ')}.`),
       ...(emulsion && water.length && oil.length
         ? ['Đun pha A và pha B cách thuỷ đến 70–75 °C, giữ 20 phút.', 'Đổ pha B vào pha A, xay bằng máy xay cầm tay 1–2 phút, rồi khuấy nhẹ trong lúc nguội.']

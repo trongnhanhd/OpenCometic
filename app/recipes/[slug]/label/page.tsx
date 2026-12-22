@@ -54,7 +54,7 @@ export default async function LabelPage({ params, searchParams }: { params: Prom
         <p><Link href={`/recipes/${r.slug}`}>← {r.title_vi}</Link></p>
         <h1>In nhãn chai</h1>
         <p className="muted small">
-          Bảng thành phần ghi theo tên INCI, thứ tự giảm dần theo tỉ lệ. Hạn dùng là ước tính của công thức, không thay cho kiểm nghiệm.
+          Bảng thành phần ghi theo tên INCI, thứ tự giảm dần theo tỷ lệ. Hạn dùng là ước tính của công thức, không thay cho kiểm nghiệm.
           Sản phẩm tự làm chỉ dùng cá nhân; muốn bán cần công bố mỹ phẩm theo quy định.
         </p>
         <form method="get" className="row wrap-row end-row">

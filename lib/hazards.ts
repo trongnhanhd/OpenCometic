@@ -165,7 +165,7 @@ export const SUM_RULES: SumRule[] = [
   {
     id: 'retinoids',
     singleCounts: true,
-    title: 'Retinol và ester retinyl (tính theo retinol tương đương)',
+    title: 'Retinol và este retinyl (tính theo retinol tương đương)',
     members: m({ RETINOL: 1, 'RETINYL ACETATE': 0.872, 'RETINYL PALMITATE': 0.546 }),
     unit: 'retinol tương đương',
     limit: () => ({ fail: 0.3, warn: 0.05 }),

@@ -274,7 +274,7 @@ export function parseResult(s: string): number | null {
 }
 
 export const TEST_KIND_VI: Record<TestKind, string> = {
-  micro: 'Vi sinh', heavy_metal: 'Kim loại nặng', ph: 'pH', stability: 'Ổn định', challenge: 'Thử thách vi sinh (ISO 11930)',
+  micro: 'Vi sinh', heavy_metal: 'Kim loại nặng', ph: 'pH', stability: 'Ổn định', challenge: 'Thử hiệu lực bảo quản (ISO 11930)',
 }
 
 export const STATUS_VI: Record<Status, string> = { ok: 'Đạt', missing: 'Thiếu', fail: 'Không đạt' }

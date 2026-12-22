@@ -68,7 +68,7 @@ const FALLBACK: [string, number][] = [
 
 const round = (n: number) => Math.round(n * 100) / 100
 
-/** Khoảng liều rộng hơn mức này (dầu nền, bơ, gel lô hội 1–100 %) thì không lấy điểm giữa. */
+/** Khoảng liều rộng hơn mức này (dầu nền, bơ, gel nha đam 1–100 %) thì không lấy điểm giữa. */
 const WIDE = 20
 const WIDE_START = 10
 

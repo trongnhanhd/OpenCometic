@@ -47,7 +47,7 @@ export default async function NewRecipePage({ searchParams }: { searchParams: Pr
         </p>
       ) : fromSkin ? (
         <p className="notice">
-          Bản nháp được điền sẵn từ khung gợi ý cho hồ sơ da <strong>{profile.name}</strong>. Khung chưa được kiểm nghiệm: xem lại tỉ lệ, cảnh báo và
+          Bản nháp được điền sẵn từ khung gợi ý cho hồ sơ da <strong>{profile.name}</strong>. Khung chưa được kiểm nghiệm: xem lại tỷ lệ, cảnh báo và
           đổi tên trước khi lưu. Chưa có gì được lưu cho tới khi bạn bấm lưu. <Link href="/my/skin">Quay lại hồ sơ da</Link>
         </p>
       ) : hs ? (

@@ -39,7 +39,7 @@ export function skeletonToEditor(p: ProfileInput & { name?: string | null }): Ed
   })
 
   const steps = [
-    'Vệ sinh dụng cụ, bình chứa bằng cồn 70° và để khô. Đeo găng tay, khẩu trang.',
+    'Vệ sinh dụng cụ, bình chứa bằng cồn 70% và để khô. Đeo găng tay, khẩu trang.',
     ...sk.phases.map((ph) => `Pha ${ph.code} – ${ph.name}: cân ${ph.items.filter((x) => x.pct !== 'qs' || x.id === 'ing_aqua').map((x) => x.name).join(', ')}.`),
     sk.base === 'gel'
       ? 'Rắc gôm xanthan từ từ vào pha nước, khuấy đến khi gel trong và không vón cục.'
@@ -57,7 +57,7 @@ export function skeletonToEditor(p: ProfileInput & { name?: string | null }): Ed
     title_vi: `${sk.baseName}${p.name ? ` cho hồ sơ “${p.name}”` : ' theo hồ sơ da'}`,
     description_vi:
       `Tạo từ khung gợi ý theo hồ sơ da${concerns.length ? `, nhắm tới: ${concerns.map((c) => label(CONCERN, c).toLowerCase()).join(', ')}` : ''}. ` +
-      'Đây là điểm bắt đầu chưa được kiểm nghiệm: hãy xem lại tỉ lệ, tên và mô tả trước khi gửi duyệt.',
+      'Đây là điểm bắt đầu chưa được kiểm nghiệm: hãy xem lại tỷ lệ, tên và mô tả trước khi gửi duyệt.',
     category: 'face_care',
     product_type: 'leave_on',
     difficulty: sk.base === 'gel' ? 'beginner' : 'intermediate',

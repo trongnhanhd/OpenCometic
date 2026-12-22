@@ -3,7 +3,7 @@ import { getViewer } from '@/lib/supabase/server'
 import { CATEGORY, DIFFICULTY, PRODUCT_TYPE, SKIN_TYPE, label } from '@/lib/labels'
 import { verdictClass } from '@/lib/skin'
 import { REGIONS, REGION_CODES, regionName } from '@/lib/legal'
-import { foldVi, plainPattern } from '@/lib/search'
+import { foldVi, plainPatterns } from '@/lib/search'
 import Icon, { type IconName } from '@/components/Icon'
 import ProTab from '@/components/recipes/ProTab'
 import RankStrip from '@/components/recipes/RankStrip'
@@ -83,7 +83,7 @@ async function Library({ sp }: { sp: Search }) {
     .eq('status', 'published')
     .eq('visibility', 'public')
     .order('title_vi')
-  if (q) query = query.ilike('search_plain', plainPattern(q))
+  if (q) query = query.ilikeAnyOf('search_plain', plainPatterns(q))
   if (sp.category) query = query.eq('category', sp.category)
   if (sp.difficulty) query = query.eq('difficulty', sp.difficulty)
   if (sp.kv && REGION_CODES.includes(sp.kv)) query = query.contains('target_regions', [sp.kv])
@@ -94,7 +94,7 @@ async function Library({ sp }: { sp: Search }) {
     query,
     supabase.from('tags').select('id, label_vi, group').order('group'),
     skin ? supabase.rpc('recipes_for_skin', { p_skin: skin, p_limit: 200 }) : Promise.resolve({ data: null }),
-    q ? supabase.from('ingredients').select('id, name_vi, inci_name', { count: 'exact' }).eq('status', 'approved').ilike('search_plain', plainPattern(q)).order('name_vi').limit(200) : Promise.resolve({ data: [], count: 0 }),
+    q ? supabase.from('ingredients').select('id, name_vi, inci_name', { count: 'exact' }).eq('status', 'approved').ilikeAnyOf('search_plain', plainPatterns(q)).order('name_vi').limit(200) : Promise.resolve({ data: [], count: 0 }),
   ])
   // Tên bắt đầu bằng từ khoá lên trước, rồi tên ngắn (gần đúng ý nhất) trước tên dài
   const key = foldVi(q)

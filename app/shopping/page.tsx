@@ -374,7 +374,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
 
               <p className="small muted">
                 Chi phí theo trung vị giá mỗi gam ở cửa hàng rẻ nhất cho từng nguyên liệu, chưa gồm phí giao hàng. Khi mua nhiều chỗ, gộp đơn ở
-                một cửa hàng có thể rẻ hơn nhờ tiết kiệm phí ship.
+                một cửa hàng có thể rẻ hơn nhờ tiết kiệm phí giao hàng.
               </p>
             </section>
 

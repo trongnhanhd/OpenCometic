@@ -115,7 +115,7 @@ export default async function AdminIngredientsPage() {
       </ul>
 
       <h2 id="thay-the">Gợi ý nguyên liệu thay thế</h2>
-      <p className="muted small">Kiểm tra hai nguyên liệu thật sự cùng vai trò, ghi chú nêu rõ tỉ lệ và khác biệt. Ẩn cần ghi lý do.</p>
+      <p className="muted small">Kiểm tra hai nguyên liệu thật sự cùng vai trò, ghi chú nêu rõ tỷ lệ và khác biệt. Ẩn cần ghi lý do.</p>
       {subs.length === 0 && <p className="muted">Không có gợi ý nào đang chờ.</p>}
       <ul className="forum-list">
         {subs.map((s) => (

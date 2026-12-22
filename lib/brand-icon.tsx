@@ -1,4 +1,4 @@
-// Logo Open Cosmetic (vẽ lại bằng SVG từ file thiết kế): vòng chữ C, giọt nước, mạch AI và ngôi sao cam san hô.
+// Logo OpenCosmetic (vẽ lại bằng SVG từ file thiết kế): vòng chữ C, giọt nước, mạch AI và ngôi sao cam san hô.
 // Dùng chung cho logo trên trang (màu theo biến CSS, đổi theo chế độ sáng / tối) và icon ứng dụng (màu cố định).
 
 export const LOGO_PATHS = {

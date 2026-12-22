@@ -55,9 +55,9 @@ export function SensoryChart({ rows, goalLabel, afterLabel }: { rows: SensoryRow
   )
 }
 
-const ZONE: Record<Absorption['zone'], string> = { window: 'Trong cửa sổ thấm', hydrophilic: 'Ưa nước', lipophilic: 'Rất ưa dầu', large: 'Phân tử lớn' }
+const ZONE: Record<Absorption['zone'], string> = { window: 'Trong khoảng thấm tốt', hydrophilic: 'Ưa nước', lipophilic: 'Rất ưa dầu', large: 'Phân tử lớn' }
 
-/** Phân tán: khối lượng phân tử (Da) × logP, vùng xanh là cửa sổ thấm (dưới 500 Da, logP 1–3) */
+/** Phân tán: khối lượng phân tử (Da) × logP, vùng xanh là khoảng thấm tốt (dưới 500 Da, logP 1–3) */
 export function PermeationChart({ actives }: { actives: Absorption[] }) {
   const W = 640, H = 300, L = 44, R = 16, T = 12, B = 40
   const xMax = 1000, yMin = -3, yMax = 6
@@ -74,7 +74,7 @@ export function PermeationChart({ actives }: { actives: Absorption[] }) {
         <table className="small">
           <thead><tr><th>Hoạt chất</th><th className="num">%</th><th className="num">MW (Da)</th><th className="num">logP</th><th className="num">log kp (cm/giờ)</th><th>Nhóm</th></tr></thead>
           <tbody>{actives.map((a) => (
-            <tr key={a.id}><td>{a.name}{a.label && <span className="muted"> ({a.label})</span>}</td><td className="num">{vn(a.pct, 2)}</td><td className="num">{a.mw > 5000 ? '> 100 000' : a.mw}</td><td className="num">{vn(a.logp, 2)}</td><td className="num">{a.logKp == null ? '–' : vn(a.logKp, 2)}</td><td>{ZONE[a.zone]}</td></tr>
+            <tr key={a.id}><td>{a.name}{a.label && <span className="muted"> ({a.label})</span>}</td><td className="num">{vn(a.pct, 2)}</td><td className="num">{a.mw > 5000 ? '> 100.000' : a.mw}</td><td className="num">{vn(a.logp, 2)}</td><td className="num">{a.logKp == null ? '–' : vn(a.logKp, 2)}</td><td>{ZONE[a.zone]}</td></tr>
           ))}</tbody>
         </table>
       }
@@ -83,7 +83,7 @@ export function PermeationChart({ actives }: { actives: Absorption[] }) {
         <>
           <svg viewBox={`0 0 ${W} ${H}`} className="viz-svg" role="img" aria-label="Biểu đồ phân tán khối lượng phân tử và logP của hoạt chất">
             <rect x={x(0)} y={y(3)} width={x(500) - x(0)} height={y(1) - y(3)} className="perm-window" />
-            <text x={x(10)} y={y(3) + 14} className="viz-tick">cửa sổ thấm</text>
+            <text x={x(10)} y={y(3) + 14} className="viz-tick">khoảng thấm tốt</text>
             {[-2, 0, 2, 4, 6].map((v) => (
               <g key={v}><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} className="viz-gridline" /><text x={L - 6} y={y(v) + 4} textAnchor="end" className="viz-tick">{v}</text></g>
             ))}
@@ -104,7 +104,7 @@ export function PermeationChart({ actives }: { actives: Absorption[] }) {
               )
             })}
           </svg>
-          {off.length > 0 && <p className="small muted mb-0">Không vẽ vì quá lớn: {off.map((a) => a.name).join(', ')} (polyme trên 100 000 Da, ở lại bề mặt da).</p>}
+          {off.length > 0 && <p className="small muted mb-0">Không vẽ vì quá lớn: {off.map((a) => a.name).join(', ')} (polyme trên 100.000 Da, ở lại bề mặt da).</p>}
         </>
       )}
     </Chart>
