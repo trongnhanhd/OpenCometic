@@ -1,7 +1,7 @@
 name: Áp migration lên cơ sở dữ liệu thật
 
 # Chạy tay (Actions → "Áp migration lên cơ sở dữ liệu thật" → Run workflow) khi deploy.
-# Dùng chung khoá bí mật SUPABASE_DB_URL với job sao lưu (xem backup.yml, docs/BACKUP.md).
+# Dùng chung khoá bí mật SUPABASE_DB_URL_SG với job sao lưu (xem backup.yml, docs/BACKUP.md).
 # - from: chỉ áp các file supabase/migrations có tên (phiên bản) >= giá trị này.
 # - dry_run: true thì chạy toàn bộ các file trong MỘT giao dịch rồi ROLLBACK để thử, không đổi gì.
 # Khi chạy thật, mỗi file là một giao dịch riêng; file nào đã ghi trong supabase_migrations.schema_migrations thì bỏ qua,
@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL_SG }}
       FROM: ${{ inputs.from }}
       DRY_RUN: ${{ inputs.dry_run }}
     steps:
@@ -40,7 +40,7 @@ jobs:
 
       - name: Kiểm tra đầu vào
         run: |
-          [ -n "$SUPABASE_DB_URL" ] || { echo "::error::Chưa cài SUPABASE_DB_URL"; exit 1; }
+          [ -n "$SUPABASE_DB_URL" ] || { echo "::error::Chưa cài SUPABASE_DB_URL_SG"; exit 1; }
           [[ "$FROM" =~ ^[0-9]{14}$ ]] || { echo "::error::from phải là 14 chữ số"; exit 1; }
 
       - name: Cài psql 17

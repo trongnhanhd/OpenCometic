@@ -2,7 +2,7 @@ name: Sao lưu cơ sở dữ liệu
 
 # Sao lưu dữ liệu Supabase mỗi ngày (2:00 giờ Việt Nam) và khi bấm chạy tay.
 # Cần 2 khoá bí mật trong Settings → Secrets and variables → Actions:
-#   SUPABASE_DB_URL     chuỗi kết nối Session pooler (IPv4) của Supabase, có mật khẩu cơ sở dữ liệu
+#   SUPABASE_DB_URL_SG  chuỗi kết nối Session pooler (IPv4) của Supabase, có mật khẩu cơ sở dữ liệu
 #   BACKUP_PASSPHRASE   mật khẩu mã hoá bản sao lưu (dài, ngẫu nhiên, lưu ở nơi an toàn ngoài GitHub)
 # Thiếu một trong hai thì job bỏ qua, không lỗi. Bản sao lưu được mã hoá AES-256 trước khi tải lên vì repo công khai.
 # Chỉ sao lưu dữ liệu nội dung (schema public và danh mục ảnh), không gồm bảng tài khoản auth.
@@ -26,14 +26,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL_SG }}
       BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
     steps:
       - name: Kiểm tra khoá bí mật
         id: check
         run: |
           if [ -z "$SUPABASE_DB_URL" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
-            echo "::notice::Chưa cài SUPABASE_DB_URL hoặc BACKUP_PASSPHRASE, bỏ qua sao lưu. Xem docs/BACKUP.md."
+            echo "::notice::Chưa cài SUPABASE_DB_URL_SG hoặc BACKUP_PASSPHRASE, bỏ qua sao lưu. Xem docs/BACKUP.md."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
 

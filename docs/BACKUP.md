@@ -17,7 +17,7 @@ Gói miễn phí của Supabase không có sao lưu theo thời điểm, nên re
 2. Tạo một mật khẩu mã hoá dài, ngẫu nhiên (ví dụ từ trình quản lý mật khẩu). **Lưu nó ngoài GitHub**: mất mật khẩu này thì
    không mở được bản sao lưu.
 3. GitHub → repo → **Settings → Secrets and variables → Actions → New repository secret**, tạo:
-   - `SUPABASE_DB_URL`: chuỗi ở bước 1
+   - `SUPABASE_DB_URL_SG`: chuỗi ở bước 1
    - `BACKUP_PASSPHRASE`: mật khẩu ở bước 2
 4. Tab **Actions → Sao lưu cơ sở dữ liệu → Run workflow** để chạy thử; xem tệp ở mục Artifacts của lần chạy.
 
