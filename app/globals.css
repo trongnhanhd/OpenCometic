@@ -710,8 +710,8 @@ form.editor .phase { border: 1px solid var(--line); border-radius: var(--radius-
 .phase-head input { background: var(--surface-lowest); }
 .phase-head input[type=number] { width: 6rem; }
 .phase-table { border: 0; border-radius: 0; }
-.phase-table th { padding: 0.55rem 0.75rem; font-size: 0.78rem; }
-.phase-table td { padding: 0.55rem 0.75rem; vertical-align: middle; }
+.phase-table th { padding: 0.55rem 0.5rem; font-size: 0.78rem; }
+.phase-table td { padding: 0.55rem 0.5rem; vertical-align: middle; }
 .phase-table select { max-width: 100%; }
 .pct-input { width: 6rem; text-align: right; font-family: var(--font-mono); background: var(--surface-low); }
 .icon-btn { border: 0; background: transparent; color: var(--muted); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }

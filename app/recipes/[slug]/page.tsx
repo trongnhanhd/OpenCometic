@@ -46,6 +46,7 @@ import { addComment, deleteComment, logMake, moderateComment, proposeWarning, to
 import DevFlow from '@/components/DevFlow'
 import ProtectedContent from '@/components/ProtectedContent'
 import { viewerMark } from '@/lib/protect'
+import { autoRole } from '@/lib/ingredients'
 
 export const dynamic = 'force-dynamic'
 
@@ -250,7 +251,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       percentage: i.percentage,
       is_qs: i.is_qs,
       is_optional: i.is_optional,
-      note: i.note,
+      note: i.note || autoRole(i.ingredient.functions ?? []),
       name_vi: i.ingredient.name_vi,
       inci_name: i.ingredient.inci_name,
       ingredient_id: i.ingredient.id,
