@@ -95,7 +95,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
       <nav className="crumbs small" aria-label="Đường dẫn">
         <Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><Link href="/my/batches">Nhật ký mẻ</Link><span aria-hidden="true">/</span><span>Mẻ {vnDate(m.made_on)}</span>
       </nav>
-      <RecipeJourney slug={m.recipe?.slug} />
+      <RecipeJourney slug={m.recipe?.slug} card />
       <header className="page-head">
         <h1>{m.recipe ? m.recipe.title_vi : 'Mẻ đã làm'}</h1>
         <p className="lead">

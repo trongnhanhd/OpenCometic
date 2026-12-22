@@ -2,7 +2,7 @@
  * Kiểm thử bản đồ tạo công thức (lib/journey.ts):
  *   node scripts/check-journey.mts
  */
-import { editorJourney, savedJourney, STOPS, type EditorState, type SavedState } from '../lib/journey.ts'
+import { editorJourney, nextDossierItem, savedJourney, STOPS, type EditorState, type SavedState } from '../lib/journey.ts'
 
 let failed = 0
 const eq = (got: unknown, want: unknown, msg: string) => {
@@ -49,10 +49,21 @@ eq(go({ errors: 2 })?.task.text, 'Sửa 2 lỗi trước khi gửi duyệt', 'nh
 eq(go({ status: 'rejected' })?.task.href, '/recipes/gel/edit', 'bị trả về: sửa')
 eq(go({ status: 'pending_review' })?.task.href, '/recipes/gel/make', 'chờ duyệt: sang làm mẻ thử, không phải đợi')
 eq(go({ status: 'pending_review' })?.stops.filter((s) => s.wait).map((s) => s.key).join(), 'review', 'chờ duyệt: chặng 6 báo đang chờ')
-eq(go({ status: 'pending_review', makes: [make] })?.task.stop, 'watch', 'chờ duyệt và đã có mẻ: sang theo dõi')
+eq(go({ status: 'pending_review', makes: [make] })?.task.stop, 'dossier', 'chờ duyệt và đã có mẻ: sang hồ sơ')
+eq(go({ status: 'pending_review', makes: [make] })?.stops.filter((s) => s.wait).map((s) => s.wait).join(), 'Đang chờ duyệt,Kiểm tra 27/12', 'hai chặng đang chờ không chặn chặng sau')
 eq(go({ makes: [make] })?.task.stop, 'review', 'nháp đã có mẻ: vẫn nhắc gửi duyệt')
 eq(go({ status: 'published' })?.task.href, '/recipes/gel/make', 'đã xuất bản: làm mẻ')
-eq(go({ status: 'published', makes: [make] })?.task.text, 'Kiểm tra mẻ vào ngày 27/12', 'có mẻ: hẹn ngày kiểm tra')
+eq(go({ status: 'published', makes: [make] })?.task.href, '/my/pif?recipe=gel#xem-truoc', 'chưa tới ngày kiểm tra: lập hồ sơ luôn')
+eq(go({ status: 'published', makes: [{ ...make, stabNext: '2026-12-23' }] })?.stops[7].wait, 'Kiểm tra 23/12', 'hẹn theo mốc thử nhanh nếu sớm hơn')
+eq(go({ status: 'published', makes: [make] })?.alt?.href, '/recipes/gel/hoan-thanh', 'chỉ để dùng: kết thúc được')
+const pif = (x: object) => go({ status: 'published', makes: [make], dossier: { id: 'x', status: 'draft', ok: 5, total: 10, ...x } })
+eq(pif({ next: 8 })?.task.href, '/my/pif/x#muc-8', 'hồ sơ thiếu nhãn: tới đúng mục')
+eq(pif({ next: null })?.task.href, '/my/pif/x#danh-dau', 'hồ sơ đủ mục: tới nút đánh dấu')
+eq(pif({})?.task.text, 'Điền tiếp hồ sơ sản phẩm', 'danh sách không chấm hồ sơ: lời chung')
+eq(pif({ status: 'ready' })?.finished, true, 'hồ sơ sẵn sàng: xong dù mẻ còn hẹn')
+eq(nextDossierItem([{ no: 9, status: 'missing' }, { no: 5, status: 'missing' }, { no: 8, status: 'ok' }]), 5, 'đánh giá an toàn để sau cùng')
+eq(nextDossierItem([{ no: 8, status: 'missing' }, { no: 9, status: 'missing' }], true), 9, 'chỉ thiếu số tiếp nhận: không kẹt ở nhãn')
+eq(pif({ next: 8, ok: 9, onlyNumber: true })?.task.text, 'Hồ sơ 9/10: điền số tiếp nhận công bố', 'số tiếp nhận là mục cuối')
 eq(go({ status: 'published', makes: [{ ...make, made_on: '2026-12-10' }] })?.task.text, 'Đến ngày kiểm tra mẻ', 'tới hạn tuần 1')
 eq(go({ status: 'published', makes: [{ ...make, stabDue: 1 }] })?.task.href, '/my/batches/7#thu-nhanh', 'tới hạn thử ổn định nhanh')
 const old = { ...make, made_on: '2026-11-10', weeks: [1, 4] }
