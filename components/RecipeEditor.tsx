@@ -2,8 +2,20 @@
 
 import { useEffect, useMemo, useRef, useState, useTransition } from 'react'
 import { saveRecipeAction } from '@/app/recipes/editor-actions'
-import { CATEGORY, COST, DIFFICULTY, PRODUCT_TYPE, SKIN } from '@/lib/labels'
-import { REGIONS } from '@/lib/legal'
+import { COST, DIFFICULTY, SKIN, label } from '@/lib/labels'
+import { regionName } from '@/lib/legal'
+import { cheapestPerGram, kitCost, kitNeeds, planPurchase, shopKey, type KitPlan, type Offer } from '@/lib/costing'
+import {
+  AVOID, OPEN_AREAS, breaksRule, checkLegal, findCandidates, findSavings, indexLimits, legalMax, legalState, missingRoles, skinFit, startPct,
+  type Brief, type Candidate, type DesignData, type DesignIng, type ProductKind, type SortBy,
+} from '@/lib/design'
+import type { DesignPlan } from '@/lib/design-plan'
+import { fnLabel } from '@/lib/ingredients'
+import type { LabIngredient } from '@/lib/lab'
+import IngredientPick, { pickOptions } from './IngredientPick'
+import BriefStep from './recipes/design/BriefStep'
+import ComparePanel, { LegalChip, type Target } from './recipes/design/ComparePanel'
+import CostStep from './recipes/design/CostStep'
 import { checkHazards } from '@/lib/hazards'
 import Hazards from './Hazards'
 import Icon from './Icon'
@@ -23,19 +35,39 @@ import {
 
 type Props = {
   initial: EditorState
-  ingredients: (Option & { phase_hint: string | null; functions?: string[]; typical?: string; inci?: string; names?: string[]; typicalMin?: number | null; custom?: boolean })[]
+  ingredients: (Option & { phase_hint: string | null; functions?: string[]; typical?: string; inci?: string; names?: string[]; typicalMin?: number | null; typicalMax?: number | null; custom?: boolean })[]
   equipment: Option[]
   tags: Option[]
   claimRules?: ClaimRule[]
+  /** giá đang biết của các nguyên liệu, theo nơi mua */
+  offers?: Offer[]
+  /** nguyên liệu đã có trong tủ */
+  owned?: string[]
+  isPro?: boolean
 }
 
-const STEPS = ['Thành phần', 'Cách làm', 'Kiểm tra và lưu']
+const STEPS = ['Yêu cầu', 'Thành phần', 'Cách làm', 'Giá và bộ kit', 'Kiểm tra']
+const FORMULA_STEP = 1
+const COST_STEP = 3
+const WATER = 'ing_aqua'
+const PHASE_NAME: Record<string, string> = { water: 'Pha nước', oil: 'Pha dầu', solid: 'Pha dầu', cool_down: 'Pha nguội (dưới 40 °C)' }
+const round3 = (n: number) => Math.round(n * 1000) / 1000
 
-export default function RecipeEditor({ initial, ingredients, equipment, tags, claimRules = [] }: Props) {
+/** Khi có đúng một dòng nước “vừa đủ”: nước luôn bù phần còn lại để tổng là 100% */
+function balance(s: EditorState): EditorState {
+  const items = s.phases.flatMap((p) => p.items)
+  const water = items.filter((i) => i.is_qs && i.ingredient_id === WATER)
+  if (water.length !== 1) return s
+  const rest = round3(100 - items.reduce((sum, i) => sum + (i === water[0] ? 0 : parseFloat(i.percentage) || 0), 0))
+  if (rest < 0 || String(rest) === water[0].percentage) return s
+  return { ...s, phases: s.phases.map((p) => ({ ...p, items: p.items.map((i) => (i === water[0] ? { ...i, percentage: String(rest) } : i)) })) }
+}
+
+export default function RecipeEditor({ initial, ingredients, equipment, tags, claimRules = [], offers: initialOffers = [], owned = [], isPro = false }: Props) {
   const [s, setS] = useState<EditorState>(initial)
   const [error, setError] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
-  const [step, setStep] = useState(0)
+  const [step, setStep] = useState(initial.id ? 1 : 0)
   const [focus, setFocus] = useState<{ el: HTMLElement; report?: boolean } | null>(null)
   const form = useRef<HTMLFormElement>(null)
 
@@ -69,19 +101,27 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
   const setPhase = (pi: number, patch: Partial<EditorPhase>) =>
     setS((prev) => ({ ...prev, phases: prev.phases.map((p, i) => (i === pi ? { ...p, ...patch } : p)) }))
   const setItem = (pi: number, ii: number, patch: Partial<EditorItem>) =>
-    setS((prev) => ({
-      ...prev,
-      phases: prev.phases.map((p, i) =>
-        i === pi ? { ...p, items: p.items.map((it, j) => (j === ii ? { ...it, ...patch } : it)) } : p,
-      ),
-    }))
+    setS((prev) => {
+      const next = {
+        ...prev,
+        phases: prev.phases.map((p, i) =>
+          i === pi ? { ...p, items: p.items.map((it, j) => (j === ii ? { ...it, ...patch } : it)) } : p,
+        ),
+      }
+      // Gõ thẳng vào ô nước thì tôn trọng số vừa gõ
+      const it = next.phases[pi].items[ii]
+      const typedWater = it.is_qs && it.ingredient_id === WATER && patch.percentage !== undefined
+      return typedWater || (patch.percentage === undefined && patch.is_qs === undefined) ? next : balance(next)
+    })
+  const setDesign = (patch: Partial<DesignPlan>) => setS((prev) => ({ ...prev, design: { ...prev.design, ...patch } }))
+  const setKit = (patch: Partial<KitPlan>) => setS((prev) => ({ ...prev, design: { ...prev.design, kit: { ...prev.design.kit, ...patch } } }))
   const toggle = (k: 'skin_types' | 'tag_ids' | 'equipment_ids' | 'target_regions', id: string) =>
     setS((prev) => ({ ...prev, [k]: prev[k].includes(id) ? prev[k].filter((x) => x !== id) : [...prev[k], id] }))
 
   // Dòng có tên gõ tay chưa khớp thư viện vẫn tính vào tổng tỷ lệ
   const allItems = s.phases.flatMap((p) => p.items).filter((i) => i.ingredient_id || i.name?.trim())
   const total = useMemo(() => allItems.reduce((sum, i) => sum + (parseFloat(i.percentage) || 0), 0), [allItems])
-  const qsCount = allItems.filter((i) => i.is_qs && i.ingredient_id === 'ing_aqua').length
+  const qsCount = allItems.filter((i) => i.is_qs && i.ingredient_id === WATER).length
   const ingById = useMemo(() => new Map(ingredients.map((i) => [i.id, i])), [ingredients])
   const match = useMemo(() => makeMatcher(ingredients), [ingredients])
   const nameOf = (it: EditorItem) => it.name ?? ingById.get(it.ingredient_id)?.label ?? ''
@@ -103,6 +143,112 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
     }))
     setBulk((b) => { const { [key]: _drop, ...rest } = b; return rest })
   }
+  // Dữ liệu so sánh nguyên liệu (điểm hợp da, giới hạn pháp lý) tải sau khi trang đã mở
+  const [data, setData] = useState<DesignData | null>(null)
+  const [dataFailed, setDataFailed] = useState(false)
+  useEffect(() => {
+    const ctl = new AbortController()
+    fetch('/recipes/design-data', { signal: ctl.signal })
+      .then((res) => (res.ok ? (res.json() as Promise<DesignData>) : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then(setData)
+      .catch(() => { if (!ctl.signal.aborted) setDataFailed(true) })
+    return () => ctl.abort()
+  }, [])
+  const [offers, setOffers] = useState(initialOffers)
+  const addOffer = (o: Offer) =>
+    setOffers((prev) => [...prev.filter((x) => !(x.kind === 'mine' && x.ingredient_id === o.ingredient_id && shopKey(x.supplier) === shopKey(o.supplier))), o])
+  const prices = useMemo(() => {
+    const m = cheapestPerGram(offers)
+    if (!m.has(WATER)) m.set(WATER, 0)
+    return m
+  }, [offers])
+  const library = useMemo(
+    () => new Map(ingredients.filter((i) => !i.custom).map((i): [string, DesignIng] => {
+      const [skin, vegan, uses, allergens] = data?.extra[i.id] ?? [[], 1, 0, []]
+      return [i.id, {
+        id: i.id, name: i.names?.[0] ?? i.label, inci: i.inci ?? '', functions: i.functions ?? [], phase: i.phase_hint,
+        min: i.typicalMin ?? null, max: i.typicalMax ?? null, vegan: vegan === 1, allergens, skin, uses,
+      }]
+    })),
+    [ingredients, data],
+  )
+  const libraryList = useMemo(() => [...library.values()], [library])
+  const picks = useMemo(
+    () => pickOptions(libraryList.map((i) => ({ id: i.id, name_vi: i.name, inci: i.inci, name_en: ingById.get(i.id)?.names?.[1] ?? null }) as LabIngredient)),
+    [libraryList, ingById],
+  )
+  const limits = useMemo(() => indexLimits(data?.limits ?? []), [data])
+  const kind: ProductKind = s.product_type === 'rinse_off' ? 'rinse_off' : 'leave_on'
+  const areas = useMemo(
+    () => (data?.areas ?? []).filter((a) => s.target_regions.includes(a.code) && (isPro || OPEN_AREAS.includes(a.code))),
+    [data, s.target_regions, isPro],
+  )
+  const lockedAreas = isPro ? [] : s.target_regions.filter((c) => !OPEN_AREAS.includes(c))
+  const brief: Brief = { skin: s.skin_types, avoid: s.design.avoid, kind, areas }
+  const ownedSet = useMemo(() => new Set(owned), [owned])
+  const usedSet = new Set(allItems.map((i) => i.ingredient_id))
+  // Cộng dồn khi một chất nằm ở nhiều dòng, như khi máy chủ kiểm
+  const sumOf = new Map<string, number>()
+  for (const i of allItems) sumOf.set(i.ingredient_id, (sumOf.get(i.ingredient_id) ?? 0) + (parseFloat(i.percentage) || 0))
+  const legalOf = (id: string) => {
+    const ing = library.get(id)
+    const hits = ing ? checkLegal(ing, sumOf.get(id) ?? 0, kind, areas, limits) : []
+    return { hits, state: legalState(hits), cap: legalMax(hits) }
+  }
+  const [target, setTarget] = useState<Target | null>(null)
+  function compare(t: Target) {
+    setTarget(t)
+    setTimeout(() => document.getElementById('so-sanh')?.scrollIntoView({ block: 'nearest' }), 0)
+  }
+  const find = (t: Target, sort: SortBy) =>
+    findCandidates({ fn: t.fn, ings: libraryList, brief, limits, prices, owned: ownedSet, used: usedSet, replace: t.row ?? null, phase: t.fn === 'thickener' && (s.contains_water || usedSet.has(WATER)) ? 'water' : null, sort })
+
+  /** Thêm nguyên liệu vào đúng pha; pha chưa có thì tạo mới */
+  function addIngredient(ing: DesignIng, pct: number) {
+    const isWater = ing.id === WATER
+    const row: EditorItem = { ...emptyItem(), ingredient_id: ing.id, name: ingById.get(ing.id)?.label ?? ing.name, percentage: isWater ? '' : String(pct), is_qs: isWater }
+    const want = PHASE_NAME[ing.phase ?? 'water'] ?? PHASE_NAME.water
+    const group = (id: string) => PHASE_NAME[ingById.get(id)?.phase_hint ?? 'water'] ?? PHASE_NAME.water
+    setS((prev) => {
+      const filled = (p: EditorPhase) => p.items.filter((i) => i.ingredient_id || i.name?.trim() || i.percentage)
+      // Pha hợp nhất: pha đang chứa nguyên liệu cùng nhóm, rồi tới pha còn trống
+      let at = prev.phases.findIndex((p) => filled(p).some((i) => i.ingredient_id && group(i.ingredient_id) === want))
+      if (at < 0) at = prev.phases.findIndex((p) => !filled(p).length)
+      const phases = at < 0
+        ? prev.phases.length < 10
+          ? [...prev.phases, { ...emptyPhase(want), items: [row] }]
+          : prev.phases.map((p, i) => (i === prev.phases.length - 1 ? { ...p, items: [...filled(p), row] } : p))
+        : prev.phases.map((p, i) => (i === at ? { ...p, name_vi: !filled(p).length && /^(Pha [A-J])?$/.test(p.name_vi.trim()) ? want : p.name_vi, items: [...filled(p), row] } : p))
+      return balance({ ...prev, phases, contains_water: prev.contains_water || isWater })
+    })
+  }
+  const pickCandidate = (c: Candidate, t: Target) => {
+    if (t.row) {
+      setItem(t.row.pi, t.row.ii, { ingredient_id: c.ing.id, name: ingById.get(c.ing.id)?.label ?? c.ing.name, percentage: String(c.pct) })
+      setTarget(null)
+    } else addIngredient(c.ing, c.pct)
+  }
+  function quickAdd(id: string) {
+    const ing = library.get(id)
+    if (!ing) return
+    const cap = legalMax(checkLegal(ing, 0, kind, areas, limits))
+    addIngredient(ing, ing.max === 0 ? 0 : startPct(ing, cap))
+  }
+  const swap = (from: string, c: Candidate) =>
+    setS((prev) => balance({
+      ...prev,
+      phases: prev.phases.map((p) => ({ ...p, items: p.items.map((i) => (i.ingredient_id === from ? { ...i, ingredient_id: c.ing.id, name: ingById.get(c.ing.id)?.label ?? c.ing.name } : i)) })),
+    }))
+  const dosed = [...sumOf].flatMap(([id, pct]) => { const ing = library.get(id); return ing ? [{ ing, pct }] : [] })
+  const roles = missingRoles(dosed.map((d) => d.ing), s.contains_water, kind)
+  const savings = step === COST_STEP && data ? findSavings({ ings: libraryList, brief, limits, prices, owned: ownedSet, used: usedSet, items: dosed }) : []
+  const criteria = [
+    s.skin_types.length ? s.skin_types.map((k) => label(SKIN, k)).join(', ') : 'mọi loại da',
+    areas.length ? `quy định ${areas.map((a) => a.name).join(', ')}` : '',
+    ...s.design.avoid.map((a) => AVOID[a].toLowerCase()),
+  ].filter(Boolean).join(' · ')
+  const costItems = allItems.filter((i) => i.ingredient_id).map((i) => ({ id: i.ingredient_id, name: (ingById.get(i.ingredient_id)?.names?.[0] ?? nameOf(i)).trim(), pct: parseFloat(i.percentage) || 0 }))
+
   // Cách làm gợi ý: chia pha và viết bước từ danh sách thành phần
   const [suggest, setSuggest] = useState<SuggestResult | null>(null)
   const flatItems = s.phases.flatMap((p) => p.items).filter((i) => i.ingredient_id || i.name?.trim())
@@ -172,6 +318,16 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
     [allItems, ingById, s.product_type, s.ph_min],
   )
 
+  const failsWith = (list: { name: string; pct: number | null }[]) => checkHazards(list, kind, s.ph_min === '' ? null : Number(s.ph_min)).filter((h) => h.level === 'fail')
+  /** Cảnh báo phối hợp mới xuất hiện nếu đưa nguyên liệu này vào */
+  function conflict(c: Candidate, t: Target) {
+    const now = allItems
+      .filter((i) => !t.row || i.ingredient_id !== t.row.ing.id)
+      .map((i) => ({ name: ingById.get(i.ingredient_id)?.inci ?? i.name ?? '', pct: i.is_qs ? null : parseFloat(i.percentage) || null }))
+    const had = new Set(failsWith(now).map((h) => h.id))
+    return failsWith([...now, { name: c.ing.inci, pct: c.pct }]).find((h) => !had.has(h.id))?.title ?? null
+  }
+
   const procPhases = useMemo(
     () =>
       s.phases.map((p, i) => ({
@@ -206,13 +362,13 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
 
   function fillQs() {
     // Đặt nước “vừa đủ” = 100 − tổng các nguyên liệu khác
-    const others = allItems.filter((i) => !(i.is_qs && i.ingredient_id === 'ing_aqua')).reduce((sum, i) => sum + (parseFloat(i.percentage) || 0), 0)
+    const others = allItems.filter((i) => !(i.is_qs && i.ingredient_id === WATER)).reduce((sum, i) => sum + (parseFloat(i.percentage) || 0), 0)
     const rest = Math.round((100 - others) * 1000) / 1000
     setS((prev) => ({
       ...prev,
       phases: prev.phases.map((p) => ({
         ...p,
-        items: p.items.map((it) => (it.is_qs && it.ingredient_id === 'ing_aqua' ? { ...it, percentage: String(rest) } : it)),
+        items: p.items.map((it) => (it.is_qs && it.ingredient_id === WATER ? { ...it, percentage: String(rest) } : it)),
       })),
     }))
   }
@@ -224,7 +380,10 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
     const bad = form.current?.querySelector<HTMLElement>('input:invalid, textarea:invalid, select:invalid')
     if (bad) return reveal(bad, true)
     startTransition(async () => {
-      const res = await saveRecipeAction(toPayload(s))
+      // Giá bán gợi ý lưu kèm để điền sẵn khi đăng bán bộ kit
+      const kit = s.design.kit
+      const price = kitCost(planPurchase(kitNeeds(costItems, kit), offers, kit.ship)[kit.buy], kit).price
+      const res = await saveRecipeAction(toPayload({ ...s, design: { ...s.design, kit_price: price } }))
       if (res?.error) setError(res.error)
     })
   }
@@ -235,6 +394,8 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
   const stepCount = s.steps.filter((x) => x.trim()).length
   const useFilled = [s.benefits_vi, s.usage_vi, s.target_users_vi, s.label_claim_vi, s.contraindications_vi].filter((x) => x.trim()).length
   const badClaims = claimHits.filter((h) => h.level === 'error').length
+  const legalBad = [...sumOf.keys()].filter((id) => legalOf(id).state === 'fail')
+  const broken = dosed.filter((d) => breaksRule(d.ing, s.design.avoid))
   const checks: { ok: boolean; warn?: boolean; text: string; at: string }[] = [
     { ok: s.title_vi.trim().length >= 3, text: s.title_vi.trim().length >= 3 ? 'Có tên công thức' : 'Chưa có tên công thức', at: 'ed-info' },
     { ok: totalOk, text: totalOk ? 'Tổng tỷ lệ đúng 100%' : `Tổng tỷ lệ đang là ${Math.round(total * 1000) / 1000}%`, at: 'ed-formula' },
@@ -245,6 +406,10 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
         ]
       : []),
     { ok: failHazards === 0, text: failHazards ? `${failHazards} chất cấm hoặc vượt giới hạn` : 'Không có chất cấm', at: 'ed-formula' },
+    ...(areas.length && dosed.length
+      ? [{ ok: !legalBad.length, text: legalBad.length ? `${legalBad.length} nguyên liệu chưa đạt quy định ${areas.map((a) => a.name).join(', ')}` : `Trong giới hạn của ${areas.map((a) => a.name).join(', ')}`, at: 'ed-formula' }]
+      : []),
+    ...(broken.length ? [{ ok: false, warn: true, text: `${broken.length} nguyên liệu trái yêu cầu`, at: 'ed-formula' }] : []),
     { ok: stepCount > 0, text: stepCount ? `${stepCount} bước làm` : 'Chưa có bước làm', at: 'ed-steps' },
     ...(badClaims ? [{ ok: false, text: `${badClaims} lời quảng cáo không được dùng`, at: 'ed-use' }] : []),
   ]
@@ -255,7 +420,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
       // Enter trong ô nhập không lưu ngang giữa chừng
       onKeyDown={(e) => { if (e.key === 'Enter' && e.target instanceof HTMLInputElement) e.preventDefault() }}>
       <div className="editor-main">
-      <ol className="editor-steps no-print" aria-label="Các bước đăng công thức">
+      <ol className="editor-steps no-print" aria-label="Các bước tạo công thức">
         {STEPS.map((t, i) => (
           <li key={t}>
             <button type="button" className={step === i ? 'active' : undefined} aria-current={step === i ? 'step' : undefined} onClick={() => goTo(i)}>{i + 1}. {t}</button>
@@ -264,30 +429,31 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
       </ol>
 
       <div className={`editor-step${step === 0 ? '' : ' off'}`} data-step={0}>
-        <fieldset id="ed-info">
-          <legend>Sản phẩm</legend>
-          <label className="wide">Tên công thức *<input required minLength={3} value={s.title_vi} onChange={(e) => set('title_vi', e.target.value)} /></label>
-          <label>Nhóm
-            <select value={s.category} onChange={(e) => set('category', e.target.value)}>
-              {Object.entries(CATEGORY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-            </select>
-          </label>
-          <label>Loại sản phẩm
-            <select value={s.product_type} onChange={(e) => set('product_type', e.target.value)}>
-              {Object.entries(PRODUCT_TYPE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-            </select>
-          </label>
-          <label>Mẻ mặc định (g)<input type="number" min={1} step="any" value={s.default_batch_g} onChange={(e) => set('default_batch_g', e.target.value)} /></label>
-          <label className="check wide">
-            <input type="checkbox" checked={s.contains_water} onChange={(e) => set('contains_water', e.target.checked)} />
-            Chứa nước (bắt buộc có chất bảo quản phổ rộng và pH mục tiêu)
-          </label>
-        </fieldset>
+        <BriefStep s={s} set={set} toggle={toggle} setDesign={setDesign} />
+      </div>
+
+      <div className={`editor-step${step === FORMULA_STEP ? '' : ' off'}`} data-step={FORMULA_STEP}>
         <fieldset id="ed-formula">
           <legend>Thành phần</legend>
           <p className="muted small wide">
-            Ghi theo phần trăm khối lượng. Với nước, đánh dấu “vừa đủ” để bù phần còn lại. Tên chưa có trong thư viện vẫn lưu được.
+            Chọn nguyên liệu, trang tự xếp vào đúng pha và gợi ý tỷ lệ. Nước “vừa đủ” tự bù cho đủ 100%.
           </p>
+          <div className="quick-add wide">
+            <div className="quick-pick">
+              <IngredientPick options={picks} value="" name="" placeholder="Gõ tên hoặc INCI để thêm" label="Thêm nguyên liệu" onPick={(id) => { if (id) quickAdd(id) }}
+                status="Không tìm thấy. Dùng nút Thêm nhiều nguyên liệu bên dưới để tự nhập tên." />
+              <button type="button" className="btn secondary pill small" onClick={() => compare({ fn: roles[0]?.fn ?? 'humectant' })}><Icon name="compare_arrows" /> Chọn theo chức năng</button>
+            </div>
+            {!usedSet.has(WATER) && <button type="button" className="chip" onClick={() => quickAdd(WATER)}>+ Nước cất (vừa đủ)</button>}
+            {roles.map((x) => (
+              <button key={x.fn} type="button" className="chip" title={x.why} onClick={() => compare({ fn: x.fn })}>+ {fnLabel(x.fn)}: {x.why}</button>
+            ))}
+          </div>
+          {target && (
+            <ComparePanel key={target.row ? `r${target.row.ing.id}` : 'moi'} target={target} onTarget={setTarget} find={find} conflict={conflict} ready={!!data} failed={dataFailed}
+              onPick={pickCandidate} onClose={() => setTarget(null)} criteria={`Theo yêu cầu: ${criteria}`} />
+          )}
+          {lockedAreas.length > 0 && <p className="muted small wide m-0">Kiểm giới hạn của {lockedAreas.map(regionName).join(', ')} khi soạn dành cho gói Pro.</p>}
           <datalist id="ing-options">
             {ingredients.map((o) => <option key={o.id} value={o.label} />)}
           </datalist>
@@ -309,6 +475,8 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
                   {p.items.map((it, ii) => {
                     const ing = ingById.get(it.ingredient_id)
                     const typed = nameOf(it).trim()
+                    const lib = library.get(it.ingredient_id)
+                    const rule = lib?.max === 0 ? 'Chất bị cấm hoặc không nên dùng' : lib ? breaksRule(lib, s.design.avoid) : null
                     return (
                       <tr key={it.key}>
                         <td>
@@ -316,6 +484,15 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
                             onBlur={() => { if (ing && it.name !== ing.label) setItem(pi, ii, { name: ing.label }) }}
                             className="select-m ing-input" placeholder="Gõ tên nguyên liệu" aria-label="Tên nguyên liệu" maxLength={120} autoComplete="off" />
                           {ing?.typical && <div className="muted small">Thường dùng {ing.typical}</div>}
+                          {lib && (
+                            <div className="row-tools">
+                              <LegalChip {...legalOf(lib.id)} />
+                              {rule && <span className="verdict warn">{rule}</span>}
+                              {lib.id !== WATER && lib.functions.length > 0 && (
+                                <button type="button" className="link-btn small" onClick={() => compare({ fn: lib.functions[0], row: { pi, ii, ing: lib, pct: parseFloat(it.percentage) || 0, skin: skinFit(lib, s.skin_types), price: prices.get(lib.id) ?? null } })}>So sánh, thay thế</button>
+                              )}
+                            </div>
+                          )}
                           {typed && (!ing || ing.custom) && (
                             <div className="small warn-text">{typed.length < 2 ? 'Tên quá ngắn' : 'Chưa khớp thư viện: chọn trong gợi ý, hoặc giữ tên này làm nguyên liệu tự nhập'}</div>
                           )}
@@ -379,7 +556,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
         </fieldset>
       </div>
 
-      <div className={`editor-step${step === 1 ? '' : ' off'}`} data-step={1}>
+      <div className={`editor-step${step === 2 ? '' : ' off'}`} data-step={2}>
         <fieldset id="ed-steps">
           <legend>Cách làm</legend>
           <div className="suggest-bar wide">
@@ -421,6 +598,10 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
             </details>
           )}
         </fieldset>
+        <label className="check water-check">
+          <input type="checkbox" checked={s.contains_water} onChange={(e) => set('contains_water', e.target.checked)} />
+          Sản phẩm chứa nước (cần chất bảo quản phổ rộng và pH mục tiêu)
+        </label>
         {(s.contains_water || s.ph_min !== '' || s.ph_max !== '') && (
           <fieldset id="ed-ph">
             <legend>pH mục tiêu</legend>
@@ -440,7 +621,14 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
         </details>
       </div>
 
-      <div className={`editor-step${step === 2 ? '' : ' off'}`} data-step={2}>
+      <div className={`editor-step${step === COST_STEP ? '' : ' off'}`} data-step={COST_STEP}>
+        {step === COST_STEP && (
+          <CostStep items={costItems} unmatched={allItems.length - costItems.length} offers={offers} onOffer={addOffer} target={s.design.target_100g}
+            kit={s.design.kit} setKit={setKit} savings={savings} onSwap={(x) => swap(x.from.id, x.to)} />
+        )}
+      </div>
+
+      <div className={`editor-step${step === 4 ? '' : ' off'}`} data-step={4}>
         <fieldset id="ed-about">
           <legend>Giới thiệu</legend>
           <label className="wide">Mô tả<textarea value={s.description_vi} onChange={(e) => set('description_vi', e.target.value)} /></label>
@@ -506,34 +694,15 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
             </label>
           </fieldset>
         </details>
-        <details className="card editor-more" id="ed-more">
-          <summary>Loại da và nhãn phân loại <span className="muted small">{`đã chọn ${s.skin_types.length + s.tag_ids.filter((t) => !AUTO_TAGS.includes(t)).length}`}</span></summary>
+        <details className="card editor-more" id="ed-tags">
+          <summary>Nhãn phân loại <span className="muted small">{`đã chọn ${s.tag_ids.filter((t) => !AUTO_TAGS.includes(t)).length}`}</span></summary>
           <fieldset>
-            <div className="checks wide">
-              {Object.entries(SKIN).map(([k, v]) => (
-                <label key={k} className="check"><input type="checkbox" checked={s.skin_types.includes(k)} onChange={() => toggle('skin_types', k)} />{v}</label>
-              ))}
-            </div>
             <div className="checks wide">
               {tags.filter((t) => !AUTO_TAGS.includes(t.id)).map((t) => (
                 <label key={t.id} className="check"><input type="checkbox" checked={s.tag_ids.includes(t.id)} onChange={() => toggle('tag_ids', t.id)} />{t.label}</label>
               ))}
             </div>
             <p className="muted small wide">Các tag thuần chay, không hạt cây, không hương liệu được gắn tự động. Nhãn INCI cũng được tự sinh khi lưu.</p>
-          </fieldset>
-        </details>
-        <details className="card editor-more" id="ed-law">
-          <summary>Khu vực pháp lý <span className="muted small">{s.target_regions.length ? `đã chọn ${s.target_regions.length}` : 'chưa chọn'}</span></summary>
-          <fieldset>
-            <p className="muted small wide">
-              Chọn khu vực bạn muốn công thức tuân thủ. Người xem sẽ thấy khung pháp lý áp dụng của các khu vực này; thành viên Pro xem được
-              kết luận đạt hay không theo giới hạn thành phần của từng khu vực.
-            </p>
-            <div className="checks wide">
-              {REGIONS.map((g) => (
-                <label key={g.code} className="check"><input type="checkbox" checked={s.target_regions.includes(g.code)} onChange={() => toggle('target_regions', g.code)} />{g.name}</label>
-              ))}
-            </div>
           </fieldset>
         </details>
         <details className="card editor-more" id="ed-other">

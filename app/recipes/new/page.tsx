@@ -10,11 +10,11 @@ import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfile
 import RecipeEditor from '@/components/RecipeEditor'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Đăng công thức' }
+export const metadata = { title: 'Tạo công thức' }
 
 export default async function NewRecipePage({ searchParams }: { searchParams: Promise<{ hs?: string; lab?: string; pt?: string; ph?: string }> }) {
   const { hs, lab, pt, ph } = await searchParams
-  const { supabase, user } = await getViewer()
+  const { supabase, user, isPremium } = await getViewer()
   if (!user) {
     const q = new URLSearchParams(Object.entries({ hs, lab, pt, ph }).filter((e): e is [string, string] => !!e[1])).toString()
     redirect(`/login?next=${encodeURIComponent(q ? `/recipes/new?${q}` : '/recipes/new')}`)
@@ -35,9 +35,9 @@ export default async function NewRecipePage({ searchParams }: { searchParams: Pr
   return (
     <>
       <header className="page-head">
-        <h1>Đăng công thức mới</h1>
+        <h1>Tạo công thức</h1>
         <p className="lead">
-          Chỉ cần tên và thành phần là lưu được bản nháp. Bản nháp chỉ bạn và điều hành viên thấy cho tới khi được duyệt.
+          Đặt yêu cầu, chọn nguyên liệu, xem giá vốn rồi dựng bộ kit. Bản nháp chỉ bạn và điều hành viên thấy cho tới khi được duyệt.
         </p>
       </header>
       {fromLab ? (
@@ -56,6 +56,7 @@ export default async function NewRecipePage({ searchParams }: { searchParams: Pr
       <RecipeEditor
         initial={fromLab ? labToEditor(labRows, labIngs, pt === 'rinse_off' ? 'rinse_off' : 'leave_on', phNum) : fromSkin ? skeletonToEditor(profile) : emptyRecipe()}
         {...options}
+        isPro={isPremium}
       />
       <p className="muted small">
         Khi bấm “Gửi duyệt”, hệ thống kiểm tra đầy đủ cả giới hạn pháp lý EU/ASEAN. Bằng việc đăng, bạn đồng ý chia sẻ công thức theo giấy

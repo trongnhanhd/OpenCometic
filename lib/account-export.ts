@@ -27,6 +27,8 @@ export const EXPORT_SOURCES: ExportSource[] = [
   { key: 'my_pantry', table: 'my_pantry', owner: 'user_id', label: 'Tủ nguyên liệu' },
   { key: 'my_ingredient_sources', table: 'my_ingredient_sources', owner: 'user_id', label: 'Nguồn nguyên liệu riêng' },
   { key: 'my_ingredient_prices', table: 'my_ingredient_prices', owner: 'user_id', label: 'Giá của tôi' },
+  { key: 'my_supplier_quotes', table: 'my_supplier_quotes', owner: 'user_id', label: 'Báo giá nguyên liệu theo nơi mua' },
+  { key: 'recipe_designs', table: 'recipe_designs', owner: 'user_id', label: 'Giá vốn và kế hoạch bộ kit' },
   { key: 'user_equipment', table: 'user_equipment', owner: 'user_id', label: 'Bộ dụng cụ' },
   { key: 'user_custom_equipment', table: 'user_custom_equipment', owner: 'user_id', label: 'Dụng cụ tự thêm' },
   { key: 'ingredient_watches', table: 'ingredient_watches', owner: 'user_id', label: 'Theo dõi nguyên liệu' },

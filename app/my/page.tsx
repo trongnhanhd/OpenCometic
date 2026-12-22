@@ -87,7 +87,7 @@ export default async function MyRecipes() {
     <>
       <div className="section-head">
         <h2>Công thức của tôi</h2>
-        <Link className="btn pill" href="/recipes/new"><Icon name="add_circle" /> Đăng công thức mới</Link>
+        <Link className="btn pill" href="/recipes/new"><Icon name="add_circle" /> Tạo công thức</Link>
       </div>
       {statuses.length > 0 && <p className="small muted">{statuses.map((st) => `${count(st)} ${label(RECIPE_STATUS, st).toLowerCase()}`).join(' · ')}</p>}
       {recipes.length === 0 ? (

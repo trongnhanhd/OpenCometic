@@ -1,3 +1,5 @@
+import { readDesign, type DesignPlan } from './design-plan'
+
 export type EditorItem = {
   key: string
   /** Mã nguyên liệu trong thư viện; rỗng nếu tên gõ vào chưa khớp (sẽ thành nguyên liệu tự nhập khi lưu) */
@@ -39,6 +41,8 @@ export type EditorState = {
   equipment_ids: string[]
   steps: string[]
   phases: EditorPhase[]
+  /** yêu cầu thiết kế, giá vốn và bộ kit: riêng của người soạn, không thuộc phần công khai */
+  design: DesignPlan
 }
 export type Option = { id: string; label: string; hint?: string }
 
@@ -82,23 +86,25 @@ export const emptyRecipe = (): EditorState => ({
   target_users_vi: '',
   contraindications_vi: '',
   change_note: '',
-  target_regions: [],
+  target_regions: ['VN'],
   skin_types: [],
   tag_ids: [],
   equipment_ids: [],
   steps: [''],
   phases: [emptyPhase('Pha A')],
+  design: readDesign(null),
 })
 
 export const phaseCode = (i: number) => String.fromCharCode(65 + i)
 
 /** Chuyển trạng thái form thành payload cho hàm SQL save_recipe */
 export function toPayload(s: EditorState) {
-  const { phases, steps, benefits_vi, usage_vi, target_users_vi, contraindications_vi, change_note, target_regions, label_claim_vi, ...rest } = s
+  const { phases, steps, benefits_vi, usage_vi, target_users_vi, contraindications_vi, change_note, target_regions, label_claim_vi, design, ...rest } = s
   return {
     ...rest,
     label_claim_vi,
     change_note,
+    design,
     details: { benefits_vi, usage_vi, target_users_vi, contraindications_vi },
     target_regions,
     tag_ids: s.tag_ids.filter((t) => !AUTO_TAGS.includes(t)),

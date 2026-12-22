@@ -33,7 +33,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     items: [
       { key: 'library', href: '/', label: 'Thư viện công thức mở', desc: 'Tìm, lọc theo loại da; xếp hạng công thức và nguyên liệu', access: 'open' },
       { key: 'top', href: '/#xep-hang', label: 'Xếp hạng', desc: 'Công thức theo điểm ★, nguyên liệu dùng nhiều nhất', access: 'open' },
-      { key: 'new', href: '/recipes/new', label: 'Đăng công thức', desc: 'Chỉ cần nhập thành phần: chia pha, cách làm gợi ý, kiểm tra an toàn tự động, gửi duyệt', access: 'member' },
+      { key: 'new', href: '/recipes/new', label: 'Tạo công thức', desc: 'So sánh nguyên liệu cùng chức năng, kiểm giới hạn pháp lý, tính giá vốn, chọn nơi mua và dựng bộ kit', access: 'member' },
       { key: 'decode', href: '/giai-ma-nhan', label: 'Phân tích thành phần mỹ phẩm', desc: 'Ước lượng tỷ lệ từ nhãn, chất cấm, kiểm tra lời quảng cáo', access: 'member', free: '5 nhãn mỗi tháng', premium: 'Không giới hạn, thêm giới hạn từng chất theo 6 khu vực' },
       { key: 'saved', href: '/my/collections', label: 'Bộ sưu tập và yêu thích', desc: 'Lưu công thức, gom thành bộ sưu tập chia sẻ được', access: 'member' },
       { key: 'premium_recipes', href: '/?tab=pro', label: 'Công thức Pro', desc: 'Công thức ý tưởng cho khí hậu Việt Nam, theo loại sản phẩm', access: 'premium', free: 'Xem tên và tóm tắt', premium: 'Xem đủ % từng pha, pH, cách làm, bản in' },
@@ -143,7 +143,7 @@ const MENU: MenuGroup[] = [
     entries: [
       { key: 'library', label: 'Tìm công thức', desc: 'Lọc theo nhóm, loại da, độ khó' },
       { key: 'premium_recipes' },
-      { key: 'new', desc: 'Nhập thành phần, trang gợi ý cách làm và kiểm tra an toàn' },
+      { key: 'new', desc: 'Chọn nguyên liệu theo yêu cầu, tính giá vốn và dựng bộ kit' },
       { key: 'kits', needs: 'kits' },
     ],
   },

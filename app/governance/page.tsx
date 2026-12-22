@@ -49,7 +49,7 @@ export default async function GovernancePage({ searchParams }: { searchParams: P
 
         <h2 id="vai-tro">Vai trò</h2>
         <ul>
-          <li><strong>Thành viên</strong>: đăng công thức, bình luận, đánh giá, báo cáo vi phạm, đề xuất nguyên liệu và bỏ phiếu đề cử.</li>
+          <li><strong>Thành viên</strong>: tạo công thức, bình luận, đánh giá, báo cáo vi phạm, đề xuất nguyên liệu và bỏ phiếu đề cử.</li>
           <li><strong>Điều hành viên</strong>: duyệt công thức, cảnh báo an toàn, nguyên liệu, ảnh; ẩn nội dung vi phạm và xử lý báo cáo. Mỗi quyết định ẩn hoặc trả về đều phải ghi lý do.</li>
           <li><strong>Quản trị viên</strong>: như điều hành viên, thêm việc cấp vai trò, danh hiệu chuyên gia, xét kháng nghị và quyết định đề cử.</li>
           <li><strong>Chuyên gia</strong>: danh hiệu do quản trị viên cấp cho người có chuyên môn, được thẩm định công thức. Không kèm quyền kiểm duyệt.</li>

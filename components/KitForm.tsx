@@ -2,7 +2,7 @@ import type { Province } from '@/lib/sharing'
 import { PAY_METHOD, type Kit } from '@/lib/kits'
 
 /** Biểu mẫu đăng / sửa bộ kit. ingredients: nguyên liệu trong công thức để người bán đánh dấu phần không kèm. */
-export default function KitForm({ action, provinces, ingredients, area, defaultBatch, hidden, kit, submit }: {
+export default function KitForm({ action, provinces, ingredients, area, defaultBatch, hidden, kit, preset, submit }: {
   action: (f: FormData) => Promise<void>
   provinces: Province[]
   ingredients: { id: string; name_vi: string; inci_name: string }[]
@@ -10,16 +10,18 @@ export default function KitForm({ action, provinces, ingredients, area, defaultB
   defaultBatch: number
   hidden: Record<string, string>
   kit?: Kit
+  /** điền sẵn từ kế hoạch bộ kit lúc tạo công thức */
+  preset?: { title: string; batch_g: number; price_vnd: number | null; excluded_ids: string[]; includes_packaging: boolean }
   submit: string
 }) {
-  const excluded = new Set(kit?.excluded_ids ?? [])
+  const excluded = new Set(kit?.excluded_ids ?? preset?.excluded_ids ?? [])
   return (
     <form action={action} className="stack">
       {Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
-      <label className="field"><span>Tên bộ kit</span><input name="title" required minLength={3} maxLength={120} defaultValue={kit?.title ?? ''} placeholder="VD: Bộ kit serum 30 ml cân sẵn, kèm chai giọt" /></label>
+      <label className="field"><span>Tên bộ kit</span><input name="title" required minLength={3} maxLength={120} defaultValue={kit?.title ?? preset?.title ?? ''} placeholder="VD: Bộ kit serum 30 ml cân sẵn, kèm chai giọt" /></label>
       <div className="form-row">
-        <label className="field"><span>Làm được (g thành phẩm)</span><input name="batch_g" inputMode="decimal" required defaultValue={kit ? String(kit.batch_g) : String(defaultBatch)} /></label>
-        <label className="field"><span>Giá một bộ (đồng)</span><input name="price_vnd" inputMode="numeric" required defaultValue={kit ? String(kit.price_vnd) : ''} placeholder="0 nếu tặng" /></label>
+        <label className="field"><span>Làm được (g thành phẩm)</span><input name="batch_g" inputMode="decimal" required defaultValue={kit ? String(kit.batch_g) : String(preset?.batch_g ?? defaultBatch)} /></label>
+        <label className="field"><span>Giá một bộ (đồng)</span><input name="price_vnd" inputMode="numeric" required defaultValue={kit ? String(kit.price_vnd) : preset?.price_vnd ? String(preset.price_vnd) : ''} placeholder="0 nếu tặng" /></label>
       </div>
       {ingredients.length > 0 && (
         <fieldset>
@@ -36,7 +38,7 @@ export default function KitForm({ action, provinces, ingredients, area, defaultB
       )}
       <div className="stack">
         <label className="check-line small"><input type="checkbox" name="includes_equipment" defaultChecked={kit?.includes_equipment ?? false} /> <span>Kèm dụng cụ (cốc, que khuấy, giấy pH…)</span></label>
-        <label className="check-line small"><input type="checkbox" name="includes_packaging" defaultChecked={kit?.includes_packaging ?? false} /> <span>Kèm chai lọ đựng thành phẩm</span></label>
+        <label className="check-line small"><input type="checkbox" name="includes_packaging" defaultChecked={kit?.includes_packaging ?? preset?.includes_packaging ?? false} /> <span>Kèm chai lọ đựng thành phẩm</span></label>
       </div>
       <div className="form-row">
         <label className="field">
