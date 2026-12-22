@@ -42,7 +42,7 @@ export type Task = {
 export type Stop = { key: StopKey; done: boolean; now: boolean; /** số việc bắt buộc còn lại */ left: number; /** đang chờ (người duyệt, ngày kiểm tra), không chặn chặng sau: chữ hiện dưới tên chặng */ wait?: string; href?: string }
 /** Một ngày hẹn sắp tới: kiểm tra mẻ hoặc bổ sung mục hồ sơ */
 export type Appointment = { day: string; text: string; href: string }
-export type Journey = { /** lịch hẹn sắp tới, gần trước */ dates?: Appointment[]; stops: Stop[]; /** đã đi hết: hồ sơ sẵn sàng */ finished?: boolean; task: Task; alt?: { text: string; href: string } }
+export type Journey = { /** hồ sơ đang dùng của công thức */ dossier?: { id: string; status: string }; /** lịch hẹn sắp tới, gần trước */ dates?: Appointment[]; stops: Stop[]; /** đã đi hết: hồ sơ sẵn sàng */ finished?: boolean; task: Task; alt?: { text: string; href: string } }
 
 export type EditorState = {
   step: number
@@ -256,6 +256,7 @@ export function savedJourney(r: SavedState, today = new Date()): Journey | null 
     task,
     alt,
     finished,
+    dossier: r.dossier ? { id: r.dossier.id, status: r.dossier.status } : undefined,
     dates,
     stops: STOPS.map((s, i) => {
       const l = later[s.key]

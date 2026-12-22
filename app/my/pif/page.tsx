@@ -87,7 +87,7 @@ export default async function PifListPage({ searchParams }: { searchParams: Prom
             <p className="status-card"><Icon name="lock" /><span>{preview.scope ?? 'Không đọc được công thức này.'}</span></p>
           ) : (
             <>
-              <TrialStep slug={preview.recipe.slug} makes={preview.makes} linkedId={preview.dossier?.stability_make_id} linkHref={preview.dossier && isPremium ? `/my/pif/${preview.dossier.id}#on-dinh` : undefined} />
+              <TrialStep slug={preview.recipe.slug} makes={preview.makes} linkedId={preview.dossier?.stability_make_id} save={isPremium ? { id: preview.dossier?.id, recipeId: preview.recipe.id } : undefined} />
               <PifProgress rules={preview.rules} />
               <p className="small muted">
                 {preview.dossier

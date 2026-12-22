@@ -245,6 +245,34 @@ export async function deleteTest(form: FormData) {
   await done(id, 'ok', 'Đã xoá phiếu.', '#the-3')
 }
 
+/** Nút Lưu hồ sơ: chưa có hồ sơ thì lập, gắn bộ mẫu của mẻ, rồi về Công thức của tôi (công thức của người khác thì về danh sách hồ sơ) */
+export async function saveDossier(form: FormData) {
+  const slug = str(form, 'slug', 200)
+  const recipeId = str(form, 'recipe_id', 60)
+  const makeId = Number(str(form, 'make_id', 20))
+  const back = `/my/pif?recipe=${encodeURIComponent(slug)}`
+  const { supabase, uid } = await auth(back)
+  const fail = async (msg: string): Promise<never> => {
+    await setFlash('err', msg)
+    redirect(back)
+  }
+  let id = str(form, 'id', 40)
+  if (!UUID.test(id)) {
+    const { data, error } = await supabase.rpc('create_pif_dossier', { p_recipe_id: recipeId })
+    if (error) await fail(error.message)
+    id = data as string
+  }
+  if (Number.isInteger(makeId) && makeId > 0) {
+    const { data, error } = await supabase.from('pif_dossiers').update({ stability_make_id: makeId }).eq('id', id).select('id')
+    if (error || !data?.length) await fail(error?.message ?? 'Cần gói Pro để lưu hồ sơ.')
+  }
+  await pruneReminders(id)
+  const { data: r } = await supabase.from('recipes').select('author_id').eq('id', recipeId).maybeSingle()
+  await setFlash('ok', 'Đã lưu hồ sơ. Bấm “Mở hồ sơ” ở công thức để bổ sung tiếp bất cứ lúc nào.')
+  revalidatePath('/my', 'layout')
+  redirect(r?.author_id === uid ? '/my#cong-thuc-cua-toi' : '/my/pif')
+}
+
 /** Thẻ III: gắn mẻ có bộ mẫu thử nhanh */
 export async function linkStability(form: FormData) {
   const id = dossierId(form)

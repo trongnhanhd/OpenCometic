@@ -107,7 +107,7 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
       <div className="pif-flash"><Flash /></div>
       {!canEdit && <p className="status-card"><Icon name="lock" /><span>Gói Pro đã hết hạn: hồ sơ chỉ xem. <Link href="/nang-cap#goi">Gia hạn Pro</Link> để sửa và tải tệp.</span></p>}
 
-      {d.recipe_id && <TrialStep slug={r.slug} makes={allMakes} linkedId={d.stability_make_id} linkHref={canEdit ? '#on-dinh' : undefined} />}
+      {d.recipe_id && <TrialStep slug={r.slug} makes={allMakes} linkedId={d.stability_make_id} save={canEdit ? { id: d.id, recipeId: d.recipe_id } : undefined} />}
 
       <section className="card pif-card" id="san-sang">
         <h2>Kiểm tra mức sẵn sàng</h2>

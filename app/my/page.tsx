@@ -90,7 +90,7 @@ export default async function MyRecipes() {
   const recipesTab = (
     <>
       <div className="section-head">
-        <h2>Công thức của tôi</h2>
+        <h2 id="cong-thuc-cua-toi">Công thức của tôi</h2>
         <Link className="btn pill" href="/recipes/new"><Icon name="add_circle" /> Tạo công thức</Link>
       </div>
       {statuses.length > 0 && <p className="small muted">{statuses.map((st) => `${count(st)} ${label(RECIPE_STATUS, st).toLowerCase()}`).join(' · ')}</p>}
@@ -111,6 +111,11 @@ export default async function MyRecipes() {
                     <Link className="row-title" href={`/recipes/${r.slug}`}>{r.title_vi}</Link>
                     {notes.has(r.id) && <div className="row-sub">Ghi chú duyệt: {notes.get(r.id)}</div>}
                     {journeys.get(r.id)?.task.href && <div className="small">Tiếp theo: <Link href={journeys.get(r.id)!.task.href!}>{journeys.get(r.id)!.task.text}</Link></div>}
+                    {journeys.get(r.id)?.dossier && (
+                      <div className="small">
+                        Hồ sơ {journeys.get(r.id)!.dossier!.status === 'ready' ? 'sẵn sàng' : 'đã lưu, bản nháp'}: <Link href={`/my/pif/${journeys.get(r.id)!.dossier!.id}#san-sang`}>Mở hồ sơ</Link>
+                      </div>
+                    )}
                   </td>
                   <td><span className={`chip ${STATUS_CHIP[r.status] ?? ''}`}>{label(RECIPE_STATUS, r.status)}</span></td>
                   <td className="num">v{r.version}</td>
@@ -215,7 +220,7 @@ export default async function MyRecipes() {
       <header className="page-head">
         <h1>Xin chào, {me?.display_name ?? 'bạn'}</h1>
       </header>
-      <Flash />
+      <div className="pif-flash"><Flash /></div>
       {(rejected.length > 0 || needsChanges > 0) && (
         <p className="notice">
           Bạn có {rejected.length > 0 && <>{rejected.length} công thức bị trả về</>}
