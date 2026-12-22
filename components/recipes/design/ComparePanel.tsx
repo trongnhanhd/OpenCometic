@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Icon from '@/components/Icon'
 import { ING_FUNCTION, doseRange, fnLabel } from '@/lib/ingredients'
 import { formatVnd } from '@/lib/labels'
@@ -8,6 +8,7 @@ import { functionIcon } from '@/lib/tile-icons'
 import type { Candidate, DesignIng, LegalHit, SortBy } from '@/lib/design'
 
 export type Target = { fn: string; /** dòng đang muốn thay */ row?: { pi: number; ii: number; ing: DesignIng; pct: number; skin: number | null; price: number | null } }
+/** số nguyên liệu mỗi lần hiện, làm tròn lên cho đủ hàng */
 const PAGE = 20
 const vn = (n: number) => String(Math.round(n * 1000) / 1000).replace('.', ',')
 
@@ -51,7 +52,24 @@ export default function ComparePanel({ target, onTarget, find, conflict, ready, 
   const [sort, setSort] = useState<SortBy>('fit')
   const [shown, setShown] = useState(PAGE)
   const row = target.row
+  // Đếm số ô một hàng để hàng cuối luôn đủ ô khi còn nguyên liệu để hiện
+  const listRef = useRef<HTMLUListElement>(null)
+  const [cols, setCols] = useState(1)
+  useEffect(() => {
+    const el = listRef.current
+    if (!el) return
+    const measure = () => {
+      const items = [...el.children] as HTMLElement[]
+      setCols(Math.max(1, items.filter((x) => x.offsetTop === items[0].offsetTop).length))
+    }
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
   const list = ready ? find(target, sort) : []
+  const used = row ? 1 : 0
+  const fit = Math.ceil((shown + used) / cols) * cols - used
+  const visible = list.slice(0, fit)
   const fns = row ? row.ing.functions : Object.keys(ING_FUNCTION)
   return (
     <section className="compare-panel wide" id="so-sanh" aria-label="So sánh nguyên liệu cùng chức năng">
@@ -76,15 +94,17 @@ export default function ComparePanel({ target, onTarget, find, conflict, ready, 
       {failed && <p className="error small" role="alert">Chưa tải được dữ liệu so sánh. Tải lại trang để thử lại, phần đang soạn hãy lưu nháp trước.</p>}
       {!ready && !failed && <p className="muted small">Đang tải dữ liệu nguyên liệu…</p>}
       {ready && !list.length && <p className="muted small">Không còn nguyên liệu nào hợp yêu cầu. Thử bỏ bớt điều kiện ở bước Yêu cầu.</p>}
-      <ul className="cand-list">
+      <ul className="cand-list" ref={listRef}>
         {row && (
           <li className="cand current">
-            <div className="cand-name"><strong>{row.ing.name}</strong><span className="muted tiny mono">{row.ing.inci}</span></div>
+            <div className="cand-top">
+              <div className="cand-name"><strong>{row.ing.name}</strong><span className="muted tiny mono">{row.ing.inci}</span></div>
+              <span className="chip mint" title="Đang dùng"><Icon name="check_circle" label="Đang dùng" /></span>
+            </div>
             <Facts ing={row.ing} pct={row.pct} skin={row.skin} price={row.price} />
-            <div className="chips"><span className="chip">Đang dùng</span></div>
           </li>
         )}
-        {list.slice(0, shown).map((c) => {
+        {visible.map((c) => {
           const warn = conflict(c, target)
           return (
             <li key={c.ing.id} className="cand">
@@ -103,7 +123,7 @@ export default function ComparePanel({ target, onTarget, find, conflict, ready, 
           )
         })}
       </ul>
-      {list.length > shown && <button type="button" className="add-row" onClick={() => setShown(shown + PAGE)}>Xem thêm ({list.length - shown})</button>}
+      {list.length > fit && <button type="button" className="add-row" onClick={() => setShown(fit + PAGE)}>Xem thêm ({list.length - fit})</button>}
     </section>
   )
 }
