@@ -4,6 +4,7 @@
  */
 import { DEFAULT_KIT, kitCost, kitNeeds, planPurchase, readKitPlan, type Offer } from '../lib/costing.ts'
 import { checkLegal, findCandidates, findSavings, indexLimits, legalMax, legalState, missingRoles, startPct, type Brief, type DesignIng, type LegalArea, type LegalLimit } from '../lib/design.ts'
+import { autoRole, nextRole } from '../lib/ingredients.ts'
 
 let failed = 0
 const eq = (got: unknown, want: unknown, msg: string) => {
@@ -31,6 +32,16 @@ eq(legalState(checkLegal(pres('ing_sodium_benzoate'), 0.6, 'leave_on', [EU], lim
 eq(legalState(checkLegal(pres('ing_sodium_benzoate'), 0.6, 'rinse_off', [EU], limits)), 'ok', 'cùng mức đó đạt với sản phẩm rửa trôi')
 eq(checkLegal(pres('ing_la'), 0.5, 'leave_on', [VN, US], limits).map((h) => h.status), ['not_listed', 'no_limit'], 'chất bảo quản không có trong danh mục')
 eq(checkLegal({ id: 'ing_glycerin', functions: ['humectant'] }, 5, 'leave_on', [VN], limits), [], 'chất không bị giới hạn thì không báo gì')
+
+console.log('Vai trò tự điền')
+eq(autoRole(['humectant']), 'Giữ ẩm', 'một chức năng')
+eq(autoRole(['emollient', 'thickener', 'wax']), 'Làm mềm, tạo đặc', 'tối đa hai chức năng')
+eq(autoRole(['emollient', 'thickener'], 'thickener'), 'Tạo đặc, làm mềm', 'chức năng đã chọn đứng trước')
+eq(autoRole([]), '', 'nguyên liệu tự nhập để trống')
+eq(nextRole('', [], ['solvent']), 'Dung môi', 'điền ô trống')
+eq(nextRole('Tạo đặc, làm mềm', ['emollient', 'thickener'], ['wax']), 'Sáp', 'đổi nguyên liệu thì vai trò đổi theo')
+eq(nextRole('Giữ ẩm', ['humectant'], []), '', 'tên không còn khớp thì bỏ vai trò đã điền')
+eq(nextRole('q.s. đến pH 5,0', ['ph_adjuster'], ['humectant']), 'q.s. đến pH 5,0', 'giữ ghi chú tự viết')
 
 console.log('So sánh nguyên liệu')
 const ing = (id: string, over: Partial<DesignIng> = {}): DesignIng => ({

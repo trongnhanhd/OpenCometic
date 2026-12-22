@@ -10,7 +10,7 @@ import {
   type Brief, type Candidate, type DesignData, type DesignIng, type ProductKind, type SortBy,
 } from '@/lib/design'
 import type { DesignPlan } from '@/lib/design-plan'
-import { fnLabel } from '@/lib/ingredients'
+import { autoRole, fnLabel, nextRole } from '@/lib/ingredients'
 import type { LabIngredient } from '@/lib/lab'
 import IngredientPick, { pickOptions } from './IngredientPick'
 import BriefStep from './recipes/design/BriefStep'
@@ -63,8 +63,14 @@ function balance(s: EditorState): EditorState {
   return { ...s, phases: s.phases.map((p) => ({ ...p, items: p.items.map((i) => (i === water[0] ? { ...i, percentage: String(rest) } : i)) })) }
 }
 
+/** Điền vai trò cho các dòng còn trống khi mở công thức */
+function fillRoles(s: EditorState, ingredients: Props['ingredients']): EditorState {
+  const fns = new Map(ingredients.map((i) => [i.id, i.functions ?? []]))
+  return { ...s, phases: s.phases.map((p) => ({ ...p, items: p.items.map((i) => (i.note.trim() ? i : { ...i, note: autoRole(fns.get(i.ingredient_id) ?? []) })) })) }
+}
+
 export default function RecipeEditor({ initial, ingredients, equipment, tags, claimRules = [], offers: initialOffers = [], owned = [], isPro = false }: Props) {
-  const [s, setS] = useState<EditorState>(initial)
+  const [s, setS] = useState<EditorState>(() => fillRoles(initial, ingredients))
   const [error, setError] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
   const [step, setStep] = useState(initial.id ? 1 : 0)
@@ -125,13 +131,22 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
   const ingById = useMemo(() => new Map(ingredients.map((i) => [i.id, i])), [ingredients])
   const match = useMemo(() => makeMatcher(ingredients), [ingredients])
   const nameOf = (it: EditorItem) => it.name ?? ingById.get(it.ingredient_id)?.label ?? ''
-  const typeName = (pi: number, ii: number, text: string) => setItem(pi, ii, { name: text, ingredient_id: match(text)?.id ?? '' })
+  const fnsOf = (id: string) => ingById.get(id)?.functions ?? []
+  /** Đổi nguyên liệu của một dòng, vai trò đổi theo */
+  const setIngredient = (pi: number, ii: number, id: string, patch: Partial<EditorItem>, fn?: string) => {
+    const it = s.phases[pi].items[ii]
+    setItem(pi, ii, { ...patch, ingredient_id: id, ...(id !== it.ingredient_id && { note: nextRole(it.note, fnsOf(it.ingredient_id), fnsOf(id), fn) }) })
+  }
+  const typeName = (pi: number, ii: number, text: string) => setIngredient(pi, ii, match(text)?.id ?? '', { name: text })
   const [bulk, setBulk] = useState<Record<string, string>>({})
   function addMany(pi: number) {
     const key = s.phases[pi].key
     const entries = splitNames(bulk[key] ?? '').slice(0, MAX_NAMES)
     if (!entries.length) return
-    const rows = entries.map((e) => ({ ...emptyItem(), name: e.name, ingredient_id: match(e.name)?.id ?? '', percentage: e.pct }))
+    const rows = entries.map((e) => {
+      const id = match(e.name)?.id ?? ''
+      return { ...emptyItem(), name: e.name, ingredient_id: id, percentage: e.pct, note: autoRole(fnsOf(id)) }
+    })
     setS((prev) => ({
       ...prev,
       phases: prev.phases.map((p, i) => {
@@ -204,9 +219,9 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
     findCandidates({ fn: t.fn, ings: libraryList, brief, limits, prices, owned: ownedSet, used: usedSet, replace: t.row ?? null, phase: t.fn === 'thickener' && (s.contains_water || usedSet.has(WATER)) ? 'water' : null, sort })
 
   /** Thêm nguyên liệu vào đúng pha; pha chưa có thì tạo mới */
-  function addIngredient(ing: DesignIng, pct: number) {
+  function addIngredient(ing: DesignIng, pct: number, fn?: string) {
     const isWater = ing.id === WATER
-    const row: EditorItem = { ...emptyItem(), ingredient_id: ing.id, name: ingById.get(ing.id)?.label ?? ing.name, percentage: isWater ? '' : String(pct), is_qs: isWater }
+    const row: EditorItem = { ...emptyItem(), ingredient_id: ing.id, name: ingById.get(ing.id)?.label ?? ing.name, percentage: isWater ? '' : String(pct), is_qs: isWater, note: autoRole(ing.functions, fn) }
     const want = PHASE_NAME[ing.phase ?? 'water'] ?? PHASE_NAME.water
     const group = (id: string) => PHASE_NAME[ingById.get(id)?.phase_hint ?? 'water'] ?? PHASE_NAME.water
     setS((prev) => {
@@ -224,9 +239,9 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
   }
   const pickCandidate = (c: Candidate, t: Target) => {
     if (t.row) {
-      setItem(t.row.pi, t.row.ii, { ingredient_id: c.ing.id, name: ingById.get(c.ing.id)?.label ?? c.ing.name, percentage: String(c.pct) })
+      setIngredient(t.row.pi, t.row.ii, c.ing.id, { name: ingById.get(c.ing.id)?.label ?? c.ing.name, percentage: String(c.pct) }, t.fn)
       setTarget(null)
-    } else addIngredient(c.ing, c.pct)
+    } else addIngredient(c.ing, c.pct, t.fn)
   }
   function quickAdd(id: string) {
     const ing = library.get(id)
@@ -237,7 +252,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
   const swap = (from: string, c: Candidate) =>
     setS((prev) => balance({
       ...prev,
-      phases: prev.phases.map((p) => ({ ...p, items: p.items.map((i) => (i.ingredient_id === from ? { ...i, ingredient_id: c.ing.id, name: ingById.get(c.ing.id)?.label ?? c.ing.name } : i)) })),
+      phases: prev.phases.map((p) => ({ ...p, items: p.items.map((i) => (i.ingredient_id === from ? { ...i, ingredient_id: c.ing.id, name: ingById.get(c.ing.id)?.label ?? c.ing.name, note: nextRole(i.note, fnsOf(from), c.ing.functions) } : i)) })),
     }))
   const dosed = [...sumOf].flatMap(([id, pct]) => { const ing = library.get(id); return ing ? [{ ing, pct }] : [] })
   const roles = missingRoles(dosed.map((d) => d.ing), s.contains_water, kind)
@@ -502,7 +517,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
                         </td>
                         <td><input type="checkbox" checked={it.is_qs} onChange={(e) => setItem(pi, ii, { is_qs: e.target.checked })} /></td>
                         <td><input type="checkbox" checked={it.is_optional} onChange={(e) => setItem(pi, ii, { is_optional: e.target.checked })} /></td>
-                        <td><input value={it.note} onChange={(e) => setItem(pi, ii, { note: e.target.value })} className="w-full" placeholder="Vai trò, ghi chú" aria-label="Vai trò, ghi chú" /></td>
+                        <td><input value={it.note} onChange={(e) => setItem(pi, ii, { note: e.target.value })} className="w-full" placeholder="Vai trò, ghi chú" aria-label="Vai trò, ghi chú" title={it.note || undefined} /></td>
                         <td>
                           <button type="button" className="icon-btn" aria-label="Xoá dòng"
                             onClick={() => setPhase(pi, { items: p.items.length > 1 ? p.items.filter((_, j) => j !== ii) : [emptyItem()] })}><Icon name="delete" /></button>

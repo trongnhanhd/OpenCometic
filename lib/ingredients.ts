@@ -39,6 +39,20 @@ export const PRODUCT_SCOPE: Record<string, string> = { all: 'Mọi sản phẩm'
 
 export const fnLabel = (f: string) => ING_FUNCTION[f] ?? f
 
+/** Vai trò tự điền cho một nguyên liệu trong công thức: tối đa hai chức năng, chức năng người dùng đã chọn đứng trước */
+export function autoRole(functions: string[], chosen?: string): string {
+  const known = functions.filter((f) => ING_FUNCTION[f])
+  const order = chosen && known.includes(chosen) ? [chosen, ...known.filter((f) => f !== chosen)] : known
+  return order.slice(0, 2).map((f, i) => (i ? ING_FUNCTION[f].charAt(0).toLowerCase() + ING_FUNCTION[f].slice(1) : ING_FUNCTION[f])).join(', ')
+}
+
+/** Vai trò sau khi đổi nguyên liệu: chỉ thay ô trống hoặc nội dung máy đã điền, giữ nguyên ghi chú người dùng tự viết */
+export function nextRole(note: string, before: string[], after: string[], chosen?: string): string {
+  const now = note.trim()
+  const mine = now !== '' && ![undefined, ...before].some((f) => autoRole(before, f) === now)
+  return mine ? note : autoRole(after, chosen)
+}
+
 export type LibraryIngredient = {
   id: string
   name_vi: string
