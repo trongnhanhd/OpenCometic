@@ -15,6 +15,7 @@ import type { LabIngredient } from '@/lib/lab'
 import { EDITOR_STOPS, editorJourney, STOPS, type Act } from '@/lib/journey'
 import JourneyBar from './journey/JourneyBar'
 import JourneyMap from './journey/JourneyMap'
+import OwnMap from './journey/OwnMap'
 import IngredientPick, { pickOptions } from './IngredientPick'
 import BriefStep from './recipes/design/BriefStep'
 import ComparePanel, { LegalChip, type Target } from './recipes/design/ComparePanel'
@@ -491,16 +492,6 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
       // Enter trong ô nhập không lưu ngang giữa chừng
       onKeyDown={(e) => { if (e.key === 'Enter' && e.target instanceof HTMLInputElement) e.preventDefault() }}>
       <div className="editor-main">
-      <ol className="editor-steps no-print" aria-label="Các bước tạo công thức">
-        {STEPS.map((t, i) => (
-          <li key={t}>
-            <button type="button" className={step === i ? 'active' : journey.stops[i].done ? 'done' : undefined} aria-current={step === i ? 'step' : undefined} onClick={() => goTo(i)}>
-              {i + 1}. {t}{journey.stops[i].done && <Icon name="check_circle" fill label="đã xong" />}
-            </button>
-          </li>
-        ))}
-      </ol>
-
       <div className={`editor-step${step === 0 ? '' : ' off'}`} data-step={0}>
         <BriefStep s={s} set={set} toggle={toggle} setDesign={setDesign} />
       </div>
@@ -837,7 +828,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
               {task.soft && <button type="button" className="link-btn small" onClick={skip}>Bỏ qua</button>}
             </div>
           </div>
-          <JourneyMap stops={journey.stops} onGo={goTo}>
+          <JourneyMap stops={journey.stops} onGo={goTo} onAct={act}>
             {shown.length > 0 && (
               <ul className="live-checks">
                 {shown.map((c) => (
@@ -861,6 +852,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
           <p className="small muted mb-0">Lưu bất cứ lúc nào. Sau khi lưu, bản đồ dẫn tiếp sang gửi duyệt và làm mẻ thử.</p>
         </div>
       </aside>
+      <OwnMap />
       <JourneyBar journey={journey} onAct={act} onGo={goTo} onSkip={skip} className="editor-only" />
     </form>
   )

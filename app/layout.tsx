@@ -14,6 +14,7 @@ import NavGroup from '@/components/NavGroup'
 import NavLink from '@/components/NavLink'
 import { LogoSvg } from '@/lib/brand-icon'
 import { menuGroups } from '@/lib/features'
+import SiteJourney from '@/components/journey/SiteJourney'
 import { loadMarketOpen } from '@/lib/market-open'
 
 export const metadata: Metadata = {
@@ -121,6 +122,12 @@ async function Nav() {
   )
 }
 
+/** Bản đồ tạo công thức ở mọi trang; trang nào có bản đồ riêng thì bản này tự ẩn */
+async function SiteMap() {
+  if (!SUPABASE_URL || !SUPABASE_KEY) return null
+  return <SiteJourney signedIn={!!(await getViewer()).user} />
+}
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="vi" suppressHydrationWarning className={`${playfair.variable} ${raleway.variable} ${redHatMono.variable}`}>
@@ -138,6 +145,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </header>
         <main className="container">{children}</main>
+        <SiteMap />
         {/* Chân trang không tải trước: mỗi lần tải lại trang sẽ thêm chục request, dễ chạm giới hạn tần suất */}
         <footer className="site">
           <div className="container">

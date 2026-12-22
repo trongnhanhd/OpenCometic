@@ -2,7 +2,7 @@
  * Kiểm thử bản đồ tạo công thức (lib/journey.ts):
  *   node scripts/check-journey.mts
  */
-import { editorJourney, nextDossierItem, savedJourney, STOPS, type EditorState, type SavedState } from '../lib/journey.ts'
+import { editorJourney, nextDossierItem, pickJourney, savedJourney, startJourney, STOPS, type EditorState, type SavedState } from '../lib/journey.ts'
 
 let failed = 0
 const eq = (got: unknown, want: unknown, msg: string) => {
@@ -79,6 +79,29 @@ eq(go({ status: 'published', makes: [old], dossier: { id: 'x', status: 'ready' }
 eq(go({ status: 'archived' }), null, 'bản cũ không có bản đồ')
 eq(go({})?.stops.filter((s) => s.now).length, 1, 'luôn đúng một chặng hiện tại')
 eq(go({})?.stops.length, STOPS.length, 'đủ chín chặng')
+
+console.log('Bấm từng chặng')
+const guides = (r: Partial<SavedState>) => go(r)!.stops.map((s) => s.guide)
+for (const status of ['draft', 'rejected', 'pending_review', 'published']) {
+  eq(guides({ status }).every((g) => g?.text && g.why && g.cta && g.href), true, `${status}: chặng nào cũng có việc và nút đi tới`)
+  eq(guides({ status, makes: [make], dossier: { id: 'x', status: 'draft' } }).every((g) => g?.cta && g.href), true, `${status}, đã có mẻ và hồ sơ: cũng vậy`)
+}
+eq(go({})!.stops[5].guide?.text, go({})!.task.text, 'chặng đang làm: đúng là việc tiếp theo')
+eq(guides({ status: 'published' })[7]?.href, '/recipes/gel/make', 'chưa có mẻ: theo dõi dẫn về làm mẻ')
+eq(guides({ status: 'draft' })[2]?.href, '/recipes/gel/edit#ed-steps', 'nháp: mở đúng bước trong trình soạn')
+eq(editorJourney(full).stops.slice(5).every((s) => s.guide?.act?.do === 'save'), true, 'trong trình soạn: chặng sau cần lưu trước')
+eq(startJourney().stops.every((s) => s.guide?.href === '/recipes/new'), true, 'chưa có công thức: chặng nào cũng mời tạo')
+
+console.log('Bản đồ ở mọi trang')
+const list = [{ id: 'a', slug: 'xong', status: 'published' }, { id: 'b', slug: 'de-dung', status: 'published' }, { id: 'c', slug: 'nhap', status: 'draft' }, { id: 'd', slug: 'cho', status: 'pending_review' }]
+const js = new Map([
+  ['a', go({ status: 'published', makes: [old], dossier: { id: 'x', status: 'ready' } })!], ['b', go({ status: 'published', makes: [old] })!],
+  ['c', go({})!], ['d', go({ status: 'pending_review' })!],
+])
+eq(pickJourney(list, js, '', '')?.slug, 'nhap', 'bỏ qua công thức đã xong hoặc chỉ để dùng')
+eq(pickJourney(list, js, '', 'cho')?.slug, 'cho', 'ưu tiên công thức làm gần nhất')
+eq(pickJourney(list, js, 'xong', 'cho')?.slug, 'xong', 'đang mở trang của công thức nào thì theo công thức đó')
+eq(pickJourney(list.slice(0, 2), js, '', 'xong'), null, 'không còn gì dở thì không nhắc')
 
 if (failed) { console.error(`\n${failed} kiểm tra không đạt`); process.exit(1) }
 console.log('\nĐạt tất cả')
