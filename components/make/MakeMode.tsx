@@ -81,8 +81,6 @@ export default function MakeMode(props: {
   owned: string[]
   recipeId: string
   canLog: boolean
-  /** công thức nháp của chính người làm: nơi gửi duyệt để sau đó ghi được mẻ */
-  reviewHref?: string | null
   phRange: [number, number] | null
   /** trang hồ sơ sản phẩm của công thức; null khi công thức này không lập được hồ sơ */
   pifHref: string | null
@@ -279,7 +277,6 @@ export default function MakeMode(props: {
               <div className="row">
                 {toPif && <Link className="btn" href={toPif}>Sang hồ sơ sản phẩm →</Link>}
                 <button type="button" className="btn secondary" onClick={() => go(0)}>Làm lại từ đầu</button>
-                {props.reviewHref && <Link className="btn" href={props.reviewHref}>Gửi duyệt để ghi mẻ</Link>}
                 <span className="small muted">Ghi lại mẻ mở khi công thức đã xuất bản và bạn đã đăng nhập.</span>
               </div>
             )}

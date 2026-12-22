@@ -38,7 +38,7 @@ export type Task = {
   act?: Act
   href?: string
 }
-export type Stop = { key: StopKey; done: boolean; now: boolean; /** số việc bắt buộc còn lại */ left: number; href?: string }
+export type Stop = { key: StopKey; done: boolean; now: boolean; /** số việc bắt buộc còn lại */ left: number; /** đang chờ người khác, không chặn chặng sau */ wait?: boolean; href?: string }
 export type Journey = { stops: Stop[]; task: Task; alt?: { text: string; href: string } }
 
 export type EditorState = {
@@ -163,11 +163,11 @@ export function savedJourney(r: SavedState, today = new Date()): Journey | null 
   } else if (r.status === 'draft') {
     task = r.errors
       ? { stop: 'review', text: `Sửa ${r.errors} lỗi trước khi gửi duyệt`, why: 'Danh sách lỗi nằm ở khung Kiểm tra tự động.', cta: 'Xem lỗi', href: review }
-      : { stop: 'review', text: 'Gửi duyệt công thức', why: 'Điều hành viên xem độ an toàn. Được duyệt rồi bạn mới ghi được mẻ vào nhật ký.', cta: 'Đến nút gửi duyệt', href: review }
-    alt = { text: 'Làm thử trước', href: `${base}/make` }
-  } else if (r.status === 'pending_review') {
-    task = { stop: 'review', text: 'Đang chờ duyệt, chuẩn bị nguyên liệu', why: 'Trong lúc chờ, xem cần mua gì và mua ở đâu.', cta: 'Đi chợ nguyên liệu', href: `${base}/mua` }
-    alt = { text: 'Xem trước các bước làm', href: `${base}/make` }
+      : { stop: 'review', text: 'Gửi duyệt công thức', why: 'Điều hành viên xem độ an toàn. Gửi xong bạn làm mẻ thử được ngay, không phải đợi.', cta: 'Đến nút gửi duyệt', href: review }
+    alt = makes.length ? undefined : { text: 'Làm mẻ thử trước', href: `${base}/make` }
+  } else if (r.status === 'pending_review' && !makes.length) {
+    task = { stop: 'make', text: 'Làm mẻ thử trong lúc chờ duyệt', why: 'Công thức đã gửi duyệt. Làm một mẻ nhỏ và ghi lại, không cần đợi.', cta: 'Làm từng bước', href: `${base}/make` }
+    alt = { text: 'Đi chợ trước', href: `${base}/mua` }
   } else if (!makes.length) {
     task = { stop: 'make', text: 'Làm mẻ thử đầu tiên', why: 'Trang dẫn từng bước, cân theo cỡ mẻ, có hẹn giờ. Ghi mẻ ở bước cuối.', cta: 'Làm từng bước', href: `${base}/make` }
     alt = { text: 'Đi chợ trước', href: `${base}/mua` }
@@ -205,6 +205,7 @@ export function savedJourney(r: SavedState, today = new Date()): Journey | null 
         done: l ? l.done : true,
         now: s.key === task.stop,
         left: s.key === 'review' ? r.errors ?? 0 : 0,
+        wait: s.key === 'review' && r.status === 'pending_review',
         href: l ? l.href : editable ? `${base}/edit#${at[i]}` : undefined,
       }
     }),

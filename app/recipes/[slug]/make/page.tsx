@@ -33,6 +33,8 @@ export default async function MakePage({ params, searchParams }: { params: Promi
       </article>
     )
   }
+  // Tác giả làm mẻ thử được cả khi công thức chưa xuất bản
+  const trial = !!user && r.author_id === user.id && ['draft', 'pending_review', 'rejected'].includes(r.status)
   const batch = Number(b) > 0 && Number(b) <= 100000 ? Number(b) : Number(r.default_batch_g)
   const flow = buildFlow(r)
   const owned = user ? ((await supabase.from('user_equipment').select('equipment_id')).data ?? []).map((x) => x.equipment_id as string) : []
@@ -72,6 +74,7 @@ export default async function MakePage({ params, searchParams }: { params: Promi
         <h1>Làm từng bước</h1>
         <p className="lead">{r.title_vi}: mỗi bước hiện dụng cụ cần dùng, lượng cân theo cỡ mẻ, nhiệt độ mục tiêu và hẹn giờ. Đánh dấu khi xong để không bỏ sót.</p>
       </header>
+      {trial && <p className="notice"><strong>Mẻ thử, công thức chưa được duyệt.</strong> Chỉ làm mẻ nhỏ để tự thử, chưa tặng hay bán. Mẻ bạn ghi chỉ bạn và điều hành viên thấy cho tới khi công thức xuất bản.</p>}
       {r.steps.length === 0 ? (
         <p className="notice">Công thức này chưa có các bước làm.</p>
       ) : (
@@ -85,8 +88,7 @@ export default async function MakePage({ params, searchParams }: { params: Promi
           containsWater={r.contains_water}
           owned={owned}
           recipeId={r.id}
-          canLog={!!user && r.status === 'published'}
-          reviewHref={r.author_id === user?.id && r.status === 'draft' ? `/recipes/${r.slug}#gui-duyet` : null}
+          canLog={!!user && (r.status === 'published' || trial)}
           phRange={flow.ph}
           sources={sources}
           pifHref={pif}

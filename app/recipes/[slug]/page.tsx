@@ -887,6 +887,19 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               </form>
             )}
           </div>
+          {isAuthor && !makeList.some((m) => m.user_id === user?.id) && (r.status === 'pending_review' || (r.status === 'draft' && checkErrors.length === 0)) && (
+            <div className="next-stop">
+              <Icon name="science" />
+              <div>
+                <strong>{r.status === 'draft' ? 'Chặng sau: làm mẻ thử' : 'Đã gửi duyệt, sang chặng làm mẻ thử'}</strong>
+                <div className="small muted">{r.status === 'draft' ? 'Gửi duyệt xong là làm được ngay, hoặc thử trước rồi mới gửi.' : 'Không cần đợi kết quả duyệt. Làm một mẻ nhỏ và ghi lại để theo dõi.'}</div>
+              </div>
+              <div className="row">
+                <Link className="btn secondary small pill" href={`/recipes/${r.slug}/mua`}>Đi chợ nguyên liệu</Link>
+                <Link className={`btn small pill${r.status === 'draft' ? ' secondary' : ''}`} href={`/recipes/${r.slug}/make`}>Làm mẻ thử</Link>
+              </div>
+            </div>
+          )}
           {r.contains_water && r.status === 'draft' && (
             <p className="muted small mb-0">
               Khi gửi duyệt, hệ thống tự thêm một cảnh báo bảo quản mức nguy hiểm. Công thức chỉ được xuất bản sau khi cảnh báo này được duyệt.
