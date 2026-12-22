@@ -823,11 +823,11 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         <div className="notice status-notice">
           <strong>Trạng thái: {label(RECIPE_STATUS, r.status)}.</strong> Chỉ tác giả và điều hành viên thấy trang này.
           {(blockers as string[] | null)?.length ? (
-            <> Chưa thể xuất bản vì còn {(blockers as string[]).length} cảnh báo nguy hiểm chưa duyệt: {(blockers as string[]).join(', ')}.</>
+            <> Chưa thể xuất bản vì còn {(blockers as string[]).length} cảnh báo nguy hiểm chưa duyệt.</>
           ) : (
             <> Không còn cảnh báo nguy hiểm nào chặn xuất bản.</>
           )}
-          {isStaff && <> <Link href="/admin">Mở trang kiểm duyệt</Link>.</>}
+          {isStaff && <> <Link href={`/admin#${(blockers as string[] | null)?.[0] ?? r.id}`}>{(blockers as string[] | null)?.length ? 'Xử lý cảnh báo này' : 'Mở trong trang kiểm duyệt'}</Link>.</>}
           {r.status === 'rejected' && isAuthor && (
             <div className="mt-s">
               Điều hành viên đã trả công thức về để sửa. Bấm <Link href={`/recipes/${r.slug}/edit`}>Sửa</Link>: khi lưu, công thức chuyển về nháp,

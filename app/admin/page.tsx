@@ -43,6 +43,8 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     supabase.from('supplier_claims').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
   ])
   const pendingSuppliers = (pendingSupplierRows ?? 0) + (pendingClaims ?? 0)
+  const { count: pendingPosts } = await supabase.from('forum_posts').select('id', { count: 'exact', head: true }).eq('status', 'pending')
+  const { count: openWarnings } = await supabase.from('safety_warnings').select('id', { count: 'exact', head: true }).in('status', ['pending_review', 'needs_changes'])
   const { count: openNominations } = await supabase.from('moderator_nominations').select('id', { count: 'exact', head: true }).eq('status', 'open')
   const { count: pendingPhotos } = await supabase.from('recipe_photos').select('id', { count: 'exact', head: true }).eq('status', 'pending')
   const [{ data: recipes }, { data: warnings }, { data: events }, { data: ingredients }, { data: profiles }] = await Promise.all([
@@ -62,6 +64,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const blockers = new Map<string, string[]>(
     ((blockerRows ?? []) as { recipe_id: string; blockers: string[] }[]).map((b) => [b.recipe_id, b.blockers ?? []]),
   )
+  // Công thức chờ duyệt lên đầu để bấm ô tổng quan là gặp ngay việc cần làm; phần còn lại giữ thứ tự tên
+  const recipeRows = [...(recipes ?? [])].sort((a, b) => Number(b.status === 'pending_review') - Number(a.status === 'pending_review'))
+  const pendingRecipes = recipeRows.filter((r) => r.status === 'pending_review').length
   const recipeById = new Map((recipes ?? []).map((r) => [r.id, r]))
   const ingName = new Map((ingredients ?? []).map((i) => [i.id, i.name_vi]))
 
@@ -81,17 +86,20 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     return r ? <>Công thức: <Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link></> : `Công thức: ${w.target_id}`
   }
 
+  const warningById = new Map(wl.map((w) => [w.id, w]))
+
+  // Mỗi ô dẫn thẳng tới danh sách cần xử lý; mục nằm trong trang này dùng neo
   const queues: { href: string; title: string; hint: string; icon: IconName; count: number | null; admin?: boolean }[] = [
+    { href: '#cong-thuc', title: 'Công thức', hint: 'chờ duyệt', icon: 'menu_book', count: pendingRecipes },
+    { href: wstatus === 'open' ? '#canh-bao' : '/admin#canh-bao', title: 'Cảnh báo an toàn', hint: 'cần xử lý', icon: 'gavel', count: openWarnings },
     { href: '/admin/reports', title: 'Báo cáo vi phạm', hint: 'đang mở', icon: 'warning', count: openReports },
-    { href: '/admin/ingredients', title: 'Đề xuất nguyên liệu', hint: 'chờ duyệt', icon: 'science', count: (pendingProposals ?? 0) + (pendingSubs ?? 0) },
     { href: '/admin/photos', title: 'Ảnh thành phẩm', hint: 'chờ duyệt', icon: 'face', count: pendingPhotos },
-    { href: '/admin/suppliers', title: 'Cửa hàng', hint: 'chờ duyệt, liên kết', icon: 'storefront', count: pendingSuppliers },
-    { href: '/admin/community', title: 'Tin luật, tin tức', hint: 'chờ đối chiếu nguồn', icon: 'forum', count: null },
+    { href: !pendingProposals && pendingSubs ? '/admin/ingredients#thay-the' : '/admin/ingredients', title: 'Đề xuất nguyên liệu', hint: 'chờ duyệt', icon: 'science', count: (pendingProposals ?? 0) + (pendingSubs ?? 0) },
+    { href: !pendingSupplierRows && pendingClaims ? '/admin/suppliers#lien-ket' : '/admin/suppliers', title: 'Cửa hàng', hint: 'chờ duyệt, liên kết', icon: 'storefront', count: pendingSuppliers },
+    { href: '/admin/community', title: 'Tin luật, tin tức', hint: 'chờ đối chiếu nguồn', icon: 'forum', count: pendingPosts },
     { href: '/admin/appeals', title: 'Kháng nghị', hint: 'đang chờ', icon: 'history', count: openAppeals, admin: true },
     { href: '/admin/nominations', title: 'Đề cử điều hành viên', hint: 'đang mở', icon: 'groups', count: openNominations, admin: true },
   ]
-  const openWarnings = wstatus === 'open' ? wl.length : null
-  const unpublished = (recipes ?? []).filter((r) => r.status === 'pending_review').length
 
   return (
     <div>
@@ -102,21 +110,21 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </p>
       </header>
       <Flash />
-      <dl className="hero-stats admin-stats">
-        <div><dt>Công thức chờ duyệt</dt><dd>{unpublished}</dd></div>
-        {openWarnings != null && <div><dt>Cảnh báo cần xử lý</dt><dd>{openWarnings}</dd></div>}
-        <div><dt>Báo cáo đang mở</dt><dd>{openReports ?? 0}</dd></div>
-        <div><dt>Ảnh chờ duyệt</dt><dd>{pendingPhotos ?? 0}</dd></div>
-      </dl>
-      <div className="tile-grid queue-grid">
-        {queues.filter((q) => !q.admin || isAdmin).map((q) => (
-          <Link key={q.href} className={`shortcut${q.count ? ' has-count' : ''}`} href={q.href}>
-            <Icon name={q.icon} />
-            <span><strong>{q.title}</strong><span className="small muted">{q.count ? `${q.count} ${q.hint}` : q.count === 0 ? 'Không có việc chờ' : q.hint}</span></span>
-            {!!q.count && <span className="queue-count">{q.count}</span>}
-          </Link>
-        ))}
-      </div>
+      <nav className="tile-grid queue-grid" aria-label="Việc cần xử lý">
+        {queues.filter((q) => !q.admin || isAdmin).map((q) => {
+          const cls = `shortcut${q.count ? ' has-count' : ''}`
+          const body = (
+            <>
+              <Icon name={q.icon} />
+              <span><strong>{q.title}</strong><span className="small muted">{q.count ? `${q.count} ${q.hint}` : q.count === 0 ? 'Không có việc chờ' : q.hint}</span></span>
+              {!!q.count && <span className="queue-count" aria-hidden="true">{q.count}</span>}
+            </>
+          )
+          return q.href.startsWith('#')
+            ? <a key={q.title} className={cls} href={q.href}>{body}</a>
+            : <Link key={q.title} className={cls} href={q.href}>{body}</Link>
+        })}
+      </nav>
 
       <section className="admin-section">
       <div className="section-head"><h2 id="cong-thuc">Công thức</h2><span className="count-pill">{(recipes ?? []).length}</span></div>
@@ -124,13 +132,22 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <div className="table-wrap data-table"><table>
         <thead><tr><th>Công thức</th><th>Trạng thái</th><th>Cảnh báo chặn xuất bản</th><th>Thao tác</th></tr></thead>
         <tbody>
-          {(recipes ?? []).map((r) => {
+          {recipeRows.map((r) => {
             const b = blockers.get(r.id) ?? []
             return (
-              <tr key={r.id}>
+              <tr key={r.id} id={r.id}>
                 <td><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link>{r.visibility === 'exclusive' && <> <span className="chip ai">Độc quyền</span></>}{r.visibility === 'premium' && <> <span className="chip mint">Pro</span></>}<div className="muted small">{r.id} · v{r.version}</div></td>
                 <td><span className={`chip status-${r.status}`}>{label(RECIPE_STATUS, r.status)}</span></td>
-                <td className="small">{b.length ? <span className="chip danger">{b.join(', ')}</span> : <span className="muted">Không còn</span>}</td>
+                <td className="small">{b.length ? (
+                  <span className="chips m-0">
+                    {b.map((id) => {
+                      const w = warningById.get(id)
+                      return w
+                        ? <a key={id} className="chip danger" href={`#${id}`} title={w.text_vi}><Icon name="warning" /> {label(WARNING_CATEGORY, w.category)}</a>
+                        : <span key={id} className="chip danger">{id}</span>
+                    })}
+                  </span>
+                ) : <span className="muted">Không còn</span>}</td>
                 <td>
                   <form action={setRecipeStatus} className="row">
                     <input type="hidden" name="id" value={r.id} />
@@ -165,7 +182,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       {wl.map((w) => {
         const own = w.created_by === user.id
         return (
-          <div key={w.id} className={`warning admin-warning ${w.severity}`}>
+          <div key={w.id} id={w.id} className={`warning admin-warning ${w.severity}`}>
             <div className="meta">
               {label(SEVERITY, w.severity)} · {label(WARNING_CATEGORY, w.category)} · {label(WARNING_STATUS, w.status)}
             </div>
