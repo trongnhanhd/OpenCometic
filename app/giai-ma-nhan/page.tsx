@@ -166,7 +166,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
         <label className="field"><span>Lời quảng cáo trên bao bì (không bắt buộc)</span>
           <textarea name="c" rows={2} maxLength={MAX_CLAIM} defaultValue={claim} placeholder="ví dụ: Dưỡng ẩm, làm sáng da, chiết xuất rau má, không chất bảo quản" />
         </label>
-        <div className="form-row">
+        <div className="form-row even">
           <label className="field"><span>Loại sản phẩm</span>
             <select name="pt" defaultValue={productType}>
               <option value="leave_on">Lưu trên da (kem, serum, toner…)</option>
