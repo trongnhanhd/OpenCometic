@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import Icon, { type IconName } from '@/components/Icon'
 import { EDITOR_STOPS, STOPS, type Act, type Journey, type Stop, type StopKey, type Task } from '@/lib/journey'
 
@@ -24,7 +24,7 @@ function TaskButton({ task, onAct, onDone }: { task: Task; onAct?: (a: Act) => v
 }
 
 /**
- * Bản đồ 9 chặng: một hàng biểu tượng luôn nằm ở góc dưới bên phải.
+ * Bản đồ 9 chặng: cột biểu tượng luôn nằm ở mép trái trang; trên màn hình nhỏ là một hàng ngang ở dưới.
  * Trỏ chuột (hoặc dùng phím Tab) tới một chặng thì hiện tên, việc cần làm và nút làm ngay; chạm hoặc bấm thì giữ khung đó mở.
  */
 export default function JourneyBar({ journey, name, onAct, onGo, onSkip, className }: {
@@ -69,7 +69,7 @@ export default function JourneyBar({ journey, name, onAct, onGo, onSkip, classNa
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHover(-1) }}
     >
       {stop && (
-        <div className="jbar-tip" id={id}>
+        <div className="jbar-tip" id={id} style={{ '--at': at } as CSSProperties}>
           <div className="jbar-card">
             <div className="jbar-text" role="status">
               {name && <span className="jbar-name">{name}</span>}

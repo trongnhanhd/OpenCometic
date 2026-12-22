@@ -7,7 +7,7 @@ import JourneyBar from './JourneyBar'
 import OwnMap from './OwnMap'
 
 /**
- * Bản đồ của một công thức đã lưu, chỉ hiện với chính người soạn: một hàng biểu tượng ở góc dưới màn hình.
+ * Bản đồ của một công thức đã lưu, chỉ hiện với chính người soạn: cột biểu tượng ở mép trái trang.
  * card: thêm khung việc tiếp theo ngay trong trang, cho trang cần chỉ rõ lối sang chặng sau.
  * next: thay việc tiếp theo khi trang đang mở chính là nơi làm việc đó, để nút không dẫn về chỗ đang đứng.
  */

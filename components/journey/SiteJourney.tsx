@@ -36,8 +36,9 @@ export default function SiteJourney({ signedIn }: { signedIn: boolean }) {
       .catch(() => { /* mất mạng: giữ bản đồ đang có */ })
     return () => ctl.abort()
   }, [path, slug, signedIn, hidden])
-  // Đang đọc lần đầu thì chưa hiện gì, để thanh không đổi hình trước mắt người dùng
-  if (hidden || (signedIn && current === undefined)) return null
+  if (hidden) return null
+  // Đang đọc lần đầu thì chưa hiện gì, chỉ giữ chỗ để nội dung không nhảy khi bản đồ hiện ra
+  if (signedIn && current === undefined) return <span className="jbar site" hidden />
   return current
     ? <JourneyBar key={path} journey={current.journey} name={current.title} className="site" />
     : <JourneyBar key={path} journey={START} className="site" />

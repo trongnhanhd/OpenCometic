@@ -2360,33 +2360,38 @@ details[open] > summary > .pif-add::after { content: ' ▴'; }
 .next-stop + p { margin-top: 0.75rem; }
 @media (max-width: 640px) { .next-stop > div:not(.row) { flex-basis: calc(100% - 3rem); } }
 .jsum { display: flex; justify-content: space-between; gap: 0.5rem; border-top: 1px solid var(--line); padding-top: 0.6rem; margin: 0.4rem 0; }
-/* Bản đồ: hàng biểu tượng ở góc dưới, trỏ vào chặng nào thì khung phía trên nói chặng đó */
-.jbar { position: fixed; z-index: 40; right: 1rem; bottom: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.16); }
-.jbar ol { list-style: none; display: flex; gap: 0.2rem; margin: 0; padding: 0.3rem; }
+/* Bản đồ: cột biểu tượng ở mép trái trang; màn hình nhỏ thì là hàng ngang trên thanh điều hướng dưới */
+.jbar { --s: 2.2rem; --g: 0.7rem; position: fixed; z-index: 40; left: 0.6rem; top: calc(50% + 36px); transform: translateY(-50%); }
+.jbar ol { list-style: none; display: flex; flex-direction: column; gap: var(--g); margin: 0; padding: 0; }
 .jbar li { position: relative; }
-.jbar li > button { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
-.jbar li .icon { font-size: 1.35rem; }
-.jbar li.done > button { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
-.jbar li.now > button { color: var(--accent-ink); background: var(--accent); }
-.jbar li.on > button { outline: 2px solid var(--accent); outline-offset: 1px; }
-.jbar li.todo::after { content: ''; position: absolute; top: 0.1rem; right: 0.1rem; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--warn); border: 2px solid var(--card); }
-.jbar-tip { position: absolute; right: 0; bottom: 100%; width: 100%; padding-bottom: 0.4rem; }
-.jbar-card { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; align-items: center; justify-content: space-between; padding: 0.7rem 0.9rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 6px 24px rgb(0 0 0 / 0.16); font-size: 0.9rem; line-height: 1.35; }
-.jbar-text { display: grid; flex: 1 1 9rem; min-width: 0; }
+.jbar li:not(:first-child)::before { content: ''; position: absolute; left: calc(50% - 1px); bottom: 100%; width: 2px; height: var(--g); background: var(--line); }
+.jbar li.done::before, .jbar li.now::before { background: var(--accent); }
+.jbar li > button { display: grid; place-items: center; width: var(--s); height: var(--s); padding: 0; border: 2px solid var(--line); border-radius: 50%; background: var(--card); color: var(--muted); cursor: pointer; }
+.jbar li .icon { font-size: 1.2rem; }
+.jbar li.done > button { color: var(--accent); border-color: var(--accent); }
+.jbar li.todo > button { color: var(--warn); border-color: var(--warn); }
+.jbar li.now > button { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.jbar li.on > button { outline: 2px solid var(--accent); outline-offset: 2px; }
+.jbar-tip { position: absolute; left: 100%; top: calc(var(--at) * (var(--s) + var(--g)) + var(--s) / 2); transform: translateY(-50%); padding-left: 0.6rem; width: max-content; max-width: 24rem; }
+.jbar-card { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; padding: 0.55rem 0.8rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 6px 24px rgb(0 0 0 / 0.16); font-size: 0.9rem; line-height: 1.35; }
+.jbar-text { display: grid; min-width: 0; }
 .jbar-name { font-size: 0.78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .jbar-act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; }
+.jbar-act:empty { display: none; }
+/* Lề của trang hẹp hơn cột thì chừa thêm chỗ, để cột không đè lên nội dung */
+@media (min-width: 901px) { body:has(.jbar) main.container { padding-left: calc(3.5rem - clamp(0px, (100vw - 1200px) / 2, 2.5rem)); } }
 @media (max-width: 900px) {
-  .jbar { right: 0.5rem; bottom: calc(68px + env(safe-area-inset-bottom)); max-width: calc(100vw - 1rem); }
-  .jbar ol { gap: 0.1rem; padding: 0.25rem; }
-  .jbar li > button { width: min(2.4rem, calc((100vw - 2.6rem) / 9)); }
+  .jbar { --s: min(2.2rem, calc((100vw - 4.6rem) / 9)); --g: 0.35rem; left: 50%; top: auto; bottom: calc(68px + env(safe-area-inset-bottom)); transform: translateX(-50%); padding: 0.35rem 0.5rem; background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.16); }
+  .jbar ol { flex-direction: row; }
+  .jbar li:not(:first-child)::before { left: auto; right: 100%; bottom: calc(50% - 1px); width: var(--g); height: 2px; }
+  .jbar-tip { left: 0; top: auto; bottom: 100%; transform: none; width: 100%; max-width: none; padding: 0 0 0.4rem; }
+  .jbar-text { flex: 1 1 9rem; }
+  body:has(.jbar) footer.site { padding-bottom: 5.5rem; }
 }
 @media print { .jbar { display: none; } }
 /* Trang có bản đồ riêng thì thanh chung nhường chỗ */
 body:has([data-own-map]) .jbar.site { display: none; }
-main:has(.jbar) { padding-bottom: 1rem; }
-body:has(.jbar) footer.site { padding-bottom: 5.5rem; }
-/* Cột bên chừa chỗ cho bản đồ ở góc dưới */
-@media (min-width: 1025px) { .editor-side { max-height: calc(100vh - 112px - 3.5rem); overflow-y: auto; scrollbar-width: thin; } }
+@media (min-width: 1025px) { .editor-side { max-height: calc(100vh - 112px); overflow-y: auto; scrollbar-width: thin; } }
 
 /* Trang nguyên liệu: ba lối đi, khay công thức */
 .ing-paths { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
