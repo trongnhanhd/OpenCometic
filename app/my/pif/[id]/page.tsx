@@ -6,6 +6,7 @@ import Flash from '@/components/Flash'
 import { PifChecklist, PifProgress } from '@/components/pif/Readiness'
 import { FileSlot, TestForm } from '@/components/pif/Fields'
 import FixPanel, { ClaimFields } from '@/components/pif/FixPanel'
+import TrialStep, { hasSamples, type TrialMake } from '@/components/pif/TrialStep'
 import OpenOnHash from '@/components/pif/OpenOnHash'
 import { getViewer } from '@/lib/supabase/server'
 import { HEAVY_METALS, MICRO_TAMC, PATHOGENS, STABILITY_REQUIRED_BELOW, TEST_KIND_VI, progress, restricted } from '@/lib/pif'
@@ -54,8 +55,8 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
     d.recipe_id ? supabase.rpc('recipe_skin_feedback_summary', { p_recipe_id: d.recipe_id }) : Promise.resolve({ data: [] }),
     signPif(supabase, [d.gmp_path, d.safety_report_path, d.assessor_cv_path, d.efficacy_path, ...materials.flatMap((m) => [m.coa_path, m.sds_path, m.ifra_path, m.spec_path]), ...tests.map((t) => t.report_path)]),
   ])
-  const makeList = ((makes ?? []) as { id: number; made_on: string; batch_g: number | null; stability_plans: { id: number }[] | { id: number } | null }[])
-    .filter((m) => (Array.isArray(m.stability_plans) ? m.stability_plans.length > 0 : !!m.stability_plans))
+  const allMakes = (makes ?? []) as (TrialMake & { batch_g: number | null })[]
+  const makeList = allMakes.filter(hasSamples)
   // Truy nguồn nguyên liệu: lấy nguồn đã ghi ở mẻ thử ổn định (hoặc mẻ gần nhất) để điền sẵn thẻ II
   const traceMake = home?.makeId
     ? (makes ?? []).find((m) => m.id === home.makeId) ?? { id: home.makeId, made_on: null }
@@ -91,7 +92,7 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
         </p>
         <div className="chips">
           <Link className="chip" href={`/lab?recipe=${r.slug}`}><Icon name="tune" /> Phòng pha chế</Link>
-          <Link className="chip" href={home ? `/my/batches/${home.makeId}` : '/my/batches'}><Icon name="inventory_2" /> Mẻ và thử ổn định</Link>
+          <Link className="chip" href={home ? `/my/batches/${home.makeId}` : '#me-thu'}><Icon name="inventory_2" /> Mẻ và thử ổn định</Link>
           <Link className="chip" href={`/recipes/${r.slug}/mua`}><Icon name="shopping_cart" /> Nơi mua nguyên liệu</Link>
           <Link className="chip" href={`/recipes/${r.slug}/label`}><Icon name="edit" /> Nhãn</Link>
           {p.printable ? (
@@ -103,6 +104,8 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
       </header>
       <div className="pif-flash"><Flash /></div>
       {!canEdit && <p className="status-card"><Icon name="lock" /><span>Gói Pro đã hết hạn: hồ sơ chỉ xem. <Link href="/nang-cap#goi">Gia hạn Pro</Link> để sửa và tải tệp.</span></p>}
+
+      {d.recipe_id && <TrialStep slug={r.slug} makes={allMakes} linkedId={d.stability_make_id} linkHref={canEdit ? '#on-dinh' : undefined} />}
 
       <section className="card pif-card" id="san-sang">
         <h2>Kiểm tra mức sẵn sàng</h2>
@@ -281,7 +284,7 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
           </div>
         )}
 
-        <h3>Thử ổn định tự làm tại nhà</h3>
+        <h3 id="on-dinh">Thử ổn định tự làm tại nhà</h3>
         {home ? (
           <p className="small">
             Đã gắn <Link href={`/my/batches/${home.makeId}`}>bộ mẫu thử nhanh</Link>, {home.days} ngày{home.fails ? `, ${home.fails} cảnh báo không đạt` : ', chưa có cảnh báo không đạt'}.
@@ -297,7 +300,7 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
             </select>
             <button className="btn small secondary" type="submit">Gắn</button>
           </form>
-        ) : <p className="small muted">Chưa có mẻ nào của công thức này có bộ mẫu. Ghi mẻ ở <Link href={`/recipes/${r.slug}/make`}>chế độ làm</Link> và chọn “Chia mẻ để thử ổn định nhanh”.</p>)}
+        ) : <p className="small muted">Chưa có mẻ nào của công thức này có bộ mẫu. <Link href={`/recipes/${r.slug}/make`}>Làm mẻ thử</Link> và chọn “Chia mẻ để thử ổn định nhanh” khi ghi mẻ.</p>)}
       </section>
 
       {/* Thẻ IV */}

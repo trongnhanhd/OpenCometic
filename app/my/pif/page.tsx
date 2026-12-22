@@ -9,6 +9,7 @@ import { progress } from '@/lib/pif'
 import { DOSSIER_SELECT, activeDossierId, loadReadiness, normSnapshot, scopeError, type DossierRow } from '@/lib/pif-load'
 import type { Snapshot } from '@/lib/pif'
 import { createDossier } from './actions'
+import TrialStep, { type TrialMake } from '@/components/pif/TrialStep'
 import RecipeJourney from '@/components/journey/RecipeJourney'
 
 export const dynamic = 'force-dynamic'
@@ -37,6 +38,7 @@ export default async function PifListPage({ searchParams }: { searchParams: Prom
     scope: string | null
     dossier: DossierRow | null
     rules: Awaited<ReturnType<typeof loadReadiness>>['rules']
+    makes: TrialMake[]
   } = null
   if (sp.recipe && /^[\w-]{1,200}$/.test(sp.recipe)) {
     const { data: r } = await supabase.from('recipes').select('id, slug, title_vi, version, author_id, visibility, status, license').eq('slug', sp.recipe).maybeSingle()
@@ -48,7 +50,8 @@ export default async function PifListPage({ searchParams }: { searchParams: Prom
       const dossier = row as unknown as DossierRow | null
       const { data: snap } = dossier ? { data: dossier.snapshot } : scope ? { data: null } : await supabase.rpc('pif_snapshot', { p_recipe_id: r.id })
       const rules = snap ? (await loadReadiness(supabase, normSnapshot(snap as Snapshot), dossier)).rules : []
-      preview = { recipe: r, scope: dossier ? null : scope, dossier, rules }
+      const { data: makes } = await supabase.from('recipe_makes').select('id, made_on, stability_plans(id)').eq('recipe_id', r.id).eq('user_id', user.id).order('made_on', { ascending: false }).limit(20)
+      preview = { makes: (makes ?? []) as TrialMake[], recipe: r, scope: dossier ? null : scope, dossier, rules }
     }
   }
 
@@ -77,6 +80,7 @@ export default async function PifListPage({ searchParams }: { searchParams: Prom
             <p className="status-card"><Icon name="lock" /><span>{preview.scope ?? 'Không đọc được công thức này.'}</span></p>
           ) : (
             <>
+              <TrialStep slug={preview.recipe.slug} makes={preview.makes} linkedId={preview.dossier?.stability_make_id} linkHref={preview.dossier && isPremium ? `/my/pif/${preview.dossier.id}#on-dinh` : undefined} />
               <PifProgress rules={preview.rules} />
               <p className="small muted">
                 {preview.dossier
