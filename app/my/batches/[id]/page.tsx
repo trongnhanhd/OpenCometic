@@ -19,7 +19,7 @@ export const metadata = { title: 'Mẻ của tôi', robots: { index: false } }
 
 type Make = {
   id: number; batch_g: number | null; ph_measured: number | null; note: string | null; made_on: string
-  recipe: { id: string; slug: string; title_vi: string; contains_water: boolean; version: number } | null
+  recipe: { id: string; slug: string; title_vi: string; contains_water: boolean; version: number; author_id: string | null } | null
 }
 type Sample = { id: number; code: SampleCode; initial_weight_g: number | null }
 type Check = StabCheck & { id: number; sample_id: number; checked_on: string; note: string | null }
@@ -36,7 +36,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
 
   const { data } = await supabase
     .from('recipe_makes')
-    .select('id, batch_g, ph_measured, note, made_on, recipe:recipes(id, slug, title_vi, contains_water, version)')
+    .select('id, batch_g, ph_measured, note, made_on, recipe:recipes(id, slug, title_vi, contains_water, version, author_id)')
     .eq('id', makeId)
     .eq('user_id', user.id)
     .maybeSingle()
@@ -95,7 +95,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
       <nav className="crumbs small" aria-label="Đường dẫn">
         <Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><Link href="/my/batches">Nhật ký mẻ</Link><span aria-hidden="true">/</span><span>Mẻ {vnDate(m.made_on)}</span>
       </nav>
-      <DevFlow current={4} slug={m.recipe?.slug ?? null} />
+      {m.recipe?.author_id === user.id && <DevFlow current={4} slug={m.recipe.slug} />}
       <header className="page-head">
         <h1>{m.recipe ? m.recipe.title_vi : 'Mẻ đã làm'}</h1>
         <p className="lead">

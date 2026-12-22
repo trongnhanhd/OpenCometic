@@ -35,7 +35,7 @@ export default async function TemplatePage({ params }: Props) {
     return (
       <>
         <nav className="crumbs small" aria-label="Đường dẫn">
-          <Link href="/my">Xưởng của tôi</Link><span aria-hidden="true">/</span>
+          <Link href="/lab">Tự pha</Link><span aria-hidden="true">/</span>
           <Link href="/mau-cong-thuc">Mẫu hồ sơ công thức</Link><span aria-hidden="true">/</span><span>{t.name}</span>
         </nav>
         <header className="page-head">
@@ -77,7 +77,7 @@ export default async function TemplatePage({ params }: Props) {
   const page = (
     <>
       <nav className="crumbs small no-print" aria-label="Đường dẫn">
-        <Link href="/my">Xưởng của tôi</Link><span aria-hidden="true">/</span>
+        <Link href="/lab">Tự pha</Link><span aria-hidden="true">/</span>
         <Link href="/mau-cong-thuc">Mẫu hồ sơ công thức</Link><span aria-hidden="true">/</span>
         <Link href={`/mau-cong-thuc#${t.category}`}>{TEMPLATE_CATEGORIES[t.category].label}</Link><span aria-hidden="true">/</span><span>{t.name}</span>
       </nav>

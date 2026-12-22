@@ -470,7 +470,7 @@ form.card fieldset.row-actions { display: flex; flex-wrap: wrap; border: 0; padd
 /* Thanh điều hướng dưới cho điện thoại (theo màn hình mẫu di động) */
 .tab-bar { display: none; }
 @media (max-width: 900px) {
-  .tab-bar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 54; background: var(--card); border-top: 1px solid var(--line); padding: 0.35rem 0.25rem calc(0.35rem + env(safe-area-inset-bottom)); }
+  .tab-bar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 54; background: var(--card); border-top: 1px solid var(--line); padding: 0.35rem 0.25rem calc(0.35rem + env(safe-area-inset-bottom)); }
   .tab-bar a { display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; color: var(--muted); font-size: 0.72rem; font-weight: 500; padding: 0.25rem 0; border-radius: var(--radius); }
   .tab-bar a .icon { font-size: 24px; width: 56px; height: 28px; line-height: 28px; text-align: center; border-radius: 999px; transition: background-color var(--ease-state); }
   .tab-bar a.active { color: var(--accent); font-weight: 600; }
@@ -2044,6 +2044,13 @@ a.flow-step:hover { border-color: var(--accent); }
   body.nav-open .nav-panel.group-panel { max-width: none; }
   body.nav-open .group-panel-head { display: none; }
 }
+/* Mục đứng riêng cạnh các nhóm (Của tôi): cùng dáng với nhóm nhưng không có danh sách */
+@media (min-width: 901px) {
+  .nav-main > a.nav-solo { display: flex; flex-direction: column; align-items: center; gap: 0.05rem; padding: 0.3rem 0.65rem; border-radius: 12px; font-size: 0.78rem; font-weight: 600; line-height: 1.15; color: var(--muted); }
+  .nav-solo .icon { font-size: 22px; color: var(--ink); }
+  .nav-main > a.nav-solo:hover, .nav-main > a.nav-solo.active, .nav-solo:hover .icon, .nav-solo.active .icon { color: var(--accent); }
+}
+@media (max-width: 900px) { body.nav-open .nav-solo { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; } }
 .mega-pro { color: var(--accent); font-size: 0.8em; }
 
 /* Trang công thức: bốn phần chuyển bằng tab */

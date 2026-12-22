@@ -23,7 +23,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
     loadLabData(),
     user ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }) : null,
     sp.recipe
-      ? supabase.from('recipes').select('title_vi, product_type, ph_min, ph_max, recipe_items(ingredient_id, percentage)').eq('slug', sp.recipe).maybeSingle()
+      ? supabase.from('recipes').select('author_id, title_vi, product_type, ph_min, ph_max, recipe_items(ingredient_id, percentage)').eq('slug', sp.recipe).maybeSingle()
       : null,
   ])
 
@@ -32,7 +32,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
   let pt: ProductType = sp.pt === 'rinse_off' ? 'rinse_off' : 'leave_on'
   let ph = sp.ph != null && sp.ph !== '' && Number.isFinite(Number(sp.ph)) ? Math.min(14, Math.max(0, Number(sp.ph))) : null
   let source: string | null = null
-  const r = recipe?.data as { title_vi: string; product_type: string; ph_min: number | null; ph_max: number | null; recipe_items: { ingredient_id: string; percentage: number }[] } | null | undefined
+  const r = recipe?.data as { author_id: string | null; title_vi: string; product_type: string; ph_min: number | null; ph_max: number | null; recipe_items: { ingredient_id: string; percentage: number }[] } | null | undefined
   if (r && !rows.length) {
     rows = (r.recipe_items ?? []).map((x) => ({ id: x.ingredient_id, pct: Number(x.percentage) })).filter((x) => known.has(x.id) && x.pct > 0)
     pt = r.product_type === 'rinse_off' ? 'rinse_off' : 'leave_on'
@@ -62,7 +62,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
 
   return (
     <>
-      <DevFlow current={2} slug={sp.recipe ?? null} />
+      {user && r?.author_id === user.id && <DevFlow current={2} slug={sp.recipe} />}
       <header className="page-head">
         <h1>Phòng pha chế theo hồ sơ da</h1>
         <p className="lead">

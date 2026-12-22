@@ -1,7 +1,7 @@
 /**
  * Danh mục tính năng dùng chung: một nơi duy nhất định nghĩa nhóm, đường dẫn và mức truy cập.
- * Menu "Khám phá", chân trang, trang Của tôi và bảng so sánh gói ở /premium đều đọc từ đây,
- * nên thêm hay chuyển một tính năng giữa các gói chỉ cần sửa file này (và chặn tương ứng ở trang / CSDL).
+ * Bảng so sánh gói ở /nang-cap đọc FEATURE_GROUPS; menu đầu trang và thanh dưới điện thoại đọc MENU.
+ * Thêm hay chuyển một tính năng giữa các gói chỉ cần sửa file này (và chặn tương ứng ở trang / CSDL).
  *
  * Mức truy cập:
  *  - open: ai cũng dùng được, không cần đăng nhập
@@ -22,28 +22,26 @@ export type Feature = {
   free?: string
   /** phần premium thêm (nếu có) */
   premium?: string
-  /** không hiện trong menu Khám phá (vẫn hiện ở bảng so sánh) */
-  hideInMenu?: boolean
 }
-export type FeatureGroup = { key: string; label: string; /** tên ngắn trên thanh đầu trang */ short: string; icon: IconName; desc: string; items: Feature[] }
+export type FeatureGroup = { key: string; label: string; items: Feature[] }
 
 export const ACCESS_LABEL: Record<Access, string> = { open: 'Mọi người', member: 'Thành viên', premium: 'Pro' }
 
 export const FEATURE_GROUPS: FeatureGroup[] = [
   {
-    key: 'recipes', short: 'Công thức', label: 'Công thức', icon: 'science', desc: 'Tìm, làm theo, đăng công thức, phân tích thành phần',
+    key: 'recipes', label: 'Công thức',
     items: [
       { key: 'library', href: '/', label: 'Thư viện công thức mở', desc: 'Tìm, lọc theo loại da; xếp hạng công thức và nguyên liệu', access: 'open' },
-      { key: 'top', href: '/#xep-hang', label: 'Xếp hạng', desc: 'Công thức theo điểm ★, nguyên liệu dùng nhiều nhất', access: 'open', hideInMenu: true },
+      { key: 'top', href: '/#xep-hang', label: 'Xếp hạng', desc: 'Công thức theo điểm ★, nguyên liệu dùng nhiều nhất', access: 'open' },
       { key: 'new', href: '/recipes/new', label: 'Đăng công thức', desc: 'Chỉ cần nhập thành phần: chia pha, cách làm gợi ý, kiểm tra an toàn tự động, gửi duyệt', access: 'member' },
       { key: 'decode', href: '/giai-ma-nhan', label: 'Phân tích thành phần mỹ phẩm', desc: 'Ước lượng tỷ lệ từ nhãn, chất cấm, kiểm tra lời quảng cáo', access: 'member', free: '5 nhãn mỗi tháng', premium: 'Không giới hạn, thêm giới hạn từng chất theo 6 khu vực' },
-      { key: 'saved', href: '/my/collections', label: 'Bộ sưu tập và yêu thích', desc: 'Lưu công thức, gom thành bộ sưu tập chia sẻ được', access: 'member', hideInMenu: true },
+      { key: 'saved', href: '/my/collections', label: 'Bộ sưu tập và yêu thích', desc: 'Lưu công thức, gom thành bộ sưu tập chia sẻ được', access: 'member' },
       { key: 'premium_recipes', href: '/?tab=pro', label: 'Công thức Pro', desc: 'Công thức do ban biên tập soạn theo 13 tiêu chuẩn', access: 'premium', free: 'Xem tên, công dụng, nhãn INCI, cảnh báo' , premium: 'Xem đủ tỷ lệ, quy trình, bản in, file tải' },
       { key: 'exclusive', href: '/?tab=pro&dat=1', label: 'Đặt thiết kế', desc: 'Công thức thiết kế riêng theo hồ sơ da', access: 'premium' },
     ],
   },
   {
-    key: 'skin', short: 'Làn da', label: 'Theo làn da', icon: 'face', desc: 'Hồ sơ da, nguyên liệu và công thức hợp với bạn',
+    key: 'skin', label: 'Theo làn da',
     items: [
       { key: 'skin_profile', href: '/my/skin', label: 'Hồ sơ da của tôi', desc: 'Loại da, độ nhạy, vấn đề da, dị ứng; gợi ý công thức hợp', access: 'member', free: '1 hồ sơ', premium: '10 hồ sơ (theo mùa, cho người thân)' },
       { key: 'skin_match', href: '/skin-match', label: 'Nguyên liệu hợp làn da', desc: 'Xếp hạng nguyên liệu theo hồ sơ, học từ phản hồi hợp / không hợp của bạn', access: 'open', free: 'Xếp hạng theo hồ sơ', premium: 'Thêm học từ phản hồi da' },
@@ -52,7 +50,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
   {
-    key: 'ingredients', short: 'Nguyên liệu', label: 'Nguyên liệu, an toàn', icon: 'biotech', desc: 'Tra cứu, so sánh và pháp lý',
+    key: 'ingredients', label: 'Nguyên liệu, an toàn',
     items: [
       { key: 'ingredients', href: '/ingredients', label: 'Thư viện nguyên liệu', desc: 'Chức năng, liều dùng, đặc tính với da, nơi mua, đánh giá', access: 'open', premium: 'Hướng dẫn dùng: pH hiệu quả, nồng độ tối ưu theo tác dụng, nên kết hợp, cần tránh' },
       { key: 'compare', href: '/ingredients/compare', label: 'So sánh nguyên liệu', desc: 'Đặt cạnh nhau tối đa 4 nguyên liệu', access: 'open' },
@@ -60,19 +58,19 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
   {
-    key: 'sourcing', short: 'Mua sắm', label: 'Mua và chia sẻ', icon: 'storefront', desc: 'Nơi mua, giá, chia lẻ và mua chung',
+    key: 'sourcing', label: 'Mua và chia sẻ',
     items: [
       { key: 'suppliers', href: '/suppliers', label: 'Nơi mua', desc: 'Danh bạ cửa hàng, giá theo 100 g, lọc theo tỉnh', access: 'open' },
       { key: 'sharing', href: '/sharing', label: 'Chia lẻ và tin cần', desc: 'Thành viên gần bạn chia phần dư hoặc tìm nguyên liệu', access: 'open' },
       { key: 'kits', href: '/kits', label: 'Bộ kit theo công thức', desc: 'Bộ nguyên liệu cân sẵn cho từng công thức, thành viên đăng bán', access: 'open', free: 'Xem và đặt mua', premium: 'Đăng bán bộ kit' },
       { key: 'group_buys', href: '/group-buys', label: 'Mua chung', desc: 'Chia gói lớn theo gam với thành viên cùng tỉnh', access: 'open' },
       { key: 'shopping', href: '/shopping', label: 'Giỏ đi chợ', desc: 'Gộp nguyên liệu của nhiều công thức, trừ phần đã có', access: 'open' },
-      { key: 'kit_orders', href: '/my/orders', label: 'Đơn bộ kit', desc: 'Theo dõi bộ kit đã đặt, xử lý đơn khách đặt', access: 'member', hideInMenu: true },
-      { key: 'watches', href: '/my/watches', label: 'Theo dõi nguyên liệu', desc: 'Báo khi có hàng, giảm giá hoặc tin chia lẻ gần bạn', access: 'member', hideInMenu: true },
+      { key: 'kit_orders', href: '/my/orders', label: 'Đơn bộ kit', desc: 'Theo dõi bộ kit đã đặt, xử lý đơn khách đặt', access: 'member' },
+      { key: 'watches', href: '/my/watches', label: 'Theo dõi nguyên liệu', desc: 'Báo khi có hàng, giảm giá hoặc tin chia lẻ gần bạn', access: 'member' },
     ],
   },
   {
-    key: 'workshop', short: 'Xưởng', label: 'Xưởng của tôi', icon: 'inventory_2', desc: 'Nguyên liệu, dụng cụ, thao tác và nhật ký mẻ',
+    key: 'workshop', label: 'Xưởng của tôi',
     items: [
       { key: 'pantry', href: '/my/pantry', label: 'Tủ nguyên liệu', desc: 'Số gam còn lại, hạn dùng, công thức làm được ngay', access: 'member' },
       { key: 'my_equipment', href: '/my/equipment', label: 'Bộ dụng cụ', desc: 'Đánh dấu dụng cụ đã có, chế độ làm tự tích', access: 'member' },
@@ -84,10 +82,10 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
   {
-    key: 'community', short: 'Cộng đồng', label: 'Cộng đồng', icon: 'groups', desc: 'Thảo luận, hướng dẫn và quy chế',
+    key: 'community', label: 'Cộng đồng',
     items: [
       { key: 'forum', href: '/community', label: 'Diễn đàn', desc: 'Hỏi đáp, chia sẻ kinh nghiệm', access: 'open' },
-      { key: 'feed', href: '/feed', label: 'Bảng tin', desc: 'Hoạt động của người bạn theo dõi', access: 'member', hideInMenu: true },
+      { key: 'feed', href: '/feed', label: 'Bảng tin', desc: 'Hoạt động của người bạn theo dõi', access: 'member' },
       { key: 'guide', href: '/guide', label: 'Hướng dẫn cho người mới', desc: 'An toàn, vệ sinh, cân đo, bảo quản', access: 'open' },
       { key: 'governance', href: '/governance', label: 'Quy chế và minh bạch', desc: 'Cách kiểm duyệt, đề cử điều hành viên, số liệu kiểm duyệt', access: 'open' },
       { key: 'developers', href: '/developers', label: 'Dữ liệu mở và API', desc: 'Tải dữ liệu, API công thức', access: 'open' },
@@ -125,7 +123,68 @@ export const PLAN_LIMITS: { label: string; free: string; premium: string }[] = [
   { label: 'Bộ kit theo công thức', free: 'Xem và đặt mua', premium: 'Đăng bán bộ kit cho công thức mở và công thức Pro' },
 ]
 
-export const menuGroups = () => FEATURE_GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => !i.hideInMenu) }))
+/** Mục mua bán chỉ hiện trong menu khi đã có dữ liệu (xem lib/market-open.ts); trang vẫn mở được bằng địa chỉ */
+export type MarketKey = 'suppliers' | 'kits' | 'group_buys'
+export type MarketOpen = Record<MarketKey, boolean>
+
+type MenuEntry = { key: string; /** tên trong menu, nếu khác tên ở bảng so sánh */ label?: string; desc?: string; needs?: MarketKey }
+type MenuGroup = {
+  key: string; label: string; icon: IconName; desc: string
+  /** mục đầu tiên là trang mở ra khi bấm vào tên nhóm */
+  entries: MenuEntry[]
+  /** các trang không có trong menu nhưng vẫn thuộc nhóm, để đánh dấu nhóm đang xem */
+  also?: string[]
+}
+
+/** Menu đầu trang: 4 nhóm theo việc người dùng muốn làm. Phần của riêng thành viên nằm ở trang Của tôi (/my). */
+const MENU: MenuGroup[] = [
+  {
+    key: 'recipes', label: 'Công thức', icon: 'science', desc: 'Tìm, làm theo và chia sẻ công thức', also: ['/recipes', '/exclusive', '/kits'],
+    entries: [
+      { key: 'library', label: 'Tìm công thức', desc: 'Lọc theo nhóm, loại da, độ khó' },
+      { key: 'premium_recipes' },
+      { key: 'new', desc: 'Nhập thành phần, trang gợi ý cách làm và kiểm tra an toàn' },
+      { key: 'kits', needs: 'kits' },
+    ],
+  },
+  {
+    key: 'ingredients', label: 'Nguyên liệu', icon: 'biotech', desc: 'Tra cứu và phân tích thành phần', also: ['/legal', '/skin-research', '/shopping', '/suppliers', '/group-buys'],
+    entries: [
+      { key: 'ingredients', label: 'Tra cứu nguyên liệu', desc: 'Chức năng, liều dùng, đặc tính với da, so sánh' },
+      { key: 'decode', desc: 'Dán nhãn sản phẩm: ước lượng tỷ lệ, tìm chất cấm' },
+      { key: 'skin_match', label: 'Hợp với làn da', desc: 'Xếp hạng nguyên liệu theo loại da của bạn' },
+      { key: 'suppliers', needs: 'suppliers' },
+      { key: 'group_buys', needs: 'group_buys' },
+    ],
+  },
+  {
+    key: 'make', label: 'Tự pha', icon: 'handyman', desc: 'Từ ý tưởng tới mẻ đầu tiên',
+    entries: [
+      { key: 'lab', desc: 'Thử tỷ lệ, xem độ hợp da, pH và cảnh báo' },
+      { key: 'guide', label: 'Bắt đầu từ đây', desc: 'Cho người mới: an toàn, vệ sinh, cân đo, bảo quản' },
+      { key: 'templates', label: 'Mẫu công thức', desc: 'Khung sẵn theo loại sản phẩm: % từng pha, pH, cách làm' },
+      { key: 'equipment' },
+    ],
+  },
+  {
+    key: 'community', label: 'Cộng đồng', icon: 'groups', desc: 'Hỏi đáp và chia sẻ', also: ['/feed', '/governance', '/u'],
+    entries: [{ key: 'forum' }, { key: 'sharing' }],
+  },
+]
+
+export type MenuItem = { key: string; href: string; label: string; desc: string; pro: boolean }
+export type Menu = Omit<MenuGroup, 'entries'> & { items: MenuItem[] }
+
+export function menuGroups(open: MarketOpen): Menu[] {
+  const all = new Map(FEATURE_GROUPS.flatMap((g) => g.items).map((f) => [f.key, f]))
+  return MENU.map(({ entries, ...g }) => ({
+    ...g,
+    items: entries.filter((e) => !e.needs || open[e.needs]).flatMap((e) => {
+      const f = all.get(e.key)
+      return f ? [{ key: f.key, href: f.href, label: e.label ?? f.label, desc: e.desc ?? f.desc, pro: f.access === 'premium' }] : []
+    }),
+  }))
+}
 
 /** Tên hiển thị hai gói (mã trong CSDL vẫn là premium) */
 export const PLAN_NAME = { free: 'Miễn phí', pro: 'Pro' } as const

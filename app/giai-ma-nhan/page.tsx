@@ -12,7 +12,6 @@ import { loadAnalysis } from '@/lib/analyze-load'
 import { ING_FUNCTION } from '@/lib/ingredients'
 import { CONFIDENCE_VI, decodeLabel, type DecodeInput, type DecodeResult } from '@/lib/decode'
 import { CLAIM_RULE_SELECT, MAX_CLAIM, checkClaims, type ClaimHit, type ClaimItem, type ClaimRule } from '@/lib/claims'
-import DevFlow from '@/components/DevFlow'
 import SuggestedProcess from '@/components/SuggestedProcess'
 import { suggestProcess } from '@/lib/suggest-process'
 
@@ -127,9 +126,8 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
   const loginNext = `/giai-ma-nhan${text ? `?f=${encodeURIComponent(text.slice(0, 1500))}` : ''}`
   return (
     <>
-      <DevFlow current={1} />
       <header className="page-head">
-        <span className="chip doc-eyebrow"><Icon name="science" /> Công thức</span>
+        <span className="chip doc-eyebrow"><Icon name="biotech" /> Nguyên liệu</span>
         <h1>Phân tích thành phần mỹ phẩm</h1>
         <p className="lead">
           Dán bảng thành phần trên nhãn một sản phẩm. Từ thứ tự ghi nhãn, OpenCosmetic ước lượng khoảng tỷ lệ của từng chất, nhận diện chức
