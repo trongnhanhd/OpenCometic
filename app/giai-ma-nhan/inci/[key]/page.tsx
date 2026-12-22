@@ -73,7 +73,7 @@ export default async function InciInfoPage({ params }: Props) {
   return (
     <>
       <nav className="crumbs small" aria-label="Đường dẫn">
-        <Link href="/giai-ma-nhan">Giải mã nhãn INCI</Link><span aria-hidden="true">/</span>
+        <Link href="/giai-ma-nhan">Phân tích thành phần mỹ phẩm</Link><span aria-hidden="true">/</span>
         <Link href="/giai-ma-nhan/danh-muc">Danh mục INCI</Link><span aria-hidden="true">/</span>
         <span>{e.inci_name}</span>
       </nav>
@@ -173,7 +173,7 @@ export default async function InciInfoPage({ params }: Props) {
       </p>
       <p className="row wrap-row">
         <Link className="btn secondary pill" href="/giai-ma-nhan/danh-muc">‹ Danh mục INCI</Link>
-        <Link className="btn secondary pill" href="/giai-ma-nhan">Giải mã một nhãn</Link>
+        <Link className="btn secondary pill" href="/giai-ma-nhan">Phân tích một nhãn</Link>
       </p>
     </>
   )

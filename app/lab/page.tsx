@@ -48,7 +48,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
   if (sp.src === 'template' && rows.length && !source)
     source = 'công thức khởi điểm từ mẫu hồ sơ công thức, chưa qua kiểm nghiệm. Chỉnh dầu, hoạt chất theo hồ sơ da và xem cảnh báo trước khi làm'
   if (sp.src === 'decode' && rows.length && !source)
-    source = 'tỷ lệ ước lượng từ nhãn đã giải mã, không phải công thức thật của nhà sản xuất. Chỉnh lại tỷ lệ và thay các chất còn thiếu trước khi làm'
+    source = 'tỷ lệ ước lượng từ nhãn đã phân tích, không phải công thức thật của nhà sản xuất. Chỉnh lại tỷ lệ và thay các chất còn thiếu trước khi làm'
 
   // Gửi kèm trang phần cần để chấm điểm ngay; FormulaLab tải nốt danh sách đầy đủ (/lab/ingredients) sau khi mở
   const inRows = new Set(rows.map((x) => x.id))

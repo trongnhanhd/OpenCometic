@@ -10,7 +10,7 @@ import { plainPattern } from '@/lib/search'
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Danh mục INCI',
-  description: 'Tra cứu tên INCI mà trang Giải mã nhãn nhận diện được: chức năng, chất cấm, chất bị hạn chế, chất gây dị ứng hương liệu.',
+  description: 'Tra cứu tên INCI mà trang Phân tích thành phần mỹ phẩm nhận diện được: chức năng, chất cấm, chất bị hạn chế, chất gây dị ứng hương liệu.',
 }
 
 const PER_PAGE = 50
@@ -28,7 +28,7 @@ type Row = {
 type LibRow = { id: string; inci_name: string; name_vi: string; functions: string[]; typical_use_max: number | null }
 type CatRow = { inci_key: string; inci_name: string; functions: string[]; is_fragrance_allergen: boolean }
 
-/** Cờ quy định EU của chất trong danh mục, theo các mục phụ lục đã liên kết (cùng dữ liệu trang Giải mã dùng). */
+/** Cờ quy định EU của chất trong danh mục, theo các mục phụ lục đã liên kết (cùng dữ liệu trang phân tích dùng). */
 function catalogFlag(c: CatRow, annexes: Set<string> | undefined): Row['flag'] {
   if (annexes?.has('II')) return { cls: annexes.size > 1 ? 'warn' : 'fail', text: annexes.size > 1 ? 'Cấm có điều kiện (Phụ lục II)' : 'Cấm (EU Phụ lục II)' }
   if (annexes?.has('III')) return { cls: 'warn', text: 'Hạn chế (Phụ lục III)' }
@@ -114,13 +114,13 @@ export default async function InciCatalogPage({ searchParams }: { searchParams: 
   return (
     <>
       <nav className="crumbs small" aria-label="Đường dẫn">
-        <Link href="/giai-ma-nhan">Giải mã nhãn INCI</Link><span aria-hidden="true">/</span><span>Danh mục INCI</span>
+        <Link href="/giai-ma-nhan">Phân tích thành phần mỹ phẩm</Link><span aria-hidden="true">/</span><span>Danh mục INCI</span>
       </nav>
       <header className="page-head">
         <span className="chip doc-eyebrow"><Icon name="science" /> Công thức</span>
         <h1>Danh mục INCI</h1>
         <p className="lead">
-          Các tên INCI mà trang Giải mã nhãn nhận diện được: nguyên liệu trong thư viện và các chất trong danh mục CosIng của EU. Bấm tên một
+          Các tên INCI mà trang Phân tích thành phần mỹ phẩm nhận diện được: nguyên liệu trong thư viện và các chất trong danh mục CosIng của EU. Bấm tên một
           chất để mở bảng thông tin.
         </p>
       </header>

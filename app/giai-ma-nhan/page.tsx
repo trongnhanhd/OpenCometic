@@ -18,10 +18,13 @@ import { suggestProcess } from '@/lib/suggest-process'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
-  title: 'Giải mã nhãn INCI',
+  title: 'Phân tích thành phần mỹ phẩm',
   description:
     'Dán bảng thành phần trên nhãn mỹ phẩm: ước lượng tỷ lệ từng chất từ thứ tự ghi nhãn, nhận diện chức năng, chất cấm, kiểm tra lời quảng cáo và mở bản ước lượng trong phòng pha chế.',
 }
+
+// Thông báo của hàm start_label_analysis trong cơ sở dữ liệu còn dùng tên cũ của công cụ
+const shownError = (m: string) => m.replaceAll('giải mã', 'phân tích')
 
 const MAX_TEXT = 6000
 const FREE_LIMIT = 5
@@ -70,7 +73,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
   // Ghi một lượt rồi chuyển sang địa chỉ ổn định ?id=, để tải lại trang không tính thêm lượt
   if (text.trim() && user && !sp.id && !fromRecipe) {
     const { data, error: e } = await supabase.rpc('start_label_analysis', { p_text: text, p_product_type: productType, p_claim: claim || null })
-    if (e) error = e.message
+    if (e) error = shownError(e.message)
     else {
       const q = new URLSearchParams({ id: String((data as { id: number }).id) })
       if (sp.kv) q.set('kv', kv)
@@ -80,10 +83,10 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
   }
   if (fromRecipe && user && text.trim()) {
     const { error: e } = await supabase.rpc('start_label_analysis', { p_text: text, p_product_type: productType, p_claim: claim || null })
-    if (e) error = e.message
+    if (e) error = shownError(e.message)
   }
 
-  // Mở lại nhãn đã giải mã: không tính lượt
+  // Mở lại nhãn đã phân tích: không tính lượt
   let savedId: number | null = null
   if (sp.id && user) {
     const { data: row } = await supabase.from('label_analyses').select('id, label_text, product_type, claim_text').eq('id', Number(sp.id) || 0).maybeSingle()
@@ -127,7 +130,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
       <DevFlow current={1} />
       <header className="page-head">
         <span className="chip doc-eyebrow"><Icon name="science" /> Công thức</span>
-        <h1>Giải mã nhãn INCI</h1>
+        <h1>Phân tích thành phần mỹ phẩm</h1>
         <p className="lead">
           Dán bảng thành phần trên nhãn một sản phẩm. Từ thứ tự ghi nhãn, OpenCosmetic ước lượng khoảng tỷ lệ của từng chất, nhận diện chức
           năng, chất cấm, kiểm tra lời quảng cáo, rồi cho bạn mở bản ước lượng trong phòng pha chế để tự làm phiên bản của mình.
@@ -186,12 +189,12 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
         </div>
         <div className="form-foot">
           {user ? (
-            <button className="btn pill" type="submit"><Icon name="search" /> Giải mã</button>
+            <button className="btn pill" type="submit"><Icon name="search" /> Phân tích</button>
           ) : (
-            <Link className="btn pill" href={`/login?next=${encodeURIComponent(loginNext)}`}>Đăng nhập để giải mã</Link>
+            <Link className="btn pill" href={`/login?next=${encodeURIComponent(loginNext)}`}>Đăng nhập để phân tích</Link>
           )}
           <span className="muted small">
-            {isPremium ? 'Mở lại nhãn đã giải mã không tính lượt.' : `Gói Miễn phí ${FREE_LIMIT} nhãn mỗi tháng; mở lại hoặc giải mã lại đúng nhãn cũ không tính lượt.`}
+            {isPremium ? 'Mở lại nhãn đã phân tích không tính lượt.' : `Gói Miễn phí ${FREE_LIMIT} nhãn mỗi tháng; mở lại hoặc phân tích lại đúng nhãn cũ không tính lượt.`}
           </span>
         </div>
       </form>
@@ -203,7 +206,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
         </div>
       )}
       {!user && text.trim() && (
-        <p className="notice small" id="ket-qua"><Icon name="lock" /> <span>Đăng nhập (miễn phí) để giải mã nhãn này.</span></p>
+        <p className="notice small" id="ket-qua"><Icon name="lock" /> <span>Đăng nhập (miễn phí) để phân tích nhãn này.</span></p>
       )}
 
       {view && (
@@ -283,7 +286,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
 
       {recent.length > 0 && (
         <section className="decode-recent">
-          <h2 className="analyze-h3">Nhãn đã giải mã</h2>
+          <h2 className="analyze-h3">Nhãn đã phân tích</h2>
           <ul className="plain-list small">
             {recent.map((r) => (
               <li key={r.id}>
