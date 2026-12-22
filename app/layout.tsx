@@ -157,12 +157,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link prefetch={false} href="/transparency">Minh bạch kiểm duyệt</Link>
                 <Link prefetch={false} href="/nang-cap#so-sanh">Gói Miễn phí và Pro</Link>
                 <Link prefetch={false} href="/suppliers">Nơi bán nguyên liệu</Link>
-                <a href="https://github.com/trongnhanhd/OpenCometic/blob/main/CONTRIBUTING.md">Đóng góp mã nguồn</a>
               </div>
               <div>
-                <strong>Dữ liệu và pháp lý</strong>
-                <Link prefetch={false} href="/developers">Dữ liệu mở và API</Link>
-                <a href="/api/export">Tải toàn bộ dữ liệu (JSON)</a>
+                <strong>Pháp lý</strong>
                 <Link prefetch={false} href="/terms">Điều khoản sử dụng</Link>
                 <Link prefetch={false} href="/privacy">Quyền riêng tư</Link>
                 <Link prefetch={false} href="/en" hrefLang="en">English</Link>

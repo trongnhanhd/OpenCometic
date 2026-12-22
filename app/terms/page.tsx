@@ -43,8 +43,7 @@ export default function TermsPage() {
             có thể bị khoá tài khoản và chấm dứt gói mà không hoàn tiền.
           </li>
           <li>
-            Không dùng bot, công cụ cào hay tài khoản dùng chung để thu thập hàng loạt nội dung, kể cả để huấn luyện AI. Công thức mở lấy qua{' '}
-            <Link href="/developers">dữ liệu mở</Link>; truy cập tự động vào các trang khác sẽ bị chặn.
+            Không dùng bot, công cụ cào hay tài khoản dùng chung để thu thập hàng loạt nội dung, kể cả để huấn luyện AI. Truy cập tự động sẽ bị chặn.
           </li>
           <li>Giá và cách thanh toán của từng gói được ghi tại trang <Link href="/nang-cap">Pro</Link> và <Link href="/?tab=pro&dat=1">Đặt thiết kế</Link>. Có vướng mắc về thanh toán, hãy liên hệ quản trị viên.</li>
         </ul>

@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
       { source: '/premium', destination: '/nang-cap', permanent: true },
       // Công cụ kiểm tra kết hợp đã bỏ: liên kết cũ về thư viện nguyên liệu
       { source: '/ingredients/check', destination: '/ingredients', permanent: false },
+      // Trang dữ liệu mở và API đã bỏ
+      { source: '/developers', destination: '/about', permanent: false },
     ]
   },
   async headers() {

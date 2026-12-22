@@ -1,5 +1,5 @@
 // Chặn bot cào dữ liệu và giới hạn tần suất truy cập theo IP, chạy trong proxy.ts trước mọi trang.
-// Dữ liệu mở (CC BY-SA) vẫn tải được qua /api/export, /api/recipes/... và /schema/..., chỉ bị giới hạn tần suất.
+// Nút tải từng công thức (/api/recipes/...) dành cho người dùng trình duyệt và có giới hạn riêng, chặt hơn trang thường.
 
 /** Công cụ cào/tải tự động và bot thu thập dữ liệu huấn luyện AI: không được mở trang HTML */
 const BLOCKED_UA = new RegExp(
@@ -16,8 +16,8 @@ const BLOCKED_UA = new RegExp(
   'i',
 )
 
-/** Đường dẫn dữ liệu mở: công cụ dòng lệnh được dùng, theo trang /developers */
-const OPEN_DATA = /^\/(api\/export|api\/recipes\/|schema\/)/
+/** Tải từng công thức dạng JSON, CSV */
+const DOWNLOADS = /^\/api\/recipes\//
 
 /** Bot nào cũng phải đọc được robots.txt để biết mình bị cấm */
 const ALWAYS = /^\/(robots\.txt|manifest\.webmanifest)$/
@@ -58,15 +58,14 @@ export type GuardResult = { ok: true } | { ok: false; status: 403 | 429; message
 export function guard(pathname: string, method: string, headers: Headers, now = Date.now()): GuardResult {
   if (ALWAYS.test(pathname) || WEBHOOKS.test(pathname)) return { ok: true }
   const ua = headers.get('user-agent') ?? ''
-  const isData = OPEN_DATA.test(pathname)
-  if (!isData && (!ua.trim() || BLOCKED_UA.test(ua))) {
-    return { ok: false, status: 403, message: 'Truy cập tự động bị chặn. Dữ liệu mở có tại /developers.' }
+  if (!ua.trim() || BLOCKED_UA.test(ua)) {
+    return { ok: false, status: 403, message: 'Truy cập tự động bị chặn.' }
   }
   // Chỉ đếm yêu cầu đọc; gửi form (POST) đã có giới hạn riêng ở từng thao tác
   if (method !== 'GET' && method !== 'HEAD') return { ok: true }
   // Next.js tự tải trước các liên kết đang hiện trên màn hình: không tính vào giới hạn
   if (headers.get('next-router-prefetch')) return { ok: true }
-  const kind = isData ? 'data' : 'page'
+  const kind = DOWNLOADS.test(pathname) ? 'data' : 'page'
   const r = hit(`${kind}:${clientIp(headers)}`, LIMITS[kind], now)
   if (!r.ok) return { ok: false, status: 429, message: 'Bạn truy cập quá nhanh. Hãy thử lại sau ít phút.', retryAfter: r.retry }
   return { ok: true }

@@ -76,7 +76,7 @@ export default async function About() {
         <p>
           Công thức và cảnh báo được chia sẻ theo <a href={LICENSE_URL} rel="license">Creative Commons Ghi công – Chia sẻ tương tự 4.0 (CC BY-SA 4.0)</a>.
           Bạn được sao chép, chỉnh sửa và phân phối lại, kể cả cho mục đích thương mại, miễn là ghi nguồn và chia sẻ bản phái sinh theo
-          cùng giấy phép. File tải về đã kèm sẵn dòng ghi nguồn. Toàn bộ dữ liệu: <a href="/api/export">/api/export</a>.
+          cùng giấy phép. File tải về đã kèm sẵn dòng ghi nguồn.
         </p>
         <h2 id="mien-tru-trach-nhiem">Miễn trừ trách nhiệm</h2>
         <p>

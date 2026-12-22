@@ -183,15 +183,6 @@ export async function loadRecipe(supabase: SupabaseClient, slug: string): Promis
   return shapeRecipe(data, warnings, related)
 }
 
-/** Mọi công thức mở đang xuất bản (không gồm premium và độc quyền), với số truy vấn cố định (3) dù có bao nhiêu công thức. */
-export async function loadPublishedRecipes(supabase: SupabaseClient): Promise<FullRecipe[]> {
-  const { data, error } = await supabase.from('recipes').select(RECIPE_SELECT).eq('status', 'published').eq('visibility', 'public').order('slug')
-  if (error) throw new Error(error.message)
-  const rows = (data ?? []) as any[]
-  const [warnings, related] = await Promise.all([loadWarnings(supabase, rows), loadRelated(supabase, rows)])
-  return rows.map((r) => shapeRecipe(r, warnings, related))
-}
-
 export const grams = (pct: number, batch: number) => Math.round(pct * batch) / 100
 
 /** Định dạng tải về: tự chứa, kèm giấy phép và ghi nguồn theo CC BY-SA. */
