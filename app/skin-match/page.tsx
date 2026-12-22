@@ -24,7 +24,7 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
   const sp = await searchParams
   const { supabase, user, isPremium } = await getViewer()
   const [data, profRes] = await Promise.all([
-    loadLabData(supabase),
+    loadLabData(),
     user ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }) : null,
   ])
   const profiles = (profRes?.data ?? []) as SkinProfile[]

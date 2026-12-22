@@ -36,9 +36,10 @@ export async function proxy(request: NextRequest) {
       },
     },
   })
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  // getClaims làm mới phiên khi hết hạn và kiểm chữ ký token ngay tại chỗ (khoá bất đối xứng),
+  // nên không phải gọi máy chủ xác thực ở mỗi request. Quyền xem dữ liệu vẫn do getViewer và RLS quyết định.
+  const { data: auth } = await supabase.auth.getClaims()
+  const user = auth?.claims.sub
 
   const { pathname, search } = request.nextUrl
   if (!user && requiresLogin(pathname)) {

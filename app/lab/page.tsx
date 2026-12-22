@@ -19,7 +19,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
   const { supabase, user, isPremium } = await getViewer()
 
   const [data, profiles, recipe] = await Promise.all([
-    loadLabData(supabase),
+    loadLabData(),
     user ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }) : null,
     sp.recipe
       ? supabase.from('recipes').select('title_vi, product_type, ph_min, ph_max, recipe_items(ingredient_id, percentage)').eq('slug', sp.recipe).maybeSingle()

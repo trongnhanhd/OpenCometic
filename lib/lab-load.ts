@@ -1,6 +1,7 @@
-import type { SupabaseClient } from '@supabase/supabase-js'
+import { unstable_cache } from 'next/cache'
 import type { LabData, LabIngredient, LabLimit } from './lab'
 import type { HlbInfo, HlbKind } from './hlb'
+import { createPublicClient } from './supabase/server'
 
 const num = (x: unknown) => (x == null ? null : Number(x))
 /** Dòng ingredient_hlb thành HlbInfo */
@@ -8,8 +9,23 @@ export function toHlbInfo(h: { hlb: unknown; required_hlb: unknown; kind: unknow
   return { hlb: num(h.hlb), required_hlb: num(h.required_hlb), kind: h.kind as HlbKind, partition_k: num(h.partition_k), source_url: (h.source_url as string) ?? null, note: (h.note_vi as string) ?? null }
 }
 
-/** Dữ liệu cho phòng pha chế và gợi ý nguyên liệu: đặc tính, trọng số theo loại da, nguyên liệu đã duyệt, giới hạn EU */
-export async function loadLabData(supabase: SupabaseClient): Promise<LabData> {
+/**
+ * Dữ liệu cho phòng pha chế và gợi ý nguyên liệu: đặc tính, trọng số theo loại da, nguyên liệu đã duyệt, giới hạn EU.
+ * Toàn bộ là dữ liệu công khai, giống nhau với mọi người xem, nên lưu đệm chung 5 phút.
+ */
+export async function loadLabData(): Promise<LabData> {
+  try {
+    return await cachedLabData()
+  } catch (e) {
+    // Trang vẫn mở được, chỉ thiếu phần chấm điểm
+    console.error(e)
+    return { traits: [], weights: {}, concernTraits: {}, ingredients: [], limits: [], hlb: {} }
+  }
+}
+const cachedLabData = unstable_cache(readLabData, ['lab-data'], { revalidate: 300, tags: ['ingredients'] })
+
+async function readLabData(): Promise<LabData> {
+  const supabase = createPublicClient()
   const [traits, weights, concernTraits, ingTraits, ings, limits, hlb] = await Promise.all([
     supabase.from('skin_traits').select('code, name_vi, ref_pct, rinse_off_full'),
     supabase.from('skin_trait_weights').select('trait, skin_type, weight'),
@@ -19,6 +35,9 @@ export async function loadLabData(supabase: SupabaseClient): Promise<LabData> {
     supabase.from('regulatory_limits').select('ingredient_id, product_type, max_pct, acid_factor, ref').eq('jurisdiction', 'EU'),
     supabase.from('ingredient_hlb').select('ingredient_id, hlb, required_hlb, kind, partition_k, source_url, note_vi'),
   ])
+  // Báo lỗi thay vì trả danh sách rỗng, để không lưu đệm kết quả thiếu
+  const failed = [traits, weights, concernTraits, ingTraits, ings, limits, hlb].find((r) => r.error)
+  if (failed?.error) throw new Error(`Không đọc được dữ liệu phòng pha chế: ${failed.error.message}`)
 
   const tmap = new Map((ingTraits.data ?? []).map((t) => [t.ingredient_id as string, t]))
   const w: LabData['weights'] = {}

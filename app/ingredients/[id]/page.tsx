@@ -99,33 +99,58 @@ export default async function IngredientPage({ params, searchParams }: { params:
   const ing = ingData as LibraryIngredient | null
   if (!ing || (ing.status !== 'approved' && !isStaff)) notFound()
 
+  // Các truy vấn không phụ thuộc nhau: gửi cùng lúc thay vì chờ từng đợt
   const [
-    { data: limitData }, { data: regionData }, { data: traitRow }, { data: traitNames }, { data: guideData }, { data: rangeData },
-    { data: warnData }, { data: usedData }, { data: postData }, { data: reviewData }, { data: statData }, { data: sourceData },
+    [
+      { data: limitData }, { data: regionData }, { data: traitRow }, { data: traitNames }, { data: guideData }, { data: rangeData },
+      { data: warnData }, { data: usedData }, { data: postData }, { data: reviewData }, { data: statData }, { data: sourceData },
+    ],
+    { data: mySrcData },
+    [lab, profRes],
+    [{ data: sellerRows }, { data: priceStatRows }, { data: offerRows }, provinces, area, { data: gbRows }, { data: listingRows }],
+    [{ data: watchRow }, { data: pantryRow }],
+    [{ data: subData }, { data: allIng }],
   ] = await Promise.all([
-    supabase.from('regulatory_limits').select('id, jurisdiction, ref, product_type, max_pct, basis, conditions, note, source:sources(title, url)').eq('ingredient_id', id).order('jurisdiction'),
-    supabase.from('legal_regions').select('code, name_vi'),
-    supabase.from('ingredient_skin_traits').select('traits, comedogenic').eq('ingredient_id', id).maybeSingle(),
-    supabase.from('skin_traits').select('code, name_vi'),
-    isPremium ? supabase.from('ingredient_guides').select('role_vi, ph_min, ph_max, ph_note_vi, add_phase_vi, pairs_note_vi, avoid_vi, protection_vi, notes_vi').eq('ingredient_id', id).maybeSingle() : Promise.resolve({ data: null }),
-    isPremium ? supabase.from('ingredient_effect_ranges').select('id, effect_vi, min_pct, max_pct, note_vi').eq('ingredient_id', id).order('position') : Promise.resolve({ data: [] }),
-    supabase.from('safety_warnings').select('id, scope, target_id, severity, category, text_vi, status, created_by, created_by_name, created_at, review_note').eq('scope', 'ingredient').eq('target_id', id),
-    supabase.from('recipe_items').select('recipe:recipes(slug, title_vi, status, visibility)').eq('ingredient_id', id).limit(200),
-    supabase.from('forum_posts').select('id, category, title, reply_count, created_at').eq('ingredient_id', id).eq('status', 'visible').order('last_activity_at', { ascending: false }).limit(5),
-    supabase.from('ingredient_reviews').select('id, user_id, stars, quality, ease, scent, where_to_buy, body, status, created_at, updated_at, author:profiles(display_name)').eq('ingredient_id', id).order('created_at', { ascending: false }),
-    supabase.from('ingredient_review_stats').select('ingredient_id, review_count, avg_stars, avg_quality, avg_ease, avg_scent').eq('ingredient_id', id).maybeSingle(),
-    ing.source_ids.length ? supabase.from('sources').select('id, title, url').in('id', ing.source_ids) : Promise.resolve({ data: [] }),
+    Promise.all([
+      supabase.from('regulatory_limits').select('id, jurisdiction, ref, product_type, max_pct, basis, conditions, note, source:sources(title, url)').eq('ingredient_id', id).order('jurisdiction'),
+      supabase.from('legal_regions').select('code, name_vi'),
+      supabase.from('ingredient_skin_traits').select('traits, comedogenic').eq('ingredient_id', id).maybeSingle(),
+      supabase.from('skin_traits').select('code, name_vi'),
+      isPremium ? supabase.from('ingredient_guides').select('role_vi, ph_min, ph_max, ph_note_vi, add_phase_vi, pairs_note_vi, avoid_vi, protection_vi, notes_vi').eq('ingredient_id', id).maybeSingle() : Promise.resolve({ data: null }),
+      isPremium ? supabase.from('ingredient_effect_ranges').select('id, effect_vi, min_pct, max_pct, note_vi').eq('ingredient_id', id).order('position') : Promise.resolve({ data: [] }),
+      supabase.from('safety_warnings').select('id, scope, target_id, severity, category, text_vi, status, created_by, created_by_name, created_at, review_note').eq('scope', 'ingredient').eq('target_id', id),
+      supabase.from('recipe_items').select('recipe:recipes(slug, title_vi, status, visibility)').eq('ingredient_id', id).limit(200),
+      supabase.from('forum_posts').select('id, category, title, reply_count, created_at').eq('ingredient_id', id).eq('status', 'visible').order('last_activity_at', { ascending: false }).limit(5),
+      supabase.from('ingredient_reviews').select('id, user_id, stars, quality, ease, scent, where_to_buy, body, status, created_at, updated_at, author:profiles(display_name)').eq('ingredient_id', id).order('created_at', { ascending: false }),
+      supabase.from('ingredient_review_stats').select('ingredient_id, review_count, avg_stars, avg_quality, avg_ease, avg_scent').eq('ingredient_id', id).maybeSingle(),
+      ing.source_ids.length ? supabase.from('sources').select('id, title, url').in('id', ing.source_ids) : Promise.resolve({ data: [] }),
+    ]),
+    user ? supabase.from('my_ingredient_sources').select('id, name, kind, stage').eq('ingredient_id', id).order('updated_at', { ascending: false }) : Promise.resolve({ data: [] }),
+    Promise.all([
+      loadLabData(),
+      user ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }).limit(1) : null,
+    ]),
+    Promise.all([
+      supabase.from('supplier_ingredients').select('supplier:suppliers(id, name, city, province, ships_nationwide, status, owner_id)').eq('ingredient_id', id).limit(50),
+      supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).eq('ingredient_id', id),
+      supabase.from('ingredient_offers').select('id, kind, amount_g, price_vnd, province, area, status, created_at').eq('ingredient_id', id).eq('status', 'open').order('created_at', { ascending: false }).limit(30),
+      loadProvinces(supabase),
+      myArea(supabase, user?.id),
+      supabase.from('group_buys').select('id, pack_g, pack_price_vnd, shipping_vnd, province, area, deadline, status').eq('ingredient_id', id).eq('status', 'open').order('deadline').limit(20),
+      supabase.from('supplier_listings').select(LISTING_SELECT).eq('ingredient_id', id).eq('status', 'visible').limit(200),
+    ]),
+    Promise.all([
+      user ? supabase.from('ingredient_watches').select('ingredient_id').eq('ingredient_id', id).maybeSingle() : Promise.resolve({ data: null }),
+      user ? supabase.from('my_pantry').select('ingredient_id').eq('ingredient_id', id).maybeSingle() : Promise.resolve({ data: null }),
+    ]),
+    Promise.all([
+      supabase.from('ingredient_substitutes').select(SUBSTITUTE_SELECT).or(`ingredient_id.eq.${id},substitute_id.eq.${id}`).order('created_at'),
+      user ? supabase.from('ingredients').select('id, name_vi').eq('status', 'approved').neq('id', id).order('name_vi') : Promise.resolve({ data: [] }),
+    ]),
   ])
-  const { data: mySrcData } = user
-    ? await supabase.from('my_ingredient_sources').select('id, name, kind, stage').eq('ingredient_id', id).order('updated_at', { ascending: false })
-    : { data: [] }
   const mySources = (mySrcData ?? []) as { id: number; name: string; kind: string; stage: string }[]
 
   // Hợp với loại da nào: chấm nguyên liệu dùng riêng, theo mô hình phòng pha chế
-  const [lab, profRes] = await Promise.all([
-    loadLabData(supabase),
-    user ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }).limit(1) : null,
-  ])
   const hlbInfo = lab.hlb?.[id] ?? null
   // Công thức thử: dầu 20% trong nước để xem HLB cần; chất bảo quản 1% trong nền 25% dầu
   const short = id.replace(/^ing_/, '')
@@ -146,15 +171,6 @@ export default async function IngredientPage({ params, searchParams }: { params:
   const traits = (traitRow ?? null) as { traits: string[]; comedogenic: number | null } | null
   const guide = (guideData ?? null) as Guide | null
   const ranges = (rangeData ?? []) as Range[]
-  const [{ data: sellerRows }, { data: priceStatRows }, { data: offerRows }, provinces, area, { data: gbRows }, { data: listingRows }] = await Promise.all([
-    supabase.from('supplier_ingredients').select('supplier:suppliers(id, name, city, province, ships_nationwide, status, owner_id)').eq('ingredient_id', id).limit(50),
-    supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).eq('ingredient_id', id),
-    supabase.from('ingredient_offers').select('id, kind, amount_g, price_vnd, province, area, status, created_at').eq('ingredient_id', id).eq('status', 'open').order('created_at', { ascending: false }).limit(30),
-    loadProvinces(supabase),
-    myArea(supabase, user?.id),
-    supabase.from('group_buys').select('id, pack_g, pack_price_vnd, shipping_vnd, province, area, deadline, status').eq('ingredient_id', id).eq('status', 'open').order('deadline').limit(20),
-    supabase.from('supplier_listings').select(LISTING_SELECT).eq('ingredient_id', id).eq('status', 'visible').limit(200),
-  ])
   // Giá niêm yết của cửa hàng liên kết: các cỡ gói của mỗi cửa hàng, rẻ nhất mỗi gam trước
   const listingsOf = new Map<number, Listing[]>()
   for (const l of ((listingRows ?? []) as Listing[]).sort((a, b) => Number(b.in_stock) - Number(a.in_stock) || listingVndPerG(a) - listingVndPerG(b))) {
@@ -197,15 +213,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
   const mine = user ? reviews.find((r) => r.user_id === user.id) ?? null : null
   const sources = (sourceData ?? []) as { id: string; title: string; url: string | null }[]
   const range = doseRange(ing.typical_use_min, ing.typical_use_max)
-  const [{ data: watchRow }, { data: pantryRow }] = await Promise.all([
-    user ? supabase.from('ingredient_watches').select('ingredient_id').eq('ingredient_id', id).maybeSingle() : Promise.resolve({ data: null }),
-    user ? supabase.from('my_pantry').select('ingredient_id').eq('ingredient_id', id).maybeSingle() : Promise.resolve({ data: null }),
-  ])
   const inPantry = !!pantryRow
-  const [{ data: subData }, { data: allIng }] = await Promise.all([
-    supabase.from('ingredient_substitutes').select(SUBSTITUTE_SELECT).or(`ingredient_id.eq.${id},substitute_id.eq.${id}`).order('created_at'),
-    user ? supabase.from('ingredients').select('id, name_vi').eq('status', 'approved').neq('id', id).order('name_vi') : Promise.resolve({ data: [] }),
-  ])
   const subs = (subData ?? []) as unknown as Substitute[]
   const taken = new Set(subs.map((s) => otherSide(s, id)?.id))
   const choices = ((allIng ?? []) as { id: string; name_vi: string }[]).filter((i) => !taken.has(i.id))
