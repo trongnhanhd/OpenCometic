@@ -114,7 +114,7 @@ export const ACTIVES: Record<string, Active> = {
     how: 'Làm dịu, hỗ trợ phục hồi da kích ứng và sau mụn.', irritancy: 0, phase: 'cool',
   },
   ing_aloe: {
-    id: 'ing_aloe', name: 'Nước ép lá lô hội', inci: 'Aloe Barbadensis Leaf Juice', min: 5, max: 20, evidence: 'emerging',
+    id: 'ing_aloe', name: 'Nước ép lá nha đam', inci: 'Aloe Barbadensis Leaf Juice', min: 5, max: 20, evidence: 'emerging',
     how: 'Làm mát, làm dịu, cấp ẩm nhẹ; thay một phần nước.', irritancy: 0, phase: 'water',
   },
   ing_green_tea: {

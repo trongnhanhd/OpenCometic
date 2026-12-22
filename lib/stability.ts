@@ -189,7 +189,7 @@ export function conclude(samples: StabSample[], ph0: number | null, containsWate
         level: 'pass', code: null, lab: false,
         title: `Đạt thử nhanh: ${hDays >= 28 ? `${hDays} ngày ở 40–45 °C` : `${rDays} ngày ở nhiệt độ phòng`}${fDone ? ', qua 3 chu kỳ đông–rã đông' : ''}`,
         why: 'Không thấy tách lớp, mốc, đổi màu mùi hay pH trôi. Theo kinh nghiệm, 4 tuần ổn định ở 40–45 °C thường tương ứng vài tháng ở nhiệt độ phòng.',
-        fix: 'Đây là thử tự làm tại nhà. Muốn bán, cần kiểm nghiệm độ ổn định và thử thách vi sinh ở phòng thí nghiệm.',
+        fix: 'Đây là thử tự làm tại nhà. Muốn bán, cần kiểm nghiệm độ ổn định và thử hiệu lực bảo quản ở phòng thí nghiệm.',
       })
     else if (samples.some((s) => s.checks.length))
       out.push({

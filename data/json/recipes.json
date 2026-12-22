@@ -456,7 +456,7 @@
   {
     "id": "rcp_aloe_gel",
     "slug": "gel-lo-hoi",
-    "title_vi": "Gel lô hội dịu da",
+    "title_vi": "Gel nha đam dịu da",
     "title_en": "Soothing aloe gel",
     "category": "skin_care",
     "product_type": "leave_on",
@@ -544,7 +544,7 @@
     "steps": [
       "Sát khuẩn dụng cụ.",
       "Hòa tan natri benzoat, kali sorbat và panthenol trong nước.",
-      "Thêm nước lô hội.",
+      "Thêm nước nha đam.",
       "Phân tán xanthan trong glycerin, đổ vào và khuấy đến khi thành gel trong.",
       "Đo pH, chỉnh bằng axit citric đến 4,5–5,0 (bắt buộc để chất bảo quản có hiệu lực).",
       "Đóng vào chai bơm hoặc tuýp; ghi ngày sản xuất."
@@ -605,7 +605,7 @@
       "Potassium Sorbate"
     ],
     "requires_allergen_labelling": false,
-    "search_text": "gel lô hội dịu da soothing aloe gel gel nước làm dịu, bảo quản bằng natri benzoat + kali sorbat (cần ph thấp). nước cất / nước khử ion nước ép lá lô hội glycerin gôm xanthan panthenol (pro-vitamin b5) natri benzoat kali sorbat axit citric aloe barbadensis leaf juice aqua glycerin xanthan gum panthenol sodium benzoate potassium sorbate citric acid",
+    "search_text": "gel nha đam dịu da soothing aloe gel gel nước làm dịu, bảo quản bằng natri benzoat + kali sorbat (cần ph thấp). nước cất / nước khử ion nước ép lá nha đam glycerin gôm xanthan panthenol (pro-vitamin b5) natri benzoat kali sorbat axit citric aloe barbadensis leaf juice aqua glycerin xanthan gum panthenol sodium benzoate potassium sorbate citric acid",
     "publish_blockers": [
       "wrn_r_aloe_ph"
     ]
@@ -1193,7 +1193,7 @@
       }
     ],
     "steps": [
-      "Sát khuẩn và lau khô dụng cụ.",
+      "Sát khuẩn dụng cụ, để khô tự nhiên.",
       "Làm mềm dầu dừa (nếu đông) rồi trộn với dầu hướng dương và vitamin E.",
       "Trộn đều với đường.",
       "Cho vào hũ khô, đậy kín; dùng thìa khô để lấy sản phẩm."
@@ -1314,7 +1314,7 @@
       }
     ],
     "steps": [
-      "Sát khuẩn và lau khô dụng cụ.",
+      "Sát khuẩn dụng cụ, để khô tự nhiên.",
       "Làm mềm bơ hạt mỡ và dầu dừa cách thủy ở 40–50 °C, thêm dầu jojoba và vitamin E.",
       "Để nguội đến khi hơi sệt rồi trộn đều với đường mịn.",
       "Cho vào hũ nhỏ khô, đậy kín.",
@@ -1692,7 +1692,7 @@
       }
     ],
     "steps": [
-      "Sát khuẩn và lau khô dụng cụ, chai có đầu cọ.",
+      "Sát khuẩn dụng cụ, chai có đầu cọ; để khô tự nhiên.",
       "Cân lần lượt các loại dầu vào cốc, khuấy đều.",
       "Rót vào chai có đầu cọ, đậy kín."
     ],
@@ -1760,7 +1760,7 @@
       "max": 5.5
     },
     "estimated_shelf_life_months": 6,
-    "description_vi": "Gel rửa mặt ít bọt, dùng chất làm sạch gốc đường và axit amin, thêm lô hội.",
+    "description_vi": "Gel rửa mặt ít bọt, dùng chất làm sạch gốc đường và axit amin, thêm nha đam.",
     "phases": [
       {
         "code": "A",
@@ -1863,7 +1863,7 @@
     ],
     "steps": [
       "Sát khuẩn dụng cụ.",
-      "Hòa tan natri benzoat và kali sorbat trong nước, thêm nước lô hội (pha A).",
+      "Hòa tan natri benzoat và kali sorbat trong nước, thêm nước nha đam (pha A).",
       "Thêm lần lượt các chất làm sạch (pha B), khuấy chậm để tránh tạo bọt.",
       "Phân tán xanthan trong glycerin (pha C) rồi đổ vào, khuấy đến khi gel đều.",
       "Đo pH, nhỏ dung dịch axit citric từng giọt đến pH 5,0–5,5.",
@@ -1928,7 +1928,7 @@
       "Potassium Sorbate"
     ],
     "requires_allergen_labelling": false,
-    "search_text": "sữa rửa mặt dạng gel dịu nhẹ gentle gel face cleanser gel rửa mặt ít bọt, dùng chất làm sạch gốc đường và axit amin, thêm lô hội. nước cất / nước khử ion nước ép lá lô hội natri benzoat kali sorbat coco-glucoside sodium cocoyl glutamate cocamidopropyl betaine glycerin gôm xanthan axit citric aqua coco-glucoside aloe barbadensis leaf juice sodium cocoyl glutamate cocamidopropyl betaine glycerin sodium benzoate potassium sorbate xanthan gum citric acid",
+    "search_text": "sữa rửa mặt dạng gel dịu nhẹ gentle gel face cleanser gel rửa mặt ít bọt, dùng chất làm sạch gốc đường và axit amin, thêm nha đam. nước cất / nước khử ion nước ép lá nha đam natri benzoat kali sorbat coco-glucoside sodium cocoyl glutamate cocamidopropyl betaine glycerin gôm xanthan axit citric aqua coco-glucoside aloe barbadensis leaf juice sodium cocoyl glutamate cocamidopropyl betaine glycerin sodium benzoate potassium sorbate xanthan gum citric acid",
     "publish_blockers": [
       "wrn_r2_gel_cleanser_1"
     ]
@@ -1998,7 +1998,7 @@
       }
     ],
     "steps": [
-      "Sát khuẩn và lau thật khô dụng cụ, chai bơm.",
+      "Sát khuẩn dụng cụ, chai bơm; để khô tự nhiên hoàn toàn.",
       "Cân các loại dầu vào cốc, thêm polysorbate 80 và vitamin E, khuấy đều.",
       "Thử: nhỏ vài giọt vào nước, hỗn hợp phải chuyển màu sữa.",
       "Rót vào chai bơm khô, đậy kín.",
@@ -2107,7 +2107,7 @@
       }
     ],
     "steps": [
-      "Sát khuẩn và lau khô dụng cụ.",
+      "Sát khuẩn dụng cụ, để khô tự nhiên.",
       "Đeo khẩu trang, cân các loại bột vào hũ khô, đậy nắp lắc đều.",
       "Dùng: trộn khoảng 1 thìa bột với nước sạch hoặc nước hoa hồng thành hỗn hợp sệt, đắp 10 phút rồi rửa sạch trước khi khô hẳn.",
       "Bỏ phần đã trộn nước còn thừa, không cất lại."
@@ -2609,7 +2609,7 @@
       }
     ],
     "steps": [
-      "Sát khuẩn và lau khô dụng cụ, chai thủy tinh tối màu có ống nhỏ giọt.",
+      "Sát khuẩn dụng cụ, chai thủy tinh tối màu có ống nhỏ giọt; để khô tự nhiên.",
       "Cân lần lượt các loại dầu, thêm vitamin E, khuấy nhẹ.",
       "Rót vào chai tối màu, đậy kín.",
       "Dùng: 2–3 giọt sau bước dưỡng ẩm buổi tối."
@@ -3019,7 +3019,7 @@
       "max": 6.0
     },
     "estimated_shelf_life_months": 6,
-    "description_vi": "Gel nước làm dịu với chiết xuất rau má, lô hội, panthenol và allantoin.",
+    "description_vi": "Gel nước làm dịu với chiết xuất rau má, nha đam, panthenol và allantoin.",
     "phases": [
       {
         "code": "A",
@@ -3108,7 +3108,7 @@
     ],
     "steps": [
       "Sát khuẩn dụng cụ.",
-      "Hòa tan allantoin và panthenol trong nước, thêm nước lô hội và chiết xuất rau má.",
+      "Hòa tan allantoin và panthenol trong nước, thêm nước nha đam và chiết xuất rau má.",
       "Phân tán xanthan trong glycerin, đổ vào, khuấy đến khi thành gel trong.",
       "Thêm chất bảo quản, khuấy kỹ.",
       "Đo pH, chỉnh về 5,0–6,0; đóng tuýp hoặc chai bơm."
@@ -3171,7 +3171,7 @@
       "Ethylhexylglycerin"
     ],
     "requires_allergen_labelling": false,
-    "search_text": "gel rau má làm dịu da soothing centella gel gel nước làm dịu với chiết xuất rau má, lô hội, panthenol và allantoin. nước cất / nước khử ion nước ép lá lô hội chiết xuất rau má glycerin gôm xanthan panthenol (pro-vitamin b5) allantoin phenoxyethanol ethylhexylglycerin axit citric aqua aloe barbadensis leaf juice centella asiatica extract glycerin xanthan gum panthenol allantoin phenoxyethanol ethylhexylglycerin citric acid",
+    "search_text": "gel rau má làm dịu da soothing centella gel gel nước làm dịu với chiết xuất rau má, nha đam, panthenol và allantoin. nước cất / nước khử ion nước ép lá nha đam chiết xuất rau má glycerin gôm xanthan panthenol (pro-vitamin b5) allantoin phenoxyethanol ethylhexylglycerin axit citric aqua aloe barbadensis leaf juice centella asiatica extract glycerin xanthan gum panthenol allantoin phenoxyethanol ethylhexylglycerin citric acid",
     "publish_blockers": [
       "wrn_r2_centella_gel_1"
     ]
@@ -3519,7 +3519,7 @@
   {
     "id": "rcp_hydrating_mist",
     "slug": "xit-khoang-duong-am",
-    "title_vi": "Xịt dưỡng ẩm lô hội",
+    "title_vi": "Xịt dưỡng ẩm nha đam",
     "title_en": "Aloe hydrating mist",
     "category": "skin_care",
     "product_type": "leave_on",
@@ -3531,7 +3531,7 @@
       "max": 6.0
     },
     "estimated_shelf_life_months": 6,
-    "description_vi": "Xịt dưỡng ẩm nhẹ dùng trong ngày hoặc trước khi trang điểm: lô hội, glycerin, natri PCA.",
+    "description_vi": "Xịt dưỡng ẩm nhẹ dùng trong ngày hoặc trước khi trang điểm: nha đam, glycerin, natri PCA.",
     "phases": [
       {
         "code": "A",
@@ -3606,7 +3606,7 @@
     ],
     "steps": [
       "Sát khuẩn dụng cụ và chai xịt phun sương.",
-      "Hòa tan glycerin, natri PCA, panthenol trong nước, thêm nước lô hội.",
+      "Hòa tan glycerin, natri PCA, panthenol trong nước, thêm nước nha đam.",
       "Thêm chất bảo quản, khuấy kỹ.",
       "Đo pH, chỉnh về 5,0–6,0; đóng chai xịt."
     ],
@@ -3667,7 +3667,7 @@
       "Ethylhexylglycerin"
     ],
     "requires_allergen_labelling": false,
-    "search_text": "xịt dưỡng ẩm lô hội aloe hydrating mist xịt dưỡng ẩm nhẹ dùng trong ngày hoặc trước khi trang điểm: lô hội, glycerin, natri pca. nước cất / nước khử ion nước ép lá lô hội glycerin natri pca panthenol (pro-vitamin b5) phenoxyethanol ethylhexylglycerin axit citric aqua aloe barbadensis leaf juice glycerin sodium pca panthenol phenoxyethanol ethylhexylglycerin citric acid",
+    "search_text": "xịt dưỡng ẩm nha đam aloe hydrating mist xịt dưỡng ẩm nhẹ dùng trong ngày hoặc trước khi trang điểm: nha đam, glycerin, natri pca. nước cất / nước khử ion nước ép lá nha đam glycerin natri pca panthenol (pro-vitamin b5) phenoxyethanol ethylhexylglycerin axit citric aqua aloe barbadensis leaf juice glycerin sodium pca panthenol phenoxyethanol ethylhexylglycerin citric acid",
     "publish_blockers": [
       "wrn_r2_hydrating_mist_1"
     ]
@@ -3932,7 +3932,7 @@
       }
     ],
     "steps": [
-      "Sát khuẩn và lau khô dụng cụ.",
+      "Sát khuẩn dụng cụ, để khô tự nhiên.",
       "Cân lần lượt các loại dầu, thêm vitamin E, khuấy nhẹ.",
       "Rót vào chai có vòi nhỏ giọt hoặc vòi bơm.",
       "Dùng: 2–4 giọt xoa đều lòng bàn tay rồi vuốt lên ngọn tóc."
@@ -4408,7 +4408,7 @@
       }
     ],
     "steps": [
-      "Sát khuẩn và lau khô dụng cụ.",
+      "Sát khuẩn dụng cụ, để khô tự nhiên.",
       "Đeo khẩu trang, cân các loại bột vào hũ khô, đậy nắp lắc đều.",
       "Cho vào lọ có nắp rắc hoặc dùng cọ phấn.",
       "Dùng: rắc ít bột lên chân tóc, để 2–3 phút rồi chải và vỗ bỏ phần thừa."
@@ -4655,7 +4655,7 @@
       }
     ],
     "steps": [
-      "Sát khuẩn và lau khô dụng cụ.",
+      "Sát khuẩn dụng cụ, để khô tự nhiên.",
       "Cân các loại dầu nền và vitamin E, khuấy đều.",
       "Thêm tinh dầu oải hương sau cùng, khuấy nhẹ.",
       "Rót vào chai tối màu có vòi bơm."
@@ -4783,7 +4783,7 @@
       }
     ],
     "steps": [
-      "Sát khuẩn và lau khô dụng cụ.",
+      "Sát khuẩn dụng cụ, để khô tự nhiên.",
       "Làm mềm dầu dừa (nếu đông) rồi trộn với dầu hướng dương và vitamin E.",
       "Trộn đều bột cà phê khô và đường, đổ dầu vào trộn đến khi ẩm đều.",
       "Cho vào hũ khô, đậy kín; lấy bằng thìa khô."
@@ -5301,7 +5301,7 @@
       }
     ],
     "steps": [
-      "Sát khuẩn và lau khô dụng cụ.",
+      "Sát khuẩn dụng cụ, để khô tự nhiên.",
       "Trộn tinh dầu oải hương với dầu hướng dương (pha B).",
       "Trộn đều các loại muối, rưới pha B lên và đảo kỹ.",
       "Cho vào hũ thủy tinh khô, đậy kín.",
@@ -5593,7 +5593,7 @@
       }
     ],
     "steps": [
-      "Sát khuẩn và lau thật khô dụng cụ; làm ở nơi khô ráo.",
+      "Sát khuẩn dụng cụ, để khô tự nhiên hoàn toàn; làm ở nơi khô ráo.",
       "Đeo găng, kính và khẩu trang; rây và trộn đều pha A.",
       "Làm chảy dầu dừa (dưới 35 °C), thêm tinh dầu cam rồi rưới từ từ vào pha A, bóp đều đến khi nắm lại được như cát ẩm.",
       "Nếu quá khô, xịt rất ít cồn 70% (không dùng nước) rồi trộn tiếp.",

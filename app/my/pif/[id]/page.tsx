@@ -287,7 +287,7 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
               ['micro', 'Thêm phiếu vi sinh'],
               ['heavy_metal', 'Thêm phiếu kim loại nặng'],
               ['stability', 'Thêm báo cáo ổn định'],
-              ['challenge', 'Thêm thử thách vi sinh (ISO 11930)'],
+              ['challenge', 'Thêm thử hiệu lực bảo quản (ISO 11930)'],
               ['ph', 'Thêm kết quả pH'],
             ] as const).map(([kind, title]) => (
               <details key={kind}>

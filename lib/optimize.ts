@@ -50,8 +50,8 @@ export const EMOLLIENTS: Record<string, Emollient> = {
   ing_shea: { spread: 1, greasy: 4, occl: 5, body: 3, note: 'bơ đặc, khoá ẩm mạnh' },
   ing_beeswax: { spread: 1, greasy: 3, occl: 5, body: 5, note: 'sáp, tạo màng và độ cứng' },
   ing_tocopherol: { spread: 2, greasy: 4, occl: 2, note: 'chống oxy hoá, dùng ít' },
-  ing_cetyl_alcohol: { spread: 2, greasy: 1, occl: 2, body: 4, note: 'rượu béo, kem mịn, khô mặt' },
-  ing_cetearyl_alcohol: { spread: 2, greasy: 1, occl: 2, body: 4, note: 'rượu béo, kem dày' },
+  ing_cetyl_alcohol: { spread: 2, greasy: 1, occl: 2, body: 4, note: 'cồn béo, kem mịn, khô mặt' },
+  ing_cetearyl_alcohol: { spread: 2, greasy: 1, occl: 2, body: 4, note: 'cồn béo, kem dày' },
   ing_stearic_acid: { spread: 1, greasy: 1, occl: 2, body: 4, note: 'axit béo, kem lì' },
   ing_glyceryl_stearate: { spread: 2, greasy: 1, occl: 2, body: 3, note: 'đồng nhũ hoá, mịn' },
 }
@@ -141,7 +141,7 @@ export const SENSORY: { key: SensoryKey; label: string; good: 'low' | 'high' | '
   { key: 'greasy', label: 'Nhờn, bóng', good: 'goal', hint: 'Lớp dầu còn lại sau 5 phút' },
   { key: 'tack', label: 'Dính tay', good: 'low', hint: 'Chủ yếu do chất giữ ẩm nồng độ cao' },
   { key: 'occlusion', label: 'Khoá ẩm', good: 'goal', hint: 'Màng giảm mất nước qua da' },
-  { key: 'body', label: 'Độ đặc', good: 'goal', hint: 'Từ rượu béo, sáp, bơ và chất làm đặc' },
+  { key: 'body', label: 'Độ đặc', good: 'goal', hint: 'Từ cồn béo, sáp, bơ và chất làm đặc' },
 ]
 /** Khoảng mong muốn theo mục tiêu (0–10) */
 export const TARGET: Record<Goal, Partial<Record<SensoryKey, [number, number]>>> = {
@@ -248,10 +248,10 @@ export function checks(inp: OptInput): Check[] {
   if (water && oil >= 1 && surf === 0) {
     const ratio = emul / oil
     const need = Math.max(2, Math.round(oil * 0.22 * 10) / 10)
-    if (emul === 0) out.push({ id: 'emulsifier', role: 'Nhũ hoá', level: 'serious', text: `Có ${fmt(oil)}% dầu trong nền nước nhưng không có chất nhũ hoá: sẽ tách lớp.`, fix: `Thêm chất nhũ hoá khoảng ${fmt(need)}% (ví dụ olivate hoặc Montanov 68), cộng 1–2% rượu béo.` })
+    if (emul === 0) out.push({ id: 'emulsifier', role: 'Nhũ hoá', level: 'serious', text: `Có ${fmt(oil)}% dầu trong nền nước nhưng không có chất nhũ hoá: sẽ tách lớp.`, fix: `Thêm chất nhũ hoá khoảng ${fmt(need)}% (ví dụ olivate hoặc Montanov 68), cộng 1–2% cồn béo.` })
     else if (ratio < 0.15) out.push({ id: 'emulsifier', role: 'Nhũ hoá', level: 'warning', text: `Chất nhũ hoá ${fmt(emul)}% cho ${fmt(oil)}% dầu (tỷ lệ ${fmt(ratio * 100)}%, nên 20–25%): dễ tách sau vài tuần.`, fix: `Tăng chất nhũ hoá lên khoảng ${fmt(need)}%.` })
     else out.push({ id: 'emulsifier', role: 'Nhũ hoá', level: 'good', text: `Chất nhũ hoá ${fmt(emul)}% cho ${fmt(oil)}% dầu (tỷ lệ ${fmt(ratio * 100)}%).` })
-    if (oil >= 8 && coEmul === 0 && thick === 0) out.push({ id: 'coemulsifier', role: 'Ổn định nhũ tương', level: 'warning', text: 'Nhũ tương nhiều dầu nhưng không có rượu béo hay chất làm đặc pha nước: kem loãng, dễ tách khi nóng.', fix: 'Thêm 1–2% cetyl alcohol hoặc 0,2–0,3% xanthan.' })
+    if (oil >= 8 && coEmul === 0 && thick === 0) out.push({ id: 'coemulsifier', role: 'Ổn định nhũ tương', level: 'warning', text: 'Nhũ tương nhiều dầu nhưng không có cồn béo hay chất làm đặc pha nước: kem loãng, dễ tách khi nóng.', fix: 'Thêm 1–2% cetyl alcohol hoặc 0,2–0,3% xanthan.' })
   }
   // Bảo quản
   if (water) {

@@ -279,7 +279,7 @@ type FnGuide = { role: string; min: number; max: number; phase: string; note?: s
 /** Hướng dẫn chung theo chức năng CosIng, xếp theo thứ tự ưu tiên khi một chất có nhiều chức năng. */
 export const FUNCTION_GUIDES: [string, FnGuide][] = [
   ['uv-filter', { role: 'Chất lọc UV', min: 1, max: 10, phase: 'Pha dầu (chất tan trong dầu) hoặc pha nước (dạng muối tan).', note: 'Không vượt mức tối đa Phụ lục VI; SPF phải đo thực tế.' }],
-  ['preservative', { role: 'Chất bảo quản', min: 0.1, max: 1, phase: 'Pha nguội, dưới khoảng 40 °C, trừ khi nhà cung cấp hướng dẫn khác.', note: 'Không vượt mức Phụ lục V; phối hợp để phủ cả vi khuẩn và nấm, xác nhận bằng thử thách vi sinh.' }],
+  ['preservative', { role: 'Chất bảo quản', min: 0.1, max: 1, phase: 'Pha nguội, dưới khoảng 40 °C, trừ khi nhà cung cấp hướng dẫn khác.', note: 'Không vượt mức Phụ lục V; phối hợp để phủ cả vi khuẩn và nấm, xác nhận bằng thử hiệu lực bảo quản.' }],
   ['hair-dyeing', { role: 'Chất nhuộm tóc', min: 0.1, max: 2, phase: 'Theo hệ nhuộm (oxy hoá hoặc trực tiếp); nồng độ tính sau khi pha với chất oxy hoá.', note: 'Tuân thủ điều kiện và cảnh báo ghi nhãn ở Phụ lục III.' }],
   ['cosmetic-colorant', { role: 'Chất màu', min: 0.01, max: 5, phase: 'Phân tán trong pha phù hợp (bột màu) hoặc hoà tan (thuốc nhuộm).', note: 'Kiểm tra Phụ lục IV về vùng được dùng (mắt, môi, niêm mạc).' }],
   ['surfactant', { role: 'Chất hoạt động bề mặt', min: 2, max: 15, phase: 'Pha nước, khuấy chậm tránh bọt.', note: 'Tính theo chất hoạt động; sản phẩm lưu trên da dùng mức thấp hơn nhiều.' }],
@@ -606,7 +606,7 @@ export function analyzeFormula(input: {
         level: 'fail',
         text: `Hệ bảo quản chưa phủ đủ: thiếu chống ${!covered.has('bacteria') ? 'vi khuẩn' : 'nấm men / nấm mốc'}. Công thức có nước cần phủ cả hai.`,
       })
-    else checks.push({ level: 'ok', text: 'Hệ bảo quản phủ cả vi khuẩn và nấm (cần xác nhận bằng thử thách vi sinh).' })
+    else checks.push({ level: 'ok', text: 'Hệ bảo quản phủ cả vi khuẩn và nấm (cần xác nhận bằng thử hiệu lực bảo quản).' })
   } else if (preservatives.length === 0 && items.length > 0) {
     checks.push({ level: 'info', text: 'Không thấy pha nước: sản phẩm khan có thể không cần chất bảo quản nếu không tiếp xúc nước khi dùng.' })
   }
@@ -694,7 +694,7 @@ export function analyzeFormula(input: {
     if (catPres.length) {
       const names = catPres.map((c) => c.entry.inci_name).join(', ')
       const i = checks.findIndex((c) => c.text === 'Công thức có nước nhưng chưa có chất bảo quản.')
-      if (i >= 0) checks[i] = { level: 'warn', text: `Chất bảo quản nhận diện qua danh mục: ${names}. Chưa có dữ liệu phổ bảo quản (vi khuẩn, nấm) cho các chất này: kiểm tra tài liệu nhà cung cấp và thử thách vi sinh.` }
+      if (i >= 0) checks[i] = { level: 'warn', text: `Chất bảo quản nhận diện qua danh mục: ${names}. Chưa có dữ liệu phổ bảo quản (vi khuẩn, nấm) cho các chất này: kiểm tra tài liệu nhà cung cấp và thử hiệu lực bảo quản.` }
       else if (checks.some((c) => c.text.startsWith('Hệ bảo quản chưa phủ đủ')))
         checks.push({ level: 'info', text: `Ngoài thư viện còn có chất bảo quản trong danh mục: ${names}; phổ bảo quản của chúng chưa được tính vào đánh giá trên.` })
     }

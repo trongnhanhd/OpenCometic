@@ -31,10 +31,10 @@ const redHatMono = Red_Hat_Mono({ subsets: ['latin'], weight: ['500'], variable:
 // Logo theo bộ nhận diện: ô vuông bo góc chứa biểu tượng, tên Playfair và dòng phụ nhỏ
 function Logo() {
   return (
-    <Link href="/" className="logo brand" aria-label="Open Cosmetic, về trang chủ">
+    <Link href="/" className="logo brand" aria-label="OpenCosmetic, về trang chủ">
       <span className="logo-mark"><LogoSvg size="100%" className="logo-svg" /></span>
       <span className="logo-text">
-        <span className="logo-word">Open Cosmetic</span>
+        <span className="logo-word">OpenCosmetic</span>
         <span className="logo-sub">Công thức mỹ phẩm mở</span>
       </span>
     </Link>

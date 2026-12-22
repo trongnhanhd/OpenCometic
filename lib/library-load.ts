@@ -1,7 +1,7 @@
 import { unstable_cache } from 'next/cache'
 import type { LibraryIngredient } from './ingredients'
 import { readAll } from './read-all'
-import { plainPattern } from './search'
+import { plainPatterns } from './search'
 import { createPublicClient } from './supabase/server'
 
 export type LibraryFilter = { q: string; fn: string | null; ban: boolean }
@@ -14,7 +14,7 @@ async function readChunk({ q, fn, ban }: LibraryFilter, from: number, to: number
     .eq('status', 'approved')
     .order('name_vi')
     .order('id')
-  if (q) query = query.ilike('search_plain', plainPattern(q))
+  if (q) query = query.ilikeAnyOf('search_plain', plainPatterns(q))
   if (fn) query = query.contains('functions', [fn])
   if (ban) query = query.eq('typical_use_max', 0)
   else if (!q) query = query.or('typical_use_max.is.null,typical_use_max.gt.0')

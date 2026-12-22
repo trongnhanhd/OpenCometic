@@ -114,13 +114,13 @@ export default function EmulsionBlock({ items, data, pt, onApply }: {
                 <strong>{item.name} {vn(item.pct)}%</strong>: trường hợp xấu nhất khoảng <strong>{dose!.lostShare}%</strong> tan sang pha dầu, pha nước còn ≈ <strong>{vn(dose!.inWater)}%</strong>.
                 {' '}
                 {dose!.atCap
-                  ? <span className="warn-text">Không bù được bằng cách tăng liều (giới hạn {vn(dose!.capped)}%): dùng kèm chất tăng hiệu lực như ethylhexylglycerin hoặc một chất bảo quản tan trong nước, và thử thách vi sinh trước khi dùng lâu.</span>
+                  ? <span className="warn-text">Không bù được bằng cách tăng liều (giới hạn {vn(dose!.capped)}%): dùng kèm chất tăng hiệu lực như ethylhexylglycerin hoặc một chất bảo quản tan trong nước, và thử hiệu lực bảo quản trước khi dùng lâu.</span>
                   : <>Để pha nước đạt {vn(item.pct)}% cần ≈ <strong>{vn(dose!.needed)}%</strong>.</>}
                 {item.info?.source_url && <> <a className="small" href={item.info.source_url} target="_blank" rel="noreferrer">Nguồn log P</a></>}
               </li>
             ))}
           </ul>
-          <p className="small muted">Ước lượng bất lợi nhất theo hệ số phân bố octanol/nước; dầu mỹ phẩm thường giữ ít hơn. Hiệu lực thật cần xác nhận bằng thử thách vi sinh (ISO 11930).</p>
+          <p className="small muted">Ước lượng bất lợi nhất theo hệ số phân bố octanol/nước; dầu mỹ phẩm thường giữ ít hơn. Kết quả thật cần xác nhận bằng thử hiệu lực bảo quản (ISO 11930).</p>
         </>
       )}
       <p className="small muted">HLB theo bảng <a href="https://hlbcalc.com/materials" target="_blank" rel="noreferrer">hlbcalc.com</a>. HLB là điểm khởi đầu; luôn pha thử mẻ nhỏ và theo dõi tách lớp.</p>
