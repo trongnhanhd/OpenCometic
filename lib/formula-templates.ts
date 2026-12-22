@@ -90,22 +90,6 @@ export const TEMPLATE_GROUPS: Record<FormulaTemplate['group'], string> = {
   special: 'Cần cân nhắc',
 }
 
-/** Bố cục chung của mọi mẫu, theo thứ tự trên trang chi tiết */
-export const TEMPLATE_SECTIONS = [
-  'Điều kiện khí hậu',
-  'Hành vi khi dùng',
-  'Nên dùng, không nên dùng',
-  'Khoảng % từng pha (A, B, C)',
-  '% hoạt chất và % chất bảo quản',
-  'Khoảng pH',
-  'Cách làm mẫu',
-  'Dụng cụ nên dùng',
-  'Thử độ ổn định',
-  'Kiểm vi sinh',
-  'Hạn dùng sau mở nắp và bao bì',
-  'Công thức khởi điểm mở trong phòng pha chế',
-]
-
 /** Khí hậu Việt Nam: dùng chung cho mọi mẫu có nước */
 const HOT_HUMID = 'Nóng ẩm quanh năm (28–38 °C, độ ẩm 70–90 %): vi sinh phát triển nhanh, nhũ tương dễ tách khi để trong xe hay cạnh cửa sổ.'
 const SEASON = 'Mùa mưa, nồm (miền Bắc tháng 2–4): nấm mốc dễ mọc ở miệng hũ; ưu tiên chai bơm, vòi nhấn.'

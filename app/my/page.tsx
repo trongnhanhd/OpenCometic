@@ -89,7 +89,7 @@ export default async function MyRecipes() {
       { href: '/my/pantry', title: 'Tủ nguyên liệu', hint: 'đang có, hạn dùng' },
       { href: '/my/sources', title: 'Nguồn nguyên liệu riêng', hint: 'tự tìm, tự chiết, tự ngâm' },
       { href: '/my/equipment', title: 'Bộ dụng cụ', hint: 'công thức làm được ngay' },
-      { href: '/mau-cong-thuc', title: 'Mẫu hồ sơ công thức', hint: '% từng pha, pH, ổn định, vi sinh' },
+      { href: '/mau-cong-thuc', title: 'Mẫu công thức', hint: '% từng pha, pH, ổn định, vi sinh' },
       { href: '/my/batches', title: 'Nhật ký mẻ', hint: 'pH, mùi, màu theo tuần' },
       { href: '/my/prices', title: 'Giá của tôi', hint: 'chi phí mỗi mẻ' },
       { href: '/my/pif', title: 'Hồ sơ PIF', hint: 'hồ sơ sản phẩm trước khi gia công' },
