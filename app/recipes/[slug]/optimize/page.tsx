@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
+import { loadApproved } from '@/lib/approved-ingredients'
 import { loadRecipe } from '@/lib/recipes'
 import { GOALS, SENSORY, TARGET, absorption, checks, labParam, sensory, suggestions, type Goal, type OptInput, type OptItem } from '@/lib/optimize'
 import { PermeationChart, SensoryChart } from '@/components/optimize/OptimizeCharts'
@@ -38,7 +39,7 @@ export default async function OptimizePage({ params, searchParams }: { params: P
     return <article>{back}<h1>Tối ưu công thức</h1><p>Phân tích thành phần của công thức Pro chỉ dành cho thành viên Pro. <Link href="/nang-cap#goi">Nâng cấp Pro</Link></p></article>
   }
 
-  const { data: ings } = await supabase.from('ingredients').select('id, name_vi, functions, phase_hint, typical_use_min, typical_use_max')
+  const { data: ings } = await loadApproved()
   const cat = new Map((ings ?? []).map((i) => [i.id as string, {
     id: i.id as string, name: i.name_vi as string, functions: (i.functions as string[]) ?? [], phase_hint: i.phase_hint as string | null,
     typical_min: i.typical_use_min == null ? null : Number(i.typical_use_min), typical_max: i.typical_use_max == null ? null : Number(i.typical_use_max),

@@ -55,6 +55,11 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
   }))
   const count = (t: string) => rows.filter((r) => r.tier === t).length
   const top = rows.filter((r) => r.tier === 'top').slice(0, 6)
+  // Chỉ gửi xuống trình duyệt phần đầu mỗi nhóm: thư viện có hàng nghìn nguyên liệu
+  const shown = GROUPS.flatMap((g) => {
+    const inGroup = rows.filter((r) => r.group === g.code)
+    return [...inGroup.filter((r) => r.tier !== 'avoid').slice(0, 60), ...inGroup.filter((r) => r.tier === 'avoid').slice(0, 30)]
+  })
   const labQuery = saved ? `&hs=${saved.id}` : ''
 
   return (
@@ -174,7 +179,7 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
 
       <h2>Xếp hạng nguyên liệu</h2>
       <p className="small muted">Điểm 0–100 là mức hợp da khi dùng riêng nguyên liệu ở mức thường dùng, tính bằng cùng mô hình với phòng pha chế; dầu được cộng trừ thêm theo độ nhờn và khí hậu. Một công thức tốt cần đủ chức năng, nên hãy kiểm tra lại trong phòng pha chế.</p>
-      <MatchList groups={GROUPS.filter((g) => g.code !== 'base' || rows.some((r) => r.group === 'base')).map((g) => ({ code: g.code, name: g.name }))} rows={rows} labQuery={labQuery} />
+      <MatchList groups={GROUPS.filter((g) => g.code !== 'base' || rows.some((r) => r.group === 'base')).map((g) => ({ code: g.code, name: g.name }))} rows={shown} labQuery={labQuery} />
       <p className="small muted mt-l">Phương pháp và nguồn: <Link href="/skin-research">Nghiên cứu hồ sơ da</Link>. Đây là gợi ý tham khảo cho người tự làm mỹ phẩm, không phải chẩn đoán; da đang tổn thương hoặc bệnh da cần gặp bác sĩ da liễu.</p>
     </article>
   )

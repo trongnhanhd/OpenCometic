@@ -1,15 +1,17 @@
+import { IngredientField } from './IngredientPick'
 import { FORUM_CATEGORIES, FORUM_CATEGORY } from '@/lib/forum'
 
 type Opt = { id: string; label: string }
 
 /** Form đăng / sửa bài cộng đồng. Khi sửa không đổi chủ đề và liên kết công thức / nguyên liệu. */
 export default function ForumPostForm({
-  action, initial, recipes, ingredients, editing = false,
+  action, initial, recipes, ingredientName, editing = false,
 }: {
   action: (f: FormData) => Promise<void>
   initial: { id?: number; category?: string; title?: string; body?: string; source_url?: string | null; recipe_id?: string | null; ingredient_id?: string | null }
   recipes?: Opt[]
-  ingredients?: Opt[]
+  /** tên của initial.ingredient_id */
+  ingredientName?: string
   editing?: boolean
 }) {
   return (
@@ -37,7 +39,7 @@ export default function ForumPostForm({
         <span>Liên kết nguồn <span className="muted">{editing ? '' : '(bắt buộc với Luật và quy định, Tin tức)'}</span></span>
         <input name="source_url" type="url" pattern="https?://.+" maxLength={1000} defaultValue={initial.source_url ?? ''} placeholder="https://…" />
       </label>
-      {!editing && (recipes || ingredients) && (
+      {!editing && (
         <div className="form-row">
           {recipes && (
             <label className="field">
@@ -48,15 +50,10 @@ export default function ForumPostForm({
               </select>
             </label>
           )}
-          {ingredients && (
-            <label className="field">
-              <span>Về nguyên liệu / hoạt chất <span className="muted">(không bắt buộc)</span></span>
-              <select name="ingredient_id" defaultValue={initial.ingredient_id ?? ''}>
-                <option value="">Không gắn nguyên liệu</option>
-                {ingredients.map((i) => <option key={i.id} value={i.id}>{i.label}</option>)}
-              </select>
-            </label>
-          )}
+          <label className="field">
+            <span>Về nguyên liệu / hoạt chất <span className="muted">(không bắt buộc)</span></span>
+            <IngredientField name="ingredient_id" defaultId={initial.ingredient_id ?? ''} defaultName={ingredientName} placeholder="Không gắn nguyên liệu" />
+          </label>
         </div>
       )}
       {editing && <p className="small muted m-0">Sửa tin luật hoặc tin tức đã duyệt thì bài sẽ chờ điều hành viên duyệt lại.</p>}

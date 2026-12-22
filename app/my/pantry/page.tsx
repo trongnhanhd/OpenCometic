@@ -3,6 +3,7 @@ import Icon from '@/components/Icon'
 import { TRAY_MAX, trayString } from '@/lib/tray'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
+import { loadApproved } from '@/lib/approved-ingredients'
 import Flash from '@/components/Flash'
 import IngredientNamesBox from '@/components/IngredientNamesBox'
 import { ingLabel } from '@/lib/ingredient-names'
@@ -18,15 +19,17 @@ export const metadata = { title: 'Tủ nguyên liệu', robots: { index: false }
 type Ing = { id: string; name_vi: string; functions: string[]; inci_name?: string; name_en?: string | null }
 type Match = { recipe_id: string; slug: string; title_vi: string; category: string; required: number; have: number; missing: string[] }
 
+const GROUP_MAX = 40
+
 export default async function PantryPage() {
   const { supabase, user } = await getViewer()
   if (!user) redirect('/login?next=/my/pantry')
   const [{ data: ingData }, { data: mine }, { data: matchData }] = await Promise.all([
-    supabase.from('ingredients').select('id, name_vi, functions, inci_name, name_en').eq('status', 'approved').neq('id', 'ing_aqua').order('name_vi'),
+    loadApproved(),
     supabase.from('my_pantry').select(PANTRY_SELECT),
     supabase.rpc('pantry_matches', { p_max_missing: 3 }),
   ])
-  const ings = (ingData ?? []) as Ing[]
+  const ings = ingData.filter((i) => i.id !== 'ing_aqua')
   const items = (mine ?? []) as PantryItem[]
   // Người cùng tỉnh đang cần nguyên liệu có trong tủ
   const { data: areaRow } = await supabase.from('member_areas').select('province, wanted_alerts').eq('user_id', user.id).maybeSingle()
@@ -60,7 +63,8 @@ export default async function PantryPage() {
   const ready = matches.filter((m) => m.required === m.have)
   const almost = matches.filter((m) => m.required !== m.have)
 
-  // Nhóm theo chức năng chính (chức năng đầu tiên) cho dễ tìm
+  // Nhóm theo chức năng chính (chức năng đầu tiên) cho dễ tìm. Mỗi nhóm hiện mọi thứ đang có trong tủ và
+  // GROUP_MAX chất đầu; thư viện có hàng nghìn chất nên phần còn lại thêm bằng ô gõ tên
   const groups = new Map<string, Ing[]>()
   for (const i of ings) {
     const g = i.functions[0] ?? 'other'
@@ -222,12 +226,13 @@ export default async function PantryPage() {
             <fieldset key={g} className="card pantry-group">
               <legend>{g === 'other' ? 'Khác' : fnLabel(g)}</legend>
               <div className="check-chips">
-                {list.map((i) => (
+                {list.filter((i, k) => k < GROUP_MAX || have.has(i.id)).map((i) => (
                   <label key={i.id} className="check-chip">
                     <input type="checkbox" name="ing" value={i.id} defaultChecked={have.has(i.id)} /> <span>{i.name_vi}</span>
                   </label>
                 ))}
               </div>
+              {list.length > GROUP_MAX && <p className="small muted m-0">Nhóm này có {list.length} chất. Chất không thấy ở đây: <a href="#them-theo-ten">gõ tên để thêm vào tủ</a>.</p>}
             </fieldset>
           ))}
           <div className="sticky-save"><button className="btn pill" type="submit"><Icon name="inventory_2" /> Lưu tủ nguyên liệu</button></div>

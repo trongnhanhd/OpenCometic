@@ -125,7 +125,7 @@ export function matchOne(data: LabData, p: ProfileInput, ing: LabIngredient, fb?
 export function matchIngredients(data: LabData, p: ProfileInput, fb?: Map<string, IngSignal>): Match[] {
   const out: Match[] = []
   for (const ing of data.ingredients) {
-    if (ing.id === 'ing_aqua') continue
+    if (ing.id === 'ing_aqua' || ing.typical_max === 0) continue // typical_max = 0: chất không được dùng
     const m = matchOne(data, p, ing, fb)
     if (m) out.push(m)
   }

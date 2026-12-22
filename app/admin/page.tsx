@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
+import { readAll } from '@/lib/read-all'
 import Flash from '@/components/Flash'
 import Icon, { type IconName } from '@/components/Icon'
 import { RECIPE_STATUS, SEVERITY, WARNING_CATEGORY, WARNING_STATUS, label } from '@/lib/labels'
@@ -52,7 +53,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       .select('id, entity_type, entity_id, from_status, to_status, note, created_at, actor:profiles(display_name)')
       .order('created_at', { ascending: false })
       .limit(25),
-    supabase.from('ingredients').select('id, name_vi'),
+    readAll<{ id: string; name_vi: string }>((a, b) => supabase.from('ingredients').select('id, name_vi').order('id').range(a, b)),
     isAdmin ? supabase.from('profiles').select('id, display_name, role, created_at, expert_title').order('created_at') : Promise.resolve({ data: [] }),
   ])
 

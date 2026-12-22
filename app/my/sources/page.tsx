@@ -1,9 +1,11 @@
 import Link from 'next/link'
+import { IngredientField } from '@/components/IngredientPick'
 import { redirect } from 'next/navigation'
 import Icon from '@/components/Icon'
 import Flash from '@/components/Flash'
 import DevFlow from '@/components/DevFlow'
 import { getViewer } from '@/lib/supabase/server'
+import { loadApproved } from '@/lib/approved-ingredients'
 import { RESEARCH_PROMPTS, SOURCE_KIND, SOURCE_SELECT, SOURCE_STAGE, costPer100g, loadSourceUsage, sourceExpiry, verdictText, type MySource } from '@/lib/sources'
 import { trayString } from '@/lib/tray'
 import { PRICE_STAT_SELECT, cheapestByIngredient, per100g, type PriceStat } from '@/lib/suppliers'
@@ -12,22 +14,19 @@ import { addSource, deleteSource, updateSource } from './actions'
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Nguồn nguyên liệu riêng', robots: { index: false } }
 
-type Ing = { id: string; name_vi: string }
 type SP = { ing?: string; stage?: string }
 
 const vnd = (n: number) => `${Math.round(n).toLocaleString('vi-VN')} đ`
 const fmtD = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('vi-VN', { timeZone: 'UTC' })
 
-function SourceFields({ s, ings, ing }: { s?: MySource; ings: Ing[]; ing?: string | null }) {
+function SourceFields({ s, nameOf, ing }: { s?: MySource; nameOf: Map<string, string>; ing?: string | null }) {
+  const cur = s?.ingredient_id ?? ing ?? ''
   return (
     <>
       <div className="form-row">
         <label className="field"><span>Tên nguồn *</span><input name="name" required maxLength={120} defaultValue={s?.name ?? ''} placeholder="Ví dụ: Dầu ngâm hoa cúc, Trà xanh Thái Nguyên" /></label>
         <label className="field"><span>Tương đương nguyên liệu trong thư viện</span>
-          <select name="ingredient_id" defaultValue={s?.ingredient_id ?? ing ?? ''}>
-            <option value="">Chưa có, hoặc chưa biết</option>
-            {ings.map((i) => <option key={i.id} value={i.id}>{i.name_vi}</option>)}
-          </select>
+          <IngredientField name="ingredient_id" defaultId={cur} defaultName={nameOf.get(cur)} exclude={['ing_aqua']} placeholder="Chưa có, hoặc chưa biết" />
         </label>
       </div>
       <div className="form-row">
@@ -69,7 +68,7 @@ export default async function MySourcesPage({ searchParams }: { searchParams: Pr
   const { supabase, user } = await getViewer()
   if (!user) redirect('/login?next=/my/sources')
   const [{ data: ingData }, { data: srcData, error }] = await Promise.all([
-    supabase.from('ingredients').select('id, name_vi').eq('status', 'approved').neq('id', 'ing_aqua').order('name_vi'),
+    loadApproved(),
     supabase.from('my_ingredient_sources').select(SOURCE_SELECT).order('updated_at', { ascending: false }),
   ])
   const linked = [...new Set(((srcData ?? []) as MySource[]).map((x) => x.ingredient_id).filter((x): x is string => !!x))]
@@ -80,7 +79,7 @@ export default async function MySourcesPage({ searchParams }: { searchParams: Pr
   const { uses, bought, verdict } = usage
   const boughtOf = (ing: string | null) => (ing ? bought.filter((b) => b.ingredient_id === ing) : [])
   const usesOf = (id: number) => uses.filter((u) => u.source_id === id).map((u) => u.make).sort((a, b) => b.made_on.localeCompare(a.made_on))
-  const ings = (ingData ?? []) as Ing[]
+  const ings = ingData.filter((i) => i.id !== 'ing_aqua')
   const Verdict = ({ id }: { id: number }) => {
     const v = verdict.get(id)
     return <span className={!v ? 'muted' : v.bad.length ? 'warn-text' : 'ok-text'}>{verdictText(v)}</span>
@@ -207,7 +206,7 @@ export default async function MySourcesPage({ searchParams }: { searchParams: Pr
                       <summary className="btn secondary pill small-btn">Sửa</summary>
                       <form action={updateSource} className="card stack mt-s">
                         <input type="hidden" name="id" value={s.id} />
-                        <SourceFields s={s} ings={ings} />
+                        <SourceFields s={s} nameOf={nameOf} />
                         <button className="btn pill" type="submit">Lưu thay đổi</button>
                       </form>
                     </details>
@@ -224,7 +223,7 @@ export default async function MySourcesPage({ searchParams }: { searchParams: Pr
           <section id="them" aria-labelledby="them-h">
             <h2 id="them-h">Thêm nguồn nguyên liệu</h2>
             <form action={addSource} className="card stack">
-              <SourceFields ings={ings} ing={preIng} />
+              <SourceFields nameOf={nameOf} ing={preIng} />
               <button className="btn pill" type="submit"><Icon name="add_circle" /> Thêm vào sổ</button>
             </form>
           </section>

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
+import { loadApproved } from '@/lib/approved-ingredients'
 import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
 import ForumPostForm from '@/components/ForumPostForm'
@@ -17,7 +18,7 @@ export default async function NewPostPage({ searchParams }: { searchParams: Prom
   if (!user) redirect(`/login?next=${encodeURIComponent(sp.src ? `/community/new?src=${sp.src}` : '/community/new')}`)
   const [{ data: recipes }, { data: ingredients }] = await Promise.all([
     supabase.from('recipes').select('id, title_vi').eq('status', 'published').order('title_vi'),
-    supabase.from('ingredients').select('id, name_vi, inci_name').eq('status', 'approved').order('name_vi'),
+    loadApproved(),
   ])
   // Chia sẻ kết quả tìm hiểu một nguồn trong sổ: dựng sẵn tiêu đề và nội dung, người dùng sửa trước khi đăng
   const srcId = Number(sp.src)
@@ -27,10 +28,12 @@ export default async function NewPostPage({ searchParams }: { searchParams: Prom
     const src = srcRow as MySource | null
     if (src) {
       const usage = await loadSourceUsage(supabase, [src.id], src.ingredient_id ? [src.ingredient_id] : [])
-      const ingName = src.ingredient_id ? ((ingredients ?? []) as { id: string; name_vi: string }[]).find((i) => i.id === src.ingredient_id)?.name_vi ?? null : null
+      const ingName = src.ingredient_id ? ingredients.find((i) => i.id === src.ingredient_id)?.name_vi ?? null : null
       draft = { ...sourcePostDraft(src, ingName, usage), ingredient_id: src.ingredient_id }
     }
   }
+  const ingId = draft?.ingredient_id ?? sp.ingredient
+  const ing = ingId ? ingredients.find((i) => i.id === ingId) : undefined
   return (
     <div className="layout-side">
       <div>
@@ -51,12 +54,12 @@ export default async function NewPostPage({ searchParams }: { searchParams: Prom
         initial={{
           category: sp.c && FORUM_CATEGORIES.includes(sp.c) ? sp.c : draft ? 'discussion' : sp.recipe ? 'recipe' : sp.ingredient ? 'active' : undefined,
           recipe_id: sp.recipe,
-          ingredient_id: draft?.ingredient_id ?? sp.ingredient,
+          ingredient_id: ing?.id,
           title: draft?.title,
           body: draft?.body,
         }}
         recipes={(recipes ?? []).map((r) => ({ id: r.id, label: r.title_vi }))}
-        ingredients={(ingredients ?? []).map((i) => ({ id: i.id, label: `${i.name_vi} (${i.inci_name})` }))}
+        ingredientName={ing?.name_vi}
       />
       </div>
       <aside className="side-panel">

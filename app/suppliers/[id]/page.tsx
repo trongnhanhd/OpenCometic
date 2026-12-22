@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { IngredientField } from '@/components/IngredientPick'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
@@ -39,10 +40,9 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
   const s = data as Supplier | null
   if (!s) notFound()
   const partner = (await loadActivePartners(supabase, [s.id])).has(s.id)
-  const [{ data: ingRows }, { data: reviewRows }, { data: allIngs }, { data: statRows }, { data: priceRows }, { data: listingRows }] = await Promise.all([
+  const [{ data: ingRows }, { data: reviewRows }, { data: statRows }, { data: priceRows }, { data: listingRows }] = await Promise.all([
     supabase.from('supplier_ingredients').select('ingredient_id, added_by, ingredient:ingredients(name_vi, inci_name)').eq('supplier_id', s.id),
     supabase.from('supplier_reviews').select('user_id, stars, body, status, updated_at, author:profiles(display_name)').eq('supplier_id', s.id).order('updated_at', { ascending: false }),
-    user && s.status === 'visible' ? supabase.from('ingredients').select('id, name_vi, inci_name').order('name_vi').limit(1000) : Promise.resolve({ data: [] }),
     supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).eq('supplier_id', s.id),
     user ? supabase.from('supplier_prices').select('ingredient_id, user_id, price_vnd, pack_g, note, status, reported_on').eq('supplier_id', s.id) : Promise.resolve({ data: [] }),
     partner ? supabase.from('supplier_listings').select(`${LISTING_SELECT}, ingredient:ingredients(name_vi, inci_name)`).eq('supplier_id', s.id) : Promise.resolve({ data: [] }),
@@ -73,7 +73,6 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
   const avgStars = visible.length ? visible.reduce((n, r) => n + r.stars, 0) / visible.length : null
   const mine = reviews.find((r) => r.user_id === user?.id)
   const listed = new Set(ings.map((i) => i.ingredient_id))
-  const options = ((allIngs ?? []) as { id: string; name_vi: string; inci_name: string }[]).filter((i) => !listed.has(i.id))
   const isOwner = !!user && s.created_by === user.id
   const isPartnerOwner = !!user && s.owner_id === user.id
   const { data: gbRows } = s.status === 'visible'
@@ -248,13 +247,10 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
             </div>
           )}
           <p className="small muted">Giá do thành viên báo, tính trung vị trên các báo giá trong 12 tháng qua. Giá thực tế có thể đã đổi.</p>
-          {user && s.status === 'visible' && options.length > 0 && (
+          {user && s.status === 'visible' && (
             <form action={addSupplierIngredient} className="inline-add">
               <input type="hidden" name="supplier_id" value={s.id} />
-              <select name="ingredient_id" required defaultValue="" aria-label="Chọn nguyên liệu">
-                <option value="" disabled>Chọn nguyên liệu cửa hàng có bán…</option>
-                {options.map((o) => <option key={o.id} value={o.id}>{o.name_vi} ({o.inci_name})</option>)}
-              </select>
+              <IngredientField name="ingredient_id" required exclude={[...listed]} placeholder="Gõ tên nguyên liệu cửa hàng có bán" />
               <button className="btn secondary pill" type="submit"><Icon name="add_circle" /> Thêm</button>
             </form>
           )}

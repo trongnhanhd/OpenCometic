@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { getViewer } from '@/lib/supabase/server'
 import { decodeRows, type ProductType } from '@/lib/lab'
 import { loadLabData } from '@/lib/lab-load'
+import { ACTIVES } from '@/lib/skin-research'
 import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
 import FormulaLab, { type LabProfile } from '@/components/lab/FormulaLab'
 import DevFlow from '@/components/DevFlow'
@@ -49,6 +50,10 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
   if (sp.src === 'decode' && rows.length && !source)
     source = 'tỷ lệ ước lượng từ nhãn đã giải mã, không phải công thức thật của nhà sản xuất. Chỉnh lại tỷ lệ và thay các chất còn thiếu trước khi làm'
 
+  // Gửi kèm trang phần cần để chấm điểm ngay; FormulaLab tải nốt danh sách đầy đủ (/lab/ingredients) sau khi mở
+  const inRows = new Set(rows.map((x) => x.id))
+  const firstData = { ...data, ingredients: data.ingredients.filter((i) => inRows.has(i.id) || i.id in ACTIVES || data.hlb?.[i.id]) }
+
   const labProfiles: LabProfile[] = ((profiles?.data ?? []) as SkinProfile[]).map((p) => ({
     id: p.id, name: p.name, is_default: p.is_default, skin_type: p.skin_type, sensitivity: p.sensitivity, concerns: p.concerns ?? [],
     preferences: p.preferences ?? [], allergies: p.allergies, pregnant_or_nursing: p.pregnant_or_nursing, age_group: p.age_group,
@@ -66,7 +71,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
         </p>
       </header>
       <FormulaLab
-        data={data}
+        data={firstData}
         profiles={labProfiles}
         initialProfileId={sp.hs ?? null}
         initialRows={rows}

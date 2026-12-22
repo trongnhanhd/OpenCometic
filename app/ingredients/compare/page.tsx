@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
+import { IngredientField } from '@/components/IngredientPick'
 import Link from 'next/link'
 import { trayString } from '@/lib/tray'
 import { Fragment, type ReactNode } from 'react'
 import Icon from '@/components/Icon'
 import AutoSubmitSelect from '@/components/AutoSubmitSelect'
 import { getViewer } from '@/lib/supabase/server'
+import { loadApproved } from '@/lib/approved-ingredients'
 import { ING_FUNCTION, ING_ORIGIN, ING_PHASE, avg, doseRange, fnLabel, type LibraryIngredient, type ReviewStats } from '@/lib/ingredients'
 import { PRICE_STAT_SELECT, cheapestByIngredient, per100g, type PriceStat } from '@/lib/suppliers'
 
@@ -15,6 +17,7 @@ export const metadata: Metadata = {
 }
 
 const MAX = 4
+const FN_MAX = 200
 type Limit = { ingredient_id: string; jurisdiction: string; product_type: string | null; max_pct: number | null }
 type Warn = { target_id: string; severity: string; status: string }
 
@@ -25,13 +28,14 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
   const ids = [...new Set(raw.filter((x) => /^[\w-]{1,80}$/.test(x)))].slice(0, MAX)
   const { supabase } = await getViewer()
 
-  const { data: optData } = await supabase.from('ingredients').select('id, name_vi, inci_name, functions, phase_hint, typical_use_min, typical_use_max').eq('status', 'approved').order('name_vi')
-  type Opt = { id: string; name_vi: string; inci_name: string; functions: string[]; phase_hint: string | null; typical_use_min: number | null; typical_use_max: number | null }
-  const options = (optData ?? []) as Opt[]
+  const { data: optData } = await loadApproved()
+  const options = optData
   // Tìm theo chức năng: số nguyên liệu mỗi chức năng, và danh sách cùng chức năng để chọn đưa vào so sánh
   const fnCount = new Map<string, number>()
   for (const o of options) for (const f of o.functions) fnCount.set(f, (fnCount.get(f) ?? 0) + 1)
-  const fnList = fn ? options.filter((o) => o.functions.includes(fn)) : []
+  // Có chức năng tới hơn 1000 nguyên liệu: chỉ liệt kê phần đầu, các chất khác thêm bằng ô gõ tên
+  const fnList = fn ? options.filter((o) => o.functions.includes(fn)).slice(0, FN_MAX) : []
+  const fnTotal = fn ? fnCount.get(fn) ?? 0 : 0
   const [{ data: fnPriceData }, { data: fnStatData }] = fnList.length
     ? await Promise.all([
         supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', fnList.map((o) => o.id)),
@@ -180,10 +184,7 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
           {Array.from({ length: MAX }, (_, k) => (
             <label key={k} className="field">
               <span>Nguyên liệu {k + 1}</span>
-              <select name="id" defaultValue={cols[k]?.id ?? ''}>
-                <option value="">{k < 2 ? 'Chọn nguyên liệu' : 'Không chọn'}</option>
-                {(fn ? [...fnList, ...options.filter((o) => !o.functions.includes(fn))] : options).map((o) => <option key={o.id} value={o.id}>{o.name_vi}</option>)}
-              </select>
+              <IngredientField key={cols[k]?.id ?? ''} name="id" defaultId={cols[k]?.id} defaultName={cols[k]?.name_vi} label={`Nguyên liệu ${k + 1}`} placeholder={k < 2 ? 'Gõ tên nguyên liệu' : 'Không chọn'} />
             </label>
           ))}
           <button className="btn pill" type="submit"><Icon name="compare_arrows" /> So sánh</button>
@@ -199,7 +200,7 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
             </AutoSubmitSelect>
           </label>
           <noscript><button className="btn pill small-btn" type="submit">Xem</button></noscript>
-          {fn && <span className="small muted">{fnList.length} nguyên liệu · bấm “+ So sánh” để đưa vào bảng (tối đa {MAX})</span>}
+          {fn && <span className="small muted">{fnTotal} nguyên liệu{fnTotal > FN_MAX ? `, liệt kê ${FN_MAX} chất đầu theo tên; chất khác gõ tên ở ô phía trên` : ''} · bấm “+ So sánh” để đưa vào bảng (tối đa {MAX})</span>}
         </form>
         {fn && (
           <div className="table-wrap data-table cmp-fn-table mt-s">

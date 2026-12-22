@@ -7,11 +7,12 @@ import { verdictClass } from '@/lib/skin'
 import { ACTIVES, buildSkeleton, type ProfileInput } from '@/lib/skin-research'
 import {
   SEVERITY_LABEL, activeDoses, buildWarnings, composition, encodeRows, mergeRows, phBands, profileFit, skinScores, skinVerdict, traitDoses,
-  type LabData, type LabRow, type ProductType, type Warning,
+  type LabData, type LabIngredient, type LabRow, type ProductType, type Warning,
 } from '@/lib/lab'
 import { ActiveDoseChart, CompositionBar, ContributionChart, PhWindowChart, SkinScoreBars, TraitDoseChart } from './charts'
 import EmulsionBlock from './EmulsionBlock'
 import LabFeel from './LabFeel'
+import IngredientPick, { loadFullList, pickOptions } from '../IngredientPick'
 
 export type LabProfile = ProfileInput & { id: string; name: string; is_default: boolean }
 
@@ -27,6 +28,7 @@ const MANUAL: ProfileInput = {
 const SEV_GLYPH: Record<Warning['severity'], string> = { critical: '✕', serious: '!', warning: '▲', info: 'i' }
 
 export default function FormulaLab(props: {
+  /** Kèm các nguyên liệu cần ngay khi mở trang; phần còn lại tải sau */
   data: LabData
   profiles: LabProfile[]
   initialProfileId: string | null
@@ -37,7 +39,14 @@ export default function FormulaLab(props: {
   loggedIn: boolean
   pro: boolean
 }) {
-  const { data } = props
+  const [full, setFull] = useState<LabIngredient[] | null>(null)
+  const [loadFailed, setLoadFailed] = useState(false)
+  useEffect(() => {
+    let live = true
+    loadFullList().then((l) => live && setFull(l), () => live && setLoadFailed(true))
+    return () => { live = false }
+  }, [])
+  const data = useMemo(() => (full ? { ...props.data, ingredients: full } : props.data), [full, props.data])
   const ingById = useMemo(() => new Map(data.ingredients.map((i) => [i.id, i])), [data.ingredients])
   const seq = useRef(props.initialRows.length)
   const newKey = () => `n${++seq.current}`
@@ -106,9 +115,11 @@ export default function FormulaLab(props: {
     const pct = Math.max(0, Math.round((w.pct + 100 - total) * 1000) / 1000)
     setPct(w.key, vn(pct, 3))
   }
-  const loadSkeleton = () => {
+  const loadSkeleton = async () => {
     const sk = buildSkeleton(profile)
-    const list = sk.phases.flatMap((p) => p.items).filter((it) => ingById.has(it.id) && (it.pct !== 'qs' || it.id === 'ing_aqua'))
+    // Khung có thể dùng nguyên liệu chưa kịp tải: chờ danh sách đầy đủ
+    const known = new Set((await loadFullList().then((l) => { setFull(l); setLoadFailed(false); return l }, () => data.ingredients)).map((i) => i.id))
+    const list = sk.phases.flatMap((p) => p.items).filter((it) => known.has(it.id) && (it.pct !== 'qs' || it.id === 'ing_aqua'))
     const fixed = list.reduce((s, it) => s + (typeof it.pct === 'number' ? it.pct : 0), 0)
     loadRows(list.map((it) => ({ id: it.id, pct: it.pct === 'qs' ? Math.round((100 - fixed) * 1000) / 1000 : it.pct })))
     setPt('leave_on')
@@ -131,7 +142,7 @@ export default function FormulaLab(props: {
     }
   }
 
-  const options = useMemo(() => [...data.ingredients].sort((a, b) => a.name_vi.localeCompare(b.name_vi, 'vi')), [data.ingredients])
+  const options = useMemo(() => pickOptions(data.ingredients.filter((i) => i.typical_max !== 0)), [data.ingredients])
   const editorHref = `/recipes/new?lab=${encodeURIComponent(encodeRows(rows))}&pt=${pt}${ph != null ? `&ph=${ph}` : ''}`
   const profileName = props.profiles.find((p) => p.id === profileId)?.name
 
@@ -221,10 +232,7 @@ export default function FormulaLab(props: {
                 return (
                   <tr key={r.key}>
                     <td>
-                      <select value={r.id} onChange={(e) => setRow(r.key, { id: e.target.value })} aria-label="Nguyên liệu">
-                        <option value="">Chọn nguyên liệu</option>
-                        {options.map((o) => <option key={o.id} value={o.id}>{o.name_vi}</option>)}
-                      </select>
+                      <IngredientPick options={options} value={r.id} name={ing?.name_vi ?? ''} onPick={(id) => setRow(r.key, { id })} />
                       {hint && <div className="muted tiny">{hint}</div>}
                     </td>
                     <td className="num"><input className="pct" inputMode="decimal" value={pctText[r.key] ?? ''} onChange={(e) => setPct(r.key, e.target.value)} aria-label="Tỷ lệ phần trăm" /></td>
@@ -234,6 +242,7 @@ export default function FormulaLab(props: {
               })}
             </tbody>
           </table>
+          {loadFailed && !full && <p className="small muted" role="status">Chưa tải được danh sách nguyên liệu đầy đủ, nên ô tìm chỉ có một phần. Tải lại trang để thử lại.</p>}
           <div className="row wrap">
             <button type="button" className="btn small secondary" onClick={() => addRow()}>+ Thêm nguyên liệu</button>
             {Math.abs(total - 100) > 0.05 && rows.length > 0 && <button type="button" className="btn small secondary" onClick={fillWater}>Cân nước cho đủ 100%</button>}

@@ -1,4 +1,5 @@
 import { KIND_VI } from '@/lib/hlb'
+import { IngredientField } from '@/components/IngredientPick'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { OFFER_KIND, fmtAmount, loadProvinces, myArea, offerPrice } from '@/lib/sharing'
@@ -109,7 +110,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
     [lab, profRes],
     [{ data: sellerRows }, { data: priceStatRows }, { data: offerRows }, provinces, area, { data: gbRows }, { data: listingRows }],
     [{ data: watchRow }, { data: pantryRow }],
-    [{ data: subData }, { data: allIng }],
+    { data: subData },
   ] = await Promise.all([
     Promise.all([
       supabase.from('regulatory_limits').select('id, jurisdiction, ref, product_type, max_pct, basis, conditions, note, source:sources(title, url)').eq('ingredient_id', id).order('jurisdiction'),
@@ -143,10 +144,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
       user ? supabase.from('ingredient_watches').select('ingredient_id').eq('ingredient_id', id).maybeSingle() : Promise.resolve({ data: null }),
       user ? supabase.from('my_pantry').select('ingredient_id').eq('ingredient_id', id).maybeSingle() : Promise.resolve({ data: null }),
     ]),
-    Promise.all([
-      supabase.from('ingredient_substitutes').select(SUBSTITUTE_SELECT).or(`ingredient_id.eq.${id},substitute_id.eq.${id}`).order('created_at'),
-      user ? supabase.from('ingredients').select('id, name_vi').eq('status', 'approved').neq('id', id).order('name_vi') : Promise.resolve({ data: [] }),
-    ]),
+    supabase.from('ingredient_substitutes').select(SUBSTITUTE_SELECT).or(`ingredient_id.eq.${id},substitute_id.eq.${id}`).order('created_at'),
   ])
   const mySources = (mySrcData ?? []) as { id: number; name: string; kind: string; stage: string }[]
 
@@ -215,8 +213,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
   const range = doseRange(ing.typical_use_min, ing.typical_use_max)
   const inPantry = !!pantryRow
   const subs = (subData ?? []) as unknown as Substitute[]
-  const taken = new Set(subs.map((s) => otherSide(s, id)?.id))
-  const choices = ((allIng ?? []) as { id: string; name_vi: string }[]).filter((i) => !taken.has(i.id))
+  const taken = subs.map((s) => otherSide(s, id)?.id).filter((x) => x != null)
 
   return (
     <article>
@@ -507,10 +504,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
               <input type="hidden" name="ingredient_id" value={id} />
               <label>
                 Nguyên liệu thay được
-                <select name="substitute_id" required defaultValue="">
-                  <option value="" disabled>Chọn nguyên liệu</option>
-                  {choices.map((c) => <option key={c.id} value={c.id}>{c.name_vi}</option>)}
-                </select>
+                <IngredientField name="substitute_id" required exclude={[id, ...taken]} label="Nguyên liệu thay được" />
               </label>
               <label>
                 Cách đổi và khác biệt

@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
+import { loadApproved } from '@/lib/approved-ingredients'
 import { setFlash } from '@/lib/flash'
 import { ingLabel, makeMatcher } from '@/lib/ingredient-names'
 import { MAX_PRICE_ROWS, parseGrams, parseVnd } from '@/lib/price-import'
@@ -60,12 +61,11 @@ export async function savePrices(form: FormData) {
   // Khớp tên ở máy chủ cho dòng chưa có mã (khung thêm một giá, hoặc gửi khi chưa chạy JavaScript)
   if (list.some((r) => !r.id)) {
     const [{ data: lib }, { data: own }] = await Promise.all([
-      supabase.from('ingredients').select('id, name_vi, inci_name, name_en').eq('status', 'approved'),
+      loadApproved(),
       supabase.from('ingredients').select('id, name_vi').eq('status', 'draft').eq('created_by', data.user.id),
     ])
     const match = makeMatcher([
-      ...((lib ?? []) as { id: string; name_vi: string; inci_name: string; name_en: string | null }[])
-        .map((i) => ({ id: i.id, label: ingLabel(i.name_vi, i.inci_name), inci: i.inci_name, names: [i.name_vi, i.name_en ?? ''].filter(Boolean) })),
+      ...lib.map((i) => ({ id: i.id, label: ingLabel(i.name_vi, i.inci_name), inci: i.inci_name, names: [i.name_vi, i.name_en ?? ''].filter(Boolean) })),
       ...((own ?? []) as { id: string; name_vi: string }[]).map((i) => ({ id: i.id, label: i.name_vi, names: [i.name_vi], custom: true })),
     ])
     for (const r of list) if (!r.id) r.id = match(r.name)?.id ?? null
