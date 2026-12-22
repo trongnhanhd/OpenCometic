@@ -2,7 +2,7 @@
  * Kiểm thử bản đồ tạo công thức (lib/journey.ts):
  *   node scripts/check-journey.mts
  */
-import { editorJourney, nextDossierItem, savedJourney, STOPS, type EditorState, type SavedState } from '../lib/journey.ts'
+import { editorJourney, nextDossierItem, pickJourney, savedJourney, startJourney, STOPS, type EditorState, type SavedState } from '../lib/journey.ts'
 
 let failed = 0
 const eq = (got: unknown, want: unknown, msg: string) => {
@@ -32,10 +32,10 @@ eq(at({ step: 1, total: 103 }, full).text, 'Bớt 3% để tổng đúng 100%', 
 eq(at({ step: 2, steps: 0 }, full).act, { do: 'suggest' }, 'chưa có bước thì viết giúp')
 eq(at({ step: 2, steps: 0, suggesting: true, needsPh: true }, full).act, { do: 'applySuggest' }, 'đang xem gợi ý thì mời dùng')
 eq(at({ step: 2, noEquip: 3 }, full).act, { do: 'addEquip' }, 'thiếu dụng cụ thì thêm giúp')
-eq(at({ step: 2 }).text, 'Chặng 2 còn thiếu: thêm nguyên liệu đầu tiên', 'chưa có nguyên liệu thì quay lại chặng 2')
+eq(at({ step: 2 }).text, 'Chặng 2: thêm nguyên liệu đầu tiên', 'chưa có nguyên liệu thì quay lại chặng 2')
 eq(at({ step: 3, unpriced: 2 }, full).soft, true, 'giá không bắt buộc')
 eq(at({ step: 4 }, full).act, { do: 'save' }, 'đủ hết thì lưu')
-eq(at({ step: 4, title: '' }, full).text, 'Chặng 1 còn thiếu: đặt tên công thức', 'bước cuối nhắc việc còn thiếu ở chặng trước')
+eq(at({ step: 4, title: '' }, full).text, 'Chặng 1: đặt tên công thức', 'bước cuối nhắc việc còn thiếu ở chặng trước')
 eq(editorJourney({ ...full, step: 1 }).stops.map((s) => s.done), [true, true, true, true, false, false, false, false, false], 'chặng đã xong')
 eq(editorJourney({ ...empty, step: 0 }).stops[2].done, false, 'chưa có nguyên liệu thì cách làm chưa xong')
 
@@ -45,7 +45,7 @@ const base: SavedState = { slug: 'gel', status: 'draft', errors: 0, makes: [], d
 const go = (r: Partial<SavedState>) => savedJourney({ ...base, ...r }, today)
 const make = { id: 7, made_on: '2026-12-20', weeks: [] as number[], stabDue: 0, stabDay: 0 }
 eq(go({})?.task.href, '/recipes/gel#gui-duyet', 'nháp: gửi duyệt')
-eq(go({ errors: 2 })?.task.text, 'Sửa 2 lỗi trước khi gửi duyệt', 'nháp còn lỗi')
+eq(go({ errors: 2 })?.task.text, 'Sửa 2 lỗi', 'nháp còn lỗi')
 eq(go({ status: 'rejected' })?.task.href, '/recipes/gel/edit', 'bị trả về: sửa')
 eq(go({ status: 'pending_review' })?.task.href, '/recipes/gel/make', 'chờ duyệt: sang làm mẻ thử, không phải đợi')
 eq(go({ status: 'pending_review' })?.stops.filter((s) => s.wait).map((s) => s.key).join(), 'review', 'chờ duyệt: chặng 6 báo đang chờ')
@@ -59,13 +59,13 @@ eq(go({ status: 'published', makes: [make] })?.alt?.href, '/recipes/gel/hoan-tha
 const pif = (x: object) => go({ status: 'published', makes: [make], dossier: { id: 'x', status: 'draft', ok: 5, total: 10, ...x } })
 eq(pif({ next: 8 })?.task.href, '/my/pif/x#muc-8', 'hồ sơ thiếu nhãn: tới đúng mục')
 eq(pif({ next: null })?.task.href, '/my/pif/x#danh-dau', 'hồ sơ đủ mục: tới nút đánh dấu')
-eq(pif({})?.task.text, 'Điền tiếp hồ sơ sản phẩm', 'danh sách không chấm hồ sơ: lời chung')
+eq(pif({})?.task.text, 'Điền tiếp hồ sơ', 'danh sách không chấm hồ sơ: lời chung')
 eq(pif({ status: 'ready' })?.finished, true, 'hồ sơ sẵn sàng: xong dù mẻ còn hẹn')
 eq(nextDossierItem([{ no: 9, status: 'missing' }, { no: 5, status: 'missing' }, { no: 8, status: 'ok' }]), 5, 'đánh giá an toàn để sau cùng')
 eq(nextDossierItem([{ no: 5, status: 'missing' }, { no: 9, status: 'missing' }], false, [5]), 9, 'mục đã hẹn: sang mục kế')
 eq(pif({ next: 9, reminders: { 5: '2027-01-05' } })?.task.href, '/my/pif/x#muc-9', 'còn mục chưa hẹn: làm mục đó')
 const later = pif({ next: null, ok: 8, reminders: { 5: '2027-01-05', 9: '2027-01-12' } })
-eq(later?.task.text, 'Đã hẹn các mục còn lại, gần nhất 5/1', 'mọi mục đã hẹn: không kẹt')
+eq(later?.task.text, 'Chờ tới hẹn 5/1', 'mọi mục đã hẹn: không kẹt')
 eq(later?.stops[8].wait, 'Hẹn 5/1', 'chặng hồ sơ báo ngày hẹn gần nhất')
 eq(later?.dates?.map((d) => d.day).join(), '2026-12-27,2027-01-05,2027-01-12', 'lịch hẹn gồm mẻ và hồ sơ, gần trước')
 eq(pif({ next: 5, reminders: { 5: '2026-12-20' } })?.task.text, 'Đến hẹn: thêm phiếu vi sinh', 'tới ngày hẹn: nhắc lại đúng mục')
@@ -75,10 +75,33 @@ eq(go({ status: 'published', makes: [{ ...make, made_on: '2026-12-10' }] })?.tas
 eq(go({ status: 'published', makes: [{ ...make, stabDue: 1 }] })?.task.href, '/my/batches/7#thu-nhanh', 'tới hạn thử ổn định nhanh')
 const old = { ...make, made_on: '2026-11-10', weeks: [1, 4] }
 eq(go({ status: 'published', makes: [old] })?.task.stop, 'dossier', 'theo dõi đủ 4 tuần: sang hồ sơ')
-eq(go({ status: 'published', makes: [old], dossier: { id: 'x', status: 'ready' } })?.task.text, 'Bạn đã đi hết bản đồ', 'hồ sơ sẵn sàng: đi hết')
+eq(go({ status: 'published', makes: [old], dossier: { id: 'x', status: 'ready' } })?.task.text, 'Đã xong bản đồ', 'hồ sơ sẵn sàng: đi hết')
 eq(go({ status: 'archived' }), null, 'bản cũ không có bản đồ')
 eq(go({})?.stops.filter((s) => s.now).length, 1, 'luôn đúng một chặng hiện tại')
 eq(go({})?.stops.length, STOPS.length, 'đủ chín chặng')
+
+console.log('Bấm từng chặng')
+const guides = (r: Partial<SavedState>) => go(r)!.stops.map((s) => s.guide)
+for (const status of ['draft', 'rejected', 'pending_review', 'published']) {
+  eq(guides({ status }).every((g) => g?.text && g.why && g.cta && g.href), true, `${status}: chặng nào cũng có việc và nút đi tới`)
+  eq(guides({ status, makes: [make], dossier: { id: 'x', status: 'draft' } }).every((g) => g?.cta && g.href), true, `${status}, đã có mẻ và hồ sơ: cũng vậy`)
+}
+eq(go({})!.stops[5].guide?.text, go({})!.task.text, 'chặng đang làm: đúng là việc tiếp theo')
+eq(guides({ status: 'published' })[7]?.href, '/recipes/gel/make', 'chưa có mẻ: theo dõi dẫn về làm mẻ')
+eq(guides({ status: 'draft' })[2]?.href, '/recipes/gel/edit#ed-steps', 'nháp: mở đúng bước trong trình soạn')
+eq(editorJourney(full).stops.slice(5).every((s) => s.guide?.act?.do === 'save'), true, 'trong trình soạn: chặng sau cần lưu trước')
+eq(startJourney().stops.every((s) => s.guide?.href === '/recipes/new'), true, 'chưa có công thức: chặng nào cũng mời tạo')
+
+console.log('Bản đồ ở mọi trang')
+const list = [{ id: 'a', slug: 'xong', status: 'published' }, { id: 'b', slug: 'de-dung', status: 'published' }, { id: 'c', slug: 'nhap', status: 'draft' }, { id: 'd', slug: 'cho', status: 'pending_review' }]
+const js = new Map([
+  ['a', go({ status: 'published', makes: [old], dossier: { id: 'x', status: 'ready' } })!], ['b', go({ status: 'published', makes: [old] })!],
+  ['c', go({})!], ['d', go({ status: 'pending_review' })!],
+])
+eq(pickJourney(list, js, '', '')?.slug, 'nhap', 'bỏ qua công thức đã xong hoặc chỉ để dùng')
+eq(pickJourney(list, js, '', 'cho')?.slug, 'cho', 'ưu tiên công thức làm gần nhất')
+eq(pickJourney(list, js, 'xong', 'cho')?.slug, 'xong', 'đang mở trang của công thức nào thì theo công thức đó')
+eq(pickJourney(list.slice(0, 2), js, '', 'xong'), null, 'không còn gì dở thì không nhắc')
 
 if (failed) { console.error(`\n${failed} kiểm tra không đạt`); process.exit(1) }
 console.log('\nĐạt tất cả')

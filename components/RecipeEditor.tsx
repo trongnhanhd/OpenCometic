@@ -14,7 +14,7 @@ import { autoRole, fnLabel, nextRole } from '@/lib/ingredients'
 import type { LabIngredient } from '@/lib/lab'
 import { EDITOR_STOPS, editorJourney, STOPS, type Act } from '@/lib/journey'
 import JourneyBar from './journey/JourneyBar'
-import JourneyMap from './journey/JourneyMap'
+import OwnMap from './journey/OwnMap'
 import IngredientPick, { pickOptions } from './IngredientPick'
 import BriefStep from './recipes/design/BriefStep'
 import ComparePanel, { LegalChip, type Target } from './recipes/design/ComparePanel'
@@ -491,16 +491,6 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
       // Enter trong ô nhập không lưu ngang giữa chừng
       onKeyDown={(e) => { if (e.key === 'Enter' && e.target instanceof HTMLInputElement) e.preventDefault() }}>
       <div className="editor-main">
-      <ol className="editor-steps no-print" aria-label="Các bước tạo công thức">
-        {STEPS.map((t, i) => (
-          <li key={t}>
-            <button type="button" className={step === i ? 'active' : journey.stops[i].done ? 'done' : undefined} aria-current={step === i ? 'step' : undefined} onClick={() => goTo(i)}>
-              {i + 1}. {t}{journey.stops[i].done && <Icon name="check_circle" fill label="đã xong" />}
-            </button>
-          </li>
-        ))}
-      </ol>
-
       <div className={`editor-step${step === 0 ? '' : ' off'}`} data-step={0}>
         <BriefStep s={s} set={set} toggle={toggle} setDesign={setDesign} />
       </div>
@@ -822,35 +812,24 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
       <aside className={`editor-side${step === STEPS.length - 1 ? '' : ' not-last'}`}>
         <div className="panel">
           <div className="panel-head">
-            <span className="spark"><Icon name="explore" /></span>
+            <span className="spark"><Icon name="science" /></span>
             <div>
-              <h2>Bản đồ</h2>
+              <h2>Tóm tắt</h2>
               <p className="small muted">Chặng {step + 1}/{STOPS.length}: {STEPS[step]}</p>
             </div>
           </div>
-          <div className="jtask" aria-live="polite">
-            <span className="tiny muted">Việc tiếp theo</span>
-            <strong>{task.text}</strong>
-            <p className="small muted m-0">{task.why}</p>
-            <div className="row">
-              {task.cta && task.act && <button type="button" className="btn pill small" disabled={pending} onClick={() => act(task.act!)}>{task.cta}</button>}
-              {task.soft && <button type="button" className="link-btn small" onClick={skip}>Bỏ qua</button>}
-            </div>
-          </div>
-          <JourneyMap stops={journey.stops} onGo={goTo}>
-            {shown.length > 0 && (
-              <ul className="live-checks">
-                {shown.map((c) => (
-                  <li key={c.text} className={c.warn ? 'warn' : 'fail'}>
-                    <Icon name="warning" /> <button type="button" className="link-btn" onClick={() => point(c.at)}>{c.text}</button>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {procIssues.length > 0 && step === STEPS.length - 1 && (
-              <p className="small jmap-note"><button type="button" className="link-btn" onClick={() => point('ed-proc')}>{procIssues.length} lưu ý về quy trình</button></p>
-            )}
-          </JourneyMap>
+          {shown.length > 0 && (
+            <ul className="live-checks">
+              {shown.map((c) => (
+                <li key={c.text} className={c.warn ? 'warn' : 'fail'}>
+                  <Icon name="warning" /> <button type="button" className="link-btn" onClick={() => point(c.at)}>{c.text}</button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {procIssues.length > 0 && step === STEPS.length - 1 && (
+            <p className="small"><button type="button" className="link-btn" onClick={() => point('ed-proc')}>{procIssues.length} lưu ý về quy trình</button></p>
+          )}
           <p className="small jsum"><span>Tổng tỷ lệ <strong className={`mono ${totalOk ? 'accent' : 'error-text'}`}>{Math.round(total * 100) / 100}%</strong></span><span>Đạt kiểm tra <strong className="mono">{passed}/{checks.length}</strong></span></p>
           <p className="small muted">
             {unmatched.length > 0 && <><span className="warn-text">{unmatched.length} nguyên liệu tự nhập chưa có trong thư viện.</span><br /></>}
@@ -858,10 +837,10 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
           </p>
           {error && <p className="error small">{error}</p>}
           <button className="btn pill block" type="submit" disabled={pending}>{pending ? 'Đang lưu…' : 'Lưu nháp'}</button>
-          <p className="small muted mb-0">Lưu bất cứ lúc nào. Sau khi lưu, bản đồ dẫn tiếp sang gửi duyệt và làm mẻ thử.</p>
         </div>
       </aside>
-      <JourneyBar journey={journey} onAct={act} onGo={goTo} onSkip={skip} className="editor-only" />
+      <OwnMap />
+      <JourneyBar journey={journey} onAct={act} onGo={goTo} onSkip={skip} />
     </form>
   )
 }

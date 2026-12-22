@@ -69,7 +69,7 @@ export default async function MakePage({ params, searchParams }: { params: Promi
         <Link href="/">Công thức</Link><span aria-hidden="true">/</span>
         <Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link><span aria-hidden="true">/</span><span>Làm từng bước</span>
       </nav>
-      <RecipeJourney slug={r.slug} bar={false} />
+      <RecipeJourney slug={r.slug} />
       <header className="page-head">
         <h1>Làm từng bước</h1>
         <p className="lead">{r.title_vi}: mỗi bước hiện dụng cụ cần dùng, lượng cân theo cỡ mẻ, nhiệt độ mục tiêu và hẹn giờ. Đánh dấu khi xong để không bỏ sót.</p>
