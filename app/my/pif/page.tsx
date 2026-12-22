@@ -75,6 +75,13 @@ export default async function PifListPage({ searchParams }: { searchParams: Prom
           <div className="section-head">
             <h2 className="mt-0">{preview.recipe.title_vi} <span className="muted small">phiên bản {preview.dossier?.recipe_version ?? preview.recipe.version}</span></h2>
             {preview.dossier && <Link className="btn pill" href={`/my/pif/${preview.dossier.id}#san-sang`}>Mở hồ sơ để bổ sung</Link>}
+            {!preview.dossier && isPremium && preview.rules.length > 0 && (
+              <form action={createDossier}>
+                <input type="hidden" name="recipe_id" value={preview.recipe.id} />
+                <input type="hidden" name="slug" value={preview.recipe.slug} />
+                <button className="btn pill" type="submit"><Icon name="add_circle" /> Lập hồ sơ</button>
+              </form>
+            )}
           </div>
           {preview.scope || preview.rules.length === 0 ? (
             <p className="status-card"><Icon name="lock" /><span>{preview.scope ?? 'Không đọc được công thức này.'}</span></p>

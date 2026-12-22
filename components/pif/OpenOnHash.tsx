@@ -15,8 +15,9 @@ export default function OpenOnHash() {
     open(window.location.hash)
     // Nghe cả lượt bấm: bấm lại đúng liên kết cũ thì địa chỉ không đổi nên không có hashchange
     const onClick = (e: MouseEvent) => {
-      const a = (e.target as Element | null)?.closest?.('a[href^="#muc-"]')
-      if (a) window.setTimeout(() => open(a.getAttribute('href')!), 0)
+      const a = (e.target as Element | null)?.closest?.('a') as HTMLAnchorElement | null
+      // Liên kết trong trang (#muc-8) hoặc nút của bản đồ trỏ về chính trang này (/my/pif/<mã>#muc-8)
+      if (a?.hash && a.pathname === window.location.pathname) window.setTimeout(() => open(a.hash), 0)
     }
     document.addEventListener('click', onClick)
     return () => document.removeEventListener('click', onClick)

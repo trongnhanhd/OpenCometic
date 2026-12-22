@@ -10,9 +10,9 @@ export const metadata = { title: 'Thông báo', robots: { index: false } }
 
 type N = { id: number; kind: string; title: string; body: string | null; link: string | null; read_at: string | null; created_at: string }
 
-const KIND_ICON: Record<string, IconName> = { moderation: 'gavel', comment: 'chat_bubble_outline', reply: 'forum', review: 'thumb_up', report: 'warning', follow: 'person', sharing: 'inventory_2', group_buy: 'groups', watch: 'notifications', payment: 'payments' }
+const KIND_ICON: Record<string, IconName> = { moderation: 'gavel', comment: 'chat_bubble_outline', reply: 'forum', review: 'thumb_up', report: 'warning', follow: 'person', sharing: 'inventory_2', group_buy: 'groups', watch: 'notifications', payment: 'payments', reminder: 'history' }
 
-const KIND: Record<string, string> = { moderation: 'Kiểm duyệt', comment: 'Bình luận', reply: 'Trả lời', review: 'Đánh giá', report: 'Báo cáo', follow: 'Theo dõi', sharing: 'Chia lẻ', group_buy: 'Mua chung', watch: 'Theo dõi', payment: 'Thanh toán' }
+const KIND: Record<string, string> = { moderation: 'Kiểm duyệt', comment: 'Bình luận', reply: 'Trả lời', review: 'Đánh giá', report: 'Báo cáo', follow: 'Theo dõi', sharing: 'Chia lẻ', group_buy: 'Mua chung', watch: 'Theo dõi', payment: 'Thanh toán', reminder: 'Báo hẹn' }
 
 // Mốc ngày theo giờ Việt Nam (UTC+7), không phụ thuộc múi giờ máy chủ.
 function dayMarks() {
@@ -60,7 +60,7 @@ export default async function NotificationsPage() {
           <Icon name="notifications" />
           <p>
             Chưa có thông báo. Bạn sẽ được báo khi công thức, cảnh báo hay bài viết của bạn được duyệt hoặc trả về, khi có người bình luận,
-            trả lời, đánh giá nội dung của bạn, và khi báo cáo của bạn được xử lý.
+            trả lời, đánh giá nội dung của bạn, khi báo cáo của bạn được xử lý, và khi tới ngày bạn đã hẹn.
           </p>
         </div>
       )}

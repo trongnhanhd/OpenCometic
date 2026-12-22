@@ -40,7 +40,7 @@ export default function JourneyBar({ journey, onAct, onGo, onSkip, className }: 
     window.dispatchEvent(new Event(EVENT))
     setOpen(false)
   }
-  const no = stops.findIndex((s) => s.now) + 1
+  const no = stops.findIndex((s) => s.now) + 1 || STOPS.length
   // Đã ở đúng trang cần làm thì không mời mở lại chính trang đó
   const [target, hash] = (task.href ?? '').split('#')
   const here = !!task.href && !hash && target === path

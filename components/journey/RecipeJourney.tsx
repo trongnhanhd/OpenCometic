@@ -1,13 +1,17 @@
+import type { Journey } from '@/lib/journey'
 import { loadJourneys } from '@/lib/journey-load'
 import { getViewer } from '@/lib/supabase/server'
+import Link from 'next/link'
+import Icon from '@/components/Icon'
 import JourneyBar from './JourneyBar'
 import JourneyMap from './JourneyMap'
 
 /**
  * Bản đồ của một công thức đã lưu, chỉ hiện với chính người soạn: hàng chặng ở đầu trang và thanh việc tiếp theo ở cuối màn hình.
+ * card: thêm khung việc tiếp theo ngay trong trang, cho trang cần chỉ rõ lối sang chặng sau.
  * bar=false ở trang làm từng bước, nơi mỗi bước đã có nút riêng.
  */
-export default async function RecipeJourney({ slug, bar = true }: { slug: string | null | undefined; bar?: boolean }) {
+export default async function RecipeJourney({ slug, bar = true, card = false }: { slug: string | null | undefined; bar?: boolean; card?: boolean }) {
   if (!slug) return null
   const { supabase, user } = await getViewer()
   if (!user) return null
@@ -18,7 +22,24 @@ export default async function RecipeJourney({ slug, bar = true }: { slug: string
   return (
     <>
       <div className="jline no-print"><JourneyMap stops={journey.stops} layout="line" /></div>
+      {card && <NextCard journey={journey} />}
       {bar && <JourneyBar journey={journey} />}
     </>
+  )
+}
+
+export function NextCard({ journey: { task, alt, finished } }: { journey: Journey }) {
+  return (
+    <section className="next-stop no-print mb-m" aria-label="Việc tiếp theo">
+      <Icon name={finished ? 'check_circle' : 'explore'} />
+      <div>
+        <strong>{task.text}</strong>
+        <div className="small muted">{task.why}</div>
+      </div>
+      <div className="row">
+        {alt && <Link className="btn secondary small pill" href={alt.href}>{alt.text}</Link>}
+        {task.cta && task.href && <Link className="btn small pill" href={task.href}>{task.cta}</Link>}
+      </div>
+    </section>
   )
 }
