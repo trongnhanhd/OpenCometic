@@ -5,16 +5,18 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
 import { normName } from '@/lib/ingredient-names'
+import { readDesign } from '@/lib/design-plan'
 
 export async function saveRecipeAction(payload: Record<string, unknown>): Promise<{ error: string }> {
   const supabase = await createClient()
   const { data: auth } = await supabase.auth.getUser()
   if (!auth.user) redirect('/login?next=/recipes/new')
-  const { details, target_regions, change_note, label_claim_vi, ...recipe } = payload as Record<string, unknown> & {
+  const { details, target_regions, change_note, label_claim_vi, design, ...recipe } = payload as Record<string, unknown> & {
     details?: Record<string, string>
     target_regions?: string[]
     change_note?: string
     label_claim_vi?: string
+    design?: unknown
   }
   // Tên gõ tay chưa khớp thư viện: đổi thành nguyên liệu có sẵn (nếu trùng tên/INCI) hoặc nguyên liệu tự nhập chờ duyệt
   type Item = Record<string, unknown> & { ingredient_id?: string; custom_name?: string }
@@ -66,10 +68,34 @@ export async function saveRecipeAction(payload: Record<string, unknown>): Promis
       redirect(`/recipes/${saved.slug}/edit`)
     }
   }
+  if (design) {
+    const { error: e6 } = await supabase.from('recipe_designs').upsert({ recipe_id: saved.id, data: readDesign(design) }, { onConflict: 'recipe_id,user_id' })
+    if (e6) {
+      await setFlash('err', `Đã lưu công thức nhưng chưa lưu được giá vốn và bộ kit: ${e6.message}`)
+      redirect(`/recipes/${saved.slug}/edit`)
+    }
+  }
   revalidatePath(`/recipes/${saved.slug}`)
   revalidatePath('/my')
   await setFlash('ok', 'Đã lưu công thức.')
   redirect(`/recipes/${saved.slug}`)
+}
+
+/** Ghi một báo giá của mình cho một nguyên liệu; cùng nơi mua thì cập nhật giá cũ */
+export async function saveQuoteAction(q: { ingredient_id: string; supplier: string; price_vnd: number; pack_g: number }): Promise<{ error?: string }> {
+  const supabase = await createClient()
+  const { data: auth } = await supabase.auth.getUser()
+  if (!auth.user) return { error: 'Phiên đăng nhập đã hết. Hãy đăng nhập lại ở thẻ khác rồi thử tiếp.' }
+  const ingredient_id = String(q?.ingredient_id ?? '')
+  const supplier = String(q?.supplier ?? '').normalize('NFC').replace(/\s+/g, ' ').trim().slice(0, 120)
+  const price_vnd = Math.round(Number(q?.price_vnd))
+  const pack_g = Math.round(Number(q?.pack_g) * 100) / 100
+  if (!/^ing_[a-z0-9_]{1,100}$/.test(ingredient_id)) return { error: 'Nguyên liệu không hợp lệ.' }
+  if (!supplier) return { error: 'Ghi tên nơi mua.' }
+  if (!(price_vnd > 0 && price_vnd <= 1e9)) return { error: 'Giá phải là số dương (đồng).' }
+  if (!(pack_g > 0 && pack_g <= 1e6)) return { error: 'Khối lượng gói phải là số gam dương.' }
+  const { error } = await supabase.from('my_supplier_quotes').upsert({ ingredient_id, supplier, price_vnd, pack_g }, { onConflict: 'user_id,ingredient_id,supplier' })
+  return error ? { error: error.message } : {}
 }
 
 export async function changeStatusAction(form: FormData) {

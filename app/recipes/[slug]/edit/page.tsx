@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe } from '@/lib/recipes'
-import { loadEditorOptions, recipeToEditor } from '@/lib/editor-data'
+import { loadDesignPlan, loadEditorOptions, recipeToEditor } from '@/lib/editor-data'
 import RecipeEditor from '@/components/RecipeEditor'
 import Flash from '@/components/Flash'
 
@@ -11,7 +11,7 @@ export const metadata = { title: 'Sửa công thức' }
 
 export default async function EditRecipePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const { supabase, user, isStaff } = await getViewer()
+  const { supabase, user, isStaff, isPremium } = await getViewer()
   if (!user) redirect(`/login?next=/recipes/${slug}/edit`)
   const r = await loadRecipe(supabase, slug)
   if (!r) notFound()
@@ -30,7 +30,8 @@ export default async function EditRecipePage({ params }: { params: Promise<{ slu
       </>
     )
   }
-  const options = await loadEditorOptions(supabase, user.id)
+  const [options, design] = await Promise.all([loadEditorOptions(supabase, user.id), loadDesignPlan(supabase, r.id)])
+  const initial = recipeToEditor(r)
   return (
     <>
       <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/">Công thức</Link><span aria-hidden="true">/</span><Link href={`/recipes/${slug}`}>{r.title_vi}</Link><span aria-hidden="true">/</span><span>Sửa</span></nav>
@@ -45,7 +46,7 @@ export default async function EditRecipePage({ params }: { params: Promise<{ slu
           <Link href={`/recipes/${r.origin.slug}`}>{r.origin.title_vi}</Link>.
         </p>
       )}
-      <RecipeEditor initial={recipeToEditor(r)} {...options} />
+      <RecipeEditor initial={design ? { ...initial, design } : initial} {...options} isPro={isPremium} />
     </>
   )
 }

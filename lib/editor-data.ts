@@ -4,6 +4,8 @@ import type { EditorState } from './editor'
 import type { FullRecipe } from './recipes'
 import { CLAIM_RULE_SELECT, type ClaimRule } from './claims'
 import { ingLabel } from './ingredient-names'
+import { readDesign } from './design-plan'
+import { loadOffers } from './design-load'
 
 type EditorIngredient = {
   id: string; name_vi: string; name_en: string | null; inci_name: string; phase_hint: string | null; functions: string[] | null
@@ -15,12 +17,13 @@ export async function loadEditorOptions(supabase: SupabaseClient, userId?: strin
   const visible = userId && /^[0-9a-f-]{36}$/i.test(userId)
     ? `status.in.(approved,pending_review),and(status.eq.draft,created_by.eq.${userId})`
     : 'status.in.(approved,pending_review)'
-  const [{ data: ings, error }, { data: eq }, { data: tags }, { data: rules }] = await Promise.all([
+  const [{ data: ings, error }, { data: eq }, { data: tags }, { data: rules }, { offers, owned }] = await Promise.all([
     readAll<EditorIngredient>((a, b) => supabase.from('ingredients')
       .select('id, name_vi, name_en, inci_name, phase_hint, functions, typical_use_min, typical_use_max, status').or(visible).order('name_vi').order('id').range(a, b)),
     supabase.from('equipment').select('id, name_vi').order('category'),
     supabase.from('tags').select('id, label_vi').order('group'),
     supabase.from('claim_rules').select(CLAIM_RULE_SELECT).eq('active', true).order('position'),
+    loadOffers(supabase),
   ])
   if (error) console.error(error)
   return {
@@ -30,6 +33,7 @@ export async function loadEditorOptions(supabase: SupabaseClient, userId?: strin
       custom: i.status === 'draft',
       inci: i.inci_name,
       names: [i.name_vi, i.name_en ?? ''].filter(Boolean),
+      typicalMax: i.typical_use_max == null ? null : Number(i.typical_use_max),
       typicalMin: i.typical_use_min == null ? null : Number(i.typical_use_min),
       phase_hint: i.phase_hint,
       functions: i.functions ?? [],
@@ -38,7 +42,16 @@ export async function loadEditorOptions(supabase: SupabaseClient, userId?: strin
     equipment: (eq ?? []).map((e) => ({ id: e.id as string, label: e.name_vi as string })),
     tags: (tags ?? []).map((t) => ({ id: t.id as string, label: t.label_vi as string })),
     claimRules: ((rules ?? []) as ClaimRule[]).map((r) => ({ ...r, min_pct: r.min_pct === null ? null : Number(r.min_pct) })),
+    offers,
+    owned,
   }
+}
+
+/** Kế hoạch giá vốn và bộ kit người dùng này đã lưu cho một công thức */
+export async function loadDesignPlan(supabase: SupabaseClient, recipeId: string) {
+  const { data, error } = await supabase.from('recipe_designs').select('data').eq('recipe_id', recipeId).maybeSingle()
+  if (error) console.error(error)
+  return data ? readDesign(data.data) : null
 }
 
 const str = (v: unknown) => (v === null || v === undefined ? '' : String(v))
@@ -65,6 +78,7 @@ export function recipeToEditor(r: FullRecipe): EditorState {
     usage_vi: str(r.usage_vi),
     target_users_vi: str(r.target_users_vi),
     change_note: str(r.change_note),
+    design: readDesign(null),
     contraindications_vi: str(r.contraindications_vi),
     target_regions: r.target_regions ?? [],
     skin_types: r.skin_types ?? [],

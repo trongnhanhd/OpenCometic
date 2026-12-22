@@ -7,6 +7,7 @@ import KitForm from '@/components/KitForm'
 import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe } from '@/lib/recipes'
 import { loadProvinces, myArea } from '@/lib/sharing'
+import { loadDesignPlan } from '@/lib/editor-data'
 import { createKit } from '../actions'
 
 export const dynamic = 'force-dynamic'
@@ -53,7 +54,7 @@ export default async function NewKitPage({ searchParams }: { searchParams: Promi
     return <article>{crumbs}{head}<p className="notice">Chỉ đăng bộ kit cho công thức mở hoặc công thức Pro đã xuất bản.</p></article>
   }
 
-  const [provinces, area] = await Promise.all([loadProvinces(supabase), myArea(supabase, user.id)])
+  const [provinces, area, plan] = await Promise.all([loadProvinces(supabase), myArea(supabase, user.id), loadDesignPlan(supabase, r.id)])
   const seen = new Set<string>()
   const ingredients = r.phases.flatMap((p) => p.items.map((i) => i.ingredient)).filter((i) => (seen.has(i.id) ? false : (seen.add(i.id), true)))
     .map((i) => ({ id: i.id, name_vi: i.name_vi, inci_name: i.inci_name }))
@@ -64,6 +65,7 @@ export default async function NewKitPage({ searchParams }: { searchParams: Promi
         {crumbs}
         <Flash />
         {head}
+        {plan && <p className="notice">Đã điền sẵn theo kế hoạch bộ kit bạn lưu khi tạo công thức. Kiểm lại giá trước khi đăng.</p>}
         <div className="card">
           <KitForm
             action={createKit}
@@ -71,6 +73,10 @@ export default async function NewKitPage({ searchParams }: { searchParams: Promi
             ingredients={ingredients}
             area={area}
             defaultBatch={Number(r.default_batch_g ?? 100)}
+            preset={plan ? {
+              title: `Bộ kit ${r.title_vi}`.slice(0, 120), batch_g: plan.kit.batch_g, price_vnd: plan.kit_price,
+              excluded_ids: plan.kit.excluded, includes_packaging: plan.kit.packaging > 0,
+            } : undefined}
             hidden={{ recipe_id: r.id, slug: r.slug }}
             submit="Đăng bán bộ kit"
           />
