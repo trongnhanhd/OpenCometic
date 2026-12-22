@@ -131,11 +131,11 @@ export default function BatchCalculator({ slug, phases, defaultBatch, prices = n
       )}
       <p className="muted small">Luôn cân theo khối lượng (gam), không đong theo thể tích.</p>
       <div className="row no-print formula-actions">
-        <a className="btn pill" href={`/recipes/${slug}/mua?g=${valid ? batch : defaultBatch}`}>Đi chợ nguyên liệu</a>
-        <a className="btn secondary pill" href={`/recipes/${slug}/print?batch=${valid ? batch : defaultBatch}`}>Phiếu pha chế (in)</a>
         {editor}
-        <a className="btn secondary pill" href={`/api/recipes/${slug}/csv?batch=${valid ? batch : defaultBatch}`}>Tải CSV (Excel)</a>
+        <a className={editor ? 'btn secondary pill' : 'btn pill'} href={`/recipes/${slug}/mua?g=${valid ? batch : defaultBatch}`}>Đi chợ nguyên liệu</a>
+        <a className="btn secondary pill" href={`/recipes/${slug}/print?batch=${valid ? batch : defaultBatch}`}>Phiếu pha chế (in)</a>
         <a className="btn secondary pill" href={`/recipes/${slug}/label?batch=${valid ? batch : defaultBatch}`}>In nhãn chai</a>
+        <a className="btn secondary pill" href={`/api/recipes/${slug}/csv?batch=${valid ? batch : defaultBatch}`}>Tải CSV (Excel)</a>
       </div>
     </section>
   )

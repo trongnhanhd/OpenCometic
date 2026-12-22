@@ -123,12 +123,12 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   /** Bản nháp mở để sửa thẳng; bản đang xuất bản mở qua bản sao nháp (giữ dòng ghi nguồn), bấm lại thì mở bản sao đang soạn */
   const canCopy = published && !!user && (r.visibility === 'public' || isStaff)
   const openEditor = canEdit && !published && !archived ? (
-    <Link className="btn secondary pill" href={`/recipes/${r.slug}/edit`}>Mở trong trình soạn</Link>
+    <Link className="btn pill" href={`/recipes/${r.slug}/edit`}>Mở trong trình soạn</Link>
   ) : canCopy ? (
     <form action={forkRecipeAction}>
       <input type="hidden" name="id" value={r.id} />
       <input type="hidden" name="slug" value={r.slug} />
-      <button className="btn secondary pill" type="submit" title={isAuthor ? 'Mở bản sao nháp cho phiên bản mới' : 'Mở bản sao nháp của bạn, công thức gốc giữ nguyên'}>Mở trong trình soạn</button>
+      <button className="btn pill" type="submit" title={isAuthor ? 'Mở bản sao nháp cho phiên bản mới' : 'Mở bản sao nháp của bạn, công thức gốc giữ nguyên'}>Mở trong trình soạn</button>
     </form>
   ) : null
   const showChecks = !published && !archived && (isAuthor || isStaff)
