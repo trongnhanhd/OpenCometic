@@ -5,6 +5,7 @@ import { plainPatterns } from '@/lib/search'
 import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
 import { FORUM_CATEGORIES, FORUM_CATEGORY, FORUM_POST_SELECT, FORUM_STATUS, PAGE_SIZE, fmtTime, forumLabel, initials, type ForumPost } from '@/lib/forum'
+import { forumIcon } from '@/lib/tile-icons'
 
 export const dynamic = 'force-dynamic'
 export const metadata = {
@@ -119,7 +120,7 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
                 </div>
                 <div className="chips">
                   {p.pinned && <span className="chip mint">Ghim</span>}
-                  <Link className="chip" href={href({ c: p.category, p: undefined })}>{forumLabel(p.category)}</Link>
+                  <Link className="chip" href={href({ c: p.category, p: undefined })}><Icon name={forumIcon(p.category)} /> {forumLabel(p.category)}</Link>
                   {p.status !== 'visible' && <span className="chip danger">{FORUM_STATUS[p.status]}</span>}
                   {p.locked && <span className="chip">Đã khoá</span>}
                 </div>

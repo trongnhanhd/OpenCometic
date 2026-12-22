@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
-import Icon from '@/components/Icon'
+import Icon, { type IconName } from '@/components/Icon'
 import RecipeTabs from '@/components/recipes/RecipeTabs'
 import { loadMarketOpen } from '@/lib/market-open'
 import { RECIPE_STATUS, SEVERITY, WARNING_CATEGORY, WARNING_STATUS, label } from '@/lib/labels'
@@ -118,9 +118,9 @@ export default async function MyRecipes() {
         </div>
       )}
       <LinkCards links={[
-        { href: '/my/favorites', title: 'Yêu thích', hint: 'Công thức đã lưu' },
-        { href: '/my/collections', title: 'Bộ sưu tập', hint: 'Công thức gom theo chủ đề' },
-        { href: '/feed', title: 'Bảng tin', hint: 'Bài và công thức của người bạn theo dõi' },
+        { href: '/my/favorites', icon: 'favorite', title: 'Yêu thích', hint: 'Công thức đã lưu' },
+        { href: '/my/collections', icon: 'bookmarks', title: 'Bộ sưu tập', hint: 'Công thức gom theo chủ đề' },
+        { href: '/feed', icon: 'dynamic_feed', title: 'Bảng tin', hint: 'Bài và công thức của người bạn theo dõi' },
       ]} />
       <details id="canh-bao" className="my-warnings" open={needsChanges > 0}>
         <summary>Cảnh báo tôi đề xuất ({warnings.length})</summary>
@@ -160,22 +160,22 @@ export default async function MyRecipes() {
   )
   const skinTab = (
     <LinkCards links={[
-      { href: '/my/skin', title: 'Hồ sơ da', hint: 'Loại da và vấn đề da, để trang gợi ý công thức hợp' },
-      { href: '/skin-match', title: 'Nguyên liệu hợp làn da', hint: 'Gợi ý theo hồ sơ và phản hồi của bạn' },
+      { href: '/my/skin', icon: 'face', title: 'Hồ sơ da', hint: 'Loại da và vấn đề da, để trang gợi ý công thức hợp' },
+      { href: '/skin-match', icon: 'biotech', title: 'Nguyên liệu hợp làn da', hint: 'Gợi ý theo hồ sơ và phản hồi của bạn' },
     ]} />
   )
   const workshopTab = (
     <LinkCards links={[
-      { href: '/my/pantry', title: 'Tủ nguyên liệu', hint: 'Đang có gì, hạn dùng, làm được công thức nào' },
-      { href: '/my/equipment', title: 'Bộ dụng cụ', hint: 'Dụng cụ bạn có' },
-      { href: '/my/batches', title: 'Nhật ký mẻ', hint: 'pH, mùi, màu theo tuần' },
-      { href: '/shopping', title: 'Giỏ đi chợ', hint: 'Danh sách mua cho nhiều công thức' },
-      { href: '/my/prices', title: 'Giá của tôi', hint: 'Tính chi phí mỗi mẻ' },
-      { href: '/my/sources', title: 'Nguồn nguyên liệu riêng', hint: 'Tự tìm, tự chiết, tự ngâm' },
-      { href: '/my/watches', title: 'Theo dõi nguyên liệu', hint: 'Báo khi giảm giá hoặc có nguồn gần bạn' },
-      { href: '/my/pif', title: 'Hồ sơ sản phẩm (PIF)', hint: 'Bộ giấy tờ trước khi gia công' },
-      ...(market.group_buys ? [{ href: '/group-buys#cua-toi', title: 'Mua chung', hint: 'Đợt bạn tổ chức và tham gia' }] : []),
-      ...(market.kits ? [{ href: '/my/orders', title: 'Đơn bộ kit', hint: 'Đã đặt và khách đặt' }] : []),
+      { href: '/my/pantry', icon: 'inventory_2', title: 'Tủ nguyên liệu', hint: 'Đang có gì, hạn dùng, làm được công thức nào' },
+      { href: '/my/equipment', icon: 'handyman', title: 'Bộ dụng cụ', hint: 'Dụng cụ bạn có' },
+      { href: '/my/batches', icon: 'menu_book', title: 'Nhật ký mẻ', hint: 'pH, mùi, màu theo tuần' },
+      { href: '/shopping', icon: 'shopping_cart', title: 'Giỏ đi chợ', hint: 'Danh sách mua cho nhiều công thức' },
+      { href: '/my/prices', icon: 'payments', title: 'Giá của tôi', hint: 'Tính chi phí mỗi mẻ' },
+      { href: '/my/sources', icon: 'eco', title: 'Nguồn nguyên liệu riêng', hint: 'Tự tìm, tự chiết, tự ngâm' },
+      { href: '/my/watches', icon: 'notifications', title: 'Theo dõi nguyên liệu', hint: 'Báo khi giảm giá hoặc có nguồn gần bạn' },
+      { href: '/my/pif', icon: 'assignment', title: 'Hồ sơ sản phẩm (PIF)', hint: 'Bộ giấy tờ trước khi gia công' },
+      ...(market.group_buys ? [{ href: '/group-buys#cua-toi', icon: 'groups' as const, title: 'Mua chung', hint: 'Đợt bạn tổ chức và tham gia' }] : []),
+      ...(market.kits ? [{ href: '/my/orders', icon: 'local_shipping' as const, title: 'Đơn bộ kit', hint: 'Đã đặt và khách đặt' }] : []),
     ]} />
   )
   const accountTab = (
@@ -196,12 +196,12 @@ export default async function MyRecipes() {
         <p className="small muted">Email không bao giờ hiện công khai.</p>
       </div>
       <LinkCards links={[
-        { href: '/my/account', title: 'Tài khoản và bảo mật', hint: 'Email đăng nhập, tải dữ liệu, xoá tài khoản' },
-        { href: '/notifications', title: 'Thông báo', hint: 'Phản hồi, kết quả duyệt, nhắc việc' },
-        { href: '/nang-cap', title: 'Gói Miễn phí và Pro', hint: 'Xem gói và nâng cấp' },
-        { href: '/community?mine=1', title: 'Bài viết của tôi', hint: 'Bài đã đăng ở diễn đàn' },
-        { href: '/sharing#cua-toi', title: 'Chia lẻ và tin cần', hint: 'Tin bạn đã đăng' },
-        { href: '/my/appeals', title: 'Kháng nghị', hint: 'Quyết định kiểm duyệt bạn chưa đồng ý' },
+        { href: '/my/account', icon: 'manage_accounts', title: 'Tài khoản và bảo mật', hint: 'Email đăng nhập, tải dữ liệu, xoá tài khoản' },
+        { href: '/notifications', icon: 'notifications', title: 'Thông báo', hint: 'Phản hồi, kết quả duyệt, nhắc việc' },
+        { href: '/nang-cap', icon: 'workspace_premium', title: 'Gói Miễn phí và Pro', hint: 'Xem gói và nâng cấp' },
+        { href: '/community?mine=1', icon: 'forum', title: 'Bài viết của tôi', hint: 'Bài đã đăng ở diễn đàn' },
+        { href: '/sharing#cua-toi', icon: 'share', title: 'Chia lẻ và tin cần', hint: 'Tin bạn đã đăng' },
+        { href: '/my/appeals', icon: 'gavel', title: 'Kháng nghị', hint: 'Quyết định kiểm duyệt bạn chưa đồng ý' },
       ]} />
     </>
   )
@@ -248,11 +248,11 @@ export default async function MyRecipes() {
 }
 
 /** Các lối vào của một thẻ: cả ô bấm được */
-function LinkCards({ links }: { links: { href: string; title: string; hint: string }[] }) {
+function LinkCards({ links }: { links: { href: string; icon: IconName; title: string; hint: string }[] }) {
   return (
     <ul className="my-links">
       {links.map((l) => (
-        <li key={l.href}><Link prefetch={false} href={l.href}><strong>{l.title}</strong><span className="small muted">{l.hint}</span></Link></li>
+        <li key={l.href}><Link prefetch={false} href={l.href}><Icon name={l.icon} className="tile-icon" /><span><strong>{l.title}</strong><span className="small muted">{l.hint}</span></span></Link></li>
       ))}
     </ul>
   )

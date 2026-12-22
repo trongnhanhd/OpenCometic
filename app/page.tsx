@@ -9,6 +9,7 @@ import ProTab from '@/components/recipes/ProTab'
 import RankStrip from '@/components/recipes/RankStrip'
 import HomeStart from '@/components/recipes/HomeStart'
 import { redirect } from 'next/navigation'
+import { categoryIcon } from '@/lib/tile-icons'
 
 export const dynamic = 'force-dynamic'
 
@@ -210,6 +211,7 @@ async function Library({ sp }: { sp: Search }) {
             return (
               <article className="card recipe-tile" key={r.id}>
                 <div className="tile-head">
+                  <Icon name={categoryIcon(r.category)} className="tile-icon" />
                   <div>
                     <h3><Link className="title" href={`/recipes/${r.slug}`}>{r.title_vi}</Link></h3>
                     <div className="tile-meta">{label(CATEGORY, r.category)} · {label(PRODUCT_TYPE, r.product_type)} · {label(DIFFICULTY, r.difficulty)}</div>

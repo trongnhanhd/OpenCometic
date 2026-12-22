@@ -145,6 +145,7 @@ export default async function SharingPage({ searchParams }: { searchParams: Prom
                 return (
                   <li key={o.id} className="card offer-card">
                     <div className="offer-top">
+                      <Icon name="share" className="tile-icon" />
                       <span className={`chip kind-${o.kind}`}>{OFFER_KIND[o.kind]}</span>
                       {o.status === 'reserved' && <span className="chip">Đã hẹn</span>}
                       <span className="small muted">{provName.get(o.province)}{o.area ? ` · ${o.area}` : ''}</span>
