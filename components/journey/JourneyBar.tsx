@@ -15,7 +15,7 @@ const listen = (cb: () => void) => { window.addEventListener(EVENT, cb); return 
 /** Thanh đi theo người dùng ở cuối màn hình: đang ở chặng nào, việc tiếp theo là gì, một nút để làm; mở ra là cả bản đồ */
 export default function JourneyBar({ journey, onAct, onGo, onSkip, className, name, pill = false }: {
   journey: Journey
-  /** tên công thức, ở trang không thuộc công thức đó */
+  /** tên công thức, ghi ở đầu bản đồ khi trang không thuộc công thức đó */
   name?: string
   /** chỉ một nút nhỏ mở bản đồ */
   pill?: boolean
@@ -49,10 +49,11 @@ export default function JourneyBar({ journey, onAct, onGo, onSkip, className, na
   const map = open && (
     <div className="jbar-map" id={mapId}>
       <div className="jbar-map-head">
-        <strong>{name ?? 'Bản đồ tạo công thức'}</strong>
-        {!pill && <button type="button" className="link-btn small" onClick={() => shrink(true)}>Thu nhỏ thanh này</button>}
+        <strong>{name ?? 'Bản đồ'}</strong>
+        {!pill && <button type="button" className="link-btn small" aria-label="Ẩn thanh bản đồ" onClick={() => shrink(true)}>Ẩn</button>}
       </div>
       <JourneyMap stops={stops} openNow onGo={onGo && ((i) => { setOpen(false); onGo(i) })} onAct={onAct} onDone={() => setOpen(false)} />
+      {alt && alt.href !== path && <Link className="small jbar-alt" href={alt.href} onClick={() => setOpen(false)}>{alt.text}</Link>}
     </div>
   )
 
@@ -67,7 +68,7 @@ export default function JourneyBar({ journey, onAct, onGo, onSkip, className, na
   if (min) {
     return (
       <div className={`jbar min no-print ${className ?? ''}`}>
-        <button type="button" className="btn pill small" onClick={() => shrink(false)}><Icon name="explore" /> Việc tiếp theo</button>
+        <button type="button" className="btn pill small" onClick={() => shrink(false)}><Icon name="explore" /> Bản đồ</button>
       </div>
     )
   }
@@ -77,13 +78,9 @@ export default function JourneyBar({ journey, onAct, onGo, onSkip, className, na
       <button type="button" className="jbar-no" aria-expanded={open} aria-controls={mapId} onClick={() => setOpen(!open)}>
         <Icon name="explore" /> <span className="mono">{no}/{STOPS.length}</span><span className="sr-only"> Mở bản đồ</span>
       </button>
-      <div className="jbar-text" aria-live="polite">
-        {name && <span className="jbar-name">{name}</span>}
-        <strong>{task.text}</strong>
-        <span className="jbar-why">{task.why}</span>
-      </div>
+      <strong className="jbar-text" aria-live="polite">{task.text}</strong>
       <div className="jbar-act">
-        {task.soft && onSkip ? <button type="button" className="link-btn small" onClick={onSkip}>Bỏ qua</button> : alt && alt.href !== path && <Link className="small jbar-alt" href={alt.href}>{alt.text}</Link>}
+        {task.soft && onSkip && <button type="button" className="link-btn small" onClick={onSkip}>Bỏ qua</button>}
         <TaskButton task={task} onAct={onAct} />
       </div>
     </div>

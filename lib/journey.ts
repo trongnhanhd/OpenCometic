@@ -95,7 +95,7 @@ export function editorTasks(e: EditorState): Task[] {
   const show = (text: string, why: string, cta: string, at = 'ed-formula'): Task => ({ stop: 'formula', text, why, cta, act: { do: 'show', at } })
   if (!e.items) out.push(show('Thêm nguyên liệu đầu tiên', 'Gõ tên vào ô tìm, hoặc bấm “Nước cất” nếu sản phẩm có nước. Trang tự xếp pha và gợi ý tỷ lệ.', 'Đến ô tìm'))
   else {
-    if (e.hazards) out.push(show(`Xử lý ${e.hazards} chất cấm hoặc phối hợp không an toàn`, 'Đọc lý do bên dưới bảng, rồi đổi nguyên liệu hoặc giảm tỷ lệ.', 'Xem lý do', 'ed-hazards'))
+    if (e.hazards) out.push(show(`Xử lý ${e.hazards} cảnh báo an toàn`, 'Đọc lý do bên dưới bảng, rồi đổi nguyên liệu hoặc giảm tỷ lệ.', 'Xem lý do', 'ed-hazards'))
     if (e.legal) out.push(show(`Giảm tỷ lệ ${e.legal} nguyên liệu vượt quy định`, 'Dòng vượt có nhãn “Pháp lý” màu đỏ, kèm mức tối đa được dùng.', 'Xem bảng'))
     const role = (r: { fn: string; why: string }, soft: boolean): Task => ({ stop: 'formula', text: `Thêm chất ${fnLabel(r.fn).toLowerCase().replace(/ph$/, 'pH')}`, why: `${cap(r.why)}.`, cta: 'Chọn giúp tôi', soft, act: { do: 'compare', fn: r.fn } })
     const must = (r: { fn: string }) => r.fn === 'preservative'
@@ -128,7 +128,7 @@ export function editorJourney(e: EditorState, skipped: string[] = []): Journey {
   const tasks = editorTasks(e).filter((t) => !t.soft || !skipped.includes(t.text))
   const here = STOPS[e.step].key
   const hard = tasks.filter((t) => !t.soft)
-  const back = (t: Task): Task => ({ ...t, text: `Chặng ${stopIndex(t.stop) + 1} còn thiếu: ${t.text.charAt(0).toLowerCase()}${t.text.slice(1)}` })
+  const back = (t: Task): Task => ({ ...t, text: `Chặng ${stopIndex(t.stop) + 1}: ${t.text.charAt(0).toLowerCase()}${t.text.slice(1)}` })
   let task = tasks.find((t) => t.stop === here)
   // Cách làm và giá đều dựa vào thành phần: chưa có nguyên liệu thì quay lại trước đã
   if (!e.items && e.step > 1) task = back(hard.find((t) => t.stop === 'formula')!)
@@ -139,7 +139,7 @@ export function editorJourney(e: EditorState, skipped: string[] = []): Journey {
   if (!task) {
     task = hard.length
       ? back(hard[0])
-      : { stop: here, text: 'Mọi thứ đã đủ, lưu công thức', why: 'Sau khi lưu, bản đồ dẫn bạn sang bước gửi duyệt và làm mẻ thử.', cta: 'Lưu nháp', act: { do: 'save' } }
+      : { stop: here, text: 'Lưu công thức', why: 'Sau khi lưu, bản đồ dẫn bạn sang bước gửi duyệt và làm mẻ thử.', cta: 'Lưu nháp', act: { do: 'save' } }
   }
   const left = (k: StopKey) => hard.filter((t) => t.stop === k).length
   const done: Partial<Record<StopKey, boolean>> = {
@@ -239,35 +239,35 @@ export function savedJourney(r: SavedState, today = new Date()): Journey | null 
     task = { stop: 'review', text: 'Sửa theo ghi chú của người duyệt', why: 'Lưu xong công thức về nháp, bạn gửi duyệt lại được ngay.', cta: 'Mở trình soạn', href: `${base}/edit` }
   } else if (r.status === 'draft') {
     task = r.errors
-      ? { stop: 'review', text: `Sửa ${r.errors} lỗi trước khi gửi duyệt`, why: 'Danh sách lỗi nằm ở khung Kiểm tra tự động.', cta: 'Xem lỗi', href: review }
-      : { stop: 'review', text: 'Gửi duyệt công thức', why: 'Điều hành viên xem độ an toàn. Gửi xong bạn làm mẻ thử được ngay, không phải đợi.', cta: 'Đến nút gửi duyệt', href: review }
+      ? { stop: 'review', text: `Sửa ${r.errors} lỗi`, why: 'Danh sách lỗi nằm ở khung Kiểm tra tự động.', cta: 'Xem lỗi', href: review }
+      : { stop: 'review', text: 'Gửi duyệt công thức', why: 'Điều hành viên xem độ an toàn. Gửi xong bạn làm mẻ thử được ngay, không phải đợi.', cta: 'Đến nút gửi', href: review }
     alt = makes.length ? { text: 'Sang hồ sơ', href: pif } : { text: 'Làm mẻ thử trước', href: `${base}/make` }
   } else if (r.status === 'pending_review' && !makes.length) {
-    task = { stop: 'make', text: 'Làm mẻ thử trong lúc chờ duyệt', why: 'Công thức đã gửi duyệt. Làm một mẻ nhỏ và ghi lại, không cần đợi.', cta: 'Làm từng bước', href: `${base}/make` }
+    task = { stop: 'make', text: 'Làm mẻ thử', why: 'Công thức đã gửi duyệt. Làm một mẻ nhỏ và ghi lại, không cần đợi.', cta: 'Làm từng bước', href: `${base}/make` }
     alt = { text: 'Đi chợ trước', href: `${base}/mua` }
   } else if (!makes.length) {
-    task = { stop: 'make', text: 'Làm mẻ thử đầu tiên', why: 'Trang dẫn từng bước, cân theo cỡ mẻ, có hẹn giờ. Ghi mẻ ở bước cuối.', cta: 'Làm từng bước', href: `${base}/make` }
+    task = { stop: 'make', text: 'Làm mẻ thử', why: 'Trang dẫn từng bước, cân theo cỡ mẻ, có hẹn giờ. Ghi mẻ ở bước cuối.', cta: 'Làm từng bước', href: `${base}/make` }
     alt = { text: 'Đi chợ trước', href: `${base}/mua` }
   } else if (due) {
     task = { stop: 'watch', text: 'Đến ngày kiểm tra mẻ', why: 'Xem có tách lớp, đổi mùi, đổi màu hay mốc không, rồi ghi lại.', cta: 'Ghi kết quả', href: `/my/batches/${due.id}#${due.stabDue > 0 ? 'thu-nhanh' : 'nhat-ky'}` }
     alt = { text: 'Sang hồ sơ', href: pif }
   } else if (finished) {
-    task = { stop: 'dossier', text: 'Bạn đã đi hết bản đồ', why: 'Hồ sơ sẵn sàng. Xem tổng kết, in nhãn và hồ sơ, hoặc cải tiến công thức.', cta: 'Xem tổng kết', href: finish }
+    task = { stop: 'dossier', text: 'Đã xong bản đồ', why: 'Hồ sơ sẵn sàng. Xem tổng kết, in nhãn và hồ sơ, hoặc cải tiến công thức.', cta: 'Xem tổng kết', href: finish }
   } else if (r.dossier) {
     // Mẻ còn đang theo dõi cũng không phải đợi: làm hồ sơ song song
     const { ok, total, next, onlyNumber } = r.dossier
     const came = next && r.dossier.reminders?.[next] ? 'Đến hẹn: ' : `Hồ sơ ${ok}/${total}: `
     const item = next === 8 && onlyNumber ? NUMBER_TASK : next ? DOSSIER_TASK[next] : undefined
     task = allLater
-      ? { stop: 'dossier', text: `Đã hẹn các mục còn lại, gần nhất ${shortDay(booked[0].day)}`, why: 'Tới ngày trang báo ở chuông thông báo. Phần làm được ngay bạn đã làm hết.', cta: 'Xem lịch hẹn', href: `${finish}#lich-hen` }
+      ? { stop: 'dossier', text: `Chờ tới hẹn ${shortDay(booked[0].day)}`, why: 'Tới ngày trang báo ở chuông thông báo. Phần làm được ngay bạn đã làm hết.', cta: 'Xem lịch hẹn', href: `${finish}#lich-hen` }
       : item
       ? { stop: 'dossier', text: `${came}${item.text}`, why: item.why, cta: 'Bổ sung', href: `/my/pif/${r.dossier.id}#muc-${next}` }
       : next === null
-        ? { stop: 'dossier', text: 'Hồ sơ đủ mục, đánh dấu sẵn sàng', why: 'Bước cuối cùng của bản đồ.', cta: 'Đến nút đánh dấu', href: `/my/pif/${r.dossier.id}#danh-dau` }
-        : { stop: 'dossier', text: 'Điền tiếp hồ sơ sản phẩm', why: 'Trang chỉ ra từng mục còn thiếu.', cta: 'Mở hồ sơ', href: pif }
+        ? { stop: 'dossier', text: 'Đánh dấu hồ sơ sẵn sàng', why: 'Bước cuối cùng của bản đồ.', cta: 'Đến nút', href: `/my/pif/${r.dossier.id}#danh-dau` }
+        : { stop: 'dossier', text: 'Điền tiếp hồ sơ', why: 'Trang chỉ ra từng mục còn thiếu.', cta: 'Mở hồ sơ', href: pif }
     alt = { text: 'Chỉ để dùng, kết thúc', href: finish }
   } else {
-    task = { stop: 'dossier', text: 'Muốn bán? Lập hồ sơ sản phẩm', why: watched ? 'Chặng cuối. Chỉ làm để dùng thì bạn đã xong.' : 'Mẻ đang theo dõi, không cần đợi. Chỉ làm để dùng thì kết thúc ở đây được.', cta: 'Lập hồ sơ', href: pif }
+    task = { stop: 'dossier', text: 'Muốn bán? Lập hồ sơ', why: watched ? 'Chặng cuối. Chỉ làm để dùng thì bạn đã xong.' : 'Mẻ đang theo dõi, không cần đợi. Chỉ làm để dùng thì kết thúc ở đây được.', cta: 'Lập hồ sơ', href: pif }
     alt = { text: 'Chỉ để dùng, kết thúc', href: finish }
   }
 
@@ -289,10 +289,10 @@ export function savedJourney(r: SavedState, today = new Date()): Journey | null 
     if (k === task.stop) return task
     const t = (text: string, why: string, cta: string, href: string): Task => ({ stop: k, text, why, cta, href })
     if (i < EDITOR_STOPS) {
-      if (editable) return t(`Xem lại hoặc sửa ${STOPS[i].title.toLowerCase()}`, ABOUT[k], 'Mở trình soạn', `${base}/edit#${at[i]}`)
+      if (editable) return t(`Sửa ${STOPS[i].title.toLowerCase()}`, ABOUT[k], 'Mở trình soạn', `${base}/edit#${at[i]}`)
       return published
-        ? t('Đã xuất bản, muốn đổi thì làm phiên bản mới', 'Trang gợi ý chỗ nên cải tiến dựa trên mẻ và đánh giá.', 'Cải tiến công thức', `${base}/optimize`)
-        : t('Đang chờ duyệt, muốn sửa thì rút về nháp', 'Bấm “Rút về nháp để sửa” ở trang công thức. Sửa xong thì gửi duyệt lại.', 'Đến nút rút về nháp', review)
+        ? t('Đã xuất bản', 'Trang gợi ý chỗ nên cải tiến dựa trên mẻ và đánh giá.', 'Cải tiến', `${base}/optimize`)
+        : t('Rút về nháp để sửa', 'Bấm “Rút về nháp để sửa” ở trang công thức. Sửa xong thì gửi duyệt lại.', 'Đến nút rút', review)
     }
     if (k === 'review') {
       return published ? t('Đã duyệt và xuất bản', 'Mọi người xem và làm theo được.', 'Xem công thức', base)
@@ -306,7 +306,7 @@ export function savedJourney(r: SavedState, today = new Date()): Journey | null 
       if (!makes.length) return t('Chưa có mẻ để theo dõi', 'Làm và ghi một mẻ trước, trang tự đặt ngày kiểm tra.', 'Làm từng bước', `${base}/make`)
       return t(nextDay ? `Kiểm tra mẻ ngày ${shortDay(nextDay)}` : 'Xem lại kết quả theo dõi', nextDay ? ABOUT.watch : 'Các mốc kiểm tra đã ghi đủ.', 'Mở mẻ', `/my/batches/${makes[0].id}`)
     }
-    return r.dossier ? t(r.dossier.status === 'ready' ? 'Hồ sơ đã sẵn sàng' : 'Điền tiếp hồ sơ sản phẩm', r.dossier.status === 'ready' ? 'In hồ sơ hoặc cập nhật khi có giấy tờ mới.' : 'Trang chỉ ra từng mục còn thiếu.', 'Mở hồ sơ', pif)
+    return r.dossier ? t(r.dossier.status === 'ready' ? 'Hồ sơ đã sẵn sàng' : 'Điền tiếp hồ sơ', r.dossier.status === 'ready' ? 'In hồ sơ hoặc cập nhật khi có giấy tờ mới.' : 'Trang chỉ ra từng mục còn thiếu.', 'Mở hồ sơ', pif)
       : t('Lập hồ sơ khi muốn bán', ABOUT.dossier, 'Xem hồ sơ', pif)
   }
   const dates: Appointment[] = [

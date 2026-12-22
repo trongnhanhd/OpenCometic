@@ -816,13 +816,11 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
             <span className="spark"><Icon name="explore" /></span>
             <div>
               <h2>Bản đồ</h2>
-              <p className="small muted">Chặng {step + 1}/{STOPS.length}: {STEPS[step]}</p>
+              <p className="small muted">Chặng {step + 1}/{STOPS.length}</p>
             </div>
           </div>
           <div className="jtask" aria-live="polite">
-            <span className="tiny muted">Việc tiếp theo</span>
             <strong>{task.text}</strong>
-            <p className="small muted m-0">{task.why}</p>
             <div className="row">
               {task.cta && task.act && <button type="button" className="btn pill small" disabled={pending} onClick={() => act(task.act!)}>{task.cta}</button>}
               {task.soft && <button type="button" className="link-btn small" onClick={skip}>Bỏ qua</button>}
@@ -849,7 +847,6 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
           </p>
           {error && <p className="error small">{error}</p>}
           <button className="btn pill block" type="submit" disabled={pending}>{pending ? 'Đang lưu…' : 'Lưu nháp'}</button>
-          <p className="small muted mb-0">Lưu bất cứ lúc nào. Sau khi lưu, bản đồ dẫn tiếp sang gửi duyệt và làm mẻ thử.</p>
         </div>
       </aside>
       <OwnMap />

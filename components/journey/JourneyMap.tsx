@@ -41,8 +41,7 @@ export default function JourneyMap({ stops, layout = 'list', openNow = false, on
     const g = stops[i]?.guide
     return g && (
       <div className="jmap-guide" id={id} role="status">
-        <strong>{layout === 'line' && `${i + 1}. ${STOPS[i].title}: `}{g.text}</strong>
-        <span className="small muted">{g.why}</span>
+        <strong>{g.text}</strong>
         <TaskButton task={g} onAct={onAct} onDone={onDone} />
       </div>
     )
@@ -60,7 +59,7 @@ export default function JourneyMap({ stops, layout = 'list', openNow = false, on
                 <span className="jmap-dot" aria-hidden="true">{s.done && !s.now ? <Icon name="check_circle" fill /> : s.wait ? <Icon name="history" /> : i + 1}</span>
                 <span className="jmap-text">
                   <strong>{meta.title}</strong>
-                  <span className="jmap-hint">{s.wait ? s.wait : layout === 'list' && !s.now ? (s.left ? `Còn ${s.left} việc` : meta.optional && !s.done ? `${meta.hint}. Không bắt buộc` : meta.hint) : meta.hint}</span>
+                  {(s.wait || (layout === 'list' && s.left > 0 && !s.now)) && <span className="jmap-hint">{s.wait ?? `Còn ${s.left} việc`}</span>}
                 </span>
                 <span className="sr-only">, {stateText(s, meta.optional)}</span>
               </button>
