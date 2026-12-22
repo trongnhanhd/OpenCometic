@@ -174,7 +174,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             {w.review_note && <p className="small muted">Ghi chú duyệt: {w.review_note}</p>}
             <form action={reviewWarning} className="row">
               <input type="hidden" name="id" value={w.id} />
-              <input name="note" placeholder="Ghi chú cho người tạo (tùy chọn)" className="grow-input" />
+              <input name="note" placeholder="Ghi chú cho người tạo (tuỳ chọn)" className="grow-input" />
               <button className="btn small" name="status" value="approved" disabled={own || w.status === 'approved'} title={own ? 'Không thể tự duyệt cảnh báo của mình' : ''}>Duyệt</button>
               <button className="btn secondary small" name="status" value="needs_changes">Cần sửa</button>
               <button className="btn danger small" name="status" value="rejected">Từ chối</button>

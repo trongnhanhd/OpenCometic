@@ -8,7 +8,7 @@ export const metadata = {
 
 const TOC = [
   ['dung-cu', 'Dụng cụ cơ bản'],
-  ['ve-sinh', 'Vệ sinh và khử trùng'],
+  ['ve-sinh', 'Vệ sinh và sát khuẩn'],
   ['can', 'Cân theo gam'],
   ['pha', 'Pha, nhiệt độ và nhũ hoá'],
   ['ph', 'Đo và chỉnh pH'],
@@ -39,7 +39,7 @@ export default function GuidePage() {
         <p className="small muted">Dùng dụng cụ riêng cho mỹ phẩm, không dùng chung với nấu ăn.</p>
         <p className="small">Xem <Link href="/equipment">Dụng cụ và thao tác</Link>: hình minh hoạ từng dụng cụ, cách dùng, lỗi hay gặp và thứ tự chế tạo chung.</p>
 
-        <h2 id="ve-sinh">Vệ sinh và khử trùng</h2>
+        <h2 id="ve-sinh">Vệ sinh và sát khuẩn</h2>
         <ol>
           <li>Rửa tay kỹ, buộc tóc, lau mặt bàn.</li>
           <li>Rửa dụng cụ và chai lọ bằng nước rửa chén, tráng sạch, để khô.</li>
@@ -50,9 +50,9 @@ export default function GuidePage() {
         <h2 id="can">Cân theo gam</h2>
         <ul>
           <li>Công thức ghi theo <strong>phần trăm khối lượng</strong>. Trang công thức tự quy đổi ra gam theo khối lượng mẻ bạn chọn.</li>
-          <li>Luôn cân, không đong theo thìa hay ml: tỉ trọng dầu, glycerin, nước khác nhau.</li>
-          <li>Nhấn “tare” về 0 trước mỗi nguyên liệu, cân từng nguyên liệu vào cốc riêng rồi mới gộp theo pha.</li>
-          <li>Nếu chất bảo quản dưới 0,1 g ở mẻ của bạn thì tăng khối lượng mẻ: sai số nhỏ cũng làm sai tỉ lệ nhiều.</li>
+          <li>Luôn cân, không đong theo thìa hay ml: tỷ trọng dầu, glycerin, nước khác nhau.</li>
+          <li>Bấm TARE (trừ bì) để cân trở về 0 trước mỗi nguyên liệu, cân từng nguyên liệu vào cốc riêng rồi mới gộp theo pha.</li>
+          <li>Nếu chất bảo quản dưới 0,1 g ở mẻ của bạn thì tăng khối lượng mẻ: sai số nhỏ cũng làm sai tỷ lệ nhiều.</li>
         </ul>
 
         <h2 id="pha">Pha, nhiệt độ và nhũ hoá</h2>

@@ -84,7 +84,7 @@ export function conclude(samples: StabSample[], ph0: number | null, containsWate
       title: `Có mốc ở lọ ${moldIn.join(', ')}`,
       why: 'Hệ bảo quản không đủ mạnh hoặc mẻ bị nhiễm khi làm. Bỏ cả mẻ, không dùng tiếp.',
       fix: containsWater
-        ? 'Dùng chất bảo quản phổ rộng ở liều khuyến nghị, kiểm tra pH nằm trong khoảng hiệu quả của chất bảo quản, khử trùng dụng cụ và chai lọ bằng cồn 70%.'
+        ? 'Dùng chất bảo quản phổ rộng ở liều khuyến nghị, kiểm tra pH nằm trong khoảng hiệu quả của chất bảo quản, sát khuẩn dụng cụ và chai lọ bằng cồn 70%.'
         : 'Công thức khan nhưng vẫn mốc: có thể lẫn nước khi dùng hoặc khi làm. Dùng thìa sạch, đậy kín, cân nhắc thêm chất bảo quản cho sản phẩm có thể dính nước.',
     })
 
@@ -155,7 +155,7 @@ export function conclude(samples: StabSample[], ph0: number | null, containsWate
           level: Math.abs(last.ph - base) >= 1 ? 'fail' : 'warn', code, lab: true,
           title: `pH trôi ${vn(base)} → ${vn(last.ph)} ở lọ ${code} (ngày ${last.day})`,
           why: 'pH thay đổi làm chất bảo quản và hoạt chất mất hiệu lực; thường do hoạt chất phân huỷ hoặc thiếu hệ đệm.',
-          fix: 'Thêm hệ đệm (natri citrat với acid citric), chỉnh pH lại sau khi để ổn định 24 giờ, kiểm tra hoạt chất kém bền.',
+          fix: 'Thêm hệ đệm (natri citrat với axit citric), chỉnh pH lại sau khi để ổn định 24 giờ, kiểm tra hoạt chất kém bền.',
         })
         break
       }

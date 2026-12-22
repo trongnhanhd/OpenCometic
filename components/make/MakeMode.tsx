@@ -157,7 +157,7 @@ export default function MakeMode(props: {
         {cur === 0 ? (
           <div className="card make-card">
             <div className="make-eyebrow">Bước 0 · Chuẩn bị</div>
-            <h2 className="mt-0">Bày và sát khuẩn dụng cụ</h2>
+            <h2 className="mt-0">Chuẩn bị và sát khuẩn</h2>
             <p className="small muted">Đánh dấu khi đã có và đã sát khuẩn. Dụng cụ có dấu ★ do tác giả ghi; còn lại là dụng cụ an toàn nên có hoặc được nhắc tới trong các bước.{props.owned.length > 0 ? ' Dụng cụ trong bộ của bạn đã được đánh dấu sẵn.' : ''} <Link href="/my/equipment">Bộ dụng cụ của tôi</Link></p>
             <ul className="tool-grid">
               {tools.map((t) => (

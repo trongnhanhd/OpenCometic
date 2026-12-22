@@ -140,7 +140,7 @@ export default async function PrintPage({
               <tbody>
                 {p.items.map((it) => (
                   <tr key={it.id}>
-                    <td>{it.ingredient.name_vi}{it.is_optional && <span className="muted"> (tùy chọn)</span>}{it.is_qs && Number(it.percentage) > 0 && <span className="muted"> (vừa đủ)</span>}</td>
+                    <td>{it.ingredient.name_vi}{it.is_optional && <span className="muted"> (tuỳ chọn)</span>}{it.is_qs && Number(it.percentage) > 0 && <span className="muted"> (vừa đủ)</span>}</td>
                     <td className="small">{it.ingredient.inci_name}</td>
                     <td className="num">{vn(Number(it.percentage), Number(it.percentage) < 1 ? 2 : 1)}</td>
                     <td className="num">{it.is_qs && Number(it.percentage) === 0 ? <span className="muted">vừa đủ</span> : <strong>{vn(grams(Number(it.percentage), batch))}</strong>}</td>

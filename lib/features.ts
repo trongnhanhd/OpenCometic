@@ -73,7 +73,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     key: 'workshop', label: 'Xưởng của tôi',
     items: [
       { key: 'pantry', href: '/my/pantry', label: 'Tủ nguyên liệu', desc: 'Số gam còn lại, hạn dùng, công thức làm được ngay', access: 'member' },
-      { key: 'my_equipment', href: '/my/equipment', label: 'Bộ dụng cụ', desc: 'Đánh dấu dụng cụ đã có, chế độ làm tự tích', access: 'member' },
+      { key: 'my_equipment', href: '/my/equipment', label: 'Bộ dụng cụ', desc: 'Đánh dấu dụng cụ đã có, khi làm từng bước sẽ tự tích sẵn', access: 'member' },
       { key: 'templates', href: '/mau-cong-thuc', label: 'Mẫu công thức', desc: 'Khung theo loại sản phẩm: % từng pha, pH, cách làm, dụng cụ, thử ổn định, vi sinh', access: 'open', free: 'Mẫu cơ bản và cảnh báo', premium: 'Như gói Miễn phí; công thức ý tưởng nằm ở Công thức Pro' },
       { key: 'equipment', href: '/equipment', label: 'Dụng cụ và thao tác', desc: 'Dụng cụ, kỹ thuật pha chế, thứ tự các pha', access: 'open' },
       { key: 'batches', href: '/my/batches', label: 'Nhật ký mẻ', desc: 'Mẻ đã làm, thử ổn định nhanh, hôm nay cần kiểm tra', access: 'member', free: 'Bộ mẫu, nhắc mốc, kết luận', premium: 'Thêm biểu đồ pH và khối lượng theo ngày' },
@@ -98,7 +98,7 @@ export const RECIPE_TOOLS: Feature[] = [
   { key: 'make', href: '', label: 'Chế độ làm từng bước, ghi mẻ', desc: '', access: 'open' },
   { key: 'print', href: '', label: 'Phiếu pha chế in được, nhãn sản phẩm', desc: '', access: 'open', free: 'Bản in cơ bản', premium: 'Phiếu mẻ đầy đủ' },
   { key: 'history', href: '', label: 'Lịch sử phiên bản, so sánh phiên bản', desc: '', access: 'open', free: 'Dòng thời gian, đổi thông tin', premium: 'Diễn biến tỷ lệ, so sánh chi tiết' },
-  { key: 'optimize', href: '', label: 'Tối ưu chức năng, cảm giác, hấp thụ', desc: '', access: 'open', free: 'Xem phân tích', premium: 'Gợi ý chi tiết, áp dụng' },
+  { key: 'optimize', href: '', label: 'Tối ưu chức năng, cảm giác, độ thấm', desc: '', access: 'open', free: 'Xem phân tích', premium: 'Gợi ý chi tiết, áp dụng' },
   { key: 'buy', href: '', label: 'Mua nguyên liệu cho mẻ, chi phí', desc: '', access: 'open' },
   { key: 'feedback', href: '', label: 'Đánh giá, làm thử, ghi hợp / không hợp với da', desc: '', access: 'member' },
   { key: 'claims', href: '', label: 'Kiểm tra lời quảng cáo trên nhãn', desc: '', access: 'open' },
@@ -193,7 +193,7 @@ export const PLAN_NAME = { free: 'Miễn phí', pro: 'Pro' } as const
 export const PLAN_HIGHLIGHTS: { free: { title: string; text: string }[]; pro: { title: string; text: string }[] } = {
   free: [
     { title: 'Thư viện công thức mở', text: 'Đọc, làm từng bước, in bản cơ bản, đăng và chia sẻ công thức theo CC BY-SA 4.0' },
-    { title: 'Phòng pha chế', text: 'Tự phối công thức, kiểm tra tổng 100%, chất bảo quản, pH, cảm giác và độ hấp thụ' },
+    { title: 'Phòng pha chế', text: 'Tự phối công thức, kiểm tra tổng 100%, chất bảo quản, pH, cảm giác và độ thấm' },
     { title: 'Làn da', text: '1 hồ sơ da, xếp hạng nguyên liệu hợp da, ghi phản hồi hợp / không hợp' },
     { title: 'Nguyên liệu và an toàn', text: 'Tra cứu, so sánh nguyên liệu, phân tích thành phần 5 nhãn mỗi tháng, tóm tắt pháp lý 6 khu vực' },
     { title: 'Mua và xưởng', text: 'Giá nơi bán, mua chung, chia sẻ nguyên liệu, kho và dụng cụ của tôi' },

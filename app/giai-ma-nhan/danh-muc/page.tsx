@@ -194,7 +194,7 @@ export default async function InciCatalogPage({ searchParams }: { searchParams: 
         </nav>
       )}
       <p className="muted small">
-        Nguồn danh mục: CosIng (Ủy ban châu Âu) qua{' '}
+        Nguồn danh mục: CosIng (Uỷ ban châu Âu) qua{' '}
         <a href="https://github.com/openfoodfacts/openfoodfacts-server" target="_blank" rel="noopener noreferrer">Open Food Facts</a>. Chất trong
         thư viện có thêm liều dùng, giới hạn theo 6 khu vực và cảnh báo biên tập.
       </p>

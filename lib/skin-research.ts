@@ -307,7 +307,7 @@ export function chooseBase(p: ProfileInput): { base: Base; why: string[] } {
   const add = (n: number, text: string) => { score += n; why.push(text) }
   if (p.skin_type === 'dry') add(2, 'da khô cần nhiều dầu và lớp khoá ẩm')
   if (p.skin_type === 'oily') add(-2, 'da dầu hợp nền không dầu hoặc ít dầu')
-  if (p.skin_type === 'combination') add(-1, 'da hỗn hợp hợp nền mỏng nhẹ')
+  if (p.skin_type === 'combination') add(-1, 'da hỗn hợp nên dùng nền mỏng nhẹ')
   if (p.climate_zone === 'hot_humid') add(-1, 'khí hậu nóng ẩm nên chọn kết cấu nhẹ')
   if (p.climate_zone === 'cold_dry') add(1, 'khí hậu lạnh khô cần dưỡng dày hơn')
   if (p.climate_zone === 'air_conditioned') add(1, 'phòng máy lạnh làm da mất nước nhanh')

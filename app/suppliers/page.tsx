@@ -208,7 +208,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
               </label>
               <label className="field">Địa chỉ ngắn<input name="city" maxLength={60} placeholder="Quận, phường hoặc chợ" /></label>
               <label className="small"><input type="checkbox" name="ships_nationwide" /> Giao hàng toàn quốc</label>
-              <label className="field">Giới thiệu ngắn<textarea name="description" rows={3} maxLength={1000} placeholder="Chuyên loại nguyên liệu nào, có bán lẻ số lượng nhỏ không, có giấy tờ (COA, MSDS) không…" /></label>
+              <label className="field">Giới thiệu ngắn<textarea name="description" rows={3} maxLength={1000} placeholder="Chuyên loại nguyên liệu nào, có bán lẻ số lượng nhỏ không, có giấy tờ (COA, SDS) không…" /></label>
               <button className="btn pill block" type="submit">Gửi để duyệt</button>
             </form>
           ) : (

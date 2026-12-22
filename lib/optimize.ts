@@ -117,7 +117,7 @@ export function absorption(inp: OptInput): { actives: Absorption[]; enhancers: s
       large: p.polymer ? 'Phân tử rất lớn: tạo màng giữ nước trên bề mặt, không đi qua lớp sừng.' : 'Trên 500 Da: thấm rất ít, tác dụng chủ yếu ở bề mặt.',
       hydrophilic: 'Ưa nước: qua lớp sừng chậm, nhưng vẫn có tác dụng ở nồng độ thường dùng; nền có chất tăng thấm giúp thêm.',
       lipophilic: 'Rất ưa dầu: vào lớp sừng tốt nhưng dễ đọng lại đó; cần nền dầu hoặc nhũ tương.',
-      window: 'Nằm trong cửa sổ thấm (dưới 500 Da, logP 1–3): qua da tốt nhất.',
+      window: 'Nằm trong khoảng thấm tốt (dưới 500 Da, logP 1–3): qua da tốt nhất.',
     }[zone]
     const freeAcid = p.pka != null && ph != null && inp.contains_water ? 1 / (1 + Math.pow(10, ph - p.pka)) : null
     actives.push({

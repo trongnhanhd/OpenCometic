@@ -23,7 +23,7 @@ export async function suggestSubstitute(form: FormData) {
   const other = str(form, 'substitute_id')
   const note = str(form, 'note').slice(0, 1000)
   if (!ID.test(other)) await done(id, 'err', 'Chọn nguyên liệu thay thế.')
-  if (note.length < 10) await done(id, 'err', 'Ghi chú cần ít nhất 10 ký tự: cách đổi, tỉ lệ, khác biệt về kết cấu hay hiệu quả.')
+  if (note.length < 10) await done(id, 'err', 'Ghi chú cần ít nhất 10 ký tự: cách đổi, tỷ lệ, khác biệt về kết cấu hay hiệu quả.')
   const { error } = await supabase.from('ingredient_substitutes').insert({ ingredient_id: id, substitute_id: other, note })
   if (error) await done(id, 'err', error.message)
   await done(id, 'ok', 'Đã gửi gợi ý. Gợi ý sẽ hiện sau khi điều hành viên duyệt.')

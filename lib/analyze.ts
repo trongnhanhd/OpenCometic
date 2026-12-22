@@ -590,10 +590,10 @@ export function analyzeFormula(input: {
   const allPct = lines.length > 0 && lines.every((l) => l.pct !== null)
   if (allPct) {
     const total = round(lines.reduce((s, l) => s + (l.pct ?? 0), 0))
-    if (Math.abs(total - 100) <= 0.5) checks.push({ level: 'ok', text: `Tổng tỉ lệ ${fmtPct(total)}.` })
-    else checks.push({ level: 'warn', text: `Tổng tỉ lệ là ${fmtPct(total)}, chưa bằng 100%. Kiểm tra lại hoặc điều chỉnh phần nước.` })
+    if (Math.abs(total - 100) <= 0.5) checks.push({ level: 'ok', text: `Tổng tỷ lệ ${fmtPct(total)}.` })
+    else checks.push({ level: 'warn', text: `Tổng tỷ lệ là ${fmtPct(total)}, chưa bằng 100%. Kiểm tra lại hoặc điều chỉnh phần nước.` })
   } else if (withPct.length === 0) {
-    checks.push({ level: 'info', text: 'Chưa có tỉ lệ %: chỉ hiển thị giới hạn và khoảng đề xuất, chưa đánh giá đạt hay không.' })
+    checks.push({ level: 'info', text: 'Chưa có tỷ lệ %: chỉ hiển thị giới hạn và khoảng đề xuất, chưa đánh giá đạt hay không.' })
   }
 
   const hasWater = items.some((i) => i.ing.phase_hint === 'water' && i.ing.functions.includes('solvent'))

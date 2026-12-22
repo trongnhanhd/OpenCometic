@@ -47,7 +47,7 @@ export default function PhHelper({ min, max, defaultBatch }: { min: number; max:
       <summary><strong>Công cụ chỉnh pH</strong> (mục tiêu {fmt(min)}–{fmt(max)})</summary>
       <p className="muted">
         Đo bằng máy đo pH đã hiệu chuẩn (giấy quỳ sai số lớn). Pha loãng mẫu 1:10 với nước cất nếu sản phẩm đặc. Chỉnh từng bước nhỏ: thêm quá
-        tay rất khó sửa và làm tăng muối trong công thức. Chất bảo quản nhiều loại chỉ hoạt động trong một khoảng pH nhất định.
+        tay rất khó sửa và làm tăng muối trong công thức. Nhiều chất bảo quản chỉ hiệu quả trong một khoảng pH nhất định.
       </p>
       <div className="row">
         <label>Khối lượng mẻ <input type="number" min={1} max={100000} value={Number.isFinite(batch) ? batch : ''} onChange={(e) => setBatch(parseFloat(e.target.value))} className="input-xs" /> g</label>

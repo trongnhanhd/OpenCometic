@@ -88,7 +88,7 @@ export default async function KitCheckoutPage({ params, searchParams }: { params
               <label className="field"><span>Số bộ</span><input name="quantity" type="number" min={1} max={20} defaultValue={qty} required /></label>
               <label className="field"><span>Ghi chú cho người bán <span className="muted">(không bắt buộc)</span></span><input name="message" maxLength={500} placeholder="Giờ nhận hàng, đổi chai lọ…" /></label>
             </div>
-            <p className="small muted m-0">Số điện thoại và địa chỉ chỉ người bán thấy. Người bán xác nhận đơn rồi gửi trong khoảng {k.prep_days} ngày.</p>
+            <p className="small muted m-0">Chỉ người bán thấy số điện thoại và địa chỉ của bạn. Người bán xác nhận đơn rồi gửi trong khoảng {k.prep_days} ngày.</p>
             <button className="btn pill block" type="submit"><Icon name="shopping_cart" /> Đặt mua</button>
           </form>
         )}

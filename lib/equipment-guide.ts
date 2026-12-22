@@ -18,7 +18,7 @@ export type EquipGuide = {
 export const EQUIP_GUIDE: Record<string, EquipGuide> = {
   eq_scale: {
     id: 'eq_scale', essential: 'all',
-    use: ['Đặt cân trên mặt phẳng, bật và chờ về 0.', 'Đặt cốc lên, bấm TARE để trừ bì.', 'Cân từng nguyên liệu, trừ bì lại trước mỗi nguyên liệu mới.'],
+    use: ['Đặt cân trên mặt phẳng, bật và chờ trở về 0.', 'Đặt cốc lên, bấm TARE để trừ bì.', 'Cân từng nguyên liệu, trừ bì lại trước mỗi nguyên liệu mới.'],
     mistakes: ['Đong theo thìa hoặc ml thay vì gam.', 'Dùng cân bếp bước 1 g cho nguyên liệu dưới 1 g (bảo quản, hoạt chất).', 'Cân gần quạt hoặc điều hoà làm số nhảy.'],
     buy: 'Bước 0,01 g, tải tối đa 200–500 g; mẻ nhỏ dùng thêm cân 0,001 g cho tinh dầu, hoạt chất.',
   },
@@ -58,7 +58,7 @@ export const EQUIP_GUIDE: Record<string, EquipGuide> = {
   eq_stick_blender: {
     id: 'eq_stick_blender',
     use: ['Nhúng đầu xay ngập hẳn trong pha trước khi bật.', 'Xay từng đợt 15–30 giây, tổng 1–3 phút.', 'Nghiêng cốc nhẹ để không hút khí.'],
-    mistakes: ['Bật máy khi đầu xay chưa ngập làm sủi bọt.', 'Xay quá lâu khi đã thêm gôm hoặc polyme làm loãng.'],
+    mistakes: ['Bật máy khi đầu xay chưa ngập làm sủi bọt.', 'Xay quá lâu khi đã thêm gôm hoặc polyme làm sản phẩm loãng đi.'],
   },
   eq_hand_mixer: {
     id: 'eq_hand_mixer',

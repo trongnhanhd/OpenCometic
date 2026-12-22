@@ -145,7 +145,7 @@ export async function buyerUpdateOrder(form: FormData) {
   if (!['withdrawn', 'received'].includes(status)) await done(back, 'err', 'Thao tác không hợp lệ.')
   const { error } = await supabase.from('kit_requests').update({ status }).eq('id', id)
   revalidatePath('/my/orders')
-  await done(back, error ? 'err' : 'ok', error ? error.message : status === 'received' ? 'Đã xác nhận nhận hàng. Hãy đánh giá người bán nhé.' : 'Đã huỷ đơn.')
+  await done(back, error ? 'err' : 'ok', error ? error.message : status === 'received' ? 'Đã ghi nhận bạn đã nhận hàng. Hãy đánh giá người bán nhé.' : 'Đã huỷ đơn.')
 }
 
 /** Người bán: xác nhận, từ chối, báo đã gửi (kèm mã vận đơn), trả lời */

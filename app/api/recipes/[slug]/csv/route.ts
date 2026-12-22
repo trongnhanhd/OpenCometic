@@ -22,7 +22,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const b = Number(request.nextUrl.searchParams.get('batch'))
   const batch = b > 0 && b <= 100000 ? b : r.default_batch_g
   const rows: (string | number | null)[][] = [
-    ['Pha', 'Tên pha', 'Nguyên liệu', 'INCI', '%', `Gam (mẻ ${batch} g)`, 'Tùy chọn', 'Ghi chú'],
+    ['Pha', 'Tên pha', 'Nguyên liệu', 'INCI', '%', `Gam (mẻ ${batch} g)`, 'Tuỳ chọn', 'Ghi chú'],
     ...r.phases.flatMap((p) =>
       p.items.map((i) => [p.code, p.name_vi, i.ingredient.name_vi, i.ingredient.inci_name, i.percentage, grams(i.percentage, batch).toFixed(2), i.is_optional ? 'có' : '', i.note]),
     ),
