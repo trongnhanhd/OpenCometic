@@ -30,7 +30,7 @@ export default async function About() {
         <h2 id="dung-cong-thuc-mo">Dùng công thức mở</h2>
         <ol>
           <li><strong>Tìm:</strong> lọc theo nhóm, loại da, độ khó hoặc khu vực pháp lý bạn cần tuân thủ.</li>
-          <li><strong>Lấy về:</strong> tính lại theo mẻ của bạn, tải JSON hoặc CSV (Excel), hoặc in phiếu pha chế.</li>
+          <li><strong>Lấy về:</strong> tính lại theo mẻ của bạn, mở trong trình soạn để chỉnh, tải CSV (Excel) hoặc in phiếu pha chế.</li>
           <li><strong>Chế tạo:</strong> làm theo từng bước có hẹn giờ, đo pH và ghi nhật ký mẻ của mình.</li>
           <li><strong>Đóng góp lại:</strong> đánh giá, chia sẻ ảnh, hoặc sao chép thành bản phái sinh để cải tiến.</li>
         </ol>

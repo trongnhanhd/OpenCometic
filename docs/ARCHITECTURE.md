@@ -9,7 +9,7 @@ Một cộng đồng nguồn mở nơi mọi người **xem, tải về và tự
 
 1. Công thức đủ chi tiết để làm lại được: phần trăm, gam theo mẻ, pha, nhiệt độ, các bước, dụng cụ, nhãn INCI.
 2. **An toàn đi trước:** cảnh báo an toàn do điều hành viên kiểm duyệt, và công thức không thể xuất bản khi còn rủi ro nghiêm trọng chưa được xem xét.
-3. **Mở thật sự:** nội dung theo CC BY-SA 4.0, ai cũng tải được toàn bộ dữ liệu, sao chép và phái sinh.
+3. **Mở thật sự:** nội dung theo CC BY-SA 4.0, ai cũng sao chép và phái sinh được.
 4. Cộng đồng góp sức: chia sẻ và đánh giá công thức lẫn nguyên liệu, bình luận, ghi lại mẻ đã làm thử, đề xuất cảnh báo, đăng công thức.
 
 ## 2. Nguyên tắc thiết kế
@@ -21,7 +21,7 @@ Một cộng đồng nguồn mở nơi mọi người **xem, tải về và tự
 | N2b | Bản đã xuất bản là bất biến | Không sửa trực tiếp; thay đổi đi qua bản sao (`fork_recipe`): phiên bản mới của tác giả thay bản cũ khi được duyệt, bản cũ chuyển `archived` |
 | N3 | Không giấu rủi ro | Cảnh báo “Nguy hiểm” chờ duyệt vẫn hiển thị kèm nhãn |
 | N4 | Mọi thay đổi trạng thái đều truy vết được | Bảng `moderation_events` |
-| N5 | Dữ liệu là nguồn mở, ứng dụng là một cách hiển thị | Bộ dữ liệu gốc trong `data/`, tải từng công thức dạng JSON, CSV |
+| N5 | Dữ liệu là nguồn mở, ứng dụng là một cách hiển thị | Bộ dữ liệu gốc trong `data/`, tải từng công thức dạng CSV |
 | N6 | Chi phí vận hành gần bằng 0 giai đoạn đầu | Vercel + Supabase gói miễn phí, không có máy chủ riêng |
 | N7 | Tiếng Việt trước | Nội dung `*_vi`, giao diện tiếng Việt; tiếng Anh là trường phụ |
 
@@ -35,7 +35,7 @@ Một cộng đồng nguồn mở nơi mọi người **xem, tải về và tự
 │ Next.js 16 trên Vercel        │        │ Supabase                      │
 │ ─ proxy.ts: làm mới phiên     │  HTTPS │ ─ Auth: đăng nhập qua email   │
 │ ─ app/: trang + server actions├───────►│ ─ PostgREST: API từ bảng/hàm  │
-│ ─ app/api/: tải JSON          │ (khóa  │ ─ PostgreSQL 15+:             │
+│ ─ app/api/: tải CSV           │ (khóa  │ ─ PostgreSQL 15+:             │
 │ ─ lib/: truy vấn, định dạng   │ công   │     bảng, RLS, trigger,       │
 └──────────────────────────────┘  khai + │     hàm kiểm duyệt/kiểm tra   │
                                    JWT)  └───────────────────────────────┘
@@ -60,13 +60,13 @@ app/                          Next.js App Router
   recipes/editor-actions.ts   Lưu công thức, đổi trạng thái
   my/                         Công thức của tôi
   admin/                      Kiểm duyệt: cảnh báo, công thức, lịch sử, vai trò
-  api/recipes/[slug]/         Tải một công thức (JSON)
+  api/recipes/[slug]/csv/     Tải bảng thành phần (CSV)
   login/, auth/               Đăng nhập bằng liên kết email, callback, đăng xuất
   about/                      Giới thiệu, giấy phép, miễn trừ
 components/                   RecipeEditor (client), Warnings
 lib/
   supabase/                   Client phía server, biến môi trường
-  recipes.ts                  Đọc công thức đầy đủ, định dạng tải về opencosmetic.recipe v1
+  recipes.ts                  Đọc công thức đầy đủ
   editor.ts, editor-data.ts   Kiểu dữ liệu và chuyển đổi cho form soạn
   labels.ts                   Nhãn tiếng Việt cho các giá trị enum
 proxy.ts                      Làm mới phiên Supabase ở mỗi request
@@ -168,10 +168,8 @@ Hàm `review_warning()` dùng cho trang quản trị; trigger `safety_warnings_g
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `GET /api/recipes/{slug}?batch=50` | `opencosmetic.recipe` v1: thành phần kèm gam, các bước, nhãn INCI, cảnh báo, giấy phép và dòng ghi nguồn |
+| `GET /api/recipes/{slug}/csv?batch=50` | Bảng thành phần theo pha kèm gam, mở được bằng Excel |
 | Supabase REST (`/rest/v1/...`) | Dùng được trực tiếp với khóa công khai, chịu cùng RLS |
-
-Định dạng có trường `format_version`; thay đổi không tương thích phải tăng số phiên bản.
 
 ## 9. Bảo mật và vận hành
 

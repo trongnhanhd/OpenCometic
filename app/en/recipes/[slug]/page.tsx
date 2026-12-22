@@ -144,7 +144,6 @@ export default async function EnglishRecipePage({ params }: { params: Promise<Pa
             <p className="small en-foot">
               By {r.author_display} · version {r.version}. Licensed under <a href={LICENSE_URL_EN} rel="license">CC BY-SA 4.0</a>: you may share and adapt it with attribution, under the same license.
             </p>
-            <a className="btn secondary pill small-btn" href={`/api/recipes/${r.slug}`}>Download JSON</a>
           </div>
         </aside>
       </div>

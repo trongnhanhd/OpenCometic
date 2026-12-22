@@ -667,6 +667,10 @@ a.chip:hover { border-color: var(--accent); }
 .pct-box { display: inline-block; min-width: 4.5rem; text-align: center; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 0.2rem 0.6rem; background: var(--surface-low); font-family: var(--font-mono); }
 .formula-card > p { margin: 0.75rem 1.25rem; }
 .formula-actions { padding: 0 1.25rem 1.1rem; }
+/* Các nút chia đều hàng, không để hở cuối hàng */
+.formula-actions > * { flex: 1 1 30%; justify-content: center; text-align: center; white-space: nowrap; }
+.formula-actions .btn { padding-inline: 0.6rem; }
+.formula-actions form .btn { width: 100%; justify-content: center; line-height: inherit; }
 @media (max-width: 640px) {
   .formula-toolbar { padding: 0.75rem; }
   .total-pill { margin-left: 0; }

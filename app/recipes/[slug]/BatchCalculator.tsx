@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 
 type Item = {
   id: number
@@ -24,9 +24,10 @@ function temp(p: Phase) {
 
 /**
  * prices: giá mỗi gam (đồng) theo bảng giá riêng của người xem; null khi chưa đăng nhập.
+ * editor: nút mở công thức trong trình soạn, tuỳ quyền của người xem.
  * community: giá mỗi gam rẻ nhất do cộng đồng báo (trung vị theo cửa hàng), dùng khi người xem chưa ghi giá riêng.
  */
-export default function BatchCalculator({ slug, phases, defaultBatch, prices = null, community = {} }: { slug: string; phases: Phase[]; defaultBatch: number; prices?: Record<string, number> | null; community?: Record<string, number> }) {
+export default function BatchCalculator({ slug, phases, defaultBatch, prices = null, community = {}, editor }: { slug: string; phases: Phase[]; defaultBatch: number; prices?: Record<string, number> | null; community?: Record<string, number>; editor?: ReactNode }) {
   const [batch, setBatch] = useState<number>(defaultBatch)
   const valid = Number.isFinite(batch) && batch > 0 && batch <= 100000
   const g = (pct: number) => (valid ? (Math.round(pct * batch) / 100).toFixed(2) : '–')
@@ -130,11 +131,11 @@ export default function BatchCalculator({ slug, phases, defaultBatch, prices = n
       )}
       <p className="muted small">Luôn cân theo khối lượng (gam), không đong theo thể tích.</p>
       <div className="row no-print formula-actions">
-        <a className="btn pill" href={`/recipes/${slug}/mua?g=${valid ? batch : defaultBatch}`}>Đi chợ nguyên liệu</a>
+        {editor}
+        <a className={editor ? 'btn secondary pill' : 'btn pill'} href={`/recipes/${slug}/mua?g=${valid ? batch : defaultBatch}`}>Đi chợ nguyên liệu</a>
         <a className="btn secondary pill" href={`/recipes/${slug}/print?batch=${valid ? batch : defaultBatch}`}>Phiếu pha chế (in)</a>
-        <a className="btn secondary pill" href={`/api/recipes/${slug}/csv?batch=${valid ? batch : defaultBatch}`}>Tải CSV (Excel)</a>
-        <a className="btn secondary pill" href={`/api/recipes/${slug}?batch=${valid ? batch : defaultBatch}`}>Tải JSON</a>
         <a className="btn secondary pill" href={`/recipes/${slug}/label?batch=${valid ? batch : defaultBatch}`}>In nhãn chai</a>
+        <a className="btn secondary pill" href={`/api/recipes/${slug}/csv?batch=${valid ? batch : defaultBatch}`}>Tải CSV (Excel)</a>
       </div>
     </section>
   )

@@ -17,7 +17,7 @@ Tài liệu: [Kiến trúc](docs/ARCHITECTURE.md) · [Lộ trình phát triển]
 | `/` | Công thức mở (cộng đồng đóng góp, CC BY-SA 4.0) đã xuất bản, tìm theo tên/nguyên liệu/INCI, lọc theo nhóm, độ khó, tag |
 | `/recipes/[slug]` | Cảnh báo an toàn, bảng thành phần có máy tính quy đổi gam theo mẻ, cách làm, dụng cụ, nhãn INCI, giấy phép và dòng ghi nguồn. Bình luận, đánh giá chi tiết (sao, dễ làm, cảm giác trên da / tóc, độ ổn định, số tuần đã dùng, loại da của người đánh giá, nhận xét; lọc theo loại da; người đã làm thử có nhãn và được xếp trước; điều hành viên ẩn đánh giá), “Tôi đã làm thử”, lưu công thức yêu thích, đề xuất cảnh báo mới (migration `20261212100000_recipe_reviews_favorites.sql`) |
 | `/recipes/[slug]/print` | Bản in có ô đánh dấu đã cân, dùng “In / Lưu PDF” của trình duyệt |
-| `/api/recipes/[slug]?batch=50` | Tải công thức dạng JSON, kèm giấy phép và dòng ghi nguồn |
+| `/api/recipes/[slug]/csv?batch=50` | Tải bảng thành phần dạng CSV |
 | `/recipes/new`, `/recipes/[slug]/edit` | Thành viên soạn công thức: pha, nguyên liệu, %, nút “Tính nước vừa đủ”, các bước, dụng cụ, tag. Lưu thành nháp |
 | `/my` | Công thức của tôi và trạng thái; công thức bị trả về hiện ghi chú của người duyệt và nút “Sửa và gửi lại”; cảnh báo tôi đề xuất (sửa cảnh báo “cần sửa” rồi gửi lại) |
 | `/my/favorites` | Công thức yêu thích của tôi (chỉ mình xem) |

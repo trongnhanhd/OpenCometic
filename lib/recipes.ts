@@ -1,6 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { LICENSE_URL, PREMIUM_LICENSE_NAME } from './labels'
-import { SITE_URL } from './supabase/env'
 
 export type Ingredient = {
   id: string
@@ -184,93 +182,6 @@ export async function loadRecipe(supabase: SupabaseClient, slug: string): Promis
 }
 
 export const grams = (pct: number, batch: number) => Math.round(pct * batch) / 100
-
-/** Định dạng tải về: tự chứa, kèm giấy phép và ghi nguồn theo CC BY-SA. */
-export function toExport(r: FullRecipe, batchG?: number) {
-  const batch = batchG && batchG > 0 ? batchG : r.default_batch_g
-  return {
-    format: 'opencosmetic.recipe',
-    format_version: 1,
-    id: r.id,
-    slug: r.slug,
-    version: r.version,
-    title_vi: r.title_vi,
-    title_en: r.title_en,
-    description_vi: r.description_vi,
-    description_en: r.description_en ?? null,
-    category: r.category,
-    product_type: r.product_type,
-    contains_water: r.contains_water,
-    difficulty: r.difficulty,
-    target_ph: r.ph_min != null && r.ph_max != null ? { min: Number(r.ph_min), max: Number(r.ph_max) } : null,
-    estimated_shelf_life_months: r.estimated_shelf_life_months,
-    storage_vi: r.storage_vi,
-    benefits_vi: r.benefits_vi,
-    usage_vi: r.usage_vi,
-    target_users_vi: r.target_users_vi,
-    contraindications_vi: r.contraindications_vi,
-    batch_g: batch,
-    phases: r.phases.map((p) => ({
-      code: p.code,
-      name_vi: p.name_vi,
-      temperature_c: { min: p.temp_min, max: p.temp_max },
-      items: p.items.map((i) => ({
-        ingredient_id: i.ingredient.id,
-        name_vi: i.ingredient.name_vi,
-        inci_name: i.ingredient.inci_name,
-        percentage: i.percentage,
-        grams: grams(i.percentage, batch),
-        is_qs: i.is_qs,
-        is_optional: i.is_optional,
-        note: i.note,
-      })),
-    })),
-    steps: r.steps.map((s) => s.text_vi),
-    steps_en: r.steps.some((s) => s.text_en) ? r.steps.map((s) => s.text_en ?? null) : null,
-    equipment: r.equipment.map((e) => e.name_vi),
-    inci_label: r.inci_label,
-    allergen_flags: r.allergen_flags,
-    derived_from: r.origin
-      ? {
-          relation: r.is_new_version ? 'previous_version' : 'fork',
-          slug: r.origin.slug,
-          version: r.origin.version,
-          title_vi: r.origin.title_vi,
-          author: r.origin.author_display,
-          url: `${SITE_URL}/recipes/${r.origin.slug}`,
-        }
-      : null,
-    superseded_by: r.successor ? { slug: r.successor.slug, version: r.successor.version, url: `${SITE_URL}/recipes/${r.successor.slug}` } : null,
-    safety_warnings: r.warnings
-      // Đã duyệt, hoặc nguy hiểm do hệ thống/biên tập tạo và đang chờ duyệt (đề xuất của thành viên chưa duyệt không đưa vào file)
-      .filter((w) => w.status === 'approved' || (w.severity === 'danger' && w.created_by === null && w.status !== 'rejected'))
-      .map((w) => ({ severity: w.severity, category: w.category, text_vi: w.text_vi, text_en: w.text_en ?? null, reviewed: w.status === 'approved' })),
-    license: r.visibility === 'premium'
-      ? {
-          spdx: null,
-          name: PREMIUM_LICENSE_NAME,
-          terms_vi: 'Công thức Pro của OpenCosmetic. Thành viên Pro được tải về và tự làm để dùng cho bản thân; không chia sẻ lại công thức.',
-          attribution: `"${r.title_vi}" – ${r.author_display}, OpenCosmetic Pro, phiên bản ${r.version}`,
-        }
-      : r.visibility === 'exclusive'
-      ? {
-          spdx: null,
-          name: 'Chỉ dùng cá nhân (công thức độc quyền)',
-          terms_vi: 'Công thức thiết kế riêng cho người đặt. Chỉ dùng cho bản thân; không chia sẻ lại, không bán công thức hay sản phẩm làm từ công thức này.',
-          attribution: `"${r.title_vi}" – ${r.author_display}, OpenCosmetic, phiên bản ${r.version}`,
-        }
-      : {
-      spdx: 'CC-BY-SA-4.0',
-      url: LICENSE_URL,
-      attribution:
-        `"${r.title_vi}" – ${r.author_display}, OpenCosmetic (${SITE_URL}/recipes/${r.slug}), phiên bản ${r.version}` +
-        (r.origin && !r.is_new_version ? `; phái sinh từ "${r.origin.title_vi}" – ${r.origin.author_display} (${SITE_URL}/recipes/${r.origin.slug})` : ''),
-    },
-    disclaimer_vi:
-      'Công thức do cộng đồng chia sẻ, chưa qua kiểm nghiệm vi sinh hay độ ổn định. Tự chịu trách nhiệm khi làm và dùng; không bán sản phẩm khi chưa đáp ứng quy định mỹ phẩm hiện hành.',
-    exported_at: new Date().toISOString(),
-  }
-}
 
 /** Một nút trong cây phái sinh: bản phái sinh (fork) hoặc phiên bản mới của cùng công thức. */
 export type ForkNode = RelatedRecipe & { is_new_version: boolean; children: ForkNode[] }

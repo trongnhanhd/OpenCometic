@@ -14,7 +14,7 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 |---|---|
 | ✅ | Bộ dữ liệu v1.1: 8 công thức, 26 nguyên liệu, 23 cảnh báo, giới hạn EU + ASEAN, JSON Schema |
 | ✅ | Lược đồ Supabase: bảng, RLS 3 vai trò, chặn xuất bản khi còn cảnh báo nguy hiểm, cấm tự duyệt, lịch sử kiểm duyệt |
-| ✅ | Trang công thức: quy đổi gam theo mẻ, tải JSON, bản in/PDF, ghi nguồn CC BY-SA |
+| ✅ | Trang công thức: quy đổi gam theo mẻ, tải CSV, bản in/PDF, ghi nguồn CC BY-SA |
 | ✅ | Cộng đồng: bình luận, đánh giá, đã làm thử, đề xuất cảnh báo |
 | ✅ | Trang kiểm duyệt `/admin` |
 | ✅ | Form soạn công thức, kiểm tra tự động khi gửi duyệt, trường tự sinh |
@@ -165,7 +165,7 @@ Người dùng chia sẻ và đánh giá được **cả công thức lẫn nguy
 | Thời gian duyệt trung vị (cảnh báo, công thức) | Trải nghiệm người đóng góp |
 | Số mẻ “đã làm thử” mỗi tháng | Mục tiêu thật: người dùng có tự làm không |
 | Tỷ lệ công thức bị từ chối và lý do | Chất lượng đóng góp, chỗ cần hướng dẫn |
-| Số lượt tải JSON / bản in | Giá trị của tính “nguồn mở” |
+| Số lượt tải CSV / bản in | Giá trị của tính “nguồn mở” |
 | Số lượt chia sẻ, số đánh giá công thức và nguyên liệu | Mức độ cộng đồng lan tỏa và tham gia |
 | Số báo cáo vi phạm và thời gian xử lý | An toàn cộng đồng |
 

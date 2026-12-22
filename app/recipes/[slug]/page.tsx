@@ -120,6 +120,17 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const archived = r.status === 'archived'
   const isAuthor = !!user && r.author_id === user.id
   const canEdit = isStaff || (isAuthor && ['draft', 'rejected'].includes(r.status))
+  /** Bản nháp mở để sửa thẳng; bản đang xuất bản mở qua bản sao nháp (giữ dòng ghi nguồn), bấm lại thì mở bản sao đang soạn */
+  const canCopy = published && !!user && (r.visibility === 'public' || isStaff)
+  const openEditor = canEdit && !published && !archived ? (
+    <Link className="btn pill" href={`/recipes/${r.slug}/edit`}>Mở trong trình soạn</Link>
+  ) : canCopy ? (
+    <form action={forkRecipeAction}>
+      <input type="hidden" name="id" value={r.id} />
+      <input type="hidden" name="slug" value={r.slug} />
+      <button className="btn pill" type="submit" title={isAuthor ? 'Mở bản sao nháp cho phiên bản mới' : 'Mở bản sao nháp của bạn, công thức gốc giữ nguyên'}>Mở trong trình soạn</button>
+    </form>
+  ) : null
   const showChecks = !published && !archived && (isAuthor || isStaff)
   const isPremiumRecipe = r.visibility === 'premium'
   /** Công thức Pro mà người xem chưa có gói: chỉ hiện phần giới thiệu */
@@ -292,7 +303,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         ) : (
           <>
             <h2 className="sr-only">Thành phần</h2>
-            <BatchCalculator slug={r.slug} phases={calcPhases} defaultBatch={r.default_batch_g} prices={myPrices} community={communityPrices} />
+            <BatchCalculator slug={r.slug} phases={calcPhases} defaultBatch={r.default_batch_g} prices={myPrices} community={communityPrices} editor={openEditor} />
             {r.contains_water && r.ph_min != null && r.ph_max != null && <PhHelper min={Number(r.ph_min)} max={Number(r.ph_max)} defaultBatch={r.default_batch_g} />}
           </>
         )}
@@ -988,7 +999,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
                 {recipeIngIds.length > 0 && <Link href={`/lab?recipe=${r.slug}`}>Sửa thử tỷ lệ trong Phòng pha chế</Link>}
                 {recipeIngIds.length > 0 && <Link href={`/ingredients?tray=${encodeURIComponent(remixTray)}#khay`}>Đưa nguyên liệu vào khay</Link>}
                 <Link href={`/recipes/${r.slug}/optimize`}>Tối ưu và cải tiến</Link>
-                {published && user && (r.visibility === 'public' || isStaff) && (
+                {canCopy && (
                   <form action={forkRecipeAction} className="small">
                     <input type="hidden" name="id" value={r.id} />
                     <input type="hidden" name="slug" value={r.slug} />

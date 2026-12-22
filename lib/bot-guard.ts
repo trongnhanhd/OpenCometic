@@ -16,7 +16,7 @@ const BLOCKED_UA = new RegExp(
   'i',
 )
 
-/** Tải từng công thức dạng JSON, CSV */
+/** Tải từng công thức dạng CSV */
 const DOWNLOADS = /^\/api\/recipes\//
 
 /** Bot nào cũng phải đọc được robots.txt để biết mình bị cấm */
