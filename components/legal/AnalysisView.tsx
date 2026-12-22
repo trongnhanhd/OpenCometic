@@ -55,7 +55,7 @@ export default function AnalysisView({
         ))}
       </ul>
       {result.phWindow && (
-        <p className="status-card on ph-window"><Icon name="science" /><span><strong>Khoảng pH đề xuất cho cả công thức:</strong> {String(result.phWindow.min).replace('.', ',')}–{String(result.phWindow.max).replace('.', ',')} (giao của khoảng hiệu quả các thành phần có dữ liệu).</span></p>
+        <p className="status-card on ph-range"><Icon name="science" /><span><strong>Khoảng pH đề xuất cho cả công thức:</strong> {String(result.phWindow.min).replace('.', ',')}–{String(result.phWindow.max).replace('.', ',')} (giao của khoảng hiệu quả các thành phần có dữ liệu).</span></p>
       )}
 
 

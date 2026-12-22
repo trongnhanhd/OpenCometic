@@ -1307,8 +1307,8 @@ form.side-panel > p:first-of-type { margin-top: 0; }
 .analyze-checks.card li { padding: 0.6rem 0; line-height: 1.5; display: flex; gap: 0.6rem; align-items: baseline; }
 .analyze-checks.card li + li { border-top: 1px solid var(--line); }
 .analyze-checks .verdict { flex: none; min-width: 4.8rem; text-align: center; }
-.ph-window { margin: 0 0 1rem; align-items: flex-start; }
-.ph-window .icon { font-size: 22px; }
+.ph-range { margin: 0 0 1rem; align-items: flex-start; }
+.ph-range .icon { font-size: 22px; }
 .analyze-limits .verdict, .analyze-catalog .verdict { margin-right: 0.25rem; }
 /* Xếp theo cột để thẻ ngắn không bị kéo cao bằng thẻ dài nhất */
 .analyze-guides { columns: 320px; column-gap: 1rem; }
