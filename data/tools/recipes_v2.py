@@ -306,7 +306,7 @@ def build(recipe, item):
       [("warning", "handling", "Sáp nóng chảy có thể gây bỏng: không để trẻ em thao tác.")])
 
     R("rcp_massage_oil", "dau-massage-co-the", "Dầu massage cơ thể oải hương", "Lavender body massage oil", "body_care", "leave_on", False, "beginner", 100,
-      None, 12, "Dầu massage trơn vừa phải, thấm dần: hướng dương, hạnh nhân mơ, CCT, jojoba và 0,5% tinh dầu oải hương.",
+      None, 12, "Dầu massage trơn vừa phải, thấm dần: hướng dương, hạt mơ, CCT, jojoba và 0,5% tinh dầu oải hương.",
       [P("A", "Trộn dầu", [item("ing_sunflower", 49.5), item("ing_apricot_kernel_oil", 20), item("ing_cct", 20), item("ing_jojoba", 9.5),
                           item("ing_tocopherol", 0.5), item("ing_lavender_oil", 0.5)])],
       ["Sát khuẩn dụng cụ, để khô tự nhiên.", "Cân các loại dầu nền và vitamin E, khuấy đều.", "Thêm tinh dầu oải hương sau cùng, khuấy nhẹ.",

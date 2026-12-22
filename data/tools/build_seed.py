@@ -460,7 +460,7 @@ V13 = [
     v13("ing_avocado_oil", "Dầu bơ", "Avocado oil", "Persea Gratissima Oil", ["emollient"], "oil", 1, 20, "plant"),
     v13("ing_macadamia_oil", "Dầu mắc ca", "Macadamia seed oil", "Macadamia Ternifolia Seed Oil", ["emollient"], "oil", 1, 20, "plant",
         allergens=["tree_nut"], notes="Nguồn gốc hạt cây: cảnh báo người dị ứng hạt."),
-    v13("ing_apricot_kernel_oil", "Dầu nhân hạt mơ", "Apricot kernel oil", "Prunus Armeniaca Kernel Oil", ["emollient"], "oil", 1, 20, "plant"),
+    v13("ing_apricot_kernel_oil", "Dầu hạt mơ", "Apricot kernel oil", "Prunus Armeniaca Kernel Oil", ["emollient"], "oil", 1, 20, "plant"),
     v13("ing_soybean_oil", "Dầu đậu nành", "Soybean oil", "Glycine Soja Oil", ["emollient"], "oil", 1, 20, "plant", allergens=["soy"]),
     v13("ing_evening_primrose_oil", "Dầu hoa anh thảo", "Evening primrose oil", "Oenothera Biennis Oil", ["emollient"], "cool_down", 1, 10, "plant",
         notes="Rất dễ ôi: thêm khi đã nguội, kèm tocopherol."),

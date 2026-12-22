@@ -2131,7 +2131,7 @@
     },
     {
       "id": "ing_apricot_kernel_oil",
-      "name_vi": "Dầu nhân hạt mơ",
+      "name_vi": "Dầu hạt mơ",
       "name_en": "Apricot kernel oil",
       "inci_name": "Prunus Armeniaca Kernel Oil",
       "is_blend": false,
@@ -135281,7 +135281,7 @@
       "default_batch_g": 100,
       "target_ph": null,
       "estimated_shelf_life_months": 12,
-      "description_vi": "Dầu massage trơn vừa phải, thấm dần: hướng dương, hạnh nhân mơ, CCT, jojoba và 0,5% tinh dầu oải hương.",
+      "description_vi": "Dầu massage trơn vừa phải, thấm dần: hướng dương, hạt mơ, CCT, jojoba và 0,5% tinh dầu oải hương.",
       "phases": [
         {
           "code": "A",
@@ -135392,7 +135392,7 @@
       "requires_heating": false,
       "preservative_system": [],
       "requires_allergen_labelling": true,
-      "search_text": "dầu massage cơ thể oải hương lavender body massage oil dầu massage trơn vừa phải, thấm dần: hướng dương, hạnh nhân mơ, cct, jojoba và 0,5% tinh dầu oải hương. dầu hướng dương dầu nhân hạt mơ triglyceride caprylic/capric dầu jojoba vitamin e (tocopherol) tinh dầu oải hương helianthus annuus seed oil prunus armeniaca kernel oil caprylic/capric triglyceride simmondsia chinensis seed oil tocopherol lavandula angustifolia oil",
+      "search_text": "dầu massage cơ thể oải hương lavender body massage oil dầu massage trơn vừa phải, thấm dần: hướng dương, hạt mơ, cct, jojoba và 0,5% tinh dầu oải hương. dầu hướng dương dầu hạt mơ triglyceride caprylic/capric dầu jojoba vitamin e (tocopherol) tinh dầu oải hương helianthus annuus seed oil prunus armeniaca kernel oil caprylic/capric triglyceride simmondsia chinensis seed oil tocopherol lavandula angustifolia oil",
       "publish_blockers": []
     },
     {

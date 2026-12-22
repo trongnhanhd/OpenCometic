@@ -75,7 +75,7 @@ ing_green_tea,Chiết xuất trà xanh,Green tea extract,Camellia Sinensis Leaf 
 ing_tea_tree_oil,Tinh dầu tràm trà,Tea tree oil,Melaleuca Alternifolia Leaf Oil,False,Melaleuca Alternifolia Leaf Oil,fragrance | botanical_extract,cool_down,0.5,1,limonene | linalool | fragrance,plant,True,"Dễ oxy hoá thành chất gây kích ứng: chai tối, kèm tocopherol.",src_cosing | src_eu_allergens
 ing_avocado_oil,Dầu bơ,Avocado oil,Persea Gratissima Oil,False,Persea Gratissima Oil,emollient,oil,1,20,,plant,True,,src_cosing
 ing_macadamia_oil,Dầu mắc ca,Macadamia seed oil,Macadamia Ternifolia Seed Oil,False,Macadamia Ternifolia Seed Oil,emollient,oil,1,20,tree_nut,plant,True,Nguồn gốc hạt cây: cảnh báo người dị ứng hạt.,src_cosing
-ing_apricot_kernel_oil,Dầu nhân hạt mơ,Apricot kernel oil,Prunus Armeniaca Kernel Oil,False,Prunus Armeniaca Kernel Oil,emollient,oil,1,20,,plant,True,,src_cosing
+ing_apricot_kernel_oil,Dầu hạt mơ,Apricot kernel oil,Prunus Armeniaca Kernel Oil,False,Prunus Armeniaca Kernel Oil,emollient,oil,1,20,,plant,True,,src_cosing
 ing_soybean_oil,Dầu đậu nành,Soybean oil,Glycine Soja Oil,False,Glycine Soja Oil,emollient,oil,1,20,soy,plant,True,,src_cosing
 ing_evening_primrose_oil,Dầu hoa anh thảo,Evening primrose oil,Oenothera Biennis Oil,False,Oenothera Biennis Oil,emollient,cool_down,1,10,,plant,True,"Rất dễ ôi: thêm khi đã nguội, kèm tocopherol.",src_cosing
 ing_wheat_germ_oil,Dầu mầm lúa mì,Wheat germ oil,Triticum Vulgare Germ Oil,False,Triticum Vulgare Germ Oil,emollient | antioxidant,oil,1,10,gluten,plant,True,,src_cosing
