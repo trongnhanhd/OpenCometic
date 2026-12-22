@@ -7,7 +7,7 @@ export default function Warnings({ warnings, showAll = false }: { warnings: Warn
   const list = showAll ? warnings : warnings.filter((w) => w.status === 'approved' || (w.severity === 'danger' && w.status !== 'rejected'))
   if (!list.length) return <p className="muted">Chưa có cảnh báo nào được duyệt cho công thức này.</p>
   return (
-    <div>
+    <div className="warning-list">
       {list.map((w) => (
         <div key={w.id} className={`warning ${w.severity}`}>
           <div className="meta">

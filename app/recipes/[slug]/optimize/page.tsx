@@ -150,7 +150,7 @@ export default async function OptimizePage({ params, searchParams }: { params: P
           </div>
           </>
         )}
-        {isAuthor && r.status === 'published' && <p className="small">Ưng một phương án? <Link href={`/recipes/${r.slug}#cong-dong`}>Tạo phiên bản mới</Link> rồi ghi lý do vào “Ghi chú thay đổi”.</p>}
+        {isAuthor && r.status === 'published' && <p className="small">Ưng một phương án? <Link href={`/recipes/${r.slug}#cong-cu`}>Tạo phiên bản mới</Link> rồi ghi lý do vào “Ghi chú thay đổi”.</p>}
       </section>
 
       <h2>Khả năng thấm của hoạt chất</h2>
