@@ -18,7 +18,7 @@ export type EquipGuide = {
 export const EQUIP_GUIDE: Record<string, EquipGuide> = {
   eq_scale: {
     id: 'eq_scale', essential: 'all',
-    use: ['Đặt cân trên mặt phẳng, bật và chờ trở về 0.', 'Đặt cốc lên, bấm TARE để trừ bì.', 'Cân từng nguyên liệu, trừ bì lại trước mỗi nguyên liệu mới.'],
+    use: ['Đặt cân trên mặt phẳng, bấm về 0.', 'Đặt cốc lên, bấm TARE để trừ bì.', 'Cân từng nguyên liệu, trừ bì lại trước mỗi nguyên liệu mới.'],
     mistakes: ['Đong theo thìa hoặc ml thay vì gam.', 'Dùng cân bếp bước 1 g cho nguyên liệu dưới 1 g (bảo quản, hoạt chất).', 'Cân gần quạt hoặc điều hoà làm số nhảy.'],
     buy: 'Bước 0,01 g, tải tối đa 200–500 g; mẻ nhỏ dùng thêm cân 0,001 g cho tinh dầu, hoạt chất.',
   },
