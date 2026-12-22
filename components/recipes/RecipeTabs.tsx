@@ -3,6 +3,8 @@
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 
+/** Phát khi đổi thẻ hoặc mục đang xem; phần đang xem nằm ở thuộc tính data-part */
+export const PART_EVENT = 'oc-phan-trang'
 export type RecipeTab = { key: string; label: string; content: ReactNode }
 
 /**
@@ -13,6 +15,7 @@ export default function RecipeTabs({ tabs, label = 'Nội dung công thức' }: 
   const [active, setActive] = useState(tabs[0].key)
   const [goal, setGoal] = useState<{ id: string } | null>(null)
   const root = useRef<HTMLDivElement>(null)
+  const choose = (key: string) => { setActive(key); setGoal(null) }
   const query = useSearchParams().toString()
 
   useEffect(() => {
@@ -44,23 +47,27 @@ export default function RecipeTabs({ tabs, label = 'Nội dung công thức' }: 
   // Cuộn sau khi thẻ đã hiện ra
   useEffect(() => { if (goal) document.getElementById(goal.id)?.scrollIntoView() }, [goal])
 
+  // Báo cho bản đồ biết đang xem phần nào của trang
+  const part = goal?.id ?? active
+  useEffect(() => { window.dispatchEvent(new Event(PART_EVENT)) }, [part])
+
   const onKey = (e: KeyboardEvent, i: number) => {
     const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
     if (!step) return
     e.preventDefault()
     const next = tabs[(i + step + tabs.length) % tabs.length].key
-    setActive(next)
+    choose(next)
     root.current?.querySelector<HTMLElement>(`#the-${next}`)?.focus()
   }
 
   return (
-    <div ref={root} className="recipe-tabs">
+    <div ref={root} className="recipe-tabs" data-part={part}>
       <div className="hub-tabs no-print" role="tablist" aria-label={label}>
         {tabs.map((t, i) => (
           <button
             key={t.key} id={`the-${t.key}`} type="button" role="tab" aria-selected={t.key === active} aria-controls={`muc-${t.key}`}
             tabIndex={t.key === active ? 0 : -1} className={t.key === active ? 'active' : undefined}
-            onClick={() => setActive(t.key)} onKeyDown={(e) => onKey(e, i)}
+            onClick={() => choose(t.key)} onKeyDown={(e) => onKey(e, i)}
           >
             {t.label}
           </button>

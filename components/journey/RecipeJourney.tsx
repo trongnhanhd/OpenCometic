@@ -25,7 +25,7 @@ export default async function RecipeJourney({ slug, card = false, next }: { slug
     <>
       <OwnMap slug={r.slug} />
       {card && <NextCard journey={journey} />}
-      <JourneyBar journey={journey} />
+      <JourneyBar journey={journey} slug={r.slug} />
     </>
   )
 }
