@@ -36,7 +36,7 @@ export default async function TemplatePage({ params }: Props) {
       <>
         <nav className="crumbs small" aria-label="Đường dẫn">
           <Link href="/lab">Tự pha</Link><span aria-hidden="true">/</span>
-          <Link href="/mau-cong-thuc">Mẫu hồ sơ công thức</Link><span aria-hidden="true">/</span><span>{t.name}</span>
+          <Link href="/mau-cong-thuc">Mẫu công thức</Link><span aria-hidden="true">/</span><span>{t.name}</span>
         </nav>
         <header className="page-head">
           <span className="chip doc-eyebrow"><Icon name="auto_awesome" /> Ý tưởng mới · Pro</span>
@@ -78,11 +78,11 @@ export default async function TemplatePage({ params }: Props) {
     <>
       <nav className="crumbs small no-print" aria-label="Đường dẫn">
         <Link href="/lab">Tự pha</Link><span aria-hidden="true">/</span>
-        <Link href="/mau-cong-thuc">Mẫu hồ sơ công thức</Link><span aria-hidden="true">/</span>
-        <Link href={`/mau-cong-thuc#${t.category}`}>{TEMPLATE_CATEGORIES[t.category].label}</Link><span aria-hidden="true">/</span><span>{t.name}</span>
+        <Link href="/mau-cong-thuc">Mẫu công thức</Link><span aria-hidden="true">/</span>
+        <Link href={`/mau-cong-thuc?loai=${t.category}`}>{TEMPLATE_CATEGORIES[t.category].label}</Link><span aria-hidden="true">/</span><span>{t.name}</span>
       </nav>
       <header className="page-head">
-        <span className="chip doc-eyebrow"><Icon name="inventory_2" /> Mẫu hồ sơ công thức</span>
+        <span className="chip doc-eyebrow"><Icon name="inventory_2" /> Mẫu công thức</span>
         <h1>{t.name}</h1>
         <p className="lead">{t.summary}</p>
         <div className="chips">

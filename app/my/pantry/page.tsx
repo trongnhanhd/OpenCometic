@@ -5,29 +5,32 @@ import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { loadApproved } from '@/lib/approved-ingredients'
 import Flash from '@/components/Flash'
-import IngredientNamesBox from '@/components/IngredientNamesBox'
-import { ingLabel } from '@/lib/ingredient-names'
+import { IngredientField } from '@/components/IngredientPick'
+import PantryBulkAdd from '@/components/PantryBulkAdd'
 import { CATEGORY, label } from '@/lib/labels'
-import { PANTRY_SELECT, daysLeft, fnLabel, type PantryItem } from '@/lib/ingredients'
-import { addPantryNames, savePantry, updatePantryItem } from './actions'
+import { PANTRY_SELECT, daysLeft, type PantryItem } from '@/lib/ingredients'
+import { addPantryNames, togglePantryItem, updatePantryItem } from './actions'
 import { setWantedAlerts } from '@/app/sharing/wanted-actions'
 import { vnToday, wantedPrice } from '@/lib/wanted'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Tủ nguyên liệu', robots: { index: false } }
 
-type Ing = { id: string; name_vi: string; functions: string[]; inci_name?: string; name_en?: string | null }
+type Ing = { id: string; name_vi: string }
 type Match = { recipe_id: string; slug: string; title_vi: string; category: string; required: number; have: number; missing: string[] }
 
-const GROUP_MAX = 40
+/** Số gợi ý "Hay dùng" cho người chưa có gì trong tủ */
+const COMMON = 10
+const BACK = '/my/pantry#them-theo-ten'
 
 export default async function PantryPage() {
   const { supabase, user } = await getViewer()
   if (!user) redirect('/login?next=/my/pantry')
-  const [{ data: ingData }, { data: mine }, { data: matchData }] = await Promise.all([
+  const [{ data: ingData }, { data: mine }, { data: matchData }, { data: usageData }] = await Promise.all([
     loadApproved(),
     supabase.from('my_pantry').select(PANTRY_SELECT),
     supabase.rpc('pantry_matches', { p_max_missing: 3 }),
+    supabase.from('ingredient_usage').select('ingredient_id').order('recipe_count', { ascending: false }).limit(60),
   ])
   const ings = ingData.filter((i) => i.id !== 'ing_aqua')
   const items = (mine ?? []) as PantryItem[]
@@ -43,14 +46,11 @@ export default async function PantryPage() {
   const listed = new Set(ings.map((i) => i.id))
   const extraIds = items.map((r) => r.ingredient_id).filter((id) => !listed.has(id))
   const { data: extraData } = extraIds.length
-    ? await supabase.from('ingredients').select('id, name_vi, functions').in('id', extraIds).order('name_vi')
+    ? await supabase.from('ingredients').select('id, name_vi').in('id', extraIds).order('name_vi')
     : { data: [] }
   const extras = (extraData ?? []) as Ing[]
-  const nameOptions = [
-    ...ings.map((i) => ({ id: i.id, label: ingLabel(i.name_vi, i.inci_name), inci: i.inci_name, names: [i.name_vi, i.name_en ?? ''].filter(Boolean) })),
-    ...extras.map((i) => ({ id: i.id, label: i.name_vi, names: [i.name_vi], custom: true })),
-  ]
-  const nameOf = new Map([...ings, ...extras].map((i) => [i.id, i.name_vi]))
+  const nameOf = new Map<string, string>([...ings, ...extras].map((i) => [i.id, i.name_vi]))
+  const common = ((usageData ?? []) as { ingredient_id: string }[]).map((u) => u.ingredient_id).filter((id) => listed.has(id) && !have.has(id)).slice(0, COMMON)
   const rows = items
     .map((r) => ({ ...r, name: nameOf.get(r.ingredient_id) ?? r.ingredient_id, left: daysLeft(r.expires_on) }))
     .sort((a, b) => (a.left ?? 99999) - (b.left ?? 99999) || a.name.localeCompare(b.name, 'vi'))
@@ -63,43 +63,38 @@ export default async function PantryPage() {
   const ready = matches.filter((m) => m.required === m.have)
   const almost = matches.filter((m) => m.required !== m.have)
 
-  // Nhóm theo chức năng chính (chức năng đầu tiên) cho dễ tìm. Mỗi nhóm hiện mọi thứ đang có trong tủ và
-  // GROUP_MAX chất đầu; thư viện có hàng nghìn chất nên phần còn lại thêm bằng ô gõ tên
-  const groups = new Map<string, Ing[]>()
-  for (const i of ings) {
-    const g = i.functions[0] ?? 'other'
-    groups.set(g, [...(groups.get(g) ?? []), i])
-  }
-
   return (
     <>
       <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Tủ nguyên liệu</span></nav>
       <header className="page-head">
       <div className="head-row">
         <h1 className="m-0">Tủ nguyên liệu</h1>
-        <a className="btn pill" href="#them-theo-ten"><Icon name="add_circle" /> Thêm nguyên liệu</a>
       </div>
       <p className="lead">
-        Đánh dấu nguyên liệu bạn đang có, OpenCosmetic sẽ gợi ý công thức làm được ngay hoặc chỉ thiếu vài thứ. Nước cất coi như luôn có;
-        nguyên liệu tuỳ chọn không tính. Chỉ bạn thấy tủ của mình.
+        Ghi những gì bạn đang có để biết công thức nào làm được ngay. Nước cất coi như luôn có. Chỉ bạn thấy tủ của mình.
       </p>
       </header>
       <Flash />
 
       <div className="layout-side">
       <div>
-        <section className="card panel mb-m" id="them-theo-ten" aria-labelledby="them-theo-ten-h">
+        <section className="card panel mb-m pantry-add" id="them-theo-ten" aria-labelledby="them-theo-ten-h">
           <h2 id="them-theo-ten-h" className="aside-title"><Icon name="add_circle" /> Thêm nguyên liệu</h2>
-          <form action={addPantryNames} className="pantry-names">
-            <IngredientNamesBox id="pantry-names" name="names" rows={3} options={nameOptions}
-              label="Gõ hoặc dán tên nguyên liệu (tiếng Việt, tiếng Anh hoặc INCI), mỗi dòng một tên hoặc cách nhau bằng dấu phẩy. Tên chưa có trong thư viện vẫn được lưu vào tủ dưới dạng nguyên liệu tự nhập."
-              placeholder={'Glycerin, Dầu dừa, Niacinamide\nTinh dầu bưởi tự chưng'} />
-            <div className="row wrap-row">
-              <button className="btn pill small-btn" type="submit"><Icon name="add_circle" /> Thêm vào tủ</button>
-              <Link className="btn secondary pill small-btn" href="/ingredients#thu-vien"><Icon name="biotech" /> Chọn từ Thư viện nguyên liệu</Link>
-            </div>
+          <form action={togglePantryItem} className="inline-add row">
+            <input type="hidden" name="back" value={BACK} />
+            <IngredientField key={rows.length} name="ingredient_id" required exclude={['ing_aqua', ...have]} placeholder="Gõ tên tiếng Việt, tiếng Anh hoặc INCI" label="Nguyên liệu cần thêm" />
+            <button className="btn pill" type="submit">Thêm</button>
           </form>
-          <p className="tiny muted m-0">Trong Thư viện nguyên liệu, bấm “+ Tủ” ở từng dòng (hoặc “Thêm vào tủ nguyên liệu” trên trang nguyên liệu) để thêm vào đây.</p>
+          {common.length > 0 && (
+            <div>
+              <p className="small muted m-0">Hay dùng trong công thức, bấm để thêm:</p>
+              <form action={togglePantryItem} className="chips">
+                <input type="hidden" name="back" value={BACK} />
+                {common.map((id) => <button key={id} className="chip" type="submit" name="ingredient_id" value={id}>+ {nameOf.get(id)}</button>)}
+              </form>
+            </div>
+          )}
+          <PantryBulkAdd key={`nhieu-${rows.length}`} custom={extras.map((i) => ({ id: i.id, label: i.name_vi, names: [i.name_vi], custom: true }))} action={addPantryNames} />
         </section>
         {(expired.length > 0 || soon.length > 0) && (
           <div className="status-card mb-m">
@@ -132,7 +127,7 @@ export default async function PantryPage() {
             <ul className="share-list">
               {needs.map((n) => (
                 <li key={n.id}>
-                  <Link href={`/sharing/wanted/${n.id}`}>
+                  <Link prefetch={false} href={`/sharing/wanted/${n.id}`}>
                     <span className="chip kind-wanted">Cần</span>
                     <strong>{nameOf.get(n.ingredient_id) ?? n.ingredient_id}</strong>
                     <span className="mono">{fmtG(n.amount_g)}</span>
@@ -154,7 +149,7 @@ export default async function PantryPage() {
         )}
         {rows.length > 0 && (
           <section className="mb-l" aria-labelledby="chi-tiet">
-            <div className="section-head"><h2 id="chi-tiet">Lượng còn lại và hạn dùng</h2><span className="count-pill">{rows.length}</span></div>
+            <div className="section-head"><h2 id="chi-tiet">Đang có trong tủ</h2><span className="count-pill">{rows.length}</span></div>
             <div className="table-wrap data-table">
               <table className="pantry-table">
                 <thead><tr><th>Nguyên liệu</th><th className="num">Còn lại</th><th>Mở nắp</th><th>Hạn dùng</th><th><span className="sr-only">Sửa</span></th></tr></thead>
@@ -163,7 +158,7 @@ export default async function PantryPage() {
                     <tr key={r.ingredient_id} className={r.left != null && r.left < 0 ? 'is-expired' : undefined}>
                       <td>
                         {listed.has(r.ingredient_id)
-                          ? <Link className="row-title" href={`/ingredients/${r.ingredient_id}`}>{r.name}</Link>
+                          ? <Link prefetch={false} className="row-title" href={`/ingredients/${r.ingredient_id}`}>{r.name}</Link>
                           : <span className="row-title">{r.name} <span className="chip small">tự nhập</span></span>}
                         {r.note && <div className="row-sub">{r.note}</div>}
                       </td>
@@ -180,7 +175,7 @@ export default async function PantryPage() {
                       <td className="price-actions right">
                         <div className="price-actions-inner">
                         {listed.has(r.ingredient_id) && (r.amount_g == null || Number(r.amount_g) >= 5) && (r.left == null || r.left >= 0) && (
-                          <Link className="btn secondary pill small-btn" href={`/sharing?post=${encodeURIComponent(r.ingredient_id)}#dang-tin`}>Chia lẻ</Link>
+                          <Link prefetch={false} className="btn secondary pill small-btn" href={`/sharing?post=${encodeURIComponent(r.ingredient_id)}#dang-tin`}>Chia lẻ</Link>
                         )}
                         <details className="price-pop">
                           <summary className="btn secondary pill small-btn" aria-label={`Sửa ${r.name}`}>Sửa</summary>
@@ -192,7 +187,13 @@ export default async function PantryPage() {
                               <label className="field"><span>Hạn dùng</span><input type="date" name="expires_on" defaultValue={r.expires_on ?? ''} /></label>
                             </div>
                             <label className="field"><span>Ghi chú</span><input name="note" maxLength={200} defaultValue={r.note ?? ''} placeholder="Số lô, nơi mua…" /></label>
-                            <button className="btn pill small-btn" type="submit">Lưu</button>
+                            {/* Hai trường dưới chỉ dùng cho nút "Bỏ khỏi tủ" (togglePantryItem) */}
+                            <input type="hidden" name="op" value="remove" />
+                            <input type="hidden" name="back" value="/my/pantry#chi-tiet" />
+                            <div className="row wrap-row pantry-actions">
+                              <button className="btn pill small-btn" type="submit">Lưu</button>
+                              <button className="link-btn small" type="submit" formAction={togglePantryItem} formNoValidate>Bỏ khỏi tủ</button>
+                            </div>
                           </form>
                         </details>
                         </div>
@@ -203,49 +204,21 @@ export default async function PantryPage() {
               </table>
             </div>
             <p className="small muted">
-              Khi biết lượng còn lại, trang Đi chợ chỉ tính phần còn thiếu. {low.length > 0 && <>Sắp hết (dưới 10 g): {low.map((r) => r.name).join(', ')}.</>}
+              Bấm Sửa để ghi lượng còn lại và hạn dùng. Khi biết lượng còn lại, trang Đi chợ chỉ tính phần còn thiếu.{' '}
+              {extras.length > 0 && <>Nguyên liệu tự nhập chưa dùng để gợi ý công thức cho tới khi điều hành viên xác nhận. </>}
+              {low.length > 0 && <>Sắp hết (dưới 10 g): {low.map((r) => r.name).join(', ')}.</>}
             </p>
           </section>
         )}
-        <div className="section-head"><h2>Nguyên liệu của tôi</h2><span className="count-pill">{have.size}</span></div>
-        <form action={savePantry} className="pantry-form">
-          {extras.length > 0 && (
-            <fieldset className="card pantry-group">
-              <legend>Tự nhập, chưa có trong thư viện</legend>
-              <div className="check-chips">
-                {extras.map((i) => (
-                  <label key={i.id} className="check-chip">
-                    <input type="checkbox" name="ing" value={i.id} defaultChecked /> <span>{i.name_vi}</span>
-                  </label>
-                ))}
-              </div>
-              <p className="small muted m-0">Chưa dùng để gợi ý công thức cho tới khi điều hành viên xác nhận. Bỏ chọn rồi lưu để xoá khỏi tủ.</p>
-            </fieldset>
-          )}
-          {[...groups.entries()].map(([g, list]) => (
-            <fieldset key={g} className="card pantry-group">
-              <legend>{g === 'other' ? 'Khác' : fnLabel(g)}</legend>
-              <div className="check-chips">
-                {list.filter((i, k) => k < GROUP_MAX || have.has(i.id)).map((i) => (
-                  <label key={i.id} className="check-chip">
-                    <input type="checkbox" name="ing" value={i.id} defaultChecked={have.has(i.id)} /> <span>{i.name_vi}</span>
-                  </label>
-                ))}
-              </div>
-              {list.length > GROUP_MAX && <p className="small muted m-0">Nhóm này có {list.length} chất. Chất không thấy ở đây: <a href="#them-theo-ten">gõ tên để thêm vào tủ</a>.</p>}
-            </fieldset>
-          ))}
-          <div className="sticky-save"><button className="btn pill" type="submit"><Icon name="inventory_2" /> Lưu tủ nguyên liệu</button></div>
-        </form>
       </div>
 
       <aside className="side-panel" id="goi-y">
         <div className="card panel">
           <h3 className="aside-title"><Icon name="verified" /> Làm được ngay <span className="count-pill small-pill">{ready.length}</span></h3>
           {ready.length === 0 ? (
-            <p className="muted small">{have.size === 0 ? 'Đánh dấu nguyên liệu để xem gợi ý.' : 'Chưa có công thức nào đủ nguyên liệu.'}</p>
+            <p className="muted small">{have.size === 0 ? 'Thêm nguyên liệu để xem gợi ý.' : 'Chưa có công thức nào đủ nguyên liệu.'}</p>
           ) : (
-            <ul className="tool-list">{ready.map((m) => <li key={m.recipe_id}><Link href={`/recipes/${m.slug}`}><strong>{m.title_vi}</strong><span className="small muted">{label(CATEGORY, m.category)}</span></Link></li>)}</ul>
+            <ul className="tool-list">{ready.map((m) => <li key={m.recipe_id}><Link prefetch={false} href={`/recipes/${m.slug}`}><strong>{m.title_vi}</strong><span className="small muted">{label(CATEGORY, m.category)}</span></Link></li>)}</ul>
           )}
         </div>
         {have.size > 0 && (
@@ -257,7 +230,7 @@ export default async function PantryPage() {
               <ul className="tool-list">
                 {almost.map((m) => (
                   <li key={m.recipe_id}>
-                    <Link href={`/recipes/${m.slug}`}><strong>{m.title_vi}</strong><span className="small muted">Có {m.have}/{m.required} · thiếu: {m.missing.join(', ')}</span></Link>
+                    <Link prefetch={false} href={`/recipes/${m.slug}`}><strong>{m.title_vi}</strong><span className="small muted">Có {m.have}/{m.required} · thiếu: {m.missing.join(', ')}</span></Link>
                   </li>
                 ))}
               </ul>

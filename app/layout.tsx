@@ -138,6 +138,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </header>
         <main className="container">{children}</main>
+        {/* Chân trang không tải trước: mỗi lần tải lại trang sẽ thêm chục request, dễ chạm giới hạn tần suất */}
         <footer className="site">
           <div className="container">
             <div className="footer-cols">
@@ -151,20 +152,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
               <div>
                 <strong>Về dự án</strong>
-                <Link href="/about">Giới thiệu và giấy phép</Link>
-                <Link href="/governance">Quy chế điều hành</Link>
-                <Link href="/transparency">Minh bạch kiểm duyệt</Link>
-                <Link href="/nang-cap#so-sanh">Gói Miễn phí và Pro</Link>
-                <Link href="/suppliers">Nơi bán nguyên liệu</Link>
+                <Link prefetch={false} href="/about">Giới thiệu và giấy phép</Link>
+                <Link prefetch={false} href="/governance">Quy chế điều hành</Link>
+                <Link prefetch={false} href="/transparency">Minh bạch kiểm duyệt</Link>
+                <Link prefetch={false} href="/nang-cap#so-sanh">Gói Miễn phí và Pro</Link>
+                <Link prefetch={false} href="/suppliers">Nơi bán nguyên liệu</Link>
                 <a href="https://github.com/trongnhanhd/OpenCometic/blob/main/CONTRIBUTING.md">Đóng góp mã nguồn</a>
               </div>
               <div>
                 <strong>Dữ liệu và pháp lý</strong>
-                <Link href="/developers">Dữ liệu mở và API</Link>
+                <Link prefetch={false} href="/developers">Dữ liệu mở và API</Link>
                 <a href="/api/export">Tải toàn bộ dữ liệu (JSON)</a>
-                <Link href="/terms">Điều khoản sử dụng</Link>
-                <Link href="/privacy">Quyền riêng tư</Link>
-                <Link href="/en" hrefLang="en">English</Link>
+                <Link prefetch={false} href="/terms">Điều khoản sử dụng</Link>
+                <Link prefetch={false} href="/privacy">Quyền riêng tư</Link>
+                <Link prefetch={false} href="/en" hrefLang="en">English</Link>
               </div>
             </div>
           </div>

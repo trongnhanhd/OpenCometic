@@ -74,7 +74,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     items: [
       { key: 'pantry', href: '/my/pantry', label: 'Tủ nguyên liệu', desc: 'Số gam còn lại, hạn dùng, công thức làm được ngay', access: 'member' },
       { key: 'my_equipment', href: '/my/equipment', label: 'Bộ dụng cụ', desc: 'Đánh dấu dụng cụ đã có, chế độ làm tự tích', access: 'member' },
-      { key: 'templates', href: '/mau-cong-thuc', label: 'Mẫu hồ sơ công thức', desc: 'Khung theo loại sản phẩm: % từng pha, pH, cách làm, dụng cụ, thử ổn định, vi sinh', access: 'open', free: 'Mẫu cơ bản và cảnh báo', premium: 'Thêm các mẫu ý tưởng mới cho khí hậu Việt Nam' },
+      { key: 'templates', href: '/mau-cong-thuc', label: 'Mẫu công thức', desc: 'Khung theo loại sản phẩm: % từng pha, pH, cách làm, dụng cụ, thử ổn định, vi sinh', access: 'open', free: 'Mẫu cơ bản và cảnh báo', premium: 'Thêm các mẫu ý tưởng mới cho khí hậu Việt Nam' },
       { key: 'equipment', href: '/equipment', label: 'Dụng cụ và thao tác', desc: 'Dụng cụ, kỹ thuật pha chế, thứ tự các pha', access: 'open' },
       { key: 'batches', href: '/my/batches', label: 'Nhật ký mẻ', desc: 'Mẻ đã làm, thử ổn định nhanh, hôm nay cần kiểm tra', access: 'member', free: 'Bộ mẫu, nhắc mốc, kết luận', premium: 'Thêm biểu đồ pH và khối lượng theo ngày' },
       { key: 'prices', href: '/my/prices', label: 'Giá của tôi', desc: 'Giá bạn mua, so với giá cộng đồng', access: 'member' },
