@@ -8,7 +8,6 @@ import { labToEditor } from '@/lib/lab-draft'
 import { decodeRows } from '@/lib/lab'
 import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
 import RecipeEditor from '@/components/RecipeEditor'
-import DevFlow from '@/components/DevFlow'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Đăng công thức' }
@@ -35,12 +34,10 @@ export default async function NewRecipePage({ searchParams }: { searchParams: Pr
   const fromSkin = profile && profile.concerns.some((c) => c !== 'other')
   return (
     <>
-      <DevFlow current={3} />
       <header className="page-head">
         <h1>Đăng công thức mới</h1>
         <p className="lead">
-          Soạn tỷ lệ theo từng pha, kiểm tra tổng 100%, chất bảo quản và pH ngay khi nhập. Công thức được lưu dưới dạng nháp, chỉ bạn và
-          điều hành viên thấy cho tới khi được duyệt.
+          Chỉ cần tên và thành phần là lưu được bản nháp. Bản nháp chỉ bạn và điều hành viên thấy cho tới khi được duyệt.
         </p>
       </header>
       {fromLab ? (
@@ -56,14 +53,14 @@ export default async function NewRecipePage({ searchParams }: { searchParams: Pr
       ) : hs ? (
         <p className="notice">Không tìm thấy hồ sơ da này, hoặc hồ sơ chưa chọn vấn đề da nào. Bạn vẫn có thể soạn từ đầu.</p>
       ) : null}
-      <p className="muted small">
-        Khi bấm “Gửi duyệt”, hệ thống kiểm tra đầy đủ cả giới hạn pháp lý EU/ASEAN. Bằng việc đăng, bạn đồng ý chia sẻ công thức theo giấy
-        phép CC BY-SA 4.0.
-      </p>
       <RecipeEditor
         initial={fromLab ? labToEditor(labRows, labIngs, pt === 'rinse_off' ? 'rinse_off' : 'leave_on', phNum) : fromSkin ? skeletonToEditor(profile) : emptyRecipe()}
         {...options}
       />
+      <p className="muted small">
+        Khi bấm “Gửi duyệt”, hệ thống kiểm tra đầy đủ cả giới hạn pháp lý EU/ASEAN. Bằng việc đăng, bạn đồng ý chia sẻ công thức theo giấy
+        phép CC BY-SA 4.0.
+      </p>
     </>
   )
 }

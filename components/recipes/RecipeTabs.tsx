@@ -6,10 +6,10 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 
 export type RecipeTab = { key: string; label: string; content: ReactNode }
 
 /**
- * Bốn thẻ của trang công thức. Mọi thẻ đều có sẵn trong HTML (máy tìm kiếm và bản in đọc được), chỉ ẩn thẻ không chọn.
+ * Các thẻ của trang công thức và trang Của tôi. Mọi thẻ đều có sẵn trong HTML (máy tìm kiếm và bản in đọc được), chỉ ẩn thẻ không chọn.
  * Liên kết có #neo (từ trang khác hay trong trang) tự mở đúng thẻ, mở cả mục <details> đang gập, rồi cuộn tới.
  */
-export default function RecipeTabs({ tabs }: { tabs: RecipeTab[] }) {
+export default function RecipeTabs({ tabs, label = 'Nội dung công thức' }: { tabs: RecipeTab[]; label?: string }) {
   const [active, setActive] = useState(tabs[0].key)
   const [goal, setGoal] = useState<{ id: string } | null>(null)
   const root = useRef<HTMLDivElement>(null)
@@ -54,7 +54,7 @@ export default function RecipeTabs({ tabs }: { tabs: RecipeTab[] }) {
 
   return (
     <div ref={root} className="recipe-tabs">
-      <div className="hub-tabs no-print" role="tablist" aria-label="Nội dung công thức">
+      <div className="hub-tabs no-print" role="tablist" aria-label={label}>
         {tabs.map((t, i) => (
           <button
             key={t.key} id={`the-${t.key}`} type="button" role="tab" aria-selected={t.key === active} aria-controls={`muc-${t.key}`}
