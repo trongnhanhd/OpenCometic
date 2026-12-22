@@ -5,6 +5,7 @@ import { viewerMark } from '@/lib/protect'
 import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe } from '@/lib/recipes'
 import { buildFlow, phaseKind } from '@/lib/process'
+import { activeDossierId, pifHref, scopeError } from '@/lib/pif-load'
 import MakeMode from '@/components/make/MakeMode'
 
 export const dynamic = 'force-dynamic'
@@ -44,6 +45,9 @@ export default async function MakePage({ params, searchParams }: { params: Promi
     const cur = srcByIng.get(s.ingredient_id)
     if (!cur || (cur.stage !== 'in_use' && s.stage === 'in_use')) srcByIng.set(s.ingredient_id, s)
   }
+  // Đích của nút sang hồ sơ khi làm xong: hồ sơ đang có, chưa có thì trang lập hồ sơ; công thức không lập được hồ sơ thì không có nút
+  const dossierId = user ? await activeDossierId(supabase, r.id) : null
+  const pif = dossierId || !scopeError(r, user?.id ?? null) ? pifHref(dossierId, r.slug) : null
   const nameByIng = new Map(r.phases.flatMap((p) => p.items.map((it) => [it.ingredient.id, it.ingredient.name_vi] as const)))
   const sources = [...srcByIng].map(([ingredientId, s]) => ({ ingredientId, ingredientName: nameByIng.get(ingredientId) ?? ingredientId, sourceId: s.id, sourceName: s.name, testing: s.stage === 'testing' }))
   const phases = r.phases.map((p, i) => ({
@@ -82,6 +86,7 @@ export default async function MakePage({ params, searchParams }: { params: Promi
           canLog={!!user && r.status === 'published'}
           phRange={flow.ph}
           sources={sources}
+          pifHref={pif}
         />
       )}
     </>

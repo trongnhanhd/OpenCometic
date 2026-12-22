@@ -39,6 +39,9 @@ select tests.throws($$insert into public.pif_dossiers (recipe_version, snapshot,
 select tests.throws($$update public.pif_dossiers set snapshot = '{}'$$, 'bản chụp', 'không sửa được bản chụp');
 update public.pif_dossiers set brand = 'Thử', responsible = '{"name":"Công ty Thử"}';
 select tests.eq((select brand from public.pif_dossiers), 'Thử', 'chủ hồ sơ sửa được phần hành chính');
+update public.pif_dossiers set benefits_vi = 'Dưỡng ẩm', usage_vi = 'Thoa sáng tối';
+select tests.eq((select benefits_vi || '/' || usage_vi from public.pif_dossiers), 'Dưỡng ẩm/Thoa sáng tối', 'ghi được công dụng và cách dùng của nhãn trong hồ sơ');
+select tests.throws($$update public.pif_dossiers set usage_vi = repeat('a', 1001)$$, 'check', 'cách dùng tối đa 1000 ký tự');
 update public.pif_materials set lot_no = 'L01', coa_path = 'x/coa.pdf' where dossier_id = :'dossier';
 insert into public.pif_tests (dossier_id, kind, lab_name, tested_on, results) values (:'dossier', 'heavy_metal', 'Phòng thử', current_date, '{"pb": 0.8}');
 select tests.throws($$insert into public.pif_tests (dossier_id, kind, tested_on) select id, 'micro', current_date + 1 from public.pif_dossiers$$, 'check', 'ngày kiểm nghiệm không ở tương lai');

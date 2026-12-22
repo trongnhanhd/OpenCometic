@@ -2256,6 +2256,32 @@ tr.decode-oneline td { font-size: 0.8rem; font-weight: 600; color: var(--muted);
 .pif-rules { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.5rem; }
 .pif-rule { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.6rem; align-items: start; padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
 @media (max-width: 640px) { .pif-rule { grid-template-columns: 1fr; } }
+/* Dòng chưa đạt: bấm cả dòng để mở bảng bổ sung */
+.pif-rules > li { scroll-margin-top: 150px; } /* chừa chỗ cho đầu trang và dòng báo kết quả */
+.pif-rule > .verdict { justify-self: start; }
+.pif-grid { align-items: start; }
+.pif-grid input, .pif-grid textarea, .pif-grid select { max-width: 100%; min-width: 0; }
+.pif-grid .field { min-width: 0; }
+@media (max-width: 640px) { .pif-card table { display: block; overflow-x: auto; } }
+.pif-rule > form, .pif-rule > a.btn { grid-column: -2 / -1; justify-self: start; }
+.pif-rule-box { border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.pif-rule-box .pif-rule { border: 0; background: none; grid-template-columns: 7.5rem 1fr auto; cursor: pointer; list-style: none; }
+.pif-rule-box .pif-rule::-webkit-details-marker { display: none; }
+.pif-rule-box .pif-rule:hover .pif-add { text-decoration: underline; }
+.pif-rule-box:has(details[open]) { border-color: var(--accent); }
+.pif-add { color: var(--accent); font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
+.pif-add::after { content: ' ▾'; }
+details[open] > summary > .pif-add::after { content: ' ▴'; }
+.pif-panel { border-top: 1px solid var(--line); padding: 0.9rem; }
+.pif-panel form.card { margin: 0; }
+.pif-lack { list-style: none; margin: 0; padding: 0; }
+.pif-lack li { display: grid; gap: 0.35rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.pif-lack li:last-child { border-bottom: 0; }
+.pif-progress li > a { display: grid; gap: 0.2rem; color: inherit; text-decoration: none; }
+.pif-todo { color: var(--accent); font-family: var(--font-body); }
+.pif-progress li > a:hover .pif-todo { text-decoration: underline; }
+.pif-flash { position: sticky; top: 76px; z-index: 6; }
+@media (max-width: 640px) { .pif-rule-box .pif-rule { grid-template-columns: 1fr auto; } .pif-rule-box .pif-rule > :nth-child(2) { grid-row: 2; grid-column: 1 / -1; } }
 .pif-list { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
 .pif-list li { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 .pif-card, .pif-preview { margin: 1.25rem 0 2rem; }

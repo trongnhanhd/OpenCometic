@@ -82,6 +82,8 @@ export default function MakeMode(props: {
   recipeId: string
   canLog: boolean
   phRange: [number, number] | null
+  /** trang hồ sơ sản phẩm của công thức; null khi công thức này không lập được hồ sơ */
+  pifHref: string | null
   sources?: { ingredientId: string; ingredientName: string; sourceId: number; sourceName: string; testing: boolean }[]
 }) {
   const { phases, steps } = props
@@ -127,6 +129,7 @@ export default function MakeMode(props: {
   const tech = info?.technique ? techniqueById(info.technique) : null
   const shownPhases = info && info.technique !== 't_emulsify' ? phases.filter((p) => info.phases.includes(p.code)) : []
   const allDone = done.size === total && total > 0
+  const toPif = allDone ? props.pifHref : null
 
   return (
     <div className="make">
@@ -260,12 +263,19 @@ export default function MakeMode(props: {
                   <label className="small">Khối lượng mỗi lọ (g, không bắt buộc) <input name="stab_weight" inputMode="decimal" className="input-xs" placeholder="20" /></label>
                 </fieldset>
                 <div className="row">
-                  <button className="btn" type="submit">Ghi mẻ này</button>
+                  {toPif ? (
+                    <>
+                      <button className="btn" type="submit" name="next" value="pif">Ghi mẻ và sang hồ sơ →</button>
+                      <button className="btn secondary" type="submit">Chỉ ghi mẻ</button>
+                    </>
+                  ) : <button className="btn" type="submit">Ghi mẻ này</button>}
                   <button type="button" className="btn secondary" onClick={() => go(0)}>Làm lại từ đầu</button>
                 </div>
+                {toPif && <p className="small m-0"><Link href={toPif}>Sang hồ sơ sản phẩm, không ghi mẻ</Link></p>}
               </form>
             ) : (
               <div className="row">
+                {toPif && <Link className="btn" href={toPif}>Sang hồ sơ sản phẩm →</Link>}
                 <button type="button" className="btn secondary" onClick={() => go(0)}>Làm lại từ đầu</button>
                 <span className="small muted">Ghi lại mẻ mở khi công thức đã xuất bản và bạn đã đăng nhập.</span>
               </div>

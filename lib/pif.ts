@@ -44,6 +44,9 @@ export type Dossier = {
   shelf_life_months: number | null
   notification_no: string | null
   sensitive_use: boolean
+  /** công dụng, cách dùng ghi riêng cho nhãn của hồ sơ; trống thì lấy theo bản chụp công thức */
+  benefits_vi?: string | null
+  usage_vi?: string | null
   claim_evidence: Record<string, string>
   responsible: { name?: string; address?: string; representative?: string }
   manufacturer: { name?: string; address?: string }
@@ -107,6 +110,27 @@ export function restricted(snap: Snapshot, limits: Limit[]) {
       const effective = i.percentage * l.acid_factor
       return { item: i, limit: l, effective, over: effective > l.max_pct + 1e-9 }
     })
+}
+
+export type LabelKey = 'product_name' | 'benefits_vi' | 'usage_vi' | 'net_content' | 'batch_code_rule' | 'shelf_life_months' | 'resp_name' | 'notification_no'
+const LABEL_VI: Record<LabelKey, string> = {
+  product_name: 'tên sản phẩm', benefits_vi: 'công dụng', usage_vi: 'cách dùng', net_content: 'khối lượng tịnh', batch_code_rule: 'quy ước số lô',
+  shelf_life_months: 'hạn dùng', resp_name: 'tổ chức chịu trách nhiệm', notification_no: 'số tiếp nhận phiếu công bố',
+}
+
+/** Các mục trên nhãn tiếng Việt còn thiếu */
+export function missingLabel(snap: Snapshot, d: Dossier | null): LabelKey[] {
+  const filled: Record<LabelKey, boolean> = {
+    product_name: has(d ? d.product_name : snap.recipe.title_vi),
+    benefits_vi: has(d?.benefits_vi) || has(snap.recipe.benefits_vi),
+    usage_vi: has(d?.usage_vi) || has(snap.recipe.usage_vi),
+    net_content: has(d?.net_content),
+    batch_code_rule: has(d?.batch_code_rule),
+    shelf_life_months: (d?.shelf_life_months ?? snap.recipe.shelf_life_months) != null,
+    resp_name: has(d?.responsible?.name),
+    notification_no: has(d?.notification_no),
+  }
+  return (Object.keys(filled) as LabelKey[]).filter((k) => !filled[k])
 }
 
 export type ReadinessInput = {
@@ -214,17 +238,7 @@ export function readiness(inp: ReadinessInput): Rule[] {
   })
 
   // 8. Nhãn tiếng Việt
-  const labelFields: [string, boolean][] = [
-    ['tên sản phẩm', has(d ? d.product_name : snap.recipe.title_vi)],
-    ['công dụng', has(snap.recipe.benefits_vi)],
-    ['cách dùng', has(snap.recipe.usage_vi)],
-    ['khối lượng tịnh', has(d?.net_content)],
-    ['quy ước số lô', has(d?.batch_code_rule)],
-    ['hạn dùng', shelf != null],
-    ['tổ chức chịu trách nhiệm', has(d?.responsible?.name)],
-    ['số tiếp nhận phiếu công bố', has(d?.notification_no)],
-  ]
-  const lab8 = labelFields.filter(([, ok]) => !ok).map(([n]) => n)
+  const lab8 = missingLabel(snap, d).map((k) => LABEL_VI[k])
   push({
     no: 8, part: 'I', title: 'Nhãn đủ mục theo quy định Việt Nam',
     status: lab8.length ? 'missing' : 'ok',

@@ -66,7 +66,7 @@ export default async function PifPrintPage({ params }: { params: Promise<{ id: s
         <dt>Nhãn hàng</dt><dd>{d.brand || '…'}</dd>
         <dt>Tên sản phẩm</dt><dd>{d.product_name || '…'}</dd>
         <dt>Dạng sản phẩm</dt><dd>{label(CATEGORY, r.category)}, {label(PRODUCT_TYPE, r.product_type).toLowerCase()}</dd>
-        <dt>Mục đích sử dụng</dt><dd>{r.benefits_vi || '…'}</dd>
+        <dt>Mục đích sử dụng</dt><dd>{d.benefits_vi || r.benefits_vi || '…'}</dd>
         <dt>Thành phần (INCI)</dt><dd>{inci.join(', ')}</dd>
         <dt>Chất có giới hạn</dt><dd>{rs.length ? rs.map((x) => `${x.item.inci_name} ${vn(x.item.percentage)}%`).join('; ') : 'Không có'}</dd>
         <dt>Tổ chức chịu trách nhiệm</dt><dd>{[d.responsible?.name, d.responsible?.address].filter(Boolean).join(', ') || '…'}</dd>
@@ -83,8 +83,8 @@ export default async function PifPrintPage({ params }: { params: Promise<{ id: s
       </table>
       <h3>Nhãn và hướng dẫn dùng</h3>
       <dl className="facts">
-        <dt>Công dụng</dt><dd>{r.benefits_vi || '…'}</dd>
-        <dt>Cách dùng</dt><dd>{r.usage_vi || '…'}</dd>
+        <dt>Công dụng</dt><dd>{d.benefits_vi || r.benefits_vi || '…'}</dd>
+        <dt>Cách dùng</dt><dd>{d.usage_vi || r.usage_vi || '…'}</dd>
         <dt>Cảnh báo</dt><dd>{r.contraindications_vi || 'Thử trên vùng da nhỏ trước khi dùng. Tránh tiếp xúc mắt.'}</dd>
         <dt>Bảo quản</dt><dd>{r.storage_vi || '…'}</dd>
         <dt>Khối lượng tịnh</dt><dd>{d.net_content || '…'}</dd>

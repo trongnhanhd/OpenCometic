@@ -4,7 +4,7 @@ import { conclude, daysSince, type SampleCode, type StabSample, type Texture } f
 import { readiness, type Dossier, type Limit, type PifTest, type Snapshot, type TestKind } from './pif'
 
 export const DOSSIER_SELECT =
-  'id, recipe_id, recipe_version, snapshot, brand, product_name, net_content, batch_code_rule, shelf_life_months, notification_no, sensitive_use, claim_text, claim_evidence, responsible, manufacturer, gmp_path, stability_make_id, safety_report_path, assessor_name, assessor_cv_path, safety_signed_on, efficacy_path, template_ref, status, created_at, updated_at'
+  'id, recipe_id, recipe_version, snapshot, brand, product_name, net_content, batch_code_rule, shelf_life_months, notification_no, benefits_vi, usage_vi, sensitive_use, claim_text, claim_evidence, responsible, manufacturer, gmp_path, stability_make_id, safety_report_path, assessor_name, assessor_cv_path, safety_signed_on, efficacy_path, template_ref, status, created_at, updated_at'
 
 export type DossierRow = Dossier & {
   id: string
@@ -92,4 +92,22 @@ export async function loadReadiness(supabase: SupabaseClient, snap: Snapshot, do
   const claims = claimHits.map((h) => ({ phrase: h.phrase, level: h.level }))
   const rules = readiness({ snap, dossier, materials, tests, limits, claims, home: home ? { makeId: home.makeId, fails: home.fails, days: home.days } : null })
   return { rules, limits, claimHits, materials, tests, home }
+}
+
+/** Hồ sơ đang dùng (chưa lưu trữ) mới nhất của người xem cho một công thức. RLS chỉ trả hồ sơ của chính họ. */
+export async function activeDossierId(supabase: SupabaseClient, recipeId: string): Promise<string | null> {
+  const { data } = await supabase.from('pif_dossiers').select('id').eq('recipe_id', recipeId).neq('status', 'archived').order('updated_at', { ascending: false }).limit(1).maybeSingle()
+  return (data?.id as string | undefined) ?? null
+}
+
+/** Trang hồ sơ của một công thức: hồ sơ đang có, chưa có thì trang xem trước để lập */
+export const pifHref = (dossierId: string | null, slug: string) =>
+  dossierId ? `/my/pif/${dossierId}#san-sang` : `/my/pif?recipe=${encodeURIComponent(slug)}#xem-truoc`
+
+/** Lý do không lập được hồ sơ cho công thức này (giống pif_scope_error trong CSDL) */
+export function scopeError(r: { author_id: string | null; visibility: string; status: string; license: string }, uid: string | null) {
+  if (uid && r.author_id === uid) return null
+  if (r.visibility === 'premium' || r.visibility === 'exclusive') return 'Công thức Pro và Đặt thiết kế cần giấy phép thương mại. Tính năng này sắp có.'
+  if (r.visibility === 'public' && r.status === 'published' && r.license === 'CC-BY-SA-4.0') return null
+  return 'Chỉ lập hồ sơ cho công thức của bạn hoặc công thức mở CC BY-SA 4.0 đã xuất bản.'
 }

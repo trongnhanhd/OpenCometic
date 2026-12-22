@@ -6,7 +6,7 @@ import Flash from '@/components/Flash'
 import { PifChecklist, PifProgress } from '@/components/pif/Readiness'
 import { getViewer } from '@/lib/supabase/server'
 import { progress } from '@/lib/pif'
-import { loadReadiness, normSnapshot } from '@/lib/pif-load'
+import { DOSSIER_SELECT, activeDossierId, loadReadiness, normSnapshot, scopeError, type DossierRow } from '@/lib/pif-load'
 import type { Snapshot } from '@/lib/pif'
 import { createDossier } from './actions'
 import DevFlow from '@/components/DevFlow'
@@ -18,14 +18,6 @@ const STATUS = { draft: { cls: 'info', text: 'Bản nháp' }, ready: { cls: 'pas
 const vnDate = (s: string) => new Date(s).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })
 
 type Row = { id: string; product_name: string | null; brand: string | null; recipe_version: number; status: keyof typeof STATUS; updated_at: string; snapshot: { recipe: { title_vi: string; slug: string } } }
-
-/** Lý do không lập được hồ sơ cho công thức này (giống pif_scope_error trong CSDL) */
-function scopeError(r: { author_id: string | null; visibility: string; status: string; license: string }, uid: string) {
-  if (r.author_id === uid) return null
-  if (r.visibility === 'premium' || r.visibility === 'exclusive') return 'Công thức Pro và Đặt thiết kế cần giấy phép thương mại. Tính năng này sắp có.'
-  if (r.visibility === 'public' && r.status === 'published' && r.license === 'CC-BY-SA-4.0') return null
-  return 'Chỉ lập hồ sơ cho công thức của bạn hoặc công thức mở CC BY-SA 4.0 đã xuất bản.'
-}
 
 export default async function PifListPage({ searchParams }: { searchParams: Promise<{ recipe?: string }> }) {
   const sp = await searchParams
@@ -43,15 +35,20 @@ export default async function PifListPage({ searchParams }: { searchParams: Prom
   let preview: null | {
     recipe: { id: string; slug: string; title_vi: string; version: number }
     scope: string | null
+    dossier: DossierRow | null
     rules: Awaited<ReturnType<typeof loadReadiness>>['rules']
   } = null
   if (sp.recipe && /^[\w-]{1,200}$/.test(sp.recipe)) {
     const { data: r } = await supabase.from('recipes').select('id, slug, title_vi, version, author_id, visibility, status, license').eq('slug', sp.recipe).maybeSingle()
     if (r) {
       const scope = scopeError(r, user.id)
-      const { data: snap } = scope ? { data: null } : await supabase.rpc('pif_snapshot', { p_recipe_id: r.id })
-      const rules = snap ? (await loadReadiness(supabase, normSnapshot(snap as Snapshot), null)).rules : []
-      preview = { recipe: r, scope, rules }
+      // Đã có hồ sơ cho công thức này: chấm theo hồ sơ đó, không báo thiếu những mục đã điền
+      const dossierId = await activeDossierId(supabase, r.id)
+      const { data: row } = dossierId ? await supabase.from('pif_dossiers').select(DOSSIER_SELECT).eq('id', dossierId).maybeSingle() : { data: null }
+      const dossier = row as unknown as DossierRow | null
+      const { data: snap } = dossier ? { data: dossier.snapshot } : scope ? { data: null } : await supabase.rpc('pif_snapshot', { p_recipe_id: r.id })
+      const rules = snap ? (await loadReadiness(supabase, normSnapshot(snap as Snapshot), dossier)).rules : []
+      preview = { recipe: r, scope: dossier ? null : scope, dossier, rules }
     }
   }
 
@@ -73,16 +70,30 @@ export default async function PifListPage({ searchParams }: { searchParams: Prom
       {preview && (
         <section className="card pif-preview" id="xem-truoc">
           <div className="section-head">
-            <h2 className="mt-0">{preview.recipe.title_vi} <span className="muted small">phiên bản {preview.recipe.version}</span></h2>
+            <h2 className="mt-0">{preview.recipe.title_vi} <span className="muted small">phiên bản {preview.dossier?.recipe_version ?? preview.recipe.version}</span></h2>
+            {preview.dossier && <Link className="btn pill" href={`/my/pif/${preview.dossier.id}#san-sang`}>Mở hồ sơ để bổ sung</Link>}
           </div>
           {preview.scope || preview.rules.length === 0 ? (
             <p className="status-card"><Icon name="lock" /><span>{preview.scope ?? 'Không đọc được công thức này.'}</span></p>
           ) : (
             <>
               <PifProgress rules={preview.rules} />
-              <p className="small muted">Danh mục kiểm tra khi chưa lập hồ sơ: mục cần nhập hoặc tải tệp đều đang thiếu.</p>
-              <PifChecklist rules={preview.rules} />
-              {isPremium ? (
+              <p className="small muted">
+                {preview.dossier
+                  ? 'Bạn đã có hồ sơ cho công thức này. Bấm “Bổ sung” ở mục còn thiếu để mở đúng bảng cần điền.'
+                  : 'Chưa lập hồ sơ nên mục cần nhập hoặc tải tệp đều đang thiếu.'}
+              </p>
+              <PifChecklist rules={preview.rules} action={(x) => (preview!.dossier ? (
+                <Link className="btn secondary small pill" href={`/my/pif/${preview!.dossier.id}#muc-${x.no}`}>{x.status === 'fail' ? 'Sửa' : 'Bổ sung'}</Link>
+              ) : isPremium && x.no > 2 ? (
+                <form action={createDossier}>
+                  <input type="hidden" name="recipe_id" value={preview!.recipe.id} />
+                  <input type="hidden" name="slug" value={preview!.recipe.slug} />
+                  <input type="hidden" name="focus" value={x.no} />
+                  <button className="btn secondary small pill" type="submit">Lập hồ sơ và bổ sung</button>
+                </form>
+              ) : null)} />
+              {preview.dossier && preview.dossier.recipe_version === preview.recipe.version ? null : isPremium ? (
                 <form action={createDossier} className="row">
                   <input type="hidden" name="recipe_id" value={preview.recipe.id} />
                   <input type="hidden" name="slug" value={preview.recipe.slug} />
