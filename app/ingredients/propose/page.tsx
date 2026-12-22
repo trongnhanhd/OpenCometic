@@ -41,7 +41,7 @@ export default async function ProposePage() {
           <label className="field"><span>Tên INCI *</span><input name="inci_name" required minLength={2} maxLength={200} placeholder="Ví dụ: Centella Asiatica Extract" /></label>
           <fieldset className="plain-fieldset">
             <legend>Chức năng</legend>
-            <div className="check-chips">
+            <div className="check-chips roomy">
               {Object.entries(ING_FUNCTION).map(([k, v]) => (
                 <label key={k} className="check-chip"><input type="checkbox" name="functions" value={k} /> <span>{v}</span></label>
               ))}

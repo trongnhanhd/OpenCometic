@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { CONCERN, PREFERENCE, SENSITIVITY, SKIN_TYPE, label } from '@/lib/labels'
+import { CONCERN, CONCERN_SHORT, PREFERENCE, PREFERENCE_SHORT, SENSITIVITY, SKIN_TYPE, label } from '@/lib/labels'
 import { verdictClass } from '@/lib/skin'
 import { ACTIVES, buildSkeleton, type ProfileInput } from '@/lib/skin-research'
 import {
@@ -22,7 +22,7 @@ const parseNum = (s: string) => {
   return s.trim() === '' || !Number.isFinite(n) ? null : n
 }
 /** Số vấn đề da hiện sẵn, phần còn lại nằm sau nút Xem thêm */
-const FIRST_CONCERNS = 6
+const FIRST_CONCERNS = 8
 const MANUAL: ProfileInput = {
   skin_type: 'combination', sensitivity: 'low', concerns: [], preferences: [], allergies: null, pregnant_or_nursing: false,
   age_group: null, climate_zone: null, sun_exposure: null,
@@ -150,7 +150,7 @@ export default function FormulaLab(props: {
   const profileName = props.profiles.find((p) => p.id === profileId)?.name
 
   const extraCount = profile.preferences.length + (profile.allergies?.trim() ? 1 : 0) + (profile.pregnant_or_nursing ? 1 : 0)
-  const shownConcerns = Object.entries(CONCERN).filter(([k], i) => k !== 'other' && (allConcerns || i < FIRST_CONCERNS || profile.concerns.includes(k)))
+  const shownConcerns = Object.entries(CONCERN_SHORT).filter(([k], i) => k !== 'other' && (allConcerns || i < FIRST_CONCERNS || profile.concerns.includes(k)))
   const profileSummary = [
     label(SKIN_TYPE, profile.skin_type),
     label(SENSITIVITY, profile.sensitivity).toLowerCase(),
@@ -174,10 +174,10 @@ export default function FormulaLab(props: {
       </div>
       <div>
         <p className="small m-0">Vấn đề da</p>
-        <div className="chip-picks">
+        <div className="check-chips">
           {shownConcerns.map(([k, v]) => (
-            <label key={k} className={`chip${profile.concerns.includes(k) ? ' on' : ''}`}>
-              <input type="checkbox" checked={profile.concerns.includes(k)} onChange={() => toggle('concerns', k)} /> {v}
+            <label key={k} className="check-chip" title={CONCERN[k]}>
+              <input type="checkbox" checked={profile.concerns.includes(k)} onChange={() => toggle('concerns', k)} /><span>{v}</span>
             </label>
           ))}
           {!allConcerns && <button type="button" className="link-btn small" onClick={() => setAllConcerns(true)}>Xem thêm</button>}
@@ -185,10 +185,10 @@ export default function FormulaLab(props: {
       </div>
       <details className="lab-more">
         <summary className="small">Dị ứng, mang thai, ưu tiên{extraCount > 0 && ` (đã chọn ${extraCount})`}</summary>
-        <div className="chip-picks">
-          {Object.entries(PREFERENCE).map(([k, v]) => (
-            <label key={k} className={`chip${profile.preferences.includes(k) ? ' on' : ''}`}>
-              <input type="checkbox" checked={profile.preferences.includes(k)} onChange={() => toggle('preferences', k)} /> {v}
+        <div className="check-chips">
+          {Object.entries(PREFERENCE_SHORT).map(([k, v]) => (
+            <label key={k} className="check-chip" title={PREFERENCE[k]}>
+              <input type="checkbox" checked={profile.preferences.includes(k)} onChange={() => toggle('preferences', k)} /><span>{v}</span>
             </label>
           ))}
         </div>
