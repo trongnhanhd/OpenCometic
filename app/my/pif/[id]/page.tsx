@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import DevFlow from '@/components/DevFlow'
+import RecipeJourney from '@/components/journey/RecipeJourney'
 import { notFound, redirect } from 'next/navigation'
 import Icon from '@/components/Icon'
 import Flash from '@/components/Flash'
@@ -82,7 +82,7 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
       <nav className="crumbs small" aria-label="Đường dẫn">
         <Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><Link href="/my/pif">Hồ sơ sản phẩm (PIF)</Link><span aria-hidden="true">/</span><span>{d.product_name || r.title_vi}</span>
       </nav>
-      <DevFlow current={5} slug={r.slug} />
+      <RecipeJourney slug={r.slug} />
       <header className="page-head">
         <h1>{d.product_name || r.title_vi} <span className={`verdict ${STATUS[d.status].cls}`}>{STATUS[d.status].text}</span></h1>
         <p className="lead">

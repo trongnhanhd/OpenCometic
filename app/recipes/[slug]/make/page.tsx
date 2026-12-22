@@ -6,6 +6,7 @@ import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe } from '@/lib/recipes'
 import { buildFlow, phaseKind } from '@/lib/process'
 import { activeDossierId, pifHref, scopeError } from '@/lib/pif-load'
+import RecipeJourney from '@/components/journey/RecipeJourney'
 import MakeMode from '@/components/make/MakeMode'
 
 export const dynamic = 'force-dynamic'
@@ -66,6 +67,7 @@ export default async function MakePage({ params, searchParams }: { params: Promi
         <Link href="/recipes">Công thức</Link><span aria-hidden="true">/</span>
         <Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link><span aria-hidden="true">/</span><span>Làm từng bước</span>
       </nav>
+      <RecipeJourney slug={r.slug} bar={false} />
       <header className="page-head">
         <h1>Làm từng bước</h1>
         <p className="lead">{r.title_vi}: mỗi bước hiện dụng cụ cần dùng, lượng cân theo cỡ mẻ, nhiệt độ mục tiêu và hẹn giờ. Đánh dấu khi xong để không bỏ sót.</p>
@@ -84,6 +86,7 @@ export default async function MakePage({ params, searchParams }: { params: Promi
           owned={owned}
           recipeId={r.id}
           canLog={!!user && r.status === 'published'}
+          reviewHref={r.author_id === user?.id && r.status === 'draft' ? `/recipes/${r.slug}#gui-duyet` : null}
           phRange={flow.ph}
           sources={sources}
           pifHref={pif}

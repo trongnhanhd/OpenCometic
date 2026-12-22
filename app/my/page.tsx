@@ -7,6 +7,7 @@ import RecipeTabs from '@/components/recipes/RecipeTabs'
 import { loadMarketOpen } from '@/lib/market-open'
 import { RECIPE_STATUS, SEVERITY, WARNING_CATEGORY, WARNING_STATUS, label } from '@/lib/labels'
 import { updateMyWarning, updateProfile } from './actions'
+import { loadJourneys } from '@/lib/journey-load'
 import { researchTodos, type TodoCheck, type TodoMake, type TodoSource, type TodoUse } from '@/lib/research-todo'
 
 export const dynamic = 'force-dynamic'
@@ -65,6 +66,7 @@ export default async function MyRecipes() {
       .map((p) => ({ ingredient_id: p.ingredient_id, expires_on: p.expires_on, name: p.ingredient?.name_vi ?? p.ingredient_id })),
   })
   const recipes = data ?? []
+  const journeys = await loadJourneys(supabase, user.id, recipes)
   // Ghi chú duyệt mới nhất của các công thức bị trả về
   const rejected = recipes.filter((r) => r.status === 'rejected')
   const notes = new Map<string, string>()
@@ -106,7 +108,7 @@ export default async function MyRecipes() {
                   <td>
                     <Link className="row-title" href={`/recipes/${r.slug}`}>{r.title_vi}</Link>
                     {notes.has(r.id) && <div className="row-sub">Ghi chú duyệt: {notes.get(r.id)}</div>}
-                    {r.status === 'rejected' && <div className="small"><Link href={`/recipes/${r.slug}/edit`}>Sửa và gửi lại</Link></div>}
+                    {journeys.get(r.id)?.task.href && <div className="small">Tiếp theo: <Link href={journeys.get(r.id)!.task.href!}>{journeys.get(r.id)!.task.text}</Link></div>}
                   </td>
                   <td><span className={`chip ${STATUS_CHIP[r.status] ?? ''}`}>{label(RECIPE_STATUS, r.status)}</span></td>
                   <td className="num">v{r.version}</td>

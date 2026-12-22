@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Icon from '@/components/Icon'
+import RecipeJourney from '@/components/journey/RecipeJourney'
 import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe } from '@/lib/recipes'
 import { formatVnd } from '@/lib/labels'
@@ -118,6 +119,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
   return (
     <article>
       {crumbs}
+      <RecipeJourney slug={r.slug} />
       <header className="page-head">
         <h1>Đi chợ nguyên liệu</h1>
         <p className="lead">Danh sách cần mua cho mẻ <strong>{fmtGram(batch)}</strong> “{r.title_vi}”, kèm cửa hàng có giá tốt nhất theo báo giá của cộng đồng.</p>
