@@ -2,7 +2,7 @@
  * Kiểm thử kiểm tra mức sẵn sàng của hồ sơ PIF (lib/pif.ts):
  *   node scripts/check-pif.mts
  */
-import { parseResult, progress, readiness, restricted, type Dossier, type ReadinessInput, type Snapshot } from '../lib/pif.ts'
+import { missingLabel, parseResult, progress, readiness, restricted, type Dossier, type ReadinessInput, type Snapshot } from '../lib/pif.ts'
 
 let failed = 0
 const ok = (cond: boolean, msg: string) => {
@@ -57,6 +57,12 @@ console.log('Ổn định')
 ok(readiness(base).find((r) => r.no === 6)!.status === 'missing', 'hạn dùng 6 tháng cần báo cáo ổn định')
 ok(readiness({ ...base, home: { makeId: 7, fails: 0, days: 28 } }).find((r) => r.no === 6)!.fix!.href === '/my/batches/7', 'có bộ mẫu tự thử thì dẫn về mẻ đó')
 ok(readiness({ ...base, dossier: full }).find((r) => r.no === 6)!.status === 'ok', 'hạn dùng 36 tháng không bắt buộc')
+
+console.log('Nhãn: công dụng, cách dùng ghi trong hồ sơ')
+const bare: Snapshot = { ...snap, recipe: { ...snap.recipe, benefits_vi: null, usage_vi: null } }
+ok(missingLabel(bare, full).join() === 'benefits_vi,usage_vi', 'công thức gốc thiếu công dụng, cách dùng thì báo thiếu')
+ok(missingLabel(bare, { ...full, benefits_vi: 'Dưỡng ẩm', usage_vi: 'Thoa sáng tối' }).length === 0, 'ghi trong hồ sơ thì đủ, không cần sửa bản chụp')
+ok(missingLabel(snap, full).length === 0, 'để trống thì dùng nội dung của công thức')
 
 console.log('Đủ hồ sơ')
 const all = readiness({

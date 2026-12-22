@@ -4,13 +4,16 @@ import { notFound, redirect } from 'next/navigation'
 import Icon from '@/components/Icon'
 import Flash from '@/components/Flash'
 import { PifChecklist, PifProgress } from '@/components/pif/Readiness'
+import { FileSlot, TestForm } from '@/components/pif/Fields'
+import FixPanel, { ClaimFields } from '@/components/pif/FixPanel'
+import OpenOnHash from '@/components/pif/OpenOnHash'
 import { getViewer } from '@/lib/supabase/server'
 import { HEAVY_METALS, MICRO_TAMC, PATHOGENS, STABILITY_REQUIRED_BELOW, TEST_KIND_VI, progress, restricted } from '@/lib/pif'
 import { DOSSIER_SELECT, loadReadiness, normSnapshot, type DossierRow, type TestRow } from '@/lib/pif-load'
 import { signPif } from '@/lib/pif-files'
 import { fnLabel } from '@/lib/ingredients'
 import {
-  addTest, deleteDossier, deleteTest, linkStability, saveAdmin, saveAssessor, saveClaims, saveMaterial, setStatus, uploadFile,
+  deleteDossier, deleteTest, linkStability, saveAdmin, saveAssessor, saveClaims, saveMaterial, setStatus,
 } from '../actions'
 
 export const dynamic = 'force-dynamic'
@@ -19,23 +22,6 @@ export const metadata = { title: 'Hồ sơ sản phẩm (PIF)', robots: { index:
 const STATUS = { draft: { cls: 'info', text: 'Bản nháp' }, ready: { cls: 'pass', text: 'Sẵn sàng' }, archived: { cls: 'warn', text: 'Lưu trữ' } } as const
 const vn = (x: number) => (Math.round(x * 1000) / 1000).toLocaleString('vi-VN')
 const vnDate = (s: string) => new Date(`${s.slice(0, 10)}T00:00:00Z`).toLocaleDateString('vi-VN', { timeZone: 'UTC' })
-
-function FileSlot({ id, target, label: text, path, url, need, canEdit }: { id: string; target: string; label: string; path: string | null; url?: string; need: boolean; canEdit: boolean }) {
-  return (
-    <div className="pif-upload">
-      <span className={`pif-file ${path ? 'has' : need ? 'need' : ''}`}>{path ? '✓' : '○'} {text}</span>
-      {path && url && <a className="small" href={url} target="_blank" rel="noreferrer">Xem</a>}
-      {canEdit && (
-        <form action={uploadFile} className="pif-upload">
-          <input type="hidden" name="id" value={id} />
-          <input type="hidden" name="target" value={target} />
-          <input type="file" name="file" accept="application/pdf,image/jpeg,image/png" required aria-label={`Tệp ${text}`} />
-          <button className="btn small secondary" type="submit">{path ? 'Thay' : 'Tải lên'}</button>
-        </form>
-      )}
-    </div>
-  )
-}
 
 function testSummary(t: TestRow) {
   const r = t.results
@@ -115,13 +101,18 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
           )}
         </div>
       </header>
-      <Flash />
+      <div className="pif-flash"><Flash /></div>
       {!canEdit && <p className="status-card"><Icon name="lock" /><span>Gói Pro đã hết hạn: hồ sơ chỉ xem. <Link href="/nang-cap#goi">Gia hạn Pro</Link> để sửa và tải tệp.</span></p>}
 
       <section className="card pif-card" id="san-sang">
         <h2>Kiểm tra mức sẵn sàng</h2>
         <PifProgress rules={rules} />
-        <PifChecklist rules={rules} />
+        {canEdit && !p.ready && <p className="small muted">Bấm vào mục thiếu hoặc không đạt để mở bảng bổ sung ngay tại đây.</p>}
+        <PifChecklist
+          rules={rules}
+          panel={canEdit ? (x) => <FixPanel rule={x} dossier={d} snap={snap} materials={materials} claimHits={claimHits} signed={signed} today={today} /> : undefined}
+        />
+        <OpenOnHash />
         {canEdit && (
           <div className="row">
             {d.status !== 'ready' && (
@@ -149,6 +140,7 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
         <h2>I. Hành chính và tóm tắt sản phẩm</h2>
         <form action={saveAdmin} className="stack">
           <input type="hidden" name="id" value={d.id} />
+          <input type="hidden" name="full" value="1" />
           <fieldset disabled={!canEdit} className="pif-grid">
             <label className="field"><span>Nhãn hàng</span><input name="brand" defaultValue={d.brand ?? ''} maxLength={120} /></label>
             <label className="field"><span>Tên sản phẩm</span><input name="product_name" defaultValue={d.product_name ?? ''} maxLength={200} /></label>
@@ -161,6 +153,8 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
             <label className="field"><span>Người đại diện theo pháp luật</span><input name="resp_rep" defaultValue={d.responsible?.representative ?? ''} maxLength={200} /></label>
             <label className="field"><span>Xưởng gia công</span><input name="mfr_name" defaultValue={d.manufacturer?.name ?? ''} maxLength={200} /></label>
             <label className="field"><span>Địa chỉ xưởng</span><input name="mfr_address" defaultValue={d.manufacturer?.address ?? ''} maxLength={300} /></label>
+            <label className="field"><span>Công dụng ghi trên nhãn</span><textarea name="benefits_vi" rows={2} defaultValue={d.benefits_vi ?? ''} maxLength={1000} placeholder={r.benefits_vi ?? 'ví dụ: Dưỡng ẩm, làm dịu da'} /></label>
+            <label className="field"><span>Cách dùng ghi trên nhãn</span><textarea name="usage_vi" rows={2} defaultValue={d.usage_vi ?? ''} maxLength={1000} placeholder={r.usage_vi ?? 'ví dụ: Thoa một lớp mỏng lên da sạch'} /></label>
             <label className="row small"><input type="checkbox" name="sensitive_use" defaultChecked={d.sensitive_use} /> Dùng cho trẻ dưới 3 tuổi, vùng mắt hoặc niêm mạc (giới hạn vi sinh chặt hơn)</label>
           </fieldset>
           {canEdit && <div><button className="btn small" type="submit">Lưu thẻ I</button></div>}
@@ -184,18 +178,7 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
           <input type="hidden" name="id" value={d.id} />
           <fieldset disabled={!canEdit} className="stack">
             <label className="field"><span>Lời in trên nhãn</span><textarea name="claim_text" rows={2} maxLength={500} defaultValue={d.claim_text ?? ''} /></label>
-            {claimHits.length > 0 && (
-              <ul className="pif-claims small">
-                {claimHits.map((h, k) => (
-                  <li key={k}>
-                    <span className={`verdict ${h.level === 'error' ? 'fail' : h.level === 'warn' ? 'warn' : 'pass'}`}>{h.level === 'error' ? 'Lời của thuốc' : 'Cần căn cứ'}</span> <strong>“{h.phrase}”</strong> {h.text}
-                    {h.level === 'error'
-                      ? h.fix && <div className="error-text">Sửa: {h.fix}</div>
-                      : <input name={`ev:${h.phrase}`} defaultValue={d.claim_evidence?.[h.phrase] ?? ''} maxLength={500} placeholder="Căn cứ: hoạt chất và liều, tài liệu, kết quả thử" aria-label={`Căn cứ cho ${h.phrase}`} />}
-                  </li>
-                ))}
-              </ul>
-            )}
+            <ClaimFields hits={claimHits} evidence={d.claim_evidence} />
           </fieldset>
           {canEdit && <div><button className="btn small" type="submit">Lưu lời quảng cáo</button></div>}
         </form>
@@ -292,31 +275,7 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
             ] as const).map(([kind, title]) => (
               <details key={kind}>
                 <summary>{title}</summary>
-                <form action={addTest} className="card tonal stack small">
-                  <input type="hidden" name="id" value={d.id} />
-                  <input type="hidden" name="kind" value={kind} />
-                  <div className="pif-grid">
-                    <label className="field"><span>Phòng thử nghiệm</span><input name="lab_name" maxLength={200} /></label>
-                    <label className="field"><span>Ngày thử</span><input name="tested_on" type="date" max={today} /></label>
-                    {kind === 'micro' && <>
-                      <label className="field"><span>Tổng vi sinh hiếu khí (cfu/g)</span><input name="tamc" inputMode="decimal" /></label>
-                      {PATHOGENS.map((x) => (
-                        <label key={x.key} className="field"><span>{x.name}</span>
-                          <select name={x.key} defaultValue=""><option value="">Chưa có</option><option value="absent">Không phát hiện</option><option value="present">Phát hiện</option></select>
-                        </label>
-                      ))}
-                    </>}
-                    {kind === 'heavy_metal' && HEAVY_METALS.map((m) => (
-                      <label key={m.key} className="field"><span>{m.name} (mg/kg)</span><input name={m.key} inputMode="decimal" /></label>
-                    ))}
-                    {kind === 'ph' && <label className="field"><span>pH đo được</span><input name="ph" inputMode="decimal" /></label>}
-                    {kind === 'challenge' && (
-                      <label className="field"><span>Kết luận</span><select name="verdict" defaultValue=""><option value="">Chưa có</option><option value="A">Đạt tiêu chí A</option><option value="B">Chỉ đạt tiêu chí B</option><option value="fail">Không đạt</option></select></label>
-                    )}
-                    <label className="field"><span>Tệp phiếu (PDF, ảnh)</span><input type="file" name="file" accept="application/pdf,image/jpeg,image/png" required={kind === 'stability'} /></label>
-                  </div>
-                  <div><button className="btn small" type="submit">Lưu phiếu</button></div>
-                </form>
+                <TestForm id={d.id} kind={kind} today={today} />
               </details>
             ))}
           </div>

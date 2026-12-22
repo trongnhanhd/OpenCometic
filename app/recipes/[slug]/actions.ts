@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
+import { activeDossierId, pifHref } from '@/lib/pif-load'
 import { setFlash } from '@/lib/flash'
 import { SAMPLE_CODES } from '@/lib/stability'
 import { insertPlan } from '@/lib/stability-db'
@@ -149,6 +150,8 @@ export async function logMake(form: FormData) {
     }
     revalidatePath('/my/batches')
     await setFlash('ok', `Đã ghi mẻ.${srcMsg}${stabMsg}${pantryMsg}`)
+    // “Ghi mẻ và sang hồ sơ”
+    if (str(form, 'next') === 'pif') redirect(pifHref(await activeDossierId(supabase, str(form, 'recipe_id')), slug))
     redirect(`/my/batches/${made.id}`)
   }
   await back(slug, { ok: `Cảm ơn bạn đã chia sẻ mẻ làm thử! Ghi tiếp nhật ký sau 1, 4, 12 tuần ở trang Nhật ký mẻ.${pantryMsg}` })

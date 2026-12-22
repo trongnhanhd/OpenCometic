@@ -28,6 +28,12 @@ async function done(id: string, kind: 'ok' | 'err', msg: string, hash = ''): Pro
   redirect(`/my/pif/${id}${hash}`)
 }
 
+/** Lưu từ bảng bổ sung của một mục (back = muc-<số>) thì quay về mục đó, còn lại về thẻ tương ứng */
+function backHash(form: FormData, fallback: string) {
+  const b = str(form, 'back', 10)
+  return /^muc-\d{1,2}$/.test(b) ? `#${b}` : fallback
+}
+
 function dossierId(form: FormData) {
   const id = str(form, 'id', 40)
   if (!UUID.test(id)) redirect('/my/pif')
@@ -46,40 +52,54 @@ export async function createDossier(form: FormData) {
   }
   await setFlash('ok', 'Đã lập hồ sơ nháp từ phiên bản hiện tại của công thức. Điền từng thẻ theo danh mục kiểm tra bên dưới.')
   revalidatePath('/my/pif')
-  redirect(`/my/pif/${data as string}`)
+  const focus = str(form, 'focus', 2)
+  redirect(`/my/pif/${data as string}${/^\d{1,2}$/.test(focus) ? `#muc-${focus}` : ''}`)
 }
 
-/** Thẻ I: thông tin hành chính, nhãn */
+/**
+ * Thẻ I: thông tin hành chính, nhãn. Chỉ ghi những ô có trong form, để bảng bổ sung gửi vài ô mà không xoá ô khác.
+ * Thẻ I đầy đủ gửi kèm full=1 (ô chọn không đánh dấu thì trình duyệt không gửi).
+ */
 export async function saveAdmin(form: FormData) {
   const id = dossierId(form)
+  const hash = backHash(form, '#the-1')
+  const full = form.get('full') === '1'
   const { supabase } = await auth(`/my/pif/${id}`)
-  const shelf = Number(str(form, 'shelf_life_months', 3))
-  const { error } = await supabase.from('pif_dossiers').update({
-    brand: orNull(str(form, 'brand', 120)),
-    product_name: orNull(str(form, 'product_name', 200)),
-    net_content: orNull(str(form, 'net_content', 60)),
-    batch_code_rule: orNull(str(form, 'batch_code_rule', 300)),
-    shelf_life_months: Number.isInteger(shelf) && shelf >= 1 && shelf <= 60 ? shelf : null,
-    notification_no: orNull(str(form, 'notification_no', 60)),
-    sensitive_use: form.get('sensitive_use') === 'on',
-    responsible: { name: str(form, 'resp_name', 200), address: str(form, 'resp_address', 300), representative: str(form, 'resp_rep', 200) },
-    manufacturer: { name: str(form, 'mfr_name', 200), address: str(form, 'mfr_address', 300) },
-  }).eq('id', id)
-  if (error) await done(id, 'err', `Không lưu được: ${error.message}`, '#the-1')
-  await done(id, 'ok', 'Đã lưu thông tin hành chính.', '#the-1')
+  const patch: Record<string, unknown> = {}
+  for (const [k, max] of [['brand', 120], ['product_name', 200], ['net_content', 60], ['batch_code_rule', 300], ['notification_no', 60], ['benefits_vi', 1000], ['usage_vi', 1000]] as const) {
+    if (form.has(k)) patch[k] = orNull(str(form, k, max))
+  }
+  if (form.has('shelf_life_months')) {
+    const shelf = Number(str(form, 'shelf_life_months', 3))
+    patch.shelf_life_months = Number.isInteger(shelf) && shelf >= 1 && shelf <= 60 ? shelf : null
+  }
+  if (full) {
+    patch.sensitive_use = form.get('sensitive_use') === 'on'
+    patch.responsible = { name: str(form, 'resp_name', 200), address: str(form, 'resp_address', 300), representative: str(form, 'resp_rep', 200) }
+    patch.manufacturer = { name: str(form, 'mfr_name', 200), address: str(form, 'mfr_address', 300) }
+  } else if (form.has('resp_name')) {
+    const { data } = await supabase.from('pif_dossiers').select('responsible').eq('id', id).maybeSingle()
+    if (!data) redirect('/my/pif')
+    patch.responsible = { ...(data.responsible as Record<string, string> | null), name: str(form, 'resp_name', 200) }
+  }
+  if (Object.keys(patch).length === 0) await done(id, 'err', 'Chưa có ô nào để lưu.', hash)
+  const { error } = await supabase.from('pif_dossiers').update(patch).eq('id', id)
+  if (error) await done(id, 'err', `Không lưu được: ${error.message}`, hash)
+  await done(id, 'ok', 'Đã lưu thông tin nhãn và hành chính.', hash)
 }
 
 /** Thẻ I: lời quảng cáo và căn cứ từng lời */
 export async function saveClaims(form: FormData) {
   const id = dossierId(form)
+  const hash = backHash(form, '#loi-quang-cao')
   const { supabase } = await auth(`/my/pif/${id}`)
   const evidence: Record<string, string> = {}
   for (const [k, v] of form.entries()) {
     if (k.startsWith('ev:') && typeof v === 'string' && v.trim()) evidence[k.slice(3).slice(0, 200)] = v.trim().slice(0, 500)
   }
   const { error } = await supabase.from('pif_dossiers').update({ claim_text: orNull(str(form, 'claim_text', 500)), claim_evidence: evidence }).eq('id', id)
-  if (error) await done(id, 'err', `Không lưu được: ${error.message}`, '#loi-quang-cao')
-  await done(id, 'ok', 'Đã lưu lời quảng cáo và căn cứ.', '#loi-quang-cao')
+  if (error) await done(id, 'err', `Không lưu được: ${error.message}`, hash)
+  await done(id, 'ok', 'Đã lưu lời quảng cáo và căn cứ.', hash)
 }
 
 /** Thẻ II: nơi mua và số lô */
@@ -102,7 +122,7 @@ const MATERIAL_FILES = { coa: 'coa_path', sds: 'sds_path', ifra: 'ifra_path', sp
 export async function uploadFile(form: FormData) {
   const id = dossierId(form)
   const target = str(form, 'target', 120)
-  const hash = target.startsWith('mat:') ? '#the-2' : target === 'gmp' ? '#the-1' : '#the-4'
+  const hash = backHash(form, target.startsWith('mat:') ? '#the-2' : target === 'gmp' ? '#the-1' : '#the-4')
   const { supabase, uid } = await auth(`/my/pif/${id}`)
   const file = form.get('file')
   if (!(file instanceof File) || file.size === 0) await done(id, 'err', 'Chọn một tệp để tải lên.', hash)
@@ -149,16 +169,18 @@ export async function uploadFile(form: FormData) {
 /** Thẻ IV: người đánh giá an toàn và ngày ký */
 export async function saveAssessor(form: FormData) {
   const id = dossierId(form)
+  const hash = backHash(form, '#the-4')
   const { supabase } = await auth(`/my/pif/${id}`)
   const signed = isoDate(str(form, 'safety_signed_on', 10))
   const { error } = await supabase.from('pif_dossiers').update({ assessor_name: orNull(str(form, 'assessor_name', 200)), safety_signed_on: signed }).eq('id', id)
-  if (error) await done(id, 'err', `Không lưu được: ${error.message}`, '#the-4')
-  await done(id, 'ok', 'Đã lưu người đánh giá an toàn.', '#the-4')
+  if (error) await done(id, 'err', `Không lưu được: ${error.message}`, hash)
+  await done(id, 'ok', 'Đã lưu người đánh giá an toàn.', hash)
 }
 
 /** Thẻ III: thêm phiếu kiểm nghiệm */
 export async function addTest(form: FormData) {
   const id = dossierId(form)
+  const hash = backHash(form, '#the-3')
   const { supabase, uid } = await auth(`/my/pif/${id}`)
   const kind = str(form, 'kind', 20) as TestKind
   if (!['micro', 'heavy_metal', 'ph', 'stability', 'challenge'].includes(kind)) redirect(`/my/pif/${id}`)
@@ -181,22 +203,22 @@ export async function addTest(form: FormData) {
   let reportPath: string | null = null
   const file = form.get('file')
   if (file instanceof File && file.size > 0) {
-    if (file.size > PIF_MAX_BYTES) await done(id, 'err', 'Tệp tối đa 10 MB.', '#the-3')
+    if (file.size > PIF_MAX_BYTES) await done(id, 'err', 'Tệp tối đa 10 MB.', hash)
     const bytes = new Uint8Array(await file.arrayBuffer())
     const ext = sniffDoc(bytes)
-    if (!ext) await done(id, 'err', 'Chỉ nhận PDF, JPEG hoặc PNG.', '#the-3')
+    if (!ext) await done(id, 'err', 'Chỉ nhận PDF, JPEG hoặc PNG.', hash)
     reportPath = `${uid}/${id}/test-${kind}-${randomUUID().slice(0, 8)}.${ext}`
     const { error: upErr } = await supabase.storage.from(PIF_BUCKET).upload(reportPath, bytes, { contentType: PIF_MIME[ext!], upsert: false })
-    if (upErr) await done(id, 'err', `Không tải được tệp: ${upErr.message}`, '#the-3')
+    if (upErr) await done(id, 'err', `Không tải được tệp: ${upErr.message}`, hash)
   }
   const { error } = await supabase.from('pif_tests').insert({
     dossier_id: id, kind, lab_name: orNull(str(form, 'lab_name', 200)), tested_on: isoDate(str(form, 'tested_on', 10)), report_path: reportPath, results,
   })
   if (error) {
     if (reportPath) await supabase.storage.from(PIF_BUCKET).remove([reportPath])
-    await done(id, 'err', `Không lưu được: ${error.message}`, '#the-3')
+    await done(id, 'err', `Không lưu được: ${error.message}`, hash)
   }
-  await done(id, 'ok', 'Đã thêm phiếu kiểm nghiệm.', '#the-3')
+  await done(id, 'ok', 'Đã thêm phiếu kiểm nghiệm.', hash)
 }
 
 export async function deleteTest(form: FormData) {

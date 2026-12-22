@@ -1,8 +1,12 @@
+import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { PART_VI, STATUS_VI, progress, type Rule, type Status } from '@/lib/pif'
 
 const CLS: Record<Status, string> = { ok: 'pass', missing: 'warn', fail: 'fail' }
 const GLYPH: Record<Status, string> = { ok: '✓', missing: '○', fail: '✕' }
+
+const ORDER: Status[] = ['fail', 'missing', 'ok']
+const sortRules = (rules: Rule[]) => [...rules].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || a.no - b.no)
 
 /** Thanh tiến độ theo bốn phần PIF */
 export function PifProgress({ rules }: { rules: Rule[] }) {
@@ -11,35 +15,61 @@ export function PifProgress({ rules }: { rules: Rule[] }) {
     <div className="pif-progress" aria-label={`Đạt ${p.ok} trên ${p.total} mục`}>
       <p className="m-0"><strong>{p.ok}/{p.total}</strong> mục đạt{p.ready ? ' · sẵn sàng' : ''}</p>
       <ol>
-        {p.parts.map((x) => (
-          <li key={x.part} className={x.fail ? 'fail' : x.ok === x.total ? 'done' : ''}>
-            <span className="pif-part">Phần {x.part}</span>
-            <span className="small">{PART_VI[x.part]}</span>
-            <span className="pif-bar" aria-hidden><span style={{ width: `${x.total ? (x.ok / x.total) * 100 : 0}%` }} /></span>
-            <span className="small mono">{x.ok}/{x.total}</span>
-          </li>
-        ))}
+        {p.parts.map((x) => {
+          const first = sortRules(rules).find((r) => r.part === x.part && r.status !== 'ok')
+          const body = (
+            <>
+              <span className="pif-part">Phần {x.part}</span>
+              <span className="small">{PART_VI[x.part]}</span>
+              <span className="pif-bar" aria-hidden><span style={{ width: `${x.total ? (x.ok / x.total) * 100 : 0}%` }} /></span>
+              <span className="small mono">{x.ok}/{x.total}{first && <span className="pif-todo"> · xem mục còn thiếu</span>}</span>
+            </>
+          )
+          return (
+            <li key={x.part} className={x.fail ? 'fail' : x.ok === x.total ? 'done' : ''}>
+              {first ? <a href={`#muc-${first.no}`}>{body}</a> : body}
+            </li>
+          )
+        })}
       </ol>
     </div>
   )
 }
 
-/** Danh mục kiểm tra mức sẵn sàng: không đạt trước, rồi thiếu, rồi đạt */
-export function PifChecklist({ rules }: { rules: Rule[] }) {
-  const order: Status[] = ['fail', 'missing', 'ok']
-  const sorted = [...rules].sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status) || a.no - b.no)
+/**
+ * Danh mục kiểm tra mức sẵn sàng: không đạt trước, rồi thiếu, rồi đạt.
+ * panel: bảng bổ sung của từng mục chưa đạt, bấm cả dòng để mở. action: nút dưới dòng khi chưa có hồ sơ để điền.
+ */
+export function PifChecklist({ rules, panel, action }: { rules: Rule[]; panel?: (r: Rule) => ReactNode; action?: (r: Rule) => ReactNode }) {
   return (
     <ul className="pif-rules">
-      {sorted.map((r) => (
-        <li key={r.no} className={`pif-rule ${CLS[r.status]}`}>
-          <span className={`verdict ${CLS[r.status]}`}><span aria-hidden>{GLYPH[r.status]}</span> {STATUS_VI[r.status]}</span>
-          <div>
+      {sortRules(rules).map((r) => {
+        const open = r.status !== 'ok'
+        const badge = <span className={`verdict ${CLS[r.status]}`}><span aria-hidden>{GLYPH[r.status]}</span> {STATUS_VI[r.status]}</span>
+        const text = (
+          <>
             <strong>{r.title}</strong> <span className="muted small">· Phần {r.part}</span>
-            <div className="small">{r.detail}</div>
-            {r.fix && <Link className="small" href={r.fix.href}>{r.fix.label} →</Link>}
-          </div>
-        </li>
-      ))}
+            <span className="small block">{r.detail}</span>
+          </>
+        )
+        return open && panel ? (
+          <li key={r.no} id={`muc-${r.no}`} className={`pif-rule-box ${CLS[r.status]}`}>
+            <details>
+              <summary className="pif-rule">{badge}<span>{text}</span><span className="pif-add">{r.status === 'fail' ? 'Sửa' : 'Bổ sung'}</span></summary>
+              <div className="pif-panel stack">{panel(r)}</div>
+            </details>
+          </li>
+        ) : (
+          <li key={r.no} id={open ? `muc-${r.no}` : undefined} className={`pif-rule ${CLS[r.status]}`}>
+            {badge}
+            <div>
+              {text}
+              {r.fix && <Link className="small" href={r.fix.href}>{r.fix.label} →</Link>}
+            </div>
+            {open && action?.(r)}
+          </li>
+        )
+      })}
     </ul>
   )
 }
