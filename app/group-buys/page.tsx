@@ -132,6 +132,7 @@ export default async function GroupBuysPage({ searchParams }: { searchParams: Pr
                 return (
                   <li key={g.id} className="card offer-card gb-card">
                     <div className="offer-top">
+                      <Icon name="groups" className="tile-icon" />
                       <span className={`chip${GB_STATUS_TONE[g.status] ?? ''}`}>{GB_STATUS[g.status]}</span>
                       <span className="small muted">{provName.get(g.province)}{g.area ? ` · ${g.area}` : ''}</span>
                     </div>

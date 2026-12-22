@@ -531,7 +531,7 @@ a.chip:hover { border-color: var(--accent); }
 .tool-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
 .tool-list a { display: flex; align-items: center; gap: 0.55rem; padding: 0.5rem 0.6rem; border-radius: var(--radius-sm); color: var(--ink); text-decoration: none; }
 .tool-list a:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); color: var(--accent); }
-.tool-list .icon { color: var(--accent); }
+.tool-list .icon { color: var(--accent); flex: none; }
 .btn.block { display: flex; justify-content: center; width: 100%; margin-top: 0.6rem; }
 .topic-list { list-style: none; margin: 0; padding: 0; display: grid; }
 .topic-list li { display: grid; gap: 0.1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
@@ -826,6 +826,12 @@ label.field input, label.field textarea { font-weight: 400; background: var(--su
 .shortcut { display: flex; gap: 0.75rem; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 0.9rem 1rem; text-decoration: none; color: var(--ink); transition: border-color var(--ease-state), background-color var(--ease-state); }
 .shortcut:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 4%, var(--card)); }
 .shortcut > .icon { font-size: 26px; color: var(--accent); width: 44px; height: 44px; flex: none; border-radius: 12px; background: color-mix(in srgb, var(--accent) 10%, var(--card)); display: inline-flex; align-items: center; justify-content: center; }
+/* Biểu tượng minh hoạ ở đầu mỗi ô */
+.icon.tile-icon { font-size: 22px; color: var(--accent); width: 38px; height: 38px; flex: none; border-radius: 10px; background: color-mix(in srgb, var(--accent) 10%, var(--card)); display: inline-flex; align-items: center; justify-content: center; }
+.icon.row-icon { font-size: 18px; color: var(--accent); vertical-align: -4px; margin-right: 0.35rem; }
+.tile-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.tile-head > .tile-icon + div { flex: 1; min-width: 0; }
+.post-card .chip .icon { font-size: 15px; vertical-align: -3px; }
 .shortcut > span { display: grid; gap: 0.1rem; }
 .avatar.big { width: 48px; height: 48px; font-size: 1.05rem; }
 .profile-hero { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.25rem; align-items: start; padding-bottom: 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
@@ -2048,7 +2054,8 @@ a.flow-step:hover { border-color: var(--accent); }
 .plan-table td.feat a { font-weight: 600; }
 /* Trang Của tôi: lối tắt theo nhóm */
 .my-links { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0.6rem; }
-.my-links a { display: grid; gap: 0.1rem; align-content: start; height: 100%; padding: 0.8rem 1rem; color: var(--ink); text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.my-links a { display: flex; gap: 0.75rem; align-items: center; height: 100%; padding: 0.8rem 1rem; color: var(--ink); text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.my-links a > span:last-child { display: grid; gap: 0.1rem; min-width: 0; }
 .my-links a:hover { border-color: var(--accent); }
 #gioi-thieu form { max-width: 40rem; }
 .my-warnings > summary { cursor: pointer; font-weight: 600; padding: 0.5rem 0; }
@@ -2181,7 +2188,7 @@ a.flow-step:hover { border-color: var(--accent); }
 .exclusive-form:has(input[name="request_type"][value="product"]:checked) .only-product { display: flex; }
 
 /* Xếp hạng gọn trong thư viện mở */
-.rank-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0.8rem; margin: 0 0 1rem; }
+.rank-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0.8rem; margin: 0 0 1rem; }
 .rank-mini-card { padding: 0.8rem 1rem; margin: 0; }
 .rank-mini-head { display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.45rem; }
 .rank-mini-head .icon { color: var(--coral, #D24627); font-size: 20px; }
@@ -2443,6 +2450,9 @@ details[open] > summary > .pif-add::after { content: ' ▴'; }
 
 /* Mẫu hồ sơ công thức */
 .template-card { display: grid; gap: 0.5rem; color: var(--ink); text-decoration: none; }
+.template-card:has(> .tile-icon) { grid-template-columns: auto minmax(0, 1fr); column-gap: 0.75rem; }
+.template-card > .tile-icon { grid-row: 1 / span 3; }
+.template-card > .tile-icon ~ * { grid-column: 2; }
 .template-card:hover { border-color: var(--accent); }
 .template-actions { margin-top: 0.75rem; gap: 0.5rem; }
 .template-doc .analyze-h3 { margin-top: 1.4rem; }
@@ -2458,7 +2468,7 @@ details[open] > summary > .pif-add::after { content: ' ▴'; }
 @media print { .print-only { display: block; } .template-doc { border: 0; padding: 0; } }
 @media (max-width: 640px) { .template-two, .template-tools { grid-template-columns: 1fr; columns: 1; } }
 .template-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 0.75rem; margin-bottom: 1.5rem; }
-.template-cats .template-card { margin: 0; align-content: start; gap: 0.25rem; }
+.template-cats .template-card { margin: 0; align-content: start; gap: 0.25rem 0.75rem; }
 .template-cats :is(h2, h3) { margin: 0; font-size: 1.1rem; }
 .template-section { margin-bottom: 1.5rem; }
 #cong-thuc-pro { scroll-margin-top: 90px; margin-top: 1.5rem; }
@@ -2566,15 +2576,28 @@ form.editor button.chip.active { background: var(--accent); border-color: var(--
 .compare-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
 .compare-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 16rem)); gap: 0.75rem; }
 .cand-list, .cost-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
-.cand-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
-.cand { display: grid; gap: 0.6rem; align-content: start; grid-template-rows: auto auto 1fr auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem 0.9rem; }
+.cand-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.4rem), 1fr)); gap: 0.45rem; }
+.cand { display: grid; gap: 0.35rem; align-content: start; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 0.45rem 0.5rem; min-width: 0; }
 .cand.current { border-style: dashed; }
-.cand .btn { justify-self: start; }
-.cand .chips { margin: 0; align-content: start; }
-.cand-name { display: grid; overflow-wrap: anywhere; }
-.cand-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 0.75rem; margin: 0; }
-.cand-facts dt { font-size: 0.75rem; color: var(--muted); }
-.cand-facts dd { margin: 0; font-size: 0.9rem; }
+.cand .chips { margin: 0; gap: 0.25rem; }
+.cand .chips:empty { display: none; }
+.cand .chip, .cand .verdict { font-size: 0.7rem; padding: 0.05rem 0.4rem; }
+.cand .verdict { border-radius: var(--radius-sm); }
+.cand .chip .icon { font-size: 14px; vertical-align: -2px; }
+.cand-top { display: flex; gap: 0.3rem; justify-content: space-between; align-items: flex-start; }
+.cand-name { display: grid; min-width: 0; font-size: 0.82rem; line-height: 1.25; overflow-wrap: anywhere; }
+.cand:not(.current) .cand-name strong { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.cand-name .mono { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.68rem; }
+.cand-add { flex: none; padding: 0; width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--accent); color: var(--accent-ink); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.cand-add .icon { font-size: 20px; }
+.cand-add:hover { opacity: 0.88; }
+.cand-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.15rem 0.3rem; margin: 0; }
+.cand-facts dt { font-size: 0.68rem; line-height: 1.2; color: var(--muted); }
+.cand-facts dd { margin: 0; font-size: 0.75rem; line-height: 1.3; }
+.cand-none { color: var(--muted); }
+.cand-none .icon { font-size: 16px; vertical-align: -3px; }
+.compare-head strong { display: inline-flex; align-items: center; gap: 0.5rem; }
+@media (max-width: 480px) { .cand-list { grid-template-columns: 1fr 1fr; } .compare-panel { padding: 0.7rem; } }
 .buy-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
 .buy-mode { font: inherit; text-align: left; display: grid; gap: 0.15rem; padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--ink); cursor: pointer; }
 .buy-mode.active { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }

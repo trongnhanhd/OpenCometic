@@ -8,6 +8,7 @@ import { ING_FUNCTION, ING_PHASE, avg, doseRange, fnLabel, type ReviewStats } fr
 import { togglePantryItem } from '@/app/my/pantry/actions'
 import Flash from '@/components/Flash'
 import { TRAY_MAX, draftFromTray, labParam, parseTray, toggleTray, trayString } from '@/lib/tray'
+import { functionIcon } from '@/lib/tile-icons'
 
 export const dynamic = 'force-dynamic'
 export const metadata = {
@@ -209,7 +210,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
                   return (
                     <tr key={i.id} id={`r-${i.id}`} className={inTray ? 'in-tray' : undefined}>
                       <td>
-                        <Link className="row-title" href={detailHref(i.id)}>{i.name_vi}</Link>
+                        <Icon name={functionIcon(i.functions[0])} className="row-icon" /><Link className="row-title" href={detailHref(i.id)}>{i.name_vi}</Link>
                         {isBanned(i) && <span className="chip danger ml-xs">Không dùng</span>}
                         {sourced.has(i.id) && <span className="chip ml-xs">Nguồn riêng</span>}
                         {s?.review_count ? <span className="row-rating mono">★ {avg(s.avg_stars)}</span> : null}

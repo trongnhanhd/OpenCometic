@@ -3,13 +3,13 @@ import Icon, { type IconName } from '@/components/Icon'
 import type { SkinProfile } from '@/components/SkinProfileFields'
 import { CATEGORY, CONCERN, CONCERN_SHORT, PREFERENCE, PREFERENCE_SHORT, SENSITIVITY, SKIN_TYPE } from '@/lib/labels'
 import { createRequest } from '@/app/exclusive/actions'
+import { categoryIcon } from '@/lib/tile-icons'
 
 const TIERS: { key: string; icon: IconName; title: string; line: string; delivery: string }[] = [
   { key: 'recipe', icon: 'science', title: 'Công thức', line: 'Tỷ lệ, quy trình, ghi chú thiết kế', delivery: 'Nhận trên trang' },
   { key: 'kit', icon: 'inventory_2', title: 'Công thức + nguyên liệu', line: 'Thêm bộ nguyên liệu cân sẵn một mẻ', delivery: 'Giao tận nhà' },
   { key: 'product', icon: 'spa', title: 'Sản phẩm làm sẵn', line: 'Đóng hũ, nhãn thành phần và hạn dùng', delivery: 'Giao tận nhà' },
 ]
-const CAT_ICON: Record<string, IconName> = { face_care: 'face', skin_care: 'water_drop', body_care: 'spa', lip_care: 'sentiment_satisfied', hair_care: 'content_cut', other: 'science' }
 const FORMS = ['Serum', 'Kem dưỡng', 'Toner', 'Sữa rửa mặt', 'Dầu dưỡng', 'Mặt nạ', 'Son dưỡng', 'Bơ dưỡng thể', 'Dầu gội']
 const GOALS = ['Cấp ẩm', 'Làm dịu', 'Giảm mụn', 'Kiểm soát dầu', 'Sáng da, mờ thâm', 'Chống lão hoá', 'Phục hồi da', 'Chống nắng hỗ trợ']
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
@@ -51,7 +51,7 @@ export default function DesignForm({ skins, skin }: { skins: SkinProfile[]; skin
           {Object.entries(CATEGORY).map(([k, v]) => (
             <label key={k} className="tile-opt small-tile">
               <input type="radio" name="category" value={k} defaultChecked={k === 'face_care'} required />
-              <span className="tile-body"><Icon name={CAT_ICON[k] ?? 'science'} /><span>{cap(v.replace('Chăm sóc ', ''))}</span></span>
+              <span className="tile-body"><Icon name={categoryIcon(k)} /><span>{cap(v.replace('Chăm sóc ', ''))}</span></span>
             </label>
           ))}
         </div>

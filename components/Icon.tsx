@@ -6,6 +6,9 @@ export const ICON_NAMES = [
   'verified', 'warning', 'history', 'handyman', 'shopping_cart', 'check_circle', 'lock',
   'water_drop', 'design_services', 'local_shipping', 'sentiment_satisfied', 'content_cut', 'close',
   'mail', 'workspace_premium', 'devices', 'download', 'delete_forever', 'manage_accounts', 'playlist_add',
+  'bolt', 'layers', 'blender', 'join_inner', 'shield', 'add_moderator', 'bubble_chart', 'eco', 'grain', 'balance', 'opacity', 'health_and_safety',
+  'air', 'brush', 'hexagon', 'nutrition', 'palette', 'dynamic_feed', 'assignment', 'help', 'add', 'menu_book', 'visibility', 'soap', 'newspaper',
+  'local_florist', 'self_care',
 ] as const
 export type IconName = (typeof ICON_NAMES)[number]
 

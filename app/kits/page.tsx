@@ -79,6 +79,7 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
             {kits.map((k) => (
               <li key={k.id} className="card offer-card">
                 <div className="offer-top">
+                  <Icon name="inventory_2" className="tile-icon" />
                   {k.recipe?.visibility === 'premium' && <span className="badge premium">Pro</span>}
                   <span className="small muted">{provName.get(k.province)}{k.ships_nationwide ? ' · gửi toàn quốc' : ''}</span>
                 </div>

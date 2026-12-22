@@ -130,6 +130,7 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
         return (
           <section key={m.id} id={`me-${m.id}`} className="card batch-card">
             <h3 className="m-0 row wrap-row">
+              <Icon name="menu_book" className="tile-icon" />
               <Link href={`/my/batches/${m.id}`}>{m.recipe ? m.recipe.title_vi : m.recipe_id}</Link>
               {plans.has(m.id) && <span className="chip mint"><Icon name="science" /> Thử nhanh</span>}
             </h3>

@@ -3,6 +3,7 @@ import Icon from '@/components/Icon'
 import { TEMPLATE_CATEGORIES } from '@/lib/formula-templates'
 import { PRO_TEMPLATES, TEMPLATE_CATEGORY_KEYS, proTemplatesHref, searchTemplates, templateCategory } from '@/lib/template-list'
 import TemplateList from './TemplateList'
+import { TEMPLATE_ICON } from '@/lib/tile-icons'
 
 /** Công thức ý tưởng dành cho gói Pro: chọn loại sản phẩm hoặc tìm, rồi mới hiện danh sách */
 export default function ProTemplates({ q = '', loai }: { q?: string; loai?: string }) {
@@ -28,6 +29,7 @@ export default function ProTemplates({ q = '', loai }: { q?: string; loai?: stri
         <div className="template-cats">
           {groups.map(({ c, list }) => (
             <Link key={c} href={proTemplatesHref({ loai: c })} className="card template-card">
+              <Icon name={TEMPLATE_ICON[c]} className="tile-icon" />
               <h3>{TEMPLATE_CATEGORIES[c].label}</h3>
               <span className="small muted">{TEMPLATE_CATEGORIES[c].hint}</span>
               <span className="small">{list.length} công thức</span>

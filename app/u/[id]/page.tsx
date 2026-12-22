@@ -10,6 +10,7 @@ import { toggleFollow } from '@/app/collections/actions'
 import TrustBadge from '@/components/TrustBadge'
 import { FEEDBACK_KIND, FEEDBACK_SELECT, feedbackLink, type Feedback, type Trust } from '@/lib/trust'
 import { hideFeedback } from '@/app/sharing/feedback-actions'
+import { categoryIcon } from '@/lib/tile-icons'
 
 export const dynamic = 'force-dynamic'
 
@@ -165,7 +166,7 @@ export default async function UserPage({ params }: { params: Promise<Params> }) 
         <div className="tile-grid">
           {recipeList.map((x) => (
             <Link key={x.id} className="shortcut" href={`/recipes/${x.slug}`}>
-              <Icon name="science" />
+              <Icon name={categoryIcon(x.category)} />
               <span><strong>{x.title_vi}</strong><span className="small muted">{label(CATEGORY, x.category)}</span></span>
             </Link>
           ))}

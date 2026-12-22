@@ -117,6 +117,7 @@ export default async function WantedPage({ searchParams }: { searchParams: Promi
             {list.map((w) => (
               <li key={w.id} className="card offer-card">
                 <div className="offer-top">
+                  <Icon name="search" className="tile-icon" />
                   <span className="chip kind-wanted">Cần</span>
                   {inPantry.has(w.ingredient_id) && <span className="chip mint">Tủ bạn có</span>}
                   <span className="small muted">{provName.get(w.province)}{w.area ? ` · ${w.area}` : ''}</span>

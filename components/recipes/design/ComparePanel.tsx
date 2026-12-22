@@ -4,10 +4,11 @@ import { useState } from 'react'
 import Icon from '@/components/Icon'
 import { ING_FUNCTION, doseRange, fnLabel } from '@/lib/ingredients'
 import { formatVnd } from '@/lib/labels'
+import { functionIcon } from '@/lib/tile-icons'
 import type { Candidate, DesignIng, LegalHit, SortBy } from '@/lib/design'
 
 export type Target = { fn: string; /** dòng đang muốn thay */ row?: { pi: number; ii: number; ing: DesignIng; pct: number; skin: number | null; price: number | null } }
-const PAGE = 6
+const PAGE = 20
 const vn = (n: number) => String(Math.round(n * 1000) / 1000).replace('.', ',')
 
 export function LegalChip({ state, hits, cap }: { state: Candidate['legal']; hits: LegalHit[]; cap: number | null }) {
@@ -20,13 +21,16 @@ export function LegalChip({ state, hits, cap }: { state: Candidate['legal']; hit
       : <span className="verdict pass">Pháp lý: tối đa {vn(cap!)}%</span>
 }
 
+/** Dữ liệu chưa có: chỉ để biểu tượng, đọc máy và rê chuột vẫn biết là gì */
+const Missing = ({ what }: { what: string }) => <span className="cand-none" title={what}><Icon name="help" label={what} /></span>
+
 function Facts({ ing, pct, skin, price }: { ing: DesignIng; pct: number; skin: number | null; price: number | null }) {
   return (
     <dl className="cand-facts">
-      <div><dt>Tỷ lệ</dt><dd className="mono">{vn(pct)}%</dd></div>
-      <div><dt>Thường dùng</dt><dd className="mono">{doseRange(ing.min, ing.max)}</dd></div>
-      <div><dt>Hợp da</dt><dd className="mono">{skin === null ? '–' : `${skin}/100`}</dd></div>
-      <div><dt>Giá trong 100 g</dt><dd className="mono">{price === null ? 'Chưa có' : formatVnd(Math.round(price * pct))}</dd></div>
+      <div title="Tỷ lệ gợi ý"><dt>Tỷ lệ</dt><dd className="mono">{vn(pct)}%</dd></div>
+      <div title="Khoảng thường dùng"><dt>Thường</dt><dd className="mono">{doseRange(ing.min, ing.max) || <Missing what="Chưa có khoảng thường dùng" />}</dd></div>
+      <div title="Độ hợp da trên thang 100"><dt>Hợp da</dt><dd className="mono">{skin === null ? <Missing what="Chưa có điểm hợp da" /> : skin}</dd></div>
+      <div title="Giá phần nguyên liệu này trong 100 g thành phẩm"><dt>Giá/100 g</dt><dd className="mono">{price === null ? <Missing what="Chưa có giá" /> : formatVnd(Math.round(price * pct))}</dd></div>
     </dl>
   )
 }
@@ -52,7 +56,7 @@ export default function ComparePanel({ target, onTarget, find, conflict, ready, 
   return (
     <section className="compare-panel wide" id="so-sanh" aria-label="So sánh nguyên liệu cùng chức năng">
       <div className="compare-head">
-        <strong>{row ? `Thay ${row.ing.name}` : 'So sánh nguyên liệu cùng chức năng'}</strong>
+        <strong><Icon name={functionIcon(target.fn)} className="tile-icon" /> {row ? `Thay ${row.ing.name}` : 'So sánh nguyên liệu cùng chức năng'}</strong>
         <button type="button" className="icon-btn" aria-label="Đóng so sánh" onClick={onClose}><Icon name="close" /></button>
       </div>
       <div className="compare-tools">
@@ -84,15 +88,17 @@ export default function ComparePanel({ target, onTarget, find, conflict, ready, 
           const warn = conflict(c, target)
           return (
             <li key={c.ing.id} className="cand">
-              <div className="cand-name"><strong>{c.ing.name}</strong><span className="muted tiny mono">{c.ing.inci}</span></div>
+              <div className="cand-top" title={`${c.ing.name} (${c.ing.inci})`}>
+                <div className="cand-name"><strong>{c.ing.name}</strong><span className="muted tiny mono">{c.ing.inci}</span></div>
+                <button type="button" className="cand-add" onClick={() => onPick(c, target)} title={row ? 'Thay' : 'Thêm'} aria-label={`${row ? 'Thay bằng' : 'Thêm'} ${c.ing.name}`}><Icon name={row ? 'compare_arrows' : 'add'} /></button>
+              </div>
               <Facts ing={c.ing} pct={c.pct} skin={c.skin} price={c.price} />
               <div className="chips">
                 <LegalChip state={c.legal} hits={c.hits} cap={c.cap} />
-                {c.owned && <span className="chip">Có trong tủ của bạn</span>}
+                {c.owned && <span className="chip mint" title="Có trong tủ của bạn"><Icon name="inventory_2" label="Có trong tủ của bạn" /></span>}
                 {row && row.ing.phase !== c.ing.phase && <span className="verdict warn">Khác pha, cần chia lại pha</span>}
                 {warn && <span className="verdict fail">{warn}</span>}
               </div>
-              <button type="button" className="btn small pill" onClick={() => onPick(c, target)} aria-label={`${row ? 'Thay bằng' : 'Thêm'} ${c.ing.name}`}>{row ? 'Thay' : 'Thêm'}</button>
             </li>
           )
         })}

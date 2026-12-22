@@ -6,6 +6,7 @@ import { redirect } from 'next/navigation'
 import TemplateList from '@/components/recipes/TemplateList'
 import { TEMPLATE_CATEGORIES, type FormulaTemplate, type TemplateCategory } from '@/lib/formula-templates'
 import { OPEN_TEMPLATES, PRO_TEMPLATES, TEMPLATE_CATEGORY_KEYS as cats, proTemplatesHref, searchTemplates, templateCategory } from '@/lib/template-list'
+import { TEMPLATE_ICON } from '@/lib/tile-icons'
 
 export const metadata: Metadata = {
   title: 'Mẫu công thức',
@@ -92,6 +93,7 @@ export default async function TemplatesPage({ searchParams }: { searchParams: Pr
         <div className="template-cats">
           {shown.map((c) => (
             <Link key={c} id={c} href={`/mau-cong-thuc?loai=${c}`} className="card template-card">
+              <Icon name={TEMPLATE_ICON[c]} className="tile-icon" />
               <h2>{TEMPLATE_CATEGORIES[c].label}</h2>
               <span className="small muted">{TEMPLATE_CATEGORIES[c].hint}</span>
               <span className="small">{countIn(c)} mẫu{proIn(c) > 0 && ` · ${proIn(c)} công thức Pro`}</span>
