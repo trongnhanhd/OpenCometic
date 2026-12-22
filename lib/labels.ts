@@ -86,6 +86,23 @@ export const CONCERN: Record<string, string> = {
   scalp_dandruff: 'Gàu, ngứa da đầu',
   other: 'Khác (ghi ở mục mong muốn)',
 }
+/** Nhãn ngắn cho ô chọn vấn đề da, để các ô đều nhau và xếp ít dòng. Phần tóm tắt dùng CONCERN. */
+export const CONCERN_SHORT: Record<string, string> = {
+  acne: 'Mụn',
+  blackheads: 'Mụn ẩn, đầu đen',
+  oiliness: 'Da dầu, bóng',
+  dark_spots: 'Thâm, nám, sạm',
+  sun_damage: 'Tổn thương nắng',
+  aging: 'Lão hoá, nhăn',
+  dehydration: 'Thiếu nước, khô',
+  redness: 'Đỏ, dễ kích ứng',
+  pores: 'Lỗ chân lông to',
+  dullness: 'Da xỉn màu',
+  uneven_texture: 'Sần, không đều',
+  eczema_prone: 'Chàm, viêm da',
+  scalp_dandruff: 'Gàu, ngứa đầu',
+  other: 'Khác',
+}
 export const AGE_GROUP: Record<string, string> = {
   under_18: 'Dưới 18 tuổi', '18_29': '18–29 tuổi', '30_44': '30–44 tuổi', '45_59': '45–59 tuổi', '60_plus': 'Từ 60 tuổi',
 }
@@ -107,6 +124,15 @@ export const PREFERENCE: Record<string, string> = {
   no_nut_oils: 'Không dầu từ hạt (dị ứng hạt)',
   light_texture: 'Kết cấu mỏng nhẹ',
   rich_texture: 'Kết cấu đặc, giàu dưỡng',
+}
+/** Nhãn ngắn cho ô chọn ưu tiên. Phần tóm tắt dùng PREFERENCE. */
+export const PREFERENCE_SHORT: Record<string, string> = {
+  vegan: 'Thuần chay',
+  fragrance_free: 'Không hương liệu',
+  essential_oil_free: 'Không tinh dầu',
+  no_nut_oils: 'Không dầu hạt',
+  light_texture: 'Mỏng nhẹ',
+  rich_texture: 'Đặc, giàu dưỡng',
 }
 export const formatVnd = (n: number | null | undefined) => (n == null ? '' : n.toLocaleString('vi-VN') + ' đ')
 

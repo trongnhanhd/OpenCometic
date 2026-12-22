@@ -199,7 +199,7 @@ form.editor legend { font-weight: 600; padding: 0 0.3rem; }
 form.editor label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.9rem; }
 form.editor label.check { flex-direction: row; align-items: center; gap: 0.4rem; }
 form.editor .wide { grid-column: 1 / -1; }
-form.editor .checks { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+form.editor .checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); gap: 0.35rem 0.8rem; }
 form.editor .phase { border: 1px dashed var(--line); border-radius: 8px; padding: 0.6rem; }
 form.editor td input[type='checkbox'] { margin-top: 0.6rem; }
 .validation li.error-item { color: var(--danger); }
@@ -208,8 +208,6 @@ form.editor td input[type='checkbox'] { margin-top: 0.6rem; }
 .steps-flow { counter-reset: s; list-style: none; padding: 0; display: grid; gap: 0.5rem; }
 .steps-flow li { counter-increment: s; padding-left: 2rem; position: relative; }
 .steps-flow li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #6b21a8; color: #fff; font-size: 0.8rem; display: grid; place-items: center; }
-.checks { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
-.checks label { font-weight: normal; }
 dl.meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; }
 dl.meta dt { color: var(--muted, #666); }
 dl.meta dd { margin: 0; }
@@ -1176,6 +1174,8 @@ label.field select { font-weight: 400; background: var(--surface-lowest); }
 .skin-edit > summary::-webkit-details-marker { display: none; }
 .skin-edit[open] > summary { margin-bottom: 0.8rem; }
 .skin-form { display: grid; gap: 0.9rem; }
+.skin-form fieldset { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 0.7rem 1rem 1rem; }
+.skin-form .mb-xs { margin-top: 0; }
 .skin-new { padding: 1.4rem; }
 .skin-add-head { margin-top: 2rem; }
 .skin-page .rank-list .chip { flex: none; }
@@ -1185,15 +1185,26 @@ label.field select { font-weight: 400; background: var(--surface-lowest); }
 .prose .table-wrap table { border: 0; border-radius: 0; margin: 0; }
 .prose .card { box-shadow: none; }
 
-/* Chọn nhiều dạng chip (tủ nguyên liệu, chức năng) */
-.check-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-.check-chip { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
+/* Nhóm ô chọn: các cột rộng bằng nhau, ô cùng chiều cao, dấu chọn nằm ở góc nên chọn xong ô không đổi cỡ */
+.check-chips { --cell: 6.8rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--cell)), 1fr)); gap: 0.35rem; }
+.check-chips.roomy { --cell: 10rem; }
+.check-chips .span2 { grid-column: span 2; }
+.check-chips > .link-btn { justify-self: center; align-self: center; }
+.check-chip { position: relative; display: inline-flex; align-items: stretch; cursor: pointer; min-width: 0; }
 .check-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.check-chip span { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.35rem 0.85rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 0.88rem; transition: background-color var(--ease-state), border-color var(--ease-state); }
+.check-chip span { position: relative; flex: 1; display: inline-flex; align-items: center; justify-content: center; text-align: center; min-width: 0; min-height: 2rem; padding: 0.2rem 0.3rem; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 0.8rem; font-weight: 500; line-height: 1.2; transition: background-color var(--ease-state), border-color var(--ease-state); }
 .check-chip:hover span { border-color: var(--accent); }
-.check-chip input:checked + span { background: var(--mint-container); color: var(--on-mint); border-color: transparent; font-weight: 600; }
-.check-chip input:checked + span::before { content: '✓'; }
+.check-chip input:checked + span { background: var(--mint-container); color: var(--on-mint); border-color: var(--accent); font-weight: 600; }
+.check-chip input:checked + span::after { content: '✓'; position: absolute; top: -5px; right: -5px; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 10px; font-weight: 700; line-height: 15px; }
 .check-chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Các ô nhập ngắn đứng cạnh nhau */
+.field-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); gap: 0.7rem 0.9rem; align-items: end; }
+.field-grid.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.field-grid select { width: 100%; }
+.chips.even { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 6.3rem), 1fr)); gap: 0.35rem; }
+.chips.even.roomy { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
+form.editor .chips.even button.chip { text-align: center; border-radius: var(--radius-sm); padding: 0.35rem 0.4rem; }
+@media (max-width: 480px) { .check-chips { --cell: 5.4rem; grid-auto-rows: 1fr; } .check-chips.roomy { --cell: 7.5rem; } .chips.even, form.editor .checks, .field-grid:not(.two) { grid-template-columns: 1fr 1fr; } }
 .sticky-save { position: sticky; bottom: 1rem; z-index: 5; display: flex; justify-content: flex-end; }
 .sticky-save .btn { box-shadow: var(--shadow-pop, 0 8px 24px rgb(0 0 0 / 0.15)); }
 .small-pill { padding: 0.1rem 0.55rem; font-size: 0.75rem; margin-left: auto; }
@@ -1613,10 +1624,7 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .lab-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 .lab-more summary { cursor: pointer; color: var(--accent); }
 .lab-more > * + * { margin-top: 0.5rem; }
-.chip-picks { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.chip-picks .chip { cursor: pointer; display: inline-flex; gap: 0.3rem; align-items: center; }
-.chip-picks .chip.on { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
-.chip-picks input { margin: 0; accent-color: var(--accent); }
+.lab-more > label:not(.row) { display: block; }
 .tiny { font-size: 0.75rem; }
 .lab-rows { width: 100%; border-collapse: collapse; }
 .lab-rows th { text-align: left; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
@@ -1986,8 +1994,8 @@ a.flow-step:hover { border-color: var(--accent); }
 .match-pick form.row { gap: 0.6rem; align-items: center; flex-wrap: wrap; }
 .match-manual { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.6rem 1rem; margin-top: 0.6rem; }
 .match-manual label { display: flex; flex-direction: column; gap: 0.2rem; }
-.match-manual fieldset { grid-column: 1 / -1; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
-.match-manual fieldset label { flex-direction: row; align-items: center; gap: 0.3rem; }
+.match-manual fieldset { grid-column: 1 / -1; border: 1px solid var(--line); border-radius: 8px; padding: 0.4rem 0.7rem 0.7rem; min-width: 0; }
+.match-manual .check-chip { flex-direction: row; }
 .match-top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
 .match-stats { grid-template-columns: repeat(2, 1fr); margin: 0; }
 @media (max-width: 800px) { .match-top { grid-template-columns: 1fr; } }
@@ -2147,9 +2155,8 @@ a.flow-step:hover { border-color: var(--accent); }
 .small-tile .tile-body { justify-items: center; text-align: center; font-size: 0.88rem; font-weight: 600; padding: 0.6rem 0.4rem; }
 .tile-tag { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--accent); font-weight: 600; margin-top: 0.2rem; }
 .tile-tag .icon { font-size: 15px; }
-.check-chip.radio input:checked + span::before { content: '●'; font-size: 0.6em; }
 .check-chip.warn input:checked + span { background: var(--warn-bg); color: var(--warn); }
-.chip-input { border: 1px dashed var(--line); border-radius: 999px; padding: 0.3rem 0.8rem; font-size: 0.88rem; min-width: 12rem; background: var(--card); }
+.chip-input { border: 1px dashed var(--line); border-radius: var(--radius-sm); padding: 0.3rem 0.6rem; font-size: 0.82rem; min-width: 0; background: var(--card); }
 .seg-bar { display: flex; flex-wrap: wrap; border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); }
 .seg-bar label { flex: 1 1 0; min-width: 90px; position: relative; cursor: pointer; }
 .seg-bar label + label { border-left: 1px solid var(--line); }

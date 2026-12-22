@@ -36,7 +36,7 @@ export default function BriefStep({ s, set, toggle, setDesign }: {
         <p className="muted small wide m-0">Trang dùng các yêu cầu này để gợi ý và so sánh nguyên liệu. Bỏ trống nếu chưa rõ.</p>
         <div className="wide" id="ed-more">
           <span className="brief-label">Dùng cho loại da</span>
-          <div className="chips">
+          <div className="chips even">
             {Object.entries(SKIN).map(([k, v]) => (
               <button key={k} type="button" className={`chip${s.skin_types.includes(k) ? ' active' : ''}`} aria-pressed={s.skin_types.includes(k)} onClick={() => toggle('skin_types', k)}>{v}</button>
             ))}
@@ -44,7 +44,7 @@ export default function BriefStep({ s, set, toggle, setDesign }: {
         </div>
         <div className="wide" id="ed-law">
           <span className="brief-label">Đạt quy định của</span>
-          <div className="chips">
+          <div className="chips even">
             {REGIONS.map((g) => (
               <button key={g.code} type="button" className={`chip${s.target_regions.includes(g.code) ? ' active' : ''}`} aria-pressed={s.target_regions.includes(g.code)} onClick={() => toggle('target_regions', g.code)}>{g.name}</button>
             ))}
@@ -52,7 +52,7 @@ export default function BriefStep({ s, set, toggle, setDesign }: {
         </div>
         <div className="wide">
           <span className="brief-label">Tránh</span>
-          <div className="chips">
+          <div className="chips even roomy">
             {(Object.entries(AVOID) as [Avoid, string][]).map(([k, v]) => (
               <button key={k} type="button" className={`chip${avoid.includes(k) ? ' active' : ''}`} aria-pressed={avoid.includes(k)} onClick={() => flip(k)}>{v}</button>
             ))}

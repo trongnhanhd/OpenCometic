@@ -36,7 +36,7 @@ export default function KitForm({ action, provinces, ingredients, area, defaultB
           </div>
         </fieldset>
       )}
-      <div className="stack">
+      <div className="kit-checks">
         <label className="check-line small"><input type="checkbox" name="includes_equipment" defaultChecked={kit?.includes_equipment ?? false} /> <span>Kèm dụng cụ (cốc, que khuấy, giấy pH…)</span></label>
         <label className="check-line small"><input type="checkbox" name="includes_packaging" defaultChecked={kit?.includes_packaging ?? preset?.includes_packaging ?? false} /> <span>Kèm chai lọ đựng thành phẩm</span></label>
       </div>
@@ -56,9 +56,11 @@ export default function KitForm({ action, provinces, ingredients, area, defaultB
       </div>
       <fieldset>
         <legend className="small">Nhận thanh toán</legend>
-        {Object.entries(PAY_METHOD).map(([k, v]) => (
-          <label key={k} className="check-line small"><input type="checkbox" name="pay_methods" value={k} defaultChecked={kit ? kit.pay_methods.includes(k) : true} /> <span>{v}</span></label>
-        ))}
+        <div className="kit-checks">
+          {Object.entries(PAY_METHOD).map(([k, v]) => (
+            <label key={k} className="check-line small"><input type="checkbox" name="pay_methods" value={k} defaultChecked={kit ? kit.pay_methods.includes(k) : true} /> <span>{v}</span></label>
+          ))}
+        </div>
       </fieldset>
       <label className="field"><span>Mô tả</span><textarea name="description" rows={5} maxLength={2000} defaultValue={kit?.description ?? ''} placeholder="Nguồn nguyên liệu (hãng, số lô), cách đóng gói, hạn dùng, phí gửi, thời gian chuẩn bị…" /></label>
       {!kit && (

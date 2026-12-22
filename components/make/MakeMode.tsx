@@ -253,7 +253,7 @@ export default function MakeMode(props: {
                 <fieldset className="plain-fieldset make-stab">
                   <label className="small row"><input type="checkbox" name="stab" value="1" defaultChecked={props.containsWater} /> Chia mẻ để thử ổn định nhanh</label>
                   <p className="small muted m-0">Chia vài lọ nhỏ (15–30 g), mỗi lọ một điều kiện. Trang mẻ sẽ nhắc ngày kiểm tra và đưa kết luận.</p>
-                  <div className="check-chips">
+                  <div className="check-chips roomy">
                     {SAMPLE_CODES.map((c) => (
                       <label key={c} className="check-chip" title={SAMPLES[c].how}>
                         <input type="checkbox" name={`s_${c}`} defaultChecked={DEFAULT_CODES.includes(c)} /><span>{c} · {SAMPLES[c].name}</span>

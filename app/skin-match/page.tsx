@@ -5,7 +5,7 @@ import { loadLabData } from '@/lib/lab-load'
 import { GROUPS } from '@/lib/lab'
 import { TIER, matchIngredients, profileInsights, traitNeeds } from '@/lib/ingredient-match'
 import type { ProfileInput } from '@/lib/skin-research'
-import { CLIMATE_ZONE, CONCERN, PREFERENCE, SENSITIVITY, SKIN_TYPE, label } from '@/lib/labels'
+import { CLIMATE_ZONE, CONCERN, CONCERN_SHORT, PREFERENCE, PREFERENCE_SHORT, SENSITIVITY, SKIN_TYPE, label } from '@/lib/labels'
 import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
 import { FeedbackChart, MatchList, NeedsChart, type MatchRow } from '@/components/match/MatchViews'
 import { SIGNAL, loadFeedbackInsight, signalText } from '@/lib/feedback-insight'
@@ -87,11 +87,15 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
             <label>Loại da <select name="st" defaultValue={p.skin_type}>{Object.entries(SKIN_TYPE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
             <label>Độ nhạy <select name="sens" defaultValue={p.sensitivity}>{Object.entries(SENSITIVITY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
             <label>Khí hậu <select name="cz" defaultValue={p.climate_zone ?? ''}><option value="">Không rõ</option>{Object.entries(CLIMATE_ZONE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
-            <fieldset className="checks"><legend>Vấn đề da</legend>
-              {Object.entries(CONCERN).map(([k, v]) => <label key={k}><input type="checkbox" name="c" value={k} defaultChecked={p.concerns.includes(k)} /> {v}</label>)}
+            <fieldset><legend>Vấn đề da</legend>
+              <div className="check-chips">
+                {Object.entries(CONCERN_SHORT).map(([k, v]) => <label key={k} className="check-chip" title={CONCERN[k]}><input type="checkbox" name="c" value={k} defaultChecked={p.concerns.includes(k)} /><span>{v}</span></label>)}
+              </div>
             </fieldset>
-            <fieldset className="checks"><legend>Ưu tiên</legend>
-              {Object.entries(PREFERENCE).map(([k, v]) => <label key={k}><input type="checkbox" name="pref" value={k} defaultChecked={p.preferences.includes(k)} /> {v}</label>)}
+            <fieldset><legend>Ưu tiên</legend>
+              <div className="check-chips">
+                {Object.entries(PREFERENCE_SHORT).map(([k, v]) => <label key={k} className="check-chip" title={PREFERENCE[k]}><input type="checkbox" name="pref" value={k} defaultChecked={p.preferences.includes(k)} /><span>{v}</span></label>)}
+              </div>
             </fieldset>
             <button className="btn small" type="submit">Phân tích</button>
             {!user && <span className="muted"><Link href="/login?next=/my/skin">Đăng nhập</Link> để lưu hồ sơ da đầy đủ (dị ứng, tuổi, mang thai, nắng).</span>}

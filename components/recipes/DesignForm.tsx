@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Icon, { type IconName } from '@/components/Icon'
 import type { SkinProfile } from '@/components/SkinProfileFields'
-import { CATEGORY, CONCERN, PREFERENCE, SENSITIVITY, SKIN_TYPE } from '@/lib/labels'
+import { CATEGORY, CONCERN, CONCERN_SHORT, PREFERENCE, PREFERENCE_SHORT, SENSITIVITY, SKIN_TYPE } from '@/lib/labels'
 import { createRequest } from '@/app/exclusive/actions'
 
 const TIERS: { key: string; icon: IconName; title: string; line: string; delivery: string }[] = [
@@ -61,7 +61,7 @@ export default function DesignForm({ skins, skin }: { skins: SkinProfile[]; skin
             <label key={f} className="check-chip radio"><input type="radio" name="product_form" value={f} defaultChecked={i === 0} /><span>{f}</span></label>
           ))}
           <label className="check-chip radio"><input type="radio" name="product_form" value="other" /><span>Khác</span></label>
-          <input className="chip-input" name="product_form_other" maxLength={120} placeholder="Dạng khác, ví dụ: xịt khoáng" aria-label="Dạng sản phẩm khác" />
+          <input className="chip-input span2" name="product_form_other" maxLength={120} placeholder="Dạng khác, ví dụ: xịt khoáng" aria-label="Dạng sản phẩm khác" />
         </div>
         <p className="pick-label">Bạn muốn sản phẩm giúp gì?</p>
         <div className="check-chips">
@@ -108,16 +108,16 @@ export default function DesignForm({ skins, skin }: { skins: SkinProfile[]; skin
         </div>
         <p className="pick-label">Vấn đề da</p>
         <div className="check-chips">
-          {Object.entries(CONCERN).filter(([k]) => k !== 'other').map(([k, v]) => (
-            <label key={k} className="check-chip"><input type="checkbox" name="concerns" value={k} defaultChecked={skin?.concerns.includes(k)} /><span>{v}</span></label>
+          {Object.entries(CONCERN_SHORT).filter(([k]) => k !== 'other').map(([k, v]) => (
+            <label key={k} className="check-chip" title={CONCERN[k]}><input type="checkbox" name="concerns" value={k} defaultChecked={skin?.concerns.includes(k)} /><span>{v}</span></label>
           ))}
         </div>
         <p className="pick-label">Ưu tiên</p>
         <div className="check-chips">
-          {Object.entries(PREFERENCE).map(([k, v]) => (
-            <label key={k} className="check-chip"><input type="checkbox" name="preferences" value={k} defaultChecked={skin?.preferences.includes(k)} /><span>{v}</span></label>
+          {Object.entries(PREFERENCE_SHORT).map(([k, v]) => (
+            <label key={k} className="check-chip" title={PREFERENCE[k]}><input type="checkbox" name="preferences" value={k} defaultChecked={skin?.preferences.includes(k)} /><span>{v}</span></label>
           ))}
-          <label className="check-chip warn"><input type="checkbox" name="pregnant_or_nursing" defaultChecked={skin?.pregnant_or_nursing} /><span>Đang mang thai / cho con bú</span></label>
+          <label className="check-chip warn span2"><input type="checkbox" name="pregnant_or_nursing" defaultChecked={skin?.pregnant_or_nursing} /><span>Đang mang thai / cho con bú</span></label>
         </div>
         <details className="design-more">
           <summary>Thêm chi tiết: dị ứng, sản phẩm đang dùng, khí hậu</summary>
