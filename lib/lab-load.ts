@@ -1,6 +1,8 @@
 import { unstable_cache } from 'next/cache'
 import type { LabData, LabIngredient, LabLimit } from './lab'
 import type { HlbInfo, HlbKind } from './hlb'
+import { loadApproved } from './approved-ingredients'
+import { readAll } from './read-all'
 import { createPublicClient } from './supabase/server'
 
 const num = (x: unknown) => (x == null ? null : Number(x))
@@ -15,31 +17,56 @@ export function toHlbInfo(h: { hlb: unknown; required_hlb: unknown; kind: unknow
  */
 export async function loadLabData(): Promise<LabData> {
   try {
-    return await cachedLabData()
+    const [base, ings] = await Promise.all([cachedLabBase(), loadApproved()])
+    if (ings.error) throw ings.error
+    const { ingTraits, ...rest } = base
+    return {
+      ...rest,
+      ingredients: ings.data.map((i): LabIngredient => {
+        const t = ingTraits[i.id]
+        return {
+          id: i.id,
+          name_vi: i.name_vi,
+          name_en: i.name_en,
+          inci: i.inci_name,
+          functions: i.functions ?? [],
+          allergens: i.allergens ?? [],
+          is_vegan: i.is_vegan !== false,
+          phase_hint: i.phase_hint,
+          typical_min: num(i.typical_use_min),
+          typical_max: num(i.typical_use_max),
+          traits: t ? t.traits : null,
+          full_pct: t?.full_pct ?? null,
+          comedogenic: t?.comedogenic ?? 0,
+        }
+      }),
+    }
   } catch (e) {
     // Trang vẫn mở được, chỉ thiếu phần chấm điểm
     console.error(e)
     return { traits: [], weights: {}, concernTraits: {}, ingredients: [], limits: [], hlb: {} }
   }
 }
-const cachedLabData = unstable_cache(readLabData, ['lab-data'], { revalidate: 300, tags: ['ingredients'] })
+type IngTraits = { ingredient_id: string; traits: string[] | null; full_pct: number | null; comedogenic: number | null }
+type LabBase = Omit<LabData, 'ingredients'> & { ingTraits: Record<string, { traits: string[]; full_pct: number | null; comedogenic: number }> }
 
-async function readLabData(): Promise<LabData> {
+// Danh sách nguyên liệu lưu đệm riêng (loadApproved) vì mỗi mục đệm tối đa 2 MB
+const cachedLabBase = unstable_cache(readLabBase, ['lab-base'], { revalidate: 300, tags: ['ingredients'] })
+
+async function readLabBase(): Promise<LabBase> {
   const supabase = createPublicClient()
-  const [traits, weights, concernTraits, ingTraits, ings, limits, hlb] = await Promise.all([
+  const [traits, weights, concernTraits, ingTraits, limits, hlb] = await Promise.all([
     supabase.from('skin_traits').select('code, name_vi, ref_pct, rinse_off_full'),
     supabase.from('skin_trait_weights').select('trait, skin_type, weight'),
     supabase.from('skin_concern_traits').select('concern, trait'),
-    supabase.from('ingredient_skin_traits').select('ingredient_id, traits, full_pct, comedogenic'),
-    supabase.from('ingredients').select('id, name_vi, name_en, inci_name, functions, allergens, is_vegan, phase_hint, typical_use_min, typical_use_max').eq('status', 'approved'),
-    supabase.from('regulatory_limits').select('ingredient_id, product_type, max_pct, acid_factor, ref').eq('jurisdiction', 'EU'),
+    readAll<IngTraits>((a, b) => supabase.from('ingredient_skin_traits').select('ingredient_id, traits, full_pct, comedogenic').order('ingredient_id').range(a, b)),
+    readAll<LabLimit>((a, b) => supabase.from('regulatory_limits').select('ingredient_id, product_type, max_pct, acid_factor, ref').eq('jurisdiction', 'EU').order('id').range(a, b)),
     supabase.from('ingredient_hlb').select('ingredient_id, hlb, required_hlb, kind, partition_k, source_url, note_vi'),
   ])
   // Báo lỗi thay vì trả danh sách rỗng, để không lưu đệm kết quả thiếu
-  const failed = [traits, weights, concernTraits, ingTraits, ings, limits, hlb].find((r) => r.error)
-  if (failed?.error) throw new Error(`Không đọc được dữ liệu phòng pha chế: ${failed.error.message}`)
+  const failed = [traits, weights, concernTraits, ingTraits, limits, hlb].find((r) => r.error)
+  if (failed) throw new Error(`Không đọc được dữ liệu phòng pha chế: ${(failed.error as { message?: string }).message}`)
 
-  const tmap = new Map((ingTraits.data ?? []).map((t) => [t.ingredient_id as string, t]))
   const w: LabData['weights'] = {}
   for (const x of weights.data ?? []) (w[x.trait as string] ??= {})[x.skin_type as string] = Number(x.weight)
   const ct: LabData['concernTraits'] = {}
@@ -49,25 +76,8 @@ async function readLabData(): Promise<LabData> {
     traits: (traits.data ?? []).map((t) => ({ code: t.code, name_vi: t.name_vi, ref_pct: Number(t.ref_pct), rinse_off_full: !!t.rinse_off_full })),
     weights: w,
     concernTraits: ct,
-    ingredients: (ings.data ?? []).map((i): LabIngredient => {
-      const t = tmap.get(i.id)
-      return {
-        id: i.id,
-        name_vi: i.name_vi,
-        name_en: i.name_en,
-        inci: i.inci_name,
-        functions: i.functions ?? [],
-        allergens: i.allergens ?? [],
-        is_vegan: i.is_vegan !== false,
-        phase_hint: i.phase_hint,
-        typical_min: i.typical_use_min == null ? null : Number(i.typical_use_min),
-        typical_max: i.typical_use_max == null ? null : Number(i.typical_use_max),
-        traits: t ? ((t.traits as string[]) ?? []) : null,
-        full_pct: t?.full_pct == null ? null : Number(t.full_pct),
-        comedogenic: t?.comedogenic == null ? 0 : Number(t.comedogenic),
-      }
-    }),
-    limits: (limits.data ?? []).map((l): LabLimit => ({ ...l, max_pct: Number(l.max_pct), acid_factor: Number(l.acid_factor) })),
+    ingTraits: Object.fromEntries(ingTraits.data.map((t) => [t.ingredient_id, { traits: t.traits ?? [], full_pct: num(t.full_pct), comedogenic: num(t.comedogenic) ?? 0 }])),
+    limits: limits.data.map((l): LabLimit => ({ ...l, max_pct: Number(l.max_pct), acid_factor: Number(l.acid_factor) })),
     hlb: Object.fromEntries((hlb.data ?? []).map((h) => [h.ingredient_id as string, toHlbInfo(h)])),
   }
 }

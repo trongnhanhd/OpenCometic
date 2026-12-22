@@ -1,30 +1,38 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { readAll } from './read-all'
 import type { EditorState } from './editor'
 import type { FullRecipe } from './recipes'
 import { CLAIM_RULE_SELECT, type ClaimRule } from './claims'
 import { ingLabel } from './ingredient-names'
+
+type EditorIngredient = {
+  id: string; name_vi: string; name_en: string | null; inci_name: string; phase_hint: string | null; functions: string[] | null
+  typical_use_min: number | null; typical_use_max: number | null; status: string
+}
 
 export async function loadEditorOptions(supabase: SupabaseClient, userId?: string) {
   // Nguyên liệu tự nhập (nháp) chỉ hiện với người đã gõ ra nó
   const visible = userId && /^[0-9a-f-]{36}$/i.test(userId)
     ? `status.in.(approved,pending_review),and(status.eq.draft,created_by.eq.${userId})`
     : 'status.in.(approved,pending_review)'
-  const [{ data: ings }, { data: eq }, { data: tags }, { data: rules }] = await Promise.all([
-    supabase.from('ingredients').select('id, name_vi, name_en, inci_name, phase_hint, functions, typical_use_min, typical_use_max, status, created_by').or(visible).order('name_vi'),
+  const [{ data: ings, error }, { data: eq }, { data: tags }, { data: rules }] = await Promise.all([
+    readAll<EditorIngredient>((a, b) => supabase.from('ingredients')
+      .select('id, name_vi, name_en, inci_name, phase_hint, functions, typical_use_min, typical_use_max, status').or(visible).order('name_vi').order('id').range(a, b)),
     supabase.from('equipment').select('id, name_vi').order('category'),
     supabase.from('tags').select('id, label_vi').order('group'),
     supabase.from('claim_rules').select(CLAIM_RULE_SELECT).eq('active', true).order('position'),
   ])
+  if (error) console.error(error)
   return {
-    ingredients: (ings ?? []).map((i) => ({
-      id: i.id as string,
-      label: ingLabel(i.name_vi as string, i.inci_name as string),
+    ingredients: ings.map((i) => ({
+      id: i.id,
+      label: ingLabel(i.name_vi, i.inci_name),
       custom: i.status === 'draft',
-      inci: i.inci_name as string,
-      names: [i.name_vi as string, (i.name_en as string | null) ?? ''].filter(Boolean),
+      inci: i.inci_name,
+      names: [i.name_vi, i.name_en ?? ''].filter(Boolean),
       typicalMin: i.typical_use_min == null ? null : Number(i.typical_use_min),
-      phase_hint: i.phase_hint as string | null,
-      functions: (i.functions as string[] | null) ?? [],
+      phase_hint: i.phase_hint,
+      functions: i.functions ?? [],
       typical: i.typical_use_min != null && i.typical_use_max != null ? `${i.typical_use_min}–${i.typical_use_max}%` : undefined,
     })),
     equipment: (eq ?? []).map((e) => ({ id: e.id as string, label: e.name_vi as string })),

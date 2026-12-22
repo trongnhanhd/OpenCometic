@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
+import { IngredientField } from '@/components/IngredientPick'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import Flash from '@/components/Flash'
 import AreaPicker from '@/components/AreaPicker'
 import { getViewer } from '@/lib/supabase/server'
+import { loadApproved } from '@/lib/approved-ingredients'
 import { fmtTime } from '@/lib/forum'
 import { REGION, fmtAmount, loadProvinces } from '@/lib/sharing'
 import { REPLY_STATUS, WANTED_SELECT, WANTED_STATUS, vnToday, wantedPrice, type Wanted } from '@/lib/wanted'
@@ -36,7 +38,7 @@ export default async function WantedPage({ searchParams }: { searchParams: Promi
   if (sp.ing) q = q.eq('ingredient_id', sp.ing)
   const [{ data: wData }, { data: ingData }, { data: countData }, { data: pantryData }] = await Promise.all([
     q,
-    supabase.from('ingredients').select('id, name_vi').eq('status', 'approved').order('name_vi'),
+    loadApproved(),
     supabase.from('wanted_reply_counts').select('wanted_id, replies'),
     user ? supabase.from('my_pantry').select('ingredient_id') : Promise.resolve({ data: [] }),
   ])
@@ -95,10 +97,7 @@ export default async function WantedPage({ searchParams }: { searchParams: Promi
                 </optgroup>
               ))}
             </select>
-            <select name="ing" defaultValue={sp.ing ?? ''} aria-label="Nguyên liệu">
-              <option value="">Mọi nguyên liệu</option>
-              {ings.map((i) => <option key={i.id} value={i.id}>{i.name_vi}</option>)}
-            </select>
+            <IngredientField name="ing" defaultId={sp.ing && ingName.has(sp.ing) ? sp.ing : ''} defaultName={ingName.get(sp.ing ?? '')} placeholder="Mọi nguyên liệu" />
             <button className="btn" type="submit">Lọc</button>
           </div>
           <p className="small muted m-0 mt-s">
@@ -191,10 +190,7 @@ export default async function WantedPage({ searchParams }: { searchParams: Promi
             <form action={createWanted} className="stack">
               <label className="field">
                 <span>Nguyên liệu</span>
-                <select name="ingredient_id" required defaultValue={presetIng}>
-                  <option value="" disabled>Chọn nguyên liệu</option>
-                  {ings.map((i) => <option key={i.id} value={i.id}>{i.name_vi}</option>)}
-                </select>
+                <IngredientField name="ingredient_id" required defaultId={presetIng} defaultName={ingName.get(presetIng)} />
               </label>
               <div className="form-row">
                 <label className="field"><span>Cần (g)</span><input name="amount_g" inputMode="decimal" required placeholder="20" defaultValue={presetAmount} /></label>

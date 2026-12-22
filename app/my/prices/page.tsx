@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Icon from '@/components/Icon'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
+import { loadApproved } from '@/lib/approved-ingredients'
 import Flash from '@/components/Flash'
 import { PRICE_STAT_SELECT, cheapestByIngredient, per100g, type PriceStat } from '@/lib/suppliers'
 import PriceBulkBox from '@/components/PriceBulkBox'
@@ -21,10 +22,10 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
   if (!user) redirect('/login?next=/my/prices')
   const [{ data }, { data: ingData }] = await Promise.all([
     supabase.from('my_ingredient_prices').select('ingredient_id, price_vnd, pack_g, supplier, updated_at, ingredient:ingredients(name_vi)').order('updated_at', { ascending: false }),
-    supabase.from('ingredients').select('id, name_vi, inci_name, name_en').eq('status', 'approved').order('name_vi'),
+    loadApproved(),
   ])
   const rows = (data ?? []) as unknown as Row[]
-  const ings = (ingData ?? []) as { id: string; name_vi: string; inci_name: string; name_en: string | null }[]
+  const ings = ingData
   // Nguyên liệu tự nhập của chính người dùng (từ tủ, công thức hoặc bảng giá) cũng khớp được theo tên
   const { data: ownData } = await supabase.from('ingredients').select('id, name_vi').eq('status', 'draft').eq('created_by', user.id)
   const own = (ownData ?? []) as { id: string; name_vi: string }[]

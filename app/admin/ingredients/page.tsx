@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
+import { loadApproved } from '@/lib/approved-ingredients'
 import Flash from '@/components/Flash'
 import UserLink from '@/components/UserLink'
 import { ING_PHASE, fnLabel } from '@/lib/ingredients'
@@ -29,10 +30,10 @@ export default async function AdminIngredientsPage() {
   const [{ data: customData }, { data: libData }] = await Promise.all([
     supabase.from('ingredients').select('id, name_vi, created_by, author:profiles!ingredients_created_by_fkey(display_name)')
       .eq('status', 'draft').not('created_by', 'is', null).order('name_vi').limit(200),
-    supabase.from('ingredients').select('id, name_vi, inci_name').eq('status', 'approved').order('name_vi'),
+    loadApproved(),
   ])
   const customs = (customData ?? []) as unknown as { id: string; name_vi: string; created_by: string; author: { display_name: string } | null }[]
-  const lib = (libData ?? []) as { id: string; name_vi: string; inci_name: string }[]
+  const lib = libData
   const { data: useData } = customs.length
     ? await supabase.from('recipe_items').select('ingredient_id, recipe:recipes(slug, title_vi)').in('ingredient_id', customs.map((c) => c.id))
     : { data: [] }

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
+import { readAll } from '@/lib/read-all'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Hướng dẫn nguyên liệu' }
@@ -15,10 +16,10 @@ export default async function AdminGuidesPage({ searchParams }: { searchParams: 
   if (q) query = query.or(`name_vi.ilike.%${q.replace(/[%,()]/g, '')}%,inci_name.ilike.%${q.replace(/[%,()]/g, '')}%`)
   const [{ data: ings }, { data: guides }, { data: ranges }] = await Promise.all([
     query,
-    supabase.from('ingredient_guides').select('ingredient_id, source_urls'),
+    readAll<{ ingredient_id: string; source_urls: string[] }>((a, b) => supabase.from('ingredient_guides').select('ingredient_id, source_urls').order('ingredient_id').range(a, b)),
     supabase.from('ingredient_effect_ranges').select('ingredient_id'),
   ])
-  const guideMap = new Map((guides ?? []).map((g) => [g.ingredient_id as string, (g.source_urls as string[]).length]))
+  const guideMap = new Map(guides.map((g) => [g.ingredient_id, g.source_urls.length]))
   const rangeCount = new Map<string, number>()
   for (const r of ranges ?? []) rangeCount.set(r.ingredient_id, (rangeCount.get(r.ingredient_id) ?? 0) + 1)
   const rows = (ings ?? []).filter((i) =>

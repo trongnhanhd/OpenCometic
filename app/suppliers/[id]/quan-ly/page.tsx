@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { IngredientField } from '@/components/IngredientPick'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
@@ -32,10 +33,9 @@ export default async function ManageSupplierPage({ params }: { params: Promise<{
     )
   }
   const since = lastDays(30)[0]
-  const [{ data: listRows }, { data: clickRows }, { data: ingRows }, provinces] = await Promise.all([
+  const [{ data: listRows }, { data: clickRows }, provinces] = await Promise.all([
     supabase.from('supplier_listings').select(`${LISTING_SELECT}, ingredient:ingredients(name_vi, inci_name)`).eq('supplier_id', s.id).order('ingredient_id').order('pack_g'),
     supabase.from('supplier_clicks').select('listing_id, day, clicks').eq('supplier_id', s.id).gte('day', since),
-    supabase.from('ingredients').select('id, name_vi, inci_name').order('name_vi').limit(1000),
     loadProvinces(supabase),
   ])
   const listings = ((listRows ?? []) as unknown as (Listing & { ingredient: { name_vi: string; inci_name: string } | null })[])
@@ -46,7 +46,6 @@ export default async function ManageSupplierPage({ params }: { params: Promise<{
   const clicksOf = new Map<number, number>()
   for (const c of clicks) clicksOf.set(c.listing_id, (clicksOf.get(c.listing_id) ?? 0) + c.clicks)
   const stale = listings.filter((l) => isStale(l.updated_at)).length
-  const ings = (ingRows ?? []) as { id: string; name_vi: string; inci_name: string }[]
   // Lượt bấm 14 ngày gần nhất để vẽ cột
   const days = lastDays(14)
   const perDay = new Map<string, number>()
@@ -136,7 +135,7 @@ export default async function ManageSupplierPage({ params }: { params: Promise<{
           )}
           <div className="card panel mt-s">
             <h3 className="aside-title"><Icon name="add_circle" /> Thêm dòng giá</h3>
-            <ListingForm supplierId={s.id} ingredients={ings} />
+            <ListingForm supplierId={s.id} />
           </div>
           <p className="small muted">
             Mỗi cỡ gói một dòng. Link sản phẩm phải thuộc {s.url ? host(s.url) : 'website của cửa hàng'} hoặc Shopee, Lazada, Tiki, Sendo, TikTok Shop.
@@ -182,7 +181,7 @@ export default async function ManageSupplierPage({ params }: { params: Promise<{
   )
 }
 
-function ListingForm({ supplierId, listing, ingredients }: { supplierId: number; listing?: Listing; ingredients?: { id: string; name_vi: string; inci_name: string }[] }) {
+function ListingForm({ supplierId, listing }: { supplierId: number; listing?: Listing }) {
   return (
     <form action={saveListing} className={listing ? 'card pop-form price-form' : 'stack'}>
       <input type="hidden" name="supplier_id" value={supplierId} />
@@ -193,10 +192,7 @@ function ListingForm({ supplierId, listing, ingredients }: { supplierId: number;
         </>
       ) : (
         <label className="field"><span>Nguyên liệu *</span>
-          <select name="ingredient_id" required defaultValue="">
-            <option value="" disabled>Chọn nguyên liệu…</option>
-            {(ingredients ?? []).map((o) => <option key={o.id} value={o.id}>{o.name_vi} ({o.inci_name})</option>)}
-          </select>
+          <IngredientField name="ingredient_id" required />
         </label>
       )}
       <label className="field"><span>Tên sản phẩm trên cửa hàng</span><input name="title" maxLength={160} defaultValue={listing?.title ?? ''} placeholder="Tuỳ chọn" /></label>

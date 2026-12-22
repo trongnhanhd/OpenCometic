@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
+import { IngredientField } from '@/components/IngredientPick'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import Flash from '@/components/Flash'
 import AreaPicker from '@/components/AreaPicker'
 import { getViewer } from '@/lib/supabase/server'
+import { loadApproved } from '@/lib/approved-ingredients'
 import { formatVnd } from '@/lib/labels'
 import { per100g } from '@/lib/suppliers'
 import { REGION, fmtAmount, loadProvinces, myArea } from '@/lib/sharing'
@@ -39,12 +41,12 @@ export default async function GroupBuysPage({ searchParams }: { searchParams: Pr
   if (supplierFilter) q = q.eq('supplier_id', supplierFilter)
   const [{ data: gbData }, { data: ingData }, { data: supData }, { data: totData }] = await Promise.all([
     q,
-    supabase.from('ingredients').select('id, name_vi').eq('status', 'approved').order('name_vi'),
+    loadApproved(),
     supabase.from('suppliers').select('id, name, province').eq('status', 'visible').order('name'),
     supabase.from('group_buy_totals').select('group_buy_id, joined_g, members'),
   ])
   const list = (gbData ?? []) as unknown as GroupBuy[]
-  const ings = (ingData ?? []) as { id: string; name_vi: string }[]
+  const ings = ingData
   const ingName = new Map(ings.map((i) => [i.id, i.name_vi]))
   const sups = (supData ?? []) as { id: number; name: string; province: string | null }[]
   const supName = new Map(sups.map((s) => [s.id, s.name]))
@@ -93,10 +95,7 @@ export default async function GroupBuysPage({ searchParams }: { searchParams: Pr
                 </optgroup>
               ))}
             </select>
-            <select name="ing" defaultValue={sp.ing ?? ''} aria-label="Nguyên liệu">
-              <option value="">Mọi nguyên liệu</option>
-              {ings.map((i) => <option key={i.id} value={i.id}>{i.name_vi}</option>)}
-            </select>
+            <IngredientField name="ing" defaultId={sp.ing && ingName.has(sp.ing) ? sp.ing : ''} defaultName={ingName.get(sp.ing ?? '')} placeholder="Mọi nguyên liệu" />
             <select name="ncc" defaultValue={presetSup} aria-label="Cửa hàng">
               <option value="">Mọi cửa hàng</option>
               {sups.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
@@ -204,10 +203,7 @@ export default async function GroupBuysPage({ searchParams }: { searchParams: Pr
             <form action={createGroupBuy} className="stack">
               <label className="field">
                 <span>Nguyên liệu</span>
-                <select name="ingredient_id" required defaultValue={presetIng}>
-                  <option value="" disabled>Chọn nguyên liệu</option>
-                  {ings.map((i) => <option key={i.id} value={i.id}>{i.name_vi}</option>)}
-                </select>
+                <IngredientField name="ingredient_id" required defaultId={presetIng} defaultName={ingName.get(presetIng)} />
               </label>
               <label className="field">
                 <span>Mua ở cửa hàng</span>

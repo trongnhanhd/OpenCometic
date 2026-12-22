@@ -1,9 +1,11 @@
 import Link from 'next/link'
+import { IngredientField } from '@/components/IngredientPick'
 import { redirect } from 'next/navigation'
 import Icon from '@/components/Icon'
 import Flash from '@/components/Flash'
 import AreaPicker from '@/components/AreaPicker'
 import { getViewer } from '@/lib/supabase/server'
+import { loadApproved } from '@/lib/approved-ingredients'
 import { PRICE_STAT_SELECT, cheapestByIngredient, per100g, type PriceStat } from '@/lib/suppliers'
 import { loadProvinces, myArea } from '@/lib/sharing'
 import { unwatchIngredient, updateWatch, watchIngredient } from './actions'
@@ -18,7 +20,7 @@ export default async function WatchesPage() {
   if (!user) redirect('/login?next=/my/watches')
   const [{ data: wData }, { data: ingData }, provinces, area, { data: pantryData }] = await Promise.all([
     supabase.from('ingredient_watches').select('ingredient_id, price_alerts, local_alerts, created_at, ingredient:ingredients(name_vi, inci_name)').order('created_at', { ascending: false }),
-    supabase.from('ingredients').select('id, name_vi').eq('status', 'approved').neq('id', 'ing_aqua').order('name_vi'),
+    loadApproved(),
     loadProvinces(supabase),
     myArea(supabase, user.id),
     supabase.from('my_pantry').select('ingredient_id, amount_g'),
@@ -43,7 +45,6 @@ export default async function WatchesPage() {
   const offers = count(offerData as { ingredient_id: string }[] | null)
   const gbs = count(gbData as { ingredient_id: string }[] | null)
   const watched = new Set(ids)
-  const choices = ((ingData ?? []) as { id: string; name_vi: string }[]).filter((i) => !watched.has(i.id))
   // Gợi ý: nguyên liệu trong tủ sắp hết mà chưa theo dõi
   const lowStock = ((pantryData ?? []) as { ingredient_id: string; amount_g: number | null }[]).filter((p) => p.amount_g != null && Number(p.amount_g) < 20 && !watched.has(p.ingredient_id))
   const nameOf = new Map(((ingData ?? []) as { id: string; name_vi: string }[]).map((i) => [i.id, i.name_vi]))
@@ -125,10 +126,7 @@ export default async function WatchesPage() {
             <h2 className="aside-title"><Icon name="add_circle" /> Thêm nguyên liệu</h2>
             <form action={watchIngredient} className="stack">
               <input type="hidden" name="back" value={back} />
-              <select name="ingredient_id" required defaultValue="" aria-label="Nguyên liệu">
-                <option value="" disabled>Chọn nguyên liệu</option>
-                {choices.map((i) => <option key={i.id} value={i.id}>{i.name_vi}</option>)}
-              </select>
+              <IngredientField name="ingredient_id" required exclude={['ing_aqua', ...watched]} />
               <button className="btn pill block" type="submit">Theo dõi</button>
             </form>
           </div>
