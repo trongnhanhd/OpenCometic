@@ -2,6 +2,8 @@ import { LICENSE_URL } from '@/lib/labels'
 import DocLayout from '@/components/DocLayout'
 import { createPublicClient } from '@/lib/supabase/server'
 
+// Có số liệu đọc từ CSDL nên không dựng sẵn lúc build
+export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Giới thiệu & giấy phép' }
 
 /** Số liệu thư viện mở; mục nào bằng 0 thì không hiện */
