@@ -9,6 +9,7 @@ import { viewerMark } from '@/lib/protect'
 import { fmtPct } from '@/lib/analyze'
 import { SAMPLES } from '@/lib/stability'
 import { labParam, starterRows, templateBySlug, TEMPLATE_CATEGORIES } from '@/lib/formula-templates'
+import { isProTemplate, proTemplatesHref } from '@/lib/template-list'
 
 export const dynamic = 'force-dynamic'
 type Props = { params: Promise<{ slug: string }> }
@@ -29,17 +30,26 @@ export default async function TemplatePage({ params }: Props) {
   const t = templateBySlug((await params).slug)
   if (!t) notFound()
   const { supabase, user, profile, isStaff, isPremium } = await getViewer()
-  // Mẫu ý tưởng mới chỉ dành cho thành viên Pro: người khác chỉ thấy tên, tóm tắt và câu đầu của ý tưởng
-  const ideaPro = !!t.idea && !t.notRecommended
+  // Công thức ý tưởng chỉ dành cho thành viên Pro: người khác chỉ thấy tên, tóm tắt và câu đầu của ý tưởng
+  const ideaPro = isProTemplate(t)
+  const crumbs = (
+    <>
+      {ideaPro
+        ? <><Link href="/">Công thức</Link><span aria-hidden="true">/</span><Link href="/?tab=pro">Công thức Pro</Link></>
+        : <><Link href="/lab">Tự pha</Link><span aria-hidden="true">/</span><Link href="/mau-cong-thuc">Mẫu công thức</Link></>}
+      <span aria-hidden="true">/</span>
+      <Link href={ideaPro ? proTemplatesHref({ loai: t.category }) : `/mau-cong-thuc?loai=${t.category}`}>{TEMPLATE_CATEGORIES[t.category].label}</Link>
+      <span aria-hidden="true">/</span><span>{t.name}</span>
+    </>
+  )
   if (ideaPro && !isPremium) {
     return (
       <>
         <nav className="crumbs small" aria-label="Đường dẫn">
-          <Link href="/lab">Tự pha</Link><span aria-hidden="true">/</span>
-          <Link href="/mau-cong-thuc">Mẫu công thức</Link><span aria-hidden="true">/</span><span>{t.name}</span>
+          {crumbs}
         </nav>
         <header className="page-head">
-          <span className="chip doc-eyebrow"><Icon name="auto_awesome" /> Ý tưởng mới · Pro</span>
+          <span className="chip doc-eyebrow"><Icon name="auto_awesome" /> Công thức Pro</span>
           <h1>{t.name}</h1>
           <p className="lead">{t.summary}</p>
         </header>
@@ -49,7 +59,7 @@ export default async function TemplatePage({ params }: Props) {
         </div>
         <div className="card paywall">
           <p className="mt-0">
-            Mẫu ý tưởng mới dành cho thành viên Pro: đầy đủ ý tưởng, khoảng % từng pha, pH, cách làm, dụng cụ, cách thử ổn định, vi sinh và công
+            Công thức này dành cho thành viên Pro: đầy đủ ý tưởng, khoảng % từng pha, pH, cách làm, dụng cụ, cách thử ổn định, vi sinh và công
             thức khởi điểm mở thẳng trong phòng pha chế.
           </p>
           {user ? <Link className="btn" href="/nang-cap#goi">Nâng cấp Pro</Link> : <Link className="btn" href={`/login?next=/mau-cong-thuc/${t.slug}`}>Đăng nhập để nâng cấp Pro</Link>}
@@ -77,12 +87,10 @@ export default async function TemplatePage({ params }: Props) {
   const page = (
     <>
       <nav className="crumbs small no-print" aria-label="Đường dẫn">
-        <Link href="/lab">Tự pha</Link><span aria-hidden="true">/</span>
-        <Link href="/mau-cong-thuc">Mẫu công thức</Link><span aria-hidden="true">/</span>
-        <Link href={`/mau-cong-thuc?loai=${t.category}`}>{TEMPLATE_CATEGORIES[t.category].label}</Link><span aria-hidden="true">/</span><span>{t.name}</span>
+        {crumbs}
       </nav>
       <header className="page-head">
-        <span className="chip doc-eyebrow"><Icon name="inventory_2" /> Mẫu công thức</span>
+        <span className="chip doc-eyebrow"><Icon name={ideaPro ? 'auto_awesome' : 'inventory_2'} /> {ideaPro ? 'Công thức Pro' : 'Mẫu công thức'}</span>
         <h1>{t.name}</h1>
         <p className="lead">{t.summary}</p>
         <div className="chips">
@@ -93,7 +101,7 @@ export default async function TemplatePage({ params }: Props) {
         </div>
         {!t.notRecommended && (
           <div className="row wrap-row no-print template-actions">
-            <Link className="btn pill" href={labHref}><Icon name="science" /> Mở công thức khởi điểm trong phòng pha chế</Link>
+            <Link className="btn pill" href={labHref}><Icon name="science" /> Mở trong phòng pha chế</Link>
             <PrintButton />
           </div>
         )}

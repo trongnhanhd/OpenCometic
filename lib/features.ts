@@ -36,7 +36,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       { key: 'new', href: '/recipes/new', label: 'Đăng công thức', desc: 'Chỉ cần nhập thành phần: chia pha, cách làm gợi ý, kiểm tra an toàn tự động, gửi duyệt', access: 'member' },
       { key: 'decode', href: '/giai-ma-nhan', label: 'Phân tích thành phần mỹ phẩm', desc: 'Ước lượng tỷ lệ từ nhãn, chất cấm, kiểm tra lời quảng cáo', access: 'member', free: '5 nhãn mỗi tháng', premium: 'Không giới hạn, thêm giới hạn từng chất theo 6 khu vực' },
       { key: 'saved', href: '/my/collections', label: 'Bộ sưu tập và yêu thích', desc: 'Lưu công thức, gom thành bộ sưu tập chia sẻ được', access: 'member' },
-      { key: 'premium_recipes', href: '/?tab=pro', label: 'Công thức Pro', desc: 'Công thức do ban biên tập soạn theo 13 tiêu chuẩn', access: 'premium', free: 'Xem tên, công dụng, nhãn INCI, cảnh báo' , premium: 'Xem đủ tỷ lệ, quy trình, bản in, file tải' },
+      { key: 'premium_recipes', href: '/?tab=pro', label: 'Công thức Pro', desc: 'Công thức ý tưởng cho khí hậu Việt Nam, theo loại sản phẩm', access: 'premium', free: 'Xem tên và tóm tắt', premium: 'Xem đủ % từng pha, pH, cách làm, bản in' },
       { key: 'exclusive', href: '/?tab=pro&dat=1', label: 'Đặt thiết kế', desc: 'Công thức thiết kế riêng theo hồ sơ da', access: 'premium' },
     ],
   },
@@ -74,7 +74,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     items: [
       { key: 'pantry', href: '/my/pantry', label: 'Tủ nguyên liệu', desc: 'Số gam còn lại, hạn dùng, công thức làm được ngay', access: 'member' },
       { key: 'my_equipment', href: '/my/equipment', label: 'Bộ dụng cụ', desc: 'Đánh dấu dụng cụ đã có, chế độ làm tự tích', access: 'member' },
-      { key: 'templates', href: '/mau-cong-thuc', label: 'Mẫu công thức', desc: 'Khung theo loại sản phẩm: % từng pha, pH, cách làm, dụng cụ, thử ổn định, vi sinh', access: 'open', free: 'Mẫu cơ bản và cảnh báo', premium: 'Thêm các mẫu ý tưởng mới cho khí hậu Việt Nam' },
+      { key: 'templates', href: '/mau-cong-thuc', label: 'Mẫu công thức', desc: 'Khung theo loại sản phẩm: % từng pha, pH, cách làm, dụng cụ, thử ổn định, vi sinh', access: 'open', free: 'Mẫu cơ bản và cảnh báo', premium: 'Như gói Miễn phí; công thức ý tưởng nằm ở Công thức Pro' },
       { key: 'equipment', href: '/equipment', label: 'Dụng cụ và thao tác', desc: 'Dụng cụ, kỹ thuật pha chế, thứ tự các pha', access: 'open' },
       { key: 'batches', href: '/my/batches', label: 'Nhật ký mẻ', desc: 'Mẻ đã làm, thử ổn định nhanh, hôm nay cần kiểm tra', access: 'member', free: 'Bộ mẫu, nhắc mốc, kết luận', premium: 'Thêm biểu đồ pH và khối lượng theo ngày' },
       { key: 'prices', href: '/my/prices', label: 'Giá của tôi', desc: 'Giá bạn mua, so với giá cộng đồng', access: 'member' },
@@ -109,7 +109,7 @@ export const RECIPE_TOOLS: Feature[] = [
 /** Giới hạn khác nhau giữa hai gói (đồng bộ với CSDL: skin_profile_limit, chính sách RLS is_premium) */
 export const PLAN_LIMITS: { label: string; free: string; premium: string }[] = [
   { label: 'Hồ sơ da', free: '1', premium: '10' },
-  { label: 'Công thức Pro', free: 'Tên, công dụng, INCI, cảnh báo', premium: 'Đầy đủ, in, tải file' },
+  { label: 'Công thức Pro', free: 'Tên và tóm tắt', premium: 'Đủ % từng pha, cách làm, bản in' },
   { label: 'Hướng dẫn dùng nguyên liệu', free: 'Không', premium: 'pH, nồng độ tối ưu, kết hợp' },
   { label: 'Phân tích thành phần mỹ phẩm', free: '5 nhãn mỗi tháng', premium: 'Không giới hạn' },
   { label: 'Pháp lý', free: 'Tóm tắt 6 khu vực, chất cấm trong nhãn', premium: 'Giới hạn từng chất theo khu vực, pháp lý từng công thức' },
@@ -200,7 +200,7 @@ export const PLAN_HIGHLIGHTS: { free: { title: string; text: string }[]; pro: { 
     { title: 'Công cụ công thức', text: 'Xem phân tích tối ưu, dòng thời gian phiên bản, tên các gợi ý cải tiến' },
   ],
   pro: [
-    { title: 'Công thức Pro', text: 'Công thức do ban biên tập soạn theo bộ tiêu chuẩn chi tiết: đầy đủ tỷ lệ, quy trình, bản in và file tải về' },
+    { title: 'Công thức Pro', text: 'Công thức ý tưởng cho khí hậu Việt Nam: đủ % từng pha, pH, cách làm, cách thử ổn định, mở thẳng trong phòng pha chế' },
     { title: 'Tối ưu nâng cao', text: 'Gợi ý chi tiết và áp dụng một chạm vào phòng pha chế' },
     { title: 'Học từ phản hồi da', text: 'Chỉ ra nguyên liệu nghi gây không hợp, tự chỉnh xếp hạng; lưu tới 10 hồ sơ da' },
     { title: 'Phiên bản và phiếu mẻ', text: 'So sánh chi tiết từng nguyên liệu, diễn biến tỷ lệ; phiếu pha chế mẻ đầy đủ có nhật ký' },

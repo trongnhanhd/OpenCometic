@@ -12,7 +12,7 @@ import { redirect } from 'next/navigation'
 
 export const dynamic = 'force-dynamic'
 
-type Search = { q?: string; category?: string; tag?: string; difficulty?: string; kv?: string; da?: string; tab?: string; hs?: string; dat?: string; sort?: string; n?: string }
+type Search = { q?: string; category?: string; tag?: string; difficulty?: string; kv?: string; da?: string; tab?: string; hs?: string; dat?: string; sort?: string; n?: string; loai?: string }
 
 /** Mỗi lần hiện thêm bao nhiêu công thức */
 const PAGE = 12
@@ -43,7 +43,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
       <header className="page-head hub-head">
         <h1>{tab.key === 'pro' ? 'Công thức Pro' : 'Công thức mỹ phẩm tự làm'}</h1>
         {tab.key === 'pro'
-          ? <p className="lead">Công thức do ban biên tập soạn hoặc thiết kế riêng theo làn da.</p>
+          ? <p className="lead">Công thức ý tưởng dành cho thành viên Pro và công thức thiết kế riêng theo làn da.</p>
           : browsing && <p className="lead">Tìm công thức mở, hiểu từng thành phần và tự pha tại nhà. Mỗi công thức đều được duyệt cảnh báo an toàn.</p>}
       </header>
       {tab.key === '' && (
@@ -64,7 +64,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
           </Link>
         ))}
       </nav>
-      {tab.key === 'pro' ? <ProTab dat={sp.dat === '1'} hs={sp.hs} /> : <Library sp={sp} />}
+      {tab.key === 'pro' ? <ProTab dat={sp.dat === '1'} hs={sp.hs} q={sp.q} loai={sp.loai} /> : <Library sp={sp} />}
     </>
   )
 }
