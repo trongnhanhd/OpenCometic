@@ -201,12 +201,12 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
 
       {error && (
         <div className="card paywall" id="ket-qua">
-          <strong>{error}</strong>
+          <strong id="khoang-toi-uu">{error}</strong>
           {!isPremium && <p className="small"><Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link></p>}
         </div>
       )}
       {!user && text.trim() && (
-        <p className="notice small" id="ket-qua"><Icon name="lock" /> <span>Đăng nhập (miễn phí) để phân tích nhãn này.</span></p>
+        <p className="notice small" id="ket-qua"><Icon name="lock" /> <span id="khoang-toi-uu">Đăng nhập (miễn phí) để phân tích nhãn này.</span></p>
       )}
 
       {view && (

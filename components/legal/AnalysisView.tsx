@@ -33,7 +33,7 @@ export default function AnalysisView({
 }) {
   const nameOf = (id: string) => inciById[id] ?? id.replace(/^ing_/, '').replace(/_/g, ' ')
   return (
-    <section id="ket-qua" className="analyze-result">
+    <section className="analyze-result">
       <div className="section-head"><h2>{heading}</h2><span className="count-pill">{result.items.length + result.catalog.length}/{result.items.length + result.catalog.length + result.unknown.length} nhận diện</span></div>
       <div className="chips analyze-meta">
         {regionsPicked.map((g) => <span key={g.code} className="chip mint"><Icon name="explore" /> {g.name_vi}</span>)}
@@ -109,7 +109,7 @@ export default function AnalysisView({
         riêng” nghĩa là dữ liệu OpenCosmetic không có giới hạn nồng độ cho thành phần đó tại khu vực ấy.
       </p>
 
-      <h3 className="analyze-h3">Khoảng tối ưu và cách dùng</h3>
+      <h3 id="khoang-toi-uu" className="analyze-h3">Khoảng tối ưu và cách dùng</h3>
       {result.items.filter((it) => it.guide || it.effects.length || it.coverage || it.labelAllergens.length).length === 0 && (
         <p className="small muted">Chưa có dữ liệu hướng dẫn cho các thành phần này.</p>
       )}
@@ -124,23 +124,25 @@ export default function AnalysisView({
               {it.guide && <p className="small muted guide-role">{it.guide.role_vi}</p>}
 
               {it.effects.length > 0 && (
-                <table className="small guide-effects">
-                  <thead><tr><th>Tác dụng</th><th className="num">Khoảng tối ưu</th><th></th></tr></thead>
-                  <tbody>
+                <>
+                  <p className="small range-title"><strong>Khoảng tối ưu theo tác dụng</strong></p>
+                  <ul className="range-list small">
                     {it.effects.map((e, i) => (
-                      <tr key={i}>
-                        <td>{e.effect_vi}{e.note_vi && <div className="muted">{e.note_vi}</div>}</td>
-                        <td className="num">{Number(e.min_pct) === Number(e.max_pct) ? fmtPct(e.min_pct) : `${fmtPct(e.min_pct)} – ${fmtPct(e.max_pct)}`}</td>
-                        <td>{e.inRange === null ? '' : e.inRange ? <span className="verdict pass">Trong khoảng</span> : <span className="verdict warn">Ngoài khoảng</span>}</td>
-                      </tr>
+                      <li key={i}>
+                        <div>{e.effect_vi}{e.note_vi && <div className="muted">{e.note_vi}</div>}</div>
+                        <div className="range-value">
+                          <strong>{Number(e.min_pct) === Number(e.max_pct) ? fmtPct(e.min_pct) : `${fmtPct(e.min_pct)} – ${fmtPct(e.max_pct)}`}</strong>
+                          {e.inRange !== null && <span className={`verdict ${e.inRange ? 'pass' : 'warn'}`}>{e.inRange ? 'Trong khoảng' : 'Ngoài khoảng'}</span>}
+                        </div>
+                      </li>
                     ))}
-                  </tbody>
-                </table>
+                  </ul>
+                </>
               )}
 
               {it.guide && (it.guide.ph_min !== null || it.guide.ph_max !== null) && (
                 <p className="small">
-                  <strong>pH hiệu quả:</strong> {it.guide.ph_min ?? 0}–{it.guide.ph_max ?? 14}{' '}
+                  <strong>pH hiệu quả:</strong> {`${it.guide.ph_min ?? 0}–${it.guide.ph_max ?? 14}`.replaceAll('.', ',')}{' '}
                   {it.ph === 'ok' && <span className="verdict pass">pH của bạn phù hợp</span>}
                   {it.ph === 'outside' && <span className="verdict fail">pH của bạn nằm ngoài khoảng</span>}
                   {it.guide.ph_note_vi && <span className="muted"> · {it.guide.ph_note_vi}</span>}
@@ -297,7 +299,7 @@ export default function AnalysisView({
 
         </>
       ) : (
-      <div className="card paywall">
+      <div id="khoang-toi-uu" className="card paywall">
         <strong>Giới hạn theo khu vực, khoảng tối ưu và cách dùng từng chất dành cho gói Pro.</strong>
         <p className="small">
           Gói Pro đối chiếu từng thành phần với nồng độ tối đa tại Việt Nam, ASEAN, EU, Hoa Kỳ, Trung Quốc, Hàn Quốc; gợi ý khoảng dùng
