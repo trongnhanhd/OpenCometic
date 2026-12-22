@@ -2395,7 +2395,7 @@ details[open] > summary > .pif-add::after { content: ' ▴'; }
 .jbar-card { display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; align-items: center; justify-content: space-between; padding: 0.5rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 6px 24px rgb(0 0 0 / 0.16); font-size: 0.9rem; line-height: 1.35; }
 .jbar-text { display: grid; min-width: 0; padding-left: 0.3rem; }
 .jbar-name { font-size: 0.78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.jbar-act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; }
+.jbar-act { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.4rem 0.8rem; }
 .jbar-act:empty { display: none; }
 /* Ba ô đều nhau mỗi hàng; hàng cuối thiếu ô thì các ô còn lại giãn ra cho đầy */
 .jbar .jbar-subs { flex-basis: 100%; list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.3rem; margin: 0; padding: 0; }

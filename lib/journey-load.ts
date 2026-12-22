@@ -24,10 +24,12 @@ export async function loadJourneys(supabase: SupabaseClient, userId: string, rec
   const out = new Map<string, Journey>()
   if (!recipes.length) return out
   const ids = recipes.map((r) => r.id)
-  const [{ data: makeRows }, { data: dossiers }] = await Promise.all([
+  const [{ data: makeRows }, { data: dossiers }, { data: ends }] = await Promise.all([
     supabase.from('recipe_makes').select('id, recipe_id, made_on').eq('user_id', userId).in('recipe_id', ids).order('made_on', { ascending: false }).limit(200),
     supabase.from('pif_dossiers').select('id, recipe_id, status, reminders').eq('owner_id', userId).in('recipe_id', ids).neq('status', 'archived').order('updated_at', { ascending: false }),
+    supabase.from('recipe_finishes').select('recipe_id').eq('user_id', userId).in('recipe_id', ids),
   ])
+  const closed = new Set(((ends ?? []) as { recipe_id: string }[]).map((x) => x.recipe_id))
   const makes = (makeRows ?? []) as { id: number; recipe_id: string; made_on: string }[]
   const makeIds = makes.map((m) => m.id)
   const [{ data: weekRows }, { data: planRows }] = makeIds.length
@@ -58,6 +60,7 @@ export async function loadJourneys(supabase: SupabaseClient, userId: string, rec
     const j = savedJourney({
       slug: r.slug,
       status: r.status,
+      closed: closed.has(r.id),
       errors: checks ? (checks as { level: string }[]).filter((c) => c.level === 'error').length : null,
       makes: makes.filter((m) => m.recipe_id === r.id).map(saved),
       dossier: dossier && { ...dossier, ...score },

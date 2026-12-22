@@ -3,6 +3,7 @@ import { loadJourneys } from '@/lib/journey-load'
 import { getViewer } from '@/lib/supabase/server'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
+import FinishForm from './FinishForm'
 import JourneyBar from './JourneyBar'
 import OwnMap from './OwnMap'
 
@@ -39,7 +40,7 @@ export function NextCard({ journey: { task, alt, finished } }: { journey: Journe
         <div className="small muted">{task.why}</div>
       </div>
       <div className="row">
-        {alt && <Link className="btn secondary small pill" href={alt.href}>{alt.text}</Link>}
+        {alt?.end ? <FinishForm slug={alt.end} text={alt.text} /> : alt && <Link className="btn secondary small pill" href={alt.href}>{alt.text}</Link>}
         {task.cta && task.href && <Link className="btn small pill" href={task.href}>{task.cta}</Link>}
       </div>
     </section>

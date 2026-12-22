@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSPrope
 import Icon, { type IconName } from '@/components/Icon'
 import { PART_EVENT } from '@/components/recipes/RecipeTabs'
 import { placeOf, subsOf } from '@/lib/site-map'
+import FinishForm from './FinishForm'
 import { EDITOR_STOPS, STOPS, type Act, type Journey, type Stop, type StopKey, type Task } from '@/lib/journey'
 
 const ICONS: Record<StopKey, IconName> = {
@@ -30,24 +31,27 @@ function TaskButton({ task, onAct, onDone }: { task: Task; onAct?: (a: Act) => v
 
 /**
  * Bản đồ 9 chặng: cột biểu tượng luôn nằm ở mép trái trang; trên màn hình nhỏ là một hàng ngang ở dưới.
- * Ô tô đậm là nơi đang đứng: trang nào của web cũng thuộc một chặng (lib/site-map.ts). Chấm nhỏ là chặng có việc tiếp theo.
+ * Ô tô đậm là nơi đang đứng: trang nào của web cũng thuộc một chặng (lib/site-map.ts). Chấm nhỏ là chặng có việc bắt buộc tiếp theo; hết việc bắt buộc thì không có chấm.
+ * Màu vàng: đang chờ, hoặc đã đi qua mà còn thiếu.
  * Trỏ chuột (hoặc dùng phím Tab) tới một chặng thì hiện tên, các bước nhỏ, việc cần làm và nút làm ngay; bấm thì tới đúng chỗ của chặng đó.
  * Màn hình chạm không có trỏ chuột: chạm lần đầu để xem, chạm lần nữa để đi tới. Chặng chưa có nơi để tới thì giữ khung mở.
  */
-export default function JourneyBar({ journey, name, slug, onAct, onGo, onSkip, className }: {
+export default function JourneyBar({ journey, name, slug, step, onAct, onGo, onSkip, className }: {
   journey: Journey
   /** tên công thức, ở trang không thuộc công thức đó */
   name?: string
   /** công thức của người xem mà bản đồ đang bám theo */
   slug?: string
   onAct?: (a: Act) => void
+  /** trong trình soạn: bước đang mở, chính là nơi đang đứng */
+  step?: number
   /** trong trình soạn: bấm một chặng đầu thì mở bước đó mà không rời trang */
   onGo?: (step: number) => void
   /** bỏ qua việc không bắt buộc */
   onSkip?: () => void
   className?: string
 }) {
-  const { task, alt, stops, finished } = journey
+  const { task, alt, stops, rest } = journey
   const path = usePathname()
   const id = useId()
   const box = useRef<HTMLElement>(null)
@@ -69,13 +73,12 @@ export default function JourneyBar({ journey, name, slug, onAct, onGo, onSkip, c
   const part = useSyncExternalStore(listenPart, readPart, () => '')
   const open = path.match(/^\/recipes\/(?!new$)([^/]+)/)?.[1]
   const found = placeOf(path, part)
-  // Trong trình soạn, bước đang mở chính là nơi đang đứng
-  const here = onGo ? stops.findIndex((s) => s.now) : found?.stop ?? -1
+  const here = step ?? found?.stop ?? -1
   // Đang soạn dở thì mở bước nhỏ ở thẻ mới, để không mất phần chưa lưu
   const unsaved = !!onGo && !stops[EDITOR_STOPS].href
 
   const stop = stops[at]
-  const main = stop?.key === task.stop && (stop.now || finished)
+  const main = stop?.key === task.stop && (stop.now || rest || !!onGo)
   const guide = main ? task : stop?.guide
   const subs = stop ? subsOf(at, open && decodeURIComponent(open), slug) : []
   const text = stop && (guide?.text ?? (stop.left ? `Còn ${stop.left} việc` : STOPS[at].hint))
@@ -98,6 +101,7 @@ export default function JourneyBar({ journey, name, slug, onAct, onGo, onSkip, c
             <div className="jbar-act">
               {main && (task.soft && onSkip
                 ? <button type="button" className="link-btn small" onClick={onSkip}>Bỏ qua</button>
+                : alt?.end ? <FinishForm slug={alt.end} text={alt.text} className="link-btn small" />
                 : alt && alt.href !== path && <Link className="small" href={alt.href} onClick={close}>{alt.text}</Link>)}
               {guide && <TaskButton task={guide} onAct={onAct} onDone={close} />}
             </div>
@@ -114,7 +118,7 @@ export default function JourneyBar({ journey, name, slug, onAct, onGo, onSkip, c
       )}
       <ol>
         {stops.map((s, i) => {
-          const step = !!onGo && i < EDITOR_STOPS
+          const inPage = !!onGo && i < EDITOR_STOPS
           const icon = <Icon name={ICONS[s.key]} fill={here === i} />
           const common = {
             'aria-label': `${i + 1}. ${STOPS[i].title}, ${here === i ? 'bạn đang ở đây, ' : ''}${stateText(s, STOPS[i].optional)}`,
@@ -124,10 +128,10 @@ export default function JourneyBar({ journey, name, slug, onAct, onGo, onSkip, c
             onFocus: (e: FocusEvent) => { if (e.currentTarget.matches(':focus-visible')) setHover(i) },
           }
           return (
-            <li key={s.key} className={[here === i ? 'here' : '', s.now ? 'now' : '', s.done ? 'done' : '', (s.left && !s.now) || s.wait ? 'todo' : '', at === i ? 'on' : ''].filter(Boolean).join(' ')} aria-current={here === i ? 'location' : undefined}>
-              {!step && s.href
+            <li key={s.key} className={[here === i ? 'here' : '', s.now ? 'now' : '', s.done ? 'done' : '', !rest && ((s.left && !s.now && i < (step ?? stops.length)) || s.wait) ? 'todo' : '', at === i ? 'on' : ''].filter(Boolean).join(' ')} aria-current={here === i ? 'location' : undefined}>
+              {!inPage && s.href
                 ? <Link {...common} href={s.href} onClick={(e) => { if (touch.current && pin !== i) { e.preventDefault(); e.nativeEvent.stopImmediatePropagation(); setPin(i) } else close() }}>{icon}</Link>
-                : <button {...common} type="button" aria-expanded={at === i} onClick={() => { if (step) onGo!(i); setPin(!step && pin === i ? -1 : i) }}>{icon}</button>}
+                : <button {...common} type="button" aria-expanded={at === i} onClick={() => { if (inPage) onGo!(i); setPin(!inPage && pin === i ? -1 : i) }}>{icon}</button>}
             </li>
           )
         })}

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import Icon, { type IconName } from '@/components/Icon'
 import DateList from '@/components/journey/DateList'
+import FinishForm from '@/components/journey/FinishForm'
 import RecipeJourney, { NextCard } from '@/components/journey/RecipeJourney'
 import { STOPS } from '@/lib/journey'
 import { loadJourneys } from '@/lib/journey-load'
@@ -26,7 +27,9 @@ export default async function FinishPage({ params }: { params: Promise<{ slug: s
   const made = journey.stops.find((s) => s.key === 'make')!.done
   const waits = journey.stops.flatMap((s) => (s.wait ? [s.key === 'review' ? 'điều hành viên duyệt công thức' : s.key === 'dossier' ? 'các mục hồ sơ đã hẹn' : s.wait.replace('Kiểm tra', 'kiểm tra mẻ ngày')] : []))
   const dates = journey.dates ?? []
-  const head = journey.finished && waits.length
+  const head = journey.closed
+    ? { title: 'Đã kết thúc', text: 'Công thức nằm trong mục Của tôi. Bản đồ không nhắc công thức này nữa.' }
+    : journey.finished && waits.length
     ? { title: 'Phần của bạn đã xong', text: `Hồ sơ sẵn sàng. Còn lại: ${waits.join(', ')}.` }
     : journey.finished
     ? { title: 'Bạn đã đi hết 9 chặng', text: 'Công thức, mẻ thử và hồ sơ đều đã xong.' }
@@ -51,7 +54,13 @@ export default async function FinishPage({ params }: { params: Promise<{ slug: s
         <h1>{head.title}</h1>
         <p className="lead">{r.title_vi}. {head.text}</p>
       </header>
-      {!journey.finished && <NextCard journey={{ ...journey, alt: undefined }} />}
+      {!journey.finished && <NextCard journey={journey} />}
+      {journey.finished && (
+        <div className="row mb-m">
+          <Link className="btn pill" href="/recipes/new"><Icon name="add_circle" /> Tạo công thức mới</Link>
+          {journey.closed && <FinishForm slug={r.slug} open text="Mở lại công thức này" className="btn secondary pill" />}
+        </div>
+      )}
 
       {dates.length > 0 && (
         <>

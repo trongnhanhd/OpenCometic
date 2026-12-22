@@ -842,8 +842,8 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
           <button className="btn pill block" type="submit" disabled={pending}>{pending ? 'Đang lưu…' : 'Lưu nháp'}</button>
         </div>
       </aside>
-      <OwnMap />
-      <JourneyBar journey={journey} slug={slug} onAct={act} onGo={goTo} onSkip={skip} />
+      <OwnMap slug={slug} draft={slug ? undefined : { title: s.title_vi.trim(), stops: journey.stops.map(({ key, done, now }) => ({ key, done, now })) }} />
+      <JourneyBar journey={journey} slug={slug} step={step} onAct={act} onGo={goTo} onSkip={skip} />
     </form>
   )
 }
