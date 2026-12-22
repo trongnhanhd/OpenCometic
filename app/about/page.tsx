@@ -1,15 +1,39 @@
 import { LICENSE_URL } from '@/lib/labels'
 import DocLayout from '@/components/DocLayout'
+import { createPublicClient } from '@/lib/supabase/server'
 
+// Có số liệu đọc từ CSDL nên không dựng sẵn lúc build
+export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Giới thiệu & giấy phép' }
 
-export default function About() {
+/** Số liệu thư viện mở; mục nào bằng 0 thì không hiện */
+async function facts(): Promise<string[]> {
+  const db = createPublicClient()
+  const [recipes, ratings, makes] = await Promise.all([
+    db.from('recipes').select('id', { count: 'exact', head: true }).eq('status', 'published').eq('visibility', 'public'),
+    db.from('recipe_stats').select('recipe_id', { count: 'exact', head: true }).gt('rating_count', 0),
+    db.from('recipe_stats').select('recipe_id', { count: 'exact', head: true }).gt('make_count', 0),
+  ])
+  const rows: [number | null, string][] = [[recipes.count, 'công thức mở'], [ratings.count, 'công thức đã có đánh giá'], [makes.count, 'công thức đã có người làm thử']]
+  return rows.flatMap(([n, text]) => (n ? [`${n.toLocaleString('vi-VN')} ${text}`] : []))
+}
+
+export default async function About() {
+  const numbers = await facts()
   return (
-    <DocLayout title="Giới thiệu" eyebrow="Về dự án" icon="spa" toc={[{ id: 'kiem-duyet-an-toan', label: 'Kiểm duyệt an toàn' }, { id: 'tuong-thich-da', label: 'Độ tương thích với loại da' }, { id: 'giay-phep', label: 'Giấy phép' }, { id: 'mien-tru-trach-nhiem', label: 'Miễn trừ trách nhiệm' }]}>
+    <DocLayout title="Giới thiệu" eyebrow="Về dự án" icon="spa" toc={[{ id: 'dung-cong-thuc-mo', label: 'Dùng công thức mở' }, { id: 'kiem-duyet-an-toan', label: 'Kiểm duyệt an toàn' }, { id: 'tuong-thich-da', label: 'Độ tương thích với loại da' }, { id: 'giay-phep', label: 'Giấy phép' }, { id: 'mien-tru-trach-nhiem', label: 'Miễn trừ trách nhiệm' }]}>
         <p>
           OpenCosmetic là nơi cộng đồng chia sẻ công thức mỹ phẩm tự làm. Mỗi công thức ghi rõ tỷ lệ phần trăm, cách quy đổi ra gam,
           các bước, dụng cụ và nhãn thành phần INCI, để bạn có thể tải về và tự làm.
         </p>
+        {numbers.length > 0 && <p>Thư viện hiện có {numbers.join(', ')}.</p>}
+        <h2 id="dung-cong-thuc-mo">Dùng công thức mở</h2>
+        <ol>
+          <li><strong>Tìm:</strong> lọc theo nhóm, loại da, độ khó hoặc khu vực pháp lý bạn cần tuân thủ.</li>
+          <li><strong>Lấy về:</strong> tính lại theo mẻ của bạn, tải JSON hoặc CSV (Excel), hoặc in phiếu pha chế.</li>
+          <li><strong>Chế tạo:</strong> làm theo từng bước có hẹn giờ, đo pH và ghi nhật ký mẻ của mình.</li>
+          <li><strong>Đóng góp lại:</strong> đánh giá, chia sẻ ảnh, hoặc sao chép thành bản phái sinh để cải tiến.</li>
+        </ol>
         <h2 id="kiem-duyet-an-toan">Kiểm duyệt an toàn</h2>
         <ul>
           <li>Mọi công thức và cảnh báo mới đều ở trạng thái chờ duyệt. Không có đường tự động duyệt.</li>

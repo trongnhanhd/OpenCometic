@@ -27,13 +27,13 @@ export default async function RankStrip({ supabase }: { supabase: SupabaseClient
   const maxUse = Math.max(1, ...usage.map((u) => u.recipe_count))
 
   type Row = { key: string; href: string; name: string; sub: string; value: string; pct: number }
-  const boards: { key: string; title: string; hint: string; icon: 'favorite' | 'biotech'; rows: Row[]; empty: string }[] = [
+  const boards: { key: string; title: string; hint: string; icon: 'favorite' | 'biotech'; rows: Row[] }[] = [
     {
-      key: 'cong-thuc', title: 'Hạng công thức', hint: 'Điểm ★ trung bình', icon: 'favorite', empty: 'Chưa có đánh giá nào. Hãy đánh giá công thức bạn đã làm.',
+      key: 'cong-thuc', title: 'Hạng công thức', hint: 'Điểm ★ trung bình', icon: 'favorite',
       rows: rated.map((s) => ({ key: s.recipe_id, href: `/recipes/${recipes.get(s.recipe_id)!.slug}`, name: recipes.get(s.recipe_id)!.title_vi, sub: `${s.rating_count} đánh giá`, value: `${vn1(Number(s.avg_stars))} ★`, pct: (Number(s.avg_stars) / 5) * 100 })),
     },
     {
-      key: 'nguyen-lieu', title: 'Hạng nguyên liệu', hint: 'Số công thức có dùng', icon: 'biotech', empty: 'Chưa có dữ liệu.',
+      key: 'nguyen-lieu', title: 'Hạng nguyên liệu', hint: 'Số công thức có dùng', icon: 'biotech',
       rows: usage.map((u) => ({ key: u.ingredient_id, href: `/ingredients/${encodeURIComponent(u.ingredient_id)}`, name: ingName.get(u.ingredient_id) ?? u.ingredient_id, sub: '', value: `${u.recipe_count} công thức`, pct: (u.recipe_count / maxUse) * 100 })),
     },
   ]
@@ -51,15 +51,11 @@ export default async function RankStrip({ supabase }: { supabase: SupabaseClient
   )
   return (
     <section className="rank-strip" id="xep-hang" aria-label="Xếp hạng">
-      {boards.map((b) => (
+      {boards.filter((b) => b.rows.length > 0).map((b) => (
         <div key={b.key} className={`card rank-mini-card r-${b.key}`}>
           <div className="rank-mini-head"><Icon name={b.icon} /><strong>{b.title}</strong><span className="tiny muted">{b.hint}</span></div>
-          {b.rows.length === 0 ? <p className="small muted m-0">{b.empty}</p> : (
-            <>
-              {list(b.rows.slice(0, 5), 0)}
-              {b.rows.length > 5 && <details className="rank-more"><summary>Xem tới hạng {b.rows.length}</summary>{list(b.rows.slice(5), 5)}</details>}
-            </>
-          )}
+          {list(b.rows.slice(0, 5), 0)}
+          {b.rows.length > 5 && <details className="rank-more"><summary>Xem tới hạng {b.rows.length}</summary>{list(b.rows.slice(5), 5)}</details>}
         </div>
       ))}
     </section>
