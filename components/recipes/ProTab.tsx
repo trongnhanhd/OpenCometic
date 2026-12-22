@@ -3,6 +3,7 @@ import { getViewer } from '@/lib/supabase/server'
 import Icon, { type IconName } from '@/components/Icon'
 import { CATEGORY, DIFFICULTY, REQUEST_STATUS, REQUEST_TYPE, SKIN, formatVnd, label } from '@/lib/labels'
 import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
+import ProTemplates from '@/components/recipes/ProTemplates'
 import DesignForm from '@/components/recipes/DesignForm'
 
 const REQ_CHIP: Record<string, string> = { quoted: 'ai', paid: 'mint', in_progress: 'mint', shipped: 'mint', delivered: 'mint', cancelled: 'danger' }
@@ -21,10 +22,10 @@ const STANDARDS: { group: string; icon: IconName; items: string[] }[] = [
 ]
 
 /**
- * Tab "Công thức Pro" trên trang công thức: công thức do ban biên tập soạn, nút Đặt thiết kế (mở biểu mẫu khi ?dat=1),
+ * Tab "Công thức Pro" trên trang công thức: công thức do ban biên tập soạn, công thức ý tưởng dành cho gói Pro, nút Đặt thiết kế (mở biểu mẫu khi ?dat=1),
  * yêu cầu thiết kế của tôi và bộ tiêu chuẩn.
  */
-export default async function ProTab({ dat, hs }: { dat?: boolean; hs?: string }) {
+export default async function ProTab({ dat, hs, q, loai }: { dat?: boolean; hs?: string; q?: string; loai?: string }) {
   const { supabase, user, isPremium } = await getViewer()
   const [{ data }, { data: skinRows }, { data: mine }] = await Promise.all([
     supabase
@@ -50,8 +51,7 @@ export default async function ProTab({ dat, hs }: { dat?: boolean; hs?: string }
     <>
       <div className="pro-bar">
         <p className="muted small m-0">
-          Do ban biên tập soạn theo bộ tiêu chuẩn. Ai cũng xem được tên, công dụng, INCI và cảnh báo; thành viên Pro xem đủ tỷ lệ, quy trình,
-          bản in, và đặt thiết kế công thức riêng theo làn da.
+          Ai cũng xem được tên và tóm tắt. Thành viên Pro xem đủ % từng pha, cách làm, bản in, và đặt thiết kế công thức riêng theo làn da.
         </p>
         <div className="pro-bar-actions">
           {!isPremium && <Link className="btn pill secondary" href="/nang-cap">Nâng cấp Pro</Link>}
@@ -93,36 +93,37 @@ export default async function ProTab({ dat, hs }: { dat?: boolean; hs?: string }
           </table></div>
         </details>
       )}
-      {list.length === 0 ? (
-        <div className="empty-state"><Icon name="auto_awesome" /><p>Ban biên tập đang hoàn thiện những công thức Pro đầu tiên.</p></div>
-      ) : (
-        <div className="card-grid">
-          {list.map((r) => (
-            <Link key={r.id} href={`/recipes/${r.slug}`} className="card recipe-card premium-tile">
-              <span className="chip ai">Pro{!isPremium && <> <Icon name="lock" /></>}</span>
-              <h3>{r.title_vi}</h3>
-              <div className="chips">
-                <span className="chip">{label(CATEGORY, r.category)}</span>
-                <span className="chip">{label(DIFFICULTY, r.difficulty)}</span>
-                {r.skin_types.slice(0, 3).map((s) => <span key={s} className="chip">{label(SKIN, s)}</span>)}
-              </div>
-              {(r.benefits_vi || r.description_vi) && <p className="small">{(r.benefits_vi || r.description_vi)!.slice(0, 160)}{(r.benefits_vi || r.description_vi)!.length > 160 ? '…' : ''}</p>}
-              {r.target_users_vi && <p className="muted small m-0">Dành cho: {r.target_users_vi.slice(0, 100)}{r.target_users_vi.length > 100 ? '…' : ''}</p>}
-            </Link>
-          ))}
-        </div>
-      )}
-      <details className="pro-std">
-        <summary>Tiêu chuẩn của công thức Pro</summary>
-        <div className="std-grid">
-          {STANDARDS.map((g) => (
-            <div key={g.group} className="card panel">
-              <h3 className="aside-title"><Icon name={g.icon} /> {g.group}</h3>
-              <ul className="small rules-list">{g.items.map((it) => <li key={it}>{it}</li>)}</ul>
+      {list.length > 0 && (
+        <>
+          <div className="card-grid">
+            {list.map((r) => (
+              <Link key={r.id} href={`/recipes/${r.slug}`} className="card recipe-card premium-tile">
+                <span className="chip ai">Pro{!isPremium && <> <Icon name="lock" /></>}</span>
+                <h3>{r.title_vi}</h3>
+                <div className="chips">
+                  <span className="chip">{label(CATEGORY, r.category)}</span>
+                  <span className="chip">{label(DIFFICULTY, r.difficulty)}</span>
+                  {r.skin_types.slice(0, 3).map((s) => <span key={s} className="chip">{label(SKIN, s)}</span>)}
+                </div>
+                {(r.benefits_vi || r.description_vi) && <p className="small">{(r.benefits_vi || r.description_vi)!.slice(0, 160)}{(r.benefits_vi || r.description_vi)!.length > 160 ? '…' : ''}</p>}
+                {r.target_users_vi && <p className="muted small m-0">Dành cho: {r.target_users_vi.slice(0, 100)}{r.target_users_vi.length > 100 ? '…' : ''}</p>}
+              </Link>
+            ))}
+          </div>
+          <details className="pro-std">
+            <summary>Tiêu chuẩn của công thức Pro</summary>
+            <div className="std-grid">
+              {STANDARDS.map((g) => (
+                <div key={g.group} className="card panel">
+                  <h3 className="aside-title"><Icon name={g.icon} /> {g.group}</h3>
+                  <ul className="small rules-list">{g.items.map((it) => <li key={it}>{it}</li>)}</ul>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      </details>
+          </details>
+        </>
+      )}
+      <ProTemplates q={q} loai={loai} />
     </>
   )
 }

@@ -2,8 +2,10 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import Icon from '@/components/Icon'
 import AutoSubmitSelect from '@/components/AutoSubmitSelect'
-import { FORMULA_TEMPLATES, TEMPLATE_CATEGORIES, type FormulaTemplate, type TemplateCategory } from '@/lib/formula-templates'
-import { fmtPct } from '@/lib/analyze'
+import { redirect } from 'next/navigation'
+import TemplateList from '@/components/recipes/TemplateList'
+import { TEMPLATE_CATEGORIES, type FormulaTemplate, type TemplateCategory } from '@/lib/formula-templates'
+import { OPEN_TEMPLATES, PRO_TEMPLATES, TEMPLATE_CATEGORY_KEYS as cats, proTemplatesHref, searchTemplates, templateCategory } from '@/lib/template-list'
 
 export const metadata: Metadata = {
   title: 'Mẫu công thức',
@@ -11,40 +13,28 @@ export const metadata: Metadata = {
     'Khung tài liệu cho từng loại sản phẩm: khí hậu, cách dùng, khoảng % từng pha, hoạt chất, chất bảo quản, pH, cách làm mẫu, dụng cụ, thử ổn định và kiểm vi sinh.',
 }
 
-const range = (a: number, b: number) => (a === b ? fmtPct(a) : `${fmtPct(a)}–${fmtPct(b)}`)
-
-/** Kiểu mẫu: cơ bản (khung chuẩn), ý tưởng mới, cảnh báo (không khuyến nghị tự làm) */
+/** Kiểu mẫu: cơ bản (khung chuẩn), cảnh báo (không khuyến nghị tự làm). Ý tưởng dành cho gói Pro nằm ở thẻ Công thức Pro. */
 const KINDS = {
   'co-ban': 'Mẫu cơ bản',
-  'y-tuong': 'Ý tưởng mới',
   'canh-bao': 'Cảnh báo',
 } as const
 type Kind = keyof typeof KINDS
-const kindOf = (t: FormulaTemplate): Kind => (t.notRecommended ? 'canh-bao' : t.idea ? 'y-tuong' : 'co-ban')
+const kindOf = (t: FormulaTemplate): Kind => (t.notRecommended ? 'canh-bao' : 'co-ban')
 /** Tên nhóm trong danh sách của một loại sản phẩm */
-const KIND_TITLE: Record<Kind, string> = { 'co-ban': 'Mẫu cơ bản', 'y-tuong': 'Ý tưởng mới', 'canh-bao': 'Không nên tự làm' }
-const KIND_ORDER: Kind[] = ['co-ban', 'y-tuong', 'canh-bao']
+const KIND_TITLE: Record<Kind, string> = { 'co-ban': 'Mẫu cơ bản', 'canh-bao': 'Không nên tự làm' }
+const KIND_ORDER: Kind[] = ['co-ban', 'canh-bao']
 
 type SP = { loai?: string; xem?: string; q?: string }
 
-/** Bỏ dấu tiếng Việt để tìm "kem nen" vẫn ra "kem nền" */
-const fold = (v: string) => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase()
-
 export default async function TemplatesPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
-  const cats = Object.keys(TEMPLATE_CATEGORIES) as TemplateCategory[]
-  const loai = cats.includes(sp.loai as TemplateCategory) ? (sp.loai as TemplateCategory) : null
-  const xem = sp.xem && sp.xem in KINDS ? (sp.xem as Kind) : null
+  const loai = templateCategory(sp.loai)
   const q = (sp.q ?? '').trim().slice(0, 80)
-  // Tìm theo tên và tóm tắt, không dấu. Khớp nguyên cụm trước ("kem nền"); không có mẫu nào thì mới khớp từng từ.
-  const needle = fold(q).replace(/\s+/g, ' ')
-  const hay = (t: FormulaTemplate) => fold(`${t.name} ${t.summary}`)
-  const base = FORMULA_TEMPLATES.filter((t) => !xem || kindOf(t) === xem)
-  let byKind = needle ? base.filter((t) => hay(t).includes(needle)) : base
-  if (needle && !byKind.length) {
-    const words = needle.split(' ')
-    byKind = base.filter((t) => words.every((w) => hay(t).includes(w)))
-  }
+  if (sp.xem === 'y-tuong') redirect(proTemplatesHref({ loai, q }))
+  const xem = sp.xem && sp.xem in KINDS ? (sp.xem as Kind) : null
+  const byKind = searchTemplates(OPEN_TEMPLATES.filter((t) => !xem || kindOf(t) === xem), q)
+  const pro = searchTemplates(PRO_TEMPLATES, q)
+  const proIn = (c: TemplateCategory | null) => pro.filter((t) => !c || t.category === c).length
   const countIn = (c: TemplateCategory) => byKind.filter((t) => t.category === c).length
   const shown = (loai ? [loai] : cats).filter((c) => countIn(c) > 0)
   const total = shown.reduce((n, c) => n + countIn(c), 0)
@@ -94,6 +84,9 @@ export default async function TemplatesPage({ searchParams }: { searchParams: Pr
       </div>
 
       {!shown.length && <p className="muted">Không có mẫu nào khớp bộ lọc.</p>}
+      {!browsing && !xem && proIn(loai) > 0 && (
+        <p><Link className="btn secondary pill small-btn" href={proTemplatesHref({ loai, q })}><Icon name="auto_awesome" /> Xem {proIn(loai)} công thức Pro{loai ? ' cùng loại' : ' khớp từ khoá'}</Link></p>
+      )}
 
       {browsing && (
         <div className="template-cats">
@@ -101,7 +94,7 @@ export default async function TemplatesPage({ searchParams }: { searchParams: Pr
             <Link key={c} id={c} href={`/mau-cong-thuc?loai=${c}`} className="card template-card">
               <h2>{TEMPLATE_CATEGORIES[c].label}</h2>
               <span className="small muted">{TEMPLATE_CATEGORIES[c].hint}</span>
-              <span className="small">{countIn(c)} mẫu</span>
+              <span className="small">{countIn(c)} mẫu{proIn(c) > 0 && ` · ${proIn(c)} công thức Pro`}</span>
             </Link>
           ))}
         </div>
@@ -116,20 +109,8 @@ export default async function TemplatesPage({ searchParams }: { searchParams: Pr
             {kinds.map(({ k, list }, i) => (
               // Nhóm đầu mở sẵn; đang tìm theo từ khoá thì mở hết để không giấu kết quả
               <details key={k} open={i === 0 || !!q}>
-                <summary>{KIND_TITLE[k]} ({list.length}){k === 'y-tuong' && <span className="badge premium">Pro</span>}</summary>
-                <ul className="template-list">
-                  {list.map((t) => (
-                    <li key={t.slug}>
-                      <Link prefetch={false} href={`/mau-cong-thuc/${t.slug}`}>{t.name}</Link>
-                      <span className="small muted template-sum">{t.idea ? t.idea.split('. ')[0] + '.' : t.summary}</span>
-                      {!t.notRecommended && (
-                        <span className="small muted">
-                          {t.level} · {t.productType === 'rinse_off' ? 'Rửa trôi' : 'Lưu trên da'} · {t.ph ? `pH ${range(t.ph[0], t.ph[1]).replace(/%/g, '')}` : 'Không nước'}
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
+                <summary>{KIND_TITLE[k]} ({list.length})</summary>
+                <TemplateList list={list} />
               </details>
             ))}
           </section>
