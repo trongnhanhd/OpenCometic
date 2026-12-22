@@ -3,7 +3,6 @@ import { getViewer } from '@/lib/supabase/server'
 import { readLibrary } from '@/lib/library-load'
 import Icon, { type IconName } from '@/components/Icon'
 import AutoSubmitSelect from '@/components/AutoSubmitSelect'
-import DevFlow from '@/components/DevFlow'
 import { PRICE_STAT_SELECT, cheapestByIngredient, per100g, type PriceStat } from '@/lib/suppliers'
 import { ING_FUNCTION, ING_PHASE, avg, doseRange, fnLabel, type ReviewStats } from '@/lib/ingredients'
 import { togglePantryItem } from '@/app/my/pantry/actions'
@@ -101,7 +100,6 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
 
   return (
     <>
-    <DevFlow current={1} />
     {tray.length > 0 && (
       <nav className="tray-dock" aria-label="Khay công thức">
         <a href="#khay"><Icon name="science" /> Khay: <strong>{tray.length}</strong> nguyên liệu</a>

@@ -8,7 +8,7 @@ import { updateMyWarning, updateProfile } from './actions'
 import { researchTodos, type TodoCheck, type TodoMake, type TodoSource, type TodoUse } from '@/lib/research-todo'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Công thức của tôi' }
+export const metadata = { title: 'Của tôi' }
 
 type MyWarning = {
   id: string
@@ -92,14 +92,17 @@ export default async function MyRecipes() {
       { href: '/mau-cong-thuc', title: 'Mẫu hồ sơ công thức', hint: '% từng pha, pH, ổn định, vi sinh' },
       { href: '/my/batches', title: 'Nhật ký mẻ', hint: 'pH, mùi, màu theo tuần' },
       { href: '/my/prices', title: 'Giá của tôi', hint: 'chi phí mỗi mẻ' },
+      { href: '/my/pif', title: 'Hồ sơ PIF', hint: 'hồ sơ sản phẩm trước khi gia công' },
     ] },
     { title: 'Mua và chia sẻ', icon: 'storefront', links: [
       { href: '/shopping', title: 'Giỏ đi chợ', hint: 'gộp nhiều công thức' },
       { href: '/my/watches', title: 'Theo dõi nguyên liệu', hint: 'giảm giá, nguồn gần bạn' },
       { href: '/sharing#cua-toi', title: 'Chia lẻ và tin cần', hint: 'tin của bạn' },
       { href: '/group-buys#cua-toi', title: 'Mua chung', hint: 'đợt tổ chức và tham gia' },
+      { href: '/my/orders', title: 'Đơn bộ kit', hint: 'đã đặt và khách đặt' },
     ] },
     { title: 'Cộng đồng', icon: 'forum', links: [
+      { href: '/feed', title: 'Bảng tin', hint: 'người bạn theo dõi' },
       { href: '/community?mine=1', title: 'Bài viết của tôi', hint: 'bài đã đăng' },
       { href: '#canh-bao', title: 'Cảnh báo tôi đề xuất', hint: `${warnings.length} cảnh báo` },
       { href: '/my/appeals', title: 'Kháng nghị', hint: 'quyết định kiểm duyệt' },

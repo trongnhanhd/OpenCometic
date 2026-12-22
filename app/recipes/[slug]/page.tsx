@@ -412,7 +412,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
 
       <Flash />
 
-      {(published || isAuthor) && <DevFlow current={3} slug={r.slug} />}
+      {isAuthor && <DevFlow current={3} slug={r.slug} />}
       <header className="recipe-hero">
         <div className="hero-badges">
           {r.visibility === 'exclusive' && <span className="badge">Công thức độc quyền</span>}

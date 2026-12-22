@@ -117,7 +117,7 @@ export default async function InciCatalogPage({ searchParams }: { searchParams: 
         <Link href="/giai-ma-nhan">Phân tích thành phần mỹ phẩm</Link><span aria-hidden="true">/</span><span>Danh mục INCI</span>
       </nav>
       <header className="page-head">
-        <span className="chip doc-eyebrow"><Icon name="science" /> Công thức</span>
+        <span className="chip doc-eyebrow"><Icon name="biotech" /> Nguyên liệu</span>
         <h1>Danh mục INCI</h1>
         <p className="lead">
           Các tên INCI mà trang Phân tích thành phần mỹ phẩm nhận diện được: nguyên liệu trong thư viện và các chất trong danh mục CosIng của EU. Bấm tên một

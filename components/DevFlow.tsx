@@ -3,6 +3,7 @@ import Link from 'next/link'
 /**
  * Thanh "Bạn đang ở đâu" trên trục phát triển sản phẩm, 5 chặng:
  * Ý tưởng (nguyên liệu, nguồn riêng, nhãn, hồ sơ da) → Pha → Công thức → Làm và thử (đi chợ, ghi mẻ) → Hồ sơ.
+ * Chỉ dùng ở trang của người đang phát triển công thức của chính họ; người chỉ xem hay tra cứu không cần thấy.
  * Khi biết công thức (slug), các chặng sau trỏ thẳng tới đúng công thức đó.
  */
 export type FlowStage = 1 | 2 | 3 | 4 | 5

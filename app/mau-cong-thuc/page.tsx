@@ -50,9 +50,9 @@ export default async function TemplatesPage({ searchParams }: { searchParams: Pr
 
   return (
     <>
-      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Xưởng của tôi</Link><span aria-hidden="true">/</span><span>Mẫu hồ sơ công thức</span></nav>
+      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/lab">Tự pha</Link><span aria-hidden="true">/</span><span>Mẫu hồ sơ công thức</span></nav>
       <header className="page-head">
-        <span className="chip doc-eyebrow"><Icon name="inventory_2" /> Xưởng</span>
+        <span className="chip doc-eyebrow"><Icon name="handyman" /> Tự pha</span>
         <h1>Mẫu hồ sơ công thức</h1>
         <p className="lead">
           Mỗi loại sản phẩm có một khung tài liệu điền sẵn gợi ý: viết cho khí hậu nóng ẩm Việt Nam, kèm khoảng % từng pha, pH, cách làm mẫu,

@@ -11,7 +11,6 @@ import { gbPerG } from '@/lib/groupbuys'
 import { decodeRows } from '@/lib/lab'
 import { SOURCE_KIND, SOURCE_STAGE } from '@/lib/sources'
 import Flash from '@/components/Flash'
-import DevFlow from '@/components/DevFlow'
 import { addBoughtToPantry } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -203,7 +202,6 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
       <nav className="crumbs small" aria-label="Đường dẫn">
         <Link href="/ingredients">Nguyên liệu</Link><span aria-hidden="true">/</span><span>Giỏ đi chợ</span>
       </nav>
-      <DevFlow current={4} slug={picks.length === 1 && !draft ? picks[0].slug : null} />
       <header className="page-head">
         <h1>Giỏ đi chợ nhiều công thức</h1>
         <p className="lead">

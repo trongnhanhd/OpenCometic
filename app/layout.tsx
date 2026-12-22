@@ -13,9 +13,8 @@ import Icon, { ICON_FONT_URL } from '@/components/Icon'
 import NavGroup from '@/components/NavGroup'
 import NavLink from '@/components/NavLink'
 import { LogoSvg } from '@/lib/brand-icon'
-import { FEATURE_GROUPS, menuGroups } from '@/lib/features'
-
-const WORKSHOP = FEATURE_GROUPS.find((g) => g.key === 'workshop')!.items
+import { menuGroups } from '@/lib/features'
+import { loadMarketOpen } from '@/lib/market-open'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -54,12 +53,18 @@ const THEME_SCRIPT = `try{var t=localStorage.getItem('theme');var r=document.doc
 
 async function Nav() {
   // Chưa cấu hình Supabase (vd. lần build đầu): hiện menu tối thiểu
-  const viewer = SUPABASE_URL && SUPABASE_KEY ? await getViewer() : null
+  const ready = !!(SUPABASE_URL && SUPABASE_KEY)
+  const [viewer, market] = ready
+    ? await Promise.all([getViewer(), loadMarketOpen()])
+    : [null, { suppliers: false, kits: false, group_buys: false }]
+  const groups = menuGroups(market)
   const unread = viewer?.user
     ? (await viewer.supabase.from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null)).count ?? 0
     : 0
   const user = viewer?.user
   const staff = viewer?.isStaff
+  // Khách bấm "Của tôi" thì tới thẳng trang đăng nhập rồi quay lại
+  const mineHref = user ? '/my' : '/login?next=/my'
   return (
     <>
       <NavMenus />
@@ -71,12 +76,8 @@ async function Nav() {
       </details>
       <nav className="site-nav" aria-label="Điều hướng chính">
         <div className="nav-main">
-          {menuGroups().map((g, i, all) => (
-            <NavGroup
-              key={g.key} label={g.label} short={g.short} icon={g.icon} desc={g.desc} align={i >= all.length - 2 ? 'right' : undefined}
-              items={g.items.map((f) => ({ key: f.key, href: f.href, label: f.label, desc: f.desc, pro: f.access === 'premium' }))}
-            />
-          ))}
+          {groups.map((g) => <NavGroup key={g.key} group={g} />)}
+          <NavLink className="nav-solo" href={mineHref}><Icon name="person" /><span>Của tôi</span></NavLink>
         </div>
         <div className="nav-user">
           <span className="nav-theme"><ThemeToggle compact /></span>
@@ -93,23 +94,9 @@ async function Nav() {
                     {viewer?.isPremium ? <>Gói Pro <span aria-hidden="true">✦</span></> : <>Gói Miễn phí · <strong>Nâng cấp Pro</strong></>}
                   </Link>
                   <hr />
-                  <Link href="/my">Trang của tôi</Link>
-                  <Link href={`/u/${user.id}`}>Hồ sơ công khai</Link>
-                  <Link href="/feed">Bảng tin</Link>
-                  <Link href="/my/collections">Bộ sưu tập và yêu thích</Link>
-                  <Link href="/my/skin">Hồ sơ da</Link>
+                  <Link href="/my">Của tôi</Link>
                   <Link href="/my/account">Tài khoản và bảo mật</Link>
-                  <hr />
-                  {WORKSHOP.map((f) => <Link key={f.key} href={f.href}>{f.label}</Link>)}
-                  <Link href="/my/watches">Theo dõi nguyên liệu</Link>
-                  {staff && (
-                    <>
-                      <hr />
-                      <Link href="/admin">Kiểm duyệt</Link>
-                      <Link href="/admin/requests">Yêu cầu độc quyền</Link>
-                      <Link href="/admin/premium">Đơn gói Pro</Link>
-                    </>
-                  )}
+                  {staff && <Link href="/admin">Quản trị</Link>}
                   <hr />
                   <form action="/auth/signout" method="post">
                     <button className="linkish" type="submit">Đăng xuất</button>
@@ -123,14 +110,12 @@ async function Nav() {
         </div>
       </nav>
       <nav className="tab-bar" aria-label="Điều hướng nhanh">
-        <NavLink href="/"><Icon name="science" /><span>Công thức</span></NavLink>
-        <NavLink href="/ingredients"><Icon name="biotech" /><span>Nguyên liệu</span></NavLink>
-        <NavLink href="/community"><Icon name="groups" /><span>Cộng đồng</span></NavLink>
-        {user ? (
-          <NavLink href="/my"><Icon name="person" /><span>Của tôi</span></NavLink>
-        ) : (
-          <NavLink href="/suppliers"><Icon name="storefront" /><span>Nơi mua</span></NavLink>
-        )}
+        {groups.map((g) => (
+          <NavLink key={g.key} href={g.items[0].href} also={[...g.items.map((i) => i.href), ...(g.also ?? [])]}>
+            <Icon name={g.icon} /><span>{g.label}</span>
+          </NavLink>
+        ))}
+        <NavLink href={mineHref}><Icon name="person" /><span>Của tôi</span></NavLink>
       </nav>
     </>
   )
@@ -170,6 +155,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/governance">Quy chế điều hành</Link>
                 <Link href="/transparency">Minh bạch kiểm duyệt</Link>
                 <Link href="/nang-cap#so-sanh">Gói Miễn phí và Pro</Link>
+                <Link href="/suppliers">Nơi bán nguyên liệu</Link>
                 <a href="https://github.com/trongnhanhd/OpenCometic/blob/main/CONTRIBUTING.md">Đóng góp mã nguồn</a>
               </div>
               <div>
