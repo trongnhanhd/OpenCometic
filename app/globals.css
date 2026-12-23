@@ -1686,7 +1686,7 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
    Bảng màu đã kiểm tra bằng validate_palette (sáng trên #FFFFFF, tối trên #1B211E):
    7 màu phân loại theo thứ tự cố định, cặp phân kỳ xanh–đỏ, màu trạng thái luôn đi kèm biểu tượng và nhãn.
    --------------------------------------------------------------------------- */
-:is(.lab, .history, .optimize, .skin-match, .ing-fit, .fb-insight) {
+:is(.lab, .history, .optimize, .skin-match, .ing-fit, .fb-insight, .skin-page, .label-charts) {
   --viz-1: #257de0; --viz-2: #f47230; --viz-3: #00b894; --viz-4: #f2a600; --viz-5: #ee7fac; --viz-6: #008a17; --viz-7: #6a4ce2;
   --viz-pos: #257de0; --viz-neg: #ec4647; --viz-soft: #b6d5f8; --viz-grid: #e7e7e7; --viz-axis: #c2c2c2; --viz-mid: #efefef;
   --st-critical: #dc3c3d; --st-serious: #f18a59; --st-warning: #fbb315; --st-good: #0aac23;
@@ -1695,7 +1695,7 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .lab {
   display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 1.25rem; align-items: start;
 }
-:is(:root[data-theme='dark'], :root.auto-dark) :is(.lab, .history, .optimize, .skin-match, .ing-fit, .fb-insight) {
+:is(:root[data-theme='dark'], :root.auto-dark) :is(.lab, .history, .optimize, .skin-match, .ing-fit, .fb-insight, .skin-page, .label-charts) {
   --viz-1: #338ced; --viz-2: #e76624; --viz-3: #00a888; --viz-4: #d28e05; --viz-5: #e24d8b; --viz-6: #0aac23; --viz-7: #9887ef;
   --viz-pos: #338ced; --viz-neg: #eb6263; --viz-soft: #24476e; --viz-grid: #303030; --viz-axis: #474747; --viz-mid: #383838;
 }
@@ -2915,4 +2915,34 @@ form.editor label.water-check { margin: 0 0 1rem; }
   .rt-chip { font-size: 0.64rem; padding: 0.1rem; justify-content: center; }
   .rt-chip-text { display: none; }
   .rt-list > li { flex-wrap: wrap; }
+}
+
+/* Biểu đồ của trang phân tích thành phần */
+.label-charts { display: grid; gap: 0.6rem; margin: 1rem 0; }
+.label-charts .viz { margin: 0; }
+.label-charts .analyze-h3 { margin-bottom: 0.2rem; }
+.imx { display: grid; gap: 0.2rem; overflow-x: auto; }
+.imx-row { display: grid; grid-template-columns: minmax(7rem, 13rem) repeat(var(--imx-n, 12), minmax(1.5rem, 2.1rem)); gap: 0.2rem; align-items: center; justify-content: start; }
+.imx-head > span { font-size: 0.72rem; color: var(--muted); text-align: center; }
+.imx-name { display: flex; align-items: center; gap: 0.3rem; font-size: 0.8rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.imx-cell { display: flex; align-items: center; justify-content: center; height: 1.8rem; border: 1px solid var(--line); border-radius: 6px; }
+.imx-cell > .icon { font-size: 1rem; }
+.imx-self { background: var(--line); border-color: transparent; }
+.imx-support { background: color-mix(in srgb, var(--st-good, #0aac23) 16%, transparent); color: var(--st-good, #0aac23); border-color: transparent; }
+.imx-needs { background: color-mix(in srgb, var(--st-warning, #fbb315) 20%, transparent); color: var(--st-warning, #b07c00); border-color: transparent; }
+.imx-clash { background: color-mix(in srgb, var(--st-critical, #dc3c3d) 16%, transparent); color: var(--st-critical, #dc3c3d); border-color: transparent; }
+.imx-key { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; padding: 0; margin: 0.3rem 0 0; font-size: 0.8rem; }
+.imx-key > li { display: inline-flex; align-items: center; gap: 0.25rem; }
+.imx-key > li.imx-support > .icon { color: var(--st-good, #0aac23); }
+.imx-key > li.imx-needs > .icon { color: var(--st-warning, #b07c00); }
+.imx-key > li.imx-clash > .icon { color: var(--st-critical, #dc3c3d); }
+.imx-list { list-style: none; padding: 0; margin: 0.4rem 0 0; display: grid; gap: 0.3rem; }
+.imx-list > li { display: flex; gap: 0.4rem; align-items: flex-start; }
+.imx-list > li.imx-support > .icon { color: var(--st-good, #0aac23); }
+.imx-list > li.imx-needs > .icon { color: var(--st-warning, #b07c00); }
+.imx-list > li.imx-clash > .icon { color: var(--st-critical, #dc3c3d); }
+@media (max-width: 640px) {
+  .imx-row { grid-template-columns: 1.6rem repeat(var(--imx-n, 12), minmax(1.3rem, 1fr)); }
+  .imx-name { font-size: 0; gap: 0; }
+  .imx-name .rt-no { font-size: 0.75rem; }
 }
