@@ -9,6 +9,8 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   if (!isStaff) return <>{children}</>
   const items: { href: string; label: string; icon: IconName; exact?: boolean; admin?: boolean }[] = [
     { href: '/admin', label: 'Tổng quan', icon: 'gavel', exact: true },
+    { href: '/admin/recipes', label: 'Công thức', icon: 'menu_book' },
+    { href: '/admin/warnings', label: 'Cảnh báo', icon: 'health_and_safety' },
     { href: '/admin/reports', label: 'Báo cáo', icon: 'warning' },
     { href: '/admin/community', label: 'Cộng đồng', icon: 'forum' },
     { href: '/admin/photos', label: 'Ảnh', icon: 'face' },

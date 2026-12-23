@@ -1096,7 +1096,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           ) : (
             <> Không còn cảnh báo nguy hiểm nào chặn xuất bản.</>
           )}
-          {isStaff && <> <Link href={`/admin#${(blockers as string[] | null)?.[0] ?? r.id}`}>{(blockers as string[] | null)?.length ? 'Xử lý cảnh báo này' : 'Mở trong trang kiểm duyệt'}</Link>.</>}
+          {isStaff && <> <Link href={(blockers as string[] | null)?.length ? `/admin/warnings#${(blockers as string[])[0]}` : `/admin/recipes?q=${r.id}`}>{(blockers as string[] | null)?.length ? 'Xử lý cảnh báo này' : 'Mở trong trang kiểm duyệt'}</Link>.</>}
           {r.status === 'rejected' && isAuthor && (
             <div className="mt-s">
               Điều hành viên đã trả công thức về để sửa. Bấm <Link href={`/recipes/${r.slug}/edit`}>Sửa</Link>: khi lưu, công thức chuyển về nháp,

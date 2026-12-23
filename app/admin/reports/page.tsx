@@ -100,7 +100,7 @@ export default async function AdminReportsPage({ searchParams }: { searchParams:
         <h1>Báo cáo vi phạm</h1>
       <p className="lead">
         Thành viên báo cáo công thức, bình luận, bài và trả lời cộng đồng, đánh giá nguyên liệu. Xử lý một báo cáo sẽ đóng mọi báo cáo
-        đang mở của cùng nội dung. Công thức bị báo cáo được gỡ hoặc trả về ở <Link href="/admin#cong-thuc">trang kiểm duyệt công thức</Link>.
+        đang mở của cùng nội dung. Công thức bị báo cáo được gỡ hoặc trả về ở <Link href="/admin/recipes?nhom=dang-dang">trang kiểm duyệt công thức</Link>.
       </p>
       </header>
       <Flash />

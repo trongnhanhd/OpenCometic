@@ -4,6 +4,8 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
+import { PHOTO_BUCKET } from '@/lib/photos'
+import type { BulkResult } from '@/components/admin/BulkList'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
 
@@ -14,26 +16,30 @@ async function done(error: { message: string } | null, ok: string, hash = ''): P
   redirect('/admin' + hash)
 }
 
-export async function reviewWarning(form: FormData) {
+const clean = (ids: unknown) => (Array.isArray(ids) ? ids.filter((x): x is string => typeof x === 'string').slice(0, 100) : [])
+
+/** Kiểm duyệt một hoặc nhiều công thức. Mỗi công thức có kết quả riêng; quyền và quy tắc xuất bản do CSDL kiểm tra. */
+export async function moderateRecipes(action: string, ids: string[], note: string, approve: boolean): Promise<BulkResult> {
   const supabase = await createClient()
-  const status = str(form, 'status')
-  const { error } = await supabase.rpc('review_warning', {
-    p_id: str(form, 'id'),
-    p_status: status,
-    p_note: str(form, 'note') || null,
+  const { data, error } = await supabase.rpc('moderate_recipes', {
+    p_ids: clean(ids), p_action: String(action), p_note: String(note ?? '').trim() || null, p_approve_system: approve === true,
   })
-  await done(error, `Đã chuyển cảnh báo ${str(form, 'id')} sang “${status}”.`, '#canh-bao')
+  if (error) return { done: 0, failed: [], error: error.message }
+  const rows = (data ?? []) as { title: string; ok: boolean; message: string | null; photo_paths: string[] | null }[]
+  // Ảnh của công thức đã xoá: dọn luôn tệp trong kho
+  const paths = rows.flatMap((r) => (r.ok ? r.photo_paths ?? [] : []))
+  if (action === 'delete' && paths.length) await supabase.storage.from(PHOTO_BUCKET).remove(paths)
+  revalidatePath('/', 'layout')
+  return { done: rows.filter((r) => r.ok).length, failed: rows.filter((r) => !r.ok).map((r) => ({ title: r.title, message: r.message ?? 'Không rõ lý do' })) }
 }
 
-export async function setRecipeStatus(form: FormData) {
+export async function moderateWarnings(status: string, ids: string[], note: string): Promise<BulkResult> {
   const supabase = await createClient()
-  const status = str(form, 'status')
-  const { error } = await supabase.rpc('set_recipe_status', {
-    p_id: str(form, 'id'),
-    p_status: status,
-    p_note: str(form, 'note') || null,
-  })
-  await done(error, `Đã chuyển công thức ${str(form, 'id')} sang “${status}”.`, '#cong-thuc')
+  const { data, error } = await supabase.rpc('moderate_warnings', { p_ids: clean(ids), p_status: String(status), p_note: String(note ?? '').trim() || null })
+  if (error) return { done: 0, failed: [], error: error.message }
+  const rows = (data ?? []) as { warning_id: string; ok: boolean; message: string | null }[]
+  revalidatePath('/', 'layout')
+  return { done: rows.filter((r) => r.ok).length, failed: rows.filter((r) => !r.ok).map((r) => ({ title: r.warning_id, message: r.message ?? 'Không rõ lý do' })) }
 }
 
 export async function setExpert(form: FormData) {
