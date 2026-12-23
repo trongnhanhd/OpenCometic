@@ -145,7 +145,7 @@ export const BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Tốt với nấm, kém hơn với vi khuẩn. Hỗn hợp với benzyl alcohol giúp bù điểm yếu này và được nhiều chứng nhận tự nhiên chấp nhận.',
     suits: 'Hợp với kem và lotion hơi axit. Không dùng cho bình xịt phun sương nén khí.',
     making: 'Người mới nên mua hỗn hợp lỏng vì bột nguyên chất khó tan trong nước. Có thể làm sản phẩm ngả vàng khi gặp vết sắt, nên thêm chất tạo phức.',
-    src: [],
+    src: ['dhaSafety'],
   },
   ing_caprylyl_glycol: {
     lead: 'Caprylyl glycol vừa làm mềm da vừa hỗ trợ chất bảo quản, có mặt trong nhiều sản phẩm cho da nhạy cảm.',
@@ -181,7 +181,7 @@ export const BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Lượng rất nhỏ đã cho gel đặc và giữ được hạt lơ lửng. Gel yếu đi rõ rệt khi gặp muối và chất điện ly.',
     suits: 'Hợp với gel dưỡng, gel mụn, gel rửa tay. Không hợp với công thức nhiều SAP, natri PCA, kẽm PCA hoặc quá axit.',
     making: 'Rắc bột lên mặt nước, để ngấm rồi mới khuấy nhẹ. Sau đó nhỏ dung dịch kiềm loãng tới khi đặc lại, đo pH. Khuấy quá mạnh sẽ nhốt bọt khí.',
-    src: [],
+    src: ['carbomerSafety'],
   },
   ing_hec: {
     lead: 'Hydroxyethylcellulose (HEC) là chất tạo gel từ cellulose, cho gel trong, mượt và chịu muối tốt.',
@@ -245,7 +245,7 @@ export const BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Phản ứng với dầu tạo thành xà phòng và glycerin. Với lượng rất nhỏ, xút trung hoà carbomer hoặc axit trong serum.',
     suits: 'Chỉ dành cho người đã nắm quy tắc an toàn. Làm nơi thoáng, xa trẻ em và thú nuôi.',
     making: 'Luôn cho xút vào nước, không đổ nước vào xút. Đeo găng, kính, không dùng đồ nhôm. Xà phòng cần tính lượng xút theo từng loại dầu. Nếu dính da, rửa ngay dưới vòi nước nhiều phút.',
-    src: [],
+    src: ['hydroxideSafety'],
   },
   // Giữ ẩm, dung môi
   ing_propanediol: {

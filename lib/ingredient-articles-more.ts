@@ -298,10 +298,10 @@ export const MORE_ACTIVE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_hydrolyzed_pearl: {
     lead: 'Ngọc trai thuỷ phân là axit amin và khoáng canxi từ ngọc trai, chủ yếu giúp giữ ẩm bề mặt da.',
-    does: 'Hỗ trợ da ẩm và mềm. Lời quảng cáo làm trắng chưa có thử nghiệm lâm sàng đáng tin cậy đứng sau.',
+    does: 'Hỗ trợ da ẩm và mềm. Khi so sánh trên da người, bột ngọc trai siêu mịn giữ ẩm tốt hơn loại tan trong nước. Lời quảng cáo làm trắng chưa có thử nghiệm lâm sàng đáng tin cậy.',
     suits: 'Hợp với toner, serum dưỡng ẩm. Người dị ứng động vật có vỏ nên thử trước.',
     making: 'Tan trong nước, dễ dùng. Cẩn thận khi phối với carbomer vì khoáng chất có thể làm gel loãng đi.',
-    src: [],
+    src: ['pearlPowder'],
   },
   ing_piroctone_olamine: {
     lead: 'Piroctone olamine là hoạt chất trị gàu dịu, giúp giảm nấm men trên da đầu và tan được nên dầu gội vẫn trong.',
@@ -568,14 +568,14 @@ export const MORE_BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Làm cứng hỗn hợp dầu, tạo độ bóng cho son. Cứng hơn sáp ong nên cần ít hơn.',
     suits: 'Hợp với son thỏi, balm, sáp thơm. Dùng quá nhiều son sẽ giòn và khó thoa.',
     making: 'Chảy ở khoảng 68 đến 73 °C. Thử độ cứng trên đĩa lạnh trước khi đổ khuôn, vì đổi sáp là phải chỉnh lại tỉ lệ.',
-    src: [],
+    src: ['waxSafety'],
   },
   ing_ipm: {
     lead: 'Isopropyl myristate giúp dầu và balm khô thoáng, bớt nhờn dính, nhưng không hợp với da dễ nổi mụn.',
-    does: 'Là ester lỏng rất nhẹ, tăng độ trượt, hoà tan hương và giúp hoạt chất thấm tốt hơn.',
+    does: 'Là ester lỏng rất nhẹ, tăng độ trượt, hoà tan hương và giúp hoạt chất thấm tốt hơn. Thử nghiệm trên tai thỏ xếp chất này vào nhóm dễ gây bít tắc, dù kết quả đó không hoàn toàn đúng cho da người.',
     suits: 'Hợp với dầu xịt thân, lăn khử mùi, dầu tẩy trang. Da mặt dễ nổi mụn nên chọn ester khác.',
     making: 'Phối vài phần trăm vào pha dầu là thấy khác biệt. Chất này làm mềm một số loại nhựa, nên thử chai trước khi đóng.',
-    src: [],
+    src: ['comedogenic'],
   },
   // Bột, khoáng, màu
   ing_arrowroot_powder: {
@@ -639,14 +639,14 @@ export const MORE_BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Trong kem nước trong dầu, một lượng nhỏ muối giữ các giọt nước ổn định. Khi ngâm tắm, bằng chứng về việc hấp thu magie qua da còn yếu.',
     suits: 'Hợp với muối tắm, kem dạng nước trong dầu. Không dùng để ổn định kem dầu trong nước.',
     making: 'Hoà tan vào pha nước trước khi nhũ hoá. Muối làm loãng gel carbomer, nên không phối hai thứ này.',
-    src: [],
+    src: ['magnesiumSulfateSafety'],
   },
   ing_magnesium_hydroxide: {
     lead: 'Magie hydroxit là lựa chọn khử mùi không nhôm, dịu hơn baking soda với vùng nách nhạy cảm.',
     does: 'Làm bề mặt da kiềm nhẹ, môi trường mà vi khuẩn gây mùi khó hoạt động. Không ngăn tiết mồ hôi. Nghiên cứu trên người còn ít.',
     suits: 'Hợp với lăn và sáp khử mùi, nhất là khi đã bị rát vì baking soda.',
     making: 'Không tan trong nước nên cần chất tạo đặc để giữ lơ lửng, lắc trước khi dùng. Làm tăng pH nên phải chọn chất bảo quản còn hoạt động ở môi trường kiềm.',
-    src: [],
+    src: ['hydroxideSafety'],
   },
   ing_zinc_ricinoleate: {
     lead: 'Kẽm ricinoleat khử mùi bằng cách giữ lấy phân tử gây mùi, hợp với lăn khử mùi cho da nhạy cảm.',
@@ -724,7 +724,7 @@ export const MORE_BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Axit carnosic làm chậm quá trình oxy hoá dầu. Đây không phải chất bảo quản và không diệt vi khuẩn.',
     suits: 'Hợp với dầu dưỡng, balm, xà phòng, kem nhiều dầu dễ ôi.',
     making: 'Cho vào dầu càng sớm càng tốt, vì dầu đã ôi thì không cứu được. Loại rất đặc, hơ ấm chai trước khi cân. Có thể để lại mùi thảo mộc nhẹ.',
-    src: [],
+    src: ['rosemarySafety'],
   },
   ing_sodium_cocoate: {
     lead: 'Natri cocoat là xà phòng làm từ dầu dừa, tạo nhiều bọt, sạch mạnh nhưng dễ khô da.',

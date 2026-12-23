@@ -57,10 +57,10 @@ export const PLANT_ACTIVE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_honeysuckle_extract: {
     lead: 'Chiết xuất kim ngân hoa làm dịu da mụn, da rôm sảy theo kinh nghiệm dân gian, và hay bị hiểu là chất bảo quản.',
-    does: 'Có tính kháng khuẩn và kháng viêm trong phòng thí nghiệm. Loại bán làm chất bảo quản tự nhiên từng gây tranh cãi vì chứa chất giống paraben.',
+    does: 'Chứa chất có cấu trúc rất giống paraben, nên kìm được vi khuẩn và nấm trong ống nghiệm. Khi thử làm chất bảo quản, nó được dùng chung với nhiều chất khác chứ không dùng một mình.',
     suits: 'Hợp với da dầu mụn, da nóng đỏ.',
     making: 'Không dựa vào chiết xuất này để bảo quản sản phẩm có nước. Luôn dùng thêm hệ bảo quản đã được kiểm chứng.',
-    src: [],
+    src: ['loniceraPreservation'],
   },
   ing_lotus_extract: {
     lead: 'Chiết xuất hoa sen gần gũi với người Việt, cho toner và kem một nét dịu nhẹ và câu chuyện đẹp.',
@@ -222,14 +222,14 @@ export const PLANT_ACTIVE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Đường và axit citric giúp da mềm. Vitamin C tự nhiên trong đó mất đi rất nhanh.',
     suits: 'Hợp với da thường, da dầu. Da nhạy cảm nên thử trước.',
     making: 'Phân biệt với tinh dầu vỏ cam dùng tạo hương. Đo lại pH vì chiết xuất có tính axit.',
-    src: [],
+    src: ['citrusFruitSafety'],
   },
   ing_yuzu_extract: {
     lead: 'Chiết xuất yuzu gợi hình ảnh spa Nhật Bản, giúp giữ ẩm nhẹ và chống oxy hoá.',
     does: 'Chứa flavonoid họ cam quýt. Nghiên cứu trên da người rất ít.',
     suits: 'Hợp với da xỉn màu, sữa tắm, dầu gội.',
     making: 'Chiết xuất nước ít mùi hơn tinh dầu yuzu nhiều. Nếu có lẫn tinh dầu vỏ, cần để ý dị ứng hương và nhạy nắng.',
-    src: [],
+    src: ['citrusFruitSafety'],
   },
   ing_dragon_fruit_extract: {
     lead: 'Chiết xuất thanh long là nguyên liệu bản địa dễ kể chuyện, chủ yếu giúp giữ ẩm cho da.',
@@ -318,10 +318,10 @@ export const PLANT_ACTIVE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_yeast_extract: {
     lead: 'Chiết xuất nấm men giàu axit amin và vitamin B, giúp da ẩm mềm và cho công thức cảm giác dày hơn.',
-    does: 'Giữ ẩm và nuôi bề mặt da. Thành phần thay đổi nhiều theo chủng men và cách chiết.',
+    does: 'Giữ ẩm và nuôi bề mặt da. Thử áp da công thức chứa 1% chiết xuất men bia trên 28 người chỉ có một người hơi đỏ thoáng qua. Thành phần thay đổi nhiều theo chủng men và cách chiết.',
     suits: 'Hợp với da khô, da xỉn màu. Người dễ nổi mụn do nấm nên theo dõi kỹ.',
     making: 'Rất giàu dinh dưỡng cho vi khuẩn, bắt buộc có hệ bảo quản mạnh. Men nở làm bánh không thay được.',
-    src: [],
+    src: ['yeastSafety'],
   },
   ing_lactobacillus_ferment_lysate: {
     lead: 'Đây là men Lactobacillus đã bị phá vỡ tế bào, dùng để hỗ trợ da nhạy cảm và da yếu.',
@@ -449,14 +449,14 @@ export const PLANT_ACTIVE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Tạo màng mỏng giữ ẩm. Tác dụng tẩy da chết của sữa là nhờ axit lactic, không phải protein.',
     suits: 'Hợp với da khô, da thân. Người dị ứng sữa bò phải tránh.',
     making: 'Hợp nhất với sản phẩm khô. Trong sản phẩm có nước, protein dễ đông vón khi gặp nóng hoặc axit và rất dễ hỏng.',
-    src: [],
+    src: ['milkSafety'],
   },
   ing_whey_protein: {
     lead: 'Whey protein dùng trong mỹ phẩm để giữ ẩm và làm mềm tóc, không phải loại bột uống tập gym.',
     does: 'Tạo màng trên da và tóc. Chưa có nghiên cứu bôi đủ tốt để nói về chống lão hoá.',
     suits: 'Hợp với tóc khô, da khô. Người dị ứng sữa phải tránh.',
     making: 'Bột uống có đường, hương và chất nhũ hoá nên không dùng thay. Không đun nóng vì sẽ đông lại.',
-    src: [],
+    src: ['milkSafety'],
   },
   ing_hydrolyzed_oats: {
     lead: 'Yến mạch thuỷ phân làm dịu và giữ ẩm, dễ hoà tan hơn bột yến mạch nhiều.',
@@ -717,7 +717,7 @@ export const PLANT_BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Thật ra là chất béo rắn hơn là sáp, tạo độ dẻo và bám tóc. Không cứng như sáp cọ.',
     suits: 'Hợp với sáp tóc, son, xà phòng.',
     making: 'Chảy ở khoảng 50 °C, có thể ôi nên kèm vitamin E. Người dị ứng cây sơn nên thử trước dù sáp đã tinh chế.',
-    src: [],
+    src: ['waxSafety'],
   },
   ing_hydrogenated_vegetable_oil: {
     lead: 'Dầu thực vật hydro hoá là dầu lỏng đã làm rắn, dùng để tăng độ đặc cho balm và kem.',
@@ -868,7 +868,7 @@ export const PLANT_BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Tạo hương và làm mát nhẹ. Lượng tinh dầu rất ít nên không có tác dụng mạnh trên da.',
     suits: 'Hợp với da thường, da hỗn hợp, xịt gối.',
     making: 'Dễ nhiễm khuẩn sau khi mở, giữ lạnh. Có thể chứa linalool, cần ghi trên nhãn nếu vượt ngưỡng.',
-    src: [],
+    src: ['citrusFlowerSafety'],
   },
   ing_roman_chamomile_water: {
     lead: 'Nước cất cúc La Mã có mùi táo nhẹ, hợp làm nền cho sản phẩm da nhạy cảm và em bé.',
@@ -938,6 +938,6 @@ export const PLANT_BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Làm mềm cảm giác của phấn, giảm bết dính, giúp bột bám da đều hơn.',
     suits: 'Hợp với phấn phủ, phấn má, kem lót, son lì.',
     making: 'Không tan trong nước lẫn dầu, chỉ phân tán. Trộn khô với bột khác rồi rây. Đeo khẩu trang.',
-    src: [],
+    src: ['aminoSurfactant'],
   },
 }
