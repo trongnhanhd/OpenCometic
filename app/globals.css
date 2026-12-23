@@ -354,15 +354,31 @@ details.report form { margin-top: 0.4rem; max-width: 28rem; gap: 0.5rem; }
 .profile-stats strong { display: block; font-size: 1.3em; }
 form.helpful { display: inline; margin: 0; }
 
-/* Nhãn chai */
-.labels { display: grid; grid-template-columns: repeat(auto-fill, 9cm); gap: 0.4cm; margin-top: 1rem; }
-.bottle-label { width: 9cm; min-height: 5.5cm; border: 1px dashed #888; border-radius: 6px; padding: 0.3cm; font-size: 7.5pt; line-height: 1.3; background: #fff; color: #000; break-inside: avoid; }
-.bl-title { font-weight: 700; font-size: 11pt; margin-bottom: 0.1cm; }
-.bl-meta { margin-bottom: 0.15cm; }
-.bl-inci { margin-bottom: 0.15cm; }
-.bl-warn { font-size: 7pt; }
-.bl-foot { margin-top: 0.15cm; font-size: 6.5pt; color: #444; }
-@media print { .labels { gap: 0.2cm; } }
+/* Nhãn chai: các nhãn sát nhau, chung một đường cắt */
+.label-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem 1.5rem; align-items: start; margin-top: 1rem; }
+@media (min-width: 1100px) { .label-page { grid-template-columns: minmax(0, 186.6mm) minmax(0, 1fr); } .label-page > .label-form { order: 2; position: sticky; top: 96px; } }
+.label-note { grid-column: 1 / -1; margin: 0; }
+.label-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 0.6rem 0.8rem; align-items: end; margin: 0; }
+.label-form .field { margin: 0; min-width: 0; }
+.label-form input, .label-form select { width: 100%; min-width: 0; }
+.label-go { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.label-frame { width: 100%; overflow: hidden; }
+.label-sheet { display: grid; justify-content: start; width: 186mm; margin-bottom: 1rem; }
+.label-probe { position: absolute; width: 0; height: 0; overflow: hidden; visibility: hidden; }
+.bottle-label { font-variant-numeric: lining-nums; display: flex; flex-direction: column; justify-content: space-between; gap: 0.35em; min-width: 0; padding: 0.9em; border: 1px dashed #888; line-height: 1.25; background: #fff; color: #000; overflow: hidden; break-inside: avoid; }
+.label-sheet .bottle-label { margin: 0 -1px -1px 0; }
+.bl-title { font-weight: 700; font-size: 1.55em; line-height: 1.15; text-align: center; text-wrap: balance; }
+.bl-claim { font-style: italic; text-align: center; text-wrap: balance; }
+.bl-facts { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border: 1px solid #000; }
+.bl-facts > div { padding: 0.2em 0.3em; text-align: center; }
+.bl-facts > div:nth-child(odd) { border-right: 1px solid #000; }
+.bl-facts > div:nth-child(n + 3) { border-top: 1px solid #000; }
+.bl-facts dt { font-size: 0.85em; }
+.bl-facts dd { margin: 0; font-weight: 700; font-size: 1.1em; }
+.bl-blank { display: inline-block; width: 80%; height: 1em; border-bottom: 1px dotted #000; }
+.bl-inci { overflow-wrap: anywhere; }
+.bl-foot { font-size: 0.88em; text-align: center; color: #333; }
+@media print { .label-sheet { zoom: 1 !important; margin: 0; } .label-sheet + .label-sheet { break-before: page; } .label-frame { overflow: visible; } .label-page { display: block; margin: 0; } main:has(.label-page) { padding: 0 !important; margin: 0 !important; } body { padding-bottom: 0 !important; } }
 
 /* Hướng dẫn */
 .guide h2 { margin-top: 2rem; }
@@ -2294,7 +2310,6 @@ tr.decode-oneline td { font-size: 0.8rem; font-weight: 600; color: var(--muted);
 .claim-hits { margin-top: -0.25rem; }
 .decode-recent { margin-top: 1.5rem; }
 .legal-cta { margin: 0.75rem 0 1rem; }
-.bl-claim { font-style: italic; margin-bottom: 0.1cm; }
 .plain-list { list-style: none; padding: 0; margin: 0.25rem 0; display: grid; gap: 0.3rem; }
 
 /* Thử ổn định nhanh */

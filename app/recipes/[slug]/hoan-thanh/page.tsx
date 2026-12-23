@@ -37,7 +37,7 @@ export default async function FinishPage({ params }: { params: Promise<{ slug: s
       ? { title: 'Công thức đã xong để bạn tự dùng', text: 'Thử trên vùng da nhỏ 24–48 giờ trước khi dùng thường xuyên và ghi kết quả theo dõi khi tới ngày. Muốn tặng rộng rãi hoặc bán thì làm tiếp hồ sơ.' }
       : { title: 'Còn thiếu mẻ thử', text: 'Làm ít nhất một mẻ nhỏ và ghi lại, rồi quay lại đây.' }
   const uses: { href: string; icon: IconName; title: string; hint: string }[] = [
-    { href: `${base}/label`, icon: 'edit', title: 'In nhãn chai', hint: 'Tên, thành phần, ngày làm' },
+    { href: `${base}/label`, icon: 'edit', title: 'In nhãn chai', hint: 'Thành phần, ngày kiểm tra, hạn dùng' },
     { href: `${base}/print`, icon: 'assignment', title: 'In phiếu pha chế', hint: 'Bảng cân và các bước' },
     ...(dossierId ? [{ href: `/my/pif/${dossierId}/print`, icon: 'verified' as const, title: 'In hồ sơ', hint: 'Mang tới xưởng gia công' }] : []),
     { href: `${base}/make`, icon: 'science', title: 'Làm mẻ mới', hint: 'Cân lại theo cỡ mẻ' },
