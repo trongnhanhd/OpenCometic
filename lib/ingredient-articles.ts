@@ -2,6 +2,7 @@ import { BASE_ARTICLES, BASE_SOURCES } from './ingredient-articles-base.ts'
 import { EXTRA_ACTIVE_ARTICLES, EXTRA_BASE_ARTICLES, EXTRA_SOURCES } from './ingredient-articles-extra.ts'
 import { MORE_ACTIVE_ARTICLES, MORE_BASE_ARTICLES, MORE_SOURCES } from './ingredient-articles-more.ts'
 import { PLANT_ACTIVE_ARTICLES, PLANT_BASE_ARTICLES, PLANT_SOURCES } from './ingredient-articles-plants.ts'
+import { REF_SOURCES } from './ingredient-article-refs.ts'
 import { RARE_ACTIVE_ARTICLES, RARE_BASE_ARTICLES, RARE_SOURCES } from './ingredient-articles-rare.ts'
 
 /**
@@ -15,6 +16,7 @@ export const ARTICLE_SOURCES = {
   ...EXTRA_SOURCES,
   ...PLANT_SOURCES,
   ...RARE_SOURCES,
+  ...REF_SOURCES,
   niacinamide: ['Mechanistic Insights into the Multiple Functions of Niacinamide', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11047333/'],
   pigment: ['Cosmeceuticals for Hyperpigmentation: What is Available?', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3663177/'],
   vitC: ['Topical Vitamin C and the Skin: Mechanisms of Action and Clinical Applications', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5605218/'],
@@ -271,10 +273,10 @@ const ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_polyglutamic_acid: {
     lead: 'Axit polyglutamic (PGA) là chất giữ ẩm từ quá trình lên men đậu nành, tạo màng mềm và mượt trên da.',
-    does: 'Phân tử lớn nên PGA chủ yếu nằm trên bề mặt, giữ nước và giảm bốc hơi. Quảng cáo hay nói PGA giữ nước gấp nhiều lần HA, nhưng nghiên cứu so sánh trên người còn ít.',
+    does: 'Phân tử lớn nên PGA chủ yếu nằm trên bề mặt, giữ nước và giảm bốc hơi. Trên tế bào và mô hình da, PGA làm tăng protein của hàng rào da, nhưng nghiên cứu so sánh với HA trên người còn ít.',
     suits: 'Hợp với da khô, da thiếu nước. Người dị ứng đậu nành nên hỏi nhà cung cấp về nguồn lên men.',
     making: 'Rắc từ từ vào nước hoặc làm ướt trước với glycerin. Dùng ít để tránh cảm giác dính, phối được với HA.',
-    src: [],
+    src: ['pgaBarrier'],
   },
   ing_glycerin: {
     lead: 'Glycerin là chất hút ẩm rẻ, bền và hiệu quả, có mặt trong phần lớn sản phẩm dưỡng da.',

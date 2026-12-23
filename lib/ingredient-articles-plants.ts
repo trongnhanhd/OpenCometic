@@ -43,10 +43,10 @@ export const PLANT_ACTIVE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_white_peony_extract: {
     lead: 'Chiết xuất rễ bạch thược chứa paeoniflorin, quen thuộc trong mỹ phẩm Đông y cho da xỉn màu và nhạy cảm.',
-    does: 'Có tính kháng viêm và giảm tạo sắc tố trên mô hình da trong phòng thí nghiệm. Bằng chứng trên người khi dùng riêng còn thiếu.',
+    does: 'Bài tổng quan hệ thống ghi nhận chiết xuất mẫu đơn giảm nếp nhăn trong thử nghiệm trên người, nhưng chất lượng các thử nghiệm đều kém. Tác dụng làm sáng da mới thấy trên mô hình da.',
     suits: 'Hợp với da không đều màu, da dễ đỏ.',
     making: 'Tan trong nước và glycol, dễ phối. Thang thuốc bắc tự sắc không thay được chiết xuất mỹ phẩm vì khó bảo quản và lẫn cặn.',
-    src: [],
+    src: ['botanicalAging'],
   },
   ing_sophora_extract: {
     lead: 'Chiết xuất rễ khổ sâm có trong kem làm sáng và dầu gội da đầu nhờn của Hàn Quốc.',
@@ -399,7 +399,7 @@ export const PLANT_ACTIVE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Nằm trên bề mặt giữ nước và làm da căng nhẹ. Các con số so sánh gấp nhiều lần HA đến từ nhà sản xuất, chưa được kiểm chứng độc lập.',
     suits: 'Hợp với da khô, lớp lót trước trang điểm.',
     making: 'Dùng nhiều sẽ dính và vón khi thoa kem lên trên. Bắt đầu ở mức thấp.',
-    src: [],
+    src: ['pgaBarrier'],
   },
   ing_capryloyl_glycine: {
     lead: 'Capryloyl glycin giúp da bớt nhờn và hỗ trợ chống khuẩn, hợp với gel và lăn khử mùi.',
@@ -424,10 +424,10 @@ export const PLANT_ACTIVE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_carnitine: {
     lead: 'Carnitin là chất vận chuyển axit béo trong tế bào, được thử trong gel thân và sản phẩm da dầu.',
-    does: 'Một số nghiên cứu nhỏ gợi ý giảm bã nhờn khi bôi. Không có bằng chứng tốt cho việc giảm mỡ bụng qua da.',
+    does: 'Một thử nghiệm ngẫu nhiên có nhóm đối chứng cho thấy công thức chứa 2% L-carnitin bôi 3 tuần làm giảm tiết bã nhờn. Không có bằng chứng tốt cho việc giảm mỡ bụng qua da.',
     suits: 'Hợp với da dầu, gel dáng thân.',
     making: 'Hút ẩm rất mạnh, bột chảy nước nếu để hở. Tan nhanh trong nước.',
-    src: [],
+    src: ['carnitineSebum'],
   },
   // Protein
   ing_sericin: {
@@ -524,14 +524,14 @@ export const PLANT_BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Hút nước nhẹ. Trong xà phòng, đường giúp bọt nhiều hơn và bánh trong hơn.',
     suits: 'Hợp với toner, xà phòng, tẩy da chết.',
     making: 'Làm xà phòng nóng nhanh và ngả nâu, nên pha loãng và làm mát trước. Trong serum cần bảo quản tốt.',
-    src: [],
+    src: ['sugarSafety'],
   },
   ing_inulin: {
     lead: 'Inulin là chất xơ từ rễ rau diếp xoăn, giữ ẩm và hay được gọi là prebiotic cho da.',
-    does: 'Tạo màng ẩm và cho cảm giác mềm như kem. Việc nuôi lợi khuẩn trên da mới có dữ liệu ban đầu.',
+    does: 'Tạo màng ẩm và cho cảm giác mềm như kem. Thử nghiệm prebiotic ở 60 phụ nữ cho kết quả giữ ẩm tốt, nhưng dùng galacto-oligosaccharid chứ không phải inulin.',
     suits: 'Hợp với da nhạy cảm, da khô, dầu gội dịu.',
     making: 'Tan tốt hơn trong nước ấm khoảng 60 °C. Có thể đục hoặc lắng khi lạnh nếu dùng nhiều.',
-    src: [],
+    src: ['prebioticSerum'],
   },
   ing_polyglycerin3: {
     lead: 'Polyglycerin-3 là chuỗi ba phân tử glycerin, giữ ẩm lâu hơn và nhẹ da hơn glycerin.',
@@ -825,21 +825,21 @@ export const PLANT_BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Giữ pH ổn định cho serum niacinamide hoặc peptid. Dùng một mình sẽ đẩy pH lên khoảng 9.',
     suits: 'Hợp với serum, toner cần pH khoảng 6 đến 7,5.',
     making: 'Tính tỉ lệ hai muối theo pH mong muốn. Là muối nên làm loãng gel carbomer. Tránh phối với canxi vì sẽ kết tủa.',
-    src: [],
+    src: ['phosphateSafety'],
   },
   ing_trisodium_edta: {
     lead: 'Trinatri EDTA giữ kim loại như dinatri EDTA nhưng kiềm hơn, hợp với xà phòng và chất làm sạch.',
     does: 'Gắn canxi và sắt, giảm cặn xà phòng, giữ màu và hỗ trợ chất bảo quản. Phân huỷ chậm trong môi trường.',
     suits: 'Hợp với xà phòng, dầu gội, sữa tắm.',
     making: 'Hoà vào nước trước tiên. Trong toner và serum hơi axit, dinatri EDTA tiện hơn vì ít làm tăng pH.',
-    src: [],
+    src: ['edtaSafety'],
   },
   ing_vinegar: {
     lead: 'Giấm dùng trong nước xả tóc để hạ pH, giúp tóc bóng hơn sau khi gội xà phòng.',
-    does: 'Axit acetic làm khép lớp biểu bì tóc và rửa bớt cặn xà phòng. Không trị gàu hay mụn một cách đáng tin.',
+    does: 'Axit acetic hạ pH và rửa bớt cặn xà phòng trên tóc. Trên da, ngâm giấm pha loãng còn 0,5% axit acetic trong 14 ngày không cải thiện hàng rào da của người bị chàm, và 73% người tham gia thấy khó chịu.',
     suits: 'Hợp với nước xả tóc rửa trôi. Không bôi trực tiếp lên da mặt vì có thể gây bỏng.',
     making: 'Giấm thường chứa khoảng 5% axit acetic, luôn pha loãng nhiều lần. Mùi bay dần khi tóc khô. Tránh dính vào mắt.',
-    src: [],
+    src: ['vinegarSoak'],
   },
   ing_magnesium_chloride: {
     lead: 'Magie clorua hay được bán là dầu magie, nhưng thật ra là nước muối đậm đặc chứ không phải dầu.',

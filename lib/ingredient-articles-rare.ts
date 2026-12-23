@@ -191,7 +191,7 @@ export const RARE_ACTIVE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Có tính kháng khuẩn trong phòng thí nghiệm. Không dùng để tự chữa vết thương.',
     suits: 'Hợp với da thân, da khô. Có báo cáo dị ứng tiếp xúc nên thử trước. Phụ nữ mang thai nên hỏi bác sĩ.',
     making: 'Nhựa dính, hoà vào dầu ấm rồi lọc cặn. Không tan trong nước nếu không có chất hoà tan.',
-    src: [],
+    src: ['myrrhAllergy'],
   },
   ing_quinoa_extract: {
     lead: 'Chiết xuất hạt diêm mạch mang đường, axit amin và chút saponin, giúp da ẩm mềm.',
@@ -272,7 +272,7 @@ export const RARE_BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Hút nước mạnh hơn glucose, giúp da mềm. Hiệu quả vẫn kém glycerin.',
     suits: 'Dùng cho toner, serum, mặt nạ khi muốn bớt glycerin.',
     making: 'Tan rất nhanh. Dùng nhiều sẽ dính. Là thức ăn của vi khuẩn nên cần hệ bảo quản đủ mạnh.',
-    src: [],
+    src: ['sugarSafety'],
   },
   ing_glycogen: {
     lead: 'Glycogen là đường dự trữ của động vật và vi sinh vật, tạo cảm giác ẩm mịn cho serum.',
@@ -304,10 +304,10 @@ export const RARE_BASE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_xylitylglucoside: {
     lead: 'Xylitylglucoside thường bán chung với anhydroxylitol và xylitol thành hỗn hợp giữ ẩm Aquaxyl.',
-    does: 'Giữ nước ở lớp sừng. Các con số tăng ẩm phổ biến do nhà sản xuất công bố.',
+    does: 'Giữ nước ở lớp sừng. Thử áp da ở mức 3% trên 20 người không gây kích ứng. Các con số tăng ẩm phổ biến do nhà sản xuất công bố.',
     suits: 'Dùng cho serum, kem, dầu xả cho da khô và da thiếu nước.',
     making: 'Dạng siro, cho vào pha nước lúc nào cũng được. Đọc phiếu vì liều thường tính theo cả hỗn hợp.',
-    src: [],
+    src: ['xylitylglucosideReview'],
   },
   ing_phytantriol: {
     lead: 'Phytantriol giúp da và tóc giữ ẩm, đồng thời tăng khả năng bám của panthenol và axit amin lên tóc.',
@@ -468,7 +468,7 @@ export const RARE_BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Cùng axit citric tạo hệ đệm cho sản phẩm hơi axit. Không thay được chất giữ kim loại mạnh.',
     suits: 'Dùng cho toner, serum có axit, xà phòng cần giảm cặn.',
     making: 'Hoà vào nước trước, rồi chỉnh pH bằng axit citric. Là muối nên làm loãng gel carbomer.',
-    src: [],
+    src: ['citrateSafety'],
   },
   ing_sodium_gluceptate: {
     lead: 'Natri gluceptat là chất giữ kim loại có gốc đường, dễ phân huỷ sinh học hơn EDTA.',
@@ -486,10 +486,10 @@ export const RARE_BASE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_hydrolyzed_jojoba_esters: {
     lead: 'Este jojoba thuỷ phân là phần jojoba tan được trong nước, giữ ẩm và để lại lớp mềm lâu trôi.',
-    does: 'Tạo màng mỏng giúp glycerin bám lâu hơn, da bớt khô sau khi rửa.',
+    does: 'Nghiên cứu nhỏ cho thấy lotion có glycerin và este jojoba thuỷ phân giảm mất nước tốt hơn chỉ có glycerin, đo sau 8 và 24 giờ.',
     suits: 'Dùng cho sữa rửa mặt, xà phòng rửa tay, dầu xả.',
     making: 'Có tính kiềm nên đo lại pH. Có thể đục hoặc tách nếu sản phẩm quá axit.',
-    src: [],
+    src: ['jojobaGlycerol'],
   },
   ing_sucrose_cocoate: {
     lead: 'Sucrose cocoat là este đường dịu, giúp hoà tan hương nhẹ và làm mềm hỗn hợp làm sạch.',
@@ -577,24 +577,24 @@ export const RARE_BASE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_olive_unsaponifiables: {
     lead: 'Phần không xà phòng hoá của dầu ô liu gom lại squalen và phytosterol, đậm đặc hơn dầu thường.',
-    does: 'Làm mềm và bổ sung lipid cho da khô. Nghiên cứu bôi riêng phần này còn ít.',
+    does: 'Làm mềm và bổ sung lipid cho da khô. Nghiên cứu trên người về phục hồi hàng rào da dùng phytosterol đậu nành, còn phần ô liu này chưa được thử riêng nhiều.',
     suits: 'Dùng cho kem da khô, da có tuổi, balm.',
     making: 'Dạng sệt, hoà trong dầu ấm. Kèm vitamin E vì squalen dễ oxy hoá.',
-    src: [],
+    src: ['phytosterol'],
   },
   ing_sunflower_unsaponifiables: {
     lead: 'Phần không xà phòng hoá của dầu hướng dương giàu phytosterol và vitamin E, dùng cho da khô nhạy cảm.',
-    does: 'Bổ sung lipid và chống oxy hoá. Bằng chứng tốt cho dầu hướng dương không tự động áp dụng cho phần cô đặc này.',
+    does: 'Bổ sung lipid và chống oxy hoá. Phytosterol đậu nành từng giúp hàng rào da hồi phục nhanh hơn ở người, nhưng chưa thể suy thẳng ra cho phần cô đặc từ hướng dương.',
     suits: 'Dùng cho kem da khô, da nhạy cảm, kem tay.',
     making: 'Hoà vào pha dầu ấm. Màu vàng đậm và mùi nhẹ, nên bắt đầu ở mức thấp.',
-    src: [],
+    src: ['phytosterol'],
   },
   ing_phytosteryl_macadamiate: {
     lead: 'Phytosteryl macadamiat là este của sterol thực vật, dày mượt, dùng thay lanolin và cholesterol.',
-    does: 'Giữ được nhiều nước trong pha dầu và làm mềm da khô.',
+    does: 'Giữ được nhiều nước trong pha dầu và làm mềm da khô. Phytosterol đậu nành từng giúp hàng rào da hồi phục nhanh hơn kem nền ở người, nhưng dạng este này chưa được thử riêng.',
     suits: 'Dùng cho kem da khô, son dưỡng, kem mắt.',
     making: 'Dạng sệt, hơ ấm cùng pha dầu. Người dị ứng hạt macadamia nên thử trước.',
-    src: [],
+    src: ['phytosterol'],
   },
   ing_shea_ethyl_esters: {
     lead: 'Este ethyl của bơ shea là bản lỏng và nhẹ của bơ hạt mỡ, thấm nhanh và không nổi hạt.',
@@ -626,10 +626,10 @@ export const RARE_BASE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_plum_kernel_oil: {
     lead: 'Dầu nhân hạt mận có mùi bánh hạnh nhân rất thơm, thấm nhanh, giàu axit oleic.',
-    does: 'Làm mềm da và tạo hương tự nhiên cho công thức không dùng hương liệu.',
+    does: 'Làm mềm da và tạo hương tự nhiên. Trong nghiên cứu so sánh bốn loại dầu hạt cùng họ, dầu mận có khoảng 73% axit oleic và lâu bị oxy hoá nhất.',
     suits: 'Dùng cho serum dầu, son dưỡng, dầu tóc.',
     making: 'Mùi bay bớt khi đun, nên cho vào lúc nguội. Mua dầu mỹ phẩm, không tự ép nhân hạt vì có chất sinh xyanua.',
-    src: [],
+    src: ['prunusOils'],
   },
   ing_oat_oil: {
     lead: 'Dầu yến mạch giàu lipid phân cực và có sẵn chút ceramide, hợp với da khô và da nhạy cảm.',
@@ -640,10 +640,10 @@ export const RARE_BASE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_pracaxi_oil: {
     lead: 'Dầu pracaxi từ Amazon rất giàu axit behenic, làm tóc mượt và dễ chải.',
-    does: 'Phủ lên thân tóc, giảm xơ và rối. Tác dụng mờ sẹo mới có dữ liệu nhỏ với nền silicon có dầu này.',
+    does: 'Phủ lên thân tóc, giảm xơ và rối. Về sẹo, mới có báo cáo trên 7 người dùng nền silicon chứa dầu này, không có nhóm đối chứng và do hãng sản xuất tài trợ.',
     suits: 'Dùng cho dầu xả, dầu tóc, kem da khô.',
     making: 'Đặc lại khi lạnh, hơ ấm trước khi dùng. Phối với dầu nhẹ để tóc không nặng.',
-    src: [],
+    src: ['pracaxiScar'],
   },
   ing_urushi_wax: {
     lead: 'Sáp vỏ quả sơn ta dẻo và bám, họ hàng gần của sáp Nhật, dùng cho son và sáp tóc.',

@@ -78,10 +78,10 @@ export const MORE_ACTIVE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_artemisia_princeps_leaf_extract: {
     lead: 'Ngải cứu Hàn Quốc nổi tiếng trong toner và mặt nạ làm dịu, thường dùng cho da đỏ và dễ kích ứng.',
-    does: 'Có tính kháng viêm, chống oxy hoá trong phòng thí nghiệm. Bằng chứng trên da người còn mỏng, chủ yếu đến từ sản phẩm nhiều thành phần.',
+    does: 'Trên tế bào da nuôi cấy, chiết xuất này làm tăng filaggrin và loricrin, hai protein của hàng rào da. Bằng chứng trên da người còn mỏng, chủ yếu đến từ sản phẩm nhiều thành phần.',
     suits: 'Hợp với da mệt, da đỏ nhẹ sau khi ra nắng hoặc sau mụn. Người dị ứng họ Cúc nên tránh hoặc thử thật kỹ.',
     making: 'Màu nâu vàng của chiết xuất sẽ làm sản phẩm ngả màu, đó là bình thường. Cho vào từ từ và quan sát gel có loãng đi không, vì một số chiết xuất chứa muối khoáng.',
-    src: [],
+    src: ['artemisia'],
   },
   ing_houttuynia_cordata_extract: {
     lead: 'Chiết xuất diếp cá là thành phần làm dịu quen thuộc cho da dầu mụn, dịu hơn hẳn các axit tẩy da chết.',
@@ -412,7 +412,7 @@ export const MORE_BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Nâng pH để carbomer nở thành gel trong. Phối với axit stearic tạo xà phòng nhũ hoá trong các công thức kem cổ điển.',
     suits: 'Hợp với gel carbomer. Người mới có thể dùng dung dịch natri hydroxit loãng để tránh các ràng buộc của TEA.',
     making: 'Nhỏ từng giọt và đo pH liên tục, vì gel đặc lên rất nhanh. Không phối với chất có thể tạo nitrosamin, chẳng hạn bronopol. Đeo găng và kính khi cân.',
-    src: [],
+    src: ['teaSafety'],
   },
   // Tóc
   ing_behentrimonium_chloride: {
@@ -597,7 +597,7 @@ export const MORE_BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Hút ẩm và dầu, tạo cảm giác mịn. Trong bom tắm, nó làm chậm phản ứng sủi bọt.',
     suits: 'Hợp với sản phẩm khô. Tránh rắc vào kẽ da đang bị nấm hoặc hăm có nhiễm trùng.',
     making: 'Đong và rắc nhẹ tay để không hít bụi. Không cho vào kem nước nếu chưa có hệ bảo quản phù hợp với tinh bột.',
-    src: [],
+    src: ['cornSafety'],
   },
   ing_oat_flour: {
     lead: 'Bột yến mạch mịn làm dịu da khô ngứa, dùng trong bột tắm, mặt nạ và xà phòng.',
@@ -625,7 +625,7 @@ export const MORE_BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Cọ sạch tế bào chết bằng ma sát, đồng thời hút ẩm nhẹ.',
     suits: 'Hợp với tẩy da chết môi và thân. Da mặt đang mụn viêm nên dùng cách khác.',
     making: 'Trộn với dầu, không thêm nước. Chọn đường hạt nhỏ cho môi. Khi dùng, lấy bằng thìa khô để nước không rơi vào hũ.',
-    src: [],
+    src: ['sugarSafety'],
   },
   ing_maris_sal: {
     lead: 'Muối biển dùng làm muối tắm và tẩy da chết cho thân, cho cảm giác thư giãn và sạch da.',
@@ -660,7 +660,7 @@ export const MORE_BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Loại hạt cầu tán xạ ánh sáng và tạo độ trượt. Loại xốp hút dầu mạnh hơn và làm đặc pha dầu.',
     suits: 'Hợp với kem lót, phấn phủ, kem cho da dầu. Da khô dùng nhiều sẽ thấy mốc.',
     making: 'Đeo khẩu trang khi cân. Rắc từ từ vì bột rất nhẹ. Hỏi rõ là loại hạt cầu hay loại fumed, hai loại cho kết quả rất khác.',
-    src: [],
+    src: ['silicaSafety'],
   },
   ing_mica: {
     lead: 'Mica là khoáng dạng vảy tạo độ ánh và trượt cho phấn mắt, phấn má, son và xà phòng.',
@@ -671,10 +671,10 @@ export const MORE_BASE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_ci_77491: {
     lead: 'Oxit sắt đỏ là bột màu khoáng bền, tạo tông đất nung cho son, phấn má và kem nền.',
-    does: 'Tạo màu không phai dưới nắng. Phối với oxit sắt vàng, đen và titan dioxit sẽ ra các tông da.',
+    does: 'Tạo màu không phai dưới nắng. Đo trong phòng thí nghiệm, oxit sắt chặn được một phần ánh sáng xanh, nhưng kem nền tự pha có oxit sắt không thay kem chống nắng.',
     suits: 'Hợp với son, phấn, kem có màu, xà phòng. Nhìn chung rất ít gây kích ứng.',
     making: 'Không tan, phải nghiền mịn với dầu thầu dầu trước. Ghi lại khối lượng từng màu để làm lại được. Chỉ mua loại mỹ phẩm vì loại xây dựng có thể lẫn kim loại nặng.',
-    src: [],
+    src: ['ironOxide'],
   },
   // Hương, tinh dầu, giữ dầu
   ing_parfum: {

@@ -81,10 +81,10 @@ export const EXTRA_ACTIVE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_phytosphingosine: {
     lead: 'Phytosphingosin là mảnh ghép của ceramide, vừa hỗ trợ hàng rào da vừa có tính kháng khuẩn nhẹ.',
-    does: 'Da có sẵn chất này. Trong phòng thí nghiệm nó ức chế một số vi khuẩn liên quan đến mụn. Thử nghiệm trên người còn ít và nhỏ.',
+    does: 'Da có sẵn chất này. Nghiên cứu ở 20 người bị mụn dùng kem chứa phytosphingosin cho kết quả tốt, nhưng kem còn có benzoyl peroxide, retinol và không có nhóm đối chứng, nên chưa rõ phần đóng góp riêng.',
     suits: 'Hợp với da mụn bị khô do dùng thuốc bôi, da nhạy cảm.',
     making: 'Tan trong pha dầu nóng. Mang điện tích dương nhẹ ở môi trường axit, nên có thể làm kém ổn định gel carbomer.',
-    src: [],
+    src: ['acnePhytosphingosine'],
   },
   ing_phytosterols: {
     lead: 'Phytosterol là họ hàng thực vật của cholesterol, giúp kem dưỡng gần giống lớp lipid tự nhiên của da hơn.',
@@ -144,10 +144,10 @@ export const EXTRA_ACTIVE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_taurine: {
     lead: 'Taurin là axit amin giữ ẩm, giúp công thức cho da và da đầu dịu hơn với chi phí thấp.',
-    does: 'Tế bào da dùng taurin để giữ cân bằng nước. Khi bôi, tác dụng chủ yếu là hỗ trợ giữ ẩm, còn lời hứa chống lão hoá chưa có bằng chứng tốt.',
+    does: 'Trong thử nghiệm áp da trên người, taurin làm giảm mất nước do chất tẩy rửa SLS gây ra. Đó là khả năng giảm kích ứng, còn lời hứa chống lão hoá chưa có bằng chứng tốt.',
     suits: 'Hợp với da khô, da đầu khô, sản phẩm làm sạch cần dịu hơn.',
     making: 'Tan trong nước nguội, gần như không đổi pH. Dễ dùng cho người mới.',
-    src: [],
+    src: ['polyolIrritant'],
   },
   ing_glycine: {
     lead: 'Glycin là axit amin nhỏ nhất, dùng làm chất giữ ẩm nhẹ và làm dịu công thức.',
@@ -158,24 +158,24 @@ export const EXTRA_ACTIVE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_ginkgo_extract: {
     lead: 'Chiết xuất bạch quả mang flavonoid chống oxy hoá vào toner và serum cho da mệt mỏi, xỉn màu.',
-    does: 'Chống oxy hoá trong phòng thí nghiệm. Nghiên cứu trên người khi bôi riêng chiết xuất này còn ít, thường là sản phẩm nhiều thành phần.',
+    does: 'Chống oxy hoá trong phòng thí nghiệm. Nghiên cứu trên người với công thức phối trà xanh và bạch quả thấy da cải thiện độ đàn hồi, chưa rõ khi dùng riêng bạch quả.',
     suits: 'Hợp với da xỉn màu, da lão hoá. Người dùng thuốc chống đông chỉ cần thận trọng với dạng uống, nhưng vẫn không nên bôi lên vết thương hở.',
     making: 'Chọn loại chuẩn hoá đã giảm axit ginkgolic, vì chất này dễ gây dị ứng. Không dùng lá tươi tự xay.',
-    src: [],
+    src: ['greenTeaGinkgo'],
   },
   ing_escin: {
     lead: 'Escin là hoạt chất của hạt dẻ ngựa, hay có trong kem mắt và gel cho chân nặng mỏi.',
-    does: 'Được nghiên cứu nhiều ở dạng uống cho suy tĩnh mạch. Với dạng bôi trong mỹ phẩm, bằng chứng giảm bọng mắt hay quầng thâm còn yếu.',
+    does: 'Bài tổng quan ghi nhận gel escin dạng thuốc có ích cho chấn thương phần mềm và suy tĩnh mạch. Với mỹ phẩm, bằng chứng giảm bọng mắt hay quầng thâm còn yếu.',
     suits: 'Hợp với gel chân, kem mắt. Tránh da trầy xước vì saponin có thể gây rát.',
     making: 'Có thể tạo bọt khi khuấy mạnh. Hoà trong propanediol trước, bắt đầu ở mức thấp vì dễ kích ứng khi dùng nhiều.',
-    src: [],
+    src: ['escinReview'],
   },
   ing_msm: {
     lead: 'MSM là hợp chất lưu huỳnh hữu cơ không mùi, hay được thêm vào serum da và sản phẩm cho tóc.',
-    does: 'Được quảng cáo hỗ trợ keratin và làm dịu da. Bằng chứng khi bôi trên người còn mỏng, nên chỉ xem là thành phần phụ.',
+    does: 'Ở 46 người bị trứng cá đỏ, sản phẩm phối silymarin với MSM giảm đỏ và ngứa sau 1 tháng. Vì là hỗn hợp nên chưa biết riêng MSM góp bao nhiêu. Tác dụng cho tóc khi bôi chưa rõ.',
     suits: 'Hợp với người muốn thử nghiệm sản phẩm da đầu, da khô. Da nhạy cảm nên thử trước.',
     making: 'Tan trong nước và gần như không ảnh hưởng độ đặc. MSM khác với lưu huỳnh trị mụn, không thay thế nhau được.',
-    src: [],
+    src: ['msmRosacea'],
   },
   ing_lactobacillus_ferment: {
     lead: 'Dịch lên men Lactobacillus không còn men sống, dùng để làm dịu da và hỗ trợ da dầu mụn.',
@@ -359,10 +359,10 @@ export const EXTRA_BASE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_shikakai_extract: {
     lead: 'Shikakai là quả gội đầu truyền thống của Ấn Độ, tạo ít bọt nhờ saponin và làm sạch nhẹ.',
-    does: 'Rửa bớt dầu trên tóc, để lại cảm giác hơi khô. Lời hứa mọc tóc chưa có thử nghiệm đáng tin.',
+    does: 'Saponin trong quả làm giảm sức căng bề mặt của nước nên rửa được dầu trên tóc, bọt ít hơn dầu gội thường. Lời hứa mọc tóc chưa có thử nghiệm đáng tin.',
     suits: 'Hợp với dầu gội thảo mộc, bột gội khô. Bột rất cay mắt.',
     making: 'Chiết xuất làm sản phẩm ngả nâu. Phối với chất làm sạch dịu để đủ bọt. Bột trộn nước chỉ dùng trong ngày.',
-    src: [],
+    src: ['herbalHair'],
   },
   // Nhũ hoá
   ing_glyceryl_stearate_se: {
@@ -630,10 +630,10 @@ export const EXTRA_BASE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_xylitol: {
     lead: 'Xylitol giữ ẩm nhẹ cho da và làm ngọt kem đánh răng mà không nuôi vi khuẩn gây sâu răng.',
-    does: 'Hút nước, giúp da mềm. Trong kem đánh răng, nó thay đường để tạo vị.',
+    does: 'Hút nước, giúp da mềm. Thử nghiệm áp da trên người cho thấy xylitol làm giảm mất nước do chất tẩy rửa SLS, tương tự glycerin.',
     suits: 'Hợp với toner, son dưỡng, kem đánh răng.',
     making: 'Tan ngay trong nước. Rất độc với chó dù chỉ một ít, nên cất nguyên liệu và thành phẩm ngoài tầm với của thú cưng.',
-    src: [],
+    src: ['polyolIrritant'],
   },
   ing_inositol: {
     lead: 'Inositol là chất giữ ẩm dạng đường, hay có trong sản phẩm cho tóc và da đầu khô.',
@@ -661,14 +661,14 @@ export const EXTRA_BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Giữ ẩm, hoà tan hương và hoạt chất. Hay dùng trong sản phẩm tóc vì giúp tóc mềm.',
     suits: 'Hợp với xịt tóc, toner, serum cho da dầu.',
     making: 'Tan hoàn toàn trong nước, thay butylene glycol được với tỉ lệ ngang nhau trong phần lớn công thức.',
-    src: [],
+    src: ['diolSafety'],
   },
   ing_methylpropanediol: {
     lead: 'Methylpropanediol là dung môi giữ ẩm nhẹ, hoà tan axit salicylic và nhiều hoạt chất khó tan.',
     does: 'Cho cảm giác thoáng, ít dính hơn glycerin. Giúp hoạt chất thấm tốt hơn một chút.',
     suits: 'Hợp với toner BHA, serum, gel cho da dầu.',
     making: 'Hoà tan hoạt chất trong chất này trước, sau đó mới thêm nước từ từ. Nếu thấy đục là hoạt chất đang tách ra, cần tăng lượng dung môi.',
-    src: [],
+    src: ['diolSafety'],
   },
   ing_saccharide_isomerate: {
     lead: 'Saccharid isomerat bám vào lớp sừng như nam châm, nên giữ ẩm được cả sau khi rửa.',
@@ -758,10 +758,10 @@ export const EXTRA_BASE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_german_chamomile_water: {
     lead: 'Nước cất hoa cúc Đức làm nền êm dịu cho toner và kem dành cho da dễ đỏ.',
-    does: 'Mùi cỏ khô ngọt, chứa rất ít hoạt chất bay hơi. Tác dụng làm dịu nhẹ, bằng chứng còn ít.',
+    does: 'Mùi cỏ khô ngọt, chứa rất ít hoạt chất bay hơi. Thử nghiệm trên người bị chàm dùng kem chiết xuất cúc chứ không phải nước cất, và chỉ nhỉnh hơn kem nền chút ít.',
     suits: 'Hợp với da nhạy cảm, da khô. Người dị ứng họ Cúc nên tránh.',
     making: 'Thay một phần lớn nước trong công thức. Giữ lạnh sau khi mở và thêm hệ bảo quản đầy đủ.',
-    src: [],
+    src: ['chamomileCream'],
   },
   // Dầu, bơ
   ing_babassu_oil: {

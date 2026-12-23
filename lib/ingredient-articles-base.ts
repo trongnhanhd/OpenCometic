@@ -163,10 +163,10 @@ export const BASE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_leuconostoc_radish_root_ferment_filtrate: {
     lead: 'Dịch lên men củ cải là nguyên liệu kháng khuẩn nhẹ, hay được quảng cáo là chất bảo quản tự nhiên.',
-    does: 'Có thể giúp giảm vi khuẩn, nhưng yếu với nấm mốc và chất lượng mỗi lô khác nhau. Chất này không nằm trong danh sách chất bảo quản được EU cho phép.',
+    does: 'Nghiên cứu năm 2015 phân tích một chất bảo quản làm từ củ cải lên men và thấy khả năng kháng khuẩn nhiều khả năng đến từ chất tổng hợp lẫn trong đó, không phải từ quá trình lên men. Chất này không nằm trong danh sách chất bảo quản được EU cho phép.',
     suits: 'Hợp để hỗ trợ một hệ bảo quản đã đủ mạnh.',
     making: 'Không dùng làm chất bảo quản duy nhất cho sản phẩm có nước. Nếu muốn theo hướng tự nhiên, phối natri benzoat với kali sorbat ở pH thấp đáng tin hơn.',
-    src: [],
+    src: ['kimchiPreservative'],
   },
   // Tạo đặc, tạo gel
   ing_xanthan: {
@@ -217,7 +217,7 @@ export const BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Kim loại vết như sắt và đồng làm dầu ôi, hoạt chất đổi màu. EDTA khoá các ion này và giúp chất bảo quản hoạt động tốt hơn.',
     suits: 'Hợp với hầu hết công thức có nước, nhất là khi có vitamin C, axit kojic hoặc chiết xuất.',
     making: 'Tan chậm, cho vào pha nước ngay từ đầu. Chất này phân huỷ sinh học chậm, có thể thay bằng natri phytat. Không dùng cùng peptid đồng.',
-    src: [],
+    src: ['edtaSafety'],
   },
   ing_sodium_phytate: {
     lead: 'Natri phytat là chất tạo phức từ cám gạo, được chọn thay EDTA trong công thức theo hướng tự nhiên.',
@@ -238,7 +238,7 @@ export const BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Chống lại thay đổi pH khi thêm nguyên liệu hoặc để lâu. Cũng giữ nhẹ ion kim loại.',
     suits: 'Hợp với serum axit, toner và công thức có urê hoặc hoạt chất nhạy pH.',
     making: 'Hoà vào pha nước, sau đó chỉnh dần bằng axit citric. Là muối nên có thể làm loãng gel carbomer.',
-    src: [],
+    src: ['citrateSafety'],
   },
   ing_sodium_hydroxide: {
     lead: 'Natri hydroxit (xút) dùng để làm xà phòng và nâng pH. Chất này ăn mòn mạnh, cần đồ bảo hộ khi cân.',
@@ -281,7 +281,7 @@ export const BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Là dung môi cho hương, axit salicylic và chiết xuất. Từ khoảng 60% trở lên mới có tác dụng sát khuẩn tay.',
     suits: 'Hợp với xịt thơm, gel mụn chấm điểm, sản phẩm cho da dầu. Da khô, da nhạy cảm nên tránh sản phẩm nhiều cồn.',
     making: 'Chỉ dùng ethanol tinh khiết hoặc loại dành cho mỹ phẩm, không dùng cồn công nghiệp vì có thể chứa methanol độc. Dễ cháy, để xa bếp và không đun trực tiếp.',
-    src: [],
+    src: ['ethanolSafety'],
   },
   // Làm sạch
   ing_capb: {
@@ -481,14 +481,14 @@ export const BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Kích thích đầu dây thần kinh cảm nhận lạnh nên da thấy mát dù nhiệt độ không đổi. Cảm giác này giúp quên ngứa tạm thời.',
     suits: 'Hợp với da đầu ngứa, sản phẩm mùa nóng. Tránh dùng cho trẻ nhỏ, vùng mắt và da trầy xước.',
     making: 'Tinh thể tan trong cồn, dầu ấm hoặc chất hoà tan, không tan trong nước. Hơi menthol rất cay mắt khi đun, nên làm nơi thoáng. Bắt đầu ở mức thấp rồi tăng dần.',
-    src: [],
+    src: ['mentholReview'],
   },
   ing_rose_water: {
     lead: 'Nước cất hoa hồng dùng thay một phần nước trong toner và kem, cho mùi hoa nhẹ.',
-    does: 'Chứa rất ít tinh dầu nên tác dụng chính là tạo hương và cảm giác dễ chịu. Bằng chứng về tác dụng trên da còn ít.',
+    does: 'Chứa rất ít tinh dầu nên tác dụng chính là tạo hương và cảm giác dễ chịu. Trong ống nghiệm, nước cất hoa hồng kìm nấm Candida và làm dịu tế bào viêm, nhưng chưa có thử nghiệm tốt trên da người.',
     suits: 'Hợp với hầu hết loại da. Người dị ứng hương nên thử trước.',
     making: 'Hỏi rõ là nước cất thật hay nước pha hương. Nước hoa hồng tự nấu mau hỏng trong vài ngày. Kiểm tra nhãn xem đã có sẵn chất bảo quản gì để tính liều.',
-    src: [],
+    src: ['roseHydrosol'],
   },
   ing_witch_hazel: {
     lead: 'Nước cây phỉ (witch hazel) cho cảm giác se da, hay có trong toner cho da dầu và nước sau cạo râu.',
