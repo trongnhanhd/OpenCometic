@@ -2171,6 +2171,8 @@ a.flow-step:hover { border-color: var(--accent); }
 .match-fill { position: absolute; inset: 0 auto 0 0; background: var(--tier); border-radius: 0 4px 4px 0; }
 @media (max-width: 640px) { .match-list li { grid-template-columns: auto 1fr; } .match-score { grid-column: 2; } }
 /* Hợp với loại da nào (trang nguyên liệu) */
+.ing-article h3 { display: flex; align-items: center; gap: 0.4rem; margin: 0.9rem 0 0.2rem; font-size: 1rem; }
+.ing-article p { margin: 0 0 0.5rem; }
 .ing-fit .viz { margin: 0.6rem 0 1rem; }
 .ing-fit { --lab-label: 9rem; }
 .ing-fit-mine { border-left: 4px solid var(--tier); padding: 0.8rem 1rem; }

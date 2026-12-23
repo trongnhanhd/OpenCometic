@@ -12,7 +12,7 @@ export function clip(text: string, max = 160) {
 type Ing = { name_vi: string; inci_name: string; functions: string[]; notes: string | null; typical_use_min: number | null; typical_use_max: number | null }
 
 /** Tiêu đề và mô tả của trang nguyên liệu: nêu đúng điều người ta hay tìm (công dụng, liều dùng), kể cả khi ghi chú trống hoặc rất ngắn */
-export function ingredientMeta(i: Ing) {
+export function ingredientMeta(i: Ing, lead?: string) {
   const same = i.name_vi.toLowerCase().includes(i.inci_name.toLowerCase())
   const label = same ? i.name_vi : `${i.name_vi} (${i.inci_name})`
   if (isBanned(i)) {
@@ -25,7 +25,7 @@ export function ingredientMeta(i: Ing) {
   ].filter(Boolean).join('; ')
   return {
     title: `${label}: công dụng, liều dùng`,
-    description: clip(`${label}${facts ? `: ${facts}` : ''}. ${i.notes ?? 'Xem giới hạn pháp lý, cảnh báo an toàn và công thức đang dùng.'}`),
+    description: clip(lead ?? `${label}${facts ? `: ${facts}` : ''}. ${i.notes ?? 'Xem giới hạn pháp lý, cảnh báo an toàn và công thức đang dùng.'}`),
   }
 }
 
