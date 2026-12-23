@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import IngredientNamesBox from '@/components/IngredientNamesBox'
 import { loadFullList } from '@/components/IngredientPick'
-import { ingLabel, type Matchable } from '@/lib/ingredient-names'
+import { toMatchable, type Matchable } from '@/lib/ingredient-names'
 
 const LABEL = 'Mỗi dòng một tên, hoặc cách nhau bằng dấu phẩy. Tên chưa có trong thư viện vẫn được lưu là nguyên liệu tự nhập.'
 const SAMPLE = 'Glycerin, Dầu dừa, Niacinamide\nTinh dầu bưởi tự chưng'
@@ -17,7 +17,7 @@ export default function PantryBulkAdd({ custom, action }: { custom: Matchable[];
   const load = () => {
     if (options) return
     loadFullList().then(
-      (list) => setOptions([...list.map((i) => ({ id: i.id, label: ingLabel(i.name_vi, i.inci), inci: i.inci, names: [i.name_vi, i.name_en ?? ''].filter(Boolean) })), ...custom]),
+      (list) => setOptions([...list.map(toMatchable), ...custom]),
       () => {}, // lỗi mạng: giữ ô thường
     )
   }

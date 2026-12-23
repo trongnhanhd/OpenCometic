@@ -3,7 +3,7 @@ import { IconLink } from '@/components/NavIcon'
 import { notFound, redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe } from '@/lib/recipes'
-import { loadDesignPlan, loadEditorOptions, recipeToEditor } from '@/lib/editor-data'
+import { loadDesignPlan, loadEditorOptions, recipeToEditor, usedIds } from '@/lib/editor-data'
 import RecipeEditor from '@/components/RecipeEditor'
 import Flash from '@/components/Flash'
 
@@ -31,8 +31,8 @@ export default async function EditRecipePage({ params }: { params: Promise<{ slu
       </>
     )
   }
-  const [options, design] = await Promise.all([loadEditorOptions(supabase, user.id), loadDesignPlan(supabase, r.id)])
   const initial = recipeToEditor(r)
+  const [options, design] = await Promise.all([loadEditorOptions(supabase, user.id, usedIds(initial)), loadDesignPlan(supabase, r.id)])
   return (
     <>
       <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/">Công thức</Link><span aria-hidden="true">/</span><Link href={`/recipes/${slug}`}>{r.title_vi}</Link><span aria-hidden="true">/</span><span>Sửa</span></nav>

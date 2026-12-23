@@ -125,3 +125,6 @@ export function toPayload(s: EditorState) {
     })),
   }
 }
+
+/** Khoảng liều thường dùng, ví dụ “1–5%” */
+export const typicalText = (min: number | null, max: number | null) => (min != null && max != null ? `${min}–${max}%` : undefined)

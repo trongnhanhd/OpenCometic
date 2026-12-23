@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { readAll } from './read-all'
-import type { EditorState } from './editor'
+import { typicalText, type EditorState } from './editor'
 import type { FullRecipe } from './recipes'
 import { CLAIM_RULE_SELECT, type ClaimRule } from './claims'
 import { ingLabel } from './ingredient-names'
@@ -12,11 +12,17 @@ type EditorIngredient = {
   typical_use_min: number | null; typical_use_max: number | null; status: string
 }
 
-export async function loadEditorOptions(supabase: SupabaseClient, userId?: string) {
+/** Mọi nguyên liệu đang có trong bản soạn */
+export const usedIds = (s: EditorState) => [...new Set(s.phases.flatMap((p) => p.items).map((i) => i.ingredient_id).filter(Boolean))]
+
+/**
+ * Lựa chọn cho trình soạn. Thư viện có hàng nghìn chất nên trang chỉ kèm các chất đang dùng (`used`), nước,
+ * chất chờ duyệt và chất tự nhập của người soạn; trình duyệt tải nốt phần còn lại từ /lab/ingredients.
+ */
+export async function loadEditorOptions(supabase: SupabaseClient, userId: string, used: string[]) {
+  const ids = [...new Set(['ing_aqua', ...used])].filter((x) => /^[a-z0-9_]{1,120}$/.test(x))
   // Nguyên liệu tự nhập (nháp) chỉ hiện với người đã gõ ra nó
-  const visible = userId && /^[0-9a-f-]{36}$/i.test(userId)
-    ? `status.in.(approved,pending_review),and(status.eq.draft,created_by.eq.${userId})`
-    : 'status.in.(approved,pending_review)'
+  const visible = `id.in.(${ids.join(',')}),status.eq.pending_review,and(status.eq.draft,created_by.eq.${userId})`
   const [{ data: ings, error }, { data: eq }, { data: tags }, { data: rules }, { offers, owned }] = await Promise.all([
     readAll<EditorIngredient>((a, b) => supabase.from('ingredients')
       .select('id, name_vi, name_en, inci_name, phase_hint, functions, typical_use_min, typical_use_max, status').or(visible).order('name_vi').order('id').range(a, b)),
@@ -27,7 +33,7 @@ export async function loadEditorOptions(supabase: SupabaseClient, userId?: strin
   ])
   if (error) console.error(error)
   return {
-    ingredients: ings.map((i) => ({
+    known: ings.map((i) => ({
       id: i.id,
       label: ingLabel(i.name_vi, i.inci_name),
       custom: i.status === 'draft',
@@ -37,7 +43,7 @@ export async function loadEditorOptions(supabase: SupabaseClient, userId?: strin
       typicalMin: i.typical_use_min == null ? null : Number(i.typical_use_min),
       phase_hint: i.phase_hint,
       functions: i.functions ?? [],
-      typical: i.typical_use_min != null && i.typical_use_max != null ? `${i.typical_use_min}–${i.typical_use_max}%` : undefined,
+      typical: typicalText(i.typical_use_min, i.typical_use_max),
     })),
     equipment: (eq ?? []).map((e) => ({ id: e.id as string, label: e.name_vi as string })),
     tags: (tags ?? []).map((t) => ({ id: t.id as string, label: t.label_vi as string })),

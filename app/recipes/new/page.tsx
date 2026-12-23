@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
-import { loadEditorOptions } from '@/lib/editor-data'
+import { loadEditorOptions, usedIds } from '@/lib/editor-data'
 import { emptyRecipe } from '@/lib/editor'
 import { skeletonToEditor } from '@/lib/skeleton-draft'
 import { labToEditor } from '@/lib/lab-draft'
@@ -20,8 +20,7 @@ export default async function NewRecipePage({ searchParams }: { searchParams: Pr
     redirect(`/login?next=${encodeURIComponent(q ? `/recipes/new?${q}` : '/recipes/new')}`)
   }
   const labRows = decodeRows(lab)
-  const [options, profile, labIngs] = await Promise.all([
-    loadEditorOptions(supabase, user.id),
+  const [profile, labIngs] = await Promise.all([
     // RLS: chỉ chủ hồ sơ đọc được hồ sơ da của mình
     hs ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).eq('id', hs).maybeSingle().then((r) => r.data as SkinProfile | null) : null,
     labRows.length
@@ -32,6 +31,8 @@ export default async function NewRecipePage({ searchParams }: { searchParams: Pr
   const phNum = ph != null && ph !== '' && Number.isFinite(Number(ph)) ? Number(ph) : null
   const fromLab = labIngs.length > 0
   const fromSkin = profile && profile.concerns.some((c) => c !== 'other')
+  const initial = fromLab ? labToEditor(labRows, labIngs, pt === 'rinse_off' ? 'rinse_off' : 'leave_on', phNum) : fromSkin ? skeletonToEditor(profile) : emptyRecipe()
+  const options = await loadEditorOptions(supabase, user.id, usedIds(initial))
   return (
     <>
       <header className="page-head">
@@ -54,7 +55,7 @@ export default async function NewRecipePage({ searchParams }: { searchParams: Pr
         <p className="notice">Không tìm thấy hồ sơ da này, hoặc hồ sơ chưa chọn vấn đề da nào. Bạn vẫn có thể soạn từ đầu.</p>
       ) : null}
       <RecipeEditor
-        initial={fromLab ? labToEditor(labRows, labIngs, pt === 'rinse_off' ? 'rinse_off' : 'leave_on', phNum) : fromSkin ? skeletonToEditor(profile) : emptyRecipe()}
+        initial={initial}
         {...options}
         isPro={isPremium}
       />

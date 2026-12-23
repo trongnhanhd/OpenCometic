@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState, useTransition } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react'
 import { IconButton } from '@/components/NavIcon'
 import { saveRecipeAction } from '@/app/recipes/editor-actions'
 import { COST, DIFFICULTY, SKIN, label } from '@/lib/labels'
@@ -16,7 +16,7 @@ import type { LabIngredient } from '@/lib/lab'
 import { EDITOR_STOPS, editorJourney, STOPS, type Act } from '@/lib/journey'
 import JourneyBar from './journey/JourneyBar'
 import OwnMap from './journey/OwnMap'
-import IngredientPick, { pickOptions } from './IngredientPick'
+import IngredientPick, { loadFullList, pickOptions } from './IngredientPick'
 import BriefStep from './recipes/design/BriefStep'
 import ComparePanel, { LegalChip, ViewIngredient, type Target } from './recipes/design/ComparePanel'
 import CostStep from './recipes/design/CostStep'
@@ -28,18 +28,19 @@ import { ProcessMap } from './make/Process'
 import { buildFlow } from '@/lib/process'
 import { checkProcess } from '@/lib/process-check'
 import { checkClaims, MAX_CLAIM, type ClaimRule } from '@/lib/claims'
-import { MAX_NAMES, makeMatcher, splitNames } from '@/lib/ingredient-names'
+import { MAX_NAMES, makeMatcher, splitNames, toMatchable } from '@/lib/ingredient-names'
 import { KIND_VI, suggestProcess, type SuggestResult } from '@/lib/suggest-process'
 import IngredientNamesBox from './IngredientNamesBox'
 import SuggestedProcess from './SuggestedProcess'
 import {
-  AUTO_TAGS, emptyItem, emptyPhase, phaseCode, toPayload,
+  AUTO_TAGS, emptyItem, emptyPhase, phaseCode, toPayload, typicalText,
   type EditorItem, type EditorPhase, type EditorState, type Option,
 } from '@/lib/editor'
 
 type Props = {
   initial: EditorState
-  ingredients: (Option & { phase_hint: string | null; functions?: string[]; typical?: string; inci?: string; names?: string[]; typicalMin?: number | null; typicalMax?: number | null; custom?: boolean })[]
+  /** nguyên liệu có sẵn khi trang mở; phần còn lại của thư viện tải sau */
+  known: (Option & { phase_hint: string | null; functions?: string[]; typical?: string; inci?: string; names?: string[]; typicalMin?: number | null; typicalMax?: number | null; custom?: boolean })[]
   equipment: Option[]
   tags: Option[]
   claimRules?: ClaimRule[]
@@ -70,14 +71,19 @@ function balance(s: EditorState): EditorState {
   return { ...s, phases: s.phases.map((p) => ({ ...p, items: p.items.map((i) => (i === water[0] ? { ...i, percentage: String(rest) } : i)) })) }
 }
 
+/** Dòng của danh sách /lab/ingredients thành lựa chọn của trình soạn */
+const fromLibrary = (i: LabIngredient): Props['known'][number] => ({
+  ...toMatchable(i), typicalMin: i.typical_min, typicalMax: i.typical_max, phase_hint: i.phase_hint, functions: i.functions, typical: typicalText(i.typical_min, i.typical_max),
+})
+
 /** Điền vai trò cho các dòng còn trống khi mở công thức */
-function fillRoles(s: EditorState, ingredients: Props['ingredients']): EditorState {
+function fillRoles(s: EditorState, ingredients: Props['known']): EditorState {
   const fns = new Map(ingredients.map((i) => [i.id, i.functions ?? []]))
   return { ...s, phases: s.phases.map((p) => ({ ...p, items: p.items.map((i) => (i.note.trim() ? i : { ...i, note: autoRole(fns.get(i.ingredient_id) ?? []) })) })) }
 }
 
-export default function RecipeEditor({ initial, ingredients, equipment, tags, claimRules = [], offers: initialOffers = [], owned = [], isPro = false, slug }: Props) {
-  const [s, setS] = useState<EditorState>(() => fillRoles(initial, ingredients))
+export default function RecipeEditor({ initial, known, equipment, tags, claimRules = [], offers: initialOffers = [], owned = [], isPro = false, slug }: Props) {
+  const [s, setS] = useState<EditorState>(() => fillRoles(initial, known))
   const [start] = useState(s)
   const [error, setError] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
@@ -136,6 +142,31 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
   const allItems = s.phases.flatMap((p) => p.items).filter((i) => i.ingredient_id || i.name?.trim())
   const total = useMemo(() => allItems.reduce((sum, i) => sum + (parseFloat(i.percentage) || 0), 0), [allItems])
   const qsCount = allItems.filter((i) => i.is_qs && i.ingredient_id === WATER).length
+  const [fullList, setFullList] = useState<Props['known'] | null>(null)
+  const [listFailed, setListFailed] = useState(false)
+  const loadList = useCallback(() => {
+    setListFailed(false)
+    loadFullList().then((list) => {
+      const full = list.map(fromLibrary)
+      setFullList(full)
+      // Tên gõ trước khi danh sách tới nơi: khớp lại
+      const find = makeMatcher([...full, ...known])
+      setS((prev) => ({
+        ...prev,
+        phases: prev.phases.map((p) => ({ ...p, items: p.items.map((it) => {
+          const hit = it.ingredient_id || !it.name?.trim() ? null : find(it.name)
+          return hit ? { ...it, ingredient_id: hit.id, note: it.note.trim() ? it.note : autoRole(hit.functions ?? []) } : it
+        }) })),
+      }))
+    }, () => setListFailed(true))
+  }, [known])
+  useEffect(() => { const t = setTimeout(loadList, 0); return () => clearTimeout(t) }, [loadList])
+  const ingredients = useMemo(() => {
+    if (!fullList) return known
+    const have = new Set(fullList.map((i) => i.id))
+    return [...fullList, ...known.filter((i) => !have.has(i.id))]
+  }, [fullList, known])
+  const nameOptions = useMemo(() => ingredients.map((o) => <option key={o.id} value={o.label} />), [ingredients])
   const ingById = useMemo(() => new Map(ingredients.map((i) => [i.id, i])), [ingredients])
   const match = useMemo(() => makeMatcher(ingredients), [ingredients])
   const nameOf = (it: EditorItem) => it.name ?? ingById.get(it.ingredient_id)?.label ?? ''
@@ -155,7 +186,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
       const id = match(e.name)?.id ?? ''
       return { ...emptyItem(), name: e.name, ingredient_id: id, percentage: e.pct, note: autoRole(fnsOf(id)) }
     })
-    setS((prev) => ({
+    setS((prev) => balance({
       ...prev,
       phases: prev.phases.map((p, i) => {
         if (i !== pi) return p
@@ -271,7 +302,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
     }))
   const dosed = [...sumOf].flatMap(([id, pct]) => { const ing = library.get(id); return ing ? [{ ing, pct }] : [] })
   const roles = missingRoles(dosed.map((d) => ({ ...d.ing, pct: d.pct })), s.contains_water, kind)
-  const savings = step === COST_STEP && data ? findSavings({ ings: libraryList, brief, limits, prices, owned: ownedSet, used: usedSet, items: dosed }) : []
+  const savings = step === COST_STEP && data && fullList ? findSavings({ ings: libraryList, brief, limits, prices, owned: ownedSet, used: usedSet, items: dosed }) : []
   const criteria = [
     s.skin_types.length ? s.skin_types.map((k) => label(SKIN, k)).join(', ') : 'mọi loại da',
     areas.length ? `quy định ${areas.map((a) => a.name).join(', ')}` : '',
@@ -514,8 +545,9 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
           </p>
           <div className="quick-add wide">
             <div className="quick-pick">
-              <IngredientPick options={picks} value="" name="" placeholder="Gõ tên hoặc INCI để thêm" label="Thêm nguyên liệu" onPick={(id) => { if (id) quickAdd(id) }}
-                status="Không tìm thấy. Dùng nút Thêm nhiều nguyên liệu bên dưới để tự nhập tên." />
+              <IngredientPick options={fullList ? picks : []} value="" name="" placeholder="Gõ tên hoặc INCI để thêm" label="Thêm nguyên liệu" onPick={(id) => { if (id) quickAdd(id) }}
+                onOpen={() => { if (listFailed) loadList() }}
+                status={fullList ? 'Không tìm thấy. Dùng nút Thêm nhiều nguyên liệu bên dưới để tự nhập tên.' : listFailed ? 'Chưa tải được danh sách. Bấm ra ngoài rồi bấm lại để thử lại.' : 'Đang tải danh sách…'} />
               <button type="button" className="btn secondary pill small" onClick={() => compare({ fn: roles[0]?.fn ?? 'humectant' })}><Icon name="compare_arrows" /> Chọn theo chức năng</button>
             </div>
             {!usedSet.has(WATER) && <button type="button" className="chip" onClick={() => quickAdd(WATER)}>+ Nước cất (vừa đủ)</button>}
@@ -524,12 +556,12 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
             ))}
           </div>
           {target && (
-            <ComparePanel key={target.row ? `r${target.row.ing.id}` : 'moi'} target={target} onTarget={setTarget} find={find} conflict={conflict} ready={!!data} failed={dataFailed}
+            <ComparePanel key={target.row ? `r${target.row.ing.id}` : 'moi'} target={target} onTarget={setTarget} find={find} conflict={conflict} ready={!!data && !!fullList} failed={dataFailed || listFailed}
               onPick={pickCandidate} onAdd={addCandidate} onClose={() => setTarget(null)} criteria={`Theo yêu cầu: ${criteria}`} />
           )}
           {lockedAreas.length > 0 && <p className="muted small wide m-0">Kiểm giới hạn của {lockedAreas.map(regionName).join(', ')} khi soạn dành cho gói Pro.</p>}
           <datalist id="ing-options">
-            {ingredients.map((o) => <option key={o.id} value={o.label} />)}
+            {nameOptions}
           </datalist>
           {s.phases.map((p, pi) => (
             <div key={p.key} className="phase wide">
@@ -569,7 +601,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
                             </div>
                           )}
                           {typed && (!ing || ing.custom) && (
-                            <div className="small warn-text">{typed.length < 2 ? 'Tên quá ngắn' : 'Chưa khớp thư viện: chọn trong gợi ý, hoặc giữ tên này làm nguyên liệu tự nhập'}</div>
+                            <div className="small warn-text">{typed.length < 2 ? 'Tên quá ngắn' : !fullList && !ing ? (listFailed ? 'Chưa tải được thư viện; tên này sẽ được khớp khi lưu' : 'Đang tải thư viện để khớp tên…') : 'Chưa khớp thư viện: chọn trong gợi ý, hoặc giữ tên này làm nguyên liệu tự nhập'}</div>
                           )}
                         </td>
                         <td className="num">
