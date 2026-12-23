@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Icon, { type IconName } from '@/components/Icon'
 import { getViewer } from '@/lib/supabase/server'
 import { loadLabData } from '@/lib/lab-load'
 import { GROUPS } from '@/lib/lab'
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
 type SP = { hs?: string; st?: string; sens?: string; c?: string | string[]; pref?: string | string[]; cz?: string }
 const arr = (v: string | string[] | undefined) => (Array.isArray(v) ? v : v ? [v] : [])
 const vn = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 2 })
+export const TIER_ICON: Record<string, IconName> = { top: 'verified', good: 'check_circle', maybe: 'help', avoid: 'close' }
 
 export default async function SkinMatchPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
@@ -66,23 +68,22 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
     <article className="skin-match">
       <header className="page-head">
         <h1>Nguyên liệu hợp với làn da của bạn</h1>
-        <p className="lead">Phân tích hồ sơ da, rồi xếp hạng {rows.length} nguyên liệu trong thư viện thành nên dùng, dùng được, cân nhắc và nên tránh, kèm lý do. Chọn vài nguyên liệu để mở thẳng trong phòng pha chế.</p>
+        <p className="lead">Chấm {rows.length} nguyên liệu theo hồ sơ da của bạn, xếp thành nên dùng, dùng được, cân nhắc và nên tránh. Chọn vài nguyên liệu để mở thẳng trong phòng pha chế.</p>
       </header>
 
       <section className="card match-pick">
         {profiles.length > 0 && (
-          <form method="get" className="row small">
-            <label>Hồ sơ của bạn{' '}
-              <select name="hs" defaultValue={saved?.id ?? ''}>
-                {profiles.map((x) => <option key={x.id} value={x.id}>{x.name}{x.is_default ? ' (mặc định)' : ''}</option>)}
-              </select>
-            </label>
-            <button className="btn small secondary" type="submit">Phân tích</button>
-            <Link href="/my/skin">Sửa hồ sơ da</Link>
+          <form method="get" className="match-who small">
+            <Icon name="face" className="match-who-ico" />
+            <select name="hs" defaultValue={saved?.id ?? ''} aria-label="Hồ sơ da">
+              {profiles.map((x) => <option key={x.id} value={x.id}>{x.name}{x.is_default ? ' (mặc định)' : ''}</option>)}
+            </select>
+            <button className="mini-act" type="submit" title="Chấm lại theo hồ sơ này" aria-label="Chấm lại theo hồ sơ này"><Icon name="monitoring" /></button>
+            <Link className="mini-act" href="/my/skin" title="Sửa hồ sơ da" aria-label="Sửa hồ sơ da"><Icon name="edit" /></Link>
           </form>
         )}
         <details open={!profiles.length || manual}>
-          <summary className="small">{profiles.length ? 'Hoặc thử nhanh với thông tin nhập tay' : 'Nhập nhanh thông tin da'}</summary>
+          <summary className="small"><Icon name="tune" /> {profiles.length ? 'Thử nhanh với thông tin nhập tay' : 'Nhập nhanh thông tin da'}</summary>
           <form method="get" className="match-manual small">
             <label>Loại da <select name="st" defaultValue={p.skin_type}>{Object.entries(SKIN_TYPE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
             <label>Độ nhạy <select name="sens" defaultValue={p.sensitivity}>{Object.entries(SENSITIVITY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
@@ -97,31 +98,38 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
                 {Object.entries(PREFERENCE_SHORT).map(([k, v]) => <label key={k} className="check-chip" title={PREFERENCE[k]}><input type="checkbox" name="pref" value={k} defaultChecked={p.preferences.includes(k)} /><span>{v}</span></label>)}
               </div>
             </fieldset>
-            <button className="btn small" type="submit">Phân tích</button>
+            <button className="mini-act" type="submit" title="Chấm theo thông tin vừa nhập" aria-label="Chấm theo thông tin vừa nhập"><Icon name="monitoring" /></button>
             {!user && <span className="muted"><Link href="/login?next=/my/skin">Đăng nhập</Link> để lưu hồ sơ da đầy đủ (dị ứng, tuổi, mang thai, nắng).</span>}
           </form>
         </details>
       </section>
 
-      <div className="match-top">
-        <section className="card">
-          <h2 className="h3-size mt-0">Phân tích {who}</h2>
-          <p className="small mb-0"><strong>Nền nên chọn:</strong> {insight.base}.</p>
-          <ul className="small">{insight.points.map((x) => <li key={x}>{x}</li>)}</ul>
-          {p.concerns.length > 0 && <p className="small mb-0"><strong>Vấn đề da:</strong> {p.concerns.map((c) => label(CONCERN, c).toLowerCase()).join(', ')}.</p>}
-        </section>
-        <div className="kit-stats match-stats">
+      <section className="card match-top">
+        <h2 className="h3-size mt-0">Tóm tắt hồ sơ da</h2>
+        <p className="small mb-0"><strong>Nền nên chọn:</strong> {insight.base}.</p>
+        <ul className="small tight-list">{insight.points.map((x) => <li key={x}>{x}</li>)}</ul>
+        {p.concerns.length > 0 && (
+          <p className="chips m-xs">{p.concerns.map((c) => <span key={c} className="chip">{label(CONCERN, c)}</span>)}</p>
+        )}
+        <div className="tier-bar" role="img" aria-label={`Trong ${rows.length} nguyên liệu: ${(['top', 'good', 'maybe', 'avoid'] as const).map((t) => `${count(t)} ${TIER[t].label.toLowerCase()}`).join(', ')}`}>
           {(['top', 'good', 'maybe', 'avoid'] as const).map((t) => (
-            <div key={t} className={`card stat-box mtier-${t}`}><span className="small muted"><span aria-hidden="true">{TIER[t].icon}</span> {TIER[t].label}</span><strong className="mono">{count(t)}</strong></div>
+            <span key={t} className={`tier-seg mtier-${t}`} style={{ width: `${(count(t) / Math.max(1, rows.length)) * 100}%` }} />
           ))}
         </div>
-      </div>
+        <ul className="tier-key">
+          {(['top', 'good', 'maybe', 'avoid'] as const).map((t) => (
+            <li key={t} className={`mtier-${t}`}><Icon name={TIER_ICON[t]} /> {TIER[t].label} <strong className="mono">{count(t)}</strong></li>
+          ))}
+        </ul>
+      </section>
 
       {top.length > 0 && (
-        <p className="small">
-          Nổi bật cho bạn: {top.map((r, i) => <span key={r.id}>{i > 0 && ', '}<Link href={`/ingredients/${r.id}`}>{r.name}</Link> ({r.score})</span>)}.{' '}
-          <Link href={`/ingredients?tray=${encodeURIComponent(top.map((r) => r.id.replace(/^ing_/, '')).join(','))}#khay`}>Cho cả {top.length} vào khay nguyên liệu →</Link>
-        </p>
+        <div className="top-picks">
+          <span className="small muted">Nổi bật cho bạn</span>
+          {top.map((r) => <Link key={r.id} className="chip" href={`/ingredients/${r.id}`}>{r.name} <strong className="mono">{r.score}</strong></Link>)}
+          <Link className="mini-act" href={`/ingredients?tray=${encodeURIComponent(top.map((r) => r.id.replace(/^ing_/, '')).join(','))}#khay`}
+            title={`Cho cả ${top.length} vào khay nguyên liệu`} aria-label={`Cho cả ${top.length} vào khay nguyên liệu`}><Icon name="inventory_2" /></Link>
+        </div>
       )}
 
       <NeedsChart needs={needs} who={who} />
