@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
+import { loadMarketOpen } from '@/lib/market-open'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import Icon, { type IconName } from '@/components/Icon'
@@ -46,6 +47,15 @@ export default async function AdminPage() {
   ])
   type E = { id: number; entity_type: string; entity_id: string; from_status: string | null; to_status: string; note: string | null; created_at: string; actor: { display_name: string } | null }
 
+  // Khu mua bán chưa có dữ liệu thì ẩn với mọi người; ở đây luôn có đường vào để tạo mục đầu tiên
+  const market = await loadMarketOpen()
+  const areas: { href: string; title: string; icon: IconName; open: boolean }[] = [
+    { href: '/suppliers', title: 'Nơi mua', icon: 'storefront', open: market.suppliers },
+    { href: '/sharing', title: 'Chia lẻ và tin cần', icon: 'share', open: market.sharing },
+    { href: '/group-buys', title: 'Mua chung', icon: 'groups', open: market.group_buys },
+    { href: '/kits', title: 'Bộ kit', icon: 'inventory_2', open: market.kits },
+  ]
+
   // Mỗi ô dẫn thẳng tới danh sách cần xử lý
   const queues: { href: string; title: string; hint: string; icon: IconName; count: number | null; admin?: boolean }[] = [
     { href: !pendingRecipes && takenDown ? '/admin/recipes?nhom=da-go' : '/admin/recipes', title: 'Công thức', hint: takenDown ? `chờ duyệt, ${takenDown} đã gỡ` : 'chờ duyệt', icon: 'menu_book', count: pendingRecipes },
@@ -81,6 +91,19 @@ export default async function AdminPage() {
           return <Link key={q.title} className={cls} href={q.href}>{body}</Link>
         })}
       </nav>
+
+      <section className="admin-section">
+        <div className="section-head"><h2>Khu mua bán</h2></div>
+        <p className="small muted">Khu chưa có dữ liệu được ẩn khỏi menu và các trang. Khi có mục đầu tiên, khu đó tự hiện lại sau khoảng 5 phút.</p>
+        <nav className="tile-grid queue-grid" aria-label="Khu mua bán">
+          {areas.map((a) => (
+            <Link key={a.href} className="shortcut" href={a.href}>
+              <Icon name={a.icon} />
+              <span><strong>{a.title}</strong><span className="small muted">{a.open ? 'Đang hiện' : 'Đang ẩn, chưa có dữ liệu'}</span></span>
+            </Link>
+          ))}
+        </nav>
+      </section>
 
       <section className="admin-section">
       <div className="section-head"><h2>Lịch sử kiểm duyệt gần đây</h2></div>

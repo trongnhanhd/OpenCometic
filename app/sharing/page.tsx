@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Icon from '@/components/Icon'
 import Flash from '@/components/Flash'
 import AreaPicker from '@/components/AreaPicker'
+import { loadMarketOpen } from '@/lib/market-open'
 import { getViewer } from '@/lib/supabase/server'
 import { loadApproved } from '@/lib/approved-ingredients'
 import { fmtTime } from '@/lib/forum'
@@ -17,17 +18,22 @@ import { loadTrust } from '@/lib/trust'
 import { WANTED_SELECT, vnToday, wantedPrice, type Wanted } from '@/lib/wanted'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = {
-  title: 'Chia lẻ nguyên liệu',
-  description: 'Thành viên OpenCosmetic chia lẻ, tặng hoặc đổi nguyên liệu dư theo tỉnh, thành phố: mua lượng nhỏ gần nhà, không phí bỏ nguyên liệu.',
-  alternates: { canonical: '/sharing' },
+export async function generateMetadata(): Promise<Metadata> {
+  const market = await loadMarketOpen()
+  return {
+    title: 'Chia lẻ nguyên liệu',
+    description: 'Thành viên OpenCosmetic chia lẻ, tặng hoặc đổi nguyên liệu dư theo tỉnh, thành phố: mua lượng nhỏ gần nhà, không phí bỏ nguyên liệu.',
+    alternates: { canonical: '/sharing' },
+    // Chưa có tin nào thì đừng đưa trang trống lên máy tìm kiếm
+    ...(market.sharing ? {} : { robots: { index: false } }),
+  }
 }
 
 type SP = { tinh?: string; ing?: string; kind?: string; post?: string }
 
 export default async function SharingPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
-  const { supabase, user } = await getViewer()
+  const [{ supabase, user }, market] = await Promise.all([getViewer(), loadMarketOpen()])
   const [provinces, area] = await Promise.all([loadProvinces(supabase), myArea(supabase, user?.id)])
   const provName = new Map(provinces.map((p) => [p.code, p.name_vi]))
   // Mặc định lọc theo khu vực của tôi; "tinh=all" để xem mọi nơi
@@ -270,7 +276,7 @@ export default async function SharingPage({ searchParams }: { searchParams: Prom
           </ul>
         </div>
         <p className="small muted">Không thấy nguyên liệu bạn cần? <Link href="/sharing/wanted#dang-tin">Đăng tin cần</Link>, người gần bạn có sẵn sẽ được báo.</p>
-        <p className="small muted">Cần lượng lớn hoặc hoá đơn? Xem <Link href="/suppliers">danh bạ cửa hàng</Link>.</p>
+        {market.suppliers && <p className="small muted">Cần lượng lớn hoặc hoá đơn? Xem <Link href="/suppliers">danh bạ cửa hàng</Link>.</p>}
       </aside>
     </div>
   )

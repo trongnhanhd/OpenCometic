@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Icon from '@/components/Icon'
 import Flash from '@/components/Flash'
 import AreaPicker from '@/components/AreaPicker'
+import { loadMarketOpen } from '@/lib/market-open'
 import { getViewer } from '@/lib/supabase/server'
 import { loadApproved } from '@/lib/approved-ingredients'
 import { fmtTime } from '@/lib/forum'
@@ -12,10 +13,15 @@ import { REPLY_STATUS, WANTED_SELECT, WANTED_STATUS, vnToday, wantedPrice, type 
 import { createWanted, setWantedAlerts } from '../wanted-actions'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = {
-  title: 'Tin cần nguyên liệu',
-  description: 'Cần vài gam nguyên liệu? Đăng tin cần, thành viên cùng tỉnh có sẵn trong tủ sẽ được báo và chia lẻ hoặc tặng cho bạn.',
-  alternates: { canonical: '/sharing/wanted' },
+export async function generateMetadata(): Promise<Metadata> {
+  const market = await loadMarketOpen()
+  return {
+    title: 'Tin cần nguyên liệu',
+    description: 'Cần vài gam nguyên liệu? Đăng tin cần, thành viên cùng tỉnh có sẵn trong tủ sẽ được báo và chia lẻ hoặc tặng cho bạn.',
+    alternates: { canonical: '/sharing/wanted' },
+    // Chưa có tin nào thì đừng đưa trang trống lên máy tìm kiếm
+    ...(market.sharing ? {} : { robots: { index: false } }),
+  }
 }
 
 type SP = { tinh?: string; ing?: string; post?: string; amount?: string }

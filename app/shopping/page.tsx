@@ -5,11 +5,12 @@ import Form from 'next/form'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import Icon from '@/components/Icon'
+import { loadMarketOpen } from '@/lib/market-open'
 import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe, type FullRecipe } from '@/lib/recipes'
 import { formatVnd } from '@/lib/labels'
 import { shortfall } from '@/lib/ingredients'
-import { PRICE_STAT_SELECT, cheapestByIngredient, fmtGram, per100g, type PriceStat } from '@/lib/suppliers'
+import { PRICE_STAT_SELECT, cheapestByIngredient, fmtGram, per100g, webSearch, type PriceStat } from '@/lib/suppliers'
 import { gbPerG } from '@/lib/groupbuys'
 import { decodeRows } from '@/lib/lab'
 import {
@@ -39,9 +40,6 @@ type Shop = { id: number; name: string; city: string | null; ships_nationwide: b
 const roundVnd = (n: number) => Math.round(n / 100) * 100
 const fmtNeed = (g: number) => `${g.toLocaleString('vi-VN', { maximumFractionDigits: g < 1 ? 2 : g < 10 ? 1 : 0 })} g`
 
-/** Tìm nơi bán ngoài trang khi danh bạ chưa có cửa hàng */
-const webSearch = (name: string, inci: string) => `https://www.google.com/search?q=${encodeURIComponent(`mua ${name} ${inci}`)}`
-
 type Pick = Basket['recipes'][number]
 
 export default async function MultiShoppingPage({ searchParams }: { searchParams: Promise<BasketParams> }) {
@@ -55,7 +53,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
     redirect(basketHref(mergeBasket(basket, extra)))
   }
 
-  const { supabase, user, isPremium, isStaff } = await getViewer()
+  const [{ supabase, user, isPremium, isStaff }, market] = await Promise.all([getViewer(), loadMarketOpen()])
   const draftRows = basket.draft ? decodeRows(basket.draft.f) : []
   const [{ data: recipeOpts }, { data: favData }, { data: usageRows }, { data: kitRows }, { data: itemRows }, { data: pantryAll }, { data: draftIngData }, loaded] = await Promise.all([
     supabase.from('recipes').select('slug, title_vi').eq('status', 'published').eq('visibility', 'public').order('title_vi').limit(400),
@@ -215,8 +213,8 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
   const actions = (n: Need) => (
     <span className="buy-acts">
       <a className="mini-act" href={webSearch(n.name, n.inci)} target="_blank" rel="noopener noreferrer" title="Tìm nơi bán trên Google" aria-label={`Tìm nơi bán ${n.name} trên Google`}><Icon name="search" /></a>
-      <Link prefetch={false} className="mini-act" href={`/sharing/wanted?post=${encodeURIComponent(n.id)}&amount=${Math.ceil(buyG(n))}#dang-tin`} title="Hỏi thành viên chia lẻ" aria-label={`Hỏi thành viên chia lẻ ${n.name}`}><Icon name="groups" /></Link>
-      <Link prefetch={false} className="mini-act" href={`/ingredients/${n.id}#noi-mua`} title="Xem nguyên liệu và nơi mua" aria-label={`Xem ${n.name}`}><Icon name="visibility" /></Link>
+      {market.sharing && <Link prefetch={false} className="mini-act" href={`/sharing/wanted?post=${encodeURIComponent(n.id)}&amount=${Math.ceil(buyG(n))}#dang-tin`} title="Hỏi thành viên chia lẻ" aria-label={`Hỏi thành viên chia lẻ ${n.name}`}><Icon name="groups" /></Link>}
+      <Link prefetch={false} className="mini-act" href={`/ingredients/${n.id}#noi-mua`} title="Xem nguyên liệu" aria-label={`Xem ${n.name}`}><Icon name="visibility" /></Link>
       {user && (
         <form action={addBoughtToPantry}>
           <input type="hidden" name="ing" value={`${n.id}:${buyG(n)}`} /><input type="hidden" name="back" value={here} />
@@ -275,7 +273,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
                       <button className="cand-add" type="submit" title="Thêm đủ bộ vào giỏ" aria-label="Thêm đủ bộ nguyên liệu vào giỏ"><Icon name="add" /></button>
                     </Form>
                   )}
-                  {kits.length > 0 ? (
+                  {kits.length > 0 && (
                     <ul className="buy-list">
                       {kits.map((k) => (
                         <li key={k.id}>
@@ -285,7 +283,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
                         </li>
                       ))}
                     </ul>
-                  ) : <p className="small muted m-0">Chưa có ai bán bộ cân sẵn, trang gom đủ nguyên liệu cho một mẻ.</p>}
+                  )}
                 </>
               ),
             },

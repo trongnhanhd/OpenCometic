@@ -3,6 +3,7 @@ import { IngredientField } from '@/components/IngredientPick'
 import { redirect } from 'next/navigation'
 import Icon from '@/components/Icon'
 import Flash from '@/components/Flash'
+import { loadMarketOpen } from '@/lib/market-open'
 import { getViewer } from '@/lib/supabase/server'
 import { loadApproved } from '@/lib/approved-ingredients'
 import { RESEARCH_PROMPTS, SOURCE_KIND, SOURCE_SELECT, SOURCE_STAGE, costPer100g, loadSourceUsage, sourceExpiry, verdictText, type MySource } from '@/lib/sources'
@@ -64,7 +65,7 @@ function SourceFields({ s, nameOf, ing }: { s?: MySource; nameOf: Map<string, st
 
 export default async function MySourcesPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
-  const { supabase, user } = await getViewer()
+  const [{ supabase, user }, open] = await Promise.all([getViewer(), loadMarketOpen()])
   if (!user) redirect('/login?next=/my/sources')
   const [{ data: ingData }, { data: srcData, error }] = await Promise.all([
     loadApproved(),
@@ -250,7 +251,7 @@ export default async function MySourcesPage({ searchParams }: { searchParams: Pr
               <li><Link href="/ingredients/propose"><Icon name="add_circle" /> Đề xuất thêm vào thư viện</Link></li>
               <li><Link href="/sharing#dang-tin"><Icon name="share" /> Chia lẻ phần làm dư</Link></li>
               <li><Link href="/community/new?c=active"><Icon name="forum" /> Hỏi kinh nghiệm cộng đồng</Link></li>
-              <li><Link href="/suppliers"><Icon name="storefront" /> Tìm nhà cung cấp</Link></li>
+              {open.suppliers && <li><Link href="/suppliers"><Icon name="storefront" /> Tìm nhà cung cấp</Link></li>}
             </ul>
             <p className="small muted mt-s">
               Nguyên liệu tự làm chưa qua kiểm nghiệm. Ghi rõ cách làm và theo dõi mẻ ở <Link href="/my/batches">Nhật ký mẻ</Link> trước khi dùng thường xuyên.

@@ -116,6 +116,9 @@ export const STALE_DAYS = 90
 export const isStale = (updatedAt: string, now = Date.now()) => now - new Date(updatedAt).getTime() > STALE_DAYS * 86_400_000
 
 /** Đường dẫn bấm sang cửa hàng (đếm lượt bấm cho cửa hàng liên kết rồi chuyển tiếp) */
+/** Tìm nơi bán ngoài trang khi danh bạ chưa có cửa hàng */
+export const webSearch = (name: string, inci: string) => `https://www.google.com/search?q=${encodeURIComponent(`mua ${name} ${inci}`)}`
+
 export const goHref = (supplierId: number, listingId?: number | null) => `/suppliers/${supplierId}/go${listingId ? `?l=${listingId}` : ''}`
 
 /** Gói niêm yết rẻ nhất mỗi gam của mỗi nguyên liệu (chỉ dòng còn hàng) */

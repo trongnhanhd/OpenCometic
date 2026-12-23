@@ -135,6 +135,7 @@ footer.site .logo { margin-bottom: 0.4rem; }
 @media (max-width: 800px) { .footer-cols { grid-template-columns: 1fr 1fr; } .footer-cols > div:first-child { grid-column: 1 / -1; } }
 main.container { padding-top: 1.25rem; padding-bottom: 1.5rem; }
 @media (max-width: 640px) { main.container { padding-top: 0.75rem; } }
+.nowrap { white-space: nowrap; }
 .muted { color: var(--muted); }
 .small { font-size: 0.875rem; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }

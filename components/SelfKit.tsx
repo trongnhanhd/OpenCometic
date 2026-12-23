@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { formatVnd } from '@/lib/labels'
-import { per100g } from '@/lib/suppliers'
+import { per100g, webSearch } from '@/lib/suppliers'
 
 export type SelfKitRow = {
   key: string | number
@@ -25,7 +25,7 @@ const roundVnd = (n: number) => Math.round(n / 100) * 100
  * Bộ kit tự gom: mọi công thức đều có, kể cả khi chưa ai đăng bán bộ kit đóng gói sẵn.
  * Liệt kê nguyên liệu cần mua cho một mẻ, lượng cân, nơi mua rẻ nhất và chi phí ước tính.
  */
-export default function SelfKit({ slug, batch, rows, inciOnly, equipment, lockedNote }: {
+export default function SelfKit({ slug, batch, rows, inciOnly, equipment, lockedNote, sharing }: {
   slug: string
   batch: number
   rows: SelfKitRow[]
@@ -33,12 +33,15 @@ export default function SelfKit({ slug, batch, rows, inciOnly, equipment, locked
   inciOnly: string[]
   equipment: { id: string; name_vi: string }[]
   lockedNote?: boolean
+  /** đã có tin chia lẻ để tìm */
+  sharing?: boolean
 }) {
   const priced = rows.filter((r) => r.vndPerG != null && r.grams != null)
   const total = priced.reduce((n, r) => n + r.vndPerG! * r.grams!, 0)
   const packTotal = rows.reduce((n, r) => n + (r.packPrice ?? 0), 0)
   const shops = new Map<number, { name: string; city: string | null; n: number }>()
   for (const r of rows) if (r.shop) shops.set(r.shop.id, { name: r.shop.name, city: r.shop.city, n: (shops.get(r.shop.id)?.n ?? 0) + 1 })
+  const hasPrice = priced.length > 0
   const topShops = [...shops.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 3)
 
   return (
@@ -52,7 +55,7 @@ export default function SelfKit({ slug, batch, rows, inciOnly, equipment, locked
           </p>
           <div className="table-wrap data-table mt-s">
             <table>
-              <thead><tr><th>Pha</th><th>Nguyên liệu</th><th className="num">Cân</th><th>Mua ở đâu</th><th className="num">Giá / 100 g</th></tr></thead>
+              <thead><tr><th>Pha</th><th>Nguyên liệu</th><th className="num">Cân</th><th>Mua ở đâu</th>{hasPrice && <th className="num">Giá / 100 g</th>}</tr></thead>
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.key}>
@@ -65,10 +68,10 @@ export default function SelfKit({ slug, batch, rows, inciOnly, equipment, locked
                     <td className="small">
                       {r.shop
                         ? <Link href={`/suppliers/${r.shop.id}`}>{r.shop.name}</Link>
-                        : <Link className="muted" href={`/ingredients/${r.ingredientId}#noi-mua`}>Tìm nơi bán</Link>}
+                        : <a className="muted nowrap" href={webSearch(r.name, r.inci)} target="_blank" rel="noopener noreferrer" title="Tìm trên Google">Tìm nơi bán</a>}
                       {r.shop?.city && <span className="muted"> · {r.shop.city}</span>}
                     </td>
-                    <td className="num mono small">{r.vndPerG != null ? per100g(r.vndPerG) : '–'}</td>
+                    {hasPrice && <td className="num mono small">{r.vndPerG != null ? per100g(r.vndPerG) : '–'}</td>}
                   </tr>
                 ))}
               </tbody>
@@ -93,9 +96,9 @@ export default function SelfKit({ slug, batch, rows, inciOnly, equipment, locked
       <p className="row-actions mt-s">
         <Link className="btn pill small-btn" href={`/recipes/${slug}/mua`}>Đi chợ cho bộ kit này</Link>
         <Link className="btn secondary pill small-btn" href={`/shopping?r=${encodeURIComponent(`${slug}:${Math.round(batch)}`)}`}>Thêm vào giỏ đi chợ</Link>
-        <Link className="btn secondary pill small-btn" href={`/sharing`}>Tìm người chia lẻ</Link>
+        {sharing && <Link className="btn secondary pill small-btn" href="/sharing">Tìm người chia lẻ</Link>}
       </p>
-      <p className="small muted m-0">Giá từ báo giá của cộng đồng, có thể đã đổi. Trang đi chợ trừ phần bạn đã có trong tủ nguyên liệu và gợi ý tin chia lẻ gần bạn.</p>
+      <p className="small muted m-0">{hasPrice && 'Giá từ báo giá của cộng đồng, có thể đã đổi. '}Trang đi chợ trừ phần bạn đã có trong tủ nguyên liệu{sharing && ' và gợi ý tin chia lẻ gần bạn'}.</p>
     </div>
   )
 }

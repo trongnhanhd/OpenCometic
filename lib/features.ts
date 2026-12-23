@@ -22,6 +22,8 @@ export type Feature = {
   free?: string
   /** phần premium thêm (nếu có) */
   premium?: string
+  /** khu mua bán: chỉ hiện khi đã có dữ liệu */
+  needs?: MarketKey
 }
 export type FeatureGroup = { key: string; label: string; items: Feature[] }
 
@@ -60,13 +62,13 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
   {
     key: 'sourcing', label: 'Mua và chia sẻ',
     items: [
-      { key: 'suppliers', href: '/suppliers', label: 'Nơi mua', desc: 'Danh bạ cửa hàng, giá theo 100 g, lọc theo tỉnh', access: 'open' },
-      { key: 'sharing', href: '/sharing', label: 'Chia lẻ và tin cần', desc: 'Thành viên gần bạn chia phần dư hoặc tìm nguyên liệu', access: 'open' },
-      { key: 'kits', href: '/kits', label: 'Bộ kit theo công thức', desc: 'Bộ nguyên liệu cân sẵn cho từng công thức, thành viên đăng bán', access: 'open', free: 'Xem và đặt mua', premium: 'Đăng bán bộ kit' },
-      { key: 'group_buys', href: '/group-buys', label: 'Mua chung', desc: 'Chia gói lớn theo gam với thành viên cùng tỉnh', access: 'open' },
+      { key: 'suppliers', href: '/suppliers', label: 'Nơi mua', desc: 'Danh bạ cửa hàng, giá theo 100 g, lọc theo tỉnh', access: 'open', needs: 'suppliers' },
+      { key: 'sharing', href: '/sharing', label: 'Chia lẻ và tin cần', desc: 'Thành viên gần bạn chia phần dư hoặc tìm nguyên liệu', access: 'open', needs: 'sharing' },
+      { key: 'kits', href: '/kits', label: 'Bộ kit theo công thức', desc: 'Bộ nguyên liệu cân sẵn cho từng công thức, thành viên đăng bán', access: 'open', free: 'Xem và đặt mua', premium: 'Đăng bán bộ kit', needs: 'kits' },
+      { key: 'group_buys', href: '/group-buys', label: 'Mua chung', desc: 'Chia gói lớn theo gam với thành viên cùng tỉnh', access: 'open', needs: 'group_buys' },
       { key: 'shopping', href: '/shopping', label: 'Giỏ đi chợ', desc: 'Gộp nguyên liệu của nhiều công thức, trừ phần đã có', access: 'open' },
-      { key: 'kit_orders', href: '/my/orders', label: 'Đơn bộ kit', desc: 'Theo dõi bộ kit đã đặt, xử lý đơn khách đặt', access: 'member' },
-      { key: 'watches', href: '/my/watches', label: 'Theo dõi nguyên liệu', desc: 'Báo khi có hàng, giảm giá hoặc tin chia lẻ gần bạn', access: 'member' },
+      { key: 'kit_orders', href: '/my/orders', label: 'Đơn bộ kit', desc: 'Theo dõi bộ kit đã đặt, xử lý đơn khách đặt', access: 'member', needs: 'kits' },
+      { key: 'watches', href: '/my/watches', label: 'Theo dõi nguyên liệu', desc: 'Báo khi nguyên liệu có nơi bán, giảm giá hoặc có tin chia lẻ gần bạn', access: 'member' },
     ],
   },
   {
@@ -123,11 +125,12 @@ export const PLAN_LIMITS: { label: string; free: string; premium: string }[] = [
   { label: 'Bộ kit theo công thức', free: 'Xem và đặt mua', premium: 'Đăng bán bộ kit cho công thức mở và công thức Pro' },
 ]
 
-/** Mục mua bán chỉ hiện trong menu khi đã có dữ liệu (xem lib/market-open.ts); trang vẫn mở được bằng địa chỉ */
-export type MarketKey = 'suppliers' | 'kits' | 'group_buys'
+/** Mục mua bán chỉ hiện trong menu, bản đồ 9 bước và các trang khi đã có dữ liệu (xem lib/market-open.ts); trang vẫn mở được bằng địa chỉ */
+export type MarketKey = 'suppliers' | 'kits' | 'group_buys' | 'sharing'
 export type MarketOpen = Record<MarketKey, boolean>
+export const MARKET_CLOSED: MarketOpen = { suppliers: false, kits: false, group_buys: false, sharing: false }
 
-type MenuEntry = { key: string; /** tên trong menu, nếu khác tên ở bảng so sánh */ label?: string; desc?: string; needs?: MarketKey }
+type MenuEntry = { key: string; /** tên trong menu, nếu khác tên ở bảng so sánh */ label?: string; desc?: string }
 type MenuGroup = {
   key: string; label: string; icon: IconName; desc: string
   /** mục đầu tiên là trang mở ra khi bấm vào tên nhóm */
@@ -144,7 +147,7 @@ const MENU: MenuGroup[] = [
       { key: 'library', label: 'Tìm công thức', desc: 'Lọc theo nhóm, loại da, độ khó' },
       { key: 'premium_recipes' },
       { key: 'new', desc: 'Chọn nguyên liệu theo yêu cầu, tính giá vốn và dựng bộ kit' },
-      { key: 'kits', needs: 'kits' },
+      { key: 'kits' },
     ],
   },
   {
@@ -153,8 +156,8 @@ const MENU: MenuGroup[] = [
       { key: 'ingredients', label: 'Tra cứu nguyên liệu', desc: 'Chức năng, liều dùng, đặc tính với da, so sánh' },
       { key: 'decode', desc: 'Dán nhãn sản phẩm: ước lượng tỷ lệ, tìm chất cấm' },
       { key: 'skin_match', label: 'Hợp với làn da', desc: 'Xếp hạng nguyên liệu theo loại da của bạn' },
-      { key: 'suppliers', needs: 'suppliers' },
-      { key: 'group_buys', needs: 'group_buys' },
+      { key: 'suppliers' },
+      { key: 'group_buys' },
     ],
   },
   {
@@ -167,7 +170,7 @@ const MENU: MenuGroup[] = [
     ],
   },
   {
-    key: 'community', label: 'Cộng đồng', icon: 'groups', desc: 'Hỏi đáp và chia sẻ', also: ['/feed', '/governance', '/u'],
+    key: 'community', label: 'Cộng đồng', icon: 'groups', desc: 'Hỏi đáp và chia sẻ', also: ['/feed', '/governance', '/u', '/sharing'],
     entries: [{ key: 'forum' }, { key: 'sharing' }],
   },
 ]
@@ -179,9 +182,9 @@ export function menuGroups(open: MarketOpen): Menu[] {
   const all = new Map(FEATURE_GROUPS.flatMap((g) => g.items).map((f) => [f.key, f]))
   return MENU.map(({ entries, ...g }) => ({
     ...g,
-    items: entries.filter((e) => !e.needs || open[e.needs]).flatMap((e) => {
+    items: entries.flatMap((e) => {
       const f = all.get(e.key)
-      return f ? [{ key: f.key, href: f.href, label: e.label ?? f.label, desc: e.desc ?? f.desc, pro: f.access === 'premium' }] : []
+      return f && (!f.needs || open[f.needs]) ? [{ key: f.key, href: f.href, label: e.label ?? f.label, desc: e.desc ?? f.desc, pro: f.access === 'premium' }] : []
     }),
   }))
 }
@@ -196,7 +199,7 @@ export const PLAN_HIGHLIGHTS: { free: { title: string; text: string }[]; pro: { 
     { title: 'Phòng pha chế', text: 'Tự phối công thức, kiểm tra tổng 100%, chất bảo quản, pH, cảm giác và độ thấm' },
     { title: 'Làn da', text: '1 hồ sơ da, xếp hạng nguyên liệu hợp da, ghi phản hồi hợp / không hợp' },
     { title: 'Nguyên liệu và an toàn', text: 'Tra cứu, so sánh nguyên liệu, phân tích thành phần 5 nhãn mỗi tháng, tóm tắt pháp lý 6 khu vực' },
-    { title: 'Mua và xưởng', text: 'Giá nơi bán, mua chung, chia sẻ nguyên liệu, kho và dụng cụ của tôi' },
+    { title: 'Đi chợ và xưởng', text: 'Giỏ đi chợ, giá của tôi, tủ nguyên liệu, dụng cụ và nhật ký mẻ' },
     { title: 'Công cụ công thức', text: 'Xem phân tích tối ưu, dòng thời gian phiên bản, tên các gợi ý cải tiến' },
   ],
   pro: [
