@@ -355,11 +355,12 @@ export default function FormulaLab(props: {
               </div>
             </details>
             <LabFeel
-              key={profile.skin_type}
+              key={`${profile.skin_type}-${profile.climate_zone}-${profile.age_group}`}
               items={items}
               pt={pt}
               ph={ph}
               ingredients={data.ingredients}
+              profile={profile}
               initialGoal={profile.skin_type === 'oily' ? 'light' : profile.skin_type === 'dry' ? 'rich' : 'balanced'}
               onApply={loadRows}
               pro={props.pro}

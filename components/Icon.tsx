@@ -9,6 +9,7 @@ export const ICON_NAMES = [
   'bolt', 'layers', 'blender', 'join_inner', 'shield', 'add_moderator', 'bubble_chart', 'eco', 'grain', 'balance', 'opacity', 'health_and_safety',
   'air', 'brush', 'hexagon', 'nutrition', 'palette', 'dynamic_feed', 'assignment', 'help', 'add', 'menu_book', 'visibility', 'soap', 'newspaper',
   'local_florist', 'self_care', 'arrow_back', 'arrow_forward', 'replay', 'remove',
+  'thermostat', 'cake', 'directions_run', 'bar_chart', 'lightbulb', 'error',
 ] as const
 export type IconName = (typeof ICON_NAMES)[number]
 
