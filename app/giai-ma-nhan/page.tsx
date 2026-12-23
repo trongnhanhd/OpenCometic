@@ -15,6 +15,10 @@ import { ING_FUNCTION } from '@/lib/ingredients'
 import { CONFIDENCE_VI, decodeLabel, type DecodeInput, type DecodeResult } from '@/lib/decode'
 import { CLAIM_RULE_SELECT, MAX_CLAIM, checkClaims, type ClaimHit, type ClaimItem, type ClaimRule } from '@/lib/claims'
 import SuggestedProcess from '@/components/SuggestedProcess'
+import LabelCharts from '@/components/analyze/LabelCharts'
+import { labelInput, libraryCoverage, type LabelLine } from '@/lib/label-optimize'
+import { loadApproved } from '@/lib/approved-ingredients'
+import type { Catalog } from '@/lib/optimize-plan'
 import { suggestProcess } from '@/lib/suggest-process'
 
 export const dynamic = 'force-dynamic'
@@ -112,7 +116,19 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
 
   const canShow = !!user && !!text.trim() && !error && (savedId !== null || fromRecipe !== null)
   let view: Awaited<ReturnType<typeof buildView>> | null = null
-  if (canShow) view = await buildView(supabase, text, productType, ph, regions.filter((g) => g.code === kv), claim, rules)
+  let cat: Catalog = new Map()
+  if (canShow) {
+    const [v, { data: ings }] = await Promise.all([
+      buildView(supabase, text, productType, ph, regions.filter((g) => g.code === kv), claim, rules),
+      loadApproved(),
+    ])
+    view = v
+    cat = new Map((ings ?? []).map((i) => [i.id, {
+      id: i.id, name: i.name_vi, functions: i.functions ?? [], phase_hint: i.phase_hint,
+      typical_min: i.typical_use_min == null ? null : Number(i.typical_use_min),
+      typical_max: i.typical_use_max == null ? null : Number(i.typical_use_max),
+    }]))
+  }
 
   // Phân trang bảng ước lượng: giữ nguyên các tham số khác, chỉ đổi ?trang=
   const rowCount = view?.decode?.rows.length ?? 0
@@ -248,6 +264,8 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
             </>
           )}
 
+          <LabelCharts inp={view.optInput} coverage={view.coverage} cat={cat} labHref={view.banned || !view.labRows ? null : view.labHref} />
+
           {view.process && (
             <>
               <div className="section-head" id="cach-lam-goi-y"><h2>Cách làm gợi ý</h2></div>
@@ -380,6 +398,22 @@ async function buildView(
   const q = new URLSearchParams({ src: 'decode', f: labParts.join(','), pt: productType })
   if (ph !== null) q.set('ph', String(ph))
 
+  // Cùng dữ liệu với phòng pha chế, để vẽ cấu trúc, kết cấu và tương tác
+  const labelLines: LabelLine[] = lines.map((l, i) => {
+    const it = itemByLine.get(l)
+    const c = catByLine.get(l)
+    return {
+      ingId: it?.ing.id ?? null,
+      inciKey: c?.entry.inci_key ?? null,
+      name: it?.ing.name_vi ?? c?.entry.inci_name ?? l.name,
+      pct: pctOf(i),
+      functions: it?.ing.functions ?? c?.entry.functions ?? [],
+      phase_hint: it?.ing.phase_hint ?? null,
+      typical_min: it ? num(it.ing.typical_use_min) : c?.usage?.min ?? null,
+      typical_max: it ? num(it.ing.typical_use_max) : c?.usage?.max ?? null,
+    }
+  })
+
   // Cách làm gợi ý từ các chất trên nhãn và tỷ lệ (thật hoặc ước lượng)
   const process = lines.length
     ? suggestProcess({
@@ -396,6 +430,8 @@ async function buildView(
 
   return {
     result,
+    optInput: labelInput(labelLines, productType, ph),
+    coverage: libraryCoverage(labelLines),
     process,
     processNames: lines.map((l) => l.name),
     processPcts: lines.map((_, i) => pctOf(i)),
