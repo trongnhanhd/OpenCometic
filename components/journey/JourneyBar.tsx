@@ -102,14 +102,14 @@ export default function JourneyBar({ journey, name, slug, step, onAct, onGo, onS
               {main && (task.soft && onSkip
                 ? <button type="button" className="link-btn small" onClick={onSkip}>Bỏ qua</button>
                 : alt?.end ? <FinishForm slug={alt.end} text={alt.text} className="link-btn small" />
-                : alt && alt.href !== path && <Link className="small" href={alt.href} onClick={close}>{alt.text}</Link>)}
+                : alt && alt.href !== path && <Link prefetch={false} className="small" href={alt.href} onClick={close}>{alt.text}</Link>)}
               {guide && <TaskButton task={guide} onAct={onAct} onDone={close} />}
             </div>
             {subs.length > 0 && (
               <ul className="jbar-subs" aria-label="Các bước nhỏ">
                 {subs.map(({ sub, href }) => {
                   const on = !onGo && sub === found?.sub
-                  return <li key={sub.title}><Link href={href} className={on ? 'on' : undefined} aria-current={on ? 'location' : undefined} target={unsaved ? '_blank' : undefined} onClick={close}>{sub.title}</Link></li>
+                  return <li key={sub.title}><Link prefetch={false} href={href} className={on ? 'on' : undefined} aria-current={on ? 'location' : undefined} target={unsaved ? '_blank' : undefined} onClick={close}>{sub.title}</Link></li>
                 })}
               </ul>
             )}
@@ -130,7 +130,7 @@ export default function JourneyBar({ journey, name, slug, step, onAct, onGo, onS
           return (
             <li key={s.key} className={[here === i ? 'here' : '', s.now ? 'now' : '', s.done ? 'done' : '', !rest && ((s.left && !s.now && i < (step ?? stops.length)) || s.wait) ? 'todo' : '', at === i ? 'on' : ''].filter(Boolean).join(' ')} aria-current={here === i ? 'location' : undefined}>
               {!inPage && s.href
-                ? <Link {...common} href={s.href} onClick={(e) => { if (touch.current && pin !== i) { e.preventDefault(); e.nativeEvent.stopImmediatePropagation(); setPin(i) } else close() }}>{icon}</Link>
+                ? <Link prefetch={false} {...common} href={s.href} onClick={(e) => { if (touch.current && pin !== i) { e.preventDefault(); e.nativeEvent.stopImmediatePropagation(); setPin(i) } else close() }}>{icon}</Link>
                 : <button {...common} type="button" aria-expanded={at === i} onClick={() => { if (inPage) onGo!(i); setPin(!inPage && pin === i ? -1 : i) }}>{icon}</button>}
             </li>
           )

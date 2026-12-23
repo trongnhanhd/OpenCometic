@@ -2813,7 +2813,9 @@ form.editor label.water-check { margin: 0 0 1rem; }
 .buy-acts { flex: none; display: flex; align-items: center; gap: 0.1rem; }
 .buy-acts form { display: flex; margin: 0; }
 .gram-step { display: inline-flex; align-items: center; gap: 0.15rem; flex: none; }
-.gram-step.busy { opacity: 0.55; }
+.gram-step.busy { opacity: 0.8; }
+/* Đang lưu một dòng: tạm khoá các dòng khác để không ghi đè thay đổi vừa bấm */
+.buy-list:has(.gram-step.busy) :is(.gram-step:not(.busy), .danger-act) { pointer-events: none; opacity: 0.45; }
 .gram-step input { width: 3.2rem; padding: 0.25rem 0.2rem; text-align: center; font-family: var(--font-mono); font-size: 0.9rem; }
 .mini-act:disabled { opacity: 0.35; cursor: default; }
 .mini-act.danger-act { color: var(--muted); }
