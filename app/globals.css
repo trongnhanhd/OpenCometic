@@ -2707,7 +2707,17 @@ form.editor button.chip.active { background: var(--accent); border-color: var(--
 .quick-add { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .quick-pick { display: flex; flex-wrap: wrap; gap: 0.5rem; flex: 1 0 100%; }
 .quick-pick .ing-pick { flex: 1 1 16rem; }
-.row-tools { display: flex; flex-wrap: wrap; gap: 0.35rem 0.6rem; align-items: center; margin-top: 0.25rem; }
+.row-tools { display: flex; flex-wrap: wrap; gap: 0.2rem 0.5rem; align-items: center; margin-top: 0.2rem; }
+/* Biểu tượng nhỏ dưới tên nguyên liệu: số liệu và thao tác */
+.mini-fact { display: inline-flex; align-items: center; gap: 0.2rem; color: var(--muted); font-size: 0.78rem; white-space: nowrap; }
+.mini-fact .icon { font-size: 15px; }
+.mini-act { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--accent); cursor: pointer; text-decoration: none; }
+.mini-act .icon { font-size: 18px; }
+.mini-act:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.cand-acts { display: flex; justify-content: flex-end; align-items: center; gap: 0.15rem; }
+.cand .mini-fact { font-size: 0.72rem; }
+.cand-added:empty { display: none; } .cand-added { color: var(--accent); } .cand-added .icon { font-size: 16px; vertical-align: -3px; }
+@media (pointer: coarse) { .mini-act, .cand-acts .cand-add { width: 36px; height: 36px; } }
 .compare-panel { border: 1px solid var(--accent); border-radius: var(--radius-lg); padding: 1rem; display: grid; gap: 0.75rem; background: var(--surface-low); scroll-margin-top: 140px; }
 .compare-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
 .compare-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 0.75rem; }
