@@ -4,6 +4,7 @@ import DocLayout from '@/components/DocLayout'
 export const metadata = {
   title: 'Hướng dẫn cho người mới',
   description: 'Dụng cụ, vệ sinh, cân, đo pH, chất bảo quản, thử kích ứng và bảo quản khi tự làm mỹ phẩm tại nhà.',
+  alternates: { canonical: '/guide' },
 }
 
 const TOC = [

@@ -20,7 +20,23 @@ const META: Metadata = {
 
 // Mỗi tổ hợp khay là một đường dẫn riêng, nhiều vô hạn: chỉ để người xem dùng, không cho công cụ tìm kiếm lần theo
 export async function generateMetadata({ searchParams }: { searchParams: Promise<SP> }): Promise<Metadata> {
-  return (await searchParams).tray ? { ...META, robots: { index: false, follow: false } } : META
+  const sp = await searchParams
+  if (sp.tray) return { ...META, robots: { index: false, follow: false } }
+  // Kết quả tìm kiếm trong trang không cần lên Google; cách sắp xếp chỉ là một góc nhìn của cùng danh sách
+  if (sp.q) return { ...META, robots: { index: false } }
+  const fn = sp.fn && sp.fn in ING_FUNCTION ? sp.fn : null
+  const page = Math.max(1, Math.floor(Number(sp.page)) || 1)
+  const u = new URLSearchParams()
+  if (fn) u.set('fn', fn)
+  if (sp.ban === '1') u.set('ban', '1')
+  if (page > 1) u.set('page', String(page))
+  const name = sp.ban === '1' ? 'Chất bị cấm hoặc không nên dùng trong mỹ phẩm' : fn ? `Nguyên liệu mỹ phẩm: ${fnLabel(fn).toLowerCase()}` : 'Thư viện nguyên liệu mỹ phẩm'
+  return {
+    ...META,
+    title: page > 1 ? `${name}, trang ${page}` : name,
+    description: fn ? `Danh sách nguyên liệu mỹ phẩm có chức năng ${fnLabel(fn).toLowerCase()}: tên INCI, liều thường dùng, pha thêm vào, cảnh báo và giới hạn pháp lý.` : META.description,
+    alternates: { canonical: `/ingredients${u.size ? `?${u}` : ''}` },
+  }
 }
 
 type SP = { q?: string; fn?: string; sold?: string; sort?: string; mine?: string; ban?: string; page?: string; tray?: string | string[] }

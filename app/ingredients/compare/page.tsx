@@ -14,6 +14,7 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'So sánh nguyên liệu',
   description: 'Đặt 2–4 nguyên liệu mỹ phẩm cạnh nhau: chức năng, liều dùng, pha, giới hạn pháp lý, chỉ số bít tắc, cảnh báo, đánh giá và giá.',
+  alternates: { canonical: '/ingredients/compare' },
 }
 
 const MAX = 4

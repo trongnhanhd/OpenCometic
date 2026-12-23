@@ -7,6 +7,7 @@ import DocLayout from '@/components/DocLayout'
 export const metadata: Metadata = {
   title: 'Nghiên cứu hồ sơ da',
   description: 'Hoạt chất theo từng vấn đề da: nồng độ hiệu quả, pH, mức bằng chứng, thận trọng và giới hạn pháp lý; cách chọn nền công thức theo loại da và khí hậu.',
+  alternates: { canonical: '/skin-research' },
 }
 
 const num = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 2 })

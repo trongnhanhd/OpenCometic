@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: 'Mẫu công thức',
   description:
     'Khung tài liệu cho từng loại sản phẩm: khí hậu, cách dùng, khoảng % từng pha, hoạt chất, chất bảo quản, pH, cách làm mẫu, dụng cụ, thử ổn định và kiểm vi sinh.',
+  alternates: { canonical: '/mau-cong-thuc' },
 }
 
 /** Kiểu mẫu: cơ bản (khung chuẩn), cảnh báo (không khuyến nghị tự làm). Ý tưởng dành cho gói Pro nằm ở thẻ Công thức Pro. */

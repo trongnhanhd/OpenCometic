@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   title: 'Phân tích thành phần mỹ phẩm',
   description:
     'Dán bảng thành phần trên nhãn mỹ phẩm: ước lượng tỷ lệ từng chất từ thứ tự ghi nhãn, nhận diện chức năng, chất cấm, kiểm tra lời quảng cáo và mở bản ước lượng trong phòng pha chế.',
+  alternates: { canonical: '/giai-ma-nhan' },
 }
 
 // Thông báo của hàm start_label_analysis trong cơ sở dữ liệu còn dùng tên cũ của công cụ

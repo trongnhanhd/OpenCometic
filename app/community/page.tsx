@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Pager } from '@/components/NavIcon'
 import UserLink from '@/components/UserLink'
@@ -12,9 +13,17 @@ import {
 import { forumIcon } from '@/lib/tile-icons'
 
 export const dynamic = 'force-dynamic'
-export const metadata = {
-  title: 'Cộng đồng',
-  description: 'Thảo luận về công thức, hoạt chất, sản phẩm mỹ phẩm; tin luật và tin tức ngành mỹ phẩm có dẫn nguồn.',
+const DESCRIPTION = 'Thảo luận về công thức, hoạt chất, sản phẩm mỹ phẩm; tin luật và tin tức ngành mỹ phẩm có dẫn nguồn.'
+export async function generateMetadata({ searchParams }: { searchParams: Promise<SP> }): Promise<Metadata> {
+  const sp = await searchParams
+  if (sp.q || sp.mine || sp.recipe || sp.ingredient) return { title: 'Cộng đồng', description: DESCRIPTION, robots: { index: false } }
+  const cat = sp.c && FORUM_CATEGORIES.includes(sp.c) ? sp.c : null
+  const page = Math.max(1, Math.floor(Number(sp.p)) || 1)
+  const u = new URLSearchParams()
+  if (cat) u.set('c', cat)
+  if (page > 1) u.set('p', String(page))
+  const name = cat ? `${forumLabel(cat)} · Cộng đồng` : 'Cộng đồng mỹ phẩm tự làm'
+  return { title: page > 1 ? `${name}, trang ${page}` : name, description: DESCRIPTION, alternates: { canonical: `/community${u.size ? `?${u}` : ''}` } }
 }
 
 type SP = { c?: string; q?: string; p?: string; recipe?: string; ingredient?: string; mine?: string; s?: string }

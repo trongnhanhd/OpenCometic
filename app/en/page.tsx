@@ -6,7 +6,7 @@ import { CATEGORY_EN, PRODUCT_TYPE_EN, en } from '@/lib/en'
 export const dynamic = 'force-dynamic'
 export const metadata = {
   title: 'Open cosmetic formulas (English)',
-  description: 'Free, community-reviewed DIY cosmetic formulas with INCI names, percentages and safety checks. CC BY-SA 4.0.',
+  description: 'Free, community-reviewed DIY cosmetic formulas with INCI names and safety checks. CC BY-SA 4.0.',
   alternates: { canonical: '/en', languages: { vi: '/', en: '/en' } },
 }
 

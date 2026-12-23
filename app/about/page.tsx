@@ -4,7 +4,11 @@ import { createPublicClient } from '@/lib/supabase/server'
 
 // Có số liệu đọc từ CSDL nên không dựng sẵn lúc build
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Giới thiệu & giấy phép' }
+export const metadata = {
+  title: 'Giới thiệu & giấy phép',
+  description: 'OpenCosmetic là thư viện công thức mỹ phẩm mở bằng tiếng Việt: cách duyệt công thức, nguồn dữ liệu và giấy phép CC BY-SA 4.0.',
+  alternates: { canonical: '/about' },
+}
 
 /** Số liệu thư viện mở; mục nào bằng 0 thì không hiện */
 async function facts(): Promise<string[]> {

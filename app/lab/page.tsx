@@ -12,6 +12,7 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Phòng pha chế theo hồ sơ da',
   description: 'Thử tỷ lệ nguyên liệu và xem ngay điểm hợp da, biểu đồ đặc tính, liều hoạt chất, khoảng pH và cảnh báo theo hồ sơ da của bạn.',
+  alternates: { canonical: '/lab' },
 }
 
 type SP = { f?: string; pt?: string; ph?: string; hs?: string; recipe?: string; src?: string }

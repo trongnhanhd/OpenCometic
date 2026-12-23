@@ -1,3 +1,4 @@
+import { clip } from '@/lib/seo'
 import type { Metadata } from 'next'
 import { IconLink, StepNav } from '@/components/NavIcon'
 import Term from '@/components/Term'
@@ -61,7 +62,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { supabase } = await getViewer()
   const { data } = await supabase.from('recipes').select('title_vi, description_vi, status, visibility').eq('slug', slug).maybeSingle()
   if (!data) return { title: 'Không tìm thấy' }
-  const description = data.description_vi ?? 'Công thức mỹ phẩm nguồn mở, có cảnh báo an toàn được kiểm duyệt.'
+  const description = clip(data.description_vi ?? 'Công thức mỹ phẩm nguồn mở, có cảnh báo an toàn được kiểm duyệt.')
   // Chỉ công thức đã xuất bản, công khai hoặc premium mới có thẻ chia sẻ; nháp và công thức độc quyền không cho máy tìm kiếm lập chỉ mục
   const shareable = data.status === 'published' && data.visibility !== 'exclusive'
   return {

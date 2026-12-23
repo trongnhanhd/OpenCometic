@@ -1,3 +1,5 @@
+import JsonLd from '@/components/JsonLd'
+import { breadcrumbLd } from '@/lib/seo'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import ShareButtons from '@/components/ShareButtons'
@@ -17,6 +19,7 @@ export default function RecipePreview({ r }: { r: RecipePreviewData }) {
   const items = [...new Map(r.phases.flatMap((p) => p.items).map((i) => [i.ingredient.id, i])).values()]
   return (
     <article className="recipe-preview">
+      <JsonLd data={breadcrumbLd([['Công thức', '/'], [r.title_vi, `/recipes/${r.slug}`]])} />
       <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/">Công thức mở</Link><span aria-hidden="true">/</span><span>{r.title_vi}</span></nav>
       <header className="recipe-hero">
         <h1>{r.title_vi}</h1>

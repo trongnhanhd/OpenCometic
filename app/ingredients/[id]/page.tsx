@@ -14,6 +14,8 @@ import { notFound } from 'next/navigation'
 import ProtectedContent from '@/components/ProtectedContent'
 import { viewerMark } from '@/lib/protect'
 import { getViewer } from '@/lib/supabase/server'
+import JsonLd from '@/components/JsonLd'
+import { breadcrumbLd, ingredientMeta } from '@/lib/seo'
 import Flash from '@/components/Flash'
 import ReportButton from '@/components/ReportButton'
 import HelpfulButton from '@/components/HelpfulButton'
@@ -51,8 +53,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const data = (await loadIngredientCore(supabase, id, !!user))?.ing
   if (!data) return { title: 'Không tìm thấy' }
   return {
-    title: `${data.name_vi} (${data.inci_name})`,
-    description: data.notes ?? `Nguyên liệu ${data.name_vi} – INCI ${data.inci_name}: chức năng, liều dùng, giới hạn pháp lý, đánh giá.`,
+    ...ingredientMeta(data),
     alternates: { canonical: `/ingredients/${id}` },
     robots: data.status === 'approved' ? undefined : { index: false, follow: false },
   }
@@ -190,6 +191,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
 
   return (
     <article>
+      {ing.status === 'approved' && <JsonLd data={breadcrumbLd([['Nguyên liệu', '/ingredients'], [ing.name_vi, `/ingredients/${id}`]])} />}
       <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/ingredients">Thư viện nguyên liệu</Link><span aria-hidden="true">/</span><span>{ing.name_vi}</span></nav>
       <Flash />
       {ing.status !== 'approved' && <p className="notice">Nguyên liệu này chưa được duyệt; chỉ ban quản trị thấy trang này.</p>}

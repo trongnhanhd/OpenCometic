@@ -16,7 +16,7 @@ type Props = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = templateBySlug((await params).slug)
-  return t ? { title: `Mẫu hồ sơ: ${t.name}`, description: t.summary } : { title: 'Không tìm thấy mẫu' }
+  return t ? { title: `Mẫu hồ sơ: ${t.name}`, description: t.summary, alternates: { canonical: `/mau-cong-thuc/${t.slug}` } } : { title: 'Không tìm thấy mẫu' }
 }
 
 function H({ n, id, children }: { n: number; id?: string; children: React.ReactNode }) {
