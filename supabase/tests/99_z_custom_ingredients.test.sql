@@ -41,6 +41,10 @@ create temp table _rc as select (public.save_recipe(jsonb_build_object(
 )) ->> 'id') as id;
 select tests.ok(exists (select 1 from public.validate_recipe((select id from _rc)) v where v.code = 'custom_ingredient' and v.level = 'notice' and v.message like '%Dầu gấc nhà ép%'),
                 'kiểm tra công thức nhắc nguyên liệu tự nhập');
+reset role;
+-- Các lần gửi duyệt ở tệp trước coi như của hôm qua
+update public.moderation_events set created_at = created_at - interval '1 day' where to_status = 'pending_review';
+set role authenticated;
 select public.set_recipe_status((select id from _rc), 'pending_review', null);
 select tests.eq((select status from public.recipes where id = (select id from _rc)), 'pending_review', 'vẫn gửi duyệt được');
 

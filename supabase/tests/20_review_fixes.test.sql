@@ -101,6 +101,8 @@ select tests.throws(format($$select public.set_recipe_status(%L, 'published')$$,
 reset role;
 
 -- ---------------------------------------------------------------- phiên bản mới và bản phái sinh
+-- Coi như các lần gửi duyệt trước là của hôm qua (mỗi ngày chỉ được gửi một số lần)
+update public.moderation_events set created_at = created_at - interval '1 day' where to_status = 'pending_review';
 set role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c1","role":"authenticated"}', false);
 select id as v1, slug as v1slug from public.recipes where title_vi = 'Xịt khoáng thử' and status = 'published' \gset
@@ -139,6 +141,8 @@ select public.fork_recipe(:'v2') as d \gset
 select tests.eq((:'d'::jsonb ->> 'version')::int, 1, 'người khác tạo bản phái sinh: phiên bản 1');
 select tests.eq((select array[author_id::text, forked_from, is_new_version::text] from public.recipes where id = :'d'::jsonb ->> 'id'),
                 array['00000000-0000-0000-0000-0000000000c2', :'v2', 'false'], 'bản phái sinh thuộc người tạo, ghi nguồn bản gốc');
+select tests.throws(format($$select public.set_recipe_status(%L, 'pending_review', null)$$, :'d'::jsonb ->> 'id'), 'Đã có công thức tên', 'bản phái sinh giữ nguyên tên và thành phần thì chưa gửi duyệt được');
+select public.save_recipe(jsonb_build_object('id', :'d'::jsonb ->> 'id') || replace(replace(:'water_ok', '"96.4"', '"89.4"'), '"percentage":"3"', '"percentage":"10"')::jsonb || '{"title_vi":"Xịt khoáng thêm ẩm"}'::jsonb);
 select public.set_recipe_status(:'d'::jsonb ->> 'id', 'pending_review', null);
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a1","role":"authenticated"}', false);
 select public.review_warning(id, 'approved', null) from public.safety_warnings where target_id = :'d'::jsonb ->> 'id';

@@ -33,6 +33,7 @@ import { buildFlow, tempProfile } from '@/lib/process'
 import { checkProcess } from '@/lib/process-check'
 import type { SkinScore } from '@/lib/skin'
 import { REGION_CODES, regionName, regionVerdict, type LegalRegion, type LegalRow } from '@/lib/legal'
+import { duplicateReason, type Duplicate } from '@/lib/duplicates'
 import Flash from '@/components/Flash'
 import SelfKit, { type SelfKitRow } from '@/components/SelfKit'
 import { KIT_SELECT, fmtBatch, kitIncludes, kitPrice, shipText, type Kit } from '@/lib/kits'
@@ -178,6 +179,14 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   type Check = { level: 'error' | 'notice'; code: string; message: string }
   const checkList = (checks ?? []) as Check[]
   const checkErrors = checkList.filter((c) => c.level === 'error')
+  // Trùng tên / thành phần và số lượt gửi duyệt còn lại; CSDL cũng tự chặn khi gửi
+  const [{ data: dupRows }, { data: quotaRows }] = showChecks
+    ? await Promise.all([supabase.rpc('recipe_duplicates', { p_recipe_id: r.id }), supabase.rpc('my_review_quota')])
+    : [{ data: null }, { data: null }]
+  const dups = (dupRows ?? []) as Duplicate[]
+  const quota = ((quotaRows ?? []) as { used: number; max_per_day: number | null }[])[0]
+  const dupBlocks = !isStaff && dups.some((d) => d.blocks)
+  const outOfQuota = quota?.max_per_day != null && quota.used >= quota.max_per_day
   type C = { id: number; body: string; status: string; created_at: string; user_id: string; author: { display_name: string } | null }
   type M = { id: number; user_id: string; batch_g: number | null; ph_measured: number | null; note: string | null; made_on: string; author: { display_name: string } | null }
   const reviews = (reviewData ?? []) as unknown as RecipeReview[]
@@ -426,6 +435,27 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
                 ))}
               </ul>
             )}
+            {dups.length > 0 && (
+              <div className="dup-note">
+                <strong className="small"><Icon name="content_copy" /> {dupBlocks ? 'Trùng với công thức đã có, cần sửa trước khi gửi duyệt' : 'Gần giống công thức đã có'}</strong>
+                <ul className="small">
+                  {dups.slice(0, 5).map((d) => (
+                    <li key={d.id}>
+                      <Link href={`/recipes/${d.slug}`}>{d.title_vi}</Link>: {duplicateReason(d)}{' · '}
+                      <Link href={`/recipes/${r.slug}/compare?with=${d.slug}`}>So sánh</Link>
+                    </li>
+                  ))}
+                </ul>
+                {dupBlocks && r.status === 'draft' && <p className="small muted mb-0">{dups.some((d) => d.blocks && d.same_name) ? 'Đổi sang tên khác' : 'Sửa thành phần hoặc tỷ lệ'} trong phần Sửa rồi gửi lại.</p>}
+              </div>
+            )}
+            {quota?.max_per_day != null && isAuthor && ['draft', 'pending_review'].includes(r.status) && (
+              <p className={`small m-s ${outOfQuota ? 'quota-out' : 'muted'}`}>
+                {outOfQuota ? `Hôm nay đã dùng hết ${quota.max_per_day} lượt gửi duyệt. Mai gửi tiếp nhé.` : `Hôm nay còn ${quota.max_per_day - quota.used}/${quota.max_per_day} lượt gửi duyệt.`}
+                {r.status === 'pending_review' && ' Rút về rồi gửi lại sẽ tính một lượt mới.'}
+                {!isPremium && outOfQuota && <> Tài khoản <Link href="/nang-cap">Pro</Link> gửi được 3 lần mỗi ngày.</>}
+              </p>
+            )}
             <div className="row">
               {canEdit && <Link className="btn secondary small pill" href={`/recipes/${r.slug}/edit`}>Sửa</Link>}
               {(isStaff || isAuthor) && r.visibility !== 'exclusive' && <Link className="btn secondary small pill" href={`/recipes/${r.slug}/translate`}>Dịch tiếng Anh</Link>}
@@ -434,7 +464,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
                   <input type="hidden" name="id" value={r.id} />
                   <input type="hidden" name="slug" value={r.slug} />
                   <input type="hidden" name="status" value="pending_review" />
-                  <button className="btn small pill" type="submit" disabled={checkErrors.length > 0 || premiumMissing > 0}>Gửi duyệt</button>
+                  <button className="btn small pill" type="submit" disabled={checkErrors.length > 0 || premiumMissing > 0 || dupBlocks || outOfQuota}>Gửi duyệt</button>
                 </form>
               )}
               {r.status === 'pending_review' && isAuthor && (
