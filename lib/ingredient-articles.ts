@@ -1,9 +1,14 @@
+import { BASE_ARTICLES, BASE_SOURCES } from './ingredient-articles-base.ts'
+import { MORE_ACTIVE_ARTICLES, MORE_BASE_ARTICLES, MORE_SOURCES } from './ingredient-articles-more.ts'
+
 /**
  * Bài viết ngắn cho các hoạt chất được tìm nhiều, hiện ở trang nguyên liệu cho mọi người đọc.
  * Khoảng pH, pha thêm vào và cách phối nằm trong hướng dẫn Pro (`ingredient_guides`), không nhắc lại ở đây.
  * Liều pháp lý nằm ở `regulatory_limits`; số phần trăm trong bài là nồng độ của nghiên cứu, không phải liều khuyên dùng.
  */
 export const ARTICLE_SOURCES = {
+  ...BASE_SOURCES,
+  ...MORE_SOURCES,
   niacinamide: ['Mechanistic Insights into the Multiple Functions of Niacinamide', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11047333/'],
   pigment: ['Cosmeceuticals for Hyperpigmentation: What is Available?', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3663177/'],
   vitC: ['Topical Vitamin C and the Skin: Mechanisms of Action and Clinical Applications', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5605218/'],
@@ -69,6 +74,9 @@ const PREGNANT = 'Người đang mang thai, chuẩn bị mang thai hoặc cho co
 const SUN = 'Dùng kem chống nắng hằng ngày trong thời gian dùng và thêm một tuần sau khi ngừng.'
 
 const ARTICLES: Record<string, IngredientArticle> = {
+  ...BASE_ARTICLES,
+  ...MORE_BASE_ARTICLES,
+  ...MORE_ACTIVE_ARTICLES,
   // Vitamin B3, vitamin C
   ing_niacinamide: {
     lead: 'Niacinamide là một dạng vitamin B3 tan trong nước, dùng để giảm dầu, làm đều màu da và củng cố hàng rào da. Đây là hoạt chất dễ bắt đầu nhất cho người mới tự pha.',
@@ -506,3 +514,7 @@ export const ARTICLE_IDS = Object.keys(ARTICLES)
 export function ingredientArticle(id: string): IngredientArticle | null {
   return Object.hasOwn(ARTICLES, id) ? ARTICLES[id] : null
 }
+
+/** Nguyên liệu nền: đề mục nói về vai trò và công thức hợp dùng, thay vì tác dụng và loại da */
+export const isBaseArticle = (id: string) =>
+  Object.hasOwn(BASE_ARTICLES, id) || Object.hasOwn(MORE_BASE_ARTICLES, id)
