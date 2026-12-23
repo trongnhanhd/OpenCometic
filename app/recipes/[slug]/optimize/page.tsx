@@ -4,10 +4,10 @@ import Icon, { type IconName } from '@/components/Icon'
 import { getViewer } from '@/lib/supabase/server'
 import { loadApproved } from '@/lib/approved-ingredients'
 import { loadRecipe } from '@/lib/recipes'
-import { GOALS, SENSORY, absorption, sensory, type OptInput, type OptItem } from '@/lib/optimize'
+import { GOALS, SENSORY, absorption, sensory, structure, type OptInput, type OptItem } from '@/lib/optimize'
 import { AGES, CLIMATES, HABITS, bandsFor, ctxFromProfile, ctxQuery, ctxText, parseCtx, skinFactor, type Ctx, type Habit } from '@/lib/optimize-ctx'
-import { allFindings, labParam, sortFindings, suggestions, summary } from '@/lib/optimize-plan'
-import { PermeationChart, SensoryChart } from '@/components/optimize/OptimizeCharts'
+import { allFindings, labParam, sortFindings, structureLinks, suggestions, summary } from '@/lib/optimize-plan'
+import { PermeationChart, SensoryChart, StructureChart } from '@/components/optimize/OptimizeCharts'
 
 export const dynamic = 'force-dynamic'
 
@@ -87,6 +87,7 @@ export default async function OptimizePage({ params, searchParams }: { params: P
     key: s.key, label: s.label, hint: s.hint, value: sens[s.key], target: bands[s.key] ?? null,
     drivers: sens.drivers[s.key] ?? [], after: picked ? picked.after[s.key] : undefined,
     shiftNote: notes.filter((n) => n.key === s.key).map((n) => n.text).join('; ') || undefined,
+    parts: sens.parts[s.key],
   }))
   const isAuthor = !!user && r.author_id === user.id
   const ph = inp.ph ? `&ph=${(inp.ph[0] + inp.ph[1]) / 2}` : ''
@@ -149,6 +150,8 @@ export default async function OptimizePage({ params, searchParams }: { params: P
           ))}
         </ul>
       </section>
+
+      <StructureChart data={structure(inp)} links={structureLinks(inp)} />
 
       <SensoryChart rows={rows} goalLabel={ctxText(ctx)} afterLabel={picked ? `Sau “${picked.title}”` : undefined} notes={notes.map((n) => n.text)} />
 

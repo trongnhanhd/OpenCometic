@@ -1,11 +1,11 @@
 'use client'
 
 import { Chart, Swatch } from '@/components/lab/charts'
-import type { Absorption, SensoryKey } from '@/lib/optimize'
+import type { Absorption, Part, SensoryKey, Structure } from '@/lib/optimize'
 
 const vn = (x: number, d = 1) => x.toLocaleString('vi-VN', { maximumFractionDigits: d })
 
-export type SensoryRow = { key: SensoryKey; label: string; hint: string; value: number; target: [number, number] | null; drivers: string[]; after?: number; shifted?: boolean; shiftNote?: string }
+export type SensoryRow = { key: SensoryKey; label: string; hint: string; value: number; target: [number, number] | null; drivers: string[]; after?: number; shifted?: boolean; shiftNote?: string; parts?: Part[] }
 
 const status = (v: number, t: [number, number] | null) =>
   !t ? { cls: 'st-info', icon: '•', text: 'tham khảo' } : v > t[1] ? { cls: 'st-warn', icon: '▲', text: 'cao hơn mục tiêu' } : v < t[0] ? { cls: 'st-warn', icon: '▼', text: 'thấp hơn mục tiêu' } : { cls: 'st-ok', icon: '✓', text: 'trong mục tiêu' }
@@ -19,7 +19,7 @@ export function SensoryChart({ rows, goalLabel, afterLabel, notes = [] }: { rows
       title="Cảm giác trên da (ước lượng)"
       sub={<>Thang 0–10 tính từ tỷ lệ và đặc tính từng nguyên liệu. Dải nền là khoảng mong muốn cho: {goalLabel}.{notes.length > 0 && <> Dòng có dấu * đã dịch theo điều kiện bạn chọn.</>}</>}
       legend={<>
-        <span><Swatch cls="s1" /> Công thức hiện tại</span>
+        <span><Swatch cls="s1" /> Công thức hiện tại, chia theo nguyên liệu</span>
         <span><Swatch cls="window" /> Khoảng mong muốn</span>
         {afterLabel && <span><Swatch cls="after" /> {afterLabel}</span>}
       </>}
@@ -27,7 +27,7 @@ export function SensoryChart({ rows, goalLabel, afterLabel, notes = [] }: { rows
         <table className="small">
           <thead><tr><th>Đặc tính</th><th className="num">Hiện tại</th>{afterLabel && <th className="num">Sau khi sửa</th>}<th>Mục tiêu</th><th>Do</th></tr></thead>
           <tbody>{rows.map((r) => (
-            <tr key={r.key}><td>{r.label}{r.shiftNote && <span className="muted" title={r.shiftNote}> *</span>}</td><td className="num">{vn(r.value)}</td>{afterLabel && <td className="num">{r.after == null ? '–' : vn(r.after)}</td>}<td>{r.target ? `${r.target[0]}–${r.target[1]}` : '–'}</td><td>{r.drivers.join(', ') || '–'}</td></tr>
+            <tr key={r.key}><td>{r.label}{r.shiftNote && <span className="muted" title={r.shiftNote}> *</span>}</td><td className="num">{vn(r.value)}</td>{afterLabel && <td className="num">{r.after == null ? '–' : vn(r.after)}</td>}<td>{r.target ? `${r.target[0]}–${r.target[1]}` : '–'}</td><td>{r.parts?.length ? r.parts.map((p) => `${p.name} ${vn(p.value)}`).join(', ') : r.drivers.join(', ') || '–'}</td></tr>
           ))}</tbody>
         </table>
       }
@@ -37,11 +37,22 @@ export function SensoryChart({ rows, goalLabel, afterLabel, notes = [] }: { rows
           {rows.map((r) => {
             const s = status(r.value, r.target)
             return (
-              <div key={r.key} className="sense-row" {...tip.on(<><strong>{r.label}: {vn(r.value)}/10</strong>{r.target && <><br />Mục tiêu {r.target[0]}–{r.target[1]}</>}{r.after != null && <><br />Sau khi sửa: {vn(r.after)}</>}{r.drivers.length > 0 && <><br />Do: {r.drivers.join(', ')}</>}</>)}>
+              <div key={r.key} className="sense-row" {...tip.on(<><strong>{r.label}: {vn(r.value)}/10</strong>{r.target && <><br />Mục tiêu {r.target[0]}–{r.target[1]}</>}{r.after != null && <><br />Sau khi sửa: {vn(r.after)}</>}{r.parts && r.parts.length > 0 ? <><br />Do: {r.parts.map((p) => `${p.name} ${vn(p.value)}`).join(', ')}</> : r.drivers.length > 0 ? <><br />Do: {r.drivers.join(', ')}</> : null}</>)}>
                 <div className="sense-label"><strong className="small">{r.label}{r.shiftNote && <span className="muted" title={r.shiftNote}> *</span>}</strong><span className="tiny muted">{r.hint}</span></div>
                 <div className="bullet-track sense-track">
                   {r.target && <span className="sense-band" style={{ left: at(r.target[0]), width: `calc(${at(r.target[1])} - ${at(r.target[0])})` }} />}
-                  <span className="sense-fill" style={{ width: at(Math.max(0.15, r.value)) }} />
+                  {r.parts && r.parts.length > 0 ? (
+                    <span className="sense-stack" style={{ width: at(Math.max(0.15, r.value)) }}>
+                      {r.parts.map((p, i) => (
+                        <span
+                          key={p.id}
+                          className={`sense-seg c${(i % 6) + 1}`}
+                          style={{ width: `${(p.value / r.value) * 100}%` }}
+                          {...tip.on(<><strong>{p.name}</strong><br />{r.label}: {vn(p.value)}/10 trong tổng {vn(r.value)}</>)}
+                        />
+                      ))}
+                    </span>
+                  ) : <span className="sense-fill" style={{ width: at(Math.max(0.15, r.value)) }} />}
                   {r.after != null && <span className="sense-after" style={{ left: at(r.after) }} />}
                 </div>
                 <div className={`sense-val small ${s.cls}`}><span className="mono">{vn(r.value)}</span> <span aria-hidden="true">{s.icon}</span> <span className="tiny">{s.text}</span></div>
@@ -108,6 +119,54 @@ export function PermeationChart({ actives }: { actives: Absorption[] }) {
             })}
           </svg>
           {off.length > 0 && <p className="small muted mb-0">Không vẽ vì quá lớn: {off.map((a) => a.name).join(', ')} (polyme trên 100.000 Da, ở lại bề mặt da).</p>}
+        </>
+      )}
+    </Chart>
+  )
+}
+
+const G_CLS: Record<string, string> = {
+  water: 'g-water', oil: 'g-oil', emulsifier: 'g-emul', thickener: 'g-thick',
+  humectant: 'g-hum', active: 'g-active', preservative: 'g-pres', other: 'g-other',
+}
+
+/**
+ * Dải cấu trúc công thức: mỗi nhóm vai trò chiếm bao nhiêu phần trăm, rê vào xem nguyên liệu bên trong.
+ * Đây là phần nối giữa bảng thành phần và kết cấu: nhóm nào dày lên thì đặc tính nào đổi theo.
+ */
+export function StructureChart({ data, links }: { data: Structure; links: { label: string; text: string }[] }) {
+  return (
+    <Chart
+      id="cau-truc"
+      title={`Cấu trúc công thức · ${data.form.toLowerCase()}`}
+      sub="Mỗi khối là một nhóm vai trò, rộng theo phần trăm trong công thức. Rê chuột để xem nguyên liệu trong nhóm."
+      legend={<>{data.groups.map((g) => <span key={g.key}><Swatch cls={G_CLS[g.key]} /> {g.label} {vn(g.pct)}%</span>)}</>}
+      table={
+        <table className="small">
+          <thead><tr><th>Nhóm</th><th className="num">%</th><th>Nguyên liệu</th></tr></thead>
+          <tbody>{data.groups.map((g) => (
+            <tr key={g.key}><td>{g.label}</td><td className="num">{vn(g.pct)}</td><td>{g.items.map((i) => `${i.name} ${vn(i.pct)}%`).join(', ')}</td></tr>
+          ))}</tbody>
+        </table>
+      }
+    >
+      {(tip) => (
+        <>
+          <div className="struct-bar" role="img" aria-label={`Cấu trúc: ${data.groups.map((g) => `${g.label} ${vn(g.pct)}%`).join(', ')}`}>
+            {data.groups.map((g) => (
+              <span
+                key={g.key}
+                className={`struct-seg ${G_CLS[g.key]}`}
+                style={{ width: `${(g.pct / data.total) * 100}%` }}
+                {...tip.on(<><strong>{g.label} {vn(g.pct)}%</strong><br />{g.hint}<br />{g.items.map((i) => `${i.name} ${vn(i.pct)}%`).join(', ')}</>)}
+              >
+                <span className="struct-text">{g.pct / data.total > 0.07 ? `${vn(g.pct, 0)}%` : ''}</span>
+              </span>
+            ))}
+          </div>
+          <ul className="struct-links small">
+            {links.map((l) => <li key={l.label}><strong>{l.label}:</strong> {l.text}</li>)}
+          </ul>
         </>
       )}
     </Chart>

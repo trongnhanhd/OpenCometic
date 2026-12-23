@@ -6,7 +6,7 @@
  * Đổi mục tiêu hoặc điều kiện dùng thì cả đánh giá và danh sách gợi ý tính lại.
  */
 import {
-  EMOLLIENTS, PERMEATION, SENSORY, absorption, checks, fmt, hasFn, sensory, sumBy,
+  EMOLLIENTS, PERMEATION, SENSORY, absorption, checks, fmt, hasFn, sensory, structure, sumBy,
   type Check, type Level, type OptInput, type OptItem, type Sensory, type SensoryKey,
 } from './optimize'
 import { ageOf, bandsFor, climateOf, habitsOf, skinFactor, type Bands, type Ctx } from './optimize-ctx'
@@ -268,4 +268,25 @@ export function summary(inp: OptInput, ctx: Ctx) {
       ? `${warning ? `${warning} việc nên sửa` : ''}${warning && g.length ? ', ' : ''}${g.length ? `${g.length} đặc tính lệch khỏi điều kiện bạn chọn` : ''}.`
       : 'Đủ chức năng và khớp điều kiện bạn chọn.'
   return { level, text, serious, warning, gaps: g, habits: habitsOf(ctx).length }
+}
+
+/** Nối cấu trúc với kết cấu: nhóm vai trò nào đang quyết định đặc tính nào */
+export function structureLinks(inp: OptInput): { label: string; text: string }[] {
+  const st = structure(inp)
+  const s = sensory(inp)
+  const pct = (k: string) => st.groups.find((g) => g.key === k)?.pct ?? 0
+  const out: { label: string; text: string }[] = []
+  const num = (x: number) => fmt(Math.round(x * 10) / 10)
+  if (pct('oil') > 0) out.push({ label: `Dầu, bơ, sáp ${fmt(pct('oil'))}%`, text: `làm nên độ nhờn ${num(s.greasy)}/10 và khoá ẩm ${num(s.occlusion)}/10.` })
+  if (st.emul) {
+    out.push({
+      label: `Nhũ hoá ${fmt(st.emul.pct)}%`,
+      text: `bằng ${fmt(st.emul.ratio)}% của ${fmt(st.emul.oilPct)}% pha dầu (bền khi 20–25%), đồng thời góp vào độ đặc ${num(s.body)}/10.`,
+    })
+  }
+  if (pct('water') > 0) out.push({ label: `Nước ${fmt(pct('water'))}%`, text: `giúp dễ tán ${num(s.spread)}/10 và khô ráo ${num(s.dryfast)}/10.` })
+  if (pct('humectant') > 0) out.push({ label: `Giữ ẩm ${fmt(pct('humectant'))}%`, text: `là phần chính của độ dính ${num(s.tack)}/10.` })
+  if (pct('thickener') > 0) out.push({ label: `Làm đặc ${fmt(pct('thickener'))}%`, text: `kéo độ đặc lên ${num(s.body)}/10, quá tay thì nhớt và kéo sợi.` })
+  if (pct('active') > 0) out.push({ label: `Hoạt chất ${fmt(pct('active'))}%`, text: 'phần mang tác dụng; xem khả năng thấm ở bên dưới.' })
+  return out
 }
