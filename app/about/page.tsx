@@ -41,7 +41,8 @@ export default async function About() {
         <h2 id="kiem-duyet-an-toan">Kiểm duyệt an toàn</h2>
         <ul>
           <li>Mọi công thức và cảnh báo mới đều ở trạng thái chờ duyệt. Không có đường tự động duyệt.</li>
-          <li>Chỉ điều hành viên và quản trị viên được duyệt. Người tạo cảnh báo không thể tự duyệt cảnh báo của mình.</li>
+          <li>Chỉ điều hành viên và quản trị viên được duyệt. Người tạo cảnh báo không tự duyệt cảnh báo của mình, tác giả không tự xuất bản công thức của mình.</li>
+          <li>Ngoại lệ: khi trang chỉ có một quản trị viên, người đó tự duyệt được công thức của mình. Cảnh báo của công thức vẫn phải duyệt và hiện cho mọi người.</li>
           <li>Một công thức chỉ được xuất bản khi mọi cảnh báo mức “Nguy hiểm” liên quan đã được duyệt. Quy tắc này được cơ sở dữ liệu tự chặn.</li>
           <li>Cảnh báo nguy hiểm đang chờ duyệt vẫn được hiển thị kèm nhãn, để không giấu rủi ro.</li>
           <li>Mọi lần chuyển trạng thái đều được ghi lại.</li>

@@ -114,7 +114,7 @@ export default async function AdminRequests({ searchParams }: { searchParams: Pr
                 {q.recipe ? (
                   <p className="small m-0">
                     Công thức: <Link href={`/recipes/${q.recipe.slug}`}>{q.recipe.title_vi}</Link> ({label(RECIPE_STATUS, q.recipe.status)}).
-                    {q.recipe.status !== 'published' && ' Gửi duyệt và nhờ một điều hành viên khác xuất bản (sau khi duyệt cảnh báo) rồi mới giao được.'}
+                    {q.recipe.status !== 'published' && ' Gửi duyệt, duyệt cảnh báo và xuất bản rồi mới giao được.'}
                   </p>
                 ) : (
                   <form action={attachRecipe} className="row">

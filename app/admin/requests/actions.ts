@@ -43,5 +43,5 @@ export async function attachRecipe(form: FormData) {
   const supabase = await createClient()
   const id = str(form, 'id')
   const { error } = await supabase.rpc('attach_exclusive_recipe', { p_request_id: id, p_recipe_id: str(form, 'recipe_id') })
-  await done(error, 'Đã gắn công thức. Công thức giờ là độc quyền của thành viên; gửi duyệt rồi nhờ một điều hành viên khác xuất bản trước khi giao.', id)
+  await done(error, 'Đã gắn công thức. Công thức giờ là độc quyền của thành viên; gửi duyệt và xuất bản trước khi giao.', id)
 }
