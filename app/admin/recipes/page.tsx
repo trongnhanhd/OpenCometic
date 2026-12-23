@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Pager } from '@/components/NavIcon'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { readAll } from '@/lib/read-all'
@@ -183,11 +184,9 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
         <BulkList key={`${group.key}|${page}|${active}|${q}|${loai}`} rows={rows} actions={actions[group.key]} primary={group.key === 'dang-dang' ? 'pending_review' : 'published'} run={moderateRecipes} noun="công thức" />
       )}
       {pages > 1 && (
-        <nav className="pager" aria-label="Trang">
-          {page > 1 ? <Link href={href({ trang: String(page - 1) })}>Trang trước</Link> : <span />}
+        <Pager prev={page > 1 ? href({ trang: String(page - 1) }) : null} next={page < pages ? href({ trang: String(page + 1) }) : null}>
           <span className="muted small">Trang {page}/{pages}</span>
-          {page < pages ? <Link href={href({ trang: String(page + 1) })}>Trang sau</Link> : <span />}
-        </nav>
+        </Pager>
       )}
     </div>
   )

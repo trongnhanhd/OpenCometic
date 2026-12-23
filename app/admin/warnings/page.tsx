@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Pager } from '@/components/NavIcon'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { readAll } from '@/lib/read-all'
@@ -98,11 +99,9 @@ export default async function AdminWarningsPage({ searchParams }: { searchParams
         ? <p className="empty-state">{q || muc ? 'Không có cảnh báo nào khớp.' : 'Không có cảnh báo nào trong nhóm này.'}{(q || muc) && <> <Link href={href({ q: '', muc: '' })}>Bỏ lọc</Link></>}</p>
         : <BulkList key={`${group.key}|${page}|${q}|${muc}`} rows={rows} actions={group.key === 'can-xu-ly' ? [APPROVE, CHANGES, REJECT] : [APPROVE, BACK, CHANGES, REJECT]} primary="approved" run={moderateWarnings} noun="cảnh báo" />}
       {pages > 1 && (
-        <nav className="pager" aria-label="Trang">
-          {page > 1 ? <Link href={href({ trang: String(page - 1) })}>Trang trước</Link> : <span />}
+        <Pager prev={page > 1 ? href({ trang: String(page - 1) }) : null} next={page < pages ? href({ trang: String(page + 1) }) : null}>
           <span className="muted small">Trang {page}/{pages}</span>
-          {page < pages ? <Link href={href({ trang: String(page + 1) })}>Trang sau</Link> : <span />}
-        </nav>
+        </Pager>
       )}
     </div>
   )

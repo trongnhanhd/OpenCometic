@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Pager } from '@/components/NavIcon'
 import UserLink from '@/components/UserLink'
 import { getViewer } from '@/lib/supabase/server'
 import { plainPatterns } from '@/lib/search'
@@ -135,11 +136,9 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
           ))}
         </ul>
         {pages > 1 && (
-          <nav className="pager" aria-label="Phân trang">
-            {page > 1 ? <Link className="btn secondary small" href={href({ p: String(page - 1) })}>← Trang trước</Link> : <span />}
+          <Pager prev={page > 1 ? href({ p: String(page - 1) }) : null} next={page < pages ? href({ p: String(page + 1) }) : null}>
             <span className="mono small">Trang {page}/{pages}</span>
-            {page < pages ? <Link className="btn secondary small" href={href({ p: String(page + 1) })}>Trang sau →</Link> : <span />}
-          </nav>
+          </Pager>
         )}
       </div>
 

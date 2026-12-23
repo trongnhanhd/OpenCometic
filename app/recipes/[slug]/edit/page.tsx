@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { IconLink } from '@/components/NavIcon'
 import { notFound, redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe } from '@/lib/recipes'
@@ -26,7 +27,7 @@ export default async function EditRecipePage({ params }: { params: Promise<{ slu
             ? 'Công thức đã xuất bản không sửa trực tiếp. Trên trang công thức, tác giả bấm “Tạo phiên bản mới”, người khác bấm “Tạo bản phái sinh”.'
             : 'Bạn chỉ sửa được công thức nháp hoặc bị từ chối của chính mình. Công thức đang chờ duyệt thì hãy rút về nháp trước.'}
         </p>
-        <Link className="btn secondary pill" href={`/recipes/${slug}`}>Quay lại công thức</Link>
+        <IconLink href={`/recipes/${slug}`} icon="arrow_back" label="Quay lại công thức" />
       </>
     )
   }

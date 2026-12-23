@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { IconLink } from '@/components/NavIcon'
 import { notFound, redirect } from 'next/navigation'
 import PrintButton from '@/app/recipes/[slug]/print/PrintButton'
 import { getViewer } from '@/lib/supabase/server'
@@ -47,8 +48,8 @@ export default async function PifPrintPage({ params }: { params: Promise<{ id: s
   return (
     <article className="pif-print">
       <div className="no-print row mb-m">
+        <IconLink href={`/my/pif/${d.id}`} icon="arrow_back" label="Về hồ sơ" />
         <PrintButton />
-        <Link href={`/my/pif/${d.id}`}>← Về hồ sơ</Link>
         <span className="small muted">Đạt {p.ok}/{p.total} mục kiểm tra{p.ready ? '' : ' · bản nháp chưa sẵn sàng'}</span>
       </div>
 

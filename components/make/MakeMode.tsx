@@ -1,6 +1,8 @@
 'use client'
 
 import Link from 'next/link'
+import Icon from '@/components/Icon'
+import { IconButton, IconLink, StepNav } from '@/components/NavIcon'
 import { useEffect, useMemo, useState } from 'react'
 import { analyzeStep, type PhaseKind } from '@/lib/process'
 import { EQUIP_GUIDE, techniqueById } from '@/lib/equipment-guide'
@@ -132,6 +134,19 @@ export default function MakeMode(props: {
   const shownPhases = info && info.technique !== 't_emulsify' ? phases.filter((p) => weighAll || info.phases.includes(p.code)) : []
   const allDone = done.size === total && total > 0
   const toPif = allDone ? props.pifHref : null
+  // Mở thẻ mới để không mất các dấu đã đánh trong lúc làm
+  const helpers = (
+    <div className="nav-icons">
+      <IconLink href="/my/equipment" icon="handyman" label="Bộ dụng cụ của tôi" newTab />
+      <IconLink href="/equipment" icon="menu_book" label="Cách dùng từng dụng cụ" newTab />
+    </div>
+  )
+  const backEnd = (
+    <>
+      <IconButton onClick={() => go(total)} icon="arrow_back" label={`Về bước ${total}`} />
+      <IconButton onClick={() => go(0)} icon="replay" label="Làm lại từ đầu" />
+    </>
+  )
 
   return (
     <div className="make">
@@ -155,15 +170,14 @@ export default function MakeMode(props: {
             </li>
           ))}
         </ol>
-        <Link className="small" href={`/recipes/${props.slug}`}>← Về trang công thức</Link>
       </aside>
 
       <section className="make-main">
         {cur === 0 ? (
           <div className="card make-card">
-            <div className="make-eyebrow">Bước 0 · Chuẩn bị</div>
+            <div className="make-head"><div className="make-eyebrow">Bước 0 · Chuẩn bị</div>{helpers}</div>
             <h2 className="mt-0">Chuẩn bị và sát khuẩn</h2>
-            <p className="small muted">Đánh dấu khi đã có và đã sát khuẩn. Dụng cụ có dấu ★ do tác giả ghi; còn lại là dụng cụ an toàn nên có hoặc được nhắc tới trong các bước.{props.owned.length > 0 ? ' Dụng cụ trong bộ của bạn đã được đánh dấu sẵn.' : ''} <Link href="/my/equipment">Bộ dụng cụ của tôi</Link></p>
+            <p className="small muted">Đánh dấu khi đã có và đã sát khuẩn. Dụng cụ có dấu ★ do tác giả ghi; còn lại là dụng cụ an toàn nên có hoặc được nhắc tới trong các bước.{props.owned.length > 0 ? ' Dụng cụ trong bộ của bạn đã được đánh dấu sẵn.' : ''}</p>
             <ul className="tool-grid">
               {tools.map((t) => (
                 <li key={t.id}>
@@ -175,14 +189,13 @@ export default function MakeMode(props: {
                 </li>
               ))}
             </ul>
-            <div className="row">
-              <button type="button" className="btn" onClick={() => go(1)}>{ready.size >= tools.length ? 'Đủ dụng cụ, bắt đầu' : 'Bắt đầu'} →</button>
-              <Link className="small" href="/equipment">Cách dùng từng dụng cụ</Link>
-            </div>
+            <StepNav back={<IconLink href={`/recipes/${props.slug}`} icon="arrow_back" label="Về trang công thức" />}>
+              <button type="button" className="btn" onClick={() => go(1)}>{ready.size >= tools.length ? 'Đủ dụng cụ, bắt đầu' : 'Bắt đầu'} <Icon name="arrow_forward" /></button>
+            </StepNav>
           </div>
         ) : step && info ? (
           <div className="card make-card">
-            <div className="make-eyebrow">Bước {cur}/{total}{tech && <> · <Link href={`/equipment#${tech.id}`}>{tech.name}</Link></>}</div>
+            <div className="make-head"><div className="make-eyebrow">Bước {cur}/{total}{tech && <> · <Link href={`/equipment#${tech.id}`}>{tech.name}</Link></>}</div>{helpers}</div>
             <p className="make-text">{step.text_vi}</p>
             {info.equipment.length > 0 && (
               <div className="make-tools">
@@ -214,10 +227,9 @@ export default function MakeMode(props: {
                 <strong>Lỗi hay gặp:</strong> {tech.mistakes.join(' ')}
               </div>
             )}
-            <div className="row make-nav">
-              <button type="button" className="btn secondary" onClick={() => go(cur - 1)}>← Trước</button>
-              <button type="button" className="btn" onClick={() => finish(cur)}>{cur === total ? 'Hoàn tất' : 'Xong bước này →'}</button>
-            </div>
+            <StepNav back={<IconButton onClick={() => go(cur - 1)} icon="arrow_back" label={cur === 1 ? 'Về phần chuẩn bị' : `Về bước ${cur - 1}`} />}>
+              <button type="button" className="btn" onClick={() => finish(cur)}>{cur === total ? 'Hoàn tất' : 'Xong bước này'} <Icon name={cur === total ? 'check_circle' : 'arrow_forward'} /></button>
+            </StepNav>
           </div>
         ) : (
           <div className="card make-card">
@@ -264,23 +276,23 @@ export default function MakeMode(props: {
                   </div>
                   <label className="small">Khối lượng mỗi lọ (g, không bắt buộc) <input name="stab_weight" inputMode="decimal" className="input-xs" placeholder="20" /></label>
                 </fieldset>
-                <div className="row">
+                <StepNav back={backEnd}>
                   {toPif ? (
                     <>
-                      <button className="btn" type="submit" name="next" value="pif">Ghi mẻ và sang hồ sơ →</button>
                       <button className="btn secondary" type="submit">Chỉ ghi mẻ</button>
+                      <button className="btn" type="submit" name="next" value="pif">Ghi mẻ và sang hồ sơ <Icon name="arrow_forward" /></button>
                     </>
                   ) : <button className="btn" type="submit">Ghi mẻ này</button>}
-                  <button type="button" className="btn secondary" onClick={() => go(0)}>Làm lại từ đầu</button>
-                </div>
-                {toPif && <p className="small m-0"><Link href={toPif}>Sang hồ sơ sản phẩm, không ghi mẻ</Link></p>}
+                </StepNav>
+                {toPif && <p className="small m-0 end-text"><Link href={toPif}>Sang hồ sơ sản phẩm, không ghi mẻ</Link></p>}
               </form>
             ) : (
-              <div className="row">
-                {toPif && <Link className="btn" href={toPif}>Sang hồ sơ sản phẩm →</Link>}
-                <button type="button" className="btn secondary" onClick={() => go(0)}>Làm lại từ đầu</button>
-                <span className="small muted">Ghi lại mẻ mở khi công thức đã xuất bản và bạn đã đăng nhập.</span>
-              </div>
+              <>
+                <p className="small muted m-0">Ghi lại mẻ mở khi công thức đã xuất bản và bạn đã đăng nhập.</p>
+                <StepNav back={backEnd}>
+                  {toPif && <Link className="btn" href={toPif}>Sang hồ sơ sản phẩm <Icon name="arrow_forward" /></Link>}
+                </StepNav>
+              </>
             )}
           </div>
         )}
