@@ -9,7 +9,7 @@ import LinkedText from '@/components/LinkedText'
 import ShareButtons from '@/components/ShareButtons'
 import ReportButton from '@/components/ReportButton'
 import { SITE_URL } from '@/lib/supabase/env'
-import { FORUM_POST_SELECT, FORUM_STATUS, fmtTime, forumLabel, initials, type ForumPost } from '@/lib/forum'
+import { FORUM_POST_SELECT, FORUM_STATUS, SUBJECT_KIND, fmtTime, forumLabel, initials, starText, type ForumPost } from '@/lib/forum'
 import { addReply, deletePost, deleteReply, moderatePost, moderateReply, setPostFlags } from '../actions'
 
 export const dynamic = 'force-dynamic'
@@ -26,7 +26,7 @@ async function load(id: string) {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const r = await load((await params).id)
   if (!r?.post) return { title: 'Không tìm thấy' }
-  const description = r.post.body.slice(0, 180)
+  const description = (r.post.seo_description ?? r.post.body).slice(0, 180)
   const visible = r.post.status === 'visible'
   return {
     title: r.post.title,
@@ -34,6 +34,33 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     robots: visible ? undefined : { index: false, follow: false },
     openGraph: visible ? { type: 'article', title: r.post.title, description, url: `/community/${r.post.id}` } : undefined,
   }
+}
+
+/**
+ * Dữ liệu có cấu trúc schema.org: giúp Google hiểu đây là bài viết, hỏi đáp hay bài đánh giá
+ * có chấm sao, nhờ đó bài dễ hiện kèm sao trong kết quả tìm kiếm.
+ */
+function jsonLd(p: ForumPost) {
+  const base = {
+    '@context': 'https://schema.org',
+    headline: p.title,
+    description: (p.seo_description ?? p.body).slice(0, 300),
+    datePublished: p.created_at,
+    dateModified: p.updated_at,
+    author: { '@type': 'Person', name: p.author?.display_name ?? 'Thành viên OpenCosmetic' },
+    mainEntityOfPage: `${SITE_URL}/community/${p.id}`,
+    publisher: { '@type': 'Organization', name: 'OpenCosmetic', url: SITE_URL },
+    commentCount: p.reply_count,
+  }
+  if (p.category === 'review' && p.rating && p.subject_name) {
+    return {
+      ...base,
+      '@type': 'Review',
+      itemReviewed: { '@type': p.subject_kind === 'shop' ? 'Organization' : 'Product', name: p.subject_name },
+      reviewRating: { '@type': 'Rating', ratingValue: p.rating, bestRating: 5, worstRating: 1 },
+    }
+  }
+  return { ...base, '@type': p.category === 'question' ? 'QAPage' : 'Article' }
 }
 
 export default async function PostPage({ params }: { params: Promise<Params> }) {
@@ -75,6 +102,16 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
             {p.locked && <span className="chip">Đã khoá</span>}
             {p.status !== 'visible' && <span className="chip danger">{FORUM_STATUS[p.status]}</span>}
           </div>
+          {p.category === 'review' && p.rating && (
+            <div className="review-line">
+              <span className="stars" role="img" aria-label={starText(p.rating)}>
+                {[1, 2, 3, 4, 5].map((n) => <Icon key={n} name="star" className={n <= (p.rating ?? 0) ? 'on' : 'off'} />)}
+                <span className="mono small">{p.rating}/5</span>
+              </span>
+              <span className="chip tiny">{SUBJECT_KIND[p.subject_kind ?? '']?.label ?? 'Đánh giá'}</span>
+              <strong>{p.subject_name}</strong>
+            </div>
+          )}
           <h1>{p.title}</h1>
           <div className="post-head">
             <span className="avatar big" aria-hidden="true">{initials(p.author?.display_name)}</span>
@@ -85,6 +122,9 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           </div>
         </header>
 
+        {p.status === 'visible' && (
+          <script type="application/ld+json">{JSON.stringify(jsonLd(p))}</script>
+        )}
         <div className="card post-body"><LinkedText text={p.body} /></div>
 
         <div className="post-actions">

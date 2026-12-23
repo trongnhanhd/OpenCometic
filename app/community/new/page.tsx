@@ -12,7 +12,7 @@ import { SOURCE_SELECT, loadSourceUsage, sourcePostDraft, type MySource } from '
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Đăng bài cộng đồng' }
 
-export default async function NewPostPage({ searchParams }: { searchParams: Promise<{ c?: string; recipe?: string; ingredient?: string; src?: string }> }) {
+export default async function NewPostPage({ searchParams }: { searchParams: Promise<{ c?: string; recipe?: string; ingredient?: string; src?: string; title?: string; subject?: string; kind?: string }> }) {
   const sp = await searchParams
   const { supabase, user } = await getViewer()
   if (!user) redirect(`/login?next=${encodeURIComponent(sp.src ? `/community/new?src=${sp.src}` : '/community/new')}`)
@@ -40,7 +40,7 @@ export default async function NewPostPage({ searchParams }: { searchParams: Prom
       <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/community">Cộng đồng</Link><span aria-hidden="true">/</span><span>Đăng bài</span></nav>
       <header className="page-head">
         <h1>Đăng bài</h1>
-        <p className="lead">Đặt câu hỏi, chia sẻ kết quả làm thử hoặc tin tức về nguyên liệu và quy định.</p>
+        <p className="lead">Đặt câu hỏi, chia sẻ kết quả làm thử, chấm sao cho một sản phẩm hay cửa hàng, hoặc đăng tin tức có dẫn nguồn. Bảng bên dưới bài chấm nhanh xem bài đã đủ rõ để người khác tìm thấy chưa.</p>
       </header>
       {draft && (
         <p className="status-card small">
@@ -55,8 +55,10 @@ export default async function NewPostPage({ searchParams }: { searchParams: Prom
           category: sp.c && FORUM_CATEGORIES.includes(sp.c) ? sp.c : draft ? 'discussion' : sp.recipe ? 'recipe' : sp.ingredient ? 'active' : undefined,
           recipe_id: sp.recipe,
           ingredient_id: ing?.id,
-          title: draft?.title,
+          title: draft?.title ?? ((sp.title ?? '').slice(0, 200) || undefined),
           body: draft?.body,
+          subject_kind: sp.kind,
+          subject_name: sp.subject?.slice(0, 120),
         }}
         recipes={(recipes ?? []).map((r) => ({ id: r.id, label: r.title_vi }))}
         ingredientName={ing?.name_vi}
@@ -77,6 +79,7 @@ export default async function NewPostPage({ searchParams }: { searchParams: Prom
             <li>Ghi công thức, nồng độ và pH bạn dùng.</li>
             <li>Nêu loại da và điều bạn quan sát được.</li>
             <li>Gắn công thức hoặc nguyên liệu liên quan.</li>
+            <li>Bấm <strong>Chèn dàn ý gợi ý</strong> để có sẵn các mục cần điền.</li>
           </ul>
         </div>
       </aside>

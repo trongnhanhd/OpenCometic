@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
-import { FORUM_CATEGORIES, FORUM_CATEGORY } from '@/lib/forum'
+import { FORUM_CATEGORIES, FORUM_CATEGORY, SUBJECT_KINDS } from '@/lib/forum'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
 const opt = (f: FormData, k: string) => str(f, k) || null
@@ -27,6 +27,7 @@ async function requireUser(next: string) {
 function friendly(msg: string) {
   if (msg.includes('forum_posts_news_source')) return 'Tin luật và tin tức cần có liên kết nguồn (http hoặc https).'
   if (msg.includes('source_url')) return 'Liên kết nguồn phải bắt đầu bằng http:// hoặc https://.'
+  if (msg.includes('forum_posts_review_fields')) return 'Bài đánh giá cần đủ số sao, loại đối tượng và tên đối tượng.'
   if (msg.includes('title')) return 'Tiêu đề cần từ 5 đến 200 ký tự.'
   return msg
 }
@@ -36,6 +37,19 @@ function readPost(form: FormData) {
     title: str(form, 'title'),
     body: str(form, 'body'),
     source_url: opt(form, 'source_url'),
+    seo_description: opt(form, 'seo_description'),
+  }
+}
+
+/** Ba ô của bài đánh giá; chủ đề khác thì để trống hết */
+function readReview(form: FormData, category: string) {
+  if (category !== 'review') return { rating: null, subject_kind: null, subject_name: null }
+  const rating = Number(str(form, 'rating'))
+  const kind = str(form, 'subject_kind')
+  return {
+    rating: Number.isInteger(rating) && rating >= 1 && rating <= 5 ? rating : null,
+    subject_kind: SUBJECT_KINDS.includes(kind) ? kind : null,
+    subject_name: str(form, 'subject_name').slice(0, 120) || null,
   }
 }
 
@@ -48,9 +62,13 @@ export async function createPost(form: FormData) {
   if (post.title.length < 5) await done(back, { err: 'Tiêu đề cần ít nhất 5 ký tự.' })
   if (!post.body) await done(back, { err: 'Nội dung đang trống.' })
   if (FORUM_CATEGORY[category].needsSource && !post.source_url) await done(back, { err: 'Tin luật và tin tức cần có liên kết nguồn.' })
+  const review = readReview(form, category)
+  if (category === 'review' && (!review.rating || !review.subject_kind || !review.subject_name)) {
+    await done(back, { err: 'Bài đánh giá cần chọn số sao, loại đối tượng và tên đối tượng.' })
+  }
   const { data, error } = await supabase
     .from('forum_posts')
-    .insert({ ...post, category, recipe_id: opt(form, 'recipe_id'), ingredient_id: opt(form, 'ingredient_id') })
+    .insert({ ...post, ...review, category, recipe_id: opt(form, 'recipe_id'), ingredient_id: opt(form, 'ingredient_id') })
     .select('id, status')
     .single()
   if (error || !data) await done(back, { err: `Không đăng được bài: ${friendly(error?.message ?? '')}` })
@@ -63,7 +81,12 @@ export async function updatePost(form: FormData) {
   const id = Number(str(form, 'id'))
   const supabase = await requireUser(`/community/${id}/edit`)
   const post = readPost(form)
-  const { data, error } = await supabase.from('forum_posts').update(post).eq('id', id).select('status').maybeSingle()
+  const rating = Number(str(form, 'rating'))
+  const subjectName = str(form, 'subject_name')
+  const extra = subjectName
+    ? { subject_name: subjectName.slice(0, 120), ...(Number.isInteger(rating) && rating >= 1 && rating <= 5 ? { rating } : {}) }
+    : {}
+  const { data, error } = await supabase.from('forum_posts').update({ ...post, ...extra }).eq('id', id).select('status').maybeSingle()
   if (error || !data) await done(`/community/${id}/edit`, { err: `Không lưu được: ${friendly(error?.message ?? 'bạn không có quyền sửa bài này')}` })
   await done(`/community/${id}`, { ok: data!.status === 'pending' ? 'Đã lưu. Bài chờ điều hành viên duyệt lại.' : 'Đã lưu thay đổi.' })
 }

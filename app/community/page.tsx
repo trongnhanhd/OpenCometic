@@ -5,7 +5,10 @@ import { getViewer } from '@/lib/supabase/server'
 import { plainPatterns } from '@/lib/search'
 import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
-import { FORUM_CATEGORIES, FORUM_CATEGORY, FORUM_POST_SELECT, FORUM_STATUS, PAGE_SIZE, fmtTime, forumLabel, initials, type ForumPost } from '@/lib/forum'
+import {
+  FORUM_CATEGORIES, FORUM_CATEGORY, FORUM_POST_SELECT, FORUM_SORT, FORUM_SORTS, FORUM_STATUS, PAGE_SIZE,
+  SUBJECT_KIND, fmtTime, forumLabel, initials, reviewStats, starText, type ForumPost,
+} from '@/lib/forum'
 import { forumIcon } from '@/lib/tile-icons'
 
 export const dynamic = 'force-dynamic'
@@ -14,7 +17,17 @@ export const metadata = {
   description: 'Thảo luận về công thức, hoạt chất, sản phẩm mỹ phẩm; tin luật và tin tức ngành mỹ phẩm có dẫn nguồn.',
 }
 
-type SP = { c?: string; q?: string; p?: string; recipe?: string; ingredient?: string; mine?: string }
+type SP = { c?: string; q?: string; p?: string; recipe?: string; ingredient?: string; mine?: string; s?: string }
+
+/** Sao đặc và sao rỗng của một bài đánh giá */
+function Stars({ rating }: { rating: number }) {
+  return (
+    <span className="stars" role="img" aria-label={starText(rating)}>
+      {[1, 2, 3, 4, 5].map((n) => <Icon key={n} name="star" className={n <= rating ? 'on' : 'off'} />)}
+      <span className="mono small">{rating}/5</span>
+    </span>
+  )
+}
 
 export default async function CommunityPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
@@ -22,13 +35,17 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
   const cat = sp.c && FORUM_CATEGORIES.includes(sp.c) ? sp.c : null
   const page = Math.max(1, Number(sp.p) || 1)
   const q = (sp.q ?? '').trim().slice(0, 100)
+  const sort = sp.s && FORUM_SORTS.includes(sp.s) ? sp.s : 'active'
 
   let query = supabase
     .from('forum_posts')
     .select(FORUM_POST_SELECT, { count: 'exact' })
-    .order('pinned', { ascending: false })
-    .order('last_activity_at', { ascending: false })
     .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1)
+  if (sort === 'new') query = query.order('pinned', { ascending: false }).order('created_at', { ascending: false })
+  else if (sort === 'replies') query = query.order('reply_count', { ascending: false }).order('last_activity_at', { ascending: false })
+  else if (sort === 'unanswered') query = query.eq('reply_count', 0).order('created_at', { ascending: false })
+  else if (sort === 'top') query = query.eq('category', 'review').order('rating', { ascending: false }).order('created_at', { ascending: false })
+  else query = query.order('pinned', { ascending: false }).order('last_activity_at', { ascending: false })
   if (cat) query = query.eq('category', cat)
   if (q) query = query.ilikeAnyOf('search_plain', plainPatterns(q))
   if (sp.recipe) query = query.eq('recipe_id', sp.recipe)
@@ -37,20 +54,27 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
   // Bài chờ duyệt / bị ẩn chỉ hiện trong danh sách cho tác giả (RLS) và điều hành viên khi lọc "của tôi"
   if (!sp.mine) query = query.eq('status', 'visible')
 
-  const [{ data, count, error }, { count: pending }] = await Promise.all([
+  const [{ data, count, error }, { count: pending }, { data: reviewRows }] = await Promise.all([
     query,
     isStaff ? supabase.from('forum_posts').select('id', { count: 'exact', head: true }).eq('status', 'pending') : Promise.resolve({ count: 0 }),
+    supabase
+      .from('forum_posts')
+      .select('id, rating, subject_kind, subject_name')
+      .eq('category', 'review')
+      .eq('status', 'visible')
+      .order('created_at', { ascending: false })
+      .limit(300),
   ])
+  const stats = reviewStats((reviewRows ?? []) as { id: number; rating: number | null; subject_kind: string | null; subject_name: string | null }[]).slice(0, 6)
   const posts = (data ?? []) as unknown as ForumPost[]
   const pages = Math.max(1, Math.ceil((count ?? 0) / PAGE_SIZE))
   const href = (over: Partial<SP>) => {
     const u = new URLSearchParams()
-    const m = { c: cat ?? undefined, q: q || undefined, recipe: sp.recipe, ingredient: sp.ingredient, mine: sp.mine, ...over }
+    const m = { c: cat ?? undefined, q: q || undefined, s: sort === 'active' ? undefined : sort, recipe: sp.recipe, ingredient: sp.ingredient, mine: sp.mine, ...over }
     for (const [k, v] of Object.entries(m)) if (v) u.set(k, String(v))
     const s = u.toString()
     return `/community${s ? `?${s}` : ''}`
   }
-  const newHref = `/community/new?${new URLSearchParams({ ...(cat ? { c: cat } : {}), ...(sp.recipe ? { recipe: sp.recipe } : {}), ...(sp.ingredient ? { ingredient: sp.ingredient } : {}) })}`
 
   const excerpt = (t: string) => {
     const one = t.replace(/\s+/g, ' ').trim()
@@ -72,23 +96,43 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
           <p className="notice"><Link href="/admin/community">{pending} bài đang chờ duyệt</Link></p>
         )}
 
+        {user ? (
+          <form method="get" action="/community/new" className="card quick-post">
+            <span className="avatar" aria-hidden="true">{initials(null)}</span>
+            {sp.recipe && <input type="hidden" name="recipe" value={sp.recipe} />}
+            {sp.ingredient && <input type="hidden" name="ingredient" value={sp.ingredient} />}
+            <input name="title" maxLength={200} placeholder="Bạn muốn hỏi hay chia sẻ điều gì?" aria-label="Tiêu đề bài mới" />
+            <select name="c" defaultValue={cat ?? 'question'} aria-label="Chủ đề">
+              {FORUM_CATEGORIES.map((c) => <option key={c} value={c}>{FORUM_CATEGORY[c].label}</option>)}
+            </select>
+            <button className="btn pill" type="submit"><Icon name="add_circle" /> Viết bài</button>
+          </form>
+        ) : (
+          <p className="notice small"><Icon name="lock" /> <span><Link href="/login?next=/community/new">Đăng nhập</Link> để đăng bài, trả lời và chấm sao đánh giá.</span></p>
+        )}
+
         <div className="filter-panel">
           <form method="get" action="/community" className="filter-top">
+            {sort !== 'active' && <input type="hidden" name="s" value={sort} />}
             {cat && <input type="hidden" name="c" value={cat} />}
             <label className="search-pill">
               <Icon name="search" />
               <input type="search" name="q" defaultValue={q} placeholder="Tìm theo tiêu đề hoặc nội dung" aria-label="Tìm bài viết" />
             </label>
-            {user ? (
-              <Link className="btn pill" href={newHref}><Icon name="add_circle" /> Đăng bài</Link>
-            ) : (
-              <Link className="btn pill" href="/login?next=/community/new">Đăng nhập để đăng bài</Link>
-            )}
+            <button className="mini-act big" type="submit" title="Tìm bài" aria-label="Tìm bài"><Icon name="search" /></button>
           </form>
           <div className="chips">
             <Link className={`chip big${!cat ? ' active' : ''}`} href={href({ c: undefined, p: undefined })}>Tất cả</Link>
             {FORUM_CATEGORIES.map((c) => (
-              <Link key={c} className={`chip big${cat === c ? ' active' : ''}`} href={href({ c, p: undefined })} title={FORUM_CATEGORY[c].hint}>{FORUM_CATEGORY[c].label}</Link>
+              <Link key={c} className={`chip big${cat === c ? ' active' : ''}`} href={href({ c, p: undefined })} title={FORUM_CATEGORY[c].hint}>
+                <Icon name={forumIcon(c)} /> {FORUM_CATEGORY[c].label}
+              </Link>
+            ))}
+          </div>
+          <div className="chips sort-chips">
+            <span className="small muted">Sắp xếp</span>
+            {FORUM_SORTS.map((x) => (
+              <Link key={x} className={`chip${sort === x ? ' active' : ''}`} href={href({ s: x === 'active' ? undefined : x, p: undefined })} title={FORUM_SORT[x].hint}>{FORUM_SORT[x].label}</Link>
             ))}
           </div>
           {(sp.recipe || sp.ingredient || sp.mine) && (
@@ -126,6 +170,13 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
                   {p.locked && <span className="chip">Đã khoá</span>}
                 </div>
               </div>
+              {p.category === 'review' && p.rating && (
+                <div className="review-line">
+                  <Stars rating={p.rating} />
+                  <span className="chip tiny">{SUBJECT_KIND[p.subject_kind ?? '']?.label ?? 'Đánh giá'}</span>
+                  <strong className="small">{p.subject_name}</strong>
+                </div>
+              )}
               <h3><Link className="title" href={`/community/${p.id}`}>{p.title}</Link></h3>
               {p.body && <p className="post-excerpt">{excerpt(p.body)}</p>}
               <div className="post-foot">
@@ -161,6 +212,27 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
           </ul>
           {user && <p className="small"><Link href={href({ mine: '1', c: undefined, p: undefined })}>Bài của tôi</Link> (cả bài chờ duyệt)</p>}
         </div>
+        {stats.length > 0 && (
+          <div className="panel">
+            <div className="panel-head">
+              <span className="spark"><Icon name="star" /></span>
+              <div>
+                <h2>Đánh giá gần đây</h2>
+                <p className="small muted">Điểm trung bình từ bài của thành viên</p>
+              </div>
+            </div>
+            <ul className="rev-list">
+              {stats.map((x) => (
+                <li key={`${x.kind}-${x.name}`}>
+                  <Link href={`/community/${x.postId}`}>{x.name}</Link>
+                  <span className="small muted">{SUBJECT_KIND[x.kind]?.label} · {x.n} đánh giá</span>
+                  <strong className="mono">{String(x.avg).replace('.', ',')}/5</strong>
+                </li>
+              ))}
+            </ul>
+            <p className="small"><Link href={href({ c: 'review', p: undefined })}>Xem tất cả đánh giá</Link></p>
+          </div>
+        )}
         <div className="card">
           <h3>Quy tắc</h3>
           <ul className="small rules">
