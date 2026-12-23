@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Pager } from '@/components/NavIcon'
 import { getViewer } from '@/lib/supabase/server'
 import { loadLibraryStats, readLibrary } from '@/lib/library-load'
+import { loadMarketOpen } from '@/lib/market-open'
 import Icon, { type IconName } from '@/components/Icon'
 import AutoSubmitSelect from '@/components/AutoSubmitSelect'
 import { cheapestByIngredient, per100g } from '@/lib/suppliers'
@@ -54,7 +55,7 @@ const PHASE_SHORT: Record<string, string> = { water: 'Nước', oil: 'Dầu', co
 
 export default async function IngredientsPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
-  const { supabase, user } = await getViewer()
+  const [{ supabase, user }, market] = await Promise.all([getViewer(), loadMarketOpen()])
   const q = (sp.q ?? '').trim().slice(0, 100)
   const fn = sp.fn && sp.fn in ING_FUNCTION ? sp.fn : null
   const sold = sp.sold === '1'
@@ -357,7 +358,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
           <h2 className="aside-title"><Icon name="search" /> Tra cứu thêm</h2>
           <ul className="tool-list tool-list-inline">
             <li><Link href="/giai-ma-nhan"><Icon name="verified" /> Phân tích thành phần mỹ phẩm: danh mục INCI hơn 2700 chất</Link></li>
-            <li><Link href="/suppliers"><Icon name="storefront" /> Nơi mua nguyên liệu</Link></li>
+            {market.suppliers && <li><Link href="/suppliers"><Icon name="storefront" /> Nơi mua nguyên liệu</Link></li>}
             <li><Link href="/ingredients/compare"><Icon name="compare_arrows" /> So sánh nguyên liệu</Link></li>
             <li><Link href="/shopping"><Icon name="storefront" /> Giỏ đi chợ</Link></li>
             <li><Link href="/my/sources"><Icon name="spa" /> Sổ nguồn nguyên liệu riêng</Link></li>

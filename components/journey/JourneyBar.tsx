@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type FocusEvent, type PointerEvent } from 'react'
 import Icon, { type IconName } from '@/components/Icon'
+import { useMarketOpen } from '@/components/MarketContext'
 import { PART_EVENT } from '@/components/recipes/RecipeTabs'
 import { placeOf, subsOf } from '@/lib/site-map'
 import FinishForm from './FinishForm'
@@ -53,6 +54,7 @@ export default function JourneyBar({ journey, name, slug, step, onAct, onGo, onS
 }) {
   const { task, alt, stops, rest } = journey
   const path = usePathname()
+  const market = useMarketOpen()
   const id = useId()
   const box = useRef<HTMLElement>(null)
   const [hover, setHover] = useState(-1)
@@ -80,7 +82,7 @@ export default function JourneyBar({ journey, name, slug, step, onAct, onGo, onS
   const stop = stops[at]
   const main = stop?.key === task.stop && (stop.now || rest || !!onGo)
   const guide = main ? task : stop?.guide
-  const subs = stop ? subsOf(at, open && decodeURIComponent(open), slug) : []
+  const subs = stop ? subsOf(at, market, open && decodeURIComponent(open), slug) : []
   const text = stop && (guide?.text ?? (stop.left ? `Còn ${stop.left} việc` : STOPS[at].hint))
   return (
     <nav

@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation'
 import Icon from '@/components/Icon'
 import Flash from '@/components/Flash'
 import KitOrderCard from '@/components/KitOrderCard'
+import { loadMarketOpen } from '@/lib/market-open'
 import { getViewer } from '@/lib/supabase/server'
 import { loadProvinces } from '@/lib/sharing'
 import { FEEDBACK_SELECT, loadTrust, type Feedback } from '@/lib/trust'
@@ -18,7 +19,7 @@ type Order = KitRequest & { kit: KitLite | null }
 export default async function MyOrdersPage({ searchParams }: { searchParams: Promise<{ ban?: string; don?: string }> }) {
   const sp = await searchParams
   const selling = sp.ban === '1'
-  const { supabase, user } = await getViewer()
+  const [{ supabase, user }, market] = await Promise.all([getViewer(), loadMarketOpen()])
   const back = selling ? '/my/orders?ban=1' : '/my/orders'
   if (!user) redirect(`/login?next=${encodeURIComponent(back)}`)
 
@@ -68,7 +69,7 @@ export default async function MyOrdersPage({ searchParams }: { searchParams: Pro
         <div className="empty-state">
           <Icon name="shopping_cart" />
           <p>{selling ? 'Chưa có ai đặt bộ kit của bạn.' : 'Bạn chưa đặt bộ kit nào.'}</p>
-          <p className="small">{selling ? <Link href="/kits?cua-toi=1#cua-toi">Xem bộ kit bạn đang bán</Link> : <Link href="/kits">Tìm bộ kit cho công thức bạn muốn làm</Link>}</p>
+          <p className="small">{selling ? <Link href="/kits?cua-toi=1#cua-toi">Xem bộ kit bạn đang bán</Link> : market.kits ? <Link href="/kits">Tìm bộ kit cho công thức bạn muốn làm</Link> : <Link href="/shopping">Tự gom nguyên liệu trong giỏ đi chợ</Link>}</p>
         </div>
       ) : (
         <>

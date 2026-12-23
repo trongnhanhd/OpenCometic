@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { OFFER_KIND, fmtAmount, myArea, offerPrice } from '@/lib/sharing'
 import { gbDay, gbPerG } from '@/lib/groupbuys'
 import { formatVnd } from '@/lib/labels'
-import { LISTING_SELECT, PRICE_STAT_SELECT, fmtDay, fmtGram, goHref, isStale, listingVndPerG, loadActivePartners, per100g, type Listing, type PriceStat } from '@/lib/suppliers'
+import { LISTING_SELECT, PRICE_STAT_SELECT, fmtDay, fmtGram, goHref, isStale, listingVndPerG, loadActivePartners, per100g, webSearch, type Listing, type PriceStat } from '@/lib/suppliers'
 import Icon from '@/components/Icon'
 import WatchButton from '@/components/WatchButton'
 import UserLink from '@/components/UserLink'
@@ -32,6 +32,7 @@ import { deleteSubstitute, moderateSubstituteAction, suggestSubstitute } from '.
 import ShareButtons from '@/components/ShareButtons'
 import { SITE_URL } from '@/lib/supabase/env'
 import { SUBSTITUTE_SELECT, otherSide, type Substitute } from '@/lib/substitutes'
+import { loadMarketOpen } from '@/lib/market-open'
 import { hasActivity, loadIngredientCore, loadIngredientLists } from '@/lib/ingredient-load'
 import { loadLabData } from '@/lib/lab-load'
 import { skinScores } from '@/lib/lab'
@@ -81,7 +82,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
   const inTray = tray.includes(id)
   const nextTray = trayString(toggleTray(tray, id))
   const trayHref = `/ingredients${nextTray ? `?tray=${encodeURIComponent(nextTray)}` : ''}#khay`
-  const { supabase, user, profile, isStaff, isPremium } = await getViewer()
+  const [{ supabase, user, profile, isStaff, isPremium }, market] = await Promise.all([getViewer(), loadMarketOpen()])
   const core = await loadIngredientCore(supabase, id, !!user)
   const ing = core?.ing
   if (!core || !ing || (ing.status !== 'approved' && !isStaff)) notFound()
@@ -510,7 +511,10 @@ export default async function IngredientPage({ params, searchParams }: { params:
           </div>
         </div>
         {sellers.length === 0 ? (
-          <p className="muted small">Chưa có cửa hàng nào được ghi là bán nguyên liệu này. <Link href="/suppliers">Xem danh bạ cửa hàng</Link> và thêm nếu bạn biết.</p>
+          <p className="small">
+            <a href={webSearch(ing.name_vi, ing.inci_name)} target="_blank" rel="noopener noreferrer">Tìm nơi bán trên Google</a>
+            {market.suppliers && <span className="muted">. Chưa có cửa hàng nào được ghi là bán nguyên liệu này: <Link href="/suppliers">xem danh bạ cửa hàng</Link> và thêm nếu bạn biết.</span>}
+          </p>
         ) : (
           <>
             {cheapest && (
@@ -563,7 +567,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
             </p>
           </>
         )}
-        <div className="share-block">
+        {(offers.length > 0 || market.sharing) && <div className="share-block">
           <div className="section-head"><h3 className="m-0">Thành viên chia lẻ</h3>{offers.length > 0 && <span className="count-pill">{offers.length} tin</span>}</div>
           {offers.length === 0 ? (
             <p className="small muted">
@@ -588,8 +592,8 @@ export default async function IngredientPage({ params, searchParams }: { params:
               <p className="small"><Link href={`/sharing?ing=${encodeURIComponent(id)}&tinh=all`}>Xem tất cả tin chia lẻ</Link> · <Link href={`/sharing?post=${encodeURIComponent(id)}#dang-tin`}>Đăng tin của bạn</Link> · <Link href={`/sharing/wanted?post=${encodeURIComponent(id)}#dang-tin`}>Đăng tin cần</Link></p>
             </>
           )}
-        </div>
-        <div className="share-block">
+        </div>}
+        {(gbs.length > 0 || market.group_buys) && <div className="share-block">
           <div className="section-head"><h3 className="m-0">Mua chung</h3>{gbs.length > 0 && <span className="count-pill">{gbs.length} đợt</span>}</div>
           {gbs.length === 0 ? (
             <p className="small muted">
@@ -613,7 +617,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
               <p className="small"><Link href={`/group-buys?ing=${encodeURIComponent(id)}&tinh=all`}>Xem tất cả đợt mua chung</Link> · <Link href={`/group-buys?post=${encodeURIComponent(id)}#mo-dot`}>Mở đợt mới</Link></p>
             </>
           )}
-        </div>
+        </div>}
       </section>}
 
       <section id="danh-gia">

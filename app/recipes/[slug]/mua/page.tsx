@@ -9,7 +9,7 @@ import { formatVnd } from '@/lib/labels'
 import { shortfall } from '@/lib/ingredients'
 import { OFFER_KIND, fmtAmount, myArea, offerPrice } from '@/lib/sharing'
 import { KIT_SELECT, kitPrice, shipText, type Kit } from '@/lib/kits'
-import { LISTING_SELECT, PRICE_STAT_SELECT, cheapestListing, fmtGram, goHref, listingVndPerG, per100g, type Listing, type PriceStat } from '@/lib/suppliers'
+import { LISTING_SELECT, PRICE_STAT_SELECT, cheapestListing, fmtGram, goHref, listingVndPerG, per100g, webSearch, type Listing, type PriceStat } from '@/lib/suppliers'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Đi chợ nguyên liệu', robots: { index: false } }
@@ -87,6 +87,8 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
     const have = inPantry && buy <= 1e-9
     return { ...i, best: b, buy, amt, partial: inPantry && !have, listing: l, cost: b ? Number(b.median_vnd_per_g) * buy : l ? listingVndPerG(l) * buy : null, have, sellers: sellerCount.get(i.ingredient.id) ?? 0 }
   })
+  // Danh bạ chưa có cửa hàng nào bán các món này thì bỏ cột giá và các ô chi phí trống
+  const anyShop = rows.some((x) => x.best || x.listing || x.sellers > 0)
   const toBuy = rows.filter((x) => !x.have)
   const priced = toBuy.filter((x) => x.cost != null)
   const total = priced.reduce((n, x) => n + x.cost!, 0)
@@ -122,7 +124,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
       <RecipeJourney slug={r.slug} />
       <header className="page-head">
         <h1>Đi chợ nguyên liệu</h1>
-        <p className="lead">Danh sách cần mua cho mẻ <strong>{fmtGram(batch)}</strong> “{r.title_vi}”, kèm cửa hàng có giá tốt nhất theo báo giá của cộng đồng.</p>
+        <p className="lead">Danh sách cần mua cho mẻ <strong>{fmtGram(batch)}</strong> “{r.title_vi}”{anyShop && ', kèm cửa hàng có giá tốt nhất theo báo giá của cộng đồng'}.</p>
         <form method="get" className="chips shop-batch" aria-label="Khối lượng mẻ">
           {[50, 100, 250, 500].map((g) => (
             <Link key={g} className={`chip big${batch === g ? ' active' : ''}`} href={`/recipes/${r.slug}/mua?g=${g}`}>{g} g</Link>
@@ -132,12 +134,12 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
         </form>
       </header>
 
-      <dl className="hero-stats">
+      {anyShop && <dl className="hero-stats">
         <div><dt>Cần mua</dt><dd>{toBuy.length}<small> / {rows.length}</small></dd></div>
         <div><dt>Chi phí theo lượng dùng</dt><dd className="mono-num">{priced.length ? formatVnd(roundVnd(total)) : '–'}</dd></div>
         <div><dt>Nếu mua mỗi thứ một gói</dt><dd className="mono-num">{priced.length ? formatVnd(packTotal) : '–'}</dd></div>
         <div><dt>Chưa có giá</dt><dd>{toBuy.length - priced.length}</dd></div>
-      </dl>
+      </dl>}
 
       {kits.length > 0 && (
         <div className="card buy-banner">
@@ -159,7 +161,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
           <div className="section-head"><h2>Danh sách mua</h2>{user && pantry.size > 0 && <span className="count-pill">{rows.filter((x) => x.have).length} đủ trong tủ</span>}</div>
           <div className="table-wrap data-table">
             <table className="shop-table">
-              <thead><tr><th className="phase-col">Pha</th><th>Nguyên liệu</th><th className="num">Cần</th><th>Mua ở đâu rẻ nhất</th><th className="num">Chi phí</th></tr></thead>
+              <thead><tr><th className="phase-col">Pha</th><th>Nguyên liệu</th><th className="num">Cần</th><th>{anyShop ? 'Mua ở đâu rẻ nhất' : 'Mua ở đâu'}</th>{anyShop && <th className="num">Chi phí</th>}</tr></thead>
               <tbody>
                 {rows.map((x) => (
                   <tr key={x.id} className={x.have ? 'is-have' : undefined}>
@@ -190,27 +192,24 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
                       ) : x.sellers > 0 ? (
                         <span className="small">{x.sellers} cửa hàng có bán, <Link href={`/ingredients/${x.ingredient.id}#noi-mua`}>chưa có giá</Link></span>
                       ) : (
-                        <span className="small muted">Chưa có nơi bán trong danh bạ</span>
+                        !x.have && <a className="small nowrap" href={webSearch(x.ingredient.name_vi, x.ingredient.inci_name)} target="_blank" rel="noopener noreferrer" title="Tìm trên Google">Tìm nơi bán</a>
                       )}
                     </td>
-                    <td className="num mono-num">{x.have ? <span className="muted">–</span> : x.cost != null ? formatVnd(Math.max(100, roundVnd(x.cost))) : '–'}</td>
+                    {anyShop && <td className="num mono-num">{x.have ? <span className="muted">–</span> : x.cost != null ? formatVnd(Math.max(100, roundVnd(x.cost))) : '–'}</td>}
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <p className="small muted">
-            Chi phí tính theo trung vị giá mỗi gam ở cửa hàng rẻ nhất, chưa gồm phí giao hàng. Nguyên liệu chưa có báo giá của cộng đồng thì dùng giá niêm yết của cửa hàng liên kết. Nước cất và nguyên liệu phổ thông có thể mua ở hiệu thuốc.
+            {anyShop && 'Chi phí tính theo trung vị giá mỗi gam ở cửa hàng rẻ nhất, chưa gồm phí giao hàng. Nguyên liệu chưa có báo giá của cộng đồng thì dùng giá niêm yết của cửa hàng liên kết. '}Nước cất và nguyên liệu phổ thông có thể mua ở hiệu thuốc.
             {user ? <> Đánh dấu nguyên liệu đã có trong <Link href="/my/pantry">tủ nguyên liệu</Link> để bỏ khỏi danh sách.</> : <> <Link href={`/login?next=/recipes/${r.slug}/mua`}>Đăng nhập</Link> để bỏ qua nguyên liệu đã có trong tủ.</>}
           </p>
         </section>
 
         <aside>
-          <div className="card side-panel">
+          {coverage.length > 0 && <div className="card side-panel">
             <h2 className="aside-title"><Icon name="storefront" /> Mua ở ít chỗ nhất</h2>
-            {coverage.length === 0 ? (
-              <p className="small muted m-0">Chưa có cửa hàng nào trong danh bạ bán các nguyên liệu này. <Link href="/suppliers">Thêm cửa hàng bạn biết</Link>.</p>
-            ) : (
               <ol className="rank-list shop-cover">
                 {coverage.map((s, i) => (
                   <li key={s.id}>
@@ -223,8 +222,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
                   </li>
                 ))}
               </ol>
-            )}
-          </div>
+          </div>}
           {nearOffers.length > 0 && (
             <div className="card side-panel">
               <h2 className="aside-title"><Icon name="groups" /> Thành viên chia lẻ{area ? ' gần bạn' : ''}</h2>
@@ -243,13 +241,13 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
           )}
           <div className="card side-panel">
             <h2 className="aside-title"><Icon name="science" /> Làm nhiều công thức?</h2>
-            <p className="small">Gộp công thức này với các công thức khác để mua một lần, chia theo từng cửa hàng.</p>
+            <p className="small">Gộp công thức này với các công thức khác để mua một lần{anyShop && ', chia theo từng cửa hàng'}.</p>
             <Link className="btn pill block" href={`/shopping?r=${r.slug}:${batch}`}>Thêm vào giỏ đi chợ</Link>
           </div>
-          <div className="card side-panel tonal small">
+          {anyShop && <div className="card side-panel tonal small">
             <h2 className="aside-title"><Icon name="payments" /> Giúp giá chính xác hơn</h2>
             <p className="m-0">Bạn vừa mua nguyên liệu? Vào trang cửa hàng, bấm <strong>Báo giá</strong> ở dòng nguyên liệu. Mỗi báo giá giúp người sau ước tính chi phí đúng hơn.</p>
-          </div>
+          </div>}
         </aside>
       </div>
     </article>

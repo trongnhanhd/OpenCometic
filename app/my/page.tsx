@@ -209,7 +209,7 @@ export default async function MyRecipes() {
         { href: '/notifications', icon: 'notifications', title: 'Thông báo', hint: 'Phản hồi, kết quả duyệt, nhắc việc' },
         { href: '/nang-cap', icon: 'workspace_premium', title: 'Gói Miễn phí và Pro', hint: 'Xem gói và nâng cấp' },
         { href: '/community?mine=1', icon: 'forum', title: 'Bài viết của tôi', hint: 'Bài đã đăng ở diễn đàn' },
-        { href: '/sharing#cua-toi', icon: 'share', title: 'Chia lẻ và tin cần', hint: 'Tin bạn đã đăng' },
+        ...(market.sharing ? [{ href: '/sharing#cua-toi', icon: 'share' as const, title: 'Chia lẻ và tin cần', hint: 'Tin bạn đã đăng' }] : []),
         { href: '/my/appeals', icon: 'gavel', title: 'Kháng nghị', hint: 'Quyết định kiểm duyệt bạn chưa đồng ý' },
       ]} />
     </>

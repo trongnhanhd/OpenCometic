@@ -13,7 +13,8 @@ import Icon, { ICON_FONT_URL } from '@/components/Icon'
 import NavGroup from '@/components/NavGroup'
 import NavLink from '@/components/NavLink'
 import { LogoSvg } from '@/lib/brand-icon'
-import { menuGroups } from '@/lib/features'
+import { menuGroups, type MarketOpen } from '@/lib/features'
+import { MarketProvider } from '@/components/MarketContext'
 import SiteJourney from '@/components/journey/SiteJourney'
 import { loadMarketOpen } from '@/lib/market-open'
 
@@ -52,12 +53,10 @@ export const viewport: Viewport = {
 // Đặt chủ đề trước khi vẽ trang để không nháy màu sáng khi người dùng đã chọn chế độ tối
 const THEME_SCRIPT = `try{var t=localStorage.getItem('theme');var r=document.documentElement;if(t==='dark'||t==='light'){r.setAttribute('data-theme',t)}else if(matchMedia('(prefers-color-scheme: dark)').matches){r.classList.add('auto-dark')}}catch(e){}`
 
-async function Nav() {
+async function Nav({ market }: { market: MarketOpen }) {
   // Chưa cấu hình Supabase (vd. lần build đầu): hiện menu tối thiểu
   const ready = !!(SUPABASE_URL && SUPABASE_KEY)
-  const [viewer, market] = ready
-    ? await Promise.all([getViewer(), loadMarketOpen()])
-    : [null, { suppliers: false, kits: false, group_buys: false }]
+  const viewer = ready ? await getViewer() : null
   const groups = menuGroups(market)
   const unread = viewer?.user
     ? Number((await viewer.supabase.rpc('unread_notifications')).data ?? 0)
@@ -77,7 +76,10 @@ async function Nav() {
       </details>
       <nav className="site-nav" aria-label="Điều hướng chính">
         <div className="nav-main">
-          {groups.map((g) => <NavGroup key={g.key} group={g} />)}
+          {groups.map((g) => g.items.length > 1
+            ? <NavGroup key={g.key} group={g} />
+            // Nhóm chỉ còn một trang thì vào thẳng, không cần danh sách
+            : <NavLink key={g.key} className="nav-solo" href={g.items[0].href} also={g.also}><Icon name={g.icon} /><span>{g.label}</span></NavLink>)}
           <NavLink className="nav-solo" href={mineHref}><Icon name="person" /><span>Của tôi</span></NavLink>
         </div>
         <div className="nav-user">
@@ -128,7 +130,8 @@ async function SiteMap() {
   return <SiteJourney signedIn={!!(await getViewer()).user} />
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const market = await loadMarketOpen()
   return (
     <html lang="vi" suppressHydrationWarning className={`${playfair.variable} ${raleway.variable} ${redHatMono.variable}`}>
       <head>
@@ -141,11 +144,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="site">
           <div className="container">
             <Logo />
-            <Nav />
+            <Nav market={market} />
           </div>
         </header>
-        <main className="container">{children}</main>
-        <SiteMap />
+        <MarketProvider value={market}>
+          <main className="container">{children}</main>
+          <SiteMap />
+        </MarketProvider>
         {/* Chân trang không tải trước: mỗi lần tải lại trang sẽ thêm chục request, dễ chạm giới hạn tần suất */}
         <footer className="site">
           <div className="container">
@@ -164,7 +169,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link prefetch={false} href="/governance">Quy chế điều hành</Link>
                 <Link prefetch={false} href="/transparency">Minh bạch kiểm duyệt</Link>
                 <Link prefetch={false} href="/nang-cap#so-sanh">Gói Miễn phí và Pro</Link>
-                <Link prefetch={false} href="/suppliers">Nơi bán nguyên liệu</Link>
+                {market.suppliers && <Link prefetch={false} href="/suppliers">Nơi bán nguyên liệu</Link>}
               </div>
               <div>
                 <strong>Pháp lý</strong>

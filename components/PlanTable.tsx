@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { FEATURE_GROUPS, PLAN_LIMITS, RECIPE_TOOLS, type Feature } from '@/lib/features'
+import { loadMarketOpen } from '@/lib/market-open'
 
 const Cell = ({ ok, text }: { ok: boolean; text?: string }) => (
   <td className={ok ? 'yes' : 'no'}>
@@ -21,8 +22,10 @@ function Row({ f }: { f: Feature }) {
 }
 
 /** Bảng so sánh gói Miễn phí và Pro, đọc từ danh mục tính năng */
-export default function PlanTable() {
-  const total = FEATURE_GROUPS.reduce((n, g) => n + g.items.length, 0) + RECIPE_TOOLS.length
+export default async function PlanTable() {
+  const market = await loadMarketOpen()
+  const groups = FEATURE_GROUPS.map((g) => ({ ...g, items: g.items.filter((f) => !f.needs || market[f.needs]) }))
+  const total = groups.reduce((n, g) => n + g.items.length, 0) + RECIPE_TOOLS.length
   return (
     <>
     <div className="table-wrap data-table">
@@ -37,7 +40,7 @@ export default function PlanTable() {
       <table className="plan-table small">
         <thead><tr><th>Tính năng</th><th>Miễn phí</th><th>Pro ✦</th></tr></thead>
         <tbody>
-          {FEATURE_GROUPS.map((g) => [
+          {groups.map((g) => [
             <tr key={g.key} className="grp"><th colSpan={3}>{g.label}</th></tr>,
             ...g.items.map((f) => <Row key={f.key} f={f} />),
           ])}

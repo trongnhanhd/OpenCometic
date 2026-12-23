@@ -38,6 +38,7 @@ import type { SkinScore } from '@/lib/skin'
 import { REGION_CODES, regionName, regionVerdict, type LegalRegion, type LegalRow } from '@/lib/legal'
 import { duplicateReason, type Duplicate } from '@/lib/duplicates'
 import Flash from '@/components/Flash'
+import { loadMarketOpen } from '@/lib/market-open'
 import SelfKit, { type SelfKitRow } from '@/components/SelfKit'
 import { KIT_SELECT, fmtBatch, kitIncludes, kitPrice, shipText, type Kit } from '@/lib/kits'
 import Icon from '@/components/Icon'
@@ -84,7 +85,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function RecipePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ kv?: string | string[]; hs?: string; rv?: string }> }) {
   const { slug } = await params
   const sp = await searchParams
-  const { supabase, user, profile, isStaff, isAdmin, isPremium } = await getViewer()
+  const [{ supabase, user, profile, isStaff, isAdmin, isPremium }, market] = await Promise.all([getViewer(), loadMarketOpen()])
   // Khách chỉ xem bản giới thiệu của công thức đang đăng; bản nháp hay công thức riêng thì mời đăng nhập
   if (!user) {
     const preview = await loadRecipePreview(supabase, slug)
@@ -567,15 +568,15 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           )}
           <details className="card self-kit-box">
             <summary><strong>{openKits.length ? 'Hoặc tự gom bộ kit' : 'Tự gom bộ kit'}</strong> <span className="small muted">· {selfKitRows.length} nguyên liệu cho mẻ {kitBatch} g{selfKitEstimate > 0 && <>, ước tính {formatVnd(Math.round(selfKitEstimate / 100) * 100)}</>}</span></summary>
-            {openKits.length === 0 && <p className="small muted mt-s">Chưa có ai bán bộ kit đóng gói sẵn cho công thức này. Đây là bộ kit tự gom: mua đủ các món dưới đây là làm được một mẻ.</p>}
-            <SelfKit slug={r.slug} batch={kitBatch} rows={selfKitRows} inciOnly={r.inci_label ?? []} equipment={r.equipment} lockedNote={locked} />
+            {openKits.length === 0 && <p className="small muted mt-s">Mua đủ các món dưới đây là làm được một mẻ.</p>}
+            <SelfKit slug={r.slug} batch={kitBatch} rows={selfKitRows} inciOnly={r.inci_label ?? []} equipment={r.equipment} lockedNote={locked} sharing={market.sharing} />
           </details>
-          {kitEligible && (
+          {kitEligible && (isPremium || market.kits) && (
             <p className="small mt-s">
               {isPremium
                 ? <Link className="btn secondary pill small-btn" href={`/kits/new?recipe=${r.slug}`}><Icon name="add_circle" /> Đăng bán bộ kit đóng gói sẵn</Link>
                 : <>Bạn làm thành thạo công thức này? <Link href="/nang-cap#goi">Thành viên Pro</Link> đăng bán được bộ kit đóng gói sẵn.</>}
-              {' '}<Link href="/kits">Xem mọi bộ kit</Link>
+              {market.kits && <>{' '}<Link href="/kits">Xem mọi bộ kit</Link></>}
             </p>
           )}
         </section>
