@@ -287,6 +287,6 @@ export function structureLinks(inp: OptInput): { label: string; text: string }[]
   if (pct('water') > 0) out.push({ label: `Nước ${fmt(pct('water'))}%`, text: `giúp dễ tán ${num(s.spread)}/10 và khô ráo ${num(s.dryfast)}/10.` })
   if (pct('humectant') > 0) out.push({ label: `Giữ ẩm ${fmt(pct('humectant'))}%`, text: `là phần chính của độ dính ${num(s.tack)}/10.` })
   if (pct('thickener') > 0) out.push({ label: `Làm đặc ${fmt(pct('thickener'))}%`, text: `kéo độ đặc lên ${num(s.body)}/10, quá tay thì nhớt và kéo sợi.` })
-  if (pct('active') > 0) out.push({ label: `Hoạt chất ${fmt(pct('active'))}%`, text: 'phần mang tác dụng; xem khả năng thấm ở bên dưới.' })
+  if (pct('active') > 0) out.push({ label: `Hoạt chất ${fmt(pct('active'))}%`, text: 'phần mang tác dụng chính; khả năng thấm xem ở phần riêng.' })
   return out
 }
