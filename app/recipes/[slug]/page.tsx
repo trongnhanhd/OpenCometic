@@ -5,9 +5,10 @@ import Link from 'next/link'
 import { SOURCE_STAGE } from '@/lib/sources'
 import { PRICE_STAT_SELECT, cheapestByIngredient, type PriceStat } from '@/lib/suppliers'
 import UserLink from '@/components/UserLink'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { loadForkTree, loadRecipe } from '@/lib/recipes'
+import RecipePreview from '@/components/recipes/RecipePreview'
 import ForkTree from '@/components/ForkTree'
 import ShareButtons from '@/components/ShareButtons'
 import ReportButton from '@/components/ReportButton'
@@ -84,6 +85,11 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const sp = await searchParams
   const { supabase, user, profile, isStaff, isAdmin, isPremium } = await getViewer()
   const r = await loadRecipe(supabase, slug)
+  // Khách chỉ xem bản giới thiệu của công thức đang đăng; bản nháp hay công thức riêng thì mời đăng nhập
+  if (!user) {
+    if (!r || r.status !== 'published') redirect(`/login?next=${encodeURIComponent(`/recipes/${slug}`)}`)
+    return <RecipePreview r={r} />
+  }
   if (!r) notFound()
 
   const [

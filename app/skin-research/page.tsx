@@ -36,7 +36,7 @@ export default function SkinResearchPage() {
           <section key={c} id={c}>
             <h2>{label(CONCERN, c)}</h2>
             <p>{g.intro}</p>
-            <table className="compare-table">
+            <table className="compare-table actives-table">
               <thead><tr><th>Hoạt chất</th><th className="num">Nồng độ</th><th className="num">pH</th><th>Bằng chứng</th><th>Tác dụng và lưu ý</th></tr></thead>
               <tbody>
                 {g.ids.map((id) => {
@@ -45,7 +45,7 @@ export default function SkinResearchPage() {
                     <tr key={id}>
                       <td>{a.name}<div className="muted small">{a.inci}</div></td>
                       <td className="num">{num(a.min)}–{num(a.max)}%</td>
-                      <td className="num">{a.phMin != null ? `${num(a.phMin)}–${num(a.phMax ?? 7)}` : '–'}</td>
+                      <td className="num" data-label={a.phMin != null ? 'pH' : undefined}>{a.phMin != null ? `${num(a.phMin)}–${num(a.phMax ?? 7)}` : <span className="no-ph">–</span>}</td>
                       <td><span className={`chip ev-${a.evidence}`}>{EVIDENCE[a.evidence].replace('Bằng chứng ', '')}</span></td>
                       <td className="small">
                         {a.how}

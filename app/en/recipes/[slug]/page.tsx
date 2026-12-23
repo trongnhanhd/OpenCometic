@@ -3,7 +3,7 @@ import { Fragment } from 'react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Icon from '@/components/Icon'
-import { createPublicClient } from '@/lib/supabase/server'
+import { createPublicClient, getViewer } from '@/lib/supabase/server'
 import { loadRecipe } from '@/lib/recipes'
 import { CATEGORY_EN, DIFFICULTY_EN, FUNCTION_EN, LICENSE_URL_EN, PRODUCT_TYPE_EN, SEVERITY_EN, SKIN_EN, en, num } from '@/lib/en'
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const r = await load(slug)
   if (!r) return { title: 'Not found', robots: { index: false } }
   const title = r.title_en ?? r.title_vi
-  const description = r.description_en ?? `${en(CATEGORY_EN, r.category)} formula with ${r.phases.reduce((n, p) => n + p.items.length, 0)} ingredients, INCI names and percentages. CC BY-SA 4.0.`
+  const description = r.description_en ?? `${en(CATEGORY_EN, r.category)} formula with ${r.phases.reduce((n, p) => n + p.items.length, 0)} ingredients, INCI names and safety notes. CC BY-SA 4.0.`
   return {
     title,
     description,
@@ -35,6 +35,9 @@ export default async function EnglishRecipePage({ params }: { params: Promise<Pa
   const { slug } = await params
   const r = await load(slug)
   if (!r) notFound()
+  // Khách và máy tìm kiếm chỉ xem bản giới thiệu, không có tỷ lệ và cách làm
+  const { user } = await getViewer()
+  const full = !!user
   const total = r.phases.reduce((s, p) => s + p.items.reduce((t, i) => t + (i.is_qs ? 0 : Number(i.percentage)), 0), 0)
   const warnings = r.warnings.filter((w) => w.status === 'approved')
   const stepsEn = r.steps.filter((st) => st.text_en)
@@ -71,22 +74,29 @@ export default async function EnglishRecipePage({ params }: { params: Promise<Pa
       <div className="layout-side">
         <div className="en-main">
           <section>
-            <div className="section-head"><h2>Formula</h2><span className="count-pill">Total {num(total)}%</span></div>
-            <p className="small muted">Percentages are w/w. Reference batch: {num(r.default_batch_g)} g. “q.s.” means “add to 100%”.</p>
+            <div className="section-head"><h2>Formula</h2>{full && <span className="count-pill">Total {num(total)}%</span>}</div>
+            {full && <p className="small muted">Percentages are w/w. Reference batch: {num(r.default_batch_g)} g. “q.s.” means “add to 100%”.</p>}
             <div className="table-wrap formula-table">
               <table>
-                <thead><tr><th className="phase-col">Phase</th><th>INCI name and function</th><th className="num">%</th><th className="num">g</th></tr></thead>
+                <thead><tr><th className="phase-col">Phase</th><th>INCI name and function</th>{full && <><th className="num">%</th><th className="num">g</th></>}</tr></thead>
                 <tbody>
                   {r.phases.map((p) => (
-                    <PhaseBlock key={p.code} p={p} batch={r.default_batch_g} />
+                    <PhaseBlock key={p.code} p={p} batch={r.default_batch_g} full={full} />
                   ))}
-                  <tr className="total-row"><td /><td><strong>Listed total (without q.s.)</strong></td><td className="num"><strong>{num(total)}</strong></td><td /></tr>
+                  {full && <tr className="total-row"><td /><td><strong>Listed total (without q.s.)</strong></td><td className="num"><strong>{num(total)}</strong></td><td /></tr>}
                 </tbody>
               </table>
             </div>
           </section>
 
-          {stepsEn.length > 0 && (
+          {!full && (
+            <div className="card tonal preview-gate">
+              <h2 className="mt-0">Percentages and method</h2>
+              <p>Sign in to see the exact percentages, weights per batch and the {r.steps.length}-step method. It is free and needs no password.</p>
+              <Link className="btn pill" href={`/login?next=${encodeURIComponent(`/en/recipes/${r.slug}`)}`}>Sign in</Link>
+            </div>
+          )}
+          {full && stepsEn.length > 0 && (
             <section>
               <div className="section-head"><h2>Method</h2><span className="count-pill">{r.steps.length} steps</span></div>
               <ol className="en-steps">
@@ -153,11 +163,11 @@ export default async function EnglishRecipePage({ params }: { params: Promise<Pa
 
 type FullPhase = NonNullable<Awaited<ReturnType<typeof load>>>['phases'][number]
 
-function PhaseBlock({ p, batch }: { p: FullPhase; batch: number }) {
+function PhaseBlock({ p, batch, full }: { p: FullPhase; batch: number; full: boolean }) {
   const t = p.temp_min != null || p.temp_max != null ? (p.temp_min != null && p.temp_max != null ? `${p.temp_min}–${p.temp_max}` : p.temp_min ?? p.temp_max) : null
   return (
     <>
-      <tr className="phase-title"><td colSpan={4}>Phase {p.code}{t != null && <span className="mono small muted"> {t} °C</span>}</td></tr>
+      <tr className="phase-title"><td colSpan={full ? 4 : 2}>Phase {p.code}{full && t != null && <span className="mono small muted"> {t} °C</span>}</td></tr>
       {p.items.map((i) => (
         <tr key={i.id}>
           <td className="phase-col"><span className={`phase-badge p-${p.code.toLowerCase()}`}>{p.code}</span></td>
@@ -169,8 +179,12 @@ function PhaseBlock({ p, batch }: { p: FullPhase; batch: number }) {
               {i.ingredient.functions.map((f) => en(FUNCTION_EN, f)).join(', ')}
             </div>
           </td>
-          <td className="num"><span className="pct-box">{i.is_qs ? 'q.s.' : num(Number(i.percentage))}</span></td>
-          <td className="num">{i.is_qs ? '' : num(Math.round(Number(i.percentage) * batch) / 100)}</td>
+          {full && (
+            <>
+              <td className="num"><span className="pct-box">{i.is_qs ? 'q.s.' : num(Number(i.percentage))}</span></td>
+              <td className="num">{i.is_qs ? '' : num(Math.round(Number(i.percentage) * batch) / 100)}</td>
+            </>
+          )}
         </tr>
       ))}
     </>

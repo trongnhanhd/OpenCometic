@@ -5,7 +5,7 @@ import { readLibrary } from '@/lib/library-load'
 import Icon, { type IconName } from '@/components/Icon'
 import AutoSubmitSelect from '@/components/AutoSubmitSelect'
 import { PRICE_STAT_SELECT, cheapestByIngredient, per100g, type PriceStat } from '@/lib/suppliers'
-import { ING_FUNCTION, ING_PHASE, avg, doseRange, fnLabel, type ReviewStats } from '@/lib/ingredients'
+import { ING_FUNCTION, ING_PHASE, avg, doseRange, fnLabel, isBanned, type ReviewStats } from '@/lib/ingredients'
 import { togglePantryItem } from '@/app/my/pantry/actions'
 import Flash from '@/components/Flash'
 import { TRAY_MAX, draftFromTray, labParam, parseTray, toggleTray, trayString } from '@/lib/tray'
@@ -29,7 +29,6 @@ const GROUPS: { name: string; icon: IconName; fns: string[] }[] = [
   { name: 'Hương và màu', icon: 'spa', fns: ['fragrance', 'colorant'] },
 ]
 const PHASE_SHORT: Record<string, string> = { water: 'Nước', oil: 'Dầu', cool_down: 'Nguội', solid: 'Rắn' }
-const isBanned = (i: { typical_use_max: number | null }) => i.typical_use_max !== null && Number(i.typical_use_max) === 0
 
 export default async function IngredientsPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams

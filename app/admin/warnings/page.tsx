@@ -42,7 +42,7 @@ export default async function AdminWarningsPage({ searchParams }: { searchParams
     readAll<W>((a, b) => supabase.from('safety_warnings')
       .select('id, scope, target_id, severity, category, text_vi, status, created_by, created_by_name, created_at, review_note, creator:profiles!safety_warnings_created_by_fkey(display_name)')
       .order('created_at').order('id').range(a, b)),
-    readAll<{ id: string; slug: string; title_vi: string }>((a, b) => supabase.from('recipes').select('id, slug, title_vi').order('id').range(a, b)),
+    readAll<{ id: string; slug: string; title_vi: string; author_id: string | null }>((a, b) => supabase.from('recipes').select('id, slug, title_vi, author_id').order('id').range(a, b)),
     readAll<{ id: string; name_vi: string }>((a, b) => supabase.from('ingredients').select('id, name_vi').order('id').range(a, b)),
   ])
   const recipeById = new Map(recipes.map((r) => [r.id, r]))
@@ -57,9 +57,12 @@ export default async function AdminWarningsPage({ searchParams }: { searchParams
   const rows: BulkRow[] = list.slice((page - 1) * PAGE, page * PAGE).map((w) => {
     const r = w.scope === 'recipe' ? recipeById.get(w.target_id!) : undefined
     const can: BulkRow['can'] = {}
-    if (w.status !== 'approved') can.approved = w.created_by === user.id ? 'Không thể tự duyệt cảnh báo của mình' : true
-    if (w.status !== 'needs_changes') can.needs_changes = true
-    if (w.status !== 'rejected') can.rejected = true
+    // Cùng luật với CSDL: người viết cảnh báo và tác giả công thức không tự xử lý được, chỉ đưa về chờ duyệt
+    const stop = w.created_by === user.id ? 'Cảnh báo của bạn, cần một điều hành viên khác xử lý'
+      : r && r.author_id === user.id ? 'Cảnh báo của công thức bạn, cần một điều hành viên khác xử lý' : true
+    if (w.status !== 'approved') can.approved = stop
+    if (w.status !== 'needs_changes') can.needs_changes = stop
+    if (w.status !== 'rejected') can.rejected = stop
     if (group.key !== 'can-xu-ly') can.pending_review = true
     return {
       id: w.id, title: about(w), can,

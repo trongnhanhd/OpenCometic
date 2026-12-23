@@ -176,6 +176,7 @@ td.num { font-family: var(--font-mono); font-size: 0.85rem; }
 .warning.danger { background: var(--danger-bg); border-color: var(--danger); }
 .warning.warning { background: var(--warn-bg); border-color: var(--warn); }
 .warning.info { background: var(--info-bg); border-color: var(--info); }
+.warning .meta .icon { text-transform: none; }
 .warning .meta { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
 .pending-badge { display: inline-block; margin-left: 0.4rem; font-size: 0.75rem; background: #fff; border: 1px dashed currentColor; padding: 0 0.4rem; border-radius: 4px; text-transform: none; }
 .notice { background: var(--warn-bg); border: 1px solid #f0d9a6; border-radius: 8px; padding: 0.6rem 0.8rem; }
@@ -303,6 +304,18 @@ details.legal-region summary { cursor: pointer; }
 .compare-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 .compare-table th, .compare-table td { border-bottom: 1px solid var(--line); padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
 .compare-table .num { text-align: right; white-space: nowrap; }
+@media (max-width: 640px) {
+  /* Bảng hoạt chất: mỗi chất thành một khối, tên và số liệu trên một hàng, tác dụng ở dưới */
+  .actives-table, .actives-table tbody { display: block; }
+  .actives-table thead { display: none; }
+  .actives-table tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--line); }
+  .actives-table td { border: 0; padding: 0; }
+  .actives-table td:first-child, .actives-table td:last-child { flex: 1 0 100%; }
+  .actives-table td:first-child { font-weight: 600; }
+  .actives-table td:first-child .muted { font-weight: 400; }
+  .actives-table .no-ph { display: none; }
+  .actives-table td[data-label]::before { content: attr(data-label) ' '; color: var(--muted); }
+}
 .diff-added { background: #e8f5ec; }
 .diff-removed { background: var(--danger-bg); }
 .diff-removed td:nth-child(2) { text-decoration: line-through; }
@@ -659,6 +672,7 @@ a.chip:hover { border-color: var(--accent); }
 .recipe-aside .legal-cta h3 { font-size: 1rem; font-family: var(--font-body); font-weight: 600; margin: 0; display: flex; gap: 0.4rem; align-items: center; }
 .recipe-aside .legal-cta h3 .icon { color: var(--accent); }
 .panel dl.facts { font-size: 0.9rem; gap: 0.55rem 1rem; }
+.recipe-tabs, .layout-2 > *, .formula-card { min-width: 0; }
 .formula-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); margin: 0.5rem 0 1rem; }
 .formula-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; background: var(--surface-low); border-bottom: 1px solid var(--line); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
 .formula-head h3 { margin: 0; font-size: 1.1rem; }
@@ -704,7 +718,8 @@ a.chip:hover { border-color: var(--accent); }
   .formula-toolbar { padding: 0.75rem; }
   .total-pill { margin-left: 0; }
   .formula-table th, .formula-table td { padding: 0.6rem 0.5rem; }
-  .phase-col { width: 2.2rem; }
+  /* Tên pha đã có ở dòng đầu nhóm, bỏ cột này để đủ chỗ cho tỷ lệ, khối lượng và chi phí */
+  .formula-table .phase-col, .formula-table .total-row td:first-child { display: none; }
   .pct-box { min-width: 0; padding: 0.15rem 0.35rem; }
 }
 @media print {
@@ -1972,6 +1987,8 @@ a.flow-step:hover { border-color: var(--accent); }
 .sheet-tools-grid li { display: flex; align-items: center; gap: 0.5rem; color: var(--accent); }
 .sheet-tools-grid li .small { color: var(--ink); }
 .sheet-table { width: 100%; margin: 0 0 0.8rem; break-inside: avoid; }
+.sheet-scroll { overflow-x: auto; }
+@media print { .sheet-scroll { overflow: visible; } }
 .sheet-table caption { text-align: left; font-weight: 600; padding: 0.2rem 0; }
 .sheet-table tfoot td { font-weight: 600; border-top: 1.5px solid var(--ink); }
 .sheet-blank { color: var(--muted); white-space: nowrap; }
@@ -2984,3 +3001,10 @@ form.editor label.water-check { margin: 0 0 1rem; }
 .seo-list > li.seo-todo > .icon { color: var(--muted); }
 .seo-panel .chip { margin: 0.1rem 0.15rem 0 0; }
 .link-btn { background: none; border: 0; padding: 0 0 0 0.4rem; color: var(--accent); cursor: pointer; font: inherit; text-decoration: underline; }
+
+/* Bản giới thiệu công thức cho khách */
+.preview-items { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0 1.25rem; }
+.preview-items li { padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.preview-gate h2 { font-size: 1.2rem; }
+/* Điện thoại: lời mời đăng nhập nằm ngay dưới phần đầu, trước danh sách nguyên liệu */
+@media (max-width: 800px) { .recipe-preview .recipe-aside { order: -1; } }

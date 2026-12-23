@@ -22,7 +22,7 @@ import Warnings from '@/components/Warnings'
 import type { Warning } from '@/lib/recipes'
 import { fmtTime, forumLabel } from '@/lib/forum'
 import {
-  ING_ORIGIN, ING_PHASE, PRODUCT_SCOPE, REVIEW_CRITERIA, avg, doseRange, fnLabel, stars,
+  ING_ORIGIN, ING_PHASE, PRODUCT_SCOPE, REVIEW_CRITERIA, avg, doseRange, isBanned, fnLabel, stars,
   type IngredientReview, type LibraryIngredient, type ReviewStats,
 } from '@/lib/ingredients'
 import { deleteReview, moderateReview, saveReview } from '../actions'
@@ -211,7 +211,8 @@ export default async function IngredientPage({ params, searchParams }: { params:
   const stat = (statData ?? null) as ReviewStats | null
   const mine = user ? reviews.find((r) => r.user_id === user.id) ?? null : null
   const sources = (sourceData ?? []) as { id: string; title: string; url: string | null }[]
-  const range = doseRange(ing.typical_use_min, ing.typical_use_max)
+  const banned = isBanned(ing)
+  const range = banned ? '' : doseRange(ing.typical_use_min, ing.typical_use_max)
   const inPantry = !!pantryRow
   const subs = (subData ?? []) as unknown as Substitute[]
   const taken = subs.map((s) => otherSide(s, id)?.id).filter((x) => x != null)
@@ -224,14 +225,19 @@ export default async function IngredientPage({ params, searchParams }: { params:
       <header className="recipe-hero">
         <h1 className="hero-name">{ing.name_vi}</h1>
         <div className="hero-inci"><Term k="inci" /> {ing.inci_name}{ing.name_en && ing.name_en !== ing.name_vi && ing.name_en !== ing.inci_name ? <span className="muted"> · {ing.name_en}</span> : null}</div>
-        {ing.notes && <p className="lead prewrap">{ing.notes}</p>}
+        {banned ? (
+          <div className="warning danger" role="note">
+            <div className="meta"><Icon name="warning" /> Không dùng trong mỹ phẩm tự làm</div>
+            <div className="prewrap">{ing.notes ?? 'Chất này bị cấm hoặc không an toàn để tự pha.'}</div>
+          </div>
+        ) : ing.notes && <p className="lead prewrap">{ing.notes}</p>}
         <div className="chips">
           {ing.functions.map((f) => <Link key={f} className="chip big" href={`/ingredients?fn=${f}`}>{fnLabel(f)}</Link>)}
           {ing.is_vegan ? <span className="chip big mint">Thuần chay</span> : <span className="chip big">Không thuần chay</span>}
           {ing.allergens.map((a) => <span key={a} className="chip danger">Dị ứng: {a}</span>)}
         </div>
         <dl className="hero-stats">
-          <div><dt>Liều thường dùng</dt><dd className="mono">{range || '—'}</dd></div>
+          <div><dt>Liều thường dùng</dt><dd className="mono">{banned ? 'Không dùng' : range || '—'}</dd></div>
           {guide && (guide.ph_min != null || guide.ph_max != null) && isPremium && <div><dt>pH hiệu quả</dt><dd className="mono accent">{guide.ph_min ?? '?'}–{guide.ph_max ?? '?'}</dd></div>}
           <div><dt>Đánh giá</dt><dd className="mono">{stat?.review_count ? <>★ {avg(stat.avg_stars)}<small> ({stat.review_count})</small></> : '—'}</dd></div>
           {hlbInfo?.hlb != null && <div><dt><Term k="hlb" /></dt><dd className="mono">{num(hlbInfo.hlb)}</dd></div>}
@@ -244,7 +250,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
           <p className="small"><a className="safety-link" href="#an-toan"><Icon name="warning" /> Đọc {shownWarnings.length} cảnh báo an toàn của nguyên liệu này</a></p>
         )}
       </header>
-      {ing.status === 'approved' && id !== 'ing_aqua' && (
+      {ing.status === 'approved' && id !== 'ing_aqua' && (!banned || inPantry) && (
         <div className="row wrap-row mb-s">
           {user ? (
             <form action={togglePantryItem} className="lib-add">
@@ -259,7 +265,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
             <Link className="btn secondary pill small-btn" href={`/login?next=/ingredients/${id}`}><Icon name="inventory_2" /> Đăng nhập để thêm vào tủ</Link>
           )}
           {inPantry && <Link className="small" href="/my/pantry">Xem tủ nguyên liệu</Link>}
-          {user && <Link className="small" href={`/my/prices?ing=${encodeURIComponent(id)}#them-gia`}>Ghi giá mua</Link>}
+          {user && !banned && <Link className="small" href={`/my/prices?ing=${encodeURIComponent(id)}#them-gia`}>Ghi giá mua</Link>}
         </div>
       )}
       {ing.status === 'approved' && (
@@ -268,7 +274,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
 
       <div className="layout-2">
         <div>
-          {labIng && fitScores.length > 0 && (
+          {!banned && labIng && fitScores.length > 0 && (
             <section className="ing-fit" aria-labelledby="hop-da">
               <h2 id="hop-da">Hợp với loại da nào?</h2>
               <p className="small muted mt-0">
@@ -407,14 +413,14 @@ export default async function IngredientPage({ params, searchParams }: { params:
             <dl className="facts">
               <dt>Chức năng</dt><dd>{ing.functions.map(fnLabel).join(', ') || '–'}</dd>
               {ing.phase_hint && <><dt>Pha thêm vào</dt><dd>{ING_PHASE[ing.phase_hint] ?? ing.phase_hint}</dd></>}
-              {range && <><dt>Liều thường dùng</dt><dd>{range}</dd></>}
+              {(banned || range) && <><dt>Liều thường dùng</dt><dd>{banned ? 'Không dùng' : range}</dd></>}
               {ing.origin && <><dt>Nguồn gốc</dt><dd>{ING_ORIGIN[ing.origin] ?? ing.origin}</dd></>}
               <dt>Thuần chay</dt><dd>{ing.is_vegan ? 'Có' : 'Không'}</dd>
               {ing.is_blend && <><dt>Hỗn hợp gồm</dt><dd>{ing.inci_components.join(', ')}</dd></>}
               {traits && traits.traits.length > 0 && <><dt>Đặc tính với da</dt><dd>{traits.traits.map((t) => traitName.get(t) ?? t).join(', ')}</dd></>}
               {traits?.comedogenic != null && <><dt>Chỉ số gây bít tắc</dt><dd>{traits.comedogenic}/5</dd></>}
             </dl>
-            {id !== 'ing_aqua' && (inTray || tray.length < TRAY_MAX) && (
+            {id !== 'ing_aqua' && (inTray || (!banned && tray.length < TRAY_MAX)) && (
               <Link className="btn pill block mb-xs" href={trayHref}>
                 <Icon name="science" /> {inTray ? 'Bỏ khỏi khay công thức' : tray.length ? `Thêm vào khay (đang có ${tray.length})` : 'Lên công thức với nguyên liệu này'}
               </Link>
@@ -426,7 +432,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
             {!user ? (
               <p className="small muted"><Link href={`/login?next=/ingredients/${encodeURIComponent(id)}`}>Đăng nhập</Link> để ghi sổ nguồn nguyên liệu tự tìm hoặc tự làm.</p>
             ) : mySources.length === 0 ? (
-              <p className="small muted">Bạn tự chiết, tự ngâm hay tìm được nơi bán riêng? Ghi lại cách làm, tài liệu và giá vốn.</p>
+              <p className="small muted">{banned ? 'Không ghi nguồn mới cho chất không được dùng.' : 'Bạn tự chiết, tự ngâm hay tìm được nơi bán riêng? Ghi lại cách làm, tài liệu và giá vốn.'}</p>
             ) : (
               <ul className="small">
                 {mySources.map((s) => (
@@ -434,7 +440,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
                 ))}
               </ul>
             )}
-            {user && <Link className="small" href={`/my/sources?ing=${encodeURIComponent(id)}#them`}>Thêm nguồn cho nguyên liệu này</Link>}
+            {user && !banned && <Link className="small" href={`/my/sources?ing=${encodeURIComponent(id)}#them`}>Thêm nguồn cho nguyên liệu này</Link>}
           </div>
           {sources.length > 0 && (
             <div className="card">
@@ -522,7 +528,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
         ))}
       </section>
 
-      <section id="noi-mua">
+      {!banned && <section id="noi-mua">
         <div className="section-head">
           <h2>Nơi mua</h2>
           <div className="row-actions">
@@ -635,7 +641,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
             </>
           )}
         </div>
-      </section>
+      </section>}
 
       <section id="danh-gia">
         <h2>Đánh giá của thành viên</h2>
