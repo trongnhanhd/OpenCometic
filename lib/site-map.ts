@@ -76,7 +76,7 @@ export const SITE_MAP: Record<StopKey, Sub[]> = {
     { title: 'Thông báo', href: '/notifications', at: /^\/notifications$/ },
     { title: 'Kháng nghị', href: '/my/appeals', at: /^\/my\/appeals$/ },
     { title: 'Quy chế', href: '/governance', at: /^\/(governance|transparency|terms|privacy)$/ },
-    { title: 'Kiểm duyệt', href: '/admin', at: /^\/admin($|\/(appeals|community|errors|nominations|photos|reports)$)/, quiet: true },
+    { title: 'Kiểm duyệt', href: '/admin', at: /^\/admin($|\/(appeals|community|errors|nominations|photos|recipes|reports|warnings)$)/, quiet: true },
   ],
   make: [
     { title: 'Làm từng bước', href: (r) => `${r}/make`, at: page('make') },

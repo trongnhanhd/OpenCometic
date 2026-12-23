@@ -78,7 +78,7 @@ set role authenticated;
 select set_config('request.jwt.claims', format('{"sub":"%s","role":"authenticated"}', :'c2'), false);
 select tests.eq((select max_per_day from public.my_review_quota()) is null, true, 'điều hành viên không giới hạn');
 select tests.eq(exists (select 1 from public.recipe_duplicates_all() where recipe_id = 'rcp_dup_name' and id = 'rcp_lip_balm' and same_name and match_pct = 100), true, 'điều hành viên thấy bản chờ duyệt bị trùng');
-select tests.eq(exists (select 1 from public.recipe_duplicates_all() where recipe_id = 'rcp_lip_balm' and id = 'rcp_dup_name'), true, 'thấy cả từ phía công thức đã xuất bản');
+select tests.eq(exists (select 1 from public.recipe_duplicates_all() where recipe_id = 'rcp_lip_balm'), false, 'công thức đang đăng không nằm trong danh sách cần xem');
 reset role;
 select set_config('request.jwt.claims', '', false);
 update public.recipes set is_new_version = true, forked_from = 'rcp_lip_balm' where id = 'rcp_dup_name';

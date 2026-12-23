@@ -23,6 +23,8 @@ select tests.eq((select count(*) from public.author_follows)::int, 0, 'tác gi�
 
 -- Xuất bản → người theo dõi nhận thông báo
 reset role;
+-- Đăng lần đầu mới báo: bỏ lần đăng do tệp trước tạo
+delete from public.moderation_events where entity_id = 'rcp_sugar_scrub' and to_status = 'published';
 insert into public.moderation_events (entity_type, entity_id, from_status, to_status, actor_id)
 values ('recipe', 'rcp_sugar_scrub', 'pending_review', 'published', '00000000-0000-0000-0000-0000000000b1');
 select tests.ok(exists (select 1 from public.notifications where user_id = '00000000-0000-0000-0000-0000000000c2' and kind = 'follow' and link like '/recipes/%'), 'người theo dõi nhận thông báo công thức mới');
