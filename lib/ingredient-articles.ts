@@ -2,6 +2,7 @@ import { BASE_ARTICLES, BASE_SOURCES } from './ingredient-articles-base.ts'
 import { EXTRA_ACTIVE_ARTICLES, EXTRA_BASE_ARTICLES, EXTRA_SOURCES } from './ingredient-articles-extra.ts'
 import { MORE_ACTIVE_ARTICLES, MORE_BASE_ARTICLES, MORE_SOURCES } from './ingredient-articles-more.ts'
 import { PLANT_ACTIVE_ARTICLES, PLANT_BASE_ARTICLES, PLANT_SOURCES } from './ingredient-articles-plants.ts'
+import { RARE_ACTIVE_ARTICLES, RARE_BASE_ARTICLES, RARE_SOURCES } from './ingredient-articles-rare.ts'
 
 /**
  * Bài viết ngắn cho các hoạt chất được tìm nhiều, hiện ở trang nguyên liệu cho mọi người đọc.
@@ -13,6 +14,7 @@ export const ARTICLE_SOURCES = {
   ...MORE_SOURCES,
   ...EXTRA_SOURCES,
   ...PLANT_SOURCES,
+  ...RARE_SOURCES,
   niacinamide: ['Mechanistic Insights into the Multiple Functions of Niacinamide', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11047333/'],
   pigment: ['Cosmeceuticals for Hyperpigmentation: What is Available?', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3663177/'],
   vitC: ['Topical Vitamin C and the Skin: Mechanisms of Action and Clinical Applications', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5605218/'],
@@ -85,6 +87,8 @@ const ARTICLES: Record<string, IngredientArticle> = {
   ...EXTRA_ACTIVE_ARTICLES,
   ...PLANT_BASE_ARTICLES,
   ...PLANT_ACTIVE_ARTICLES,
+  ...RARE_BASE_ARTICLES,
+  ...RARE_ACTIVE_ARTICLES,
   // Vitamin B3, vitamin C
   ing_niacinamide: {
     lead: 'Niacinamide là một dạng vitamin B3 tan trong nước, dùng để giảm dầu, làm đều màu da và củng cố hàng rào da. Đây là hoạt chất dễ bắt đầu nhất cho người mới tự pha.',
@@ -525,4 +529,4 @@ export function ingredientArticle(id: string): IngredientArticle | null {
 
 /** Nguyên liệu nền: đề mục nói về vai trò và công thức hợp dùng, thay vì tác dụng và loại da */
 export const isBaseArticle = (id: string) =>
-  [BASE_ARTICLES, MORE_BASE_ARTICLES, EXTRA_BASE_ARTICLES, PLANT_BASE_ARTICLES].some((a) => Object.hasOwn(a, id))
+  [BASE_ARTICLES, MORE_BASE_ARTICLES, EXTRA_BASE_ARTICLES, PLANT_BASE_ARTICLES, RARE_BASE_ARTICLES].some((a) => Object.hasOwn(a, id))
