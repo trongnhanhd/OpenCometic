@@ -5,6 +5,7 @@ import UserLink from '@/components/UserLink'
 import { getViewer } from '@/lib/supabase/server'
 import { plainPatterns } from '@/lib/search'
 import Flash from '@/components/Flash'
+import AutoSubmitSelect from '@/components/AutoSubmitSelect'
 import Icon from '@/components/Icon'
 import {
   FORUM_CATEGORIES, FORUM_CATEGORY, FORUM_POST_SELECT, FORUM_SORT, FORUM_SORTS, FORUM_STATUS, PAGE_SIZE,
@@ -95,10 +96,7 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
       <div>
         <header className="page-head">
           <h1>Cộng đồng bào chế mở</h1>
-          <p className="lead">
-            Trao đổi về công thức, hoạt chất và sản phẩm, chia sẻ kết quả thử nghiệm và cập nhật luật. Tin luật và tin tức phải dẫn nguồn
-            và được điều hành viên đối chiếu trước khi hiện. Thảo luận không thay thế tư vấn của bác sĩ da liễu.
-          </p>
+          <p className="lead">Hỏi đáp, chia sẻ kết quả thử nghiệm và cập nhật luật mỹ phẩm.</p>
         </header>
         <Flash />
         {isStaff && !!pending && (
@@ -120,33 +118,32 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
           <p className="notice small"><Icon name="lock" /> <span><Link href="/login?next=/community/new">Đăng nhập</Link> để đăng bài, trả lời và chấm sao đánh giá.</span></p>
         )}
 
-        <div className="filter-panel">
-          <form method="get" action="/community" className="filter-top">
-            {sort !== 'active' && <input type="hidden" name="s" value={sort} />}
+        <div className="forum-filter">
+          <form method="get" action="/community" className="forum-find" key={`${q}|${sort}`}>
             {cat && <input type="hidden" name="c" value={cat} />}
-            <label className="search-pill">
-              <Icon name="search" />
-              <input type="search" name="q" defaultValue={q} placeholder="Tìm theo tiêu đề hoặc nội dung" aria-label="Tìm bài viết" />
-            </label>
-            <button className="mini-act big" type="submit" title="Tìm bài" aria-label="Tìm bài"><Icon name="search" /></button>
+            {sp.recipe && <input type="hidden" name="recipe" value={sp.recipe} />}
+            {sp.ingredient && <input type="hidden" name="ingredient" value={sp.ingredient} />}
+            {sp.mine && <input type="hidden" name="mine" value={sp.mine} />}
+            <div className="search-pill">
+              <button type="submit" title="Tìm bài" aria-label="Tìm bài"><Icon name="search" /></button>
+              <input type="search" name="q" defaultValue={q} placeholder="Tìm bài viết" aria-label="Tìm theo tiêu đề hoặc nội dung" />
+            </div>
+            <AutoSubmitSelect name="s" defaultValue={sort} aria-label="Sắp xếp">
+              {FORUM_SORTS.map((x) => <option key={x} value={x}>{FORUM_SORT[x].label}</option>)}
+            </AutoSubmitSelect>
           </form>
-          <div className="chips">
-            <Link className={`chip big${!cat ? ' active' : ''}`} href={href({ c: undefined, p: undefined })}>Tất cả</Link>
+          <nav className="topic-row" aria-label="Chủ đề">
+            <Link className={`chip${!cat && !sp.mine ? ' active' : ''}`} href={href({ c: undefined, mine: undefined, p: undefined })} aria-current={!cat && !sp.mine ? 'page' : undefined}>Tất cả</Link>
             {FORUM_CATEGORIES.map((c) => (
-              <Link key={c} className={`chip big${cat === c ? ' active' : ''}`} href={href({ c, p: undefined })} title={FORUM_CATEGORY[c].hint}>
+              <Link key={c} className={`chip${cat === c ? ' active' : ''}`} href={href({ c, p: undefined })} title={FORUM_CATEGORY[c].hint} aria-current={cat === c ? 'page' : undefined}>
                 <Icon name={forumIcon(c)} /> {FORUM_CATEGORY[c].label}
               </Link>
             ))}
-          </div>
-          <div className="chips sort-chips">
-            <span className="small muted">Sắp xếp</span>
-            {FORUM_SORTS.map((x) => (
-              <Link key={x} className={`chip${sort === x ? ' active' : ''}`} href={href({ s: x === 'active' ? undefined : x, p: undefined })} title={FORUM_SORT[x].hint}>{FORUM_SORT[x].label}</Link>
-            ))}
-          </div>
-          {(sp.recipe || sp.ingredient || sp.mine) && (
+            {user && <Link className={`chip${sp.mine ? ' active' : ''}`} href={href({ mine: sp.mine ? undefined : '1', c: undefined, p: undefined })} title="Bài bạn đã đăng, cả bài chờ duyệt"><Icon name="person" /> Bài của tôi</Link>}
+          </nav>
+          {(sp.recipe || sp.ingredient) && (
             <p className="small muted mt-s">
-              Đang lọc {sp.mine ? 'bài của tôi' : sp.recipe ? 'theo công thức' : 'theo nguyên liệu'} · <Link href={href({ recipe: undefined, ingredient: undefined, mine: undefined, p: undefined })}>Bỏ lọc</Link>
+              Đang lọc {sp.recipe ? 'theo công thức' : 'theo nguyên liệu'} · <Link href={href({ recipe: undefined, ingredient: undefined, p: undefined })}>Bỏ lọc</Link>
             </p>
           )}
         </div>
@@ -159,7 +156,7 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
           </div>
         )}
         <h2 className="sr-only">Danh sách bài viết</h2>
-        <ul className="forum-list">
+        <ul className="forum-list post-list">
           {posts.map((p) => (
             <li key={p.id} className="card post-card">
               <div className="post-head">
@@ -203,24 +200,6 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
       </div>
 
       <aside className="side-panel">
-        <div className="panel">
-          <div className="panel-head">
-            <span className="spark"><Icon name="groups" /></span>
-            <div>
-              <h2>Chủ đề</h2>
-              <p className="small muted">Chọn chủ đề phù hợp khi đăng bài</p>
-            </div>
-          </div>
-          <ul className="topic-list">
-            {FORUM_CATEGORIES.map((c) => (
-              <li key={c}>
-                <Link href={href({ c, p: undefined })} className={cat === c ? 'active' : undefined}>{FORUM_CATEGORY[c].label}</Link>
-                <span className="small muted">{FORUM_CATEGORY[c].hint}</span>
-              </li>
-            ))}
-          </ul>
-          {user && <p className="small"><Link href={href({ mine: '1', c: undefined, p: undefined })}>Bài của tôi</Link> (cả bài chờ duyệt)</p>}
-        </div>
         {stats.length > 0 && (
           <div className="panel">
             <div className="panel-head">
@@ -246,8 +225,9 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
           <h3>Quy tắc</h3>
           <ul className="small rules">
             <li>Tôn trọng nhau, không quảng cáo, không bán hàng trá hình.</li>
-            <li>Tin luật, tin tức: dẫn liên kết tới văn bản hoặc nguồn gốc.</li>
+            <li>Tin luật, tin tức: dẫn liên kết tới nguồn gốc, hiện sau khi điều hành viên đối chiếu.</li>
             <li>Không khuyên dùng chất bị cấm hoặc vượt giới hạn pháp lý.</li>
+            <li>Thảo luận không thay thế tư vấn của bác sĩ da liễu.</li>
             <li>Mỗi thành viên đăng tối đa 5 bài và 30 trả lời mỗi giờ.</li>
           </ul>
         </div>
