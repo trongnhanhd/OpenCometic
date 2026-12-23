@@ -16,7 +16,7 @@ import { viewerMark } from '@/lib/protect'
 import { getViewer } from '@/lib/supabase/server'
 import JsonLd from '@/components/JsonLd'
 import { breadcrumbLd, ingredientMeta } from '@/lib/seo'
-import { ARTICLE_SOURCES, ingredientArticle } from '@/lib/ingredient-articles'
+import { ARTICLE_SOURCES, ingredientArticle, isBaseArticle } from '@/lib/ingredient-articles'
 import Flash from '@/components/Flash'
 import ReportButton from '@/components/ReportButton'
 import HelpfulButton from '@/components/HelpfulButton'
@@ -253,9 +253,9 @@ export default async function IngredientPage({ params, searchParams }: { params:
           {article && (
             <section className="ing-article" aria-labelledby="tim-hieu">
               <h2 id="tim-hieu">Tìm hiểu {ing.name_vi}</h2>
-              <h3><Icon name="science" /> Tác dụng</h3>
+              <h3><Icon name="science" /> {isBaseArticle(id) ? 'Vai trò' : 'Tác dụng'}</h3>
               <p>{article.does}</p>
-              <h3><Icon name="person" /> Hợp với ai</h3>
+              <h3><Icon name="person" /> {isBaseArticle(id) ? 'Khi nào dùng' : 'Hợp với ai'}</h3>
               <p>{article.suits}</p>
               <h3><Icon name="blender" /> Khi tự pha</h3>
               <p>{article.making}</p>
@@ -266,7 +266,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
                   <ul>{article.src.map((k) => <li key={k}><a href={ARTICLE_SOURCES[k][1]} target="_blank" rel="noopener noreferrer" lang="en">{ARTICLE_SOURCES[k][0]}</a></li>)}</ul>
                 </details>
               )}
-              <p className="small muted">Số phần trăm ở phần tác dụng là nồng độ trong nghiên cứu. Khi pha, theo liều thường dùng và giới hạn pháp lý trên trang này. Bài viết không thay lời khuyên của bác sĩ da liễu.</p>
+              <p className="small muted">Số phần trăm ở phần {isBaseArticle(id) ? 'vai trò' : 'tác dụng'} là nồng độ trong nghiên cứu. Khi pha, theo liều thường dùng và giới hạn pháp lý trên trang này. Bài viết không thay lời khuyên của bác sĩ da liễu.</p>
             </section>
           )}
 
