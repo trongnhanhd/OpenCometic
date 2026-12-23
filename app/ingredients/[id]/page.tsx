@@ -16,6 +16,7 @@ import { viewerMark } from '@/lib/protect'
 import { getViewer } from '@/lib/supabase/server'
 import JsonLd from '@/components/JsonLd'
 import { breadcrumbLd, ingredientMeta } from '@/lib/seo'
+import { ARTICLE_SOURCES, ingredientArticle } from '@/lib/ingredient-articles'
 import Flash from '@/components/Flash'
 import ReportButton from '@/components/ReportButton'
 import HelpfulButton from '@/components/HelpfulButton'
@@ -54,7 +55,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const data = (await loadIngredientCore(supabase, id, !!user))?.ing
   if (!data) return { title: 'Không tìm thấy' }
   return {
-    ...ingredientMeta(data),
+    ...ingredientMeta(data, ingredientArticle(id)?.lead),
     alternates: { canonical: `/ingredients/${id}` },
     robots: data.status === 'approved' ? undefined : { index: false, follow: false },
   }
@@ -185,6 +186,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
   const stat = (statData ?? null) as ReviewStats | null
   const mine = user ? reviews.find((r) => r.user_id === user.id) ?? null : null
   const banned = isBanned(ing)
+  const article = banned ? null : ingredientArticle(id)
   const range = banned ? '' : doseRange(ing.typical_use_min, ing.typical_use_max)
   const inPantry = !!pantryRow
   const subs = (subData ?? []) as unknown as Substitute[]
@@ -204,7 +206,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
             <div className="meta"><Icon name="warning" /> Không dùng trong mỹ phẩm tự làm</div>
             <div className="prewrap">{ing.notes ?? 'Chất này bị cấm hoặc không an toàn để tự pha.'}</div>
           </div>
-        ) : ing.notes && <p className="lead prewrap">{ing.notes}</p>}
+        ) : article ? <p className="lead">{article.lead}</p> : ing.notes && <p className="lead prewrap">{ing.notes}</p>}
         <div className="chips">
           {ing.functions.map((f) => <Link key={f} className="chip big" href={`/ingredients?fn=${f}`}>{fnLabel(f)}</Link>)}
           {ing.is_vegan ? <span className="chip big mint">Thuần chay</span> : <span className="chip big">Không thuần chay</span>}
@@ -248,6 +250,26 @@ export default async function IngredientPage({ params, searchParams }: { params:
 
       <div className="layout-2">
         <div>
+          {article && (
+            <section className="ing-article" aria-labelledby="tim-hieu">
+              <h2 id="tim-hieu">Tìm hiểu {ing.name_vi}</h2>
+              <h3><Icon name="science" /> Tác dụng</h3>
+              <p>{article.does}</p>
+              <h3><Icon name="person" /> Hợp với ai</h3>
+              <p>{article.suits}</p>
+              <h3><Icon name="blender" /> Khi tự pha</h3>
+              <p>{article.making}</p>
+              {ing.notes && <p className="prewrap">{ing.notes}</p>}
+              {article.src.length > 0 && (
+                <details className="small">
+                  <summary>Nguồn tham khảo ({article.src.length})</summary>
+                  <ul>{article.src.map((k) => <li key={k}><a href={ARTICLE_SOURCES[k][1]} target="_blank" rel="noopener noreferrer" lang="en">{ARTICLE_SOURCES[k][0]}</a></li>)}</ul>
+                </details>
+              )}
+              <p className="small muted">Số phần trăm ở phần tác dụng là nồng độ trong nghiên cứu. Khi pha, theo liều thường dùng và giới hạn pháp lý trên trang này. Bài viết không thay lời khuyên của bác sĩ da liễu.</p>
+            </section>
+          )}
+
           {!banned && labIng && fitScores.length > 0 && (
             <section className="ing-fit" aria-labelledby="hop-da">
               <h2 id="hop-da">Hợp với loại da nào?</h2>
