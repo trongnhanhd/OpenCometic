@@ -109,7 +109,7 @@ export const BASE_ARTICLES: Record<string, IngredientArticle> = {
     lead: 'Phenoxyethanol là chất bảo quản phổ biến nhất trong mỹ phẩm, dễ dùng và hoạt động ở khoảng pH rộng.',
     does: 'Mạnh với vi khuẩn, yếu hơn với nấm mốc nên hay đi cùng ethylhexylglycerin. Uỷ ban khoa học của EU đánh giá an toàn ở mức tối đa 1%, kể cả cho trẻ nhỏ.',
     suits: 'Hợp với kem, serum, toner, gel. Dị ứng hiếm gặp, nhưng có thể gây châm chích ở vùng mắt.',
-    making: 'Thêm khi nền dưới khoảng 45 °C và khuấy kỹ vì tan ít trong nước. Tính trên tổng khối lượng, kể cả phần có sẵn trong nguyên liệu khác. Lượng polysorbate cao làm giảm tác dụng.',
+    making: 'Thêm khi nền dưới 40 °C và khuấy kỹ vì tan ít trong nước. Tính trên tổng khối lượng, kể cả phần có sẵn trong nguyên liệu khác. Lượng polysorbate cao làm giảm tác dụng.',
     src: ['preservative', 'phenoxy'],
   },
   ing_ehg: {
@@ -451,7 +451,7 @@ export const BASE_ARTICLES: Record<string, IngredientArticle> = {
     lead: 'Tinh bột sắn giúp kem và bơ dưỡng thể bớt nhờn, cho cảm giác mịn như phấn.',
     does: 'Hút dầu và mồ hôi trên bề mặt, làm sản phẩm giàu bơ thoáng hơn. Là lựa chọn thay talc trong phấn thơm.',
     suits: 'Hợp với bơ dưỡng thể, lăn khử mùi, phấn khô, dầu gội khô.',
-    making: 'Cho vào pha dầu khi đã nguội dưới khoảng 45 °C vì nóng sẽ hồ hoá. Trong sản phẩm có nước, tinh bột là thức ăn của vi sinh nên cần bảo quản tốt.',
+    making: 'Cho vào pha dầu khi đã nguội dưới 40 °C vì nóng sẽ hồ hoá. Trong sản phẩm có nước, tinh bột là thức ăn của vi sinh nên cần bảo quản tốt.',
     src: [],
   },
   ing_sodium_bicarbonate: {
