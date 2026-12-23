@@ -32,18 +32,19 @@ type Search = { nhom?: string; q?: string; muc?: string; trang?: string }
 
 export default async function AdminWarningsPage({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams
-  const { supabase, user, isStaff } = await getViewer()
+  const { supabase, user, isStaff, isAdmin } = await getViewer()
   if (!user) redirect('/login?next=/admin/warnings')
   if (!isStaff) return <p className="error">Trang này chỉ dành cho điều hành viên và quản trị viên.</p>
   const one = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
   const [q, muc] = [one(sp.q).slice(0, 100), one(sp.muc)]
   const group = GROUPS.find((g) => g.key === sp.nhom) ?? GROUPS[0]
-  const [{ data: warnings }, { data: recipes }, { data: ingredients }] = await Promise.all([
+  const [{ data: warnings }, { data: recipes }, { data: ingredients }, { data: soleAdmin }] = await Promise.all([
     readAll<W>((a, b) => supabase.from('safety_warnings')
       .select('id, scope, target_id, severity, category, text_vi, status, created_by, created_by_name, created_at, review_note, creator:profiles!safety_warnings_created_by_fkey(display_name)')
       .order('created_at').order('id').range(a, b)),
     readAll<{ id: string; slug: string; title_vi: string; author_id: string | null }>((a, b) => supabase.from('recipes').select('id, slug, title_vi, author_id').order('id').range(a, b)),
     readAll<{ id: string; name_vi: string }>((a, b) => supabase.from('ingredients').select('id, name_vi').order('id').range(a, b)),
+    isAdmin ? supabase.rpc('is_sole_admin') : Promise.resolve({ data: false }),
   ])
   const recipeById = new Map(recipes.map((r) => [r.id, r]))
   const ingName = new Map(ingredients.map((i) => [i.id, i.name_vi]))
@@ -58,9 +59,12 @@ export default async function AdminWarningsPage({ searchParams }: { searchParams
     const r = w.scope === 'recipe' ? recipeById.get(w.target_id!) : undefined
     const can: BulkRow['can'] = {}
     // Cùng luật với CSDL: người viết cảnh báo và tác giả công thức không tự xử lý được, chỉ đưa về chờ duyệt
-    const stop = w.created_by === user.id ? 'Cảnh báo của bạn, cần một điều hành viên khác xử lý'
-      : r && r.author_id === user.id ? 'Cảnh báo của công thức bạn, cần một điều hành viên khác xử lý' : true
-    if (w.status !== 'approved') can.approved = stop
+    const own = r?.author_id === user.id
+    const stop = own && soleAdmin ? 'Cảnh báo của công thức bạn: chỉ duyệt được, không trả về hay từ chối được'
+      : w.created_by === user.id ? 'Cảnh báo của bạn, cần một người khác trong ban điều hành xử lý'
+      : own ? 'Cảnh báo của công thức bạn, cần một người khác trong ban điều hành xử lý' : true
+    // Quản trị viên duy nhất duyệt được cảnh báo của công thức mình, nhưng không gạt đi được
+    if (w.status !== 'approved') can.approved = own && soleAdmin ? true : stop
     if (w.status !== 'needs_changes') can.needs_changes = stop
     if (w.status !== 'rejected') can.rejected = stop
     if (group.key !== 'can-xu-ly') can.pending_review = true

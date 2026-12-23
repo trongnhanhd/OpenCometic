@@ -35,7 +35,7 @@ Tài liệu: [Kiến trúc](docs/ARCHITECTURE.md) · [Lộ trình phát triển]
 ### Quy tắc kiểm duyệt (được cơ sở dữ liệu tự thi hành)
 
 - Mọi cảnh báo mới đều vào trạng thái `pending_review`, kể cả khi quản trị viên tạo. Không có đường tự động duyệt.
-- Chỉ `moderator` và `admin` được duyệt. Người tạo cảnh báo không thể tự duyệt cảnh báo của mình, tác giả không tự duyệt cảnh báo hay tự xuất bản công thức của mình (cần ít nhất hai người có vai trò điều hành).
+- Chỉ `moderator` và `admin` được duyệt. Người tạo cảnh báo không thể tự duyệt cảnh báo của mình, tác giả không tự duyệt cảnh báo hay tự xuất bản công thức của mình (cần ít nhất hai người có vai trò điều hành). Ngoại lệ: khi chỉ có đúng một `admin`, người đó tự xuất bản được công thức của mình và chấp nhận (không từ chối) được cảnh báo của công thức đó; có từ hai `admin` thì ngoại lệ tự tắt (`is_sole_admin`).
 - Bảng `recipes` chỉ ghi được qua các hàm `save_recipe`, `fork_recipe`, `set_recipe_status`; khi chuyển sang `published`, trigger chạy lại `validate_recipe` và đòi cảnh báo bảo quản đã duyệt cho công thức có nước.
 - Sửa nội dung một cảnh báo đã duyệt sẽ đưa nó về `pending_review`.
 - Trigger `recipes_guard` chặn chuyển công thức sang `published` khi `recipe_publish_blockers()` còn phần tử, kể cả khi sửa thẳng bằng SQL.
@@ -159,7 +159,7 @@ Thành viên vào `/exclusive`, chọn một trong ba gói rồi gửi hồ sơ 
 2. **Xác nhận đã nhận tiền** khi thấy tiền vào tài khoản với đúng nội dung.
 3. **Soạn công thức** bằng trình soạn thảo như bình thường, rồi **gắn** bản nháp vào yêu cầu. Công thức chuyển thành độc quyền:
    chỉ người đặt và ban quản trị xem được, giấy phép "chỉ dùng cá nhân", không phái sinh ra công khai được.
-4. **Gửi duyệt**, một điều hành viên khác duyệt cảnh báo và xuất bản (quy tắc không tự xuất bản vẫn áp dụng).
+4. **Gửi duyệt**, một điều hành viên khác duyệt cảnh báo và xuất bản (quy tắc không tự xuất bản vẫn áp dụng, trừ khi trang chỉ có một quản trị viên).
 5. Gói 1: viết **ghi chú thiết kế** rồi bấm **Giao**. Gói 2: ghi chú thiết kế, cân nguyên liệu, bấm **Đã gửi bộ nguyên liệu** kèm mã vận đơn, rồi **Khách đã nhận hàng**. Gói 3: làm sản phẩm, **Đã gửi sản phẩm**, rồi **Khách đã nhận hàng**.
 
 Lưu ý: bán mỹ phẩm thành phẩm tại Việt Nam cần công bố sản phẩm mỹ phẩm và cơ sở sản xuất đạt điều kiện theo quy định hiện hành.
@@ -203,7 +203,7 @@ cho người xem chọn khu vực để thấy khung pháp lý áp dụng; thàn
 
 ### Tạo 2 tài khoản quản trị
 
-Cần ít nhất hai người có vai trò `admin` hoặc `moderator`, vì không ai được tự duyệt cảnh báo hay tự xuất bản công thức của chính mình.
+Nên có ít nhất hai người có vai trò `admin` hoặc `moderator`, để công thức và cảnh báo luôn do người khác duyệt. Khi chỉ có một `admin`, người đó tự xuất bản được công thức của mình.
 
 1. Mỗi người mở `/login` trên trang web, nhập email và bấm liên kết trong thư. Tài khoản được tạo tự động, không có mật khẩu.
 2. Mở `supabase/admin/bootstrap-admins.sql`, sao chép vào **SQL Editor**, thay hai email mẫu bằng email thật rồi **Run**:

@@ -50,9 +50,10 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
   const inGroup = found.filter((r) => recipeGroup(r) === group.key)
 
   const publishable = group.key !== 'dang-dang' && group.key !== 'nhap'
-  const [{ data: blockerRows }, { data: dupRows }] = await Promise.all([
+  const [{ data: blockerRows }, { data: dupRows }, { data: soleAdmin }] = await Promise.all([
     publishable ? supabase.rpc('recipe_publish_blockers_all') : Promise.resolve({ data: [] }),
     waiting ? supabase.rpc('recipe_duplicates_all') : Promise.resolve({ data: [] }),
+    isAdmin ? supabase.rpc('is_sole_admin') : Promise.resolve({ data: false }),
   ])
   const blockers = new Map(((blockerRows ?? []) as { recipe_id: string; blockers: string[] | null }[]).map((b) => [b.recipe_id, b.blockers ?? []]))
   const dupsOf = new Map<string, Duplicate[]>()
@@ -61,8 +62,10 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
 
   // Lọc nhanh trong nhóm đang chờ
   const mine = (r: R) => r.author_id === user.id
+  // Trang chỉ có một quản trị viên thì người đó tự đăng được công thức của mình (cùng luật với CSDL)
+  const barred = (r: R) => mine(r) && !soleAdmin
   const flags: Record<string, (r: R) => boolean> = {
-    'san-sang': (r) => !blockers.get(r.id)?.length && !dupsOf.has(r.id) && !mine(r),
+    'san-sang': (r) => !blockers.get(r.id)?.length && !dupsOf.has(r.id) && !barred(r),
     'canh-bao': (r) => !!blockers.get(r.id)?.length,
     trung: (r) => dupsOf.has(r.id),
   }
@@ -99,10 +102,10 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
     const b = blockers.get(r.id) ?? []
     const dups = dupsOf.get(r.id) ?? []
     const i = impact.get(r.id)
-    const stop = mine(r) ? 'Công thức của bạn, cần một điều hành viên khác đăng'
+    const stop = barred(r) ? 'Công thức của bạn, cần một người khác trong ban điều hành đăng'
       : r.superseded_by && published.has(r.superseded_by) ? 'Đã có phiên bản mới đang đăng'
         : b.length ? `Còn ${b.length} cảnh báo nguy hiểm chưa duyệt` : null
-    const approvable = !mine(r) && b.length > 0 && b.every(auto)
+    const approvable = !barred(r) && b.length > 0 && b.every(auto)
     const can: BulkRow['can'] = {}
     if (publishable) can.published = stop ?? true
     if (group.key === 'dang-dang') can.pending_review = true
