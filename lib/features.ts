@@ -111,6 +111,7 @@ export const PLAN_LIMITS: { label: string; free: string; premium: string }[] = [
   { label: 'Công thức Pro', free: 'Tên và tóm tắt', premium: 'Đủ % từng pha, cách làm, bản in' },
   { label: 'Hướng dẫn dùng nguyên liệu', free: 'Không', premium: 'pH, nồng độ tối ưu, kết hợp' },
   { label: 'Phân tích thành phần mỹ phẩm', free: '5 nhãn mỗi tháng', premium: 'Không giới hạn' },
+  { label: 'Gửi duyệt công thức', free: '1 lần mỗi ngày', premium: '3 lần mỗi ngày' },
   { label: 'Pháp lý', free: 'Tóm tắt 6 khu vực, chất cấm trong nhãn', premium: 'Giới hạn từng chất theo khu vực, pháp lý từng công thức' },
   { label: 'Tối ưu công thức', free: 'Xem phân tích và tên gợi ý', premium: 'Gợi ý chi tiết, áp dụng vào phòng pha chế' },
   { label: 'So sánh phiên bản', free: 'Dòng thời gian, số thay đổi', premium: 'Diễn biến tỷ lệ, so sánh từng nguyên liệu và bước' },

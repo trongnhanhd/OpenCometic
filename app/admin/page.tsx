@@ -5,6 +5,7 @@ import { readAll } from '@/lib/read-all'
 import Flash from '@/components/Flash'
 import Icon, { type IconName } from '@/components/Icon'
 import { RECIPE_STATUS, SEVERITY, WARNING_CATEGORY, WARNING_STATUS, label } from '@/lib/labels'
+import { SAME_FORMULA_PCT, duplicateReason, type Duplicate } from '@/lib/duplicates'
 import { reviewWarning, setExpert, setRecipeStatus, setRole } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -60,13 +61,20 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   ])
 
   // Một lần gọi cho mọi công thức chưa xuất bản (thay vì một lần cho mỗi công thức)
-  const { data: blockerRows } = await supabase.rpc('recipe_publish_blockers_all')
+  const [{ data: blockerRows }, { data: dupRows }] = await Promise.all([
+    supabase.rpc('recipe_publish_blockers_all'),
+    supabase.rpc('recipe_duplicates_all'),
+  ])
+  const dupsOf = new Map<string, Duplicate[]>()
+  for (const d of (dupRows ?? []) as (Duplicate & { recipe_id: string })[]) dupsOf.set(d.recipe_id, [...(dupsOf.get(d.recipe_id) ?? []), d])
   const blockers = new Map<string, string[]>(
     ((blockerRows ?? []) as { recipe_id: string; blockers: string[] }[]).map((b) => [b.recipe_id, b.blockers ?? []]),
   )
-  // Công thức chờ duyệt lên đầu để bấm ô tổng quan là gặp ngay việc cần làm; phần còn lại giữ thứ tự tên
-  const recipeRows = [...(recipes ?? [])].sort((a, b) => Number(b.status === 'pending_review') - Number(a.status === 'pending_review'))
+  // Công thức chờ duyệt lên đầu, bản có thể trùng trước tiên, để bấm ô tổng quan là gặp ngay việc cần làm; phần còn lại giữ thứ tự tên
+  const urgency = (r: { id: string; status: string }) => (r.status === 'pending_review' ? (dupsOf.has(r.id) ? 2 : 1) : 0)
+  const recipeRows = [...(recipes ?? [])].sort((a, b) => urgency(b) - urgency(a))
   const pendingRecipes = recipeRows.filter((r) => r.status === 'pending_review').length
+  const pendingDups = recipeRows.filter((r) => r.status === 'pending_review' && dupsOf.has(r.id)).length
   const recipeById = new Map((recipes ?? []).map((r) => [r.id, r]))
   const ingName = new Map((ingredients ?? []).map((i) => [i.id, i.name_vi]))
 
@@ -128,15 +136,27 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
       <section className="admin-section">
       <div className="section-head"><h2 id="cong-thuc">Công thức</h2><span className="count-pill">{(recipes ?? []).length}</span></div>
-      <p className="muted small">Nút “Xuất bản” chỉ bật khi mọi cảnh báo nguy hiểm liên quan đã được duyệt. Cơ sở dữ liệu cũng tự chặn nếu chưa đủ điều kiện.</p>
+      <p className="muted small">Nút “Xuất bản” chỉ bật khi mọi cảnh báo nguy hiểm liên quan đã được duyệt. Cơ sở dữ liệu cũng tự chặn nếu chưa đủ điều kiện.{pendingDups > 0 && <> <strong>{pendingDups} công thức chờ duyệt có thể trùng</strong> với công thức khác, được xếp lên đầu bảng.</>} Trùng nghĩa là cùng tên hoặc giống từ {SAME_FORMULA_PCT}% thành phần, không tính nước.</p>
       <div className="table-wrap data-table"><table>
         <thead><tr><th>Công thức</th><th>Trạng thái</th><th>Cảnh báo chặn xuất bản</th><th>Thao tác</th></tr></thead>
         <tbody>
           {recipeRows.map((r) => {
             const b = blockers.get(r.id) ?? []
+            const dups = dupsOf.get(r.id) ?? []
             return (
               <tr key={r.id} id={r.id}>
-                <td><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link>{r.visibility === 'exclusive' && <> <span className="chip ai">Độc quyền</span></>}{r.visibility === 'premium' && <> <span className="chip mint">Pro</span></>}<div className="muted small">{r.id} · v{r.version}</div></td>
+                <td><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link>{r.visibility === 'exclusive' && <> <span className="chip ai">Độc quyền</span></>}{r.visibility === 'premium' && <> <span className="chip mint">Pro</span></>}<div className="muted small">{r.id} · v{r.version}</div>
+                  {dups.length > 0 && (
+                    <span className="chips m-0 dup-chips">
+                      {dups.slice(0, 3).map((d) => (
+                        <Link key={d.id} className="chip warn" href={`/recipes/${r.slug}/compare?with=${d.slug}`} title={`${d.title_vi} (${label(RECIPE_STATUS, d.status)}${d.author_name ? `, ${d.author_name}` : ''}). Bấm để so sánh.`}>
+                          <Icon name="content_copy" /> {d.title_vi}: {duplicateReason(d)}
+                        </Link>
+                      ))}
+                      {dups.length > 3 && <span className="chip">và {dups.length - 3} công thức khác</span>}
+                    </span>
+                  )}
+                </td>
                 <td><span className={`chip status-${r.status}`}>{label(RECIPE_STATUS, r.status)}</span></td>
                 <td className="small">{b.length ? (
                   <span className="chips m-0">
