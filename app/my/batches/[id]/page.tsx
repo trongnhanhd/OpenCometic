@@ -107,7 +107,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
           <Link className="chip" href={labHref}><Icon name="tune" /> Sửa trong phòng pha chế</Link>
           {m.recipe && <Link className="chip" href={shopHref}><Icon name="shopping_cart" /> Mua lại cho mẻ sau</Link>}
           {items.length > 0 && <Link className="chip" href="#nguon-nguyen-lieu"><Icon name="spa" /> Nguồn nguyên liệu ({used.size}/{items.length})</Link>}
-          {m.recipe && <Link className="chip" href={`/recipes/${m.recipe.slug}/label`}><Icon name="edit" /> In nhãn chai</Link>}
+          {m.recipe && <Link className="chip" href={`/recipes/${m.recipe.slug}/label?make=${m.id}`}><Icon name="edit" /> In nhãn chai</Link>}
         </div>
       </header>
       <Flash />
