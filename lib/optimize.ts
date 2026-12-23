@@ -74,61 +74,198 @@ const GUMS: Record<string, { body: number; feel: string; slimyAbove?: number }> 
 // ---------------------------------------------------------------------------
 // Khả năng thấm của hoạt chất
 // ---------------------------------------------------------------------------
-type Perm = { mw: number; logp: number; pka?: number; polymer?: boolean; label?: string }
+/** mw: khối lượng phân tử (Da), logp: hệ số phân bố octanol/nước, pka: của nhóm axit, ion: dạng ion ở pH da */
+type Perm = { mw: number; logp: number; pka?: number; polymer?: boolean; ion?: boolean; label?: string; family?: string }
 export const PERMEATION: Record<string, Perm> = {
+  // Axit tẩy da chết
+  ing_glycolic_acid: { mw: 76, logp: -1.11, pka: 3.83, family: 'AHA' },
+  ing_lactic_acid: { mw: 90, logp: -0.72, pka: 3.86, family: 'AHA' },
+  ing_malic_acid: { mw: 134, logp: -1.26, pka: 3.46, family: 'AHA' },
+  ing_mandelic_acid: { mw: 152, logp: 0.9, pka: 3.41, family: 'AHA' },
+  ing_citric_acid: { mw: 192, logp: -1.72, pka: 3.13, family: 'AHA' },
+  ing_salicylic_acid: { mw: 138, logp: 2.26, pka: 2.97, family: 'BHA' },
+  ing_gluconolactone: { mw: 178, logp: -2.0, family: 'PHA' },
+  ing_lactobionic_acid: { mw: 358, logp: -3.4, family: 'PHA' },
+  ing_azelaic_acid: { mw: 188, logp: 1.57, pka: 4.55 },
+  // Dưỡng ẩm, làm dịu
   ing_urea: { mw: 60, logp: -2.11 },
-  ing_lactic_acid: { mw: 90, logp: -0.72, pka: 3.86 },
-  ing_niacinamide: { mw: 122, logp: -0.37 },
-  ing_salicylic_acid: { mw: 138, logp: 2.26, pka: 2.97 },
+  ing_glycerin: { mw: 92, logp: -1.76 },
+  ing_ectoin: { mw: 142, logp: -3.3 },
+  ing_hydroxyectoine: { mw: 158, logp: -3.8 },
   ing_allantoin: { mw: 158, logp: -2.2 },
-  ing_ascorbic_acid: { mw: 176, logp: -1.85, pka: 4.1 },
-  ing_gluconolactone: { mw: 178, logp: -2.0 },
   ing_panthenol: { mw: 205, logp: -0.99 },
-  ing_adenosine: { mw: 267, logp: -1.05 },
+  ing_acetyl_glucosamine: { mw: 221, logp: -1.9 },
+  ing_hydrolyzed_hyaluronic_acid: { mw: 10000, logp: -4, polymer: true, label: 'oligo-HA' },
+  ing_sodium_hyaluronate: { mw: 500000, logp: -4, polymer: true },
+  ing_beta_glucan: { mw: 200000, logp: -4, polymer: true },
+  // Vitamin B3, C và dẫn xuất
+  ing_niacinamide: { mw: 122, logp: -0.37 },
+  ing_ascorbic_acid: { mw: 176, logp: -1.85, pka: 4.1, family: 'vitamin C' },
+  ing_ethyl_ascorbic_acid: { mw: 204, logp: -0.5, family: 'vitamin C' },
+  ing_magnesium_ascorbyl_phosphate: { mw: 289, logp: -2.5, ion: true, family: 'vitamin C' },
+  ing_sodium_ascorbyl_phosphate: { mw: 322, logp: -2.6, ion: true, family: 'vitamin C' },
+  ing_ascorbyl_glucoside: { mw: 338, logp: -3.2, family: 'vitamin C' },
+  ing_thd_ascorbate: { mw: 1129, logp: 14, family: 'vitamin C' },
+  // Làm sáng
+  ing_kojic_acid: { mw: 142, logp: -0.64 },
+  ing_tranexamic_acid: { mw: 157, logp: -2.2, ion: true },
   ing_alpha_arbutin: { mw: 272, logp: -1.35 },
   ing_arbutin: { mw: 272, logp: -1.35 },
-  ing_retinol: { mw: 286, logp: 5.68 },
+  // Retinoid và chất tương tự
+  ing_retinal: { mw: 284, logp: 6.3, family: 'retinoid' },
+  ing_retinol: { mw: 286, logp: 5.68, family: 'retinoid' },
+  ing_retinyl_palmitate: { mw: 525, logp: 13.6, family: 'retinoid' },
+  ing_bakuchiol: { mw: 256, logp: 6.6 },
+  // Chống oxy hoá
+  ing_ferulic_acid: { mw: 194, logp: 1.51, pka: 4.58 },
+  ing_resveratrol: { mw: 228, logp: 3.1 },
+  ing_green_tea: { mw: 458, logp: 1.2, label: 'EGCG' },
   ing_tocopherol: { mw: 431, logp: 10.7 },
-  ing_centella: { mw: 959, logp: -0.3, label: 'asiaticoside' },
-  ing_sodium_hyaluronate: { mw: 500000, logp: -4, polymer: true },
+  // Peptide và rau má
+  ing_caffeine: { mw: 194, logp: -0.07 },
+  ing_adenosine: { mw: 267, logp: -1.05 },
+  ing_zinc_pca: { mw: 256, logp: -1.0, ion: true },
+  ing_tripeptide_1: { mw: 340, logp: -2.2, label: 'GHK', family: 'peptide' },
+  ing_copper_tripeptide_1: { mw: 404, logp: -2.5, ion: true, label: 'GHK-Cu', family: 'peptide' },
+  ing_palmitoyl_tripeptide_1: { mw: 569, logp: 3.2, label: 'pal-GHK', family: 'peptide' },
+  ing_acetyl_hexapeptide_8: { mw: 889, logp: -4, label: 'argireline', family: 'peptide' },
+  ing_asiatic_acid: { mw: 489, logp: 5.4, family: 'rau má' },
+  ing_madecassic_acid: { mw: 505, logp: 4.6, family: 'rau má' },
+  ing_madecassoside: { mw: 975, logp: -0.4, family: 'rau má' },
+  ing_asiaticoside: { mw: 959, logp: -0.3, family: 'rau má' },
+  ing_centella: { mw: 959, logp: -0.3, label: 'asiaticoside', family: 'rau má' },
+  ing_glycyrrhetinic_acid: { mw: 471, logp: 6.3, family: 'cam thảo' },
+  ing_dipotassium_glycyrrhizate: { mw: 899, logp: -2, ion: true, family: 'cam thảo' },
+  // Lipid hàng rào
+  ing_ceramide_np: { mw: 538, logp: 9.4, family: 'ceramide' },
 }
-/** Chất tăng thấm trong nền */
-const ENHANCERS: Record<string, string> = {
-  ing_propanediol: 'propanediol', ing_butylene_glycol: 'butylene glycol', ing_ipm: 'isopropyl myristate', ing_urea: 'urea', ing_lecithin: 'lecithin',
+/** Chất tăng thấm trong nền: hệ số nhân ước lượng khi dùng đủ liều */
+const ENHANCERS: Record<string, { name: string; boost: number; min: number }> = {
+  ing_propanediol: { name: 'propanediol', boost: 1.4, min: 3 },
+  ing_butylene_glycol: { name: 'butylene glycol', boost: 1.3, min: 3 },
+  ing_pentylene_glycol: { name: 'pentylene glycol', boost: 1.3, min: 3 },
+  ing_ipm: { name: 'isopropyl myristate', boost: 1.5, min: 2 },
+  ing_urea: { name: 'urê', boost: 1.4, min: 3 },
+  ing_lecithin: { name: 'lecithin', boost: 1.4, min: 0.5 },
 }
 
+export type AbsTip = { text: string; sugg?: string }
 export type Absorption = {
-  id: string; name: string; pct: number; mw: number; logp: number; logKp: number | null
-  zone: 'window' | 'hydrophilic' | 'lipophilic' | 'large'
-  verdict: string; label?: string
+  id: string; name: string; pct: number; mw: number; logp: number; label?: string; family?: string
+  /** Potts–Guy: log hệ số thấm (cm/giờ) */
+  logKp: number | null
+  /** Ước lượng lượng vào da mỗi giờ trên 1 cm² (µg), đã nhân hệ số nền và điều kiện dùng */
+  flux: number | null
+  /** Thang 0–100 so sánh các hoạt chất với nhau, từ flux (log) */
+  index: number | null
+  zone: 'window' | 'hydrophilic' | 'lipophilic' | 'large_oil' | 'large' | 'surface'
+  level: Level
+  verdict: string
   /** Tỷ lệ dạng axit tự do (không ion hoá) ở pH công thức, với axit có pKa */
   freeAcid: number | null
+  tips: AbsTip[]
+}
+export type Modifier = { factor: number; reasons: string[] }
+export type AbsResult = {
+  actives: Absorption[]
+  vehicle: Modifier
+  skin: Modifier
+  enhancers: string[]
+  occlusive: boolean
+  /** Hoạt chất trong công thức chưa có số liệu phân tử để tính */
+  unknown: string[]
 }
 
-export function absorption(inp: OptInput): { actives: Absorption[]; enhancers: string[]; occlusive: boolean } {
-  const actives: Absorption[] = []
+/** Potts–Guy (1992): log kp = −2,7 + 0,71·logP − 0,0061·MW */
+const pottsGuy = (mw: number, logp: number) => -2.7 + 0.71 * logp - 0.0061 * mw
+/**
+ * Hiệu chỉnh giữ lại trong lớp sừng: chất rất ưa dầu (logP > 3) vào lớp sừng tốt nhưng khó
+ * rời khỏi đó để xuống lớp dưới, nên lượng thực sự đi qua thấp hơn nhiều so với Potts–Guy.
+ */
+const retention = (logp: number) => (logp > 3 ? Math.pow(10, -(logp - 3) * 0.5) : 1)
+
+const ZONE_TEXT: Record<Absorption['zone'], string> = {
+  window: 'Nằm trong khoảng thấm tốt (dưới 500 Da, logP 1–3): qua lớp sừng tốt nhất.',
+  hydrophilic: 'Ưa nước: qua lớp sừng chậm, nhưng vẫn có tác dụng ở nồng độ thường dùng; nền có chất tăng thấm giúp thêm.',
+  lipophilic: 'Rất ưa dầu: vào lớp sừng tốt nhưng đọng lại ở đó, xuống lớp dưới ít.',
+  large_oil: 'Trên 500 Da và ưa dầu: ở lại trong lớp sừng và màng dầu trên da, tác dụng chủ yếu tại chỗ (bổ sung lipid, làm mềm).',
+  large: 'Trên 500 Da và ưa nước: gần như không qua lớp sừng, tác dụng ở bề mặt.',
+  surface: 'Phân tử rất lớn: tạo màng giữ nước trên bề mặt, không đi qua lớp sừng.',
+}
+
+/**
+ * Khả năng đưa hoạt chất vào da: tính theo Potts–Guy, nhân nồng độ, tỷ lệ axit tự do ở pH công thức,
+ * hệ số nền (chất tăng thấm, lớp khoá ẩm, rửa trôi) và hệ số điều kiện dùng (khí hậu, tuổi, thói quen).
+ */
+export function absorption(inp: OptInput, skin: Modifier = { factor: 1, reasons: [] }): AbsResult {
   const ph = inp.ph ? (inp.ph[0] + inp.ph[1]) / 2 : null
+  const rinse = inp.product_type === 'rinse_off'
+  // Hệ số của nền công thức
+  const enhancers: string[] = []
+  let vFactor = 1
+  const vReasons: string[] = []
+  for (const it of inp.items) {
+    const e = ENHANCERS[it.id]
+    if (e && it.pct >= e.min) {
+      enhancers.push(`${e.name} ${fmt(it.pct)}%`)
+      vFactor *= e.boost
+    }
+  }
+  if (enhancers.length) vReasons.push(`chất tăng thấm trong nền: ${enhancers.join(', ')}`)
+  vFactor = Math.min(vFactor, 2.2)
+  const occlusive = inp.items.some((i) => (EMOLLIENTS[i.id]?.occl ?? 0) >= 5 && i.pct >= 3)
+  if (occlusive) { vFactor *= 1.3; vReasons.push('lớp khoá ẩm (bơ, sáp) giữ lớp sừng ngậm nước nên hoạt chất thấm tốt hơn') }
+  if (rinse) { vFactor *= 0.1; vReasons.push('sản phẩm rửa trôi: chỉ tiếp xúc 1–2 phút nên phần lớn hoạt chất bị rửa đi') }
+  const vehicle: Modifier = { factor: Math.round(vFactor * 100) / 100, reasons: vReasons }
+
+  const actives: Absorption[] = []
+  const unknown: string[] = []
+  const has = (id: string) => inp.items.some((i) => i.id === id && i.pct > 0)
   for (const it of inp.items) {
     const p = PERMEATION[it.id]
-    if (!p || it.pct <= 0) continue
+    if (!p) {
+      if (it.pct > 0 && hasFn(it, 'active', 'exfoliant', 'antioxidant') && !hasFn(it, 'preservative', 'uv_filter')) unknown.push(it.name)
+      continue
+    }
+    if (it.pct <= 0) continue
     const big = p.polymer || p.mw > 500
-    const zone: Absorption['zone'] = big ? 'large' : p.logp < 1 ? 'hydrophilic' : p.logp > 3 ? 'lipophilic' : 'window'
-    const verdict = {
-      large: p.polymer ? 'Phân tử rất lớn: tạo màng giữ nước trên bề mặt, không đi qua lớp sừng.' : 'Trên 500 Da: thấm rất ít, tác dụng chủ yếu ở bề mặt.',
-      hydrophilic: 'Ưa nước: qua lớp sừng chậm, nhưng vẫn có tác dụng ở nồng độ thường dùng; nền có chất tăng thấm giúp thêm.',
-      lipophilic: 'Rất ưa dầu: vào lớp sừng tốt nhưng dễ đọng lại đó; cần nền dầu hoặc nhũ tương.',
-      window: 'Nằm trong khoảng thấm tốt (dưới 500 Da, logP 1–3): qua da tốt nhất.',
-    }[zone]
+    const zone: Absorption['zone'] = p.polymer || p.mw > 5000 ? 'surface'
+      : big ? (p.logp > 3 ? 'large_oil' : 'large')
+      : p.logp < 1 ? 'hydrophilic' : p.logp > 3 ? 'lipophilic' : 'window'
     const freeAcid = p.pka != null && ph != null && inp.contains_water ? 1 / (1 + Math.pow(10, ph - p.pka)) : null
+    const logKp = p.polymer ? null : Math.round(pottsGuy(p.mw, p.logp) * 100) / 100
+    const flux = p.polymer || p.mw > 5000 ? null
+      : Math.pow(10, pottsGuy(p.mw, p.logp)) * retention(p.logp) * it.pct * 1e4 * (freeAcid ?? 1) * vehicle.factor * skin.factor
+    const index = flux == null ? null : Math.max(0, Math.min(100, Math.round(((Math.log10(Math.max(flux, 1e-6)) + 2) / 4) * 100)))
+    const level: Level = index == null ? 'info' : index >= 55 ? 'good' : index >= 30 ? 'info' : 'warning'
+
+    // Gợi ý riêng cho hoạt chất này
+    const tips: AbsTip[] = []
+    if (p.ion) tips.push({ text: 'Ở dạng muối, mang điện tích nên qua lớp sừng rất ít; chọn dạng không ion hoá nếu muốn tác dụng sâu hơn.' })
+    if (zone === 'hydrophilic' && !enhancers.length && !rinse) tips.push({ text: 'Nền chưa có chất tăng thấm: thêm propanediol 3–5% giúp hoạt chất ưa nước đi qua lớp sừng tốt hơn.', sugg: 'add-enhancer' })
+    if (zone === 'lipophilic' && inp.contains_water && sumBy(inp, (i) => i.phase_hint === 'oil') < 3)
+      tips.push({ text: 'Chất ưa dầu nhưng nền gần như không có pha dầu: dễ kết tinh, tách ra; thêm 3–5% dầu nhẹ để hoà tan.', sugg: 'add-oil-carrier' })
+    if ((zone === 'surface' || zone === 'large') && !p.polymer) tips.push({ text: 'Phân tử lớn, tác dụng ở bề mặt: hợp lý khi mục tiêu là làm dịu, giữ nước; đừng kỳ vọng tác dụng sâu.' })
+    if (p.polymer && it.id === 'ing_sodium_hyaluronate') tips.push({ text: 'Thêm axit hyaluronic thuỷ phân (phân tử nhỏ) để vừa giữ nước bề mặt vừa ngấm được lớp sừng.', sugg: 'ha-mix' })
+    if (freeAcid != null && freeAcid < 0.4 && p.pka != null)
+      tips.push({ text: `Chỉ ${fmt(Math.round(freeAcid * 1000) / 10)}% ở dạng axit tự do. Hạ pH về khoảng ${fmt(p.pka)} thì một nửa ở dạng thấm được, nhưng cũng rát hơn.`, sugg: 'lower-ph' })
+    if (freeAcid != null && freeAcid > 0.9) tips.push({ text: 'Gần như toàn bộ ở dạng axit tự do: hiệu quả cao nhưng dễ rát, nên bắt đầu ở nồng độ thấp.' })
+    if (rinse) tips.push({ text: 'Dạng rửa trôi: muốn hoạt chất có tác dụng thì tăng thời gian massage hoặc chuyển sang dạng lưu trên da.' })
+    if (it.id === 'ing_ascorbic_acid' && !has('ing_ferulic_acid') && !has('ing_tocopherol'))
+      tips.push({ text: 'Vitamin C dạng axit nhanh oxy hoá: thêm ferulic 0,5% và vitamin E 0,5% để giữ hoạt tính lâu hơn.', sugg: 'vitc-stable' })
+    if (p.family === 'retinoid' && !has('ing_tocopherol'))
+      tips.push({ text: 'Retinoid dễ hỏng vì oxy và ánh sáng: thêm vitamin E 0,5%, đóng chai tối, dùng trong 3 tháng.', sugg: 'antiox' })
+    if (it.typical_max != null && it.pct > 0 && it.pct < (it.typical_min ?? 0))
+      tips.push({ text: `Đang dùng ${fmt(it.pct)}%, thấp hơn mức thường dùng ${fmt(it.typical_min!)}–${fmt(it.typical_max)}%: dù thấm tốt cũng khó đủ tác dụng.` })
+
     actives.push({
-      id: it.id, name: it.name, pct: it.pct, mw: p.mw, logp: p.logp, label: p.label,
-      logKp: p.polymer ? null : Math.round((-2.7 + 0.71 * p.logp - 0.0061 * p.mw) * 100) / 100,
-      zone, verdict, freeAcid,
+      id: it.id, name: it.name, pct: it.pct, mw: p.mw, logp: p.logp, label: p.label, family: p.family,
+      logKp, flux: flux == null ? null : Math.round(flux * 1000) / 1000, index, zone, level,
+      verdict: ZONE_TEXT[zone], freeAcid, tips,
     })
   }
-  const enhancers = inp.items.filter((i) => ENHANCERS[i.id] && i.pct >= 1).map((i) => ENHANCERS[i.id])
-  const occlusive = inp.items.some((i) => (EMOLLIENTS[i.id]?.occl ?? 0) >= 5 && i.pct >= 3)
-  return { actives, enhancers, occlusive }
+  actives.sort((a, b) => (b.index ?? -1) - (a.index ?? -1))
+  return { actives, vehicle, skin, enhancers, occlusive, unknown: [...new Set(unknown)] }
 }
 
 // ---------------------------------------------------------------------------
@@ -225,9 +362,9 @@ export function sensory(inp: OptInput): Sensory {
 export type Level = 'good' | 'warning' | 'serious' | 'info'
 export type Check = { id: string; role: string; level: Level; text: string; fix?: string }
 
-const fmt = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 2 })
-const sumBy = (inp: OptInput, f: (i: OptItem) => boolean) => inp.items.filter(f).reduce((s, i) => s + i.pct, 0)
-const hasFn = (i: OptItem, ...fs: string[]) => fs.some((f) => i.functions.includes(f))
+export const fmt = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 2 })
+export const sumBy = (inp: OptInput, f: (i: OptItem) => boolean) => inp.items.filter(f).reduce((s, i) => s + i.pct, 0)
+export const hasFn = (i: OptItem, ...fs: string[]) => fs.some((f) => i.functions.includes(f))
 
 export const ROLE_ORDER = ['Bảo quản', 'pH', 'Nhũ hoá', 'Ổn định nhũ tương', 'Chống oxy hoá', 'Tạo phức kim loại', 'Giữ ẩm', 'Liều dùng']
 const roleRank = (r: string) => (ROLE_ORDER.indexOf(r) + ROLE_ORDER.length + 1) % (ROLE_ORDER.length + 1)
@@ -288,91 +425,3 @@ export function checks(inp: OptInput): Check[] {
   return out.sort((a, b) => roleRank(a.role) - roleRank(b.role))
 }
 
-// ---------------------------------------------------------------------------
-// Gợi ý cải tiến: mỗi gợi ý là một công thức sửa sẵn
-// ---------------------------------------------------------------------------
-export type Suggestion = { id: string; title: string; why: string; items: { id: string; pct: number }[]; changes: string[]; before: Sensory; after: Sensory }
-
-type Catalog = Map<string, Omit<OptItem, 'pct'>>
-const round2 = (x: number) => Math.round(x * 100) / 100
-
-/** Áp thay đổi, bù phần chênh vào nước (vừa đủ) nếu có */
-function apply(inp: OptInput, cat: Catalog, edits: Record<string, number>): OptInput {
-  const m = new Map(inp.items.map((i) => [i.id, { ...i }]))
-  let delta = 0
-  for (const [id, pct] of Object.entries(edits)) {
-    const cur = m.get(id)
-    delta += pct - (cur?.pct ?? 0)
-    if (pct <= 0) m.delete(id)
-    else if (cur) cur.pct = round2(pct)
-    else { const c = cat.get(id); if (c) m.set(id, { ...c, pct: round2(pct) }) }
-  }
-  const aqua = m.get('ing_aqua')
-  if (aqua && delta !== 0) aqua.pct = round2(Math.max(0, aqua.pct - delta))
-  return { ...inp, items: [...m.values()] }
-}
-
-export function suggestions(inp: OptInput, goal: Goal, cat: Catalog): Suggestion[] {
-  const before = sensory(inp)
-  const t = TARGET[goal]
-  const out: Suggestion[] = []
-  const pct = (id: string) => inp.items.find((i) => i.id === id)?.pct ?? 0
-  const name = (id: string) => inp.items.find((i) => i.id === id)?.name ?? cat.get(id)?.name ?? id
-  const add = (id: string, title: string, why: string, edits: Record<string, number>, changes: string[]) => {
-    const next = apply(inp, cat, edits)
-    out.push({ id, title, why, items: next.items.map((i) => ({ id: i.id, pct: i.pct })), changes, before, after: sensory(next) })
-  }
-
-  // Quá nhờn so với mục tiêu: thay một nửa dầu nặng nhất bằng este nhẹ
-  const heavy = inp.items.filter((i) => (EMOLLIENTS[i.id]?.greasy ?? 0) >= 3 && i.id !== 'ing_tocopherol' && !(EMOLLIENTS[i.id]?.body ?? 0)).sort((a, b) => b.pct - a.pct)[0]
-  if (t.greasy && before.greasy > t.greasy[1] && heavy) {
-    const light = inp.contains_water ? 'ing_coco_caprylate' : 'ing_squalane'
-    const move = round2(heavy.pct / 2)
-    add('less-greasy', 'Giảm nhờn', `Độ nhờn ${fmt(before.greasy)}/10, cao hơn mục tiêu (tối đa ${t.greasy[1]}).`,
-      { [heavy.id]: heavy.pct - move, [light]: pct(light) + move },
-      [`${heavy.name} ${fmt(heavy.pct)}% → ${fmt(heavy.pct - move)}%`, `${name(light)} +${fmt(move)}%`])
-  }
-  // Dính: giảm glycerin và thêm betaine
-  if (t.tack && before.tack > t.tack[1] && pct('ing_glycerin') > 3) {
-    const g = pct('ing_glycerin')
-    add('less-tacky', 'Giảm dính', `Độ dính ${fmt(before.tack)}/10, chủ yếu do glycerin ${fmt(g)}%.`,
-      { ing_glycerin: 3, ing_betaine: pct('ing_betaine') + 2 },
-      [`Glycerin ${fmt(g)}% → 3%`, `${name('ing_betaine')} +2% (giữ ẩm, không dính)`])
-  } else if (t.tack && before.tack > t.tack[1] && inp.items.some((i) => GUMS[i.id]?.slimyAbove && i.pct > GUMS[i.id].slimyAbove!)) {
-    const x = inp.items.find((i) => GUMS[i.id]?.slimyAbove && i.pct > GUMS[i.id].slimyAbove!)!
-    add('less-slimy', 'Bớt nhớt', `${x.name} ${fmt(x.pct)}% cho cảm giác nhớt, kéo sợi.`,
-      { [x.id]: 0.3, ing_sclerotium: pct('ing_sclerotium') + 0.5 },
-      [`${x.name} ${fmt(x.pct)}% → 0,3%`, `${name('ing_sclerotium')} +0,5% (gel mượt)`])
-  }
-  // Muốn giàu dưỡng hơn
-  if (goal === 'rich' && t.occlusion && before.occlusion < t.occlusion[0]) {
-    if (inp.contains_water && inp.items.some((i) => hasFn(i, 'emulsifier'))) {
-      add('richer', 'Khoá ẩm tốt hơn', `Khoá ẩm ${fmt(before.occlusion)}/10, thấp so với mục tiêu giàu dưỡng.`,
-        { ing_shea: pct('ing_shea') + 3, ing_squalane: pct('ing_squalane') + 2 },
-        ['Bơ shea +3%', 'Squalane +2%', 'Nhớ tăng chất nhũ hoá nếu tổng dầu vượt 20%'])
-    } else if (!inp.contains_water) {
-      add('richer', 'Khoá ẩm tốt hơn', `Khoá ẩm ${fmt(before.occlusion)}/10.`, { ing_shea: pct('ing_shea') + 5 }, ['Bơ shea +5%'])
-    }
-  }
-  // Khô ráo chậm khi mục tiêu nhẹ
-  if (goal === 'light' && t.dryfast && before.dryfast < t.dryfast[0] && inp.contains_water && !inp.items.some((i) => i.id === 'ing_dimethicone')) {
-    add('dry-faster', 'Khô ráo nhanh hơn', `Khô ráo ${fmt(before.dryfast)}/10, chậm so với mục tiêu nhẹ.`,
-      { ing_dimethicone: 1.5 }, ['Dimethicone +1,5% (màng mượt, giảm bóng và dính)'])
-  }
-  // Sửa lỗi chức năng có liều cụ thể
-  const cs = checks(inp)
-  if (cs.some((c) => c.id === 'antioxidant' && c.level !== 'good')) add('antiox', 'Chống ôi dầu', 'Dầu giàu axit béo không no cần chất chống oxy hoá.', { ing_tocopherol: 0.3 }, ['Tocopherol +0,3%'])
-  if (cs.some((c) => c.id === 'chelator')) add('chelator', 'Bảo quản bền hơn', 'Chất tạo phức giúp hệ bảo quản hiệu quả với nước có ion kim loại.', { ing_sodium_phytate: 0.1 }, ['Sodium phytate +0,1%'])
-  const em = cs.find((c) => c.id === 'emulsifier' && c.level !== 'good')
-  if (em) {
-    const oil = sumBy(inp, (i) => i.phase_hint === 'oil' && !hasFn(i, 'emulsifier', 'active'))
-    const e = inp.items.find((i) => hasFn(i, 'emulsifier'))
-    const need = Math.max(2, round2(oil * 0.22))
-    const id = e?.id ?? 'ing_olivate_blend'
-    add('emulsifier', 'Nhũ tương ổn định', em.text, { [id]: need }, [`${name(id)} → ${fmt(need)}%`])
-  }
-  return out
-}
-
-/** Chuỗi f= cho /lab */
-export const labParam = (items: { id: string; pct: number }[]) => items.filter((i) => i.pct > 0).map((i) => `${i.id.replace(/^ing_/, '')}:${round2(i.pct)}`).join(',')
