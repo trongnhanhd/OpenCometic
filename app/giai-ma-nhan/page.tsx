@@ -57,6 +57,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
 
   // Điền sẵn từ một công thức (?recipe=slug): dùng tỷ lệ thật và lời quảng cáo của công thức
   if (!text && sp.recipe) {
+    if (!user) redirect(`/login?next=${encodeURIComponent(`/giai-ma-nhan?recipe=${encodeURIComponent(sp.recipe)}`)}`)
     const { data: r } = await supabase
       .from('recipes')
       .select('slug, title_vi, product_type, label_claim_vi, target_regions, recipe_items(percentage, ingredients(inci_name))')

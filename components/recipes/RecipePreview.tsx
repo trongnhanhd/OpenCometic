@@ -4,14 +4,14 @@ import ShareButtons from '@/components/ShareButtons'
 import Warnings from '@/components/Warnings'
 import { autoRole } from '@/lib/ingredients'
 import { CATEGORY, DIFFICULTY, PRODUCT_TYPE, SKIN, label } from '@/lib/labels'
-import type { FullRecipe } from '@/lib/recipes'
+import type { RecipePreviewData } from '@/lib/recipes'
 import { SITE_URL } from '@/lib/supabase/env'
 
 /**
  * Bản giới thiệu công thức cho khách chưa đăng nhập và máy tìm kiếm.
  * Không đưa tỷ lệ, khối lượng hay các bước làm vào trang: chỉ nói có bao nhiêu bước.
  */
-export default function RecipePreview({ r }: { r: FullRecipe }) {
+export default function RecipePreview({ r }: { r: RecipePreviewData }) {
   const loginHref = `/login?next=${encodeURIComponent(`/recipes/${r.slug}`)}`
   const premium = r.visibility === 'premium'
   const items = [...new Map(r.phases.flatMap((p) => p.items).map((i) => [i.ingredient.id, i])).values()]

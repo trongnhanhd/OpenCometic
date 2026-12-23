@@ -94,11 +94,26 @@ export type FullRecipe = Recipe & {
   successor: RelatedRecipe | null
 }
 
+/** Phần công thức khách đọc được: không có tỷ lệ, ghi chú từng dòng, nhiệt độ pha và lời các bước (CSDL cũng không cho khách đọc) */
+export type RecipePreviewData = Omit<FullRecipe, 'phases' | 'steps'> & {
+  phases: (Omit<Phase, 'temp_min' | 'temp_max'> & Partial<Pick<Phase, 'temp_min' | 'temp_max'>> & { items: (Omit<RecipeItem, 'percentage' | 'note'> & { percentage?: number })[] })[]
+  steps: { step_no: number; text_vi?: string; text_en?: string | null }[]
+}
+
 const RECIPE_SELECT = `*,
   recipe_phases(code, name_vi, temp_min, temp_max, position),
   recipe_items(id, phase_code, position, percentage, is_qs, is_optional, note,
     ingredient:ingredients(id, name_vi, name_en, inci_name, functions, allergens, phase_hint)),
   recipe_steps(step_no, text_vi, text_en),
+  recipe_equipment(equipment(id, name_vi, note)),
+  recipe_tags(tags(id, label_vi)),
+  author:profiles!recipes_author_id_fkey(display_name)`
+
+const PREVIEW_SELECT = `*,
+  recipe_phases(code, name_vi, position),
+  recipe_items(id, phase_code, position, is_qs, is_optional,
+    ingredient:ingredients(id, name_vi, name_en, inci_name, functions, allergens, phase_hint)),
+  recipe_steps(step_no),
   recipe_equipment(equipment(id, name_vi, note)),
   recipe_tags(tags(id, label_vi)),
   author:profiles!recipes_author_id_fkey(display_name)`
@@ -173,12 +188,21 @@ function shapeRecipe(r: any, allWarnings: Warning[], related: Map<string, Relate
   }
 }
 
-export async function loadRecipe(supabase: SupabaseClient, slug: string): Promise<FullRecipe | null> {
-  const { data, error } = await supabase.from('recipes').select(RECIPE_SELECT).eq('slug', slug).maybeSingle()
+async function loadWith(supabase: SupabaseClient, slug: string, select: string): Promise<FullRecipe | null> {
+  const { data, error } = await supabase.from('recipes').select(select).eq('slug', slug).maybeSingle<any>()
   if (error) throw new Error(error.message)
   if (!data) return null
   const [warnings, related] = await Promise.all([loadWarnings(supabase, [data]), loadRelated(supabase, [data])])
   return shapeRecipe(data, warnings, related)
+}
+
+/** Công thức đầy đủ, chỉ dùng cho người đã đăng nhập: khách không có quyền đọc tỷ lệ và các bước */
+export const loadRecipe = (supabase: SupabaseClient, slug: string): Promise<FullRecipe | null> => loadWith(supabase, slug, RECIPE_SELECT)
+
+/** Bản xem trước cho khách và máy tìm kiếm */
+export async function loadRecipePreview(supabase: SupabaseClient, slug: string): Promise<RecipePreviewData | null> {
+  const r = await loadWith(supabase, slug, PREVIEW_SELECT)
+  return r && { ...r, phases: r.phases.map((p) => ({ ...p, items: p.items.map(({ percentage: _pct, ...i }) => i) })) }
 }
 
 export const grams = (pct: number, batch: number) => Math.round(pct * batch) / 100

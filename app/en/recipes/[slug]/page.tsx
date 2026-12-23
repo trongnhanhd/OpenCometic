@@ -4,22 +4,19 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Icon from '@/components/Icon'
 import { createPublicClient, getViewer } from '@/lib/supabase/server'
-import { loadRecipe } from '@/lib/recipes'
+import { loadRecipe, loadRecipePreview, type RecipePreviewData } from '@/lib/recipes'
 import { CATEGORY_EN, DIFFICULTY_EN, FUNCTION_EN, LICENSE_URL_EN, PRODUCT_TYPE_EN, SEVERITY_EN, SKIN_EN, en, num } from '@/lib/en'
 
 export const dynamic = 'force-dynamic'
 
 type Params = { slug: string }
 
-// Chỉ công thức mở đang xuất bản (đọc bằng quyền khách): premium và độc quyền không có bản tiếng Anh
-async function load(slug: string) {
-  const r = await loadRecipe(createPublicClient(), slug)
-  return r && r.status === 'published' && r.visibility === 'public' ? r : null
-}
+// Chỉ công thức mở đang xuất bản: premium và độc quyền không có bản tiếng Anh
+const open = (r: RecipePreviewData | null) => (r && r.status === 'published' && r.visibility === 'public' ? r : null)
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params
-  const r = await load(slug)
+  const r = open(await loadRecipePreview(createPublicClient(), slug))
   if (!r) return { title: 'Not found', robots: { index: false } }
   const title = r.title_en ?? r.title_vi
   const description = r.description_en ?? `${en(CATEGORY_EN, r.category)} formula with ${r.phases.reduce((n, p) => n + p.items.length, 0)} ingredients, INCI names and safety notes. CC BY-SA 4.0.`
@@ -33,11 +30,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 export default async function EnglishRecipePage({ params }: { params: Promise<Params> }) {
   const { slug } = await params
-  const r = await load(slug)
-  if (!r) notFound()
   // Khách và máy tìm kiếm chỉ xem bản giới thiệu, không có tỷ lệ và cách làm
-  const { user } = await getViewer()
+  const { supabase, user } = await getViewer()
   const full = !!user
+  const r = open(full ? await loadRecipe(supabase, slug) : await loadRecipePreview(supabase, slug))
+  if (!r) notFound()
   const total = r.phases.reduce((s, p) => s + p.items.reduce((t, i) => t + (i.is_qs ? 0 : Number(i.percentage)), 0), 0)
   const warnings = r.warnings.filter((w) => w.status === 'approved')
   const stepsEn = r.steps.filter((st) => st.text_en)
@@ -161,7 +158,7 @@ export default async function EnglishRecipePage({ params }: { params: Promise<Pa
   )
 }
 
-type FullPhase = NonNullable<Awaited<ReturnType<typeof load>>>['phases'][number]
+type FullPhase = RecipePreviewData['phases'][number]
 
 function PhaseBlock({ p, batch, full }: { p: FullPhase; batch: number; full: boolean }) {
   const t = p.temp_min != null || p.temp_max != null ? (p.temp_min != null && p.temp_max != null ? `${p.temp_min}–${p.temp_max}` : p.temp_min ?? p.temp_max) : null
