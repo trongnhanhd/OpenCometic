@@ -5,6 +5,8 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
 import { AGE_GROUP, CLIMATE_ZONE, CONCERN, PREFERENCE, SUN_EXPOSURE } from '@/lib/labels'
+import { SLOT, SYMPTOM } from '@/lib/routine'
+import { ACTIVES } from '@/lib/skin-research'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
 const one = (f: FormData, k: string, allowed: Record<string, string>) => {
@@ -63,4 +65,90 @@ export async function deleteSkinProfile(form: FormData) {
   const supabase = await createClient()
   const { error } = await supabase.from('skin_profiles').delete().eq('id', str(form, 'id'))
   await done(error, 'Đã xoá hồ sơ da.')
+}
+
+// --- Lịch dùng hoạt chất ---
+
+const today = () => new Date().toISOString().slice(0, 10)
+const dateOf = (form: FormData, k: string) => {
+  const v = str(form, k)
+  return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : today()
+}
+const num = (form: FormData, k: string) => {
+  const v = Number(str(form, k).replace(',', '.'))
+  return Number.isFinite(v) && v > 0 && v <= 100 ? v : null
+}
+
+export async function addRoutineItem(form: FormData) {
+  const supabase = await createClient()
+  const profile_id = str(form, 'profile_id')
+  const ingredient_id = str(form, 'ingredient_id') || null
+  const label = (str(form, 'label') || (ingredient_id ? ACTIVES[ingredient_id]?.name ?? '' : '')).slice(0, 80)
+  if (!label) return done({ message: 'Hãy ghi tên hoạt chất hoặc sản phẩm.' }, '', `#lich-${profile_id}`)
+  const slotRaw = str(form, 'slot')
+  const times = Math.min(14, Math.max(1, Number(str(form, 'times_per_week')) || 7))
+  const { error } = await supabase.from('skin_routine_items').insert({
+    profile_id,
+    ingredient_id,
+    label,
+    pct: num(form, 'pct'),
+    slot: slotRaw in SLOT ? slotRaw : 'evening',
+    times_per_week: times,
+    started_on: dateOf(form, 'started_on'),
+    note: str(form, 'note') || null,
+  })
+  await done(error, 'Đã thêm vào lịch dùng.', `#lich-${profile_id}`)
+}
+
+export async function stopRoutineItem(form: FormData) {
+  const supabase = await createClient()
+  const profile_id = str(form, 'profile_id')
+  const { error } = await supabase.from('skin_routine_items').update({ stopped_on: today() }).eq('id', str(form, 'id'))
+  await done(error, 'Đã đánh dấu dừng dùng hôm nay.', `#lich-${profile_id}`)
+}
+
+export async function resumeRoutineItem(form: FormData) {
+  const supabase = await createClient()
+  const profile_id = str(form, 'profile_id')
+  const { error } = await supabase
+    .from('skin_routine_items')
+    .update({ stopped_on: null, started_on: today() })
+    .eq('id', str(form, 'id'))
+  await done(error, 'Đã dùng lại từ hôm nay.', `#lich-${profile_id}`)
+}
+
+export async function deleteRoutineItem(form: FormData) {
+  const supabase = await createClient()
+  const profile_id = str(form, 'profile_id')
+  const { error } = await supabase.from('skin_routine_items').delete().eq('id', str(form, 'id'))
+  await done(error, 'Đã xoá khỏi lịch.', `#lich-${profile_id}`)
+}
+
+// --- Nhật ký theo dõi ---
+
+export async function logCheckIn(form: FormData) {
+  const supabase = await createClient()
+  const profile_id = str(form, 'profile_id')
+  const logged_on = dateOf(form, 'logged_on')
+  const rating = Math.min(5, Math.max(1, Number(str(form, 'rating')) || 3))
+  const symptoms = pick(form, 'symptoms', SYMPTOM)
+  const note = str(form, 'note') || null
+  const { error } = await supabase.from('skin_check_ins').insert({ profile_id, logged_on, rating, symptoms, note })
+  // Mỗi ngày một dòng: ghi lại cùng ngày thì cập nhật dòng cũ
+  if (error?.code === '23505') {
+    const { error: e2 } = await supabase
+      .from('skin_check_ins')
+      .update({ rating, symptoms, note })
+      .eq('profile_id', profile_id)
+      .eq('logged_on', logged_on)
+    return done(e2, 'Đã cập nhật nhật ký hôm đó.', `#nhat-ky-${profile_id}`)
+  }
+  await done(error, 'Đã ghi nhật ký da.', `#nhat-ky-${profile_id}`)
+}
+
+export async function deleteCheckIn(form: FormData) {
+  const supabase = await createClient()
+  const profile_id = str(form, 'profile_id')
+  const { error } = await supabase.from('skin_check_ins').delete().eq('id', str(form, 'id'))
+  await done(error, 'Đã xoá dòng nhật ký.', `#nhat-ky-${profile_id}`)
 }

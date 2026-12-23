@@ -5,6 +5,12 @@ import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import SkinProfileFields, { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
 import SkinPlan from '@/components/SkinPlan'
+import SkinTexture from '@/components/skin/SkinTexture'
+import SkinRoutine from '@/components/skin/SkinRoutine'
+import { loadApproved } from '@/lib/approved-ingredients'
+import { buildSkeleton } from '@/lib/skin-research'
+import type { Catalog } from '@/lib/skin-optimize'
+import type { CheckIn, RoutineItem } from '@/lib/routine'
 import { AGE_GROUP, CLIMATE_ZONE, CONCERN, PREFERENCE, SENSITIVITY, SKIN_TYPE, SUN_EXPOSURE, label } from '@/lib/labels'
 import { verdictClass } from '@/lib/skin'
 import { createSkinProfile, deleteSkinProfile, setDefaultSkinProfile, updateSkinProfile } from './actions'
@@ -31,10 +37,27 @@ function Notes({ p }: { p?: SkinProfile }) {
 export default async function SkinProfiles() {
   const { supabase, user, isPremium } = await getViewer()
   if (!user) redirect('/login?next=/my/skin')
-  const [{ data }, { data: lim }] = await Promise.all([
+  const [{ data }, { data: lim }, { data: routine }, { data: logs }] = await Promise.all([
     supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('created_at'),
     supabase.rpc('skin_profile_limit'),
+    supabase
+      .from('skin_routine_items')
+      .select('id, profile_id, ingredient_id, label, pct, slot, times_per_week, started_on, stopped_on, note')
+      .order('started_on'),
+    supabase
+      .from('skin_check_ins')
+      .select('id, profile_id, logged_on, rating, symptoms, note')
+      .order('logged_on', { ascending: false })
+      .limit(400),
   ])
+  const today = new Date().toISOString().slice(0, 10)
+  const byProfile = <T extends { profile_id: string }>(rows: T[] | null) => {
+    const m = new Map<string, T[]>()
+    for (const r of rows ?? []) m.set(r.profile_id, [...(m.get(r.profile_id) ?? []), r])
+    return m
+  }
+  const routineOf = byProfile((routine ?? []) as RoutineItem[])
+  const logsOf = byProfile((logs ?? []) as CheckIn[])
   const list = (data ?? []) as SkinProfile[]
   type Suggest = { recipe_id: string; slug: string; title_vi: string; visibility: string; score: number; verdict: string; matched: string[] }
   const suggestions = new Map(
@@ -45,6 +68,12 @@ export default async function SkinProfiles() {
       }),
     ),
   )
+  const { data: ings } = await loadApproved()
+  const cat: Catalog = new Map((ings ?? []).map((i) => [i.id, {
+    id: i.id, name: i.name_vi, functions: i.functions ?? [], phase_hint: i.phase_hint,
+    typical_min: i.typical_use_min == null ? null : Number(i.typical_use_min),
+    typical_max: i.typical_use_max == null ? null : Number(i.typical_use_max),
+  }]))
   const limit = (lim as number | null) ?? (isPremium ? 10 : 1)
   const canAdd = list.length < limit
 
@@ -108,6 +137,18 @@ export default async function SkinProfiles() {
           <div className="skin-block skin-plan-box">
             <SkinPlan p={p} profileId={p.id} />
             <p className="small"><Link href={`/skin-match?hs=${p.id}`}>Xem nguyên liệu hợp với hồ sơ này</Link> · <Link href={`/lab?hs=${p.id}`}>Pha thử theo hồ sơ này</Link></p>
+          </div>
+          <div className="skin-block">
+            <SkinTexture p={p} sk={buildSkeleton(p)} cat={cat} profileId={p.id} />
+          </div>
+          <div className="skin-block">
+            <SkinRoutine
+              p={p}
+              profileId={p.id}
+              items={routineOf.get(p.id) ?? []}
+              checkIns={logsOf.get(p.id) ?? []}
+              today={today}
+            />
           </div>
           <dl className="kv skin-kv">
             <dt>Ưu tiên</dt><dd>{p.preferences.length ? p.preferences.map((c) => label(PREFERENCE, c)).join(', ') : 'Không'}</dd>
