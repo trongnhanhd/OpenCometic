@@ -2825,4 +2825,4 @@ form.editor label.water-check { margin: 0 0 1rem; }
   .shop-lines > li > .buy-name { flex-basis: 60%; }
   .shop-lines > li > .buy-acts { width: 100%; justify-content: flex-end; }
 }
-.seg-bar span > .icon { display: inline-block; padding: 0; color: inherit; font-size: 1.25em; font-weight: normal; }
+.seg-bar span > .icon { transition: none; display: inline-block; padding: 0; color: inherit; font-size: 1.25em; font-weight: normal; }
