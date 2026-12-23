@@ -16,7 +16,7 @@ const FUNCTION_ICON: Record<string, IconName> = {
 export const functionIcon = (f: string | null | undefined): IconName => FUNCTION_ICON[f ?? ''] ?? 'science'
 
 const FORUM_ICON: Record<string, IconName> = {
-  discussion: 'forum', question: 'help', recipe: 'science', active: 'bolt', product: 'inventory_2', law: 'gavel', news: 'newspaper',
+  discussion: 'forum', question: 'help', recipe: 'science', active: 'bolt', product: 'inventory_2', review: 'star', law: 'gavel', news: 'newspaper',
 }
 export const forumIcon = (c: string): IconName => FORUM_ICON[c] ?? 'forum'
 

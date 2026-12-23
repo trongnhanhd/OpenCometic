@@ -13,7 +13,7 @@ export default async function EditPostPage({ params }: { params: Promise<{ id: s
   if (!/^\d+$/.test(id)) notFound()
   const { supabase, user } = await getViewer()
   if (!user) redirect(`/login?next=/community/${id}/edit`)
-  const { data: p } = await supabase.from('forum_posts').select('id, author_id, title, body, source_url').eq('id', Number(id)).maybeSingle()
+  const { data: p } = await supabase.from('forum_posts').select('id, author_id, category, title, body, source_url, rating, subject_kind, subject_name, seo_description').eq('id', Number(id)).maybeSingle()
   if (!p || p.author_id !== user.id) notFound()
   return (
     <div className="narrow-page">
