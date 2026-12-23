@@ -3,7 +3,7 @@ import Term from '@/components/Term'
 import { IngredientField } from '@/components/IngredientPick'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { OFFER_KIND, fmtAmount, loadProvinces, myArea, offerPrice } from '@/lib/sharing'
+import { OFFER_KIND, fmtAmount, myArea, offerPrice } from '@/lib/sharing'
 import { gbDay, gbPerG } from '@/lib/groupbuys'
 import { formatVnd } from '@/lib/labels'
 import { LISTING_SELECT, PRICE_STAT_SELECT, fmtDay, fmtGram, goHref, isStale, listingVndPerG, loadActivePartners, per100g, type Listing, type PriceStat } from '@/lib/suppliers'
@@ -19,11 +19,10 @@ import ReportButton from '@/components/ReportButton'
 import HelpfulButton from '@/components/HelpfulButton'
 import { loadHelpful } from '@/lib/helpful'
 import Warnings from '@/components/Warnings'
-import type { Warning } from '@/lib/recipes'
 import { fmtTime, forumLabel } from '@/lib/forum'
 import {
   ING_ORIGIN, ING_PHASE, PRODUCT_SCOPE, REVIEW_CRITERIA, avg, doseRange, isBanned, fnLabel, stars,
-  type IngredientReview, type LibraryIngredient, type ReviewStats,
+  type IngredientReview, type ReviewStats,
 } from '@/lib/ingredients'
 import { deleteReview, moderateReview, saveReview } from '../actions'
 import { togglePantryItem } from '@/app/my/pantry/actions'
@@ -31,6 +30,7 @@ import { deleteSubstitute, moderateSubstituteAction, suggestSubstitute } from '.
 import ShareButtons from '@/components/ShareButtons'
 import { SITE_URL } from '@/lib/supabase/env'
 import { SUBSTITUTE_SELECT, otherSide, type Substitute } from '@/lib/substitutes'
+import { hasActivity, loadIngredientCore, loadIngredientLists } from '@/lib/ingredient-load'
 import { loadLabData } from '@/lib/lab-load'
 import { skinScores } from '@/lib/lab'
 import { TIER, matchOne, scorePct } from '@/lib/ingredient-match'
@@ -47,8 +47,8 @@ type Params = { id: string }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { id } = await params
-  const { supabase } = await getViewer()
-  const { data } = await supabase.from('ingredients').select('name_vi, inci_name, notes, status').eq('id', id).maybeSingle()
+  const { supabase, user } = await getViewer()
+  const data = (await loadIngredientCore(supabase, id, !!user))?.ing
   if (!data) return { title: 'Không tìm thấy' }
   return {
     title: `${data.name_vi} (${data.inci_name})`,
@@ -58,17 +58,6 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   }
 }
 
-type Limit = {
-  id: string
-  jurisdiction: string
-  ref: string | null
-  product_type: string
-  max_pct: number
-  basis: string
-  conditions: string | null
-  note: string | null
-  source: { title: string; url: string | null } | null
-}
 type Guide = {
   role_vi: string
   ph_min: number | null
@@ -81,7 +70,6 @@ type Guide = {
   notes_vi: string | null
 }
 type Range = { id: string; effect_vi: string; min_pct: number; max_pct: number; note_vi: string | null }
-type UsedIn = { recipe: { slug: string; title_vi: string; status: string; visibility: string } | null }
 type Post = { id: number; category: string; title: string; reply_count: number; created_at: string }
 
 const num = (n: number) => Number(n).toLocaleString('vi-VN', { maximumFractionDigits: 3 })
@@ -93,39 +81,33 @@ export default async function IngredientPage({ params, searchParams }: { params:
   const nextTray = trayString(toggleTray(tray, id))
   const trayHref = `/ingredients${nextTray ? `?tray=${encodeURIComponent(nextTray)}` : ''}#khay`
   const { supabase, user, profile, isStaff, isPremium } = await getViewer()
-  const { data: ingData } = await supabase
-    .from('ingredients')
-    .select('id, name_vi, name_en, inci_name, is_blend, inci_components, functions, phase_hint, typical_use_min, typical_use_max, allergens, notes, origin, is_vegan, status, source_ids')
-    .eq('id', id)
-    .maybeSingle()
-  const ing = ingData as LibraryIngredient | null
-  if (!ing || (ing.status !== 'approved' && !isStaff)) notFound()
+  const core = await loadIngredientCore(supabase, id, !!user)
+  const ing = core?.ing
+  if (!core || !ing || (ing.status !== 'approved' && !isStaff)) notFound()
+
+  // Khách mở nguyên liệu chưa có nhận xét, bài viết hay nơi bán nào thì khỏi hỏi các bảng đó.
+  // Người đã đăng nhập luôn được đọc thẳng, để thấy ngay phần mình vừa thêm.
+  const active = !!user || (await hasActivity(id))
+  const none = Promise.resolve({ data: null })
 
   // Các truy vấn không phụ thuộc nhau: gửi cùng lúc thay vì chờ từng đợt
   const [
     [
-      { data: limitData }, { data: regionData }, { data: traitRow }, { data: traitNames }, { data: guideData }, { data: rangeData },
-      { data: warnData }, { data: usedData }, { data: postData }, { data: reviewData }, { data: statData }, { data: sourceData },
+      lists, { data: guideData }, { data: rangeData }, { data: postData }, { data: reviewData }, { data: statData },
     ],
     { data: mySrcData },
     [lab, profRes],
-    [{ data: sellerRows }, { data: priceStatRows }, { data: offerRows }, provinces, area, { data: gbRows }, { data: listingRows }],
+    [{ data: sellerRows }, { data: priceStatRows }, { data: offerRows }, area, { data: gbRows }, { data: listingRows }],
     [{ data: watchRow }, { data: pantryRow }],
     { data: subData },
   ] = await Promise.all([
     Promise.all([
-      supabase.from('regulatory_limits').select('id, jurisdiction, ref, product_type, max_pct, basis, conditions, note, source:sources(title, url)').eq('ingredient_id', id).order('jurisdiction'),
-      supabase.from('legal_regions').select('code, name_vi'),
-      supabase.from('ingredient_skin_traits').select('traits, comedogenic').eq('ingredient_id', id).maybeSingle(),
-      supabase.from('skin_traits').select('code, name_vi'),
+      loadIngredientLists(),
       isPremium ? supabase.from('ingredient_guides').select('role_vi, ph_min, ph_max, ph_note_vi, add_phase_vi, pairs_note_vi, avoid_vi, protection_vi, notes_vi').eq('ingredient_id', id).maybeSingle() : Promise.resolve({ data: null }),
       isPremium ? supabase.from('ingredient_effect_ranges').select('id, effect_vi, min_pct, max_pct, note_vi').eq('ingredient_id', id).order('position') : Promise.resolve({ data: [] }),
-      supabase.from('safety_warnings').select('id, scope, target_id, severity, category, text_vi, status, created_by, created_by_name, created_at, review_note').eq('scope', 'ingredient').eq('target_id', id),
-      supabase.from('recipe_items').select('recipe:recipes(slug, title_vi, status, visibility)').eq('ingredient_id', id).limit(200),
-      supabase.from('forum_posts').select('id, category, title, reply_count, created_at').eq('ingredient_id', id).eq('status', 'visible').order('last_activity_at', { ascending: false }).limit(5),
-      supabase.from('ingredient_reviews').select('id, user_id, stars, quality, ease, scent, where_to_buy, body, status, created_at, updated_at, author:profiles(display_name)').eq('ingredient_id', id).order('created_at', { ascending: false }),
-      supabase.from('ingredient_review_stats').select('ingredient_id, review_count, avg_stars, avg_quality, avg_ease, avg_scent').eq('ingredient_id', id).maybeSingle(),
-      ing.source_ids.length ? supabase.from('sources').select('id, title, url').in('id', ing.source_ids) : Promise.resolve({ data: [] }),
+      active ? supabase.from('forum_posts').select('id, category, title, reply_count, created_at').eq('ingredient_id', id).eq('status', 'visible').order('last_activity_at', { ascending: false }).limit(5) : none,
+      active ? supabase.from('ingredient_reviews').select('id, user_id, stars, quality, ease, scent, where_to_buy, body, status, created_at, updated_at, author:profiles(display_name)').eq('ingredient_id', id).order('created_at', { ascending: false }) : none,
+      active ? supabase.from('ingredient_review_stats').select('ingredient_id, review_count, avg_stars, avg_quality, avg_ease, avg_scent').eq('ingredient_id', id).maybeSingle() : none,
     ]),
     user ? supabase.from('my_ingredient_sources').select('id, name, kind, stage').eq('ingredient_id', id).order('updated_at', { ascending: false }) : Promise.resolve({ data: [] }),
     Promise.all([
@@ -133,19 +115,18 @@ export default async function IngredientPage({ params, searchParams }: { params:
       user ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }).limit(1) : null,
     ]),
     Promise.all([
-      supabase.from('supplier_ingredients').select('supplier:suppliers(id, name, city, province, ships_nationwide, status, owner_id)').eq('ingredient_id', id).limit(50),
-      supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).eq('ingredient_id', id),
-      supabase.from('ingredient_offers').select('id, kind, amount_g, price_vnd, province, area, status, created_at').eq('ingredient_id', id).eq('status', 'open').order('created_at', { ascending: false }).limit(30),
-      loadProvinces(supabase),
+      active ? supabase.from('supplier_ingredients').select('supplier:suppliers(id, name, city, province, ships_nationwide, status, owner_id)').eq('ingredient_id', id).limit(50) : none,
+      active ? supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).eq('ingredient_id', id) : none,
+      active ? supabase.from('ingredient_offers').select('id, kind, amount_g, price_vnd, province, area, status, created_at').eq('ingredient_id', id).eq('status', 'open').order('created_at', { ascending: false }).limit(30) : none,
       myArea(supabase, user?.id),
-      supabase.from('group_buys').select('id, pack_g, pack_price_vnd, shipping_vnd, province, area, deadline, status').eq('ingredient_id', id).eq('status', 'open').order('deadline').limit(20),
-      supabase.from('supplier_listings').select(LISTING_SELECT).eq('ingredient_id', id).eq('status', 'visible').limit(200),
+      active ? supabase.from('group_buys').select('id, pack_g, pack_price_vnd, shipping_vnd, province, area, deadline, status').eq('ingredient_id', id).eq('status', 'open').order('deadline').limit(20) : none,
+      active ? supabase.from('supplier_listings').select(LISTING_SELECT).eq('ingredient_id', id).eq('status', 'visible').limit(200) : none,
     ]),
     Promise.all([
       user ? supabase.from('ingredient_watches').select('ingredient_id').eq('ingredient_id', id).maybeSingle() : Promise.resolve({ data: null }),
       user ? supabase.from('my_pantry').select('ingredient_id').eq('ingredient_id', id).maybeSingle() : Promise.resolve({ data: null }),
     ]),
-    supabase.from('ingredient_substitutes').select(SUBSTITUTE_SELECT).or(`ingredient_id.eq.${id},substitute_id.eq.${id}`).order('created_at'),
+    active ? supabase.from('ingredient_substitutes').select(SUBSTITUTE_SELECT).or(`ingredient_id.eq.${id},substitute_id.eq.${id}`).order('created_at') : none,
   ])
   const mySources = (mySrcData ?? []) as { id: number; name: string; kind: string; stage: string }[]
 
@@ -164,10 +145,9 @@ export default async function IngredientPage({ params, searchParams }: { params:
   const myFit = labIng && myProfile ? matchOne(lab, myProfile, labIng, myFb ? new Map(myFb.ingredients.map((x) => [x.id, x])) : undefined) : null
   const bestFor = [...fitScores].sort((a, b) => b.score - a.score).filter((x) => x.score >= 65).map((x) => label(SKIN_TYPE, x.skin_type).toLowerCase())
 
-  const regionName = new Map(((regionData ?? []) as { code: string; name_vi: string }[]).map((r) => [r.code, r.name_vi]))
-  const limits = (limitData ?? []) as unknown as Limit[]
-  const traitName = new Map(((traitNames ?? []) as { code: string; name_vi: string }[]).map((t) => [t.code, t.name_vi]))
-  const traits = (traitRow ?? null) as { traits: string[]; comedogenic: number | null } | null
+  const regionName = new Map(lists.regions.map((r) => [r.code, r.name_vi]))
+  const { limits, traits, usedIn, warnings, sources } = core
+  const traitName = new Map(lists.traits.map((t) => [t.code, t.name_vi]))
   const guide = (guideData ?? null) as Guide | null
   const ranges = (rangeData ?? []) as Range[]
   // Giá niêm yết của cửa hàng liên kết: các cỡ gói của mỗi cửa hàng, rẻ nhất mỗi gam trước
@@ -176,7 +156,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
     listingsOf.set(l.supplier_id, [...(listingsOf.get(l.supplier_id) ?? []), l])
   }
   const gbs = ((gbRows ?? []) as { id: number; pack_g: number; pack_price_vnd: number; shipping_vnd: number; province: string; area: string | null; deadline: string }[])
-  const provName = new Map(provinces.map((p) => [p.code, p.name_vi]))
+  const provName = new Map(lists.provinces.map((p) => [p.code, p.name_vi]))
   const offers = ((offerRows ?? []) as { id: number; kind: string; amount_g: number; price_vnd: number | null; province: string; area: string | null }[])
     .sort((a, b) => Number(b.province === area) - Number(a.province === area))
   const priceOf = new Map(((priceStatRows ?? []) as PriceStat[]).map((x) => [x.supplier_id, x]))
@@ -191,18 +171,10 @@ export default async function IngredientPage({ params, searchParams }: { params:
       if (pa || pb) return pa ? -1 : 1
       return a.name.localeCompare(b.name, 'vi')
     })
-  const partners = await loadActivePartners(supabase, sellers.filter((x) => x.owner_id).map((x) => x.id))
+  const owned = sellers.filter((x) => x.owner_id).map((x) => x.id)
+  const partners = owned.length ? await loadActivePartners(supabase, owned) : new Set<number>()
   const cheapest = sellers.find((x) => priceOf.has(x.id))
-  const warnings = (warnData ?? []) as Warning[]
   const shownWarnings = isStaff ? warnings : warnings.filter((w) => w.status === 'approved' || (w.severity === 'danger' && w.status !== 'rejected'))
-  const usedIn = [
-    ...new Map(
-      ((usedData ?? []) as unknown as UsedIn[])
-        .map((u) => u.recipe)
-        .filter((r): r is NonNullable<UsedIn['recipe']> => !!r && r.status === 'published' && r.visibility !== 'exclusive')
-        .map((r) => [r.slug, r]),
-    ).values(),
-  ].sort((a, b) => a.title_vi.localeCompare(b.title_vi, 'vi'))
   const posts = (postData ?? []) as Post[]
   const reviewsRaw = (reviewData ?? []) as unknown as IngredientReview[]
   const helpful = await loadHelpful(supabase, 'ingredient_review', reviewsRaw.map((x) => String(x.id)), user?.id ?? null)
@@ -210,7 +182,6 @@ export default async function IngredientPage({ params, searchParams }: { params:
   const reviews = [...reviewsRaw].sort((a, b) => (helpful.counts.get(String(b.id)) ?? 0) - (helpful.counts.get(String(a.id)) ?? 0) || b.created_at.localeCompare(a.created_at))
   const stat = (statData ?? null) as ReviewStats | null
   const mine = user ? reviews.find((r) => r.user_id === user.id) ?? null : null
-  const sources = (sourceData ?? []) as { id: string; title: string; url: string | null }[]
   const banned = isBanned(ing)
   const range = banned ? '' : doseRange(ing.typical_use_min, ing.typical_use_max)
   const inPantry = !!pantryRow
@@ -421,7 +392,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
               {traits?.comedogenic != null && <><dt>Chỉ số gây bít tắc</dt><dd>{traits.comedogenic}/5</dd></>}
             </dl>
             {id !== 'ing_aqua' && (inTray || (!banned && tray.length < TRAY_MAX)) && (
-              <Link className="btn pill block mb-xs" href={trayHref}>
+              <Link className="btn pill block mb-xs" href={trayHref} rel="nofollow">
                 <Icon name="science" /> {inTray ? 'Bỏ khỏi khay công thức' : tray.length ? `Thêm vào khay (đang có ${tray.length})` : 'Lên công thức với nguyên liệu này'}
               </Link>
             )}
