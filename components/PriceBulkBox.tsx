@@ -1,7 +1,8 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { makeMatcher, type Matchable } from '@/lib/ingredient-names'
+import { loadFullList } from '@/components/IngredientPick'
+import { makeMatcher, toMatchable, type Matchable } from '@/lib/ingredient-names'
 import { MAX_PRICE_ROWS, parsePriceLines } from '@/lib/price-import'
 
 const vnd = (n: number) => `${n.toLocaleString('vi-VN')} đ`
@@ -9,17 +10,26 @@ const vnd = (n: number) => `${n.toLocaleString('vi-VN')} đ`
 /**
  * Nhập bảng giá hàng loạt: dán nhiều dòng (từ bảng tính hoặc gõ tay) hoặc tải tệp CSV / TXT,
  * xem trước dòng nào khớp thư viện, dòng nào lỗi, rồi lưu một lần.
+ * Danh sách thư viện chỉ tải khi bắt đầu nhập; chưa tải xong (hoặc lỗi) thì vẫn lưu được, máy chủ tự khớp tên.
  */
-export default function PriceBulkBox({ options }: { options: Matchable[] }) {
+export default function PriceBulkBox({ custom }: { custom: Matchable[] }) {
   const [text, setText] = useState('')
   const [fileMsg, setFileMsg] = useState('')
-  const match = useMemo(() => makeMatcher(options), [options])
+  const [library, setLibrary] = useState<Matchable[] | null>(null)
+  const [failed, setFailed] = useState(false)
+  const load = () => {
+    if (library) return
+    setFailed(false)
+    loadFullList().then((list) => setLibrary(list.map(toMatchable)), () => setFailed(true))
+  }
+  const match = useMemo(() => makeMatcher([...(library ?? []), ...custom]), [library, custom])
   const lines = useMemo(() => parsePriceLines(text), [text])
   const good = lines.filter((l) => !l.error).slice(0, MAX_PRICE_ROWS)
   const payload = JSON.stringify(good.map((l) => ({ id: match(l.name)?.id ?? null, name: l.name, price_vnd: l.price_vnd, pack_g: l.pack_g, supplier: l.supplier })))
 
   async function onFile(f: File | undefined) {
     if (!f) return
+    load()
     if (f.size > 512 * 1024) { setFileMsg('Tệp lớn hơn 512 KB. Hãy chia nhỏ tệp.'); return }
     const t = await f.text()
     setText(t)
@@ -32,7 +42,7 @@ export default function PriceBulkBox({ options }: { options: Matchable[] }) {
         Mỗi dòng một nguyên liệu: <strong>tên ; giá gói ; khối lượng gói ; nơi mua</strong> (nơi mua không bắt buộc). Dán thẳng từ Excel hoặc Google
         Sheets (cột cách nhau bằng Tab) cũng được. Giá ghi kiểu 120000, 120.000 hoặc 120k; khối lượng ghi 500, 500g hoặc 1kg.
       </label>
-      <textarea id="price-bulk-text" rows={5} maxLength={60000} value={text} onChange={(e) => setText(e.target.value)}
+      <textarea id="price-bulk-text" rows={5} maxLength={60000} value={text} onFocus={load} onChange={(e) => { load(); setText(e.target.value) }}
         placeholder={'Glycerin; 45.000; 500g; Shop A\nDầu dừa; 120k; 1kg\nNiacinamide; 95000; 100'} />
       <div className="row wrap-row gap-s">
         <label className="btn secondary pill small-btn file-btn">
@@ -55,6 +65,7 @@ export default function PriceBulkBox({ options }: { options: Matchable[] }) {
                     <td>
                       {l.error ? <>{l.name || <span className="muted">(trống)</span>} <span className="chip names-new">{l.error}</span></>
                         : m && !m.custom ? <span className="chip names-ok">{m.label}</span>
+                        : !library ? <span className="chip">{l.name} · {failed ? 'sẽ khớp khi lưu' : 'đang khớp…'}</span>
                         : <span className="chip names-new" title="Chưa có trong thư viện: lưu là nguyên liệu tự nhập">{l.name} · tự nhập</span>}
                     </td>
                     <td className="num">{l.price_vnd != null ? vnd(l.price_vnd) : '—'}</td>

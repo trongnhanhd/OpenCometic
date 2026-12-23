@@ -39,6 +39,11 @@ export function splitNames(text: string): NameEntry[] {
   return out
 }
 
+/** Một dòng của danh sách thư viện tải về trình duyệt (/lab/ingredients), ở dạng khớp tên được */
+export const toMatchable = (i: { id: string; name_vi: string; name_en: string | null; inci: string }): Matchable => ({
+  id: i.id, label: ingLabel(i.name_vi, i.inci), inci: i.inci, names: [i.name_vi, i.name_en ?? ''].filter(Boolean),
+})
+
 export type Matchable = { id: string; label: string; inci?: string; names?: string[]; custom?: boolean }
 
 /**

@@ -6,6 +6,7 @@ import { loadApproved } from '@/lib/approved-ingredients'
 import Flash from '@/components/Flash'
 import { PRICE_STAT_SELECT, cheapestByIngredient, per100g, type PriceStat } from '@/lib/suppliers'
 import PriceBulkBox from '@/components/PriceBulkBox'
+import PriceNameInput from '@/components/PriceNameInput'
 import { ingLabel, type Matchable } from '@/lib/ingredient-names'
 import { deletePrice, savePrices } from './actions'
 
@@ -29,10 +30,7 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
   // Nguyên liệu tự nhập của chính người dùng (từ tủ, công thức hoặc bảng giá) cũng khớp được theo tên
   const { data: ownData } = await supabase.from('ingredients').select('id, name_vi').eq('status', 'draft').eq('created_by', user.id)
   const own = (ownData ?? []) as { id: string; name_vi: string }[]
-  const options: Matchable[] = [
-    ...ings.map((i) => ({ id: i.id, label: ingLabel(i.name_vi, i.inci_name), inci: i.inci_name, names: [i.name_vi, i.name_en ?? ''].filter(Boolean) })),
-    ...own.map((i) => ({ id: i.id, label: i.name_vi, names: [i.name_vi], custom: true })),
-  ]
+  const custom: Matchable[] = own.map((i) => ({ id: i.id, label: i.name_vi, names: [i.name_vi], custom: true }))
   const libIds = new Set(ings.map((i) => i.id))
   const { data: commData } = rows.length
     ? await supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', rows.map((r) => r.ingredient_id))
@@ -45,7 +43,8 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
     return { c, diff }
   }
   const pricier = rows.filter((r) => (compare(r)?.diff ?? 0) >= 15)
-  const preset = options.find((o) => o.id === sp.ing && !o.custom)?.label ?? ''
+  const presetIng = ings.find((i) => i.id === sp.ing)
+  const preset = presetIng ? ingLabel(presetIng.name_vi, presetIng.inci_name) : ''
 
   return (
     <>
@@ -64,7 +63,7 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
       <section className="card panel mb-m" id="nhap-hang-loat" aria-labelledby="nhap-hang-loat-h">
         <h2 id="nhap-hang-loat-h" className="aside-title"><Icon name="playlist_add" /> Thêm nhiều giá một lúc</h2>
         <form action={savePrices}>
-          <PriceBulkBox options={options} />
+          <PriceBulkBox custom={custom} />
         </form>
       </section>
       {pricier.length > 0 && (
@@ -128,11 +127,9 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
       <aside className="side-panel">
       <form action={savePrices} className="card panel review-form" id="them-gia">
         <h3 className="aside-title"><Icon name="add_circle" /> Thêm hoặc cập nhật một giá</h3>
-        <datalist id="price-ing-options">{options.map((o) => <option key={o.id} value={o.label} />)}</datalist>
         <label className="field">
           <span>Nguyên liệu</span>
-          <input name="name" list="price-ing-options" required autoComplete="off" maxLength={120} defaultValue={preset}
-            placeholder="Gõ tên tiếng Việt, tiếng Anh hoặc INCI" />
+          <PriceNameInput custom={custom.map((o) => o.label)} preset={preset} />
         </label>
         <div className="form-row">
           <label className="field"><span>Giá gói (đồng)</span><input name="price_vnd" required inputMode="numeric" placeholder="120000" /></label>
