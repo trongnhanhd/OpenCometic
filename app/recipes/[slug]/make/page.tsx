@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { IconLink, StepNav } from '@/components/NavIcon'
 import { notFound } from 'next/navigation'
 import ProtectedContent from '@/components/ProtectedContent'
 import { viewerMark } from '@/lib/protect'
@@ -29,7 +30,7 @@ export default async function MakePage({ params, searchParams }: { params: Promi
       <article>
         <h1>{r.title_vi}</h1>
         <p>Chế độ làm từng bước của công thức Pro chỉ dành cho thành viên Pro.</p>
-        <p><Link className="btn" href="/nang-cap#goi">Nâng cấp Pro</Link> <Link href={`/recipes/${r.slug}`}>← Quay lại công thức</Link></p>
+        <StepNav back={<IconLink href={`/recipes/${r.slug}`} icon="arrow_back" label="Quay lại công thức" />}><Link className="btn" href="/nang-cap#goi">Nâng cấp Pro</Link></StepNav>
       </article>
     )
   }

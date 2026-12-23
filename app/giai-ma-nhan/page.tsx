@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Pager } from '@/components/NavIcon'
 import Term from '@/components/Term'
 import { TRAY_MAX, trayString } from '@/lib/tray'
 import { redirect } from 'next/navigation'
@@ -220,8 +221,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
               <p className="muted small">Bấm tên một chất để mở bảng thông tin của chất đó.</p>
               <DecodeTable decode={view.decode} meta={view.meta} from={(page - 1) * PER_PAGE} to={page * PER_PAGE} />
               {pages > 1 && (
-                <nav className="pager" aria-label="Phân trang thành phần">
-                  {page > 1 ? <Link className="btn secondary pill small-btn" href={pageHref(page - 1)}>‹ Trước</Link> : <span />}
+                <Pager prev={page > 1 ? pageHref(page - 1) : null} next={page < pages ? pageHref(page + 1) : null}>
                   <span className="small muted">
                     Trang <strong>{page}</strong>/{pages} · {(page - 1) * PER_PAGE + 1}–{Math.min(page * PER_PAGE, rowCount)} trong {rowCount} thành phần
                     <span className="pager-pages">
@@ -230,8 +230,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
                       )}
                     </span>
                   </span>
-                  {page < pages ? <Link className="btn secondary pill small-btn" href={pageHref(page + 1)}>Sau ›</Link> : <span />}
-                </nav>
+                </Pager>
               )}
               <div className="row wrap-row decode-actions">
                 {view.banned ? (

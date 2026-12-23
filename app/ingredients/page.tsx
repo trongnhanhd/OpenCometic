@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Pager } from '@/components/NavIcon'
 import { getViewer } from '@/lib/supabase/server'
 import { readLibrary } from '@/lib/library-load'
 import Icon, { type IconName } from '@/components/Icon'
@@ -265,11 +266,9 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
             </table>
           </div>
           {pages > 1 && (
-            <nav className="pager" aria-label="Phân trang">
-              {page > 1 ? <Link className="btn secondary pill small-btn" href={href({ page: page > 2 ? String(page - 1) : undefined }, '#thu-vien')}>‹ Trước</Link> : <span />}
+            <Pager prev={page > 1 ? href({ page: page > 2 ? String(page - 1) : undefined }, '#thu-vien') : null} next={page < pages ? href({ page: String(page + 1) }, '#thu-vien') : null}>
               <span className="small muted">Trang <strong>{page}</strong>/{pages} · {(page - 1) * PER_PAGE + 1}–{Math.min(page * PER_PAGE, items.length)} trong {items.length}</span>
-              {page < pages ? <Link className="btn secondary pill small-btn" href={href({ page: String(page + 1) }, '#thu-vien')}>Sau ›</Link> : <span />}
-            </nav>
+            </Pager>
           )}
           </>
         )}

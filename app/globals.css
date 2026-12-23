@@ -712,7 +712,7 @@ form.editor { scroll-margin-top: 90px; }
 .editor-step [id] { scroll-margin-top: 140px; }
 @media (min-width: 1025px) { .editor .editor-save { display: none; } }
 @media (max-width: 1024px) { .editor-side.not-last { display: none; } }
-@media (max-width: 640px) { .editor-nav .btn { flex: 1 1 auto; justify-content: center; } }
+@media (max-width: 640px) { .editor-nav .btn { flex: 0 1 auto; justify-content: center; } }
 form.editor fieldset { border-radius: var(--radius-lg); padding: 1.25rem 1.5rem 1.5rem; margin-bottom: 1.25rem; gap: 0.9rem 1.25rem; scroll-margin-top: 140px; }
 form.editor legend { font-family: var(--font-display); font-size: 1.25rem; padding: 0 0.5rem; margin-left: -0.5rem; }
 form.editor label { font-weight: 500; }
@@ -1918,7 +1918,6 @@ a.flow-step:hover { border-color: var(--accent); }
 .weigh-list label.on span { text-decoration: line-through; color: var(--muted); }
 .weigh-list strong { font-size: 1.05rem; }
 .make-tip { padding: 0.5rem 0.7rem; border-left: 4px solid var(--st-warning, #fbb315); background: var(--warn-bg); border-radius: var(--radius-sm); }
-.make-nav { justify-content: space-between; margin-top: 0.4rem; }
 .timer { display: grid; grid-template-columns: 56px 1fr auto; gap: 0.7rem; align-items: center; padding: 0.5rem 0.7rem; border: 1px solid var(--line); border-radius: var(--radius); }
 .timer-ring { width: 56px; height: 56px; }
 .timer-bg { fill: none; stroke: var(--surface); stroke-width: 5; }
@@ -2771,3 +2770,18 @@ form.editor label.water-check { margin: 0 0 1rem; }
   form.editor fieldset { grid-template-columns: minmax(0, 1fr); }
   .quote-form .btn { justify-self: start; }
 }
+
+/* Nút lùi ở góc trái, nút bắt đầu hoặc bước tiếp ở góc phải */
+.nav-ico { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--accent); cursor: pointer; text-decoration: none; }
+.nav-ico .icon { font-size: 20px; }
+.nav-ico:hover { background: color-mix(in srgb, var(--accent) 12%, var(--bg)); border-color: var(--accent); }
+.nav-ico-gap { width: 40px; }
+.nav-icons { display: flex; gap: 0.4rem; flex: none; }
+.step-nav { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.6rem; }
+.step-back { display: flex; align-items: center; gap: 0.4rem; }
+.step-next { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; margin-left: auto; }
+.push-end { margin-left: auto; }
+.end-text { text-align: right; }
+.make-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+.title-back { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.6rem; }
+.title-back h1 { margin: 0; }

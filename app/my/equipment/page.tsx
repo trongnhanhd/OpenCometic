@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { IconLink } from '@/components/NavIcon'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { EQUIP_CATEGORY, EQUIP_CATEGORY_ORDER, EQUIP_GUIDE } from '@/lib/equipment-guide'
@@ -110,8 +111,8 @@ export default async function MyEquipmentPage() {
           ))}
         </ul>
         <div className="row sticky-save">
-          <button className="btn" type="submit">Lưu bộ dụng cụ</button>
-          <Link className="small" href="/equipment">Cách dùng từng dụng cụ</Link>
+          <IconLink href="/equipment" icon="menu_book" label="Cách dùng từng dụng cụ" newTab />
+          <button className="btn push-end" type="submit">Lưu bộ dụng cụ</button>
         </div>
       </form>
 

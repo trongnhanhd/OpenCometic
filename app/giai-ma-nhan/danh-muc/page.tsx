@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Pager } from '@/components/NavIcon'
 import type { Metadata } from 'next'
 import Icon from '@/components/Icon'
 import { getViewer } from '@/lib/supabase/server'
@@ -177,8 +178,7 @@ export default async function InciCatalogPage({ searchParams }: { searchParams: 
       )}
 
       {pages > 1 && (
-        <nav className="pager" aria-label="Phân trang">
-          {page > 1 ? <Link className="btn secondary pill small-btn" href={at(page - 1)}>‹ Trước</Link> : <span />}
+        <Pager prev={page > 1 ? at(page - 1) : null} next={page < pages ? at(page + 1) : null}>
           <span className="small muted">
             Trang <strong>{page}</strong>/{pages} · {(page - 1) * PER_PAGE + 1}–{Math.min(page * PER_PAGE, list.length)} trong {list.length.toLocaleString('vi-VN')}
             <span className="pager-pages">
@@ -190,8 +190,7 @@ export default async function InciCatalogPage({ searchParams }: { searchParams: 
               ))}
             </span>
           </span>
-          {page < pages ? <Link className="btn secondary pill small-btn" href={at(page + 1)}>Sau ›</Link> : <span />}
-        </nav>
+        </Pager>
       )}
       <p className="muted small">
         Nguồn danh mục: CosIng (Uỷ ban châu Âu) qua{' '}

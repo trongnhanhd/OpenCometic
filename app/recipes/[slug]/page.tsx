@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { IconLink, StepNav } from '@/components/NavIcon'
 import Term from '@/components/Term'
 import Link from 'next/link'
 import { SOURCE_STAGE } from '@/lib/sources'
@@ -668,7 +669,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         </ul>
       )}
       <ol className="recipe-steps">{r.steps.map((s) => <li key={s.step_no}>{s.text_vi}</li>)}</ol>
-      {canMake && <p className="no-print"><Link className="btn pill" href={`/recipes/${r.slug}/make`}>Bắt đầu làm từng bước</Link> <span className="muted small">Có lượng cân theo mẻ, nhiệt độ và hẹn giờ.</span></p>}
+      {canMake && <StepNav className="no-print" back={<span className="muted small">Có lượng cân theo mẻ, nhiệt độ và hẹn giờ.</span>}><Link className="btn pill" href={`/recipes/${r.slug}/make`}>Bắt đầu làm từng bước <Icon name="arrow_forward" /></Link></StepNav>}
 
       <h2>Dụng cụ</h2>
       {myKit && myKit.size > 0 && r.equipment.length > 0 && (
@@ -676,7 +677,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           {kitMissing.length
             ? <>Bạn có {r.equipment.length - kitMissing.length}/{r.equipment.length} dụng cụ. Còn thiếu: <strong>{kitMissing.map((e) => e.name_vi).join(', ')}</strong>.</>
             : <>Bạn có đủ {r.equipment.length} dụng cụ cho công thức này.</>}{' '}
-          <Link href="/my/equipment">Bộ dụng cụ của tôi</Link>
+          <IconLink href="/my/equipment" icon="handyman" label="Bộ dụng cụ của tôi" />
         </p>
       )}
       <ul className="equip-list">

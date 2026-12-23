@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import Icon from '@/components/Icon'
+import { IconLink, StepNav } from '@/components/NavIcon'
 import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { grams, loadRecipe } from '@/lib/recipes'
@@ -43,7 +45,7 @@ export default async function PrintPage({
       <article>
         <h1>{r.title_vi}</h1>
         <p>Bản in công thức Pro chỉ dành cho thành viên Pro.</p>
-        <p><Link className="btn" href="/nang-cap#goi">Nâng cấp Pro</Link> <Link href={`/recipes/${r.slug}`}>← Quay lại công thức</Link></p>
+        <StepNav back={<IconLink href={`/recipes/${r.slug}`} icon="arrow_back" label="Quay lại công thức" />}><Link className="btn" href="/nang-cap#goi">Nâng cấp Pro</Link></StepNav>
       </article>
     )
   }
@@ -69,13 +71,13 @@ export default async function PrintPage({
   const page = (
     <article className="sheet">
       <div className="no-print row mb-m sheet-tools">
+        <IconLink href={`/recipes/${r.slug}`} icon="arrow_back" label="Quay lại công thức" />
         <PrintButton />
         <form method="get" className="row small">
           <label>Cỡ mẻ (g) <input name="batch" inputMode="decimal" defaultValue={batch} size={6} /></label>
           <button className="btn secondary small" type="submit">Tính lại</button>
         </form>
-        <Link href={`/recipes/${r.slug}`}>← Quay lại công thức</Link>
-        <Link href={`/recipes/${r.slug}/make?batch=${batch}`}>Làm từng bước trên màn hình</Link>
+        <Link className="btn small push-end" href={`/recipes/${r.slug}/make?batch=${batch}`}>Làm từng bước <Icon name="arrow_forward" /></Link>
       </div>
 
       <header className="sheet-head">
