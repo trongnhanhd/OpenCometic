@@ -78,7 +78,8 @@ export async function saveRecipeAction(payload: Record<string, unknown>): Promis
   revalidatePath(`/recipes/${saved.slug}`)
   revalidatePath('/my')
   await setFlash('ok', 'Đã lưu công thức.')
-  redirect(`/recipes/${saved.slug}`)
+  // Sang thẳng chặng gửi duyệt, nơi có kết quả kiểm tra và nút gửi
+  redirect(`/recipes/${saved.slug}#gui-duyet`)
 }
 
 /** Ghi một báo giá của mình cho một nguyên liệu; cùng nơi mua thì cập nhật giá cũ */
@@ -111,7 +112,7 @@ export async function changeStatusAction(form: FormData) {
   revalidatePath('/admin')
   if (error) await setFlash('err', error.message)
   else await setFlash('ok', form.get('status') === 'pending_review' ? 'Đã gửi duyệt. Điều hành viên sẽ xem xét công thức và các cảnh báo.' : 'Đã cập nhật trạng thái.')
-  redirect(`/recipes/${slug}`)
+  redirect(`/recipes/${slug}#gui-duyet`)
 }
 
 /** Tác giả: tạo phiên bản mới (bản sao, phiên bản + 1). Người khác: tạo bản phái sinh (phiên bản 1). */
