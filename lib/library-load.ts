@@ -1,7 +1,8 @@
 import { unstable_cache } from 'next/cache'
-import type { LibraryIngredient } from './ingredients'
+import type { LibraryIngredient, ReviewStats } from './ingredients'
 import { readAll } from './read-all'
 import { plainPatterns } from './search'
+import { PRICE_STAT_SELECT, type PriceStat } from './suppliers'
 import { createPublicClient } from './supabase/server'
 
 export type LibraryFilter = { q: string; fn: string | null; ban: boolean }
@@ -40,4 +41,34 @@ export async function readLibrary(f: LibraryFilter) {
     }
   })
   return { data, error: error as Error | null }
+}
+
+export type LibraryStats = { banned: number; stats: Pick<ReviewStats, 'ingredient_id' | 'review_count' | 'avg_stars'>[]; prices: PriceStat[]; sellers: { ingredient_id: string }[] }
+
+const cachedStats = unstable_cache(async (): Promise<LibraryStats> => {
+  const db = createPublicClient()
+  const [banned, stats, prices, sellers] = await Promise.all([
+    db.from('ingredients').select('id', { count: 'exact', head: true }).eq('status', 'approved').eq('typical_use_max', 0),
+    db.from('ingredient_review_stats').select('ingredient_id, review_count, avg_stars'),
+    db.from('supplier_price_stats').select(PRICE_STAT_SELECT),
+    db.from('supplier_ingredients').select('ingredient_id'),
+  ])
+  const error = banned.error ?? stats.error ?? prices.error ?? sellers.error
+  if (error) throw new Error(error.message) // lỗi thì không được lưu đệm
+  return {
+    banned: banned.count ?? 0,
+    stats: stats.data as LibraryStats['stats'],
+    prices: prices.data as unknown as PriceStat[],
+    sellers: sellers.data as LibraryStats['sellers'],
+  }
+}, ['library-stats'], { revalidate: 300, tags: ['ingredients'] })
+
+/** Số chất bị cấm, điểm đánh giá, giá và nơi bán cho cả thư viện; giống nhau với mọi người xem nên lưu đệm chung 5 phút */
+export async function loadLibraryStats(): Promise<LibraryStats> {
+  try {
+    return await cachedStats()
+  } catch (error) {
+    console.error(error)
+    return { banned: 0, stats: [], prices: [], sellers: [] }
+  }
 }

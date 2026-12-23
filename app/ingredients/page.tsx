@@ -1,20 +1,26 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Pager } from '@/components/NavIcon'
 import { getViewer } from '@/lib/supabase/server'
-import { readLibrary } from '@/lib/library-load'
+import { loadLibraryStats, readLibrary } from '@/lib/library-load'
 import Icon, { type IconName } from '@/components/Icon'
 import AutoSubmitSelect from '@/components/AutoSubmitSelect'
-import { PRICE_STAT_SELECT, cheapestByIngredient, per100g, type PriceStat } from '@/lib/suppliers'
-import { ING_FUNCTION, ING_PHASE, avg, doseRange, fnLabel, isBanned, type ReviewStats } from '@/lib/ingredients'
+import { cheapestByIngredient, per100g } from '@/lib/suppliers'
+import { ING_FUNCTION, ING_PHASE, avg, doseRange, fnLabel, isBanned } from '@/lib/ingredients'
 import { togglePantryItem } from '@/app/my/pantry/actions'
 import Flash from '@/components/Flash'
 import { TRAY_MAX, draftFromTray, labParam, parseTray, toggleTray, trayString } from '@/lib/tray'
 import { functionIcon } from '@/lib/tile-icons'
 
 export const dynamic = 'force-dynamic'
-export const metadata = {
+const META: Metadata = {
   title: 'Thư viện nguyên liệu',
   description: 'Nguyên liệu mỹ phẩm dùng trong công thức OpenCosmetic: chức năng, liều thường dùng, giới hạn pháp lý, cảnh báo và đánh giá của thành viên. Nhặt nguyên liệu vào khay để dựng công thức, ghi sổ nguồn nguyên liệu riêng.',
+}
+
+// Mỗi tổ hợp khay là một đường dẫn riêng, nhiều vô hạn: chỉ để người xem dùng, không cho công cụ tìm kiếm lần theo
+export async function generateMetadata({ searchParams }: { searchParams: Promise<SP> }): Promise<Metadata> {
+  return (await searchParams).tray ? { ...META, robots: { index: false, follow: false } } : META
 }
 
 type SP = { q?: string; fn?: string; sold?: string; sort?: string; mine?: string; ban?: string; page?: string; tray?: string | string[] }
@@ -44,12 +50,9 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
   const tray = parseTray(sp.tray)
   const trayQ = trayString(tray)
 
-  const [{ data, error }, { count: bannedCount }, { data: statData }, { data: priceData }, { data: sellerData }, { data: pantryData }, { data: srcData }, { data: trayData }] = await Promise.all([
+  const [{ data, error }, { banned: bannedCount, stats: statData, prices: priceData, sellers: sellerData }, { data: pantryData }, { data: srcData }, { data: trayData }] = await Promise.all([
     readLibrary({ q, fn, ban }),
-    supabase.from('ingredients').select('id', { count: 'exact', head: true }).eq('status', 'approved').eq('typical_use_max', 0),
-    supabase.from('ingredient_review_stats').select('ingredient_id, review_count, avg_stars'),
-    supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT),
-    supabase.from('supplier_ingredients').select('ingredient_id'),
+    loadLibraryStats(),
     user ? supabase.from('my_pantry').select('ingredient_id') : Promise.resolve({ data: [] }),
     user ? supabase.from('my_ingredient_sources').select('ingredient_id, stage') : Promise.resolve({ data: [] }),
     // Khay đọc riêng để không bị bộ lọc tìm kiếm làm rơi nguyên liệu đã nhặt
@@ -64,10 +67,10 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
   const trayItems = tray.map((id) => trayById.get(id)).filter((x) => x != null)
   const draft = draftFromTray(trayItems)
   const trayName = new Map(trayItems.map((i) => [i.id, i.name_vi]))
-  const stats = new Map(((statData ?? []) as ReviewStats[]).map((s) => [s.ingredient_id, s]))
-  const cheapest = cheapestByIngredient((priceData ?? []) as PriceStat[])
+  const stats = new Map(statData.map((s) => [s.ingredient_id, s]))
+  const cheapest = cheapestByIngredient(priceData)
   const sellers = new Map<string, number>()
-  for (const r of (sellerData ?? []) as { ingredient_id: string }[]) sellers.set(r.ingredient_id, (sellers.get(r.ingredient_id) ?? 0) + 1)
+  for (const r of sellerData) sellers.set(r.ingredient_id, (sellers.get(r.ingredient_id) ?? 0) + 1)
   const all = data
   const items = all.filter((i) => (!sold || (sellers.get(i.id) ?? 0) > 0) && (!mine || pantry.has(i.id) || sourced.has(i.id)))
   // Tên bắt đầu bằng chữ lên trước, tên hoá học bắt đầu bằng số (1,2-…) xuống cuối
@@ -175,7 +178,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
                 </div>
               </div>
             ))}
-            {(bannedCount ?? 0) > 0 && (
+            {bannedCount > 0 && (
               <Link className="ing-group ing-group-ban" href={href({ ban: '1', page: undefined })}>
                 <h2><Icon name="warning" /> Không dùng được</h2>
                 <p className="small"><span className="mono">{bannedCount}</span> chất bị cấm hoặc có độc, ghi lại để cảnh báo khi gặp trên nhãn</p>
@@ -251,6 +254,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
                           <Link
                             className={`btn pill small-btn${inTray ? '' : ' secondary'}`}
                             href={trayHref(toggleTray(tray, i.id))}
+                            rel="nofollow"
                             scroll={false}
                             aria-label={inTray ? `Bỏ ${i.name_vi} khỏi khay` : `Thêm ${i.name_vi} vào khay công thức`}
                           >
