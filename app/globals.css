@@ -2048,6 +2048,23 @@ a.flow-step:hover { border-color: var(--accent); }
 .sense-track { margin: 0; height: 16px; overflow: visible; }
 .sense-band { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--st-good, #0aac23) 20%, transparent); border: 1px dashed var(--st-good, #0aac23); border-radius: 4px; }
 .sense-fill { position: absolute; top: 4px; bottom: 4px; left: 0; background: var(--viz-1); border-radius: 0 4px 4px 0; }
+/* Cột cảm giác chia theo nguyên liệu: tổng các khúc bằng đúng giá trị của đặc tính */
+.sense-stack { position: absolute; top: 4px; bottom: 4px; left: 0; display: flex; border-radius: 0 4px 4px 0; overflow: hidden; }
+.sense-seg { display: block; height: 100%; background: var(--viz-1); outline: none; }
+.sense-seg + .sense-seg { box-shadow: inset 1px 0 0 var(--card); }
+.sense-seg.c1 { background: var(--viz-1); } .sense-seg.c2 { background: var(--viz-3); } .sense-seg.c3 { background: var(--viz-7); }
+.sense-seg.c4 { background: var(--viz-4); } .sense-seg.c5 { background: var(--viz-5); } .sense-seg.c6 { background: var(--viz-2); }
+.sense-seg:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* Dải cấu trúc công thức */
+.struct-bar { display: flex; width: 100%; height: 2.4rem; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
+.struct-seg { display: grid; place-items: center; min-width: 2px; outline: none; cursor: default; }
+.struct-seg:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.struct-text { font-size: 0.72rem; font-weight: 600; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+.g-water { background: var(--viz-1); } .g-oil { background: var(--viz-4); } .g-emul { background: var(--viz-7); }
+.g-thick { background: var(--viz-3); } .g-hum { background: var(--viz-5); } .g-active { background: var(--viz-6); }
+.g-pres { background: var(--viz-2); } .g-other { background: var(--viz-axis); }
+.struct-links { list-style: none; padding: 0; margin: 0.6rem 0 0; display: grid; gap: 0.2rem; color: var(--muted); }
+.struct-links strong { color: var(--ink); }
 .sense-after { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px; background: var(--viz-2); border-radius: 2px; box-shadow: 0 0 0 2px var(--card); }
 .viz-swatch.after { width: 3px; border-radius: 0; height: 0.9rem; background: var(--viz-2); }
 .sense-val .tiny { color: var(--muted); }

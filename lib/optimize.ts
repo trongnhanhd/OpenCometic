@@ -287,7 +287,14 @@ export const TARGET: Record<Goal, Partial<Record<SensoryKey, [number, number]>>>
   rich: { spread: [3, 8], dryfast: [2, 6], greasy: [3, 7], tack: [0, 5], occlusion: [5, 10] },
 }
 
-export type Sensory = Record<SensoryKey, number> & { drivers: Partial<Record<SensoryKey, string[]>>; form: string; oil: number; water: number }
+/** Phần đóng góp của một nguyên liệu vào một đặc tính, tính trên cùng thang 0–10 của đặc tính đó */
+export type Part = { id: string; name: string; value: number }
+export type Sensory = Record<SensoryKey, number> & {
+  drivers: Partial<Record<SensoryKey, string[]>>
+  /** Nguyên liệu nào làm nên đặc tính nào: tổng các phần bằng đúng giá trị của đặc tính */
+  parts: Partial<Record<SensoryKey, Part[]>>
+  form: string; oil: number; water: number
+}
 const clamp = (x: number) => Math.max(0, Math.min(10, Math.round(x * 10) / 10))
 
 export function formOf(inp: OptInput): string {
@@ -306,8 +313,19 @@ export function formOf(inp: OptInput): string {
 export function sensory(inp: OptInput): Sensory {
   const drivers: Sensory['drivers'] = {}
   const push = (k: SensoryKey, s: string) => (drivers[k] ??= []).push(s)
+  // Phần thô của từng nguyên liệu cho từng đặc tính; cuối hàm quy về đúng thang của đặc tính
+  const raw = new Map<SensoryKey, Map<string, Part>>()
+  const give = (k: SensoryKey, it: { id: string; name: string }, v: number) => {
+    if (!(v > 0)) return
+    const m = raw.get(k) ?? new Map<string, Part>()
+    const cur = m.get(it.id) ?? { id: it.id, name: it.name, value: 0 }
+    cur.value += v
+    m.set(it.id, cur)
+    raw.set(k, m)
+  }
   let oil = 0, spreadW = 0, greasyS = 0, occlS = 0, bodyS = 0, tackS = 0, anti = 0
-  const water = inp.items.filter((i) => i.id === 'ing_aqua' || i.id === 'ing_aloe' || i.id === 'ing_witch_hazel').reduce((s, i) => s + i.pct, 0)
+  const waterItems = inp.items.filter((i) => i.id === 'ing_aqua' || i.id === 'ing_aloe' || i.id === 'ing_witch_hazel')
+  const water = waterItems.reduce((s, i) => s + i.pct, 0)
   for (const it of inp.items) {
     const e = EMOLLIENTS[it.id]
     if (e) {
@@ -316,32 +334,49 @@ export function sensory(inp: OptInput): Sensory {
       greasyS += e.greasy * it.pct
       occlS += e.occl * it.pct
       bodyS += (e.body ?? 0) * it.pct
+      give('spread', it, e.spread * it.pct)
+      give('greasy', it, e.greasy * it.pct)
+      give('occlusion', it, e.occl * it.pct)
+      give('body', it, (e.body ?? 0) * it.pct)
       if (e.greasy >= 3 && it.pct >= 2) push('greasy', `${it.name} ${fmt(it.pct)}%`)
       if (e.occl >= 4 && it.pct >= 2) push('occlusion', `${it.name} ${fmt(it.pct)}%`)
       if ((e.body ?? 0) >= 3 && it.pct >= 1) push('body', `${it.name} ${fmt(it.pct)}%`)
       if (e.spread >= 4 && it.pct >= 2) push('spread', `${it.name} ${fmt(it.pct)}%`)
     } else if (it.functions.includes('emollient') || it.functions.includes('butter')) {
       oil += it.pct; spreadW += 3 * it.pct; greasyS += 2.5 * it.pct; occlS += 2.5 * it.pct
+      give('spread', it, 3 * it.pct)
+      give('greasy', it, 2.5 * it.pct)
+      give('occlusion', it, 2.5 * it.pct)
     }
     if (TACK[it.id]) {
       tackS += TACK[it.id] * it.pct
+      give('tack', it, TACK[it.id] * it.pct)
       if (TACK[it.id] * it.pct >= 1.5) push('tack', `${it.name} ${fmt(it.pct)}%`)
     }
     if (ANTI_TACK[it.id]) { anti += ANTI_TACK[it.id] * it.pct; push('tack', `giảm nhờ ${it.name}`) }
     const g = GUMS[it.id]
     if (g) {
       bodyS += g.body * it.pct * 4
+      give('body', it, g.body * it.pct * 4)
       push('body', `${it.name} ${fmt(it.pct)}%`)
-      if (g.slimyAbove && it.pct > g.slimyAbove) push('tack', `${it.name} ${fmt(it.pct)}% (nhớt)`)
-      if (g.slimyAbove && it.pct > g.slimyAbove) tackS += (it.pct - g.slimyAbove) * 4
+      if (g.slimyAbove && it.pct > g.slimyAbove) {
+        push('tack', `${it.name} ${fmt(it.pct)}% (nhớt)`)
+        tackS += (it.pct - g.slimyAbove) * 4
+        give('tack', it, (it.pct - g.slimyAbove) * 4)
+      }
     }
     if (it.functions.includes('emulsifier') || it.functions.includes('co_emulsifier')) {
-      if (!EMOLLIENTS[it.id]) { bodyS += 2.5 * it.pct; push('body', `${it.name} ${fmt(it.pct)}%`) }
+      if (!EMOLLIENTS[it.id]) {
+        bodyS += 2.5 * it.pct
+        give('body', it, 2.5 * it.pct)
+        push('body', `${it.name} ${fmt(it.pct)}%`)
+      }
     }
   }
   const avgSpread = oil > 0 ? spreadW / oil : 3
   // Nền nhiều nước dàn trải dễ; nền khan phụ thuộc hoàn toàn vào dầu
   const spread = inp.contains_water ? avgSpread * 1.2 + Math.min(4, water / 25) : avgSpread * 2
+  if (inp.contains_water && water > 0) for (const w of waterItems) give('spread', w, (Math.min(4, water / 25) * w.pct) / water)
   // Nền khan: cảm giác do trung bình của pha dầu quyết định; nền nước: do lượng dầu tuyệt đối
   const anhydrous = !inp.contains_water && oil > 0
   const greasy = (anhydrous ? (greasyS / oil) * 2 : greasyS / 12) - Math.min(2, anti * 0.3)
@@ -350,9 +385,80 @@ export function sensory(inp: OptInput): Sensory {
   const tack = (tackS - anti) * 0.9 * (inp.product_type === 'rinse_off' ? 0.3 : 1)
   const dryfast = 10 - greasy * 0.7 - occlusion * 0.25 - Math.max(0, tack - 3) * 0.3 + (avgSpread >= 4 && oil > 0 ? 1 : 0)
   if (water >= 50) push('dryfast', `nền nước ${fmt(water)}%`)
-  return {
+  const out: Record<SensoryKey, number> = {
     spread: clamp(spread), greasy: clamp(greasy), tack: clamp(tack), occlusion: clamp(occlusion), body: clamp(body), dryfast: clamp(dryfast),
-    drivers, form: formOf(inp), oil: Math.round(oil * 10) / 10, water: Math.round(water * 10) / 10,
+  }
+  // Quy các phần thô về đúng giá trị cuối để cộng lại bằng chiều dài cột trên biểu đồ
+  const parts: Sensory['parts'] = {}
+  for (const [k, m] of raw) {
+    const list = [...m.values()].filter((x) => x.value > 0)
+    const total = list.reduce((s, x) => s + x.value, 0)
+    if (!total || !(out[k] > 0)) continue
+    parts[k] = list
+      .map((x) => ({ ...x, value: Math.round(((x.value / total) * out[k]) * 100) / 100 }))
+      .filter((x) => x.value > 0.04)
+      .sort((a, b) => b.value - a.value)
+  }
+  return { ...out, drivers, parts, form: formOf(inp), oil: Math.round(oil * 10) / 10, water: Math.round(water * 10) / 10 }
+}
+
+// ---------------------------------------------------------------------------
+// Cấu trúc công thức: mỗi nguyên liệu thuộc nhóm nào, nhóm đó chiếm bao nhiêu
+// ---------------------------------------------------------------------------
+export type GroupKey = 'water' | 'oil' | 'emulsifier' | 'thickener' | 'humectant' | 'active' | 'preservative' | 'other'
+export const GROUPS: { key: GroupKey; label: string; hint: string }[] = [
+  { key: 'water', label: 'Nước', hint: 'Nước và dịch chiết nền: phần hoà tan và bay hơi' },
+  { key: 'oil', label: 'Dầu, bơ, sáp', hint: 'Quyết định độ nhờn, khoá ẩm và độ dày' },
+  { key: 'emulsifier', label: 'Nhũ hoá, cồn béo', hint: 'Giữ dầu và nước thành một khối, tạo độ đặc' },
+  { key: 'thickener', label: 'Làm đặc', hint: 'Gôm, gel: tạo độ đặc cho pha nước' },
+  { key: 'humectant', label: 'Giữ ẩm', hint: 'Hút nước vào lớp sừng, nhiều thì dính tay' },
+  { key: 'active', label: 'Hoạt chất', hint: 'Phần mang tác dụng chính' },
+  { key: 'preservative', label: 'Bảo quản, pH', hint: 'Giữ sản phẩm an toàn trong hạn dùng' },
+  { key: 'other', label: 'Khác', hint: 'Hương, màu và các phần còn lại' },
+]
+
+export function groupOfItem(it: OptItem): GroupKey {
+  if (it.id === 'ing_aqua' || it.id === 'ing_aloe' || it.id === 'ing_witch_hazel') return 'water'
+  if (hasFn(it, 'preservative', 'preservative_booster', 'ph_adjuster', 'chelator')) return 'preservative'
+  if (hasFn(it, 'emulsifier', 'co_emulsifier')) return 'emulsifier'
+  if (EMOLLIENTS[it.id] || hasFn(it, 'emollient', 'butter', 'wax', 'oil')) return 'oil'
+  if (GUMS[it.id] || hasFn(it, 'thickener')) return 'thickener'
+  if (hasFn(it, 'humectant')) return 'humectant'
+  if (hasFn(it, 'active', 'exfoliant', 'antioxidant', 'botanical_extract', 'uv_filter')) return 'active'
+  if (hasFn(it, 'surfactant')) return 'other'
+  return 'other'
+}
+
+export type Structure = {
+  groups: { key: GroupKey; label: string; hint: string; pct: number; items: { id: string; name: string; pct: number }[] }[]
+  total: number
+  form: string
+  /** Tỷ lệ chất nhũ hoá trên pha dầu, mốc đủ bền là khoảng 20–25%; tính như phần kiểm tra nhũ hoá */
+  emul: { pct: number; oilPct: number; ratio: number } | null
+}
+
+/** Chia công thức theo vai trò để vẽ dải cấu trúc */
+export function structure(inp: OptInput): Structure {
+  const by = new Map<GroupKey, { id: string; name: string; pct: number }[]>()
+  for (const it of inp.items) {
+    if (!(it.pct > 0)) continue
+    const k = groupOfItem(it)
+    by.set(k, [...(by.get(k) ?? []), { id: it.id, name: it.name, pct: it.pct }])
+  }
+  const groups = GROUPS
+    .map((g) => {
+      const items = (by.get(g.key) ?? []).sort((a, b) => b.pct - a.pct)
+      return { ...g, pct: Math.round(items.reduce((s, i) => s + i.pct, 0) * 100) / 100, items }
+    })
+    .filter((g) => g.pct > 0)
+  // Dùng đúng cách tính của phần kiểm tra nhũ hoá để hai chỗ không nói hai con số khác nhau
+  const oilPct = Math.round(sumBy(inp, (i) => i.phase_hint === 'oil' && !hasFn(i, 'emulsifier', 'active')) * 100) / 100
+  const emulPct = Math.round(sumBy(inp, (i) => hasFn(i, 'emulsifier')) * 100) / 100
+  return {
+    groups,
+    total: Math.round(groups.reduce((s, g) => s + g.pct, 0) * 100) / 100,
+    form: formOf(inp),
+    emul: oilPct > 0 && emulPct > 0 ? { pct: emulPct, oilPct, ratio: Math.round((emulPct / oilPct) * 1000) / 10 } : null,
   }
 }
 

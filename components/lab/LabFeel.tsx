@@ -4,10 +4,10 @@ import { useMemo, useState } from 'react'
 import Icon, { type IconName } from '@/components/Icon'
 import type { LabIngredient, Merged, ProductType } from '@/lib/lab'
 import type { ProfileInput } from '@/lib/skin-research'
-import { GOALS, SENSORY, absorption, sensory, type Goal, type OptInput } from '@/lib/optimize'
+import { GOALS, SENSORY, absorption, sensory, structure, type Goal, type OptInput } from '@/lib/optimize'
 import { AGES, CLIMATES, HABITS, bandsFor, ctxFromProfile, ctxText, skinFactor, type Ctx, type Habit } from '@/lib/optimize-ctx'
-import { allFindings, sortFindings, suggestions } from '@/lib/optimize-plan'
-import { PermeationChart, SensoryChart } from '@/components/optimize/OptimizeCharts'
+import { allFindings, sortFindings, structureLinks, suggestions } from '@/lib/optimize-plan'
+import { PermeationChart, SensoryChart, StructureChart } from '@/components/optimize/OptimizeCharts'
 
 const vn = (x: number, d = 1) => x.toLocaleString('vi-VN', { maximumFractionDigits: d })
 const LEVEL = {
@@ -52,7 +52,7 @@ export default function LabFeel(props: {
   const rows = SENSORY.map((s) => ({
     key: s.key, label: s.label, hint: s.hint, value: sens[s.key], target: bands[s.key] ?? null,
     drivers: sens.drivers[s.key] ?? [], after: picked ? picked.after[s.key] : undefined,
-    shiftNote: notes.filter((n) => n.key === s.key).map((n) => n.text).join('; ') || undefined,
+    shiftNote: notes.filter((n) => n.key === s.key).map((n) => n.text).join('; ') || undefined, parts: sens.parts[s.key],
   }))
   const open = cs
   const serious = open.filter((c) => c.level === 'serious').length
@@ -94,6 +94,8 @@ export default function LabFeel(props: {
             ))}
           </ul>
         </section>
+
+        <StructureChart data={structure(inp)} links={structureLinks(inp)} />
 
         <SensoryChart rows={rows} goalLabel={ctxText(ctx)} afterLabel={picked ? `Sau “${picked.title}”` : undefined} notes={notes.map((n) => n.text)} />
 
