@@ -266,7 +266,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
                   <ul>{article.src.map((k) => <li key={k}><a href={ARTICLE_SOURCES[k][1]} target="_blank" rel="noopener noreferrer" lang="en">{ARTICLE_SOURCES[k][0]}</a></li>)}</ul>
                 </details>
               )}
-              <p className="small muted">Thông tin để tham khảo khi tự pha, không thay lời khuyên của bác sĩ da liễu.</p>
+              <p className="small muted">Số phần trăm ở phần tác dụng là nồng độ trong nghiên cứu. Khi pha, theo liều thường dùng và giới hạn pháp lý trên trang này. Bài viết không thay lời khuyên của bác sĩ da liễu.</p>
             </section>
           )}
 

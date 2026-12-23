@@ -100,7 +100,7 @@ const ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_magnesium_ascorbyl_phosphate: {
     lead: 'Magie ascorbyl phosphat (MAP) là dẫn xuất vitamin C bền, dịu, thường dùng trong kem dưỡng sáng da.',
-    does: 'Kem chứa 10% MAP từng cho thấy da sáng lên trong nghiên cứu nhỏ. Tuy vậy, có nghiên cứu khác không thấy MAP làm tăng lượng vitamin C trong da, nên bằng chứng chưa thống nhất.',
+    does: 'Kem chứa 10% MAP, cao hơn nhiều so với liều thường dùng, từng cho thấy da sáng lên trong nghiên cứu nhỏ. Tuy vậy, có nghiên cứu khác không thấy MAP làm tăng lượng vitamin C trong da, nên bằng chứng chưa thống nhất.',
     suits: 'Hợp với da khô, da nhạy cảm không chịu được vitamin C dạng axit.',
     making: 'Tan chậm trong nước, nên rắc từ từ và khuấy đều. Tránh công thức quá axit. MAP là muối nên thử độ đặc trước nếu dùng chất tạo gel nhạy với muối.',
     src: ['vitC', 'vitCDeriv', 'pigment'],
@@ -122,7 +122,7 @@ const ARTICLES: Record<string, IngredientArticle> = {
   // Retinoid
   ing_retinol: {
     lead: 'Retinol là vitamin A dùng trong mỹ phẩm chống lão hoá, có nhiều bằng chứng nhưng dễ gây khô và bong da khi mới dùng.',
-    does: 'Da chuyển retinol thành axit retinoic, chất thúc đẩy tái tạo tế bào và tạo collagen. Trong một tổng quan, công thức 0,3% cho kết quả gần bằng 1% mà dễ chịu hơn. Cần khoảng 12 tuần để thấy thay đổi.',
+    does: 'Da chuyển retinol thành axit retinoic, chất thúc đẩy tái tạo tế bào và tạo collagen. Trong một tổng quan, công thức 0,3% cho kết quả gần bằng 1% mà dễ chịu hơn, nên không cần vượt mức EU cho phép là 0,3%. Cần khoảng 12 tuần để thấy thay đổi.',
     suits: `Hợp với da có nếp nhăn, da sạm do nắng và da mụn. Bắt đầu 2 đến 3 tối mỗi tuần, dùng kem dưỡng đi kèm. ${PREGNANT}`,
     making: 'Tính liều theo lượng retinol thật có trong dung dịch pha sẵn, không theo khối lượng dung dịch. Thêm ở bước nguội, tránh sáng, dùng chai hút chân không.',
     src: ['retinoid', 'retinoidCosmetic'],
@@ -143,7 +143,7 @@ const ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_bakuchiol: {
     lead: 'Bakuchiol là chất chiết từ cây Psoralea corylifolia, thường được gọi là lựa chọn thay thế retinol cho da nhạy cảm.',
-    does: 'Thử nghiệm 12 tuần trên 44 người so bakuchiol 0,5% dùng hai lần mỗi ngày với retinol 0,5% dùng một lần. Cả hai làm giảm nếp nhăn và vết sạm như nhau, nhóm retinol bong da và châm chích nhiều hơn.',
+    does: 'Thử nghiệm 12 tuần trên 44 người so bakuchiol 0,5% dùng hai lần mỗi ngày với retinol 0,5% dùng một lần. Cả hai làm giảm nếp nhăn và vết sạm như nhau, nhóm retinol bong da và châm chích nhiều hơn. Mức retinol 0,5% này cao hơn giới hạn 0,3% của EU hiện nay.',
     suits: 'Hợp với người không chịu được retinol. Bakuchiol không phải vitamin A, nhưng dữ liệu cho phụ nữ mang thai còn thiếu, nên vẫn cần hỏi bác sĩ.',
     making: 'Tan trong dầu, là chất lỏng sánh màu vàng nhạt. Chọn loại có độ tinh khiết cao vì bột hạt thô có thể chứa psoralen gây bỏng nắng.',
     src: ['bakuchiol'],
@@ -208,7 +208,7 @@ const ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_tranexamic_acid: {
     lead: 'Axit tranexamic là hoạt chất hỗ trợ làm mờ nám và vết thâm, tan tốt trong nước và khá dịu.',
-    does: 'Các thử nghiệm dạng bôi 5% cho kết quả với nám ngang hydroquinone, có thử nghiệm còn tốt hơn. Nồng độ thấp trong mỹ phẩm có ít dữ liệu hơn. Nám dễ quay lại nếu không chống nắng.',
+    does: 'Các thử nghiệm dạng bôi 5% cho kết quả với nám ngang hydroquinone, có thử nghiệm còn tốt hơn. Mỹ phẩm thường chỉ dùng 2 đến 3%, mức này có ít dữ liệu hơn. Nám dễ quay lại nếu không chống nắng.',
     suits: 'Hợp với da có nám, thâm sau mụn. Người từng bị huyết khối hoặc đang dùng thuốc đông máu nên hỏi bác sĩ trước.',
     making: 'Tan hoàn toàn trong nước, bền và hợp với nhiều nền. Mua loại dùng cho mỹ phẩm, không lấy thuốc uống hay thuốc tiêm để pha.',
     src: ['melasma'],
@@ -229,7 +229,7 @@ const ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_kojic_acid: {
     lead: 'Axit kojic là chất làm sáng thu được khi lên men nấm, hiệu quả khá rõ nhưng dễ kích ứng và dễ đổi màu.',
-    does: 'Chất này ức chế enzym tạo sắc tố. Nghiên cứu về nám thường dùng 1 đến 2% và hay phối thêm hoạt chất khác, còn loại 0,75% yếu hơn hydroquinone 4%.',
+    does: 'Chất này ức chế enzym tạo sắc tố. Nghiên cứu về nám thường dùng 1 đến 2% và hay phối thêm hoạt chất khác, còn loại 0,75% yếu hơn hydroquinone 4%. EU chỉ cho phép tối đa 1%, nên không pha theo mức 2%.',
     suits: 'Hợp với đốm nâu và nám ở da khoẻ. Da nhạy cảm nên tránh hoặc thử trước 24 đến 48 giờ ở mặt trong cánh tay.',
     making: 'Tan trong nước ấm. Sản phẩm dễ ngả vàng nâu khi gặp sáng, không khí và ion sắt, nên thêm chất tạo phức và dùng chai tối màu.',
     src: ['melasma', 'pigment'],
@@ -279,7 +279,7 @@ const ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_allantoin: {
     lead: 'Allantoin là chất làm dịu và làm mềm da, thường có trong kem cho da nhạy cảm và da khô.',
-    does: 'Giúp lớp sừng mềm và da bớt rát. Tổng quan ghi nhận liều thường gặp trong sản phẩm là 0,1 đến 2% và an toàn cho da nhạy cảm. Bằng chứng về hiệu quả khi dùng riêng còn khiêm tốn.',
+    does: 'Giúp lớp sừng mềm và da bớt rát. Tổng quan đánh giá allantoin an toàn cho da nhạy cảm. Bằng chứng về hiệu quả khi dùng riêng còn khiêm tốn.',
     suits: 'Hợp với mọi loại da, kể cả da nhạy cảm.',
     making: 'Chỉ tan khoảng 0,5% trong nước ở nhiệt độ phòng. Cho nhiều hơn sẽ nổi tinh thể như cát. Hoà trong nước ấm rồi để nguội và kiểm tra lại.',
     src: ['overview'],
@@ -379,7 +379,7 @@ const ARTICLES: Record<string, IngredientArticle> = {
   // Da dầu, mụn
   ing_tea_tree_oil: {
     lead: 'Tinh dầu tràm trà có tính kháng khuẩn, hay dùng cho da mụn, nhưng cũng là tinh dầu dễ gây dị ứng nếu để cũ.',
-    does: 'Gel 5% giảm mụn tốt hơn giả dược trong thử nghiệm trên người bị mụn nhẹ đến vừa. Tổng quan mới hơn cho rằng các nghiên cứu quá khác nhau để kết luận chắc chắn.',
+    does: 'Gel 5% giảm mụn tốt hơn giả dược trong thử nghiệm trên người bị mụn nhẹ đến vừa. Mức 5% dễ kích ứng hơn liều tự pha thường dùng là 0,5 đến 1%. Tổng quan mới hơn cho rằng các nghiên cứu quá khác nhau để kết luận chắc chắn.',
     suits: 'Hợp với da dầu mụn khoẻ. Da nhạy cảm, trẻ nhỏ và phụ nữ mang thai nên tránh. Không bôi tinh dầu nguyên chất lên da.',
     making: 'Không tan trong nước, cần chất hoà tan hoặc pha dầu. Ghi ngày mở nắp, bỏ chai cũ vì tinh dầu oxy hoá là nguyên nhân gây dị ứng chính.',
     src: ['teaTree', 'teaTreeReview'],

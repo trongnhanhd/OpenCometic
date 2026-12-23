@@ -11,7 +11,7 @@ for (const id of ARTICLE_IDS) {
   if (!seed.includes(`'${id}'`)) bad.push(`${id}: không có trong seed`)
   for (const k of ['lead', 'does', 'suits', 'making'] as const) {
     const n = a[k].length
-    if (n < 30 || n > 420) bad.push(`${id}.${k}: dài ${n} ký tự`)
+    if (n < 30 || n > 460) bad.push(`${id}.${k}: dài ${n} ký tự`)
     if (/[—→]/.test(a[k])) bad.push(`${id}.${k}: có gạch ngang dài hoặc mũi tên`)
     if (!/[.]$/.test(a[k])) bad.push(`${id}.${k}: thiếu dấu chấm cuối`)
   }
