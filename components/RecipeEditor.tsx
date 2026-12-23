@@ -17,7 +17,7 @@ import JourneyBar from './journey/JourneyBar'
 import OwnMap from './journey/OwnMap'
 import IngredientPick, { pickOptions } from './IngredientPick'
 import BriefStep from './recipes/design/BriefStep'
-import ComparePanel, { LegalChip, type Target } from './recipes/design/ComparePanel'
+import ComparePanel, { LegalChip, ViewIngredient, type Target } from './recipes/design/ComparePanel'
 import CostStep from './recipes/design/CostStep'
 import { checkHazards } from '@/lib/hazards'
 import Hazards from './Hazards'
@@ -246,10 +246,17 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
   }
   const pickCandidate = (c: Candidate, t: Target) => {
     if (t.row) {
-      setIngredient(t.row.pi, t.row.ii, c.ing.id, { name: ingById.get(c.ing.id)?.label ?? c.ing.name, percentage: String(c.pct) }, t.fn)
+      // Dòng có thể đã dời chỗ từ lúc mở bảng so sánh (thêm, xoá dòng khác) nên tìm lại theo nguyên liệu
+      const { ing, pi: p0, ii: i0 } = t.row
+      const same = (pi: number, ii: number) => s.phases[pi]?.items[ii]?.ingredient_id === ing.id
+      const at = same(p0, i0) ? [p0, i0] : s.phases.flatMap((p, pi) => p.items.map((_, ii) => [pi, ii])).find(([pi, ii]) => same(pi, ii))
+      if (!at) return setTarget(null)
+      setIngredient(at[0], at[1], c.ing.id, { name: ingById.get(c.ing.id)?.label ?? c.ing.name, percentage: String(c.pct) }, t.fn)
       setTarget(null)
     } else addIngredient(c.ing, c.pct, t.fn)
   }
+  /** Thêm thành dòng mới. Đang so để thay thì tỷ lệ của ứng viên là của dòng cũ, nên lấy lại tỷ lệ khởi đầu */
+  const addCandidate = (c: Candidate, t: Target) => addIngredient(c.ing, t.row ? startPct(c.ing, c.cap) : c.pct, t.fn)
   function quickAdd(id: string) {
     const ing = library.get(id)
     if (!ing) return
@@ -517,7 +524,7 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
           </div>
           {target && (
             <ComparePanel key={target.row ? `r${target.row.ing.id}` : 'moi'} target={target} onTarget={setTarget} find={find} conflict={conflict} ready={!!data} failed={dataFailed}
-              onPick={pickCandidate} onClose={() => setTarget(null)} criteria={`Theo yêu cầu: ${criteria}`} />
+              onPick={pickCandidate} onAdd={addCandidate} onClose={() => setTarget(null)} criteria={`Theo yêu cầu: ${criteria}`} />
           )}
           {lockedAreas.length > 0 && <p className="muted small wide m-0">Kiểm giới hạn của {lockedAreas.map(regionName).join(', ')} khi soạn dành cho gói Pro.</p>}
           <datalist id="ing-options">
@@ -549,13 +556,14 @@ export default function RecipeEditor({ initial, ingredients, equipment, tags, cl
                           <input list="ing-options" value={nameOf(it)} onChange={(e) => typeName(pi, ii, e.target.value)}
                             onBlur={() => { if (ing && it.name !== ing.label) setItem(pi, ii, { name: ing.label }) }}
                             className="select-m ing-input" placeholder="Gõ tên nguyên liệu" aria-label="Tên nguyên liệu" maxLength={120} autoComplete="off" />
-                          {ing?.typical && <div className="muted small">Thường dùng {ing.typical}</div>}
-                          {lib && (
+                          {(lib || ing?.typical) && (
                             <div className="row-tools">
-                              <LegalChip {...legalOf(lib.id)} />
+                              {ing?.typical && <span className="mini-fact" title={`Thường dùng ${ing.typical}`}><Icon name="tune" label="Thường dùng" /> {ing.typical}</span>}
+                              {lib && <LegalChip {...legalOf(lib.id)} compact />}
                               {rule && <span className="verdict warn">{rule}</span>}
-                              {lib.id !== WATER && lib.functions.length > 0 && (
-                                <button type="button" className="link-btn small" onClick={() => compare({ fn: lib.functions[0], row: { pi, ii, ing: lib, pct: parseFloat(it.percentage) || 0, skin: skinFit(lib, s.skin_types), price: prices.get(lib.id) ?? null } })}>So sánh, thay thế</button>
+                              {lib && <ViewIngredient id={lib.id} name={lib.name} />}
+                              {lib && lib.id !== WATER && lib.functions.length > 0 && (
+                                <button type="button" className="mini-act" title="So sánh, thay thế" aria-label={`So sánh, thay thế ${lib.name}`} onClick={() => compare({ fn: lib.functions[0], row: { pi, ii, ing: lib, pct: parseFloat(it.percentage) || 0, skin: skinFit(lib, s.skin_types), price: prices.get(lib.id) ?? null } })}><Icon name="compare_arrows" /></button>
                               )}
                             </div>
                           )}
