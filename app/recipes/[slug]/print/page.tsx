@@ -133,7 +133,7 @@ export default async function PrintPage({
           const fp = flow.phases[i]
           const sum = p.items.reduce((s, it) => s + Number(it.percentage), 0)
           return (
-            <table key={p.code} className="sheet-table">
+            <div key={p.code} className="sheet-scroll"><table className="sheet-table">
               <caption>
                 <span className={`sheet-phase k-${fp?.kind ?? 'cold'}`}>Pha {p.code}</span> {p.name_vi}
                 <span className="small muted"> · {KIND[fp?.kind ?? 'cold']}{fp?.temp && `, ${range(fp.temp)}`}</span>
@@ -152,7 +152,7 @@ export default async function PrintPage({
                 ))}
               </tbody>
               <tfoot><tr><td colSpan={2}>Cộng pha {p.code}</td><td className="num">{vn(sum, 1)}</td><td className="num">{vn((sum * batch) / 100)}</td>{pro && <><td /><td /></>}</tr></tfoot>
-            </table>
+            </table></div>
           )
         })}
       </section>
@@ -189,7 +189,7 @@ export default async function PrintPage({
           <dt>Màu, mùi, kết cấu</dt><dd />
           <dt>Điều chỉnh so với công thức</dt><dd />
         </dl>
-        <table className="sheet-table mt-s">
+        <div className="sheet-scroll"><table className="sheet-table mt-s">
           <caption>Theo dõi mẫu lưu</caption>
           <thead><tr><th>Mốc</th><th>Ngày</th><th>Tách lớp</th><th>Đổi màu/mùi</th><th>Nấm, đốm lạ</th><th>Ghi chú</th></tr></thead>
           <tbody>
@@ -197,7 +197,7 @@ export default async function PrintPage({
               <tr key={m}><td>{m}</td><td /><td><span className="sheet-box" aria-hidden="true" /></td><td><span className="sheet-box" aria-hidden="true" /></td><td><span className="sheet-box" aria-hidden="true" /></td><td /></tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
         <p className="small muted">Thử trên vùng da nhỏ 24–48 giờ trước khi dùng thường xuyên. Có dấu hiệu bất thường ở bất kỳ mốc nào thì bỏ cả mẻ.</p>
       </section> : <p className="small muted">Thử trên vùng da nhỏ 24–48 giờ trước khi dùng thường xuyên.</p>}
 

@@ -14,9 +14,10 @@ const cell = (v: string | number | null | undefined) => {
 export async function GET(request: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const { supabase, user, profile, isPremium } = await getViewer()
+  if (!user) return NextResponse.json({ error: 'Đăng nhập để tải bảng thành phần' }, { status: 401 })
   const r = await loadRecipe(supabase, slug)
   if (!r) return NextResponse.json({ error: 'Không tìm thấy công thức' }, { status: 404 })
-  if (r.visibility === 'premium' && !isPremium && r.author_id !== user?.id) {
+  if (r.visibility === 'premium' && !isPremium && r.author_id !== user.id) {
     return NextResponse.json({ error: 'Công thức Pro chỉ tải về được khi có gói Pro còn hạn' }, { status: 403 })
   }
   const b = Number(request.nextUrl.searchParams.get('batch'))
@@ -32,7 +33,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     ['Giấy phép', r.license],
     ['Nguồn', `${request.nextUrl.origin}/recipes/${r.slug}`],
     // Bản tải công thức Pro/độc quyền ghi tên người tải để truy vết khi bị chia sẻ lại
-    ...(r.visibility !== 'public' && r.author_id !== user?.id ? [['Cấp cho', `${viewerMark(user, profile)} (không được chia sẻ lại)`]] : []),
+    ...(r.visibility !== 'public' && r.author_id !== user.id ? [['Cấp cho', `${viewerMark(user, profile)} (không được chia sẻ lại)`]] : []),
   ]
   const csv = '﻿' + rows.map((row) => row.map(cell).join(',')).join('\r\n') + '\r\n'
   return new NextResponse(csv, {

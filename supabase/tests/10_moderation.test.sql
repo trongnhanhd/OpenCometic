@@ -52,7 +52,7 @@ select tests.eq((select count(*) from public.safety_warnings where status = 'app
 select tests.eq((select count(*) from public.ingredients)::int, 4391, 'khách đọc được dữ liệu tham chiếu');
 select tests.throws($$select public.save_recipe('{"title_vi":"abc"}')$$, 'permission denied', 'khách không gọi được save_recipe');
 select tests.throws($$select public.review_warning('wrn_i_almond','approved')$$, 'permission denied', 'khách không gọi được review_warning');
-select tests.throws($$select * from public.validate_recipe('rcp_lip_balm')$$, 'Không tìm thấy', 'khách không xem kiểm tra của bản chưa xuất bản');
+select tests.throws($$select * from public.validate_recipe('rcp_lip_balm')$$, 'permission denied', 'khách không xem kiểm tra của bản chưa xuất bản');
 select tests.throws($$select count(*) from public.moderation_events$$, 'permission denied', 'khách không đọc lịch sử kiểm duyệt');
 reset role;
 

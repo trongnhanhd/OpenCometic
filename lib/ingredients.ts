@@ -104,6 +104,9 @@ export const REVIEW_CRITERIA = [
 ] as const
 
 /** Khoảng dùng thường gặp, dấu phẩy thập phân */
+/** Chất bị cấm hoặc không được tự pha: thư viện ghi liều tối đa bằng 0 */
+export const isBanned = (i: { typical_use_max: number | null }) => i.typical_use_max !== null && Number(i.typical_use_max) === 0
+
 export function doseRange(min: number | null, max: number | null) {
   const f = (n: number) => n.toLocaleString('vi-VN', { maximumFractionDigits: 3 })
   if (min != null && max != null) return min === max ? `${f(min)}%` : `${f(min)}–${f(max)}%`
