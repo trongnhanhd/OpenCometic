@@ -15,6 +15,7 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Nguyên liệu hợp với làn da của bạn',
   description: 'Phân tích hồ sơ da và xếp hạng nguyên liệu nên dùng, dùng được và nên tránh, kèm lý do và mức dùng.',
+  alternates: { canonical: '/skin-match' },
 }
 
 type SP = { hs?: string; st?: string; sens?: string; c?: string | string[]; pref?: string | string[]; cz?: string }

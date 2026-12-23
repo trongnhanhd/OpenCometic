@@ -1,3 +1,5 @@
+import JsonLd from '@/components/JsonLd'
+import { breadcrumbLd, clip } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import UserLink from '@/components/UserLink'
@@ -26,25 +28,26 @@ async function load(id: string) {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const r = await load((await params).id)
   if (!r?.post) return { title: 'Không tìm thấy' }
-  const description = (r.post.seo_description ?? r.post.body).slice(0, 180)
+  const description = clip(r.post.seo_description ?? r.post.body)
   const visible = r.post.status === 'visible'
   return {
     title: r.post.title,
     description,
+    alternates: { canonical: `/community/${r.post.id}` },
     robots: visible ? undefined : { index: false, follow: false },
-    openGraph: visible ? { type: 'article', title: r.post.title, description, url: `/community/${r.post.id}` } : undefined,
+    openGraph: visible ? { type: 'article', title: r.post.title, description, url: `/community/${r.post.id}`, images: ['/opengraph-image'] } : undefined,
   }
 }
 
 /**
- * Dữ liệu có cấu trúc schema.org: giúp Google hiểu đây là bài viết, hỏi đáp hay bài đánh giá
+ * Dữ liệu có cấu trúc schema.org: giúp Google hiểu đây là bài thảo luận hay bài đánh giá
  * có chấm sao, nhờ đó bài dễ hiện kèm sao trong kết quả tìm kiếm.
  */
 function jsonLd(p: ForumPost) {
   const base = {
     '@context': 'https://schema.org',
     headline: p.title,
-    description: (p.seo_description ?? p.body).slice(0, 300),
+    description: clip(p.seo_description ?? p.body, 300),
     datePublished: p.created_at,
     dateModified: p.updated_at,
     author: { '@type': 'Person', name: p.author?.display_name ?? 'Thành viên OpenCosmetic' },
@@ -60,7 +63,7 @@ function jsonLd(p: ForumPost) {
       reviewRating: { '@type': 'Rating', ratingValue: p.rating, bestRating: 5, worstRating: 1 },
     }
   }
-  return { ...base, '@type': p.category === 'question' ? 'QAPage' : 'Article' }
+  return { ...base, '@type': 'DiscussionForumPosting', text: clip(p.body, 1000), url: base.mainEntityOfPage }
 }
 
 export default async function PostPage({ params }: { params: Promise<Params> }) {
@@ -123,7 +126,10 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
         </header>
 
         {p.status === 'visible' && (
-          <script type="application/ld+json">{JSON.stringify(jsonLd(p))}</script>
+          <>
+            <JsonLd data={jsonLd(p)} />
+            <JsonLd data={breadcrumbLd([['Cộng đồng', '/community'], [p.title, `/community/${p.id}`]])} />
+          </>
         )}
         <div className="card post-body"><LinkedText text={p.body} /></div>
 

@@ -8,12 +8,23 @@ import Icon, { type IconName } from '@/components/Icon'
 import ProTab from '@/components/recipes/ProTab'
 import RankStrip from '@/components/recipes/RankStrip'
 import HomeStart from '@/components/recipes/HomeStart'
+import JsonLd from '@/components/JsonLd'
+import { SITE_URL } from '@/lib/supabase/env'
 import { redirect } from 'next/navigation'
 import { categoryIcon } from '@/lib/tile-icons'
 
 export const dynamic = 'force-dynamic'
 
 type Search = { q?: string; category?: string; tag?: string; difficulty?: string; kv?: string; da?: string; tab?: string; hs?: string; dat?: string; sort?: string; n?: string; loai?: string }
+
+/** Tên trang và logo cho máy tìm kiếm */
+const SITE_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', name: 'OpenCosmetic', url: `${SITE_URL}/`, inLanguage: 'vi' },
+    { '@type': 'Organization', name: 'OpenCosmetic', url: `${SITE_URL}/`, logo: `${SITE_URL}/brand/logo.png` },
+  ],
+}
 
 /** Mỗi lần hiện thêm bao nhiêu công thức */
 const PAGE = 12
@@ -29,7 +40,9 @@ const tabOf = (t?: string) => TABS.find((x) => x.key === (t ?? '')) ?? TABS[0]
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Search> }) {
   const t = tabOf((await searchParams).tab)
-  return t.key ? { title: t.title } : {}
+  return t.key
+    ? { title: `${t.title} · OpenCosmetic`, description: 'Công thức ý tưởng dành cho thành viên Pro và công thức thiết kế riêng theo làn da.', alternates: { canonical: `/?tab=${t.key}` } }
+    : { alternates: { canonical: '/', languages: { vi: '/', en: '/en' } } }
 }
 
 export default async function Home({ searchParams }: { searchParams: Promise<Search> }) {
@@ -41,6 +54,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
   const browsing = !(sp.q?.trim() || sp.category || sp.tag || sp.difficulty || sp.kv || sp.da || sp.sort || sp.n)
   return (
     <>
+      {tab.key === '' && browsing && <JsonLd data={SITE_LD} />}
       <header className="page-head hub-head">
         <h1>{tab.key === 'pro' ? 'Công thức Pro' : 'Công thức mỹ phẩm tự làm'}</h1>
         {tab.key === 'pro'

@@ -7,7 +7,7 @@ import Icon from '@/components/Icon'
 import { LogoSvg } from '@/lib/brand-icon'
 import { gateMessage } from '@/lib/login-gate'
 
-export const metadata = { title: 'Đăng nhập' }
+export const metadata = { title: 'Đăng nhập', robots: { index: false } }
 
 async function sendLink(form: FormData) {
   'use server'

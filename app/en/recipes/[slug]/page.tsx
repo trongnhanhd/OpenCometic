@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title,
     description,
     alternates: { canonical: `/en/recipes/${slug}`, languages: { vi: `/recipes/${slug}`, en: `/en/recipes/${slug}` } },
-    openGraph: { type: 'article', siteName: 'OpenCosmetic', locale: 'en_US', url: `/en/recipes/${slug}`, title, description },
+    openGraph: { type: 'article', siteName: 'OpenCosmetic', locale: 'en_US', url: `/en/recipes/${slug}`, title, description, images: ['/opengraph-image'] },
   }
 }
 

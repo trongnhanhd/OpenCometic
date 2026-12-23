@@ -13,6 +13,7 @@ export const dynamic = 'force-dynamic'
 export const metadata = {
   title: 'Nâng cấp gói: Miễn phí và Pro',
   description: 'So sánh gói Miễn phí và gói Pro của OpenCosmetic: công thức do ban biên tập soạn, công cụ tối ưu, học từ phản hồi da, pháp lý.',
+  alternates: { canonical: '/nang-cap' },
 }
 
 type Plan = { id: string; name_vi: string; months: number; price_vnd: number }

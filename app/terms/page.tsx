@@ -2,7 +2,11 @@ import Link from 'next/link'
 import { LICENSE_NAME, LICENSE_URL } from '@/lib/labels'
 import DocLayout from '@/components/DocLayout'
 
-export const metadata = { title: 'Điều khoản sử dụng' }
+export const metadata = {
+  title: 'Điều khoản sử dụng',
+  description: 'Điều khoản sử dụng OpenCosmetic: trách nhiệm khi tự làm mỹ phẩm, bán sản phẩm tự làm, nội dung bạn đăng và tài khoản.',
+  alternates: { canonical: '/terms' },
+}
 
 export default function TermsPage() {
   return (

@@ -10,6 +10,7 @@ export const metadata = {
   title: 'Quy định mỹ phẩm 6 khu vực',
   description:
     'Tóm tắt quy định mỹ phẩm tại Việt Nam, ASEAN, EU, Hoa Kỳ, Trung Quốc và Hàn Quốc: cơ quan quản lý, thủ tục đưa ra thị trường, ghi nhãn, quy tắc thành phần.',
+  alternates: { canonical: '/legal' },
 }
 
 type SP = { f?: string; pt?: string; kv?: string | string[]; ph?: string; recipe?: string }

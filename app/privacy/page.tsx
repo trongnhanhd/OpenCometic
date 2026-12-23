@@ -1,5 +1,9 @@
 import DocLayout from '@/components/DocLayout'
-export const metadata = { title: 'Chính sách quyền riêng tư' }
+export const metadata = {
+  title: 'Chính sách quyền riêng tư',
+  description: 'OpenCosmetic lưu những dữ liệu nào, dùng vào việc gì, phần nào hiện công khai và cách xoá dữ liệu của bạn.',
+  alternates: { canonical: '/privacy' },
+}
 
 export default function Privacy() {
   return (
