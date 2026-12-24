@@ -122,9 +122,9 @@ returns jsonb language sql stable security definer set search_path = '' as $fn$
     'regions', (select jsonb_agg(jsonb_build_object('code', per.code, 'state', per.state) order by per.position) from per),
     'checks', jsonb_build_object(
       'total_pct', (select coalesce(trim_scale(sum(it.pct)), 0) from it), 'has_water', r.contains_water,
-      'preservatives', (select coalesce(jsonb_agg(it.inci_name order by it.inci_name) filter (where 'preservative' = any(it.functions)), '[]') from it),
+      'preservatives', (select coalesce(jsonb_agg(it.inci_name order by it.inci_name collate "C") filter (where 'preservative' = any(it.functions)), '[]') from it),
       'allergens', to_jsonb(public.recipe_allergens(r.id))),
-    'findings', (select coalesce(jsonb_agg(jsonb_strip_nulls(to_jsonb(f)) order by f.level, f.code, f.name, f.limit_pct), '[]') from f))
+    'findings', (select coalesce(jsonb_agg(jsonb_strip_nulls(to_jsonb(f)) order by f.level, f.code, f.name collate "C", f.limit_pct), '[]') from f))
   from r
 $fn$;
 
