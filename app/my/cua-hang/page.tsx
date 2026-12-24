@@ -5,6 +5,7 @@ import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
 import { formatVnd, isFuture } from '@/lib/labels'
 import { discountText, vnDate } from '@/lib/promotions'
+import { AUTO_CONFIRM_DAYS } from '@/lib/commissions'
 import { CHANNEL, SHOP_COMMISSION_SELECT, offerTerms, shopCommissionState, type ShopCommission } from '@/lib/shops'
 import { getViewer } from '@/lib/supabase/server'
 import { createPromo, editPromo, payCommissions, saveProgram, setAffiliateStatus, togglePromo, voidCommission } from './actions'
@@ -36,7 +37,7 @@ export default async function MyShopPage() {
     supabase.from('shop_programs').select('enabled, commission_pct, hold_days, terms').eq('owner_id', user.id).maybeSingle(),
     supabase.from('shop_affiliates').select('id, member_id, payout_info, status, clicks, created_at, member:profiles!shop_affiliates_member_id_fkey(display_name)').eq('owner_id', user.id).order('created_at', { ascending: false }).limit(500),
     supabase.from('shop_commissions').select(SHOP_COMMISSION_SELECT).eq('owner_id', user.id).order('created_at', { ascending: false }).limit(100),
-    supabase.from('shop_commissions').select('member_id, amount_vnd').eq('owner_id', user.id).eq('status', 'pending').lte('available_at', new Date().toISOString()).limit(1000),
+    supabase.from('shop_commissions').select('member_id, amount_vnd, denied_at, note').eq('owner_id', user.id).eq('status', 'pending').lte('available_at', new Date().toISOString()).limit(1000),
     supabase.from('kit_requests').select('promo_id, affiliate_id, quantity, unit_price_vnd, discount_vnd, status, kit:recipe_kits!inner(seller_id)').eq('kit.seller_id', user.id).not('status', 'in', '(declined,withdrawn,returned)').limit(1000),
     supabase.from('premium_plans').select('id', { count: 'exact', head: true }).eq('tier', 'business').eq('active', true),
   ])
@@ -58,7 +59,12 @@ export default async function MyShopPage() {
     if (o.affiliate_id) sales.set(o.affiliate_id, (sales.get(o.affiliate_id) ?? 0) + 1)
   }
   const due = new Map<string, number>()
-  for (const c of (dueRows ?? []) as { member_id: string | null; amount_vnd: number }[]) if (c.member_id) due.set(c.member_id, (due.get(c.member_id) ?? 0) + c.amount_vnd)
+  const denied = new Map<string, { at: string; note: string | null }>()
+  for (const c of (dueRows ?? []) as { member_id: string | null; amount_vnd: number; denied_at: string | null; note: string | null }[]) {
+    if (!c.member_id) continue
+    due.set(c.member_id, (due.get(c.member_id) ?? 0) + c.amount_vnd)
+    if (c.denied_at && c.denied_at > (denied.get(c.member_id)?.at ?? '')) denied.set(c.member_id, { at: c.denied_at, note: c.note })
+  }
   const dueTotal = [...due.values()].reduce((n, x) => n + x, 0)
 
   if (!on && promos.length === 0 && !program) {
@@ -110,6 +116,11 @@ export default async function MyShopPage() {
                   <dt>Số tiền</dt><dd><strong>{formatVnd(amount)}</strong></dd>
                   <dt>Nhận tiền qua</dt><dd>{affiliates.find((a) => a.member_id === member)?.payout_info}</dd>
                 </dl>
+                {denied.has(member) && (
+                  <p className="notice m-0">
+                    Người này báo chưa nhận được lần chuyển trước (ngày báo {vnDate(denied.get(member)!.at)}{denied.get(member)!.note && `, mã giao dịch ${denied.get(member)!.note}`}). Hãy tra lại giao dịch đó trước khi chuyển lần nữa.
+                  </p>
+                )}
                 <form action={payCommissions} className="promo-form">
                   <input type="hidden" name="member_id" value={member} /><input type="hidden" name="amount" value={amount} />
                   <label className="field"><span>Mã giao dịch</span><input name="note" maxLength={300} /></label>
@@ -118,7 +129,7 @@ export default async function MyShopPage() {
               </div>
             ))}
           </div>
-          <p className="small muted">Bạn chuyển khoản thẳng cho người tiếp thị rồi bấm “Đã chuyển”. Cửa hàng tự kê khai thuế cho khoản chi này. Khoản quá hạn hơn 7 ngày sẽ hiện với người muốn tiếp thị cho bạn.</p>
+          <p className="small muted">Bạn chuyển khoản thẳng cho người tiếp thị rồi bấm “Đã chuyển”. Họ không trả lời trong {AUTO_CONFIRM_DAYS} ngày thì khoản này tự xác nhận. Cửa hàng tự kê khai thuế cho khoản chi này. Khoản quá hạn hơn 7 ngày sẽ hiện với người muốn tiếp thị cho bạn.</p>
         </section>
       )}
 
@@ -233,7 +244,7 @@ export default async function MyShopPage() {
                   <td>{vnDate(c.created_at)}{c.order_id && <div className="row-sub"><Link href={`/my/orders?ban=1&don=${c.order_id}#don-${c.order_id}`}>Đơn #{c.order_id}</Link></div>}</td>
                   <td>{nameOf.get(c.member_id ?? '') ?? 'Tài khoản đã xoá'}</td>
                   <td className="num">{formatVnd(c.amount_vnd)}<div className="row-sub">{c.pct}% của {formatVnd(c.base_vnd)}</div></td>
-                  <td><span className={`chip${st.chip}`}>{st.text}</span>{c.note && <div className="row-sub">{c.note}</div>}</td>
+                  <td><span className={`chip${st.chip}`}>{st.text}</span>{st.sub && <div className="row-sub">{st.sub}</div>}{c.note && <div className="row-sub">{c.note}</div>}</td>
                   <td>{c.status === 'pending' && (
                     <details><summary className="small">Huỷ</summary>
                       <form action={voidCommission} className="stack">

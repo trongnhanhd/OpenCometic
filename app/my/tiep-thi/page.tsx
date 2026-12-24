@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation'
 import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
 import ShareButtons from '@/components/ShareButtons'
+import { autoConfirmAt, openPayments, reportUntil } from '@/lib/commissions'
 import { formatVnd } from '@/lib/labels'
 import { vnDate } from '@/lib/promotions'
 import { AFFILIATE_DAYS, SHOP_COMMISSION_SELECT, shopCommissionState, type ShopCommission } from '@/lib/shops'
@@ -32,14 +33,16 @@ function PayoutForm({ s, submit }: { s: Shop; submit: string }) {
 export default async function AffiliatePage() {
   const { supabase, user } = await getViewer()
   if (!user) redirect('/login?next=/my/tiep-thi')
-  const [{ data: rows }, { data: comRows }] = await Promise.all([
+  const [{ data: rows }, { data: comRows }, { data: paidRows }] = await Promise.all([
     supabase.rpc('affiliate_shops'),
     supabase.from('shop_commissions').select(SHOP_COMMISSION_SELECT).eq('member_id', user.id).order('created_at', { ascending: false }).limit(50),
+    supabase.from('shop_commissions').select('owner_id, amount_vnd, note, status, paid_at, denied_at').eq('member_id', user.id).eq('status', 'paid').order('paid_at', { ascending: false }).limit(500),
   ])
   const all = (rows ?? []) as Shop[]
   const mine = all.filter((s) => s.code)
   const others = all.filter((s) => !s.code)
   const commissions = (comRows ?? []) as ShopCommission[]
+  const payments = openPayments(paidRows ?? [])
   const nameOf = new Map(all.map((s) => [s.owner_id, s.shop]))
   const sum = (k: 'holding_vnd' | 'due_vnd' | 'received_vnd') => formatVnd(mine.reduce((n, s) => n + Number(s[k]), 0))
 
@@ -75,16 +78,20 @@ export default async function AffiliatePage() {
                       <p className="small muted m-0">Mở trang một bộ kit của cửa hàng để lấy liên kết riêng cho bộ kit đó.</p>
                     </>
                   ) : <p className="notice m-0">{s.status === 'blocked' ? 'Cửa hàng đã ngừng liên kết của bạn.' : 'Cửa hàng đang tạm đóng chương trình.'} Hoa hồng đã ghi vẫn được trả.</p>}
-                  {s.sent_vnd > 0 && (
-                    <form action={answerPayment} className="notice m-0">
-                      <input type="hidden" name="owner_id" value={s.owner_id} />
-                      <p className="mt-0">Cửa hàng báo đã chuyển {formatVnd(s.sent_vnd)}.</p>
+                  {payments.filter((p) => p.owner_id === s.owner_id).map((p) => (
+                    <form key={p.paid_at} action={answerPayment} className="notice m-0">
+                      <input type="hidden" name="owner_id" value={s.owner_id} /><input type="hidden" name="paid_at" value={p.paid_at} />
+                      <p className="mt-0">
+                        {vnDate(p.paid_at)}: cửa hàng báo đã chuyển <strong>{formatVnd(p.amount_vnd)}</strong>{p.note && <>, mã giao dịch {p.note}</>}.{' '}
+                        {p.received ? `Khoản này đã tự xác nhận. Chưa nhận được thì báo trước ngày ${vnDate(reportUntil(p.paid_at))}.`
+                          : !p.denied && `Không trả lời thì tự xác nhận ngày ${vnDate(autoConfirmAt(p.paid_at))}.`}
+                      </p>
                       <div className="promo-acts">
-                        <button className="btn pill small-btn" type="submit" name="received" value="1">Đã nhận</button>
+                        {!p.received && <button className="btn pill small-btn" type="submit" name="received" value="1">Đã nhận</button>}
                         <button className="btn secondary pill small-btn" type="submit" name="received" value="0">Chưa nhận</button>
                       </div>
                     </form>
-                  )}
+                  ))}
                   {s.terms && <p className="small prewrap m-0"><strong>Quy định:</strong> {s.terms}</p>}
                   <PayoutForm s={s} submit="Lưu" />
                 </div>
@@ -128,7 +135,7 @@ export default async function AffiliatePage() {
               return (
                 <tr key={c.id}><td>{vnDate(c.created_at)}</td><td>{nameOf.get(c.owner_id ?? '') ?? 'Cửa hàng đã đóng'}</td>
                   <td className="num">{formatVnd(c.amount_vnd)}<div className="row-sub">{c.pct}% của {formatVnd(c.base_vnd)}</div></td>
-                  <td><span className={`chip${st.chip}`}>{st.text}</span>{c.note && <div className="row-sub">{c.note}</div>}</td></tr>
+                  <td><span className={`chip${st.chip}`}>{st.text}</span>{st.sub && <div className="row-sub">{st.sub}</div>}{c.note && <div className="row-sub">{c.note}</div>}</td></tr>
               )
             })}</tbody>
           </table></div>

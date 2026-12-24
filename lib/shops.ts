@@ -1,5 +1,6 @@
 import { formatVnd } from './labels'
 import { discountText, vnDate } from './promotions'
+import { autoConfirmAt, commissionReceived } from './commissions'
 
 /** Khuyến mãi đang chạy của một cửa hàng (hàm shop_offers) */
 export type Offer = {
@@ -27,13 +28,15 @@ export { AFFILIATE_DAYS, affiliateCookie } from './affiliate'
 
 export type ShopCommission = {
   id: number; member_id: string | null; owner_id: string | null; order_id: number | null; base_vnd: number; pct: number; amount_vnd: number; status: string
-  available_at: string; note: string | null; paid_at: string | null; created_at: string
+  available_at: string; note: string | null; paid_at: string | null; denied_at: string | null; created_at: string
 }
-export const SHOP_COMMISSION_SELECT = 'id, owner_id, member_id, order_id, base_vnd, pct, amount_vnd, status, available_at, note, paid_at, created_at'
+export const SHOP_COMMISSION_SELECT = 'id, owner_id, member_id, order_id, base_vnd, pct, amount_vnd, status, available_at, note, paid_at, denied_at, created_at'
 
-export function shopCommissionState(c: Pick<ShopCommission, 'status' | 'available_at'>): { text: string; chip: string } {
+export function shopCommissionState(c: Pick<ShopCommission, 'status' | 'available_at' | 'paid_at' | 'denied_at'>): { text: string; chip: string; sub?: string } {
   if (c.status === 'void') return { text: 'Đã huỷ', chip: ' danger' }
   if (c.status === 'confirmed') return { text: 'Đã nhận tiền', chip: ' mint' }
-  if (c.status === 'paid') return { text: 'Báo đã chuyển', chip: '' }
+  if (commissionReceived(c)) return { text: 'Đã nhận tiền', chip: ' mint', sub: 'Tự xác nhận sau 14 ngày' }
+  if (c.status === 'paid') return { text: 'Báo đã chuyển', chip: '', sub: c.denied_at || !c.paid_at ? 'Chờ người tiếp thị trả lời' : `Tự xác nhận ngày ${vnDate(autoConfirmAt(c.paid_at))}` }
+  if (c.denied_at) return { text: 'Báo chưa nhận được', chip: ' danger' }
   return new Date(c.available_at).getTime() > Date.now() ? { text: `Chờ tới ${vnDate(c.available_at)}`, chip: '' } : { text: 'Tới hạn trả', chip: ' mint' }
 }

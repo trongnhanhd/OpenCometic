@@ -23,6 +23,6 @@ export async function joinShop(form: FormData) {
 export async function answerPayment(form: FormData) {
   const received = str(form, 'received') === '1'
   const supabase = await createClient()
-  const { error } = await supabase.rpc('answer_shop_payment', { p_owner: str(form, 'owner_id'), p_received: received })
+  const { error } = await supabase.rpc('answer_shop_payment', { p_owner: str(form, 'owner_id'), p_received: received, p_paid_at: str(form, 'paid_at') || null })
   await done(error, received ? 'Đã xác nhận nhận tiền.' : 'Đã báo cửa hàng kiểm tra lại.')
 }
