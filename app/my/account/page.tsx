@@ -4,7 +4,7 @@ import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
 import { isFuture } from '@/lib/labels'
-import { changeEmail, deleteAccount, setReminderEmails, signOutOthers } from './actions'
+import { changeEmail, deleteAccount, setNewsletter, setReminderEmails, signOutOthers } from './actions'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Tài khoản và bảo mật' }
@@ -19,7 +19,7 @@ export default async function AccountPage() {
   const { supabase, user, profile, premiumUntil, isAdmin } = await getViewer()
   if (!user) redirect('/login?next=/my/account')
 
-  const [{ data: myRecipes }, { data: openRequests }, { count: otherAdmins }, { count: owed }, { count: disputes }, { count: muted }] = await Promise.all([
+  const [{ data: myRecipes }, { data: openRequests }, { count: otherAdmins }, { count: owed }, { count: disputes }, { count: muted }, { count: subscribed }] = await Promise.all([
     supabase.from('recipes').select('status').eq('author_id', user.id),
     supabase.from('custom_requests').select('id').eq('member_id', user.id).in('status', ['paid', 'in_progress']),
     isAdmin
@@ -28,6 +28,7 @@ export default async function AccountPage() {
     supabase.from('shop_commissions').select('id', { count: 'exact', head: true }).eq('owner_id', user.id).eq('status', 'pending').not('member_id', 'is', null),
     supabase.from('kit_disputes').select('id, order:kit_requests!inner(kit:recipe_kits!inner(seller_id))', { count: 'exact', head: true }).eq('order.kit.seller_id', user.id).eq('status', 'open'),
     supabase.from('reminder_email_optouts').select('user_id', { count: 'exact', head: true }).eq('user_id', user.id),
+    supabase.from('newsletter_subscriptions').select('user_id', { count: 'exact', head: true }).eq('user_id', user.id),
   ])
   const recipes = (myRecipes ?? []) as { status: string }[]
   const kept = recipes.filter((r) => r.status === 'published' || r.status === 'archived').length
@@ -98,6 +99,17 @@ export default async function AccountPage() {
         <form action={setReminderEmails} className="row-actions">
           <span className={`chip${muted ? '' : ' mint'}`}>{muted ? 'Đang tắt' : 'Đang bật'}</span>
           <button className="btn secondary pill" type="submit" name="on" value={muted ? '1' : '0'}>{muted ? 'Bật thư nhắc' : 'Tắt thư nhắc'}</button>
+        </form>
+      </section>
+
+      <section className="card account-section" id="ban-tin" aria-labelledby="h-ban-tin">
+        <h2 id="h-ban-tin"><Icon name="mail" /> Bản tin</h2>
+        <p className="small muted">
+          Công thức mới, kiến thức nguyên liệu và ưu đãi từ OpenCosmetic, gửi tới email đăng nhập của bạn. Huỷ lúc nào cũng được, ở đây hoặc bằng liên kết cuối thư.
+        </p>
+        <form action={setNewsletter} className="row-actions">
+          <span className={`chip${subscribed ? ' mint' : ''}`}>{subscribed ? 'Đang nhận' : 'Chưa đăng ký'}</span>
+          <button className="btn secondary pill" type="submit" name="on" value={subscribed ? '0' : '1'}>{subscribed ? 'Huỷ nhận bản tin' : 'Nhận bản tin'}</button>
         </form>
       </section>
 

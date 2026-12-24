@@ -25,6 +25,17 @@ export async function setReminderEmails(form: FormData) {
   redirect(`${BACK}#thu-nhac`)
 }
 
+/** Đăng ký hoặc huỷ nhận bản tin. Chỉ bật khi người dùng tự bấm. */
+export async function setNewsletter(form: FormData) {
+  const { supabase, user } = await requireUser()
+  const on = form.get('on') === '1'
+  const { error } = on
+    ? await supabase.from('newsletter_subscriptions').upsert({ user_id: user.id }, { onConflict: 'user_id', ignoreDuplicates: true })
+    : await supabase.from('newsletter_subscriptions').delete().eq('user_id', user.id)
+  await setFlash(error ? 'err' : 'ok', error ? 'Chưa lưu được, hãy thử lại.' : on ? 'Đã đăng ký nhận bản tin.' : 'Đã huỷ nhận bản tin.')
+  redirect(`${BACK}#ban-tin`)
+}
+
 /** Đổi email đăng nhập. Supabase gửi liên kết xác nhận; email chỉ đổi khi bấm liên kết. */
 export async function changeEmail(form: FormData) {
   const { supabase, user } = await requireUser()

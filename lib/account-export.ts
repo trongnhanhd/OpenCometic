@@ -67,5 +67,6 @@ export const EXPORT_SOURCES: ExportSource[] = [
   { key: 'shop_affiliates', table: 'shop_affiliates', owner: 'member_id', label: 'Cửa hàng bạn tiếp thị' },
   { key: 'shop_commissions', table: 'shop_commissions', owner: 'member_id', label: 'Hoa hồng tiếp thị' },
   { key: 'shop_commissions_owed', table: 'shop_commissions', owner: 'owner_id', label: 'Hoa hồng cửa hàng của bạn trả' },
+  { key: 'newsletter_subscriptions', table: 'newsletter_subscriptions', owner: 'user_id', label: 'Đăng ký bản tin' },
   { key: 'notifications', table: 'notifications', owner: 'user_id', label: 'Thông báo' },
 ]
