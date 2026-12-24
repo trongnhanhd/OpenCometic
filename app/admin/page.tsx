@@ -4,13 +4,13 @@ import { loadMarketOpen } from '@/lib/market-open'
 import { formatVnd } from '@/lib/labels'
 import { TO_SHIP } from '@/lib/kit-orders'
 import { getViewer } from '@/lib/supabase/server'
+import AdminOverview, { type AdminStats, type OrderToPack } from '@/components/admin/AdminOverview'
 import Flash from '@/components/Flash'
 import Icon, { type IconName } from '@/components/Icon'
 import { setExpert, setRole } from './actions'
-import Stats, { type AdminStats } from './Stats'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Kiểm duyệt' }
+export const metadata = { title: 'Tổng quan quản trị' }
 
 export default async function AdminPage() {
   const { supabase, user, profile, isStaff, isAdmin } = await getViewer()
@@ -32,7 +32,7 @@ export default async function AdminPage() {
     { count: pendingPosts }, { count: openWarnings }, { count: openNominations }, { count: pendingPhotos }, { count: openDisputes },
     { count: pendingRecipes }, { count: takenDown }, { data: events }, { data: profiles },
     // Khu mua bán chưa có dữ liệu thì ẩn với mọi người; ở đây luôn có đường vào để tạo mục đầu tiên
-    market, { data: plans }, { count: pendingOrders }, { count: kitsToShip }, { data: stats },
+    market, { data: plans }, { count: pendingOrders }, { data: packing, count: kitsToShip }, { data: stats },
   ] = await Promise.all([
     count('content_reports').eq('status', 'open'),
     count('ingredient_proposals').eq('status', 'pending'),
@@ -57,7 +57,7 @@ export default async function AdminPage() {
     supabase.from('premium_plans').select('price_vnd').eq('active', true).order('price_vnd').limit(1),
     count('premium_orders').eq('status', 'pending'),
     // Đơn bộ kit cần gửi: đã trả tiền, hoặc trả khi nhận hàng
-    count('kit_orders').or(TO_SHIP),
+    supabase.from('kit_orders').select('id, payment_code, recipe_title, batch_size_gram, payment_method, created_at', { count: 'exact' }).or(TO_SHIP).order('created_at').limit(5),
     isAdmin ? supabase.rpc('get_admin_dashboard_stats') : Promise.resolve({ data: null }),
   ])
   const pendingSuppliers = (pendingSupplierRows ?? 0) + (pendingClaims ?? 0)
@@ -84,7 +84,7 @@ export default async function AdminPage() {
     { href: !pendingSupplierRows && pendingClaims ? '/admin/suppliers#lien-ket' : '/admin/suppliers', title: 'Cửa hàng', hint: 'chờ duyệt, liên kết', icon: 'storefront', count: pendingSuppliers },
     { href: '/admin/community', title: 'Tin luật, tin tức', hint: 'chờ đối chiếu nguồn', icon: 'forum', count: pendingPosts },
     { href: '/admin/disputes', title: 'Khiếu nại đơn hàng', hint: 'đang mở', icon: 'local_shipping', count: openDisputes },
-    { href: '/admin/bo-kit', title: 'Đơn bộ kit', hint: 'cần gửi hàng', icon: 'inventory_2', count: kitsToShip, admin: true },
+    { href: '/admin/don-hang', title: 'Đơn bộ kit', hint: 'cần gửi hàng', icon: 'inventory_2', count: kitsToShip, admin: true },
     { href: '/admin/appeals', title: 'Kháng nghị', hint: 'đang chờ', icon: 'history', count: openAppeals, admin: true },
     { href: '/admin/nominations', title: 'Đề cử điều hành viên', hint: 'đang mở', icon: 'groups', count: openNominations, admin: true },
   ]
@@ -92,13 +92,13 @@ export default async function AdminPage() {
   return (
     <div>
       <header className="page-head">
-        <h1>Kiểm duyệt</h1>
+        <h1>Tổng quan</h1>
         <p className="lead">
           Bạn đang đăng nhập với vai trò <span className="chip mint">{profile?.role}</span>. Mọi lần chuyển trạng thái đều được ghi vào lịch sử bên dưới.
         </p>
       </header>
       <Flash />
-      {isAdmin && <Stats stats={stats as AdminStats | null} />}
+      {isAdmin && <AdminOverview stats={stats as AdminStats | null} orders={(packing ?? []) as OrderToPack[]} toPack={kitsToShip ?? 0} />}
       <nav className="tile-grid queue-grid" aria-label="Việc cần xử lý">
         {queues.filter((q) => !q.admin || isAdmin).map((q) => {
           const cls = `shortcut${q.count ? ' has-count' : ''}`
@@ -124,9 +124,9 @@ export default async function AdminPage() {
             </Link>
           )}
           {isAdmin && (
-            <Link className="shortcut" href="/admin/bo-kit?muc=gia">
+            <Link className="shortcut" href="/admin/bo-kit?muc=cai-dat">
               <Icon name="inventory_2" />
-              <span><strong>Bộ kit của OpenCosmetic</strong><span className="small muted">Nhập giá, quy cách, tồn kho, phí gửi</span></span>
+              <span><strong>Bộ kit của OpenCosmetic</strong><span className="small muted">Giá dụng cụ, phí gửi, thời gian giữ hàng</span></span>
             </Link>
           )}
           {isAdmin && (

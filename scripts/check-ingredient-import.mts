@@ -14,7 +14,7 @@ const eq = (got: unknown, want: unknown, msg: string) => {
 }
 
 console.log('Đọc số')
-eq(['1200', '1.200', '1,200', '1.200,5', '1,200.5', '1200.5', '1.250.000', '1.200 đ', '500g'].map((s) => readNumber(s, true)), [1200, 1200, 1200, 1200.5, 1200.5, 1200.5, 1250000, 1200, 500], 'giá và gram, dấu chấm hoặc phẩy ngăn nghìn')
+eq(['1200', '1.200', '1,200', '1.200,5', '1,200.5', '1200.5', '1.250.000', '1.200 đ', '500g', '0,125'].map((s) => readNumber(s, true)), [1200, 1200, 1200, 1200.5, 1200.5, 1200.5, 1250000, 1200, 500, 0.125], 'giá và gram, dấu chấm hoặc phẩy ngăn nghìn')
 eq(['0,5', '0.125', '1.200', '2,5%'].map((s) => readNumber(s, false)), [0.5, 0.125, 1.2, 2.5], 'phần trăm: dấu nào cũng là thập phân')
 eq(readNumber(33.333, true), 33.333, 'ô số của Excel giữ nguyên')
 eq(['abc', '-5', '1e5', '1.2.3'].map((s) => readNumber(s, false)), [null, null, null, null], 'không đoán số sai')

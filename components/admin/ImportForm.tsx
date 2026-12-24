@@ -5,7 +5,9 @@ import Icon from '@/components/Icon'
 import { MAX_IMPORT_ROWS, parseCsv, readImport, type ImportError, type ImportItem } from '@/lib/ingredient-import'
 import { PRODUCT_SCOPE } from '@/lib/ingredients'
 import { readXlsx } from '@/lib/xlsx-read'
-import { importIngredients, type ImportSummary } from './actions'
+import { importIngredients, type ImportSummary } from '@/app/admin/kho/actions'
+import { useConfirm } from './ConfirmDialog'
+import ImportPreview from './ImportPreview'
 
 const MAX_FILE = 5 * 1024 * 1024
 const nf = (n: number) => Number(n).toLocaleString('vi-VN')
@@ -38,10 +40,9 @@ function Rows<T extends { row: number; inci_name: string }>({ list, children }: 
 
 export default function ImportForm() {
   const [step, setStep] = useState<Step>({ at: 'idle' })
-  const [checked, setChecked] = useState(false)
+  const [confirm, dialog] = useConfirm()
 
   async function pick(file: File) {
-    setChecked(false)
     const errors = (list: ImportError[]) => setStep({ at: 'errors', file: file.name, errors: list })
     const say = (message: string) => errors([{ row: 0, inci_name: '', message }])
     if (file.size > MAX_FILE) return say('Tệp lớn hơn 5 MB.')
@@ -59,7 +60,15 @@ export default function ImportForm() {
     }
   }
 
-  async function save(file: string, items: ImportItem[]) {
+  async function save(file: string, items: ImportItem[], s: ImportSummary) {
+    const loose = s.limits_loosened.length
+    const yes = await confirm({
+      title: `Ghi ${nf(s.inserted + s.updated)} nguyên liệu vào thư viện?`,
+      text: <>Thêm mới {nf(s.inserted)}, cập nhật {nf(s.updated)}. Số cũ bị thay ngay, nên hãy <a href="/admin/kho/tai-ve" download>tải bảng đang có</a> để giữ một bản nếu cần quay lại.</>,
+      yes: `Ghi ${nf(s.inserted + s.updated)} nguyên liệu`,
+      check: loose ? `Tôi đã đối chiếu ${nf(loose)} giới hạn được nới với văn bản gốc` : undefined,
+    })
+    if (!yes) return
     setStep({ at: 'busy', file, text: `Đang ghi ${nf(items.length)} dòng…` })
     try {
       const sum = await importIngredients(items, false)
@@ -76,7 +85,7 @@ export default function ImportForm() {
     <div className="card panel stack">
       <p className="m-0">Tải bảng đang có, sửa trong Excel, rồi tải lên lại. Nguyên liệu khớp theo tên INCI: có rồi thì cập nhật giá, cỡ gói, tồn kho, giới hạn pháp lý và link mua; chưa có thì thêm mới. Ô để trống thì giữ số cũ.</p>
       <div className="promo-acts m-0">
-        <a className="btn secondary pill" href="/admin/bo-kit/nguyen-lieu" download><Icon name="download" /> Tải bảng đang có (.xlsx)</a>
+        <a className="btn secondary pill" href="/admin/kho/tai-ve" download><Icon name="download" /> Tải bảng đang có (.xlsx)</a>
         <label className={`btn pill file-btn${step.at === 'busy' ? ' disabled' : ''}`}>
           Chọn tệp Excel hoặc CSV
           <input type="file" className="sr-only" accept=".xlsx,.xls,.csv,.tsv,.txt" disabled={step.at === 'busy'}
@@ -122,14 +131,15 @@ export default function ImportForm() {
                 <Rows list={step.sum.pending}>{() => 'Được lưu nhưng chưa hiện ra thư viện, cần thêm nhóm chức năng và mức dùng tối đa'}</Rows>
               </section>
             )}
-            {loosened.length > 0 && <label className="check"><input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} /> Tôi đã đối chiếu các giới hạn được nới với văn bản gốc</label>}
+            <ImportPreview items={step.items} current={step.sum.current ?? []} />
             <div className="promo-acts m-0">
-              <button type="button" className="btn pill" disabled={loosened.length > 0 && !checked} onClick={() => save(step.file, step.items)}>Ghi {nf(changes)} nguyên liệu</button>
+              <button type="button" className="btn pill" onClick={() => save(step.file, step.items, step.sum)}>Ghi {nf(changes)} nguyên liệu</button>
               <button type="button" className="btn secondary pill" onClick={() => setStep({ at: 'idle' })}>Bỏ</button>
             </div>
           </>
         )}
       </div>
+      {dialog}
     </div>
   )
 }

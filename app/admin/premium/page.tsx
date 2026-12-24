@@ -1,18 +1,15 @@
+import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import { formatVnd, isFuture } from '@/lib/labels'
 import { autoConfirm, paymentConfigured } from '@/lib/payment'
 import { emailOutboxKey } from '@/lib/email'
-import { enableOrderEmails, savePlan, updatePremiumOrder } from './actions'
+import { enableOrderEmails, savePlan } from './actions'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Đơn gói Pro và Business' }
+export const metadata = { title: 'Giá gói và sao kê' }
 
-type Order = {
-  id: string; plan_id: string; months: number; price_vnd: number; payment_code: string; status: string
-  created_at: string; paid_at: string | null; discount_vnd?: number; discount_label?: string | null; member: { display_name: string } | null
-}
 type Plan = { id: string; name_vi: string; months: number; price_vnd: number; active: boolean }
 type Member = { id: string; display_name: string; premium_until: string }
 type BankTx = {
@@ -21,26 +18,12 @@ type BankTx = {
 }
 const TX_RESULT: Record<string, string> = { applied: 'Đã tự xác nhận', partial: 'Chưa đủ tiền', review: 'Cần xem' }
 
-function OrderAction({ id, action, text, secondary }: { id: string; action: string; text: string; secondary?: boolean }) {
-  return (
-    <form action={updatePremiumOrder}>
-      <input type="hidden" name="id" value={id} />
-      <input type="hidden" name="action" value={action} />
-      <button className={`btn small${secondary ? ' secondary' : ''}`} type="submit">{text}</button>
-    </form>
-  )
-}
-
 export default async function AdminPremium() {
   const { supabase, user, isAdmin } = await getViewer()
   if (!user) redirect('/login?next=/admin/premium')
   if (!isAdmin) return <p className="error">Trang này chỉ dành cho quản trị viên.</p>
 
-  const [{ data: pending }, { data: recent }, { data: plans }, { data: members }, { data: txs }] = await Promise.all([
-    supabase.from('premium_orders').select('*, member:profiles!premium_orders_member_id_fkey(display_name)')
-      .eq('status', 'pending').order('created_at'),
-    supabase.from('premium_orders').select('*, member:profiles!premium_orders_member_id_fkey(display_name)')
-      .neq('status', 'pending').order('created_at', { ascending: false }).limit(20),
+  const [{ data: plans }, { data: members }, { data: txs }] = await Promise.all([
     supabase.from('premium_plans').select('id, name_vi, months, price_vnd, active').order('position'),
     supabase.rpc('premium_members'),
     supabase.from('bank_transactions')
@@ -50,17 +33,14 @@ export default async function AdminPremium() {
   const emailKey = emailOutboxKey()
   const { data: emailReady } = emailKey ? await supabase.rpc('email_outbox_ready', { p_key: emailKey }) : { data: false }
   const txList = (txs ?? []) as BankTx[]
-  const pendingList = (pending ?? []) as unknown as Order[]
-  const recentList = (recent ?? []) as unknown as Order[]
   const planList = (plans ?? []) as Plan[]
   const memberList = (members ?? []) as Member[]
-  const planName = new Map(planList.map((p) => [p.id, p.name_vi]))
 
   return (
     <>
       <header className="page-head">
-        <h1>Đơn gói Pro và Business</h1>
-        <p className="lead">Xác nhận thanh toán chuyển khoản và theo dõi hạn gói Pro của thành viên.</p>
+        <h1>Giá gói và sao kê</h1>
+        <p className="lead">Tiền vào qua SePay, hạn gói của thành viên và giá bán. Đơn mua gói nằm ở trang <Link href="/admin/don-hang?loai=goi">Đơn hàng</Link>.</p>
       </header>
       <Flash />
       {!paymentConfigured() && (
@@ -82,29 +62,6 @@ export default async function AdminPremium() {
           )}
         </div>
       )}
-
-      <h2>Chờ xác nhận thanh toán ({pendingList.length})</h2>
-      {pendingList.length === 0 ? <p className="muted">Không có đơn nào đang chờ.</p> : (
-        <div className="table-wrap data-table"><table>
-          <thead><tr><th>Ngày</th><th>Thành viên</th><th>Gói</th><th className="num">Số tiền</th><th>Nội dung CK</th><th /></tr></thead>
-          <tbody>
-            {pendingList.map((o) => (
-              <tr key={o.id}>
-                <td>{new Date(o.created_at).toLocaleString('vi-VN')}</td>
-                <td>{o.member?.display_name ?? '–'}</td>
-                <td>{planName.get(o.plan_id) ?? `${o.months} tháng`}</td>
-                <td className="num">{formatVnd(o.price_vnd)}{!!o.discount_vnd && <div className="muted small">{o.discount_label}, giảm {formatVnd(o.discount_vnd)}</div>}</td>
-                <td><strong>{o.payment_code}</strong></td>
-                <td className="row">
-                  <OrderAction id={o.id} action="confirm_paid" text="Đã nhận tiền" />
-                  <OrderAction id={o.id} action="cancel" text="Huỷ" secondary />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table></div>
-      )}
-      <p className="muted small">Chỉ bấm “Đã nhận tiền” sau khi thấy giao dịch có đúng số tiền và nội dung chuyển khoản trong tài khoản ngân hàng.</p>
 
       <h2 id="giao-dich">Giao dịch SePay gần đây</h2>
       {!autoConfirm() && (
@@ -156,25 +113,6 @@ export default async function AdminPremium() {
           </form>
         ))}
       </div>
-
-      <h2>Đơn đã xử lý gần đây</h2>
-      {recentList.length === 0 ? <p className="muted">Chưa có.</p> : (
-        <div className="table-wrap data-table"><table className="small">
-          <thead><tr><th>Ngày</th><th>Thành viên</th><th>Gói</th><th className="num">Số tiền</th><th>Nội dung CK</th><th>Kết quả</th></tr></thead>
-          <tbody>
-            {recentList.map((o) => (
-              <tr key={o.id}>
-                <td>{new Date(o.created_at).toLocaleDateString('vi-VN')}</td>
-                <td>{o.member?.display_name ?? '–'}</td>
-                <td>{planName.get(o.plan_id) ?? `${o.months} tháng`}</td>
-                <td className="num">{formatVnd(o.price_vnd)}{!!o.discount_vnd && <div className="muted small">{o.discount_label}, giảm {formatVnd(o.discount_vnd)}</div>}</td>
-                <td>{o.payment_code}</td>
-                <td>{o.status === 'paid' ? `Đã kích hoạt ${o.paid_at ? new Date(o.paid_at).toLocaleDateString('vi-VN') : ''}` : 'Đã huỷ'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table></div>
-      )}
     </>
   )
 }

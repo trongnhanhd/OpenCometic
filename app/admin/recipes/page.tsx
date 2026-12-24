@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { readAll } from '@/lib/read-all'
 import BulkList, { type BulkAction, type BulkRow } from '@/components/admin/BulkList'
-import AdminModerationDashboard, { type ReviewCard } from '@/components/admin/AdminModerationDashboard'
+import RecipesModeration, { type ReviewCard } from '@/components/admin/RecipesModeration'
 import AuditReport from '@/components/admin/AuditReport'
 import AutoSubmitSelect from '@/components/AutoSubmitSelect'
 import Icon from '@/components/Icon'
@@ -245,7 +245,7 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
       {shown.length === 0 ? (
         <p className="empty-state">{q || loai || active ? 'Không có công thức nào khớp trong nhóm này.' : group.empty}{(q || loai || active) && <> <Link href={href({ q: '', loai: '', loc: '' })}>Bỏ lọc</Link></>}</p>
       ) : single ? (
-        <AdminModerationDashboard key={`${page}|${active}|${q}|${loai}|${sx}`} cards={cards} first={detail} confirms={ACTIONS.publish.ask!.approve!} quickNotes={NOTES} />
+        <RecipesModeration key={`${page}|${active}|${q}|${loai}|${sx}`} cards={cards} first={detail} confirms={ACTIONS.publish.ask!.approve!} quickNotes={NOTES} />
       ) : (
         <BulkList key={`${group.key}|${page}|${active}|${q}|${loai}`} rows={rows} actions={actions[group.key]} primary={group.key === 'dang-dang' ? 'pending_review' : 'published'} run={moderateRecipes} noun="công thức" />
       )}

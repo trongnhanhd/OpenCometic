@@ -1,0 +1,79 @@
+import { redirect } from 'next/navigation'
+import OrdersManager, { type OrderFilter } from '@/components/admin/OrdersManager'
+import type { PlanOrder } from '@/components/admin/PlanOrders'
+import Flash from '@/components/Flash'
+import { KIT_ORDER_SELECT, TO_SHIP, type KitOrder } from '@/lib/kit-orders'
+import { loadProvinces } from '@/lib/sharing'
+import { getViewer } from '@/lib/supabase/server'
+
+export const dynamic = 'force-dynamic'
+export const metadata = { title: 'Đơn hàng bộ kit và gói Pro' }
+
+type Db = Awaited<ReturnType<typeof getViewer>>['supabase']
+/** Đơn COD không qua bước chuyển tiền, nên có thêm mục gộp mọi đơn chờ đóng gói */
+const TO_PACK = 'can-dong'
+const KIT_FILTERS = [
+  { key: TO_PACK, label: 'Cần đóng gói' },
+  { key: 'PENDING_PAYMENT', label: 'Chờ thanh toán' },
+  { key: 'PAID', label: 'Đã thanh toán' },
+  { key: 'SHIPPING', label: 'Đang giao' },
+  { key: 'COMPLETED', label: 'Hoàn tất' },
+  { key: 'CANCELLED', label: 'Đã huỷ' },
+]
+const PLAN_FILTERS = [
+  { key: 'PENDING_PAYMENT', label: 'Chờ thanh toán', status: 'pending' },
+  { key: 'PAID', label: 'Đã thanh toán', status: 'paid' },
+  { key: 'CANCELLED', label: 'Đã huỷ', status: 'cancelled' },
+]
+const LIMIT = 50
+/** Mã đơn chỉ có chữ và số; bỏ phần còn lại để không lọt ký tự đại diện của LIKE */
+const code = (q: string | undefined) => (q ?? '').replace(/[^a-z0-9]/gi, '').slice(0, 40)
+
+async function kits(db: Db, tt: string | undefined, q: string) {
+  const active = KIT_FILTERS.find((f) => f.key === tt)?.key ?? TO_PACK
+  const pick = (key: string, columns: string, head: boolean) => {
+    const base = db.from('kit_orders').select(columns, head ? { count: 'exact', head } : undefined)
+    const rows = key === TO_PACK ? base.or(TO_SHIP) : base.eq('status', key)
+    return q ? rows.ilike('payment_code', `%${q}%`) : rows
+  }
+  // Việc cần làm: đơn cũ trước. Đơn đã xong: đơn mới trước
+  const [list, provinces, ...counts] = await Promise.all([
+    pick(active, KIT_ORDER_SELECT, false).order('created_at', { ascending: active !== 'COMPLETED' && active !== 'CANCELLED' }).limit(LIMIT),
+    loadProvinces(db),
+    ...KIT_FILTERS.map((f) => pick(f.key, 'id', true)),
+  ])
+  const filters: OrderFilter[] = KIT_FILTERS.map((f, i) => ({ ...f, count: counts[i].count }))
+  return { active, filters, failed: !!list.error, list: { kind: 'kit' as const, orders: (list.data ?? []) as unknown as KitOrder[], provinces: new Map(provinces.map((p) => [p.code, p.name_vi])) } }
+}
+
+async function plans(db: Db, tt: string | undefined, q: string) {
+  const active = PLAN_FILTERS.find((f) => f.key === tt) ?? PLAN_FILTERS[0]
+  const pick = (status: string, columns: string, head: boolean) => {
+    const rows = db.from('premium_orders').select(columns, head ? { count: 'exact', head } : undefined).eq('status', status)
+    return q ? rows.ilike('payment_code', `%${q}%`) : rows
+  }
+  const [list, { data: names }, ...counts] = await Promise.all([
+    pick(active.status, 'id, plan_id, months, price_vnd, payment_code, status, created_at, paid_at, discount_vnd, discount_label, member:profiles!premium_orders_member_id_fkey(display_name)', false)
+      .order('created_at', { ascending: active.key === 'PENDING_PAYMENT' }).limit(LIMIT),
+    db.from('premium_plans').select('id, name_vi'),
+    ...PLAN_FILTERS.map((f) => pick(f.status, 'id', true)),
+  ])
+  const filters: OrderFilter[] = PLAN_FILTERS.map((f, i) => ({ key: f.key, label: f.label, count: counts[i].count }))
+  return { active: active.key, filters, failed: !!list.error, list: { kind: 'plan' as const, orders: (list.data ?? []) as unknown as PlanOrder[], planName: new Map((names ?? []).map((p) => [p.id as string, p.name_vi as string])) } }
+}
+
+export default async function AdminOrders({ searchParams }: { searchParams: Promise<{ loai?: string; tt?: string; q?: string }> }) {
+  const sp = await searchParams
+  const { supabase, user, isAdmin } = await getViewer()
+  if (!user) redirect('/login?next=/admin/don-hang')
+  if (!isAdmin) return <p className="error">Trang này chỉ dành cho quản trị viên.</p>
+  const q = code(sp.q)
+  const view = await (sp.loai === 'goi' ? plans : kits)(supabase, sp.tt, q)
+  return (
+    <>
+      <header className="page-head"><h1>Đơn hàng</h1></header>
+      <Flash />
+      <OrdersManager {...view} q={q} />
+    </>
+  )
+}

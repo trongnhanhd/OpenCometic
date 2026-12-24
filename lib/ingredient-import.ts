@@ -79,7 +79,7 @@ export function readNumber(cell: Cell, thousands: boolean): number | null {
   if (last >= 0) {
     const mark = s[last]
     const other = mark === '.' ? ',' : '.'
-    const groups = thousands && /^\d{1,3}([.,]\d{3})+$/.test(s) && !s.includes(other)
+    const groups = thousands && /^[1-9]\d{0,2}([.,]\d{3})+$/.test(s) && !s.includes(other)
     // Hai loại dấu: dấu đứng sau là dấu thập phân
     s = groups ? s.replaceAll(mark, '') : s.replaceAll(other, '').replace(mark, '.')
   }
