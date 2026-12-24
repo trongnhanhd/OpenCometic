@@ -5,17 +5,38 @@
  */
 import { readFileSync } from 'node:fs'
 import { FORMULA_TEMPLATES, labParam, starterRows } from '../lib/formula-templates.ts'
+import { checkLegal, indexLimits, productForm, type LegalArea, type LegalLimit } from '../lib/design.ts'
 
 let failed = 0
 const ok = (cond: boolean, msg: string) => {
   if (!cond) failed++
   if (!cond) console.log(`  ✗ ${msg}`)
 }
+type Limit = { ingredient_id: string; jurisdiction: string; ref: string | null; product_type: LegalLimit['t']; max_pct: number; acid_factor: number; conditions: string | null }
 type Ing = { id: string; typical_use_pct: { min: number; max: number } | null; functions: string[] }
-const seed = JSON.parse(readFileSync(new URL('../data/json/seed_all.json', import.meta.url), 'utf8')) as { ingredients: Ing[]; equipment: { id: string }[] }
+const seed = JSON.parse(readFileSync(new URL('../data/json/seed_all.json', import.meta.url), 'utf8')) as { ingredients: Ing[]; equipment: { id: string }[]; regulatory_limits: Limit[] }
 const ings = new Map(seed.ingredients.map((i) => [i.id, i]))
 const tools = new Set(seed.equipment.map((e) => e.id))
 const r2 = (n: number) => Math.round(n * 1000) / 1000
+
+// Pháp lý: mẫu chưa đạt thì người dùng pha theo sẽ bị chặn khi gửi duyệt.
+// Mức riêng cho dưỡng thể, môi và cấm hít phải khớp 20270117000000_legal_gate.sql (dữ liệu mở chưa có các cột này).
+const BODY: Record<string, number> = { ing_salicylic_acid: 0.5, ing_retinol: 0.05, ing_alpha_arbutin: 0.5, ing_oxybenzone: 2.2, ing_homosalate: 0, ing_ipbc: 0 }
+const LIP: Record<string, number> = { ing_salicylic_acid: 0.5, ing_ipbc: 0, ing_ethyl_lauroyl_arginate: 0 }
+const DRY = new Set(['ing_salicylic_acid', 'ing_zinc_oxide', 'ing_titanium_dioxide'])
+const limits = indexLimits(seed.regulatory_limits.map((l) => ({
+  id: l.ingredient_id, j: l.jurisdiction, t: l.product_type, max: l.max_pct, factor: l.acid_factor, ref: l.ref,
+  ...(l.ingredient_id in BODY && { body: BODY[l.ingredient_id] }),
+  ...(l.ingredient_id in LIP && { lip: LIP[l.ingredient_id] }),
+  ...((DRY.has(l.ingredient_id) || /hít/.test(l.conditions ?? '')) && { dry: true as const }),
+})))
+const areas: LegalArea[] = [
+  { code: 'VN', name: 'Việt Nam', jurisdictions: ['VN', 'ASEAN'], status: 'verified' },
+  { code: 'EU', name: 'EU', jurisdictions: ['EU'], status: 'verified' },
+]
+const CATEGORY: Record<string, string> = { 'duong-the': 'body_care', 'bao-ve': 'body_care', massage: 'body_care', moi: 'lip_care' }
+/** Bột nén thành bánh, hầu như không bay; người kiểm duyệt vẫn xác nhận khi đăng */
+const PRESSED = new Set(['phan-nen-chong-ham-khong-bay-bui'])
 
 const slugs = new Set<string>()
 for (const t of FORMULA_TEMPLATES) {
@@ -42,6 +63,14 @@ for (const t of FORMULA_TEMPLATES) {
     if (!i || r.id === 'ing_aqua') continue
     const u = i.typical_use_pct
     if (u) ok(r.pct >= u.min - 1e-9 && r.pct <= u.max + 1e-9, `${t.slug}: ${r.id} ${r.pct} % trong liều thường dùng ${u.min}–${u.max} %`)
+  }
+  const form = productForm(CATEGORY[t.category] ?? 'face_care', t.productType, t.name)
+  for (const r of rows) {
+    for (const h of checkLegal({ id: r.id, functions: ings.get(r.id)?.functions ?? [] }, r.pct, t.productType, areas, limits, form)) {
+      ok(h.status !== 'exceeds', `${t.slug}: ${r.id} ${r.pct} % vượt mức ${h.max} % ở ${h.area}`)
+      ok(h.status !== 'condition' || PRESSED.has(t.slug), `${t.slug}: ${r.id} không được dùng ở dạng xịt, bột rời (${h.area})`)
+      ok(h.status !== 'not_listed', `${t.slug}: chất bảo quản ${r.id} không có trong danh mục ${h.area}`)
+    }
   }
   const pres = rows.filter((r) => ings.get(r.id)?.functions.includes('preservative'))
   if (t.water) ok(pres.length > 0, `${t.slug}: công thức khởi điểm có chất bảo quản`)
