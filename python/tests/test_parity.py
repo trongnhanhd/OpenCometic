@@ -12,7 +12,7 @@ import pytest
 from opencosmetic.catalog import build_catalog, normalize
 from opencosmetic.decode import LabelItem, decode_label
 from opencosmetic.inci import analyze, label_item, parse, skin_scores
-from opencosmetic.inci_analyzer import Match, Token, estimate, key_ingredients
+from opencosmetic.inci_analyzer import Match, Token, clean_text, estimate, key_ingredients
 
 HERE = Path(__file__).parent
 REGIONS = ("VN", "ASEAN", "EU")
@@ -59,6 +59,17 @@ def random_labels(n=400):
     return out
 
 
+RAW_LABELS = [
+    "Thành phần: Aqua, Glycerin*\n*Từ nông nghiệp hữu cơ\nHDSD: thoa đều",
+    "Kem dưỡng, 50 ml. Ingredients: Aqua, Glycerin, Niacinamide™. Made in Vietnam",
+    "* Aqua\n* Glycerin\n* Panthenol",
+    "INCI (US): Water\u200b, Gly\u00adcerin、Panthenol¹",
+    "Aqua, Glycerin\nLưu ý: tránh mắt\nHSD: 2027",
+    "Active Ingredients: Zinc Oxide 10%\nInactive ingredients: Aqua, Mica",
+    "Aqua, Cảnh báo Extract, Glycerin", "HDSD: thoa đều", "", "  \r\n ",
+]
+
+
 def library_labels(catalog, n=200):
     """Nhãn ghép từ thư viện, có chất đánh dấu và chất màu ở nhiều vị trí, để so vạch 1% và công thức tương tự."""
     rng = random.Random(11)
@@ -101,13 +112,18 @@ def pair(request, dsn, tables):
     library = library_labels(catalog)
     payload = {
         "nhan": [{"items": [page_item(i) for i in x], "library": [{"id": i.id, "functions": i.functions} for i in x]} for x in library],
-        "cases": given, "ingredients": tables["ingredients"], "limits": limits, "regions": regions, "catalogGuides": guides, "decode": labels,
+        "vanban": RAW_LABELS, "cases": given, "ingredients": tables["ingredients"], "limits": limits, "regions": regions, "catalogGuides": guides, "decode": labels,
         "catalog": [{**e, "eu": by_key.get(e["inci_key"], [])} for e in entries],
     }  # fmt: skip
     cmd = ["node", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "--experimental-strip-types", str(HERE / "parity.mts")]
     run = subprocess.run(cmd, input=json.dumps(payload), capture_output=True, text=True, timeout=120, check=False)
     assert run.returncode == 0, run.stderr[-2000:]
     return catalog, given, (labels, library), json.loads(run.stdout)
+
+
+def test_lam_sach_van_ban(pair):
+    *_, out = pair
+    assert [clean_text(x) for x in RAW_LABELS] == out["sach"]
 
 
 def test_doc_va_nhan_ten(pair):

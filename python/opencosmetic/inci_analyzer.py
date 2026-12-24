@@ -408,7 +408,7 @@ def estimate(tokens: Sequence[Token], found: Sequence[Match]) -> tuple[list[Pct 
 
 # ---------------------------------------------------------------- báo cáo
 
-SKIN_LABELS = {"oily": "Da dầu", "dry": "Da khô", "sensitive": "Da nhạy cảm"}
+SKIN_LABELS = {"oily": "Da dầu", "dry": "Da khô", "combination": "Da hỗn hợp", "normal": "Da thường", "sensitive": "Da nhạy cảm"}
 REGION_STATUS = {"fail": "Không đạt", "review": "Cần xem lại", "incomplete": "Chưa đủ dữ liệu", "pass": "Chưa thấy vấn đề"}
 #: Ngưỡng phải ghi tên chất gây dị ứng hương liệu trên nhãn tại EU, % trong thành phẩm. Trùng LABEL_ALLERGEN_PCT trong lib/lab-batch.ts
 LABEL_ALLERGEN_PCT = {"leave_on": 0.001, "rinse_off": 0.01}

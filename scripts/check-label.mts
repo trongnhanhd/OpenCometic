@@ -8,6 +8,9 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { decodeLabel, pavaDesc, splitLabel, type DecodeInput } from '../lib/decode.ts'
 import { parseFormula } from '../lib/analyze.ts'
+import { cleanLabel } from '../lib/clean-label.ts'
+import { labelFlags, pairRows, safetyScore } from '../lib/label-report.ts'
+import { SAMPLE_LABEL } from '../lib/label-sample.ts'
 import { checkClaims, claimBlocks, type ClaimRule } from '../lib/claims.ts'
 
 let failed = 0
@@ -132,6 +135,56 @@ for (const p of patterns) {
   }
 }
 ok(patterns.length >= 15 && compiled === patterns.length, `${compiled}/${patterns.length} mẫu trong migration biên dịch được`)
+
+// ---------------------------------------------------------------------------
+console.log('Làm sạch văn bản')
+const cleaned: [string, string][] = [
+  ['Thành phần: Aqua (Water), Glycerin*, Butylene\nGlycol, Niacinamide™,\nPanthenol, Polysorbate 20.\n*Từ nông nghiệp hữu cơ\nHDSD: thoa đều', 'Aqua (Water), Glycerin, Butylene Glycol, Niacinamide, Panthenol, Polysorbate 20'],
+  ['• Aqua\n• Glycerin\n• 1,2-Hexanediol', 'Aqua, Glycerin, 1,2-Hexanediol'],
+  ['1. Aqua\n2. Glycerin\n3. CI 77491', 'Aqua, Glycerin, CI 77491'],
+  ['Ingredients: Mica, Talc. May contain (+/-): CI 77491, CI 77492', 'Mica, Talc, CI 77491, CI 77492'],
+  ['Aqua 80%, Glycerin 5,5%, Niacinamide (4%)', 'Aqua ; 80\nGlycerin ; 5,5\nNiacinamide ; 4'],
+  ['Aqua ; 80\nGlycerin ; 4', 'Aqua ; 80\nGlycerin ; 4'],
+  ['Aqua; Glycerin; Panthenol', 'Aqua, Glycerin, Panthenol'],
+  ['Aqua, Parfum (Linalool, Limonene), and Tocopherol', 'Aqua, Parfum (Linalool, Limonene), Tocopherol'],
+  ['  \n ', ''],
+]
+for (const [from, to] of cleaned) {
+  const got = cleanLabel(from)
+  ok(got === to, `${JSON.stringify(from.slice(0, 40))} → ${JSON.stringify(got.slice(0, 90))}`)
+  ok(cleanLabel(got) === got, '  làm sạch lần nữa không đổi gì')
+}
+ok(cleanLabel(SAMPLE_LABEL) === SAMPLE_LABEL, 'nhãn mẫu đã sạch sẵn, nên gửi lại vẫn được nhận là nhãn mẫu')
+
+// ---------------------------------------------------------------------------
+console.log('Điểm an toàn và cảnh báo')
+type Res = Parameters<typeof labelFlags>[0]
+const lib = (inci_name: string, functions: string[], allergens: string[] = [], status = 'ok') => ({ ing: { id: inci_name, name_vi: inci_name, inci_name, functions, allergens }, limits: [{ status }] })
+const res = (x: object) => ({ items: [], catalog: [], unknown: [], hazards: [], hasWater: true, ...x }) as unknown as Res
+const score = (r: Res) => safetyScore(r, labelFlags(r, 'Việt Nam'))
+const water = lib('Aqua', ['solvent'])
+const pres = lib('Phenoxyethanol', ['preservative'])
+ok(score(res({ items: [water, pres] })).score === 100, 'nhãn không có gì đáng lưu ý được 100')
+ok(score(res({ items: [water, pres, lib('Limonene', ['fragrance'], ['limonene', 'fragrance'])] })).score === 96, 'một chất thơm ghi đích danh trừ 4, không trừ thêm vì hương liệu')
+ok(score(res({ items: [water, pres, lib('Parfum', ['fragrance'], ['fragrance'])] })).score === 95, 'hương liệu trừ 5')
+ok(score(res({ items: [water] })).score === 90, 'có nước mà không thấy chất bảo quản trừ 10')
+const ban = { id: 'x', level: 'fail', title: 'Chất cấm', text: '', names: ['Hydroquinone'], basis: '' }
+ok(score(res({ items: [water, pres], hazards: [ban] })).score! <= 30 && score(res({ items: [water, pres], hazards: [ban] })).verdict === 'Có chất bị cấm', 'có chất cấm thì điểm không quá 30')
+const vague = { items: [water], unknown: [{ name: 'A' }, { name: 'B' }] }
+ok(score(res(vague)).score === null, 'nhận ra dưới 60% tên thì không chấm')
+ok(score(res({ ...vague, hazards: [ban] })).score !== null, 'nhưng có chất cấm thì vẫn báo')
+ok(labelFlags(res({ items: [lib('X', []), lib('Y', [], ['soy'], 'exceeds')], hazards: [ban] }), 'Việt Nam').map((f) => f.kind).join() === 'banned,limit,group', 'cảnh báo đỏ xếp trước')
+
+// ---------------------------------------------------------------------------
+console.log('Ghép hai nhãn')
+const side = (names: string) => names.split(' ').map((n) => ({ key: n, name: n, nameVi: null, pct: null, stated: false }))
+const paired = pairRows(side('a b c d'), side('d x b y b'))
+ok(paired.common.map((r) => `${r.key}${r.a!.pos}${r.b!.pos}`).join() === 'b23,d41', 'chất chung theo thứ tự nhãn A, chất ghi hai lần lấy vị trí đầu')
+ok(paired.onlyA.map((r) => r.key).join('') === 'ac' && paired.onlyB.map((r) => r.key).join('') === 'xy', 'chất riêng của từng bên')
+
+// ---------------------------------------------------------------------------
+const mid = decodeLabel([{ name: 'Aqua', solvent: true }, { name: 'Carbomer', min: 0.1, max: 0.5, marker: true }, { name: 'Niacinamide', min: 5, max: 5 }, { name: 'Xanthan Gum', min: 0.1, max: 1, marker: true }], 2)
+ok(mid.oneLine === 3, 'chất ghi rõ trên 1% nằm sau chất đánh dấu thì vạch lùi xuống sau nó')
 
 if (failed) {
   console.log(`\n${failed} kiểm thử thất bại`)

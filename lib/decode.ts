@@ -155,11 +155,15 @@ function confidenceOf(lo: number, hi: number, est: number, unknown: boolean): Co
   return 'low'
 }
 
-/** Giải mã một nhãn: items theo đúng thứ tự trên nhãn. */
-export function decodeLabel(items: DecodeInput[]): DecodeResult {
-  const at = items.findIndex((it, i) => i > 0 && it.marker)
+/**
+ * Giải mã một nhãn: items theo đúng thứ tự trên nhãn.
+ * lastAbove: vị trí chất cuối cùng ghi rõ trên 1%; mọi chất trước nó cũng trên 1% nên vạch chỉ có thể nằm sau.
+ */
+export function decodeLabel(items: DecodeInput[], lastAbove = 0): DecodeResult {
+  const from = Math.max(0, lastAbove)
+  const at = items.findIndex((it, i) => i > from && it.marker)
   // không có chất đánh dấu: dòng đầu tiên (không phải dòng đầu) có trần thường dùng ≤ 1%, bỏ qua chất chỉnh pH đứng giữa
-  const typical = at > 0 ? at : items.findIndex((it, i) => i > 0 && !it.phAdjuster && !baseRange(it).unknown && baseRange(it).hi <= 1)
+  const typical = at > 0 ? at : items.findIndex((it, i) => i > from && !it.phAdjuster && !baseRange(it).unknown && baseRange(it).hi <= 1)
   const oneLine = typical > 0 ? typical : items.length
   const isFree = (it: DecodeInput, i: number) => !!it.colorant && i >= oneLine
   const used = solve(items.filter((it, i) => !isFree(it, i)), oneLine)

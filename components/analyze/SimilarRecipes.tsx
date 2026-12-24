@@ -4,13 +4,13 @@ import { CATEGORY, PRODUCT_TYPE, label } from '@/lib/labels'
 import type { SimilarRecipe } from '@/lib/similar-recipes'
 import { categoryIcon } from '@/lib/tile-icons'
 
-/** Công thức tự làm có nhiều hoạt chất và nền chính trùng với nhãn vừa phân tích */
+/** Tầng 3: công thức tự làm có nhiều hoạt chất và nền chính trùng với nhãn vừa phân tích */
 export default function SimilarRecipes({ recipes, names }: { recipes: SimilarRecipe[]; names: Record<string, string> }) {
+  if (!recipes.length) return <p className="small muted">Chưa có công thức nào trên OpenCosmetic trùng từ hai chất chính của nhãn này.</p>
   return (
     <>
-      <div className="section-head" id="cong-thuc-tuong-tu"><h2>Công thức tự làm tương tự</h2><span className="count-pill">{recipes.length} công thức</span></div>
       <p className="muted small">
-        Xếp theo số hoạt chất và nền chính trùng với nhãn, không tính nước, chất bảo quản và chất tạo đặc. Trùng thành phần không có nghĩa là cùng tỷ lệ hay cùng hiệu quả.
+        {recipes.length} công thức có nhiều hoạt chất và nền chính trùng nhất, không tính nước, chất bảo quản và chất tạo đặc. Trùng thành phần không có nghĩa là cùng tỷ lệ hay cùng hiệu quả.
       </p>
       <ul className="plain-list sim-list">
         {recipes.map((r) => (
@@ -26,6 +26,7 @@ export default function SimilarRecipes({ recipes, names }: { recipes: SimilarRec
             <div className="sim-bar" aria-hidden="true"><span style={{ width: `${r.match_pct}%` }} /></div>
             <p className="small"><span className="muted">Có:</span> {r.matched_names.join(', ')}</p>
             {r.missing_ids.length > 0 && <p className="small muted">Không có: {r.missing_ids.map((id) => names[id] ?? id).join(', ')}</p>}
+            <Link className="btn pill small-btn sim-open" href={`/lab?recipe=${encodeURIComponent(r.slug)}`} prefetch={false}><Icon name="science" /> Mở trong Phòng pha chế</Link>
           </li>
         ))}
       </ul>
