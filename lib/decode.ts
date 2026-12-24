@@ -4,12 +4,14 @@
  * Cơ sở: trên nhãn mỹ phẩm (EU 1223/2009 điều 19, ASEAN, Việt Nam), các thành phần trên 1% ghi theo thứ tự
  * giảm dần; các thành phần từ 1% trở xuống ghi sau, theo thứ tự bất kỳ. Từ đó:
  *  1. Mỗi dòng có khoảng % thường dùng (thư viện nguyên liệu, danh mục INCI theo chức năng, hoặc chưa biết).
- *  2. Tìm "vạch 1%": dòng đầu tiên mà mức thường dùng tối đa không quá 1%. Mọi dòng sau vạch bị chặn trên ở 1%.
+ *  2. Tìm "vạch 1%": chất đánh dấu đầu tiên (hầu như luôn dùng không quá 1%); không có thì lấy dòng đầu tiên mà mức
+ *     thường dùng tối đa không quá 1%. Mọi dòng sau vạch bị chặn trên ở 1%.
  *  3. Lan truyền ràng buộc giảm dần trước vạch: trần của dòng i không vượt trần dòng i-1 và không vượt 100/(i+1);
  *     sàn của dòng i không thấp hơn sàn dòng i+1.
  *  4. Ràng buộc tổng 100%: trần mỗi dòng ≤ 100 − tổng sàn các dòng khác; sàn ≥ 100 − tổng trần các dòng khác.
  *  5. Ước lượng điểm: giữa khoảng, ép giảm dần bằng PAVA (gộp các cặp kề nhau vi phạm), rồi cân tổng 100%
  *     (nước lấy phần còn lại; công thức khan thì co giãn theo tỷ lệ).
+ * Chất màu ghi sau vạch thì không ước lượng: luật cho ghi chất màu ở cuối nhãn, bất kể tỷ lệ.
  * Kết quả là ước lượng, không phải công thức thật. Độ tin cậy cho biết khoảng hẹp hay rộng.
  *
  * File này không import gì để kiểm thử chạy thẳng bằng Node (scripts/check-label.mts).
@@ -24,6 +26,9 @@ export type DecodeInput = {
   solvent?: boolean
   /** chất chỉnh pH (citric acid, NaOH…): đủ lượng, thường dưới 0,5% */
   phAdjuster?: boolean
+  /** ingredients.is_one_percent_marker */
+  marker?: boolean
+  colorant?: boolean
 }
 
 export type Confidence = 'high' | 'medium' | 'low'
@@ -33,7 +38,8 @@ export type DecodeRow = {
   name: string
   lo: number
   hi: number
-  est: number
+  /** null: chất màu ghi cuối nhãn, không suy ra được từ thứ tự */
+  est: number | null
   /** dòng nằm sau vạch 1% */
   belowOne: boolean
   confidence: Confidence
@@ -47,6 +53,8 @@ export type DecodeResult = {
   rows: DecodeRow[]
   /** chỉ số dòng đầu tiên sau vạch 1% (rows.length nếu không thấy) */
   oneLine: number
+  /** vạch đặt theo chất đánh dấu, hay suy từ liều thường dùng; null khi không thấy vạch */
+  basis: 'marker' | 'typical' | null
   hasSolvent: boolean
 }
 
@@ -149,21 +157,32 @@ function confidenceOf(lo: number, hi: number, est: number, unknown: boolean): Co
 
 /** Giải mã một nhãn: items theo đúng thứ tự trên nhãn. */
 export function decodeLabel(items: DecodeInput[]): DecodeResult {
-  const n = items.length
-  const base = items.map(baseRange)
-  // vạch 1%: dòng đầu tiên (không phải dòng đầu) có trần thường dùng ≤ 1%, bỏ qua chất chỉnh pH đứng giữa
-  let oneLine = n
-  for (let i = 1; i < n; i++) {
-    if (!base[i].unknown && base[i].hi <= 1 && !items[i].phAdjuster) {
-      oneLine = i
-      break
-    }
+  const at = items.findIndex((it, i) => i > 0 && it.marker)
+  // không có chất đánh dấu: dòng đầu tiên (không phải dòng đầu) có trần thường dùng ≤ 1%, bỏ qua chất chỉnh pH đứng giữa
+  const typical = at > 0 ? at : items.findIndex((it, i) => i > 0 && !it.phAdjuster && !baseRange(it).unknown && baseRange(it).hi <= 1)
+  const oneLine = typical > 0 ? typical : items.length
+  const isFree = (it: DecodeInput, i: number) => !!it.colorant && i >= oneLine
+  const used = solve(items.filter((it, i) => !isFree(it, i)), oneLine)
+  let k = 0
+  return {
+    oneLine,
+    basis: at > 0 ? 'marker' : typical > 0 ? 'typical' : null,
+    hasSolvent: used.hasSolvent,
+    rows: items.map((it, i) =>
+      isFree(it, i)
+        ? { index: i, name: it.name, lo: 0, hi: 0, est: null, belowOne: true, confidence: 'low', unknown: true, conflict: false }
+        : { ...used.rows[k++], index: i }),
   }
+}
+
+function solve(items: DecodeInput[], oneLine: number): Pick<DecodeResult, 'rows' | 'hasSolvent'> {
+  const base = items.map(baseRange)
   const p = propagate(base.map((b) => b.lo), base.map((b) => b.hi), oneLine)
   const conflict = p.lo.map((l, i) => l > p.hi[i] + 1e-9)
-  // mâu thuẫn: lấy điểm giữa của hai biên đã chạm nhau
-  const lo = p.lo.map((l, i) => (conflict[i] ? Math.min(l, p.hi[i]) : l))
-  const hi = p.hi.map((h, i) => (conflict[i] ? Math.max(h, p.lo[i]) : h))
+  // mâu thuẫn: lấy cả hai biên; sau vạch thì vị trí trên nhãn thắng liều thường dùng, không vượt 1%
+  const cap = (v: number, i: number) => (i >= oneLine ? Math.min(v, 1) : v)
+  const lo = p.lo.map((l, i) => cap(conflict[i] ? Math.min(l, p.hi[i]) : l, i))
+  const hi = p.hi.map((h, i) => cap(conflict[i] ? Math.max(h, p.lo[i]) : h, i))
   const solventIdx = items.findIndex((it, i) => it.solvent && i < Math.max(oneLine, 1) && i <= 1)
   const mids = items.map((it, i) => {
     if (base[i].unknown) return Math.sqrt(Math.max(lo[i], 0.01) * Math.max(hi[i], 0.01))
@@ -173,7 +192,6 @@ export function decodeLabel(items: DecodeInput[]): DecodeResult {
   })
   const est = estimate(lo, hi, oneLine, mids, solventIdx)
   return {
-    oneLine,
     hasSolvent: solventIdx >= 0,
     rows: items.map((it, i) => ({
       index: i,

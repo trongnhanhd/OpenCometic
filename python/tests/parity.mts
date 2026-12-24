@@ -2,8 +2,9 @@
 import { readFileSync } from 'node:fs'
 import { analyzeFormula, buildIndex, matchName, parseFormula } from '../../lib/analyze.ts'
 import { decodeLabel } from '../../lib/decode.ts'
+import { keyIngredients } from '../../lib/similar-recipes.ts'
 
-const { cases, ingredients, limits, regions, catalog, catalogGuides, decode } = JSON.parse(readFileSync(0, 'utf8'))
+const { cases, ingredients, limits, regions, catalog, catalogGuides, decode, nhan } = JSON.parse(readFileSync(0, 'utf8'))
 const idx = buildIndex(ingredients)
 const out = cases.map((c: { text: string; productType: 'leave_on' | 'rinse_off'; ph: number | null }) => {
   const lines = parseFormula(c.text)
@@ -22,4 +23,6 @@ const out = cases.map((c: { text: string; productType: 'leave_on' | 'rinse_off';
     hazards: r.hazards.filter((h) => !h.id.startsWith('annex2-')).map((h) => [h.id, h.level]).sort(),
   }
 })
-process.stdout.write(JSON.stringify({ cases: out, decode: decode.map((d: Parameters<typeof decodeLabel>[0]) => decodeLabel(d).rows) }))
+type Nhan = { items: Parameters<typeof decodeLabel>[0]; library: Parameters<typeof keyIngredients>[0] }
+const labels = nhan.map((n: Nhan) => ({ ...decodeLabel(n.items), key: keyIngredients(n.library) }))
+process.stdout.write(JSON.stringify({ cases: out, labels, decode: decode.map((d: Parameters<typeof decodeLabel>[0]) => decodeLabel(d).rows) }))

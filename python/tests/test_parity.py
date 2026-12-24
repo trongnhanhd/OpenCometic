@@ -11,7 +11,8 @@ import pytest
 
 from opencosmetic.catalog import build_catalog, normalize
 from opencosmetic.decode import LabelItem, decode_label
-from opencosmetic.inci import analyze, parse, skin_scores
+from opencosmetic.inci import analyze, label_item, parse, skin_scores
+from opencosmetic.inci_analyzer import Match, Token, estimate, key_ingredients
 
 HERE = Path(__file__).parent
 REGIONS = ("VN", "ASEAN", "EU")
@@ -27,6 +28,9 @@ LABELS = [
     "Aqua ; 90\nMethylparaben ; 0,6\nPropylparaben ; 0,4\nCetrimonium Chloride ; 3",
     "Eau, Glycerol, D-Panthenol, Fragrance, Perfume, Aroma",
     "Glycerin ; 3\nGlycerin ; 4\nEau ; 93",
+    "Aqua, Glycerin, Polysorbate 20",
+    "Water, Mica, Red 40",
+    "Glycerin, 5",
     "INCI; %\nNước hoa hồng ; 50\n# ghi chú\nDầu hạnh nhân ; 10",
 ]
 
@@ -55,6 +59,20 @@ def random_labels(n=400):
     return out
 
 
+def library_labels(catalog, n=200):
+    """Nhãn ghép từ thư viện, có chất đánh dấu và chất màu ở nhiều vị trí, để so vạch 1% và công thức tương tự."""
+    rng = random.Random(11)
+    ings = [i for i in catalog.ingredients.values() if i.use_max != 0]
+    special = [i for i in ings if i.one_percent_marker or "colorant" in i.functions]
+    return [[*rng.sample(ings, rng.randint(1, 15)), *rng.sample(special, rng.randint(0, min(6, len(special))))] for _ in range(n)]
+
+
+def page_item(ing):
+    x = label_item(ing, None)
+    flags = {"marker": ing.one_percent_marker, "colorant": "colorant" in ing.functions}
+    return {"name": ing.inci_name, "min": x.min, "max": x.max, "solvent": x.solvent, "phAdjuster": x.ph_adjuster, **flags}
+
+
 @pytest.fixture(scope="module", params=["đủ thư viện", "chỉ danh mục CosIng"])
 def pair(request, dsn, tables):
     # Thư viện phủ gần hết danh mục CosIng, nên phải bỏ bớt thư viện mới chạm tới phần đối chiếu phụ lục EU của danh mục
@@ -80,14 +98,16 @@ def pair(request, dsn, tables):
         by_key.setdefault(r["inci_key"], []).append(r)
     given = cases(catalog)
     labels = random_labels()
+    library = library_labels(catalog)
     payload = {
+        "nhan": [{"items": [page_item(i) for i in x], "library": [{"id": i.id, "functions": i.functions} for i in x]} for x in library],
         "cases": given, "ingredients": tables["ingredients"], "limits": limits, "regions": regions, "catalogGuides": guides, "decode": labels,
         "catalog": [{**e, "eu": by_key.get(e["inci_key"], [])} for e in entries],
     }  # fmt: skip
     cmd = ["node", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "--experimental-strip-types", str(HERE / "parity.mts")]
     run = subprocess.run(cmd, input=json.dumps(payload), capture_output=True, text=True, timeout=120, check=False)
     assert run.returncode == 0, run.stderr[-2000:]
-    return catalog, given, labels, json.loads(run.stdout)
+    return catalog, given, (labels, library), json.loads(run.stdout)
 
 
 def test_doc_va_nhan_ten(pair):
@@ -110,12 +130,25 @@ def test_khoang_thuong_dung_cua_danh_muc(pair):
 
 
 def test_uoc_luong(pair):
-    _, _, labels, out = pair
+    _, _, (labels, _), out = pair
     for items, ts in zip(labels, out["decode"]):
         py = decode_label([LabelItem(i["min"], i["max"], i["solvent"], i["phAdjuster"]) for i in items])
         for a, b in zip(py, ts, strict=True):
             assert (a.lo, a.hi, a.est) == pytest.approx((b["lo"], b["hi"], b["est"]), abs=0.011)
             assert (a.below_one, a.unknown, a.conflict) == (b["belowOne"], b["unknown"], b["conflict"])
+
+
+def test_vach_mot_phan_tram_va_chat_chinh(pair):
+    _, _, (_, library), out = pair
+    for ings, ts in zip(library, out["labels"], strict=True):
+        found = [Match(i, None, "exact", 100) for i in ings]
+        pcts, line, _ = estimate([Token(i.inci_name) for i in ings], found)
+        assert (line.index, {"marker": "marker", "typical_use": "typical", "none": None}[line.basis]) == (ts["oneLine"], ts["basis"])
+        for p, row in zip(pcts, ts["rows"], strict=True):
+            assert (p is None) == (row["est"] is None)
+            if p:
+                assert (p.lo, p.hi, p.est) == pytest.approx([row[k] for k in ("lo", "hi", "est")], abs=0.011)
+        assert key_ingredients(found) == ts["key"]
 
 
 def test_gioi_han_va_chat_cam(pair):

@@ -402,8 +402,7 @@ def estimate(tokens: Sequence[Token], found: Sequence[Match]) -> tuple[list[Pct 
     ]
     use = [i for i in range(n) if groups[i] != "colorant" and tokens[i].inside is None]
     for i, e in zip(use, decode_label([label[i] for i in use], sum(i < line.index for i in use))):
-        cap = 1.0 if e.below_one else 100.0
-        out[i] = out[i] or Pct(min(e.lo, cap), min(e.hi, cap), min(e.est, cap), e.confidence, e.below_one)
+        out[i] = out[i] or Pct(e.lo, e.hi, e.est, e.confidence, e.below_one)
     return out, line, groups
 
 

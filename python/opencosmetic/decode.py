@@ -134,6 +134,8 @@ def decode_label(items: list[LabelItem], one: int | None = None) -> list[Estimat
     _propagate(lo, hi, one)
     conflict = [a > b + 1e-9 for a, b in zip(lo, hi)]
     lo, hi = [min(a, b) if c else a for a, b, c in zip(lo, hi, conflict)], [max(a, b) if c else b for a, b, c in zip(lo, hi, conflict)]
+    # Sau vạch thì vị trí trên nhãn thắng liều thường dùng: không vượt 1%
+    lo, hi = [min(v, 1.0) if i >= one else v for i, v in enumerate(lo)], [min(v, 1.0) if i >= one else v for i, v in enumerate(hi)]
     solvent = next((i for i, it in enumerate(items[:2]) if it.solvent and i < max(one, 1)), -1)
 
     mids = []

@@ -29,6 +29,8 @@ MAX_TEXT = 20_000
 _PREFIX = re.compile(r"^(ingredients|thành phần|inci)\s*:\s*", re.IGNORECASE)
 _CSV_HEAD = re.compile(r"^(inci|tên|name)[^0-9]*[;,\t|]\s*(%|pct|percent|tỉ lệ|tỷ lệ)", re.IGNORECASE)
 _WITH_PCT = re.compile(r"^(.*?)[\s;:\t|,=]+([0-9]{1,3}(?:[.,][0-9]+)?)\s*%?\s*$")
+_BARE_NUMBER = re.compile(r"[^\s;:|,=]\s+[0-9.,]+$")
+_LIST_MARK = re.compile(r"[;\t|=]")
 _TRIM = re.compile(r"^[\"'\s;,|-]+|[\"'\s;,|:=-]+$")
 _DIGIT = frozenset("0123456789")
 
@@ -63,7 +65,9 @@ def parse(text: str) -> list[tuple[str, float | None]]:
         if _CSV_HEAD.match(line):
             continue
         m = _WITH_PCT.match(line)
-        if m and m[1].strip():
+        # "Aqua, Glycerin, Polysorbate 20": số ở cuối là tên chất cuối cùng, không phải tỷ lệ của cả dòng
+        name_ends_in_number = _BARE_NUMBER.search(line) and not _LIST_MARK.search(line) and len(split_label(line)) > 1
+        if m and m[1].strip() and not name_ends_in_number:
             pct = float(m[2].replace(",", "."))
             out.append((_clean(m[1]), pct if pct <= 100 else None))
         elif "," in line and not re.search(r"[0-9]%", line):
