@@ -1,9 +1,11 @@
 # Kiểm duyệt công thức hai lớp
 
-1. Tác giả bấm “Gửi duyệt”: `set_recipe_status(id, 'pending_review')`.
+1. Tác giả gửi ở `/recipes/dong-gop` hoặc trang công thức, qua `submit_recipe(id, đồng_ý_giấy_phép, đã_làm_thử)`. Hàm ghi hai xác nhận vào `recipe_consents`
+   rồi gọi `set_recipe_status(id, 'pending_review')`; gửi không thành công thì không ghi gì.
 2. **Lớp 1, máy quét.** `validate_recipe_submission()` chặn công thức chưa đạt. Đạt thì `recipe_safety_audit()` ghi ngay báo cáo vào `recipes.safety_audit_log`.
    Trong vòng một giờ, `python/auto_audit_recipe.py` quét lại và thêm phần phối hợp chất.
-3. **Lớp 2, người duyệt.** Điều hành viên hoặc quản trị viên xem báo cáo ở `/admin/recipes` rồi đăng hoặc trả về.
+3. **Lớp 2, người duyệt.** Điều hành viên hoặc quản trị viên đối chiếu từng bài ở `/admin/recipes` (thành phần, giới hạn theo khu vực, kết quả quét, xác nhận của tác giả) rồi đăng hoặc trả về
+   kèm ghi chú. Bài vừa được sửa hoặc người khác đã xử lý thì phải xem lại, không duyệt nhầm bản cũ. `?xem=nhieu` là danh sách duyệt nhiều bài một lúc.
 4. Mỗi lần đổi trạng thái có một dòng trong `recipe_reviews_history`.
 
 ## Trạng thái

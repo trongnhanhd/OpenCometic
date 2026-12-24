@@ -105,11 +105,10 @@ export async function saveQuoteAction(q: { ingredient_id: string; supplier: stri
 export async function changeStatusAction(form: FormData) {
   const slug = String(form.get('slug') ?? '')
   const supabase = await createClient()
-  const { error } = await supabase.rpc('set_recipe_status', {
-    p_id: String(form.get('id') ?? ''),
-    p_status: String(form.get('status') ?? ''),
-    p_note: null,
-  })
+  const id = String(form.get('id') ?? '')
+  const { error } = form.get('status') === 'pending_review'
+    ? await supabase.rpc('submit_recipe', { p_id: id, p_accept_license: form.get('giay-phep') === '1', p_tested: form.get('da-thu') === '1' })
+    : await supabase.rpc('set_recipe_status', { p_id: id, p_status: String(form.get('status') ?? ''), p_note: null })
   revalidatePath(`/recipes/${slug}`)
   revalidatePath('/my')
   revalidatePath('/admin')

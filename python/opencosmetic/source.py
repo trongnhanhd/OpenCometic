@@ -8,8 +8,9 @@ from __future__ import annotations
 
 import json
 import os
+from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import closing
+from contextlib import AbstractContextManager, closing, contextmanager
 from dataclasses import dataclass
 from decimal import Decimal
 from typing import Any, Protocol
@@ -70,6 +71,7 @@ ITEM_TABLE = {"ingredient": "ingredients", "equipment": "equipment"}
 
 
 class Source(Protocol):
+    def session(self) -> AbstractContextManager[None]: ...
     def fetch_tables(self) -> Tables: ...
     def affiliate_go(self, kind: str, item_id: str, platform: str, seller: str, source: str) -> str | None: ...
     def set_links(self, kind: str, item_id: str, links: list[Row]) -> bool: ...
@@ -84,20 +86,43 @@ def _plain(value: Any) -> Any:
 
 class PostgresSource:
     """Kết nối thẳng bằng psycopg2. Mỗi lần gọi mở một kết nối rồi đóng: danh mục đã có cache nên hiếm khi phải đọc,
-    và không giữ kết nối rảnh trên Supabase. Nên dùng chuỗi kết nối "pooler" của Supabase."""
+    và không giữ kết nối rảnh trên Supabase. Nên dùng chuỗi kết nối "pooler" của Supabase.
+
+    Công việc gọi nhiều lần liên tiếp thì bọc trong `with source.session():` để dùng chung một kết nối."""
 
     def __init__(self, dsn: str, connect_timeout: int = 10):
         self._dsn = dsn
         self._timeout = connect_timeout
+        self._shared: Any = None
 
-    def _run(self, work, readonly: bool = True):
+    def _connect(self) -> Any:
         import psycopg2
 
-        with closing(psycopg2.connect(self._dsn, connect_timeout=self._timeout)) as conn:
-            # Đọc trong một ảnh chụp duy nhất để các bảng khớp nhau, kể cả khi có người đang sửa dữ liệu
-            conn.set_session(isolation_level="REPEATABLE READ" if readonly else None, readonly=readonly)
-            with conn, conn.cursor() as cur:
-                return work(cur)
+        return psycopg2.connect(self._dsn, connect_timeout=self._timeout)
+
+    @contextmanager
+    def session(self) -> Iterator[None]:
+        self._shared = self._connect()
+        try:
+            yield
+        finally:
+            self._shared.close()
+            self._shared = None
+
+    def _run(self, work, readonly: bool = True):
+        if self._shared is None:
+            with closing(self._connect()) as conn:
+                return self._work(conn, work, readonly)
+        if self._shared.closed:
+            self._shared = self._connect()  # máy chủ cắt giữa chừng: các công thức sau vẫn quét tiếp
+        return self._work(self._shared, work, readonly)
+
+    @staticmethod
+    def _work(conn: Any, work, readonly: bool):
+        # Đọc trong một ảnh chụp duy nhất để các bảng khớp nhau, kể cả khi có người đang sửa dữ liệu
+        conn.set_session(isolation_level="REPEATABLE READ" if readonly else "DEFAULT", readonly=readonly)
+        with conn, conn.cursor() as cur:
+            return work(cur)
 
     def fetch_tables(self) -> Tables:
         def work(cur) -> Tables:
@@ -156,6 +181,10 @@ class SupabaseSource:
 
     def __init__(self, client: Any):
         self._db = client
+
+    @contextmanager
+    def session(self) -> Iterator[None]:
+        yield  # gọi REST, không có kết nối để giữ
 
     def _pages(self, query) -> list[Row]:
         rows: list[Row] = []

@@ -509,10 +509,16 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               {canEdit && <Link className="btn secondary small pill" href={`/recipes/${r.slug}/edit`}>Sửa</Link>}
               {(isStaff || isAuthor) && r.visibility !== 'exclusive' && <Link className="btn secondary small pill" href={`/recipes/${r.slug}/translate`}>Dịch tiếng Anh</Link>}
               {r.status === 'draft' && (isAuthor || isStaff) && (
-                <form action={changeStatusAction}>
+                <form action={changeStatusAction} className="send-review">
                   <input type="hidden" name="id" value={r.id} />
                   <input type="hidden" name="slug" value={r.slug} />
                   <input type="hidden" name="status" value="pending_review" />
+                  {isAuthor && (
+                    <>
+                      <label className="small"><input type="checkbox" name="giay-phep" value="1" required /> <span>{r.visibility === 'public' ? <>Tôi đồng ý chia sẻ theo giấy phép <a href={LICENSE_URL} target="_blank" rel="noreferrer">{LICENSE_NAME}</a></> : `Tôi đồng ý đăng theo điều kiện “${r.visibility === 'premium' ? PREMIUM_LICENSE_NAME : EXCLUSIVE_LICENSE_NAME}”`}</span></label>
+                      <label className="small"><input type="checkbox" name="da-thu" value="1" required /> <span>Tôi đã tự làm thử công thức này</span></label>
+                    </>
+                  )}
                   <button className="btn small pill" type="submit" disabled={checkErrors.length > 0 || premiumMissing > 0 || dupBlocks || outOfQuota}>Gửi duyệt</button>
                 </form>
               )}

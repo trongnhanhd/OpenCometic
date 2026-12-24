@@ -7,7 +7,8 @@ export type RecipeAudit = {
   scanned_at: string
   level: AuditLevel
   compliant_regions: string[]
-  checks: { allergens: string[] }
+  regions: { code: string; state: 'pass' | 'review' | 'fail' }[]
+  checks: { has_water: boolean; preservatives: string[]; allergens: string[] }
   findings: { level: 'red' | 'yellow'; code: string; regions: string[]; name?: string; message: string; ref?: string }[]
 }
 

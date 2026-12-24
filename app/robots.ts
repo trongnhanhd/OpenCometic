@@ -15,7 +15,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: '*',
         allow: '/',
         // Trang cá nhân, quản trị, đăng nhập và API không cần lập chỉ mục
-        disallow: ['/admin', '/my', '/login', '/auth/', '/api/', '/exclusive/', '/recipes/new', '/community/new', '/*/edit', '/*/print',
+        disallow: ['/admin', '/my', '/login', '/auth/', '/api/', '/exclusive/', '/recipes/new', '/recipes/dong-gop', '/community/new', '/*/edit', '/*/print',
           // Khay công thức nằm trong đường dẫn nên có vô số tổ hợp; nội dung đã có ở trang không có khay
           '/*?tray=', '/*&tray=',
           // Cùng một công cụ mở với hàng nghìn bộ tham số khác nhau

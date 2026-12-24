@@ -43,6 +43,24 @@ export async function moderateRecipes(action: string, ids: string[], note: strin
   return { done: rows.filter((r) => r.ok).length, failed: rows.filter((r) => !r.ok).map((r) => ({ title: r.title, message: r.message ?? 'Không rõ lý do' })) }
 }
 
+/**
+ * Duyệt hoặc trả về một công thức từ bảng đối chiếu. seen là updated_at của bản người duyệt đang xem: tác giả rút về sửa rồi gửi lại,
+ * hoặc người khác đã duyệt trước, thì không làm gì.
+ */
+export async function decideReview(id: string, seen: string, action: 'published' | 'rejected', note: string, approved: string[]): Promise<{ ok: boolean; message?: string }> {
+  if (action !== 'published' && action !== 'rejected') return { ok: false, message: 'Thao tác không hợp lệ.' }
+  if (action === 'rejected' && !String(note ?? '').trim()) return { ok: false, message: 'Ghi chú cho tác giả biết cần sửa gì.' }
+  const supabase = await createClient()
+  const { data, error } = await supabase.from('recipes').select('status, updated_at').eq('id', String(id)).maybeSingle()
+  if (error) return { ok: false, message: error.message }
+  if (data?.status !== 'pending_review' || data.updated_at !== seen) {
+    revalidatePath('/admin/recipes')
+    return { ok: false, message: 'Công thức vừa được sửa hoặc đã có người xử lý. Bảng đối chiếu đã tải lại, hãy xem lại trước khi quyết định.' }
+  }
+  const r = await moderateRecipes(action, [id], note, approved)
+  return { ok: r.done === 1, message: r.error ?? r.failed[0]?.message }
+}
+
 export async function moderateWarnings(status: string, ids: string[], note: string): Promise<BulkResult> {
   const supabase = await createClient()
   const { data, error } = await supabase.rpc('moderate_warnings', { p_ids: clean(ids), p_status: String(status), p_note: String(note ?? '').trim() || null })

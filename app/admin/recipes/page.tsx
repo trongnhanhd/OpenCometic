@@ -4,13 +4,15 @@ import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { readAll } from '@/lib/read-all'
 import BulkList, { type BulkAction, type BulkRow } from '@/components/admin/BulkList'
-import AuditReport, { type ReviewEntry } from '@/components/admin/AuditReport'
+import AdminModerationDashboard, { type ReviewCard } from '@/components/admin/AdminModerationDashboard'
+import AuditReport from '@/components/admin/AuditReport'
 import AutoSubmitSelect from '@/components/AutoSubmitSelect'
 import Icon from '@/components/Icon'
 import { duplicateReason, type Duplicate } from '@/lib/duplicates'
 import { RECIPE_STATUS, WARNING_CATEGORY, label } from '@/lib/labels'
 import { gateNotes, gateStop, gateText, regionName, type LegalGate } from '@/lib/legal'
 import type { AuditLevel, RecipeAudit } from '@/lib/recipe-audit'
+import { loadReviewDetail, loadReviewHistory } from '@/lib/review-detail'
 import { RECIPE_GROUPS, matches, recipeGroup, waited, type RecipeGroup } from '@/lib/review-queue'
 import { moderateRecipes } from '../actions'
 
@@ -32,10 +34,10 @@ const ACTIONS: Record<string, BulkAction> = {
 }
 
 type R = {
-  id: string; slug: string; title_vi: string; status: string; version: number; updated_at: string; visibility: string
+  id: string; slug: string; title_vi: string; status: string; version: number; created_at: string; updated_at: string; visibility: string
   target_regions: string[]; published_at: string | null; author_id: string | null; author_name: string | null; superseded_by: string | null; audit_level: AuditLevel | null
 }
-type Search = { nhom?: string; q?: string; loai?: string; loc?: string; sx?: string; trang?: string }
+type Search = { xem?: string; ct?: string; nhom?: string; q?: string; loai?: string; loc?: string; sx?: string; trang?: string }
 
 export default async function AdminRecipesPage({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams
@@ -46,7 +48,7 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
   const [q, loai, loc, sx] = [one(sp.q).slice(0, 100), one(sp.loai), one(sp.loc), one(sp.sx)]
 
   const { data: recipes } = await readAll<R>((a, b) =>
-    supabase.from('recipes').select('id, slug, title_vi, status, version, updated_at, visibility, target_regions, published_at, author_id, author_name, superseded_by, audit_level:safety_audit_log->>level').order('title_vi').order('id').range(a, b))
+    supabase.from('recipes').select('id, slug, title_vi, status, version, created_at, updated_at, visibility, target_regions, published_at, author_id, author_name, superseded_by, audit_level:safety_audit_log->>level').order('title_vi').order('id').range(a, b))
   const found = recipes.filter((r) => (!q || matches(q, r.title_vi, r.id, r.slug, r.author_name)) && (!loai || r.visibility === loai))
   const count = new Map<RecipeGroup, number>()
   for (const r of found) count.set(recipeGroup(r), (count.get(recipeGroup(r)) ?? 0) + 1)
@@ -54,6 +56,8 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
   const asked = RECIPE_GROUPS.find((g) => g.key === sp.nhom)
   const group = asked ?? RECIPE_GROUPS.find((g) => q && count.get(g.key)) ?? RECIPE_GROUPS[0]
   const waiting = group.key === 'cho-duyet' || group.key === 'da-go'
+  // Bài chờ duyệt mở từng bài kèm bảng đối chiếu; cần xử lý nhiều bài một lúc thì đổi sang danh sách
+  const single = group.key === 'cho-duyet' && sp.xem !== 'nhieu'
   const inGroup = found.filter((r) => recipeGroup(r) === group.key)
 
   const publishable = group.key !== 'dang-dang' && group.key !== 'nhap'
@@ -63,12 +67,18 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
     if (error) throw new Error(error.message)
     return (data ?? []) as LegalGate[]
   }).map((g) => [g.recipe_id, g]))
-  const [{ data: blockerRows }, { data: dupRows }, { data: soleAdmin }, waitingGates] = await Promise.all([
+  const [{ data: blockerRows }, { data: dupRows }, { data: soleAdmin }, waitingGates, sentRows] = await Promise.all([
     publishable ? supabase.rpc('recipe_publish_blockers_all') : Promise.resolve({ data: [] }),
     waiting ? supabase.rpc('recipe_duplicates_all') : Promise.resolve({ data: [] }),
     isAdmin ? supabase.rpc('is_sole_admin') : Promise.resolve({ data: false }),
     loadGates(waiting ? inGroup.map((r) => r.id) : []),
+    // Xếp theo lúc gửi, không theo lần sửa gần nhất: ghi khu vực hay sửa chính tả không làm bài tụt xuống cuối
+    waiting ? readAll<{ entity_id: string; from_status: string | null; created_at: string }>((a, b) =>
+      supabase.from('moderation_events').select('entity_id, from_status, created_at').eq('entity_type', 'recipe').eq('to_status', 'pending_review').order('id').range(a, b)).then((x) => x.data) : [],
   ])
+  // Ghi khu vực cũng để lại một dòng chờ duyệt sang chờ duyệt, không phải lượt gửi
+  const sentAt = new Map(sentRows.filter((e) => e.from_status !== 'pending_review').map((e) => [e.entity_id, e.created_at]))
+  const sentOf = (r: R) => sentAt.get(r.id) ?? r.created_at
   const blockers = new Map(((blockerRows ?? []) as { recipe_id: string; blockers: string[] | null }[]).map((b) => [b.recipe_id, b.blockers ?? []]))
   const dupsOf = new Map<string, Duplicate[]>()
   for (const d of (dupRows ?? []) as (Duplicate & { recipe_id: string })[]) dupsOf.set(d.recipe_id, [...(dupsOf.get(d.recipe_id) ?? []), d])
@@ -91,37 +101,27 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
   const flagged = waiting || group.key === 'dang-dang'
   const active = flagged && FLAGS.some(([k]) => k === loc) ? loc : ''
   const list = active ? inGroup.filter(flags[active]) : inGroup
-  if (sx !== 'ten') list.sort((a, b) => (waiting ? a.updated_at.localeCompare(b.updated_at) : b.updated_at.localeCompare(a.updated_at)))
+  if (sx !== 'ten') list.sort((a, b) => (waiting ? sentOf(a).localeCompare(sentOf(b)) : b.updated_at.localeCompare(a.updated_at)))
   const pages = Math.max(1, Math.ceil(list.length / PAGE))
   const page = Math.min(pages, Math.max(1, Number.parseInt(one(sp.trang), 10) || 1))
   const shown = list.slice((page - 1) * PAGE, page * PAGE)
   const ids = shown.map((r) => r.id)
 
   const warnIds = [...new Set(ids.flatMap((id) => blockers.get(id) ?? []))]
-  const [gates, { data: warnRows }, { data: sentRows }, { data: impactRows }, { data: auditRows }, { data: historyRows }] = await Promise.all([
+  const opened = shown.find((r) => r.id === sp.ct) ?? shown[0]
+  const [gates, { data: warnRows }, { data: impactRows }, { data: auditRows }, history, detail] = await Promise.all([
     waiting ? Promise.resolve(waitingGates) : loadGates(ids),
     warnIds.length
       ? supabase.from('safety_warnings').select('id, scope, category, text_vi, created_by, created_by_name, status').in('id', warnIds)
       : Promise.resolve({ data: [] }),
-    ids.length && waiting
-      ? supabase.from('moderation_events').select('entity_id, created_at').eq('entity_type', 'recipe').eq('to_status', 'pending_review').in('entity_id', ids).order('created_at')
-      : Promise.resolve({ data: [] }),
     ids.length && isAdmin && group.key === 'luu-tru' ? supabase.rpc('recipe_delete_impact', { p_ids: ids }) : Promise.resolve({ data: [] }),
-    ids.length ? supabase.from('recipes').select('id, safety_audit_log').in('id', ids) : Promise.resolve({ data: [] }),
-    ids.length
-      ? supabase.from('recipe_reviews_history').select('id, recipe_id, to_status, actor_id, actor_role, notes, created_at').in('recipe_id', ids).order('id', { ascending: false }).limit(300)
-      : Promise.resolve({ data: [] }),
+    ids.length && !single ? supabase.from('recipes').select('id, safety_audit_log').in('id', ids) : Promise.resolve({ data: [] }),
+    loadReviewHistory(supabase, single ? [] : ids),
+    single && opened ? loadReviewDetail(supabase, opened.id) : null,
   ])
   type W = { id: string; scope: string; category: string; text_vi: string; created_by: string | null; created_by_name: string | null; status: string }
   const warnings = new Map(((warnRows ?? []) as W[]).map((w) => [w.id, w]))
-  const sentAt = new Map(((sentRows ?? []) as { entity_id: string; created_at: string }[]).map((e) => [e.entity_id, e.created_at]))
   const audits = new Map(((auditRows ?? []) as { id: string; safety_audit_log: RecipeAudit | null }[]).map((a) => [a.id, a.safety_audit_log]))
-  type H = Omit<ReviewEntry, 'actor'> & { recipe_id: string; actor_id: string | null }
-  const past = (historyRows ?? []) as H[]
-  const actorIds = [...new Set(past.flatMap((h) => h.actor_id ?? []))]
-  const { data: actors } = actorIds.length ? await supabase.from('profiles').select('id, display_name').in('id', actorIds) : { data: [] }
-  const actorName = new Map(((actors ?? []) as { id: string; display_name: string }[]).map((a) => [a.id, a.display_name]))
-  const historyOf = (id: string): ReviewEntry[] => past.filter((h) => h.recipe_id === id).slice(0, 6).map((h) => ({ ...h, actor: actorName.get(h.actor_id ?? '') ?? null }))
   type I = { recipe_id: string; makes: number; ratings: number; comments: number; photos: number; blocked: string | null }
   const impact = new Map(((impactRows ?? []) as I[]).map((i) => [i.recipe_id, i]))
   const auto = (id: string) => { const w = warnings.get(id); return !!w && w.scope === 'recipe' && w.category === 'preservation' && !w.created_by && w.created_by_name === 'Hệ thống OpenCosmetic' && w.status === 'pending_review' }
@@ -129,10 +129,9 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
   const now = Date.now()
 
   const again = group.key === 'da-go' || group.key === 'luu-tru'
-  const rows: BulkRow[] = shown.map((r) => {
+  /** Công thức còn vướng gì trước khi đăng, và khoản nào người duyệt tự xác nhận được */
+  const stateOf = (r: R) => {
     const b = blockers.get(r.id) ?? []
-    const dups = dupsOf.get(r.id) ?? []
-    const i = impact.get(r.id)
     const gate = gates.get(r.id)
     const legal = gate ? gateStop(gate) : null
     const stop = barred(r) ? 'Công thức của bạn, cần một người khác trong ban điều hành đăng'
@@ -142,6 +141,21 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
     // Vướng những khoản người duyệt xác nhận được thì nút Đăng mở hộp xác nhận
     const hard = barred(r) || !!(r.superseded_by && published.has(r.superseded_by)) || (!!gate && ['none', 'fail'].includes(gate.state)) || !b.every(auto)
     const needs = hard ? [] : [...(b.length ? ['preservation'] : []), ...(legal ? ['legal'] : [])]
+    const sent = sentOf(r)
+    return { b, dups: dupsOf.get(r.id) ?? [], gate, legal, stop, hard, needs, notes: needs.includes('legal') && gate ? gateNotes(gate) : [], sent, since: waited(sent, now) }
+  }
+  const cards: ReviewCard[] = !single ? [] : shown.map((r) => {
+    const { b, dups, gate, stop, hard, needs, notes, sent, since } = stateOf(r)
+    return {
+      id: r.id, slug: r.slug, title: r.title_vi, author: r.author_name ?? 'OpenCosmetic', author_id: r.author_id, version: r.version, visibility: r.visibility, mine: mine(r),
+      updated_at: r.updated_at, sent_at: sent, since: since ?? '', level: r.audit_level, stop, hard, needs, notes, suggest: gate?.state === 'none' ? gate.suggest : [],
+      dups: dups.slice(0, 3).map((d) => ({ id: d.id, slug: d.slug, title: d.title_vi, reason: duplicateReason(d) })),
+      warnings: b.filter((id) => !auto(id)).map((id) => ({ id, text: warnings.get(id)?.text_vi ?? id })),
+    }
+  })
+  const rows: BulkRow[] = single ? [] : shown.map((r) => {
+    const { b, dups, gate, legal, stop, needs, notes, since } = stateOf(r)
+    const i = impact.get(r.id)
     const can: BulkRow['can'] = {}
     if (publishable) can.published = stop ?? true
     if (group.key === 'dang-dang') can.pending_review = true
@@ -150,9 +164,8 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
     if (group.key !== 'luu-tru' && group.key !== 'nhap') can.archived = true
     if (group.key === 'luu-tru' && isAdmin) can.delete = i?.blocked ?? true
     const lost = i ? [[i.makes, 'mẻ làm'], [i.ratings, 'đánh giá'], [i.comments, 'bình luận'], [i.photos, 'ảnh']].filter(([n]) => Number(n) > 0).map(([n, t]) => `${n} ${t}`).join(', ') : ''
-    const since = waited(sentAt.get(r.id) ?? r.updated_at, now)
     return {
-      id: r.id, title: r.title_vi, can, needs, notes: needs.includes('legal') && gate ? gateNotes(gate) : undefined, impact: lost ? `mất ${lost}` : undefined,
+      id: r.id, title: r.title_vi, can, needs, notes: notes.length ? notes : undefined, impact: lost ? `mất ${lost}` : undefined,
       body: (
         <>
           <div className="bulk-title"><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link>
@@ -180,7 +193,7 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
               {dups.length > 3 && <span className="chip">và {dups.length - 3} công thức khác</span>}
             </span>
           )}
-          <AuditReport audit={audits.get(r.id) ?? null} history={historyOf(r.id)} />
+          <AuditReport audit={audits.get(r.id) ?? null} history={history.get(r.id) ?? []} />
         </>
       ),
     }
@@ -195,7 +208,7 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
     nhap: [],
   }
   const href = (o: Partial<Record<keyof Search, string>>) => {
-    const u = new URLSearchParams(Object.entries({ nhom: group.key, q, loai, loc: active, sx, ...o }).filter(([, v]) => v) as [string, string][])
+    const u = new URLSearchParams(Object.entries({ nhom: group.key, xem: group.key === 'cho-duyet' && !single ? 'nhieu' : '', q, loai, loc: active, sx, ...o }).filter(([, v]) => v) as [string, string][])
     return `/admin/recipes?${u}`
   }
 
@@ -210,6 +223,7 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
       <form method="get" className="review-find" key={`${group.key}|${q}|${loai}|${sx}`}>
         <input type="hidden" name="nhom" value={group.key} />
         {active && <input type="hidden" name="loc" value={active} />}
+        {group.key === 'cho-duyet' && !single && <input type="hidden" name="xem" value="nhieu" />}
         <input type="search" name="q" defaultValue={q} placeholder="Tìm tên, tác giả hoặc mã" aria-label="Tìm công thức" />
         <AutoSubmitSelect name="loai" defaultValue={loai} aria-label="Loại công thức">
           <option value="">Mọi loại</option><option value="public">Mở</option><option value="premium">Pro</option><option value="exclusive">Độc quyền</option>
@@ -225,8 +239,13 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
           {FLAGS.map(([k, t]) => <Link key={k} className={`chip${active === k ? ' mint' : ''}`} href={href({ loc: k })}>{t} {inGroup.filter(flags[k]).length}</Link>)}
         </div>
       )}
-      {rows.length === 0 ? (
+      {group.key === 'cho-duyet' && shown.length > 0 && (
+        <p className="small m-s">{single ? <Link href={href({ xem: 'nhieu' })}>Duyệt nhiều bài một lúc</Link> : <Link href={href({ xem: '' })}>Duyệt từng bài kèm bảng đối chiếu</Link>}</p>
+      )}
+      {shown.length === 0 ? (
         <p className="empty-state">{q || loai || active ? 'Không có công thức nào khớp trong nhóm này.' : group.empty}{(q || loai || active) && <> <Link href={href({ q: '', loai: '', loc: '' })}>Bỏ lọc</Link></>}</p>
+      ) : single ? (
+        <AdminModerationDashboard key={`${page}|${active}|${q}|${loai}|${sx}`} cards={cards} first={detail} confirms={ACTIONS.publish.ask!.approve!} quickNotes={NOTES} />
       ) : (
         <BulkList key={`${group.key}|${page}|${active}|${q}|${loai}`} rows={rows} actions={actions[group.key]} primary={group.key === 'dang-dang' ? 'pending_review' : 'published'} run={moderateRecipes} noun="công thức" />
       )}
