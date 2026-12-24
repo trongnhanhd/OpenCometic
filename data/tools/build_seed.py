@@ -9528,6 +9528,13 @@ for r in recipes:
     ids = {r["id"]} | {i["id"] for i in ings}
     r["publish_blockers"] = sorted({x["id"] for x in warnings if x["severity"] == "danger" and x["target_id"] in ids and x["status"] != "approved"})
 
+# ---------------------------------------------------------------- tên gọi khác và chất đánh dấu mốc 1%
+# Chỉ ghi vào nguyên liệu có dữ liệu, để các dòng còn lại giữ nguyên.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "catalog", "ingredient_synonyms.csv"), encoding="utf-8") as f:
+    for row in csv.DictReader(f):
+        if row["synonyms"]: ING[row["id"]]["synonyms"] = row["synonyms"].split(" | ")
+        if row["is_one_percent_marker"] == "true": ING[row["id"]]["is_one_percent_marker"] = True
+
 # ---------------------------------------------------------------- validation
 errors, checks = [], []
 for r in recipes:

@@ -22,5 +22,7 @@ chỉ điền khi văn bản có đúng một con số. Phần dạng sản ph�
 
 `catalog/catalog_guides.csv`: hướng dẫn dùng biên tập cho 34 chất trong danh mục (chất đã vào thư viện dùng hướng dẫn của thư viện) (vai trò, khoảng dùng phổ biến, pH, cách thêm, cần tránh), CC BY-SA 4.0. Khoảng dùng là mức thường gặp trong công thức và tài liệu nhà cung cấp, đã đối chiếu mức tối đa EU; cần kiểm tra TDS của nguyên liệu cụ thể.
 
+`catalog/ingredient_synonyms.csv`: tên gọi khác của nguyên liệu (tên Mỹ, tên cũ, tên Việt, mã CI), ngăn bằng ` | `, và cột `is_one_percent_marker` đánh dấu chất hầu như luôn dùng không quá 1%. Biên tập của dự án, CC BY-SA 4.0.
+
 **Lưu ý:** công thức là khung phổ thông do nhóm biên tập soạn, chưa qua kiểm nghiệm vi sinh hay độ ổn định.
 Giới hạn chất bảo quản đã đối chiếu EU 1223/2009 Annex V và ASEAN Annex VI rev.12 (2012). Nên kiểm tra bản sửa đổi ASEAN mới nhất trước khi duyệt.

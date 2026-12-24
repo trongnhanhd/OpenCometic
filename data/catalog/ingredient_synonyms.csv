@@ -1,0 +1,983 @@
+id,synonyms,is_one_percent_marker
+ing_aqua,Water | Purified Water | Deionized Water | Eau | Nước | Nước tinh khiết,false
+ing_glycerin,Glycerol | Glycerine | Vegetable Glycerin,false
+ing_xanthan,Xanthan | Keo xanthan,true
+ing_shea,Butyrospermum Parkii | Butyrospermum Parkii (Shea) Butter | Vitellaria Paradoxa Butter | Bơ đậu mỡ | Bơ hạt mỡ,false
+ing_beeswax,Beeswax (Cera Alba) | White Beeswax | Cire d'Abeille,false
+ing_coconut,Cocos Nucifera (Coconut) Oil,false
+ing_jojoba,Jojoba Seed Oil | Simmondsia Chinensis Oil | Simmondsia Chinensis (Jojoba) Seed Oil | Buxus Chinensis Oil,false
+ing_almond,Prunus Amygdalus Dulcis (Sweet Almond) Oil | Prunus Dulcis Oil,false
+ing_sunflower,Sunflower Oil | Helianthus Annuus (Sunflower) Seed Oil,false
+ing_tocopherol,Vitamin E | Alpha-Tocopherol | Mixed Tocopherols | D-Alpha-Tocopherol,false
+ing_cetearyl_alcohol,Cetostearyl Alcohol,false
+ing_phenoxyethanol,2-Phenoxyethanol,true
+ing_ehg,Octoxyglycerin,true
+ing_sodium_benzoate,Natri benzoate,true
+ing_potassium_sorbate,Kali sorbate,true
+ing_citric_acid,Axit chanh,false
+ing_aloe,Aloe Vera | Aloe Vera Gel | Aloe Vera Juice | Nha đam | Lô hội,false
+ing_panthenol,D-Panthenol | DL-Panthenol | Dexpanthenol | Provitamin B5 | Vitamin B5,false
+ing_niacinamide,Nicotinamide | Vitamin B3,false
+ing_capb,CAPB | Cocoamidopropyl Betaine,false
+ing_sucrose,Cane Sugar | Đường,false
+ing_witch_hazel,Hamamelis Virginiana (Witch Hazel) Water | Witch Hazel Distillate | Witch Hazel | Nước cây phỉ,false
+ing_lavender_oil,Lavandula Angustifolia (Lavender) Oil | Lavandula Officinalis Oil,true
+ing_sodium_hyaluronate,Hyaluronic Acid Sodium Salt | Natri hyaluronate | Natri hyaluronat,true
+ing_propanediol,"1,3-Propanediol",false
+ing_butylene_glycol,"1,3-Butylene Glycol | 1,3-Butanediol",false
+ing_sodium_pca,PCA-Na | Sodium L-Pyroglutamate,false
+ing_urea,Carbamide,false
+ing_allantoin,5-Ureidohydantoin,true
+ing_betaine,Trimethylglycine,false
+ing_squalane,Perhydrosqualene,false
+ing_cct,Caprylic/Capric Triglycerides | MCT Oil | Fractionated Coconut Oil | Medium Chain Triglycerides,false
+ing_dimethicone,Polydimethylsiloxane | PDMS | Dimethyl Polysiloxane,false
+ing_argan,Argania Spinosa Oil | Argan Kernel Oil,false
+ing_rosehip,Rosehip Seed Oil | Rosa Canina Seed Oil,false
+ing_cetyl_alcohol,Hexadecanol | Palmityl Alcohol,false
+ing_stearic_acid,Octadecanoic Acid,false
+ing_glyceryl_stearate,Glyceryl Monostearate | GMS,false
+ing_polysorbate20,Tween 20,false
+ing_hec,HEC,false
+ing_carbomer,Carbomer 940 | Carbomer 980 | Carboxyvinyl Polymer,true
+ing_kaolin,China Clay,false
+ing_sci,SCI,false
+ing_sodium_chloride,Salt | Table Salt | Muối ăn,false
+ing_lactic_acid,L-Lactic Acid,false
+ing_sodium_hydroxide,Caustic Soda | Lye | Natri hydroxit,false
+ing_disodium_edta,EDTA Disodium | Disodium EDTA Dihydrate | Edetate Disodium,true
+ing_sodium_phytate,Phytic Acid Sodium Salt,true
+ing_benzyl_alcohol,,true
+ing_dehydroacetic_acid,,true
+ing_chlorphenesin,,true
+ing_caprylyl_glycol,"1,2-Octanediol | Octane-1,2-Diol",true
+ing_hexanediol,"Hexanediol-1,2",false
+ing_ascorbic_acid,L-Ascorbic Acid | Vitamin C,false
+ing_salicylic_acid,Beta Hydroxy Acid | 2-Hydroxybenzoic Acid | Axit salicylic,false
+ing_alpha_arbutin,4-Hydroxyphenyl Alpha-D-Glucopyranoside,false
+ing_arbutin,Beta-Arbutin,false
+ing_adenosine,,true
+ing_retinol,Vitamin A,false
+ing_centella,Centella | Cica | Gotu Kola Extract | Hydrocotyl Extract | Rau má,false
+ing_green_tea,Green Tea Leaf Extract | Camellia Sinensis Extract | Trà xanh,false
+ing_tea_tree_oil,Tea Tree Leaf Oil | Melaleuca Alternifolia (Tea Tree) Leaf Oil | Dầu tràm trà,false
+ing_avocado_oil,Persea Gratissima (Avocado) Oil | Persea Americana Oil,false
+ing_macadamia_oil,Macadamia Nut Oil | Macadamia Oil,false
+ing_apricot_kernel_oil,Prunus Armeniaca (Apricot) Kernel Oil | Apricot Oil,false
+ing_soybean_oil,Glycine Soja (Soybean) Oil | Soya Oil | Glycine Max Oil,false
+ing_wheat_germ_oil,Triticum Vulgare (Wheat) Germ Oil,false
+ing_tamanu_oil,Dầu mù u,false
+ing_cocoa_butter,Cacao Seed Butter | Theobroma Cacao Butter | Theobroma Cacao (Cocoa) Seed Butter | Cocoa Seed Butter,false
+ing_carnauba_wax,Copernicia Cerifera (Carnauba) Wax | Copernicia Cerifera Cera | Carnauba | Copernicia Prunifera Wax,false
+ing_pentylene_glycol,"1,2-Pentanediol",false
+ing_sodium_polyglutamate,Natri polyglutamat,false
+ing_honey,Mel,false
+ing_gellan_gum,,true
+ing_tapioca_starch,Manihot Esculenta Root Starch | Cassava Starch | Tapioca,false
+ing_polysorbate80,Tween 80,false
+ing_glda,GLDA,true
+ing_sodium_levulinate,,true
+ing_sodium_anisate,,true
+ing_hydroxyacetophenone,,true
+ing_potassium_hydroxide,Caustic Potash,false
+ing_tocopheryl_acetate,Vitamin E Acetate | Alpha-Tocopheryl Acetate | DL-Alpha-Tocopheryl Acetate,false
+ing_caffeine,"1,3,7-Trimethylxanthine",false
+ing_ceramide_np,Ceramide 3 | N-Stearoyl Phytosphingosine,false
+ing_sodium_ascorbyl_phosphate,Natri ascorbyl phosphat,false
+ing_ethyl_ascorbic_acid,Ethyl Ascorbic Acid | 3-O-Ethyl-L-Ascorbic Acid | Vitamin C Ethyl Ether,false
+ing_ascorbyl_glucoside,AA2G | Ascorbic Acid 2-Glucoside,false
+ing_licorice_extract,Licorice Extract,false
+ing_aloe_powder,Aloe Vera Powder,false
+ing_shea_oil,Dầu shea,false
+ing_candelilla_wax,Euphorbia Cerifera Cera | Euphorbia Cerifera (Candelilla) Wax,false
+ing_japan_wax,Sáp quả sơn,false
+ing_lanolin,Wool Fat | Wool Wax | Lanolin Anhydrous | Adeps Lanae,false
+ing_isoamyl_laurate,Este isoamyl laurat,false
+ing_coconut_alkanes,Alkane dừa,false
+ing_propylene_glycol,"1,2-Propanediol",false
+ing_hyaluronic_acid,Hyaluronan,true
+ing_hydrolyzed_sodium_hyaluronate,Low Molecular Weight Sodium Hyaluronate | HA thuỷ phân,true
+ing_sodium_acetylated_hyaluronate,,true
+ing_hpmc,HPMC,false
+ing_algin,Alginat,false
+ing_konjac_powder,Bột nưa,false
+ing_aristoflex_avc,Ammonium acryloyldimethyltaurate,false
+ing_magnesium_sulfate,Magnesium Sulphate | Muối Epsom,false
+ing_silica,Silicon Dioxide | Silicon Dioxide (Silica),false
+ing_arrowroot_powder,Bột hoàng tinh,false
+ing_illite_clay,Đất sét xanh,false
+ing_irish_moss_powder,Bột rêu Ireland,false
+ing_pg3_diisostearate,Polyglyceryl-3 diisostearat,false
+ing_pg2_dipolyhydroxystearate,Polyglyceryl-2 dipolyhydroxystearat,false
+ing_polysorbate60,Tween 60,false
+ing_pg10_laurate,Polyglyceryl-10 laurat,false
+ing_pg6_caprylate,Polyglyceryl-6 caprylat,false
+ing_sles,SLES | Sodium Lauryl Ether Sulfate | Sodium Laureth Sulphate,false
+ing_sls,SLS | Sodium Dodecyl Sulfate | Sodium Lauryl Sulphate,false
+ing_aos,Natri C14-16 olefin sulfonat,false
+ing_sodium_lauroyl_isethionate,Natri lauroyl isethionat,false
+ing_slsa,Natri lauryl sulfoacetat,false
+ing_potassium_cocoate,Xà phòng kali dầu dừa,false
+ing_quillaja_extract,Chiết xuất vỏ quillaja,false
+ing_guar_hpc,Guar cation,false
+ing_trisodium_edds,Trinatri EDDS,true
+ing_sodium_gluconate,,true
+ing_phytic_acid,,true
+ing_glycolic_acid,Hydroxyacetic Acid | Axit glycolic,false
+ing_sodium_carbonate,Natri carbonat,false
+ing_caprylhydroxamic_acid,,true
+ing_p_anisic_acid,,true
+ing_phenethyl_alcohol,,true
+ing_hexylglycerin,,true
+ing_bht,Dibutylhydroxytoluene,true
+ing_thd_ascorbate,Vitamin C tan trong dầu,false
+ing_magnesium_ascorbyl_phosphate,Magie ascorbyl phosphat,false
+ing_coenzyme_q10,CoQ10 | Ubidecarenone,false
+ing_azelaic_acid,Nonanedioic Acid,false
+ing_biotin,Vitamin H,false
+ing_ceramide_ap,Ceramide 6 II,false
+ing_dipotassium_glycyrrhizate,Dikali glycyrrhizat,true
+ing_lactobionic_acid,Axit lactobionic,false
+ing_snail_secretion,Snail Mucin | Snail Filtrate,false
+ing_rice_ferment,Dịch lên men gạo,false
+ing_menthyl_lactate,Menthyl lactat,false
+ing_neroli_water,Nước cất hoa cam đắng,false
+ing_neopentyl_glycol_diheptanoate,Neopentyl glycol diheptanoat,false
+ing_diheptyl_succinate,Diheptyl succinat,false
+ing_cationic_hyaluronate,HA cation,false
+ing_sodium_hyaluronate_crosspolymer,,true
+ing_serine,Serin,false
+ing_proline,Prolin,false
+ing_glycine,Glycin,false
+ing_alanine,Alanin,false
+ing_pg3_polyricinoleate,Polyglyceryl-3 polyricinoleat,false
+ing_glyceryl_oleate_citrate,Glyceryl oleat citrat,false
+ing_yucca_extract,Chiết xuất rễ yucca,false
+ing_sodium_gluceptate,,true
+ing_tetrasodium_iminodisuccinate,,true
+ing_acetyl_tetrapeptide5,Peptide acetyl tetrapeptide-5,false
+ing_biotinoyl_tripeptide1,Peptide biotinoyl tripeptide-1,false
+ing_msm,MSM,false
+ing_pyridoxine,Vitamin B6,false
+ing_cyanocobalamin,Vitamin B12,false
+ing_asiatic_acid,Axit asiatic,false
+ing_madecassic_acid,Axit madecassic,false
+ing_glycyrrhetinic_acid,Axit glycyrrhetinic,false
+ing_stearyl_glycyrrhetinate,Stearyl glycyrrhetinat,false
+ing_olive_decyl_esters,Este decyl dầu ô liu,false
+ing_heptyl_undecylenate,Heptyl undecylenat,false
+ing_mineral_oil,Liquid Paraffin | White Mineral Oil | Dầu khoáng,false
+ing_glycol_distearate,Glycol distearat,false
+ing_dextrin_palmitate,Dextrin palmitat,false
+ing_polyglutamic_acid,Axit polyglutamic,false
+ing_histidine,Histidin,false
+ing_lysine_hcl,Lysin HCl,false
+ing_valine,Valin,false
+ing_leucine,Leucin,false
+ing_isoleucine,Isoleucin,false
+ing_citrulline,Citrullin,false
+ing_glutamine,Glutamin,false
+ing_distarch_phosphate,Distarch phosphat,false
+ing_sodium_hydroxypropyl_starch_phosphate,Tinh bột biến tính,false
+ing_magnesium_chloride,Magie clorua,false
+ing_polyhydroxystearic_acid,Axit polyhydroxystearic,false
+ing_sodium_stearate,Natri stearat,false
+ing_juazeiro_extract,Chiết xuất vỏ cây juazeiro,false
+ing_gypsophila_extract,Chiết xuất rễ hoa baby,false
+ing_lauroyl_lysine,Lauroyl lysin,false
+ing_trisodium_edta,,true
+ing_disodium_phosphate,Dinatri phosphat,false
+ing_pantothenic_acid,Axit pantothenic,false
+ing_folic_acid,Axit folic,false
+ing_myristoyl_pentapeptide17,Peptide myristoyl pentapeptide-17,false
+ing_acetyl_tetrapeptide3,Peptide acetyl tetrapeptide-3,false
+ing_benzoic_acid,,true
+ing_sorbic_acid,,true
+ing_potassium_benzoate,,true
+ing_sodium_dehydroacetate,,true
+ing_methylparaben,Methyl p-Hydroxybenzoate | Methyl 4-Hydroxybenzoate,true
+ing_ethylparaben,Ethyl p-Hydroxybenzoate,true
+ing_rosemary_oil,Rosemary Oil | Rosmarinus Officinalis (Rosemary) Leaf Oil | Rosmarinus Officinalis Oil | Salvia Rosmarinus Leaf Oil,false
+ing_geranium_oil,Tinh dầu phong lữ,false
+ing_ylang_ylang_oil,Tinh dầu ngọc lan tây,false
+ing_eucalyptus_oil,Eucalyptus Oil | Eucalyptus Globulus Oil | Tinh dầu khuynh diệp,false
+ing_sweet_orange_oil,Citrus Sinensis Peel Oil | Orange Oil | Citrus Aurantium Dulcis (Orange) Peel Oil,false
+ing_litsea_oil,Tinh dầu màng tang,false
+ing_neroli_oil,Tinh dầu hoa cam đắng,false
+ing_cetrimonium_chloride,Cetrimonium clorua,false
+ing_behentrimonium_chloride,Behentrimonium clorua,false
+ing_sodium_salicylate,,true
+ing_propylparaben,Propyl p-Hydroxybenzoate,true
+ing_o_cymen_5_ol,,true
+ing_ethyl_lauroyl_arginate,Ethyl lauroyl arginat HCl,true
+ing_spearmint_oil,Tinh dầu bạc hà lục,false
+ing_calendula_oil,Dầu ngâm hoa cúc vạn thọ,false
+ing_alcohol_denat,SD Alcohol | SD Alcohol 40 | SD Alcohol 40-B | SD Alcohol 39-C | Alcohol Denatured,false
+ing_alcohol,Ethyl Alcohol,false
+ing_calcium_pantothenate,Canxi pantothenat,false
+ing_diatomaceous_earth,Đất tảo cát,false
+ing_pentasodium_pentetate,,true
+ing_aminobutyric_acid,GABA,false
+ing_isododecane,"2,2,4,6,6-Pentamethylheptane",false
+ing_edta_acid,,true
+ing_mica,CI 77019,false
+ing_menthol,L-Menthol,false
+ing_isopropyl_alcohol,Isopropanol | 2-Propanol | Rubbing Alcohol,false
+ing_sodium_bicarbonate,Baking Soda | Natri bicarbonat,false
+ing_sodium_palmate,Natri palmat,false
+ing_levulinic_acid,,true
+ing_oleamido_octadecanediol,Ceramide giả,false
+ing_decylene_glycol,,true
+ing_triethanolamine,Trolamine,false
+ing_butylparaben,Butyl p-Hydroxybenzoate,true
+ing_ipbc,IPBC,true
+ing_methylisothiazolinone,MIT,true
+ing_retinyl_palmitate,Retinyl palmitat,false
+ing_avobenzone,Parsol 1789,false
+ing_ethylhexyl_salicylate,Octisalate | Octyl Salicylate | Ethylhexyl salicylat,false
+ing_octinoxate,Octyl Methoxycinnamate | OMC,false
+ing_ethylhexyl_triazone,Octyl Triazone | Uvinul T 150,false
+ing_bemotrizinol,Tinosorb S,false
+ing_dhhb,Uvinul A Plus | DHHB,false
+ing_iscotrizinol,Uvasorb HEB | Iscotrizinol,false
+ing_benzophenone_4,Sulisobenzone,false
+ing_titanium_dioxide,Titanium Dioxide (Nano) | Nano Titanium Dioxide,false
+ing_zinc_oxide,CI 77947 | Nano Zinc Oxide | Zinc Oxide (Nano) | Kẽm oxit,false
+ing_phenylpropanol,,true
+ing_linolenic_acid,Axit linolenic,false
+ing_benzalkonium_chloride,Benzalkonium clorua,false
+ing_sodium_methylparaben,,true
+ing_olive_oil_peg7_esters,Dầu ô liu tan nước,false
+ing_methyl_cyclohexylpentanol,,true
+ing_ethyl_vanillin,,true
+ing_dihydroxyacetone,"1,3-Dihydroxyacetone",false
+ing_ecamsule,Mexoryl SX,false
+ing_benzethonium_chloride,,true
+ing_calcium_sorbate,,true
+ing_sodium_rapeseedate,Natri rapeseedat,false
+ing_ammonium_glycyrrhizate,Amoni glycyrrhizat,false
+ing_ceramide_eos,Ceramide EOS,false
+ing_sodium_polyaspartate,,true
+ing_retinyl_acetate,Retinyl acetat,false
+ing_kojic_acid,5-Hydroxy-2-Hydroxymethyl-4-Pyrone,false
+ing_saw_palmetto_extract,Chiết xuất cọ lùn,false
+ing_meadowsweet_water,Nước cất hoa túc cầu,false
+ing_sulfur,Lưu huỳnh,false
+ing_methyl_nicotinate,Methyl nicotinat,false
+ing_thiamine_hcl,Vitamin B1,false
+ing_laurdimonium_keratin,Keratin cation,false
+ing_peg75_shea_butter_glycerides,Bơ hạt mỡ tan nước,false
+ing_trisodium_hedta,,true
+ing_tallow,Mỡ động vật,false
+ing_almond_oil_peg8_esters,Dầu hạnh nhân tan nước,false
+ing_peg50_shea_butter,Bơ shea tan nước,false
+ing_ceramide_ns,Ceramide NS,false
+ing_egcg_glucoside,EGCG glucosid,false
+ing_palmitoyl_dipeptide_5,Palmitoyl dipeptide-5,false
+ing_hydroxymethoxyphenyl_decanone,Hydroxymethoxyphenyl decanon,false
+ing_cloudberry_extract,Chiết xuất quả mâm xôi vàng,false
+ing_hexyl_nicotinate,Hexyl nicotinat,false
+ing_aluminum_chloride,Nhôm clorua,false
+ing_gluconic_acid,,true
+ing_turmeric_extract,Curcuma Longa (Turmeric) Root Extract | Turmeric Extract,false
+ing_lonicera_caprifolium_extract,Chiết xuất kim ngân,false
+ing_aluminum_chlorohydrate,Nhôm chlorohydrat,false
+ing_sodium_tallowate,Natri tallowat,false
+ing_hydrochloric_acid,Axit clohydric,false
+ing_glucose_oxidase,,true
+ing_sodium_dtpmp,,true
+ing_sodium_polyitaconate,,true
+ing_camphor,Long não,false
+ing_sodium_paraben,Natri paraben,true
+ing_potassium_paraben,,true
+ing_calcium_paraben,,true
+ing_potassium_methylparaben,,true
+ing_sodium_ethylparaben,,true
+ing_potassium_ethylparaben,,true
+ing_sodium_propylparaben,,true
+ing_potassium_propylparaben,,true
+ing_sodium_butylparaben,,true
+ing_potassium_butylparaben,,true
+ing_sodium_sorbate,,true
+ing_undecylenic_acid,,true
+ing_sodium_undecylenate,,true
+ing_potassium_undecylenate,,true
+ing_calcium_undecylenate,,true
+ing_potassium_salicylate,,true
+ing_magnesium_salicylate,,true
+ing_calcium_salicylate,,true
+ing_calcium_benzoate,,true
+ing_ammonium_benzoate,,true
+ing_magnesium_benzoate,,true
+ing_chloroxylenol,,true
+ing_phenoxyisopropanol,,true
+ing_sodium_ensulizole,Natri ensulizole,false
+ing_potassium_ensulizole,Kali ensulizole,false
+ing_bisdisulizole_disodium,Bisdisulizole dinatri,false
+ing_benzylidene_camphor_sulfonic_acid,Axit benzylidene camphor sulfonic,false
+ing_whole_egg,Trứng nguyên quả,false
+ing_pmma,PMMA,false
+ing_calcium_sodium_borosilicate,Canxi natri borosilicat,false
+ing_calcium_aluminum_borosilicate,Canxi nhôm borosilicat,false
+ing_glyceryl_rosinate,Glyceryl rosinat,false
+ing_dmdm_hydantoin,,true
+ing_imidazolidinyl_urea,,true
+ing_diazolidinyl_urea,,true
+ing_ammonium_hydroxide,Amoni hydroxit,false
+ing_chlorobutanol,,true
+ing_dichlorobenzyl_alcohol,,true
+ing_o_phenylphenol,,true
+ing_4_hydroxybenzoic_acid,,true
+ing_selenium_sulfide,Selen sulfua,false
+ing_betaine_salicylate,Betaine salicylat,false
+ing_sodium_peanutate,Natri peanutat,false
+ing_potassium_peanutate,Kali peanutat,false
+ing_bha_antioxidant,,true
+ing_optical_brightener,Dinatri distyrylbiphenyl disulfonat,false
+ing_pet_glitter,Hạt nhũ PET,false
+ing_rayon,Sợi rayon,false
+ing_potassium_o_phenylphenate,,true
+ing_glutaral,,true
+ing_chloramine_t,,true
+ing_cetrimonium_bromide,Cetrimonium bromua,false
+ing_phmb,PHMB,true
+ing_quinine,Quinin,false
+ing_camphor_benzalkonium_methosulfate,Camphor benzalkonium methosulfat,false
+ing_calcium_hydroxide,Canxi hydroxit,false
+ing_sodium_silicate,Natri silicat,false
+ing_denatonium_benzoate,Denatonium benzoat,false
+ing_bis_aminopropyl_diglycol_dimaleate,Bis-aminopropyl diglycol dimaleat,false
+ing_tea_cocoate,TEA-cocoat,false
+ing_tea_carbomer,,true
+ing_tea_sorbate,,true
+ing_tea_undecylenate,,true
+ing_mea_cocoate,MEA-cocoat,false
+ing_mea_benzoate,,true
+ing_lauralkonium_bromide,,true
+ing_myristalkonium_saccharinate,,true
+ing_myrtrimonium_bromide,,true
+ing_hexamidine,,true
+ing_hexamidine_paraben,,true
+ing_hexamidine_diparaben,,true
+ing_silver_chloride,,true
+ing_mea_o_phenylphenate,,true
+ing_dichlorophene,,true
+ing_lactoperoxidase,,true
+ing_potassium_thiocyanate,,true
+ing_amyloglucosidase,,true
+ing_eucalyptol,,true
+ing_sodium_monofluorophosphate,Natri monofluorophosphat,false
+ing_cetylamine_hydrofluoride,Cetylamine hydrofluorid,false
+ing_octadecenyl_ammonium_fluoride,Octadecenyl-amoni florua,false
+ing_hydrogen_peroxide,Hydro peroxid,false
+ing_cetylpyridinium_chloride,Cetylpyridinium clorua,false
+ing_sodium_saccharin,,true
+ing_saccharin,,true
+ing_sucralose,,true
+ing_potassium_acesulfame,,true
+ing_stevioside,Steviosid,true
+ing_rebaudioside_a,Rebaudiosid A,true
+ing_benzoyl_peroxide,Benzoyl peroxid,false
+ing_methyl_alcohol,Methanol,false
+ing_propane,Propan,false
+ing_butane,Butan,false
+ing_isobutane,Isobutan,false
+ing_talc,Talcum | Talcum Powder,false
+ing_petrolatum,Petroleum Jelly | White Petrolatum | Sáp dầu khoáng | Vaseline,false
+ing_argilla,Đất sét,false
+ing_methylchloroisothiazolinone,MCI | CMIT | 5-Chloro-2-Methyl-4-Isothiazolin-3-One,true
+ing_methenamine,,true
+ing_5_bromo_5_nitro_1_3_dioxane,,true
+ing_7_ethylbicyclooxazolidine,,true
+ing_benzylhemiformal,,true
+ing_liquidambar_orientalis_resin_extract,Chiết xuất nhựa cây tô hợp,false
+ing_ci_77491,Red Iron Oxide | Iron Oxides (CI 77491) | Pigment Red 101,false
+ing_ci_77492,Yellow Iron Oxide | Iron Oxides (CI 77492) | Pigment Yellow 42,false
+ing_ci_77499,Black Iron Oxide | Iron Oxides (CI 77499) | Pigment Black 11,false
+ing_ci_77007,Ultramarine Blue | Pigment Blue 29 | Ultramarine,false
+ing_ci_77288,Pigment Green 17,false
+ing_ci_77289,Pigment Green 18,false
+ing_ci_77510,Prussian Blue | Ferric Ferrocyanide | Iron Blue | Xanh Phổ,false
+ing_ci_77742,Pigment Violet 16,false
+ing_ci_77266,Pigment Black 7 | D&C Black 2 | Muội than,false
+ing_ci_77163,Pigment White 14,false
+ing_ci_77480,Bột vàng,false
+ing_ci_75470,Natural Red 4 | Carmines | Carmin,false
+ing_ci_75300,Natural Yellow 3,false
+ing_ci_75120,Bixin | Natural Orange 4,false
+ing_anthocyanins,Anthocyanin,false
+ing_ci_15850,"Red 6 | Red 7 | Red 7 Lake | Red 6 Lake | D&C Red 6 | D&C Red 7 | Đỏ D&C 6, 7",false
+ing_ci_45410,"Red 27 | Red 28 | Red 27 Lake | Red 28 Lake | D&C Red 27 | D&C Red 28 | Phloxine B | Đỏ D&C 27, 28",false
+ing_ci_45380,"Red 21 | Red 22 | Red 21 Lake | Red 22 Lake | D&C Red 21 | D&C Red 22 | Eosin Y | Đỏ D&C 21, 22",false
+ing_ci_17200,D&C Red 33 | Red 33 Lake,false
+ing_ci_16035,Red 40 | Red 40 Lake | FD&C Red 40 | Allura Red AC | Đỏ allura,false
+ing_ci_15985,Yellow 6 | Yellow 6 Lake | FD&C Yellow 6 | Sunset Yellow FCF | Vàng hoàng hôn,false
+ing_ci_19140,Yellow 5 | Yellow 5 Lake | FD&C Yellow 5 | Acid Yellow 23 | Tartrazin,false
+ing_ci_47005,Yellow 10 | Yellow 10 Lake | D&C Yellow 10 | Vàng quinolin,false
+ing_ci_42090,Blue 1 | Blue 1 Lake | FD&C Blue 1 | Brilliant Blue FCF | Xanh brilliant,false
+ing_ci_42053,Green 3 | FD&C Green 3 | Fast Green FCF | Xanh lục nhanh,false
+ing_ci_61570,D&C Green 5 | Acid Green 25,false
+ing_ci_60725,D&C Violet 2 | Solvent Violet 13,false
+ing_ci_74160,Pigment Blue 15 | Copper Phthalocyanine | Xanh phthalocyanine,false
+ing_ci_74260,Pigment Green 7 | Xanh lục phthalocyanine,false
+ing_ci_73360,D&C Red 30 | Red 30 Lake | Vat Red 1 | Đỏ D&C 30,false
+ing_ci_12085,D&C Red 36 | Red 36 Lake | Pigment Red 4,false
+ing_ci_15630,"Đỏ D&C 8, 9",false
+ing_ci_45350,Uranin,false
+ing_ci_77891,Titanium White | Pigment White 6,false
+ing_ci_77489,Iron Oxide Brown | Oxit sắt,false
+ing_ci_77268_1,Than cốc,false
+ing_ci_77346,Coban nhôm oxit,false
+ing_ci_73015,Indigo carmin,false
+ing_ci_14700,Đỏ ponceau SX,false
+ing_ci_14720,Azorubin,false
+ing_ci_28440,Đen brilliant,false
+ing_ci_15880,Đỏ D&C 34,false
+ing_ci_15865,Đỏ lithol rubine,false
+ing_ci_45370,Cam D&C 5,false
+ing_ci_45396,"Cam D&C 10, 11",false
+ing_ci_61565,Xanh lục D&C 6,false
+ing_ci_15510,Cam D&C 4,false
+ing_ci_10316,Vàng naphthol,false
+ing_ci_60730,Tím anthraquinone tan nước,false
+ing_ci_26100,Đỏ D&C 17,false
+ing_ci_59040,Pyranin,false
+ing_ci_47000,Vàng quinolin tan dầu,false
+ing_ci_45100,Đỏ sulforhodamine,false
+ing_ci_74180,Xanh phthalocyanine tan nước,false
+ing_ci_42520,Tím cơ bản 2,false
+ing_limonene,,true
+ing_linalool,,true
+ing_citronellol,,true
+ing_geraniol,,true
+ing_hexyl_cinnamal,,true
+ing_coumarin,,true
+ing_alpha_isomethyl_ionone,,true
+ing_benzyl_benzoate,,true
+ing_eugenol,,true
+ing_linalyl_acetate,,true
+ing_vanillin,,true
+ing_pinene,,true
+ing_terpineol,,true
+ing_amyl_cinnamal,,true
+ing_cinnamal,,true
+ing_cinnamyl_alcohol,,true
+ing_geranyl_acetate,,true
+ing_farnesol,,true
+ing_anethole,,true
+ing_carvone,,true
+ing_amyl_salicylate,,true
+ing_beta_caryophyllene,,true
+ing_acetylcedrene,,true
+ing_benzaldehyde,,true
+ing_anise_alcohol,,true
+ing_benzyl_cinnamate,,true
+ing_terpinolene,,true
+ing_alpha_terpinene,,true
+ing_isoeugenyl_acetate,,true
+ing_trimethylbenzenepropanol,,true
+ing_amylcinnamyl_alcohol,,true
+ing_hexadecanolactone,,true
+ing_salicylaldehyde,,true
+ing_santalol,,true
+ing_sclareol,,true
+ing_evernia_prunastri_extract,Chiết xuất rêu sồi,true
+ing_evernia_furfuracea_lichen_extract,,true
+ing_benzyl_salicylate,,true
+ing_citral,,true
+ing_geranial,,true
+ing_neral,,true
+ing_hydroxycitronellal,,true
+ing_isoeugenol,,true
+ing_methyl_2_octynoate,,true
+ing_alpha_damascone,,true
+ing_methyl_salicylate,Methyl salicylat,true
+ing_hexyl_salicylate,,true
+ing_parfum,Perfume | Fragrance (Parfum) | Fragrance Oil | Hương liệu | Chất tạo hương,true
+ing_aroma,Flavor | Flavour (Aroma) | Hương vị,true
+ing_abies_pectinata_oil,Tinh dầu linh sam,false
+ing_abies_balsamea_resin,Nhựa linh sam balsam,false
+ing_pinus_mugo_leaf_oil,Tinh dầu lá thông núi,false
+ing_thuja_occidentalis_leaf_oil,Tinh dầu lá trắc bá diệp Mỹ,false
+ing_turpentine,Tinh dầu thông,false
+ing_liquidambar_orientalis_balsam_oil,Tinh dầu nhựa tô hợp phương Đông,false
+ing_liquidambar_styraciflua_oil,Tinh dầu tô hợp Mỹ,false
+ing_commiphora_erythrea_glabrescens_gum_oil,Tinh dầu nhựa opoponax,false
+ing_myroxylon_balsamum_pereirae_balsam_extract,Chiết xuất nhựa Peru,false
+ing_myroxylon_balsamum_pereirae_balsam_oil,Tinh dầu nhựa Peru,false
+ing_cinnamomum_cassia_leaf_oil,Tinh dầu lá quế Trung Hoa,false
+ing_allyl_caproate,,true
+ing_allyl_cyclohexylpropionate,,true
+ing_allyl_heptanoate,,true
+ing_allyl_phenoxyacetate,,true
+ing_allyl_isovalerate,,true
+ing_isoamyl_allylglycolate,,true
+ing_allyl_heptine_carbonate,,true
+ing_amylcyclopentenone,,true
+ing_4_tert_butyldihydrocinnamaldehyde,4-tert-Butyldihydrocinnamaldehyd,true
+ing_rose_ketone_5,,true
+ing_perillaldehyde,,true
+ing_isobergamate,,true
+ing_scentenal,,true
+ing_3_methylnon_2_enenitrile,,true
+ing_amylvinylcarbinyl_acetate,,true
+ing_isocyclogeraniol,,true
+ing_2_hexylidenecyclopentanone,,true
+ing_methylheptadienone,,true
+ing_p_methylhydrocinnamic_aldehyde,,true
+ing_acetyl_hexamethyl_tetralin,,true
+ing_musk_xylene,,true
+ing_musk_ketone,,true
+ing_gamma_terpinene,,true
+ing_terpene_alcohols_acetates,,true
+ing_sodium_hydroxymethylglycinate,,true
+ing_glyoxal,,true
+ing_urea_peroxide,Ure peroxid,false
+ing_pinus_species_twig_leaf_extract,Chiết xuất cành lá thông,false
+ing_pinus_species_twig_leaf_oil,Tinh dầu cành lá thông,false
+ing_thuja_occidentalis_bark_extract,Chiết xuất vỏ trắc bá diệp Mỹ,false
+ing_thuja_occidentalis_root_extract,Chiết xuất rễ trắc bá diệp Mỹ,false
+ing_thuja_occidentalis_stem_oil,Tinh dầu thân trắc bá diệp Mỹ,false
+ing_allyl_2_methylbutoxyacetate,,true
+ing_allyl_3_5_5_trimethylhexanoate,,true
+ing_allyl_butyrate,,true
+ing_allyl_cinnamate,,true
+ing_allyl_cyclohexylacetate,,true
+ing_allyl_cyclohexyloxyacetate,,true
+ing_allyl_nonanoate,,true
+ing_allyl_octanoate,,true
+ing_allyl_phenethyl_ether,,true
+ing_allyl_phenylacetate,,true
+ing_allyl_propionate,,true
+ing_allyl_trimethylhexanoate,,true
+ing_cuminum_cyminum_fruit_extract,Chiết xuất quả thì là Ai Cập,false
+ing_cuminum_cyminum_seed_powder,Bột hạt thì là Ai Cập,false
+ing_lavandula_intermedia_extract,Chiết xuất oải hương lai,false
+ing_methyl_methacrylate,Methyl methacrylat,false
+ing_trimethylolpropane_triacrylate,Trimethylolpropane triacrylat,false
+ing_methoxypropylamino_cyclohexenylidene_ethoxyethylcyanoacetate,Methoxypropylamino cyclohexenylidene ethoxyethylcyanoacetat,false
+ing_silver_citrate,,true
+ing_ammonium_silver_zinc_aluminum_silicate,,true
+ing_maltol,,true
+ing_ci_75810,Phức đồng chlorophyll,false
+ing_ci_77820,Bột bạc,false
+ing_cyclopentasiloxane,D5 | Decamethylcyclopentasiloxane,false
+ing_cyclohexasiloxane,D6 | Dodecamethylcyclohexasiloxane,false
+ing_acrylates_c10_30_alkyl_acrylate_crosspolymer,,true
+ing_hydrogenated_castor_oil,Dầu thầu dầu hydro hoá,false
+ing_hibiscus_sabdariffa_flower_extract,Chiết xuất hoa atiso đỏ,false
+ing_arnica_montana_flower_extract,Chiết xuất hoa kim sa,false
+ing_pogostemon_cablin_oil,Tinh dầu hoắc hương,false
+ing_acetyl_hexapeptide_8,Acetyl hexapeptid-8,false
+ing_hydrolyzed_hyaluronic_acid,,true
+ing_charcoal_powder,Activated Charcoal | Activated Carbon,false
+ing_synthetic_fluorphlogopite,Mica tổng hợp,false
+ing_hydroxypropyl_methacrylate,Hydroxypropyl methacrylat,false
+ing_olea_europaea_fruit_oil,Olea Europaea (Olive) Fruit Oil | Olea Europaea Oil,false
+ing_ricinus_communis_seed_oil,Ricinus Communis (Castor) Seed Oil | Ricinus Communis Oil,false
+ing_carthamus_tinctorius_seed_oil,Dầu rum,false
+ing_camellia_oleifera_seed_oil,Dầu hạt trà,false
+ing_irvingia_gabonensis_kernel_butter,Bơ xoài Phi,false
+ing_hypericum_perforatum_flower_extract,Chiết xuất hoa ban Âu,false
+ing_ceratonia_siliqua_gum,Gôm hạt carob,false
+ing_camellia_sinensis_leaf_powder,Bột trà xanh,false
+ing_thymol,,true
+ing_styrax_benzoin_resin_extract,Chiết xuất nhựa an tức hương,false
+ing_vetiveria_zizanoides_root_oil,Tinh dầu cỏ hương bài,false
+ing_origanum_vulgare_leaf_oil,Tinh dầu kinh giới cay,false
+ing_chamomilla_recutita_flower_oil,Tinh dầu cúc La Mã Đức,false
+ing_melaleuca_viridiflora_leaf_oil,Tinh dầu tràm gió,false
+ing_sodium_carbomer,,true
+ing_copper_tripeptide_1,Đồng tripeptid-1,false
+ing_usnea_barbata_extract,Chiết xuất địa y râu,false
+ing_medicago_sativa_extract,Chiết xuất cỏ linh lăng,false
+ing_brassica_oleracea_acephala_leaf_extract,Chiết xuất cải xoăn,false
+ing_phyllanthus_emblica_fruit_extract,Chiết xuất quả me rừng,false
+ing_ficus_carica_fruit_extract,Chiết xuất quả sung,false
+ing_gardenia_tahitensis_flower_extract,Chiết xuất hoa dành dành Tahiti,false
+ing_tetrasodium_edta,EDTA Tetrasodium | Edetate Tetrasodium,true
+ing_momordica_cochinchinensis_seed_extract,Chiết xuất hạt gấc,false
+ing_momordica_charantia_fruit_extract,Chiết xuất mướp đắng,false
+ing_morus_alba_root_extract,Chiết xuất rễ dâu tằm,false
+ing_citrus_hystrix_leaf_extract,Chiết xuất lá chanh Thái,false
+ing_citrus_hystrix_peel_oil,Tinh dầu vỏ chanh Thái,false
+ing_citrus_microcarpa_fruit_extract,Chiết xuất quả tắc,false
+ing_melaleuca_cajuputi_leaf_oil,Tinh dầu tràm,false
+ing_cinnamomum_loureiroi_bark_oil,Tinh dầu quế Việt Nam,false
+ing_polygonum_cuspidatum_root_extract,Chiết xuất rễ cốt khí củ,false
+ing_lycium_barbarum_fruit_extract,Chiết xuất kỷ tử,false
+ing_ziziphus_jujuba_fruit_extract,Chiết xuất táo tàu,false
+ing_dioscorea_opposita_root_extract,Chiết xuất củ hoài sơn,false
+ing_ocimum_sanctum_leaf_extract,Chiết xuất lá hương nhu tía,false
+ing_sodium_sweet_almondate,Xà phòng dầu hạnh nhân,false
+ing_sodium_rice_branate,Xà phòng dầu cám gạo,false
+ing_potassium_bitartrate,Kali bitartrat,false
+ing_myrica_cerifera_fruit_wax,Sáp quả dâu sáp,false
+ing_shellac,Cánh kiến,false
+ing_sh_oligopeptide_1,sh-Oligopeptid-1,false
+ing_sh_polypeptide_1,sh-Polypeptid-1,false
+ing_pentapeptide_18,Pentapeptid-18,false
+ing_tripeptide_1,Tripeptid-1,false
+ing_phylloquinone,Phylloquinon,false
+ing_acmella_oleracea_extract,Chiết xuất cúc áo,false
+ing_ethyl_methacrylate,Ethyl methacrylat,false
+ing_cistus_ladaniferus_leaf_stem_water,Nước cất cây hoa hồng đá,false
+ing_salicornia_herbacea_extract,Chiết xuất rau sam biển,false
+ing_filipendula_ulmaria_extract,Chiết xuất cỏ chân dê,false
+ing_galium_aparine_extract,Chiết xuất cỏ dính,false
+ing_emblica_officinalis_fruit_powder,Bột quả me rừng,false
+ing_rubia_cordifolia_root_powder,Bột rễ thiến thảo Ấn,false
+ing_sodium_magnesium_silicate,Natri magie silicat,false
+ing_citrus_aurantifolia_oil,Tinh dầu chanh xanh,false
+ing_citrus_aurantium_amara_leaf_twig_oil,Tinh dầu lá cam đắng,false
+ing_origanum_majorana_leaf_oil,Tinh dầu kinh giới ngọt,false
+ing_lavandula_latifolia_herb_oil,Tinh dầu oải hương gai,false
+ing_tanacetum_annuum_flower_oil,Tinh dầu cúc ngải xanh,false
+ing_achillea_millefolium_oil,Tinh dầu cỏ thi,false
+ing_coriandrum_sativum_fruit_oil,Tinh dầu hạt ngò,false
+ing_cistus_ladaniferus_oil,Tinh dầu cistus,false
+ing_hibiscus_abelmoschus_seed_oil,Tinh dầu hạt vông vang,false
+ing_polianthes_tuberosa_extract,Chiết xuất hoa huệ trắng,false
+ing_osmanthus_fragrans_flower_extract,Chiết xuất hoa mộc,false
+ing_plumeria_acutifolia_flower_extract,Chiết xuất hoa sứ,false
+ing_kigelia_africana_fruit_extract,Chiết xuất quả cây xúc xích,false
+ing_bacopa_monnieri_extract,Chiết xuất rau đắng biển,false
+ing_camelina_sativa_seed_oil,Dầu hạt lanh dại,false
+ing_citrullus_lanatus_seed_oil,Dầu hạt dưa hấu,false
+ing_pongamia_glabra_seed_oil,Dầu hạt đậu dầu,false
+ing_hydrogenated_olive_oil,Dầu ô liu hydro hoá,false
+ing_hydrogenated_sweet_almond_oil,Dầu hạnh nhân hydro hoá,false
+ing_hydrogenated_avocado_oil,Dầu bơ hydro hoá,false
+ing_dimethylbenzyl_carbinyl_acetate,Dimethylbenzyl carbinyl acetat,true
+ing_trimethylcyclopentenyl_methylisopentenol,,true
+ing_methyl_dihydrojasmonate,Methyl dihydrojasmonat,false
+ing_heliotropine,Heliotropin,true
+ing_ethyl_maltol,,true
+ing_vetiveryl_acetate,,true
+ing_oxacyclohexadecen_2_one,Habanolide,false
+ing_pentadecalactone,Pentadecalacton,true
+ing_methylenedioxyphenyl_methylpropanal,,true
+ing_methylbenzodioxepinone,Calone,true
+ing_ethyl_methylphenylglycidate,Ethyl methylphenylglycidat,true
+ing_cyclamen_aldehyde,,true
+ing_alpha_ionone,,true
+ing_beta_ionone,,true
+ing_isobutyl_quinoline,,true
+ing_indole,,true
+ing_isoamyl_acetate,,true
+ing_ethyl_butyrate,,true
+ing_methyl_anthranilate,,true
+ing_cis_3_hexenol,,true
+ing_citronellyl_acetate,,true
+ing_neryl_acetate,,true
+ing_nerol,,true
+ing_nerolidol,,true
+ing_eugenyl_acetate,,true
+ing_cinnamyl_acetate,,true
+ing_anisyl_acetate,,true
+ing_anisaldehyde,,true
+ing_methyl_cinnamate,,true
+ing_ethyl_cinnamate,,true
+ing_gamma_decalactone,,true
+ing_delta_decalactone,,true
+ing_decanal,,true
+ing_octanal,,true
+ing_nonanal,,true
+ing_diethyl_phthalate,Diethyl phthalat,false
+ing_gaultheria_procumbens_leaf_oil,Tinh dầu lá lộc đề,false
+ing_methylene_bis_benzotriazolyl_tetramethylbutylphenol,Bisoctrizole | Tinosorb M | MBBT | Bisoctrizol,false
+ing_morinda_citrifolia_fruit_extract,Chiết xuất trái nhàu,false
+ing_chamaecyparis_obtusa_leaf_extract,Chiết xuất lá bách Nhật,false
+ing_malpighia_glabra_fruit_extract,Chiết xuất quả sơ ri,false
+ing_melilotus_officinalis_extract,Chiết xuất cỏ ba lá ngọt,false
+ing_euphrasia_officinalis_extract,Chiết xuất cỏ sáng mắt,false
+ing_leontopodium_alpinum_extract,Chiết xuất hoa nhung tuyết,false
+ing_isomerized_linoleic_acid,Axit linoleic đồng phân hoá,false
+ing_backhousia_citriodora_leaf_oil,Tinh dầu chanh sim,false
+ing_trisodium_dicarboxymethyl_alaninate,,true
+ing_superoxide_dismutase,Superoxid dismutase,false
+ing_sodium_hydrosulfite,Natri hydrosulfit,false
+ing_citrus_unshiu_peel_extract,Chiết xuất vỏ quýt Jeju,false
+ing_dioscorea_villosa_root_extract,Chiết xuất củ khoai mỡ dại,false
+ing_prunus_mume_fruit_extract,Chiết xuất quả mơ Nhật,false
+ing_hovenia_dulcis_fruit_extract,Chiết xuất quả khúng khéng,false
+ing_agrimonia_eupatoria_extract,Chiết xuất long nha thảo,false
+ing_chrysanthemum_morifolium_flower_extract,Chiết xuất hoa cúc,false
+ing_hibiscus_syriacus_flower_extract,Chiết xuất hoa dâm bụt Hàn,false
+ing_sodium_dna,Natri DNA,false
+ing_spongilla_lacustris_powder,Bột gai bọt biển nước ngọt,false
+ing_withania_somnifera_root_extract,Chiết xuất rễ sâm Ấn Độ,false
+ing_tinospora_cordifolia_stem_extract,Chiết xuất thân dây đau xương Ấn,false
+ing_terminalia_bellerica_fruit_extract,Chiết xuất quả bàng hôi,false
+ing_cyperus_rotundus_root_extract,Chiết xuất củ gấu,false
+ing_boerhavia_diffusa_root_extract,Chiết xuất rễ sâm đất,false
+ing_aegle_marmelos_fruit_extract,Chiết xuất quả bần Ấn,false
+ing_trigonella_foenum_graecum_seed_extract,Chiết xuất hạt cỏ cà ri,false
+ing_mesua_ferrea_flower_extract,Chiết xuất hoa vấp,false
+ing_butea_monosperma_flower_extract,Chiết xuất hoa lửa rừng,false
+ing_rubia_cordifolia_root_extract,Chiết xuất rễ thiến thảo Ấn,false
+ing_cassia_auriculata_flower_extract,Chiết xuất hoa muồng Ấn,false
+ing_cyclopia_intermedia_leaf_extract,Chiết xuất lá trà mật ong,false
+ing_sutherlandia_frutescens_extract,Chiết xuất cây ung thư bụi,false
+ing_ziziphus_spina_christi_leaf_extract,Chiết xuất lá táo gai Trung Đông,false
+ing_uncaria_tomentosa_bark_extract,Chiết xuất vỏ móng mèo,false
+ing_croton_lechleri_resin_extract,Chiết xuất nhựa máu rồng,false
+ing_spondias_mombin_fruit_extract,Chiết xuất quả cóc vàng,false
+ing_aloysia_citrodora_leaf_extract,Chiết xuất lá cỏ roi ngựa chanh,false
+ing_eurycoma_longifolia_root_extract,Chiết xuất rễ cây bá bệnh,false
+ing_plectranthus_amboinicus_leaf_extract,Chiết xuất lá húng chanh,false
+ing_curcuma_xanthorrhiza_root_extract,Chiết xuất nghệ Java,false
+ing_lansium_domesticum_fruit_extract,Chiết xuất quả bòn bon,false
+ing_spinacia_oleracea_leaf_extract,Chiết xuất lá rau chân vịt,false
+ing_sesamum_indicum_seed_extract,Chiết xuất hạt vừng,false
+ing_vaccinium_vitis_idaea_fruit_extract,Chiết xuất quả việt quất đỏ,false
+ing_hypericum_perforatum_oil,Dầu ngâm cỏ ban,false
+ing_hamamelis_virginiana_bark_extract,Chiết xuất vỏ cây phỉ,false
+ing_hyssopus_officinalis_extract,Chiết xuất cây bài hương,false
+ing_origanum_vulgare_leaf_extract,Chiết xuất lá kinh giới cay,false
+ing_fagus_sylvatica_bud_extract,Chiết xuất chồi sồi dẻ,false
+ing_solidago_virgaurea_extract,Chiết xuất hoa cúc vàng châu Âu,false
+ing_pimpinella_anisum_fruit_extract,Chiết xuất quả tiểu hồi,false
+ing_coffea_arabica_fruit_extract,Chiết xuất quả cà phê,false
+ing_papaver_rhoeas_petal_extract,Chiết xuất cánh hoa anh túc đỏ,false
+ing_epigallocatechin_gallate,Epigallocatechin gallat,false
+ing_pyrroloquinoline_quinone,Pyrroloquinolin quinon,false
+ing_pyridoxine_hcl,Pyridoxin HCl,false
+ing_nicotinamide_mononucleotide,Nicotinamid mononucleotid,false
+ing_palmitamide_mea,Palmitamid MEA,false
+ing_solum_fullonum,Đất tẩy,false
+ing_pygeum_africanum_bark_extract,Chiết xuất vỏ mận châu Phi,false
+ing_pyrrolidinyl_diaminopyrimidine_oxide,Pyrrolidinyl diaminopyrimidin oxit,false
+ing_isoamyl_p_methoxycinnamate,Isoamyl p-methoxycinnamat,false
+ing_2_bromo_2_nitropropane_1_3_diol,,true
+ing_chamaecyparis_obtusa_wood_oil,Tinh dầu gỗ bách Nhật,false
+ing_bursera_graveolens_wood_oil,Tinh dầu gỗ thánh,false
+ing_aniba_rosodora_wood_oil,Tinh dầu gỗ hồng mộc,false
+ing_aquilaria_agallocha_wood_oil,Tinh dầu trầm hương,false
+ing_myrtus_communis_leaf_oil,Tinh dầu lá sim châu Âu,false
+ing_melaleuca_ericifolia_leaf_oil,Tinh dầu tràm lá thạch nam,false
+ing_tagetes_minuta_flower_oil,Tinh dầu cúc vạn thọ dại,false
+ing_artemisia_dracunculus_oil,Tinh dầu ngải giấm,false
+ing_michelia_champaca_flower_oil,Tinh dầu hoa ngọc lan vàng,false
+ing_pelargonium_capitatum_x_radens_oil,Tinh dầu phong lữ hồng,false
+ing_canarium_luzonicum_gum_oil,Tinh dầu nhựa trám,false
+ing_styrax_tonkinensis_resin_extract,Chiết xuất nhựa cánh kiến trắng,false
+ing_cuminum_cyminum_seed_oil,Tinh dầu hạt thì là Ai Cập,false
+ing_pimpinella_anisum_fruit_oil,Tinh dầu hạt tiểu hồi,false
+ing_pimenta_racemosa_leaf_oil,Tinh dầu nguyệt quế Tây Ấn,false
+ing_piper_cubeba_fruit_oil,Tinh dầu tiêu thất,false
+ing_satureja_montana_oil,Tinh dầu húng núi,false
+ing_mentha_citrata_leaf_oil,Tinh dầu bạc hà cam,false
+ing_melissa_officinalis_leaf_oil,Tinh dầu tía tô đất,false
+ing_hyssopus_officinalis_herb_oil,Tinh dầu bài hương,false
+ing_cinnamomum_camphora_leaf_oil,Tinh dầu lá long não,false
+ing_arnica_montana_flower_oil,Dầu ngâm hoa kim sa,false
+ing_hericium_erinaceus_extract,Chiết xuất nấm hầu thủ,false
+ing_cordyceps_militaris_extract,Chiết xuất đông trùng hạ thảo nhộng,false
+ing_fructooligosaccharides,Fructooligosaccharid,false
+ing_galactooligosaccharides,Galactooligosaccharid,false
+ing_kalanchoe_pinnata_leaf_extract,Chiết xuất lá cây sống đời,false
+ing_cereus_grandiflorus_flower_extract,Chiết xuất hoa quỳnh dạ hương,false
+ing_ixora_coccinea_flower_extract,Chiết xuất hoa đơn đỏ,false
+ing_myrtus_communis_leaf_extract,Chiết xuất lá sim châu Âu,false
+ing_capparis_spinosa_fruit_extract,Chiết xuất quả bạch hoa,false
+ing_origanum_majorana_leaf_extract,Chiết xuất lá kinh giới ngọt,false
+ing_sodium_acrylates_c10_30_alkyl_acrylate_crosspolymer,,true
+ing_cyclotetrasiloxane,Cyclotetrasiloxan,false
+ing_polylysine,,true
+ing_xanthan_gum_crosspolymer,,true
+ing_undecanal,,true
+ing_gamma_nonalactone,,true
+ing_gamma_undecalactone,,true
+ing_gamma_octalactone,,true
+ing_gamma_hexalactone,,true
+ing_gamma_dodecalactone,,true
+ing_delta_dodecalactone,,true
+ing_raspberry_ketone,,true
+ing_cis_3_hexenyl_acetate,,true
+ing_cis_3_hexenyl_salicylate,,true
+ing_isoamyl_salicylate,,true
+ing_phenethyl_acetate,,true
+ing_phenethyl_phenylacetate,,true
+ing_styrallyl_acetate,,true
+ing_benzyl_propionate,,true
+ing_ethyl_phenylacetate,,true
+ing_methyl_anisate,,true
+ing_prenyl_acetate,,true
+ing_hexyl_acetate,,true
+ing_isoamyl_butyrate,,true
+ing_terpinyl_acetate,,true
+ing_bornyl_acetate,,true
+ing_isobornyl_acetate,,true
+ing_geranyl_formate,,true
+ing_geranyl_propionate,,true
+ing_citronellyl_formate,,true
+ing_citronellyl_propionate,,true
+ing_linalyl_propionate,,true
+ing_cis_jasmone,,true
+ing_methyl_jasmonate,,true
+ing_menthone,,true
+ing_isopulegol,,true
+ing_fenchone,,true
+ing_camphene,,true
+ing_myrcene,,true
+ing_ocimene,,true
+ing_sabinene,,true
+ing_p_cymene,,true
+ing_bisabolene,,true
+ing_humulene,,true
+ing_caryophyllene_oxide,,true
+ing_nootkatone,,true
+ing_valencene,,true
+ing_cedrol,,true
+ing_methyl_cedryl_ketone,,true
+ing_guaiyl_acetate,,true
+ing_patchouli_alcohol,,true
+ing_tetrahydromyrcenol,,true
+ing_rhodinol,,true
+ing_citronellal,,true
+ing_phenylacetaldehyde,,true
+ing_cinnamic_acid,,true
+ing_carvacrol,,true
+ing_guaiacol,,true
+ing_skatole,,true
+ing_diphenyl_oxide,,true
+ing_estragole,,true
+ing_methyl_eugenol,,true
+ing_backhousia_anisata_leaf_oil,Tinh dầu lá sim hồi,false
+ing_callitris_intratropica_wood_oil,Tinh dầu bách xanh Úc,false
+ing_buddleja_davidii_extract,Chiết xuất bướm bướm,false
+ing_tarchonanthus_camphoratus_leaf_oil,Tinh dầu lá long não hoang,false
+ing_lippia_javanica_leaf_oil,Tinh dầu cỏ chanh châu Phi,false
+ing_serenoa_serrulata_fruit_oil,Dầu quả cọ lùn,false
+ing_polybutylene_terephthalate,Polybutylen terephthalat,false
+ing_polyethylene_isoterephthalate,Polyethylen isoterephthalat,false
+ing_diethylenetriamine_pentamethylene_phosphonic_acid,Axit DTPMP,true
+ing_citrus_reticulata_peel_extract,Chiết xuất trần bì,false
+ing_agastache_rugosa_extract,Chiết xuất hoắc hương núi,false
+ing_phragmites_communis_root_extract,Chiết xuất rễ sậy,false
+ing_myrtus_communis_leaf_water,Nước cất lá sim châu Âu,false
+ing_vaccinium_myrtillus_seed_oil,Dầu hạt việt quất đen,false
+ing_vaccinium_vitis_idaea_seed_oil,Dầu hạt nam việt quất đỏ,false
+ing_rubus_chamaemorus_seed_oil,Dầu hạt mâm xôi vàng Bắc Âu,false
+ing_ficus_carica_seed_oil,Dầu hạt sung,false
+ing_lunaria_annua_seed_oil,Dầu hạt cây trăng bạc,false
+ing_rosa_chinensis_flower_extract,Chiết xuất hoa hồng Trung Hoa,false
+ing_syringa_vulgaris_flower_extract,Chiết xuất hoa tử đinh hương,false
+ing_hemerocallis_fulva_flower_extract,Chiết xuất hoa hiên,false
+ing_lavandula_latifolia_extract,Chiết xuất oải hương lá rộng,false
+ing_monarda_didyma_extract,Chiết xuất bergamot dại,false
+ing_marrubium_vulgare_extract,Chiết xuất bạc hà đắng,false
+ing_alchemilla_vulgaris_extract,Chiết xuất cỏ áo choàng,false
+ing_mespilus_germanica_fruit_extract,Chiết xuất quả sơn trà châu Âu,false
+ing_hydroxyisohexyl_3_cyclohexene_carboxaldehyde,Hydroxyisohexyl 3-cyclohexen carboxaldehyd,false
+ing_trimethylbenzoyl_diphenylphosphine_oxide,Trimethylbenzoyl diphenylphosphin oxid,false
+ing_methyl_pyrrolidone,Methyl pyrrolidon,false
+ing_ethyl_pyrrolidone,Ethyl pyrrolidon,false
+ing_sodium_borate,Natri borat,false
+ing_mentha_pulegium_oil,Tinh dầu bạc hà hăng,false
+ing_ficus_carica_leaf_extract,Chiết xuất lá sung,false
+ing_lippia_citriodora_leaf_oil,Tinh dầu cỏ roi ngựa chanh,false
+ing_cuminum_cyminum_fruit_oil,Tinh dầu hạt thìa là Ai Cập,false
+ing_ammi_visnaga_fruit_extract,Chiết xuất quả khellin,false
+ing_ruta_graveolens_extract,Chiết xuất cửu lý hương,false
+ing_pastinaca_sativa_root_extract,Chiết xuất rễ củ cải vàng,false
+ing_symphytum_officinale_root_extract,Chiết xuất rễ liên mộc,false
+ing_tussilago_farfara_leaf_extract,Chiết xuất lá khoản đông,false
+ing_petasites_hybridus_root_extract,Chiết xuất rễ bơ gai,false
+ing_borago_officinalis_extract,Chiết xuất cây lưu ly,false
+ing_senecio_vulgaris_extract,Chiết xuất cúc cải,false
+ing_aristolochia_clematitis_extract,Chiết xuất mộc hương nam,false
+ing_chelidonium_majus_extract,Chiết xuất bạch khuất thái,false
+ing_sanguinaria_canadensis_root_extract,Chiết xuất rễ huyết căn,false
+ing_actaea_racemosa_root_extract,Chiết xuất thăng ma đen,false
+ing_arum_maculatum_extract,Chiết xuất ráy dại,false
+ing_armoracia_rusticana_root_extract,Chiết xuất rễ cải ngựa,false
+ing_satureja_hortensis_oil,Tinh dầu húng mùa hè,false
+ing_tanacetum_vulgare_extract,Chiết xuất cúc ngải,false
+ing_artemisia_absinthium_extract,Chiết xuất ngải đắng,false
+ing_thuja_occidentalis_leaf_extract,Chiết xuất lá trắc bá Mỹ,false
+ing_acorus_calamus_root_extract,Chiết xuất xương bồ,false
+ing_hydrastis_canadensis_root_extract,Chiết xuất hoàng liên gai Canada,false
+ing_trans_rose_ketone_5,,true
+ing_furfural,,true
+ing_6_methyl_coumarin,,true
+ing_terpenes_and_terpenoids_sinpine,Terpen và terpenoid,true
+ing_1_methyl_4_methylvinyl_cyclohexene,1-Methyl-4-methylvinyl-cyclohexen,true
+ing_arachis_hypogaea_flour,Bột lạc,false
+ing_p_phenylenediamine,p-Phenylenediamin,false
+ing_indigofera_tinctoria_leaf_powder,Bột lá chàm,false
+ing_lawsonia_inermis_leaf_powder,Bột lá móng,false
+ing_gold_thioethylamino_hyaluronic_acid,Axit hyaluronic gắn vàng,false
+ing_citrus_aurantifolia_peel_oil_distilled,,true
+ing_citrus_limon_flower_leaf_stem_oil,,true
+ing_citrus_limon_fruit_oil,,true
+ing_citrus_limon_leaf_oil,,true
+ing_citrus_limon_leaf_peel_stem_oil,,true
+ing_citrus_reticulata_leaf_oil,,true
+ing_citrus_paradisi_m_peel_oil_expressed,,true
+ing_cinnamomum_camphora_formosana_leaf_oil_rectified,,true
+ing_cinnamomum_camphora_linalooliferum_root_oil,Tinh dầu rễ long não hương linalool,true
+ing_bidens_pilosa_extract,Đơn buốt,false
+ing_rhinacanthus_nasutus_leaf_extract,Bạch hạc,false
+ing_ardisia_japonica_extract,Bình địa mộc,false
+ing_lygodium_japonicum_extract,Hải kim sa,false
+ing_belamcanda_chinensis_root_extract,Xạ can,false
+ing_morus_alba_fruit_extract,Tang thầm,false
+ing_nelumbo_nucifera_stamen_extract,Liên tu,false
+ing_eucommia_ulmoides_bark_extract,Đỗ trọng,false
+ing_curculigo_orchioides_root_extract,Tiên mao,false
+ing_caesalpinia_sappan_wood_extract,Tô mộc,false
+ing_curcuma_aromatica_root_extract,Nghệ trắng,false
+ing_amomum_villosum_seed_extract,Sa nhân,false
+ing_cryptotympana_pustulata_extract,Thuyền thoái,false
+ing_asparagus_racemosus_root_extract,Shatavari,false
+ing_sida_cordifolia_extract,Bala,false
+ing_picrorhiza_kurroa_root_extract,Katuki,false
+ing_holarrhena_antidysenterica_bark_extract,Kutaja,false
+ing_operculina_turpethum_root_extract,Trivrit,false
+ing_cissus_quadrangularis_stem_extract,Hadjod,false
+ing_gymnema_sylvestre_leaf_extract,Gymnema,false
+ing_salacia_reticulata_extract,Salacia,false
+ing_coleus_forskohlii_root_extract,Coleus,false
+ing_terminalia_arjuna_bark_extract,Arjuna,false
+ing_saraca_indica_bark_extract,Ashoka,false
+ing_symplocos_racemosa_bark_extract,Lodhra,false
+ing_berberis_aristata_root_extract,Daruharidra,false
+ing_bauhinia_variegata_bark_extract,Kanchanar,false
+ing_woodfordia_fruticosa_flower_extract,Dhataki,false
+ing_sphaeranthus_indicus_flower_extract,Gorakhmundi,false
+ing_justicia_adhatoda_leaf_extract,Vasaka,false
+ing_vitex_negundo_leaf_extract,Ngũ trảo,false
+ing_ocimum_tenuiflorum_leaf_extract,Hương nhu tía,false
+ing_cinnamomum_tamala_leaf_extract,Lá quế Ấn Độ,false
+ing_piper_cubeba_fruit_extract,Tiêu thất,false
+ing_piper_retrofractum_fruit_extract,Tiêu lốt,false
+ing_plantago_ovata_seed_extract,Hạt mã đề Ấn,false
+ing_aquilaria_agallocha_wood_extract,Trầm hương,false
+ing_cyperus_scariosus_root_extract,Nagarmotha,false
+ing_cyperus_esculentus_root_extract,Củ gấu dầu,false
+ing_nardostachys_jatamansi_root_extract,Cam tùng,false
+ing_acacia_catechu_gum,Gôm cánh kiến,false
+ing_acacia_catechu_wood_extract,Cao gỗ keo cao,false
+ing_mimosa_pudica_extract,Cây trinh nữ,false
+ing_pseudowintera_colorata_leaf_extract,Horopito,false
+ing_celastrus_paniculatus_seed_oil,Dầu hạt dây sâm nam,false
+ing_ostrea_shell_powder,Bột vỏ hàu,false
+ing_arsenic_trisulfide,Hùng hoàng,false
+ing_mercuric_sulfide,Chu sa,false
+ing_lead_oxide,Mật đà tăng,false
+ing_abrus_precatorius_seed_extract,Hạt cam thảo dây,false
+ing_semecarpus_anacardium_nut_extract,Bhallataka,false
+ing_gloriosa_superba_extract,Ngót nghẻo,false
+ing_plumbago_zeylanica_root_extract,Bạch hoa xà,false
+ing_calotropis_gigantea_leaf_extract,Bồng bồng,false
+ing_saussurea_costus_root_extract,Vân mộc hương,false
+ing_anacyclus_pyrethrum_root_extract,Thạch thảo Ấn,false
+ing_octenidine_hcl,,true
+ing_anisic_acid,,true
+ing_sandoricum_koetjape_fruit_extract,Chiết xuất quả sấu đỏ,false
+ing_limnophila_aromatica_extract,Chiết xuất rau om,false
+ing_gnetum_gnemon_leaf_extract,Chiết xuất lá gắm,false
+ing_ayapana_triplinervis_leaf_extract,Chiết xuất lá bả dột,false
+ing_blumea_balsamifera_leaf_extract,Chiết xuất lá đại bi,false

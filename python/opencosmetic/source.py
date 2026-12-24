@@ -41,6 +41,8 @@ TABLES: dict[str, TableSpec] = {
             "typical_use_max",
             "allergens",
             "affiliate_links",
+            "synonyms",
+            "is_one_percent_marker",
         ),
         ("id",),
         ("status", "approved"),
@@ -51,7 +53,7 @@ TABLES: dict[str, TableSpec] = {
         ("ingredient_id", "jurisdiction", "ref", "product_type", "max_pct", "acid_factor", "basis", "max_pct_body", "max_pct_lip", "no_inhalation"),
         ("id",),
     ),
-    "inci_catalog": TableSpec(("inci_key", "inci_name", "functions", "eu_annex_refs"), ("inci_key",)),
+    "inci_catalog": TableSpec(("inci_key", "inci_name", "functions", "eu_annex_refs", "is_fragrance_allergen"), ("inci_key",)),
     "inci_catalog_eu_links": TableSpec(("inci_key", "annex", "ref"), ("inci_key", "annex", "ref")),
     "inci_eu_annex_entries": TableSpec(("annex", "ref", "part", "substance", "max_pct", "scope", "basis", "other_text"), ("annex", "ref", "part")),
     "inci_catalog_guides": TableSpec(("inci_key", "use_min", "use_max"), ("inci_key",)),
@@ -76,6 +78,7 @@ class Source(Protocol):
     def affiliate_go(self, kind: str, item_id: str, platform: str, seller: str, source: str) -> str | None: ...
     def set_links(self, kind: str, item_id: str, links: list[Row]) -> bool: ...
     def clicks_since(self, day: str) -> list[Row]: ...
+    def similar_recipes(self, ingredient_ids: list[str], product_type: str | None = None) -> list[Row]: ...
     def recipes_for_audit(self, scope: str, ids: list[str] | None = None) -> list[Row]: ...
     def save_audit(self, recipe_id: str, fingerprint: str, log: Row) -> bool: ...
 
@@ -159,6 +162,13 @@ class PostgresSource:
 
         return self._run(work)
 
+    def similar_recipes(self, ingredient_ids: list[str], product_type: str | None = None) -> list[Row]:
+        def work(cur):
+            cur.execute("select * from public.match_similar_recipes(%s::text[], %s)", (ingredient_ids, product_type))
+            return [dict(zip((c.name for c in cur.description), row)) for row in cur]
+
+        return self._run(work)
+
     def recipes_for_audit(self, scope: str, ids: list[str] | None = None) -> list[Row]:
         def work(cur):
             cur.execute("select public.recipes_for_audit(%s, %s)", (scope, ids))
@@ -223,6 +233,10 @@ class SupabaseSource:
             return q
 
         return self._pages(query)
+
+    def similar_recipes(self, ingredient_ids: list[str], product_type: str | None = None) -> list[Row]:
+        args = {"p_ingredient_ids": ingredient_ids, "p_product_type": product_type}
+        return self._db.rpc("match_similar_recipes", args).execute().data
 
     def recipes_for_audit(self, scope: str, ids: list[str] | None = None) -> list[Row]:
         return self._db.rpc("recipes_for_audit", {"p_scope": scope, "p_ids": ids}).execute().data

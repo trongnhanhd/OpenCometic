@@ -9,6 +9,7 @@ Dùng cho phân tích R&D, script và dịch vụ Python riêng. Trang web chạ
 | `opencosmetic/catalog.py` | Danh mục nguyên liệu, quy định đã lập chỉ mục; cache `lru_cache` và Redis (tuỳ chọn) |
 | `opencosmetic/decode.py` | Ước lượng % từ thứ tự trên nhãn theo vạch 1% |
 | `opencosmetic/inci.py` | Nhận tên, cảnh báo pháp lý VN, ASEAN, EU, chấm điểm năm loại da |
+| `opencosmetic/inci_analyzer.py` | Đọc nhãn dán tự do, khớp tên gần đúng, vạch 1% theo chất đánh dấu, báo cáo JSON kèm công thức tương tự |
 | `opencosmetic/audit.py` | Quét một công thức cộng đồng theo giới hạn VN, ASEAN, EU và phần phối hợp chất |
 | `auto_audit_recipe.py` | Quét hàng loạt, ghi vào `recipes.safety_audit_log` |
 | `opencosmetic/affiliate.py` | Gắn link mua, đếm lượt bấm, báo cáo |
@@ -36,6 +37,34 @@ data = shop.attach_analysis(result.to_dict())  # hoặc shop.attach_lab(batch, e
 url = shop.click("ing_glycerin", "shopee", "Tên shop", "inci")  # đếm một lượt, trả link để chuyển hướng
 shop.report(days=30, by="seller", guess=RevenueGuess(conversion=0.02, order_vnd=200_000, commission=0.05))
 ```
+
+## Phân tích nhãn nâng cao
+
+```python
+from opencosmetic.inci_analyzer import InciAnalyzer
+
+analyzer = InciAnalyzer(source_from_env())  # một đối tượng cho cả tiến trình, gọi được từ nhiều luồng
+analyzer.warm_up()                          # đọc danh mục vào RAM khi khởi động
+report = analyzer.analyze(text, "leave_on", ("VN", "ASEAN", "EU"), ph=5.5)
+```
+
+Hoặc `python -m opencosmetic.inci_analyzer "Aqua (Water), Glycerin, ..."`. Báo cáo gồm:
+
+| Khoá | Nội dung |
+| --- | --- |
+| `ingredients` | Từng chất: cách nhận tên (`exact`, `synonym`, `parenthesis`, `fuzzy`, `none`), nhóm `main` / `up_to_1` / `colorant`, khoảng %, giới hạn |
+| `one_percent_line` | Chất đánh dấu, vị trí vạch 1%, danh sách chất trước và sau vạch |
+| `skin` | Điểm và lý do cho da dầu, da khô, da nhạy cảm |
+| `regions` | Từng khu vực: `fail`, `review`, `incomplete`, `pass`; chất cấm, chất hạn chế; `eu_reference` là quy định EU mà khu vực đó chưa có dữ liệu riêng |
+| `interactions`, `allergens` | Phối hợp chất có rủi ro; chất gây dị ứng và ngưỡng phải ghi nhãn |
+| `similar_recipes` | Tối đa 3 công thức từ `match_similar_recipes`; `null` khi không hỏi được CSDL |
+| `unknown`, `needs_confirmation` | Tên chưa nhận ra; tên chỉ khớp gần đúng, nên hỏi lại người dùng |
+
+- Phần phân tích chạy trong RAM (`timing_ms.analysis`, thường vài mili giây). Công thức tương tự cần một lượt hỏi CSDL, giữ lại 10 phút; `similar=False` để bỏ qua.
+- Danh mục hết hạn thì đọc lại ở luồng nền, người dùng không phải chờ.
+- Tên khớp gần đúng không bao giờ cho cảnh báo đỏ. Hai tên lệch con số (PEG-40, PEG-60) hoặc đuôi hoá học (sulfate, sulfite) không được coi là giống nhau.
+- Thêm tên gọi khác hoặc chất đánh dấu: sửa `ingredients.synonyms`, `ingredients.is_one_percent_marker` trong CSDL, và `data/catalog/ingredient_synonyms.csv` cho bộ dữ liệu mở.
+- Trang web chưa dùng module này. Trang chạy bản TypeScript, đã nhận thêm các tên trong `synonyms`.
 
 ## Quét công thức cộng đồng
 

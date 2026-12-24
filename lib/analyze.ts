@@ -17,6 +17,8 @@ export type AnalyzeIngredient = {
   typical_use_min: number | null
   typical_use_max: number | null
   allergens: string[]
+  /** Tên gọi khác: tên Mỹ, tên cũ, tên Việt, mã CI */
+  synonyms?: string[]
 }
 
 export type AnalyzeLimit = {
@@ -156,7 +158,7 @@ const ALIASES: Record<string, string> = {
   glycerine: 'ing_glycerin',
 }
 
-/** Bảng tra tên chuẩn hoá → id nguyên liệu (INCI, tên tiếng Anh, tên tiếng Việt, bí danh). */
+/** Bảng tra tên chuẩn hoá → id nguyên liệu (INCI, tên tiếng Anh, tên tiếng Việt, tên gọi khác). Tên gọi khác không ghi đè tên chính. */
 export function buildIndex(ings: AnalyzeIngredient[]) {
   const idx = new Map<string, string>()
   for (const [k, v] of Object.entries(ALIASES)) if (ings.some((i) => i.id === v)) idx.set(k, v)
@@ -173,6 +175,9 @@ export function buildIndex(ings: AnalyzeIngredient[]) {
       const k = normalize(part)
       if (part.trim().length > 2 && !idx.has(k)) idx.set(k, i.id)
     }
+  }
+  for (const i of ings) {
+    for (const s of i.synonyms ?? []) if (!idx.has(normalize(s))) idx.set(normalize(s), i.id)
   }
   return idx
 }

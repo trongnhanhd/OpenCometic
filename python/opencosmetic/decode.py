@@ -119,11 +119,17 @@ def _confidence(lo: float, hi: float, est: float, unknown: bool) -> str:
     return "medium" if width <= max(2, est * 1.2) else "low"
 
 
-def decode_label(items: list[LabelItem]) -> list[Estimate]:
-    """items theo đúng thứ tự trên nhãn."""
+def one_percent_line(items: list[LabelItem]) -> int:
+    """Vị trí vạch 1% suy từ liều thường dùng; bằng len(items) khi không có chất nào cho biết."""
+    base = [_base(it) for it in items]
+    return next((i for i in range(1, len(items)) if not base[i][2] and base[i][1] <= 1 and not items[i].ph_adjuster), len(items))
+
+
+def decode_label(items: list[LabelItem], one: int | None = None) -> list[Estimate]:
+    """items theo đúng thứ tự trên nhãn. one: vị trí vạch 1% khi đã biết chắc hơn, bỏ trống thì suy từ liều thường dùng."""
     n = len(items)
     base = [_base(it) for it in items]
-    one = next((i for i in range(1, n) if not base[i][2] and base[i][1] <= 1 and not items[i].ph_adjuster), n)
+    one = one_percent_line(items) if one is None else one
     lo, hi = [b[0] for b in base], [b[1] for b in base]
     _propagate(lo, hi, one)
     conflict = [a > b + 1e-9 for a, b in zip(lo, hi)]

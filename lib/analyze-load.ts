@@ -30,7 +30,7 @@ export async function loadAnalysis(
     readAll((a, b) =>
       supabase
         .from('ingredients')
-        .select('id, name_vi, name_en, inci_name, is_blend, functions, phase_hint, typical_use_min, typical_use_max, allergens')
+        .select('id, name_vi, name_en, inci_name, is_blend, functions, phase_hint, typical_use_min, typical_use_max, allergens, synonyms')
         .eq('status', 'approved')
         .order('id')
         .range(a, b),

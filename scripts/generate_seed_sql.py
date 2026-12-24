@@ -64,6 +64,14 @@ def main(src, dst):
           arr(i.get("allergens")), q(i.get("notes")), q(i.get("origin")), q(i.get("is_vegan", True)), q(i["status"]),
           arr(i.get("source_ids"))] for i in d["ingredients"]]))
 
+    # Thư viện trong migration đã có sẵn hai cột này; ở đây chỉ bổ sung cho các nguyên liệu do seed tạo.
+    named = [i for i in d["ingredients"] if i.get("synonyms") or i.get("is_one_percent_marker")]
+    if named:
+        rows = ",\n".join(f"  ({q(i['id'])}, {arr(i.get('synonyms'))}, {q(i.get('is_one_percent_marker', False))})" for i in named)
+        parts.append("update public.ingredients i set synonyms = v.synonyms, is_one_percent_marker = v.marker\n"
+                     f"from (values\n{rows}\n) as v(id, synonyms, marker)\n"
+                     "where i.id = v.id and i.synonyms = '{}' and not i.is_one_percent_marker;\n")
+
     parts.append(insert("regulatory_limits",
         ["id", "ingredient_id", "jurisdiction", "ref", "product_type", "max_pct", "basis", "acid_factor", "conditions", "source_id", "note"],
         [[q(x["id"]), q(x["ingredient_id"]), q(x["jurisdiction"]), q(x.get("ref")), q(x["product_type"]), q(x["max_pct"]),
