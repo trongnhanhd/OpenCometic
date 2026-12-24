@@ -90,7 +90,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     items: [
       { key: 'forum', href: '/community', label: 'Diễn đàn', desc: 'Hỏi đáp, chia sẻ kinh nghiệm', access: 'open' },
       { key: 'feed', href: '/feed', label: 'Bảng tin', desc: 'Hoạt động của người bạn theo dõi', access: 'member' },
-      { key: 'guide', href: '/guide', label: 'Hướng dẫn cho người mới', desc: 'An toàn, vệ sinh, cân đo, bảo quản', access: 'open' },
+      { key: 'guide', href: '/guide', label: 'Bắt đầu từ đây', desc: 'Cho người mới: an toàn, vệ sinh, bảo quản, pH', access: 'open' },
       { key: 'governance', href: '/governance', label: 'Quy chế và minh bạch', desc: 'Cách kiểm duyệt, đề cử điều hành viên, số liệu kiểm duyệt', access: 'open' },
     ],
   },
@@ -168,7 +168,7 @@ const MENU: MenuGroup[] = [
     key: 'make', label: 'Tự pha', icon: 'handyman', desc: 'Từ ý tưởng tới mẻ đầu tiên',
     entries: [
       { key: 'lab', desc: 'Thử tỷ lệ, xem độ hợp da, pH và cảnh báo' },
-      { key: 'guide', label: 'Bắt đầu từ đây', desc: 'Cho người mới: an toàn, vệ sinh, cân đo, bảo quản' },
+      { key: 'guide' },
       { key: 'templates', label: 'Mẫu công thức', desc: 'Khung sẵn theo loại sản phẩm: % từng pha, pH, cách làm' },
       { key: 'equipment' },
     ],

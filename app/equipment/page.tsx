@@ -158,7 +158,7 @@ export default async function EquipmentPage() {
         ))}
       </div>
       <p className="muted small">
-        Xem thêm <Link href="/guide">Hướng dẫn cho người mới</Link> về chất bảo quản, thử kích ứng và dấu hiệu sản phẩm hỏng.
+        Xem thêm <Link href="/guide">Bắt đầu từ đây</Link> về vệ sinh, chất bảo quản, độ pH và thử kích ứng.
       </p>
     </>
   )
