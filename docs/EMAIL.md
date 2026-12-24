@@ -24,3 +24,19 @@ Từ hôm sau thư tự gửi. Muốn dừng, xoá `RESEND_API_KEY` hoặc bấm
 GitHub tắt tác vụ hẹn giờ của repo công khai khi 60 ngày không có thay đổi nào; khi đó vào Actions bấm Enable workflow.
 
 Repo công khai nên nhật ký tác vụ ai cũng đọc được: chương trình chỉ in số lượng và mã lỗi, không in địa chỉ email hay nội dung thư.
+
+# Bản tin
+
+Thành viên tự đăng ký ở trang Tài khoản (mục *Bản tin*), mặc định không ai nhận. Danh sách nằm ở bảng `newsletter_subscriptions`; web chưa tự gửi bản tin.
+
+Khi gửi một bản tin bằng Resend Broadcasts:
+
+1. Lấy danh sách mới nhất trong SQL Editor, ngay trước khi gửi:
+   ```sql
+   select u.email from public.newsletter_subscriptions s join auth.users u on u.id = s.user_id;
+   ```
+2. Làm cho nhóm người nhận (segment) trong Resend khớp đúng danh sách này: thêm người mới, gỡ người đã huỷ ở web hoặc đã xoá tài khoản.
+   Không bật lại người đã huỷ bằng liên kết trong thư, và xoá dòng của họ khỏi bảng trên để trang Tài khoản hiện đúng.
+3. Thư phải có liên kết huỷ `{{{RESEND_UNSUBSCRIBE_URL}}}`. Gửi thử cho mình trước.
+
+Không thêm người chưa tự đăng ký, kể cả khách đã mua hàng.
