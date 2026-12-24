@@ -3156,7 +3156,6 @@ form.editor label.water-check { margin: 0 0 1rem; }
 .kit-table tfoot td.num { text-align: right; }
 .kit-table .kit-total th, .kit-table .kit-total td { border-top: 1.5px solid var(--ink); font-size: 1rem; color: var(--ink); }
 .kit-prices input { width: 7.5rem; }
-.kit-size { width: 7rem !important; }
 .kit-acts { display: grid; gap: 0.6rem; margin-top: 0.8rem; }
 @media (max-width: 640px) {
   .kit-table tfoot tr { grid-template-columns: 1fr auto; padding-block: 0.4rem; border-bottom: 0; }
@@ -3168,3 +3167,56 @@ form.editor label.water-check { margin: 0 0 1rem; }
   .kit-prices input { width: 100%; }
 }
 .page-head .lead .chip { white-space: nowrap; }
+
+/* Hộp chọn bộ kit (RecipeKitBuilder) và form đặt hàng (KitCheckoutDrawer) */
+.kit-dialog { width: min(640px, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); padding: 0; border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--card); color: var(--ink); }
+.kit-dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+.kit-dialog-in { display: flex; flex-direction: column; max-height: calc(100dvh - 2rem); }
+.kit-dialog-in > header { flex: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--line); }
+.kit-dialog h2 { margin: 0; font-size: 1.2rem; }
+.kit-dialog .kit-builder { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.kit-dialog .kit-builder-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1rem 1.1rem; }
+.kit-dialog .kit-foot { padding: 0.75rem 1.1rem calc(0.75rem + env(safe-area-inset-bottom)); }
+.kit-inline { max-width: 680px; }
+.kit-inline .kit-foot { margin-top: 1rem; padding-top: 0.9rem; }
+.kit-sizes, .kit-pays { min-width: 0; margin: 0; padding: 0; border: 0; }
+.kit-sizes legend, .kit-pays legend { padding: 0; font-family: var(--font-body); font-size: 1rem; font-weight: 700; }
+.kit-sizes .chips { align-items: center; margin: 0.4rem 0; }
+.kit-sizes .chip { min-height: 40px; font-family: var(--font-body); cursor: pointer; }
+.kit-custom { display: inline-flex; align-items: center; gap: 0.3rem; }
+.kit-custom input { width: 5.5rem; font-size: 1rem; }
+.kit-builder .kit-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; margin: 0.9rem 0 0.3rem; font-size: 1.05rem; }
+.kit-head .small { font-family: var(--font-body); font-weight: 400; }
+.kit-items { list-style: none; margin: 0 0 0.6rem; padding: 0; }
+.kit-items li { border-bottom: 1px solid var(--line); }
+.kit-items label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.75rem; align-items: center; min-height: 48px; padding: 0.55rem 0; cursor: pointer; }
+.kit-items input, .kit-tools input, .kit-pays input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--accent); }
+.kit-item, .kit-tools > span { display: grid; gap: 0.1rem; min-width: 0; }
+.kit-items .kit-price { font-weight: 600; white-space: nowrap; }
+.kit-items .off strong, .kit-items .off .kit-price { color: var(--muted); font-weight: 400; }
+.kit-items .off .kit-price { text-decoration: line-through; }
+.kit-tools { display: flex; gap: 0.75rem; align-items: center; margin-top: 0.9rem; padding: 0.8rem 0.9rem; border: 1px solid var(--line); border-radius: var(--radius-lg); cursor: pointer; }
+.kit-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 0.9rem; border-top: 1px solid var(--line); }
+.kit-foot > div { display: grid; min-width: 0; }
+.kit-foot .btn { flex: none; }
+.kit-sum { font-size: 1.25rem; }
+.kit-stale { opacity: 0.5; transition: opacity 0.15s 0.15s; }
+.kit-skeleton { display: grid; gap: 0.6rem; margin-top: 0.9rem; }
+.kit-skeleton > span:not(.sr-only) { height: 44px; border-radius: var(--radius); background: color-mix(in srgb, var(--muted) 16%, transparent); animation: skel 0.9s ease-in-out infinite alternate; }
+.kit-drawer .field input, .kit-drawer .field select { width: 100%; font-size: 1rem; }
+.kit-drawer .kit-drawer-foot { display: grid; gap: 0.6rem; }
+.kit-drawer footer .btn { justify-content: center; text-align: center; }
+.kit-drawer .kit-drawer-foot .btn { width: 100%; }
+.kit-pays label { display: flex; gap: 0.75rem; align-items: center; min-height: 48px; cursor: pointer; }
+.kit-done { justify-items: center; text-align: center; gap: 0.8rem; }
+.kit-done > p .icon { color: var(--accent); }
+.kit-code { font-size: 1.6rem; letter-spacing: 0.03em; }
+.kit-done .pay-kv { width: 100%; }
+.kit-done .pay-kv dd { text-align: right; }
+.kit-done .pay-kv dt { text-align: left; }
+.kit-phone-tip { display: none; }
+@media (pointer: coarse) { .kit-phone-tip { display: block; } }
+@media (max-width: 640px) {
+  .kit-dialog { width: 100vw; max-height: 94dvh; margin: auto 0 0; border: 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+  .kit-dialog-in { max-height: 94dvh; }
+}

@@ -8,7 +8,7 @@ import { loadRecipe } from '@/lib/recipes'
 import { formatVnd } from '@/lib/labels'
 import { shortfall } from '@/lib/ingredients'
 import { OFFER_KIND, fmtAmount, myArea, offerPrice } from '@/lib/sharing'
-import { kitSellable } from '@/lib/kit-orders'
+import { KitBuilderButton } from '@/components/kit/RecipeKitBuilder'
 import { loadMarketOpen } from '@/lib/market-open'
 import { KIT_SELECT, kitPrice, shipText, type Kit } from '@/lib/kits'
 import { LISTING_SELECT, PRICE_STAT_SELECT, cheapestListing, fmtGram, goHref, listingVndPerG, per100g, webSearch, type Listing, type PriceStat } from '@/lib/suppliers'
@@ -118,7 +118,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
   const ingNameOf = new Map(rows.map((x) => [x.ingredient.id, x.ingredient.name_vi]))
   // Bộ kit cân sẵn cho công thức này (mua nhanh thay vì đi chợ từng món)
   const { data: kitData } = await supabase.from('recipe_kits').select(KIT_SELECT).eq('recipe_id', r.id).eq('status', 'open').order('price_vnd').limit(3)
-  const shopKit = r.status === 'published' && (await loadMarketOpen()).kit_shop && await kitSellable(supabase, ids)
+  const shopKit = r.status === 'published' && (await loadMarketOpen()).kit_shop && (await supabase.rpc('kit_sellable', { p_recipe_id: r.id })).data === true
   const kits = ((kitData ?? []) as unknown as Kit[]).filter((k) => k.seller_id !== user?.id)
 
   return (
@@ -148,7 +148,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
         <div className="card buy-banner">
           <Icon name="inventory_2" />
           <div><strong>Không muốn mua từng món?</strong><div className="small muted">OpenCosmetic đóng sẵn đủ nguyên liệu cho mẻ này.</div></div>
-          <Link className="btn pill small-btn" href={`/recipes/${r.slug}/bo-kit?g=${batch}`}>Xem giá bộ kit</Link>
+          <KitBuilderButton source={{ recipeId: r.id }} title={r.title_vi} grams={batch} loggedIn={!!user} loginNext={`/recipes/${r.slug}/bo-kit?g=${batch}`} />
         </div>
       )}
       {kits.length > 0 && (

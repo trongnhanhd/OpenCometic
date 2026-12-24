@@ -14,7 +14,7 @@ import { SITE_URL } from '@/lib/supabase/env'
  * Bản giới thiệu công thức cho khách chưa đăng nhập và máy tìm kiếm.
  * Không đưa tỷ lệ, khối lượng hay các bước làm vào trang: chỉ nói có bao nhiêu bước.
  */
-export default function RecipePreview({ r }: { r: RecipePreviewData }) {
+export default function RecipePreview({ r, buyKit }: { r: RecipePreviewData; /** OpenCosmetic đóng được bộ kit cho công thức này */ buyKit: boolean }) {
   const loginHref = `/login?next=${encodeURIComponent(`/recipes/${r.slug}`)}`
   const premium = r.visibility === 'premium'
   const items = [...new Map(r.phases.flatMap((p) => p.items).map((i) => [i.ingredient.id, i])).values()]
@@ -47,6 +47,14 @@ export default function RecipePreview({ r }: { r: RecipePreviewData }) {
           {!!r.target_regions?.length && <div><dt>Đã kiểm tra quy định</dt><dd>{r.target_regions.map(regionName).join(', ')}</dd></div>}
         </dl>
       </header>
+
+      {buyKit && (
+        <div className="card buy-banner">
+          <Icon name="inventory_2" />
+          <div><strong>Mua bộ kit nguyên liệu cho công thức này</strong><div className="small muted">Chọn cỡ mẻ, bỏ món đã có ở nhà, kèm dụng cụ nếu cần</div></div>
+          <Link className="btn pill small-btn" href={`/login?next=${encodeURIComponent(`${path}/bo-kit`)}`}>Đăng nhập để mua</Link>
+        </div>
+      )}
 
       <div className="layout-2">
         <div>

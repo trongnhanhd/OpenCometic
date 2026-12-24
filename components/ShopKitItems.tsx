@@ -5,6 +5,7 @@ import { formatVnd } from '@/lib/labels'
 export default function ShopKitItems({ order }: { order: KitOrder }) {
   const items = [...order.items].sort((a, b) => a.id - b.id)
   return (
+    <>
     <div className="table-wrap data-table"><table className="kit-table">
       <thead><tr><th>Món</th><th className="num">Cần</th><th className="num">Trong hộp</th><th className="num">Tiền</th></tr></thead>
       <tbody>
@@ -18,5 +19,7 @@ export default function ShopKitItems({ order }: { order: KitOrder }) {
         <tr className="kit-total"><th scope="row" colSpan={3}>Tổng cộng</th><td className="num"><strong>{formatVnd(order.total_vnd)}</strong></td></tr>
       </tfoot>
     </table></div>
+    {order.left_out.length > 0 && <p className="small"><strong>Không có trong hộp:</strong> {order.left_out.join(', ')}.</p>}
+    </>
   )
 }

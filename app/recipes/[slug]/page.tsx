@@ -40,7 +40,7 @@ import { duplicateReason, type Duplicate } from '@/lib/duplicates'
 import Flash from '@/components/Flash'
 import { loadMarketOpen } from '@/lib/market-open'
 import SelfKit, { type SelfKitRow } from '@/components/SelfKit'
-import { kitSellable } from '@/lib/kit-orders'
+import { KitBuilderButton } from '@/components/kit/RecipeKitBuilder'
 import { KIT_SELECT, fmtBatch, kitIncludes, kitPrice, shipText, type Kit } from '@/lib/kits'
 import Icon from '@/components/Icon'
 import RecipeTabs from '@/components/recipes/RecipeTabs'
@@ -91,7 +91,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   if (!user) {
     const preview = await loadRecipePreview(supabase, slug)
     if (!preview || preview.status !== 'published') redirect(`/login?next=${encodeURIComponent(`/recipes/${slug}`)}`)
-    return <RecipePreview r={preview} />
+    const buyKit = preview.visibility === 'public' && market.kit_shop && (await supabase.rpc('kit_sellable', { p_recipe_id: preview.id })).data === true
+    return <RecipePreview r={preview} buyKit={buyKit} />
   }
   const r = await loadRecipe(supabase, slug)
   if (!r) notFound()
@@ -245,7 +246,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const kits = (kitData ?? []) as unknown as Kit[]
   const openKits = kits.filter((k) => k.status === 'open')
   // OpenCosmetic đóng được bộ kit cho công thức này: mọi nguyên liệu đã có giá
-  const shopKit = kitEligible && !locked && market.kit_shop && await kitSellable(supabase, r.phases.flatMap((p) => p.items.map((i) => i.ingredient.id)))
+  const shopKit = kitEligible && !locked && market.kit_shop && (await supabase.rpc('kit_sellable', { p_recipe_id: r.id })).data === true
   // Bộ kit tự gom (mọi công thức đều có): nguyên liệu cần mua cho một mẻ chuẩn và nơi mua rẻ nhất
   const commStats = (commData ?? []) as PriceStat[]
   const cheapest = cheapestByIngredient(commStats)
@@ -1227,9 +1228,9 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           <Icon name="inventory_2" />
           <div>
             <strong>Mua bộ kit nguyên liệu cho công thức này</strong>
-            <div className="small muted">Chọn mẻ 100 g, 250 g, 500 g hoặc cỡ khác, kèm dụng cụ nếu cần</div>
+            <div className="small muted">Chọn cỡ mẻ, bỏ món đã có ở nhà, kèm dụng cụ nếu cần</div>
           </div>
-          <Link className="btn pill small-btn" href={`/recipes/${r.slug}/bo-kit`}>Xem giá bộ kit</Link>
+          <KitBuilderButton source={{ recipeId: r.id }} title={r.title_vi} loggedIn={!!user} loginNext={`/recipes/${r.slug}/bo-kit`} />
         </div>
       )}
 
