@@ -13,7 +13,10 @@ import { renderMail, type ReminderMail } from '../lib/reminder-mail.ts'
 const env = (k: string) => (process.env[k] ?? '').trim()
 const SITE = env('SITE_URL') || 'https://opencometic.com'
 const API = env('RESEND_API_URL') || 'https://api.resend.com'
-const LIMIT = 90 // gói miễn phí của Resend: 100 thư một ngày, chừa chỗ cho thư thử
+// Gói miễn phí của Resend: 100 thư một ngày, tính chung. Chừa ít nhất một nửa cho liên kết đăng nhập và email đơn;
+// thư chưa tới lượt được gửi vào hôm sau.
+const LIMIT = 50
+const REPLY_TO = 'support@mail.opencometic.com'
 
 function sql(query: string, vars: Record<string, string> = {}): string {
   try {
@@ -32,7 +35,7 @@ async function send(m: ReminderMail): Promise<Result> {
     const res = await fetch(`${API}/emails`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${env('RESEND_API_KEY')}`, 'Content-Type': 'application/json', 'Idempotency-Key': `nhac-${m.mail}` },
-      body: JSON.stringify({ from: env('EMAIL_FROM'), to: [m.email], subject, html, text, headers: { 'List-Unsubscribe': `<${stop}>` } }),
+      body: JSON.stringify({ from: env('EMAIL_FROM'), to: [m.email], reply_to: REPLY_TO, subject, html, text, headers: { 'List-Unsubscribe': `<${stop}>` } }),
       signal: AbortSignal.timeout(20_000),
     })
     if (res.ok) return 'ok'
