@@ -333,6 +333,29 @@ export const CONFLICTS: [string, string][] = [
   ['ing_retinol', 'ing_salicylic_acid'], ['ing_retinol', 'ing_lactic_acid'], ['ing_retinol', 'ing_gluconolactone'],
   ['ing_salicylic_acid', 'ing_lactic_acid'],
 ]
+/** Vì sao một cặp trong CONFLICTS không nên chung một sản phẩm, và cách xử lý */
+export const conflictWhy = (a: string) => (a === 'ing_alpha_arbutin'
+  ? 'Arbutin trong môi trường axit tẩy da chết có thể thuỷ phân thành hydroquinon.'
+  : 'Cộng dồn hai hoạt chất mạnh làm tăng kích ứng, bong tróc; mỗi chất cần pH riêng.')
+export const CONFLICT_FIX = 'Tách thành hai sản phẩm, dùng vào buổi khác nhau.'
+
+/**
+ * Xung đột hoạt chất theo hồ sơ da: cặp không nên pha chung (bỏ cặp có chất đã bị loại),
+ * chất nên loại và chất cần thận trọng với làn da này. `mine`: có trong nhóm hoạt chất hợp mục tiêu của hồ sơ.
+ */
+export function skinConflicts(p: ProfileInput) {
+  const planned = new Set(planActives(p).items.map((i) => i.active.id))
+  const judged = Object.values(ACTIVES).map((a) => ({ a, j: judgeActive(a, p) }))
+  const out = new Set(judged.filter((x) => x.j.status === 'excluded').map((x) => x.a.id))
+  return {
+    pairs: CONFLICTS.filter(([a, b]) => !out.has(a) && !out.has(b))
+      .map(([a, b]) => ({ a: ACTIVES[a], b: ACTIVES[b], why: conflictWhy(a), mine: planned.has(a) || planned.has(b) }))
+      .sort((x, y) => Number(y.mine) - Number(x.mine)),
+    excluded: judged.filter((x) => x.j.status === 'excluded').map((x) => ({ active: x.a, reason: x.j.reason! })),
+    caution: judged.filter((x) => x.j.status === 'caution').map((x) => ({ active: x.a, reason: x.j.reason! })),
+  }
+}
+
 const conflicts = (a: string, b: string) => CONFLICTS.some(([x, y]) => (x === a && y === b) || (x === b && y === a))
 
 /**

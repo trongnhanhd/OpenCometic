@@ -1992,7 +1992,7 @@ a.flow-step:hover { border-color: var(--accent); }
 .kit-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.6rem; margin-bottom: 1rem; }
 .kit-stats .stat-box { display: grid; gap: 0.2rem; margin: 0; }
 .kit-stats strong { font-size: 1.6rem; }
-@media (max-width: 640px) { .kit-stats:not(.match-stats) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; } .kit-stats .stat-box { padding: 0.55rem 0.65rem; align-content: space-between; } .kit-stats strong { font-size: 1.25rem; } .kit-stats .small { font-size: 0.78rem; line-height: 1.3; } }
+@media (max-width: 640px) { .kit-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; } .kit-stats .stat-box { padding: 0.55rem 0.65rem; align-content: space-between; } .kit-stats strong { font-size: 1.25rem; } .kit-stats .small { font-size: 0.78rem; line-height: 1.3; } }
 .kit-tool:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
 .sticky-save { position: sticky; bottom: 0.5rem; background: var(--bg); padding: 0.5rem 0; z-index: 2; }
 .kit-recipes { columns: 2 260px; padding-left: 1.2rem; }
@@ -2157,59 +2157,69 @@ a.flow-step:hover { border-color: var(--accent); }
 /* Nguyên liệu hợp hồ sơ da */
 .skin-match .viz { margin: 1rem 0; }
 .match-pick { margin-bottom: 1rem; }
-.match-who { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
-.match-who select { flex: 1 1 12rem; min-width: 0; }
-.match-who-ico { color: var(--accent); }
-.match-pick > details > summary { display: flex; align-items: center; gap: 0.3rem; cursor: pointer; }
 .mini-act.big { width: 36px; height: 36px; border: 1px solid var(--line); }
 .mini-act.big .icon { font-size: 20px; }
 .mini-act.disabled { opacity: 0.4; pointer-events: none; }
-.tier-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--line); margin-top: 0.7rem; }
-.tier-seg { background: var(--tier); }
-.tier-key { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; padding: 0; margin: 0.4rem 0 0; font-size: 0.82rem; }
-.tier-key > li { display: inline-flex; align-items: center; gap: 0.25rem; }
-.tier-key > li > .icon { font-size: 1.05em; color: var(--tier); }
-.top-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0.6rem 0; }
-.top-picks a.chip { text-decoration: none; }
 .more-btn { display: inline-flex; align-items: center; gap: 0.25rem; margin-top: 0.4rem; padding: 0.15rem 0.5rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--accent); font: inherit; font-size: 0.82rem; cursor: pointer; }
 .more-btn:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
-.match-manual { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; margin-top: 0.6rem; align-items: center; }
-.match-manual label { display: flex; flex-direction: column; gap: 0.2rem; }
-.match-manual > label { flex: 1 1 130px; }
-.match-manual fieldset { flex: 1 1 100%; border: 1px solid var(--line); border-radius: 8px; padding: 0.4rem 0.7rem 0.7rem; min-width: 0; }
-.match-manual .check-chip { flex-direction: row; }
-.match-top { margin-bottom: 0.6rem; }
 .mtier-top { --tier: var(--st-good, #0aac23); } .mtier-good { --tier: var(--viz-1); } .mtier-maybe { --tier: var(--st-warning, #fbb315); } .mtier-avoid { --tier: var(--st-critical, #dc3c3d); }
-.match-stats .stat-box { border-top: 4px solid var(--tier); }
-.match-bar { position: sticky; top: 72px; z-index: 4; background: var(--bg); padding: 0.5rem 0; gap: 0.8rem; align-items: center; flex-wrap: wrap; }
-.match-bar .btn.disabled { opacity: 0.5; pointer-events: none; }
-.match-list.card { padding: 0.2rem 1rem; margin-bottom: 0.6rem; }
-.match-list li.flagged { opacity: 1; box-shadow: inset 3px 0 0 var(--tier); padding-left: 0.6rem; }
-.match-flag { display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.78rem; font-weight: 700; color: var(--danger); }
-.match-avoiding { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; margin-top: 0.5rem; } .match-avoiding > .icon { color: var(--danger); font-size: 1.1em; }
 .match-side { gap: 0.4rem; margin-bottom: 0.5rem; } .match-side .chip { text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem; }
 .match-rank { scroll-margin-top: 90px; }
 @media (min-width: 900px) { .sim-list.skin-recipes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .sim-list.skin-recipes { gap: 0.75rem; }
-.match-manual fieldset > input { width: 100%; margin-top: 0.5rem; }
-.match-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
-.match-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) 9rem; gap: 0.7rem; align-items: start; padding: 0.55rem 0; border-top: 1px solid var(--line); }
-.match-list li:first-child { border-top: 0; }
-.match-list li.mtier-avoid { opacity: 0.75; }
-.match-head { gap: 0.5rem; align-items: center; flex-wrap: wrap; }
-.match-name { font-weight: 600; }
-.match-tier { font-size: 0.78rem; font-weight: 700; color: var(--ink); }
-.match-tier span { color: var(--tier); }
-.match-why { display: flex; flex-direction: column; gap: 0.05rem; margin-top: 0.15rem; }
-.match-why .pro { color: var(--ink); } .match-why .con { color: var(--ink); }
-.match-score { display: flex; align-items: center; gap: 0.4rem; padding-top: 0.2rem; }
-.match-track { flex: 1; height: 8px; background: var(--viz-mid, #efefef); border-radius: 4px; position: relative; overflow: hidden; }
-.match-fill { position: absolute; inset: 0 auto 0 0; background: var(--tier); border-radius: 0 4px 4px 0; }
-@media (max-width: 640px) { .match-list li { grid-template-columns: auto 1fr; } .match-score { grid-column: 2; } }
+/* Bộ chọn làn da 3 bước */
+.skin-quiz fieldset { border: 0; padding: 0; margin: 0 0 1.1rem; min-width: 0; }
+.skin-quiz legend { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin-bottom: 0.45rem; font-weight: 700; }
+.skin-quiz legend .small { font-weight: 400; }
+.skin-quiz fieldset > p { margin: 0 0 0.5rem; } .skin-quiz .check-chips ~ p { margin: 0.6rem 0 0; }
+.quiz-no { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent); color: var(--card); font-size: 0.85rem; }
+.quiz-types { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+.quiz-types .tile-body { align-content: start; }
+.skin-quiz .check-chips.roomy { --cell: 11.5rem; }
+.skin-quiz .check-chip:has(input:disabled) { opacity: 0.5; cursor: not-allowed; }
+.quiz-more { margin-top: 0.7rem; } .quiz-more > summary { cursor: pointer; color: var(--accent); } .quiz-more[open] > summary { margin-bottom: 0.5rem; }
+.quiz-more .field-grid { margin-top: 0.6rem; }
+.quiz-foot { gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+.quiz-bar > summary { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; cursor: pointer; list-style: none; }
+.quiz-bar > summary::-webkit-details-marker { display: none; }
+.quiz-bar > summary > .btn { flex: none; }
+.quiz-bar[open] > summary { padding-bottom: 0.8rem; margin-bottom: 0.9rem; border-bottom: 1px solid var(--line); }
+.quiz-now { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; min-width: 0; }
+.quiz-now > .icon { color: var(--accent); } .quiz-avoid .icon { color: var(--danger); font-size: 1.05em; }
+.quiz-insight { scroll-margin-top: 90px; }
+@media (max-width: 860px) { .quiz-types { grid-template-columns: 1fr; gap: 0.35rem; } .quiz-types .tile-body { padding: 0.5rem 0.75rem; } }
+@media (max-width: 560px) { .quiz-bar > summary { align-items: flex-start; flex-direction: column; } .skin-quiz .check-chips.roomy { --cell: 9rem; } }
+/* Thẻ xếp hạng nguyên liệu */
+.rank-group-head { justify-content: space-between; align-items: baseline; gap: 0.6rem; } .rank-group-head h3 { margin: 0.9rem 0 0.4rem; }
+.rank-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 960px) { .rank-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.rank-card { display: flex; flex-direction: column; gap: 0.35rem; margin: 0; padding: 0.8rem 0.9rem; }
+.rank-card p, .rank-card h4 { margin: 0; } .rank-card h4 { font-size: 1rem; line-height: 1.3; } .rank-card h4 a { color: var(--ink); }
+.rank-score { display: inline-flex; align-self: flex-start; align-items: center; gap: 0.35rem; padding: 0.1rem 0.6rem; border-radius: 999px; font-size: 0.82rem; border: 1px solid var(--tier); background: color-mix(in srgb, var(--tier) 12%, var(--card)); }
+.rank-facts { gap: 0.3rem; }
+.rank-add { margin-top: auto; align-self: flex-start; }
+.lab-bar { position: sticky; top: 72px; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; margin: 0 0 0.7rem; padding: 0.5rem 0.8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+/* Công cụ Pro */
+.skin-pro { display: grid; gap: 0.75rem; align-items: start; }
+.skin-pro .card { margin: 0; } .skin-pro h3 { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; font-size: 1.05rem; }
+.skin-pro-conflicts > summary { cursor: pointer; }
+.conflicts h4 { margin: 0.8rem 0 0.3rem; } .conflicts ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; } .conflicts .chip { margin-left: 0.4rem; }
+/* Bản đồ nguyên liệu để in */
+.skin-map-bar { gap: 0.6rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
+.skin-map section { overflow-x: auto; }
+.skin-map-table { width: 100%; min-width: 40rem; } .skin-map-table :is(th, td) { vertical-align: top; padding: 0.35rem 0.5rem; } .skin-map-table td:first-child { width: 38%; } .skin-map-table td:last-child { width: 32%; } .skin-map-table .num { white-space: nowrap; }
+@media print {
+  .skin-map { font-size: 9.5pt; } .skin-map section { overflow: visible; } .skin-map-table { min-width: 0; font-size: 8.5pt; line-height: 1.35; } .skin-map-table :is(th, td) { padding: 0.12rem 0.35rem; }
+  .skin-map h2 { font-size: 12pt; margin: 0.8rem 0 0.3rem; break-after: avoid; } .skin-map tr, .skin-map li { break-inside: avoid; }
+}
 /* Hợp với loại da nào (trang nguyên liệu) */
 .ing-article h3 { display: flex; align-items: center; gap: 0.4rem; margin: 0.9rem 0 0.2rem; font-size: 1rem; }
 .ing-article p { margin: 0 0 0.5rem; }
 .ing-fit .viz { margin: 0.6rem 0 1rem; }
+.match-tier { font-size: 0.78rem; font-weight: 700; color: var(--ink); } .match-tier span { color: var(--tier); }
+.match-score { display: flex; align-items: center; gap: 0.4rem; }
+.match-track { flex: 1; height: 8px; background: var(--viz-mid, #efefef); border-radius: 4px; position: relative; overflow: hidden; }
+.match-fill { position: absolute; inset: 0 auto 0 0; background: var(--tier); border-radius: 0 4px 4px 0; }
 .ing-fit { --lab-label: 9rem; }
 .ing-fit-mine { border-left: 4px solid var(--tier); padding: 0.8rem 1rem; }
 .ing-fit-head { gap: 0.6rem; align-items: center; flex-wrap: wrap; }

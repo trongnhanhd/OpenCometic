@@ -1,142 +1,127 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
-import { getViewer } from '@/lib/supabase/server'
-import { loadLabData } from '@/lib/lab-load'
-import { TIER, judgeRow, profileInsights, traitNeeds } from '@/lib/ingredient-match'
-import { RANK_GROUPS, avoidCodes, rankIngredients, recommendRecipes } from '@/lib/skin-rank'
+import { profileInsights, traitNeeds } from '@/lib/ingredient-match'
+import { MAIN_GROUPS, RANK_GROUPS, avoidCodes, recommendRecipes } from '@/lib/skin-rank'
+import { loadSkin, skinQuery, type SkinParams } from '@/lib/skin-match-load'
+import { goalsOf } from '@/lib/skin-quiz'
+import { skinConflicts } from '@/lib/skin-research'
 import { verdictClass } from '@/lib/skin'
 import { categoryIcon } from '@/lib/tile-icons'
-import type { ProfileInput } from '@/lib/skin-research'
-import { AVOID, CATEGORY, CLIMATE_ZONE, CONCERN, CONCERN_SHORT, PREFERENCE, PREFERENCE_AVOID, PREFERENCE_SHORT, SENSITIVITY, SKIN_TYPE, label } from '@/lib/labels'
-import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
-import { FeedbackChart, MatchList, NeedsChart, type MatchRow } from '@/components/match/MatchViews'
-import { SIGNAL, loadFeedbackInsight, signalText } from '@/lib/feedback-insight'
+import { CATEGORY, CONCERN, SKIN_TYPE, label } from '@/lib/labels'
+import ConflictList from '@/components/match/ConflictList'
+import { LabBar } from '@/components/match/LabAdd'
+import { FeedbackChart, NeedsChart } from '@/components/match/MatchViews'
+import RankCards from '@/components/match/RankCards'
+import SkinQuiz from '@/components/match/SkinQuiz'
+import { SIGNAL, signalText } from '@/lib/feedback-insight'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Nguyên liệu hợp với làn da của bạn',
-  description: 'Xếp hạng nguyên liệu nên dùng và nên tránh theo làn da của bạn, kèm lý do, và gợi ý 6 công thức hợp da đạt quy định Việt Nam.',
+  description: 'Chọn loại da, mục tiêu và chất cần tránh để xếp hạng nguyên liệu theo làn da của bạn, kèm lý do, và gợi ý 6 công thức hợp da đạt quy định Việt Nam.',
   alternates: { canonical: '/skin-match' },
 }
 
-type SP = { hs?: string; st?: string; sens?: string; c?: string | string[]; pref?: string | string[]; cz?: string; av?: string | string[]; avt?: string; nhom?: string; xem?: string; sl?: string }
-const arr = (v: string | string[] | undefined) => (Array.isArray(v) ? v : v ? [v] : [])
+type SP = SkinParams & { nhom?: string; xem?: string; sl?: string }
 const PAGE = 30
+const PER_GROUP = 6
 /** Câu cuối của mọi lý do công thức; trang đã nói một lần cho cả danh sách */
 const VN_NOTE = '. Đạt kiểm tra giới hạn thành phần của Việt Nam'
-const vn = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 2 })
 
 export default async function SkinMatchPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
-  const { supabase, user, isPremium } = await getViewer()
-  const [data, profRes] = await Promise.all([
-    loadLabData(),
-    user ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }) : null,
-  ])
-  const profiles = (profRes?.data ?? []) as SkinProfile[]
-  const manual = !!sp.st
-  const saved = manual ? null : profiles.find((p) => p.id === sp.hs) ?? profiles[0] ?? null
-  const p: ProfileInput = saved ?? {
-    skin_type: SKIN_TYPE[sp.st ?? ''] ? sp.st! : 'combination',
-    sensitivity: SENSITIVITY[sp.sens ?? ''] ? sp.sens! : 'low',
-    concerns: arr(sp.c).filter((c) => CONCERN[c]),
-    preferences: arr(sp.pref).filter((x) => PREFERENCE[x]),
-    avoid_ingredients: arr(sp.av).filter((c) => AVOID[c]),
-    allergies: sp.avt?.trim().slice(0, 300) || null, pregnant_or_nursing: false, age_group: null,
-    climate_zone: CLIMATE_ZONE[sp.cz ?? ''] ? sp.cz! : null, sun_exposure: null,
-  }
-  const who = saved ? `hồ sơ “${saved.name}”` : `${label(SKIN_TYPE, p.skin_type).toLowerCase()}, ${label(SENSITIVITY, p.sensitivity).toLowerCase()}`
-  const needs = traitNeeds(data, p)
+  const { supabase, user, isPremium, data, profiles, saved, p, fb, rank, avoiding, who } = await loadSkin(sp)
+  const head = (
+    <header className="page-head">
+      <h1>Nguyên liệu hợp với làn da của bạn</h1>
+      <p className="lead">Chọn loại da, mục tiêu và chất cần tránh. Trang chấm điểm từng nguyên liệu cho riêng bạn, kèm lý do, rồi gợi ý công thức hợp nhất.</p>
+    </header>
+  )
+  if (!p)
+    return (
+      <article className="skin-match">
+        {head}
+        <section className="card match-pick"><SkinQuiz value={null} loggedIn={!!user} ready={false} /></section>
+      </article>
+    )
+
+  const quiz = { st: p.skin_type, c: goalsOf(p.concerns), av: avoidCodes(p), pref: p.preferences, sens: p.sensitivity, cz: p.climate_zone ?? '', avt: p.allergies ?? '' }
   const insight = profileInsights(p)
-  const fb = saved ? await loadFeedbackInsight(supabase, saved.id, data.ingredients, data.traits) : null
-  const fbMap = fb && isPremium ? new Map(fb.ingredients.map((x) => [x.id, x])) : undefined
   const fbFlags = fb ? fb.ingredients.filter((x) => x.signal === 'suspect' || x.dose) : []
   const fbWeak = fb ? fb.ingredients.filter((x) => x.signal === 'suspect_weak') : []
   const fbRows = fb ? [...fb.ingredients.filter((x) => x.signal !== 'ok').slice(0, 12), ...fb.ingredients.filter((x) => x.signal === 'ok').slice(0, 6)] : []
+
   const group = RANK_GROUPS.find((g) => g.code === sp.nhom) ?? RANK_GROUPS[0]
   const worst = sp.xem === 'tranh'
   const limit = Math.min(300, Math.max(PAGE, Math.round(Number(sp.sl) / PAGE) * PAGE || PAGE))
-  const [ranked, recipes] = await Promise.all([rankIngredients(supabase, p, { filter: group.filter, limit, worst }), recommendRecipes(supabase, p)])
-  const ingOf = new Map(data.ingredients.map((i) => [i.id, i]))
-  const rows: MatchRow[] = (ranked ?? []).flatMap((x) => {
-    const ing = ingOf.get(x.ingredient_id)
-    if (!ing) return []
-    const m = judgeRow(x, ing, p, fbMap)
-    return [{
-      id: ing.id, name: ing.name_vi, inci: ing.inci, score: m.score, tier: m.tier, tierLabel: TIER[m.tier].label, flagged: m.flagged,
-      usePct: m.usePct, range: ing.typical_min != null || ing.typical_max != null ? `${vn(ing.typical_min ?? 0)}–${vn(ing.typical_max ?? ing.typical_min ?? 0)}%` : 'vừa đủ',
-      reason: m.reason, pros: m.pros, cons: m.cons, note: m.note,
-    }]
-  }).filter((m) => (worst ? m.tier === 'avoid' || m.tier === 'maybe' : m.tier !== 'avoid'))
-    .sort((x, y) => (worst ? x.score - y.score : y.score - x.score))
-  const avoiding = [...avoidCodes(p).map((c) => AVOID[c]?.label ?? c), ...(p.allergies ?? '').split(/[,;\n]+/).map((x) => x.trim()).filter(Boolean)]
+  // Tab Tổng hợp: vài chất đứng đầu của từng nhóm chính. Lấy dư để bù những chất bị hồ sơ loại thêm
+  const overview = group.filter === null && !worst
+  const shown = overview ? RANK_GROUPS.filter((g) => MAIN_GROUPS.includes(g.code)).sort((a, b) => MAIN_GROUPS.indexOf(a.code) - MAIN_GROUPS.indexOf(b.code)) : [group]
+  const [recipes, ...ranked] = await Promise.all([recommendRecipes(supabase, p), ...shown.map((g) => rank(g.filter, overview ? PER_GROUP * 2 : limit, worst))])
+
+  // Chất thuộc hai nhóm (kẽm hyaluronat vừa là hoạt chất vừa giữ ẩm) chỉ hiện ở nhóm đầu tiên của tab Tổng hợp
+  const seen = new Set<string>()
+  const cards = ranked.map((r) => r && (overview ? r.items.filter((m) => !seen.has(m.ing.id)).slice(0, PER_GROUP).map((m) => { seen.add(m.ing.id); return m }) : r.items))
+
+  const skin = skinQuery(sp)
   // Giữ nguyên thông tin da khi đổi nhóm, đổi chiều xếp hạng hoặc xem thêm
   const view = (o: { nhom?: string; xem?: string; sl?: number }) => {
-    const q = new URLSearchParams()
-    for (const [k, v] of Object.entries(sp)) if (!['nhom', 'xem', 'sl'].includes(k)) for (const x of arr(v)) q.append(k, x)
+    const q = new URLSearchParams(skin)
     const nhom = o.nhom ?? group.code; const xem = o.xem ?? (worst ? 'tranh' : '')
     if (nhom !== RANK_GROUPS[0].code) q.set('nhom', nhom)
     if (xem) q.set('xem', xem)
     if (o.sl) q.set('sl', String(o.sl))
     return `/skin-match${q.size ? `?${q}` : ''}#xep-hang`
   }
-  const labQuery = saved ? `&hs=${saved.id}` : ''
+  const mapHref = `/skin-match/ban-do${skin.size ? `?${skin}` : ''}`
 
   return (
     <article className="skin-match">
-      <header className="page-head">
-        <h1>Nguyên liệu hợp với làn da của bạn</h1>
-        <p className="lead">Chấm điểm từng nguyên liệu theo làn da, vấn đề da và chất bạn cần tránh, rồi gợi ý công thức hợp nhất. Chọn vài nguyên liệu để mở thẳng trong phòng pha chế.</p>
-      </header>
+      {head}
+      <details className="card match-pick quiz-bar" key={JSON.stringify(quiz)}>
+        <summary>
+          <span className="quiz-now">
+            <Icon name="face" />
+            <strong>{saved ? saved.name : label(SKIN_TYPE, p.skin_type)}</strong>
+            {saved && <span className="chip">{label(SKIN_TYPE, p.skin_type)}</span>}
+            {p.concerns.map((c) => <span key={c} className="chip">{label(CONCERN, c)}</span>)}
+            {avoiding.map((x) => <span key={x} className="chip quiz-avoid"><Icon name="flag" /> {x}</span>)}
+          </span>
+          <span className="btn secondary pill small-btn"><Icon name="tune" /> Đổi lựa chọn</span>
+        </summary>
+        <SkinQuiz value={quiz} loggedIn={!!user} profileId={saved?.id} ready />
+      </details>
+      {profiles.length > 1 && (
+        <nav className="row match-side small" aria-label="Hồ sơ da">
+          {profiles.map((x) => <Link key={x.id} className={`chip${x.id === saved?.id ? ' mint' : ''}`} href={`/skin-match?hs=${x.id}`} aria-current={x.id === saved?.id ? 'true' : undefined}><Icon name="face" /> {x.name}</Link>)}
+        </nav>
+      )}
+      <p className="small quiz-insight" id="ket-qua"><strong>Nền nên chọn:</strong> {insight.base}. <span className="muted">{insight.points.join('; ').replace(/^./, (c) => c.toUpperCase())}.</span></p>
 
-      <section className="card match-pick">
-        {profiles.length > 0 && (
-          <form method="get" className="match-who small">
-            <Icon name="face" className="match-who-ico" />
-            <select name="hs" defaultValue={saved?.id ?? ''} aria-label="Hồ sơ da">
-              {profiles.map((x) => <option key={x.id} value={x.id}>{x.name}{x.is_default ? ' (mặc định)' : ''}</option>)}
-            </select>
-            <button className="mini-act" type="submit" title="Chấm lại theo hồ sơ này" aria-label="Chấm lại theo hồ sơ này"><Icon name="monitoring" /></button>
-            <Link className="mini-act" href="/my/skin" title="Sửa hồ sơ da" aria-label="Sửa hồ sơ da"><Icon name="edit" /></Link>
-          </form>
-        )}
-        <details open={!profiles.length || manual}>
-          <summary className="small"><Icon name="tune" /> {profiles.length ? 'Thử nhanh với thông tin nhập tay' : 'Nhập nhanh thông tin da'}</summary>
-          <form method="get" className="match-manual small">
-            <label>Loại da <select name="st" defaultValue={p.skin_type}>{Object.entries(SKIN_TYPE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
-            <label>Độ nhạy <select name="sens" defaultValue={p.sensitivity}>{Object.entries(SENSITIVITY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
-            <label>Khí hậu <select name="cz" defaultValue={p.climate_zone ?? ''}><option value="">Không rõ</option>{Object.entries(CLIMATE_ZONE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
-            <fieldset><legend>Vấn đề da</legend>
-              <div className="check-chips">
-                {Object.entries(CONCERN_SHORT).map(([k, v]) => <label key={k} className="check-chip" title={CONCERN[k]}><input type="checkbox" name="c" value={k} defaultChecked={p.concerns.includes(k)} /><span>{v}</span></label>)}
-              </div>
-            </fieldset>
-            <fieldset><legend>Chất cần tránh</legend>
-              <div className="check-chips">
-                {Object.entries(AVOID).map(([k, v]) => <label key={k} className="check-chip warn"><input type="checkbox" name="av" value={k} defaultChecked={avoidCodes(p).includes(k)} /><span>{v.label}</span></label>)}
-              </div>
-              <input name="avt" maxLength={300} defaultValue={p.allergies ?? ''} placeholder="Chất khác, cách nhau bằng dấu phẩy: hoa cúc, dầu mè" aria-label="Chất khác cần tránh" />
-            </fieldset>
-            <fieldset><legend>Ưu tiên</legend>
-              <div className="check-chips">
-                {Object.entries(PREFERENCE_SHORT).filter(([k]) => !PREFERENCE_AVOID[k]).map(([k, v]) => <label key={k} className="check-chip" title={PREFERENCE[k]}><input type="checkbox" name="pref" value={k} defaultChecked={p.preferences.includes(k)} /><span>{v}</span></label>)}
-              </div>
-            </fieldset>
-            <button className="mini-act" type="submit" title="Chấm theo thông tin vừa nhập" aria-label="Chấm theo thông tin vừa nhập"><Icon name="monitoring" /></button>
-            {!user && <span className="muted"><Link href="/login?next=/my/skin">Đăng nhập</Link> để lưu hồ sơ da đầy đủ (dị ứng, tuổi, mang thai, nắng).</span>}
-          </form>
-        </details>
-      </section>
-
-      <section className="card match-top">
-        <h2 className="h3-size mt-0">Tóm tắt hồ sơ da</h2>
-        <p className="small mb-0"><strong>Nền nên chọn:</strong> {insight.base}.</p>
-        <ul className="small tight-list">{insight.points.map((x) => <li key={x}>{x}</li>)}</ul>
-        {p.concerns.length > 0 && (
-          <p className="chips m-xs">{p.concerns.map((c) => <span key={c} className="chip">{label(CONCERN, c)}</span>)}</p>
-        )}
-        {avoiding.length > 0 && <p className="match-avoiding small mb-0"><Icon name="flag" /> <strong>Đang tránh:</strong> {avoiding.join(', ')}.</p>}
+      <section id="xep-hang" className="match-rank">
+        <h2>Xếp hạng nguyên liệu</h2>
+        <nav className="group-tabs small" aria-label="Nhóm nguyên liệu">
+          {RANK_GROUPS.map((g) => <Link key={g.code} href={view({ nhom: g.code })} scroll={false} aria-current={g.code === group.code ? 'true' : undefined}>{g.name}</Link>)}
+        </nav>
+        <nav className="row match-side small" aria-label="Chiều xếp hạng">
+          <Link className={`chip${worst ? '' : ' mint'}`} href={view({ xem: '' })} scroll={false} aria-current={worst ? undefined : 'true'}><Icon name="verified" /> Hợp nhất</Link>
+          <Link className={`chip${worst ? ' mint' : ''}`} href={view({ xem: 'tranh' })} scroll={false} aria-current={worst ? 'true' : undefined}><Icon name="flag" /> Nên tránh</Link>
+        </nav>
+        <LabBar profileId={saved?.id} />
+        {shown.map((g, n) => {
+          const items = cards[n]
+          return (
+            <section key={g.code} className="rank-group">
+              {overview && <div className="row rank-group-head"><h3>{g.name}</h3><Link className="small" href={view({ nhom: g.code })} scroll={false}>Xem cả nhóm</Link></div>}
+              {!items ? <p className="notice small">Chưa tải được xếp hạng. Hãy tải lại trang sau ít phút.</p>
+                : items.length === 0 ? <p className="small muted">{worst ? 'Không có nguyên liệu nào cần tránh trong nhóm này.' : 'Không có nguyên liệu nào phù hợp trong nhóm này.'}</p>
+                  : <RankCards items={items} />}
+              {!overview && ranked[n]?.more && limit < 300 && <Link className="more-btn" href={view({ sl: limit + PAGE })} scroll={false}><Icon name="add_circle" /> Xem thêm</Link>}
+            </section>
+          )
+        })}
+        <p className="small muted">Điểm 0–100, 50 là trung tính: điểm gốc theo loại da, cộng khi giúp đúng mục tiêu, trừ khi dễ bít tắc, dễ kích ứng hoặc trùng chất cần tránh. Một công thức tốt cần đủ chức năng, nên hãy kiểm tra lại trong Phòng pha chế.</p>
       </section>
 
       {recipes && (
@@ -167,13 +152,42 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
         </section>
       )}
 
+      <section aria-labelledby="cong-cu-pro">
+        <h2 id="cong-cu-pro">Công cụ Pro ✦ cho làn da này</h2>
+        {isPremium ? (
+          <div className="skin-pro">
+            <div className="card skin-pro-map">
+              <h3><Icon name="download" /> Bản đồ nguyên liệu của bạn</h3>
+              <p className="small">Một bản in gọn: nguyên liệu nên dùng theo nhóm, liều, chất cần tránh, cặp hoạt chất không pha chung và công thức hợp nhất.</p>
+              <Link className="btn pill" href={mapHref}><Icon name="download" /> Xuất bản đồ (PDF)</Link>
+            </div>
+            <details className="card skin-pro-conflicts">
+              <summary><h3><Icon name="warning" /> Cảnh báo xung đột hoạt chất theo da bạn</h3></summary>
+              <ConflictList c={skinConflicts(p)} />
+            </details>
+          </div>
+        ) : (
+          <div className="card paywall">
+            <strong><Icon name="lock" /> Dành cho gói Pro ✦</strong>
+            <ul className="small">
+              <li>Xuất bản đồ nguyên liệu cá nhân hoá ra PDF: chất nên dùng, liều, chất cần tránh, công thức hợp nhất</li>
+              <li>Cảnh báo xung đột hoạt chất theo loại da: cặp không pha chung, chất nên loại, chất cần thận trọng</li>
+            </ul>
+            <p className="row wrap-row m-0">
+              <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link>
+              {!user && <Link className="btn secondary pill" href={`/login?next=${encodeURIComponent(`/skin-match${skin.size ? `?${skin}` : ''}`)}`}>Đã có gói Pro? Đăng nhập</Link>}
+            </p>
+          </div>
+        )}
+      </section>
+
       {saved && fb && (
         <section className="fb-insight" id="phan-hoi">
           <h2>Học từ phản hồi của bạn</h2>
           {fb.totals.good + fb.totals.bad === 0 ? (
             <p className="small">
               Chưa có công thức nào được ghi <strong>hợp</strong> hoặc <strong>không hợp</strong> cho hồ sơ “{saved.name}”{fb.totals.neutral > 0 && <> (có {fb.totals.neutral} ghi “bình thường”)</>}.
-              {' '}Khi dùng thử một công thức, mở trang công thức, ở mục hợp với hồ sơ da bấm Hợp hoặc Không hợp. Có vài phản hồi, trang này sẽ chỉ ra nguyên liệu nghi gây không hợp và trừ điểm chúng trong xếp hạng bên dưới.
+              {' '}Khi dùng thử một công thức, mở trang công thức, ở mục hợp với hồ sơ da bấm Hợp hoặc Không hợp. Có vài phản hồi, trang này sẽ chỉ ra nguyên liệu nghi gây không hợp và trừ điểm chúng trong xếp hạng.
             </p>
           ) : (
             <>
@@ -214,7 +228,7 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
               {isPremium && fbRows.length > 0 && <FeedbackChart rows={fbRows} />}
               {isPremium && <p className="small muted">
                 Ít phản hồi thì đây chỉ là tín hiệu, không phải kết luận: một công thức không hợp có thể do cách bảo quản, liều hay thời tiết.
-                Xếp hạng bên dưới đã tính phản hồi này: nghi ngờ rõ bị trừ 15 điểm và không xếp cao hơn mức Cân nhắc, nghi ngờ yếu trừ 5 điểm, có vẻ hợp cộng 3 điểm.
+                Xếp hạng ở trên đã tính phản hồi này: nghi ngờ rõ bị trừ 15 điểm và không xếp cao hơn mức Cân nhắc, nghi ngờ yếu trừ 5 điểm, có vẻ hợp cộng 3 điểm.
                 Muốn chắc hơn, hãy thử nguyên liệu nghi ngờ riêng lẻ trên vùng da nhỏ trong 48 giờ.
               </p>}
             </>
@@ -222,24 +236,7 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
         </section>
       )}
 
-      <section id="xep-hang" className="match-rank">
-        <h2>Xếp hạng nguyên liệu</h2>
-        <nav className="group-tabs small" aria-label="Nhóm nguyên liệu">
-          {RANK_GROUPS.map((g) => <Link key={g.code} href={view({ nhom: g.code })} scroll={false} aria-current={g.code === group.code ? 'true' : undefined}>{g.name}</Link>)}
-        </nav>
-        <nav className="row match-side small" aria-label="Chiều xếp hạng">
-          <Link className={`chip${worst ? '' : ' mint'}`} href={view({ xem: '' })} scroll={false} aria-current={worst ? undefined : 'true'}><Icon name="verified" /> Hợp nhất</Link>
-          <Link className={`chip${worst ? ' mint' : ''}`} href={view({ xem: 'tranh' })} scroll={false} aria-current={worst ? 'true' : undefined}><Icon name="flag" /> Nên tránh</Link>
-        </nav>
-        {ranked === null ? <p className="notice small">Chưa tải được xếp hạng. Hãy tải lại trang sau ít phút.</p>
-          : rows.length === 0 ? <p className="small muted">{worst ? 'Không có nguyên liệu nào cần tránh trong nhóm này.' : 'Không có nguyên liệu nào phù hợp trong nhóm này.'}</p>
-            : <MatchList key={`${group.code}${worst}`} rows={rows} labQuery={labQuery} />}
-        {ranked && ranked.length >= limit && limit < 300 && (
-          <Link className="more-btn" href={view({ sl: limit + PAGE })} scroll={false}><Icon name="add_circle" /> Xem thêm</Link>
-        )}
-        <p className="small muted">Điểm 0–100, 50 là trung tính: điểm gốc theo loại da, cộng khi giúp đúng vấn đề da, trừ khi dễ bít tắc, dễ kích ứng hoặc trùng chất cần tránh. Một công thức tốt cần đủ chức năng, nên hãy kiểm tra lại trong phòng pha chế.</p>
-      </section>
-      <NeedsChart needs={needs} who={who} />
+      <NeedsChart needs={traitNeeds(data, p)} who={who} />
       <p className="small muted mt-l">Phương pháp và nguồn: <Link href="/skin-research">Nghiên cứu hồ sơ da</Link>. Đây là gợi ý tham khảo cho người tự làm mỹ phẩm, không phải chẩn đoán; da đang tổn thương hoặc bệnh da cần gặp bác sĩ da liễu.</p>
     </article>
   )

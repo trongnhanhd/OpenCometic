@@ -13,7 +13,28 @@ create function pg_temp.act(p_user text) returns void language sql as $$
 
 -- Dữ liệu suy ra -----------------------------------------------------------
 select tests.eq((select comedogenic_rating::int from public.ingredients where id = 'ing_coconut'), 4, 'dầu dừa bít tắc 4/5');
-select tests.eq((select comedogenic_rating is null from public.ingredients where id = 'ing_niacinamide'), true, 'chưa có số liệu thì để trống, không ghi 0');
+select tests.eq((select comedogenic_rating::int from public.ingredients where inci_name = 'Glycerin'), 0, 'glycerin: đo được 0/5');
+select tests.eq((select comedogenic_rating::int from public.ingredients where inci_name = 'Oleyl Alcohol'), 4, 'oleyl alcohol: sửa theo hai phép đo');
+select tests.ok((select count(*) >= 190 from public.ingredient_skin_traits where comedogenic is not null), 'gần 200 nguyên liệu có chỉ số bít tắc');
+select tests.eq((select count(*)::int from public.ingredient_skin_traits where comedogenic is not null and comedogenic_note is null), 0, 'số nào cũng ghi nguồn');
+
+-- Ước tính theo nhóm hoá học
+select tests.eq((select count(*)::int from public.comedogenic_classes c full join (
+    select public.comedogenic_class(i.inci_name, i.functions, i.phase_hint) as code, count(*)::int as n, min(t.comedogenic) as low, max(t.comedogenic) as high,
+           floor(percentile_cont(0.5) within group (order by t.comedogenic) + 0.5)::int as grade
+      from public.ingredients i join public.ingredient_skin_traits t on t.ingredient_id = i.id
+     where t.comedogenic is not null and t.comedogenic_note not like 'Theo bảng%' group by 1
+    having count(*) >= 3 or (count(*) = 2 and max(t.comedogenic) - min(t.comedogenic) <= 1)) m using (code)
+  where code is not null and (c.grade, c.low, c.high, c.measured) is distinct from (m.grade, m.low, m.high, m.n)), 0, 'bảng nhóm khớp trung vị và khoảng của các chất đã đo');
+select tests.eq((select count(*)::int from public.ingredients i join public.ingredient_skin_traits t on t.ingredient_id = i.id
+  where t.comedogenic is not null and (i.comedogenic_rating is distinct from t.comedogenic or i.comedogenic_basis = 'estimate')), 0, 'có số đo thì không dùng ước tính');
+select tests.eq((select comedogenic_rating || comedogenic_basis from public.ingredients where id = 'ing_niacinamide'), '0estimate', 'niacinamide: ước tính 0/5');
+select tests.eq((select comedogenic_rating is null and comedogenic_basis is null from public.ingredients where id = 'ing_lavender_oil'), true, 'tinh dầu không có nhóm đã đo thì để trống');
+select tests.ok((select count(*) filter (where comedogenic_rating is not null) >= 0.65 * count(*) from public.ingredients), 'phần lớn thư viện có số liệu');
+select tests.eq((select reason_vi like 'Ước tính %' and comedogenic_basis = 'estimate' from public.rank_ingredients_for_skin('oily', null, null, null, 1, 0, null, '{ing_niacinamide}')), true, 'lý do ghi rõ là ước tính');
+update public.ingredients set phase_hint = 'oil', functions = '{emollient}', inci_name = 'Thu Nghiem Seed Oil' where id = 'ing_niacinamide';
+select tests.eq((select comedogenic_rating || comedogenic_note from public.ingredients where id = 'ing_niacinamide'), '2Theo nhóm dầu, bơ và mỡ tự nhiên: 23 chất đã đo, từ 0 đến 4/5', 'đổi tên và pha thì ước tính lại');
+update public.ingredients set phase_hint = 'water', functions = '{active}', inci_name = 'Niacinamide' where id = 'ing_niacinamide';
 select tests.eq((select irritation_risk::int from public.ingredients where id = 'ing_glycerin'), 0, 'glycerin không kích ứng');
 select tests.eq((select irritation_risk is null and skin_type_scores is null from public.ingredients where id = 'ing_xanthan'), true, 'chưa ghi nhận đặc tính nào thì để trống');
 select tests.eq((select irritation_risk::int from public.ingredients where id = 'ing_retinol'), 5, 'retinol kích ứng 5/5');
@@ -26,7 +47,7 @@ select tests.throws($$update public.ingredients set skin_type_scores = '{"oily":
 select tests.throws($$update public.ingredients set skin_benefits = array['chua_benh'] where id = 'ing_glycerin'$$, 'skin_benefits_check', 'không nhận công dụng lạ');
 update public.ingredient_skin_traits set comedogenic = 5 where ingredient_id = 'ing_jojoba';
 select tests.eq((select comedogenic_rating::int from public.ingredients where id = 'ing_jojoba'), 5, 'đổi dữ liệu gốc thì cột tự cập nhật');
-update public.ingredient_skin_traits set comedogenic = 2 where ingredient_id = 'ing_jojoba';
+update public.ingredient_skin_traits set comedogenic = 0 where ingredient_id = 'ing_jojoba';
 
 -- Xếp hạng nguyên liệu -----------------------------------------------------
 create function pg_temp.r(p_id text, p_skin text, p_concerns text[] default null, p_avoid text[] default null)
@@ -36,7 +57,7 @@ returns table (score integer, flagged boolean, by_tags text, reason text) langua
 select tests.eq((select bool_and(match_score between 0 and 100) from public.rank_ingredients_for_skin('oily', '{acne}', null, null, 500)), true, 'điểm từ 0 đến 100');
 select tests.eq((select bool_and(ok) from (select match_score <= lag(match_score, 1, 100) over (order by o) as ok
   from public.rank_ingredients_for_skin('oily', '{acne}', null, null, 500) with ordinality
-       as g(a, b, c, d, e, f, h, match_score, i, j, k, l, o)) x), true, 'điểm giảm dần');
+       as g(a, b, c, d, e, f, h, match_score, i, j, k, l, m, o)) x), true, 'điểm giảm dần');
 select tests.eq((select score from pg_temp.r('ing_niacinamide', 'oily', '{oiliness}')) - (select score from pg_temp.r('ing_niacinamide', 'oily')), 10, 'đúng vấn đề da được cộng 10');
 select tests.eq((select score from pg_temp.r('ing_niacinamide', 'oily', '{oil_control}')), (select score from pg_temp.r('ing_niacinamide', 'oily', '{oiliness}')), 'nhận cả mã công dụng');
 select tests.eq((select score from pg_temp.r('ing_ipm', 'dry')) - (select score from pg_temp.r('ing_ipm', 'dry', '{acne}')), 45, 'có mụn: trừ nặng chất bít tắc 5/5');
@@ -66,6 +87,12 @@ select tests.eq((select array_agg(match_score order by o) from unnest(array['low
 select tests.eq((select bool_and(match_score <= 10) from public.rank_ingredients_for_skin('oily', '{acne}', '{hương liệu}', null, 20, 0, null, null, true)), true, 'xem từ dưới lên ra chất nên tránh');
 select tests.eq((select is_flagged from public.rank_ingredients_for_skin('oily', null, '{tinh dầu, "không có chất này"}', null, 1, 0, null, '{ing_lavender_oil}')), true, 'có chất tự ghi vẫn khớp theo mã');
 select tests.throws($$select * from public.rank_ingredients_for_skin('oily', p_sensitivity => 'rất nhạy')$$, 'Độ nhạy cảm phải là', 'độ nhạy sai');
+
+-- Nguồn gốc động vật
+select tests.eq((select array_to_string(flagged_by, ',') from public.rank_ingredients_for_skin('dry', null, '{animal}', null, 1, 0, null, '{ing_beeswax}')), 'nguồn gốc động vật', 'sáp ong bị gắn cờ');
+select tests.eq((select is_flagged from public.rank_ingredients_for_skin('dry', null, '{Nguồn gốc động vật}', null, 1, 0, null, '{ing_shea}')), false, 'bơ hạt mỡ thì không');
+select tests.eq((select count(*)::int from public.recommend_recipes_for_skin('dry', null, '{animal}', 24) g join public.recipe_items ri on ri.recipe_id = g.recipe_id
+  join public.ingredients i on i.id = ri.ingredient_id where not i.is_vegan), 0, 'công thức gợi ý không có chất gốc động vật');
 
 -- Hồ sơ da và RLS ----------------------------------------------------------
 insert into auth.users (id, email, raw_user_meta_data) values

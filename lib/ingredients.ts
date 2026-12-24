@@ -72,6 +72,11 @@ export type LibraryIngredient = {
   source_ids: string[]
 }
 
+/** Chỉ số bít tắc kèm nguồn: 'measured' đo được, 'reference' theo bảng tham khảo, 'estimate' ước tính theo nhóm hoá học */
+export type Comedo = { comedogenic_rating: number | null; comedogenic_basis: string | null; comedogenic_note?: string | null }
+export const comedoText = (rating: number | null, basis: string | null, empty = 'chưa có số liệu') =>
+  rating == null ? empty : basis === 'estimate' ? `~${rating}/5 (ước tính)` : `${rating}/5`
+
 export type ReviewStats = {
   ingredient_id: string
   review_count: number

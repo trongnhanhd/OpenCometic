@@ -1,10 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
-import Icon, { type IconName } from '@/components/Icon'
 import { Chart, Swatch } from '@/components/lab/charts'
-import type { TraitNeed, Tier } from '@/lib/ingredient-match'
+import type { TraitNeed } from '@/lib/ingredient-match'
 import { SIGNAL, signalText, type IngSignal } from '@/lib/feedback-insight'
 
 const signed = (x: number) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toLocaleString('vi-VN', { maximumFractionDigits: 1 })
@@ -86,64 +84,5 @@ export function FeedbackChart({ rows }: { rows: IngSignal[] }) {
         </div>
       )}
     </Chart>
-  )
-}
-
-const TIER_ICON: Record<string, IconName> = { top: 'verified', good: 'check_circle', maybe: 'help', avoid: 'close' }
-
-export type MatchRow = {
-  id: string; name: string; inci: string; score: number; tier: Tier; tierLabel: string; flagged: boolean
-  usePct: number; range: string; reason: string; pros: string[]; cons: string[]; note?: string
-}
-
-/** Danh sách nguyên liệu đã xếp hạng: điểm dạng thanh, cờ đỏ, lý do; chọn để mở trong phòng pha chế */
-export function MatchList({ rows, labQuery }: { rows: MatchRow[]; labQuery: string }) {
-  const [picked, setPicked] = useState<Set<string>>(new Set())
-  const toggle = (id: string) => setPicked((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n })
-  const list = rows.filter((r) => picked.has(r.id))
-  const used = list.reduce((s, r) => s + r.usePct, 0)
-  const f = [`aqua:${Math.max(0, Math.round((100 - used) * 100) / 100)}`, ...list.map((r) => `${r.id.replace(/^ing_/, '')}:${r.usePct}`)].join(',')
-  const href = `/lab?f=${encodeURIComponent(f)}&pt=leave_on${labQuery}`
-  const trayHref = `/ingredients?tray=${encodeURIComponent(list.slice(0, 20).map((r) => r.id.replace(/^ing_/, '')).join(','))}#khay`
-  return (
-    <>
-      {rows.some((r) => r.tier !== 'avoid') && (
-        <div className="row match-bar">
-          <span className="small muted">Đã chọn <strong className="mono">{list.length}</strong></span>
-          <Link className={`mini-act big${list.length ? '' : ' disabled'}`} aria-disabled={!list.length} href={list.length ? href : '#'}
-            title="Mở nguyên liệu đã chọn trong phòng pha chế" aria-label="Mở nguyên liệu đã chọn trong phòng pha chế"><Icon name="science" /></Link>
-          <Link className={`mini-act big${list.length ? '' : ' disabled'}`} aria-disabled={!list.length} href={list.length ? trayHref : '#'}
-            title="Cho nguyên liệu đã chọn vào khay" aria-label="Cho nguyên liệu đã chọn vào khay"><Icon name="inventory_2" /></Link>
-        </div>
-      )}
-      <ul className="match-list card">
-        {rows.map((r) => (
-          <li key={r.id} className={`mtier-${r.tier}${r.flagged ? ' flagged' : ''}`}>
-            <input type="checkbox" checked={picked.has(r.id)} onChange={() => toggle(r.id)} aria-label={`Chọn ${r.name}`} disabled={r.tier === 'avoid'} />
-            <div className="match-main">
-              <div className="row match-head">
-                <Link href={`/ingredients/${r.id}`} className="match-name">{r.name}</Link>
-                {r.flagged
-                  ? <span className="match-flag"><Icon name="flag" /> Cần tránh</span>
-                  : <span className={`match-tier mtier-${r.tier}`}><Icon name={TIER_ICON[r.tier]} /> {r.tierLabel}</span>}
-              </div>
-              <div className="small">{r.reason}</div>
-              {(r.pros.length > 0 || r.cons.length > 0 || r.note) && (
-                <div className="tiny match-why">
-                  {r.pros.length > 0 && <span className="pro">+ {r.pros.join(', ')}</span>}
-                  {r.cons.length > 0 && <span className="con">− {r.cons.join(', ')}</span>}
-                  {r.note && <span className="muted">{r.note}</span>}
-                </div>
-              )}
-              <div className="tiny muted">{r.inci} · thường dùng {r.range}</div>
-            </div>
-            <div className="match-score" role="img" aria-label={`Điểm hợp da ${r.score}/100`}>
-              <span className="match-track"><span className="match-fill" style={{ width: `${r.score}%` }} /></span>
-              <span className="mono small">{r.score}</span>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </>
   )
 }

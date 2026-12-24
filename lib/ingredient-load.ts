@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { unstable_cache } from 'next/cache'
 import { cache } from 'react'
-import type { LibraryIngredient } from './ingredients'
+import type { Comedo, LibraryIngredient } from './ingredients'
 import { readAll } from './read-all'
 import type { Warning } from './recipes'
 import type { Province } from './sharing'
@@ -24,19 +24,19 @@ export type IngredientLimit = {
   source: { title: string; url: string | null } | null
 }
 export type IngredientCore = {
-  ing: LibraryIngredient
+  ing: LibraryIngredient & Comedo
   limits: IngredientLimit[]
-  traits: { traits: string[]; comedogenic: number | null } | null
+  traits: { traits: string[] } | null
   usedIn: { slug: string; title_vi: string; visibility: string }[]
   warnings: Warning[]
   sources: { id: string; title: string; url: string | null }[]
 }
 
-const CORE_SELECT = `id, name_vi, name_en, inci_name, is_blend, inci_components, functions, phase_hint, typical_use_min, typical_use_max, allergens, notes, origin, is_vegan, status, source_ids,
+const CORE_SELECT = `id, name_vi, name_en, inci_name, is_blend, inci_components, functions, phase_hint, typical_use_min, typical_use_max, allergens, notes, origin, is_vegan, status, source_ids, comedogenic_rating, comedogenic_basis, comedogenic_note,
   regulatory_limits(id, jurisdiction, ref, product_type, max_pct, basis, conditions, note, source:sources(title, url)),
   recipe_items(recipe:recipes(slug, title_vi, status, visibility))`
 
-type CoreRow = LibraryIngredient & {
+type CoreRow = LibraryIngredient & Comedo & {
   regulatory_limits: IngredientLimit[]
   recipe_items: { recipe: { slug: string; title_vi: string; status: string; visibility: string } | null }[]
 }
@@ -44,7 +44,7 @@ type CoreRow = LibraryIngredient & {
 async function readCore(db: SupabaseClient, id: string): Promise<IngredientCore | null> {
   const [row, traits, warn] = await Promise.all([
     db.from('ingredients').select(CORE_SELECT).eq('id', id).limit(200, { referencedTable: 'recipe_items' }).maybeSingle(),
-    db.from('ingredient_skin_traits').select('traits, comedogenic').eq('ingredient_id', id).maybeSingle(),
+    db.from('ingredient_skin_traits').select('traits').eq('ingredient_id', id).maybeSingle(),
     db.from('safety_warnings').select('id, scope, target_id, severity, category, text_vi, status, created_by, created_by_name, created_at, review_note').eq('scope', 'ingredient').eq('target_id', id),
   ])
   // Lỗi thì báo, không lưu đệm trang thiếu cảnh báo hay giới hạn

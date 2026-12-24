@@ -48,7 +48,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     key: 'skin', label: 'Theo làn da',
     items: [
       { key: 'skin_profile', href: '/my/skin', label: 'Hồ sơ da của tôi', desc: 'Loại da, độ nhạy, vấn đề da, dị ứng; gợi ý công thức hợp', access: 'member', free: '1 hồ sơ', premium: '10 hồ sơ (theo mùa, cho người thân)' },
-      { key: 'skin_match', href: '/skin-match', label: 'Nguyên liệu hợp làn da', desc: 'Xếp hạng nguyên liệu theo hồ sơ, học từ phản hồi hợp / không hợp của bạn', access: 'open', free: 'Xếp hạng theo hồ sơ', premium: 'Thêm học từ phản hồi da' },
+      { key: 'skin_match', href: '/skin-match', label: 'Nguyên liệu hợp làn da', desc: 'Xếp hạng nguyên liệu theo hồ sơ, học từ phản hồi hợp / không hợp của bạn', access: 'open', free: 'Xếp hạng theo hồ sơ', premium: 'Thêm học từ phản hồi da, bản đồ nguyên liệu PDF và cảnh báo xung đột hoạt chất' },
       { key: 'lab', href: '/lab', label: 'Phòng pha chế', desc: 'Thử tỷ lệ, xem điểm hợp da, cảm giác trên da, liều hoạt chất, pH', access: 'open' },
       { key: 'skin_research', href: '/skin-research', label: 'Nghiên cứu về da', desc: 'Phương pháp chấm điểm và nguồn tham khảo', access: 'open' },
     ],

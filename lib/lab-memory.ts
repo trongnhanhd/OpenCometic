@@ -17,6 +17,15 @@ export function rememberLab(m: Omit<LabMemory, 'at'>) {
   } catch { /* chế độ riêng tư hoặc hết chỗ */ }
 }
 
+/** Ghi lại nguyên văn (null là xoá) và báo cho các phần khác của cùng trang; sự kiện storage của trình duyệt chỉ báo cho thẻ khác */
+export function writeLab(raw: string | null) {
+  try {
+    if (raw === null) localStorage.removeItem(KEY)
+    else localStorage.setItem(KEY, raw)
+  } catch { return }
+  window.dispatchEvent(new Event('storage'))
+}
+
 /** Chuỗi thô, dùng với useSyncExternalStore nên phải ổn định khi dữ liệu không đổi */
 export function rawLab(): string | null {
   try {

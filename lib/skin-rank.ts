@@ -8,7 +8,7 @@ import type { ProfileInput } from './skin-research'
 
 export type RankRow = {
   ingredient_id: string; name_vi: string; inci_name: string; functions: string[]
-  comedogenic_rating: number | null; irritation_risk: number | null; skin_benefits: string[]
+  comedogenic_rating: number | null; comedogenic_basis: string | null; irritation_risk: number | null; skin_benefits: string[]
   match_score: number; is_flagged: boolean; flagged_by: string[]; matched_benefits: string[]; reason_vi: string
 }
 export type SkinRecipe = {
@@ -18,15 +18,17 @@ export type SkinRecipe = {
 
 /** Nhóm nguyên liệu trên trang xếp hạng; `filter` là tham số p_category_filter */
 export const RANK_GROUPS = [
-  { code: 'tat-ca', name: 'Tất cả', filter: null },
-  { code: 'duong-am', name: 'Dưỡng ẩm', filter: 'humectant' },
-  { code: 'dau-nen', name: 'Dầu nền', filter: 'oil' },
+  { code: 'tat-ca', name: 'Tổng hợp', filter: null },
+  { code: 'duong-am', name: 'Chất giữ ẩm', filter: 'humectant' },
+  { code: 'dau-nen', name: 'Dầu nền, bơ dưỡng', filter: 'oil' },
   { code: 'hoat-chat', name: 'Hoạt chất', filter: 'active' },
   { code: 'chiet-xuat', name: 'Chiết xuất', filter: 'botanical_extract' },
   { code: 'lam-sach', name: 'Làm sạch', filter: 'surfactant' },
   { code: 'nhu-hoa', name: 'Nhũ hoá', filter: 'emulsifier' },
   { code: 'bao-quan', name: 'Bảo quản', filter: 'preservative' },
 ] as const
+/** Ba nhóm hiện cùng lúc ở tab Tổng hợp */
+export const MAIN_GROUPS = ['hoat-chat', 'duong-am', 'dau-nen']
 
 /** Mã chất cần tránh của hồ sơ, gồm cả ba ưu tiên cũ (không hương liệu, không tinh dầu, không dầu hạt) */
 export const avoidCodes = (p?: { avoid_ingredients?: string[] | null; preferences?: string[] | null } | null): string[] =>
@@ -38,7 +40,7 @@ export function rankArgs(p: ProfileInput) {
   return {
     p_skin_type: p.skin_type,
     p_concerns: p.concerns,
-    p_avoid_tags: [...new Set([...avoidCodes(p), ...(p.pregnant_or_nursing ? ['retinoid'] : []), ...typed])].slice(0, 30),
+    p_avoid_tags: [...new Set([...avoidCodes(p), ...(p.pregnant_or_nursing ? ['retinoid'] : []), ...(p.preferences.includes('vegan') ? ['animal'] : []), ...typed])].slice(0, 30),
     p_sensitivity: p.sensitivity,
   }
 }
