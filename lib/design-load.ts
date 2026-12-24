@@ -32,11 +32,12 @@ async function readRules(): Promise<{ limits: LegalLimit[]; areas: LegalArea[]; 
     covers: Object.fromEntries((cov.data ?? []).map((c) => [c.ingredient_id as string, c.covers as Germ[]])),
   }
 }
-const cachedRules = unstable_cache(readRules, ['design-rules-3'], { revalidate: 300, tags: ['ingredients'] })
+/** Giới hạn pháp lý, khu vực và phổ của chất bảo quản; giống nhau với mọi người xem */
+export const loadRules = unstable_cache(readRules, ['design-rules-3'], { revalidate: 300, tags: ['ingredients'] })
 
 export async function loadDesignData(): Promise<DesignData | null> {
   try {
-    const [lab, rules] = await Promise.all([loadLabData(), cachedRules()])
+    const [lab, rules] = await Promise.all([loadLabData(), loadRules()])
     if (!lab.ingredients.length) return null
     const uses = new Map(Object.entries(rules.uses))
     for (const t of FORMULA_TEMPLATES) {
