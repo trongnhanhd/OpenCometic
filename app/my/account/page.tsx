@@ -19,13 +19,14 @@ export default async function AccountPage() {
   const { supabase, user, profile, premiumUntil, isAdmin } = await getViewer()
   if (!user) redirect('/login?next=/my/account')
 
-  const [{ data: myRecipes }, { data: openRequests }, { count: otherAdmins }, { count: owed }] = await Promise.all([
+  const [{ data: myRecipes }, { data: openRequests }, { count: otherAdmins }, { count: owed }, { count: disputes }] = await Promise.all([
     supabase.from('recipes').select('status').eq('author_id', user.id),
     supabase.from('custom_requests').select('id').eq('member_id', user.id).in('status', ['paid', 'in_progress']),
     isAdmin
       ? supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'admin').neq('id', user.id)
       : Promise.resolve({ count: 1 }),
     supabase.from('shop_commissions').select('id', { count: 'exact', head: true }).eq('owner_id', user.id).eq('status', 'pending').not('member_id', 'is', null),
+    supabase.from('kit_disputes').select('id, order:kit_requests!inner(kit:recipe_kits!inner(seller_id))', { count: 'exact', head: true }).eq('order.kit.seller_id', user.id).eq('status', 'open'),
   ])
   const recipes = (myRecipes ?? []) as { status: string }[]
   const kept = recipes.filter((r) => r.status === 'published' || r.status === 'archived').length
@@ -33,6 +34,7 @@ export default async function AccountPage() {
   const blockers: string[] = []
   if ((openRequests ?? []).length > 0) blockers.push(`Bạn còn ${(openRequests ?? []).length} yêu cầu công thức độc quyền đã thanh toán hoặc đang làm. Hãy chờ nhận công thức hoặc liên hệ ban quản trị.`)
   if (owed) blockers.push('Bạn còn hoa hồng chưa trả cho người tiếp thị. Hãy trả hoặc huỷ có lý do ở trang Cửa hàng của tôi.')
+  if (disputes) blockers.push('Bạn còn khiếu nại đơn bộ kit chưa giải quyết. Hãy trả lời người mua ở trang Đơn bán.')
   if (isAdmin && !otherAdmins) blockers.push('Bạn là quản trị viên cuối cùng. Hãy chỉ định một quản trị viên khác trước.')
 
   const providers = Array.from(new Set((user.identities ?? []).map((i) => i.provider)))

@@ -1,3 +1,4 @@
+import { DISPUTE_SELECT, type Dispute } from '@/lib/disputes'
 import { formatVnd } from '@/lib/labels'
 
 /** Bộ kit nguyên liệu bán kèm công thức: chỉ thành viên gói Pro đăng bán được. */
@@ -62,9 +63,10 @@ export type KitRequest = {
   affiliate_id: number | null
   commission_pct: number
   buyer?: { display_name: string } | null
+  dispute?: Dispute | null
 }
 export const KIT_REQUEST_SELECT =
-  'id, kit_id, user_id, quantity, message, contact, status, seller_reply, recipient, phone, province, address, payment, unit_price_vnd, ship_fee_vnd, tracking_code, shipped_at, received_at, created_at, discount_vnd, discount_label, affiliate_id, commission_pct, buyer:profiles!kit_requests_user_id_fkey(display_name)'
+  `id, kit_id, user_id, quantity, message, contact, status, seller_reply, recipient, phone, province, address, payment, unit_price_vnd, ship_fee_vnd, tracking_code, shipped_at, received_at, created_at, discount_vnd, discount_label, affiliate_id, commission_pct, buyer:profiles!kit_requests_user_id_fkey(display_name), dispute:kit_disputes(${DISPUTE_SELECT})`
 
 /** Tổng tiền một đơn: giá chốt × số bộ − giảm giá + phí gửi (null khi phí gửi thoả thuận sau) */
 export function orderTotal(o: { quantity: number; unit_price_vnd: number | null; ship_fee_vnd: number | null; discount_vnd?: number }, fallbackPrice = 0) {

@@ -37,8 +37,9 @@ export default async function MyOrdersPage({ searchParams }: { searchParams: Pro
   const provName = new Map(provinces.map((p) => [p.code, p.name_vi]))
   const fb = new Map(((fbData ?? []) as unknown as Feedback[]).map((f) => [`${f.ref_id}:${f.to_user}`, f]))
   const trust = await loadTrust(supabase, orders.map((o) => (selling ? o.user_id : o.kit!.seller_id)))
-  const active = orders.filter((o) => ['pending', 'accepted', 'shipped'].includes(o.status))
-  const done = orders.filter((o) => !['pending', 'accepted', 'shipped'].includes(o.status))
+  const isActive = (o: Order) => o.dispute?.status === 'open' || ['pending', 'accepted', 'shipped'].includes(o.status)
+  const active = orders.filter(isActive)
+  const done = orders.filter((o) => !isActive(o))
   const highlight = Number(sp.don)
 
   const list = (xs: Order[]) => (

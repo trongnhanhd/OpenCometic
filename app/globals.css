@@ -3066,3 +3066,11 @@ form.editor label.water-check { margin: 0 0 1rem; }
   .report-table td:nth-child(n) { text-align: left; }
   .report-table td[data-label]::before { content: attr(data-label); display: block; font-family: var(--font-body); font-size: 0.78rem; color: var(--muted); }
 }
+
+/* Khiếu nại đơn bộ kit */
+.dispute-box { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; margin-top: 0.6rem; }
+.dispute-box input[type="file"] { max-width: 100%; min-width: 0; }
+.dispute-box .promo-form > * { min-width: 0; }
+.dispute-box:has(> p) { padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); }
+.dispute-photos { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.dispute-photos img { width: 96px; height: 96px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--line); }
