@@ -111,6 +111,12 @@ export default async function AdminPage() {
             <Icon name="workspace_premium" />
             <span><strong>Quản trị gói</strong><span className="small muted">{planHint}</span></span>
           </Link>
+          {isAdmin && (
+            <Link className="shortcut" href="/admin/link-mua">
+              <Icon name="shopping_cart" />
+              <span><strong>Link mua Shopee, Lazada</strong><span className="small muted">Nhập link tiếp thị, xem lượt bấm</span></span>
+            </Link>
+          )}
           {areas.map((a) => (
             <Link key={a.href} className="shortcut" href={a.href}>
               <Icon name={a.icon} />

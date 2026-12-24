@@ -5,6 +5,7 @@ import { decodeRows, type ProductType } from '@/lib/lab'
 import { loadLabData } from '@/lib/lab-load'
 import { grams } from '@/lib/basket'
 import { productForm } from '@/lib/design'
+import { loadBuyLinks } from '@/lib/buy-links-load'
 import { loadOffers } from '@/lib/design-load'
 import { CATEGORY } from '@/lib/labels'
 import { ACTIVES } from '@/lib/skin-research'
@@ -27,13 +28,14 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
   // Mở từ một công thức thì cần tỷ lệ thật, khách không đọc được
   if (sp.recipe && !user) redirect(`/login?next=${encodeURIComponent(`/lab?recipe=${encodeURIComponent(sp.recipe)}`)}`)
 
-  const [data, profiles, recipe, prices] = await Promise.all([
+  const [data, profiles, recipe, prices, buyLinks] = await Promise.all([
     loadLabData(),
     user ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }) : null,
     sp.recipe
       ? supabase.from('recipes').select('author_id, title_vi, category, product_type, ph_min, ph_max, recipe_items(ingredient_id, percentage)').eq('slug', sp.recipe).maybeSingle()
       : null,
     user ? loadOffers(supabase) : { offers: [], owned: [] },
+    loadBuyLinks('ingredient'),
   ])
 
   const known = new Set(data.ingredients.map((i) => i.id))
@@ -95,6 +97,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
         initialBatchG={grams(sp.g, 100)}
         initialOffers={prices.offers}
         owned={prices.owned}
+        buyLinks={buyLinks}
         loggedIn={!!user}
         pro={isPremium}
       />

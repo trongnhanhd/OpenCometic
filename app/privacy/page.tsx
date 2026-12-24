@@ -23,6 +23,8 @@ export default function Privacy() {
             thông tin ngân hàng bị xoá khi bạn xoá tài khoản, số tiền đã trả được giữ để đối chiếu sổ sách. Người giới thiệu không thấy ai đã dùng mã của họ.</li>
           <li>Nếu bạn tạo trang riêng: tên địa chỉ, câu giới thiệu, link mạng xã hội và (nếu bạn bật) mã giới thiệu, cửa hàng bạn tiếp thị là thông tin công khai.
             Chúng tôi đếm số lượt mở theo ngày và theo kênh, không lưu ai đã mở.</li>
+          <li>Nếu bạn bấm nút mua sang Shopee, Lazada: chúng tôi đếm số lượt bấm theo ngày và theo món, không lưu ai đã bấm.
+            Khi sang tới nơi, sàn dùng cookie theo chính sách của họ để ghi nhận đơn.</li>
           <li>Nếu bạn khiếu nại đơn bộ kit hoặc trả lời khiếu nại: nội dung và ảnh bạn gửi. Chỉ người mua, người bán và ban quản trị xem được.</li>
           <li>Nếu bạn làm tiếp thị cho cửa hàng: mã liên kết, số lượt mở, hoa hồng và thông tin nhận tiền bạn nhập. Cửa hàng đó thấy tên hiển thị và thông tin nhận tiền của bạn.
             Khi bạn mở liên kết của một người tiếp thị, trình duyệt lưu mã của họ trong cookie 30 ngày để tính hoa hồng nếu bạn đặt mua; người tiếp thị chỉ thấy số đơn, không thấy ai đã mua. Mở bộ kit từ trang riêng @ten của người bán thì trình duyệt cũng lưu một cookie 30 ngày để bạn xem được bộ kit khi chưa đăng nhập và để người bán biết đơn tới từ kênh nào.</li>

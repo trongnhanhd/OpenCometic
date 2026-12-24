@@ -19,7 +19,9 @@ export default function robots(): MetadataRoute.Robots {
           // Khay công thức nằm trong đường dẫn nên có vô số tổ hợp; nội dung đã có ở trang không có khay
           '/*?tray=', '/*&tray=',
           // Cùng một công cụ mở với hàng nghìn bộ tham số khác nhau
-          '/ingredients/compare?', '/lab?'],
+          '/ingredients/compare?', '/lab?',
+          // Nút mua: đếm lượt bấm rồi chuyển sang Shopee, Lazada
+          '/mua?'],
         crawlDelay: 2,
       },
       { userAgent: NO_SCRAPE, disallow: '/' },

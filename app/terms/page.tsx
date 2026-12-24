@@ -84,6 +84,15 @@ export default function TermsPage() {
           <li>Người tiếp thị phải nói rõ mình được hưởng hoa hồng, không giả danh cửa hàng, không gửi tin rác và không cam kết mỹ phẩm chữa bệnh.</li>
         </ul>
 
+        <h3 id="nut-mua">Nút mua Shopee, Lazada</h3>
+        <ul>
+          <li>
+            Nút mua dẫn sang gian hàng do quản trị viên chọn. Đây là liên kết tiếp thị: OpenCosmetic có thể nhận hoa hồng khi bạn mua, giá bạn trả không đổi.
+            Hoa hồng không ảnh hưởng kết quả phân tích, điểm hợp da hay cảnh báo.
+          </li>
+          <li>Đơn hàng, giao hàng và đổi trả là giữa bạn với nhà bán trên sàn. Hãy tự kiểm tra tên INCI, giấy phân tích (COA) và hạn dùng trước khi mua.</li>
+        </ul>
+
         <h3 id="khieu-nai">Khiếu nại đơn bộ kit</h3>
         <ul>
           <li>Người mua khiếu nại được trong 14 ngày từ khi nhận hàng, khi hàng đang giao, hoặc khi đã chuyển khoản mà người bán chưa gửi. Người bán trả lời hoặc đồng ý hoàn tiền.</li>
