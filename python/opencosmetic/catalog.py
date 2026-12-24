@@ -284,12 +284,13 @@ class CatalogStore:
         self._last: Catalog | None = None
         self._retry_at = 0.0
         self._background = background
-        self._bucket = -1
+        #: Khoảng ttl của bản đang giữ; None thì lần gọi sau phải đọc ngay, kể cả khi background
+        self._bucket: int | None = None
         self._refreshing = threading.Lock()
 
     def get(self) -> Catalog:
         last = self._last
-        if self._background and last is not None and self._bucket >= 0:
+        if self._background and last is not None and self._bucket is not None:
             now = time.monotonic()
             if self._bucket != int(now // self._ttl) and now >= self._retry_at and self._refreshing.acquire(blocking=False):
                 threading.Thread(target=self._refresh, name="opencosmetic-catalog", daemon=True).start()
@@ -323,7 +324,7 @@ class CatalogStore:
         """Bỏ cache, dùng sau khi sửa nguyên liệu, quy định hoặc link mua."""
         with self._lock:
             self._load.cache_clear()
-            self._bucket = -1
+            self._bucket = None
             self._retry_at = 0.0
             if self._redis is not None:
                 self._redis.delete(self._redis_key)
