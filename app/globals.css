@@ -3051,3 +3051,9 @@ form.editor label.water-check { margin: 0 0 1rem; }
 .panel.stack > h2 { margin: 0; }
 .panel.stack, .panel > .stack { grid-template-columns: minmax(0, 1fr); }
 .panel .field-grid .field input { width: 100%; min-width: 0; }
+
+/* Trang riêng: địa chỉ cho từng kênh */
+.page-url { font-size: 1.35rem; margin: 0; letter-spacing: 0; }
+.link-rows { list-style: none; margin: 0; padding: 0; }
+.link-rows li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.45rem 0; border-top: 1px solid var(--line); }
+.link-rows li > span { display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }

@@ -51,6 +51,8 @@ export default async function AffiliatePage() {
       </header>
       <Flash />
 
+      <p className="small">Muốn gom mọi liên kết vào một địa chỉ? <Link href="/my/trang-rieng">Tạo trang riêng</Link>.</p>
+
       {mine.length > 0 && (
         <>
           <dl className="hero-stats mb-l">

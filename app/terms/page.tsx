@@ -71,6 +71,7 @@ export default function TermsPage() {
             Hoa hồng là khoản cửa hàng nợ người tiếp thị; hai bên tự chuyển tiền và tự kê khai thuế. OpenCosmetic chỉ ghi sổ, không giữ tiền và không trả thay.
             Cửa hàng chỉ huỷ khoản hoa hồng khi khách trả hàng hoặc không nhận hàng. Gói hết hạn không xoá khoản đã ghi.
           </li>
+          <li>Tên trang riêng @ten không được giả danh người, cửa hàng hay thương hiệu khác. Trang vi phạm bị ẩn; hết gói thì trang tạm ngừng.</li>
           <li>Người tiếp thị phải nói rõ mình được hưởng hoa hồng, không giả danh cửa hàng, không gửi tin rác và không cam kết mỹ phẩm chữa bệnh.</li>
         </ul>
 

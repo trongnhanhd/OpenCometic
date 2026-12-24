@@ -212,6 +212,7 @@ export default async function MyRecipes() {
         { href: '/my/account', icon: 'manage_accounts', title: 'Tài khoản và bảo mật', hint: 'Email đăng nhập, tải dữ liệu, xoá tài khoản' },
         { href: '/notifications', icon: 'notifications', title: 'Thông báo', hint: 'Phản hồi, kết quả duyệt, nhắc việc' },
         { href: '/nang-cap', icon: 'workspace_premium', title: 'Gói Miễn phí và Pro', hint: 'Xem gói và nâng cấp' },
+        { href: '/my/trang-rieng', icon: 'storefront', title: 'Trang riêng', hint: 'Địa chỉ @ten để đặt ở mạng xã hội, gói Pro' },
         { href: '/my/gioi-thieu', icon: 'share', title: 'Giới thiệu bạn bè', hint: 'Mã của bạn, hoa hồng và rút tiền' },
         ...(shopsOpen ? [
           { href: '/my/cua-hang', icon: 'storefront' as const, title: 'Cửa hàng của tôi', hint: 'Khuyến mãi và hoa hồng, gói Business' },

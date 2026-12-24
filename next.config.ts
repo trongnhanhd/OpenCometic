@@ -29,6 +29,10 @@ const nextConfig: NextConfig = {
       { source: '/developers', destination: '/about', permanent: false },
     ]
   },
+  // Trang riêng của thành viên: /@ten. Một số mạng xã hội mã hoá dấu @ thành %40
+  async rewrites() {
+    return [{ source: '/@:handle', destination: '/s/:handle' }, { source: '/%40:handle', destination: '/s/:handle' }]
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
   },
