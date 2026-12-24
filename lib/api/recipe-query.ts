@@ -2,7 +2,7 @@ import { CATEGORY, DIFFICULTY, SKIN_TYPE } from '../labels.ts'
 import { REGION_CODES } from '../legal.ts'
 import { ApiError, type FieldError } from './http.ts'
 
-export const RECIPE_SORTS = ['name', 'rating'] as const
+export const RECIPE_SORTS = ['name', 'rating', 'fit'] as const
 export type RecipeQuery = {
   category?: string
   skinType?: string
@@ -13,7 +13,8 @@ export type RecipeQuery = {
   /** Bỏ trống: cả công thức mở lẫn Pro */
   isPro?: boolean
   search?: string
-  sort: (typeof RECIPE_SORTS)[number]
+  /** Bỏ trống: theo độ hợp da khi có skinType, còn lại theo tên */
+  sort?: (typeof RECIPE_SORTS)[number]
   page: number
   limit: number
 }
@@ -55,7 +56,7 @@ export function parseRecipeQuery(params: URLSearchParams): RecipeQuery {
     tags,
     isPro: isPro === undefined ? undefined : isPro === 'true',
     search,
-    sort: (oneOf('sort', RECIPE_SORTS) as RecipeQuery['sort'] | undefined) ?? 'name',
+    sort: oneOf('sort', RECIPE_SORTS) as RecipeQuery['sort'],
     page: integer('page', 1, MAX.page),
     limit: integer('limit', 12, MAX.limit),
   }

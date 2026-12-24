@@ -3,7 +3,7 @@ export function foldVi(s: string): string {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase()
 }
 
-/** Tên gọi khác của cùng một thứ (đã bỏ dấu), để gõ tên nào cũng tìm thấy */
+/** Tên gọi khác của cùng một thứ (đã bỏ dấu), để gõ tên nào cũng tìm thấy. Sửa ở đây thì sửa cả hàm search_patterns() trong CSDL. */
 const SYNONYMS: [string, string][] = [['lo hoi', 'nha dam'], ['ruou beo', 'con beo']]
 
 /** Mẫu ILIKE an toàn cho PostgREST: bỏ dấu, bỏ ký tự đặc biệt của ILIKE và cú pháp or(). */
