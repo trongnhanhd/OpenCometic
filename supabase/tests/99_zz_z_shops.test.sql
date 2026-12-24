@@ -170,6 +170,19 @@ select pg_temp.act('d1');
 select tests.eq((select public.affiliate_visit(:'code') is not null)::text, 'true', 'liên kết của chính mình vẫn mở được');
 select tests.eq((select clicks from public.shop_affiliates), 1, 'tự mở liên kết không tính lượt');
 
+-- Báo cáo theo kênh (20270110000000_shop_report.sql)
+select pg_temp.act('c2');
+select tests.throws(format($$insert into public.kit_requests (kit_id, quantity, recipient, phone, province, address, payment, source) values (%s, 1, 'Mai', '0901234567', 'ha-noi', '12 Cầu Giấy', 'cod', 'spam')$$, :k9), 'kit_requests_source_check', 'kênh lạ bị từ chối');
+insert into public.kit_requests (kit_id, quantity, recipient, phone, province, address, payment, source)
+  values (:k9, 2, 'Mai', '0901234567', 'ha-noi', '12 Cầu Giấy', 'cod', 'facebook') returning id as r10 \gset
+select tests.eq((select count(*) from public.shop_report())::int, 0, 'người khác không thấy số liệu cửa hàng');
+select tests.throws($$select * from public.shop_affiliate_visits$$, 'permission denied', 'không đọc thẳng bảng lượt mở');
+select pg_temp.act('b1');
+select tests.eq((select count(*) from public.shop_report() where channel = 'facebook')::int, 0, 'đơn chờ xác nhận chưa tính');
+update public.kit_requests set status = 'accepted' where id = :r10;
+select tests.eq((select orders || '|' || revenue_vnd from public.shop_report() where channel = 'facebook'), (select '1|' || (quantity * unit_price_vnd - discount_vnd) from public.kit_requests where id = :r10), 'doanh thu theo kênh sau giảm giá');
+select tests.eq((select visits || '|' || orders || '|' || returned || '|' || revenue_vnd || '|' || commission_vnd from public.shop_report() where channel = 'tiep-thi'), '1|1|1|160000|16000', 'tiếp thị: đơn hoàn hàng không tính doanh thu và hoa hồng');
+
 -- Nhắc hạn
 reset role; select set_config('request.jwt.claims', '', true);
 update public.profiles set business_until = now() + interval '3 days', premium_until = now() + interval '3 days' where id = '00000000-0000-0000-0000-0000000fccb1';
