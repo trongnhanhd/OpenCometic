@@ -45,7 +45,7 @@
   background: var(--bg);
 }
 * { box-sizing: border-box; }
-body { margin: 0; line-height: 1.55; }
+body { margin: 0; line-height: 1.55; min-height: 100dvh; }
 a { color: var(--accent); }
 h1, h2, h3 { line-height: 1.25; font-family: var(--font-display); font-weight: 700; letter-spacing: -0.25px; }
 code, pre, kbd, .mono { font-family: var(--font-mono); font-size: 0.92em; }
@@ -65,8 +65,10 @@ header.site .brand { text-decoration: none; color: var(--ink); white-space: nowr
 .logo-word { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; letter-spacing: -0.25px; line-height: 1.05; }
 .logo-sub { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2px; color: var(--muted); line-height: 1.2; }
 header.site .logo { padding-right: 1.25rem; border-right: 1px solid var(--line); }
-.icon { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 1.25em; display: inline-block; width: 1em; height: 1em; line-height: 1; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: -0.2em; font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-.icon.fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+/* Hình nằm trong /icons.svg; hai biến chọn nét viền hay tô đặc */
+.icon { font-size: 1.25em; display: inline-grid; place-items: center; width: 1em; height: 1em; line-height: 1; overflow: hidden; vertical-align: -0.2em; }
+.icon > svg { display: block; flex: none; }
+.icon.fill { --icon-line: none; --icon-full: inline; }
 .icon.ai { color: var(--coral); }
 .site-nav { display: flex; align-items: center; gap: 1rem; flex: 1; font-size: 0.95rem; }
 .nav-main, .nav-user { display: flex; align-items: center; gap: 0.25rem; }
@@ -100,7 +102,8 @@ header.site .logo { padding-right: 1.25rem; border-right: 1px solid var(--line);
   header.site .logo { border-right: 0; padding-right: 0; }
   .logo-sub { display: none; }
 }
-footer.site { margin-top: 2rem; border-top: 1px solid var(--line); padding: 1.5rem 0 1.75rem; color: var(--muted); font-size: 0.875rem; background: var(--card); }
+/* Trang ngắn thì chân trang vẫn nằm sát đáy màn hình */
+footer.site { position: sticky; top: 100dvh; margin-top: 2rem; border-top: 1px solid var(--line); padding: 1.5rem 0 1.75rem; color: var(--muted); font-size: 0.875rem; background: var(--card); }
 footer.site .logo { margin-bottom: 0.4rem; }
 .footer-cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem 2rem; }
 .footer-cols > div { display: flex; flex-direction: column; gap: 0.2rem; align-items: flex-start; }
@@ -483,13 +486,13 @@ form.card fieldset.row-actions { display: flex; flex-wrap: wrap; border: 0; padd
   .nav-main > a.nav-solo, .nav-main .nav-group > summary > a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0.25rem 0; background: none; color: var(--muted); font-size: 0.72rem; font-weight: 500; line-height: 1.6; }
   .nav-main .nav-solo .icon, .nav-main .nav-group > summary .icon { font-size: 24px; width: 56px; height: 28px; line-height: 28px; text-align: center; border-radius: 999px; color: inherit; transition: background-color var(--ease-state); }
   .nav-main > a.nav-solo.active, .nav-main .nav-group.active > summary > a, .nav-main .nav-group[open] > summary > a { color: var(--accent); font-weight: 600; }
-  .nav-main .nav-solo.active .icon, .nav-main .nav-group.active > summary .icon { background: color-mix(in srgb, var(--accent) 14%, transparent); font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .nav-main .nav-solo.active .icon, .nav-main .nav-group.active > summary .icon { background: color-mix(in srgb, var(--accent) 14%, transparent); --icon-line: none; --icon-full: inline; }
   .nav-main .nav-panel.group-panel { position: fixed; top: auto; left: 0.5rem; right: 0.5rem; bottom: calc(70px + env(safe-area-inset-bottom)); min-width: 0; max-width: none; max-height: calc(100dvh - 150px); overflow-y: auto; }
   .nav-user { gap: 0.4rem; }
   .nav-user .nav-theme, .nav-account-name { display: none; }
   .nav-account > summary { width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 50%; }
   .nav-account > summary::after { display: none; }
-  .nav-account > summary .icon { display: inline-block; }
+  .nav-account > summary .icon { display: inline-grid; }
   body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 360px) { header.site .container { gap: 0.6rem; } header.site .logo-word { font-size: 1.05rem; } .nav-user .btn.pill { padding: 0.45rem 0.8rem; } }
@@ -2263,7 +2266,7 @@ a.flow-step:hover { border-color: var(--accent); }
 .nav-group > summary .icon { font-size: 22px; color: var(--ink); transition: color var(--ease-state); }
 .nav-group > summary:hover .icon, .nav-group[open] > summary .icon { color: var(--accent); }
 .nav-group.active > summary { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
-.nav-group.active > summary .icon { color: var(--accent); font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.nav-group.active > summary .icon { color: var(--accent); --icon-line: none; --icon-full: inline; }
 .nav-panel.group-panel { min-width: 320px; max-width: 360px; padding: 0.45rem; }
 /* Cầu nối vô hình qua khe 8px giữa icon và bảng, để rê chuột xuống bảng không làm bảng đóng */
 .nav-panel.group-panel::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
@@ -2292,7 +2295,7 @@ a.flow-step:hover { border-color: var(--accent); }
 .hub-tabs a .icon { font-size: 20px; }
 .hub-tabs a:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
 .hub-tabs a.active { color: var(--accent); border-bottom-color: var(--accent); }
-.hub-tabs a.active .icon { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.hub-tabs a.active .icon { --icon-line: none; --icon-full: inline; }
 @media (max-width: 640px) { .hub-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .hub-tabs a { flex: none; padding: 0.5rem 0.7rem; } }
 .pro-std { margin-top: 1rem; }
 .pro-std > summary { cursor: pointer; font-weight: 600; color: var(--accent); margin-bottom: 0.6rem; }
@@ -2954,7 +2957,7 @@ form.editor label.water-check { margin: 0 0 1rem; }
   .shop-lines > li > .buy-name { flex-basis: 60%; }
   .shop-lines > li > .buy-acts { width: 100%; justify-content: flex-end; }
 }
-.seg-bar label span > .icon { transition: none; display: inline-block; padding: 0; color: inherit; font-size: 1.25em; font-weight: normal; }
+.seg-bar label span > .icon { transition: none; display: inline-grid; padding: 0; color: inherit; font-size: 1.25em; font-weight: normal; }
 
 /* Lịch dùng hoạt chất và nhật ký theo dõi của hồ sơ da */
 .skin-routine { display: grid; gap: 0.6rem; }
@@ -3063,7 +3066,7 @@ form.editor label.water-check { margin: 0 0 1rem; }
 .stars { display: inline-flex; align-items: center; gap: 0.1rem; }
 .stars .icon { font-size: 1rem; color: var(--line); }
 .stars .icon.on { color: var(--st-warning, #e8a700); }
-.stars .icon.on, .star-pick .star.on .icon { font-variation-settings: 'FILL' 1; }
+.stars .icon.on, .star-pick .star.on .icon { --icon-line: none; --icon-full: inline; }
 .stars .mono { margin-left: 0.3rem; color: var(--muted); }
 .review-line { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; margin: 0.2rem 0; }
 .review-fields { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }

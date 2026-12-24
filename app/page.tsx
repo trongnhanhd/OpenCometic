@@ -1,4 +1,3 @@
-import { Suspense } from 'react'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
@@ -8,9 +7,7 @@ import ProTab from '@/components/recipes/ProTab'
 import RankStrip from '@/components/recipes/RankStrip'
 import LibraryBrowser from '@/components/recipes/LibraryBrowser'
 import LibraryResults, { LIBRARY_PAGE } from '@/components/recipes/LibraryResults'
-import LibrarySkeleton from '@/components/recipes/LibrarySkeleton'
 import PromoBanner from '@/components/PromoBanner'
-import ScrollToHash from '@/components/ScrollToHash'
 import JsonLd from '@/components/JsonLd'
 import { SITE_URL } from '@/lib/supabase/env'
 
@@ -79,16 +76,20 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
 async function Library({ sp }: { sp: Search }) {
   const { supabase } = await getViewer()
   const filters = parseFilters(sp)
-  const { data: tags } = await supabase.from('tags').select('id, label_vi').order('group').order('label_vi')
   const size = Math.max(LIBRARY_PAGE, Math.floor(Number(sp.n)) || 0)
+  // Đọc cùng lúc và gửi danh sách ngay trong trang: không để khung chờ, vì trình duyệt nào không chạy được JavaScript
+  // sẽ kẹt mãi ở khung chờ còn danh sách thì nằm sau chân trang.
+  const [{ data: tags }, results, rank] = await Promise.all([
+    supabase.from('tags').select('id, label_vi').order('group').order('label_vi'),
+    LibraryResults({ filters, size }),
+    isFiltered(filters) ? null : RankStrip({ supabase }),
+  ])
   return (
     <>
       {filtersHref(filters) === filtersHref(NO_FILTERS) && <JsonLd data={SITE_LD} />}
       <LibraryBrowser filters={filters} tags={tags ?? []}>
-        <Suspense fallback={<LibrarySkeleton count={LIBRARY_PAGE} />}>
-          <LibraryResults filters={filters} size={size} />
-          {!isFiltered(filters) && <><RankStrip supabase={supabase} /><ScrollToHash id="xep-hang" /></>}
-        </Suspense>
+        {results}
+        {rank}
       </LibraryBrowser>
     </>
   )
