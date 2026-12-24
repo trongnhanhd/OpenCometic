@@ -1,7 +1,7 @@
 'use client'
 
 import Icon from '@/components/Icon'
-import { PickSkin, tierText } from '@/components/skin/SkinMatchBadge'
+import { PICK_SKIN, PickSkin, tierText } from '@/components/skin/SkinMatchBadge'
 import { CONCERN, SKIN_TYPE, label } from '@/lib/labels'
 import type { LiveSkinMatch, LiveTip } from '@/lib/live-skin-match'
 import type { ProfileInput } from '@/lib/skin-research'
@@ -36,7 +36,7 @@ export default function LiveSkinBar({ live, profile, profileName, chosen, onAppl
         </p>
       </div>
       <div className="live-skin-notes small" aria-live="polite">
-        {!chosen && <PickSkin>Kiểm tra độ hợp da của bạn</PickSkin>}
+        {!chosen && <PickSkin>{PICK_SKIN}</PickSkin>}
         {warning && <p className="skin-why"><Icon name="warning" /> <span>{warning}</span></p>}
         {tip && (
           <p className="live-skin-tip">

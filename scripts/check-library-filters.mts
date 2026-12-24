@@ -27,7 +27,7 @@ eq(parseFilters({ q: `  ${'a'.repeat(200)}` }).q.length, 100, 'từ khoá cắt 
 eq(round({ q: ' kem & dưỡng ' }), '/?q=kem+%26+d%C6%B0%E1%BB%A1ng', 'từ khoá được mã hoá')
 eq(parseFilters({ tag: Array.from({ length: 20 }, (_, i) => `t${i}`).join(',') }).tag.length, 10, 'tối đa 10 tag')
 eq([isFiltered(parseFilters({ sort: 'diem' })), isFiltered(parseFilters({ q: 'serum' }))], [false, true], 'cách sắp xếp không tính là lọc')
-eq(advancedCount(parseFilters({ kv: 'VN,EU', tag: 'vegan', sort: 'diem', da: 'dry' })), 4, 'đếm mục trong bộ lọc nâng cao')
+eq(advancedCount(parseFilters({ kv: 'VN,EU', tag: 'vegan', sort: 'diem', da: 'dry' })), 3, 'đếm mục trong bộ lọc nâng cao, không tính sắp xếp')
 eq(filtersHref(parseFilters({ da: 'dry' }), 24), '/?da=dry&n=24', 'xem thêm giữ bộ lọc')
 
 if (failed) { console.error(`\n${failed} kiểm thử không đạt.`); process.exit(1) }

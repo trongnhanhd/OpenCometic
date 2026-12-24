@@ -20,7 +20,7 @@ export default async function RankStrip({ supabase }: { supabase: SupabaseClient
   const rated = (ratedData ?? []) as unknown as Rated[]
   const maxUse = Math.max(1, ...usage.map((u) => u.recipeCount))
 
-  type Row = { key: string; href: string; name: string; sub: string; value: string; pct: number }
+  type Row = { key: string; href: string; name: string; sub: string; value: string; pct: number; /** Liên kết nhỏ cạnh tên */ buy?: string }
   const boards: { key: string; title: string; hint: string; icon: 'favorite' | 'biotech'; rows: Row[] }[] = [
     {
       key: 'cong-thuc', title: 'Hạng công thức', hint: 'Điểm ★ trung bình', icon: 'favorite',
@@ -28,7 +28,7 @@ export default async function RankStrip({ supabase }: { supabase: SupabaseClient
     },
     {
       key: 'nguyen-lieu', title: 'Hạng nguyên liệu', hint: 'Số công thức có dùng', icon: 'biotech',
-      rows: usage.map((u) => ({ key: u.id, href: `/ingredients/${encodeURIComponent(u.id)}`, name: u.name, sub: '', value: `${u.recipeCount} công thức`, pct: (u.recipeCount / maxUse) * 100 })),
+      rows: usage.map((u) => ({ key: u.id, href: `/ingredients/${encodeURIComponent(u.id)}`, name: u.name, sub: '', value: `${u.recipeCount} công thức`, pct: (u.recipeCount / maxUse) * 100, buy: `/ingredients/${encodeURIComponent(u.id)}#noi-mua` })),
     },
   ]
   const list = (rows: Row[], from: number) => (
@@ -36,7 +36,10 @@ export default async function RankStrip({ supabase }: { supabase: SupabaseClient
       {rows.map((r, i) => (
         <li key={r.key} title={`${r.name}: ${r.value}${r.sub ? `, ${r.sub}` : ''}`}>
           <span className={`rank-no${from + i < 3 ? ' podium' : ''}`}>{from + i + 1}</span>
-          <Link href={r.href} className="rank-mini-name">{r.name}{r.sub && <span className="tiny muted"> · {r.sub}</span>}</Link>
+          <span className="rank-mini-cell">
+            <Link href={r.href} className="rank-mini-name">{r.name}{r.sub && <span className="tiny muted"> · {r.sub}</span>}</Link>
+            {r.buy && <Link href={r.buy} prefetch={false} className="rank-mini-buy" aria-label={`Tra cứu & Mua ${r.name}`}>Tra cứu &amp; Mua</Link>}
+          </span>
           <span className="rank-mini-bar" aria-hidden="true"><i style={{ width: `${Math.max(4, r.pct)}%` }} /></span>
           <span className="rank-mini-val">{r.value}</span>
         </li>

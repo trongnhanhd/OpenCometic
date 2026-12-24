@@ -10,7 +10,7 @@ import { useSkinProfile } from './SkinProfileProvider'
 export const tierText = (tier: MatchTier, skin: string) => (tier === 'low' ? 'Không khuyên dùng' : tier === 'mid' ? 'Khá hợp' : `Hợp ${skin}`)
 
 /**
- * Độ hợp da trên thẻ công thức. Chưa có làn da: nút mở hộp chọn nhanh. Có rồi: huy hiệu xanh, vàng, đỏ;
+ * Độ hợp da trên thẻ công thức, thẻ nào cũng có. Chưa có làn da: nút mở hộp chọn nhanh. Nhóm tóc và môi: ghi rõ là không chấm. Có rồi: huy hiệu xanh, vàng, đỏ;
  * lưu ý của xanh và vàng nằm trong chú thích khi di chuột hoặc chạm, lý do của đỏ hiện sẵn.
  */
 export default function SkinMatchBadge({ match, category, skinType }: {
@@ -20,15 +20,13 @@ export default function SkinMatchBadge({ match, category, skinType }: {
   skinType?: string
 }) {
   const my = useSkinProfile()
-  if (!my.skinType) {
-    if (NO_SKIN_SCORE.includes(category)) return null
-    return <PickSkin>Kiểm tra độ hợp da của bạn</PickSkin>
-  }
-  if (!match) return my.updating && !NO_SKIN_SCORE.includes(category) ? <span className="fit-pill wait" role="status">Đang chấm điểm hợp da…</span> : null
+  const type = skinType ?? my.skinType
+  if (!type || (!my.skinType && !match)) return <PickSkin>{PICK_SKIN}</PickSkin>
+  const unscored = <span className="fit-pill none">{NO_SKIN_SCORE.includes(category) ? 'Tóc và môi: không chấm theo loại da' : 'Chưa có điểm hợp da'}</span>
+  if (!match) return my.updating && !NO_SKIN_SCORE.includes(category) ? <span className="fit-pill wait" role="status">Đang chấm điểm hợp da…</span> : unscored
   const tier = matchTier(match)
   // Chỉ có lời nhắc mà không có điểm (sản phẩm tóc, môi)
-  if (!tier) return match.warning && <p className="skin-why small"><Icon name="warning" /> {match.warning}</p>
-  const type = skinType ?? my.skinType
+  if (!tier) return <>{unscored}{match.warning && <p className="skin-why small"><Icon name="warning" /> {match.warning}</p>}</>
   const verdict = tierText(tier, `${label(SKIN_TYPE, type).toLowerCase()}${type === my.skinType ? ' của bạn' : ''}`)
   const text = tier === 'low' ? verdict : `${match.score}% ${verdict}`
   if (tier === 'low')
@@ -41,6 +39,8 @@ export default function SkinMatchBadge({ match, category, skinType }: {
   if (!match.warning) return <span className={`fit-pill ${tier}`}><i aria-hidden="true" />{text}</span>
   return <WithTip tier={tier} text={text} tip={match.warning} />
 }
+
+export const PICK_SKIN = 'Chọn loại da để xem độ hợp'
 
 /** Nút mở hộp chọn làn da. Là liên kết thật nên vẫn dùng được khi trang chưa tải xong JavaScript */
 export function PickSkin({ children }: { children: ReactNode }) {

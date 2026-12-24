@@ -66,5 +66,5 @@ export function filtersHref(f: LibraryFilters, size?: number): string {
 /** Có điều kiện nào thu hẹp danh sách không (cách sắp xếp không tính) */
 export const isFiltered = (f: LibraryFilters) => filtersHref({ ...f, sort: '' }) !== '/'
 
-/** Số điều kiện đang chọn trong Bộ lọc nâng cao */
-export const advancedCount = (f: LibraryFilters) => f.kv.length + f.tag.length + (f.sort ? 1 : 0)
+/** Số điều kiện đang chọn trong Bộ lọc nâng cao (khu vực pháp lý, tính chất) */
+export const advancedCount = (f: LibraryFilters) => f.kv.length + f.tag.length

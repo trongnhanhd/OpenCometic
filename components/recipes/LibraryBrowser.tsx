@@ -3,12 +3,11 @@
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, useTransition, type FormEvent, type ReactNode } from 'react'
 import Icon from '@/components/Icon'
+import AdvancedFilters, { type TagOption } from '@/components/recipes/AdvancedFilters'
 import LibrarySkeleton from '@/components/recipes/LibrarySkeleton'
 import { CATEGORY, DIFFICULTY, SKIN_TYPE, label } from '@/lib/labels'
-import { REGIONS, regionName } from '@/lib/legal'
-import { advancedCount, filtersHref, MAX_Q, NO_FILTERS, parseFilters, type LibraryFilters } from '@/lib/library-filters'
-
-export type TagOption = { id: string; label_vi: string }
+import { regionName } from '@/lib/legal'
+import { filtersHref, MAX_Q, NO_FILTERS, parseFilters, type LibraryFilters } from '@/lib/library-filters'
 
 /** Ngừng gõ chừng này mới gửi tìm kiếm */
 const SEARCH_WAIT = 300
@@ -76,7 +75,6 @@ export default function LibraryBrowser({ filters, tags, hasSkin, children }: {
     ...(f.difficulty ? [{ key: 'difficulty', text: `Độ khó: ${label(DIFFICULTY, f.difficulty)}`, without: { difficulty: '' } }] : []),
     ...f.kv.map((c) => ({ key: `kv-${c}`, text: regionName(c), without: { kv: f.kv.filter((x) => x !== c) } })),
     ...f.tag.map((t) => ({ key: `tag-${t}`, text: tagName(t), without: { tag: f.tag.filter((x) => x !== t) } })),
-    ...(f.sort ? [{ key: 'sort', text: f.sort === 'da' ? 'Hợp da của bạn trước' : 'Xếp theo điểm ★', without: { sort: '' as const } }] : []),
   ]
 
   const waiting = useLate(pending, SKELETON_WAIT)
@@ -97,7 +95,15 @@ export default function LibraryBrowser({ filters, tags, hasSkin, children }: {
         {pick('category', 'Nhóm sản phẩm', CATEGORY, 'Nhóm sản phẩm')}
         {pick('da', 'Loại da', SKIN_TYPE, 'Loại da')}
         {pick('difficulty', 'Độ khó', DIFFICULTY, 'Độ khó')}
-        <Advanced value={f} tags={tags} hasSkin={hasSkin} onApply={apply} />
+        <AdvancedFilters value={f} tags={tags} onApply={apply} />
+        <label className="lib-sort small">
+          <span className="muted">Sắp xếp</span>
+          <select name="sort" value={f.sort} onChange={(e) => apply({ sort: e.target.value as LibraryFilters['sort'] })}>
+            <option value="">{f.da ? 'Độ hợp da' : 'Tên'}</option>
+            {(hasSkin || f.sort === 'da') && <option value="da">Hợp da của tôi trước</option>}
+            <option value="diem">Điểm ★ cao trước</option>
+          </select>
+        </label>
       </form>
 
       {chips.length > 0 && (
@@ -110,7 +116,7 @@ export default function LibraryBrowser({ filters, tags, hasSkin, children }: {
               </li>
             ))}
           </ul>
-          {chips.length > 1 && <button type="button" className="link-btn small" onClick={() => apply(NO_FILTERS)}>Xoá tất cả</button>}
+          {chips.length > 1 && <button type="button" className="link-btn small" onClick={() => apply({ ...NO_FILTERS, sort: f.sort })}>Xoá tất cả</button>}
         </div>
       )}
 
@@ -131,67 +137,4 @@ function useLate(on: boolean, ms: number) {
     return () => { clearTimeout(t); setLate(false) }
   }, [on, ms])
   return on && late
-}
-
-/** Nút và ngăn "Bộ lọc nâng cao": khu vực pháp lý, tính chất, cách sắp xếp. Chọn xong bấm Áp dụng mới lọc một lần. */
-function Advanced({ value, tags, hasSkin, onApply }: { value: LibraryFilters; tags: TagOption[]; hasSkin: boolean; onApply: (over: Partial<LibraryFilters>) => void }) {
-  const dialog = useRef<HTMLDialogElement>(null)
-  const [pick, setPick] = useState(value)
-  const count = advancedCount(value)
-  const open = () => { setPick(value); dialog.current?.showModal() }
-  const close = () => dialog.current?.close()
-  const toggle = (key: 'kv' | 'tag', id: string) =>
-    setPick((p) => ({ ...p, [key]: p[key].includes(id) ? p[key].filter((x) => x !== id) : [...p[key], id] }))
-  const chosen = advancedCount(pick)
-
-  const chip = (key: 'kv' | 'tag', id: string, text: string) => (
-    <label key={id} className="check-chip">
-      <input type="checkbox" checked={pick[key].includes(id)} onChange={() => toggle(key, id)} />
-      <span>{text}</span>
-    </label>
-  )
-
-  return (
-    <>
-      <button type="button" className={`lib-more${count ? ' on' : ''}`} onClick={open} aria-haspopup="dialog">
-        <Icon name="tune" /> Bộ lọc nâng cao{count > 0 && <span className="lib-badge" aria-label={`, đang chọn ${count}`}>{count}</span>}
-      </button>
-      {/* Bấm ra vùng tối bên ngoài thì đóng, không áp dụng */}
-      <dialog ref={dialog} className="lib-drawer" aria-labelledby="loc-nang-cao" onClick={(e) => { if (e.target === e.currentTarget) close() }}>
-        <div className="lib-drawer-in">
-          <header>
-            <h2 id="loc-nang-cao">Bộ lọc nâng cao</h2>
-            <button type="button" className="icon-btn" onClick={close} aria-label="Đóng"><Icon name="close" /></button>
-          </header>
-          <div className="lib-drawer-body">
-            <fieldset>
-              <legend>Khu vực pháp lý</legend>
-              <p className="tiny muted">Công thức đạt quy định ở mọi khu vực bạn chọn.</p>
-              <div className="check-chips roomy">{REGIONS.map((r) => chip('kv', r.code, r.name))}</div>
-            </fieldset>
-            <fieldset>
-              <legend>Tính chất</legend>
-              <p className="tiny muted">Công thức có đủ mọi tính chất bạn chọn.</p>
-              <div className="check-chips roomy">{tags.map((t) => chip('tag', t.id, t.label_vi))}</div>
-            </fieldset>
-            <fieldset>
-              <legend>Sắp xếp</legend>
-              <div className="check-chips roomy">
-                {([['', value.da ? 'Độ hợp da' : 'Tên'], ...(hasSkin ? [['da', 'Hợp da của tôi trước']] as const : []), ['diem', 'Điểm ★ cao trước']] as const).map(([k, v]) => (
-                  <label key={k} className="check-chip">
-                    <input type="radio" name="lib-sort" checked={pick.sort === k} onChange={() => setPick((p) => ({ ...p, sort: k }))} />
-                    <span>{v}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          </div>
-          <footer>
-            <button type="button" className="btn secondary pill" disabled={!chosen} onClick={() => setPick((p) => ({ ...p, kv: [], tag: [], sort: '' }))}>Bỏ chọn</button>
-            <button type="button" className="btn pill" onClick={() => { close(); onApply({ kv: pick.kv, tag: pick.tag, sort: pick.sort }) }}>Áp dụng{chosen > 0 && ` (${chosen})`}</button>
-          </footer>
-        </div>
-      </dialog>
-    </>
-  )
 }

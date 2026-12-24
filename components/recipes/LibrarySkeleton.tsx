@@ -12,7 +12,7 @@ export default function LibrarySkeleton({ count = 6 }: { count?: number }) {
             </div>
             <div><span className="skel" /><span className="skel skel-short" /></div>
             <span className="skel skel-chip" />
-            <div className="tile-foot"><span className="skel skel-meta" /><span className="skel skel-btn" /></div>
+            <div className="tile-foot"><span className="skel skel-btn" /><span className="skel skel-btn" /></div>
           </div>
         ))}
       </div>
