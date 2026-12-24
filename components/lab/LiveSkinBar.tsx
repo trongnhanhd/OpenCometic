@@ -24,7 +24,7 @@ export default function LiveSkinBar({ live, profile, profileName, chosen, onAppl
     <>
       <div className={`live-skin ${tier ?? 'none'}`}>
         <div className="live-skin-top">
-          <strong className="small">Chỉ số Hợp với làn da của bạn</strong>
+          <strong className="small">Chỉ số Hợp với làn da của bạn:</strong>{' '}
           <strong className="live-skin-num">{score != null ? `${score}%` : '–'}</strong>
         </div>
         <div className="live-skin-bar" role="meter" aria-label="Chỉ số hợp với làn da của bạn" aria-valuemin={0} aria-valuemax={100} aria-valuenow={score ?? 0} aria-valuetext={score != null ? undefined : 'Không chấm điểm'}>

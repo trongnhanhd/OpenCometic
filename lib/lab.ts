@@ -222,16 +222,7 @@ export function phBands(items: Merged[]): { bands: PhBand[]; window: [number, nu
 // ---------------------------------------------------------------------------
 // Thành phần theo nhóm chức năng
 // ---------------------------------------------------------------------------
-export const GROUPS = [
-  { code: 'base', name: 'Nước, dịch nền' },
-  { code: 'humectant', name: 'Hút ẩm' },
-  { code: 'oil', name: 'Dầu, bơ' },
-  { code: 'structure', name: 'Nhũ hoá, làm đặc' },
-  { code: 'active', name: 'Hoạt chất' },
-  { code: 'preserve', name: 'Bảo quản, chỉnh pH' },
-  { code: 'other', name: 'Khác' },
-] as const
-export type GroupCode = (typeof GROUPS)[number]['code']
+export type GroupCode = 'base' | 'humectant' | 'oil' | 'structure' | 'active' | 'preserve' | 'other'
 
 export function groupOf(i: LabIngredient): GroupCode {
   const f = i.functions
@@ -243,14 +234,6 @@ export function groupOf(i: LabIngredient): GroupCode {
   if (f.some((x) => x === 'emollient' || x === 'butter')) return 'oil'
   if (f.some((x) => x === 'active' || x === 'exfoliant' || x === 'botanical_extract' || x === 'antioxidant')) return 'active'
   return 'other'
-}
-
-export function composition(items: Merged[]) {
-  const total = items.reduce((s, x) => s + x.pct, 0)
-  return GROUPS.map((g) => {
-    const members = items.filter((x) => groupOf(x.ing) === g.code)
-    return { ...g, pct: members.reduce((s, x) => s + x.pct, 0), names: members.map((x) => x.ing.name_vi), total }
-  }).filter((g) => g.pct > 0)
 }
 
 // ---------------------------------------------------------------------------

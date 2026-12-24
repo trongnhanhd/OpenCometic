@@ -269,33 +269,3 @@ export function PhWindowChart({ bands, window, ph }: { bands: PhBand[]; window: 
     </Chart>
   )
 }
-
-// ---------------------------------------------------------------------------
-// 6. Thành phần theo nhóm chức năng (cột chồng 100%)
-// ---------------------------------------------------------------------------
-export function CompositionBar({ groups }: { groups: { code: string; name: string; pct: number; names: string[]; total: number }[] }) {
-  const total = groups[0]?.total ?? 0
-  return (
-    <Chart
-      title="Cấu trúc công thức"
-      sub={`Tỷ lệ theo nhóm chức năng, trên tổng ${vn(total)}%.`}
-      legend={groups.map((g) => <span key={g.code}><Swatch cls={`g-${g.code}`} /> {g.name} {vn(g.pct, 1)}%</span>)}
-      table={
-        <table className="compare-table small">
-          <thead><tr><th>Nhóm</th><th className="num">%</th><th>Nguyên liệu</th></tr></thead>
-          <tbody>{groups.map((g) => <tr key={g.code}><td>{g.name}</td><td className="num">{vn(g.pct)}</td><td>{g.names.join(', ')}</td></tr>)}</tbody>
-        </table>
-      }
-    >
-      {(tip) => (
-        <div className="comp-stack">
-          {groups.map((g) => (
-            <span key={g.code} className={`stack-seg g-${g.code}`} style={{ flexGrow: g.pct }} {...tip.on(<><strong>{g.name}: {vn(g.pct)}%</strong><div>{g.names.join(', ')}</div></>)}>
-              {g.pct / Math.max(total, 1) >= 0.08 && <span className="stack-lbl">{vn(g.pct, 0)}%</span>}
-            </span>
-          ))}
-        </div>
-      )}
-    </Chart>
-  )
-}

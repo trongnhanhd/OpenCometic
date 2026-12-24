@@ -5,17 +5,24 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 
 
 /** Phát khi đổi thẻ hoặc mục đang xem; phần đang xem nằm ở thuộc tính data-part */
 export const PART_EVENT = 'oc-phan-trang'
-export type RecipeTab = { key: string; label: string; content: ReactNode }
+export type RecipeTab = { key: string; label: string; content: ReactNode; /** Huy hiệu nhỏ cạnh tên thẻ */ badge?: ReactNode }
 
 /**
- * Các thẻ của trang công thức và trang Của tôi. Mọi thẻ đều có sẵn trong HTML (máy tìm kiếm và bản in đọc được), chỉ ẩn thẻ không chọn.
+ * Các thẻ của trang công thức, trang Của tôi và Phòng pha chế. Mọi thẻ đều có sẵn trong HTML (máy tìm kiếm và bản in đọc được), chỉ ẩn thẻ không chọn.
  * Liên kết có #neo (từ trang khác hay trong trang) tự mở đúng thẻ, mở cả mục <details> đang gập, rồi cuộn tới.
  */
-export default function RecipeTabs({ tabs, label = 'Nội dung công thức' }: { tabs: RecipeTab[]; label?: string }) {
+export default function RecipeTabs({ tabs, label = 'Nội dung công thức', fromTop = false }: { tabs: RecipeTab[]; label?: string; /** Đang cuộn sâu mà đổi thẻ thì về đầu thẻ mới */ fromTop?: boolean }) {
   const [active, setActive] = useState(tabs[0].key)
   const [goal, setGoal] = useState<{ id: string } | null>(null)
   const root = useRef<HTMLDivElement>(null)
-  const choose = (key: string) => { setActive(key); setGoal(null) }
+  const choose = (key: string) => {
+    setActive(key)
+    setGoal(null)
+    if (!fromTop || !root.current) return
+    root.current.querySelector(`#the-${key}`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    // Thanh thẻ đang dính trên đầu màn hình: đầu cụm thẻ đã trôi qua
+    if (root.current.getBoundingClientRect().top < parseFloat(getComputedStyle(root.current).scrollMarginTop)) root.current.scrollIntoView()
+  }
   const query = useSearchParams().toString()
 
   useEffect(() => {
@@ -69,7 +76,7 @@ export default function RecipeTabs({ tabs, label = 'Nội dung công thức' }: 
             tabIndex={t.key === active ? 0 : -1} className={t.key === active ? 'active' : undefined}
             onClick={() => choose(t.key)} onKeyDown={(e) => onKey(e, i)}
           >
-            {t.label}
+            {t.label}{t.badge}
           </button>
         ))}
       </div>

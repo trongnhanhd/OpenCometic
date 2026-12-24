@@ -10,14 +10,12 @@ import { CATEGORY, CONCERN, CONCERN_SHORT, PREFERENCE, PREFERENCE_SHORT, SENSITI
 import { calculateLiveFormulaSkinMatch, type LiveTip } from '@/lib/live-skin-match'
 import { ACTIVES, buildSkeleton, type ProfileInput } from '@/lib/skin-research'
 import {
-  SEVERITY_LABEL, SEV_ORDER, activeDoses, buildWarnings, composition, encodeRows, mergeRows, phBands, traitDoses,
+  SEVERITY_LABEL, SEV_ORDER, activeDoses, buildWarnings, encodeRows, mergeRows, traitDoses,
   type LabData, type LabIngredient, type LabRow, type ProductType, type Warning,
 } from '@/lib/lab'
 import { rememberLab } from '@/lib/lab-memory'
-import { ActiveDoseChart, CompositionBar, ContributionChart, PhWindowChart, SkinScoreBars, TraitDoseChart } from './charts'
 import { CostCard, WeighCard, batchToLab } from './BatchBlock'
-import EmulsionBlock from './EmulsionBlock'
-import LabFeel from './LabFeel'
+import LabAnalysis from './LabAnalysis'
 import LiveSkinBar from './LiveSkinBar'
 import { useSkinProfile } from '../skin/SkinProfileProvider'
 import { useMarketOpen } from '../MarketContext'
@@ -122,8 +120,6 @@ export default function FormulaLab(props: {
   const { scores, fit } = live
   const doses = useMemo(() => traitDoses(items, data, pt), [items, data, pt])
   const actives = useMemo(() => activeDoses(items, data, pt), [items, data, pt])
-  const phInfo = useMemo(() => phBands(items), [items])
-  const comp = useMemo(() => composition(items), [items])
   const ctx = useMemo(() => ({
     limits: indexLimits(rules?.limits ?? []), areas: (rules?.areas ?? []).filter((a) => OPEN_AREAS.includes(a.code)), covers: rules?.covers ?? {}, offers, owned: new Set(props.owned),
   }), [rules, offers, props.owned])
@@ -136,6 +132,7 @@ export default function FormulaLab(props: {
     // Chưa có giới hạn thì chưa kết luận được gì từ phép kiểm của mẻ
     return rules ? [...batchToLab(batch), ...own].sort((a, b) => SEV_ORDER.indexOf(a.severity) - SEV_ORDER.indexOf(b.severity)) : own
   }, [items, data, pt, ph, profile, fit, scores, rules, batch])
+  const weakPreservative = useMemo(() => batch.warnings.filter((w) => w.code === 'weak_preservative').map((w) => w.message), [batch])
   const total = rows.reduce((s, r) => s + (r.id ? r.pct : 0), 0)
   const needed: Record<string, string[]> = {}
   for (const c of profile.concerns) for (const t of data.concernTraits[c] ?? []) (needed[t] ??= []).push(label(CONCERN, c).toLowerCase())
@@ -435,29 +432,9 @@ export default function FormulaLab(props: {
               buyLinks={props.buyLinks} loggedIn={props.loggedIn} loginHref={`/login?next=${encodeURIComponent(`/lab?${query}`)}`}
             />
 
-            <EmulsionBlock items={items} data={data} pt={pt} onApply={loadRows} />
-
-            <details className="card lab-fold">
-              <summary>Biểu đồ chi tiết <span className="small muted">điểm theo loại da, liều hoạt chất, pH, thành phần</span></summary>
-              <div className="lab-charts">
-                <SkinScoreBars scores={scores} mine={profile.skin_type} />
-                <ContributionChart key={profile.skin_type} scores={scores} initial={profile.skin_type} />
-                {doses.length > 0 && <TraitDoseChart doses={doses} needed={needed} />}
-                {actives.length > 0 && <ActiveDoseChart doses={actives} />}
-                {phInfo.bands.length > 0 && <PhWindowChart bands={phInfo.bands} window={phInfo.window} ph={ph} />}
-                <CompositionBar groups={comp} />
-              </div>
-            </details>
-            <LabFeel
-              key={`${profile.skin_type}-${profile.climate_zone}-${profile.age_group}`}
-              items={items}
-              pt={pt}
-              ph={ph}
-              ingredients={data.ingredients}
-              profile={profile}
-              initialGoal={profile.skin_type === 'oily' ? 'light' : profile.skin_type === 'dry' ? 'rich' : 'balanced'}
-              onApply={loadRows}
-              pro={props.pro}
+            <LabAnalysis
+              items={items} data={data} pt={pt} ph={ph} profile={profile} scores={scores} doses={doses} actives={actives} needed={needed}
+              weakPreservative={weakPreservative} onApply={loadRows} pro={props.pro}
             />
           </>
         )}
