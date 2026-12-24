@@ -1,13 +1,22 @@
 import Link from 'next/link'
 import { createPublicClient } from '@/lib/supabase/server'
 import DocLayout from '@/components/DocLayout'
+import { LICENSE_NAME, LICENSE_URL } from '@/lib/labels'
 
 export const dynamic = 'force-dynamic'
+const TITLE = 'Minh bạch Kiểm duyệt & Tiêu chuẩn An toàn'
 export const metadata = {
-  title: 'Minh bạch kiểm duyệt',
-  description: 'Số liệu kiểm duyệt của OpenCosmetic: số quyết định, thời gian duyệt, hàng đợi hiện tại.',
+  title: TITLE,
+  description: 'Quy trình kiểm duyệt 2 lớp của OpenCosmetic: máy quét tổng tỷ lệ, chất bảo quản, ngưỡng pháp lý, chất gây dị ứng; người duyệt rà soát chuyên môn. Kèm giới hạn trách nhiệm và số liệu.',
   alternates: { canonical: '/transparency' },
 }
+
+const TOC = [
+  { id: 'quy-trinh', label: '1. Quy trình kiểm duyệt 2 lớp' },
+  { id: 'gioi-han-trach-nhiem', label: '2. Giới hạn trách nhiệm khoa học' },
+  { id: 'so-lieu', label: '3. Số liệu kiểm duyệt' },
+  { id: 'khong-dong-y-voi-quyet-dinh', label: '4. Không đồng ý với quyết định?' },
+]
 
 const ENTITY: Record<string, string> = {
   recipe: 'Công thức',
@@ -35,6 +44,7 @@ const STATUS: Record<string, string> = {
   hidden: 'ẩn',
   resolved: 'đã xử lý',
   dismissed: 'bỏ qua',
+  imported: 'nhập dữ liệu',
 }
 const QUEUE: Record<string, string> = {
   recipe: 'Công thức chờ duyệt',
@@ -62,19 +72,65 @@ export default async function TransparencyPage() {
   const queueRows = (queues ?? []) as { queue: string; n: number }[]
 
   return (
-    <DocLayout title="Minh bạch kiểm duyệt" eyebrow="Minh bạch" icon="monitoring" toc={[{ id: 'hang-doi-hien-tai', label: 'Hàng đợi hiện tại' }, { id: 'quyet-dinh-trong-30-ngay-qua', label: 'Quyết định trong 30 ngày qua' }, { id: 'thoi-gian-duyet-90-ngay', label: 'Thời gian duyệt (90 ngày)' }, { id: 'khong-dong-y-voi-quyet-dinh', label: 'Không đồng ý với quyết định?' }]}>
-        <p>
-          OpenCosmetic công bố số liệu kiểm duyệt để cộng đồng thấy nội dung được xử lý thế nào. Số liệu chỉ là tổng hợp, không nêu tên người duyệt
-          hay nội dung đã bị ẩn. Xem thêm <Link href="/terms">điều khoản</Link> và{' '}
-          <Link href="/guide">hướng dẫn</Link>.
+    <DocLayout title={TITLE} eyebrow="Minh bạch" icon="monitoring" toc={TOC}>
+        <p className="lead">
+          OpenCosmetic được xây dựng với sứ mệnh phổ cập kiến thức bào chế mỹ phẩm khoa học, minh bạch và dễ tiếp cận. Để bảo vệ cộng đồng người
+          tự pha chế, mọi công thức do cộng đồng gửi lên đều phải qua quy trình kiểm duyệt 2 lớp nghiêm ngặt trước khi xuất hiện trên thư viện công khai.
         </p>
+        <p>Bộ công thức ban đầu do OpenCosmetic biên soạn cũng được quét tự động theo Lớp 1.</p>
 
-        <h2 id="hang-doi-hien-tai">Hàng đợi hiện tại</h2>
+        <h2 id="quy-trinh">1. Quy trình Kiểm duyệt 2 Lớp</h2>
+        <h3>Lớp 1: Quét Dữ liệu Tự động (Auto-Audit System)</h3>
+        <p>Trình soạn kiểm tra ngay trong lúc bạn tạo công thức. Khi công thức được gửi đóng góp, hệ thống R&amp;D của OpenCosmetic tự động thực hiện các kiểm tra kỹ thuật:</p>
+        <ul>
+          <li><strong>Cân bằng khối lượng:</strong> Xác nhận tổng tỷ lệ các thành phần đạt chính xác 100,00%.</li>
+          <li><strong>Kiểm tra hệ bảo quản:</strong> Tự động gắn cờ cảnh báo đỏ nếu công thức có chứa pha nước nhưng thiếu hệ chất bảo quản phù hợp.</li>
+          <li>
+            <strong>Đối chiếu ngưỡng nồng độ pháp lý:</strong> So sánh tỷ lệ từng nguyên liệu với giới hạn đang áp dụng tại Việt Nam (Thông tư 06/2011/TT-BYT
+            và Hiệp định Mỹ phẩm ASEAN) và Liên minh Châu Âu (EU Regulation 1223/2009). Với Hoa Kỳ (FDA), Hàn Quốc và Trung Quốc, hệ thống chưa đủ dữ liệu
+            để tự kết luận cho mọi chất, nên hiển thị quy định chính và ghi rõ chỗ cần đối chiếu thêm. Xem <Link href="/legal">quy định theo khu vực</Link>.
+          </li>
+          <li>
+            <strong>Nhận diện chất gây dị ứng (Allergens):</strong> Tự động trích xuất và hiển thị công khai các thành phần có khả năng gây dị ứng, gồm nhóm 26 chất hương liệu
+            cảnh báo của EU (như Limonene, Linalool, Citronellol...). EU đã bổ sung 56 chất vào danh mục này theo Quy định 2023/1545; thư viện mới nhận diện được một phần trong số đó.
+          </li>
+        </ul>
+        <h3>Lớp 2: Rà soát Chuyên môn Thủ công (R&amp;D Review)</h3>
+        <p>Kiểm duyệt viên trực tiếp rà soát các yếu tố hóa lý trước khi cấp nhãn duyệt:</p>
+        <ul>
+          <li>Tính tương thích giữa các pha (không gây tách lớp, kết tủa hoặc xung đột điện tích ion).</li>
+          <li>Khoảng pH hoạt động tối ưu của các hoạt chất chính trong công thức.</li>
+          <li>Tính rõ ràng và an toàn của hướng dẫn thao tác nhiệt độ, vệ sinh.</li>
+        </ul>
+        <p className="small muted">Ai được duyệt và các ngoại lệ có ở mục <Link href="/about#kiem-duyet-an-toan">Kiểm duyệt an toàn</Link>.</p>
+
+        <h2 id="gioi-han-trach-nhiem">2. Tuyên bố Giới hạn Trách nhiệm Khoa học (Disclaimer)</h2>
+        <p>Nhằm đảm bảo sự minh bạch tuyệt đối, OpenCosmetic quy định rõ phạm vi của các công thức nguồn mở:</p>
+        <ol>
+          <li>
+            <strong>Chưa qua kiểm nghiệm vi sinh &amp; độ ổn định phòng Lab:</strong> Các công thức trên OpenCosmetic là công thức khung chuẩn R&amp;D dành cho mục đích học tập,
+            nghiên cứu và tự pha chế cá nhân quy mô nhỏ. Sản phẩm tự pha tại nhà chưa trải qua các bài kiểm tra thử thách chất bảo quản (Challenge Test) hay kiểm nghiệm
+            độ ổn định gia tốc (Stability Test) tại phòng thí nghiệm độc lập.
+          </li>
+          <li>
+            <strong>Không thay thế hồ sơ công bố thương mại:</strong> Nếu bạn có dự định sản xuất kinh doanh thương mại hoặc đăng ký Phiếu công bố sản phẩm mỹ phẩm tại Việt Nam,
+            bạn bắt buộc phải thực hiện gia công tại nhà máy đạt chuẩn CGMP-ASEAN và tiến hành đầy đủ các kiểm nghiệm theo quy định của Cục Quản lý Dược – Bộ Y tế.
+          </li>
+          <li>
+            <strong>Giấy phép Nguồn mở ({LICENSE_NAME}):</strong> Toàn bộ công thức cộng đồng được chia sẻ theo giấy phép{' '}
+            <a href={LICENSE_URL} rel="license">Creative Commons Ghi công – Chia sẻ tương tự 4.0 Quốc tế</a>. Bạn được tự do sử dụng, điều chỉnh tỷ lệ và chia sẻ lại
+            với điều kiện ghi nguồn OpenCosmetic và giữ nguyên giấy phép mở này. Công thức Pro không thuộc giấy phép này.
+          </li>
+        </ol>
+
+        <h2 id="so-lieu">3. Số liệu kiểm duyệt</h2>
+        <p>Số liệu chỉ là tổng hợp, không nêu tên người duyệt hay nội dung đã bị ẩn.</p>
+        <h3 id="hang-doi-hien-tai">Hàng đợi hiện tại</h3>
         <div className="profile-stats">
           {queueRows.map((q) => <div key={q.queue} className="card small"><strong>{q.n}</strong>{QUEUE[q.queue] ?? q.queue}</div>)}
         </div>
 
-        <h2 id="quyet-dinh-trong-30-ngay-qua">Quyết định trong 30 ngày qua</h2>
+        <h3 id="quyet-dinh-trong-30-ngay-qua">Quyết định trong 30 ngày qua</h3>
         {total === 0 ? (
           <p className="muted">Chưa có quyết định kiểm duyệt nào trong 30 ngày qua.</p>
         ) : (
@@ -92,7 +148,7 @@ export default async function TransparencyPage() {
           </table>
         )}
 
-        <h2 id="thoi-gian-duyet-90-ngay">Thời gian duyệt (90 ngày)</h2>
+        <h3 id="thoi-gian-duyet-90-ngay">Thời gian duyệt (90 ngày)</h3>
         <p className="small muted">Từ lúc gửi duyệt đến quyết định đầu tiên. Trung vị: một nửa số lượt được xử lý nhanh hơn mức này; 90%: chín phần mười.</p>
         {timeRows.length === 0 ? (
           <p className="muted">Chưa đủ dữ liệu.</p>
@@ -112,10 +168,10 @@ export default async function TransparencyPage() {
           </table>
         )}
 
-        <h2 id="khong-dong-y-voi-quyet-dinh">Không đồng ý với quyết định?</h2>
+        <h2 id="khong-dong-y-voi-quyet-dinh">4. Không đồng ý với quyết định?</h2>
         <p>
           Khi nội dung bị trả về hoặc bị ẩn, bạn nhận thông báo kèm lý do. Hãy sửa theo ghi chú rồi gửi lại, hoặc gửi{' '}
-          <Link href="/my/appeals">kháng nghị</Link>: một quản trị viên khác người ra quyết định ban đầu sẽ xem xét và trả lời.
+          <Link href="/my/appeals">kháng nghị</Link>: quản trị viên khác người ra quyết định ban đầu sẽ xem xét và trả lời. Khi trang chỉ có một quản trị viên, người đó xét và phải ghi rõ lý do.
         </p>
     </DocLayout>
   )

@@ -1928,10 +1928,20 @@ a.flow-step:hover { border-color: var(--accent); }
 .gauge-ticks span { position: absolute; transform: translateX(-50%); }
 
 /* Thư viện dụng cụ */
-.tech-strip { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.5rem; counter-reset: none; }
+.tech-strip { list-style: none; padding: 0; margin: 0.5rem 0 0.8rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.5rem; counter-reset: none; }
 .tech-strip a { display: grid; justify-items: center; text-align: center; gap: 0.25rem; padding: 0.6rem 0.4rem; border-radius: var(--radius); border: 1px solid var(--line); color: var(--ink); text-decoration: none; position: relative; height: 100%; }
 .tech-strip a:hover { border-color: var(--accent); }
 .tech-n { position: absolute; top: 0.3rem; left: 0.45rem; font-size: 0.72rem; font-weight: 800; color: var(--muted); }
+.basics { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 0.8rem; }
+.basics > li { display: flex; gap: 0.9rem; align-items: flex-start; margin: 0; }
+.basics > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.basics > li > div { min-width: 0; }
+.basics h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+.basics .phase-badge { flex: none; width: 2.4rem; height: 2.4rem; font-size: 1.05rem; }
+.basics .phase-badge.wide { font-size: 0.85rem; }
+.basic-text p { margin: 0 0 0.5rem; }
+.basic-text code { font-family: var(--font-mono); font-size: 0.88em; white-space: nowrap; }
+.basic-more { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0.5rem 0 0; }
 .tool-grid { list-style: none; padding: 0; margin: 0.5rem 0 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .tool-grid > li { flex: 1 1 min(100%, 210px); }
 .tool { display: flex; gap: 0.6rem; align-items: center; padding: 0.5rem 0.7rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--ink); text-decoration: none; cursor: pointer; height: 100%; }

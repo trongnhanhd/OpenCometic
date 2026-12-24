@@ -1,112 +1,77 @@
 import Link from 'next/link'
 import DocLayout from '@/components/DocLayout'
 
+const TITLE = 'Bắt đầu từ đây: An toàn, Vệ sinh & Quy tắc Pha chế Chuẩn R&D'
+
 export const metadata = {
-  title: 'Hướng dẫn cho người mới',
-  description: 'Dụng cụ, vệ sinh, cân, đo pH, chất bảo quản, thử kích ứng và bảo quản khi tự làm mỹ phẩm tại nhà.',
+  title: TITLE,
+  description: '5 nguyên tắc trước mẻ mỹ phẩm đầu tiên: tính theo phần trăm và cân bằng gram, tiệt trùng bằng cồn 70°, chất bảo quản, độ pH, thử kích ứng và ghi nhãn.',
   alternates: { canonical: '/guide' },
 }
 
 const TOC = [
-  ['dung-cu', 'Dụng cụ cơ bản'],
-  ['ve-sinh', 'Vệ sinh và sát khuẩn'],
-  ['can', 'Cân theo gam'],
-  ['pha', 'Pha, nhiệt độ và nhũ hoá'],
-  ['ph', 'Đo và chỉnh pH'],
-  ['bao-quan', 'Chất bảo quản'],
-  ['thu-kich-ung', 'Thử kích ứng'],
-  ['luu-tru', 'Đóng chai, ghi nhãn, hạn dùng'],
-  ['dau-hieu-hong', 'Dấu hiệu sản phẩm hỏng'],
-  ['nhom-nhay-cam', 'Trẻ em, mang thai, da nhạy cảm'],
-] as const
+  { id: 'ty-le', label: '1. Tỷ lệ phần trăm và cân bằng gram' },
+  { id: 've-sinh', label: '2. Vệ sinh và tiệt trùng dụng cụ' },
+  { id: 'bao-quan', label: '3. Quy tắc bảo quản bắt buộc' },
+  { id: 'ph', label: '4. Kiểm soát độ pH' },
+  { id: 'thu-kich-ung', label: '5. Thử kích ứng và ghi chép' },
+  { id: 'dau-hieu-hong', label: 'Dấu hiệu sản phẩm hỏng' },
+  { id: 'nhom-nhay-cam', label: 'Trẻ em, mang thai, da nhạy cảm' },
+]
 
 export default function GuidePage() {
   return (
-    <DocLayout title="Hướng dẫn cho người mới" eyebrow="Người mới" icon="science" toc={TOC.map(([id, label]) => ({ id, label }))}>
-        <p className="lead">
-          Những điều cần biết trước khi làm công thức đầu tiên. Mỹ phẩm tự làm không qua kiểm nghiệm vi sinh hay độ ổn định,
-          nên vệ sinh, cân chính xác và bảo quản đúng là phần quan trọng nhất. Luôn đọc mục cảnh báo an toàn của từng công thức.
-        </p>
-        <h2 id="dung-cu">Dụng cụ cơ bản</h2>
-        <ul>
-          <li><strong>Cân điện tử 0,01 g</strong> cho chất bảo quản, hoạt chất, tinh dầu (thường dưới 1 g mỗi mẻ). Cân bếp 1 g chỉ dùng cho nước, dầu, bơ ở mẻ lớn.</li>
-          <li><strong>Cốc chịu nhiệt</strong> (thuỷ tinh borosilicate hoặc inox) và nồi cách thuỷ.</li>
-          <li><strong>Nhiệt kế</strong> đo được 0–100 °C.</li>
-          <li><strong>Que khuấy, máy đánh mini</strong> hoặc máy xay cầm tay cho kem và lotion.</li>
-          <li><strong>Giấy đo pH hoặc bút đo pH</strong> cho sản phẩm có nước.</li>
-          <li><strong>Găng tay, khẩu trang</strong> khi làm với chất dạng bột mịn, kiềm hoặc axit.</li>
-          <li><strong>Chai lọ sạch</strong>: ưu tiên chai bơm, chai nhỏ giọt, tuýp, để tay không nhúng trực tiếp vào sản phẩm.</li>
-        </ul>
-        <p className="small muted">Dùng dụng cụ riêng cho mỹ phẩm, không dùng chung với nấu ăn.</p>
-        <p className="small">Xem <Link href="/equipment">Dụng cụ và thao tác</Link>: hình minh hoạ từng dụng cụ, cách dùng, lỗi hay gặp và thứ tự chế tạo chung.</p>
+    <DocLayout title={TITLE} eyebrow="Người mới" icon="science" toc={TOC}>
+      <p className="lead">
+        Tự làm mỹ phẩm tại nhà không phải là nấu ăn theo cảm tính, đó là hóa học ứng dụng trên làn da. Để đảm bảo sản phẩm bạn làm ra an toàn,
+        không nhiễm khuẩn và phát huy đúng công dụng, hãy tuân thủ nghiêm ngặt 5 nguyên tắc cốt lõi dưới đây trước khi bắt tay vào mẻ pha đầu tiên.
+      </p>
 
-        <h2 id="ve-sinh">Vệ sinh và sát khuẩn</h2>
-        <ol>
-          <li>Rửa tay kỹ, buộc tóc, lau mặt bàn.</li>
-          <li>Rửa dụng cụ và chai lọ bằng nước rửa chén, tráng sạch, để khô.</li>
-          <li>Xịt hoặc lau cồn 70% lên dụng cụ, chai lọ, nắp; để cồn bay hơi hết trước khi dùng. Cồn 70% diệt khuẩn tốt hơn cồn 90–99%.</li>
-          <li>Dùng nước cất hoặc nước đã đun sôi để nguội cho pha nước, không dùng nước máy.</li>
-        </ol>
+      <h2 id="ty-le">1. Luôn tính toán theo Tỷ lệ Phần trăm (%), không dùng thìa/muỗng</h2>
+      <ul>
+        <li><strong>Quy tắc 100%:</strong> Mọi công thức trên OpenCosmetic đều được chuẩn hóa theo tỷ lệ phần trăm khối lượng (<code>%&nbsp;w/w</code>) và tổng các thành phần luôn bằng 100%.</li>
+        <li><strong>Đo bằng Gram (<code>g</code>), không dùng Mililit (<code>ml</code>):</strong> Mỗi nguyên liệu có tỷ trọng khác nhau: 10 ml dầu nhẹ hơn 10 ml nước, còn 10 ml glycerin lại nặng hơn. Vì vậy, mọi chất lỏng và chất rắn đều phải được cân chính xác bằng gram.</li>
+        <li><strong>Mẹo nhanh:</strong> Sử dụng <Link href="/lab">Phòng pha chế</Link> trên OpenCosmetic để tự động quy đổi tỷ lệ <code>%</code> sang số <code>gram</code> thực tế cho quy mô mẻ bạn muốn làm (khuyên dùng mẻ thử 50 g – 100 g cho lần đầu).</li>
+      </ul>
 
-        <h2 id="can">Cân theo gam</h2>
-        <ul>
-          <li>Công thức ghi theo <strong>phần trăm khối lượng</strong>. Trang công thức tự quy đổi ra gam theo khối lượng mẻ bạn chọn.</li>
-          <li>Luôn cân, không đong theo thìa hay ml: tỷ trọng dầu, glycerin, nước khác nhau.</li>
-          <li>Bấm TARE (trừ bì) để cân trở về 0 trước mỗi nguyên liệu, cân từng nguyên liệu vào cốc riêng rồi mới gộp theo pha.</li>
-          <li>Nếu chất bảo quản dưới 0,1 g ở mẻ của bạn thì tăng khối lượng mẻ: sai số nhỏ cũng làm sai tỷ lệ nhiều.</li>
-        </ul>
+      <h2 id="ve-sinh">2. Vệ sinh &amp; Tiệt trùng Dụng cụ (Phòng chống Nhiễm khuẩn)</h2>
+      <p>Vi khuẩn và nấm mốc là kẻ thù lớn nhất của mỹ phẩm handmade. Trước khi pha chế:</p>
+      <ol>
+        <li><strong>Rửa sạch</strong> toàn bộ cốc thủy tinh, thìa khuấy, đầu máy đánh trứng và chai chiết bằng nước rửa chén, tráng lại bằng nước cất.</li>
+        <li><strong>Xịt đẫm Cồn Y tế 70%</strong> (Isopropyl Alcohol hoặc Ethanol 70°) lên toàn bộ bề mặt dụng cụ, mặt bàn thao tác và để khô tự nhiên hoàn toàn trước khi đong nguyên liệu. (Lưu ý: Dùng cồn 70° thay vì cồn 90° vì cồn 70° bay hơi chậm hơn, đủ thời gian phá vỡ màng tế bào vi khuẩn).</li>
+        <li><strong>Đeo găng tay y tế, khẩu trang</strong> và buộc gọn tóc trong suốt quá trình thao tác.</li>
+      </ol>
 
-        <h2 id="pha">Pha, nhiệt độ và nhũ hoá</h2>
-        <ul>
-          <li><strong>Pha nước</strong> (A) và <strong>pha dầu</strong> (B) thường đun cách thuỷ riêng tới khoảng 70–75 °C rồi mới trộn, khuấy mạnh để nhũ hoá.</li>
-          <li><strong>Pha nguội</strong> (C): hoạt chất, chất bảo quản, tinh dầu chịu nhiệt kém, thêm khi hỗn hợp dưới 40 °C.</li>
-          <li>Làm đúng nhiệt độ và thứ tự trong phần “Các bước” của công thức; nhũ tương sai nhiệt độ dễ tách lớp.</li>
-        </ul>
+      <h2 id="bao-quan">3. Quy tắc Bảo quản Bắt buộc</h2>
+      <ul>
+        <li><strong>Sản phẩm có chứa nước</strong> (Kem dưỡng, Gel, Toner, Sữa rửa mặt): <strong>BẮT BUỘC phải dùng chất bảo quản phổ rộng</strong> (như Phenoxyethanol + Ethylhexylglycerin, Liquid Germall Plus, hoặc hệ Sodium Benzoate + Potassium Sorbate ở pH thấp). Nước tinh khiết hay nước cất không có khả năng tự bảo quản; sản phẩm có nước không chất bảo quản có thể nhiễm khuẩn chỉ sau 2–3 ngày ngay cả khi bảo quản trong tủ lạnh.</li>
+        <li><strong>Sản phẩm khan, không chứa nước</strong> (Dầu dưỡng, Sáp dưỡng môi, Bơ dưỡng thể): Không cần chất bảo quản chống vi khuẩn, nhưng cần bổ sung <strong>Chất chống oxy hóa</strong> (như Vitamin E / Tocopherol ở mức <code>0,2%–0,5%</code>) để ngăn dầu nền bị ôi khét.</li>
+      </ul>
 
-        <h2 id="ph">Đo và chỉnh pH</h2>
-        <ul>
-          <li>Sản phẩm có nước nên đo pH khi đã nguội. Lấy vài gam pha loãng với nước cất theo hướng dẫn của bút đo nếu sản phẩm đặc.</li>
-          <li>Da khoẻ có pH hơi axit, nhiều sản phẩm bôi lưu nằm trong khoảng 4,5–6. Mỗi công thức ghi <strong>pH mục tiêu</strong> riêng; nhiều chất bảo quản chỉ hiệu quả trong một khoảng pH nhất định.</li>
-          <li>Chỉnh từng chút: axit citric (dung dịch 10–50%) để hạ pH, natri hydroxit hoặc arginine pha loãng để tăng; khuấy đều rồi đo lại.</li>
-        </ul>
+      <h2 id="ph">4. Kiểm soát Độ pH Chuẩn Sinh Lý Da</h2>
+      <p>Độ pH quyết định sự ổn định của công thức và sức khỏe hàng rào bảo vệ da:</p>
+      <ul>
+        <li><strong>Sản phẩm chăm sóc da mặt &amp; cơ thể</strong> (Kem, Gel, Toner): pH lý tưởng từ <strong>4,5–5,5</strong>.</li>
+        <li><strong>Sản phẩm làm sạch</strong> (Sữa rửa mặt, Dầu gội): pH lý tưởng từ <strong>5,0–6,0</strong>.</li>
+        <li><strong>Cách điều chỉnh pH:</strong> Nếu pH quá cao (kiềm), nhỏ từng giọt dung dịch Axit Citric (pha loãng 20%–50% với nước cất) hoặc Axit Lactic. Nếu pH quá thấp (axit), nhỏ từng giọt dung dịch NaOH 10% hoặc Arginine / TEA tùy công thức, khuấy đều và đo lại. NaOH ăn da: luôn đeo kính và găng tay khi dùng.</li>
+      </ul>
 
-        <h2 id="bao-quan">Chất bảo quản</h2>
-        <ul>
-          <li><strong>Sản phẩm có nước bắt buộc có hệ bảo quản phổ rộng</strong> (chống cả vi khuẩn lẫn nấm men, nấm mốc). Không có chất bảo quản, kem và lotion có thể nhiễm khuẩn trong vài ngày dù nhìn chưa thấy gì.</li>
-          <li>Vitamin E, chiết xuất hạt bưởi, tinh dầu <strong>không phải</strong> chất bảo quản. Vitamin E chỉ chống ôi dầu.</li>
-          <li>Dùng đúng liều và khoảng pH nhà sản xuất ghi; thư viện <Link href="/ingredients">nguyên liệu</Link> có giới hạn EU / ASEAN cho từng chất.</li>
-          <li>Sản phẩm khan (son dưỡng, bơ, dầu) không cần chất bảo quản diệt khuẩn nếu không lẫn nước, nhưng vẫn nên dùng chống oxy hoá cho dầu dễ ôi.</li>
-        </ul>
+      <h2 id="thu-kich-ung">5. Thử nghiệm Kích ứng (Patch Test) &amp; Ghi chép Mẻ pha</h2>
+      <ul>
+        <li><strong>Luôn ghi nhãn lên chai thành phẩm:</strong> Tên công thức, Ngày pha chế, Độ pH đo được và Hạn sử dụng dự kiến (thường từ 3–6 tháng cho mẻ pha tại nhà).</li>
+        <li><strong>Trước khi dùng cho vùng da rộng hoặc da mặt,</strong> hãy thoa một lượng nhỏ lên vùng da mỏng ở mặt trong cổ tay hoặc sau tai và theo dõi trong 24–48 giờ.</li>
+      </ul>
 
-        <h2 id="thu-kich-ung">Thử kích ứng</h2>
-        <ol>
-          <li>Bôi một ít sản phẩm lên mặt trong cẳng tay hoặc sau tai.</li>
-          <li>Để nguyên 24–48 giờ, không rửa nếu là sản phẩm bôi lưu.</li>
-          <li>Đỏ, ngứa, rát, nổi mẩn thì rửa sạch và không dùng. Ghi lại nguyên liệu nghi ngờ trong <Link href="/my/skin">hồ sơ da</Link> để tránh lần sau.</li>
-        </ol>
+      <h2 id="dau-hieu-hong">Dấu hiệu sản phẩm hỏng</h2>
+      <p>Bỏ ngay nếu thấy: đốm mốc, đổi màu, mùi chua hoặc mùi lạ, tách lớp không khuấy lại được, bọt khí hay chai phồng, váng trên mặt.</p>
 
-        <h2 id="luu-tru">Đóng chai, ghi nhãn, hạn dùng</h2>
-        <ul>
-          <li>Đóng chai ngay khi sản phẩm nguội, đậy kín, để nơi mát, tránh nắng. Sản phẩm không chất bảo quản phải để tủ lạnh và dùng trong vài ngày.</li>
-          <li>Dán nhãn ghi tên, ngày làm, hạn dùng, thành phần INCI: dùng nút <strong>“In nhãn chai”</strong> trên trang công thức.</li>
-          <li>Hạn dùng ghi trên công thức là ước tính khi làm đúng vệ sinh và bảo quản; khi nghi ngờ thì bỏ đi.</li>
-          <li>Ghi “Đã làm thử” trên trang công thức để theo dõi mẻ và giúp cộng đồng biết công thức nào ổn định.</li>
-        </ul>
-
-        <h2 id="dau-hieu-hong">Dấu hiệu sản phẩm hỏng</h2>
-        <p>Bỏ ngay nếu thấy: đốm mốc, đổi màu, mùi chua hoặc mùi lạ, tách lớp không khuấy lại được, bọt khí hay chai phồng, váng trên mặt.</p>
-
-        <h2 id="nhom-nhay-cam">Trẻ em, mang thai, da nhạy cảm</h2>
-        <ul>
-          <li>Không dùng tinh dầu cho trẻ dưới 2 tuổi; với trẻ lớn hơn dùng liều rất thấp và chọn loại phù hợp.</li>
-          <li>Phụ nữ mang thai, cho con bú nên hỏi bác sĩ trước khi dùng retinoid, tinh dầu, axit liều cao.</li>
-          <li>Da nhạy cảm nên chọn công thức không hương liệu, ít thành phần, và luôn thử kích ứng trước.</li>
-          <li>Nội dung trên OpenCosmetic không thay cho tư vấn y tế. Gặp kích ứng nặng hãy đi khám.</li>
-        </ul>
-
-        <p className="muted small mt-l">
-          Thấy hướng dẫn thiếu hoặc chưa đúng? Góp ý ở <Link href="/community">trang cộng đồng</Link>.
-        </p>
+      <h2 id="nhom-nhay-cam">Trẻ em, mang thai, da nhạy cảm</h2>
+      <ul>
+        <li>Không dùng tinh dầu cho trẻ dưới 2 tuổi; với trẻ lớn hơn dùng liều rất thấp và chọn loại phù hợp.</li>
+        <li>Phụ nữ mang thai, cho con bú nên tránh retinoid và hỏi bác sĩ trước khi dùng tinh dầu, axit liều cao.</li>
+        <li>Da nhạy cảm nên chọn công thức không hương liệu, ít thành phần, và luôn thử kích ứng trước.</li>
+        <li>Nội dung trên OpenCosmetic không thay cho tư vấn y tế. Gặp kích ứng nặng hãy đi khám.</li>
+      </ul>
     </DocLayout>
   )
 }

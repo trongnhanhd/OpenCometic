@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { getViewer } from '@/lib/supabase/server'
 import { EQUIP_CATEGORY, EQUIP_CATEGORY_ORDER, EQUIP_GUIDE, TECHNIQUES } from '@/lib/equipment-guide'
 import EquipIcon from '@/components/make/EquipIcon'
+import LabBasics from '@/components/make/LabBasics'
 import Icon from '@/components/Icon'
 import { BuyButtons, BuyNote } from '@/components/BuyLinks'
 import { loadBuyLinks } from '@/lib/buy-links-load'
@@ -11,8 +12,8 @@ import { toggleEquipmentItem } from '@/app/my/equipment/actions'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
-  title: 'Dụng cụ và thao tác pha chế',
-  description: 'Hình minh hoạ dụng cụ cần có, cách dùng, lỗi hay gặp và thứ tự các thao tác khi tự làm mỹ phẩm: sát khuẩn, cân, đun cách thuỷ, nhũ hoá, thêm pha nguội, đo pH, đóng chai.',
+  title: 'Dụng cụ và Thao tác Pha chế Chuẩn R&D',
+  description: '5 dụng cụ thiết yếu khi tự làm mỹ phẩm và kỹ thuật pha chế theo thứ tự Pha A, B, C: phân tán, gia nhiệt 70–75 °C, nhũ hóa, thêm pha nguội dưới 40 °C, đo pH.',
   alternates: { canonical: '/equipment' },
 }
 
@@ -50,35 +51,19 @@ export default async function EquipmentPage() {
   return (
     <>
       <header className="page-head">
-        <h1>Dụng cụ và thao tác pha chế</h1>
+        <h1>Dụng cụ và Thao tác Pha chế Chuẩn R&amp;D</h1>
         <p className="lead">
-          Nhận diện dụng cụ, cách dùng đúng và thứ tự thao tác chung của hầu hết công thức. Mỗi công thức có sơ đồ quy trình riêng và
-          chế độ <strong>làm từng bước</strong> dựa trên phần này. <Link href="/my/equipment">Đánh dấu dụng cụ bạn đang có</Link> để biết công thức nào làm được ngay.
-          {user && <> Bấm “+ Bộ dụng cụ” trên từng dụng cụ để thêm vào bộ dụng cụ của bạn.</>}
+          Bạn không cần đầu tư hàng chục triệu đồng cho thiết bị phòng thí nghiệm ngay từ đầu, nhưng cần trang bị đúng các dụng cụ cơ bản dưới đây
+          để đảm bảo độ chính xác của công thức.
         </p>
       </header>
       <Flash />
 
-      <section className="card">
-        <h2 className="mt-0">Thứ tự chế tạo chung</h2>
-        <p className="small muted">Bấm vào từng thao tác để xem cách làm. Công thức không đun bỏ qua bước đun và nhũ hoá; công thức không có nước bỏ qua đo pH.</p>
-        <ol className="tech-strip">
-          {TECHNIQUES.map((t, i) => (
-            <li key={t.id}>
-              <a href={`#${t.id}`}>
-                <span className="tech-n">{i + 1}</span>
-                <EquipIcon id={t.id} size={40} />
-                <span className="small">{t.name}</span>
-                {t.temp && <span className="tiny muted">{t.temp[0]}–{t.temp[1]} °C</span>}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <LabBasics />
 
       <section>
-        <h2>Bộ dụng cụ tối thiểu</h2>
-        <p className="small muted">Cần cho mọi công thức (bút đo pH bắt buộc với công thức có nước).</p>
+        <h2>Bộ dụng cụ tối thiểu của bạn</h2>
+        <p className="small muted">Gồm cả đồ bảo hộ, cồn và chai lọ. <Link href="/my/equipment">Đánh dấu dụng cụ bạn đang có</Link> để biết công thức nào làm được ngay.</p>
         {user && missingEssentials.length > 0 && (
           <form action={toggleEquipmentItem} className="mb-s">
             {missingEssentials.map((e) => <input key={e.id} type="hidden" name="equipment_id" value={e.id} />)}
@@ -95,7 +80,7 @@ export default async function EquipmentPage() {
         </ul>
       </section>
 
-      <h2>Dụng cụ</h2>
+      <h2>Cách dùng từng dụng cụ</h2>
       {Object.keys(buyLinks).length > 0 && <div className="mb-s"><BuyNote /></div>}
       <div className="equip-cards">
         {EQUIP_CATEGORY_ORDER.flatMap((cat) => list.filter((e) => e.category === cat)).map((e) => {
@@ -126,7 +111,22 @@ export default async function EquipmentPage() {
         })}
       </div>
 
-      <h2>Thao tác</h2>
+      <section>
+        <h2>Cách làm từng thao tác</h2>
+        <p className="small muted">Bấm vào từng thao tác để xem cách làm. Công thức không đun bỏ qua bước đun và nhũ hoá; công thức không có nước bỏ qua đo pH.</p>
+        <ol className="tech-strip">
+          {TECHNIQUES.map((t, i) => (
+            <li key={t.id}>
+              <a href={`#${t.id}`}>
+                <span className="tech-n">{i + 1}</span>
+                <EquipIcon id={t.id} size={40} />
+                <span className="small">{t.name}</span>
+                {t.temp && <span className="tiny muted">{t.temp[0]}–{t.temp[1]} °C</span>}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
       <div className="tech-cards">
         {TECHNIQUES.map((t, i) => (
           <article key={t.id} id={t.id} className="card tech-card">
@@ -158,7 +158,7 @@ export default async function EquipmentPage() {
         ))}
       </div>
       <p className="muted small">
-        Xem thêm <Link href="/guide">Hướng dẫn cho người mới</Link> về chất bảo quản, thử kích ứng và dấu hiệu sản phẩm hỏng.
+        Xem thêm <Link href="/guide">Bắt đầu từ đây</Link> về vệ sinh, chất bảo quản, độ pH và thử kích ứng.
       </p>
     </>
   )
