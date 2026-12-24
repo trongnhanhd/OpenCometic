@@ -9,7 +9,7 @@ import ErrorReporter from '@/components/ErrorReporter'
 import ServiceWorker from '@/components/ServiceWorker'
 import ThemeToggle from '@/components/ThemeToggle'
 import NavMenus from '@/components/NavMenus'
-import Icon, { ICON_FONT_URL } from '@/components/Icon'
+import Icon from '@/components/Icon'
 import NavGroup from '@/components/NavGroup'
 import NavLink from '@/components/NavLink'
 import { LogoSvg } from '@/lib/brand-icon'
@@ -123,7 +123,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="vi" suppressHydrationWarning className={`${playfair.variable} ${raleway.variable} ${redHatMono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-        <link rel="stylesheet" href={ICON_FONT_URL} />
       </head>
       <body>
         <ErrorReporter />

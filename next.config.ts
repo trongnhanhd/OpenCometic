@@ -34,7 +34,11 @@ const nextConfig: NextConfig = {
     return [{ source: '/@:handle', destination: '/s/:handle' }, { source: '/%40:handle', destination: '/s/:handle' }]
   },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }]
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      // Đường dẫn có mã phiên bản (lib/icon-sprite.ts) nên lưu lâu được
+      { source: '/icons.svg', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+    ]
   },
 }
 

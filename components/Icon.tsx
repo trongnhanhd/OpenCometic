@@ -1,4 +1,6 @@
-// Biểu tượng Material Symbols Outlined theo bộ nhận diện (chỉ tải các icon trong ICON_NAMES để nhẹ trang)
+import { ICON_SPRITE } from '@/lib/icon-sprite'
+
+/** Biểu tượng Material Symbols Outlined theo bộ nhận diện. Thêm tên ở đây thì chạy lại node scripts/gen-icons.mts. */
 export const ICON_NAMES = [
   'add_circle', 'auto_awesome', 'biotech', 'brightness_auto', 'chat_bubble_outline', 'compare_arrows', 'content_copy', 'dark_mode',
   'bookmarks', 'delete', 'edit', 'explore', 'face', 'favorite', 'forum', 'gavel', 'groups', 'inventory_2', 'light_mode', 'monitoring',
@@ -14,14 +16,11 @@ export const ICON_NAMES = [
 ] as const
 export type IconName = (typeof ICON_NAMES)[number]
 
-export const ICON_FONT_URL =
-  'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0' +
-  `&icon_names=${[...ICON_NAMES].sort().join(',')}&display=block`
-
+/** Hình vẽ lấy từ /icons.svg của chính trang này, nên máy chặn phông chữ của Google vẫn thấy biểu tượng và không bao giờ hiện tên biểu tượng thành chữ. */
 export default function Icon({ name, fill, className, label }: { name: IconName; fill?: boolean; className?: string; label?: string }) {
   return (
     <span className={['icon', fill ? 'fill' : '', className ?? ''].filter(Boolean).join(' ')} aria-hidden={label ? undefined : true} aria-label={label} role={label ? 'img' : undefined}>
-      {name}
+      <svg width="1em" height="1em" fill="currentColor" focusable="false" aria-hidden="true"><use href={`${ICON_SPRITE}#${name}`} /></svg>
     </span>
   )
 }
