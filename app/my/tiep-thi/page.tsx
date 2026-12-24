@@ -18,6 +18,12 @@ export const metadata: Metadata = { title: 'Tiếp thị liên kết', robots: {
 type Shop = {
   owner_id: string; shop: string; open: boolean; commission_pct: number; hold_days: number; terms: string | null; kits: number; paid_vnd: number; overdue: number
   code: string | null; status: string | null; payout_info: string | null; clicks: number | null; orders: number; holding_vnd: number; due_vnd: number; sent_vnd: number; received_vnd: number
+  own_rate: boolean; kit_rates: { id: number; title: string; pct: number }[] | null
+}
+
+function KitRates({ s }: { s: Shop }) {
+  if (!s.kit_rates?.length) return null
+  return <p className="small m-0">Mức riêng: {s.kit_rates.map((k, i) => <span key={k.id}>{i > 0 && ', '}<Link href={`/kits/${k.id}`}>{k.title}</Link> {k.pct}%</span>)}.</p>
 }
 
 function PayoutForm({ s, submit }: { s: Shop; submit: string }) {
@@ -73,7 +79,8 @@ export default async function AffiliatePage() {
                   <h3 className="m-0">{s.shop}</h3>
                   {s.open && s.status === 'active' ? (
                     <>
-                      <p className="small m-0">Hoa hồng {s.commission_pct}%, {s.clicks} lượt mở, {s.orders} đơn. <Link href={`/kits?ch=${s.owner_id}`}>{s.kits} bộ kit</Link></p>
+                      <p className="small m-0">Hoa hồng {s.commission_pct}%{s.own_rate && ' (mức riêng của bạn)'}, {s.clicks} lượt mở, {s.orders} đơn. <Link href={`/kits?ch=${s.owner_id}`}>{s.kits} bộ kit</Link></p>
+                      <KitRates s={s} />
                       <ShareButtons url={`${SITE_URL}/tl/${s.code}`} title={s.shop} text={`Bộ kit tự làm mỹ phẩm của ${s.shop}`} label="Chia sẻ liên kết của bạn" />
                       <p className="small muted m-0">Mở trang một bộ kit của cửa hàng để lấy liên kết riêng cho bộ kit đó.</p>
                     </>
@@ -116,6 +123,7 @@ export default async function AffiliatePage() {
                   <dt>Đang bán</dt><dd><Link href={`/kits?ch=${s.owner_id}`}>{s.kits} bộ kit</Link></dd>
                   <dt>Đã trả</dt><dd>{formatVnd(s.paid_vnd)}{s.overdue > 0 && <span className="chip danger ml-s">{s.overdue} khoản trả chậm</span>}</dd>
                 </dl>
+                <KitRates s={s} />
                 {s.terms && <p className="small prewrap m-0"><strong>Quy định:</strong> {s.terms}</p>}
                 <PayoutForm s={s} submit="Tham gia" />
               </div>

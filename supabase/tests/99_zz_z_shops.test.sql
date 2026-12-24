@@ -87,6 +87,49 @@ select tests.ok((select affiliate_id is null and commission_pct = 0 and discount
 select pg_temp.act('c2');
 select tests.ok((select error like '%hết lượt%' from public.quote_kit(:k1, 2, 'KHAI20')), 'hết tổng số lượt');
 
+-- Mức hoa hồng riêng (20270113000000_commission_rates.sql)
+savepoint rates;
+create function pg_temp.order_pct(p_kit bigint, p_code text) returns int language plpgsql as $$
+declare v int;
+begin
+  insert into public.kit_requests (kit_id, quantity, recipient, phone, province, address, payment, affiliate_code)
+  values (p_kit, 1, 'Mai', '0901234569', 'ha-noi', '14 Cầu Giấy', 'cod', p_code) returning commission_pct into v;
+  delete from public.kit_requests where user_id = auth.uid() and status = 'pending' and recipient = 'Mai';
+  return v;
+end $$;
+select tests.throws(format('select public.set_kit_rate(%s, 5)', :k1), 'Không tìm thấy', 'người khác không đặt mức cho bộ kit');
+select tests.throws($$select public.set_affiliate_rate((select id from public.shop_affiliates), 40)$$, 'Không tìm thấy', 'người khác không đặt mức cho người tiếp thị');
+select tests.eq(pg_temp.order_pct(:k1, :'code'), 10, 'mặc định theo mức chung');
+select pg_temp.act('d1');
+select tests.throws($$select public.set_affiliate_rate((select id from public.shop_affiliates), 40)$$, 'Không tìm thấy', 'không tự nâng mức của mình');
+select tests.throws($$update public.shop_affiliates set commission_pct = 40$$, 'permission denied', 'không tự sửa thẳng mức');
+select pg_temp.act('b1');
+select tests.throws($$update public.shop_affiliates set commission_pct = 40$$, 'permission denied', 'cửa hàng đổi mức qua hàm để người tiếp thị được báo');
+select tests.throws($$select public.set_affiliate_rate((select id from public.shop_affiliates), 51)$$, '1 đến 50', 'mức quá cao');
+select public.set_affiliate_rate((select id from public.shop_affiliates), 20);
+select public.set_affiliate_rate((select id from public.shop_affiliates), 20);
+select pg_temp.act('c2');
+select tests.eq(pg_temp.order_pct(:k1, :'code'), 20, 'mức riêng của người tiếp thị');
+select pg_temp.act('d1');
+select tests.eq((select count(*) from public.notifications where title like '%thành 20\%')::int, 1, 'đổi mức thì báo một lần');
+select tests.ok((select commission_pct = 20 and own_rate and kit_rates is null from public.affiliate_shops()), 'người tiếp thị thấy mức của mình');
+select pg_temp.act('b1');
+select public.set_kit_rate(:k1, 5);
+select pg_temp.act('c2');
+select tests.eq(pg_temp.order_pct(:k1, :'code'), 5, 'mức của bộ kit đứng trước');
+select tests.eq((select count(*) from public.shop_kit_rates)::int, 0, 'người ngoài không đọc bảng mức');
+select tests.ok((select commission_pct = 10 and not own_rate and kit_rates -> 0 ->> 'pct' = '5' from public.affiliate_shops()), 'người chưa tham gia thấy mức chung và mức bộ kit');
+select tests.eq((select count(*) from public.my_kit_link(:k1))::int, 0, 'người chưa tham gia không có liên kết');
+select pg_temp.act('d1');
+select tests.eq((select code || '|' || commission_pct from public.my_kit_link(:k1)), :'code' || '|5', 'trang bộ kit hiện đúng mức');
+select pg_temp.act('b1');
+select tests.eq((select commission_pct from public.kit_requests where id = :r1), 10, 'đơn đã đặt giữ mức cũ');
+select public.set_kit_rate(:k1, null);
+select public.set_affiliate_rate((select id from public.shop_affiliates), null);
+select pg_temp.act('c2');
+select tests.eq(pg_temp.order_pct(:k1, :'code'), 10, 'bỏ mức riêng thì về mức chung');
+rollback to savepoint rates;
+
 -- b1 gửi hàng: ghi hoa hồng; c1 nhận hàng: tới hạn sớm hơn
 select pg_temp.act('b1');
 update public.shop_programs set commission_pct = 50;

@@ -8,7 +8,7 @@ import { discountText, vnDate } from '@/lib/promotions'
 import { AUTO_CONFIRM_DAYS } from '@/lib/commissions'
 import { CHANNEL, SHOP_COMMISSION_SELECT, offerTerms, shopCommissionState, type ShopCommission } from '@/lib/shops'
 import { getViewer } from '@/lib/supabase/server'
-import { createPromo, editPromo, payCommissions, saveProgram, setAffiliateStatus, togglePromo, voidCommission } from './actions'
+import { createPromo, editPromo, payCommissions, saveProgram, setAffiliateRate, setAffiliateStatus, setKitRate, togglePromo, voidCommission } from './actions'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Cửa hàng của tôi', robots: { index: false } }
@@ -17,7 +17,7 @@ type Promo = {
   id: number; channel: 'kits' | 'store'; supplier_id: number | null; title_vi: string; code: string | null; percent: number | null; amount_vnd: number | null
   max_discount_vnd: number | null; min_order_vnd: number; starts_at: string; ends_at: string | null; max_uses: number | null; per_member: number | null; kit_id: number | null; listed: boolean; active: boolean; hidden_reason: string | null
 }
-type Affiliate = { id: number; member_id: string; payout_info: string; status: string; clicks: number; created_at: string; member: { display_name: string } | null }
+type Affiliate = { id: number; member_id: string; payout_info: string; status: string; clicks: number; commission_pct: number | null; created_at: string; member: { display_name: string } | null }
 type Order = { promo_id: number | null; affiliate_id: number | null; quantity: number; unit_price_vnd: number | null; discount_vnd: number; status: string }
 
 /** Ngày theo giờ Việt Nam, dạng YYYY-MM-DD cho ô chọn ngày */
@@ -29,22 +29,24 @@ const promoState = (p: Promo) =>
 export default async function MyShopPage() {
   const { supabase, user, isStaff } = await getViewer()
   if (!user) redirect('/login?next=/my/cua-hang')
-  const [{ data: untilRow }, { data: shopRows }, { data: kitRows }, { data: promoRows }, { data: program }, { data: affRows }, { data: comRows }, { data: dueRows }, { data: orderRows }, { count: onSale }] = await Promise.all([
+  const [{ data: untilRow }, { data: shopRows }, { data: kitRows }, { data: promoRows }, { data: program }, { data: affRows }, { data: comRows }, { data: dueRows }, { data: orderRows }, { count: onSale }, { data: rateRows }] = await Promise.all([
     supabase.rpc('my_business_until'),
     supabase.from('suppliers').select('id, name').eq('owner_id', user.id).order('id'),
     supabase.from('recipe_kits').select('id, title, status').eq('seller_id', user.id).order('id', { ascending: false }).limit(200),
     supabase.from('shop_promos').select('*').eq('owner_id', user.id).order('created_at', { ascending: false }).limit(100),
     supabase.from('shop_programs').select('enabled, commission_pct, hold_days, terms').eq('owner_id', user.id).maybeSingle(),
-    supabase.from('shop_affiliates').select('id, member_id, payout_info, status, clicks, created_at, member:profiles!shop_affiliates_member_id_fkey(display_name)').eq('owner_id', user.id).order('created_at', { ascending: false }).limit(500),
+    supabase.from('shop_affiliates').select('id, member_id, payout_info, status, clicks, commission_pct, created_at, member:profiles!shop_affiliates_member_id_fkey(display_name)').eq('owner_id', user.id).order('created_at', { ascending: false }).limit(500),
     supabase.from('shop_commissions').select(SHOP_COMMISSION_SELECT).eq('owner_id', user.id).order('created_at', { ascending: false }).limit(100),
     supabase.from('shop_commissions').select('member_id, amount_vnd, denied_at, note').eq('owner_id', user.id).eq('status', 'pending').lte('available_at', new Date().toISOString()).limit(1000),
     supabase.from('kit_requests').select('promo_id, affiliate_id, quantity, unit_price_vnd, discount_vnd, status, kit:recipe_kits!inner(seller_id)').eq('kit.seller_id', user.id).not('status', 'in', '(declined,withdrawn,returned)').limit(1000),
     supabase.from('premium_plans').select('id', { count: 'exact', head: true }).eq('tier', 'business').eq('active', true),
+    supabase.from('shop_kit_rates').select('kit_id, commission_pct').eq('owner_id', user.id).order('commission_pct', { ascending: false }).limit(200),
   ])
   const until = untilRow as string | null
   const on = isStaff || isFuture(until)
   const shops = (shopRows ?? []) as { id: number; name: string }[]
   const kits = (kitRows ?? []) as { id: number; title: string; status: string }[]
+  const kitRates = (rateRows ?? []) as { kit_id: number; commission_pct: number }[]
   const kitTitle = new Map(kits.map((k) => [k.id, k.title]))
   const promos = (promoRows ?? []) as Promo[]
   const affiliates = (affRows ?? []) as unknown as Affiliate[]
@@ -210,16 +212,49 @@ export default async function MyShopPage() {
         </div>
       )}
 
+      {program && (kits.length > 0 && on || kitRates.length > 0) && (
+        <section id="muc-bo-kit" className="mb-l">
+          <h2>Hoa hồng theo bộ kit</h2>
+          {kitRates.length > 0 && (
+            <div className="table-wrap data-table"><table>
+              <thead><tr><th>Bộ kit</th><th className="num">Hoa hồng</th><th><span className="sr-only">Thao tác</span></th></tr></thead>
+              <tbody>{kitRates.map((r) => (
+                <tr key={r.kit_id}>
+                  <td><Link href={`/kits/${r.kit_id}`}>{kitTitle.get(r.kit_id) ?? `Bộ kit #${r.kit_id}`}</Link></td>
+                  <td className="num">{r.commission_pct}%</td>
+                  <td><form action={setKitRate}><input type="hidden" name="kit_id" value={r.kit_id} /><button className="btn secondary pill small-btn" type="submit" name="clear" value="1">Bỏ mức riêng</button></form></td>
+                </tr>
+              ))}</tbody>
+            </table></div>
+          )}
+          {on && kits.some((k) => k.status !== 'hidden') && (
+            <form action={setKitRate} className="promo-form">
+              <label className="field"><span>Bộ kit</span><select name="kit_id" required defaultValue=""><option value="" disabled>Chọn bộ kit</option>{kits.filter((k) => k.status !== 'hidden').map((k) => <option key={k.id} value={k.id}>{k.title}</option>)}</select></label>
+              <label className="field rate-field"><span>Hoa hồng (%)</span><input name="pct" type="number" min={1} max={50} required /></label>
+              <button className="btn pill" type="submit">Đặt mức</button>
+            </form>
+          )}
+          <p className="small muted">Mức của bộ kit được dùng trước, rồi tới mức của từng người, cuối cùng là mức chung {program.commission_pct}%. Đơn đã đặt giữ mức cũ.</p>
+        </section>
+      )}
+
       <section id="tiep-thi" className="mb-l">
         <h2>Người tiếp thị</h2>
         {affiliates.length === 0 ? <p className="muted">Chưa có ai tham gia. Người muốn tiếp thị tìm thấy cửa hàng ở <Link href="/my/tiep-thi">trang Tiếp thị liên kết</Link>.</p> : (
-          <div className="table-wrap data-table"><table>
-            <thead><tr><th>Thành viên</th><th className="num">Lượt mở</th><th className="num">Đơn</th><th>Trạng thái</th><th><span className="sr-only">Thao tác</span></th></tr></thead>
+          <div className="table-wrap data-table report-table"><table>
+            <thead><tr><th>Thành viên</th><th className="num">Lượt mở</th><th className="num">Đơn</th><th>Hoa hồng (%)</th><th>Trạng thái</th><th><span className="sr-only">Thao tác</span></th></tr></thead>
             <tbody>{affiliates.map((a) => (
               <tr key={a.id}>
                 <td>{a.member?.display_name ?? 'Thành viên'}<div className="row-sub">từ {vnDate(a.created_at)}</div></td>
-                <td className="num">{a.clicks}</td><td className="num">{sales.get(a.id) ?? 0}</td>
-                <td><span className={`chip${a.status === 'active' ? ' mint' : ''}`}>{a.status === 'active' ? 'Đang hoạt động' : 'Đã ngừng'}</span></td>
+                <td className="num" data-label="Lượt mở">{a.clicks}</td><td className="num" data-label="Đơn">{sales.get(a.id) ?? 0}</td>
+                <td data-label="Hoa hồng (%)">{on ? (
+                  <form action={setAffiliateRate} className="rate-form">
+                    <input type="hidden" name="id" value={a.id} />
+                    <input name="pct" type="number" min={1} max={50} defaultValue={a.commission_pct ?? ''} placeholder={String(program?.commission_pct ?? '')} aria-label={`Hoa hồng riêng cho ${a.member?.display_name ?? 'thành viên'}, phần trăm`} />
+                    <button className="btn secondary pill small-btn" type="submit">Lưu</button>
+                  </form>
+                ) : `${a.commission_pct ?? program?.commission_pct ?? ''}%`}</td>
+                <td data-label="Trạng thái"><span className={`chip${a.status === 'active' ? ' mint' : ''}`}>{a.status === 'active' ? 'Đang hoạt động' : 'Đã ngừng'}</span></td>
                 <td>
                   <form action={setAffiliateStatus}>
                     <input type="hidden" name="id" value={a.id} />
@@ -230,6 +265,7 @@ export default async function MyShopPage() {
             ))}</tbody>
           </table></div>
         )}
+        {affiliates.length > 0 && on && <p className="small muted">Để trống ô hoa hồng thì người đó theo mức chung. Khi bạn đổi, họ được báo.</p>}
       </section>
 
       {commissions.length > 0 && (

@@ -43,7 +43,7 @@ export default async function KitPage({ params, searchParams }: { params: Promis
     supabase.from('kit_request_counts').select('accepted').eq('kit_id', id).maybeSingle(),
     loadOffers(supabase, k.seller_id),
     // Người đang tiếp thị cho cửa hàng này lấy liên kết riêng của bộ kit
-    user && !isSeller ? supabase.from('shop_affiliates').select('code').eq('owner_id', k.seller_id).eq('member_id', user.id).eq('status', 'active').maybeSingle() : Promise.resolve({ data: null }),
+    user && !isSeller ? supabase.rpc('my_kit_link', { p_kit: id }).maybeSingle<{ code: string; commission_pct: number }>() : Promise.resolve({ data: null }),
   ])
   if (!r) notFound()
   const reqs = (reqData ?? []) as unknown as KitRequest[]
@@ -164,7 +164,8 @@ export default async function KitPage({ params, searchParams }: { params: Promis
           <div className="card panel">
             <h2 className="aside-title"><Icon name="share" /> Liên kết tiếp thị của bạn</h2>
             <ShareButtons url={`${SITE_URL}/tl/${affiliate.code}?k=${k.id}`} title={k.title} text={`Bộ kit “${k.title}”`} label="Chia sẻ bộ kit này" />
-            <p className="small muted m-0 mt-s">Nói rõ bạn được hưởng hoa hồng khi chia sẻ. <Link href="/my/tiep-thi">Xem số liệu</Link></p>
+            <p className="small m-0 mt-s">Hoa hồng <strong>{affiliate.commission_pct}%</strong> tiền hàng.</p>
+            <p className="small muted m-0">Nói rõ bạn được hưởng hoa hồng khi chia sẻ. <Link href="/my/tiep-thi">Xem số liệu</Link></p>
           </div>
         )}
         {isSeller && k.status !== 'hidden' && (

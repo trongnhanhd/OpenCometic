@@ -63,6 +63,7 @@ export const EXPORT_SOURCES: ExportSource[] = [
   { key: 'kit_requests', table: 'kit_requests', owner: 'user_id', select: '*, kit_disputes(kind, body, seller_reply, status, outcome, decision, created_at)', label: 'Đơn mua bộ kit và khiếu nại' },
   { key: 'shop_promos', table: 'shop_promos', owner: 'owner_id', label: 'Khuyến mãi của cửa hàng' },
   { key: 'shop_programs', table: 'shop_programs', owner: 'owner_id', label: 'Chương trình tiếp thị của cửa hàng' },
+  { key: 'shop_kit_rates', table: 'shop_kit_rates', owner: 'owner_id', label: 'Mức hoa hồng riêng theo bộ kit' },
   { key: 'shop_affiliates', table: 'shop_affiliates', owner: 'member_id', label: 'Cửa hàng bạn tiếp thị' },
   { key: 'shop_commissions', table: 'shop_commissions', owner: 'member_id', label: 'Hoa hồng tiếp thị' },
   { key: 'shop_commissions_owed', table: 'shop_commissions', owner: 'owner_id', label: 'Hoa hồng cửa hàng của bạn trả' },
