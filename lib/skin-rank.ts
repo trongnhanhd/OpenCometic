@@ -8,7 +8,7 @@ import type { ProfileInput } from './skin-research'
 
 export type RankRow = {
   ingredient_id: string; name_vi: string; inci_name: string; functions: string[]
-  comedogenic_rating: number | null; irritation_risk: number | null; skin_benefits: string[]
+  comedogenic_rating: number | null; comedogenic_basis: string | null; irritation_risk: number | null; skin_benefits: string[]
   match_score: number; is_flagged: boolean; flagged_by: string[]; matched_benefits: string[]; reason_vi: string
 }
 export type SkinRecipe = {

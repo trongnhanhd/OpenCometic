@@ -5,10 +5,12 @@
 --     J. Am. Acad. Dermatol. 10:96–105 (https://pubmed.ncbi.nlm.nih.gov/6229554/)
 --   Morris, Kwan 1983, "Use of the rabbit ear model in evaluating the comedogenic potential of cosmetic ingredients",
 --     J. Soc. Cosmet. Chem. 34:215–225, bảng II–V (https://library.scconline.org/v034n05/1)
+--   Arquette và cộng sự, J Cosmet Sci 1998 49:377-383 (dầu jojoba, sinh thiết nang lông trên da người)
+--   Báo cáo an toàn CIR về alkyl ester, 2013
 -- Cách lấy số: ưu tiên Fulton 1989, rồi 1983, rồi 1984. Kết quả là một khoảng thì lấy giữa khoảng, làm tròn lên.
--- Số đang có mà nằm trong khoảng đo thì giữ nguyên. Chất chưa ai đo thì để null, không suy từ chất tương tự và không lấy từ
+-- Số đang có mà nằm trong khoảng đo thì giữ nguyên. Chất chưa ai đo thì để null ở bảng này (ước tính nằm riêng, xem migration kế tiếp) và không lấy từ
 -- bảng truyền miệng trên mạng (các bảng đó mâu thuẫn nhau và không có phép đo gốc).
--- Mọi phép đo ở đây làm trên tai thỏ, nhạy hơn da người, nên chỉ dùng để tham khảo.
+-- Trừ dầu jojoba, mọi phép đo ở đây làm trên tai thỏ, nhạy hơn da người, nên chỉ dùng để tham khảo.
 
 alter table public.ingredient_skin_traits
   add column comedogenic_note text check (char_length(comedogenic_note) <= 200);
@@ -196,6 +198,16 @@ update public.ingredient_skin_traits t
   ('ing_zinc_oxide', 1, 1, 1, 'Fulton 1989: 1'),
   ('ing_zinc_stearate', 0, 0, 0, 'Fulton 1989: 0. Fulton 1984: 0')
   ) c (ingredient_id, grade, low, high, note)
+ where c.ingredient_id = t.ingredient_id;
+
+-- Phép đo khác: trên da người (dầu jojoba) và báo cáo an toàn CIR về alkyl ester
+update public.ingredient_skin_traits t
+   set comedogenic = c.grade, comedogenic_note = c.note
+  from (values
+  ('ing_jojoba', 0, 'Arquette 1998, trên da người: không khác mẫu trắng. Fulton 1989: 0–2'),
+  ('ing_hydrogenated_jojoba_oil', 0, 'Arquette 1998, trên da người: không khác mẫu trắng'),
+  ('ing_cetearyl_isononanoate', 0, 'CIR 2013: không gây bít tắc ở 10–100%')
+  ) c (ingredient_id, grade, note)
  where c.ingredient_id = t.ingredient_id;
 
 alter table public.ingredient_skin_traits

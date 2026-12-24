@@ -30,7 +30,7 @@ function Table({ items }: { items: Match[] }) {
           <tr key={m.ing.id}>
             <td><strong>{m.ing.name_vi}</strong> <span className="tiny muted">{m.ing.inci}</span></td>
             <td className="num"><strong>{m.score}</strong></td>
-            <td className="num">{rate(m.comedogenic)}</td><td className="num">{rate(m.irritation)}</td><td className="num">{rangeOf(m.ing)}</td>
+            <td className="num">{m.comedoBasis === 'estimate' ? '~' : ''}{rate(m.comedogenic)}</td><td className="num">{rate(m.irritation)}</td><td className="num">{rangeOf(m.ing)}</td>
             <td>{[m.reason, ...m.cons, ...m.pros].join('. ')}</td>
           </tr>
         ))}

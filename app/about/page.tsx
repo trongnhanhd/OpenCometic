@@ -61,7 +61,7 @@ export default async function About() {
             tinh dầu 0,5%). Sản phẩm rửa trôi chỉ tính khoảng một phần ba, trừ chất tẩy rửa và hạt tẩy da chết.</li>
           <li>Mỗi đặc tính có trọng số cộng hoặc trừ riêng cho từng loại da. Ví dụ bơ giàu dưỡng cộng nhiều cho da khô nhưng trừ với
             da dầu; tinh dầu và hương liệu trừ mạnh với da nhạy cảm; chất kiểm soát dầu cộng cho da dầu, trừ nhẹ với da khô.</li>
-          <li>Dầu, bơ có chỉ số bít tắc từ 3 trở lên trong sản phẩm lưu trên da bị trừ điểm, nặng nhất với da dầu. Sản phẩm có pH dưới 4
+          <li>Dầu, bơ có chỉ số bít tắc (số có nguồn, không tính số ước tính) từ 3 trở lên trong sản phẩm lưu trên da bị trừ điểm, nặng nhất với da dầu. Sản phẩm có pH dưới 4
             bị trừ điểm với da nhạy cảm và da khô.</li>
           <li>Điểm = 60 + tổng điểm cộng trừ, giới hạn 5–98. Từ 80 là rất phù hợp, 65–79 phù hợp, 50–64 cân nhắc, dưới 50 không khuyến nghị.</li>
         </ol>

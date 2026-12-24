@@ -22,6 +22,7 @@ export type Match = {
   tier: Tier
   flagged: boolean
   comedogenic: number | null
+  comedoBasis: string | null
   irritation: number | null
   usePct: number
   reason: string
@@ -105,5 +106,5 @@ export function judgeRow(row: RankRow, ing: LabIngredient, p: ProfileInput, fb?:
   // 50 là trung tính: dùng được, chọn theo chức năng trong công thức
   let tier: Tier = avoid || score < 30 ? 'avoid' : score >= 75 ? 'top' : score >= 45 ? 'good' : 'maybe'
   if (f?.signal === 'suspect' && tier !== 'avoid') tier = 'maybe'
-  return { ing, score, tier, flagged: row.is_flagged, comedogenic: row.comedogenic_rating, irritation: row.irritation_risk, usePct: scorePct(ing), reason: row.reason_vi, pros, cons, note }
+  return { ing, score, tier, flagged: row.is_flagged, comedogenic: row.comedogenic_rating, comedoBasis: row.comedogenic_basis, irritation: row.irritation_risk, usePct: scorePct(ing), reason: row.reason_vi, pros, cons, note }
 }

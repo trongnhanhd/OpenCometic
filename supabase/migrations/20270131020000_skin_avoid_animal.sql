@@ -1,5 +1,5 @@
 -- Thêm lựa chọn tránh thành phần nguồn gốc động vật (mã 'animal', hoặc ưu tiên 'vegan' trong hồ sơ da) vào xếp hạng nguyên liệu và gợi ý công thức.
--- Chỉ thay thân hàm, giữ nguyên tham số, kết quả trả về và quyền.
+-- Xếp hạng trả thêm comedogenic_basis và ghi rõ khi chỉ số bít tắc là ước tính; gợi ý công thức chỉ dùng số có nguồn.
 create or replace function public.skin_avoid_terms(p_tags text[])
 returns table (label text, codes text[], term text)
 language sql immutable set search_path = '' as $$
@@ -79,14 +79,16 @@ begin
   avoid_text := exists (select 1 from unnest(avoid_terms) x where x is not null);
 end $$;
 
-create or replace function public.rank_ingredients_for_skin(
+-- Thêm cột comedogenic_basis nên phải tạo lại
+drop function public.rank_ingredients_for_skin(text, text[], text[], text, integer, integer, text, text[], boolean);
+create function public.rank_ingredients_for_skin(
   p_skin_type text default null, p_concerns text[] default null, p_avoid_tags text[] default null,
   p_category_filter text default null, p_limit integer default 50, p_offset integer default 0,
   p_sensitivity text default null, p_ids text[] default null, p_worst_first boolean default false)
 returns table (
   ingredient_id text, name_vi text, inci_name text, functions text[],
   comedogenic_rating smallint, irritation_risk smallint, skin_benefits text[],
-  match_score integer, is_flagged boolean, flagged_by text[], matched_benefits text[], reason_vi text)
+  match_score integer, is_flagged boolean, flagged_by text[], matched_benefits text[], reason_vi text, comedogenic_basis text)
 language plpgsql stable security invoker set search_path = '' as $fn$
 #variable_conflict use_column
 declare
@@ -112,7 +114,7 @@ begin
 
   return query
   with base as (
-    select i.id, i.name_vi, i.comedogenic_rating as com, i.irritation_risk as irr, i.skin_type_scores is not null as known,
+    select i.id, i.name_vi, i.comedogenic_rating as com, i.comedogenic_basis = 'estimate' as est, i.irritation_risk as irr, i.skin_type_scores is not null as known,
            cardinality(i.allergens) > 0 as allergenic,
            coalesce((1 - q.sens_share) * (i.skin_type_scores ->> q.skin_type)::numeric + q.sens_share * (i.skin_type_scores ->> 'sensitive')::numeric, 5) as pts,
            case when q.benefits <> '{}' then array(select b from unnest(i.skin_benefits) b where b = any(q.benefits)) else '{}' end as matched,
@@ -130,7 +132,7 @@ begin
     select b.*,
            least(case when b.hits <> '{}' then 10 else 100 end, greatest(0, round(
              20 + 6 * b.pts + least(20, 10 * cardinality(b.matched))
-             - case when b.com >= 3 and (q.skin_type = 'oily' or q.acne) then 10 * b.com - 5 else 0 end
+             - case when b.com >= 3 and (q.skin_type = 'oily' or q.acne) then (10 * b.com - 5) * case when b.est then 0.5 else 1 end else 0 end   -- ước tính chỉ trừ một nửa
              - case when not q.sensitive then 0 when b.irr >= 2 then 5 * b.irr + 10 when b.allergenic then 20 else 0 end)))::integer as score
       from base b
   ), page as (
@@ -142,13 +144,13 @@ begin
   )
   select i.id, i.name_vi, i.inci_name, i.functions, i.comedogenic_rating, i.irritation_risk, i.skin_benefits,
          p.score, p.hits <> '{}', p.hits, p.matched,
-         upper(left(r.txt, 1)) || substr(r.txt, 2)
+         upper(left(r.txt, 1)) || substr(r.txt, 2), i.comedogenic_basis
     from page p
     join public.ingredients i on i.id = p.id
    cross join lateral (
      select coalesce(nullif(concat_ws(', ',
               case when p.hits <> '{}' then 'trùng chất bạn cần tránh (' || array_to_string(p.hits, ', ') || ')' end,
-              case when p.com = 0 then 'không gây bít tắc (0/5)' when p.com < 3 then 'ít gây bít tắc (' || p.com || '/5)'
+              case when p.est then 'ước tính ' else '' end || case when p.com = 0 then 'không gây bít tắc (0/5)' when p.com < 3 then 'ít gây bít tắc (' || p.com || '/5)'
                    when p.com >= 3 then 'dễ gây bít tắc lỗ chân lông (' || p.com || '/5)' end,
               case when p.irr >= 2 then 'nguy cơ kích ứng ' || p.irr || '/5' when q.sensitive and p.allergenic then 'có chất dễ gây dị ứng' end,
               case when p.matched <> '{}' then 'hỗ trợ ' || public.skin_benefit_labels(p.matched)
@@ -157,6 +159,11 @@ begin
                  else 'chưa có dữ liệu tác động trên da, tạm chấm trung tính' end) as txt) r
    order by case when p_worst_first then -p.score else p.score end desc, p.known desc, p.used desc, p.name_vi, p.id;
 end $fn$;
+
+comment on function public.rank_ingredients_for_skin(text, text[], text[], text, integer, integer, text, text[], boolean) is
+  'Xếp hạng nguyên liệu theo làn da, match_score 0–100 giảm dần. Bỏ trống p_skin_type thì dùng hồ sơ da mặc định của người đang đăng nhập';
+revoke execute on function public.rank_ingredients_for_skin(text, text[], text[], text, integer, integer, text, text[], boolean) from public;
+grant execute on function public.rank_ingredients_for_skin(text, text[], text[], text, integer, integer, text, text[], boolean) to anon, authenticated;
 
 create or replace function public.recommend_recipes_for_skin(
   p_skin_type text default null, p_concerns text[] default null, p_avoid_tags text[] default null, p_limit integer default 6,
@@ -181,7 +188,7 @@ begin
   v_avoid := cardinality(q.avoid_labels) > 0;
 
   with items as (
-    select r.id, r.product_type, ri.percentage as pct, i.typical_use_min as lo, i.skin_benefits, i.comedogenic_rating as com,
+    select r.id, r.product_type, ri.percentage as pct, i.typical_use_min as lo, i.skin_benefits, t.comedogenic as com,
            case when v_avoid and (q.avoid_text or i.allergens && q.avoid_any or coalesce(t.traits, public.skin_default_traits(i.functions, i.allergens)) && q.avoid_any
                  or (not i.is_vegan and 'animal' = any(q.avoid_any)))
              then public.skin_avoid_hits(i.id, concat_ws(' ', i.name_vi, i.name_en, i.inci_name, array_to_string(i.synonyms, ' ')),
@@ -189,7 +196,7 @@ begin
       from public.recipes r
       join public.recipe_items ri on ri.recipe_id = r.id and ri.percentage > 0
       join public.ingredients i on i.id = ri.ingredient_id
-      left join public.ingredient_skin_traits t on t.ingredient_id = i.id and v_avoid
+      left join public.ingredient_skin_traits t on t.ingredient_id = i.id
      where r.status = 'published' and r.superseded_by is null and r.category not in ('hair_care', 'lip_care')
        and (r.visibility = 'public' or (r.visibility = 'premium' and v_pro))
   ), fit as (

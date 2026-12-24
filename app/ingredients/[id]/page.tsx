@@ -26,7 +26,7 @@ import Warnings from '@/components/Warnings'
 import { fmtTime, forumLabel } from '@/lib/forum'
 import {
   ING_ORIGIN, ING_PHASE, PRODUCT_SCOPE, REVIEW_CRITERIA, avg, doseRange, isBanned, fnLabel, stars,
-  type IngredientReview, type ReviewStats,
+  type IngredientReview, type ReviewStats, comedoText,
 } from '@/lib/ingredients'
 import { deleteReview, moderateReview, saveReview } from '../actions'
 import { togglePantryItem } from '@/app/my/pantry/actions'
@@ -160,7 +160,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
 
   const regionName = new Map(lists.regions.map((r) => [r.code, r.name_vi]))
   const { limits, traits, usedIn, warnings, sources } = core
-  const measured = COMEDO_SOURCES.some(([name]) => traits?.comedogenic_note?.includes(name))
+  const comedoSources = COMEDO_SOURCES.filter(([name]) => ing.comedogenic_note?.includes(name))
   const traitName = new Map(lists.traits.map((t) => [t.code, t.name_vi]))
   const guide = (guideData ?? null) as Guide | null
   const ranges = (rangeData ?? []) as Range[]
@@ -229,7 +229,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
           <div><dt>Đánh giá</dt><dd className="mono">{stat?.review_count ? <>★ {avg(stat.avg_stars)}<small> ({stat.review_count})</small></> : '—'}</dd></div>
           {hlbInfo?.hlb != null && <div><dt><Term k="hlb" /></dt><dd className="mono">{num(hlbInfo.hlb)}</dd></div>}
           {hlbInfo?.required_hlb != null && <div><dt><Term k="hlb_can" /></dt><dd className="mono">{num(hlbInfo.required_hlb)}</dd></div>}
-          {traits?.comedogenic != null && <div><dt>Bít tắc</dt><dd className="mono">{traits.comedogenic}/5</dd></div>}
+          {ing.comedogenic_rating != null && <div><dt>Bít tắc</dt><dd className="mono">{ing.comedogenic_basis === 'estimate' ? <>~{ing.comedogenic_rating}/5 <small>ước tính</small></> : `${ing.comedogenic_rating}/5`}</dd></div>}
           <div><dt>Công thức dùng</dt><dd className="mono">{usedIn.length}</dd></div>
           {limits.length > 0 && <div><dt>Giới hạn pháp lý</dt><dd className="mono">{limits.length} <small>khu vực</small></dd></div>}
         </dl>
@@ -425,9 +425,16 @@ export default async function IngredientPage({ params, searchParams }: { params:
               <dt>Thuần chay</dt><dd>{ing.is_vegan ? 'Có' : 'Không'}</dd>
               {ing.is_blend && <><dt>Hỗn hợp gồm</dt><dd>{ing.inci_components.join(', ')}</dd></>}
               {traits && traits.traits.length > 0 && <><dt>Đặc tính với da</dt><dd>{traits.traits.map((t) => traitName.get(t) ?? t).join(', ')}</dd></>}
-              {traits?.comedogenic != null && <><dt>Chỉ số gây bít tắc</dt><dd>{traits.comedogenic}/5{traits.comedogenic_note && <span className="small muted">. {traits.comedogenic_note}</span>}</dd></>}
+              {ing.comedogenic_rating != null && <><dt>Chỉ số gây bít tắc</dt><dd>{comedoText(ing.comedogenic_rating, ing.comedogenic_basis)}{ing.comedogenic_note && <span className="small muted">. {ing.comedogenic_note}</span>}</dd></>}
             </dl>
-            {traits?.comedogenic != null && <p className="tiny muted">Chỉ số bít tắc đo trên tai thỏ, nhạy hơn da người, và thay đổi theo nồng độ. Chỉ nên dùng để tham khảo.{measured && <> Nguồn: {COMEDO_SOURCES.filter(([name]) => traits.comedogenic_note?.includes(name)).map(([name, href], n) => <span key={href}>{n > 0 && ', '}<a href={href} target="_blank" rel="noopener noreferrer">{name}</a></span>)}.</>}</p>}
+            {ing.comedogenic_rating != null && (
+              <p className="tiny muted">
+                {ing.comedogenic_basis === 'estimate'
+                  ? 'Chưa có nghiên cứu nào đo riêng chất này. Mức ước tính lấy từ các chất cùng nhóm hoá học, nên thử trên vùng da nhỏ trước khi dùng nhiều.'
+                  : 'Chỉ số bít tắc phần lớn đo trên tai thỏ, nhạy hơn da người, và thay đổi theo nồng độ. Chỉ nên dùng để tham khảo.'}
+                {comedoSources.length > 0 && <> Nguồn: {comedoSources.map(([name, href], n) => <span key={href}>{n > 0 && ', '}<a href={href} target="_blank" rel="noopener noreferrer">{name}</a></span>)}.</>}
+              </p>
+            )}
             {id !== 'ing_aqua' && (inTray || (!banned && tray.length < TRAY_MAX)) && (
               <Link className="btn pill block mb-xs" href={trayHref} rel="nofollow">
                 <Icon name="science" /> {inTray ? 'Bỏ khỏi khay công thức' : tray.length ? `Thêm vào khay (đang có ${tray.length})` : 'Lên công thức với nguyên liệu này'}

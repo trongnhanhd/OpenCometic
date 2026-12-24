@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Icon from '@/components/Icon'
+import { comedoText } from '@/lib/ingredients'
 import { TIER, type Match } from '@/lib/ingredient-match'
 import { LabAdd } from './LabAdd'
 
@@ -18,7 +19,7 @@ export default function RankCards({ items }: { items: Match[] }) {
           <h4><Link href={`/ingredients/${m.ing.id}`}>{m.ing.name_vi}</Link></h4>
           <p className="tiny muted">{m.ing.inci} · {rangeOf(m.ing)}</p>
           <p className="chips rank-facts">
-            <span className={`chip${(m.comedogenic ?? 0) >= 3 ? ' danger' : ''}`} title="Comedogenic: mức gây bít tắc lỗ chân lông, 0 là không gây bít tắc">Bít tắc: {m.comedogenic == null ? 'chưa có số liệu' : `${m.comedogenic}/5`}</span>
+            <span className={`chip${(m.comedogenic ?? 0) >= 3 && m.comedoBasis !== 'estimate' ? ' danger' : ''}`} title="Comedogenic: mức gây bít tắc lỗ chân lông, 0 là không gây bít tắc. Ước tính nghĩa là suy từ chất cùng nhóm đã đo">Bít tắc: {comedoText(m.comedogenic, m.comedoBasis)}</span>
             {(m.irritation ?? 0) >= 2 && <span className={`chip${m.irritation! >= 4 ? ' danger' : ''}`}>Kích ứng: {m.irritation}/5</span>}
           </p>
           <p className="small">{m.reason}{m.cons.length > 0 && <span className="con">. Lưu ý: {m.cons.join(', ')}</span>}{m.pros.length > 0 && `. Thêm: ${m.pros.join(', ')}`}</p>
