@@ -5,6 +5,7 @@
  * Nếu đổi công thức chấm điểm trong SQL, phải đổi ở đây cho khớp (đã đối chiếu: 105 điểm của 22 công thức mẫu trùng khớp).
  */
 import type { HlbInfo } from './hlb'
+import { isWaterBase } from './ingredients'
 import { CONCERN, label } from './labels'
 import { ACTIVES, CONCERN_ACTIVES, CONFLICTS, judgeActive, type Active, type ProfileInput } from './skin-research'
 
@@ -217,9 +218,6 @@ export const GROUPS = [
   { code: 'other', name: 'Khác' },
 ] as const
 export type GroupCode = (typeof GROUPS)[number]['code']
-
-const WATER_BASE = new Set(['ing_aqua', 'ing_aloe', 'ing_witch_hazel'])
-export const isWaterBase = (i: LabIngredient) => WATER_BASE.has(i.id) || /^nước /i.test(i.name_vi)
 
 export function groupOf(i: LabIngredient): GroupCode {
   const f = i.functions

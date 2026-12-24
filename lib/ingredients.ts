@@ -103,10 +103,14 @@ export const REVIEW_CRITERIA = [
   { key: 'scent', label: 'Mùi' },
 ] as const
 
-/** Khoảng dùng thường gặp, dấu phẩy thập phân */
 /** Chất bị cấm hoặc không được tự pha: thư viện ghi liều tối đa bằng 0 */
 export const isBanned = (i: { typical_use_max: number | null }) => i.typical_use_max !== null && Number(i.typical_use_max) === 0
 
+/** Nước và dịch nền dùng thay nước: có mặt thì công thức cần chất bảo quản */
+const WATER_BASE = new Set(['ing_aqua', 'ing_aloe', 'ing_witch_hazel'])
+export const isWaterBase = (i: { id: string; name_vi: string }) => WATER_BASE.has(i.id) || /^nước /i.test(i.name_vi)
+
+/** Khoảng dùng thường gặp, dấu phẩy thập phân */
 export function doseRange(min: number | null, max: number | null) {
   const f = (n: number) => n.toLocaleString('vi-VN', { maximumFractionDigits: 3 })
   if (min != null && max != null) return min === max ? `${f(min)}%` : `${f(min)}–${f(max)}%`
