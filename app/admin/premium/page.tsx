@@ -3,7 +3,8 @@ import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import { formatVnd, isFuture } from '@/lib/labels'
 import { autoConfirm, paymentConfigured } from '@/lib/payment'
-import { savePlan, updatePremiumOrder } from './actions'
+import { emailOutboxKey } from '@/lib/email'
+import { enableOrderEmails, savePlan, updatePremiumOrder } from './actions'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Đơn gói Pro và Business' }
@@ -46,6 +47,8 @@ export default async function AdminPremium() {
       .select('id, gateway, transaction_at, amount_vnd, content, payment_code, result, note, premium_order_id, custom_request_id')
       .order('created_at', { ascending: false }).limit(30),
   ])
+  const emailKey = emailOutboxKey()
+  const { data: emailReady } = emailKey ? await supabase.rpc('email_outbox_ready', { p_key: emailKey }) : { data: false }
   const txList = (txs ?? []) as BankTx[]
   const pendingList = (pending ?? []) as unknown as Order[]
   const recentList = (recent ?? []) as unknown as Order[]
@@ -65,6 +68,19 @@ export default async function AdminPremium() {
           Chưa cấu hình tài khoản nhận tiền nên trang Premium chưa hiện mã QR. Đặt NEXT_PUBLIC_PAYMENT_BANK_ID, NEXT_PUBLIC_PAYMENT_ACCOUNT_NO,
           NEXT_PUBLIC_PAYMENT_ACCOUNT_NAME trên Vercel.
         </p>
+      )}
+
+      {isAdmin && !emailReady && (
+        <div className="notice small">
+          {emailKey ? (
+            <form action={enableOrderEmails}>
+              <p>Khoá Resend đã có trên Vercel nhưng email thông báo đơn chưa bật.</p>
+              <button className="btn small" type="submit">Bật email thông báo</button>
+            </form>
+          ) : (
+            <p className="m-0">Chưa gửi email thông báo đơn. Đặt RESEND_API_KEY trên Vercel, triển khai lại rồi quay lại trang này để bật.</p>
+          )}
+        </div>
       )}
 
       <h2>Chờ xác nhận thanh toán ({pendingList.length})</h2>

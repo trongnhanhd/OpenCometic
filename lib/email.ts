@@ -1,0 +1,145 @@
+import { createHmac } from 'node:crypto'
+import { createClient } from '@supabase/supabase-js'
+import { Resend } from 'resend'
+import { SITE_URL, SUPABASE_KEY, SUPABASE_URL } from './supabase/env'
+
+// Email giao dịch gửi qua Resend. Cơ sở dữ liệu quyết định gửi gì (bảng email_outbox), file này soạn và gửi.
+// Chỉ dùng phía máy chủ. Thiếu RESEND_API_KEY thì không làm gì.
+const FROM = 'Open Cosmetic <hello@mail.opencometic.com>'
+const REPLY_TO = 'support@mail.opencometic.com'
+
+/** Khoá mở hàng đợi email, suy ra từ RESEND_API_KEY để chỉ phải giữ một bí mật. Null khi chưa cấu hình. */
+export function emailOutboxKey(): string | null {
+  const apiKey = process.env.RESEND_API_KEY?.trim()
+  return apiKey ? createHmac('sha256', apiKey).update('opencosmetic-email-outbox').digest('hex') : null
+}
+
+export type OutboxEmail = {
+  id: number
+  email: string
+  template: 'plan_paid' | 'request_quoted' | 'request_paid' | 'request_shipped' | 'request_delivered'
+  data: { plan?: string; until?: string | null; amount?: number | null; id?: string; code?: string; tracking?: string | null }
+}
+
+const vnd = (n: number | null | undefined) => `${Number(n ?? 0).toLocaleString('vi-VN')} đ`
+const date = (s: string) => new Date(s).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric' })
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
+
+type Content = { subject: string; title: string; lines: string[]; button: string; path: string }
+
+export function composeEmail({ template, data: d }: Pick<OutboxEmail, 'template' | 'data'>): Content {
+  const path = `/exclusive/${d.id ?? ''}`
+  const code = d.code ?? ''
+  switch (template) {
+    case 'plan_paid':
+      return {
+        subject: `${d.plan ?? 'Gói của bạn'} đã kích hoạt`,
+        title: 'Gói của bạn đã kích hoạt',
+        lines: [`Chúng tôi đã nhận thanh toán ${vnd(d.amount)} cho ${d.plan ?? 'gói của bạn'}.`, ...(d.until ? [`Gói còn hạn đến ${date(d.until)}.`] : [])],
+        button: 'Xem gói của tôi',
+        path: '/nang-cap',
+      }
+    case 'request_quoted':
+      return {
+        subject: `Báo giá cho yêu cầu ${code}`,
+        title: 'Yêu cầu của bạn đã có báo giá',
+        lines: [`Giá cho yêu cầu ${code} là ${vnd(d.amount)}.`, 'Mở trang yêu cầu để xem chi tiết và cách chuyển khoản.'],
+        button: 'Xem báo giá',
+        path,
+      }
+    case 'request_paid':
+      return {
+        subject: `Đã nhận thanh toán yêu cầu ${code}`,
+        title: 'Đã nhận thanh toán',
+        lines: [`Chúng tôi đã nhận ${vnd(d.amount)} cho yêu cầu ${code}.`, 'Ban biên tập sẽ bắt đầu thiết kế công thức cho bạn.'],
+        button: 'Theo dõi yêu cầu',
+        path,
+      }
+    case 'request_shipped':
+      return {
+        subject: `Yêu cầu ${code} đã được gửi đi`,
+        title: 'Hàng đang trên đường tới bạn',
+        lines: [`Chúng tôi đã gửi hàng cho yêu cầu ${code}.`, ...(d.tracking ? [`Mã vận đơn: ${d.tracking}`] : [])],
+        button: 'Theo dõi yêu cầu',
+        path,
+      }
+    case 'request_delivered':
+      return {
+        subject: `Yêu cầu ${code} đã hoàn tất`,
+        title: 'Yêu cầu của bạn đã hoàn tất',
+        lines: [`Yêu cầu ${code} đã hoàn tất. Bạn xem công thức và ghi chú thiết kế ở trang yêu cầu.`],
+        button: 'Mở yêu cầu',
+        path,
+      }
+  }
+}
+
+export function renderEmail(c: Content): { html: string; text: string } {
+  const url = `${SITE_URL}${c.path}`
+  const f = 'font-family:Arial,Helvetica,sans-serif;'
+  const html = `<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${esc(c.subject)}</title></head>
+<body style="margin:0;background-color:#F6FBF5;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F6FBF5"><tr><td align="center" style="padding:32px 16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="max-width:560px;background-color:#FFFFFF;">
+<tr><td style="padding:32px 32px 0;${f}font-size:18px;line-height:26px;font-weight:bold;color:#006B4E;">Open Cosmetic</td></tr>
+<tr><td style="padding:20px 32px 0;${f}font-size:22px;line-height:30px;font-weight:bold;color:#171D1A;">${esc(c.title)}</td></tr>
+${c.lines.map((l) => `<tr><td style="padding:12px 32px 0;${f}font-size:16px;line-height:26px;color:#171D1A;">${esc(l)}</td></tr>`).join('\n')}
+<tr><td style="padding:24px 32px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#006B4E" style="padding:12px 24px;background-color:#006B4E;"><a href="${esc(url)}" style="${f}font-size:16px;line-height:24px;font-weight:bold;color:#FFFFFF;text-decoration:none;">${esc(c.button)}</a></td></tr></table></td></tr>
+<tr><td style="padding:24px 32px 32px;${f}font-size:13px;line-height:20px;color:#55605A;">Bạn nhận email này vì có đơn tại Open Cosmetic. Cần hỗ trợ, hãy trả lời thư này.</td></tr>
+</table>
+</td></tr></table>
+</body></html>`
+  return { html, text: [c.title, ...c.lines, `${c.button}: ${url}`].join('\n\n') }
+}
+
+/** Gửi các email đang chờ. Gọi trong after() để không làm chậm phản hồi; không bao giờ ném lỗi. */
+export async function sendPendingEmails(): Promise<void> {
+  const apiKey = process.env.RESEND_API_KEY?.trim()
+  const outboxKey = emailOutboxKey()
+  if (!apiKey || !outboxKey || !SUPABASE_URL || !SUPABASE_KEY) return
+  try {
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } })
+    const { data, error } = await supabase.rpc('claim_emails', { p_key: outboxKey })
+    if (error) {
+      console.error('email outbox', error.message)
+      return
+    }
+    const resend = new Resend(apiKey)
+    for (const mail of (data ?? []) as OutboxEmail[]) {
+      const failure = await sendOne(resend, mail)
+      const { error: finishError } = await supabase.rpc('finish_email', {
+        p_key: outboxKey,
+        p_id: mail.id,
+        p_error: failure?.message ?? null,
+        p_retry: failure?.retry ?? true,
+      })
+      if (finishError) console.error('email outbox', mail.id, finishError.message)
+    }
+  } catch (e) {
+    console.error('email outbox', e instanceof Error ? e.message : e)
+  }
+}
+
+async function sendOne(resend: Resend, mail: OutboxEmail): Promise<{ message: string; retry: boolean } | null> {
+  const content = composeEmail(mail)
+  const { html, text } = renderEmail(content)
+  let last = { message: 'unknown', retry: true }
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt > 0) await new Promise((r) => setTimeout(r, 1000 * 2 ** (attempt - 1)))
+    // Cùng khoá idempotency thì Resend không gửi lần hai khi thử lại
+    const { data, error } = await resend.emails.send(
+      { from: FROM, to: mail.email, replyTo: REPLY_TO, subject: content.subject, html, text },
+      { idempotencyKey: `email-outbox/${mail.id}` },
+    )
+    if (!error) {
+      console.log('email sent', mail.template, data?.id)
+      return null
+    }
+    const status = error.statusCode ?? 500
+    last = { message: `${status} ${error.name}: ${error.message}`, retry: status === 429 || status >= 500 || status === 401 || status === 403 }
+    console.error('email failed', mail.id, last.message)
+    if (status !== 429 && status < 500) break
+  }
+  return last
+}

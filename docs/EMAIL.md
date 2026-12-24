@@ -10,12 +10,12 @@ Chưa cài khoá thì tác vụ bỏ qua và không gửi gì.
 
 ## Cài đặt
 
-1. **Tạo tài khoản** ở https://resend.com. Gói miễn phí cho 100 thư mỗi ngày, 3.000 thư mỗi tháng (kiểm tra 12/2026).
-2. **Domains → Add Domain**: nhập `opencometic.com`. Thêm các bản ghi DNS mà Resend đưa ra ở nơi quản lý tên miền, rồi bấm Verify.
-3. **API Keys → Create API Key**: quyền *Sending access*, chọn đúng tên miền trên. Khoá chỉ hiện một lần. Không gửi khoá cho ai, không đưa vào repo.
+1. Tên miền gửi `mail.opencometic.com` dùng chung với email đơn hàng (`lib/email.ts`). Kiểm tra ở https://resend.com/domains là đã *Verified*.
+2. Hạn mức gói miễn phí của Resend là 100 thư mỗi ngày, 3.000 thư mỗi tháng (kiểm tra 12/2026), tính chung với email đơn hàng.
+3. **API Keys → Create API Key**: quyền *Sending access*, chọn tên miền trên. Khoá chỉ hiện một lần. Không gửi khoá cho ai, không đưa vào repo.
 4. **GitHub → Settings → Secrets and variables → Actions → New repository secret**:
    - `RESEND_API_KEY`: khoá ở bước 3
-   - `EMAIL_FROM`: ví dụ `OpenCosmetic <nhac@opencometic.com>`
+   - `EMAIL_FROM`: ví dụ `OpenCosmetic <nhac@mail.opencometic.com>`
    - `EMAIL_TEST_TO`: email của bạn, để nhận thư mẫu
 5. **Thử**: GitHub → Actions → *Thư nhắc hạn* → Run workflow. Chọn `dem` để đếm số thư đang chờ, `thu` để nhận một thư mẫu.
 

@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
-import { NextResponse } from 'next/server'
+import { after, NextResponse } from 'next/server'
+import { sendPendingEmails } from '@/lib/email'
 import { SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
 
 // Webhook SePay: mỗi giao dịch tiền vào tài khoản nhận tiền được gửi tới đây (POST JSON).
@@ -34,5 +35,6 @@ export async function POST(req: Request) {
     console.error('sepay webhook', error.message)
     return NextResponse.json({ success: false }, { status: 500 })
   }
+  if (data === 'applied') after(sendPendingEmails)
   return NextResponse.json({ success: true, result: data }, { status: 200 })
 }

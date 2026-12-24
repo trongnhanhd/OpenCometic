@@ -86,31 +86,56 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
   )
 }
 
+type Fit = { recipe_id: string; score: number; verdict: string }
+type Row = {
+  recipe_id: string; rating_avg: number | null; rating_count: number; make_count: number
+  recipe: {
+    id: string; slug: string; title_vi: string; title_en: string | null; description_vi: string | null
+    category: string; product_type: string; difficulty: string; allergen_flags: string[]; target_regions: string[]
+  }
+}
+
 async function Library({ sp }: { sp: Search }) {
 
   const { supabase, isStaff } = await getViewer()
 
   const q = (sp.q ?? '').trim().slice(0, 100)
-  let query = supabase
-    .from('recipes')
-    .select(
-      'id, slug, title_vi, title_en, description_vi, category, product_type, difficulty, allergen_flags, target_regions, reviewed_at, forked_from' +
-        (sp.tag ? ', recipe_tags!inner(tag_id)' : ''),
-    )
-    .eq('status', 'published')
-    .eq('visibility', 'public')
-    .order('title_vi')
-  if (q) query = query.ilikeAnyOf('search_plain', plainPatterns(q))
-  if (sp.category) query = query.eq('category', sp.category)
-  if (sp.difficulty) query = query.eq('difficulty', sp.difficulty)
-  if (sp.kv && REGION_CODES.includes(sp.kv)) query = query.contains('target_regions', [sp.kv])
-  if (sp.tag) query = query.eq('recipe_tags.tag_id', sp.tag)
-
   const skin = sp.da && sp.da in SKIN_TYPE ? sp.da : null
-  const [{ data: recipes, error }, { data: tags }, { data: fitData }, { data: ingData, count: ingCount }] = await Promise.all([
-    query,
+  const size = Math.max(PAGE, Math.floor(Number(sp.n)) || 0)
+  const listRecipes = async () => {
+    // Lọc theo loại da: chỉ giữ công thức từ mức "Cân nhắc" trở lên, xếp điểm cao trước
+    const fit = new Map<string, Fit>()
+    if (skin) {
+      const { data } = await supabase.rpc('recipes_for_skin', { p_skin: skin, p_limit: 200 })
+      for (const f of (data ?? []) as Fit[]) if (f.score >= 50) fit.set(f.recipe_id, f)
+    }
+    // recipe_facets gom sẵn mọi trường lọc và điểm đánh giá, có chỉ mục riêng; phần chữ lấy từ recipes trong cùng lần đọc
+    let query = supabase
+      .from('recipe_facets')
+      .select(
+        'recipe_id, rating_avg, rating_count, make_count, recipe:recipes!inner(id, slug, title_vi, title_en, description_vi, category, product_type, difficulty, allergen_flags, target_regions)',
+        { count: 'exact' },
+      )
+      .eq('is_pro', false)
+    if (q) query = query.ilikeAnyOf('recipe.search_plain', plainPatterns(q))
+    if (sp.category) query = query.eq('category', sp.category)
+    if (sp.difficulty) query = query.eq('difficulty', sp.difficulty)
+    if (sp.kv && REGION_CODES.includes(sp.kv)) query = query.contains('target_regions', [sp.kv])
+    if (sp.tag) query = query.contains('tags', [sp.tag])
+    if (skin) query = query.in('recipe_id', [...fit.keys()])
+    // Điểm ★ trung bình: chưa có đánh giá xếp cuối; hoà thì nhiều đánh giá hơn trước
+    if (sp.sort === 'diem') query = query.order('rating_avg', { ascending: false, nullsFirst: false }).order('rating_count', { ascending: false })
+    query = query.order('title_vi').order('recipe_id')
+    // Điểm hợp da không nằm trong bảng nên đọc hết (tối đa 200) rồi mới xếp
+    const { data, error, count } = await (skin ? query : query.range(0, size - 1))
+    const rows = (data ?? []) as unknown as Row[]
+    if (skin && sp.sort !== 'diem') rows.sort((a, b) => fit.get(b.recipe_id)!.score - fit.get(a.recipe_id)!.score)
+    return { shown: rows.slice(0, size), total: count ?? rows.length, error, fit }
+  }
+
+  const [{ shown, total, error, fit }, { data: tags }, { data: ingData, count: ingCount }] = await Promise.all([
+    listRecipes(),
     supabase.from('tags').select('id, label_vi, group').order('group'),
-    skin ? supabase.rpc('recipes_for_skin', { p_skin: skin, p_limit: 200 }) : Promise.resolve({ data: null }),
     q ? supabase.from('ingredients').select('id, name_vi, inci_name', { count: 'exact' }).eq('status', 'approved').ilikeAnyOf('search_plain', plainPatterns(q)).order('name_vi').limit(200) : Promise.resolve({ data: [], count: 0 }),
   ])
   // Tên bắt đầu bằng từ khoá lên trước, rồi tên ngắn (gần đúng ý nhất) trước tên dài
@@ -119,28 +144,6 @@ async function Library({ sp }: { sp: Search }) {
   const ings = ((ingData ?? []) as { id: string; name_vi: string; inci_name: string }[])
     .sort((a, b) => starts(a) - starts(b) || a.name_vi.length - b.name_vi.length)
     .slice(0, 6)
-  type Fit = { recipe_id: string; score: number; verdict: string }
-  const fit = new Map(((fitData ?? []) as Fit[]).map((f) => [f.recipe_id, f]))
-
-  type Row = {
-    id: string; slug: string; title_vi: string; title_en: string | null; description_vi: string | null
-    category: string; product_type: string; difficulty: string; allergen_flags: string[]; target_regions: string[]
-    reviewed_at: string | null; forked_from: string | null
-  }
-  type Stat = { recipe_id: string; avg_stars: number | null; rating_count: number; make_count: number }
-  // Lọc theo loại da: chỉ giữ công thức từ mức "Cân nhắc" trở lên, xếp điểm cao trước
-  const rows = ((recipes ?? []) as unknown as Row[])
-    .filter((r) => !skin || (fit.get(r.id)?.score ?? 0) >= 50)
-    .sort((a, b) => (skin ? (fit.get(b.id)?.score ?? 0) - (fit.get(a.id)?.score ?? 0) : 0))
-  const byStars = sp.sort === 'diem'
-  const { data: statRows } = rows.length
-    ? await supabase.from('recipe_stats').select('recipe_id, avg_stars, rating_count, make_count').in('recipe_id', rows.map((r) => r.id))
-    : { data: [] as Stat[] }
-  const stats = new Map(((statRows ?? []) as Stat[]).map((s) => [s.recipe_id, s]))
-  // Sắp theo điểm ★ trung bình (chưa có đánh giá xếp cuối; hoà thì nhiều đánh giá hơn trước)
-  if (byStars) rows.sort((a, b) => Number(stats.get(b.id)?.avg_stars ?? -1) - Number(stats.get(a.id)?.avg_stars ?? -1) || (stats.get(b.id)?.rating_count ?? 0) - (stats.get(a.id)?.rating_count ?? 0))
-
-  const shown = rows.slice(0, Math.max(PAGE, Math.floor(Number(sp.n)) || 0))
   // Các ô chọn nằm trong "Bộ lọc": đang dùng ô nào thì mở sẵn
   const picked = [skin, sp.kv, sp.difficulty, sp.tag, sp.sort].filter(Boolean).length
   const filtered = Boolean(q || sp.category || sp.tag || sp.difficulty || sp.kv || skin)
@@ -189,7 +192,7 @@ async function Library({ sp }: { sp: Search }) {
           </details>
         </div>
         {!error && filtered && (
-          <p className="small home-count">Tìm thấy <strong>{rows.length}</strong> công thức. <Link href="/">Xem tất cả</Link></p>
+          <p className="small home-count">Tìm thấy <strong>{total}</strong> công thức. <Link href="/">Xem tất cả</Link></p>
         )}
 
         {ings.length > 0 && (
@@ -204,7 +207,7 @@ async function Library({ sp }: { sp: Search }) {
 
         {error && <p className="error">Không tải được danh sách: {error.message}</p>}
 
-        {!error && rows.length === 0 && (
+        {!error && total === 0 && (
           <div className="empty-state">
             <Icon name="science" />
             <p>Chưa có công thức nào được xuất bản{filtered ? ' khớp bộ lọc' : ''}.</p>
@@ -212,7 +215,7 @@ async function Library({ sp }: { sp: Search }) {
           </div>
         )}
 
-        {skin && rows.length > 0 && (
+        {skin && total > 0 && (
           <p className="muted small">
             Xếp theo độ tương thích với {label(SKIN_TYPE, skin).toLowerCase()}, chấm tự động từ bảng thành phần (không gồm nhóm tóc và môi).{' '}
             <Link href="/about#tuong-thich-da">Cách tính</Link>
@@ -221,8 +224,7 @@ async function Library({ sp }: { sp: Search }) {
 
         <h2 className="sr-only">Danh sách công thức</h2>
         <div className="card-grid">
-          {shown.map((r) => {
-            const s = stats.get(r.id)
+          {shown.map(({ recipe: r, ...s }) => {
             const f = fit.get(r.id)
             return (
               <article className="card recipe-tile" key={r.id}>
@@ -235,9 +237,9 @@ async function Library({ sp }: { sp: Search }) {
                   {f && <span className={`chip ${verdictClass(f.score)}`} title={`Độ tương thích ${f.score}/100`}>{f.verdict} · {f.score}</span>}
                 </div>
                 {r.description_vi && <p className="tile-desc">{r.description_vi}</p>}
-                {(!!s?.rating_count || !!s?.make_count) && (
+                {(s.rating_count > 0 || s.make_count > 0) && (
                   <p className="small m-0">
-                    {!!s.rating_count && <>★ {Number(s.avg_stars).toFixed(1)} <span className="muted">({s.rating_count} đánh giá)</span> </>}
+                    {!!s.rating_count && <>★ {Number(s.rating_avg).toFixed(1)} <span className="muted">({s.rating_count} đánh giá)</span> </>}
                     {!!s.make_count && <span className="muted">{s.make_count} lượt làm thử</span>}
                   </p>
                 )}
@@ -255,9 +257,9 @@ async function Library({ sp }: { sp: Search }) {
             )
           })}
         </div>
-        {shown.length < rows.length && (
+        {shown.length < total && (
           <p className="home-more">
-            <Link className="btn secondary pill" href={href({ n: String(shown.length + PAGE) })} scroll={false}>Xem thêm công thức (còn {rows.length - shown.length})</Link>
+            <Link className="btn secondary pill" href={href({ n: String(shown.length + PAGE) })} scroll={false}>Xem thêm công thức (còn {total - shown.length})</Link>
           </p>
         )}
         {!filtered && <RankStrip supabase={supabase} />}
