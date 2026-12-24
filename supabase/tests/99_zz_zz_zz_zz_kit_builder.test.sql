@@ -22,7 +22,7 @@ insert into public.recipe_items (recipe_id, phase_code, ingredient_id, percentag
   ('rcp_kb', 'A', 'ing_kb_bo', 50), ('rcp_kb', 'A', 'ing_kb_dau', 30), ('rcp_kb', 'A', 'ing_kb_la', 5), ('rcp_kb', 'A', 'ing_aqua', 15), ('rcp_kb_pro', 'A', 'ing_kb_bo', 100);
 update public.equipment set price_vnd = null, stock_qty = 0;
 update public.equipment set price_vnd = 20000, stock_qty = 5 where id in ('eq_beaker', 'eq_ph_meter', 'eq_mask');
-update public.kit_settings set ship_fee_vnd = 30000, free_ship_from_vnd = 50000, hold_hours = 24, max_open_orders = 9;
+update public.kit_settings set ship_fee_vnd = 30000, free_ship_from_vnd = 50000, hold_hours = 24, max_open_orders = 9, vietqr_ship_discount_vnd = 12000;
 select code as tinh from public.vn_provinces order by code limit 1 \gset
 
 set role anon;
@@ -35,7 +35,7 @@ select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000
 select public.generate_recipe_kit('rcp_kb', 100, true) as k \gset
 select tests.ok(:'k'::jsonb -> 'total_vnd' = 'null' and not (:'k'::jsonb ->> 'available')::boolean, 'chưa bỏ món nào thì món chưa bán vẫn chặn cả bộ');
 select tests.eq((select string_agg(x ->> 'name_vi', ', ' order by x ->> 'name_vi' collate "C") from jsonb_array_elements(:'k'::jsonb -> 'items') x where x ->> 'kind' = 'equipment'), 'Cốc đong chịu nhiệt, Giấy quỳ pH', 'chỉ có dụng cụ của bộ cơ bản đã có giá');
-select tests.eq((:'k'::jsonb ->> 'ship_fee_base_vnd') || '/' || (:'k'::jsonb ->> 'free_ship_from_vnd'), '30000/50000', 'quy tắc phí gửi kèm theo báo giá');
+select tests.eq((:'k'::jsonb ->> 'ship_fee_base_vnd') || '/' || (:'k'::jsonb ->> 'free_ship_from_vnd') || '/' || (:'k'::jsonb ->> 'vietqr_ship_discount_vnd'), '30000/50000/12000', 'quy tắc phí gửi kèm theo báo giá');
 select public.generate_recipe_kit('rcp_kb', 100, true, null, array['ing_kb_la', 'ing_kb_dau', 'eq_beaker', 'khong_co']) as k \gset
 select tests.eq(concat_ws('+', :'k'::jsonb ->> 'goods_total_vnd', :'k'::jsonb ->> 'ship_fee_vnd') || '=' || (:'k'::jsonb ->> 'total_vnd'), '35000+30000=65000', 'chỉ tính món được chọn: bơ và giấy quỳ');
 select tests.ok((:'k'::jsonb ->> 'available')::boolean, 'bỏ món chưa bán và món hết hàng thì đặt được phần còn lại');
@@ -54,6 +54,18 @@ select tests.eq((select string_agg(stock_qty::text, ' ' order by id) from public
 set role authenticated;
 select public.update_kit_order(:'d1', 'CANCELLED');
 
+-- ---------------------------------------------------------------- Giảm phí gửi khi trả trước
+select tests.throws(format($$select public.create_kit_order('rcp_kb', 100, 'Lan', '0912345678', %L, '12 Lê Lợi', 'COD', p_exclude => array['ing_kb_la', 'ing_kb_dau'], p_expected_total_vnd => 33000)$$, :'tinh'), 'Giá bộ kit vừa thay đổi', 'COD không được giảm phí gửi');
+select id as d3 from public.create_kit_order('rcp_kb', 100, 'Lan', '0912345678', :'tinh', '12 Lê Lợi', 'VIETQR', p_expected_total_vnd => 33000, p_exclude => array['ing_kb_la', 'ing_kb_dau']) \gset
+select tests.eq((select goods_total_vnd || '+' || ship_fee_vnd from public.kit_orders where id = :'d3'), '15000+18000', 'VIETQR giảm 12.000 đ phí gửi');
+select public.update_kit_order(:'d3', 'CANCELLED');
+reset role;
+select tests.eq(public.kit_ship_fee(50000, 'VIETQR'), 0::bigint, 'đã miễn phí gửi thì không giảm thêm');
+update public.kit_settings set vietqr_ship_discount_vnd = 40000;
+select tests.eq(public.kit_ship_fee(1000, 'VIETQR') || '/' || public.kit_ship_fee(1000, 'COD'), '0/30000', 'mức giảm không làm phí gửi âm');
+update public.kit_settings set vietqr_ship_discount_vnd = 12000;
+set role authenticated;
+
 -- ---------------------------------------------------------------- Công thức tự phối
 select public.generate_recipe_kit(null, 200, false, '[{"id":"ing_kb_bo","pct":40},{"id":"ing_kb_bo","pct":10},{"id":"ing_kb_dau","pct":10},{"id":"ing_aqua","pct":40}]') as k \gset
 select tests.eq((select string_agg(concat_ws('/', x ->> 'id', x ->> 'needed_gram', x ->> 'packs'), ' ' order by x ->> 'id') from jsonb_array_elements(:'k'::jsonb -> 'items') x), 'ing_kb_bo/100/2 ing_kb_dau/20/2', 'gộp dòng trùng, làm tròn theo gói');
@@ -68,8 +80,8 @@ select tests.throws($$select public.generate_recipe_kit(null, 100, false, '[{"id
 select tests.throws($$select public.generate_recipe_kit(null, 100, false, '[{"id":"ing_kb_bo","pct":80},{"id":"ing_kb_dau","pct":60}]')$$, 'vượt 100%', 'tổng vượt 100%');
 select tests.throws($$select public.generate_recipe_kit(null, 100, false, '[{"id":"ing_kb_cho","pct":5}]')$$, 'nguyên liệu lạ', 'nguyên liệu chưa duyệt');
 select tests.ok(not (public.generate_recipe_kit(null, 100, false, '[{"id":"ing_kb_cam","pct":5}]') ->> 'available')::boolean, 'chất cấm không bán');
-select id as d2 from public.create_kit_order(null, 200, 'Lan', '0912345678', :'tinh', '12 Lê Lợi', 'VIETQR', p_expected_total_vnd => 70000, p_formula => '[{"id":"ing_kb_bo","pct":50},{"id":"ing_kb_dau","pct":10}]') \gset
-select tests.eq((select concat_ws('|', recipe_id is null, recipe_title, total_vnd, status) from public.kit_orders where id = :'d2'), 't|Công thức tự phối|70000|PENDING_PAYMENT', 'đơn cho công thức tự phối');
+select id as d2 from public.create_kit_order(null, 200, 'Lan', '0912345678', :'tinh', '12 Lê Lợi', 'VIETQR', p_expected_total_vnd => 58000, p_formula => '[{"id":"ing_kb_bo","pct":50},{"id":"ing_kb_dau","pct":10}]') \gset
+select tests.eq((select concat_ws('|', recipe_id is null, recipe_title, total_vnd, status) from public.kit_orders where id = :'d2'), 't|Công thức tự phối|58000|PENDING_PAYMENT', 'đơn cho công thức tự phối');
 select tests.throws(format($$select public.create_kit_order(null, 100, 'Lan', '0912345678', %L, '12 Lê Lợi', 'COD', p_formula => '[{"id":"ing_kb_dau","pct":10}]')$$, :'tinh'), 'Không đủ hàng: Dầu chọn', 'đơn trước đã lấy hết dầu');
 select public.update_kit_order(:'d2', 'CANCELLED');
 reset role;

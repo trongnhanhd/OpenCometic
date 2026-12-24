@@ -1,11 +1,25 @@
 -- Hộp chọn bộ kit: bỏ những món đã có ở nhà, kèm bộ dụng cụ cơ bản, và đóng bộ kit cho công thức tự phối ở Phòng pha chế.
 --   * p_exclude: mã các món không lấy. Món chưa bán hoặc hết hàng mà bỏ ra thì phần còn lại vẫn đặt được.
 --   * p_formula: [{"id": "ing_…", "pct": 5}, …] thay cho p_recipe_id khi công thức chưa lưu.
+--   * Trả trước bằng VIETQR thì được giảm phí gửi (kit_settings.vietqr_ship_discount_vnd), COD trả đủ phí.
 --   * Dụng cụ: bốn món cơ bản, giống nhau ở mọi công thức, thay cho danh sách dụng cụ riêng của từng công thức.
 -- Tham số mới đều có giá trị mặc định nên lời gọi cũ vẫn chạy.
 
 alter table public.kit_orders add column left_out text[] not null default '{}';
 comment on column public.kit_orders.left_out is 'Nguyên liệu của công thức mà người mua không lấy, để người đóng gói và người mua biết hộp thiếu gì';
+
+alter table public.kit_settings add column vietqr_ship_discount_vnd integer not null default 10000 check (vietqr_ship_discount_vnd between 0 and 1000000);
+comment on column public.kit_settings.vietqr_ship_discount_vnd is 'Giảm phí gửi cho đơn trả trước bằng VIETQR (đ). Không giảm quá phí gửi của đơn';
+
+drop function public.kit_ship_fee(bigint);
+-- Phí gửi thường; đơn VIETQR trừ thêm mức giảm, không xuống dưới 0
+create function public.kit_ship_fee(p_goods_vnd bigint, p_payment_method text default 'COD') returns bigint
+language sql stable security definer set search_path = '' as $fn$
+  select case when p_goods_vnd >= free_ship_from_vnd then 0
+              when p_payment_method = 'VIETQR' then greatest(ship_fee_vnd - vietqr_ship_discount_vnd, 0)
+              else ship_fee_vnd end from public.kit_settings
+$fn$;
+revoke execute on function public.kit_ship_fee(bigint, text) from public, anon, authenticated;
 
 create function public.kit_basic_equipment() returns table (id text, name_vi text)
 language sql immutable set search_path = '' as $fn$
@@ -90,7 +104,8 @@ language sql stable security definer set search_path = '' as $fn$
 $fn$;
 revoke execute on function public.kit_lines(text, numeric, boolean, jsonb, text[]) from public, anon, authenticated;
 
--- Tổng tiền, available chỉ tính các món included. ship_fee_base_vnd, free_ship_from_vnd: để trang tính lại phí gửi ngay khi người mua bỏ bớt món.
+-- Tổng tiền, available chỉ tính các món included; ship_fee_vnd và total_vnd là mức COD.
+-- ship_fee_base_vnd, free_ship_from_vnd, vietqr_ship_discount_vnd: để trang tính lại phí gửi ngay khi người mua bỏ bớt món hoặc đổi cách trả.
 create function public.generate_recipe_kit(p_recipe_id text, p_batch_size_gram numeric, p_include_equipment boolean default false,
   p_formula jsonb default null, p_exclude text[] default '{}')
 returns jsonb language plpgsql stable security definer set search_path = '' as $fn$
@@ -123,6 +138,7 @@ begin
                         join public.ingredients g on g.id = x.ingredient_id),
     'goods_total_vnd', v_goods, 'ship_fee_vnd', case when v_goods is not null then public.kit_ship_fee(v_goods) end,
     'ship_fee_base_vnd', (select ship_fee_vnd from public.kit_settings), 'free_ship_from_vnd', (select free_ship_from_vnd from public.kit_settings),
+    'vietqr_ship_discount_vnd', (select vietqr_ship_discount_vnd from public.kit_settings),
     'total_vnd', v_goods + public.kit_ship_fee(v_goods),
     'available', v_goods is not null and v_short = 0);
 end $fn$;
@@ -202,14 +218,14 @@ begin
   if v_goods is null then
     raise exception 'Hãy chọn ít nhất một món';
   end if;
-  if p_expected_total_vnd is not null and p_expected_total_vnd <> v_goods + public.kit_ship_fee(v_goods) then
+  if p_expected_total_vnd is not null and p_expected_total_vnd <> v_goods + public.kit_ship_fee(v_goods, p_payment_method) then
     raise exception 'Giá bộ kit vừa thay đổi. Hãy xem lại tổng tiền rồi đặt lại';
   end if;
 
   insert into public.kit_orders (user_id, recipe_id, recipe_title, batch_size_gram, includes_equipment, recipient, phone, province, address, note,
                                  goods_total_vnd, ship_fee_vnd, payment_method, hold_until, left_out)
   values (v_uid, r.id, r.title_vi, p_batch_size_gram, v_equipment, btrim(p_recipient), v_phone, p_province, btrim(p_address), nullif(left(btrim(p_note), 500), ''),
-          v_goods, public.kit_ship_fee(v_goods), p_payment_method, case when p_payment_method = 'VIETQR' then now() + make_interval(hours => s.hold_hours) end,
+          v_goods, public.kit_ship_fee(v_goods, p_payment_method), p_payment_method, case when p_payment_method = 'VIETQR' then now() + make_interval(hours => s.hold_hours) end,
           coalesce((select array_agg(l.name_vi order by l.needed_gram desc) from public.kit_lines(r.id, p_batch_size_gram, false, p_formula, p_exclude) l where not l.included), '{}'))
   returning * into o;
   insert into public.kit_order_items (order_id, item_kind, ingredient_id, equipment_id, name_vi, needed_gram, pack_gram, packs, unit_price_vnd, line_total_vnd)

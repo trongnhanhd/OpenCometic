@@ -32,6 +32,8 @@ export type KitQuote = {
   /** phí gửi thường, và mức tiền hàng được miễn phí gửi (trống: không miễn phí) */
   ship_fee_base_vnd: number
   free_ship_from_vnd: number | null
+  /** giảm phí gửi khi trả trước bằng VietQR */
+  vietqr_ship_discount_vnd: number
   total_vnd: number | null
   available: boolean
 }
@@ -41,11 +43,18 @@ export type KitSource = { recipeId: string } | { formula: { id: string; pct: num
 
 /** Món đặt được ngay: có bán và đủ hàng cho cỡ mẻ đang chọn */
 export const canBuy = (i: KitItem) => i.sellable && i.in_stock
+export type KitSums = { goods: number; ship: number; total: number }
 /** Tổng tiền khi người mua chỉ lấy các món trong picked. Cùng cách tính với create_kit_order(), hàm đó sẽ kiểm tra lại. */
-export function kitTotals(kit: KitQuote, picked: KitItem[]) {
+export function kitTotals(kit: KitQuote, picked: KitItem[], pay: KitOrder['payment_method']): KitSums {
   const goods = picked.reduce((n, i) => n + Number(i.line_total_vnd ?? 0), 0)
-  const ship = kit.free_ship_from_vnd != null && goods >= kit.free_ship_from_vnd ? 0 : kit.ship_fee_base_vnd
+  const ship = kit.free_ship_from_vnd != null && goods >= kit.free_ship_from_vnd ? 0 : Math.max(0, kit.ship_fee_base_vnd - (pay === 'VIETQR' ? kit.vietqr_ship_discount_vnd : 0))
   return { goods, ship, total: goods + ship }
+}
+
+/** Gói thường nhiều hơn một mẻ cần: số mẻ cùng cỡ làm được từ các gói nhận về. Trống khi chỉ đủ một mẻ hoặc chất thêm từng chút. */
+export function batchesText(i: KitItem) {
+  const n = i.needed_gram && i.packed_gram ? Math.floor(i.packed_gram / i.needed_gram + 1e-9) : 0
+  return n < 2 ? null : n > 10 ? 'đủ hơn 10 mẻ' : `đủ ${n} mẻ`
 }
 
 export type KitOrderStatus = 'PENDING_PAYMENT' | 'PAID' | 'SHIPPING' | 'COMPLETED' | 'CANCELLED'

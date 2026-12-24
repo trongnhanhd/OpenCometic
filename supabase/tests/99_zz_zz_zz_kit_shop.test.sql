@@ -18,7 +18,7 @@ insert into public.recipes (id, slug, title_vi, category, product_type, status, 
   ('rcp_shop', 'shop-kit', 'Bơ dưỡng bán thử', 'body_care', 'leave_on', 'published', 'public', now(), 'CC-BY-SA-4.0');
 insert into public.recipe_phases (recipe_id, code, name_vi) values ('rcp_shop', 'A', 'Pha A');
 insert into public.recipe_items (recipe_id, phase_code, ingredient_id, percentage) values ('rcp_shop', 'A', 'ing_shop_bo', 100);
-update public.kit_settings set ship_fee_vnd = 30000, free_ship_from_vnd = null, hold_hours = 24, max_open_orders = 5;
+update public.kit_settings set ship_fee_vnd = 30000, free_ship_from_vnd = null, hold_hours = 24, max_open_orders = 5, vietqr_ship_discount_vnd = 0;
 select code as tinh from public.vn_provinces order by code limit 1 \gset
 
 create function pg_temp.pay(p_id text, p_amount bigint, p_content text) returns text language sql as $$

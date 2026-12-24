@@ -5,22 +5,24 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { kitOrderStatus, loadCheckout, placeKitOrder, type CheckoutInfo, type KitOrderInput, type PlacedOrder, type Result } from '@/app/kits/shop-actions'
 import CopyText from '@/components/CopyText'
 import Icon from '@/components/Icon'
-import { PAY_LABEL, type KitOrder } from '@/lib/kit-orders'
+import { PAY_LABEL, type KitOrder, type KitSums } from '@/lib/kit-orders'
 import { formatVnd } from '@/lib/labels'
 import { PAYMENT, autoConfirm, paymentConfigured, transferMemo, vietQrUrl } from '@/lib/payment'
 
 type Pay = KitOrder['payment_method']
-const PAYS: Pay[] = paymentConfigured() ? ['VIETQR', 'COD'] : ['COD']
+/** Chưa cấu hình tài khoản nhận tiền thì chỉ nhận COD */
+export const PAYS: Pay[] = paymentConfigured() ? ['VIETQR', 'COD'] : ['COD']
 const POLL = 5_000
 const POLL_FOR = 20 * 60_000
 
 /** Form giao hàng và thanh toán, trượt từ dưới lên trên điện thoại. Đặt xong thì hiện mã đơn và mã QR ngay tại đây. */
-export default function KitCheckoutDrawer({ title, items, sums, order, loading, onStale, onClose }: {
+export default function KitCheckoutDrawer({ title, items, sums: totals, order, loading, onStale, onClose }: {
   title: string
   /** tên các món đang chọn */
   items: string[]
-  sums: { goods: number; ship: number; total: number }
-  order: Pick<KitOrderInput, 'source' | 'grams' | 'equipment' | 'exclude' | 'total'>
+  /** tổng tiền theo từng cách trả: trả trước bằng VietQR được giảm phí gửi */
+  sums: Record<Pay, KitSums>
+  order: Pick<KitOrderInput, 'source' | 'grams' | 'equipment' | 'exclude'>
   /** đang tính lại giá */
   loading: boolean
   /** đặt lỗi, có thể vì hết hàng hoặc đổi giá: tính lại báo giá */
@@ -33,10 +35,15 @@ export default function KitCheckoutDrawer({ title, items, sums, order, loading, 
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<{ text: string; lost?: boolean } | null>(null)
   const [placed, setPlaced] = useState<PlacedOrder | null>(null)
+  const [chosen, setChosen] = useState<Pay | null>(null)
+  const last = info?.ok ? info.data.last.payment : null
+  const pay = chosen ?? PAYS.find((p) => p === last) ?? PAYS[0]
+  const sums = totals[pay]
+  const saved = totals.COD.total - totals.VIETQR.total
   // Báo giá có thể đổi khi form đang mở (hết hàng, đổi giá). Người mua phải thấy và đồng ý trước, không lặng lẽ đặt hộp thiếu món.
-  const [agreed, setAgreed] = useState({ items, total: sums.total })
+  const [agreed, setAgreed] = useState({ items, totals })
   const gone = agreed.items.filter((n) => !items.includes(n))
-  const changed = gone.length > 0 || agreed.total !== sums.total
+  const changed = gone.length > 0 || PAYS.some((p) => agreed.totals[p].total !== totals[p].total)
 
   const load = useCallback(() => loadCheckout().catch((): Result<CheckoutInfo> => ({ ok: false, error: 'Mất kết nối. Hãy kiểm tra mạng rồi thử lại' })).then(setInfo), [])
   useEffect(() => { dialog.current?.showModal(); void load() }, [load])
@@ -51,7 +58,7 @@ export default function KitCheckoutDrawer({ title, items, sums, order, loading, 
     setSending(true)
     setError(null)
     try {
-      const r = await placeKitOrder({ ...order, recipient: text('recipient'), phone: text('phone'), province: text('province'), address: text('address'), note: text('note'), payment: text('payment') as Pay })
+      const r = await placeKitOrder({ ...order, total: sums.total, payment: pay, recipient: text('recipient'), phone: text('phone'), province: text('province'), address: text('address'), note: text('note') })
       if (r.ok) setPlaced(r.data)
       else { setError({ text: r.error }); onStale() }
     } catch {
@@ -69,7 +76,7 @@ export default function KitCheckoutDrawer({ title, items, sums, order, loading, 
           <div className="lib-drawer-body">
             {!info ? <div className="kit-skeleton" role="status"><span className="sr-only">Đang tải</span>{[0, 1, 2, 3].map((n) => <span key={n} aria-hidden="true" />)}</div>
               : !info.ok ? <div className="notice" role="alert"><p className="m-0">{info.error}.</p><button type="button" className="btn secondary pill small-btn mt-s" onClick={() => { setInfo(null); void load() }}>Thử lại</button></div>
-                : <Fields info={info.data} />}
+                : <Fields info={info.data} pay={pay} onPay={setChosen} saved={saved} />}
             <dl className="kv small">
               <dt>{title}, {items.length} món</dt><dd>{formatVnd(sums.goods)}</dd>
               <dt>Phí gửi</dt><dd>{sums.ship ? formatVnd(sums.ship) : 'Miễn phí'}</dd>
@@ -83,7 +90,7 @@ export default function KitCheckoutDrawer({ title, items, sums, order, loading, 
             )}
             {error && !changed && <p className="error m-0" role="alert">{error.text}.{error.lost && <> Hãy xem <Link href="/my/orders">Đơn bộ kit</Link> trước khi đặt lại.</>}</p>}
             {changed && !loading ? (
-              <button key="xem" type="button" className="btn pill" disabled={!items.length} onClick={() => { setError(null); setAgreed({ items, total: sums.total }) }}>{items.length ? 'Đồng ý với thay đổi' : 'Đã hết hàng'}</button>
+              <button key="xem" type="button" className="btn pill" disabled={!items.length} onClick={() => { setError(null); setAgreed({ items, totals }) }}>{items.length ? 'Đồng ý với thay đổi' : 'Đã hết hàng'}</button>
             ) : <button key="dat" type="submit" className="btn pill" disabled={sending || loading || !info?.ok || !items.length}>{sending ? 'Đang đặt…' : loading ? 'Đang tính lại giá…' : `Đặt hàng, ${formatVnd(sums.total)}`}</button>}
           </footer>
         </form>
@@ -92,8 +99,7 @@ export default function KitCheckoutDrawer({ title, items, sums, order, loading, 
   )
 }
 
-function Fields({ info: { provinces, last } }: { info: CheckoutInfo }) {
-  const pay = PAYS.find((p) => p === last.payment) ?? PAYS[0]
+function Fields({ info: { provinces, last }, pay, onPay, saved }: { info: CheckoutInfo; pay: Pay; onPay: (p: Pay) => void; saved: number }) {
   return (
     <>
       <label className="field"><span>Họ tên người nhận</span><input name="recipient" required minLength={2} maxLength={80} autoComplete="name" defaultValue={last.recipient} /></label>
@@ -108,7 +114,7 @@ function Fields({ info: { provinces, last } }: { info: CheckoutInfo }) {
       <label className="field"><span>Ghi chú <span className="muted">(không bắt buộc)</span></span><input name="note" maxLength={500} placeholder="Giờ nhận hàng" /></label>
       <fieldset className="kit-pays">
         <legend>Thanh toán</legend>
-        {PAYS.map((p) => <label key={p}><input type="radio" name="payment" value={p} defaultChecked={p === pay} required /><span>{PAY_LABEL[p]}</span></label>)}
+        {PAYS.map((p) => <label key={p}><input type="radio" name="payment" value={p} checked={p === pay} onChange={() => onPay(p)} /><span>{PAY_LABEL[p]}{p === 'VIETQR' && saved > 0 && <span className="small kit-save">Giảm {formatVnd(saved)} phí gửi</span>}</span></label>)}
       </fieldset>
     </>
   )

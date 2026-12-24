@@ -4,9 +4,9 @@ import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { quoteRecipeKit, type Result } from '@/app/kits/shop-actions'
 import Icon from '@/components/Icon'
-import { KIT_MAX_G, KIT_MIN_G, KIT_SIZES, canBuy, fmtG, kitTotals, needText, packText, type KitItem, type KitQuote, type KitSource } from '@/lib/kit-orders'
+import { KIT_MAX_G, KIT_MIN_G, KIT_SIZES, batchesText, canBuy, fmtG, kitTotals, needText, packText, type KitItem, type KitQuote, type KitSource } from '@/lib/kit-orders'
 import { formatVnd } from '@/lib/labels'
-import KitCheckoutDrawer from './KitCheckoutDrawer'
+import KitCheckoutDrawer, { PAYS } from './KitCheckoutDrawer'
 
 const OFFLINE = 'Mất kết nối. Hãy kiểm tra mạng rồi thử lại'
 const parseGrams = (s: string) => {
@@ -43,7 +43,7 @@ function ItemRow({ item, on, onToggle }: { item: KitItem; on: boolean; onToggle:
         <input type="checkbox" checked={on} disabled={!ok} onChange={onToggle} />
         <span className="kit-item">
           <strong>{item.name_vi}</strong>
-          {item.kind === 'ingredient' && <span className="small muted">Cần {needText(item.needed_gram)}{item.sellable && <>, nhận {packText(item)}, <span className="nowrap">{formatVnd(Number(item.unit_price_vnd))}/g</span></>}</span>}
+          {item.kind === 'ingredient' && <span className="small muted">Cần {needText(item.needed_gram)}{item.sellable && <>, nhận {packText(item)}{batchesText(item) && ` (${batchesText(item)})`}, <span className="nowrap">{formatVnd(Number(item.unit_price_vnd))}/g</span></>}</span>}
           {!ok && <span className="small kit-out">{item.sellable ? 'Không đủ hàng cho cỡ mẻ này' : 'Chưa bán, bạn cần tự mua'}</span>}
         </span>
         <span className="kit-price">{item.sellable ? formatVnd(Number(item.line_total_vnd)) : '–'}</span>
@@ -82,7 +82,9 @@ export default function RecipeKitBuilder({ source, title, grams: first = KIT_SIZ
   const equipment = kit?.items.filter((i) => i.kind === 'equipment') ?? []
   const picked = kit?.items.filter(isOn) ?? []
   const missing = materials.filter((i) => !canBuy(i))
-  const sums = kit && kitTotals(kit, picked)
+  const cod = kit && kitTotals(kit, picked, 'COD')
+  const vietqr = kit && kitTotals(kit, picked, 'VIETQR')
+  const saved = cod && vietqr && PAYS.includes('VIETQR') ? cod.total - vietqr.total : 0
   const row = (i: KitItem) => <ItemRow key={i.id} item={i} on={isOn(i)} onToggle={() => toggle(i.id)} />
 
   return (
@@ -123,19 +125,20 @@ export default function RecipeKitBuilder({ source, title, grams: first = KIT_SIZ
 
       <footer className="kit-foot">
         <div aria-live="polite">
-          {sums && picked.length > 0 ? (
+          {cod && picked.length > 0 ? (
             <>
-              <strong className="kit-sum">{formatVnd(sums.total)}</strong>
-              <span className="small muted">{picked.length} món {formatVnd(sums.goods)}, {sums.ship ? `phí gửi ${formatVnd(sums.ship)}` : 'miễn phí gửi'}</span>
+              <strong className="kit-sum">{formatVnd(cod.total)}</strong>
+              <span className="small muted">{picked.length} món {formatVnd(cod.goods)}, {cod.ship ? `phí gửi ${formatVnd(cod.ship)}` : 'miễn phí gửi'}</span>
+              {saved > 0 && <span className="small kit-save">Chuyển khoản trước giảm {formatVnd(saved)}</span>}
             </>
           ) : <span className="small muted">{kit ? 'Hãy chọn ít nhất một món' : ' '}</span>}
         </div>
         <button type="button" className="btn pill" disabled={loading || !picked.length} onClick={() => setCheckout(true)}><Icon name="shopping_cart" /> Đặt mua</button>
       </footer>
 
-      {checkout && kit && sums && (
-        <KitCheckoutDrawer title={title} items={picked.map((i) => i.name_vi)} sums={sums} loading={loading}
-          order={{ source, grams: Number(kit.batch_size_gram), equipment: tools, exclude: kit.items.filter((i) => !isOn(i)).map((i) => i.id), total: sums.total }}
+      {checkout && kit && cod && vietqr && (
+        <KitCheckoutDrawer title={title} items={picked.map((i) => i.name_vi)} sums={{ COD: cod, VIETQR: vietqr }} loading={loading}
+          order={{ source, grams: Number(kit.batch_size_gram), equipment: tools, exclude: kit.items.filter((i) => !isOn(i)).map((i) => i.id) }}
           onStale={reload} onClose={(done) => { setCheckout(false); if (done) { reload(); onDone?.() } }} />
       )}
     </div>

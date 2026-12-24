@@ -3200,6 +3200,8 @@ form.editor label.water-check { margin: 0 0 1rem; }
 .kit-foot > div { display: grid; min-width: 0; }
 .kit-foot .btn { flex: none; }
 .kit-sum { font-size: 1.25rem; }
+.kit-save { color: var(--accent); font-weight: 600; }
+.kit-pays .kit-save { display: block; }
 .kit-stale { opacity: 0.5; transition: opacity 0.15s 0.15s; }
 .kit-skeleton { display: grid; gap: 0.6rem; margin-top: 0.9rem; }
 .kit-skeleton > span:not(.sr-only) { height: 44px; border-radius: var(--radius); background: color-mix(in srgb, var(--muted) 16%, transparent); animation: skel 0.9s ease-in-out infinite alternate; }

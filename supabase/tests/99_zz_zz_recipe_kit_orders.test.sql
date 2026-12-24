@@ -34,7 +34,7 @@ insert into public.recipe_equipment select 'rcp_kit_mo', unnest(array['eq_beaker
 update public.equipment set price_vnd = 25000, stock_qty = 1 where id = 'eq_beaker';
 update public.equipment set price_vnd = 2000, stock_qty = 50 where id = 'eq_spatula';
 update public.equipment set price_vnd = null where id = 'eq_jars';
-update public.kit_settings set ship_fee_vnd = 30000, free_ship_from_vnd = null, hold_hours = 24, max_open_orders = 2;
+update public.kit_settings set ship_fee_vnd = 30000, free_ship_from_vnd = null, hold_hours = 24, max_open_orders = 2, vietqr_ship_discount_vnd = 0;
 
 -- ---------------------------------------------------------------- Quyền
 set role anon;
