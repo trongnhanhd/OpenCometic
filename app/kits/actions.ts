@@ -1,9 +1,11 @@
 'use server'
 
+import { cookies } from 'next/headers'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
+import { affiliateCookie } from '@/lib/shops'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
 const PROV = /^[a-z-]{2,40}$/
@@ -126,14 +128,28 @@ export async function placeOrder(form: FormData) {
   if (!PROV.test(province)) await done(back, 'err', 'Hãy chọn tỉnh, thành phố nhận hàng.')
   if (address.length < 5) await done(back, 'err', 'Hãy nhập địa chỉ giao hàng (số nhà, đường, phường, quận).')
   if (!['cod', 'transfer'].includes(payment)) await done(back, 'err', 'Hãy chọn cách thanh toán.')
+  // Khách tới từ liên kết tiếp thị của chính cửa hàng này thì ghi nhận người giới thiệu; cơ sở dữ liệu kiểm tra lại mã
+  const { data: kit } = await supabase.from('recipe_kits').select('seller_id').eq('id', id).maybeSingle()
+  const affiliate = kit ? (await cookies()).get(affiliateCookie(kit.seller_id))?.value.slice(0, 24) : undefined
   const { data, error } = await supabase
     .from('kit_requests')
-    .insert({ kit_id: id, quantity, recipient, phone, province, address, payment, message: str(form, 'message').slice(0, 500) || null })
+    .insert({ kit_id: id, quantity, recipient, phone, province, address, payment, message: str(form, 'message').slice(0, 500) || null,
+      promo_code: str(form, 'promo_code').slice(0, 24) || null, affiliate_code: affiliate ?? null })
     .select('id')
     .single()
   if (error) await done(back, 'err', error.code === '23505' ? 'Bạn đang có một đơn chờ xác nhận cho bộ kit này.' : error.message)
   revalidatePath('/my/orders')
   await done(`/my/orders?don=${data!.id}`, 'ok', 'Đã đặt hàng. Người bán sẽ xác nhận đơn; bạn nhận thông báo ở mỗi bước.')
+}
+
+export type KitQuoteResult = { discount: number; label: string | null; error: string | null }
+
+/** Mức giảm cho một đơn đang điền; mã không dùng được thì có lý do */
+export async function quoteKit(kitId: number, quantity: number, code: string): Promise<KitQuoteResult> {
+  const supabase = await createClient()
+  const { data, error } = await supabase.rpc('quote_kit', { p_kit: kitId, p_qty: quantity, p_code: code.slice(0, 24) || null })
+  const q = (data as { discount_vnd: number; label: string | null; error: string | null }[] | null)?.[0]
+  return { discount: q?.discount_vnd ?? 0, label: q?.label ?? null, error: q?.error ?? error?.message ?? null }
 }
 
 /** Người mua: huỷ đơn còn chờ, hoặc báo đã nhận hàng */

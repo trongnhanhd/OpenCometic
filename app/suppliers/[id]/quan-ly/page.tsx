@@ -164,6 +164,12 @@ export default async function ManageSupplierPage({ params }: { params: Promise<{
           <p className="small muted m-0">Website là căn cứ xác minh nên chỉ ban quản trị đổi được. Muốn đổi, hãy <Link href="/community/new?c=question">đăng bài ở mục Hỏi đáp</Link>, ghi tên cửa hàng và địa chỉ website mới. Bài hiện công khai.</p>
         </form>
 
+        {isOwner && (
+          <div className="card panel small">
+            <h3 className="aside-title"><Icon name="sell" /> Khuyến mãi và tiếp thị</h3>
+            <p className="m-0">Tạo mã giảm giá, trả hoa hồng cho người giới thiệu khách ở <Link href="/my/cua-hang">Cửa hàng của tôi</Link>.</p>
+          </div>
+        )}
         <div className="card panel tonal small">
           <h3 className="aside-title"><Icon name="verified" /> Liên kết từ {s.partner_since ? new Date(s.partner_since).toLocaleDateString('vi-VN') : '–'}</h3>
           <p>Báo giá và đánh giá của cộng đồng vẫn độc lập với bảng giá của bạn. Thứ tự hiển thị không phụ thuộc vào việc liên kết.</p>

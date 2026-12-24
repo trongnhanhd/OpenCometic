@@ -55,15 +55,19 @@ export type KitRequest = {
   shipped_at: string | null
   received_at: string | null
   created_at: string
+  discount_vnd: number
+  discount_label: string | null
+  affiliate_id: number | null
+  commission_pct: number
   buyer?: { display_name: string } | null
 }
 export const KIT_REQUEST_SELECT =
-  'id, kit_id, user_id, quantity, message, contact, status, seller_reply, recipient, phone, province, address, payment, unit_price_vnd, ship_fee_vnd, tracking_code, shipped_at, received_at, created_at, buyer:profiles!kit_requests_user_id_fkey(display_name)'
+  'id, kit_id, user_id, quantity, message, contact, status, seller_reply, recipient, phone, province, address, payment, unit_price_vnd, ship_fee_vnd, tracking_code, shipped_at, received_at, created_at, discount_vnd, discount_label, affiliate_id, commission_pct, buyer:profiles!kit_requests_user_id_fkey(display_name)'
 
-/** Tổng tiền một đơn: giá chốt × số bộ + phí gửi (null khi phí gửi thoả thuận sau) */
-export function orderTotal(o: { quantity: number; unit_price_vnd: number | null; ship_fee_vnd: number | null }, fallbackPrice = 0) {
+/** Tổng tiền một đơn: giá chốt × số bộ − giảm giá + phí gửi (null khi phí gửi thoả thuận sau) */
+export function orderTotal(o: { quantity: number; unit_price_vnd: number | null; ship_fee_vnd: number | null; discount_vnd?: number }, fallbackPrice = 0) {
   const goods = Number(o.unit_price_vnd ?? fallbackPrice) * o.quantity
-  return { goods, ship: o.ship_fee_vnd == null ? null : Number(o.ship_fee_vnd), total: goods + Number(o.ship_fee_vnd ?? 0) }
+  return { goods, ship: o.ship_fee_vnd == null ? null : Number(o.ship_fee_vnd), total: goods - (o.discount_vnd ?? 0) + Number(o.ship_fee_vnd ?? 0) }
 }
 export const shipText = (fee: number | null) => (fee == null ? 'thoả thuận' : fee === 0 ? 'miễn phí' : formatVnd(fee))
 
