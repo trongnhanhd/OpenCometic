@@ -118,6 +118,23 @@ Khóa chính của nội dung là chuỗi có tiền tố (`rcp_`, `ing_`, `wrn_
 `inci_label`, `allergen_flags`, `is_vegan`, `requires_heating`, `preservative_system`, `requires_allergen_labelling`, `search_text` và các tag `vegan`, `nut_free`, `fragrance_free`
 được tính bởi `refresh_recipe_derived()` mỗi lần lưu, cho kết quả trùng với `data/tools/build_seed.py`.
 
+### Lọc nhanh và thống kê
+
+`recipe_facets` giữ một dòng cho mỗi công thức đang xuất bản, đủ mọi trường để lọc và xếp ở trang chủ. `ingredient_usage_counts` giữ số công thức mở dùng mỗi nguyên liệu. Cả hai do trigger cập nhật, không ai ghi tay.
+
+Không đánh chỉ mục mảng trên `recipes`: RLS ở đó phụ thuộc người xem và phép `@>` không leakproof, nên với khách và thành viên Postgres luôn bỏ qua chỉ mục GIN. `recipe_facets` chỉ chứa dữ liệu công khai (công thức Pro để trống `ingredient_ids`) nên RLS là `true` và chỉ mục dùng được.
+
+| Chỉ mục | Phục vụ | Vì sao |
+|---|---|---|
+| `recipe_facets_arrays_idx` GIN (`skin_types`, `target_regions`, `tags`, `ingredient_ids`) | Lọc kết hợp nhiều mảng | Một chỉ mục trả lời mọi tổ hợp cột |
+| `recipe_facets_category_idx` (`is_pro`, `category`, `difficulty`, `title_vi`, `recipe_id`) | Chọn nhóm và độ khó | Cột so bằng đứng trước, cột xếp đứng sau |
+| `recipe_facets_title_idx` (`is_pro`, `title_vi`, `recipe_id`) | Duyệt theo tên | Đọc đúng trang đầu, không xếp lại |
+| `recipe_facets_rating_idx` (`is_pro`, `rating_avg`, `rating_count`, `title_vi`, `recipe_id`) | Xếp theo ★, hạng công thức | Cùng thứ tự với câu lệnh |
+| `ingredient_usage_counts_top_idx` (`recipe_count desc`, `ingredient_id`) | Top nguyên liệu | Đọc 10 dòng đầu |
+| `ingredients_functions_idx` GIN (`functions`) | Lọc nguyên liệu theo chức năng | Tìm phần tử trong mảng |
+
+`ingredient_facts` (view) gom tên INCI, tên Việt, chức năng, liều tối đa, khoảng pH và giá tham khảo. Dựng lại bảng lọc khi cần: `select public.refresh_recipe_facets(array(select id from public.recipes));`. Lệnh ghi khi đã tắt trigger phải tự gọi hàm này.
+
 ## 6. Vòng đời và kiểm duyệt
 
 ### Công thức
