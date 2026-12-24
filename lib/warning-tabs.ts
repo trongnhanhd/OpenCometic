@@ -24,3 +24,9 @@ export function splitWarnings(list: Warning[], noSteps = false): Record<WarningT
   }
   return out
 }
+
+/** Hai nhóm ở trang công thức cho khách: mức nguy hiểm và cảnh báo (nặng đứng trước), rồi mức thông tin */
+export function groupWarnings(list: Warning[]): { key: Warning[]; notes: Warning[] } {
+  const seen = [...visibleWarnings(list)].sort((a, b) => RANK[a.severity] - RANK[b.severity])
+  return { key: seen.filter((w) => w.severity !== 'info'), notes: seen.filter((w) => w.severity === 'info') }
+}
