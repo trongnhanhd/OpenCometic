@@ -134,6 +134,12 @@ Không đánh chỉ mục mảng trên `recipes`: RLS ở đó phụ thuộc ng�
 | `ingredient_usage_counts_top_idx` (`recipe_count desc`, `ingredient_id`) | Top nguyên liệu | Đọc 10 dòng đầu |
 | `ingredients_functions_idx` GIN (`functions`) | Lọc nguyên liệu theo chức năng | Tìm phần tử trong mảng |
 
+`search_recipes(...)` (`security invoker`) lọc, xếp, phân trang và đếm tổng trong một lần gọi, trả `{ total_count, items }`. Trang chủ và `GET /api/recipes` cùng gọi hàm này qua `searchRecipes()` trong `lib/api/recipes.service.ts`. Điểm hợp da tính lúc gọi, khoảng 0,25 ms mỗi công thức; khi thư viện vượt vài nghìn công thức thì nên lưu sẵn điểm vào `recipe_facets`.
+
+`mv_top_ingredients` (materialized view) giữ Top 10 nguyên liệu. Trigger chạy lúc kết thúc giao dịch, so với số đếm hiện tại và chỉ làm mới khi mười dòng đầu thật sự đổi. Luôn đọc kèm `order by rank`.
+
+Chi tiết công thức Pro (`recipe_phases`, `recipe_items`, `recipe_steps`, `recipe_equipment`) chỉ mở cho người có `profiles.premium_until` còn hạn, ban điều hành và tác giả. Không có bảng gói riêng: `premium_orders` là lịch sử mua, `premium_until` là hạn hiện tại.
+
 `ingredient_facts` (view) gom tên INCI, tên Việt, chức năng, liều tối đa, khoảng pH và giá tham khảo. Dựng lại bảng lọc khi cần: `select public.refresh_recipe_facets(array(select id from public.recipes));`. Lệnh ghi khi đã tắt trigger phải tự gọi hàm này.
 
 ## 6. Vòng đời và kiểm duyệt
@@ -204,8 +210,8 @@ Hàm `review_warning()` dùng cho trang quản trị; trigger `safety_warnings_g
 
 Hai API JSON chia ba lớp trong `lib/api/`: `route.ts` chỉ khai đường dẫn, `*.controller.ts` đọc tham số và bắt lỗi, `*.service.ts` đọc dữ liệu.
 
-`GET /api/recipes` nhận `category`, `skinType` (gồm cả công thức cho mọi loại da), `region`, `difficulty`, `tags` (cách nhau bằng dấu phẩy, phải có đủ mọi tag), `isPro` (`true` hoặc `false`), `search`,
-`sort` (`name` mặc định, hoặc `rating`), `page` (từ 1), `limit` (mặc định 12, tối đa 48). Trả `{ items, page, limit, total, totalPages }`.
+`GET /api/recipes` nhận `category`, `skinType` (công thức đạt từ 50 điểm hợp da, kèm `skinFit` trong từng thẻ), `region`, `difficulty`, `tags` (cách nhau bằng dấu phẩy, phải có đủ mọi tag), `isPro` (`true` hoặc `false`), `search`,
+`sort` (`name`, `rating` hoặc `fit`; bỏ trống thì theo độ hợp da khi có `skinType`, còn lại theo tên), `page` (từ 1), `limit` (mặc định 12, tối đa 48). Trả `{ items, page, limit, total, totalPages }`.
 Lỗi luôn có dạng `{ error: { code, message, fields? } }`: 400 `INVALID_QUERY` kèm từng tham số sai, 500 `INTERNAL` (chi tiết chỉ nằm trong nhật ký máy chủ).
 
 Bộ đệm Top 10 nằm trong bộ đệm dùng chung của Next.js. Server action nào thêm, sửa, đăng, gỡ hoặc xoá công thức thì gọi `invalidateTopIngredients()`.
