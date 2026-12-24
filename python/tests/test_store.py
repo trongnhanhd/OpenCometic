@@ -6,6 +6,7 @@ import pytest
 
 from opencosmetic import catalog as mod
 from opencosmetic.catalog import CatalogStore
+from opencosmetic.source import PostgresSource
 
 
 class FakeSource:
@@ -87,3 +88,24 @@ def test_redis_dung_chung(tables, clock):
     redis.down = True
     c = FakeSource(tables)
     assert CatalogStore(c, redis=redis).get() == one and c.reads == 1
+
+
+def test_shared_connection(dsn):
+    """Trong session() chỉ mở một kết nối, đọc xen ghi vẫn được, và bị cắt giữa chừng thì tự nối lại."""
+
+    def pid(cur):
+        cur.execute("select pg_backend_pid()")
+        return cur.fetchone()[0]
+
+    def write(cur):
+        cur.execute("create temp table _t (n int); drop table _t")
+        return pid(cur)
+
+    source = PostgresSource(dsn)
+    with source.session():
+        first = source._run(pid)
+        assert source._run(write, readonly=False) == first
+        assert source._run(pid) == first
+        source._shared.close()
+        assert source._run(pid) != first
+    assert source._shared is None

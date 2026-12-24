@@ -4,7 +4,9 @@ import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import Icon, { type IconName } from '@/components/Icon'
 import DateList from '@/components/journey/DateList'
+import PendingRecipes from '@/components/recipes/PendingRecipes'
 import RecipeTabs from '@/components/recipes/RecipeTabs'
+import type { RecipeAudit } from '@/lib/recipe-audit'
 import { loadMarketOpen } from '@/lib/market-open'
 import { RECIPE_STATUS, SEVERITY, WARNING_CATEGORY, WARNING_STATUS, label } from '@/lib/labels'
 import { updateMyWarning, updateProfile } from './actions'
@@ -33,7 +35,7 @@ export default async function MyRecipes() {
   const [{ data }, { data: warnData }, { data: me }, market, { count: businessPlans }, { data: businessUntil }] = await Promise.all([
     supabase
       .from('recipes')
-      .select('id, slug, title_vi, status, version, updated_at')
+      .select('id, slug, title_vi, status, version, updated_at, visibility, reviewer_notes, safety_audit_log')
       .eq('author_id', user.id)
       .order('updated_at', { ascending: false }),
     supabase
@@ -73,16 +75,12 @@ export default async function MyRecipes() {
   const recipes = data ?? []
   const journeys = await loadJourneys(supabase, user.id, recipes)
   const dates = recipes.flatMap((r) => (journeys.get(r.id)?.dates ?? []).map((d) => ({ ...d, note: r.title_vi }))).sort((a, b) => a.day.localeCompare(b.day))
-  // Ghi chú duyệt mới nhất của các công thức bị trả về
   const rejected = recipes.filter((r) => r.status === 'rejected')
-  const notes = new Map<string, string>()
-  await Promise.all(
-    rejected.map(async (r) => {
-      const { data: n } = await supabase.rpc('recipe_review_notes', { p_recipe_id: r.id })
-      const first = ((n ?? []) as { note: string | null }[]).find((x) => x.note)
-      if (first?.note) notes.set(r.id, first.note)
-    }),
-  )
+  const waiting = recipes.filter((r) => r.status === 'pending_review')
+  const { data: sentRows } = waiting.length
+    ? await supabase.from('recipe_reviews_history').select('recipe_id, from_status, created_at').eq('to_status', 'pending_review').in('recipe_id', waiting.map((r) => r.id)).order('id')
+    : { data: [] }
+  const sentAt = new Map(((sentRows ?? []) as { recipe_id: string; from_status: string | null; created_at: string }[]).filter((x) => x.from_status !== 'pending_review').map((x) => [x.recipe_id, x.created_at]))
   const warnings = (warnData ?? []) as MyWarning[]
   const recipeSlug = new Map(recipes.map((r) => [r.id, r.slug]))
   const needsChanges = warnings.filter((w) => w.status === 'needs_changes').length
@@ -95,8 +93,12 @@ export default async function MyRecipes() {
     <>
       <div className="section-head">
         <h2 id="cong-thuc-cua-toi">Công thức của tôi</h2>
-        <Link className="btn pill" href="/recipes/new"><Icon name="add_circle" /> Tạo công thức</Link>
+        <div className="row">
+          <Link className="btn secondary pill" href="/recipes/dong-gop"><Icon name="share" /> Đóng góp công thức</Link>
+          <Link className="btn pill" href="/recipes/new"><Icon name="add_circle" /> Tạo công thức</Link>
+        </div>
       </div>
+      {waiting.length > 0 && <PendingRecipes rows={waiting.map((r) => ({ ...r, sent_at: sentAt.get(r.id) ?? r.updated_at, audit: r.safety_audit_log as RecipeAudit | null }))} />}
       {statuses.length > 0 && <p className="small muted">{statuses.map((st) => `${count(st)} ${label(RECIPE_STATUS, st).toLowerCase()}`).join(' · ')}</p>}
       {recipes.length === 0 ? (
         <div className="empty-state">
@@ -113,7 +115,8 @@ export default async function MyRecipes() {
                 <tr key={r.id}>
                   <td>
                     <Link className="row-title" href={`/recipes/${r.slug}`}>{r.title_vi}</Link>
-                    {notes.has(r.id) && <div className="row-sub">Ghi chú duyệt: {notes.get(r.id)}</div>}
+                    {r.reviewer_notes && ['rejected', 'draft'].includes(r.status) && <div className="row-sub prewrap">Người duyệt nhắn: {r.reviewer_notes}</div>}
+                    {r.status === 'rejected' && <div className="small"><Link href={r.visibility === 'public' ? `/recipes/dong-gop?sua=${r.slug}` : `/recipes/${r.slug}/edit`}>Sửa và gửi lại</Link></div>}
                     {journeys.get(r.id)?.task.href && <div className="small">Tiếp theo: <Link href={journeys.get(r.id)!.task.href!}>{journeys.get(r.id)!.task.text}</Link></div>}
                     {journeys.get(r.id)?.dossier && (
                       <div className="small">

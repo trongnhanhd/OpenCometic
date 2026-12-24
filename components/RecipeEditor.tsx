@@ -33,7 +33,7 @@ import { KIND_VI, suggestProcess, type SuggestResult } from '@/lib/suggest-proce
 import IngredientNamesBox from './IngredientNamesBox'
 import SuggestedProcess from './SuggestedProcess'
 import {
-  AUTO_TAGS, emptyItem, emptyPhase, phaseCode, toPayload, typicalText,
+  AUTO_TAGS, WATER, balance, emptyItem, emptyPhase, phaseCode, round3, toPayload, typicalText,
   type EditorItem, type EditorPhase, type EditorState, type Option,
 } from '@/lib/editor'
 
@@ -57,19 +57,7 @@ type Props = {
 const STEPS = STOPS.slice(0, EDITOR_STOPS).map((x) => x.title)
 const FORMULA_STEP = 1
 const COST_STEP = 3
-const WATER = 'ing_aqua'
 const PHASE_NAME: Record<string, string> = { water: 'Pha nước', oil: 'Pha dầu', solid: 'Pha dầu', cool_down: 'Pha nguội (dưới 40 °C)' }
-const round3 = (n: number) => Math.round(n * 1000) / 1000
-
-/** Khi có đúng một dòng nước “vừa đủ”: nước luôn bù phần còn lại để tổng là 100% */
-function balance(s: EditorState): EditorState {
-  const items = s.phases.flatMap((p) => p.items)
-  const water = items.filter((i) => i.is_qs && i.ingredient_id === WATER)
-  if (water.length !== 1) return s
-  const rest = round3(100 - items.reduce((sum, i) => sum + (i === water[0] ? 0 : parseFloat(i.percentage) || 0), 0))
-  if (rest < 0 || String(rest) === water[0].percentage) return s
-  return { ...s, phases: s.phases.map((p) => ({ ...p, items: p.items.map((i) => (i === water[0] ? { ...i, percentage: String(rest) } : i)) })) }
-}
 
 /** Dòng của danh sách /lab/ingredients thành lựa chọn của trình soạn */
 const fromLibrary = (i: LabIngredient): Props['known'][number] => ({

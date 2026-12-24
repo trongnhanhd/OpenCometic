@@ -21,7 +21,7 @@ export type Sub = {
   needs?: MarketKey
 }
 
-const PART = '^/recipes/(?!new$)[^/]+'
+const PART = '^/recipes/(?!(?:new|dong-gop)$)[^/]+'
 const page = (tail: string) => new RegExp(`${PART}/(${tail})$`)
 
 export const SITE_MAP: Record<StopKey, Sub[]> = {
@@ -35,6 +35,7 @@ export const SITE_MAP: Record<StopKey, Sub[]> = {
     { title: 'Hướng dẫn', href: '/guide', at: /^\/(guide|about|offline)$/ },
     { title: 'Của tôi', href: '/my', at: /^\/(my|my\/account|my\/(gioi-thieu|cua-hang|cua-hang\/bao-cao|tiep-thi|trang-rieng)|huy-thu|nang-cap|login|admin\/premium|admin\/link-mua|admin\/bo-kit|admin\/shops|admin\/promotions|admin\/requests)$/ },
     { title: 'Trình soạn', href: '/recipes/new', at: /^\/recipes\/(new|[^/]+\/edit)$/, quiet: true },
+    { title: 'Đóng góp công thức', href: '/recipes/dong-gop', at: /^\/recipes\/dong-gop$/, quiet: true },
   ],
   formula: [
     { title: 'Bảng thành phần', href: (r) => `${r}#muc-thanh-phan`, at: new RegExp(`${PART}$`), ids: ['thanh-phan', 'muc-thanh-phan', 'cong-cu'] },

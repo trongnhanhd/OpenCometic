@@ -128,3 +128,16 @@ export function toPayload(s: EditorState) {
 
 /** Khoảng liều thường dùng, ví dụ “1–5%” */
 export const typicalText = (min: number | null, max: number | null) => (min != null && max != null ? `${min}–${max}%` : undefined)
+
+export const WATER = 'ing_aqua'
+export const round3 = (n: number) => Math.round(n * 1000) / 1000
+
+/** Khi có đúng một dòng nước “vừa đủ”: nước luôn bù phần còn lại để tổng là 100% */
+export function balance(s: EditorState): EditorState {
+  const items = s.phases.flatMap((p) => p.items)
+  const water = items.filter((i) => i.is_qs && i.ingredient_id === WATER)
+  if (water.length !== 1) return s
+  const rest = round3(100 - items.reduce((sum, i) => sum + (i === water[0] ? 0 : parseFloat(i.percentage) || 0), 0))
+  if (rest < 0 || String(rest) === water[0].percentage) return s
+  return { ...s, phases: s.phases.map((p) => ({ ...p, items: p.items.map((i) => (i === water[0] ? { ...i, percentage: String(rest) } : i)) })) }
+}

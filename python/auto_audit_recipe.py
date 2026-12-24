@@ -58,7 +58,9 @@ def main() -> int:
     p.add_argument("--dry-run", action="store_true", help="chỉ in báo cáo, không ghi")
     a = p.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s", stream=sys.stderr)
-    count = run(source_from_env(), "all" if a.all else "new", a.ids or None, a.dry_run)
+    source = source_from_env()
+    with source.session():
+        count = run(source, "all" if a.all else "new", a.ids or None, a.dry_run)
     log.info("Đỏ %(red)d, vàng %(yellow)d, đạt %(green)d, vừa đổi nên để lần sau %(changed)d, lỗi %(failed)d", count)
     return 1 if count["failed"] else 0
 

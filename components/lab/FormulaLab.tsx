@@ -13,6 +13,7 @@ import {
   SEVERITY_LABEL, SEV_ORDER, activeDoses, buildWarnings, composition, encodeRows, mergeRows, phBands, profileFit, skinScores, skinVerdict, traitDoses,
   type LabData, type LabIngredient, type LabRow, type ProductType, type Warning,
 } from '@/lib/lab'
+import { rememberLab } from '@/lib/lab-memory'
 import { ActiveDoseChart, CompositionBar, ContributionChart, PhWindowChart, SkinScoreBars, TraitDoseChart } from './charts'
 import { CostCard, WeighCard, batchToLab } from './BatchBlock'
 import EmulsionBlock from './EmulsionBlock'
@@ -142,6 +143,13 @@ export default function FormulaLab(props: {
   useEffect(() => {
     window.history.replaceState(null, '', `/lab?${query}`)
   }, [query])
+  // Nhớ bản gần nhất để form đóng góp lấy lại được. Mới mở công thức của người khác ra xem thì chưa tính là của mình
+  const [openedRows] = useState(rows)
+  useEffect(() => {
+    if (props.source && rows === openedRows) return
+    const f = encodeRows(rows.filter((r) => r.pct > 0))
+    if (f) rememberLab({ f, pt, ph, category })
+  }, [rows, pt, ph, category, props.source, openedRows])
 
   // Thao tác
   const setRow = (key: string, patch: Partial<LabRow>) => setRows((rs) => rs.map((r) => (r.key === key ? { ...r, ...patch } : r)))
@@ -342,6 +350,7 @@ export default function FormulaLab(props: {
           {rows.length > 0 && (
             <div className="row wrap">
               <Link className="btn small" href={props.loggedIn ? editorHref : `/login?next=${encodeURIComponent(editorHref)}`}>Mở trong trình soạn</Link>
+              <Link className="btn small secondary" href="/recipes/dong-gop?tu=lab">Đóng góp cho cộng đồng</Link>
               <Link className="btn small secondary" href={`/shopping?d=${encodeURIComponent(encodeRows(rows))}&dg=${Math.round(batchG)}&dn=${encodeURIComponent('Bản nháp phòng pha chế')}`}>Đi chợ cho mẻ thử</Link>
               {kitShop && items.length > 0 && total <= 100.5 && (
                 <KitBuilderButton className="btn small secondary" source={{ formula: items.map((x) => ({ id: x.ing.id, pct: x.pct })) }} title="Công thức đang thử" grams={batchG}

@@ -39,6 +39,7 @@ export default async function NewRecipePage({ searchParams }: { searchParams: Pr
         <h1>Tạo công thức</h1>
         <p className="lead">
           Đặt yêu cầu, chọn nguyên liệu, xem giá vốn rồi dựng bộ kit. Bản nháp chỉ bạn và điều hành viên thấy cho tới khi được duyệt.
+          Đã có sẵn công thức? <Link href="/recipes/dong-gop">Dùng form đóng góp nhanh</Link>.
         </p>
       </header>
       {fromLab ? (
