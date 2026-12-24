@@ -30,7 +30,7 @@ export default function Privacy() {
         <h2 id="cach-su-dung">Cách sử dụng</h2>
         <ul>
           <li>Để đăng nhập và hiển thị tên của bạn bên cạnh nội dung bạn đóng góp.</li>
-          <li>Email không bao giờ hiển thị công khai và không bán. Chúng tôi chỉ chuyển email của bạn cho Resend, dịch vụ gửi thư, để gửi liên kết đăng nhập và thông báo về đơn của bạn.</li>
+          <li>Email không bao giờ hiển thị công khai và không bán. Email chỉ được chuyển cho dịch vụ gửi thư để gửi thư cho chính bạn.</li>
           <li>Hồ sơ da chỉ bạn và ban quản trị (người thiết kế công thức) xem được, chỉ dùng để thiết kế công thức cho bạn.</li>
           <li>Dữ liệu được lưu trên Supabase và trang web chạy trên Vercel.</li>
         </ul>
