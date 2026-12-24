@@ -58,6 +58,10 @@ class Ingredient:
     full_pct: float | None
     comedogenic: int
     annex_refs: tuple[str, ...]
+    allergens: tuple[str, ...] = ()
+    synonyms: tuple[str, ...] = ()
+    #: Hầu như luôn dùng không quá 1%: các chất ghi sau nó trên nhãn cũng không quá 1%
+    one_percent_marker: bool = False
 
     @property
     def banned(self) -> bool:
@@ -97,6 +101,8 @@ class CatalogEntry:
     annex_refs: tuple[str, ...]
     rules: tuple[Row, ...]
     use: tuple[float, float] | None
+    #: Chất gây dị ứng hương liệu mà EU bắt ghi tên trên nhãn
+    fragrance_allergen: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -165,7 +171,8 @@ def build_catalog(t: Tables) -> Catalog:
             id=r["id"], name_vi=r["name_vi"], inci_name=r["inci_name"], functions=tuple(r["functions"]), phase_hint=r["phase_hint"],
             use_min=r["typical_use_min"], use_max=r["typical_use_max"], traits=frozenset(traits),
             full_pct=s["full_pct"] if s else None, comedogenic=(s and s["comedogenic"]) or 0,
-            annex_refs=refs.get(normalize(r["inci_name"]), ()),
+            annex_refs=refs.get(normalize(r["inci_name"]), ()), allergens=tuple(r["allergens"]), synonyms=tuple(r["synonyms"]),
+            one_percent_marker=r["is_one_percent_marker"],
         )  # fmt: skip
 
     limits: defaultdict[str, list[Limit]] = defaultdict(list)
@@ -219,6 +226,9 @@ def _name_index(rows: list[Row]) -> dict[str, str]:
             for part in m.groups():
                 if len(part.strip()) > 2:
                     index.setdefault(normalize(part), r["id"])
+    for r in rows:
+        for name in r["synonyms"]:
+            index.setdefault(normalize(name), r["id"])
     return index
 
 
@@ -249,7 +259,7 @@ def _entries(t: Tables, refs: dict[str, tuple[str, ...]]) -> dict[str, CatalogEn
             ]
             hi = min([use[1], *caps])
             use = (min(use[0], hi), hi)
-        out[key] = CatalogEntry(key, r["inci_name"], functions, refs[key], tuple(rules[key]), use)
+        out[key] = CatalogEntry(key, r["inci_name"], functions, refs[key], tuple(rules[key]), use, r["is_fragrance_allergen"])
     return out
 
 
@@ -258,11 +268,12 @@ class CatalogStore:
 
     Có hai tầng: functools.lru_cache trong tiến trình, và Redis (nếu truyền vào) để nhiều tiến trình dùng chung một lần đọc.
     Supabase lỗi lúc đọc lại thì dùng tiếp bản cũ và thử lại sau 30 giây, thay vì làm hỏng mọi lượt phân tích.
+    `background=True`: hết hạn thì vẫn trả ngay bản cũ và đọc lại ở luồng nền, nên chỉ lần gọi đầu tiên phải chờ Supabase.
     """
 
     RETRY = 30
 
-    def __init__(self, source: Source, ttl: float = 600, redis: Any = None, redis_key: str = "opencosmetic:catalog"):
+    def __init__(self, source: Source, ttl: float = 600, redis: Any = None, redis_key: str = "opencosmetic:catalog", background: bool = False):
         self._source = source
         self._ttl = ttl
         self._redis = redis
@@ -272,15 +283,36 @@ class CatalogStore:
         self._load = lru_cache(maxsize=1)(self._read)
         self._last: Catalog | None = None
         self._retry_at = 0.0
+        self._background = background
+        #: Khoảng ttl của bản đang giữ; None thì lần gọi sau phải đọc ngay, kể cả khi background
+        self._bucket: int | None = None
+        self._refreshing = threading.Lock()
 
     def get(self) -> Catalog:
+        last = self._last
+        if self._background and last is not None and self._bucket is not None:
+            now = time.monotonic()
+            if self._bucket != int(now // self._ttl) and now >= self._retry_at and self._refreshing.acquire(blocking=False):
+                threading.Thread(target=self._refresh, name="opencosmetic-catalog", daemon=True).start()
+            return last
+        return self._get()
+
+    def _refresh(self) -> None:
+        try:
+            self._get()
+        finally:
+            self._refreshing.release()
+
+    def _get(self) -> Catalog:
         # Cùng một khoảng ttl thì cùng khoá nên lru_cache trả bản đã có. Khoá để nhiều luồng không cùng đọc một lúc.
         with self._lock:
             now = time.monotonic()
             if self._last and now < self._retry_at:
                 return self._last
             try:
-                self._last = self._load(int(now // self._ttl))
+                bucket = int(now // self._ttl)
+                self._last = self._load(bucket)
+                self._bucket = bucket
             except Exception:
                 if self._last is None:
                     raise
@@ -292,6 +324,7 @@ class CatalogStore:
         """Bỏ cache, dùng sau khi sửa nguyên liệu, quy định hoặc link mua."""
         with self._lock:
             self._load.cache_clear()
+            self._bucket = None
             self._retry_at = 0.0
             if self._redis is not None:
                 self._redis.delete(self._redis_key)

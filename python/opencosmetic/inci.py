@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import math
 import re
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass, field
 from typing import Any, Literal
 
@@ -386,7 +387,7 @@ def skin_scores(cat: Catalog, parts: dict[str, float], kind: ProductType = "leav
 # ---------------------------------------------------------------- trọn gói
 
 
-def _label_item(ing: Ingredient | None, entry: CatalogEntry | None) -> LabelItem:
+def label_item(ing: Ingredient | None, entry: CatalogEntry | None) -> LabelItem:
     if ing:
         return LabelItem(ing.use_min, ing.use_max, "solvent" in ing.functions and ing.use_max is None, "ph_adjuster" in ing.functions)
     if entry:
@@ -395,9 +396,7 @@ def _label_item(ing: Ingredient | None, entry: CatalogEntry | None) -> LabelItem
     return LabelItem()
 
 
-def analyze(
-    cat: Catalog, text: str, product_type: ProductType = "leave_on", regions: tuple[str, ...] = DEFAULT_REGIONS, ph: float | None = None
-) -> Analysis:
+def check_options(cat: Catalog, product_type: str, regions: tuple[str, ...], ph: float | None) -> None:
     if product_type not in ("leave_on", "rinse_off"):
         raise ValueError("product_type phải là leave_on hoặc rinse_off")
     if bad := [r for r in regions if r not in cat.regions]:
@@ -405,8 +404,16 @@ def analyze(
     if ph is not None and not 0 <= ph <= 14:
         raise ValueError("pH phải từ 0 đến 14")
 
+
+Found = tuple[Ingredient | None, CatalogEntry | None]
+
+
+def analyze(
+    cat: Catalog, text: str, product_type: ProductType = "leave_on", regions: tuple[str, ...] = DEFAULT_REGIONS, ph: float | None = None
+) -> Analysis:
+    check_options(cat, product_type, regions, ph)
     lines = parse(text)
-    found: list[tuple[Ingredient | None, CatalogEntry | None]] = []
+    found: list[Found] = []
     for name, _ in lines:
         ing = cat.match(name)
         found.append((ing, None if ing else cat.match_entry(name)))
@@ -414,10 +421,23 @@ def analyze(
     # Có ghi % ở bất kỳ dòng nào thì dùng đúng số đã ghi; chỉ ước lượng khi cả nhãn không có %
     estimated = bool(lines) and all(p is None for _, p in lines)
     if estimated:
-        pcts = [Pct(e.lo, e.hi, e.est, e.confidence, e.below_one) for e in decode_label([_label_item(*f) for f in found])]
+        pcts = [Pct(e.lo, e.hi, e.est, e.confidence, e.below_one) for e in decode_label([label_item(*f) for f in found])]
     else:
         pcts = [None if p is None else Pct(p, p, p, "exact") for _, p in lines]
+    return assess(cat, [name for name, _ in lines], found, pcts, estimated, product_type, regions, ph)
 
+
+def assess(
+    cat: Catalog,
+    names: Sequence[str],
+    found: Sequence[Found],
+    pcts: Sequence[Pct | None],
+    estimated: bool,
+    product_type: ProductType,
+    regions: tuple[str, ...],
+    ph: float | None,
+) -> Analysis:
+    """Cảnh báo và điểm da cho một danh sách chất đã nhận tên và đã có %."""
     # Một chất ghi hai lần thì cộng lại rồi mới so với luật
     lo_sum: dict[str, float] = {}
     est_sum: dict[str, float] = {}
@@ -430,7 +450,7 @@ def analyze(
     warnings: list[Finding] = []
     seen: set[str] = set()
     substances: list[_Substance] = []
-    for i, ((name, _), (ing, entry), pct) in enumerate(zip(lines, found, pcts)):
+    for i, (name, (ing, entry), pct) in enumerate(zip(names, found, pcts)):
         lo, est = (pct.lo, pct.est) if pct else (None, None)
         if ing:
             item = Item(i, name, "library", ing.id, ing.inci_name, ing.name_vi, list(ing.functions), pct)
