@@ -35,7 +35,7 @@ import { ProcessMap, TempChart } from '@/components/make/Process'
 import { buildFlow, tempProfile } from '@/lib/process'
 import { checkProcess } from '@/lib/process-check'
 import type { SkinScore } from '@/lib/skin'
-import { REGION_CODES, regionName, regionVerdict, type LegalRegion, type LegalRow } from '@/lib/legal'
+import { REGIONS, REGION_CODES, regionName, regionVerdict, type LegalGate, type LegalRegion, type LegalRow } from '@/lib/legal'
 import { duplicateReason, type Duplicate } from '@/lib/duplicates'
 import Flash from '@/components/Flash'
 import { loadMarketOpen } from '@/lib/market-open'
@@ -47,7 +47,7 @@ import RecipeReviews, { type MyReview, type RecipeReview, type ReviewSummary } f
 import BatchCalculator from './BatchCalculator'
 import PhHelper from './PhHelper'
 import { addToCollection } from '@/app/collections/actions'
-import { changeStatusAction, forkRecipeAction, setVisibilityAction } from '../editor-actions'
+import { changeStatusAction, forkRecipeAction, saveRegionsAction, setVisibilityAction } from '../editor-actions'
 import { addComment, deleteComment, logMake, moderateComment, proposeWarning, toggleFavorite } from './actions'
 import RecipeJourney from '@/components/journey/RecipeJourney'
 import ProtectedContent from '@/components/ProtectedContent'
@@ -190,9 +190,12 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const checkList = (checks ?? []) as Check[]
   const checkErrors = checkList.filter((c) => c.level === 'error')
   // Trùng tên / thành phần và số lượt gửi duyệt còn lại; CSDL cũng tự chặn khi gửi
-  const [{ data: dupRows }, { data: quotaRows }] = showChecks
-    ? await Promise.all([supabase.rpc('recipe_duplicates', { p_recipe_id: r.id }), supabase.rpc('my_review_quota')])
-    : [{ data: null }, { data: null }]
+  const [{ data: dupRows }, { data: quotaRows }, { data: gateRows }] = showChecks
+    ? await Promise.all([supabase.rpc('recipe_duplicates', { p_recipe_id: r.id }), supabase.rpc('my_review_quota'), supabase.rpc('recipe_legal_state', { p_ids: [r.id] })])
+    : [{ data: null }, { data: null }, { data: null }]
+  // Bước kiểm pháp lý tự động: chọn khu vực, máy tự kết luận, chỗ không chắc thì điều hành viên xác nhận
+  const gate = ((gateRows ?? []) as LegalGate[])[0] ?? null
+  const canPickRegions = isStaff || (isAuthor && ['draft', 'rejected'].includes(r.status))
   const dups = (dupRows ?? []) as Duplicate[]
   const quota = ((quotaRows ?? []) as { used: number; max_per_day: number | null }[])[0]
   const dupBlocks = !isStaff && dups.some((d) => d.blocks)
@@ -445,6 +448,37 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
                   </li>
                 ))}
               </ul>
+            )}
+            {gate && (
+              <div className="legal-gate" id="khu-vuc">
+                <strong className="small"><Icon name="gavel" /> Pháp lý theo khu vực</strong>
+                {gate.regions.length > 0 && (
+                  <ul className="small">
+                    {gate.regions.map((g) => (
+                      <li key={g.code}>
+                        {regionName(g.code)}: <span className={`verdict ${g.state === 'pass' ? 'pass' : g.state === 'fail' ? 'fail' : 'warn'}`}>{g.state === 'pass' ? 'Đạt' : g.state === 'fail' ? 'Không đạt' : gate.confirmed_at ? 'Đã xác nhận' : 'Chờ điều hành viên xác nhận'}</span>
+                        {g.notes.map((n) => <div key={n} className="muted">{n}</div>)}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {canPickRegions && (
+                  <details open={gate.state === 'none' || undefined}>
+                    <summary className="small">{gate.state === 'none' ? 'Chọn khu vực trước khi gửi duyệt' : 'Đổi khu vực'}</summary>
+                    <form action={saveRegionsAction}>
+                      <input type="hidden" name="id" value={r.id} />
+                      <input type="hidden" name="slug" value={r.slug} />
+                      {gate.state === 'none' && gate.suggest.length > 0 && <p className="small muted m-s">Hệ thống tự kiểm: thành phần đang đạt {gate.suggest.map(regionName).join(', ')}.</p>}
+                      <div className="row small">
+                        {REGIONS.map((g) => (
+                          <label key={g.code} className="check"><input type="checkbox" name="kv" value={g.code} defaultChecked={(gate.state === 'none' ? gate.suggest : r.target_regions ?? []).includes(g.code)} /> {g.name}</label>
+                        ))}
+                        <button className="btn secondary small pill" type="submit">Lưu khu vực</button>
+                      </div>
+                    </form>
+                  </details>
+                )}
+              </div>
             )}
             {dups.length > 0 && (
               <div className="dup-note">
@@ -742,8 +776,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         <h2>Tuân thủ pháp lý</h2>
         <p className="small">
           {r.target_regions?.length
-            ? <>Tác giả xác nhận công thức hướng tới khung pháp lý: <strong>{r.target_regions.map(regionName).join(', ')}</strong>.</>
-            : <>Tác giả chưa chọn khu vực pháp lý áp dụng.</>}
+            ? <>Công thức hướng tới khung pháp lý: <strong>{r.target_regions.map(regionName).join(', ')}</strong>.{published && ' Giới hạn thành phần được kiểm trước khi đăng.'}</>
+            : <>Chưa chọn khu vực pháp lý áp dụng.</>}
         </p>
         <form method="get" action={`/recipes/${r.slug}#tuan-thu`} className="row small no-print">
           <span>Xem theo khu vực:</span>
@@ -761,7 +795,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               const v = regionVerdict(rows)
               return (
                 <tr key={c}>
-                  <td><strong>{regionName(c)}</strong>{r.target_regions?.includes(c) && <div className="muted">tác giả đã chọn</div>}</td>
+                  <td><strong>{regionName(c)}</strong>{r.target_regions?.includes(c) && <div className="muted">khu vực đã chọn</div>}</td>
                   <td>{g?.framework_vi}<div className="muted">{g?.authority_vi}</div></td>
                   <td>
                     {isPremium && !locked ? (

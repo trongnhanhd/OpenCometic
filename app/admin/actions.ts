@@ -19,10 +19,17 @@ async function done(error: { message: string } | null, ok: string, hash = ''): P
 const clean = (ids: unknown) => (Array.isArray(ids) ? ids.filter((x): x is string => typeof x === 'string').slice(0, 100) : [])
 
 /** Kiểm duyệt một hoặc nhiều công thức. Mỗi công thức có kết quả riêng; quyền và quy tắc xuất bản do CSDL kiểm tra. */
-export async function moderateRecipes(action: string, ids: string[], note: string, approve: boolean): Promise<BulkResult> {
+export async function moderateRecipes(action: string, ids: string[], note: string, approved: string[]): Promise<BulkResult> {
   const supabase = await createClient()
+  if (action === 'regions') {
+    const { data, error } = await supabase.rpc('fill_recipe_regions', { p_ids: clean(ids) })
+    if (error) return { done: 0, failed: [], error: error.message }
+    const rows = (data ?? []) as { title: string; ok: boolean; message: string }[]
+    revalidatePath('/', 'layout')
+    return { done: rows.filter((r) => r.ok).length, failed: rows.filter((r) => !r.ok) }
+  }
   const { data, error } = await supabase.rpc('moderate_recipes', {
-    p_ids: clean(ids), p_action: String(action), p_note: String(note ?? '').trim() || null, p_approve_system: approve === true,
+    p_ids: clean(ids), p_action: String(action), p_note: String(note ?? '').trim() || null, p_approve_system: approved.includes('preservation'), p_confirm_legal: approved.includes('legal'),
   })
   if (error) return { done: 0, failed: [], error: error.message }
   const rows = (data ?? []) as { title: string; ok: boolean; message: string | null; photo_paths: string[] | null }[]

@@ -14,7 +14,11 @@ export type BulkAction = {
   past: string
   danger?: boolean
   /** Mở hộp hỏi lại trước khi làm; để trống thì làm ngay (thao tác hoàn lại được) */
-  ask?: { text: string; note?: boolean; quick?: string[]; approve?: string; confirm?: string }
+  ask?: { text: string; note?: boolean; quick?: string[]; confirm?: string
+    /** Lời xác nhận theo từng khoản dòng còn vướng (BulkRow.needs) */
+    approve?: Record<string, string>
+    /** Khoản chọn sẵn khi chỉ xử lý một dòng */
+    preset?: string[] }
 }
 export type BulkRow = {
   id: string
@@ -24,10 +28,12 @@ export type BulkRow = {
   can: Record<string, string | true>
   /** Mất kèm khi xoá, hiện trong hộp hỏi lại */
   impact?: string
-  /** Chỉ còn vướng cảnh báo tự sinh: đăng được nếu chọn duyệt kèm */
-  approvable?: boolean
+  /** Các khoản còn vướng mà người duyệt gỡ được bằng cách xác nhận ngay trong hộp hỏi lại */
+  needs?: string[]
+  /** Điều cần đọc trước khi xác nhận */
+  notes?: string[]
 }
-type Run = (action: string, ids: string[], note: string, approve: boolean) => Promise<BulkResult>
+type Run = (action: string, ids: string[], note: string, approved: string[]) => Promise<BulkResult>
 
 /** Danh sách kiểm duyệt: nút cho từng dòng, chọn nhiều dòng để xử lý một lần. */
 export default function BulkList({ rows, actions, primary, run, noun }: { rows: BulkRow[]; actions: BulkAction[]; primary: string; run: Run; noun: string }) {
@@ -35,21 +41,21 @@ export default function BulkList({ rows, actions, primary, run, noun }: { rows: 
   const [picked, setPicked] = useState<string[]>([])
   const [ask, setAsk] = useState<{ action: BulkAction; ids: string[] } | null>(null)
   const [note, setNote] = useState('')
-  const [approve, setApprove] = useState(false)
+  const [approved, setApproved] = useState<string[]>([])
   const [typed, setTyped] = useState('')
   const [result, setResult] = useState<(BulkResult & { past: string }) | null>(null)
   const [busy, start] = useTransition()
   const dialog = useRef<HTMLDialogElement>(null)
 
   const chosen = rows.filter((r) => picked.includes(r.id))
-  const able = (list: BulkRow[], key: string) => list.filter((r) => r.can[key] === true || (key === primary && r.approvable))
+  const able = (list: BulkRow[], key: string) => list.filter((r) => r.can[key] === true || (key === primary && !!r.needs?.length))
   const ready = able(rows, primary).filter((r) => r.can[primary] === true)
   const all = rows.length > 0 && chosen.length === rows.length
 
-  function go(action: BulkAction, ids: string[], withNote = '', withApprove = false) {
+  function go(action: BulkAction, ids: string[], withNote = '', withApproved: string[] = []) {
     dialog.current?.close()
     start(async () => {
-      const r = await run(action.key, ids, withNote, withApprove).catch((): BulkResult => ({ done: 0, failed: [], error: 'Không gửi được. Kiểm tra mạng rồi thử lại.' }))
+      const r = await run(action.key, ids, withNote, withApproved).catch((): BulkResult => ({ done: 0, failed: [], error: 'Không gửi được. Kiểm tra mạng rồi thử lại.' }))
       setResult({ ...r, past: action.past })
       setPicked([])
       router.refresh()
@@ -58,15 +64,17 @@ export default function BulkList({ rows, actions, primary, run, noun }: { rows: 
   function press(action: BulkAction, list: BulkRow[]) {
     const ids = list.map((r) => r.id)
     if (!ids.length) return
-    const needsApprove = !!action.ask?.approve && list.some((r) => r.approvable)
+    const needsApprove = !!action.ask?.approve && list.some((r) => r.needs?.length)
     if (!action.ask || (action.ask.approve && !needsApprove && !action.ask.note)) return go(action, ids)
-    setNote(''); setTyped(''); setApprove(needsApprove && list.length === 1)
+    setNote(''); setTyped(''); setApproved(list.length === 1 ? action.ask.preset ?? [] : [])
     setAsk({ action, ids })
     dialog.current?.showModal()
   }
 
   const asked = ask ? rows.filter((r) => ask.ids.includes(r.id)) : []
-  const mustApprove = asked.filter((r) => r.approvable).length
+  const needing = Object.keys(ask?.action.ask?.approve ?? {}).map((k) => [k, asked.filter((r) => r.needs?.includes(k)).length] as const).filter(([, n]) => n > 0)
+  // Chưa xác nhận đủ thì không còn dòng nào đăng được
+  const blocked = needing.length > 0 && asked.every((r) => r.needs?.some((k) => !approved.includes(k)))
 
   return (
     <div className="bulk" aria-busy={busy}>
@@ -119,15 +127,21 @@ export default function BulkList({ rows, actions, primary, run, noun }: { rows: 
       </ul>
       <dialog ref={dialog} className="bulk-ask" onClose={() => setAsk(null)}>
         {ask?.action.ask && (
-          <form method="dialog" onSubmit={(e) => { e.preventDefault(); go(ask.action, ask.ids, note, approve) }}>
+          <form method="dialog" onSubmit={(e) => { e.preventDefault(); go(ask.action, ask.ids, note, approved) }}>
             <h3 className="mt-0"><Icon name={ask.action.icon} /> {ask.action.label}: {asked.length === 1 ? asked[0].title : `${asked.length} ${noun}`}</h3>
             <p className="small">{ask.action.ask.text}</p>
             {asked.some((r) => r.impact) && (
               <ul className="small bulk-impact">{asked.filter((r) => r.impact).map((r) => <li key={r.id}><strong>{r.title}</strong>: {r.impact}</li>)}</ul>
             )}
-            {ask.action.ask.approve && mustApprove > 0 && (
-              <label className="bulk-approve small"><input type="checkbox" checked={approve} onChange={(e) => setApprove(e.target.checked)} /><span>{ask.action.ask.approve}{asked.length > 1 && ` (${mustApprove} ${noun} cần)`}</span></label>
+            {needing.length > 0 && asked.some((r) => r.notes?.length) && (
+              <ul className="small bulk-notes">{asked.flatMap((r) => (r.notes ?? []).map((n) => <li key={r.id + n}>{asked.length > 1 && <strong>{r.title}: </strong>}{n}</li>))}</ul>
             )}
+            {needing.map(([k, n]) => (
+              <label key={k} className="bulk-approve small">
+                <input type="checkbox" checked={approved.includes(k)} onChange={(e) => setApproved(e.target.checked ? [...approved, k] : approved.filter((x) => x !== k))} />
+                <span>{ask.action.ask!.approve![k]}{asked.length > 1 && ` (${n} ${noun} cần)`}</span>
+              </label>
+            ))}
             {ask.action.ask.note && (
               <>
                 {ask.action.ask.quick && (
@@ -144,7 +158,7 @@ export default function BulkList({ rows, actions, primary, run, noun }: { rows: 
             <div className="row bulk-foot">
               <button type="button" className="btn secondary small pill" onClick={() => dialog.current?.close()}>Thôi</button>
               <button type="submit" className={`btn small pill${ask.action.danger ? ' danger' : ''}`}
-                disabled={(!!ask.action.ask.confirm && foldVi(typed.trim()) !== foldVi(ask.action.ask.confirm)) || (!!ask.action.ask.approve && !approve && mustApprove === asked.length)}>{ask.action.label}</button>
+                disabled={(!!ask.action.ask.confirm && foldVi(typed.trim()) !== foldVi(ask.action.ask.confirm)) || blocked}>{ask.action.label}</button>
             </div>
           </form>
         )}

@@ -23,6 +23,9 @@ select tests.eq((select count(*) from public.ingredients)::int, 4391, 'seed: 439
 select tests.eq((select count(*) from public.safety_warnings where status = 'pending_review')::int, 68, 'seed: 68 cảnh báo mẫu chờ duyệt');
 select tests.eq((select count(*) from public.recipes where status = 'published')::int, 0, 'seed không xuất bản công thức nào');
 select tests.eq((select count(*) from public.recipes r, public.validate_recipe(r.id) v where v.level = 'error')::int, 0, 'mọi công thức mẫu đạt validate_recipe');
+select tests.eq((select count(*) from public.recipe_legal_states(array(select id from public.recipes)) where state <> 'pass')::int, 0, 'mọi công thức mẫu đạt pháp lý VN, ASEAN, EU');
+-- Khu vực pháp lý bắt buộc trước khi gửi duyệt. Các bộ kiểm thử không xét pháp lý lấy sẵn Việt Nam; cổng pháp lý kiểm riêng ở 99_zz_zz_legal_gate.
+alter table public.recipes alter column target_regions set default '{VN}';
 select tests.eq(public.recipe_publish_blockers('rcp_lip_balm'), array['wrn_i_almond'], 'blocker son môi qua nguyên liệu hạnh nhân');
 select tests.eq(public.recipe_publish_blockers('rcp_body_lotion'), array['wrn_r_lotion_preserve'], 'blocker lotion qua cảnh báo bảo quản');
 select tests.eq(public.recipe_publish_blockers('rcp_sugar_scrub'), '{}'::text[], 'tẩy da chết đường không có blocker');

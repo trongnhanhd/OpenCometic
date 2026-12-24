@@ -147,7 +147,7 @@ Không đánh chỉ mục mảng trên `recipes`: RLS ở đó phụ thuộc ng�
                           │  └─────────── rút về nháp (tác giả) ─────────┤
                      rejected ◄──────────────── từ chối ─────────────────┤
                                                                          ▼
-     archived ◄── lưu trữ ── published ◄── ⓒ recipe_publish_blockers() rỗng
+     archived ◄── lưu trữ ── published ◄── ⓒ recipe_publish_blockers() rỗng, ⓓ đạt pháp lý
                                 │
                                 └── điều hành viên sửa → version + 1, về pending_review
 ```
@@ -156,6 +156,17 @@ Không đánh chỉ mục mảng trên `recipes`: RLS ở đó phụ thuộc ng�
   giới hạn EU/ASEAN theo loại sản phẩm, nguyên liệu pha nguội, nguyên liệu tùy chọn cần nước vừa đủ, pha trống, thiếu bước.
 - ⓑ Công thức có nước luôn có một cảnh báo `danger/preservation` cần duyệt.
 - ⓒ Trigger `recipes_guard` chặn `published` khi còn cảnh báo `danger` (gắn với công thức hoặc nguyên liệu của nó) ở `pending_review` hoặc `needs_changes`.
+- ⓓ Pháp lý theo khu vực, bắt buộc với mọi công thức (mở, Pro, độc quyền):
+
+| Kết luận (`recipe_legal_states`) | Khi nào | Gửi duyệt | Đăng |
+|---|---|---|---|
+| `none` | Chưa chọn khu vực | Chặn | Chặn |
+| `fail` | Có chất vượt giới hạn của khu vực đã chọn, kể cả mức riêng cho dưỡng thể (`max_pct_body`) và môi (`max_pct_lip`) | Chặn | Chặn |
+| `review` | Máy không tự kết luận được: Mỹ, Trung Quốc, Hàn Quốc; chất chưa có dữ liệu; dạng xịt hoặc bột có chất `no_inhalation` | Được | Điều hành viên xác nhận (`confirm_recipe_legal`) |
+| `pass` | Mọi khu vực đã chọn đều đạt | Được | Được |
+
+  EU và ASEAN luôn được xét dù tác giả chọn khu vực nào. Lời xác nhận lưu ở `recipe_legal_checks` kèm dấu vân tay (thành phần, tỷ lệ, loại sản phẩm, khu vực); công thức đổi thì phải xác nhận lại.
+  Công thức đã đăng từ trước không bị gỡ, trang kiểm duyệt lọc ra bản chưa có khu vực và ghi hộ những khu vực đang đạt (`fill_recipe_regions`).
 
 ### Cảnh báo an toàn
 
