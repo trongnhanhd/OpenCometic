@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Icon from '@/components/Icon'
 import UserLink from '@/components/UserLink'
 import TrustBadge from '@/components/TrustBadge'
+import KitDispute from '@/components/KitDispute'
 import FeedbackForm from '@/components/FeedbackForm'
 import { buyerUpdateOrder, sellerUpdateOrder } from '@/app/kits/actions'
 import { fmtTime } from '@/lib/forum'
@@ -35,7 +36,7 @@ export default function KitOrderCard({ o, role, kit, provName, back, trust, feed
             {role === 'seller' ? <>Người mua <UserLink id={o.user_id} name={o.buyer?.display_name} /><TrustBadge t={trust} /></> : <>Người bán <UserLink id={kit.seller_id} name={kit.seller?.display_name} /><TrustBadge t={trust} /></>} · {fmtTime(o.created_at)}
           </div>
         </div>
-        <span className={`chip${o.status === 'received' ? ' mint' : closed ? ' danger' : ''}`}>{KIT_REQUEST_STATUS[o.status]}</span>
+        <span className={`chip${o.status === 'received' && o.dispute?.status !== 'open' ? ' mint' : closed || o.dispute?.status === 'open' ? ' danger' : ''}`}>{o.dispute?.status === 'open' ? 'Đang khiếu nại' : KIT_REQUEST_STATUS[o.status]}</span>
       </div>
 
       {!closed && (
@@ -97,6 +98,8 @@ export default function KitOrderCard({ o, role, kit, provName, back, trust, feed
           <p className="small muted m-0">Khách quên bấm nhận thì sau {SELLER_CLOSE_DAYS} ngày bạn đánh dấu giao xong được. Hoàn hàng sẽ huỷ hoa hồng tiếp thị chưa trả của đơn.</p>
         </form>
       )}
+
+      <KitDispute o={o} role={role} back={back} />
 
       {(stepAt >= 1 || o.status === 'returned') && (
         <FeedbackForm kind="kit" refId={kit.id} toUser={other.id} toName={other.name} back={back} existing={feedback} />

@@ -79,6 +79,13 @@ export default function TermsPage() {
           <li>Người tiếp thị phải nói rõ mình được hưởng hoa hồng, không giả danh cửa hàng, không gửi tin rác và không cam kết mỹ phẩm chữa bệnh.</li>
         </ul>
 
+        <h3 id="khieu-nai">Khiếu nại đơn bộ kit</h3>
+        <ul>
+          <li>Người mua khiếu nại được trong 14 ngày từ khi nhận hàng, khi hàng đang giao, hoặc khi đã chuyển khoản mà người bán chưa gửi. Người bán trả lời hoặc đồng ý hoàn tiền.</li>
+          <li>Không tự thoả thuận được thì ban quản trị xem nội dung, ảnh hai bên gửi rồi quyết định. Người mua đúng thì người bán phải hoàn tiền và đơn được ghi hoàn hàng.</li>
+          <li>OpenCosmetic không giữ tiền nên không hoàn tiền thay. Người bán không hoàn tiền theo quyết định có thể bị ẩn bộ kit hoặc khoá tài khoản.</li>
+        </ul>
+
         <h2 id="tai-khoan">6. Tài khoản</h2>
         <p>
           Bạn giữ an toàn cho tài khoản đăng nhập của mình. Bạn có thể yêu cầu xoá tài khoản theo hướng dẫn trong{' '}

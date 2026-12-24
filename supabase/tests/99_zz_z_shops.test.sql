@@ -183,6 +183,54 @@ update public.kit_requests set status = 'accepted' where id = :r10;
 select tests.eq((select orders || '|' || revenue_vnd from public.shop_report() where channel = 'facebook'), (select '1|' || (quantity * unit_price_vnd - discount_vnd) from public.kit_requests where id = :r10), 'doanh thu theo kênh sau giảm giá');
 select tests.eq((select visits || '|' || orders || '|' || returned || '|' || revenue_vnd || '|' || commission_vnd from public.shop_report() where channel = 'tiep-thi'), '1|1|1|160000|16000', 'tiếp thị: đơn hoàn hàng không tính doanh thu và hoa hồng');
 
+-- Khiếu nại (20270111000000_kit_disputes.sql)
+select pg_temp.act('c2');
+select tests.throws(format($$select public.open_kit_dispute(%s, 'hu-hong', 'Chai bị vỡ khi nhận')$$, :r10), 'Chỉ khiếu nại được', 'đơn COD chưa gửi thì chưa khiếu nại');
+select pg_temp.act('c1');
+select tests.throws(format($$select public.open_kit_dispute(%s, 'hu-hong', 'Chai bị vỡ khi nhận')$$, :r10), 'Không tìm thấy đơn', 'không khiếu nại đơn người khác');
+insert into public.kit_requests (kit_id, quantity, recipient, phone, province, address, payment, affiliate_code)
+  values (:k9, 1, 'Lan', '0901234567', 'ha-noi', '12 Cầu Giấy', 'cod', :'code') returning id as r11 \gset
+select pg_temp.act('b1');
+update public.kit_requests set status = 'accepted' where id = :r11;
+update public.kit_requests set status = 'shipped' where id = :r11;
+select pg_temp.act('c1');
+update public.kit_requests set status = 'received' where id = :r11;
+select public.open_kit_dispute(:r11, 'hu-hong', 'Chai bị vỡ khi nhận') as d1 \gset
+select tests.throws(format($$select public.open_kit_dispute(%s, 'khac', 'Gửi thêm lần nữa')$$, :r11), 'đã có khiếu nại', 'mỗi đơn một khiếu nại');
+select tests.throws($$update public.kit_disputes set outcome = 'nguoi-mua', status = 'resolved'$$, 'permission denied', 'không tự sửa kết quả');
+select tests.throws(format($$select public.finish_kit_dispute(%s, 'nguoi-mua', 'x', null)$$, :d1), 'permission denied', 'không gọi thẳng hàm nội bộ');
+select tests.throws(format($$select public.decide_kit_dispute(%s, 'nguoi-mua', 'x')$$, :d1), 'Chỉ ban quản trị', 'người mua không tự quyết định');
+select tests.throws(format($$select public.add_dispute_photo(%s, '00000000-0000-0000-0000-0000000fccd1/00000000-0000-0000-0000-000000000001.jpg')$$, :d1), 'không hợp lệ', 'không gắn ảnh của người khác');
+select public.add_dispute_photo(:d1, '00000000-0000-0000-0000-0000000fccc1/00000000-0000-0000-0000-000000000001.jpg');
+select tests.eq((select cardinality(photos) from public.kit_disputes where id = :d1), 1, 'gắn ảnh');
+select pg_temp.act('c2');
+select tests.eq((select count(*) from public.kit_disputes)::int, 0, 'người ngoài không thấy khiếu nại');
+select tests.throws(format($$select public.reply_kit_dispute(%s, 'x')$$, :d1), 'không phải đơn của bạn', 'người ngoài không trả lời thay');
+select pg_temp.act('b1');
+select tests.ok((select available_at > now() + interval '29 days' from public.shop_commissions where order_id = :r11), 'đang khiếu nại thì hoa hồng chưa tới hạn');
+select public.reply_kit_dispute(:d1, 'Tôi đã bọc chống sốc, xin gửi thêm ảnh');
+savepoint dispute;
+select public.reply_kit_dispute(:d1, null, true);
+select tests.eq((select status from public.kit_requests where id = :r11) || '|' || (select status from public.shop_commissions where order_id = :r11), 'returned|void', 'người bán nhận hoàn tiền: đơn hoàn hàng, huỷ hoa hồng');
+rollback to dispute;
+select pg_temp.act('c1');
+select public.withdraw_kit_dispute(:d1);
+select tests.eq((select outcome from public.kit_disputes where id = :d1), 'tu-thoa-thuan', 'người mua rút khiếu nại');
+select tests.eq(public.open_kit_dispute(:r11, 'khac', 'Hẹn hoàn tiền mà chưa làm')::text, :'d1', 'chưa xong thì mở lại được');
+select pg_temp.act('a1');
+savepoint decide;
+select public.decide_kit_dispute(:d1, 'nguoi-ban', 'Ảnh cho thấy chai còn nguyên');
+select pg_temp.act('b1');
+select tests.ok((select status = 'received' from public.kit_requests where id = :r11) and (select available_at < now() + interval '8 days' and status = 'pending' from public.shop_commissions where order_id = :r11), 'người bán đúng: giữ đơn, trả lại hạn hoa hồng cũ');
+rollback to decide;
+select public.decide_kit_dispute(:d1, 'nguoi-mua', 'Ảnh cho thấy chai vỡ');
+select pg_temp.act('b1');
+select tests.eq((select status from public.kit_requests where id = :r11) || '|' || (select status from public.shop_commissions where order_id = :r11), 'returned|void', 'người mua đúng: đơn hoàn hàng, huỷ hoa hồng');
+select pg_temp.act('a1');
+select tests.throws(format($$select public.decide_kit_dispute(%s, 'nguoi-ban', 'đổi ý')$$, :d1), 'đã kết thúc', 'đã quyết định thì không đổi');
+select pg_temp.act('b1');
+select tests.eq((select count(*) from public.notifications where title like 'Bạn cần hoàn tiền%')::int, 1, 'báo người bán hoàn tiền');
+
 -- Nhắc hạn
 reset role; select set_config('request.jwt.claims', '', true);
 update public.profiles set business_until = now() + interval '3 days', premium_until = now() + interval '3 days' where id = '00000000-0000-0000-0000-0000000fccb1';

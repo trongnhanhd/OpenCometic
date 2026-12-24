@@ -34,6 +34,7 @@ export default async function AdminPage() {
   const { count: openWarnings } = await supabase.from('safety_warnings').select('id', { count: 'exact', head: true }).in('status', ['pending_review', 'needs_changes'])
   const { count: openNominations } = await supabase.from('moderator_nominations').select('id', { count: 'exact', head: true }).eq('status', 'open')
   const { count: pendingPhotos } = await supabase.from('recipe_photos').select('id', { count: 'exact', head: true }).eq('status', 'pending')
+  const { count: openDisputes } = await supabase.from('kit_disputes').select('id', { count: 'exact', head: true }).eq('status', 'open')
   const pendingOf = () => supabase.from('recipes').select('id', { count: 'exact', head: true }).eq('status', 'pending_review')
   const [{ count: pendingRecipes }, { count: takenDown }, { data: events }, { data: profiles }] = await Promise.all([
     pendingOf().is('published_at', null),
@@ -65,6 +66,7 @@ export default async function AdminPage() {
     { href: !pendingProposals && pendingSubs ? '/admin/ingredients#thay-the' : '/admin/ingredients', title: 'Đề xuất nguyên liệu', hint: 'chờ duyệt', icon: 'science', count: (pendingProposals ?? 0) + (pendingSubs ?? 0) },
     { href: !pendingSupplierRows && pendingClaims ? '/admin/suppliers#lien-ket' : '/admin/suppliers', title: 'Cửa hàng', hint: 'chờ duyệt, liên kết', icon: 'storefront', count: pendingSuppliers },
     { href: '/admin/community', title: 'Tin luật, tin tức', hint: 'chờ đối chiếu nguồn', icon: 'forum', count: pendingPosts },
+    { href: '/admin/disputes', title: 'Khiếu nại đơn hàng', hint: 'đang mở', icon: 'local_shipping', count: openDisputes },
     { href: '/admin/appeals', title: 'Kháng nghị', hint: 'đang chờ', icon: 'history', count: openAppeals, admin: true },
     { href: '/admin/nominations', title: 'Đề cử điều hành viên', hint: 'đang mở', icon: 'groups', count: openNominations, admin: true },
   ]

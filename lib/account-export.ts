@@ -60,6 +60,7 @@ export const EXPORT_SOURCES: ExportSource[] = [
   { key: 'referral_payouts', table: 'referral_payouts', owner: 'member_id', label: 'Yêu cầu rút hoa hồng' },
   { key: 'member_pages', table: 'member_pages', owner: 'member_id', label: 'Trang riêng' },
   { key: 'member_page_visits', table: 'member_page_visits', owner: 'member_id', label: 'Lượt mở trang riêng' },
+  { key: 'kit_requests', table: 'kit_requests', owner: 'user_id', select: '*, kit_disputes(kind, body, seller_reply, status, outcome, decision, created_at)', label: 'Đơn mua bộ kit và khiếu nại' },
   { key: 'shop_promos', table: 'shop_promos', owner: 'owner_id', label: 'Khuyến mãi của cửa hàng' },
   { key: 'shop_programs', table: 'shop_programs', owner: 'owner_id', label: 'Chương trình tiếp thị của cửa hàng' },
   { key: 'shop_affiliates', table: 'shop_affiliates', owner: 'member_id', label: 'Cửa hàng bạn tiếp thị' },
