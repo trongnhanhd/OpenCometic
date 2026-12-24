@@ -97,6 +97,29 @@ export async function saveProgram(form: FormData) {
   await done(error, 'Đã lưu chương trình tiếp thị. Đơn đã đặt giữ mức hoa hồng cũ.', here)
 }
 
+/** Ô % để trống nghĩa là bỏ mức riêng */
+async function readRate(form: FormData, here: string) {
+  const pct = int(form, 'pct')
+  if (pct != null && (!Number.isInteger(pct) || pct < 1 || pct > 50)) await fail('Hoa hồng từ 1 đến 50%.', here)
+  return pct
+}
+
+export async function setAffiliateRate(form: FormData) {
+  const pct = await readRate(form, '#tiep-thi')
+  const supabase = await createClient()
+  const { error } = await supabase.rpc('set_affiliate_rate', { p_id: Number(str(form, 'id')), p_pct: pct })
+  await done(error, pct == null ? 'Người này theo mức chung. Đơn đã đặt giữ mức cũ.' : `Đã đặt mức ${pct}% cho người này. Đơn đã đặt giữ mức cũ.`, '#tiep-thi')
+}
+
+export async function setKitRate(form: FormData) {
+  const here = '#muc-bo-kit'
+  const pct = str(form, 'clear') ? null : await readRate(form, here)
+  if (pct == null && !str(form, 'clear')) await fail('Hãy nhập mức hoa hồng cho bộ kit.', here)
+  const supabase = await createClient()
+  const { error } = await supabase.rpc('set_kit_rate', { p_kit: Number(str(form, 'kit_id')), p_pct: pct })
+  await done(error, pct == null ? 'Đã bỏ mức riêng của bộ kit.' : `Đã đặt mức ${pct}% cho bộ kit. Đơn đã đặt giữ mức cũ.`, here)
+}
+
 export async function setAffiliateStatus(form: FormData) {
   const blocked = str(form, 'status') === 'blocked'
   const supabase = await createClient()

@@ -66,6 +66,7 @@ export default function TermsPage() {
           <li>
             Hoa hồng tính cho đơn bộ kit đặt trên OpenCosmetic trong 30 ngày sau khi khách mở liên kết của người tiếp thị, trên tiền hàng sau giảm giá.
             Nếu khách mở nhiều liên kết của cùng cửa hàng, liên kết mở sau cùng được tính. Tự mua qua liên kết của mình không có hoa hồng.
+            Cửa hàng có thể đặt mức riêng cho từng bộ kit hoặc từng người tiếp thị; mỗi đơn giữ mức tại lúc đặt.
           </li>
           <li>
             Khách không nhận hoặc trả hàng thì cửa hàng ghi đơn hoàn hàng, hoa hồng chưa trả của đơn đó bị huỷ. Khách không bấm nhận thì sau 7 ngày
