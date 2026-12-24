@@ -60,6 +60,19 @@ export default function TermsPage() {
             hãy nói rõ bạn được hưởng hoa hồng.
           </li>
         </ul>
+        <h3 id="cua-hang-va-tiep-thi">Cửa hàng và tiếp thị liên kết</h3>
+        <ul>
+          <li>Cửa hàng dùng gói Business tự đặt khuyến mãi, mức hoa hồng và chịu trách nhiệm thực hiện đúng. Khuyến mãi sai sự thật bị ẩn.</li>
+          <li>
+            Hoa hồng tính cho đơn bộ kit đặt trên OpenCosmetic trong 30 ngày sau khi khách mở liên kết của người tiếp thị, trên tiền hàng sau giảm giá.
+            Nếu khách mở nhiều liên kết của cùng cửa hàng, liên kết mở sau cùng được tính. Tự mua qua liên kết của mình không có hoa hồng.
+          </li>
+          <li>
+            Hoa hồng là khoản cửa hàng nợ người tiếp thị; hai bên tự chuyển tiền và tự kê khai thuế. OpenCosmetic chỉ ghi sổ, không giữ tiền và không trả thay.
+            Cửa hàng chỉ huỷ khoản hoa hồng khi khách trả hàng hoặc không nhận hàng. Gói hết hạn không xoá khoản đã ghi.
+          </li>
+          <li>Người tiếp thị phải nói rõ mình được hưởng hoa hồng, không giả danh cửa hàng, không gửi tin rác và không cam kết mỹ phẩm chữa bệnh.</li>
+        </ul>
 
         <h2 id="tai-khoan">6. Tài khoản</h2>
         <p>

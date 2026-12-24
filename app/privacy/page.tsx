@@ -21,6 +21,8 @@ export default function Privacy() {
           <li>Nếu bạn nâng cấp gói Pro: gói đã chọn, số tiền, mã chuyển khoản, thời điểm thanh toán và hạn gói Pro. Hạn gói Pro chỉ bạn và ban quản trị xem được.</li>
           <li>Nếu bạn giới thiệu gói Pro: mã giới thiệu, hoa hồng và khi rút tiền là tên ngân hàng, số tài khoản, tên chủ tài khoản. Chỉ bạn và quản trị viên xem được;
             thông tin ngân hàng bị xoá khi bạn xoá tài khoản, số tiền đã trả được giữ để đối chiếu sổ sách. Người giới thiệu không thấy ai đã dùng mã của họ.</li>
+          <li>Nếu bạn làm tiếp thị cho cửa hàng: mã liên kết, số lượt mở, hoa hồng và thông tin nhận tiền bạn nhập. Cửa hàng đó thấy tên hiển thị và thông tin nhận tiền của bạn.
+            Khi bạn mở liên kết của một người tiếp thị, trình duyệt lưu mã của họ trong cookie 30 ngày để tính hoa hồng nếu bạn đặt mua; người tiếp thị chỉ thấy số đơn, không thấy ai đã mua.</li>
         </ul>
         <h2 id="cach-su-dung">Cách sử dụng</h2>
         <ul>

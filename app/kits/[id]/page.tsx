@@ -13,6 +13,10 @@ import { fmtTime } from '@/lib/forum'
 import { loadProvinces } from '@/lib/sharing'
 import { loadTrust, myFeedback } from '@/lib/trust'
 import { KIT_REQUEST_SELECT, KIT_SELECT, KIT_STATUS, PAY_SHORT, fmtBatch, kitIncludes, kitPrice, shipText, type Kit, type KitRequest } from '@/lib/kits'
+import ShareButtons from '@/components/ShareButtons'
+import ShopOffers from '@/components/ShopOffers'
+import { loadOffers } from '@/lib/shops'
+import { SITE_URL } from '@/lib/supabase/env'
 import { deleteKit, hideKit, setKitStatus, updateKit } from '../actions'
 
 export const dynamic = 'force-dynamic'
@@ -31,11 +35,14 @@ export default async function KitPage({ params, searchParams }: { params: Promis
   if (!k || !k.recipe) notFound()
   const isSeller = user?.id === k.seller_id
   const back = `/kits/${id}`
-  const [r, provinces, { data: reqData }, { data: countData }] = await Promise.all([
+  const [r, provinces, { data: reqData }, { data: countData }, offers, { data: affiliate }] = await Promise.all([
     loadRecipe(supabase, k.recipe.slug),
     loadProvinces(supabase),
     user ? supabase.from('kit_requests').select(KIT_REQUEST_SELECT).eq('kit_id', id).order('created_at', { ascending: false }) : Promise.resolve({ data: [] }),
     supabase.from('kit_request_counts').select('accepted').eq('kit_id', id).maybeSingle(),
+    loadOffers(supabase, k.seller_id),
+    // Người đang tiếp thị cho cửa hàng này lấy liên kết riêng của bộ kit
+    user && !isSeller ? supabase.from('shop_affiliates').select('code').eq('owner_id', k.seller_id).eq('member_id', user.id).eq('status', 'active').maybeSingle() : Promise.resolve({ data: null }),
   ])
   if (!r) notFound()
   const reqs = (reqData ?? []) as unknown as KitRequest[]
@@ -120,6 +127,7 @@ export default async function KitPage({ params, searchParams }: { params: Promis
 
             <section className="detail-section" aria-labelledby="don">
               <h2 id="don">{isSeller ? `Đơn đặt (${reqs.length})` : 'Mua bộ kit'}</h2>
+              {k.status === 'open' && <ShopOffers offers={offers.filter((o) => o.channel === 'kits')} />}
               {!isSeller && (k.status === 'open' ? (
                 <form action={`/kits/${k.id}/mua`} method="get" className="card buy-box">
                   <div>
@@ -150,6 +158,13 @@ export default async function KitPage({ params, searchParams }: { params: Promis
       </article>
 
       <aside className="side-panel">
+        {affiliate && (
+          <div className="card panel">
+            <h2 className="aside-title"><Icon name="share" /> Liên kết tiếp thị của bạn</h2>
+            <ShareButtons url={`${SITE_URL}/tl/${affiliate.code}?k=${k.id}`} title={k.title} text={`Bộ kit “${k.title}”`} label="Chia sẻ bộ kit này" />
+            <p className="small muted m-0 mt-s">Nói rõ bạn được hưởng hoa hồng khi chia sẻ. <Link href="/my/tiep-thi">Xem số liệu</Link></p>
+          </div>
+        )}
         {isSeller && k.status !== 'hidden' && (
           <div className="card panel">
             <h2 className="aside-title"><Icon name="edit" /> Quản lý bộ kit</h2>

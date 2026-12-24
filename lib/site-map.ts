@@ -33,7 +33,7 @@ export const SITE_MAP: Record<StopKey, Sub[]> = {
     { title: 'Loại da phù hợp', href: (r) => `${r}#loai-da`, ids: ['loai-da'] },
     { title: 'Đặt công thức riêng', href: '/exclusive', at: /^\/exclusive(\/|$)/ },
     { title: 'Hướng dẫn', href: '/guide', at: /^\/(guide|about|offline)$/ },
-    { title: 'Của tôi', href: '/my', at: /^\/(my|my\/account|my\/gioi-thieu|nang-cap|login|admin\/premium|admin\/promotions|admin\/requests)$/ },
+    { title: 'Của tôi', href: '/my', at: /^\/(my|my\/account|my\/(gioi-thieu|cua-hang|tiep-thi)|nang-cap|login|admin\/premium|admin\/shops|admin\/promotions|admin\/requests)$/ },
     { title: 'Trình soạn', href: '/recipes/new', at: /^\/recipes\/(new|[^/]+\/edit)$/, quiet: true },
   ],
   formula: [

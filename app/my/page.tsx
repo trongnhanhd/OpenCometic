@@ -28,9 +28,9 @@ type MyWarning = {
 }
 
 export default async function MyRecipes() {
-  const { supabase, user } = await getViewer()
+  const { supabase, user, isStaff } = await getViewer()
   if (!user) redirect('/login?next=/my')
-  const [{ data }, { data: warnData }, { data: me }, market] = await Promise.all([
+  const [{ data }, { data: warnData }, { data: me }, market, { count: businessPlans }, { data: businessUntil }] = await Promise.all([
     supabase
       .from('recipes')
       .select('id, slug, title_vi, status, version, updated_at')
@@ -44,7 +44,11 @@ export default async function MyRecipes() {
       .limit(50),
     supabase.from('profiles').select('display_name, bio').eq('id', user.id).maybeSingle(),
     loadMarketOpen(),
+    supabase.from('premium_plans').select('id', { count: 'exact', head: true }).eq('tier', 'business').eq('active', true),
+    supabase.rpc('my_business_until'),
   ])
+  // Khu cửa hàng và tiếp thị hiện khi gói Business đã mở bán
+  const shopsOpen = isStaff || !!businessPlans || !!businessUntil
   // Việc đang dở trong vòng nghiên cứu
   const [{ data: tSrc }, { data: tMakes }, { data: tPantry }] = await Promise.all([
     supabase.from('my_ingredient_sources').select('id, name, stage, ingredient_id'),
@@ -209,6 +213,10 @@ export default async function MyRecipes() {
         { href: '/notifications', icon: 'notifications', title: 'Thông báo', hint: 'Phản hồi, kết quả duyệt, nhắc việc' },
         { href: '/nang-cap', icon: 'workspace_premium', title: 'Gói Miễn phí và Pro', hint: 'Xem gói và nâng cấp' },
         { href: '/my/gioi-thieu', icon: 'share', title: 'Giới thiệu bạn bè', hint: 'Mã của bạn, hoa hồng và rút tiền' },
+        ...(shopsOpen ? [
+          { href: '/my/cua-hang', icon: 'storefront' as const, title: 'Cửa hàng của tôi', hint: 'Khuyến mãi và hoa hồng, gói Business' },
+          { href: '/my/tiep-thi', icon: 'sell' as const, title: 'Tiếp thị liên kết', hint: 'Giới thiệu bộ kit, nhận hoa hồng' },
+        ] : []),
         { href: '/community?mine=1', icon: 'forum', title: 'Bài viết của tôi', hint: 'Bài đã đăng ở diễn đàn' },
         ...(market.sharing ? [{ href: '/sharing#cua-toi', icon: 'share' as const, title: 'Chia lẻ và tin cần', hint: 'Tin bạn đã đăng' }] : []),
         { href: '/my/appeals', icon: 'gavel', title: 'Kháng nghị', hint: 'Quyết định kiểm duyệt bạn chưa đồng ý' },

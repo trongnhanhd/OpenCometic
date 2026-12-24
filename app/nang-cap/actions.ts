@@ -20,7 +20,7 @@ export async function subscribePremium(form: FormData) {
     redirect(`/nang-cap${code ? `?ma=${code}` : ''}#goi`)
   }
   await setFlash('ok', autoConfirm()
-    ? 'Đã tạo đơn đăng ký. Quét mã QR bên dưới để chuyển khoản; gói Pro tự kích hoạt khi tiền về.'
+    ? 'Đã tạo đơn đăng ký. Quét mã QR bên dưới để chuyển khoản; gói tự kích hoạt khi tiền về.'
     : 'Đã tạo đơn đăng ký. Chuyển khoản theo mã QR bên dưới; gói được kích hoạt khi ban quản trị xác nhận đã nhận tiền.')
   redirect('/nang-cap#don')
 }

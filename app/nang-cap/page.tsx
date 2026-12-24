@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
-import { PREMIUM_LICENSE_NAME, formatVnd } from '@/lib/labels'
+import { PREMIUM_LICENSE_NAME, formatVnd, isFuture } from '@/lib/labels'
 import { PAYMENT, autoConfirm, paymentConfigured, transferMemo, vietQrUrl } from '@/lib/payment'
 import PaymentWatcher from '@/components/PaymentWatcher'
 import { cancelPremiumOrder, subscribePremium } from './actions'
@@ -18,7 +18,7 @@ export const metadata = {
   alternates: { canonical: '/nang-cap' },
 }
 
-type Plan = { id: string; name_vi: string; months: number; price_vnd: number }
+type Plan = { id: string; name_vi: string; months: number; price_vnd: number; tier: string }
 type Order = { id: string; plan_id: string; months: number; price_vnd: number; payment_code: string; status: string; created_at: string; paid_at: string | null; discount_vnd?: number; discount_label?: string | null }
 type Quote = { plan_id: string; price_vnd: number; discount_vnd: number; label: string | null; error: string | null }
 const ORDER_STATUS: Record<string, string> = { pending: 'Chờ thanh toán', paid: 'Đã kích hoạt', cancelled: 'Đã huỷ' }
@@ -27,13 +27,14 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
   const raw = (await searchParams).ma
   const code = cleanCode(typeof raw === 'string' ? raw : '')
   const { supabase, user, isStaff, isPremium, premiumUntil } = await getViewer()
-  const [{ data: plans }, { data: orders }, { data: quoteRows }] = await Promise.all([
-    supabase.from('premium_plans').select('id, name_vi, months, price_vnd').eq('active', true).order('position'),
+  const [{ data: plans }, { data: orders }, { data: quoteRows }, { data: businessRow }] = await Promise.all([
+    supabase.from('premium_plans').select('id, name_vi, months, price_vnd, tier').eq('active', true).order('position'),
     user
       ? supabase.from('premium_orders').select('*')
           .eq('member_id', user.id).order('created_at', { ascending: false }).limit(10)
       : Promise.resolve({ data: [] }),
     user ? supabase.rpc('quote_premium', { p_code: code || null }) : Promise.resolve({ data: [] }),
+    user ? supabase.rpc('my_business_until') : Promise.resolve({ data: null }),
   ])
   const quotes = new Map(((quoteRows ?? []) as Quote[]).map((q) => [q.plan_id, q]))
   const applied = [...quotes.values()].some((q) => !q.error)
@@ -46,17 +47,56 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
   const until = premiumUntil ? new Date(premiumUntil) : null
   const active = isPremium && !isStaff
 
-  const bestPlan = planList.reduce<Plan | null>((b, p) => (!b || p.price_vnd / p.months < b.price_vnd / b.months ? p : b), null)
+  const businessUntil = businessRow as string | null
+  const business = isFuture(businessUntil)
+  const proPlans = planList.filter((p) => p.tier !== 'business')
+  const businessPlans = planList.filter((p) => p.tier === 'business')
+  const cheapest = (list: Plan[]) => list.reduce<Plan | null>((b, p) => (!b || p.price_vnd / p.months < b.price_vnd / b.months ? p : b), null)
+  const bestPlan = cheapest(proPlans)
+  const bestBusiness = cheapest(businessPlans)
+
+  const priceGrid = (list: Plan[], renew: boolean) => {
+    const best = cheapest(list)
+    return (
+          <div className="price-grid">
+            {list.map((p) => {
+              const q = quotes.get(p.id)
+              const pay = q?.price_vnd ?? p.price_vnd
+              return (
+              <div key={p.id} className={`price-card${best?.id === p.id && list.length > 1 ? ' best' : ''}`}>
+                {best?.id === p.id && list.length > 1 && <span className="price-flag">Tiết kiệm nhất</span>}
+                <strong className="price-name">{p.name_vi}</strong>
+                <div className="price-value">{formatVnd(pay)}</div>
+                {q && q.discount_vnd > 0 && (
+                  <p className="price-off small"><s className="muted"><span className="sr-only">Giá gốc </span>{formatVnd(p.price_vnd)}</s> <span className="chip mint">{q.label}, giảm {formatVnd(q.discount_vnd)}</span></p>
+                )}
+                {applied && q?.error && <p className="small muted">{q.error}.</p>}
+                <p className="muted small">{p.months > 1 ? `≈ ${formatVnd(Math.round(pay / p.months))} / tháng` : 'Gia hạn theo tháng'}</p>
+                {user ? (
+                  <form action={subscribePremium}>
+                    <input type="hidden" name="plan_id" value={p.id} />
+                    {code && q && !q.error && <input type="hidden" name="code" value={code} />}
+                    <button className={`btn pill${best?.id === p.id ? '' : ' secondary'}`} type="submit">{renew ? 'Gia hạn' : 'Nâng cấp'}</button>
+                  </form>
+                ) : (
+                  <Link className="btn pill secondary" href={loginHref}>Đăng nhập để nâng cấp</Link>
+                )}
+              </div>
+              )
+            })}
+          </div>
+    )
+  }
 
   return (
     <>
       <Flash />
       <header className="page-head premium-head">
         <span className="chip ai doc-eyebrow"><Icon name="auto_awesome" /> Nâng cấp gói</span>
-        <h1>Miễn phí hay Pro?</h1>
+        <h1>{bestBusiness ? 'Miễn phí, Pro hay Business?' : 'Miễn phí hay Pro?'}</h1>
         <p className="lead">
           Gói Miễn phí đủ để học, tự phối và làm mỹ phẩm an toàn. Gói Pro thêm công thức do ban biên tập soạn và các công cụ nâng cao
-          cho người làm thường xuyên.
+          cho người làm thường xuyên.{bestBusiness && ' Gói Business dành cho cửa hàng muốn chạy khuyến mãi và tiếp thị liên kết.'}
         </p>
       </header>
 
@@ -77,7 +117,7 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
 
       <PromoBanner always />
 
-      <section id="cac-goi" className="plan-duo" aria-label="Hai gói">
+      <section id="cac-goi" className="plan-duo" aria-label="Các gói">
         <div className="card plan-card">
           <div className="plan-card-head">
             <h2>Miễn phí</h2>
@@ -115,6 +155,23 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
                 : <a className="btn pill" href="#goi">Nâng cấp Pro</a>}
           </div>
         </div>
+        {bestBusiness && (
+          <div className="card plan-card">
+            <div className="plan-card-head">
+              <h2>Business</h2>
+              <div className="plan-price">từ {formatVnd(Math.round(bestBusiness.price_vnd / bestBusiness.months))} <span className="small muted">/ tháng</span></div>
+              <p className="small muted mt-0">Cho cửa hàng. Mọi thứ trong gói Pro, thêm:</p>
+            </div>
+            <ul className="plan-feats">
+              {PLAN_HIGHLIGHTS.business.map((h) => <li key={h.title}><Icon name="storefront" /><span><strong>{h.title}</strong>: {h.text}</span></li>)}
+            </ul>
+            <div className="plan-cta">
+              {business || isStaff
+                ? <Link className="btn pill secondary" href="/my/cua-hang">Quản lý cửa hàng</Link>
+                : <a className="btn pill secondary" href="#business">Chọn Business</a>}
+            </div>
+          </div>
+        )}
       </section>
 
       <section id="goi" className="premium-section">
@@ -130,41 +187,24 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
         {code && !user && <p className="notice small">Mã {code} sẽ được kiểm tra sau khi bạn <Link href={loginHref}>đăng nhập</Link>.</p>}
         {code && user && !applied && quotes.size > 0 && <p className="error" role="alert">{[...quotes.values()][0].error}.</p>}
         <div>
-          <div className="price-grid">
-            {planList.map((p) => {
-              const q = quotes.get(p.id)
-              const pay = q?.price_vnd ?? p.price_vnd
-              return (
-              <div key={p.id} className={`price-card${bestPlan?.id === p.id && planList.length > 1 ? ' best' : ''}`}>
-                {bestPlan?.id === p.id && planList.length > 1 && <span className="price-flag">Tiết kiệm nhất</span>}
-                <strong className="price-name">{p.name_vi}</strong>
-                <div className="price-value">{formatVnd(pay)}</div>
-                {q && q.discount_vnd > 0 && (
-                  <p className="price-off small"><s className="muted"><span className="sr-only">Giá gốc </span>{formatVnd(p.price_vnd)}</s> <span className="chip mint">{q.label}, giảm {formatVnd(q.discount_vnd)}</span></p>
-                )}
-                {applied && q?.error && <p className="small muted">{q.error}.</p>}
-                <p className="muted small">{p.months > 1 ? `≈ ${formatVnd(Math.round(pay / p.months))} / tháng` : 'Gia hạn theo tháng'}</p>
-                {user ? (
-                  <form action={subscribePremium}>
-                    <input type="hidden" name="plan_id" value={p.id} />
-                    {code && q && !q.error && <input type="hidden" name="code" value={code} />}
-                    <button className={`btn pill${bestPlan?.id === p.id ? '' : ' secondary'}`} type="submit">{active ? 'Gia hạn' : 'Nâng cấp'}</button>
-                  </form>
-                ) : (
-                  <Link className="btn pill secondary" href={loginHref}>Đăng nhập để nâng cấp</Link>
-                )}
-              </div>
-              )
-            })}
-          </div>
+          {priceGrid(proPlans, active)}
         </div>
         <p className="small muted">
           {autoConfirm()
-            ? 'Thanh toán bằng chuyển khoản ngân hàng qua mã QR; gói Pro tự kích hoạt khi tiền về.'
+            ? 'Thanh toán bằng chuyển khoản ngân hàng qua mã QR; gói tự kích hoạt khi tiền về.'
             : 'Thanh toán bằng chuyển khoản ngân hàng; ban quản trị xác nhận khi nhận được tiền (thường trong một ngày làm việc).'}
-          Công thức Pro dùng theo điều khoản “{PREMIUM_LICENSE_NAME}”: tự làm cho bản thân, không chia sẻ lại công thức.
+          {' '}Công thức Pro dùng theo điều khoản “{PREMIUM_LICENSE_NAME}”: tự làm cho bản thân, không chia sẻ lại công thức.
         </p>
       </section>
+
+      {businessPlans.length > 0 && (
+        <section id="business" className="premium-section">
+          <div className="section-head"><h2>{business ? 'Gia hạn gói Business' : 'Chọn thời hạn gói Business'}</h2></div>
+          {business && <p className="small muted">Gói Business của bạn còn hạn đến {new Date(businessUntil!).toLocaleDateString('vi-VN')}, thời gian được cộng dồn.</p>}
+          {priceGrid(businessPlans, business)}
+          <p className="small muted">Gói Business cộng cả hạn Pro. Mã giảm giá ở trên cũng áp dụng nếu mã dùng được cho gói này.</p>
+        </section>
+      )}
 
       <section id="so-sanh" className="premium-section">
         <div className="section-head"><h2>So sánh chi tiết</h2></div>
@@ -197,7 +237,7 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
                 )}
                 <p className="small muted">
                   Quét mã bằng ứng dụng ngân hàng, hoặc chuyển tay với đúng số tiền và nội dung trên.
-                  {autoConfirm() && ' Gói Pro tự kích hoạt trong khoảng một phút sau khi tiền về, trang này tự cập nhật.'}
+                  {autoConfirm() && ' Gói tự kích hoạt trong khoảng một phút sau khi tiền về, trang này tự cập nhật.'}
                 </p>
                 <form action={cancelPremiumOrder}>
                   <input type="hidden" name="id" value={o.id} />

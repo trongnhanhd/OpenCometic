@@ -7,6 +7,8 @@ import { getViewer } from '@/lib/supabase/server'
 import { fmtTime } from '@/lib/forum'
 import { REGION, loadProvinces, myArea } from '@/lib/sharing'
 import { loadTrust } from '@/lib/trust'
+import { discountText } from '@/lib/promotions'
+import { loadOffers, type Offer } from '@/lib/shops'
 import { KIT_REQUEST_STATUS, KIT_SELECT, KIT_STATUS, fmtBatch, kitIncludes, kitPrice, type Kit } from '@/lib/kits'
 
 export const dynamic = 'force-dynamic'
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/kits' },
 }
 
-type SP = { tinh?: string }
+type SP = { tinh?: string; ch?: string }
 
 export default async function KitsPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
@@ -27,7 +29,12 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
 
   let q = supabase.from('recipe_kits').select(KIT_SELECT).eq('status', 'open').order('created_at', { ascending: false }).limit(200)
   if (tinh) q = q.or(`province.eq.${tinh},ships_nationwide.eq.true`)
-  const { data } = await q
+  // Chỉ một cửa hàng: khách tới từ liên kết tiếp thị
+  const seller = sp.ch && /^[0-9a-f-]{36}$/.test(sp.ch) ? sp.ch : ''
+  if (seller) q = q.eq('seller_id', seller)
+  const [{ data }, offers] = await Promise.all([q, loadOffers(supabase, seller || null)])
+  const offerOf = new Map<string, Offer>()
+  for (const o of offers) if (o.channel === 'kits' && !offerOf.has(o.owner_id)) offerOf.set(o.owner_id, o)
   const kits = (data ?? []) as unknown as Kit[]
   const trust = await loadTrust(supabase, kits.map((k) => k.seller_id))
 
@@ -54,6 +61,7 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
         <Flash />
 
         <form method="get" action="/kits" className="filter-panel">
+          {seller && <input type="hidden" name="ch" value={seller} />}
           <div className="filter-selects">
             <select name="tinh" defaultValue={tinh} aria-label="Nhận hàng ở">
               <option value="">Mọi tỉnh thành</option>
@@ -65,7 +73,7 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
             </select>
             <button className="btn" type="submit">Lọc</button>
           </div>
-          <p className="small muted m-0 mt-s">{kits.length} bộ kit đang bán{tinh ? ` gửi được tới ${provName.get(tinh)}` : ''}</p>
+          <p className="small muted m-0 mt-s">{kits.length} bộ kit đang bán{tinh ? ` gửi được tới ${provName.get(tinh)}` : ''}{seller && <> của một cửa hàng. <Link href="/kits">Xem mọi bộ kit</Link></>}</p>
         </form>
 
         {kits.length === 0 ? (
@@ -90,6 +98,7 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
                   <strong className="mono">{kitPrice(k)}</strong>
                 </div>
                 <div className="small muted">{kitIncludes(k)}</div>
+                {offerOf.has(k.seller_id) && <div><span className="chip mint small-chip"><Icon name="sell" /> {discountText(offerOf.get(k.seller_id)!)}</span></div>}
                 <div className="offer-foot small">
                   <span className="muted">{k.seller?.display_name ?? 'Thành viên'}<TrustBadge t={trust.get(k.seller_id)} /> · {fmtTime(k.created_at)}</span>
                 </div>

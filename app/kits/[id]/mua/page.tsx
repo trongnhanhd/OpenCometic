@@ -5,11 +5,13 @@ import Icon from '@/components/Icon'
 import Flash from '@/components/Flash'
 import TrustBadge from '@/components/TrustBadge'
 import { getViewer } from '@/lib/supabase/server'
-import { formatVnd } from '@/lib/labels'
 import { loadProvinces, myArea } from '@/lib/sharing'
 import { loadTrust } from '@/lib/trust'
 import { KIT_SELECT, PAY_METHOD, fmtBatch, kitIncludes, kitPrice, shipText, type Kit } from '@/lib/kits'
-import { placeOrder } from '../../actions'
+import KitQuote from '@/components/KitQuote'
+import ShopOffers from '@/components/ShopOffers'
+import { loadOffers } from '@/lib/shops'
+import { placeOrder, quoteKit } from '../../actions'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Mua bộ kit', robots: { index: false } }
@@ -41,8 +43,9 @@ export default async function KitCheckoutPage({ params, searchParams }: { params
   const shipProvinces = k.ships_nationwide ? provinces : provinces.filter((p) => p.code === k.province)
   const defProv = [last?.province, area, k.province].find((x) => x && shipProvinces.some((p) => p.code === x)) ?? ''
   const defPay = last?.payment && k.pay_methods.includes(last.payment) ? last.payment : k.pay_methods[0]
-  const goods = Number(k.price_vnd) * qty
   const open = k.status === 'open'
+  const [offers, quote] = open ? await Promise.all([loadOffers(supabase, k.seller_id), quoteKit(k.id, qty, '')]) : [[], null]
+  const kitOffers = offers.filter((o) => o.channel === 'kits')
 
   return (
     <div className="layout-side">
@@ -59,6 +62,8 @@ export default async function KitCheckoutPage({ params, searchParams }: { params
         {!open ? (
           <p className="notice">Bộ kit này đang {k.status === 'sold_out' ? 'tạm hết hàng' : 'không nhận đặt'}. <Link href={`/recipes/${k.recipe.slug}#bo-kit`}>Xem bộ kit khác</Link></p>
         ) : (
+          <>
+          <ShopOffers offers={kitOffers} />
           <form action={placeOrder} className="card stack checkout">
             <input type="hidden" name="kit_id" value={k.id} />
             <h2 className="h3-size m-0"><Icon name="local_shipping" /> Giao tới</h2>
@@ -84,13 +89,14 @@ export default async function KitCheckoutPage({ params, searchParams }: { params
               </label>
             ))}
 
-            <div className="form-row">
-              <label className="field"><span>Số bộ</span><input name="quantity" type="number" min={1} max={20} defaultValue={qty} required /></label>
-              <label className="field"><span>Ghi chú cho người bán <span className="muted">(không bắt buộc)</span></span><input name="message" maxLength={500} placeholder="Giờ nhận hàng, đổi chai lọ…" /></label>
-            </div>
+            <label className="field"><span>Ghi chú cho người bán <span className="muted">(không bắt buộc)</span></span><input name="message" maxLength={500} placeholder="Giờ nhận hàng, đổi chai lọ…" /></label>
+
+            <h2 className="h3-size m-0 mt-s"><Icon name="shopping_cart" /> Đơn của bạn</h2>
+            <KitQuote kitId={k.id} price={Number(k.price_vnd)} ship={k.ship_fee_vnd} quantity={qty} initial={quote!} />
             <p className="small muted m-0">Chỉ người bán thấy số điện thoại và địa chỉ của bạn. Người bán xác nhận đơn rồi gửi trong khoảng {k.prep_days} ngày.</p>
             <button className="btn pill block" type="submit"><Icon name="shopping_cart" /> Đặt mua</button>
           </form>
+          </>
         )}
       </article>
 
@@ -101,11 +107,8 @@ export default async function KitCheckoutPage({ params, searchParams }: { params
           <p className="small muted m-0">{fmtBatch(k.batch_g)} thành phẩm · {kitIncludes(k)}</p>
           <dl className="kv small mt-s">
             <dt>Giá một bộ</dt><dd className="mono">{kitPrice(k)}</dd>
-            <dt>{qty} bộ</dt><dd className="mono">{formatVnd(goods)}</dd>
             <dt>Phí gửi</dt><dd>{shipText(k.ship_fee_vnd)}</dd>
-            <dt><strong>Tạm tính</strong></dt><dd className="mono"><strong>{formatVnd(goods + Number(k.ship_fee_vnd ?? 0))}</strong>{k.ship_fee_vnd == null && <span className="muted"> + phí gửi</span>}</dd>
           </dl>
-          <p className="small muted m-0">Đổi số bộ trong biểu mẫu; tổng chính xác hiện ở đơn sau khi đặt.</p>
           <p className="small m-0 mt-s">Người bán: {k.seller?.display_name ?? 'Thành viên'}<TrustBadge t={trust.get(k.seller_id)} /> · gửi từ {provName.get(k.province)}</p>
         </div>
         <div className="card panel tonal small">

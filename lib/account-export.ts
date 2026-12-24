@@ -58,5 +58,9 @@ export const EXPORT_SOURCES: ExportSource[] = [
   { key: 'referral_codes', table: 'referral_codes', owner: 'member_id', label: 'Mã giới thiệu' },
   { key: 'referral_commissions', table: 'referral_commissions', owner: 'referrer_id', select: 'id, base_vnd, pct, amount_vnd, status, available_at, void_reason, created_at', label: 'Hoa hồng giới thiệu' },
   { key: 'referral_payouts', table: 'referral_payouts', owner: 'member_id', label: 'Yêu cầu rút hoa hồng' },
+  { key: 'shop_promos', table: 'shop_promos', owner: 'owner_id', label: 'Khuyến mãi của cửa hàng' },
+  { key: 'shop_programs', table: 'shop_programs', owner: 'owner_id', label: 'Chương trình tiếp thị của cửa hàng' },
+  { key: 'shop_affiliates', table: 'shop_affiliates', owner: 'member_id', label: 'Cửa hàng bạn tiếp thị' },
+  { key: 'shop_commissions', table: 'shop_commissions', owner: 'member_id', label: 'Hoa hồng tiếp thị' },
   { key: 'notifications', table: 'notifications', owner: 'user_id', label: 'Thông báo' },
 ]

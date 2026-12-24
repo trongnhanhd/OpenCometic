@@ -189,11 +189,11 @@ export function menuGroups(open: MarketOpen): Menu[] {
   }))
 }
 
-/** Tên hiển thị hai gói (mã trong CSDL vẫn là premium) */
-export const PLAN_NAME = { free: 'Miễn phí', pro: 'Pro' } as const
+/** Tên hiển thị các gói (mã gói Pro trong CSDL vẫn là premium) */
+export const PLAN_NAME = { free: 'Miễn phí', pro: 'Pro', business: 'Business' } as const
 
 /** Giới thiệu ngắn từng gói cho trang nâng cấp: mỗi dòng một nhóm tính năng */
-export const PLAN_HIGHLIGHTS: { free: { title: string; text: string }[]; pro: { title: string; text: string }[] } = {
+export const PLAN_HIGHLIGHTS: Record<keyof typeof PLAN_NAME, { title: string; text: string }[]> = {
   free: [
     { title: 'Thư viện công thức mở', text: 'Đọc, làm từng bước, in bản cơ bản, đăng và chia sẻ công thức theo CC BY-SA 4.0' },
     { title: 'Phòng pha chế', text: 'Tự phối công thức, kiểm tra tổng 100%, chất bảo quản, pH, cảm giác và độ thấm' },
@@ -211,5 +211,11 @@ export const PLAN_HIGHLIGHTS: { free: { title: string; text: string }[]; pro: { 
     { title: 'Nhãn, pháp lý và đặt thiết kế', text: 'Phân tích thành phần không giới hạn, giới hạn từng chất tại 6 khu vực; đặt công thức thiết kế riêng theo hồ sơ da' },
     { title: 'Bán bộ kit', text: 'Đăng bán bộ nguyên liệu cân sẵn cho công thức bạn làm thành thạo; nhận đơn, trả lời và được người mua đánh giá' },
     { title: 'Hồ sơ sản phẩm (PIF)', text: 'Bản nháp hồ sơ thông tin sản phẩm ASEAN: phiếu công bố nháp, COA, SDS, phiếu kiểm nghiệm, danh mục việc còn thiếu' },
+  ],
+  business: [
+    { title: 'Khuyến mãi của cửa hàng', text: 'Mã giảm giá hoặc giảm tự động, đặt hạn, số lượt, mức đơn tối thiểu; tự trừ vào đơn bộ kit' },
+    { title: 'Giới thiệu mã mua ở cửa hàng', text: 'Hiện mã dùng trên website của bạn ngay ở trang cửa hàng' },
+    { title: 'Tiếp thị liên kết', text: 'Tự đặt mức hoa hồng; mỗi người tiếp thị có liên kết riêng, trang ghi nhận đơn họ mang tới' },
+    { title: 'Sổ hoa hồng', text: 'Biết cần trả ai, bao nhiêu, khi nào; người nhận xác nhận khi tiền về' },
   ],
 }

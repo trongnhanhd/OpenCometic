@@ -46,8 +46,10 @@ export default function KitOrderCard({ o, role, kit, provName, back, trust, feed
 
       <dl className="kv small">
         <dt>Số bộ</dt><dd>{o.quantity} × {formatVnd(Number(o.unit_price_vnd ?? kit.price_vnd))}</dd>
+        {o.discount_vnd > 0 && <><dt>Giảm giá</dt><dd>−{formatVnd(o.discount_vnd)} <span className="muted">({o.discount_label})</span></dd></>}
         <dt>Phí gửi</dt><dd>{shipText(t.ship)}</dd>
         <dt>Tổng</dt><dd><strong className="mono">{formatVnd(t.total)}</strong>{t.ship == null && <span className="muted"> + phí gửi</span>}</dd>
+        {role === 'seller' && o.affiliate_id && <><dt>Tiếp thị</dt><dd>Hoa hồng {o.commission_pct}%, <Link href="/my/cua-hang#hoa-hong">xem sổ</Link></dd></>}
         {o.payment && <><dt>Thanh toán</dt><dd>{PAY_SHORT[o.payment]}</dd></>}
         {o.address && <><dt>Giao tới</dt><dd>{o.recipient} · {o.phone}<br />{o.address}{o.province && `, ${provName.get(o.province) ?? o.province}`}</dd></>}
         {!o.address && o.contact && <><dt>Liên hệ</dt><dd>{o.contact}</dd></>}

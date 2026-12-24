@@ -11,6 +11,8 @@ import { stars } from '@/lib/ingredients'
 import { LISTING_SELECT, PRICE_STAT_SELECT, SUPPLIER_SELECT, SUPPLIER_STATUS, cheapestByIngredient, fmtDay, fmtGram, goHref, host, isStale, loadActivePartners, listingVndPerG, per100g, type Listing, type PriceStat, type Supplier } from '@/lib/suppliers'
 import { formatVnd } from '@/lib/labels'
 import { addSupplierIngredient, deleteSupplierPrice, deleteSupplierReview, hideSupplierPrice, hideSupplierReview, moderateSupplier, removeSupplierIngredient, saveSupplierPrice, saveSupplierReview } from '../actions'
+import ShopOffers from '@/components/ShopOffers'
+import { loadOffers } from '@/lib/shops'
 import { hideListing } from '../partner-actions'
 
 export const dynamic = 'force-dynamic'
@@ -47,6 +49,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
     user ? supabase.from('supplier_prices').select('ingredient_id, user_id, price_vnd, pack_g, note, status, reported_on').eq('supplier_id', s.id) : Promise.resolve({ data: [] }),
     partner ? supabase.from('supplier_listings').select(`${LISTING_SELECT}, ingredient:ingredients(name_vi, inci_name)`).eq('supplier_id', s.id) : Promise.resolve({ data: [] }),
   ])
+  const offers = partner && s.owner_id ? (await loadOffers(supabase, s.owner_id)).filter((o) => o.channel === 'kits' || o.supplier_id === s.id) : []
   const listings = ((listingRows ?? []) as unknown as (Listing & { ingredient: { name_vi: string; inci_name: string } | null })[])
     .sort((a, b) => (a.ingredient?.name_vi ?? '').localeCompare(b.ingredient?.name_vi ?? '', 'vi') || Number(a.pack_g) - Number(b.pack_g))
   const statOf = new Map(((statRows ?? []) as PriceStat[]).map((x) => [x.ingredient_id, x]))
@@ -109,6 +112,14 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
           <div><dt>Nguyên liệu có bán</dt><dd>{ings.length}</dd></div>
           <div><dt>Rẻ nhất cho</dt><dd>{cheapestHere}<small> món</small></dd></div>
         </dl>
+
+        {offers.length > 0 && (
+          <section className="detail-section">
+            <div className="section-head"><h2 id="khuyen-mai">Khuyến mãi</h2><span className="count-pill">{offers.length}</span></div>
+            <ShopOffers offers={offers} showChannel />
+            {offers.some((o) => o.channel === 'kits') && <p className="small"><Link href={`/kits?ch=${s.owner_id}`}>Xem bộ kit của cửa hàng</Link></p>}
+          </section>
+        )}
 
         {partner && (listings.length > 0 || isPartnerOwner) && (
           <section className="detail-section">

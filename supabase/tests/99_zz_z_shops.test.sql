@@ -1,0 +1,141 @@
+-- Kiểm thử gói Business: kích hoạt, khuyến mãi của cửa hàng, tiếp thị liên kết, hoa hồng, quyền xem.
+\set ON_ERROR_STOP 1
+\set QUIET 1
+set client_min_messages = notice;
+\o /dev/null
+
+begin;
+reset role;
+select set_config('request.jwt.claims', '', true);
+create function pg_temp.act(p text) returns void language sql as
+  $$select set_config('request.jwt.claims', format('{"sub":"00000000-0000-0000-0000-0000000fcc%s","role":"authenticated"}', p), true)$$;
+insert into auth.users (id, email, raw_user_meta_data)
+select ('00000000-0000-0000-0000-0000000fcc' || n)::uuid, 'ch' || n || '@test', '{}' from unnest(array['a1','b1','b2','c1','c2','d1']) n;
+update public.profiles set role = 'moderator' where id = '00000000-0000-0000-0000-0000000fcca1';
+update public.premium_plans set active = true where tier = 'business';
+select id as rid from public.recipes where status = 'published' and visibility = 'public' order by id limit 1 \gset
+
+-- b1 mua Business: có cả Pro
+set local role authenticated;
+select pg_temp.act('b1');
+select tests.throws($$insert into public.shop_promos (channel, title_vi, percent) values ('kits', 'Chưa mua gói', 10)$$, 'row-level security', 'chưa có Business không tạo được khuyến mãi');
+select tests.throws($$insert into public.shop_programs (commission_pct) values (10)$$, 'row-level security', 'chưa có Business không mở được tiếp thị');
+select (public.create_premium_order('business_1')).id as o1 \gset
+select pg_temp.act('a1');
+select public.update_premium_order(:'o1', 'confirm_paid');
+select pg_temp.act('b1');
+select tests.ok(public.is_business() and public.is_premium(), 'Business gồm cả Pro');
+select tests.ok(public.my_business_until() between now() + interval '27 days' and now() + interval '32 days', 'hạn một tháng');
+reset role;
+select tests.throws($$update public.profiles set business_until = now() + interval '9 years' where id = '00000000-0000-0000-0000-0000000fccb1'$$, 'chỉ thay đổi qua thanh toán', 'không tự đặt hạn Business');
+-- b2 chỉ có Pro
+select set_config('request.jwt.claims', '', true);
+update public.profiles set premium_until = now() + interval '9 days' where id = '00000000-0000-0000-0000-0000000fccb2';
+set local role authenticated;
+select pg_temp.act('b2');
+select tests.ok(public.is_premium() and not public.is_business(), 'Pro không phải Business');
+insert into public.recipe_kits (recipe_id, title, batch_g, price_vnd, province) values (:'rid', 'Kit của b2', 100, 100000, 'ha-noi');
+
+-- b1 bán kit, tạo khuyến mãi
+select pg_temp.act('b1');
+insert into public.recipe_kits (recipe_id, title, batch_g, price_vnd, ship_fee_vnd, province) values (:'rid', 'Kit của b1', 100, 100000, 20000, 'ha-noi') returning id as k1 \gset
+insert into public.shop_promos (channel, title_vi, percent) values ('kits', 'Giảm 5% mọi đơn', 5);
+insert into public.shop_promos (channel, title_vi, code, percent, min_order_vnd, max_uses, per_member) values ('kits', 'Mừng khai trương', 'KHAI20', 20, 200000, 2, 1) returning id as p20 \gset
+insert into public.shop_promos (channel, title_vi, code, amount_vnd, listed) values ('kits', 'Mã riêng', 'RIENG90K', 90000, false);
+select tests.throws($$insert into public.shop_promos (channel, title_vi, percent) values ('kits', 'Quá tay', 60)$$, 'percent', 'không giảm quá 50%');
+select tests.throws($$insert into public.shop_promos (channel, title_vi, percent) values ('store', 'Thiếu cửa hàng', 10)$$, 'check', 'kênh cửa hàng cần chọn cửa hàng');
+select tests.throws($$update public.shop_promos set hidden_reason = null$$, 'permission denied', 'cửa hàng không tự bỏ ẩn');
+insert into public.shop_programs (commission_pct, hold_days, terms) values (10, 7, 'Không chạy quảng cáo tên thương hiệu');
+select tests.throws($$select public.join_shop('00000000-0000-0000-0000-0000000fccb1', 'VCB 0123456789 B1')$$, 'chính mình', 'không tự tiếp thị cho mình');
+
+-- d1 tham gia tiếp thị
+select pg_temp.act('d1');
+select tests.eq((select count(*) from public.shop_promos)::int, 0, 'người ngoài không đọc bảng khuyến mãi');
+select tests.throws($$select public.join_shop('00000000-0000-0000-0000-0000000fccb1', 'ngắn')$$, 'số tài khoản', 'cần thông tin nhận tiền');
+select tests.throws($$select public.join_shop('00000000-0000-0000-0000-0000000fccb2', 'VCB 0123456789 D1')$$, 'không nhận', 'cửa hàng không có chương trình');
+select public.join_shop('00000000-0000-0000-0000-0000000fccb1', 'VCB 0123456789 NGUYEN D') as code \gset
+select tests.eq(public.join_shop('00000000-0000-0000-0000-0000000fccb1', 'ACB 9876543210 NGUYEN D'), :'code', 'sửa thông tin nhận tiền giữ nguyên mã');
+select tests.throws($$update public.shop_affiliates set clicks = 99$$, 'permission denied', 'không tự sửa lượt mở');
+set local role anon;
+select tests.eq(public.affiliate_visit(:'code')::text, '00000000-0000-0000-0000-0000000fccb1', 'khách mở liên kết');
+select tests.ok(public.affiliate_visit('TLSAI') is null, 'mã sai');
+select tests.eq((select count(*) from public.shop_offers('00000000-0000-0000-0000-0000000fccb1'))::int, 2, 'khách thấy khuyến mãi công khai, không thấy mã riêng');
+select tests.throws($$select * from public.shop_affiliates$$, 'permission denied', 'khách không xem người tiếp thị');
+set local role authenticated;
+
+-- c1 đặt mua
+select pg_temp.act('c1');
+select tests.eq((select discount_vnd || '|' || label from public.quote_kit(:k1, 1)), '5000|Giảm 5% mọi đơn', 'tự áp dụng khuyến mãi không mã');
+select tests.eq((select discount_vnd from public.quote_kit(:k1, 2, ' khai20 ')), 40000, 'mã lợi hơn khuyến mãi tự động');
+select tests.ok((select error like '%đơn từ%' and discount_vnd = 5000 from public.quote_kit(:k1, 1, 'KHAI20')), 'chưa đủ tiền hàng');
+select tests.eq((select discount_vnd from public.quote_kit(:k1, 1, 'RIENG90K')), 50000, 'không giảm quá nửa tiền hàng');
+select tests.ok((select error like '%không có mã%' from public.quote_kit(:k1, 1, 'BAYBA')), 'mã không có');
+insert into public.kit_requests (kit_id, quantity, recipient, phone, province, address, payment, promo_code, affiliate_code)
+  values (:k1, 2, 'Lan', '0901234567', 'ha-noi', '12 Cầu Giấy', 'cod', 'KHAI20', :'code') returning id as r1 \gset
+select tests.eq((select discount_vnd || '|' || commission_pct from public.kit_requests where id = :r1), '40000|10', 'đơn chốt mức giảm và hoa hồng');
+select tests.throws($$update public.kit_requests set discount_vnd = 200000$$, 'permission denied', 'người mua không tự sửa mức giảm');
+update public.kit_requests set quantity = 1 where id = :r1;
+select tests.eq((select discount_vnd from public.kit_requests where id = :r1), 0, 'giảm số bộ dưới mức tối thiểu thì mất ưu đãi');
+update public.kit_requests set quantity = 2 where id = :r1;
+select tests.ok((select error like '%hết lượt%' from public.quote_kit(:k1, 2, 'KHAI20')), 'mỗi người một lượt');
+-- d1 tự mua qua liên kết của mình: không có hoa hồng
+select pg_temp.act('d1');
+insert into public.kit_requests (kit_id, quantity, recipient, phone, province, address, payment, promo_code, affiliate_code)
+  values (:k1, 2, 'Dũng', '0901234568', 'ha-noi', '13 Cầu Giấy', 'cod', 'KHAI20', :'code');
+select tests.ok((select affiliate_id is null and commission_pct = 0 and discount_vnd = 40000 from public.kit_requests), 'tự mua không có hoa hồng');
+select pg_temp.act('c2');
+select tests.ok((select error like '%hết lượt%' from public.quote_kit(:k1, 2, 'KHAI20')), 'hết tổng số lượt');
+
+-- b1 gửi hàng: ghi hoa hồng; c1 nhận hàng: tới hạn sớm hơn
+select pg_temp.act('b1');
+update public.shop_programs set commission_pct = 50;
+update public.kit_requests set status = 'accepted' where id = :r1;
+select tests.eq((select count(*) from public.shop_commissions)::int, 0, 'chưa gửi thì chưa có hoa hồng');
+update public.kit_requests set status = 'shipped' where id = :r1;
+select tests.eq((select base_vnd || '|' || amount_vnd || '|' || (available_at > now() + interval '27 days') from public.shop_commissions), '160000|16000|true', '10% sau giảm giá, giữ mức lúc đặt, chưa tính phí gửi');
+select pg_temp.act('c1');
+update public.kit_requests set status = 'received' where id = :r1;
+select tests.eq((select count(*) from public.shop_commissions)::int, 0, 'người mua không thấy hoa hồng');
+select pg_temp.act('d1');
+select tests.ok((select available_at < now() + interval '8 days' from public.shop_commissions), 'nhận hàng xong chờ 7 ngày');
+select tests.eq((select orders || '|' || clicks || '|' || holding_vnd from public.affiliate_shops() where code is not null), '1|1|16000', 'số liệu của người tiếp thị');
+select tests.throws($$select public.answer_shop_payment('00000000-0000-0000-0000-0000000fccb1', true)$$, 'Không có khoản', 'chưa chuyển thì chưa xác nhận');
+
+-- Trả hoa hồng
+select pg_temp.act('b1');
+select tests.throws($$select public.pay_shop_commissions('00000000-0000-0000-0000-0000000fccd1', 16000)$$, 'Không có khoản', 'chưa tới hạn');
+reset role;
+update public.shop_commissions set available_at = now() - interval '8 days';
+set local role authenticated;
+select tests.throws($$select public.pay_shop_commissions('00000000-0000-0000-0000-0000000fccd1', 15000)$$, '16.000 đ', 'số tiền phải khớp');
+select pg_temp.act('c2');
+select tests.throws($$select public.pay_shop_commissions('00000000-0000-0000-0000-0000000fccd1', 16000)$$, 'Không có khoản', 'người khác không đánh dấu thay');
+select tests.eq((select overdue from public.affiliate_shops()), 1, 'người khác thấy cửa hàng đang trả chậm');
+select tests.throws($$select * from public.admin_shops()$$, 'Chỉ ban quản trị', 'thành viên không xem bảng quản trị');
+select tests.throws(format($$select public.hide_shop_promo(%s, 'x')$$, :p20), 'Chỉ ban quản trị', 'thành viên không ẩn được khuyến mãi');
+select pg_temp.act('b1');
+select public.pay_shop_commissions('00000000-0000-0000-0000-0000000fccd1', 16000, 'FT001');
+select pg_temp.act('d1');
+select public.answer_shop_payment('00000000-0000-0000-0000-0000000fccb1', false);
+select tests.eq((select status from public.shop_commissions), 'pending', 'báo chưa nhận thì khoản quay lại tới hạn');
+select pg_temp.act('b1');
+select public.pay_shop_commissions('00000000-0000-0000-0000-0000000fccd1', 16000, 'FT002');
+select tests.throws($$select public.void_shop_commission((select id from public.shop_commissions), 'đổi ý')$$, 'đã trả', 'đã trả thì không huỷ');
+select pg_temp.act('d1');
+select public.answer_shop_payment('00000000-0000-0000-0000-0000000fccb1', true);
+select tests.eq((select received_vnd from public.affiliate_shops())::int, 16000, 'đã nhận');
+
+-- Ban quản trị ẩn khuyến mãi; hết hạn Business thì ngừng
+select pg_temp.act('a1');
+select tests.eq((select paid_vnd from public.admin_shops() where owner_id = '00000000-0000-0000-0000-0000000fccb1')::int, 16000, 'ban quản trị xem số liệu cửa hàng');
+select public.hide_shop_promo((select id from public.shop_promos where title_vi = 'Giảm 5% mọi đơn'), 'Tên gây hiểu lầm');
+select pg_temp.act('c2');
+select tests.eq((select discount_vnd from public.quote_kit(:k1, 1)), 0, 'khuyến mãi bị ẩn không áp dụng');
+reset role;
+select set_config('request.jwt.claims', '', true);
+update public.profiles set business_until = now() - interval '1 day' where id = '00000000-0000-0000-0000-0000000fccb1';
+set local role authenticated;
+select pg_temp.act('c2');
+select tests.ok((select error is not null from public.quote_kit(:k1, 1, 'RIENG90K')), 'hết Business thì mã ngừng');
+select tests.ok(public.affiliate_visit(:'code') is null, 'hết Business thì liên kết ngừng');
+rollback;

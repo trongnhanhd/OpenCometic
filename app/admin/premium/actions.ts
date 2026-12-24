@@ -13,7 +13,7 @@ export async function updatePremiumOrder(form: FormData) {
   const { error } = await supabase.rpc('update_premium_order', { p_id: str(form, 'id'), p_action: action })
   revalidatePath('/admin/premium')
   revalidatePath('/nang-cap')
-  await setFlash(error ? 'err' : 'ok', error ? error.message : action === 'confirm_paid' ? 'Đã xác nhận và kích hoạt premium.' : 'Đã huỷ đơn.')
+  await setFlash(error ? 'err' : 'ok', error ? error.message : action === 'confirm_paid' ? 'Đã xác nhận và kích hoạt gói.' : 'Đã huỷ đơn.')
   redirect('/admin/premium')
 }
 

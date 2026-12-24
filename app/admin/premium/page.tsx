@@ -6,7 +6,7 @@ import { autoConfirm, paymentConfigured } from '@/lib/payment'
 import { savePlan, updatePremiumOrder } from './actions'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Đơn gói Pro' }
+export const metadata = { title: 'Đơn gói Pro và Business' }
 
 type Order = {
   id: string; plan_id: string; months: number; price_vnd: number; payment_code: string; status: string
@@ -56,7 +56,7 @@ export default async function AdminPremium() {
   return (
     <>
       <header className="page-head">
-        <h1>Đơn gói Pro</h1>
+        <h1>Đơn gói Pro và Business</h1>
         <p className="lead">Xác nhận thanh toán chuyển khoản và theo dõi hạn gói Pro của thành viên.</p>
       </header>
       <Flash />
@@ -69,7 +69,7 @@ export default async function AdminPremium() {
 
       <h2>Chờ xác nhận thanh toán ({pendingList.length})</h2>
       {pendingList.length === 0 ? <p className="muted">Không có đơn nào đang chờ.</p> : (
-        <table>
+        <div className="table-wrap data-table"><table>
           <thead><tr><th>Ngày</th><th>Thành viên</th><th>Gói</th><th className="num">Số tiền</th><th>Nội dung CK</th><th /></tr></thead>
           <tbody>
             {pendingList.map((o) => (
@@ -86,7 +86,7 @@ export default async function AdminPremium() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
       <p className="muted small">Chỉ bấm “Đã nhận tiền” sau khi thấy giao dịch có đúng số tiền và nội dung chuyển khoản trong tài khoản ngân hàng.</p>
 
@@ -95,7 +95,7 @@ export default async function AdminPremium() {
         <p className="muted small">Chưa bật SePay (NEXT_PUBLIC_SEPAY_ENABLED=1). Khi bật, mỗi khoản tiền vào được ghi ở đây và đơn đủ tiền tự xác nhận.</p>
       )}
       {txList.length === 0 ? <p className="muted">Chưa có giao dịch nào.</p> : (
-        <table className="small">
+        <div className="table-wrap data-table"><table className="small">
           <thead><tr><th>Thời gian</th><th>Ngân hàng</th><th className="num">Số tiền</th><th>Nội dung</th><th>Mã đơn</th><th>Kết quả</th></tr></thead>
           <tbody>
             {txList.map((t) => (
@@ -109,12 +109,12 @@ export default async function AdminPremium() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
 
       <h2>Thành viên Pro ({memberList.filter((m) => isFuture(m.premium_until)).length} còn hạn)</h2>
       {memberList.length === 0 ? <p className="muted">Chưa có thành viên Pro.</p> : (
-        <table className="small">
+        <div className="table-wrap data-table"><table className="small">
           <thead><tr><th>Thành viên</th><th>Hạn đến</th><th>Trạng thái</th></tr></thead>
           <tbody>
             {memberList.map((m) => (
@@ -125,7 +125,7 @@ export default async function AdminPremium() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
 
       <h2>Gói và giá</h2>
@@ -147,7 +147,7 @@ export default async function AdminPremium() {
 
       <h2>Đơn đã xử lý gần đây</h2>
       {recentList.length === 0 ? <p className="muted">Chưa có.</p> : (
-        <table className="small">
+        <div className="table-wrap data-table"><table className="small">
           <thead><tr><th>Ngày</th><th>Thành viên</th><th>Gói</th><th className="num">Số tiền</th><th>Nội dung CK</th><th>Kết quả</th></tr></thead>
           <tbody>
             {recentList.map((o) => (
@@ -161,7 +161,7 @@ export default async function AdminPremium() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
     </>
   )
