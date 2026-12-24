@@ -1,6 +1,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
+import { REGION_CODES } from '@/lib/legal'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
@@ -112,6 +113,22 @@ export async function changeStatusAction(form: FormData) {
   revalidatePath('/admin')
   if (error) await setFlash('err', error.message)
   else await setFlash('ok', form.get('status') === 'pending_review' ? 'Đã gửi duyệt. Điều hành viên sẽ xem xét công thức và các cảnh báo.' : 'Đã cập nhật trạng thái.')
+  redirect(`/recipes/${slug}#gui-duyet`)
+}
+
+/** Chọn khu vực pháp lý ngay trên trang công thức, trước khi gửi duyệt */
+export async function saveRegionsAction(form: FormData) {
+  const slug = String(form.get('slug') ?? '')
+  const regions = form.getAll('kv').map(String).filter((c) => REGION_CODES.includes(c))
+  if (!regions.length) await setFlash('err', 'Chọn ít nhất một khu vực.')
+  else {
+    const supabase = await createClient()
+    const { error } = await supabase.rpc('save_recipe_regions', { p_id: String(form.get('id') ?? ''), p_regions: regions })
+    revalidatePath(`/recipes/${slug}`)
+    revalidatePath('/admin')
+    if (error) await setFlash('err', error.message)
+    else await setFlash('ok', 'Đã lưu khu vực và kiểm tra lại giới hạn thành phần.')
+  }
   redirect(`/recipes/${slug}#gui-duyet`)
 }
 

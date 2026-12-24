@@ -20,11 +20,11 @@ export function ViewIngredient({ id, name }: { id: string; name: string }) {
 /** compact: khi đạt chỉ hiện biểu tượng và mức tối đa; chỗ cần chú ý vẫn ghi rõ bằng chữ */
 export function LegalChip({ state, hits, cap, compact }: { state: Candidate['legal']; hits: LegalHit[]; cap: number | null; compact?: boolean }) {
   if (state === 'none') return null
-  const bad = hits.filter((h) => h.status === 'exceeds' || h.status === 'not_listed').map((h) => h.area)
+  const bad = hits.filter((h) => h.status === 'exceeds').map((h) => h.area)
   return state === 'fail'
-    ? <span className="verdict fail">{cap === null ? 'Không có trong danh mục' : `Vượt mức ${vn(cap)}%`} ({bad.join(', ')})</span>
+    ? <span className="verdict fail">{cap ? `Vượt mức ${vn(cap)}%` : 'Không được dùng'} ({bad.join(', ')})</span>
     : state === 'check'
-      ? <span className="verdict warn">Cần đối chiếu: {hits.filter((h) => h.status === 'unverified').map((h) => h.area).join(', ')}</span>
+      ? <span className="verdict warn">Cần đối chiếu: {hits.filter((h) => ['unverified', 'not_listed', 'condition'].includes(h.status)).map((h) => h.area).join(', ')}</span>
       : compact
         ? <span className="mini-fact" title={`Pháp lý: tối đa ${vn(cap!)}%`}><Icon name="gavel" label="Pháp lý: tối đa" /> {vn(cap!)}%</span>
         : <span className="verdict pass">Pháp lý: tối đa {vn(cap!)}%</span>

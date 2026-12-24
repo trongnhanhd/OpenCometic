@@ -33,7 +33,7 @@ export default function BriefStep({ s, set, toggle, setDesign }: {
       </fieldset>
       <fieldset id="ed-brief">
         <legend>Yêu cầu</legend>
-        <p className="muted small wide m-0">Trang dùng các yêu cầu này để gợi ý và so sánh nguyên liệu. Bỏ trống nếu chưa rõ.</p>
+        <p className="muted small wide m-0">Trang dùng các yêu cầu này để gợi ý và so sánh nguyên liệu. Khu vực pháp lý cần có để gửi duyệt, các ô khác bỏ trống nếu chưa rõ.</p>
         <div className="wide" id="ed-more">
           <span className="brief-label">Dùng cho loại da</span>
           <div className="chips even">
@@ -43,7 +43,7 @@ export default function BriefStep({ s, set, toggle, setDesign }: {
           </div>
         </div>
         <div className="wide" id="ed-law">
-          <span className="brief-label">Đạt quy định của</span>
+          <span className="brief-label">Khu vực pháp lý (bắt buộc)</span>
           <div className="chips even">
             {REGIONS.map((g) => (
               <button key={g.code} type="button" className={`chip${s.target_regions.includes(g.code) ? ' active' : ''}`} aria-pressed={s.target_regions.includes(g.code)} onClick={() => toggle('target_regions', g.code)}>{g.name}</button>

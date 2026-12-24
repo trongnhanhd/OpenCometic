@@ -3,7 +3,7 @@
  *   node scripts/check-design.mts
  */
 import { DEFAULT_KIT, kitCost, kitNeeds, planPurchase, readKitPlan, type Offer } from '../lib/costing.ts'
-import { checkLegal, findCandidates, findSavings, indexLimits, legalMax, legalState, missingRoles, startPct, type Brief, type DesignIng, type LegalArea, type LegalLimit } from '../lib/design.ts'
+import { checkLegal, findCandidates, findSavings, indexLimits, legalMax, legalState, missingRoles, productForm, startPct, type Brief, type DesignIng, type LegalArea, type LegalLimit } from '../lib/design.ts'
 import { autoRole, nextRole } from '../lib/ingredients.ts'
 
 let failed = 0
@@ -31,6 +31,17 @@ eq(legalMax(checkLegal(pres('ing_sodium_benzoate'), 0.59, 'leave_on', [EU], limi
 eq(legalState(checkLegal(pres('ing_sodium_benzoate'), 0.6, 'leave_on', [EU], limits)), 'fail', 'benzoate 0,6% vượt với sản phẩm lưu trên da')
 eq(legalState(checkLegal(pres('ing_sodium_benzoate'), 0.6, 'rinse_off', [EU], limits)), 'ok', 'cùng mức đó đạt với sản phẩm rửa trôi')
 eq(checkLegal(pres('ing_la'), 0.5, 'leave_on', [VN, US], limits).map((h) => h.status), ['not_listed', 'no_limit'], 'chất bảo quản không có trong danh mục')
+{
+  const bha = { id: 'ing_salicylic_acid', functions: ['exfoliant'] }
+  const lim = indexLimits([{ id: bha.id, j: 'EU', t: 'all', max: 2, factor: 1, ref: 'III/98', body: 0.5, lip: 0.5, dry: true }, { id: 'ing_ipbc', j: 'EU', t: 'leave_on', max: 0.01, factor: 1, ref: 'V/56', body: 0 }])
+  const at = (id: string, pct: number, category: string, kind: 'leave_on' | 'rinse_off', title: string) => checkLegal({ id, functions: [] }, pct, kind, [EU], lim, productForm(category, kind, title)).map((h) => [h.status, h.max])
+  eq(at(bha.id, 1.5, 'face_care', 'leave_on', 'Tinh chất BHA'), [['ok', 2]], 'axit salicylic 1,5% cho mặt là đạt')
+  eq(at(bha.id, 1.5, 'body_care', 'leave_on', 'Sữa dưỡng thể BHA'), [['exceeds', 0.5]], 'cùng mức đó vượt ở sản phẩm dưỡng thể')
+  eq(at(bha.id, 1.5, 'body_care', 'rinse_off', 'Sữa tắm BHA'), [['ok', 2]], 'sữa tắm rửa trôi vẫn theo mức chung')
+  eq(at(bha.id, 0.5, 'body_care', 'leave_on', 'Xịt BHA mụn lưng'), [['condition', 0.5]], 'dạng xịt cần xác nhận')
+  eq(at('ing_ipbc', 0.005, 'body_care', 'leave_on', 'Kem tay'), [['exceeds', 0]], 'IPBC không được dùng cho sản phẩm dưỡng thể')
+  eq(legalState([{ area: 'EU', status: 'condition', max: 0.5, ref: null }]), 'check', 'cần xác nhận không phải là không đạt')
+}
 eq(checkLegal({ id: 'ing_glycerin', functions: ['humectant'] }, 5, 'leave_on', [VN], limits), [], 'chất không bị giới hạn thì không báo gì')
 
 console.log('Vai trò tự điền')

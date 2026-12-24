@@ -8,6 +8,7 @@ import AutoSubmitSelect from '@/components/AutoSubmitSelect'
 import Icon from '@/components/Icon'
 import { duplicateReason, type Duplicate } from '@/lib/duplicates'
 import { RECIPE_STATUS, WARNING_CATEGORY, label } from '@/lib/labels'
+import { gateNotes, gateStop, gateText, regionName, type LegalGate } from '@/lib/legal'
 import { RECIPE_GROUPS, matches, recipeGroup, waited, type RecipeGroup } from '@/lib/review-queue'
 import { moderateRecipes } from '../actions'
 
@@ -17,7 +18,11 @@ export const metadata = { title: 'Kiểm duyệt công thức' }
 const PAGE = 30
 const NOTES = ['Trùng công thức đã có', 'Cách làm chưa đủ bước', 'Tỷ lệ chưa hợp lý', 'Thiếu mô tả công dụng', 'Tên chưa rõ']
 const ACTIONS: Record<string, BulkAction> = {
-  publish: { key: 'published', label: 'Đăng', icon: 'check_circle', past: 'Đã đăng', ask: { text: 'Công thức có nước cần duyệt cảnh báo bảo quản do hệ thống tự viết trước khi đăng.', approve: 'Tôi đã xem chất bảo quản và pH, duyệt luôn cảnh báo bảo quản' } },
+  publish: { key: 'published', label: 'Đăng', icon: 'check_circle', past: 'Đã đăng', ask: { preset: ['preservation'], text: 'Xác nhận những phần máy không tự kết luận được rồi mới đăng.', approve: {
+    preservation: 'Tôi đã xem chất bảo quản và pH, duyệt luôn cảnh báo bảo quản do hệ thống viết',
+    legal: 'Tôi đã đối chiếu văn bản gốc của khu vực, các thành phần trên được phép dùng',
+  } } },
+  regions: { key: 'regions', label: 'Ghi khu vực đạt', icon: 'gavel', past: 'Đã ghi khu vực cho' },
   unpublish: { key: 'pending_review', label: 'Gỡ xuống', icon: 'remove_circle', past: 'Đã gỡ' },
   reject: { key: 'rejected', label: 'Trả về để sửa', icon: 'edit', past: 'Đã trả về', ask: { text: 'Tác giả thấy ghi chú này trên trang công thức và trong thông báo.', note: true, quick: NOTES } },
   archive: { key: 'archived', label: 'Lưu trữ', icon: 'inventory_2', past: 'Đã lưu trữ' },
@@ -26,7 +31,7 @@ const ACTIONS: Record<string, BulkAction> = {
 
 type R = {
   id: string; slug: string; title_vi: string; status: string; version: number; updated_at: string; visibility: string
-  published_at: string | null; author_id: string | null; author_name: string | null; superseded_by: string | null
+  target_regions: string[]; published_at: string | null; author_id: string | null; author_name: string | null; superseded_by: string | null
 }
 type Search = { nhom?: string; q?: string; loai?: string; loc?: string; sx?: string; trang?: string }
 
@@ -39,7 +44,7 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
   const [q, loai, loc, sx] = [one(sp.q).slice(0, 100), one(sp.loai), one(sp.loc), one(sp.sx)]
 
   const { data: recipes } = await readAll<R>((a, b) =>
-    supabase.from('recipes').select('id, slug, title_vi, status, version, updated_at, visibility, published_at, author_id, author_name, superseded_by').order('title_vi').order('id').range(a, b))
+    supabase.from('recipes').select('id, slug, title_vi, status, version, updated_at, visibility, target_regions, published_at, author_id, author_name, superseded_by').order('title_vi').order('id').range(a, b))
   const found = recipes.filter((r) => (!q || matches(q, r.title_vi, r.id, r.slug, r.author_name)) && (!loai || r.visibility === loai))
   const count = new Map<RecipeGroup, number>()
   for (const r of found) count.set(recipeGroup(r), (count.get(recipeGroup(r)) ?? 0) + 1)
@@ -50,10 +55,17 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
   const inGroup = found.filter((r) => recipeGroup(r) === group.key)
 
   const publishable = group.key !== 'dang-dang' && group.key !== 'nhap'
-  const [{ data: blockerRows }, { data: dupRows }, { data: soleAdmin }] = await Promise.all([
+  // Bản đang đăng có thể rất nhiều nên chỉ kiểm những bản hiện trên trang (bên dưới)
+  const loadGates = async (ids: string[]) => new Map((await Promise.all(Array.from({ length: Math.ceil(ids.length / 500) }, (_, i) =>
+    supabase.rpc('recipe_legal_state', { p_ids: ids.slice(i * 500, i * 500 + 500) })))).flatMap(({ data, error }) => {
+    if (error) throw new Error(error.message)
+    return (data ?? []) as LegalGate[]
+  }).map((g) => [g.recipe_id, g]))
+  const [{ data: blockerRows }, { data: dupRows }, { data: soleAdmin }, waitingGates] = await Promise.all([
     publishable ? supabase.rpc('recipe_publish_blockers_all') : Promise.resolve({ data: [] }),
     waiting ? supabase.rpc('recipe_duplicates_all') : Promise.resolve({ data: [] }),
     isAdmin ? supabase.rpc('is_sole_admin') : Promise.resolve({ data: false }),
+    loadGates(waiting ? inGroup.map((r) => r.id) : []),
   ])
   const blockers = new Map(((blockerRows ?? []) as { recipe_id: string; blockers: string[] | null }[]).map((b) => [b.recipe_id, b.blockers ?? []]))
   const dupsOf = new Map<string, Duplicate[]>()
@@ -64,13 +76,17 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
   const mine = (r: R) => r.author_id === user.id
   // Trang chỉ có một quản trị viên thì người đó tự đăng được công thức của mình (cùng luật với CSDL)
   const barred = (r: R) => mine(r) && !soleAdmin
+  const legalStop = (id: string) => { const g = waitingGates.get(id); return g ? gateStop(g) : null }
   const flags: Record<string, (r: R) => boolean> = {
-    'san-sang': (r) => !blockers.get(r.id)?.length && !dupsOf.has(r.id) && !barred(r),
+    'san-sang': (r) => !legalStop(r.id) && !blockers.get(r.id)?.length && !dupsOf.has(r.id) && !barred(r),
     'canh-bao': (r) => !!blockers.get(r.id)?.length,
     trung: (r) => dupsOf.has(r.id),
+    'phap-ly': (r) => !!legalStop(r.id),
+    'chua-khu-vuc': (r) => r.target_regions.length === 0,
   }
-  const FLAGS = [['san-sang', 'Sẵn sàng đăng'], ['canh-bao', 'Còn cảnh báo'], ['trung', 'Có thể trùng']] as const
-  const active = waiting && flags[loc] ? loc : ''
+  const FLAGS = !waiting ? [['chua-khu-vuc', 'Chưa có khu vực pháp lý']] as const : [['san-sang', 'Sẵn sàng đăng'], ['phap-ly', 'Vướng pháp lý'], ['canh-bao', 'Còn cảnh báo'], ['trung', 'Có thể trùng']] as const
+  const flagged = waiting || group.key === 'dang-dang'
+  const active = flagged && FLAGS.some(([k]) => k === loc) ? loc : ''
   const list = active ? inGroup.filter(flags[active]) : inGroup
   if (sx !== 'ten') list.sort((a, b) => (waiting ? a.updated_at.localeCompare(b.updated_at) : b.updated_at.localeCompare(a.updated_at)))
   const pages = Math.max(1, Math.ceil(list.length / PAGE))
@@ -79,7 +95,8 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
   const ids = shown.map((r) => r.id)
 
   const warnIds = [...new Set(ids.flatMap((id) => blockers.get(id) ?? []))]
-  const [{ data: warnRows }, { data: sentRows }, { data: impactRows }] = await Promise.all([
+  const [gates, { data: warnRows }, { data: sentRows }, { data: impactRows }] = await Promise.all([
+    waiting ? Promise.resolve(waitingGates) : loadGates(ids),
     warnIds.length
       ? supabase.from('safety_warnings').select('id, scope, category, text_vi, created_by, created_by_name, status').in('id', warnIds)
       : Promise.resolve({ data: [] }),
@@ -102,20 +119,26 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
     const b = blockers.get(r.id) ?? []
     const dups = dupsOf.get(r.id) ?? []
     const i = impact.get(r.id)
+    const gate = gates.get(r.id)
+    const legal = gate ? gateStop(gate) : null
     const stop = barred(r) ? 'Công thức của bạn, cần một người khác trong ban điều hành đăng'
       : r.superseded_by && published.has(r.superseded_by) ? 'Đã có phiên bản mới đang đăng'
-        : b.length ? `Còn ${b.length} cảnh báo nguy hiểm chưa duyệt` : null
-    const approvable = !barred(r) && b.length > 0 && b.every(auto)
+        : gate && ['none', 'fail'].includes(gate.state) ? legal
+          : b.length ? `Còn ${b.length} cảnh báo nguy hiểm chưa duyệt` : legal
+    // Vướng những khoản người duyệt xác nhận được thì nút Đăng mở hộp xác nhận
+    const hard = barred(r) || !!(r.superseded_by && published.has(r.superseded_by)) || (!!gate && ['none', 'fail'].includes(gate.state)) || !b.every(auto)
+    const needs = hard ? [] : [...(b.length ? ['preservation'] : []), ...(legal ? ['legal'] : [])]
     const can: BulkRow['can'] = {}
     if (publishable) can.published = stop ?? true
     if (group.key === 'dang-dang') can.pending_review = true
     if (waiting) can.rejected = true
+    if (gate?.state === 'none') can.regions = gate.suggest.length ? true : 'Chưa đạt trọn vẹn khu vực nào trong Việt Nam, ASEAN, EU'
     if (group.key !== 'luu-tru' && group.key !== 'nhap') can.archived = true
     if (group.key === 'luu-tru' && isAdmin) can.delete = i?.blocked ?? true
     const lost = i ? [[i.makes, 'mẻ làm'], [i.ratings, 'đánh giá'], [i.comments, 'bình luận'], [i.photos, 'ảnh']].filter(([n]) => Number(n) > 0).map(([n, t]) => `${n} ${t}`).join(', ') : ''
     const since = waited(sentAt.get(r.id) ?? r.updated_at, now)
     return {
-      id: r.id, title: r.title_vi, can, approvable, impact: lost ? `mất ${lost}` : undefined,
+      id: r.id, title: r.title_vi, can, needs, notes: needs.includes('legal') && gate ? gateNotes(gate) : undefined, impact: lost ? `mất ${lost}` : undefined,
       body: (
         <>
           <div className="bulk-title"><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link>
@@ -123,8 +146,14 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
             {mine(r) && <span className="chip">Của bạn</span>}
           </div>
           <div className="muted small">{r.author_name ?? 'OpenCosmetic'} · v{r.version} · {waiting ? (since === 'vừa xong' ? 'vừa gửi' : `chờ ${since}`) : `cập nhật ${new Date(r.updated_at).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}`}</div>
-          {(b.length > 0 || dups.length > 0) && (
+          {(gate || b.length > 0 || dups.length > 0) && (
             <span className="chips m-0 dup-chips">
+              {gate && (
+                <Link className={`chip ${!legal ? 'mint' : gate.state === 'fail' ? 'danger' : 'warn'}`} href={`/recipes/${r.slug}#${gate.state === 'none' ? 'gui-duyet' : 'tuan-thu'}`} title={gateNotes(gate).join('\n') || undefined}>
+                  <Icon name="gavel" /> {gateText(gate)}{gate.state === 'review' && !legal && ' (đã xác nhận)'}
+                </Link>
+              )}
+              {gate?.state === 'none' && gate.suggest.length > 0 && <span className="chip">Tự kiểm: đạt {gate.suggest.map(regionName).join(', ')}</span>}
               {b.map((id) => {
                 const w = warnings.get(id)
                 return <Link key={id} className="chip danger" href={`/admin/warnings#${id}`} title={w?.text_vi}><Icon name="warning" /> {w ? label(WARNING_CATEGORY, w.category) : id}</Link>
@@ -143,11 +172,11 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
   })
   const publish = again ? { ...ACTIONS.publish, label: 'Đăng lại', past: 'Đã đăng lại' } : ACTIONS.publish
   const actions: Record<RecipeGroup, BulkAction[]> = {
-    'cho-duyet': [publish, ACTIONS.reject, ACTIONS.archive],
-    'da-go': [publish, ACTIONS.reject, ACTIONS.archive],
-    'dang-dang': [ACTIONS.unpublish, ACTIONS.archive],
-    'tra-ve': [publish, ACTIONS.archive],
-    'luu-tru': isAdmin ? [publish, ACTIONS.remove] : [publish],
+    'cho-duyet': [publish, ACTIONS.regions, ACTIONS.reject, ACTIONS.archive],
+    'da-go': [publish, ACTIONS.regions, ACTIONS.reject, ACTIONS.archive],
+    'dang-dang': [ACTIONS.unpublish, ACTIONS.regions, ACTIONS.archive],
+    'tra-ve': [publish, ACTIONS.regions, ACTIONS.archive],
+    'luu-tru': isAdmin ? [publish, ACTIONS.regions, ACTIONS.remove] : [publish, ACTIONS.regions],
     nhap: [],
   }
   const href = (o: Partial<Record<keyof Search, string>>) => {
@@ -175,7 +204,7 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
         </AutoSubmitSelect>
         <button className="btn secondary small pill" type="submit"><Icon name="search" /> Tìm</button>
       </form>
-      {waiting && inGroup.length > 0 && (
+      {flagged && inGroup.length > 0 && (
         <div className="chips review-flags">
           <Link className={`chip${active ? '' : ' mint'}`} href={href({ loc: '' })}>Tất cả {inGroup.length}</Link>
           {FLAGS.map(([k, t]) => <Link key={k} className={`chip${active === k ? ' mint' : ''}`} href={href({ loc: k })}>{t} {inGroup.filter(flags[k]).length}</Link>)}
