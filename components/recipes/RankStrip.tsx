@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import Icon from '@/components/Icon'
 
-type Stat = { recipe_id: string; avg_stars: number | null; rating_count: number; make_count: number }
+type Rated = { rating_avg: number; rating_count: number; recipe: { id: string; slug: string; title_vi: string } }
 type Usage = { ingredient_id: string; recipe_count: number }
 const vn1 = (n: number) => n.toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 
@@ -11,16 +11,12 @@ const vn1 = (n: number) => n.toLocaleString('vi-VN', { minimumFractionDigits: 1,
  * nguyên liệu theo số công thức đang xuất bản có dùng.
  */
 export default async function RankStrip({ supabase }: { supabase: SupabaseClient }) {
-  const { data: recData } = await supabase.from('recipes').select('id, slug, title_vi').eq('status', 'published').eq('visibility', 'public')
-  const recipes = new Map(((recData ?? []) as { id: string; slug: string; title_vi: string }[]).map((r) => [r.id, r]))
-  const [{ data: statData }, { data: usageData }] = await Promise.all([
-    recipes.size ? supabase.from('recipe_stats').select('recipe_id, avg_stars, rating_count, make_count').in('recipe_id', [...recipes.keys()]) : Promise.resolve({ data: [] }),
-    supabase.from('ingredient_usage').select('ingredient_id, recipe_count').order('recipe_count', { ascending: false }).limit(10),
+  const [{ data: ratedData }, { data: usageData }] = await Promise.all([
+    supabase.from('recipe_facets').select('rating_avg, rating_count, recipe:recipes!inner(id, slug, title_vi)').eq('is_pro', false).not('rating_avg', 'is', null)
+      .order('rating_avg', { ascending: false, nullsFirst: false }).order('rating_count', { ascending: false }).order('title_vi').order('recipe_id').limit(10),
+    supabase.from('ingredient_usage').select('ingredient_id, recipe_count').order('recipe_count', { ascending: false }).order('ingredient_id').limit(10),
   ])
-  const rated = ((statData ?? []) as Stat[])
-    .filter((s) => s.rating_count > 0 && s.avg_stars != null && recipes.has(s.recipe_id))
-    .sort((a, b) => Number(b.avg_stars) - Number(a.avg_stars) || b.rating_count - a.rating_count)
-    .slice(0, 10)
+  const rated = (ratedData ?? []) as unknown as Rated[]
   const usage = (usageData ?? []) as Usage[]
   const { data: ingData } = usage.length ? await supabase.from('ingredients').select('id, name_vi').in('id', usage.map((u) => u.ingredient_id)) : { data: [] }
   const ingName = new Map(((ingData ?? []) as { id: string; name_vi: string }[]).map((i) => [i.id, i.name_vi]))
@@ -30,7 +26,7 @@ export default async function RankStrip({ supabase }: { supabase: SupabaseClient
   const boards: { key: string; title: string; hint: string; icon: 'favorite' | 'biotech'; rows: Row[] }[] = [
     {
       key: 'cong-thuc', title: 'Hạng công thức', hint: 'Điểm ★ trung bình', icon: 'favorite',
-      rows: rated.map((s) => ({ key: s.recipe_id, href: `/recipes/${recipes.get(s.recipe_id)!.slug}`, name: recipes.get(s.recipe_id)!.title_vi, sub: `${s.rating_count} đánh giá`, value: `${vn1(Number(s.avg_stars))} ★`, pct: (Number(s.avg_stars) / 5) * 100 })),
+      rows: rated.map(({ recipe: r, ...s }) => ({ key: r.id, href: `/recipes/${r.slug}`, name: r.title_vi, sub: `${s.rating_count} đánh giá`, value: `${vn1(Number(s.rating_avg))} ★`, pct: (Number(s.rating_avg) / 5) * 100 })),
     },
     {
       key: 'nguyen-lieu', title: 'Hạng nguyên liệu', hint: 'Số công thức có dùng', icon: 'biotech',
