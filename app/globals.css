@@ -3149,3 +3149,22 @@ form.editor label.water-check { margin: 0 0 1rem; }
 .plan-edit .field { grid-column: 1 / -1; margin: 0; }
 .plan-edit .field input { width: 100%; }
 .plan-edit .check { margin: 0; white-space: nowrap; }
+
+/* ---- Bộ kit OpenCosmetic tự đóng ---- */
+.kit-out { color: var(--danger); }
+.kit-table tfoot td, .kit-table tfoot th { padding-block: 0.5rem; border-bottom: 0; text-align: left; }
+.kit-table tfoot td.num { text-align: right; }
+.kit-table .kit-total th, .kit-table .kit-total td { border-top: 1.5px solid var(--ink); font-size: 1rem; color: var(--ink); }
+.kit-prices input { width: 7.5rem; }
+.kit-size { width: 7rem !important; }
+.kit-acts { display: grid; gap: 0.6rem; margin-top: 0.8rem; }
+@media (max-width: 640px) {
+  .kit-table tfoot tr { grid-template-columns: 1fr auto; padding-block: 0.4rem; border-bottom: 0; }
+  .kit-table tfoot td:first-child, .kit-table tfoot th { grid-column: auto; padding: 0; border: 0; }
+  .kit-table .kit-total td, .kit-table .kit-total th { border: 0; background: none; }
+  .kit-table .kit-total { border-top: 1.5px solid var(--ink); }
+  .kit-table td[data-label]::before, .kit-prices td[data-label]::before { content: attr(data-label); display: block; font-family: var(--font-body); font-size: 0.75rem; color: var(--muted); }
+  .kit-prices tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kit-prices input { width: 100%; }
+}
+.page-head .lead .chip { white-space: nowrap; }

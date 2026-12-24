@@ -22,6 +22,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     { href: '/admin/shops', label: 'Business', icon: 'workspace_premium' },
     { href: '/admin/disputes', label: 'Khiếu nại', icon: 'local_shipping' },
     { href: '/admin/promotions', label: 'Khuyến mãi', icon: 'sell', admin: true },
+    { href: '/admin/bo-kit', label: 'Bán bộ kit', icon: 'inventory_2', admin: true },
     { href: '/admin/link-mua', label: 'Link mua', icon: 'shopping_cart', admin: true },
     { href: '/admin/appeals', label: 'Kháng nghị', icon: 'history', admin: true },
     { href: '/admin/nominations', label: 'Đề cử', icon: 'groups', admin: true },

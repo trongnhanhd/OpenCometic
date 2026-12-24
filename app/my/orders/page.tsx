@@ -8,6 +8,8 @@ import { loadMarketOpen } from '@/lib/market-open'
 import { getViewer } from '@/lib/supabase/server'
 import { loadProvinces } from '@/lib/sharing'
 import { FEEDBACK_SELECT, loadTrust, type Feedback } from '@/lib/trust'
+import { KIT_ORDER_SELECT, fmtG, orderStatus, type KitOrder } from '@/lib/kit-orders'
+import { formatVnd } from '@/lib/labels'
 import { KIT_REQUEST_SELECT, type KitRequest } from '@/lib/kits'
 
 export const dynamic = 'force-dynamic'
@@ -26,14 +28,17 @@ export default async function MyOrdersPage({ searchParams }: { searchParams: Pro
   const kitSel = 'kit:recipe_kits!inner(id, title, seller_id, price_vnd, seller:profiles!recipe_kits_seller_id_fkey(display_name))'
   let q = supabase.from('kit_requests').select(`${KIT_REQUEST_SELECT}, ${kitSel}`).order('created_at', { ascending: false }).limit(100)
   q = selling ? q.eq('kit.seller_id', user.id) : q.eq('user_id', user.id)
-  const [{ data }, provinces, { data: fbData }, { count: waiting }] = await Promise.all([
+  const [{ data }, provinces, { data: fbData }, { count: waiting }, { data: shopData }] = await Promise.all([
     q,
     loadProvinces(supabase),
     supabase.from('exchange_feedback').select(FEEDBACK_SELECT).eq('kind', 'kit').eq('from_user', user.id),
     // Số đơn đang chờ người bán xử lý (hiện trên thẻ "Đơn bán")
     supabase.from('kit_requests').select('id, kit:recipe_kits!inner(seller_id)', { count: 'exact', head: true }).eq('kit.seller_id', user.id).in('status', ['pending', 'accepted']),
+    // Bộ kit OpenCosmetic tự đóng: chỉ có ở phía người mua
+    selling ? Promise.resolve({ data: [] }) : supabase.from('kit_orders').select(KIT_ORDER_SELECT).eq('user_id', user.id).order('created_at', { ascending: false }).limit(50),
   ])
   const orders = ((data ?? []) as unknown as Order[]).filter((o) => o.kit)
+  const shopOrders = (shopData ?? []) as unknown as KitOrder[]
   const provName = new Map(provinces.map((p) => [p.code, p.name_vi]))
   const fb = new Map(((fbData ?? []) as unknown as Feedback[]).map((f) => [`${f.ref_id}:${f.to_user}`, f]))
   const trust = await loadTrust(supabase, orders.map((o) => (selling ? o.user_id : o.kit!.seller_id)))
@@ -58,7 +63,7 @@ export default async function MyOrdersPage({ searchParams }: { searchParams: Pro
     <article>
       <header className="page-head">
         <h1>Đơn bộ kit</h1>
-        <p className="lead">{selling ? 'Đơn khách đặt bộ kit của bạn: xác nhận, gửi hàng, ghi mã vận đơn.' : 'Theo dõi bộ kit bạn đã đặt: người bán xác nhận, gửi hàng, bạn báo đã nhận.'}</p>
+        <p className="lead">{selling ? 'Đơn khách đặt bộ kit của bạn: xác nhận, gửi hàng, ghi mã vận đơn.' : 'Theo dõi bộ kit bạn đã đặt, từ thanh toán tới lúc nhận hàng.'}</p>
       </header>
       <Flash />
       <div className="tabs-row mb-m">
@@ -66,7 +71,26 @@ export default async function MyOrdersPage({ searchParams }: { searchParams: Pro
         <Link className={`btn pill small-btn${selling ? '' : ' secondary'}`} href="/my/orders?ban=1" aria-current={selling ? 'page' : undefined}>Đơn bán{waiting ? ` (${waiting} cần xử lý)` : ''}</Link>
       </div>
 
-      {orders.length === 0 ? (
+      {shopOrders.length > 0 && (
+        <section className="detail-section">
+          <h2>Bộ kit của OpenCosmetic ({shopOrders.length})</h2>
+          <div className="table-wrap data-table"><table>
+            <thead><tr><th>Đơn</th><th>Bộ kit</th><th className="num">Tổng tiền</th><th>Trạng thái</th></tr></thead>
+            <tbody>
+              {shopOrders.map((o) => (
+                <tr key={o.id}>
+                  <td><Link href={`/my/orders/${o.id}`}><strong>{o.payment_code}</strong></Link><div className="row-sub">{new Date(o.created_at).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}</div></td>
+                  <td>{o.recipe_title}, mẻ {fmtG(o.batch_size_gram)}</td>
+                  <td className="num">{formatVnd(o.total_vnd)}</td>
+                  <td><span className={`chip${o.status === 'COMPLETED' ? ' mint' : o.status === 'CANCELLED' ? ' danger' : ''}`}>{orderStatus(o)}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table></div>
+        </section>
+      )}
+
+      {orders.length === 0 ? shopOrders.length === 0 && (
         <div className="empty-state">
           <Icon name="shopping_cart" />
           <p>{selling ? 'Chưa có ai đặt bộ kit của bạn.' : 'Bạn chưa đặt bộ kit nào.'}</p>

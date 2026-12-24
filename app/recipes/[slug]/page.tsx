@@ -40,6 +40,7 @@ import { duplicateReason, type Duplicate } from '@/lib/duplicates'
 import Flash from '@/components/Flash'
 import { loadMarketOpen } from '@/lib/market-open'
 import SelfKit, { type SelfKitRow } from '@/components/SelfKit'
+import { kitSellable } from '@/lib/kit-orders'
 import { KIT_SELECT, fmtBatch, kitIncludes, kitPrice, shipText, type Kit } from '@/lib/kits'
 import Icon from '@/components/Icon'
 import RecipeTabs from '@/components/recipes/RecipeTabs'
@@ -243,6 +244,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
     : { data: [] }
   const kits = (kitData ?? []) as unknown as Kit[]
   const openKits = kits.filter((k) => k.status === 'open')
+  // OpenCosmetic đóng được bộ kit cho công thức này: mọi nguyên liệu đã có giá
+  const shopKit = kitEligible && !locked && market.kit_shop && await kitSellable(supabase, r.phases.flatMap((p) => p.items.map((i) => i.ingredient.id)))
   // Bộ kit tự gom (mọi công thức đều có): nguyên liệu cần mua cho một mẻ chuẩn và nơi mua rẻ nhất
   const commStats = (commData ?? []) as PriceStat[]
   const cheapest = cheapestByIngredient(commStats)
@@ -1218,6 +1221,17 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           {r.estimated_shelf_life_months != null && <div><dt>Hạn dùng</dt><dd className="mono">{r.estimated_shelf_life_months} tháng</dd></div>}
         </dl>
       </header>
+
+      {shopKit && (
+        <div className="card buy-banner no-print">
+          <Icon name="inventory_2" />
+          <div>
+            <strong>Mua bộ kit nguyên liệu cho công thức này</strong>
+            <div className="small muted">Chọn mẻ 100 g, 250 g, 500 g hoặc cỡ khác, kèm dụng cụ nếu cần</div>
+          </div>
+          <Link className="btn pill small-btn" href={`/recipes/${r.slug}/bo-kit`}>Xem giá bộ kit</Link>
+        </div>
+      )}
 
       {openKits.length > 0 && (
         <div className="card buy-banner no-print">

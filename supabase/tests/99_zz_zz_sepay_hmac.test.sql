@@ -50,6 +50,6 @@ select set_config('request.jwt.claims', '', false);
 select tests.eq((select status from public.premium_orders where id = :'oid'), 'paid', 'đơn chuyển sang đã trả');
 select tests.eq((select premium_until from public.profiles where id = '00000000-0000-0000-0000-0000000000c2'), greatest(:'before'::timestamptz, now()) + interval '1 month', 'cộng đúng một tháng, một lần') where :'before'::timestamptz > now();
 select tests.eq((select count(*) from public.bank_transactions where provider_id = '9901'), 1::bigint, 'giao dịch ghi đúng một lần');
-select tests.eq((select array_agg(tablename::text order by 1) from pg_publication_tables where pubname = 'supabase_realtime'), '{custom_requests,premium_orders}'::text[], 'Realtime phát hai bảng đơn');
+select tests.eq((select array_agg(tablename::text order by tablename) from pg_publication_tables where pubname = 'supabase_realtime'), '{custom_requests,kit_orders,premium_orders}'::text[], 'Realtime phát ba bảng đơn');
 \o
 \echo 'TẤT CẢ KIỂM THỬ (WEBHOOK SEPAY KÝ HMAC) ĐẠT'

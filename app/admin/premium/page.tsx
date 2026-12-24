@@ -17,7 +17,7 @@ type Plan = { id: string; name_vi: string; months: number; price_vnd: number; ac
 type Member = { id: string; display_name: string; premium_until: string }
 type BankTx = {
   id: number; gateway: string | null; transaction_at: string | null; amount_vnd: number; content: string | null
-  payment_code: string | null; result: string; note: string | null; premium_order_id: string | null; custom_request_id: string | null
+  payment_code: string | null; result: string; note: string | null; premium_order_id: string | null; custom_request_id: string | null; kit_order_id: string | null
 }
 const TX_RESULT: Record<string, string> = { applied: 'Đã tự xác nhận', partial: 'Chưa đủ tiền', review: 'Cần xem' }
 
@@ -44,7 +44,7 @@ export default async function AdminPremium() {
     supabase.from('premium_plans').select('id, name_vi, months, price_vnd, active').order('position'),
     supabase.rpc('premium_members'),
     supabase.from('bank_transactions')
-      .select('id, gateway, transaction_at, amount_vnd, content, payment_code, result, note, premium_order_id, custom_request_id')
+      .select('id, gateway, transaction_at, amount_vnd, content, payment_code, result, note, premium_order_id, custom_request_id, kit_order_id')
       .order('created_at', { ascending: false }).limit(30),
   ])
   const emailKey = emailOutboxKey()
@@ -120,7 +120,7 @@ export default async function AdminPremium() {
                 <td>{t.gateway ?? '–'}</td>
                 <td className="num">{formatVnd(t.amount_vnd)}</td>
                 <td>{t.content}</td>
-                <td>{t.custom_request_id ? <a href={`/exclusive/${t.custom_request_id}`}>{t.payment_code}</a> : t.payment_code ?? '–'}</td>
+                <td>{t.custom_request_id ? <a href={`/exclusive/${t.custom_request_id}`}>{t.payment_code}</a> : t.kit_order_id ? <a href={`/my/orders/${t.kit_order_id}`}>{t.payment_code}</a> : t.payment_code ?? '–'}</td>
                 <td><span className={`chip${t.result === 'applied' ? ' mint' : t.result === 'review' ? ' danger' : ''}`}>{TX_RESULT[t.result] ?? t.result}</span>{t.note && <div className="muted">{t.note}</div>}</td>
               </tr>
             ))}
