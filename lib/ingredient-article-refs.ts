@@ -52,3 +52,10 @@ export const REF_SOURCES = {
   citrusFruitSafety: ['Safety Assessment of Citrus Fruit-Derived Ingredients as Used in Cosmetics', 'https://pure.psu.edu/en/publications/safety-assessment-of-citrus-fruit-derived-ingredients-as-used-in-/'],
   citrusFlowerSafety: ['Safety Assessment of Citrus Flower- and Leaf-Derived Ingredients as Used in Cosmetics', 'https://pure.psu.edu/en/publications/safety-assessment-of-citrus-flower-and-leaf-derived-ingredients-a/'],
 } as const satisfies Record<string, readonly [title: string, url: string]>
+
+/** Ba bài đo mà chỉ số bít tắc (ingredient_skin_traits.comedogenic) dựa vào */
+export const COMEDO_SOURCES: [name: string, href: string][] = [
+  ['Fulton 1989', 'https://library.scconline.org/v040n06/13'],
+  ['Fulton 1984', 'https://pubmed.ncbi.nlm.nih.gov/6229554/'],
+  ['Morris và Kwan 1983', 'https://library.scconline.org/v034n05/1'],
+]
