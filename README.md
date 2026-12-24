@@ -118,6 +118,16 @@ Trong **Authentication → URL Configuration**:
 
 Dịch vụ email có sẵn của Supabase chỉ dùng để thử nghiệm: giới hạn rất ít email mỗi giờ và có thể chỉ gửi tới thành viên trong tổ chức Supabase của bạn.
 Trước khi mời người dùng thật, hãy cấu hình SMTP riêng trong **Authentication → Emails → SMTP Settings** (ví dụ Resend, Brevo, Amazon SES).
+Bản chính thức dùng Resend với tên miền `mail.opencometic.com`; mẫu email tiếng Việt nằm ở `supabase/email-templates/` (dán vào **Authentication → Emails → Templates**).
+
+### Email thông báo đơn (Resend)
+
+Web gửi email khi gói được kích hoạt và khi yêu cầu độc quyền được báo giá, nhận tiền, gửi hàng, hoàn tất (`lib/email.ts`, bảng `email_outbox`).
+
+1. Áp migration `20270114000000_email_outbox.sql`.
+2. Tạo khoá Resend với quyền **Sending access** cho tên miền `mail.opencometic.com`, lưu vào Vercel với tên `RESEND_API_KEY`.
+3. Tạo một chuỗi ngẫu nhiên từ 32 ký tự. Lưu vào Vercel với tên `EMAIL_OUTBOX_KEY`, rồi chạy `select public.set_email_outbox_key('<chuỗi đó>');` trong SQL Editor.
+4. Triển khai lại. Thiếu một trong hai biến thì web chạy bình thường nhưng không gửi email.
 
 ### Đăng nhập bằng Google (Gmail) và Facebook (tuỳ chọn)
 

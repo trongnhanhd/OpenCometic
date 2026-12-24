@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function Privacy() {
   return (
-    <DocLayout title="Chính sách quyền riêng tư" eyebrow="Pháp lý" icon="verified" updated="15/12/2026" toc={[{ id: 'du-lieu-chung-toi-luu', label: 'Dữ liệu chúng tôi lưu' }, { id: 'cach-su-dung', label: 'Cách sử dụng' }, { id: 'noi-dung-cong-khai', label: 'Nội dung công khai' }, { id: 'xoa-du-lieu', label: 'Xoá dữ liệu' }]}>
+    <DocLayout title="Chính sách quyền riêng tư" eyebrow="Pháp lý" icon="verified" updated="24/12/2026" toc={[{ id: 'du-lieu-chung-toi-luu', label: 'Dữ liệu chúng tôi lưu' }, { id: 'cach-su-dung', label: 'Cách sử dụng' }, { id: 'noi-dung-cong-khai', label: 'Nội dung công khai' }, { id: 'xoa-du-lieu', label: 'Xoá dữ liệu' }]}>
         <h2 id="du-lieu-chung-toi-luu">Dữ liệu chúng tôi lưu</h2>
         <ul>
           <li>Email bạn dùng để đăng nhập (qua liên kết email, Google hoặc Facebook).</li>
@@ -30,7 +30,7 @@ export default function Privacy() {
         <h2 id="cach-su-dung">Cách sử dụng</h2>
         <ul>
           <li>Để đăng nhập và hiển thị tên của bạn bên cạnh nội dung bạn đóng góp.</li>
-          <li>Email không bao giờ hiển thị công khai, không bán và không chia sẻ cho bên thứ ba.</li>
+          <li>Email không bao giờ hiển thị công khai và không bán. Chúng tôi chỉ chuyển email của bạn cho Resend, dịch vụ gửi thư, để gửi liên kết đăng nhập và thông báo về đơn của bạn.</li>
           <li>Hồ sơ da chỉ bạn và ban quản trị (người thiết kế công thức) xem được, chỉ dùng để thiết kế công thức cho bạn.</li>
           <li>Dữ liệu được lưu trên Supabase và trang web chạy trên Vercel.</li>
         </ul>

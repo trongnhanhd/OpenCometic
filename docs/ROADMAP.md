@@ -37,8 +37,8 @@ Cỡ công việc: **S** (vài giờ), **M** (một đến vài ngày), **L** (m
 | ✅ | Độ phù hợp với hồ sơ da trên trang công thức (điểm theo hồ sơ, xung đột ưu tiên / dị ứng / mang thai) và ghi nhận hợp – bình thường – không hợp của người dùng, tổng hợp ẩn danh theo loại da | M | Migration `20261212020000_profile_recipe_fit.sql`, mục `#hop-da` |
 | ✅ | Ba gói độc quyền: Công thức (nghiên cứu, kèm ghi chú thiết kế) / Công thức + nguyên liệu (tự làm, kèm dụng cụ tuỳ chọn) / Sản phẩm (làm sẵn) | M | Migration `20261211060000`, `20261211070000` |
 | ⬜ | Cổng thanh toán tự động (PayOS/VNPay/MoMo) và hoá đơn | M | Thay bước admin xác nhận tay |
-| ⬜ | Thông báo email khi yêu cầu được báo giá, nhận tiền, giao công thức | S | Cần SMTP riêng |
-| 🔜 | SMTP riêng cho email đăng nhập (Resend/Brevo) | S | Email mặc định của Supabase không đủ cho người dùng thật |
+| ✅ | Thông báo email khi yêu cầu được báo giá, nhận tiền, giao công thức; khi gói được kích hoạt | S | Resend, `lib/email.ts`, migration `20270114000000_email_outbox.sql` |
+| ✅ | SMTP riêng cho email đăng nhập (Resend) | S | Email mặc định của Supabase không đủ cho người dùng thật |
 | ✅ | Kiểm thử tự động cho cơ sở dữ liệu (chặn xuất bản, tự duyệt, RLS, `validate_recipe`) | M | `scripts/test-db.sh`, hơn 110 kiểm thử |
 | ✅ | Sửa lỗi sau review 11/12: giới hạn cộng dồn, hệ bảo quản phổ rộng, chặn ghi tắt qua API, kiểm tra lại khi xuất bản, đề xuất cảnh báo của thành viên, cấm tự duyệt/tự xuất bản, open redirect | M | Migration `20261211020000_review_fixes.sql` |
 | ✅ | GitHub Actions: kiểm tra kiểu, build, kiểm thử SQL, `build_seed.py` cho mỗi PR | S | `.github/workflows/ci.yml` |

@@ -2,6 +2,8 @@
 
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
+import { after } from 'next/server'
+import { sendPendingEmails } from '@/lib/email'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
 
@@ -36,6 +38,7 @@ export async function updateRequest(form: FormData) {
     p_price: action === 'quote' && price > 0 ? price : null,
     p_note: str(form, 'note') || null,
   })
+  if (!error) after(sendPendingEmails)
   await done(error, MESSAGES[action] ?? 'Đã cập nhật.', id)
 }
 
