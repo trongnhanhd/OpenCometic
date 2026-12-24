@@ -2171,7 +2171,7 @@ a.flow-step:hover { border-color: var(--accent); }
 .skin-quiz fieldset { border: 0; padding: 0; margin: 0 0 1.1rem; min-width: 0; }
 .skin-quiz legend { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin-bottom: 0.45rem; font-weight: 700; }
 .skin-quiz legend .small { font-weight: 400; }
-.skin-quiz fieldset > p { margin: 0 0 0.5rem; }
+.skin-quiz fieldset > p { margin: 0 0 0.5rem; } .skin-quiz .check-chips ~ p { margin: 0.6rem 0 0; }
 .quiz-no { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent); color: var(--card); font-size: 0.85rem; }
 .quiz-types { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
 .quiz-types .tile-body { align-content: start; }
