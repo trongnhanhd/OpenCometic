@@ -7,6 +7,7 @@
  */
 import { readFileSync, readdirSync } from 'node:fs'
 import { decodeLabel, pavaDesc, splitLabel, type DecodeInput } from '../lib/decode.ts'
+import { parseFormula } from '../lib/analyze.ts'
 import { checkClaims, claimBlocks, type ClaimRule } from '../lib/claims.ts'
 
 let failed = 0
@@ -20,7 +21,7 @@ const ok = (cond: boolean, msg: string) => {
 
 // ---------------------------------------------------------------------------
 console.log('Giải mã 8 công thức mẫu')
-type Ing = { id: string; inci_name: string; functions: string[]; typical_use_pct: { min: number; max: number } | null }
+type Ing = { id: string; inci_name: string; functions: string[]; typical_use_pct: { min: number; max: number } | null; is_one_percent_marker?: boolean }
 type Rec = { slug: string; phases: { items: { ingredient_id: string; percentage: number }[] }[] }
 const ings = new Map((JSON.parse(readFileSync('data/json/ingredients.json', 'utf8')) as Ing[]).map((i) => [i.id, i]))
 const recipes = JSON.parse(readFileSync('data/json/recipes.json', 'utf8')) as Rec[]
@@ -37,17 +38,18 @@ for (const r of recipes) {
     max: ing.typical_use_pct?.max ?? null,
     solvent: ing.functions.includes('solvent') && !ing.typical_use_pct,
     phAdjuster: ing.functions.includes('ph_adjuster'),
+    marker: ing.is_one_percent_marker,
   }))
   const res = decodeLabel(input)
-  const sum = res.rows.reduce((a, b) => a + b.est, 0)
+  const sum = res.rows.reduce((a, b) => a + (b.est ?? 0), 0)
   ok(Math.abs(sum - 100) < 0.6, `${r.slug}: tổng ước lượng ${sum.toFixed(2)}%`)
   let monotone = true
-  for (let i = 1; i < res.oneLine; i++) if (res.rows[i].est > res.rows[i - 1].est + 0.011) monotone = false
+  for (let i = 1; i < res.oneLine; i++) if ((res.rows[i].est ?? 0) > (res.rows[i - 1].est ?? 0) + 0.011) monotone = false
   ok(monotone, `${r.slug}: ước lượng giảm dần trước vạch 1%`)
   res.rows.forEach((row, i) => {
     total++
     const real = items[i].pct
-    absErr += Math.abs(real - row.est)
+    absErr += Math.abs(real - (row.est ?? 0))
     if (real >= row.lo - 0.01 && real <= row.hi + 0.01) inside++
     else console.log(`    ngoài khoảng: ${row.name} thật ${real}%, khoảng ${row.lo}–${row.hi}%`)
   })
@@ -62,13 +64,27 @@ ok(JSON.stringify(pavaDesc([5, 7, 3, 4, 1])) === JSON.stringify([6, 6, 3.5, 3.5,
 const anhydrous = decodeLabel([
   { name: 'Oil A', min: null, max: null }, { name: 'Wax', min: 2, max: 30 }, { name: 'Oil B', min: null, max: null }, { name: 'Tocopherol', min: 0.1, max: 1 },
 ])
-ok(Math.abs(anhydrous.rows.reduce((a, b) => a + b.est, 0) - 100) < 0.6, 'nhãn khan có dòng chưa biết: tổng 100%')
-ok(anhydrous.oneLine === 3 && anhydrous.rows[3].hi <= 1, 'vạch 1% đặt trước Tocopherol')
+ok(Math.abs(anhydrous.rows.reduce((a, b) => a + (b.est ?? 0), 0) - 100) < 0.6, 'nhãn khan có dòng chưa biết: tổng 100%')
+ok(anhydrous.oneLine === 3 && anhydrous.basis === 'typical' && anhydrous.rows[3].hi <= 1, 'vạch 1% đặt trước Tocopherol')
+
+// Chất đánh dấu được ưu tiên hơn liều thường dùng; chất màu ghi sau vạch thì không ước lượng
+const marked = decodeLabel([
+  { name: 'Aqua', min: null, max: null, solvent: true }, { name: 'Tocopherol', min: 0.1, max: 1 }, { name: 'Panthenol', min: 0.5, max: 5 },
+  { name: 'Xanthan Gum', min: 0.1, max: 1.5, marker: true }, { name: 'CI 77891', min: 0.1, max: 25, colorant: true }, { name: 'Betaine', min: 0.5, max: 5 },
+])
+ok(marked.oneLine === 3 && marked.basis === 'marker' && marked.rows[3].hi <= 1, 'vạch 1% đặt ở chất đánh dấu')
+ok(marked.rows[4].est === null && marked.rows[5].name === 'Betaine' && marked.rows[5].index === 5 && marked.rows[5].hi <= 1, 'bỏ qua chất màu, các dòng khác giữ đúng vị trí')
+ok(Math.abs(marked.rows.reduce((a, b) => a + (b.est ?? 0), 0) - 100) < 0.6, 'tổng vẫn 100% khi bỏ qua chất màu')
 
 // ---------------------------------------------------------------------------
 console.log('Tách nhãn INCI')
 {
   const parts = splitLabel('Aqua, Glycerin, 1,2-Hexanediol, Parfum (Fragrance, Linalool), Tocopherol.')
+  const odd = decodeLabel([{ name: 'Aqua', solvent: true }, { name: 'Allantoin', min: 0.1, max: 0.5, marker: true }, { name: 'Glycerin', min: 2, max: 5 }])
+  ok(odd.rows[2].hi <= 1 && odd.rows[2].est! <= 1 && odd.rows[2].conflict, 'chất thường dùng trên 1% mà ghi sau vạch thì vẫn không quá 1%')
+  const last = parseFormula('Aqua, Glycerin, Polysorbate 20')
+  ok(last.length === 3 && last[2].name === 'Polysorbate 20' && last.every((l) => l.pct === null), 'số ở cuối tên chất không bị đọc thành tỷ lệ')
+  ok(parseFormula('Glycerin, 5')[0].pct === 5 && parseFormula('Glycerin 5')[0].pct === 5, 'vẫn đọc được tỷ lệ ghi sau tên')
   ok(parts.length === 5 && parts[2] === '1,2-Hexanediol' && parts[4] === 'Tocopherol', `tách đúng: ${parts.join(' | ')}`)
 }
 

@@ -2382,12 +2382,32 @@ a.flow-step:hover { border-color: var(--accent); }
 .decode-bar { position: relative; height: 10px; border-radius: 4px; background: var(--surface); margin: 0.25rem 0 0.15rem; }
 .decode-range { position: absolute; top: 2px; height: 6px; border-radius: 4px; background: var(--accent-container); opacity: 0.55; }
 .decode-est { position: absolute; top: -1px; width: 4px; height: 12px; margin-left: -2px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 0 2px var(--card); }
-tr.decode-below td { background: var(--surface-low); }
+tr.decode-below, tr.decode-below td { background: var(--surface-low); }
 tr.decode-oneline td { font-size: 0.8rem; font-weight: 600; color: var(--muted); border-top: 2px dashed var(--line); background: var(--card); }
+@media (max-width: 640px) {
+  .data-table .decode-table tbody tr { grid-template-columns: 1.4rem minmax(0, 1fr) auto; gap: 0.2rem 0.6rem; padding: 0.7rem 1rem; align-items: baseline; }
+  .data-table .decode-table tbody td { width: auto; padding: 0; text-align: left; grid-column: 2; }
+  .data-table .decode-table tbody td:first-child { grid-area: 1 / 1; }
+  .data-table .decode-table tbody td:nth-child(2) { grid-row: 1; }
+  .data-table .decode-table tbody td:nth-child(3) { grid-row: 2; }
+  .data-table .decode-table tbody td:nth-child(4) { grid-row: 3; grid-column: 2 / -1; min-width: 0; }
+  .data-table .decode-table tbody td:nth-child(5) { grid-area: 1 / 3; text-align: right; }
+  .data-table .decode-table tbody td:nth-child(6) { grid-area: 2 / 3; text-align: right; }
+  .data-table .decode-table tbody tr.decode-oneline { display: block; border-top: 2px dashed var(--line); }
+  .data-table .decode-table tbody tr.decode-oneline td { display: block; border: 0; }
+}
 .decode-actions { margin: 0.75rem 0 1rem; align-items: center; gap: 0.75rem; }
 .claim-quote { margin: 0.25rem 0 0.5rem; font-style: italic; }
 .claim-hits { margin-top: -0.25rem; }
 .decode-recent { margin-top: 1.5rem; }
+.sim-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0.75rem; margin: 0 0 1.25rem; }
+.sim-card { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.9rem 1rem; }
+.sim-card p { margin: 0; }
+.sim-top { display: flex; gap: 0.6rem; align-items: flex-start; }
+.sim-top > .icon { flex: none; color: var(--accent); }
+.sim-top h3 { margin: 0; font-size: 1rem; line-height: 1.35; }
+.sim-bar { height: 6px; border-radius: 3px; background: var(--surface); overflow: hidden; }
+.sim-bar > span { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
 .legal-cta { margin: 0.75rem 0 1rem; }
 .plain-list { list-style: none; padding: 0; margin: 0.25rem 0; display: grid; gap: 0.3rem; }
 

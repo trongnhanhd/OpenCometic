@@ -19,6 +19,8 @@ export type AnalyzeIngredient = {
   allergens: string[]
   /** Tên gọi khác: tên Mỹ, tên cũ, tên Việt, mã CI */
   synonyms?: string[]
+  /** Hầu như luôn dùng không quá 1%: dấu mốc 1% trên nhãn */
+  is_one_percent_marker?: boolean
 }
 
 export type AnalyzeLimit = {
@@ -116,7 +118,9 @@ export function parseFormula(text: string): ParsedLine[] {
     // Dòng tiêu đề CSV
     if (/^(inci|tên|name)[^0-9]*[;,\t|]\s*(%|pct|percent|tỉ lệ|tỷ lệ)/i.test(line)) continue
     const m = line.match(/^(.*?)[\s;:\t|,=]+([0-9]{1,3}(?:[.,][0-9]+)?)\s*%?\s*$/)
-    if (m && m[1].trim()) {
+    // "Aqua, Glycerin, Polysorbate 20": số ở cuối là tên chất cuối cùng, không phải tỷ lệ của cả dòng
+    const nameEndsInNumber = /[^\s;:|,=]\s+[0-9.,]+$/.test(line) && !/[;\t|=]/.test(line) && splitLabel(line).length > 1
+    if (m && m[1].trim() && !nameEndsInNumber) {
       const pct = Number(m[2].replace(',', '.'))
       out.push({ raw: rawLine, name: cleanName(m[1]), pct: Number.isFinite(pct) && pct <= 100 ? pct : null })
     } else if (line.includes(',') && !/[0-9]%/.test(line)) {

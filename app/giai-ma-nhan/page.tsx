@@ -19,6 +19,8 @@ import { loadBuyLinks } from '@/lib/buy-links-load'
 import type { BuyMap } from '@/lib/buy-links'
 import SuggestedProcess from '@/components/SuggestedProcess'
 import LabelCharts from '@/components/analyze/LabelCharts'
+import SimilarRecipes from '@/components/analyze/SimilarRecipes'
+import { keyIngredients, type SimilarRecipe } from '@/lib/similar-recipes'
 import { labelInput, libraryCoverage, type LabelLine } from '@/lib/label-optimize'
 import { loadApproved } from '@/lib/approved-ingredients'
 import type { Catalog } from '@/lib/optimize-plan'
@@ -136,6 +138,14 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
       typical_min: i.typical_use_min == null ? null : Number(i.typical_use_min),
       typical_max: i.typical_use_max == null ? null : Number(i.typical_use_max),
     }]))
+  }
+
+  // Lỗi ở đây thì chỉ ẩn khung công thức tương tự, phần phân tích vẫn hiện
+  let similar: SimilarRecipe[] = []
+  if (view?.keyIds.length) {
+    const { data, error: e } = await supabase.rpc('match_similar_recipes', { p_ingredient_ids: view.keyIds, p_product_type: productType })
+    if (e) console.error(e)
+    similar = ((data ?? []) as SimilarRecipe[]).filter((r) => r.slug !== fromRecipe?.slug)
   }
 
   const buyable = (view?.library ?? []).filter((i) => buyLinks[i.id]).map((i) => ({ ...i, links: buyLinks[i.id] }))
@@ -274,6 +284,8 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
             </>
           )}
 
+          {similar.length > 0 && <SimilarRecipes recipes={similar} names={view.nameById} />}
+
           {buyable.length > 0 && (
             <>
               <div className="section-head" id="mua-nguyen-lieu"><h2>Mua nguyên liệu có trên nhãn</h2><span className="count-pill">{buyable.length} chất</span></div>
@@ -375,7 +387,7 @@ async function buildView(
       if (it) {
         const min = num(it.ing.typical_use_min)
         const max = num(it.ing.typical_use_max)
-        return { name: l.name, min, max, solvent: it.ing.functions.includes('solvent') && max === null, phAdjuster: it.ing.functions.includes('ph_adjuster') }
+        return { name: l.name, min, max, solvent: it.ing.functions.includes('solvent') && max === null, phAdjuster: it.ing.functions.includes('ph_adjuster'), marker: it.ing.is_one_percent_marker, colorant: it.ing.functions.includes('colorant') }
       }
       const c = catByLine.get(l)
       if (c)
@@ -385,6 +397,7 @@ async function buildView(
           max: c.usage?.max ?? null,
           solvent: c.entry.inci_key === 'aqua',
           phAdjuster: !c.usage && c.entry.functions.includes('buffering'),
+          colorant: c.entry.functions.includes('cosmetic-colorant'),
         }
       return { name: l.name, min: null, max: null }
     })
@@ -456,6 +469,8 @@ async function buildView(
     meta,
     /** chất có trong thư viện, mỗi chất một lần */
     library: [...new Map(lines.flatMap((l) => itemByLine.get(l)?.ing ?? []).map((i) => [i.id, { id: i.id, name: i.name_vi }])).values()],
+    keyIds: keyIngredients(lines.flatMap((l) => itemByLine.get(l)?.ing ?? [])),
+    nameById: Object.fromEntries(lines.flatMap((l) => itemByLine.get(l)?.ing ?? []).map((i) => [i.id, i.name_vi])),
     claims,
     labRows: labParts.length,
     banned: result.hazards.some((h) => h.level === 'fail'),
@@ -488,7 +503,7 @@ function DecodeTable({ decode, meta, from, to }: { decode: DecodeResult; meta: M
             const i = from + j
             const m = meta[i]
             return (
-            <FragmentRow key={i} showLine={i === decode.oneLine && i > 0}>
+            <FragmentRow key={i} line={i === decode.oneLine && i > 0 ? (decode.basis === 'marker' ? r.name : '') : null}>
               <tr className={r.belowOne ? 'decode-below' : undefined}>
                 <td className="num muted">{i + 1}</td>
                 <td>
@@ -501,6 +516,9 @@ function DecodeTable({ decode, meta, from, to }: { decode: DecodeResult; meta: M
                   {r.conflict && <div className="verdict warn">Thứ tự trên nhãn lệch liều thường dùng</div>}
                 </td>
                 <td>{m.role || <span className="muted">–</span>}</td>
+                {r.est === null ? (
+                  <td className="muted" colSpan={3}>Chất màu được ghi cuối nhãn bất kể tỷ lệ, nên không ước lượng được</td>
+                ) : (<>
                 <td className="decode-bar-col">
                   <div className="decode-bar" role="img" aria-label={`Từ ${fmtPct(r.lo)} đến ${fmtPct(r.hi)}, ước lượng ${fmtPct(r.est)}`}>
                     <span className="decode-range" style={{ left: x(r.lo), width: `calc(${x(r.hi)} - ${x(r.lo)} + 2px)` }} />
@@ -510,6 +528,7 @@ function DecodeTable({ decode, meta, from, to }: { decode: DecodeResult; meta: M
                 </td>
                 <td className="num"><strong>≈ {fmtPct(r.est)}</strong></td>
                 <td><span className={`verdict ${r.confidence === 'high' ? 'pass' : r.confidence === 'medium' ? 'info' : 'warn'}`}>{CONFIDENCE_VI[r.confidence]}</span></td>
+                </>)}
               </tr>
             </FragmentRow>
             )
@@ -520,12 +539,17 @@ function DecodeTable({ decode, meta, from, to }: { decode: DecodeResult; meta: M
   )
 }
 
-function FragmentRow({ showLine, children }: { showLine: boolean; children: React.ReactNode }) {
+/** line: tên chất đánh dấu ở vạch 1%, chuỗi rỗng khi vạch suy từ liều thường dùng, null khi vạch không ở dòng này */
+function FragmentRow({ line, children }: { line: string | null; children: React.ReactNode }) {
   return (
     <>
-      {showLine && (
+      {line !== null && (
         <tr className="decode-oneline">
-          <td colSpan={6}>Vạch 1%: các chất bên dưới thường không quá 1% và có thể ghi theo thứ tự bất kỳ</td>
+          <td colSpan={6}>
+            {line
+              ? `Vạch 1%: ${line} hầu như luôn dùng không quá 1%, nên các chất ghi sau nó cũng không quá 1% và có thể theo thứ tự bất kỳ`
+              : 'Vạch 1% (suy từ liều thường dùng): các chất bên dưới thường không quá 1% và có thể ghi theo thứ tự bất kỳ'}
+          </td>
         </tr>
       )}
       {children}

@@ -64,7 +64,7 @@ Hoặc `python -m opencosmetic.inci_analyzer "Aqua (Water), Glycerin, ..."`. Bá
 - Danh mục hết hạn thì đọc lại ở luồng nền, người dùng không phải chờ.
 - Tên khớp gần đúng không bao giờ cho cảnh báo đỏ. Hai tên lệch con số (PEG-40, PEG-60) hoặc đuôi hoá học (sulfate, sulfite) không được coi là giống nhau.
 - Thêm tên gọi khác hoặc chất đánh dấu: sửa `ingredients.synonyms`, `ingredients.is_one_percent_marker` trong CSDL, và `data/catalog/ingredient_synonyms.csv` cho bộ dữ liệu mở.
-- Trang web chưa dùng module này. Trang chạy bản TypeScript, đã nhận thêm các tên trong `synonyms`.
+- Trang web không chạy module này mà dùng bản TypeScript trong `lib/`: cùng `synonyms`, cùng vạch 1% và cùng `match_similar_recipes` (`tests/test_parity.py` so hai bản). Khớp gần đúng và báo cáo dị ứng gom sẵn chỉ có ở bản Python.
 
 ## Quét công thức cộng đồng
 
