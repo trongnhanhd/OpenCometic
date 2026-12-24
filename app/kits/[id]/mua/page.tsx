@@ -10,7 +10,7 @@ import { loadTrust } from '@/lib/trust'
 import { KIT_SELECT, PAY_METHOD, fmtBatch, kitIncludes, kitPrice, shipText, type Kit } from '@/lib/kits'
 import KitQuote from '@/components/KitQuote'
 import ShopOffers from '@/components/ShopOffers'
-import { loadOffers } from '@/lib/shops'
+import { kitOffers, loadOffers } from '@/lib/shops'
 import { placeOrder, quoteKit } from '../../actions'
 
 export const dynamic = 'force-dynamic'
@@ -45,7 +45,6 @@ export default async function KitCheckoutPage({ params, searchParams }: { params
   const defPay = last?.payment && k.pay_methods.includes(last.payment) ? last.payment : k.pay_methods[0]
   const open = k.status === 'open'
   const [offers, quote] = open ? await Promise.all([loadOffers(supabase, k.seller_id), quoteKit(k.id, qty, '')]) : [[], null]
-  const kitOffers = offers.filter((o) => o.channel === 'kits')
 
   return (
     <div className="layout-side">
@@ -63,7 +62,7 @@ export default async function KitCheckoutPage({ params, searchParams }: { params
           <p className="notice">Bộ kit này đang {k.status === 'sold_out' ? 'tạm hết hàng' : 'không nhận đặt'}. <Link href={`/recipes/${k.recipe.slug}#bo-kit`}>Xem bộ kit khác</Link></p>
         ) : (
           <>
-          <ShopOffers offers={kitOffers} />
+          <ShopOffers offers={kitOffers(offers, k.id)} />
           <form action={placeOrder} className="card stack checkout">
             <input type="hidden" name="kit_id" value={k.id} />
             <h2 className="h3-size m-0"><Icon name="local_shipping" /> Giao tới</h2>

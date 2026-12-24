@@ -7,18 +7,20 @@ import { formatVnd, isFuture } from '@/lib/labels'
 import { discountText, vnDate } from '@/lib/promotions'
 import { CHANNEL, SHOP_COMMISSION_SELECT, offerTerms, shopCommissionState, type ShopCommission } from '@/lib/shops'
 import { getViewer } from '@/lib/supabase/server'
-import { createPromo, payCommissions, saveProgram, setAffiliateStatus, togglePromo, voidCommission } from './actions'
+import { createPromo, editPromo, payCommissions, saveProgram, setAffiliateStatus, togglePromo, voidCommission } from './actions'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Cửa hàng của tôi', robots: { index: false } }
 
 type Promo = {
   id: number; channel: 'kits' | 'store'; supplier_id: number | null; title_vi: string; code: string | null; percent: number | null; amount_vnd: number | null
-  max_discount_vnd: number | null; min_order_vnd: number; starts_at: string; ends_at: string | null; max_uses: number | null; listed: boolean; active: boolean; hidden_reason: string | null
+  max_discount_vnd: number | null; min_order_vnd: number; starts_at: string; ends_at: string | null; max_uses: number | null; per_member: number | null; kit_id: number | null; listed: boolean; active: boolean; hidden_reason: string | null
 }
 type Affiliate = { id: number; member_id: string; payout_info: string; status: string; clicks: number; created_at: string; member: { display_name: string } | null }
 type Order = { promo_id: number | null; affiliate_id: number | null; quantity: number; unit_price_vnd: number | null; discount_vnd: number; status: string }
 
+/** Ngày theo giờ Việt Nam, dạng YYYY-MM-DD cho ô chọn ngày */
+const vnDay = (iso: string) => new Date(iso).toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' })
 const promoState = (p: Promo) =>
   p.hidden_reason ? { text: 'Bị ẩn', chip: ' danger' } : !p.active ? { text: 'Đã tắt', chip: '' } : p.ends_at && !isFuture(p.ends_at) ? { text: 'Hết hạn', chip: '' }
     : isFuture(p.starts_at) ? { text: `Từ ${vnDate(p.starts_at)}`, chip: '' } : { text: 'Đang chạy', chip: ' mint' }
@@ -26,21 +28,23 @@ const promoState = (p: Promo) =>
 export default async function MyShopPage() {
   const { supabase, user, isStaff } = await getViewer()
   if (!user) redirect('/login?next=/my/cua-hang')
-  const [{ data: untilRow }, { data: shopRows }, { count: kitCount }, { data: promoRows }, { data: program }, { data: affRows }, { data: comRows }, { data: dueRows }, { data: orderRows }, { count: onSale }] = await Promise.all([
+  const [{ data: untilRow }, { data: shopRows }, { data: kitRows }, { data: promoRows }, { data: program }, { data: affRows }, { data: comRows }, { data: dueRows }, { data: orderRows }, { count: onSale }] = await Promise.all([
     supabase.rpc('my_business_until'),
     supabase.from('suppliers').select('id, name').eq('owner_id', user.id).order('id'),
-    supabase.from('recipe_kits').select('id', { count: 'exact', head: true }).eq('seller_id', user.id).eq('status', 'open'),
+    supabase.from('recipe_kits').select('id, title, status').eq('seller_id', user.id).order('id', { ascending: false }).limit(200),
     supabase.from('shop_promos').select('*').eq('owner_id', user.id).order('created_at', { ascending: false }).limit(100),
     supabase.from('shop_programs').select('enabled, commission_pct, hold_days, terms').eq('owner_id', user.id).maybeSingle(),
     supabase.from('shop_affiliates').select('id, member_id, payout_info, status, clicks, created_at, member:profiles!shop_affiliates_member_id_fkey(display_name)').eq('owner_id', user.id).order('created_at', { ascending: false }).limit(500),
     supabase.from('shop_commissions').select(SHOP_COMMISSION_SELECT).eq('owner_id', user.id).order('created_at', { ascending: false }).limit(100),
     supabase.from('shop_commissions').select('member_id, amount_vnd').eq('owner_id', user.id).eq('status', 'pending').lte('available_at', new Date().toISOString()).limit(1000),
-    supabase.from('kit_requests').select('promo_id, affiliate_id, quantity, unit_price_vnd, discount_vnd, status, kit:recipe_kits!inner(seller_id)').eq('kit.seller_id', user.id).not('status', 'in', '(declined,withdrawn)').limit(1000),
+    supabase.from('kit_requests').select('promo_id, affiliate_id, quantity, unit_price_vnd, discount_vnd, status, kit:recipe_kits!inner(seller_id)').eq('kit.seller_id', user.id).not('status', 'in', '(declined,withdrawn,returned)').limit(1000),
     supabase.from('premium_plans').select('id', { count: 'exact', head: true }).eq('tier', 'business').eq('active', true),
   ])
   const until = untilRow as string | null
   const on = isStaff || isFuture(until)
   const shops = (shopRows ?? []) as { id: number; name: string }[]
+  const kits = (kitRows ?? []) as { id: number; title: string; status: string }[]
+  const kitTitle = new Map(kits.map((k) => [k.id, k.title]))
   const promos = (promoRows ?? []) as Promo[]
   const affiliates = (affRows ?? []) as unknown as Affiliate[]
   const commissions = (comRows ?? []) as ShopCommission[]
@@ -70,6 +74,8 @@ export default async function MyShopPage() {
     )
   }
 
+  const renew = onSale ? <Link href="/nang-cap#business">Gia hạn</Link> : 'Gói này đang tạm ngừng bán, chưa gia hạn được.'
+
   return (
     <>
       <header className="page-head">
@@ -77,11 +83,11 @@ export default async function MyShopPage() {
         <p className="lead">Khuyến mãi của cửa hàng và hoa hồng cho người tiếp thị.</p>
       </header>
       <Flash />
-      {!on && <p className="notice">Gói Business đã hết hạn nên khuyến mãi và liên kết tiếp thị đang ngừng. Hoa hồng tới hạn vẫn cần trả. <Link href="/nang-cap#business">Gia hạn</Link></p>}
-      {on && until && !isStaff && <p className="small muted">Gói Business còn hạn đến {vnDate(until)}. <Link href="/nang-cap#business">Gia hạn</Link></p>}
+      {!on && <p className="notice">Gói Business đã hết hạn nên khuyến mãi và liên kết tiếp thị đang ngừng. Hoa hồng tới hạn vẫn cần trả. {renew}</p>}
+      {on && until && !isStaff && <p className="small muted">Gói Business còn hạn đến {vnDate(until)}. {renew}</p>}
 
       <dl className="hero-stats mb-l">
-        <div><dt>Bộ kit đang bán</dt><dd>{kitCount ?? 0}</dd></div>
+        <div><dt>Bộ kit đang bán</dt><dd>{kits.filter((k) => k.status === 'open').length}</dd></div>
         <div><dt>Đơn có khuyến mãi</dt><dd>{orders.filter((o) => o.promo_id).length}</dd></div>
         <div><dt>Đơn từ tiếp thị</dt><dd>{orders.filter((o) => o.affiliate_id).length}</dd></div>
         <div><dt>Hoa hồng cần trả</dt><dd>{formatVnd(dueTotal)}</dd></div>
@@ -128,7 +134,7 @@ export default async function MyShopPage() {
                   <tr key={p.id}>
                     <td><strong>{p.title_vi}</strong><div className="row-sub">{p.code ? `Mã ${p.code}` : 'Tự áp dụng'}{!p.listed && ', không công khai'}</div></td>
                     <td>{discountText(p)}<div className="row-sub">{offerTerms(p)}</div></td>
-                    <td className="small">{p.channel === 'kits' ? 'Bộ kit' : shopName.get(p.supplier_id ?? 0) ?? 'Cửa hàng đã thôi liên kết'}</td>
+                    <td className="small">{p.kit_id ? <Link href={`/kits/${p.kit_id}`}>{kitTitle.get(p.kit_id) ?? 'Một bộ kit'}</Link> : p.channel === 'kits' ? 'Mọi bộ kit' : shopName.get(p.supplier_id ?? 0) ?? 'Cửa hàng đã thôi liên kết'}</td>
                     <td className="num">{p.channel === 'kits' ? <>{uses.get(p.id) ?? 0}{p.max_uses ? ` / ${p.max_uses}` : ''}</> : '–'}</td>
                     <td><span className={`chip${st.chip}`}>{st.text}</span>{p.hidden_reason && <div className="row-sub">{p.hidden_reason}</div>}</td>
                     <td>{!p.hidden_reason && (
@@ -136,6 +142,18 @@ export default async function MyShopPage() {
                         <input type="hidden" name="id" value={p.id} /><input type="hidden" name="on" value={p.active ? '0' : '1'} />
                         <button className="btn secondary pill small-btn" type="submit">{p.active ? 'Tắt' : 'Bật'}</button>
                       </form>
+                    )}{!p.hidden_reason && on && (
+                      <details><summary className="small">Sửa</summary>
+                        <form action={editPromo} className="stack">
+                          <input type="hidden" name="id" value={p.id} />
+                          <label className="field"><span>Tên</span><input name="title_vi" required minLength={3} maxLength={120} defaultValue={p.title_vi} /></label>
+                          <label className="field"><span>Đến hết ngày</span><input name="ends_on" type="date" defaultValue={p.ends_at ? vnDay(p.ends_at) : ''} /></label>
+                          <label className="field"><span>Đơn từ (đ)</span><input name="min_order_vnd" inputMode="numeric" defaultValue={p.min_order_vnd || ''} placeholder="0" /></label>
+                          <label className="field"><span>Tổng số lượt</span><input name="max_uses" type="number" min={1} defaultValue={p.max_uses ?? ''} placeholder="Không giới hạn" /></label>
+                          <label className="field"><span>Lượt mỗi người</span><input name="per_member" type="number" min={1} max={100} defaultValue={p.per_member ?? ''} placeholder="Không giới hạn" /></label>
+                          <button className="btn pill small-btn" type="submit">Lưu</button>
+                        </form>
+                      </details>
                     )}</td>
                   </tr>
                 )
@@ -151,7 +169,7 @@ export default async function MyShopPage() {
             <h2>Tạo khuyến mãi</h2>
             <div className="field-grid">
               <label className="field"><span>Tên chương trình</span><input name="title_vi" required minLength={3} maxLength={120} placeholder="Mừng khai trương" /></label>
-              <label className="field"><span>Áp dụng cho</span><select name="channel" defaultValue="kits"><option value="kits">{CHANNEL.kits}</option>{shops.map((s) => <option key={s.id} value={s.id}>{CHANNEL.store}: {s.name}</option>)}</select></label>
+              <label className="field"><span>Áp dụng cho</span><select name="channel" defaultValue="kits"><option value="kits">Mọi bộ kit của tôi</option>{kits.filter((k) => k.status !== 'hidden').map((k) => <option key={k.id} value={`kit-${k.id}`}>Bộ kit: {k.title}</option>)}{shops.map((s) => <option key={s.id} value={s.id}>{CHANNEL.store}: {s.name}</option>)}</select></label>
               <label className="field"><span>Mã</span><input name="code" maxLength={24} autoComplete="off" placeholder="Để trống: tự áp dụng" /></label>
               <label className="field"><span>Giảm theo</span><select name="kind" defaultValue="percent"><option value="percent">Phần trăm</option><option value="amount">Số tiền (đ)</option></select></label>
               <label className="field"><span>Mức giảm</span><input name="value" required inputMode="numeric" placeholder="10" /></label>

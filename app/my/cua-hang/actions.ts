@@ -30,6 +30,9 @@ export async function createPromo(form: FormData) {
   const percent = str(form, 'kind') === 'percent'
   const value = int(form, 'value')
   const where = str(form, 'channel')
+  // "kits" là mọi bộ kit, "kit-12" là một bộ kit, số là một cửa hàng
+  const kit = where.startsWith('kit-') ? Number(where.slice(4)) : null
+  const supplier = kit || where === 'kits' ? null : Number(where)
   const from = str(form, 'starts_on')
   const to = str(form, 'ends_on')
   if (rawCode && !code) await fail('Mã gồm 4 đến 20 chữ không dấu hoặc số.', here)
@@ -37,8 +40,9 @@ export async function createPromo(form: FormData) {
   if ((from && !DAY.test(from)) || (to && !DAY.test(to)) || (from && to && to < from)) await fail('Ngày kết thúc phải sau ngày bắt đầu.', here)
   const supabase = await createClient()
   const { error } = await supabase.from('shop_promos').insert({
-    channel: where === 'kits' ? 'kits' : 'store',
-    supplier_id: where === 'kits' ? null : Number(where),
+    channel: supplier ? 'store' : 'kits',
+    supplier_id: supplier,
+    kit_id: kit,
     title_vi: str(form, 'title_vi').slice(0, 120),
     code: code || null,
     percent: percent ? value : null,
@@ -63,8 +67,23 @@ export async function togglePromo(form: FormData) {
   await done(error, on ? 'Đã bật lại khuyến mãi.' : 'Đã tắt khuyến mãi. Đơn đã đặt giữ giá.', '#khuyen-mai')
 }
 
+/** Sửa phần không làm đổi mức giảm khách đã thấy: tên, hạn, số lượt, đơn tối thiểu */
+export async function editPromo(form: FormData) {
+  const to = str(form, 'ends_on')
+  if (to && !DAY.test(to)) await fail('Ngày kết thúc không hợp lệ.', '#khuyen-mai')
+  const supabase = await createClient()
+  const { error } = await supabase.from('shop_promos').update({
+    title_vi: str(form, 'title_vi').slice(0, 120),
+    ends_at: to ? `${to}T23:59:59+07:00` : null,
+    min_order_vnd: int(form, 'min_order_vnd') ?? 0,
+    max_uses: int(form, 'max_uses'),
+    per_member: int(form, 'per_member'),
+  }).eq('id', Number(str(form, 'id')))
+  await done(error?.code === '23514' ? { message: 'Hãy kiểm tra lại tên, ngày và các con số.' } : error, 'Đã lưu khuyến mãi. Đơn đã đặt giữ giá.', '#khuyen-mai')
+}
+
 export async function saveProgram(form: FormData) {
-  const here = '#tiep-thi'
+  const here = '#chuong-trinh'
   const pct = int(form, 'commission_pct')
   const hold = int(form, 'hold_days')
   if (pct == null || !Number.isInteger(pct) || pct < 1 || pct > 50) await fail('Hoa hồng từ 1 đến 50%.', here)

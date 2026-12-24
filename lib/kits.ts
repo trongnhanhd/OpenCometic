@@ -28,10 +28,12 @@ export const KIT_SELECT =
 
 export const KIT_STATUS: Record<string, string> = { open: 'Đang bán', sold_out: 'Tạm hết hàng', paused: 'Tạm dừng', hidden: 'Bị ẩn' }
 export const KIT_REQUEST_STATUS: Record<string, string> = {
-  pending: 'Chờ xác nhận', accepted: 'Đã xác nhận', shipped: 'Đang giao', received: 'Đã nhận hàng', declined: 'Người bán từ chối', withdrawn: 'Đã huỷ',
+  pending: 'Chờ xác nhận', accepted: 'Đã xác nhận', shipped: 'Đang giao', received: 'Đã nhận hàng', declined: 'Người bán từ chối', withdrawn: 'Đã huỷ', returned: 'Hoàn hàng',
 }
 /** Các bước của một đơn, để vẽ thanh tiến trình */
 export const ORDER_STEPS = ['pending', 'accepted', 'shipped', 'received'] as const
+/** Sau chừng này ngày kể từ lúc gửi, người bán tự đánh dấu giao xong được (khớp kit_requests_guard) */
+export const SELLER_CLOSE_DAYS = 7
 export const PAY_METHOD: Record<string, string> = { cod: 'Trả tiền khi nhận hàng (COD)', transfer: 'Chuyển khoản' }
 export const PAY_SHORT: Record<string, string> = { cod: 'COD', transfer: 'Chuyển khoản' }
 

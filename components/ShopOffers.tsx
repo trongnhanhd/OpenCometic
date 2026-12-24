@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import Icon from '@/components/Icon'
 import { CHANNEL, offerText, type Offer } from '@/lib/shops'
 
@@ -9,7 +10,7 @@ export default function ShopOffers({ offers, showChannel }: { offers: Offer[]; s
       {offers.map((o) => (
         <li key={o.id}>
           <Icon name="sell" />
-          <span className="promo-text"><strong>{o.title_vi}</strong><span className="small">{offerText(o)}{showChannel && `. ${CHANNEL[o.channel]}`}</span></span>
+          <span className="promo-text"><strong>{o.title_vi}</strong><span className="small">{offerText(o)}{showChannel && (o.kit_id ? <>. <Link href={`/kits/${o.kit_id}`}>Cho một bộ kit</Link></> : `. ${CHANNEL[o.channel]}`)}</span></span>
           {o.code ? <span className="chip">Mã {o.code}</span> : <span className="chip">Tự áp dụng</span>}
         </li>
       ))}

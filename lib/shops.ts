@@ -4,7 +4,7 @@ import { discountText, vnDate } from './promotions'
 /** Khuyến mãi đang chạy của một cửa hàng (hàm shop_offers) */
 export type Offer = {
   id: number; owner_id: string; shop: string; supplier_id: number | null; channel: 'kits' | 'store'; title_vi: string; code: string | null
-  percent: number | null; amount_vnd: number | null; max_discount_vnd: number | null; min_order_vnd: number; ends_at: string | null
+  percent: number | null; amount_vnd: number | null; max_discount_vnd: number | null; min_order_vnd: number; ends_at: string | null; kit_id: number | null
 }
 
 export const CHANNEL: Record<string, string> = { kits: 'Đơn bộ kit trên OpenCosmetic', store: 'Mua ở cửa hàng' }
@@ -19,6 +19,9 @@ export async function loadOffers(supabase: { rpc: (fn: 'shop_offers', args: { p_
   const { data } = await supabase.rpc('shop_offers', { p_owner: owner })
   return (data ?? []) as Offer[]
 }
+
+/** Khuyến mãi dùng được cho một bộ kit */
+export const kitOffers = (offers: Offer[], kitId: number) => offers.filter((o) => o.channel === 'kits' && (o.kit_id == null || o.kit_id === kitId))
 
 /** Cookie nhớ người tiếp thị đã đưa khách tới một cửa hàng, giữ 30 ngày */
 export const affiliateCookie = (owner: string) => `tl_${owner}`
