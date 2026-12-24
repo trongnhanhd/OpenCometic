@@ -6,6 +6,8 @@ import { PREMIUM_LICENSE_NAME, formatVnd } from '@/lib/labels'
 import { PAYMENT, autoConfirm, paymentConfigured, transferMemo, vietQrUrl } from '@/lib/payment'
 import PaymentWatcher from '@/components/PaymentWatcher'
 import { cancelPremiumOrder, subscribePremium } from './actions'
+import PromoBanner from '@/components/PromoBanner'
+import { cleanCode } from '@/lib/promotions'
 import PlanTable from '@/components/PlanTable'
 import { PLAN_HIGHLIGHTS } from '@/lib/features'
 
@@ -17,18 +19,26 @@ export const metadata = {
 }
 
 type Plan = { id: string; name_vi: string; months: number; price_vnd: number }
-type Order = { id: string; plan_id: string; months: number; price_vnd: number; payment_code: string; status: string; created_at: string; paid_at: string | null }
+type Order = { id: string; plan_id: string; months: number; price_vnd: number; payment_code: string; status: string; created_at: string; paid_at: string | null; discount_vnd?: number; discount_label?: string | null }
+type Quote = { plan_id: string; price_vnd: number; discount_vnd: number; label: string | null; error: string | null }
 const ORDER_STATUS: Record<string, string> = { pending: 'Chờ thanh toán', paid: 'Đã kích hoạt', cancelled: 'Đã huỷ' }
 
-export default async function UpgradePage() {
+export default async function UpgradePage({ searchParams }: { searchParams: Promise<{ ma?: string }> }) {
+  const raw = (await searchParams).ma
+  const code = cleanCode(typeof raw === 'string' ? raw : '')
   const { supabase, user, isStaff, isPremium, premiumUntil } = await getViewer()
-  const [{ data: plans }, { data: orders }] = await Promise.all([
+  const [{ data: plans }, { data: orders }, { data: quoteRows }] = await Promise.all([
     supabase.from('premium_plans').select('id, name_vi, months, price_vnd').eq('active', true).order('position'),
     user
-      ? supabase.from('premium_orders').select('id, plan_id, months, price_vnd, payment_code, status, created_at, paid_at')
+      ? supabase.from('premium_orders').select('*')
           .eq('member_id', user.id).order('created_at', { ascending: false }).limit(10)
       : Promise.resolve({ data: [] }),
+    user ? supabase.rpc('quote_premium', { p_code: code || null }) : Promise.resolve({ data: [] }),
   ])
+  const quotes = new Map(((quoteRows ?? []) as Quote[]).map((q) => [q.plan_id, q]))
+  const applied = [...quotes.values()].some((q) => !q.error)
+  const here = `/nang-cap${code ? `?ma=${code}` : ''}#goi`
+  const loginHref = `/login?next=${encodeURIComponent(here)}`
   const planList = (plans ?? []) as Plan[]
   const orderList = (orders ?? []) as Order[]
   const planName = new Map(planList.map((p) => [p.id, p.name_vi]))
@@ -64,6 +74,8 @@ export default async function UpgradePage() {
           </div>
         </div>
       )}
+
+      <PromoBanner always />
 
       <section id="cac-goi" className="plan-duo" aria-label="Hai gói">
         <div className="card plan-card">
@@ -107,24 +119,43 @@ export default async function UpgradePage() {
 
       <section id="goi" className="premium-section">
         <div className="section-head"><h2>{active ? 'Gia hạn gói Pro' : 'Chọn thời hạn gói Pro'}</h2></div>
+        <form className="promo-form" method="get" action="/nang-cap#goi">
+          <label className="field"><span>Mã giảm giá hoặc mã giới thiệu</span>
+            <input name="ma" defaultValue={code} maxLength={24} autoComplete="off" autoCapitalize="characters" placeholder="Nhập mã nếu có" />
+          </label>
+          <button className="btn secondary pill" type="submit">Áp dụng</button>
+          {code && <Link className="small" href="/nang-cap#goi">Bỏ mã</Link>}
+        </form>
+        {raw && !code && <p className="error" role="alert">Mã gồm 4 đến 20 chữ không dấu hoặc số.</p>}
+        {code && !user && <p className="notice small">Mã {code} sẽ được kiểm tra sau khi bạn <Link href={loginHref}>đăng nhập</Link>.</p>}
+        {code && user && !applied && quotes.size > 0 && <p className="error" role="alert">{[...quotes.values()][0].error}.</p>}
         <div>
           <div className="price-grid">
-            {planList.map((p) => (
+            {planList.map((p) => {
+              const q = quotes.get(p.id)
+              const pay = q?.price_vnd ?? p.price_vnd
+              return (
               <div key={p.id} className={`price-card${bestPlan?.id === p.id && planList.length > 1 ? ' best' : ''}`}>
                 {bestPlan?.id === p.id && planList.length > 1 && <span className="price-flag">Tiết kiệm nhất</span>}
                 <strong className="price-name">{p.name_vi}</strong>
-                <div className="price-value">{formatVnd(p.price_vnd)}</div>
-                <p className="muted small">{p.months > 1 ? `≈ ${formatVnd(Math.round(p.price_vnd / p.months))} / tháng` : 'Gia hạn theo tháng'}</p>
+                <div className="price-value">{formatVnd(pay)}</div>
+                {q && q.discount_vnd > 0 && (
+                  <p className="price-off small"><s className="muted"><span className="sr-only">Giá gốc </span>{formatVnd(p.price_vnd)}</s> <span className="chip mint">{q.label}, giảm {formatVnd(q.discount_vnd)}</span></p>
+                )}
+                {applied && q?.error && <p className="small muted">{q.error}.</p>}
+                <p className="muted small">{p.months > 1 ? `≈ ${formatVnd(Math.round(pay / p.months))} / tháng` : 'Gia hạn theo tháng'}</p>
                 {user ? (
                   <form action={subscribePremium}>
                     <input type="hidden" name="plan_id" value={p.id} />
+                    {code && q && !q.error && <input type="hidden" name="code" value={code} />}
                     <button className={`btn pill${bestPlan?.id === p.id ? '' : ' secondary'}`} type="submit">{active ? 'Gia hạn' : 'Nâng cấp'}</button>
                   </form>
                 ) : (
-                  <Link className="btn pill secondary" href="/login?next=/nang-cap">Đăng nhập để nâng cấp</Link>
+                  <Link className="btn pill secondary" href={loginHref}>Đăng nhập để nâng cấp</Link>
                 )}
               </div>
-            ))}
+              )
+            })}
           </div>
         </div>
         <p className="small muted">
@@ -154,6 +185,7 @@ export default async function UpgradePage() {
               <div className="pay-main">
                 <span className="chip">Chờ thanh toán</span>
                 <h3>{planName.get(o.plan_id) ?? o.plan_id}: chuyển {formatVnd(o.price_vnd)}</h3>
+                {!!o.discount_vnd && <p className="small m-0">{o.discount_label}: đã giảm {formatVnd(o.discount_vnd)}</p>}
                 {paymentConfigured() ? (
                   <dl className="kv pay-kv">
                     <dt>Số tài khoản</dt><dd><strong>{PAYMENT.accountNo}</strong>{PAYMENT.accountName && <> ({PAYMENT.accountName})</>}</dd>
@@ -182,7 +214,7 @@ export default async function UpgradePage() {
                   <tr key={o.id}>
                     <td className="mono small">{new Date(o.created_at).toLocaleDateString('vi-VN')}</td>
                     <td>{planName.get(o.plan_id) ?? `${o.months} tháng`}</td>
-                    <td className="num">{formatVnd(o.price_vnd)}</td>
+                    <td className="num">{formatVnd(o.price_vnd)}{!!o.discount_vnd && <div className="small muted">giảm {formatVnd(o.discount_vnd)}</div>}</td>
                     <td><code>{o.payment_code}</code></td>
                     <td><span className={`chip${o.status === 'paid' ? ' mint' : ''}`}>{ORDER_STATUS[o.status] ?? o.status}</span></td>
                   </tr>
@@ -195,7 +227,8 @@ export default async function UpgradePage() {
 
       <div className="card tonal cta-strip">
         <Icon name="auto_awesome" />
-        <p>Xem danh sách công thức Pro, bộ tiêu chuẩn biên soạn, hoặc đặt công thức thiết kế riêng theo hồ sơ da.</p>
+        <p>Giới thiệu bạn bè dùng Pro để nhận hoa hồng, xem danh sách công thức Pro, bộ tiêu chuẩn biên soạn, hoặc đặt công thức thiết kế riêng theo hồ sơ da.</p>
+        <Link className="btn pill secondary" href="/my/gioi-thieu">Giới thiệu</Link>
         <Link className="btn pill secondary" href="/?tab=pro">Công thức Pro</Link>
         <Link className="btn pill secondary" href="/?tab=pro&dat=1#dat-thiet-ke">Đặt thiết kế</Link>
       </div>

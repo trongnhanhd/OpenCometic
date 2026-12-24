@@ -7,6 +7,7 @@ import { foldVi, plainPatterns } from '@/lib/search'
 import Icon, { type IconName } from '@/components/Icon'
 import ProTab from '@/components/recipes/ProTab'
 import RankStrip from '@/components/recipes/RankStrip'
+import PromoBanner from '@/components/PromoBanner'
 import HomeStart from '@/components/recipes/HomeStart'
 import JsonLd from '@/components/JsonLd'
 import { SITE_URL } from '@/lib/supabase/env'
@@ -71,6 +72,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
           {sp.category && <input type="hidden" name="category" value={sp.category} />}
         </form>
       )}
+      {browsing && <PromoBanner />}
       {tab.key === '' && browsing && <HomeStart />}
       <nav className="hub-tabs" aria-label="Phần của trang công thức">
         {TABS.map((t) => (

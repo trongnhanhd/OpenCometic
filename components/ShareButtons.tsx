@@ -5,7 +5,7 @@ import { useState, useSyncExternalStore } from 'react'
 const noop = () => () => {}
 
 /** Nút chia sẻ công thức: chia sẻ của hệ thống (điện thoại, gồm Zalo, Messenger…), sao chép liên kết, Facebook. */
-export default function ShareButtons({ url, title, text }: { url: string; title: string; text?: string }) {
+export default function ShareButtons({ url, title, text, label = 'Chia sẻ công thức' }: { url: string; title: string; text?: string; label?: string }) {
   // Chỉ biết trình duyệt có bảng chia sẻ hay không sau khi chạy ở máy người dùng
   const canShare = useSyncExternalStore(noop, () => typeof navigator.share === 'function', () => false)
   const [copied, setCopied] = useState<'' | 'ok' | 'fail'>('')
@@ -29,12 +29,12 @@ export default function ShareButtons({ url, title, text }: { url: string; title:
   }
 
   return (
-    <div className="share small" aria-label="Chia sẻ công thức">
+    <div className="share small" aria-label={label}>
       <span className="muted">Chia sẻ:</span>
       {canShare && <button type="button" className="btn secondary small-btn" onClick={share}>Chia sẻ…</button>}
       <button type="button" className="btn secondary small-btn" onClick={copy}>{copied === 'ok' ? 'Đã sao chép' : 'Sao chép liên kết'}</button>
       <a className="btn secondary small-btn" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer">Facebook</a>
-      {copied === 'fail' && <input readOnly value={url} onFocus={(e) => e.target.select()} autoFocus aria-label="Liên kết công thức" className="input-l" />}
+      {copied === 'fail' && <input readOnly value={url} onFocus={(e) => e.target.select()} autoFocus aria-label="Liên kết" className="input-l" />}
       {!canShare && <span className="muted">Gửi qua Zalo: sao chép liên kết rồi dán vào tin nhắn.</span>}
     </div>
   )
