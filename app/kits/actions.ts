@@ -5,7 +5,8 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
-import { affiliateCookie } from '@/lib/shops'
+import { affiliateCookie, visitorCookie } from '@/lib/affiliate'
+import { CHANNELS } from '@/lib/member-page'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
 const PROV = /^[a-z-]{2,40}$/
@@ -130,11 +131,15 @@ export async function placeOrder(form: FormData) {
   if (!['cod', 'transfer'].includes(payment)) await done(back, 'err', 'Hãy chọn cách thanh toán.')
   // Khách tới từ liên kết tiếp thị của chính cửa hàng này thì ghi nhận người giới thiệu; cơ sở dữ liệu kiểm tra lại mã
   const { data: kit } = await supabase.from('recipe_kits').select('seller_id').eq('id', id).maybeSingle()
-  const affiliate = kit ? (await cookies()).get(affiliateCookie(kit.seller_id))?.value.slice(0, 24) : undefined
+  const jar = await cookies()
+  const affiliate = kit ? jar.get(affiliateCookie(kit.seller_id))?.value.slice(0, 24) : undefined
+  // Khách tới từ trang @ten của người bán thì ghi kênh, để báo cáo cửa hàng biết đơn tới từ đâu
+  const visitor = kit ? jar.get(visitorCookie(kit.seller_id))?.value : undefined
+  const source = visitor ? (visitor in CHANNELS ? visitor : 'khac') : null
   const { data, error } = await supabase
     .from('kit_requests')
     .insert({ kit_id: id, quantity, recipient, phone, province, address, payment, message: str(form, 'message').slice(0, 500) || null,
-      promo_code: str(form, 'promo_code').slice(0, 24) || null, affiliate_code: affiliate ?? null })
+      promo_code: str(form, 'promo_code').slice(0, 24) || null, affiliate_code: affiliate ?? null, source })
     .select('id')
     .single()
   if (error) await done(back, 'err', error.code === '23505' ? 'Bạn đang có một đơn chờ xác nhận cho bộ kit này.' : error.message)

@@ -9,7 +9,7 @@ import ShopOffers from '@/components/ShopOffers'
 import { initials } from '@/lib/forum'
 import { fmtBatch, kitPrice } from '@/lib/kits'
 import { CATEGORY, label } from '@/lib/labels'
-import { HANDLE, LINK_KINDS, type LinkKind, type MemberPage } from '@/lib/member-page'
+import { CHANNELS, HANDLE, LINK_KINDS, type LinkKind, type MemberPage } from '@/lib/member-page'
 import { loadOffers } from '@/lib/shops'
 import { getViewer } from '@/lib/supabase/server'
 import { categoryIcon } from '@/lib/tile-icons'
@@ -73,7 +73,7 @@ export default async function MemberPublicPage({ params, searchParams }: Props) 
   const name = p.shop ?? p.display_name
   const promoting = p.promoting ?? []
   // Đi qua đây để khách chưa đăng nhập xem được bộ kit
-  const kitHref = (id: number) => `/s/${p.handle}/kit/${id}`
+  const kitHref = (id: number) => `/s/${p.handle}/kit/${id}${typeof k === 'string' && k in CHANNELS ? `?k=${k}` : ''}`
 
   return (
     <article>

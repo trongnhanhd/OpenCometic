@@ -24,7 +24,7 @@ export default function Privacy() {
           <li>Nếu bạn tạo trang riêng: tên địa chỉ, câu giới thiệu, link mạng xã hội và (nếu bạn bật) mã giới thiệu, cửa hàng bạn tiếp thị là thông tin công khai.
             Chúng tôi đếm số lượt mở theo ngày và theo kênh, không lưu ai đã mở.</li>
           <li>Nếu bạn làm tiếp thị cho cửa hàng: mã liên kết, số lượt mở, hoa hồng và thông tin nhận tiền bạn nhập. Cửa hàng đó thấy tên hiển thị và thông tin nhận tiền của bạn.
-            Khi bạn mở liên kết của một người tiếp thị, trình duyệt lưu mã của họ trong cookie 30 ngày để tính hoa hồng nếu bạn đặt mua; người tiếp thị chỉ thấy số đơn, không thấy ai đã mua. Mở bộ kit từ trang riêng @ten của người bán thì trình duyệt cũng lưu một cookie 30 ngày để bạn xem được bộ kit khi chưa đăng nhập.</li>
+            Khi bạn mở liên kết của một người tiếp thị, trình duyệt lưu mã của họ trong cookie 30 ngày để tính hoa hồng nếu bạn đặt mua; người tiếp thị chỉ thấy số đơn, không thấy ai đã mua. Mở bộ kit từ trang riêng @ten của người bán thì trình duyệt cũng lưu một cookie 30 ngày để bạn xem được bộ kit khi chưa đăng nhập và để người bán biết đơn tới từ kênh nào.</li>
         </ul>
         <h2 id="cach-su-dung">Cách sử dụng</h2>
         <ul>
