@@ -4,7 +4,7 @@ import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
 import { isFuture } from '@/lib/labels'
-import { changeEmail, deleteAccount, signOutOthers } from './actions'
+import { changeEmail, deleteAccount, setReminderEmails, signOutOthers } from './actions'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Tài khoản và bảo mật' }
@@ -19,7 +19,7 @@ export default async function AccountPage() {
   const { supabase, user, profile, premiumUntil, isAdmin } = await getViewer()
   if (!user) redirect('/login?next=/my/account')
 
-  const [{ data: myRecipes }, { data: openRequests }, { count: otherAdmins }, { count: owed }, { count: disputes }] = await Promise.all([
+  const [{ data: myRecipes }, { data: openRequests }, { count: otherAdmins }, { count: owed }, { count: disputes }, { count: muted }] = await Promise.all([
     supabase.from('recipes').select('status').eq('author_id', user.id),
     supabase.from('custom_requests').select('id').eq('member_id', user.id).in('status', ['paid', 'in_progress']),
     isAdmin
@@ -27,6 +27,7 @@ export default async function AccountPage() {
       : Promise.resolve({ count: 1 }),
     supabase.from('shop_commissions').select('id', { count: 'exact', head: true }).eq('owner_id', user.id).eq('status', 'pending').not('member_id', 'is', null),
     supabase.from('kit_disputes').select('id, order:kit_requests!inner(kit:recipe_kits!inner(seller_id))', { count: 'exact', head: true }).eq('order.kit.seller_id', user.id).eq('status', 'open'),
+    supabase.from('reminder_email_optouts').select('user_id', { count: 'exact', head: true }).eq('user_id', user.id),
   ])
   const recipes = (myRecipes ?? []) as { status: string }[]
   const kept = recipes.filter((r) => r.status === 'published' || r.status === 'archived').length
@@ -87,6 +88,17 @@ export default async function AccountPage() {
           {profile?.role && profile.role !== 'member' && <> Vai trò: <strong>{profile.role === 'admin' ? 'quản trị viên' : 'điều hành viên'}</strong>.</>}
         </p>
         <p className="small mb-0"><Link href="/nang-cap">{pro ? 'Gia hạn và xem lịch sử thanh toán' : 'Xem quyền lợi gói Pro và lịch sử thanh toán'}</Link></p>
+      </section>
+
+      <section className="card account-section" id="thu-nhac" aria-labelledby="h-thu-nhac">
+        <h2 id="h-thu-nhac"><Icon name="notifications" /> Thư nhắc hạn</h2>
+        <p className="small muted">
+          Dành cho cửa hàng và người tiếp thị: hoa hồng tới hạn, khoản chờ bạn xác nhận, khiếu nại chờ trả lời, gói Business sắp hết hạn. Nhiều nhất một thư mỗi ngày.
+        </p>
+        <form action={setReminderEmails} className="row-actions">
+          <span className={`chip${muted ? '' : ' mint'}`}>{muted ? 'Đang tắt' : 'Đang bật'}</span>
+          <button className="btn secondary pill" type="submit" name="on" value={muted ? '1' : '0'}>{muted ? 'Bật thư nhắc' : 'Tắt thư nhắc'}</button>
+        </form>
       </section>
 
       <section className="card account-section" id="phien" aria-labelledby="h-phien">

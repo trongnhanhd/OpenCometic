@@ -1,0 +1,56 @@
+name: Thư nhắc hạn
+
+# Gửi thư nhắc hoa hồng tới hạn, khoản chờ xác nhận, khiếu nại chờ trả lời, gói Business sắp hết hạn: mỗi ngày khoảng 8:15 giờ Việt Nam.
+# Cần trong Settings → Secrets and variables → Actions → Secrets:
+#   RESEND_API_KEY      khoá của https://resend.com, chỉ cấp quyền gửi thư
+#   EMAIL_FROM          người gửi, ví dụ: OpenCosmetic <nhac@opencometic.com>
+#   EMAIL_TEST_TO       (tuỳ chọn) địa chỉ nhận thư mẫu khi chạy tay chế độ "thu"
+#   SUPABASE_DB_URL_SG  đã có, dùng chung với sao lưu
+# Thiếu RESEND_API_KEY hoặc EMAIL_FROM thì tác vụ bỏ qua, không gửi gì. Xem docs/EMAIL.md.
+
+on:
+  schedule:
+    - cron: '15 1 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'dem: chỉ đếm; thu: gửi thư mẫu; gui: gửi thật'
+        type: choice
+        options: [dem, thu, gui]
+        default: dem
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reminders
+  cancel-in-progress: false
+
+jobs:
+  send:
+    name: Gửi thư nhắc
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL_SG }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+      EMAIL_TEST_TO: ${{ secrets.EMAIL_TEST_TO }}
+      MODE: ${{ inputs.mode || 'gui' }}
+    steps:
+      - name: Kiểm tra khoá bí mật
+        id: check
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then echo "::notice::Chưa cài SUPABASE_DB_URL_SG, bỏ qua."; echo "skip=true" >> "$GITHUB_OUTPUT"
+          elif [ "$MODE" != "dem" ] && { [ -z "$RESEND_API_KEY" ] || [ -z "$EMAIL_FROM" ]; }; then
+            echo "::notice::Chưa cài RESEND_API_KEY hoặc EMAIL_FROM, bỏ qua. Xem docs/EMAIL.md."; echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.skip != 'true'
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.skip != 'true'
+        with:
+          node-version: 22
+      - name: Gửi
+        if: steps.check.outputs.skip != 'true'
+        run: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/send-reminders.mts "$MODE"
