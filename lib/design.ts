@@ -28,7 +28,20 @@ export type Germ = 'bacteria' | 'fungi'
 const GERMS: Record<Germ, string> = { bacteria: 'vi khuẩn', fungi: 'nấm' }
 export const SKIN_KEYS = ['dry', 'oily', 'combination', 'normal', 'sensitive']
 
-export type LegalLimit = { id: string; j: string; t: 'all' | 'leave_on' | 'rinse_off'; max: number; factor: number; ref: string | null }
+export type LegalLimit = {
+  id: string; j: string; t: 'all' | 'leave_on' | 'rinse_off'; max: number; factor: number; ref: string | null
+  /** mức riêng cho sản phẩm dưỡng thể, sản phẩm môi lưu trên da; 0 là không được dùng */
+  body?: number; lip?: number
+  /** không dùng cho sản phẩm có thể hít vào phổi */
+  dry?: boolean
+}
+/** Dạng sản phẩm có mức riêng trong luật */
+export type ProductForm = { part: 'body' | 'lip' | null; airborne: boolean }
+/** Cùng quy tắc với hàm legal_rows trong CSDL */
+export const productForm = (category: string, kind: ProductKind, title: string): ProductForm => ({
+  part: kind !== 'leave_on' ? null : category === 'body_care' ? 'body' : category === 'lip_care' ? 'lip' : null,
+  airborne: /xịt|spray|mist|phấn|bột/i.test(title),
+})
 export type LegalArea = { code: string; name: string; jurisdictions: string[]; status: string }
 /** Dữ liệu tải từ /recipes/design-data */
 export type DesignData = {
@@ -43,7 +56,7 @@ export type DesignData = {
 export const OPEN_AREAS = ['VN', 'ASEAN', 'EU']
 
 export type ProductKind = 'leave_on' | 'rinse_off'
-export type LegalHit = { area: string; status: 'ok' | 'exceeds' | 'not_listed' | 'unverified' | 'no_limit'; /** % nguyên liệu tối đa được dùng */ max: number | null; ref: string | null }
+export type LegalHit = { area: string; status: 'ok' | 'exceeds' | 'condition' | 'not_listed' | 'unverified' | 'no_limit'; /** % nguyên liệu tối đa được dùng */ max: number | null; ref: string | null }
 
 export const indexLimits = (limits: LegalLimit[]) => {
   const m = new Map<string, LegalLimit[]>()
@@ -57,16 +70,19 @@ export const indexLimits = (limits: LegalLimit[]) => {
 
 const floor3 = (n: number) => Math.floor(n * 1000 + 1e-6) / 1000
 
-/** Cùng quy tắc với hàm legal_check trong CSDL (migration giới hạn pháp lý), tính ngay khi soạn. */
-export function checkLegal(ing: { id: string; functions: string[] }, pct: number, kind: ProductKind, areas: LegalArea[], limits: Map<string, LegalLimit[]>): LegalHit[] {
+/** Cùng quy tắc với hàm legal_rows trong CSDL (migration cổng pháp lý), tính ngay khi soạn. */
+export function checkLegal(ing: { id: string; functions: string[] }, pct: number, kind: ProductKind, areas: LegalArea[], limits: Map<string, LegalLimit[]>, form?: ProductForm): LegalHit[] {
   const mine = limits.get(ing.id) ?? []
   const preservative = ing.functions.includes('preservative')
   if (!mine.length && !preservative) return []
   return areas.map((a) => {
-    const lim = mine
-      .filter((l) => a.jurisdictions.includes(l.j) && (l.t === 'all' || l.t === kind))
-      .sort((x, y) => x.max / x.factor - y.max / y.factor)[0]
-    if (lim) return { area: a.name, status: pct * lim.factor > lim.max + 1e-9 ? 'exceeds' : 'ok', max: floor3(lim.max / lim.factor), ref: lim.ref }
+    const fits = mine.filter((l) => a.jurisdictions.includes(l.j) && (l.t === 'all' || l.t === kind))
+    const cap = (l: LegalLimit) => Math.min(l.max, (form?.part && l[form.part]) ?? l.max)
+    const lim = [...fits].sort((x, y) => cap(x) / x.factor - cap(y) / y.factor)[0]
+    if (lim) {
+      const status = pct * lim.factor > cap(lim) + 1e-9 ? 'exceeds' : form?.airborne && fits.some((l) => l.dry) ? 'condition' : 'ok'
+      return { area: a.name, status, max: floor3(cap(lim) / lim.factor), ref: lim.ref }
+    }
     const status = a.status === 'no_positive_list' ? 'no_limit' : a.status === 'verified' && preservative ? 'not_listed' : 'unverified'
     return { area: a.name, status, max: null, ref: null }
   })
@@ -74,8 +90,8 @@ export function checkLegal(ing: { id: string; functions: string[] }, pct: number
 /** Mức chặt nhất trong các khu vực đã chọn */
 export const legalMax = (hits: LegalHit[]) => hits.reduce<number | null>((m, h) => (h.max !== null && (m === null || h.max < m) ? h.max : m), null)
 export const legalState = (hits: LegalHit[]): 'none' | 'ok' | 'check' | 'fail' =>
-  hits.some((h) => h.status === 'exceeds' || h.status === 'not_listed') ? 'fail'
-    : hits.some((h) => h.status === 'unverified') ? 'check'
+  hits.some((h) => h.status === 'exceeds') ? 'fail'
+    : hits.some((h) => ['unverified', 'not_listed', 'condition'].includes(h.status)) ? 'check'
       : hits.some((h) => h.status === 'ok') ? 'ok' : 'none'
 
 const NUTS = ['tree_nut', 'peanut']
@@ -106,7 +122,7 @@ export function startPct(i: Pick<DesignIng, 'min' | 'max'>, cap: number | null, 
   return v
 }
 
-export type Brief = { skin: string[]; avoid: Avoid[]; kind: ProductKind; areas: LegalArea[] }
+export type Brief = { skin: string[]; avoid: Avoid[]; kind: ProductKind; areas: LegalArea[]; form?: ProductForm }
 export type Candidate = {
   ing: DesignIng
   pct: number
@@ -146,12 +162,12 @@ export function findCandidates(o: {
     .filter((g) => !o.ings.some((i) => o.used.has(i.id) && i.id !== o.replace?.ing.id && i.covers?.includes(g)))
   for (const ing of o.ings) {
     if (!ing.functions.includes(o.fn) || o.used.has(ing.id) || ing.max === 0 || breaksRule(ing, o.brief.avoid)) continue
-    const cap = legalMax(checkLegal(ing, 0, o.brief.kind, o.brief.areas, o.limits))
+    const cap = legalMax(checkLegal(ing, 0, o.brief.kind, o.brief.areas, o.limits, o.brief.form))
     const pct = startPct(ing, cap, o.replace?.pct)
     if (!(pct > 0)) continue
-    const hits = checkLegal(ing, pct, o.brief.kind, o.brief.areas, o.limits)
+    const hits = checkLegal(ing, pct, o.brief.kind, o.brief.areas, o.limits, o.brief.form)
     const legal = legalState(hits)
-    if (legal === 'fail') continue
+    if (legal === 'fail' || hits.some((h) => h.status === 'not_listed')) continue
     const price = o.prices.get(ing.id) ?? null
     const skin = skinFit(ing, o.brief.skin)
     const owned = o.owned.has(ing.id)

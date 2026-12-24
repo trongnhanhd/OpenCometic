@@ -79,7 +79,7 @@ def main(src, dst):
     rcols = ["id", "slug", "title_vi", "title_en", "description_vi", "category", "product_type", "contains_water", "difficulty",
              "default_batch_g", "ph_min", "ph_max", "estimated_shelf_life_months", "skin_types", "active_time_min", "cost_tier",
              "storage_vi", "license", "author_id", "author_name", "version", "status", "source_ids", "inci_label", "allergen_flags",
-             "is_vegan", "requires_heating", "preservative_system", "requires_allergen_labelling", "search_text", "created_at", "updated_at"]
+             "is_vegan", "requires_heating", "preservative_system", "requires_allergen_labelling", "search_text", "created_at", "updated_at", "target_regions"]
     rrows, phases, items, steps, equip, tags = [], [], [], [], [], []
     for r in d["recipes"]:
         if r["status"] == "published":
@@ -92,7 +92,9 @@ def main(src, dst):
                       q(r.get("cost_tier")), q(r.get("storage_vi")), q(r["license"]), "null", q(name_of(r.get("author_id"))),
                       q(r["version"]), q(r["status"]), arr(r.get("source_ids")), arr(r.get("inci_label")), arr(r.get("allergen_flags")),
                       q(r.get("is_vegan")), q(r.get("requires_heating")), arr(r.get("preservative_system")),
-                      q(r.get("requires_allergen_labelling")), q(r.get("search_text")), q(r.get("created_at")), q(r.get("updated_at"))])
+                      q(r.get("requires_allergen_labelling")), q(r.get("search_text")), q(r.get("created_at")), q(r.get("updated_at")),
+                      # Khu vực bắt buộc trước khi đăng; cả bộ mẫu đạt ba khu vực này (kiểm ở 10_moderation.test.sql)
+                      arr(r.get("target_regions") or ["VN", "ASEAN", "EU"])])
         for pos, p in enumerate(r["phases"], 1):
             t = p.get("temperature_c") or {}
             phases.append([q(r["id"]), q(p["code"]), q(p["name_vi"]), q(t.get("min")), q(t.get("max")), q(pos)])

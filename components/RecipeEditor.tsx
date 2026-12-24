@@ -7,7 +7,7 @@ import { COST, DIFFICULTY, SKIN, label } from '@/lib/labels'
 import { regionName } from '@/lib/legal'
 import { cheapestPerGram, kitCost, kitNeeds, planPurchase, shopKey, type KitPlan, type Offer } from '@/lib/costing'
 import {
-  AVOID, OPEN_AREAS, breaksRule, checkLegal, findCandidates, findSavings, indexLimits, legalMax, legalState, missingRoles, skinFit, startPct,
+  AVOID, OPEN_AREAS, breaksRule, checkLegal, findCandidates, findSavings, indexLimits, legalMax, legalState, missingRoles, productForm, skinFit, startPct,
   type Brief, type Candidate, type DesignData, type DesignIng, type ProductKind, type SortBy,
 } from '@/lib/design'
 import type { DesignPlan } from '@/lib/design-plan'
@@ -238,7 +238,8 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
     [data, s.target_regions, isPro],
   )
   const lockedAreas = isPro ? [] : s.target_regions.filter((c) => !OPEN_AREAS.includes(c))
-  const brief: Brief = { skin: s.skin_types, avoid: s.design.avoid, kind, areas }
+  const legalForm = productForm(s.category, kind, s.title_vi)
+  const brief: Brief = { skin: s.skin_types, avoid: s.design.avoid, kind, areas, form: legalForm }
   const ownedSet = useMemo(() => new Set(owned), [owned])
   const usedSet = new Set(allItems.map((i) => i.ingredient_id))
   // Cộng dồn khi một chất nằm ở nhiều dòng, như khi máy chủ kiểm
@@ -246,7 +247,7 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
   for (const i of allItems) sumOf.set(i.ingredient_id, (sumOf.get(i.ingredient_id) ?? 0) + (parseFloat(i.percentage) || 0))
   const legalOf = (id: string) => {
     const ing = library.get(id)
-    const hits = ing ? checkLegal(ing, sumOf.get(id) ?? 0, kind, areas, limits) : []
+    const hits = ing ? checkLegal(ing, sumOf.get(id) ?? 0, kind, areas, limits, legalForm) : []
     return { hits, state: legalState(hits), cap: legalMax(hits) }
   }
   const [target, setTarget] = useState<Target | null>(null)
@@ -292,7 +293,7 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
   function quickAdd(id: string) {
     const ing = library.get(id)
     if (!ing) return
-    const cap = legalMax(checkLegal(ing, 0, kind, areas, limits))
+    const cap = legalMax(checkLegal(ing, 0, kind, areas, limits, legalForm))
     addIngredient(ing, ing.max === 0 ? 0 : startPct(ing, cap))
   }
   const swap = (from: string, c: Candidate) =>
@@ -467,6 +468,7 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
         ]
       : []),
     { ok: failHazards === 0, text: failHazards ? `${failHazards} chất cấm hoặc vượt giới hạn` : 'Không có chất cấm', at: 'ed-formula' },
+    { ok: s.target_regions.length > 0, text: s.target_regions.length ? `Khu vực pháp lý: ${s.target_regions.map(regionName).join(', ')}` : 'Chưa chọn khu vực pháp lý, cần có để gửi duyệt', at: 'ed-law' },
     ...(areas.length && dosed.length
       ? [{ ok: !legalBad.length, text: legalBad.length ? `${legalBad.length} nguyên liệu chưa đạt quy định ${areas.map((a) => a.name).join(', ')}` : `Trong giới hạn của ${areas.map((a) => a.name).join(', ')}`, at: 'ed-formula' }]
       : []),
@@ -524,7 +526,7 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
     else form.current?.requestSubmit()
   }
   const skip = () => setSkipped((prev) => [...prev, task.text])
-  const stepOf = (at: string) => (at === 'ed-info' ? 0 : at === 'ed-formula' ? FORMULA_STEP : at === 'ed-use' ? 4 : 2)
+  const stepOf = (at: string) => (at === 'ed-info' || at === 'ed-law' ? 0 : at === 'ed-formula' ? FORMULA_STEP : at === 'ed-use' ? 4 : 2)
   // Chỉ liệt kê mục chưa đạt: bước cuối xem lại tất cả, các bước khác xem phần của chính bước đó
   const shown = checks.filter((c) => !c.ok && (step === STEPS.length - 1 || stepOf(c.at) === step))
 

@@ -49,6 +49,8 @@ Trong JSON, `phases`, `items` và `steps` được lồng trong recipe cho dễ 
 | basis | enum | `as_is` hoặc `as_acid` (tính theo dạng axit) |
 | acid_factor | number | Hệ số quy đổi muối → axit (vd. natri benzoat → axit benzoic = 0,847) |
 | conditions | string \| null | Điều kiện, cảnh báo bắt buộc |
+| max_pct_body, max_pct_lip | number \| null | Chỉ có trong CSDL: mức riêng cho sản phẩm dưỡng thể, sản phẩm môi lưu trên da; 0 là không được dùng |
+| no_inhalation | boolean | Chỉ có trong CSDL: không dùng cho sản phẩm có thể hít vào phổi |
 
 Ứng dụng phải **tự động chặn** công thức vượt `max_pct × 1/acid_factor`.
 

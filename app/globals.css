@@ -1136,6 +1136,8 @@ label.field select { font-weight: 400; background: var(--surface-lowest); }
 .bulk-ask { width: min(460px, calc(100vw - 2rem)); padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); color: var(--ink); }
 .bulk-ask::backdrop { background: rgb(0 0 0 / 0.4); } .bulk-ask form { display: grid; gap: 0.7rem; } .bulk-ask :is(h3, p, ul) { margin: 0; } .bulk-ask .chips button { cursor: pointer; font-family: inherit; }
 .bulk-impact { max-height: 9rem; overflow: auto; padding-left: 1.2rem; color: var(--danger); }
+.bulk-notes { margin: 0; padding-left: 1.1rem; max-height: 12rem; overflow: auto; }
+.legal-gate { margin: 0.6rem 0; } .legal-gate ul { margin: 0.3rem 0; padding-left: 1.1rem; } .legal-gate details { margin-top: 0.3rem; }
 .bulk-approve { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0; } .bulk-approve input { width: 18px; height: 18px; flex: none; margin: 0.1rem 0 0; }
 .bulk-foot { justify-content: flex-end; }
 .bulk-body .warn-text > summary { cursor: pointer; list-style: none; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; }
