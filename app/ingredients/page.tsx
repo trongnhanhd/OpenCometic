@@ -1,16 +1,22 @@
 import type { Metadata } from 'next'
+import Form from 'next/form'
 import Link from 'next/link'
+import NavPending from '@/components/NavPending'
+import TabStrip from '@/components/TabStrip'
 import { Pager } from '@/components/NavIcon'
 import { getViewer } from '@/lib/supabase/server'
 import { loadLibraryStats, readLibrary } from '@/lib/library-load'
 import { loadMarketOpen } from '@/lib/market-open'
-import Icon, { type IconName } from '@/components/Icon'
+import LoginLink from '@/components/auth/LoginLink'
+import Icon from '@/components/Icon'
 import AutoSubmitSelect from '@/components/AutoSubmitSelect'
+import PantryButton from '@/components/ingredients/PantryButton'
+import { TrayButton, TrayDock, TrayLink, TrayProvider } from '@/components/ingredients/Tray'
 import { cheapestByIngredient, per100g } from '@/lib/suppliers'
-import { ING_FUNCTION, ING_PHASE, avg, doseRange, fnLabel, isBanned } from '@/lib/ingredients'
-import { togglePantryItem } from '@/app/my/pantry/actions'
+import { DEFAULT_SORT, GROUPS, SORTS, countRows, groupOf, groupOfFn, parseSort, sortRows, viewRows } from '@/lib/ingredient-library'
+import { ING_FUNCTION, ING_PHASE, avg, doseRange, fnLabel, isBanned, type LibraryIngredient } from '@/lib/ingredients'
 import Flash from '@/components/Flash'
-import { TRAY_MAX, draftFromTray, labParam, parseTray, toggleTray, trayString } from '@/lib/tray'
+import { TRAY_MAX, parseTray, type TrayIngredient } from '@/lib/tray'
 import { functionIcon } from '@/lib/tile-icons'
 
 export const dynamic = 'force-dynamic'
@@ -25,258 +31,221 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   if (sp.tray) return { ...META, robots: { index: false, follow: false } }
   // Kết quả tìm kiếm trong trang không cần lên Google; cách sắp xếp chỉ là một góc nhìn của cùng danh sách
   if (sp.q) return { ...META, robots: { index: false } }
-  const fn = sp.fn && sp.fn in ING_FUNCTION ? sp.fn : null
+  const fn = sp.fn && Object.hasOwn(ING_FUNCTION, sp.fn) ? sp.fn : null
+  const group = fn || sp.ban === '1' ? null : groupOf(sp.grp)
   const page = Math.max(1, Math.floor(Number(sp.page)) || 1)
   const u = new URLSearchParams()
   if (fn) u.set('fn', fn)
+  if (group) u.set('grp', group.id)
   if (sp.ban === '1') u.set('ban', '1')
   if (page > 1) u.set('page', String(page))
-  const name = sp.ban === '1' ? 'Chất bị cấm hoặc không nên dùng trong mỹ phẩm' : fn ? `Nguyên liệu mỹ phẩm: ${fnLabel(fn).toLowerCase()}` : 'Thư viện nguyên liệu mỹ phẩm'
+  const name = sp.ban === '1' ? 'Chất bị cấm hoặc không nên dùng trong mỹ phẩm' : fn ? `Nguyên liệu mỹ phẩm: ${fnLabel(fn).toLowerCase()}` : group ? `Nguyên liệu mỹ phẩm: ${group.name.toLowerCase()}` : 'Thư viện nguyên liệu mỹ phẩm'
   return {
     ...META,
     title: page > 1 ? `${name}, trang ${page}` : name,
-    description: fn ? `Danh sách nguyên liệu mỹ phẩm có chức năng ${fnLabel(fn).toLowerCase()}: tên INCI, liều thường dùng, pha thêm vào, cảnh báo và giới hạn pháp lý.` : META.description,
+    description: group ? `Danh sách nguyên liệu mỹ phẩm nhóm ${group.name.toLowerCase()} (${group.fns.map(fnLabel).join(', ').toLowerCase()}): tên INCI, liều thường dùng, pha thêm vào và cảnh báo.` : fn ? `Danh sách nguyên liệu mỹ phẩm có chức năng ${fnLabel(fn).toLowerCase()}: tên INCI, liều thường dùng, pha thêm vào, cảnh báo và giới hạn pháp lý.` : META.description,
     alternates: { canonical: `/ingredients${u.size ? `?${u}` : ''}` },
   }
 }
 
-type SP = { q?: string; fn?: string; sold?: string; sort?: string; mine?: string; ban?: string; page?: string; tray?: string | string[] }
-const SORTS: Record<string, string> = { name: 'Tên A–Z', price: 'Giá thấp trước', rating: 'Đánh giá cao trước', sellers: 'Nhiều nơi bán' }
+type SP = { q?: string; grp?: string; fn?: string; sold?: string; sort?: string; mine?: string; ban?: string; page?: string; tray?: string | string[] }
 const PER_PAGE = 40
-// Năm nhóm lớn để duyệt thư viện thay vì cuộn hàng nghìn dòng
-const GROUPS: { name: string; icon: IconName; fns: string[] }[] = [
-  { name: 'Nền và kết cấu', icon: 'water_drop', fns: ['emollient', 'butter', 'wax', 'humectant', 'thickener', 'solvent'] },
-  { name: 'Nhũ hoá và làm sạch', icon: 'science', fns: ['emulsifier', 'co_emulsifier', 'surfactant'] },
-  { name: 'Hoạt chất và dưỡng', icon: 'auto_awesome', fns: ['active', 'antioxidant', 'exfoliant', 'conditioning', 'botanical_extract'] },
-  { name: 'Bảo quản và ổn định', icon: 'verified', fns: ['preservative', 'preservative_booster', 'ph_adjuster'] },
-  { name: 'Hương và màu', icon: 'spa', fns: ['fragrance', 'colorant'] },
-]
 const PHASE_SHORT: Record<string, string> = { water: 'Nước', oil: 'Dầu', cool_down: 'Nguội', solid: 'Rắn' }
+const nf = (n: number) => n.toLocaleString('vi-VN')
+/** Chỉ gửi xuống trình duyệt phần khay cần để dựng bản nháp */
+const trayItem = (i: TrayIngredient): TrayIngredient => ({ id: i.id, name_vi: i.name_vi, functions: i.functions, phase_hint: i.phase_hint, typical_use_min: i.typical_use_min, typical_use_max: i.typical_use_max })
 
 export default async function IngredientsPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
   const [{ supabase, user }, market] = await Promise.all([getViewer(), loadMarketOpen()])
   const q = (sp.q ?? '').trim().slice(0, 100)
-  const fn = sp.fn && sp.fn in ING_FUNCTION ? sp.fn : null
-  const sold = sp.sold === '1'
-  const sort = sp.sort && sp.sort in SORTS ? sp.sort : 'name'
-  const mine = !!user && sp.mine === '1'
   const ban = sp.ban === '1'
+  const fn = !ban && sp.fn && Object.hasOwn(ING_FUNCTION, sp.fn) ? sp.fn : null
+  const group = ban ? null : groupOfFn(fn) ?? groupOf(sp.grp)
+  const sold = sp.sold === '1'
+  const sort = parseSort(sp.sort)
+  const mine = !!user && sp.mine === '1'
   const pageNo = Math.max(1, Math.floor(Number(sp.page)) || 1)
-  const browsing = !q && !fn && !sold && !mine && !ban
-  const tray = parseTray(sp.tray)
-  const trayQ = trayString(tray)
+  const trayIds = parseTray(sp.tray)
 
-  const [{ data, error }, { banned: bannedCount, stats: statData, prices: priceData, sellers: sellerData }, { data: pantryData }, { data: srcData }, { data: trayData }] = await Promise.all([
-    readLibrary({ q, fn, ban }),
+  const [main, bannedList, { used, stats: statData, prices: priceData, sellers: sellerData }, { data: pantryData }, { data: srcData }, { data: trayData }] = await Promise.all([
+    readLibrary({ q, ban: false }),
+    // Khi tìm thì kết quả đã gồm cả chất cấm
+    q ? Promise.resolve({ data: [] as LibraryIngredient[], error: null }) : readLibrary({ q: '', ban: true }),
     loadLibraryStats(),
     user ? supabase.from('my_pantry').select('ingredient_id') : Promise.resolve({ data: [] }),
     user ? supabase.from('my_ingredient_sources').select('ingredient_id, stage') : Promise.resolve({ data: [] }),
     // Khay đọc riêng để không bị bộ lọc tìm kiếm làm rơi nguyên liệu đã nhặt
-    tray.length
-      ? supabase.from('ingredients').select('id, name_vi, functions, phase_hint, typical_use_min, typical_use_max').eq('status', 'approved').in('id', tray)
+    trayIds.length
+      ? supabase.from('ingredients').select('id, name_vi, functions, phase_hint, typical_use_min, typical_use_max').eq('status', 'approved').in('id', trayIds)
       : Promise.resolve({ data: [] }),
   ])
+  const error = main.error ?? bannedList.error
   const pantry = new Set(((pantryData ?? []) as { ingredient_id: string }[]).map((r) => r.ingredient_id))
-  const mySources = (srcData ?? []) as { ingredient_id: string | null; stage: string }[]
-  const sourced = new Set(mySources.filter((r) => r.ingredient_id && r.stage !== 'dropped').map((r) => r.ingredient_id!))
-  const trayById = new Map(((trayData ?? []) as Parameters<typeof draftFromTray>[0]).map((i) => [i.id, i]))
-  const trayItems = tray.map((id) => trayById.get(id)).filter((x) => x != null)
-  const draft = draftFromTray(trayItems)
-  const trayName = new Map(trayItems.map((i) => [i.id, i.name_vi]))
+  const sourced = new Set(((srcData ?? []) as { ingredient_id: string | null; stage: string }[]).filter((r) => r.ingredient_id && r.stage !== 'dropped').map((r) => r.ingredient_id!))
+  const trayById = new Map(((trayData ?? []) as TrayIngredient[]).map((i) => [i.id, i]))
+  const trayItems = trayIds.map((id) => trayById.get(id)).filter((x) => x != null)
   const stats = new Map(statData.map((s) => [s.ingredient_id, s]))
   const cheapest = cheapestByIngredient(priceData)
   const sellers = new Map<string, number>()
   for (const r of sellerData) sellers.set(r.ingredient_id, (sellers.get(r.ingredient_id) ?? 0) + 1)
-  const all = data
-  const items = all.filter((i) => (!sold || (sellers.get(i.id) ?? 0) > 0) && (!mine || pantry.has(i.id) || sourced.has(i.id)))
-  // Tên bắt đầu bằng chữ lên trước, tên hoá học bắt đầu bằng số (1,2-…) xuống cuối
-  if (sort === 'name') {
-    const sym = (n: string) => (/^\p{L}/u.test(n) ? 0 : 1)
-    items.sort((a, b) => sym(a.name_vi) - sym(b.name_vi))
-  }
-  const big = Number.MAX_SAFE_INTEGER
-  if (sort === 'price') items.sort((a, b) => (cheapest.get(a.id)?.vndPerG ?? big) - (cheapest.get(b.id)?.vndPerG ?? big))
-  if (sort === 'rating') items.sort((a, b) => Number(stats.get(b.id)?.avg_stars ?? 0) - Number(stats.get(a.id)?.avg_stars ?? 0))
-  if (sort === 'sellers') items.sort((a, b) => (sellers.get(b.id) ?? 0) - (sellers.get(a.id) ?? 0))
+
+  const rows = [...main.data, ...bannedList.data].filter((i) => (!sold || (sellers.get(i.id) ?? 0) > 0) && (!mine || pantry.has(i.id) || sourced.has(i.id)))
+  const count = countRows(rows, !!q)
+  const items = sortRows(viewRows(rows, { group, fn, ban }, !!q), sort, {
+    used: new Map(used.map((u) => [u.ingredient_id, u.recipe_count])),
+    price: new Map([...cheapest].map(([id, c]) => [id, c.vndPerG])),
+    stars: new Map(statData.map((s) => [s.ingredient_id, Number(s.avg_stars ?? 0)])),
+    sellers,
+  })
   const pages = Math.max(1, Math.ceil(items.length / PER_PAGE))
   const page = Math.min(pageNo, pages)
   const shown = items.slice((page - 1) * PER_PAGE, page * PER_PAGE)
-  const fnCount = new Map<string, number>()
-  if (browsing) for (const i of all) for (const f of i.functions) fnCount.set(f, (fnCount.get(f) ?? 0) + 1)
-  const href = (over: Partial<SP>, hash = '') => {
+  // Cột giá chỉ có ích khi đang tìm nơi mua; ngoài ra giá nằm ở dòng phụ của nguyên liệu đã có giá
+  const showPrice = sold || sort === 'price' || sort === 'sellers'
+  const pantryItems = main.data.filter((i) => pantry.has(i.id) && i.id !== 'ing_aqua' && !isBanned(i)).slice(0, TRAY_MAX).map(trayItem)
+
+  // Khay do trình duyệt giữ (components/ingredients/Tray) nên các liên kết trong trang không cần mang theo
+  const href = (over: Partial<Record<keyof SP, string>>, hash = '') => {
     const u = new URLSearchParams()
-    const m = { q: q || undefined, fn: fn ?? undefined, sold: sold ? '1' : undefined, mine: mine ? '1' : undefined, ban: ban ? '1' : undefined, sort: sort === 'name' ? undefined : sort, page: page > 1 ? String(page) : undefined, tray: trayQ || undefined, ...over }
-    for (const [k, v] of Object.entries(m)) if (v) u.set(k, String(v))
-    const s = u.toString()
-    return `/ingredients${s ? `?${s}` : ''}${hash}`
+    const m = {
+      q: q || undefined, grp: group && !fn ? group.id : undefined, fn: fn ?? undefined, ban: ban ? '1' : undefined, sold: sold ? '1' : undefined, mine: mine ? '1' : undefined,
+      sort: sort === DEFAULT_SORT ? undefined : sort, ...over,
+    }
+    for (const [k, v] of Object.entries(m)) if (v) u.set(k, v)
+    return `/ingredients${u.size ? `?${u}` : ''}${hash}`
   }
-  const trayHref = (ids: string[]) => href({ tray: trayString(ids) || undefined }, '#khay')
-  const detailHref = (id: string) => `/ingredients/${id}${trayQ ? `?tray=${encodeURIComponent(trayQ)}` : ''}`
-  const labHref = draft.rows.length ? `/lab?pt=leave_on&f=${encodeURIComponent(labParam(draft))}&src=tray` : null
-  const compareHref = `/ingredients/compare?${tray.slice(0, 4).map((id) => `id=${encodeURIComponent(id)}`).join('&')}`
-  const shopHref = `/shopping?d=${encodeURIComponent(labParam(draft))}&dg=50&dn=${encodeURIComponent('Bản nháp từ khay')}`
-  const fmtPct = (n: number) => `${n.toLocaleString('vi-VN', { maximumFractionDigits: 2 })} %`
-  const pantryIds = [...pantry].filter((id) => id !== 'ing_aqua').slice(0, TRAY_MAX)
+  const tab = (over: Partial<Record<keyof SP, string>>) => href({ grp: undefined, fn: undefined, ban: undefined, ...over })
+  const isAll = !group && !ban
 
   return (
-    <>
-    {tray.length > 0 && (
-      <nav className="tray-dock" aria-label="Khay công thức">
-        <a href="#khay"><Icon name="science" /> Khay: <strong>{tray.length}</strong> nguyên liệu</a>
-        {labHref && <Link className="btn pill small-btn" href={labHref}>Pha thử</Link>}
-      </nav>
-    )}
-    <div className="layout-side">
-      <div>
+    <TrayProvider initial={trayItems}>
+      <div className="lib-page">
         <header className="page-head">
           <h1>Thư viện nguyên liệu</h1>
           <p className="lead">
-            Chọn một nhóm để duyệt, hoặc tìm theo tên. Bấm “+ Khay” để nhặt nguyên liệu dựng công thức{user && <>, “+ Tủ” để ghi vào <Link href="/my/pantry">tủ của bạn</Link></>}.
+            Chọn một nhóm để duyệt, hoặc tìm theo tên. Bấm “+ Khay” để nhặt nguyên liệu dựng công thức, “+ Tủ” để ghi vào {user ? <Link href="/my/pantry">tủ của bạn</Link> : 'tủ của bạn'}.
           </p>
+          <nav className="lib-tools" aria-label="Công cụ nguyên liệu">
+            <Link href="/giai-ma-nhan"><Icon name="verified" /> Phân tích thành phần</Link>
+            <Link href="/ingredients/compare"><Icon name="compare_arrows" /> So sánh nguyên liệu</Link>
+            <Link href="/shopping"><Icon name="shopping_cart" /> Giỏ đi chợ</Link>
+          </nav>
         </header>
         <Flash />
 
-
-        <div className="filter-panel" id="thu-vien">
-          <form method="get" action="/ingredients" className="filter-top">
+        <div className="lib-filter" id="thu-vien">
+          <Form action="/ingredients" scroll={false} className="filter-top">
+            {fn ? <input type="hidden" name="fn" value={fn} /> : group && <input type="hidden" name="grp" value={group.id} />}
+            {ban && <input type="hidden" name="ban" value="1" />}
             {sold && <input type="hidden" name="sold" value="1" />}
             {mine && <input type="hidden" name="mine" value="1" />}
-            {trayQ && <input type="hidden" name="tray" value={trayQ} />}
-            {sort !== 'name' && <input type="hidden" name="sort" value={sort} />}
             <label className="search-pill">
               <Icon name="search" />
-              <input type="search" name="q" defaultValue={q} placeholder="Tìm theo tên tiếng Việt, tiếng Anh hoặc INCI" aria-label="Tìm nguyên liệu" />
+              <input key={q} type="search" name="q" defaultValue={q} placeholder="Tìm theo tên tiếng Việt, tiếng Anh hoặc INCI" aria-label="Tìm nguyên liệu" />
             </label>
-            <label className="fn-select">
-              <Icon name="tune" />
-              <AutoSubmitSelect name="fn" defaultValue={fn ?? ''} aria-label="Lọc theo chức năng">
-                <option value="">Mọi chức năng</option>
-                {Object.entries(ING_FUNCTION).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-              </AutoSubmitSelect>
-            </label>
-            <noscript><button className="btn pill small-btn" type="submit">Lọc</button></noscript>
-            {!error && <span className="count-pill"><Icon name="biotech" /> {items.length} nguyên liệu</span>}
-          </form>
-          <div className="chips" role="group" aria-label="Lọc và sắp xếp">
-            <Link className={`chip${sold ? ' active' : ''}`} href={href({ sold: sold ? undefined : '1', page: undefined })}>
-              <Icon name="storefront" /> Có nơi bán
-            </Link>
-            {user && (
-              <Link className={`chip${mine ? ' active' : ''}`} href={href({ mine: mine ? undefined : '1', page: undefined })}>
-                <Icon name="inventory_2" /> Tôi đang có
+            <div className="lib-toggles">
+              <Link className={`chip${sold ? ' active' : ''}`} href={href({ sold: sold ? undefined : '1' })} scroll={false} aria-current={sold || undefined}>
+                <Icon name="storefront" /> Có nơi bán<NavPending />
               </Link>
-            )}
-            <Link className={`chip${ban ? ' active danger' : ''}`} href={href({ ban: ban ? undefined : '1', fn: undefined, page: undefined })}>
-              <Icon name="warning" /> Không dùng được
-            </Link>
-            <span className="small muted chip-label">Sắp xếp:</span>
-            {Object.entries(SORTS).map(([k, v]) => (
-              <Link key={k} className={`chip${sort === k ? ' active' : ''}`} href={href({ sort: k === 'name' ? undefined : k, page: undefined })}>{v}</Link>
+              {user && (
+                <Link className={`chip${mine ? ' active' : ''}`} href={href({ mine: mine ? undefined : '1' })} scroll={false} aria-current={mine || undefined}>
+                  <Icon name="inventory_2" /> Tôi đang có<NavPending />
+                </Link>
+              )}
+              <label className="fn-select">
+                <span className="small muted">Sắp xếp:</span>
+                <AutoSubmitSelect key={sort} name="sort" defaultValue={sort}>
+                  {Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                </AutoSubmitSelect>
+              </label>
+            </div>
+            <noscript><button className="btn pill small-btn" type="submit">Lọc</button></noscript>
+            <NavPending />
+          </Form>
+
+          <TabStrip className="lib-tabs" label="Nhóm nguyên liệu" current={ban ? 'ban' : group?.id ?? ''}>
+            <Link className={isAll ? 'on' : undefined} href={tab({})} scroll={false} aria-current={isAll ? 'page' : undefined}>Tất cả <span className="mono">{nf(count.all)}</span><NavPending /></Link>
+            {GROUPS.map((g) => (
+              <Link key={g.id} className={group === g ? 'on' : undefined} href={tab({ grp: g.id })} scroll={false} aria-current={group === g ? 'page' : undefined}>
+                {g.name} <span className="mono">{nf(count.groups.get(g.id) ?? 0)}</span><NavPending />
+              </Link>
             ))}
-          </div>
-          {!browsing && (
-            <p className="small muted mt-s">
-              {[fn ? `Chức năng: ${fnLabel(fn)}` : '', q ? `khớp “${q}”` : '', sold ? 'có nơi bán' : '', mine ? 'trong tủ hoặc sổ nguồn của tôi' : '', ban ? 'không dùng được trong mỹ phẩm tự làm' : ''].filter(Boolean).join(' · ')} ·{' '}
-              <Link href={trayQ ? `/ingredients?tray=${encodeURIComponent(trayQ)}` : '/ingredients'}>Bỏ lọc</Link>
+            <Link className={`ban${ban ? ' on' : ''}`} href={tab({ ban: '1' })} scroll={false} aria-current={ban ? 'page' : undefined}>
+              <Icon name="warning" /> Chất cấm / Không dùng được <span className="mono">{nf(count.ban)}</span><NavPending />
+            </Link>
+          </TabStrip>
+          {group && (
+            <TabStrip className="lib-fns" label={`Chức năng trong nhóm ${group.name}`} current={fn ?? group.id}>
+              <Link className={fn ? undefined : 'on'} href={tab({ grp: group.id })} scroll={false} aria-current={fn ? undefined : 'page'}>Cả nhóm<NavPending /></Link>
+              {group.fns.filter((f) => f === fn || count.fns.get(f)).map((f) => (
+                <Link key={f} className={f === fn ? 'on' : undefined} href={tab({ fn: f })} scroll={false} aria-current={f === fn ? 'page' : undefined}>
+                  {fnLabel(f)} <span className="mono">{nf(count.fns.get(f) ?? 0)}</span><NavPending />
+                </Link>
+              ))}
+            </TabStrip>
+          )}
+          {ban && <p className="small muted lib-note">Chất bị cấm hoặc có độc, ghi lại để cảnh báo khi gặp trên nhãn.</p>}
+          {(q || sold || mine) && (
+            <p className="small muted lib-note">
+              {[q ? `khớp “${q}”` : '', sold ? 'có nơi bán' : '', mine ? 'trong tủ hoặc sổ nguồn của tôi' : ''].filter(Boolean).join(' · ')} · <Link href="/ingredients" scroll={false}>Bỏ lọc<NavPending /></Link>
             </p>
           )}
         </div>
-
-        {browsing && !error && (
-          <section className="ing-groups" aria-label="Duyệt theo nhóm">
-            {GROUPS.map((g) => (
-              <div key={g.name} className="ing-group">
-                <h2><Icon name={g.icon} /> {g.name}</h2>
-                <div className="ing-group-fns">
-                  {g.fns.filter((f) => fnCount.get(f)).map((f) => (
-                    <Link key={f} href={href({ fn: f, page: undefined })}>{fnLabel(f)} <span className="mono">{fnCount.get(f)}</span></Link>
-                  ))}
-                </div>
-              </div>
-            ))}
-            {bannedCount > 0 && (
-              <Link className="ing-group ing-group-ban" href={href({ ban: '1', page: undefined })}>
-                <h2><Icon name="warning" /> Không dùng được</h2>
-                <p className="small"><span className="mono">{bannedCount}</span> chất bị cấm hoặc có độc, ghi lại để cảnh báo khi gặp trên nhãn</p>
-              </Link>
-            )}
-          </section>
-        )}
 
         {error && <p className="error">Không tải được thư viện: {error.message}</p>}
         {!error && items.length === 0 && (
           <div className="empty-state">
             <Icon name="biotech" />
-            <p>Không có nguyên liệu nào khớp.</p>
-            <p className="small"><Link href="/ingredients/propose">Đề xuất thêm nguyên liệu này</Link></p>
+            <p>{sold && !sellerData.length ? 'Chưa có nguyên liệu nào được ghi nơi bán.' : 'Không có nguyên liệu nào khớp.'}</p>
+            <p className="small">
+              {!isAll && count.all > 0 && <><Link href={tab({})} scroll={false}>Xem {nf(count.all)} kết quả ở mọi nhóm</Link> · </>}
+              {sold ? <Link href="/suppliers#gui">Đề xuất nơi bán</Link> : <Link href="/ingredients/propose">Đề xuất thêm nguyên liệu này</Link>}
+            </p>
           </div>
         )}
 
         {items.length > 0 && (
           <>
-          {browsing && <h2 className="ing-list-title">Tất cả nguyên liệu dùng được</h2>}
+          <h2 className="sr-only">{ban ? 'Chất cấm hoặc không dùng được' : fn ? fnLabel(fn) : group?.name ?? 'Tất cả nguyên liệu dùng được'}</h2>
           <div className="table-wrap data-table ing-lib">
             <table>
               <thead>
-                <tr><th>Nguyên liệu</th><th className="num">Liều</th><th>Pha</th><th className="num">Giá / 100 g</th><th><span className="sr-only">Tủ nguyên liệu và khay công thức</span></th></tr>
+                <tr><th>Nguyên liệu</th><th>Chức năng</th><th className="num">Liều</th><th>Pha</th>{showPrice && <th className="num">Giá / 100 g</th>}<th><span className="sr-only">Thêm vào tủ hoặc khay</span></th></tr>
               </thead>
               <tbody>
                 {shown.map((i) => {
                   const s = stats.get(i.id)
                   const c = cheapest.get(i.id)
                   const n = sellers.get(i.id) ?? 0
-                  const inTray = tray.includes(i.id)
+                  const banned = isBanned(i)
                   return (
-                    <tr key={i.id} id={`r-${i.id}`} className={inTray ? 'in-tray' : undefined}>
-                      <td>
-                        <Icon name={functionIcon(i.functions[0])} className="row-icon" /><Link className="row-title" href={detailHref(i.id)}>{i.name_vi}</Link>
-                        {isBanned(i) && <span className="chip danger ml-xs">Không dùng</span>}
+                    <tr key={i.id} id={`r-${i.id}`}>
+                      <td className="name-cell">
+                        <Icon name={functionIcon(i.functions[0])} className="row-icon" /><TrayLink className="row-title" href={`/ingredients/${i.id}`}>{i.name_vi}</TrayLink>
+                        {banned && <span className="chip danger ml-xs">Không dùng</span>}
                         {sourced.has(i.id) && <span className="chip ml-xs">Nguồn riêng</span>}
                         {s?.review_count ? <span className="row-rating mono">★ {avg(s.avg_stars)}</span> : null}
                         <div className="row-sub">
-                          {i.inci_name !== i.name_vi && <>{i.inci_name} · </>}
-                          {i.functions.slice(0, 2).map(fnLabel).join(', ')}{i.functions.length > 2 ? ` +${i.functions.length - 2}` : ''}
+                          {i.inci_name}{!showPrice && c && <> · từ {per100g(c.vndPerG)}/100 g</>}
                         </div>
                       </td>
-                      <td className="num">{isBanned(i) ? <span className="muted">0 %</span> : doseRange(i.typical_use_min, i.typical_use_max) || <span className="muted">—</span>}</td>
+                      <td className="fn-cell">{i.functions.slice(0, 2).map(fnLabel).join(', ')}{i.functions.length > 2 && <span className="muted" title={i.functions.slice(2).map(fnLabel).join(', ')}> +{i.functions.length - 2}</span>}</td>
+                      <td className="num dose-cell">{banned ? <span className="muted">0%</span> : doseRange(i.typical_use_min, i.typical_use_max) || <span className="muted">—</span>}</td>
                       <td className="phase-cell" title={i.phase_hint ? ING_PHASE[i.phase_hint] : undefined}>{i.phase_hint ? PHASE_SHORT[i.phase_hint] ?? i.phase_hint : <span className="muted">—</span>}</td>
-                      <td className="num">
-                        {c ? (
-                          <>
-                            <span className="mono">từ {per100g(c.vndPerG)}</span>
-                            <div className="row-sub">{n} nơi bán</div>
-                          </>
-                        ) : n > 0 ? (
-                          <span className="muted small">{n} nơi bán, chưa có giá</span>
-                        ) : (
-                          <span className="muted">—</span>
-                        )}
-                      </td>
+                      {showPrice && (
+                        <td className="num price-cell">
+                          {c ? <><span className="mono">từ {per100g(c.vndPerG)}</span><div className="row-sub">{n} nơi bán</div></>
+                            : <span className="muted small">{n > 0 ? `${n} nơi bán, chưa có giá` : 'Chưa có giá'}{!banned && <> · <Link href="/suppliers#gui" prefetch={false}>Đề xuất nơi bán</Link></>}</span>}
+                        </td>
+                      )}
                       <td className="tray-cell">
-                        {isBanned(i) ? <Link className="small" href={detailHref(i.id)}>Xem cảnh báo</Link> : null}
-                        {user && i.id !== 'ing_aqua' && !isBanned(i) && (
-                          <form action={togglePantryItem} className="lib-add">
-                            <input type="hidden" name="ingredient_id" value={i.id} />
-                            <input type="hidden" name="op" value={pantry.has(i.id) ? 'remove' : 'add'} />
-                            <input type="hidden" name="back" value={href({}, `#r-${i.id}`)} />
-                            <button type="submit" className={`btn pill small-btn${pantry.has(i.id) ? '' : ' secondary'}`}
-                              aria-label={pantry.has(i.id) ? `Bỏ ${i.name_vi} khỏi tủ nguyên liệu` : `Thêm ${i.name_vi} vào tủ nguyên liệu`}
-                              title={pantry.has(i.id) ? 'Đang có trong tủ. Bấm để bỏ ra.' : 'Thêm vào tủ nguyên liệu của tôi'}>
-                              {pantry.has(i.id) ? '✓ Tủ' : '+ Tủ'}
-                            </button>
-                          </form>
-                        )}
-                        {i.id !== 'ing_aqua' && !isBanned(i) && (inTray || tray.length < TRAY_MAX) && (
-                          <Link
-                            className={`btn pill small-btn${inTray ? '' : ' secondary'}`}
-                            href={trayHref(toggleTray(tray, i.id))}
-                            rel="nofollow"
-                            scroll={false}
-                            aria-label={inTray ? `Bỏ ${i.name_vi} khỏi khay` : `Thêm ${i.name_vi} vào khay công thức`}
-                          >
-                            {inTray ? '✓ Khay' : '+ Khay'}
-                          </Link>
+                        {banned ? <TrayLink className="small" href={`/ingredients/${i.id}`}>Xem cảnh báo</TrayLink> : i.id !== 'ing_aqua' && (
+                          <div className="lib-actions">
+                            {user ? <PantryButton id={i.id} name={i.name_vi} initial={pantry.has(i.id)} />
+                              : <LoginLink className="btn pill small-btn secondary" why="pantry"><Icon name="inventory_2" /> + Tủ</LoginLink>}
+                            <TrayButton item={trayItem(i)} />
+                          </div>
                         )}
                       </td>
                     </tr>
@@ -287,7 +256,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
           </div>
           {pages > 1 && (
             <Pager prev={page > 1 ? href({ page: page > 2 ? String(page - 1) : undefined }, '#thu-vien') : null} next={page < pages ? href({ page: String(page + 1) }, '#thu-vien') : null}>
-              <span className="small muted">Trang <strong>{page}</strong>/{pages} · {(page - 1) * PER_PAGE + 1}–{Math.min(page * PER_PAGE, items.length)} trong {items.length}</span>
+              <span className="small muted">Trang <strong>{page}</strong>/{pages} · {nf((page - 1) * PER_PAGE + 1)}–{nf(Math.min(page * PER_PAGE, items.length))} trong {nf(items.length)}</span>
             </Pager>
           )}
           </>
@@ -295,79 +264,14 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
         <p className="muted small">
           Liều thường dùng là khoảng tham khảo trong công thức tự làm, không thay cho giới hạn pháp lý.
         </p>
+        <nav className="lib-tools lib-more" aria-label="Tra cứu thêm">
+          {market.suppliers && <Link href="/suppliers"><Icon name="storefront" /> Nơi mua nguyên liệu</Link>}
+          <Link href="/my/sources"><Icon name="spa" /> Sổ nguồn nguyên liệu riêng</Link>
+          <Link href="/my/pantry"><Icon name="inventory_2" /> Tủ nguyên liệu của tôi</Link>
+          <Link href="/ingredients/propose"><Icon name="add_circle" /> Đề xuất nguyên liệu mới</Link>
+        </nav>
       </div>
-
-      <aside className="side-panel">
-        <div className="panel tray-panel" id="khay">
-          <div className="panel-head">
-            <span className="spark"><Icon name="science" /></span>
-            <div>
-              <h2>Khay công thức</h2>
-              <p className="small muted">{tray.length ? `${tray.length}/${TRAY_MAX} nguyên liệu · tỷ lệ khởi điểm` : 'Nhặt nguyên liệu để dựng bản nháp'}</p>
-            </div>
-          </div>
-          {trayItems.length === 0 ? (
-            <>
-              <p className="small">
-                Bấm <strong>+ Khay</strong> ở nguyên liệu bạn muốn dùng. Khay dựng tỷ lệ khởi điểm theo liều thường dùng, thêm nước nếu cần,
-                rồi bạn mở trong Phòng pha chế để chỉnh và xem cảnh báo.
-              </p>
-              {pantryIds.length > 0 && (
-                <Link className="btn secondary pill block" href={trayHref(pantryIds)}><Icon name="inventory_2" /> Bắt đầu từ tủ nguyên liệu</Link>
-              )}
-            </>
-          ) : (
-            <>
-              <table className="tray-table">
-                <tbody>
-                  {draft.water > 0 && (
-                    <tr><td>Nước cất <span className="muted small">(phần còn lại)</span></td><td className="num mono">{fmtPct(draft.water)}</td><td /></tr>
-                  )}
-                  {draft.rows.map((r) => (
-                    <tr key={r.id}>
-                      <td><Link href={detailHref(r.id)}>{trayName.get(r.id) ?? r.id}</Link></td>
-                      <td className="num mono">{fmtPct(r.pct)}</td>
-                      <td className="right">
-                        <Link className="tray-x" href={trayHref(tray.filter((x) => x !== r.id))} scroll={false} aria-label={`Bỏ ${trayName.get(r.id) ?? r.id} khỏi khay`}>
-                          <Icon name="close" />
-                        </Link>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              {draft.notes.length > 0 && (
-                <ul className="tray-notes small">
-                  {draft.notes.map((n) => <li key={n.text} className={n.level === 'warn' ? 'warn-text' : 'muted'}>{n.text}</li>)}
-                </ul>
-              )}
-              {labHref && <Link className="btn pill block" href={labHref}><Icon name="science" /> Mở trong Phòng pha chế</Link>}
-              <div className="row mt-s">
-                {tray.length >= 2 && <Link className="btn secondary pill small-btn" href={compareHref}>So sánh</Link>}
-                {labHref && <Link className="btn secondary pill small-btn" href={shopHref}><Icon name="shopping_cart" /> Đi chợ cho bản nháp</Link>}
-              </div>
-              <p className="small muted mt-s">
-                Tỷ lệ chỉ là điểm xuất phát. Khay nằm trong đường dẫn nên bạn có thể lưu hoặc gửi trang này. ·{' '}
-                <Link href={href({ tray: undefined })} scroll={false}>Xoá khay</Link>
-              </p>
-            </>
-          )}
-        </div>
-
-        <div className="panel">
-          <h2 className="aside-title"><Icon name="search" /> Tra cứu thêm</h2>
-          <ul className="tool-list tool-list-inline">
-            <li><Link href="/giai-ma-nhan"><Icon name="verified" /> Phân tích thành phần mỹ phẩm: danh mục INCI hơn 2700 chất</Link></li>
-            {market.suppliers && <li><Link href="/suppliers"><Icon name="storefront" /> Nơi mua nguyên liệu</Link></li>}
-            <li><Link href="/ingredients/compare"><Icon name="compare_arrows" /> So sánh nguyên liệu</Link></li>
-            <li><Link href="/shopping"><Icon name="storefront" /> Giỏ đi chợ</Link></li>
-            <li><Link href="/my/sources"><Icon name="spa" /> Sổ nguồn nguyên liệu riêng</Link></li>
-            <li><Link href="/my/pantry"><Icon name="inventory_2" /> Tủ nguyên liệu của tôi</Link></li>
-            <li><Link href="/ingredients/propose"><Icon name="add_circle" /> Đề xuất nguyên liệu mới</Link></li>
-          </ul>
-        </div>
-      </aside>
-    </div>
-    </>
+      <TrayDock pantry={pantryItems} />
+    </TrayProvider>
   )
 }

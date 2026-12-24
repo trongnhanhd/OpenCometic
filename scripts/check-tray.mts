@@ -2,7 +2,7 @@
  * Kiểm thử khay công thức (lib/tray.ts):
  *   node scripts/check-tray.mts
  */
-import { draftFromTray, labParam, parseTray, startPct, toggleTray, trayString, TRAY_MAX, type TrayIngredient } from '../lib/tray.ts'
+import { draftFromTray, labParam, parseTray, readTray, startPct, toggleTray, trayString, TRAY_MAX, type TrayIngredient } from '../lib/tray.ts'
 
 let failed = 0
 const ok = (cond: boolean, msg: string) => {
@@ -49,6 +49,8 @@ ok(balm.notes.some((n) => n.text.includes('chống oxy hoá')), 'nhắc chất c
 console.log('Trường hợp rỗng')
 ok(draftFromTray([]).rows.length === 0 && draftFromTray([ing('aqua', ['solvent'], 'water')]).rows.length === 0, 'khay rỗng, hoặc chỉ có nước, không dựng gì')
 
+ok(readTray(null).length === 0 && readTray('{hỏng').length === 0 && readTray('{"a":1}').length === 0, 'khay đã nhớ bị hỏng thì coi như trống')
+ok(readTray(JSON.stringify([ing('glycerin', ['humectant'], 'water'), { id: 'x' }, null])).length === 1, 'chỉ giữ nguyên liệu đọc được')
 if (failed) {
   console.error(`\n${failed} kiểm thử thất bại`)
   process.exit(1)

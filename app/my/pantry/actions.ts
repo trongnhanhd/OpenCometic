@@ -89,7 +89,21 @@ function backTo(form: FormData, fallback: string) {
   return /^\/(?!\/)[^\s\\]*$/.test(b) && b.length <= 500 ? b : fallback
 }
 
-/** Thêm hoặc bỏ một nguyên liệu khỏi tủ ngay từ Thư viện nguyên liệu hoặc trang chi tiết nguyên liệu. */
+/** Thêm hoặc bỏ một nguyên liệu, trả kết quả tại chỗ thay vì chuyển trang (nút "+ Tủ" ở thư viện) */
+export async function setPantryItem(id: string, add: boolean): Promise<{ error: string }> {
+  const supabase = await createClient()
+  const { data } = await supabase.auth.getUser()
+  if (!data.user) return { error: 'Bạn cần đăng nhập lại.' }
+  if (typeof id !== 'string' || !ID.test(id)) return { error: 'Nguyên liệu không hợp lệ.' }
+  const { error } = add
+    ? await supabase.from('my_pantry').insert({ ingredient_id: id })
+    : await supabase.from('my_pantry').delete().eq('ingredient_id', id)
+  if (error && error.code !== '23505') return { error: 'Không lưu được, hãy thử lại.' } // 23505: đã có trong tủ
+  revalidatePath('/my/pantry')
+  return { error: '' }
+}
+
+/** Thêm hoặc bỏ một nguyên liệu khỏi tủ ngay từ trang tủ hoặc trang chi tiết nguyên liệu. */
 export async function togglePantryItem(form: FormData) {
   const supabase = await createClient()
   const id = String(form.get('ingredient_id') ?? '')
