@@ -281,6 +281,8 @@ npm run seed:sql                                                                
 `seed.sql` chạy lại được nhiều lần: bản ghi đã có được giữ nguyên, riêng thành phần công thức được nạp lại.
 Seed không bao giờ đưa công thức vào thẳng trạng thái `published`.
 
+Phân tích bảng thành phần và quản lý link mua hàng bằng Python: xem [python/README.md](python/README.md).
+
 ## 6. Kiểm thử
 
 ```bash

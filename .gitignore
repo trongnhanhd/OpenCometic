@@ -9,3 +9,6 @@ next-env.d.ts
 .vercel
 supabase/.temp
 supabase/.branches
+__pycache__
+.pytest_cache
+*.egg-info
