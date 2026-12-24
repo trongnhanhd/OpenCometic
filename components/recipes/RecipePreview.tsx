@@ -1,10 +1,12 @@
+import { Fragment } from 'react'
 import Link from 'next/link'
 import LoginLink from '@/components/auth/LoginLink'
 import Icon from '@/components/Icon'
 import JsonLd from '@/components/JsonLd'
 import ShareButtons from '@/components/ShareButtons'
 import SkinMatchBadge from '@/components/skin/SkinMatchBadge'
-import Warnings from '@/components/Warnings'
+import WarningGroups from '@/components/WarningGroups'
+import UseNotes from './UseNotes'
 import { autoRole } from '@/lib/ingredients'
 import { CATEGORY, DIFFICULTY, LICENSE_NAME, LICENSE_URL, PRODUCT_TYPE, SKIN, label } from '@/lib/labels'
 import { regionName } from '@/lib/legal'
@@ -15,12 +17,17 @@ import { SITE_URL } from '@/lib/supabase/env'
 
 /** Cỡ mẻ mời khách chọn; sau khi đăng nhập trang mở sẵn đúng cỡ đó (?me=) */
 const SIZES = [50, 100, 200, 500]
+/** Cỡ mẻ của cột gam bị làm mờ */
+const GATE_SIZE = 100
 const vn = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 3 })
+const role = (i: FullRecipe['phases'][number]['items'][number]) => i.note || autoRole(i.ingredient.functions ?? [])
 const temp = (p: { temp_min: number | null; temp_max: number | null }) =>
   p.temp_min != null && p.temp_max != null ? `${p.temp_min}–${p.temp_max} °C` : p.temp_max != null ? `≤ ${p.temp_max} °C` : p.temp_min != null ? `≥ ${p.temp_min} °C` : ''
 
 /**
  * Trang công thức cho khách và máy tìm kiếm: đọc trọn thành phần, tỷ lệ, các bước và cảnh báo.
+ * Thứ tự: tổng quan, nguyên liệu, tỷ lệ kèm lời mời đăng nhập, quy trình và dụng cụ, công dụng và bảo quản, cảnh báo.
+ * Cột gam bị làm mờ chỉ là hình trang trí, không có số thật trong mã trang.
  * Quy đổi gam, chấm da, lưu, chỉnh và mua thì mở hộp đăng nhập ngay tại chỗ.
  * Công thức Pro chỉ có phần giới thiệu: CSDL không gửi tỷ lệ và các bước cho khách, chỗ làm mờ không chứa số thật.
  */
@@ -32,6 +39,15 @@ export default function RecipePreview({ r, buyKit, match }: {
   const items = r.phases.flatMap((p) => p.items)
   const count = new Set(items.map((i) => i.ingredient.id)).size
   const total = items.reduce((n, i) => n + i.percentage, 0)
+  // Lời mời đăng nhập chen giữa bảng tỷ lệ, sau nửa số nguyên liệu
+  const middle = items[Math.ceil(items.length / 2) - 1]?.id
+  const extra = [
+    r.contraindications_vi && { title: 'Không dùng cho, thận trọng', body: r.contraindications_vi },
+    r.allergen_flags.length > 0 && { title: 'Chất gây dị ứng cần ghi nhãn', body: r.allergen_flags.join(', ') },
+  ].filter((x) => !!x)
+  const kitButton = buyKit
+    ? <LoginLink className="btn secondary pill" why="kit" next={`${path}/bo-kit`}><Icon name="inventory_2" /> Mua bộ kit nguyên liệu</LoginLink>
+    : <LoginLink className="btn secondary pill" why="cost" next={`${path}#bo-kit`}><Icon name="payments" /> Tính giá vốn &amp; Mua bộ kit</LoginLink>
   return (
     <article className="recipe-preview">
       <JsonLd data={breadcrumbLd([['Công thức', '/'], [r.title_vi, path]])} />
@@ -65,89 +81,103 @@ export default function RecipePreview({ r, buyKit, match }: {
 
       <div className="layout-2">
         <div>
+          {(items.length > 0 || r.inci_label.length > 0) && (
+            <section id="nguyen-lieu">
+              <h2>Nguyên liệu ({items.length ? count : r.inci_label.length})</h2>
+              {items.length > 0 ? (
+                <ul className="ingredient-list">
+                  {[...new Map(items.map((i) => [i.ingredient.id, i])).values()].map((i) => (
+                    <li key={i.id}>
+                      <Link className="row-title" href={`/ingredients/${i.ingredient.id}`} prefetch={false}>{i.ingredient.name_vi}</Link>
+                      <span className="small"><span className="muted">{i.ingredient.inci_name}</span>{role(i) && ` · ${role(i)}`}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : <ul className="ingredient-list">{r.inci_label.map((n) => <li key={n}>{n}</li>)}</ul>}
+            </section>
+          )}
+
           {items.length > 0 ? (
             <section id="bang-thanh-phan" className="formula-card">
               <div className="formula-head">
-                <h2>Bảng thành phần ({count})</h2>
+                <h2>Tỷ lệ (%) &amp; Cách làm chi tiết</h2>
                 <span className={`total-pill${Math.abs(total - 100) < 0.05 ? '' : ' off'}`}>Tổng tỷ lệ: <span className="mono">{vn(total)}%</span></span>
               </div>
-              <div className="formula-toolbar no-print">
-                <span className="small"><strong>Cân mẻ</strong></span>
-                <div className="segmented" role="group" aria-label="Quy đổi tỷ lệ ra gam theo khối lượng mẻ">
-                  {SIZES.map((g) => <LoginLink key={g} why="batch" next={`${path}?me=${g}#bang-thanh-phan`}>{g}g</LoginLink>)}
-                </div>
-                <span className="small muted">Bấm để đổi % ra gam cần cân</span>
-              </div>
-              <div className="table-wrap formula-table">
+              <div className="table-wrap formula-table gate-table">
                 <table>
-                  <thead><tr><th className="phase-col">Pha</th><th>Nguyên liệu, INCI và vai trò</th><th className="num">Tỷ lệ (%)</th></tr></thead>
-                  {r.phases.filter((p) => p.items.length).map((p) => (
-                    <tbody key={p.code}>
-                      <tr className="phase-title"><td colSpan={3}>Pha {p.code} · {p.name_vi} {temp(p) && <span className="mono small muted">{temp(p)}</span>}</td></tr>
-                      {p.items.map((i) => (
-                        <tr key={i.id}>
-                          <td className="phase-col"><span className={`phase-badge p-${p.code.toLowerCase()}`}>{p.code}</span></td>
-                          <td>
-                            <Link className="row-title" href={`/ingredients/${i.ingredient.id}`} prefetch={false}>{i.ingredient.name_vi}</Link>
-                            {i.is_qs && <span className="muted small"> (vừa đủ)</span>}
-                            {i.is_optional && <span className="muted small"> (tuỳ chọn)</span>}
-                            <div className="row-sub">{[i.ingredient.inci_name, i.note || autoRole(i.ingredient.functions ?? [])].filter(Boolean).join(' · ')}</div>
-                          </td>
-                          <td className="num"><span className="pct-box">{i.is_qs && !i.percentage ? 'vừa đủ' : vn(i.percentage)}</span></td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  ))}
+                  <thead><tr><th>Nguyên liệu</th><th className="num">Tỷ lệ (%)</th><th className="num">Mẻ {GATE_SIZE} g</th></tr></thead>
+                  <tbody>
+                    {r.phases.filter((p) => p.items.length).map((p) => (
+                      <Fragment key={p.code}>
+                        <tr className="phase-title"><td colSpan={3}>Pha {p.code} · {p.name_vi} {temp(p) && <span className="mono small muted">{temp(p)}</span>}</td></tr>
+                        {p.items.map((i) => (
+                          <Fragment key={i.id}>
+                            <tr>
+                              <td>
+                                {i.ingredient.name_vi}
+                                {i.is_qs && <span className="muted small"> (vừa đủ)</span>}
+                                {i.is_optional && <span className="muted small"> (tuỳ chọn)</span>}
+                              </td>
+                              <td className="num"><span className="pct-box">{i.is_qs && !i.percentage ? 'vừa đủ' : vn(i.percentage)}</span></td>
+                              <td className="num"><span className="pct-box blurred" role="img" aria-label="Đăng nhập để xem số gam">00,0</span></td>
+                            </tr>
+                            {i.id === middle && (
+                              <tr className="gate-row no-print"><td colSpan={3}>
+                                <div className="gate-cta">
+                                  <p className="m-0"><Icon name="lock" /> <strong>Đăng nhập miễn phí (5 giây, không cần mật khẩu) để mở khóa công cụ cân mẻ (g){r.steps.length > 0 && ` và chế độ làm theo từng bước cho ${r.steps.length} bước pha chế`}</strong></p>
+                                  <LoginLink className="btn pill" why="batch" next={`${path}?me=${GATE_SIZE}#bang-thanh-phan`}>Đăng nhập miễn phí</LoginLink>
+                                  <div className="gate-sizes small">
+                                    <span className="muted">Hoặc chọn cỡ mẻ:</span>
+                                    <div className="segmented" role="group" aria-label="Quy đổi tỷ lệ ra gam theo khối lượng mẻ">
+                                      {SIZES.map((g) => <LoginLink key={g} why="batch" next={`${path}?me=${g}#bang-thanh-phan`}>{g}g</LoginLink>)}
+                                    </div>
+                                  </div>
+                                </div>
+                              </td></tr>
+                            )}
+                          </Fragment>
+                        ))}
+                      </Fragment>
+                    ))}
+                  </tbody>
                 </table>
               </div>
               <p className="muted small">Luôn cân theo khối lượng (gam), không đong theo thể tích.</p>
               <div className="row no-print formula-actions guest-actions">
-                <LoginLink className="btn pill" why="lab" next={`/lab?recipe=${r.slug}`}><Icon name="science" /> Mở trong Phòng pha chế để chỉnh sửa</LoginLink>
+                <LoginLink className="btn secondary pill" why="lab" next={`/lab?recipe=${r.slug}`}><Icon name="science" /> Mở trong Phòng pha chế</LoginLink>
+                {kitButton}
                 <LoginLink className="btn secondary pill" why="save" next={path} save={r.id}><Icon name="favorite" /> Lưu công thức</LoginLink>
                 <LoginLink className="btn secondary pill" why="skin" next={`${path}#hop-da`}><Icon name="face" /> Kiểm tra độ hợp với làn da của bạn</LoginLink>
-                <LoginLink className="btn secondary pill" why="cost" next={`${path}#bo-kit`}><Icon name="payments" /> Tính giá vốn &amp; Mua bộ kit</LoginLink>
               </div>
             </section>
           ) : premium && (
             <section id="bang-thanh-phan" className="formula-card">
-              <div className="formula-head"><h2>Bảng thành phần{r.inci_label.length > 0 && ` (${r.inci_label.length})`}</h2></div>
-              <div className="pro-lock-cta">
-                <p className="m-0"><Icon name="lock" /> <strong>Tỷ lệ, nhiệt độ từng pha và cách làm dành cho thành viên Pro.</strong></p>
-                <div className="row">
-                  <LoginLink className="btn pill" why="pro" next={path}>Mở khoá công thức</LoginLink>
-                  <Link className="btn secondary pill" href="/nang-cap">Xem gói Pro</Link>
+              <div className="formula-head"><h2>Tỷ lệ (%) &amp; Cách làm chi tiết</h2></div>
+              {/* Các dòng mờ là hình trang trí, không có số thật để dò */}
+              <div className="gate-locked">
+                <div className="gate-fake" aria-hidden="true">{Array.from({ length: 7 }, (_, i) => <div key={i}><i /><span className="pct-box blurred">00,0</span><span className="pct-box blurred">00,0</span></div>)}</div>
+                <div className="gate-cta">
+                  <p className="m-0"><Icon name="lock" /> <strong>Tỷ lệ, nhiệt độ từng pha và cách làm dành cho thành viên Pro.</strong></p>
+                  <div className="row">
+                    <LoginLink className="btn pill" why="pro" next={path}>Mở khoá công thức</LoginLink>
+                    <Link className="btn secondary pill" href="/nang-cap">Xem gói Pro</Link>
+                  </div>
                 </div>
-              </div>
-              {/* Chỉ có tên INCI như trên nhãn; ô tỷ lệ là hình trang trí, không có số thật để dò */}
-              <div className="table-wrap formula-table">
-                <table>
-                  <thead><tr><th>Tên INCI</th><th className="num">Tỷ lệ (%)</th></tr></thead>
-                  <tbody>{r.inci_label.map((n) => <tr key={n}><td>{n}</td><td className="num"><span className="pct-box blurred" aria-label="Bị khoá">00,0</span></td></tr>)}</tbody>
-                </table>
               </div>
             </section>
           )}
 
-          {r.steps.length > 0 && (
+          {(r.steps.length > 0 || r.equipment.length > 0) && (
             <section id="cach-lam">
-              <h2>Các bước pha chế</h2>
-              <ol className="recipe-steps">{r.steps.map((s, i) => <li key={s.step_no} id={`buoc-${i + 1}`}>{s.text_vi}</li>)}</ol>
+              <h2>{[r.steps.length > 0 && 'Quy trình tóm tắt', r.equipment.length > 0 && 'Dụng cụ cần chuẩn bị'].filter(Boolean).join(' & ')}</h2>
+              {r.steps.length > 0 && <ol className="recipe-steps">{r.steps.map((s, i) => <li key={s.step_no} id={`buoc-${i + 1}`}>{s.text_vi}</li>)}</ol>}
               {r.equipment.length > 0 && <p className="small"><strong>Dụng cụ:</strong> {r.equipment.map((e) => e.name_vi).join(', ')}. <Link href="/equipment">Cách dùng dụng cụ</Link></p>}
             </section>
           )}
-          {(r.benefits_vi || r.usage_vi || r.storage_vi) && (
-            <section>
-              <h2>Công dụng và cách dùng</h2>
-              {r.benefits_vi && <p className="prewrap">{r.benefits_vi}</p>}
-              {r.usage_vi && <p className="prewrap"><strong>Cách dùng:</strong> {r.usage_vi}</p>}
-              {r.storage_vi && <p className="prewrap"><strong>Bảo quản:</strong> {r.storage_vi}</p>}
-            </section>
-          )}
+          <UseNotes benefits={r.benefits_vi} usage={r.usage_vi} storage={r.storage_vi} />
           <section id="an-toan">
-            <h2>Cảnh báo an toàn</h2>
-            {r.contraindications_vi && <p className="warning warning"><strong>Không dùng cho, thận trọng:</strong> {r.contraindications_vi}</p>}
-            {r.allergen_flags.length > 0 && <p className="small"><strong>Chất gây dị ứng cần ghi nhãn:</strong> {r.allergen_flags.join(', ')}</p>}
-            <Warnings warnings={r.warnings} />
+            <h2>Cảnh báo an toàn &amp; Lưu ý</h2>
+            <WarningGroups warnings={r.warnings} extra={extra} />
           </section>
         </div>
 

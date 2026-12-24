@@ -12,6 +12,7 @@ import { grams } from '@/lib/basket'
 import { loadForkTree, loadRecipe } from '@/lib/recipes'
 import SaveAfterLogin from '@/components/auth/SaveAfterLogin'
 import RecipePreview from '@/components/recipes/RecipePreview'
+import UseNotes from '@/components/recipes/UseNotes'
 import ForkTree from '@/components/ForkTree'
 import ShareButtons from '@/components/ShareButtons'
 import ReportButton from '@/components/ReportButton'
@@ -587,13 +588,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         <p className="small">{r.inci_label.join(', ')}</p>
         <p className="muted small">Thứ tự được sắp tự động: trên 1% giảm dần, từ 1% trở xuống xếp sau, chất chỉnh pH cuối cùng.</p>
 
-        {(r.benefits_vi || r.usage_vi || r.target_users_vi) && (
-          <div className="recipe-details">
-            {r.benefits_vi && <><h2>Công dụng</h2><p className="prewrap">{r.benefits_vi}</p></>}
-            {r.usage_vi && <><h2>Cách dùng</h2><p className="prewrap">{r.usage_vi}</p></>}
-            {r.target_users_vi && <><h2>Đối tượng sử dụng</h2><p className="prewrap">{r.target_users_vi}</p></>}
-          </div>
-        )}
+        <UseNotes benefits={r.benefits_vi} usage={r.usage_vi} users={r.target_users_vi} />
         <section id="bo-kit" className="no-print">
           <h2>Mua nguyên liệu</h2>
           {kits.length > 0 && (
