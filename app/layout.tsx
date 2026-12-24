@@ -68,12 +68,7 @@ async function Nav({ market }: { market: MarketOpen }) {
   return (
     <>
       <NavMenus />
-      <details className="nav-mobile" data-menu>
-        <summary aria-label="Mở menu">
-          <span className="burger" aria-hidden="true" />
-          {unread > 0 && <span className="count-badge">{unread > 99 ? '99+' : unread}</span>}
-        </summary>
-      </details>
+      {/* Một menu duy nhất: máy tính nằm trên đầu trang, điện thoại nằm thành thanh ở cạnh dưới (đổi chỗ bằng CSS) */}
       <nav className="site-nav" aria-label="Điều hướng chính">
         <div className="nav-main">
           {groups.map((g) => g.items.length > 1
@@ -88,16 +83,14 @@ async function Nav({ market }: { market: MarketOpen }) {
             <>
               <Link className="nav-icon" href="/notifications" aria-label={unread ? `Thông báo, ${unread} chưa đọc` : 'Thông báo'} title="Thông báo">
                 <Icon name="notifications" />{unread > 0 && <span className="count-badge">{unread > 99 ? '99+' : unread}</span>}
-                <span className="nav-mobile-label">Thông báo</span>
               </Link>
               <details className="nav-drop nav-account" data-menu>
-                <summary>{viewer?.profile?.display_name ?? 'Tài khoản'}</summary>
+                <summary><Icon name="manage_accounts" /><span className="nav-account-name">{viewer?.profile?.display_name ?? 'Tài khoản'}</span></summary>
                 <div className="nav-panel right">
                   <Link className={`nav-plan${viewer?.isPremium ? ' pro' : ''}`} href="/nang-cap">
                     {viewer?.isPremium ? <>Gói Pro <span aria-hidden="true">✦</span></> : <>Gói Miễn phí · <strong>Nâng cấp Pro</strong></>}
                   </Link>
                   <hr />
-                  <Link href="/my">Của tôi</Link>
                   <Link href="/my/account">Tài khoản và bảo mật</Link>
                   {staff && <Link href="/admin">Quản trị</Link>}
                   <hr />
@@ -111,14 +104,6 @@ async function Nav({ market }: { market: MarketOpen }) {
             <Link className="btn pill" href="/login">Đăng nhập</Link>
           )}
         </div>
-      </nav>
-      <nav className="tab-bar" aria-label="Điều hướng nhanh">
-        {groups.map((g) => (
-          <NavLink key={g.key} href={g.items[0].href} also={[...g.items.map((i) => i.href), ...(g.also ?? [])]}>
-            <Icon name={g.icon} /><span>{g.label}</span>
-          </NavLink>
-        ))}
-        <NavLink href={mineHref}><Icon name="person" /><span>Của tôi</span></NavLink>
       </nav>
     </>
   )
