@@ -23,6 +23,8 @@ export const metadata: Metadata = {
   openGraph: { siteName: 'OpenCosmetic', locale: 'vi_VN', type: 'website' },
   title: { default: 'OpenCosmetic – Công thức mỹ phẩm nguồn mở', template: '%s · OpenCosmetic' },
   description: 'Cộng đồng chia sẻ công thức mỹ phẩm tự làm, có cảnh báo an toàn được kiểm duyệt. Giấy phép CC BY-SA 4.0.',
+  // Mã xác minh chủ trang của Google Search Console: bỏ đi thì mất quyền xem báo cáo tìm kiếm
+  verification: { google: 'mJnfx9SzXqdQDEuVs05mI4sScynYLF5QWSp4sGrFbz0' },
 }
 
 // Phông chữ của bộ nhận diện: Playfair Display cho tiêu đề, Raleway cho nội dung, Red Hat Mono cho số liệu / mã
