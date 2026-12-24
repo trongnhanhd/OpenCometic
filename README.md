@@ -17,6 +17,8 @@ Tài liệu: [Kiến trúc](docs/ARCHITECTURE.md) · [Lộ trình phát triển]
 | `/` | Công thức mở (cộng đồng đóng góp, CC BY-SA 4.0) đã xuất bản, tìm theo tên/nguyên liệu/INCI, lọc theo nhóm, độ khó, tag |
 | `/recipes/[slug]` | Cảnh báo an toàn, bảng thành phần có máy tính quy đổi gam theo mẻ, cách làm, dụng cụ, nhãn INCI, giấy phép và dòng ghi nguồn. Bình luận, đánh giá chi tiết (sao, dễ làm, cảm giác trên da / tóc, độ ổn định, số tuần đã dùng, loại da của người đánh giá, nhận xét; lọc theo loại da; người đã làm thử có nhãn và được xếp trước; điều hành viên ẩn đánh giá), “Tôi đã làm thử”, lưu công thức yêu thích, đề xuất cảnh báo mới (migration `20261212100000_recipe_reviews_favorites.sql`) |
 | `/recipes/[slug]/print` | Bản in có ô đánh dấu đã cân, dùng “In / Lưu PDF” của trình duyệt |
+| `/api/recipes?category=&skinType=&region=&difficulty=&tags=&isPro=&search=&sort=&page=&limit=` | Lọc và tìm công thức đang đăng, dạng JSON |
+| `/api/ingredients/top` | Top 10 nguyên liệu, dạng JSON, lưu đệm 2 giờ |
 | `/api/recipes/[slug]/csv?batch=50` | Tải bảng thành phần dạng CSV |
 | `/recipes/new`, `/recipes/[slug]/edit` | Thành viên soạn công thức: pha, nguyên liệu, %, nút “Tính nước vừa đủ”, các bước, dụng cụ, tag. Lưu thành nháp |
 | Bản đồ tạo công thức | 9 chặng từ yêu cầu tới hồ sơ, hiện với người soạn ở trình soạn, trang công thức, đi chợ, làm từng bước, nhật ký mẻ và hồ sơ, kết thúc ở trang Hoàn thành; chờ duyệt hoặc chờ ngày kiểm tra không chặn chặng sau, hồ sơ dẫn tới từng mục còn thiếu, mục phải chờ thì đặt ngày hẹn và báo lại ở chuông thông báo (`lib/reminders.ts`); luôn nêu một việc nên làm tiếp theo (`lib/journey.ts`, `components/journey/`) |

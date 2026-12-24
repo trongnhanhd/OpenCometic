@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { REGION_CODES } from '@/lib/legal'
 import { redirect } from 'next/navigation'
+import { invalidateTopIngredients } from '@/lib/api/ingredients.service'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
 import { normName } from '@/lib/ingredient-names'
@@ -35,6 +36,7 @@ export async function saveRecipeAction(payload: Record<string, unknown>): Promis
   const { data, error } = await supabase.rpc('save_recipe', { p: recipe })
   if (error) return { error: error.message }
   const saved = data as { id: string; slug: string }
+  invalidateTopIngredients()
   if (details) {
     const { error: e2 } = await supabase.rpc('save_recipe_details', {
       p_id: saved.id,
@@ -111,6 +113,7 @@ export async function changeStatusAction(form: FormData) {
   revalidatePath(`/recipes/${slug}`)
   revalidatePath('/my')
   revalidatePath('/admin')
+  if (!error) invalidateTopIngredients()
   if (error) await setFlash('err', error.message)
   else await setFlash('ok', form.get('status') === 'pending_review' ? 'Đã gửi duyệt. Điều hành viên sẽ xem xét công thức và các cảnh báo.' : 'Đã cập nhật trạng thái.')
   redirect(`/recipes/${slug}#gui-duyet`)
@@ -143,6 +146,7 @@ export async function setVisibilityAction(form: FormData) {
   })
   revalidatePath(`/recipes/${slug}`)
   revalidatePath('/admin')
+  if (!error) invalidateTopIngredients()
   if (error) await setFlash('err', error.message)
   else await setFlash('ok', form.get('visibility') === 'premium'
     ? 'Đã chuyển thành công thức Pro. Hoàn thiện các tiêu chuẩn Pro rồi gửi duyệt.'

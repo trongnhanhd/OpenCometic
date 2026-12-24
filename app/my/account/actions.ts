@@ -1,6 +1,7 @@
 'use server'
 
 import { redirect } from 'next/navigation'
+import { invalidateTopIngredients } from '@/lib/api/ingredients.service'
 import { createClient } from '@/lib/supabase/server'
 import { SITE_URL } from '@/lib/supabase/env'
 import { setFlash } from '@/lib/flash'
@@ -84,6 +85,7 @@ export async function deleteAccount(form: FormData) {
     await setFlash('err', `Chưa xoá được tài khoản: ${error.message}`)
     redirect(`${BACK}#xoa-tai-khoan`)
   }
+  invalidateTopIngredients()
   // Tài khoản không còn nên chỉ cần xoá cookie phiên trên trình duyệt này
   await supabase.auth.signOut({ scope: 'local' })
   await setFlash('ok', 'Tài khoản của bạn đã được xoá. Cảm ơn bạn đã đồng hành cùng OpenCosmetic.')

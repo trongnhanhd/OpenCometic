@@ -60,7 +60,8 @@ app/                          Next.js App Router
   recipes/editor-actions.ts   Lưu công thức, đổi trạng thái
   my/                         Công thức của tôi
   admin/                      Kiểm duyệt: cảnh báo, công thức, lịch sử, vai trò
-  api/recipes/[slug]/csv/     Tải bảng thành phần (CSV)
+  api/recipes/                Lọc công thức (JSON); [slug]/csv/ tải bảng thành phần
+  api/ingredients/top/        Top 10 nguyên liệu (JSON)
   login/, auth/               Đăng nhập bằng liên kết email, callback, đăng xuất
   about/                      Giới thiệu, giấy phép, miễn trừ
 components/                   RecipeEditor (client), Warnings
@@ -196,8 +197,18 @@ Hàm `review_warning()` dùng cho trang quản trị; trigger `safety_warnings_g
 
 | Đường dẫn | Nội dung |
 |---|---|
+| `GET /api/recipes` | Lọc, tìm, xếp, phân trang công thức đang đăng; chỉ trả các trường của thẻ |
+| `GET /api/ingredients/top` | 10 nguyên liệu có nhiều công thức dùng nhất, lưu đệm 2 giờ |
 | `GET /api/recipes/{slug}/csv?batch=50` | Bảng thành phần theo pha kèm gam, mở được bằng Excel |
 | Supabase REST (`/rest/v1/...`) | Dùng được trực tiếp với khóa công khai, chịu cùng RLS |
+
+Hai API JSON chia ba lớp trong `lib/api/`: `route.ts` chỉ khai đường dẫn, `*.controller.ts` đọc tham số và bắt lỗi, `*.service.ts` đọc dữ liệu.
+
+`GET /api/recipes` nhận `category`, `skinType` (gồm cả công thức cho mọi loại da), `region`, `difficulty`, `tags` (cách nhau bằng dấu phẩy, phải có đủ mọi tag), `isPro` (`true` hoặc `false`), `search`,
+`sort` (`name` mặc định, hoặc `rating`), `page` (từ 1), `limit` (mặc định 12, tối đa 48). Trả `{ items, page, limit, total, totalPages }`.
+Lỗi luôn có dạng `{ error: { code, message, fields? } }`: 400 `INVALID_QUERY` kèm từng tham số sai, 500 `INTERNAL` (chi tiết chỉ nằm trong nhật ký máy chủ).
+
+Bộ đệm Top 10 nằm trong bộ đệm dùng chung của Next.js. Server action nào thêm, sửa, đăng, gỡ hoặc xoá công thức thì gọi `invalidateTopIngredients()`.
 
 ## 9. Bảo mật và vận hành
 
