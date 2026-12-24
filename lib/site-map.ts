@@ -26,14 +26,14 @@ const page = (tail: string) => new RegExp(`${PART}/(${tail})$`)
 
 export const SITE_MAP: Record<StopKey, Sub[]> = {
   brief: [
-    { title: 'Tìm công thức', href: '/', at: /^\/($|top$|u\/|en(\/|$))/ },
+    { title: 'Tìm công thức', href: '/', at: /^\/($|top$|u\/|s\/|@|en(\/|$))/ },
     { title: 'Mẫu công thức', href: '/mau-cong-thuc', at: /^\/mau-cong-thuc(\/|$)/ },
     { title: 'Công thức đã lưu', href: '/my/favorites', at: /^\/(my\/(favorites|collections)$|collections\/)/ },
     { title: 'Hồ sơ da', href: '/my/skin', at: /^\/(my\/skin|skin-research)$/ },
     { title: 'Loại da phù hợp', href: (r) => `${r}#loai-da`, ids: ['loai-da'] },
     { title: 'Đặt công thức riêng', href: '/exclusive', at: /^\/exclusive(\/|$)/ },
     { title: 'Hướng dẫn', href: '/guide', at: /^\/(guide|about|offline)$/ },
-    { title: 'Của tôi', href: '/my', at: /^\/(my|my\/account|my\/(gioi-thieu|cua-hang|tiep-thi)|nang-cap|login|admin\/premium|admin\/shops|admin\/promotions|admin\/requests)$/ },
+    { title: 'Của tôi', href: '/my', at: /^\/(my|my\/account|my\/(gioi-thieu|cua-hang|tiep-thi|trang-rieng)|nang-cap|login|admin\/premium|admin\/shops|admin\/promotions|admin\/requests)$/ },
     { title: 'Trình soạn', href: '/recipes/new', at: /^\/recipes\/(new|[^/]+\/edit)$/, quiet: true },
   ],
   formula: [

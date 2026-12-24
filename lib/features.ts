@@ -122,6 +122,7 @@ export const PLAN_LIMITS: { label: string; free: string; premium: string }[] = [
   { label: 'Phiếu pha chế', free: 'Cảnh báo, bảng cân, các bước', premium: 'Thêm dụng cụ, sơ đồ, cân thực tế, nhật ký mẻ' },
   { label: 'Hồ sơ sản phẩm (PIF)', free: 'Danh mục kiểm tra mức sẵn sàng', premium: 'Lập, lưu, tải tệp, in hồ sơ' },
   { label: 'Đặt thiết kế', free: 'Không', premium: 'Công thức thiết kế riêng theo hồ sơ da' },
+  { label: 'Trang riêng @ten', free: 'Không', premium: 'Có, kèm lượt mở theo kênh' },
   { label: 'Bộ kit theo công thức', free: 'Xem và đặt mua', premium: 'Đăng bán bộ kit cho công thức mở và công thức Pro' },
 ]
 
@@ -210,6 +211,7 @@ export const PLAN_HIGHLIGHTS: Record<keyof typeof PLAN_NAME, { title: string; te
     { title: 'Hướng dẫn nguyên liệu', text: 'pH hiệu quả, nồng độ tối ưu theo tác dụng, nên kết hợp, cần tránh' },
     { title: 'Nhãn, pháp lý và đặt thiết kế', text: 'Phân tích thành phần không giới hạn, giới hạn từng chất tại 6 khu vực; đặt công thức thiết kế riêng theo hồ sơ da' },
     { title: 'Bán bộ kit', text: 'Đăng bán bộ nguyên liệu cân sẵn cho công thức bạn làm thành thạo; nhận đơn, trả lời và được người mua đánh giá' },
+    { title: 'Trang riêng', text: 'Địa chỉ @ten để đặt ở mạng xã hội, đếm lượt mở theo từng kênh' },
     { title: 'Hồ sơ sản phẩm (PIF)', text: 'Bản nháp hồ sơ thông tin sản phẩm ASEAN: phiếu công bố nháp, COA, SDS, phiếu kiểm nghiệm, danh mục việc còn thiếu' },
   ],
   business: [
