@@ -19,7 +19,7 @@ const POLL_FOR = 20 * 60_000
  * popup: hộp mã QR tự mở khi popupFor là đơn đang chờ, tự đóng khi đơn đó đã trả hoặc đã huỷ.
  */
 export default function PaymentWatcher({ table, orders, done, popupFor, popup }: {
-  table: 'premium_orders' | 'custom_requests'
+  table: 'premium_orders' | 'custom_requests' | 'kit_orders'
   orders: WatchedOrder[]
   /** Câu báo khi tiền đã về */
   done: string

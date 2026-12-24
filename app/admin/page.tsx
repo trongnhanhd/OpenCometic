@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { loadMarketOpen } from '@/lib/market-open'
 import { formatVnd } from '@/lib/labels'
+import { TO_SHIP } from '@/lib/kit-orders'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import Icon, { type IconName } from '@/components/Icon'
@@ -50,10 +51,12 @@ export default async function AdminPage() {
   type E = { id: number; entity_type: string; entity_id: string; from_status: string | null; to_status: string; note: string | null; created_at: string; actor: { display_name: string } | null }
 
   // Khu mua bán chưa có dữ liệu thì ẩn với mọi người; ở đây luôn có đường vào để tạo mục đầu tiên
-  const [market, { data: plans }, { count: pendingOrders }] = await Promise.all([
+  const [market, { data: plans }, { count: pendingOrders }, { count: kitsToShip }] = await Promise.all([
     loadMarketOpen(),
     supabase.from('premium_plans').select('price_vnd').eq('active', true).order('price_vnd').limit(1),
     supabase.from('premium_orders').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+    // Đơn bộ kit cần gửi: đã trả tiền, hoặc trả khi nhận hàng
+    supabase.from('kit_orders').select('id', { count: 'exact', head: true }).or(TO_SHIP),
   ])
   const planHint = [
     plans?.[0] ? `Giá từ ${formatVnd(plans[0].price_vnd)}` : 'Chưa mở bán gói nào',
@@ -76,6 +79,7 @@ export default async function AdminPage() {
     { href: !pendingSupplierRows && pendingClaims ? '/admin/suppliers#lien-ket' : '/admin/suppliers', title: 'Cửa hàng', hint: 'chờ duyệt, liên kết', icon: 'storefront', count: pendingSuppliers },
     { href: '/admin/community', title: 'Tin luật, tin tức', hint: 'chờ đối chiếu nguồn', icon: 'forum', count: pendingPosts },
     { href: '/admin/disputes', title: 'Khiếu nại đơn hàng', hint: 'đang mở', icon: 'local_shipping', count: openDisputes },
+    { href: '/admin/bo-kit', title: 'Đơn bộ kit', hint: 'cần gửi hàng', icon: 'inventory_2', count: kitsToShip, admin: true },
     { href: '/admin/appeals', title: 'Kháng nghị', hint: 'đang chờ', icon: 'history', count: openAppeals, admin: true },
     { href: '/admin/nominations', title: 'Đề cử điều hành viên', hint: 'đang mở', icon: 'groups', count: openNominations, admin: true },
   ]
@@ -111,6 +115,12 @@ export default async function AdminPage() {
             <Icon name="workspace_premium" />
             <span><strong>Quản trị gói</strong><span className="small muted">{planHint}</span></span>
           </Link>
+          {isAdmin && (
+            <Link className="shortcut" href="/admin/bo-kit?muc=gia">
+              <Icon name="inventory_2" />
+              <span><strong>Bộ kit của OpenCosmetic</strong><span className="small muted">Nhập giá, quy cách, tồn kho, phí gửi</span></span>
+            </Link>
+          )}
           {isAdmin && (
             <Link className="shortcut" href="/admin/link-mua">
               <Icon name="shopping_cart" />
