@@ -1,0 +1,48 @@
+name: Quét an toàn công thức
+
+# Chạy python/auto_audit_recipe.py trên cơ sở dữ liệu thật.
+#   - Mỗi giờ: công thức chờ duyệt chưa quét. Không có thì chỉ tốn một câu truy vấn.
+#   - Mỗi ngày khoảng 1:40 giờ Việt Nam: quét lại mọi công thức chờ duyệt và đang đăng, phòng khi bảng giới hạn đã đổi.
+# Dùng chung khoá bí mật SUPABASE_DB_URL_SG với sao lưu và áp migration. Chỉ ghi cột recipes.safety_audit_log.
+
+on:
+  schedule:
+    - cron: '20 * * * *'
+    - cron: '40 18 * * *'
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Quét lại mọi công thức chờ duyệt và đang đăng'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: recipe-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Quét an toàn
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DATABASE_URL: ${{ secrets.SUPABASE_DB_URL_SG }}
+      ALL: ${{ inputs.all || github.event.schedule == '40 18 * * *' }}
+    steps:
+      - name: Kiểm tra khoá bí mật
+        id: check
+        run: if [ -z "$DATABASE_URL" ]; then echo "::notice::Chưa cài SUPABASE_DB_URL_SG, bỏ qua."; echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.skip != 'true'
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.skip != 'true'
+        with:
+          python-version: '3.12'
+      - name: Quét
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          pip install --quiet "psycopg2-binary>=2.9"
+          python python/auto_audit_recipe.py $([ "$ALL" = "true" ] && echo --all)
