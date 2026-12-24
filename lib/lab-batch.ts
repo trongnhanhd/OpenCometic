@@ -173,6 +173,8 @@ export function legalWarnings(lines: BatchLine[], input: Pick<BatchInput, 'kind'
   return lines.flatMap(({ ing, pct }): BatchWarning[] => {
     if (isBanned(ing)) return [] // đã báo cấm, không cần báo thêm mức
     const hits = checkLegal(ing, pct, input.kind, ctx.areas, ctx.limits, form)
+    // checkLegal chỉ trả lỗi nặng nhất; xét ở 0 % để chất vừa vượt mức vừa không được hít vẫn báo đủ cả hai
+    const inhaled = checkLegal(ing, 0, input.kind, ctx.areas, ctx.limits, form).filter((h) => h.status === 'condition')
     const of = (status: LegalHit['status']) => hits.filter((h) => h.status === status)
     const warn = (found: LegalHit[], level: BatchWarning['level'], code: BatchWarning['code'], text: (areas: string, max: number | null) => string): BatchWarning[] => {
       if (!found.length) return []
@@ -187,7 +189,7 @@ export function legalWarnings(lines: BatchLine[], input: Pick<BatchInput, 'kind'
       ...warn(of('exceeds'), 'red', 'over_limit', (at, max) => (max === 0
         ? `${ing.name_vi} không được dùng cho loại sản phẩm này (${at}).`
         : `${ing.name_vi} ${vn(pct)}% vượt mức tối đa ${vn(max ?? 0)}% (${at}).`)),
-      ...warn(of('condition'), 'yellow', 'inhalation', (at) => `${ing.name_vi} không được dùng ở sản phẩm có thể hít vào phổi (${at}). Với dạng xịt hoặc bột rời, hãy đổi dạng hoặc bỏ chất này.`),
+      ...warn(inhaled, 'yellow', 'inhalation', (at) => `${ing.name_vi} không được dùng ở sản phẩm có thể hít vào phổi (${at}). Với dạng xịt hoặc bột rời, hãy đổi dạng hoặc bỏ chất này.`),
       ...warn(of('not_listed'), 'yellow', 'not_listed', (at) => `Chưa thấy ${ing.name_vi} trong danh mục chất bảo quản được phép (${at}). Cần đối chiếu văn bản gốc trước khi bán.`),
       ...warn(of('unverified'), 'yellow', 'unverified', (at) => `Chưa có giới hạn đã đối chiếu của ${ing.name_vi} ở ${at}.`),
     ]

@@ -17,6 +17,10 @@ export const OFFER_KIND: Record<Offer['kind'], string> = { mine: 'Giá của b�
 export const shopKey = (name: string) => name.normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase()
 export const perGram = (o: Pick<Offer, 'price_vnd' | 'pack_g'>) => o.price_vnd / o.pack_g
 
+/** Thêm giá vừa ghi, thay giá cũ của chính người dùng ở cùng nơi mua */
+export const withOffer = (offers: Offer[], o: Offer) =>
+  [...offers.filter((x) => !(x.kind === 'mine' && x.ingredient_id === o.ingredient_id && shopKey(x.supplier) === shopKey(o.supplier))), o]
+
 /** Giá mỗi gam rẻ nhất của từng nguyên liệu */
 export function cheapestPerGram(offers: Offer[]) {
   const m = new Map<string, number>()

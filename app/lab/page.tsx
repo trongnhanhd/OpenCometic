@@ -3,6 +3,10 @@ import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { decodeRows, type ProductType } from '@/lib/lab'
 import { loadLabData } from '@/lib/lab-load'
+import { grams } from '@/lib/basket'
+import { productForm } from '@/lib/design'
+import { loadOffers } from '@/lib/design-load'
+import { CATEGORY } from '@/lib/labels'
 import { ACTIVES } from '@/lib/skin-research'
 import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
 import FormulaLab, { type LabProfile } from '@/components/lab/FormulaLab'
@@ -15,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/lab' },
 }
 
-type SP = { f?: string; pt?: string; ph?: string; hs?: string; recipe?: string; src?: string }
+type SP = { f?: string; pt?: string; ph?: string; hs?: string; recipe?: string; src?: string; cat?: string; air?: string; g?: string }
 
 export default async function LabPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
@@ -23,23 +27,28 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
   // Mở từ một công thức thì cần tỷ lệ thật, khách không đọc được
   if (sp.recipe && !user) redirect(`/login?next=${encodeURIComponent(`/lab?recipe=${encodeURIComponent(sp.recipe)}`)}`)
 
-  const [data, profiles, recipe] = await Promise.all([
+  const [data, profiles, recipe, prices] = await Promise.all([
     loadLabData(),
     user ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }) : null,
     sp.recipe
-      ? supabase.from('recipes').select('author_id, title_vi, product_type, ph_min, ph_max, recipe_items(ingredient_id, percentage)').eq('slug', sp.recipe).maybeSingle()
+      ? supabase.from('recipes').select('author_id, title_vi, category, product_type, ph_min, ph_max, recipe_items(ingredient_id, percentage)').eq('slug', sp.recipe).maybeSingle()
       : null,
+    user ? loadOffers(supabase) : { offers: [], owned: [] },
   ])
 
   const known = new Set(data.ingredients.map((i) => i.id))
   let rows = decodeRows(sp.f).filter((r) => known.has(r.id))
   let pt: ProductType = sp.pt === 'rinse_off' ? 'rinse_off' : 'leave_on'
   let ph = sp.ph != null && sp.ph !== '' && Number.isFinite(Number(sp.ph)) ? Math.min(14, Math.max(0, Number(sp.ph))) : null
+  let category = sp.cat && Object.hasOwn(CATEGORY, sp.cat) ? sp.cat : 'face_care'
+  let airborne = sp.air === '1'
   let source: string | null = null
-  const r = recipe?.data as { author_id: string | null; title_vi: string; product_type: string; ph_min: number | null; ph_max: number | null; recipe_items: { ingredient_id: string; percentage: number }[] } | null | undefined
+  const r = recipe?.data as { author_id: string | null; title_vi: string; category: string; product_type: string; ph_min: number | null; ph_max: number | null; recipe_items: { ingredient_id: string; percentage: number }[] } | null | undefined
   if (r && !rows.length) {
     rows = (r.recipe_items ?? []).map((x) => ({ id: x.ingredient_id, pct: Number(x.percentage) })).filter((x) => known.has(x.id) && x.pct > 0)
     pt = r.product_type === 'rinse_off' ? 'rinse_off' : 'leave_on'
+    category = r.category
+    airborne = productForm(r.category, pt, r.title_vi).airborne
     if (r.ph_min != null || r.ph_max != null)
       ph = Math.round((((Number(r.ph_min ?? r.ph_max) + Number(r.ph_max ?? r.ph_min)) / 2)) * 100) / 100
     source = rows.length
@@ -81,6 +90,11 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
         initialPt={pt}
         initialPh={ph}
         source={source}
+        initialCategory={category}
+        initialAirborne={airborne}
+        initialBatchG={grams(sp.g, 100)}
+        initialOffers={prices.offers}
+        owned={prices.owned}
         loggedIn={!!user}
         pro={isPremium}
       />

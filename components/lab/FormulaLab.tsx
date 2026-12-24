@@ -2,14 +2,18 @@
 
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { CONCERN, CONCERN_SHORT, PREFERENCE, PREFERENCE_SHORT, SENSITIVITY, SKIN_TYPE, label } from '@/lib/labels'
+import { DEFAULT_KIT, withOffer, type Offer } from '@/lib/costing'
+import { indexLimits, OPEN_AREAS, type DesignData } from '@/lib/design'
+import { calculateBatch, type BatchIngredient, type BatchInput } from '@/lib/lab-batch'
+import { CATEGORY, CONCERN, CONCERN_SHORT, PREFERENCE, PREFERENCE_SHORT, SENSITIVITY, SKIN_TYPE, label } from '@/lib/labels'
 import { verdictClass } from '@/lib/skin'
 import { ACTIVES, buildSkeleton, type ProfileInput } from '@/lib/skin-research'
 import {
-  SEVERITY_LABEL, activeDoses, buildWarnings, composition, encodeRows, mergeRows, phBands, profileFit, skinScores, skinVerdict, traitDoses,
+  SEVERITY_LABEL, SEV_ORDER, activeDoses, buildWarnings, composition, encodeRows, mergeRows, phBands, profileFit, skinScores, skinVerdict, traitDoses,
   type LabData, type LabIngredient, type LabRow, type ProductType, type Warning,
 } from '@/lib/lab'
 import { ActiveDoseChart, CompositionBar, ContributionChart, PhWindowChart, SkinScoreBars, TraitDoseChart } from './charts'
+import { CostCard, WeighCard, batchToLab } from './BatchBlock'
 import EmulsionBlock from './EmulsionBlock'
 import LabFeel from './LabFeel'
 import IngredientPick, { loadFullList, pickOptions } from '../IngredientPick'
@@ -27,6 +31,11 @@ const MANUAL: ProfileInput = {
   skin_type: 'combination', sensitivity: 'low', concerns: [], preferences: [], allergies: null, pregnant_or_nursing: false,
   age_group: null, climate_zone: null, sun_exposure: null,
 }
+/** Một bộ kit; các mức còn lại như trình soạn công thức */
+const START_KIT: BatchInput['kit'] = { sets: 1, packaging: DEFAULT_KIT.packaging, labor: DEFAULT_KIT.labor, margin: DEFAULT_KIT.margin, waste: DEFAULT_KIT.waste, ship: DEFAULT_KIT.ship, buy: DEFAULT_KIT.buy }
+const toBatch = (i: LabIngredient): BatchIngredient => ({
+  id: i.id, name_vi: i.name_vi, inci_name: i.inci, functions: i.functions, allergens: i.allergens, phase_hint: i.phase_hint, typical_use_min: i.typical_min, typical_use_max: i.typical_max,
+})
 const SEV_GLYPH: Record<Warning['severity'], string> = { critical: '✕', serious: '!', warning: '▲', info: 'i' }
 
 export default function FormulaLab(props: {
@@ -38,6 +47,13 @@ export default function FormulaLab(props: {
   initialPt: ProductType
   initialPh: number | null
   source: string | null
+  initialCategory: string
+  /** dạng xịt hoặc bột rời: xét thêm chất không được hít vào phổi */
+  initialAirborne: boolean
+  initialBatchG: number
+  /** giá và nguyên liệu trong tủ của người đang đăng nhập */
+  initialOffers: Offer[]
+  owned: string[]
   loggedIn: boolean
   pro: boolean
 }) {
@@ -61,8 +77,25 @@ export default function FormulaLab(props: {
   const [pt, setPt] = useState<ProductType>(props.initialPt)
   const [phText, setPhText] = useState(props.initialPh != null ? String(props.initialPh).replace('.', ',') : '')
   const ph = parseNum(phText)
+  const [category, setCategory] = useState(props.initialCategory)
+  const [airborne, setAirborne] = useState(props.initialAirborne)
+  const [batchG, setBatchG] = useState(props.initialBatchG)
+  const [kit, setKit] = useState<BatchInput['kit']>(START_KIT)
+  const [offers, setOffers] = useState(props.initialOffers)
   const [copied, setCopied] = useState(false)
   const [allConcerns, setAllConcerns] = useState(false)
+
+  // Giới hạn pháp lý Việt Nam, ASEAN, EU và phổ của chất bảo quản tải sau khi trang đã mở
+  const [rules, setRules] = useState<DesignData | null>(null)
+  const [rulesFailed, setRulesFailed] = useState(false)
+  useEffect(() => {
+    const ctl = new AbortController()
+    fetch('/recipes/design-data', { signal: ctl.signal })
+      .then((res) => (res.ok ? (res.json() as Promise<DesignData>) : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then(setRules)
+      .catch(() => { if (!ctl.signal.aborted) setRulesFailed(true) })
+    return () => ctl.abort()
+  }, [])
 
   // Phân tích
   const items = useMemo(() => mergeRows(rows, data), [rows, data])
@@ -72,7 +105,18 @@ export default function FormulaLab(props: {
   const actives = useMemo(() => activeDoses(items, data, pt), [items, data, pt])
   const phInfo = useMemo(() => phBands(items), [items])
   const comp = useMemo(() => composition(items), [items])
-  const warnings = useMemo(() => buildWarnings({ items, data, pt, ph, profile, fit, scores }), [items, data, pt, ph, profile, fit, scores])
+  const ctx = useMemo(() => ({
+    limits: indexLimits(rules?.limits ?? []), areas: (rules?.areas ?? []).filter((a) => OPEN_AREAS.includes(a.code)), covers: rules?.covers ?? {}, offers, owned: new Set(props.owned),
+  }), [rules, offers, props.owned])
+  const batch = useMemo(() => calculateBatch(
+    { items: items.map((x) => ({ id: x.ing.id, pct: x.pct })), batchG, kind: pt, category, title: airborne ? 'xịt' : '', ph, kit },
+    { ...ctx, ingredients: new Map(items.map((x) => [x.ing.id, toBatch(x.ing)])) },
+  ), [items, batchG, pt, category, airborne, ph, kit, ctx])
+  const warnings = useMemo(() => {
+    const own = buildWarnings({ items, data, pt, ph, profile, fit, scores, legalChecked: !!rules })
+    // Chưa có giới hạn thì chưa kết luận được gì từ phép kiểm của mẻ
+    return rules ? [...batchToLab(batch), ...own].sort((a, b) => SEV_ORDER.indexOf(a.severity) - SEV_ORDER.indexOf(b.severity)) : own
+  }, [items, data, pt, ph, profile, fit, scores, rules, batch])
   const total = rows.reduce((s, r) => s + (r.id ? r.pct : 0), 0)
   const needed: Record<string, string[]> = {}
   for (const c of profile.concerns) for (const t of data.concernTraits[c] ?? []) (needed[t] ??= []).push(label(CONCERN, c).toLowerCase())
@@ -84,9 +128,12 @@ export default function FormulaLab(props: {
     if (f) q.set('f', f)
     q.set('pt', pt)
     if (ph != null) q.set('ph', String(ph))
+    if (category !== 'face_care') q.set('cat', category)
+    if (airborne) q.set('air', '1')
+    if (batchG !== 100) q.set('g', String(batchG))
     if (profileId) q.set('hs', profileId)
     return q.toString()
-  }, [rows, pt, ph, profileId])
+  }, [rows, pt, ph, category, airborne, batchG, profileId])
   useEffect(() => {
     window.history.replaceState(null, '', `/lab?${query}`)
   }, [query])
@@ -248,9 +295,15 @@ export default function FormulaLab(props: {
                 <option value="rinse_off">Rửa trôi</option>
               </select>
             </label>
+            <label className="small">Dùng cho<br />
+              <select value={category} onChange={(e) => setCategory(e.target.value)}>
+                {Object.entries(CATEGORY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              </select>
+            </label>
             <label className="small">pH dự kiến<br />
               <input inputMode="decimal" value={phText} onChange={(e) => setPhText(e.target.value)} placeholder="ví dụ: 5,5" />
             </label>
+            <label className="small row lab-air"><input type="checkbox" checked={airborne} onChange={(e) => setAirborne(e.target.checked)} /> Dạng xịt hoặc bột rời</label>
           </div>
           <table className="lab-rows">
             <thead><tr><th>Nguyên liệu</th><th className="num">%</th><th><span className="sr-only">Xoá</span></th></tr></thead>
@@ -284,7 +337,7 @@ export default function FormulaLab(props: {
           {rows.length > 0 && (
             <div className="row wrap">
               <Link className="btn small" href={props.loggedIn ? editorHref : `/login?next=${encodeURIComponent(editorHref)}`}>Mở trong trình soạn</Link>
-              <Link className="btn small secondary" href={`/shopping?d=${encodeURIComponent(encodeRows(rows))}&dg=50&dn=${encodeURIComponent('Bản nháp phòng pha chế')}`}>Đi chợ cho mẻ thử</Link>
+              <Link className="btn small secondary" href={`/shopping?d=${encodeURIComponent(encodeRows(rows))}&dg=${Math.round(batchG)}&dn=${encodeURIComponent('Bản nháp phòng pha chế')}`}>Đi chợ cho mẻ thử</Link>
               <button type="button" className="btn small secondary" onClick={copyLink}>{copied ? 'Đã chép liên kết' : 'Chép liên kết phân tích'}</button>
             </div>
           )}
@@ -340,6 +393,15 @@ export default function FormulaLab(props: {
                 </ul>
               </section>
             )}
+
+            {rulesFailed && <p className="notice small m-0" role="status">Chưa tải được giới hạn của Việt Nam và ASEAN nên cảnh báo mới xét theo EU. Tải lại trang để thử lại.</p>}
+
+            <WeighCard result={batch} batchG={batchG} onBatch={setBatchG} />
+            <CostCard
+              result={batch} kit={kit} setKit={(patch) => setKit((k) => ({ ...k, ...patch }))}
+              offers={offers} onOffer={(o) => setOffers((prev) => withOffer(prev, o))}
+              loggedIn={props.loggedIn} loginHref={`/login?next=${encodeURIComponent(`/lab?${query}`)}`}
+            />
 
             <EmulsionBlock items={items} data={data} pt={pt} onApply={loadRows} />
 
