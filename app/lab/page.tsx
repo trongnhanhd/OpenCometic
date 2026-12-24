@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { decodeRows, type ProductType } from '@/lib/lab'
 import { loadLabData } from '@/lib/lab-load'
@@ -29,9 +28,6 @@ type SP = { f?: string; pt?: string; ph?: string; hs?: string; recipe?: string; 
 export default async function LabPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
   const { supabase, user, isPremium } = await getViewer()
-  // Mở từ một công thức thì cần tỷ lệ thật, khách không đọc được
-  if (sp.recipe && !user) redirect(`/login?next=${encodeURIComponent(`/lab?recipe=${encodeURIComponent(sp.recipe)}`)}`)
-
   const [data, profiles, recipe, prices, buyLinks, mySkin] = await Promise.all([
     loadLabData(),
     user ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }) : null,

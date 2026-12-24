@@ -1,7 +1,7 @@
 'use client'
 
-import Link from 'next/link'
 import { Fragment, useState } from 'react'
+import LoginLink from '@/components/auth/LoginLink'
 import { BuyButtons, BuyList, BuyNote } from '@/components/BuyLinks'
 import { NumField, QuoteForm } from '@/components/recipes/design/fields'
 import type { BuyMap } from '@/lib/buy-links'
@@ -83,7 +83,7 @@ export function WeighCard({ result, batchG, onBatch }: { result: BatchResult; ba
 
 type Kit = BatchInput['kit']
 /** Giá vốn của mẻ, danh sách mua và giá bộ kit */
-export function CostCard({ result, kit, setKit, offers, onOffer, buyLinks, loggedIn, loginHref }: {
+export function CostCard({ result, kit, setKit, offers, onOffer, buyLinks, loggedIn, loginNext }: {
   result: BatchResult
   kit: Kit
   setKit: (patch: Partial<Kit>) => void
@@ -92,7 +92,8 @@ export function CostCard({ result, kit, setKit, offers, onOffer, buyLinks, logge
   /** link mua trên Shopee, Lazada; món đã có trong tủ thì không hiện */
   buyLinks: BuyMap
   loggedIn: boolean
-  loginHref: string
+  /** nơi quay lại sau khi đăng nhập */
+  loginNext: string
 }) {
   const [open, setOpen] = useState<string | null>(null)
   const { cost, kit: plan, batchG } = result
@@ -101,7 +102,7 @@ export function CostCard({ result, kit, setKit, offers, onOffer, buyLinks, logge
   if (!loggedIn) return (
     <section className="card lab-batch" id="gia-von">
       <h3 className="m-0">Giá vốn và bộ kit</h3>
-      <p className="small m-0"><Link href={loginHref}>Đăng nhập</Link> để ghi giá nguyên liệu, tính giá vốn của mẻ và giá bán bộ kit. Công thức đang nhập được giữ nguyên.</p>
+      <p className="small m-0"><LoginLink why="lab-cost" next={loginNext}>Đăng nhập</LoginLink> để ghi giá nguyên liệu, tính giá vốn của mẻ và giá bán bộ kit. Công thức đang nhập được giữ nguyên.</p>
       {buyable.length > 0 && <BuyList source="lab" items={buyable.map((i) => ({ id: i.id, name: i.name, note: `cần ${vn(i.gramsNeeded)} g`, links: buyLinks[i.id] }))} />}
     </section>
   )

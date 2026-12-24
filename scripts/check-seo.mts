@@ -3,10 +3,10 @@
  *   node scripts/check-seo.mts
  * 1. Mọi công thức và nguyên liệu trong data/json có tiêu đề, mô tả vừa độ dài kết quả tìm kiếm và không trùng nhau.
  * 2. Dữ kiện (loại da, độ khó, khu vực; INCI, chức năng, liều, giới hạn) nằm trong mô tả.
- * 3. HowTo của bản xem trước không lộ tỷ lệ hay nhiệt độ: hai thứ này chỉ dành cho thành viên.
+ * 3. HowTo có đủ tỷ lệ và lời các bước, đúng cấu trúc schema.org.
  */
 import { readFileSync } from 'node:fs'
-import { howToLd, ingredientMeta, limitFact, outlineSteps, recipeMeta } from '../lib/seo.ts'
+import { howToLd, ingredientMeta, limitFact, recipeMeta } from '../lib/seo.ts'
 
 let failed = 0
 const ok = (cond: boolean, msg: string) => {
@@ -45,15 +45,11 @@ ok(ings.length > 0 && ings.every((m) => m.title && m.description.length <= 175 &
 ok(new Set(ings.map((m) => m.title)).size === new Set(rows.map((i) => `${i.name_vi}|${i.inci_name}`.toLowerCase())).size, 'khác tên hoặc INCI thì khác tiêu đề')
 
 console.log('HowTo')
-const item = (name_vi: string) => ({ ingredient: { name_vi }, percentage: 12.5 })
-const steps = outlineSteps({
-  phases: [{ name_vi: 'Pha nước', temp_min: 70, items: [item('Nước cất'), item('Glycerin'), item('Nước cất')] }, { name_vi: 'Trống', items: [] }] as never,
-  equipment: [], contains_water: true, ph_min: 4.5, ph_max: 5.5,
-})
-ok(steps.map((x) => x.text).join('|') === 'Sát khuẩn dụng cụ và bao bì, cân đủ nguyên liệu theo cỡ mẻ.|Dùng Nước cất, Glycerin.|Mục tiêu pH 4,5–5,5.', 'mỗi pha một bước, bỏ pha trống, không lặp nguyên liệu')
-ok(!/12[.,]5|%|70/.test(JSON.stringify(steps)), 'không lộ tỷ lệ hay nhiệt độ')
-ok(outlineSteps({ phases: [], equipment: [], contains_water: true, ph_min: 5, ph_max: 6 }).length === 0, 'công thức Pro không có danh sách pha thì không có HowTo')
-const ld = JSON.parse(JSON.stringify(howToLd({ name: 'Cách làm X', path: '/recipes/x', minutes: 30, supplies: ['A'], tools: [], steps })))
+const ld = JSON.parse(JSON.stringify(howToLd({
+  name: 'Cách làm X', path: '/recipes/x', minutes: 30, supplies: [{ name: 'Glycerin', amount: '5%' }, { name: 'Nước' }], tools: [],
+  steps: [{ name: 'Bước 1', text: 'Đun pha nước tới 70 °C.' }, { name: 'Bước 2', text: 'Đo pH.' }],
+})))
 ok(ld.totalTime === 'PT30M' && ld.step[1].position === 2 && ld.step[1].url.endsWith('/recipes/x#buoc-2') && !('description' in ld), 'đúng cấu trúc schema.org')
+ok(ld.supply[0].requiredQuantity === '5%' && !('requiredQuantity' in ld.supply[1]) && ld.step[0].text.includes('70 °C'), 'có tỷ lệ và lời các bước')
 
 if (failed) { console.error(`${failed} kiểm thử lỗi`); process.exit(1) }

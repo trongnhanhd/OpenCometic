@@ -23,13 +23,14 @@ function temp(p: Phase) {
 }
 
 /**
+ * startBatch: cỡ mẻ mở sẵn, ví dụ cỡ khách chọn trước khi đăng nhập.
  * prices: giá mỗi gam (đồng) theo bảng giá riêng của người xem; null khi chưa đăng nhập.
  * tools: các nút khác của trang (lưu, thêm, cảnh báo), nằm cuối hàng nút.
  * editor: nút mở công thức trong trình soạn, tuỳ quyền của người xem.
  * community: giá mỗi gam rẻ nhất do cộng đồng báo (trung vị theo cửa hàng), dùng khi người xem chưa ghi giá riêng.
  */
-export default function BatchCalculator({ slug, phases, defaultBatch, prices = null, community = {}, editor, tools }: { slug: string; phases: Phase[]; defaultBatch: number; prices?: Record<string, number> | null; community?: Record<string, number>; editor?: ReactNode; tools?: ReactNode }) {
-  const [batch, setBatch] = useState<number>(defaultBatch)
+export default function BatchCalculator({ slug, phases, defaultBatch, startBatch = defaultBatch, prices = null, community = {}, editor, tools }: { slug: string; phases: Phase[]; defaultBatch: number; startBatch?: number; prices?: Record<string, number> | null; community?: Record<string, number>; editor?: ReactNode; tools?: ReactNode }) {
+  const [batch, setBatch] = useState<number>(startBatch)
   const valid = Number.isFinite(batch) && batch > 0 && batch <= 100000
   const g = (pct: number) => (valid ? (Math.round(pct * batch) / 100).toFixed(2) : '–')
   const total = phases.flatMap((p) => p.items).reduce((s, i) => s + i.percentage, 0)
@@ -49,12 +50,12 @@ export default function BatchCalculator({ slug, phases, defaultBatch, prices = n
   const vnd = (n: number | null) => (n == null ? '' : `${Math.round(n).toLocaleString('vi-VN')} đ`)
   const tiny = valid ? phases.flatMap((p) => p.items).filter((i) => i.percentage > 0 && (i.percentage * batch) / 100 < 1) : []
 
-  const presets = [...new Set([30, 50, 100, 250, 500, 1000, defaultBatch])].sort((x, y) => x - y)
+  const presets = [...new Set([30, 50, 100, 200, 500, 1000, defaultBatch])].sort((x, y) => x - y)
   const totalOk = Math.abs(total - 100) < 0.05
   const fmt = (n: number) => n.toLocaleString('vi-VN', { maximumFractionDigits: 2 })
 
   return (
-    <section className="formula-card">
+    <section id="bang-thanh-phan" className="formula-card">
       <div className="formula-head">
         <h3>Bảng thành phần theo pha</h3>
         <span className="mono small muted">Mẻ chuẩn: {defaultBatch} g</span>

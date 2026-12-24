@@ -50,3 +50,25 @@ export function onLabChange(cb: () => void) {
   window.addEventListener('storage', cb)
   return () => window.removeEventListener('storage', cb)
 }
+
+/** Phần khách nhập tay mà địa chỉ trang không giữ: hồ sơ da và các mức tính giá. Trả lại sau khi đăng nhập. */
+const DRAFT_KEY = 'oc-lab-khach'
+export type LabDraft<P, K> = { f: string; profile: P; kit: K; at: number }
+
+export function rememberDraft<P, K>(d: Omit<LabDraft<P, K>, 'at'>) {
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...d, at: Date.now() }))
+  } catch { /* chế độ riêng tư hoặc hết chỗ */ }
+}
+
+/** Lấy ra và xoá; chỉ trả lại khi vẫn là công thức đó và mới trong hai giờ */
+export function takeDraft<P, K>(f: string): LabDraft<P, K> | null {
+  try {
+    const d = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? 'null') as LabDraft<P, K> | null
+    if (!d) return null
+    localStorage.removeItem(DRAFT_KEY)
+    return d.f === f && !!d.profile && !!d.kit && Date.now() - d.at < 7_200_000 ? d : null
+  } catch {
+    return null
+  }
+}

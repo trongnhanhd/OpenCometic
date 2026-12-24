@@ -8,7 +8,9 @@ import { PRICE_STAT_SELECT, cheapestByIngredient, type PriceStat } from '@/lib/s
 import UserLink from '@/components/UserLink'
 import { notFound, redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
-import { loadForkTree, loadRecipe, loadRecipePreview } from '@/lib/recipes'
+import { grams } from '@/lib/basket'
+import { loadForkTree, loadRecipe } from '@/lib/recipes'
+import SaveAfterLogin from '@/components/auth/SaveAfterLogin'
 import RecipePreview from '@/components/recipes/RecipePreview'
 import ForkTree from '@/components/ForkTree'
 import ShareButtons from '@/components/ShareButtons'
@@ -85,13 +87,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   }
 }
 
-export default async function RecipePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ kv?: string | string[]; hs?: string; rv?: string }> }) {
+export default async function RecipePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ kv?: string | string[]; hs?: string; rv?: string; me?: string }> }) {
   const { slug } = await params
   const sp = await searchParams
   const [{ supabase, user, profile, isStaff, isAdmin, isPremium }, market] = await Promise.all([getViewer(), loadMarketOpen()])
-  // Khách chỉ xem bản giới thiệu của công thức đang đăng; bản nháp hay công thức riêng thì mời đăng nhập
+  // Khách và máy tìm kiếm đọc trọn công thức mở đang đăng, công thức Pro chỉ phần giới thiệu; bản nháp hay công thức riêng thì mời đăng nhập
   if (!user) {
-    const preview = await loadRecipePreview(supabase, slug)
+    const preview = await loadRecipe(supabase, slug)
     if (!preview || preview.status !== 'published') redirect(`/login?next=${encodeURIComponent(`/recipes/${slug}`)}`)
     const buyKit = preview.visibility === 'public' && market.kit_shop && (await supabase.rpc('kit_sellable', { p_recipe_id: preview.id })).data === true
     const match = (await skinMatches(supabase, [preview.id], await loadMySkin())).get(preview.id)
@@ -440,7 +442,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         ) : (
           <>
             <h2 className="sr-only">Thành phần</h2>
-            <BatchCalculator slug={r.slug} phases={calcPhases} defaultBatch={r.default_batch_g} prices={myPrices} community={communityPrices} editor={openEditor} tools={tools} />
+            <BatchCalculator slug={r.slug} phases={calcPhases} defaultBatch={r.default_batch_g} startBatch={grams(sp.me, r.default_batch_g)} prices={myPrices} community={communityPrices} editor={openEditor} tools={tools} />
           </>
         )}
         {showChecks && (
@@ -1260,6 +1262,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         </div>
       )}
 
+      {user && published && <SaveAfterLogin recipeId={r.id} slug={r.slug} saved={isFavorite} />}
       <RecipeTabs
         tabs={[
           { key: 'thanh-phan', label: 'Thành phần', content: ingredientsTab },

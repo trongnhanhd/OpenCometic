@@ -1,12 +1,17 @@
 // Kiểm tra trang nào cần đăng nhập, nhất là phần mở cho khách tới từ liên kết tiếp thị và trang @ten: node scripts/check-login-gate.mts
 import assert from 'node:assert/strict'
-import { requiresLogin } from '../lib/login-gate.ts'
+import { gateMessage, requiresLogin } from '../lib/login-gate.ts'
+import { loginHref, loginWhy, LOGIN_WHY, nameFromEmail } from '../lib/login-prompt.ts'
 
 const shop = '22222222-2222-4222-8222-222222222222'
 const visitor = [`tl_${shop}`]
 const cases: [string, string, string[], boolean][] = [
   ['/recipes/gel-lo-hoi', '', [], false],
   ['/recipes/gel-lo-hoi/lam', '', visitor, true],
+  ['/recipes/new', '', [], true],
+  ['/recipes/gel-lo-hoi/print', '?batch=100', [], true],
+  ['/lab', '?f=aqua:70', [], false],
+  ['/lab/phieu', '?f=aqua:70', [], true],
   ['/kits', '', [], true],
   ['/kits/12', '', [], true],
   ['/kits/12', '', visitor, false],
@@ -22,4 +27,13 @@ const cases: [string, string, string[], boolean][] = [
   ['/shopping', '', visitor, true],
 ]
 for (const [path, search, cookies, want] of cases) assert.equal(requiresLogin(path, search, cookies), want, `${path}${search}`)
+assert.match(gateMessage('/recipes/new?lab=aqua:70')!, /tạo và lưu/)
+assert.match(gateMessage('/recipes/x/mua?g=50')!, /mua nguyên liệu/)
+assert.match(gateMessage('/lab/phieu?f=aqua:70')!, /tính năng này/)
+assert.equal(gateMessage('/recipes/x'), null)
+// Địa chỉ quay lại giữ trọn công thức đang nhập và #neo
+assert.equal(new URLSearchParams(loginHref('/lab?f=aqua:70,glycerin:5&g=200#can-me').split('?')[1]).get('next'), '/lab?f=aqua:70,glycerin:5&g=200#can-me')
+assert.equal(loginWhy('batch'), LOGIN_WHY.batch)
+for (const x of [undefined, 'toString', 'la']) assert.equal(loginWhy(x), LOGIN_WHY.hello)
+assert.deepEqual(['minh.thu+shop@vidu.com', 'an@x.vn', null].map(nameFromEmail), ['minh.thu', 'an', ''])
 console.log(`Trang cần đăng nhập: ${cases.length} trường hợp đạt`)

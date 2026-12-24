@@ -1,8 +1,8 @@
 'use client'
 
-import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { quoteRecipeKit, type Result } from '@/app/kits/shop-actions'
+import LoginLink from '@/components/auth/LoginLink'
 import Icon from '@/components/Icon'
 import { KIT_MAX_G, KIT_MIN_G, KIT_SIZES, batchesText, canBuy, fmtG, kitTotals, needText, packText, type KitItem, type KitQuote, type KitSource } from '@/lib/kit-orders'
 import { formatVnd } from '@/lib/labels'
@@ -145,12 +145,12 @@ export default function RecipeKitBuilder({ source, title, grams: first = KIT_SIZ
   )
 }
 
-/** Nút mở hộp chọn bộ kit. Khách được đưa tới trang đăng nhập rồi quay lại, vì lượng gam cho biết tỷ lệ của công thức. */
+/** Nút mở hộp chọn bộ kit. Khách thì mở hộp đăng nhập tại chỗ rồi quay lại. */
 export function KitBuilderButton({ loggedIn, loginNext, className = 'btn pill small-btn', ...props }: Props & { loggedIn: boolean; loginNext: string; className?: string }) {
   const [open, setOpen] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => { if (open) dialog.current?.showModal() }, [open])
-  if (!loggedIn) return <Link className={className} href={`/login?next=${encodeURIComponent(loginNext)}`}>Mua bộ kit</Link>
+  if (!loggedIn) return <LoginLink className={className} why="kit" next={loginNext}>Mua bộ kit</LoginLink>
   const close = () => dialog.current?.close()
   return (
     <>
