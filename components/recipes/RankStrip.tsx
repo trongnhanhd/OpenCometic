@@ -1,26 +1,24 @@
 import Link from 'next/link'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import Icon from '@/components/Icon'
+import { getTopIngredients } from '@/lib/api/ingredients.service'
 
 type Rated = { rating_avg: number; rating_count: number; recipe: { id: string; slug: string; title_vi: string } }
-type Usage = { ingredient_id: string; recipe_count: number }
 const vn1 = (n: number) => n.toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 
 /**
  * Bảng xếp hạng gọn trong thư viện mở: công thức theo điểm sao trung bình (hoà thì nhiều đánh giá hơn đứng trước),
- * nguyên liệu theo số công thức đang xuất bản có dùng.
+ * nguyên liệu theo số công thức đang xuất bản có dùng (lưu đệm 2 giờ, chung nguồn với /api/ingredients/top).
  */
 export default async function RankStrip({ supabase }: { supabase: SupabaseClient }) {
-  const [{ data: ratedData }, { data: usageData }] = await Promise.all([
+  const [{ data: ratedData }, usage] = await Promise.all([
     supabase.from('recipe_facets').select('rating_avg, rating_count, recipe:recipes!inner(id, slug, title_vi)').eq('is_pro', false).not('rating_avg', 'is', null)
       .order('rating_avg', { ascending: false, nullsFirst: false }).order('rating_count', { ascending: false }).order('title_vi').order('recipe_id').limit(10),
-    supabase.from('ingredient_usage').select('ingredient_id, recipe_count').order('recipe_count', { ascending: false }).order('ingredient_id').limit(10),
+    // Lỗi thì ẩn bảng nguyên liệu, không làm hỏng cả trang chủ
+    getTopIngredients().then((t) => t.items, (e) => { console.error(e); return [] }),
   ])
   const rated = (ratedData ?? []) as unknown as Rated[]
-  const usage = (usageData ?? []) as Usage[]
-  const { data: ingData } = usage.length ? await supabase.from('ingredients').select('id, name_vi').in('id', usage.map((u) => u.ingredient_id)) : { data: [] }
-  const ingName = new Map(((ingData ?? []) as { id: string; name_vi: string }[]).map((i) => [i.id, i.name_vi]))
-  const maxUse = Math.max(1, ...usage.map((u) => u.recipe_count))
+  const maxUse = Math.max(1, ...usage.map((u) => u.recipeCount))
 
   type Row = { key: string; href: string; name: string; sub: string; value: string; pct: number }
   const boards: { key: string; title: string; hint: string; icon: 'favorite' | 'biotech'; rows: Row[] }[] = [
@@ -30,7 +28,7 @@ export default async function RankStrip({ supabase }: { supabase: SupabaseClient
     },
     {
       key: 'nguyen-lieu', title: 'Hạng nguyên liệu', hint: 'Số công thức có dùng', icon: 'biotech',
-      rows: usage.map((u) => ({ key: u.ingredient_id, href: `/ingredients/${encodeURIComponent(u.ingredient_id)}`, name: ingName.get(u.ingredient_id) ?? u.ingredient_id, sub: '', value: `${u.recipe_count} công thức`, pct: (u.recipe_count / maxUse) * 100 })),
+      rows: usage.map((u) => ({ key: u.id, href: `/ingredients/${encodeURIComponent(u.id)}`, name: u.name, sub: '', value: `${u.recipeCount} công thức`, pct: (u.recipeCount / maxUse) * 100 })),
     },
   ]
   const list = (rows: Row[], from: number) => (

@@ -2,6 +2,7 @@
 
 import { revalidatePath, updateTag } from 'next/cache'
 import { redirect } from 'next/navigation'
+import { invalidateTopIngredients } from '@/lib/api/ingredients.service'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
 import { PHOTO_BUCKET } from '@/lib/photos'
@@ -37,6 +38,7 @@ export async function moderateRecipes(action: string, ids: string[], note: strin
   const paths = rows.flatMap((r) => (r.ok ? r.photo_paths ?? [] : []))
   if (action === 'delete' && paths.length) await supabase.storage.from(PHOTO_BUCKET).remove(paths)
   revalidatePath('/', 'layout')
+  invalidateTopIngredients()
   updateTag('ingredients') // trang nguyên liệu lưu đệm cảnh báo và công thức đang dùng
   return { done: rows.filter((r) => r.ok).length, failed: rows.filter((r) => !r.ok).map((r) => ({ title: r.title, message: r.message ?? 'Không rõ lý do' })) }
 }
