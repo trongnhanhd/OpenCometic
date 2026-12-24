@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opencosmetic"
+version = "0.1.0"
+description = "Phân tích bảng thành phần mỹ phẩm (INCI) và liên kết mua hàng, đọc dữ liệu từ Supabase"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+postgres = ["psycopg2-binary>=2.9"]
+supabase = ["supabase>=2.10"]
+redis = ["redis>=5"]
+dev = ["psycopg2-binary>=2.9", "pytest>=8"]
+
+[tool.setuptools]
+packages = ["opencosmetic"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 150

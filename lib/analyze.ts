@@ -2,9 +2,9 @@
  * "Pháp lý và chức năng": phân tích một công thức nhập theo tên INCI.
  * Hàm thuần (không gọi mạng) để trang máy chủ truyền dữ liệu vào và hiển thị kết quả.
  */
-import type { LegalRegion } from './legal'
-import { checkHazards, type HazardHit } from './hazards'
-import { splitLabel } from './decode'
+import type { LegalRegion } from './legal.ts'
+import { checkHazards, type HazardHit } from './hazards.ts'
+import { splitLabel } from './decode.ts'
 
 export type AnalyzeIngredient = {
   id: string

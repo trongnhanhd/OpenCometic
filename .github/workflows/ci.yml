@@ -47,6 +47,17 @@ jobs:
       - run: scripts/test-db.sh
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/oc_test
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e "python[dev]"
+      - name: Module Python (so kết quả với bản TypeScript và SQL)
+        run: pytest python
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/oc_test
 
   data:
     name: Kiểm tra bộ dữ liệu và seed
