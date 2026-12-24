@@ -23,9 +23,7 @@ export async function loadOffers(supabase: { rpc: (fn: 'shop_offers', args: { p_
 /** Khuyến mãi dùng được cho một bộ kit */
 export const kitOffers = (offers: Offer[], kitId: number) => offers.filter((o) => o.channel === 'kits' && (o.kit_id == null || o.kit_id === kitId))
 
-/** Cookie nhớ người tiếp thị đã đưa khách tới một cửa hàng, giữ 30 ngày */
-export const affiliateCookie = (owner: string) => `tl_${owner}`
-export const AFFILIATE_DAYS = 30
+export { AFFILIATE_DAYS, affiliateCookie } from './affiliate'
 
 export type ShopCommission = {
   id: number; member_id: string | null; owner_id: string | null; order_id: number | null; base_vnd: number; pct: number; amount_vnd: number; status: string

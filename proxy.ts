@@ -42,7 +42,7 @@ export async function proxy(request: NextRequest) {
   const user = auth?.claims.sub
 
   const { pathname, search } = request.nextUrl
-  if (!user && requiresLogin(pathname)) {
+  if (!user && requiresLogin(pathname, search, request.cookies.getAll().map((c) => c.name))) {
     const login = request.nextUrl.clone()
     login.pathname = '/login'
     login.search = ''

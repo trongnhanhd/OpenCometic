@@ -8,7 +8,7 @@ import TrustBadge from '@/components/TrustBadge'
 import KitOrderCard from '@/components/KitOrderCard'
 import KitForm from '@/components/KitForm'
 import { getViewer } from '@/lib/supabase/server'
-import { loadRecipe } from '@/lib/recipes'
+import { loadRecipe, loadRecipePreview } from '@/lib/recipes'
 import { fmtTime } from '@/lib/forum'
 import { loadProvinces } from '@/lib/sharing'
 import { loadTrust, myFeedback } from '@/lib/trust'
@@ -36,7 +36,8 @@ export default async function KitPage({ params, searchParams }: { params: Promis
   const isSeller = user?.id === k.seller_id
   const back = `/kits/${id}`
   const [r, provinces, { data: reqData }, { data: countData }, offers, { data: affiliate }] = await Promise.all([
-    loadRecipe(supabase, k.recipe.slug),
+    // Khách chưa đăng nhập (tới từ liên kết tiếp thị) chỉ thấy tên nguyên liệu, không có tỷ lệ
+    user ? loadRecipe(supabase, k.recipe.slug) : loadRecipePreview(supabase, k.recipe.slug),
     loadProvinces(supabase),
     user ? supabase.from('kit_requests').select(KIT_REQUEST_SELECT).eq('kit_id', id).order('created_at', { ascending: false }) : Promise.resolve({ data: [] }),
     supabase.from('kit_request_counts').select('accepted').eq('kit_id', id).maybeSingle(),
@@ -102,13 +103,13 @@ export default async function KitPage({ params, searchParams }: { params: Promis
               {items.length > 0 ? (
                 <div className="table-wrap data-table">
                   <table>
-                    <thead><tr><th>Pha</th><th>Nguyên liệu</th><th className="num">Lượng</th><th>Trong bộ</th></tr></thead>
+                    <thead><tr><th>Pha</th><th>Nguyên liệu</th>{user && <th className="num">Lượng</th>}<th>Trong bộ</th></tr></thead>
                     <tbody>
                       {items.map((i) => (
                         <tr key={i.id} className={excluded.has(i.ingredient.id) ? 'muted' : ''}>
                           <td>{i.phase}</td>
                           <td>{i.ingredient.name_vi} <span className="muted small mono">{i.ingredient.inci_name}</span></td>
-                          <td className="num mono">{i.is_qs ? 'vừa đủ' : `${fmtG(Number(i.percentage) * scale)} g`}</td>
+                          {user && <td className="num mono">{i.is_qs || !('percentage' in i) ? 'vừa đủ' : `${fmtG(Number(i.percentage) * scale)} g`}</td>}
                           <td>{excluded.has(i.ingredient.id) ? 'Tự chuẩn bị' : '✓'}</td>
                         </tr>
                       ))}
@@ -121,6 +122,7 @@ export default async function KitPage({ params, searchParams }: { params: Promis
                   {r.visibility === 'premium' && <>Khối lượng từng nguyên liệu và quy trình dành cho thành viên Pro. <Link href="/nang-cap#goi">Nâng cấp Pro</Link></>}
                 </p>
               )}
+              {!user && <p className="small muted"><Link href={`/login?next=${encodeURIComponent(back)}`}>Đăng nhập</Link> để xem lượng từng nguyên liệu và cách làm.</p>}
               {k.description && <p className="prewrap">{k.description}</p>}
               <p className="small muted">Làm theo các bước và cảnh báo ở <Link href={`/recipes/${r.slug}`}>trang công thức</Link>. OpenCosmetic không trung gian thanh toán; người mua và người bán tự thoả thuận.</p>
             </section>
