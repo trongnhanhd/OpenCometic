@@ -52,10 +52,15 @@ type Params = { id: string }
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { id } = await params
   const { supabase, user } = await getViewer()
-  const data = (await loadIngredientCore(supabase, id, !!user))?.ing
-  if (!data) return { title: 'Không tìm thấy' }
+  const core = await loadIngredientCore(supabase, id, !!user)
+  if (!core) return { title: 'Không tìm thấy' }
+  const data = core.ing
+  const { title, description } = ingredientMeta(data, ingredientArticle(id)?.lead, core.limits)
   return {
-    ...ingredientMeta(data, ingredientArticle(id)?.lead),
+    title: { absolute: title },
+    description,
+    openGraph: { type: 'article', siteName: 'OpenCosmetic', locale: 'vi_VN', url: `/ingredients/${id}`, title, description, images: ['/opengraph-image'] },
+    twitter: { card: 'summary_large_image', title, description },
     alternates: { canonical: `/ingredients/${id}` },
     robots: data.status === 'approved' ? undefined : { index: false, follow: false },
   }
