@@ -9,6 +9,8 @@ Dùng cho phân tích R&D, script và dịch vụ Python riêng. Trang web chạ
 | `opencosmetic/catalog.py` | Danh mục nguyên liệu, quy định đã lập chỉ mục; cache `lru_cache` và Redis (tuỳ chọn) |
 | `opencosmetic/decode.py` | Ước lượng % từ thứ tự trên nhãn theo vạch 1% |
 | `opencosmetic/inci.py` | Nhận tên, cảnh báo pháp lý VN, ASEAN, EU, chấm điểm năm loại da |
+| `opencosmetic/audit.py` | Quét một công thức cộng đồng theo giới hạn VN, ASEAN, EU và phần phối hợp chất |
+| `auto_audit_recipe.py` | Quét hàng loạt, ghi vào `recipes.safety_audit_log` |
 | `opencosmetic/affiliate.py` | Gắn link mua, đếm lượt bấm, báo cáo |
 
 ## Cài và chạy
@@ -34,6 +36,16 @@ data = shop.attach_analysis(result.to_dict())  # hoặc shop.attach_lab(batch, e
 url = shop.click("ing_glycerin", "shopee", "Tên shop", "inci")  # đếm một lượt, trả link để chuyển hướng
 shop.report(days=30, by="seller", guess=RevenueGuess(conversion=0.02, order_vnd=200_000, commission=0.05))
 ```
+
+## Quét công thức cộng đồng
+
+```bash
+python python/auto_audit_recipe.py                    # công thức chờ duyệt chưa quét
+python python/auto_audit_recipe.py --all              # quét lại cả bản đang đăng, sau khi sửa bảng giới hạn
+python python/auto_audit_recipe.py rcp_abc --dry-run  # chỉ in báo cáo
+```
+
+Cần chuỗi kết nối Postgres hoặc khoá secret. `.github/workflows/recipe-audit.yml` chạy tự động mỗi giờ. Quy trình duyệt: xem [docs/MODERATION.md](../docs/MODERATION.md).
 
 ## Cần biết
 

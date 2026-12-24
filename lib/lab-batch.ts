@@ -196,7 +196,7 @@ export function legalWarnings(lines: BatchLine[], input: Pick<BatchInput, 'kind'
   })
 }
 
-const ALLERGEN_NAME: Record<string, string> = {
+export const ALLERGEN_NAME: Record<string, string> = {
   tree_nut: 'hạt cây', peanut: 'đậu phộng', soy: 'đậu nành', gluten: 'gluten', wheat: 'lúa mì', milk: 'sữa', egg: 'trứng', fish: 'cá', sesame: 'mè',
   lupin: 'đậu lupin', lanolin: 'lanolin', propolis: 'keo ong', bee_venom: 'nọc ong', asteraceae: 'họ cúc',
 }

@@ -76,6 +76,15 @@ class Limit:
     #: % nguyên liệu tối đa, đã quy đổi khi luật tính theo axit
     max_as_is: float
     ref: str | None
+    #: Như ghi trong luật: tính theo nguyên liệu (as_is) hoặc theo axit (as_acid)
+    max_pct: float = 0.0
+    basis: str = "as_is"
+    acid_factor: float = 1.0
+    #: Mức riêng khi sản phẩm lưu trên da là loại dưỡng thể hoặc cho môi
+    max_body: float | None = None
+    max_lip: float | None = None
+    #: Không dùng cho sản phẩm có thể hít vào phổi
+    no_inhalation: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -161,7 +170,12 @@ def build_catalog(t: Tables) -> Catalog:
 
     limits: defaultdict[str, list[Limit]] = defaultdict(list)
     for r in t["regulatory_limits"]:
-        limits[r["ingredient_id"]].append(Limit(r["jurisdiction"], r["product_type"], r["max_pct"] / r["acid_factor"], r["ref"]))
+        limits[r["ingredient_id"]].append(
+            Limit(
+                r["jurisdiction"], r["product_type"], r["max_pct"] / r["acid_factor"], r["ref"], r["max_pct"], r["basis"], r["acid_factor"],
+                r["max_pct_body"], r["max_pct_lip"], r["no_inhalation"],
+            )
+        )  # fmt: skip
 
     links: dict[tuple[str, str], tuple[Row, ...]] = {}
     for kind, table in (("ingredient", "ingredients"), ("equipment", "equipment")):

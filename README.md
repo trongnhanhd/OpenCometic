@@ -8,7 +8,7 @@ Mọi cảnh báo an toàn phải được điều hành viên duyệt, và **c�
 - **Triển khai:** Vercel
 - **Giấy phép:** mã nguồn MIT (`LICENSE`), công thức và cảnh báo CC BY-SA 4.0
 
-Tài liệu: [Kiến trúc](docs/ARCHITECTURE.md) · [Lộ trình phát triển](docs/ROADMAP.md)
+Tài liệu: [Kiến trúc](docs/ARCHITECTURE.md) · [Lộ trình phát triển](docs/ROADMAP.md) · [Kiểm duyệt công thức](docs/MODERATION.md)
 
 ## Có gì trong bản này
 

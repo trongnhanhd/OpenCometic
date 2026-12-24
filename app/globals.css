@@ -3222,3 +3222,9 @@ form.editor label.water-check { margin: 0 0 1rem; }
   .kit-dialog { width: 100vw; max-height: 94dvh; margin: auto 0 0; border: 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
   .kit-dialog-in { max-height: 94dvh; }
 }
+/* Kết quả máy quét trong danh sách kiểm duyệt */
+.audit { margin-top: 0.4rem; } .bulk-body .audit > summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.5rem; padding: 0; border: 0; background: none; width: fit-content; }
+.audit > summary .small { text-decoration: underline dotted; text-underline-offset: 3px; }
+.audit-list, .audit-history { margin: 0.5rem 0; padding: 0; list-style: none; display: grid; gap: 0.35rem; }
+.audit-list li { padding-left: 0.6rem; border-left: 3px solid var(--warn); overflow-wrap: anywhere; } .audit-list li.red { border-color: var(--danger); }
+.audit-history li { overflow-wrap: anywhere; }
