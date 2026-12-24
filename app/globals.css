@@ -3131,3 +3131,9 @@ form.editor label.water-check { margin: 0 0 1rem; }
 .dispute-box:has(> p) { padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); }
 .dispute-photos { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .dispute-photos img { width: 96px; height: 96px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--line); }
+
+/* Quản trị gói: tên và giá mỗi thứ một dòng, ô bật bán và nút lưu chung dòng cuối */
+.plan-edit { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
+.plan-edit .field { grid-column: 1 / -1; margin: 0; }
+.plan-edit .field input { width: 100%; }
+.plan-edit .check { margin: 0; white-space: nowrap; }
