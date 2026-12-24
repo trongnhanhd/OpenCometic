@@ -2,14 +2,14 @@ import Icon from '@/components/Icon'
 import { DISCLOSURE, PLATFORM, buyHref, type BuyLink, type BuySource, type ItemKind } from '@/lib/buy-links'
 
 /** Các nút mua của một món. Trang hiện nút phải kèm <BuyNote />. */
-export function BuyButtons({ kind = 'ingredient', id, name, links, source }: { kind?: ItemKind; id: string; name: string; links: BuyLink[] | undefined; source: BuySource }) {
+export function BuyButtons({ kind = 'ingredient', id, name, links, source, label }: { kind?: ItemKind; id: string; name: string; links: BuyLink[] | undefined; source: BuySource; /** Chữ trên nút thay cho tên sàn và nhà bán */ label?: string }) {
   if (!links?.length) return null
   return (
     <span className="buy-links">
       {links.map((l) => (
         <a key={`${l.platform}-${l.seller}`} className="btn secondary pill small-btn" href={buyHref(kind, id, l, source)} target="_blank" rel="sponsored nofollow noopener"
           aria-label={`Mua ${name} ở ${PLATFORM[l.platform]}, ${l.seller}`}>
-          <Icon name="shopping_cart" /> {PLATFORM[l.platform]} <span className="buy-seller">{l.seller}</span>
+          <Icon name="shopping_cart" /> {label ?? <>{PLATFORM[l.platform]} <span className="buy-seller">{l.seller}</span></>}
         </a>
       ))}
     </span>

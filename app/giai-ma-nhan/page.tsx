@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { Pager } from '@/components/NavIcon'
 import Term from '@/components/Term'
-import { TRAY_MAX, trayString } from '@/lib/tray'
 import { redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import Icon from '@/components/Icon'
@@ -9,28 +8,29 @@ import FormulaInput from '@/components/FormulaInput'
 import AnalysisView from '@/components/legal/AnalysisView'
 import { getViewer } from '@/lib/supabase/server'
 import { LEGAL_DISCLAIMER, REGION_CODES, regionName, type LegalRegion } from '@/lib/legal'
-import { CATALOG_FN_VI, fmtPct, parseFormula } from '@/lib/analyze'
-import { loadAnalysis } from '@/lib/analyze-load'
-import { ING_FUNCTION } from '@/lib/ingredients'
-import { CONFIDENCE_VI, decodeLabel, type DecodeInput, type DecodeResult } from '@/lib/decode'
-import { CLAIM_RULE_SELECT, MAX_CLAIM, checkClaims, type ClaimHit, type ClaimItem, type ClaimRule } from '@/lib/claims'
-import { BuyList } from '@/components/BuyLinks'
+import { CLAIM_RULE_SELECT, MAX_CLAIM, type ClaimHit, type ClaimRule } from '@/lib/claims'
+import { BuyNote } from '@/components/BuyLinks'
 import { loadBuyLinks } from '@/lib/buy-links-load'
 import type { BuyMap } from '@/lib/buy-links'
 import SuggestedProcess from '@/components/SuggestedProcess'
+import IngredientTable from '@/components/analyze/IngredientTable'
 import LabelCharts from '@/components/analyze/LabelCharts'
+import Overview from '@/components/analyze/Overview'
+import ShareCard, { type CardData } from '@/components/analyze/ShareCard'
 import SimilarRecipes from '@/components/analyze/SimilarRecipes'
-import { keyIngredients, type SimilarRecipe } from '@/lib/similar-recipes'
-import { labelInput, libraryCoverage, type LabelLine } from '@/lib/label-optimize'
-import { loadApproved } from '@/lib/approved-ingredients'
+import { cleanLabel } from '@/lib/clean-label'
+import { SAMPLE_HREF, SAMPLE_LABEL } from '@/lib/label-sample'
+import { buildView, type LabelView } from '@/lib/label-view'
+import { SKIN_TYPE, label } from '@/lib/labels'
+import { loadLabData } from '@/lib/lab-load'
+import type { SimilarRecipe } from '@/lib/similar-recipes'
 import type { Catalog } from '@/lib/optimize-plan'
-import { suggestProcess } from '@/lib/suggest-process'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Phân tích thành phần mỹ phẩm',
   description:
-    'Dán bảng thành phần trên nhãn mỹ phẩm: ước lượng tỷ lệ từng chất từ thứ tự ghi nhãn, nhận diện chức năng, chất cấm, kiểm tra lời quảng cáo và mở bản ước lượng trong phòng pha chế.',
+    'Dán bảng thành phần trên nhãn mỹ phẩm: điểm an toàn tham khảo, chất cấm và chất dễ gây dị ứng, độ hợp với 5 loại da, tỷ lệ ước lượng từng chất và công thức tự pha tương tự.',
   alternates: { canonical: '/giai-ma-nhan' },
 }
 
@@ -43,7 +43,7 @@ const PLACEHOLDER = 'Aqua, Glycerin, Niacinamide, Butylene Glycol, 1,2-Hexanedio
 const CLAIM_CLS = { error: 'fail', warn: 'warn', ok: 'pass' } as const
 const CLAIM_LABEL = { error: 'Không được dùng', warn: 'Cần xem lại', ok: 'Có cơ sở' } as const
 
-type SP = { f?: string; pt?: string; kv?: string; ph?: string; recipe?: string; c?: string; id?: string; trang?: string }
+type SP = { f?: string; pt?: string; kv?: string; ph?: string; recipe?: string; c?: string; id?: string; trang?: string; mau?: string }
 
 /** Số thành phần mỗi trang trong bảng ước lượng */
 const PER_PAGE = 50
@@ -52,7 +52,9 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
   const sp = await searchParams
   const { supabase, user, isPremium } = await getViewer()
 
-  let text = (sp.f ?? '').slice(0, MAX_TEXT)
+  // Nhãn mẫu: ai cũng xem được báo cáo, không tính lượt
+  const isSample = sp.mau === '1' || (!!sp.f && cleanLabel(sp.f.slice(0, MAX_TEXT)) === SAMPLE_LABEL)
+  let text = isSample ? SAMPLE_LABEL : (sp.f ?? '').slice(0, MAX_TEXT)
   let claim = (sp.c ?? '').slice(0, MAX_CLAIM)
   let productType: 'leave_on' | 'rinse_off' = sp.pt === 'rinse_off' ? 'rinse_off' : 'leave_on'
   const kv = REGION_CODES.includes(sp.kv ?? '') ? sp.kv! : 'VN'
@@ -83,7 +85,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
   }
 
   // Ghi một lượt rồi chuyển sang địa chỉ ổn định ?id=, để tải lại trang không tính thêm lượt
-  if (text.trim() && user && !sp.id && !fromRecipe) {
+  if (text.trim() && user && !sp.id && !fromRecipe && !isSample) {
     const { data, error: e } = await supabase.rpc('start_label_analysis', { p_text: text, p_product_type: productType, p_claim: claim || null })
     if (e) error = shownError(e.message)
     else {
@@ -100,7 +102,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
 
   // Mở lại nhãn đã phân tích: không tính lượt
   let savedId: number | null = null
-  if (sp.id && user) {
+  if (sp.id && user && !isSample) {
     const { data: row } = await supabase.from('label_analyses').select('id, label_text, product_type, claim_text').eq('id', Number(sp.id) || 0).maybeSingle()
     if (row) {
       savedId = row.id
@@ -121,22 +123,21 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
   const recent = (recentRes.data ?? []) as { id: number; label_text: string; created_at: string }[]
   const rules = ((rulesRes.data ?? []) as ClaimRule[]).map((r) => ({ ...r, min_pct: r.min_pct === null ? null : Number(r.min_pct) }))
 
-  const canShow = !!user && !!text.trim() && !error && (savedId !== null || fromRecipe !== null)
-  let view: Awaited<ReturnType<typeof buildView>> | null = null
+  const canShow = isSample || (!!user && !!text.trim() && !error && (savedId !== null || fromRecipe !== null))
+  let view: LabelView | null = null
   let cat: Catalog = new Map()
   let buyLinks: BuyMap = {}
   if (canShow) {
-    const [v, { data: ings }, links] = await Promise.all([
-      buildView(supabase, text, productType, ph, regions.filter((g) => g.code === kv), claim, rules),
-      loadApproved(),
+    const lab = loadLabData()
+    const [v, { ingredients }, links] = await Promise.all([
+      lab.then((d) => buildView(supabase, d, { text, productType, ph, regions: regions.filter((g) => g.code === kv), claim, rules })),
+      lab,
       loadBuyLinks('ingredient'),
     ])
     view = v
     buyLinks = links
-    cat = new Map((ings ?? []).map((i) => [i.id, {
-      id: i.id, name: i.name_vi, functions: i.functions ?? [], phase_hint: i.phase_hint,
-      typical_min: i.typical_use_min == null ? null : Number(i.typical_use_min),
-      typical_max: i.typical_use_max == null ? null : Number(i.typical_use_max),
+    cat = new Map(ingredients.map((i) => [i.id, {
+      id: i.id, name: i.name_vi, functions: i.functions, phase_hint: i.phase_hint, typical_min: i.typical_min, typical_max: i.typical_max,
     }]))
   }
 
@@ -148,10 +149,19 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
     similar = ((data ?? []) as SimilarRecipe[]).filter((r) => r.slug !== fromRecipe?.slug)
   }
 
-  const buyable = (view?.library ?? []).filter((i) => buyLinks[i.id]).map((i) => ({ ...i, links: buyLinks[i.id] }))
+  const card: CardData | null = view && {
+    score: view.report.safety.score,
+    verdict: view.report.safety.verdict,
+    skin: view.report.skin.map((x) => ({ label: label(SKIN_TYPE, x.skin_type), score: x.score })).sort((a, b) => b.score - a.score),
+    keys: view.keyIds.slice(0, 6).map((id) => view!.nameById[id]),
+    total: view.rows.length,
+    banned: view.report.flags.filter((f) => f.kind === 'banned').length,
+    allergens: new Set(view.report.flags.filter((f) => f.kind === 'allergen' || f.kind === 'scent' || f.kind === 'group').flatMap((f) => f.names)).size,
+  }
+  const hasBuy = !!view?.rows.some((r) => r.ingId && buyLinks[r.ingId])
 
   // Phân trang bảng ước lượng: giữ nguyên các tham số khác, chỉ đổi ?trang=
-  const rowCount = view?.decode?.rows.length ?? 0
+  const rowCount = view?.rows.length ?? 0
   const pages = Math.max(1, Math.ceil(rowCount / PER_PAGE))
   const page = Math.min(Math.max(1, Number(sp.trang) || 1), pages)
   const pageHref = (n: number) => {
@@ -161,15 +171,15 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
     return `/giai-ma-nhan?${q.toString()}#uoc-luong`
   }
 
-  const loginNext = `/giai-ma-nhan${text ? `?f=${encodeURIComponent(text.slice(0, 1500))}` : ''}`
+  const loginNext = `/giai-ma-nhan?${new URLSearchParams({ f: cleanLabel(text).slice(0, 3000), pt: productType, ...(claim ? { c: claim } : {}) })}`
   return (
     <>
       <header className="page-head">
         <span className="chip doc-eyebrow"><Icon name="biotech" /> Nguyên liệu</span>
         <h1>Phân tích thành phần mỹ phẩm</h1>
         <p className="lead">
-          Dán bảng thành phần trên nhãn một sản phẩm. Từ thứ tự ghi nhãn, OpenCosmetic ước lượng khoảng tỷ lệ của từng chất, nhận diện chức
-          năng, chất cấm, kiểm tra lời quảng cáo, rồi cho bạn mở bản ước lượng trong phòng pha chế để tự làm phiên bản của mình.
+          Dán bảng thành phần trên nhãn một sản phẩm để biết có chất cấm hay dễ gây dị ứng không, hợp loại da nào, mỗi chất khoảng bao
+          nhiêu phần trăm, và tự pha được bản tương tự ở nhà hay không.
         </p>
         <div className="chips">
           {user ? (
@@ -182,6 +192,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
             <span className="chip"><Icon name="monitoring" /> Gói Miễn phí: {FREE_LIMIT} nhãn mỗi tháng</span>
           )}
           <Link className="chip" href="/legal"><Icon name="gavel" /> Quy định 6 khu vực</Link>
+          <Link className="chip" href="/giai-ma-nhan/so-sanh"><Icon name={isPremium ? 'compare_arrows' : 'lock'} /> So sánh hai nhãn · Pro ✦</Link>
           <Link className="chip" href="/giai-ma-nhan/danh-muc"><Icon name="search" /> Danh mục INCI</Link>
         </div>
       </header>
@@ -198,6 +209,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
           maxLength={MAX_TEXT}
           label="Bảng thành phần (dán nguyên dòng trên nhãn, hoặc mỗi dòng: tên INCI ; %)"
           placeholder={PLACEHOLDER}
+          sampleHref={isSample ? undefined : SAMPLE_HREF}
         />
         <p className="small muted m-0"><Term k="inci">INCI là gì?</Term></p>
         <label className="field"><span>Lời quảng cáo trên bao bì (không bắt buộc)</span>
@@ -224,11 +236,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
           )}
         </div>
         <div className="form-foot">
-          {user ? (
-            <button className="btn pill" type="submit"><Icon name="search" /> Phân tích</button>
-          ) : (
-            <Link className="btn pill" href={`/login?next=${encodeURIComponent(loginNext)}`}>Đăng nhập để phân tích</Link>
-          )}
+          <button className="btn pill" type="submit"><Icon name="search" /> Phân tích</button>
           <span className="muted small">
             {isPremium ? 'Mở lại nhãn đã phân tích không tính lượt.' : `Gói Miễn phí ${FREE_LIMIT} nhãn mỗi tháng; mở lại hoặc phân tích lại đúng nhãn cũ không tính lượt.`}
           </span>
@@ -241,71 +249,85 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
           {!isPremium && <p className="small"><Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link></p>}
         </div>
       )}
-      {!user && text.trim() && (
-        <p className="notice small" id="ket-qua"><Icon name="lock" /> <span id="khoang-toi-uu">Đăng nhập (miễn phí) để phân tích nhãn này.</span></p>
+      {!user && !isSample && text.trim() && (
+        <div className="card paywall" id="ket-qua">
+          <strong id="khoang-toi-uu">Đăng nhập miễn phí để phân tích nhãn này.</strong>
+          <p className="small">Nhãn vừa dán được giữ lại, đăng nhập xong là thấy kết quả.</p>
+          <p className="m-0"><Link className="btn pill" href={`/login?next=${encodeURIComponent(loginNext)}`}>Đăng nhập để phân tích</Link></p>
+        </div>
       )}
 
       {view && (
         <section id="ket-qua" className="analyze-result">
-          {view.decode && (
-            <>
-              <div className="section-head" id="uoc-luong"><h2>Ước lượng tỷ lệ</h2><span className="count-pill">{view.decode.rows.length} thành phần</span></div>
-              <p className="muted small">
-                Trên nhãn, các chất trên 1% ghi theo thứ tự giảm dần; chất từ 1% trở xuống ghi sau, thứ tự bất kỳ. Khoảng dưới đây ghép thứ tự đó với
-                liều thường dùng của từng chất và tổng 100%. Đây là ước lượng, không phải công thức thật của nhà sản xuất.
-              </p>
-              <p className="muted small">Bấm tên một chất để mở bảng thông tin của chất đó.</p>
-              <DecodeTable decode={view.decode} meta={view.meta} from={(page - 1) * PER_PAGE} to={page * PER_PAGE} />
-              {pages > 1 && (
-                <Pager prev={page > 1 ? pageHref(page - 1) : null} next={page < pages ? pageHref(page + 1) : null}>
-                  <span className="small muted">
-                    Trang <strong>{page}</strong>/{pages} · {(page - 1) * PER_PAGE + 1}–{Math.min(page * PER_PAGE, rowCount)} trong {rowCount} thành phần
-                    <span className="pager-pages">
-                      {Array.from({ length: pages }, (_, i) => i + 1).map((n) =>
-                        n === page ? <strong key={n} className="chip active">{n}</strong> : <Link key={n} className="chip" href={pageHref(n)}>{n}</Link>,
-                      )}
-                    </span>
-                  </span>
-                </Pager>
-              )}
-              <div className="row wrap-row decode-actions">
-                {view.banned ? (
-                  <span className="verdict fail">Nhãn có chất cấm: không mở trong phòng pha chế</span>
-                ) : view.labRows > 0 && (
-                  <>
-                    <Link className="btn pill" href={view.labHref}><Icon name="science" /> Mở bản ước lượng trong phòng pha chế</Link>
-                    <Link className="btn secondary pill" href={view.trayHref}>Tự làm bản của bạn: nhặt vào khay</Link>
-                  </>
-                )}
-                <span className="muted small">
-                  {view.labRows} / {view.decode.rows.length} chất có trong thư viện nguyên liệu sẽ được mở; các chất còn lại cần thay bằng nguyên liệu tương đương.
+          {isSample && <p className="notice small"><Icon name="lightbulb" /> <span>Đây là báo cáo của một nhãn mẫu, không tính lượt. Dán nhãn của bạn vào ô ở trên để xem kết quả thật.</span></p>}
+          <nav className="chips tier-nav" aria-label="Các phần của báo cáo">
+            <a className="chip" href="#tong-quan">1. Tổng quan</a>
+            <a className="chip" href="#uoc-luong">2. Từng thành phần</a>
+            <a className="chip" href="#tu-pha">3. Tự pha tại nhà</a>
+            <a className="chip" href="#an-toan">An toàn và pháp lý</a>
+          </nav>
+
+          <div className="section-head" id="tong-quan"><h2>Tổng quan nhanh</h2><span className="count-pill">{view.rows.length} thành phần</span></div>
+          <Overview report={view.report} estimated={view.estimated} coverage={view.coverage} />
+          <div className="row wrap-row decode-actions">
+            {card && <ShareCard data={card} />}
+            <Link className="btn secondary pill" href={`/giai-ma-nhan/so-sanh${savedId ? `?a=${savedId}` : ''}`} prefetch={false}>
+              <Icon name={isPremium ? 'compare_arrows' : 'lock'} /> So sánh với nhãn khác · Pro ✦
+            </Link>
+          </div>
+
+          <div className="section-head" id="uoc-luong"><h2>Giải mã từng thành phần</h2></div>
+          <p className="muted small">
+            {view.estimated
+              ? 'Xếp theo thứ tự trên nhãn, từ cao xuống thấp. Tỷ lệ ghép từ thứ tự đó, liều thường dùng của từng chất và tổng 100%; đây là ước lượng, không phải công thức thật của nhà sản xuất.'
+              : 'Xếp theo tỷ lệ ghi trong bảng, từ cao xuống thấp.'}{' '}
+            Bấm tên một chất để xem thông tin chi tiết.
+          </p>
+          <IngredientTable rows={view.rows} from={(page - 1) * PER_PAGE} to={page * PER_PAGE} oneLine={view.oneLine} buy={buyLinks} />
+          {hasBuy && <BuyNote />}
+          {pages > 1 && (
+            <Pager prev={page > 1 ? pageHref(page - 1) : null} next={page < pages ? pageHref(page + 1) : null}>
+              <span className="small muted">
+                Trang <strong>{page}</strong>/{pages} · {(page - 1) * PER_PAGE + 1}–{Math.min(page * PER_PAGE, rowCount)} trong {rowCount} thành phần
+                <span className="pager-pages">
+                  {Array.from({ length: pages }, (_, i) => i + 1).map((n) =>
+                    n === page ? <strong key={n} className="chip active">{n}</strong> : <Link key={n} className="chip" href={pageHref(n)}>{n}</Link>,
+                  )}
                 </span>
-              </div>
-            </>
+              </span>
+            </Pager>
           )}
 
-          {similar.length > 0 && <SimilarRecipes recipes={similar} names={view.nameById} />}
-
-          {buyable.length > 0 && (
+          <div className="section-head" id="tu-pha"><h2>Bạn có thể tự pha sản phẩm tương tự tại nhà</h2></div>
+          {view.banned ? (
+            <p className="notice small"><Icon name="error" /> <span>Nhãn có chất cấm hoặc phối hợp bị cấm nên không mở được trong phòng pha chế.</span></p>
+          ) : (
             <>
-              <div className="section-head" id="mua-nguyen-lieu"><h2>Mua nguyên liệu có trên nhãn</h2><span className="count-pill">{buyable.length} chất</span></div>
-              <div className="card stack buy-card"><BuyList items={buyable} source="inci" /></div>
+              <SimilarRecipes recipes={similar} names={view.nameById} />
+              {view.labRows > 0 && (
+                <div className="row wrap-row decode-actions">
+                  <Link className="btn secondary pill" href={view.labHref}><Icon name="science" /> {view.estimated ? 'Mở bản ước lượng của nhãn này' : 'Mở bảng này để chỉnh tỷ lệ'}</Link>
+                  <Link className="btn secondary pill" href={view.trayHref}><Icon name="add" /> Nhặt nguyên liệu vào khay</Link>
+                  <span className="muted small">{view.labRows}/{view.rows.length} chất có trong thư viện sẽ được mở.</span>
+                </div>
+              )}
             </>
           )}
 
-          <LabelCharts inp={view.optInput} coverage={view.coverage} cat={cat} labHref={view.banned || !view.labRows ? null : view.labHref} />
+          <details className="card deep-box">
+            <summary><Icon name="bubble_chart" /> Cấu trúc, kết cấu và tương tác giữa các chất</summary>
+            <LabelCharts inp={view.optInput} coverage={view.coverage} cat={cat} labHref={view.banned || !view.labRows ? null : view.labHref} />
+          </details>
 
           {view.process && (
-            <>
-              <div className="section-head" id="cach-lam-goi-y"><h2>Cách làm gợi ý</h2></div>
+            <details className="card deep-box" id="cach-lam-goi-y">
+              <summary><Icon name="blender" /> Cách làm gợi ý</summary>
               <p className="muted small">
-                Dựng từ vai trò của từng chất trên nhãn{view.decode ? ' và tỷ lệ ước lượng' : ''}: chia pha, nhiệt độ, thứ tự thêm và bước chỉnh pH.
+                Dựng từ vai trò của từng chất trên nhãn{view.estimated ? ' và tỷ lệ ước lượng' : ''}: chia pha, nhiệt độ, thứ tự thêm và bước chỉnh pH.
                 Đây là cách làm phổ biến cho kiểu sản phẩm này, không phải quy trình của nhà sản xuất.
               </p>
-              <div className="card">
-                <SuggestedProcess result={view.process} names={view.processNames} pcts={view.processPcts} />
-              </div>
-            </>
+              <SuggestedProcess result={view.process} names={view.processNames} pcts={view.processPcts} />
+            </details>
           )}
 
           {claim.trim() && (
@@ -316,6 +338,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
             </>
           )}
 
+          <span id="an-toan" className="tier-anchor" />
           <AnalysisView
             result={view.result}
             regionsPicked={regions.filter((g) => g.code === kv)}
@@ -344,215 +367,6 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
       )}
 
       <p className="notice small legal-disclaimer"><Icon name="warning" /> <span>{LEGAL_DISCLAIMER}</span></p>
-    </>
-  )
-}
-
-/** href: bảng thông tin của chất (thư viện → /ingredients/id, chỉ có trong danh mục → /giai-ma-nhan/inci/khoá) */
-type Meta = { source: 'library' | 'catalog' | 'unknown'; role: string; href: string | null }
-
-async function buildView(
-  supabase: Awaited<ReturnType<typeof getViewer>>['supabase'],
-  text: string,
-  productType: 'leave_on' | 'rinse_off',
-  ph: number | null,
-  regions: LegalRegion[],
-  claim: string,
-  rules: ClaimRule[],
-) {
-  const lines = parseFormula(text)
-  const { result, ingredients } = await loadAnalysis(supabase, lines, regions, productType, ph)
-  const itemByLine = new Map(result.items.map((i) => [i.line, i]))
-  const catByLine = new Map(result.catalog.map((c) => [c.line, c]))
-  const num = (v: unknown) => (v === null || v === undefined || v === '' ? null : Number(v))
-
-  const meta: Meta[] = lines.map((l) => {
-    const it = itemByLine.get(l)
-    if (it) return { source: 'library', role: it.ing.functions.map((f) => ING_FUNCTION[f] ?? f).slice(0, 2).join(', '), href: `/ingredients/${it.ing.id}` }
-    const c = catByLine.get(l)
-    if (c)
-      return {
-        source: 'catalog',
-        role: c.usage?.role ?? (c.entry.functions.map((f) => CATALOG_FN_VI[f] ?? f).slice(0, 2).join(', ') || ''),
-        href: `/giai-ma-nhan/inci/${c.entry.inci_key}`,
-      }
-    return { source: 'unknown', role: '', href: null }
-  })
-
-  const hasPct = lines.some((l) => l.pct !== null)
-  let decode: DecodeResult | null = null
-  if (!hasPct && lines.length) {
-    const input: DecodeInput[] = lines.map((l) => {
-      const it = itemByLine.get(l)
-      if (it) {
-        const min = num(it.ing.typical_use_min)
-        const max = num(it.ing.typical_use_max)
-        return { name: l.name, min, max, solvent: it.ing.functions.includes('solvent') && max === null, phAdjuster: it.ing.functions.includes('ph_adjuster'), marker: it.ing.is_one_percent_marker, colorant: it.ing.functions.includes('colorant') }
-      }
-      const c = catByLine.get(l)
-      if (c)
-        return {
-          name: l.name,
-          min: c.usage?.min ?? null,
-          max: c.usage?.max ?? null,
-          solvent: c.entry.inci_key === 'aqua',
-          phAdjuster: !c.usage && c.entry.functions.includes('buffering'),
-          colorant: c.entry.functions.includes('cosmetic-colorant'),
-        }
-      return { name: l.name, min: null, max: null }
-    })
-    decode = decodeLabel(input)
-  }
-  const pctOf = (i: number) => (decode ? decode.rows[i].est : lines[i].pct)
-
-  const claimItems: ClaimItem[] = lines.map((l, i) => {
-    const it = itemByLine.get(l)
-    const c = catByLine.get(l)
-    return {
-      name: it?.ing.inci_name ?? c?.entry.inci_name ?? l.name,
-      aliases: it ? [it.ing.name_vi, it.ing.name_en ?? ''].filter(Boolean) : [],
-      pct: pctOf(i),
-      functions: it?.ing.functions ?? c?.entry.functions ?? [],
-      ingredientId: it?.ing.id ?? null,
-      typicalMin: it ? num(it.ing.typical_use_min) : c?.usage?.min ?? null,
-    }
-  })
-  const claims = claim.trim() ? checkClaims(claim, rules, claimItems) : []
-
-  const labParts: string[] = []
-  lines.forEach((l, i) => {
-    const it = itemByLine.get(l)
-    const p = pctOf(i)
-    if (it && p !== null && p > 0) labParts.push(`${it.ing.id.replace(/^ing_/, '')}:${Math.round(p * 100) / 100}`)
-  })
-  const q = new URLSearchParams({ src: 'decode', f: labParts.join(','), pt: productType })
-  if (ph !== null) q.set('ph', String(ph))
-
-  // Cùng dữ liệu với phòng pha chế, để vẽ cấu trúc, kết cấu và tương tác
-  const labelLines: LabelLine[] = lines.map((l, i) => {
-    const it = itemByLine.get(l)
-    const c = catByLine.get(l)
-    return {
-      ingId: it?.ing.id ?? null,
-      inciKey: c?.entry.inci_key ?? null,
-      name: it?.ing.name_vi ?? c?.entry.inci_name ?? l.name,
-      pct: pctOf(i),
-      functions: it?.ing.functions ?? c?.entry.functions ?? [],
-      phase_hint: it?.ing.phase_hint ?? null,
-      typical_min: it ? num(it.ing.typical_use_min) : c?.usage?.min ?? null,
-      typical_max: it ? num(it.ing.typical_use_max) : c?.usage?.max ?? null,
-    }
-  })
-
-  // Cách làm gợi ý từ các chất trên nhãn và tỷ lệ (thật hoặc ước lượng)
-  const process = lines.length
-    ? suggestProcess({
-        items: lines.map((l, i) => {
-          const it = itemByLine.get(l)
-          const c = catByLine.get(l)
-          return { name: it?.ing.inci_name ?? c?.entry.inci_name ?? l.name, label: l.name, pct: pctOf(i), phase: it?.ing.phase_hint ?? null, functions: it?.ing.functions ?? c?.entry.functions ?? [] }
-        }),
-        productType,
-        phMin: ph,
-        phMax: ph,
-      })
-    : null
-
-  return {
-    result,
-    optInput: labelInput(labelLines, productType, ph),
-    coverage: libraryCoverage(labelLines),
-    process,
-    processNames: lines.map((l) => l.name),
-    processPcts: lines.map((_, i) => pctOf(i)),
-    decode,
-    meta,
-    /** chất có trong thư viện, mỗi chất một lần */
-    library: [...new Map(lines.flatMap((l) => itemByLine.get(l)?.ing ?? []).map((i) => [i.id, { id: i.id, name: i.name_vi }])).values()],
-    keyIds: keyIngredients(lines.flatMap((l) => itemByLine.get(l)?.ing ?? [])),
-    nameById: Object.fromEntries(lines.flatMap((l) => itemByLine.get(l)?.ing ?? []).map((i) => [i.id, i.name_vi])),
-    claims,
-    labRows: labParts.length,
-    banned: result.hazards.some((h) => h.level === 'fail'),
-    labHref: `/lab?${q.toString()}`,
-    // Khay chỉ lấy tên chất (không lấy tỷ lệ ước lượng) để người dùng tự dựng lại từ liều khởi điểm
-    trayHref: `/ingredients?tray=${trayString([...new Set(lines.map((l) => itemByLine.get(l)?.ing.id).filter((id): id is string => !!id && id !== 'ing_aqua'))].slice(0, TRAY_MAX))}#khay`,
-    inciById: Object.fromEntries(ingredients.map((i) => [i.id, i.inci_name])),
-  }
-}
-
-function DecodeTable({ decode, meta, from, to }: { decode: DecodeResult; meta: Meta[]; from: number; to: number }) {
-  const top = Math.max(...decode.rows.map((r) => r.hi), 1)
-  // thang căn bậc hai để chất 0,5% vẫn nhìn thấy cạnh chất 80%
-  const x = (v: number) => `${(Math.sqrt(Math.max(v, 0) / top) * 100).toFixed(1)}%`
-  return (
-    <div className="table-wrap data-table">
-      <table className="small decode-table">
-        <thead>
-          <tr>
-            <th className="num">#</th>
-            <th>Thành phần</th>
-            <th>Vai trò</th>
-            <th className="decode-bar-col">Khoảng ước lượng</th>
-            <th className="num">Ước lượng</th>
-            <th>Độ tin cậy</th>
-          </tr>
-        </thead>
-        <tbody>
-          {decode.rows.slice(from, to).map((r, j) => {
-            const i = from + j
-            const m = meta[i]
-            return (
-            <FragmentRow key={i} line={i === decode.oneLine && i > 0 ? (decode.basis === 'marker' ? r.name : '') : null}>
-              <tr className={r.belowOne ? 'decode-below' : undefined}>
-                <td className="num muted">{i + 1}</td>
-                <td>
-                  {m.href ? (
-                    <Link className="ing-name-link" href={m.href}><strong>{r.name}</strong></Link>
-                  ) : (
-                    <strong>{r.name}</strong>
-                  )}
-                  {m.source === 'unknown' && <div className="muted">Chưa có trong thư viện và danh mục INCI</div>}
-                  {r.conflict && <div className="verdict warn">Thứ tự trên nhãn lệch liều thường dùng</div>}
-                </td>
-                <td>{m.role || <span className="muted">–</span>}</td>
-                {r.est === null ? (
-                  <td className="muted" colSpan={3}>Chất màu được ghi cuối nhãn bất kể tỷ lệ, nên không ước lượng được</td>
-                ) : (<>
-                <td className="decode-bar-col">
-                  <div className="decode-bar" role="img" aria-label={`Từ ${fmtPct(r.lo)} đến ${fmtPct(r.hi)}, ước lượng ${fmtPct(r.est)}`}>
-                    <span className="decode-range" style={{ left: x(r.lo), width: `calc(${x(r.hi)} - ${x(r.lo)} + 2px)` }} />
-                    <span className="decode-est" style={{ left: x(r.est) }} />
-                  </div>
-                  <div className="muted">{fmtPct(r.lo)} – {fmtPct(r.hi)}</div>
-                </td>
-                <td className="num"><strong>≈ {fmtPct(r.est)}</strong></td>
-                <td><span className={`verdict ${r.confidence === 'high' ? 'pass' : r.confidence === 'medium' ? 'info' : 'warn'}`}>{CONFIDENCE_VI[r.confidence]}</span></td>
-                </>)}
-              </tr>
-            </FragmentRow>
-            )
-          })}
-        </tbody>
-      </table>
-    </div>
-  )
-}
-
-/** line: tên chất đánh dấu ở vạch 1%, chuỗi rỗng khi vạch suy từ liều thường dùng, null khi vạch không ở dòng này */
-function FragmentRow({ line, children }: { line: string | null; children: React.ReactNode }) {
-  return (
-    <>
-      {line !== null && (
-        <tr className="decode-oneline">
-          <td colSpan={6}>
-            {line
-              ? `Vạch 1%: ${line} hầu như luôn dùng không quá 1%, nên các chất ghi sau nó cũng không quá 1% và có thể theo thứ tự bất kỳ`
-              : 'Vạch 1% (suy từ liều thường dùng): các chất bên dưới thường không quá 1% và có thể ghi theo thứ tự bất kỳ'}
-          </td>
-        </tr>
-      )}
-      {children}
     </>
   )
 }

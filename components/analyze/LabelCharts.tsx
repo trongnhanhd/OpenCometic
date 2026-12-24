@@ -36,7 +36,7 @@ export default function LabelCharts({ inp, coverage, cat, labHref }: { inp: OptI
 
   return (
     <div className="label-charts">
-      <div className="section-head" id="cau-truc"><h2>Cấu trúc và tương tác</h2><span className="count-pill">{st.form}</span></div>
+      <div className="section-head"><h2>Cấu trúc và tương tác</h2><span className="count-pill">{st.form}</span></div>
       <p className="muted small">
         Dựng từ tỷ lệ ước lượng ở trên, nên đây là hình dung về sản phẩm chứ không phải công thức thật.
         Nhận ra {coverage}% khối lượng trong thư viện nguyên liệu.

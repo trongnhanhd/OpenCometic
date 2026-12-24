@@ -164,7 +164,7 @@ def test_ty_le_ghi_tren_nhan(analyzer):
 def test_bao_cao_an_toan(analyzer):
     r = run(analyzer, "Aqua, Glycerin, Niacinamide, Xanthan Gum, Phenoxyethanol")
     assert {k: v["status"] for k, v in r["regions"].items()} == {"VN": "pass", "ASEAN": "pass", "EU": "pass"}
-    assert set(r["skin"]) == {"oily", "dry", "sensitive"}
+    assert set(r["skin"]) == {"oily", "dry", "combination", "normal", "sensitive"}
     json.dumps(r)
 
     over = run(analyzer, "Aqua ; 95\nPhenoxyethanol ; 5")["regions"]
