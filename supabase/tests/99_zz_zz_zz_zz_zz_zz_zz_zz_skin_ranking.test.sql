@@ -67,6 +67,12 @@ select tests.eq((select bool_and(match_score <= 10) from public.rank_ingredients
 select tests.eq((select is_flagged from public.rank_ingredients_for_skin('oily', null, '{tinh dầu, "không có chất này"}', null, 1, 0, null, '{ing_lavender_oil}')), true, 'có chất tự ghi vẫn khớp theo mã');
 select tests.throws($$select * from public.rank_ingredients_for_skin('oily', p_sensitivity => 'rất nhạy')$$, 'Độ nhạy cảm phải là', 'độ nhạy sai');
 
+-- Nguồn gốc động vật
+select tests.eq((select array_to_string(flagged_by, ',') from public.rank_ingredients_for_skin('dry', null, '{animal}', null, 1, 0, null, '{ing_beeswax}')), 'nguồn gốc động vật', 'sáp ong bị gắn cờ');
+select tests.eq((select is_flagged from public.rank_ingredients_for_skin('dry', null, '{Nguồn gốc động vật}', null, 1, 0, null, '{ing_shea}')), false, 'bơ hạt mỡ thì không');
+select tests.eq((select count(*)::int from public.recommend_recipes_for_skin('dry', null, '{animal}', 24) g join public.recipe_items ri on ri.recipe_id = g.recipe_id
+  join public.ingredients i on i.id = ri.ingredient_id where not i.is_vegan), 0, 'công thức gợi ý không có chất gốc động vật');
+
 -- Hồ sơ da và RLS ----------------------------------------------------------
 insert into auth.users (id, email, raw_user_meta_data) values
   (:'an', 'sk1@test', '{"display_name":"An"}'), (:'binh', 'sk2@test', '{"display_name":"Bình"}'), (:'pro', 'sk3@test', '{"display_name":"Pro"}');

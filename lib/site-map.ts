@@ -40,7 +40,7 @@ export const SITE_MAP: Record<StopKey, Sub[]> = {
   formula: [
     { title: 'Bảng thành phần', href: (r) => `${r}#muc-thanh-phan`, at: new RegExp(`${PART}$`), ids: ['thanh-phan', 'muc-thanh-phan', 'cong-cu'] },
     { title: 'Thư viện nguyên liệu', href: '/ingredients', at: /^\/(ingredients$|ingredients\/(?!compare$)|admin\/(ingredients|guides)(\/|$))/ },
-    { title: 'Hợp da của tôi', href: '/skin-match', at: /^\/skin-match$/ },
+    { title: 'Hợp da của tôi', href: '/skin-match', at: /^\/skin-match(\/ban-do)?$/ },
     { title: 'So sánh nguyên liệu', href: '/ingredients/compare', at: /^\/ingredients\/compare$/ },
     { title: 'Phân tích thành phần', href: '/giai-ma-nhan', at: /^\/giai-ma-nhan(\/|$)/ },
     { title: 'Phòng pha chế', href: '/lab', at: /^\/lab$/ },

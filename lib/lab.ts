@@ -7,7 +7,7 @@
 import type { HlbInfo } from './hlb'
 import { isWaterBase } from './ingredients'
 import { AVOID, CONCERN, label } from './labels'
-import { ACTIVES, CONCERN_ACTIVES, CONFLICTS, judgeActive, type Active, type ProfileInput } from './skin-research'
+import { ACTIVES, CONCERN_ACTIVES, CONFLICTS, CONFLICT_FIX, conflictWhy, judgeActive, type Active, type ProfileInput } from './skin-research'
 
 export const SKIN_TYPES = ['dry', 'oily', 'combination', 'normal', 'sensitive'] as const
 export type SkinType = (typeof SKIN_TYPES)[number]
@@ -332,8 +332,8 @@ export function buildWarnings(opts: {
       w.push({
         severity: 'serious',
         title: `${ACTIVES[a].name} và ${ACTIVES[b].name} không nên chung một sản phẩm`,
-        why: a === 'ing_alpha_arbutin' ? 'Arbutin trong môi trường axit tẩy da chết có thể thuỷ phân thành hydroquinon.' : 'Cộng dồn hai hoạt chất mạnh làm tăng kích ứng, bong tróc; mỗi chất cần pH riêng.',
-        fix: 'Tách thành hai sản phẩm, dùng vào buổi khác nhau.',
+        why: conflictWhy(a),
+        fix: CONFLICT_FIX,
       })
 
   // pH
