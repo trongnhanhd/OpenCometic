@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
+import LedgerDownload from '@/components/LedgerDownload'
 import ShareButtons from '@/components/ShareButtons'
 import { autoConfirmAt, openPayments, reportUntil } from '@/lib/commissions'
 import { formatVnd } from '@/lib/labels'
@@ -147,6 +148,7 @@ export default async function AffiliatePage() {
               )
             })}</tbody>
           </table></div>
+          <LedgerDownload role="tiep-thi" />
         </section>
       )}
     </>

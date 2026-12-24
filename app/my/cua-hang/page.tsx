@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
+import LedgerDownload from '@/components/LedgerDownload'
 import { formatVnd, isFuture } from '@/lib/labels'
 import { discountText, vnDate } from '@/lib/promotions'
 import { AUTO_CONFIRM_DAYS } from '@/lib/commissions'
@@ -294,6 +295,8 @@ export default async function MyShopPage() {
               )
             })}</tbody>
           </table></div>
+          <LedgerDownload role="cua-hang" />
+          <p className="small muted">Sổ theo tháng gồm các khoản bạn chuyển trong tháng đó, kèm tổng cho từng người. Dùng để đối chiếu khi kê khai thuế, không thay cho hoá đơn.</p>
           <p className="small muted"><Icon name="lightbulb" /> Chỉ huỷ khi khách trả hàng hoặc không nhận. Người tiếp thị thấy lý do.</p>
         </section>
       )}
