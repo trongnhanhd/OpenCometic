@@ -15,7 +15,7 @@ import { loadTrust, myFeedback } from '@/lib/trust'
 import { KIT_REQUEST_SELECT, KIT_SELECT, KIT_STATUS, PAY_SHORT, fmtBatch, kitIncludes, kitPrice, shipText, type Kit, type KitRequest } from '@/lib/kits'
 import ShareButtons from '@/components/ShareButtons'
 import ShopOffers from '@/components/ShopOffers'
-import { loadOffers } from '@/lib/shops'
+import { kitOffers, loadOffers } from '@/lib/shops'
 import { SITE_URL } from '@/lib/supabase/env'
 import { deleteKit, hideKit, setKitStatus, updateKit } from '../actions'
 
@@ -127,7 +127,7 @@ export default async function KitPage({ params, searchParams }: { params: Promis
 
             <section className="detail-section" aria-labelledby="don">
               <h2 id="don">{isSeller ? `Đơn đặt (${reqs.length})` : 'Mua bộ kit'}</h2>
-              {k.status === 'open' && <ShopOffers offers={offers.filter((o) => o.channel === 'kits')} />}
+              {k.status === 'open' && <ShopOffers offers={kitOffers(offers, k.id)} />}
               {!isSeller && (k.status === 'open' ? (
                 <form action={`/kits/${k.id}/mua`} method="get" className="card buy-box">
                   <div>

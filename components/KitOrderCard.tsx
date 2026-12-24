@@ -5,9 +5,9 @@ import TrustBadge from '@/components/TrustBadge'
 import FeedbackForm from '@/components/FeedbackForm'
 import { buyerUpdateOrder, sellerUpdateOrder } from '@/app/kits/actions'
 import { fmtTime } from '@/lib/forum'
-import { formatVnd } from '@/lib/labels'
+import { daysSince, formatVnd } from '@/lib/labels'
 import type { Trust, Feedback } from '@/lib/trust'
-import { KIT_REQUEST_STATUS, ORDER_STEPS, PAY_SHORT, orderTotal, shipText, type KitRequest } from '@/lib/kits'
+import { KIT_REQUEST_STATUS, ORDER_STEPS, PAY_SHORT, SELLER_CLOSE_DAYS, orderTotal, shipText, type KitRequest } from '@/lib/kits'
 
 /** Một đơn mua bộ kit, nhìn từ phía người mua hoặc người bán */
 export default function KitOrderCard({ o, role, kit, provName, back, trust, feedback, highlight }: {
@@ -22,7 +22,7 @@ export default function KitOrderCard({ o, role, kit, provName, back, trust, feed
 }) {
   const t = orderTotal(o, kit.price_vnd)
   const stepAt = ORDER_STEPS.indexOf(o.status as (typeof ORDER_STEPS)[number])
-  const closed = o.status === 'declined' || o.status === 'withdrawn'
+  const closed = o.status === 'declined' || o.status === 'withdrawn' || o.status === 'returned'
   const other = role === 'buyer'
     ? { id: kit.seller_id, name: kit.seller?.display_name ?? 'người bán' }
     : { id: o.user_id, name: o.buyer?.display_name ?? 'người mua' }
@@ -86,7 +86,19 @@ export default function KitOrderCard({ o, role, kit, provName, back, trust, feed
         </form>
       )}
 
-      {stepAt >= 1 && (
+      {role === 'seller' && o.status === 'shipped' && (
+        <form action={sellerUpdateOrder} className="stack mt-s">
+          <input type="hidden" name="id" value={o.id} />
+          <input type="hidden" name="back" value={back} />
+          <div className="row-actions">
+            {o.shipped_at && daysSince(o.shipped_at) >= SELLER_CLOSE_DAYS && <button className="btn pill small-btn" type="submit" name="status" value="received"><Icon name="check_circle" /> Đã giao xong</button>}
+            <button className="btn secondary pill small-btn" type="submit" name="status" value="returned">Khách không nhận, hoàn hàng</button>
+          </div>
+          <p className="small muted m-0">Khách quên bấm nhận thì sau {SELLER_CLOSE_DAYS} ngày bạn đánh dấu giao xong được. Hoàn hàng sẽ huỷ hoa hồng tiếp thị chưa trả của đơn.</p>
+        </form>
+      )}
+
+      {(stepAt >= 1 || o.status === 'returned') && (
         <FeedbackForm kind="kit" refId={kit.id} toUser={other.id} toName={other.name} back={back} existing={feedback} />
       )}
     </li>

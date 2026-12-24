@@ -152,6 +152,13 @@ export async function quoteKit(kitId: number, quantity: number, code: string): P
   return { discount: q?.discount_vnd ?? 0, label: q?.label ?? null, error: q?.error ?? error?.message ?? null }
 }
 
+/** Đổi trạng thái đơn. Cơ sở dữ liệu giữ nguyên trạng thái khi bước này không còn hợp lệ (đơn vừa được bên kia xử lý), nên phải đọc lại. */
+async function changeOrder(supabase: Awaited<ReturnType<typeof createClient>>, id: number, patch: Record<string, string | null>) {
+  const { data, error } = await supabase.from('kit_requests').update(patch).eq('id', id).select('status').maybeSingle()
+  if (error) return error
+  return data?.status === patch.status ? null : { message: 'Đơn vừa thay đổi nên chưa làm được bước này. Hãy xem lại trạng thái đơn.' }
+}
+
 /** Người mua: huỷ đơn còn chờ, hoặc báo đã nhận hàng */
 export async function buyerUpdateOrder(form: FormData) {
   const id = Number(str(form, 'id'))
@@ -159,7 +166,7 @@ export async function buyerUpdateOrder(form: FormData) {
   const { supabase } = await signedIn(back)
   const status = str(form, 'status')
   if (!['withdrawn', 'received'].includes(status)) await done(back, 'err', 'Thao tác không hợp lệ.')
-  const { error } = await supabase.from('kit_requests').update({ status }).eq('id', id)
+  const error = await changeOrder(supabase, id, { status })
   revalidatePath('/my/orders')
   await done(back, error ? 'err' : 'ok', error ? error.message : status === 'received' ? 'Đã ghi nhận bạn đã nhận hàng. Hãy đánh giá người bán nhé.' : 'Đã huỷ đơn.')
 }
@@ -170,13 +177,15 @@ export async function sellerUpdateOrder(form: FormData) {
   const back = backTo(form, '/my/orders?ban=1')
   const { supabase } = await signedIn(back)
   const status = str(form, 'status')
-  if (!['accepted', 'declined', 'shipped'].includes(status)) await done(back, 'err', 'Thao tác không hợp lệ.')
-  const patch: Record<string, string | null> = { status, seller_reply: str(form, 'seller_reply').slice(0, 500) || null }
+  if (!['accepted', 'declined', 'shipped', 'received', 'returned'].includes(status)) await done(back, 'err', 'Thao tác không hợp lệ.')
+  const patch: Record<string, string | null> = { status }
+  if (form.has('seller_reply')) patch.seller_reply = str(form, 'seller_reply').slice(0, 500) || null
   if (status === 'shipped') patch.tracking_code = str(form, 'tracking_code').slice(0, 80) || null
-  const { error } = await supabase.from('kit_requests').update(patch).eq('id', id)
+  const error = await changeOrder(supabase, id, patch)
   revalidatePath('/my/orders')
   await done(back, error ? 'err' : 'ok', error ? error.message
-    : status === 'accepted' ? 'Đã xác nhận đơn và báo người mua.' : status === 'shipped' ? 'Đã báo người mua là hàng đã gửi.' : 'Đã từ chối đơn.')
+    : status === 'accepted' ? 'Đã xác nhận đơn và báo người mua.' : status === 'shipped' ? 'Đã báo người mua là hàng đã gửi.'
+      : status === 'received' ? 'Đã đánh dấu giao xong.' : status === 'returned' ? 'Đã ghi hoàn hàng.' : 'Đã từ chối đơn.')
 }
 
 /** Trang quay về sau khi lưu, chỉ nhận đường dẫn nội bộ */

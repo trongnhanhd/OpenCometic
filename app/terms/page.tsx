@@ -68,6 +68,10 @@ export default function TermsPage() {
             Nếu khách mở nhiều liên kết của cùng cửa hàng, liên kết mở sau cùng được tính. Tự mua qua liên kết của mình không có hoa hồng.
           </li>
           <li>
+            Khách không nhận hoặc trả hàng thì cửa hàng ghi đơn hoàn hàng, hoa hồng chưa trả của đơn đó bị huỷ. Khách không bấm nhận thì sau 7 ngày
+            kể từ lúc gửi, cửa hàng được đánh dấu giao xong. Cửa hàng còn nợ hoa hồng thì chưa xoá được tài khoản.
+          </li>
+          <li>
             Hoa hồng là khoản cửa hàng nợ người tiếp thị; hai bên tự chuyển tiền và tự kê khai thuế. OpenCosmetic chỉ ghi sổ, không giữ tiền và không trả thay.
             Cửa hàng chỉ huỷ khoản hoa hồng khi khách trả hàng hoặc không nhận hàng. Gói hết hạn không xoá khoản đã ghi.
           </li>

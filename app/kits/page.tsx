@@ -33,8 +33,12 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
   const seller = sp.ch && /^[0-9a-f-]{36}$/.test(sp.ch) ? sp.ch : ''
   if (seller) q = q.eq('seller_id', seller)
   const [{ data }, offers] = await Promise.all([q, loadOffers(supabase, seller || null)])
-  const offerOf = new Map<string, Offer>()
-  for (const o of offers) if (o.channel === 'kits' && !offerOf.has(o.owner_id)) offerOf.set(o.owner_id, o)
+  const offerOf = new Map<string | number, Offer>()
+  for (const o of offers) {
+    const key = o.kit_id ?? o.owner_id
+    if (o.channel === 'kits' && !offerOf.has(key)) offerOf.set(key, o)
+  }
+  const offerFor = (k: Kit) => offerOf.get(k.id) ?? offerOf.get(k.seller_id)
   const kits = (data ?? []) as unknown as Kit[]
   const trust = await loadTrust(supabase, kits.map((k) => k.seller_id))
 
@@ -98,7 +102,7 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
                   <strong className="mono">{kitPrice(k)}</strong>
                 </div>
                 <div className="small muted">{kitIncludes(k)}</div>
-                {offerOf.has(k.seller_id) && <div><span className="chip mint small-chip"><Icon name="sell" /> {discountText(offerOf.get(k.seller_id)!)}</span></div>}
+                {offerFor(k) && <div><span className="chip mint small-chip"><Icon name="sell" /> {discountText(offerFor(k)!)}</span></div>}
                 <div className="offer-foot small">
                   <span className="muted">{k.seller?.display_name ?? 'Thành viên'}<TrustBadge t={trust.get(k.seller_id)} /> · {fmtTime(k.created_at)}</span>
                 </div>

@@ -136,5 +136,8 @@ export const PREFERENCE_SHORT: Record<string, string> = {
 }
 export const formatVnd = (n: number | null | undefined) => (n == null ? '' : n.toLocaleString('vi-VN') + ' đ')
 
+/** Số ngày đã trôi qua từ một mốc thời gian */
+export const daysSince = (ts: string) => (Date.now() - new Date(ts).getTime()) / 864e5
+
 /** Mốc thời gian còn ở tương lai (vd. hạn gói Pro) */
 export const isFuture = (ts: string | null | undefined) => !!ts && new Date(ts).getTime() > Date.now()

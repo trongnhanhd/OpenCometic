@@ -56,6 +56,7 @@ select tests.throws($$select public.join_shop('00000000-0000-0000-0000-0000000fc
 select public.join_shop('00000000-0000-0000-0000-0000000fccb1', 'VCB 0123456789 NGUYEN D') as code \gset
 select tests.eq(public.join_shop('00000000-0000-0000-0000-0000000fccb1', 'ACB 9876543210 NGUYEN D'), :'code', 'sửa thông tin nhận tiền giữ nguyên mã');
 select tests.throws($$update public.shop_affiliates set clicks = 99$$, 'permission denied', 'không tự sửa lượt mở');
+select set_config('request.jwt.claims', '', true);
 set local role anon;
 select tests.eq(public.affiliate_visit(:'code')::text, '00000000-0000-0000-0000-0000000fccb1', 'khách mở liên kết');
 select tests.ok(public.affiliate_visit('TLSAI') is null, 'mã sai');
@@ -125,6 +126,57 @@ select pg_temp.act('d1');
 select public.answer_shop_payment('00000000-0000-0000-0000-0000000fccb1', true);
 select tests.eq((select received_vnd from public.affiliate_shops())::int, 16000, 'đã nhận');
 
+-- Quy trình sau khi gửi hàng (20270109000000_shop_fixes.sql)
+select pg_temp.act('b1');
+insert into public.shop_promos (channel, title_vi, code, percent, per_member, kit_id) values ('kits', 'Riêng bộ này', 'RIENGKIT', 50, 1, :k1);
+insert into public.recipe_kits (recipe_id, title, batch_g, price_vnd, province) select recipe_id, 'Bộ kit thứ hai', 100, 100000, 'ha-noi' from public.recipe_kits where id = :k1 returning id as k9 \gset
+select pg_temp.act('c1');
+select tests.ok((select error like '%không áp dụng cho bộ kit%' from public.quote_kit(:k9, 1, 'RIENGKIT')), 'mã riêng không dùng cho bộ kit khác');
+select pg_temp.act('b1');
+update public.shop_promos set title_vi = 'Tên mới', max_uses = 5, ends_at = now() + interval '9 days' where code = 'RIENGKIT';
+select tests.eq((select title_vi || max_uses from public.shop_promos where code = 'RIENGKIT'), 'Tên mới5', 'cửa hàng sửa được tên, số lượt');
+select tests.throws($$update public.shop_promos set percent = 10 where code = 'RIENGKIT'$$, 'permission denied', 'không đổi mức giảm đã công bố');
+select tests.throws(format($$delete from public.recipe_kits where id = %s$$, :k1), 'Tạm dừng', 'bộ kit đã có đơn thì không xoá');
+select pg_temp.act('d1');
+select tests.throws(format($$insert into public.shop_promos (channel, title_vi, percent, kit_id) values ('kits', 'Của người khác', 10, %s)$$, :k1), 'row-level security', 'không tạo khuyến mãi cho bộ kit người khác');
+select pg_temp.act('c1');
+delete from public.kit_requests where id = :r1;
+select tests.eq((select count(*) from public.kit_requests where id = :r1)::int, 1, 'người mua không xoá được đơn đã nhận');
+insert into public.kit_requests (kit_id, quantity, recipient, phone, province, address, payment, promo_code, affiliate_code)
+  values (:k1, 1, 'Lan', '0901234567', 'ha-noi', '12 Cầu Giấy', 'cod', 'RIENGKIT', :'code') returning id as r9 \gset
+select tests.ok((select error like '%hết lượt%' from public.quote_kit(:k1, 1, 'RIENGKIT')), 'mã một lượt đã dùng');
+select pg_temp.act('b1');
+update public.kit_requests set status = 'accepted' where id = :r9;
+update public.kit_requests set status = 'returned' where id = :r9;
+select tests.eq((select status from public.kit_requests where id = :r9), 'accepted', 'chưa gửi thì chưa hoàn hàng');
+update public.kit_requests set status = 'shipped' where id = :r9;
+update public.kit_requests set status = 'received' where id = :r9;
+select tests.eq((select status from public.kit_requests where id = :r9), 'shipped', 'chưa đủ 7 ngày thì cửa hàng chưa tự đánh dấu giao xong');
+select tests.throws($$select public.delete_my_account()$$, 'hoa hồng chưa trả', 'còn nợ hoa hồng thì chưa xoá tài khoản');
+savepoint shipped;
+reset role; select set_config('request.jwt.claims', '', true);
+alter table public.kit_requests disable trigger user;
+update public.kit_requests set shipped_at = now() - interval '8 days' where id = :r9;
+alter table public.kit_requests enable trigger user;
+set local role authenticated; select pg_temp.act('b1');
+update public.kit_requests set status = 'received' where id = :r9;
+select tests.ok((select received_at is not null from public.kit_requests where id = :r9), 'sau 7 ngày cửa hàng đánh dấu giao xong được');
+rollback to shipped;
+update public.kit_requests set status = 'returned' where id = :r9;
+select tests.eq((select status || '|' || note from public.shop_commissions where order_id = :r9), 'void|Đơn hoàn hàng', 'hoàn hàng thì huỷ hoa hồng');
+select pg_temp.act('c1');
+select tests.eq((select discount_vnd from public.quote_kit(:k1, 1, 'RIENGKIT')), 50000, 'hoàn hàng thì trả lại lượt mã');
+select pg_temp.act('d1');
+select tests.eq((select public.affiliate_visit(:'code') is not null)::text, 'true', 'liên kết của chính mình vẫn mở được');
+select tests.eq((select clicks from public.shop_affiliates), 1, 'tự mở liên kết không tính lượt');
+
+-- Nhắc hạn
+reset role; select set_config('request.jwt.claims', '', true);
+update public.profiles set business_until = now() + interval '3 days', premium_until = now() + interval '3 days' where id = '00000000-0000-0000-0000-0000000fccb1';
+set local role authenticated; select pg_temp.act('b1');
+select public.unread_notifications(); select public.unread_notifications();
+select tests.eq((select count(*) from public.notifications where kind = 'reminder' and title like 'Gói % sắp hết hạn')::int, 1, 'nhắc gói sắp hết hạn đúng một lần');
+
 -- Ban quản trị ẩn khuyến mãi; hết hạn Business thì ngừng
 select pg_temp.act('a1');
 select tests.eq((select paid_vnd from public.admin_shops() where owner_id = '00000000-0000-0000-0000-0000000fccb1')::int, 16000, 'ban quản trị xem số liệu cửa hàng');
@@ -138,4 +190,11 @@ set local role authenticated;
 select pg_temp.act('c2');
 select tests.ok((select error is not null from public.quote_kit(:k1, 1, 'RIENG90K')), 'hết Business thì mã ngừng');
 select tests.ok(public.affiliate_visit(:'code') is null, 'hết Business thì liên kết ngừng');
+
+-- Người tiếp thị xoá tài khoản: đơn và sổ hoa hồng của cửa hàng còn nguyên
+select pg_temp.act('d1');
+select public.delete_my_account();
+reset role;
+select tests.ok((select affiliate_id is null from public.kit_requests where id = :r1), 'người tiếp thị xoá được tài khoản');
+select tests.ok((select member_id is null and status = 'confirmed' from public.shop_commissions where order_id = :r1), 'sổ hoa hồng giữ lại');
 rollback;
