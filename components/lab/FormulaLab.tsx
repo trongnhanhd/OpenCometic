@@ -32,7 +32,7 @@ const parseNum = (s: string) => {
 /** Số vấn đề da hiện sẵn, phần còn lại nằm sau nút Xem thêm */
 const FIRST_CONCERNS = 8
 const MANUAL: ProfileInput = {
-  skin_type: 'combination', sensitivity: 'low', concerns: [], preferences: [], allergies: null, pregnant_or_nursing: false,
+  skin_type: 'combination', sensitivity: 'low', concerns: [], preferences: [], avoid_ingredients: [], allergies: null, pregnant_or_nursing: false,
   age_group: null, climate_zone: null, sun_exposure: null,
 }
 /** Một bộ kit; các mức còn lại như trình soạn công thức */

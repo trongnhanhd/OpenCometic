@@ -1,15 +1,11 @@
 /**
- * Phân tích hồ sơ da và xếp hạng nguyên liệu theo hồ sơ.
- *
- * Điểm của một nguyên liệu = điểm hợp da khi dùng riêng nguyên liệu đó ở mức thường dùng,
- * tính bằng đúng mô hình của phòng pha chế (skinScores + profileFit: trọng số đặc tính theo loại da,
- * pha điểm da nhạy cảm theo độ nhạy, cộng điểm khi đáp ứng vấn đề da, chặn khi trái ưu tiên hoặc dị ứng),
- * cộng điều chỉnh cảm giác cho dầu theo loại da và khí hậu, và xét an toàn hoạt chất (judgeActive).
+ * Phân tích hồ sơ da và nhận định từng nguyên liệu theo hồ sơ.
+ * Điểm gốc do cơ sở dữ liệu tính (lib/skin-rank); judgeRow thêm những điều chỉ hồ sơ mới biết.
  */
-import { groupOf, profileFit, skinScores, traitsOf, type GroupCode, type LabData, type LabIngredient } from './lab'
+import { groupOf, type LabData, type LabIngredient } from './lab'
+import type { RankRow } from './skin-rank'
 import { ACTIVES, chooseBase, judgeActive, type ProfileInput } from './skin-research'
 import { EMOLLIENTS } from './optimize'
-import { CONCERN, label } from './labels'
 import { signalText, type IngSignal } from './feedback-insight'
 
 export type Tier = 'top' | 'good' | 'maybe' | 'avoid'
@@ -22,13 +18,13 @@ export const TIER: Record<Tier, { label: string; icon: string }> = {
 
 export type Match = {
   ing: LabIngredient
-  group: GroupCode
   score: number
   tier: Tier
+  flagged: boolean
   usePct: number
+  reason: string
   pros: string[]
   cons: string[]
-  concerns: string[]
   note?: string
 }
 
@@ -60,7 +56,6 @@ export function profileInsights(p: ProfileInput): { base: string; points: string
   if (p.sun_exposure === 'high') points.push('tiếp xúc nắng nhiều: ưu tiên chống oxy hoá, dùng axit và retinoid buổi tối, luôn kèm kem chống nắng')
   if (p.pregnant_or_nursing) points.push('mang thai hoặc cho con bú: loại retinoid, hạn chế axit nồng độ cao')
   if (p.preferences.includes('vegan')) points.push('thuần chay: loại sáp ong và nguyên liệu gốc động vật')
-  if (p.allergies) points.push(`loại nguyên liệu trùng dị ứng đã ghi: ${p.allergies}`)
   return { base, points }
 }
 
@@ -73,63 +68,41 @@ export function scorePct(i: LabIngredient): number {
   return Math.round(((lo + hi) / 2 || hi || 1) * 100) / 100
 }
 
-/** Chấm một nguyên liệu theo hồ sơ; null nếu không chấm được */
-export function matchOne(data: LabData, p: ProfileInput, ing: LabIngredient, fb?: Map<string, IngSignal>): Match | null {
+/**
+ * Đọc một dòng xếp hạng của cơ sở dữ liệu và thêm phần chỉ hồ sơ mới biết: khí hậu và kết cấu ưa thích (với dầu),
+ * thuần chay, tuổi và thai kỳ (hoạt chất), phản hồi da của chính bạn.
+ */
+export function judgeRow(row: RankRow, ing: LabIngredient, p: ProfileInput, fb?: Map<string, IngSignal>): Match {
   const light = p.skin_type === 'oily' || p.skin_type === 'combination' || p.climate_zone === 'hot_humid' || p.preferences.includes('light_texture')
   const rich = p.skin_type === 'dry' || p.climate_zone === 'cold_dry' || p.preferences.includes('rich_texture')
-  const group = groupOf(ing)
-  const pct = scorePct(ing)
-  const items = [{ ing, pct }]
-  const scores = skinScores(items, data, 'leave_on', null)
-  const fit = profileFit(items, scores, data, p)
-  if (!fit) return null
-  let score = fit.score
+  let score = row.match_score
+  let avoid = row.is_flagged
   const pros: string[] = []
   const cons: string[] = []
-  const main = scores.find((s) => s.skin_type === p.skin_type)
-  for (const c of main?.contributions ?? []) (c.pts > 0 ? pros : cons).push(c.label.toLowerCase())
-  const concerns = fit.matched.map((c) => label(CONCERN, c).toLowerCase())
   let note: string | undefined
-  // Cảm giác của dầu theo loại da và khí hậu
   const e = EMOLLIENTS[ing.id]
-  if (e && group === 'oil') {
-    if (light && e.greasy >= 3) { score -= 8; cons.push('nhờn với da dầu / khí hậu nóng ẩm') }
+  if (e && groupOf(ing) === 'oil') {
+    if (light && e.greasy >= 3) { score -= 8; cons.push('nhờn với da dầu hoặc khí hậu nóng ẩm') }
     if (light && e.spread >= 4 && e.greasy <= 2) { score += 4; pros.push('nhẹ, khô ráo nhanh') }
     if (rich && e.occl >= 4) { score += 5; pros.push('khoá ẩm tốt cho da khô') }
     note = e.note
   }
-  let tier: Tier | undefined
-  if (fit.conflicts.length) { tier = 'avoid'; cons.unshift(...fit.conflicts.map((c) => c.toLowerCase())) }
+  if (p.preferences.includes('vegan') && !ing.is_vegan) { avoid = true; cons.push('không thuần chay') }
   const a = ACTIVES[ing.id]
   if (a) {
     const j = judgeActive(a, p)
-    if (j.status === 'excluded') { tier = 'avoid'; cons.unshift(j.reason!.toLowerCase()) }
+    if (j.status === 'excluded' && !row.is_flagged) { avoid = true; cons.push(j.reason!.toLowerCase()) }
     else if (j.status === 'caution') note = j.reason
   }
-  // Phản hồi da của chính bạn
   const f = fb?.get(ing.id)
-  if (f?.signal === 'suspect') { score -= 15; cons.unshift(`theo phản hồi của bạn: ${signalText(f)}`) }
-  else if (f?.signal === 'suspect_weak') { score -= 5; cons.unshift(`theo phản hồi của bạn: ${signalText(f)}`) }
-  else if (f?.signal === 'ok') { score += 3; pros.unshift(`theo phản hồi của bạn: ${signalText(f)}`) }
+  if (f?.signal === 'suspect') { score -= 15; cons.push(`theo phản hồi của bạn: ${signalText(f)}`) }
+  else if (f?.signal === 'suspect_weak') { score -= 5; cons.push(`theo phản hồi của bạn: ${signalText(f)}`) }
+  else if (f?.signal === 'ok') { score += 3; pros.push(`theo phản hồi của bạn: ${signalText(f)}`) }
   else if (f?.dose) note = `theo phản hồi của bạn: ${signalText(f)}`
-  score = Math.max(5, Math.min(98, Math.round(score)))
-  if (f?.signal === 'suspect' && tier !== 'avoid') tier = score >= 50 ? 'maybe' : 'avoid'
-  tier ??= score >= 75 ? 'top' : score >= 62 ? 'good' : score >= 50 ? 'maybe' : 'avoid'
-  if (traitsOf(ing).length === 0 && !concerns.length && tier !== 'avoid' && score >= 55 && !f?.signal.startsWith('suspect')) {
-    tier = 'good'
-    note ??= 'trung tính với da, chọn theo chức năng trong công thức'
-  }
-  return { ing, group, score, tier, usePct: pct, pros: [...new Set(pros)], cons: [...new Set(cons)], concerns, note }
+  // Trùng chất cần tránh hoặc bị loại: không quá 10 điểm, giống cách tính trong cơ sở dữ liệu
+  score = Math.max(0, Math.min(avoid ? 10 : 100, score))
+  // 50 là trung tính: dùng được, chọn theo chức năng trong công thức
+  let tier: Tier = avoid || score < 30 ? 'avoid' : score >= 75 ? 'top' : score >= 45 ? 'good' : 'maybe'
+  if (f?.signal === 'suspect' && tier !== 'avoid') tier = 'maybe'
+  return { ing, score, tier, flagged: row.is_flagged, usePct: scorePct(ing), reason: row.reason_vi, pros, cons, note }
 }
-
-export function matchIngredients(data: LabData, p: ProfileInput, fb?: Map<string, IngSignal>): Match[] {
-  const out: Match[] = []
-  for (const ing of data.ingredients) {
-    if (ing.id === 'ing_aqua' || ing.typical_max === 0) continue // typical_max = 0: chất không được dùng
-    const m = matchOne(data, p, ing, fb)
-    if (m) out.push(m)
-  }
-  const rank = { top: 0, good: 1, maybe: 2, avoid: 3 }
-  return out.sort((x, y) => rank[x.tier] - rank[y.tier] || y.score - x.score || x.ing.name_vi.localeCompare(y.ing.name_vi, 'vi'))
-}
-

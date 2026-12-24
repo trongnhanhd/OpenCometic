@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
-import { AGE_GROUP, CLIMATE_ZONE, CONCERN, PREFERENCE, SUN_EXPOSURE } from '@/lib/labels'
+import { AGE_GROUP, AVOID, CLIMATE_ZONE, CONCERN, PREFERENCE, PREFERENCE_AVOID, SUN_EXPOSURE } from '@/lib/labels'
 import { SLOT, SYMPTOM } from '@/lib/routine'
 import { ACTIVES } from '@/lib/skin-research'
 
@@ -13,16 +13,20 @@ const one = (f: FormData, k: string, allowed: Record<string, string>) => {
   const v = str(f, k)
   return v in allowed ? v : null
 }
-const pick = (f: FormData, k: string, allowed: Record<string, string>) =>
+const pick = (f: FormData, k: string, allowed: Record<string, unknown>) =>
   f.getAll(k).map(String).filter((v) => v in allowed)
 
 function fields(form: FormData) {
+  const avoid = pick(form, 'avoid', AVOID)
+  // Ba ưu tiên cũ đi theo ô chất cần tránh, vì điểm công thức và kế hoạch hoạt chất vẫn đọc ưu tiên
+  const implied = Object.keys(PREFERENCE_AVOID).filter((k) => avoid.includes(PREFERENCE_AVOID[k]))
   return {
     name: str(form, 'name'),
     skin_type: str(form, 'skin_type'),
     sensitivity: str(form, 'sensitivity') || 'low',
     concerns: pick(form, 'concerns', CONCERN),
-    preferences: pick(form, 'preferences', PREFERENCE),
+    preferences: [...pick(form, 'preferences', PREFERENCE).filter((k) => !PREFERENCE_AVOID[k]), ...implied],
+    avoid_ingredients: avoid,
     allergies: str(form, 'allergies') || null,
     current_products: str(form, 'current_products') || null,
     climate: str(form, 'climate') || null,

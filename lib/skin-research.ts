@@ -216,6 +216,8 @@ export type ProfileInput = {
   sensitivity: string
   concerns: string[]
   preferences: string[]
+  /** Mã chất cần tránh (AVOID trong lib/labels) */
+  avoid_ingredients?: string[]
   allergies: string | null
   pregnant_or_nursing: boolean
   age_group: string | null
@@ -237,6 +239,9 @@ export function judgeActive(a: Active, p: ProfileInput): { status: 'ok' | 'cauti
     return { status: 'excluded', reason: 'Trùng với dị ứng bạn đã ghi' }
   if (a.pregnancy === 'avoid' && p.pregnant_or_nursing) return { status: 'excluded', reason: 'Không dùng khi mang thai hoặc cho con bú' }
   if (a.minAge && p.age_group === 'under_18') return { status: 'excluded', reason: `Không khuyến nghị dưới ${a.minAge} tuổi khi tự pha` }
+  const avoid = p.avoid_ingredients ?? []
+  if ((avoid.includes('retinoid') && a.id === 'ing_retinol') || (avoid.includes('exfoliant_acid') && (a.id === 'ing_salicylic_acid' || a.id === 'ing_lactic_acid')))
+    return { status: 'excluded', reason: 'Thuộc nhóm chất bạn cần tránh' }
   if (a.scented && (p.preferences.includes('fragrance_free') || p.preferences.includes('essential_oil_free')))
     return { status: 'excluded', reason: 'Có tinh dầu, trái với ưu tiên của bạn' }
   if (a.scented && p.sensitivity === 'high') return { status: 'excluded', reason: 'Tinh dầu dễ gây kích ứng da rất nhạy cảm' }

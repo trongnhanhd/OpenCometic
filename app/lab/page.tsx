@@ -71,7 +71,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
 
   const labProfiles: LabProfile[] = ((profiles?.data ?? []) as SkinProfile[]).map((p) => ({
     id: p.id, name: p.name, is_default: p.is_default, skin_type: p.skin_type, sensitivity: p.sensitivity, concerns: p.concerns ?? [],
-    preferences: p.preferences ?? [], allergies: p.allergies, pregnant_or_nursing: p.pregnant_or_nursing, age_group: p.age_group,
+    preferences: p.preferences ?? [], avoid_ingredients: p.avoid_ingredients ?? [], allergies: p.allergies, pregnant_or_nursing: p.pregnant_or_nursing, age_group: p.age_group,
     climate_zone: p.climate_zone, sun_exposure: p.sun_exposure,
   }))
 
