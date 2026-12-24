@@ -126,8 +126,9 @@ Web gửi email khi gói được kích hoạt và khi yêu cầu độc quyền
 
 1. Áp migration `20270114000000_email_outbox.sql`.
 2. Tạo khoá Resend với quyền **Sending access** cho tên miền `mail.opencometic.com`, lưu vào Vercel với tên `RESEND_API_KEY`.
-3. Tạo một chuỗi ngẫu nhiên từ 32 ký tự. Lưu vào Vercel với tên `EMAIL_OUTBOX_KEY`, rồi chạy `select public.set_email_outbox_key('<chuỗi đó>');` trong SQL Editor.
-4. Triển khai lại. Thiếu một trong hai biến thì web chạy bình thường nhưng không gửi email.
+3. Triển khai lại, rồi admin mở `/admin/premium` và bấm **Bật email thông báo**. Đổi khoá Resend thì làm lại bước này.
+
+Chưa làm xong các bước trên thì web chạy bình thường nhưng không gửi email.
 
 ### Đăng nhập bằng Google (Gmail) và Facebook (tuỳ chọn)
 

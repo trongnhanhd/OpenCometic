@@ -1,11 +1,18 @@
+import { createHmac } from 'node:crypto'
 import { createClient } from '@supabase/supabase-js'
 import { Resend } from 'resend'
 import { SITE_URL, SUPABASE_KEY, SUPABASE_URL } from './supabase/env'
 
 // Email giao dịch gửi qua Resend. Cơ sở dữ liệu quyết định gửi gì (bảng email_outbox), file này soạn và gửi.
-// Chỉ dùng phía máy chủ. Thiếu RESEND_API_KEY hoặc EMAIL_OUTBOX_KEY thì không làm gì.
+// Chỉ dùng phía máy chủ. Thiếu RESEND_API_KEY thì không làm gì.
 const FROM = 'Open Cosmetic <hello@mail.opencometic.com>'
 const REPLY_TO = 'support@mail.opencometic.com'
+
+/** Khoá mở hàng đợi email, suy ra từ RESEND_API_KEY để chỉ phải giữ một bí mật. Null khi chưa cấu hình. */
+export function emailOutboxKey(): string | null {
+  const apiKey = process.env.RESEND_API_KEY?.trim()
+  return apiKey ? createHmac('sha256', apiKey).update('opencosmetic-email-outbox').digest('hex') : null
+}
 
 export type OutboxEmail = {
   id: number
@@ -88,8 +95,8 @@ ${c.lines.map((l) => `<tr><td style="padding:12px 32px 0;${f}font-size:16px;line
 
 /** Gửi các email đang chờ. Gọi trong after() để không làm chậm phản hồi; không bao giờ ném lỗi. */
 export async function sendPendingEmails(): Promise<void> {
-  const apiKey = process.env.RESEND_API_KEY
-  const outboxKey = process.env.EMAIL_OUTBOX_KEY?.trim()
+  const apiKey = process.env.RESEND_API_KEY?.trim()
+  const outboxKey = emailOutboxKey()
   if (!apiKey || !outboxKey || !SUPABASE_URL || !SUPABASE_KEY) return
   try {
     const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } })

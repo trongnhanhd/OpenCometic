@@ -3,8 +3,7 @@
 --   * Máy chủ web gọi claim_emails() bằng một khoá riêng để lấy email cần gửi, rồi báo kết quả bằng finish_email().
 --     Nhờ vậy máy chủ web không cần khoá service role (cùng cách với sepay_ingest).
 -- Email người nhận đọc từ auth.users lúc gửi, không chép vào hàng đợi.
--- Đặt khoá (chạy trong SQL Editor của Supabase, giống hệt biến EMAIL_OUTBOX_KEY trên Vercel):
---   select public.set_email_outbox_key('khoá-ngẫu-nhiên-dài-ít-nhất-32-ký-tự');
+-- Khoá này máy chủ web tự suy ra từ RESEND_API_KEY; admin bấm "Bật email thông báo" ở /admin/premium để lưu bản băm vào đây.
 
 create table public.email_outbox (
   id         bigint generated always as identity primary key,
@@ -89,6 +88,15 @@ begin
   end if;
 end $fn$;
 revoke execute on function public.check_email_outbox_key(text) from public, anon, authenticated;
+
+-- Trang quản trị dùng để biết email thông báo đã bật với khoá hiện tại hay chưa
+create or replace function public.email_outbox_ready(p_key text)
+returns boolean language sql stable security definer set search_path = '' as $fn$
+  select public.is_staff() and exists (
+    select 1 from public.payment_secrets where name = 'email_outbox_key' and hash = sha256(convert_to(p_key, 'UTF8')))
+$fn$;
+revoke execute on function public.email_outbox_ready(text) from public, anon;
+grant execute on function public.email_outbox_ready(text) to authenticated;
 
 -- Lấy email cần gửi. Email đã lấy mà 10 phút chưa báo kết quả thì được lấy lại; thử tối đa 5 lần.
 -- Email cũ hơn 2 ngày bị bỏ qua để không gửi tin đã lỗi thời.

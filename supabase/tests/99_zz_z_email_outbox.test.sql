@@ -36,6 +36,10 @@ select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000
 select tests.throws($$select count(*) from public.email_outbox$$, 'permission denied', 'thành viên không đọc hàng đợi');
 select tests.throws($$select public.set_email_outbox_key('khoa-cua-thanh-vien-0123456789abcdef')$$, 'Chỉ admin', 'thành viên không đặt khoá');
 select tests.throws($$select public.check_email_outbox_key('x')$$, 'permission denied', 'hàm kiểm khoá không gọi được qua API');
+select tests.ok(not public.email_outbox_ready('khoa-thu-nghiem-email-0123456789abcdef'), 'thành viên không dò được khoá');
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a1","role":"authenticated"}', false);
+select tests.ok(public.email_outbox_ready('khoa-thu-nghiem-email-0123456789abcdef'), 'admin thấy email đã bật');
+select tests.ok(not public.email_outbox_ready('khoa-khac'), 'đổi khoá Resend thì báo chưa bật');
 reset role;
 set role anon;
 select set_config('request.jwt.claims', '{"role":"anon"}', false);
