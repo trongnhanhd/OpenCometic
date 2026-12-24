@@ -5,27 +5,22 @@
  * và lượng chất bảo quản bị pha dầu "giữ lại". Chỉ hiện khi công thức có cả nước và dầu.
  */
 import Term from '@/components/Term'
-import { blendHlb, KIND_VI, preservativeDose, requiredHlb, suggestPairs, type HlbItem } from '@/lib/hlb'
-import type { LabData, Merged, ProductType } from '@/lib/lab'
+import { KIND_VI, suggestPairs } from '@/lib/hlb'
+import type { LabData, Merged } from '@/lib/lab'
+import type { EmulsionCheck } from '@/lib/lab-tech'
 
 const vn = (x: number, d = 2) => x.toLocaleString('vi-VN', { maximumFractionDigits: d })
 const r2 = (x: number) => Math.round(x * 100) / 100
 
-export default function EmulsionBlock({ items, data, pt, onApply }: {
+export default function EmulsionBlock({ check, items, data, onApply }: {
+  check: EmulsionCheck
   items: Merged[]
   data: LabData
-  pt: ProductType
   onApply: (list: { id: string; pct: number }[]) => void
 }) {
   const hlb = data.hlb ?? {}
-  const list: HlbItem[] = items.map((m) => ({ id: m.ing.id, name: m.ing.name_vi, pct: m.pct, functions: m.ing.functions, phase_hint: m.ing.phase_hint, info: hlb[m.ing.id] ?? null }))
-  const req = requiredHlb(list)
-  const water = items.find((m) => m.ing.id === 'ing_aqua')
-  if (!water || req.oilPct <= 0) return null
-
-  const blend = blendHlb(list)
-  const target = req.value
-  const inRange = target != null && blend.value != null && Math.abs(blend.value - target) <= 1
+  const { list, req, blend, target, fit, preservatives } = check
+  const inRange = fit === 'ok'
   // Lượng nhũ hoá gợi ý: giữ lượng đang dùng, hoặc khoảng 22% pha dầu (tối thiểu 1%)
   const emTotal = blend.pct > 0 ? blend.pct : Math.max(1, Math.round(req.oilPct * 0.22 * 10) / 10)
   const library = data.ingredients.filter((i) => hlb[i.id]).map((i) => ({ id: i.id, name: i.name_vi, info: hlb[i.id] }))
@@ -44,16 +39,6 @@ export default function EmulsionBlock({ items, data, pt, onApply }: {
     next.splice(at, 0, { id: p.low.id, pct: p.low.pct }, { id: p.high.id, pct: p.high.pct })
     onApply(next)
   }
-
-  // Chất bảo quản có hệ số phân bố
-  const waterPct = items.reduce((s, m) => s + m.pct, 0) - req.oilPct
-  const preservatives = list
-    .filter((i) => i.info?.partition_k != null)
-    .map((i) => {
-      const lim = data.limits.filter((l) => l.ingredient_id === i.id && (l.product_type === 'all' || l.product_type === pt)).map((l) => l.max_pct)
-      return { item: i, dose: preservativeDose(i.pct, i.info!.partition_k!, req.oilPct, waterPct, lim.length ? Math.min(...lim) : null) }
-    })
-    .filter((x) => x.dose)
 
   return (
     <section className="card lab-emulsion" id="pha">
@@ -111,11 +96,11 @@ export default function EmulsionBlock({ items, data, pt, onApply }: {
           <ul className="emul-pres">
             {preservatives.map(({ item, dose }) => (
               <li key={item.id}>
-                <strong>{item.name} {vn(item.pct)}%</strong>: trường hợp xấu nhất khoảng <strong>{dose!.lostShare}%</strong> tan sang pha dầu, pha nước còn ≈ <strong>{vn(dose!.inWater)}%</strong>.
+                <strong>{item.name} {vn(item.pct)}%</strong>: trường hợp xấu nhất khoảng <strong>{dose.lostShare}%</strong> tan sang pha dầu, pha nước còn ≈ <strong>{vn(dose.inWater)}%</strong>.
                 {' '}
-                {dose!.atCap
-                  ? <span className="warn-text">Không bù được bằng cách tăng liều (giới hạn {vn(dose!.capped)}%): dùng kèm chất tăng hiệu lực như ethylhexylglycerin hoặc một chất bảo quản tan trong nước, và thử hiệu lực bảo quản trước khi dùng lâu.</span>
-                  : <>Để pha nước đạt {vn(item.pct)}% cần ≈ <strong>{vn(dose!.needed)}%</strong>.</>}
+                {dose.atCap
+                  ? <span className="warn-text">Không bù được bằng cách tăng liều (giới hạn {vn(dose.capped)}%): dùng kèm chất tăng hiệu lực như ethylhexylglycerin hoặc một chất bảo quản tan trong nước, và thử hiệu lực bảo quản trước khi dùng lâu.</span>
+                  : <>Để pha nước đạt {vn(item.pct)}% cần ≈ <strong>{vn(dose.needed)}%</strong>.</>}
                 {item.info?.source_url && <> <a className="small" href={item.info.source_url} target="_blank" rel="noreferrer">Nguồn log P</a></>}
               </li>
             ))}

@@ -1,0 +1,57 @@
+'use client'
+
+import Icon from '@/components/Icon'
+import { PermeationChart } from '@/components/optimize/OptimizeCharts'
+import type { LabData, Merged, phBands } from '@/lib/lab'
+import type { EmulsionCheck, TechAlert } from '@/lib/lab-tech'
+import type { Absorption } from '@/lib/optimize'
+import { PhWindowChart } from './charts'
+import EmulsionBlock from './EmulsionBlock'
+
+const vn = (x: number, d = 1) => x.toLocaleString('vi-VN', { maximumFractionDigits: d })
+
+/** Tab Kỹ thuật & Bảo quản: việc cần xem, pha dầu và nước, pH, khả năng thấm */
+export default function LabTech({ alerts, emulsion, items, data, ph, phInfo, absorbed, onApply }: {
+  alerts: TechAlert[]
+  emulsion: EmulsionCheck | null
+  items: Merged[]
+  data: LabData
+  ph: number | null
+  phInfo: ReturnType<typeof phBands>
+  absorbed: Absorption[]
+  onApply: (list: { id: string; pct: number }[]) => void
+}) {
+  const tips = new Map(absorbed.flatMap((a) => a.tips.map((t) => [t.text, a.name] as const)))
+  return (
+    <div className="lab-panel">
+      {alerts.length > 0 && (
+        <section className="card lab-alerts">
+          <h3 className="m-0">Cần xem lại ({alerts.length})</h3>
+          <ul className="opt-check-list">
+            {alerts.map((a) => (
+              <li key={a.text} className={`sev-${a.level}`}>
+                <span className="opt-badge"><Icon name={a.level === 'serious' ? 'error' : 'warning'} /> {a.level === 'serious' ? 'Cần sửa' : 'Nên sửa'}</span>
+                <p className="small m-0">{a.text}{a.fix && <span className="muted"> {a.fix}</span>}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {emulsion
+        ? <EmulsionBlock check={emulsion} items={items} data={data} onApply={onApply} />
+        : <p className="card small muted">Công thức không có đủ cả nước cất và pha dầu nên không cần tính HLB.</p>}
+      {phInfo.bands.length > 0 && <PhWindowChart bands={phInfo.bands} window={phInfo.window} ph={ph} />}
+      {absorbed.length > 0 ? (
+        <>
+          <PermeationChart actives={absorbed} />
+          <ul className="small opt-tips">
+            {absorbed.filter((a) => a.freeAcid != null).map((a) => (
+              <li key={a.id}>{a.name}: {vn(a.freeAcid! * 100, a.freeAcid! < 0.1 ? 1 : 0)}% dạng axit tự do ở pH {vn(ph!)}.</li>
+            ))}
+            {[...tips].map(([text, name]) => <li key={text}><strong>{name}:</strong> {text}</li>)}
+          </ul>
+        </>
+      ) : <p className="card small muted">Chưa có hoạt chất nào có dữ liệu khối lượng phân tử và logP để xét khả năng thấm qua da.</p>}
+    </div>
+  )
+}
