@@ -55,6 +55,13 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
 
       <div className="layout-side">
         <div className="req-main">
+          {autoConfirm() && (
+            <PaymentWatcher
+              table="custom_requests"
+              orders={[{ id: q.id, state: q.status === 'quoted' ? 'pending' : q.status === 'paid' ? 'paid' : 'other' }]}
+              done="Đã nhận tiền cho yêu cầu này."
+            />
+          )}
           {q.status === 'submitted' && <div className="status-card"><Icon name="history" /><div><strong>Đang chờ báo giá</strong><p className="small muted">Ban quản trị đang xem hồ sơ da của bạn và sẽ báo giá sớm.</p></div></div>}
 
           {q.status === 'quoted' && q.price_vnd != null && (
@@ -77,10 +84,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
                   <p className="small">Ban quản trị sẽ gửi thông tin chuyển khoản. Khi chuyển, ghi nội dung <code>{q.payment_code}</code>.</p>
                 )}
                 {autoConfirm() ? (
-                  <>
-                    <PaymentWatcher />
-                    <p className="small muted">Thanh toán được xác nhận tự động trong khoảng một phút sau khi tiền về; trang này tự cập nhật.</p>
-                  </>
+                  <p className="small muted">Thanh toán được xác nhận tự động trong khoảng một phút sau khi tiền về; trang này tự cập nhật.</p>
                 ) : (
                   <p className="small muted">Sau khi nhận được tiền, ban quản trị xác nhận và bắt đầu thiết kế. Việc này có thể mất đến một ngày làm việc.</p>
                 )}

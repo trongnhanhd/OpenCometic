@@ -5,6 +5,7 @@ import Icon from '@/components/Icon'
 import { PREMIUM_LICENSE_NAME, formatVnd, isFuture } from '@/lib/labels'
 import { PAYMENT, autoConfirm, paymentConfigured, transferMemo, vietQrUrl } from '@/lib/payment'
 import PaymentWatcher from '@/components/PaymentWatcher'
+import CopyText from '@/components/CopyText'
 import { cancelPremiumOrder, subscribePremium } from './actions'
 import PromoBanner from '@/components/PromoBanner'
 import { cleanCode } from '@/lib/promotions'
@@ -23,8 +24,8 @@ type Order = { id: string; plan_id: string; months: number; price_vnd: number; p
 type Quote = { plan_id: string; price_vnd: number; discount_vnd: number; label: string | null; error: string | null }
 const ORDER_STATUS: Record<string, string> = { pending: 'Chờ thanh toán', paid: 'Đã kích hoạt', cancelled: 'Đã huỷ' }
 
-export default async function UpgradePage({ searchParams }: { searchParams: Promise<{ ma?: string }> }) {
-  const raw = (await searchParams).ma
+export default async function UpgradePage({ searchParams }: { searchParams: Promise<{ ma?: string; don?: string }> }) {
+  const { ma: raw, don } = await searchParams
   const code = cleanCode(typeof raw === 'string' ? raw : '')
   const { supabase, user, isStaff, isPremium, premiumUntil } = await getViewer()
   const [{ data: plans }, { data: orders }, { data: quoteRows }, { data: businessRow }] = await Promise.all([
@@ -44,6 +45,8 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
   const orderList = (orders ?? []) as Order[]
   const planName = new Map(planList.map((p) => [p.id, p.name_vi]))
   const pending = orderList.filter((o) => o.status === 'pending')
+  // Đơn vừa tạo: mở hộp mã QR
+  const fresh = pending.find((o) => o.id === don)
   const until = premiumUntil ? new Date(premiumUntil) : null
   const active = isPremium && !isStaff
 
@@ -215,7 +218,26 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
       {user && orderList.length > 0 && (
         <section id="don" className="premium-section">
           <div className="section-head"><h2>Đơn đăng ký của bạn</h2><span className="count-pill">{orderList.length}</span></div>
-          {pending.length > 0 && autoConfirm() && <PaymentWatcher />}
+          {autoConfirm() && (
+            <PaymentWatcher
+              table="premium_orders"
+              orders={orderList.map((o) => ({ id: o.id, state: o.status === 'pending' || o.status === 'paid' ? o.status : 'other' }))}
+              done="Đã nhận tiền, gói của bạn đã kích hoạt."
+              popupFor={fresh?.id}
+              popup={fresh && (
+                <>
+                  <h2>{planName.get(fresh.plan_id) ?? 'Nâng cấp gói'}</h2>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="pay-qr" src={vietQrUrl(fresh.price_vnd, fresh.payment_code)} alt={`Mã QR chuyển khoản ${formatVnd(fresh.price_vnd)}`} width={260} height={260} />
+                  <strong className="pay-sum">{formatVnd(fresh.price_vnd)}</strong>
+                  <dl className="kv pay-kv">
+                    <dt>Số tài khoản</dt><dd><CopyText text={PAYMENT.accountNo} /></dd>
+                    <dt>Nội dung</dt><dd><CopyText text={transferMemo(fresh.payment_code)} /></dd>
+                  </dl>
+                </>
+              )}
+            />
+          )}
           {pending.map((o) => (
             <div key={o.id} className="card pay-card">
               {paymentConfigured() && (

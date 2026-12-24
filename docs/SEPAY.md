@@ -20,13 +20,13 @@ Không bật SePay thì mọi thứ chạy như cũ: ban quản trị bấm "Đ�
    Không bắt buộc (webhook tự tìm mã trong nội dung) nhưng giúp SePay tách trường `code` chính xác hơn.
 3. **Tạo khoá API ngẫu nhiên** dài ít nhất 32 ký tự, ví dụ `openssl rand -hex 32`. Không đưa khoá vào repo.
 4. **Lưu khoá trong Supabase**: SQL Editor, chạy
-   `select public.set_sepay_api_key('<khoá>');`
-   (chỉ lưu bản băm SHA-256; đổi khoá thì chạy lại lệnh này).
+   `select public.set_sepay_hmac_secret('<khoá>');`
+   (khoá được mã hoá trong Supabase Vault; đổi khoá thì chạy lại lệnh này).
 5. **Tạo webhook ở SePay** (Tích hợp WebHooks → Thêm webhook):
    - Sự kiện: *Có tiền vào*
    - Tài khoản: tài khoản ngân hàng ở bước 1
    - Gọi đến URL: `https://opencometic.com/api/sepay/webhook`
-   - Kiểu chứng thực: *API Key*, dán khoá ở bước 3
+   - Kiểu chứng thực: *HMAC-SHA256*, dán khoá ở bước 3 vào ô Secret Key (hoặc *API Key*, xem cuối trang)
    - Content type: `application/json`, bỏ qua nếu nội dung không có mã thanh toán: *Không* (để admin thấy cả giao dịch lạ)
 6. **Vercel → Environment Variables (Production)**: đặt `NEXT_PUBLIC_SEPAY_ENABLED=1`, rồi deploy lại.
    Khi bật, mã QR trên trang thanh toán được tạo bằng trình tạo QR của SePay (`vietqr.app/img`) với số tiền và nội dung có sẵn.
@@ -38,3 +38,17 @@ Không bật SePay thì mọi thứ chạy như cũ: ban quản trị bấm "Đ�
 
 Webhook trả `{"success": true}` khi đã ghi (kể cả giao dịch trùng hoặc không khớp đơn), `401` khi sai khoá,
 `500` khi lỗi tạm thời để SePay tự gửi lại.
+
+## Chuyển từ API Key sang HMAC-SHA256
+
+HMAC ký cả nội dung lẫn thời điểm gửi, nên yêu cầu bị sửa hoặc bị gửi lại sau 5 phút đều bị từ chối. Trang nhận được cả hai
+kiểu cùng lúc nên chuyển không gián đoạn:
+
+1. Tạo khoá mới (`openssl rand -hex 32`), chạy `select public.set_sepay_hmac_secret('<khoá mới>');` trong SQL Editor.
+2. Ở SePay, sửa webhook: đổi kiểu chứng thực sang *HMAC-SHA256*, dán cùng khoá đó, rồi bấm gửi thử.
+3. Khi giao dịch thử đã hiện ở `/admin/premium#giao-dich`, bỏ khoá cũ: `delete from public.payment_secrets where name = 'sepay_api_key';`
+
+## Khách thấy gì khi tiền về
+
+Trang thanh toán nghe `premium_orders` và `custom_requests` qua Supabase Realtime (`components/PaymentWatcher.tsx`). Đơn đổi trạng thái
+thì trang tải lại dữ liệu, hộp mã QR tự đóng và hiện thông báo. Không nối được Realtime thì trang tự hỏi lại mỗi 5 giây.
