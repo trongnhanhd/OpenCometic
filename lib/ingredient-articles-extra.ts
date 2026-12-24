@@ -469,7 +469,7 @@ export const EXTRA_BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Kết tinh thành các vảy nhỏ phản chiếu ánh sáng khi nguội. Chủ yếu là hiệu ứng nhìn, ít tác dụng trên da.',
     suits: 'Hợp với dầu gội, sữa tắm, nước rửa tay.',
     making: 'Đun chảy trong hỗn hợp chất làm sạch ở khoảng 70 đến 75 °C, rồi khuấy chậm cho nguội từ từ. Nguội nhanh quá thì ánh ngọc kém đẹp.',
-    src: [],
+    src: ['glycolStearateSafety'],
   },
   // Ester, alkane
   ing_c1215_alkyl_benzoate: {
@@ -682,7 +682,7 @@ export const EXTRA_BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Trung hoà carbomer và axit, cho gel mềm hơn khi dùng xút. Cũng thuộc nhóm axit amin tự nhiên của lớp sừng.',
     suits: 'Hợp với gel, serum, dầu xả cần chỉnh pH mà không muốn dùng xút.',
     making: 'Cần lượng nhiều hơn xút nên pH tăng từ từ, dễ kiểm soát. Cho từng chút dưới dạng dung dịch 10% và đo sau mỗi lần. Có mùi nhẹ khi dùng nhiều.',
-    src: [],
+    src: ['aminoAcidSafety'],
   },
   // Hỗ trợ bảo quản, ổn định
   ing_caprylhydroxamic_acid: {
@@ -754,7 +754,7 @@ export const EXTRA_BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Chủ yếu tạo hương và cảm giác sạch thoáng. Nghiên cứu về rụng tóc là trên tinh dầu, không áp dụng cho nước cất.',
     suits: 'Hợp với xịt tóc, toner da dầu. Tránh cho trẻ nhỏ và người bị động kinh vì có camphor.',
     making: 'Nước lá hương thảo tự đun khác nước cất và hỏng sau vài ngày trong tủ lạnh. Sản phẩm để lâu cần chất bảo quản.',
-    src: [],
+    src: ['rosemaryHair'],
   },
   ing_german_chamomile_water: {
     lead: 'Nước cất hoa cúc Đức làm nền êm dịu cho toner và kem dành cho da dễ đỏ.',

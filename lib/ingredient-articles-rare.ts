@@ -125,10 +125,10 @@ export const RARE_ACTIVE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_daisy_extract: {
     lead: 'Chiết xuất hoa cúc dại được giới thiệu làm sáng da, có trong một số serum châu Âu.',
-    does: 'Số liệu giảm sắc tố chủ yếu từ nhà sản xuất nguyên liệu, chưa có thử nghiệm độc lập tốt.',
+    does: 'Một thử nghiệm ở 56 phụ nữ bị nám dùng kem phối hoa cúc dại, me rừng và cam thảo cho kết quả không khác biệt rõ so với hydroquinone 2%. Vì là hỗn hợp nên chưa biết riêng hoa cúc dại góp bao nhiêu.',
     suits: 'Hợp với da không đều màu. Người dị ứng họ Cúc nên tránh.',
     making: 'Tan trong nước và glycol. Hoa hái ngoài vườn ngâm nước không cho kết quả tương tự và dễ mốc.',
-    src: [],
+    src: ['daisyReview'],
   },
   ing_gypsophila_extract: {
     lead: 'Chiết xuất rễ hoa baby chứa saponin tạo bọt, dùng hỗ trợ trong sữa rửa mặt và dầu gội dịu.',
@@ -167,10 +167,10 @@ export const RARE_ACTIVE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_lactococcus_ferment: {
     lead: 'Đây là men Lactococcus đã phá vỡ tế bào, dùng để hỗ trợ da khô và da yếu.',
-    does: 'Không còn vi khuẩn sống. Dữ liệu về làm dày lớp biểu bì chủ yếu từ nhà sản xuất nguyên liệu.',
+    does: 'Không còn vi khuẩn sống. Thử nghiệm có nhóm đối chứng ở 20 phụ nữ dùng nhũ tương Lactococcus lactis thấy da giảm mất nước 18% và ẩm hơn. Kết quả có thể khác với nguyên liệu bạn mua.',
     suits: 'Hợp với da khô, da nhạy cảm, da có tuổi.',
     making: 'Cho vào khi đã nguội. Cần hệ bảo quản riêng. Nước sữa chua tự làm không thay được.',
-    src: [],
+    src: ['lactococcusBarrier'],
   },
   ing_lily_extract: {
     lead: 'Chiết xuất hoa loa kèn trắng cho toner và kem sự dịu nhẹ, thường đi cùng câu chuyện làm sáng da.',
@@ -258,10 +258,10 @@ export const RARE_ACTIVE_ARTICLES: Record<string, IngredientArticle> = {
   },
   ing_hydrolyzed_vegetable_protein: {
     lead: 'Tên này chỉ hỗn hợp protein thực vật thuỷ phân, thành phần thật tuỳ nhà cung cấp.',
-    does: 'Tạo màng giữ ẩm cho tóc và da, giúp tóc bớt xơ.',
+    does: 'Tạo màng giữ ẩm cho tóc và da, giúp tóc bớt xơ. Nếu nguồn là lúa mì thì cần thận trọng: đã có người nổi mề đay vì mỹ phẩm chứa protein lúa mì thuỷ phân.',
     suits: 'Hợp với tóc khô, dầu gội, dầu xả. Người dị ứng lúa mì hoặc đậu cần hỏi nguồn trước.',
     making: 'Xin phiếu ghi nguồn protein để cảnh báo dị ứng đúng. Tan trong nước, cần bảo quản tốt.',
-    src: [],
+    src: ['wheatProteinAllergy'],
   },
 }
 
@@ -335,7 +335,7 @@ export const RARE_BASE_ARTICLES: Record<string, IngredientArticle> = {
     does: 'Tạo hương tươi và thay một phần nước. Không chứa vitamin C đáng kể.',
     suits: 'Dùng cho toner, xịt phòng, sữa tắm. Da nhạy cảm với hương nên thử trước.',
     making: 'Hỏi phiếu về chất gây nhạy nắng nếu dùng ban ngày. Giữ mát và bảo quản đầy đủ.',
-    src: [],
+    src: ['citrusFruitSafety'],
   },
   ing_cocoyl_methyl_glucamide: {
     lead: 'Cocoyl methyl glucamid là chất làm sạch từ đường và dầu dừa, dịu và cho bọt mịn.',
