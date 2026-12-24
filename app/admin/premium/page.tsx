@@ -144,7 +144,7 @@ export default async function AdminPremium() {
         </table></div>
       )}
 
-      <h2>Gói và giá</h2>
+      <h2 id="gia">Gói và giá</h2>
       {isAdmin ? (
         <div className="tiers">
           {planList.map((p) => (

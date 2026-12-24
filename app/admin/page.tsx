@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { loadMarketOpen } from '@/lib/market-open'
+import { formatVnd } from '@/lib/labels'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import Icon, { type IconName } from '@/components/Icon'
@@ -49,7 +50,15 @@ export default async function AdminPage() {
   type E = { id: number; entity_type: string; entity_id: string; from_status: string | null; to_status: string; note: string | null; created_at: string; actor: { display_name: string } | null }
 
   // Khu mua bán chưa có dữ liệu thì ẩn với mọi người; ở đây luôn có đường vào để tạo mục đầu tiên
-  const market = await loadMarketOpen()
+  const [market, { data: plans }, { count: pendingOrders }] = await Promise.all([
+    loadMarketOpen(),
+    supabase.from('premium_plans').select('price_vnd').eq('active', true).order('price_vnd').limit(1),
+    supabase.from('premium_orders').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+  ])
+  const planHint = [
+    plans?.[0] ? `Giá từ ${formatVnd(plans[0].price_vnd)}` : 'Chưa mở bán gói nào',
+    pendingOrders ? `${pendingOrders} đơn chờ tiền` : null,
+  ].filter(Boolean).join(', ')
   const areas: { href: string; title: string; icon: IconName; open: boolean }[] = [
     { href: '/suppliers', title: 'Nơi mua', icon: 'storefront', open: market.suppliers },
     { href: '/sharing', title: 'Chia lẻ và tin cần', icon: 'share', open: market.sharing },
@@ -98,6 +107,10 @@ export default async function AdminPage() {
         <div className="section-head"><h2>Khu mua bán</h2></div>
         <p className="small muted">Khu chưa có dữ liệu được ẩn khỏi menu và các trang. Khi có mục đầu tiên, khu đó tự hiện lại sau khoảng 5 phút.</p>
         <nav className="tile-grid queue-grid" aria-label="Khu mua bán">
+          <Link className="shortcut" href="/admin/premium#gia">
+            <Icon name="workspace_premium" />
+            <span><strong>Quản trị gói</strong><span className="small muted">{planHint}</span></span>
+          </Link>
           {areas.map((a) => (
             <Link key={a.href} className="shortcut" href={a.href}>
               <Icon name={a.icon} />
