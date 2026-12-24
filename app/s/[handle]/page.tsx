@@ -72,6 +72,8 @@ export default async function MemberPublicPage({ params, searchParams }: Props) 
   const links = Object.entries(p.links) as [LinkKind, string][]
   const name = p.shop ?? p.display_name
   const promoting = p.promoting ?? []
+  // Đi qua đây để khách chưa đăng nhập xem được bộ kit
+  const kitHref = (id: number) => `/s/${p.handle}/kit/${id}`
 
   return (
     <article>
@@ -95,9 +97,9 @@ export default async function MemberPublicPage({ params, searchParams }: Props) 
       <Flash />
       {!p.live && <p className="notice">{p.hidden_reason ? <>Trang đang bị ẩn: {p.hidden_reason}</> : 'Gói đã hết hạn nên khách chưa mở được trang này.'}</p>}
 
-      <ShopOffers offers={offers} showChannel />
+      <ShopOffers offers={offers} showChannel kitHref={kitHref} />
 
-      {kits.length > 0 && <section className="mb-l"><h2>Bộ kit đang bán</h2><KitCards kits={kits} href={(id) => `/kits/${id}`} /></section>}
+      {kits.length > 0 && <section className="mb-l"><h2>Bộ kit đang bán</h2><KitCards kits={kits} href={kitHref} /></section>}
 
       {promoting.map((s) => (
         <section key={s.code} className="mb-l">
