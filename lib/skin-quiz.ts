@@ -3,6 +3,7 @@
  * Khách: lựa chọn nằm trong URL và lưu trên trình duyệt. Thành viên: ghi vào hồ sơ da (mergeQuiz).
  * File này không import gì từ React để kiểm thử chạy thẳng bằng Node (scripts/check-skin-quiz.mts).
  */
+import type { ProfileInput } from './skin-research.ts'
 import { AVOID, CLIMATE_ZONE, PREFERENCE_AVOID, SENSITIVITY, SKIN_TYPE } from './labels.ts'
 
 export const QUIZ_TYPES = [
@@ -93,8 +94,26 @@ export function mergeQuiz(old: Saved | null, q: Quiz): Required<Saved> & { avoid
   }
 }
 
+/** Lựa chọn của bộ chọn thành hồ sơ để chấm điểm */
+export const quizProfile = (q: Quiz): ProfileInput => ({
+  skin_type: q.st, sensitivity: q.sens ?? 'low', concerns: q.c, preferences: q.pref, avoid_ingredients: q.av, allergies: q.avt ?? null,
+  pregnant_or_nursing: false, age_group: null, climate_zone: q.cz ?? null, sun_exposure: null,
+})
+
 const KEY = 'oc-skin'
+/** Cùng lựa chọn đó ở dạng cookie, để máy chủ vẽ sẵn huy hiệu hợp da trên thẻ công thức */
+export const SKIN_COOKIE = KEY
+export function quizFromCookie(v: string | undefined): Quiz | null {
+  if (!v) return null
+  try {
+    return cleanQuiz(JSON.parse(v.startsWith('%') ? decodeURIComponent(v) : v))
+  } catch {
+    return null
+  }
+}
+
 export function rememberQuiz(q: Quiz | null) {
+  document.cookie = `${SKIN_COOKIE}=${q ? encodeURIComponent(JSON.stringify(q)) : ''}; path=/; max-age=${q ? 31536000 : 0}; samesite=lax${location.protocol === 'https:' ? '; secure' : ''}`
   try {
     if (q) localStorage.setItem(KEY, JSON.stringify(q))
     else localStorage.removeItem(KEY)

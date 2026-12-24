@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { BuyMap } from '@/lib/buy-links'
 import { DEFAULT_KIT, withOffer, type Offer } from '@/lib/costing'
 import { indexLimits, OPEN_AREAS, type DesignData } from '@/lib/design'
@@ -60,6 +60,10 @@ export default function FormulaLab(props: {
   owned: string[]
   buyLinks: BuyMap
   loggedIn: boolean
+  /** Làn da khách đã chọn ở trang Hợp với làn da */
+  guestSkin?: ProfileInput
+  /** Hiện khi bảng tính còn trống */
+  starters?: ReactNode
   pro: boolean
 }) {
   const [full, setFull] = useState<LabIngredient[] | null>(null)
@@ -76,7 +80,7 @@ export default function FormulaLab(props: {
 
   const startProfile = props.profiles.find((p) => p.id === props.initialProfileId) ?? props.profiles.find((p) => p.is_default) ?? props.profiles[0] ?? null
   const [profileId, setProfileId] = useState<string>(startProfile?.id ?? '')
-  const [profile, setProfile] = useState<ProfileInput>(startProfile ?? MANUAL)
+  const [profile, setProfile] = useState<ProfileInput>(startProfile ?? props.guestSkin ?? MANUAL)
   const [rows, setRows] = useState<LabRow[]>(props.initialRows.map((r, i) => ({ key: `r${i}`, id: r.id, pct: r.pct })))
   const [pctText, setPctText] = useState<Record<string, string>>(() => Object.fromEntries(props.initialRows.map((r, i) => [`r${i}`, String(r.pct).replace('.', ',')])))
   const [pt, setPt] = useState<ProductType>(props.initialPt)
@@ -364,10 +368,13 @@ export default function FormulaLab(props: {
 
       <div className="lab-results" aria-live="polite">
         {!items.length ? (
+          <>
           <section className="card lab-empty">
             <h3>Chưa có thành phần</h3>
             <p className="small">Chọn vấn đề da rồi bấm <strong>Nạp khung gợi ý theo hồ sơ</strong>, hoặc tự thêm nguyên liệu và tỷ lệ. Điểm, biểu đồ và cảnh báo cập nhật ngay khi bạn sửa.</p>
           </section>
+          {props.starters}
+          </>
         ) : (
           <>
             {fit && (

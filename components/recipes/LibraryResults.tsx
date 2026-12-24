@@ -5,21 +5,25 @@ import { regionName } from '@/lib/legal'
 import { filtersHref, isFiltered, type LibraryFilters } from '@/lib/library-filters'
 import { searchRecipes, type RecipeCard } from '@/lib/api/recipes.service'
 import { foldVi, plainPatterns } from '@/lib/search'
+import type { MySkin } from '@/lib/my-skin'
 import { verdictClass } from '@/lib/skin'
 import { getViewer } from '@/lib/supabase/server'
 import { categoryIcon } from '@/lib/tile-icons'
+import { SkinBadge, SkinWarning } from './SkinBadge'
 
 /** Mỗi lần hiện thêm bao nhiêu công thức */
 export const LIBRARY_PAGE = 12
 
 /** Danh sách công thức khớp bộ lọc, nguyên liệu khớp từ khoá và nút xem thêm */
-export default async function LibraryResults({ filters, size }: { filters: LibraryFilters; size: number }) {
+export default async function LibraryResults({ filters, size, mine }: { filters: LibraryFilters; size: number; /** Làn da của người xem, để chấm điểm từng thẻ */ mine: MySkin | null }) {
   const { supabase, isStaff } = await getViewer()
   const { q, da: skin } = filters
+  // Đang lọc một loại da thì chấm theo loại đó, vẫn giữ mục tiêu và chất cần tránh của người xem: mỗi thẻ chỉ có một điểm
+  const viewer = mine ? { ...mine.profile, skin_type: skin || mine.profile.skin_type } : undefined
   const [{ items: shown, total, error }, { data: ingData, count: ingCount }] = await Promise.all([
     searchRecipes(supabase, {
       isPro: false, search: q, category: filters.category, skinType: skin, difficulty: filters.difficulty, regions: filters.kv, tags: filters.tag,
-      sort: filters.sort === 'diem' ? 'rating' : undefined, limit: size,
+      sort: filters.sort === 'diem' ? 'rating' : viewer && (filters.sort === 'da' || skin) ? 'skin_match' : undefined, skin: viewer, limit: size,
     }).then((r) => ({ ...r, error: null }), (e: { message: string }) => { console.error(e); return { items: [] as RecipeCard[], total: 0, error: e.message } }),
     q ? supabase.from('ingredients').select('id, name_vi, inci_name', { count: 'exact' }).eq('status', 'approved').ilikeAnyOf('search_plain', plainPatterns(q)).order('name_vi').limit(200) : Promise.resolve({ data: [], count: 0 }),
   ])
@@ -59,10 +63,25 @@ export default async function LibraryResults({ filters, size }: { filters: Libra
 
       {skin && total > 0 && (
         <p className="muted small">
-          {filters.sort ? 'Gồm các công thức tương thích' : 'Xếp theo độ tương thích'} với {label(SKIN_TYPE, skin).toLowerCase()}, chấm tự động từ bảng thành phần (không gồm nhóm tóc và môi).{' '}
+          {filters.sort === 'diem' ? 'Gồm các công thức tương thích' : 'Xếp theo độ tương thích'} với {label(SKIN_TYPE, skin).toLowerCase()}, chấm tự động từ bảng thành phần{mine && ', tính cả mục tiêu và chất bạn cần tránh'} (không gồm nhóm tóc và môi).{' '}
           <Link href="/about#tuong-thich-da">Cách tính</Link>
         </p>
       )}
+
+      {!skin && total > 0 && (mine ? (
+        <p className="skin-bar small">
+          <Icon name="face" />
+          <span>Điểm hợp da theo {mine.name ? <>hồ sơ “{mine.name}”</> : 'lựa chọn của bạn'} ({label(SKIN_TYPE, mine.profile.skin_type).toLowerCase()})</span>
+          {filters.sort === 'da'
+            ? <Link href={filtersHref({ ...filters, sort: '' })} scroll={false}>Xếp lại theo tên</Link>
+            : <Link href={filtersHref({ ...filters, sort: 'da' })} scroll={false}>Xếp hợp da nhất trước</Link>}
+          <Link href="/skin-match">Đổi làn da</Link>
+        </p>
+      ) : (
+        <p className="skin-bar small">
+          <Icon name="face" /> <span>Công thức nào hợp da bạn?</span> <Link href="/skin-match">Chọn làn da để xem điểm trên từng thẻ</Link>
+        </p>
+      ))}
 
       <h2 className="sr-only">Danh sách công thức</h2>
       <div className="card-grid">
@@ -74,8 +93,9 @@ export default async function LibraryResults({ filters, size }: { filters: Libra
                 <h3><Link className="title" href={`/recipes/${r.slug}`}>{r.title}</Link></h3>
                 <div className="tile-meta">{label(CATEGORY, r.category)} · {label(PRODUCT_TYPE, r.productType)} · {label(DIFFICULTY, r.difficulty)}</div>
               </div>
-              {r.skinFit && <span className={`chip ${verdictClass(r.skinFit.score)}`} title={`Độ tương thích ${r.skinFit.score}/100`}>{r.skinFit.verdict} · {r.skinFit.score}</span>}
+              {mine ? <SkinBadge match={r.skinMatch} /> : r.skinFit && <span className={`chip ${verdictClass(r.skinFit.score)}`} title={`Độ tương thích ${r.skinFit.score}/100`}>{r.skinFit.verdict} · {r.skinFit.score}</span>}
             </div>
+            <SkinWarning match={r.skinMatch} />
             {r.description && <p className="tile-desc">{r.description}</p>}
             {(r.rating.average !== null || r.makeCount > 0) && (
               <p className="small m-0">

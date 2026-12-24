@@ -28,7 +28,7 @@ export default function Privacy() {
           <li>Nếu bạn khiếu nại đơn bộ kit hoặc trả lời khiếu nại: nội dung và ảnh bạn gửi. Chỉ người mua, người bán và ban quản trị xem được.</li>
           <li>Nếu bạn làm tiếp thị cho cửa hàng: mã liên kết, số lượt mở, hoa hồng và thông tin nhận tiền bạn nhập. Cửa hàng đó thấy tên hiển thị và thông tin nhận tiền của bạn.
             Khi bạn mở liên kết của một người tiếp thị, trình duyệt lưu mã của họ trong cookie 30 ngày để tính hoa hồng nếu bạn đặt mua; người tiếp thị chỉ thấy số đơn, không thấy ai đã mua. Mở bộ kit từ trang riêng @ten của người bán thì trình duyệt cũng lưu một cookie 30 ngày để bạn xem được bộ kit khi chưa đăng nhập và để người bán biết đơn tới từ kênh nào.</li>
-          <li>Nếu bạn chọn làn da ở trang Hợp với làn da khi chưa đăng nhập: lựa chọn được nhớ trên trình duyệt của bạn. Khi bạn đăng nhập mà chưa có hồ sơ da, lựa chọn đó được chuyển thành hồ sơ da của bạn.</li>
+          <li>Nếu bạn chọn làn da ở trang Hợp với làn da khi chưa đăng nhập: lựa chọn được nhớ trên trình duyệt của bạn (bộ nhớ trình duyệt và một cookie 1 năm) để chấm điểm hợp da trên thẻ công thức. Khi bạn đăng nhập mà chưa có hồ sơ da, lựa chọn đó được chuyển thành hồ sơ da của bạn.</li>
         </ul>
         <h2 id="cach-su-dung">Cách sử dụng</h2>
         <ul>

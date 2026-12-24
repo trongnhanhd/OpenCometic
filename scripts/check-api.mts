@@ -5,7 +5,7 @@
 import { createClient } from '@supabase/supabase-js'
 import { ApiError, fail } from '../lib/api/http.ts'
 import { parseRecipeQuery } from '../lib/api/recipe-query.ts'
-import { listRecipes } from '../lib/api/recipes.service.ts'
+import { listRecipes, searchRecipes } from '../lib/api/recipes.service.ts'
 
 let failed = 0
 const eq = (got: unknown, want: unknown, msg: string) => {
@@ -48,6 +48,15 @@ await listRecipes(db, parse(''))
 eq(calls[0].body, { p_limit: 12, p_offset: 0 }, 'không lọc gì thì không gửi điều kiện thừa')
 reply = json({ total_count: 13, items: [] })
 eq(await listRecipes(db, parse('page=9')), { items: [], page: 9, limit: 12, total: 13, totalPages: 2 }, 'trang vượt quá cuối: danh sách rỗng, tổng vẫn đúng')
+
+console.log('Làn da của người xem')
+eq('skinMatch' in res.items[0], false, 'API công khai không có trường làn da')
+calls.length = 0
+reply = json({ total_count: 1, items: [{ ...row, skin_score: null, skin_verdict: null, skin_match_score: 40, skin_warning: 'Chứa dầu dừa, bạn đang tránh dầu dừa' }] })
+const mine = await searchRecipes(db, { limit: 12, sort: 'skin_match', skin: { skin_type: 'oily', sensitivity: 'low', concerns: ['acne'], preferences: ['vegan'], avoid_ingredients: ['fragrance'],
+  allergies: 'dầu dừa', pregnant_or_nursing: true, age_group: null, climate_zone: null, sun_exposure: null } })
+eq(calls[0].body, { p_sort: 'skin_match', p_limit: 12, p_offset: 0, p_user_skin_type: 'oily', p_user_concerns: ['acne'], p_user_avoid_tags: ['fragrance', 'retinoid', 'animal', 'dầu dừa'], p_user_sensitivity: 'low' }, 'gửi đủ loại da, vấn đề da, chất cần tránh')
+eq([mine.items[0].skinMatch, mine.items[0].skinFit], [{ score: 40, warning: 'Chứa dầu dừa, bạn đang tránh dầu dừa' }, null], 'đọc điểm và cảnh báo')
 
 console.log('Lỗi')
 reply = () => new Response(JSON.stringify({ code: 'XX000', message: 'mật khẩu nội bộ' }), { status: 500 })

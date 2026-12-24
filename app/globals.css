@@ -3395,3 +3395,13 @@ form.editor .sf-consent label, .send-review label { display: flex; flex-directio
   .mod-panel { padding: 0.8rem 0.9rem 0; } .mod-act { margin-inline: -0.9rem; padding-inline: 0.9rem; } .mod-btns .btn { flex: 1 1 auto; justify-content: center; text-align: center; }
 }
 @media (max-width: 900px) { body:has(.mod) .jbar.site { display: none; } .mod-act { bottom: calc(64px + env(safe-area-inset-bottom)); } }
+
+/* Huy hiệu hợp da trên thẻ công thức */
+.skin-badge { display: inline-flex; align-items: center; gap: 0.2rem; flex: none; white-space: nowrap; }
+.tile-top .skin-badge { margin-left: auto; }
+.skin-warning { display: flex; gap: 0.35rem; align-items: flex-start; margin: 0; color: var(--ink); }
+.skin-warning .icon { flex: none; margin-top: 0.15rem; color: var(--danger); }
+.skin-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin: 0 0 0.75rem; }
+.lab-starters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.6rem; }
+.lab-starters .card { display: flex; flex-direction: column; gap: 0.45rem; margin: 0; }
+.lab-starters .row { margin-top: auto; }

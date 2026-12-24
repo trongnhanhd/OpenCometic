@@ -3,7 +3,7 @@
  * chuẩn bị tham số từ hồ sơ da và đọc kết quả.
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { PREFERENCE_AVOID } from './labels'
+import { PREFERENCE_AVOID } from './labels.ts'
 import type { ProfileInput } from './skin-research'
 
 export type RankRow = {

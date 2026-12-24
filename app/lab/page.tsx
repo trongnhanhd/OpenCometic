@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { decodeRows, type ProductType } from '@/lib/lab'
@@ -7,9 +8,12 @@ import { grams } from '@/lib/basket'
 import { productForm } from '@/lib/design'
 import { loadBuyLinks } from '@/lib/buy-links-load'
 import { loadOffers } from '@/lib/design-load'
-import { CATEGORY } from '@/lib/labels'
+import { CATEGORY, DIFFICULTY, label } from '@/lib/labels'
 import { ACTIVES } from '@/lib/skin-research'
 import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
+import { SkinBadge, SkinWarning } from '@/components/recipes/SkinBadge'
+import { searchRecipes, type RecipeCard } from '@/lib/api/recipes.service'
+import { loadMySkin } from '@/lib/my-skin'
 import FormulaLab, { type LabProfile } from '@/components/lab/FormulaLab'
 import RecipeJourney from '@/components/journey/RecipeJourney'
 
@@ -28,7 +32,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
   // Mở từ một công thức thì cần tỷ lệ thật, khách không đọc được
   if (sp.recipe && !user) redirect(`/login?next=${encodeURIComponent(`/lab?recipe=${encodeURIComponent(sp.recipe)}`)}`)
 
-  const [data, profiles, recipe, prices, buyLinks] = await Promise.all([
+  const [data, profiles, recipe, prices, buyLinks, mySkin] = await Promise.all([
     loadLabData(),
     user ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }) : null,
     sp.recipe
@@ -36,6 +40,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
       : null,
     user ? loadOffers(supabase) : { offers: [], owned: [] },
     loadBuyLinks('ingredient'),
+    loadMySkin(),
   ])
 
   const known = new Set(data.ingredients.map((i) => i.id))
@@ -75,6 +80,10 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
     climate_zone: p.climate_zone, sun_exposure: p.sun_exposure,
   }))
 
+  // Bảng tính còn trống: gợi ý công thức có sẵn để mở ra chỉnh, hợp da nhất trước
+  const starters = rows.length ? [] : await searchRecipes(supabase, { isPro: false, sort: mySkin ? 'skin_match' : 'rating', skin: mySkin?.profile, limit: 6 })
+    .then((x) => x.items, (e) => { console.error(e); return [] as RecipeCard[] })
+
   return (
     <>
       {user && r?.author_id === user.id && <RecipeJourney slug={sp.recipe} />}
@@ -85,6 +94,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
         </p>
       </header>
       <FormulaLab
+        key={sp.recipe ?? ''}
         data={firstData}
         profiles={labProfiles}
         initialProfileId={sp.hs ?? null}
@@ -99,8 +109,32 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
         owned={prices.owned}
         buyLinks={buyLinks}
         loggedIn={!!user}
+        guestSkin={mySkin?.name == null ? mySkin?.profile : undefined}
+        starters={starters.length > 0 && <Starters items={starters} scored={!!mySkin} />}
         pro={isPremium}
       />
     </>
+  )
+}
+
+function Starters({ items, scored }: { items: RecipeCard[]; scored: boolean }) {
+  return (
+    <section aria-labelledby="mo-cong-thuc">
+      <h3 id="mo-cong-thuc">Hoặc mở một công thức có sẵn để chỉnh</h3>
+      {!scored && <p className="small muted"><Link href="/skin-match">Chọn làn da</Link> để xem điểm hợp da trên từng công thức.</p>}
+      <ul className="plain-list lab-starters">
+        {items.map((r) => (
+          <li key={r.id} className="card">
+            <div className="tile-top"><strong>{r.title}</strong><SkinBadge match={r.skinMatch} /></div>
+            <SkinWarning match={r.skinMatch} />
+            <p className="small muted m-0">{label(CATEGORY, r.category)} · {label(DIFFICULTY, r.difficulty)}</p>
+            <div className="row wrap">
+              <Link className="btn small" href={`/lab?recipe=${encodeURIComponent(r.slug)}`} rel="nofollow">Mở để chỉnh</Link>
+              <Link className="btn small secondary" href={`/recipes/${r.slug}`}>Xem công thức</Link>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
