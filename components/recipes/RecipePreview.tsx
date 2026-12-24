@@ -4,17 +4,21 @@ import { regionName } from '@/lib/legal'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import ShareButtons from '@/components/ShareButtons'
+import SkinMatchBadge from '@/components/skin/SkinMatchBadge'
 import Warnings from '@/components/Warnings'
 import { autoRole } from '@/lib/ingredients'
 import { CATEGORY, DIFFICULTY, PRODUCT_TYPE, SKIN, label } from '@/lib/labels'
 import type { RecipePreviewData } from '@/lib/recipes'
+import type { SkinMatch } from '@/lib/skin'
 import { SITE_URL } from '@/lib/supabase/env'
 
 /**
  * Bản giới thiệu công thức cho khách chưa đăng nhập và máy tìm kiếm.
  * Không đưa tỷ lệ, khối lượng hay các bước làm vào trang: chỉ nói có bao nhiêu bước.
  */
-export default function RecipePreview({ r, buyKit }: { r: RecipePreviewData; /** OpenCosmetic đóng được bộ kit cho công thức này */ buyKit: boolean }) {
+export default function RecipePreview({ r, buyKit, match }: {
+  r: RecipePreviewData; /** OpenCosmetic đóng được bộ kit cho công thức này */ buyKit: boolean; /** Độ hợp với làn da khách đã chọn */ match?: SkinMatch
+}) {
   const loginHref = `/login?next=${encodeURIComponent(`/recipes/${r.slug}`)}`
   const premium = r.visibility === 'premium'
   const items = [...new Map(r.phases.flatMap((p) => p.items).map((i) => [i.ingredient.id, i])).values()]
@@ -40,6 +44,7 @@ export default function RecipePreview({ r, buyKit }: { r: RecipePreviewData; /**
           {r.is_vegan && <span className="chip">Thuần chay</span>}
           {premium && <span className="chip">Pro</span>}
         </div>
+        <SkinMatchBadge match={match} category={r.category} />
         <dl className="hero-stats">
           <div><dt>Độ khó</dt><dd>{label(DIFFICULTY, r.difficulty)}</dd></div>
           {r.active_time_min != null && <div><dt>Thời gian làm</dt><dd className="mono">~{r.active_time_min} phút</dd></div>}

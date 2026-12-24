@@ -7,11 +7,11 @@ import { cookies } from 'next/headers'
 import { cache } from 'react'
 import { rankArgs } from './skin-rank'
 import { quizFromCookie, quizProfile, SKIN_COOKIE } from './skin-quiz'
+import type { SkinMatch } from './skin'
 import type { ProfileInput } from './skin-research'
 import { getViewer } from './supabase/server'
 
 export type MySkin = { profile: ProfileInput; /** Tên hồ sơ đã lưu; null khi là lựa chọn của khách */ name: string | null }
-export type SkinMatch = { score: number | null; warning: string | null }
 
 const COLUMNS = 'name, skin_type, sensitivity, concerns, preferences, avoid_ingredients, allergies, pregnant_or_nursing, age_group, climate_zone, sun_exposure'
 

@@ -31,6 +31,9 @@ export const EXCLUDES = [
   { field: 'pref', code: 'vegan', label: 'Không nguồn gốc động vật' },
 ] as const
 
+/** Hộp chọn nhanh trên thẻ công thức: ngoài loại da chỉ hỏi những điều đổi điểm nhiều nhất */
+export const QUICK_NOTES = [{ field: 'c', code: 'acne', label: 'Đang có mụn' }, ...EXCLUDES] as const
+
 export type Quiz = { st: string; c: string[]; av: string[]; pref: string[]; sens?: string; cz?: string; avt?: string }
 type Saved = { skin_type: string; concerns: string[]; avoid_ingredients?: string[] | null; preferences: string[] }
 
@@ -103,6 +106,7 @@ export const quizProfile = (q: Quiz): ProfileInput => ({
 const KEY = 'oc-skin'
 /** Cùng lựa chọn đó ở dạng cookie, để máy chủ vẽ sẵn huy hiệu hợp da trên thẻ công thức */
 export const SKIN_COOKIE = KEY
+export const SKIN_STORAGE = KEY
 export function quizFromCookie(v: string | undefined): Quiz | null {
   if (!v) return null
   try {
@@ -118,7 +122,10 @@ export function rememberQuiz(q: Quiz | null) {
     if (q) localStorage.setItem(KEY, JSON.stringify(q))
     else localStorage.removeItem(KEY)
   } catch { /* chế độ riêng tư hoặc hết chỗ */ }
+  window.dispatchEvent(new CustomEvent(QUIZ_EVENT, { detail: q }))
 }
+/** Phát ra mỗi khi lựa chọn trên trình duyệt đổi, để SkinProfileProvider cập nhật mọi huy hiệu đang hiện */
+export const QUIZ_EVENT = 'oc-skin-change'
 export function recallQuiz(): Quiz | null {
   try {
     return cleanQuiz(JSON.parse(localStorage.getItem(KEY) ?? 'null'))

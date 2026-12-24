@@ -7,7 +7,7 @@ import ProTemplates from '@/components/recipes/ProTemplates'
 import DesignForm from '@/components/recipes/DesignForm'
 import { loadMySkin, skinMatches } from '@/lib/my-skin'
 import { categoryIcon } from '@/lib/tile-icons'
-import { SkinBadge, SkinWarning } from './SkinBadge'
+import SkinMatchBadge from '../skin/SkinMatchBadge'
 
 const REQ_CHIP: Record<string, string> = { quoted: 'ai', paid: 'mint', in_progress: 'mint', shipped: 'mint', delivered: 'mint', cancelled: 'danger' }
 type Req = { id: string; status: string; request_type: string; product_form: string; price_vnd: number | null; created_at: string; recipe: { slug: string; title_vi: string } | null }
@@ -101,10 +101,10 @@ export default async function ProTab({ dat, hs, q, loai }: { dat?: boolean; hs?:
         <>
           <div className="card-grid">
             {list.map((r) => (
-              <Link key={r.id} href={`/recipes/${r.slug}`} className="card recipe-card premium-tile">
-                <span className="tile-top"><Icon name={categoryIcon(r.category)} className="tile-icon" /><SkinBadge match={match.get(r.id)} /><span className="chip ai">Pro{!isPremium && <> <Icon name="lock" /></>}</span></span>
-                <h3>{r.title_vi}</h3>
-                <SkinWarning match={match.get(r.id)} />
+              <article key={r.id} className="card premium-tile">
+                <span className="tile-top"><Icon name={categoryIcon(r.category)} className="tile-icon" /><span className="chip ai">Pro{!isPremium && <> <Icon name="lock" /></>}</span></span>
+                <h3><Link className="title" href={`/recipes/${r.slug}`}>{r.title_vi}</Link></h3>
+                <SkinMatchBadge match={match.get(r.id)} category={r.category} />
                 <div className="chips">
                   <span className="chip">{label(CATEGORY, r.category)}</span>
                   <span className="chip">{label(DIFFICULTY, r.difficulty)}</span>
@@ -112,7 +112,7 @@ export default async function ProTab({ dat, hs, q, loai }: { dat?: boolean; hs?:
                 </div>
                 {(r.benefits_vi || r.description_vi) && <p className="small">{(r.benefits_vi || r.description_vi)!.slice(0, 160)}{(r.benefits_vi || r.description_vi)!.length > 160 ? '…' : ''}</p>}
                 {r.target_users_vi && <p className="muted small m-0">Dành cho: {r.target_users_vi.slice(0, 100)}{r.target_users_vi.length > 100 ? '…' : ''}</p>}
-              </Link>
+              </article>
             ))}
           </div>
           <details className="pro-std">

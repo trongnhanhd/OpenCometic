@@ -9,7 +9,7 @@ import type { MySkin } from '@/lib/my-skin'
 import { verdictClass } from '@/lib/skin'
 import { getViewer } from '@/lib/supabase/server'
 import { categoryIcon } from '@/lib/tile-icons'
-import { SkinBadge, SkinWarning } from './SkinBadge'
+import SkinMatchBadge from '../skin/SkinMatchBadge'
 
 /** Mỗi lần hiện thêm bao nhiêu công thức */
 export const LIBRARY_PAGE = 12
@@ -68,7 +68,7 @@ export default async function LibraryResults({ filters, size, mine }: { filters:
         </p>
       )}
 
-      {!skin && total > 0 && (mine ? (
+      {!skin && total > 0 && mine && (
         <p className="skin-bar small">
           <Icon name="face" />
           <span>Điểm hợp da theo {mine.name ? <>hồ sơ “{mine.name}”</> : 'lựa chọn của bạn'} ({label(SKIN_TYPE, mine.profile.skin_type).toLowerCase()})</span>
@@ -77,11 +77,7 @@ export default async function LibraryResults({ filters, size, mine }: { filters:
             : <Link href={filtersHref({ ...filters, sort: 'da' })} scroll={false}>Xếp hợp da nhất trước</Link>}
           <Link href="/skin-match">Đổi làn da</Link>
         </p>
-      ) : (
-        <p className="skin-bar small">
-          <Icon name="face" /> <span>Công thức nào hợp da bạn?</span> <Link href="/skin-match">Chọn làn da để xem điểm trên từng thẻ</Link>
-        </p>
-      ))}
+      )}
 
       <h2 className="sr-only">Danh sách công thức</h2>
       <div className="card-grid">
@@ -93,9 +89,9 @@ export default async function LibraryResults({ filters, size, mine }: { filters:
                 <h3><Link className="title" href={`/recipes/${r.slug}`}>{r.title}</Link></h3>
                 <div className="tile-meta">{label(CATEGORY, r.category)} · {label(PRODUCT_TYPE, r.productType)} · {label(DIFFICULTY, r.difficulty)}</div>
               </div>
-              {mine ? <SkinBadge match={r.skinMatch} /> : r.skinFit && <span className={`chip ${verdictClass(r.skinFit.score)}`} title={`Độ tương thích ${r.skinFit.score}/100`}>{r.skinFit.verdict} · {r.skinFit.score}</span>}
+              {!mine && r.skinFit && <span className={`chip ${verdictClass(r.skinFit.score)}`} title={`Độ tương thích ${r.skinFit.score}/100`}>{r.skinFit.verdict} · {r.skinFit.score}</span>}
             </div>
-            <SkinWarning match={r.skinMatch} />
+            <SkinMatchBadge match={r.skinMatch} category={r.category} skinType={viewer?.skin_type} />
             {r.description && <p className="tile-desc">{r.description}</p>}
             {(r.rating.average !== null || r.makeCount > 0) && (
               <p className="small m-0">

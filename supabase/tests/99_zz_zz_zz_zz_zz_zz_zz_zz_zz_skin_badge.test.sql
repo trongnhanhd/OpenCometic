@@ -40,8 +40,12 @@ select tests.eq((select count(*)::int from m join public.recipe_facets f on f.re
 select tests.ok((select bool_and(score <= 40) and count(*) > 0 from m where warning like '%bạn đang tránh tinh dầu%' and score is not null), 'có tinh dầu cần tránh thì tối đa 40 điểm');
 select tests.ok(exists (select 1 from m where warning like 'Chứa tinh dầu oải hương%'), 'cảnh báo nêu tên nguyên liệu');
 select tests.ok(exists (select 1 from m where warning like '%dầu dừa (4/5), dễ gây bít tắc%'), 'da dầu, mụn: báo chất dễ bít tắc');
-select tests.eq((select count(*)::int from pg_temp.rows(public.search_recipes(p_user_skin_type => 'dry', p_limit => 500)) where warning is not null), 0, 'da khô, không tránh gì: không báo bít tắc');
+select tests.eq((select count(*)::int from pg_temp.rows(public.search_recipes(p_user_skin_type => 'dry', p_limit => 500)) where warning like '%bít tắc%'), 0, 'da khô, không tránh gì: không báo bít tắc');
 select tests.ok(exists (select 1 from pg_temp.rows(public.search_recipes(p_user_skin_type => 'sensitive', p_limit => 500)) where warning like 'Chứa tinh dầu oải hương, lưu ý cho da nhạy cảm'), 'da nhạy cảm: nhắc tinh dầu');
+-- Dưới 50 điểm thì luôn có lý do
+select tests.eq((select count(*)::int from unnest(array['dry', 'oily', 'combination', 'normal', 'sensitive']) t (code)
+  cross join lateral pg_temp.rows(public.search_recipes(p_user_skin_type => t.code, p_limit => 500)) x where x.score < 50 and x.warning is null), 0, 'không khuyên dùng thì luôn nêu lý do');
+select tests.eq((select warning from pg_temp.rows(public.search_recipes(p_user_skin_type => 'dry', p_limit => 500)) where title = 'Mặt nạ bột đất sét kaolin'), 'Bị trừ điểm vì hút dầu (đất sét)', 'không trúng cảnh báo nào: nêu điều bị trừ nhiều nhất');
 -- Trang nào cũng cho cùng điểm, dù xếp kiểu gì
 select tests.eq((select count(*)::int from (select id, score, warning from pg_temp.rows(public.search_recipes(p_user_skin_type => 'oily', p_user_concerns => '{acne}', p_user_avoid_tags => '{essential_oil}', p_limit => 500)) except select id, score, warning from m) x), 0, 'xếp theo tên cho cùng điểm');
 select tests.eq((select array_agg(id order by n) from pg_temp.rows(public.search_recipes(p_user_skin_type => 'oily', p_user_concerns => '{acne}', p_user_avoid_tags => '{essential_oil}', p_sort => 'skin_match', p_limit => 5, p_offset => 5))),

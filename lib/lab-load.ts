@@ -38,6 +38,8 @@ export async function loadLabData(): Promise<LabData> {
           traits: t ? t.traits : null,
           full_pct: t?.full_pct ?? null,
           comedogenic: t?.comedogenic ?? 0,
+          ...((i.comedogenic_rating ?? 0) >= 3 && i.comedogenic_basis !== 'estimate' && { clog: Number(i.comedogenic_rating) }),
+          ...((i.irritation_risk ?? 0) >= 4 && { harsh: true }),
         }
       }),
     }

@@ -5,9 +5,9 @@
  * Nếu đổi công thức chấm điểm trong SQL, phải đổi ở đây cho khớp (đã đối chiếu: 105 điểm của 22 công thức mẫu trùng khớp).
  */
 import type { HlbInfo } from './hlb'
-import { isWaterBase } from './ingredients'
-import { AVOID, CONCERN, label } from './labels'
-import { ACTIVES, CONCERN_ACTIVES, CONFLICTS, CONFLICT_FIX, conflictWhy, judgeActive, type Active, type ProfileInput } from './skin-research'
+import { isWaterBase } from './ingredients.ts'
+import { AVOID, CONCERN, label } from './labels.ts'
+import { ACTIVES, CONCERN_ACTIVES, CONFLICTS, CONFLICT_FIX, conflictWhy, judgeActive, type Active, type ProfileInput } from './skin-research.ts'
 
 export const SKIN_TYPES = ['dry', 'oily', 'combination', 'normal', 'sensitive'] as const
 export type SkinType = (typeof SKIN_TYPES)[number]
@@ -28,6 +28,10 @@ export type LabIngredient = {
   traits: string[] | null
   full_pct: number | null
   comedogenic: number
+  /** Chỉ số bít tắc có nguồn, chỉ ghi khi từ 3/5 */
+  clog?: number
+  /** Nguy cơ kích ứng từ 4/5 */
+  harsh?: boolean
 }
 export type LabLimit = { ingredient_id: string; product_type: 'all' | 'leave_on' | 'rinse_off'; max_pct: number; acid_factor: number; ref: string | null }
 export type LabData = {

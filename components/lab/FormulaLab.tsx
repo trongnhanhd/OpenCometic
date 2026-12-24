@@ -7,10 +7,10 @@ import { DEFAULT_KIT, withOffer, type Offer } from '@/lib/costing'
 import { indexLimits, OPEN_AREAS, type DesignData } from '@/lib/design'
 import { calculateBatch, type BatchIngredient, type BatchInput } from '@/lib/lab-batch'
 import { CATEGORY, CONCERN, CONCERN_SHORT, PREFERENCE, PREFERENCE_SHORT, SENSITIVITY, SKIN_TYPE, label } from '@/lib/labels'
-import { verdictClass } from '@/lib/skin'
+import { calculateLiveFormulaSkinMatch, type LiveTip } from '@/lib/live-skin-match'
 import { ACTIVES, buildSkeleton, type ProfileInput } from '@/lib/skin-research'
 import {
-  SEVERITY_LABEL, SEV_ORDER, activeDoses, buildWarnings, composition, encodeRows, mergeRows, phBands, profileFit, skinScores, skinVerdict, traitDoses,
+  SEVERITY_LABEL, SEV_ORDER, activeDoses, buildWarnings, composition, encodeRows, mergeRows, phBands, traitDoses,
   type LabData, type LabIngredient, type LabRow, type ProductType, type Warning,
 } from '@/lib/lab'
 import { rememberLab } from '@/lib/lab-memory'
@@ -18,6 +18,8 @@ import { ActiveDoseChart, CompositionBar, ContributionChart, PhWindowChart, Skin
 import { CostCard, WeighCard, batchToLab } from './BatchBlock'
 import EmulsionBlock from './EmulsionBlock'
 import LabFeel from './LabFeel'
+import LiveSkinBar from './LiveSkinBar'
+import { useSkinProfile } from '../skin/SkinProfileProvider'
 import { useMarketOpen } from '../MarketContext'
 import { KitBuilderButton } from '../kit/RecipeKitBuilder'
 import IngredientPick, { loadFullList, pickOptions } from '../IngredientPick'
@@ -60,8 +62,6 @@ export default function FormulaLab(props: {
   owned: string[]
   buyLinks: BuyMap
   loggedIn: boolean
-  /** Làn da khách đã chọn ở trang Hợp với làn da */
-  guestSkin?: ProfileInput
   /** Hiện khi bảng tính còn trống */
   starters?: ReactNode
   pro: boolean
@@ -78,9 +78,18 @@ export default function FormulaLab(props: {
   const seq = useRef(props.initialRows.length)
   const newKey = () => `n${++seq.current}`
 
+  const { profile: mySkin } = useSkinProfile()
   const startProfile = props.profiles.find((p) => p.id === props.initialProfileId) ?? props.profiles.find((p) => p.is_default) ?? props.profiles[0] ?? null
   const [profileId, setProfileId] = useState<string>(startProfile?.id ?? '')
-  const [profile, setProfile] = useState<ProfileInput>(startProfile ?? props.guestSkin ?? MANUAL)
+  const [profile, setProfile] = useState<ProfileInput>(startProfile ?? mySkin ?? MANUAL)
+  const [chosen, setChosen] = useState(!!(startProfile ?? mySkin))
+  // Vừa chọn làn da ở hộp chọn nhanh: chấm ngay theo làn da đó
+  const skinKey = JSON.stringify(mySkin)
+  const [seenSkin, setSeenSkin] = useState(skinKey)
+  if (seenSkin !== skinKey) {
+    setSeenSkin(skinKey)
+    if (mySkin && !profileId) { setProfile(mySkin); setChosen(true) }
+  }
   const [rows, setRows] = useState<LabRow[]>(props.initialRows.map((r, i) => ({ key: `r${i}`, id: r.id, pct: r.pct })))
   const [pctText, setPctText] = useState<Record<string, string>>(() => Object.fromEntries(props.initialRows.map((r, i) => [`r${i}`, String(r.pct).replace('.', ',')])))
   const [pt, setPt] = useState<ProductType>(props.initialPt)
@@ -109,8 +118,8 @@ export default function FormulaLab(props: {
 
   // Phân tích
   const items = useMemo(() => mergeRows(rows, data), [rows, data])
-  const scores = useMemo(() => skinScores(items, data, pt, ph), [items, data, pt, ph])
-  const fit = useMemo(() => profileFit(items, scores, data, profile), [items, scores, data, profile])
+  const live = useMemo(() => calculateLiveFormulaSkinMatch(items, profile, { data, productType: pt, ph, category }), [items, profile, data, pt, ph, category])
+  const { scores, fit } = live
   const doses = useMemo(() => traitDoses(items, data, pt), [items, data, pt])
   const actives = useMemo(() => activeDoses(items, data, pt), [items, data, pt])
   const phInfo = useMemo(() => phBands(items), [items])
@@ -182,6 +191,17 @@ export default function FormulaLab(props: {
     const pct = Math.max(0, Math.round((w.pct + 100 - total) * 1000) / 1000)
     setPct(w.key, vn(pct, 3))
   }
+  /** Theo gợi ý của thanh chỉ số: giảm một chất, thêm nước cho đủ 100% nhưng không thêm quá phần vừa bớt */
+  const applyTip = (t: LiveTip) => {
+    const first = rows.find((r) => r.id === t.id)
+    const water = rows.find((r) => r.id === 'ing_aqua')
+    if (!first || !water) return
+    const cut = t.from - t.to
+    const add = Math.min(cut, Math.max(0, 100 - (total - cut)))
+    loadRows(rows.filter((r) => r.id && (r === first || r.id !== t.id)).map((r) => ({
+      id: r.id, pct: r === first ? t.to : r === water ? Math.round((r.pct + add) * 1000) / 1000 : r.pct,
+    })))
+  }
   const loadSkeleton = async () => {
     const sk = buildSkeleton(profile)
     // Khung có thể dùng nguyên liệu chưa kịp tải: chờ danh sách đầy đủ
@@ -196,10 +216,13 @@ export default function FormulaLab(props: {
     setProfileId(id)
     const p = props.profiles.find((x) => x.id === id)
     setProfile(p ?? MANUAL)
+    setChosen(!!p)
   }
-  const edit = (patch: Partial<ProfileInput>) => setProfile((p) => ({ ...p, ...patch }))
-  const toggle = (field: 'concerns' | 'preferences', v: string) =>
+  const edit = (patch: Partial<ProfileInput>) => { setChosen(true); setProfile((p) => ({ ...p, ...patch })) }
+  const toggle = (field: 'concerns' | 'preferences', v: string) => {
+    setChosen(true)
     setProfile((p) => ({ ...p, [field]: p[field].includes(v) ? p[field].filter((x) => x !== v) : [...p[field], v] }))
+  }
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href)
@@ -322,6 +345,7 @@ export default function FormulaLab(props: {
             </label>
             <label className="small row lab-air"><input type="checkbox" checked={airborne} onChange={(e) => setAirborne(e.target.checked)} /> Dạng xịt hoặc bột rời</label>
           </div>
+          {items.length > 0 && <LiveSkinBar live={live} profile={profile} profileName={profileName} chosen={chosen} onApply={rows.some((r) => r.id === 'ing_aqua') ? applyTip : undefined} />}
           <table className="lab-rows">
             <thead><tr><th>Nguyên liệu</th><th className="num">%</th><th><span className="sr-only">Xoá</span></th></tr></thead>
             <tbody>
@@ -377,23 +401,6 @@ export default function FormulaLab(props: {
           </>
         ) : (
           <>
-            {fit && (
-              <section className="card lab-score">
-                <div className="lab-hero">
-                  <span className={`fit-big ${verdictClass(fit.score)}`}>{fit.score}</span>
-                  <div>
-                    <div className={`fit-verdict ${verdictClass(fit.score)}`}><strong>{skinVerdict(fit.score)}</strong></div>
-                    <div className="small muted">với {profileName ? `hồ sơ “${profileName}”` : 'hồ sơ nhập tay'} · {label(SKIN_TYPE, profile.skin_type).toLowerCase()}, {label(SENSITIVITY, profile.sensitivity).toLowerCase()}</div>
-                  </div>
-                </div>
-                <ol className="lab-steps small">
-                  <li>Điểm cho {label(SKIN_TYPE, profile.skin_type).toLowerCase()}: <strong>{fit.skinScore}</strong>{profile.sensitivity !== 'low' && <> · da nhạy cảm: <strong>{fit.sensScore}</strong> → pha {fit.blend}</>}</li>
-                  <li>Hỗ trợ vấn đề da: {fit.matched.length ? fit.matched.map((c) => label(CONCERN, c).toLowerCase()).join(', ') : 'chưa có'} → <strong>+{fit.bonus}</strong> (4 điểm mỗi vấn đề, tối đa 12)</li>
-                  {fit.conflicts.length > 0 && <li className="error-text">Trái với hồ sơ → giới hạn tối đa 40</li>}
-                </ol>
-              </section>
-            )}
-
             {warnings.length > 0 && (
               <section className="card lab-warnings">
                 <h3>Cảnh báo và gợi ý ({warnings.length})</h3>

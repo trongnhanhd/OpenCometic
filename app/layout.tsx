@@ -14,6 +14,8 @@ import NavGroup from '@/components/NavGroup'
 import NavLink from '@/components/NavLink'
 import { LogoSvg } from '@/lib/brand-icon'
 import { menuGroups, type MarketOpen } from '@/lib/features'
+import SkinProfileProvider from '@/components/skin/SkinProfileProvider'
+import { loadMySkin } from '@/lib/my-skin'
 import { MarketProvider } from '@/components/MarketContext'
 import SiteJourney from '@/components/journey/SiteJourney'
 import { loadMarketOpen } from '@/lib/market-open'
@@ -118,7 +120,8 @@ async function SiteMap() {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const market = await loadMarketOpen()
+  const ready = !!(SUPABASE_URL && SUPABASE_KEY)
+  const [market, skin, viewer] = await Promise.all([loadMarketOpen(), ready ? loadMySkin() : null, ready ? getViewer() : null])
   return (
     <html lang="vi" suppressHydrationWarning className={`${playfair.variable} ${raleway.variable} ${redHatMono.variable}`}>
       <head>
@@ -134,7 +137,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
         </header>
         <MarketProvider value={market}>
-          <main className="container">{children}</main>
+          <SkinProfileProvider initial={skin} loggedIn={!!viewer?.user}>
+            <main className="container">{children}</main>
+          </SkinProfileProvider>
           <SiteMap />
         </MarketProvider>
         {/* Chân trang không tải trước: mỗi lần tải lại trang sẽ thêm chục request, dễ chạm giới hạn tần suất */}
