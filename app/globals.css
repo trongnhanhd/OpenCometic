@@ -1208,6 +1208,22 @@ a.chip.danger:hover { border-color: var(--danger); }
 .cta-strip > .icon { font-size: 28px; color: var(--accent); }
 .cta-strip p { flex: 1; margin: 0; font-weight: 600; min-width: 12rem; }
 @media (max-width: 900px) { .price-layout { grid-template-columns: minmax(0, 1fr); } }
+/* Hộp mã QR của đơn vừa tạo; dòng báo khi còn trống không chiếm chỗ */
+.pay-note:empty { position: absolute; }
+.pay-dialog { width: min(380px, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem); padding: 0; border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--card); color: var(--ink); }
+.pay-dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+.pay-dialog-in { position: relative; display: grid; justify-items: center; gap: 0.6rem; padding: 1.2rem 1.25rem; text-align: center; }
+.pay-dialog-in > .icon-btn { position: absolute; top: 0.6rem; right: 0.6rem; }
+.pay-dialog h2 { margin: 0 2rem; font-size: 1.15rem; }
+.pay-dialog .pay-qr { width: min(260px, 100%); }
+.pay-dialog .pay-kv { width: 100%; margin: 0; align-items: center; }
+.pay-dialog .pay-kv dt { text-align: left; }
+.pay-dialog .pay-kv dd { text-align: right; }
+.pay-sum { font-size: 1.5rem; color: var(--accent); }
+.pay-wait { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin: 0; color: var(--muted); }
+.pay-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); animation: skel 0.9s ease-in-out infinite alternate; }
+.copy-text { display: inline-flex; align-items: center; gap: 0.35rem; border: 0; padding: 0.2rem 0; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; overflow-wrap: anywhere; }
+.copy-text .icon { color: var(--accent); }
 @media (max-width: 640px) { .pay-card { flex-direction: column; } .pay-qr { width: 100%; max-width: 240px; } }
 
 /* Kiểm tra kết hợp */
