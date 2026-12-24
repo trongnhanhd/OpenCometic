@@ -6,6 +6,10 @@ set client_min_messages = notice;
 
 begin;
 reset role;
+-- Cột kho và giá vốn không vai trò nào đọc thẳng được, nên kiểm thử xem qua hàm chạy quyền chủ
+create function pg_temp.hang() returns table (id text, stock_gram numeric, price_per_gram numeric, min_pack_gram numeric) language sql security definer as
+  $$ select id, stock_gram, price_per_gram, min_pack_gram from public.ingredients $$;
+create function pg_temp.do_dung() returns table (id text, price_vnd integer) language sql security definer as $$ select id, price_vnd::integer from public.equipment $$;
 select set_config('request.jwt.claims', '', true);
 insert into auth.users (id, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-00000000f2a1', 'shop-admin@test', '{"display_name":"Quản trị bán hàng"}'),
@@ -59,7 +63,7 @@ select tests.eq(pg_temp.st(:'d3'), 'CANCELLED', 'đơn đã huỷ không sống 
 update public.kit_orders set hold_until = now() - interval '1 hour' where id = :'d4';
 select tests.eq(pg_temp.pay('kit-6', 65000, :'m4'), 'applied', 'tiền về muộn nhưng hàng còn giữ thì vẫn nhận');
 select tests.eq((select concat_ws('|', o.status, b.note) from public.kit_orders o join public.bank_transactions b on b.kit_order_id = o.id where o.id = :'d4'), 'PAID|Chuyển dư 5000 đ', 'ghi chú tiền dư');
-select tests.eq((select stock_gram from public.ingredients where id = 'ing_shop_bo'), 700.00, 'tiền về không đổi kho');
+select tests.eq((select stock_gram from pg_temp.hang() where id = 'ing_shop_bo'), 700.00, 'tiền về không đổi kho');
 
 -- ---------------------------------------------------------------- Nhập giá và kho
 set role authenticated;
@@ -75,8 +79,8 @@ select tests.eq((select link from public.notifications where user_id = '00000000
 set role authenticated;
 -- Trang mở lúc kho 1.000 g, trong lúc nhập có đơn lấy 300 g; nhập thêm 500 g thì còn 1.200 g
 select tests.eq(public.save_kit_catalog('[{"kind":"ingredient","id":"ing_shop_bo","price":320,"pack":25,"stock":1500,"stock_seen":1000},{"kind":"equipment","id":"eq_beaker","price":25000,"pack":null,"stock":4,"stock_seen":0}]'), 2, 'lưu hai món');
-select tests.eq((select concat_ws('|', price_per_gram, min_pack_gram, stock_gram) from public.ingredients where id = 'ing_shop_bo'), '320.00|25.00|1200.00', 'chỉ cộng phần chênh vào kho');
-select tests.eq((select price_vnd from public.equipment where id = 'eq_beaker'), 25000, 'giá dụng cụ');
+select tests.eq((select concat_ws('|', price_per_gram, min_pack_gram, stock_gram) from pg_temp.hang() where id = 'ing_shop_bo'), '320.00|25.00|1200.00', 'chỉ cộng phần chênh vào kho');
+select tests.eq((select price_vnd from pg_temp.do_dung() where id = 'eq_beaker'), 25000, 'giá dụng cụ');
 select tests.throws($$select public.save_kit_catalog('[{"kind":"ingredient","id":"ing_shop_bo","price":320,"pack":25,"stock":0,"stock_seen":1500}]')$$, 'Vừa có đơn', 'không để kho âm');
 select tests.throws($$select public.save_kit_catalog('[{"kind":"ingredient","id":"ing_khong_co","price":320,"pack":25,"stock":0,"stock_seen":0}]')$$, 'Không tìm thấy', 'món không có thật');
 select tests.eq(public.save_kit_catalog('[{"kind":"ingredient","id":"ing_shop_bo","price":null,"pack":null,"stock":1200,"stock_seen":1200}]'), 1, 'ngừng bán một món');

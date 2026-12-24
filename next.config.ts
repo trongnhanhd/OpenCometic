@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
       { source: '/premium', destination: '/nang-cap', permanent: true },
       // Công cụ kiểm tra kết hợp đã bỏ: liên kết cũ về thư viện nguyên liệu
       { source: '/ingredients/check', destination: '/ingredients', permanent: false },
+      // Hai mục trùng INCI đã gộp hiển thị về một
+      { source: '/ingredients/ing_mentha_arvensis_leaf_oil', destination: '/ingredients/ing_cornmint_oil', permanent: true },
       // Trang dữ liệu mở và API đã bỏ
       { source: '/developers', destination: '/about', permanent: false },
     ]

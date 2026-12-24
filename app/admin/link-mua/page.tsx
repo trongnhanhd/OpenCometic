@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
+import { ConfirmForm } from '@/components/admin/ConfirmDialog'
 import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
 import { IngredientField } from '@/components/IngredientPick'
@@ -15,6 +16,10 @@ type Item = { id: string; name_vi: string; affiliate_links: StoredLink[] }
 type Click = { item_id: string; platform: string; seller: string; source: string; clicks: number }
 const DAYS = 30
 const firstDay = () => new Date(Date.now() - (DAYS - 1) * 864e5).toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' })
+
+const LinkKey = ({ kind, id, link, op }: { kind: ItemKind; id: string; link: StoredLink; op: string }) => (
+  <>{Object.entries({ loai: kind, id, platform: link.platform, seller: link.seller, op }).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}</>
+)
 
 export default async function AdminBuyLinks({ searchParams }: { searchParams: Promise<{ loai?: string }> }) {
   const { supabase, user, isAdmin } = await getViewer()
@@ -68,20 +73,20 @@ export default async function AdminBuyLinks({ searchParams }: { searchParams: Pr
           <div className="table-wrap data-table"><table>
             <thead><tr><th>{tools ? 'Dụng cụ' : 'Nguyên liệu'}</th><th>Nơi bán</th><th className="num">Lượt bấm</th><th><span className="sr-only">Thao tác</span></th></tr></thead>
             <tbody>
-              {items.flatMap((i) => i.affiliate_links.map((l) => {
+              {items.flatMap((i) => i.affiliate_links.map((l, n) => {
                 const off = l.active === false
                 return (
-                  <tr key={`${i.id}-${l.platform}-${l.seller}`}>
+                  <tr key={`${i.id}-${l.platform}-${l.seller}`} id={n === 0 ? `mon-${i.id}` : undefined}>
                     <td><Link href={tools ? `/equipment#${i.id}` : `/ingredients/${i.id}`}><strong>{i.name_vi}</strong></Link></td>
                     <td><a href={l.url} target="_blank" rel="noopener noreferrer">{PLATFORM[l.platform]}, {l.seller}</a>{off && <div className="row-sub">Đang tắt</div>}</td>
                     <td className="num">{count(sum((c) => c.item_id === i.id && c.platform === l.platform && c.seller === l.seller))}</td>
                     <td>
-                      <form action={changeLink} className="promo-acts">
-                        <input type="hidden" name="loai" value={kind} /><input type="hidden" name="id" value={i.id} />
-                        <input type="hidden" name="platform" value={l.platform} /><input type="hidden" name="seller" value={l.seller} />
-                        <button className="btn secondary pill small-btn" type="submit" name="op" value={off ? 'on' : 'off'}>{off ? 'Bật' : 'Tắt'}</button>
-                        <button className="btn secondary pill small-btn" type="submit" name="op" value="delete">Xoá</button>
-                      </form>
+                      <div className="promo-acts">
+                        <form action={changeLink}><LinkKey kind={kind} id={i.id} link={l} op={off ? 'on' : 'off'} /><button className="btn secondary pill small-btn" type="submit">{off ? 'Bật' : 'Tắt'}</button></form>
+                        <ConfirmForm action={changeLink} ask={{ title: `Xoá link ${PLATFORM[l.platform]} của ${l.seller}?`, text: `Nút mua ${i.name_vi} ở nhà bán này sẽ biến mất. Muốn tạm ẩn thì bấm Tắt.`, yes: 'Xoá link', danger: true }}>
+                          <LinkKey kind={kind} id={i.id} link={l} op="delete" /><button className="btn secondary pill small-btn" type="submit">Xoá</button>
+                        </ConfirmForm>
+                      </div>
                     </td>
                   </tr>
                 )

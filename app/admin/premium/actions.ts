@@ -9,17 +9,6 @@ import { setFlash } from '@/lib/flash'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
 
-export async function updatePremiumOrder(form: FormData) {
-  const supabase = await createClient()
-  const action = str(form, 'action')
-  const { error } = await supabase.rpc('update_premium_order', { p_id: str(form, 'id'), p_action: action })
-  if (!error) after(sendPendingEmails)
-  revalidatePath('/admin/premium')
-  revalidatePath('/nang-cap')
-  await setFlash(error ? 'err' : 'ok', error ? error.message : action === 'confirm_paid' ? 'Đã xác nhận và kích hoạt gói.' : 'Đã huỷ đơn.')
-  redirect('/admin/premium')
-}
-
 /** Lưu bản băm của khoá hàng đợi email vào cơ sở dữ liệu (hàm SQL chỉ cho admin). Bấm lại sau mỗi lần đổi khoá Resend. */
 export async function enableOrderEmails() {
   const key = emailOutboxKey()

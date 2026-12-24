@@ -19,29 +19,24 @@ select tests.eq((select count(*) from public.hazard_sum_rules)::int, 11, '11 nh�
 select tests.eq((select count(*) from public.recipes r, public.recipe_hazard_errors(r.id))::int, 0, 'công thức mẫu không có mục cấm');
 
 -- Công thức thử
-insert into public.ingredients (id, name_vi, inci_name, status) values
-  ('ing_zz_tea', 'TEA', 'Triethanolamine', 'approved'),
-  ('ing_zz_nitrite', 'Natri nitrit', 'Sodium Nitrite', 'approved'),
-  ('ing_zz_hq', 'Hydroquinon', 'Hydroquinone', 'approved'),
-  ('ing_zz_retinyl_palm', 'Retinyl palmitate', 'Retinyl Palmitate', 'approved');
 insert into public.recipes (id, slug, title_vi, category, product_type, status)
   values ('rcp_zz_hazard', 'zz-hazard', 'Thử chất cấm', 'skin_care', 'leave_on', 'draft');
 insert into public.recipe_phases (recipe_id, code, name_vi) values ('rcp_zz_hazard', 'A', 'Pha A');
 insert into public.recipe_items (recipe_id, phase_code, ingredient_id, percentage) values
-  ('rcp_zz_hazard', 'A', 'ing_aqua', 98.5), ('rcp_zz_hazard', 'A', 'ing_zz_tea', 1), ('rcp_zz_hazard', 'A', 'ing_zz_nitrite', 0.1),
-  ('rcp_zz_hazard', 'A', 'ing_retinol', 0.2), ('rcp_zz_hazard', 'A', 'ing_zz_retinyl_palm', 0.2);
+  ('rcp_zz_hazard', 'A', 'ing_aqua', 98.5), ('rcp_zz_hazard', 'A', 'ing_triethanolamine', 1), ('rcp_zz_hazard', 'A', 'ing_sodium_nitrite', 0.1),
+  ('rcp_zz_hazard', 'A', 'ing_retinol', 0.2), ('rcp_zz_hazard', 'A', 'ing_retinyl_palmitate', 0.2);
 
 select tests.ok(exists (select 1 from public.recipe_hazard_errors('rcp_zz_hazard') where code = 'hazard_nitrosamine'), 'TEA cùng natri nitrit: cấm');
 select tests.ok(exists (select 1 from public.recipe_hazard_errors('rcp_zz_hazard') where code = 'hazard_sum_retinoids'), 'retinol + retinyl palmitate 0,309% RE: vượt mức');
 select tests.ok(exists (select 1 from public.validate_recipe('rcp_zz_hazard') where level = 'error' and code like 'hazard_%'), 'validate_recipe báo lỗi chất cấm');
 select tests.throws($$update public.recipes set status = 'published' where id = 'rcp_zz_hazard'$$, 'Không thể xuất bản', 'không xuất bản được công thức có mục cấm');
 
-update public.recipe_items set ingredient_id = 'ing_zz_hq' where recipe_id = 'rcp_zz_hazard' and ingredient_id = 'ing_zz_nitrite';
+update public.recipe_items set ingredient_id = 'ing_hydroquinone' where recipe_id = 'rcp_zz_hazard' and ingredient_id = 'ing_sodium_nitrite';
 select tests.ok(not exists (select 1 from public.recipe_hazard_errors('rcp_zz_hazard') where code = 'hazard_nitrosamine'), 'bỏ nitrit thì hết cảnh báo nitrosamin');
 select tests.ok(exists (select 1 from public.recipe_hazard_errors('rcp_zz_hazard') where code = 'hazard_hydroquinone'), 'hydroquinon: cấm');
 
-update public.recipe_items set ingredient_id = 'ing_aqua', percentage = 0.1 where recipe_id = 'rcp_zz_hazard' and ingredient_id = 'ing_zz_hq';
-update public.recipe_items set percentage = 0.05 where recipe_id = 'rcp_zz_hazard' and ingredient_id = 'ing_zz_retinyl_palm';
+update public.recipe_items set ingredient_id = 'ing_aqua', percentage = 0.1 where recipe_id = 'rcp_zz_hazard' and ingredient_id = 'ing_hydroquinone';
+update public.recipe_items set percentage = 0.05 where recipe_id = 'rcp_zz_hazard' and ingredient_id = 'ing_retinyl_palmitate';
 select tests.eq((select count(*) from public.recipe_hazard_errors('rcp_zz_hazard'))::int, 0, 'retinoid 0,227% RE và không có chất cấm: hết lỗi');
 
 -- Quyền: người dùng không gọi trực tiếp hàm lõi
@@ -53,4 +48,3 @@ select tests.ok((select count(*) from public.hazard_sum_rules) = 11, 'khách đ�
 reset role;
 select set_config('request.jwt.claims', '', false);
 delete from public.recipes where id = 'rcp_zz_hazard';
-delete from public.ingredients where id like 'ing_zz_%';

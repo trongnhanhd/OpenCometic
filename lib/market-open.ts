@@ -9,7 +9,8 @@ async function read(): Promise<MarketOpen> {
   const [suppliers, kits, kitShop, groupBuys, offers, wanted] = await Promise.all([
     db.from('suppliers').select('id').eq('status', 'visible').limit(1),
     db.from('recipe_kits').select('id').eq('status', 'open').limit(1),
-    db.from('ingredients').select('id').not('price_per_gram', 'is', null).limit(1),
+    // Cột giá chỉ quản trị đọc được, nên hỏi qua hàm
+    db.rpc('kit_shop_open'),
     db.from('group_buys').select('id').in('status', ['open', 'full']).limit(1),
     db.from('ingredient_offers').select('id').in('status', ['open', 'reserved']).limit(1),
     db.from('ingredient_wanted').select('id').eq('status', 'open').gte('expires_on', vnToday()).limit(1),
@@ -19,8 +20,8 @@ async function read(): Promise<MarketOpen> {
   return {
     suppliers: suppliers.data!.length > 0,
     kits: kits.data!.length > 0,
-    kit_shop: kitShop.data!.length > 0,
-    orders: kits.data!.length + kitShop.data!.length > 0,
+    kit_shop: kitShop.data === true,
+    orders: kits.data!.length > 0 || kitShop.data === true,
     group_buys: groupBuys.data!.length > 0,
     sharing: offers.data!.length + wanted.data!.length > 0,
   }

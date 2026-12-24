@@ -42,7 +42,7 @@ const num = (n: number) => n.toLocaleString('vi-VN', { maximumFractionDigits: 3 
 const keyOf = (c: ReviewCard) => `${c.id}|${c.updated_at}`
 
 /** Danh sách chờ duyệt bên trái, bảng đối chiếu bên phải. Duyệt hoặc trả về xong thì tự sang bài kế tiếp. */
-export default function AdminModerationDashboard({ cards, first, confirms, quickNotes }: Props) {
+export default function RecipesModeration({ cards, first, confirms, quickNotes }: Props) {
   const router = useRouter()
   const [curId, setCurId] = useState(first?.id ?? cards[0]?.id ?? '')
   // Bài vừa xử lý ẩn ngay, không đợi máy chủ dựng lại danh sách

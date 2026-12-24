@@ -1,0 +1,40 @@
+'use server'
+
+import { revalidatePath } from 'next/cache'
+import { redirect } from 'next/navigation'
+import { after } from 'next/server'
+import { sendPendingEmails } from '@/lib/email'
+import { setFlash } from '@/lib/flash'
+import { getViewer } from '@/lib/supabase/server'
+
+const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
+
+/** Gọi một hàm CSDL rồi quay lại đúng bộ lọc đang xem. back chỉ là chuỗi truy vấn, không nhận địa chỉ. */
+async function run(form: FormData, fn: string, args: Record<string, string | null>, ok: string): Promise<never> {
+  const { supabase } = await getViewer()
+  const { error } = await supabase.rpc(fn, args)
+  if (!error) after(sendPendingEmails)
+  await setFlash(error ? 'err' : 'ok', error ? `${error.message}.` : ok)
+  revalidatePath('/admin', 'layout')
+  redirect(`/admin/don-hang?${new URLSearchParams(str(form, 'back'))}`)
+}
+
+const MOVED: Record<string, string> = { PAID: 'Đã ghi nhận tiền về.', SHIPPING: 'Đã báo người mua là hàng đang giao.', COMPLETED: 'Đã hoàn tất đơn.', CANCELLED: 'Đã huỷ đơn và trả hàng về kho.' }
+
+/** Chuyển trạng thái đơn bộ kit */
+export async function moveOrder(form: FormData) {
+  const status = str(form, 'status')
+  return run(form, 'update_kit_order', { p_id: str(form, 'id'), p_status: status, p_tracking_code: str(form, 'tracking_code') || null }, MOVED[status] ?? 'Đã lưu.')
+}
+
+/** Thêm hoặc sửa mã vận đơn của đơn đang giao */
+export async function saveTracking(form: FormData) {
+  return run(form, 'set_kit_tracking', { p_id: str(form, 'id'), p_code: str(form, 'tracking_code') }, 'Đã lưu mã vận đơn.')
+}
+
+/** Ghi nhận tiền về hoặc huỷ đơn mua gói */
+export async function movePlanOrder(form: FormData) {
+  const action = str(form, 'action')
+  revalidatePath('/nang-cap')
+  return run(form, 'update_premium_order', { p_id: str(form, 'id'), p_action: action }, action === 'confirm_paid' ? 'Đã xác nhận và kích hoạt gói.' : 'Đã huỷ đơn.')
+}
