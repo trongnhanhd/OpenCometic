@@ -144,14 +144,14 @@ export default async function AdminPremium() {
         </table></div>
       )}
 
-      <h2>Gói và giá</h2>
+      <h2 id="gia">Gói và giá</h2>
       {isAdmin ? (
         <div className="tiers">
           {planList.map((p) => (
-            <form key={p.id} action={savePlan} className="card">
+            <form key={p.id} action={savePlan} className="card plan-edit">
               <input type="hidden" name="id" value={p.id} />
-              <label>Tên gói ({p.months} tháng)<input name="name_vi" defaultValue={p.name_vi} required /></label>
-              <label>Giá (đồng)<input name="price_vnd" type="number" min={1000} step={1000} defaultValue={p.price_vnd} required /></label>
+              <label className="field"><span>Tên gói ({p.months} tháng)</span><input name="name_vi" defaultValue={p.name_vi} required /></label>
+              <label className="field"><span>Giá (đồng)</span><input name="price_vnd" type="number" min={1000} step={1000} defaultValue={p.price_vnd} required /></label>
               <label className="check"><input type="checkbox" name="active" defaultChecked={p.active} /> Đang bán</label>
               <button className="btn small" type="submit">Lưu</button>
             </form>
