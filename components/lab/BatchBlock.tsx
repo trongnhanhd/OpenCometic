@@ -2,7 +2,9 @@
 
 import Link from 'next/link'
 import { Fragment, useState } from 'react'
+import { BuyButtons, BuyList, BuyNote } from '@/components/BuyLinks'
 import { NumField, QuoteForm } from '@/components/recipes/design/fields'
+import type { BuyMap } from '@/lib/buy-links'
 import { shopKey, type Offer } from '@/lib/costing'
 import { formatVnd } from '@/lib/labels'
 import type { Warning } from '@/lib/lab'
@@ -81,22 +83,26 @@ export function WeighCard({ result, batchG, onBatch }: { result: BatchResult; ba
 
 type Kit = BatchInput['kit']
 /** Giá vốn của mẻ, danh sách mua và giá bộ kit */
-export function CostCard({ result, kit, setKit, offers, onOffer, loggedIn, loginHref }: {
+export function CostCard({ result, kit, setKit, offers, onOffer, buyLinks, loggedIn, loginHref }: {
   result: BatchResult
   kit: Kit
   setKit: (patch: Partial<Kit>) => void
   offers: Offer[]
   onOffer: (o: Offer) => void
+  /** link mua trên Shopee, Lazada; món đã có trong tủ thì không hiện */
+  buyLinks: BuyMap
   loggedIn: boolean
   loginHref: string
 }) {
   const [open, setOpen] = useState<string | null>(null)
   const { cost, kit: plan, batchG } = result
   if (!cost.items.length) return null
+  const buyable = plan.items.filter((i) => i.status !== 'owned' && buyLinks[i.id])
   if (!loggedIn) return (
     <section className="card lab-batch" id="gia-von">
       <h3 className="m-0">Giá vốn và bộ kit</h3>
       <p className="small m-0"><Link href={loginHref}>Đăng nhập</Link> để ghi giá nguyên liệu, tính giá vốn của mẻ và giá bán bộ kit. Công thức đang nhập được giữ nguyên.</p>
+      {buyable.length > 0 && <BuyList source="lab" items={buyable.map((i) => ({ id: i.id, name: i.name, note: `cần ${vn(i.gramsNeeded)} g`, links: buyLinks[i.id] }))} />}
     </section>
   )
   const shops = [...new Map(offers.map((o) => [shopKey(o.supplier), o.supplier])).values()].slice(0, 200)
@@ -135,10 +141,12 @@ export function CostCard({ result, kit, setKit, offers, onOffer, loggedIn, login
                   <button type="button" className="link-btn small" aria-expanded={open === i.id} onClick={() => setOpen(open === i.id ? null : i.id)}>{i.status === 'buy' ? 'Thêm giá' : 'Nhập giá'}</button>
                 </span>
               </div>
+              {i.status !== 'owned' && <BuyButtons id={i.id} name={i.name} links={buyLinks[i.id]} source="lab" />}
               {open === i.id && <div className="quotes"><QuoteForm item={i} shops={shops} onSaved={(o) => { onOffer(o); setOpen(null) }} /></div>}
             </li>
           ))}
         </ul>
+        {buyable.length > 0 && <div className="mt-s"><BuyNote /></div>}
       </div>
       {plan.goodsVnd > 0 && <p className="small m-0">Tiền hàng {vnd(plan.goodsVnd)} khi mua nguyên gói, phí gửi {vnd(plan.shipVnd)} từ {plan.shops.length} nơi mua.</p>}
       <p className="small muted m-0">

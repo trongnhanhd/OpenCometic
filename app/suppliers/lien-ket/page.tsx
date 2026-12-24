@@ -62,7 +62,7 @@ export default async function PartnerProgramPage({ searchParams }: { searchParam
         <section className="detail-section">
           <h2>Nguyên tắc</h2>
           <ul className="tight-list">
-            <li>Dành cho thành viên gói Pro, không thu thêm phí. OpenCosmetic không nhận hoa hồng, không bán vị trí.</li>
+            <li>Dành cho thành viên gói Pro, không thu thêm phí. OpenCosmetic không nhận hoa hồng từ link trên trang cửa hàng, không bán vị trí.</li>
             <li>Gói Pro hết hạn thì huy hiệu, bảng giá và thống kê tạm ẩn; gia hạn là hiện lại, không mất dữ liệu.</li>
             <li>Liên kết không đẩy cửa hàng lên đầu: thứ tự vẫn theo khu vực, giá và đánh giá của cộng đồng.</li>
             <li>Báo giá và đánh giá của cộng đồng vẫn độc lập. Chủ cửa hàng không báo giá hay đánh giá cửa hàng mình.</li>

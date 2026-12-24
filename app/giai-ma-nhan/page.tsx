@@ -14,6 +14,9 @@ import { loadAnalysis } from '@/lib/analyze-load'
 import { ING_FUNCTION } from '@/lib/ingredients'
 import { CONFIDENCE_VI, decodeLabel, type DecodeInput, type DecodeResult } from '@/lib/decode'
 import { CLAIM_RULE_SELECT, MAX_CLAIM, checkClaims, type ClaimHit, type ClaimItem, type ClaimRule } from '@/lib/claims'
+import { BuyList } from '@/components/BuyLinks'
+import { loadBuyLinks } from '@/lib/buy-links-load'
+import type { BuyMap } from '@/lib/buy-links'
 import SuggestedProcess from '@/components/SuggestedProcess'
 import LabelCharts from '@/components/analyze/LabelCharts'
 import { labelInput, libraryCoverage, type LabelLine } from '@/lib/label-optimize'
@@ -119,18 +122,23 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
   const canShow = !!user && !!text.trim() && !error && (savedId !== null || fromRecipe !== null)
   let view: Awaited<ReturnType<typeof buildView>> | null = null
   let cat: Catalog = new Map()
+  let buyLinks: BuyMap = {}
   if (canShow) {
-    const [v, { data: ings }] = await Promise.all([
+    const [v, { data: ings }, links] = await Promise.all([
       buildView(supabase, text, productType, ph, regions.filter((g) => g.code === kv), claim, rules),
       loadApproved(),
+      loadBuyLinks('ingredient'),
     ])
     view = v
+    buyLinks = links
     cat = new Map((ings ?? []).map((i) => [i.id, {
       id: i.id, name: i.name_vi, functions: i.functions ?? [], phase_hint: i.phase_hint,
       typical_min: i.typical_use_min == null ? null : Number(i.typical_use_min),
       typical_max: i.typical_use_max == null ? null : Number(i.typical_use_max),
     }]))
   }
+
+  const buyable = (view?.library ?? []).filter((i) => buyLinks[i.id]).map((i) => ({ ...i, links: buyLinks[i.id] }))
 
   // Phân trang bảng ước lượng: giữ nguyên các tham số khác, chỉ đổi ?trang=
   const rowCount = view?.decode?.rows.length ?? 0
@@ -263,6 +271,13 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
                   {view.labRows} / {view.decode.rows.length} chất có trong thư viện nguyên liệu sẽ được mở; các chất còn lại cần thay bằng nguyên liệu tương đương.
                 </span>
               </div>
+            </>
+          )}
+
+          {buyable.length > 0 && (
+            <>
+              <div className="section-head" id="mua-nguyen-lieu"><h2>Mua nguyên liệu có trên nhãn</h2><span className="count-pill">{buyable.length} chất</span></div>
+              <div className="card stack buy-card"><BuyList items={buyable} source="inci" /></div>
             </>
           )}
 
@@ -439,6 +454,8 @@ async function buildView(
     processPcts: lines.map((_, i) => pctOf(i)),
     decode,
     meta,
+    /** chất có trong thư viện, mỗi chất một lần */
+    library: [...new Map(lines.flatMap((l) => itemByLine.get(l)?.ing ?? []).map((i) => [i.id, { id: i.id, name: i.name_vi }])).values()],
     claims,
     labRows: labParts.length,
     banned: result.hazards.some((h) => h.level === 'fail'),

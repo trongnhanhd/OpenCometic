@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import type { BuyMap } from '@/lib/buy-links'
 import { DEFAULT_KIT, withOffer, type Offer } from '@/lib/costing'
 import { indexLimits, OPEN_AREAS, type DesignData } from '@/lib/design'
 import { calculateBatch, type BatchIngredient, type BatchInput } from '@/lib/lab-batch'
@@ -54,6 +55,7 @@ export default function FormulaLab(props: {
   /** giá và nguyên liệu trong tủ của người đang đăng nhập */
   initialOffers: Offer[]
   owned: string[]
+  buyLinks: BuyMap
   loggedIn: boolean
   pro: boolean
 }) {
@@ -400,7 +402,7 @@ export default function FormulaLab(props: {
             <CostCard
               result={batch} kit={kit} setKit={(patch) => setKit((k) => ({ ...k, ...patch }))}
               offers={offers} onOffer={(o) => setOffers((prev) => withOffer(prev, o))}
-              loggedIn={props.loggedIn} loginHref={`/login?next=${encodeURIComponent(`/lab?${query}`)}`}
+              buyLinks={props.buyLinks} loggedIn={props.loggedIn} loginHref={`/login?next=${encodeURIComponent(`/lab?${query}`)}`}
             />
 
             <EmulsionBlock items={items} data={data} pt={pt} onApply={loadRows} />

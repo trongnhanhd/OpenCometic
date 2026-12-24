@@ -1762,6 +1762,13 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .lab-kit-fields input { width: 100%; }
 .lab-batch .cost-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0.6rem 1.5rem; }
 .lab-batch .cost-list > li:has(.quotes) { grid-column: 1 / -1; }
+.buy-links { display: flex; flex-wrap: wrap; gap: 0.35rem; min-width: 0; }
+.buy-links .btn { min-width: 0; max-width: 100%; }
+.buy-links .buy-seller { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 12rem; font-weight: 400; color: var(--muted); }
+.buy-links .btn > :first-child { flex: none; }
+.cost-row + .buy-links { margin-top: 0.4rem; }
+.buy-item { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: center; align-content: start; justify-content: space-between; }
+.buy-card .cost-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 0.6rem 2rem; }
 .lab-buy-title { margin: 0 0 0.5rem; font-size: 0.95rem; }
 .lab-hero { display: flex; gap: 1rem; align-items: center; }
 .lab-hero .fit-big { font-size: 3.2rem; line-height: 1; }

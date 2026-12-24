@@ -4,6 +4,8 @@ import { getViewer } from '@/lib/supabase/server'
 import { EQUIP_CATEGORY, EQUIP_CATEGORY_ORDER, EQUIP_GUIDE, TECHNIQUES } from '@/lib/equipment-guide'
 import EquipIcon from '@/components/make/EquipIcon'
 import Icon from '@/components/Icon'
+import { BuyButtons, BuyNote } from '@/components/BuyLinks'
+import { loadBuyLinks } from '@/lib/buy-links-load'
 import Flash from '@/components/Flash'
 import { toggleEquipmentItem } from '@/app/my/equipment/actions'
 
@@ -20,10 +22,11 @@ const at = (c: number) => `${((c - T_MIN) / (T_MAX - T_MIN)) * 100}%`
 
 export default async function EquipmentPage() {
   const { supabase, user } = await getViewer()
-  const [{ data: eq }, { data: uses }, { data: mineData }] = await Promise.all([
+  const [{ data: eq }, { data: uses }, { data: mineData }, buyLinks] = await Promise.all([
     supabase.from('equipment').select('id, name_vi, category, note'),
     supabase.from('recipe_equipment').select('equipment_id'),
     user ? supabase.from('user_equipment').select('equipment_id') : Promise.resolve({ data: [] }),
+    loadBuyLinks('equipment'),
   ])
   const have = new Set(((mineData ?? []) as { equipment_id: string }[]).map((r) => r.equipment_id))
   const count = new Map<string, number>()
@@ -93,6 +96,7 @@ export default async function EquipmentPage() {
       </section>
 
       <h2>Dụng cụ</h2>
+      {Object.keys(buyLinks).length > 0 && <div className="mb-s"><BuyNote /></div>}
       <div className="equip-cards">
         {EQUIP_CATEGORY_ORDER.flatMap((cat) => list.filter((e) => e.category === cat)).map((e) => {
           const g = EQUIP_GUIDE[e.id]
@@ -106,6 +110,7 @@ export default async function EquipmentPage() {
                 </div>
               </div>
               {toggle(e)}
+              <BuyButtons kind="equipment" id={e.id} name={e.name_vi} links={buyLinks[e.id]} source="other" />
               {e.note && <p className="small m-xs">{e.note}</p>}
               {g && (
                 <>
