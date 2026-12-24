@@ -1,5 +1,3 @@
-import type { SupabaseClient } from '@supabase/supabase-js'
-
 /** Bộ kit do OpenCosmetic tự đóng gói từ công thức. Bộ kit thành viên đăng bán nằm ở lib/kits.ts. */
 export const KIT_SIZES = [100, 250, 500]
 export const KIT_MIN_G = 10
@@ -19,6 +17,8 @@ export type KitItem = {
   line_total_vnd: number | null
   sellable: boolean
   in_stock: boolean
+  /** người mua có lấy món này */
+  included: boolean
 }
 /** Kết quả của hàm generate_recipe_kit() trong CSDL */
 export type KitQuote = {
@@ -29,8 +29,32 @@ export type KitQuote = {
   self_prepared: { id: string; name_vi: string; needed_gram: number }[]
   goods_total_vnd: number | null
   ship_fee_vnd: number | null
+  /** phí gửi thường, và mức tiền hàng được miễn phí gửi (trống: không miễn phí) */
+  ship_fee_base_vnd: number
+  free_ship_from_vnd: number | null
+  /** giảm phí gửi khi trả trước bằng VietQR */
+  vietqr_ship_discount_vnd: number
   total_vnd: number | null
   available: boolean
+}
+
+/** Bộ kit dựng từ công thức đã xuất bản, hoặc từ công thức đang thử ở Phòng pha chế */
+export type KitSource = { recipeId: string } | { formula: { id: string; pct: number }[] }
+
+/** Món đặt được ngay: có bán và đủ hàng cho cỡ mẻ đang chọn */
+export const canBuy = (i: KitItem) => i.sellable && i.in_stock
+export type KitSums = { goods: number; ship: number; total: number }
+/** Tổng tiền khi người mua chỉ lấy các món trong picked. Cùng cách tính với create_kit_order(), hàm đó sẽ kiểm tra lại. */
+export function kitTotals(kit: KitQuote, picked: KitItem[], pay: KitOrder['payment_method']): KitSums {
+  const goods = picked.reduce((n, i) => n + Number(i.line_total_vnd ?? 0), 0)
+  const ship = kit.free_ship_from_vnd != null && goods >= kit.free_ship_from_vnd ? 0 : Math.max(0, kit.ship_fee_base_vnd - (pay === 'VIETQR' ? kit.vietqr_ship_discount_vnd : 0))
+  return { goods, ship, total: goods + ship }
+}
+
+/** Gói thường nhiều hơn một mẻ cần: số mẻ cùng cỡ làm được từ các gói nhận về. Trống khi chỉ đủ một mẻ hoặc chất thêm từng chút. */
+export function batchesText(i: KitItem) {
+  const n = i.needed_gram && i.packed_gram ? Math.floor(i.packed_gram / i.needed_gram + 1e-9) : 0
+  return n < 2 ? null : n > 10 ? 'đủ hơn 10 mẻ' : `đủ ${n} mẻ`
 }
 
 export type KitOrderStatus = 'PENDING_PAYMENT' | 'PAID' | 'SHIPPING' | 'COMPLETED' | 'CANCELLED'
@@ -53,11 +77,13 @@ export type KitOrder = {
   hold_until: string | null
   tracking_code: string | null
   created_at: string
+  /** nguyên liệu người mua không lấy */
+  left_out: string[]
   recipe: { slug: string } | null
   items: { id: number; item_kind: string; name_vi: string; needed_gram: number | null; pack_gram: number | null; packs: number; line_total_vnd: number }[]
 }
 export const KIT_ORDER_SELECT =
-  'id, user_id, recipe_title, batch_size_gram, recipient, phone, province, address, note, goods_total_vnd, ship_fee_vnd, total_vnd, payment_method, payment_code, status, hold_until, tracking_code, created_at, recipe:recipes(slug), items:kit_order_items(id, item_kind, name_vi, needed_gram, pack_gram, packs, line_total_vnd)'
+  'id, user_id, recipe_title, batch_size_gram, recipient, phone, province, address, note, goods_total_vnd, ship_fee_vnd, total_vnd, payment_method, payment_code, status, hold_until, tracking_code, created_at, left_out, recipe:recipes(slug), items:kit_order_items(id, item_kind, name_vi, needed_gram, pack_gram, packs, line_total_vnd)'
 
 export const PAY_LABEL: Record<KitOrder['payment_method'], string> = { VIETQR: 'Chuyển khoản VietQR', COD: 'Trả tiền khi nhận hàng (COD)' }
 const STATUS: Record<KitOrderStatus, string> = { PENDING_PAYMENT: 'Chờ thanh toán', PAID: 'Đã thanh toán', SHIPPING: 'Đang giao', COMPLETED: 'Hoàn tất', CANCELLED: 'Đã huỷ' }
@@ -77,12 +103,3 @@ export const fmtG = (n: number) => `${gram.format(Number(n))} g`
 export const packText = (i: { packs: number; pack_gram: number | null }) => (i.pack_gram == null ? `${i.packs} món` : i.packs === 1 ? `1 gói ${fmtG(i.pack_gram)}` : `${i.packs} gói ${fmtG(i.pack_gram)}`)
 /** Lượng công thức cần; dưới 0,01 g thì ghi rõ là lượng rất nhỏ */
 export const needText = (n: number | null) => (n == null ? '–' : Number(n) === 0 ? 'thêm từng chút' : Number(n) < 0.01 ? 'dưới 0,01 g' : fmtG(n))
-
-/** Mọi nguyên liệu của công thức (trừ nước, người làm tự chuẩn bị) đã có giá và quy cách để đóng bộ kit chưa. Chưa xét tồn kho. */
-export async function kitSellable(supabase: SupabaseClient, ingredientIds: string[]) {
-  const ids = [...new Set(ingredientIds)].filter((id) => id !== 'ing_aqua')
-  if (!ids.length) return false
-  const { count } = await supabase.from('ingredients').select('id', { count: 'exact', head: true }).in('id', ids)
-    .not('price_per_gram', 'is', null).not('min_pack_gram', 'is', null).eq('status', 'approved').or('typical_use_max.is.null,typical_use_max.gt.0')
-  return count === ids.length
-}

@@ -62,6 +62,7 @@ export async function saveSettings(form: FormData) {
   const supabase = await admin(back)
   const { data, error } = await supabase.from('kit_settings').update({
     ship_fee_vnd: Number(str(form, 'ship_fee_vnd')), free_ship_from_vnd: Number(str(form, 'free_ship_from_vnd')) || null,
+    vietqr_ship_discount_vnd: Number(str(form, 'vietqr_ship_discount_vnd')),
     hold_hours: Number(str(form, 'hold_hours')), max_open_orders: Number(str(form, 'max_open_orders')),
   }).eq('id', true).select('id')
   return done(back, error || !data?.length ? 'err' : 'ok', error?.message ?? (data?.length ? 'Đã lưu cài đặt.' : 'Chưa lưu được cài đặt.'))

@@ -30,11 +30,11 @@ insert into public.recipe_items (recipe_id, phase_code, ingredient_id, percentag
   ('rcp_kit_pro', 'A', 'ing_kit_bo', 100), ('rcp_kit_nhap', 'A', 'ing_kit_bo', 100),
   ('rcp_kit_thieu', 'A', 'ing_kit_bo', 95), ('rcp_kit_thieu', 'B', 'ing_kit_chua_ban', 5),
   ('rcp_kit_cam', 'A', 'ing_kit_bo', 95), ('rcp_kit_cam', 'B', 'ing_kit_cam', 5);
-insert into public.recipe_equipment select 'rcp_kit_mo', unnest(array['eq_beaker', 'eq_gloves', 'eq_scale']);
+insert into public.recipe_equipment select 'rcp_kit_mo', unnest(array['eq_beaker', 'eq_spatula', 'eq_jars']);
 update public.equipment set price_vnd = 25000, stock_qty = 1 where id = 'eq_beaker';
-update public.equipment set price_vnd = 2000, stock_qty = 50 where id = 'eq_gloves';
-update public.equipment set price_vnd = null where id = 'eq_scale';
-update public.kit_settings set ship_fee_vnd = 30000, free_ship_from_vnd = null, hold_hours = 24, max_open_orders = 2;
+update public.equipment set price_vnd = 2000, stock_qty = 50 where id = 'eq_spatula';
+update public.equipment set price_vnd = null where id = 'eq_jars';
+update public.kit_settings set ship_fee_vnd = 30000, free_ship_from_vnd = null, hold_hours = 24, max_open_orders = 2, vietqr_ship_discount_vnd = 0;
 
 -- ---------------------------------------------------------------- Quyền
 set role anon;
@@ -46,7 +46,7 @@ select tests.throws($$select public.generate_recipe_kit('rcp_kit_pro', 100)$$, '
 select tests.throws($$select public.generate_recipe_kit('rcp_kit_nhap', 100)$$, 'Không tìm thấy', 'công thức chưa xuất bản không bán được');
 select tests.throws($$select public.generate_recipe_kit('rcp_kit_mo', 5)$$, 'Cỡ mẻ', 'mẻ quá nhỏ');
 select tests.throws($$select public.generate_recipe_kit('rcp_kit_mo', 'NaN')$$, 'Cỡ mẻ', 'cỡ mẻ không phải số');
-select tests.throws($$select * from public.kit_lines('rcp_kit_pro', 100, false)$$, 'permission denied', 'hàm bên trong không gọi được từ ngoài');
+select tests.throws($$select * from public.kit_lines('rcp_kit_pro', 100, false, null, null)$$, 'permission denied', 'hàm bên trong không gọi được từ ngoài');
 select tests.throws($$insert into public.kit_orders (recipe_title, batch_size_gram, goods_total_vnd, ship_fee_vnd, payment_method) values ('x', 100, 1, 0, 'COD')$$, 'permission denied', 'không tự ghi đơn');
 update public.ingredients set price_per_gram = 1, stock_gram = 999999 where id = 'ing_kit_bo';
 select tests.eq((select price_per_gram from public.ingredients where id = 'ing_kit_bo'), 300.00, 'thành viên không sửa được giá và kho');

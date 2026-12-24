@@ -162,13 +162,14 @@ async function Catalog({ db, sp, tools }: { db: Db; sp: Search; tools: boolean }
 }
 
 async function Settings({ db }: { db: Db }) {
-  const { data: s } = await db.from('kit_settings').select('ship_fee_vnd, free_ship_from_vnd, hold_hours, max_open_orders').maybeSingle()
+  const { data: s } = await db.from('kit_settings').select('ship_fee_vnd, free_ship_from_vnd, vietqr_ship_discount_vnd, hold_hours, max_open_orders').maybeSingle()
   if (!s) return <p className="error">Chưa đọc được cài đặt. Tải lại trang để thử lại.</p>
   return (
     <form action={saveSettings} className="card panel stack">
       <div className="field-grid two">
         <label className="field"><span>Phí gửi mỗi đơn (đ)</span><input name="ship_fee_vnd" type="number" min={0} max={1000000} step={1} required defaultValue={s.ship_fee_vnd} /></label>
         <label className="field"><span>Miễn phí gửi khi tiền hàng từ (đ)</span><input name="free_ship_from_vnd" type="number" min={1} max={1000000000} step={1} defaultValue={s.free_ship_from_vnd ?? ''} placeholder="Để trống: luôn tính phí" /></label>
+        <label className="field"><span>Giảm phí gửi khi trả trước VietQR (đ)</span><input name="vietqr_ship_discount_vnd" type="number" min={0} max={1000000} step={1} required defaultValue={s.vietqr_ship_discount_vnd} /></label>
         <label className="field"><span>Giữ hàng cho đơn VietQR (giờ)</span><input name="hold_hours" type="number" min={1} max={168} step={1} required defaultValue={s.hold_hours} /></label>
         <label className="field"><span>Số đơn chưa trả tiền tối đa mỗi người</span><input name="max_open_orders" type="number" min={1} max={50} step={1} required defaultValue={s.max_open_orders} /></label>
       </div>

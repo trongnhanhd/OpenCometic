@@ -17,6 +17,8 @@ import { ActiveDoseChart, CompositionBar, ContributionChart, PhWindowChart, Skin
 import { CostCard, WeighCard, batchToLab } from './BatchBlock'
 import EmulsionBlock from './EmulsionBlock'
 import LabFeel from './LabFeel'
+import { useMarketOpen } from '../MarketContext'
+import { KitBuilderButton } from '../kit/RecipeKitBuilder'
 import IngredientPick, { loadFullList, pickOptions } from '../IngredientPick'
 
 export type LabProfile = ProfileInput & { id: string; name: string; is_default: boolean }
@@ -85,6 +87,7 @@ export default function FormulaLab(props: {
   const [kit, setKit] = useState<BatchInput['kit']>(START_KIT)
   const [offers, setOffers] = useState(props.initialOffers)
   const [copied, setCopied] = useState(false)
+  const kitShop = useMarketOpen().kit_shop
   const [allConcerns, setAllConcerns] = useState(false)
 
   // Giới hạn pháp lý Việt Nam, ASEAN, EU và phổ của chất bảo quản tải sau khi trang đã mở
@@ -340,6 +343,10 @@ export default function FormulaLab(props: {
             <div className="row wrap">
               <Link className="btn small" href={props.loggedIn ? editorHref : `/login?next=${encodeURIComponent(editorHref)}`}>Mở trong trình soạn</Link>
               <Link className="btn small secondary" href={`/shopping?d=${encodeURIComponent(encodeRows(rows))}&dg=${Math.round(batchG)}&dn=${encodeURIComponent('Bản nháp phòng pha chế')}`}>Đi chợ cho mẻ thử</Link>
+              {kitShop && items.length > 0 && total <= 100.5 && (
+                <KitBuilderButton className="btn small secondary" source={{ formula: items.map((x) => ({ id: x.ing.id, pct: x.pct })) }} title="Công thức đang thử" grams={batchG}
+                  loggedIn={props.loggedIn} loginNext={`/lab?${query}`} />
+              )}
               <button type="button" className="btn small secondary" onClick={copyLink}>{copied ? 'Đã chép liên kết' : 'Chép liên kết phân tích'}</button>
             </div>
           )}
