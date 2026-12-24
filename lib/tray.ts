@@ -2,7 +2,7 @@
  * Khay công thức trên trang nguyên liệu: người dùng nhặt nguyên liệu từ thư viện, khay dựng một bản nháp
  * tỷ lệ khởi điểm rồi mở trong Phòng pha chế (/lab?f=…).
  *
- * Khay nằm trong URL (?tray=niacinamide,glycerin) nên không cần đăng nhập, không cần JavaScript và chia sẻ được.
+ * Khay nằm trong URL (?tray=niacinamide,glycerin) nên không cần đăng nhập và chia sẻ được; components/ingredients/Tray giữ phần đang mở trên trình duyệt.
  * File này không import gì để kiểm thử chạy thẳng bằng Node (scripts/check-tray.mts).
  */
 
@@ -134,4 +134,16 @@ export function draftFromTray(items: TrayIngredient[]): TrayDraft {
 export function labParam(d: TrayDraft): string {
   const rows = d.water > 0 ? [{ id: 'ing_aqua', pct: d.water }, ...d.rows] : d.rows
   return rows.map((r) => `${r.id.replace(/^ing_/, '')}:${Math.round(r.pct * 1000) / 1000}`).join(',')
+}
+
+/** Đọc lại khay đã nhớ trên trình duyệt; dữ liệu hỏng thì coi như khay trống */
+export function readTray(json: string | null): TrayIngredient[] {
+  try {
+    const list = JSON.parse(json ?? '[]') as TrayIngredient[]
+    return Array.isArray(list)
+      ? list.filter((i) => typeof i?.id === 'string' && /^ing_[a-z0-9_]{1,100}$/.test(i.id) && typeof i.name_vi === 'string' && Array.isArray(i.functions)).slice(0, TRAY_MAX)
+      : []
+  } catch {
+    return []
+  }
 }
