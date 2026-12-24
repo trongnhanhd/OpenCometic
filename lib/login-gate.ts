@@ -1,4 +1,4 @@
-import { AFFILIATE_COOKIE } from './affiliate.ts'
+import { AFFILIATE_COOKIE, VISITOR_COOKIE } from './affiliate.ts'
 
 /**
  * Những trang chỉ thành viên đã đăng nhập mới xem được: trang tạo công thức, các trang con của công thức
@@ -18,17 +18,17 @@ const GATED = [
 const ALWAYS_OPEN = /\/opengraph-image(-\w+)?$/
 
 /**
- * Khách tới từ liên kết tiếp thị (đã có cookie tl_<cửa hàng>) xem được trang một bộ kit và các bộ kit của cửa hàng đó.
+ * Khách tới từ liên kết tiếp thị (cookie tl_<cửa hàng>) hoặc trang @ten của người bán (cookie kit_<người bán>) xem được trang một bộ kit và các bộ kit của cửa hàng đó.
  * Đặt mua vẫn cần đăng nhập. `search` là phần tham số của địa chỉ, `cookies` là tên các cookie của khách.
  */
-function openedByAffiliate(pathname: string, search: string, cookies: string[]): boolean {
-  if (/^\/kits\/\d+$/.test(pathname)) return cookies.some((c) => c.startsWith(AFFILIATE_COOKIE))
+function openedByLink(pathname: string, search: string, cookies: string[]): boolean {
+  if (/^\/kits\/\d+$/.test(pathname)) return cookies.some((c) => c.startsWith(AFFILIATE_COOKIE) || c.startsWith(VISITOR_COOKIE))
   const shop = pathname === '/kits' ? new URLSearchParams(search).get('ch') : null
-  return !!shop && cookies.includes(AFFILIATE_COOKIE + shop)
+  return !!shop && (cookies.includes(AFFILIATE_COOKIE + shop) || cookies.includes(VISITOR_COOKIE + shop))
 }
 
 export function requiresLogin(pathname: string, search = '', cookies: string[] = []): boolean {
-  if (ALWAYS_OPEN.test(pathname) || openedByAffiliate(pathname, search, cookies)) return false
+  if (ALWAYS_OPEN.test(pathname) || openedByLink(pathname, search, cookies)) return false
   return GATED.some((re) => re.test(pathname))
 }
 
