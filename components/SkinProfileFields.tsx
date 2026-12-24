@@ -1,4 +1,5 @@
-import { AGE_GROUP, CLIMATE_ZONE, CONCERN, CONCERN_SHORT, PREFERENCE, PREFERENCE_SHORT, SENSITIVITY, SKIN_TYPE, SUN_EXPOSURE } from '@/lib/labels'
+import { AGE_GROUP, AVOID, CLIMATE_ZONE, CONCERN, CONCERN_SHORT, PREFERENCE, PREFERENCE_AVOID, PREFERENCE_SHORT, SENSITIVITY, SKIN_TYPE, SUN_EXPOSURE } from '@/lib/labels'
+import { avoidCodes } from '@/lib/skin-rank'
 
 export type SkinProfile = {
   id: string
@@ -7,6 +8,7 @@ export type SkinProfile = {
   sensitivity: string
   concerns: string[]
   preferences: string[]
+  avoid_ingredients: string[]
   allergies: string | null
   current_products: string | null
   climate: string | null
@@ -20,7 +22,7 @@ export type SkinProfile = {
 }
 
 export const SKIN_PROFILE_COLUMNS =
-  'id, name, skin_type, sensitivity, concerns, preferences, allergies, current_products, climate, pregnant_or_nursing, age_group, climate_zone, sun_exposure, notes, is_default, updated_at'
+  'id, name, skin_type, sensitivity, concerns, preferences, avoid_ingredients, allergies, current_products, climate, pregnant_or_nursing, age_group, climate_zone, sun_exposure, notes, is_default, updated_at'
 
 /** Các ô của hồ sơ da, dùng chung cho trang Hồ sơ da và form đặt công thức độc quyền. */
 export default function SkinProfileFields({ p, withPreferences = false }: { p?: Partial<SkinProfile> | null; withPreferences?: boolean }) {
@@ -70,14 +72,24 @@ export default function SkinProfileFields({ p, withPreferences = false }: { p?: 
         </div>
       </div>
       {withPreferences && (
+        <>
+        <div>
+          <p className="mb-xs">Chất cần tránh</p>
+          <div className="check-chips">
+            {Object.entries(AVOID).map(([k, v]) => (
+              <label key={k} className="check-chip warn"><input type="checkbox" name="avoid" value={k} defaultChecked={avoidCodes(p).includes(k)} /><span>{v.label}</span></label>
+            ))}
+          </div>
+        </div>
         <div>
           <p className="mb-xs">Ưu tiên</p>
           <div className="check-chips">
-            {Object.entries(PREFERENCE_SHORT).map(([k, v]) => (
+            {Object.entries(PREFERENCE_SHORT).filter(([k]) => !PREFERENCE_AVOID[k]).map(([k, v]) => (
               <label key={k} className="check-chip" title={PREFERENCE[k]}><input type="checkbox" name="preferences" value={k} defaultChecked={p?.preferences?.includes(k)} /><span>{v}</span></label>
             ))}
           </div>
         </div>
+        </>
       )}
       <div className="field-grid two">
         <label>Dị ứng hoặc chất từng gây kích ứng<br />

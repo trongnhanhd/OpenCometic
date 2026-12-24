@@ -37,7 +37,8 @@ import { loadMarketOpen } from '@/lib/market-open'
 import { hasActivity, loadIngredientCore, loadIngredientLists } from '@/lib/ingredient-load'
 import { loadLabData } from '@/lib/lab-load'
 import { skinScores } from '@/lib/lab'
-import { TIER, matchOne, scorePct } from '@/lib/ingredient-match'
+import { TIER, judgeRow, scorePct } from '@/lib/ingredient-match'
+import { rankIngredients } from '@/lib/skin-rank'
 import { loadFeedbackInsight } from '@/lib/feedback-insight'
 import { SKIN_TYPE, label } from '@/lib/labels'
 import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
@@ -149,8 +150,11 @@ export default async function IngredientPage({ params, searchParams }: { params:
   const fitPct = labIng ? scorePct(labIng) : 0
   const fitScores = labIng ? skinScores([{ ing: labIng, pct: fitPct }], lab, 'leave_on', null) : []
   const myProfile = ((profRes?.data ?? []) as SkinProfile[])[0] ?? null
-  const myFb = labIng && myProfile && isPremium ? await loadFeedbackInsight(supabase, myProfile.id, lab.ingredients, lab.traits) : null
-  const myFit = labIng && myProfile ? matchOne(lab, myProfile, labIng, myFb ? new Map(myFb.ingredients.map((x) => [x.id, x])) : undefined) : null
+  const [myFb, myRow] = labIng && myProfile ? await Promise.all([
+    isPremium ? loadFeedbackInsight(supabase, myProfile.id, lab.ingredients, lab.traits) : null,
+    rankIngredients(supabase, myProfile, { ids: [id] }).then((r) => r?.[0]),
+  ]) : [null, undefined]
+  const myFit = labIng && myProfile && myRow ? judgeRow(myRow, labIng, myProfile, myFb ? new Map(myFb.ingredients.map((x) => [x.id, x])) : undefined) : null
   const bestFor = [...fitScores].sort((a, b) => b.score - a.score).filter((x) => x.score >= 65).map((x) => label(SKIN_TYPE, x.skin_type).toLowerCase())
 
   const regionName = new Map(lists.regions.map((r) => [r.code, r.name_vi]))
@@ -294,7 +298,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
                     </span>
                   </div>
                   <ul className="ing-fit-why small">
-                    {myFit.concerns.length > 0 && <li><span aria-hidden="true">✓</span> đáp ứng: {myFit.concerns.join(', ')}</li>}
+                    <li><span aria-hidden="true">{myFit.flagged ? '⚑' : '✓'}</span> {myFit.reason}</li>
                     {myFit.pros.map((x) => <li key={`p${x}`}><span aria-hidden="true">+</span> {x}</li>)}
                     {myFit.cons.map((x) => <li key={`c${x}`}><span aria-hidden="true">−</span> {x}</li>)}
                     {myFit.note && <li className="muted"><span aria-hidden="true">i</span> {myFit.note}</li>}
@@ -304,7 +308,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
                     {' · '}<Link href={`/lab?f=${encodeURIComponent(`aqua:${Math.round((100 - fitPct) * 100) / 100},${id.replace(/^ing_/, '')}:${fitPct}`)}&pt=leave_on&hs=${myProfile.id}`}>Thử trong phòng pha chế</Link>
                   </p>
                 </div>
-              ) : (
+              ) : !myProfile && (
                 <p className="small">
                   {user
                     ? <><Link href="/my/skin">Tạo hồ sơ da</Link> để xem nguyên liệu này hợp với bạn đến đâu.</>

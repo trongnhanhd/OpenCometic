@@ -134,6 +134,27 @@ export const PREFERENCE_SHORT: Record<string, string> = {
   light_texture: 'Mỏng nhẹ',
   rich_texture: 'Đặc, giàu dưỡng',
 }
+/**
+ * Chất cần tránh trong hồ sơ da. `codes` khớp đặc tính với da hoặc chất gây dị ứng của nguyên liệu; `byName` là tìm thêm theo tên.
+ * Giữ khớp với hàm skin_avoid_terms trong cơ sở dữ liệu.
+ */
+export const AVOID: Record<string, { label: string; codes: string[]; byName?: boolean }> = {
+  fragrance: { label: 'Hương liệu', codes: ['fragrance', 'essential_oil'] },
+  essential_oil: { label: 'Tinh dầu', codes: ['essential_oil'] },
+  drying_alcohol: { label: 'Cồn khô', codes: ['drying_alcohol'] },
+  exfoliant_acid: { label: 'Axit AHA, BHA', codes: ['exfoliant_acid'] },
+  retinoid: { label: 'Retinoid', codes: ['retinoid'], byName: true },
+  lanolin: { label: 'Lanolin', codes: ['lanolin'], byName: true },
+  propolis: { label: 'Keo ong', codes: ['propolis'], byName: true },
+  tree_nut: { label: 'Dầu hạt cây', codes: ['tree_nut'] },
+  peanut: { label: 'Đậu phộng', codes: ['peanut'], byName: true },
+  soy: { label: 'Đậu nành', codes: ['soy'], byName: true },
+  milk: { label: 'Sữa', codes: ['milk'] },
+  gluten: { label: 'Gluten', codes: ['gluten', 'wheat'] },
+}
+/** Ưu tiên cũ của hồ sơ nói cùng một điều với chất cần tránh */
+export const PREFERENCE_AVOID: Record<string, string> = { fragrance_free: 'fragrance', essential_oil_free: 'essential_oil', no_nut_oils: 'tree_nut' }
+
 export const formatVnd = (n: number | null | undefined) => (n == null ? '' : n.toLocaleString('vi-VN') + ' đ')
 
 /** Số ngày đã trôi qua từ một mốc thời gian */

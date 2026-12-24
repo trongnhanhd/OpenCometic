@@ -11,8 +11,9 @@ import { loadApproved } from '@/lib/approved-ingredients'
 import { buildSkeleton } from '@/lib/skin-research'
 import type { Catalog } from '@/lib/skin-optimize'
 import type { CheckIn, RoutineItem } from '@/lib/routine'
-import { AGE_GROUP, CLIMATE_ZONE, CONCERN, PREFERENCE, SENSITIVITY, SKIN_TYPE, SUN_EXPOSURE, label } from '@/lib/labels'
+import { AGE_GROUP, AVOID, CLIMATE_ZONE, CONCERN, PREFERENCE, PREFERENCE_AVOID, SENSITIVITY, SKIN_TYPE, SUN_EXPOSURE, label } from '@/lib/labels'
 import { verdictClass } from '@/lib/skin'
+import { avoidCodes } from '@/lib/skin-rank'
 import { createSkinProfile, deleteSkinProfile, setDefaultSkinProfile, updateSkinProfile } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -151,7 +152,8 @@ export default async function SkinProfiles() {
             />
           </div>
           <dl className="kv skin-kv">
-            <dt>Ưu tiên</dt><dd>{p.preferences.length ? p.preferences.map((c) => label(PREFERENCE, c)).join(', ') : 'Không'}</dd>
+            <dt>Chất cần tránh</dt><dd>{avoidCodes(p).map((c) => AVOID[c]?.label ?? c).join(', ') || 'Không'}</dd>
+            <dt>Ưu tiên</dt><dd>{p.preferences.filter((c) => !PREFERENCE_AVOID[c]).map((c) => label(PREFERENCE, c)).join(', ') || 'Không'}</dd>
             {p.age_group && <><dt>Độ tuổi</dt><dd>{label(AGE_GROUP, p.age_group)}</dd></>}
             {p.climate_zone && <><dt>Khí hậu</dt><dd>{label(CLIMATE_ZONE, p.climate_zone)}</dd></>}
             {p.sun_exposure && <><dt>Nắng</dt><dd>{label(SUN_EXPOSURE, p.sun_exposure)}</dd></>}

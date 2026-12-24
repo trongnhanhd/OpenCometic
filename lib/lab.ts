@@ -6,7 +6,7 @@
  */
 import type { HlbInfo } from './hlb'
 import { isWaterBase } from './ingredients'
-import { CONCERN, label } from './labels'
+import { AVOID, CONCERN, label } from './labels'
 import { ACTIVES, CONCERN_ACTIVES, CONFLICTS, judgeActive, type Active, type ProfileInput } from './skin-research'
 
 export const SKIN_TYPES = ['dry', 'oily', 'combination', 'normal', 'sensitive'] as const
@@ -135,6 +135,12 @@ export type ProfileFit = {
 }
 
 /** Điểm hợp hồ sơ, như profile_recipe_fit */
+const hasAvoid = (i: LabIngredient, code: string) => {
+  const a = AVOID[code]
+  return a.codes.some((c) => i.allergens.includes(c) || traitsOf(i).includes(c))
+    || (!!a.byName && `${i.name_vi} ${i.name_en ?? ''} ${i.inci}`.toLowerCase().includes(code))
+}
+
 export function profileFit(items: Merged[], scores: SkinResult[], data: LabData, p: ProfileInput): ProfileFit | null {
   const main = scores.find((s) => s.skin_type === p.skin_type)
   const sens = scores.find((s) => s.skin_type === 'sensitive')
@@ -159,6 +165,10 @@ export function profileFit(items: Merged[], scores: SkinResult[], data: LabData,
     conflicts.push('Có dầu từ hạt cây, trái với ưu tiên không dầu hạt')
   if (p.pregnant_or_nursing && traits.has('retinoid')) conflicts.push('Có retinoid, không nên dùng khi đang mang thai hoặc cho con bú')
   if (hits.length) conflicts.push(`Có thành phần trùng với dị ứng bạn đã ghi: ${hits.join(', ')}`)
+  // Chất cần tránh đã chọn; ba ưu tiên ở trên đã có câu riêng
+  const covered = new Set(p.preferences.flatMap((x) => (x === 'fragrance_free' || x === 'essential_oil_free' ? ['fragrance', 'essential_oil'] : x === 'no_nut_oils' ? ['tree_nut'] : [])))
+  const avoided = (p.avoid_ingredients ?? []).filter((c) => AVOID[c] && !covered.has(c) && items.some((x) => hasAvoid(x.ing, c)))
+  if (avoided.length) conflicts.push(`Có chất bạn cần tránh: ${avoided.map((c) => AVOID[c].label.toLowerCase()).join(', ')}`)
 
   const blended = p.sensitivity === 'high' ? 0.6 * main.score + 0.4 * sens.score : p.sensitivity === 'medium' ? 0.8 * main.score + 0.2 * sens.score : main.score
   const blend = p.sensitivity === 'high' ? '60% điểm loại da + 40% điểm da nhạy cảm' : p.sensitivity === 'medium' ? '80% điểm loại da + 20% điểm da nhạy cảm' : 'điểm loại da'

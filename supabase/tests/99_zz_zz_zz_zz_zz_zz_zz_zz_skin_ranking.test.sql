@@ -57,6 +57,16 @@ select tests.throws($$select * from public.rank_ingredients_for_skin('oily', '{u
 select tests.throws($$select * from public.rank_ingredients_for_skin('oily', null, null, 'xyz')$$, 'Không có nhóm chức năng', 'nhóm sai');
 select tests.throws($$select * from public.rank_ingredients_for_skin()$$, 'Hãy chọn loại da', 'khách chưa có hồ sơ');
 
+-- Độ nhạy cảm, chấm riêng vài chất, xem chất nên tránh
+select tests.eq((select match_score from public.rank_ingredients_for_skin('oily', null, null, null, 5, 0, null, '{ing_niacinamide}')), (select score from pg_temp.r('ing_niacinamide', 'oily')), 'chấm riêng một chất cho cùng điểm');
+select tests.eq((select array_agg(match_score order by o) from unnest(array['low', 'medium', 'high']) with ordinality s(s, o)
+  cross join lateral public.rank_ingredients_for_skin('normal', null, null, null, 1, 0, s.s, '{ing_retinol}') g)
+  = (select array_agg(match_score order by match_score desc) from unnest(array['low', 'medium', 'high']) s
+  cross join lateral public.rank_ingredients_for_skin('normal', null, null, null, 1, 0, s, '{ing_retinol}') g), true, 'da càng nhạy, retinol càng thấp điểm');
+select tests.eq((select bool_and(match_score <= 10) from public.rank_ingredients_for_skin('oily', '{acne}', '{hương liệu}', null, 20, 0, null, null, true)), true, 'xem từ dưới lên ra chất nên tránh');
+select tests.eq((select is_flagged from public.rank_ingredients_for_skin('oily', null, '{tinh dầu, "không có chất này"}', null, 1, 0, null, '{ing_lavender_oil}')), true, 'có chất tự ghi vẫn khớp theo mã');
+select tests.throws($$select * from public.rank_ingredients_for_skin('oily', p_sensitivity => 'rất nhạy')$$, 'Độ nhạy cảm phải là', 'độ nhạy sai');
+
 -- Hồ sơ da và RLS ----------------------------------------------------------
 insert into auth.users (id, email, raw_user_meta_data) values
   (:'an', 'sk1@test', '{"display_name":"An"}'), (:'binh', 'sk2@test', '{"display_name":"Bình"}'), (:'pro', 'sk3@test', '{"display_name":"Pro"}');
@@ -71,6 +81,11 @@ select tests.eq((select count(*)::int from public.skin_profiles where is_default
 select tests.eq((select bool_or(is_flagged) from public.rank_ingredients_for_skin(null, null, null, 'fragrance', 500)), true, 'tự lấy hồ sơ của người đăng nhập');
 select tests.eq((select count(*)::int from (select ingredient_id, match_score from public.rank_ingredients_for_skin(null, null, null, null, 500)
   except select ingredient_id, match_score from public.rank_ingredients_for_skin('oily', '{acne}', '{tinh dầu}', null, 500)) x), 0, 'hồ sơ cho cùng kết quả với tham số');
+select public.save_user_skin_profile('oily', null, '{glycerin}');
+select tests.eq((select bool_and(f.score <= 40 and 'Có chất bạn cần tránh: glycerin' = any(f.conflicts)) from public.recipes r
+  cross join lateral public.profile_recipe_fit(r.id, (select id from public.user_skin_profiles)) f
+  where r.status = 'published' and exists (select 1 from public.recipe_items ri where ri.recipe_id = r.id and ri.ingredient_id = 'ing_glycerin')), true, 'trang công thức cũng báo chất cần tránh');
+select public.save_user_skin_profile('oily', null, '{tinh dầu}');
 select pg_temp.act(:'binh');
 select tests.eq((select count(*)::int from public.user_skin_profiles), 0, 'không thấy hồ sơ của người khác');
 update public.skin_profiles set skin_type = 'dry';
