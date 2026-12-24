@@ -166,6 +166,10 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
         </div>
       )}
 
+      {!anyShop && !shopKit && kits.length === 0 && (
+        <p className="notice small">Công thức này chưa có giá và bộ kit. Bạn vẫn xem được lượng cần mua của từng nguyên liệu và nơi tìm mua ở dưới.</p>
+      )}
+
       <div className="layout-side">
         <section>
           <div className="section-head"><h2>Danh sách mua</h2>{user && pantry.size > 0 && <span className="count-pill">{rows.filter((x) => x.have).length} đủ trong tủ</span>}</div>
