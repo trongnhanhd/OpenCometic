@@ -1,3 +1,4 @@
+import { COMEDO_SOURCES } from '@/lib/ingredient-article-refs'
 import { KIND_VI } from '@/lib/hlb'
 import Term from '@/components/Term'
 import { IngredientField } from '@/components/IngredientPick'
@@ -159,6 +160,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
 
   const regionName = new Map(lists.regions.map((r) => [r.code, r.name_vi]))
   const { limits, traits, usedIn, warnings, sources } = core
+  const measured = COMEDO_SOURCES.some(([name]) => traits?.comedogenic_note?.includes(name))
   const traitName = new Map(lists.traits.map((t) => [t.code, t.name_vi]))
   const guide = (guideData ?? null) as Guide | null
   const ranges = (rangeData ?? []) as Range[]
@@ -423,8 +425,9 @@ export default async function IngredientPage({ params, searchParams }: { params:
               <dt>Thuần chay</dt><dd>{ing.is_vegan ? 'Có' : 'Không'}</dd>
               {ing.is_blend && <><dt>Hỗn hợp gồm</dt><dd>{ing.inci_components.join(', ')}</dd></>}
               {traits && traits.traits.length > 0 && <><dt>Đặc tính với da</dt><dd>{traits.traits.map((t) => traitName.get(t) ?? t).join(', ')}</dd></>}
-              {traits?.comedogenic != null && <><dt>Chỉ số gây bít tắc</dt><dd>{traits.comedogenic}/5</dd></>}
+              {traits?.comedogenic != null && <><dt>Chỉ số gây bít tắc</dt><dd>{traits.comedogenic}/5{traits.comedogenic_note && <span className="small muted">. {traits.comedogenic_note}</span>}</dd></>}
             </dl>
+            {traits?.comedogenic != null && <p className="tiny muted">Chỉ số bít tắc đo trên tai thỏ, nhạy hơn da người, và thay đổi theo nồng độ. Chỉ nên dùng để tham khảo.{measured && <> Nguồn: {COMEDO_SOURCES.filter(([name]) => traits.comedogenic_note?.includes(name)).map(([name, href], n) => <span key={href}>{n > 0 && ', '}<a href={href} target="_blank" rel="noopener noreferrer">{name}</a></span>)}.</>}</p>}
             {id !== 'ing_aqua' && (inTray || (!banned && tray.length < TRAY_MAX)) && (
               <Link className="btn pill block mb-xs" href={trayHref} rel="nofollow">
                 <Icon name="science" /> {inTray ? 'Bỏ khỏi khay công thức' : tray.length ? `Thêm vào khay (đang có ${tray.length})` : 'Lên công thức với nguyên liệu này'}

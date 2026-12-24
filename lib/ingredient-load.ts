@@ -26,7 +26,7 @@ export type IngredientLimit = {
 export type IngredientCore = {
   ing: LibraryIngredient
   limits: IngredientLimit[]
-  traits: { traits: string[]; comedogenic: number | null } | null
+  traits: { traits: string[]; comedogenic: number | null; comedogenic_note: string | null } | null
   usedIn: { slug: string; title_vi: string; visibility: string }[]
   warnings: Warning[]
   sources: { id: string; title: string; url: string | null }[]
@@ -44,7 +44,7 @@ type CoreRow = LibraryIngredient & {
 async function readCore(db: SupabaseClient, id: string): Promise<IngredientCore | null> {
   const [row, traits, warn] = await Promise.all([
     db.from('ingredients').select(CORE_SELECT).eq('id', id).limit(200, { referencedTable: 'recipe_items' }).maybeSingle(),
-    db.from('ingredient_skin_traits').select('traits, comedogenic').eq('ingredient_id', id).maybeSingle(),
+    db.from('ingredient_skin_traits').select('traits, comedogenic, comedogenic_note').eq('ingredient_id', id).maybeSingle(),
     db.from('safety_warnings').select('id, scope, target_id, severity, category, text_vi, status, created_by, created_by_name, created_at, review_note').eq('scope', 'ingredient').eq('target_id', id),
   ])
   // Lỗi thì báo, không lưu đệm trang thiếu cảnh báo hay giới hạn

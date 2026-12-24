@@ -13,6 +13,10 @@ create function pg_temp.act(p_user text) returns void language sql as $$
 
 -- Dữ liệu suy ra -----------------------------------------------------------
 select tests.eq((select comedogenic_rating::int from public.ingredients where id = 'ing_coconut'), 4, 'dầu dừa bít tắc 4/5');
+select tests.eq((select comedogenic_rating::int from public.ingredients where inci_name = 'Glycerin'), 0, 'glycerin: đo được 0/5');
+select tests.eq((select comedogenic_rating::int from public.ingredients where inci_name = 'Oleyl Alcohol'), 4, 'oleyl alcohol: sửa theo hai phép đo');
+select tests.ok((select count(*) >= 190 from public.ingredient_skin_traits where comedogenic is not null), 'gần 200 nguyên liệu có chỉ số bít tắc');
+select tests.eq((select count(*)::int from public.ingredient_skin_traits where comedogenic is not null and comedogenic_note is null), 0, 'số nào cũng ghi nguồn');
 select tests.eq((select comedogenic_rating is null from public.ingredients where id = 'ing_niacinamide'), true, 'chưa có số liệu thì để trống, không ghi 0');
 select tests.eq((select irritation_risk::int from public.ingredients where id = 'ing_glycerin'), 0, 'glycerin không kích ứng');
 select tests.eq((select irritation_risk is null and skin_type_scores is null from public.ingredients where id = 'ing_xanthan'), true, 'chưa ghi nhận đặc tính nào thì để trống');
