@@ -126,6 +126,44 @@ select pg_temp.act('d1');
 select public.answer_shop_payment('00000000-0000-0000-0000-0000000fccb1', true);
 select tests.eq((select received_vnd from public.affiliate_shops())::int, 16000, 'đã nhận');
 
+-- Tự xác nhận sau 14 ngày (20270112000000_commission_auto_confirm.sql)
+savepoint auto_confirm;
+reset role;
+create function pg_temp.paid(p_days int, p_denied boolean default false) returns void language sql security definer as $$
+  update public.shop_commissions set status = 'paid', paid_at = now() - make_interval(days => p_days), denied_at = case when p_denied then now() - interval '90 days' end $$;
+create function pg_temp.book() returns text language sql as $$ select sent_vnd || '|' || received_vnd || '|' || due_vnd from public.affiliate_shops() $$;
+create function pg_temp.remind() returns text language sql as $$
+  select public.unread_notifications();
+  select coalesce(string_agg(title, ',' order by id), '') from public.notifications where kind = 'reminder' and title like '%hoa hồng%' $$;
+delete from public.notifications where kind = 'reminder';
+select pg_temp.paid(13);
+set local role authenticated;
+select tests.eq(pg_temp.book(), '16000|0|0', 'chưa đủ 14 ngày thì còn chờ');
+select tests.eq(pg_temp.remind(), 'Khoản hoa hồng sắp tự xác nhận', 'nhắc trước khi tự xác nhận');
+select pg_temp.paid(14);
+select tests.eq(pg_temp.book(), '0|16000|0', 'đủ 14 ngày thì tính là đã nhận');
+select tests.eq(pg_temp.remind(), 'Khoản hoa hồng sắp tự xác nhận,Khoản hoa hồng đã tự xác nhận', 'báo khi đã tự xác nhận');
+select tests.throws($$select public.answer_shop_payment('00000000-0000-0000-0000-0000000fccb1', false)$$, 'Không có khoản', 'khoản đã tự xác nhận phải chỉ rõ lần chuyển');
+select tests.throws($$select public.answer_shop_payment('00000000-0000-0000-0000-0000000fccb1', false, now())$$, 'Không có khoản', 'sai lần chuyển');
+select pg_temp.act('c2');
+select tests.throws($$select public.answer_shop_payment('00000000-0000-0000-0000-0000000fccb1', false, now() - interval '14 days')$$, 'Không có khoản', 'người khác không trả lời thay');
+select pg_temp.act('d1');
+select public.answer_shop_payment('00000000-0000-0000-0000-0000000fccb1', false, now() - interval '14 days');
+select tests.eq(pg_temp.book(), '0|0|16000', 'vẫn báo chưa nhận được sau khi tự xác nhận');
+select pg_temp.act('b1');
+select public.pay_shop_commissions('00000000-0000-0000-0000-0000000fccd1', 16000, 'FT003');
+select tests.ok((select denied_at is not null and status = 'paid' from public.shop_commissions), 'báo chuyển lại vẫn nhớ lần bị báo thiếu');
+select tests.throws($$update public.shop_commissions set denied_at = null$$, 'permission denied', 'cửa hàng không xoá được dấu báo thiếu');
+select pg_temp.act('d1');
+select pg_temp.paid(60, true);
+select tests.eq(pg_temp.book(), '16000|0|0', 'từng bị báo thiếu thì không tự xác nhận');
+select public.answer_shop_payment('00000000-0000-0000-0000-0000000fccb1', true, now() - interval '60 days');
+select tests.eq(pg_temp.book(), '0|16000|0', 'người tiếp thị tự xác nhận khoản đó');
+select pg_temp.paid(44);
+select tests.throws($$select public.answer_shop_payment('00000000-0000-0000-0000-0000000fccb1', false, now() - interval '44 days')$$, 'quá hạn báo', 'quá 44 ngày thì khép sổ');
+rollback to savepoint auto_confirm;
+select pg_temp.act('d1');
+
 -- Quy trình sau khi gửi hàng (20270109000000_shop_fixes.sql)
 select pg_temp.act('b1');
 insert into public.shop_promos (channel, title_vi, code, percent, per_member, kit_id) values ('kits', 'Riêng bộ này', 'RIENGKIT', 50, 1, :k1);
