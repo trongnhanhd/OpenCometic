@@ -19,7 +19,9 @@ const SKELETON_WAIT = 150
  * Tìm và lọc thư viện công thức. Mỗi thay đổi sửa địa chỉ trang, máy chủ trả lại danh sách (children);
  * lượt mới thay lượt cũ còn đang chờ nên kết quả về trễ không đè lên kết quả mới.
  */
-export default function LibraryBrowser({ filters, tags, children }: { filters: LibraryFilters; tags: TagOption[]; children: ReactNode }) {
+export default function LibraryBrowser({ filters, tags, hasSkin, children }: {
+  filters: LibraryFilters; tags: TagOption[]; /** Đã biết làn da của người xem: cho xếp theo hợp da */ hasSkin: boolean; children: ReactNode
+}) {
   const router = useRouter()
   const [pending, start] = useTransition()
   // Lựa chọn hiện ngay trên màn hình, không đợi máy chủ
@@ -74,7 +76,7 @@ export default function LibraryBrowser({ filters, tags, children }: { filters: L
     ...(f.difficulty ? [{ key: 'difficulty', text: `Độ khó: ${label(DIFFICULTY, f.difficulty)}`, without: { difficulty: '' } }] : []),
     ...f.kv.map((c) => ({ key: `kv-${c}`, text: regionName(c), without: { kv: f.kv.filter((x) => x !== c) } })),
     ...f.tag.map((t) => ({ key: `tag-${t}`, text: tagName(t), without: { tag: f.tag.filter((x) => x !== t) } })),
-    ...(f.sort ? [{ key: 'sort', text: 'Xếp theo điểm ★', without: { sort: '' as const } }] : []),
+    ...(f.sort ? [{ key: 'sort', text: f.sort === 'da' ? 'Hợp da của bạn trước' : 'Xếp theo điểm ★', without: { sort: '' as const } }] : []),
   ]
 
   const waiting = useLate(pending, SKELETON_WAIT)
@@ -95,7 +97,7 @@ export default function LibraryBrowser({ filters, tags, children }: { filters: L
         {pick('category', 'Nhóm sản phẩm', CATEGORY, 'Nhóm sản phẩm')}
         {pick('da', 'Loại da', SKIN_TYPE, 'Loại da')}
         {pick('difficulty', 'Độ khó', DIFFICULTY, 'Độ khó')}
-        <Advanced value={f} tags={tags} onApply={apply} />
+        <Advanced value={f} tags={tags} hasSkin={hasSkin} onApply={apply} />
       </form>
 
       {chips.length > 0 && (
@@ -132,7 +134,7 @@ function useLate(on: boolean, ms: number) {
 }
 
 /** Nút và ngăn "Bộ lọc nâng cao": khu vực pháp lý, tính chất, cách sắp xếp. Chọn xong bấm Áp dụng mới lọc một lần. */
-function Advanced({ value, tags, onApply }: { value: LibraryFilters; tags: TagOption[]; onApply: (over: Partial<LibraryFilters>) => void }) {
+function Advanced({ value, tags, hasSkin, onApply }: { value: LibraryFilters; tags: TagOption[]; hasSkin: boolean; onApply: (over: Partial<LibraryFilters>) => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [pick, setPick] = useState(value)
   const count = advancedCount(value)
@@ -175,7 +177,7 @@ function Advanced({ value, tags, onApply }: { value: LibraryFilters; tags: TagOp
             <fieldset>
               <legend>Sắp xếp</legend>
               <div className="check-chips roomy">
-                {([['', value.da ? 'Độ hợp da' : 'Tên'], ['diem', 'Điểm ★ cao trước']] as const).map(([k, v]) => (
+                {([['', value.da ? 'Độ hợp da' : 'Tên'], ...(hasSkin ? [['da', 'Hợp da của tôi trước']] as const : []), ['diem', 'Điểm ★ cao trước']] as const).map(([k, v]) => (
                   <label key={k} className="check-chip">
                     <input type="radio" name="lib-sort" checked={pick.sort === k} onChange={() => setPick((p) => ({ ...p, sort: k }))} />
                     <span>{v}</span>

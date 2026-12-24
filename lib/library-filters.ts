@@ -17,8 +17,8 @@ export type LibraryFilters = {
   kv: string[]
   /** Tính chất: công thức phải có đủ mọi tag đã chọn */
   tag: string[]
-  /** '' xếp theo tên (hoặc độ hợp da), 'diem' xếp theo điểm ★ */
-  sort: '' | 'diem'
+  /** '' xếp theo tên (hoặc độ hợp với loại da đang lọc), 'diem' theo điểm ★, 'da' theo làn da của người xem */
+  sort: '' | 'diem' | 'da'
 }
 
 export type RawParams = Record<string, string | string[] | undefined>
@@ -42,7 +42,7 @@ export function parseFilters(p: RawParams): LibraryFilters {
     difficulty: known(p.difficulty, DIFFICULTY),
     kv: list(p.kv).filter((x) => REGION_CODES.includes(x)),
     tag: list(p.tag).filter((x) => /^[a-z0-9_-]{1,40}$/.test(x)).slice(0, MAX_TAGS),
-    sort: p.sort === 'diem' ? 'diem' : '',
+    sort: p.sort === 'diem' || p.sort === 'da' ? p.sort : '',
   }
 }
 

@@ -28,7 +28,7 @@ select tests.eq(pg_temp.ids(public.search_recipes(p_search => 'DƯỠNG', p_limi
 select tests.eq(pg_temp.total(public.search_recipes(p_search => ' %_ ')), (select count(*)::int from public.recipe_facets), 'chỉ có ký tự đặc biệt thì như không tìm');
 select tests.eq(public.search_patterns('Lô hội 50%'), '{"%lo hoi 50%","%nha dam 50%"}'::text[], 'thêm tên gọi khác, bỏ ký tự đặc biệt');
 select tests.eq((select array_agg(distinct k order by k) from jsonb_array_elements(public.search_recipes() -> 'items') i, jsonb_object_keys(i) k),
-  '{allergen_flags,category,description_vi,difficulty,id,is_pro,make_count,product_type,rating_avg,rating_count,skin_score,skin_types,skin_verdict,slug,tags,target_regions,title_en,title_vi}'::text[], 'chỉ trả các trường của thẻ');
+  '{allergen_flags,category,description_vi,difficulty,id,is_pro,make_count,product_type,rating_avg,rating_count,skin_match_score,skin_score,skin_types,skin_verdict,skin_warning,slug,tags,target_regions,title_en,title_vi}'::text[], 'chỉ trả các trường của thẻ');
 
 -- Hợp loại da: từ 50 điểm, xếp điểm cao trước, trùng với recipes_for_skin
 select tests.eq(pg_temp.ids(public.search_recipes(p_skin_type => s, p_limit => 500)),

@@ -26,6 +26,9 @@ async function trim(cache) {
 
 self.addEventListener('fetch', (e) => {
   const req = e.request
+  // Đăng xuất: bỏ các trang đã lưu vì có tên và điểm hợp da của người vừa dùng máy
+  if (new URL(req.url).pathname === '/auth/signout')
+    e.waitUntil(caches.delete(PAGES).then(() => caches.open(PAGES)).then((c) => c.add(OFFLINE)))
   if (req.method !== 'GET') return
   const url = new URL(req.url)
   if (url.origin !== self.location.origin) return

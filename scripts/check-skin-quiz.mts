@@ -4,7 +4,7 @@
  */
 import { addToLab, inLab, labHref, removeFromLab } from '../lib/lab-add.ts'
 import { ACTIVES, CONFLICTS, skinConflicts, type ProfileInput } from '../lib/skin-research.ts'
-import { MAX_GOALS, cleanQuiz, goalsOf, mergeQuiz, quizQuery } from '../lib/skin-quiz.ts'
+import { MAX_GOALS, cleanQuiz, goalsOf, mergeQuiz, quizFromCookie, quizProfile, quizQuery } from '../lib/skin-quiz.ts'
 
 let failed = 0
 const ok = (cond: boolean, msg: string) => {
@@ -20,6 +20,10 @@ ok(all.c.length === MAX_GOALS && all.c[0] === 'acne', 'giữ tối đa 3 mục t
 ok(same(all.av, ['fragrance']) && same(all.pref, ['vegan']) && all.avt === 'mè' && !('cz' in all), 'bỏ mã lạ và ô trống')
 const back = new URLSearchParams(quizQuery(all))
 ok(same(cleanQuiz({ st: back.get('st'), c: back.getAll('c'), av: back.getAll('av'), pref: back.getAll('pref'), avt: back.get('avt') }), all), 'URL giữ nguyên lựa chọn')
+
+ok(same(quizFromCookie(encodeURIComponent(JSON.stringify(all))), all) && same(quizFromCookie(JSON.stringify(all)), all), 'cookie giữ nguyên lựa chọn')
+ok(quizFromCookie(undefined) === null && quizFromCookie('%E0%') === null && quizFromCookie('{"st":"x"}') === null, 'cookie hỏng: bỏ qua')
+ok(quizProfile(all).skin_type === 'oily' && quizProfile(all).allergies === 'mè' && quizProfile(all).sensitivity === 'low', 'thành hồ sơ để chấm điểm')
 
 console.log('Ghi vào hồ sơ')
 const old = { skin_type: 'dry', concerns: ['blackheads', 'pores', 'aging'], avoid_ingredients: ['tree_nut', 'fragrance', 'essential_oil'], preferences: ['light_texture', 'fragrance_free'] }

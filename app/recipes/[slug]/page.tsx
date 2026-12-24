@@ -34,7 +34,9 @@ import EquipIcon from '@/components/make/EquipIcon'
 import { ProcessMap, TempChart } from '@/components/make/Process'
 import { buildFlow, tempProfile } from '@/lib/process'
 import { checkProcess } from '@/lib/process-check'
-import type { SkinScore } from '@/lib/skin'
+import type { SkinMatch, SkinScore } from '@/lib/skin'
+import { loadMySkin, skinMatches } from '@/lib/my-skin'
+import SkinMatchBadge from '@/components/skin/SkinMatchBadge'
 import { REGIONS, REGION_CODES, regionName, regionVerdict, type LegalGate, type LegalRegion, type LegalRow } from '@/lib/legal'
 import { duplicateReason, type Duplicate } from '@/lib/duplicates'
 import Flash from '@/components/Flash'
@@ -92,7 +94,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
     const preview = await loadRecipePreview(supabase, slug)
     if (!preview || preview.status !== 'published') redirect(`/login?next=${encodeURIComponent(`/recipes/${slug}`)}`)
     const buyKit = preview.visibility === 'public' && market.kit_shop && (await supabase.rpc('kit_sellable', { p_recipe_id: preview.id })).data === true
-    return <RecipePreview r={preview} buyKit={buyKit} />
+    const match = (await skinMatches(supabase, [preview.id], await loadMySkin())).get(preview.id)
+    return <RecipePreview r={preview} buyKit={buyKit} match={match} />
   }
   const r = await loadRecipe(supabase, slug)
   if (!r) notFound()
@@ -149,6 +152,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const isPremiumRecipe = r.visibility === 'premium'
   /** Công thức Pro mà người xem chưa có gói: chỉ hiện phần giới thiệu */
   const locked = isPremiumRecipe && !isPremium && !isAuthor
+  const scorable = published && (r.visibility === 'public' || r.visibility === 'premium')
+  const skinMatch = scorable ? loadMySkin().then((skin) => skinMatches(supabase, [r.id], skin)) : Promise.resolve(new Map<string, SkinMatch>())
   const [{ data: checks }, { data: premiumChecks }, { data: skinData }, { data: fbSummary }, { data: myProfiles }, { data: notesData }] = await Promise.all([
     showChecks ? supabase.rpc('validate_recipe', { p_recipe_id: r.id }) : Promise.resolve({ data: [] }),
     isPremiumRecipe && (isAuthor || isStaff) && !published && !archived
@@ -1205,6 +1210,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           {!!stats?.rating_count && <> · <a href="#danh-gia">★ {Number(stats.avg_stars).toFixed(1)} ({stats.rating_count} đánh giá)</a></>}
           {!!stats?.make_count && <> · {stats.make_count} lượt làm thử</>}
         </p>
+        {scorable && <SkinMatchBadge match={(await skinMatch).get(r.id)} category={r.category} />}
         {r.origin && (
           <div className="muted small">
             {r.is_new_version ? `Phiên bản ${r.version}, thay cho ` : 'Bản phái sinh của '}

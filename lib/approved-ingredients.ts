@@ -13,12 +13,15 @@ export type ApprovedIngredient = {
   phase_hint: string | null
   typical_use_min: number | null
   typical_use_max: number | null
+  comedogenic_rating: number | null
+  comedogenic_basis: string | null
+  irritation_risk: number | null
 }
 
 async function readChunk(from: number, to: number): Promise<ApprovedIngredient[]> {
   const { data, error } = await createPublicClient()
     .from('ingredients')
-    .select('id, name_vi, name_en, inci_name, functions, allergens, is_vegan, phase_hint, typical_use_min, typical_use_max')
+    .select('id, name_vi, name_en, inci_name, functions, allergens, is_vegan, phase_hint, typical_use_min, typical_use_max, comedogenic_rating, comedogenic_basis, irritation_risk')
     .eq('status', 'approved')
     .order('name_vi')
     .order('id')
@@ -28,7 +31,7 @@ async function readChunk(from: number, to: number): Promise<ApprovedIngredient[]
 }
 
 // Lưu đệm theo từng khúc vì mỗi mục đệm tối đa 2 MB
-const cachedChunk = unstable_cache(readChunk, ['approved-ingredients'], { revalidate: 300, tags: ['ingredients'] })
+const cachedChunk = unstable_cache(readChunk, ['approved-ingredients-2'], { revalidate: 300, tags: ['ingredients'] })
 
 /**
  * Toàn bộ nguyên liệu đã duyệt, xếp theo tên (gồm cả chất bị cấm, typical_use_max = 0).

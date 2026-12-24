@@ -1,4 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { rankArgs } from '../skin-rank.ts'
+import type { ProfileInput } from '../skin-research'
 import type { RecipeQuery } from './recipe-query.ts'
 
 /** Đủ để vẽ một thẻ công thức; không có thành phần, tỷ lệ hay các bước */
@@ -20,6 +22,8 @@ export type RecipeCard = {
   makeCount: number
   /** Điểm hợp da 0–100, chỉ có khi lọc theo loại da */
   skinFit: { score: number; verdict: string } | null
+  /** Điểm và cảnh báo theo làn da của người xem, chỉ có khi truyền `skin` */
+  skinMatch?: { score: number | null; warning: string | null }
 }
 export type RecipePage = { items: RecipeCard[]; page: number; limit: number; total: number; totalPages: number }
 
@@ -30,6 +34,7 @@ type Row = {
   skin_types: string[]; target_regions: string[]; tags: string[]; allergen_flags: string[]
   is_pro: boolean; rating_avg: number | null; rating_count: number; make_count: number
   skin_score: number | null; skin_verdict: string | null
+  skin_match_score: number | null; skin_warning: string | null
 }
 
 export type RecipeSearch = {
@@ -43,7 +48,9 @@ export type RecipeSearch = {
   search?: string
   isPro?: boolean
   /** Bỏ trống: xếp theo độ hợp da khi có skinType, còn lại theo tên */
-  sort?: RecipeQuery['sort']
+  sort?: RecipeQuery['sort'] | 'skin_match'
+  /** Làn da của người xem: chấm từng thẻ, không lọc bớt */
+  skin?: ProfileInput
   limit: number
   offset?: number
 }
@@ -53,6 +60,7 @@ export type RecipeSearch = {
  * Điều kiện để trống thì không gửi, CSDL dùng giá trị mặc định.
  */
 export async function searchRecipes(db: SupabaseClient, f: RecipeSearch): Promise<{ items: RecipeCard[]; total: number }> {
+  const mine = f.skin && rankArgs(f.skin)
   const { data, error } = await db.rpc('search_recipes', {
     p_category: f.category || undefined,
     p_skin_type: f.skinType || undefined,
@@ -64,6 +72,7 @@ export async function searchRecipes(db: SupabaseClient, f: RecipeSearch): Promis
     p_is_pro: f.isPro,
     p_limit: f.limit,
     p_offset: f.offset ?? 0,
+    ...(mine && { p_user_skin_type: mine.p_skin_type, p_user_concerns: mine.p_concerns, p_user_avoid_tags: mine.p_avoid_tags, p_user_sensitivity: mine.p_sensitivity }),
   })
   if (error) throw error
   const { items, total_count } = data as { items: Row[]; total_count: number }
@@ -82,4 +91,5 @@ const toCard = (r: Row): RecipeCard => ({
   rating: { average: r.rating_avg, count: r.rating_count },
   makeCount: r.make_count,
   skinFit: r.skin_score === null ? null : { score: r.skin_score, verdict: r.skin_verdict ?? '' },
+  ...((r.skin_match_score ?? r.skin_warning ?? null) !== null && { skinMatch: { score: r.skin_match_score, warning: r.skin_warning } }),
 })

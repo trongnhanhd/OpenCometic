@@ -9,6 +9,7 @@ import LibraryBrowser from '@/components/recipes/LibraryBrowser'
 import LibraryResults, { LIBRARY_PAGE } from '@/components/recipes/LibraryResults'
 import PromoBanner from '@/components/PromoBanner'
 import JsonLd from '@/components/JsonLd'
+import { loadMySkin } from '@/lib/my-skin'
 import { SITE_URL } from '@/lib/supabase/env'
 
 export const dynamic = 'force-dynamic'
@@ -74,20 +75,20 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
 }
 
 async function Library({ sp }: { sp: Search }) {
-  const { supabase } = await getViewer()
+  const [{ supabase }, skin] = await Promise.all([getViewer(), loadMySkin()])
   const filters = parseFilters(sp)
   const size = Math.max(LIBRARY_PAGE, Math.floor(Number(sp.n)) || 0)
   // Đọc cùng lúc và gửi danh sách ngay trong trang: không để khung chờ, vì trình duyệt nào không chạy được JavaScript
   // sẽ kẹt mãi ở khung chờ còn danh sách thì nằm sau chân trang.
   const [{ data: tags }, results, rank] = await Promise.all([
     supabase.from('tags').select('id, label_vi').order('group').order('label_vi'),
-    LibraryResults({ filters, size }),
+    LibraryResults({ filters, size, mine: skin }),
     isFiltered(filters) ? null : RankStrip({ supabase }),
   ])
   return (
     <>
       {filtersHref(filters) === filtersHref(NO_FILTERS) && <JsonLd data={SITE_LD} />}
-      <LibraryBrowser filters={filters} tags={tags ?? []}>
+      <LibraryBrowser filters={filters} tags={tags ?? []} hasSkin={!!skin}>
         {results}
         {rank}
       </LibraryBrowser>
