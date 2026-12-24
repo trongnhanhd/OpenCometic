@@ -1,8 +1,9 @@
 'use server'
 
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, updateTag } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { setFlash } from '@/lib/flash'
+import { MIN_PRICE_PER_G, type ImportError, type ImportItem } from '@/lib/ingredient-import'
 import { getViewer } from '@/lib/supabase/server'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
@@ -28,9 +29,6 @@ export async function moveOrder(form: FormData) {
   return done(back, error ? 'err' : 'ok', error ? `${error.message}.` : DONE[status])
 }
 
-/** Dưới mức này gần như chắc chắn là gõ nhầm "1.500" (máy hiểu là 1,5) */
-const MIN_PRICE_PER_G = 10
-
 export type SaveResult = { ok: boolean; message: string }
 /** Lưu các dòng đã sửa. Ô để trống giá nghĩa là chưa bán. */
 export async function saveCatalog(form: FormData): Promise<SaveResult> {
@@ -55,6 +53,32 @@ export async function saveCatalog(form: FormData): Promise<SaveResult> {
   if (error) return fail(`Chưa lưu: ${error.message}.`)
   revalidatePath('/admin/bo-kit')
   return { ok: true, message: `Đã lưu ${items.length} món.` }
+}
+
+type Changed = { row: number; inci_name: string }
+export type ImportSummary = {
+  ok: true; dry_run: boolean; total: number; inserted: number; updated: number; unchanged: number
+  price_changed: number; stock_changed: number; links_changed: number; limits_changed: number
+  pending: Changed[]
+  limits_loosened: (Changed & { jurisdiction: string; product_type: string; from: number; to: number; basis: string })[]
+  price_jumps: (Changed & { from: number; to: number })[]
+  stock_seen: Record<string, number>
+}
+export type ImportResult = ImportSummary | { ok: false; errors: ImportError[] }
+
+/** Nhập cả tệp trong một giao dịch: có dòng sai thì không ghi dòng nào. dryRun: chỉ xem trước. */
+export async function importIngredients(items: ImportItem[], dryRun: boolean): Promise<ImportResult> {
+  const { supabase, isAdmin } = await getViewer()
+  const fail = (message: string): ImportResult => ({ ok: false, errors: [{ row: 0, inci_name: '', message }] })
+  if (!isAdmin) return fail('Chỉ quản trị viên dùng được trang này.')
+  const { data, error } = await supabase.rpc('bulk_upsert_ingredients', { p_items: items, p_dry_run: dryRun })
+  if (error) return fail(error.code === '57014' ? 'Tệp có quá nhiều nguyên liệu mới nên ghi không kịp. Chưa ghi gì cả, hãy chia thành các tệp nhỏ hơn.' : `Chưa ghi gì cả: ${error.message}.`)
+  const result = data as ImportResult
+  if (result.ok && !dryRun) {
+    updateTag('ingredients') // thư viện, giới hạn pháp lý và link mua đều lưu đệm theo nhãn này
+    revalidatePath('/admin/bo-kit')
+  }
+  return result
 }
 
 export async function saveSettings(form: FormData) {

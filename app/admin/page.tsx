@@ -7,6 +7,7 @@ import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import Icon, { type IconName } from '@/components/Icon'
 import { setExpert, setRole } from './actions'
+import Stats, { type AdminStats } from './Stats'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Kiểm duyệt' }
@@ -23,22 +24,27 @@ export default async function AdminPage() {
     )
   }
 
-  const { count: openReports } = await supabase.from('content_reports').select('id', { count: 'exact', head: true }).eq('status', 'open')
-  const { count: pendingProposals } = await supabase.from('ingredient_proposals').select('id', { count: 'exact', head: true }).eq('status', 'pending')
-  const { count: pendingSubs } = await supabase.from('ingredient_substitutes').select('id', { count: 'exact', head: true }).eq('status', 'pending')
-  const { count: openAppeals } = await supabase.from('appeals').select('id', { count: 'exact', head: true }).eq('status', 'open')
-  const [{ count: pendingSupplierRows }, { count: pendingClaims }] = await Promise.all([
-    supabase.from('suppliers').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
-    supabase.from('supplier_claims').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
-  ])
-  const pendingSuppliers = (pendingSupplierRows ?? 0) + (pendingClaims ?? 0)
-  const { count: pendingPosts } = await supabase.from('forum_posts').select('id', { count: 'exact', head: true }).eq('status', 'pending')
-  const { count: openWarnings } = await supabase.from('safety_warnings').select('id', { count: 'exact', head: true }).in('status', ['pending_review', 'needs_changes'])
-  const { count: openNominations } = await supabase.from('moderator_nominations').select('id', { count: 'exact', head: true }).eq('status', 'open')
-  const { count: pendingPhotos } = await supabase.from('recipe_photos').select('id', { count: 'exact', head: true }).eq('status', 'pending')
-  const { count: openDisputes } = await supabase.from('kit_disputes').select('id', { count: 'exact', head: true }).eq('status', 'open')
-  const pendingOf = () => supabase.from('recipes').select('id', { count: 'exact', head: true }).eq('status', 'pending_review')
-  const [{ count: pendingRecipes }, { count: takenDown }, { data: events }, { data: profiles }] = await Promise.all([
+  const count = (table: string) => supabase.from(table).select('id', { count: 'exact', head: true })
+  const pendingOf = () => count('recipes').eq('status', 'pending_review')
+  // Chạy cùng lúc: nối đuôi nhau thì trang chờ đủ chừng ấy lượt đi về máy chủ dữ liệu
+  const [
+    { count: openReports }, { count: pendingProposals }, { count: pendingSubs }, { count: openAppeals }, { count: pendingSupplierRows }, { count: pendingClaims },
+    { count: pendingPosts }, { count: openWarnings }, { count: openNominations }, { count: pendingPhotos }, { count: openDisputes },
+    { count: pendingRecipes }, { count: takenDown }, { data: events }, { data: profiles },
+    // Khu mua bán chưa có dữ liệu thì ẩn với mọi người; ở đây luôn có đường vào để tạo mục đầu tiên
+    market, { data: plans }, { count: pendingOrders }, { count: kitsToShip }, { data: stats },
+  ] = await Promise.all([
+    count('content_reports').eq('status', 'open'),
+    count('ingredient_proposals').eq('status', 'pending'),
+    count('ingredient_substitutes').eq('status', 'pending'),
+    count('appeals').eq('status', 'open'),
+    count('suppliers').eq('status', 'pending'),
+    count('supplier_claims').eq('status', 'pending'),
+    count('forum_posts').eq('status', 'pending'),
+    count('safety_warnings').in('status', ['pending_review', 'needs_changes']),
+    count('moderator_nominations').eq('status', 'open'),
+    count('recipe_photos').eq('status', 'pending'),
+    count('kit_disputes').eq('status', 'open'),
     pendingOf().is('published_at', null),
     pendingOf().not('published_at', 'is', null),
     supabase
@@ -47,17 +53,16 @@ export default async function AdminPage() {
       .order('created_at', { ascending: false })
       .limit(25),
     isAdmin ? supabase.from('profiles').select('id, display_name, role, created_at, expert_title').order('created_at') : Promise.resolve({ data: [] }),
-  ])
-  type E = { id: number; entity_type: string; entity_id: string; from_status: string | null; to_status: string; note: string | null; created_at: string; actor: { display_name: string } | null }
-
-  // Khu mua bán chưa có dữ liệu thì ẩn với mọi người; ở đây luôn có đường vào để tạo mục đầu tiên
-  const [market, { data: plans }, { count: pendingOrders }, { count: kitsToShip }] = await Promise.all([
     loadMarketOpen(),
     supabase.from('premium_plans').select('price_vnd').eq('active', true).order('price_vnd').limit(1),
-    supabase.from('premium_orders').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+    count('premium_orders').eq('status', 'pending'),
     // Đơn bộ kit cần gửi: đã trả tiền, hoặc trả khi nhận hàng
-    supabase.from('kit_orders').select('id', { count: 'exact', head: true }).or(TO_SHIP),
+    count('kit_orders').or(TO_SHIP),
+    isAdmin ? supabase.rpc('get_admin_dashboard_stats') : Promise.resolve({ data: null }),
   ])
+  const pendingSuppliers = (pendingSupplierRows ?? 0) + (pendingClaims ?? 0)
+  type E = { id: number; entity_type: string; entity_id: string; from_status: string | null; to_status: string; note: string | null; created_at: string; actor: { display_name: string } | null }
+
   const planHint = [
     plans?.[0] ? `Giá từ ${formatVnd(plans[0].price_vnd)}` : 'Chưa mở bán gói nào',
     pendingOrders ? `${pendingOrders} đơn chờ tiền` : null,
@@ -93,6 +98,7 @@ export default async function AdminPage() {
         </p>
       </header>
       <Flash />
+      {isAdmin && <Stats stats={stats as AdminStats | null} />}
       <nav className="tile-grid queue-grid" aria-label="Việc cần xử lý">
         {queues.filter((q) => !q.admin || isAdmin).map((q) => {
           const cls = `shortcut${q.count ? ' has-count' : ''}`
@@ -111,10 +117,12 @@ export default async function AdminPage() {
         <div className="section-head"><h2>Khu mua bán</h2></div>
         <p className="small muted">Khu chưa có dữ liệu được ẩn khỏi menu và các trang. Khi có mục đầu tiên, khu đó tự hiện lại sau khoảng 5 phút.</p>
         <nav className="tile-grid queue-grid" aria-label="Khu mua bán">
-          <Link className="shortcut" href="/admin/premium#gia">
-            <Icon name="workspace_premium" />
-            <span><strong>Quản trị gói</strong><span className="small muted">{planHint}</span></span>
-          </Link>
+          {isAdmin && (
+            <Link className="shortcut" href="/admin/premium#gia">
+              <Icon name="workspace_premium" />
+              <span><strong>Quản trị gói</strong><span className="small muted">{planHint}</span></span>
+            </Link>
+          )}
           {isAdmin && (
             <Link className="shortcut" href="/admin/bo-kit?muc=gia">
               <Icon name="inventory_2" />

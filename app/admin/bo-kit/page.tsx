@@ -9,6 +9,7 @@ import { formatVnd } from '@/lib/labels'
 import { loadProvinces } from '@/lib/sharing'
 import { getViewer } from '@/lib/supabase/server'
 import { moveOrder, saveSettings } from './actions'
+import ImportForm from './ImportForm'
 import PriceForm from './PriceForm'
 
 export const dynamic = 'force-dynamic'
@@ -21,6 +22,7 @@ const TABS = [
   { key: 'don', label: 'Đơn hàng', icon: 'local_shipping' },
   { key: 'gia', label: 'Giá nguyên liệu', icon: 'science' },
   { key: 'dung-cu', label: 'Giá dụng cụ', icon: 'handyman' },
+  { key: 'nhap-tep', label: 'Nhập từ tệp', icon: 'playlist_add' },
   { key: 'cai-dat', label: 'Phí gửi, giữ hàng', icon: 'payments' },
 ] as const
 const query = (o: Record<string, string | undefined>) => new URLSearchParams(Object.entries(o).filter((e): e is [string, string] => !!e[1])).toString()
@@ -195,7 +197,7 @@ export default async function AdminKits({ searchParams }: { searchParams: Promis
       <nav className="chips mb-l" aria-label="Mục">
         {TABS.map((t) => <Link key={t.key} className={`chip big${t.key === tab ? ' active' : ''}`} aria-current={t.key === tab ? 'page' : undefined} href={`/admin/bo-kit?muc=${t.key}`}><Icon name={t.icon} /> {t.label}</Link>)}
       </nav>
-      {tab === 'don' ? <Orders db={supabase} tab={ORDER_TABS.find((t) => t.key === sp.loc)?.key ?? 'can-gui'} /> : tab === 'cai-dat' ? <Settings db={supabase} /> : <Catalog db={supabase} sp={sp} tools={tab === 'dung-cu'} />}
+      {tab === 'don' ? <Orders db={supabase} tab={ORDER_TABS.find((t) => t.key === sp.loc)?.key ?? 'can-gui'} /> : tab === 'cai-dat' ? <Settings db={supabase} /> : tab === 'nhap-tep' ? <ImportForm /> : <Catalog db={supabase} sp={sp} tools={tab === 'dung-cu'} />}
     </>
   )
 }

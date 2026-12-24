@@ -783,6 +783,7 @@ form.editor .phase { border: 1px solid var(--line); border-radius: var(--radius-
 .price-bulk { display: grid; gap: 0.5rem; }
 .price-bulk textarea { width: 100%; font: inherit; }
 .file-btn { cursor: pointer; }
+.file-btn.disabled { opacity: 0.45; pointer-events: none; }
 .file-btn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .price-preview { max-height: 22rem; overflow: auto; }
 .price-preview .row-err td { color: var(--muted, #666); }
@@ -1090,6 +1091,15 @@ label.field select { font-weight: 400; background: var(--surface-lowest); }
 .queue-count { position: absolute; top: 0.6rem; right: 0.7rem; min-width: 24px; height: 24px; padding: 0 0.4rem; border-radius: 999px; background: var(--coral, #F25C3B); color: #fff; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
 .queue-grid .shortcut.has-count { border-color: color-mix(in srgb, var(--coral, #F25C3B) 45%, var(--line)); }
 .admin-section { margin-top: 1.5rem; }
+.admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-bottom: 0.75rem; }
+.admin-stats .stat-box { align-content: start; }
+.admin-stats .stat-box strong { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.admin-tops { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+.admin-tops > .card { margin: 0; }
+.admin-tops h3 { margin: 0 0 0.6rem; font-size: 1rem; }
+.admin-top { list-style: none; margin: 0 0 0.6rem; padding: 0; }
+.admin-top li { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.4rem 0; border-bottom: 1px solid var(--line); }
+.admin-top li > :last-child { text-align: right; }
 .admin-shell [id] { scroll-margin-top: 96px; }
 .admin-warning:target { box-shadow: inset 0 0 0 2px var(--accent); }
 .admin-shell tr:target > td { box-shadow: inset 0 2px 0 var(--accent), inset 0 -2px 0 var(--accent); }

@@ -91,7 +91,7 @@ select pg_temp.act('c2');
 select (public.create_premium_order('month_12', 'DUOCSILAN')).payment_code as p2 \gset
 select (public.create_premium_order('month_1', 'DUOCSILAN')).payment_code as p3 \gset
 select tests.eq((select price_vnd from public.premium_orders where payment_code = :'p2'), 441000, 'người mới được giảm 10%');
-select pg_temp.act('b1');
+select pg_temp.act('a1');
 select (public.update_premium_order((select id from public.premium_orders where payment_code = :'p2'), 'confirm_paid')).status;
 select (public.update_premium_order((select id from public.premium_orders where payment_code = :'p3'), 'confirm_paid')).status;
 select pg_temp.act('e1');
@@ -103,7 +103,11 @@ select pg_temp.act('c2');
 select tests.throws($$select public.create_premium_order('month_1', 'DUOCSILAN')$$, 'đầu tiên', 'đã mua rồi thì không dùng mã giới thiệu');
 select tests.eq((select count(*) from public.referral_commissions)::int, 0, 'người khác không thấy hoa hồng');
 
--- Điều hành viên không tự xác nhận đơn mang mã của mình
+-- Có hai quản trị viên thì không ai tự xác nhận đơn mang mã của mình
+reset role;
+select pg_temp.act('');
+update public.profiles set role = 'admin' where id = '00000000-0000-0000-0000-0000000feeb1';
+set local role authenticated;
 select pg_temp.act('b1');
 select code as mb from public.my_referral() \gset
 select pg_temp.act('c3');
@@ -114,6 +118,7 @@ select tests.throws(format('select public.update_premium_order(%L, ''confirm_pai
 -- Rút tiền
 reset role;
 select pg_temp.act('');
+update public.profiles set role = 'moderator' where id = '00000000-0000-0000-0000-0000000feeb1';
 update public.referral_commissions set available_at = now();
 update public.promo_settings set min_payout_vnd = 50000;
 set local role authenticated;

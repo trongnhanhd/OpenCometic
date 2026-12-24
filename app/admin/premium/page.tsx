@@ -32,9 +32,9 @@ function OrderAction({ id, action, text, secondary }: { id: string; action: stri
 }
 
 export default async function AdminPremium() {
-  const { supabase, user, isStaff, isAdmin } = await getViewer()
+  const { supabase, user, isAdmin } = await getViewer()
   if (!user) redirect('/login?next=/admin/premium')
-  if (!isStaff) return <p className="error">Trang này chỉ dành cho điều hành viên và quản trị viên.</p>
+  if (!isAdmin) return <p className="error">Trang này chỉ dành cho quản trị viên.</p>
 
   const [{ data: pending }, { data: recent }, { data: plans }, { data: members }, { data: txs }] = await Promise.all([
     supabase.from('premium_orders').select('*, member:profiles!premium_orders_member_id_fkey(display_name)')
@@ -70,7 +70,7 @@ export default async function AdminPremium() {
         </p>
       )}
 
-      {isAdmin && !emailReady && (
+      {!emailReady && (
         <div className="notice small">
           {emailKey ? (
             <form action={enableOrderEmails}>
@@ -145,21 +145,17 @@ export default async function AdminPremium() {
       )}
 
       <h2 id="gia">Gói và giá</h2>
-      {isAdmin ? (
-        <div className="tiers">
-          {planList.map((p) => (
-            <form key={p.id} action={savePlan} className="card plan-edit">
-              <input type="hidden" name="id" value={p.id} />
-              <label className="field"><span>Tên gói ({p.months} tháng)</span><input name="name_vi" defaultValue={p.name_vi} required /></label>
-              <label className="field"><span>Giá (đồng)</span><input name="price_vnd" type="number" min={1000} step={1000} defaultValue={p.price_vnd} required /></label>
-              <label className="check"><input type="checkbox" name="active" defaultChecked={p.active} /> Đang bán</label>
-              <button className="btn small" type="submit">Lưu</button>
-            </form>
-          ))}
-        </div>
-      ) : (
-        <ul>{planList.map((p) => <li key={p.id}>{p.name_vi}: {formatVnd(p.price_vnd)}{!p.active && ' (ngừng bán)'}</li>)}</ul>
-      )}
+      <div className="tiers">
+        {planList.map((p) => (
+          <form key={p.id} action={savePlan} className="card plan-edit">
+            <input type="hidden" name="id" value={p.id} />
+            <label className="field"><span>Tên gói ({p.months} tháng)</span><input name="name_vi" defaultValue={p.name_vi} required /></label>
+            <label className="field"><span>Giá (đồng)</span><input name="price_vnd" type="number" min={1000} step={1000} defaultValue={p.price_vnd} required /></label>
+            <label className="check"><input type="checkbox" name="active" defaultChecked={p.active} /> Đang bán</label>
+            <button className="btn small" type="submit">Lưu</button>
+          </form>
+        ))}
+      </div>
 
       <h2>Đơn đã xử lý gần đây</h2>
       {recentList.length === 0 ? <p className="muted">Chưa có.</p> : (

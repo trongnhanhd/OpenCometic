@@ -6,6 +6,10 @@ set client_min_messages = notice;
 
 begin;
 reset role;
+-- Cột kho và giá vốn không vai trò nào đọc thẳng được, nên kiểm thử xem qua hàm chạy quyền chủ
+create function pg_temp.hang() returns table (id text, stock_gram numeric, price_per_gram numeric, min_pack_gram numeric) language sql security definer as
+  $$ select id, stock_gram, price_per_gram, min_pack_gram from public.ingredients $$;
+create function pg_temp.do_dung() returns table (id text, stock_qty integer) language sql security definer as $$ select id, stock_qty from public.equipment $$;
 select set_config('request.jwt.claims', '', true);
 insert into auth.users (id, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-00000000f1a1', 'kit-admin@test', '{"display_name":"Quản trị kho"}'),
@@ -49,7 +53,7 @@ select tests.throws($$select public.generate_recipe_kit('rcp_kit_mo', 'NaN')$$, 
 select tests.throws($$select * from public.kit_lines('rcp_kit_pro', 100, false, null, null)$$, 'permission denied', 'hàm bên trong không gọi được từ ngoài');
 select tests.throws($$insert into public.kit_orders (recipe_title, batch_size_gram, goods_total_vnd, ship_fee_vnd, payment_method) values ('x', 100, 1, 0, 'COD')$$, 'permission denied', 'không tự ghi đơn');
 update public.ingredients set price_per_gram = 1, stock_gram = 999999 where id = 'ing_kit_bo';
-select tests.eq((select price_per_gram from public.ingredients where id = 'ing_kit_bo'), 300.00, 'thành viên không sửa được giá và kho');
+select tests.eq((select price_per_gram from pg_temp.hang() where id = 'ing_kit_bo'), 300.00, 'thành viên không sửa được giá và kho');
 
 -- ---------------------------------------------------------------- Dựng bộ kit
 select public.generate_recipe_kit('rcp_kit_mo', 100) as k \gset
@@ -74,14 +78,14 @@ select tests.throws(format($$select public.create_kit_order('rcp_kit_mo', 100, '
 select tests.throws(format($$select public.create_kit_order('rcp_kit_mo', 2500, 'Lan', '0912345678', %L, '12 Lê Lợi', 'COD')$$, :'tinh'), 'Không đủ hàng: Bơ thử, Vitamin E thử', 'nói rõ các món thiếu');
 select tests.throws(format($$select public.create_kit_order('rcp_kit_thieu', 100, 'Lan', '0912345678', %L, '12 Lê Lợi', 'COD')$$, :'tinh'), 'Chưa bán: Chưa bán thử', 'nói rõ món chưa bán');
 select tests.throws(format($$select public.create_kit_order('rcp_kit_cam', 100, 'Lan', '0912345678', %L, '12 Lê Lợi', 'COD')$$, :'tinh'), 'Chưa bán: Chất cấm thử', 'không đặt được chất cấm');
-select tests.eq((select stock_gram from public.ingredients where id = 'ing_kit_bo'), 1000.00, 'đặt lỗi thì kho không đổi');
+select tests.eq((select stock_gram from pg_temp.hang() where id = 'ing_kit_bo'), 1000.00, 'đặt lỗi thì kho không đổi');
 
 select id as d1, payment_code as ma from public.create_kit_order('rcp_kit_mo', 100, ' Lan ', '+84 912.345.678', :'tinh', '12 Lê Lợi', 'VIETQR', true, null, 101005) \gset
 select tests.ok(:'ma' ~ '^KT[0-9A-F]{8}$', 'mã chuyển khoản');
 select tests.eq((select concat_ws('|', status, recipient, phone, goods_total_vnd, total_vnd, hold_until > now() + interval '23 hours') from public.kit_orders where id = :'d1'), 'PENDING_PAYMENT|Lan|0912345678|71005|101005|t', 'đơn mới');
 select tests.eq((select count(*) || '/' || sum(line_total_vnd) from public.kit_order_items where order_id = :'d1'), '5/71005', 'các món cộng lại bằng tiền hàng');
-select tests.eq((select string_agg(trim_scale(stock_gram)::text, ' ' order by id) from public.ingredients where id in ('ing_kit_axit', 'ing_kit_bo', 'ing_kit_e')), '90 900 7', 'trừ kho nguyên liệu');
-select tests.eq((select stock_qty from public.equipment where id = 'eq_beaker'), 0, 'trừ kho dụng cụ');
+select tests.eq((select string_agg(trim_scale(stock_gram)::text, ' ' order by id) from pg_temp.hang() where id in ('ing_kit_axit', 'ing_kit_bo', 'ing_kit_e')), '90 900 7', 'trừ kho nguyên liệu');
+select tests.eq((select stock_qty from pg_temp.do_dung() where id = 'eq_beaker'), 0, 'trừ kho dụng cụ');
 select tests.throws(format($$select public.update_kit_order(%L, 'PAID')$$, :'d1'), 'Chỉ quản trị viên', 'người mua không tự báo đã trả tiền');
 
 -- Người khác
@@ -99,7 +103,7 @@ select id as d2 from public.create_kit_order('rcp_kit_mo', 100, 'Minh', '0287 65
 select tests.ok((select hold_until is null from public.kit_orders where id = :'d2'), 'đơn COD không có hạn giữ');
 reset role;
 select tests.eq((select status from public.kit_orders where id = :'d1'), 'CANCELLED', 'đơn quá hạn bị huỷ');
-select tests.eq((select string_agg(trim_scale(stock_gram)::text, ' ' order by id) from public.ingredients where id in ('ing_kit_axit', 'ing_kit_bo', 'ing_kit_e')), '90 900 7', 'kho chỉ còn giữ cho đơn mới');
+select tests.eq((select string_agg(trim_scale(stock_gram)::text, ' ' order by id) from pg_temp.hang() where id in ('ing_kit_axit', 'ing_kit_bo', 'ing_kit_e')), '90 900 7', 'kho chỉ còn giữ cho đơn mới');
 set role authenticated;
 
 -- Giới hạn đơn chờ, huỷ thì trả kho đúng một lần
@@ -107,7 +111,7 @@ select id as d3 from public.create_kit_order('rcp_kit_mo', 100, 'Minh', '0912345
 select tests.throws(format($$select public.create_kit_order('rcp_kit_mo', 100, 'Minh', '0912345678', %L, '5 Hai Bà Trưng', 'COD')$$, :'tinh'), '2 đơn chờ', 'không giữ hàng bằng nhiều đơn');
 select public.update_kit_order(:'d3', 'CANCELLED');
 select tests.throws(format($$select public.update_kit_order(%L, 'CANCELLED')$$, :'d3'), 'không huỷ được nữa', 'huỷ hai lần không trả kho hai lần');
-select tests.eq((select trim_scale(stock_gram) from public.ingredients where id = 'ing_kit_e'), 7::numeric, 'huỷ thì trả hàng về kho');
+select tests.eq((select trim_scale(stock_gram) from pg_temp.hang() where id = 'ing_kit_e'), 7::numeric, 'huỷ thì trả hàng về kho');
 
 -- Quản trị viên
 select id as d4 from public.create_kit_order('rcp_kit_mo', 100, 'Minh', '0912345678', :'tinh', '5 Hai Bà Trưng', 'VIETQR') \gset
@@ -122,8 +126,8 @@ select public.update_kit_order(:'d2', 'SHIPPING');
 select public.update_kit_order(:'d2', 'COMPLETED');
 select tests.ok((select paid_at is not null and completed_at is not null from public.kit_orders where id = :'d2'), 'đơn COD thu tiền khi hoàn tất');
 select tests.throws(format($$select public.update_kit_order(%L, 'CANCELLED')$$, :'d2'), 'không huỷ được nữa', 'đơn đã hoàn tất không huỷ được');
-update public.ingredients set stock_gram = stock_gram + 50 where id = 'ing_kit_e';
-select tests.eq((select trim_scale(stock_gram) from public.ingredients where id = 'ing_kit_e'), 52::numeric, 'quản trị viên nhập thêm kho');
+update public.ingredients set stock_gram = 52 where id = 'ing_kit_e';
+select tests.eq((select trim_scale(stock_gram) from pg_temp.hang() where id = 'ing_kit_e'), 52::numeric, 'quản trị viên nhập thêm kho');
 update public.kit_settings set free_ship_from_vnd = 40000;
 select tests.eq(public.generate_recipe_kit('rcp_kit_mo', 100) ->> 'ship_fee_vnd', '0', 'đủ mức thì miễn phí ship');
 select tests.ok((public.generate_recipe_kit('rcp_kit_pro', 100) ->> 'available')::boolean, 'quản trị viên dựng được bộ kit công thức Pro');
@@ -134,10 +138,10 @@ select tests.throws('select public.delete_my_account()', 'đang giao', 'còn đ�
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000f1b1","role":"authenticated"}', true);
 select id as d5 from public.create_kit_order('rcp_kit_mo', 100, 'Lan', '0912345678', :'tinh', '12 Lê Lợi', 'COD') \gset
 reset role;
-select trim_scale(stock_gram) as truoc from public.ingredients where id = 'ing_kit_bo' \gset
+select trim_scale(stock_gram) as truoc from pg_temp.hang() where id = 'ing_kit_bo' \gset
 set role authenticated;
 select public.delete_my_account();
 reset role;
 select tests.eq((select concat_ws('|', status, coalesce(recipient, phone, province, address, 'trống'), user_id is null) from public.kit_orders where id = :'d5'), 'CANCELLED|trống|t', 'xoá tài khoản thì xoá thông tin người nhận và huỷ đơn chờ');
-select tests.eq((select trim_scale(stock_gram) - :truoc from public.ingredients where id = 'ing_kit_bo'), 100::numeric, 'và trả hàng về kho');
+select tests.eq((select trim_scale(stock_gram) - :truoc from pg_temp.hang() where id = 'ing_kit_bo'), 100::numeric, 'và trả hàng về kho');
 rollback;

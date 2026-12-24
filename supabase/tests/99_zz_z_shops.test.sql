@@ -11,7 +11,7 @@ create function pg_temp.act(p text) returns void language sql as
   $$select set_config('request.jwt.claims', format('{"sub":"00000000-0000-0000-0000-0000000fcc%s","role":"authenticated"}', p), true)$$;
 insert into auth.users (id, email, raw_user_meta_data)
 select ('00000000-0000-0000-0000-0000000fcc' || n)::uuid, 'ch' || n || '@test', '{}' from unnest(array['a1','b1','b2','c1','c2','d1']) n;
-update public.profiles set role = 'moderator' where id = '00000000-0000-0000-0000-0000000fcca1';
+update public.profiles set role = 'admin' where id = '00000000-0000-0000-0000-0000000fcca1';
 update public.premium_plans set active = true where tier = 'business';
 select id as rid from public.recipes where status = 'published' and visibility = 'public' order by id limit 1 \gset
 
