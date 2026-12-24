@@ -16,7 +16,8 @@ export const flashCookieOptions = {
   secure: process.env.NODE_ENV === 'production',
 }
 
-export const encodeFlash = (kind: Flash['kind'], message: string) => JSON.stringify({ kind, message: message.slice(0, 500) })
+// Next giải mã cookie hai lần sau Server Action, nên dấu % trong thông báo ("tối đa 50%") làm hỏng trang: ghi dấu này dạng \u0025
+export const encodeFlash = (kind: Flash['kind'], message: string) => JSON.stringify({ kind, message: message.slice(0, 500) }).replaceAll('%', '\\u0025')
 
 /** Gọi trong Server Action trước redirect(). */
 export async function setFlash(kind: Flash['kind'], message: string) {

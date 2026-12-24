@@ -10,7 +10,7 @@ export const metadata = { title: 'Đơn gói Pro' }
 
 type Order = {
   id: string; plan_id: string; months: number; price_vnd: number; payment_code: string; status: string
-  created_at: string; paid_at: string | null; member: { display_name: string } | null
+  created_at: string; paid_at: string | null; discount_vnd?: number; discount_label?: string | null; member: { display_name: string } | null
 }
 type Plan = { id: string; name_vi: string; months: number; price_vnd: number; active: boolean }
 type Member = { id: string; display_name: string; premium_until: string }
@@ -77,7 +77,7 @@ export default async function AdminPremium() {
                 <td>{new Date(o.created_at).toLocaleString('vi-VN')}</td>
                 <td>{o.member?.display_name ?? '–'}</td>
                 <td>{planName.get(o.plan_id) ?? `${o.months} tháng`}</td>
-                <td className="num">{formatVnd(o.price_vnd)}</td>
+                <td className="num">{formatVnd(o.price_vnd)}{!!o.discount_vnd && <div className="muted small">{o.discount_label}, giảm {formatVnd(o.discount_vnd)}</div>}</td>
                 <td><strong>{o.payment_code}</strong></td>
                 <td className="row">
                   <OrderAction id={o.id} action="confirm_paid" text="Đã nhận tiền" />
@@ -155,7 +155,7 @@ export default async function AdminPremium() {
                 <td>{new Date(o.created_at).toLocaleDateString('vi-VN')}</td>
                 <td>{o.member?.display_name ?? '–'}</td>
                 <td>{planName.get(o.plan_id) ?? `${o.months} tháng`}</td>
-                <td className="num">{formatVnd(o.price_vnd)}</td>
+                <td className="num">{formatVnd(o.price_vnd)}{!!o.discount_vnd && <div className="muted small">{o.discount_label}, giảm {formatVnd(o.discount_vnd)}</div>}</td>
                 <td>{o.payment_code}</td>
                 <td>{o.status === 'paid' ? `Đã kích hoạt ${o.paid_at ? new Date(o.paid_at).toLocaleDateString('vi-VN') : ''}` : 'Đã huỷ'}</td>
               </tr>

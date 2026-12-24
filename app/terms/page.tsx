@@ -50,6 +50,15 @@ export default function TermsPage() {
             Không dùng bot, công cụ cào hay tài khoản dùng chung để thu thập hàng loạt nội dung, kể cả để huấn luyện AI. Truy cập tự động sẽ bị chặn.
           </li>
           <li>Giá và cách thanh toán của từng gói được ghi tại trang <Link href="/nang-cap">Pro</Link> và <Link href="/?tab=pro&dat=1">Đặt thiết kế</Link>. Có vướng mắc về thanh toán, hãy liên hệ quản trị viên.</li>
+          <li>
+            Mỗi đơn Pro dùng một ưu đãi. Mã giảm giá có hạn và số lượt; mức giảm chốt vào đơn lúc tạo và không quy đổi thành tiền.
+            Mã giới thiệu chỉ dùng cho lần mua Pro đầu tiên và không dùng cho chính mình.
+          </li>
+          <li>
+            Hoa hồng tính trên số tiền thực nhận của đơn, rút được sau thời gian chờ ghi ở trang Giới thiệu. Hoa hồng bị huỷ nếu đơn được hoàn tiền
+            hoặc có dấu hiệu tự giới thiệu bằng nhiều tài khoản. Khoản chi trả có thể bị khấu trừ thuế thu nhập cá nhân theo quy định. Khi giới thiệu,
+            hãy nói rõ bạn được hưởng hoa hồng.
+          </li>
         </ul>
 
         <h2 id="tai-khoan">6. Tài khoản</h2>
