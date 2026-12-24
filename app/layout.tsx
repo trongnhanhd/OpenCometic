@@ -4,12 +4,16 @@ import { Playfair_Display, Raleway, Red_Hat_Mono } from 'next/font/google'
 import './globals.css'
 import { getViewer } from '@/lib/supabase/server'
 import { LICENSE_NAME, LICENSE_URL } from '@/lib/labels'
+import { isNewAccount, nameFromEmail } from '@/lib/login-prompt'
 import { SITE_URL, SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
 import ErrorReporter from '@/components/ErrorReporter'
 import ServiceWorker from '@/components/ServiceWorker'
 import ThemeToggle from '@/components/ThemeToggle'
 import NavMenus from '@/components/NavMenus'
 import Icon from '@/components/Icon'
+import LoginLink from '@/components/auth/LoginLink'
+import LoginModal from '@/components/auth/LoginModal'
+import NameNudge from '@/components/auth/NameNudge'
 import NavGroup from '@/components/NavGroup'
 import NavLink from '@/components/NavLink'
 import { LogoSvg } from '@/lib/brand-icon'
@@ -105,7 +109,7 @@ async function Nav({ market }: { market: MarketOpen }) {
               </details>
             </>
           ) : (
-            <Link className="btn pill" href="/login">Đăng nhập</Link>
+            <LoginLink className="btn pill" why="hello">Đăng nhập</LoginLink>
           )}
         </div>
       </nav>
@@ -122,6 +126,9 @@ async function SiteMap() {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const ready = !!(SUPABASE_URL && SUPABASE_KEY)
   const [market, skin, viewer] = await Promise.all([loadMarketOpen(), ready ? loadMySkin() : null, ready ? getViewer() : null])
+  const name = viewer?.profile?.display_name
+  // Tài khoản mới tạo trong tuần và tên còn là phần trước @ của email
+  const autoName = viewer?.user && name && name === nameFromEmail(viewer.user.email).trim() && isNewAccount(viewer.user.created_at) ? name : null
   return (
     <html lang="vi" suppressHydrationWarning className={`${playfair.variable} ${raleway.variable} ${redHatMono.variable}`}>
       <head>
@@ -138,10 +145,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </header>
         <MarketProvider value={market}>
           <SkinProfileProvider initial={skin} loggedIn={!!viewer?.user}>
-            <main className="container">{children}</main>
+            <main className="container">
+              {autoName && <NameNudge name={autoName} />}
+              {children}
+            </main>
           </SkinProfileProvider>
           <SiteMap />
         </MarketProvider>
+        {ready && !viewer?.user && <LoginModal />}
         {/* Chân trang không tải trước: mỗi lần tải lại trang sẽ thêm chục request, dễ chạm giới hạn tần suất */}
         <footer className="site">
           <div className="container">

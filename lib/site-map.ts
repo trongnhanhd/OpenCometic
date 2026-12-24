@@ -43,7 +43,7 @@ export const SITE_MAP: Record<StopKey, Sub[]> = {
     { title: 'Hợp da của tôi', href: '/skin-match', at: /^\/skin-match(\/ban-do)?$/ },
     { title: 'So sánh nguyên liệu', href: '/ingredients/compare', at: /^\/ingredients\/compare$/ },
     { title: 'Phân tích thành phần', href: '/giai-ma-nhan', at: /^\/giai-ma-nhan(\/|$)/ },
-    { title: 'Phòng pha chế', href: '/lab', at: /^\/lab$/ },
+    { title: 'Phòng pha chế', href: '/lab', at: /^\/lab(\/phieu)?$/ },
     { title: 'Theo dõi nguyên liệu', href: '/my/watches', at: /^\/my\/watches$/ },
   ],
   steps: [

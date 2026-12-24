@@ -13,8 +13,10 @@ import {
   SEVERITY_LABEL, SEV_ORDER, activeDoses, buildWarnings, encodeRows, mergeRows, traitDoses,
   type LabData, type LabIngredient, type LabRow, type ProductType, type Warning,
 } from '@/lib/lab'
-import { rememberLab } from '@/lib/lab-memory'
+import type { LoginWhy } from '@/lib/login-prompt'
+import { rememberDraft, rememberLab, takeDraft } from '@/lib/lab-memory'
 import { CostCard, WeighCard, batchToLab } from './BatchBlock'
+import LoginLink from '../auth/LoginLink'
 import LabAnalysis from './LabAnalysis'
 import LiveSkinBar from './LiveSkinBar'
 import { useSkinProfile } from '../skin/SkinProfileProvider'
@@ -161,6 +163,18 @@ export default function FormulaLab(props: {
     if (f) rememberLab({ f, pt, ph, category })
   }, [rows, pt, ph, category, props.source, openedRows])
 
+  // Khách tự khai làn da hoặc chỉnh mức tính giá: nhớ lại để sau khi đăng nhập không phải nhập lại
+  useEffect(() => {
+    if (!props.loggedIn && chosen) rememberDraft({ f: encodeRows(rows), profile, kit })
+  }, [props.loggedIn, chosen, rows, profile, kit])
+  useEffect(() => {
+    if (!props.loggedIn) return
+    const d = takeDraft<ProfileInput, BatchInput['kit']>(encodeRows(openedRows))
+    if (!d) return
+    const t = setTimeout(() => { setProfileId(''); setProfile(d.profile); setChosen(true); setKit(d.kit) }, 0)
+    return () => clearTimeout(t)
+  }, [props.loggedIn, openedRows])
+
   // Thao tác
   const setRow = (key: string, patch: Partial<LabRow>) => setRows((rs) => rs.map((r) => (r.key === key ? { ...r, ...patch } : r)))
   const setPct = (key: string, text: string) => {
@@ -232,6 +246,13 @@ export default function FormulaLab(props: {
   const options = useMemo(() => pickOptions(data.ingredients.filter((i) => i.typical_max !== 0)), [data.ingredients])
   const editorHref = `/recipes/new?lab=${encodeURIComponent(encodeRows(rows))}&pt=${pt}${ph != null ? `&ph=${ph}` : ''}`
   const profileName = props.profiles.find((p) => p.id === profileId)?.name
+  /** Việc cần tài khoản: khách bấm thì mở hộp đăng nhập tại chỗ, vào xong tới thẳng nơi đó với công thức đang nhập */
+  const actions: { why: LoginWhy; href: string; text: string }[] = [
+    { why: 'lab-save', href: editorHref, text: 'Lưu công thức' },
+    { why: 'lab-sheet', href: `/lab/phieu?${query}`, text: 'Xuất phiếu pha chế' },
+    { why: 'lab-share', href: '/recipes/dong-gop?tu=lab', text: 'Đóng góp cho cộng đồng' },
+    { why: 'shop', href: `/shopping?d=${encodeURIComponent(encodeRows(rows))}&dg=${Math.round(batchG)}&dn=${encodeURIComponent('Bản nháp phòng pha chế')}`, text: 'Đi chợ cho mẻ thử' },
+  ]
 
   const extraCount = profile.preferences.length + (profile.allergies?.trim() ? 1 : 0) + (profile.pregnant_or_nursing ? 1 : 0)
   const shownConcerns = Object.entries(CONCERN_SHORT).filter(([k], i) => k !== 'other' && (allConcerns || i < FIRST_CONCERNS || profile.concerns.includes(k)))
@@ -300,7 +321,7 @@ export default function FormulaLab(props: {
           ) : (
             <p className="small muted m-0">
               {props.loggedIn ? <>Bạn chưa có hồ sơ da. <Link href="/my/skin">Lưu hồ sơ</Link> để dùng lại, hoặc nhập tay bên dưới.</>
-                : <><Link href="/login?next=/lab">Đăng nhập</Link> để dùng hồ sơ da đã lưu, hoặc nhập tay bên dưới.</>}
+                : <><LoginLink why="lab-skin" next={`/lab?${query}`}>Đăng nhập</LoginLink> để dùng hồ sơ da đã lưu, hoặc nhập tay bên dưới.</>}
             </p>
           )}
           {profileId ? (
@@ -374,9 +395,9 @@ export default function FormulaLab(props: {
           </div>
           {rows.length > 0 && (
             <div className="row wrap">
-              <Link className="btn small" href={props.loggedIn ? editorHref : `/login?next=${encodeURIComponent(editorHref)}`}>Mở trong trình soạn</Link>
-              <Link className="btn small secondary" href="/recipes/dong-gop?tu=lab">Đóng góp cho cộng đồng</Link>
-              <Link className="btn small secondary" href={`/shopping?d=${encodeURIComponent(encodeRows(rows))}&dg=${Math.round(batchG)}&dn=${encodeURIComponent('Bản nháp phòng pha chế')}`}>Đi chợ cho mẻ thử</Link>
+              {actions.map((a, i) => props.loggedIn
+                ? <Link key={a.why} className={`btn small${i ? ' secondary' : ''}`} href={a.href} prefetch={false}>{a.text}</Link>
+                : <LoginLink key={a.why} className={`btn small${i ? ' secondary' : ''}`} why={a.why} next={a.href}>{a.text}</LoginLink>)}
               {kitShop && items.length > 0 && total <= 100.5 && (
                 <KitBuilderButton className="btn small secondary" source={{ formula: items.map((x) => ({ id: x.ing.id, pct: x.pct })) }} title="Công thức đang thử" grams={batchG}
                   loggedIn={props.loggedIn} loginNext={`/lab?${query}`} />
@@ -429,7 +450,7 @@ export default function FormulaLab(props: {
             <CostCard
               result={batch} kit={kit} setKit={(patch) => setKit((k) => ({ ...k, ...patch }))}
               offers={offers} onOffer={(o) => setOffers((prev) => withOffer(prev, o))}
-              buyLinks={props.buyLinks} loggedIn={props.loggedIn} loginHref={`/login?next=${encodeURIComponent(`/lab?${query}`)}`}
+              buyLinks={props.buyLinks} loggedIn={props.loggedIn} loginNext={`/lab?${query}`}
             />
 
             <LabAnalysis

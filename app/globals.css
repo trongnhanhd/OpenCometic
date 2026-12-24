@@ -662,12 +662,13 @@ a.chip:hover { border-color: var(--accent); }
 .recipe-tabs, .layout-2 > *, .formula-card { min-width: 0; }
 .formula-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); margin: 0.5rem 0 1rem; }
 .formula-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; background: var(--surface-low); border-bottom: 1px solid var(--line); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
-.formula-head h3 { margin: 0; font-size: 1.1rem; }
+.formula-head h2, .formula-head h3 { margin: 0; font-size: 1.1rem; }
 .formula-head > span { white-space: nowrap; }
 .formula-toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--line); }
 .segmented { display: inline-flex; flex-wrap: wrap; background: var(--surface-low); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
 .segmented button { font: inherit; font-family: var(--font-mono); font-size: 0.85rem; border: 0; background: transparent; color: var(--ink); padding: 0.3rem 0.8rem; border-radius: 999px; cursor: pointer; transition: background-color var(--ease-state), color var(--ease-state); }
-.segmented button:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.segmented a { font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink); text-decoration: none; padding: 0.3rem 0.8rem; border-radius: 999px; }
+.segmented a:hover, .segmented button:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .segmented button.on { background: var(--accent); color: var(--accent-ink); }
 .batch-input { display: inline-flex; align-items: center; gap: 0.35rem; }
 .batch-input input { width: 6.5rem; font-family: var(--font-mono); }
@@ -3270,11 +3271,7 @@ form.editor label.water-check { margin: 0 0 1rem; }
 .link-btn { background: none; border: 0; padding: 0 0 0 0.4rem; color: var(--accent); cursor: pointer; font: inherit; text-decoration: underline; }
 
 /* Bản giới thiệu công thức cho khách */
-.preview-items { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0 1.25rem; }
-.preview-steps { padding-left: 1.25rem; display: grid; gap: 0.5rem; }
-.preview-steps li { scroll-margin-top: 96px; }
-.preview-items li { padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
-.preview-gate h2 { font-size: 1.2rem; }
+.recipe-preview .recipe-steps li { scroll-margin-top: 96px; }
 /* Điện thoại: lời mời đăng nhập nằm ngay dưới phần đầu, trước danh sách nguyên liệu */
 @media (max-width: 800px) { .recipe-preview .recipe-aside { order: -1; } }
 
@@ -3520,3 +3517,18 @@ button.fit-pill { cursor: pointer; }
   .slip + .slip { break-before: page; }
   .slip-table { break-inside: auto; } .slip-table tr { break-inside: avoid; }
 }
+
+/* Đăng nhập tại chỗ */
+.login-dialog { width: min(26rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem); padding: 0; border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--card); color: var(--ink); }
+.login-dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+.login-dialog-in { display: grid; gap: 0.9rem; padding: 1.25rem; }
+.login-dialog header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+.login-dialog h2 { margin: 0; font-size: 1.25rem; line-height: 1.35; }
+.name-nudge { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.6rem; padding: 0.6rem 0.9rem; margin-bottom: 1rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface-low); font-size: 0.9rem; }
+.name-nudge input { width: 12rem; }
+
+/* Trang công thức cho khách */
+.guest-actions > .btn { flex-basis: 45%; }
+.pct-box.blurred { filter: blur(5px); user-select: none; }
+.pro-lock-cta { display: grid; gap: 0.75rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+@media (max-width: 640px) { .guest-actions > .btn { flex-basis: 100%; white-space: normal; font-size: 0.9rem; } }

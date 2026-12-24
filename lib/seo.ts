@@ -94,7 +94,7 @@ export type HowToStep = { name?: string; text: string }
  * Các bước làm theo schema.org/HowTo. Chỉ đưa vào những bước người xem đọc được ngay trên trang:
  * Google không cho đánh dấu nội dung ẩn, và tỷ lệ cùng cách làm chi tiết của công thức chỉ dành cho thành viên.
  */
-export const howToLd = (h: { name: string; description?: string | null; path: string; minutes?: number | null; supplies: string[]; tools: string[]; steps: HowToStep[] }) => ({
+export const howToLd = (h: { name: string; description?: string | null; path: string; minutes?: number | null; supplies: { name: string; amount?: string }[]; tools: string[]; steps: HowToStep[] }) => ({
   '@context': 'https://schema.org',
   '@type': 'HowTo',
   name: h.name,
@@ -102,27 +102,10 @@ export const howToLd = (h: { name: string; description?: string | null; path: st
   inLanguage: 'vi',
   url: `${SITE_URL}${h.path}`,
   totalTime: h.minutes ? `PT${h.minutes}M` : undefined,
-  supply: h.supplies.map((name) => ({ '@type': 'HowToSupply', name })),
+  supply: h.supplies.map((s) => ({ '@type': 'HowToSupply', name: s.name, requiredQuantity: s.amount })),
   tool: h.tools.map((name) => ({ '@type': 'HowToTool', name })),
   step: h.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.name, text: s.text, url: `${SITE_URL}${h.path}#buoc-${i + 1}` })),
 })
-
-type Outline = {
-  phases: { name_vi: string; items: { ingredient: { name_vi: string } }[] }[]
-  equipment: { name_vi: string }[]; contains_water: boolean; ph_min: number | null; ph_max: number | null
-}
-
-/** Quy trình tóm tắt của bản xem trước: thứ tự các pha và nguyên liệu từng pha, không có tỷ lệ, nhiệt độ hay cách làm */
-export function outlineSteps(r: Outline): HowToStep[] {
-  const phases = r.phases.filter((p) => p.items.length)
-  if (!phases.length) return []
-  const ph = [r.ph_min, r.ph_max].filter((n) => n != null).map((n) => Number(n).toLocaleString('vi-VN'))
-  return [
-    { name: 'Chuẩn bị', text: 'Sát khuẩn dụng cụ và bao bì, cân đủ nguyên liệu theo cỡ mẻ.' },
-    ...phases.map((p) => ({ name: p.name_vi, text: `Dùng ${[...new Set(p.items.map((i) => i.ingredient.name_vi))].join(', ')}.` })),
-    ...(r.contains_water && ph.length ? [{ name: 'Đo pH', text: `Mục tiêu pH ${[...new Set(ph)].join('–')}.` }] : []),
-  ]
-}
 
 /** Đường dẫn phân cấp của trang, để Google hiện dạng “Nguyên liệu › Retinol” thay cho địa chỉ */
 export const breadcrumbLd = (items: [name: string, path: string][]) => ({

@@ -94,7 +94,7 @@ export default async function TemplatePage({ params }: Props) {
       {!ideaPro && !t.notRecommended && t.steps.length > 0 && (
         <JsonLd data={howToLd({
           name: `Cách làm ${t.name}`, description: t.summary, path, steps: t.steps.map((text) => ({ text })),
-          supplies: rows.map((r) => ing.get(r.id)?.name_vi ?? '').filter(Boolean),
+          supplies: rows.map((r) => ({ name: ing.get(r.id)?.name_vi ?? '' })).filter((x) => x.name),
           tools: [...t.tools.map((id) => eqName.get(id) ?? ''), ...(t.extraTools ?? [])].filter(Boolean),
         })} />
       )}

@@ -3,11 +3,13 @@ import { AFFILIATE_COOKIE, VISITOR_COOKIE } from './affiliate.ts'
 /**
  * Những trang chỉ thành viên đã đăng nhập mới xem được: trang tạo công thức, các trang con của công thức
  * (làm từng bước, phiếu pha chế…) và mọi trang mua nguyên liệu (bộ kit, giỏ đi chợ, mua chung, nơi mua).
- * Trang chính của công thức mở cho khách và máy tìm kiếm, nhưng chỉ là bản xem trước: không có tỷ lệ và cách làm.
+ * Trang chính của công thức mở cho khách và máy tìm kiếm: công thức mở đọc được trọn vẹn, công thức Pro chỉ có phần giới thiệu.
+ * Phòng pha chế cũng mở; chỉ phiếu pha chế cần tài khoản. Nút cần tài khoản trên các trang mở dùng LoginLink để đăng nhập tại chỗ.
  */
 const GATED = [
   /^\/recipes\/new(\/|$)/,
   /^\/recipes\/[^/]+\/.+/,
+  /^\/lab\/phieu(\/|$)/,
   /^\/kits(\/|$)/,
   /^\/shopping(\/|$)/,
   /^\/group-buys(\/|$)/,
@@ -36,7 +38,8 @@ export function gateMessage(next: string | undefined): string | null {
   if (!next) return null
   const path = next.split(/[?#]/)[0]
   if (!requiresLogin(path)) return null
-  return /^\/(en\/)?recipes\//.test(path) && !/\/mua(\/|$)/.test(path)
-    ? 'Đăng nhập để xem chi tiết công thức. Chỉ mất vài giây, không cần mật khẩu.'
+  if (/^\/recipes\/new(\/|$)/.test(path)) return 'Đăng nhập để tạo và lưu công thức. Chỉ mất vài giây, không cần mật khẩu.'
+  return /^\/(recipes|lab)\//.test(path) && !/\/(mua|bo-kit)(\/|$)/.test(path)
+    ? 'Đăng nhập để dùng tính năng này. Chỉ mất vài giây, không cần mật khẩu.'
     : 'Đăng nhập để mua nguyên liệu và bộ kit.'
 }

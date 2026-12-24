@@ -35,7 +35,7 @@ export default function RecipeTile({ recipe: r, skinType }: { recipe: RecipeCard
       )}
       <div className="tile-foot">
         <Link className="btn pill small" href={`/recipes/${r.slug}`} aria-label={`Xem công thức ${r.title}`}>Xem công thức</Link>
-        <Link className="btn secondary pill small" href={`/recipes/${r.slug}/mua`} prefetch={false} aria-label={`Xem giá & Bộ kit của ${r.title}`}>Xem giá &amp; Bộ kit</Link>
+        <Link className="btn secondary pill small" href={`/recipes/${r.slug}/mua`} prefetch={false} data-login="cost" data-next={`/recipes/${r.slug}/mua`} aria-label={`Xem giá & Bộ kit của ${r.title}`}>Xem giá &amp; Bộ kit</Link>
       </div>
     </article>
   )
