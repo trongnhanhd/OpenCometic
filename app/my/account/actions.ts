@@ -14,6 +14,17 @@ async function requireUser() {
   return { supabase, user: data.user }
 }
 
+/** Bật hoặc tắt thư nhắc hạn */
+export async function setReminderEmails(form: FormData) {
+  const { supabase, user } = await requireUser()
+  const on = form.get('on') === '1'
+  const { error } = on
+    ? await supabase.from('reminder_email_optouts').delete().eq('user_id', user.id)
+    : await supabase.from('reminder_email_optouts').upsert({ user_id: user.id }, { onConflict: 'user_id', ignoreDuplicates: true })
+  await setFlash(error ? 'err' : 'ok', error ? 'Chưa lưu được, hãy thử lại.' : on ? 'Đã bật thư nhắc hạn.' : 'Đã tắt thư nhắc hạn. Bạn vẫn thấy nhắc trong trang.')
+  redirect(`${BACK}#thu-nhac`)
+}
+
 /** Đổi email đăng nhập. Supabase gửi liên kết xác nhận; email chỉ đổi khi bấm liên kết. */
 export async function changeEmail(form: FormData) {
   const { supabase, user } = await requireUser()

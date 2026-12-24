@@ -31,6 +31,8 @@ export default function Privacy() {
         <ul>
           <li>Để đăng nhập và hiển thị tên của bạn bên cạnh nội dung bạn đóng góp.</li>
           <li>Email không bao giờ hiển thị công khai và không bán. Email chỉ được chuyển cho dịch vụ gửi thư để gửi thư cho chính bạn.</li>
+          <li>Nếu bạn có cửa hàng hoặc làm tiếp thị, chúng tôi gửi thư nhắc hoa hồng tới hạn, khoản chờ xác nhận, khiếu nại chờ trả lời và gói Business sắp hết hạn, nhiều nhất một thư mỗi ngày.
+            Tắt ở trang <a href="/my/account#thu-nhac">Tài khoản</a> hoặc bằng liên kết cuối thư.</li>
           <li>Hồ sơ da chỉ bạn và ban quản trị (người thiết kế công thức) xem được, chỉ dùng để thiết kế công thức cho bạn.</li>
           <li>Dữ liệu được lưu trên Supabase và trang web chạy trên Vercel.</li>
         </ul>
