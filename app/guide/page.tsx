@@ -15,6 +15,8 @@ const TOC = [
   { id: 'bao-quan', label: '3. Quy tắc bảo quản bắt buộc' },
   { id: 'ph', label: '4. Kiểm soát độ pH' },
   { id: 'thu-kich-ung', label: '5. Thử kích ứng và ghi chép' },
+  { id: 'dau-hieu-hong', label: 'Dấu hiệu sản phẩm hỏng' },
+  { id: 'nhom-nhay-cam', label: 'Trẻ em, mang thai, da nhạy cảm' },
 ]
 
 export default function GuidePage() {
@@ -58,6 +60,17 @@ export default function GuidePage() {
       <ul>
         <li><strong>Luôn ghi nhãn lên chai thành phẩm:</strong> Tên công thức, Ngày pha chế, Độ pH đo được và Hạn sử dụng dự kiến (thường từ 3–6 tháng cho mẻ pha tại nhà).</li>
         <li><strong>Trước khi dùng cho vùng da rộng hoặc da mặt,</strong> hãy thoa một lượng nhỏ lên vùng da mỏng ở mặt trong cổ tay hoặc sau tai và theo dõi trong 24–48 giờ.</li>
+      </ul>
+
+      <h2 id="dau-hieu-hong">Dấu hiệu sản phẩm hỏng</h2>
+      <p>Bỏ ngay nếu thấy: đốm mốc, đổi màu, mùi chua hoặc mùi lạ, tách lớp không khuấy lại được, bọt khí hay chai phồng, váng trên mặt.</p>
+
+      <h2 id="nhom-nhay-cam">Trẻ em, mang thai, da nhạy cảm</h2>
+      <ul>
+        <li>Không dùng tinh dầu cho trẻ dưới 2 tuổi; với trẻ lớn hơn dùng liều rất thấp và chọn loại phù hợp.</li>
+        <li>Phụ nữ mang thai, cho con bú nên tránh retinoid và hỏi bác sĩ trước khi dùng tinh dầu, axit liều cao.</li>
+        <li>Da nhạy cảm nên chọn công thức không hương liệu, ít thành phần, và luôn thử kích ứng trước.</li>
+        <li>Nội dung trên OpenCosmetic không thay cho tư vấn y tế. Gặp kích ứng nặng hãy đi khám.</li>
       </ul>
     </DocLayout>
   )
