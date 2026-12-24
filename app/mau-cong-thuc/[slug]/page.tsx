@@ -2,7 +2,9 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Icon from '@/components/Icon'
+import JsonLd from '@/components/JsonLd'
 import PrintButton from '@/app/recipes/[slug]/print/PrintButton'
+import { breadcrumbLd, howToLd } from '@/lib/seo'
 import { getViewer } from '@/lib/supabase/server'
 import ProtectedContent from '@/components/ProtectedContent'
 import { viewerMark } from '@/lib/protect'
@@ -84,8 +86,18 @@ export default async function TemplatePage({ params }: Props) {
   if (t.ph) q.set('ph', String(Math.round(((t.ph[0] + t.ph[1]) / 2) * 10) / 10))
   const labHref = `/lab?${q.toString()}`
 
+  const path = `/mau-cong-thuc/${t.slug}`
   const page = (
     <>
+      <JsonLd data={breadcrumbLd([['Mẫu công thức', '/mau-cong-thuc'], [t.name, path]])} />
+      {/* Mẫu Pro chỉ thành viên đọc được, mẫu không khuyến nghị thì không hướng dẫn làm */}
+      {!ideaPro && !t.notRecommended && t.steps.length > 0 && (
+        <JsonLd data={howToLd({
+          name: `Cách làm ${t.name}`, description: t.summary, path, steps: t.steps.map((text) => ({ text })),
+          supplies: rows.map((r) => ing.get(r.id)?.name_vi ?? '').filter(Boolean),
+          tools: [...t.tools.map((id) => eqName.get(id) ?? ''), ...(t.extraTools ?? [])].filter(Boolean),
+        })} />
+      )}
       <nav className="crumbs small no-print" aria-label="Đường dẫn">
         {crumbs}
       </nav>
@@ -167,7 +179,7 @@ export default async function TemplatePage({ params }: Props) {
         {t.ph && <p className="small muted">Đo trên mẫu pha loãng 1 phần sản phẩm với 9 phần nước cất; chỉnh bằng dung dịch axit citric hoặc lactic 10–20 %, từng giọt.</p>}
 
         <H n={7}>Cách làm mẫu</H>
-        <ol>{t.steps.map((x) => <li key={x}>{x}</li>)}</ol>
+        <ol>{t.steps.map((x, i) => <li key={x} id={`buoc-${i + 1}`}>{x}</li>)}</ol>
 
         <H n={8}>Dụng cụ nên dùng</H>
         {t.tools.length === 0 ? <p className="muted small">Không đưa ra.</p> : (

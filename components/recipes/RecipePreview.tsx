@@ -1,5 +1,6 @@
 import JsonLd from '@/components/JsonLd'
-import { breadcrumbLd } from '@/lib/seo'
+import { breadcrumbLd, howToLd, outlineSteps } from '@/lib/seo'
+import { regionName } from '@/lib/legal'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import ShareButtons from '@/components/ShareButtons'
@@ -17,9 +18,17 @@ export default function RecipePreview({ r }: { r: RecipePreviewData }) {
   const loginHref = `/login?next=${encodeURIComponent(`/recipes/${r.slug}`)}`
   const premium = r.visibility === 'premium'
   const items = [...new Map(r.phases.flatMap((p) => p.items).map((i) => [i.ingredient.id, i])).values()]
+  const steps = outlineSteps(r)
+  const path = `/recipes/${r.slug}`
   return (
     <article className="recipe-preview">
-      <JsonLd data={breadcrumbLd([['Công thức', '/'], [r.title_vi, `/recipes/${r.slug}`]])} />
+      <JsonLd data={breadcrumbLd([['Công thức', '/'], [r.title_vi, path]])} />
+      {steps.length > 0 && (
+        <JsonLd data={howToLd({
+          name: `Cách làm ${r.title_vi}`, description: r.description_vi, path, minutes: r.active_time_min, steps,
+          supplies: items.map((i) => i.ingredient.name_vi), tools: r.equipment.map((e) => e.name_vi),
+        })} />
+      )}
       <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/">Công thức mở</Link><span aria-hidden="true">/</span><span>{r.title_vi}</span></nav>
       <header className="recipe-hero">
         <h1>{r.title_vi}</h1>
@@ -35,6 +44,7 @@ export default function RecipePreview({ r }: { r: RecipePreviewData }) {
           <div><dt>Độ khó</dt><dd>{label(DIFFICULTY, r.difficulty)}</dd></div>
           {r.active_time_min != null && <div><dt>Thời gian làm</dt><dd className="mono">~{r.active_time_min} phút</dd></div>}
           {r.estimated_shelf_life_months != null && <div><dt>Hạn dùng</dt><dd className="mono">{r.estimated_shelf_life_months} tháng</dd></div>}
+          {!!r.target_regions?.length && <div><dt>Đã kiểm tra quy định</dt><dd>{r.target_regions.map(regionName).join(', ')}</dd></div>}
         </dl>
       </header>
 
@@ -55,6 +65,15 @@ export default function RecipePreview({ r }: { r: RecipePreviewData }) {
               <p className="muted small">Danh sách nguyên liệu dành cho thành viên Pro.</p>
             )}
           </section>
+          {steps.length > 0 && (
+            <section>
+              <h2>Quy trình tóm tắt</h2>
+              <ol className="preview-steps">
+                {steps.map((s, i) => <li key={i} id={`buoc-${i + 1}`}><strong>{s.name}:</strong> {s.text}</li>)}
+              </ol>
+              {r.equipment.length > 0 && <p className="small"><strong>Dụng cụ:</strong> {r.equipment.map((e) => e.name_vi).join(', ')}</p>}
+            </section>
+          )}
           {(r.benefits_vi || r.usage_vi || r.storage_vi) && (
             <section>
               <h2>Công dụng và cách dùng</h2>

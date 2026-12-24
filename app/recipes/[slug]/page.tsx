@@ -1,4 +1,4 @@
-import { clip } from '@/lib/seo'
+import { recipeMeta } from '@/lib/seo'
 import type { Metadata } from 'next'
 import { IconLink, StepNav } from '@/components/NavIcon'
 import Term from '@/components/Term'
@@ -61,13 +61,13 @@ type Params = { slug: string }
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params
   const { supabase } = await getViewer()
-  const { data } = await supabase.from('recipes').select('title_vi, description_vi, status, visibility').eq('slug', slug).maybeSingle()
+  const { data } = await supabase.from('recipes').select('title_vi, description_vi, skin_types, difficulty, target_regions, status, visibility').eq('slug', slug).maybeSingle()
   if (!data) return { title: 'Không tìm thấy' }
-  const description = clip(data.description_vi ?? 'Công thức mỹ phẩm nguồn mở, có cảnh báo an toàn được kiểm duyệt.')
   // Chỉ công thức đã xuất bản, công khai hoặc premium mới có thẻ chia sẻ; nháp và công thức độc quyền không cho máy tìm kiếm lập chỉ mục
   const shareable = data.status === 'published' && data.visibility !== 'exclusive'
+  const { title, description } = recipeMeta(data)
   return {
-    title: data.title_vi,
+    title: shareable ? { absolute: title } : data.title_vi,
     description,
     alternates: {
       canonical: `/recipes/${slug}`,
@@ -76,9 +76,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     },
     robots: shareable ? undefined : { index: false, follow: false },
     openGraph: shareable
-      ? { type: 'article', siteName: 'OpenCosmetic', locale: 'vi_VN', url: `/recipes/${slug}`, title: data.title_vi, description }
+      ? { type: 'article', siteName: 'OpenCosmetic', locale: 'vi_VN', url: `/recipes/${slug}`, title, description }
       : undefined,
-    twitter: shareable ? { card: 'summary_large_image', title: data.title_vi, description } : undefined,
+    twitter: shareable ? { card: 'summary_large_image', title, description } : undefined,
   }
 }
 

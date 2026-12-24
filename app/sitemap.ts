@@ -40,7 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [recipes, ingredients, posts] = await Promise.all([
     readAll<{ slug: string; updated_at: string; visibility: string }>((a, b) =>
       supabase.from('recipes').select('slug, updated_at, visibility').eq('status', 'published').in('visibility', ['public', 'premium']).order('id').range(a, b)),
-    readAll<{ id: string }>((a, b) => supabase.from('ingredients').select('id').eq('status', 'approved').order('id').range(a, b)),
+    readAll<{ id: string; updated_at: string | null }>((a, b) => supabase.from('ingredients').select('id, updated_at').eq('status', 'approved').order('id').range(a, b)),
     readAll<{ id: number; last_activity_at: string }>((a, b) =>
       supabase.from('forum_posts').select('id, last_activity_at').eq('status', 'visible').order('id').range(a, b)),
   ])
@@ -49,13 +49,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (failed) throw new Error(`Không đọc được dữ liệu sitemap: ${JSON.stringify(failed.error)}`)
 
   for (const r of recipes.data) {
-    pages.push({ url: `${SITE_URL}/recipes/${r.slug}`, lastModified: r.updated_at, changeFrequency: 'weekly', priority: 0.9 })
-    if (r.visibility === 'public') {
-      pages.push({ url: `${SITE_URL}/en/recipes/${r.slug}`, lastModified: r.updated_at, changeFrequency: 'weekly', priority: 0.5 })
-    }
+    const vi = `${SITE_URL}/recipes/${r.slug}`, en = `${SITE_URL}/en/recipes/${r.slug}`
+    // Bản Việt và bản Anh trỏ qua lại nhau, để Google đưa đúng bản theo ngôn ngữ người tìm
+    const alternates = r.visibility === 'public' ? { languages: { vi, en } } : undefined
+    pages.push({ url: vi, lastModified: r.updated_at, changeFrequency: 'weekly', priority: 0.9, alternates })
+    if (alternates) pages.push({ url: en, lastModified: r.updated_at, changeFrequency: 'weekly', priority: 0.5, alternates })
   }
+  // Nguyên liệu chưa sửa từ khi có cột updated_at thì không ghi ngày: ngày sai làm Google bỏ qua ngày của cả sitemap
   for (const i of ingredients.data) {
-    pages.push({ url: `${SITE_URL}/ingredients/${i.id}`, changeFrequency: 'monthly', priority: 0.6 })
+    pages.push({ url: `${SITE_URL}/ingredients/${i.id}`, lastModified: i.updated_at ?? undefined, changeFrequency: 'monthly', priority: 0.6 })
   }
   for (const p of posts.data) {
     pages.push({ url: `${SITE_URL}/community/${p.id}`, lastModified: p.last_activity_at, changeFrequency: 'weekly', priority: 0.5 })
