@@ -1747,6 +1747,23 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .total-meter strong { position: relative; line-height: 1; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 .lab-results { display: grid; gap: 1rem; min-width: 0; }
 .lab-results .card { margin: 0; }
+.lab-air { align-self: end; min-height: 2.6rem; }
+.lab-batch { display: grid; gap: 0.75rem; }
+.lab-batch-head { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
+.lab-batch-head h3 { margin-right: auto; }
+.lab-batch-head label { display: inline-flex; gap: 0.5rem; align-items: center; }
+.lab-batch-head input { width: 6.5rem; text-align: right; }
+.lab-batch-head .chip { cursor: pointer; font: inherit; font-size: 0.85rem; }
+.lab-batch-head .chip[aria-pressed='true'] { background: var(--mint-container); color: var(--on-mint); border-color: var(--accent); font-weight: 600; }
+.lab-weigh th, .lab-weigh td { padding: 0.35rem 0.5rem; }
+.lab-weigh .num { white-space: nowrap; }
+.lab-weigh .phase > * { background: var(--surface-low); font-weight: 700; color: var(--ink); font-size: 0.85rem; }
+.lab-batch .kit-result { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
+.lab-kit-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.6rem; font-size: 0.85rem; }
+.lab-kit-fields input { width: 100%; }
+.lab-batch .cost-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0.6rem 1.5rem; }
+.lab-batch .cost-list > li:has(.quotes) { grid-column: 1 / -1; }
+.lab-buy-title { margin: 0 0 0.5rem; font-size: 0.95rem; }
 .lab-hero { display: flex; gap: 1rem; align-items: center; }
 .lab-hero .fit-big { font-size: 3.2rem; line-height: 1; }
 .lab-steps { margin: 0.75rem 0 0; padding-left: 1.2rem; }

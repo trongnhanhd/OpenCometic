@@ -245,7 +245,7 @@ export function composition(items: Merged[]) {
 export type Severity = 'critical' | 'serious' | 'warning' | 'info'
 export type Warning = { severity: Severity; title: string; why: string; fix?: string; add?: { id: string; pct: number } }
 export const SEVERITY_LABEL: Record<Severity, string> = { critical: 'Nguy hiểm', serious: 'Nên sửa', warning: 'Cảnh báo', info: 'Gợi ý' }
-const SEV_ORDER: Severity[] = ['critical', 'serious', 'warning', 'info']
+export const SEV_ORDER: Severity[] = ['critical', 'serious', 'warning', 'info']
 
 const vn = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 2 })
 
@@ -257,6 +257,8 @@ export function buildWarnings(opts: {
   profile: ProfileInput
   fit: ProfileFit | null
   scores: SkinResult[]
+  /** giới hạn pháp lý đã được kiểm riêng cho Việt Nam, ASEAN và EU: không báo lại mức EU */
+  legalChecked?: boolean
 }): Warning[] {
   const { items, data, pt, ph, profile: p, fit, scores } = opts
   const w: Warning[] = []
@@ -287,14 +289,14 @@ export function buildWarnings(opts: {
   // Giới hạn pháp lý EU và khoảng dùng thông thường
   for (const x of items) {
     const lim = euLimit(data, x.ing.id, pt)
-    if (lim && x.pct > lim.max)
-      w.push({
+    if (lim && x.pct > lim.max) {
+      if (!opts.legalChecked) w.push({
         severity: 'critical',
         title: `${x.ing.name_vi} vượt giới hạn EU (${vn(x.pct)}% > ${vn(lim.max)}%)`,
         why: `Quy định EU 1223/2009${lim.ref ? `, ${lim.ref}` : ''} cho ${pt === 'leave_on' ? 'sản phẩm lưu trên da' : 'sản phẩm rửa trôi'}. Vượt giới hạn không làm tăng hiệu quả mà tăng nguy cơ kích ứng, mẫn cảm.`,
         fix: `Giảm xuống tối đa ${vn(lim.max)}%.`,
       })
-    else if (!ACTIVES[x.ing.id] && x.ing.typical_max != null && x.pct > x.ing.typical_max * 1.001 && !isWaterBase(x.ing))
+    } else if (!ACTIVES[x.ing.id] && x.ing.typical_max != null && x.pct > x.ing.typical_max * 1.001 && !isWaterBase(x.ing))
       w.push({
         severity: 'warning',
         title: `${x.ing.name_vi} cao hơn mức dùng thông thường (${vn(x.pct)}%, thường ${vn(x.ing.typical_min ?? 0)}–${vn(x.ing.typical_max)}%)`,

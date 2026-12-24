@@ -96,6 +96,7 @@ eq(alerts({ ing_aqua: 90, ing_phenoxyethanol: 1.2 }), ['red:over_limit:ing_pheno
 eq(alerts({ ...base, ing_salicylic_acid: 1.5 }), [], 'axit salicylic 1,5% cho mặt là đạt')
 eq(alerts({ ...base, ing_salicylic_acid: 1.5 }, { category: 'body_care' }), ['red:over_limit:ing_salicylic_acid'], 'cùng mức đó vượt ở sản phẩm dưỡng thể')
 eq(alerts({ ...base, ing_salicylic_acid: 0.5 }, { title: 'Xịt BHA' }), ['yellow:inhalation:ing_salicylic_acid'], 'dạng xịt là lưu ý')
+eq(alerts({ ...base, ing_salicylic_acid: 1.5 }, { title: 'Xịt BHA', category: 'body_care' }), ['red:over_limit:ing_salicylic_acid', 'yellow:inhalation:ing_salicylic_acid'], 'vừa vượt mức vừa là dạng xịt thì báo cả hai')
 eq(alerts({ ...base, ing_zinc_pyrithione: 0.5 }), ['red:banned:ing_zinc_pyrithione'], 'chất bị cấm báo đỏ, không báo trùng')
 eq(alerts({ ing_aqua: 90, ing_glycerin: 5 }), ['red:no_preservative:'], 'có nước mà thiếu bảo quản là đỏ')
 eq(alerts({ ing_shea: 100 }).filter((a) => a.includes('preservative')), [], 'công thức khan không cần bảo quản')

@@ -5,7 +5,7 @@ import { IconButton } from '@/components/NavIcon'
 import { saveRecipeAction } from '@/app/recipes/editor-actions'
 import { COST, DIFFICULTY, SKIN, label } from '@/lib/labels'
 import { regionName } from '@/lib/legal'
-import { cheapestPerGram, kitCost, kitNeeds, planPurchase, shopKey, type KitPlan, type Offer } from '@/lib/costing'
+import { cheapestPerGram, kitCost, kitNeeds, planPurchase, withOffer, type KitPlan, type Offer } from '@/lib/costing'
 import {
   AVOID, OPEN_AREAS, breaksRule, checkLegal, findCandidates, findSavings, indexLimits, legalMax, legalState, missingRoles, productForm, skinFit, startPct,
   type Brief, type Candidate, type DesignData, type DesignIng, type ProductKind, type SortBy,
@@ -209,8 +209,7 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
     return () => ctl.abort()
   }, [])
   const [offers, setOffers] = useState(initialOffers)
-  const addOffer = (o: Offer) =>
-    setOffers((prev) => [...prev.filter((x) => !(x.kind === 'mine' && x.ingredient_id === o.ingredient_id && shopKey(x.supplier) === shopKey(o.supplier))), o])
+  const addOffer = (o: Offer) => setOffers((prev) => withOffer(prev, o))
   const prices = useMemo(() => {
     const m = cheapestPerGram(offers)
     if (!m.has(WATER)) m.set(WATER, 0)
