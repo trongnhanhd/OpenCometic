@@ -4,6 +4,7 @@
  */
 import { addToLab, inLab, labHref, removeFromLab } from '../lib/lab-add.ts'
 import { ACTIVES, CONFLICTS, skinConflicts, type ProfileInput } from '../lib/skin-research.ts'
+import { cleanNewProfile } from '../lib/skin-profile-new.ts'
 import { MAX_GOALS, cleanQuiz, goalsOf, mergeQuiz, quizFromCookie, quizProfile, quizQuery } from '../lib/skin-quiz.ts'
 
 let failed = 0
@@ -54,6 +55,14 @@ ok(c.pairs.length > 0 && c.pairs[0].mine, 'cặp thuộc mục tiêu của ngư�
 const preg = skinConflicts({ ...p, pregnant_or_nursing: true })
 const out = new Set(preg.excluded.map((x) => x.active.id))
 ok(out.size > 0 && preg.pairs.every((x) => !out.has(x.a.id) && !out.has(x.b.id)), 'mang thai: chất bị loại không còn trong các cặp')
+
+console.log('Hồ sơ da tạo trong Phòng pha chế')
+const made = cleanNewProfile({ ...p, name: '  Da của mẹ ', preferences: ['no_nut_oils', 'vegan', 'la'], avoid_ingredients: ['fragrance', 'x'], concerns: ['aging', 'zzz'], allergies: '  ', user_id: 'ai-do', is_default: true })
+ok(typeof made !== 'string' && made.name === 'Da của mẹ' && made.skin_type === 'oily' && made.allergies === null, 'giữ tên, loại da; ô dị ứng trống là không có')
+ok(typeof made !== 'string' && made.concerns.join() === 'aging' && made.preferences.join() === 'vegan,no_nut_oils', 'bỏ mã lạ')
+ok(typeof made !== 'string' && [...made.avoid_ingredients].sort().join() === 'fragrance,tree_nut', 'ưu tiên không dầu hạt cũng ghi vào chất cần tránh')
+ok(typeof made !== 'string' && !('user_id' in made) && !('is_default' in made), 'không nhận cột ngoài hồ sơ')
+ok(cleanNewProfile({ ...p, name: ' ' }) === 'Hãy đặt tên cho hồ sơ.' && cleanNewProfile({ ...p, name: 'A', skin_type: '' }) === 'Hãy chọn loại da.' && typeof cleanNewProfile(null) === 'string', 'thiếu tên hoặc loại da thì báo')
 
 console.log(failed ? `\n${failed} kiểm thử lỗi` : '\nTất cả đạt')
 process.exit(failed ? 1 : 0)

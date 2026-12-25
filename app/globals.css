@@ -2096,6 +2096,8 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .lab-card legend { float: left; width: 100%; padding: 0; font-size: var(--t-lg); font-weight: 600; }
 .lab-card legend + * { clear: both; }
 .lab-card select, .lab-card input:not([type='checkbox']) { width: 100%; }
+.lab-card > :is(button, a).btn { justify-self: start; }
+.lab-new-skin { display: grid; gap: 0.6rem; }
 .lab-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 .lab-more summary { cursor: pointer; color: var(--accent); }
 .lab-more > * + * { margin-top: 0.5rem; }

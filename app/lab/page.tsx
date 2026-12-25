@@ -94,6 +94,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
         key={sp.recipe ?? ''}
         data={firstData}
         profiles={labProfiles}
+        createProfile={sp.hs === 'moi'}
         initialProfileId={sp.hs ?? null}
         initialRows={rows}
         initialPt={pt}
