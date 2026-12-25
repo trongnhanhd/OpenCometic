@@ -32,6 +32,8 @@ export type LabIngredient = {
   clog?: number
   /** Nguy cơ kích ứng từ 4/5 */
   harsh?: boolean
+  /** Số công thức đang mở có dùng, chỉ ghi khi từ 1 */
+  used?: number
 }
 export type LabLimit = { ingredient_id: string; product_type: 'all' | 'leave_on' | 'rinse_off'; max_pct: number; acid_factor: number; ref: string | null }
 export type LabData = {

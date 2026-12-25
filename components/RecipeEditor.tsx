@@ -18,7 +18,8 @@ import JourneyBar from './journey/JourneyBar'
 import OwnMap from './journey/OwnMap'
 import { markSaving } from './journey/trip-store'
 import { NEW_TRIP } from '@/lib/trip'
-import IngredientPick, { loadFullList, pickOptions } from './IngredientPick'
+import IngredientPick, { IngredientName, loadFullList } from './IngredientPick'
+import { pickOptions } from '@/lib/ingredient-pick'
 import BriefStep from './recipes/design/BriefStep'
 import ComparePanel, { LegalChip, ViewIngredient, type Target } from './recipes/design/ComparePanel'
 import CostStep from './recipes/design/CostStep'
@@ -43,7 +44,7 @@ import {
 type Props = {
   initial: EditorState
   /** nguyên liệu có sẵn khi trang mở; phần còn lại của thư viện tải sau */
-  known: (Option & { phase_hint: string | null; functions?: string[]; typical?: string; inci?: string; names?: string[]; typicalMin?: number | null; typicalMax?: number | null; custom?: boolean })[]
+  known: (Option & { phase_hint: string | null; functions?: string[]; typical?: string; inci?: string; names?: string[]; typicalMin?: number | null; typicalMax?: number | null; used?: number; custom?: boolean })[]
   equipment: Option[]
   tags: Option[]
   claimRules?: ClaimRule[]
@@ -66,7 +67,7 @@ const PHASE_NAME: Record<string, string> = { water: 'Pha nước', oil: 'Pha d�
 
 /** Dòng của danh sách /lab/ingredients thành lựa chọn của trình soạn */
 const fromLibrary = (i: LabIngredient): Props['known'][number] => ({
-  ...toMatchable(i), typicalMin: i.typical_min, typicalMax: i.typical_max, phase_hint: i.phase_hint, functions: i.functions, typical: typicalText(i.typical_min, i.typical_max),
+  ...toMatchable(i), typicalMin: i.typical_min, typicalMax: i.typical_max, phase_hint: i.phase_hint, functions: i.functions, typical: typicalText(i.typical_min, i.typical_max), used: i.used,
 })
 
 /** Điền vai trò cho các dòng còn trống khi mở công thức */
@@ -159,7 +160,6 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
     const have = new Set(fullList.map((i) => i.id))
     return [...fullList, ...known.filter((i) => !have.has(i.id))]
   }, [fullList, known])
-  const nameOptions = useMemo(() => ingredients.map((o) => <option key={o.id} value={o.label} />), [ingredients])
   const ingById = useMemo(() => new Map(ingredients.map((i) => [i.id, i])), [ingredients])
   const match = useMemo(() => makeMatcher(ingredients), [ingredients])
   const nameOf = (it: EditorItem) => it.name ?? ingById.get(it.ingredient_id)?.label ?? ''
@@ -219,10 +219,12 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
     [ingredients, data],
   )
   const libraryList = useMemo(() => [...library.values()], [library])
-  const picks = useMemo(
-    () => pickOptions(libraryList.map((i) => ({ id: i.id, name_vi: i.name, inci: i.inci, name_en: ingById.get(i.id)?.names?.[1] ?? null }) as LabIngredient)),
-    [libraryList, ingById],
+  /** Gợi ý khi gõ tên trong bảng thành phần: cả thư viện lẫn nguyên liệu tự nhập; ô thêm nhanh chỉ lấy chất của thư viện */
+  const rowPicks = useMemo(
+    () => (fullList ? pickOptions(ingredients.map((i) => ({ id: i.id, name_vi: i.names?.[0] ?? i.label, inci: i.inci ?? '', name_en: i.names?.[1] ?? null, typical_max: i.typicalMax ?? null, used: i.used }))) : []),
+    [fullList, ingredients],
   )
+  const picks = useMemo(() => rowPicks.filter((o) => library.has(o.ing.id)), [rowPicks, library])
   const limits = useMemo(() => indexLimits(data?.limits ?? []), [data])
   const kind: ProductKind = s.product_type === 'rinse_off' ? 'rinse_off' : 'leave_on'
   const areas = useMemo(
@@ -540,7 +542,7 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
           </p>
           <div className="quick-add wide">
             <div className="quick-pick">
-              <IngredientPick options={fullList ? picks : []} value="" name="" placeholder="Gõ tên hoặc INCI để thêm" label="Thêm nguyên liệu" onPick={(id) => { if (id) quickAdd(id) }}
+              <IngredientPick options={picks} skip={usedSet} value="" name="" placeholder="Gõ tên hoặc INCI để thêm" label="Thêm nguyên liệu" onPick={(id) => { if (id) quickAdd(id) }}
                 onOpen={() => { if (listFailed) loadList() }}
                 status={fullList ? 'Không tìm thấy. Dùng nút Thêm nhiều nguyên liệu bên dưới để tự nhập tên.' : listFailed ? 'Chưa tải được danh sách. Bấm ra ngoài rồi bấm lại để thử lại.' : 'Đang tải danh sách…'} />
               <button type="button" className="btn secondary pill small" onClick={() => compare({ fn: roles[0]?.fn ?? 'humectant' })}><Icon name="compare_arrows" /> Chọn theo chức năng</button>
@@ -555,9 +557,6 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
               onPick={pickCandidate} onAdd={addCandidate} onClose={() => setTarget(null)} criteria={`Theo yêu cầu: ${criteria}`} />
           )}
           {lockedAreas.length > 0 && <p className="muted small wide m-0">Kiểm giới hạn của {lockedAreas.map(regionName).join(', ')} khi soạn dành cho gói Pro.</p>}
-          <datalist id="ing-options">
-            {nameOptions}
-          </datalist>
           {s.phases.map((p, pi) => (
             <div key={p.key} className="phase wide">
               <div className="phase-head">
@@ -581,9 +580,12 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
                     return (
                       <tr key={it.key}>
                         <td>
-                          <input list="ing-options" value={nameOf(it)} onChange={(e) => typeName(pi, ii, e.target.value)}
-                            onBlur={() => { if (ing && it.name !== ing.label) setItem(pi, ii, { name: ing.label }) }}
-                            className="select-m ing-input" placeholder="Gõ tên nguyên liệu" aria-label="Tên nguyên liệu" maxLength={120} autoComplete="off" />
+                          <IngredientName options={rowPicks} skip={usedSet} value={nameOf(it)} onType={(text) => typeName(pi, ii, text)}
+                            onPick={(id, name) => setIngredient(pi, ii, id, { name: ingById.get(id)?.label ?? name })}
+                            onOpen={() => { if (listFailed) loadList() }}
+                            onDone={() => { if (ing && it.name !== ing.label) setItem(pi, ii, { name: ing.label }) }}
+                            status={fullList ? 'Không có trong thư viện. Giữ tên này để dùng làm nguyên liệu tự nhập.' : listFailed ? 'Chưa tải được danh sách. Bấm ra ngoài rồi bấm lại để thử lại.' : 'Đang tải danh sách…'}
+                            className="select-m ing-input" maxLength={120} />
                           {(lib || ing?.typical) && (
                             <div className="row-tools">
                               {ing?.typical && <span className="mini-fact" title={`Thường dùng ${ing.typical}`}><Icon name="tune" label="Thường dùng" /> {ing.typical}</span>}
