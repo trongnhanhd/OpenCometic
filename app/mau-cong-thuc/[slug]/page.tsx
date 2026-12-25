@@ -7,6 +7,7 @@ import PrintButton from '@/app/recipes/[slug]/print/PrintButton'
 import { breadcrumbLd, howToLd } from '@/lib/seo'
 import { getViewer } from '@/lib/supabase/server'
 import ProtectedContent from '@/components/ProtectedContent'
+import MadeLink from '@/components/made/MadeLink'
 import TemplateList from '@/components/recipes/TemplateList'
 import { viewerMark } from '@/lib/protect'
 import { fmtPct } from '@/lib/analyze'
@@ -66,6 +67,7 @@ export default async function TemplatePage({ params }: Props) {
             thức khởi điểm mở thẳng trong phòng pha chế.
           </p>
           {user ? <Link className="btn" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link> : <Link className="btn" href={`/login?next=/mau-cong-thuc/${t.slug}`}>Đăng nhập để nâng cấp Pro</Link>}
+          {' '}<MadeLink href={`/mau-cong-thuc/${t.slug}/dat-lam`} />
         </div>
         <p className="small"><Link href="/mau-cong-thuc?xem=co-ban">← Xem các mẫu cơ bản miễn phí</Link></p>
       </>
@@ -117,6 +119,7 @@ export default async function TemplatePage({ params }: Props) {
         {!t.notRecommended && (
           <div className="row wrap-row no-print template-actions">
             <Link className="btn pill" href={labHref}><Icon name="science" /> Mở trong phòng pha chế</Link>
+            <MadeLink href={`/mau-cong-thuc/${t.slug}/dat-lam`} />
             <PrintButton />
           </div>
         )}

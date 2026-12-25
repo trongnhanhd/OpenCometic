@@ -7,10 +7,10 @@ import type { IconName } from '../components/Icon.tsx'
 import { onPath } from './nav-path.ts'
 
 /** Mục mua bán chỉ hiện trong menu, bản đồ 9 bước và các trang khi đã có dữ liệu (xem lib/market-open.ts); trang vẫn mở được bằng địa chỉ */
-/** kit_shop: OpenCosmetic đã có giá để tự đóng bộ kit; orders: có ít nhất một nơi bán bộ kit (thành viên hoặc OpenCosmetic); shops: gói Business đang bán */
-export type MarketKey = 'suppliers' | 'kits' | 'kit_shop' | 'orders' | 'group_buys' | 'sharing' | 'shops'
+/** kit_shop: OpenCosmetic đã có giá để tự đóng bộ kit; made: OpenCosmetic đang nhận đặt làm sẵn; orders: có ít nhất một nơi đặt hàng được; shops: gói Business đang bán */
+export type MarketKey = 'suppliers' | 'kits' | 'kit_shop' | 'made' | 'orders' | 'group_buys' | 'sharing' | 'shops'
 export type MarketOpen = Record<MarketKey, boolean>
-export const MARKET_CLOSED: MarketOpen = { suppliers: false, kits: false, kit_shop: false, orders: false, group_buys: false, sharing: false, shops: false }
+export const MARKET_CLOSED: MarketOpen = { suppliers: false, kits: false, kit_shop: false, made: false, orders: false, group_buys: false, sharing: false, shops: false }
 
 export type MenuItem = { key: string; href: string; label: string; desc: string; pro?: boolean }
 export type Menu = {

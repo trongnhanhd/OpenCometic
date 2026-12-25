@@ -5,16 +5,14 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { loadCheckout, placeKitOrder, quoteRecipeKit, type CheckoutInfo, type PlacedOrder, type Result } from '@/app/kits/shop-actions'
 import Icon from '@/components/Icon'
 import {
-  KIT_DEFAULT_G, KIT_MAX_G, KIT_MIN_G, KIT_SIZES, PAY_LABEL, batchesText, canBuy, fmtG, kitAddons, kitTotals, needText, packText, shownPack,
+  KIT_DEFAULT_G, KIT_MAX_G, KIT_MIN_G, KIT_SIZES, batchesText, canBuy, fmtG, kitAddons, kitTotals, needText, packText, shownPack,
   type KitAddonKey, type KitItem, type KitOrder, type KitQuote, type KitSource,
 } from '@/lib/kit-orders'
 import { formatVnd } from '@/lib/labels'
-import { paymentConfigured } from '@/lib/payment'
 import KitPlaced from './KitPlaced'
+import ShipFields, { PAYS, readShip } from './ShipFields'
 
 type Pay = KitOrder['payment_method']
-/** Chưa cấu hình tài khoản nhận tiền thì chỉ nhận COD */
-const PAYS: Pay[] = paymentConfigured() ? ['VIETQR', 'COD'] : ['COD']
 const OFFLINE = 'Mất kết nối. Hãy kiểm tra mạng rồi thử lại'
 const parseGrams = (s: string) => {
   const n = Math.round(Number(s.replace(',', '.')) * 100) / 100
@@ -133,7 +131,6 @@ export default function RecipeKitBuilder({ source, grams: first = KIT_DEFAULT_G,
     e.preventDefault()
     if (sending || loading || !kit || !sums || !picked.length) return
     const form = new FormData(e.currentTarget)
-    const text = (k: string) => String(form.get(k) ?? '').trim()
     const agreed = { items: picked.map((i) => i.name_vi), total: sums.total }
     const lines = new Set(picked.map((i) => i.id))
     setSending(true)
@@ -141,7 +138,7 @@ export default function RecipeKitBuilder({ source, grams: first = KIT_DEFAULT_G,
     try {
       const r = await placeKitOrder({
         source, grams: Number(kit.batch_size_gram), equipment: picked.some((i) => i.kind === 'equipment'), exclude: kit.items.filter((i) => !lines.has(i.id)).map((i) => i.id),
-        total: sums.total, payment: pay, recipient: text('recipient'), phone: text('phone'), province: text('province'), address: text('address'), note: text('note'),
+        total: sums.total, payment: pay, ...readShip(form),
       })
       if (r.ok) { setPlaced(r.data); onPlaced?.(true) }
       else { setFailed({ text: r.error, ...agreed }); reload() }
@@ -209,27 +206,7 @@ export default function RecipeKitBuilder({ source, grams: first = KIT_DEFAULT_G,
             <legend>Giao hàng</legend>
             {!info ? <Skeleton text="Đang tải" />
               : !info.ok ? <div className="notice" role="alert"><p className="m-0">{info.error}.</p><button type="button" className="btn secondary pill small-btn mt-s" onClick={() => { setInfo(null); setInfoRound((n) => n + 1) }}>Thử lại</button></div>
-                : (
-                  <>
-                    <div className="kit-two">
-                      <label className="field"><span>Họ tên</span><input name="recipient" required minLength={2} maxLength={80} autoComplete="name" defaultValue={last!.recipient} /></label>
-                      <label className="field"><span>Số điện thoại / Zalo</span><input name="phone" type="tel" required maxLength={20} autoComplete="tel" pattern="[+]?[0-9 .\-]{9,20}" title="Số điện thoại Việt Nam, ví dụ 0912 345 678" defaultValue={last!.phone} /></label>
-                    </div>
-                    <div className="kit-two">
-                      <label className="field"><span>Tỉnh, thành phố</span>
-                        <select name="province" required defaultValue={last!.province}>
-                          <option value="" disabled>Chọn</option>
-                          {info.data.provinces.map((p) => <option key={p.code} value={p.code}>{p.name_vi}</option>)}
-                        </select>
-                      </label>
-                      <label className="field"><span>Địa chỉ nhận hàng</span><input name="address" required minLength={5} maxLength={300} autoComplete="street-address" placeholder="Số nhà, đường, phường hoặc xã" defaultValue={last!.address} /></label>
-                    </div>
-                    <details className="small"><summary>Thêm ghi chú</summary><label className="field"><span className="sr-only">Ghi chú</span><input name="note" maxLength={500} placeholder="Giờ nhận hàng" /></label></details>
-                    <div className="kit-pays" role="radiogroup" aria-label="Thanh toán">
-                      {PAYS.map((p) => <label key={p}><input type="radio" name="payment" value={p} checked={p === pay} onChange={() => setChosen(p)} /><span>{PAY_LABEL[p]}{p === 'VIETQR' && saved > 0 && <span className="small kit-save">Giảm {formatVnd(saved)} phí gửi</span>}</span></label>)}
-                    </div>
-                  </>
-                )}
+                : <ShipFields info={info.data} pays={PAYS} pay={pay} onPay={setChosen} saved={saved} />}
           </fieldset>
         )}
       </div>

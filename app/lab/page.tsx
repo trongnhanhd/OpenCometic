@@ -10,6 +10,7 @@ import { loadOffers } from '@/lib/design-load'
 import { CATEGORY, DIFFICULTY, label } from '@/lib/labels'
 import { ACTIVES } from '@/lib/skin-research'
 import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
+import MadeLink from '@/components/made/MadeLink'
 import SkinMatchBadge from '@/components/skin/SkinMatchBadge'
 import { searchRecipes, type RecipeCard } from '@/lib/api/recipes.service'
 import { loadMySkin } from '@/lib/my-skin'
@@ -126,7 +127,8 @@ function Starters({ items }: { items: RecipeCard[] }) {
             <p className="small muted m-0">{label(CATEGORY, r.category)} · {label(DIFFICULTY, r.difficulty)}</p>
             <div className="row wrap">
               <Link className="btn small" href={`/lab?recipe=${encodeURIComponent(r.slug)}`} rel="nofollow">Mở để chỉnh</Link>
-              <Link className="btn small secondary" href={`/recipes/${r.slug}`}>Xem công thức</Link>
+              <Link className="btn small secondary" href={`/recipes/${r.slug}`} aria-label={`Xem công thức ${r.title}`}>Xem</Link>
+              <MadeLink className="btn small secondary" href={`/recipes/${r.slug}/dat-lam`} name={r.title} />
             </div>
           </li>
         ))}

@@ -56,8 +56,8 @@ export default async function AdminPage() {
     loadMarketOpen(),
     supabase.from('premium_plans').select('price_vnd').eq('active', true).order('price_vnd').limit(1),
     count('premium_orders').eq('status', 'pending'),
-    // Đơn bộ kit cần gửi: đã trả tiền, hoặc trả khi nhận hàng
-    supabase.from('kit_orders').select('id, payment_code, recipe_title, batch_size_gram, payment_method, created_at', { count: 'exact' }).or(TO_SHIP).order('created_at').limit(5),
+    // Đơn bộ kit và đặt làm cần gửi: đã trả tiền, hoặc trả khi nhận hàng
+    supabase.from('kit_orders').select('id, kind, quantity, payment_code, recipe_title, batch_size_gram, payment_method, created_at', { count: 'exact' }).or(TO_SHIP).order('created_at').limit(5),
     isAdmin ? supabase.rpc('get_admin_dashboard_stats') : Promise.resolve({ data: null }),
   ])
   const pendingSuppliers = (pendingSupplierRows ?? 0) + (pendingClaims ?? 0)
@@ -84,7 +84,7 @@ export default async function AdminPage() {
     { href: !pendingSupplierRows && pendingClaims ? '/admin/suppliers#lien-ket' : '/admin/suppliers', title: 'Cửa hàng', hint: 'chờ duyệt, liên kết', icon: 'storefront', count: pendingSuppliers },
     { href: '/admin/community', title: 'Tin luật, tin tức', hint: 'chờ đối chiếu nguồn', icon: 'forum', count: pendingPosts },
     { href: '/admin/disputes', title: 'Khiếu nại đơn hàng', hint: 'đang mở', icon: 'local_shipping', count: openDisputes },
-    { href: '/admin/don-hang', title: 'Đơn bộ kit', hint: 'cần gửi hàng', icon: 'inventory_2', count: kitsToShip, admin: true },
+    { href: '/admin/don-hang', title: 'Đơn hàng', hint: 'cần làm và gửi', icon: 'inventory_2', count: kitsToShip, admin: true },
     { href: '/admin/appeals', title: 'Kháng nghị', hint: 'đang chờ', icon: 'history', count: openAppeals, admin: true },
     { href: '/admin/nominations', title: 'Đề cử điều hành viên', hint: 'đang mở', icon: 'groups', count: openNominations, admin: true },
   ]

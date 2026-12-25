@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Icon from '@/components/Icon'
-import { fmtG, type KitOrder } from '@/lib/kit-orders'
+import { fmtG, orderSize, type KitOrder } from '@/lib/kit-orders'
 import { formatVnd } from '@/lib/labels'
 import QuickRestock from './QuickRestock'
 
@@ -14,7 +14,7 @@ export type AdminStats = {
   clicks: { month: number; total: number }
   top_clicks: { id: string; name_vi: string; clicks: number; clicks_month: number }[]
 }
-export type OrderToPack = Pick<KitOrder, 'id' | 'payment_code' | 'recipe_title' | 'batch_size_gram' | 'payment_method' | 'created_at'>
+export type OrderToPack = Pick<KitOrder, 'id' | 'payment_code' | 'recipe_title' | 'batch_size_gram' | 'payment_method' | 'created_at' | 'kind' | 'quantity'>
 const nf = (n: number) => n.toLocaleString('vi-VN')
 
 function Kpi({ label, value, hint, href }: { label: string; value: string; hint: string; href: string }) {
@@ -28,7 +28,7 @@ function Kpis({ stats: s }: { stats: AdminStats }) {
       <div className="section-head"><h2 id="so-lieu">Tháng {month}/{year}</h2></div>
       <div className="admin-stats">
         <Kpi label="Doanh thu gói Pro, Business" value={formatVnd(s.revenue.month_plan_vnd)} hint={`${nf(s.orders_month.plan_paid)} trong ${nf(s.orders_month.plan)} đơn đã trả tiền`} href="/admin/don-hang?loai=goi&tt=PAID" />
-        <Kpi label="Doanh thu bộ kit" value={formatVnd(s.revenue.month_kit_vnd)} hint={`${nf(s.orders_month.kit)} đơn${s.orders_month.kit_cancelled ? `, không tính ${nf(s.orders_month.kit_cancelled)} đã huỷ` : ''}`} href="/admin/don-hang" />
+        <Kpi label="Doanh thu bộ kit, đặt làm" value={formatVnd(s.revenue.month_kit_vnd)} hint={`${nf(s.orders_month.kit)} đơn${s.orders_month.kit_cancelled ? `, không tính ${nf(s.orders_month.kit_cancelled)} đã huỷ` : ''}`} href="/admin/don-hang" />
         <Kpi label="Công thức chờ duyệt" value={nf(s.recipes.pending)} hint={`${nf(s.recipes.approved)} đang đăng${s.recipes.taken_down ? `, ${nf(s.recipes.taken_down)} đã gỡ` : ''}`} href="/admin/recipes" />
         <Kpi label="Lượt bấm link mua" value={nf(s.clicks.month)} hint={`Từ trước tới nay ${nf(s.clicks.total)}`} href="/admin/kho?xem=link" />
       </div>
@@ -63,20 +63,20 @@ function LowStock({ low }: { low: AdminStats['low_stock'] }) {
 function ToPack({ orders, count }: { orders: OrderToPack[]; count: number }) {
   return (
     <div className={`card panel${count ? ' ops-alert' : ''}`}>
-      <h3>{count > 0 && <Icon name="error" />} Đơn bộ kit cần đóng gói{count > 0 && ` (${nf(count)})`}</h3>
+      <h3>{count > 0 && <Icon name="error" />} Đơn cần làm, đóng gói{count > 0 && ` (${nf(count)})`}</h3>
       {orders.length > 0 ? (
         <>
           <ul className="admin-top">
             {orders.map((o) => (
               <li key={o.id}>
-                <span><Link href={`/admin/don-hang#don-${o.id}`}>{o.payment_code}</Link><span className="row-sub">{o.recipe_title}, mẻ {fmtG(o.batch_size_gram)}{o.payment_method === 'COD' && ', COD'}, {new Date(o.created_at).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}</span></span>
+                <span><Link href={`/admin/don-hang${o.kind === 'made' ? '?loai=dat-lam' : ''}#don-${o.id}`}>{o.payment_code}</Link><span className="row-sub">{o.kind === 'made' && 'Đặt làm: '}{o.recipe_title}, {orderSize(o).toLowerCase()}{o.payment_method === 'COD' && ', COD'}, {new Date(o.created_at).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}</span></span>
                 <Link className="btn secondary pill small-btn" href={`/admin/don-hang/phieu?id=${o.id}`} target="_blank">In phiếu</Link>
               </li>
             ))}
           </ul>
-          <Link className="small" href="/admin/don-hang">Mở tất cả đơn cần đóng gói</Link>
+          <Link className="small" href="/admin/don-hang">Mở trang đơn hàng</Link>
         </>
-      ) : <p className="muted m-0">Không có đơn nào chờ đóng gói.</p>}
+      ) : <p className="muted m-0">Không có đơn nào đang chờ.</p>}
     </div>
   )
 }

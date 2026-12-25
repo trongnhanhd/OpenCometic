@@ -21,6 +21,7 @@ import LabAnalysis from './LabAnalysis'
 import LiveSkinBar from './LiveSkinBar'
 import { useSkinProfile } from '../skin/SkinProfileProvider'
 import KitDrawer from '../kit/KitDrawer'
+import MadeLink from '../made/MadeLink'
 import IngredientPick, { loadFullList, pickOptions } from '../IngredientPick'
 
 export type LabProfile = ProfileInput & { id: string; name: string; is_default: boolean }
@@ -405,6 +406,7 @@ export default function FormulaLab(props: {
               {items.length > 0 && (props.loggedIn
                 ? <button type="button" className="btn small secondary" data-kit-open aria-haspopup="dialog">Đi chợ cho mẻ thử</button>
                 : <LoginLink className="btn small secondary" why="kit" next={`/lab?${query}&kit=1`}>Đi chợ cho mẻ thử</LoginLink>)}
+              {items.length > 0 && <MadeLink className="btn small secondary" href={`/lab/dat-lam?${query}`}>Đặt làm mẻ này</MadeLink>}
               <button type="button" className="btn small secondary" onClick={copyLink}>{copied ? 'Đã chép liên kết' : 'Chép liên kết phân tích'}</button>
             </div>
           )}

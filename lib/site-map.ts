@@ -33,7 +33,7 @@ export const SITE_MAP: Record<StopKey, Sub[]> = {
     { title: 'Loại da phù hợp', href: (r) => `${r}#loai-da`, ids: ['loai-da'] },
     { title: 'Đặt công thức riêng', href: '/exclusive', at: /^\/exclusive(\/|$)/ },
     { title: 'Hướng dẫn', href: '/guide', at: /^\/(guide|about|offline)$/ },
-    { title: 'Của tôi', href: '/my', at: /^\/(my|my\/account|my\/(gioi-thieu|cua-hang|cua-hang\/bao-cao|tiep-thi|trang-rieng)|huy-thu|nang-cap(\/cua-hang-mau)?|login|admin\/premium|admin\/bo-kit|admin\/kho|admin\/don-hang|admin\/don-hang\/phieu|admin\/shops|admin\/promotions|admin\/requests)$/ },
+    { title: 'Của tôi', href: '/my', at: /^\/(my|my\/account|my\/(gioi-thieu|cua-hang|cua-hang\/bao-cao|tiep-thi|trang-rieng)|huy-thu|nang-cap(\/cua-hang-mau)?|login|admin\/premium|admin\/bo-kit|admin\/dat-lam|admin\/kho|admin\/don-hang|admin\/don-hang\/phieu|admin\/shops|admin\/promotions|admin\/requests)$/ },
     { title: 'Trình soạn', href: '/recipes/new', at: /^\/recipes\/(new|[^/]+\/edit)$/, quiet: true },
     { title: 'Đóng góp công thức', href: '/recipes/dong-gop', at: /^\/recipes\/dong-gop$/, quiet: true },
   ],
@@ -43,7 +43,7 @@ export const SITE_MAP: Record<StopKey, Sub[]> = {
     { title: 'Hợp da của tôi', href: '/skin-match', at: /^\/skin-match(\/ban-do)?$/ },
     { title: 'So sánh nguyên liệu', href: '/ingredients/compare', at: /^\/ingredients\/compare$/ },
     { title: 'Phân tích thành phần', href: '/giai-ma-nhan', at: /^\/giai-ma-nhan(\/|$)/ },
-    { title: 'Phòng pha chế', href: '/lab', at: /^\/lab(\/phieu)?$/ },
+    { title: 'Phòng pha chế', href: '/lab', at: /^\/lab(\/(phieu|dat-lam))?$/ },
     { title: 'Theo dõi nguyên liệu', href: '/my/watches', at: /^\/my\/watches$/ },
   ],
   steps: [
@@ -54,6 +54,7 @@ export const SITE_MAP: Record<StopKey, Sub[]> = {
   cost: [
     { title: 'Đi chợ nguyên liệu', href: (r) => `${r}/mua`, at: page('mua'), ids: ['bo-kit'] },
     { title: 'Mua bộ kit', href: (r) => `${r}/bo-kit`, needs: 'kit_shop', at: page('bo-kit') },
+    { title: 'Đặt làm sẵn', href: (r) => `${r}/dat-lam`, needs: 'made', at: page('dat-lam') },
     { title: 'Nơi mua', href: '/suppliers', needs: 'suppliers', at: /^\/(admin\/)?suppliers(\/|$)/ },
     { title: 'Bảng giá', href: '/my/prices', at: /^\/my\/prices$/ },
     { title: 'Tủ nguyên liệu', href: '/my/pantry', at: /^\/my\/pantry$/ },

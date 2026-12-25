@@ -4,6 +4,7 @@ import { CATEGORY, DIFFICULTY, PRODUCT_TYPE, label } from '@/lib/labels'
 import { regionName } from '@/lib/legal'
 import type { RecipeCard } from '@/lib/api/recipes.service'
 import { categoryIcon } from '@/lib/tile-icons'
+import MadeLink from '../made/MadeLink'
 import SkinMatchBadge from '../skin/SkinMatchBadge'
 
 /** Thẻ công thức trong thư viện. Thẻ nào cũng đủ các phần theo cùng thứ tự: tên, phụ đề tiếng Anh, độ hợp da, mô tả, hai nút. */
@@ -36,6 +37,7 @@ export default function RecipeTile({ recipe: r, skinType }: { recipe: RecipeCard
       <div className="tile-foot">
         <Link className="btn pill small" href={`/recipes/${r.slug}`} aria-label={`Xem công thức ${r.title}`}>Xem công thức</Link>
         <Link className="btn secondary pill small" href={`/recipes/${r.slug}/mua`} prefetch={false} data-login="cost" data-next={`/recipes/${r.slug}/mua`} aria-label={`Xem giá & Bộ kit của ${r.title}`}>Xem giá &amp; Bộ kit</Link>
+        <MadeLink className="btn secondary pill small" href={`/recipes/${r.slug}/dat-lam`} name={r.title} />
       </div>
     </article>
   )

@@ -15,7 +15,7 @@ import { getViewer } from '@/lib/supabase/server'
 import { FEEDBACK_SELECT, loadTrust, type Feedback } from '@/lib/trust'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Đơn hàng Bộ Kit', robots: { index: false } }
+export const metadata: Metadata = { title: 'Đơn hàng', robots: { index: false } }
 
 type MemberOrder = KitRequest & { kit: OrderKit | null }
 type Row = { at: string; group: OrderGroup } & ({ shop: KitOrder } | { member: MemberOrder & { kit: OrderKit } })
@@ -66,8 +66,8 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
   return (
     <article>
       <header className="page-head">
-        <h1>Đơn hàng Bộ Kit</h1>
-        <p className="lead">{selling ? 'Đơn khách đặt bộ kit của bạn: nhận đơn, đóng gói, giao hàng.' : 'Theo dõi bộ kit bạn đã đặt, từ thanh toán tới lúc nhận hàng.'}</p>
+        <h1>Đơn hàng</h1>
+        <p className="lead">{selling ? 'Đơn khách đặt bộ kit của bạn: nhận đơn, đóng gói, giao hàng.' : 'Theo dõi bộ kit và sản phẩm đặt làm, từ thanh toán tới lúc nhận hàng.'}</p>
       </header>
       <Flash />
       <nav className="order-tabs" aria-label="Loại đơn">
@@ -107,7 +107,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
             ) : (
               <div className="empty-state">
                 <Icon name={selling ? 'storefront' : 'shopping_cart'} />
-                <p>{picked ? 'Không có đơn nào ở mục này.' : selling ? 'Chưa có ai đặt bộ kit của bạn.' : 'Bạn chưa đặt bộ kit nào.'}</p>
+                <p>{picked ? 'Không có đơn nào ở mục này.' : selling ? 'Chưa có ai đặt bộ kit của bạn.' : 'Bạn chưa có đơn nào.'}</p>
                 {!picked && <p className="small">{selling ? 'Chia sẻ bộ kit ở mạng xã hội để có đơn đầu tiên.' : market.kits ? <Link href="/kits">Tìm bộ kit cho công thức bạn muốn làm</Link> : <Link href="/shopping">Tự gom nguyên liệu trong giỏ đi chợ</Link>}</p>}
               </div>
             )}

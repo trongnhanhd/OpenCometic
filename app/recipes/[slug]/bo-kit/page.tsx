@@ -27,7 +27,7 @@ export default async function RecipeKitPage({ params, searchParams }: { params: 
         <Link href="/">Công thức</Link><span aria-hidden="true">/</span><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link><span aria-hidden="true">/</span><span>Mua bộ kit</span>
       </nav>
       <RecipeJourney slug={r.slug} />
-      <BuyTabs slug={r.slug} grams={grams} here="bo-kit" loggedIn />
+      <BuyTabs recipe={r} grams={grams} here="bo-kit" />
       <header className="page-head"><h1>Mua bộ kit nguyên liệu</h1><p className="lead">Nguyên liệu chia sẵn theo gói để làm “{r.title_vi}”.</p></header>
       {locked ? (
         <div className="card paywall">

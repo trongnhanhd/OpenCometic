@@ -6,16 +6,15 @@ import Flash from '@/components/Flash'
 import { ShopOrderActions } from '@/components/orders/ShopOrderCard'
 import ShopKitItems from '@/components/ShopKitItems'
 import { fmtTime } from '@/lib/forum'
-import { KIT_ORDER_SELECT, PAY_LABEL, orderStatus, orderSteps, type KitOrder } from '@/lib/kit-orders'
+import { KIT_ORDER_SELECT, PAY_LABEL, orderSize, orderStatus, orderSteps, type KitOrder } from '@/lib/kit-orders'
 import { formatVnd } from '@/lib/labels'
 import { shopGroup } from '@/lib/my-orders'
 import { showCode } from '@/lib/payment'
 import { loadProvinces } from '@/lib/sharing'
 import { getViewer } from '@/lib/supabase/server'
-import { sizeText } from '@/components/orders/OrderFrame'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Đơn bộ kit', robots: { index: false } }
+export const metadata: Metadata = { title: 'Chi tiết đơn hàng', robots: { index: false } }
 
 export default async function KitOrderPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -32,17 +31,17 @@ export default async function KitOrderPage({ params }: { params: Promise<{ id: s
 
   return (
     <article>
-      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/cua-toi/don-hang">Đơn hàng Bộ Kit</Link><span aria-hidden="true">/</span><span>{showCode(o.payment_code)}</span></nav>
+      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/cua-toi/don-hang">Đơn hàng</Link><span aria-hidden="true">/</span><span>{showCode(o.payment_code)}</span></nav>
       <header className="page-head">
         <h1>Đơn {showCode(o.payment_code)}</h1>
-        <p className="lead">{o.recipe ? <Link href={`/recipes/${o.recipe.slug}`}>{o.recipe_title}</Link> : o.recipe_title}, {sizeText(o.batch_size_gram).toLowerCase()}, {formatVnd(o.total_vnd)}. <span className={`chip${group === 'xong' ? ' mint' : group === 'huy' ? ' danger' : ''}`}>{orderStatus(o)}</span></p>
+        <p className="lead">{o.recipe ? <Link href={`/recipes/${o.recipe.slug}`}>{o.recipe_title}</Link> : o.recipe_title}, {orderSize(o).toLowerCase()}, {formatVnd(o.total_vnd)}. <span className={`chip${group === 'xong' ? ' mint' : group === 'huy' ? ' danger' : ''}`}>{orderStatus(o)}</span></p>
       </header>
       <Flash />
-      {at >= 0 && <ol className="order-steps" aria-label="Tiến trình đơn">{steps.map((s, i) => <li key={s} className={i <= at ? 'done' : ''}>{orderStatus({ status: s, payment_method: o.payment_method })}</li>)}</ol>}
+      {at >= 0 && <ol className="order-steps" aria-label="Tiến trình đơn">{steps.map((s, i) => <li key={s} className={i <= at ? 'done' : ''}>{orderStatus({ status: s, payment_method: o.payment_method, kind: o.kind })}</li>)}</ol>}
       {mine && <div className="order-acts"><ShopOrderActions order={o} back={`/cua-toi/don-hang/${o.id}`} /></div>}
 
       <div className="layout-side">
-        <section><h2>Trong bộ kit</h2><ShopKitItems order={o} /></section>
+        <section><h2>{o.kind === 'made' ? 'Sản phẩm đặt làm' : 'Trong bộ kit'}</h2><ShopKitItems order={o} /></section>
         <aside>
           <div className="card side-panel">
             <h2 className="aside-title">Giao hàng</h2>

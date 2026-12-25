@@ -23,6 +23,7 @@ import Flash from '@/components/Flash'
 import { IngredientField } from '@/components/IngredientPick'
 import AddTabs from '@/components/shopping/AddTabs'
 import BasketMemory from '@/components/shopping/BasketMemory'
+import MadeLink from '@/components/made/MadeLink'
 import CopyList from '@/components/shopping/CopyList'
 import GramStep from '@/components/shopping/GramStep'
 import SuggestList from '@/components/shopping/SuggestList'
@@ -304,14 +305,14 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
             <ul className="buy-list">
               {draft && (
                 <li>
-                  <span className="buy-name"><Link prefetch={false} className="row-title" href={`/lab?f=${encodeURIComponent(draft.f)}&pt=leave_on`}>{draft.name}</Link><span className="row-sub block">Bản nháp</span></span>
+                  <span className="buy-name"><Link prefetch={false} className="row-title" href={`/lab?f=${encodeURIComponent(draft.f)}&pt=leave_on`}>{draft.name}</Link><span className="row-sub block">Bản nháp <MadeLink className="chip" href={`/lab/dat-lam?f=${encodeURIComponent(draft.f)}&g=${draft.g}`} name={draft.name} /></span></span>
                   <GramStep value={draft.g} steps={RECIPE_STEPS} href={stepHref({ ...basket, draft: { ...draft, g: 99999 } })} label={draft.name} />
                   {removeLink(basketHref({ ...basket, draft: null }), draft.name)}
                 </li>
               )}
               {usable.map(({ pick, recipe }) => (
                 <li key={pick.key}>
-                  <span className="buy-name"><Link prefetch={false} className="row-title" href={`/recipes/${pick.key}`}>{recipe.title_vi}</Link><span className="row-sub block">Nguyên bộ</span></span>
+                  <span className="buy-name"><Link prefetch={false} className="row-title" href={`/recipes/${pick.key}`}>{recipe.title_vi}</Link><span className="row-sub block">Nguyên bộ <MadeLink className="chip" href={`/recipes/${pick.key}/dat-lam?g=${pick.g}`} name={recipe.title_vi} /></span></span>
                   <GramStep value={pick.g} steps={RECIPE_STEPS} href={stepHref({ ...basket, recipes: setPick(picks, { ...pick, g: 99999 }, MAX_RECIPES) })} label={recipe.title_vi} />
                   {removeLink(basketHref({ ...basket, recipes: picks.filter((p) => p.key !== pick.key) }), recipe.title_vi)}
                 </li>

@@ -7,6 +7,7 @@ import ProTemplates from '@/components/recipes/ProTemplates'
 import DesignForm from '@/components/recipes/DesignForm'
 import { loadMySkin, skinMatches } from '@/lib/my-skin'
 import { categoryIcon } from '@/lib/tile-icons'
+import MadeLink from '../made/MadeLink'
 import SkinMatchBadge from '../skin/SkinMatchBadge'
 
 const REQ_CHIP: Record<string, string> = { quoted: 'ai', paid: 'mint', in_progress: 'mint', shipped: 'mint', delivered: 'mint', cancelled: 'danger' }
@@ -112,6 +113,7 @@ export default async function ProTab({ dat, hs, q, loai }: { dat?: boolean; hs?:
                 </div>
                 {(r.benefits_vi || r.description_vi) && <p className="small">{(r.benefits_vi || r.description_vi)!.slice(0, 160)}{(r.benefits_vi || r.description_vi)!.length > 160 ? '…' : ''}</p>}
                 {r.target_users_vi && <p className="muted small m-0">Dành cho: {r.target_users_vi.slice(0, 100)}{r.target_users_vi.length > 100 ? '…' : ''}</p>}
+                <MadeLink className="btn secondary pill small-btn tile-made" href={`/recipes/${r.slug}/dat-lam`} name={r.title_vi} />
               </article>
             ))}
           </div>

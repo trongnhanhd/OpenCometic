@@ -65,7 +65,7 @@ export const SECTIONS = [
       { href: '/sharing/wanted', label: 'Tin cần', icon: 'search', needs: 'sharing' },
       { href: '/group-buys', label: 'Mua chung', icon: 'groups', needs: 'group_buys' },
       { href: '/shopping', label: 'Giỏ đi chợ', icon: 'shopping_cart', hint: 'Danh sách mua cho nhiều công thức' },
-      { href: '/cua-toi/don-hang', label: 'Đơn đã mua', icon: 'local_shipping', hint: 'Bộ kit đã đặt, theo dõi giao hàng', member: true, needs: 'orders' },
+      { href: '/cua-toi/don-hang', label: 'Đơn đã mua', icon: 'local_shipping', hint: 'Bộ kit và đơn đặt làm, theo dõi giao hàng', member: true, needs: 'orders' },
     ],
   },
   {
@@ -131,7 +131,7 @@ export const section = (key: SectionKey): Section => SECTIONS.find((s) => s.key 
 /** Trang đứng riêng: trang nhập liệu, trang chuyển hướng, trang mở từ một nút cụ thể */
 export const ALONE = [
   '/my', '/my/collections', '/my/favorites', '/login', '/nang-cap', '/nang-cap/cua-hang-mau', '/en', '/offline', '/top', '/exclusive', '/huy-thu',
-  '/community/new', '/ingredients/propose', '/kits/new', '/suppliers/lien-ket', '/skin-match/ban-do', '/lab/phieu', '/cua-toi/don-hang/phieu',
+  '/community/new', '/ingredients/propose', '/kits/new', '/suppliers/lien-ket', '/skin-match/ban-do', '/lab/phieu', '/lab/dat-lam', '/cua-toi/don-hang/phieu',
 ]
 
 /** Trang đang mở thuộc khu nào, tab nào. Nhiều tab cùng đường dẫn thì chọn tab khớp nhiều tham số nhất. */

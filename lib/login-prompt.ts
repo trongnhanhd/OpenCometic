@@ -11,6 +11,7 @@ export const LOGIN_WHY = {
   save: { title: 'Đăng nhập miễn phí để lưu công thức', then: 'Xong là công thức được lưu luôn, không phải bấm lại.' },
   cost: { title: 'Đăng nhập miễn phí để tính giá vốn và mua bộ kit', then: 'Xong là mở phần giá và nơi mua của công thức này.' },
   kit: { title: 'Đăng nhập miễn phí để đặt mua bộ kit', then: 'Xong là bạn quay lại đúng bộ kit đang chọn.' },
+  made: { title: 'Đăng nhập miễn phí để đặt làm', then: 'Xong là trang đặt làm mở ra với đúng công thức này.' },
   shop: { title: 'Đăng nhập miễn phí để đi chợ cho mẻ này', then: 'Xong là danh sách mua được điền sẵn.' },
   pantry: { title: 'Đăng nhập miễn phí để ghi nguyên liệu vào tủ của bạn', then: 'Xong là bạn quay lại đúng chỗ đang xem trong thư viện.' },
   post: { title: 'Đăng nhập miễn phí để đăng bài và trả lời', then: 'Xong là trình soạn bài mở ra ngay.' },

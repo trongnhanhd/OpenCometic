@@ -9,7 +9,7 @@ import { formatVnd } from '@/lib/labels'
 import { shortfall } from '@/lib/ingredients'
 import { OFFER_KIND, fmtAmount, myArea, offerPrice } from '@/lib/sharing'
 import BuyTabs from '@/components/recipes/BuyTabs'
-import { loadMarketOpen } from '@/lib/market-open'
+import { sellsKit } from '@/lib/market-open'
 import { KIT_SELECT, kitPrice, shipText, type Kit } from '@/lib/kits'
 import { LISTING_SELECT, PRICE_STAT_SELECT, cheapestListing, fmtGram, goHref, listingVndPerG, per100g, webSearch, type Listing, type PriceStat } from '@/lib/suppliers'
 
@@ -39,6 +39,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
     return (
       <article>
         {crumbs}
+        <BuyTabs recipe={r} grams={batch} here="mua" />
         <header className="page-head"><h1>Đi chợ nguyên liệu</h1></header>
         <div className="card paywall">
           <strong>Danh sách mua cho công thức Pro dành cho thành viên Pro.</strong>
@@ -118,14 +119,13 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
   const ingNameOf = new Map(rows.map((x) => [x.ingredient.id, x.ingredient.name_vi]))
   // Bộ kit cân sẵn cho công thức này (mua nhanh thay vì đi chợ từng món)
   const { data: kitData } = await supabase.from('recipe_kits').select(KIT_SELECT).eq('recipe_id', r.id).eq('status', 'open').order('price_vnd').limit(3)
-  const shopKit = r.status === 'published' && (await loadMarketOpen()).kit_shop && (await supabase.rpc('kit_sellable', { p_recipe_id: r.id })).data === true
   const kits = ((kitData ?? []) as unknown as Kit[]).filter((k) => k.seller_id !== user?.id)
 
   return (
     <article>
       {crumbs}
       <RecipeJourney slug={r.slug} />
-      {shopKit && <BuyTabs slug={r.slug} grams={batch} here="mua" loggedIn={!!user} />}
+      <BuyTabs recipe={r} grams={batch} here="mua" />
       <header className="page-head">
         <h1>Đi chợ nguyên liệu</h1>
         <p className="lead">Danh sách cần mua cho mẻ <strong>{fmtGram(batch)}</strong> “{r.title_vi}”{anyShop && ', kèm cửa hàng có giá tốt nhất theo báo giá của cộng đồng'}.</p>
@@ -160,7 +160,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
         </div>
       )}
 
-      {!anyShop && !shopKit && kits.length === 0 && (
+      {!anyShop && kits.length === 0 && !(await sellsKit(r.id, r.status)) && (
         <p className="notice small">Công thức này chưa có giá và bộ kit. Bạn vẫn xem được lượng cần mua của từng nguyên liệu và nơi tìm mua ở dưới.</p>
       )}
 

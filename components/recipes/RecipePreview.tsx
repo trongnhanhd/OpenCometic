@@ -4,12 +4,14 @@ import LoginLink from '@/components/auth/LoginLink'
 import Icon from '@/components/Icon'
 import JsonLd from '@/components/JsonLd'
 import ShareButtons from '@/components/ShareButtons'
+import MadeBanner from '@/components/made/MadeBanner'
 import SkinMatchBadge from '@/components/skin/SkinMatchBadge'
 import WarningGroups from '@/components/WarningGroups'
 import UseNotes from './UseNotes'
 import { autoRole } from '@/lib/ingredients'
 import { CATEGORY, DIFFICULTY, LICENSE_NAME, LICENSE_URL, PRODUCT_TYPE, SKIN, label } from '@/lib/labels'
 import { regionName } from '@/lib/legal'
+import type { MadeQuote } from '@/lib/made'
 import type { FullRecipe } from '@/lib/recipes'
 import { breadcrumbLd, howToLd } from '@/lib/seo'
 import type { SkinMatch } from '@/lib/skin'
@@ -31,8 +33,8 @@ const temp = (p: { temp_min: number | null; temp_max: number | null }) =>
  * Quy đổi gam, chấm da, lưu, chỉnh và mua thì mở hộp đăng nhập ngay tại chỗ.
  * Công thức Pro chỉ có phần giới thiệu: CSDL không gửi tỷ lệ và các bước cho khách, chỗ làm mờ không chứa số thật.
  */
-export default function RecipePreview({ r, buyKit, match }: {
-  r: FullRecipe; /** OpenCosmetic đóng được bộ kit cho công thức này */ buyKit: boolean; /** Độ hợp với làn da khách đã chọn */ match?: SkinMatch
+export default function RecipePreview({ r, buyKit, made, match }: {
+  r: FullRecipe; /** OpenCosmetic đóng được bộ kit cho công thức này */ buyKit: boolean; /** Giá đặt làm sẵn; trống khi chưa nhận đơn */ made: MadeQuote | null; /** Độ hợp với làn da khách đã chọn */ match?: SkinMatch
 }) {
   const path = `/recipes/${r.slug}`
   const premium = r.visibility === 'premium'
@@ -78,6 +80,7 @@ export default function RecipePreview({ r, buyKit, match }: {
           {!!r.target_regions?.length && <div><dt>Đã kiểm tra quy định</dt><dd>{r.target_regions.map(regionName).join(', ')}</dd></div>}
         </dl>
       </header>
+      <MadeBanner quote={made} slug={r.slug} />
 
       <div className="layout-2">
         <div>

@@ -24,8 +24,8 @@ export async function cancelKitOrder(form: FormData) {
 }
 /** Người mua báo đã nhận hàng */
 export async function receiveKitOrder(form: FormData) {
-  return run(form, 'update_kit_order', { p_status: 'COMPLETED' }, 'Đã ghi nhận bạn nhận được hàng. Chúc mẻ đầu tiên suôn sẻ!')
+  return run(form, 'update_kit_order', { p_status: 'COMPLETED' }, 'Đã ghi nhận bạn nhận được hàng.')
 }
 export async function rateKitOrder(form: FormData) {
-  return run(form, 'rate_kit_order', { p_rating: Number(form.get('rating')) || 0, p_review: String(form.get('review') ?? '').trim().slice(0, 500) || null }, 'Cảm ơn bạn đã đánh giá bộ kit.')
+  return run(form, 'rate_kit_order', { p_rating: Number(form.get('rating')) || 0, p_review: String(form.get('review') ?? '').trim().slice(0, 500) || null }, 'Cảm ơn bạn đã đánh giá.')
 }

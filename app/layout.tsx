@@ -146,7 +146,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Nav market={market} />
           </div>
         </header>
-        <MarketProvider value={market}>
+        {/* Quản trị viên thấy nút Đặt làm cả khi chưa mở nhận đơn, để thử trước */}
+        <MarketProvider value={viewer?.isAdmin ? { ...market, made: true } : market}>
           <SkinProfileProvider initial={skin} loggedIn={!!viewer?.user}>
             <main className="container">
               {autoName && <NameNudge name={autoName} />}
