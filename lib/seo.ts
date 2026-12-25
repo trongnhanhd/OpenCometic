@@ -18,7 +18,7 @@ const TITLE_MAX = 65
  * Tiêu đề đầu tiên vừa độ dài; không cái nào vừa thì lấy cái cuối. Chỉ thêm tên trang khi còn chỗ:
  * Google đã hiện tên trang riêng ở trên, còn liều dùng hay loại da thì chỉ có trong tiêu đề.
  */
-function fitTitle(options: string[]) {
+export function fitTitle(options: string[]) {
   const t = options.find((o) => o.length <= TITLE_MAX) ?? options[options.length - 1]
   return (t + SUFFIX).length <= TITLE_MAX ? t + SUFFIX : t
 }
@@ -112,4 +112,35 @@ export const breadcrumbLd = (items: [name: string, path: string][]) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE_URL}${path}` })),
+})
+
+const PUBLISHER = { '@type': 'Organization', name: 'OpenCosmetic', url: `${SITE_URL}/`, logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon` } }
+/** Google cần ngày kèm múi giờ; bài đăng theo ngày ở Việt Nam */
+const atMorning = (day: string) => `${day}T08:00:00+07:00`
+
+/** Bài blog theo schema.org/BlogPosting. Tác giả là nhóm biên tập, không ghi tên chuyên gia khi không có người đó. */
+export const articleLd = (a: { title: string; description: string; path: string; published: string; updated?: string; section: string; words: number }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: a.title,
+  description: a.description,
+  image: [`${SITE_URL}${a.path}/opengraph-image`],
+  datePublished: atMorning(a.published),
+  dateModified: atMorning(a.updated ?? a.published),
+  author: { '@type': 'Organization', name: 'Nhóm biên tập OpenCosmetic', url: `${SITE_URL}/about` },
+  publisher: PUBLISHER,
+  mainEntityOfPage: `${SITE_URL}${a.path}`,
+  articleSection: a.section,
+  wordCount: a.words,
+  inLanguage: 'vi',
+})
+
+export const blogLd = (posts: { title: string; path: string; published: string; updated?: string }[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'Blog OpenCosmetic',
+  url: `${SITE_URL}/blog`,
+  inLanguage: 'vi',
+  publisher: PUBLISHER,
+  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE_URL}${p.path}`, datePublished: atMorning(p.published), dateModified: atMorning(p.updated ?? p.published) })),
 })

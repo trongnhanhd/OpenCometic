@@ -3,6 +3,8 @@ import { getViewer } from '@/lib/supabase/server'
 import { filtersHref, isFiltered, NO_FILTERS, parseFilters, type RawParams } from '@/lib/library-filters'
 import ProTab from '@/components/recipes/ProTab'
 import { ProStrip } from '@/components/recipes/ProPicks'
+import ReadMore from '@/components/blog/ReadMore'
+import { POSTS } from '@/lib/blog'
 import RankStrip from '@/components/recipes/RankStrip'
 import LibraryBrowser from '@/components/recipes/LibraryBrowser'
 import LibraryResults, { LIBRARY_PAGE } from '@/components/recipes/LibraryResults'
@@ -75,6 +77,7 @@ async function Library({ sp }: { sp: Search }) {
         {!isFiltered(filters) && <ProStrip />}
         {results}
         {rank}
+        {!isFiltered(filters) && <ReadMore posts={POSTS.slice(0, 4)} title="Đọc trước khi pha" all />}
       </LibraryBrowser>
     </>
   )

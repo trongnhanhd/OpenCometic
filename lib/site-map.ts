@@ -87,7 +87,7 @@ export const OFF_MAP: { bar: string; at: RegExp; hide?: boolean }[] = [
   { bar: 'Tra cứu thành phần', at: /^\/(giai-ma-nhan(\/|$)|legal$)/ },
   { bar: 'Làn da', at: /^\/(skin-match(\/ban-do)?|my\/skin|skin-research)$/ },
   { bar: 'Mua và trao đổi', at: /^\/(dat-lam-chung|lab\/dat-lam)$/ },
-  { bar: 'Học tự pha', at: /^\/guide$/ },
+  { bar: 'Học tự pha', at: /^\/(guide$|blog(\/|$))/ },
   { bar: 'Cộng đồng', at: /^\/(community(\/|$)|feed$)/ },
   { bar: 'Của tôi', at: /^\/my$/ },
   { bar: 'Đơn hàng', at: /^\/cua-toi\/don-hang(\/|$)/, hide: true },

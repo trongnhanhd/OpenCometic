@@ -21,6 +21,8 @@ import { viewerMark } from '@/lib/protect'
 import { getViewer } from '@/lib/supabase/server'
 import JsonLd from '@/components/JsonLd'
 import { breadcrumbLd, ingredientMeta } from '@/lib/seo'
+import ReadMore from '@/components/blog/ReadMore'
+import { postsAboutIngredient } from '@/lib/blog'
 import { ARTICLE_SOURCES, ingredientArticle, isBaseArticle } from '@/lib/ingredient-articles'
 import Flash from '@/components/Flash'
 import ReportButton from '@/components/ReportButton'
@@ -303,6 +305,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
               <p className="small muted">Số phần trăm ở phần {isBaseArticle(id) ? 'vai trò' : 'tác dụng'} là nồng độ trong nghiên cứu. Khi pha, theo liều thường dùng và giới hạn pháp lý trên trang này. Bài viết không thay lời khuyên của bác sĩ da liễu.</p>
             </section>
           )}
+          {!banned && <ReadMore posts={postsAboutIngredient(id)} title={`Bài viết về ${ing.name_vi}`} />}
 
           {!banned && labIng && fitScores.length > 0 && (
             <section className="ing-fit" aria-labelledby="hop-da">

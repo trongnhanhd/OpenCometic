@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import DocLayout from '@/components/DocLayout'
+import ReadMore from '@/components/blog/ReadMore'
+import { postBySlug } from '@/lib/blog'
 
 const TITLE = 'Bắt đầu từ đây: An toàn, Vệ sinh & Quy tắc Pha chế Chuẩn R&D'
 
@@ -19,8 +21,12 @@ const TOC = [
   { id: 'nhom-nhay-cam', label: 'Trẻ em, mang thai, da nhạy cảm' },
 ]
 
+/** Bài nên đọc ngay sau trang này */
+const NEXT = ['hoc-lam-my-pham-cho-nguoi-moi', 'cach-lam-toner-niacinamide-tai-nha', 'hoat-chat-duoc-yeu-thich-2026'].flatMap((s) => postBySlug(s) ?? [])
+
 export default function GuidePage() {
   return (
+    <>
     <DocLayout title={TITLE} toc={TOC}>
       <p className="lead">
         Tự làm mỹ phẩm tại nhà không phải là nấu ăn theo cảm tính, đó là hóa học ứng dụng trên làn da. Để đảm bảo sản phẩm bạn làm ra an toàn,
@@ -73,5 +79,7 @@ export default function GuidePage() {
         <li>Nội dung trên OpenCosmetic không thay cho tư vấn y tế. Gặp kích ứng nặng hãy đi khám.</li>
       </ul>
     </DocLayout>
+    <ReadMore posts={NEXT} title="Đọc tiếp để làm mẻ đầu tiên" all />
+    </>
   )
 }
