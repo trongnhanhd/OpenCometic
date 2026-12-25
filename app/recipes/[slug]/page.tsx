@@ -24,7 +24,7 @@ import { endorseRecipe, withdrawEndorsement } from './endorse-actions'
 import { ENDORSEMENT_SELECT, type Endorsement } from '@/lib/endorsements'
 import { SITE_URL } from '@/lib/supabase/env'
 import {
-  CATEGORY, COST, DIFFICULTY, EXCLUSIVE_LICENSE_NAME, LICENSE_NAME, LICENSE_URL, PREMIUM_LICENSE_NAME, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, SKIN_TYPE, WARNING_CATEGORY, formatVnd, label,
+  CATEGORY, COST, DIFFICULTY, EXCLUSIVE_LICENSE_NAME, LICENSE_NAME, LICENSE_URL, PREMIUM_LICENSE_NAME, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, SKIN_TYPE, WARNING_CATEGORY, formatVnd, label, viPercents,
 } from '@/lib/labels'
 import Warnings from '@/components/Warnings'
 import { splitWarnings, visibleWarnings } from '@/lib/warning-tabs'
@@ -200,7 +200,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const premiumMissing = premiumList.filter((c) => !c.ok).length
   const premiumGroups = [...new Set(premiumList.map((c) => c.group_vi))]
   type Check = { level: 'error' | 'notice'; code: string; message: string }
-  const checkList = (checks ?? []) as Check[]
+  const checkList = ((checks ?? []) as Check[]).map((c) => ({ ...c, message: viPercents(c.message) }))
   const checkErrors = checkList.filter((c) => c.level === 'error')
   // Trùng tên / thành phần và số lượt gửi duyệt còn lại; CSDL cũng tự chặn khi gửi
   const [{ data: dupRows }, { data: quotaRows }, { data: gateRows }] = showChecks
@@ -1133,7 +1133,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         {isPremiumRecipe ? <Link href="/nang-cap">Công thức Pro</Link> : <Link href="/">Công thức mở</Link>}
         <span aria-hidden="true">/</span><span>{r.title_vi}</span>
       </nav>
-      {isAuthor && <RecipeJourney slug={r.slug} />}
+      {isAuthor && <RecipeJourney slug={r.slug} card="now" />}
 
       {archived && (
         <div className="notice status-notice">

@@ -11,7 +11,7 @@ export const STOPS: { key: StopKey; title: string; hint: string; optional?: bool
   { key: 'brief', title: 'Yêu cầu', hint: 'Sản phẩm gì, cho ai' },
   { key: 'formula', title: 'Thành phần', hint: 'Chọn nguyên liệu, tỷ lệ đủ 100%' },
   { key: 'steps', title: 'Cách làm', hint: 'Các bước pha, pH mục tiêu' },
-  { key: 'cost', title: 'Giá và bộ kit', hint: 'Giá vốn, nơi mua', optional: true },
+  { key: 'cost', title: 'Giá và nơi mua', hint: 'Giá vốn, nơi mua', optional: true },
   { key: 'check', title: 'Kiểm tra', hint: 'Xem lại rồi lưu nháp' },
   { key: 'review', title: 'Gửi duyệt', hint: 'Điều hành viên xem độ an toàn' },
   { key: 'make', title: 'Làm mẻ thử', hint: 'Đi chợ, làm từng bước, ghi mẻ' },
@@ -63,9 +63,20 @@ export type Task = {
   href?: string
 }
 export type Stop = { key: StopKey; done: boolean; now: boolean; /** số việc bắt buộc còn lại */ left: number; /** đang chờ (người duyệt, ngày kiểm tra), không chặn chặng sau: chữ hiện dưới tên chặng */ wait?: string; /** nơi của chặng: bấm biểu tượng là tới đó */ href?: string; /** việc cần làm ở chặng này */ guide?: Task }
+/** Màu của một chặng: xanh đã xong, đỏ đang dừng ở đây, vàng còn thiếu. off: xám, khi chưa có công thức nào hoặc đã bấm kết thúc nên không nhắc nữa */
+export type Tone = 'done' | 'now' | 'todo' | 'off'
+export const toneOf = (s: Pick<Stop, 'done' | 'now'>, j: Pick<Journey, 'idle' | 'closed'> = {}): Tone => (s.now ? 'now' : s.done ? 'done' : j.idle || j.closed ? 'off' : 'todo')
+/** Chữ đi kèm màu, để không phải đoán theo màu */
+export function toneText(s: Stop, j: Pick<Journey, 'idle' | 'closed'> = {}): string {
+  const tone = toneOf(s, j)
+  if (tone === 'now') return j.idle ? 'Bắt đầu từ đây' : 'Đang dừng ở đây'
+  if (tone === 'done') return 'Đã xong'
+  if (tone === 'off') return j.closed ? 'Đã bỏ qua' : 'Chưa bắt đầu'
+  return s.wait ?? (s.left ? `Còn ${s.left} việc` : STOPS[stopIndex(s.key)].optional ? 'Chưa làm, bỏ qua được' : 'Chưa làm')
+}
 /** Một ngày hẹn sắp tới: kiểm tra mẻ hoặc bổ sung mục hồ sơ */
 export type Appointment = { day: string; text: string; href: string }
-export type Journey = { /** hồ sơ đang dùng của công thức */ dossier?: { id: string; status: string }; /** lịch hẹn sắp tới, gần trước */ dates?: Appointment[]; stops: Stop[]; /** đã đi hết: hồ sơ sẵn sàng, hoặc người dùng đã bấm kết thúc */ finished?: boolean; /** người dùng đã bấm kết thúc */ closed?: boolean; /** không còn việc bắt buộc (đã xong, chỉ còn việc tuỳ chọn, hoặc đang chờ hẹn): không chặng nào có chấm */ rest?: boolean; task: Task; alt?: { text: string; href: string; /** mã công thức: nút này ghi nhận kết thúc */ end?: string } }
+export type Journey = { /** chưa theo công thức nào: bản đồ chỉ mời bắt đầu */ idle?: boolean; /** hồ sơ đang dùng của công thức */ dossier?: { id: string; status: string }; /** lịch hẹn sắp tới, gần trước */ dates?: Appointment[]; stops: Stop[]; /** đã đi hết: hồ sơ sẵn sàng, hoặc người dùng đã bấm kết thúc */ finished?: boolean; /** người dùng đã bấm kết thúc */ closed?: boolean; /** không còn việc bắt buộc (đã xong, chỉ còn việc tuỳ chọn, hoặc đang chờ hẹn): không chặng nào có chấm */ rest?: boolean; task: Task; alt?: { text: string; href: string; /** mã công thức: nút này ghi nhận kết thúc */ end?: string } }
 
 export type EditorState = {
   step: number
@@ -159,6 +170,7 @@ export function editorJourney(e: EditorState, skipped: string[] = [], /** công 
     formula: !left('formula'),
     steps: !!e.items && !left('steps'),
     cost: !!e.items && !left('formula') && !e.unpriced,
+    check: !!saved && !hard.length,
   }
   // Các chặng sau cần công thức đã lưu
   const later = (k: StopKey): Task => saved ? { stop: k, text: STOPS[stopIndex(k)].hint, why: ABOUT[k], cta: 'Mở', href: laterHref(k, saved) } : ({ stop: k, text: 'Lưu công thức trước', why: `${ABOUT[k]} Chặng này mở sau khi lưu.`, cta: 'Lưu nháp', act: { do: 'save' } })
@@ -169,7 +181,7 @@ export function editorJourney(e: EditorState, skipped: string[] = [], /** công 
 export function startJourney({ rest = false, resume }: { rest?: boolean; resume?: { slug: string; title: string } } = {}): Journey {
   const start = (k: StopKey): Task => ({ stop: k, text: STOPS[stopIndex(k)].hint, why: ABOUT[k], cta: 'Tạo công thức', href: '/recipes/new' })
   const task = { ...start('brief'), text: rest ? 'Tạo công thức mới' : 'Tạo công thức đầu tiên' }
-  return { rest, task, alt: resume && { text: `Làm tiếp ${resume.title}`, href: recipeBase(resume.slug) }, stops: STOPS.map((s, i) => ({ key: s.key, done: false, now: i === 0 && !rest, left: 0, href: i < EDITOR_STOPS ? `/recipes/new#${EDITOR_AT[i]}` : undefined, guide: i ? start(s.key) : task })) }
+  return { idle: true, rest, task, alt: resume && { text: `Làm tiếp ${resume.title}`, href: recipeBase(resume.slug) }, stops: STOPS.map((s, i) => ({ key: s.key, done: false, now: i === 0 && !rest, left: 0, href: i < EDITOR_STOPS ? `/recipes/new#${EDITOR_AT[i]}` : undefined, guide: i ? start(s.key) : task })) }
 }
 
 /** Bản đồ của công thức mới đang soạn ở một thẻ trình duyệt khác: chỉ để xem đã tới đâu, muốn làm tiếp thì quay lại thẻ đó */
@@ -199,12 +211,17 @@ export type SavedState = {
   status: string
   /** người soạn đã bấm kết thúc; sửa lại công thức thì bản đồ nhắc tiếp */
   closed?: boolean
-  /** số lỗi kiểm tra tự động; null khi chưa tính */
-  errors: number | null
+  /** lỗi kiểm tra tự động (validate_recipe); null khi chưa tính */
+  errors: { code: string; message: string }[] | null
+  /** số nguyên liệu chưa có giá; bỏ trống khi chưa tính */
+  unpriced?: number
   makes: SavedMake[]
   /** next: mục nên bổ sung trước; null khi mọi mục đạt; bỏ trống khi chưa chấm hồ sơ */
   dossier: { id: string; status: string; ok?: number; total?: number; next?: number | null; /** nhãn chỉ còn thiếu số tiếp nhận, thứ có sau khi công bố */ onlyNumber?: boolean; reminders?: Reminders | null } | null
 }
+
+/** Lỗi kiểm tra tự động sửa ở chặng nào; mã không có ở đây là lỗi của bảng thành phần */
+const ERROR_STOP: Record<string, StopKey> = { no_region: 'brief', no_steps: 'steps', no_ph: 'steps', ph_range: 'steps', acid_preservative_ph: 'steps' }
 
 /** Thứ tự bổ sung hồ sơ: mục tự điền được trước, giấy tờ xin nơi bán, phiếu kiểm nghiệm, sau cùng là đánh giá an toàn (cần đủ các mục kia) */
 export const DOSSIER_ORDER = [8, 10, 1, 2, 3, 7, 5, 4, 6, 9]
@@ -244,6 +261,10 @@ export function savedJourney(r: SavedState, today = new Date()): Journey | null 
   const published = r.status === 'published'
   const review = `${base}#gui-duyet`
   const pif = r.dossier ? `/my/pif/${r.dossier.id}#san-sang` : `/my/pif?recipe=${encodeURIComponent(r.slug)}#xem-truoc`
+  const errors = r.errors ?? []
+  const faults = (k: StopKey) => errors.filter((x) => (ERROR_STOP[x.code] ?? 'formula') === k)
+  const broken = STOPS.find((s) => faults(s.key).length)
+  const toEdit = (k: StopKey) => `${base}/edit#${EDITOR_AT[stopIndex(k)]}`
   const makes = [...r.makes].sort((a, b) => b.made_on.localeCompare(a.made_on) || b.id - a.id)
   const due = makes.find((m) => m.stabDue > 0 || dueWeeks(m.made_on, m.weeks, today).length > 0)
   const nextDay = makes.length && !due ? nextCheckDay(makes) : null
@@ -263,10 +284,11 @@ export function savedJourney(r: SavedState, today = new Date()): Journey | null 
   if (r.status === 'rejected') {
     task = { stop: 'review', text: 'Sửa theo ghi chú của người duyệt', why: 'Lưu xong công thức về nháp, bạn gửi duyệt lại được ngay.', cta: 'Mở trình soạn', href: `${base}/edit` }
   } else if (r.status === 'draft') {
-    task = r.errors
-      ? { stop: 'review', text: `Sửa ${r.errors} lỗi`, why: 'Danh sách lỗi nằm ở khung Kiểm tra tự động.', cta: 'Xem lỗi', href: review }
+    task = broken
+      ? { stop: broken.key, text: `Sửa ${faults(broken.key).length} lỗi`, why: faults(broken.key)[0].message, cta: 'Mở trình soạn', href: toEdit(broken.key) }
       : { stop: 'review', text: 'Gửi duyệt công thức', why: 'Điều hành viên xem độ an toàn. Gửi xong bạn làm mẻ thử được ngay, không phải đợi.', cta: 'Đến nút gửi', href: review }
-    alt = makes.length ? { text: 'Sang hồ sơ', href: pif } : { text: 'Làm mẻ thử trước', href: `${base}/make` }
+    // Còn lỗi (có thể là chất cấm hoặc vượt giới hạn) thì không mời làm mẻ
+    alt = broken ? { text: 'Xem mọi lỗi', href: review } : makes.length ? { text: 'Sang hồ sơ', href: pif } : { text: 'Làm mẻ thử trước', href: `${base}/make` }
   } else if (closed) {
     task = { stop: 'dossier', text: 'Đã kết thúc', why: 'Bản đồ không nhắc công thức này nữa. Muốn làm tiếp thì mở lại ở trang tổng kết.', cta: 'Xem tổng kết', href: finish }
     alt = { text: 'Tạo công thức mới', href: '/recipes/new' }
@@ -300,6 +322,8 @@ export function savedJourney(r: SavedState, today = new Date()): Journey | null 
     alt = end
   }
 
+  /** Năm chặng đầu: lưu được bản nháp chưa có nghĩa là đã đủ */
+  const early = (k: StopKey) => (k === 'cost' ? !r.unpriced : k === 'check' ? !errors.length : !faults(k).length)
   const later: Partial<Record<StopKey, { done: boolean; href?: string }>> = {
     review: { done: published, href: published ? base : review },
     make: { done: makes.length > 0, href: `${base}/make` },
@@ -318,13 +342,17 @@ export function savedJourney(r: SavedState, today = new Date()): Journey | null 
     if (k === task.stop) return task
     const t = (text: string, why: string, cta: string, href: string): Task => ({ stop: k, text, why, cta, href })
     if (i < EDITOR_STOPS) {
-      if (editable) return t(`Sửa ${STOPS[i].title.toLowerCase()}`, ABOUT[k], 'Mở trình soạn', `${base}/edit#${EDITOR_AT[i]}`)
+      if (k === 'cost' && r.unpriced) return t(`Còn ${r.unpriced} nguyên liệu chưa có giá`, ABOUT.cost, 'Điền giá', editable ? toEdit(k) : '/my/prices')
+      if (k === 'check' && errors.length) return t(`Còn ${errors.length} lỗi`, 'Danh sách lỗi nằm ở khung Kiểm tra tự động.', 'Xem lỗi', review)
+      if (faults(k).length) return t(`Sửa ${faults(k).length} lỗi`, faults(k)[0].message, 'Mở trình soạn', toEdit(k))
+      if (editable) return t(`Sửa ${STOPS[i].title.toLowerCase()}`, ABOUT[k], 'Mở trình soạn', toEdit(k))
       return published
         ? t('Đã xuất bản', 'Trang gợi ý chỗ nên cải tiến dựa trên mẻ và đánh giá.', 'Cải tiến', `${base}/optimize`)
         : t('Rút về nháp để sửa', 'Bấm “Rút về nháp để sửa” ở trang công thức. Sửa xong thì gửi duyệt lại.', 'Đến nút rút', review)
     }
     if (k === 'review') {
       return published ? t('Đã duyệt và xuất bản', 'Mọi người xem và làm theo được.', 'Xem công thức', base)
+        : broken ? t('Sửa lỗi trước khi gửi', 'Danh sách lỗi nằm ở khung Kiểm tra tự động.', 'Xem lỗi', review)
         : t('Đang chờ duyệt', 'Có kết quả thì trang báo ở chuông thông báo. Trong lúc chờ cứ làm chặng sau.', 'Xem công thức', base)
     }
     if (k === 'make') {
@@ -355,11 +383,11 @@ export function savedJourney(r: SavedState, today = new Date()): Journey | null 
       const l = later[s.key]
       return {
         key: s.key,
-        done: l ? l.done : true,
+        done: l ? l.done : early(s.key),
         now: !rest && s.key === task.stop,
-        left: s.key === 'review' ? r.errors ?? 0 : 0,
+        left: s.key === 'check' ? errors.length : faults(s.key).length,
         wait: s.key === task.stop && !rest ? undefined : wait[s.key],
-        href: l ? l.href : editable ? `${base}/edit#${EDITOR_AT[i]}` : `${base}${PAGE_AT[i]}`,
+        href: l ? l.href : editable ? toEdit(s.key) : `${base}${PAGE_AT[i]}`,
         guide: guide(s.key, i),
       }
     }),

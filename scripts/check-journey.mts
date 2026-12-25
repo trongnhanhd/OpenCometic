@@ -2,7 +2,7 @@
  * Kiểm thử bản đồ tạo công thức (lib/journey.ts):
  *   node scripts/check-journey.mts
  */
-import { draftJourney, editorJourney, nextDossierItem, pickJourney, savedJourney, startJourney, STOPS, type EditorState, type SavedState } from '../lib/journey.ts'
+import { draftJourney, editorJourney, nextDossierItem, pickJourney, savedJourney, startJourney, STOPS, toneOf, toneText, type EditorState, type Journey, type SavedState } from '../lib/journey.ts'
 
 let failed = 0
 const eq = (got: unknown, want: unknown, msg: string) => {
@@ -49,14 +49,29 @@ eq(dot({}, full, 'gel'), 6, 'chấm: đã lưu, không sửa gì thêm thì ở 
 eq(draftJourney(editorJourney({ ...empty, title: 'Gel' }).stops).stops.findIndex((s) => s.now), 1, 'thẻ khác theo đúng chấm của bản đang soạn')
 
 eq(editorJourney({ ...full, step: 2 }).stops[4].guide?.act, { do: 'save' }, 'soạn xong khi đang ở bước 3: chặng 5 có nút lưu')
+/** d đã xong (xanh), n đang dừng (đỏ), t còn thiếu (vàng), o không nhắc (xám) */
+const tones = (j: Journey) => j.stops.map((s) => toneOf(s, j)[0]).join('')
+eq(tones(editorJourney(empty)), 'ntttttttt', 'màu: mới mở thì đỏ ở chặng 1, còn lại vàng')
+eq(tones(editorJourney({ ...full, step: 2, steps: 0, unpriced: 2 })), 'ddntttttt', 'màu: thiếu cách làm thì đỏ ở chặng 3, giá chưa điền là vàng')
+eq(tones(editorJourney({ ...full, title: '', noPct: 1 })), 'ntdtttttt', 'màu: đỏ ở chặng thiếu đầu tiên, chặng thiếu sau là vàng')
+eq(tones(editorJourney(full, [], 'gel')), 'dddddnttt', 'màu: đã lưu và đủ thì chặng 5 xanh, đỏ ở gửi duyệt')
+eq(tones(startJourney()), 'noooooooo', 'màu: chưa có công thức thì chỉ đỏ ở chặng 1, còn lại xám')
 
 console.log('Sau khi lưu')
 const today = new Date('2026-12-22T05:00:00Z')
-const base: SavedState = { slug: 'gel', status: 'draft', errors: 0, makes: [], dossier: null }
+const base: SavedState = { slug: 'gel', status: 'draft', errors: [], makes: [], dossier: null }
 const go = (r: Partial<SavedState>) => savedJourney({ ...base, ...r }, today)
 const make = { id: 7, made_on: '2026-12-20', weeks: [] as number[], stabDue: 0, stabDay: 0 }
 eq(go({})?.task.href, '/recipes/gel#gui-duyet', 'nháp: gửi duyệt')
-eq(go({ errors: 2 })?.task.text, 'Sửa 2 lỗi', 'nháp còn lỗi')
+const bad = (...codes: string[]) => ({ errors: codes.map((code) => ({ code, message: `Lỗi ${code}` })) })
+eq(go(bad('total', 'regulatory_limit', 'no_steps'))?.task, { stop: 'formula', text: 'Sửa 2 lỗi', why: 'Lỗi total', cta: 'Mở trình soạn', href: '/recipes/gel/edit#ed-formula' }, 'nháp còn lỗi: tới đúng chặng có lỗi, không phải nút gửi duyệt')
+eq(go(bad('total'))?.alt?.href, '/recipes/gel#gui-duyet', 'nháp còn lỗi: không mời làm mẻ')
+eq(tones(go(bad('total', 'no_steps'))!), 'dntdttttt', 'màu: nháp lỗi thành phần và cách làm')
+eq(tones(go(bad('no_region'))!), 'ndddttttt', 'màu: chưa chọn khu vực thì đỏ ở chặng 1')
+eq(tones(go({ unpriced: 3 })!), 'dddtdnttt', 'màu: nháp đủ, chưa có giá')
+eq(go({ unpriced: 3 })?.stops[3].guide?.text, 'Còn 3 nguyên liệu chưa có giá', 'chặng giá nói còn thiếu bao nhiêu')
+eq(tones(go({ status: 'pending_review' })!), 'dddddtntt', 'màu: chờ duyệt là vàng, đỏ ở làm mẻ')
+eq(toneText(go({ status: 'pending_review' })!.stops[5]), 'Đang chờ duyệt', 'chữ: chờ duyệt')
 eq(go({ status: 'rejected' })?.task.href, '/recipes/gel/edit', 'bị trả về: sửa')
 eq(go({ status: 'pending_review' })?.task.href, '/recipes/gel/make', 'chờ duyệt: sang làm mẻ thử, không phải đợi')
 eq(go({ status: 'pending_review' })?.stops.filter((s) => s.wait).map((s) => s.key).join(), 'review', 'chờ duyệt: chặng 6 báo đang chờ')
@@ -100,6 +115,9 @@ eq(dots({ status: 'draft', makes: [make], closed: true }), 'review', 'sửa lạ
 eq(dots({ status: 'published', makes: [old], dossier: { id: 'x', status: 'ready' } }), '', 'hồ sơ sẵn sàng: không còn chấm')
 eq(go({ status: 'pending_review', makes: [make] })?.alt?.end, 'gel', 'nút kết thúc ghi nhận đúng công thức')
 eq(go({})?.stops.length, STOPS.length, 'đủ chín chặng')
+const ended = go({ status: 'published', makes: [make], closed: true })!
+eq(tones(ended), 'dddddddoo', 'màu: đã kết thúc thì chặng bỏ qua là xám, không vàng')
+eq(toneText(ended.stops[8], ended), 'Đã bỏ qua', 'chữ: đã kết thúc')
 
 console.log('Bấm từng chặng')
 const guides = (r: Partial<SavedState>) => go(r)!.stops.map((s) => s.guide)

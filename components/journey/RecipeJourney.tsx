@@ -1,4 +1,4 @@
-import type { Journey, Task } from '@/lib/journey'
+import { stopIndex, STOPS, type Journey, type Task } from '@/lib/journey'
 import { loadJourneys } from '@/lib/journey-load'
 import { getViewer } from '@/lib/supabase/server'
 import Link from 'next/link'
@@ -9,10 +9,10 @@ import OwnMap from './OwnMap'
 
 /**
  * Bản đồ của một công thức đã lưu, chỉ hiện với chính người soạn: cột biểu tượng ở mép trái trang.
- * card: thêm khung việc tiếp theo ngay trong trang, cho trang cần chỉ rõ lối sang chặng sau.
+ * card: thêm khung việc tiếp theo ngay trong trang, cho trang cần chỉ rõ lối sang chặng sau; 'now': chỉ khi còn việc bắt buộc.
  * next: thay việc tiếp theo khi trang đang mở chính là nơi làm việc đó, để nút không dẫn về chỗ đang đứng.
  */
-export default async function RecipeJourney({ slug, card = false, next }: { slug: string | null | undefined; card?: boolean; next?: Partial<Task> }) {
+export default async function RecipeJourney({ slug, card = false, next }: { slug: string | null | undefined; card?: boolean | 'now'; next?: Partial<Task> }) {
   if (!slug) return null
   const { supabase, user } = await getViewer()
   if (!user) return null
@@ -25,17 +25,19 @@ export default async function RecipeJourney({ slug, card = false, next }: { slug
   return (
     <>
       <OwnMap slug={r.slug} />
-      {card && <NextCard journey={journey} />}
+      {card && !(card === 'now' && journey.rest) && <NextCard journey={journey} />}
       <JourneyBar journey={journey} slug={r.slug} />
     </>
   )
 }
 
-export function NextCard({ journey: { task, alt, finished } }: { journey: Journey }) {
+export function NextCard({ journey: { task, alt, finished, rest } }: { journey: Journey }) {
+  const at = stopIndex(task.stop)
   return (
-    <section className="next-stop no-print mb-m" aria-label="Việc tiếp theo">
-      <Icon name={finished ? 'check_circle' : 'explore'} />
+    <section className={`next-stop no-print mb-m${rest ? '' : ' now'}`} aria-label="Việc tiếp theo">
+      <Icon name={finished ? 'check_circle' : rest ? 'explore' : 'flag'} />
       <div>
+        {!rest && <div className="small">Đang dừng ở chặng {at + 1}/{STOPS.length}: {STOPS[at].title}</div>}
         <strong>{task.text}</strong>
         <div className="small muted">{task.why}</div>
       </div>

@@ -155,6 +155,8 @@ export const AVOID: Record<string, { label: string; codes: string[]; byName?: bo
 /** Ưu tiên cũ của hồ sơ nói cùng một điều với chất cần tránh */
 export const PREFERENCE_AVOID: Record<string, string> = { fragrance_free: 'fragrance', essential_oil_free: 'essential_oil', no_nut_oils: 'tree_nut' }
 
+/** Số phần trăm trong lời báo của cơ sở dữ liệu (1.000%, 0.5%) viết kiểu Việt Nam: 1%, 0,5% */
+export const viPercents = (text: string) => text.replace(/(\d+)\.(\d+)(?=\s?%)/g, (_, a: string, b: string) => { const d = b.replace(/0+$/, ''); return d ? `${a},${d}` : a })
 export const formatVnd = (n: number | null | undefined) => (n == null ? '' : n.toLocaleString('vi-VN') + ' đ')
 
 /** Số ngày đã trôi qua từ một mốc thời gian */

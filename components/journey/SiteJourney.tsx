@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { draftJourney, startJourney, type Journey } from '@/lib/journey'
+import { mapHidden } from '@/lib/site-map'
 import JourneyBar from './JourneyBar'
 import { DRAFT_KEY, LAST_KEY, type OpenDraft } from './OwnMap'
 
@@ -23,7 +24,7 @@ const readDraft = () => {
 const listen = (cb: () => void) => { window.addEventListener('storage', cb); return () => window.removeEventListener('storage', cb) }
 
 /**
- * Bản đồ ở mọi trang của web chưa có bản đồ riêng: bám theo công thức đang xem, rồi công thức mới đang soạn ở thẻ khác,
+ * Bản đồ ở các trang chưa có bản đồ riêng (trừ trang quản lý, tài khoản, bán hàng, xem mapHidden): bám theo công thức đang xem, rồi công thức mới đang soạn ở thẻ khác,
  * rồi công thức làm gần nhất. Chưa có công thức nào, hoặc vừa làm xong, thì là bản đồ mời tạo công thức mới.
  */
 export default function SiteJourney({ signedIn }: { signedIn: boolean }) {
@@ -37,8 +38,9 @@ export default function SiteJourney({ signedIn }: { signedIn: boolean }) {
     const d = JSON.parse(raw) as OpenDraft
     return { title: d.title, journey: draftJourney(d.stops) }
   }, [raw])
+  const hidden = mapHidden(path)
   useEffect(() => {
-    if (!signedIn) return
+    if (!signedIn || hidden) return
     const own = OWN.test(path)
     if (own) loaded.current.at = 0
     const ctl = new AbortController()
@@ -54,7 +56,8 @@ export default function SiteJourney({ signedIn }: { signedIn: boolean }) {
     // Vừa chuyển trang thì dấu bản đồ riêng của trang cũ có thể còn nằm lại, nên chờ một nhịp rồi mới xem
     const timer = setTimeout(load, own ? 400 : 0)
     return () => { clearTimeout(timer); ctl.abort() }
-  }, [path, slug, signedIn])
+  }, [path, slug, signedIn, hidden])
+  if (hidden) return null
   if (signedIn && draft) return <JourneyBar key={path} journey={draft.journey} name={draft.title || 'Công thức mới'} className="site" />
   // Đang đọc lần đầu thì chưa hiện gì, chỉ giữ chỗ để nội dung không nhảy khi bản đồ hiện ra
   if (signedIn && current === undefined) return <span className="jbar site" hidden />

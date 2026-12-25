@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { nextDossierItem, savedJourney, type Journey, type SavedMake } from './journey'
+import { viPercents } from './labels'
 import { pendingReminders, vnToday, type Reminders } from './reminders'
 import { missingLabel, progress } from './pif'
 import { DOSSIER_SELECT, loadReadiness, normSnapshot, type DossierRow } from './pif-load'
@@ -17,6 +18,21 @@ async function scoreDossier(supabase: SupabaseClient, id: string) {
   const onlyNumber = missingLabel(snap, d).join() === 'notification_no'
   const p = progress(rules)
   return { ok: p.ok, total: p.total, next: nextDossierItem(rules, onlyNumber, pendingReminders(d.reminders, vnToday()).map((x) => x.no)), onlyNumber }
+}
+
+/** Số nguyên liệu chưa có giá nào, cùng các nguồn giá với trình soạn (loadOffers) */
+async function countUnpriced(supabase: SupabaseClient, recipeId: string): Promise<number> {
+  const { data } = await supabase.from('recipe_items').select('ingredient_id').eq('recipe_id', recipeId)
+  const ids = [...new Set(((data ?? []) as { ingredient_id: string }[]).map((x) => x.ingredient_id))].filter((x) => x !== 'ing_aqua')
+  if (!ids.length) return 0
+  const rows = await Promise.all([
+    supabase.from('my_ingredient_prices').select('ingredient_id').in('ingredient_id', ids),
+    supabase.from('my_supplier_quotes').select('ingredient_id').in('ingredient_id', ids),
+    supabase.from('supplier_price_stats').select('ingredient_id').in('ingredient_id', ids),
+    supabase.from('supplier_listings').select('ingredient_id').eq('status', 'visible').eq('in_stock', true).in('ingredient_id', ids),
+  ])
+  const priced = new Set(rows.flatMap((x) => (x.data ?? []) as { ingredient_id: string }[]).map((x) => x.ingredient_id))
+  return ids.filter((x) => !priced.has(x)).length
 }
 
 /** Bản đồ của các công thức do người dùng này soạn, theo mã công thức. Lỗi kiểm tra tự động và mục hồ sơ còn thiếu chỉ tính khi xem một công thức (withChecks). */
@@ -54,14 +70,17 @@ export async function loadJourneys(supabase: SupabaseClient, userId: string, rec
     }
   }
   await Promise.all(recipes.map(async (r) => {
-    const { data: checks } = withChecks && r.status === 'draft' ? await supabase.rpc('validate_recipe', { p_recipe_id: r.id }) : { data: null }
+    const [{ data: checks }, unpriced] = withChecks
+      ? await Promise.all([r.status === 'draft' ? supabase.rpc('validate_recipe', { p_recipe_id: r.id }) : { data: null }, countUnpriced(supabase, r.id)])
+      : [{ data: null }, undefined]
     const dossier = ((dossiers ?? []) as { id: string; recipe_id: string; status: string; reminders: Reminders | null }[]).find((d) => d.recipe_id === r.id) ?? null
     const score = withChecks && dossier && dossier.status !== 'ready' ? await scoreDossier(supabase, dossier.id) : null
     const j = savedJourney({
       slug: r.slug,
       status: r.status,
       closed: closed.has(r.id),
-      errors: checks ? (checks as { level: string }[]).filter((c) => c.level === 'error').length : null,
+      errors: checks ? (checks as { level: string; code: string; message: string }[]).filter((c) => c.level === 'error').map((c) => ({ ...c, message: viPercents(c.message) })) : null,
+      unpriced,
       makes: makes.filter((m) => m.recipe_id === r.id).map(saved),
       dossier: dossier && { ...dossier, ...score },
     })
