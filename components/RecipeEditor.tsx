@@ -26,6 +26,7 @@ import { editorChecks, formulaBase, pickBaseOil } from '@/lib/editor-checks'
 import { checkHazards } from '@/lib/hazards'
 import { isOpenQs } from '@/lib/qs'
 import Hazards from './Hazards'
+import MadeLink from '@/components/made/MadeLink'
 import Icon from './Icon'
 import HazardRules from './HazardRules'
 import { ProcessMap } from './make/Process'
@@ -894,6 +895,7 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
           {procIssues.length > 0 && step === STEPS.length - 1 && (
             <p className="small"><button type="button" className="link-btn" onClick={() => point('ed-proc')}>{procIssues.length} lưu ý về quy trình</button></p>
           )}
+          {slug && <MadeLink className="btn secondary pill block mt-s" href={`/recipes/${slug}/dat-lam`}>Đặt làm bản đã lưu</MadeLink>}
         </div>
       </aside>
       <OwnMap slug={slug} draft={slug ? undefined : { title: s.title_vi.trim(), stops: journey.stops.map(({ key, done, now }) => ({ key, done, now })) }} />

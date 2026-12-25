@@ -107,7 +107,7 @@ export async function toggleFavorite(form: FormData) {
   const { error } = str(form, 'on') === '1'
     ? await supabase.from('recipe_favorites').insert({ recipe_id: recipeId })
     : await supabase.from('recipe_favorites').delete().eq('recipe_id', recipeId).eq('user_id', user.id)
-  revalidatePath('/my/favorites')
+  revalidatePath('/my/collections')
   await back(slug, error ? { err: `Không lưu được: ${error.message}` } : { ok: str(form, 'on') === '1' ? 'Đã lưu vào công thức yêu thích.' : 'Đã bỏ khỏi công thức yêu thích.' }, '')
 }
 

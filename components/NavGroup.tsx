@@ -4,17 +4,17 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useRef, type MouseEvent, type KeyboardEvent } from 'react'
 import Icon from '@/components/Icon'
-import type { Menu } from '@/lib/features'
+import { menuKeyOf, type Menu } from '@/lib/features'
 import { onPath } from '@/lib/nav-path'
 
 /** Máy tính có chuột: bấm icon là vào thẳng trang đầu của nhóm, rê chuột để xem danh sách. Màn hình cảm ứng: bấm để mở danh sách. */
 const DESKTOP = '(hover: hover) and (min-width: 901px)'
 
 /** Một nhóm tính năng trên menu chính: icon + tên ngắn, mở ra danh sách tính năng của nhóm */
-export default function NavGroup({ group: { label, icon, items, also = [] } }: { group: Menu }) {
+export default function NavGroup({ group: { key, label, icon, items } }: { group: Menu }) {
   const path = usePathname() ?? '/'
   const hit = (href: string) => onPath(path, href)
-  const active = [...items.map((i) => i.href), ...also].some(hit)
+  const active = menuKeyOf(path) === key
   const ref = useRef<HTMLDetailsElement>(null)
   const desktop = () => typeof window !== 'undefined' && window.matchMedia(DESKTOP).matches
   const setOpen = (open: boolean) => { if (ref.current) ref.current.open = open }

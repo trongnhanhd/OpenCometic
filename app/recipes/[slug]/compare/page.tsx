@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe, type FullRecipe } from '@/lib/recipes'
 import { diffFields, diffItems, diffLines } from '@/lib/compare'
@@ -19,7 +19,9 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
   const after = await loadRecipe(supabase, slug)
   if (!after) notFound()
   const otherSlug = typeof sp.with === 'string' && sp.with ? sp.with : after.origin?.slug
-  const before = otherSlug ? await loadRecipe(supabase, otherSlug) : null
+  // Không có bản gốc và không chọn công thức nào thì không có gì để so: về trang công thức
+  if (!otherSlug) redirect(`/recipes/${after.slug}`)
+  const before = await loadRecipe(supabase, otherSlug)
 
   const back = <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/">Công thức</Link><span aria-hidden="true">/</span><Link href={`/recipes/${after.slug}`}>{after.title_vi}</Link><span aria-hidden="true">/</span><span>So sánh</span></nav>
   if (!before || before.id === after.id) {
@@ -28,8 +30,7 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
         {back}
         <header className="page-head"><h1>So sánh công thức</h1></header>
         <p className="empty-state">
-          {otherSlug ? 'Không tìm thấy công thức để so sánh, hoặc bạn không có quyền xem công thức đó.' : 'Công thức này không có bản gốc để so sánh.'}
-          {' '}Chọn công thức khác trong mục <Link href={`/recipes/${after.slug}#cay-phai-sinh`}>Cây phái sinh</Link>.
+          Không tìm thấy công thức để so sánh, hoặc bạn không có quyền xem công thức đó. Chọn công thức khác trong mục <Link href={`/recipes/${after.slug}#cay-phai-sinh`}>Cây phái sinh</Link>.
         </p>
       </article>
     )
@@ -67,7 +68,7 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
         <div className="card paywall">
           <strong>{changedItems.length} thay đổi thành phần và {stepChanges} dòng quy trình khác nhau.</strong>
           <p className="small">Bảng so sánh từng nguyên liệu, tỷ lệ trước và sau, pha và quy trình dành cho thành viên Pro. Thông số và nhãn INCI bên dưới vẫn xem được.</p>
-          {user ? <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link> : <Link className="btn pill" href={`/login?next=/recipes/${after.slug}/compare?with=${before.slug}`}>Đăng nhập</Link>}
+          {user ? <Link className="btn pill" href="/nang-cap#goi" data-pro="history" aria-haspopup="dialog">Nâng cấp Pro</Link> : <Link className="btn pill" href={`/login?next=/recipes/${after.slug}/compare?with=${before.slug}`}>Đăng nhập</Link>}
         </div>
       )}
 
@@ -75,7 +76,7 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
         <div className="card paywall">
           <strong>Một trong hai là công thức Pro.</strong>
           <p className="small">Thành viên Pro xem được so sánh thành phần, tỷ lệ và quy trình.</p>
-          {user ? <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link> : <Link className="btn pill" href={`/login?next=/recipes/${after.slug}/compare?with=${before.slug}`}>Đăng nhập</Link>}
+          {user ? <Link className="btn pill" href="/nang-cap#goi" data-pro="history" aria-haspopup="dialog">Nâng cấp Pro</Link> : <Link className="btn pill" href={`/login?next=/recipes/${after.slug}/compare?with=${before.slug}`}>Đăng nhập</Link>}
         </div>
       )}
 

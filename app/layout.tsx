@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 import { Playfair_Display, Raleway, Red_Hat_Mono } from 'next/font/google'
@@ -13,6 +14,7 @@ import NavMenus from '@/components/NavMenus'
 import Icon from '@/components/Icon'
 import LoginLink from '@/components/auth/LoginLink'
 import LoginModal from '@/components/auth/LoginModal'
+import ProModal from '@/components/pro/ProModal'
 import NameNudge from '@/components/auth/NameNudge'
 import NavGroup from '@/components/NavGroup'
 import NavLink from '@/components/NavLink'
@@ -21,6 +23,7 @@ import { menuGroups, type MarketOpen } from '@/lib/features'
 import SkinProfileProvider from '@/components/skin/SkinProfileProvider'
 import { loadMySkin } from '@/lib/my-skin'
 import { MarketProvider } from '@/components/MarketContext'
+import SectionTabs from '@/components/SectionTabs'
 import SiteJourney from '@/components/journey/SiteJourney'
 import { loadMarketOpen } from '@/lib/market-open'
 
@@ -83,7 +86,7 @@ async function Nav({ market }: { market: MarketOpen }) {
             ? <NavGroup key={g.key} group={g} />
             // Nhóm chỉ còn một trang thì vào thẳng, không cần danh sách
             : <NavLink key={g.key} className="nav-solo" href={g.items[0].href} also={g.also}><Icon name={g.icon} /><span>{g.label}</span></NavLink>)}
-          <NavLink className="nav-solo" href={mineHref}><Icon name="person" /><span>Của tôi</span></NavLink>
+          <NavLink className="nav-solo" href={mineHref} also={['/cua-toi', '/notifications']}><Icon name="person" /><span>Của tôi</span></NavLink>
         </div>
         <div className="nav-user">
           <span className="nav-theme"><ThemeToggle compact /></span>
@@ -143,16 +146,20 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Nav market={market} />
           </div>
         </header>
-        <MarketProvider value={market}>
+        {/* Quản trị viên thấy nút Đặt làm cả khi chưa mở nhận đơn, để thử trước */}
+        <MarketProvider value={viewer?.isAdmin ? { ...market, made: true } : market}>
           <SkinProfileProvider initial={skin} loggedIn={!!viewer?.user}>
             <main className="container">
               {autoName && <NameNudge name={autoName} />}
+              {/* Trang dựng sẵn (vd. /offline) chưa biết tham số địa chỉ nên cần Suspense */}
+              <Suspense><SectionTabs loggedIn={!!viewer?.user} /></Suspense>
               {children}
             </main>
           </SkinProfileProvider>
           <SiteMap />
         </MarketProvider>
         {ready && !viewer?.user && <LoginModal />}
+        {ready && <ProModal loggedIn={!!viewer?.user} isPremium={!!viewer?.isPremium} />}
         {/* Chân trang không tải trước: mỗi lần tải lại trang sẽ thêm chục request, dễ chạm giới hạn tần suất */}
         <footer className="site">
           <div className="container">
@@ -170,7 +177,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <Link prefetch={false} href="/about">Giới thiệu và giấy phép</Link>
                 <Link prefetch={false} href="/governance">Quy chế điều hành</Link>
                 <Link prefetch={false} href="/transparency">Minh bạch kiểm duyệt</Link>
-                <Link prefetch={false} href="/nang-cap#so-sanh">Gói Miễn phí và Pro</Link>
+                <Link prefetch={false} href="/nang-cap">Các gói và giá</Link>
                 {market.suppliers && <Link prefetch={false} href="/suppliers">Nơi bán nguyên liệu</Link>}
               </div>
               <div>

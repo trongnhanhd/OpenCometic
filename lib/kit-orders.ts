@@ -1,5 +1,12 @@
 /** Bộ kit do OpenCosmetic tự đóng gói từ công thức. Bộ kit thành viên đăng bán nằm ở lib/kits.ts. */
-export const KIT_SIZES = [100, 250, 500]
+export const KIT_SIZES = [50, 100, 200]
+export const KIT_DEFAULT_G = 100
+/** Bộ mua kèm. Giá từng bộ là tổng giá các món quản trị nhập ở trang Giá và kho; các món này khớp kit_basic_equipment() trong CSDL. */
+export const KIT_ADDONS = [
+  { key: 'chai-lo', label: 'Thêm bộ chai lọ chiết + giấy đo pH', ids: ['eq_jars', 'eq_ph_meter'] },
+  { key: 'nguoi-moi', label: 'Thêm bộ dụng cụ cơ bản cho người mới', ids: ['eq_scale', 'eq_beaker', 'eq_spatula'] },
+] as const
+export type KitAddonKey = (typeof KIT_ADDONS)[number]['key']
 export const KIT_MIN_G = 10
 export const KIT_MAX_G = 5000
 
@@ -47,19 +54,48 @@ export type KitSums = { goods: number; ship: number; total: number }
 /** Tổng tiền khi người mua chỉ lấy các món trong picked. Cùng cách tính với create_kit_order(), hàm đó sẽ kiểm tra lại. */
 export function kitTotals(kit: KitQuote, picked: KitItem[], pay: KitOrder['payment_method']): KitSums {
   const goods = picked.reduce((n, i) => n + Number(i.line_total_vnd ?? 0), 0)
-  const ship = kit.free_ship_from_vnd != null && goods >= kit.free_ship_from_vnd ? 0 : Math.max(0, kit.ship_fee_base_vnd - (pay === 'VIETQR' ? kit.vietqr_ship_discount_vnd : 0))
+  const ship = shipFee(goods, pay, kit.ship_fee_base_vnd, kit)
   return { goods, ship, total: goods + ship }
 }
+/** Phí gửi của đơn OpenCosmetic, khớp kit_ship_fee() trong CSDL */
+export const shipFee = (goods: number, pay: KitOrder['payment_method'], base: number, rule: { free_ship_from_vnd: number | null; vietqr_ship_discount_vnd: number }) =>
+  rule.free_ship_from_vnd != null && goods >= rule.free_ship_from_vnd ? 0 : Math.max(0, base - (pay === 'VIETQR' ? rule.vietqr_ship_discount_vnd : 0))
 
 /** Gói thường nhiều hơn một mẻ cần: số mẻ cùng cỡ làm được từ các gói nhận về. Trống khi chỉ đủ một mẻ hoặc chất thêm từng chút. */
 export function batchesText(i: KitItem) {
   const n = i.needed_gram && i.packed_gram ? Math.floor(i.packed_gram / i.needed_gram + 1e-9) : 0
-  return n < 2 ? null : n > 10 ? 'đủ hơn 10 mẻ' : `đủ ${n} mẻ`
+  return n < 2 ? null : n > 10 ? 'Đủ dùng cho hơn 10 mẻ' : `Đủ dùng cho ${n} mẻ`
 }
+
+const RETAIL_G = [10, 20, 30, 50, 100, 200, 500, 1000]
+/** Quy cách chiết lẻ gần nhất cho món chưa có trong kho: cần 3 g thì gợi ý gói 10 g */
+export function retailPack(need: number): { pack_gram: number; packs: number } {
+  const pack_gram = RETAIL_G.find((g) => g >= need - 1e-9) ?? RETAIL_G[RETAIL_G.length - 1]
+  return { pack_gram, packs: Math.max(1, Math.ceil(need / pack_gram - 1e-9)) }
+}
+/** Món kèm quy cách để hiện: chưa bán thì lấy quy cách gợi ý */
+export function shownPack(i: KitItem) {
+  if (i.pack_gram != null || i.needed_gram == null) return i
+  const p = retailPack(i.needed_gram)
+  return { ...i, ...p, packed_gram: p.packs * p.pack_gram }
+}
+
+export type KitAddon = { key: KitAddonKey; label: string; items: KitItem[]; price: number; /** đủ hàng để bán cả bộ */ ok: boolean; /** đã có giá */ priced: boolean }
+/** Hai bộ mua kèm theo báo giá. Thiếu giá hoặc thiếu hàng một món thì cả bộ chưa bán. */
+export const kitAddons = (kit: KitQuote): KitAddon[] => KIT_ADDONS.map((a) => {
+  const items = a.ids.flatMap((id) => kit.items.filter((i) => i.kind === 'equipment' && i.id === id))
+  const priced = items.length === a.ids.length
+  return { key: a.key, label: a.label, items, price: items.reduce((n, i) => n + Number(i.line_total_vnd ?? 0), 0), priced, ok: priced && items.every(canBuy) }
+})
 
 export type KitOrderStatus = 'PENDING_PAYMENT' | 'PAID' | 'SHIPPING' | 'COMPLETED' | 'CANCELLED'
 export type KitOrder = {
   id: string
+  /** kit: bộ nguyên liệu tự làm; made: OpenCosmetic làm sẵn (lib/made.ts) */
+  kind: 'kit' | 'made'
+  /** đơn đặt làm: số sản phẩm, mỗi sản phẩm nặng batch_size_gram */
+  quantity: number
+  difficulty: string | null
   user_id: string | null
   recipe_title: string
   batch_size_gram: number
@@ -75,7 +111,10 @@ export type KitOrder = {
   payment_code: string
   status: KitOrderStatus
   hold_until: string | null
+  carrier: string | null
   tracking_code: string | null
+  rating: number | null
+  review: string | null
   created_at: string
   /** nguyên liệu người mua không lấy */
   left_out: string[]
@@ -83,12 +122,13 @@ export type KitOrder = {
   items: { id: number; item_kind: string; name_vi: string; needed_gram: number | null; pack_gram: number | null; packs: number; line_total_vnd: number }[]
 }
 export const KIT_ORDER_SELECT =
-  'id, user_id, recipe_title, batch_size_gram, recipient, phone, province, address, note, goods_total_vnd, ship_fee_vnd, total_vnd, payment_method, payment_code, status, hold_until, tracking_code, created_at, left_out, recipe:recipes(slug), items:kit_order_items(id, item_kind, name_vi, needed_gram, pack_gram, packs, line_total_vnd)'
+  'id, kind, quantity, difficulty, user_id, recipe_title, batch_size_gram, recipient, phone, province, address, note, goods_total_vnd, ship_fee_vnd, total_vnd, payment_method, payment_code, status, hold_until, carrier, tracking_code, rating, review, created_at, left_out, recipe:recipes(slug), items:kit_order_items(id, item_kind, name_vi, needed_gram, pack_gram, packs, line_total_vnd)'
 
 export const PAY_LABEL: Record<KitOrder['payment_method'], string> = { VIETQR: 'Chuyển khoản VietQR', COD: 'Trả tiền khi nhận hàng (COD)' }
-const STATUS: Record<KitOrderStatus, string> = { PENDING_PAYMENT: 'Chờ thanh toán', PAID: 'Đã thanh toán', SHIPPING: 'Đang giao', COMPLETED: 'Hoàn tất', CANCELLED: 'Đã huỷ' }
-/** Đơn COD không chờ chuyển tiền mà chờ đóng gói */
-export const orderStatus = (o: Pick<KitOrder, 'status' | 'payment_method'>) => (o.status === 'PENDING_PAYMENT' && o.payment_method === 'COD' ? 'Chờ gửi hàng' : STATUS[o.status])
+const STATUS: Record<KitOrderStatus, string> = { PENDING_PAYMENT: 'Chờ thanh toán', PAID: 'Đang đóng gói', SHIPPING: 'Đang giao', COMPLETED: 'Hoàn thành', CANCELLED: 'Đã huỷ' }
+/** Đơn COD không chờ chuyển tiền mà chờ đóng gói (đơn đặt làm: chờ làm) */
+export const orderStatus = (o: Pick<KitOrder, 'status' | 'payment_method' | 'kind'>) =>
+  o.status === 'PAID' || (o.status === 'PENDING_PAYMENT' && o.payment_method === 'COD') ? (o.kind === 'made' ? 'Đang làm' : 'Đang đóng gói') : STATUS[o.status]
 /** Các bước của một đơn để vẽ thanh tiến trình */
 export const orderSteps = (o: Pick<KitOrder, 'payment_method'>): KitOrderStatus[] => (o.payment_method === 'COD' ? ['PENDING_PAYMENT', 'SHIPPING', 'COMPLETED'] : ['PENDING_PAYMENT', 'PAID', 'SHIPPING', 'COMPLETED'])
 /** Đơn VietQR chưa trả tiền mà đã quá hạn giữ hàng: người khác đặt trước là mất hàng */
@@ -101,5 +141,7 @@ const gram = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 })
 export const fmtG = (n: number) => `${gram.format(Number(n))} g`
 /** "2 gói 50 g"; dụng cụ là "1 món" */
 export const packText = (i: { packs: number; pack_gram: number | null }) => (i.pack_gram == null ? `${i.packs} món` : i.packs === 1 ? `1 gói ${fmtG(i.pack_gram)}` : `${i.packs} gói ${fmtG(i.pack_gram)}`)
+/** Cỡ đơn viết cho người đọc: "Mẻ 100 g", hoặc "2 × 100 g" với đơn đặt làm */
+export const orderSize = (o: Pick<KitOrder, 'kind' | 'quantity' | 'batch_size_gram'>) => (o.kind === 'made' ? `${o.quantity} × ${fmtG(o.batch_size_gram)}` : `Mẻ ${fmtG(o.batch_size_gram)}`)
 /** Lượng công thức cần; dưới 0,01 g thì ghi rõ là lượng rất nhỏ */
 export const needText = (n: number | null) => (n == null ? '–' : Number(n) === 0 ? 'thêm từng chút' : Number(n) < 0.01 ? 'dưới 0,01 g' : fmtG(n))

@@ -123,14 +123,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
       <div className="lib-page">
         <header className="page-head">
           <h1>Thư viện nguyên liệu</h1>
-          <p className="lead">
-            Chọn một nhóm để duyệt, hoặc tìm theo tên. Bấm “+ Khay” để nhặt nguyên liệu dựng công thức, “+ Tủ” để ghi vào {user ? <Link href="/my/pantry">tủ của bạn</Link> : 'tủ của bạn'}.
-          </p>
-          <nav className="lib-tools" aria-label="Công cụ nguyên liệu">
-            <Link href="/giai-ma-nhan"><Icon name="verified" /> Phân tích thành phần</Link>
-            <Link href="/ingredients/compare"><Icon name="compare_arrows" /> So sánh nguyên liệu</Link>
-            <Link href="/shopping"><Icon name="shopping_cart" /> Giỏ đi chợ</Link>
-          </nav>
+          <p className="lead">Tìm nguyên liệu, nhặt vào khay để dựng công thức hoặc ghi vào {user ? <Link href="/my/pantry">tủ của bạn</Link> : 'tủ của bạn'}.</p>
         </header>
         <Flash />
 
@@ -266,6 +259,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
         </p>
         <nav className="lib-tools lib-more" aria-label="Tra cứu thêm">
           {market.suppliers && <Link href="/suppliers"><Icon name="storefront" /> Nơi mua nguyên liệu</Link>}
+          <Link href="/shopping"><Icon name="shopping_cart" /> Giỏ đi chợ</Link>
           <Link href="/my/sources"><Icon name="spa" /> Sổ nguồn nguyên liệu riêng</Link>
           <Link href="/my/pantry"><Icon name="inventory_2" /> Tủ nguyên liệu của tôi</Link>
           <Link href="/ingredients/propose"><Icon name="add_circle" /> Đề xuất nguyên liệu mới</Link>

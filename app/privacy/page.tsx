@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function Privacy() {
   return (
-    <DocLayout title="Chính sách quyền riêng tư" eyebrow="Pháp lý" icon="verified" updated="24/12/2026" toc={[{ id: 'du-lieu-chung-toi-luu', label: 'Dữ liệu chúng tôi lưu' }, { id: 'cach-su-dung', label: 'Cách sử dụng' }, { id: 'noi-dung-cong-khai', label: 'Nội dung công khai' }, { id: 'xoa-du-lieu', label: 'Xoá dữ liệu' }]}>
+    <DocLayout title="Chính sách quyền riêng tư" updated="25/12/2026" toc={[{ id: 'du-lieu-chung-toi-luu', label: 'Dữ liệu chúng tôi lưu' }, { id: 'cach-su-dung', label: 'Cách sử dụng' }, { id: 'noi-dung-cong-khai', label: 'Nội dung công khai' }, { id: 'xoa-du-lieu', label: 'Xoá dữ liệu' }]}>
         <h2 id="du-lieu-chung-toi-luu">Dữ liệu chúng tôi lưu</h2>
         <ul>
           <li>Email bạn dùng để đăng nhập (qua liên kết email, Google hoặc Facebook).</li>
@@ -19,6 +19,7 @@ export default function Privacy() {
             Khi bạn ghi nhận một công thức hợp hay không hợp với hồ sơ da, chúng tôi lưu mức ghi nhận, loại da, độ nhạy cảm và ghi chú của bạn;
             người khác chỉ thấy số lượng tổng hợp theo loại da, không thấy tên hay ghi chú. Xoá hồ sơ da thì các ghi nhận của hồ sơ đó cũng bị xoá.</li>
           <li>Nếu bạn nâng cấp gói Pro: gói đã chọn, số tiền, mã chuyển khoản, thời điểm thanh toán và hạn gói Pro. Hạn gói Pro chỉ bạn và ban quản trị xem được.</li>
+          <li>Khi bạn đã đăng nhập và mở hộp nâng cấp từ một tính năng Pro: tính năng đó và ngày bấm, giữ 180 ngày. Ban quản trị chỉ thấy có bao nhiêu người bấm vào từng tính năng, để chỉnh giới hạn của các gói.</li>
           <li>Nếu bạn giới thiệu gói Pro: mã giới thiệu, hoa hồng và khi rút tiền là tên ngân hàng, số tài khoản, tên chủ tài khoản. Chỉ bạn và quản trị viên xem được;
             thông tin ngân hàng bị xoá khi bạn xoá tài khoản, số tiền đã trả được giữ để đối chiếu sổ sách. Người giới thiệu không thấy ai đã dùng mã của họ.</li>
           <li>Nếu bạn tạo trang riêng: tên địa chỉ, câu giới thiệu, link mạng xã hội và (nếu bạn bật) mã giới thiệu, cửa hàng bạn tiếp thị là thông tin công khai.

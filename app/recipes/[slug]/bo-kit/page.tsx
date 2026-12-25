@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import RecipeJourney from '@/components/journey/RecipeJourney'
+import BuyTabs from '@/components/recipes/BuyTabs'
 import RecipeKitBuilder from '@/components/kit/RecipeKitBuilder'
 import { loadRecipe } from '@/lib/recipes'
 import { getViewer } from '@/lib/supabase/server'
@@ -26,14 +27,15 @@ export default async function RecipeKitPage({ params, searchParams }: { params: 
         <Link href="/">Công thức</Link><span aria-hidden="true">/</span><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link><span aria-hidden="true">/</span><span>Mua bộ kit</span>
       </nav>
       <RecipeJourney slug={r.slug} />
+      <BuyTabs recipe={r} grams={grams} here="bo-kit" />
       <header className="page-head"><h1>Mua bộ kit nguyên liệu</h1><p className="lead">Nguyên liệu chia sẵn theo gói để làm “{r.title_vi}”.</p></header>
       {locked ? (
         <div className="card paywall">
           <strong>Bộ kit của công thức Pro dành cho thành viên Pro.</strong>
           <p className="small">Lượng từng món trong bộ kit cho biết tỷ lệ của công thức, nên chỉ thành viên Pro xem và đặt được.</p>
-          <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link>
+          <Link className="btn pill" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link>
         </div>
-      ) : <div className="card kit-inline"><RecipeKitBuilder source={{ recipeId: r.id }} title={r.title_vi} grams={grams} /></div>}
+      ) : <div className="card kit-inline"><RecipeKitBuilder source={{ recipeId: r.id }} grams={grams} selfBuyHref={`/recipes/${r.slug}/mua`} /></div>}
     </article>
   )
 }

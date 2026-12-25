@@ -29,7 +29,7 @@ export default async function AdminShops() {
     <>
       <header className="page-head">
         <h1>Cửa hàng Business</h1>
-        <p className="lead">Theo dõi khuyến mãi và hoa hồng của cửa hàng. Giá và mở bán gói ở trang <Link href="/admin/premium#gia">Giá gói</Link>.</p>
+        <p className="lead">Theo dõi khuyến mãi và hoa hồng của cửa hàng; giá và mở bán gói ở trang <Link href="/admin/premium#gia">Giá gói</Link>.</p>
       </header>
       <Flash />
       <section className="mb-l">

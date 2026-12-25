@@ -1,18 +1,14 @@
 import Link from 'next/link'
 import Icon from '@/components/Icon'
+import OpenOnHash from '@/components/OpenOnHash'
 import { redirect } from 'next/navigation'
+import { PLAN_CAPS } from '@/lib/plans'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import SkinProfileFields, { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
-import SkinPlan from '@/components/SkinPlan'
-import SkinTexture from '@/components/skin/SkinTexture'
 import SkinRoutine from '@/components/skin/SkinRoutine'
-import { loadApproved } from '@/lib/approved-ingredients'
-import { buildSkeleton } from '@/lib/skin-research'
-import type { Catalog } from '@/lib/skin-optimize'
 import type { CheckIn, RoutineItem } from '@/lib/routine'
 import { AGE_GROUP, AVOID, CLIMATE_ZONE, CONCERN, PREFERENCE, PREFERENCE_AVOID, SENSITIVITY, SKIN_TYPE, SUN_EXPOSURE, label } from '@/lib/labels'
-import { verdictClass } from '@/lib/skin'
 import { avoidCodes } from '@/lib/skin-rank'
 import { createSkinProfile, deleteSkinProfile, setDefaultSkinProfile, updateSkinProfile } from './actions'
 
@@ -60,34 +56,14 @@ export default async function SkinProfiles() {
   const routineOf = byProfile((routine ?? []) as RoutineItem[])
   const logsOf = byProfile((logs ?? []) as CheckIn[])
   const list = (data ?? []) as SkinProfile[]
-  type Suggest = { recipe_id: string; slug: string; title_vi: string; visibility: string; score: number; verdict: string; matched: string[] }
-  const suggestions = new Map(
-    await Promise.all(
-      list.map(async (p) => {
-        const { data: rows } = await supabase.rpc('suggest_recipes_for_profile', { p_profile: p.id, p_limit: 5 })
-        return [p.id, (rows ?? []) as Suggest[]] as const
-      }),
-    ),
-  )
-  const { data: ings } = await loadApproved()
-  const cat: Catalog = new Map((ings ?? []).map((i) => [i.id, {
-    id: i.id, name: i.name_vi, functions: i.functions ?? [], phase_hint: i.phase_hint,
-    typical_min: i.typical_use_min == null ? null : Number(i.typical_use_min),
-    typical_max: i.typical_use_max == null ? null : Number(i.typical_use_max),
-  }]))
-  const limit = (lim as number | null) ?? (isPremium ? 10 : 1)
+  const limit = (lim as number | null) ?? (isPremium ? PLAN_CAPS.skin.pro : PLAN_CAPS.skin.free)
   const canAdd = list.length < limit
 
   return (
     <div className="narrow-page skin-page">
-      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Hồ sơ da</span></nav>
       <header className="page-head">
-      <h1>Hồ sơ da</h1>
-      <p className="lead">
-        Lưu loại da, vấn đề da, dị ứng và thói quen chăm sóc để dùng lại khi đặt{' '}
-        <Link href="/?tab=pro&dat=1">đặt thiết kế công thức</Link> hoặc khi chọn công thức phù hợp. Mỗi hồ sơ có gợi ý hoạt chất và khung công thức
-        theo <Link href="/skin-research">nghiên cứu hồ sơ da</Link>. Hồ sơ da là dữ liệu riêng: chỉ bạn xem và sửa được.
-      </p>
+        <h1>Hồ sơ da</h1>
+        <p className="lead">Lưu loại da, vấn đề da và dị ứng để mọi trang tự chấm theo da bạn; chỉ bạn xem và sửa được.</p>
       </header>
       <div className="usage-meter">
         <div className="usage-top"><strong><span className="mono-num">{list.length}/{limit}</span> hồ sơ</strong><span className="small muted">đã dùng</span></div>
@@ -95,10 +71,11 @@ export default async function SkinProfiles() {
         <p className="small muted">
         {isPremium
           ? 'Tài khoản Pro lưu được tới 10 hồ sơ, ví dụ cho da mặt, da đầu hoặc cho người thân.'
-          : <>Gói Miễn phí lưu 1 hồ sơ. <Link href="/nang-cap#goi">Nâng cấp Pro</Link> để lưu tới 10 hồ sơ (da mặt, da đầu, người thân).</>}
+          : <>Gói Miễn phí lưu {PLAN_CAPS.skin.free} hồ sơ. <Link href="/nang-cap#goi" data-pro="skin" aria-haspopup="dialog">Nâng cấp Pro</Link> để lưu tới 10 hồ sơ (da mặt, da đầu, người thân).</>}
         </p>
       </div>
       <Flash />
+      <OpenOnHash />
 
       {list.map((p) => (
         <details key={p.id} id={`hs-${p.id}`} className="card skin-card" open={p.is_default}>
@@ -113,43 +90,10 @@ export default async function SkinProfiles() {
               </span>
             </span>
           </summary>
-          <div className="skin-block">
-            <h2 className="aside-title"><Icon name="auto_awesome" /> Công thức gợi ý cho hồ sơ này</h2>
-            {(suggestions.get(p.id) ?? []).length === 0 ? (
-              <p className="muted small m-xs">Chưa có công thức đã xuất bản phù hợp với hồ sơ và ưu tiên này.</p>
-            ) : (
-              <ol className="rank-list">
-                {(suggestions.get(p.id) ?? []).map((x, n) => (
-                  <li key={x.recipe_id}>
-                    <span className={`rank-no${n < 3 ? ' podium' : ''}`}>{n + 1}</span>
-                    <Link href={`/recipes/${x.slug}#loai-da`} className="rank-name">
-                      <strong>{x.title_vi}{x.visibility === 'premium' && <span className="muted"> (Pro)</span>}</strong>
-                      {x.matched.length > 0 && <span className="small muted">Hỗ trợ: {x.matched.map((c) => label(CONCERN, c).toLowerCase()).join(', ')}</span>}
-                    </Link>
-                    <span className={`chip ${verdictClass(x.score)}`}>{x.verdict} · {x.score}</span>
-                  </li>
-                ))}
-              </ol>
-            )}
-            <p className="muted small m-0">
-              Chấm tự động từ bảng thành phần theo loại da, độ nhạy cảm, vấn đề da và ưu tiên của hồ sơ. <Link href="/about#tuong-thich-da">Cách tính</Link>
-            </p>
-          </div>
-          <div className="skin-block skin-plan-box">
-            <SkinPlan p={p} profileId={p.id} />
-            <p className="small"><Link href={`/skin-match?hs=${p.id}`}>Xem nguyên liệu hợp với hồ sơ này</Link> · <Link href={`/lab?hs=${p.id}`}>Pha thử theo hồ sơ này</Link></p>
-          </div>
-          <div className="skin-block">
-            <SkinTexture p={p} sk={buildSkeleton(p)} cat={cat} profileId={p.id} />
-          </div>
-          <div className="skin-block">
-            <SkinRoutine
-              p={p}
-              profileId={p.id}
-              items={routineOf.get(p.id) ?? []}
-              checkIns={logsOf.get(p.id) ?? []}
-              today={today}
-            />
+          <div className="row wrap-row skin-go">
+            <Link className="btn pill small-btn" href={`/skin-match?hs=${p.id}`}><Icon name="biotech" /> Nguyên liệu và công thức hợp</Link>
+            <Link className="btn secondary pill small-btn" href={`/skin-match?hs=${p.id}#khung`}><Icon name="science" /> Khung công thức gợi ý</Link>
+            <Link className="btn secondary pill small-btn" href={`/lab?hs=${p.id}`}><Icon name="blender" /> Pha thử</Link>
           </div>
           <dl className="kv skin-kv">
             <dt>Chất cần tránh</dt><dd>{avoidCodes(p).map((c) => AVOID[c]?.label ?? c).join(', ') || 'Không'}</dd>
@@ -161,6 +105,15 @@ export default async function SkinProfiles() {
             <dt>Mang thai / cho con bú</dt><dd>{p.pregnant_or_nursing ? <strong>Có</strong> : 'Không'}</dd>
             <dt>Cập nhật</dt><dd>{new Date(p.updated_at).toLocaleString('vi-VN')}</dd>
           </dl>
+          <div className="skin-block">
+            <SkinRoutine
+              p={p}
+              profileId={p.id}
+              items={routineOf.get(p.id) ?? []}
+              checkIns={logsOf.get(p.id) ?? []}
+              today={today}
+            />
+          </div>
           <div className="row-actions skin-actions">
             {isPremium && <Link className="btn pill small-btn" href={`/?tab=pro&dat=1&hs=${p.id}#dat-thiet-ke`}><Icon name="auto_awesome" /> Đặt thiết kế với hồ sơ này</Link>}
             {!p.is_default && (
@@ -184,9 +137,11 @@ export default async function SkinProfiles() {
         </details>
       ))}
 
-      <div className="section-head skin-add-head"><h2 id="them">Thêm hồ sơ da</h2></div>
       {canAdd ? (
-        <form action={createSkinProfile} className="card skin-form skin-new">
+        // Đã có hồ sơ thì biểu mẫu gập lại, bấm mới mở
+        <details className="card skin-new" id="them" open={list.length === 0}>
+        <summary><h2><Icon name="add_circle" /> Thêm hồ sơ da</h2></summary>
+        <form action={createSkinProfile} className="skin-form">
           <fieldset>
             <legend>Hồ sơ mới</legend>
             <Name />
@@ -196,15 +151,16 @@ export default async function SkinProfiles() {
           </fieldset>
           <div><button className="btn pill" type="submit">Lưu hồ sơ</button></div>
         </form>
+        </details>
       ) : (
-        <div className="card paywall">
+        <div className="card paywall" id="them">
           {isPremium ? (
             <p className="small m-0">Bạn đã lưu tối đa {limit} hồ sơ da. Xoá bớt hồ sơ không dùng để thêm hồ sơ mới.</p>
           ) : (
             <>
-              <strong>Gói Miễn phí lưu được 1 hồ sơ da.</strong>
+              <strong>Bạn đã lưu đủ {PLAN_CAPS.skin.free} hồ sơ da của gói Miễn phí.</strong>
               <p className="small">Nâng cấp Pro để lưu tới 10 hồ sơ, dùng cho da mặt, da đầu hoặc cho người thân, và đặt công thức độc quyền theo từng hồ sơ.</p>
-              <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link>
+              <Link className="btn pill" href="/nang-cap#goi" data-pro="skin" aria-haspopup="dialog">Nâng cấp Pro</Link>
             </>
           )}
         </div>

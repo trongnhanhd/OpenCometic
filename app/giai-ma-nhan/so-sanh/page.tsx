@@ -9,6 +9,7 @@ import { buildView, compareRows, type LabelView } from '@/lib/label-view'
 import { pairRows, type Flag, type PairRow } from '@/lib/label-report'
 import { SKIN_TYPE, label } from '@/lib/labels'
 import { loadLabData } from '@/lib/lab-load'
+import type { LabelQuota } from '@/lib/plans'
 import { LEGAL_DISCLAIMER, type LegalRegion } from '@/lib/legal'
 import { verdictClass } from '@/lib/skin'
 import { getViewer } from '@/lib/supabase/server'
@@ -29,10 +30,8 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
   const { supabase, user, isPremium } = await getViewer()
   const head = (
     <header className="page-head">
-      <span className="chip doc-eyebrow"><Icon name="compare_arrows" /> Gói Pro ✦</span>
       <h1>So sánh hai bảng thành phần</h1>
       <p className="lead">Dán hai nhãn để xem bên nào ít điểm cần lưu ý hơn, hợp loại da của bạn hơn, và hai sản phẩm khác nhau ở chất nào.</p>
-      <div className="chips"><Link className="chip" href="/giai-ma-nhan"><Icon name="arrow_back" /> Phân tích một nhãn</Link></div>
     </header>
   )
   if (!isPremium)
@@ -47,7 +46,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
             <li>Chất chung, chất chỉ có ở từng bên và tỷ lệ ước lượng của mỗi chất</li>
           </ul>
           <p className="row wrap-row m-0">
-            <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link>
+            <Link className="btn pill" href="/nang-cap#goi" data-pro="compare" aria-haspopup="dialog">Nâng cấp Pro</Link>
             {!user && <Link className="btn secondary pill" href={`/login?next=${encodeURIComponent('/giai-ma-nhan/so-sanh')}`}>Đã có gói Pro? Đăng nhập</Link>}
           </p>
         </section>
@@ -55,10 +54,13 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
     )
 
   const ids = [Number(sp.a) || 0, Number(sp.b) || 0]
-  const [{ data: saved }, { data: regionRows }] = await Promise.all([
+  const [{ data: saved }, { data: regionRows }, { data: quotaRow }] = await Promise.all([
     supabase.from('label_analyses').select('id, label_text, product_type').in('id', ids),
     supabase.from('legal_regions').select('*').eq('code', 'VN'),
+    supabase.rpc('my_label_quota'),
   ])
+  const quota = quotaRow as LabelQuota | null
+  const full = quota?.limit != null && quota.used >= quota.limit
   const [a, b] = ids.map((id) => ((saved ?? []) as Row[]).find((r) => r.id === id) ?? null)
   let views: LabelView[] | null = null
   if (a && b) {
@@ -83,7 +85,16 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
             </select>
           </label>
         </div>
-        <div className="form-foot"><button className="btn pill" type="submit"><Icon name="compare_arrows" /> So sánh</button></div>
+        <div className="form-foot">
+          <button className="btn pill" type="submit" disabled={full}><Icon name="compare_arrows" /> So sánh</button>
+          {quota?.limit != null && (
+            <span className="muted small">
+              {full
+                ? <>Hôm nay bạn đã dùng hết {quota.limit} lượt phân tích và so sánh. Mai dùng tiếp, hoặc <Link href="/nang-cap#business">lên Business</Link> để không giới hạn.</>
+                : `Hôm nay: ${quota.used}/${quota.limit} lượt. So sánh hai nhãn tính một lượt.`}
+            </span>
+          )}
+        </div>
       </form>
       {views && <Result a={views[0]} b={views[1]} />}
       <p className="notice small legal-disclaimer"><Icon name="warning" /> <span>{LEGAL_DISCLAIMER}</span></p>

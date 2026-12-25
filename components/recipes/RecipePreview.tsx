@@ -4,12 +4,14 @@ import LoginLink from '@/components/auth/LoginLink'
 import Icon from '@/components/Icon'
 import JsonLd from '@/components/JsonLd'
 import ShareButtons from '@/components/ShareButtons'
+import MadeBanner from '@/components/made/MadeBanner'
 import SkinMatchBadge from '@/components/skin/SkinMatchBadge'
 import WarningGroups from '@/components/WarningGroups'
 import UseNotes from './UseNotes'
 import { autoRole } from '@/lib/ingredients'
 import { CATEGORY, DIFFICULTY, LICENSE_NAME, LICENSE_URL, PRODUCT_TYPE, SKIN, label } from '@/lib/labels'
 import { regionName } from '@/lib/legal'
+import type { MadeQuote } from '@/lib/made'
 import type { FullRecipe } from '@/lib/recipes'
 import { breadcrumbLd, howToLd } from '@/lib/seo'
 import type { SkinMatch } from '@/lib/skin'
@@ -31,8 +33,8 @@ const temp = (p: { temp_min: number | null; temp_max: number | null }) =>
  * Quy đổi gam, chấm da, lưu, chỉnh và mua thì mở hộp đăng nhập ngay tại chỗ.
  * Công thức Pro chỉ có phần giới thiệu: CSDL không gửi tỷ lệ và các bước cho khách, chỗ làm mờ không chứa số thật.
  */
-export default function RecipePreview({ r, buyKit, match }: {
-  r: FullRecipe; /** OpenCosmetic đóng được bộ kit cho công thức này */ buyKit: boolean; /** Độ hợp với làn da khách đã chọn */ match?: SkinMatch
+export default function RecipePreview({ r, buyKit, made, match }: {
+  r: FullRecipe; /** OpenCosmetic đóng được bộ kit cho công thức này */ buyKit: boolean; /** Giá đặt làm sẵn; trống khi chưa nhận đơn */ made: MadeQuote | null; /** Độ hợp với làn da khách đã chọn */ match?: SkinMatch
 }) {
   const path = `/recipes/${r.slug}`
   const premium = r.visibility === 'premium'
@@ -46,8 +48,8 @@ export default function RecipePreview({ r, buyKit, match }: {
     r.allergen_flags.length > 0 && { title: 'Chất gây dị ứng cần ghi nhãn', body: r.allergen_flags.join(', ') },
   ].filter((x) => !!x)
   const kitButton = buyKit
-    ? <LoginLink className="btn secondary pill" why="kit" next={`${path}/bo-kit`}><Icon name="inventory_2" /> Mua bộ kit nguyên liệu</LoginLink>
-    : <LoginLink className="btn secondary pill" why="cost" next={`${path}#bo-kit`}><Icon name="payments" /> Tính giá vốn &amp; Mua bộ kit</LoginLink>
+    ? <LoginLink className="btn secondary pill" why="kit" next={`${path}?kit=1`}><Icon name="inventory_2" /> Mua bộ kit nguyên liệu</LoginLink>
+    : <LoginLink className="btn secondary pill" why="cost" next={`${path}?kit=1`}><Icon name="payments" /> Tính giá vốn &amp; Mua bộ kit</LoginLink>
   return (
     <article className="recipe-preview">
       <JsonLd data={breadcrumbLd([['Công thức', '/'], [r.title_vi, path]])} />
@@ -78,6 +80,7 @@ export default function RecipePreview({ r, buyKit, match }: {
           {!!r.target_regions?.length && <div><dt>Đã kiểm tra quy định</dt><dd>{r.target_regions.map(regionName).join(', ')}</dd></div>}
         </dl>
       </header>
+      <MadeBanner quote={made} slug={r.slug} />
 
       <div className="layout-2">
         <div>
@@ -159,8 +162,8 @@ export default function RecipePreview({ r, buyKit, match }: {
                 <div className="gate-cta">
                   <p className="m-0"><Icon name="lock" /> <strong>Tỷ lệ, nhiệt độ từng pha và cách làm dành cho thành viên Pro.</strong></p>
                   <div className="row">
-                    <LoginLink className="btn pill" why="pro" next={path}>Mở khoá công thức</LoginLink>
-                    <Link className="btn secondary pill" href="/nang-cap">Xem gói Pro</Link>
+                    <Link className="btn pill" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Mở khóa Công thức Pro ✦</Link>
+                    <LoginLink className="btn secondary pill" why="pro" next={path}>Đã có gói Pro? Đăng nhập</LoginLink>
                   </div>
                 </div>
               </div>
@@ -200,7 +203,7 @@ export default function RecipePreview({ r, buyKit, match }: {
             <div className="card tonal">
               <strong><Icon name="inventory_2" /> Có bộ kit cho công thức này</strong>
               <p className="small">Chọn cỡ mẻ, bỏ món đã có ở nhà, kèm dụng cụ nếu cần.</p>
-              <LoginLink className="btn pill block" why="kit" next={`${path}/bo-kit`}>Mua bộ kit</LoginLink>
+              <LoginLink className="btn pill block" why="kit" next={`${path}?kit=1`}>Mua bộ kit</LoginLink>
             </div>
           )}
           <ShareButtons url={`${SITE_URL}${path}`} title={r.title_vi} />

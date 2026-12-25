@@ -8,8 +8,8 @@ import { loadRecipe } from '@/lib/recipes'
 import { formatVnd } from '@/lib/labels'
 import { shortfall } from '@/lib/ingredients'
 import { OFFER_KIND, fmtAmount, myArea, offerPrice } from '@/lib/sharing'
-import { KitBuilderButton } from '@/components/kit/RecipeKitBuilder'
-import { loadMarketOpen } from '@/lib/market-open'
+import BuyTabs from '@/components/recipes/BuyTabs'
+import { sellsKit } from '@/lib/market-open'
 import { KIT_SELECT, kitPrice, shipText, type Kit } from '@/lib/kits'
 import { LISTING_SELECT, PRICE_STAT_SELECT, cheapestListing, fmtGram, goHref, listingVndPerG, per100g, webSearch, type Listing, type PriceStat } from '@/lib/suppliers'
 
@@ -39,11 +39,12 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
     return (
       <article>
         {crumbs}
+        <BuyTabs recipe={r} grams={batch} here="mua" />
         <header className="page-head"><h1>Đi chợ nguyên liệu</h1></header>
         <div className="card paywall">
           <strong>Danh sách mua cho công thức Pro dành cho thành viên Pro.</strong>
           <p className="small">Đăng ký để xem tỷ lệ chi tiết, danh sách nguyên liệu cần mua và ước tính chi phí theo cửa hàng.</p>
-          <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link>
+          <Link className="btn pill" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link>
         </div>
       </article>
     )
@@ -118,13 +119,13 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
   const ingNameOf = new Map(rows.map((x) => [x.ingredient.id, x.ingredient.name_vi]))
   // Bộ kit cân sẵn cho công thức này (mua nhanh thay vì đi chợ từng món)
   const { data: kitData } = await supabase.from('recipe_kits').select(KIT_SELECT).eq('recipe_id', r.id).eq('status', 'open').order('price_vnd').limit(3)
-  const shopKit = r.status === 'published' && (await loadMarketOpen()).kit_shop && (await supabase.rpc('kit_sellable', { p_recipe_id: r.id })).data === true
   const kits = ((kitData ?? []) as unknown as Kit[]).filter((k) => k.seller_id !== user?.id)
 
   return (
     <article>
       {crumbs}
       <RecipeJourney slug={r.slug} />
+      <BuyTabs recipe={r} grams={batch} here="mua" />
       <header className="page-head">
         <h1>Đi chợ nguyên liệu</h1>
         <p className="lead">Danh sách cần mua cho mẻ <strong>{fmtGram(batch)}</strong> “{r.title_vi}”{anyShop && ', kèm cửa hàng có giá tốt nhất theo báo giá của cộng đồng'}.</p>
@@ -144,13 +145,6 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
         <div><dt>Chưa có giá</dt><dd>{toBuy.length - priced.length}</dd></div>
       </dl>}
 
-      {shopKit && (
-        <div className="card buy-banner">
-          <Icon name="inventory_2" />
-          <div><strong>Không muốn mua từng món?</strong><div className="small muted">OpenCosmetic đóng sẵn đủ nguyên liệu cho mẻ này.</div></div>
-          <KitBuilderButton source={{ recipeId: r.id }} title={r.title_vi} grams={batch} loggedIn={!!user} loginNext={`/recipes/${r.slug}/bo-kit?g=${batch}`} />
-        </div>
-      )}
       {kits.length > 0 && (
         <div className="card buy-banner">
           <Icon name="shopping_cart" />
@@ -166,7 +160,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
         </div>
       )}
 
-      {!anyShop && !shopKit && kits.length === 0 && (
+      {!anyShop && kits.length === 0 && !(await sellsKit(r.id, r.status)) && (
         <p className="notice small">Công thức này chưa có giá và bộ kit. Bạn vẫn xem được lượng cần mua của từng nguyên liệu và nơi tìm mua ở dưới.</p>
       )}
 

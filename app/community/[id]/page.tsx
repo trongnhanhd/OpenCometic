@@ -3,6 +3,7 @@ import { breadcrumbLd, clip } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import UserLink from '@/components/UserLink'
+import TimeAgo from '@/components/TimeAgo'
 import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
@@ -11,7 +12,7 @@ import LinkedText from '@/components/LinkedText'
 import ShareButtons from '@/components/ShareButtons'
 import ReportButton from '@/components/ReportButton'
 import { SITE_URL } from '@/lib/supabase/env'
-import { FORUM_POST_SELECT, FORUM_STATUS, SUBJECT_KIND, fmtTime, forumLabel, initials, starText, type ForumPost } from '@/lib/forum'
+import { FORUM_POST_SELECT, FORUM_STATUS, SUBJECT_KIND, forumLabel, initials, starText, type ForumPost } from '@/lib/forum'
 import { addReply, deletePost, deleteReply, moderatePost, moderateReply, setPostFlags } from '../actions'
 
 export const dynamic = 'force-dynamic'
@@ -120,7 +121,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
             <span className="avatar big" aria-hidden="true">{initials(p.author?.display_name)}</span>
             <div className="post-who">
               <UserLink id={p.author_id} name={p.author?.display_name} />
-              <div className="small muted">{fmtTime(p.created_at)}{edited && <> · đã sửa</>}</div>
+              <div className="small muted"><TimeAgo at={p.created_at} />{edited && <> · đã sửa</>}</div>
             </div>
           </div>
         </header>
@@ -156,7 +157,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
                   <div className="reply-meta small">
                     <UserLink id={x.author_id} name={x.author?.display_name} />
                     {x.author_id === p.author_id && <span className="chip mint">Tác giả</span>}
-                    <span className="muted">{fmtTime(x.created_at)}</span>
+                    <span className="muted"><TimeAgo at={x.created_at} /></span>
                     {x.status === 'hidden' && <span className="chip danger">Đã ẩn</span>}
                   </div>
                   <div className="reply-body"><LinkedText text={x.body} /></div>

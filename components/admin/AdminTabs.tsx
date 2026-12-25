@@ -1,18 +1,32 @@
-import NavLink from '@/components/NavLink'
-import Icon, { type IconName } from '@/components/Icon'
+'use client'
 
-const TABS: { href: string; label: string; icon: IconName; exact?: boolean; admin?: boolean }[] = [
-  { href: '/admin', label: 'Tổng quan', icon: 'bar_chart', exact: true },
-  { href: '/admin/kho', label: 'Nguyên liệu, giá, link', icon: 'science', admin: true },
-  { href: '/admin/recipes', label: 'Duyệt công thức', icon: 'menu_book' },
-  { href: '/admin/don-hang', label: 'Đơn hàng', icon: 'local_shipping', admin: true },
-]
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import Icon from '@/components/Icon'
+import TabStrip from '@/components/TabStrip'
+import type { Role } from '@/lib/admin-gate'
+import { adminNav, adminPlace } from '@/lib/admin-nav'
 
-/** Bốn mục làm hằng ngày của khu quản trị */
-export default function AdminTabs({ isAdmin }: { isAdmin: boolean }) {
+/** Bốn mục của khu quản trị, bên dưới là các trang trong mục đang mở */
+export default function AdminTabs({ role }: { role: Role }) {
+  const groups = adminNav(role)
+  const here = adminPlace(usePathname() ?? '/admin', groups)
   return (
-    <nav className="admin-tabs" aria-label="Mục chính">
-      {TABS.filter((t) => !t.admin || isAdmin).map((t) => <NavLink key={t.href} href={t.href} exact={t.exact}><Icon name={t.icon} /> <span>{t.label}</span></NavLink>)}
-    </nav>
+    <>
+      <nav className="admin-tabs" aria-label="Khu quản trị">
+        {groups.map((g) => (
+          <Link key={g.key} prefetch={false} href={g.items[0].href} className={g === here?.group ? 'active' : undefined} aria-current={g === here?.group ? 'true' : undefined}>
+            <Icon name={g.icon} /> <span>{g.label}</span>
+          </Link>
+        ))}
+      </nav>
+      {here && here.group.items.length > 1 && (
+        <TabStrip className="section-tabs" label={here.group.label} current={here.item.href}>
+          {here.group.items.map((i) => (
+            <Link key={i.href} prefetch={false} href={i.href} aria-current={i === here.item ? 'page' : undefined}><Icon name={i.icon} /> {i.label}</Link>
+          ))}
+        </TabStrip>
+      )}
+    </>
   )
 }

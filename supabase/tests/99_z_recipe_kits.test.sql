@@ -56,6 +56,7 @@ select tests.eq((select status from public.kit_requests), 'pending', 'người �
 
 reset role;
 select tests.eq((select count(*) from public.notifications where kind = 'sharing' and user_id = '00000000-0000-0000-0000-0000000000c1')::int, 1, 'báo người bán có đơn');
+select tests.eq((select n.link from public.notifications n where n.kind = 'sharing' and n.user_id = '00000000-0000-0000-0000-0000000000c1'), (select format('/cua-toi/don-hang?ban=1&don=%s#don-%s', id, id) from public.kit_requests), 'thông báo mở thẳng đơn bán');
 set role authenticated;
 
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c1","role":"authenticated"}', false);
@@ -78,6 +79,7 @@ update public.kit_requests set status = 'received';
 select tests.ok((select status = 'received' and received_at is not null from public.kit_requests), 'người mua báo đã nhận hàng');
 reset role;
 select tests.eq((select count(*) from public.notifications where kind = 'sharing' and user_id = '00000000-0000-0000-0000-0000000000c3')::int, 3, 'báo người mua khi xác nhận, khi gửi và khi được đánh giá');
+select tests.eq((select count(*) from public.notifications n join public.kit_requests k on n.link = format('/cua-toi/don-hang?don=%s#don-%s', k.id, k.id) where n.user_id = '00000000-0000-0000-0000-0000000000c3')::int, 2, 'người mua được dẫn tới đơn đã mua');
 set role authenticated;
 
 set role anon;

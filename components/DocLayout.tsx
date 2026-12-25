@@ -1,14 +1,11 @@
 import type { ReactNode } from 'react'
-import Icon, { type IconName } from '@/components/Icon'
 
 /** Khung cho trang văn bản dài (giới thiệu, điều khoản, quyền riêng tư, API): tiêu đề, mục lục dính và nội dung dạng thẻ. */
 export default function DocLayout({
-  title, lead, eyebrow, icon = 'gavel', updated, toc, children,
+  title, lead, updated, toc, children,
 }: {
   title: string
   lead?: ReactNode
-  eyebrow?: string
-  icon?: IconName
   updated?: string
   toc: { id: string; label: string }[]
   children: ReactNode
@@ -16,7 +13,6 @@ export default function DocLayout({
   return (
     <>
       <header className="page-head doc-head">
-        {eyebrow && <span className="chip mint doc-eyebrow"><Icon name={icon} /> {eyebrow}</span>}
         <h1>{title}</h1>
         {lead && <p className="lead">{lead}</p>}
         {updated && <p className="small muted m-0">Cập nhật ngày {updated}</p>}

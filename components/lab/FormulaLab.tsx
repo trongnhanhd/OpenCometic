@@ -20,8 +20,8 @@ import LoginLink from '../auth/LoginLink'
 import LabAnalysis from './LabAnalysis'
 import LiveSkinBar from './LiveSkinBar'
 import { useSkinProfile } from '../skin/SkinProfileProvider'
-import { useMarketOpen } from '../MarketContext'
-import { KitBuilderButton } from '../kit/RecipeKitBuilder'
+import KitDrawer from '../kit/KitDrawer'
+import MadeLink from '../made/MadeLink'
 import IngredientPick, { loadFullList, pickOptions } from '../IngredientPick'
 
 export type LabProfile = ProfileInput & { id: string; name: string; is_default: boolean }
@@ -65,7 +65,12 @@ export default function FormulaLab(props: {
   /** Hiện khi bảng tính còn trống */
   starters?: ReactNode
   pro: boolean
+  /** Vừa đăng nhập từ nút Đi chợ cho mẻ thử: mở sẵn ngăn kéo bộ kit */
+  openKit: boolean
+  /** Công thức đã mở vào đây, giữ trong địa chỉ để dựng lại trang không mất phần đang làm */
+  recipeSlug?: string
 }) {
+  const { recipeSlug } = props
   const [full, setFull] = useState<LabIngredient[] | null>(null)
   const [loadFailed, setLoadFailed] = useState(false)
   useEffect(() => {
@@ -101,7 +106,6 @@ export default function FormulaLab(props: {
   const [kit, setKit] = useState<BatchInput['kit']>(START_KIT)
   const [offers, setOffers] = useState(props.initialOffers)
   const [copied, setCopied] = useState(false)
-  const kitShop = useMarketOpen().kit_shop
   const [allConcerns, setAllConcerns] = useState(false)
 
   // Giới hạn pháp lý Việt Nam, ASEAN, EU và phổ của chất bảo quản tải sau khi trang đã mở
@@ -153,8 +157,8 @@ export default function FormulaLab(props: {
     return q.toString()
   }, [rows, pt, ph, category, airborne, batchG, profileId])
   useEffect(() => {
-    window.history.replaceState(null, '', `/lab?${query}`)
-  }, [query])
+    window.history.replaceState(null, '', `/lab?${query}${recipeSlug ? `&recipe=${encodeURIComponent(recipeSlug)}` : ''}`)
+  }, [query, recipeSlug])
   // Nhớ bản gần nhất để form đóng góp lấy lại được. Mới mở công thức của người khác ra xem thì chưa tính là của mình
   const [openedRows] = useState(rows)
   useEffect(() => {
@@ -251,8 +255,8 @@ export default function FormulaLab(props: {
     { why: 'lab-save', href: editorHref, text: 'Lưu công thức' },
     { why: 'lab-sheet', href: `/lab/phieu?${query}`, text: 'Xuất phiếu pha chế' },
     { why: 'lab-share', href: '/recipes/dong-gop?tu=lab', text: 'Đóng góp cho cộng đồng' },
-    { why: 'shop', href: `/shopping?d=${encodeURIComponent(encodeRows(rows))}&dg=${Math.round(batchG)}&dn=${encodeURIComponent('Bản nháp phòng pha chế')}`, text: 'Đi chợ cho mẻ thử' },
   ]
+  const shoppingHref = `/shopping?d=${encodeURIComponent(encodeRows(rows))}&dg=${Math.round(batchG)}&dn=${encodeURIComponent('Bản nháp phòng pha chế')}`
 
   const extraCount = profile.preferences.length + (profile.allergies?.trim() ? 1 : 0) + (profile.pregnant_or_nursing ? 1 : 0)
   const shownConcerns = Object.entries(CONCERN_SHORT).filter(([k], i) => k !== 'other' && (allConcerns || i < FIRST_CONCERNS || profile.concerns.includes(k)))
@@ -307,6 +311,7 @@ export default function FormulaLab(props: {
 
   return (
     <div className="lab">
+      {props.loggedIn && items.length > 0 && <KitDrawer source={{ formula: items.map((x) => ({ id: x.ing.id, pct: x.pct })) }} title="Công thức đang thử" grams={batchG} selfBuyHref={shoppingHref} openNow={props.openKit} />}
       <div className="lab-form">
         {/* Hồ sơ */}
         <fieldset className="card lab-card">
@@ -398,10 +403,10 @@ export default function FormulaLab(props: {
               {actions.map((a, i) => props.loggedIn
                 ? <Link key={a.why} className={`btn small${i ? ' secondary' : ''}`} href={a.href} prefetch={false}>{a.text}</Link>
                 : <LoginLink key={a.why} className={`btn small${i ? ' secondary' : ''}`} why={a.why} next={a.href}>{a.text}</LoginLink>)}
-              {kitShop && items.length > 0 && total <= 100.5 && (
-                <KitBuilderButton className="btn small secondary" source={{ formula: items.map((x) => ({ id: x.ing.id, pct: x.pct })) }} title="Công thức đang thử" grams={batchG}
-                  loggedIn={props.loggedIn} loginNext={`/lab?${query}`} />
-              )}
+              {items.length > 0 && (props.loggedIn
+                ? <button type="button" className="btn small secondary" data-kit-open aria-haspopup="dialog">Đi chợ cho mẻ thử</button>
+                : <LoginLink className="btn small secondary" why="kit" next={`/lab?${query}&kit=1`}>Đi chợ cho mẻ thử</LoginLink>)}
+              {items.length > 0 && <MadeLink className="btn small secondary" href={`/lab/dat-lam?${query}`}>Đặt làm mẻ này</MadeLink>}
               <button type="button" className="btn small secondary" onClick={copyLink}>{copied ? 'Đã chép liên kết' : 'Chép liên kết phân tích'}</button>
             </div>
           )}

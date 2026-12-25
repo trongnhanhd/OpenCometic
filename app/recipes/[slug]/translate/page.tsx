@@ -31,11 +31,8 @@ export default async function TranslatePage({ params }: { params: Promise<{ slug
         <div className="usage-top"><strong><span className="mono-num">{done}/{r.steps.length}</span> bước đã dịch</strong>{englishLive && <Link className="small" href={`/en/recipes/${slug}`} style={{ marginLeft: 'auto' }}>Xem trang tiếng Anh</Link>}</div>
         <div className="usage-bar" aria-hidden="true"><span style={{ width: `${r.steps.length ? Math.round((done / r.steps.length) * 100) : 0}%` }} /></div>
       </div>
-      <p className="lead">
-        Bản dịch hiện trên trang tiếng Anh của công thức mở đã xuất bản. Dịch không đổi trạng thái hay nội dung tiếng Việt, nên làm được
-        cả khi công thức đã xuất bản. Tên nguyên liệu dùng INCI nên không cần dịch. Đã dịch {done}/{r.steps.length} bước.
-        {!englishLive && ' Công thức này chưa có trang tiếng Anh (chỉ công thức mở đã xuất bản mới có).'}
-      </p>
+      <p className="lead">Đã dịch {done}/{r.steps.length} bước; bản dịch hiện trên trang tiếng Anh, không đổi trạng thái hay nội dung tiếng Việt.</p>
+      <p className="small muted m-0">Tên nguyên liệu dùng INCI nên không cần dịch.{!englishLive && ' Công thức này chưa có trang tiếng Anh (chỉ công thức mở đã xuất bản mới có).'}</p>
       </header>
       <Flash />
       <form action={saveTranslation} className="card post-form translate-form">

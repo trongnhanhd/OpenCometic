@@ -55,7 +55,7 @@ export default async function KitCheckoutPage({ params, searchParams }: { params
         <Flash />
         <header className="page-head">
           <h1>Mua bộ kit</h1>
-          <p className="lead">Nguyên liệu đã cân sẵn theo công thức “{k.recipe.title_vi}”. Nhận hàng là làm được ngay theo các bước trên trang công thức.</p>
+          <p className="lead">Nguyên liệu đã cân sẵn theo công thức “{k.recipe.title_vi}”, nhận hàng là làm được ngay.</p>
         </header>
 
         {!open ? (

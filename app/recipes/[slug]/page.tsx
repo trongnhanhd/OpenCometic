@@ -45,7 +45,9 @@ import { duplicateReason, type Duplicate } from '@/lib/duplicates'
 import Flash from '@/components/Flash'
 import { loadMarketOpen } from '@/lib/market-open'
 import SelfKit, { type SelfKitRow } from '@/components/SelfKit'
-import { KitBuilderButton } from '@/components/kit/RecipeKitBuilder'
+import KitDrawer from '@/components/kit/KitDrawer'
+import MadeBanner from '@/components/made/MadeBanner'
+import { loadMadeQuote } from '@/lib/made-load'
 import { KIT_SELECT, fmtBatch, kitIncludes, kitPrice, shipText, type Kit } from '@/lib/kits'
 import Icon from '@/components/Icon'
 import RecipeTabs from '@/components/recipes/RecipeTabs'
@@ -89,7 +91,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   }
 }
 
-export default async function RecipePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ kv?: string | string[]; hs?: string; rv?: string; me?: string }> }) {
+export default async function RecipePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ kv?: string | string[]; hs?: string; rv?: string; me?: string; kit?: string }> }) {
   const { slug } = await params
   const sp = await searchParams
   const [{ supabase, user, profile, isStaff, isAdmin, isPremium }, market] = await Promise.all([getViewer(), loadMarketOpen()])
@@ -99,7 +101,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
     if (!preview || preview.status !== 'published') redirect(`/login?next=${encodeURIComponent(`/recipes/${slug}`)}`)
     const buyKit = preview.visibility === 'public' && market.kit_shop && (await supabase.rpc('kit_sellable', { p_recipe_id: preview.id })).data === true
     const match = (await skinMatches(supabase, [preview.id], await loadMySkin())).get(preview.id)
-    return <RecipePreview r={preview} buyKit={buyKit} match={match} />
+    const made = market.made ? (await loadMadeQuote(supabase, { recipeId: preview.id })).quote : null
+    return <RecipePreview r={preview} buyKit={buyKit} made={made} match={match} />
   }
   const r = await loadRecipe(supabase, slug)
   if (!r) notFound()
@@ -256,6 +259,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const openKits = kits.filter((k) => k.status === 'open')
   // OpenCosmetic đóng được bộ kit cho công thức này: mọi nguyên liệu đã có giá
   const shopKit = kitEligible && !locked && market.kit_shop && (await supabase.rpc('kit_sellable', { p_recipe_id: r.id })).data === true
+  // Đặt làm sẵn: mọi công thức đã đăng, kể cả công thức Pro khi chưa có gói, và bản nháp của tôi
+  const made = (market.made || isAdmin) && !archived ? (await loadMadeQuote(supabase, { recipeId: r.id })).quote : null
   // Bộ kit tự gom (mọi công thức đều có): nguyên liệu cần mua cho một mẻ chuẩn và nơi mua rẻ nhất
   const commStats = (commData ?? []) as PriceStat[]
   const cheapest = cheapestByIngredient(commStats)
@@ -349,6 +354,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   /** Các nút nằm trong khung bảng thành phần; công thức bị khoá thì nằm trong khung giới thiệu gói Pro */
   const tools = (
     <>
+      {kitEligible && !locked && <button type="button" className="btn secondary pill" data-kit-open aria-haspopup="dialog"><Icon name="payments" /> Tính giá vốn &amp; Mua bộ kit</button>}
       {(published || archived) && (user ? (
         <form action={toggleFavorite}>
           <input type="hidden" name="slug" value={r.slug} />
@@ -367,7 +373,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             {locked && <Link href={`/recipes/${r.slug}/mua`}>Đi chợ cho một mẻ</Link>}
             {canMake && <Link href={`/recipes/${r.slug}/make`}>Làm từng bước</Link>}
             {published && <Link href={user ? `/my/batches?recipe=${encodeURIComponent(r.id)}#them-me` : `/login?next=${encodeURIComponent(`/my/batches?recipe=${r.id}`)}`}>Thêm vào nhật ký mẻ</Link>}
-            {isFavorite && <Link href="/my/favorites">Xem công thức đã lưu</Link>}
+            {isFavorite && <Link href="/my/collections#yeu-thich">Xem công thức đã lưu</Link>}
           </div>
           <div>
             <strong>Cải tiến</strong>
@@ -432,11 +438,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               bản in và file tải về chỉ mở cho thành viên Pro.
             </p>
             <div className="row">
-              {user ? (
-                <Link className="btn" href="/nang-cap#goi">Nâng cấp Pro</Link>
-              ) : (
-                <Link className="btn" href={`/login?next=/recipes/${r.slug}`}>Đăng nhập để nâng cấp Pro</Link>
-              )}
+              <Link className="btn" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Mở khóa Công thức Pro ✦</Link>
               <Link className="btn secondary" href="/nang-cap">Xem các công thức Pro</Link>
             </div>
             <div className="row no-print formula-tools">{tools}</div>
@@ -511,7 +513,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               <p className={`small m-s ${outOfQuota ? 'quota-out' : 'muted'}`}>
                 {outOfQuota ? `Hôm nay đã dùng hết ${quota.max_per_day} lượt gửi duyệt. Mai gửi tiếp nhé.` : `Hôm nay còn ${quota.max_per_day - quota.used}/${quota.max_per_day} lượt gửi duyệt.`}
                 {r.status === 'pending_review' && ' Rút về rồi gửi lại sẽ tính một lượt mới.'}
-                {!isPremium && outOfQuota && <> Tài khoản <Link href="/nang-cap">Pro</Link> gửi được 3 lần mỗi ngày.</>}
+                {!isPremium && outOfQuota && <> Tài khoản <Link href="/nang-cap" data-pro="pro" aria-haspopup="dialog">Pro</Link> gửi được 3 lần mỗi ngày.</>}
               </p>
             )}
             <div className="row">
@@ -622,7 +624,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             <p className="small mt-s">
               {isPremium
                 ? <Link className="btn secondary pill small-btn" href={`/kits/new?recipe=${r.slug}`}><Icon name="add_circle" /> Đăng bán bộ kit đóng gói sẵn</Link>
-                : <>Bạn làm thành thạo công thức này? <Link href="/nang-cap#goi">Thành viên Pro</Link> đăng bán được bộ kit đóng gói sẵn.</>}
+                : <>Bạn làm thành thạo công thức này? <Link href="/nang-cap#goi" data-pro="kit" aria-haspopup="dialog">Thành viên Pro</Link> đăng bán được bộ kit đóng gói sẵn.</>}
               {market.kits && <>{' '}<Link href="/kits">Xem mọi bộ kit</Link></>}
             </p>
           )}
@@ -824,7 +826,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         </table>
         {!isPremium && (
           <p className="small">
-            <Link href="/nang-cap#goi">Nâng cấp Pro</Link> để xem công thức đạt hay không đạt theo giới hạn thành phần của từng khu vực.
+            <Link href="/nang-cap#goi" data-pro="legal" aria-haspopup="dialog">Nâng cấp Pro</Link> để xem công thức đạt hay không đạt theo giới hạn thành phần của từng khu vực.
           </p>
         )}
         <p className="muted small">
@@ -1194,6 +1196,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         </form>
       )}
       <Flash />
+      {kitEligible && !locked && <KitDrawer source={{ recipeId: r.id }} title={r.title_vi} selfBuyHref={`/recipes/${r.slug}/mua`} openNow={sp.kit === '1'} />}
 
       <header className="recipe-hero">
         <div className="hero-badges">
@@ -1233,6 +1236,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         </dl>
       </header>
 
+      {made && <MadeBanner quote={made} slug={r.slug} admin={isAdmin} />}
+
       {shopKit && (
         <div className="card buy-banner no-print">
           <Icon name="inventory_2" />
@@ -1240,7 +1245,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             <strong>Mua bộ kit nguyên liệu cho công thức này</strong>
             <div className="small muted">Chọn cỡ mẻ, bỏ món đã có ở nhà, kèm dụng cụ nếu cần</div>
           </div>
-          <KitBuilderButton source={{ recipeId: r.id }} title={r.title_vi} loggedIn={!!user} loginNext={`/recipes/${r.slug}/bo-kit`} />
+          <button type="button" className="btn pill small-btn" data-kit-open aria-haspopup="dialog">Mua bộ kit</button>
         </div>
       )}
 

@@ -24,12 +24,19 @@ const MOVED: Record<string, string> = { PAID: 'Đã ghi nhận tiền về.', SH
 /** Chuyển trạng thái đơn bộ kit */
 export async function moveOrder(form: FormData) {
   const status = str(form, 'status')
-  return run(form, 'update_kit_order', { p_id: str(form, 'id'), p_status: status, p_tracking_code: str(form, 'tracking_code') || null }, MOVED[status] ?? 'Đã lưu.')
+  return run(form, 'update_kit_order', { p_id: str(form, 'id'), p_status: status, p_tracking_code: str(form, 'tracking_code') || null, p_carrier: str(form, 'carrier') || null }, MOVED[status] ?? 'Đã lưu.')
 }
 
 /** Thêm hoặc sửa mã vận đơn của đơn đang giao */
 export async function saveTracking(form: FormData) {
-  return run(form, 'set_kit_tracking', { p_id: str(form, 'id'), p_code: str(form, 'tracking_code') }, 'Đã lưu mã vận đơn.')
+  return run(form, 'set_kit_tracking', { p_id: str(form, 'id'), p_code: str(form, 'tracking_code'), p_carrier: str(form, 'carrier') || null }, 'Đã lưu mã vận đơn.')
+}
+
+/** Duyệt hoặc từ chối ảnh biên lai khách gửi; duyệt là đơn được ghi đã trả tiền */
+export async function decideReceipt(form: FormData) {
+  const ok = str(form, 'ok') === '1'
+  revalidatePath('/nang-cap')
+  return run(form, 'decide_payment_receipt', { p_id: str(form, 'id'), p_ok: ok ? 'true' : 'false', p_reply: str(form, 'reply') || null }, ok ? 'Đã duyệt. Đơn được ghi là đã thanh toán.' : 'Đã từ chối và báo khách.')
 }
 
 /** Ghi nhận tiền về hoặc huỷ đơn mua gói */

@@ -78,10 +78,7 @@ export default async function GroupBuysPage({ searchParams }: { searchParams: Pr
       <div>
         <header className="page-head">
           <h1>Mua chung nguyên liệu</h1>
-          <p className="lead">
-            Gói 1 kg rẻ hơn mỗi gam nhưng một mình dùng không hết. Rủ thành viên cùng tỉnh mua chung một gói từ cửa hàng,
-            mỗi người đăng ký số gam cần, tiền gói và phí gửi chia theo gam.
-          </p>
+          <p className="lead">Rủ thành viên cùng tỉnh mua chung một gói lớn, mỗi người đăng ký số gam cần rồi chia tiền theo gam.</p>
         </header>
         <Flash />
 

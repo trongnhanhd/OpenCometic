@@ -46,7 +46,6 @@ export default async function AccountPage() {
   return (
     <div className="narrow-page account-page">
       <header className="page-head">
-        <p className="small muted m-0"><Link href="/my">Trang của tôi</Link> / Tài khoản</p>
         <h1>Tài khoản và bảo mật</h1>
         <p className="lead">Cách bạn đăng nhập, gói đang dùng, dữ liệu của bạn và xoá tài khoản.</p>
       </header>
@@ -88,7 +87,7 @@ export default async function AccountPage() {
           {pro ? <>Gói <strong>Pro</strong>, còn hạn tới <strong>{fmtDay(premiumUntil)}</strong>.</> : <>Gói <strong>Miễn phí</strong>{premiumUntil && <>. Gói Pro đã hết hạn ngày {fmtDay(premiumUntil)}</>}.</>}
           {profile?.role && profile.role !== 'member' && <> Vai trò: <strong>{profile.role === 'admin' ? 'quản trị viên' : 'điều hành viên'}</strong>.</>}
         </p>
-        <p className="small mb-0"><Link href="/nang-cap">{pro ? 'Gia hạn và xem lịch sử thanh toán' : 'Xem quyền lợi gói Pro và lịch sử thanh toán'}</Link></p>
+        <p className="small mb-0"><Link href="/nang-cap">{pro ? 'Gia hạn và xem lịch sử thanh toán' : 'So sánh các gói và xem lịch sử thanh toán'}</Link></p>
       </section>
 
       <section className="card account-section" id="thu-nhac" aria-labelledby="h-thu-nhac">

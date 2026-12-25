@@ -7,11 +7,13 @@ import PrintButton from '@/app/recipes/[slug]/print/PrintButton'
 import { breadcrumbLd, howToLd } from '@/lib/seo'
 import { getViewer } from '@/lib/supabase/server'
 import ProtectedContent from '@/components/ProtectedContent'
+import MadeLink from '@/components/made/MadeLink'
+import TemplateList from '@/components/recipes/TemplateList'
 import { viewerMark } from '@/lib/protect'
 import { fmtPct } from '@/lib/analyze'
 import { SAMPLES } from '@/lib/stability'
 import { labParam, starterRows, templateBySlug, TEMPLATE_CATEGORIES } from '@/lib/formula-templates'
-import { isProTemplate, proTemplatesHref } from '@/lib/template-list'
+import { OPEN_TEMPLATES, PRO_TEMPLATES, isProTemplate, proTemplatesHref } from '@/lib/template-list'
 
 export const dynamic = 'force-dynamic'
 type Props = { params: Promise<{ slug: string }> }
@@ -64,7 +66,8 @@ export default async function TemplatePage({ params }: Props) {
             Công thức này dành cho thành viên Pro: đầy đủ ý tưởng, khoảng % từng pha, pH, cách làm, dụng cụ, cách thử ổn định, vi sinh và công
             thức khởi điểm mở thẳng trong phòng pha chế.
           </p>
-          {user ? <Link className="btn" href="/nang-cap#goi">Nâng cấp Pro</Link> : <Link className="btn" href={`/login?next=/mau-cong-thuc/${t.slug}`}>Đăng nhập để nâng cấp Pro</Link>}
+          {user ? <Link className="btn" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link> : <Link className="btn" href={`/login?next=/mau-cong-thuc/${t.slug}`}>Đăng nhập để nâng cấp Pro</Link>}
+          {' '}<MadeLink href={`/mau-cong-thuc/${t.slug}/dat-lam`} />
         </div>
         <p className="small"><Link href="/mau-cong-thuc?xem=co-ban">← Xem các mẫu cơ bản miễn phí</Link></p>
       </>
@@ -87,6 +90,8 @@ export default async function TemplatePage({ params }: Props) {
   const labHref = `/lab?${q.toString()}`
 
   const path = `/mau-cong-thuc/${t.slug}`
+  // Cùng loại sản phẩm: mẫu cơ bản dẫn sang công thức Pro, công thức Pro dẫn về mẫu cơ bản
+  const others = (ideaPro ? OPEN_TEMPLATES : PRO_TEMPLATES).filter((x) => x.category === t.category && !x.notRecommended)
   const page = (
     <>
       <JsonLd data={breadcrumbLd([['Mẫu công thức', '/mau-cong-thuc'], [t.name, path]])} />
@@ -114,6 +119,7 @@ export default async function TemplatePage({ params }: Props) {
         {!t.notRecommended && (
           <div className="row wrap-row no-print template-actions">
             <Link className="btn pill" href={labHref}><Icon name="science" /> Mở trong phòng pha chế</Link>
+            <MadeLink href={`/mau-cong-thuc/${t.slug}/dat-lam`} />
             <PrintButton />
           </div>
         )}
@@ -247,6 +253,12 @@ export default async function TemplatePage({ params }: Props) {
           <p>Nhận xét ngày 1 / 7 / 14 / 28: ____________________________________________</p>
         </div>
       </article>
+      {others.length > 0 && (
+        <section className="no-print mt-l">
+          <div className="section-head"><h2>{ideaPro ? 'Mẫu cơ bản cùng loại' : 'Công thức Pro cùng loại'}</h2><Link className="small" href={ideaPro ? `/mau-cong-thuc?loai=${t.category}` : proTemplatesHref({ loai: t.category })}>Xem cả {others.length}</Link></div>
+          <TemplateList list={others.slice(0, 3)} />
+        </section>
+      )}
       <p className="muted small">
         Khoảng % là mức thường gặp, không phải giới hạn pháp lý; liều tối đa từng chất xem trong thư viện nguyên liệu. Thử tại nhà không thay
         kiểm nghiệm độ ổn định và vi sinh khi bán sản phẩm.

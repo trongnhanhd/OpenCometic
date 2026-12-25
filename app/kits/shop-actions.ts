@@ -1,6 +1,6 @@
 'use server'
 
-import type { KitOrder, KitOrderStatus, KitQuote, KitSource } from '@/lib/kit-orders'
+import type { KitOrder, KitQuote, KitSource } from '@/lib/kit-orders'
 import { loadProvinces, myArea } from '@/lib/sharing'
 import { createClient } from '@/lib/supabase/server'
 
@@ -67,11 +67,4 @@ export async function placeKitOrder(i: KitOrderInput): Promise<Result<PlacedOrde
   if (error) return { ok: false, error: error.message }
   const { id, payment_code, payment_method, total_vnd, hold_until } = data as PlacedOrder
   return { ok: true, data: { id, payment_code, payment_method, total_vnd, hold_until } }
-}
-
-/** Màn hình xác nhận hỏi định kỳ để biết tiền đã về chưa */
-export async function kitOrderStatus(id: string): Promise<KitOrderStatus | null> {
-  const supabase = await createClient()
-  const { data } = await supabase.from('kit_orders').select('status').eq('id', id).maybeSingle()
-  return (data?.status as KitOrderStatus | undefined) ?? null
 }

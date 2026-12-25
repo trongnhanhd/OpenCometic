@@ -22,10 +22,7 @@ export default async function ProposePage() {
       <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/ingredients">Nguyên liệu</Link><span aria-hidden="true">/</span><span>Đề xuất</span></nav>
       <header className="page-head">
       <h1>Đề xuất nguyên liệu mới</h1>
-      <p className="lead">
-        Nguyên liệu bạn đề xuất sẽ được điều hành viên đối chiếu tên INCI, công dụng và liều dùng trước khi thêm vào thư viện.
-        Hãy kiểm tra thư viện trước để tránh trùng, và kèm nguồn tham khảo (trang nhà cung cấp, CosIng, bài báo khoa học) nếu có.
-      </p>
+      <p className="lead">Hãy tìm trong thư viện trước để tránh trùng, và kèm nguồn tham khảo để điều hành viên đối chiếu tên INCI, công dụng và liều.</p>
       </header>
       <Flash />
       <div className="layout-side">

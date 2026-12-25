@@ -5,6 +5,8 @@ import Flash from '@/components/Flash'
 import { formatVnd, isFuture } from '@/lib/labels'
 import { autoConfirm, paymentConfigured } from '@/lib/payment'
 import { emailOutboxKey } from '@/lib/email'
+import { PLAN_NAME, type PlanKey } from '@/lib/plans'
+import { PRO_ASK, proAsk } from '@/lib/pro-upgrade'
 import { enableOrderEmails, savePlan } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -16,6 +18,16 @@ type BankTx = {
   id: number; gateway: string | null; transaction_at: string | null; amount_vnd: number; content: string | null
   payment_code: string | null; result: string; note: string | null; premium_order_id: string | null; custom_request_id: string | null; kit_order_id: string | null
 }
+type LimitStat = { kind: 'limit' | 'ask'; key: string; plan: PlanKey; cap: number | null; people: number; times: number }
+const STAT_DAYS = 30
+const LIMITS: { key: string; label: string; unit: string }[] = [
+  { key: 'labels', label: 'Phân tích nhãn', unit: 'lượt mỗi ngày' },
+  { key: 'reviews', label: 'Gửi duyệt công thức', unit: 'lần mỗi ngày' },
+  { key: 'skin', label: 'Hồ sơ da', unit: 'hồ sơ' },
+  { key: 'kits', label: 'Bộ kit đang bán', unit: 'bộ' },
+  { key: 'pif', label: 'Hồ sơ PIF', unit: 'hồ sơ' },
+]
+const PLANS: PlanKey[] = ['free', 'pro', 'business']
 const TX_RESULT: Record<string, string> = { applied: 'Đã tự xác nhận', partial: 'Chưa đủ tiền', review: 'Cần xem' }
 
 export default async function AdminPremium() {
@@ -23,13 +35,16 @@ export default async function AdminPremium() {
   if (!user) redirect('/login?next=/admin/premium')
   if (!isAdmin) return <p className="error">Trang này chỉ dành cho quản trị viên.</p>
 
-  const [{ data: plans }, { data: members }, { data: txs }] = await Promise.all([
+  const [{ data: plans }, { data: members }, { data: txs }, { data: statRows, error: statError }] = await Promise.all([
     supabase.from('premium_plans').select('id, name_vi, months, price_vnd, active').order('position'),
     supabase.rpc('premium_members'),
     supabase.from('bank_transactions')
       .select('id, gateway, transaction_at, amount_vnd, content, payment_code, result, note, premium_order_id, custom_request_id, kit_order_id')
       .order('created_at', { ascending: false }).limit(30),
+    supabase.rpc('plan_limit_stats', { p_days: STAT_DAYS }),
   ])
+  const stats = (statRows ?? []) as LimitStat[]
+  const asks = stats.filter((x) => x.kind === 'ask').sort((a, b) => b.people - a.people || b.times - a.times)
   const emailKey = emailOutboxKey()
   const { data: emailReady } = emailKey ? await supabase.rpc('email_outbox_ready', { p_key: emailKey }) : { data: false }
   const txList = (txs ?? []) as BankTx[]
@@ -40,7 +55,7 @@ export default async function AdminPremium() {
     <>
       <header className="page-head">
         <h1>Giá gói và sao kê</h1>
-        <p className="lead">Tiền vào qua SePay, hạn gói của thành viên và giá bán. Đơn mua gói nằm ở trang <Link href="/admin/don-hang?loai=goi">Đơn hàng</Link>.</p>
+        <p className="lead">Tiền vào qua SePay, hạn gói của thành viên và giá bán; đơn mua gói nằm ở trang <Link href="/admin/don-hang?loai=goi">Đơn hàng</Link>.</p>
       </header>
       <Flash />
       {!paymentConfigured() && (
@@ -77,7 +92,7 @@ export default async function AdminPremium() {
                 <td>{t.gateway ?? '–'}</td>
                 <td className="num">{formatVnd(t.amount_vnd)}</td>
                 <td>{t.content}</td>
-                <td>{t.custom_request_id ? <a href={`/exclusive/${t.custom_request_id}`}>{t.payment_code}</a> : t.kit_order_id ? <a href={`/my/orders/${t.kit_order_id}`}>{t.payment_code}</a> : t.payment_code ?? '–'}</td>
+                <td>{t.custom_request_id ? <a href={`/exclusive/${t.custom_request_id}`}>{t.payment_code}</a> : t.kit_order_id ? <a href={`/cua-toi/don-hang/${t.kit_order_id}`}>{t.payment_code}</a> : t.payment_code ?? '–'}</td>
                 <td><span className={`chip${t.result === 'applied' ? ' mint' : t.result === 'review' ? ' danger' : ''}`}>{TX_RESULT[t.result] ?? t.result}</span>{t.note && <div className="muted">{t.note}</div>}</td>
               </tr>
             ))}
@@ -99,6 +114,33 @@ export default async function AdminPremium() {
             ))}
           </tbody>
         </table></div>
+      )}
+
+      <h2 id="gioi-han">Người dùng chạm giới hạn nào</h2>
+      <p className="muted small">{STAT_DAYS} ngày qua, tính theo gói đang dùng, không tính ban quản trị. Dùng để quyết định nâng hay hạ con số của từng gói.</p>
+      {statError ? <p className="error" role="alert">Chưa đọc được số liệu.</p> : (
+        <>
+          <div className="table-wrap data-table report-table"><table className="small">
+            <thead><tr><th>Giới hạn</th>{PLANS.map((p) => <th key={p}>{PLAN_NAME[p]}</th>)}</tr></thead>
+            <tbody>
+              {LIMITS.map((l) => (
+                <tr key={l.key}>
+                  <td><strong>{l.label}</strong><div className="row-sub">{l.unit}</div></td>
+                  {PLANS.map((p) => {
+                    const x = stats.find((r) => r.kind === 'limit' && r.key === l.key && r.plan === p)
+                    return <td key={p} data-label={PLAN_NAME[p]}>{x ? <>{x.people > 0 ? <strong>{x.people} người</strong> : <span className="muted">Chưa ai</span>}<div className="row-sub">chạm mức {x.cap}</div></> : <span className="muted">–</span>}</td>
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table></div>
+          <h3>Tính năng Pro được bấm nhiều nhất</h3>
+          {asks.length === 0 ? <p className="muted">Chưa có thành viên Miễn phí nào mở hộp nâng cấp.</p> : (
+            <ul className="link-rows small">
+              {asks.map((x) => <li key={x.key}><span>{PRO_ASK[proAsk(x.key)].first}</span><strong>{x.people} người</strong></li>)}
+            </ul>
+          )}
+        </>
       )}
 
       <h2 id="gia">Gói và giá</h2>

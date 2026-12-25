@@ -40,20 +40,12 @@ export default async function LegalPage({ searchParams }: { searchParams: Promis
   return (
     <>
       <header className="page-head">
-        <span className="chip doc-eyebrow"><Icon name="gavel" /> Nguyên liệu, an toàn</span>
         <h1>Quy định mỹ phẩm 6 khu vực</h1>
         <p className="lead">
           Cơ quan quản lý, thủ tục đưa sản phẩm ra thị trường, ghi nhãn và quy tắc thành phần tại Việt Nam, ASEAN, EU, Hoa Kỳ, Trung Quốc và Hàn Quốc.
         </p>
       </header>
       <p className="notice small legal-disclaimer"><Icon name="warning" /> <span>{LEGAL_DISCLAIMER}</span></p>
-      <div className="card status-card on legal-cta">
-        <Icon name="biotech" />
-        <span>
-          <strong>Muốn kiểm tra một danh sách INCI hay nhãn sản phẩm?</strong> Dùng <Link href="/giai-ma-nhan">Phân tích thành phần mỹ phẩm</Link>: ước lượng tỷ lệ,
-          chất cấm, lời quảng cáo và giới hạn theo khu vực.
-        </span>
-      </div>
 
       <div className="section-head legal-regions-head" id="khu-vuc"><h2>Tóm tắt pháp lý theo khu vực</h2></div>
       <nav className="chips region-tabs" aria-label="Chọn khu vực">

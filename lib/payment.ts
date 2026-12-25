@@ -16,8 +16,26 @@ export const paymentConfigured = () => Boolean(PAYMENT.bankId && PAYMENT.account
 /** Đã nối SePay: tiền về là đơn tự xác nhận */
 export const autoConfirm = () => paymentConfigured() && process.env.NEXT_PUBLIC_SEPAY_ENABLED === '1'
 
-/** Nội dung chuyển khoản cho một mã đơn */
-export const transferMemo = (code: string) => (PAYMENT.memoPrefix ? `${PAYMENT.memoPrefix} ${code}` : code)
+/** Mã đơn viết cho dễ đọc: OCKIT482917 thành "OC KIT 482917". Mã kiểu cũ giữ nguyên. */
+export const showCode = (code: string) => code.replace(/^OC(PRO|KIT|LAM)(\d{6})$/, 'OC $1 $2')
+
+/** Nội dung chuyển khoản cho một mã đơn. CSDL nhận mã dù ngân hàng bỏ dấu cách (sepay_apply). */
+export const transferMemo = (code: string) => (PAYMENT.memoPrefix ? `${PAYMENT.memoPrefix} ${showCode(code)}` : showCode(code))
+
+const BANKS: Record<string, string> = {
+  970415: 'VietinBank', 970436: 'Vietcombank', 970407: 'Techcombank', 970422: 'MB Bank', 970416: 'ACB', 970432: 'VPBank', 970418: 'BIDV', 970405: 'Agribank', 970423: 'TPBank',
+  970403: 'Sacombank', 970441: 'VIB', 970443: 'SHB', 970437: 'HDBank', 970426: 'MSB', 970448: 'OCB',
+  icb: 'VietinBank', vcb: 'Vietcombank', tcb: 'Techcombank', mb: 'MB Bank', acb: 'ACB', vpb: 'VPBank', bidv: 'BIDV', vba: 'Agribank', tpb: 'TPBank',
+}
+/** Tên ngân hàng nhận tiền; mã lạ thì để trống, phần hiển thị bỏ qua dòng này */
+export const bankName = () => BANKS[PAYMENT.bankId.toLowerCase()] ?? ''
+
+/** Kết quả hàm my_payment() trong CSDL */
+export type PayState = { state: 'waiting' | 'paid' | 'closed'; due: number; received: number; receipt: 'pending' | 'approved' | 'rejected' | 'closed' | null; reply: string | null }
+/** Mã đơn trên địa chỉ: chỉ chữ in hoa và số */
+export const isPayCode = (v: string | null | undefined): v is string => !!v && /^[A-Z0-9]{8,14}$/.test(v)
+/** Còn phải chuyển bao nhiêu khi đã nhận một phần */
+export const payLeft = (p: Pick<PayState, 'due' | 'received'>) => Math.max(0, Number(p.due) - Number(p.received))
 
 /** Ảnh mã QR chuyển khoản có sẵn số tiền và nội dung. Đã bật SePay thì dùng trình tạo QR của SePay (vietqr.app). */
 export function vietQrUrl(amount: number, code: string) {

@@ -29,7 +29,7 @@ export default async function ContributePage({ searchParams }: { searchParams: P
     <>
       <header className="page-head">
         <h1>{r ? 'Sửa và gửi lại công thức' : 'Đóng góp công thức'}</h1>
-        <p className="lead">Chia sẻ công thức bạn đã làm thử. Điều hành viên xem trước khi công thức lên thư viện.</p>
+        <p className="lead">Chia sẻ công thức bạn đã làm thử; điều hành viên xem trước khi công thức lên thư viện.</p>
       </header>
       {note && <p className="notice"><strong>Người duyệt nhắn:</strong> <span className="prewrap">{note}</span></p>}
       <SubmitRecipeForm

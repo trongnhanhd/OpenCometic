@@ -19,8 +19,9 @@ const LEVEL = {
  * Khung công thức của hồ sơ nhìn như một công thức thật: cấu trúc, kết cấu so với điều kiện của hồ sơ,
  * và những việc nên làm. Dùng chung bộ máy với trang Tối ưu công thức.
  */
-export default function SkinTexture({ p, sk, cat, profileId }: { p: ProfileInput; sk: Skeleton; cat: Catalog; profileId: string }) {
+export default function SkinTexture({ p, sk, cat, profileId }: { p: ProfileInput; sk: Skeleton; cat: Catalog; profileId?: string }) {
   const inp = skeletonInput(sk, cat)
+  const lab = profileId ? `/lab?hs=${encodeURIComponent(profileId)}` : '/lab'
   const ctx = ctxFromProfile(p)
   const sens = sensory(inp)
   const { bands, notes } = bandsFor(ctx)
@@ -63,12 +64,12 @@ export default function SkinTexture({ p, sk, cat, profileId }: { p: ProfileInput
       {sugg.length > 0 && (
         <p className="small m-0">
           <strong>Có thể chỉnh:</strong> {sugg.map((x) => x.title.toLowerCase()).join('; ')}.{' '}
-          <Link href={`/lab?hs=${encodeURIComponent(profileId)}`}>Mở phòng pha chế</Link> để xem thay đổi cụ thể và áp dụng.
+          <Link href={lab}>Mở phòng pha chế</Link> để xem thay đổi cụ thể và áp dụng.
         </p>
       )}
       <p className="small muted m-xs">
         Tính như phần tối ưu công thức, theo điều kiện của hồ sơ: {ctxText(ctx)}.{' '}
-        <Link href={`/lab?hs=${encodeURIComponent(profileId)}`}>Mở khung trong phòng pha chế</Link> để sửa và xem lại.
+        <Link href={lab}>Mở khung trong phòng pha chế</Link> để sửa và xem lại.
       </p>
     </div>
   )

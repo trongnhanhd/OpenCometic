@@ -40,7 +40,7 @@ export default async function GovernancePage({ searchParams }: { searchParams: P
   const now = new Date()
 
   return (
-    <DocLayout title="Quy chế điều hành" eyebrow="Cộng đồng" icon="gavel" toc={[{ id: 'vai-tro', label: 'Vai trò' }, { id: 'khang-nghi', label: 'Kháng nghị' }, { id: 'bau-dieu-hanh-vien', label: 'Bầu điều hành viên' }, { id: 'ban-dieu-hanh-hien-tai', label: 'Ban điều hành hiện tại' }, { id: 'de-cu', label: 'Đề cử đang mở' }]}>
+    <DocLayout title="Quy chế điều hành" toc={[{ id: 'vai-tro', label: 'Vai trò' }, { id: 'khang-nghi', label: 'Kháng nghị' }, { id: 'bau-dieu-hanh-vien', label: 'Bầu điều hành viên' }, { id: 'ban-dieu-hanh-hien-tai', label: 'Ban điều hành hiện tại' }, { id: 'de-cu', label: 'Đề cử đang mở' }]}>
         <p className="muted">
           OpenCosmetic do cộng đồng cùng giữ gìn. Trang này nói rõ ai làm gì, quyết định được xem lại thế nào và cách một thành viên trở
           thành điều hành viên. Số liệu kiểm duyệt có ở trang <Link href="/transparency">Minh bạch kiểm duyệt</Link>.

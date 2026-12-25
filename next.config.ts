@@ -4,6 +4,7 @@ import type { NextConfig } from 'next'
 // vẫn phải cho script nội tuyến vì Next.js cần, muốn chặt hơn phải dùng nonce.
 const dev = process.env.NODE_ENV !== 'production'
 const scriptSrc = `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''}`
+const csp = (script: string) => `frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; ${script}; worker-src 'self'`
 const securityHeaders = [
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -12,7 +13,7 @@ const securityHeaders = [
   { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
   { key: 'X-Permitted-Cross-Domain-Policies', value: 'none' },
-  { key: 'Content-Security-Policy', value: `frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; ${scriptSrc}; worker-src 'self'` },
+  { key: 'Content-Security-Policy', value: csp(scriptSrc) },
 ]
 
 const nextConfig: NextConfig = {
@@ -22,6 +23,12 @@ const nextConfig: NextConfig = {
   // Trang gói đổi đường dẫn /premium -> /nang-cap (giữ liên kết cũ)
   async redirects() {
     return [
+      // Trang đơn hàng bộ kit đổi đường dẫn; thông báo và thư cũ vẫn dẫn tới /my/orders
+      { source: '/my/orders', destination: '/cua-toi/don-hang', permanent: false },
+      { source: '/my/orders/:id', destination: '/cua-toi/don-hang/:id', permanent: false },
+      // Link mua nay là một tab của trang Giá, tồn kho
+      { source: '/admin/link-mua', destination: '/admin/kho?xem=link', permanent: false },
+      { source: '/cua-toi', destination: '/my', permanent: false },
       { source: '/premium', destination: '/nang-cap', permanent: true },
       // Công cụ kiểm tra kết hợp đã bỏ: liên kết cũ về thư viện nguyên liệu
       { source: '/ingredients/check', destination: '/ingredients', permanent: false },
@@ -40,6 +47,11 @@ const nextConfig: NextConfig = {
       { source: '/:path*', headers: securityHeaders },
       // Đường dẫn có mã phiên bản (lib/icon-sprite.ts) nên lưu lâu được
       { source: '/icons.svg', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+      // Bộ đọc chữ từ ảnh chạy trong worker riêng và cần WebAssembly; chỉ mở quyền này cho tệp của nó, các trang vẫn chặn
+      {
+        source: '/ocr/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }, { key: 'Content-Security-Policy', value: csp("script-src 'self' 'wasm-unsafe-eval'") }],
+      },
     ]
   },
 }

@@ -56,8 +56,8 @@ export default async function AdminPage() {
     loadMarketOpen(),
     supabase.from('premium_plans').select('price_vnd').eq('active', true).order('price_vnd').limit(1),
     count('premium_orders').eq('status', 'pending'),
-    // Đơn bộ kit cần gửi: đã trả tiền, hoặc trả khi nhận hàng
-    supabase.from('kit_orders').select('id, payment_code, recipe_title, batch_size_gram, payment_method, created_at', { count: 'exact' }).or(TO_SHIP).order('created_at').limit(5),
+    // Đơn bộ kit và đặt làm cần gửi: đã trả tiền, hoặc trả khi nhận hàng
+    supabase.from('kit_orders').select('id, kind, quantity, payment_code, recipe_title, batch_size_gram, payment_method, created_at', { count: 'exact' }).or(TO_SHIP).order('created_at').limit(5),
     isAdmin ? supabase.rpc('get_admin_dashboard_stats') : Promise.resolve({ data: null }),
   ])
   const pendingSuppliers = (pendingSupplierRows ?? 0) + (pendingClaims ?? 0)
@@ -84,34 +84,40 @@ export default async function AdminPage() {
     { href: !pendingSupplierRows && pendingClaims ? '/admin/suppliers#lien-ket' : '/admin/suppliers', title: 'Cửa hàng', hint: 'chờ duyệt, liên kết', icon: 'storefront', count: pendingSuppliers },
     { href: '/admin/community', title: 'Tin luật, tin tức', hint: 'chờ đối chiếu nguồn', icon: 'forum', count: pendingPosts },
     { href: '/admin/disputes', title: 'Khiếu nại đơn hàng', hint: 'đang mở', icon: 'local_shipping', count: openDisputes },
-    { href: '/admin/don-hang', title: 'Đơn bộ kit', hint: 'cần gửi hàng', icon: 'inventory_2', count: kitsToShip, admin: true },
+    { href: '/admin/don-hang', title: 'Đơn hàng', hint: 'cần làm và gửi', icon: 'inventory_2', count: kitsToShip, admin: true },
     { href: '/admin/appeals', title: 'Kháng nghị', hint: 'đang chờ', icon: 'history', count: openAppeals, admin: true },
     { href: '/admin/nominations', title: 'Đề cử điều hành viên', hint: 'đang mở', icon: 'groups', count: openNominations, admin: true },
   ]
+
+  const mine = queues.filter((q) => !q.admin || isAdmin)
+  const busy = mine.filter((q) => q.count)
+  const idle = mine.filter((q) => !q.count)
 
   return (
     <div>
       <header className="page-head">
         <h1>Tổng quan</h1>
-        <p className="lead">
-          Bạn đang đăng nhập với vai trò <span className="chip mint">{profile?.role}</span>. Mọi lần chuyển trạng thái đều được ghi vào lịch sử bên dưới.
-        </p>
+        <p className="lead">Vai trò của bạn là <span className="chip mint">{profile?.role}</span>, mọi lần chuyển trạng thái đều ghi ở lịch sử bên dưới.</p>
       </header>
       <Flash />
       {isAdmin && <AdminOverview stats={stats as AdminStats | null} orders={(packing ?? []) as OrderToPack[]} toPack={kitsToShip ?? 0} />}
-      <nav className="tile-grid queue-grid" aria-label="Việc cần xử lý">
-        {queues.filter((q) => !q.admin || isAdmin).map((q) => {
-          const cls = `shortcut${q.count ? ' has-count' : ''}`
-          const body = (
-            <>
+      {busy.length > 0 && (
+        <nav className="tile-grid queue-grid" aria-label="Việc cần xử lý">
+          {busy.map((q) => (
+            <Link key={q.title} className="shortcut has-count" href={q.href}>
               <Icon name={q.icon} />
-              <span><strong>{q.title}</strong><span className="small muted">{q.count ? `${q.count} ${q.hint}` : q.count === 0 ? 'Không có việc chờ' : q.hint}</span></span>
-              {!!q.count && <span className="queue-count" aria-hidden="true">{q.count}</span>}
-            </>
-          )
-          return <Link key={q.title} className={cls} href={q.href}>{body}</Link>
-        })}
-      </nav>
+              <span><strong>{q.title}</strong><span className="small muted">{q.count} {q.hint}</span></span>
+              <span className="queue-count" aria-hidden="true">{q.count}</span>
+            </Link>
+          ))}
+        </nav>
+      )}
+      {idle.length > 0 && (
+        <nav className="queue-idle small" aria-label="Không có việc chờ">
+          <span className="muted">{busy.length > 0 ? 'Không có việc chờ:' : 'Không có việc nào đang chờ.'}</span>
+          {idle.map((q) => <Link key={q.title} href={q.href}><Icon name={q.icon} /> {q.title}</Link>)}
+        </nav>
+      )}
 
       <section className="admin-section">
         <div className="section-head"><h2>Khu mua bán</h2></div>
@@ -121,18 +127,6 @@ export default async function AdminPage() {
             <Link className="shortcut" href="/admin/premium#gia">
               <Icon name="workspace_premium" />
               <span><strong>Quản trị gói</strong><span className="small muted">{planHint}</span></span>
-            </Link>
-          )}
-          {isAdmin && (
-            <Link className="shortcut" href="/admin/bo-kit?muc=cai-dat">
-              <Icon name="inventory_2" />
-              <span><strong>Bộ kit của OpenCosmetic</strong><span className="small muted">Giá dụng cụ, phí gửi, thời gian giữ hàng</span></span>
-            </Link>
-          )}
-          {isAdmin && (
-            <Link className="shortcut" href="/admin/link-mua">
-              <Icon name="shopping_cart" />
-              <span><strong>Link mua Shopee, Lazada</strong><span className="small muted">Nhập link tiếp thị, xem lượt bấm</span></span>
             </Link>
           )}
           {areas.map((a) => (
