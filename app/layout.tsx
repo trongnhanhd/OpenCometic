@@ -11,6 +11,7 @@ import { SITE_URL, SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
 import ErrorReporter from '@/components/ErrorReporter'
 import ServiceWorker from '@/components/ServiceWorker'
 import ThemeToggle from '@/components/ThemeToggle'
+import MotionToggle from '@/components/MotionToggle'
 import NavMenus from '@/components/NavMenus'
 import Icon from '@/components/Icon'
 import LoginLink from '@/components/auth/LoginLink'
@@ -62,8 +63,8 @@ export const viewport: Viewport = {
   ],
 }
 
-// Đặt chủ đề trước khi vẽ trang để không nháy màu sáng khi người dùng đã chọn chế độ tối
-const THEME_SCRIPT = `try{var t=localStorage.getItem('theme');var r=document.documentElement;if(t==='dark'||t==='light'){r.setAttribute('data-theme',t)}else if(matchMedia('(prefers-color-scheme: dark)').matches){r.classList.add('auto-dark')}}catch(e){}`
+// Đặt chủ đề trước khi vẽ trang để không nháy màu sáng khi người dùng đã chọn chế độ tối; đặt luôn hình động chạy hay đứng yên
+const THEME_SCRIPT = `try{var t=localStorage.getItem('theme');var r=document.documentElement;if(t==='dark'||t==='light'){r.setAttribute('data-theme',t)}else if(matchMedia('(prefers-color-scheme: dark)').matches){r.classList.add('auto-dark')}r.setAttribute('data-motion',localStorage.getItem('motion')||(matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'))}catch(e){}`
 
 async function Nav({ market }: { market: MarketOpen }) {
   // Chưa cấu hình Supabase (vd. lần build đầu): hiện menu tối thiểu
@@ -173,6 +174,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   Công thức chưa qua kiểm nghiệm vi sinh hay độ ổn định: hãy đọc kỹ cảnh báo an toàn trước khi làm.
                 </p>
                 <ThemeToggle />
+                <MotionToggle />
               </div>
               <div>
                 <strong>Về dự án</strong>

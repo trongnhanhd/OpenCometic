@@ -48,6 +48,9 @@ export function doseLayers(i: VialItem): Layer[] {
   return [{ key: 'con-lai', pct: 100 - i.pct, part: 1 - part }, { key, pct: i.pct, part }]
 }
 
+/** Chất chưa có liều thường dùng, và nước: cả lọ một màu theo nhóm của chất */
+export const wholeLayer = (i: Omit<VialItem, 'pct'>): Layer[] => [{ key: keyOf({ ...i, pct: 0 }), pct: 0, part: 1 }]
+
 /** Kiểu lọ hợp với loại sản phẩm, đoán từ tên và nhóm */
 export function vialShape(title: string, category: string, rinseOff: boolean): VialShape {
   const t = foldName(title)

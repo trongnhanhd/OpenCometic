@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Icon from '@/components/Icon'
+import MotionToggle from '@/components/MotionToggle'
 import JsonLd from '@/components/JsonLd'
 import PrintButton from '@/app/recipes/[slug]/print/PrintButton'
 import { breadcrumbLd, howToLd } from '@/lib/seo'
@@ -134,11 +135,12 @@ export default async function TemplatePage({ params }: Props) {
         </div>
         {art.layers.length > 0 && (
           <figure className="recipe-hero-pic" data-cat={TEMPLATE_PLANT[t.category].cat}>
-            <Vial layers={art.layers} plants={art.plants} shape={templateShape(t)} />
+            <Vial layers={art.layers} plants={art.plants} shape={templateShape(t)} live />
             <figcaption>
               <strong>Công thức khởi điểm</strong>
               <VialKey layers={art.layers} />
             </figcaption>
+            <MotionToggle corner />
           </figure>
         )}
       </header>
