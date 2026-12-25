@@ -12,13 +12,12 @@ import { cycleName, perMonth, planDeal, type PlanCell } from '@/lib/plans'
 import { PRO_ASK, proRows, rememberPro, type ProAsk } from '@/lib/pro-upgrade'
 
 const OFFLINE = 'Mất kết nối. Hãy kiểm tra mạng rồi thử lại'
-type Plans = { plans: ProPlan[]; hasRecipes: boolean }
 const cell = (v: PlanCell) => (v === true ? 'Có' : v === false ? 'Không' : v)
 
 /** Nội dung hộp nâng cấp: quyền lợi, hai gói, rồi mã VietQR. Tiền về thì dựng lại phần máy chủ của trang, phần đang gõ giữ nguyên. */
 export default function ProUpgrade({ why, startPlan, loggedIn, onClose }: { why: ProAsk; startPlan?: string; loggedIn: boolean; onClose: () => void }) {
   const router = useRouter()
-  const [plans, setPlans] = useState<Result<Plans> | null>(null)
+  const [plans, setPlans] = useState<Result<ProPlan[]> | null>(null)
   const [round, setRound] = useState(0)
   const [chosen, setChosen] = useState<string | null>(startPlan ?? null)
   const [sending, setSending] = useState(false)
@@ -29,7 +28,7 @@ export default function ProUpgrade({ why, startPlan, loggedIn, onClose }: { why:
 
   useEffect(() => {
     let live = true
-    loadProPlans().catch((): Result<Plans> => ({ ok: false, error: OFFLINE })).then((x) => { if (live) setPlans(x) })
+    loadProPlans().catch((): Result<ProPlan[]> => ({ ok: false, error: OFFLINE })).then((x) => { if (live) setPlans(x) })
     return () => { live = false }
   }, [round])
 
@@ -51,7 +50,7 @@ export default function ProUpgrade({ why, startPlan, loggedIn, onClose }: { why:
       </div>
     )
 
-  const list = plans?.ok ? plans.data.plans : []
+  const list = plans?.ok ? plans.data : []
   const best = list[list.length - 1]
   const plan = list.find((p) => p.id === chosen) ?? best
   const pay = async () => {
@@ -68,7 +67,7 @@ export default function ProUpgrade({ why, startPlan, loggedIn, onClose }: { why:
       <p className="small muted m-0">{ask.then}</p>
       <table className="pro-table small">
         <thead><tr><th><span className="sr-only">Quyền lợi</span></th><th>Miễn phí</th><th>Pro ✦</th></tr></thead>
-        <tbody>{proRows(why, !!plans?.ok && plans.data.hasRecipes).map((r, i) => <tr key={r.label} className={i === 0 ? 'on' : undefined}><th scope="row">{r.label}</th><td>{cell(r.free)}</td><td><Icon name="check_circle" /> {cell(r.pro)}</td></tr>)}</tbody>
+        <tbody>{proRows(why).map((r, i) => <tr key={r.label} className={i === 0 ? 'on' : undefined}><th scope="row">{r.label}</th><td>{cell(r.free)}</td><td><Icon name="check_circle" /> {cell(r.pro)}</td></tr>)}</tbody>
       </table>
 
       {!plans ? <div className="kit-skeleton" role="status"><span className="sr-only">Đang tải giá</span><span aria-hidden="true" /><span aria-hidden="true" /></div>

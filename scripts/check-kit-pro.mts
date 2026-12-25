@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict'
 import { KIT_ADDONS, KIT_DEFAULT_G, KIT_SIZES, batchesText, kitAddons, kitTotals, retailPack, shownPack, type KitItem, type KitQuote } from '../lib/kit-orders.ts'
 import { formatVnd } from '../lib/labels.ts'
-import { PLAN_ROWS, planDeal } from '../lib/plans.ts'
+import { FORMULA_TEMPLATES } from '../lib/formula-templates.ts'
+import { PLAN_ROWS, PRO_RECIPES, planDeal } from '../lib/plans.ts'
 import { PRO_ASK, proAsk, proRows, type ProAsk } from '../lib/pro-upgrade.ts'
 
 assert.equal(formatVnd(145000), '145.000 đ')
@@ -34,13 +35,13 @@ assert.equal(planDeal(of(50000, 1), of(600000, 12)), null)
 assert.equal(planDeal(undefined, of(600000, 12)), null)
 assert.deepEqual([proAsk('compare'), proAsk('toString'), proAsk(null)], ['compare', 'pro', 'pro'])
 for (const k of Object.keys(PRO_ASK) as ProAsk[]) {
-  const rows = proRows(k, true)
+  const rows = proRows(k)
   assert.equal(rows.length, 4, k)
-  assert.equal(proRows(k, false).length, 4, k)
-  assert.ok(k === 'recipe' || proRows(k, false).every((r) => !r.needsRecipes), `${k}: chưa có Công thức Pro thì không quảng cáo`)
   assert.equal(rows[0].label, PRO_ASK[k].first, k)
   assert.ok(rows.every((r) => PLAN_ROWS.includes(r)))
 }
+// Cùng điều kiện với isProTemplate ở lib/template-list.ts
+assert.equal(PRO_RECIPES, FORMULA_TEMPLATES.filter((t) => t.idea && !t.notRecommended).length, 'số Công thức Pro ghi trên trang nâng cấp phải đúng')
 // Gói cao hơn không bao giờ thiếu quyền của gói thấp hơn
 for (const r of PLAN_ROWS) assert.ok((r.free === false || r.pro !== false) && (r.pro === false || r.business !== false), r.label)
 console.log('Bộ kit và hộp nâng cấp Pro: đạt.')

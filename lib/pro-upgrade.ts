@@ -13,16 +13,16 @@ export const PRO_ASK = {
   print: { title: 'Mở khóa Phiếu mẻ đầy đủ', then: 'Thanh toán xong, phiếu có thêm dụng cụ, sơ đồ và nhật ký mẻ.', done: 'Phiếu mẻ đầy đủ đã mở.', first: 'Phiếu pha chế' },
   pif: { title: 'Mở khóa Hồ sơ sản phẩm (PIF)', then: 'Thanh toán xong, bạn lập và lưu hồ sơ ngay từ công thức này.', done: 'Bạn lập được hồ sơ PIF rồi.', first: 'Hồ sơ sản phẩm (PIF)' },
   kit: { title: 'Mở khóa Đăng bán bộ kit', then: 'Thanh toán xong, bạn đăng được bộ kit đầu tiên.', done: 'Bạn đăng bán được bộ kit rồi.', first: 'Đăng bán bộ kit' },
-  pro: { title: 'Nâng cấp OpenCosmetic Pro ✦', then: 'Thanh toán xong, quyền Pro mở ngay tại trang này.', done: 'Tài khoản của bạn đã là Pro.', first: 'Tối ưu công thức' },
+  pro: { title: 'Nâng cấp OpenCosmetic Pro ✦', then: 'Thanh toán xong, quyền Pro mở ngay tại trang này.', done: 'Tài khoản của bạn đã là Pro.', first: 'Công thức Pro' },
 } as const satisfies Record<string, { title: string; then: string; done: string; first: string; go?: string; goText?: string }>
 export type ProAsk = keyof typeof PRO_ASK
 export const proAsk = (v: string | null | undefined): ProAsk => (v && Object.hasOwn(PRO_ASK, v) ? (v as ProAsk) : 'pro')
 
 const ROWS = ['Tối ưu công thức', 'Công thức Pro', 'Phân tích nhãn mỹ phẩm', 'Kiểm tra pháp lý 6 khu vực', 'Hồ sơ da']
-/** Bốn quyền lợi, lấy từ khung ba gói; quyền lợi vừa bấm đứng đầu. Chưa có Công thức Pro nào thì không quảng cáo dòng đó. */
-export function proRows(ask: ProAsk, hasRecipes: boolean) {
+/** Bốn quyền lợi, lấy từ khung ba gói; quyền lợi vừa bấm đứng đầu */
+export function proRows(ask: ProAsk) {
   const { first } = PRO_ASK[ask]
-  return [first, ...ROWS.filter((l) => l !== first)].flatMap((l) => PLAN_ROWS.filter((x) => x.label === l && (!x.needsRecipes || hasRecipes || l === first))).slice(0, 4)
+  return [first, ...ROWS.filter((l) => l !== first)].flatMap((l) => PLAN_ROWS.filter((x) => x.label === l)).slice(0, 4)
 }
 
 const KEY = 'oc:pro'

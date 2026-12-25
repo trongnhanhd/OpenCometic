@@ -21,13 +21,13 @@ export const PLAN_CAPS = {
   pif: { pro: 3, business: 50 },
 } as const
 const C = PLAN_CAPS
+/** Số Công thức Pro đang có ở thẻ Công thức Pro (PRO_TEMPLATES); scripts/check-kit-pro.mts báo khi con số này cũ */
+export const PRO_RECIPES = 200
 
 /** true: có, false: không có, chữ: phần được dùng ở gói đó */
 export type PlanCell = boolean | string
 export type PlanRow = {
   label: string; free: PlanCell; pro: PlanCell; business: PlanCell
-  /** chỉ hiện khi đã có ít nhất một Công thức Pro xuất bản */
-  needsRecipes?: true
 }
 const row = (label: string, free: PlanCell, pro: PlanCell, business: PlanCell = pro): PlanRow => ({ label, free, pro, business })
 
@@ -39,7 +39,7 @@ export const PLAN_GROUPS: { label: string; rows: PlanRow[] }[] = [
       row('Cảnh báo an toàn, chất cấm, bảo quản', true, true),
       row('Phòng pha chế, nhật ký mẻ, tủ nguyên liệu', true, true),
       row('Tối ưu công thức', 'Xem phân tích', 'Gợi ý và áp dụng một chạm'),
-      { ...row('Công thức Pro', 'Tên và tóm tắt', 'Đủ % từng pha, cách làm'), needsRecipes: true },
+      row('Công thức Pro', 'Tên và tóm tắt', `${PRO_RECIPES} công thức, có khoảng % và cách làm`),
       row('So sánh phiên bản', 'Dòng thời gian', 'Từng nguyên liệu, từng bước'),
       row('Phiếu pha chế', 'Bản cơ bản', 'Đầy đủ, có nhật ký mẻ'),
       row('Gửi duyệt công thức', `${C.reviews.free} lần mỗi ngày`, `${C.reviews.pro} lần mỗi ngày`),
@@ -83,7 +83,7 @@ export const PLAN_CARDS: Record<PlanKey, { who: string; points: string[] }> = {
   },
   pro: {
     who: 'Pha đều tay, công thức tốt hơn',
-    points: ['Tối ưu công thức một chạm', 'Phân tích và so sánh nhãn không giới hạn', 'Kiểm tra pháp lý từng công thức', `${C.skin.pro} hồ sơ da, tìm chất nghi không hợp`, `Bán thử ${C.kits.pro} bộ kit, lập ${C.pif.pro} hồ sơ PIF`],
+    points: [`${PRO_RECIPES} Công thức Pro, có % và cách làm`, 'Tối ưu công thức một chạm', 'Phân tích và so sánh nhãn không giới hạn', 'Kiểm tra pháp lý từng công thức', `${C.skin.pro} hồ sơ da, tìm chất nghi không hợp`, `Bán thử ${C.kits.pro} bộ kit, lập ${C.pif.pro} hồ sơ PIF`],
   },
   business: {
     who: 'Bán hàng và mở rộng cửa hàng',

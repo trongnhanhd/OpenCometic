@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
-import { PREMIUM_LICENSE_NAME, formatVnd, isFuture } from '@/lib/labels'
+import { formatVnd, isFuture } from '@/lib/labels'
 import { autoConfirm, showCode } from '@/lib/payment'
 import { ConfirmForm } from '@/components/admin/ConfirmDialog'
 import PayButton from '@/components/pay/PayButton'
@@ -37,12 +37,11 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
   const { supabase, user, isStaff, isPremium, premiumUntil } = await getViewer()
   const count = { count: 'exact', head: true } as const
   const none = Promise.resolve({ data: null, count: 0 })
-  const [{ data: plans }, { data: orders }, { data: quoteRows }, { data: businessRow }, { count: recipes }, { data: labelRow }, { count: skins }, { count: kits }, { count: pifs }] = await Promise.all([
+  const [{ data: plans }, { data: orders }, { data: quoteRows }, { data: businessRow }, { data: labelRow }, { count: skins }, { count: kits }, { count: pifs }] = await Promise.all([
     supabase.from('premium_plans').select('id, months, price_vnd, tier').eq('active', true).order('months'),
     user ? supabase.from('premium_orders').select('*').eq('member_id', user.id).order('created_at', { ascending: false }).limit(10) : none,
     user ? supabase.rpc('quote_premium', { p_code: code || null }) : none,
     user ? supabase.rpc('my_business_until') : none,
-    supabase.from('recipes').select('id', count).eq('visibility', 'premium').eq('status', 'published'),
     user ? supabase.rpc('my_label_quota') : none,
     user ? supabase.from('skin_profiles').select('id', count).eq('user_id', user.id) : none,
     user ? supabase.from('recipe_kits').select('id', count).eq('seller_id', user.id).eq('status', 'open') : none,
@@ -122,7 +121,7 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
           : <p className="notice">Các gói trả phí đang tạm ngừng bán.</p>}
         <p className="small muted plan-note">
           Chuyển khoản bằng mã VietQR, {autoConfirm() ? 'gói tự kích hoạt khi tiền về' : 'ban quản trị kích hoạt khi nhận được tiền'}.
-          {!!recipes && ` Công thức Pro dùng theo điều khoản “${PREMIUM_LICENSE_NAME}”.`}
+          {' '}Công thức Pro để tự làm cho bản thân, <Link href="/terms#cong-thuc-premium-va-doc-quyen">không chia sẻ lại</Link>.
         </p>
         <details className="plan-code" open={!!raw}>
           <summary className="small">Có mã giảm giá hoặc mã giới thiệu?</summary>
@@ -141,7 +140,7 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
 
       <details id="so-sanh" className="plan-section plan-compare">
         <summary><span className="btn secondary pill">So sánh chi tiết ba gói</span></summary>
-        <PlanTable hasRecipes={!!recipes} />
+        <PlanTable />
       </details>
 
       <section className="plan-section plan-faq">
