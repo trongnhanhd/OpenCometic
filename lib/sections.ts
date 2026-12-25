@@ -100,6 +100,7 @@ export const SECTIONS = [
       { href: '/cua-toi/don-hang?ban=1', label: 'Đơn và bộ kit', icon: 'local_shipping', hint: 'Đơn khách đặt, bộ kit bạn đang bán' },
       { href: '/my/cua-hang', label: 'Cửa hàng', icon: 'storefront', hint: 'Khuyến mãi và hoa hồng, gói Business', needs: 'shops' },
       { href: '/my/cua-hang/bao-cao', label: 'Báo cáo', icon: 'bar_chart', hint: 'Khách tới từ đâu, kênh nào ra đơn', needs: 'shops' },
+      { href: '/my/nhan-dat-lam', label: 'Nhận đặt làm', icon: 'blender', hint: 'Làm sẵn sản phẩm cho khách, dành cho cửa hàng và chuyên gia', needs: 'made' },
       { href: '/my/trang-rieng', label: 'Trang riêng', icon: 'explore', hint: 'Địa chỉ @ten để đặt ở mạng xã hội, gói Pro' },
       { href: '/my/tiep-thi', label: 'Tiếp thị liên kết', icon: 'sell', hint: 'Giới thiệu bộ kit, nhận hoa hồng', needs: 'shops' },
       { href: '/my/gioi-thieu', label: 'Giới thiệu bạn bè', icon: 'share', hint: 'Mã của bạn, hoa hồng và rút tiền' },
@@ -131,7 +132,7 @@ export const section = (key: SectionKey): Section => SECTIONS.find((s) => s.key 
 /** Trang đứng riêng: trang nhập liệu, trang chuyển hướng, trang mở từ một nút cụ thể */
 export const ALONE = [
   '/my', '/my/collections', '/my/favorites', '/login', '/nang-cap', '/nang-cap/cua-hang-mau', '/en', '/offline', '/top', '/exclusive', '/huy-thu',
-  '/community/new', '/ingredients/propose', '/kits/new', '/suppliers/lien-ket', '/skin-match/ban-do', '/lab/phieu', '/lab/dat-lam', '/cua-toi/don-hang/phieu',
+  '/community/new', '/ingredients/propose', '/kits/new', '/suppliers/lien-ket', '/skin-match/ban-do', '/lab/phieu', '/lab/dat-lam', '/cua-toi/don-hang/phieu', '/my/nhan-dat-lam/phieu',
 ]
 
 /** Trang đang mở thuộc khu nào, tab nào. Nhiều tab cùng đường dẫn thì chọn tab khớp nhiều tham số nhất. */

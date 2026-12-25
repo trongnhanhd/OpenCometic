@@ -26,7 +26,7 @@ export function ShopOrderActions({ order: o, back }: { order: KitOrder; back: st
       <div className="row-actions">
         {group === 'cho-tra' && (
           <PayButton small code={o.payment_code} amount={o.total_vnd} holdUntil={holdExpired(o) ? null : o.hold_until} title={`Thanh toán đơn ${showCode(o.payment_code)}`}
-            success={{ title: 'Đã nhận tiền, cảm ơn bạn!', text: `Chúng tôi sẽ ${o.kind === 'made' ? 'làm sản phẩm' : 'đóng gói'} và báo khi gửi hàng.`, href: `/cua-toi/don-hang/${o.id}`, action: 'Xem chi tiết đơn' }} />
+            success={{ title: 'Đã nhận tiền, cảm ơn bạn!', text: `${o.maker_name ?? 'Chúng tôi'} sẽ ${o.kind === 'made' ? 'làm sản phẩm' : 'đóng gói'} và bạn được báo khi gửi hàng.`, href: `/cua-toi/don-hang/${o.id}`, action: 'Xem chi tiết đơn' }} />
         )}
         {group === 'dang-giao' && (
           <ConfirmForm action={receiveKitOrder} ask={{ title: 'Bạn đã nhận được hàng?', text: 'Đơn sẽ chuyển sang Hoàn thành. Chưa nhận được hoặc thiếu món thì đừng bấm, hãy báo ban quản trị kèm mã đơn.', yes: 'Đã nhận được hàng' }}>
@@ -45,7 +45,7 @@ export function ShopOrderActions({ order: o, back }: { order: KitOrder; back: st
 export default function ShopOrderCard({ order: o, back }: { order: KitOrder; back: string }) {
   return (
     <OrderFrame id={`don-${o.id}`} code={showCode(o.payment_code)} sub={<>{fmtTime(o.created_at)} · <Link href={`/cua-toi/don-hang/${o.id}`}>Chi tiết đơn</Link></>}
-      title={o.recipe ? <Link href={`/recipes/${o.recipe.slug}`}>{o.recipe_title}</Link> : o.recipe_title} size={o.kind === 'made' ? `Đặt làm ${orderSize(o)}` : orderSize(o)} total={formatVnd(o.total_vnd)}
+      title={o.recipe ? <Link href={`/recipes/${o.recipe.slug}`}>{o.recipe_title}</Link> : o.recipe_title} size={o.kind === 'made' ? `Đặt làm ${orderSize(o)}${o.maker_name ? `, ${o.maker_name} làm` : ''}` : orderSize(o)} total={formatVnd(o.total_vnd)}
       totalNote={o.payment_method === 'COD' && shopGroup(o) !== 'xong' ? 'trả khi nhận' : undefined} group={shopGroup(o)} status={orderStatus(o)} carrier={o.carrier} tracking={o.tracking_code}>
       <ShopOrderActions order={o} back={`${back}#don-${o.id}`} />
     </OrderFrame>

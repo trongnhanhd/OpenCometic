@@ -43,8 +43,8 @@ export function MadeSlip({ order: o, lines, ...head }: Omit<HeadProps, 'order'> 
             {[...lines].sort((a, b) => a.position - b.position).map((l) => (
               <tr key={l.position}>
                 <td><strong>{l.name_vi}</strong>{l.inci_name && <div className="small muted">{l.inci_name}</div>}</td>
-                <td className="num">{Number(l.percentage).toLocaleString('vi-VN', { maximumFractionDigits: 3 })}%</td>
-                <td className="num"><strong>{g(madeGrams(Number(l.percentage), o))}</strong></td>
+                <td className="num">{Number(l.percentage) ? `${Number(l.percentage).toLocaleString('vi-VN', { maximumFractionDigits: 3 })}%` : 'vừa đủ'}</td>
+                <td className="num"><strong>{Number(l.percentage) ? g(madeGrams(Number(l.percentage), o)) : 'thêm từng chút'}</strong></td>
                 <td className="slip-lot" />
                 <td>{box}</td>
               </tr>

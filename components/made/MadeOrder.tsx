@@ -16,7 +16,7 @@ export default async function MadeOrder({ source, grams, back, reviewed = false 
     <>
       <header className="page-head">
         <h1>Đặt làm{q && ` ${q.title}`}</h1>
-        {q && !problem && <p className="lead">OpenCosmetic pha theo đúng công thức này rồi gửi tới bạn. Độ khó: {label(DIFFICULTY, q.difficulty).toLowerCase()}, làm trong khoảng {q.lead_days} ngày sau khi nhận {q.allow_cod ? 'đơn' : 'tiền'}.</p>}
+        {q && !problem && <p className="lead">Sản phẩm được pha theo đúng công thức này rồi gửi tới bạn. Độ khó: {label(DIFFICULTY, q.difficulty).toLowerCase()}.</p>}
       </header>
       {problem || !q || !info.ok ? (
         <div className="notice" role="status"><p className="m-0">{problem ?? 'Chưa đọc được giá đặt làm'}.</p><p className="m-0 mt-s"><Link className="btn secondary pill small-btn" href={back.href} prefetch={false}>{back.text}</Link></p></div>
@@ -24,15 +24,14 @@ export default async function MadeOrder({ source, grams, back, reviewed = false 
         <>
           {!q.open && <p className="notice small">Đang tắt nhận đơn: khách chưa thấy trang này, bạn đặt thử được vì là quản trị viên. <Link href="/admin/dat-lam">Mở nhận đơn</Link></p>}
           <div className="made-layout">
-            <div className="card kit-inline"><MadeForm source={source} quote={q} info={info.data} grams={grams} /></div>
+            <div className="card kit-inline"><MadeForm source={source} quote={q} info={info.data} grams={grams} admin={isAdmin} /></div>
             <aside className="card side-panel small">
               <h2 className="aside-title"><Icon name="health_and_safety" /> Trước khi đặt</h2>
               <ul className="tight-list m-0">
-                {!reviewed && <li>Công thức này chưa qua kiểm duyệt. Chúng tôi xem lại trước khi làm, không làm được thì huỷ đơn và hoàn tiền.</li>}
+                {!reviewed && <li>Công thức này chưa qua kiểm duyệt. Người làm xem lại trước khi pha, không làm được thì huỷ đơn và hoàn tiền.</li>}
                 {q.allergens.length > 0 && <li>Có chất dễ gây dị ứng: {q.allergens.join(', ')}.</li>}
                 <li>Thử trên vùng da nhỏ 24 giờ trước khi dùng.</li>
                 <li>Hàng làm riêng cho từng đơn nên chỉ huỷ được khi chưa trả tiền.</li>
-                {q.producer && <li>Nơi làm: {q.producer}</li>}
               </ul>
             </aside>
           </div>

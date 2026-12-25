@@ -57,7 +57,7 @@ export default async function AdminPage() {
     supabase.from('premium_plans').select('price_vnd').eq('active', true).order('price_vnd').limit(1),
     count('premium_orders').eq('status', 'pending'),
     // Đơn bộ kit và đặt làm cần gửi: đã trả tiền, hoặc trả khi nhận hàng
-    supabase.from('kit_orders').select('id, kind, quantity, payment_code, recipe_title, batch_size_gram, payment_method, created_at', { count: 'exact' }).or(TO_SHIP).order('created_at').limit(5),
+    supabase.from('kit_orders').select('id, kind, quantity, payment_code, recipe_title, batch_size_gram, payment_method, created_at, maker_name', { count: 'exact' }).or(TO_SHIP).order('created_at').limit(5),
     isAdmin ? supabase.rpc('get_admin_dashboard_stats') : Promise.resolve({ data: null }),
   ])
   const pendingSuppliers = (pendingSupplierRows ?? 0) + (pendingClaims ?? 0)

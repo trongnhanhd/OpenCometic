@@ -1,7 +1,7 @@
 // Kiểm tra mã chuyển khoản, nhóm trạng thái đơn, hoa hồng và phiếu cân. Chạy: node scripts/check-orders.mts
 import assert from 'node:assert/strict'
 import { CARRIERS, SELF_SHIP, commissionOf, memberGroup, orderGroupOf, BUYER_GROUPS, SELLER_GROUPS, shopGroup, weighList } from '../lib/my-orders.ts'
-import { madeGrams, madePrice, madeSizes, nearestSize } from '../lib/made.ts'
+import { madeFrom, madeGrams, madePrice, madeSizes, madeTotals, nearestSize, type MadeQuote } from '../lib/made.ts'
 import { isPayCode, payLeft, showCode, transferMemo } from '../lib/payment.ts'
 
 assert.equal(showCode('OCKIT482917'), 'OC KIT 482917')
@@ -40,6 +40,11 @@ assert.equal(weighList([{ percentage: 0.12, ingredient: ing('mui') }], 100, 1, [
 // Đặt làm: cùng cách tính với create_made_order() trong CSDL
 const price = { base_vnd: 100000, step_vnd: 40000 }
 assert.deepEqual([50, 100, 200].map((x) => madePrice(price, x)), [100000, 140000, 220000])
+assert.deepEqual([57, 119, 125].map((pct) => madePrice({ base_vnd: 105500, step_vnd: 0 }, 50, pct)), [60000, 126000, 132000], 'nơi làm có mức giá riêng: làm tròn tới nghìn đồng, như made_unit_price()')
+const quote = { ...price, self: true, makers: [{ price_pct: 125 }], ship_fee_vnd: 30000, free_ship_from_vnd: null, vietqr_ship_discount_vnd: 0 } as unknown as MadeQuote
+assert.equal(madeTotals(quote, 150, 2, 'VIETQR', 125).total, 480000)
+assert.equal(madeFrom(quote), 100000)
+assert.equal(madeFrom({ ...quote, self: false }), 125000, 'OpenCosmetic không làm thì lấy giá nơi làm rẻ nhất')
 assert.deepEqual(madeSizes(500), [50, 100, 200, 300, 500])
 assert.deepEqual(madeSizes(250), [50, 100, 200, 250], 'cỡ lớn nhất do quản trị viên đặt luôn có mặt')
 assert.deepEqual(madeSizes(50), [50])

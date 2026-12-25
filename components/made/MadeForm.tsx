@@ -10,10 +10,12 @@ import { fmtG, type KitOrder } from '@/lib/kit-orders'
 import { formatVnd } from '@/lib/labels'
 import { MADE_MAX_QTY, madePrice, madeSizes, madeTotals, nearestSize, type MadeQuote, type MadeSource } from '@/lib/made'
 import { placeMadeOrder } from './actions'
+import MakerPick from './MakerPick'
 
-/** Đặt làm trong một bước: khối lượng, số lượng, nơi giao và mã VietQR */
-export default function MadeForm({ source, quote: q, info, grams: first }: { source: MadeSource; quote: MadeQuote; info: CheckoutInfo; grams?: number }) {
+/** Đặt làm trong một bước: nơi làm, khối lượng, số lượng, nơi giao và mã VietQR */
+export default function MadeForm({ source, quote: q, info, grams: first, admin }: { source: MadeSource; quote: MadeQuote; info: CheckoutInfo; grams?: number; admin: boolean }) {
   const router = useRouter()
+  const [makerId, setMakerId] = useState<string | null>(null)
   const [picked, setPicked] = useState(first && first > 0 ? first : 50)
   const [qtyText, setQtyText] = useState('1')
   const [chosen, setChosen] = useState<KitOrder['payment_method'] | null>(null)
@@ -24,11 +26,14 @@ export default function MadeForm({ source, quote: q, info, grams: first }: { sou
   const grams = nearestSize(picked, q.max_gram)
   const n = Number(qtyText)
   const qty = Number.isInteger(n) && n >= 1 && n <= MADE_MAX_QTY ? n : null
-  const pays = PAYS.filter((p) => p === 'VIETQR' || q.allow_cod)
+  // Nơi vừa chọn có thể ngừng nhận sau khi trang tải lại giá
+  const maker = q.makers.find((m) => m.id === makerId) ?? (q.self ? null : q.makers[0])
+  const pct = maker?.price_pct ?? 100
+  const pays = PAYS.filter((p) => p === 'VIETQR' || (q.allow_cod && !maker))
   const pay = chosen ?? pays.find((p) => p === info.last.payment) ?? pays[0]
   if (placed) return <div className="kit-builder"><KitPlaced order={placed} made /></div>
   if (!pay) return <p className="notice">Chưa đặt làm được vì OpenCosmetic chưa có tài khoản nhận chuyển khoản.</p>
-  const sums = madeTotals(q, grams, qty ?? 1, pay)
+  const sums = madeTotals(q, grams, qty ?? 1, pay, pct)
   const saved = pays.length > 1 ? madeTotals(q, grams, qty ?? 1, 'COD').total - madeTotals(q, grams, qty ?? 1, 'VIETQR').total : 0
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
@@ -39,7 +44,7 @@ export default function MadeForm({ source, quote: q, info, grams: first }: { sou
     setFailed(null)
     start(async () => {
       try {
-        const r = await placeMadeOrder({ source, grams, quantity: qty, total: sums.total, payment: pay, ...ship })
+        const r = await placeMadeOrder({ source, maker: maker?.id ?? null, grams, quantity: qty, total: sums.total, payment: pay, ...ship })
         if (r.ok) return setPlaced(r.data)
         setFailed({ text: r.error })
         router.refresh() // giá hoặc cài đặt có thể vừa đổi
@@ -52,11 +57,12 @@ export default function MadeForm({ source, quote: q, info, grams: first }: { sou
   return (
     <form className="kit-builder" onSubmit={submit}>
       <div className="kit-builder-body">
+        <MakerPick quote={q} grams={grams} maker={maker} onPick={setMakerId} admin={admin} />
         <fieldset className="kit-sizes">
           <legend>Khối lượng mỗi sản phẩm</legend>
           <div className="chips made-sizes">
             {madeSizes(q.max_gram).map((g) => (
-              <button key={g} type="button" className={`chip big${g === grams ? ' active' : ''}`} aria-pressed={g === grams} onClick={() => setPicked(g)}><strong>{fmtG(g)}</strong> <span>{formatVnd(madePrice(q, g))}</span></button>
+              <button key={g} type="button" className={`chip big${g === grams ? ' active' : ''}`} aria-pressed={g === grams} onClick={() => setPicked(g)}><strong>{fmtG(g)}</strong> <span>{formatVnd(madePrice(q, g, pct))}</span></button>
             ))}
           </div>
         </fieldset>

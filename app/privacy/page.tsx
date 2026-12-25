@@ -18,6 +18,7 @@ export default function Privacy() {
           <li>Nếu bạn lưu hồ sơ da trong tài khoản: tên hồ sơ, loại da, độ nhạy cảm, vấn đề da, ưu tiên, dị ứng, sản phẩm đang dùng, khí hậu, tình trạng mang thai/cho con bú và ghi chú. Chỉ bạn xem được; bạn tự sửa hoặc xoá bất cứ lúc nào tại trang Hồ sơ da.
             Khi bạn ghi nhận một công thức hợp hay không hợp với hồ sơ da, chúng tôi lưu mức ghi nhận, loại da, độ nhạy cảm và ghi chú của bạn;
             người khác chỉ thấy số lượng tổng hợp theo loại da, không thấy tên hay ghi chú. Xoá hồ sơ da thì các ghi nhận của hồ sơ đó cũng bị xoá.</li>
+          <li>Nếu bạn đặt làm sản phẩm hoặc mua bộ kit: tên người nhận, số điện thoại, địa chỉ, ghi chú và công thức của đơn. Khi bạn chọn một cửa hàng hoặc chuyên gia làm sản phẩm, nơi đó xem được các thông tin này sau khi bạn trả tiền, để làm và gửi hàng.</li>
           <li>Nếu bạn nâng cấp gói Pro: gói đã chọn, số tiền, mã chuyển khoản, thời điểm thanh toán và hạn gói Pro. Hạn gói Pro chỉ bạn và ban quản trị xem được.</li>
           <li>Khi bạn đã đăng nhập và mở hộp nâng cấp từ một tính năng Pro: tính năng đó và ngày bấm, giữ 180 ngày. Ban quản trị chỉ thấy có bao nhiêu người bấm vào từng tính năng, để chỉnh giới hạn của các gói.</li>
           <li>Nếu bạn giới thiệu gói Pro: mã giới thiệu, hoa hồng và khi rút tiền là tên ngân hàng, số tài khoản, tên chủ tài khoản. Chỉ bạn và quản trị viên xem được;

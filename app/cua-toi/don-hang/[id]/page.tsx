@@ -19,7 +19,7 @@ export const metadata: Metadata = { title: 'Chi tiết đơn hàng', robots: { i
 export default async function KitOrderPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound()
-  const { supabase, user } = await getViewer()
+  const { supabase, user, isAdmin } = await getViewer()
   if (!user) redirect(`/login?next=/cua-toi/don-hang/${id}`)
   const [{ data }, provinces] = await Promise.all([supabase.from('kit_orders').select(KIT_ORDER_SELECT).eq('id', id).maybeSingle(), loadProvinces(supabase)])
   const o = data as unknown as KitOrder | null
@@ -27,6 +27,8 @@ export default async function KitOrderPage({ params }: { params: Promise<{ id: s
   const steps = orderSteps(o)
   const at = steps.indexOf(o.status)
   const mine = o.user_id === user.id
+  // Trang này là của người mua; nơi làm xem đơn ở trang của mình
+  if (!mine && !isAdmin) redirect(`/my/nhan-dat-lam#don-${o.id}`)
   const group = shopGroup(o)
 
   return (
@@ -46,6 +48,7 @@ export default async function KitOrderPage({ params }: { params: Promise<{ id: s
           <div className="card side-panel">
             <h2 className="aside-title">Giao hàng</h2>
             <dl className="kv small">
+              {o.maker_name && <><dt>Nơi làm</dt><dd>{o.maker_name}</dd></>}
               {o.recipient && <><dt>Giao tới</dt><dd>{o.recipient}, {o.phone}<br />{o.address}, {provinces.find((p) => p.code === o.province)?.name_vi ?? o.province}</dd></>}
               {o.note && <><dt>Ghi chú</dt><dd>{o.note}</dd></>}
               <dt>Thanh toán</dt><dd>{PAY_LABEL[o.payment_method]}</dd>
