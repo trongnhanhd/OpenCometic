@@ -58,7 +58,7 @@ function RecipeFacts({ r }: { r: NonNullable<ForumPost['recipe']> }) {
   )
 }
 
-const FEED_POST = 'id, author_id, category, title, recipe_id, reply_count, created_at, last_activity_at, author:profiles(display_name), recipe:recipes(category)'
+const FEED_POST = 'id, author_id, category, title, recipe_id, reply_count, created_at, last_activity_at, pinned, author:profiles(display_name), recipe:recipes(category)'
 /** Khoảng ngày xét chủ đề đang được quan tâm */
 const HOT_DAYS = 30
 

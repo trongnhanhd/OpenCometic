@@ -8,7 +8,8 @@ import { loadRecipe } from '@/lib/recipes'
 import { formatVnd } from '@/lib/labels'
 import { shortfall } from '@/lib/ingredients'
 import { OFFER_KIND, fmtAmount, myArea, offerPrice } from '@/lib/sharing'
-import { KitBuilderButton } from '@/components/kit/RecipeKitBuilder'
+import LoginLink from '@/components/auth/LoginLink'
+import KitDrawer from '@/components/kit/KitDrawer'
 import { loadMarketOpen } from '@/lib/market-open'
 import { KIT_SELECT, kitPrice, shipText, type Kit } from '@/lib/kits'
 import { LISTING_SELECT, PRICE_STAT_SELECT, cheapestListing, fmtGram, goHref, listingVndPerG, per100g, webSearch, type Listing, type PriceStat } from '@/lib/suppliers'
@@ -148,7 +149,9 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
         <div className="card buy-banner">
           <Icon name="inventory_2" />
           <div><strong>Không muốn mua từng món?</strong><div className="small muted">OpenCosmetic đóng sẵn đủ nguyên liệu cho mẻ này.</div></div>
-          <KitBuilderButton source={{ recipeId: r.id }} title={r.title_vi} grams={batch} loggedIn={!!user} loginNext={`/recipes/${r.slug}/bo-kit?g=${batch}`} />
+          {user
+            ? <><button type="button" className="btn pill small-btn" data-kit-open aria-haspopup="dialog">Mua bộ kit</button><KitDrawer source={{ recipeId: r.id }} title={r.title_vi} grams={batch} /></>
+            : <LoginLink className="btn pill small-btn" why="kit" next={`/recipes/${r.slug}/bo-kit?g=${batch}`}>Mua bộ kit</LoginLink>}
         </div>
       )}
       {kits.length > 0 && (

@@ -193,7 +193,9 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
             <span className="chip"><Icon name="monitoring" /> Gói Miễn phí: {FREE_LIMIT} nhãn mỗi tháng</span>
           )}
           <Link className="chip" href="/legal"><Icon name="gavel" /> Quy định 6 khu vực</Link>
-          <Link className="chip" href="/giai-ma-nhan/so-sanh"><Icon name={isPremium ? 'compare_arrows' : 'lock'} /> So sánh hai nhãn · Pro ✦</Link>
+          {isPremium
+            ? <Link className="chip" href="/giai-ma-nhan/so-sanh"><Icon name="compare_arrows" /> So sánh hai nhãn · Pro ✦</Link>
+            : <Link className="chip" href="/giai-ma-nhan/so-sanh" data-pro="compare" aria-haspopup="dialog"><Icon name="lock" /> So sánh hai nhãn · Pro ✦</Link>}
           <Link className="chip" href="/giai-ma-nhan/danh-muc"><Icon name="search" /> Danh mục INCI</Link>
         </div>
       </header>
@@ -230,7 +232,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
       {error && (
         <div className="card paywall" id="ket-qua">
           <strong id="khoang-toi-uu">{error}</strong>
-          {!isPremium && <p className="small"><Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link></p>}
+          {!isPremium && <p className="small"><Link className="btn pill" href="/nang-cap#goi" data-pro="label" aria-haspopup="dialog">Nâng cấp Pro</Link></p>}
         </div>
       )}
       {!user && !isSample && text.trim() && (

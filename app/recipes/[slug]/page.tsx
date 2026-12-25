@@ -45,7 +45,7 @@ import { duplicateReason, type Duplicate } from '@/lib/duplicates'
 import Flash from '@/components/Flash'
 import { loadMarketOpen } from '@/lib/market-open'
 import SelfKit, { type SelfKitRow } from '@/components/SelfKit'
-import { KitBuilderButton } from '@/components/kit/RecipeKitBuilder'
+import KitDrawer from '@/components/kit/KitDrawer'
 import { KIT_SELECT, fmtBatch, kitIncludes, kitPrice, shipText, type Kit } from '@/lib/kits'
 import Icon from '@/components/Icon'
 import RecipeTabs from '@/components/recipes/RecipeTabs'
@@ -88,7 +88,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   }
 }
 
-export default async function RecipePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ kv?: string | string[]; hs?: string; rv?: string; me?: string }> }) {
+export default async function RecipePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ kv?: string | string[]; hs?: string; rv?: string; me?: string; kit?: string }> }) {
   const { slug } = await params
   const sp = await searchParams
   const [{ supabase, user, profile, isStaff, isAdmin, isPremium }, market] = await Promise.all([getViewer(), loadMarketOpen()])
@@ -348,6 +348,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   /** Các nút nằm trong khung bảng thành phần; công thức bị khoá thì nằm trong khung giới thiệu gói Pro */
   const tools = (
     <>
+      {kitEligible && !locked && <button type="button" className="btn secondary pill" data-kit-open aria-haspopup="dialog"><Icon name="payments" /> Tính giá vốn &amp; Mua bộ kit</button>}
       {(published || archived) && (user ? (
         <form action={toggleFavorite}>
           <input type="hidden" name="slug" value={r.slug} />
@@ -431,11 +432,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               bản in và file tải về chỉ mở cho thành viên Pro.
             </p>
             <div className="row">
-              {user ? (
-                <Link className="btn" href="/nang-cap#goi">Nâng cấp Pro</Link>
-              ) : (
-                <Link className="btn" href={`/login?next=/recipes/${r.slug}`}>Đăng nhập để nâng cấp Pro</Link>
-              )}
+              <Link className="btn" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Mở khóa Công thức Pro ✦</Link>
               <Link className="btn secondary" href="/nang-cap">Xem các công thức Pro</Link>
             </div>
             <div className="row no-print formula-tools">{tools}</div>
@@ -1193,6 +1190,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         </form>
       )}
       <Flash />
+      {kitEligible && !locked && <KitDrawer source={{ recipeId: r.id }} title={r.title_vi} selfBuyHref={`/recipes/${r.slug}/mua`} openNow={sp.kit === '1'} />}
 
       <header className="recipe-hero">
         <div className="hero-badges">
@@ -1239,7 +1237,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             <strong>Mua bộ kit nguyên liệu cho công thức này</strong>
             <div className="small muted">Chọn cỡ mẻ, bỏ món đã có ở nhà, kèm dụng cụ nếu cần</div>
           </div>
-          <KitBuilderButton source={{ recipeId: r.id }} title={r.title_vi} loggedIn={!!user} loginNext={`/recipes/${r.slug}/bo-kit`} />
+          <button type="button" className="btn pill small-btn" data-kit-open aria-haspopup="dialog">Mua bộ kit</button>
         </div>
       )}
 

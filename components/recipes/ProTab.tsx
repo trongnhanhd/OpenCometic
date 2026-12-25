@@ -58,7 +58,7 @@ export default async function ProTab({ dat, hs, q, loai }: { dat?: boolean; hs?:
           Ai cũng xem được tên và tóm tắt. Thành viên Pro xem đủ % từng pha, cách làm, bản in, và đặt thiết kế công thức riêng theo làn da.
         </p>
         <div className="pro-bar-actions">
-          {!isPremium && <Link className="btn pill secondary" href="/nang-cap">Nâng cấp Pro</Link>}
+          {!isPremium && <Link className="btn pill secondary" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link>}
           <Link className={`btn pill${dat ? ' secondary' : ''}`} href={dat ? '/?tab=pro' : '/?tab=pro&dat=1#dat-thiet-ke'} aria-expanded={!!dat}>
             <Icon name="design_services" /> {dat ? 'Đóng biểu mẫu' : 'Đặt thiết kế'}
           </Link>

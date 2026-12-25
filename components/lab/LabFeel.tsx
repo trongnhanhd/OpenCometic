@@ -78,10 +78,13 @@ export default function LabFeel({ inp, ctx, onCtx, findings, ingredients, onAppl
       <SensoryChart rows={rows} goalLabel={ctxText(ctx)} afterLabel={picked ? `Sau “${picked.title}”` : undefined} notes={notes.map((n) => n.text)} />
 
       {sugg.length > 0 && !pro && (
-        <p className="notice small">
-          Có {sugg.length} gợi ý cải tiến: {sugg.map((s) => s.title.toLowerCase()).join('; ')}. Thay đổi cụ thể, xem trước trên biểu đồ và áp dụng một chạm
-          dành cho thành viên Pro. <a href="/nang-cap#goi">Xem gói Pro</a>
-        </p>
+        <section className="card" aria-labelledby="goi-y-cai-tien">
+          <h3 id="goi-y-cai-tien" className="mt-0">Gợi ý cải tiến ({sugg.length})</h3>
+          <ul className="plain-list pro-sugg">
+            {sugg.map((s) => <li key={s.id}><div><strong>{s.title}</strong><p className="small muted m-0">{s.why}</p></div><a className="btn small" href="/nang-cap#goi" data-pro="optimize" aria-haspopup="dialog" aria-label={`Áp dụng 1 chạm: ${s.title} (gói Pro)`}><Icon name="lock" /> Áp dụng 1 chạm</a></li>)}
+          </ul>
+          <p className="small muted mb-0">Thay đổi cụ thể, xem trước trên biểu đồ và áp dụng một chạm dành cho thành viên Pro ✦.</p>
+        </section>
       )}
       {sugg.length > 0 && pro && (
         <section className="opt-sugg-grid">
