@@ -2,16 +2,18 @@
 
 import { revalidatePath, updateTag } from 'next/cache'
 import { redirect } from 'next/navigation'
+import { after } from 'next/server'
+import { sendPendingEmails } from '@/lib/email'
 import { setFlash } from '@/lib/flash'
 import { DIFFICULTY, formatVnd } from '@/lib/labels'
 import { getViewer } from '@/lib/supabase/server'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
 
-async function done(kind: 'ok' | 'err', message: string, hash = ''): Promise<never> {
+async function done(kind: 'ok' | 'err', message: string, at = ''): Promise<never> {
   await setFlash(kind, message)
   revalidatePath('/', 'layout')
-  redirect(`/admin/dat-lam${hash}`)
+  redirect(`/admin/dat-lam${at}`)
 }
 async function admin() {
   const { supabase, isAdmin } = await getViewer()
@@ -39,9 +41,10 @@ export async function saveMadePrices(form: FormData) {
 export async function saveMadeSettings(form: FormData) {
   const db = await admin()
   const { data, error } = await db.from('made_settings').update({
-    lead_days: Number(str(form, 'lead_days')), max_gram: Number(str(form, 'max_gram')), allow_cod: form.get('allow_cod') === 'on', producer: str(form, 'producer') || null,
+    lead_days: Number(str(form, 'lead_days')), max_gram: Number(str(form, 'max_gram')), allow_cod: form.get('allow_cod') === 'on', self: form.get('self') === 'on', groups: form.get('groups') === 'on',
+    group_hours: Number(str(form, 'group_hours')), group_pay_hours: Number(str(form, 'group_pay_hours')), producer: str(form, 'producer') || null,
   }).eq('id', true).select('id')
-  return done(error || !data?.length ? 'err' : 'ok', error?.message ?? 'Đã lưu cài đặt.', '#cai-dat')
+  return done(error || !data?.length ? 'err' : 'ok', error?.message ?? 'Đã lưu cài đặt.', '?muc=cai-dat')
 }
 
 /** Giá riêng của một công thức; tích "Không nhận làm" thì bỏ qua giá */
@@ -62,4 +65,43 @@ export async function dropRecipePrice(form: FormData) {
   const db = await admin()
   const { error } = await db.from('made_recipe_prices').delete().eq('recipe_id', str(form, 'id'))
   return done(error ? 'err' : 'ok', error?.message ?? 'Đã bỏ giá riêng, công thức dùng lại giá theo độ khó.', '#gia-rieng')
+}
+
+const MAKERS = '?muc=noi-lam'
+const NOT_FOUND = 'Không tìm thấy nơi làm này.'
+const int = (f: FormData, k: string) => (str(f, k) === '' ? null : Math.trunc(Number(str(f, k))))
+
+/** Thêm nơi làm chưa có tài khoản, hoặc sửa một nơi làm đang có */
+export async function saveMaker(form: FormData) {
+  const db = await admin()
+  const id = str(form, 'id')
+  const row = {
+    name: str(form, 'name'), kind: str(form, 'kind'), producer: str(form, 'producer'), contact: str(form, 'contact') || null, intro: str(form, 'intro') || null,
+    lead_days: int(form, 'lead_days'), price_pct: int(form, 'price_pct') ?? 100, share_pct: int(form, 'share_pct'), updated_at: new Date().toISOString(),
+  }
+  const { data, error } = await (id ? db.from('made_makers').update(row).eq('id', id) : db.from('made_makers').insert({ ...row, status: 'approved' })).select('id')
+  return done(error || !data?.length ? 'err' : 'ok', error?.message ?? (data?.length ? `Đã lưu ${row.name}.` : NOT_FOUND), error ? `${MAKERS}${id && `&sua=${id}`}#them` : MAKERS)
+}
+
+/** Xác nhận (kèm mức giá và phần trả), từ chối, tạm dừng hoặc mở lại một nơi làm. CSDL báo cho nơi làm. */
+export async function setMakerStatus(form: FormData) {
+  const db = await admin()
+  const status = str(form, 'status')
+  const share = int(form, 'share_pct')
+  const price = int(form, 'price_pct')
+  const { data, error } = await db.from('made_makers').update({
+    status, reply: str(form, 'reply') || null, updated_at: new Date().toISOString(), ...(share != null && { share_pct: share }), ...(price != null && { price_pct: price }),
+  }).eq('id', str(form, 'id')).select('name')
+  if (!error && data?.length) after(sendPendingEmails)
+  const name = data?.[0]?.name
+  const said: Record<string, string> = { approved: `Đã xác nhận ${name}. Khách chọn được ở trang Đặt làm.`, declined: `Đã báo ${name} là chưa xác nhận.`, paused: `Đã tạm dừng ${name}. Đơn đã nhận vẫn làm tiếp.` }
+  return done(error || !data?.length ? 'err' : 'ok', error?.message ?? (data?.length ? said[status] ?? 'Đã lưu.' : NOT_FOUND), MAKERS)
+}
+
+/** Ghi là đã chuyển tiền cho nơi làm; việc chuyển khoản do quản trị viên tự làm ở ngân hàng */
+export async function payMaker(form: FormData) {
+  const db = await admin()
+  const { data, error } = await db.rpc('pay_made_maker', { p_id: str(form, 'id') })
+  if (!error) after(sendPendingEmails)
+  return done(error ? 'err' : 'ok', error ? `${error.message}.` : `Đã ghi là đã trả ${formatVnd(data as number)}.`, `${MAKERS}#tra-tien`)
 }

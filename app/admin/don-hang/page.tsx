@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 import OrdersManager, { type OrderFilter } from '@/components/admin/OrdersManager'
-import type { AdminKitOrder } from '@/components/admin/KitOrderCard'
+import type { AdminKitOrder, MakerName } from '@/components/admin/KitOrderCard'
 import type { PlanOrder } from '@/components/admin/PlanOrders'
 import Flash from '@/components/Flash'
 import { RECEIPT_SELECT, signReceipts, type Receipt } from '@/lib/receipts'
@@ -47,13 +47,14 @@ async function shopOrders(kind: KitOrder['kind'], db: Db, tt: string | undefined
     return q ? rows.ilike('payment_code', `%${q}%`) : rows
   }
   // Việc cần làm: đơn cũ trước. Đơn đã xong: đơn mới trước
-  const [list, provinces, ...counts] = await Promise.all([
-    pick(active, kind === 'made' ? `${KIT_ORDER_SELECT}, lines:made_order_lines(position, name_vi, inci_name, percentage)` : KIT_ORDER_SELECT, false).order('created_at', { ascending: active !== 'COMPLETED' && active !== 'CANCELLED' }).limit(LIMIT),
+  const [list, provinces, { data: makers }, ...counts] = await Promise.all([
+    pick(active, kind === 'made' ? `${KIT_ORDER_SELECT}, lines:made_order_lines(position, name_vi, inci_name, percentage), payout:made_payouts(amount_vnd, paid_at)` : KIT_ORDER_SELECT, false).order('created_at', { ascending: active !== 'COMPLETED' && active !== 'CANCELLED' }).limit(LIMIT),
     loadProvinces(db),
+    kind === 'made' ? db.from('made_makers').select('id, name').eq('status', 'approved').order('name') : Promise.resolve({ data: [] }),
     ...KIT_FILTERS.map((f) => pick(f.key, 'id', true)),
   ])
   const filters: OrderFilter[] = KIT_FILTERS.map((f, i) => ({ ...f, label: (kind === 'made' && MADE_LABEL[f.key]) || f.label, count: counts[i].count }))
-  return { active, filters, failed: !!list.error, list: { kind, orders: (list.data ?? []) as unknown as AdminKitOrder[], provinces: new Map(provinces.map((p) => [p.code, p.name_vi])) } }
+  return { active, filters, failed: !!list.error, list: { kind, orders: (list.data ?? []) as unknown as AdminKitOrder[], provinces: new Map(provinces.map((p) => [p.code, p.name_vi])), makers: (makers ?? []) as MakerName[] } }
 }
 
 async function plans(db: Db, tt: string | undefined, q: string) {

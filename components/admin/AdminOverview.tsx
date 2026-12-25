@@ -14,7 +14,7 @@ export type AdminStats = {
   clicks: { month: number; total: number }
   top_clicks: { id: string; name_vi: string; clicks: number; clicks_month: number }[]
 }
-export type OrderToPack = Pick<KitOrder, 'id' | 'payment_code' | 'recipe_title' | 'batch_size_gram' | 'payment_method' | 'created_at' | 'kind' | 'quantity'>
+export type OrderToPack = Pick<KitOrder, 'id' | 'payment_code' | 'recipe_title' | 'batch_size_gram' | 'payment_method' | 'created_at' | 'kind' | 'quantity' | 'maker_name'>
 const nf = (n: number) => n.toLocaleString('vi-VN')
 
 function Kpi({ label, value, hint, href }: { label: string; value: string; hint: string; href: string }) {
@@ -69,7 +69,7 @@ function ToPack({ orders, count }: { orders: OrderToPack[]; count: number }) {
           <ul className="admin-top">
             {orders.map((o) => (
               <li key={o.id}>
-                <span><Link href={`/admin/don-hang${o.kind === 'made' ? '?loai=dat-lam' : ''}#don-${o.id}`}>{o.payment_code}</Link><span className="row-sub">{o.kind === 'made' && 'Đặt làm: '}{o.recipe_title}, {orderSize(o).toLowerCase()}{o.payment_method === 'COD' && ', COD'}, {new Date(o.created_at).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}</span></span>
+                <span><Link href={`/admin/don-hang${o.kind === 'made' ? '?loai=dat-lam' : ''}#don-${o.id}`}>{o.payment_code}</Link><span className="row-sub">{o.kind === 'made' && 'Đặt làm: '}{o.recipe_title}, {orderSize(o).toLowerCase()}{o.payment_method === 'COD' && ', COD'}{o.maker_name && `, ${o.maker_name} làm`}, {new Date(o.created_at).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}</span></span>
                 <Link className="btn secondary pill small-btn" href={`/admin/don-hang/phieu?id=${o.id}`} target="_blank">In phiếu</Link>
               </li>
             ))}

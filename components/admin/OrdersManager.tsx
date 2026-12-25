@@ -1,14 +1,14 @@
 import Form from 'next/form'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
-import KitOrderCard, { type AdminKitOrder } from './KitOrderCard'
+import KitOrderCard, { type AdminKitOrder, type MakerName } from './KitOrderCard'
 import ReceiptOrders from './ReceiptOrders'
 import type { Receipt } from '@/lib/receipts'
 import PlanOrders, { type PlanOrder } from './PlanOrders'
 
 export type OrderFilter = { key: string; label: string; count: number | null }
 export type OrderList =
-  | { kind: 'kit' | 'made'; orders: AdminKitOrder[]; provinces: Map<string, string> }
+  | { kind: 'kit' | 'made'; orders: AdminKitOrder[]; provinces: Map<string, string>; /** nơi làm giao đơn được */ makers: MakerName[] }
   | { kind: 'plan'; orders: PlanOrder[]; planName: Map<string, string> }
   | { kind: 'receipt'; orders: Receipt[]; photos: Map<string, string> }
 
@@ -48,7 +48,7 @@ export default function OrdersManager({ list, filters, active, q, failed, receip
           <>
             {active === 'can-dong' && list.orders.length > 1 && <p><Link className="btn secondary pill" href={`/admin/don-hang/phieu?loai=${loai}`} target="_blank"><Icon name="assignment" /> In phiếu của {list.orders.length} đơn này</Link></p>}
             <ul className="forum-list">
-              {list.orders.map((o) => <KitOrderCard key={o.id} order={o} province={list.provinces.get(o.province ?? '') ?? o.province} back={back} open={active === 'can-dong'} />)}
+              {list.orders.map((o) => <KitOrderCard key={o.id} order={o} province={list.provinces.get(o.province ?? '') ?? o.province} back={back} open={active === 'can-dong'} makers={list.makers} />)}
             </ul>
           </>
         )}

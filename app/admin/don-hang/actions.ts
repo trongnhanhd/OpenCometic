@@ -32,6 +32,11 @@ export async function saveTracking(form: FormData) {
   return run(form, 'set_kit_tracking', { p_id: str(form, 'id'), p_code: str(form, 'tracking_code'), p_carrier: str(form, 'carrier') || null }, 'Đã lưu mã vận đơn.')
 }
 
+/** Giao đơn đặt làm cho cửa hàng, chuyên gia khác, hoặc để OpenCosmetic làm. CSDL báo cả hai nơi và người mua. */
+export async function assignMaker(form: FormData) {
+  return run(form, 'set_made_maker', { p_id: str(form, 'id'), p_maker: str(form, 'maker') || null }, 'Đã giao đơn cho nơi làm này.')
+}
+
 /** Duyệt hoặc từ chối ảnh biên lai khách gửi; duyệt là đơn được ghi đã trả tiền */
 export async function decideReceipt(form: FormData) {
   const ok = str(form, 'ok') === '1'
