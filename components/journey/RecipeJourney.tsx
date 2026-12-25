@@ -37,7 +37,7 @@ export function NextCard({ journey: { task, alt, finished, rest } }: { journey: 
     <section className={`next-stop no-print mb-m${rest ? '' : ' now'}`} aria-label="Việc tiếp theo">
       <Icon name={finished ? 'check_circle' : rest ? 'explore' : 'flag'} />
       <div>
-        {!rest && <div className="small">Đang dừng ở chặng {at + 1}/{STOPS.length}: {STOPS[at].title}</div>}
+        {!rest && <div className="small">Đang dừng ở bước {at + 1}/{STOPS.length}: {STOPS[at].title}</div>}
         <strong>{task.text}</strong>
         <div className="small muted">{task.why}</div>
       </div>

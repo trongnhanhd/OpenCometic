@@ -175,7 +175,7 @@ export function editorJourney(e: EditorState, skipped: string[] = [], /** công 
     check: !!saved && !hard.length,
   }
   // Các chặng sau cần công thức đã lưu
-  const later = (k: StopKey): Task => saved ? { stop: k, text: STOPS[stopIndex(k)].hint, why: ABOUT[k], cta: 'Mở', href: laterHref(k, saved) } : ({ stop: k, text: 'Lưu công thức trước', why: `${ABOUT[k]} Chặng này mở sau khi lưu.`, cta: 'Lưu nháp', act: { do: 'save' } })
+  const later = (k: StopKey): Task => saved ? { stop: k, text: STOPS[stopIndex(k)].hint, why: ABOUT[k], cta: 'Mở', href: laterHref(k, saved) } : ({ stop: k, text: 'Lưu công thức trước', why: `${ABOUT[k]} Bước này mở sau khi lưu.`, cta: 'Lưu nháp', act: { do: 'save' } })
   return { task, stops: STOPS.map((s, i) => ({ key: s.key, done: !!done[s.key], now: s.key === dot, left: left(s.key), href: saved && laterHref(s.key, saved), guide: i < EDITOR_STOPS ? tasks.find((t) => t.stop === s.key && !t.soft) ?? tasks.find((t) => t.stop === s.key) ?? (s.key === 'check' && !hard.length ? save : undefined) : later(s.key) })) }
 }
 
@@ -320,7 +320,7 @@ export function savedJourney(r: SavedState, today = new Date()): Journey | null 
         : { stop: 'dossier', text: 'Điền tiếp hồ sơ', why: 'Trang chỉ ra từng mục còn thiếu.', cta: 'Mở hồ sơ', href: pif }
     alt = end
   } else {
-    task = { stop: 'dossier', text: 'Muốn bán? Lập hồ sơ', why: watched ? 'Chặng cuối. Chỉ làm để dùng thì bạn đã xong.' : 'Mẻ đang theo dõi, không cần đợi. Chỉ làm để dùng thì kết thúc ở đây được.', cta: 'Lập hồ sơ', href: pif }
+    task = { stop: 'dossier', text: 'Muốn bán? Lập hồ sơ', why: watched ? 'Bước cuối. Chỉ làm để dùng thì bạn đã xong.' : 'Mẻ đang theo dõi, không cần đợi. Chỉ làm để dùng thì kết thúc ở đây được.', cta: 'Lập hồ sơ', href: pif }
     alt = end
   }
 
@@ -355,7 +355,7 @@ export function savedJourney(r: SavedState, today = new Date()): Journey | null 
     if (k === 'review') {
       return published ? t('Đã duyệt và xuất bản', 'Mọi người xem và làm theo được.', 'Xem công thức', base)
         : broken ? t('Sửa lỗi trước khi gửi', 'Danh sách lỗi nằm ở khung Kiểm tra tự động.', 'Xem lỗi', review)
-        : t('Đang chờ duyệt', 'Có kết quả thì trang báo ở chuông thông báo. Trong lúc chờ cứ làm chặng sau.', 'Xem công thức', base)
+        : t('Đang chờ duyệt', 'Có kết quả thì trang báo ở chuông thông báo. Trong lúc chờ cứ làm bước sau.', 'Xem công thức', base)
     }
     if (k === 'make') {
       return makes.length ? t(`Đã ghi ${makes.length} mẻ`, 'Làm thêm mẻ khi muốn đổi cỡ mẻ hoặc thử lại.', 'Làm mẻ khác', `${base}/make`)
