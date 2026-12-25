@@ -23,6 +23,10 @@ const nextConfig: NextConfig = {
   // Trang gói đổi đường dẫn /premium -> /nang-cap (giữ liên kết cũ)
   async redirects() {
     return [
+      // Trang đơn hàng bộ kit đổi đường dẫn; thông báo và thư cũ vẫn dẫn tới /my/orders
+      { source: '/my/orders', destination: '/cua-toi/don-hang', permanent: false },
+      { source: '/my/orders/:id', destination: '/cua-toi/don-hang/:id', permanent: false },
+      { source: '/cua-toi', destination: '/my', permanent: false },
       { source: '/premium', destination: '/nang-cap', permanent: true },
       // Công cụ kiểm tra kết hợp đã bỏ: liên kết cũ về thư viện nguyên liệu
       { source: '/ingredients/check', destination: '/ingredients', permanent: false },

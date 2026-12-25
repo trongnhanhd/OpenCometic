@@ -191,7 +191,7 @@ export default async function MyRecipes() {
       { href: '/my/watches', icon: 'notifications', title: 'Theo dõi nguyên liệu', hint: 'Báo khi giảm giá hoặc có nguồn gần bạn' },
       { href: '/my/pif', icon: 'assignment', title: 'Hồ sơ sản phẩm (PIF)', hint: 'Bộ giấy tờ trước khi gia công' },
       ...(market.group_buys ? [{ href: '/group-buys#cua-toi', icon: 'groups' as const, title: 'Mua chung', hint: 'Đợt bạn tổ chức và tham gia' }] : []),
-      ...(market.orders ? [{ href: '/my/orders', icon: 'local_shipping' as const, title: 'Đơn bộ kit', hint: 'Đã đặt và khách đặt' }] : []),
+      ...(market.orders ? [{ href: '/cua-toi/don-hang', icon: 'local_shipping' as const, title: 'Đơn bộ kit', hint: 'Đã đặt và khách đặt' }] : []),
     ]} />
   )
   const accountTab = (

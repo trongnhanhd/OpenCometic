@@ -3,11 +3,11 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useState } from 'react'
-import { loadProPlans, proOrderPaid, startProOrder, type ProOrder, type ProPlan, type Result } from '@/app/nang-cap/pro-actions'
+import { loadProPlans, startProOrder, type ProOrder, type ProPlan, type Result } from '@/app/nang-cap/pro-actions'
 import Icon from '@/components/Icon'
-import PayQr, { usePaid } from '@/components/PayQr'
+import PayGate from '@/components/pay/PayGate'
+import PaySuccess from '@/components/pay/PaySuccess'
 import { formatVnd } from '@/lib/labels'
-import { autoConfirm, paymentConfigured } from '@/lib/payment'
 import { PRO_ASK, proRows, rememberPro, yearSaving, type ProAsk } from '@/lib/pro-upgrade'
 
 const OFFLINE = 'Mất kết nối. Hãy kiểm tra mạng rồi thử lại'
@@ -31,25 +31,20 @@ export default function ProUpgrade({ why, startPlan, loggedIn, onClose }: { why:
     return () => { live = false }
   }, [round])
 
-  const id = order?.id
-  const isPaid = useCallback(() => (id ? proOrderPaid(id) : Promise.resolve(false)), [id])
-  usePaid(!!order && !paid, isPaid, useCallback(() => { setPaid(true); router.refresh() }, [router]))
+  const onPaid = useCallback(() => { setPaid(true); router.refresh() }, [router])
 
   if (paid)
     return (
-      <div className="pro-pay">
-        <p className="status-card on m-0" role="status"><Icon name="check_circle" /><span><strong>Đã nhận tiền, gói Pro đã kích hoạt.</strong> {ask.done}</span></p>
-        {'go' in ask ? <Link className="btn pill" href={ask.go} onClick={onClose}>{ask.goText}</Link> : <button type="button" className="btn pill" onClick={onClose}>Tiếp tục</button>}
-      </div>
+      <PaySuccess title="Chúc mừng, gói Pro đã kích hoạt!" text={`Đã nhận tiền. ${ask.done}`}>
+        {'go' in ask ? <Link className="btn pill" href={ask.go} onClick={onClose}>{ask.goText}</Link> : <button type="button" className="btn pill" onClick={onClose}>Mở tính năng Pro ngay</button>}
+      </PaySuccess>
     )
 
   if (order)
     return (
       <div className="pro-pay">
-        {paymentConfigured()
-          ? <PayQr amount={order.price_vnd} code={order.payment_code} />
-          : <p className="m-0">Ban quản trị sẽ gửi thông tin chuyển khoản. Khi chuyển {formatVnd(order.price_vnd)}, ghi nội dung <code>{order.payment_code}</code>.</p>}
-        <p className="small muted m-0">{autoConfirm() ? 'Quyền Pro tự mở khi tiền về. Đóng hộp này vẫn không mất đơn.' : 'Quyền Pro mở khi ban quản trị xác nhận đã nhận tiền.'} <Link href="/nang-cap#don" onClick={onClose}>Xem đơn của bạn</Link></p>
+        <PayGate key={order.id} amount={order.price_vnd} code={order.payment_code} onPaid={onPaid} />
+        <p className="small muted m-0">Đóng hộp này vẫn không mất đơn. <Link href="/nang-cap#don" onClick={onClose}>Xem đơn của bạn</Link></p>
         <button type="button" className="link-btn small" onClick={() => setOrder(null)}>Chọn gói khác</button>
       </div>
     )

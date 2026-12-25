@@ -3,9 +3,9 @@ import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
 import { PREMIUM_LICENSE_NAME, formatVnd, isFuture } from '@/lib/labels'
-import { PAYMENT, autoConfirm, paymentConfigured, transferMemo, vietQrUrl } from '@/lib/payment'
-import PaymentWatcher from '@/components/PaymentWatcher'
-import CopyText from '@/components/CopyText'
+import { autoConfirm, showCode } from '@/lib/payment'
+import { ConfirmForm } from '@/components/admin/ConfirmDialog'
+import PayButton from '@/components/pay/PayButton'
 import { cancelPremiumOrder, subscribePremium } from './actions'
 import PromoBanner from '@/components/PromoBanner'
 import { cleanCode } from '@/lib/promotions'
@@ -43,10 +43,9 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
   const loginHref = `/login?next=${encodeURIComponent(here)}`
   const planList = (plans ?? []) as Plan[]
   const orderList = (orders ?? []) as Order[]
-  const planName = new Map(planList.map((p) => [p.id, p.name_vi]))
+  const planOf = new Map(planList.map((p) => [p.id, p]))
+  const nameOf = (o: Order) => planOf.get(o.plan_id)?.name_vi ?? `${o.months} tháng`
   const pending = orderList.filter((o) => o.status === 'pending')
-  // Đơn vừa tạo: mở hộp mã QR
-  const fresh = pending.find((o) => o.id === don)
   const until = premiumUntil ? new Date(premiumUntil) : null
   const active = isPremium && !isStaff
 
@@ -218,66 +217,34 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
       {user && orderList.length > 0 && (
         <section id="don" className="premium-section">
           <div className="section-head"><h2>Đơn đăng ký của bạn</h2><span className="count-pill">{orderList.length}</span></div>
-          {autoConfirm() && (
-            <PaymentWatcher
-              table="premium_orders"
-              orders={orderList.map((o) => ({ id: o.id, state: o.status === 'pending' || o.status === 'paid' ? o.status : 'other' }))}
-              done="Đã nhận tiền, gói của bạn đã kích hoạt."
-              popupFor={fresh?.id}
-              popup={fresh && (
-                <>
-                  <h2>{planName.get(fresh.plan_id) ?? 'Nâng cấp gói'}</h2>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="pay-qr" src={vietQrUrl(fresh.price_vnd, fresh.payment_code)} alt={`Mã QR chuyển khoản ${formatVnd(fresh.price_vnd)}`} width={260} height={260} />
-                  <strong className="pay-sum">{formatVnd(fresh.price_vnd)}</strong>
-                  <dl className="kv pay-kv">
-                    <dt>Số tài khoản</dt><dd><CopyText text={PAYMENT.accountNo} /></dd>
-                    <dt>Nội dung</dt><dd><CopyText text={transferMemo(fresh.payment_code)} /></dd>
-                  </dl>
-                </>
-              )}
-            />
-          )}
-          {pending.map((o) => (
-            <div key={o.id} className="card pay-card">
-              {paymentConfigured() && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img className="pay-qr" src={vietQrUrl(o.price_vnd, o.payment_code)} alt={`Mã QR chuyển khoản ${formatVnd(o.price_vnd)}`} width={220} height={220} />
-              )}
-              <div className="pay-main">
-                <span className="chip">Chờ thanh toán</span>
-                <h3>{planName.get(o.plan_id) ?? o.plan_id}: chuyển {formatVnd(o.price_vnd)}</h3>
-                {!!o.discount_vnd && <p className="small m-0">{o.discount_label}: đã giảm {formatVnd(o.discount_vnd)}</p>}
-                {paymentConfigured() ? (
-                  <dl className="kv pay-kv">
-                    <dt>Số tài khoản</dt><dd><strong>{PAYMENT.accountNo}</strong>{PAYMENT.accountName && <> ({PAYMENT.accountName})</>}</dd>
-                    <dt>Số tiền</dt><dd><strong>{formatVnd(o.price_vnd)}</strong></dd>
-                    <dt>Nội dung</dt><dd><code>{transferMemo(o.payment_code)}</code></dd>
-                  </dl>
-                ) : (
-                  <p className="small">Ban quản trị sẽ gửi thông tin chuyển khoản. Khi chuyển, ghi nội dung <code>{o.payment_code}</code>.</p>
-                )}
-                <p className="small muted">
-                  Quét mã bằng ứng dụng ngân hàng, hoặc chuyển tay với đúng số tiền và nội dung trên.
-                  {autoConfirm() && ' Gói tự kích hoạt trong khoảng một phút sau khi tiền về, trang này tự cập nhật.'}
-                </p>
-                <form action={cancelPremiumOrder}>
-                  <input type="hidden" name="id" value={o.id} />
-                  <button className="btn secondary pill small-btn danger-btn" type="submit">Huỷ đơn này</button>
-                </form>
+          {pending.map((o) => {
+            const shop = planOf.get(o.plan_id)?.tier === 'business'
+            return (
+              <div key={o.id} className="card order-card mb-m">
+                <div className="order-top"><div><strong>{showCode(o.payment_code)}</strong><div className="small muted">{nameOf(o)}</div></div><span className="chip">Chờ thanh toán</span></div>
+                <div className="order-main"><p className="small m-0">{o.discount_vnd ? `${o.discount_label}, đã giảm ${formatVnd(o.discount_vnd)}.` : autoConfirm() ? 'Gói tự kích hoạt khi tiền về.' : 'Ban quản trị kích hoạt khi nhận được tiền.'}</p><div className="order-total"><strong>{formatVnd(o.price_vnd)}</strong></div></div>
+                <div className="row-actions">
+                  <PayButton small code={o.payment_code} amount={o.price_vnd} openNow={o.id === don} title={nameOf(o)}
+                    success={shop ? { title: 'Chúc mừng, gói Business đã kích hoạt!', text: 'Bạn chạy được khuyến mãi và tiếp thị liên kết cho cửa hàng.', href: '/my/cua-hang', action: 'Mở trang cửa hàng ngay' }
+                      : { title: 'Chúc mừng, gói Pro đã kích hoạt!', text: 'Mọi công cụ Pro đã mở cho tài khoản của bạn.', href: '/lab', action: 'Mở tính năng Pro ngay' }} />
+                  <ConfirmForm action={cancelPremiumOrder} ask={{ title: `Huỷ đơn ${showCode(o.payment_code)}?`, text: 'Nếu bạn đã chuyển khoản, đừng huỷ. Hãy gửi ảnh biên lai trong hộp thanh toán.', yes: 'Huỷ đơn', danger: true }}>
+                    <input type="hidden" name="id" value={o.id} />
+                    <button className="btn secondary pill small-btn danger-btn" type="submit">Huỷ đơn</button>
+                  </ConfirmForm>
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
           <div className="table-wrap data-table">
             <table>
               <thead><tr><th>Ngày</th><th>Gói</th><th className="num">Số tiền</th><th>Nội dung CK</th><th>Trạng thái</th></tr></thead>
               <tbody>
                 {orderList.map((o) => (
                   <tr key={o.id}>
-                    <td className="mono small">{new Date(o.created_at).toLocaleDateString('vi-VN')}</td>
-                    <td>{planName.get(o.plan_id) ?? `${o.months} tháng`}</td>
+                    <td className="mono small">{new Date(o.created_at).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}</td>
+                    <td>{nameOf(o)}</td>
                     <td className="num">{formatVnd(o.price_vnd)}{!!o.discount_vnd && <div className="small muted">giảm {formatVnd(o.discount_vnd)}</div>}</td>
-                    <td><code>{o.payment_code}</code></td>
+                    <td><code>{showCode(o.payment_code)}</code></td>
                     <td><span className={`chip${o.status === 'paid' ? ' mint' : ''}`}>{ORDER_STATUS[o.status] ?? o.status}</span></td>
                   </tr>
                 ))}

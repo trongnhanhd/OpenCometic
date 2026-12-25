@@ -102,7 +102,7 @@ export default async function MyShopPage() {
         <div><dt>Hoa hồng cần trả</dt><dd>{formatVnd(dueTotal)}</dd></div>
       </dl>
       <p className="small">
-        <Link href="/my/cua-hang/bao-cao">Báo cáo theo kênh</Link> · <Link href="/my/orders?ban=1">Đơn khách đặt</Link> · <Link href="/kits#cua-toi">Bộ kit của tôi</Link>
+        <Link href="/my/cua-hang/bao-cao">Báo cáo theo kênh</Link> · <Link href="/cua-toi/don-hang?ban=1">Đơn khách đặt</Link> · <Link href="/kits#cua-toi">Bộ kit của tôi</Link>
         {shops.map((s) => <span key={s.id}> · <Link href={`/suppliers/${s.id}/quan-ly`}>{s.name}</Link></span>)}
         {' '}· <Link href="/my/trang-rieng">Trang riêng</Link>
         {shops.length === 0 && <> · <Link href="/suppliers/lien-ket">Liên kết cửa hàng</Link></>}
@@ -278,7 +278,7 @@ export default async function MyShopPage() {
               const st = shopCommissionState(c)
               return (
                 <tr key={c.id}>
-                  <td>{vnDate(c.created_at)}{c.order_id && <div className="row-sub"><Link href={`/my/orders?ban=1&don=${c.order_id}#don-${c.order_id}`}>Đơn #{c.order_id}</Link></div>}</td>
+                  <td>{vnDate(c.created_at)}{c.order_id && <div className="row-sub"><Link href={`/cua-toi/don-hang?ban=1&don=${c.order_id}#don-${c.order_id}`}>Đơn #{c.order_id}</Link></div>}</td>
                   <td>{nameOf.get(c.member_id ?? '') ?? 'Tài khoản đã xoá'}</td>
                   <td className="num">{formatVnd(c.amount_vnd)}<div className="row-sub">{c.pct}% của {formatVnd(c.base_vnd)}</div></td>
                   <td><span className={`chip${st.chip}`}>{st.text}</span>{st.sub && <div className="row-sub">{st.sub}</div>}{c.note && <div className="row-sub">{c.note}</div>}</td>

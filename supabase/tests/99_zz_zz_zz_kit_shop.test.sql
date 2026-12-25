@@ -53,8 +53,8 @@ select tests.eq(pg_temp.st(:'d1'), 'PENDING_PAYMENT', 'chưa đủ tiền thì �
 select tests.eq(pg_temp.pay('kit-2', 20000, 'SEVQR ' || :'m1'), 'applied', 'chuyển nốt phần còn lại');
 select tests.eq((select concat_ws('|', status, paid_at is not null, hold_until is null) from public.kit_orders where id = :'d1'), 'PAID|t|t', 'đơn tự xác nhận và hết hạn giữ');
 select tests.eq(pg_temp.pay('kit-2', 20000, :'m1'), 'duplicate', 'SePay gửi lại thì bỏ qua');
-select tests.eq((select link from public.notifications where user_id = '00000000-0000-0000-0000-00000000f2a1' and title like '%' || :'m1' || ' đã thanh toán%'), '/admin/bo-kit#don-' || :'d1', 'quản trị viên biết cần gửi hàng');
-select tests.eq((select link from public.notifications where user_id = '00000000-0000-0000-0000-00000000f2b1' and title like 'Đã nhận thanh toán%' || :'m1'), '/my/orders/' || :'d1', 'người mua biết tiền đã tới');
+select tests.eq((select link from public.notifications where user_id = '00000000-0000-0000-0000-00000000f2a1' and title like '%' || :'m1' || ' đã thanh toán%'), '/admin/don-hang?tt=PAID#don-' || :'d1', 'quản trị viên biết cần gửi hàng');
+select tests.eq((select link from public.notifications where user_id = '00000000-0000-0000-0000-00000000f2b1' and title like 'Đã nhận thanh toán%' || :'m1'), '/cua-toi/don-hang/' || :'d1', 'người mua biết tiền đã tới');
 select tests.eq(pg_temp.pay('kit-3', 60000, :'m1'), 'review', 'trả lần hai thì cần xem');
 select tests.eq(pg_temp.pay('kit-4', 60000, :'m2'), 'review', 'chuyển khoản cho đơn COD thì cần xem');
 select tests.eq(pg_temp.st(:'d2'), 'PENDING_PAYMENT', 'đơn COD không đổi');
@@ -75,7 +75,7 @@ select tests.eq((select count(*) from public.kit_catalog('ingredient', 'chua-gia
 select tests.ok((select sellable >= 1 and total >= sellable from public.kit_coverage()), 'đếm công thức bán được');
 select public.update_kit_order(:'d2', 'SHIPPING', 'VN123');
 reset role;
-select tests.eq((select link from public.notifications where user_id = '00000000-0000-0000-0000-00000000f2b1' and title like '%' || :'m2' || ' đã được gửi'), '/my/orders/' || :'d2', 'người mua được dẫn tới đơn của mình');
+select tests.eq((select link from public.notifications where user_id = '00000000-0000-0000-0000-00000000f2b1' and title like '%' || :'m2' || ' đã được gửi'), '/cua-toi/don-hang/' || :'d2', 'người mua được dẫn tới đơn của mình');
 set role authenticated;
 -- Trang mở lúc kho 1.000 g, trong lúc nhập có đơn lấy 300 g; nhập thêm 500 g thì còn 1.200 g
 select tests.eq(public.save_kit_catalog('[{"kind":"ingredient","id":"ing_shop_bo","price":320,"pack":25,"stock":1500,"stock_seen":1000},{"kind":"equipment","id":"eq_beaker","price":25000,"pack":null,"stock":4,"stock_seen":0}]'), 2, 'lưu hai món');

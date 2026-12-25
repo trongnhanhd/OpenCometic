@@ -153,7 +153,7 @@ export default async function KitPage({ params, searchParams }: { params: Promis
                 </>
               )}
               {isSeller && reqs.length === 0 && <p className="muted">Chưa có đơn. Bạn sẽ nhận thông báo khi có.</p>}
-              {user && <p className="small"><Link href={isSeller ? '/my/orders?ban=1' : '/my/orders'}>Mọi đơn {isSeller ? 'bán' : 'mua'} bộ kit của tôi</Link></p>}
+              {user && <p className="small"><Link href={isSeller ? '/cua-toi/don-hang?ban=1' : '/cua-toi/don-hang'}>Mọi đơn {isSeller ? 'bán' : 'mua'} bộ kit của tôi</Link></p>}
             </section>
           </>
         )}
