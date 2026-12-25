@@ -6,6 +6,7 @@ import { loadIngredientLinks, loadRecipeLinks, recipeArts, templateArts, type Ar
 import { doseRange } from '@/lib/ingredients'
 import Inline from './Inline'
 
+const LEVELS = { 1: 'ít', 2: 'vài', 3: 'nhiều' } as const
 const vn = (n: number) => n.toLocaleString('vi-VN')
 
 /** Nội dung một bài. Liều của nguyên liệu và hình công thức đọc từ thư viện nên luôn khớp với trang gốc. */
@@ -13,7 +14,7 @@ export default async function PostBody({ body }: { body: string }) {
   const blocks = parse(body)
   const ids = (kind: 'ingredients' | 'recipes' | 'templates') => blocks.flatMap((b) => (b.kind === kind ? b.ids : []))
   const [ings, recipes, templates] = await Promise.all([
-    loadIngredientLinks(ids('ingredients')), loadRecipeLinks(ids('recipes')).then(recipeArts), templateArts(ids('templates')),
+    loadIngredientLinks([...ids('ingredients'), ...blocks.flatMap((b) => (b.kind === 'top' ? b.rows.map((r) => r.id) : []))]), loadRecipeLinks(ids('recipes')).then(recipeArts), templateArts(ids('templates')),
   ])
   const ing = new Map(ings.map((i) => [i.id, i]))
   return blocks.map((b, i) => <Part key={i} block={b} ing={ing} arts={b.kind === 'templates' ? templates : recipes} />)
@@ -45,6 +46,29 @@ function Part({ block: b, ing, arts }: { block: Block; ing: Map<string, Ingredie
         </figure>
       )
     }
+    case 'top': return (
+      <>
+        <p className="small muted">Xếp theo số thử nghiệm trên người, có cân nhắc độ dịu và độ dễ tự pha. Liều đọc từ thư viện nguyên liệu.{b.rows.some((r) => r.doctors) && <> <Icon name="verified" /> là chất được đồng thuận trong khảo sát 62 bác sĩ da liễu ở Mỹ năm 2025.</>}</p>
+        <ol className="blog-top10">
+          {b.rows.map((r) => {
+            const i = ing.get(r.id)
+            const dose = i && doseRange(i.typical_use_min, i.typical_use_max)
+            return (
+              <li key={r.id}>
+                <h3 id={r.anchor}><Link href={`/ingredients/${r.id}`} prefetch={false}>{r.name}</Link>{r.doctors && <Icon name="verified" label="Có trong đồng thuận bác sĩ da liễu 2025" />}</h3>
+                <p><Inline text={r.text} /></p>
+                <dl>
+                  <div><dt>Thử trên người</dt><dd><span className="blog-dots" data-level={r.level} aria-hidden="true"><i /><i /><i /></span>{LEVELS[r.level]}</dd></div>
+                  {dose && <div><dt>Liều dùng</dt><dd>{dose}</dd></div>}
+                  <div><dt>Tự pha</dt><dd>{r.diy}</dd></div>
+                  <div><dt>Hợp với</dt><dd>{r.fits}</dd></div>
+                </dl>
+              </li>
+            )
+          })}
+        </ol>
+      </>
+    )
     case 'ingredients': {
       const rows = b.ids.flatMap((id) => ing.get(id) ?? [])
       return rows.length > 0 && (

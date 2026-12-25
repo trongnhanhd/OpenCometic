@@ -100,6 +100,19 @@ PDRN, hay DNA cá hồi, nổi tiếng nhờ các mũi tiêm phục hồi da do 
 
 **Exosome** bôi ngoài da chưa có đủ bằng chứng trên người, theo [Dermatology Times](https://www.dermatologytimes.com/view/social-media-mythbusters-exosomes-in-skin-care). Tại Việt Nam, thành phần có nguồn gốc từ người nằm trong danh mục không được dùng trong mỹ phẩm. Đừng mua lọ “exosome” không rõ nguồn về tự pha hay lăn kim.
 
+## Chọn theo điều bạn muốn cải thiện
+
+Mỗi bài dưới đây xếp hạng 10 chất cùng công dụng, theo số thử nghiệm trên người:
+
+- [Da mụn](/blog/top-10-hoat-chat-cho-da-mun)
+- [Da dầu, lỗ chân lông to](/blog/top-10-hoat-chat-cho-da-dau-lo-chan-long)
+- [Da xỉn, không đều màu](/blog/top-10-hoat-chat-lam-sang-da)
+- [Da khô, thiếu nước](/blog/top-10-chat-cap-am-cho-da)
+- [Da đỏ, nhạy cảm](/blog/top-10-hoat-chat-lam-diu-da)
+- [Nếp nhăn, lão hoá](/blog/top-10-hoat-chat-chong-lao-hoa)
+- [Da sần, cần tẩy tế bào chết](/blog/top-10-chat-tay-te-bao-chet-hoa-hoc)
+- [Tóc và da đầu](/blog/top-10-hoat-chat-cho-toc-va-da-dau)
+
 ## Bắt đầu từ đâu
 
 1. Chọn một mục tiêu duy nhất: giảm dầu, làm dịu, cấp ẩm hay mờ thâm.

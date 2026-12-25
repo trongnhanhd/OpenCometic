@@ -27,6 +27,8 @@ Có từ hai dấu hiệu trở lên thì nên nghỉ hoạt chất mạnh. Nế
 
 ## Bốn hoạt chất đáng dùng
 
+Bốn chất này nằm trong [top 10 chất cấp ẩm](/blog/top-10-chat-cap-am-cho-da) và [top 10 chất làm dịu da](/blog/top-10-hoat-chat-lam-diu-da).
+
 ### Ceramide
 
 Bù trực tiếp phần “vữa”. Kem có đủ ceramide, cholesterol, axit béo được dùng để hỗ trợ da khô và da viêm cơ địa. Trong công thức, tổng ceramide 0,1 đến 0,5% là đủ.

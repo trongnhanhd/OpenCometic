@@ -1,7 +1,7 @@
 import type { ARTICLE_SOURCES } from '../ingredient-articles.ts'
 
 /** Người đọc mà bài viết nhắm tới, cũng là nhãn trên thẻ bài */
-export const GROUPS = { moi: 'Hoạt chất mới', 'tu-lam': 'Tự làm tại nhà', hoc: 'Học làm mỹ phẩm', spa: 'Da và spa' } as const
+export const GROUPS = { top: 'Top 10 theo công dụng', moi: 'Hoạt chất mới', 'tu-lam': 'Tự làm tại nhà', hoc: 'Học làm mỹ phẩm', spa: 'Da và spa' } as const
 export type Group = keyof typeof GROUPS
 
 export type Post = {

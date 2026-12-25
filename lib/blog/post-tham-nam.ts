@@ -16,6 +16,8 @@ export const THAM_NAM: Post = {
 
 **Nám** là mảng sạm đối xứng ở gò má, trán, mép trên, liên quan tới nắng, nội tiết và di truyền. Nám dễ quay lại và cần bác sĩ khám để loại trừ bệnh khác.
 
+Da chỉ xỉn đều cả mặt thì xem [top 10 hoạt chất làm sáng da](/blog/top-10-hoat-chat-lam-sang-da).
+
 Phân biệt sai thì chọn sai chất. Mảng sạm mới xuất hiện, bờ không đều, đổi màu nhanh hoặc chảy máu thì đi khám ngay, không bôi thử.
 
 ## Bảng so sánh
