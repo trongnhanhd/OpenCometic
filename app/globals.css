@@ -3291,7 +3291,7 @@ body:has([data-own-map]) .jbar.site { display: none; }
   .buy-banner > :nth-child(n + 3) { grid-column: 2; justify-self: start; }
 }
 .buy-box { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
-.order-card.highlight { outline: 2px solid var(--accent, #2e7d5b); }
+.order-card.highlight { outline: 2px solid var(--accent); }
 .self-kit-box summary { cursor: pointer; }
 .self-kit { margin-top: 8px; }
 

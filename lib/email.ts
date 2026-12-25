@@ -79,14 +79,14 @@ export function renderEmail(c: Content): { html: string; text: string } {
   const f = 'font-family:Arial,Helvetica,sans-serif;'
   const html = `<!DOCTYPE html>
 <html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${esc(c.subject)}</title></head>
-<body style="margin:0;background-color:#F6FBF5;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F6FBF5"><tr><td align="center" style="padding:32px 16px;">
+<body style="margin:0;background-color:#FDF4F7;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FDF4F7"><tr><td align="center" style="padding:32px 16px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="max-width:560px;background-color:#FFFFFF;">
-<tr><td style="padding:32px 32px 0;${f}font-size:18px;line-height:26px;font-weight:bold;color:#006B4E;">Open Cosmetic</td></tr>
-<tr><td style="padding:20px 32px 0;${f}font-size:22px;line-height:30px;font-weight:bold;color:#171D1A;">${esc(c.title)}</td></tr>
-${c.lines.map((l) => `<tr><td style="padding:12px 32px 0;${f}font-size:16px;line-height:26px;color:#171D1A;">${esc(l)}</td></tr>`).join('\n')}
-<tr><td style="padding:24px 32px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#006B4E" style="padding:12px 24px;background-color:#006B4E;"><a href="${esc(url)}" style="${f}font-size:16px;line-height:24px;font-weight:bold;color:#FFFFFF;text-decoration:none;">${esc(c.button)}</a></td></tr></table></td></tr>
-<tr><td style="padding:24px 32px 32px;${f}font-size:13px;line-height:20px;color:#55605A;">Bạn nhận email này vì có đơn tại Open Cosmetic. Cần hỗ trợ, hãy trả lời thư này.</td></tr>
+<tr><td style="padding:32px 32px 0;${f}font-size:18px;line-height:26px;font-weight:bold;color:#B31E66;">Open Cosmetic</td></tr>
+<tr><td style="padding:20px 32px 0;${f}font-size:22px;line-height:30px;font-weight:bold;color:#2A0F1E;">${esc(c.title)}</td></tr>
+${c.lines.map((l) => `<tr><td style="padding:12px 32px 0;${f}font-size:16px;line-height:26px;color:#2A0F1E;">${esc(l)}</td></tr>`).join('\n')}
+<tr><td style="padding:24px 32px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#B31E66" style="padding:12px 24px;background-color:#B31E66;"><a href="${esc(url)}" style="${f}font-size:16px;line-height:24px;font-weight:bold;color:#FFFFFF;text-decoration:none;">${esc(c.button)}</a></td></tr></table></td></tr>
+<tr><td style="padding:24px 32px 32px;${f}font-size:13px;line-height:20px;color:#6B4F5E;">Bạn nhận email này vì có đơn tại Open Cosmetic. Cần hỗ trợ, hãy trả lời thư này.</td></tr>
 </table>
 </td></tr></table>
 </body></html>`
