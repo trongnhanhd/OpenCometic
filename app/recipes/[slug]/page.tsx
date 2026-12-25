@@ -52,6 +52,8 @@ import { KIT_SELECT, fmtBatch, kitIncludes, kitPrice, shipText, type Kit } from 
 import Icon from '@/components/Icon'
 import MotionToggle from '@/components/MotionToggle'
 import RecipeTabs from '@/components/recipes/RecipeTabs'
+import ReadMore from '@/components/blog/ReadMore'
+import { postsAboutRecipe } from '@/lib/blog'
 import RecipeReviews, { type MyReview, type RecipeReview, type ReviewSummary } from '@/components/RecipeReviews'
 import BatchCalculator from './BatchCalculator'
 import PhHelper from './PhHelper'
@@ -1284,6 +1286,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           { key: 'cong-dong-danh-gia', label: `Đánh giá${feedbackCount ? ` (${feedbackCount})` : ''}`, content: communityTab },
         ]}
       />
+      <ReadMore posts={postsAboutRecipe(r.slug)} title="Bài viết hướng dẫn" />
 
     </article>
   )

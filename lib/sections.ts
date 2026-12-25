@@ -75,6 +75,7 @@ export const SECTIONS = [
     tabs: [
       { href: '/guide', label: 'Bắt đầu từ đây', icon: 'flag' },
       { href: '/equipment', label: 'Dụng cụ và thao tác', icon: 'handyman' },
+      { href: '/blog', label: 'Blog', icon: 'newspaper' },
     ],
   },
   {

@@ -6,10 +6,12 @@ import MotionToggle from '@/components/MotionToggle'
 import JsonLd from '@/components/JsonLd'
 import ShareButtons from '@/components/ShareButtons'
 import MadeBanner from '@/components/made/MadeBanner'
+import ReadMore from '@/components/blog/ReadMore'
 import SkinMatchBadge from '@/components/skin/SkinMatchBadge'
 import WarningGroups from '@/components/WarningGroups'
 import UseNotes from './UseNotes'
 import Vial, { VialKey } from './Vial'
+import { postsAboutRecipe } from '@/lib/blog'
 import { recipePlants } from '@/lib/plants'
 import { vialLayers, vialShape } from '@/lib/vial'
 import { autoRole } from '@/lib/ingredients'
@@ -223,6 +225,7 @@ export default function RecipePreview({ r, buyKit, made, match }: {
           {!premium && <p className="small muted">Giấy phép <a href={LICENSE_URL} rel="license">{LICENSE_NAME}</a>: được sao chép, chỉnh sửa và chia sẻ lại nếu ghi nguồn “{r.title_vi}” – {r.author_display}, OpenCosmetic.</p>}
         </aside>
       </div>
+      <ReadMore posts={postsAboutRecipe(r.slug)} title="Bài viết hướng dẫn" />
     </article>
   )
 }
