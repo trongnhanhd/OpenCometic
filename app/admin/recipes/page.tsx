@@ -235,8 +235,8 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
       </form>
       {flagged && inGroup.length > 0 && (
         <div className="chips review-flags">
-          <Link className={`chip${active ? '' : ' mint'}`} href={href({ loc: '' })}>Tất cả {inGroup.length}</Link>
-          {FLAGS.map(([k, t]) => <Link key={k} className={`chip${active === k ? ' mint' : ''}`} href={href({ loc: k })}>{t} {inGroup.filter(flags[k]).length}</Link>)}
+          <Link className={`chip${active ? '' : ' active'}`} href={href({ loc: '' })}>Tất cả {inGroup.length}</Link>
+          {FLAGS.map(([k, t]) => <Link key={k} className={`chip${active === k ? ' active' : ''}`} href={href({ loc: k })}>{t} {inGroup.filter(flags[k]).length}</Link>)}
         </div>
       )}
       {group.key === 'cho-duyet' && shown.length > 0 && (

@@ -14,7 +14,7 @@ import { SITE_URL } from '@/lib/supabase/env'
 
 export const dynamic = 'force-dynamic'
 
-type Search = RawParams & { q?: string; tab?: string; hs?: string; dat?: string; n?: string; loai?: string }
+type Search = RawParams & { q?: string; tab?: string; hs?: string; n?: string }
 
 /** Tên trang và logo cho máy tìm kiếm */
 const SITE_LD = {
@@ -51,7 +51,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
         <header className="page-head hub-head"><h1>Công thức mỹ phẩm tự làm</h1></header>
       ) : <HomeHero />}
       <PromoBanner />
-      {pro ? <ProTab dat={sp.dat === '1'} hs={sp.hs} q={sp.q} loai={sp.loai} /> : <Library sp={sp} />}
+      {pro ? <ProTab params={sp} /> : <Library sp={sp} />}
     </>
   )
 }

@@ -2,7 +2,8 @@ import Link from 'next/link'
 import Icon from '@/components/Icon'
 import { TEMPLATE_CATEGORIES } from '@/lib/formula-templates'
 import { featuredWeek } from '@/lib/featured-pro'
-import { PRO_TEMPLATES, proTemplatesHref } from '@/lib/template-list'
+import { proTemplatesHref } from '@/lib/template-filters'
+import { PRO_TEMPLATES } from '@/lib/template-list'
 import { TEMPLATE_ICON } from '@/lib/tile-icons'
 
 const picks = () => featuredWeek().flatMap((slug) => PRO_TEMPLATES.filter((t) => t.slug === slug))
