@@ -3890,6 +3890,19 @@ p.plan-note { margin-top: 0; } #goi ~ p.plan-note { margin-top: 1.5rem; }
 .maker-pick > label input { width: auto; margin: 0; accent-color: var(--accent); }
 .maker-pick > label > span:nth-child(2) { display: grid; min-width: 0; }
 .maker-pick strong .icon { font-size: 1.1em; color: var(--accent); vertical-align: -0.2em; }
-.maker-price { font-weight: 600; white-space: nowrap; }
+.maker-price { text-align: right; font-weight: 600; white-space: nowrap; }
 .made-lines { width: 100%; }
 .made-lines th, .made-lines td { padding: 0.35rem 0.6rem; }
+.made-ways { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin-bottom: 1.1rem; }
+.made-ways legend { grid-column: 1 / -1; }
+.countdown { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group-clock { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.75rem; border-radius: 999px; background: color-mix(in srgb, var(--accent) 10%, transparent); white-space: nowrap; }
+.group-clock .countdown { font-weight: 600; }
+.group-card { display: grid; gap: 0.6rem; margin: 0; scroll-margin-top: 90px; }
+.group-card > * { min-width: 0; }
+.group-card .order-top { flex-wrap: wrap; gap: 0.4rem 0.75rem; }
+.group-card .row-actions { margin: 0; }
+.group-card .row-actions .btn { line-height: 1.6; }
+.group-card strong .icon { font-size: 1.1em; color: var(--accent); vertical-align: -0.2em; }
+.group-price { font-size: 1.15rem; color: var(--accent); }
+.group-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }

@@ -1,7 +1,7 @@
 // Kiểm tra mã chuyển khoản, nhóm trạng thái đơn, hoa hồng và phiếu cân. Chạy: node scripts/check-orders.mts
 import assert from 'node:assert/strict'
 import { CARRIERS, SELF_SHIP, commissionOf, memberGroup, orderGroupOf, BUYER_GROUPS, SELLER_GROUPS, shopGroup, weighList } from '../lib/my-orders.ts'
-import { madeFrom, madeGrams, madePrice, madeSizes, madeTotals, nearestSize, type MadeQuote } from '../lib/made.ts'
+import { groupShare, withMe, madeFrom, madeGrams, madePrice, madeSizes, madeTotals, nearestSize, type MadeGroup, type MadeQuote } from '../lib/made.ts'
 import { isPayCode, payLeft, showCode, transferMemo } from '../lib/payment.ts'
 
 assert.equal(showCode('OCKIT482917'), 'OC KIT 482917')
@@ -50,4 +50,13 @@ assert.deepEqual(madeSizes(250), [50, 100, 200, 250], 'cỡ lớn nhất do qu�
 assert.deepEqual(madeSizes(50), [50])
 assert.deepEqual([10, 120, 9000].map((x) => nearestSize(x, 500)), [50, 200, 500], 'làm tròn lên, không quá cỡ lớn nhất')
 assert.equal(madeGrams(81.1, { batch_size_gram: 200, quantity: 2 }), 324.4)
+// Đặt chung: cùng cách chia với made_group_share() trong CSDL
+const base = { base_vnd: 150000, step_vnd: 50000 }
+assert.deepEqual([[1, 50, 50, 1], [1, 200, 50, 4], [3, 500, 50, 1], [3, 500, 100, 2]].map(([people, total_gram, g, n]) => groupShare(base, 100, { people, total_gram }, g, n)), [150000, 600000, 60000, 240000], 'một mình thì như đặt riêng, đông người thì chia theo khối lượng')
+assert.equal(groupShare(base, 110, { people: 3, total_gram: 500 }, 50, 1), 66000)
+assert.equal(groupShare({ base_vnd: 50000, step_vnd: 90000 }, 100, { people: 2, total_gram: 200 }, 50, 1), 50000, 'không bao giờ cao hơn đặt riêng')
+const group = { people: 3, total_gram: 500, mine: { gram: 100, quantity: 2 } } as unknown as MadeGroup
+assert.deepEqual(withMe(group, 50, 1), { people: 3, total_gram: 350 }, 'đổi phần của mình thì bỏ phần cũ')
+assert.deepEqual(withMe({ ...group, mine: null }, 50, 1), { people: 4, total_gram: 550 })
+assert.deepEqual(withMe(null, 100, 2), { people: 1, total_gram: 200 })
 console.log('Đơn hàng Bộ Kit: mọi kiểm tra đều đạt')

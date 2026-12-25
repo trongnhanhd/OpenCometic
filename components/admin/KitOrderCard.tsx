@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { assignMaker, moveOrder, saveTracking } from '@/app/admin/don-hang/actions'
 import Icon from '@/components/Icon'
+import GroupNote from '@/components/made/GroupNote'
 import MadeFormula from '@/components/made/MadeFormula'
 import TrackingFields from '@/components/orders/TrackingFields'
 import ShopKitItems from '@/components/ShopKitItems'
@@ -79,7 +80,7 @@ export default function KitOrderCard({ order: o, province, back, open, makers }:
           <strong>{showCode(o.payment_code)}</strong> · {o.recipe ? <Link href={`/recipes/${o.recipe.slug}`}>{o.recipe_title}</Link> : o.recipe_title}, {orderSize(o).toLowerCase()}
           <div className="small muted">{new Date(o.created_at).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })} · {PAY_LABEL[o.payment_method]}</div>
         </div>
-        <span className={`chip${o.status === 'COMPLETED' ? ' mint' : o.status === 'CANCELLED' || holdExpired(o) ? ' danger' : ''}`}>{holdExpired(o) ? 'Quá hạn giữ hàng' : orderStatus(o)}</span>
+        <span className={`chip${o.status === 'COMPLETED' ? ' mint' : o.status === 'CANCELLED' || holdExpired(o) ? ' danger' : ''}`}>{holdExpired(o) ? (o.kind === 'made' ? 'Quá hạn trả tiền' : 'Quá hạn giữ hàng') : orderStatus(o)}</span>
       </div>
       <dl className="kv small">
         <dt>{o.payment_method === 'COD' ? 'Thu khi giao' : 'Tổng tiền'}</dt><dd><strong>{formatVnd(o.total_vnd)}</strong></dd>
@@ -89,6 +90,7 @@ export default function KitOrderCard({ order: o, province, back, open, makers }:
         {o.rating && <><dt>Đánh giá</dt><dd>{o.rating}/5 sao{o.review && <>, “{o.review}”</>}</dd></>}
       </dl>
       {o.kind === 'made' && <Maker order={o} makers={makers} back={back} />}
+      <GroupNote group={o.group} waiting={o.status === 'PENDING_PAYMENT' || o.status === 'PAID'} slip={`/admin/don-hang/phieu?dot=${o.group?.id}`} />
       {o.lines ? <MadeFormula order={o} lines={o.lines} open={open} /> : <details open={open}><summary className="small">{o.items.length} món trong đơn</summary><ShopKitItems order={o} /></details>}
       <Actions order={o} back={back} />
     </li>

@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Đặt làm' }
 
 type Db = Awaited<ReturnType<typeof getViewer>>['supabase']
-type Settings = { open: boolean; self: boolean; allow_cod: boolean; lead_days: number; max_gram: number; producer: string | null }
+type Settings = { open: boolean; self: boolean; groups: boolean; group_hours: number; group_pay_hours: number; allow_cod: boolean; lead_days: number; max_gram: number; producer: string | null }
 type Own = { recipe_id: string; off: boolean; base_vnd: number | null; step_vnd: number | null; recipe: { slug: string; title_vi: string; difficulty: string } }
 
 async function Prices({ db, prices, maxGram, ct }: { db: Db; prices: LevelPrice[]; maxGram: number; ct?: string }) {
@@ -68,6 +68,11 @@ function SettingsForm({ settings: s }: { settings: Settings }) {
         </div>
         <label className="field"><span>Nơi OpenCosmetic làm và số giấy chứng nhận, hiện cho khách</span><input name="producer" minLength={2} maxLength={300} defaultValue={s.producer ?? ''} placeholder="Để trống thì không hiện" /></label>
         <label className="check-line"><input type="checkbox" name="self" defaultChecked={s.self} /> <span>OpenCosmetic tự nhận làm. Bỏ tích thì khách phải chọn cửa hàng hoặc chuyên gia đã xác nhận</span></label>
+        <label className="check-line"><input type="checkbox" name="groups" defaultChecked={s.groups} /> <span>Cho khách đặt chung: giá cả mẻ chia theo khối lượng mỗi người đặt</span></label>
+        <div className="field-grid two">
+          <label className="field"><span>Đặt chung: khoá đơn sau (giờ)</span><input name="group_hours" type="number" min={1} max={168} step={1} required defaultValue={s.group_hours} /></label>
+          <label className="field"><span>Đặt chung: hạn trả tiền sau khi khoá (giờ)</span><input name="group_pay_hours" type="number" min={1} max={168} step={1} required defaultValue={s.group_pay_hours} /></label>
+        </div>
         <label className="check-line"><input type="checkbox" name="allow_cod" defaultChecked={s.allow_cod} /> <span>Cho trả tiền khi nhận hàng (COD), chỉ với đơn OpenCosmetic làm</span></label>
         <p className="small muted m-0">Phí gửi dùng chung với bộ kit, sửa ở <Link href="/admin/bo-kit?muc=cai-dat">Phí gửi, giữ hàng</Link>.</p>
         <div><button className="btn pill" type="submit">Lưu cài đặt</button></div>
@@ -89,7 +94,7 @@ export default async function AdminMade({ searchParams }: { searchParams: Promis
   if (!isAdmin) return <p className="error">Trang này chỉ dành cho quản trị viên.</p>
   const [{ data: prices }, { data: settings }, { count: waiting }] = await Promise.all([
     supabase.from('made_prices').select('difficulty, base_vnd, step_vnd'),
-    supabase.from('made_settings').select('open, self, allow_cod, lead_days, max_gram, producer').maybeSingle(),
+    supabase.from('made_settings').select('open, self, groups, group_hours, group_pay_hours, allow_cod, lead_days, max_gram, producer').maybeSingle(),
     supabase.from('made_makers').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
   ])
   const s = settings as Settings | null
@@ -99,7 +104,7 @@ export default async function AdminMade({ searchParams }: { searchParams: Promis
     <>
       <header className="page-head">
         <h1>Đặt làm</h1>
-        <p className="lead">Khách nhờ OpenCosmetic, cửa hàng hoặc chuyên gia bạn đã xác nhận làm sẵn sản phẩm. Đơn nằm ở <Link href="/admin/don-hang?loai=dat-lam">Đơn hàng, mục Đặt làm</Link>.</p>
+        <p className="lead">Khách nhờ OpenCosmetic, cửa hàng hoặc chuyên gia bạn đã xác nhận làm sẵn sản phẩm. Đơn nằm ở <Link href="/admin/don-hang?loai=dat-lam">Đơn hàng, mục Đặt làm</Link>, các đợt đang gom ở <Link href="/dat-lam-chung">Đặt làm chung</Link>.</p>
       </header>
       <Flash />
       <section className={`card panel made-switch${s.open ? ' on' : ''}`} aria-labelledby="nhan-don">

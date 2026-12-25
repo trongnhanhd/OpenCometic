@@ -11,6 +11,7 @@ import { formatVnd } from '@/lib/labels'
 import { MADE_MAX_QTY, madePrice, madeSizes, madeTotals, nearestSize, type MadeQuote, type MadeSource } from '@/lib/made'
 import { placeMadeOrder } from './actions'
 import MakerPick from './MakerPick'
+import { QtyField, SizePick, readQty } from './SizePick'
 
 /** Đặt làm trong một bước: nơi làm, khối lượng, số lượng, nơi giao và mã VietQR */
 export default function MadeForm({ source, quote: q, info, grams: first, admin }: { source: MadeSource; quote: MadeQuote; info: CheckoutInfo; grams?: number; admin: boolean }) {
@@ -24,8 +25,7 @@ export default function MadeForm({ source, quote: q, info, grams: first, admin }
   const [sending, start] = useTransition()
 
   const grams = nearestSize(picked, q.max_gram)
-  const n = Number(qtyText)
-  const qty = Number.isInteger(n) && n >= 1 && n <= MADE_MAX_QTY ? n : null
+  const qty = readQty(qtyText, MADE_MAX_QTY)
   // Nơi vừa chọn có thể ngừng nhận sau khi trang tải lại giá
   const maker = q.makers.find((m) => m.id === makerId) ?? (q.self ? null : q.makers[0])
   const pct = maker?.price_pct ?? 100
@@ -58,17 +58,8 @@ export default function MadeForm({ source, quote: q, info, grams: first, admin }
     <form className="kit-builder" onSubmit={submit}>
       <div className="kit-builder-body">
         <MakerPick quote={q} grams={grams} maker={maker} onPick={setMakerId} admin={admin} />
-        <fieldset className="kit-sizes">
-          <legend>Khối lượng mỗi sản phẩm</legend>
-          <div className="chips made-sizes">
-            {madeSizes(q.max_gram).map((g) => (
-              <button key={g} type="button" className={`chip big${g === grams ? ' active' : ''}`} aria-pressed={g === grams} onClick={() => setPicked(g)}><strong>{fmtG(g)}</strong> <span>{formatVnd(madePrice(q, g, pct))}</span></button>
-            ))}
-          </div>
-        </fieldset>
-        <label className="field made-qty"><span>Số lượng</span>
-          <input type="number" inputMode="numeric" min={1} max={MADE_MAX_QTY} step={1} required value={qtyText} onChange={(e) => setQtyText(e.target.value)} />
-        </label>
+        <SizePick sizes={madeSizes(q.max_gram)} grams={grams} price={(g) => madePrice(q, g, pct)} onPick={setPicked} />
+        <QtyField value={qtyText} max={MADE_MAX_QTY} onChange={setQtyText} />
         <fieldset className="kit-ship-form">
           <legend>Giao hàng</legend>
           <ShipFields info={info} pays={pays} pay={pay} onPay={setChosen} saved={saved} />

@@ -99,6 +99,8 @@ export type KitOrder = {
   /** cửa hàng, chuyên gia khách chọn; trống là OpenCosmetic làm. Tên giữ như lúc đặt */
   maker_id: string | null
   maker_name: string | null
+  /** đợt đặt chung sinh ra đơn này; số người và khối lượng chốt lúc khoá */
+  group: { id: string; people: number; total_gram: number; pay_by: string } | null
   user_id: string | null
   recipe_title: string
   batch_size_gram: number
@@ -125,7 +127,7 @@ export type KitOrder = {
   items: { id: number; item_kind: string; name_vi: string; needed_gram: number | null; pack_gram: number | null; packs: number; line_total_vnd: number }[]
 }
 export const KIT_ORDER_SELECT =
-  'id, kind, quantity, difficulty, maker_id, maker_name, user_id, recipe_title, batch_size_gram, recipient, phone, province, address, note, goods_total_vnd, ship_fee_vnd, total_vnd, payment_method, payment_code, status, hold_until, carrier, tracking_code, rating, review, created_at, left_out, recipe:recipes(slug), items:kit_order_items(id, item_kind, name_vi, needed_gram, pack_gram, packs, line_total_vnd)'
+  'id, kind, quantity, difficulty, maker_id, maker_name, user_id, recipe_title, batch_size_gram, recipient, phone, province, address, note, goods_total_vnd, ship_fee_vnd, total_vnd, payment_method, payment_code, status, hold_until, carrier, tracking_code, rating, review, created_at, left_out, recipe:recipes(slug), group:made_groups(id, people, total_gram, pay_by), items:kit_order_items(id, item_kind, name_vi, needed_gram, pack_gram, packs, line_total_vnd)'
 
 export const PAY_LABEL: Record<KitOrder['payment_method'], string> = { VIETQR: 'Chuyển khoản VietQR', COD: 'Trả tiền khi nhận hàng (COD)' }
 const STATUS: Record<KitOrderStatus, string> = { PENDING_PAYMENT: 'Chờ thanh toán', PAID: 'Đang đóng gói', SHIPPING: 'Đang giao', COMPLETED: 'Hoàn thành', CANCELLED: 'Đã huỷ' }

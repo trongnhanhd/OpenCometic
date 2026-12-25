@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { fmtG, needText, orderSize, type KitOrder } from '@/lib/kit-orders'
-import { madeGrams, type MadeLine } from '@/lib/made'
+import type { MadeLine } from '@/lib/made'
+import { showCode } from '@/lib/payment'
 
 type Item = Pick<KitOrder['items'][number], 'id' | 'name_vi' | 'needed_gram' | 'pack_gram' | 'packs'> & { ingredient: { inci_name: string | null } | null }
 export type SlipOrder = Pick<KitOrder, 'recipe_title' | 'batch_size_gram' | 'created_at' | 'recipient' | 'phone' | 'address' | 'note' | 'carrier' | 'tracking_code' | 'left_out'> & { items: Item[] }
@@ -29,29 +30,71 @@ function SlipHead({ order: o, heading, province, payment, size }: HeadProps & { 
   )
 }
 
-/** Phiếu làm của một đơn đặt làm: lượng cân cho cả đơn, theo công thức chốt lúc khách đặt */
-export function MadeSlip({ order: o, lines, ...head }: Omit<HeadProps, 'order'> & { order: SlipOrder & Pick<KitOrder, 'kind' | 'quantity'>; lines: MadeLine[] }) {
+function WeighTable({ title, lines, grams }: { title: string; lines: MadeLine[]; grams: number }) {
   const g = (n: number) => `${n.toLocaleString('vi-VN', { maximumFractionDigits: 3 })} g`
   return (
+    <section className="sheet-block">
+      <h2>{title}</h2>
+      <div className="sheet-scroll"><table className="sheet-table slip-table">
+        <thead><tr><th>Nguyên liệu</th><th className="num">Tỷ lệ</th><th className="num">Cân</th><th>Số lô</th><th>Xong</th></tr></thead>
+        <tbody>
+          {[...lines].sort((a, b) => a.position - b.position).map((l) => (
+            <tr key={l.position}>
+              <td><strong>{l.name_vi}</strong>{l.inci_name && <div className="small muted">{l.inci_name}</div>}</td>
+              <td className="num">{Number(l.percentage) ? `${Number(l.percentage).toLocaleString('vi-VN', { maximumFractionDigits: 3 })}%` : 'vừa đủ'}</td>
+              <td className="num"><strong>{Number(l.percentage) ? g((Number(l.percentage) * grams) / 100) : 'thêm từng chút'}</strong></td>
+              <td className="slip-lot" />
+              <td>{box}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table></div>
+    </section>
+  )
+}
+
+type SlipLine = { order: Omit<SlipOrder, 'items' | 'left_out'> & Pick<KitOrder, 'kind' | 'quantity' | 'payment_code' | 'id'>; province: string | null }
+
+/** Phiếu làm một mẻ cho cả đợt đặt chung: cân một lần cho mọi đơn đã trả tiền, rồi chia theo từng đơn */
+export function GroupSlip({ orders, lines, maker, people }: { orders: SlipLine[]; lines: MadeLine[]; maker: string; /** số người lúc khoá đợt */ people: number }) {
+  const total = orders.reduce((n, { order: o }) => n + Number(o.batch_size_gram) * o.quantity, 0)
+  return (
     <article className="sheet slip">
-      <SlipHead order={o} {...head} size={<strong>{orderSize(o)}</strong>} />
+      <header className="sheet-head">
+        <div>
+          <h1 className="m-0">Phiếu làm mẻ chung</h1>
+          <p className="m-0">{orders[0].order.recipe_title}, <strong>{fmtG(total)}</strong> cho {orders.length} đơn đã trả tiền{people > orders.length && `, trong ${people} đơn của đợt`}</p>
+          <p className="small muted m-0">Nơi làm: {maker}</p>
+        </div>
+      </header>
+      <WeighTable title={`Cân cho cả mẻ, tổng ${fmtG(total)}`} lines={lines} grams={total} />
       <section className="sheet-block">
-        <h2>Cân cho cả đơn, tổng {fmtG(Number(o.batch_size_gram) * o.quantity)}</h2>
+        <h2>Chia ra từng đơn</h2>
         <div className="sheet-scroll"><table className="sheet-table slip-table">
-          <thead><tr><th>Nguyên liệu</th><th className="num">Tỷ lệ</th><th className="num">Cân</th><th>Số lô</th><th>Xong</th></tr></thead>
+          <thead><tr><th>Mã đơn</th><th>Đóng</th><th>Giao tới</th><th>Xong</th></tr></thead>
           <tbody>
-            {[...lines].sort((a, b) => a.position - b.position).map((l) => (
-              <tr key={l.position}>
-                <td><strong>{l.name_vi}</strong>{l.inci_name && <div className="small muted">{l.inci_name}</div>}</td>
-                <td className="num">{Number(l.percentage) ? `${Number(l.percentage).toLocaleString('vi-VN', { maximumFractionDigits: 3 })}%` : 'vừa đủ'}</td>
-                <td className="num"><strong>{Number(l.percentage) ? g(madeGrams(Number(l.percentage), o)) : 'thêm từng chút'}</strong></td>
-                <td className="slip-lot" />
+            {orders.map(({ order: o, province }) => (
+              <tr key={o.id}>
+                <td><strong>{showCode(o.payment_code)}</strong></td>
+                <td><strong>{orderSize(o)}</strong></td>
+                <td>{o.recipient ?? 'Đã xoá tài khoản'}{o.phone && `, ${o.phone}`}<div className="small">{[o.address, province].filter(Boolean).join(', ')}</div>{o.note && <div className="small">Ghi chú: {o.note}</div>}</td>
                 <td>{box}</td>
               </tr>
             ))}
           </tbody>
         </table></div>
       </section>
+      <dl className="sheet-fields slip-sign"><dt>Người làm</dt><dd /><dt>Ngày làm</dt><dd /><dt>pH đo được</dt><dd /><dt>Số lô</dt><dd /></dl>
+    </article>
+  )
+}
+
+/** Phiếu làm của một đơn đặt làm: lượng cân cho cả đơn, theo công thức chốt lúc khách đặt */
+export function MadeSlip({ order: o, lines, ...head }: Omit<HeadProps, 'order'> & { order: SlipOrder & Pick<KitOrder, 'kind' | 'quantity'>; lines: MadeLine[] }) {
+  return (
+    <article className="sheet slip">
+      <SlipHead order={o} {...head} size={<strong>{orderSize(o)}</strong>} />
+      <WeighTable title={`Cân cho cả đơn, tổng ${fmtG(Number(o.batch_size_gram) * o.quantity)}`} lines={lines} grams={Number(o.batch_size_gram) * o.quantity} />
       <dl className="sheet-fields slip-sign"><dt>Người làm</dt><dd /><dt>Ngày làm</dt><dd /><dt>pH đo được</dt><dd /><dt>Số lô</dt><dd /></dl>
     </article>
   )

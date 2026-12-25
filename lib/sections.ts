@@ -64,6 +64,7 @@ export const SECTIONS = [
       { href: '/sharing', label: 'Chia lẻ', icon: 'share', needs: 'sharing' },
       { href: '/sharing/wanted', label: 'Tin cần', icon: 'search', needs: 'sharing' },
       { href: '/group-buys', label: 'Mua chung', icon: 'groups', needs: 'group_buys' },
+      { href: '/dat-lam-chung', label: 'Đặt làm chung', icon: 'blender', hint: 'Gom đơn 24 giờ, chia giá theo khối lượng', needs: 'made' },
       { href: '/shopping', label: 'Giỏ đi chợ', icon: 'shopping_cart', hint: 'Danh sách mua cho nhiều công thức' },
       { href: '/cua-toi/don-hang', label: 'Đơn đã mua', icon: 'local_shipping', hint: 'Bộ kit và đơn đặt làm, theo dõi giao hàng', member: true, needs: 'orders' },
     ],

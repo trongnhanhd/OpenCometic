@@ -22,7 +22,8 @@ export function ShopOrderActions({ order: o, back }: { order: KitOrder; back: st
   )
   return (
     <>
-      {group === 'cho-tra' && holdExpired(o) && <p className="notice small m-0">Đơn đã quá hạn giữ hàng nên có thể hết món. Chưa chuyển khoản thì bạn hãy huỷ và đặt lại; đã chuyển thì mở hộp thanh toán để gửi biên lai.</p>}
+      {group === 'cho-tra' && holdExpired(o) && <p className="notice small m-0">{o.kind === 'made' ? 'Đơn đã quá hạn trả tiền và sắp tự huỷ. Chưa chuyển khoản thì đừng chuyển nữa; đã chuyển thì mở hộp thanh toán để gửi biên lai.' : 'Đơn đã quá hạn giữ hàng nên có thể hết món. Chưa chuyển khoản thì bạn hãy huỷ và đặt lại; đã chuyển thì mở hộp thanh toán để gửi biên lai.'}</p>}
+      {group === 'cho-tra' && o.group && o.hold_until && !holdExpired(o) && <p className="small m-0">{o.group.people > 1 ? `Đợt đặt chung đã khoá với ${o.group.people} người.` : 'Đợt đã khoá mà chưa có ai đặt cùng, nên giá như đặt riêng. Bạn huỷ được nếu không muốn nữa.'} Trả trước {fmtTime(o.hold_until)}, quá hạn thì đơn tự huỷ.</p>}
       <div className="row-actions">
         {group === 'cho-tra' && (
           <PayButton small code={o.payment_code} amount={o.total_vnd} holdUntil={holdExpired(o) ? null : o.hold_until} title={`Thanh toán đơn ${showCode(o.payment_code)}`}
@@ -45,7 +46,7 @@ export function ShopOrderActions({ order: o, back }: { order: KitOrder; back: st
 export default function ShopOrderCard({ order: o, back }: { order: KitOrder; back: string }) {
   return (
     <OrderFrame id={`don-${o.id}`} code={showCode(o.payment_code)} sub={<>{fmtTime(o.created_at)} · <Link href={`/cua-toi/don-hang/${o.id}`}>Chi tiết đơn</Link></>}
-      title={o.recipe ? <Link href={`/recipes/${o.recipe.slug}`}>{o.recipe_title}</Link> : o.recipe_title} size={o.kind === 'made' ? `Đặt làm ${orderSize(o)}${o.maker_name ? `, ${o.maker_name} làm` : ''}` : orderSize(o)} total={formatVnd(o.total_vnd)}
+      title={o.recipe ? <Link href={`/recipes/${o.recipe.slug}`}>{o.recipe_title}</Link> : o.recipe_title} size={o.kind === 'made' ? `${o.group && o.group.people > 1 ? 'Đặt chung' : 'Đặt làm'} ${orderSize(o)}${o.maker_name ? `, ${o.maker_name} làm` : ''}` : orderSize(o)} total={formatVnd(o.total_vnd)}
       totalNote={o.payment_method === 'COD' && shopGroup(o) !== 'xong' ? 'trả khi nhận' : undefined} group={shopGroup(o)} status={orderStatus(o)} carrier={o.carrier} tracking={o.tracking_code}>
       <ShopOrderActions order={o} back={`${back}#don-${o.id}`} />
     </OrderFrame>

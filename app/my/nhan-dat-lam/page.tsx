@@ -4,12 +4,14 @@ import { redirect } from 'next/navigation'
 import { ConfirmForm } from '@/components/admin/ConfirmDialog'
 import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
+import GroupClock from '@/components/made/GroupClock'
+import GroupNote from '@/components/made/GroupNote'
 import MadeFormula from '@/components/made/MadeFormula'
 import OrderFrame from '@/components/orders/OrderFrame'
 import TrackingFields from '@/components/orders/TrackingFields'
-import { KIT_ORDER_SELECT, orderSize, orderStatus, type KitOrder } from '@/lib/kit-orders'
+import { KIT_ORDER_SELECT, fmtG, orderSize, orderStatus, type KitOrder } from '@/lib/kit-orders'
 import { formatVnd } from '@/lib/labels'
-import { MAKER_KIND, MAKER_STATUS, type MadeLine, type MadeMaker, type MadePayout } from '@/lib/made'
+import { MAKER_KIND, MAKER_STATUS, type MadeGroup, type MadeLine, type MadeMaker, type MadePayout } from '@/lib/made'
 import { shopGroup } from '@/lib/my-orders'
 import { showCode } from '@/lib/payment'
 import { loadProvinces } from '@/lib/sharing'
@@ -51,6 +53,7 @@ function Card({ order: o, province, days }: { order: Order; province: string | n
         <dt>Giao tới</dt><dd>{o.recipient ? <>{o.recipient}, <a href={`tel:${o.phone}`}>{o.phone}</a><br />{o.address}, {province}</> : 'Khách đã xoá tài khoản'}</dd>
         {o.note && <><dt>Ghi chú</dt><dd>{o.note}</dd></>}
       </dl>
+      <GroupNote group={o.group} waiting={o.status === 'PAID'} slip={`/my/nhan-dat-lam/phieu?dot=${o.group?.id}`} />
       <MadeFormula order={o} lines={o.lines} open={o.status === 'PAID'} />
       <div className="kit-acts">
         <form action={o.status === 'PAID' ? shipMade : trackMade} className="promo-form m-0">
@@ -109,8 +112,10 @@ export default async function MakerPage() {
       </>
     )
 
-  const { data, error } = await supabase.from('kit_orders').select(`${KIT_ORDER_SELECT}, paid_at, lines:made_order_lines(position, name_vi, inci_name, percentage), payout:made_payouts(amount_vnd, paid_at)`)
-    .eq('maker_id', me.id).not('paid_at', 'is', null).neq('status', 'CANCELLED').order('paid_at', { ascending: false }).limit(200)
+  const [{ data, error }, { data: groupData }] = await Promise.all([supabase.from('kit_orders').select(`${KIT_ORDER_SELECT}, paid_at, lines:made_order_lines(position, name_vi, inci_name, percentage), payout:made_payouts(amount_vnd, paid_at)`)
+    .eq('maker_id', me.id).not('paid_at', 'is', null).neq('status', 'CANCELLED').order('paid_at', { ascending: false }).limit(200),
+    supabase.rpc('made_group_cards', { p_maker: me.id })])
+  const gathering = (groupData ?? []) as MadeGroup[]
   const orders = (data ?? []) as unknown as Order[]
   // Đơn cần làm: khách trả tiền trước thì làm trước
   const todo = orders.filter((o) => o.status === 'PAID').reverse()
@@ -138,6 +143,12 @@ export default async function MakerPage() {
       {error ? <p className="error mt-l">Chưa đọc được đơn. Tải lại trang để thử lại.</p> : (
         <>
           {(live || todo.length > 0) && <section className="mt-l"><h2>Cần làm{todo.length > 0 && ` (${todo.length})`}</h2>{todo.length ? <ul className="forum-list">{todo.map(card)}</ul> : <p className="muted">Chưa có đơn nào. Khách trả tiền xong thì đơn hiện ở đây và bạn được báo.</p>}</section>}
+          {gathering.length > 0 && (
+            <section className="mt-l"><h2>Đang gom đơn đặt chung ({gathering.length})</h2>
+              <p className="small">Khoá đơn và khách trả tiền xong thì đơn hiện ở mục Cần làm. Bạn chuẩn bị nguyên liệu trước được.</p>
+              <ul className="forum-list">{gathering.map((g) => <li key={g.id} className="card order-card group-card"><div className="order-top"><div><strong><Link href={`/recipes/${g.recipe.slug}`}>{g.recipe.title}</Link></strong><div className="small muted">{g.people} người, {fmtG(g.total_gram)}</div></div><GroupClock until={g.closes_at} /></div></li>)}</ul>
+            </section>
+          )}
           {sent.length > 0 && <section className="mt-l"><h2>Đang giao ({sent.length})</h2><ul className="forum-list">{sent.map(card)}</ul></section>}
           {done.length > 0 && (
             <section className="mt-l"><h2>Đã xong ({done.length})</h2>

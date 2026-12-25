@@ -4,10 +4,12 @@ import { redirect } from 'next/navigation'
 import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
 import KitOrderCard, { type OrderKit } from '@/components/KitOrderCard'
+import GroupCard from '@/components/made/GroupCard'
 import ShopOrderCard from '@/components/orders/ShopOrderCard'
 import { KIT_ORDER_SELECT, type KitOrder } from '@/lib/kit-orders'
 import { KIT_REQUEST_SELECT, KIT_STATUS, fmtBatch, type KitRequest } from '@/lib/kits'
 import { formatVnd } from '@/lib/labels'
+import type { MadeGroup } from '@/lib/made'
 import { loadMarketOpen } from '@/lib/market-open'
 import { BUYER_GROUPS, ORDER_GROUP, SELLER_GROUPS, memberGroup, orderGroupOf, sellerLabel, shopGroup, type OrderGroup } from '@/lib/my-orders'
 import { loadProvinces } from '@/lib/sharing'
@@ -36,7 +38,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
   if (!user) redirect(`/login?next=${encodeURIComponent(href(picked))}`)
 
   const base = supabase.from('kit_requests').select(`${KIT_REQUEST_SELECT}, ${KIT}`).order('created_at', { ascending: false }).limit(LIMIT)
-  const [member, shop, provinces, { data: fbData }, { data: statRow }, { data: kitData }] = await Promise.all([
+  const [member, shop, provinces, { data: fbData }, { data: statRow }, { data: kitData }, { data: groupData }] = await Promise.all([
     selling ? base.eq('kit.seller_id', user.id) : base.eq('user_id', user.id),
     // Bộ kit OpenCosmetic tự đóng: ở đây chỉ có phía người mua, quản trị viên xử lý ở /admin/don-hang
     selling ? Promise.resolve({ data: [], error: null }) : supabase.from('kit_orders').select(KIT_ORDER_SELECT).eq('user_id', user.id).order('created_at', { ascending: false }).limit(LIMIT),
@@ -46,7 +48,9 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
     selling
       ? supabase.from('recipe_kits').select('id, title, status, price_vnd, batch_g, recipe:recipes(slug, title_vi)').eq('seller_id', user.id).order('created_at', { ascending: false }).limit(LIMIT)
       : Promise.resolve({ data: [] }),
+    selling ? Promise.resolve({ data: [] }) : supabase.rpc('made_group_cards', { p_mine: true }),
   ])
+  const gathering = (groupData ?? []) as MadeGroup[]
   const rows: Row[] = [
     ...((shop.data ?? []) as unknown as KitOrder[]).map((o) => ({ at: o.created_at, group: shopGroup(o), shop: o })),
     ...((member.data ?? []) as unknown as MemberOrder[]).flatMap((o) => (o.kit ? [{ at: o.created_at, group: memberGroup(o.status), member: { ...o, kit: o.kit } }] : [])),
@@ -92,6 +96,13 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
             </dl>
           )}
           {selling && isAdmin && <p className="small">Đơn bộ kit do OpenCosmetic đóng nằm ở <Link href="/admin/don-hang">trang quản trị đơn hàng</Link>.</p>}
+          {gathering.length > 0 && (
+            <section className="mb-l" aria-labelledby="dang-gom">
+              <h2 id="dang-gom">Đang gom đơn đặt chung</h2>
+              <p className="small">Chưa phải trả tiền. Khoá đơn xong, đơn kèm giá cuối và mã VietQR hiện ở danh sách bên dưới.</p>
+              <div className="group-list">{gathering.map((g) => <GroupCard key={g.id} group={g} />)}</div>
+            </section>
+          )}
           <nav className="chips order-filter" aria-label="Lọc theo trạng thái">
             <Link className={`chip big${picked ? '' : ' active'}`} aria-current={picked ? undefined : 'page'} href={href()}>Tất cả</Link>
             {groups.map((g) => <Link key={g} className={`chip big${picked === g ? ' active' : ''}`} aria-current={picked === g ? 'page' : undefined} href={href(g)}>{selling ? sellerLabel(g) : ORDER_GROUP[g]}{count(g) > 0 && ` (${count(g)})`}</Link>)}

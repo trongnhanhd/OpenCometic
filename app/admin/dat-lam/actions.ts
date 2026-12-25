@@ -41,7 +41,8 @@ export async function saveMadePrices(form: FormData) {
 export async function saveMadeSettings(form: FormData) {
   const db = await admin()
   const { data, error } = await db.from('made_settings').update({
-    lead_days: Number(str(form, 'lead_days')), max_gram: Number(str(form, 'max_gram')), allow_cod: form.get('allow_cod') === 'on', self: form.get('self') === 'on', producer: str(form, 'producer') || null,
+    lead_days: Number(str(form, 'lead_days')), max_gram: Number(str(form, 'max_gram')), allow_cod: form.get('allow_cod') === 'on', self: form.get('self') === 'on', groups: form.get('groups') === 'on',
+    group_hours: Number(str(form, 'group_hours')), group_pay_hours: Number(str(form, 'group_pay_hours')), producer: str(form, 'producer') || null,
   }).eq('id', true).select('id')
   return done(error || !data?.length ? 'err' : 'ok', error?.message ?? 'Đã lưu cài đặt.', '?muc=cai-dat')
 }

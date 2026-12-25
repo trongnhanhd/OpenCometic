@@ -34,9 +34,9 @@ export default function ShipFields({ info, pays, pay, onPay, saved }: { info: Ch
         <label className="field"><span>Địa chỉ nhận hàng</span><input name="address" required minLength={5} maxLength={300} autoComplete="street-address" placeholder="Số nhà, đường, phường hoặc xã" defaultValue={last.address} /></label>
       </div>
       <details className="small"><summary>Thêm ghi chú</summary><label className="field"><span className="sr-only">Ghi chú</span><input name="note" maxLength={500} placeholder="Giờ nhận hàng" /></label></details>
-      <div className="kit-pays" role="radiogroup" aria-label="Thanh toán">
+      {pays.length > 0 && <div className="kit-pays" role="radiogroup" aria-label="Thanh toán">
         {pays.map((p) => <label key={p}><input type="radio" name="payment" value={p} checked={p === pay} onChange={() => onPay(p)} /><span>{PAY_LABEL[p]}{p === 'VIETQR' && saved > 0 && <span className="small kit-save">Giảm {formatVnd(saved)} phí gửi</span>}</span></label>)}
-      </div>
+      </div>}
     </>
   )
 }

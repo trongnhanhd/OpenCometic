@@ -55,6 +55,7 @@ export const SITE_MAP: Record<StopKey, Sub[]> = {
     { title: 'Đi chợ nguyên liệu', href: (r) => `${r}/mua`, at: page('mua'), ids: ['bo-kit'] },
     { title: 'Mua bộ kit', href: (r) => `${r}/bo-kit`, needs: 'kit_shop', at: page('bo-kit') },
     { title: 'Đặt làm sẵn', href: (r) => `${r}/dat-lam`, needs: 'made', at: page('dat-lam') },
+    { title: 'Đặt làm chung', href: '/dat-lam-chung', needs: 'made', at: /^\/dat-lam-chung$/ },
     { title: 'Nơi mua', href: '/suppliers', needs: 'suppliers', at: /^\/(admin\/)?suppliers(\/|$)/ },
     { title: 'Bảng giá', href: '/my/prices', at: /^\/my\/prices$/ },
     { title: 'Tủ nguyên liệu', href: '/my/pantry', at: /^\/my\/pantry$/ },

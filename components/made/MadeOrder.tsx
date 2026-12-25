@@ -5,13 +5,15 @@ import { DIFFICULTY, label } from '@/lib/labels'
 import type { MadeSource } from '@/lib/made'
 import { loadMadeQuote } from '@/lib/made-load'
 import { getViewer } from '@/lib/supabase/server'
-import MadeForm from './MadeForm'
+import MadeWays from './MadeWays'
 
 /** Phần thân trang Đặt làm, dùng chung cho công thức đã đăng, mẫu công thức và công thức đang thử. Người xem đã đăng nhập. */
-export default async function MadeOrder({ source, grams, back, reviewed = false }: { source: MadeSource; grams?: number; /** nơi tự làm khi chưa đặt được */ back: { href: string; text: string }; /** công thức đã qua kiểm duyệt */ reviewed?: boolean }) {
-  const { supabase, isAdmin } = await getViewer()
-  const [{ quote: q, error }, info] = await Promise.all([loadMadeQuote(supabase, source), loadCheckout()])
-  const problem = error ?? q?.blocker ?? (q && !q.open && !isAdmin ? 'OpenCosmetic chưa nhận đơn đặt làm' : !info.ok ? info.error : null)
+export default async function MadeOrder({ source, grams, group, back, reviewed = false }: { source: MadeSource; grams?: number; /** mở sẵn cách đặt chung: "1", hoặc mã nơi làm */ group?: string; /** nơi tự làm khi chưa đặt được */ back: { href: string; text: string }; /** công thức đã qua kiểm duyệt */ reviewed?: boolean }) {
+  const { supabase, user, isAdmin } = await getViewer()
+  const [{ quote, error }, info] = await Promise.all([loadMadeQuote(supabase, source), loadCheckout()])
+  // Không tự đặt ở hồ sơ nhận làm của chính mình
+  const q = quote && { ...quote, makers: quote.makers.filter((m) => !m.user_id || m.user_id !== user?.id), groups: quote.groups.filter((g) => !g.maker?.user_id || g.maker.user_id !== user?.id) }
+  const problem = error ?? q?.blocker ?? (q && !q.open && !isAdmin ? 'OpenCosmetic chưa nhận đơn đặt làm' : q && !q.self && q.makers.length === 0 ? 'Chưa có nơi nào khác nhận làm' : !info.ok ? info.error : null)
   return (
     <>
       <header className="page-head">
@@ -24,7 +26,7 @@ export default async function MadeOrder({ source, grams, back, reviewed = false 
         <>
           {!q.open && <p className="notice small">Đang tắt nhận đơn: khách chưa thấy trang này, bạn đặt thử được vì là quản trị viên. <Link href="/admin/dat-lam">Mở nhận đơn</Link></p>}
           <div className="made-layout">
-            <div className="card kit-inline"><MadeForm source={source} quote={q} info={info.data} grams={grams} admin={isAdmin} /></div>
+            <div className="card kit-inline"><MadeWays source={source} quote={q} info={info.data} grams={grams} admin={isAdmin} group={group} /></div>
             <aside className="card side-panel small">
               <h2 className="aside-title"><Icon name="health_and_safety" /> Trước khi đặt</h2>
               <ul className="tight-list m-0">

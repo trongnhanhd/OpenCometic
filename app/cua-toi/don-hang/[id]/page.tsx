@@ -6,7 +6,7 @@ import Flash from '@/components/Flash'
 import { ShopOrderActions } from '@/components/orders/ShopOrderCard'
 import ShopKitItems from '@/components/ShopKitItems'
 import { fmtTime } from '@/lib/forum'
-import { KIT_ORDER_SELECT, PAY_LABEL, orderSize, orderStatus, orderSteps, type KitOrder } from '@/lib/kit-orders'
+import { KIT_ORDER_SELECT, PAY_LABEL, fmtG, orderSize, orderStatus, orderSteps, type KitOrder } from '@/lib/kit-orders'
 import { formatVnd } from '@/lib/labels'
 import { shopGroup } from '@/lib/my-orders'
 import { showCode } from '@/lib/payment'
@@ -49,6 +49,7 @@ export default async function KitOrderPage({ params }: { params: Promise<{ id: s
             <h2 className="aside-title">Giao hàng</h2>
             <dl className="kv small">
               {o.maker_name && <><dt>Nơi làm</dt><dd>{o.maker_name}</dd></>}
+              {o.group && <><dt>Đặt chung</dt><dd>{o.group.people} người, {fmtG(o.group.total_gram)}</dd></>}
               {o.recipient && <><dt>Giao tới</dt><dd>{o.recipient}, {o.phone}<br />{o.address}, {provinces.find((p) => p.code === o.province)?.name_vi ?? o.province}</dd></>}
               {o.note && <><dt>Ghi chú</dt><dd>{o.note}</dd></>}
               <dt>Thanh toán</dt><dd>{PAY_LABEL[o.payment_method]}</dd>

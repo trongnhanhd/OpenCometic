@@ -13,11 +13,12 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Đặt làm công thức', robots: { index: false } }
 
 /** Nhờ OpenCosmetic làm sẵn. Công thức Pro cũng đặt được khi chưa có gói vì trang không hiện tỷ lệ. */
-export default async function RecipeMadePage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ g?: string }> }) {
+export default async function RecipeMadePage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ g?: string; chung?: string }> }) {
   const { slug } = await params
-  const g = grams((await searchParams).g, 50)
+  const sp = await searchParams
+  const g = grams(sp.g, 50)
   const { supabase, user } = await getViewer()
-  if (!user) redirect(loginHref(`/recipes/${slug}/dat-lam?g=${g}`))
+  if (!user) redirect(loginHref(`/recipes/${slug}/dat-lam?g=${g}${sp.chung ? `&chung=${encodeURIComponent(sp.chung)}` : ''}`))
   const r = await loadRecipe(supabase, slug)
   if (!r) notFound()
   return (
@@ -27,7 +28,7 @@ export default async function RecipeMadePage({ params, searchParams }: { params:
       </nav>
       <RecipeJourney slug={r.slug} />
       <BuyTabs recipe={r} grams={g} here="dat-lam" />
-      <MadeOrder source={{ recipeId: r.id }} grams={g} reviewed={r.status === 'published'} back={{ href: `/recipes/${r.slug}/mua?g=${g}`, text: 'Tự đi chợ và làm' }} />
+      <MadeOrder source={{ recipeId: r.id }} grams={g} group={sp.chung} reviewed={r.status === 'published'} back={{ href: `/recipes/${r.slug}/mua?g=${g}`, text: 'Tự đi chợ và làm' }} />
     </article>
   )
 }
