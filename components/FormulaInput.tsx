@@ -1,7 +1,7 @@
 'use client'
 
-import Link from 'next/link'
 import { useId, useRef, useState } from 'react'
+import LabelScan from '@/components/analyze/LabelScan'
 import Icon from '@/components/Icon'
 import { cleanLabel } from '@/lib/clean-label'
 import { splitLabel } from '@/lib/decode'
@@ -12,16 +12,18 @@ const count = (s: string) => {
   return t ? t.split('\n').reduce((n, x) => n + splitLabel(x).length, 0) : 0
 }
 
-/** Ô nhập bảng thành phần: dán, dùng thử nhãn mẫu, làm sạch văn bản, tải tệp .csv / .txt (đọc ngay trên trình duyệt, không gửi tệp lên máy chủ). */
-export default function FormulaInput({ name = 'f', defaultValue, maxLength, label, placeholder, sampleHref, rows = 7 }: {
+/** Ô nhập bảng thành phần: dán, làm sạch văn bản, tải tệp .csv / .txt, quét từ ảnh (đều đọc ngay trên trình duyệt, không gửi tệp lên máy chủ). */
+export default function FormulaInput({ name = 'f', defaultValue, maxLength, label, placeholder, rows = 7, scan = false, onText }: {
   name?: string
   defaultValue: string
   maxLength: number
   label: string
   placeholder?: string
-  /** Trang kết quả của nhãn mẫu; bỏ trống thì không hiện nút */
-  sampleHref?: string
   rows?: number
+  /** hiện nút quét từ ảnh nhãn */
+  scan?: boolean
+  /** báo cho khung ngoài mỗi khi nội dung đổi */
+  onText?: (text: string) => void
 }) {
   const id = useId()
   const [text, setText] = useState(defaultValue)
@@ -29,10 +31,16 @@ export default function FormulaInput({ name = 'f', defaultValue, maxLength, labe
   const [error, setError] = useState<string | null>(null)
   const [note, setNote] = useState('')
   const fileRef = useRef<HTMLInputElement>(null)
+  const [scanning, setScanning] = useState(false)
   const n = count(text)
 
-  function edit(next: string) {
+  function put(next: string) {
     setText(next)
+    onText?.(next)
+  }
+
+  function edit(next: string) {
+    put(next)
     setBefore(null)
     setNote('')
   }
@@ -48,7 +56,7 @@ export default function FormulaInput({ name = 'f', defaultValue, maxLength, labe
       return
     }
     setBefore(text)
-    setText(next)
+    put(next)
     setNote('Đã bỏ phần chữ thừa. Hãy so lại với nhãn.')
   }
 
@@ -81,14 +89,21 @@ export default function FormulaInput({ name = 'f', defaultValue, maxLength, labe
         required
       />
       <div className="formula-tools small">
-        {sampleHref && <Link className="btn secondary pill small-btn" href={sampleHref} prefetch={false}><Icon name="auto_awesome" /> Dùng thử mẫu nhãn sản phẩm</Link>}
         <button type="button" className="btn secondary pill small-btn" onClick={clean} disabled={!text.trim()}><Icon name="brush" /> Làm sạch văn bản</button>
         <label className="btn secondary pill small-btn formula-upload">
           <Icon name="assignment" /> Tải tệp .csv / .txt
           <input ref={fileRef} type="file" accept=".csv,.txt,.tsv,text/csv,text/plain" onChange={onFile} hidden />
         </label>
+        {scan && <button type="button" className="btn secondary pill small-btn" aria-expanded={scanning} onClick={() => setScanning(true)}><Icon name="photo_camera" /> Quét từ ảnh nhãn</button>}
         {n > 0 && <span className="muted">{n} thành phần</span>}
       </div>
+      {scan && (
+        <LabelScan open={scanning} onClose={() => setScanning(false)} onRead={(r) => {
+          const had = text.trim()
+          edit(r.text.slice(0, maxLength))
+          if (had) { setBefore(text); setNote('Đã thay nội dung cũ bằng thành phần đọc từ ảnh.') }
+        }} />
+      )}
       <p className="small muted m-0" role="status">
         {note}{' '}
         {before !== null && <button type="button" className="link-btn" onClick={() => { edit(before) }}>Hoàn tác</button>}

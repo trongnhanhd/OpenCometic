@@ -1,10 +1,8 @@
 import Link from 'next/link'
 import { Pager } from '@/components/NavIcon'
-import Term from '@/components/Term'
 import { redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import Icon from '@/components/Icon'
-import FormulaInput from '@/components/FormulaInput'
 import AnalysisView from '@/components/legal/AnalysisView'
 import { getViewer } from '@/lib/supabase/server'
 import { LEGAL_DISCLAIMER, REGION_CODES, regionName, type LegalRegion } from '@/lib/legal'
@@ -15,11 +13,13 @@ import type { BuyMap } from '@/lib/buy-links'
 import SuggestedProcess from '@/components/SuggestedProcess'
 import IngredientTable from '@/components/analyze/IngredientTable'
 import LabelCharts from '@/components/analyze/LabelCharts'
+import LabelFields from '@/components/analyze/LabelFields'
 import Overview from '@/components/analyze/Overview'
+import RecentLabels, { type RecentLabel } from '@/components/analyze/RecentLabels'
 import ShareCard, { type CardData } from '@/components/analyze/ShareCard'
 import SimilarRecipes from '@/components/analyze/SimilarRecipes'
 import { cleanLabel } from '@/lib/clean-label'
-import { SAMPLE_HREF, SAMPLE_LABEL } from '@/lib/label-sample'
+import { SAMPLES, findSample } from '@/lib/label-sample'
 import { buildView, type LabelView } from '@/lib/label-view'
 import { SKIN_TYPE, label } from '@/lib/labels'
 import { loadLabData } from '@/lib/lab-load'
@@ -39,7 +39,6 @@ const shownError = (m: string) => m.replaceAll('giải mã', 'phân tích')
 
 const MAX_TEXT = 6000
 const FREE_LIMIT = 5
-const PLACEHOLDER = 'Aqua, Glycerin, Niacinamide, Butylene Glycol, 1,2-Hexanediol, Panthenol, Sodium Hyaluronate, Xanthan Gum, Phenoxyethanol, Ethylhexylglycerin'
 const CLAIM_CLS = { error: 'fail', warn: 'warn', ok: 'pass' } as const
 const CLAIM_LABEL = { error: 'Không được dùng', warn: 'Cần xem lại', ok: 'Có cơ sở' } as const
 
@@ -53,10 +52,12 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
   const { supabase, user, isPremium } = await getViewer()
 
   // Nhãn mẫu: ai cũng xem được báo cáo, không tính lượt
-  const isSample = sp.mau === '1' || (!!sp.f && cleanLabel(sp.f.slice(0, MAX_TEXT)) === SAMPLE_LABEL)
-  let text = isSample ? SAMPLE_LABEL : (sp.f ?? '').slice(0, MAX_TEXT)
-  let claim = (sp.c ?? '').slice(0, MAX_CLAIM)
-  let productType: 'leave_on' | 'rinse_off' = sp.pt === 'rinse_off' ? 'rinse_off' : 'leave_on'
+  const linked = SAMPLES.find((s) => s.key === sp.mau) ?? null
+  const sample = linked ?? (sp.f ? findSample(sp.f.slice(0, MAX_TEXT)) : null)
+  const isSample = sample !== null
+  let text = sample?.text ?? (sp.f ?? '').slice(0, MAX_TEXT)
+  let claim = (sp.c ?? linked?.claim ?? '').slice(0, MAX_CLAIM)
+  let productType: 'leave_on' | 'rinse_off' = (sp.pt ?? linked?.productType) === 'rinse_off' ? 'rinse_off' : 'leave_on'
   const kv = REGION_CODES.includes(sp.kv ?? '') ? sp.kv! : 'VN'
   const phRaw = (sp.ph ?? '').replace(',', '.').trim()
   const ph = phRaw && Number.isFinite(Number(phRaw)) && Number(phRaw) >= 0 && Number(phRaw) <= 14 ? Number(phRaw) : null
@@ -115,12 +116,12 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
   const [{ data: regionRows }, quotaRes, recentRes, rulesRes] = await Promise.all([
     supabase.from('legal_regions').select('*').order('position'),
     user ? supabase.rpc('my_label_quota') : Promise.resolve({ data: null }),
-    user ? supabase.from('label_analyses').select('id, label_text, created_at').order('created_at', { ascending: false }).limit(8) : Promise.resolve({ data: null }),
+    user ? supabase.from('label_analyses').select('id, label_text, product_type, created_at').order('created_at', { ascending: false }).limit(12) : Promise.resolve({ data: null }),
     supabase.from('claim_rules').select(CLAIM_RULE_SELECT).eq('active', true).order('position'),
   ])
   const regions = (regionRows ?? []) as LegalRegion[]
   const quota = quotaRes.data as { used: number; limit: number | null } | null
-  const recent = (recentRes.data ?? []) as { id: number; label_text: string; created_at: string }[]
+  const recent = (recentRes.data ?? []) as RecentLabel[]
   const rules = ((rulesRes.data ?? []) as ClaimRule[]).map((r) => ({ ...r, min_pct: r.min_pct === null ? null : Number(r.min_pct) }))
 
   const canShow = isSample || (!!user && !!text.trim() && !error && (savedId !== null || fromRecipe !== null))
@@ -203,25 +204,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
             Đã điền từ công thức <Link href={`/recipes/${fromRecipe.slug}`}>{fromRecipe.title_vi}</Link> (có tỷ lệ thật, không cần ước lượng).
           </p>
         )}
-        <FormulaInput
-          key={text}
-          defaultValue={text}
-          maxLength={MAX_TEXT}
-          label="Bảng thành phần (dán nguyên dòng trên nhãn, hoặc mỗi dòng: tên INCI ; %)"
-          placeholder={PLACEHOLDER}
-          sampleHref={isSample ? undefined : SAMPLE_HREF}
-        />
-        <p className="small muted m-0"><Term k="inci">INCI là gì?</Term></p>
-        <label className="field"><span>Lời quảng cáo trên bao bì (không bắt buộc)</span>
-          <textarea name="c" rows={2} maxLength={MAX_CLAIM} defaultValue={claim} placeholder="ví dụ: Dưỡng ẩm, làm sáng da, chiết xuất rau má, không chất bảo quản" />
-        </label>
-        <div className="form-row even">
-          <label className="field"><span>Loại sản phẩm</span>
-            <select name="pt" defaultValue={productType}>
-              <option value="leave_on">Lưu trên da (kem, serum, toner…)</option>
-              <option value="rinse_off">Rửa trôi (sữa rửa mặt, dầu gội…)</option>
-            </select>
-          </label>
+        <LabelFields key={`${savedId ?? ''}${text}`} initial={{ text, claim, productType }} maxLength={MAX_TEXT}>
           {isPremium && (
             <>
               <label className="field"><span>Khu vực đối chiếu</span>
@@ -234,13 +217,14 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
               </label>
             </>
           )}
-        </div>
+        </LabelFields>
         <div className="form-foot">
           <button className="btn pill" type="submit"><Icon name="search" /> Phân tích</button>
           <span className="muted small">
             {isPremium ? 'Mở lại nhãn đã phân tích không tính lượt.' : `Gói Miễn phí ${FREE_LIMIT} nhãn mỗi tháng; mở lại hoặc phân tích lại đúng nhãn cũ không tính lượt.`}
           </span>
         </div>
+        <RecentLabels rows={recent} now={savedId} />
       </form>
 
       {error && (
@@ -259,7 +243,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
 
       {view && (
         <section id="ket-qua" className="analyze-result">
-          {isSample && <p className="notice small"><Icon name="lightbulb" /> <span>Đây là báo cáo của một nhãn mẫu, không tính lượt. Dán nhãn của bạn vào ô ở trên để xem kết quả thật.</span></p>}
+          {isSample && <p className="notice small"><Icon name="lightbulb" /> <span>Đây là báo cáo của nhãn mẫu {sample.name}, không tính lượt. Dán nhãn của bạn vào ô ở trên để xem kết quả thật.</span></p>}
           <nav className="chips tier-nav" aria-label="Các phần của báo cáo">
             <a className="chip" href="#tong-quan">1. Tổng quan</a>
             <a className="chip" href="#uoc-luong">2. Từng thành phần</a>
@@ -349,20 +333,6 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
             full={isPremium}
             heading="An toàn và pháp lý"
           />
-        </section>
-      )}
-
-      {recent.length > 0 && (
-        <section className="decode-recent">
-          <h2 className="analyze-h3">Nhãn đã phân tích</h2>
-          <ul className="plain-list small">
-            {recent.map((r) => (
-              <li key={r.id}>
-                <Link href={`/giai-ma-nhan?id=${r.id}#ket-qua`}>{r.label_text.replace(/\s+/g, ' ').slice(0, 90)}{r.label_text.length > 90 ? '…' : ''}</Link>{' '}
-                <span className="muted">· {new Date(r.created_at).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}</span>
-              </li>
-            ))}
-          </ul>
         </section>
       )}
 
