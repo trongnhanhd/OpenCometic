@@ -1,9 +1,9 @@
 // Kiểm tra quy cách gói lẻ, bộ mua kèm và hộp nâng cấp Pro. Chạy: node scripts/check-kit-pro.mts
 import assert from 'node:assert/strict'
-import { PLAN_LIMITS } from '../lib/features.ts'
 import { KIT_ADDONS, KIT_DEFAULT_G, KIT_SIZES, batchesText, kitAddons, kitTotals, retailPack, shownPack, type KitItem, type KitQuote } from '../lib/kit-orders.ts'
 import { formatVnd } from '../lib/labels.ts'
-import { PRO_ASK, proAsk, proRows, yearSaving, type ProAsk } from '../lib/pro-upgrade.ts'
+import { PLAN_ROWS, planDeal } from '../lib/plans.ts'
+import { PRO_ASK, proAsk, proRows, type ProAsk } from '../lib/pro-upgrade.ts'
 
 assert.equal(formatVnd(145000), '145.000 đ')
 assert.deepEqual([KIT_SIZES, KIT_DEFAULT_G], [[50, 100, 200], 100])
@@ -25,16 +25,22 @@ assert.deepEqual(kitAddons(kit([tool('eq_jars', 15000), tool('eq_ph_meter', 1000
 assert.equal(new Set(KIT_ADDONS.flatMap((a) => a.ids)).size, 5, 'một món chỉ thuộc một bộ')
 assert.deepEqual(kitTotals(full, kitAddons(full)[0].items, 'VIETQR'), { goods: 25000, ship: 20000, total: 45000 })
 
-const month = (price: number) => ({ price, months: 1 })
-assert.equal(yearSaving(month(99000), { price: 790000, months: 12 }), 33)
-assert.equal(yearSaving(month(199000), { price: 1990000, months: 12 }), 16)
-assert.equal(yearSaving(month(50000), { price: 600000, months: 12 }), 0)
-assert.equal(yearSaving(undefined, { price: 600000, months: 12 }), 0)
+// Giảm giá gói năm: luôn so với trả từng tháng theo đúng giá đang bán, không ghi mức giảm không có thật
+const of = (price: number, months: number) => ({ list: price, price, months })
+assert.deepEqual(planDeal(of(99000, 1), of(790000, 12)), { was: 1188000, saved: 398000, pct: 33, freeMonths: 0 })
+assert.deepEqual(planDeal(of(199000, 1), of(1990000, 12)), { was: 2388000, saved: 398000, pct: 16, freeMonths: 2 })
+assert.deepEqual(planDeal(of(499000, 1), of(4990000, 12)), { was: 5988000, saved: 998000, pct: 16, freeMonths: 2 })
+assert.equal(planDeal(of(50000, 1), of(600000, 12)), null)
+assert.equal(planDeal(undefined, of(600000, 12)), null)
 assert.deepEqual([proAsk('compare'), proAsk('toString'), proAsk(null)], ['compare', 'pro', 'pro'])
 for (const k of Object.keys(PRO_ASK) as ProAsk[]) {
-  const rows = proRows(k)
+  const rows = proRows(k, true)
   assert.equal(rows.length, 4, k)
+  assert.equal(proRows(k, false).length, 4, k)
+  assert.ok(k === 'recipe' || proRows(k, false).every((r) => !r.needsRecipes), `${k}: chưa có Công thức Pro thì không quảng cáo`)
   assert.equal(rows[0].label, PRO_ASK[k].first, k)
-  assert.ok(rows.every((r) => PLAN_LIMITS.includes(r)))
+  assert.ok(rows.every((r) => PLAN_ROWS.includes(r)))
 }
+// Gói cao hơn không bao giờ thiếu quyền của gói thấp hơn
+for (const r of PLAN_ROWS) assert.ok((r.free === false || r.pro !== false) && (r.pro === false || r.business !== false), r.label)
 console.log('Bộ kit và hộp nâng cấp Pro: đạt.')

@@ -45,7 +45,7 @@ export default async function PrintPage({
       <article>
         <h1>{r.title_vi}</h1>
         <p>Bản in công thức Pro chỉ dành cho thành viên Pro.</p>
-        <StepNav back={<IconLink href={`/recipes/${r.slug}`} icon="arrow_back" label="Quay lại công thức" />}><Link className="btn" href="/nang-cap#goi">Nâng cấp Pro</Link></StepNav>
+        <StepNav back={<IconLink href={`/recipes/${r.slug}`} icon="arrow_back" label="Quay lại công thức" />}><Link className="btn" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link></StepNav>
       </article>
     )
   }
@@ -98,7 +98,7 @@ export default async function PrintPage({
       {!pro && (
         <p className="no-print notice small">
           Bạn đang xem bản in cơ bản: cảnh báo, bảng cân và các bước. Phiếu pha chế đầy đủ (danh sách dụng cụ, sơ đồ thứ tự, cột cân thực tế, ô ghi nhiệt độ và thời gian, nhật ký mẻ và theo dõi mẫu lưu) dành cho{' '}
-          <Link href="/nang-cap#goi">thành viên Pro ✦</Link>.
+          <Link href="/nang-cap#goi" data-pro="print" aria-haspopup="dialog">thành viên Pro ✦</Link>.
         </p>
       )}
 

@@ -25,7 +25,7 @@ export default async function RecipeLegalPage({ params }: { params: Promise<{ sl
             Đối chiếu từng thành phần bị giới hạn (chất bảo quản, chất gây dị ứng hương liệu…) với quy định của Mỹ, EU, ASEAN, Trung Quốc,
             Hàn Quốc và Việt Nam, kèm thủ tục đưa sản phẩm ra thị trường và yêu cầu ghi nhãn của từng nơi.
           </p>
-          {user ? <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link> : <Link className="btn pill" href={`/login?next=/recipes/${r.slug}/legal`}>Đăng nhập</Link>}
+          {user ? <Link className="btn pill" href="/nang-cap#goi" data-pro="legal" aria-haspopup="dialog">Nâng cấp Pro</Link> : <Link className="btn pill" href={`/login?next=/recipes/${r.slug}/legal`}>Đăng nhập</Link>}
         </div>
       </article>
     )

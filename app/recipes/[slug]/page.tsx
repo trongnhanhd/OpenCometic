@@ -507,7 +507,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               <p className={`small m-s ${outOfQuota ? 'quota-out' : 'muted'}`}>
                 {outOfQuota ? `Hôm nay đã dùng hết ${quota.max_per_day} lượt gửi duyệt. Mai gửi tiếp nhé.` : `Hôm nay còn ${quota.max_per_day - quota.used}/${quota.max_per_day} lượt gửi duyệt.`}
                 {r.status === 'pending_review' && ' Rút về rồi gửi lại sẽ tính một lượt mới.'}
-                {!isPremium && outOfQuota && <> Tài khoản <Link href="/nang-cap">Pro</Link> gửi được 3 lần mỗi ngày.</>}
+                {!isPremium && outOfQuota && <> Tài khoản <Link href="/nang-cap" data-pro="pro" aria-haspopup="dialog">Pro</Link> gửi được 3 lần mỗi ngày.</>}
               </p>
             )}
             <div className="row">
@@ -618,7 +618,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             <p className="small mt-s">
               {isPremium
                 ? <Link className="btn secondary pill small-btn" href={`/kits/new?recipe=${r.slug}`}><Icon name="add_circle" /> Đăng bán bộ kit đóng gói sẵn</Link>
-                : <>Bạn làm thành thạo công thức này? <Link href="/nang-cap#goi">Thành viên Pro</Link> đăng bán được bộ kit đóng gói sẵn.</>}
+                : <>Bạn làm thành thạo công thức này? <Link href="/nang-cap#goi" data-pro="kit" aria-haspopup="dialog">Thành viên Pro</Link> đăng bán được bộ kit đóng gói sẵn.</>}
               {market.kits && <>{' '}<Link href="/kits">Xem mọi bộ kit</Link></>}
             </p>
           )}
@@ -820,7 +820,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         </table>
         {!isPremium && (
           <p className="small">
-            <Link href="/nang-cap#goi">Nâng cấp Pro</Link> để xem công thức đạt hay không đạt theo giới hạn thành phần của từng khu vực.
+            <Link href="/nang-cap#goi" data-pro="legal" aria-haspopup="dialog">Nâng cấp Pro</Link> để xem công thức đạt hay không đạt theo giới hạn thành phần của từng khu vực.
           </p>
         )}
         <p className="muted small">

@@ -44,7 +44,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
         <div className="card paywall">
           <strong>Danh sách mua cho công thức Pro dành cho thành viên Pro.</strong>
           <p className="small">Đăng ký để xem tỷ lệ chi tiết, danh sách nguyên liệu cần mua và ước tính chi phí theo cửa hàng.</p>
-          <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link>
+          <Link className="btn pill" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link>
         </div>
       </article>
     )

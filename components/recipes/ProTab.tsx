@@ -71,7 +71,7 @@ export default async function ProTab({ dat, hs, q, loai }: { dat?: boolean; hs?:
         <div className="card paywall" id="dat-thiet-ke">
           <strong><Icon name="lock" /> Đặt thiết kế dành cho thành viên Pro.</strong>
           <p className="small">Nâng cấp để đặt công thức thiết kế riêng theo hồ sơ da, đồng thời xem đủ công thức Pro và pháp lý từng công thức. Yêu cầu đã gửi trước đây vẫn được xử lý.</p>
-          <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link>
+          <Link className="btn pill" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link>
         </div>
       ) : (
         <DesignForm skins={skins} skin={skin} />

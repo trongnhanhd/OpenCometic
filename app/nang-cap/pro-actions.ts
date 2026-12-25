@@ -6,21 +6,22 @@ export type Result<T> = { ok: true; data: T } | { ok: false; error: string }
 export type ProPlan = { id: string; months: number; /** giá phải trả, đã trừ khuyến mãi đang chạy */ price: number; list: number; label: string | null }
 export type ProOrder = { id: string; plan_id: string; price_vnd: number; payment_code: string }
 
-/** Hai gói Pro đang bán (tháng và năm) theo giá quản trị đặt */
-export async function loadProPlans(): Promise<Result<ProPlan[]>> {
+/** Hai gói Pro đang bán (tháng và năm) theo giá quản trị đặt, và đã có Công thức Pro nào chưa */
+export async function loadProPlans(): Promise<Result<{ plans: ProPlan[]; hasRecipes: boolean }>> {
   const { supabase, user } = await getViewer()
-  const [{ data, error }, { data: quotes }] = await Promise.all([
+  const [{ data, error }, { data: quotes }, { count }] = await Promise.all([
     supabase.from('premium_plans').select('id, months, price_vnd, tier').eq('active', true).neq('tier', 'business').order('months'),
     user ? supabase.rpc('quote_premium', { p_code: null }) : Promise.resolve({ data: [] }),
+    supabase.from('recipes').select('id', { count: 'exact', head: true }).eq('visibility', 'premium').eq('status', 'published'),
   ])
   if (error) return { ok: false, error: 'Chưa tải được giá gói Pro' }
   const byId = new Map(((quotes ?? []) as { plan_id: string; price_vnd: number; discount_vnd: number; label: string | null }[]).map((q) => [q.plan_id, q]))
   return {
     ok: true,
-    data: (data ?? []).map((p) => {
+    data: { hasRecipes: !!count, plans: (data ?? []).map((p) => {
       const q = byId.get(p.id)
       return { id: p.id, months: p.months, list: p.price_vnd, price: q?.price_vnd ?? p.price_vnd, label: q?.discount_vnd ? q.label : null }
-    }),
+    }) },
   }
 }
 

@@ -6,6 +6,7 @@ import Flash from '@/components/Flash'
 import { PifChecklist, PifProgress } from '@/components/pif/Readiness'
 import { getViewer } from '@/lib/supabase/server'
 import { progress } from '@/lib/pif'
+import { PLAN_CAPS } from '@/lib/plans'
 import { DOSSIER_SELECT, activeDossierId, loadReadiness, normSnapshot, scopeError, type DossierRow } from '@/lib/pif-load'
 import type { Snapshot } from '@/lib/pif'
 import { createDossier } from './actions'
@@ -26,11 +27,17 @@ export default async function PifListPage({ searchParams }: { searchParams: Prom
   const back = sp.recipe ? `/my/pif?recipe=${encodeURIComponent(sp.recipe)}` : '/my/pif'
   if (!user) redirect(`/login?next=${encodeURIComponent(back)}`)
 
-  const { data: rows } = await supabase
-    .from('pif_dossiers')
-    .select('id, product_name, brand, recipe_version, status, updated_at, snapshot->recipe')
-    .order('updated_at', { ascending: false })
+  const [{ data: rows }, { data: limit }] = await Promise.all([
+    supabase
+      .from('pif_dossiers')
+      .select('id, product_name, brand, recipe_version, status, updated_at, snapshot->recipe')
+      .order('updated_at', { ascending: false }),
+    supabase.rpc('pif_limit'),
+  ])
   const list = ((rows ?? []) as unknown as (Omit<Row, 'snapshot'> & { recipe: Row['snapshot']['recipe'] })[])
+  // Đủ số hồ sơ của gói thì chỉ đường lên Business thay cho nút lập hồ sơ
+  const full = isPremium && typeof limit === 'number' && list.length >= limit
+  const canCreate = isPremium && !full
 
   // Xem trước danh mục kiểm tra cho một công thức (mọi gói)
   let preview: null | {
@@ -103,7 +110,7 @@ export default async function PifListPage({ searchParams }: { searchParams: Prom
               </p>
               <PifChecklist rules={preview.rules} action={(x) => (preview!.dossier ? (
                 <Link className="btn secondary small pill" href={`/my/pif/${preview!.dossier.id}#muc-${x.no}`}>{x.status === 'fail' ? 'Sửa' : 'Bổ sung'}</Link>
-              ) : isPremium && x.no > 2 ? (
+              ) : canCreate && x.no > 2 ? (
                 <form action={createDossier}>
                   <input type="hidden" name="recipe_id" value={preview!.recipe.id} />
                   <input type="hidden" name="slug" value={preview!.recipe.slug} />
@@ -111,17 +118,22 @@ export default async function PifListPage({ searchParams }: { searchParams: Prom
                   <button className="btn secondary small pill" type="submit">Lập hồ sơ và bổ sung</button>
                 </form>
               ) : null)} />
-              {preview.dossier && preview.dossier.recipe_version === preview.recipe.version ? null : isPremium ? (
+              {preview.dossier && preview.dossier.recipe_version === preview.recipe.version ? null : canCreate ? (
                 <form action={createDossier} className="row">
                   <input type="hidden" name="recipe_id" value={preview.recipe.id} />
                   <input type="hidden" name="slug" value={preview.recipe.slug} />
                   <button className="btn pill" type="submit"><Icon name="add_circle" /> Lập hồ sơ từ phiên bản {preview.recipe.version}</button>
                   <span className="small muted">Hồ sơ chụp lại công thức lúc này; sửa công thức sau đó không đổi hồ sơ.</span>
                 </form>
+              ) : full ? (
+                <div className="card paywall">
+                  <p className="m-0">Bạn đã lập {list.length} hồ sơ, đủ mức của gói. {limit === PLAN_CAPS.pif.pro ? `Xoá hồ sơ cũ, hoặc lên Business để lập tới ${PLAN_CAPS.pif.business} hồ sơ.` : 'Xoá hồ sơ cũ để lập hồ sơ mới.'}</p>
+                  {limit === PLAN_CAPS.pif.pro && <div className="row"><Link className="btn" href="/nang-cap#business">Xem gói Business</Link></div>}
+                </div>
               ) : (
                 <div className="card paywall">
                   <p className="m-0">Lập, lưu, tải COA, SDS, phiếu kiểm nghiệm và in hồ sơ dành cho thành viên Pro.</p>
-                  <div className="row"><Link className="btn" href="/nang-cap#goi">Nâng cấp Pro</Link></div>
+                  <div className="row"><Link className="btn" href="/nang-cap#goi" data-pro="pif" aria-haspopup="dialog">Nâng cấp Pro</Link></div>
                 </div>
               )}
               {progress(preview.rules).printable ? null : (
@@ -133,7 +145,7 @@ export default async function PifListPage({ searchParams }: { searchParams: Prom
       )}
 
       <section>
-        <div className="section-head"><h2>Hồ sơ của tôi</h2><span className="count-pill">{list.length}</span></div>
+        <div className="section-head"><h2>Hồ sơ của tôi</h2><span className="count-pill">{limit === PLAN_CAPS.pif.pro ? `${list.length}/${limit}` : list.length}</span></div>
         {list.length === 0 ? (
           <p className="muted">
             Chưa có hồ sơ. Mở một công thức của bạn hoặc công thức mở CC BY-SA 4.0 rồi bấm “Lập hồ sơ PIF”.

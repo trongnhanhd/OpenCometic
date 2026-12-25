@@ -67,7 +67,7 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
         <div className="card paywall">
           <strong>{changedItems.length} thay đổi thành phần và {stepChanges} dòng quy trình khác nhau.</strong>
           <p className="small">Bảng so sánh từng nguyên liệu, tỷ lệ trước và sau, pha và quy trình dành cho thành viên Pro. Thông số và nhãn INCI bên dưới vẫn xem được.</p>
-          {user ? <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link> : <Link className="btn pill" href={`/login?next=/recipes/${after.slug}/compare?with=${before.slug}`}>Đăng nhập</Link>}
+          {user ? <Link className="btn pill" href="/nang-cap#goi" data-pro="history" aria-haspopup="dialog">Nâng cấp Pro</Link> : <Link className="btn pill" href={`/login?next=/recipes/${after.slug}/compare?with=${before.slug}`}>Đăng nhập</Link>}
         </div>
       )}
 
@@ -75,7 +75,7 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
         <div className="card paywall">
           <strong>Một trong hai là công thức Pro.</strong>
           <p className="small">Thành viên Pro xem được so sánh thành phần, tỷ lệ và quy trình.</p>
-          {user ? <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link> : <Link className="btn pill" href={`/login?next=/recipes/${after.slug}/compare?with=${before.slug}`}>Đăng nhập</Link>}
+          {user ? <Link className="btn pill" href="/nang-cap#goi" data-pro="history" aria-haspopup="dialog">Nâng cấp Pro</Link> : <Link className="btn pill" href={`/login?next=/recipes/${after.slug}/compare?with=${before.slug}`}>Đăng nhập</Link>}
         </div>
       )}
 

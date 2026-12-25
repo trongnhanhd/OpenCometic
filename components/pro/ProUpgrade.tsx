@@ -8,15 +8,17 @@ import Icon from '@/components/Icon'
 import PayGate from '@/components/pay/PayGate'
 import PaySuccess from '@/components/pay/PaySuccess'
 import { formatVnd } from '@/lib/labels'
-import { PRO_ASK, proRows, rememberPro, yearSaving, type ProAsk } from '@/lib/pro-upgrade'
+import { cycleName, perMonth, planDeal, type PlanCell } from '@/lib/plans'
+import { PRO_ASK, proRows, rememberPro, type ProAsk } from '@/lib/pro-upgrade'
 
 const OFFLINE = 'Mất kết nối. Hãy kiểm tra mạng rồi thử lại'
-const perMonth = (p: ProPlan) => Math.round(p.price / p.months)
+type Plans = { plans: ProPlan[]; hasRecipes: boolean }
+const cell = (v: PlanCell) => (v === true ? 'Có' : v === false ? 'Không' : v)
 
 /** Nội dung hộp nâng cấp: quyền lợi, hai gói, rồi mã VietQR. Tiền về thì dựng lại phần máy chủ của trang, phần đang gõ giữ nguyên. */
 export default function ProUpgrade({ why, startPlan, loggedIn, onClose }: { why: ProAsk; startPlan?: string; loggedIn: boolean; onClose: () => void }) {
   const router = useRouter()
-  const [plans, setPlans] = useState<Result<ProPlan[]> | null>(null)
+  const [plans, setPlans] = useState<Result<Plans> | null>(null)
   const [round, setRound] = useState(0)
   const [chosen, setChosen] = useState<string | null>(startPlan ?? null)
   const [sending, setSending] = useState(false)
@@ -27,7 +29,7 @@ export default function ProUpgrade({ why, startPlan, loggedIn, onClose }: { why:
 
   useEffect(() => {
     let live = true
-    loadProPlans().catch((): Result<ProPlan[]> => ({ ok: false, error: OFFLINE })).then((x) => { if (live) setPlans(x) })
+    loadProPlans().catch((): Result<Plans> => ({ ok: false, error: OFFLINE })).then((x) => { if (live) setPlans(x) })
     return () => { live = false }
   }, [round])
 
@@ -49,7 +51,7 @@ export default function ProUpgrade({ why, startPlan, loggedIn, onClose }: { why:
       </div>
     )
 
-  const list = plans?.ok ? plans.data : []
+  const list = plans?.ok ? plans.data.plans : []
   const best = list[list.length - 1]
   const plan = list.find((p) => p.id === chosen) ?? best
   const pay = async () => {
@@ -66,7 +68,7 @@ export default function ProUpgrade({ why, startPlan, loggedIn, onClose }: { why:
       <p className="small muted m-0">{ask.then}</p>
       <table className="pro-table small">
         <thead><tr><th><span className="sr-only">Quyền lợi</span></th><th>Miễn phí</th><th>Pro ✦</th></tr></thead>
-        <tbody>{proRows(why).map((r, i) => <tr key={r.label} className={i === 0 ? 'on' : undefined}><th scope="row">{r.label}</th><td>{r.free}</td><td><Icon name="check_circle" /> {r.premium}</td></tr>)}</tbody>
+        <tbody>{proRows(why, !!plans?.ok && plans.data.hasRecipes).map((r, i) => <tr key={r.label} className={i === 0 ? 'on' : undefined}><th scope="row">{r.label}</th><td>{cell(r.free)}</td><td><Icon name="check_circle" /> {cell(r.pro)}</td></tr>)}</tbody>
       </table>
 
       {!plans ? <div className="kit-skeleton" role="status"><span className="sr-only">Đang tải giá</span><span aria-hidden="true" /><span aria-hidden="true" /></div>
@@ -77,18 +79,17 @@ export default function ProUpgrade({ why, startPlan, loggedIn, onClose }: { why:
                 <fieldset className="pro-plans">
                   <legend className="sr-only">Chọn gói</legend>
                   {list.map((p) => {
-                    const year = p.months >= 12
-                    const off = year ? yearSaving(list.find((x) => x.months === 1), p) : 0
+                    const deal = planDeal(list.find((x) => x.months === 1), p)
                     return (
                       <label key={p.id} className="pro-plan">
                         <input type="radio" name="pro-plan" value={p.id} checked={p.id === plan.id} onChange={() => { setChosen(p.id); setError(null) }} />
                         <span>
-                          <strong>{year ? 'Gói Năm' : p.months === 1 ? 'Gói Tháng' : `Gói ${p.months} tháng`}</strong>
-                          {p.price < p.list && <s className="small muted"><span className="sr-only">Giá gốc </span>{formatVnd(p.list)}</s>}
-                          <span className="pro-price">{formatVnd(p.price)}<span className="small muted">/{year ? 'năm' : p.months === 1 ? 'tháng' : `${p.months} tháng`}</span></span>
+                          <strong>{p.months === 12 ? 'Gói Năm' : p.months === 1 ? 'Gói Tháng' : `Gói ${p.months} tháng`}</strong>
+                          {(deal || p.price < p.list) && <s className="small muted"><span className="sr-only">{deal ? 'Nếu trả từng tháng: ' : 'Giá gốc: '}</span>{formatVnd(deal?.was ?? p.list)}</s>}
+                          <span className="pro-price">{formatVnd(p.price)}<span className="small muted">/{cycleName(p.months)}</span></span>
                           <span className="small muted">{p.label ?? (p.months > 1 ? `Khoảng ${formatVnd(perMonth(p))} mỗi tháng` : 'Gia hạn khi cần, không tự trừ tiền')}</span>
                         </span>
-                        {off > 0 && <span className="price-flag">Tiết kiệm {off}%</span>}
+                        {deal && <span className="price-flag">Tiết kiệm {formatVnd(deal.saved)}</span>}
                       </label>
                     )
                   })}
@@ -100,7 +101,7 @@ export default function ProUpgrade({ why, startPlan, loggedIn, onClose }: { why:
                   : <a className="btn pill pro-go" href="/login?next=/nang-cap" rel="nofollow" data-login="upgrade" onClickCapture={() => rememberPro({ ask: why, plan: plan.id, path: window.location.pathname })}>Đăng nhập và nâng cấp, {formatVnd(plan.price)}</a>}
               </>
             )}
-      <p className="small muted m-0"><Link href="/nang-cap" onClick={onClose}>Xem đủ quyền lợi, nhập mã giảm giá</Link></p>
+      <p className="small muted m-0"><Link href="/nang-cap" onClick={onClose}>So sánh ba gói, nhập mã giảm giá</Link></p>
     </>
   )
 }

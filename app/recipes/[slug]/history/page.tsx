@@ -111,7 +111,7 @@ export default async function HistoryPage({ params }: { params: Promise<{ slug: 
                   ) : !isPremium ? (
                     <p className="small muted">
                       Đổi {changes.items.length} nguyên liệu, {changes.fields.length} thông số, quy trình thêm {changes.stepsAdded} bỏ {changes.stepsRemoved} dòng.
-                      {' '}Chi tiết tỷ lệ trước và sau dành cho <Link href="/nang-cap#goi">thành viên Pro</Link>.
+                      {' '}Chi tiết tỷ lệ trước và sau dành cho <Link href="/nang-cap#goi" data-pro="history" aria-haspopup="dialog">thành viên Pro</Link>.
                     </p>
                   ) : changes.items.length === 0 && changes.fields.length === 0 && changes.stepsAdded + changes.stepsRemoved === 0 ? (
                     <p className="small muted">Không đổi thành phần, thông số hay quy trình so với v{v.version - 1}.</p>
@@ -146,7 +146,7 @@ export default async function HistoryPage({ params }: { params: Promise<{ slug: 
       </ol>
 
       {recs.length > 1 && !locked && !isPremium && (
-        <p className="notice small">Bảng tiến hoá tỷ lệ từng nguyên liệu qua {recs.length} phiên bản và so sánh chi tiết giữa các phiên bản dành cho <Link href="/nang-cap#goi">thành viên Pro</Link>.</p>
+        <p className="notice small">Bảng tiến hoá tỷ lệ từng nguyên liệu qua {recs.length} phiên bản và so sánh chi tiết giữa các phiên bản dành cho <Link href="/nang-cap#goi" data-pro="history" aria-haspopup="dialog">thành viên Pro</Link>.</p>
       )}
       {recs.length > 1 && evo.length > 0 && (
         <section className="card lc-evo">

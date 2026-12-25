@@ -305,7 +305,7 @@ export default function AnalysisView({
           Gói Pro đối chiếu từng thành phần với nồng độ tối đa tại Việt Nam, ASEAN, EU, Hoa Kỳ, Trung Quốc, Hàn Quốc; gợi ý khoảng dùng
           tối ưu theo tác dụng, pH hiệu quả, chất nên kết hợp và phụ lục EU của từng chất trong danh mục INCI.
         </p>
-        <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link>
+        <Link className="btn pill" href="/nang-cap#goi" data-pro="legal" aria-haspopup="dialog">Nâng cấp Pro</Link>
       </div>
       )}
 

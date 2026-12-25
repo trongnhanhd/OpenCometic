@@ -396,7 +396,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
               <p className="mt-0">
                 Khoảng pH hiệu quả, nồng độ tối ưu theo từng tác dụng, nên kết hợp với chất nào và cần tránh gì dành cho thành viên Pro.
               </p>
-              {user ? <Link className="btn" href="/nang-cap#goi">Nâng cấp Pro</Link> : <Link className="btn" href={`/login?next=/ingredients/${id}`}>Đăng nhập để nâng cấp Pro</Link>}
+              {user ? <Link className="btn" href="/nang-cap#goi" data-pro="guide" aria-haspopup="dialog">Nâng cấp Pro</Link> : <Link className="btn" href={`/login?next=/ingredients/${id}`}>Đăng nhập để nâng cấp Pro</Link>}
             </div>
           )}
 

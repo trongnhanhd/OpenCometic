@@ -95,7 +95,7 @@ export default async function SkinProfiles() {
         <p className="small muted">
         {isPremium
           ? 'Tài khoản Pro lưu được tới 10 hồ sơ, ví dụ cho da mặt, da đầu hoặc cho người thân.'
-          : <>Gói Miễn phí lưu 1 hồ sơ. <Link href="/nang-cap#goi">Nâng cấp Pro</Link> để lưu tới 10 hồ sơ (da mặt, da đầu, người thân).</>}
+          : <>Gói Miễn phí lưu 1 hồ sơ. <Link href="/nang-cap#goi" data-pro="skin" aria-haspopup="dialog">Nâng cấp Pro</Link> để lưu tới 10 hồ sơ (da mặt, da đầu, người thân).</>}
         </p>
       </div>
       <Flash />
@@ -204,7 +204,7 @@ export default async function SkinProfiles() {
             <>
               <strong>Gói Miễn phí lưu được 1 hồ sơ da.</strong>
               <p className="small">Nâng cấp Pro để lưu tới 10 hồ sơ, dùng cho da mặt, da đầu hoặc cho người thân, và đặt công thức độc quyền theo từng hồ sơ.</p>
-              <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link>
+              <Link className="btn pill" href="/nang-cap#goi" data-pro="skin" aria-haspopup="dialog">Nâng cấp Pro</Link>
             </>
           )}
         </div>

@@ -236,7 +236,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
                 />
               </>
             ) : (
-              <p className="small muted"><Icon name="lock" /> Gói Pro xem biểu đồ pH và khối lượng theo ngày của từng lọ. <Link href="/nang-cap#goi">Nâng cấp Pro</Link></p>
+              <p className="small muted"><Icon name="lock" /> Gói Pro xem biểu đồ pH và khối lượng theo ngày của từng lọ. <Link href="/nang-cap#goi" data-pro="pro" aria-haspopup="dialog">Nâng cấp Pro</Link></p>
             )}
             <p className="muted small">Thử tự làm tại nhà, không thay kiểm nghiệm độ ổn định và thử hiệu lực bảo quản tại phòng thí nghiệm.</p>
             <form action={deletePlan}>
