@@ -1,10 +1,12 @@
-import { PLAN_ROWS } from './plans.ts'
+import { PLAN_CAPS, PLAN_ROWS } from './plans.ts'
+
+const DAILY = PLAN_CAPS.labels.pro
 
 /** Tính năng Pro vừa bấm. Mã nằm ở thuộc tính data-pro của liên kết tới /nang-cap (components/pro/ProModal). */
 export const PRO_ASK = {
   optimize: { title: 'Mở khóa tính năng Tối ưu công thức 1-chạm & Công thức Pro', then: 'Thanh toán xong, các gợi ý cải tiến áp dụng được ngay vào công thức đang mở.', done: 'Các gợi ý cải tiến đã mở. Công thức của bạn vẫn ở nguyên.', first: 'Tối ưu công thức' },
-  compare: { title: 'Mở khóa So sánh hai nhãn & Phân tích không giới hạn', then: 'Thanh toán xong, bạn vào thẳng trang so sánh hai nhãn.', done: 'Bạn so sánh được hai nhãn cạnh nhau rồi.', first: 'Phân tích nhãn mỹ phẩm', go: '/giai-ma-nhan/so-sanh', goText: 'Mở So sánh hai nhãn' },
-  label: { title: 'Mở khóa Phân tích nhãn không giới hạn', then: 'Thanh toán xong, bạn phân tích tiếp được ngay.', done: 'Bạn phân tích được không giới hạn nhãn rồi.', first: 'Phân tích nhãn mỹ phẩm' },
+  compare: { title: `Mở khóa So sánh hai nhãn & ${DAILY} lượt phân tích mỗi ngày`, then: 'Thanh toán xong, bạn vào thẳng trang so sánh hai nhãn.', done: 'Bạn so sánh được hai nhãn cạnh nhau rồi.', first: 'Phân tích nhãn mỹ phẩm', go: '/giai-ma-nhan/so-sanh', goText: 'Mở So sánh hai nhãn' },
+  label: { title: `Mở khóa ${DAILY} lượt phân tích nhãn mỗi ngày`, then: 'Thanh toán xong, bạn phân tích tiếp được ngay.', done: `Bạn phân tích được ${DAILY} lượt mỗi ngày rồi.`, first: 'Phân tích nhãn mỹ phẩm' },
   recipe: { title: 'Mở khóa Công thức Pro ✦ này', then: 'Thanh toán xong, tỷ lệ từng pha và cách làm hiện ra ngay tại trang này.', done: 'Tỷ lệ từng pha và cách làm đã mở.', first: 'Công thức Pro' },
   legal: { title: 'Mở khóa Kiểm tra pháp lý từng công thức', then: 'Thanh toán xong, bạn xem được công thức đạt hay chưa đạt ở 6 khu vực.', done: 'Phần pháp lý của từng công thức đã mở.', first: 'Kiểm tra pháp lý 6 khu vực' },
   guide: { title: 'Mở khóa Cách dùng từng nguyên liệu', then: 'Thanh toán xong, pH, nồng độ tối ưu và chất nên kết hợp hiện ra ngay tại trang này.', done: 'Phần hướng dẫn dùng nguyên liệu đã mở.', first: 'Cách dùng từng nguyên liệu' },

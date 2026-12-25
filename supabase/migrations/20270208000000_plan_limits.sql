@@ -1,17 +1,19 @@
--- Khung ba gói (lib/plans.ts): Pro bán thử, Business bán không giới hạn.
---   * Bộ kit đang bán cùng lúc: Pro 3, Business không giới hạn.
---   * Hồ sơ PIF: Pro 3, Business 50 (trước đây mọi tài khoản Pro 50).
+-- Khung ba gói (lib/plans.ts): Pro cho người pha đều và bán thử, Business bán không giới hạn.
+--   * Bộ kit đang bán cùng lúc: Pro 10, Business không giới hạn.
+--   * Hồ sơ PIF: Pro 10, Business 50 (trước đây mọi tài khoản Pro 50).
+--   * Phân tích và so sánh nhãn: Miễn phí 5 nhãn mỗi tháng, Pro 30 lượt mỗi ngày, Business không giới hạn.
+--     So sánh hai nhãn tính một lượt. Mở lại nhãn đã phân tích trong tháng không tính lượt.
 -- Bộ kit và hồ sơ đã có thì giữ nguyên; giới hạn chỉ xét khi thêm mới hoặc mở bán lại. Ban quản trị như Business.
 
 create or replace function public.kit_limit() returns integer
 language sql stable set search_path = '' as $$
-  select case when public.is_business() then null when public.is_premium() then 3 else 0 end
+  select case when public.is_business() then null when public.is_premium() then 10 else 0 end
 $$;
 comment on function public.kit_limit() is 'Số bộ kit được bán cùng lúc của người đang đăng nhập; null là không giới hạn';
 
 create or replace function public.pif_limit() returns integer
 language sql stable set search_path = '' as $$
-  select case when public.is_business() then 50 when public.is_premium() then 3 else 0 end
+  select case when public.is_business() then 50 when public.is_premium() then 10 else 0 end
 $$;
 comment on function public.pif_limit() is 'Số hồ sơ PIF được lập của người đang đăng nhập';
 
@@ -120,3 +122,104 @@ begin
   select distinct v_id, ri.ingredient_id from public.recipe_items ri where ri.recipe_id = r.id and ri.ingredient_id ~ '^ing_[a-z0-9_]+$';
   return v_id;
 end $function$;
+
+-- ---------------------------------------------------------------------------
+-- Lượt phân tích và so sánh nhãn
+-- ---------------------------------------------------------------------------
+-- Đếm riêng theo ngày (giờ Việt Nam): xoá một nhãn khỏi lịch sử không lấy lại được lượt.
+create table public.label_usage (
+  user_id uuid not null references public.profiles (id) on delete cascade,
+  day     date not null,
+  uses    integer not null default 0 check (uses >= 0),
+  primary key (user_id, day)
+);
+comment on table public.label_usage is 'Số lượt phân tích, so sánh nhãn mỗi ngày; chỉ ghi qua take_label_use()';
+alter table public.label_usage enable row level security;
+create policy label_usage_own on public.label_usage for select to authenticated using (user_id = (select auth.uid()));
+revoke all on public.label_usage from anon, authenticated;
+grant select on public.label_usage to authenticated;
+
+-- Lượt đã dùng trong tháng này giữ nguyên
+insert into public.label_usage (user_id, day, uses)
+select user_id, greatest((created_at at time zone 'Asia/Ho_Chi_Minh')::date, month), count(*)
+  from public.label_analyses where month = public.label_month() group by 1, 2;
+
+create or replace function public.my_label_quota() returns jsonb
+language sql stable security definer set search_path = '' as $$
+  with u as (
+    select coalesce(sum(uses), 0) as month,
+           coalesce(sum(uses) filter (where day = (now() at time zone 'Asia/Ho_Chi_Minh')::date), 0) as today
+      from public.label_usage where user_id = auth.uid() and day >= public.label_month()
+  )
+  select case
+    when public.is_business() then jsonb_build_object('used', today, 'limit', null, 'per', 'day')
+    when public.is_premium() then jsonb_build_object('used', today, 'limit', 30, 'per', 'day')
+    else jsonb_build_object('used', month, 'limit', 5, 'per', 'month') end
+  from u
+$$;
+
+-- Ghi một lượt cho người đang đăng nhập, báo lỗi khi hết lượt. Chỉ các hàm bên dưới gọi.
+create function public.take_label_use() returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  q jsonb;
+begin
+  -- Bấm liên tục cũng không vượt được hạn mức
+  perform pg_advisory_xact_lock(hashtextextended('label_usage:' || auth.uid(), 0));
+  q := public.my_label_quota();
+  if (q ->> 'used')::int >= (q ->> 'limit')::int then
+    if q ->> 'per' = 'day' then
+      raise exception 'Gói Pro phân tích và so sánh tối đa % lượt mỗi ngày. Mai bạn dùng tiếp được, hoặc nâng lên gói Business để không giới hạn', q ->> 'limit';
+    end if;
+    raise exception 'Gói Miễn phí phân tích tối đa % nhãn mỗi tháng. Nâng cấp gói Pro để phân tích 30 lượt mỗi ngày, hoặc mở lại các nhãn đã phân tích.', q ->> 'limit';
+  end if;
+  insert into public.label_usage (user_id, day, uses) values (auth.uid(), (now() at time zone 'Asia/Ho_Chi_Minh')::date, 1)
+  on conflict (user_id, day) do update set uses = public.label_usage.uses + 1;
+end $$;
+
+-- Lưu một nhãn vào lịch sử; nhãn đã có trong tháng thì dùng lại
+create function public.save_label(p_text text, p_product_type text, p_claim text, p_count boolean) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_uid   uuid := auth.uid();
+  v_text  text := left(trim(coalesce(p_text, '')), 6000);
+  v_month date := public.label_month();
+  v_pt    text := case when p_product_type = 'rinse_off' then 'rinse_off' else 'leave_on' end;
+  v_claim text := nullif(left(trim(coalesce(p_claim, '')), 500), '');
+  v_hash  text := md5(regexp_replace(lower(v_text), '\s+', ' ', 'g') || '|' || v_pt);
+  v_id    bigint;
+begin
+  if v_uid is null then raise exception 'Đăng nhập để phân tích nhãn'; end if;
+  if v_text = '' then raise exception 'Chưa có nội dung nhãn'; end if;
+  perform pg_advisory_xact_lock(hashtext('label_analyses:' || v_uid::text));
+  update public.label_analyses set claim_text = coalesce(v_claim, claim_text), created_at = now()
+   where user_id = v_uid and month = v_month and label_hash = v_hash returning id into v_id;
+  if found then return jsonb_build_object('id', v_id, 'reused', true); end if;
+  if p_count then perform public.take_label_use(); end if;
+  insert into public.label_analyses (user_id, month, label_hash, label_text, product_type, claim_text)
+  values (v_uid, v_month, v_hash, v_text, v_pt, v_claim) returning id into v_id;
+  return jsonb_build_object('id', v_id, 'reused', false);
+end $$;
+
+create or replace function public.start_label_analysis(p_text text, p_product_type text default 'leave_on', p_claim text default null) returns jsonb
+language sql security definer set search_path = '' as $$
+  select public.save_label(p_text, p_product_type, p_claim, true)
+$$;
+
+create function public.start_label_compare(p_a text, p_b text, p_product_type text default 'leave_on') returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_a jsonb;
+  v_b jsonb;
+begin
+  if auth.uid() is null or not public.is_premium() then raise exception 'So sánh hai nhãn dành cho thành viên gói Pro'; end if;
+  v_a := public.save_label(p_a, p_product_type, null, false);
+  v_b := public.save_label(p_b, p_product_type, null, false);
+  perform public.take_label_use();
+  return jsonb_build_object('a', v_a -> 'id', 'b', v_b -> 'id');
+end $$;
+comment on function public.start_label_compare(text, text, text) is 'So sánh hai nhãn, tính một lượt';
+
+revoke all on function public.take_label_use(), public.save_label(text, text, text, boolean) from public, anon, authenticated;
+revoke all on function public.start_label_compare(text, text, text) from public, anon;
+grant execute on function public.start_label_compare(text, text, text) to authenticated;

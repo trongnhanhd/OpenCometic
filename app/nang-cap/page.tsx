@@ -9,7 +9,7 @@ import PayButton from '@/components/pay/PayButton'
 import PlanCards, { type PlanTier } from '@/components/pro/PlanCards'
 import PlanTable from '@/components/PlanTable'
 import PromoBanner from '@/components/PromoBanner'
-import { PLAN_CAPS, PLAN_NAME } from '@/lib/plans'
+import { PLAN_CAPS, PLAN_NAME, type LabelQuota } from '@/lib/plans'
 import { cleanCode, vnDate } from '@/lib/promotions'
 import { cancelPremiumOrder } from './actions'
 
@@ -72,7 +72,8 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
   const tiers = [tierOf('pro'), tierOf('business')].filter((t) => t.options.length > 0)
   // Đã có bộ kit hoặc đã là Pro thì bước tiếp theo hợp lý là Business
   const suggest = business || isStaff ? null : (pro || (kits ?? 0) > 0) && tiers.some((t) => t.key === 'business') ? 'business' : 'pro'
-  const used = (labelRow as { used: number } | null)?.used ?? 0
+  const quota = labelRow as LabelQuota | null
+  const used = Math.min(quota?.used ?? 0, quota?.limit ?? Infinity)
 
   return (
     <>
@@ -84,8 +85,8 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
           <p className="small muted m-0">
             {isStaff ? 'Bạn thuộc ban quản trị nên dùng được mọi tính năng.'
               : business ? <>Bạn đang dùng <strong>Business</strong>.</>
-                : pro ? <>Bạn đang dùng <strong>Pro</strong>: bán {kits ?? 0}/{PLAN_CAPS.kits.pro} bộ kit, {pifs ?? 0}/{PLAN_CAPS.pif.pro} hồ sơ PIF.</>
-                  : <>Bạn đang dùng gói <strong>Miễn phí</strong>: tháng này đã phân tích {Math.min(used, PLAN_CAPS.labels.free)}/{PLAN_CAPS.labels.free} nhãn, có {skins ?? 0}/{PLAN_CAPS.skin.free} hồ sơ da.</>}
+                : pro ? <>Bạn đang dùng <strong>Pro</strong>: hôm nay {used}/{PLAN_CAPS.labels.pro} lượt phân tích, bán {kits ?? 0}/{PLAN_CAPS.kits.pro} bộ kit, {pifs ?? 0}/{PLAN_CAPS.pif.pro} hồ sơ PIF.</>
+                  : <>Bạn đang dùng gói <strong>Miễn phí</strong>: tháng này đã phân tích {used}/{PLAN_CAPS.labels.free} nhãn, có {skins ?? 0}/{PLAN_CAPS.skin.free} hồ sơ da.</>}
           </p>
         )}
       </header>

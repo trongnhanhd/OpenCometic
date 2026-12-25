@@ -9,16 +9,16 @@ export type PlanKey = 'free' | 'pro' | 'business'
 export const PLAN_NAME: Record<PlanKey, string> = { free: 'Miễn phí', pro: 'Pro', business: 'Business' }
 
 export const PLAN_CAPS = {
-  /** nhãn mỗi tháng: my_label_quota() */
-  labels: { free: 5 },
+  /** lượt phân tích, so sánh nhãn: Miễn phí tính theo tháng, Pro theo ngày; my_label_quota(). Business không giới hạn */
+  labels: { free: 5, pro: 30 },
   /** hồ sơ da: skin_profile_limit() */
   skin: { free: 1, pro: 10 },
   /** lần gửi duyệt mỗi ngày: my_review_quota() */
   reviews: { free: 1, pro: 3 },
   /** bộ kit đang bán cùng lúc: kit_limit(); Business không giới hạn */
-  kits: { pro: 3 },
+  kits: { pro: 10 },
   /** hồ sơ PIF: pif_limit() */
-  pif: { pro: 3, business: 50 },
+  pif: { pro: 10, business: 50 },
 } as const
 const C = PLAN_CAPS
 /** Số Công thức Pro đang có ở thẻ Công thức Pro (PRO_TEMPLATES); scripts/check-kit-pro.mts báo khi con số này cũ */
@@ -48,7 +48,7 @@ export const PLAN_GROUPS: { label: string; rows: PlanRow[] }[] = [
   {
     label: 'Nguyên liệu và làn da',
     rows: [
-      row('Phân tích nhãn mỹ phẩm', `${C.labels.free} nhãn mỗi tháng`, 'Không giới hạn, so sánh hai nhãn'),
+      row('Phân tích nhãn mỹ phẩm', `${C.labels.free} nhãn mỗi tháng`, `${C.labels.pro} lượt mỗi ngày, so sánh hai nhãn`, 'Không giới hạn, so sánh hai nhãn'),
       row('Cách dùng từng nguyên liệu', 'Chức năng, liều dùng', 'Thêm pH, nồng độ tối ưu, chất nên kết hợp'),
       row('Hồ sơ da', `${C.skin.free} hồ sơ`, `${C.skin.pro} hồ sơ`),
       row('Học từ phản hồi da', 'Lưu phản hồi', 'Chỉ ra nguyên liệu nghi không hợp'),
@@ -83,11 +83,11 @@ export const PLAN_CARDS: Record<PlanKey, { who: string; points: string[] }> = {
   },
   pro: {
     who: 'Pha đều tay, công thức tốt hơn',
-    points: [`${PRO_RECIPES} Công thức Pro, có % và cách làm`, 'Tối ưu công thức một chạm', 'Phân tích và so sánh nhãn không giới hạn', 'Kiểm tra pháp lý từng công thức', `${C.skin.pro} hồ sơ da, tìm chất nghi không hợp`, `Bán thử ${C.kits.pro} bộ kit, lập ${C.pif.pro} hồ sơ PIF`],
+    points: [`${PRO_RECIPES} Công thức Pro, có % và cách làm`, 'Tối ưu công thức một chạm', `${C.labels.pro} lượt phân tích, so sánh nhãn mỗi ngày`, 'Kiểm tra pháp lý từng công thức', `${C.skin.pro} hồ sơ da, tìm chất nghi không hợp`, `Bán ${C.kits.pro} bộ kit, lập ${C.pif.pro} hồ sơ PIF`],
   },
   business: {
     who: 'Bán hàng và mở rộng cửa hàng',
-    points: ['Mọi quyền lợi của Pro', 'Bán bộ kit không giới hạn', 'Khuyến mãi và mã giảm giá riêng', 'Người tiếp thị bán giúp, hoa hồng tự tính', `Báo cáo theo kênh, ${C.pif.business} hồ sơ PIF`],
+    points: ['Mọi quyền lợi của Pro', 'Bán bộ kit, phân tích nhãn không giới hạn', 'Khuyến mãi và mã giảm giá riêng', 'Người tiếp thị bán giúp, hoa hồng tự tính', `Báo cáo theo kênh, ${C.pif.business} hồ sơ PIF`],
   },
 }
 
@@ -105,3 +105,6 @@ export const cycleName = (months: number) => (months === 1 ? 'tháng' : months =
 
 /** Giá gói quy ra mỗi tháng, làm tròn nghìn đồng */
 export const perMonth = (p: { price: number; months: number }) => Math.round(p.price / p.months / 1000) * 1000
+
+/** Kết quả của my_label_quota(); limit null là không giới hạn */
+export type LabelQuota = { used: number; limit: number | null; per: 'day' | 'month' }
