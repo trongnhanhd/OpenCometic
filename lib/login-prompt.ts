@@ -13,6 +13,7 @@ export const LOGIN_WHY = {
   kit: { title: 'Đăng nhập miễn phí để đặt mua bộ kit', then: 'Xong là bạn quay lại đúng bộ kit đang chọn.' },
   shop: { title: 'Đăng nhập miễn phí để đi chợ cho mẻ này', then: 'Xong là danh sách mua được điền sẵn.' },
   pantry: { title: 'Đăng nhập miễn phí để ghi nguyên liệu vào tủ của bạn', then: 'Xong là bạn quay lại đúng chỗ đang xem trong thư viện.' },
+  post: { title: 'Đăng nhập miễn phí để đăng bài và trả lời', then: 'Xong là trình soạn bài mở ra ngay.' },
   pro: { title: 'Đăng nhập để mở khoá công thức Pro', then: 'Có gói Pro thì xem được ngay; chưa có thì nâng cấp tại trang này.' },
   'lab-save': { title: 'Đăng nhập miễn phí để lưu công thức bạn vừa pha', then: 'Nguyên liệu và tỷ lệ được giữ nguyên, bạn chỉ cần đặt tên rồi lưu.' },
   'lab-sheet': { title: 'Đăng nhập miễn phí để xuất phiếu pha chế', then: 'Xong là phiếu mở sẵn với công thức và cỡ mẻ bạn vừa nhập.' },

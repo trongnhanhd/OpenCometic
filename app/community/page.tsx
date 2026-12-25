@@ -9,9 +9,13 @@ import AutoSubmitSelect from '@/components/AutoSubmitSelect'
 import Icon from '@/components/Icon'
 import {
   FORUM_CATEGORIES, FORUM_CATEGORY, FORUM_POST_SELECT, FORUM_SORT, FORUM_SORTS, FORUM_STATUS, PAGE_SIZE,
-  SUBJECT_KIND, fmtTime, forumLabel, initials, reviewStats, starText, type ForumPost,
+  SUBJECT_KIND, forumLabel, initials, reviewStats, starText, type ForumPost,
 } from '@/lib/forum'
-import { forumIcon } from '@/lib/tile-icons'
+import { activeMembers, excerpt, hotPosts, isLibraryPost, libraryIntro, libraryTitle, type FeedPost, type FeedReply } from '@/lib/forum-feed'
+import { CATEGORY, DIFFICULTY } from '@/lib/labels'
+import { categoryIcon, forumIcon } from '@/lib/tile-icons'
+import LoginLink from '@/components/auth/LoginLink'
+import TimeAgo from '@/components/TimeAgo'
 
 export const dynamic = 'force-dynamic'
 const DESCRIPTION = 'Thảo luận về công thức, hoạt chất, sản phẩm mỹ phẩm; tin luật và tin tức ngành mỹ phẩm có dẫn nguồn.'
@@ -29,15 +33,34 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 
 type SP = { c?: string; q?: string; p?: string; recipe?: string; ingredient?: string; mine?: string; s?: string }
 
-/** Sao đặc và sao rỗng của một bài đánh giá */
-function Stars({ rating }: { rating: number }) {
+const vi1 = (n: number) => String(Math.round(n * 10) / 10).replace('.', ',')
+
+/** Năm sao kèm điểm; công thức chưa ai chấm thì hiện sao rỗng và nói rõ là chưa có */
+function Stars({ rating, count }: { rating: number | null; count?: number }) {
+  const label = rating == null ? 'Chưa có đánh giá' : count == null ? starText(rating) : `${vi1(rating)}/5 sao từ ${count} đánh giá`
   return (
-    <span className="stars" role="img" aria-label={starText(rating)}>
-      {[1, 2, 3, 4, 5].map((n) => <Icon key={n} name="star" className={n <= rating ? 'on' : 'off'} />)}
-      <span className="mono small">{rating}/5</span>
+    <span className="stars" role="img" aria-label={label}>
+      {[1, 2, 3, 4, 5].map((n) => <Icon key={n} name="star" className={rating != null && n <= Math.round(rating) ? 'on' : 'off'} />)}
+      <span className="small">{rating == null ? label : count == null ? `${rating}/5` : `${vi1(rating)}/5 (${count})`}</span>
     </span>
   )
 }
+
+/** Nhóm sản phẩm, độ khó, thời gian làm và mẻ chuẩn, lấy từ công thức hiện hành chứ không từ chữ trong bài */
+function RecipeFacts({ r }: { r: NonNullable<ForumPost['recipe']> }) {
+  return (
+    <ul className="post-facts" aria-label="Thông tin công thức">
+      <li><Icon name={categoryIcon(r.category)} /><span className="sr-only">Nhóm sản phẩm: </span>{CATEGORY[r.category] ?? CATEGORY.other}</li>
+      {r.difficulty && <li><Icon name="bar_chart" /><span className="sr-only">Độ khó: </span>{DIFFICULTY[r.difficulty] ?? r.difficulty}</li>}
+      {!!r.active_time_min && <li><Icon name="schedule" /><span className="sr-only">Thời gian làm: </span>{r.active_time_min} phút</li>}
+      {!!r.default_batch_g && <li><Icon name="balance" />Mẻ chuẩn {String(r.default_batch_g).replace('.', ',')} g</li>}
+    </ul>
+  )
+}
+
+const FEED_POST = 'id, author_id, category, title, recipe_id, reply_count, created_at, last_activity_at, author:profiles(display_name), recipe:recipes(category)'
+/** Khoảng ngày xét chủ đề đang được quan tâm */
+const HOT_DAYS = 30
 
 export default async function CommunityPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
@@ -64,7 +87,8 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
   // Bài chờ duyệt / bị ẩn chỉ hiện trong danh sách cho tác giả (RLS) và điều hành viên khi lọc "của tôi"
   if (!sp.mine) query = query.eq('status', 'visible')
 
-  const [{ data, count, error }, { count: pending }, { data: reviewRows }] = await Promise.all([
+  const hotSince = new Date(new Date().getTime() - HOT_DAYS * 86_400_000).toISOString()
+  const [{ data, count, error }, { count: pending }, { data: reviewRows }, { data: feedPosts }, { data: feedReplies }] = await Promise.all([
     query,
     isStaff ? supabase.from('forum_posts').select('id', { count: 'exact', head: true }).eq('status', 'pending') : Promise.resolve({ count: 0 }),
     supabase
@@ -74,9 +98,26 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
       .eq('status', 'visible')
       .order('created_at', { ascending: false })
       .limit(300),
+    supabase.from('forum_posts').select(FEED_POST).eq('status', 'visible').order('last_activity_at', { ascending: false }).limit(100),
+    supabase
+      .from('forum_replies')
+      .select('post_id, author_id, created_at, author:profiles(display_name), post:forum_posts(author_id)')
+      .eq('status', 'visible')
+      .gte('created_at', hotSince)
+      .order('created_at', { ascending: false })
+      .limit(500),
   ])
-  const stats = reviewStats((reviewRows ?? []) as { id: number; rating: number | null; subject_kind: string | null; subject_name: string | null }[]).slice(0, 6)
+  const stats = reviewStats((reviewRows ?? []) as { id: number; rating: number | null; subject_kind: string | null; subject_name: string | null }[]).slice(0, 4)
   const posts = (data ?? []) as unknown as ForumPost[]
+  const recipeIds = [...new Set(posts.filter((p) => p.category === 'recipe' && p.recipe_id).map((p) => p.recipe_id!))]
+  const { data: ratingRows } = recipeIds.length
+    ? await supabase.from('recipe_stats').select('recipe_id, avg_stars, rating_count').in('recipe_id', recipeIds)
+    : { data: [] }
+  const ratingOf = new Map((ratingRows ?? []).map((x) => [x.recipe_id as string, { avg: x.rating_count ? Number(x.avg_stars) : null, n: Number(x.rating_count) }]))
+  const feed = (feedPosts ?? []) as unknown as FeedPost[]
+  const recentReplies = (feedReplies ?? []) as unknown as FeedReply[]
+  const hot = hotPosts(feed, recentReplies)
+  const members = activeMembers(feed, recentReplies)
   const pages = Math.max(1, Math.ceil((count ?? 0) / PAGE_SIZE))
   const href = (over: Partial<SP>) => {
     const u = new URLSearchParams()
@@ -86,10 +127,18 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
     return `/community${s ? `?${s}` : ''}`
   }
 
-  const excerpt = (t: string) => {
-    const one = t.replace(/\s+/g, ' ').trim()
-    return one.length > 220 ? one.slice(0, 217).trimEnd() + '…' : one
-  }
+  const draft = new URLSearchParams()
+  if (cat) draft.set('c', cat)
+  if (sp.recipe) draft.set('recipe', sp.recipe)
+  if (sp.ingredient) draft.set('ingredient', sp.ingredient)
+  const newHref = `/community/new${draft.size ? `?${draft}` : ''}`
+  const ask = (
+    <>
+      <span className="avatar"><Icon name="edit" /></span>
+      <span className="ask-field">Đặt câu hỏi về công thức, chia sẻ mẻ thử nghiệm hoặc hỏi đáp quy định mỹ phẩm...</span>
+      <span className="btn pill"><Icon name="add_circle" /> Đăng bài viết</span>
+    </>
+  )
 
   return (
     <div className="layout-side">
@@ -101,21 +150,6 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
         <Flash />
         {isStaff && !!pending && (
           <p className="notice"><Link href="/admin/community">{pending} bài đang chờ duyệt</Link></p>
-        )}
-
-        {user ? (
-          <form method="get" action="/community/new" className="card quick-post">
-            <span className="avatar" aria-hidden="true">{initials(null)}</span>
-            {sp.recipe && <input type="hidden" name="recipe" value={sp.recipe} />}
-            {sp.ingredient && <input type="hidden" name="ingredient" value={sp.ingredient} />}
-            <input name="title" maxLength={200} placeholder="Bạn muốn hỏi hay chia sẻ điều gì?" aria-label="Tiêu đề bài mới" />
-            <select name="c" defaultValue={cat ?? 'question'} aria-label="Chủ đề">
-              {FORUM_CATEGORIES.map((c) => <option key={c} value={c}>{FORUM_CATEGORY[c].label}</option>)}
-            </select>
-            <button className="btn pill" type="submit"><Icon name="add_circle" /> Viết bài</button>
-          </form>
-        ) : (
-          <p className="notice small"><Icon name="lock" /> <span><Link href="/login?next=/community/new">Đăng nhập</Link> để đăng bài, trả lời và chấm sao đánh giá.</span></p>
         )}
 
         <div className="forum-filter">
@@ -148,6 +182,10 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
           )}
         </div>
 
+        {user
+          ? <Link className="card ask-box" href={newHref} prefetch={false}>{ask}</Link>
+          : <LoginLink className="card ask-box" why="post" next={newHref}>{ask}</LoginLink>}
+
         {error && <p className="error">Không tải được bài viết: {error.message}</p>}
         {!error && posts.length === 0 && (
           <div className="empty-state">
@@ -157,40 +195,53 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
         )}
         <h2 className="sr-only">Danh sách bài viết</h2>
         <ul className="forum-list post-list">
-          {posts.map((p) => (
-            <li key={p.id} className="card post-card">
-              <div className="post-head">
-                <span className="avatar" aria-hidden="true">{initials(p.author?.display_name)}</span>
-                <div className="post-who">
-                  <UserLink id={p.author_id} name={p.author?.display_name} />
-                  <div className="small muted">
-                    {fmtTime(p.created_at)}
-                    {p.recipe && <> · {p.recipe.title_vi}</>}
-                    {p.ingredient && <> · {p.ingredient.name_vi}</>}
+          {posts.map((p) => {
+            const library = isLibraryPost(p)
+            const recipe = p.category === 'recipe' ? p.recipe : null
+            const score = p.recipe_id ? ratingOf.get(p.recipe_id) : undefined
+            const text = library ? libraryIntro(p.body) : p.body
+            return (
+              <li key={p.id} className={`card post-card${recipe ? ' recipe-post' : ''}`}>
+                <div className="post-head">
+                  <span className="avatar" aria-hidden="true">{library ? <Icon name="science" /> : initials(p.author?.display_name)}</span>
+                  <div className="post-who">
+                    <UserLink id={p.author_id} name={p.author?.display_name} />
+                    <div className="small muted">
+                      <TimeAgo at={p.created_at} />
+                      {p.recipe && !library && <> · {p.recipe.title_vi}</>}
+                      {p.ingredient && <> · {p.ingredient.name_vi}</>}
+                    </div>
+                  </div>
+                  <div className="chips">
+                    {p.pinned && <span className="chip mint">Ghim</span>}
+                    <Link className={`chip${library ? ' chip-library' : ''}`} href={href({ c: p.category, p: undefined })}><Icon name={forumIcon(p.category)} /> {library ? 'Công thức mở' : forumLabel(p.category)}</Link>
+                    {p.status !== 'visible' && <span className="chip danger">{FORUM_STATUS[p.status]}</span>}
+                    {p.locked && <span className="chip">Đã khoá</span>}
                   </div>
                 </div>
-                <div className="chips">
-                  {p.pinned && <span className="chip mint">Ghim</span>}
-                  <Link className="chip" href={href({ c: p.category, p: undefined })}><Icon name={forumIcon(p.category)} /> {forumLabel(p.category)}</Link>
-                  {p.status !== 'visible' && <span className="chip danger">{FORUM_STATUS[p.status]}</span>}
-                  {p.locked && <span className="chip">Đã khoá</span>}
+                {p.category === 'review' && p.subject_name && (
+                  <div className="review-line">
+                    <span className="chip tiny">{SUBJECT_KIND[p.subject_kind ?? '']?.label ?? 'Đánh giá'}</span>
+                    <strong className="small">{p.subject_name}</strong>
+                  </div>
+                )}
+                <h3><Link className="title" href={`/community/${p.id}`}>{library ? libraryTitle(p.title) : p.title}</Link></h3>
+                {text && <p className="post-excerpt">{excerpt(text)}</p>}
+                {recipe && <RecipeFacts r={recipe} />}
+                <div className="post-foot">
+                  <span className="post-pulse muted">
+                    <span><Icon name="chat_bubble_outline" /> {p.reply_count} trả lời</span>
+                    {recipe && <Stars rating={score?.avg ?? null} count={score?.n ?? 0} />}
+                    {p.category === 'review' && p.rating && <Stars rating={p.rating} />}
+                  </span>
+                  <span className="post-go">
+                    {recipe && <Link className="post-source" href={`/recipes/${recipe.slug}`}><Icon name="science" /> Công thức gốc</Link>}
+                    <Link className={recipe ? 'btn pill small' : undefined} href={`/community/${p.id}`}>{recipe ? 'Xem thảo luận & Đánh giá' : 'Đọc bài'}</Link>
+                  </span>
                 </div>
-              </div>
-              {p.category === 'review' && p.rating && (
-                <div className="review-line">
-                  <Stars rating={p.rating} />
-                  <span className="chip tiny">{SUBJECT_KIND[p.subject_kind ?? '']?.label ?? 'Đánh giá'}</span>
-                  <strong className="small">{p.subject_name}</strong>
-                </div>
-              )}
-              <h3><Link className="title" href={`/community/${p.id}`}>{p.title}</Link></h3>
-              {p.body && <p className="post-excerpt">{excerpt(p.body)}</p>}
-              <div className="post-foot">
-                <span className="muted"><Icon name="chat_bubble_outline" /> {p.reply_count} trả lời</span>
-                <Link href={`/community/${p.id}`}>Đọc bài</Link>
-              </div>
-            </li>
-          ))}
+              </li>
+            )
+          })}
         </ul>
         {pages > 1 && (
           <Pager prev={page > 1 ? href({ p: String(page - 1) }) : null} next={page < pages ? href({ p: String(page + 1) }) : null}>
@@ -200,15 +251,46 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
       </div>
 
       <aside className="side-panel">
+        <div className="card forum-side">
+          <h2><Icon name="gavel" /> Quy tắc</h2>
+          <ul className="small rules">
+            <li>Tôn trọng nhau, không quảng cáo, không bán hàng trá hình.</li>
+            <li>Tin luật, tin tức: dẫn liên kết tới nguồn gốc, hiện sau khi điều hành viên đối chiếu.</li>
+            <li>Không khuyên dùng chất bị cấm hoặc vượt giới hạn pháp lý.</li>
+            <li>Thảo luận không thay thế tư vấn của bác sĩ da liễu.</li>
+            <li>Mỗi thành viên đăng tối đa 5 bài và 30 trả lời mỗi giờ.</li>
+          </ul>
+        </div>
+        {hot.length > 0 && (
+          <div className="card forum-side">
+            <h2><Icon name="forum" /> {hot[0].people ? 'Chủ đề đang được quan tâm' : 'Gợi ý chủ đề để trao đổi'}</h2>
+            <ol className="hot-list">
+              {hot.map((x) => (
+                <li key={x.id}>
+                  <Link href={`/community/${x.id}`}>{x.title}</Link>
+                  <span className="tiny muted">{forumLabel(x.category)}{x.product && <> · {CATEGORY[x.product] ?? CATEGORY.other}</>}{x.people > 0 && <> · {x.people} người trả lời</>}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+        {members.length > 0 && (
+          <div className="card forum-side">
+            <h2><Icon name="groups" /> Thành viên tích cực tuần này</h2>
+            <ul className="member-list">
+              {members.map((m) => (
+                <li key={m.id}>
+                  <span className="avatar" aria-hidden="true">{initials(m.name)}</span>
+                  <UserLink id={m.id} name={m.name} />
+                  <span className="tiny muted">{[m.posts && `${m.posts} bài`, m.replies && `${m.replies} trả lời`].filter(Boolean).join(' · ')}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         {stats.length > 0 && (
-          <div className="panel">
-            <div className="panel-head">
-              <span className="spark"><Icon name="star" /></span>
-              <div>
-                <h2>Đánh giá gần đây</h2>
-                <p className="small muted">Điểm trung bình từ bài của thành viên</p>
-              </div>
-            </div>
+          <div className="card forum-side">
+            <h2><Icon name="star" /> Đánh giá gần đây</h2>
             <ul className="rev-list">
               {stats.map((x) => (
                 <li key={`${x.kind}-${x.name}`}>
@@ -221,16 +303,6 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
             <p className="small"><Link href={href({ c: 'review', p: undefined })}>Xem tất cả đánh giá</Link></p>
           </div>
         )}
-        <div className="card">
-          <h3>Quy tắc</h3>
-          <ul className="small rules">
-            <li>Tôn trọng nhau, không quảng cáo, không bán hàng trá hình.</li>
-            <li>Tin luật, tin tức: dẫn liên kết tới nguồn gốc, hiện sau khi điều hành viên đối chiếu.</li>
-            <li>Không khuyên dùng chất bị cấm hoặc vượt giới hạn pháp lý.</li>
-            <li>Thảo luận không thay thế tư vấn của bác sĩ da liễu.</li>
-            <li>Mỗi thành viên đăng tối đa 5 bài và 30 trả lời mỗi giờ.</li>
-          </ul>
-        </div>
       </aside>
     </div>
   )
