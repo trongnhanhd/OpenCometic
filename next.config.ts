@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
       // Trang đơn hàng bộ kit đổi đường dẫn; thông báo và thư cũ vẫn dẫn tới /my/orders
       { source: '/my/orders', destination: '/cua-toi/don-hang', permanent: false },
       { source: '/my/orders/:id', destination: '/cua-toi/don-hang/:id', permanent: false },
+      // Link mua nay là một tab của trang Giá, tồn kho
+      { source: '/admin/link-mua', destination: '/admin/kho?xem=link', permanent: false },
       { source: '/cua-toi', destination: '/my', permanent: false },
       { source: '/premium', destination: '/nang-cap', permanent: true },
       // Công cụ kiểm tra kết hợp đã bỏ: liên kết cũ về thư viện nguyên liệu

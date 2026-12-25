@@ -60,10 +60,7 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
           <h1 className="m-0">Nhật ký mẻ</h1>
           <a className="btn pill" href="#them-me"><Icon name="add_circle" /> Thêm mẻ</a>
         </div>
-        <p className="lead">
-          Ghi lại mẻ của bạn sau 1, 4 và 12 tuần: có tách lớp, đổi mùi, đổi màu, mốc không, pH bao nhiêu. Nhật ký của mọi người được
-          tổng hợp thành mục “Độ ổn định từ cộng đồng” trên trang công thức. Thêm mẻ ngay tại đây (chọn công thức đã làm), hoặc bằng nút “Ghi mẻ này” ở cuối chế độ làm từng bước, kèm tuỳ chọn chia mẻ để thử ổn định nhanh.
-        </p>
+        <p className="lead">Ghi lại mẻ sau 1, 4 và 12 tuần: có tách lớp, đổi mùi, đổi màu, mốc không và pH bao nhiêu.</p>
       </header>
       <Flash />
       <section className="card panel mb-m" id="them-me" aria-labelledby="them-me-h">

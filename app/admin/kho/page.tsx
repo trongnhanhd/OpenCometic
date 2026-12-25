@@ -1,14 +1,16 @@
 import Form from 'next/form'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
+import BuyLinks from '@/components/admin/BuyLinks'
 import ImportForm from '@/components/admin/ImportForm'
 import IngredientsManager, { type StockRow } from '@/components/admin/IngredientsManager'
+import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
 import type { StoredLink } from '@/lib/buy-links'
 import { getViewer } from '@/lib/supabase/server'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Nguyên liệu, giá vốn và link mua' }
+export const metadata = { title: 'Giá, tồn kho và link mua' }
 
 type CatalogItem = { item_id: string; name_vi: string; inci_name: string | null; price_vnd: number | null; pack_gram: number | null; stock: number; recipes: number; total: number }
 const PER_PAGE = 40
@@ -22,23 +24,26 @@ const SHOW = [
 ]
 const num = (n: number | null) => (n == null ? null : Number(n))
 
-export default async function AdminStock({ searchParams }: { searchParams: Promise<{ loc?: string; q?: string; trang?: string; nhap?: string }> }) {
+export default async function AdminStock({ searchParams }: { searchParams: Promise<{ loc?: string; q?: string; trang?: string; nhap?: string; xem?: string; loai?: string }> }) {
   const sp = await searchParams
   const { supabase, user, isAdmin } = await getViewer()
   if (!user) redirect('/login?next=/admin/kho')
   if (!isAdmin) return <p className="error">Trang này chỉ dành cho quản trị viên.</p>
 
-  const importing = sp.nhap === '1'
+  const tab = sp.nhap === '1' ? 'nhap' : sp.xem === 'link' ? 'link' : 'gia'
   const head = (
-    <header className="page-head">
-      <h1>Nguyên liệu, giá vốn và link mua</h1>
-      <div className="promo-acts m-0">
-        {importing ? <Link className="btn secondary pill" href="/admin/kho"><Icon name="arrow_back" /> Về bảng nguyên liệu</Link>
-          : <Link className="btn pill" href="/admin/kho?nhap=1"><Icon name="playlist_add" /> Nhập CSV, Excel hàng loạt</Link>}
-      </div>
-    </header>
+    <>
+      <header className="page-head"><h1>Giá, tồn kho và link mua</h1></header>
+      <Flash />
+      <nav className="hub-tabs" aria-label="Phần của trang">
+        {([['gia', '/admin/kho', 'payments', 'Giá và tồn kho'], ['link', '/admin/kho?xem=link', 'shopping_cart', 'Link mua'], ['nhap', '/admin/kho?nhap=1', 'playlist_add', 'Nhập CSV, Excel']] as const).map(([key, to, icon, name]) => (
+          <Link key={key} href={to} className={tab === key ? 'active' : undefined} aria-current={tab === key ? 'page' : undefined}><Icon name={icon} /> {name}</Link>
+        ))}
+      </nav>
+    </>
   )
-  if (importing) return <>{head}<ImportForm /></>
+  if (tab === 'nhap') return <>{head}<ImportForm /></>
+  if (tab === 'link') return <>{head}<BuyLinks supabase={supabase} kind={sp.loai === 'dung-cu' ? 'equipment' : 'ingredient'} /></>
 
   const loc = SHOW.find((s) => s.key === sp.loc)?.key ?? (sp.q ? 'tat-ca' : SHOW[0].key)
   const page = Math.max(1, Math.trunc(Number(sp.trang)) || 1)

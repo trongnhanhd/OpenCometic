@@ -66,7 +66,7 @@ export default async function AdminDisputesPage() {
     <>
       <header className="page-head">
         <h1>Khiếu nại đơn hàng</h1>
-        <p className="lead">Người mua đúng thì đơn thành hoàn hàng, hoa hồng chưa trả bị huỷ và người bán được báo phải hoàn tiền. Quyết định không đổi lại được.</p>
+        <p className="lead">Người mua đúng thì đơn thành hoàn hàng, hoa hồng chưa trả bị huỷ, người bán phải hoàn tiền; quyết định không đổi lại được.</p>
       </header>
       <Flash />
       {open.length === 0 ? <p className="muted">Không có khiếu nại nào đang chờ.</p> : <ul className="forum-list">{open.map(card)}</ul>}

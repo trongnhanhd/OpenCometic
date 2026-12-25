@@ -40,7 +40,7 @@ export default async function NewPostPage({ searchParams }: { searchParams: Prom
       <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/community">Cộng đồng</Link><span aria-hidden="true">/</span><span>Đăng bài</span></nav>
       <header className="page-head">
         <h1>Đăng bài</h1>
-        <p className="lead">Đặt câu hỏi, chia sẻ kết quả làm thử, chấm sao cho một sản phẩm hay cửa hàng, hoặc đăng tin tức có dẫn nguồn. Bảng bên dưới bài chấm nhanh xem bài đã đủ rõ để người khác tìm thấy chưa.</p>
+        <p className="lead">Đặt câu hỏi, chia sẻ kết quả làm thử, chấm sao một sản phẩm hay cửa hàng, hoặc đăng tin tức có dẫn nguồn.</p>
       </header>
       {draft && (
         <p className="status-card small">

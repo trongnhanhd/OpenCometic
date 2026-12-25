@@ -82,10 +82,7 @@ export default async function SharingPage({ searchParams }: { searchParams: Prom
       <div>
         <header className="page-head">
           <h1>Chia lẻ nguyên liệu</h1>
-          <p className="lead">
-            Mua một chai 500 g mà công thức chỉ cần 20 g? Thành viên chia lẻ phần dư theo giá gốc, tặng hoặc đổi nguyên liệu với người ở gần.
-            Bạn mua đúng lượng cần, người chia không phải bỏ nguyên liệu hết hạn.
-          </p>
+          <p className="lead">Bán lại phần nguyên liệu dư theo giá gốc, tặng hoặc đổi với người ở gần, để ai cũng mua đúng lượng cần.</p>
         </header>
         <Flash />
 

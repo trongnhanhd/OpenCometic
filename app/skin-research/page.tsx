@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { CONCERN, label } from '@/lib/labels'
 import { ACTIVES, CONCERN_ACTIVES, EVIDENCE } from '@/lib/skin-research'
 import DocLayout from '@/components/DocLayout'
+import OpenOnHash from '@/components/OpenOnHash'
 
 export const metadata: Metadata = {
   title: 'Nghiên cứu hồ sơ da',
@@ -17,9 +18,8 @@ export default function SkinResearchPage() {
     <DocLayout title="Nghiên cứu hồ sơ da" toc={[{ id: 'muc-bang-chung', label: 'Mức bằng chứng' }, ...Object.keys(CONCERN_ACTIVES).map((c) => ({ id: c, label: label(CONCERN, c) })), { id: 'khung-cong-thuc', label: 'Khung công thức theo hồ sơ' }, { id: 'nguon-tham-khao-chinh', label: 'Nguồn tham khảo chính' }]}>
         <p>
           Tổng hợp hoạt chất có trong thư viện nguyên liệu OpenCosmetic theo từng vấn đề da: nồng độ thường dùng, pH, mức bằng chứng,
-          điều cần thận trọng và giới hạn pháp lý. Lưu <Link href="/my/skin">hồ sơ da</Link> để nhận kế hoạch hoạt chất và khung công thức
-          riêng: hệ thống loại bỏ hoạt chất không hợp (mang thai, da rất nhạy cảm, dị ứng đã ghi, ưu tiên không tinh dầu), chọn liều thấp khi
-          cần thận trọng, và chọn nền gel, lotion hay kem theo loại da, khí hậu, độ tuổi.
+          điều cần thận trọng và giới hạn pháp lý. Trang <Link href="/skin-match#khung">Hợp với làn da</Link> dùng bảng này để lập kế hoạch
+          hoạt chất và khung công thức cho riêng bạn.
         </p>
         <p className="muted small">
           Thông tin tham khảo cho người tự làm mỹ phẩm, không phải chẩn đoán hay điều trị. Mụn viêm nặng, nám sâu, chàm đang bùng phát cần
@@ -33,9 +33,11 @@ export default function SkinResearchPage() {
           <li><span className="chip ev-emerging">còn ít</span> chủ yếu dữ liệu phòng thí nghiệm hoặc kinh nghiệm pha chế truyền thống.</li>
         </ul>
 
-        {Object.entries(CONCERN_ACTIVES).map(([c, g]) => (
-          <section key={c} id={c}>
-            <h2>{label(CONCERN, c)}</h2>
+        {/* Mỗi vấn đề da một phần gập, phần đầu mở sẵn; mục lục và liên kết từ trang khác mở đúng phần cần đọc */}
+        <OpenOnHash />
+        {Object.entries(CONCERN_ACTIVES).map(([c, g], n) => (
+          <details key={c} id={c} className="doc-fold" open={n === 0}>
+            <summary><h2>{label(CONCERN, c)}</h2><span className="small muted">{g.ids.length} hoạt chất</span></summary>
             <p>{g.intro}</p>
             <table className="compare-table actives-table">
               <thead><tr><th>Hoạt chất</th><th className="num">Nồng độ</th><th className="num">pH</th><th>Bằng chứng</th><th>Tác dụng và lưu ý</th></tr></thead>
@@ -60,37 +62,42 @@ export default function SkinResearchPage() {
                 })}
               </tbody>
             </table>
-          </section>
+          </details>
         ))}
 
-        <h2 id="khung-cong-thuc">Khung công thức theo hồ sơ</h2>
-        <ol className="small">
-          <li><strong>Chọn nền.</strong> Da khô, khí hậu lạnh khô, phòng máy lạnh, da lớn tuổi, da cơ địa nghiêng về kem giàu dầu (khoảng 18% dầu);
-            da dầu, mụn, khí hậu nóng ẩm, thích kết cấu mỏng nghiêng về gel không dầu; còn lại là lotion khoảng 7–10% dầu ít gây bít tắc.</li>
-          <li><strong>Chọn hoạt chất.</strong> Mỗi vấn đề da lấy hoạt chất ưu tiên còn hợp với hồ sơ, tối đa 3; không đặt chung arbutin với AHA/BHA
-            (nguy cơ giải phóng hydroquinon), không đặt retinol chung với axit.</li>
-          <li><strong>Chọn pH.</strong> Giao khoảng pH của các hoạt chất; nếu không giao nhau thì tách hoạt chất sau sang sản phẩm riêng.</li>
-          <li><strong>Chọn liều.</strong> Giữa khoảng thường dùng; mức thấp nhất khi hồ sơ cần thận trọng (da nhạy cảm, dưới 18 tuổi, mang thai).</li>
-          <li><strong>Bảo quản và an toàn.</strong> Phenoxyethanol 0,9% và ethylhexylglycerin 0,1%, natri phytat tạo phức; không hương liệu;
-            nhắc chống nắng khi dùng retinol, AHA, BHA hoặc ra nắng nhiều. Không tự pha kem chống nắng.</li>
-        </ol>
-        <p className="muted small">
-          Khung chưa qua kiểm nghiệm độ ổn định và vi sinh. Hãy nhập vào trình soạn công thức để kiểm tra giới hạn pháp lý, chất cấm và cảnh báo,
-          đo pH thực tế và theo dõi mẫu 2–4 tuần trước khi dùng thường xuyên.
-        </p>
+        <details id="khung-cong-thuc" className="doc-fold">
+          <summary><h2>Khung công thức theo hồ sơ</h2></summary>
+          <ol className="small">
+            <li><strong>Chọn nền.</strong> Da khô, khí hậu lạnh khô, phòng máy lạnh, da lớn tuổi, da cơ địa nghiêng về kem giàu dầu (khoảng 18% dầu);
+              da dầu, mụn, khí hậu nóng ẩm, thích kết cấu mỏng nghiêng về gel không dầu; còn lại là lotion khoảng 7–10% dầu ít gây bít tắc.</li>
+            <li><strong>Chọn hoạt chất.</strong> Bỏ hoạt chất không hợp hồ sơ (mang thai, da rất nhạy cảm, dị ứng đã ghi, ưu tiên không tinh dầu),
+              rồi mỗi vấn đề da lấy hoạt chất ưu tiên còn lại, tối đa 3; không đặt chung arbutin với AHA/BHA
+              (nguy cơ giải phóng hydroquinon), không đặt retinol chung với axit.</li>
+            <li><strong>Chọn pH.</strong> Giao khoảng pH của các hoạt chất; nếu không giao nhau thì tách hoạt chất sau sang sản phẩm riêng.</li>
+            <li><strong>Chọn liều.</strong> Giữa khoảng thường dùng; mức thấp nhất khi hồ sơ cần thận trọng (da nhạy cảm, dưới 18 tuổi, mang thai).</li>
+            <li><strong>Bảo quản và an toàn.</strong> Phenoxyethanol 0,9% và ethylhexylglycerin 0,1%, natri phytat tạo phức; không hương liệu;
+              nhắc chống nắng khi dùng retinol, AHA, BHA hoặc ra nắng nhiều. Không tự pha kem chống nắng.</li>
+          </ol>
+          <p className="muted small">
+            Khung chưa qua kiểm nghiệm độ ổn định và vi sinh. Hãy nhập vào trình soạn công thức để kiểm tra giới hạn pháp lý, chất cấm và cảnh báo,
+            đo pH thực tế và theo dõi mẫu 2–4 tuần trước khi dùng thường xuyên.
+          </p>
+        </details>
 
-        <h2 id="nguon-tham-khao-chinh">Nguồn tham khảo chính</h2>
-        <ul className="small">
-          <li>Quy định (EC) 1223/2009 và các bản sửa đổi (Phụ lục III: axit salicylic, alpha-arbutin, retinol theo 2024/996), CosIng.</li>
-          <li>Bissett DL và cộng sự, Niacinamide: A B vitamin that improves aging facial skin appearance, Dermatologic Surgery 2005.</li>
-          <li>Draelos ZD và cộng sự, niacinamide 2% giảm tiết bã nhờn, Journal of Cosmetic and Laser Therapy 2006.</li>
-          <li>Kornhauser A và cộng sự, Applications of hydroxy acids: classification, mechanisms, and photoactivity, Clinical, Cosmetic and Investigational Dermatology 2010; báo cáo an toàn CIR về axit glycolic, lactic (≤ 10%, pH ≥ 3,5).</li>
-          <li>Pinnell SR và cộng sự, Topical L-ascorbic acid: percutaneous absorption studies, Dermatologic Surgery 2001.</li>
-          <li>Kafi R và cộng sự, Improvement of naturally aged skin with vitamin A (retinol), Archives of Dermatology 2007.</li>
-          <li>Lodén M, Role of topical emollients and moisturizers in the treatment of dry skin barrier disorders, American Journal of Clinical Dermatology 2003.</li>
-          <li>Bassett IB và cộng sự, A comparative study of tea-tree oil versus benzoylperoxide in the treatment of acne, Medical Journal of Australia 1990.</li>
-          <li>MFDS Hàn Quốc: danh mục hoạt chất mỹ phẩm chức năng (adenosine 0,04% cải thiện nếp nhăn, niacinamide 2–5% làm sáng).</li>
-        </ul>
+        <details id="nguon-tham-khao-chinh" className="doc-fold">
+          <summary><h2>Nguồn tham khảo chính</h2></summary>
+          <ul className="small">
+            <li>Quy định (EC) 1223/2009 và các bản sửa đổi (Phụ lục III: axit salicylic, alpha-arbutin, retinol theo 2024/996), CosIng.</li>
+            <li>Bissett DL và cộng sự, Niacinamide: A B vitamin that improves aging facial skin appearance, Dermatologic Surgery 2005.</li>
+            <li>Draelos ZD và cộng sự, niacinamide 2% giảm tiết bã nhờn, Journal of Cosmetic and Laser Therapy 2006.</li>
+            <li>Kornhauser A và cộng sự, Applications of hydroxy acids: classification, mechanisms, and photoactivity, Clinical, Cosmetic and Investigational Dermatology 2010; báo cáo an toàn CIR về axit glycolic, lactic (≤ 10%, pH ≥ 3,5).</li>
+            <li>Pinnell SR và cộng sự, Topical L-ascorbic acid: percutaneous absorption studies, Dermatologic Surgery 2001.</li>
+            <li>Kafi R và cộng sự, Improvement of naturally aged skin with vitamin A (retinol), Archives of Dermatology 2007.</li>
+            <li>Lodén M, Role of topical emollients and moisturizers in the treatment of dry skin barrier disorders, American Journal of Clinical Dermatology 2003.</li>
+            <li>Bassett IB và cộng sự, A comparative study of tea-tree oil versus benzoylperoxide in the treatment of acne, Medical Journal of Australia 1990.</li>
+            <li>MFDS Hàn Quốc: danh mục hoạt chất mỹ phẩm chức năng (adenosine 0,04% cải thiện nếp nhăn, niacinamide 2–5% làm sáng).</li>
+          </ul>
+        </details>
     </DocLayout>
   )
 }

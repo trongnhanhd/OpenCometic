@@ -9,7 +9,7 @@ import { PifChecklist, PifProgress } from '@/components/pif/Readiness'
 import { FileSlot, TestForm } from '@/components/pif/Fields'
 import FixPanel, { ClaimFields } from '@/components/pif/FixPanel'
 import TrialStep, { hasSamples, type TrialMake } from '@/components/pif/TrialStep'
-import OpenOnHash from '@/components/pif/OpenOnHash'
+import OpenOnHash from '@/components/OpenOnHash'
 import { getViewer } from '@/lib/supabase/server'
 import { HEAVY_METALS, MICRO_TAMC, PATHOGENS, STABILITY_REQUIRED_BELOW, TEST_KIND_VI, progress, restricted } from '@/lib/pif'
 import { DOSSIER_SELECT, loadReadiness, normSnapshot, type DossierRow, type TestRow } from '@/lib/pif-load'
@@ -123,7 +123,7 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
             </>
           ) : undefined}
         />
-        <OpenOnHash />
+        <OpenOnHash prefix="muc-" />
         {canEdit && (
           <div className="row" id="danh-dau">
             {d.status !== 'ready' && (

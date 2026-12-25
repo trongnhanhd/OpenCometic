@@ -30,7 +30,7 @@ function Kpis({ stats: s }: { stats: AdminStats }) {
         <Kpi label="Doanh thu gói Pro, Business" value={formatVnd(s.revenue.month_plan_vnd)} hint={`${nf(s.orders_month.plan_paid)} trong ${nf(s.orders_month.plan)} đơn đã trả tiền`} href="/admin/don-hang?loai=goi&tt=PAID" />
         <Kpi label="Doanh thu bộ kit" value={formatVnd(s.revenue.month_kit_vnd)} hint={`${nf(s.orders_month.kit)} đơn${s.orders_month.kit_cancelled ? `, không tính ${nf(s.orders_month.kit_cancelled)} đã huỷ` : ''}`} href="/admin/don-hang" />
         <Kpi label="Công thức chờ duyệt" value={nf(s.recipes.pending)} hint={`${nf(s.recipes.approved)} đang đăng${s.recipes.taken_down ? `, ${nf(s.recipes.taken_down)} đã gỡ` : ''}`} href="/admin/recipes" />
-        <Kpi label="Lượt bấm link mua" value={nf(s.clicks.month)} hint={`Từ trước tới nay ${nf(s.clicks.total)}`} href="/admin/link-mua" />
+        <Kpi label="Lượt bấm link mua" value={nf(s.clicks.month)} hint={`Từ trước tới nay ${nf(s.clicks.total)}`} href="/admin/kho?xem=link" />
       </div>
       <p className="small muted">Tổng thực nhận tháng này {formatVnd(s.revenue.month_vnd)}{s.revenue.month_custom_vnd > 0 && `, trong đó đặt riêng ${formatVnd(s.revenue.month_custom_vnd)}`}. Từ trước tới nay {formatVnd(s.revenue.total_vnd)}.</p>
     </section>

@@ -31,7 +31,7 @@ export default async function SavedPage() {
       <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Đã lưu</span></nav>
       <header className="page-head">
         <h1>Đã lưu</h1>
-        <p className="lead">Công thức bạn lưu và các bộ bạn gom theo chủ đề. Chỉ bạn thấy trang này, trừ bộ sưu tập bạn để công khai.</p>
+        <p className="lead">Công thức bạn lưu và các bộ bạn gom theo chủ đề; chỉ bạn thấy, trừ bộ bạn để công khai.</p>
       </header>
       <Flash />
 

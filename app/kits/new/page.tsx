@@ -31,7 +31,7 @@ export default async function NewKitPage({ searchParams }: { searchParams: Promi
   const head = (
     <header className="page-head">
       <h1>Đăng bán bộ kit cho “{r.title_vi}”</h1>
-      <p className="lead">Bộ nguyên liệu cân sẵn theo đúng tỷ lệ công thức, để người mua về tự làm. Mỗi công thức có thể có nhiều bộ kit của nhiều thành viên.</p>
+      <p className="lead">Bộ nguyên liệu cân sẵn theo đúng tỷ lệ công thức, để người mua về tự làm.</p>
     </header>
   )
 

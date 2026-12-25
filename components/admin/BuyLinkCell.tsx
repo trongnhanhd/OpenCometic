@@ -6,7 +6,7 @@ import { saveBuyLink } from '@/app/admin/kho/actions'
 import { PLATFORM, readShopUrl, type StoredLink } from '@/lib/buy-links'
 import { useConfirm } from './ConfirmDialog'
 
-/** Ô link mua: dán link và tên nhà bán, Enter để lưu, Esc để bỏ. Nguyên liệu có từ hai link trở lên thì sửa ở trang Link mua. */
+/** Ô link mua: dán link và tên nhà bán, Enter để lưu, Esc để bỏ. Nguyên liệu có từ hai link trở lên thì sửa ở tab Link mua. */
 export default function BuyLinkCell({ id, name, links, onSaved }: { id: string; name: string; links: StoredLink[]; onSaved: (links: StoredLink[]) => void }) {
   const [open, setOpen] = useState(false)
   const [error, setError] = useState('')
@@ -15,7 +15,7 @@ export default function BuyLinkCell({ id, name, links, onSaved }: { id: string; 
   const [confirm, dialog] = useConfirm()
   const old = links[0] ?? null
 
-  if (links.length > 1) return <Link className="small" href={`/admin/link-mua#mon-${id}`}>{links.length} link, mở để sửa</Link>
+  if (links.length > 1) return <Link className="small" href={`/admin/kho?xem=link#mon-${id}`}>{links.length} link, mở để sửa</Link>
   if (!open) {
     return (
       <button type="button" className="cell-view" aria-label={`Sửa link mua của ${name}`} onClick={() => { setError(''); setUrl(old?.url ?? ''); setOpen(true) }}>

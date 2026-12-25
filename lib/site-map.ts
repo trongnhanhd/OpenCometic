@@ -33,7 +33,7 @@ export const SITE_MAP: Record<StopKey, Sub[]> = {
     { title: 'Loại da phù hợp', href: (r) => `${r}#loai-da`, ids: ['loai-da'] },
     { title: 'Đặt công thức riêng', href: '/exclusive', at: /^\/exclusive(\/|$)/ },
     { title: 'Hướng dẫn', href: '/guide', at: /^\/(guide|about|offline)$/ },
-    { title: 'Của tôi', href: '/my', at: /^\/(my|my\/account|my\/(gioi-thieu|cua-hang|cua-hang\/bao-cao|tiep-thi|trang-rieng)|huy-thu|nang-cap(\/cua-hang-mau)?|login|admin\/premium|admin\/link-mua|admin\/bo-kit|admin\/kho|admin\/don-hang|admin\/don-hang\/phieu|admin\/shops|admin\/promotions|admin\/requests)$/ },
+    { title: 'Của tôi', href: '/my', at: /^\/(my|my\/account|my\/(gioi-thieu|cua-hang|cua-hang\/bao-cao|tiep-thi|trang-rieng)|huy-thu|nang-cap(\/cua-hang-mau)?|login|admin\/premium|admin\/bo-kit|admin\/kho|admin\/don-hang|admin\/don-hang\/phieu|admin\/shops|admin\/promotions|admin\/requests)$/ },
     { title: 'Trình soạn', href: '/recipes/new', at: /^\/recipes\/(new|[^/]+\/edit)$/, quiet: true },
     { title: 'Đóng góp công thức', href: '/recipes/dong-gop', at: /^\/recipes\/dong-gop$/, quiet: true },
   ],

@@ -27,9 +27,7 @@ export default async function AdminPhotosPage() {
     <>
       <header className="page-head">
         <h1>Duyệt ảnh thành phẩm</h1>
-      <p className="lead">
-        Chỉ duyệt ảnh chụp sản phẩm hoặc quá trình làm, không có khuôn mặt, thông tin cá nhân hay quảng cáo. Ẩn ảnh cần ghi lý do để người đăng biết.
-      </p>
+      <p className="lead">Chỉ duyệt ảnh sản phẩm hoặc quá trình làm, không có khuôn mặt, thông tin cá nhân hay quảng cáo; ẩn ảnh cần ghi lý do.</p>
       </header>
       <Flash />
       {items.length === 0 && <p className="muted">Không có ảnh nào đang chờ duyệt.</p>}

@@ -55,7 +55,7 @@ export function profileFindings(p: ProfileInput, sk: Skeleton): Finding[] {
   if (!p.climate_zone) missing.push('vùng khí hậu')
   if (!p.sun_exposure) missing.push('mức tiếp xúc nắng')
   if (missing.length) {
-    add('miss', 'Hồ sơ', 'info', `Chưa ghi ${missing.join(', ')}: phần đánh giá kết cấu và khả năng thấm đang dùng mức mặc định.`, 'Mở “Sửa hồ sơ” bên dưới và điền thêm, đánh giá sẽ bám sát bạn hơn.')
+    add('miss', 'Hồ sơ', 'info', `Chưa ghi ${missing.join(', ')}: phần đánh giá kết cấu và khả năng thấm đang dùng mức mặc định.`, 'Mở Hồ sơ da, bấm “Sửa hồ sơ” và điền thêm, đánh giá sẽ bám sát bạn hơn.')
   } else {
     add('miss', 'Hồ sơ', 'good', `Đã đủ thông tin nền: ${label(AGE_GROUP, p.age_group!).toLowerCase()}, ${label(CLIMATE_ZONE, p.climate_zone!).toLowerCase()}, ${label(SUN_EXPOSURE, p.sun_exposure!).toLowerCase()}.`)
   }

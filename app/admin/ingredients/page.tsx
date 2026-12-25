@@ -47,10 +47,8 @@ export default async function AdminIngredientsPage() {
     <>
       <header className="page-head">
         <h1>Đề xuất nguyên liệu</h1>
-      <p className="lead">
-        Đối chiếu tên INCI với CosIng, kiểm tra công dụng và liều dùng theo nguồn. Duyệt sẽ thêm nguyên liệu vào thư viện (trạng thái đã duyệt)
-        với mã bạn đặt; giới hạn pháp lý và cảnh báo thêm sau ở Table Editor. Từ chối cần ghi lý do để người đề xuất biết.
-      </p>
+      <p className="lead">Đối chiếu tên INCI với CosIng, kiểm tra công dụng và liều theo nguồn; từ chối cần ghi lý do.</p>
+      <p className="small muted m-0">Duyệt xong, thêm giới hạn pháp lý và cảnh báo cho chất mới ở Table Editor.</p>
       </header>
       <Flash />
       {items.length === 0 && <p className="muted">Không có đề xuất nào đang chờ.</p>}

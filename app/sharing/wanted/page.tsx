@@ -80,10 +80,7 @@ export default async function WantedPage({ searchParams }: { searchParams: Promi
       <div>
         <header className="page-head">
           <h1>Tin cần nguyên liệu</h1>
-          <p className="lead">
-            Chỉ cần 20 g mà cửa hàng bán chai 500 g? Đăng tin cần, thành viên cùng tỉnh có sẵn nguyên liệu đó trong tủ sẽ được báo
-            và chia lẻ hoặc tặng cho bạn. Tủ của họ vẫn riêng tư: bạn chỉ thấy người chủ động trả lời.
-          </p>
+          <p className="lead">Đăng chất bạn cần, thành viên cùng tỉnh đang có trong tủ sẽ được báo; bạn chỉ thấy người chủ động trả lời.</p>
         </header>
         <Flash />
 

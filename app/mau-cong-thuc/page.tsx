@@ -47,10 +47,7 @@ export default async function TemplatesPage({ searchParams }: { searchParams: Pr
     <>
       <header className="page-head">
         <h1>Mẫu công thức</h1>
-        <p className="lead">
-          Khung sẵn cho từng loại sản phẩm, viết cho khí hậu nóng ẩm Việt Nam: % từng pha, pH, cách làm, dụng cụ và cách kiểm độ ổn định.
-          Chọn một mẫu rồi mở trong phòng pha chế để chỉnh thành công thức của bạn.
-        </p>
+        <p className="lead">Khung % từng pha, pH, cách làm và cách thử cho từng loại sản phẩm, viết cho khí hậu nóng ẩm Việt Nam.</p>
       </header>
 
       <div className="filter-panel template-filter">

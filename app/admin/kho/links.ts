@@ -10,8 +10,8 @@ const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
 
 async function done(table: string, kind: 'ok' | 'err', message: string): Promise<never> {
   await setFlash(kind, message)
-  revalidatePath('/admin/link-mua')
-  redirect(`/admin/link-mua${table === 'equipment' ? '?loai=dung-cu' : ''}`)
+  revalidatePath('/admin/kho')
+  redirect(`/admin/kho?xem=link${table === 'equipment' ? '&loai=dung-cu' : ''}`)
 }
 
 async function edit(form: FormData, change: (links: StoredLink[]) => StoredLink[], ok: string): Promise<never> {

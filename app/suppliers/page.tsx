@@ -70,10 +70,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
       <div>
         <header className="page-head">
           <h1>Nơi mua nguyên liệu</h1>
-          <p className="lead">
-            Danh bạ do thành viên đóng góp: cửa hàng được điều hành viên duyệt trước khi hiện, thành viên ghi cửa hàng bán nguyên liệu nào
-            và chấm điểm sau khi mua. Cửa hàng không trả tiền để có mặt hay được xếp cao hơn trong danh bạ này.
-          </p>
+          <p className="lead">Cửa hàng do thành viên đóng góp và điều hành viên duyệt; không cửa hàng nào trả tiền để có mặt hay được xếp cao hơn.</p>
         </header>
         <Flash />
         <form className="filter-panel" method="get">

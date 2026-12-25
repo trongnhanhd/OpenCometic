@@ -27,10 +27,7 @@ export default async function AdminAppealsPage() {
     <>
       <header className="page-head">
         <h1>Xét kháng nghị</h1>
-      <p className="lead">
-        Đọc nội dung và lý do kháng nghị. Chấp nhận: nội dung bị ẩn được hiện lại; công thức / cảnh báo bị trả về quay lại hàng chờ duyệt.
-        Giữ nguyên: nội dung không đổi. Cả hai đều cần ghi lý do để người kháng nghị biết.
-      </p>
+      <p className="lead">Chấp nhận thì nội dung hiện lại hoặc về hàng chờ duyệt, giữ nguyên thì không đổi; cả hai đều cần ghi lý do.</p>
       </header>
       <Flash />
       {items.length === 0 && <p className="muted">Không có kháng nghị nào đang chờ.</p>}

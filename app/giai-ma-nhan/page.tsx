@@ -175,10 +175,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
     <>
       <header className="page-head">
         <h1>Phân tích thành phần mỹ phẩm</h1>
-        <p className="lead">
-          Dán bảng thành phần trên nhãn một sản phẩm để biết có chất cấm hay dễ gây dị ứng không, hợp loại da nào, mỗi chất khoảng bao
-          nhiêu phần trăm, và tự pha được bản tương tự ở nhà hay không.
-        </p>
+        <p className="lead">Dán bảng thành phần trên nhãn để biết có chất cấm hay dễ gây dị ứng không, hợp da nào và tự pha được bản tương tự không.</p>
         <div className="chips">
           {user ? (
             quota?.limit == null ? (

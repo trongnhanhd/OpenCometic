@@ -123,9 +123,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
       <div className="lib-page">
         <header className="page-head">
           <h1>Thư viện nguyên liệu</h1>
-          <p className="lead">
-            Chọn một nhóm để duyệt, hoặc tìm theo tên. Bấm “+ Khay” để nhặt nguyên liệu dựng công thức, “+ Tủ” để ghi vào {user ? <Link href="/my/pantry">tủ của bạn</Link> : 'tủ của bạn'}.
-          </p>
+          <p className="lead">Tìm nguyên liệu, nhặt vào khay để dựng công thức hoặc ghi vào {user ? <Link href="/my/pantry">tủ của bạn</Link> : 'tủ của bạn'}.</p>
         </header>
         <Flash />
 

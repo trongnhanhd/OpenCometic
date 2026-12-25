@@ -17,8 +17,7 @@ export const ADMIN_NAV: AdminGroup[] = [
   {
     key: 'nguyen-lieu', label: 'Nguyên liệu', icon: 'science',
     items: [
-      { href: '/admin/kho', label: 'Giá, tồn kho', icon: 'payments' },
-      { href: '/admin/link-mua', label: 'Link mua', icon: 'shopping_cart' },
+      { href: '/admin/kho', label: 'Giá, tồn kho, link mua', icon: 'payments' },
       { href: '/admin/ingredients', label: 'Đề xuất mới', icon: 'add_circle' },
       { href: '/admin/guides', label: 'Hướng dẫn dùng', icon: 'biotech' },
     ],

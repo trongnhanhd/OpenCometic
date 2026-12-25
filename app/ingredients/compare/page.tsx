@@ -168,10 +168,7 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
     <article>
       <header className="page-head">
         <h1>So sánh nguyên liệu</h1>
-        <p className="lead">
-          Đặt tối đa {MAX} nguyên liệu cạnh nhau để chọn thứ phù hợp hoặc tìm nguyên liệu thay thế. Ô tô xanh là giá trị tốt nhất trong nhóm; chức
-          năng tô xanh là chức năng chung của tất cả.
-        </p>
+        <p className="lead">Đặt tối đa {MAX} nguyên liệu cạnh nhau để chọn hoặc tìm chất thay thế; tô xanh là giá trị tốt nhất và chức năng chung.</p>
       </header>
 
       <section className="card cmp-fn" id="theo-chuc-nang" aria-labelledby="theo-chuc-nang-h">

@@ -97,9 +97,7 @@ export default async function AdminPage() {
     <div>
       <header className="page-head">
         <h1>Tổng quan</h1>
-        <p className="lead">
-          Bạn đang đăng nhập với vai trò <span className="chip mint">{profile?.role}</span>. Mọi lần chuyển trạng thái đều được ghi vào lịch sử bên dưới.
-        </p>
+        <p className="lead">Vai trò của bạn là <span className="chip mint">{profile?.role}</span>, mọi lần chuyển trạng thái đều ghi ở lịch sử bên dưới.</p>
       </header>
       <Flash />
       {isAdmin && <AdminOverview stats={stats as AdminStats | null} orders={(packing ?? []) as OrderToPack[]} toPack={kitsToShip ?? 0} />}

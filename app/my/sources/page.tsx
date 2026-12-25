@@ -97,10 +97,7 @@ export default async function MySourcesPage({ searchParams }: { searchParams: Pr
     <>
       <header className="page-head">
         <h1>Nguồn nguyên liệu riêng</h1>
-        <p className="lead">
-          Sổ tay cho nguyên liệu bạn tự tìm nguồn hoặc tự làm: mua ở đâu, cách chiết hay ngâm, ghi chú tìm hiểu, tài liệu, giá vốn và hạn dùng.
-          Nối mỗi nguồn với nguyên liệu tương đương trong thư viện để dùng nó khi lên công thức. Chỉ bạn thấy sổ này.
-        </p>
+        <p className="lead">Sổ tay nguyên liệu tự tìm hoặc tự làm: mua ở đâu, cách chiết hay ngâm, giá vốn và hạn dùng; chỉ bạn thấy.</p>
       </header>
       <Flash />
 

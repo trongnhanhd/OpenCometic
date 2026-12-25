@@ -49,10 +49,7 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
       <div>
         <header className="page-head">
           <h1>Bộ kit nguyên liệu</h1>
-          <p className="lead">
-            Bộ nguyên liệu cân sẵn đúng tỷ lệ công thức, do thành viên Pro đăng bán. Không phải mua cả chai lớn cho một mẻ nhỏ:
-            đặt bộ kit, về làm theo từng bước trên trang công thức.
-          </p>
+          <p className="lead">Nguyên liệu do thành viên Pro cân sẵn theo đúng công thức, vừa đủ cho một mẻ nhỏ.</p>
         </header>
         <Flash />
 

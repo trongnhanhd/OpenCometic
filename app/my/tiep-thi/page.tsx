@@ -57,7 +57,7 @@ export default async function AffiliatePage() {
     <>
       <header className="page-head">
         <h1>Tiếp thị liên kết</h1>
-        <p className="lead">Chia sẻ bộ kit của cửa hàng bằng liên kết riêng. Khách mua trong {AFFILIATE_DAYS} ngày thì cửa hàng trả hoa hồng cho bạn.</p>
+        <p className="lead">Chia sẻ bộ kit bằng liên kết riêng; khách mua trong {AFFILIATE_DAYS} ngày thì cửa hàng trả hoa hồng cho bạn.</p>
       </header>
       <Flash />
 

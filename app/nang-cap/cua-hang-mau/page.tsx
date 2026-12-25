@@ -31,7 +31,7 @@ export default async function SampleShopPage() {
       <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/nang-cap">Các gói và giá</Link><span aria-hidden="true">/</span><span>Cửa hàng mẫu</span></nav>
       <header className="page-head">
         <h1>Cửa hàng mẫu của gói Business</h1>
-        <p className="lead">Một bộ kit, một khuyến mãi, hai người bán giúp. Xem tiền của mỗi đơn đi đâu.</p>
+        <p className="lead">Xem tiền của mỗi đơn đi đâu, với một bộ kit, một khuyến mãi và hai người bán giúp.</p>
       </header>
       <p className="notice small">Đây là ví dụ minh hoạ. Bộ kit, giá và số liệu bên dưới do chúng tôi đặt ra, không phải cửa hàng có thật.</p>
 

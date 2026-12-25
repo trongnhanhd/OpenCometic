@@ -73,7 +73,7 @@ export default async function MakePage({ params, searchParams }: { params: Promi
       <RecipeJourney slug={r.slug} />
       <header className="page-head">
         <h1>Làm từng bước</h1>
-        <p className="lead">{r.title_vi}: mỗi bước hiện dụng cụ cần dùng, lượng cân theo cỡ mẻ, nhiệt độ mục tiêu và hẹn giờ. Đánh dấu khi xong để không bỏ sót.</p>
+        <p className="lead">{r.title_vi}: mỗi bước có dụng cụ cần dùng, lượng cân theo cỡ mẻ, nhiệt độ và hẹn giờ.</p>
       </header>
       {trial && <p className="notice"><strong>Mẻ thử, công thức chưa được duyệt.</strong> Chỉ làm mẻ nhỏ để tự thử, chưa tặng hay bán. Mẻ bạn ghi chỉ bạn và điều hành viên thấy cho tới khi công thức xuất bản.</p>}
       {r.steps.length === 0 ? (

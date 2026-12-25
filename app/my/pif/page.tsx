@@ -74,10 +74,8 @@ export default async function PifListPage({ searchParams }: { searchParams: Prom
       />
       <header className="page-head">
         <h1>Hồ sơ sản phẩm (PIF)</h1>
-        <p className="lead">
-          Bản nháp hồ sơ theo quy định ASEAN (<Term k="pif">PIF là gì?</Term>) và danh sách việc còn thiếu, để mang tới xưởng gia công đạt CGMP-ASEAN.
-          Trang không công bố sản phẩm và không thay cho đánh giá an toàn có chữ ký.
-        </p>
+        <p className="lead">Bản nháp hồ sơ theo quy định ASEAN (<Term k="pif">PIF là gì?</Term>) và việc còn thiếu, để mang tới xưởng gia công đạt CGMP-ASEAN.</p>
+        <p className="small muted m-0">Trang không công bố sản phẩm và không thay cho đánh giá an toàn có chữ ký.</p>
       </header>
       <div className="pif-flash"><Flash /></div>
 

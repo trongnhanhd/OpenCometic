@@ -63,7 +63,7 @@ export default async function About() {
           <li>Điểm = 60 + tổng điểm cộng trừ, giới hạn 5–98. Từ 80 là rất phù hợp, 65–79 phù hợp, 50–64 cân nhắc, dưới 50 không khuyến nghị.</li>
         </ol>
         <p>
-          Với hồ sơ da đã lưu, trang <a href="/my/skin">Hồ sơ da</a> gợi ý công thức hợp nhất: điểm loại da được pha thêm điểm da nhạy cảm
+          Với hồ sơ da đã lưu, trang <a href="/skin-match">Hợp với làn da</a> gợi ý công thức hợp nhất: điểm loại da được pha thêm điểm da nhạy cảm
           theo mức độ nhạy cảm, cộng điểm khi công thức hỗ trợ vấn đề da của bạn, và loại các công thức trái ưu tiên (không hương liệu,
           không tinh dầu, thuần chay, không dầu hạt) hoặc có retinoid khi bạn đang mang thai, cho con bú. Kết quả là gợi ý tham khảo,
           không thay thế việc thử trên một vùng da nhỏ.

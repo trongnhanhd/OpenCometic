@@ -27,10 +27,8 @@ export default async function MyAppealsPage() {
     <>
       <header className="page-head">
       <h1>Kháng nghị</h1>
-      <p className="lead">
-        Nếu bạn cho rằng nội dung của mình bị ẩn hoặc bị trả về không đúng, hãy gửi kháng nghị kèm lý do. Một quản trị viên (không phải người ra
-        quyết định ban đầu, khi có thể) sẽ xem xét. Với công thức và cảnh báo bị trả về, cách nhanh nhất thường là sửa theo ghi chú rồi gửi lại.
-      </p>
+      <p className="lead">Gửi kháng nghị kèm lý do khi bạn cho rằng nội dung của mình bị ẩn hoặc trả về không đúng.</p>
+      <p className="small muted m-0">Một quản trị viên xem xét, khi có thể là người khác với người ra quyết định. Công thức và cảnh báo bị trả về thì sửa theo ghi chú rồi gửi lại thường nhanh hơn.</p>
       </header>
       <Flash />
 

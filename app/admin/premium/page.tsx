@@ -55,7 +55,7 @@ export default async function AdminPremium() {
     <>
       <header className="page-head">
         <h1>Giá gói và sao kê</h1>
-        <p className="lead">Tiền vào qua SePay, hạn gói của thành viên và giá bán. Đơn mua gói nằm ở trang <Link href="/admin/don-hang?loai=goi">Đơn hàng</Link>.</p>
+        <p className="lead">Tiền vào qua SePay, hạn gói của thành viên và giá bán; đơn mua gói nằm ở trang <Link href="/admin/don-hang?loai=goi">Đơn hàng</Link>.</p>
       </header>
       <Flash />
       {!paymentConfigured() && (

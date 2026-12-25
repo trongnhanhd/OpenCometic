@@ -21,9 +21,7 @@ export default async function AdminCommunityPage({ searchParams }: { searchParam
       <p className="small admin-sublinks"><Link href="/community">Cộng đồng</Link></p>
       <header className="page-head">
         <h1>Kiểm duyệt cộng đồng</h1>
-      <p className="lead">
-        Tin luật và tin tức của thành viên chờ ở đây. Mở nguồn, đối chiếu nội dung với văn bản gốc rồi duyệt; nếu sai hoặc không có nguồn tin cậy thì ẩn và ghi lý do.
-      </p>
+      <p className="lead">Đối chiếu tin với văn bản gốc rồi duyệt; tin sai hoặc không có nguồn tin cậy thì ẩn và ghi lý do.</p>
       </header>
       <Flash />
       <p className="small">
