@@ -59,11 +59,16 @@ export type Ranks = {
   sellers: Map<string, number>
 }
 
-/** Sắp xếp, trả về mảng mới. Bằng nhau thì theo tên; tên hoá học bắt đầu bằng số hay dấu (1,2-…) xuống cuối. */
-export function sortRows<T extends Row>(rows: T[], sort: Sort, r: Ranks): T[] {
+/** So hai tên theo tiếng Việt; tên hoá học bắt đầu bằng số hay dấu (1,2-…) xuống cuối */
+export function nameOrder(): (a: string, b: string) => number {
   const collator = new Intl.Collator('vi')
   const symbol = (n: string) => (/^\p{L}/u.test(n) ? 0 : 1)
-  const byName = (a: T, b: T) => symbol(a.name_vi) - symbol(b.name_vi) || collator.compare(a.name_vi, b.name_vi)
+  return (a, b) => symbol(a) - symbol(b) || collator.compare(a, b)
+}
+
+/** Sắp xếp, trả về mảng mới. Bằng nhau thì theo tên. */
+export function sortRows<T extends Row>(rows: T[], sort: Sort, r: Ranks): T[] {
+  const byName = nameOrder()
   const desc = (m: Map<string, number>) => (a: T, b: T) => (m.get(b.id) ?? 0) - (m.get(a.id) ?? 0)
   const big = Number.MAX_SAFE_INTEGER
   const by: Record<Sort, (a: T, b: T) => number> = {
@@ -73,5 +78,5 @@ export function sortRows<T extends Row>(rows: T[], sort: Sort, r: Ranks): T[] {
     rating: desc(r.stars),
     sellers: desc(r.sellers),
   }
-  return [...rows].sort((a, b) => by[sort](a, b) || byName(a, b))
+  return [...rows].sort((a, b) => by[sort](a, b) || byName(a.name_vi, b.name_vi))
 }

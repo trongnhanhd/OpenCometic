@@ -2,6 +2,7 @@ import { unstable_cache } from 'next/cache'
 import type { LabData, LabIngredient, LabLimit } from './lab'
 import type { HlbInfo, HlbKind } from './hlb'
 import { loadApproved } from './approved-ingredients'
+import { loadLibraryStats } from './library-load'
 import { readAll } from './read-all'
 import { createPublicClient } from './supabase/server'
 
@@ -17,9 +18,10 @@ export function toHlbInfo(h: { hlb: unknown; required_hlb: unknown; kind: unknow
  */
 export async function loadLabData(): Promise<LabData> {
   try {
-    const [base, ings] = await Promise.all([cachedLabBase(), loadApproved()])
+    const [base, ings, { used }] = await Promise.all([cachedLabBase(), loadApproved(), loadLibraryStats()])
     if (ings.error) throw ings.error
     const { ingTraits, ...rest } = base
+    const uses = new Map(used.map((u) => [u.ingredient_id, u.recipe_count]))
     return {
       ...rest,
       ingredients: ings.data.map((i): LabIngredient => {
@@ -40,6 +42,7 @@ export async function loadLabData(): Promise<LabData> {
           comedogenic: t?.comedogenic ?? 0,
           ...((i.comedogenic_rating ?? 0) >= 3 && i.comedogenic_basis !== 'estimate' && { clog: Number(i.comedogenic_rating) }),
           ...((i.irritation_risk ?? 0) >= 4 && { harsh: true }),
+          ...(uses.has(i.id) && { used: uses.get(i.id) }),
         }
       }),
     }

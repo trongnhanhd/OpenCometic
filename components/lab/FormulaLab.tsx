@@ -22,7 +22,8 @@ import LiveSkinBar from './LiveSkinBar'
 import { useSkinProfile } from '../skin/SkinProfileProvider'
 import KitDrawer from '../kit/KitDrawer'
 import MadeLink from '../made/MadeLink'
-import IngredientPick, { loadFullList, pickOptions } from '../IngredientPick'
+import IngredientPick, { loadFullList } from '../IngredientPick'
+import { pickOptions } from '@/lib/ingredient-pick'
 
 export type LabProfile = ProfileInput & { id: string; name: string; is_default: boolean }
 

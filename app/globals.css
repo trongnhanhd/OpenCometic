@@ -1747,9 +1747,12 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .lab-rows td { padding: 0.2rem 0.2rem 0.2rem 0; vertical-align: top; }
 .ing-pick { position: relative; }
 .ing-pick input { width: 100%; }
-.ing-pick ul { position: absolute; z-index: 20; inset: calc(100% + 2px) auto auto 0; width: max(100%, 18rem); max-width: 80vw; max-height: 16rem; overflow-y: auto; margin: 0; padding: 0.25rem; list-style: none; background: var(--surface-lowest); border: 1px solid var(--line); border-radius: var(--radius-sm); box-shadow: 0 6px 20px rgb(0 0 0 / 0.15); }
-.ing-pick li { padding: 0.4rem 0.5rem; border-radius: var(--radius-sm); cursor: pointer; }
-.ing-pick li[aria-selected='true'] { background: var(--surface-low); }
+.ing-list { position: fixed; inset: auto; overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 0.25rem; list-style: none; color: var(--ink); background: var(--surface-lowest); border: 1px solid var(--line); border-radius: var(--radius-sm); box-shadow: 0 6px 20px rgb(0 0 0 / 0.15); font-weight: 400; }
+.ing-list li { padding: 0.4rem 0.5rem; border-radius: var(--radius-sm); }
+.ing-list [role='option'] { cursor: pointer; }
+.ing-list [aria-selected='true'] { background: var(--surface-low); }
+.ing-list .ing-list-head { font-size: 0.75rem; font-weight: 600; color: var(--muted); }
+.ing-ban { margin-left: 0.35rem; font-size: 0.75rem; font-weight: 600; color: var(--danger); white-space: nowrap; }
 .lab-rows .num { text-align: right; width: 5.5rem; }
 .lab-rows input.pct { width: 5rem; text-align: right; font-variant-numeric: tabular-nums; }
 .lab-rows .icon-btn { font-size: 1.2rem; line-height: 1; padding: 0.3rem 0.5rem; background: none; border: 0; color: var(--muted); cursor: pointer; }
