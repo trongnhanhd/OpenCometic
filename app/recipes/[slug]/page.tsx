@@ -24,7 +24,7 @@ import { endorseRecipe, withdrawEndorsement } from './endorse-actions'
 import { ENDORSEMENT_SELECT, type Endorsement } from '@/lib/endorsements'
 import { SITE_URL } from '@/lib/supabase/env'
 import {
-  CATEGORY, COST, DIFFICULTY, EXCLUSIVE_LICENSE_NAME, LICENSE_NAME, LICENSE_URL, PREMIUM_LICENSE_NAME, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, SKIN_TYPE, WARNING_CATEGORY, formatVnd, label, viPercents,
+  CATEGORY, COST, DIFFICULTY, EXCLUSIVE_LICENSE_NAME, LICENSE_NAME, LICENSE_URL, PREMIUM_LICENSE_NAME, PRODUCT_TYPE, RECIPE_STATUS, SEVERITY, SKIN, SKIN_TYPE, WARNING_CATEGORY, formatVnd, label, viNumber, viPercents,
 } from '@/lib/labels'
 import Warnings from '@/components/Warnings'
 import { splitWarnings, visibleWarnings } from '@/lib/warning-tabs'
@@ -57,6 +57,8 @@ import PhHelper from './PhHelper'
 import { addToCollection } from '@/app/collections/actions'
 import { changeStatusAction, forkRecipeAction, saveRegionsAction, setVisibilityAction } from '../editor-actions'
 import { addComment, deleteComment, logMake, moderateComment, proposeWarning, toggleFavorite } from './actions'
+import Vial, { VialKey } from '@/components/recipes/Vial'
+import { vialLayers, vialShape } from '@/lib/vial'
 import RecipeJourney from '@/components/journey/RecipeJourney'
 import ProtectedContent from '@/components/ProtectedContent'
 import { viewerMark } from '@/lib/protect'
@@ -659,7 +661,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             </div>
           </div>
           <dl className="facts">
-            {r.ph_min != null && <><dt>pH mục tiêu</dt><dd>{r.ph_min}–{r.ph_max}</dd></>}
+            {r.ph_min != null && <><dt>pH mục tiêu</dt><dd>{viNumber(r.ph_min)}–{viNumber(r.ph_max ?? r.ph_min)}</dd></>}
             <dt>Chứa nước</dt><dd>{r.contains_water ? 'Có, bắt buộc chất bảo quản' : 'Không'}</dd>
             {r.preservative_system.length > 0 && <><dt>Hệ bảo quản</dt><dd>{r.preservative_system.join(', ')}</dd></>}
             {r.estimated_shelf_life_months != null && <><dt>Hạn dùng ước tính</dt><dd>{r.estimated_shelf_life_months} tháng</dd></>}
@@ -1127,6 +1129,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   )
 
   // Công thức Pro và độc quyền: chặn sao chép và đóng dấu chìm tên người xem (tác giả và ban quản trị không bị chặn)
+  const layers = vialLayers(r.phases.flatMap((p) => p.items.map((i) => ({ id: i.ingredient.id, pct: Number(i.percentage), functions: i.ingredient.functions ?? [] }))))
   const protect = (isPremiumRecipe || r.visibility === 'exclusive') && !locked && !isAuthor && !isStaff
   const page = (
     <article>
@@ -1198,41 +1201,47 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       {kitEligible && !locked && <KitDrawer source={{ recipeId: r.id }} title={r.title_vi} selfBuyHref={`/recipes/${r.slug}/mua`} openNow={sp.kit === '1'} />}
 
       <header className="recipe-hero">
-        <div className="hero-badges">
-          {r.visibility === 'exclusive' && <span className="badge">Công thức độc quyền</span>}
-          {isPremiumRecipe && <span className="badge premium">Pro</span>}
-          {endorsements.length > 0 && <a href="#tham-dinh" className="badge endorsed">✓ Đã thẩm định bởi {endorsements.length} chuyên gia</a>}
+        <div className="recipe-hero-text">
+          <div className="hero-badges">
+            {r.visibility === 'exclusive' && <span className="badge">Công thức độc quyền</span>}
+            {isPremiumRecipe && <span className="badge premium">Pro</span>}
+            {endorsements.length > 0 && <a href="#tham-dinh" className="badge endorsed">✓ Đã thẩm định bởi {endorsements.length} chuyên gia</a>}
+          </div>
+          <h1>{r.title_vi}</h1>
+          {r.description_vi && <p className="lead">{r.description_vi}</p>}
+          <p className="small muted m-0">
+            {label(CATEGORY, r.category)} · {label(PRODUCT_TYPE, r.product_type)}
+            {!!stats?.rating_count && <> · <a href="#danh-gia">★ {Number(stats.avg_stars).toFixed(1).replace('.', ',')} ({stats.rating_count} đánh giá)</a></>}
+            {!!stats?.make_count && <> · {stats.make_count} lượt làm thử</>}
+          </p>
+          {scorable && <SkinMatchBadge match={(await skinMatch).get(r.id)} category={r.category} />}
+          {r.origin && (
+            <div className="muted small">
+              {r.is_new_version ? `Phiên bản ${r.version}, thay cho ` : 'Bản phái sinh của '}
+              <Link href={`/recipes/${r.origin.slug}`}>
+                {r.is_new_version ? `phiên bản ${r.origin.version}` : `“${r.origin.title_vi}” – ${r.origin.author_display}`}
+              </Link>
+              {' · '}<Link href={`/recipes/${r.slug}/compare`}>{r.is_new_version ? 'Xem thay đổi' : 'So sánh với bản gốc'}</Link>
+              {forkTree && <> · <a href="#cay-phai-sinh">Xem cây phái sinh</a></>}
+              {r.is_new_version && <> · <Link href={`/recipes/${r.slug}/history`}>Lịch sử phiên bản</Link></>}
+            </div>
+          )}
+          {!r.origin && forkTree && (
+            <div className="muted small">
+              Có {forkTree.size - 1} bản phái sinh từ công thức này · <a href="#cay-phai-sinh">Xem cây phái sinh</a>
+            </div>
+          )}
+          <dl className="hero-stats">
+            <div><dt>Độ khó</dt><dd>{label(DIFFICULTY, r.difficulty)}</dd></div>
+            {r.active_time_min != null && <div><dt>Thời gian làm</dt><dd className="mono">~{r.active_time_min} phút</dd></div>}
+            {r.ph_min != null && <div><dt>pH mục tiêu</dt><dd className="mono">{viNumber(r.ph_min)}–{viNumber(r.ph_max ?? r.ph_min)}</dd></div>}
+            {r.estimated_shelf_life_months != null && <div><dt>Hạn dùng</dt><dd className="mono">{r.estimated_shelf_life_months} tháng</dd></div>}
+          </dl>
         </div>
-        <h1>{r.title_vi}</h1>
-        {r.description_vi && <p className="lead">{r.description_vi}</p>}
-        <p className="small muted m-0">
-          {label(CATEGORY, r.category)} · {label(PRODUCT_TYPE, r.product_type)}
-          {!!stats?.rating_count && <> · <a href="#danh-gia">★ {Number(stats.avg_stars).toFixed(1)} ({stats.rating_count} đánh giá)</a></>}
-          {!!stats?.make_count && <> · {stats.make_count} lượt làm thử</>}
-        </p>
-        {scorable && <SkinMatchBadge match={(await skinMatch).get(r.id)} category={r.category} />}
-        {r.origin && (
-          <div className="muted small">
-            {r.is_new_version ? `Phiên bản ${r.version}, thay cho ` : 'Bản phái sinh của '}
-            <Link href={`/recipes/${r.origin.slug}`}>
-              {r.is_new_version ? `phiên bản ${r.origin.version}` : `“${r.origin.title_vi}” – ${r.origin.author_display}`}
-            </Link>
-            {' · '}<Link href={`/recipes/${r.slug}/compare`}>{r.is_new_version ? 'Xem thay đổi' : 'So sánh với bản gốc'}</Link>
-            {forkTree && <> · <a href="#cay-phai-sinh">Xem cây phái sinh</a></>}
-            {r.is_new_version && <> · <Link href={`/recipes/${r.slug}/history`}>Lịch sử phiên bản</Link></>}
-          </div>
-        )}
-        {!r.origin && forkTree && (
-          <div className="muted small">
-            Có {forkTree.size - 1} bản phái sinh từ công thức này · <a href="#cay-phai-sinh">Xem cây phái sinh</a>
-          </div>
-        )}
-        <dl className="hero-stats">
-          <div><dt>Độ khó</dt><dd>{label(DIFFICULTY, r.difficulty)}</dd></div>
-          {r.active_time_min != null && <div><dt>Thời gian làm</dt><dd className="mono">~{r.active_time_min} phút</dd></div>}
-          {r.ph_min != null && <div><dt>pH mục tiêu</dt><dd className="mono">{r.ph_min}–{r.ph_max}</dd></div>}
-          {r.estimated_shelf_life_months != null && <div><dt>Hạn dùng</dt><dd className="mono">{r.estimated_shelf_life_months} tháng</dd></div>}
-        </dl>
+        <figure className="recipe-hero-pic">
+          <Vial layers={layers} shape={vialShape(r.title_vi, r.category, r.product_type === 'rinse_off')} />
+          {layers.length > 0 && <figcaption><VialKey layers={layers} /></figcaption>}
+        </figure>
       </header>
 
       {made && <MadeBanner quote={made} slug={r.slug} admin={isAdmin} />}

@@ -5,7 +5,7 @@ import Icon from '@/components/Icon'
 import RecipeJourney from '@/components/journey/RecipeJourney'
 import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe } from '@/lib/recipes'
-import { formatVnd } from '@/lib/labels'
+import { formatVnd, viNumber } from '@/lib/labels'
 import { shortfall } from '@/lib/ingredients'
 import { OFFER_KIND, fmtAmount, myArea, offerPrice } from '@/lib/sharing'
 import BuyTabs from '@/components/recipes/BuyTabs'
@@ -185,10 +185,10 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
                       <div className="row-sub">
                         {x.ingredient.inci_name}
                         {x.have && <> · <strong>đủ trong tủ</strong>{x.amt != null && <> (còn {Math.round(Number(x.amt))} g)</>} · <button type="button" className="link-btn" data-kit-open data-kit-pick={x.ingredient.id} aria-haspopup="dialog" aria-label={`Mua thêm ${x.ingredient.name_vi}`}>Mua thêm</button></>}
-                        {x.partial && <> · <strong>tủ còn {Math.round(Number(x.amt))} g, mua thêm {x.buy < 10 ? x.buy.toFixed(1) : Math.round(x.buy)} g</strong></>}
+                        {x.partial && <> · <strong>tủ còn {Math.round(Number(x.amt))} g, mua thêm {viNumber(x.buy < 10 ? Math.round(x.buy * 10) / 10 : Math.round(x.buy))} g</strong></>}
                       </div>
                     </td>
-                    <td className="num mono-num">{x.grams < 1 ? x.grams.toFixed(2) : x.grams < 10 ? x.grams.toFixed(1) : Math.round(x.grams)} g</td>
+                    <td className="num mono-num">{viNumber(x.grams < 1 ? Math.round(x.grams * 100) / 100 : x.grams < 10 ? Math.round(x.grams * 10) / 10 : Math.round(x.grams))} g</td>
                     <td>
                       {x.best ? (
                         <>

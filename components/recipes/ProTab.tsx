@@ -6,9 +6,10 @@ import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfile
 import ProTemplates from '@/components/recipes/ProTemplates'
 import DesignForm from '@/components/recipes/DesignForm'
 import { loadMySkin, skinMatches } from '@/lib/my-skin'
-import { categoryIcon } from '@/lib/tile-icons'
+import { vialShape } from '@/lib/vial'
 import MadeLink from '../made/MadeLink'
 import SkinMatchBadge from '../skin/SkinMatchBadge'
+import Vial from './Vial'
 
 const REQ_CHIP: Record<string, string> = { quoted: 'ai', paid: 'mint', in_progress: 'mint', shipped: 'mint', delivered: 'mint', cancelled: 'danger' }
 type Req = { id: string; status: string; request_type: string; product_form: string; price_vnd: number | null; created_at: string; recipe: { slug: string; title_vi: string } | null }
@@ -102,18 +103,22 @@ export default async function ProTab({ dat, hs, q, loai }: { dat?: boolean; hs?:
         <>
           <div className="card-grid">
             {list.map((r) => (
-              <article key={r.id} className="card premium-tile">
-                <span className="tile-top"><Icon name={categoryIcon(r.category)} className="tile-icon" /><span className="chip ai">Pro{!isPremium && <> <Icon name="lock" /></>}</span></span>
-                <h3><Link className="title" href={`/recipes/${r.slug}`}>{r.title_vi}</Link></h3>
-                <SkinMatchBadge match={match.get(r.id)} category={r.category} />
-                <div className="chips">
-                  <span className="chip">{label(CATEGORY, r.category)}</span>
-                  <span className="chip">{label(DIFFICULTY, r.difficulty)}</span>
-                  {r.skin_types.slice(0, 3).map((s) => <span key={s} className="chip">{label(SKIN, s)}</span>)}
+              <article key={r.id} className="recipe-tile">
+                {/* Lọ kẻ sọc: tỷ lệ của công thức Pro chỉ hiện trong trang công thức, theo quyền của người xem */}
+                <Link className="tile-pic" href={`/recipes/${r.slug}`} tabIndex={-1} aria-hidden="true">
+                  <Vial layers={[]} shape={vialShape(r.title_vi, r.category, false)} />
+                  <span className="chip ai">Pro{!isPremium && <> <Icon name="lock" /></>}</span>
+                </Link>
+                <div className="tile-text">
+                  <h3><Link className="title" href={`/recipes/${r.slug}`}>{r.title_vi}</Link></h3>
+                  <p className="tile-meta">{[label(CATEGORY, r.category), label(DIFFICULTY, r.difficulty), ...r.skin_types.slice(0, 3).map((s) => label(SKIN, s))].join(' · ')}</p>
+                  {(r.benefits_vi || r.description_vi) && <p className="tile-desc">{(r.benefits_vi || r.description_vi)!.slice(0, 160)}{(r.benefits_vi || r.description_vi)!.length > 160 ? '…' : ''}</p>}
+                  {r.target_users_vi && <p className="tile-meta">Dành cho: {r.target_users_vi.slice(0, 100)}{r.target_users_vi.length > 100 ? '…' : ''}</p>}
+                  <SkinMatchBadge match={match.get(r.id)} category={r.category} />
                 </div>
-                {(r.benefits_vi || r.description_vi) && <p className="small">{(r.benefits_vi || r.description_vi)!.slice(0, 160)}{(r.benefits_vi || r.description_vi)!.length > 160 ? '…' : ''}</p>}
-                {r.target_users_vi && <p className="muted small m-0">Dành cho: {r.target_users_vi.slice(0, 100)}{r.target_users_vi.length > 100 ? '…' : ''}</p>}
-                <MadeLink className="btn secondary pill small-btn tile-made" href={`/recipes/${r.slug}/dat-lam`} name={r.title_vi} />
+                <div className="tile-foot">
+                  <MadeLink className="btn secondary small" href={`/recipes/${r.slug}/dat-lam`} name={r.title_vi} />
+                </div>
               </article>
             ))}
           </div>

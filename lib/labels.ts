@@ -164,3 +164,6 @@ export const daysSince = (ts: string) => (Date.now() - new Date(ts).getTime()) /
 
 /** Mốc thời gian còn ở tương lai (vd. hạn gói Pro) */
 export const isFuture = (ts: string | null | undefined) => !!ts && new Date(ts).getTime() > Date.now()
+
+/** Số theo cách viết Việt Nam: dấu phẩy thập phân, tối đa ba chữ số lẻ */
+export const viNumber = (n: number | string) => Number(n).toLocaleString('vi-VN', { maximumFractionDigits: 3 })

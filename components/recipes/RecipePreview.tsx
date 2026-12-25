@@ -8,6 +8,8 @@ import MadeBanner from '@/components/made/MadeBanner'
 import SkinMatchBadge from '@/components/skin/SkinMatchBadge'
 import WarningGroups from '@/components/WarningGroups'
 import UseNotes from './UseNotes'
+import Vial, { VialKey } from './Vial'
+import { vialLayers, vialShape } from '@/lib/vial'
 import { autoRole } from '@/lib/ingredients'
 import { CATEGORY, DIFFICULTY, LICENSE_NAME, LICENSE_URL, PRODUCT_TYPE, SKIN, label } from '@/lib/labels'
 import { regionName } from '@/lib/legal'
@@ -40,6 +42,7 @@ export default function RecipePreview({ r, buyKit, made, match }: {
   const premium = r.visibility === 'premium'
   const items = r.phases.flatMap((p) => p.items)
   const count = new Set(items.map((i) => i.ingredient.id)).size
+  const layers = vialLayers(items.map((i) => ({ id: i.ingredient.id, pct: Number(i.percentage), functions: i.ingredient.functions ?? [] })))
   const total = items.reduce((n, i) => n + i.percentage, 0)
   // Lời mời đăng nhập chen giữa bảng tỷ lệ, sau nửa số nguyên liệu
   const middle = items[Math.ceil(items.length / 2) - 1]?.id
@@ -63,22 +66,28 @@ export default function RecipePreview({ r, buyKit, made, match }: {
       )}
       <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/">Công thức mở</Link><span aria-hidden="true">/</span><span>{r.title_vi}</span></nav>
       <header className="recipe-hero">
-        <h1>{r.title_vi}</h1>
-        {r.description_vi && <p className="lead">{r.description_vi}</p>}
-        <div className="chips">
-          <span className="chip mint">{label(CATEGORY, r.category)}</span>
-          <span className="chip">{label(PRODUCT_TYPE, r.product_type)}</span>
-          {r.skin_types.map((s) => <span key={s} className="chip">{label(SKIN, s)}</span>)}
-          {r.is_vegan && <span className="chip">Thuần chay</span>}
-          {premium && <span className="chip">Công thức Pro ✦</span>}
+        <div className="recipe-hero-text">
+          <h1>{r.title_vi}</h1>
+          {r.description_vi && <p className="lead">{r.description_vi}</p>}
+          <div className="chips">
+            <span className="chip mint">{label(CATEGORY, r.category)}</span>
+            <span className="chip">{label(PRODUCT_TYPE, r.product_type)}</span>
+            {r.skin_types.map((s) => <span key={s} className="chip">{label(SKIN, s)}</span>)}
+            {r.is_vegan && <span className="chip">Thuần chay</span>}
+            {premium && <span className="chip">Công thức Pro ✦</span>}
+          </div>
+          <SkinMatchBadge match={match} category={r.category} />
+          <dl className="hero-stats">
+            <div><dt>Độ khó</dt><dd>{label(DIFFICULTY, r.difficulty)}</dd></div>
+            {r.active_time_min != null && <div><dt>Thời gian làm</dt><dd className="mono">~{r.active_time_min} phút</dd></div>}
+            {r.estimated_shelf_life_months != null && <div><dt>Hạn dùng</dt><dd className="mono">{r.estimated_shelf_life_months} tháng</dd></div>}
+            {!!r.target_regions?.length && <div><dt>Đã kiểm tra quy định</dt><dd>{r.target_regions.map(regionName).join(', ')}</dd></div>}
+          </dl>
         </div>
-        <SkinMatchBadge match={match} category={r.category} />
-        <dl className="hero-stats">
-          <div><dt>Độ khó</dt><dd>{label(DIFFICULTY, r.difficulty)}</dd></div>
-          {r.active_time_min != null && <div><dt>Thời gian làm</dt><dd className="mono">~{r.active_time_min} phút</dd></div>}
-          {r.estimated_shelf_life_months != null && <div><dt>Hạn dùng</dt><dd className="mono">{r.estimated_shelf_life_months} tháng</dd></div>}
-          {!!r.target_regions?.length && <div><dt>Đã kiểm tra quy định</dt><dd>{r.target_regions.map(regionName).join(', ')}</dd></div>}
-        </dl>
+        <figure className="recipe-hero-pic">
+          <Vial layers={layers} shape={vialShape(r.title_vi, r.category, r.product_type === 'rinse_off')} />
+          {layers.length > 0 && <figcaption><VialKey layers={layers} /></figcaption>}
+        </figure>
       </header>
       <MadeBanner quote={made} slug={r.slug} />
 

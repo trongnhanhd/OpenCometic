@@ -101,7 +101,7 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
       </details>
       {profiles.length > 1 && (
         <nav className="row match-side small" aria-label="Hồ sơ da">
-          {profiles.map((x) => <Link key={x.id} className={`chip${x.id === saved?.id ? ' mint' : ''}`} href={`/skin-match?hs=${x.id}`} aria-current={x.id === saved?.id ? 'true' : undefined}><Icon name="face" /> {x.name}</Link>)}
+          {profiles.map((x) => <Link key={x.id} className={`chip${x.id === saved?.id ? ' active' : ''}`} href={`/skin-match?hs=${x.id}`} aria-current={x.id === saved?.id ? 'true' : undefined}><Icon name="face" /> {x.name}</Link>)}
         </nav>
       )}
       <p className="small quiz-insight" id="ket-qua"><strong>Nền nên chọn:</strong> {insight.base}. <span className="muted">{insight.points.join('; ').replace(/^./, (c) => c.toUpperCase())}.</span></p>
@@ -112,8 +112,8 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
           {RANK_GROUPS.map((g) => <Link key={g.code} href={view({ nhom: g.code })} scroll={false} aria-current={g.code === group.code ? 'true' : undefined}>{g.name}</Link>)}
         </nav>
         <nav className="row match-side small" aria-label="Chiều xếp hạng">
-          <Link className={`chip${worst ? '' : ' mint'}`} href={view({ xem: '' })} scroll={false} aria-current={worst ? undefined : 'true'}><Icon name="verified" /> Hợp nhất</Link>
-          <Link className={`chip${worst ? ' mint' : ''}`} href={view({ xem: 'tranh' })} scroll={false} aria-current={worst ? 'true' : undefined}><Icon name="flag" /> Nên tránh</Link>
+          <Link className={`chip${worst ? '' : ' active'}`} href={view({ xem: '' })} scroll={false} aria-current={worst ? undefined : 'true'}><Icon name="verified" /> Hợp nhất</Link>
+          <Link className={`chip${worst ? ' active' : ''}`} href={view({ xem: 'tranh' })} scroll={false} aria-current={worst ? 'true' : undefined}><Icon name="flag" /> Nên tránh</Link>
         </nav>
         <LabBar profileId={saved?.id} />
         {shown.map((g, n) => {
