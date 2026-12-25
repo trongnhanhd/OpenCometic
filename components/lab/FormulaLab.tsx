@@ -1,12 +1,15 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useRouter } from 'next/navigation'
+import { useEffect, useMemo, useRef, useState, useTransition, type FormEvent, type ReactNode } from 'react'
+import { createLabProfile } from '@/app/lab/actions'
 import type { BuyMap } from '@/lib/buy-links'
 import { DEFAULT_KIT, withOffer, type Offer } from '@/lib/costing'
 import { indexLimits, OPEN_AREAS, type DesignData } from '@/lib/design'
 import { calculateBatch, type BatchIngredient, type BatchInput } from '@/lib/lab-batch'
 import { CATEGORY, CONCERN, CONCERN_SHORT, PREFERENCE, PREFERENCE_SHORT, SENSITIVITY, SKIN_TYPE, label } from '@/lib/labels'
+import { PLAN_CAPS } from '@/lib/plans'
 import { calculateLiveFormulaSkinMatch, type LiveTip } from '@/lib/live-skin-match'
 import { ACTIVES, buildSkeleton, type ProfileInput } from '@/lib/skin-research'
 import {
@@ -16,6 +19,7 @@ import {
 import type { LoginWhy } from '@/lib/login-prompt'
 import { rememberDraft, rememberLab, takeDraft } from '@/lib/lab-memory'
 import { CostCard, WeighCard, batchToLab } from './BatchBlock'
+import Icon from '../Icon'
 import LoginLink from '../auth/LoginLink'
 import LabAnalysis from './LabAnalysis'
 import LiveSkinBar from './LiveSkinBar'
@@ -50,6 +54,8 @@ export default function FormulaLab(props: {
   data: LabData
   profiles: LabProfile[]
   initialProfileId: string | null
+  /** Vừa đăng nhập từ nút Tạo hồ sơ da: mở sẵn ô tạo hồ sơ */
+  createProfile: boolean
   initialRows: { id: string; pct: number }[]
   initialPt: ProductType
   initialPh: number | null
@@ -86,15 +92,28 @@ export default function FormulaLab(props: {
 
   const { profile: mySkin } = useSkinProfile()
   const startProfile = props.profiles.find((p) => p.id === props.initialProfileId) ?? props.profiles.find((p) => p.is_default) ?? props.profiles[0] ?? null
-  const [profileId, setProfileId] = useState<string>(startProfile?.id ?? '')
-  const [profile, setProfile] = useState<ProfileInput>(startProfile ?? mySkin ?? MANUAL)
-  const [chosen, setChosen] = useState(!!(startProfile ?? mySkin))
+  const router = useRouter()
+  // Hồ sơ vừa tạo tại đây, dùng được ngay trong lúc máy chủ gửi lại danh sách
+  const [added, setAdded] = useState<LabProfile[]>([])
+  const profiles = [...props.profiles, ...added.filter((a) => !props.profiles.some((p) => p.id === a.id))]
+  const maxProfiles = props.pro ? PLAN_CAPS.skin.pro : PLAN_CAPS.skin.free
+  const openNew = props.createProfile && props.loggedIn && props.profiles.length < maxProfiles
+  const [creating, setCreating] = useState(openNew)
+  /** Đang tạo mà chưa chọn loại da: để trống, không ghi loại da mặc định vào hồ sơ */
+  const [noType, setNoType] = useState(openNew)
+  const [beforeNew, setBeforeNew] = useState<LabProfile | null>(startProfile)
+  const [saved, setSaved] = useState<LabProfile | null>(null)
+  const [saveError, setSaveError] = useState('')
+  const [saving, startSaving] = useTransition()
+  const [profileId, setProfileId] = useState<string>(openNew ? '' : startProfile?.id ?? '')
+  const [profile, setProfile] = useState<ProfileInput>(openNew ? MANUAL : startProfile ?? mySkin ?? MANUAL)
+  const [chosen, setChosen] = useState(!openNew && !!(startProfile ?? mySkin))
   // Vừa chọn làn da ở hộp chọn nhanh: chấm ngay theo làn da đó
   const skinKey = JSON.stringify(mySkin)
   const [seenSkin, setSeenSkin] = useState(skinKey)
   if (seenSkin !== skinKey) {
     setSeenSkin(skinKey)
-    if (mySkin && !profileId) { setProfile(mySkin); setChosen(true) }
+    if (mySkin && !profileId && !creating) { setProfile(mySkin); setChosen(true) }
   }
   const [rows, setRows] = useState<LabRow[]>(props.initialRows.map((r, i) => ({ key: `r${i}`, id: r.id, pct: r.pct })))
   const [pctText, setPctText] = useState<Record<string, string>>(() => Object.fromEntries(props.initialRows.map((r, i) => [`r${i}`, String(r.pct).replace('.', ',')])))
@@ -176,7 +195,7 @@ export default function FormulaLab(props: {
     if (!props.loggedIn) return
     const d = takeDraft<ProfileInput, BatchInput['kit']>(encodeRows(openedRows))
     if (!d) return
-    const t = setTimeout(() => { setProfileId(''); setProfile(d.profile); setChosen(true); setKit(d.kit) }, 0)
+    const t = setTimeout(() => { setProfileId(''); setProfile(d.profile); setChosen(true); setNoType(false); setKit(d.kit) }, 0)
     return () => clearTimeout(t)
   }, [props.loggedIn, openedRows])
 
@@ -230,9 +249,38 @@ export default function FormulaLab(props: {
   }
   const pickProfile = (id: string) => {
     setProfileId(id)
-    const p = props.profiles.find((x) => x.id === id)
+    const p = profiles.find((x) => x.id === id)
     setProfile(p ?? MANUAL)
     setChosen(!!p)
+    setSaved(null)
+  }
+  /** Đang nhập tay thì giữ các ô đã chọn; đang dùng hồ sơ khác thì bắt đầu từ ô trống */
+  const newProfile = () => {
+    setBeforeNew(profiles.find((p) => p.id === profileId) ?? null)
+    if (profileId || !chosen) { pickProfile(''); setNoType(true) }
+    setSaved(null)
+    setSaveError('')
+    setCreating(true)
+  }
+  const cancelNew = () => {
+    if (beforeNew) pickProfile(beforeNew.id)
+    setNoType(false)
+    setCreating(false)
+  }
+  const saveNew = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const name = new FormData(e.currentTarget).get('name')
+    setSaveError('')
+    startSaving(async () => {
+      const r = await createLabProfile({ ...profile, name }).catch(() => ({ error: 'Chưa lưu được. Hãy kiểm tra mạng rồi thử lại.', profile: undefined }))
+      if (!r.profile) return setSaveError(r.error ?? 'Chưa lưu được. Hãy thử lại.')
+      setAdded((a) => [...a, r.profile!])
+      setProfileId(r.profile.id)
+      setProfile(r.profile)
+      setSaved(r.profile)
+      setCreating(false)
+      router.refresh()
+    })
   }
   const edit = (patch: Partial<ProfileInput>) => { setChosen(true); setProfile((p) => ({ ...p, ...patch })) }
   const toggle = (field: 'concerns' | 'preferences', v: string) => {
@@ -250,7 +298,7 @@ export default function FormulaLab(props: {
 
   const options = useMemo(() => pickOptions(data.ingredients.filter((i) => i.typical_max !== 0)), [data.ingredients])
   const editorHref = `/recipes/new?lab=${encodeURIComponent(encodeRows(rows))}&pt=${pt}${ph != null ? `&ph=${ph}` : ''}`
-  const profileName = props.profiles.find((p) => p.id === profileId)?.name
+  const profileName = profiles.find((p) => p.id === profileId)?.name
   /** Việc cần tài khoản: khách bấm thì mở hộp đăng nhập tại chỗ, vào xong tới thẳng nơi đó với công thức đang nhập */
   const actions: { why: LoginWhy; href: string; text: string }[] = [
     { why: 'lab-save', href: editorHref, text: 'Lưu công thức' },
@@ -272,7 +320,8 @@ export default function FormulaLab(props: {
     <>
       <div className="lab-grid2">
         <label className="small">Loại da<br />
-          <select value={profile.skin_type} onChange={(e) => edit({ skin_type: e.target.value })}>
+          <select required value={noType ? '' : profile.skin_type} onChange={(e) => { setNoType(false); edit({ skin_type: e.target.value }) }}>
+            {noType && <option value="" disabled>Chọn loại da</option>}
             {Object.entries(SKIN_TYPE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
         </label>
@@ -310,6 +359,16 @@ export default function FormulaLab(props: {
     </>
   )
 
+  const newButton = !props.loggedIn ? (
+    <LoginLink why="lab-skin-new" className="btn small" next={`/lab?${query}&hs=moi`}><Icon name="add_circle" /> Tạo hồ sơ da</LoginLink>
+  ) : profiles.length < maxProfiles ? (
+    <button type="button" className={`btn small${profiles.length ? ' secondary' : ''}`} onClick={newProfile}><Icon name="add_circle" /> {profiles.length ? 'Tạo hồ sơ da mới' : 'Tạo hồ sơ da'}</button>
+  ) : props.pro ? (
+    <p className="small muted m-0">Bạn đã lưu đủ {maxProfiles} hồ sơ. <Link href="/my/skin">Xoá bớt</Link> để tạo hồ sơ mới.</p>
+  ) : (
+    <p className="small muted m-0">Bạn đã lưu đủ {maxProfiles} hồ sơ của gói Miễn phí. <Link href="/nang-cap#goi" data-pro="skin" aria-haspopup="dialog">Nâng cấp Pro</Link> để tạo tới {PLAN_CAPS.skin.pro} hồ sơ.</p>
+  )
+
   return (
     <div className="lab">
       {props.loggedIn && items.length > 0 && <KitDrawer source={{ formula: items.map((x) => ({ id: x.ing.id, pct: x.pct })) }} title="Công thức đang thử" grams={batchG} selfBuyHref={shoppingHref} openNow={props.openKit} />}
@@ -317,19 +376,38 @@ export default function FormulaLab(props: {
         {/* Hồ sơ */}
         <fieldset className="card lab-card">
           <legend>1. Hồ sơ da</legend>
-          {props.profiles.length > 0 ? (
+          {creating ? (
+            <form onSubmit={saveNew} className="lab-new-skin" aria-busy={saving}>
+              <label className="small">Tên hồ sơ<br />
+                <input name="name" required maxLength={60} autoFocus defaultValue={profiles.length ? '' : 'Da của tôi'} placeholder="ví dụ: Da mặt của tôi, Mẹ" />
+              </label>
+              {profileFields}
+              {saveError && <p className="error small m-0" role="alert">{saveError}</p>}
+              <div className="row wrap">
+                <button type="submit" className="btn small" disabled={saving}>{saving ? 'Đang lưu…' : 'Lưu hồ sơ da'}</button>
+                <button type="button" className="btn small secondary" onClick={cancelNew} disabled={saving}>Huỷ</button>
+              </div>
+            </form>
+          ) : (<>
+          {profiles.length > 0 ? (
             <label className="small">Dùng hồ sơ đã lưu<br />
               <select value={profileId} onChange={(e) => pickProfile(e.target.value)}>
-                {props.profiles.map((p) => <option key={p.id} value={p.id}>{p.name} · {label(SKIN_TYPE, p.skin_type).toLowerCase()}</option>)}
+                {profiles.map((p) => <option key={p.id} value={p.id}>{p.name} · {label(SKIN_TYPE, p.skin_type).toLowerCase()}</option>)}
                 <option value="">Nhập tay (không lưu)</option>
               </select>
             </label>
           ) : (
             <p className="small muted m-0">
-              {props.loggedIn ? <>Bạn chưa có hồ sơ da. <Link href="/my/skin">Lưu hồ sơ</Link> để dùng lại, hoặc nhập tay bên dưới.</>
+              {props.loggedIn ? <>Bạn chưa có hồ sơ da. Tạo một lần để mọi trang tự chấm theo da bạn, hoặc nhập tay bên dưới.</>
                 : <><LoginLink why="lab-skin" next={`/lab?${query}`}>Đăng nhập</LoginLink> để dùng hồ sơ da đã lưu, hoặc nhập tay bên dưới.</>}
             </p>
           )}
+          {saved && (
+            <p className="ok small m-0" role="status">
+              Đã lưu hồ sơ “{saved.name}”. <Link href={`/my/skin#hs-${saved.id}`}>Thêm chất cần tránh, độ tuổi, khí hậu</Link>
+            </p>
+          )}
+          {!profileId && newButton}
           {profileId ? (
             <>
               <p className="small muted m-0">{profileSummary}</p>
@@ -340,6 +418,8 @@ export default function FormulaLab(props: {
               </details>
             </>
           ) : profileFields}
+          {profileId && newButton}
+          </>)}
         </fieldset>
 
         {/* Công thức */}

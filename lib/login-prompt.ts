@@ -23,6 +23,7 @@ export const LOGIN_WHY = {
   'lab-sheet': { title: 'Đăng nhập miễn phí để xuất phiếu pha chế', then: 'Xong là phiếu mở sẵn với công thức và cỡ mẻ bạn vừa nhập.' },
   'lab-share': { title: 'Đăng nhập miễn phí để đóng góp công thức cho cộng đồng', then: 'Nguyên liệu và tỷ lệ được điền sẵn vào form đóng góp.' },
   'lab-skin': { title: 'Đăng nhập để dùng hồ sơ da đã lưu', then: 'Công thức đang nhập được giữ nguyên.' },
+  'lab-skin-new': { title: 'Đăng nhập miễn phí để tạo hồ sơ da', then: 'Xong là ô tạo hồ sơ mở sẵn, công thức và làn da bạn vừa chọn được giữ nguyên.' },
   'lab-cost': { title: 'Đăng nhập miễn phí để tính giá vốn của mẻ và giá bán bộ kit', then: 'Công thức đang nhập được giữ nguyên.' },
 } as const
 export type LoginWhy = keyof typeof LOGIN_WHY
