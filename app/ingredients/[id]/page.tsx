@@ -9,9 +9,10 @@ import { gbDay, gbPerG } from '@/lib/groupbuys'
 import { formatVnd } from '@/lib/labels'
 import { LISTING_SELECT, PRICE_STAT_SELECT, fmtDay, fmtGram, goHref, isStale, listingVndPerG, loadActivePartners, per100g, webSearch, type Listing, type PriceStat } from '@/lib/suppliers'
 import Icon from '@/components/Icon'
+import MotionToggle from '@/components/MotionToggle'
 import Vial from '@/components/recipes/Vial'
 import { recipePlants } from '@/lib/plants'
-import { doseLayers, layerName } from '@/lib/vial'
+import { doseLayers, layerName, wholeLayer } from '@/lib/vial'
 import WatchButton from '@/components/WatchButton'
 import UserLink from '@/components/UserLink'
 import { notFound } from 'next/navigation'
@@ -203,6 +204,8 @@ export default async function IngredientPage({ params, searchParams }: { params:
   const article = banned ? null : ingredientArticle(id)
   const range = banned ? '' : doseRange(ing.typical_use_min, ing.typical_use_max)
   const dose = banned || id === 'ing_aqua' ? [] : doseLayers({ id, pct: Number(ing.typical_use_max ?? 0), functions: ing.functions })
+  // Chưa có liều thì vẽ lọ đầy để minh hoạ; chất cấm không có hình
+  const vial = banned ? [] : dose.length ? dose : wholeLayer({ id, functions: ing.functions })
   const plants = recipePlants([ing.inci_name])
   const inPantry = !!pantryRow
   const subs = (subData ?? []) as unknown as Substitute[]
@@ -243,16 +246,17 @@ export default async function IngredientPage({ params, searchParams }: { params:
             <p className="small"><a className="safety-link" href="#an-toan"><Icon name="warning" /> Đọc {shownWarnings.length} cảnh báo an toàn của nguyên liệu này</a></p>
           )}
         </div>
-        {dose.length > 0 && (
+        {vial.length > 0 && (
           <figure className="recipe-hero-pic" data-cat={plants[0] === 'bot-nuoc' ? 'other' : 'skin_care'}>
-            <Vial layers={dose} plants={plants} shape="bottle" />
+            <Vial layers={vial} plants={plants} shape="bottle" live />
             <figcaption>
               <ul className="vial-key">
-                <li><i style={{ background: `var(--lop-${dose[dose.length - 1].key})` }} aria-hidden="true" /><span>{ing.name_vi}</span><strong>{range}</strong></li>
+                <li><i style={{ background: `var(--lop-${vial[vial.length - 1].key})` }} aria-hidden="true" /><span>{ing.name_vi}</span>{range && <strong>{range}</strong>}</li>
                 {dose.length > 1 && <li><i style={{ background: 'var(--lop-con-lai)' }} aria-hidden="true" /><span>{layerName('con-lai')}</span></li>}
               </ul>
-              <p className="small muted">Hình vẽ theo liều cao nhất thường dùng.</p>
+              <p className="small muted">{dose.length ? 'Hình vẽ theo liều cao nhất thường dùng.' : id === 'ing_aqua' ? 'Nước là phần nền của công thức, thêm cho đủ 100%.' : 'Hình minh hoạ. Chưa có số liệu liều thường dùng.'}</p>
             </figcaption>
+            <MotionToggle corner />
           </figure>
         )}
       </header>

@@ -50,6 +50,7 @@ import MadeBanner from '@/components/made/MadeBanner'
 import { loadMadeQuote } from '@/lib/made-load'
 import { KIT_SELECT, fmtBatch, kitIncludes, kitPrice, shipText, type Kit } from '@/lib/kits'
 import Icon from '@/components/Icon'
+import MotionToggle from '@/components/MotionToggle'
 import RecipeTabs from '@/components/recipes/RecipeTabs'
 import RecipeReviews, { type MyReview, type RecipeReview, type ReviewSummary } from '@/components/RecipeReviews'
 import BatchCalculator from './BatchCalculator'
@@ -1241,8 +1242,9 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           </dl>
         </div>
         <figure className="recipe-hero-pic" data-cat={r.category}>
-          <Vial layers={layers} plants={plants} shape={vialShape(r.title_vi, r.category, r.product_type === 'rinse_off')} />
+          <Vial layers={layers} plants={plants} shape={vialShape(r.title_vi, r.category, r.product_type === 'rinse_off')} live />
           {layers.length > 0 && <figcaption><VialKey layers={layers} /></figcaption>}
+          <MotionToggle corner />
         </figure>
       </header>
 

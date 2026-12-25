@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Icon from '@/components/Icon'
+import MotionToggle from '@/components/MotionToggle'
 import Plant from '@/components/Plant'
 import { getViewer } from '@/lib/supabase/server'
 import { vialShape } from '@/lib/vial'
@@ -32,11 +33,12 @@ export default async function HomeHero() {
         {pick && (
           <Link className="home-hero-pick" href={`/recipes/${pick.slug}`}>
             <Plant id="sen-nen" className="home-hero-sen" />
-            <Vial layers={vials[pick.id].layers} plants={vials[pick.id].plants} shape={vialShape(pick.title_vi, pick.category, pick.product_type === 'rinse_off')} />
+            <Vial layers={vials[pick.id].layers} plants={vials[pick.id].plants} shape={vialShape(pick.title_vi, pick.category, pick.product_type === 'rinse_off')} live />
             <span className="home-hero-name">{pick.title_vi}</span>
             <VialKey layers={vials[pick.id].layers} />
           </Link>
         )}
+        {pick && <MotionToggle corner />}
       </div>
     </header>
   )

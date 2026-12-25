@@ -6,6 +6,9 @@
 /** Sửa hình thì tăng số phiên bản để trình duyệt tải lại tệp */
 export const PLANT_SPRITE = '/hoa.svg?v=3'
 
+/** Thân và bộ phận tách rời của từng cây cho hình động, cùng do scripts/build-hoa.mjs vẽ (lib/plant-parts.ts) */
+export const PARTS_SPRITE = '/hoa-dong.svg?v=1'
+
 /** Tên hình và các chi thực vật (chữ đầu của tên INCI) dùng hình đó. Chi đứng trước là cây đặc trưng hơn, được chọn trước. */
 const PLANTS: { id: string; inci: RegExp }[] = [
   { id: 'hoa-hong', inci: /^rosa / },
@@ -49,4 +52,15 @@ const TOP = new Set(['hoa-hong', 'oai-huong', 'cuc-kim-tien', 'cuc-la-ma', 'hoa-
 export const topFirst = (plants: string[]): string[] => {
   const i = plants.findIndex((p) => TOP.has(p))
   return i > 0 ? [plants[i], ...plants.filter((_, k) => k !== i)] : plants
+}
+
+/** Thứ rơi hoặc bay ra từ cây trong hình động: cánh hoa rơi, giọt dầu nhỏ xuống, phấn hoa bay lên. Cây không có ở đây thì chỉ đung đưa. */
+export const PLANT_DUST: Record<string, { kind: 'canh' | 'giot' | 'phan'; color: string }> = {
+  'hoa-hong': { kind: 'canh', color: '#F48DB4' }, 'hoa-sen': { kind: 'canh', color: '#F9B4CD' }, 'nu-sen': { kind: 'canh', color: '#F9B4CD' }, 'hoa-mo': { kind: 'canh', color: '#F9B9CF' },
+  'tra-hoa': { kind: 'canh', color: '#F77A99' }, 'hoa-nhai': { kind: 'canh', color: '#FFFFFF' }, 'hoa-phi': { kind: 'canh', color: '#F4A71B' }, 'cuc-la-ma': { kind: 'canh', color: '#FFFFFF' },
+  'tra-xanh': { kind: 'canh', color: '#86B98A' }, 'la-thom': { kind: 'canh', color: '#6FAF77' },
+  'canh-hat': { kind: 'giot', color: '#EBA51E' }, 'o-liu': { kind: 'giot', color: '#B9B04A' }, 'qua-bo': { kind: 'giot', color: '#C9D36A' }, xoai: { kind: 'giot', color: '#FFB62E' }, dua: { kind: 'giot', color: '#CFE6F5' },
+  cam: { kind: 'giot', color: '#FF9A2B' }, 'mat-ong': { kind: 'giot', color: '#F7A823' }, 'nha-dam': { kind: 'giot', color: '#BFE3B4' },
+  'huong-duong': { kind: 'phan', color: '#F2B134' }, 'cuc-kim-tien': { kind: 'phan', color: '#FF9D2E' }, 'oai-huong': { kind: 'phan', color: '#A98BE3' }, lua: { kind: 'phan', color: '#E3A928' },
+  'ca-phe': { kind: 'phan', color: '#A8603A' }, 'ca-cao': { kind: 'phan', color: '#B9562B' },
 }

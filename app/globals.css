@@ -294,13 +294,71 @@ header.site { position: sticky; top: 0; z-index: 50; background: var(--bg); bord
   .home-hero-pick .vial-key { display: none; }
   .home-hero-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
-/* Hoa mọc lên từ sau lọ, một lần khi mở trang */
-@media (prefers-reduced-motion: no-preference) {
-  .home-hero .vial-plant { transform-box: fill-box; transform-origin: 50% 100%; animation: moc 900ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
-  .home-hero .vial-scene > g:nth-child(2) .vial-plant { animation-delay: 140ms; }
-  .home-hero .vial-scene > g:nth-child(1) .vial-plant { animation-delay: 260ms; }
-}
+/*
+ * Hình động (components/recipes/Vial.tsx). Chỉ chạy khi <html data-motion="on">: đoạn mã đầu trang đặt theo lựa chọn đã lưu,
+ * chưa chọn thì theo cài đặt "giảm chuyển động" của máy. Không chạy thì hình đứng yên ở trạng thái cuối.
+ * Thời lượng và độ trễ của phần lặp đều chẵn giây để các vòng lặp hết cùng lúc: mỗi lần một vòng hết, trình duyệt phải dậy vẽ lại trang.
+ * Mở đầu một lần: cây mọc lên, nắp mở, giọt rơi và từng lớp chất dâng lên, đậy nắp. Sau đó lặp nhẹ: đung đưa, sóng sánh, bọt nổi, cánh rơi.
+ */
+.vial-layer { stroke: #fff; stroke-width: 1.5; }
+.vial-bubble, .vial-tube { fill: #fff; }
+.vial-tube { stroke: color-mix(in srgb, var(--canh) 45%, #fff); stroke-width: 1; }
+.vial-gleam { fill: #fff; }
+.vial :is(.vial-drop, .vial-bubble, .vial-gleam, .vial-dust) { opacity: 0; }
+.vial-dust.dust-canh { stroke: rgb(75 16 48 / 0.12); stroke-width: 0.6; }
+.vial { --mo: 500ms; --nhip: 420ms; }
+[data-motion='on'] .vial-grow { animation: moc 1s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 130ms) backwards; }
+[data-motion='on'] .vial-sway { animation: dua 4s ease-in-out infinite alternate; }
+[data-motion='on'] .vial-scene > g:nth-child(2) .vial-sway { animation-duration: 5s; animation-delay: -2s; }
+[data-motion='on'] .vial-scene > g:nth-child(1) .vial-sway { animation-duration: 6s; animation-delay: -4s; }
+[data-motion='on'] .vial-wave { animation: song 4s linear infinite; }
+/* Hình nhỏ trong danh sách: cây đung đưa rất nhẹ, chất chỉ sóng sánh khi rê chuột vào hoặc chọn bằng bàn phím */
+[data-motion='on'] .tile-pic .vial-sway { animation-name: dua-nhe; }
+[data-motion='on'] .tile-pic .vial-wave { animation-play-state: paused; }
+[data-motion='on'] .recipe-tile:is(:hover, :focus-within) .vial-sway { animation-name: dua; }
+[data-motion='on'] .recipe-tile:is(:hover, :focus-within) .vial-wave { animation-play-state: running; }
+[data-motion='on'] .vial-layer { animation: rot 900ms cubic-bezier(0.25, 0.8, 0.3, 1) calc(var(--mo) + 260ms + var(--i) * var(--nhip)) backwards; }
+[data-motion='on'] .vial-drop { animation: nho 420ms cubic-bezier(0.5, 0, 0.9, 0.6) calc(var(--mo) + var(--i) * var(--nhip)); }
+[data-motion='on'] .vial-full.vial-live .vial-lid { animation: mo-nap calc(var(--mo) + 700ms + var(--n) * var(--nhip)) cubic-bezier(0.3, 0, 0.3, 1); }
+[data-motion='on'] .vial-full.vial-live .lid-jar, [data-motion='on'] .vial-full.vial-live .lid-tin { animation-name: mo-nap-rong; transform-origin: 60px 60px; }
+[data-motion='on'] .vial-full.vial-live .lid-stick { animation: van-son 1.4s cubic-bezier(0.3, 0, 0.2, 1) calc(var(--mo) + 500ms) backwards; }
+[data-motion='on'] .vial-live .lid-pump { animation: mo-nap calc(var(--mo) + 700ms + var(--n) * var(--nhip)) cubic-bezier(0.3, 0, 0.3, 1), nhan 7s ease-in-out 5s infinite; }
+[data-motion='on'] .vial-bubble { animation: sui calc(3s + var(--i) * 1s) linear calc(3s + var(--i) * 1s) infinite; }
+[data-motion='on'] .vial-gleam { animation: loe 7s ease-in-out 4s infinite; }
+[data-motion='on'] .vial-gat { animation: gat 4s ease-in-out calc(var(--i) * -3s) infinite alternate; }
+[data-motion='on'] .vial-du { animation: du 3s ease-in-out calc(var(--i) * -2s) infinite alternate; }
+[data-motion='on'] .vial-la { animation: la 5s ease-in-out calc(var(--i) * -3s) infinite alternate; }
+[data-motion='on'] .vial-noi { animation: noi 4s ease-in-out calc(var(--i) * -3s) infinite alternate; }
+[data-motion='on'] .vial-bay { animation: bay 8s ease-in-out infinite; }
+[data-motion='on'] .vial-dust { animation: roi 8s linear calc(2s + var(--i) * 2s) infinite; }
+[data-motion='on'] .dust-giot { animation: giot 5s cubic-bezier(0.5, 0, 0.8, 0.5) calc(3s + var(--i) * 1s) infinite; }
+[data-motion='on'] .dust-phan { animation: phan 6s ease-out calc(2s + var(--i) * 1s) infinite; }
+/* Chú thích hiện lần lượt cùng lúc với lớp chất: lớp đáy ở dòng cuối nên dòng cuối hiện trước */
+[data-motion='on'] .vial-live + figcaption .vial-key li { animation: hien 500ms ease-out calc(700ms + (var(--so, 0)) * 420ms) backwards; }
+/* Hình lớn còn nằm dưới màn hình: đợi cuộn tới mới chạy từ đầu (components/MotionToggle.tsx) */
+[data-cho] :is(.vial *, .vial-key li) { animation: none !important; }
+@media print { .vial *, .vial-key li { animation: none !important; } }
 @keyframes moc { from { transform: scale(0.35); opacity: 0; } }
+@keyframes dua { from { transform: rotate(-1.7deg) skewX(-1.4deg); } to { transform: rotate(1.9deg) skewX(1.8deg); } }
+@keyframes dua-nhe { from { transform: rotate(-1deg) skewX(-0.7deg); } to { transform: rotate(1.1deg) skewX(0.9deg); } }
+@keyframes gat { from { transform: rotate(-6deg); } to { transform: rotate(7deg); } }
+@keyframes du { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes la { from { transform: rotate(-2.4deg); } to { transform: rotate(2.8deg); } }
+@keyframes noi { from { transform: translate(-1.5px, 6px) scale(0.94); } to { transform: translate(2px, -8px) scale(1.05); } }
+@keyframes bay { 0%, 100% { transform: none; } 18% { transform: translate(-16px, -13px) rotate(-14deg); } 40% { transform: translate(-46px, -4px) rotate(8deg); } 58% { transform: translate(-38px, 13px) rotate(18deg); } 80% { transform: translate(-6px, 9px) rotate(-6deg); } }
+@keyframes song { to { transform: translateX(28px); } }
+@keyframes rot { from { transform: translateY(var(--len)); } }
+@keyframes nho { 0% { opacity: 1; transform: translate(60px, calc(var(--mieng) - 24px)) scale(0.4); } 30% { opacity: 1; transform: translate(60px, calc(var(--mieng) - 19px)); } 95% { opacity: 1; } 100% { opacity: 1; transform: translate(60px, calc(var(--mieng) + 8px)); } }
+@keyframes mo-nap { 0% { transform: none; } 14%, 78% { transform: translateY(-30px); } 92% { transform: translateY(1.5px); } 100% { transform: none; } }
+@keyframes mo-nap-rong { 0% { transform: none; } 14%, 78% { transform: translate(26px, -34px) rotate(24deg); } 92% { transform: translateY(1.5px); } 100% { transform: none; } }
+@keyframes van-son { from { transform: translateY(46px); } }
+@keyframes nhan { 0%, 88%, 100% { transform: none; } 94% { transform: translateY(5px); } }
+@keyframes sui { 0% { opacity: 0; transform: none; } 12% { opacity: 0.55; } 82% { opacity: 0.45; } 94%, 100% { opacity: 0; transform: translate(2px, var(--len)); } }
+@keyframes loe { 0% { opacity: 0; transform: none; } 6% { opacity: 0.4; } 22%, 100% { opacity: 0; transform: translateX(var(--len)); } }
+@keyframes roi { 0% { opacity: 0; transform: none; } 6% { opacity: 1; } 34% { transform: translate(var(--xa), 22px) rotate(80deg); } 60% { opacity: 1; transform: translate(calc(var(--xa) * -0.2), 52px) rotate(170deg); } 84%, 100% { opacity: 0; transform: translate(var(--xa), 88px) rotate(290deg); } }
+@keyframes giot { 0% { opacity: 0; transform: scale(0.2); } 30% { opacity: 1; transform: none; } 58% { opacity: 1; } 66%, 100% { opacity: 0; transform: translateY(64px); } }
+@keyframes phan { 0% { opacity: 0; transform: none; } 15% { opacity: 0.95; } 80%, 100% { opacity: 0; transform: translate(var(--xa), -34px); } }
+@keyframes hien { from { opacity: 0; transform: translateX(8px); } }
 
 /* Thẻ công thức: bó hoa và lọ trên nền màu của nhóm sản phẩm, chữ nằm ngoài khung */
 [data-cat] { --cat: var(--cat-khac); }
@@ -312,12 +370,9 @@ header.site { position: sticky; top: 0; z-index: 50; background: var(--bg); bord
 .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 2.25rem 1.5rem; }
 .recipe-tile { display: flex; flex-direction: column; min-width: 0; }
 .tile-pic { display: grid; place-items: end center; overflow: hidden; padding: 0.75rem 0.5rem 0.6rem; border-radius: var(--radius-lg); background: var(--cat, var(--surface)); }
-.tile-pic { position: relative; }
+.tile-pic { position: relative; content-visibility: auto; contain-intrinsic-size: auto 14.5rem; }
 .tile-pic .chip { position: absolute; top: 0.75rem; right: 0.75rem; }
 .tile-pic .vial { width: 100%; height: 13rem; overflow: visible; }
-.tile-pic .vial-plant, .recipe-hero-pic .vial-plant { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1); }
-.recipe-tile:hover .vial-plant { transform: scale(1.06) rotate(1.5deg); }
-@media (prefers-reduced-motion: reduce) { .tile-pic .vial-plant { transition: none; } .recipe-tile:hover .vial-plant { transform: none; } }
 .tile-text { display: grid; justify-items: start; align-content: start; gap: 0.35rem; padding: 0.9rem 0 1rem; }
 .tile-text > * { margin: 0; }
 .recipe-tile h3 { font: 600 var(--t-lg)/1.35 var(--font-name); }
@@ -357,6 +412,10 @@ header.site { position: sticky; top: 0; z-index: 50; background: var(--bg); bord
 .recipe-hero .lead { color: var(--muted); font-size: var(--t-lg); max-width: 38rem; margin: 0; }
 .recipe-hero .chips { margin: 0; }
 .recipe-hero-pic { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.25rem; margin: 0; padding: 1.25rem 1.5rem; border-radius: var(--radius-xl); background: var(--cat, var(--surface)); }
+.recipe-hero-pic, .home-hero-in { position: relative; }
+.motion-btn { position: absolute; left: 0.6rem; bottom: 0.6rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--surface) 72%, transparent); color: var(--ink); cursor: pointer; }
+.home-hero-in > .motion-btn { left: auto; right: 1rem; bottom: 1rem; }
+.motion-btn:hover { border-color: var(--accent); color: var(--accent); }
 .recipe-hero-pic .vial { width: 9.5rem; }
 .recipe-hero-pic .vial-scene { width: 16.5rem; }
 .recipe-hero-pic figcaption > p { margin: 0.6rem 0 0; }
@@ -372,6 +431,8 @@ header.site { position: sticky; top: 0; z-index: 50; background: var(--bg); bord
   .recipe-hero-pic { padding: 1rem; }
   .recipe-hero-pic .vial { width: 7rem; }
   .recipe-hero-pic:has(.vial-scene) { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .recipe-hero-pic > .motion-btn { left: auto; right: 0.6rem; top: 0.6rem; bottom: auto; }
+  .home-hero-in > .motion-btn { bottom: 0.4rem; }
   .recipe-hero-pic .vial-scene { width: 100%; height: 13rem; }
 }
 
@@ -782,6 +843,8 @@ form.card fieldset.row-actions { display: flex; flex-wrap: wrap; border: 0; padd
 /* Nhãn chai và bản in luôn giữ nền trắng */
 @media print { :root { color-scheme: light; --bg: #fff; --card: #fff; --ink: #000; --muted: #444; --line: #999; } }
 .theme-toggle.theme-toggle { border-color: color-mix(in srgb, currentColor 55%, transparent); background: transparent; }
+.theme-toggle.theme-toggle:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 14%, transparent); }
+.theme-toggle.theme-toggle { margin: 0.35rem 0.4rem 0 0; }
 
 /* Điện thoại: menu chính nằm thành thanh ở cạnh dưới màn hình, danh sách của nhóm mở lên phía trên */
 @media (max-width: 900px) {
@@ -802,7 +865,8 @@ form.card fieldset.row-actions { display: flex; flex-wrap: wrap; border: 0; padd
 }
 @media (max-width: 360px) { header.site .container { gap: 0.6rem; } header.site .logo-word { font-size: var(--t-md); } .nav-user .btn.pill { padding: 0.45rem 0.8rem; } }
 @media print { .nav-main { display: none !important; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* Hình động của lọ không theo luật này: data-motion đã đọc cài đặt máy, và người xem vẫn bấm chạy được khi muốn */
+@media (prefers-reduced-motion: reduce) { *:not(.vial *, .vial-key li), *::before, *::after { animation: none !important; transition: none !important; } }
 
 /* ---------------------------------------------------------------------------
    Bố cục trang theo màn hình mẫu: nội dung chính + cột bên, khung lọc nền tông

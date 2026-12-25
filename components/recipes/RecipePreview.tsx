@@ -2,6 +2,7 @@ import { Fragment } from 'react'
 import Link from 'next/link'
 import LoginLink from '@/components/auth/LoginLink'
 import Icon from '@/components/Icon'
+import MotionToggle from '@/components/MotionToggle'
 import JsonLd from '@/components/JsonLd'
 import ShareButtons from '@/components/ShareButtons'
 import MadeBanner from '@/components/made/MadeBanner'
@@ -87,8 +88,9 @@ export default function RecipePreview({ r, buyKit, made, match }: {
           </dl>
         </div>
         <figure className="recipe-hero-pic" data-cat={r.category}>
-          <Vial layers={layers} plants={plants} shape={vialShape(r.title_vi, r.category, r.product_type === 'rinse_off')} />
+          <Vial layers={layers} plants={plants} shape={vialShape(r.title_vi, r.category, r.product_type === 'rinse_off')} live />
           {layers.length > 0 && <figcaption><VialKey layers={layers} /></figcaption>}
+          <MotionToggle corner />
         </figure>
       </header>
       <MadeBanner quote={made} slug={r.slug} />
