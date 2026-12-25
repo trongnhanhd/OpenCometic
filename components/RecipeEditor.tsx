@@ -13,7 +13,7 @@ import {
 import type { DesignPlan } from '@/lib/design-plan'
 import { autoRole, fnLabel, nextRole } from '@/lib/ingredients'
 import type { LabIngredient } from '@/lib/lab'
-import { EDITOR_STOPS, editorJourney, STOPS, type Act } from '@/lib/journey'
+import { EDITOR_STOPS, editorJourney, STOPS, type Act, type StopKey, type Task } from '@/lib/journey'
 import JourneyBar from './journey/JourneyBar'
 import OwnMap from './journey/OwnMap'
 import { markSaving } from './journey/trip-store'
@@ -36,7 +36,7 @@ import { KIND_VI, suggestProcess, type SuggestResult } from '@/lib/suggest-proce
 import IngredientNamesBox from './IngredientNamesBox'
 import SuggestedProcess from './SuggestedProcess'
 import {
-  AUTO_TAGS, WATER, balance, emptyItem, emptyPhase, phaseCode, round3, toPayload, typicalText,
+  AUTO_TAGS, WATER, balance, changedSteps, emptyItem, emptyPhase, phaseCode, round3, toPayload, typicalText,
   type EditorItem, type EditorPhase, type EditorState, type Option,
 } from '@/lib/editor'
 
@@ -54,6 +54,8 @@ type Props = {
   isPro?: boolean
   /** đường dẫn của công thức đã lưu đang sửa */
   slug?: string
+  /** công thức đã lưu: bị trả về hay chưa, các bước 6 tới 9 đã xong từ trước */
+  progress?: { rejected: boolean; done: StopKey[] }
 }
 
 /** Năm bước của trình soạn là năm chặng đầu của bản đồ */
@@ -73,7 +75,7 @@ function fillRoles(s: EditorState, ingredients: Props['known']): EditorState {
   return { ...s, phases: s.phases.map((p) => ({ ...p, items: p.items.map((i) => (i.note.trim() ? i : { ...i, note: autoRole(fns.get(i.ingredient_id) ?? []) })) })) }
 }
 
-export default function RecipeEditor({ initial, known, equipment, tags, claimRules = [], offers: initialOffers = [], owned = [], isPro = false, slug }: Props) {
+export default function RecipeEditor({ initial, known, equipment, tags, claimRules = [], offers: initialOffers = [], owned = [], isPro = false, slug, progress }: Props) {
   const [s, setS] = useState<EditorState>(() => fillRoles(initial, known))
   const [start] = useState(s)
   const [error, setError] = useState<string | null>(null)
@@ -471,6 +473,7 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
   const needEquip = procIssues.flatMap((c) => c.addEquip ?? [])
   const procNotes = procIssues.filter((c) => !c.addEquip)
   const [skipped, setSkipped] = useState<string[]>([])
+  const changed = changedSteps(start, s)
   const journey = editorJourney({
     step,
     title: s.title_vi,
@@ -489,8 +492,7 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
     processIssues: procNotes.length,
     unpriced: costItems.filter((i) => !prices.has(i.id)).length,
     badClaims,
-  }, skipped, slug && (s === start || JSON.stringify(s) === JSON.stringify(start)) ? slug : undefined)
-  const { task } = journey
+  }, skipped, slug && !changed.length ? slug : undefined, slug ? { ...progress, changed: changed.map((i) => STOPS[i].key) } : undefined)
   /** Đưa người dùng tới đúng chỗ của việc cần làm, đặt con trỏ vào ô trống đầu tiên và làm nổi khung đó */
   function point(id: string) {
     setTimeout(() => {
@@ -516,7 +518,7 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
     else if (a.do === 'addEquip') set('equipment_ids', [...new Set([...s.equipment_ids, ...needEquip])])
     else form.current?.requestSubmit()
   }
-  const skip = () => setSkipped((prev) => [...prev, task.text])
+  const skip = (t: Task) => setSkipped((prev) => [...prev, t.text])
   const stepOf = (at: string) => (at === 'ed-info' || at === 'ed-law' ? 0 : at === 'ed-formula' ? FORMULA_STEP : at === 'ed-use' ? 4 : 2)
   // Chỉ liệt kê mục chưa đạt: bước cuối xem lại tất cả, các bước khác xem phần của chính bước đó
   const shown = checks.filter((c) => !c.ok && (step === STEPS.length - 1 || stepOf(c.at) === step))
@@ -852,7 +854,7 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
             <span className="spark"><Icon name="science" /></span>
             <div>
               <h2>Tóm tắt</h2>
-              <p className="small muted">Chặng {step + 1}/{STOPS.length}: {STEPS[step]}</p>
+              <p className="small muted">Bước {step + 1}/{STOPS.length}: {STEPS[step]}</p>
             </div>
           </div>
           {shown.length > 0 && (

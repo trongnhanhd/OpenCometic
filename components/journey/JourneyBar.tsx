@@ -2,43 +2,49 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type FocusEvent, type PointerEvent } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import Icon, { type IconName } from '@/components/Icon'
 import { useMarketOpen } from '@/components/MarketContext'
 import { PART_EVENT } from '@/components/recipes/RecipeTabs'
-import { placeOf, subsOf } from '@/lib/site-map'
-import FinishForm from './FinishForm'
+import { board, sameTask, type Row } from '@/lib/board'
 import { EDITOR_AT, EDITOR_STOPS, STOPS, type Act, type Journey, type StopKey, type Task } from '@/lib/journey'
-import { marks, restart, seenKey, visit, type Trips } from '@/lib/trip'
+import { placeOf, subsOf } from '@/lib/site-map'
+import { restart, seenKey, visit, type Trips } from '@/lib/trip'
+import FinishForm from './FinishForm'
 import { updateTrips, useTrips } from './trip-store'
 
 const ICONS: Record<StopKey, IconName> = {
   brief: 'assignment', formula: 'science', steps: 'blender', cost: 'payments', check: 'visibility',
   review: 'verified', make: 'handyman', watch: 'monitoring', dossier: 'menu_book',
 }
+/** Ba nhóm của bảng việc, mỗi nhóm ba bước */
+const GROUPS = ['Soạn công thức', 'Kiểm tra và gửi duyệt', 'Làm thử và theo dõi']
+const READ_GROUPS = ['Đọc công thức', 'Chuẩn bị', 'Làm thử và theo dõi']
 
 const listenPart = (cb: () => void) => { window.addEventListener(PART_EVENT, cb); return () => window.removeEventListener(PART_EVENT, cb) }
 const readPart = () => document.querySelector<HTMLElement>('[data-part]')?.dataset.part ?? ''
 /** Trang của một mẻ, một hồ sơ có bản đồ riêng bám đúng công thức của nó, nên bản đồ chung không ghi thay */
 const OWN_MAP = /^\/my\/(batches|pif)\/./
 
-/** Nút làm một việc của bản đồ: gửi biểu mẫu trong trang, làm ngay trong trình soạn, hoặc mở trang cần tới. Đang ở đúng trang đó thì không có nút. */
-function TaskButton({ task, onAct, onDone }: { task: Task; onAct?: (a: Act) => void; onDone: () => void }) {
-  const path = usePathname()
-  if (!task.cta) return null
-  if (task.form) return <button type="submit" form={task.form} className="btn pill small" onClick={onDone}>{task.cta}</button>
-  if (task.act) return onAct ? <button type="button" className="btn pill small" onClick={() => { onDone(); onAct(task.act!) }}>{task.cta}</button> : null
+/** Đang ở đúng trang của việc này: nút sẽ không dẫn đi đâu */
+const onPage = (task: Task, path: string) => {
   const [target, hash] = (task.href ?? '').split('#')
-  if (!task.href || (!hash && target === path)) return null
-  return <Link className="btn pill small" href={task.href} onClick={onDone}>{task.cta}</Link>
+  return !task.act && !task.form && !!task.href && !hash && target === path
+}
+
+/** Nút làm một việc của bản đồ: gửi biểu mẫu trong trang, làm ngay trong trình soạn, hoặc mở trang cần tới. */
+function TaskButton({ task, path, className = 'btn pill small', onAct, onDone }: { task: Task; path: string; className?: string; onAct?: (a: Act) => void; onDone: () => void }) {
+  if (!task.cta || onPage(task, path)) return null
+  if (task.form) return <button type="submit" form={task.form} className={className} onClick={onDone}>{task.cta}</button>
+  if (task.act) return onAct ? <button type="button" className={className} onClick={() => { onDone(); onAct(task.act!) }}>{task.cta}</button> : null
+  return task.href ? <Link prefetch={false} className={className} href={task.href} onClick={onDone}>{task.cta}</Link> : null
 }
 
 /**
- * Bản đồ 9 chặng: cột biểu tượng luôn nằm ở mép trái trang; trên màn hình nhỏ là một hàng ngang ở dưới.
- * Vẽ lại đường đi của lần làm việc này (lib/trip.ts). Đỏ: đang ở đây; sang trang ngoài luồng (lib/site-map.ts) thì vẫn là nơi vừa dừng, bấm để quay lại.
- * Xanh: đã qua và xong. Vàng: đã qua, còn thiếu. Xám: chưa tới, viền xanh là bước nên tới tiếp theo.
- * Trỏ chuột (hoặc dùng phím Tab) tới một chặng thì hiện tên, các bước nhỏ, việc cần làm và nút làm ngay; bấm thì tới đúng chỗ của chặng đó.
- * Màn hình chạm không có trỏ chuột: chạm lần đầu để xem, chạm lần nữa để đi tới. Chặng chưa có nơi để tới thì giữ khung mở.
+ * Bản đồ công thức: một thanh luôn hiện ở cuối màn hình, trả lời ngay ba câu bằng chữ: đang làm bước nào, làm tiếp việc gì, còn mấy việc chưa làm (lib/board.ts).
+ * Bấm “Chưa làm” thì mở bảng việc: 9 bước xếp ba nhóm, mỗi bước ghi rõ từng việc còn lại kèm nút làm ngay.
+ * Đỏ: đang làm. Viền vàng: làm tiếp. Vàng: còn thiếu. Xanh: xong (nhạt: xong từ trước, lần này chưa mở lại). Xám: chưa làm.
+ * Sang trang ngoài luồng (lib/site-map.ts) thì thanh vẫn giữ nơi vừa dừng, bấm vào là quay lại.
  */
 export default function JourneyBar({ journey, name, slug, trip: key = slug ?? '', foreign = false, track = true, step, onAct, onGo, onSkip, className }: {
   journey: Journey
@@ -54,41 +60,39 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
   onAct?: (a: Act) => void
   /** trong trình soạn: bước đang mở, chính là nơi đang đứng */
   step?: number
-  /** trong trình soạn: bấm một chặng đầu thì mở bước đó mà không rời trang */
+  /** trong trình soạn: bấm một bước đầu thì mở bước đó mà không rời trang */
   onGo?: (step: number) => void
-  /** bỏ qua việc không bắt buộc */
-  onSkip?: () => void
+  /** bỏ qua một việc không bắt buộc */
+  onSkip?: (task: Task) => void
   className?: string
 }) {
-  const { task, alt, stops, rest } = journey
+  const { alt, stops, rest, idle, finished } = journey
   const path = usePathname()
   const market = useMarketOpen()
   const id = useId()
   const box = useRef<HTMLElement>(null)
-  const [hover, setHover] = useState(-1)
-  const [pin, setPin] = useState(-1)
-  const touch = useRef(false)
-  const at = hover >= 0 ? hover : pin
-  const close = () => { setHover(-1); setPin(-1) }
+  const more = useRef<HTMLButtonElement>(null)
+  const [open, setOpen] = useState(false)
+  const close = () => setOpen(false)
   useEffect(() => {
-    if (at < 0) return
+    if (!open) return
     const away = (e: Event) => {
-      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !box.current?.contains(e.target as Node)) { setHover(-1); setPin(-1) }
+      if (e instanceof KeyboardEvent) { if (e.key === 'Escape') { setOpen(false); more.current?.focus() } }
+      else if (!box.current?.contains(e.target as Node)) setOpen(false)
     }
     document.addEventListener('keydown', away)
     document.addEventListener('pointerdown', away)
     return () => { document.removeEventListener('keydown', away); document.removeEventListener('pointerdown', away) }
-  }, [at])
+  }, [open])
 
   const part = useSyncExternalStore(listenPart, readPart, () => '')
-  const open = path.match(/^\/recipes\/(?!new$)([^/]+)/)?.[1]
+  const opened = path.match(/^\/recipes\/(?!new$)([^/]+)/)?.[1]
   const found = placeOf(path, part)
   const here = step ?? found?.stop ?? -1
   const trips = useTrips()
   const trip = trips.by[key] ?? null
-  const way = marks(journey, trip, here)
   const sub = found && found.stop === here ? found.sub : undefined
-  const over = !!journey.finished && path.endsWith('/hoan-thanh')
+  const over = !!finished && path.endsWith('/hoan-thanh')
   const site = className === 'site'
   const record = useCallback((t: Trips) => {
     const { pathname, search, hash } = window.location
@@ -100,77 +104,137 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
     return visit(t, key, here < 0 ? null : { stop: here, sub: sub?.title, url, name: title, over })
   }, [key, slug, here, sub, part, step, name, over])
   useEffect(() => {
-    if (!track || site && (OWN_MAP.test(path) || document.querySelector('[data-own-map]'))) return
+    // Chưa theo công thức nào thì không có đường đi để ghi
+    if (!track || (!key && here >= 0) || (site && (OWN_MAP.test(path) || document.querySelector('[data-own-map]')))) return
     updateTrips(record)
-  }, [record, path, site, track])
-  // Đang soạn dở thì mở bước nhỏ ở thẻ mới, để không mất phần chưa lưu
-  const unsaved = !!onGo && !stops[EDITOR_STOPS].href
+  }, [record, path, site, track, key, here])
 
-  const stop = stops[at]
-  const main = stop?.key === task.stop && (stop.now || rest || !!onGo)
-  const guide = main ? task : stop?.guide
-  const subs = stop ? subsOf(at, market, (open && decodeURIComponent(open)) ?? slug, foreign ? undefined : slug) : []
-  const text = stop && (guide?.text ?? (stop.left ? `Còn ${stop.left} việc` : STOPS[at].hint))
+  const { at, next, rows, done, left, extra, here: standing } = board(journey, trip, here, onPage(journey.task, path))
+  // Đang soạn dở thì mở trang con ở thẻ mới, để không mất phần chưa lưu
+  const unsaved = !!onGo && !stops[EDITOR_STOPS].href
+  const title = name ?? trip?.name ?? (key ? 'Công thức này' : undefined)
+  const doing = step == null && sub ? sub.title : (at >= 0 ? STOPS[at].title : '')
+  const goStop = (i: number) => { onGo!(i); close() }
+  const skip = next?.soft && onSkip
+  const second = skip
+    ? <button type="button" className="link-btn small" onClick={() => onSkip!(next!)}>Bỏ qua</button>
+    : alt?.end ? <FinishForm slug={alt.end} text={alt.text} className="link-btn small" />
+    : alt && alt.href !== path && <Link prefetch={false} className="small" href={alt.href} onClick={close}>{alt.text}</Link>
+
+  const dot = (i: number, row: Row) => (
+    <span className={`jdot ${idle ? 'off' : row.tone}${row.next ? ' next' : ''}${row.seen ? ' seen' : ''}`} aria-hidden="true"><Icon name={row.tone === 'done' && !idle ? 'check_circle' : ICONS[STOPS[i].key]} /></span>
+  )
+  /** Đi tới một bước: trong trình soạn thì mở ngay tại chỗ, còn lại mở trang của bước đó */
+  const toStop = (i: number, inside: React.ReactNode, props: { className?: string; 'aria-label'?: string; title?: string }) => {
+    const href = !standing && i === at && trip ? trip.url : stops[i].href
+    if (onGo && i < EDITOR_STOPS) return <button type="button" {...props} onClick={() => goStop(i)}>{inside}</button>
+    return href ? <Link prefetch={false} {...props} href={href} onClick={close}>{inside}</Link> : <span {...props}>{inside}</span>
+  }
+
   return (
-    <nav
-      ref={box}
-      className={`jbar no-print ${className ?? ''}`}
-      aria-label="Bản đồ tạo công thức"
-      onPointerLeave={(e) => { if (e.pointerType === 'mouse') setHover(-1) }}
-      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHover(-1) }}
-    >
-      {stop && (
-        <div className="jbar-tip" id={id} style={{ '--at': at } as CSSProperties}>
-          <div className="jbar-card">
-            <div className="jbar-text" role="status">
-              <span className="jbar-name">Đã qua {way.passed}/{STOPS.length} · {name ?? trip?.name ?? (key ? 'Công thức này' : 'Chưa chọn công thức')}</span>
-              <span className="jbar-head"><strong>{at + 1}. {STOPS[at].title}</strong> <span className={`jbar-tone ${way.marks[at].tone}${way.marks[at].next ? ' next' : ''}`}>{way.marks[at].text}</span></span>
-              {text !== STOPS[at].title && <span>{text}</span>}
-              {main && guide && <span className="small muted">{guide.why}</span>}
+    <nav ref={box} className={`jbar no-print ${className ?? ''}${idle ? ' idle' : ''}`} aria-label="Bản đồ công thức">
+      {open && (
+        <div className="jboard" id={id}>
+          <header>
+            <div>
+              <h2>{idle ? '9 bước tạo công thức' : title}</h2>
+              <p className="small muted">
+                {!idle && <><span className="jtag">{journey.label}</span> {journey.mode === 'follow' ? 'Đã xem' : 'Xong'} {done}/{STOPS.length} bước</>}
+                {idle && 'Mỗi bước một việc, trang dẫn bạn đi lần lượt.'}
+              </p>
             </div>
-            <div className="jbar-act">
-              {at === way.at && trip && way.passed > 1 && <button type="button" className="link-btn small" onClick={() => { updateTrips((t) => record(restart(t, key))); close() }}>Đi lại từ đầu</button>}
-              {main && (task.soft && onSkip
-                ? <button type="button" className="link-btn small" onClick={onSkip}>Bỏ qua</button>
-                : alt?.end ? <FinishForm slug={alt.end} text={alt.text} className="link-btn small" />
-                : alt && alt.href !== path && <Link prefetch={false} className="small" href={alt.href} onClick={close}>{alt.text}</Link>)}
-              {guide && <TaskButton task={guide} onAct={onAct} onDone={close} />}
+            <div className="jboard-act">
+              {journey.fix && !onGo && journey.fix.href !== path && <Link prefetch={false} className="small" href={journey.fix.href} onClick={close}>{journey.fix.text}</Link>}
+              {second}
+              {trip && trip.seen.length > 1 && journey.mode !== 'new' && !onGo && <button type="button" className="link-btn small" onClick={() => updateTrips((t) => record(restart(t, key)))}>Đi lại từ đầu</button>}
+              <button type="button" className="icon-btn" aria-label="Đóng bảng việc" onClick={() => { close(); more.current?.focus() }}><Icon name="close" /></button>
             </div>
-            {subs.length > 0 && (
-              <ul className="jbar-subs" aria-label="Các bước nhỏ">
-                {subs.map(({ sub, href }) => {
-                  const on = !onGo && sub === found?.sub
-                  const been = !on && trip?.seen.includes(seenKey(at, sub.title))
-                  return <li key={sub.title}><Link prefetch={false} href={href} className={on ? 'on' : been ? 'been' : undefined} aria-current={on ? 'location' : undefined} target={unsaved ? '_blank' : undefined} onClick={close}>{been && <Icon name="check_circle" />}{sub.title}{been && <span className="sr-only"> (đã qua)</span>}</Link></li>
-                })}
-              </ul>
-            )}
+          </header>
+          <div className="jgroups">
+            {(journey.mode === 'follow' ? READ_GROUPS : GROUPS).map((g, gi) => (
+              <section key={g} aria-label={g}>
+                <h3>{g}</h3>
+                <ol start={gi * 3 + 1}>
+                  {rows.slice(gi * 3, gi * 3 + 3).map((row, k) => {
+                    const i = gi * 3 + k
+                    const subs = subsOf(i, market, (opened && decodeURIComponent(opened)) ?? slug, foreign ? undefined : slug).filter((x) => x.sub.title !== STOPS[i].title)
+                    const soft = row.tasks.every((t) => t.soft)
+                    return (
+                      <li key={STOPS[i].key} className={`jstep ${idle ? 'off' : row.tone}${row.next ? ' next' : ''}`} aria-current={i === here ? 'step' : undefined}>
+                        <div className="jstep-head">
+                          {toStop(i, <>{dot(i, row)}<strong>{i + 1}. {STOPS[i].title}</strong></>, { className: 'jstep-go' })}
+                          {!idle && <span className="jstates">{stops[i].changed && <span className="jstate unsaved">Chưa lưu</span>}<span className="jstate">{row.text}</span></span>}
+                        </div>
+                        {row.tasks.length > 0 && (
+                          <ul className="jtasks">
+                            {row.tasks.map((t) => {
+                              const mark = sameTask(t, next) && !idle
+                              return (
+                                <li key={t.text} className={mark ? 'next' : undefined}>
+                                  <span>{mark && <Icon name="flag" />}{t.text}{t.soft && !soft && <span className="muted"> (tuỳ chọn)</span>}</span>
+                                  {!idle && <TaskButton task={t} path={path} className="link-btn small" onAct={onAct} onDone={close} />}
+                                </li>
+                              )
+                            })}
+                          </ul>
+                        )}
+                        {subs.length > 0 && !idle && (
+                          <ul className="jsubs" aria-label={`Trang của bước ${STOPS[i].title}`}>
+                            {subs.map(({ sub: x, href }) => {
+                              const on = !onGo && x === found?.sub
+                              const been = !on && trip?.seen.includes(seenKey(i, x.title))
+                              return <li key={x.title}><Link prefetch={false} href={href} className={on ? 'on' : been ? 'been' : undefined} aria-current={on ? 'page' : undefined} target={unsaved ? '_blank' : undefined} onClick={close}>{x.title}{been && <span className="sr-only"> (đã xem)</span>}</Link></li>
+                            })}
+                          </ul>
+                        )}
+                      </li>
+                    )
+                  })}
+                </ol>
+              </section>
+            ))}
           </div>
+          {!idle && <p className="jlegend small muted" aria-hidden="true"><span className="now">Đang làm</span><span className="next">Làm tiếp</span><span className="todo">Còn thiếu</span><span className="done">Xong</span><span className="off">{journey.mode === 'follow' ? 'Chưa tới' : 'Chưa làm'}</span></p>}
         </div>
       )}
-      <ol>
-        {stops.map((s, i) => {
-          const inPage = !!onGo && i < EDITOR_STOPS
-          const { tone, text: state, next } = way.marks[i]
-          // Đang ở trang ngoài luồng: bấm chấm đỏ là về đúng trang vừa dừng
-          const href = here < 0 && i === way.at && trip ? trip.url : s.href
-          const icon = <Icon name={ICONS[s.key]} fill={here === i} />
-          const common = {
-            'aria-label': `${i + 1}. ${STOPS[i].title}, ${state.toLowerCase()}`,
-            'aria-controls': at === i ? id : undefined,
-            onPointerDown: (e: PointerEvent) => { touch.current = e.pointerType === 'touch' },
-            onPointerEnter: (e: PointerEvent) => { if (e.pointerType === 'mouse') setHover(i) },
-            onFocus: (e: FocusEvent) => { if (e.currentTarget.matches(':focus-visible')) setHover(i) },
-          }
-          return (
-            <li key={s.key} className={[tone, next ? 'next' : '', at === i ? 'on' : ''].filter(Boolean).join(' ')} aria-current={here === i ? 'location' : undefined}>
-              {!inPage && href
-                ? <Link prefetch={false} {...common} href={href} onClick={(e) => { if (touch.current && pin !== i) { e.preventDefault(); e.nativeEvent.stopImmediatePropagation(); setPin(i) } else close() }}>{icon}</Link>
-                : <button {...common} type="button" aria-expanded={at === i} onClick={() => { if (inPage) onGo!(i); setPin(!inPage && pin === i ? -1 : i) }}>{icon}</button>}
-            </li>
-          )
-        })}
-      </ol>
+      <div className="jdock">
+        {idle ? (
+          <>
+            <div className="jcell"><span className="jcap"><Icon name="explore" /> {alt ? 'Đang làm dở' : 'Chưa làm công thức nào'}</span><strong>{alt ? alt.text.replace(/^Làm tiếp /, '') : 'Tạo công thức theo 9 bước'}</strong></div>
+            {alt ? <Link className="btn pill small" href={alt.href}>Làm tiếp</Link> : <Link className="btn pill small" href="/recipes/new">Bắt đầu</Link>}
+          </>
+        ) : (
+          <>
+            <ol className="jtrack" aria-label="9 bước">
+              {rows.map((row, i) => <li key={STOPS[i].key} aria-current={i === here ? 'step' : undefined}>{toStop(i, <>{dot(i, row)}<span className="jtip" aria-hidden="true">{i + 1}. {STOPS[i].title}<small>{row.text}</small></span></>, { 'aria-label': `${i + 1}. ${STOPS[i].title}, ${row.text.toLowerCase()}` })}</li>)}
+            </ol>
+            <div className="jcell doing">
+              {at < 0
+                ? <><span className="jcap"><i className="done" /> {finished ? 'Đã xong hết' : 'Đã xong phần chính'}</span><strong>{title}</strong></>
+                : <>
+                    <span className="jcap"><i className="now" /> {standing ? rows[at].text : 'Đang dừng ở'}<span className="jstepno"> · bước {at + 1}/{STOPS.length}</span>{stops.some((s) => s.changed) && <span className="warn-text"> · chưa lưu</span>}</span>
+                    {standing || !trip ? <strong>{doing}</strong> : <Link prefetch={false} href={trip.url}><strong>{doing}</strong> <span className="small">Quay lại</span></Link>}
+                  </>}
+            </div>
+            <div className="jcell then">
+              {next
+                ? <><span className="jcap"><Icon name={rest || finished ? 'explore' : 'flag'} /> {finished ? 'Xem lại' : 'Làm tiếp'}{!finished && next.stop !== STOPS[at]?.key && <span className="jstepno"> · bước {STOPS.findIndex((s) => s.key === next.stop) + 1}</span>}{!finished && next.soft && ' · tuỳ chọn'}</span><span className="jline" title={next.why || undefined}><strong>{next.text}</strong>{next.why && <span className="muted"> {next.why}</span>}</span></>
+                : <><span className="jcap"><Icon name="flag" /> Làm tiếp</span><strong>Hết việc bắt buộc</strong></>}
+            </div>
+            <div className="jact">
+              {skip && second}
+              {next && <TaskButton task={next} path={path} onAct={onAct} onDone={close} />}
+            </div>
+          </>
+        )}
+        <button ref={more} type="button" className="jmore" aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => setOpen((x) => !x)}>
+          {idle ? <span className="jcap">9 bước</span>
+            : left || extra ? <><span className="jcap"><i className="off" /> {left ? 'Chưa làm' : 'Tuỳ chọn'}</span><strong>{left || extra} việc</strong></>
+            : <><span className="jcap"><i className="done" /> Đã xong</span><strong>{done}/{STOPS.length} bước</strong></>}
+          <Icon name="arrow_forward" />
+          <span className="sr-only">{open ? 'Đóng bảng việc' : 'Mở bảng việc'}</span>
+        </button>
+      </div>
     </nav>
   )
 }

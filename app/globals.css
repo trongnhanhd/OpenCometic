@@ -2586,7 +2586,7 @@ details[open] > summary > .pif-add::after { content: ' ▴'; }
 .pif-claims input { display: block; width: 100%; margin-top: 0.3rem; }
 .pif-mat { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.4rem; align-items: center; }
 
-/* Bản đồ tạo công thức: hàng ngang ở đầu trang, cột dọc trong trình soạn, thanh việc tiếp theo ở cuối màn hình */
+/* Khung việc tiếp theo ngay trong trang, và trang tổng kết */
 .next-stop { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; margin-top: 0.9rem; padding: 0.85rem 1rem; border-radius: var(--radius-lg); background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
 .next-stop > .icon { font-size: 26px; color: var(--accent); }
 .next-stop.now { border-left: 4px solid #D9A400; }
@@ -2609,58 +2609,136 @@ details[open] > summary > .pif-add::after { content: ' ▴'; }
 .next-stop + p { margin-top: 0.75rem; }
 @media (max-width: 640px) { .next-stop > div:not(.row) { flex-basis: calc(100% - 3rem); } }
 .jsum { display: flex; justify-content: space-between; gap: 0.5rem; border-top: 1px solid var(--line); padding-top: 0.6rem; margin: 0.4rem 0; }
-/* Bản đồ: cột biểu tượng ở mép trái trang; màn hình nhỏ thì là hàng ngang trên thanh điều hướng dưới */
-.jbar { --s: 2.2rem; --g: 0.7rem; position: fixed; z-index: 40; left: 0.6rem; top: calc(50% + 36px); transform: translateY(-50%); }
-.jbar ol { list-style: none; display: flex; flex-direction: column; gap: var(--g); margin: 0; padding: 0; }
-.jbar > ol > li { position: relative; }
-.jbar > ol > li:not(:first-child)::before { content: ''; position: absolute; left: calc(50% - 1px); bottom: 100%; width: 2px; height: var(--g); background: var(--line); }
-.jbar > ol > li:is(.done, .todo, .now) + li:is(.done, .todo, .now)::before { background: var(--accent); }
-.jbar > ol > li > :is(a, button) { display: grid; place-items: center; width: var(--s); height: var(--s); padding: 0; border: 2px solid var(--line); border-radius: 50%; background: var(--card); color: var(--muted); cursor: pointer; text-decoration: none; position: relative; z-index: 1; }
-.jbar > ol > li .icon { font-size: 1.2rem; }
-/* Đường đi của lần làm việc này. Đỏ: đang ở đây; xanh: đã qua, xong; vàng: đã qua, còn thiếu; xám: chưa tới, viền xanh là chặng tiếp theo */
-.jbar > ol > li.off > :is(a, button) { border-style: dashed; }
-.jbar > ol > li.next > :is(a, button) { border: 2px solid var(--accent); color: var(--accent); }
-.jbar > ol > li.done > :is(a, button) { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
-.jbar > ol > li.todo > :is(a, button) { color: #4A3800; background: #FFE08A; border-color: #D9A400; }
-.jbar > ol > li.now > :is(a, button) { color: #fff; background: var(--stop); border-color: var(--stop); box-shadow: 0 0 0 4px color-mix(in srgb, var(--stop) 25%, transparent); }
-.jbar > ol > li > :is(a, button):is(:hover, :focus-visible), .jbar > ol > li.on > :is(a, button) { transform: scale(1.1); }
-.jbar-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.5rem; }
-.jbar-tone { padding: 0.05rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: var(--surface); color: var(--muted); }
-.jbar-tone.done { background: var(--accent); color: var(--accent-ink); }
-.jbar-tone.todo { background: #FFE08A; color: #4A3800; }
-.jbar-tone.now { background: var(--stop); color: #fff; }
-.jbar-tone.next { background: transparent; box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); }
-.jbar-tip { position: absolute; left: 100%; top: calc(var(--at) * (var(--s) + var(--g)) + var(--s) / 2); transform: translateY(-50%); padding-left: 0.6rem; width: 28rem; max-width: calc(100vw - 4rem); }
-.jbar-card { display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; align-items: center; justify-content: space-between; padding: 0.5rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 6px 24px rgb(0 0 0 / 0.16); font-size: 0.9rem; line-height: 1.35; }
-.jbar-text { display: grid; min-width: 0; padding-left: 0.3rem; }
-.jbar-name { font-size: 0.78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.jbar-act { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.4rem 0.8rem; }
-.jbar-act:empty { display: none; }
-/* Ba ô đều nhau mỗi hàng; hàng cuối thiếu ô thì các ô còn lại giãn ra cho đầy */
-.jbar .jbar-subs { flex-basis: 100%; list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.3rem; margin: 0; padding: 0; }
-.jbar-subs li { grid-column: span 2; }
-.jbar-subs li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
-.jbar-subs li:last-child:nth-child(3n + 2), .jbar-subs li:nth-last-child(2):nth-child(3n + 1) { grid-column: span 3; }
-.jbar-subs a { display: grid; place-items: center; height: 100%; padding: 0.25rem 0.3rem; border: 1px solid var(--line); border-radius: var(--radius); font-size: 0.8rem; line-height: 1.25; text-align: center; color: var(--ink); text-decoration: none; }
-.jbar-subs a:hover { border-color: var(--accent); color: var(--accent); }
-.jbar-subs a.been { grid-auto-flow: column; justify-content: center; gap: 0.25rem; border-color: var(--accent); }
-.jbar-subs a.been .icon { font-size: 0.95rem; color: var(--accent); }
-.jbar-subs a.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-/* Lề của trang hẹp hơn cột thì chừa thêm chỗ, để cột không đè lên nội dung */
-@media screen and (min-width: 901px) { body:has(.jbar) main.container { padding-left: calc(3.5rem - clamp(0px, (100vw - 1200px) / 2, 2.5rem)); } }
+/* Bản đồ công thức: thanh việc luôn hiện ở cuối màn hình (đang làm, làm tiếp, chưa làm); bấm "Chưa làm" thì mở bảng 9 bước.
+   Đỏ: đang làm. Viền vàng: làm tiếp. Vàng: còn thiếu. Xanh: xong (nhạt: xong từ trước, lần này chưa mở lại). Xám: chưa làm */
+.jbar { --todo: #FFE08A; --todo-ink: #4A3800; --todo-line: #D9A400; position: fixed; z-index: 40; left: 50%; bottom: calc(0.75rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(1200px, calc(100vw - 2rem)); font-size: 0.9rem; line-height: 1.3; }
+.jbar.idle { left: max(1rem, calc((100vw - 1200px) / 2)); width: auto; transform: none; }
+.jbar:has(.jboard) { z-index: 46; }
+.jdock { display: flex; align-items: center; gap: 0.9rem; min-height: 3.6rem; padding: 0.45rem 0.5rem 0.45rem 0.9rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 6px 24px rgb(0 0 0 / 0.16); }
+.jbar :is(ol, ul) { list-style: none; margin: 0; padding: 0; }
+.jtrack { flex: none; display: flex; gap: 0.45rem; }
+.jtrack li { position: relative; }
+.jtrack li:not(:first-child)::before { content: ''; position: absolute; right: 100%; top: calc(50% - 1px); width: 0.45rem; height: 2px; background: var(--line); }
+.jtrack li:has(.seen) + li:has(.seen)::before { background: var(--accent); }
+.jtrack li > :is(a, button, span) { display: block; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; }
+.jdot { display: grid; place-items: center; box-sizing: border-box; width: 1.9rem; height: 1.9rem; border: 2px solid var(--line); border-radius: 50%; background: var(--card); color: var(--muted); }
+.jdot .icon { font-size: 1.05rem; }
+.jdot.off:not(.seen) { border-style: dashed; }
+.jdot.done { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); color: var(--accent); }
+.jdot.done.seen { background: var(--accent); color: var(--accent-ink); }
+.jdot.todo { border-color: var(--todo-line); background: var(--todo); color: var(--todo-ink); }
+.jdot.next.next { border: 2px solid var(--todo-line); box-shadow: 0 0 0 3px color-mix(in srgb, var(--todo-line) 30%, transparent); }
+.jdot.next.off { color: var(--warn); }
+.jdot.now { border-color: var(--stop); background: var(--stop); color: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--stop) 25%, transparent); }
+.jtip { font-family: var(--font-body); position: absolute; bottom: calc(100% + 0.9rem); left: 50%; transform: translateX(-50%); display: none; width: max-content; padding: 0.35rem 0.6rem; border-radius: var(--radius-sm); background: var(--ink); color: var(--bg); font-size: 0.8rem; font-weight: 600; text-align: center; pointer-events: none; }
+.jtip small { display: block; font-weight: 400; }
+.jtrack li:first-child .jtip { left: 0; transform: none; }
+.jtrack li > :is(:hover, :focus-visible) .jtip { display: block; }
+.jcell { min-width: 0; display: grid; }
+.jcell > :is(strong, .jline), .jcell a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jcell.doing { flex: 0 0 auto; min-width: 9.5rem; max-width: 17rem; padding-left: 0.9rem; border-left: 1px solid var(--line); }
+.jcell.then { flex: 1 1 14rem; padding-left: 0.9rem; border-left: 1px solid var(--line); }
+.jcap { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+.jcap > i { flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; }
+.jcap > i.now { background: var(--stop); }
+.jcap > i.done { background: var(--accent); }
+.jcap > i.off { border: 2px dashed var(--outline); }
+.jcap > .icon { font-size: 0.95rem; color: var(--warn); }
+.jact { flex: none; display: flex; align-items: center; gap: 0.7rem; }
+.jact:empty { display: none; }
+.jmore { flex: none; display: grid; grid-template-columns: auto auto; column-gap: 0.6rem; align-items: center; text-align: left; padding: 0.35rem 0.7rem; border: 0; border-radius: var(--radius); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.jmore:hover, .jmore[aria-expanded='true'] { background: color-mix(in srgb, var(--accent) 14%, var(--card)); }
+.jmore > .icon { grid-area: 1 / 2 / span 2 / auto; font-size: 1.15rem; transform: rotate(-90deg); }
+.jmore[aria-expanded='true'] > .icon { transform: rotate(90deg); }
+.jbar.idle .jmore > .icon { grid-row: auto; }
+/* Bảng việc */
+.jboard { position: absolute; left: 0; right: 0; bottom: calc(100% + 0.5rem); max-height: calc(100dvh - 11rem); overflow-y: auto; overscroll-behavior: contain; padding: 0.9rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 12px 40px rgb(0 0 0 / 0.24); }
+.jbar.idle .jboard { right: auto; width: min(60rem, calc(100vw - 2rem)); }
+.jboard > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.3rem 1rem; margin-bottom: 0.7rem; }
+.jboard h2 { margin: 0; font-size: 1.15rem; }
+.jboard header p { margin: 0.15rem 0 0; }
+.jtag { display: inline-block; margin-right: 0.3rem; padding: 0.05rem 0.55rem; border-radius: 999px; background: var(--surface); color: var(--ink); font-weight: 600; font-size: 0.78rem; }
+.jboard-act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; }
+.jboard-act .icon-btn:hover { background: var(--surface); color: var(--ink); }
+.jgroups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+.jgroups h3 { margin: 0 0 0.4rem; font: 700 0.8rem/1.3 var(--font-body); color: var(--muted); }
+.jgroups ol { display: grid; gap: 0.5rem; }
+.jstep { padding: 0.55rem 0.65rem; border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: var(--radius); }
+.jstep.done { border-left-color: var(--accent); }
+.jstep.todo, .jstep.next { border-left-color: var(--todo-line); }
+.jstep.now { border-left-color: var(--stop); background: color-mix(in srgb, var(--stop) 5%, var(--card)); }
+.jstep-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.jstep-go { display: flex; align-items: center; gap: 0.5rem; min-width: 0; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; text-decoration: none; }
+:is(a, button).jstep-go { cursor: pointer; }
+:is(a, button).jstep-go:hover strong { text-decoration: underline; }
+.jstep .jdot { flex: none; box-shadow: none; }
+.jstates { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.2rem 0.3rem; max-width: 55%; }
+.jstate { padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 0.75rem; font-weight: 600; text-align: right; }
+.jstep.done .jstate { background: color-mix(in srgb, var(--accent) 14%, var(--card)); color: var(--accent); }
+.jstep.todo .jstate, .jstep.next .jstate { background: var(--todo); color: var(--todo-ink); }
+.jstep.now .jstate { background: var(--stop); color: #fff; }
+.jstep .jstate.unsaved { background: none; box-shadow: inset 0 0 0 1px var(--todo-line); color: var(--warn); }
+.jtasks { display: grid; gap: 0.3rem; margin-top: 0.45rem !important; }
+.jtasks li { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; padding-left: 2.4rem; }
+.jtasks li > span { position: relative; min-width: 0; overflow-wrap: anywhere; }
+.jtasks li > span::before { content: ''; position: absolute; left: -1.15rem; top: 0.35em; box-sizing: border-box; width: 0.6rem; height: 0.6rem; border: 2px solid var(--outline); border-radius: 50%; }
+.jtasks li.next > span { font-weight: 700; }
+.jtasks li.next > span::before { content: none; }
+.jtasks li.next .icon { position: absolute; left: -1.3rem; top: 0.1em; font-size: 1rem; color: var(--warn); }
+.jtasks :is(a, button) { flex: none; padding: 0; }
+.jsubs { display: flex; flex-wrap: wrap; gap: 0.1rem 0.8rem; margin-top: 0.4rem !important; padding-left: 2.4rem !important; font-size: 0.8rem; }
+.jsubs a { color: var(--muted); text-decoration: none; }
+.jsubs a:hover { text-decoration: underline; }
+.jsubs a.been { color: var(--accent); }
+.jsubs a.on { color: var(--stop); font-weight: 700; text-decoration: none; }
+.jlegend { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.8rem 0 0; }
+.jlegend span::before { content: ''; display: inline-block; vertical-align: -0.1em; box-sizing: border-box; width: 0.8rem; height: 0.8rem; margin-right: 0.35rem; border: 2px solid var(--line); border-radius: 50%; }
+.jlegend .now::before { background: var(--stop); border-color: var(--stop); }
+.jlegend .next::before { border-color: var(--todo-line); }
+.jlegend .todo::before { background: var(--todo); border-color: var(--todo-line); }
+.jlegend .done::before { background: var(--accent); border-color: var(--accent); }
+.jlegend .off::before { border-style: dashed; }
+/* Chừa chỗ cho thanh việc: cuối trang, nút dính đáy, cột bên trình soạn */
+body:has(.jbar) footer.site { padding-bottom: 6.5rem; }
+body:has(.jbar) .sticky-save { bottom: 5.25rem; }
+html:has(.jbar) { scroll-padding-bottom: 6rem; }
+@media (min-width: 901px) { body:has(.jbar) .mod-act { bottom: 5rem; } }
+@media (max-width: 1100px) { .jstepno { display: none; } .jcell.doing { min-width: 7.5rem; max-width: 11rem; } .jtrack { gap: 0.25rem; } .jtrack li:not(:first-child)::before { width: 0.25rem; } .jdock .jdot { width: 1.7rem; height: 1.7rem; } }
 @media (max-width: 900px) {
-  .jbar { --s: min(2.2rem, calc((100vw - 4.6rem) / 9)); --g: 0.35rem; left: 50%; top: auto; bottom: calc(68px + env(safe-area-inset-bottom)); transform: translateX(-50%); padding: 0.35rem 0.5rem; background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.16); }
-  .jbar ol { flex-direction: row; }
-  .jbar > ol > li:not(:first-child)::before { left: auto; right: 100%; bottom: calc(50% - 1px); width: var(--g); height: 2px; }
-  .jbar-tip { left: 0; top: auto; bottom: 100%; transform: none; width: 100%; max-width: none; padding: 0 0 0.4rem; }
-  .jbar-text { flex: 1 1 9rem; }
-  .jbar-text:has(.muted) { flex-basis: 100%; }
-  body:has(.jbar) footer.site { padding-bottom: 5.5rem; }
+  .jbar, .jbar.idle { left: 0.5rem; bottom: calc(68px + env(safe-area-inset-bottom)); width: auto; right: 0.5rem; transform: none; font-size: 0.85rem; }
+  .jdock { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 0.6rem; min-height: 0; padding: 0.8rem 0.4rem 0.4rem 0.75rem; }
+  .jbar.idle .jdock { padding-top: 0.4rem; }
+  /* Màn hình hẹp: 9 bước rút thành 9 vạch màu ở mép trên thanh, muốn chọn bước thì mở bảng việc */
+  .jtrack { position: absolute; inset: 0.35rem 0.75rem auto; gap: 0.2rem; pointer-events: none; }
+  .jtrack li { flex: 1; }
+  .jtrack li > :is(a, button, span) { width: 100%; }
+  .jtrack li::before, .jtrack .icon, .jtip { display: none !important; }
+  .jdock .jtrack .jdot { width: 100%; height: 0.3rem; border: 0; border-radius: 999px; background: var(--line); box-shadow: none; }
+  .jdock .jtrack .jdot.done { background: color-mix(in srgb, var(--accent) 45%, var(--card)); }
+  .jdock .jtrack .jdot.done.seen { background: var(--accent); }
+  .jdock .jtrack .jdot:is(.todo, .next) { background: var(--todo-line); }
+  .jdock .jtrack .jdot.now { background: var(--stop); }
+  .jcell.doing { grid-area: 1 / 1 / auto / span 2; display: flex; min-width: 0; max-width: none; align-items: center; gap: 0.3rem; padding: 0; border: 0; }
+  .jcell.doing > strong, .jcell.doing a { font-size: 0.78rem; }
+  .jcell.then { grid-area: 2 / 1; padding: 0; border: 0; }
+  .jline > .muted { display: none; }
+  .jcell.then > :is(strong, .jline) { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .jact { grid-area: 2 / 2; }
+  .jact .link-btn { display: none; }
+  .jmore { grid-area: 1 / 3 / span 2 / auto; padding: 0.35rem 0.5rem; column-gap: 0.3rem; }
+  .jbar.idle .jact, .jbar.idle .btn, .jbar.idle .jmore { grid-area: auto; }
+  .jboard, .jbar.idle .jboard { left: 0; right: 0; width: auto; max-height: calc(100dvh - 15rem); padding: 0.75rem; }
+  .jboard > header > div:first-child { padding-right: 2.2rem; }
+  .jboard-act .icon-btn { position: absolute; top: 0.55rem; right: 0.55rem; }
+  .jgroups { grid-template-columns: minmax(0, 1fr); }
+  .jtasks :is(a, button), .jsubs a { padding: 0.2rem 0; }
+  body:has(.jbar) footer.site { padding-bottom: 6.5rem; }
+  body:has(.jbar) .sticky-save { bottom: 9.5rem; }
 }
 @media print { .jbar { display: none; } }
 /* Trang có bản đồ riêng thì thanh chung nhường chỗ */
 body:has([data-own-map]) .jbar.site { display: none; }
-@media (min-width: 1025px) { .editor-side { max-height: calc(100vh - 112px); overflow-y: auto; scrollbar-width: thin; } }
+@media (min-width: 1025px) { .editor-side { max-height: calc(100vh - 185px); overflow-y: auto; scrollbar-width: thin; } }
 
 /* Trang phân tích nhãn: mẫu, quét ảnh, nhãn gần đây */
 .sample-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
@@ -3581,6 +3659,7 @@ nav.lib-more { margin: 1rem 0 4rem; padding-top: 0.9rem; border-top: 1px solid v
 .tray-fab-in { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.7rem 1.15rem; border: 1px solid var(--accent); border-radius: 999px; background: var(--card); color: var(--accent); font-weight: 600; box-shadow: 0 6px 20px rgb(15 21 18 / 0.18); }
 .tray-fab.has .tray-fab-in { background: var(--accent); color: var(--accent-ink); animation: tray-nudge 0.5s ease-out; }
 .tray-fab:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+body:has(.jbar) .tray-fab { bottom: 5.25rem; }
 @keyframes tray-nudge { 0% { transform: scale(1); } 35% { transform: scale(1.07); box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 28%, transparent); } 100% { transform: scale(1); } }
 .tray-drawer { position: fixed; inset: 0 0 0 auto; width: min(26rem, 100vw); height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-left: 1px solid var(--line); background: var(--card); color: var(--ink); }
 .tray-drawer::backdrop { background: rgb(15 21 18 / 0.45); }
@@ -3594,7 +3673,7 @@ nav.lib-more { margin: 1rem 0 4rem; padding-top: 0.9rem; border-top: 1px solid v
 @media (prefers-reduced-motion: reduce) { .tray-fab.has .tray-fab-in, .tray-drawer[open] { animation: none; } }
 @media print { .tray-fab { display: none; } }
 /* Nút nổi đứng trên thanh điều hướng và hàng bản đồ ở cạnh dưới điện thoại */
-@media (max-width: 900px) { .tray-fab { right: 0.75rem; bottom: calc(80px + env(safe-area-inset-bottom)); } body:has(.jbar) .tray-fab { bottom: calc(126px + env(safe-area-inset-bottom)); } nav.lib-more { margin-bottom: 6rem; } }
+@media (max-width: 900px) { .tray-fab { right: 0.75rem; bottom: calc(80px + env(safe-area-inset-bottom)); } body:has(.jbar) .tray-fab { bottom: calc(146px + env(safe-area-inset-bottom)); } nav.lib-more { margin-bottom: 6rem; } }
 @media (max-width: 640px) {
   .lib-filter .search-pill { flex-basis: 100%; max-width: none; }
   .lib-toggles .fn-select { flex: 1 1 13rem; }

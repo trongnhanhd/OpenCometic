@@ -4,6 +4,8 @@ import { notFound, redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe } from '@/lib/recipes'
 import { loadDesignPlan, loadEditorOptions, recipeToEditor, usedIds } from '@/lib/editor-data'
+import { EDITOR_STOPS } from '@/lib/journey'
+import { loadJourneys } from '@/lib/journey-load'
 import RecipeEditor from '@/components/RecipeEditor'
 import Flash from '@/components/Flash'
 
@@ -32,7 +34,8 @@ export default async function EditRecipePage({ params }: { params: Promise<{ slu
     )
   }
   const initial = recipeToEditor(r)
-  const [options, design] = await Promise.all([loadEditorOptions(supabase, user.id, usedIds(initial)), loadDesignPlan(supabase, r.id)])
+  const [options, design, journeys] = await Promise.all([loadEditorOptions(supabase, user.id, usedIds(initial)), loadDesignPlan(supabase, r.id), loadJourneys(supabase, user.id, [r])])
+  const done = journeys.get(r.id)?.stops.slice(EDITOR_STOPS).flatMap((x) => (x.done ? [x.key] : [])) ?? []
   return (
     <>
       <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/">Công thức</Link><span aria-hidden="true">/</span><Link href={`/recipes/${slug}`}>{r.title_vi}</Link><span aria-hidden="true">/</span><span>Sửa</span></nav>
@@ -47,7 +50,7 @@ export default async function EditRecipePage({ params }: { params: Promise<{ slu
           <Link href={`/recipes/${r.origin.slug}`}>{r.origin.title_vi}</Link>.
         </p>
       )}
-      <RecipeEditor initial={design ? { ...initial, design } : initial} {...options} isPro={isPremium} slug={slug} />
+      <RecipeEditor initial={design ? { ...initial, design } : initial} {...options} isPro={isPremium} slug={slug} progress={{ rejected: r.status === 'rejected', done }} />
     </>
   )
 }

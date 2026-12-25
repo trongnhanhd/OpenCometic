@@ -544,7 +544,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               <div className="next-stop">
                 <Icon name="science" />
                 <div>
-                  <strong>{r.status === 'draft' ? 'Chặng sau: làm mẻ thử' : 'Đã gửi duyệt, sang chặng làm mẻ thử'}</strong>
+                  <strong>{r.status === 'draft' ? 'Bước sau: làm mẻ thử' : 'Đã gửi duyệt, sang bước làm mẻ thử'}</strong>
                   <div className="small muted">{r.status === 'draft' ? 'Gửi duyệt xong là làm được ngay, hoặc thử trước rồi mới gửi.' : 'Không cần đợi kết quả duyệt. Làm một mẻ nhỏ và ghi lại để theo dõi.'}</div>
                 </div>
                 <div className="row">
@@ -1133,7 +1133,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         {isPremiumRecipe ? <Link href="/nang-cap">Công thức Pro</Link> : <Link href="/">Công thức mở</Link>}
         <span aria-hidden="true">/</span><span>{r.title_vi}</span>
       </nav>
-      <RecipeJourney slug={r.slug} card="now" />
+      <RecipeJourney slug={r.slug} />
 
       {archived && (
         <div className="notice status-notice">
@@ -1162,7 +1162,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             </div>
           )}
           {lastNote && (
-            <div className="review-note mt-s">
+            <div className="review-note mt-s" id="ghi-chu-duyet">
               <strong>Ghi chú của người duyệt</strong> <span className="muted small">({label(RECIPE_STATUS, lastNote.to_status)}, {new Date(lastNote.created_at).toLocaleString('vi-VN')})</span>
               <div className="prewrap">{lastNote.note}</div>
               {reviewNotes.length > 1 && (
