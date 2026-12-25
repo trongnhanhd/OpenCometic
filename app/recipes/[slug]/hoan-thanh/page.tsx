@@ -4,7 +4,7 @@ import Icon, { type IconName } from '@/components/Icon'
 import DateList from '@/components/journey/DateList'
 import FinishForm from '@/components/journey/FinishForm'
 import RecipeJourney, { NextCard } from '@/components/journey/RecipeJourney'
-import { STOPS } from '@/lib/journey'
+import { STOPS, toneOf, toneText } from '@/lib/journey'
 import { loadJourneys } from '@/lib/journey-load'
 import { activeDossierId } from '@/lib/pif-load'
 import { getViewer } from '@/lib/supabase/server'
@@ -83,12 +83,13 @@ export default async function FinishPage({ params }: { params: Promise<{ slug: s
       <h2>Các chặng</h2>
       <ul className="finish-list card">
         {journey.stops.map((s, i) => {
-          const state = s.done ? 'Xong' : s.wait ?? (STOPS[i].optional ? 'Không bắt buộc' : 'Chưa xong')
+          // Cùng màu và cùng chữ với bản đồ ở mép trang
+          const tone = toneOf(s, journey)
           return (
-            <li key={s.key} className={s.done ? 'done' : s.wait ? 'wait' : ''}>
-              <Icon name={s.done ? 'check_circle' : s.wait ? 'history' : 'remove_circle'} />
+            <li key={s.key} className={tone === 'todo' ? 'wait' : tone}>
+              <Icon name={tone === 'done' ? 'check_circle' : tone === 'now' ? 'flag' : s.wait ? 'history' : 'remove_circle'} />
               {s.href ? <Link href={s.href}>{STOPS[i].title}</Link> : <span>{STOPS[i].title}</span>}
-              <span className="small muted">{state}</span>
+              <span className="small muted">{toneText(s, journey)}</span>
             </li>
           )
         })}

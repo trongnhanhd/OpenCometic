@@ -27,6 +27,7 @@ export const SECTIONS = [
       { href: '/', label: 'Thư viện mở', icon: 'science' },
       { href: '/?tab=pro', label: 'Công thức Pro', icon: 'auto_awesome', pro: true },
       { href: '/mau-cong-thuc', label: 'Mẫu theo loại sản phẩm', icon: 'layers' },
+      { href: '/my/collections', label: 'Đã lưu', icon: 'bookmarks', member: true },
     ],
   },
   {
@@ -132,7 +133,7 @@ export const section = (key: SectionKey): Section => SECTIONS.find((s) => s.key 
 
 /** Trang đứng riêng: trang nhập liệu, trang chuyển hướng, trang mở từ một nút cụ thể */
 export const ALONE = [
-  '/my', '/my/collections', '/my/favorites', '/login', '/nang-cap', '/nang-cap/cua-hang-mau', '/en', '/offline', '/top', '/exclusive', '/huy-thu',
+  '/my', '/my/favorites', '/login', '/nang-cap', '/nang-cap/cua-hang-mau', '/en', '/offline', '/top', '/exclusive', '/huy-thu',
   '/community/new', '/ingredients/propose', '/kits/new', '/suppliers/lien-ket', '/skin-match/ban-do', '/lab/phieu', '/lab/dat-lam', '/cua-toi/don-hang/phieu', '/my/nhan-dat-lam/phieu',
 ]
 
