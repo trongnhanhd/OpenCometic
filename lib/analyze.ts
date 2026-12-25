@@ -5,6 +5,7 @@
 import type { LegalRegion } from './legal.ts'
 import { checkHazards, type HazardHit } from './hazards.ts'
 import { splitLabel } from './decode.ts'
+import { isBanned } from './ingredients.ts'
 
 export type AnalyzeIngredient = {
   id: string
@@ -479,6 +480,29 @@ export function annexIIHazards(catalog: CatalogHit[]): HazardHit[] {
   return out
 }
 
+/** Chất thư viện ghi là cấm và đã đối chiếu có trong Phụ lục II của ASEAN: cấm ở mọi khu vực của trang */
+const ASEAN_BANNED = new Set(['ing_cyclotetrasiloxane', 'ing_chloroacetamide', 'ing_chlorophene'])
+
+/**
+ * Chất trong thư viện ghi là cấm (liều tối đa bằng 0).
+ * fail khi khu vực đang xét chắc chắn cấm. Còn lại (chỉ EU cấm, chỉ cấm theo mục đích dùng hay nguồn gốc) → warn, để không kết luận oan cho một nhãn.
+ */
+export function libraryBans(items: AnalyzedItem[], catalog: CatalogEntry[], productType: 'leave_on' | 'rinse_off', euBinding: boolean): HazardHit[] {
+  const byKey = new Map(catalog.map((e) => [e.inci_key, e]))
+  return items.filter((it) => isBanned(it.ing)).map((it) => {
+    const who = { id: `library-${it.ing.id}`, names: [it.ing.inci_name] }
+    if (ASEAN_BANNED.has(it.ing.id))
+      return { ...who, level: 'fail', title: `${it.ing.name_vi}: chất cấm`, basis: 'Phụ lục II của ASEAN và EU 1223/2009', text: 'Không được có trong mỹ phẩm ở Việt Nam, ASEAN và EU. Bỏ chất này khỏi công thức; lý do ghi ở trang nguyên liệu.' }
+    const entry = matchCatalog(byKey, it.ing.inci_name)
+    const [hit] = entry ? annexIIHazards([{ line: it.line, entry, allergenLabel: false, eu: evalEu(entry.eu ?? [], it.pct, productType), usage: null }]) : []
+    if (hit?.level === 'fail')
+      return euBinding
+        ? { ...hit, ...who }
+        : { ...who, level: 'warn', title: `${it.ing.name_vi}: bị cấm ở EU`, basis: hit.basis, text: 'EU cấm chất này trong mỹ phẩm. Khu vực bạn chọn có thể quy định khác, hãy đối chiếu văn bản gốc; tự pha thì không nên dùng.' }
+    return { ...who, level: 'warn', title: `${it.ing.name_vi}: cần xem lại`, basis: 'Thư viện nguyên liệu OpenCosmetic', text: 'Thư viện ghi chất này bị cấm trong một số trường hợp hoặc không được tự pha. Mở trang nguyên liệu để đọc lý do.' }
+  })
+}
+
 const FOOD_ALLERGENS = new Set(['tree_nut', 'peanut', 'soy', 'gluten', 'milk', 'egg', 'fragrance'])
 const round = (n: number) => Math.round(n * 1000) / 1000
 
@@ -748,19 +772,24 @@ export function analyzeFormula(input: {
 
   if (unknown.length) checks.push({ level: 'warn', text: `${unknown.length} tên INCI chưa có trong thư viện và danh mục, chưa được đánh giá.` })
 
-  const hazards = [
-    ...annexIIHazards(catalog),
-    ...checkHazards(
-      [
-        ...items.map((it) => ({ name: it.ing.inci_name, pct: it.pct })),
-        ...catalog.map((c) => ({ name: c.entry.inci_name, pct: c.line.pct, annexRefs: (c.entry.eu_annex_refs ?? '').split(/\s+/).filter(Boolean) })),
-        ...unknown.map((u) => ({ name: u.name, pct: u.pct })),
-      ],
-      input.productType,
-      ph,
-    ),
-  ].sort((a, b) => (a.level === b.level ? 0 : a.level === 'fail' ? -1 : 1))
-  const combo = hazards.filter((h) => !h.id.startsWith('annex2-'))
+  const combo = checkHazards(
+    [
+      ...items.map((it) => ({ name: it.ing.inci_name, pct: it.pct })),
+      ...catalog.map((c) => ({ name: c.entry.inci_name, pct: c.line.pct, annexRefs: (c.entry.eu_annex_refs ?? '').split(/\s+/).filter(Boolean) })),
+      ...unknown.map((u) => ({ name: u.name, pct: u.pct })),
+    ],
+    input.productType,
+    ph,
+  )
+  // Hydroquinon, formaldehyd… đã có quy tắc riêng thì không báo thêm lần nữa
+  const direct = new Set(combo.filter((h) => h.level === 'fail' && h.names.length === 1).flatMap((h) => h.names))
+  const banned = libraryBans(items, input.catalog ?? [], productType, regions.some((r) => r.limit_jurisdictions.includes('EU'))).filter((h) => !direct.has(h.names[0]))
+  const hazards = [...annexIIHazards(catalog), ...banned, ...combo].sort((a, b) => (a.level === b.level ? 0 : a.level === 'fail' ? -1 : 1))
+  if (banned.length)
+    checks.unshift({
+      level: banned.some((h) => h.level === 'fail') ? 'fail' : 'warn',
+      text: `Có chất bị cấm hoặc không được tự pha: ${banned.map((h) => h.names[0]).join(', ')}.`,
+    })
   if (combo.length)
     checks.unshift({
       level: combo.some((h) => h.level === 'fail') ? 'fail' : 'warn',

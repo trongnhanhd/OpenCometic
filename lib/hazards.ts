@@ -78,6 +78,13 @@ export const HYDROQUINONE_NAMES = [
 ]
 const HYDROQUINONE = set(...HYDROQUINONE_NAMES)
 
+/** Thuốc trị nấm bị cấm theo Phụ lục II của ASEAN (mục 1724 đến 1728), kèm cách viết hay gặp trên nhãn tiếng Việt */
+export const ANTIFUNGAL_NAMES = [
+  'MICONAZOLE', 'MICONAZOL', 'MICONAZOLE NITRATE', 'MICONAZOL NITRAT', 'CLOTRIMAZOLE', 'CLOTRIMAZOL',
+  'BIFONAZOLE', 'BIFONAZOL', 'TIOCONAZOLE', 'TIOCONAZOL', 'THIABENDAZOLE', 'TIABENDAZOLE', 'THIABENDAZOL',
+]
+const ANTIFUNGAL = set(...ANTIFUNGAL_NAMES)
+
 // ---------------------------------------------------------------- giới hạn cộng dồn
 
 type SumRule = {
@@ -292,6 +299,14 @@ export const COMBO_RULES: ComboRuleDoc[] = [
     why: 'Formaldehyd là chất gây ung thư nhóm 1B (CMR), không được dùng làm thành phần mỹ phẩm; thuốc làm cứng móng và chất bảo quản cũ đã bị rút khỏi danh mục cho phép.',
     basis: 'EU 1223/2009 Điều 15; Quy định (EU) 2019/831',
   },
+  {
+    id: 'antifungal_drug',
+    level: 'fail',
+    title: 'Thuốc trị nấm trong mỹ phẩm',
+    when: 'Miconazole, miconazole nitrate, clotrimazole, bifonazole, tioconazole hoặc thiabendazole xuất hiện trong công thức.',
+    why: 'Đây là hoạt chất thuốc, không được có trong mỹ phẩm ở Việt Nam và ASEAN từ 21/11/2025 (miconazole) và 29/4/2026 (các chất còn lại). Bỏ chất này; da hoặc da đầu bị nấm thì đi khám để dùng đúng thuốc.',
+    basis: 'ASEAN Phụ lục II/1724 đến 1728; công văn 647/QLD-MP và 2502/QLD-MP năm 2026',
+  },
 ]
 
 // ---------------------------------------------------------------- đánh giá
@@ -358,7 +373,14 @@ export function checkHazards(items: HazardInput[], productType: ProductType, ph:
       text: sec.length ? `${d.why} Công thức có amin bậc hai (${sec.map((r) => r.name).join(', ')}): đổi hệ bảo quản.` : d.why })
   }
 
-  // 5. Giới hạn cộng dồn
+  // 5. Thuốc trị nấm
+  const fungal = has(ANTIFUNGAL)
+  if (fungal.length) {
+    const d = doc('antifungal_drug')
+    out.push({ id: d.id, level: 'fail', title: d.title, names: fungal.map((r) => r.name), basis: d.basis, text: d.why })
+  }
+
+  // 6. Giới hạn cộng dồn
   for (const rule of SUM_RULES) {
     const factors = new Map(Object.entries(rule.members).map(([k, v]) => [norm(k), v]))
     const mem = rows.filter((r) => factors.has(r.key))

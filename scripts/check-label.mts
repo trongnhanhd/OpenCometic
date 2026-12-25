@@ -7,7 +7,7 @@
  */
 import { readFileSync, readdirSync } from 'node:fs'
 import { decodeLabel, pavaDesc, splitLabel, type DecodeInput } from '../lib/decode.ts'
-import { parseFormula } from '../lib/analyze.ts'
+import { analyzeFormula, parseFormula, type AnalyzeIngredient } from '../lib/analyze.ts'
 import { cleanLabel } from '../lib/clean-label.ts'
 import { labelFlags, pairRows, safetyScore } from '../lib/label-report.ts'
 import { SAMPLES, findSample } from '../lib/label-sample.ts'
@@ -186,6 +186,28 @@ ok(paired.onlyA.map((r) => r.key).join('') === 'ac' && paired.onlyB.map((r) => r
 // ---------------------------------------------------------------------------
 const mid = decodeLabel([{ name: 'Aqua', solvent: true }, { name: 'Carbomer', min: 0.1, max: 0.5, marker: true }, { name: 'Niacinamide', min: 5, max: 5 }, { name: 'Xanthan Gum', min: 0.1, max: 1, marker: true }], 2)
 ok(mid.oneLine === 3, 'chất ghi rõ trên 1% nằm sau chất đánh dấu thì vạch lùi xuống sau nó')
+
+// ---------------------------------------------------------------------------
+console.log('Chất cấm trên nhãn')
+{
+  const ing = (id: string, inci_name: string, max: number): AnalyzeIngredient => ({ id, inci_name, name_vi: inci_name, name_en: null, is_blend: false, functions: [], phase_hint: null, typical_use_min: 0, typical_use_max: max, allergens: [] })
+  const rule = (ref: string, substance: string) => ({ annex: 'II', ref, part: '', substance, product_types: null, max_text: null, max_pct: null, scope: 'prohibited', basis: null, other_text: null, warnings: null, labelling_allergen: false })
+  const entry = (inci_key: string, inci_name: string, r: ReturnType<typeof rule>) => ({ inci_key, inci_name, cas: null, functions: [], eu_annex_refs: null, is_fragrance_allergen: false, popularity_rank: null, eu: [r] })
+  const hazards = (text: string, jurisdiction = 'ASEAN') =>
+    analyzeFormula({
+      lines: parseFormula(text), guides: [], effects: [], coverage: [], limits: [], regions: [{ code: jurisdiction, limit_jurisdictions: [jurisdiction] }] as unknown as Parameters<typeof analyzeFormula>[0]['regions'], productType: 'leave_on', ph: null,
+      ingredients: [ing('ing_aqua', 'Aqua', 100), ing('ing_cyclotetrasiloxane', 'Cyclotetrasiloxane', 0), ing('ing_hydroquinone', 'Hydroquinone', 0), ing('ing_zinc_pyrithione', 'Zinc Pyrithione', 0), ing('ing_fig', 'Ficus Carica Leaf Extract', 0)],
+      catalog: [entry('zincpyrithione', 'ZINC PYRITHIONE', rule('1670', 'Pyrithione zinc'))] as unknown as Parameters<typeof analyzeFormula>[0]['catalog'],
+    }).hazards.map((h) => `${h.id}:${h.level}`).join(' ')
+  ok(hazards('Aqua, Clotrimazole') === 'antifungal_drug:fail', 'clotrimazole: thuốc trị nấm, bị cấm')
+  ok(hazards('Aqua, Miconazole Nitrate, Bifonazol') === 'antifungal_drug:fail', 'nhận cả cách viết không có chữ e')
+  ok(hazards('Aqua, Cyclotetrasiloxane') === 'library-ing_cyclotetrasiloxane:fail', 'D4: cấm ở cả ASEAN và EU')
+  ok(hazards('Aqua, Zinc Pyrithione') === 'library-ing_zinc_pyrithione:warn', 'chỉ EU cấm mà đang xét Việt Nam: nhắc đối chiếu')
+  ok(hazards('Aqua, Zinc Pyrithione', 'EU') === 'library-ing_zinc_pyrithione:fail', 'cùng chất đó khi xét EU: bị cấm')
+  ok(hazards('Aqua, Ficus Carica Leaf Extract') === 'library-ing_fig:warn', 'chất chỉ cấm trong một số trường hợp: nhắc xem lại, không kết luận cấm')
+  ok(hazards('Aqua, Hydroquinone') === 'hydroquinone_direct:fail', 'hydroquinon chỉ báo một lần')
+  ok(hazards('Aqua') === '', 'không có chất cấm thì không báo')
+}
 
 if (failed) {
   console.log(`\n${failed} kiểm thử thất bại`)

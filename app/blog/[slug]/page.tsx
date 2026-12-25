@@ -12,7 +12,7 @@ import { GROUPS, POSTS, postBySlug, postDate, postHref } from '@/lib/blog'
 import { postArts } from '@/lib/blog/load'
 import { minutes, parse, words } from '@/lib/blog/markup'
 import { ARTICLE_SOURCES } from '@/lib/ingredient-articles'
-import { articleLd, breadcrumbLd, fitTitle } from '@/lib/seo'
+import { articleLd, BLOG_EDITOR, breadcrumbLd, fitTitle } from '@/lib/seo'
 import { SITE_URL } from '@/lib/supabase/env'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -56,7 +56,11 @@ export default async function PostPage({ params }: Props) {
           <div className="blog-hero-text">
             <h1>{p.title}</h1>
             <p>{p.lead}</p>
-            <p className="blog-meta">Nhóm biên tập OpenCosmetic · <time dateTime={postDate(p)}>{p.updated ? 'Cập nhật ' : ''}{day(postDate(p))}</time> · {minutes(p.body)} phút đọc</p>
+            <p className="blog-meta">
+              Phụ trách chuyên môn: <Link href="/about#blog">{BLOG_EDITOR.name}</Link>, {BLOG_EDITOR.role}
+              <br />
+              Nhóm biên tập OpenCosmetic · <time dateTime={postDate(p)}>{p.updated ? 'Cập nhật ' : ''}{day(postDate(p))}</time> · {minutes(p.body)} phút đọc
+            </p>
           </div>
           {art && (
             <Link className="blog-hero-pic" href={art.href} prefetch={false}>

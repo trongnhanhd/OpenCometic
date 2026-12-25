@@ -118,7 +118,10 @@ const PUBLISHER = { '@type': 'Organization', name: 'OpenCosmetic', url: `${SITE_
 /** Google cần ngày kèm múi giờ; bài đăng theo ngày ở Việt Nam */
 const atMorning = (day: string) => `${day}T08:00:00+07:00`
 
-/** Bài blog theo schema.org/BlogPosting. Tác giả là nhóm biên tập, không ghi tên chuyên gia khi không có người đó. */
+/** Người phụ trách chuyên môn của blog: hiện ở đầu mỗi bài, ở trang Giới thiệu và trong dữ liệu cho Google */
+export const BLOG_EDITOR = { name: 'Nguyễn Trọng Nhàn', role: 'R&D hóa mỹ phẩm' }
+
+/** Bài blog theo schema.org/BlogPosting. Tác giả là nhóm biên tập; người phụ trách chuyên môn là editor, không ghi là đã duyệt từng bài. */
 export const articleLd = (a: { title: string; description: string; path: string; published: string; updated?: string; section: string; words: number }) => ({
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -127,7 +130,8 @@ export const articleLd = (a: { title: string; description: string; path: string;
   image: [`${SITE_URL}${a.path}/opengraph-image`],
   datePublished: atMorning(a.published),
   dateModified: atMorning(a.updated ?? a.published),
-  author: { '@type': 'Organization', name: 'Nhóm biên tập OpenCosmetic', url: `${SITE_URL}/about` },
+  author: { '@type': 'Organization', name: 'Nhóm biên tập OpenCosmetic', url: `${SITE_URL}/about#blog` },
+  editor: { '@type': 'Person', name: BLOG_EDITOR.name, jobTitle: BLOG_EDITOR.role, url: `${SITE_URL}/about#blog` },
   publisher: PUBLISHER,
   mainEntityOfPage: `${SITE_URL}${a.path}`,
   articleSection: a.section,

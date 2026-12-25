@@ -318,6 +318,8 @@ def _combinations(cat: Catalog, subs: list[_Substance], kind: str, ph: float | N
             add("hydroquinone", arbutins + partners, "Arbutin có thể giải phóng hydroquinon trong môi trường này.")
     if found := has(cat.name_sets["formaldehyde"]):
         add("formaldehyde_free", found, "Chất gây ung thư, không được dùng làm thành phần.")
+    if found := has(cat.name_sets.get("antifungal", frozenset())):
+        add("antifungal_drug", found, "Đây là hoạt chất thuốc, không được có trong mỹ phẩm.")
     if releasers := has(cat.name_sets["formaldehyde_releaser"]):
         secondary = [r for r in rows if _SECONDARY.search(r.name.upper())]
         add(
