@@ -9,6 +9,9 @@ import { gbDay, gbPerG } from '@/lib/groupbuys'
 import { formatVnd } from '@/lib/labels'
 import { LISTING_SELECT, PRICE_STAT_SELECT, fmtDay, fmtGram, goHref, isStale, listingVndPerG, loadActivePartners, per100g, webSearch, type Listing, type PriceStat } from '@/lib/suppliers'
 import Icon from '@/components/Icon'
+import Vial from '@/components/recipes/Vial'
+import { recipePlants } from '@/lib/plants'
+import { doseLayers, layerName } from '@/lib/vial'
 import WatchButton from '@/components/WatchButton'
 import UserLink from '@/components/UserLink'
 import { notFound } from 'next/navigation'
@@ -199,6 +202,8 @@ export default async function IngredientPage({ params, searchParams }: { params:
   const banned = isBanned(ing)
   const article = banned ? null : ingredientArticle(id)
   const range = banned ? '' : doseRange(ing.typical_use_min, ing.typical_use_max)
+  const dose = banned || id === 'ing_aqua' ? [] : doseLayers({ id, pct: Number(ing.typical_use_max ?? 0), functions: ing.functions })
+  const plants = recipePlants([ing.inci_name])
   const inPantry = !!pantryRow
   const subs = (subData ?? []) as unknown as Substitute[]
   const taken = subs.map((s) => otherSide(s, id)?.id).filter((x) => x != null)
@@ -210,31 +215,45 @@ export default async function IngredientPage({ params, searchParams }: { params:
       <Flash />
       {ing.status !== 'approved' && <p className="notice">Nguyên liệu này chưa được duyệt; chỉ ban quản trị thấy trang này.</p>}
       <header className="recipe-hero">
-        <h1 className="hero-name">{ing.name_vi}</h1>
-        <div className="hero-inci"><Term k="inci" /> {ing.inci_name}{ing.name_en && ing.name_en !== ing.name_vi && ing.name_en !== ing.inci_name ? <span className="muted"> · {ing.name_en}</span> : null}</div>
-        {banned ? (
-          <div className="warning danger" role="note">
-            <div className="meta"><Icon name="warning" /> Không dùng trong mỹ phẩm tự làm</div>
-            <div className="prewrap">{ing.notes ?? 'Chất này bị cấm hoặc không an toàn để tự pha.'}</div>
+        <div className="recipe-hero-text">
+          <h1 className="hero-name">{ing.name_vi}</h1>
+          <div className="hero-inci"><Term k="inci" /> {ing.inci_name}{ing.name_en && ing.name_en !== ing.name_vi && ing.name_en !== ing.inci_name ? <span className="muted"> · {ing.name_en}</span> : null}</div>
+          {banned ? (
+            <div className="warning danger" role="note">
+              <div className="meta"><Icon name="warning" /> Không dùng trong mỹ phẩm tự làm</div>
+              <div className="prewrap">{ing.notes ?? 'Chất này bị cấm hoặc không an toàn để tự pha.'}</div>
+            </div>
+          ) : article ? <p className="lead">{article.lead}</p> : ing.notes && <p className="lead prewrap">{ing.notes}</p>}
+          <div className="chips">
+            {ing.functions.map((f) => <Link key={f} className="chip" href={`/ingredients?fn=${f}`}>{fnLabel(f)}</Link>)}
+            {ing.is_vegan ? <span className="chip mint">Thuần chay</span> : <span className="chip">Không thuần chay</span>}
+            {ing.allergens.map((a) => <span key={a} className="chip danger">Dị ứng: {a}</span>)}
           </div>
-        ) : article ? <p className="lead">{article.lead}</p> : ing.notes && <p className="lead prewrap">{ing.notes}</p>}
-        <div className="chips">
-          {ing.functions.map((f) => <Link key={f} className="chip big" href={`/ingredients?fn=${f}`}>{fnLabel(f)}</Link>)}
-          {ing.is_vegan ? <span className="chip big mint">Thuần chay</span> : <span className="chip big">Không thuần chay</span>}
-          {ing.allergens.map((a) => <span key={a} className="chip danger">Dị ứng: {a}</span>)}
+          <dl className="hero-stats">
+            <div><dt>Liều thường dùng</dt><dd className="mono">{banned ? 'Không dùng' : range || '—'}</dd></div>
+            {guide && (guide.ph_min != null || guide.ph_max != null) && isPremium && <div><dt>pH hiệu quả</dt><dd className="mono accent">{guide.ph_min ?? '?'}–{guide.ph_max ?? '?'}</dd></div>}
+            <div><dt>Đánh giá</dt><dd className="mono">{stat?.review_count ? <>★ {avg(stat.avg_stars)}<small> ({stat.review_count})</small></> : '—'}</dd></div>
+            {hlbInfo?.hlb != null && <div><dt><Term k="hlb" /></dt><dd className="mono">{num(hlbInfo.hlb)}</dd></div>}
+            {hlbInfo?.required_hlb != null && <div><dt><Term k="hlb_can" /></dt><dd className="mono">{num(hlbInfo.required_hlb)}</dd></div>}
+            {ing.comedogenic_rating != null && <div><dt>Bít tắc</dt><dd className="mono">{ing.comedogenic_basis === 'estimate' ? <>~{ing.comedogenic_rating}/5 <small>ước tính</small></> : `${ing.comedogenic_rating}/5`}</dd></div>}
+            <div><dt>Công thức dùng</dt><dd className="mono">{usedIn.length}</dd></div>
+            {limits.length > 0 && <div><dt>Giới hạn pháp lý</dt><dd className="mono">{limits.length} <small>khu vực</small></dd></div>}
+          </dl>
+          {shownWarnings.length > 0 && (
+            <p className="small"><a className="safety-link" href="#an-toan"><Icon name="warning" /> Đọc {shownWarnings.length} cảnh báo an toàn của nguyên liệu này</a></p>
+          )}
         </div>
-        <dl className="hero-stats">
-          <div><dt>Liều thường dùng</dt><dd className="mono">{banned ? 'Không dùng' : range || '—'}</dd></div>
-          {guide && (guide.ph_min != null || guide.ph_max != null) && isPremium && <div><dt>pH hiệu quả</dt><dd className="mono accent">{guide.ph_min ?? '?'}–{guide.ph_max ?? '?'}</dd></div>}
-          <div><dt>Đánh giá</dt><dd className="mono">{stat?.review_count ? <>★ {avg(stat.avg_stars)}<small> ({stat.review_count})</small></> : '—'}</dd></div>
-          {hlbInfo?.hlb != null && <div><dt><Term k="hlb" /></dt><dd className="mono">{num(hlbInfo.hlb)}</dd></div>}
-          {hlbInfo?.required_hlb != null && <div><dt><Term k="hlb_can" /></dt><dd className="mono">{num(hlbInfo.required_hlb)}</dd></div>}
-          {ing.comedogenic_rating != null && <div><dt>Bít tắc</dt><dd className="mono">{ing.comedogenic_basis === 'estimate' ? <>~{ing.comedogenic_rating}/5 <small>ước tính</small></> : `${ing.comedogenic_rating}/5`}</dd></div>}
-          <div><dt>Công thức dùng</dt><dd className="mono">{usedIn.length}</dd></div>
-          {limits.length > 0 && <div><dt>Giới hạn pháp lý</dt><dd className="mono">{limits.length} <small>khu vực</small></dd></div>}
-        </dl>
-        {shownWarnings.length > 0 && (
-          <p className="small"><a className="safety-link" href="#an-toan"><Icon name="warning" /> Đọc {shownWarnings.length} cảnh báo an toàn của nguyên liệu này</a></p>
+        {dose.length > 0 && (
+          <figure className="recipe-hero-pic" data-cat={plants[0] === 'bot-nuoc' ? 'other' : 'skin_care'}>
+            <Vial layers={dose} plants={plants} shape="bottle" />
+            <figcaption>
+              <ul className="vial-key">
+                <li><i style={{ background: `var(--lop-${dose[dose.length - 1].key})` }} aria-hidden="true" /><span>{ing.name_vi}</span><strong>{range}</strong></li>
+                {dose.length > 1 && <li><i style={{ background: 'var(--lop-con-lai)' }} aria-hidden="true" /><span>{layerName('con-lai')}</span></li>}
+              </ul>
+              <p className="small muted">Hình vẽ theo liều cao nhất thường dùng.</p>
+            </figcaption>
+          </figure>
         )}
       </header>
       {ing.status === 'approved' && id !== 'ing_aqua' && (!banned || inPantry) && (
@@ -404,7 +423,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
           {usedIn.length === 0 ? (
             <p className="muted small">Chưa có công thức đã xuất bản nào dùng nguyên liệu này.</p>
           ) : (
-            <ul>{usedIn.map((r) => <li key={r.slug}><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link>{r.visibility === 'premium' && <span className="muted small"> · Pro</span>}</li>)}</ul>
+            <ul className="link-cols">{usedIn.map((r) => <li key={r.slug}><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link>{r.visibility === 'premium' && <span className="muted small"> · Pro</span>}</li>)}</ul>
           )}
         </div>
 

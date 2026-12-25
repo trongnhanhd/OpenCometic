@@ -62,7 +62,7 @@ async function draw(canvas: HTMLCanvasElement, d: CardData, title: string) {
     })
   }
   const bar = (x: number, y: number, w: number, h: number, v: number, color: string) => {
-    for (const [width, fill] of [[w, '#dfe7e1'], [Math.max(h, (w * v) / 100), color]] as const) {
+    for (const [width, fill] of [[w, '#F3C3D5'], [Math.max(h, (w * v) / 100), color]] as const) {
       g.fillStyle = fill
       g.beginPath()
       g.roundRect(x, y, width, h, h / 2)
@@ -70,21 +70,18 @@ async function draw(canvas: HTMLCanvasElement, d: CardData, title: string) {
     }
   }
 
-  const bg = g.createLinearGradient(0, 0, W, H)
-  bg.addColorStop(0, '#F6FBF5')
-  bg.addColorStop(1, '#D9E6DD')
-  g.fillStyle = bg
+  g.fillStyle = '#FCD7E4'
   g.fillRect(0, 0, W, H)
 
-  text('OpenCosmetic', 72, 112, `700 40px ${display}`, '#006B4E')
-  text('Phân tích thành phần', W - 72, 110, `600 28px ${body}`, '#3E4943', 'right')
+  text('OpenCosmetic', 72, 112, `700 40px ${display}`, '#B31E66')
+  text('Phân tích thành phần', W - 72, 110, `600 28px ${body}`, '#6B4F5E', 'right')
 
   // Tên dài thì thu nhỏ để hai dòng vẫn cách khung điểm bên dưới
   const long = wrap(title, `700 60px ${display}`, W - 144, 2).length > 1
   const heading = `700 ${long ? 46 : 60}px ${display}`
   let y = long ? 192 : 222
   for (const l of wrap(title, heading, W - 144, 2)) {
-    text(l, 72, y, heading, '#171D1A')
+    text(l, 72, y, heading, '#2A0F1E')
     y += 58
   }
   y = 300
@@ -93,40 +90,40 @@ async function draw(canvas: HTMLCanvasElement, d: CardData, title: string) {
   g.beginPath()
   g.roundRect(56, y, W - 112, 236, 32)
   g.fill()
-  text('Điểm an toàn tham khảo', 96, y + 58, `600 30px ${body}`, '#3E4943')
+  text('Điểm an toàn tham khảo', 96, y + 58, `600 30px ${body}`, '#6B4F5E')
   const safe: [number, number, number] = [85, 65, 40]
-  text(d.score === null ? '–' : String(d.score), 96, y + 158, `700 104px ${body}`, d.score === null ? '#3E4943' : tone(d.score, safe))
+  text(d.score === null ? '–' : String(d.score), 96, y + 158, `700 104px ${body}`, d.score === null ? '#6B4F5E' : tone(d.score, safe))
   g.font = `700 104px ${body}`
   const w = g.measureText(d.score === null ? '–' : String(d.score)).width
-  text('/100', 108 + w, y + 158, `600 36px ${body}`, '#3E4943')
-  text(d.verdict, W - 96, y + 120, `700 32px ${body}`, '#171D1A', 'right')
-  text(d.banned ? `${d.banned} cảnh báo chất cấm` : 'Không thấy chất cấm', W - 96, y + 164, `400 28px ${body}`, d.banned ? '#ba1a1a' : '#3E4943', 'right')
+  text('/100', 108 + w, y + 158, `600 36px ${body}`, '#6B4F5E')
+  text(d.verdict, W - 96, y + 120, `700 32px ${body}`, '#2A0F1E', 'right')
+  text(d.banned ? `${d.banned} cảnh báo chất cấm` : 'Không thấy chất cấm', W - 96, y + 164, `400 28px ${body}`, d.banned ? '#ba1a1a' : '#6B4F5E', 'right')
   bar(96, y + 188, W - 192, 18, d.score ?? 0, tone(d.score ?? 0, safe))
 
   y = 612
-  text('Độ phù hợp với loại da', 72, y, `700 36px ${body}`, '#171D1A')
+  text('Độ phù hợp với loại da', 72, y, `700 36px ${body}`, '#2A0F1E')
   y += 28
   for (const s of d.skin) {
     y += 58
-    text(s.label, 72, y, `600 30px ${body}`, '#171D1A')
+    text(s.label, 72, y, `600 30px ${body}`, '#2A0F1E')
     bar(320, y - 21, 600, 22, s.score, tone(s.score, [80, 65, 50]))
-    text(String(s.score), W - 72, y, `700 32px ${body}`, '#171D1A', 'right')
+    text(String(s.score), W - 72, y, `700 32px ${body}`, '#2A0F1E', 'right')
   }
-  if (!d.skin.length) text('Chưa đủ dữ liệu để chấm', 72, y + 58, `400 30px ${body}`, '#3E4943')
+  if (!d.skin.length) text('Chưa đủ dữ liệu để chấm', 72, y + 58, `400 30px ${body}`, '#6B4F5E')
 
   y = 1010
-  text(`Chất nổi bật trong ${d.total} thành phần`, 72, y, `700 36px ${body}`, '#171D1A')
+  text(`Chất nổi bật trong ${d.total} thành phần`, 72, y, `700 36px ${body}`, '#2A0F1E')
   y += 50
   for (const l of wrap(d.keys.join(', ') || 'Chưa nhận ra hoạt chất nào', `400 32px ${body}`, W - 144, 3)) {
-    text(l, 72, y, `400 32px ${body}`, '#171D1A')
+    text(l, 72, y, `400 32px ${body}`, '#2A0F1E')
     y += 46
   }
-  if (d.allergens) text(`${d.allergens} chất có thể gây dị ứng, nên thử trước trên vùng da nhỏ`, 72, 1206, `600 28px ${body}`, '#8a5a00')
+  if (d.allergens) text(`${d.allergens} chất có thể gây dị ứng, nên thử trước trên vùng da nhỏ`, 72, 1206, `600 28px ${body}`, '#7A5200')
 
-  g.fillStyle = '#BDCAC1'
+  g.fillStyle = '#E3A9C0'
   g.fillRect(72, 1240, W - 144, 2)
-  text('opencometic.com/giai-ma-nhan', 72, 1292, `700 30px ${body}`, '#006B4E')
-  text('Ước lượng từ nhãn, để tham khảo', W - 72, 1292, `400 26px ${body}`, '#3E4943', 'right')
+  text('opencometic.com/giai-ma-nhan', 72, 1292, `700 30px ${body}`, '#B31E66')
+  text('Ước lượng từ nhãn, để tham khảo', W - 72, 1292, `400 26px ${body}`, '#6B4F5E', 'right')
 }
 
 /** Nút tạo ảnh thẻ tóm tắt để đăng lên Threads, Facebook */

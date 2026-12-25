@@ -14,8 +14,8 @@ export const LOGO_PATHS = {
 export const LOGO_NODES: [number, number][] = [[56.5, 37.5], [61, 45.5], [60, 53], [62, 61], [56, 66.5]]
 
 export type LogoColors = { ring: string; mint: string; circuit: string; star: string; bg: string }
-export const LOGO_LIGHT: LogoColors = { ring: '#0B9A76', mint: '#5FEFC5', circuit: '#0B9A76', star: '#F25C3B', bg: '#FFFFFF' }
-export const LOGO_DARK: LogoColors = { ring: '#3EE89A', mint: '#2DD4C0', circuit: '#3EDEB2', star: '#F25C3B', bg: '#0F1512' }
+export const LOGO_LIGHT: LogoColors = { ring: '#C22A73', mint: '#F7A8C6', circuit: '#3E9A66', star: '#F2A51F', bg: '#FFFFFF' }
+export const LOGO_DARK: LogoColors = { ring: '#FF7FB0', mint: '#C2487F', circuit: '#7CCB97', star: '#F2A51F', bg: '#190D14' }
 /** Màu theo biến CSS (xem .logo-svg trong globals.css) */
 export const LOGO_CSS: LogoColors = { ring: 'var(--logo-ring)', mint: 'var(--logo-mint)', circuit: 'var(--logo-circuit)', star: 'var(--logo-star)', bg: 'var(--logo-bg)' }
 
@@ -42,7 +42,7 @@ export function LogoSvg({ size, colors = LOGO_CSS, className, title }: { size: n
 export function BrandMark({ size, rounded, dark }: { size: number; rounded: boolean; dark?: boolean }) {
   const s = size
   return (
-    <div style={{ width: s, height: s, display: 'flex', alignItems: 'center', justifyContent: 'center', background: dark ? '#0F1512' : '#FFFFFF', borderRadius: rounded ? s * 0.22 : 0 }}>
+    <div style={{ width: s, height: s, display: 'flex', alignItems: 'center', justifyContent: 'center', background: dark ? '#190D14' : '#FFFFFF', borderRadius: rounded ? s * 0.22 : 0 }}>
       <LogoSvg size={s * 0.86} colors={dark ? LOGO_DARK : LOGO_LIGHT} />
     </div>
   )

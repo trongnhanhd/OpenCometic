@@ -1,5 +1,6 @@
 'use client'
 
+import { viNumber } from '@/lib/labels'
 import Link from 'next/link'
 import { useState, type ReactNode } from 'react'
 
@@ -32,7 +33,7 @@ function temp(p: Phase) {
 export default function BatchCalculator({ slug, phases, defaultBatch, startBatch = defaultBatch, prices = null, community = {}, editor, tools }: { slug: string; phases: Phase[]; defaultBatch: number; startBatch?: number; prices?: Record<string, number> | null; community?: Record<string, number>; editor?: ReactNode; tools?: ReactNode }) {
   const [batch, setBatch] = useState<number>(startBatch)
   const valid = Number.isFinite(batch) && batch > 0 && batch <= 100000
-  const g = (pct: number) => (valid ? (Math.round(pct * batch) / 100).toFixed(2) : '–')
+  const g = (pct: number) => (valid ? (Math.round(pct * batch) / 100).toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '–')
   const total = phases.flatMap((p) => p.items).reduce((s, i) => s + i.percentage, 0)
   // Lượng dưới 1 g (thường là chất bảo quản, tinh dầu): cân bếp sai số 1 g không đủ chính xác
   const items = phases.flatMap((p) => p.items)
@@ -102,7 +103,7 @@ export default function BatchCalculator({ slug, phases, defaultBatch, startBatch
             <tr className="total-row">
               <td />
               <td><strong>Tổng</strong></td>
-              <td className="num"><strong>{total.toFixed(2)}</strong></td>
+              <td className="num"><strong>{fmt(total)}</strong></td>
               <td className="num"><strong>{g(total)}</strong></td>
               {showCost && <td className="num"><strong>{priced.length ? vnd(totalCost) : '–'}</strong></td>}
             </tr>
@@ -161,7 +162,7 @@ function PhaseRows({ phase, g, cost, shared }: { phase: Phase; g: (n: number) =>
             {i.is_optional && <span className="muted small"> (tuỳ chọn)</span>}
             <div className="row-sub">{i.inci_name}{i.note ? ` · ${i.note}` : ''}</div>
           </td>
-          <td className="num"><span className="pct-box">{i.percentage}</span></td>
+          <td className="num"><span className="pct-box">{i.is_qs && !i.percentage ? 'vừa đủ' : viNumber(i.percentage)}</span></td>
           <td className="num">{g(i.percentage)} g</td>
           {cost && (
             <td className="num">

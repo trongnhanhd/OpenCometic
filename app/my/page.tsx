@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
+import Plant from '@/components/Plant'
 import DateList from '@/components/journey/DateList'
 import PendingRecipes from '@/components/recipes/PendingRecipes'
 import RecipeTabs from '@/components/recipes/RecipeTabs'
@@ -211,8 +212,9 @@ export default async function MyRecipes() {
 
   return (
     <>
-      <header className="page-head">
+      <header className="page-head bloom-head">
         <h1>Xin chào, {me?.display_name ?? 'bạn'}</h1>
+        <span className="bloom-bed" aria-hidden="true">{['nu-sen', 'cuc-la-ma', 'hoa-sen', 'oai-huong', 'hoa-hong', 'nu-sen'].map((id, i) => <Plant key={i} id={id} />)}</span>
       </header>
       <div className="pif-flash"><Flash /></div>
       {(rejected.length > 0 || needsChanges > 0) && (

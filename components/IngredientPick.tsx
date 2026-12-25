@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from 'react'
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from 'react'
 import { findOptions, pickOptions, type PickOption } from '@/lib/ingredient-pick'
 import type { LabIngredient } from '@/lib/lab'
 
@@ -74,10 +74,10 @@ function PickList({ id, box, found, active, onActive, onPick, popular, status }:
 }
 
 /** Trạng thái chung của ô gõ tên có danh sách gợi ý. `text` null: chưa gõ gì từ lúc mở */
-function usePick(options: PickOption[], limits: { exclude?: string[]; skip?: Set<string> }) {
+function usePick(options: PickOption[], limits: { exclude?: string[]; skip?: Set<string> }, start = false) {
   const listId = useId()
   const box = useRef<HTMLInputElement>(null)
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(start)
   const [text, setText] = useState<string | null>(null)
   const [active, setActive] = useState(0)
   const { exclude, skip } = limits
@@ -155,39 +155,52 @@ export default function IngredientPick({
  * Ô tên của một dòng trong bảng thành phần: gõ tự do, tên không có trong thư viện vẫn giữ được.
  * Chọn một gợi ý thì gọi onPick; mọi chữ gõ vào đi qua onType.
  */
-export function IngredientName({ options, value, onType, onPick, onOpen, onDone, skip, status, className, maxLength }: {
+export function IngredientName({ options, value, onType, onPick, onOpen, onFocus, onDone, start = false, skip, status, className, maxLength }: {
   options: PickOption[]
   value: string
   onType: (text: string) => void
   onPick: (id: string, name: string) => void
   onOpen?: () => void
+  onFocus?: () => void
   /** rời khỏi ô */
   onDone?: () => void
+  /** ô vừa thay cho tên đang hiện: nhận con trỏ và mở gợi ý ngay */
+  start?: boolean
   skip?: Set<string>
   status?: string
   className?: string
   maxLength?: number
 }) {
-  const { box, open, found, active, show, close, type, move, inputProps, list } = usePick(options, { skip })
+  const { box, open, found, active, show, close, type, move, inputProps, list } = usePick(options, { skip }, start)
   const begin = () => { if (!open) { show(); onOpen?.() } }
+  const [atStart] = useState(start)
+  useEffect(() => {
+    if (!atStart) return
+    box.current?.focus()
+    box.current?.select()
+  }, [atStart, box])
+  /** Sang ô tỷ lệ, sau khi dòng đã nhận nguyên liệu mới */
+  const next = () => {
+    const pct = box.current?.closest('tr')?.querySelector<HTMLInputElement>('.pct-input')
+    setTimeout(() => pct?.focus(), 0)
+  }
   const pick = (o: PickOption) => {
     close()
     onPick(o.ing.id, o.ing.name_vi)
-    // Chọn xong thì sang ô tỷ lệ, sau khi dòng đã nhận nguyên liệu mới
-    const pct = box.current?.closest('tr')?.querySelector<HTMLInputElement>('.pct-input')
-    setTimeout(() => pct?.focus(), 0)
+    next()
   }
   return (
     <div className="ing-pick">
       <input
         {...inputProps} aria-label="Tên nguyên liệu" placeholder="Gõ tên nguyên liệu" className={className} maxLength={maxLength} value={value}
+        onFocus={onFocus}
         onClick={begin}
         onChange={(e) => { begin(); type(e.target.value); onType(e.target.value) }}
         onBlur={() => { close(); onDone?.() }}
         onKeyDown={(e) => {
           if (e.key === 'ArrowDown' && !open) onOpen?.()
           if (move(e)) return
-          if (e.key === 'Enter' && open && found[active]) { e.preventDefault(); pick(found[active]) }
+          if (e.key === 'Enter') { e.preventDefault(); if (open && found[active]) pick(found[active]); else next() }
         }}
       />
       {open && <PickList {...list} onPick={pick} status={status} />}

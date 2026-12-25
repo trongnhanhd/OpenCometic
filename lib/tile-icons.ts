@@ -24,3 +24,11 @@ export const TEMPLATE_ICON: Record<TemplateCategory, IconName> = {
   'duong-mat': 'face', 'lam-sach': 'soap', 'trang-diem-nen': 'palette', 'trang-diem-mat': 'visibility', moi: 'sentiment_satisfied',
   toc: 'content_cut', 'duong-the': 'spa', 'bao-ve': 'shield', massage: 'self_care', khac: 'local_florist', 'thu-thuat': 'warning',
 }
+
+/** Cây minh hoạ và nền màu của từng nhóm công thức mẫu; nền trùng với nhóm sản phẩm của công thức mở (app/globals.css, data-cat) */
+export const TEMPLATE_PLANT: Record<TemplateCategory, { plant: string; cat: string }> = {
+  'duong-mat': { plant: 'hoa-hong', cat: 'face_care' }, 'lam-sach': { plant: 'la-thom', cat: 'other' }, 'trang-diem-nen': { plant: 'hoa-mo', cat: 'lip_care' },
+  'trang-diem-mat': { plant: 'oai-huong', cat: 'body_care' }, moi: { plant: 'tra-hoa', cat: 'lip_care' }, toc: { plant: 'canh-hat', cat: 'hair_care' },
+  'duong-the': { plant: 'qua-bo', cat: 'body_care' }, 'bao-ve': { plant: 'nha-dam', cat: 'skin_care' }, massage: { plant: 'cuc-kim-tien', cat: 'hair_care' },
+  khac: { plant: 'hoa-nhai', cat: 'other' }, 'thu-thuat': { plant: 'cam', cat: 'hair_care' },
+}

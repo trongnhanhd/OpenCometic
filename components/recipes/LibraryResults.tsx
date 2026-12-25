@@ -6,6 +6,7 @@ import { searchRecipes, type RecipeCard } from '@/lib/api/recipes.service'
 import { foldVi, plainPatterns } from '@/lib/search'
 import type { MySkin } from '@/lib/my-skin'
 import { getViewer } from '@/lib/supabase/server'
+import { loadVials } from '@/lib/vial-load'
 import RecipeTile from './RecipeTile'
 
 /** Mỗi lần hiện thêm bao nhiêu công thức */
@@ -31,6 +32,7 @@ export default async function LibraryResults({ filters, size, mine }: { filters:
     .sort((a, b) => starts(a) - starts(b) || a.name_vi.length - b.name_vi.length)
     .slice(0, 6)
   const filtered = isFiltered(filters)
+  const vials = await loadVials(shown.map((r) => r.id))
 
   return (
     <div>
@@ -78,11 +80,11 @@ export default async function LibraryResults({ filters, size, mine }: { filters:
 
       <h2 className="sr-only">Danh sách công thức</h2>
       <div className="card-grid">
-        {shown.map((r) => <RecipeTile key={r.id} recipe={r} skinType={skin || viewer?.skin_type} />)}
+        {shown.map((r) => <RecipeTile key={r.id} recipe={r} art={vials[r.id]} skinType={skin || viewer?.skin_type} />)}
       </div>
       {shown.length < total && (
         <p className="home-more">
-          <Link className="btn secondary pill" href={filtersHref(filters, shown.length + LIBRARY_PAGE)} scroll={false}>Xem thêm công thức (còn {total - shown.length})</Link>
+          <Link className="btn secondary" href={filtersHref(filters, shown.length + LIBRARY_PAGE)} scroll={false}>Xem thêm công thức (còn {total - shown.length})</Link>
         </p>
       )}
     </div>

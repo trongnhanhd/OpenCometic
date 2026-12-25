@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState, type ReactNode } from 'react'
 import { subscribePremium } from '@/app/nang-cap/actions'
 import Icon from '@/components/Icon'
+import Plant from '@/components/Plant'
 import { formatVnd } from '@/lib/labels'
 import { PLAN_CARDS, PLAN_NAME, cycleName, perMonth, planDeal, type PlanKey } from '@/lib/plans'
 
@@ -39,6 +40,7 @@ export default function PlanCards({ tiers, startCycle, loggedIn, code, suggest, 
       )}
       <div className="plan-cards">
         <div className="card plan-card">
+          <span className="plan-flower"><Plant id="nu-sen" /></span>
           <h3>{PLAN_NAME.free}</h3>
           <p className="muted m-0">{PLAN_CARDS.free.who}</p>
           <div className="plan-price"><strong>0 đ</strong></div>
@@ -58,8 +60,10 @@ export default function PlanCards({ tiers, startCycle, loggedIn, code, suggest, 
           const verb = t.until ? 'Gia hạn' : 'Nâng cấp'
           const btn = `btn pill${t.key === suggest ? '' : ' secondary'}`
           return (
-            <div key={t.key} id={t.key} className={`card plan-card${t.key === suggest ? ' pick' : ''}`}>
+            <div key={t.key} id={t.key} className={`card plan-card plan-${t.key}${t.key === suggest ? ' pick' : ''}`}>
               {t.key === suggest && <span className="price-flag">Đề xuất</span>}
+              {/* Gói thường là nụ sen, Pro là sen nở, Business là cả đầm sen */}
+              <span className="plan-flower">{t.key === 'pro' ? <Plant id="hoa-sen" /> : <><Plant id="hoa-sen" /><Plant id="hoa-sen" /><Plant id="nu-sen" /></>}</span>
               <h3>{PLAN_NAME[t.key]}{t.key === 'pro' && <span aria-hidden="true"> ✦</span>}</h3>
               <p className="muted m-0">{PLAN_CARDS[t.key].who}</p>
               {o ? (

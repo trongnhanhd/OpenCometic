@@ -1,14 +1,13 @@
-import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { filtersHref, isFiltered, NO_FILTERS, parseFilters, type RawParams } from '@/lib/library-filters'
-import Icon from '@/components/Icon'
 import ProTab from '@/components/recipes/ProTab'
 import { ProStrip } from '@/components/recipes/ProPicks'
 import RankStrip from '@/components/recipes/RankStrip'
 import LibraryBrowser from '@/components/recipes/LibraryBrowser'
 import LibraryResults, { LIBRARY_PAGE } from '@/components/recipes/LibraryResults'
 import PromoBanner from '@/components/PromoBanner'
+import HomeHero from '@/components/recipes/HomeHero'
 import JsonLd from '@/components/JsonLd'
 import { loadMySkin } from '@/lib/my-skin'
 import { SITE_URL } from '@/lib/supabase/env'
@@ -22,7 +21,7 @@ const SITE_LD = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebSite', name: 'OpenCosmetic', url: `${SITE_URL}/`, inLanguage: 'vi' },
-    { '@type': 'Organization', name: 'OpenCosmetic', url: `${SITE_URL}/`, logo: `${SITE_URL}/brand/logo.png` },
+    { '@type': 'Organization', name: 'OpenCosmetic', url: `${SITE_URL}/`, logo: `${SITE_URL}/icon` },
   ],
 }
 
@@ -43,20 +42,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
   const pro = isPro(sp)
   return (
     <>
-      <header className="page-head hub-head">
-        <div>
-          <h1>{pro ? 'Công thức Pro' : 'Công thức mỹ phẩm tự làm'}</h1>
-          <p className="lead">{pro
-            ? 'Công thức ý tưởng dành cho thành viên Pro và công thức thiết kế riêng theo làn da.'
-            : <>Tìm công thức đã duyệt cảnh báo an toàn hoặc tự pha. Mới bắt đầu? <Link href="/guide">Đọc hướng dẫn</Link></>}</p>
-        </div>
-        {!pro && (
-          <nav className="hero-acts" aria-label="Việc chính">
-            <Link className="btn" href="/lab"><Icon name="blender" /> Mở Phòng pha chế</Link>
-            <Link className="btn secondary" href="/giai-ma-nhan"><Icon name="biotech" /> Phân tích thành phần (INCI)</Link>
-          </nav>
-        )}
-      </header>
+      {pro ? (
+        <header className="page-head hub-head">
+          <h1>Công thức Pro</h1>
+          <p className="lead">Công thức ý tưởng dành cho thành viên Pro và công thức thiết kế riêng theo làn da.</p>
+        </header>
+      ) : isFiltered(parseFilters(sp)) ? (
+        <header className="page-head hub-head"><h1>Công thức mỹ phẩm tự làm</h1></header>
+      ) : <HomeHero />}
       <PromoBanner />
       {pro ? <ProTab dat={sp.dat === '1'} hs={sp.hs} q={sp.q} loai={sp.loai} /> : <Library sp={sp} />}
     </>

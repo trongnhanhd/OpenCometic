@@ -16,8 +16,8 @@ const map = (x: Board) => x.rows.map((r) => (r.next ? '+' : r.tone[0])).join('')
 const words = (x: Board) => [x.rows[x.at]?.text, x.next?.text, x.left]
 
 console.log('Tạo mới')
-const blank: EditorState = { step: 0, title: '', skinTypes: 0, items: 0, noPct: 0, total: 0, hasQsWater: false, hazards: 0, legal: 0, missing: [], steps: 0, suggesting: false, needsPh: false, noEquip: 0, processIssues: 0, unpriced: 0, badClaims: 0 }
-const full: EditorState = { ...blank, title: 'Gel', skinTypes: 1, items: 5, total: 100, hasQsWater: true, steps: 4 }
+const blank: EditorState = { step: 0, title: '', skinTypes: 0, items: 0, noPct: 0, total: 0, filler: null, hazards: 0, legal: 0, missing: [], steps: 0, suggesting: false, needsPh: false, noEquip: 0, processIssues: 0, unpriced: 0, badClaims: 0 }
+const full: EditorState = { ...blank, title: 'Gel', skinTypes: 1, items: 5, total: 100, filler: 'nước cất', steps: 4 }
 const make = (e: Partial<EditorState>, trip = [0], base = blank) => { const s = { ...base, ...e }; return board(editorJourney(s), go(none, NEW_TRIP, ...trip, s.step).by[NEW_TRIP], s.step) }
 eq(map(make({})), 'noooooooo', 'tờ trắng: đỏ ở bước 1, các bước khác chưa làm, không báo thiếu')
 eq(words(make({})), ['Đang làm', 'Đặt tên công thức', 6], 'nói đủ ba điều: đang làm, làm tiếp, còn mấy việc')

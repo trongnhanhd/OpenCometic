@@ -13,10 +13,10 @@ const eq = (got: unknown, want: unknown, msg: string) => {
 
 console.log('Trong trình soạn')
 const empty: EditorState = {
-  step: 0, title: '', skinTypes: 0, items: 0, noPct: 0, total: 0, hasQsWater: false, hazards: 0, legal: 0, missing: [],
+  step: 0, title: '', skinTypes: 0, items: 0, noPct: 0, total: 0, filler: null, hazards: 0, legal: 0, missing: [],
   steps: 0, suggesting: false, needsPh: false, noEquip: 0, processIssues: 0, unpriced: 0, badClaims: 0,
 }
-const full: EditorState = { ...empty, title: 'Gel da dầu', skinTypes: 1, items: 5, total: 100, hasQsWater: true, steps: 4 }
+const full: EditorState = { ...empty, title: 'Gel da dầu', skinTypes: 1, items: 5, total: 100, filler: 'nước cất', steps: 4 }
 const at = (e: Partial<EditorState>, base = empty) => editorJourney({ ...base, ...e }).task
 eq(at({}).text, 'Đặt tên công thức', 'mở ra là đặt tên')
 eq(at({ title: 'Gel' }).soft, true, 'chọn loại da bỏ qua được')
@@ -26,8 +26,10 @@ eq(at({ step: 1 }).text, 'Thêm nguyên liệu đầu tiên', 'bám theo bước
 eq(at({ step: 1, missing: [{ fn: 'humectant', why: 'giữ ẩm cho da' }, { fn: 'preservative', why: 'có nước nên cần chất bảo quản' }] }, full).text, 'Thêm chất bảo quản', 'chất bảo quản trước các vai trò khác')
 eq(at({ step: 1, missing: [{ fn: 'humectant', why: 'giữ ẩm cho da' }] }, full).soft, true, 'giữ ẩm chỉ là gợi ý')
 eq(at({ step: 1, hazards: 1, noPct: 1 }, full).act, { do: 'show', at: 'ed-hazards' }, 'chất cấm được nhắc trước')
-eq(at({ step: 1, total: 97.5 }, full).act, { do: 'fillWater' }, 'thiếu tổng, có nước vừa đủ thì tính giúp')
-eq(at({ step: 1, total: 97.5, hasQsWater: false }, full).text, 'Còn 2,5% cho đủ 100%', 'không có nước thì nói còn thiếu bao nhiêu')
+eq(at({ step: 1, total: 97.5 }, full).act, { do: 'fillRest' }, 'thiếu tổng, có nước vừa đủ thì tính giúp')
+eq(at({ step: 1, total: 97.5, filler: 'dầu jojoba' }, full).text, 'Bù 2,5% dầu jojoba cho đủ 100%', 'công thức khan thì bù bằng dầu nền')
+eq(at({ step: 1, total: 97.5, filler: null, dry: true }, full).why.includes('nước'), false, 'công thức khan không gợi ý thêm nước')
+eq(at({ step: 1, total: 97.5, filler: null }, full).text, 'Còn 2,5% cho đủ 100%', 'không có nước thì nói còn thiếu bao nhiêu')
 eq(at({ step: 1, total: 103 }, full).text, 'Bớt 3% để tổng đúng 100%', 'vượt 100%')
 eq(at({ step: 2, steps: 0 }, full).act, { do: 'suggest' }, 'chưa có bước thì viết giúp')
 eq(at({ step: 2, steps: 0, suggesting: true, needsPh: true }, full).act, { do: 'applySuggest' }, 'đang xem gợi ý thì mời dùng')

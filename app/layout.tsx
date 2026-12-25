@@ -1,7 +1,8 @@
 import { Suspense } from 'react'
+import Plant from '@/components/Plant'
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
-import { Playfair_Display, Raleway, Red_Hat_Mono } from 'next/font/google'
+import { Be_Vietnam_Pro, Playfair_Display, Red_Hat_Mono } from 'next/font/google'
 import './globals.css'
 import { getViewer } from '@/lib/supabase/server'
 import { LICENSE_NAME, LICENSE_URL } from '@/lib/labels'
@@ -36,9 +37,9 @@ export const metadata: Metadata = {
   verification: { google: 'mJnfx9SzXqdQDEuVs05mI4sScynYLF5QWSp4sGrFbz0' },
 }
 
-// Phông chữ của bộ nhận diện: Playfair Display cho tiêu đề, Raleway cho nội dung, Red Hat Mono cho số liệu / mã
-const playfair = Playfair_Display({ subsets: ['latin', 'vietnamese'], weight: ['700'], variable: '--font-playfair', display: 'swap' })
-const raleway = Raleway({ subsets: ['latin', 'vietnamese'], weight: ['400', '500', '600', '700'], variable: '--font-raleway', display: 'swap' })
+// Playfair Display chỉ cho tên: tên trang, tên công thức, tên nguyên liệu, như chữ in trên nhãn. Be Vietnam Pro cho mọi chữ còn lại, Red Hat Mono cho mã và ô dán INCI
+const playfair = Playfair_Display({ subsets: ['latin', 'vietnamese'], weight: ['600'], variable: '--font-playfair', display: 'swap' })
+const vietnam = Be_Vietnam_Pro({ subsets: ['latin', 'vietnamese'], weight: ['400', '500', '600', '700'], variable: '--font-vietnam', display: 'swap' })
 const redHatMono = Red_Hat_Mono({ subsets: ['latin'], weight: ['500'], variable: '--font-redhat-mono', display: 'swap' })
 
 // Logo theo bộ nhận diện: ô vuông bo góc chứa biểu tượng, tên Playfair và dòng phụ nhỏ
@@ -57,7 +58,7 @@ function Logo() {
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
-    { media: '(prefers-color-scheme: dark)', color: '#0F1512' },
+    { media: '(prefers-color-scheme: dark)', color: '#190D14' },
   ],
 }
 
@@ -133,7 +134,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // Tài khoản mới tạo trong tuần và tên còn là phần trước @ của email
   const autoName = viewer?.user && name && name === nameFromEmail(viewer.user.email).trim() && isNewAccount(viewer.user.created_at) ? name : null
   return (
-    <html lang="vi" suppressHydrationWarning className={`${playfair.variable} ${raleway.variable} ${redHatMono.variable}`}>
+    <html lang="vi" suppressHydrationWarning className={`${playfair.variable} ${vietnam.variable} ${redHatMono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
@@ -162,6 +163,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {ready && <ProModal loggedIn={!!viewer?.user} isPremium={!!viewer?.isPremium} />}
         {/* Chân trang không tải trước: mỗi lần tải lại trang sẽ thêm chục request, dễ chạm giới hạn tần suất */}
         <footer className="site">
+          <Plant id="sen-nen" className="footer-sen" />
           <div className="container">
             <div className="footer-cols">
               <div>
