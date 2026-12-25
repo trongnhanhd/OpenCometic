@@ -1,14 +1,13 @@
-import { FORMULA_TEMPLATES, TEMPLATE_CATEGORIES, type FormulaTemplate, type TemplateCategory } from './formula-templates'
+import { FORMULA_TEMPLATES, TEMPLATE_CATEGORIES, type FormulaTemplate, type TemplateCategory } from './formula-templates.ts'
+import { TEMPLATE_LEVELS, type TemplateFilters } from './template-filters.ts'
 
 export const TEMPLATE_CATEGORY_KEYS = Object.keys(TEMPLATE_CATEGORIES) as TemplateCategory[]
 
-/** Công thức ý tưởng dành cho gói Pro, nằm ở thẻ Công thức Pro của trang công thức */
+/** Công thức ý tưởng dành cho gói Pro, nằm ở tab Công thức Pro của trang công thức */
 export const isProTemplate = (t: FormulaTemplate) => !!t.idea && !t.notRecommended
 export const PRO_TEMPLATES = FORMULA_TEMPLATES.filter(isProTemplate)
 /** Mẫu mở và cảnh báo, nằm ở trang Mẫu công thức */
 export const OPEN_TEMPLATES = FORMULA_TEMPLATES.filter((t) => !isProTemplate(t))
-
-export const templateCategory = (v?: string) => (TEMPLATE_CATEGORY_KEYS.includes(v as TemplateCategory) ? (v as TemplateCategory) : null)
 
 /** Bỏ dấu tiếng Việt để tìm "kem nen" vẫn ra "kem nền" */
 const fold = (v: string) => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase()
@@ -24,10 +23,10 @@ export function searchTemplates(list: FormulaTemplate[], q: string) {
   return list.filter((t) => words.every((w) => hay(t).includes(w)))
 }
 
-/** Đường dẫn tới thẻ Công thức Pro, giữ loại sản phẩm và từ khoá đang xem */
-export function proTemplatesHref(p: { loai?: string | null; q?: string } = {}) {
-  const s = new URLSearchParams({ tab: 'pro' })
-  if (p.loai) s.set('loai', p.loai)
-  if (p.q) s.set('q', p.q)
-  return `/?${s}#cong-thuc-pro`
+/** Các mẫu khớp bộ lọc. Mẫu làm được đứng trước, loại không nên tự làm đứng sau. */
+export function filterTemplates(list: FormulaTemplate[], f: TemplateFilters) {
+  const found = searchTemplates(list.filter((t) => (!f.loai || t.category === f.loai)
+    && (!f.muc || (!t.notRecommended && t.level === TEMPLATE_LEVELS[f.muc]))
+    && (!f.xem || !!t.notRecommended === (f.xem === 'canh-bao'))), f.q)
+  return [...found.filter((t) => !t.notRecommended), ...found.filter((t) => t.notRecommended)]
 }

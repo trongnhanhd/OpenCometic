@@ -1,8 +1,8 @@
 'use client'
 
-export default function PrintButton() {
+export default function PrintButton({ className = 'btn' }: { className?: string }) {
   return (
-    <button className="btn" type="button" onClick={() => window.print()}>
+    <button className={className} type="button" onClick={() => window.print()}>
       In / Lưu PDF
     </button>
   )

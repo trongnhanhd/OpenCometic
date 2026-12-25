@@ -8,12 +8,17 @@ import { breadcrumbLd, howToLd } from '@/lib/seo'
 import { getViewer } from '@/lib/supabase/server'
 import ProtectedContent from '@/components/ProtectedContent'
 import MadeLink from '@/components/made/MadeLink'
-import TemplateList from '@/components/recipes/TemplateList'
+import Vial, { VialKey } from '@/components/recipes/Vial'
+import TemplateTile from '@/components/recipes/TemplateTile'
 import { viewerMark } from '@/lib/protect'
 import { fmtPct } from '@/lib/analyze'
 import { SAMPLES } from '@/lib/stability'
 import { labParam, starterRows, templateBySlug, TEMPLATE_CATEGORIES } from '@/lib/formula-templates'
-import { OPEN_TEMPLATES, PRO_TEMPLATES, isProTemplate, proTemplatesHref } from '@/lib/template-list'
+import { proTemplatesHref, templatesHref } from '@/lib/template-filters'
+import { OPEN_TEMPLATES, PRO_TEMPLATES, isProTemplate } from '@/lib/template-list'
+import { templateArt, templateShape } from '@/lib/template-art'
+import { TEMPLATE_PLANT } from '@/lib/tile-icons'
+import { loadTemplateIngredients } from '@/lib/template-load'
 
 export const dynamic = 'force-dynamic'
 type Props = { params: Promise<{ slug: string }> }
@@ -42,7 +47,7 @@ export default async function TemplatePage({ params }: Props) {
         ? <><Link href="/">Công thức</Link><span aria-hidden="true">/</span><Link href="/?tab=pro">Công thức Pro</Link></>
         : <><Link href="/lab">Tự pha</Link><span aria-hidden="true">/</span><Link href="/mau-cong-thuc">Mẫu công thức</Link></>}
       <span aria-hidden="true">/</span>
-      <Link href={ideaPro ? proTemplatesHref({ loai: t.category }) : `/mau-cong-thuc?loai=${t.category}`}>{TEMPLATE_CATEGORIES[t.category].label}</Link>
+      <Link href={(ideaPro ? proTemplatesHref : templatesHref)({ loai: t.category })}>{TEMPLATE_CATEGORIES[t.category].label}</Link>
       <span aria-hidden="true">/</span><span>{t.name}</span>
     </>
   )
@@ -75,10 +80,11 @@ export default async function TemplatePage({ params }: Props) {
   }
   const rows = starterRows(t)
   const ids = [...new Set(rows.map((r) => r.id))]
-  const [{ data: ingData }, { data: eqData }, { data: mineData }] = await Promise.all([
+  const [{ data: ingData }, { data: eqData }, { data: mineData }, ings] = await Promise.all([
     ids.length ? supabase.from('ingredients').select('id, name_vi, inci_name, phase_hint').in('id', ids) : Promise.resolve({ data: [] }),
     t.tools.length ? supabase.from('equipment').select('id, name_vi').in('id', t.tools) : Promise.resolve({ data: [] }),
     user && t.tools.length ? supabase.from('user_equipment').select('equipment_id') : Promise.resolve({ data: [] }),
+    loadTemplateIngredients(),
   ])
   const ing = new Map(((ingData ?? []) as { id: string; name_vi: string; inci_name: string; phase_hint: string | null }[]).map((i) => [i.id, i]))
   const eqName = new Map(((eqData ?? []) as { id: string; name_vi: string }[]).map((e) => [e.id, e.name_vi]))
@@ -90,6 +96,7 @@ export default async function TemplatePage({ params }: Props) {
   const labHref = `/lab?${q.toString()}`
 
   const path = `/mau-cong-thuc/${t.slug}`
+  const art = templateArt(t, ings)
   // Cùng loại sản phẩm: mẫu cơ bản dẫn sang công thức Pro, công thức Pro dẫn về mẫu cơ bản
   const others = (ideaPro ? OPEN_TEMPLATES : PRO_TEMPLATES).filter((x) => x.category === t.category && !x.notRecommended)
   const page = (
@@ -106,22 +113,33 @@ export default async function TemplatePage({ params }: Props) {
       <nav className="crumbs small no-print" aria-label="Đường dẫn">
         {crumbs}
       </nav>
-      <header className="page-head">
-        <span className="chip doc-eyebrow"><Icon name={ideaPro ? 'auto_awesome' : 'inventory_2'} /> {ideaPro ? 'Công thức Pro' : 'Mẫu công thức'}</span>
-        <h1>{t.name}</h1>
-        <p className="lead">{t.summary}</p>
-        <div className="chips">
-          <span className="chip">{t.level}</span>
-          <span className="chip">{t.productType === 'rinse_off' ? 'Rửa trôi' : 'Lưu trên da'}</span>
-          <span className="chip">{t.water ? 'Có nước' : 'Khan (không nước)'}</span>
-          <span className="chip">Hạn sau mở nắp: {t.pao} tháng</span>
-        </div>
-        {!t.notRecommended && (
-          <div className="row wrap-row no-print template-actions">
-            <Link className="btn pill" href={labHref}><Icon name="science" /> Mở trong phòng pha chế</Link>
-            <MadeLink href={`/mau-cong-thuc/${t.slug}/dat-lam`} />
-            <PrintButton />
+      <header className="recipe-hero">
+        <div className="recipe-hero-text">
+          <span className="chip doc-eyebrow"><Icon name={ideaPro ? 'auto_awesome' : 'inventory_2'} /> {ideaPro ? 'Công thức Pro' : 'Mẫu công thức'}</span>
+          <h1>{t.name}</h1>
+          <p className="lead">{t.summary}</p>
+          <div className="chips">
+            <span className="chip">{t.level}</span>
+            <span className="chip">{t.productType === 'rinse_off' ? 'Rửa trôi' : 'Lưu trên da'}</span>
+            <span className="chip">{t.water ? 'Có nước' : 'Khan (không nước)'}</span>
+            <span className="chip">Hạn sau mở nắp: {t.pao} tháng</span>
           </div>
+          {!t.notRecommended && (
+            <div className="row wrap-row no-print template-actions">
+              <Link className="btn pill" href={labHref}><Icon name="science" /> Mở trong phòng pha chế</Link>
+              <MadeLink href={`/mau-cong-thuc/${t.slug}/dat-lam`} />
+              <PrintButton className="btn secondary" />
+            </div>
+          )}
+        </div>
+        {art.layers.length > 0 && (
+          <figure className="recipe-hero-pic" data-cat={TEMPLATE_PLANT[t.category].cat}>
+            <Vial layers={art.layers} plants={art.plants} shape={templateShape(t)} />
+            <figcaption>
+              <strong>Công thức khởi điểm</strong>
+              <VialKey layers={art.layers} />
+            </figcaption>
+          </figure>
         )}
       </header>
 
@@ -255,8 +273,8 @@ export default async function TemplatePage({ params }: Props) {
       </article>
       {others.length > 0 && (
         <section className="no-print mt-l">
-          <div className="section-head"><h2>{ideaPro ? 'Mẫu cơ bản cùng loại' : 'Công thức Pro cùng loại'}</h2><Link className="small" href={ideaPro ? `/mau-cong-thuc?loai=${t.category}` : proTemplatesHref({ loai: t.category })}>Xem cả {others.length}</Link></div>
-          <TemplateList list={others.slice(0, 3)} />
+          <div className="section-head"><h2>{ideaPro ? 'Mẫu cơ bản cùng loại' : 'Công thức Pro cùng loại'}</h2><Link className="small" href={(ideaPro ? templatesHref : proTemplatesHref)({ loai: t.category })}>Xem cả {others.length}</Link></div>
+          <div className="card-grid">{others.slice(0, 4).map((x) => <TemplateTile key={x.slug} template={x} ings={ings} locked={!ideaPro && !isPremium} />)}</div>
         </section>
       )}
       <p className="muted small">

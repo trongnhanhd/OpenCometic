@@ -6,6 +6,7 @@ import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfile
 import ProTemplates from '@/components/recipes/ProTemplates'
 import DesignForm from '@/components/recipes/DesignForm'
 import { loadMySkin, skinMatches } from '@/lib/my-skin'
+import type { RawParams } from '@/lib/library-filters'
 import { vialShape } from '@/lib/vial'
 import MadeLink from '../made/MadeLink'
 import SkinMatchBadge from '../skin/SkinMatchBadge'
@@ -30,7 +31,9 @@ const STANDARDS: { group: string; icon: IconName; items: string[] }[] = [
  * Tab "Công thức Pro" trên trang công thức: công thức do ban biên tập soạn, công thức ý tưởng dành cho gói Pro, nút Đặt thiết kế (mở biểu mẫu khi ?dat=1),
  * yêu cầu thiết kế của tôi và bộ tiêu chuẩn.
  */
-export default async function ProTab({ dat, hs, q, loai }: { dat?: boolean; hs?: string; q?: string; loai?: string }) {
+export default async function ProTab({ params }: { params: RawParams }) {
+  const dat = params.dat === '1'
+  const hs = params.hs
   const { supabase, user, isPremium } = await getViewer()
   const [{ data }, { data: skinRows }, { data: mine }] = await Promise.all([
     supabase
@@ -135,7 +138,7 @@ export default async function ProTab({ dat, hs, q, loai }: { dat?: boolean; hs?:
           </details>
         </>
       )}
-      <ProTemplates q={q} loai={loai} />
+      <ProTemplates params={params} locked={!isPremium} />
     </>
   )
 }

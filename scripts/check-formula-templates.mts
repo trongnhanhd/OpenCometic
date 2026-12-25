@@ -5,6 +5,9 @@
  */
 import { readFileSync } from 'node:fs'
 import { FORMULA_TEMPLATES, labParam, starterRows } from '../lib/formula-templates.ts'
+import { templateArt, templateShape, type TemplateIngredients } from '../lib/template-art.ts'
+import { NO_TEMPLATE_FILTERS, parseTemplateFilters, proFiltersHref, proTemplatesHref, templatesHref } from '../lib/template-filters.ts'
+import { OPEN_TEMPLATES, PRO_TEMPLATES, filterTemplates } from '../lib/template-list.ts'
 import { checkLegal, indexLimits, productForm, type LegalArea, type LegalLimit } from '../lib/design.ts'
 
 let failed = 0
@@ -13,7 +16,7 @@ const ok = (cond: boolean, msg: string) => {
   if (!cond) console.log(`  ✗ ${msg}`)
 }
 type Limit = { ingredient_id: string; jurisdiction: string; ref: string | null; product_type: LegalLimit['t']; max_pct: number; acid_factor: number; conditions: string | null }
-type Ing = { id: string; typical_use_pct: { min: number; max: number } | null; functions: string[] }
+type Ing = { id: string; inci_name: string; typical_use_pct: { min: number; max: number } | null; functions: string[] }
 const seed = JSON.parse(readFileSync(new URL('../data/json/seed_all.json', import.meta.url), 'utf8')) as { ingredients: Ing[]; equipment: { id: string }[]; regulatory_limits: Limit[] }
 const ings = new Map(seed.ingredients.map((i) => [i.id, i]))
 const tools = new Set(seed.equipment.map((e) => e.id))
@@ -78,6 +81,30 @@ for (const t of FORMULA_TEMPLATES) {
   ok(presPct >= t.preservative.min - 1e-9 && presPct <= t.preservative.max + 1e-9 || !t.water, `${t.slug}: % bảo quản khởi điểm (${presPct}) nằm trong khoảng mẫu`)
   ok(/^[a-z0-9_]+:[0-9.]+(,[a-z0-9_]+:[0-9.]+)*$/.test(labParam(rows)), `${t.slug}: tham số phòng pha chế đúng dạng`)
 }
+
+// Bộ lọc nằm trong địa chỉ trang: đọc rồi viết lại phải ra đúng địa chỉ cũ, giá trị lạ bị bỏ
+const back = (href: string) => parseTemplateFilters(Object.fromEntries(new URL(href, 'https://x').searchParams))
+for (const f of [NO_TEMPLATE_FILTERS, { ...NO_TEMPLATE_FILTERS, q: 'kem nền', loai: 'moi' }, { ...NO_TEMPLATE_FILTERS, muc: 'kho', xem: 'co-ban' }] as const) {
+  ok(JSON.stringify(back(templatesHref(f))) === JSON.stringify(f), `bộ lọc ${templatesHref(f)} đọc lại không đổi`)
+}
+ok(templatesHref() === '/mau-cong-thuc' && proFiltersHref({ loai: 'toc', xem: 'canh-bao' }) === '/?tab=pro&loai=toc', 'địa chỉ gọn, tab Pro không có kiểu mẫu')
+ok(proTemplatesHref({ q: 'son' }) === '/?tab=pro&q=son#cong-thuc-pro', 'đường dẫn sang tab Pro có neo tới danh sách')
+ok(JSON.stringify(parseTemplateFilters({ loai: 'la', muc: 'toString', xem: ['x'], q: ' a ' })) === JSON.stringify({ ...NO_TEMPLATE_FILTERS, q: 'a' }), 'giá trị lạ bị bỏ qua')
+const all = filterTemplates(OPEN_TEMPLATES, NO_TEMPLATE_FILTERS)
+ok(all.length === OPEN_TEMPLATES.length && all.findIndex((t) => t.notRecommended) === all.filter((t) => !t.notRecommended).length, 'mẫu làm được đứng trước loại không nên tự làm')
+ok(filterTemplates(OPEN_TEMPLATES, { ...NO_TEMPLATE_FILTERS, muc: 'de' }).every((t) => t.level === 'Dễ' && !t.notRecommended), 'lọc độ khó không ra loại không nên tự làm')
+ok(filterTemplates(OPEN_TEMPLATES, { ...NO_TEMPLATE_FILTERS, xem: 'canh-bao' }).every((t) => t.notRecommended), 'lọc loại không nên tự làm')
+ok(filterTemplates(PRO_TEMPLATES, { ...NO_TEMPLATE_FILTERS, q: 'dau goi' }).length > 0, 'tìm không dấu vẫn ra kết quả')
+
+// Hình lọ lấy từ công thức khởi điểm
+const art: TemplateIngredients = Object.fromEntries(seed.ingredients.map((i) => [i.id, { inci: i.inci_name, functions: i.functions }]))
+for (const t of FORMULA_TEMPLATES) {
+  const { layers, plants } = templateArt(t, art)
+  if (t.notRecommended) { ok(!layers.length, `${t.slug}: loại không nên tự làm không có lớp chất`); continue }
+  ok(layers.length > 0 && Math.abs(layers.reduce((n, l) => n + l.part, 0) - 1) < 1e-6 && plants.length > 0, `${t.slug}: vẽ được hình lọ`)
+}
+const shape = (slug: string) => templateShape(FORMULA_TEMPLATES.find((t) => t.slug === slug)!)
+ok(shape('kem-duong-am') === 'jar' && shape('serum-goc-nuoc') === 'dropper', 'kiểu lọ theo tên mẫu')
 
 console.log(failed ? `${failed} kiểm thử mẫu công thức lỗi` : `Tất cả kiểm thử mẫu công thức đạt (${FORMULA_TEMPLATES.length} mẫu)`)
 process.exit(failed ? 1 : 0)
