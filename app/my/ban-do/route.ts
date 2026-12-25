@@ -5,7 +5,7 @@ import { getViewer } from '@/lib/supabase/server'
 
 export const dynamic = 'force-dynamic'
 
-/** Bản đồ cho thanh ở mọi trang. slug: công thức của trang đang mở; last: công thức làm gần nhất trên máy này. Không có gì đang làm dở thì trả bản đồ mời tạo công thức mới. */
+/** Bản đồ cho thanh ở mọi trang. slug: công thức của trang đang mở; last: công thức của lần làm việc này. Cả hai có thể là công thức của người khác. Không có gì đang làm dở thì trả bản đồ mời tạo công thức mới. */
 export async function GET(request: NextRequest) {
   const { supabase, user } = await getViewer()
   const reply = (body: unknown) => NextResponse.json(body, { headers: { 'Cache-Control': 'private, no-store' } })
@@ -14,6 +14,12 @@ export async function GET(request: NextRequest) {
     .in('status', ['draft', 'rejected', 'pending_review', 'published']).order('updated_at', { ascending: false }).limit(30)
   const recipes = (data ?? []) as { id: string; slug: string; status: string; title_vi: string }[]
   const q = request.nextUrl.searchParams
+  const want = q.get('slug') || q.get('last') || ''
+  if (want && !recipes.some((r) => r.slug === want)) {
+    const { data: other } = await supabase.from('recipes').select('id, slug, status, title_vi').eq('slug', want).eq('status', 'published').maybeSingle()
+    const journey = other && (await loadJourneys(supabase, user.id, [{ ...other, foreign: true }], true)).get(other.id)
+    if (journey) return reply({ slug: want, title: other.title_vi, foreign: true, journey })
+  }
   const { follow, resume } = pickJourney(recipes, await loadJourneys(supabase, user.id, recipes), q.get('slug') ?? '', q.get('last') ?? '')
   if (!follow) {
     // Chưa có công thức nào, hoặc công thức vừa làm đã xong

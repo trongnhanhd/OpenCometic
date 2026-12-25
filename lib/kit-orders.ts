@@ -9,6 +9,8 @@ export const KIT_ADDONS = [
 export type KitAddonKey = (typeof KIT_ADDONS)[number]['key']
 export const KIT_MIN_G = 10
 export const KIT_MAX_G = 5000
+/** Số nguyên liệu nhiều nhất trong một đơn, khớp kit_source() trong CSDL */
+export const KIT_MAX_LINES = 60
 
 export type KitItem = {
   kind: 'ingredient' | 'equipment'
@@ -47,6 +49,16 @@ export type KitQuote = {
 
 /** Bộ kit dựng từ công thức đã xuất bản, hoặc từ công thức đang thử ở Phòng pha chế */
 export type KitSource = { recipeId: string } | { formula: { id: string; pct: number }[] }
+
+/**
+ * Đặt mua cả giỏ: đổi số gam từng món thành một "công thức" để dùng chung bảng giá và cách đặt với bộ kit.
+ * Tỷ lệ làm tròn xuống, để món cần đúng một gói 10 g không bị tính thành hai gói; món 0 g (thêm từng chút để chỉnh pH) vẫn kèm một gói nhỏ. Trống khi vượt mức một đơn nhận được.
+ */
+export function basketSource(lines: { id: string; g: number }[]): { source: KitSource; grams: number } | null {
+  const grams = Math.max(KIT_MIN_G, Math.ceil(lines.reduce((n, x) => n + x.g, 0)))
+  if (!lines.length || lines.length > KIT_MAX_LINES || grams > KIT_MAX_G) return null
+  return { source: { formula: lines.map((x) => ({ id: x.id, pct: Math.floor((x.g / grams) * 1e10) / 1e8 })) }, grams }
+}
 
 /** Món đặt được ngay: có bán và đủ hàng cho cỡ mẻ đang chọn */
 export const canBuy = (i: KitItem) => i.sellable && i.in_stock

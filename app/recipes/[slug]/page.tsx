@@ -1134,7 +1134,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         {isPremiumRecipe ? <Link href="/nang-cap">Công thức Pro</Link> : <Link href="/">Công thức mở</Link>}
         <span aria-hidden="true">/</span><span>{r.title_vi}</span>
       </nav>
-      {isAuthor && <RecipeJourney slug={r.slug} card="now" />}
+      <RecipeJourney slug={r.slug} card="now" />
 
       {archived && (
         <div className="notice status-notice">

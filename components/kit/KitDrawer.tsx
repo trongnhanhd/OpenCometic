@@ -5,7 +5,7 @@ import Icon from '@/components/Icon'
 import RecipeKitBuilder, { type KitProps } from './RecipeKitBuilder'
 
 /**
- * Ngăn kéo đặt bộ kit, đặt một lần trên trang và chỉ khi đã đăng nhập. Mọi nút có data-kit-open đều mở nó.
+ * Ngăn kéo đặt bộ kit, đặt một lần trên trang và chỉ khi đã đăng nhập. Mọi nút có data-kit-open đều mở nó; data-kit-pick là mã món cần tick sẵn.
  * Đóng chỉ là ẩn đi: trang phía sau và lựa chọn trong ngăn kéo giữ nguyên. Đặt xong đơn thì lần mở sau bắt đầu đơn mới.
  */
 export default function KitDrawer({ openNow = false, title, ...props }: KitProps & { /** Vừa đăng nhập xong từ nút mua bộ kit */ openNow?: boolean }) {
@@ -14,6 +14,7 @@ export default function KitDrawer({ openNow = false, title, ...props }: KitProps
   const [used, setUsed] = useState(false)
   const [round, setRound] = useState(0)
   const [placed, setPlaced] = useState(false)
+  const [want, setWant] = useState<{ id: string; n: number }>()
   const show = useCallback(() => {
     if (dialog.current?.open) return
     dialog.current?.showModal()
@@ -21,7 +22,13 @@ export default function KitDrawer({ openNow = false, title, ...props }: KitProps
     setOpen(true)
   }, [])
   useEffect(() => {
-    const onClick = (e: MouseEvent) => { if ((e.target as Element).closest?.('[data-kit-open]')) show() }
+    const onClick = (e: MouseEvent) => {
+      const button = (e.target as Element).closest?.<HTMLElement>('[data-kit-open]')
+      if (!button) return
+      const id = button.dataset.kitPick
+      if (id) setWant((w) => ({ id, n: (w?.n ?? 0) + 1 }))
+      show()
+    }
     document.addEventListener('click', onClick)
     return () => document.removeEventListener('click', onClick)
   }, [show])
@@ -41,10 +48,10 @@ export default function KitDrawer({ openNow = false, title, ...props }: KitProps
       onClick={(e) => { if (e.target === e.currentTarget && !placed) close() }}>
       <div className="lib-drawer-in">
         <header>
-          <div><h2 id="ngan-keo-kit">Bộ kit nguyên liệu</h2><p className="small muted m-0">{title}</p></div>
+          <div><h2 id="ngan-keo-kit">{props.basket ? 'Đặt mua nguyên liệu' : 'Bộ kit nguyên liệu'}</h2><p className="small muted m-0">{title}</p></div>
           <button type="button" className="icon-btn" onClick={close} aria-label="Đóng"><Icon name="close" /></button>
         </header>
-        {used && <RecipeKitBuilder key={round} {...props} active={open} onPlaced={setPlaced} />}
+        {used && <RecipeKitBuilder key={round} {...props} active={open} want={want} onPlaced={setPlaced} />}
       </div>
     </dialog>
   )
