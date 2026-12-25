@@ -8,13 +8,12 @@ import { useMarketOpen } from '@/components/MarketContext'
 import { PART_EVENT } from '@/components/recipes/RecipeTabs'
 import { placeOf, subsOf } from '@/lib/site-map'
 import FinishForm from './FinishForm'
-import { EDITOR_STOPS, STOPS, type Act, type Journey, type Stop, type StopKey, type Task } from '@/lib/journey'
+import { EDITOR_STOPS, STOPS, toneOf, toneText, type Act, type Journey, type StopKey, type Task } from '@/lib/journey'
 
 const ICONS: Record<StopKey, IconName> = {
   brief: 'assignment', formula: 'science', steps: 'blender', cost: 'payments', check: 'visibility',
   review: 'verified', make: 'handyman', watch: 'monitoring', dossier: 'menu_book',
 }
-const stateText = (s: Stop, optional?: boolean) => (s.now ? 'việc tiếp theo ở đây' : s.wait ? s.wait.toLowerCase() : s.left ? `còn ${s.left} việc` : s.done ? 'xong' : optional ? 'không bắt buộc' : 'chưa làm')
 
 const listenPart = (cb: () => void) => { window.addEventListener(PART_EVENT, cb); return () => window.removeEventListener(PART_EVENT, cb) }
 const readPart = () => document.querySelector<HTMLElement>('[data-part]')?.dataset.part ?? ''
@@ -32,8 +31,8 @@ function TaskButton({ task, onAct, onDone }: { task: Task; onAct?: (a: Act) => v
 
 /**
  * Bản đồ 9 chặng: cột biểu tượng luôn nằm ở mép trái trang; trên màn hình nhỏ là một hàng ngang ở dưới.
- * Ô tô đậm là nơi đang đứng: trang nào của web cũng thuộc một chặng (lib/site-map.ts). Chấm nhỏ là chặng có việc bắt buộc tiếp theo; hết việc bắt buộc thì không có chấm.
- * Màu vàng: đang chờ, hoặc đã đi qua mà còn thiếu.
+ * Xanh: đã xong. Đỏ: đang dừng ở đây, việc bắt buộc tiếp theo; hết việc bắt buộc thì không có đỏ. Vàng: còn thiếu, viền đứt là bỏ qua được. Xám: chưa theo công thức nào, hoặc đã bấm kết thúc.
+ * Vòng ngoài là chặng của trang đang mở; trang không thuộc luồng tạo công thức (lib/site-map.ts) thì không có.
  * Trỏ chuột (hoặc dùng phím Tab) tới một chặng thì hiện tên, các bước nhỏ, việc cần làm và nút làm ngay; bấm thì tới đúng chỗ của chặng đó.
  * Màn hình chạm không có trỏ chuột: chạm lần đầu để xem, chạm lần nữa để đi tới. Chặng chưa có nơi để tới thì giữ khung mở.
  */
@@ -97,8 +96,9 @@ export default function JourneyBar({ journey, name, slug, step, onAct, onGo, onS
           <div className="jbar-card">
             <div className="jbar-text" role="status">
               {name && <span className="jbar-name">{name}</span>}
-              <strong>{at + 1}. {STOPS[at].title}</strong>
+              <span className="jbar-head"><strong>{at + 1}. {STOPS[at].title}</strong> <span className={`jbar-tone ${toneOf(stop, journey)}`}>{toneText(stop, journey)}</span></span>
               {text !== STOPS[at].title && <span>{text}</span>}
+              {main && guide && <span className="small muted">{guide.why}</span>}
             </div>
             <div className="jbar-act">
               {main && (task.soft && onSkip
@@ -123,14 +123,14 @@ export default function JourneyBar({ journey, name, slug, step, onAct, onGo, onS
           const inPage = !!onGo && i < EDITOR_STOPS
           const icon = <Icon name={ICONS[s.key]} fill={here === i} />
           const common = {
-            'aria-label': `${i + 1}. ${STOPS[i].title}, ${here === i ? 'bạn đang ở đây, ' : ''}${stateText(s, STOPS[i].optional)}`,
+            'aria-label': `${i + 1}. ${STOPS[i].title}, ${here === i ? 'trang đang mở, ' : ''}${toneText(s, journey).toLowerCase()}`,
             'aria-controls': at === i ? id : undefined,
             onPointerDown: (e: PointerEvent) => { touch.current = e.pointerType === 'touch' },
             onPointerEnter: (e: PointerEvent) => { if (e.pointerType === 'mouse') setHover(i) },
             onFocus: (e: FocusEvent) => { if (e.currentTarget.matches(':focus-visible')) setHover(i) },
           }
           return (
-            <li key={s.key} className={[here === i ? 'here' : '', s.now ? 'now' : '', s.done ? 'done' : '', !rest && ((s.left && !s.now && i < (step ?? stops.length)) || s.wait) ? 'todo' : '', at === i ? 'on' : ''].filter(Boolean).join(' ')} aria-current={here === i ? 'location' : undefined}>
+            <li key={s.key} className={[toneOf(s, journey), STOPS[i].optional ? 'optional' : '', here === i ? 'here' : '', at === i ? 'on' : ''].filter(Boolean).join(' ')} aria-current={here === i ? 'location' : undefined}>
               {!inPage && s.href
                 ? <Link prefetch={false} {...common} href={s.href} onClick={(e) => { if (touch.current && pin !== i) { e.preventDefault(); e.nativeEvent.stopImmediatePropagation(); setPin(i) } else close() }}>{icon}</Link>
                 : <button {...common} type="button" aria-expanded={at === i} onClick={() => { if (inPage) onGo!(i); setPin(!inPage && pin === i ? -1 : i) }}>{icon}</button>}

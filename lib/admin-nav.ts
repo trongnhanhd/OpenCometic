@@ -41,7 +41,7 @@ export const ADMIN_NAV: AdminGroup[] = [
       { href: '/admin/premium', label: 'Gói và giá', icon: 'workspace_premium' },
       { href: '/admin/promotions', label: 'Khuyến mãi', icon: 'sell' },
       { href: '/admin/bo-kit?muc=dung-cu', label: 'Dụng cụ, phí gửi', icon: 'inventory_2' },
-      { href: '/admin/dat-lam', label: 'Giá đặt làm', icon: 'blender' },
+      { href: '/admin/dat-lam', label: 'Đặt làm', icon: 'blender' },
       { href: '/admin/requests', label: 'Đặt thiết kế', icon: 'auto_awesome' },
       { href: '/admin/shops', label: 'Cửa hàng Business', icon: 'storefront' },
       { href: '/admin/disputes', label: 'Khiếu nại', icon: 'warning' },

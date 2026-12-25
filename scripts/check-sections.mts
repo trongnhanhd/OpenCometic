@@ -40,6 +40,8 @@ for (const market of [open, MARKET_CLOSED]) {
 assert.equal(menuKeyOf('/recipes/new'), 'make')
 assert.equal(menuKeyOf('/recipes/gel-rua-mat'), 'recipes')
 assert.equal(menuKeyOf('/my/pantry'), null)
+assert.equal(menuKeyOf('/my/collections'), 'recipes')
+assert.equal(menuKeyOf('/my/skin'), 'ingredients')
 
 const adminItems = ADMIN_NAV.flatMap((g) => g.items.map((i) => page(i.href)))
 assert.equal(new Set(adminItems).size, adminItems.length, 'không trang quản trị nào nằm ở hai mục')

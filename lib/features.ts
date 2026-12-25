@@ -32,7 +32,7 @@ const buyItem = (open: MarketOpen): MenuItem => {
 
 export const menuGroups = (open: MarketOpen): Menu[] => [
   {
-    key: 'recipes', label: 'Công thức', icon: 'science', also: ['/recipes', '/exclusive', '/collections'],
+    key: 'recipes', label: 'Công thức', icon: 'science', also: ['/recipes', '/exclusive', '/collections', '/my/collections'],
     items: [
       { key: 'library', href: '/', label: 'Tìm công thức', desc: 'Lọc theo nhóm, loại da, độ khó' },
       { key: 'pro', href: '/?tab=pro', label: 'Công thức Pro', desc: 'Công thức ý tưởng cho khí hậu Việt Nam, theo loại sản phẩm', pro: true },
@@ -41,7 +41,7 @@ export const menuGroups = (open: MarketOpen): Menu[] => [
   },
   {
     key: 'ingredients', label: 'Nguyên liệu', icon: 'biotech',
-    also: ['/legal', '/skin-research', '/shopping', '/suppliers', '/kits', '/sharing', '/group-buys'],
+    also: ['/legal', '/skin-research', '/shopping', '/suppliers', '/kits', '/sharing', '/group-buys', '/dat-lam-chung', '/my/skin'],
     items: [
       { key: 'ingredients', href: '/ingredients', label: 'Tra cứu nguyên liệu', desc: 'Chức năng, liều dùng, đặc tính với da, so sánh' },
       { key: 'decode', href: '/giai-ma-nhan', label: 'Phân tích thành phần mỹ phẩm', desc: 'Dán nhãn sản phẩm: ước lượng tỷ lệ, tìm chất cấm' },

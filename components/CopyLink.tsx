@@ -3,7 +3,7 @@
 import { useState } from 'react'
 
 /** Nút sao chép một địa chỉ */
-export default function CopyLink({ url, label }: { url: string; label: string }) {
+export default function CopyLink({ url, label, text = 'Sao chép' }: { url: string; label: string; /** chữ trên nút */ text?: string }) {
   const [done, setDone] = useState(false)
   return (
     <button type="button" className="btn secondary pill small-btn" aria-label={label}
@@ -16,7 +16,7 @@ export default function CopyLink({ url, label }: { url: string; label: string })
         setDone(true)
         setTimeout(() => setDone(false), 2000)
       }}>
-      {done ? 'Đã chép' : 'Sao chép'}
+      {done ? 'Đã chép' : text}
     </button>
   )
 }

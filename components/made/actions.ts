@@ -20,13 +20,15 @@ export type MadeOrderInput = {
   address: string
   note: string
   payment: KitOrder['payment_method']
+  /** nơi làm khách chọn; trống là OpenCosmetic */
+  maker: string | null
 }
 
 export async function placeMadeOrder(i: MadeOrderInput): Promise<Result<PlacedOrder>> {
   const supabase = await createClient()
   const { data, error } = await supabase.rpc('create_made_order', {
     ...madeArgs(i.source), p_gram: i.grams, p_quantity: i.quantity, p_expected_total_vnd: i.total,
-    p_recipient: i.recipient, p_phone: i.phone, p_province: i.province, p_address: i.address, p_note: i.note || null, p_payment_method: i.payment,
+    p_recipient: i.recipient, p_phone: i.phone, p_province: i.province, p_address: i.address, p_note: i.note || null, p_payment_method: i.payment, p_maker: i.maker,
   })
   if (error) return { ok: false, error: error.message }
   after(sendPendingEmails)

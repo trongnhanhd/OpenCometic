@@ -136,7 +136,7 @@ export default function PayGate({ code, amount, holdUntil, onPaid }: { code: str
           <span className="pay-clock" role="timer" aria-label="Thời gian tự kiểm tra còn lại">{clock(left)}</span>
         </div>
       ) : <p className="small muted m-0">Ban quản trị xác nhận khi nhận được tiền.</p>}
-      {holdUntil && <p className="small muted m-0">Hàng được giữ cho bạn tới {vnTime(holdUntil)}.</p>}
+      {holdUntil && <p className="small muted m-0">{code.startsWith('OCLAM') ? 'Trả trước' : 'Hàng được giữ cho bạn tới'} {vnTime(holdUntil)}{code.startsWith('OCLAM') && ', quá hạn thì đơn tự huỷ'}.</p>}
       {info?.receipt !== 'pending' && <Rescue key={info?.receipt ?? 'moi'} code={code} reply={info?.receipt === 'rejected' ? info.reply : null} onSent={check} />}
     </div>
   )
