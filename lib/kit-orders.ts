@@ -1,5 +1,12 @@
 /** Bộ kit do OpenCosmetic tự đóng gói từ công thức. Bộ kit thành viên đăng bán nằm ở lib/kits.ts. */
-export const KIT_SIZES = [100, 250, 500]
+export const KIT_SIZES = [50, 100, 200]
+export const KIT_DEFAULT_G = 100
+/** Bộ mua kèm. Giá từng bộ là tổng giá các món quản trị nhập ở trang Giá và kho; các món này khớp kit_basic_equipment() trong CSDL. */
+export const KIT_ADDONS = [
+  { key: 'chai-lo', label: 'Thêm bộ chai lọ chiết + giấy đo pH', ids: ['eq_jars', 'eq_ph_meter'] },
+  { key: 'nguoi-moi', label: 'Thêm bộ dụng cụ cơ bản cho người mới', ids: ['eq_scale', 'eq_beaker', 'eq_spatula'] },
+] as const
+export type KitAddonKey = (typeof KIT_ADDONS)[number]['key']
 export const KIT_MIN_G = 10
 export const KIT_MAX_G = 5000
 
@@ -54,8 +61,29 @@ export function kitTotals(kit: KitQuote, picked: KitItem[], pay: KitOrder['payme
 /** Gói thường nhiều hơn một mẻ cần: số mẻ cùng cỡ làm được từ các gói nhận về. Trống khi chỉ đủ một mẻ hoặc chất thêm từng chút. */
 export function batchesText(i: KitItem) {
   const n = i.needed_gram && i.packed_gram ? Math.floor(i.packed_gram / i.needed_gram + 1e-9) : 0
-  return n < 2 ? null : n > 10 ? 'đủ hơn 10 mẻ' : `đủ ${n} mẻ`
+  return n < 2 ? null : n > 10 ? 'Đủ dùng cho hơn 10 mẻ' : `Đủ dùng cho ${n} mẻ`
 }
+
+const RETAIL_G = [10, 20, 30, 50, 100, 200, 500, 1000]
+/** Quy cách chiết lẻ gần nhất cho món chưa có trong kho: cần 3 g thì gợi ý gói 10 g */
+export function retailPack(need: number): { pack_gram: number; packs: number } {
+  const pack_gram = RETAIL_G.find((g) => g >= need - 1e-9) ?? RETAIL_G[RETAIL_G.length - 1]
+  return { pack_gram, packs: Math.max(1, Math.ceil(need / pack_gram - 1e-9)) }
+}
+/** Món kèm quy cách để hiện: chưa bán thì lấy quy cách gợi ý */
+export function shownPack(i: KitItem) {
+  if (i.pack_gram != null || i.needed_gram == null) return i
+  const p = retailPack(i.needed_gram)
+  return { ...i, ...p, packed_gram: p.packs * p.pack_gram }
+}
+
+export type KitAddon = { key: KitAddonKey; label: string; items: KitItem[]; price: number; /** đủ hàng để bán cả bộ */ ok: boolean; /** đã có giá */ priced: boolean }
+/** Hai bộ mua kèm theo báo giá. Thiếu giá hoặc thiếu hàng một món thì cả bộ chưa bán. */
+export const kitAddons = (kit: KitQuote): KitAddon[] => KIT_ADDONS.map((a) => {
+  const items = a.ids.flatMap((id) => kit.items.filter((i) => i.kind === 'equipment' && i.id === id))
+  const priced = items.length === a.ids.length
+  return { key: a.key, label: a.label, items, price: items.reduce((n, i) => n + Number(i.line_total_vnd ?? 0), 0), priced, ok: priced && items.every(canBuy) }
+})
 
 export type KitOrderStatus = 'PENDING_PAYMENT' | 'PAID' | 'SHIPPING' | 'COMPLETED' | 'CANCELLED'
 export type KitOrder = {

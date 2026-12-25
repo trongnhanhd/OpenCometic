@@ -47,7 +47,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
             <li>Chất chung, chất chỉ có ở từng bên và tỷ lệ ước lượng của mỗi chất</li>
           </ul>
           <p className="row wrap-row m-0">
-            <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link>
+            <Link className="btn pill" href="/nang-cap#goi" data-pro="compare" aria-haspopup="dialog">Nâng cấp Pro</Link>
             {!user && <Link className="btn secondary pill" href={`/login?next=${encodeURIComponent('/giai-ma-nhan/so-sanh')}`}>Đã có gói Pro? Đăng nhập</Link>}
           </p>
         </section>

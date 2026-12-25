@@ -42,6 +42,8 @@ export type FeedPost = {
   reply_count: number; created_at: string; last_activity_at: string
   author: { display_name: string } | null
   recipe: { category: string } | null
+  /** Bài quản trị ghim: đã đứng đầu danh sách nên không gợi ý lần nữa */
+  pinned?: boolean
 }
 export type FeedReply = { post_id: number; author_id: string; created_at: string; author: { display_name: string } | null; post: { author_id: string } | null }
 
@@ -62,9 +64,10 @@ export function hotPosts(posts: FeedPost[], replies: FeedReply[], limit = 5): Ho
   }
   const n = (p: FeedPost) => people.get(p.id)?.size ?? 0
   const newest = (a: FeedPost, b: FeedPost) => b.last_activity_at.localeCompare(a.last_activity_at) || b.id - a.id
-  const hot = posts.filter((p) => n(p) > 0).sort((a, b) => n(b) - n(a) || (count.get(b.id) ?? 0) - (count.get(a.id) ?? 0) || newest(a, b))
+  const open = posts.filter((p) => !p.pinned)
+  const hot = open.filter((p) => n(p) > 0).sort((a, b) => n(b) - n(a) || (count.get(b.id) ?? 0) - (count.get(a.id) ?? 0) || newest(a, b))
   const seen = new Set<string>()
-  const rest = posts
+  const rest = open
     .filter((p) => n(p) === 0)
     // Bài thành viên viết đứng trước bài tự đăng từ thư viện
     .sort((a, b) => Number(isLibraryPost(a)) - Number(isLibraryPost(b)) || newest(a, b))

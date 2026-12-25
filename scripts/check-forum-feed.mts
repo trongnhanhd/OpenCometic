@@ -38,6 +38,7 @@ assert.deepEqual(hotPosts([...libs, post(9)], own)[0].id, 9, 'bài thành viên 
 // Nhiều người trả lời xếp trên một người trả lời nhiều lần
 const talk = [reply(2, 'binh', 'bbt'), reply(2, 'chi', 'bbt'), reply(3, 'binh', 'bbt'), reply(3, 'binh', 'bbt'), reply(3, 'binh', 'bbt')]
 assert.deepEqual(hotPosts(libs, talk).map((x) => [x.id, x.people, x.replies]), [[2, 2, 2], [3, 1, 3]], 'có trao đổi thật thì không chèn bài khác')
+assert.deepEqual(hotPosts([post(9, { pinned: true }), ...libs], [...own, reply(9, 'binh', 'an')]).map((x) => x.id), [1, 3], 'bài ghim không vào phần gợi ý')
 assert.equal(hotPosts(Array.from({ length: 9 }, (_, i) => post(i + 1)), []).length, 5)
 
 const m = activeMembers([post(9), post(10, { created_at: ago(24 * 8) })], [...talk, reply(9, 'an', 'an'), reply(1, 'dung', 'bbt', 24 * 8)], now)

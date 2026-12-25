@@ -33,7 +33,7 @@ export default async function RecipeKitPage({ params, searchParams }: { params: 
           <p className="small">Lượng từng món trong bộ kit cho biết tỷ lệ của công thức, nên chỉ thành viên Pro xem và đặt được.</p>
           <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link>
         </div>
-      ) : <div className="card kit-inline"><RecipeKitBuilder source={{ recipeId: r.id }} title={r.title_vi} grams={grams} /></div>}
+      ) : <div className="card kit-inline"><RecipeKitBuilder source={{ recipeId: r.id }} grams={grams} selfBuyHref={`/recipes/${r.slug}/mua`} /></div>}
     </article>
   )
 }

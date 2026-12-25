@@ -13,6 +13,7 @@ import NavMenus from '@/components/NavMenus'
 import Icon from '@/components/Icon'
 import LoginLink from '@/components/auth/LoginLink'
 import LoginModal from '@/components/auth/LoginModal'
+import ProModal from '@/components/pro/ProModal'
 import NameNudge from '@/components/auth/NameNudge'
 import NavGroup from '@/components/NavGroup'
 import NavLink from '@/components/NavLink'
@@ -153,6 +154,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <SiteMap />
         </MarketProvider>
         {ready && !viewer?.user && <LoginModal />}
+        {ready && <ProModal loggedIn={!!viewer?.user} isPremium={!!viewer?.isPremium} />}
         {/* Chân trang không tải trước: mỗi lần tải lại trang sẽ thêm chục request, dễ chạm giới hạn tần suất */}
         <footer className="site">
           <div className="container">

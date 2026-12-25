@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/lab' },
 }
 
-type SP = { f?: string; pt?: string; ph?: string; hs?: string; recipe?: string; src?: string; cat?: string; air?: string; g?: string }
+type SP = { f?: string; pt?: string; ph?: string; hs?: string; recipe?: string; src?: string; cat?: string; air?: string; g?: string; kit?: string }
 
 export default async function LabPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
@@ -104,6 +104,8 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
         initialOffers={prices.offers}
         owned={prices.owned}
         buyLinks={buyLinks}
+        openKit={sp.kit === '1'}
+        recipeSlug={sp.recipe}
         loggedIn={!!user}
         starters={starters.length > 0 && <Starters items={starters} />}
         pro={isPremium}

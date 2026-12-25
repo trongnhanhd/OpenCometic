@@ -164,7 +164,7 @@ export default async function OptimizePage({ params, searchParams }: { params: P
             {!pro && (
               <p className="notice small">
                 Bạn thấy {sugg.length} hướng cải tiến. Thay đổi cụ thể (thêm, bớt bao nhiêu %), điểm cảm giác trước và sau, và nút mở phương án trong phòng pha chế
-                dành cho thành viên Pro. {user ? <Link href="/nang-cap#goi">Nâng cấp Pro</Link> : <Link href={`/login?next=/recipes/${r.slug}/optimize`}>Đăng nhập</Link>}
+                dành cho thành viên Pro. <Link href="/nang-cap#goi" data-pro="optimize" aria-haspopup="dialog">Nâng cấp Pro</Link>
               </p>
             )}
             <div className="opt-sugg-grid">
