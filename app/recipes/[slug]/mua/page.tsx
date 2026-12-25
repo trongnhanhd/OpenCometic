@@ -9,6 +9,7 @@ import { formatVnd } from '@/lib/labels'
 import { shortfall } from '@/lib/ingredients'
 import { OFFER_KIND, fmtAmount, myArea, offerPrice } from '@/lib/sharing'
 import BuyTabs from '@/components/recipes/BuyTabs'
+import OrderBuy from '@/components/shopping/OrderBuy'
 import { sellsKit } from '@/lib/market-open'
 import { KIT_SELECT, kitPrice, shipText, type Kit } from '@/lib/kits'
 import { LISTING_SELECT, PRICE_STAT_SELECT, cheapestListing, fmtGram, goHref, listingVndPerG, per100g, webSearch, type Listing, type PriceStat } from '@/lib/suppliers'
@@ -20,10 +21,10 @@ type Shop = { id: number; name: string; city: string | null; ships_nationwide: b
 
 const roundVnd = (n: number) => Math.round(n / 100) * 100
 
-export default async function ShoppingPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ g?: string }> }) {
+export default async function ShoppingPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ g?: string; kit?: string }> }) {
   const { slug } = await params
   const sp = await searchParams
-  const { supabase, user, isPremium, isStaff } = await getViewer()
+  const { supabase, user, isPremium, isStaff, isAdmin } = await getViewer()
   const r = await loadRecipe(supabase, slug)
   if (!r) notFound()
   const locked = r.visibility === 'premium' && !isPremium && !isStaff && r.author_id !== user?.id
@@ -93,6 +94,11 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
   // Danh bạ chưa có cửa hàng nào bán các món này thì bỏ cột giá và các ô chi phí trống
   const anyShop = rows.some((x) => x.best || x.listing || x.sellers > 0)
   const toBuy = rows.filter((x) => !x.have)
+  const orderLines = [...needTotal].map(([id, need]) => {
+    const amt = pantry.get(id)
+    const short = pantry.has(id) ? shortfall(need, amt) : need
+    return pantry.has(id) && short <= 1e-9 ? { id, g: need, have: `Có trong tủ${amt != null ? `, còn ${Math.round(Number(amt))} g` : ''}` } : { id, g: short }
+  })
   const priced = toBuy.filter((x) => x.cost != null)
   const total = priced.reduce((n, x) => n + x.cost!, 0)
   const packTotal = priced.reduce((n, x) => n + Number(x.best ? x.best.last_price_vnd : x.listing!.price_vnd), 0)
@@ -178,7 +184,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
                       <Link className="row-title" href={`/ingredients/${x.ingredient.id}#noi-mua`}>{x.ingredient.name_vi}</Link>
                       <div className="row-sub">
                         {x.ingredient.inci_name}
-                        {x.have && <> · <strong>đủ trong tủ</strong>{x.amt != null && <> (còn {Math.round(Number(x.amt))} g)</>}</>}
+                        {x.have && <> · <strong>đủ trong tủ</strong>{x.amt != null && <> (còn {Math.round(Number(x.amt))} g)</>} · <button type="button" className="link-btn" data-kit-open data-kit-pick={x.ingredient.id} aria-haspopup="dialog" aria-label={`Mua thêm ${x.ingredient.name_vi}`}>Mua thêm</button></>}
                         {x.partial && <> · <strong>tủ còn {Math.round(Number(x.amt))} g, mua thêm {x.buy < 10 ? x.buy.toFixed(1) : Math.round(x.buy)} g</strong></>}
                       </div>
                     </td>
@@ -216,6 +222,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
         </section>
 
         <aside>
+          <OrderBuy lines={orderLines} title={`${r.title_vi}, mẻ ${fmtGram(batch)}`} from={`Đi chợ cho “${r.title_vi}”`} next={`/recipes/${r.slug}/mua?g=${batch}`} loggedIn={!!user} admin={isAdmin} openNow={sp.kit === '1'} />
           {coverage.length > 0 && <div className="card side-panel">
             <h2 className="aside-title"><Icon name="storefront" /> Mua ở ít chỗ nhất</h2>
               <ol className="rank-list shop-cover">

@@ -22,6 +22,8 @@ export type Sub = {
 }
 
 const PART = '^/recipes/(?!(?:new|dong-gop)$)[^/]+'
+/** Công thức của trang đang mở; bỏ trống khi trang không thuộc công thức nào */
+export const recipeOf = (path: string) => (new RegExp(`${PART}`).test(path) ? decodeURIComponent(path.split('/')[2]) : '')
 const page = (tail: string) => new RegExp(`${PART}/(${tail})$`)
 
 export const SITE_MAP: Record<StopKey, Sub[]> = {
@@ -40,11 +42,18 @@ export const SITE_MAP: Record<StopKey, Sub[]> = {
   steps: [
     { title: 'Các bước pha', href: (r) => `${r}#muc-cach-lam`, ids: ['cach-lam', 'muc-cach-lam', 'quy-trinh', 'canh-bao-cach-lam'] },
     { title: 'Dụng cụ và thao tác', href: '/equipment', at: /^\/equipment$/ },
+    { title: 'Dụng cụ của tôi', href: '/my/equipment', at: /^\/my\/equipment$/, quiet: true },
   ],
   cost: [
     { title: 'Đi chợ nguyên liệu', href: (r) => `${r}/mua`, at: page('mua'), ids: ['bo-kit'] },
+    { title: 'Giỏ đi chợ', href: '/shopping', at: /^\/shopping$/ },
+    { title: 'Tủ nguyên liệu', href: '/my/pantry', at: /^\/my\/pantry$/ },
     { title: 'Bảng giá', href: '/my/prices', at: /^\/my\/prices$/ },
     { title: 'Nơi mua', href: '/suppliers', needs: 'suppliers', at: /^\/suppliers(\/|$)/ },
+    { title: 'Mua bộ kit', href: (r) => `${r}/bo-kit`, at: page('bo-kit'), quiet: true },
+    { title: 'Đặt làm sẵn', href: (r) => `${r}/dat-lam`, at: page('dat-lam'), quiet: true },
+    { title: 'Mua từ thành viên', href: '/kits', at: /^\/(kits|group-buys|sharing)(\/|$)/, quiet: true },
+    { title: 'Nguồn riêng', href: '/my/sources', at: /^\/my\/(sources|watches)$/, quiet: true },
   ],
   check: [
     { title: 'Cảnh báo an toàn', href: (r) => `${r}#an-toan`, ids: ['an-toan'] },
@@ -70,18 +79,17 @@ export const OFF_PARTS = ['cong-dong-danh-gia', 'muc-cong-dong-danh-gia', 'cong-
 
 /**
  * Trang không thuộc luồng tạo công thức, và thanh dẫn tới nó (lib/sections.ts, lib/admin-nav.ts, trang Của tôi).
- * Bản đồ vẫn hiện để quay lại công thức đang làm, nhưng không chặng nào sáng; hide: ẩn hẳn vì người đang mở trang đó làm việc khác.
+ * Bản đồ vẫn hiện, chấm đỏ giữ ở nơi vừa dừng để bấm quay lại; hide: ẩn hẳn vì người đang mở trang đó làm việc khác.
  */
 export const OFF_MAP: { bar: string; at: RegExp; hide?: boolean }[] = [
   { bar: 'Công thức', at: /^\/($|top$|u\/|s\/|@|exclusive(\/|$)|my\/(favorites|collections)$|collections\/)/ },
   { bar: 'Trang công thức', at: page('history|compare') },
   { bar: 'Tra cứu thành phần', at: /^\/(giai-ma-nhan(\/|$)|legal$)/ },
   { bar: 'Làn da', at: /^\/(skin-match(\/ban-do)?|my\/skin|skin-research)$/ },
-  { bar: 'Mua và trao đổi', at: /^\/((dat-lam-chung|shopping|lab\/dat-lam)$|(kits|group-buys|sharing)(\/|$))/ },
-  { bar: 'Mua và trao đổi', at: page('bo-kit|dat-lam') },
+  { bar: 'Mua và trao đổi', at: /^\/(dat-lam-chung|lab\/dat-lam)$/ },
   { bar: 'Học tự pha', at: /^\/guide$/ },
   { bar: 'Cộng đồng', at: /^\/(community(\/|$)|feed$)/ },
-  { bar: 'Của tôi', at: /^\/my(\/(pantry|equipment|sources|watches))?$/ },
+  { bar: 'Của tôi', at: /^\/my$/ },
   { bar: 'Đơn hàng', at: /^\/cua-toi\/don-hang(\/|$)/, hide: true },
   { bar: 'Bán hàng', at: /^\/my\/(cua-hang(\/bao-cao)?|nhan-dat-lam(\/phieu)?|trang-rieng|tiep-thi|gioi-thieu)$/, hide: true },
   { bar: 'Tài khoản', at: /^\/(my\/(account|appeals)|notifications|login|huy-thu|nang-cap(\/cua-hang-mau)?)$/, hide: true },

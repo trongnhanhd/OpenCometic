@@ -16,6 +16,8 @@ import type { LabIngredient } from '@/lib/lab'
 import { EDITOR_STOPS, editorJourney, STOPS, type Act } from '@/lib/journey'
 import JourneyBar from './journey/JourneyBar'
 import OwnMap from './journey/OwnMap'
+import { markSaving } from './journey/trip-store'
+import { NEW_TRIP } from '@/lib/trip'
 import IngredientPick, { loadFullList, pickOptions } from './IngredientPick'
 import BriefStep from './recipes/design/BriefStep'
 import ComparePanel, { LegalChip, ViewIngredient, type Target } from './recipes/design/ComparePanel'
@@ -433,8 +435,9 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
       // Giá bán gợi ý lưu kèm để điền sẵn khi đăng bán bộ kit
       const kit = s.design.kit
       const price = kitCost(planPurchase(kitNeeds(costItems, kit), offers, kit.ship)[kit.buy], kit).price
+      if (!slug) markSaving()
       const res = await saveRecipeAction(toPayload({ ...s, design: { ...s.design, kit_price: price } }))
-      if (res?.error) setError(res.error)
+      if (res?.error) { setError(res.error); markSaving(false) }
     })
   }
 
@@ -875,7 +878,7 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
         </div>
       </aside>
       <OwnMap slug={slug} draft={slug ? undefined : { title: s.title_vi.trim(), stops: journey.stops.map(({ key, done, now }) => ({ key, done, now })) }} />
-      <JourneyBar journey={journey} slug={slug} step={step} onAct={act} onGo={goTo} onSkip={skip} />
+      <JourneyBar journey={journey} slug={slug} trip={slug ?? NEW_TRIP} name={s.title_vi.trim() || 'Công thức mới'} step={step} onAct={act} onGo={goTo} onSkip={skip} />
     </form>
   )
 }

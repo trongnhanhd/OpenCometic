@@ -26,6 +26,7 @@ import BasketMemory from '@/components/shopping/BasketMemory'
 import MadeLink from '@/components/made/MadeLink'
 import CopyList from '@/components/shopping/CopyList'
 import GramStep from '@/components/shopping/GramStep'
+import OrderBuy from '@/components/shopping/OrderBuy'
 import SuggestList from '@/components/shopping/SuggestList'
 import { addBoughtToPantry } from './actions'
 
@@ -43,7 +44,7 @@ const fmtNeed = (g: number) => `${g.toLocaleString('vi-VN', { maximumFractionDig
 
 type Pick = Basket['recipes'][number]
 
-export default async function MultiShoppingPage({ searchParams }: { searchParams: Promise<BasketParams> }) {
+export default async function MultiShoppingPage({ searchParams }: { searchParams: Promise<BasketParams & { kit?: string }> }) {
   const sp = await searchParams
   let basket = parseBasket(sp)
   // Đường dẫn từ trang khác (không có b=1): thêm vào giỏ đang nhớ thay vì thay cả giỏ
@@ -54,7 +55,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
     redirect(basketHref(mergeBasket(basket, extra)))
   }
 
-  const [{ supabase, user, isPremium, isStaff }, market] = await Promise.all([getViewer(), loadMarketOpen()])
+  const [{ supabase, user, isPremium, isStaff, isAdmin }, market] = await Promise.all([getViewer(), loadMarketOpen()])
   const draftRows = basket.draft ? decodeRows(basket.draft.f) : []
   const [{ data: recipeOpts }, { data: favData }, { data: usageRows }, { data: kitRows }, { data: itemRows }, { data: pantryAll }, { data: draftIngData }, loaded] = await Promise.all([
     supabase.from('recipes').select('slug, title_vi').eq('status', 'published').eq('visibility', 'public').order('title_vi').limit(400),
@@ -85,7 +86,8 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
   }
 
   // Cộng dồn khối lượng mỗi nguyên liệu qua các công thức
-  type Need = { id: string; name: string; inci: string; grams: number; uses: string[]; buy?: number; stock?: number | null }
+  // extra: phần thêm bằng Mua nhanh, luôn mua đủ dù tủ đang có. short: phần công thức cần mà tủ chưa đủ
+  type Need = { id: string; name: string; inci: string; grams: number; uses: string[]; extra?: number; short?: number; buy?: number; stock?: number | null }
   const needs = new Map<string, Need>()
   const draftIng = new Map(((draftIngData ?? []) as { id: string; name_vi: string; inci_name: string }[]).map((i) => [i.id, i]))
   if (draft) {
@@ -101,7 +103,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
   }
   for (const p of items) {
     const ing = itemInfo.get(`ing_${p.key}`)!
-    needs.set(ing.id, { id: ing.id, name: ing.name_vi, inci: ing.inci_name, grams: (needs.get(ing.id)?.grams ?? 0) + p.g, uses: [...(needs.get(ing.id)?.uses ?? []), 'Mua lẻ'] })
+    needs.set(ing.id, { id: ing.id, name: ing.name_vi, inci: ing.inci_name, grams: (needs.get(ing.id)?.grams ?? 0) + p.g, extra: p.g, uses: [...(needs.get(ing.id)?.uses ?? []), 'Mua lẻ'] })
   }
   for (const { pick, recipe } of usable) {
     for (const ph of recipe.phases) {
@@ -149,13 +151,15 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
   const pantry = new Map(pantryList.map((p) => [p.ingredient_id, p.amount_g]))
   const all = [...needs.values()]
     .map((n) => {
-      if (!pantry.has(n.id)) return { ...n, buy: n.grams, stock: null as number | null }
-      const stock = pantry.get(n.id) ?? null
-      return { ...n, buy: shortfall(n.grams, stock), stock }
+      const extra = n.extra ?? 0
+      const has = pantry.has(n.id)
+      const stock = has ? pantry.get(n.id) ?? null : null
+      const short = has ? shortfall(n.grams - extra, stock) : n.grams - extra
+      return { ...n, short, buy: (useOwn && selfMade(n.id) ? 0 : short) + extra, stock }
     })
     .sort((a, b) => a.name.localeCompare(b.name, 'vi'))
-  const ownCovered = all.filter((n) => n.buy > 1e-9 && selfMade(n.id))
-  const toBuy = all.filter((n) => n.buy > 1e-9 && !(useOwn && selfMade(n.id)))
+  const ownCovered = all.filter((n) => n.short > 1e-9 && selfMade(n.id))
+  const toBuy = all.filter((n) => n.buy > 1e-9)
   const owned = all.filter((n) => pantry.has(n.id))
 
   // Chia theo cửa hàng rẻ nhất cho từng nguyên liệu
@@ -230,7 +234,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
       <BasketMemory query={basketQuery(basket)} />
       <header className="page-head">
         <h1>Giỏ đi chợ</h1>
-        <p className="lead">Thêm thứ cần mua, trang tự gộp và trừ phần đã có trong tủ.</p>
+        <p className="lead">Nguyên bộ thì trang trừ phần đã có trong tủ. Mua nhanh thì mua đủ số gam bạn chọn.</p>
       </header>
       <Flash />
 
@@ -348,7 +352,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
                 {toBuy.length > 0 && <CopyList text={text} />}
               </div>
             </div>
-            {toBuy.length === 0 && <p className="notice">Bạn đã có đủ nguyên liệu, không cần mua thêm.</p>}
+            {toBuy.length === 0 && <p className="notice">Tủ đã có đủ cho các công thức này. Muốn trữ thêm thì bấm “Mua thêm” ở phần Đã có trong tủ.</p>}
 
             {shopGroups.map((x) => (
               <div key={x.id} className="card shop-group">
@@ -407,12 +411,16 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
           </section>
 
           <aside>
+            <OrderBuy
+              lines={all.map((n) => (n.buy > 1e-9 ? { id: n.id, g: n.buy } : { id: n.id, g: n.grams, have: pantry.has(n.id) ? `Có trong tủ${n.stock != null ? `, còn ${fmtNeed(Number(n.stock))}` : ''}` : 'Bạn tự làm được' }))}
+              title={`${toBuy.length} món cần mua, ${all.length} món trong giỏ`} from="Đặt từ Giỏ đi chợ" next={here} loggedIn={!!user} admin={isAdmin} openNow={sp.kit === '1'}
+            />
             {user && toBuy.length > 0 && (
               <form action={addBoughtToPantry} className="card side-panel">
                 <h2 className="aside-title"><Icon name="check_circle" /> Mua xong rồi?</h2>
                 {toBuy.map((n) => <input key={n.id} type="hidden" name="ing" value={`${n.id}:${buyG(n)}`} />)}
                 <input type="hidden" name="back" value={here} />
-                <button className="btn pill block" type="submit"><Icon name="inventory_2" /> Đưa cả {toBuy.length} món vào tủ</button>
+                <button className="btn secondary pill block" type="submit"><Icon name="inventory_2" /> Đưa cả {toBuy.length} món vào tủ</button>
                 <p className="small muted m-0 mt-s"><Link prefetch={false} href="/my/prices">Ghi giá đã mua</Link> để tính chi phí mỗi mẻ.</p>
               </form>
             )}
@@ -426,7 +434,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
                 <ul className="tight-list small">
                   {ownCovered.map((n) => (
                     <li key={n.id}>
-                      {n.name} · {fmtNeed(n.buy)}
+                      {n.name} · {fmtNeed(n.short)}
                       {(srcOf.get(n.id) ?? []).filter((x) => x.stage !== 'researching').map((x) => (
                         <span key={x.id} className="muted"> · <Link prefetch={false} href={`/my/sources#nguon-${x.id}`}>{x.name}</Link> ({(SOURCE_KIND[x.kind] ?? x.kind).toLowerCase()}, {(SOURCE_STAGE[x.stage] ?? x.stage).toLowerCase()})</span>
                       ))}
@@ -443,7 +451,11 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
                 </div>
                 <ul className="tight-list small">
                   {owned.map((n) => (
-                    <li key={n.id}>{n.name}{n.stock != null && <span className={n.buy > 1e-9 ? 'warn-text' : 'muted'}> · còn {fmtNeed(Number(n.stock))}{n.buy > 1e-9 && `, thiếu ${fmtNeed(n.buy)}`}</span>}</li>
+                    <li key={n.id} className="own-line">
+                      <span>{n.name}{n.stock != null && <span className={n.short > 1e-9 ? 'warn-text' : 'muted'}> · còn {fmtNeed(Number(n.stock))}{n.short > 1e-9 && `, thiếu ${fmtNeed(n.short)}`}</span>}</span>
+                      {n.extra ? <span className="muted nowrap">mua thêm {fmtNeed(n.extra)}</span>
+                        : <Link prefetch={false} className="nowrap" href={withItem(n.id)} scroll={false} replace aria-label={`Mua thêm ${n.name}`} title="Thêm 50 g vào giỏ, đổi số gam ở phần Trong giỏ"><Icon name="add" /> Mua thêm</Link>}
+                    </li>
                   ))}
                 </ul>
               </div>
