@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import RecipeJourney from '@/components/journey/RecipeJourney'
+import BuyTabs from '@/components/recipes/BuyTabs'
 import RecipeKitBuilder from '@/components/kit/RecipeKitBuilder'
 import { loadRecipe } from '@/lib/recipes'
 import { getViewer } from '@/lib/supabase/server'
@@ -26,6 +27,7 @@ export default async function RecipeKitPage({ params, searchParams }: { params: 
         <Link href="/">Công thức</Link><span aria-hidden="true">/</span><Link href={`/recipes/${r.slug}`}>{r.title_vi}</Link><span aria-hidden="true">/</span><span>Mua bộ kit</span>
       </nav>
       <RecipeJourney slug={r.slug} />
+      <BuyTabs recipe={r} grams={grams} here="bo-kit" />
       <header className="page-head"><h1>Mua bộ kit nguyên liệu</h1><p className="lead">Nguyên liệu chia sẵn theo gói để làm “{r.title_vi}”.</p></header>
       {locked ? (
         <div className="card paywall">

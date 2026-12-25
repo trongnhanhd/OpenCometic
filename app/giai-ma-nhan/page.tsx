@@ -174,12 +174,8 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
   return (
     <>
       <header className="page-head">
-        <span className="chip doc-eyebrow"><Icon name="biotech" /> Nguyên liệu</span>
         <h1>Phân tích thành phần mỹ phẩm</h1>
-        <p className="lead">
-          Dán bảng thành phần trên nhãn một sản phẩm để biết có chất cấm hay dễ gây dị ứng không, hợp loại da nào, mỗi chất khoảng bao
-          nhiêu phần trăm, và tự pha được bản tương tự ở nhà hay không.
-        </p>
+        <p className="lead">Dán bảng thành phần trên nhãn để biết có chất cấm hay dễ gây dị ứng không, hợp da nào và tự pha được bản tương tự không.</p>
         <div className="chips">
           {user ? (
             quota?.limit == null ? (
@@ -190,11 +186,6 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
           ) : (
             <span className="chip"><Icon name="monitoring" /> Gói Miễn phí: {FREE_LIMIT} nhãn mỗi ngày</span>
           )}
-          <Link className="chip" href="/legal"><Icon name="gavel" /> Quy định 6 khu vực</Link>
-          {isPremium
-            ? <Link className="chip" href="/giai-ma-nhan/so-sanh"><Icon name="compare_arrows" /> So sánh hai nhãn · Pro ✦</Link>
-            : <Link className="chip" href="/giai-ma-nhan/so-sanh" data-pro="compare" aria-haspopup="dialog"><Icon name="lock" /> So sánh hai nhãn · Pro ✦</Link>}
-          <Link className="chip" href="/giai-ma-nhan/danh-muc"><Icon name="search" /> Danh mục INCI</Link>
         </div>
       </header>
 

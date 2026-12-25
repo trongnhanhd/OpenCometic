@@ -98,7 +98,7 @@ export async function deleteKit(form: FormData) {
   const id = Number(str(form, 'id'))
   const { supabase } = await signedIn(`/kits/${id}`)
   const { error } = await supabase.from('recipe_kits').delete().eq('id', id)
-  await done('/kits?cua-toi=1', error ? 'err' : 'ok', error ? error.message : 'Đã xoá bộ kit.')
+  await done('/cua-toi/don-hang?ban=1#bo-kit', error ? 'err' : 'ok', error ? error.message : 'Đã xoá bộ kit.')
 }
 
 export async function hideKit(form: FormData) {

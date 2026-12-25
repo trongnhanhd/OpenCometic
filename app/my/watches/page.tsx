@@ -53,13 +53,9 @@ export default async function WatchesPage() {
 
   return (
     <>
-      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Theo dõi nguyên liệu</span></nav>
       <header className="page-head">
         <h1>Theo dõi nguyên liệu</h1>
-        <p className="lead">
-          Theo dõi nguyên liệu bạn hay dùng để được báo khi có cửa hàng rẻ hơn ít nhất 5%, hoặc khi có người ở {area ? provName.get(area) : 'tỉnh của bạn'} chia lẻ, mở đợt mua chung.
-          Danh sách chỉ bạn thấy.
-        </p>
+        <p className="lead">Nhận báo khi có cửa hàng rẻ hơn ít nhất 5% hoặc có người ở {area ? provName.get(area) : 'tỉnh của bạn'} chia lẻ, mở đợt mua chung.</p>
       </header>
       <Flash />
 

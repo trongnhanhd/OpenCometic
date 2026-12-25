@@ -65,14 +65,11 @@ export default async function PantryPage() {
 
   return (
     <>
-      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Tủ nguyên liệu</span></nav>
       <header className="page-head">
       <div className="head-row">
         <h1 className="m-0">Tủ nguyên liệu</h1>
       </div>
-      <p className="lead">
-        Ghi những gì bạn đang có để biết công thức nào làm được ngay. Nước cất coi như luôn có. Chỉ bạn thấy tủ của mình.
-      </p>
+      <p className="lead">Ghi những gì đang có để biết công thức nào làm được ngay; chỉ bạn thấy tủ của mình.</p>
       </header>
       <Flash />
 

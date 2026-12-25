@@ -21,7 +21,7 @@ const TOC = [
 
 export default function GuidePage() {
   return (
-    <DocLayout title={TITLE} eyebrow="Người mới" icon="science" toc={TOC}>
+    <DocLayout title={TITLE} toc={TOC}>
       <p className="lead">
         Tự làm mỹ phẩm tại nhà không phải là nấu ăn theo cảm tính, đó là hóa học ứng dụng trên làn da. Để đảm bảo sản phẩm bạn làm ra an toàn,
         không nhiễm khuẩn và phát huy đúng công dụng, hãy tuân thủ nghiêm ngặt 5 nguyên tắc cốt lõi dưới đây trước khi bắt tay vào mẻ pha đầu tiên.

@@ -31,7 +31,7 @@ export default async function NewKitPage({ searchParams }: { searchParams: Promi
   const head = (
     <header className="page-head">
       <h1>Đăng bán bộ kit cho “{r.title_vi}”</h1>
-      <p className="lead">Bộ nguyên liệu cân sẵn theo đúng tỷ lệ công thức, để người mua về tự làm. Mỗi công thức có thể có nhiều bộ kit của nhiều thành viên.</p>
+      <p className="lead">Bộ nguyên liệu cân sẵn theo đúng tỷ lệ công thức, để người mua về tự làm.</p>
     </header>
   )
 
@@ -67,7 +67,7 @@ export default async function NewKitPage({ searchParams }: { searchParams: Promi
           <p className="small">Tạm dừng một bộ kit để đăng bộ mới, hoặc lên Business để bán không giới hạn.</p>
           <div className="row">
             <Link className="btn pill" href="/nang-cap#business">Xem gói Business</Link>
-            <Link className="btn secondary pill" href="/kits#cua-toi">Bộ kit của tôi</Link>
+            <Link className="btn secondary pill" href="/cua-toi/don-hang?ban=1#bo-kit">Bộ kit của tôi</Link>
           </div>
         </div>
       </article>

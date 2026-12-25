@@ -4,6 +4,7 @@ import { getViewer } from '@/lib/supabase/server'
 import { EQUIP_CATEGORY, EQUIP_CATEGORY_ORDER, EQUIP_GUIDE, TECHNIQUES } from '@/lib/equipment-guide'
 import EquipIcon from '@/components/make/EquipIcon'
 import LabBasics from '@/components/make/LabBasics'
+import RecipeTabs from '@/components/recipes/RecipeTabs'
 import Icon from '@/components/Icon'
 import { BuyButtons, BuyNote } from '@/components/BuyLinks'
 import { loadBuyLinks } from '@/lib/buy-links-load'
@@ -48,19 +49,8 @@ export default async function EquipmentPage() {
     </form>
   ) : null
 
-  return (
+  const toolsTab = (
     <>
-      <header className="page-head">
-        <h1>Dụng cụ và Thao tác Pha chế Chuẩn R&amp;D</h1>
-        <p className="lead">
-          Bạn không cần đầu tư hàng chục triệu đồng cho thiết bị phòng thí nghiệm ngay từ đầu, nhưng cần trang bị đúng các dụng cụ cơ bản dưới đây
-          để đảm bảo độ chính xác của công thức.
-        </p>
-      </header>
-      <Flash />
-
-      <LabBasics />
-
       <section>
         <h2>Bộ dụng cụ tối thiểu của bạn</h2>
         <p className="small muted">Gồm cả đồ bảo hộ, cồn và chai lọ. <Link href="/my/equipment">Đánh dấu dụng cụ bạn đang có</Link> để biết công thức nào làm được ngay.</p>
@@ -110,7 +100,10 @@ export default async function EquipmentPage() {
           )
         })}
       </div>
-
+    </>
+  )
+  const techTab = (
+    <>
       <section>
         <h2>Cách làm từng thao tác</h2>
         <p className="small muted">Bấm vào từng thao tác để xem cách làm. Công thức không đun bỏ qua bước đun và nhũ hoá; công thức không có nước bỏ qua đo pH.</p>
@@ -157,9 +150,25 @@ export default async function EquipmentPage() {
           </article>
         ))}
       </div>
-      <p className="muted small">
-        Xem thêm <Link href="/guide">Bắt đầu từ đây</Link> về vệ sinh, chất bảo quản, độ pH và thử kích ứng.
-      </p>
+    </>
+  )
+
+  return (
+    <>
+      <header className="page-head">
+        <h1>Dụng cụ và Thao tác Pha chế Chuẩn R&amp;D</h1>
+        <p className="lead">
+          Bạn không cần đầu tư hàng chục triệu đồng cho thiết bị phòng thí nghiệm ngay từ đầu, nhưng cần trang bị đúng các dụng cụ cơ bản dưới đây
+          để đảm bảo độ chính xác của công thức.
+        </p>
+      </header>
+      <Flash />
+
+      <RecipeTabs label="Dụng cụ và thao tác" fromTop tabs={[
+        { key: 'co-ban', label: 'Cơ bản', content: <LabBasics /> },
+        { key: 'dung-cu', label: 'Từng dụng cụ', badge: <span className="count-pill">{list.length}</span>, content: toolsTab },
+        { key: 'thao-tac', label: 'Từng thao tác', badge: <span className="count-pill">{TECHNIQUES.length}</span>, content: techTab },
+      ]} />
     </>
   )
 }

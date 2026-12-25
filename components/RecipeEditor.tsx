@@ -22,6 +22,7 @@ import ComparePanel, { LegalChip, ViewIngredient, type Target } from './recipes/
 import CostStep from './recipes/design/CostStep'
 import { checkHazards } from '@/lib/hazards'
 import Hazards from './Hazards'
+import MadeLink from '@/components/made/MadeLink'
 import Icon from './Icon'
 import HazardRules from './HazardRules'
 import { ProcessMap } from './make/Process'
@@ -870,6 +871,7 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
           </p>
           {error && <p className="error small">{error}</p>}
           <button className="btn pill block" type="submit" disabled={pending}>{pending ? 'Đang lưu…' : 'Lưu nháp'}</button>
+          {slug && <MadeLink className="btn secondary pill block mt-s" href={`/recipes/${slug}/dat-lam`}>Đặt làm bản đã lưu</MadeLink>}
         </div>
       </aside>
       <OwnMap slug={slug} draft={slug ? undefined : { title: s.title_vi.trim(), stops: journey.stops.map(({ key, done, now }) => ({ key, done, now })) }} />

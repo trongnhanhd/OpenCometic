@@ -72,7 +72,7 @@ export default async function TransparencyPage() {
   const queueRows = (queues ?? []) as { queue: string; n: number }[]
 
   return (
-    <DocLayout title={TITLE} eyebrow="Minh bạch" icon="monitoring" toc={TOC}>
+    <DocLayout title={TITLE} toc={TOC}>
         <p className="lead">
           OpenCosmetic được xây dựng với sứ mệnh phổ cập kiến thức bào chế mỹ phẩm khoa học, minh bạch và dễ tiếp cận. Để bảo vệ cộng đồng người
           tự pha chế, mọi công thức do cộng đồng gửi lên đều phải qua quy trình kiểm duyệt 2 lớp nghiêm ngặt trước khi xuất hiện trên thư viện công khai.
@@ -102,7 +102,14 @@ export default async function TransparencyPage() {
           <li>Khoảng pH hoạt động tối ưu của các hoạt chất chính trong công thức.</li>
           <li>Tính rõ ràng và an toàn của hướng dẫn thao tác nhiệt độ, vệ sinh.</li>
         </ul>
-        <p className="small muted">Ai được duyệt và các ngoại lệ có ở mục <Link href="/about#kiem-duyet-an-toan">Kiểm duyệt an toàn</Link>.</p>
+        <h3 id="ai-duoc-duyet">Ai được duyệt</h3>
+        <ul>
+          <li>Chỉ điều hành viên và quản trị viên. Người tạo cảnh báo không tự duyệt cảnh báo của mình, tác giả không tự xuất bản công thức của mình.</li>
+          <li>Ngoại lệ: khi trang chỉ có một quản trị viên, người đó tự duyệt được công thức của mình. Cảnh báo của công thức vẫn phải duyệt và hiện cho mọi người.</li>
+          <li>Một công thức chỉ được xuất bản khi mọi cảnh báo mức “Nguy hiểm” liên quan đã được duyệt. Quy tắc này được cơ sở dữ liệu tự chặn.</li>
+          <li>Cảnh báo nguy hiểm đang chờ duyệt vẫn được hiển thị kèm nhãn, để không giấu rủi ro.</li>
+          <li>Mọi lần chuyển trạng thái đều được ghi lại.</li>
+        </ul>
 
         <h2 id="gioi-han-trach-nhiem">2. Tuyên bố Giới hạn Trách nhiệm Khoa học (Disclaimer)</h2>
         <p>Nhằm đảm bảo sự minh bạch tuyệt đối, OpenCosmetic quy định rõ phạm vi của các công thức nguồn mở:</p>

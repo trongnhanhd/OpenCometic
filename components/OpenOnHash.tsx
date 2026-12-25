@@ -2,15 +2,20 @@
 
 import { useEffect } from 'react'
 
-/** Mở sẵn bảng bổ sung khi địa chỉ hoặc liên kết trỏ tới #muc-<số>: từ trang khác sang, hoặc bấm vào thẻ phần I đến IV. */
-export default function OpenOnHash() {
+/**
+ * Mở sẵn phần gập (details) khi địa chỉ hoặc liên kết trỏ tới nó: từ trang khác sang, hoặc bấm mục lục trong trang.
+ * Mã có thể nằm trên chính phần gập hoặc trên khối chứa nó. `prefix`: chỉ xét các mã bắt đầu bằng chữ này.
+ */
+export default function OpenOnHash({ prefix = '' }: { prefix?: string }) {
   useEffect(() => {
     const open = (hash: string) => {
-      if (!/^#muc-\d+$/.test(hash)) return
-      const li = document.getElementById(hash.slice(1))
-      const box = li?.querySelector('details')
-      if (box) box.open = true
-      li?.scrollIntoView({ block: 'start' })
+      const id = decodeURIComponent(hash.slice(1))
+      if (!id || !id.startsWith(prefix)) return
+      const el = document.getElementById(id)
+      const box = el?.matches('details') ? (el as HTMLDetailsElement) : el?.querySelector('details')
+      if (!box) return
+      box.open = true
+      el!.scrollIntoView({ block: 'start' })
     }
     open(window.location.hash)
     // Nghe cả lượt bấm: bấm lại đúng liên kết cũ thì địa chỉ không đổi nên không có hashchange
@@ -21,6 +26,6 @@ export default function OpenOnHash() {
     }
     document.addEventListener('click', onClick)
     return () => document.removeEventListener('click', onClick)
-  }, [])
+  }, [prefix])
   return null
 }

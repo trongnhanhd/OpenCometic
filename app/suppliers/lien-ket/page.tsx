@@ -40,11 +40,8 @@ export default async function PartnerProgramPage({ searchParams }: { searchParam
         <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/suppliers">Nơi mua nguyên liệu</Link><span aria-hidden="true">/</span><span>Cửa hàng liên kết</span></nav>
         <header className="page-head">
           <h1>Cửa hàng liên kết</h1>
-          <p className="lead">
-            Bạn bán nguyên liệu làm mỹ phẩm? Thành viên <Link href="/nang-cap#goi">gói Pro</Link> liên kết được cửa hàng của mình trong danh bạ
-            để tự quản lý thông tin, đăng bảng giá niêm yết kèm link mua và xem có bao nhiêu người bấm sang cửa hàng.
-            Hiện có {partnerCount ?? 0} cửa hàng liên kết.
-          </p>
+          <p className="lead">Thành viên <Link href="/nang-cap#goi">gói Pro</Link> tự quản lý cửa hàng của mình trong danh bạ, đăng bảng giá kèm link mua và xem bao nhiêu người bấm sang.</p>
+          <p className="small muted m-0">Hiện có {partnerCount ?? 0} cửa hàng liên kết.</p>
         </header>
         <Flash />
 

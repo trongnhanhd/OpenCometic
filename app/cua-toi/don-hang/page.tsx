@@ -6,7 +6,7 @@ import Icon from '@/components/Icon'
 import KitOrderCard, { type OrderKit } from '@/components/KitOrderCard'
 import ShopOrderCard from '@/components/orders/ShopOrderCard'
 import { KIT_ORDER_SELECT, type KitOrder } from '@/lib/kit-orders'
-import { KIT_REQUEST_SELECT, type KitRequest } from '@/lib/kits'
+import { KIT_REQUEST_SELECT, KIT_STATUS, fmtBatch, type KitRequest } from '@/lib/kits'
 import { formatVnd } from '@/lib/labels'
 import { loadMarketOpen } from '@/lib/market-open'
 import { BUYER_GROUPS, ORDER_GROUP, SELLER_GROUPS, memberGroup, orderGroupOf, sellerLabel, shopGroup, type OrderGroup } from '@/lib/my-orders'
@@ -15,10 +15,11 @@ import { getViewer } from '@/lib/supabase/server'
 import { FEEDBACK_SELECT, loadTrust, type Feedback } from '@/lib/trust'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Đơn hàng Bộ Kit', robots: { index: false } }
+export const metadata: Metadata = { title: 'Đơn hàng', robots: { index: false } }
 
 type MemberOrder = KitRequest & { kit: OrderKit | null }
 type Row = { at: string; group: OrderGroup } & ({ shop: KitOrder } | { member: MemberOrder & { kit: OrderKit } })
+type MyKit = { id: number; title: string; status: string; price_vnd: number; batch_g: number; recipe: { slug: string; title_vi: string } | null }
 type Stats = { waiting: number; shipping: number; revenue_vnd: number; sold: number }
 
 const PATH = '/cua-toi/don-hang'
@@ -35,13 +36,16 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
   if (!user) redirect(`/login?next=${encodeURIComponent(href(picked))}`)
 
   const base = supabase.from('kit_requests').select(`${KIT_REQUEST_SELECT}, ${KIT}`).order('created_at', { ascending: false }).limit(LIMIT)
-  const [member, shop, provinces, { data: fbData }, { data: statRow }] = await Promise.all([
+  const [member, shop, provinces, { data: fbData }, { data: statRow }, { data: kitData }] = await Promise.all([
     selling ? base.eq('kit.seller_id', user.id) : base.eq('user_id', user.id),
     // Bộ kit OpenCosmetic tự đóng: ở đây chỉ có phía người mua, quản trị viên xử lý ở /admin/don-hang
     selling ? Promise.resolve({ data: [], error: null }) : supabase.from('kit_orders').select(KIT_ORDER_SELECT).eq('user_id', user.id).order('created_at', { ascending: false }).limit(LIMIT),
     loadProvinces(supabase),
     supabase.from('exchange_feedback').select(FEEDBACK_SELECT).eq('kind', 'kit').eq('from_user', user.id),
     supabase.rpc('kit_seller_stats').maybeSingle<Stats>(),
+    selling
+      ? supabase.from('recipe_kits').select('id, title, status, price_vnd, batch_g, recipe:recipes(slug, title_vi)').eq('seller_id', user.id).order('created_at', { ascending: false }).limit(LIMIT)
+      : Promise.resolve({ data: [] }),
   ])
   const rows: Row[] = [
     ...((shop.data ?? []) as unknown as KitOrder[]).map((o) => ({ at: o.created_at, group: shopGroup(o), shop: o })),
@@ -55,14 +59,15 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
   const trust = await loadTrust(supabase, shown.flatMap((r) => ('member' in r ? [otherOf(r.member)] : [])))
   const stats = statRow ?? { waiting: 0, shipping: 0, revenue_vnd: 0, sold: 0 }
   const failed = member.error ?? shop.error
+  const myKits = (kitData ?? []) as unknown as MyKit[]
   // Hết hạn Pro vẫn phải xử lý nốt đơn đã nhận
-  const locked = selling && !isPremium && !isStaff && !failed && rows.length === 0
+  const locked = selling && !isPremium && !isStaff && !failed && rows.length === 0 && myKits.length === 0
 
   return (
     <article>
       <header className="page-head">
-        <h1>Đơn hàng Bộ Kit</h1>
-        <p className="lead">{selling ? 'Đơn khách đặt bộ kit của bạn: nhận đơn, đóng gói, giao hàng.' : 'Theo dõi bộ kit bạn đã đặt, từ thanh toán tới lúc nhận hàng.'}</p>
+        <h1>Đơn hàng</h1>
+        <p className="lead">{selling ? 'Đơn khách đặt bộ kit của bạn: nhận đơn, đóng gói, giao hàng.' : 'Theo dõi bộ kit và sản phẩm đặt làm, từ thanh toán tới lúc nhận hàng.'}</p>
       </header>
       <Flash />
       <nav className="order-tabs" aria-label="Loại đơn">
@@ -102,11 +107,36 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
             ) : (
               <div className="empty-state">
                 <Icon name={selling ? 'storefront' : 'shopping_cart'} />
-                <p>{picked ? 'Không có đơn nào ở mục này.' : selling ? 'Chưa có ai đặt bộ kit của bạn.' : 'Bạn chưa đặt bộ kit nào.'}</p>
-                {!picked && <p className="small">{selling ? <Link href="/kits?cua-toi=1#cua-toi">Xem bộ kit bạn đang bán</Link> : market.kits ? <Link href="/kits">Tìm bộ kit cho công thức bạn muốn làm</Link> : <Link href="/shopping">Tự gom nguyên liệu trong giỏ đi chợ</Link>}</p>}
+                <p>{picked ? 'Không có đơn nào ở mục này.' : selling ? 'Chưa có ai đặt bộ kit của bạn.' : 'Bạn chưa có đơn nào.'}</p>
+                {!picked && <p className="small">{selling ? 'Chia sẻ bộ kit ở mạng xã hội để có đơn đầu tiên.' : market.kits ? <Link href="/kits">Tìm bộ kit cho công thức bạn muốn làm</Link> : <Link href="/shopping">Tự gom nguyên liệu trong giỏ đi chợ</Link>}</p>}
               </div>
             )}
           {rows.length >= LIMIT && <p className="small muted">Đang hiện {LIMIT} đơn gần nhất.</p>}
+          {selling && (
+            <section className="mt-l" aria-labelledby="bo-kit">
+              <div className="section-head"><h2 id="bo-kit">Bộ kit của bạn</h2><span className="count-pill">{myKits.length}</span></div>
+              {myKits.length > 0 && !isPremium && !isStaff && <p className="notice small">Gói Pro của bạn đã hết hạn nên các bộ kit này không hiện với người khác. <Link href="/nang-cap#goi">Gia hạn Pro</Link></p>}
+              {myKits.length === 0
+                ? <p className="muted">Chưa có bộ kit nào. Mở trang công thức bạn muốn làm kit, tới mục Bộ kit và chọn “Đăng bán bộ kit”.</p>
+                : (
+                  <div className="table-wrap data-table">
+                    <table>
+                      <thead><tr><th>Bộ kit</th><th>Công thức</th><th className="num">Giá</th><th>Trạng thái</th></tr></thead>
+                      <tbody>
+                        {myKits.map((k) => (
+                          <tr key={k.id}>
+                            <td><Link className="row-title" href={`/kits/${k.id}`}>{k.title}</Link><div className="row-sub">{fmtBatch(k.batch_g)}</div></td>
+                            <td className="small">{k.recipe && <Link href={`/recipes/${k.recipe.slug}`}>{k.recipe.title_vi}</Link>}</td>
+                            <td className="num">{formatVnd(k.price_vnd)}</td>
+                            <td><span className={`chip nowrap${k.status === 'hidden' ? ' danger' : k.status === 'open' ? ' mint' : ''}`}>{KIT_STATUS[k.status]}</span></td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+            </section>
+          )}
         </>
       )}
     </article>

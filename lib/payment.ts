@@ -17,7 +17,7 @@ export const paymentConfigured = () => Boolean(PAYMENT.bankId && PAYMENT.account
 export const autoConfirm = () => paymentConfigured() && process.env.NEXT_PUBLIC_SEPAY_ENABLED === '1'
 
 /** Mã đơn viết cho dễ đọc: OCKIT482917 thành "OC KIT 482917". Mã kiểu cũ giữ nguyên. */
-export const showCode = (code: string) => code.replace(/^OC(PRO|KIT)(\d{6})$/, 'OC $1 $2')
+export const showCode = (code: string) => code.replace(/^OC(PRO|KIT|LAM)(\d{6})$/, 'OC $1 $2')
 
 /** Nội dung chuyển khoản cho một mã đơn. CSDL nhận mã dù ngân hàng bỏ dấu cách (sepay_apply). */
 export const transferMemo = (code: string) => (PAYMENT.memoPrefix ? `${PAYMENT.memoPrefix} ${showCode(code)}` : showCode(code))

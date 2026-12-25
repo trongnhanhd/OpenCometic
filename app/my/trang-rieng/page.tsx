@@ -77,7 +77,6 @@ export default async function MyPublicPage() {
           </form>
         )}
       </div>
-      <p className="small muted">Công cụ kiếm hoa hồng: <Link href="/my/gioi-thieu">mã giới thiệu gói Pro</Link>, <Link href="/my/tiep-thi">tiếp thị cho cửa hàng</Link>.</p>
     </>
   )
 }

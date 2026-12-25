@@ -5,15 +5,15 @@ import Icon from '@/components/Icon'
 import Flash from '@/components/Flash'
 import UserLink from '@/components/UserLink'
 import TrustBadge from '@/components/TrustBadge'
-import KitOrderCard from '@/components/KitOrderCard'
 import KitForm from '@/components/KitForm'
 import { getViewer } from '@/lib/supabase/server'
 import LoginLink from '@/components/auth/LoginLink'
 import { loadRecipe } from '@/lib/recipes'
 import { fmtTime } from '@/lib/forum'
+import { memberGroup } from '@/lib/my-orders'
 import { loadProvinces } from '@/lib/sharing'
-import { loadTrust, myFeedback } from '@/lib/trust'
-import { KIT_REQUEST_SELECT, KIT_SELECT, KIT_STATUS, PAY_SHORT, fmtBatch, kitIncludes, kitPrice, shipText, type Kit, type KitRequest } from '@/lib/kits'
+import { loadTrust } from '@/lib/trust'
+import { KIT_SELECT, KIT_STATUS, PAY_SHORT, fmtBatch, kitIncludes, kitPrice, shipText, type Kit } from '@/lib/kits'
 import ShareButtons from '@/components/ShareButtons'
 import ShopOffers from '@/components/ShopOffers'
 import { kitOffers, loadOffers } from '@/lib/shops'
@@ -39,16 +39,16 @@ export default async function KitPage({ params, searchParams }: { params: Promis
   const [r, provinces, { data: reqData }, { data: countData }, offers, { data: affiliate }] = await Promise.all([
     loadRecipe(supabase, k.recipe.slug),
     loadProvinces(supabase),
-    user ? supabase.from('kit_requests').select(KIT_REQUEST_SELECT).eq('kit_id', id).order('created_at', { ascending: false }) : Promise.resolve({ data: [] }),
+    user ? supabase.from('kit_requests').select('id, user_id, status').eq('kit_id', id).order('created_at', { ascending: false }) : Promise.resolve({ data: [] }),
     supabase.from('kit_request_counts').select('accepted').eq('kit_id', id).maybeSingle(),
     loadOffers(supabase, k.seller_id),
     // Người đang tiếp thị cho cửa hàng này lấy liên kết riêng của bộ kit
     user && !isSeller ? supabase.rpc('my_kit_link', { p_kit: id }).maybeSingle<{ code: string; commission_pct: number }>() : Promise.resolve({ data: null }),
   ])
   if (!r) notFound()
-  const reqs = (reqData ?? []) as unknown as KitRequest[]
-  const mine = isSeller ? [] : reqs.filter((x) => x.user_id === user?.id)
-  const [trust, given] = await Promise.all([loadTrust(supabase, [k.seller_id, ...reqs.map((x) => x.user_id)]), myFeedback(supabase, user?.id, 'kit', id)])
+  const reqs = ((reqData ?? []) as { id: number; user_id: string; status: string }[]).filter((x) => isSeller || x.user_id === user?.id)
+  const waiting = reqs.filter((x) => memberGroup(x.status) === 'dong-goi').length
+  const trust = await loadTrust(supabase, [k.seller_id])
   const provName = new Map(provinces.map((p) => [p.code, p.name_vi]))
   const excluded = new Set(k.excluded_ids)
   const scale = Number(k.batch_g) / 100
@@ -141,19 +141,15 @@ export default async function KitPage({ params, searchParams }: { params: Promis
                 </form>
               ) : <p className="muted">Bộ kit này đang không nhận đặt.</p>)}
               {!user && !isSeller && <p className="small muted">Cần <LoginLink why="kit" next={`/kits/${k.id}/mua`}>đăng nhập</LoginLink> để đặt mua.</p>}
-              {(isSeller ? reqs : mine).length > 0 && (
-                <>
-                  {!isSeller && <h3 className="h3-size mt-m">Đơn của bạn</h3>}
-                  <ul className="forum-list">
-                    {(isSeller ? reqs : mine).map((x) => (
-                      <KitOrderCard key={x.id} o={x} role={isSeller ? 'seller' : 'buyer'} kit={k} provName={provName} back={`${back}#don-${x.id}`}
-                        trust={trust.get(isSeller ? x.user_id : k.seller_id)} feedback={given.get(isSeller ? x.user_id : k.seller_id) ?? null} />
-                    ))}
-                  </ul>
-                </>
+              {isSeller && (
+                <p className="m-0">
+                  {reqs.length === 0 ? 'Chưa có đơn. Bạn sẽ nhận thông báo khi có.' : waiting > 0 ? <strong>{waiting} đơn chờ xử lý. </strong> : `${reqs.length} đơn, không còn đơn chờ. `}
+                  {reqs.length > 0 && <Link className="btn pill small-btn" href="/cua-toi/don-hang?ban=1"><Icon name="local_shipping" /> Mở đơn bán</Link>}
+                </p>
               )}
-              {isSeller && reqs.length === 0 && <p className="muted">Chưa có đơn. Bạn sẽ nhận thông báo khi có.</p>}
-              {user && <p className="small"><Link href={isSeller ? '/cua-toi/don-hang?ban=1' : '/cua-toi/don-hang'}>Mọi đơn {isSeller ? 'bán' : 'mua'} bộ kit của tôi</Link></p>}
+              {!isSeller && reqs.length > 0 && (
+                <p className="notice small"><Icon name="local_shipping" /> Bạn có {reqs.length} đơn với bộ kit này. <Link href={`/cua-toi/don-hang?don=${reqs[0].id}#don-${reqs[0].id}`}>Xem đơn</Link></p>
+              )}
             </section>
           </>
         )}

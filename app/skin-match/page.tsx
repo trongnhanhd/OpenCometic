@@ -5,7 +5,8 @@ import { profileInsights, traitNeeds } from '@/lib/ingredient-match'
 import { MAIN_GROUPS, RANK_GROUPS, avoidCodes, recommendRecipes } from '@/lib/skin-rank'
 import { loadSkin, skinQuery, type SkinParams } from '@/lib/skin-match-load'
 import { goalsOf } from '@/lib/skin-quiz'
-import { skinConflicts } from '@/lib/skin-research'
+import type { Catalog } from '@/lib/skin-optimize'
+import { buildSkeleton, skinConflicts } from '@/lib/skin-research'
 import { verdictClass } from '@/lib/skin'
 import { categoryIcon } from '@/lib/tile-icons'
 import { CATEGORY, CONCERN, SKIN_TYPE, label } from '@/lib/labels'
@@ -14,6 +15,9 @@ import { LabBar } from '@/components/match/LabAdd'
 import { FeedbackChart, NeedsChart } from '@/components/match/MatchViews'
 import RankCards from '@/components/match/RankCards'
 import SkinQuiz from '@/components/match/SkinQuiz'
+import OpenOnHash from '@/components/OpenOnHash'
+import SkinPlan from '@/components/SkinPlan'
+import SkinTexture from '@/components/skin/SkinTexture'
 import { SIGNAL, signalText } from '@/lib/feedback-insight'
 
 export const dynamic = 'force-dynamic'
@@ -35,7 +39,7 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
   const head = (
     <header className="page-head">
       <h1>Nguyên liệu hợp với làn da của bạn</h1>
-      <p className="lead">Chọn loại da, mục tiêu và chất cần tránh. Trang chấm điểm từng nguyên liệu cho riêng bạn, kèm lý do, rồi gợi ý công thức hợp nhất.</p>
+      <p className="lead">Chọn loại da, mục tiêu và chất cần tránh để xếp hạng nguyên liệu và công thức cho riêng bạn, kèm lý do.</p>
     </header>
   )
   if (!p)
@@ -74,6 +78,9 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
     if (o.sl) q.set('sl', String(o.sl))
     return `/skin-match${q.size ? `?${q}` : ''}#xep-hang`
   }
+  // Khung công thức chỉ dựng được khi biết ít nhất một vấn đề da
+  const planned = p.concerns.some((c) => c !== 'other')
+  const cat: Catalog = new Map(planned ? data.ingredients.map((i) => [i.id, { ...i, name: i.name_vi }]) : [])
   const mapHref = `/skin-match/ban-do${skin.size ? `?${skin}` : ''}`
 
   return (
@@ -151,6 +158,15 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
           )}
         </section>
       )}
+
+      <section id="khung">
+        <OpenOnHash prefix="khung" />
+        <details className="card skin-plan-fold">
+          <summary><h2><Icon name="science" /> Tự pha cho làn da này</h2><span className="small muted">Hoạt chất nên dùng, liều, khung công thức 100 g và kết cấu dự kiến</span></summary>
+          <SkinPlan p={p} profileId={saved?.id} />
+          {planned && <SkinTexture p={p} sk={buildSkeleton(p)} cat={cat} profileId={saved?.id} />}
+        </details>
+      </section>
 
       <section aria-labelledby="cong-cu-pro">
         <h2 id="cong-cu-pro">Công cụ Pro ✦ cho làn da này</h2>

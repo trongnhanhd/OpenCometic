@@ -46,6 +46,8 @@ import Flash from '@/components/Flash'
 import { loadMarketOpen } from '@/lib/market-open'
 import SelfKit, { type SelfKitRow } from '@/components/SelfKit'
 import KitDrawer from '@/components/kit/KitDrawer'
+import MadeBanner from '@/components/made/MadeBanner'
+import { loadMadeQuote } from '@/lib/made-load'
 import { KIT_SELECT, fmtBatch, kitIncludes, kitPrice, shipText, type Kit } from '@/lib/kits'
 import Icon from '@/components/Icon'
 import RecipeTabs from '@/components/recipes/RecipeTabs'
@@ -98,7 +100,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
     if (!preview || preview.status !== 'published') redirect(`/login?next=${encodeURIComponent(`/recipes/${slug}`)}`)
     const buyKit = preview.visibility === 'public' && market.kit_shop && (await supabase.rpc('kit_sellable', { p_recipe_id: preview.id })).data === true
     const match = (await skinMatches(supabase, [preview.id], await loadMySkin())).get(preview.id)
-    return <RecipePreview r={preview} buyKit={buyKit} match={match} />
+    const made = market.made ? (await loadMadeQuote(supabase, { recipeId: preview.id })).quote : null
+    return <RecipePreview r={preview} buyKit={buyKit} made={made} match={match} />
   }
   const r = await loadRecipe(supabase, slug)
   if (!r) notFound()
@@ -255,6 +258,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const openKits = kits.filter((k) => k.status === 'open')
   // OpenCosmetic đóng được bộ kit cho công thức này: mọi nguyên liệu đã có giá
   const shopKit = kitEligible && !locked && market.kit_shop && (await supabase.rpc('kit_sellable', { p_recipe_id: r.id })).data === true
+  // Đặt làm sẵn: mọi công thức đã đăng, kể cả công thức Pro khi chưa có gói, và bản nháp của tôi
+  const made = (market.made || isAdmin) && !archived ? (await loadMadeQuote(supabase, { recipeId: r.id })).quote : null
   // Bộ kit tự gom (mọi công thức đều có): nguyên liệu cần mua cho một mẻ chuẩn và nơi mua rẻ nhất
   const commStats = (commData ?? []) as PriceStat[]
   const cheapest = cheapestByIngredient(commStats)
@@ -367,7 +372,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             {locked && <Link href={`/recipes/${r.slug}/mua`}>Đi chợ cho một mẻ</Link>}
             {canMake && <Link href={`/recipes/${r.slug}/make`}>Làm từng bước</Link>}
             {published && <Link href={user ? `/my/batches?recipe=${encodeURIComponent(r.id)}#them-me` : `/login?next=${encodeURIComponent(`/my/batches?recipe=${r.id}`)}`}>Thêm vào nhật ký mẻ</Link>}
-            {isFavorite && <Link href="/my/favorites">Xem công thức đã lưu</Link>}
+            {isFavorite && <Link href="/my/collections#yeu-thich">Xem công thức đã lưu</Link>}
           </div>
           <div>
             <strong>Cải tiến</strong>
@@ -1229,6 +1234,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           {r.estimated_shelf_life_months != null && <div><dt>Hạn dùng</dt><dd className="mono">{r.estimated_shelf_life_months} tháng</dd></div>}
         </dl>
       </header>
+
+      {made && <MadeBanner quote={made} slug={r.slug} admin={isAdmin} />}
 
       {shopKit && (
         <div className="card buy-banner no-print">

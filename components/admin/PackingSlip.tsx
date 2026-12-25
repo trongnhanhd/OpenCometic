@@ -1,7 +1,61 @@
-import { fmtG, needText, type KitOrder } from '@/lib/kit-orders'
+import type { ReactNode } from 'react'
+import { fmtG, needText, orderSize, type KitOrder } from '@/lib/kit-orders'
+import { madeGrams, type MadeLine } from '@/lib/made'
 
 type Item = Pick<KitOrder['items'][number], 'id' | 'name_vi' | 'needed_gram' | 'pack_gram' | 'packs'> & { ingredient: { inci_name: string | null } | null }
 export type SlipOrder = Pick<KitOrder, 'recipe_title' | 'batch_size_gram' | 'created_at' | 'recipient' | 'phone' | 'address' | 'note' | 'carrier' | 'tracking_code' | 'left_out'> & { items: Item[] }
+
+const box = <span className="sheet-box" role="img" aria-label="Ô đánh dấu" />
+type HeadProps = { order: Omit<SlipOrder, 'items' | 'left_out'>; heading: string; province: string | null; payment: { label: string; text: string } }
+
+function SlipHead({ order: o, heading, province, payment, size }: HeadProps & { size: ReactNode }) {
+  return (
+    <>
+      <header className="sheet-head">
+        <div>
+          <h1 className="m-0">{heading}</h1>
+          <p className="m-0">{o.recipe_title}, {size}</p>
+          <p className="small muted m-0">Đặt lúc {new Date(o.created_at).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'short', timeStyle: 'short' })}</p>
+        </div>
+        <dl className="sheet-fields wide">
+          <dt>Người nhận</dt><dd>{o.recipient ?? 'Đã xoá tài khoản'}{o.phone && `, ${o.phone}`}</dd>
+          <dt>Địa chỉ</dt><dd>{[o.address, province].filter(Boolean).join(', ')}</dd>
+          <dt>{payment.label}</dt><dd>{payment.text}</dd>
+          {(o.carrier || o.tracking_code) && <><dt>Vận chuyển</dt><dd>{[o.carrier, o.tracking_code].filter(Boolean).join(', ')}</dd></>}
+        </dl>
+      </header>
+      {o.note && <p><strong>Khách ghi chú:</strong> {o.note}</p>}
+    </>
+  )
+}
+
+/** Phiếu làm của một đơn đặt làm: lượng cân cho cả đơn, theo công thức chốt lúc khách đặt */
+export function MadeSlip({ order: o, lines, ...head }: Omit<HeadProps, 'order'> & { order: SlipOrder & Pick<KitOrder, 'kind' | 'quantity'>; lines: MadeLine[] }) {
+  const g = (n: number) => `${n.toLocaleString('vi-VN', { maximumFractionDigits: 3 })} g`
+  return (
+    <article className="sheet slip">
+      <SlipHead order={o} {...head} size={<strong>{orderSize(o)}</strong>} />
+      <section className="sheet-block">
+        <h2>Cân cho cả đơn, tổng {fmtG(Number(o.batch_size_gram) * o.quantity)}</h2>
+        <div className="sheet-scroll"><table className="sheet-table slip-table">
+          <thead><tr><th>Nguyên liệu</th><th className="num">Tỷ lệ</th><th className="num">Cân</th><th>Số lô</th><th>Xong</th></tr></thead>
+          <tbody>
+            {[...lines].sort((a, b) => a.position - b.position).map((l) => (
+              <tr key={l.position}>
+                <td><strong>{l.name_vi}</strong>{l.inci_name && <div className="small muted">{l.inci_name}</div>}</td>
+                <td className="num">{Number(l.percentage).toLocaleString('vi-VN', { maximumFractionDigits: 3 })}%</td>
+                <td className="num"><strong>{g(madeGrams(Number(l.percentage), o))}</strong></td>
+                <td className="slip-lot" />
+                <td>{box}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+      </section>
+      <dl className="sheet-fields slip-sign"><dt>Người làm</dt><dd /><dt>Ngày làm</dt><dd /><dt>pH đo được</dt><dd /><dt>Số lô</dt><dd /></dl>
+    </article>
+  )
+}
 
 /** Phiếu cân và đóng gói của một đơn, cho đơn OpenCosmetic và đơn thành viên bán: người đóng cân từng gói theo gram rồi đánh dấu */
 export default function PackingSlip({ order: o, heading, province, payment, sets = 1, extras = [] }: {
@@ -17,23 +71,9 @@ export default function PackingSlip({ order: o, heading, province, payment, sets
   const items = [...o.items].sort((a, b) => a.id - b.id)
   const weigh = items.filter((i) => i.pack_gram != null)
   const tools = items.filter((i) => i.pack_gram == null)
-  const box = <span className="sheet-box" role="img" aria-label="Ô đánh dấu" />
   return (
     <article className="sheet slip">
-      <header className="sheet-head">
-        <div>
-          <h1 className="m-0">{heading}</h1>
-          <p className="m-0">{o.recipe_title}, mẻ {fmtG(o.batch_size_gram)}{sets > 1 && <strong>, {sets} bộ</strong>}</p>
-          <p className="small muted m-0">Đặt lúc {new Date(o.created_at).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'short', timeStyle: 'short' })}</p>
-        </div>
-        <dl className="sheet-fields wide">
-          <dt>Người nhận</dt><dd>{o.recipient ?? 'Đã xoá tài khoản'}{o.phone && `, ${o.phone}`}</dd>
-          <dt>Địa chỉ</dt><dd>{[o.address, province].filter(Boolean).join(', ')}</dd>
-          <dt>{payment.label}</dt><dd>{payment.text}</dd>
-          {(o.carrier || o.tracking_code) && <><dt>Vận chuyển</dt><dd>{[o.carrier, o.tracking_code].filter(Boolean).join(', ')}</dd></>}
-        </dl>
-      </header>
-      {o.note && <p><strong>Khách ghi chú:</strong> {o.note}</p>}
+      <SlipHead order={o} heading={heading} province={province} payment={payment} size={<>mẻ {fmtG(o.batch_size_gram)}{sets > 1 && <strong>, {sets} bộ</strong>}</>} />
       <section className="sheet-block">
         <h2>Nguyên liệu cần cân, chiết ({weigh.length})</h2>
         <div className="sheet-scroll"><table className="sheet-table slip-table">

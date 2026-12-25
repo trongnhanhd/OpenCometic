@@ -1,9 +1,11 @@
 // Kiểm tra mã chuyển khoản, nhóm trạng thái đơn, hoa hồng và phiếu cân. Chạy: node scripts/check-orders.mts
 import assert from 'node:assert/strict'
 import { CARRIERS, SELF_SHIP, commissionOf, memberGroup, orderGroupOf, BUYER_GROUPS, SELLER_GROUPS, shopGroup, weighList } from '../lib/my-orders.ts'
+import { madeGrams, madePrice, madeSizes, nearestSize } from '../lib/made.ts'
 import { isPayCode, payLeft, showCode, transferMemo } from '../lib/payment.ts'
 
 assert.equal(showCode('OCKIT482917'), 'OC KIT 482917')
+assert.equal(showCode('OCLAM482917'), 'OC LAM 482917')
 assert.equal(showCode('OCPRO004821'), 'OC PRO 004821')
 assert.equal(showCode('KTAB12CD34'), 'KTAB12CD34', 'mã kiểu cũ giữ nguyên')
 assert.equal(transferMemo('OCPRO482917'), 'OC PRO 482917')
@@ -34,4 +36,13 @@ assert.equal(g.needed_gram, 5)
 assert.equal(g.pack_gram, 5)
 assert.equal(g.packs, 2, 'mỗi bộ một gói')
 assert.equal(weighList([{ percentage: 0.12, ingredient: ing('mui') }], 100, 1, []).items[0].pack_gram, 0.2, 'làm tròn lên 0,1 g')
+
+// Đặt làm: cùng cách tính với create_made_order() trong CSDL
+const price = { base_vnd: 100000, step_vnd: 40000 }
+assert.deepEqual([50, 100, 200].map((x) => madePrice(price, x)), [100000, 140000, 220000])
+assert.deepEqual(madeSizes(500), [50, 100, 200, 300, 500])
+assert.deepEqual(madeSizes(250), [50, 100, 200, 250], 'cỡ lớn nhất do quản trị viên đặt luôn có mặt')
+assert.deepEqual(madeSizes(50), [50])
+assert.deepEqual([10, 120, 9000].map((x) => nearestSize(x, 500)), [50, 200, 500], 'làm tròn lên, không quá cỡ lớn nhất')
+assert.equal(madeGrams(81.1, { batch_size_gram: 200, quantity: 2 }), 324.4)
 console.log('Đơn hàng Bộ Kit: mọi kiểm tra đều đạt')

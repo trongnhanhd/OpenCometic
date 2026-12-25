@@ -2,12 +2,13 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
-import Icon, { type IconName } from '@/components/Icon'
+import Icon from '@/components/Icon'
 import DateList from '@/components/journey/DateList'
 import PendingRecipes from '@/components/recipes/PendingRecipes'
 import RecipeTabs from '@/components/recipes/RecipeTabs'
 import type { RecipeAudit } from '@/lib/recipe-audit'
 import { loadMarketOpen } from '@/lib/market-open'
+import { section, type SectionTab } from '@/lib/sections'
 import { RECIPE_STATUS, SEVERITY, WARNING_CATEGORY, WARNING_STATUS, label } from '@/lib/labels'
 import { updateMyWarning, updateProfile } from './actions'
 import { loadJourneys } from '@/lib/journey-load'
@@ -134,9 +135,10 @@ export default async function MyRecipes() {
         </div>
       )}
       <LinkCards links={[
-        { href: '/my/favorites', icon: 'favorite', title: 'Yêu thích', hint: 'Công thức đã lưu' },
-        { href: '/my/collections', icon: 'bookmarks', title: 'Bộ sưu tập', hint: 'Công thức gom theo chủ đề' },
-        { href: '/feed', icon: 'dynamic_feed', title: 'Bảng tin', hint: 'Bài và công thức của người bạn theo dõi' },
+        { href: '/my/collections', icon: 'bookmarks', label: 'Đã lưu', hint: 'Công thức yêu thích và bộ sưu tập' },
+        { href: '/my/skin', icon: 'face', label: 'Hồ sơ da', hint: 'Để trang gợi ý công thức và nguyên liệu hợp' },
+        { href: '/feed', icon: 'dynamic_feed', label: 'Đang theo dõi', hint: 'Công thức mới của tác giả bạn theo dõi' },
+        { href: '/community?mine=1', icon: 'forum', label: 'Bài viết của tôi', hint: 'Bài đã đăng ở diễn đàn' },
       ]} />
       <details id="canh-bao" className="my-warnings" open={needsChanges > 0}>
         <summary>Cảnh báo tôi đề xuất ({warnings.length})</summary>
@@ -174,26 +176,15 @@ export default async function MyRecipes() {
       </details>
     </>
   )
-  const skinTab = (
-    <LinkCards links={[
-      { href: '/my/skin', icon: 'face', title: 'Hồ sơ da', hint: 'Loại da và vấn đề da, để trang gợi ý công thức hợp' },
-      { href: '/skin-match', icon: 'biotech', title: 'Nguyên liệu hợp làn da', hint: 'Gợi ý theo hồ sơ và phản hồi của bạn' },
-    ]} />
-  )
   const workshopTab = (
     <LinkCards links={[
-      { href: '/my/pantry', icon: 'inventory_2', title: 'Tủ nguyên liệu', hint: 'Đang có gì, hạn dùng, làm được công thức nào' },
-      { href: '/my/equipment', icon: 'handyman', title: 'Bộ dụng cụ', hint: 'Dụng cụ bạn có' },
-      { href: '/my/batches', icon: 'menu_book', title: 'Nhật ký mẻ', hint: 'pH, mùi, màu theo tuần' },
-      { href: '/shopping', icon: 'shopping_cart', title: 'Giỏ đi chợ', hint: 'Danh sách mua cho nhiều công thức' },
-      { href: '/my/prices', icon: 'payments', title: 'Giá của tôi', hint: 'Tính chi phí mỗi mẻ' },
-      { href: '/my/sources', icon: 'eco', title: 'Nguồn nguyên liệu riêng', hint: 'Tự tìm, tự chiết, tự ngâm' },
-      { href: '/my/watches', icon: 'notifications', title: 'Theo dõi nguyên liệu', hint: 'Báo khi giảm giá hoặc có nguồn gần bạn' },
-      { href: '/my/pif', icon: 'assignment', title: 'Hồ sơ sản phẩm (PIF)', hint: 'Bộ giấy tờ trước khi gia công' },
-      ...(market.group_buys ? [{ href: '/group-buys#cua-toi', icon: 'groups' as const, title: 'Mua chung', hint: 'Đợt bạn tổ chức và tham gia' }] : []),
-      ...(market.orders ? [{ href: '/cua-toi/don-hang', icon: 'local_shipping' as const, title: 'Đơn bộ kit', hint: 'Đã đặt và khách đặt' }] : []),
+      ...section('xuong').tabs,
+      ...section('mua').tabs.filter((t) => t.hint && (!t.needs || market[t.needs])),
+      ...(market.group_buys ? [{ href: '/group-buys#cua-toi', icon: 'groups' as const, label: 'Mua chung', hint: 'Đợt bạn tổ chức và tham gia' }] : []),
+      ...(market.sharing ? [{ href: '/sharing#cua-toi', icon: 'share' as const, label: 'Chia lẻ và tin cần', hint: 'Tin bạn đã đăng' }] : []),
     ]} />
   )
+  const sellTab = <LinkCards links={section('ban-hang').tabs.filter((t) => t.needs !== 'shops' || shopsOpen)} />
   const accountTab = (
     <>
       <div className="card panel mb-l" id="gioi-thieu">
@@ -212,18 +203,8 @@ export default async function MyRecipes() {
         <p className="small muted">Email không bao giờ hiện công khai.</p>
       </div>
       <LinkCards links={[
-        { href: '/my/account', icon: 'manage_accounts', title: 'Tài khoản và bảo mật', hint: 'Email đăng nhập, tải dữ liệu, xoá tài khoản' },
-        { href: '/notifications', icon: 'notifications', title: 'Thông báo', hint: 'Phản hồi, kết quả duyệt, nhắc việc' },
-        { href: '/nang-cap', icon: 'workspace_premium', title: 'Các gói và giá', hint: 'So sánh Miễn phí, Pro, Business' },
-        { href: '/my/trang-rieng', icon: 'storefront', title: 'Trang riêng', hint: 'Địa chỉ @ten để đặt ở mạng xã hội, gói Pro' },
-        { href: '/my/gioi-thieu', icon: 'share', title: 'Giới thiệu bạn bè', hint: 'Mã của bạn, hoa hồng và rút tiền' },
-        ...(shopsOpen ? [
-          { href: '/my/cua-hang', icon: 'storefront' as const, title: 'Cửa hàng của tôi', hint: 'Khuyến mãi và hoa hồng, gói Business' },
-          { href: '/my/tiep-thi', icon: 'sell' as const, title: 'Tiếp thị liên kết', hint: 'Giới thiệu bộ kit, nhận hoa hồng' },
-        ] : []),
-        { href: '/community?mine=1', icon: 'forum', title: 'Bài viết của tôi', hint: 'Bài đã đăng ở diễn đàn' },
-        ...(market.sharing ? [{ href: '/sharing#cua-toi', icon: 'share' as const, title: 'Chia lẻ và tin cần', hint: 'Tin bạn đã đăng' }] : []),
-        { href: '/my/appeals', icon: 'gavel', title: 'Kháng nghị', hint: 'Quyết định kiểm duyệt bạn chưa đồng ý' },
+        ...section('tai-khoan').tabs,
+        { href: '/nang-cap', icon: 'workspace_premium', label: 'Các gói và giá', hint: 'So sánh Miễn phí, Pro, Business' },
       ]} />
     </>
   )
@@ -267,8 +248,8 @@ export default async function MyRecipes() {
       )}
       <RecipeTabs label="Các phần của trang Của tôi" tabs={[
         { key: 'cong-thuc', label: 'Công thức', content: recipesTab },
-        { key: 'da', label: 'Da', content: skinTab },
         { key: 'xuong', label: 'Xưởng', content: workshopTab },
+        { key: 'ban-hang', label: 'Bán hàng', content: sellTab },
         { key: 'tai-khoan', label: 'Tài khoản', content: accountTab },
       ]} />
     </>
@@ -276,11 +257,11 @@ export default async function MyRecipes() {
 }
 
 /** Các lối vào của một thẻ: cả ô bấm được */
-function LinkCards({ links }: { links: { href: string; icon: IconName; title: string; hint: string }[] }) {
+function LinkCards({ links }: { links: SectionTab[] }) {
   return (
     <ul className="my-links">
       {links.map((l) => (
-        <li key={l.href}><Link prefetch={false} href={l.href}><Icon name={l.icon} className="tile-icon" /><span><strong>{l.title}</strong><span className="small muted">{l.hint}</span></span></Link></li>
+        <li key={l.href}><Link prefetch={false} href={l.href}><Icon name={l.icon} className="tile-icon" /><span><strong>{l.label}{l.pro && <span className="mega-pro" title="Gói Pro"> ✦</span>}</strong><span className="small muted">{l.hint}</span></span></Link></li>
       ))}
     </ul>
   )

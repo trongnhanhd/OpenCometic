@@ -78,20 +78,11 @@ export default async function WantedPage({ searchParams }: { searchParams: Promi
   return (
     <div className="layout-side">
       <div>
-        <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/sharing">Chia lẻ nguyên liệu</Link><span aria-hidden="true">/</span><span>Tin cần</span></nav>
         <header className="page-head">
           <h1>Tin cần nguyên liệu</h1>
-          <p className="lead">
-            Chỉ cần 20 g mà cửa hàng bán chai 500 g? Đăng tin cần, thành viên cùng tỉnh có sẵn nguyên liệu đó trong tủ sẽ được báo
-            và chia lẻ hoặc tặng cho bạn. Tủ của họ vẫn riêng tư: bạn chỉ thấy người chủ động trả lời.
-          </p>
+          <p className="lead">Đăng chất bạn cần, thành viên cùng tỉnh đang có trong tủ sẽ được báo; bạn chỉ thấy người chủ động trả lời.</p>
         </header>
         <Flash />
-
-        <div className="tabs-row mb-m">
-          <Link className="btn secondary pill small-btn" href="/sharing">Tin chia lẻ</Link>
-          <span className="btn pill small-btn" aria-current="page">Tin cần</span>
-        </div>
 
         <form method="get" action="/sharing/wanted" className="filter-panel">
           <div className="filter-selects">

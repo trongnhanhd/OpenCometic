@@ -48,13 +48,9 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
 
   return (
     <>
-      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Bảng giá</span></nav>
       <header className="page-head">
       <h1>Bảng giá nguyên liệu của tôi</h1>
-      <p className="lead">
-        Ghi giá bạn mua mỗi nguyên liệu (giá cả gói và khối lượng gói). Trang công thức sẽ ước tính chi phí mẻ theo bảng giá này. Chỉ bạn thấy
-        bảng giá của mình.
-      </p>
+      <p className="lead">Ghi giá và khối lượng gói bạn mua để trang công thức ước tính chi phí mỗi mẻ; chỉ bạn thấy bảng giá này.</p>
       </header>
       <Flash />
 

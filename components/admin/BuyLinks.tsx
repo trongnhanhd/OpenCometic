@@ -1,17 +1,13 @@
 import Link from 'next/link'
-import { redirect } from 'next/navigation'
 import { ConfirmForm } from '@/components/admin/ConfirmDialog'
-import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
 import { IngredientField } from '@/components/IngredientPick'
 import { DISCLOSURE, PLATFORM, type ItemKind, type StoredLink } from '@/lib/buy-links'
 import { readAll } from '@/lib/read-all'
-import { getViewer } from '@/lib/supabase/server'
-import { changeLink, saveLink } from './actions'
+import type { getViewer } from '@/lib/supabase/server'
+import { changeLink, saveLink } from '@/app/admin/kho/links'
 
-export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Link mua' }
-
+type Db = Awaited<ReturnType<typeof getViewer>>['supabase']
 type Item = { id: string; name_vi: string; affiliate_links: StoredLink[] }
 type Click = { item_id: string; platform: string; seller: string; source: string; clicks: number }
 const DAYS = 30
@@ -21,11 +17,8 @@ const LinkKey = ({ kind, id, link, op }: { kind: ItemKind; id: string; link: Sto
   <>{Object.entries({ loai: kind, id, platform: link.platform, seller: link.seller, op }).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}</>
 )
 
-export default async function AdminBuyLinks({ searchParams }: { searchParams: Promise<{ loai?: string }> }) {
-  const { supabase, user, isAdmin } = await getViewer()
-  if (!user) redirect('/login?next=/admin/link-mua')
-  if (!isAdmin) return <p className="error">Trang này chỉ dành cho quản trị viên.</p>
-  const kind: ItemKind = (await searchParams).loai === 'dung-cu' ? 'equipment' : 'ingredient'
+/** Tab Link mua của trang Giá, tồn kho: mọi link tiếp thị đang có, lượt bấm từng link, thêm, tắt và xoá. */
+export default async function BuyLinks({ supabase, kind }: { supabase: Db; kind: ItemKind }) {
   const tools = kind === 'equipment'
   const [{ data: items, error }, { data: clicks }, { data: equipment }] = await Promise.all([
     readAll<Item>((from, to) => supabase.from(tools ? 'equipment' : 'ingredients').select('id, name_vi, affiliate_links').neq('affiliate_links', '[]').order('name_vi').order('id').range(from, to)),
@@ -38,14 +31,9 @@ export default async function AdminBuyLinks({ searchParams }: { searchParams: Pr
 
   return (
     <>
-      <header className="page-head">
-        <h1>Link mua</h1>
-        <p className="lead">Gắn link tiếp thị Shopee, Lazada cho nguyên liệu và dụng cụ. Link hiện thành nút mua ngay sau khi lưu.</p>
-      </header>
-      <Flash />
       <nav className="chips mb-l" aria-label="Loại món">
-        <Link className={`chip${tools ? '' : ' active'}`} aria-current={tools ? undefined : 'page'} href="/admin/link-mua"><Icon name="science" /> Nguyên liệu</Link>
-        <Link className={`chip${tools ? ' active' : ''}`} aria-current={tools ? 'page' : undefined} href="/admin/link-mua?loai=dung-cu"><Icon name="handyman" /> Dụng cụ</Link>
+        <Link className={`chip${tools ? '' : ' active'}`} aria-current={tools ? undefined : 'page'} href="/admin/kho?xem=link"><Icon name="science" /> Nguyên liệu</Link>
+        <Link className={`chip${tools ? ' active' : ''}`} aria-current={tools ? 'page' : undefined} href="/admin/kho?xem=link&loai=dung-cu"><Icon name="handyman" /> Dụng cụ</Link>
       </nav>
 
       <form action={saveLink} className="card panel stack mb-l">
@@ -60,7 +48,7 @@ export default async function AdminBuyLinks({ searchParams }: { searchParams: Pr
           <label className="field"><span>Tên nhà bán</span><input name="seller" required minLength={2} maxLength={80} autoComplete="off" placeholder="Tên shop trên sàn" /></label>
           <label className="field"><span>Link tiếp thị</span><input name="url" type="url" required maxLength={500} autoComplete="off" placeholder="https://s.shopee.vn/…" /></label>
         </div>
-        <p className="small muted m-0">Lấy link trong tài khoản tiếp thị liên kết của bạn trên Shopee hoặc Lazada. Nhập lại cùng nhà bán thì link mới thay link cũ. Trang có nút mua tự ghi câu: “{DISCLOSURE}”</p>
+        <p className="small muted m-0">Link hiện thành nút mua ngay sau khi lưu. Lấy link trong tài khoản tiếp thị liên kết của bạn trên Shopee hoặc Lazada. Nhập lại cùng nhà bán thì link mới thay link cũ. Trang có nút mua tự ghi câu: “{DISCLOSURE}”</p>
         <div><button className="btn pill" type="submit">Lưu link</button></div>
       </form>
 

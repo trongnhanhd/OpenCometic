@@ -4,11 +4,11 @@ import { ConfirmForm } from '@/components/admin/ConfirmDialog'
 import Icon from '@/components/Icon'
 import PayButton from '@/components/pay/PayButton'
 import { fmtTime } from '@/lib/forum'
-import { holdExpired, orderStatus, type KitOrder } from '@/lib/kit-orders'
+import { holdExpired, orderSize, orderStatus, type KitOrder } from '@/lib/kit-orders'
 import { formatVnd } from '@/lib/labels'
 import { shopGroup } from '@/lib/my-orders'
 import { showCode } from '@/lib/payment'
-import OrderFrame, { sizeText } from './OrderFrame'
+import OrderFrame from './OrderFrame'
 import RateKit from './RateKit'
 
 /** Việc người mua làm được với đơn, dùng cho thẻ đơn và trang chi tiết */
@@ -16,7 +16,7 @@ export function ShopOrderActions({ order: o, back }: { order: KitOrder; back: st
   const group = shopGroup(o)
   const key = <><input type="hidden" name="id" value={o.id} /><input type="hidden" name="back" value={back} /></>
   const cancel = o.status === 'PENDING_PAYMENT' && (
-    <ConfirmForm action={cancelKitOrder} ask={{ title: `Huỷ đơn ${showCode(o.payment_code)}?`, text: group === 'cho-tra' ? 'Nếu bạn đã chuyển khoản, đừng huỷ. Hãy gửi ảnh biên lai trong hộp thanh toán.' : 'Hàng sẽ được trả về kho.', yes: 'Huỷ đơn', danger: true }}>
+    <ConfirmForm action={cancelKitOrder} ask={{ title: `Huỷ đơn ${showCode(o.payment_code)}?`, text: group === 'cho-tra' ? 'Nếu bạn đã chuyển khoản, đừng huỷ. Hãy gửi ảnh biên lai trong hộp thanh toán.' : o.kind === 'made' ? 'Chúng tôi sẽ không làm sản phẩm này nữa.' : 'Hàng sẽ được trả về kho.', yes: 'Huỷ đơn', danger: true }}>
       {key}<button className="btn secondary pill small-btn danger-btn" type="submit">Huỷ đơn</button>
     </ConfirmForm>
   )
@@ -26,14 +26,14 @@ export function ShopOrderActions({ order: o, back }: { order: KitOrder; back: st
       <div className="row-actions">
         {group === 'cho-tra' && (
           <PayButton small code={o.payment_code} amount={o.total_vnd} holdUntil={holdExpired(o) ? null : o.hold_until} title={`Thanh toán đơn ${showCode(o.payment_code)}`}
-            success={{ title: 'Đã nhận tiền, cảm ơn bạn!', text: 'Chúng tôi sẽ đóng gói và báo khi gửi hàng.', href: `/cua-toi/don-hang/${o.id}`, action: 'Xem chi tiết đơn Bộ Kit' }} />
+            success={{ title: 'Đã nhận tiền, cảm ơn bạn!', text: `Chúng tôi sẽ ${o.kind === 'made' ? 'làm sản phẩm' : 'đóng gói'} và báo khi gửi hàng.`, href: `/cua-toi/don-hang/${o.id}`, action: 'Xem chi tiết đơn' }} />
         )}
         {group === 'dang-giao' && (
           <ConfirmForm action={receiveKitOrder} ask={{ title: 'Bạn đã nhận được hàng?', text: 'Đơn sẽ chuyển sang Hoàn thành. Chưa nhận được hoặc thiếu món thì đừng bấm, hãy báo ban quản trị kèm mã đơn.', yes: 'Đã nhận được hàng' }}>
             {key}<button className="btn pill small-btn" type="submit"><Icon name="check_circle" /> Đã nhận được hàng</button>
           </ConfirmForm>
         )}
-        {group === 'xong' && o.recipe && <Link className="btn pill small-btn" href={`/recipes/${o.recipe.slug}/make?batch=${Number(o.batch_size_gram)}`}><Icon name="science" /> Vào chế độ pha chế từng bước</Link>}
+        {group === 'xong' && o.kind === 'kit' && o.recipe && <Link className="btn pill small-btn" href={`/recipes/${o.recipe.slug}/make?batch=${Number(o.batch_size_gram)}`}><Icon name="science" /> Vào chế độ pha chế từng bước</Link>}
         {cancel}
       </div>
       {group === 'xong' && <RateKit id={o.id} rating={o.rating} review={o.review} back={back} />}
@@ -41,11 +41,11 @@ export function ShopOrderActions({ order: o, back }: { order: KitOrder; back: st
   )
 }
 
-/** Đơn bộ kit do OpenCosmetic đóng, trong danh sách của người mua */
+/** Đơn bộ kit hoặc đặt làm của OpenCosmetic, trong danh sách của người mua */
 export default function ShopOrderCard({ order: o, back }: { order: KitOrder; back: string }) {
   return (
     <OrderFrame id={`don-${o.id}`} code={showCode(o.payment_code)} sub={<>{fmtTime(o.created_at)} · <Link href={`/cua-toi/don-hang/${o.id}`}>Chi tiết đơn</Link></>}
-      title={o.recipe ? <Link href={`/recipes/${o.recipe.slug}`}>{o.recipe_title}</Link> : o.recipe_title} size={sizeText(o.batch_size_gram)} total={formatVnd(o.total_vnd)}
+      title={o.recipe ? <Link href={`/recipes/${o.recipe.slug}`}>{o.recipe_title}</Link> : o.recipe_title} size={o.kind === 'made' ? `Đặt làm ${orderSize(o)}` : orderSize(o)} total={formatVnd(o.total_vnd)}
       totalNote={o.payment_method === 'COD' && shopGroup(o) !== 'xong' ? 'trả khi nhận' : undefined} group={shopGroup(o)} status={orderStatus(o)} carrier={o.carrier} tracking={o.tracking_code}>
       <ShopOrderActions order={o} back={`${back}#don-${o.id}`} />
     </OrderFrame>

@@ -42,16 +42,12 @@ export default async function MyEquipmentPage() {
 
   return (
     <>
-      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Bộ dụng cụ</span></nav>
       <header className="page-head">
         <div className="head-row">
           <h1 className="m-0">Bộ dụng cụ của tôi</h1>
           <a className="btn pill" href="#them-dung-cu"><Icon name="add_circle" /> Thêm dụng cụ</a>
         </div>
-        <p className="lead">
-          Đánh dấu dụng cụ bạn đang có. Trang công thức sẽ báo còn thiếu gì, chế độ làm từng bước đánh dấu sẵn dụng cụ có sẵn, và bên dưới
-          là các công thức bạn làm được ngay. Danh sách này chỉ bạn thấy.
-        </p>
+        <p className="lead">Đánh dấu dụng cụ đang có để biết công thức nào làm được ngay; chỉ bạn thấy danh sách này.</p>
       </header>
 
       <Flash />
