@@ -155,7 +155,7 @@ S['nu-sen'] = line('M50 140C47 110 53 88 50 62', G.vua, 3.2) + at(50, 66, 0, 1, 
 // Bông sen một màu, chìm sau đầu trang và chân trang
 S['sen-nen'] = `<g fill="currentColor">${[[-84, 58, 13, 0.35], [84, 58, 13, 0.35], [-63, 70, 16, 0.45], [63, 70, 16, 0.45], [-42, 80, 18, 0.55], [42, 80, 18, 0.55], [-21, 88, 19, 0.65], [21, 88, 19, 0.65], [0, 94, 20, 0.8]].map(([r, l, w, o]) => at(50, 128, r, 1, `<path d="${petalPath(l, w, 0.3)}" opacity="${o}"/>`)).join('')}</g>`
 // Không có cây nào: bọt nước
-S['bot-nuoc'] = [[30, 92, 13], [66, 74, 18], [42, 46, 11], [74, 32, 8], [54, 108, 8], [24, 58, 6], [54, 22, 5], [82, 104, 6]].map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${['#BFE0F4', '#D6ECF9', '#A9D3EE'][i % 3]}" opacity=".85"/><path d="M${n(x - r * 0.62)} ${n(y - r * 0.1)}A${n(r * 0.64)} ${n(r * 0.64)} 0 0 1 ${n(x - r * 0.05)} ${n(y - r * 0.64)}" fill="none" stroke="#fff" stroke-width="${n(Math.max(1.2, r * 0.13))}" stroke-linecap="round"/>`).join('')
+S['bot-nuoc'] = [[30, 92, 13], [66, 74, 18], [42, 46, 11], [74, 32, 8], [54, 108, 8], [24, 58, 6], [54, 22, 5], [82, 104, 6]].map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${['#9CCDEE', '#BBDFF5', '#7FBCE8'][i % 3]}" opacity=".85"/><path d="M${n(x - r * 0.62)} ${n(y - r * 0.1)}A${n(r * 0.64)} ${n(r * 0.64)} 0 0 1 ${n(x - r * 0.05)} ${n(y - r * 0.64)}" fill="none" stroke="#fff" stroke-width="${n(Math.max(1.2, r * 0.13))}" stroke-linecap="round"/>`).join('')
 
 const out = `<svg xmlns="http://www.w3.org/2000/svg">${Object.entries(S).map(([id, body]) => `<symbol id="${id}" viewBox="0 0 100 140" overflow="visible">${body}</symbol>`).join('\n')}</svg>\n`
 writeFileSync(fileURLToPath(new URL('../public/hoa.svg', import.meta.url)), out)

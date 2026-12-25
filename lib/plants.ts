@@ -4,7 +4,7 @@
  */
 
 /** Sửa hình thì tăng số phiên bản để trình duyệt tải lại tệp */
-export const PLANT_SPRITE = '/hoa.svg?v=2'
+export const PLANT_SPRITE = '/hoa.svg?v=3'
 
 /** Tên hình và các chi thực vật (chữ đầu của tên INCI) dùng hình đó. Chi đứng trước là cây đặc trưng hơn, được chọn trước. */
 const PLANTS: { id: string; inci: RegExp }[] = [
