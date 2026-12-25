@@ -62,7 +62,7 @@ async function draw(canvas: HTMLCanvasElement, d: CardData, title: string) {
     })
   }
   const bar = (x: number, y: number, w: number, h: number, v: number, color: string) => {
-    for (const [width, fill] of [[w, '#F5D6E2'], [Math.max(h, (w * v) / 100), color]] as const) {
+    for (const [width, fill] of [[w, '#F3C3D5'], [Math.max(h, (w * v) / 100), color]] as const) {
       g.fillStyle = fill
       g.beginPath()
       g.roundRect(x, y, width, h, h / 2)
