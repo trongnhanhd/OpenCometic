@@ -3,24 +3,28 @@ import Link from 'next/link'
 import Icon from '@/components/Icon'
 import type { KitOrder } from '@/lib/kit-orders'
 import KitOrderCard from './KitOrderCard'
+import ReceiptOrders from './ReceiptOrders'
+import type { Receipt } from '@/lib/receipts'
 import PlanOrders, { type PlanOrder } from './PlanOrders'
 
 export type OrderFilter = { key: string; label: string; count: number | null }
 export type OrderList =
   | { kind: 'kit'; orders: KitOrder[]; provinces: Map<string, string> }
   | { kind: 'plan'; orders: PlanOrder[]; planName: Map<string, string> }
+  | { kind: 'receipt'; orders: Receipt[]; photos: Map<string, string> }
 
 /** Đơn bộ kit và đơn mua gói, lọc theo trạng thái */
-export default function OrdersManager({ list, filters, active, q, failed }: { list: OrderList; filters: OrderFilter[]; active: string; q: string; failed: boolean }) {
-  const kit = list.kind === 'kit'
+export default function OrdersManager({ list, filters, active, q, failed, receipts }: { list: OrderList; filters: OrderFilter[]; active: string; q: string; failed: boolean; /** Số biên lai chờ duyệt */ receipts: number }) {
   const query = (loai: string, tt?: string, find = '') => new URLSearchParams(Object.entries({ loai, tt: tt ?? '', q: find }).filter(([, v]) => v)).toString()
-  const loai = kit ? 'kit' : 'goi'
+  const loai = list.kind === 'kit' ? 'kit' : list.kind === 'plan' ? 'goi' : 'bien-lai'
+  const tab = (key: string) => ({ className: `chip big${loai === key ? ' active' : ''}`, 'aria-current': loai === key ? ('page' as const) : undefined })
   const back = query(loai, active, q)
   return (
     <>
       <nav className="chips mb-m" aria-label="Loại đơn">
-        <Link className={`chip big${kit ? ' active' : ''}`} aria-current={kit ? 'page' : undefined} href="/admin/don-hang"><Icon name="inventory_2" /> Bộ kit</Link>
-        <Link className={`chip big${kit ? '' : ' active'}`} aria-current={kit ? undefined : 'page'} href="/admin/don-hang?loai=goi"><Icon name="workspace_premium" /> Gói Pro, Business</Link>
+        <Link {...tab('kit')} href="/admin/don-hang"><Icon name="inventory_2" /> Bộ kit</Link>
+        <Link {...tab('goi')} href="/admin/don-hang?loai=goi"><Icon name="workspace_premium" /> Gói Pro, Business</Link>
+        <Link {...tab('bien-lai')} href="/admin/don-hang?loai=bien-lai"><Icon name="image" /> Biên lai{receipts > 0 && ` (${receipts})`}</Link>
       </nav>
       <div className="order-bar">
         <nav className="chips" aria-label="Lọc theo trạng thái">
@@ -38,6 +42,7 @@ export default function OrdersManager({ list, filters, active, q, failed }: { li
       </div>
       {failed ? <p className="error">Chưa đọc được đơn. Tải lại trang để thử lại.</p>
         : list.orders.length === 0 ? <p className="muted">Không có đơn nào ở mục này.</p>
+        : list.kind === 'receipt' ? <ReceiptOrders orders={list.orders} photos={list.photos} back={back} />
         : list.kind === 'plan' ? <PlanOrders orders={list.orders} planName={list.planName} back={back} />
         : (
           <>

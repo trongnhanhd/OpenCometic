@@ -5,8 +5,8 @@ import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
 import RequestProfile, { type CustomRequest } from '@/components/RequestProfile'
 import { REQUEST_STATUS, REQUEST_TYPE, SHIPS, formatVnd, label } from '@/lib/labels'
-import { PAYMENT, autoConfirm, paymentConfigured, transferMemo, vietQrUrl } from '@/lib/payment'
-import PaymentWatcher from '@/components/PaymentWatcher'
+import { autoConfirm } from '@/lib/payment'
+import PayButton from '@/components/pay/PayButton'
 import { cancelRequest, updateShipping } from '../actions'
 
 export const dynamic = 'force-dynamic'
@@ -55,36 +55,20 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
 
       <div className="layout-side">
         <div className="req-main">
-          {autoConfirm() && (
-            <PaymentWatcher
-              table="custom_requests"
-              orders={[{ id: q.id, state: q.status === 'quoted' ? 'pending' : q.status === 'paid' ? 'paid' : 'other' }]}
-              done="Đã nhận tiền cho yêu cầu này."
-            />
-          )}
           {q.status === 'submitted' && <div className="status-card"><Icon name="history" /><div><strong>Đang chờ báo giá</strong><p className="small muted">Ban quản trị đang xem hồ sơ da của bạn và sẽ báo giá sớm.</p></div></div>}
 
           {q.status === 'quoted' && q.price_vnd != null && (
             <div className="card pay-card">
-              {paymentConfigured() && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img className="pay-qr" src={vietQrUrl(q.price_vnd, q.payment_code)} alt={`Mã QR chuyển khoản ${formatVnd(q.price_vnd)}`} width={220} height={220} />
-              )}
               <div className="pay-main">
                 <span className="chip ai">Chờ thanh toán</span>
                 <h2 className="pay-title">Thanh toán {formatVnd(q.price_vnd)}</h2>
                 {q.staff_note && <p className="staff-note">{q.staff_note}</p>}
-                {paymentConfigured() ? (
-                  <dl className="kv pay-kv">
-                    <dt>Số tài khoản</dt><dd><strong>{PAYMENT.accountNo}</strong>{PAYMENT.accountName && <> ({PAYMENT.accountName})</>}</dd>
-                    <dt>Số tiền</dt><dd><strong>{formatVnd(q.price_vnd)}</strong></dd>
-                    <dt>Nội dung</dt><dd><code>{transferMemo(q.payment_code)}</code></dd>
-                  </dl>
-                ) : (
-                  <p className="small">Ban quản trị sẽ gửi thông tin chuyển khoản. Khi chuyển, ghi nội dung <code>{q.payment_code}</code>.</p>
+                {q.member_id === user.id && (
+                  <div><PayButton code={q.payment_code} amount={q.price_vnd} title={`Thanh toán ${formatVnd(q.price_vnd)}`}
+                    success={{ title: 'Đã nhận tiền, cảm ơn bạn!', text: 'Người thiết kế sẽ bắt đầu soạn công thức cho bạn.', href: `/exclusive/${q.id}`, action: 'Xem tiến trình yêu cầu' }} /></div>
                 )}
                 {autoConfirm() ? (
-                  <p className="small muted">Thanh toán được xác nhận tự động trong khoảng một phút sau khi tiền về; trang này tự cập nhật.</p>
+                  <p className="small muted">Thanh toán được xác nhận tự động trong khoảng một phút sau khi tiền về.</p>
                 ) : (
                   <p className="small muted">Sau khi nhận được tiền, ban quản trị xác nhận và bắt đầu thiết kế. Việc này có thể mất đến một ngày làm việc.</p>
                 )}

@@ -77,7 +77,7 @@ export default async function AdminPremium() {
                 <td>{t.gateway ?? '–'}</td>
                 <td className="num">{formatVnd(t.amount_vnd)}</td>
                 <td>{t.content}</td>
-                <td>{t.custom_request_id ? <a href={`/exclusive/${t.custom_request_id}`}>{t.payment_code}</a> : t.kit_order_id ? <a href={`/my/orders/${t.kit_order_id}`}>{t.payment_code}</a> : t.payment_code ?? '–'}</td>
+                <td>{t.custom_request_id ? <a href={`/exclusive/${t.custom_request_id}`}>{t.payment_code}</a> : t.kit_order_id ? <a href={`/cua-toi/don-hang/${t.kit_order_id}`}>{t.payment_code}</a> : t.payment_code ?? '–'}</td>
                 <td><span className={`chip${t.result === 'applied' ? ' mint' : t.result === 'review' ? ' danger' : ''}`}>{TX_RESULT[t.result] ?? t.result}</span>{t.note && <div className="muted">{t.note}</div>}</td>
               </tr>
             ))}

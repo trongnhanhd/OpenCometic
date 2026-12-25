@@ -81,7 +81,7 @@ select tests.throws(format($$select public.create_kit_order('rcp_kit_cam', 100, 
 select tests.eq((select stock_gram from pg_temp.hang() where id = 'ing_kit_bo'), 1000.00, 'đặt lỗi thì kho không đổi');
 
 select id as d1, payment_code as ma from public.create_kit_order('rcp_kit_mo', 100, ' Lan ', '+84 912.345.678', :'tinh', '12 Lê Lợi', 'VIETQR', true, null, 101005) \gset
-select tests.ok(:'ma' ~ '^KT[0-9A-F]{8}$', 'mã chuyển khoản');
+select tests.ok(:'ma' ~ '^OCKIT[0-9]{6}$', 'mã chuyển khoản');
 select tests.eq((select concat_ws('|', status, recipient, phone, goods_total_vnd, total_vnd, hold_until > now() + interval '23 hours') from public.kit_orders where id = :'d1'), 'PENDING_PAYMENT|Lan|0912345678|71005|101005|t', 'đơn mới');
 select tests.eq((select count(*) || '/' || sum(line_total_vnd) from public.kit_order_items where order_id = :'d1'), '5/71005', 'các món cộng lại bằng tiền hàng');
 select tests.eq((select string_agg(trim_scale(stock_gram)::text, ' ' order by id) from pg_temp.hang() where id in ('ing_kit_axit', 'ing_kit_bo', 'ing_kit_e')), '90 900 7', 'trừ kho nguyên liệu');

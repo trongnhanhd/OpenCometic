@@ -244,7 +244,7 @@ export default function RecipeKitBuilder({ source, grams: first = KIT_DEFAULT_G,
           {failed && !loading && (
             <p className="error m-0" role="alert">
               {gone.length > 0 ? `Vừa hết hàng: ${gone.join(', ')}. Tổng tiền mới là ${formatVnd(sums.total)}.` : repriced ? `Giá vừa thay đổi. Tổng tiền mới là ${formatVnd(sums.total)}.` : `${failed.text}.`}
-              {failed.lost && <> Hãy xem <Link href="/my/orders">Đơn bộ kit</Link> trước khi đặt lại.</>}
+              {failed.lost && <> Hãy xem <Link href="/cua-toi/don-hang">Đơn bộ kit</Link> trước khi đặt lại.</>}
             </p>
           )}
           <button type="submit" className="btn pill" disabled={sending || loading || !info?.ok || !picked.length}>

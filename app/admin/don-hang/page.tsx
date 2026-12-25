@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation'
 import OrdersManager, { type OrderFilter } from '@/components/admin/OrdersManager'
 import type { PlanOrder } from '@/components/admin/PlanOrders'
 import Flash from '@/components/Flash'
+import { RECEIPT_SELECT, signReceipts, type Receipt } from '@/lib/receipts'
 import { KIT_ORDER_SELECT, TO_SHIP, type KitOrder } from '@/lib/kit-orders'
 import { loadProvinces } from '@/lib/sharing'
 import { getViewer } from '@/lib/supabase/server'
@@ -15,7 +16,7 @@ const TO_PACK = 'can-dong'
 const KIT_FILTERS = [
   { key: TO_PACK, label: 'Cần đóng gói' },
   { key: 'PENDING_PAYMENT', label: 'Chờ thanh toán' },
-  { key: 'PAID', label: 'Đã thanh toán' },
+  { key: 'PAID', label: 'Đã trả tiền, chờ đóng gói' },
   { key: 'SHIPPING', label: 'Đang giao' },
   { key: 'COMPLETED', label: 'Hoàn tất' },
   { key: 'CANCELLED', label: 'Đã huỷ' },
@@ -24,6 +25,12 @@ const PLAN_FILTERS = [
   { key: 'PENDING_PAYMENT', label: 'Chờ thanh toán', status: 'pending' },
   { key: 'PAID', label: 'Đã thanh toán', status: 'paid' },
   { key: 'CANCELLED', label: 'Đã huỷ', status: 'cancelled' },
+]
+const RECEIPT_FILTERS = [
+  { key: 'pending', label: 'Chờ duyệt' },
+  { key: 'approved', label: 'Đã duyệt' },
+  { key: 'rejected', label: 'Đã từ chối' },
+  { key: 'closed', label: 'Đơn đã xong hoặc huỷ' },
 ]
 const LIMIT = 50
 /** Mã đơn chỉ có chữ và số; bỏ phần còn lại để không lọt ký tự đại diện của LIKE */
@@ -62,18 +69,35 @@ async function plans(db: Db, tt: string | undefined, q: string) {
   return { active: active.key, filters, failed: !!list.error, list: { kind: 'plan' as const, orders: (list.data ?? []) as unknown as PlanOrder[], planName: new Map((names ?? []).map((p) => [p.id as string, p.name_vi as string])) } }
 }
 
+async function receipts(db: Db, tt: string | undefined, q: string) {
+  const active = RECEIPT_FILTERS.find((f) => f.key === tt)?.key ?? 'pending'
+  const pick = (status: string, columns: string, head: boolean) => {
+    const rows = db.from('payment_receipts').select(columns, head ? { count: 'exact', head } : undefined).eq('status', status)
+    return q ? rows.ilike('payment_code', `%${q}%`) : rows
+  }
+  const [list, ...counts] = await Promise.all([
+    pick(active, RECEIPT_SELECT, false).order('created_at', { ascending: active === 'pending' }).limit(LIMIT),
+    ...RECEIPT_FILTERS.map((f) => pick(f.key, 'id', true)),
+  ])
+  const rows = (list.data ?? []) as unknown as Receipt[]
+  return { active, filters: RECEIPT_FILTERS.map((f, i) => ({ ...f, count: counts[i].count })), failed: !!list.error, list: { kind: 'receipt' as const, orders: rows, photos: await signReceipts(db, rows.map((r) => r.photo)) } }
+}
+
 export default async function AdminOrders({ searchParams }: { searchParams: Promise<{ loai?: string; tt?: string; q?: string }> }) {
   const sp = await searchParams
   const { supabase, user, isAdmin } = await getViewer()
   if (!user) redirect('/login?next=/admin/don-hang')
   if (!isAdmin) return <p className="error">Trang này chỉ dành cho quản trị viên.</p>
   const q = code(sp.q)
-  const view = await (sp.loai === 'goi' ? plans : kits)(supabase, sp.tt, q)
+  const [view, { count: waiting }] = await Promise.all([
+    (sp.loai === 'goi' ? plans : sp.loai === 'bien-lai' ? receipts : kits)(supabase, sp.tt, q),
+    supabase.from('payment_receipts').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+  ])
   return (
     <>
       <header className="page-head"><h1>Đơn hàng</h1></header>
       <Flash />
-      <OrdersManager {...view} q={q} />
+      <OrdersManager {...view} q={q} receipts={waiting ?? 0} />
     </>
   )
 }

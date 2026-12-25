@@ -29,7 +29,7 @@ export const KIT_SELECT =
 
 export const KIT_STATUS: Record<string, string> = { open: 'Đang bán', sold_out: 'Tạm hết hàng', paused: 'Tạm dừng', hidden: 'Bị ẩn' }
 export const KIT_REQUEST_STATUS: Record<string, string> = {
-  pending: 'Chờ xác nhận', accepted: 'Đã xác nhận', shipped: 'Đang giao', received: 'Đã nhận hàng', declined: 'Người bán từ chối', withdrawn: 'Đã huỷ', returned: 'Hoàn hàng',
+  pending: 'Chờ xác nhận', accepted: 'Đang đóng gói', shipped: 'Đang giao', received: 'Hoàn thành', declined: 'Người bán từ chối', withdrawn: 'Đã huỷ', returned: 'Hoàn hàng',
 }
 /** Các bước của một đơn, để vẽ thanh tiến trình */
 export const ORDER_STEPS = ['pending', 'accepted', 'shipped', 'received'] as const
@@ -54,7 +54,9 @@ export type KitRequest = {
   payment: string | null
   unit_price_vnd: number | null
   ship_fee_vnd: number | null
+  carrier: string | null
   tracking_code: string | null
+  packed_at: string | null
   shipped_at: string | null
   received_at: string | null
   created_at: string
@@ -62,11 +64,14 @@ export type KitRequest = {
   discount_label: string | null
   affiliate_id: number | null
   commission_pct: number
+  /** Chỉ cửa hàng đọc được người giới thiệu và khoản hoa hồng */
+  affiliate?: { member: { display_name: string } | null } | null
+  commission?: { amount_vnd: number; status: string } | null
   buyer?: { display_name: string } | null
   dispute?: Dispute | null
 }
 export const KIT_REQUEST_SELECT =
-  `id, kit_id, user_id, quantity, message, contact, status, seller_reply, recipient, phone, province, address, payment, unit_price_vnd, ship_fee_vnd, tracking_code, shipped_at, received_at, created_at, discount_vnd, discount_label, affiliate_id, commission_pct, buyer:profiles!kit_requests_user_id_fkey(display_name), dispute:kit_disputes(${DISPUTE_SELECT})`
+  `id, kit_id, user_id, quantity, message, contact, status, seller_reply, recipient, phone, province, address, payment, unit_price_vnd, ship_fee_vnd, carrier, tracking_code, packed_at, shipped_at, received_at, created_at, discount_vnd, discount_label, affiliate_id, commission_pct, affiliate:shop_affiliates(member:profiles!shop_affiliates_member_id_fkey(display_name)), commission:shop_commissions(amount_vnd, status), buyer:profiles!kit_requests_user_id_fkey(display_name), dispute:kit_disputes(${DISPUTE_SELECT})`
 
 /** Tổng tiền một đơn: giá chốt × số bộ − giảm giá + phí gửi (null khi phí gửi thoả thuận sau) */
 export function orderTotal(o: { quantity: number; unit_price_vnd: number | null; ship_fee_vnd: number | null; discount_vnd?: number }, fallbackPrice = 0) {

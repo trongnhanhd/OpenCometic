@@ -143,8 +143,8 @@ export async function placeOrder(form: FormData) {
     .select('id')
     .single()
   if (error) await done(back, 'err', error.code === '23505' ? 'Bạn đang có một đơn chờ xác nhận cho bộ kit này.' : error.message)
-  revalidatePath('/my/orders')
-  await done(`/my/orders?don=${data!.id}`, 'ok', 'Đã đặt hàng. Người bán sẽ xác nhận đơn; bạn nhận thông báo ở mỗi bước.')
+  revalidatePath('/cua-toi/don-hang')
+  await done(`/cua-toi/don-hang?don=${data!.id}`, 'ok', 'Đã đặt hàng. Người bán sẽ xác nhận đơn; bạn nhận thông báo ở mỗi bước.')
 }
 
 export type KitQuoteResult = { discount: number; label: string | null; error: string | null }
@@ -167,30 +167,44 @@ async function changeOrder(supabase: Awaited<ReturnType<typeof createClient>>, i
 /** Người mua: huỷ đơn còn chờ, hoặc báo đã nhận hàng */
 export async function buyerUpdateOrder(form: FormData) {
   const id = Number(str(form, 'id'))
-  const back = backTo(form, '/my/orders')
+  const back = backTo(form, '/cua-toi/don-hang')
   const { supabase } = await signedIn(back)
   const status = str(form, 'status')
   if (!['withdrawn', 'received'].includes(status)) await done(back, 'err', 'Thao tác không hợp lệ.')
   const error = await changeOrder(supabase, id, { status })
-  revalidatePath('/my/orders')
+  revalidatePath('/cua-toi/don-hang')
   await done(back, error ? 'err' : 'ok', error ? error.message : status === 'received' ? 'Đã ghi nhận bạn đã nhận hàng. Hãy đánh giá người bán nhé.' : 'Đã huỷ đơn.')
 }
 
-/** Người bán: xác nhận, từ chối, báo đã gửi (kèm mã vận đơn), trả lời */
+/** Người bán: nhận hoặc từ chối đơn, ghi giao xong hay hoàn hàng, trả lời */
 export async function sellerUpdateOrder(form: FormData) {
   const id = Number(str(form, 'id'))
-  const back = backTo(form, '/my/orders?ban=1')
+  const back = backTo(form, '/cua-toi/don-hang?ban=1')
   const { supabase } = await signedIn(back)
   const status = str(form, 'status')
-  if (!['accepted', 'declined', 'shipped', 'received', 'returned'].includes(status)) await done(back, 'err', 'Thao tác không hợp lệ.')
+  if (!['accepted', 'declined', 'received', 'returned'].includes(status)) await done(back, 'err', 'Thao tác không hợp lệ.')
   const patch: Record<string, string | null> = { status }
   if (form.has('seller_reply')) patch.seller_reply = str(form, 'seller_reply').slice(0, 500) || null
-  if (status === 'shipped') patch.tracking_code = str(form, 'tracking_code').slice(0, 80) || null
   const error = await changeOrder(supabase, id, patch)
-  revalidatePath('/my/orders')
+  revalidatePath('/cua-toi/don-hang')
   await done(back, error ? 'err' : 'ok', error ? error.message
-    : status === 'accepted' ? 'Đã xác nhận đơn và báo người mua.' : status === 'shipped' ? 'Đã báo người mua là hàng đã gửi.'
+    : status === 'accepted' ? 'Đã nhận đơn và báo người mua.'
       : status === 'received' ? 'Đã đánh dấu giao xong.' : status === 'returned' ? 'Đã ghi hoàn hàng.' : 'Đã từ chối đơn.')
+}
+
+async function sellerStep(form: FormData, fn: string, args: Record<string, string | null>, ok: string) {
+  const back = backTo(form, '/cua-toi/don-hang?ban=1')
+  const { supabase } = await signedIn(back)
+  const { error } = await supabase.rpc(fn, { p_id: Number(str(form, 'id')), ...args })
+  await done(back, error ? 'err' : 'ok', error ? `${error.message}.` : ok)
+}
+/** Người bán báo đã đóng gói xong */
+export async function packOrder(form: FormData) {
+  await sellerStep(form, 'pack_kit_request', {}, 'Đã đóng gói. Khi giao cho đơn vị vận chuyển, hãy nhập mã vận đơn.')
+}
+/** Người bán giao hàng, hoặc sửa vận đơn của đơn đang giao */
+export async function shipOrder(form: FormData) {
+  await sellerStep(form, 'ship_kit_request', { p_carrier: str(form, 'carrier'), p_code: str(form, 'tracking_code') || null }, 'Đã lưu vận đơn và báo người mua.')
 }
 
 /** Trang quay về sau khi lưu, chỉ nhận đường dẫn nội bộ */

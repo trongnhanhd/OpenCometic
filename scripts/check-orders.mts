@@ -1,0 +1,37 @@
+// Kiểm tra mã chuyển khoản, nhóm trạng thái đơn, hoa hồng và phiếu cân. Chạy: node scripts/check-orders.mts
+import assert from 'node:assert/strict'
+import { CARRIERS, SELF_SHIP, commissionOf, memberGroup, orderGroupOf, BUYER_GROUPS, SELLER_GROUPS, shopGroup, weighList } from '../lib/my-orders.ts'
+import { isPayCode, payLeft, showCode, transferMemo } from '../lib/payment.ts'
+
+assert.equal(showCode('OCKIT482917'), 'OC KIT 482917')
+assert.equal(showCode('OCPRO004821'), 'OC PRO 004821')
+assert.equal(showCode('KTAB12CD34'), 'KTAB12CD34', 'mã kiểu cũ giữ nguyên')
+assert.equal(transferMemo('OCPRO482917'), 'OC PRO 482917')
+for (const ok of ['OCKIT482917', 'PRAB12CD34']) assert.ok(isPayCode(ok), ok)
+for (const bad of ['', null, 'oc kit 1', 'OC KIT 482917', "OCKIT1'--"]) assert.ok(!isPayCode(bad), String(bad))
+assert.equal(payLeft({ due: 199000, received: 150000 }), 49000)
+assert.equal(payLeft({ due: 199000, received: 250000 }), 0, 'chuyển dư thì không còn thiếu')
+
+const shop = (status: string, payment_method: string) => shopGroup({ status, payment_method } as Parameters<typeof shopGroup>[0])
+assert.equal(shop('PENDING_PAYMENT', 'VIETQR'), 'cho-tra')
+assert.equal(shop('PENDING_PAYMENT', 'COD'), 'dong-goi', 'COD không chờ chuyển khoản')
+assert.deepEqual(['PAID', 'SHIPPING', 'COMPLETED', 'CANCELLED'].map((s) => shop(s, 'VIETQR')), ['dong-goi', 'dang-giao', 'xong', 'huy'])
+assert.deepEqual(['pending', 'accepted', 'shipped', 'received', 'declined', 'withdrawn', 'returned'].map(memberGroup), ['dong-goi', 'dong-goi', 'dang-giao', 'xong', 'huy', 'huy', 'huy'])
+assert.equal(orderGroupOf('cho-tra', BUYER_GROUPS), 'cho-tra')
+assert.equal(orderGroupOf('cho-tra', SELLER_GROUPS), null, 'tab người bán không có mục chờ thanh toán')
+assert.equal(orderGroupOf('la', BUYER_GROUPS), null)
+assert.ok(CARRIERS.includes(SELF_SHIP))
+
+assert.equal(commissionOf(300000, 30000, 10), 27000)
+assert.equal(commissionOf(99999, 0, 7), 6999, 'bỏ phần lẻ')
+
+const ing = (id: string) => ({ id, name_vi: id, inci_name: id.toUpperCase() })
+const w = weighList([{ percentage: 70, ingredient: ing('nuoc') }, { percentage: 3, ingredient: ing('glycerin') }, { percentage: 2, ingredient: ing('glycerin') }, { percentage: 25, ingredient: ing('dau') }], 100, 2, ['nuoc'])
+assert.deepEqual(w.left, ['nuoc'])
+assert.equal(w.items.length, 2, 'glycerin ở hai pha gộp một dòng')
+const g = w.items[0]
+assert.equal(g.needed_gram, 5)
+assert.equal(g.pack_gram, 5)
+assert.equal(g.packs, 2, 'mỗi bộ một gói')
+assert.equal(weighList([{ percentage: 0.12, ingredient: ing('mui') }], 100, 1, []).items[0].pack_gram, 0.2, 'làm tròn lên 0,1 g')
+console.log('Đơn hàng Bộ Kit: mọi kiểm tra đều đạt')

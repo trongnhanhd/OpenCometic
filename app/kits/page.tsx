@@ -137,7 +137,7 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
               <ul className="tight-list small">
                 {myReqs.map((x) => (
                   <li key={x.id}>
-                    Bạn đặt {x.quantity} bộ <Link href={`/my/orders?don=${x.id}#don-${x.id}`}>{x.kit?.title ?? `bộ kit #${x.kit_id}`}</Link>: <strong>{KIT_REQUEST_STATUS[x.status]}</strong> <span className="muted">· {fmtTime(x.created_at)}</span>
+                    Bạn đặt {x.quantity} bộ <Link href={`/cua-toi/don-hang?don=${x.id}#don-${x.id}`}>{x.kit?.title ?? `bộ kit #${x.kit_id}`}</Link>: <strong>{KIT_REQUEST_STATUS[x.status]}</strong> <span className="muted">· {fmtTime(x.created_at)}</span>
                   </li>
                 ))}
               </ul>
@@ -151,8 +151,8 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
           <div className="card panel">
             <h2 className="aside-title"><Icon name="local_shipping" /> Đơn của tôi</h2>
             <ul className="tool-list">
-              <li><Link href="/my/orders">Đơn mua bộ kit</Link></li>
-              {mine.length > 0 && <li><Link href="/my/orders?ban=1">Đơn khách đặt bộ kit của tôi</Link></li>}
+              <li><Link href="/cua-toi/don-hang">Đơn mua bộ kit</Link></li>
+              {mine.length > 0 && <li><Link href="/cua-toi/don-hang?ban=1">Đơn khách đặt bộ kit của tôi</Link></li>}
             </ul>
           </div>
         )}

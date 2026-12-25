@@ -69,7 +69,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       { key: 'kits', href: '/kits', label: 'Bộ kit theo công thức', desc: 'Bộ nguyên liệu cân sẵn cho từng công thức, thành viên đăng bán', access: 'open', free: 'Xem và đặt mua', premium: 'Đăng bán bộ kit', needs: 'kits' },
       { key: 'group_buys', href: '/group-buys', label: 'Mua chung', desc: 'Chia gói lớn theo gam với thành viên cùng tỉnh', access: 'open', needs: 'group_buys' },
       { key: 'shopping', href: '/shopping', label: 'Giỏ đi chợ', desc: 'Gộp nguyên liệu của nhiều công thức, trừ phần đã có', access: 'open' },
-      { key: 'kit_orders', href: '/my/orders', label: 'Đơn bộ kit', desc: 'Theo dõi bộ kit đã đặt, xử lý đơn khách đặt', access: 'member', needs: 'orders' },
+      { key: 'kit_orders', href: '/cua-toi/don-hang', label: 'Đơn bộ kit', desc: 'Theo dõi bộ kit đã đặt, xử lý đơn khách đặt', access: 'member', needs: 'orders' },
       { key: 'watches', href: '/my/watches', label: 'Theo dõi nguyên liệu', desc: 'Báo khi nguyên liệu có nơi bán, giảm giá hoặc có tin chia lẻ gần bạn', access: 'member' },
     ],
   },

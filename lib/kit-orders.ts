@@ -103,7 +103,10 @@ export type KitOrder = {
   payment_code: string
   status: KitOrderStatus
   hold_until: string | null
+  carrier: string | null
   tracking_code: string | null
+  rating: number | null
+  review: string | null
   created_at: string
   /** nguyên liệu người mua không lấy */
   left_out: string[]
@@ -111,12 +114,12 @@ export type KitOrder = {
   items: { id: number; item_kind: string; name_vi: string; needed_gram: number | null; pack_gram: number | null; packs: number; line_total_vnd: number }[]
 }
 export const KIT_ORDER_SELECT =
-  'id, user_id, recipe_title, batch_size_gram, recipient, phone, province, address, note, goods_total_vnd, ship_fee_vnd, total_vnd, payment_method, payment_code, status, hold_until, tracking_code, created_at, left_out, recipe:recipes(slug), items:kit_order_items(id, item_kind, name_vi, needed_gram, pack_gram, packs, line_total_vnd)'
+  'id, user_id, recipe_title, batch_size_gram, recipient, phone, province, address, note, goods_total_vnd, ship_fee_vnd, total_vnd, payment_method, payment_code, status, hold_until, carrier, tracking_code, rating, review, created_at, left_out, recipe:recipes(slug), items:kit_order_items(id, item_kind, name_vi, needed_gram, pack_gram, packs, line_total_vnd)'
 
 export const PAY_LABEL: Record<KitOrder['payment_method'], string> = { VIETQR: 'Chuyển khoản VietQR', COD: 'Trả tiền khi nhận hàng (COD)' }
-const STATUS: Record<KitOrderStatus, string> = { PENDING_PAYMENT: 'Chờ thanh toán', PAID: 'Đã thanh toán', SHIPPING: 'Đang giao', COMPLETED: 'Hoàn tất', CANCELLED: 'Đã huỷ' }
+const STATUS: Record<KitOrderStatus, string> = { PENDING_PAYMENT: 'Chờ thanh toán', PAID: 'Đang đóng gói', SHIPPING: 'Đang giao', COMPLETED: 'Hoàn thành', CANCELLED: 'Đã huỷ' }
 /** Đơn COD không chờ chuyển tiền mà chờ đóng gói */
-export const orderStatus = (o: Pick<KitOrder, 'status' | 'payment_method'>) => (o.status === 'PENDING_PAYMENT' && o.payment_method === 'COD' ? 'Chờ gửi hàng' : STATUS[o.status])
+export const orderStatus = (o: Pick<KitOrder, 'status' | 'payment_method'>) => (o.status === 'PENDING_PAYMENT' && o.payment_method === 'COD' ? 'Đang đóng gói' : STATUS[o.status])
 /** Các bước của một đơn để vẽ thanh tiến trình */
 export const orderSteps = (o: Pick<KitOrder, 'payment_method'>): KitOrderStatus[] => (o.payment_method === 'COD' ? ['PENDING_PAYMENT', 'SHIPPING', 'COMPLETED'] : ['PENDING_PAYMENT', 'PAID', 'SHIPPING', 'COMPLETED'])
 /** Đơn VietQR chưa trả tiền mà đã quá hạn giữ hàng: người khác đặt trước là mất hàng */

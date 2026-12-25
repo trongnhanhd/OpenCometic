@@ -3,11 +3,14 @@
 SePay theo dõi tài khoản ngân hàng nhận tiền và gọi webhook của trang mỗi khi có tiền vào.
 Webhook đối chiếu mã đơn trong nội dung chuyển khoản và tự xác nhận:
 
-- **Đơn gói Pro** (mã `PR` + 8 ký tự): đủ tiền thì kích hoạt hoặc cộng thêm thời hạn gói Pro.
+- **Đơn gói Pro, Business** (nội dung `OC PRO 482917`): đủ tiền thì kích hoạt hoặc cộng thêm thời hạn gói.
+- **Bộ kit do OpenCosmetic đóng** (nội dung `OC KIT 482917`): đủ tiền thì chuyển sang "đang đóng gói".
 - **Yêu cầu công thức độc quyền** (mã `OC` + 8 ký tự) đã báo giá: đủ tiền thì chuyển sang "đã thanh toán".
+- Sáu chữ số trong mã là ngẫu nhiên và không trùng. Ngân hàng bỏ dấu cách hay đổi thành gạch nối thì vẫn nhận ra.
+  Đơn cũ dùng mã `PR`, `KT` + 8 ký tự vẫn được đối chiếu.
 - Chuyển nhiều lần cho cùng mã thì cộng dồn. Giao dịch không có mã, thiếu tiền, hoặc đơn đã huỷ được ghi lại ở
   `/admin/premium#giao-dich` và báo cho admin.
-- Bộ kit không đi qua SePay: người mua chuyển thẳng cho người bán.
+- Bộ kit do thành viên bán không đi qua SePay: người mua trả thẳng cho người bán.
 
 Không bật SePay thì mọi thứ chạy như cũ: ban quản trị bấm "Đã nhận tiền" bằng tay.
 
@@ -16,8 +19,8 @@ Không bật SePay thì mọi thứ chạy như cũ: ban quản trị bấm "Đ�
 1. **Tài khoản SePay**: đăng ký ở https://my.sepay.vn, liên kết tài khoản ngân hàng nhận tiền
    (đúng tài khoản trong `NEXT_PUBLIC_PAYMENT_ACCOUNT_NO`). Một số ngân hàng (ví dụ BIDV, OCB, KienLongBank) bắt buộc dùng
    tài khoản ảo VA: khi đó điền số VA vào `NEXT_PUBLIC_PAYMENT_ACCOUNT_NO`.
-2. **Cấu trúc mã thanh toán** (Công ty → Cấu hình chung): thêm tiền tố `PR` và `OC`, phần sau là 8 ký tự chữ và số.
-   Không bắt buộc (webhook tự tìm mã trong nội dung) nhưng giúp SePay tách trường `code` chính xác hơn.
+2. **Cấu trúc mã thanh toán** (Công ty → Cấu hình chung): không bắt buộc, webhook tự tìm mã trong nội dung.
+   Nếu muốn SePay tách trường `code`, thêm tiền tố `OCPRO` và `OCKIT`, phần sau là 6 chữ số.
 3. **Tạo khoá API ngẫu nhiên** dài ít nhất 32 ký tự, ví dụ `openssl rand -hex 32`. Không đưa khoá vào repo.
 4. **Lưu khoá trong Supabase**: SQL Editor, chạy
    `select public.set_sepay_hmac_secret('<khoá>');`
@@ -50,5 +53,9 @@ kiểu cùng lúc nên chuyển không gián đoạn:
 
 ## Khách thấy gì khi tiền về
 
-Trang thanh toán nghe `premium_orders` và `custom_requests` qua Supabase Realtime (`components/PaymentWatcher.tsx`). Đơn đổi trạng thái
-thì trang tải lại dữ liệu, hộp mã QR tự đóng và hiện thông báo. Không nối được Realtime thì trang tự hỏi lại mỗi 5 giây.
+Cổng thanh toán (`components/pay/PayGate.tsx`) hỏi `/api/payments/status` mỗi 4 giây trong 15 phút. Tiền về thì hiện màn hình
+chúc mừng kèm việc làm tiếp theo. Hết 15 phút trang ngừng hỏi; đơn và mã QR vẫn dùng được, khách bấm "Kiểm tra tiếp" hoặc mở lại đơn.
+Chuyển thiếu thì trang báo số còn thiếu và đổi mã QR theo số đó.
+
+Đơn chưa tự xác nhận thì khách gửi ảnh biên lai ngay trong cổng. Quản trị viên duyệt ở `/admin/don-hang?loai=bien-lai`, sau khi
+đối chiếu sao kê. Ảnh nằm trong kho riêng `payment-receipts`, chỉ người gửi và quản trị viên mở được.

@@ -14,8 +14,8 @@ type Client = Awaited<ReturnType<typeof createClient>>
 async function done(form: FormData, error: string | null | undefined, ok: string): Promise<never> {
   const back = str(form, 'back')
   await setFlash(error ? 'err' : 'ok', error ?? ok)
-  revalidatePath('/my/orders')
-  redirect(back.startsWith('/') && !back.startsWith('//') ? back : '/my/orders')
+  revalidatePath('/cua-toi/don-hang')
+  redirect(back.startsWith('/') && !back.startsWith('//') ? back : '/cua-toi/don-hang')
 }
 
 /** Đọc và kiểm tra ảnh trong form; không chọn ảnh thì trả null */

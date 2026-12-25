@@ -60,7 +60,7 @@ export const SITE_MAP: Record<StopKey, Sub[]> = {
     { title: 'Nguồn riêng', href: '/my/sources', at: /^\/my\/sources$/ },
     { title: 'Giỏ đi chợ', href: '/shopping', at: /^\/shopping$/ },
     { title: 'Bộ kit', href: '/kits', needs: 'kits', at: /^\/kits(\/|$)/ },
-    { title: 'Đơn mua', href: '/my/orders', needs: 'orders', at: /^\/my\/orders(\/|$)/ },
+    { title: 'Đơn mua', href: '/cua-toi/don-hang', needs: 'orders', at: /^\/cua-toi\/don-hang(\/|$)/ },
     { title: 'Mua chung', href: '/group-buys', needs: 'group_buys', at: /^\/group-buys(\/|$)/ },
     { title: 'Chia lẻ', href: '/sharing', needs: 'sharing', at: /^\/sharing(\/|$)/ },
   ],

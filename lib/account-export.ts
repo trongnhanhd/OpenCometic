@@ -63,6 +63,7 @@ export const EXPORT_SOURCES: ExportSource[] = [
   { key: 'member_page_visits', table: 'member_page_visits', owner: 'member_id', label: 'Lượt mở trang riêng' },
   { key: 'kit_requests', table: 'kit_requests', owner: 'user_id', select: '*, kit_disputes(kind, body, seller_reply, status, outcome, decision, created_at)', label: 'Đơn mua bộ kit và khiếu nại' },
   { key: 'kit_orders', table: 'kit_orders', owner: 'user_id', select: '*, kit_order_items(name_vi, needed_gram, pack_gram, packs, unit_price_vnd, line_total_vnd)', label: 'Đơn bộ kit của OpenCosmetic' },
+  { key: 'payment_receipts', table: 'payment_receipts', owner: 'user_id', select: 'payment_code, amount_vnd, note, status, reply, created_at, decided_at', label: 'Biên lai chuyển khoản đã gửi' },
   { key: 'shop_promos', table: 'shop_promos', owner: 'owner_id', label: 'Khuyến mãi của cửa hàng' },
   { key: 'shop_programs', table: 'shop_programs', owner: 'owner_id', label: 'Chương trình tiếp thị của cửa hàng' },
   { key: 'shop_kit_rates', table: 'shop_kit_rates', owner: 'owner_id', label: 'Mức hoa hồng riêng theo bộ kit' },

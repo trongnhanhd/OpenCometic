@@ -33,10 +33,3 @@ export async function startProOrder(planId: string): Promise<Result<ProOrder>> {
   const { id, plan_id, price_vnd, payment_code } = data as ProOrder
   return { ok: true, data: { id, plan_id, price_vnd, payment_code } }
 }
-
-/** Hộp nâng cấp hỏi định kỳ để biết tiền đã về chưa */
-export async function proOrderPaid(id: string): Promise<boolean> {
-  const { supabase } = await getViewer()
-  const { data } = await supabase.from('premium_orders').select('status').eq('id', id).maybeSingle()
-  return data?.status === 'paid'
-}
