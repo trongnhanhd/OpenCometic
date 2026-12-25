@@ -1134,7 +1134,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         {isPremiumRecipe ? <Link href="/nang-cap">Công thức Pro</Link> : <Link href="/">Công thức mở</Link>}
         <span aria-hidden="true">/</span><span>{r.title_vi}</span>
       </nav>
-      <RecipeJourney slug={r.slug} card="now" />
+      <RecipeJourney slug={r.slug} />
 
       {archived && (
         <div className="notice status-notice">
@@ -1163,7 +1163,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             </div>
           )}
           {lastNote && (
-            <div className="review-note mt-s">
+            <div className="review-note mt-s" id="ghi-chu-duyet">
               <strong>Ghi chú của người duyệt</strong> <span className="muted small">({label(RECIPE_STATUS, lastNote.to_status)}, {new Date(lastNote.created_at).toLocaleString('vi-VN')})</span>
               <div className="prewrap">{lastNote.note}</div>
               {reviewNotes.length > 1 && (
