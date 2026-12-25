@@ -102,8 +102,9 @@ export default function Vial({ layers, shape, plants, className, live }: { layer
           </g>
         </g>
       ))}
-      <g transform="translate(50 18)">{body}</g>
+      {/* Rơi phía sau lọ, để không trông như giọt dầu nằm trên mặt kính */}
       {live && scene.map((s) => <Dust key={s.i} spot={s} plant={s.plant} few={scene.length > 2} />)}
+      <g transform="translate(50 18)">{body}</g>
     </svg>
   )
 }
