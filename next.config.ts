@@ -36,6 +36,8 @@ const nextConfig: NextConfig = {
       { source: '/ingredients/ing_mentha_arvensis_leaf_oil', destination: '/ingredients/ing_cornmint_oil', permanent: true },
       // Trang dữ liệu mở và API đã bỏ
       { source: '/developers', destination: '/about', permanent: false },
+      // Công cụ dịch công thức sang tiếng Anh đã bỏ
+      { source: '/recipes/:slug/translate', destination: '/recipes/:slug', permanent: false },
     ]
   },
   // Trang riêng của thành viên: /@ten. Một số mạng xã hội mã hoá dấu @ thành %40

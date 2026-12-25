@@ -76,7 +76,6 @@ export const SITE_MAP: Record<StopKey, Sub[]> = {
   ],
   review: [
     { title: 'Gửi duyệt', href: (r) => `${r}#gui-duyet`, ids: ['gui-duyet'], own: true },
-    { title: 'Dịch tiếng Anh', href: (r) => `${r}/translate`, at: page('translate'), own: true },
     { title: 'Đánh giá', href: (r) => `${r}#cong-dong`, ids: ['cong-dong-danh-gia', 'muc-cong-dong-danh-gia', 'cong-dong', 'danh-gia', 'phan-tich', 'canh-bao-con-lai', 'anh', 'on-dinh', 'tham-dinh', 'cay-phai-sinh'] },
     { title: 'Cộng đồng', href: '/community', at: /^\/community(\/|$)/ },
     { title: 'Bảng tin', href: '/feed', at: /^\/feed$/ },
