@@ -1,7 +1,7 @@
 /**
  * Kiểm thử các bài blog, chạy thẳng bằng Node: node scripts/check-blog.mts
  * 1. Tiêu đề, mô tả vừa độ dài kết quả tìm kiếm và không trùng nhau; ngày hợp lệ, không ở tương lai.
- * 2. Mọi liên kết trong web, thẻ mẫu, bài đọc tiếp, mục lục đều trỏ tới chỗ có thật; bảng đủ ô.
+ * 2. Mọi liên kết trong web, thẻ mẫu, bài đọc tiếp, mục lục đều trỏ tới chỗ có thật; bảng đủ ô, bảng xếp hạng đủ 10 chất.
  * 3. Bài có nguồn, và không viết những lời mỹ phẩm không được nói.
  * 4. Công thức trong bảng cân cộng đủ 100% và khớp với số gam.
  */
@@ -57,7 +57,6 @@ for (const p of POSTS) {
   const blocks = parse(p.body)
   const heads = blocks.flatMap((b) => (b.kind === 'h2' || b.kind === 'h3' ? [b.id] : []))
   assert.ok(blocks.filter((b) => b.kind === 'h2').length >= 4, `${at}: quá ít mục`)
-  assert.equal(new Set(heads).size, heads.length, `${at}: hai mục trùng mã neo`)
   assert.ok(words(p.body) >= 600, `${at}: bài quá ngắn (${words(p.body)} tiếng)`)
   for (const b of blocks) {
     for (const t of texts(b)) {
@@ -75,10 +74,19 @@ for (const p of POSTS) {
       }
     }
     if (b.kind === 'bars') assert.ok(b.bars.length > 1 && b.bars.every((x) => x.value > 0 && x.label), `${at}: biểu đồ thiếu số`)
+    if (b.kind === 'top') {
+      assert.equal(b.rows.length, 10, `${at}: top 10 có ${b.rows.length} chất`)
+      unique(`${at}: chất trong bảng xếp hạng`, b.rows.map((r) => r.id))
+      assert.ok(b.rows.every((r) => [1, 2, 3].includes(r.level) && /^(Dễ|Vừa|Khó)$/.test(r.diy) && r.fits && r.text), `${at}: bảng xếp hạng thiếu ô`)
+      assert.ok(b.rows.every((r, i) => !i || b.rows[i - 1].level >= r.level), `${at}: chất ít thử nghiệm hơn đang đứng trên`)
+      for (const r of b.rows) assert.ok(inLibrary(r.id), `${at}: không có nguyên liệu ${r.id}`)
+      heads.push(...b.rows.map((r) => r.anchor))
+    }
     if (b.kind === 'templates') for (const id of b.ids) assert.ok(templates.has(id), `${at}: không có mẫu ${id}`)
     if (b.kind === 'recipes') for (const id of b.ids) assert.ok(inLibrary(id), `${at}: không có công thức ${id}`)
     if (b.kind === 'ingredients') for (const id of b.ids) assert.ok(inLibrary(id) || ingredientArticle(id), `${at}: không có nguyên liệu ${id}`)
   }
+  unique(`${at}: mã neo`, heads)
   for (const s of p.next) assert.ok(postBySlug(s) && s !== p.slug, `${at}: bài đọc tiếp ${s}`)
   assert.equal(p.next.length, 3, `${at}: ba bài đọc tiếp`)
   assert.ok(p.src.length + (p.links?.length ?? 0) >= 2, `${at}: cần ít nhất hai nguồn`)

@@ -10,9 +10,13 @@
  *   ::cong-thuc slug slug   thẻ công thức mở
  *   ::mau slug slug         thẻ mẫu công thức
  *   ::cot Tiêu đề           các dòng sau là "nhãn | số": biểu đồ cột ngang, đơn vị %
+ *   ::top                   các dòng sau là "ing_a | tên | mức | tự pha | hợp với | nhận xét": bảng xếp hạng.
+ *                           Mức 3, 2, 1 là nhiều, vài, ít thử nghiệm trên người; thêm "+" khi chất có trong đồng thuận bác sĩ da liễu 2025
  *
  * Các khối cách nhau bằng một dòng trống. Không import gì để kiểm thử chạy thẳng bằng Node (scripts/check-blog.mts).
  */
+export type Ranked = { id: string; name: string; anchor: string; level: 1 | 2 | 3; doctors: boolean; diy: string; fits: string; text: string }
+
 export type Block =
   | { kind: 'h2' | 'h3'; text: string; id: string }
   | { kind: 'p' | 'note' | 'warn'; text: string }
@@ -20,6 +24,7 @@ export type Block =
   | { kind: 'table'; head: string[]; rows: string[][] }
   | { kind: 'bars'; title: string; bars: { label: string; value: number }[] }
   | { kind: 'ingredients' | 'recipes' | 'templates'; ids: string[] }
+  | { kind: 'top'; rows: Ranked[] }
 
 export type Inline = { text: string; bold?: boolean; href?: string }
 
@@ -45,6 +50,12 @@ export function parse(body: string): Block[] {
     if (first.startsWith('::cot ')) {
       return { kind: 'bars', title: first.slice(6), bars: lines.slice(1).map((l) => { const [label, value] = l.split('|'); return { label: label.trim(), value: Number(value.trim().replace(',', '.')) } }) }
     }
+    if (first === '::top') {
+      return { kind: 'top', rows: lines.slice(1).map((l) => {
+        const [id, name, level, diy, fits, text] = cells(l)
+        return { id, name, anchor: anchor(name), level: Number(level[0]) as Ranked['level'], doctors: level.endsWith('+'), diy, fits, text }
+      }) }
+    }
     const card = /^::([a-z-]+) (.+)$/.exec(first)
     if (card) {
       if (!(card[1] in CARDS)) throw new Error(`Bài blog: không có khối ::${card[1]}`)
@@ -69,7 +80,7 @@ export function inline(text: string): Inline[] {
 
 /** Mọi đoạn chữ của một khối, để đếm chữ và dò liên kết */
 export const texts = (b: Block): string[] =>
-  'text' in b ? [b.text] : b.kind === 'ul' || b.kind === 'ol' ? b.items : b.kind === 'table' ? [...b.head, ...b.rows.flat()] : b.kind === 'bars' ? [b.title] : []
+  'text' in b ? [b.text] : b.kind === 'ul' || b.kind === 'ol' ? b.items : b.kind === 'table' ? [...b.head, ...b.rows.flat()] : b.kind === 'bars' ? [b.title] : b.kind === 'top' ? b.rows.flatMap((r) => [r.name, r.fits, r.text]) : []
 
 export const plain = (text: string) => inline(text).map((i) => i.text).join('')
 
