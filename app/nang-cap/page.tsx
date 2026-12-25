@@ -86,7 +86,7 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
             {isStaff ? 'Bạn thuộc ban quản trị nên dùng được mọi tính năng.'
               : business ? <>Bạn đang dùng <strong>Business</strong>.</>
                 : pro ? <>Bạn đang dùng <strong>Pro</strong>: hôm nay {used}/{PLAN_CAPS.labels.pro} lượt phân tích, bán {kits ?? 0}/{PLAN_CAPS.kits.pro} bộ kit, {pifs ?? 0}/{PLAN_CAPS.pif.pro} hồ sơ PIF.</>
-                  : <>Bạn đang dùng gói <strong>Miễn phí</strong>: tháng này đã phân tích {used}/{PLAN_CAPS.labels.free} nhãn, có {skins ?? 0}/{PLAN_CAPS.skin.free} hồ sơ da.</>}
+                  : <>Bạn đang dùng gói <strong>Miễn phí</strong>: hôm nay đã phân tích {used}/{PLAN_CAPS.labels.free} nhãn, có {skins ?? 0}/{PLAN_CAPS.skin.free} hồ sơ da.</>}
           </p>
         )}
       </header>

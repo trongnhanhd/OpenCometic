@@ -12,11 +12,13 @@ update public.profiles set premium_until = now() + interval '30 days' where id =
 set role authenticated;
 -- c2: tài khoản thường
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c2","role":"authenticated"}', false);
-select tests.eq(public.skin_profile_limit(), 1, 'tài khoản thường lưu 1 hồ sơ da');
+select tests.eq(public.skin_profile_limit(), 3, 'tài khoản thường lưu 3 hồ sơ da');
 select tests.throws($$insert into public.skin_profiles (name, skin_type, concerns) values ('X', 'dry', '{tan_nang}')$$, 'check', 'vấn đề da ngoài danh sách bị từ chối');
 insert into public.skin_profiles (name, skin_type, concerns) values ('  Da mặt  ', 'oily', '{acne,pores}');
 select tests.eq((select name || '/' || is_default from public.skin_profiles), 'Da mặt/true', 'hồ sơ đầu tiên tự thành mặc định, tên được cắt khoảng trắng');
-select tests.throws($$insert into public.skin_profiles (name, skin_type) values ('Da đầu', 'dry')$$, 'Nâng cấp gói Pro', 'tài khoản thường không lưu hồ sơ thứ hai');
+insert into public.skin_profiles (name, skin_type) values ('Da đầu', 'dry'), ('Của mẹ', 'dry');
+select tests.throws($$insert into public.skin_profiles (name, skin_type) values ('Của bố', 'dry')$$, '3 hồ sơ da. Nâng cấp gói Pro', 'tài khoản thường không lưu hồ sơ thứ tư');
+delete from public.skin_profiles where name in ('Da đầu', 'Của mẹ');
 update public.skin_profiles set skin_type = 'combination', is_default = false;
 select tests.eq((select skin_type || '/' || is_default from public.skin_profiles), 'combination/true', 'sửa được hồ sơ, không bỏ được mặc định');
 select tests.throws($$update public.skin_profiles set user_id = '00000000-0000-0000-0000-0000000000c1'$$, 'permission', 'không chuyển hồ sơ sang tài khoản khác');
@@ -36,7 +38,7 @@ update public.skin_profiles set is_default = true where name = 'Hồ sơ 5';
 select tests.eq((select string_agg(name, ',') from public.skin_profiles where is_default), 'Hồ sơ 5', 'đổi hồ sơ mặc định');
 delete from public.skin_profiles where name = 'Hồ sơ 5';
 select tests.eq((select count(*) from public.skin_profiles where is_default)::int, 1, 'xoá hồ sơ mặc định thì một hồ sơ khác thành mặc định');
-delete from public.skin_profiles where name not in ('Hồ sơ 1', 'Hồ sơ 2');
+delete from public.skin_profiles where name not in ('Hồ sơ 1', 'Hồ sơ 2', 'Hồ sơ 3', 'Hồ sơ 4');
 
 -- Hết hạn premium: giữ hồ sơ cũ nhưng không thêm được
 reset role;
@@ -44,7 +46,7 @@ select set_config('request.jwt.claims', '', false);
 update public.profiles set premium_until = now() - interval '1 day' where id = '00000000-0000-0000-0000-0000000000c1';
 set role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c1","role":"authenticated"}', false);
-select tests.eq((select count(*) from public.skin_profiles)::int, 2, 'hết hạn premium vẫn giữ hồ sơ đã lưu');
+select tests.eq((select count(*) from public.skin_profiles)::int, 4, 'hết hạn premium vẫn giữ hồ sơ đã lưu');
 select tests.eq((select count(*) from public.skin_profiles where is_default)::int, 1, 'vẫn còn đúng một hồ sơ mặc định');
 select tests.throws($$insert into public.skin_profiles (name, skin_type) values ('Mới', 'dry')$$, 'Nâng cấp gói Pro', 'hết hạn premium không thêm hồ sơ mới');
 

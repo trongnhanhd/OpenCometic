@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import { redirect } from 'next/navigation'
+import { PLAN_CAPS } from '@/lib/plans'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import SkinProfileFields, { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
@@ -75,7 +76,7 @@ export default async function SkinProfiles() {
     typical_min: i.typical_use_min == null ? null : Number(i.typical_use_min),
     typical_max: i.typical_use_max == null ? null : Number(i.typical_use_max),
   }]))
-  const limit = (lim as number | null) ?? (isPremium ? 10 : 1)
+  const limit = (lim as number | null) ?? (isPremium ? PLAN_CAPS.skin.pro : PLAN_CAPS.skin.free)
   const canAdd = list.length < limit
 
   return (
@@ -95,7 +96,7 @@ export default async function SkinProfiles() {
         <p className="small muted">
         {isPremium
           ? 'Tài khoản Pro lưu được tới 10 hồ sơ, ví dụ cho da mặt, da đầu hoặc cho người thân.'
-          : <>Gói Miễn phí lưu 1 hồ sơ. <Link href="/nang-cap#goi" data-pro="skin" aria-haspopup="dialog">Nâng cấp Pro</Link> để lưu tới 10 hồ sơ (da mặt, da đầu, người thân).</>}
+          : <>Gói Miễn phí lưu {PLAN_CAPS.skin.free} hồ sơ. <Link href="/nang-cap#goi" data-pro="skin" aria-haspopup="dialog">Nâng cấp Pro</Link> để lưu tới 10 hồ sơ (da mặt, da đầu, người thân).</>}
         </p>
       </div>
       <Flash />
@@ -202,7 +203,7 @@ export default async function SkinProfiles() {
             <p className="small m-0">Bạn đã lưu tối đa {limit} hồ sơ da. Xoá bớt hồ sơ không dùng để thêm hồ sơ mới.</p>
           ) : (
             <>
-              <strong>Gói Miễn phí lưu được 1 hồ sơ da.</strong>
+              <strong>Bạn đã lưu đủ {PLAN_CAPS.skin.free} hồ sơ da của gói Miễn phí.</strong>
               <p className="small">Nâng cấp Pro để lưu tới 10 hồ sơ, dùng cho da mặt, da đầu hoặc cho người thân, và đặt công thức độc quyền theo từng hồ sơ.</p>
               <Link className="btn pill" href="/nang-cap#goi" data-pro="skin" aria-haspopup="dialog">Nâng cấp Pro</Link>
             </>

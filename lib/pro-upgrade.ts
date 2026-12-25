@@ -10,7 +10,7 @@ export const PRO_ASK = {
   recipe: { title: 'Mở khóa Công thức Pro ✦ này', then: 'Thanh toán xong, tỷ lệ từng pha và cách làm hiện ra ngay tại trang này.', done: 'Tỷ lệ từng pha và cách làm đã mở.', first: 'Công thức Pro' },
   legal: { title: 'Mở khóa Kiểm tra pháp lý từng công thức', then: 'Thanh toán xong, bạn xem được công thức đạt hay chưa đạt ở 6 khu vực.', done: 'Phần pháp lý của từng công thức đã mở.', first: 'Kiểm tra pháp lý 6 khu vực' },
   guide: { title: 'Mở khóa Cách dùng từng nguyên liệu', then: 'Thanh toán xong, pH, nồng độ tối ưu và chất nên kết hợp hiện ra ngay tại trang này.', done: 'Phần hướng dẫn dùng nguyên liệu đã mở.', first: 'Cách dùng từng nguyên liệu' },
-  skin: { title: 'Mở khóa Hồ sơ da nâng cao', then: 'Thanh toán xong, bạn lưu thêm hồ sơ và xem được chất nghi không hợp.', done: 'Phần hồ sơ da nâng cao đã mở.', first: 'Học từ phản hồi da' },
+  skin: { title: 'Mở khóa Hồ sơ da nâng cao', then: 'Thanh toán xong, bạn lưu thêm hồ sơ và xem được chất nghi không hợp.', done: 'Phần hồ sơ da nâng cao đã mở.', first: 'Hồ sơ da' },
   history: { title: 'Mở khóa So sánh chi tiết phiên bản', then: 'Thanh toán xong, bảng so sánh hiện ra ngay tại trang này.', done: 'Phần so sánh phiên bản đã mở.', first: 'So sánh phiên bản' },
   print: { title: 'Mở khóa Phiếu mẻ đầy đủ', then: 'Thanh toán xong, phiếu có thêm dụng cụ, sơ đồ và nhật ký mẻ.', done: 'Phiếu mẻ đầy đủ đã mở.', first: 'Phiếu pha chế' },
   pif: { title: 'Mở khóa Hồ sơ sản phẩm (PIF)', then: 'Thanh toán xong, bạn lập và lưu hồ sơ ngay từ công thức này.', done: 'Bạn lập được hồ sơ PIF rồi.', first: 'Hồ sơ sản phẩm (PIF)' },

@@ -185,10 +185,10 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
             quota?.limit == null ? (
               <span className="chip mint"><Icon name="verified" /> Phân tích không giới hạn</span>
             ) : (
-              <span className="chip"><Icon name="monitoring" /> {quota.per === 'day' ? 'Hôm nay' : 'Tháng này'}: {quota.used}/{quota.limit} {quota.per === 'day' ? 'lượt' : 'nhãn'}</span>
+              <span className="chip"><Icon name="monitoring" /> Hôm nay: {quota.used}/{quota.limit} lượt</span>
             )
           ) : (
-            <span className="chip"><Icon name="monitoring" /> Gói Miễn phí: {FREE_LIMIT} nhãn mỗi tháng</span>
+            <span className="chip"><Icon name="monitoring" /> Gói Miễn phí: {FREE_LIMIT} nhãn mỗi ngày</span>
           )}
           <Link className="chip" href="/legal"><Icon name="gavel" /> Quy định 6 khu vực</Link>
           {isPremium
@@ -221,7 +221,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
         <div className="form-foot">
           <button className="btn pill" type="submit"><Icon name="search" /> Phân tích</button>
           <span className="muted small">
-            {isPremium ? 'Mở lại nhãn đã phân tích không tính lượt.' : `Gói Miễn phí ${FREE_LIMIT} nhãn mỗi tháng; mở lại hoặc phân tích lại đúng nhãn cũ không tính lượt.`}
+            {isPremium ? 'Mở lại nhãn đã phân tích không tính lượt.' : `Gói Miễn phí ${FREE_LIMIT} nhãn mỗi ngày; mở lại hoặc phân tích lại đúng nhãn cũ không tính lượt.`}
           </span>
         </div>
         <RecentLabels rows={recent} now={savedId} />

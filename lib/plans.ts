@@ -9,10 +9,10 @@ export type PlanKey = 'free' | 'pro' | 'business'
 export const PLAN_NAME: Record<PlanKey, string> = { free: 'Miễn phí', pro: 'Pro', business: 'Business' }
 
 export const PLAN_CAPS = {
-  /** lượt phân tích, so sánh nhãn: Miễn phí tính theo tháng, Pro theo ngày; my_label_quota(). Business không giới hạn */
-  labels: { free: 5, pro: 30 },
+  /** lượt phân tích nhãn mỗi ngày (Pro gồm cả so sánh): my_label_quota(), take_label_use(). Business không giới hạn */
+  labels: { free: 3, pro: 30 },
   /** hồ sơ da: skin_profile_limit() */
-  skin: { free: 1, pro: 10 },
+  skin: { free: 3, pro: 10 },
   /** lần gửi duyệt mỗi ngày: my_review_quota() */
   reviews: { free: 1, pro: 3 },
   /** bộ kit đang bán cùng lúc: kit_limit(); Business không giới hạn */
@@ -48,7 +48,7 @@ export const PLAN_GROUPS: { label: string; rows: PlanRow[] }[] = [
   {
     label: 'Nguyên liệu và làn da',
     rows: [
-      row('Phân tích nhãn mỹ phẩm', `${C.labels.free} nhãn mỗi tháng`, `${C.labels.pro} lượt mỗi ngày, so sánh hai nhãn`, 'Không giới hạn, so sánh hai nhãn'),
+      row('Phân tích nhãn mỹ phẩm', `${C.labels.free} nhãn mỗi ngày`, `${C.labels.pro} lượt mỗi ngày, so sánh hai nhãn`, 'Không giới hạn, so sánh hai nhãn'),
       row('Cách dùng từng nguyên liệu', 'Chức năng, liều dùng', 'Thêm pH, nồng độ tối ưu, chất nên kết hợp'),
       row('Hồ sơ da', `${C.skin.free} hồ sơ`, `${C.skin.pro} hồ sơ`),
       row('Học từ phản hồi da', 'Lưu phản hồi', 'Chỉ ra nguyên liệu nghi không hợp'),
@@ -79,7 +79,7 @@ export const PLAN_ROWS = PLAN_GROUPS.flatMap((g) => g.rows)
 export const PLAN_CARDS: Record<PlanKey, { who: string; points: string[] }> = {
   free: {
     who: 'Học và làm mẻ đầu tiên',
-    points: ['Mọi công thức mở, làm theo từng bước', 'Phòng pha chế, đủ cảnh báo an toàn', `Phân tích ${C.labels.free} nhãn mỗi tháng`, `${C.skin.free} hồ sơ da, gợi ý nguyên liệu hợp da`],
+    points: ['Mọi công thức mở, làm theo từng bước', 'Phòng pha chế, đủ cảnh báo an toàn', `Phân tích ${C.labels.free} nhãn mỗi ngày`, `${C.skin.free} hồ sơ da, gợi ý nguyên liệu hợp da`],
   },
   pro: {
     who: 'Pha đều tay, công thức tốt hơn',
@@ -106,5 +106,5 @@ export const cycleName = (months: number) => (months === 1 ? 'tháng' : months =
 /** Giá gói quy ra mỗi tháng, làm tròn nghìn đồng */
 export const perMonth = (p: { price: number; months: number }) => Math.round(p.price / p.months / 1000) * 1000
 
-/** Kết quả của my_label_quota(); limit null là không giới hạn */
-export type LabelQuota = { used: number; limit: number | null; per: 'day' | 'month' }
+/** Số lượt đã dùng hôm nay, từ my_label_quota(); limit null là không giới hạn */
+export type LabelQuota = { used: number; limit: number | null }

@@ -1,8 +1,9 @@
 -- Khung ba gói (lib/plans.ts): Pro cho người pha đều và bán thử, Business bán không giới hạn.
 --   * Bộ kit đang bán cùng lúc: Pro 10, Business không giới hạn.
 --   * Hồ sơ PIF: Pro 10, Business 50 (trước đây mọi tài khoản Pro 50).
---   * Phân tích và so sánh nhãn: Miễn phí 5 nhãn mỗi tháng, Pro 30 lượt mỗi ngày, Business không giới hạn.
+--   * Phân tích và so sánh nhãn: Miễn phí 3 nhãn mỗi ngày (trước đây 5 nhãn mỗi tháng), Pro 30 lượt mỗi ngày, Business không giới hạn.
 --     So sánh hai nhãn tính một lượt. Mở lại nhãn đã phân tích trong tháng không tính lượt.
+--   * Hồ sơ da: Miễn phí 3 (trước đây 1), Pro và Business 10.
 -- Bộ kit và hồ sơ đã có thì giữ nguyên; giới hạn chỉ xét khi thêm mới hoặc mở bán lại. Ban quản trị như Business.
 
 create or replace function public.kit_limit() returns integer
@@ -124,6 +125,38 @@ begin
 end $function$;
 
 -- ---------------------------------------------------------------------------
+-- Hồ sơ da
+-- ---------------------------------------------------------------------------
+create or replace function public.skin_profile_limit() returns integer
+language sql stable set search_path = '' as $$
+  select case when public.is_premium() then 10 else 3 end
+$$;
+
+create or replace function public.skin_profiles_before_insert() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare
+  n integer;
+  lim integer := public.skin_profile_limit();
+begin
+  -- Khoá theo người dùng để hai lần thêm cùng lúc không vượt giới hạn
+  perform pg_advisory_xact_lock(hashtext('skin_profiles:' || new.user_id::text));
+  select count(*) into n from public.skin_profiles where user_id = new.user_id;
+  if n >= lim then
+    if not public.is_premium() then
+      raise exception 'Gói Miễn phí lưu được % hồ sơ da. Nâng cấp gói Pro để lưu tới 10 hồ sơ.', lim;
+    end if;
+    raise exception 'Bạn đã lưu tối đa % hồ sơ da.', lim;
+  end if;
+  new.name := btrim(new.name);
+  if n = 0 then
+    new.is_default := true;
+  elsif new.is_default then
+    update public.skin_profiles set is_default = false where user_id = new.user_id and is_default;
+  end if;
+  return new;
+end $$;
+
+-- ---------------------------------------------------------------------------
 -- Lượt phân tích và so sánh nhãn
 -- ---------------------------------------------------------------------------
 -- Đếm riêng theo ngày (giờ Việt Nam): xoá một nhãn khỏi lịch sử không lấy lại được lượt.
@@ -139,26 +172,15 @@ create policy label_usage_own on public.label_usage for select to authenticated 
 revoke all on public.label_usage from anon, authenticated;
 grant select on public.label_usage to authenticated;
 
--- Lượt đã dùng trong tháng này giữ nguyên
-insert into public.label_usage (user_id, day, uses)
-select user_id, greatest((created_at at time zone 'Asia/Ho_Chi_Minh')::date, month), count(*)
-  from public.label_analyses where month = public.label_month() group by 1, 2;
-
 create or replace function public.my_label_quota() returns jsonb
 language sql stable security definer set search_path = '' as $$
-  with u as (
-    select coalesce(sum(uses), 0) as month,
-           coalesce(sum(uses) filter (where day = (now() at time zone 'Asia/Ho_Chi_Minh')::date), 0) as today
-      from public.label_usage where user_id = auth.uid() and day >= public.label_month()
-  )
-  select case
-    when public.is_business() then jsonb_build_object('used', today, 'limit', null, 'per', 'day')
-    when public.is_premium() then jsonb_build_object('used', today, 'limit', 30, 'per', 'day')
-    else jsonb_build_object('used', month, 'limit', 5, 'per', 'month') end
-  from u
+  select jsonb_build_object(
+    'used', coalesce((select uses from public.label_usage
+                       where user_id = auth.uid() and day = (now() at time zone 'Asia/Ho_Chi_Minh')::date), 0),
+    'limit', case when public.is_business() then null when public.is_premium() then 30 else 3 end)
 $$;
 
--- Ghi một lượt cho người đang đăng nhập, báo lỗi khi hết lượt. Chỉ các hàm bên dưới gọi.
+-- Ghi một lượt cho người đang đăng nhập, báo lỗi khi hết lượt trong ngày. Chỉ các hàm bên dưới gọi.
 create function public.take_label_use() returns void
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -168,10 +190,10 @@ begin
   perform pg_advisory_xact_lock(hashtextextended('label_usage:' || auth.uid(), 0));
   q := public.my_label_quota();
   if (q ->> 'used')::int >= (q ->> 'limit')::int then
-    if q ->> 'per' = 'day' then
+    if public.is_premium() then
       raise exception 'Gói Pro phân tích và so sánh tối đa % lượt mỗi ngày. Mai bạn dùng tiếp được, hoặc nâng lên gói Business để không giới hạn', q ->> 'limit';
     end if;
-    raise exception 'Gói Miễn phí phân tích tối đa % nhãn mỗi tháng. Nâng cấp gói Pro để phân tích 30 lượt mỗi ngày, hoặc mở lại các nhãn đã phân tích.', q ->> 'limit';
+    raise exception 'Gói Miễn phí phân tích tối đa % nhãn mỗi ngày. Mai bạn dùng tiếp được, hoặc nâng cấp gói Pro để phân tích 30 lượt mỗi ngày', q ->> 'limit';
   end if;
   insert into public.label_usage (user_id, day, uses) values (auth.uid(), (now() at time zone 'Asia/Ho_Chi_Minh')::date, 1)
   on conflict (user_id, day) do update set uses = public.label_usage.uses + 1;
