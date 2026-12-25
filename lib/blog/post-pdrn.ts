@@ -5,7 +5,7 @@ export const PDRN: Post = {
   title: 'PDRN là gì? DNA cá hồi dạng bôi có tác dụng không và có nên tự pha?',
   seo: 'PDRN là gì? Serum DNA cá hồi có tác dụng không',
   description: 'PDRN là các đoạn DNA tinh chế từ cá hồi. Dạng tiêm và dạng bôi khác nhau ra sao, bằng chứng tới cuối 2026, liều dùng và cách tự pha serum PDRN an toàn.',
-  group: 'tu-lam',
+  group: 'moi',
   published: '2026-12-25',
   art: { recipe: 'serum-cap-am-hyaluronic' },
   lead: 'PDRN là các đoạn DNA tinh chế, thường lấy từ cá hồi. Dạng tiêm do bác sĩ thực hiện đã có thử nghiệm trên người. Dạng bôi thì mới có vài nghiên cứu nhỏ, nên hãy coi serum PDRN là sản phẩm cấp ẩm và làm dịu, đừng chờ kết quả như tiêm.',

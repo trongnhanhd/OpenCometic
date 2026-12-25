@@ -8,12 +8,26 @@ import { SERUM_VITAMIN_C } from './post-vitamin-c.ts'
 import { THAM_NAM } from './post-tham-nam.ts'
 import { HANG_RAO_DA } from './post-hang-rao-da.ts'
 import { BAN_HANDMADE } from './post-ban-handmade.ts'
+import { NGUYEN_LIEU_MOI } from './post-nguyen-lieu-moi.ts'
+import { EXOSOME } from './post-exosome.ts'
+import { SPICULE } from './post-spicule.ts'
+import { THAY_RETINOL } from './post-thay-retinol.ts'
+import { NAD } from './post-nad.ts'
+import { PGA } from './post-pga.ts'
+import { LEN_MEN } from './post-len-men.ts'
+import { SERUM_PEPTIDE } from './post-peptide.ts'
+import { CHAT_CAM } from './post-chat-cam.ts'
 import { parse } from './markup.ts'
 import type { Post } from './types.ts'
 
 export { GROUPS, type Group, type Post } from './types.ts'
 
-export const POSTS: Post[] = [HOAT_CHAT_2026, HOC_LAM, TONER_NIACINAMIDE, SPA, PDRN, SERUM_VITAMIN_C, THAM_NAM, HANG_RAO_DA, BAN_HANDMADE]
+export const POSTS: Post[] = [
+  HOAT_CHAT_2026, HOC_LAM, TONER_NIACINAMIDE, SPA,
+  NGUYEN_LIEU_MOI, EXOSOME, SPICULE, THAY_RETINOL, NAD, PDRN,
+  SERUM_VITAMIN_C, SERUM_PEPTIDE, PGA, LEN_MEN,
+  THAM_NAM, HANG_RAO_DA, CHAT_CAM, BAN_HANDMADE,
+]
 
 export const postBySlug = (slug: string) => POSTS.find((p) => p.slug === slug)
 export const postHref = (p: Post) => `/blog/${p.slug}`

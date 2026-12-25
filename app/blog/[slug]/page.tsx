@@ -96,7 +96,7 @@ export default async function PostPage({ params }: Props) {
       {next.length > 0 && (
         <section aria-labelledby="doc-tiep">
           <h2 id="doc-tiep">Đọc tiếp</h2>
-          <div className="card-grid blog-next">{next.map((n) => <PostTile key={n.slug} post={n} art={arts[n.slug]} level="h3" />)}</div>
+          <div className="card-grid blog-next">{next.map((n) => <PostTile key={n.slug} post={n} art={arts[n.slug]} />)}</div>
         </section>
       )}
     </>
