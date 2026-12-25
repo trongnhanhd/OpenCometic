@@ -21,7 +21,7 @@ const out = cases.map((c: { text: string; productType: 'leave_on' | 'rinse_off';
     banned: r.hazards.filter((h) => h.id.startsWith('annex2-')).map((h) => [h.id.slice(7), h.level]).sort(),
     // Mức tính theo axit hoặc đại lượng khác thì bản Python chỉ nhắc đối chiếu, vì danh mục không có hệ số quy đổi
     over: r.catalog.filter((x) => x.eu.some((e) => e.status === 'not_allowed' || (e.status === 'exceeds' && e.rule.basis === 'as_is'))).map((x) => x.entry.inci_key).sort(),
-    hazards: r.hazards.filter((h) => !h.id.startsWith('annex2-')).map((h) => [h.id, h.level]).sort(),
+    hazards: r.hazards.filter((h) => !/^(annex2|library)-/.test(h.id)).map((h) => [h.id, h.level]).sort(),
   }
 })
 type Nhan = { items: Parameters<typeof decodeLabel>[0]; library: Parameters<typeof keyIngredients>[0] }

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { LICENSE_URL } from '@/lib/labels'
 import DocLayout from '@/components/DocLayout'
+import { BLOG_EDITOR } from '@/lib/seo'
 import { createPublicClient } from '@/lib/supabase/server'
 
 // Có số liệu đọc từ CSDL nên không dựng sẵn lúc build
@@ -26,7 +27,7 @@ async function facts(): Promise<string[]> {
 export default async function About() {
   const numbers = await facts()
   return (
-    <DocLayout title="Giới thiệu" toc={[{ id: 'dung-cong-thuc-mo', label: 'Dùng công thức mở' }, { id: 'kiem-duyet-an-toan', label: 'Kiểm duyệt an toàn' }, { id: 'tuong-thich-da', label: 'Độ tương thích với loại da' }, { id: 'giay-phep', label: 'Giấy phép' }]}>
+    <DocLayout title="Giới thiệu" toc={[{ id: 'dung-cong-thuc-mo', label: 'Dùng công thức mở' }, { id: 'kiem-duyet-an-toan', label: 'Kiểm duyệt an toàn' }, { id: 'tuong-thich-da', label: 'Độ tương thích với loại da' }, { id: 'blog', label: 'Ai viết blog' }, { id: 'giay-phep', label: 'Giấy phép' }]}>
         <p>
           OpenCosmetic là nơi cộng đồng chia sẻ công thức mỹ phẩm tự làm. Mỗi công thức ghi rõ tỷ lệ phần trăm, cách quy đổi ra gam,
           các bước, dụng cụ và nhãn thành phần INCI, để bạn có thể tải về và tự làm.
@@ -73,6 +74,11 @@ export default async function About() {
           trái ưu tiên, thành phần trùng với dị ứng bạn đã ghi, retinoid khi mang thai hoặc cho con bú (có xung đột thì tối đa 40 điểm).
           Sau khi dùng thử, bạn ghi nhận công thức hợp, bình thường hay không hợp với từng hồ sơ; các ghi nhận được tổng hợp ẩn danh
           theo loại da bên cạnh điểm tự động, ghi chú kèm theo chỉ bạn xem được.
+        </p>
+        <h2 id="blog">Ai viết blog</h2>
+        <p>
+          Bài trên <Link href="/blog">blog</Link> do nhóm biên tập OpenCosmetic soạn, nguồn tham khảo ghi ở cuối mỗi bài.
+          Phụ trách chuyên môn: <strong>{BLOG_EDITOR.name}</strong>, {BLOG_EDITOR.role}.
         </p>
         <h2 id="giay-phep">Giấy phép</h2>
         <p>

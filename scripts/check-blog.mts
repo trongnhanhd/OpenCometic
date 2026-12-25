@@ -11,7 +11,7 @@ import { POSTS, postBySlug, postsAboutIngredient, postsAboutRecipe } from '../li
 import { anchor, inline, minutes, parse, plain, texts, words } from '../lib/blog/markup.ts'
 import { FORMULA_TEMPLATES } from '../lib/formula-templates.ts'
 import { ARTICLE_SOURCES, ingredientArticle } from '../lib/ingredient-articles.ts'
-import { articleLd, fitTitle } from '../lib/seo.ts'
+import { articleLd, BLOG_EDITOR, fitTitle } from '../lib/seo.ts'
 
 const root = new URL('../', import.meta.url)
 const pages = new Set((readdirSync(new URL('app/', root), { recursive: true }) as string[]).map((f) => f.replaceAll('\\', '/')).filter((f) => /(^|\/)page\.tsx$/.test(f)).map((f) => `/${f.replace(/\/?page\.tsx$/, '')}`))
@@ -107,6 +107,9 @@ assert.ok(postsAboutIngredient('ing_niacinamide').length > 0 && postsAboutRecipe
 const ld = articleLd({ title: 'T', description: 'D', path: '/blog/x', published: '2026-12-25', section: 'S', words: 9 })
 assert.equal(ld.datePublished, '2026-12-25T08:00:00+07:00')
 assert.equal(ld.dateModified, ld.datePublished)
+// Google đọc được ai phụ trách chuyên môn; trang Giới thiệu phải có mục mà tên này dẫn tới
+assert.equal(ld.editor.name, BLOG_EDITOR.name)
+assert.match(readFileSync(new URL('app/about/page.tsx', root), 'utf8'), /id="blog"/)
 
 // Thư viện ảnh chia sẻ và thẻ hình đi cùng bài
 assert.ok(existsSync(new URL('app/blog/[slug]/opengraph-image.tsx', root)))

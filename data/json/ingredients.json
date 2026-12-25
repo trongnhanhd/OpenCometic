@@ -26868,7 +26868,7 @@
       "max": 1
     },
     "allergens": [],
-    "notes": "Quy định (EU) 2024/996: tối đa 1% và chỉ dùng cho sản phẩm bôi mặt, tay. Ức chế tyrosinase làm sáng da; dễ đổi màu nâu khi oxy hoá, có thể gây kích ứng, dị ứng.",
+    "notes": "Quy định (EU) 2024/996: tối đa 1% và chỉ dùng cho sản phẩm bôi mặt, tay. ASEAN và Việt Nam (từ 29/4/2028): 1% ở mặt, cổ, tay và sản phẩm rửa trôi, 0,2% ở sản phẩm lưu lại trên thân. Ức chế tyrosinase làm sáng da; dễ đổi màu nâu khi oxy hoá, có thể gây kích ứng, dị ứng.",
     "source_ids": [
       "src_cosing",
       "src_eu_2024_996"
@@ -26901,7 +26901,7 @@
     "allergens": [
       "soy"
     ],
-    "notes": "Quy định (EU) 2024/996: tối đa 0,007%. Isoflavone chống oxy hoá; nồng độ rất thấp, thường bán dạng dung dịch pha sẵn.",
+    "notes": "Tối đa 0,007%: Quy định (EU) 2024/996; ASEAN và Việt Nam từ 17/11/2027. Isoflavone chống oxy hoá; nồng độ rất thấp, thường bán dạng dung dịch pha sẵn.",
     "source_ids": [
       "src_cosing",
       "src_eu_2024_996"
@@ -26931,7 +26931,7 @@
     "allergens": [
       "soy"
     ],
-    "notes": "Quy định (EU) 2024/996: tối đa 0,02%. Isoflavone chống oxy hoá; thường bán dạng dung dịch pha sẵn.",
+    "notes": "Tối đa 0,02%: Quy định (EU) 2024/996; ASEAN và Việt Nam từ 17/11/2027. Isoflavone chống oxy hoá; thường bán dạng dung dịch pha sẵn.",
     "source_ids": [
       "src_cosing",
       "src_eu_2024_996"
@@ -58473,7 +58473,7 @@
       "max": 0.5
     },
     "allergens": [],
-    "notes": "Chất màu hồng đỏ tan nước. Màu thực phẩm E127; bay màu dưới ánh sáng.",
+    "notes": "Chất màu hồng đỏ tan nước. Màu thực phẩm E127; bay màu dưới ánh sáng. ASEAN và Việt Nam (từ 29/4/2028): tối đa 10% ở sản phẩm môi, 0,0025% ở kem đánh răng và sản phẩm chạm niêm mạc miệng.",
     "source_ids": [
       "src_cosing",
       "src_eu_annex_iv"
@@ -96332,11 +96332,11 @@
     ],
     "phase_hint": "oil",
     "typical_use_pct": {
-      "min": 0.01,
-      "max": 0.1
+      "min": 0.0,
+      "max": 0.0
     },
     "allergens": [],
-    "notes": "Silicone vòng bay hơi (hạn chế). Hiện hầu như chỉ còn ở dạng tạp chất trong silicone khác.",
+    "notes": "Silicone vòng, đã bị cấm. Phụ lục II/1388 của EU và ASEAN (công văn 647/QLD-MP năm 2026). Độc tính sinh sản, tích luỹ trong môi trường. Chỉ còn gặp ở dạng vết trong silicone khác; thay bằng isododecane hoặc dimethicone.",
     "source_ids": [
       "src_cosing"
     ],
@@ -106119,7 +106119,7 @@
       "max": 0.0
     },
     "allergens": [],
-    "notes": "Lọc UV cũ, đã bị cấm. Phụ lục II/1730. Từng là lọc UV (Enzacamene); bị cấm vì nghi gây rối loạn nội tiết.",
+    "notes": "Lọc UV cũ, đã bị cấm. Phụ lục II/1730 của EU; Phụ lục II/1723 của ASEAN, áp dụng từ 17/11/2028. Từng là lọc UV (Enzacamene); bị cấm vì nghi gây rối loạn nội tiết.",
     "source_ids": [
       "src_cosing"
     ],
@@ -106223,7 +106223,7 @@
       "max": 0.0
     },
     "allergens": [],
-    "notes": "Chất bảo quản cũ, đã bị cấm. Phụ lục II/1387.",
+    "notes": "Chất bảo quản cũ, đã bị cấm. Phụ lục II/1387 của EU; ASEAN chuyển sang danh mục cấm năm 2026.",
     "source_ids": [
       "src_cosing"
     ],
@@ -106249,7 +106249,7 @@
       "max": 0.0
     },
     "allergens": [],
-    "notes": "Chất kháng khuẩn, đã bị cấm. Phụ lục II/1602.",
+    "notes": "Chất kháng khuẩn, đã bị cấm. Phụ lục II/1602 của EU; ASEAN chuyển sang danh mục cấm năm 2026.",
     "source_ids": [
       "src_cosing"
     ],

@@ -4,7 +4,7 @@
  *   npx tsx scripts/gen-hazard-sql.ts > /tmp/hazard-data.sql
  */
 import {
-  FORMALDEHYDE_NAMES, FORMALDEHYDE_RELEASERS_NAMES, HYDROQUINONE_NAMES, NITROSATING_NAMES, SUM_RULES, COMBO_RULES, norm,
+  ANTIFUNGAL_NAMES, FORMALDEHYDE_NAMES, FORMALDEHYDE_RELEASERS_NAMES, HYDROQUINONE_NAMES, NITROSATING_NAMES, SUM_RULES, COMBO_RULES, norm,
 } from '../lib/hazards'
 
 const q = (s: string) => `'${s.replace(/'/g, "''")}'`
@@ -13,6 +13,7 @@ const sets: [string, string[]][] = [
   ['formaldehyde_releaser', FORMALDEHYDE_RELEASERS_NAMES],
   ['formaldehyde', FORMALDEHYDE_NAMES],
   ['hydroquinone', HYDROQUINONE_NAMES],
+  ['antifungal', ANTIFUNGAL_NAMES],
 ]
 const out: string[] = []
 out.push('insert into public.hazard_name_sets (set_id, inci_key, inci_name) values')
