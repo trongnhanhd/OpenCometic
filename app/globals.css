@@ -4342,6 +4342,20 @@ p.plan-note { margin-top: 0; } #goi ~ p.plan-note { margin-top: 1.5rem; }
 .blog-toc-fold { display: none; }
 .blog-hero .motion-btn { inset: 0.7rem 0.7rem auto auto; }
 .blog-tile .tile-pic .plant { height: 13rem; }
+.blog-jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+.blog-group { margin-bottom: 2.25rem; }
+.blog-group > h2 { margin: 0 0 0.9rem; scroll-margin-top: 110px; }
+/* Ba bài một hàng, máy tính bảng hai bài; hàng cuối thiếu bài thì giãn cho đầy */
+.blog-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.75rem 1.5rem; }
+@media (min-width: 861px) {
+  .blog-grid > * { grid-column: span 2; }
+  .blog-grid > :nth-child(3n + 1):nth-last-child(2), .blog-grid > :nth-child(3n + 2):last-child { grid-column: span 3; }
+  .blog-grid > :nth-child(3n + 1):last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 641px) and (max-width: 860px) {
+  .blog-grid > * { grid-column: span 3; }
+  .blog-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 .blog-next { grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); }
 .blog-layout .prose { max-width: 50rem; font-size: 1.0625rem; }
 .prose h3 { margin: 1.6rem 0 0.4rem; font-size: var(--t-lg); scroll-margin-top: 96px; }
@@ -4398,6 +4412,7 @@ p.plan-note { margin-top: 0; } #goi ~ p.plan-note { margin-top: 1.5rem; }
   .blog-hero :is(h1, h2) { font-size: 1.7rem; }
   .blog-hero-text { padding-block: 1.25rem 0.25rem; }
   .blog-hero-text > p { font-size: var(--t-md); }
+  .blog-hero .motion-btn { inset: auto 0.7rem 3.6rem auto; }
   .blog-layout .prose { padding: 0; }
   /* Bảng nhiều cột thành từng khối: ô đầu là tên, các ô sau có nhãn cột đứng trước */
   .prose .blog-table, .blog-table tbody, .blog-table tr, .blog-table :is(td, tbody th) { display: block; }
@@ -4409,7 +4424,8 @@ p.plan-note { margin-top: 0; } #goi ~ p.plan-note { margin-top: 1.5rem; }
   .prose .blog-bars li { grid-template-columns: 6.4rem minmax(0, 1fr) 2.8rem; }
   :is(.prose .blog-ings, .prose .blog-picks) > li { flex-basis: 8rem; }
   .blog-tile .tile-pic .plant { height: 7.25rem; }
-  .blog-next { grid-template-columns: minmax(0, 1fr); }
+  .blog-next, .blog-grid { grid-template-columns: minmax(0, 1fr); }
+  .blog-grid { gap: 0; }
   .blog-picks li:only-child a { grid-template-columns: 8.5rem minmax(0, 1fr); }
   .blog-picks li.recipe-tile { display: block; padding: 0; border: 0; }
 }
