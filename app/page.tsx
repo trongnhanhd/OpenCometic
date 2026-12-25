@@ -4,6 +4,7 @@ import { getViewer } from '@/lib/supabase/server'
 import { filtersHref, isFiltered, NO_FILTERS, parseFilters, type RawParams } from '@/lib/library-filters'
 import Icon, { type IconName } from '@/components/Icon'
 import ProTab from '@/components/recipes/ProTab'
+import { ProStrip } from '@/components/recipes/ProPicks'
 import RankStrip from '@/components/recipes/RankStrip'
 import LibraryBrowser from '@/components/recipes/LibraryBrowser'
 import LibraryResults, { LIBRARY_PAGE } from '@/components/recipes/LibraryResults'
@@ -89,6 +90,8 @@ async function Library({ sp }: { sp: Search }) {
     <>
       {filtersHref(filters) === filtersHref(NO_FILTERS) && <JsonLd data={SITE_LD} />}
       <LibraryBrowser filters={filters} tags={tags ?? []} hasSkin={!!skin}>
+        {/* Chỉ khi chưa lọc: người đang tìm thì thấy ngay kết quả */}
+        {!isFiltered(filters) && <ProStrip />}
         {results}
         {rank}
       </LibraryBrowser>
