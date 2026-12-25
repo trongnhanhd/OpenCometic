@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import Link from 'next/link'
+import { useState, type ReactNode } from 'react'
 import { subscribePremium } from '@/app/nang-cap/actions'
 import Icon from '@/components/Icon'
 import { formatVnd } from '@/lib/labels'
@@ -84,7 +85,7 @@ export default function PlanCards({ tiers, startCycle, loggedIn, code, suggest, 
                   {t.until && <p className="small muted m-0">Đang dùng, còn hạn đến {t.until}</p>}
                 </div>
               )}
-              <Points of={t.key} />
+              <Points of={t.key}>{t.key === 'business' && <li><Icon name="storefront" /> <Link href="/nang-cap/cua-hang-mau">Xem cửa hàng mẫu</Link></li>}</Points>
             </div>
           )
         })}
@@ -93,4 +94,6 @@ export default function PlanCards({ tiers, startCycle, loggedIn, code, suggest, 
   )
 }
 
-const Points = ({ of }: { of: PlanKey }) => <ul className="plan-points">{PLAN_CARDS[of].points.map((p) => <li key={p}><Icon name="check_circle" /> <span>{p}</span></li>)}</ul>
+const Points = ({ of, children }: { of: PlanKey; children?: ReactNode }) => (
+  <ul className="plan-points">{PLAN_CARDS[of].points.map((p) => <li key={p}><Icon name="check_circle" /> <span>{p}</span></li>)}{children}</ul>
+)

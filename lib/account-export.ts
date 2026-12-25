@@ -35,6 +35,7 @@ export const EXPORT_SOURCES: ExportSource[] = [
   { key: 'ingredient_watches', table: 'ingredient_watches', owner: 'user_id', label: 'Theo dõi nguyên liệu' },
   { key: 'label_analyses', table: 'label_analyses', owner: 'user_id', label: 'Phân tích thành phần mỹ phẩm' },
   { key: 'label_usage', table: 'label_usage', owner: 'user_id', label: 'Lượt phân tích nhãn mỗi ngày' },
+  { key: 'upgrade_asks', table: 'upgrade_asks', owner: 'user_id', label: 'Tính năng Pro đã bấm xem' },
   { key: 'member_areas', table: 'member_areas', owner: 'user_id', label: 'Khu vực của tôi' },
   { key: 'ingredient_offers', table: 'ingredient_offers', owner: 'user_id', label: 'Tin chia lẻ' },
   { key: 'offer_requests', table: 'offer_requests', owner: 'user_id', label: 'Yêu cầu chia lẻ' },

@@ -78,6 +78,7 @@ export default async function MyShopPage() {
         <div className="card panel">
           <p>Gói Business gồm mọi quyền lợi của Pro, thêm khuyến mãi riêng cho cửa hàng và chương trình tiếp thị liên kết.</p>
           {onSale ? <Link className="btn pill" href="/nang-cap#business">Xem gói Business</Link> : <p className="muted m-0">Gói Business chưa mở bán.</p>}
+          <p className="small m-0 mt-s"><Link href="/nang-cap/cua-hang-mau">Xem một cửa hàng mẫu</Link></p>
         </div>
       </>
     )

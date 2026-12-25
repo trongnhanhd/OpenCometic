@@ -16,6 +16,7 @@ import { CATEGORY, DIFFICULTY } from '@/lib/labels'
 import { categoryIcon, forumIcon } from '@/lib/tile-icons'
 import LoginLink from '@/components/auth/LoginLink'
 import TimeAgo from '@/components/TimeAgo'
+import { ProAside } from '@/components/recipes/ProPicks'
 
 export const dynamic = 'force-dynamic'
 const DESCRIPTION = 'Thảo luận về công thức, hoạt chất, sản phẩm mỹ phẩm; tin luật và tin tức ngành mỹ phẩm có dẫn nguồn.'
@@ -274,6 +275,7 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
             </ol>
           </div>
         )}
+        <ProAside />
         {members.length > 0 && (
           <div className="card forum-side">
             <h2><Icon name="groups" /> Thành viên tích cực tuần này</h2>

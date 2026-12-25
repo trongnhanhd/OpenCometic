@@ -1,9 +1,13 @@
 // Kiểm tra quy cách gói lẻ, bộ mua kèm và hộp nâng cấp Pro. Chạy: node scripts/check-kit-pro.mts
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { KIT_ADDONS, KIT_DEFAULT_G, KIT_SIZES, batchesText, kitAddons, kitTotals, retailPack, shownPack, type KitItem, type KitQuote } from '../lib/kit-orders.ts'
 import { formatVnd } from '../lib/labels.ts'
 import { FORMULA_TEMPLATES } from '../lib/formula-templates.ts'
 import { PLAN_ROWS, PRO_RECIPES, planDeal } from '../lib/plans.ts'
+import { FEATURED_PRO, featuredWeek } from '../lib/featured-pro.ts'
+import { SAMPLE, sampleOrder, sampleReport } from '../lib/sample-shop.ts'
+import { total } from '../lib/shop-report.ts'
 import { PRO_ASK, proAsk, proRows, type ProAsk } from '../lib/pro-upgrade.ts'
 
 assert.equal(formatVnd(145000), '145.000 đ')
@@ -44,4 +48,25 @@ for (const k of Object.keys(PRO_ASK) as ProAsk[]) {
 assert.equal(PRO_RECIPES, FORMULA_TEMPLATES.filter((t) => t.idea && !t.notRecommended).length, 'số Công thức Pro ghi trên trang nâng cấp phải đúng')
 // Gói cao hơn không bao giờ thiếu quyền của gói thấp hơn
 for (const r of PLAN_ROWS) assert.ok((r.free === false || r.pro !== false) && (r.pro === false || r.business !== false), r.label)
+// Công thức Pro giới thiệu ở trang chủ: đúng là Công thức Pro, không lặp, mỗi tuần bốn loại sản phẩm khác nhau
+const proBySlug = new Map(FORMULA_TEMPLATES.filter((t) => t.idea && !t.notRecommended).map((t) => [t.slug, t]))
+for (const week of FEATURED_PRO) {
+  for (const slug of week) assert(proBySlug.has(slug), `${slug} không còn là Công thức Pro, hãy thay trong lib/featured-pro.ts`)
+  assert.equal(new Set(week.map((slug) => proBySlug.get(slug)!.category)).size, week.length, week.join(', '))
+}
+assert.equal(new Set(FEATURED_PRO.flat()).size, FEATURED_PRO.flat().length)
+// 23:59 Chủ nhật và 0:00 thứ Hai theo giờ Việt Nam
+assert.notEqual(featuredWeek(Date.parse('2026-12-27T16:59:00Z')), featuredWeek(Date.parse('2026-12-27T17:00:00Z')))
+assert.equal(featuredWeek(Date.parse('2026-12-27T17:00:00Z')), featuredWeek(Date.parse('2027-01-03T16:59:00Z')))
+
+// Cửa hàng mẫu: các con số trên trang khớp nhau
+const sample = sampleOrder()
+assert.deepEqual(sample, { discount: 48000, paid: 272000, commission: 27200, kept: 244800 })
+assert.equal(SAMPLE.price - sample.discount - sample.commission, sample.kept)
+assert.deepEqual([total(sampleReport()).orders, total(sampleReport()).revenue_vnd, total(sampleReport()).commission_vnd], [27, 27 * 272000, 13 * 27200])
+
+// Mỗi tính năng Pro bấm được phải ghi được vào upgrade_asks, nếu không số liệu quản trị thiếu
+const allowed = readFileSync(new URL('../supabase/migrations/20270209000000_upgrade_signals.sql', import.meta.url), 'utf8').match(/check \(ask in \(([^)]+)\)/)![1]
+assert.deepEqual(allowed.match(/\w+/g)!.sort(), Object.keys(PRO_ASK).sort())
+
 console.log('Bộ kit và hộp nâng cấp Pro: đạt.')

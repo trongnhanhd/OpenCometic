@@ -28,9 +28,9 @@ export default function ProUpgrade({ why, startPlan, loggedIn, onClose }: { why:
 
   useEffect(() => {
     let live = true
-    loadProPlans().catch((): Result<ProPlan[]> => ({ ok: false, error: OFFLINE })).then((x) => { if (live) setPlans(x) })
+    loadProPlans(why).catch((): Result<ProPlan[]> => ({ ok: false, error: OFFLINE })).then((x) => { if (live) setPlans(x) })
     return () => { live = false }
-  }, [round])
+  }, [round, why])
 
   const onPaid = useCallback(() => { setPaid(true); router.refresh() }, [router])
 
