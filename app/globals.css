@@ -3212,9 +3212,10 @@ form.editor label.water-check { margin: 0 0 1rem; }
 }
 
 /* Trang cộng đồng: đăng nhanh, đánh giá, bảng chấm bài */
-.quick-post { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.75rem; margin-bottom: 0.8rem; flex-wrap: wrap; }
-.quick-post input[name='title'] { flex: 1 1 14rem; min-width: 0; }
-.quick-post select { flex: 0 1 11rem; }
+.ask-box { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0.9rem; margin-bottom: 0.8rem; color: var(--ink); text-decoration: none; border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); background: color-mix(in srgb, var(--accent) 5%, var(--card)); }
+.ask-field { flex: 1 1 auto; min-width: 0; padding: 0.6rem 1rem; border: 1px solid var(--line); border-radius: 1.3rem; background: var(--card); color: var(--muted); font-size: 0.95rem; line-height: 1.35; }
+.ask-box > .btn { flex: none; }
+.ask-box:hover .ask-field, .ask-box:focus-visible .ask-field { border-color: var(--accent); }
 /* Cộng đồng: tìm và sắp xếp một hàng; các ô chủ đề đều nhau, kín hàng */
 .forum-filter { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; margin-bottom: 0.8rem; container-type: inline-size; }
 .forum-find { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
@@ -3234,19 +3235,48 @@ form.editor label.water-check { margin: 0 0 1rem; }
   .topic-row .chip { flex: none; padding: 0.35rem 0.7rem; }
 }
 @media (max-width: 640px) {
-  .quick-post .avatar { display: none; }
-  .quick-post select { flex: 1 1 8rem; min-width: 0; }
+  .ask-box { flex-wrap: wrap; gap: 0.6rem; }
+  .ask-box .avatar { display: none; }
+  .ask-box > .ask-field { flex-basis: 100%; }
+  .ask-box > .btn { flex: 1 1 100%; justify-content: center; }
   .forum-find select { flex-basis: 9.5rem; width: 9.5rem; padding-left: 0.8rem; font-size: 0.9rem; }
   .post-list .post-head { flex-wrap: nowrap; gap: 0.6rem; }
   .post-list .post-head .chips { width: auto; justify-content: flex-end; }
 }
 .post-list .post-card { gap: 0.4rem; }
-.post-list .post-foot { padding-top: 0; border-top: 0; }
+.post-list .post-foot { padding-top: 0; border-top: 0; flex-wrap: wrap; gap: 0.5rem 1rem; }
+.post-pulse, .post-go { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
+.post-go { margin-left: auto; }
+.post-source { display: inline-flex; align-items: center; gap: 0.25rem; white-space: nowrap; }
+.recipe-post { border-left: 3px solid var(--accent); }
+.post-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.post-facts > li { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.6rem; border-radius: 0.5rem; background: color-mix(in srgb, var(--accent) 9%, var(--card)); font-size: 0.82rem; white-space: nowrap; }
+.post-facts .icon { font-size: 1rem; color: var(--accent); }
+.time-ago { cursor: help; white-space: nowrap; }
+.chip.chip-library { background: color-mix(in srgb, var(--accent) 14%, var(--card)); color: var(--accent); border-color: transparent; font-weight: 600; }
+@media (max-width: 640px) {
+  .recipe-post .post-go { width: 100%; justify-content: space-between; gap: 0.4rem; }
+  .recipe-post .post-go .btn { padding: 0.3rem 0.7rem; font-size: 0.82rem; }
+  .recipe-post .post-source { font-size: 0.85rem; }
+  .post-pulse { gap: 0.3rem 0.7rem; }
+}
+.forum-side { display: grid; gap: 0.6rem; }
+.forum-side h2 { display: flex; align-items: center; gap: 0.4rem; margin: 0; font-size: 1.05rem; }
+.forum-side h2 .icon { color: var(--accent); }
+.forum-side p { margin: 0; }
+.hot-list, .member-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.hot-list > li { display: grid; gap: 0.1rem; min-width: 0; }
+.hot-list a { overflow-wrap: anywhere; font-weight: 600; font-size: 0.92rem; line-height: 1.35; text-decoration: none; }
+.hot-list a:hover { text-decoration: underline; }
+.member-list > li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.6rem; align-items: center; }
+.member-list .avatar { width: 32px; height: 32px; font-size: 0.75rem; grid-row: 1 / span 2; }
+.member-list .user-link { overflow-wrap: anywhere; line-height: 1.3; }
+.member-list > li > .tiny { grid-column: 2; }
 .stars { display: inline-flex; align-items: center; gap: 0.1rem; }
 .stars .icon { font-size: 1rem; color: var(--line); }
 .stars .icon.on { color: var(--st-warning, #e8a700); }
 .stars .icon.on, .star-pick .star.on .icon { --icon-line: none; --icon-full: inline; }
-.stars .mono { margin-left: 0.3rem; color: var(--muted); }
+.stars .mono, .stars > .small { margin-left: 0.3rem; color: var(--muted); letter-spacing: 0; }
 .review-line { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; margin: 0.2rem 0; }
 .review-fields { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
 .post-form .field.star-pick, .star-pick { display: flex; flex-direction: row; align-items: center; gap: 0.2rem; flex-wrap: wrap; border: 0; padding: 0; }
