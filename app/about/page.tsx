@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { LICENSE_URL } from '@/lib/labels'
 import DocLayout from '@/components/DocLayout'
 import { createPublicClient } from '@/lib/supabase/server'
@@ -25,7 +26,7 @@ async function facts(): Promise<string[]> {
 export default async function About() {
   const numbers = await facts()
   return (
-    <DocLayout title="Giới thiệu" eyebrow="Về dự án" icon="spa" toc={[{ id: 'dung-cong-thuc-mo', label: 'Dùng công thức mở' }, { id: 'kiem-duyet-an-toan', label: 'Kiểm duyệt an toàn' }, { id: 'tuong-thich-da', label: 'Độ tương thích với loại da' }, { id: 'giay-phep', label: 'Giấy phép' }, { id: 'mien-tru-trach-nhiem', label: 'Miễn trừ trách nhiệm' }]}>
+    <DocLayout title="Giới thiệu" toc={[{ id: 'dung-cong-thuc-mo', label: 'Dùng công thức mở' }, { id: 'kiem-duyet-an-toan', label: 'Kiểm duyệt an toàn' }, { id: 'tuong-thich-da', label: 'Độ tương thích với loại da' }, { id: 'giay-phep', label: 'Giấy phép' }]}>
         <p>
           OpenCosmetic là nơi cộng đồng chia sẻ công thức mỹ phẩm tự làm. Mỗi công thức ghi rõ tỷ lệ phần trăm, cách quy đổi ra gam,
           các bước, dụng cụ và nhãn thành phần INCI, để bạn có thể tải về và tự làm.
@@ -39,14 +40,10 @@ export default async function About() {
           <li><strong>Đóng góp lại:</strong> đánh giá, chia sẻ ảnh, hoặc sao chép thành bản phái sinh để cải tiến.</li>
         </ol>
         <h2 id="kiem-duyet-an-toan">Kiểm duyệt an toàn</h2>
-        <ul>
-          <li>Mọi công thức và cảnh báo mới đều ở trạng thái chờ duyệt. Không có đường tự động duyệt.</li>
-          <li>Chỉ điều hành viên và quản trị viên được duyệt. Người tạo cảnh báo không tự duyệt cảnh báo của mình, tác giả không tự xuất bản công thức của mình.</li>
-          <li>Ngoại lệ: khi trang chỉ có một quản trị viên, người đó tự duyệt được công thức của mình. Cảnh báo của công thức vẫn phải duyệt và hiện cho mọi người.</li>
-          <li>Một công thức chỉ được xuất bản khi mọi cảnh báo mức “Nguy hiểm” liên quan đã được duyệt. Quy tắc này được cơ sở dữ liệu tự chặn.</li>
-          <li>Cảnh báo nguy hiểm đang chờ duyệt vẫn được hiển thị kèm nhãn, để không giấu rủi ro.</li>
-          <li>Mọi lần chuyển trạng thái đều được ghi lại.</li>
-        </ul>
+        <p>
+          Mọi công thức và cảnh báo mới đều chờ điều hành viên duyệt, không có đường tự động duyệt, và người viết không tự duyệt bài của mình.
+          Các bước duyệt, <Link href="/transparency#ai-duoc-duyet">ngoại lệ</Link>, số liệu và giới hạn trách nhiệm nằm ở trang <Link href="/transparency">Minh bạch kiểm duyệt</Link>.
+        </p>
         <h2 id="tuong-thich-da">Độ tương thích với loại da</h2>
         <p className="small">Xem thêm <a href="/skin-research">Nghiên cứu hồ sơ da</a>: hoạt chất theo vấn đề da và khung công thức gợi ý theo hồ sơ.</p>
         <p>
@@ -82,12 +79,6 @@ export default async function About() {
           Công thức và cảnh báo được chia sẻ theo <a href={LICENSE_URL} rel="license">Creative Commons Ghi công – Chia sẻ tương tự 4.0 (CC BY-SA 4.0)</a>.
           Bạn được sao chép, chỉnh sửa và phân phối lại, kể cả cho mục đích thương mại, miễn là ghi nguồn và chia sẻ bản phái sinh theo
           cùng giấy phép. File tải về đã kèm sẵn dòng ghi nguồn.
-        </p>
-        <h2 id="mien-tru-trach-nhiem">Miễn trừ trách nhiệm</h2>
-        <p>
-          Công thức là khung phổ thông, chưa qua kiểm nghiệm vi sinh hay độ ổn định. Sản phẩm có nước luôn cần chất bảo quản phổ rộng
-          và vệ sinh nghiêm ngặt. Luôn thử trên vùng da nhỏ trước khi dùng. Muốn bán sản phẩm, bạn phải đáp ứng quy định mỹ phẩm hiện hành
-          (tại Việt Nam: công bố sản phẩm mỹ phẩm theo quy định của Bộ Y tế).
         </p>
     </DocLayout>
   )

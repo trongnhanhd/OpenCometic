@@ -367,7 +367,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             {locked && <Link href={`/recipes/${r.slug}/mua`}>Đi chợ cho một mẻ</Link>}
             {canMake && <Link href={`/recipes/${r.slug}/make`}>Làm từng bước</Link>}
             {published && <Link href={user ? `/my/batches?recipe=${encodeURIComponent(r.id)}#them-me` : `/login?next=${encodeURIComponent(`/my/batches?recipe=${r.id}`)}`}>Thêm vào nhật ký mẻ</Link>}
-            {isFavorite && <Link href="/my/favorites">Xem công thức đã lưu</Link>}
+            {isFavorite && <Link href="/my/collections#yeu-thich">Xem công thức đã lưu</Link>}
           </div>
           <div>
             <strong>Cải tiến</strong>

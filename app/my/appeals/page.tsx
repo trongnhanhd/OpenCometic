@@ -25,7 +25,6 @@ export default async function MyAppealsPage() {
 
   return (
     <>
-      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Kháng nghị</span></nav>
       <header className="page-head">
       <h1>Kháng nghị</h1>
       <p className="lead">

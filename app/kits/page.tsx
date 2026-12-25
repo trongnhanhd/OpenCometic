@@ -9,7 +9,7 @@ import { REGION, loadProvinces, myArea } from '@/lib/sharing'
 import { loadTrust } from '@/lib/trust'
 import { discountText } from '@/lib/promotions'
 import { loadOffers, type Offer } from '@/lib/shops'
-import { KIT_REQUEST_STATUS, KIT_SELECT, KIT_STATUS, fmtBatch, kitIncludes, kitPrice, type Kit } from '@/lib/kits'
+import { KIT_SELECT, fmtBatch, kitIncludes, kitPrice, type Kit } from '@/lib/kits'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
@@ -42,15 +42,7 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
   const kits = (data ?? []) as unknown as Kit[]
   const trust = await loadTrust(supabase, kits.map((k) => k.seller_id))
 
-  const [{ data: mineData }, { data: myReqData }] = user
-    ? await Promise.all([
-        supabase.from('recipe_kits').select(KIT_SELECT).eq('seller_id', user.id).order('created_at', { ascending: false }).limit(100),
-        supabase.from('kit_requests').select('id, kit_id, quantity, status, created_at, kit:recipe_kits(id, title)').eq('user_id', user.id).order('created_at', { ascending: false }).limit(50),
-      ])
-    : [{ data: [] }, { data: [] }]
-  const mine = (mineData ?? []) as unknown as Kit[]
-  type MyReq = { id: number; kit_id: number; quantity: number; status: string; created_at: string; kit: { id: number; title: string } | null }
-  const myReqs = (myReqData ?? []) as unknown as MyReq[]
+  const { count: mine } = user ? await supabase.from('recipe_kits').select('id', { count: 'exact', head: true }).eq('seller_id', user.id) : { count: 0 }
 
   return (
     <div className="layout-side">
@@ -111,57 +103,16 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
             ))}
           </ul>
         )}
-
-        {user && (mine.length > 0 || myReqs.length > 0) && (
-          <section className="detail-section" aria-labelledby="cua-toi">
-            <div className="section-head"><h2 id="cua-toi">Của tôi</h2></div>
-            {mine.length > 0 && (
-              <div className="table-wrap data-table mb-m">
-                <table>
-                  <thead><tr><th>Bộ kit đang bán</th><th>Công thức</th><th className="num">Giá</th><th>Trạng thái</th></tr></thead>
-                  <tbody>
-                    {mine.map((k) => (
-                      <tr key={k.id}>
-                        <td><Link className="row-title" href={`/kits/${k.id}`}>{k.title}</Link><div className="row-sub">{fmtBatch(k.batch_g)}</div></td>
-                        <td className="small"><Link href={`/recipes/${k.recipe?.slug}`}>{k.recipe?.title_vi}</Link></td>
-                        <td className="num">{kitPrice(k)}</td>
-                        <td><span className={`chip${k.status === 'hidden' ? ' danger' : k.status === 'open' ? ' mint' : ''}`}>{KIT_STATUS[k.status]}</span></td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-            {mine.length > 0 && !isPremium && <p className="notice small">Gói Pro của bạn đã hết hạn nên các bộ kit trên không hiện với người khác. <Link href="/nang-cap#goi">Gia hạn Pro</Link></p>}
-            {myReqs.length > 0 && (
-              <ul className="tight-list small">
-                {myReqs.map((x) => (
-                  <li key={x.id}>
-                    Bạn đặt {x.quantity} bộ <Link href={`/cua-toi/don-hang?don=${x.id}#don-${x.id}`}>{x.kit?.title ?? `bộ kit #${x.kit_id}`}</Link>: <strong>{KIT_REQUEST_STATUS[x.status]}</strong> <span className="muted">· {fmtTime(x.created_at)}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        )}
       </div>
 
       <aside className="side-panel">
-        {user && (
-          <div className="card panel">
-            <h2 className="aside-title"><Icon name="local_shipping" /> Đơn của tôi</h2>
-            <ul className="tool-list">
-              <li><Link href="/cua-toi/don-hang">Đơn mua bộ kit</Link></li>
-              {mine.length > 0 && <li><Link href="/cua-toi/don-hang?ban=1">Đơn khách đặt bộ kit của tôi</Link></li>}
-            </ul>
-          </div>
-        )}
         <div className="card panel">
           <h2 className="aside-title"><Icon name="add_circle" /> Đăng bán bộ kit</h2>
           <p className="small m-0">
             Mở trang công thức bạn muốn làm kit, kéo tới mục <strong>Bộ kit</strong> và chọn “Đăng bán bộ kit”.
             {isPremium ? ' Bạn đang có gói Pro nên đăng được ngay.' : ' Chỉ thành viên gói Pro đăng bán được.'}
           </p>
+          {!!mine && <p className="small m-0 mt-s"><Link href="/cua-toi/don-hang?ban=1#bo-kit">Quản lý {mine} bộ kit của bạn</Link></p>}
           {!isPremium && <p className="m-0 mt-s"><Link className="btn pill small-btn" href="/nang-cap#goi" data-pro="kit" aria-haspopup="dialog">Nâng cấp Pro</Link></p>}
         </div>
         <div className="card panel tonal small">

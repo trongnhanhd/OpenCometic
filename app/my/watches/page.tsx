@@ -53,7 +53,6 @@ export default async function WatchesPage() {
 
   return (
     <>
-      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Theo dõi nguyên liệu</span></nav>
       <header className="page-head">
         <h1>Theo dõi nguyên liệu</h1>
         <p className="lead">

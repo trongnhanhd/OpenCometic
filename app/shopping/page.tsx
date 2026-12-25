@@ -227,9 +227,6 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
   return (
     <article>
       <BasketMemory query={basketQuery(basket)} />
-      <nav className="crumbs small" aria-label="Đường dẫn">
-        <Link prefetch={false} href="/ingredients">Nguyên liệu</Link><span aria-hidden="true">/</span><span>Giỏ đi chợ</span>
-      </nav>
       <header className="page-head">
         <h1>Giỏ đi chợ</h1>
         <p className="lead">Thêm thứ cần mua, trang tự gộp và trừ phần đã có trong tủ.</p>

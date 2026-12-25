@@ -46,7 +46,6 @@ export default async function AccountPage() {
   return (
     <div className="narrow-page account-page">
       <header className="page-head">
-        <p className="small muted m-0"><Link href="/my">Trang của tôi</Link> / Tài khoản</p>
         <h1>Tài khoản và bảo mật</h1>
         <p className="lead">Cách bạn đăng nhập, gói đang dùng, dữ liệu của bạn và xoá tài khoản.</p>
       </header>

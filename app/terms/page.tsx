@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <DocLayout title="Điều khoản sử dụng" eyebrow="Pháp lý" icon="gavel" updated="18/12/2026" toc={[{ id: 've-opencosmetic', label: '1. Về OpenCosmetic' }, { id: 'khong-phai-tu-van-y-te-hay-chung-nhan-an-toan', label: '2. Không phải tư vấn y tế hay chứng nhận an toàn' }, { id: 'ban-san-pham-tu-lam', label: '3. Bán sản phẩm tự làm' }, { id: 'noi-dung-ban-dang', label: '4. Nội dung bạn đăng' }, { id: 'cong-thuc-premium-va-doc-quyen', label: '5. Công thức Pro và độc quyền' }, { id: 'tai-khoan', label: '6. Tài khoản' }, { id: 'thay-doi-dieu-khoan', label: '7. Thay đổi điều khoản' }, { id: 'lien-he', label: '8. Liên hệ' }]}>
+    <DocLayout title="Điều khoản sử dụng" updated="18/12/2026" toc={[{ id: 've-opencosmetic', label: '1. Về OpenCosmetic' }, { id: 'khong-phai-tu-van-y-te-hay-chung-nhan-an-toan', label: '2. Không phải tư vấn y tế hay chứng nhận an toàn' }, { id: 'ban-san-pham-tu-lam', label: '3. Bán sản phẩm tự làm' }, { id: 'noi-dung-ban-dang', label: '4. Nội dung bạn đăng' }, { id: 'cong-thuc-premium-va-doc-quyen', label: '5. Công thức Pro và độc quyền' }, { id: 'tai-khoan', label: '6. Tài khoản' }, { id: 'thay-doi-dieu-khoan', label: '7. Thay đổi điều khoản' }, { id: 'lien-he', label: '8. Liên hệ' }]}>
         <h2 id="ve-opencosmetic">1. Về OpenCosmetic</h2>
         <p>
           OpenCosmetic là cộng đồng chia sẻ công thức mỹ phẩm tự làm. Khi dùng trang web, bạn đồng ý với các điều khoản dưới đây và{' '}

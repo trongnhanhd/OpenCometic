@@ -30,10 +30,8 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
   const { supabase, user, isPremium } = await getViewer()
   const head = (
     <header className="page-head">
-      <span className="chip doc-eyebrow"><Icon name="compare_arrows" /> Gói Pro ✦</span>
       <h1>So sánh hai bảng thành phần</h1>
       <p className="lead">Dán hai nhãn để xem bên nào ít điểm cần lưu ý hơn, hợp loại da của bạn hơn, và hai sản phẩm khác nhau ở chất nào.</p>
-      <div className="chips"><Link className="chip" href="/giai-ma-nhan"><Icon name="arrow_back" /> Phân tích một nhãn</Link></div>
     </header>
   )
   if (!isPremium)

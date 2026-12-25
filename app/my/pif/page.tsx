@@ -64,9 +64,6 @@ export default async function PifListPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <nav className="crumbs small" aria-label="Đường dẫn">
-        <Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Hồ sơ sản phẩm (PIF)</span>
-      </nav>
       <RecipeJourney
         slug={preview?.recipe.slug}
         next={preview && !preview.dossier && preview.rules.length > 0

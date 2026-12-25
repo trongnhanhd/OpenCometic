@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 import { Playfair_Display, Raleway, Red_Hat_Mono } from 'next/font/google'
@@ -22,6 +23,7 @@ import { menuGroups, type MarketOpen } from '@/lib/features'
 import SkinProfileProvider from '@/components/skin/SkinProfileProvider'
 import { loadMySkin } from '@/lib/my-skin'
 import { MarketProvider } from '@/components/MarketContext'
+import SectionTabs from '@/components/SectionTabs'
 import SiteJourney from '@/components/journey/SiteJourney'
 import { loadMarketOpen } from '@/lib/market-open'
 
@@ -84,7 +86,7 @@ async function Nav({ market }: { market: MarketOpen }) {
             ? <NavGroup key={g.key} group={g} />
             // Nhóm chỉ còn một trang thì vào thẳng, không cần danh sách
             : <NavLink key={g.key} className="nav-solo" href={g.items[0].href} also={g.also}><Icon name={g.icon} /><span>{g.label}</span></NavLink>)}
-          <NavLink className="nav-solo" href={mineHref}><Icon name="person" /><span>Của tôi</span></NavLink>
+          <NavLink className="nav-solo" href={mineHref} also={['/cua-toi', '/notifications']}><Icon name="person" /><span>Của tôi</span></NavLink>
         </div>
         <div className="nav-user">
           <span className="nav-theme"><ThemeToggle compact /></span>
@@ -148,6 +150,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <SkinProfileProvider initial={skin} loggedIn={!!viewer?.user}>
             <main className="container">
               {autoName && <NameNudge name={autoName} />}
+              {/* Trang dựng sẵn (vd. /offline) chưa biết tham số địa chỉ nên cần Suspense */}
+              <Suspense><SectionTabs loggedIn={!!viewer?.user} /></Suspense>
               {children}
             </main>
           </SkinProfileProvider>

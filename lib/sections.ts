@@ -1,0 +1,148 @@
+/**
+ * Trang nào đi cùng trang nào: mỗi khu là một hàng tab ở đầu trang (components/SectionTabs.tsx) và một nhóm ô ở trang Của tôi.
+ * Mỗi trang chỉ thuộc một khu. Thêm trang mới thì thêm vào đây hoặc vào ALONE: node scripts/check-sections.mts
+ */
+import type { IconName } from '../components/Icon.tsx'
+import type { MarketKey } from './features.ts'
+
+export type SectionTab = {
+  /** có thể kèm ?tham-số: tab chỉ sáng khi địa chỉ đang mở có đúng tham số đó */
+  href: string
+  label: string
+  icon: IconName
+  /** một dòng ở trang Của tôi */
+  hint?: string
+  pro?: boolean
+  /** cần tài khoản: khách bấm thì hộp đăng nhập mở tại chỗ */
+  member?: boolean
+  /** chỉ hiện khi khu mua bán đó đã có dữ liệu */
+  needs?: MarketKey
+}
+export type Section = { key: string; label: string; /** khu riêng của thành viên: có lối về trang Của tôi */ mine?: boolean; tabs: SectionTab[] }
+
+export const SECTIONS = [
+  {
+    key: 'cong-thuc', label: 'Công thức',
+    tabs: [
+      { href: '/', label: 'Thư viện mở', icon: 'science' },
+      { href: '/?tab=pro', label: 'Công thức Pro', icon: 'auto_awesome', pro: true },
+      { href: '/mau-cong-thuc', label: 'Mẫu theo loại sản phẩm', icon: 'layers' },
+    ],
+  },
+  {
+    key: 'tao', label: 'Tạo công thức',
+    tabs: [
+      { href: '/lab', label: 'Phòng pha chế', icon: 'blender' },
+      { href: '/recipes/new', label: 'Tạo công thức', icon: 'edit', member: true },
+      { href: '/recipes/dong-gop', label: 'Đóng góp công thức', icon: 'share', member: true },
+    ],
+  },
+  {
+    key: 'tra-cuu', label: 'Tra cứu thành phần',
+    tabs: [
+      { href: '/ingredients', label: 'Thư viện nguyên liệu', icon: 'biotech' },
+      { href: '/ingredients/compare', label: 'So sánh nguyên liệu', icon: 'compare_arrows' },
+      { href: '/giai-ma-nhan', label: 'Phân tích nhãn', icon: 'verified' },
+      { href: '/giai-ma-nhan/so-sanh', label: 'So sánh hai nhãn', icon: 'compare_arrows', pro: true },
+      { href: '/giai-ma-nhan/danh-muc', label: 'Danh mục INCI', icon: 'search' },
+      { href: '/legal', label: 'Quy định 6 khu vực', icon: 'gavel' },
+    ],
+  },
+  {
+    key: 'lan-da', label: 'Làn da',
+    tabs: [
+      { href: '/skin-match', label: 'Hợp với làn da', icon: 'biotech' },
+      { href: '/my/skin', label: 'Hồ sơ da', icon: 'face', member: true },
+      { href: '/skin-research', label: 'Nghiên cứu về da', icon: 'menu_book' },
+    ],
+  },
+  {
+    key: 'mua', label: 'Mua và trao đổi',
+    tabs: [
+      { href: '/suppliers', label: 'Nơi mua', icon: 'storefront', needs: 'suppliers' },
+      { href: '/kits', label: 'Bộ kit', icon: 'inventory_2', needs: 'kits' },
+      { href: '/sharing', label: 'Chia lẻ', icon: 'share', needs: 'sharing' },
+      { href: '/sharing/wanted', label: 'Tin cần', icon: 'search', needs: 'sharing' },
+      { href: '/group-buys', label: 'Mua chung', icon: 'groups', needs: 'group_buys' },
+      { href: '/shopping', label: 'Giỏ đi chợ', icon: 'shopping_cart', hint: 'Danh sách mua cho nhiều công thức' },
+      { href: '/cua-toi/don-hang', label: 'Đơn đã mua', icon: 'local_shipping', hint: 'Bộ kit đã đặt, theo dõi giao hàng', member: true, needs: 'orders' },
+    ],
+  },
+  {
+    key: 'hoc', label: 'Học tự pha',
+    tabs: [
+      { href: '/guide', label: 'Bắt đầu từ đây', icon: 'flag' },
+      { href: '/equipment', label: 'Dụng cụ và thao tác', icon: 'handyman' },
+    ],
+  },
+  {
+    key: 'cong-dong', label: 'Cộng đồng',
+    tabs: [
+      { href: '/community', label: 'Diễn đàn', icon: 'forum' },
+      { href: '/feed', label: 'Đang theo dõi', icon: 'dynamic_feed', hint: 'Công thức mới của tác giả bạn theo dõi', member: true },
+    ],
+  },
+  {
+    key: 'xuong', label: 'Xưởng', mine: true,
+    tabs: [
+      { href: '/my/pantry', label: 'Tủ nguyên liệu', icon: 'inventory_2', hint: 'Đang có gì, hạn dùng, làm được công thức nào' },
+      { href: '/my/equipment', label: 'Dụng cụ', icon: 'handyman', hint: 'Dụng cụ bạn có' },
+      { href: '/my/batches', label: 'Nhật ký mẻ', icon: 'menu_book', hint: 'pH, mùi, màu theo tuần' },
+      { href: '/my/prices', label: 'Bảng giá', icon: 'payments', hint: 'Giá bạn mua, để tính chi phí mỗi mẻ' },
+      { href: '/my/sources', label: 'Nguồn riêng', icon: 'eco', hint: 'Nguyên liệu tự tìm, tự chiết, tự ngâm' },
+      { href: '/my/watches', label: 'Theo dõi nguyên liệu', icon: 'notifications', hint: 'Báo khi giảm giá hoặc có nguồn gần bạn' },
+      { href: '/my/pif', label: 'Hồ sơ PIF', icon: 'assignment', hint: 'Bộ giấy tờ trước khi gia công', pro: true },
+    ],
+  },
+  {
+    key: 'ban-hang', label: 'Bán hàng', mine: true,
+    tabs: [
+      { href: '/cua-toi/don-hang?ban=1', label: 'Đơn và bộ kit', icon: 'local_shipping', hint: 'Đơn khách đặt, bộ kit bạn đang bán' },
+      { href: '/my/cua-hang', label: 'Cửa hàng', icon: 'storefront', hint: 'Khuyến mãi và hoa hồng, gói Business', needs: 'shops' },
+      { href: '/my/cua-hang/bao-cao', label: 'Báo cáo', icon: 'bar_chart', hint: 'Khách tới từ đâu, kênh nào ra đơn', needs: 'shops' },
+      { href: '/my/trang-rieng', label: 'Trang riêng', icon: 'explore', hint: 'Địa chỉ @ten để đặt ở mạng xã hội, gói Pro' },
+      { href: '/my/tiep-thi', label: 'Tiếp thị liên kết', icon: 'sell', hint: 'Giới thiệu bộ kit, nhận hoa hồng', needs: 'shops' },
+      { href: '/my/gioi-thieu', label: 'Giới thiệu bạn bè', icon: 'share', hint: 'Mã của bạn, hoa hồng và rút tiền' },
+    ],
+  },
+  {
+    key: 'tai-khoan', label: 'Tài khoản', mine: true,
+    tabs: [
+      { href: '/my/account', label: 'Tài khoản và bảo mật', icon: 'manage_accounts', hint: 'Email đăng nhập, tải dữ liệu, xoá tài khoản' },
+      { href: '/notifications', label: 'Thông báo', icon: 'notifications', hint: 'Phản hồi, kết quả duyệt, nhắc việc' },
+      { href: '/my/appeals', label: 'Kháng nghị', icon: 'gavel', hint: 'Quyết định kiểm duyệt bạn chưa đồng ý' },
+    ],
+  },
+  {
+    key: 'du-an', label: 'Về dự án',
+    tabs: [
+      { href: '/about', label: 'Giới thiệu', icon: 'spa' },
+      { href: '/transparency', label: 'Minh bạch kiểm duyệt', icon: 'monitoring' },
+      { href: '/governance', label: 'Quy chế', icon: 'groups' },
+      { href: '/terms', label: 'Điều khoản', icon: 'gavel' },
+      { href: '/privacy', label: 'Quyền riêng tư', icon: 'lock' },
+    ],
+  },
+] as const satisfies Section[]
+
+export type SectionKey = (typeof SECTIONS)[number]['key']
+export const section = (key: SectionKey): Section => SECTIONS.find((s) => s.key === key)!
+
+/** Trang đứng riêng: trang nhập liệu, trang chuyển hướng, trang mở từ một nút cụ thể */
+export const ALONE = [
+  '/my', '/my/collections', '/my/favorites', '/login', '/nang-cap', '/nang-cap/cua-hang-mau', '/en', '/offline', '/top', '/exclusive', '/huy-thu',
+  '/community/new', '/ingredients/propose', '/kits/new', '/suppliers/lien-ket', '/skin-match/ban-do', '/lab/phieu', '/cua-toi/don-hang/phieu',
+]
+
+/** Trang đang mở thuộc khu nào, tab nào. Nhiều tab cùng đường dẫn thì chọn tab khớp nhiều tham số nhất. */
+export function sectionOf(path: string, query: { get(name: string): string | null }): { section: Section; tab: SectionTab } | null {
+  let best: { section: Section; tab: SectionTab; n: number } | null = null
+  for (const s of SECTIONS as readonly Section[])
+    for (const tab of s.tabs) {
+      const [p, q] = tab.href.split('?')
+      if (p !== path) continue
+      const params = [...new URLSearchParams(q)]
+      if (params.every(([k, v]) => query.get(k) === v) && (!best || params.length > best.n)) best = { section: s, tab, n: params.length }
+    }
+  return best && { section: best.section, tab: best.tab }
+}

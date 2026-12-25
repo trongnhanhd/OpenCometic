@@ -656,8 +656,6 @@ a.chip:hover { border-color: var(--accent); }
 .recipe-steps li { margin-bottom: 0.6rem; }
 .recipe-aside { display: grid; gap: 1rem; align-content: start; }
 .recipe-aside .license { margin-top: 0 !important; border-radius: var(--radius-lg); }
-.recipe-aside .legal-cta h3 { font-size: 1rem; font-family: var(--font-body); font-weight: 600; margin: 0; display: flex; gap: 0.4rem; align-items: center; }
-.recipe-aside .legal-cta h3 .icon { color: var(--accent); }
 .panel dl.facts { font-size: 0.9rem; gap: 0.55rem 1rem; }
 .recipe-tabs, .layout-2 > *, .formula-card { min-width: 0; }
 .formula-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); margin: 0.5rem 0 1rem; }
@@ -1084,14 +1082,6 @@ label.field select { font-weight: 400; background: var(--surface-lowest); }
 .admin-tabs a { display: flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.65rem 0.75rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; text-align: center; }
 .admin-tabs a:hover { border-color: var(--accent); }
 .admin-tabs a.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.admin-nav { display: flex; align-items: center; gap: 0.75rem; margin: -0.5rem 0 1.75rem; padding: 0.5rem; background: var(--card); border: 1px solid var(--line); border-radius: 999px; }
-.admin-nav-label { flex: none; padding: 0.35rem 0 0.35rem 0.6rem; color: var(--muted); font-size: 0.85rem; }
-.admin-nav-links { display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: none; }
-.admin-nav-links::-webkit-scrollbar { display: none; }
-.admin-nav-links a { display: inline-flex; align-items: center; gap: 0.3rem; white-space: nowrap; padding: 0.35rem 0.75rem; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: 0.88rem; transition: background-color var(--ease-state), color var(--ease-state); }
-.admin-nav-links a .icon { font-size: 17px; }
-.admin-nav-links a:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
-.admin-nav-links a.active { color: var(--on-mint); background: var(--mint-container); font-weight: 600; }
 .admin-sublinks { margin-top: 0; }
 .queue-grid .shortcut { position: relative; }
 .queue-count { position: absolute; top: 0.6rem; right: 0.7rem; min-width: 24px; height: 24px; padding: 0 0.4rem; border-radius: 999px; background: var(--coral, #F25C3B); color: #fff; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
@@ -1179,8 +1169,6 @@ a.chip.danger:hover { border-color: var(--danger); }
 .chip.status-published { background: var(--mint-container); color: var(--on-mint); border-color: transparent; }
 .chip.status-rejected { background: var(--danger-bg); color: var(--danger); border-color: transparent; }
 @media (max-width: 640px) {
-  .admin-nav { border-radius: var(--radius-lg); flex-direction: column; align-items: stretch; }
-  .admin-nav-label { display: none; }
   .admin-tabs a { flex-direction: column; gap: 0.15rem; padding: 0.5rem 0.25rem; font-size: 0.78rem; font-weight: 500; }
 }
 /* .warning.warning khớp mọi khối cảnh báo nên đè màu "Nguy hiểm"; tăng độ ưu tiên cho mức nguy hiểm và thông tin */
@@ -1516,7 +1504,7 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .stability-card { margin: 0.8rem 0; border-radius: var(--radius-lg); }
 .comment-form { margin-top: 0.8rem; }
 .propose-warning { margin-top: 1.5rem; }
-.license + .license, .legal-cta + .license { margin-top: 1rem; }
+.license + .license { margin-top: 1rem; }
 .batch-meta { margin: 0.25rem 0; }
 .batch-meta .chip { margin-left: 0.3rem; }
 .batch-log { padding-left: 1.1rem; line-height: 1.6; }
@@ -2490,7 +2478,6 @@ tr.cmp-group th { background: var(--surface-low); text-align: left; }
 .sim-top h3 { margin: 0; font-size: 1rem; line-height: 1.35; }
 .sim-bar { height: 6px; border-radius: 3px; background: var(--surface); overflow: hidden; }
 .sim-bar > span { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
-.legal-cta { margin: 0.75rem 0 1rem; }
 .plain-list { list-style: none; padding: 0; margin: 0.25rem 0; display: grid; gap: 0.3rem; }
 
 /* Thử ổn định nhanh */
@@ -3471,7 +3458,7 @@ button.fit-pill { cursor: pointer; }
 .slip-sign { grid-template-columns: repeat(3, auto minmax(4rem, 1fr)); }
 @media (max-width: 640px) { .slip-sign { grid-template-columns: auto 1fr; } }
 @media print {
-  .admin-tabs, .admin-nav { display: none; }
+  .admin-tabs { display: none; }
   .slip { margin: 0; padding: 0; border: 0; }
   .slip + .slip { break-before: page; }
   .slip-table { break-inside: auto; } .slip-table tr { break-inside: avoid; }
@@ -3606,6 +3593,10 @@ nav.lib-more { margin: 1rem 0 4rem; padding-top: 0.9rem; border-top: 1px solid v
   .lib-actions { flex-direction: column-reverse; align-items: stretch; }
   .lib-actions .btn { min-height: 44px; }
   .tray-fab-in { padding: 0.55rem 0.95rem; font-size: 0.9rem; }
+}
+@media (max-width: 360px) {
+  .lib-actions .btn { padding-inline: 0.55rem; }
+  .lib-actions .tray-btn { min-width: 0; }
 }
 
 /* Ngăn kéo đặt bộ kit một bước (components/kit/KitDrawer) */
@@ -3831,3 +3822,26 @@ p.plan-note { margin-top: 0; } #goi ~ p.plan-note { margin-top: 1.5rem; }
 .sample-shop .link-rows { padding: 0.35rem 1rem; }
 .sample-shop .link-rows li:first-child { border-top: 0; }
 @media (max-width: 900px) { .sample-shop { grid-template-columns: minmax(0, 1fr); } }
+
+/* Hàng tab của khu đang xem (SectionTabs, AdminTabs): viên thuốc, để khác tab gạch chân nằm trong trang */
+.section-tabs { display: flex; gap: 0.25rem; margin: -0.35rem 0 1.1rem; padding: 0.25rem; overflow-x: auto; scrollbar-width: none; background: var(--card); border: 1px solid var(--line); border-radius: 999px; }
+.section-tabs::-webkit-scrollbar { display: none; }
+.section-tabs a { flex: none; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.35rem 0.75rem; border-radius: 999px; color: var(--muted); font-size: 0.88rem; text-decoration: none; white-space: nowrap; transition: background-color var(--ease-state), color var(--ease-state); }
+.section-tabs a .icon { font-size: 17px; }
+.section-tabs a:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.section-tabs a[aria-current] { color: var(--on-mint); background: var(--mint-container); font-weight: 600; }
+.section-tabs .section-back { padding-left: 0.55rem; border-right: 1px solid var(--line); border-radius: 999px 0 0 999px; color: var(--ink); }
+.section-tabs + .crumbs { margin-top: 0; }
+/* Điện thoại đã có nút Của tôi ở thanh dưới */
+@media (max-width: 900px) { .section-tabs .section-back { display: none; } }
+@media (max-width: 640px) { .section-tabs { margin: 0 0 0.9rem; } .section-tabs a { padding: 0.45rem 0.7rem; } }
+
+.new-collection { margin: 0.75rem 0 1.5rem; }
+.new-collection > summary, .follow-box > summary { display: flex; align-items: center; gap: 0.4rem; cursor: pointer; font-weight: 600; list-style: none; }
+.new-collection > summary::-webkit-details-marker, .follow-box > summary::-webkit-details-marker { display: none; }
+.follow-box { margin-bottom: 1rem; }
+.follow-box .follow-list { margin-top: 0.75rem; }
+.queue-idle { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1rem; margin: 0.75rem 0 1.5rem; }
+.queue-idle a { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--muted); text-decoration: none; }
+.queue-idle a:hover { color: var(--accent); text-decoration: underline; }
+.hub-tabs button .count-pill { margin-left: 0.4rem; padding: 0.05rem 0.5rem; font-size: 0.75rem; }

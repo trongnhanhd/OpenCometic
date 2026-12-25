@@ -95,7 +95,6 @@ export default async function MySourcesPage({ searchParams }: { searchParams: Pr
 
   return (
     <>
-      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Nguồn nguyên liệu riêng</span></nav>
       <header className="page-head">
         <h1>Nguồn nguyên liệu riêng</h1>
         <p className="lead">

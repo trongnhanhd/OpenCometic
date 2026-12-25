@@ -81,7 +81,6 @@ export default async function SkinProfiles() {
 
   return (
     <div className="narrow-page skin-page">
-      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Hồ sơ da</span></nav>
       <header className="page-head">
       <h1>Hồ sơ da</h1>
       <p className="lead">

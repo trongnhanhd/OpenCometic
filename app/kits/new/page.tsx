@@ -67,7 +67,7 @@ export default async function NewKitPage({ searchParams }: { searchParams: Promi
           <p className="small">Tạm dừng một bộ kit để đăng bộ mới, hoặc lên Business để bán không giới hạn.</p>
           <div className="row">
             <Link className="btn pill" href="/nang-cap#business">Xem gói Business</Link>
-            <Link className="btn secondary pill" href="/kits#cua-toi">Bộ kit của tôi</Link>
+            <Link className="btn secondary pill" href="/cua-toi/don-hang?ban=1#bo-kit">Bộ kit của tôi</Link>
           </div>
         </div>
       </article>

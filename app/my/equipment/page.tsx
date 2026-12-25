@@ -42,7 +42,6 @@ export default async function MyEquipmentPage() {
 
   return (
     <>
-      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Bộ dụng cụ</span></nav>
       <header className="page-head">
         <div className="head-row">
           <h1 className="m-0">Bộ dụng cụ của tôi</h1>

@@ -14,7 +14,7 @@ const num = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 2 
 
 export default function SkinResearchPage() {
   return (
-    <DocLayout title="Nghiên cứu hồ sơ da" eyebrow="Nghiên cứu" icon="biotech" toc={[{ id: 'muc-bang-chung', label: 'Mức bằng chứng' }, ...Object.keys(CONCERN_ACTIVES).map((c) => ({ id: c, label: label(CONCERN, c) })), { id: 'khung-cong-thuc', label: 'Khung công thức theo hồ sơ' }, { id: 'nguon-tham-khao-chinh', label: 'Nguồn tham khảo chính' }]}>
+    <DocLayout title="Nghiên cứu hồ sơ da" toc={[{ id: 'muc-bang-chung', label: 'Mức bằng chứng' }, ...Object.keys(CONCERN_ACTIVES).map((c) => ({ id: c, label: label(CONCERN, c) })), { id: 'khung-cong-thuc', label: 'Khung công thức theo hồ sơ' }, { id: 'nguon-tham-khao-chinh', label: 'Nguồn tham khảo chính' }]}>
         <p>
           Tổng hợp hoạt chất có trong thư viện nguyên liệu OpenCosmetic theo từng vấn đề da: nồng độ thường dùng, pH, mức bằng chứng,
           điều cần thận trọng và giới hạn pháp lý. Lưu <Link href="/my/skin">hồ sơ da</Link> để nhận kế hoạch hoạt chất và khung công thức

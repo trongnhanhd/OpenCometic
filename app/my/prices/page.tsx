@@ -48,7 +48,6 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
 
   return (
     <>
-      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Bảng giá</span></nav>
       <header className="page-head">
       <h1>Bảng giá nguyên liệu của tôi</h1>
       <p className="lead">

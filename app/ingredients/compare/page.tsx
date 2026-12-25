@@ -166,9 +166,6 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
 
   return (
     <article>
-      <nav className="crumbs small" aria-label="Đường dẫn">
-        <Link href="/ingredients">Nguyên liệu</Link><span aria-hidden="true">/</span><span>So sánh</span>
-      </nav>
       <header className="page-head">
         <h1>So sánh nguyên liệu</h1>
         <p className="lead">

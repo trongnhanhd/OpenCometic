@@ -28,7 +28,7 @@ export default async function ShopReportPage({ searchParams }: { searchParams: P
     <>
       <header className="page-head">
         <h1>Báo cáo cửa hàng</h1>
-        <p className="lead">Khách tới từ đâu và kênh nào ra đơn. <Link href="/my/cua-hang">Về Cửa hàng của tôi</Link></p>
+        <p className="lead">Khách tới từ đâu và kênh nào ra đơn.</p>
       </header>
 
       <div className="tabs-row mb-m">

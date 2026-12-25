@@ -89,11 +89,6 @@ export default async function SharingPage({ searchParams }: { searchParams: Prom
         </header>
         <Flash />
 
-        <div className="tabs-row mb-m">
-          <span className="btn pill small-btn" aria-current="page">Tin chia lẻ</span>
-          <Link className="btn secondary pill small-btn" href="/sharing/wanted">Tin cần{wanted.length ? ` (${wanted.length})` : ''}</Link>
-        </div>
-
         {wanted.length > 0 && (
           <div className="share-block mt-0 mb-m">
             <div className="section-head"><h2 className="m-0 h3-size">Thành viên đang cần{tinh ? ` ở ${provName.get(tinh)}` : ''}</h2><Link className="small" href={`/sharing/wanted${tinh ? `?tinh=${tinh}` : '?tinh=all'}`}>Xem tất cả</Link></div>

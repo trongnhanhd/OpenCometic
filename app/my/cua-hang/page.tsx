@@ -103,9 +103,8 @@ export default async function MyShopPage() {
         <div><dt>Hoa hồng cần trả</dt><dd>{formatVnd(dueTotal)}</dd></div>
       </dl>
       <p className="small">
-        <Link href="/my/cua-hang/bao-cao">Báo cáo theo kênh</Link> · <Link href="/cua-toi/don-hang?ban=1">Đơn khách đặt</Link> · <Link href="/kits#cua-toi">Bộ kit của tôi</Link>
+        <Link href="/cua-toi/don-hang?ban=1#bo-kit">Bộ kit đang bán</Link>
         {shops.map((s) => <span key={s.id}> · <Link href={`/suppliers/${s.id}/quan-ly`}>{s.name}</Link></span>)}
-        {' '}· <Link href="/my/trang-rieng">Trang riêng</Link>
         {shops.length === 0 && <> · <Link href="/suppliers/lien-ket">Liên kết cửa hàng</Link></>}
       </p>
 

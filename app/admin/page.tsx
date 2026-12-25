@@ -89,6 +89,10 @@ export default async function AdminPage() {
     { href: '/admin/nominations', title: 'Đề cử điều hành viên', hint: 'đang mở', icon: 'groups', count: openNominations, admin: true },
   ]
 
+  const mine = queues.filter((q) => !q.admin || isAdmin)
+  const busy = mine.filter((q) => q.count)
+  const idle = mine.filter((q) => !q.count)
+
   return (
     <div>
       <header className="page-head">
@@ -99,19 +103,23 @@ export default async function AdminPage() {
       </header>
       <Flash />
       {isAdmin && <AdminOverview stats={stats as AdminStats | null} orders={(packing ?? []) as OrderToPack[]} toPack={kitsToShip ?? 0} />}
-      <nav className="tile-grid queue-grid" aria-label="Việc cần xử lý">
-        {queues.filter((q) => !q.admin || isAdmin).map((q) => {
-          const cls = `shortcut${q.count ? ' has-count' : ''}`
-          const body = (
-            <>
+      {busy.length > 0 && (
+        <nav className="tile-grid queue-grid" aria-label="Việc cần xử lý">
+          {busy.map((q) => (
+            <Link key={q.title} className="shortcut has-count" href={q.href}>
               <Icon name={q.icon} />
-              <span><strong>{q.title}</strong><span className="small muted">{q.count ? `${q.count} ${q.hint}` : q.count === 0 ? 'Không có việc chờ' : q.hint}</span></span>
-              {!!q.count && <span className="queue-count" aria-hidden="true">{q.count}</span>}
-            </>
-          )
-          return <Link key={q.title} className={cls} href={q.href}>{body}</Link>
-        })}
-      </nav>
+              <span><strong>{q.title}</strong><span className="small muted">{q.count} {q.hint}</span></span>
+              <span className="queue-count" aria-hidden="true">{q.count}</span>
+            </Link>
+          ))}
+        </nav>
+      )}
+      {idle.length > 0 && (
+        <nav className="queue-idle small" aria-label="Không có việc chờ">
+          <span className="muted">{busy.length > 0 ? 'Không có việc chờ:' : 'Không có việc nào đang chờ.'}</span>
+          {idle.map((q) => <Link key={q.title} href={q.href}><Icon name={q.icon} /> {q.title}</Link>)}
+        </nav>
+      )}
 
       <section className="admin-section">
         <div className="section-head"><h2>Khu mua bán</h2></div>
@@ -121,18 +129,6 @@ export default async function AdminPage() {
             <Link className="shortcut" href="/admin/premium#gia">
               <Icon name="workspace_premium" />
               <span><strong>Quản trị gói</strong><span className="small muted">{planHint}</span></span>
-            </Link>
-          )}
-          {isAdmin && (
-            <Link className="shortcut" href="/admin/bo-kit?muc=cai-dat">
-              <Icon name="inventory_2" />
-              <span><strong>Bộ kit của OpenCosmetic</strong><span className="small muted">Giá dụng cụ, phí gửi, thời gian giữ hàng</span></span>
-            </Link>
-          )}
-          {isAdmin && (
-            <Link className="shortcut" href="/admin/link-mua">
-              <Icon name="shopping_cart" />
-              <span><strong>Link mua Shopee, Lazada</strong><span className="small muted">Nhập link tiếp thị, xem lượt bấm</span></span>
             </Link>
           )}
           {areas.map((a) => (

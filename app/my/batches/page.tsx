@@ -55,7 +55,6 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/my">Của tôi</Link><span aria-hidden="true">/</span><span>Nhật ký mẻ</span></nav>
       <header className="page-head">
         <div className="head-row">
           <h1 className="m-0">Nhật ký mẻ</h1>
