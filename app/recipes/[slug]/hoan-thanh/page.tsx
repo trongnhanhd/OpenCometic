@@ -32,7 +32,7 @@ export default async function FinishPage({ params }: { params: Promise<{ slug: s
     : journey.finished && waits.length
     ? { title: 'Phần của bạn đã xong', text: `Hồ sơ sẵn sàng. Còn lại: ${waits.join(', ')}.` }
     : journey.finished
-    ? { title: 'Bạn đã đi hết 9 chặng', text: 'Công thức, mẻ thử và hồ sơ đều đã xong.' }
+    ? { title: 'Bạn đã đi hết 9 bước', text: 'Công thức, mẻ thử và hồ sơ đều đã xong.' }
     : made
       ? { title: 'Công thức đã xong để bạn tự dùng', text: 'Thử trên vùng da nhỏ 24–48 giờ trước khi dùng thường xuyên và ghi kết quả theo dõi khi tới ngày. Muốn tặng rộng rãi hoặc bán thì làm tiếp hồ sơ.' }
       : { title: 'Còn thiếu mẻ thử', text: 'Làm ít nhất một mẻ nhỏ và ghi lại, rồi quay lại đây.' }
@@ -80,7 +80,7 @@ export default async function FinishPage({ params }: { params: Promise<{ slug: s
         ))}
       </div>
 
-      <h2>Các chặng</h2>
+      <h2>Các bước</h2>
       <ul className="finish-list card">
         {journey.stops.map((s, i) => {
           return (

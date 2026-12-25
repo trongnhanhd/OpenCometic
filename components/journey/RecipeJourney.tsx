@@ -8,11 +8,11 @@ import JourneyBar from './JourneyBar'
 import OwnMap from './OwnMap'
 
 /**
- * Bản đồ của một công thức đã lưu, của mình hay của người khác: cột biểu tượng ở mép trái trang.
- * card: thêm khung việc tiếp theo ngay trong trang, cho trang cần chỉ rõ lối sang chặng sau, chỉ với người soạn; 'now': chỉ khi còn việc bắt buộc.
+ * Bản đồ của một công thức đã lưu, của mình hay của người khác: thanh việc ở cuối màn hình.
+ * card: thêm khung việc tiếp theo ngay trong trang, cho trang cần chỉ rõ lối sang bước sau, chỉ với người soạn.
  * next: thay việc tiếp theo khi trang đang mở chính là nơi làm việc đó, để nút không dẫn về chỗ đang đứng.
  */
-export default async function RecipeJourney({ slug, card = false, next }: { slug: string | null | undefined; card?: boolean | 'now'; next?: Partial<Task> }) {
+export default async function RecipeJourney({ slug, card = false, next }: { slug: string | null | undefined; card?: boolean; next?: Partial<Task> }) {
   if (!slug) return null
   const { supabase, user } = await getViewer()
   if (!user) return null
@@ -23,11 +23,11 @@ export default async function RecipeJourney({ slug, card = false, next }: { slug
   const found = (await loadJourneys(supabase, user.id, [{ ...r, foreign }], true)).get(r.id)
   if (!found) return null
   const task = next && found.task.stop === 'dossier' ? { ...found.task, ...next } : found.task
-  const journey: Journey = { ...found, task, stops: found.stops.map((s) => (s.key === task.stop ? { ...s, guide: task } : s)) }
+  const journey: Journey = { ...found, task, stops: found.stops.map((s) => (s.key === task.stop && task !== found.task ? { ...s, guide: task, tasks: [task] } : s)) }
   return (
     <>
       <OwnMap slug={foreign ? undefined : r.slug} />
-      {card && !foreign && !(card === 'now' && journey.rest) && <NextCard journey={journey} />}
+      {card && !foreign && <NextCard journey={journey} />}
       <JourneyBar journey={journey} slug={r.slug} name={r.title_vi} foreign={foreign} />
     </>
   )

@@ -46,6 +46,28 @@ export type EditorState = {
 }
 export type Option = { id: string; label: string; hint?: string }
 
+/** Các ô của ba bước đầu trong trình soạn; mọi ô còn lại nằm ở bước Kiểm tra. Yêu cầu và bộ kit trong design thì xếp riêng. */
+const STEP_FIELDS: (keyof EditorState)[][] = [
+  ['title_vi', 'category', 'product_type', 'default_batch_g', 'skin_types', 'target_regions'],
+  ['phases'],
+  ['steps', 'contains_water', 'ph_min', 'ph_max', 'equipment_ids'],
+]
+/** Những bước (0 tới 4) có ô đã khác lúc mở, để bản đồ báo bước nào đã sửa mà chưa lưu */
+export function changedSteps(start: EditorState, now: EditorState): number[] {
+  if (start === now) return []
+  const differ = (a: unknown, b: unknown) => a !== b && JSON.stringify(a) !== JSON.stringify(b)
+  const out = new Set<number>()
+  for (const k of Object.keys(now) as (keyof EditorState)[]) {
+    if (k === 'design' || !differ(start[k], now[k])) continue
+    const step = STEP_FIELDS.findIndex((f) => f.includes(k))
+    out.add(step < 0 ? 4 : step)
+  }
+  const [a, b] = [start.design, now.design]
+  if (differ([a.avoid, a.target_100g], [b.avoid, b.target_100g])) out.add(0)
+  if (differ(a.kit, b.kit)) out.add(3)
+  return [...out].sort()
+}
+
 /** Tag do hệ thống tự gắn, không cho chọn tay */
 export const AUTO_TAGS = ['vegan', 'nut_free', 'fragrance_free']
 
