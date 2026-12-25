@@ -9,6 +9,7 @@ import SkinMatchBadge from '@/components/skin/SkinMatchBadge'
 import WarningGroups from '@/components/WarningGroups'
 import UseNotes from './UseNotes'
 import Vial, { VialKey } from './Vial'
+import { recipePlants } from '@/lib/plants'
 import { vialLayers, vialShape } from '@/lib/vial'
 import { autoRole } from '@/lib/ingredients'
 import { CATEGORY, DIFFICULTY, LICENSE_NAME, LICENSE_URL, PRODUCT_TYPE, SKIN, label } from '@/lib/labels'
@@ -43,6 +44,7 @@ export default function RecipePreview({ r, buyKit, made, match }: {
   const items = r.phases.flatMap((p) => p.items)
   const count = new Set(items.map((i) => i.ingredient.id)).size
   const layers = vialLayers(items.map((i) => ({ id: i.ingredient.id, pct: Number(i.percentage), functions: i.ingredient.functions ?? [] })))
+  const plants = recipePlants(items.map((i) => i.ingredient.inci_name))
   const total = items.reduce((n, i) => n + i.percentage, 0)
   // Lời mời đăng nhập chen giữa bảng tỷ lệ, sau nửa số nguyên liệu
   const middle = items[Math.ceil(items.length / 2) - 1]?.id
@@ -84,8 +86,8 @@ export default function RecipePreview({ r, buyKit, made, match }: {
             {!!r.target_regions?.length && <div><dt>Đã kiểm tra quy định</dt><dd>{r.target_regions.map(regionName).join(', ')}</dd></div>}
           </dl>
         </div>
-        <figure className="recipe-hero-pic">
-          <Vial layers={layers} shape={vialShape(r.title_vi, r.category, r.product_type === 'rinse_off')} />
+        <figure className="recipe-hero-pic" data-cat={r.category}>
+          <Vial layers={layers} plants={plants} shape={vialShape(r.title_vi, r.category, r.product_type === 'rinse_off')} />
           {layers.length > 0 && <figcaption><VialKey layers={layers} /></figcaption>}
         </figure>
       </header>

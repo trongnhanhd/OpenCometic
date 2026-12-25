@@ -18,16 +18,16 @@ export default async function Image() {
       <div
         style={{
           width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 36,
-          padding: '64px 72px', background: 'linear-gradient(135deg, #F6FBF5 0%, #D9E6DD 100%)', color: '#171D1A',
+          padding: '64px 72px', background: '#FCD7E4', color: '#4B1030',
           fontFamily: font ? 'Be Vietnam Pro' : undefined,
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 24, fontSize: 48, color: '#006B4E' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 24, fontSize: 48, color: '#B31E66' }}>
           <BrandMark size={96} rounded />
           OpenCosmetic
         </div>
         <div style={{ display: 'flex', fontSize: 76, lineHeight: 1.15 }}>{TITLE}</div>
-        <div style={{ display: 'flex', fontSize: 34, color: '#3E4943' }}>{LEAD}</div>
+        <div style={{ display: 'flex', fontSize: 34, color: '#6B4F5E' }}>{LEAD}</div>
       </div>
     ),
     { ...size, fonts: font ? [{ name: 'Be Vietnam Pro', data: font, weight: 700, style: 'normal' }] : undefined },

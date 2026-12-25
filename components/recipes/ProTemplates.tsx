@@ -1,9 +1,10 @@
 import Link from 'next/link'
 import Icon from '@/components/Icon'
+import Plant from '@/components/Plant'
 import { TEMPLATE_CATEGORIES } from '@/lib/formula-templates'
 import { OPEN_TEMPLATES, PRO_TEMPLATES, TEMPLATE_CATEGORY_KEYS, proTemplatesHref, searchTemplates, templateCategory } from '@/lib/template-list'
 import TemplateList from './TemplateList'
-import { TEMPLATE_ICON } from '@/lib/tile-icons'
+import { TEMPLATE_PLANT } from '@/lib/tile-icons'
 
 /** Công thức ý tưởng dành cho gói Pro: chọn loại sản phẩm hoặc tìm, rồi mới hiện danh sách */
 export default function ProTemplates({ q = '', loai }: { q?: string; loai?: string }) {
@@ -28,8 +29,8 @@ export default function ProTemplates({ q = '', loai }: { q?: string; loai?: stri
       {!word && !cat ? (
         <div className="template-cats">
           {groups.map(({ c, list }) => (
-            <Link key={c} href={proTemplatesHref({ loai: c })} className="card template-card">
-              <Icon name={TEMPLATE_ICON[c]} className="tile-icon" />
+            <Link key={c} href={proTemplatesHref({ loai: c })} className="template-card in-bloom" data-cat={TEMPLATE_PLANT[c].cat}>
+              <Plant id={TEMPLATE_PLANT[c].plant} />
               <h3>{TEMPLATE_CATEGORIES[c].label}</h3>
               <span className="small muted">{TEMPLATE_CATEGORIES[c].hint}</span>
               <span className="small">{list.length} công thức</span>

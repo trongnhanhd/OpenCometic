@@ -1,5 +1,7 @@
-// Lọ phân lớp: phần trăm theo nhóm, chiều cao từng lớp và kiểu lọ. Chạy: node scripts/check-vial.mts
+// Lọ phân lớp và bó hoa: phần trăm theo nhóm, chiều cao từng lớp, kiểu lọ, cây theo nguyên liệu. Chạy: node scripts/check-vial.mts
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { PLANT_IDS, recipePlants, topFirst } from '../lib/plants.ts'
 import { LAYERS, doseLayers, layerName, vialLayers, vialShape } from '../lib/vial.ts'
 
 const it = (id: string, pct: number, ...functions: string[]) => ({ id, pct, functions })
@@ -43,5 +45,18 @@ for (const [title, cat, rinse, shape] of [
   ['Dầu gội khô dạng bột', 'hair_care', false, 'tin'], ['Sữa rửa mặt dạng gel dịu nhẹ', 'face_care', true, 'pump'], ['Son dưỡng môi', 'lip_care', false, 'stick'],
   ['Toner niacinamide 4%', 'skin_care', false, 'bottle'],
 ] as const) assert.equal(vialShape(title, cat, rinse), shape, title)
+
+// Cây sau lọ: chỉ cây có trong bảng thành phần, cây đặc trưng trước dầu nền, tối đa ba
+assert.deepEqual(recipePlants(['Aqua', 'Simmondsia Chinensis Seed Oil', 'Helianthus Annuus Seed Oil', 'Cocos Nucifera Oil', 'Rosa Canina Fruit Oil']), ['hoa-hong', 'huong-duong', 'dua'])
+assert.deepEqual(recipePlants(['Camellia Sinensis Leaf Extract']), ['tra-xanh'])
+assert.deepEqual(recipePlants(['Camellia Japonica Seed Oil']), ['tra-hoa'])
+assert.deepEqual(recipePlants(['Cera Alba', 'Sucrose']), ['mat-ong'])
+// Tên gần giống không được nhận nhầm; không có cây nào thì là bọt nước
+assert.deepEqual(recipePlants(['Aqua', 'Niacinamide', 'Melanin', 'Citric Acid', 'Coco-Glucoside', 'Cetearyl Olivate (and) Sorbitan Olivate']), ['bot-nuoc'])
+assert.deepEqual(topFirst(['ca-cao', 'xoai', 'huong-duong']), ['huong-duong', 'ca-cao', 'xoai'])
+assert.deepEqual(topFirst(['ca-cao', 'qua-bo', 'canh-hat']), ['ca-cao', 'qua-bo', 'canh-hat'])
+// Hình nào được gọi tên cũng phải có trong tệp hình
+const sprite = readFileSync(new URL('../public/hoa.svg', import.meta.url), 'utf8')
+for (const id of [...PLANT_IDS, 'hoa-sen']) assert.ok(sprite.includes(`<symbol id="${id}"`), `thiếu hình ${id}`)
 
 console.log('check-vial: đạt')

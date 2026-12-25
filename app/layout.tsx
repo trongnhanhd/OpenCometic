@@ -1,4 +1,5 @@
 import { Suspense } from 'react'
+import Plant from '@/components/Plant'
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 import { Be_Vietnam_Pro, Playfair_Display, Red_Hat_Mono } from 'next/font/google'
@@ -57,7 +58,7 @@ function Logo() {
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
-    { media: '(prefers-color-scheme: dark)', color: '#0C1612' },
+    { media: '(prefers-color-scheme: dark)', color: '#190D14' },
   ],
 }
 
@@ -162,6 +163,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {ready && <ProModal loggedIn={!!viewer?.user} isPremium={!!viewer?.isPremium} />}
         {/* Chân trang không tải trước: mỗi lần tải lại trang sẽ thêm chục request, dễ chạm giới hạn tần suất */}
         <footer className="site">
+          <Plant id="sen-nen" className="footer-sen" />
           <div className="container">
             <div className="footer-cols">
               <div>

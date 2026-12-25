@@ -2,18 +2,19 @@ import Link from 'next/link'
 import Icon from '@/components/Icon'
 import { CATEGORY, DIFFICULTY, PRODUCT_TYPE, label } from '@/lib/labels'
 import { regionName } from '@/lib/legal'
-import { vialShape, type Layer } from '@/lib/vial'
+import { vialShape } from '@/lib/vial'
+import type { VialArt } from '@/lib/vial-load'
 import type { RecipeCard } from '@/lib/api/recipes.service'
 import MadeLink from '../made/MadeLink'
 import SkinMatchBadge from '../skin/SkinMatchBadge'
 import Vial from './Vial'
 
 /** Thẻ công thức trong thư viện: hình lọ phân lớp và tên dẫn vào công thức, hai nút dưới cùng để mua. */
-export default function RecipeTile({ recipe: r, layers, skinType }: { recipe: RecipeCard; /** Các lớp chất trong hình lọ */ layers: Layer[]; /** Loại da đã dùng để chấm: của bộ lọc hoặc của người xem */ skinType?: string }) {
+export default function RecipeTile({ recipe: r, art, skinType }: { recipe: RecipeCard; /** Lớp chất và cây trong hình */ art?: VialArt; /** Loại da đã dùng để chấm: của bộ lọc hoặc của người xem */ skinType?: string }) {
   return (
     <article className="recipe-tile">
       {/* Hình cũng là lối vào công thức; tên bên dưới đã là liên kết nên hình ẩn với trình đọc màn hình và phím Tab */}
-      <Link className="tile-pic" href={`/recipes/${r.slug}`} tabIndex={-1} aria-hidden="true"><Vial layers={layers} shape={vialShape(r.title, r.category, r.productType === 'rinse_off')} /></Link>
+      <Link className="tile-pic" data-cat={r.category} href={`/recipes/${r.slug}`} tabIndex={-1} aria-hidden="true"><Vial layers={art?.layers ?? []} plants={art?.plants} shape={vialShape(r.title, r.category, r.productType === 'rinse_off')} /></Link>
       <div className="tile-text">
         <h3><Link className="title" href={`/recipes/${r.slug}`}>{r.title}</Link></h3>
         <p className="tile-meta">{label(CATEGORY, r.category)} · {label(PRODUCT_TYPE, r.productType)} · {label(DIFFICULTY, r.difficulty)}</p>

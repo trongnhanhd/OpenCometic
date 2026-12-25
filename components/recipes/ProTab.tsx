@@ -104,9 +104,9 @@ export default async function ProTab({ dat, hs, q, loai }: { dat?: boolean; hs?:
           <div className="card-grid">
             {list.map((r) => (
               <article key={r.id} className="recipe-tile">
-                {/* Lọ kẻ sọc: tỷ lệ của công thức Pro chỉ hiện trong trang công thức, theo quyền của người xem */}
-                <Link className="tile-pic" href={`/recipes/${r.slug}`} tabIndex={-1} aria-hidden="true">
-                  <Vial layers={[]} shape={vialShape(r.title_vi, r.category, false)} />
+                {/* Lọ kẻ sọc và nụ sen chưa nở: thành phần, tỷ lệ của công thức Pro chỉ hiện trong trang công thức, theo quyền của người xem */}
+                <Link className="tile-pic" data-cat={r.category} href={`/recipes/${r.slug}`} tabIndex={-1} aria-hidden="true">
+                  <Vial layers={[]} plants={['nu-sen']} shape={vialShape(r.title_vi, r.category, false)} />
                   <span className="chip ai">Pro{!isPremium && <> <Icon name="lock" /></>}</span>
                 </Link>
                 <div className="tile-text">

@@ -80,7 +80,7 @@ export default async function LibraryResults({ filters, size, mine }: { filters:
 
       <h2 className="sr-only">Danh sách công thức</h2>
       <div className="card-grid">
-        {shown.map((r) => <RecipeTile key={r.id} recipe={r} layers={vials[r.id] ?? []} skinType={skin || viewer?.skin_type} />)}
+        {shown.map((r) => <RecipeTile key={r.id} recipe={r} art={vials[r.id]} skinType={skin || viewer?.skin_type} />)}
       </div>
       {shown.length < total && (
         <p className="home-more">

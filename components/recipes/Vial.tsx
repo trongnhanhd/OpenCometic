@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { PLANT_SPRITE, topFirst } from '@/lib/plants'
 import { layerName, type Layer, type VialShape } from '@/lib/vial'
 
 /** Phần thân chứa chất, theo khung 120 × 160 */
@@ -19,11 +20,21 @@ const CAP: Record<VialShape, React.ReactNode> = {
   tin: <><rect x="16" y="78" width="88" height="16" rx="5" /><rect x="50" y="70" width="20" height="8" rx="3" /></>,
 }
 
+/** Vị trí từng cây sau lọ: góc nghiêng, độ lớn, lật ngang. Lọ thấp chừa được chỗ cho cây ở giữa. */
+type Spot = { turn: number; size: number; flip?: boolean }
+const SPOTS: Record<'one' | 'two' | 'low' | 'tall', Spot[]> = {
+  one: [{ turn: -31, size: 1.2 }, { turn: 34, size: 1.02, flip: true }],
+  two: [{ turn: -31, size: 1.2 }, { turn: 32, size: 1.14 }],
+  low: [{ turn: 1, size: 1.18 }, { turn: 40, size: 1.12 }, { turn: -40, size: 1.12 }],
+  tall: [{ turn: -29, size: 1.2 }, { turn: 30, size: 1.14 }, { turn: 58, size: 0.8 }],
+}
+
 /**
  * Hình lọ của một công thức: các lớp chất xếp theo phần trăm thật. `layers` rỗng (công thức Pro chưa mở khoá) thì lọ kẻ sọc.
+ * `plants` là các cây có trong công thức (lib/plants.ts), vẽ như bó hoa đứng sau lọ.
  * Hình chỉ để nhận mặt công thức; số liệu luôn có chữ đi kèm ở nơi khác.
  */
-export default function Vial({ layers, shape, className }: { layers: Layer[]; shape: VialShape; className?: string }) {
+export default function Vial({ layers, shape, plants, className }: { layers: Layer[]; shape: VialShape; plants?: string[]; className?: string }) {
   const id = useId()
   const b = BODY[shape]
   const inner = { x: b.x + 4, y: b.y + 4, w: b.w - 8, h: b.h - 8 }
@@ -32,8 +43,9 @@ export default function Vial({ layers, shape, className }: { layers: Layer[]; sh
     const below = layers.slice(0, i).reduce((n, x) => n + x.part, 0)
     return { key: l.key, y: inner.y + inner.h * (1 - below - l.part), h: inner.h * l.part }
   })
-  return (
-    <svg viewBox="0 0 120 160" className={`vial${className ? ` ${className}` : ''}`} aria-hidden="true">
+  const cls = `vial${className ? ` ${className}` : ''}`
+  const body = (
+    <>
       <defs>
         <clipPath id={`${id}c`}><rect x={inner.x} y={inner.y} width={inner.w} height={inner.h} rx={b.r - 4} /></clipPath>
         <pattern id={`${id}s`} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" className="vial-stripe" /></pattern>
@@ -47,6 +59,21 @@ export default function Vial({ layers, shape, className }: { layers: Layer[]; sh
           : <rect x={inner.x} y={inner.y} width={inner.w} height={inner.h} fill={`url(#${id}s)`} />}
         <rect x={inner.x + inner.w * 0.12} y={inner.y} width={Math.max(3, inner.w * 0.09)} height={inner.h} className="vial-light" />
       </g>
+    </>
+  )
+  if (!plants?.length) return <svg viewBox="0 0 120 160" className={cls} aria-hidden="true">{body}</svg>
+  const low = shape === 'jar' || shape === 'tin'
+  const spots = plants.length === 1 ? SPOTS.one : plants.length === 2 ? SPOTS.two : low ? SPOTS.low : SPOTS.tall
+  const shown = low && plants.length > 2 ? topFirst(plants) : plants
+  return (
+    <svg viewBox="0 0 220 180" className={`${cls} vial-scene`} aria-hidden="true">
+      {/* Vẽ từ sau ra trước: cây đặc trưng nhất nằm trên cùng */}
+      {spots.map((s, i) => (
+        <g key={i} transform={`translate(110 ${158}) rotate(${s.turn}) scale(${s.flip ? -s.size : s.size} ${s.size})`}>
+          <use href={`${PLANT_SPRITE}#${shown[i] ?? shown[0]}`} className="vial-plant" x="-50" y="-140" width="100" height="140" />
+        </g>
+      )).reverse()}
+      <g transform="translate(50 18)">{body}</g>
     </svg>
   )
 }

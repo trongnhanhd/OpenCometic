@@ -1,3 +1,4 @@
+import Plant from '@/components/Plant'
 import Flash from '@/components/Flash'
 import LoginForm from '@/components/auth/LoginForm'
 import { LogoSvg } from '@/lib/brand-icon'
@@ -9,6 +10,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const { next } = await searchParams
   return (
     <div className="auth-wrap">
+      <Plant id="sen-nen" className="auth-sen" />
       <div className="card auth-card">
         <div className="auth-brand">
           <span className="logo-mark big"><LogoSvg size="100%" /></span>

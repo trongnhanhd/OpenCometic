@@ -10,6 +10,7 @@ import { formatVnd } from '@/lib/labels'
 import { LISTING_SELECT, PRICE_STAT_SELECT, fmtDay, fmtGram, goHref, isStale, listingVndPerG, loadActivePartners, per100g, webSearch, type Listing, type PriceStat } from '@/lib/suppliers'
 import Icon from '@/components/Icon'
 import Vial from '@/components/recipes/Vial'
+import { recipePlants } from '@/lib/plants'
 import { doseLayers, layerName } from '@/lib/vial'
 import WatchButton from '@/components/WatchButton'
 import UserLink from '@/components/UserLink'
@@ -202,6 +203,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
   const article = banned ? null : ingredientArticle(id)
   const range = banned ? '' : doseRange(ing.typical_use_min, ing.typical_use_max)
   const dose = banned || id === 'ing_aqua' ? [] : doseLayers({ id, pct: Number(ing.typical_use_max ?? 0), functions: ing.functions })
+  const plants = recipePlants([ing.inci_name])
   const inPantry = !!pantryRow
   const subs = (subData ?? []) as unknown as Substitute[]
   const taken = subs.map((s) => otherSide(s, id)?.id).filter((x) => x != null)
@@ -242,8 +244,8 @@ export default async function IngredientPage({ params, searchParams }: { params:
           )}
         </div>
         {dose.length > 0 && (
-          <figure className="recipe-hero-pic">
-            <Vial layers={dose} shape="bottle" />
+          <figure className="recipe-hero-pic" data-cat={plants[0] === 'bot-nuoc' ? 'other' : 'skin_care'}>
+            <Vial layers={dose} plants={plants} shape="bottle" />
             <figcaption>
               <ul className="vial-key">
                 <li><i style={{ background: `var(--lop-${dose[dose.length - 1].key})` }} aria-hidden="true" /><span>{ing.name_vi}</span><strong>{range}</strong></li>

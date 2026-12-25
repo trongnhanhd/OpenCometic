@@ -58,6 +58,7 @@ import { addToCollection } from '@/app/collections/actions'
 import { changeStatusAction, forkRecipeAction, saveRegionsAction, setVisibilityAction } from '../editor-actions'
 import { addComment, deleteComment, logMake, moderateComment, proposeWarning, toggleFavorite } from './actions'
 import Vial, { VialKey } from '@/components/recipes/Vial'
+import { recipePlants } from '@/lib/plants'
 import { vialLayers, vialShape } from '@/lib/vial'
 import RecipeJourney from '@/components/journey/RecipeJourney'
 import ProtectedContent from '@/components/ProtectedContent'
@@ -1130,6 +1131,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
 
   // Công thức Pro và độc quyền: chặn sao chép và đóng dấu chìm tên người xem (tác giả và ban quản trị không bị chặn)
   const layers = vialLayers(r.phases.flatMap((p) => p.items.map((i) => ({ id: i.ingredient.id, pct: Number(i.percentage), functions: i.ingredient.functions ?? [] }))))
+  const plants = recipePlants(r.phases.flatMap((p) => p.items.map((i) => i.ingredient.inci_name)))
   const protect = (isPremiumRecipe || r.visibility === 'exclusive') && !locked && !isAuthor && !isStaff
   const page = (
     <article>
@@ -1238,8 +1240,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             {r.estimated_shelf_life_months != null && <div><dt>Hạn dùng</dt><dd className="mono">{r.estimated_shelf_life_months} tháng</dd></div>}
           </dl>
         </div>
-        <figure className="recipe-hero-pic">
-          <Vial layers={layers} shape={vialShape(r.title_vi, r.category, r.product_type === 'rinse_off')} />
+        <figure className="recipe-hero-pic" data-cat={r.category}>
+          <Vial layers={layers} plants={plants} shape={vialShape(r.title_vi, r.category, r.product_type === 'rinse_off')} />
           {layers.length > 0 && <figcaption><VialKey layers={layers} /></figcaption>}
         </figure>
       </header>
