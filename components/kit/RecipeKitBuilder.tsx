@@ -41,10 +41,10 @@ function useKitQuote(source: KitSource, grams: number | null, active: boolean) {
   return { kit, loading: grams != null && !have, error: got && have && !got.result.ok ? got.result.error : null, reload }
 }
 
-function ItemRow({ item, on, onToggle }: { item: KitItem; on: boolean; onToggle: () => void }) {
+function ItemRow({ item, on, note, priceHref, single, onToggle }: { item: KitItem; on: boolean; /** đã có trong tủ, tự làm được */ note?: string; /** quản trị: chỗ nhập giá món này */ priceHref?: string; /** giỏ nhiều công thức: không quy ra số mẻ */ single: boolean; onToggle: () => void }) {
   const ok = canBuy(item)
   const pack = shownPack(item)
-  const batches = batchesText(pack)
+  const batches = single ? batchesText(pack) : null
   return (
     <li className={on ? undefined : 'off'}>
       <label>
@@ -53,10 +53,11 @@ function ItemRow({ item, on, onToggle }: { item: KitItem; on: boolean; onToggle:
           <strong>{item.name_vi}</strong>
           <span className="small muted">Cần {needText(item.needed_gram)} <span aria-hidden="true">·</span> {item.sellable ? '' : 'quy cách lẻ '}<span className="kit-pack">{packText(pack)}</span></span>
           {batches && <span className="small kit-batches">{batches}</span>}
+          {note && <span className="small kit-batches">{note}{on ? '' : '. Tick để mua thêm'}</span>}
           {item.sellable && !ok && <span className="small kit-out">Không đủ hàng cho cỡ mẻ này</span>}
         </span>
         <span className="kit-price">
-          {item.sellable ? formatVnd(Number(item.line_total_vnd)) : <span className="small muted">Chưa có giá</span>}
+          {item.sellable ? formatVnd(Number(item.line_total_vnd)) : priceHref ? <Link className="small" href={priceHref} prefetch={false}>Nhập giá</Link> : <span className="small muted">Chưa có giá</span>}
           {item.sellable && <span className="tiny muted">{formatVnd(Number(item.unit_price_vnd))}/g</span>}
         </span>
       </label>
@@ -70,18 +71,29 @@ export type KitProps = {
   grams?: number
   /** Trang đi chợ để tự mua từng món */
   selfBuyHref?: string
+  /** Đặt mua cả giỏ: số gam đã chốt ở giỏ nên không chọn cỡ mẻ. Giá trị là nơi đặt, ghi vào đơn cho người đóng gói. */
+  basket?: string
+  /** Món không cần mua, kèm lý do: vẫn hiện, bỏ tick sẵn */
+  owned?: Record<string, string>
+  /** Quản trị viên: món chưa có giá thì hiện lối tới chỗ nhập */
+  admin?: boolean
 }
 
 /**
  * Đặt bộ kit trong một bước: cỡ mẻ, danh sách món quy ra gói lẻ, bộ mua kèm, nơi giao và mã VietQR.
  * Đóng ngăn kéo rồi mở lại thì cỡ mẻ, món đã bỏ và chữ đã gõ vẫn còn.
  */
-export default function RecipeKitBuilder({ source, grams: first = KIT_DEFAULT_G, selfBuyHref, active = true, onPlaced }: Omit<KitProps, 'title'> & { /** đang mở: chưa mở thì chưa hỏi giá */ active?: boolean; onPlaced?: (placed: boolean) => void }) {
+export default function RecipeKitBuilder({ source, grams: first = KIT_DEFAULT_G, selfBuyHref, basket, owned = {}, admin = false, active = true, want, onPlaced }: Omit<KitProps, 'title'> & { /** đang mở: chưa mở thì chưa hỏi giá */ active?: boolean; /** món vừa bấm Mua thêm; n để bấm lại vẫn nhận ra */ want?: { id: string; n: number }; onPlaced?: (placed: boolean) => void }) {
   const start = parseGrams(String(first)) ?? KIT_DEFAULT_G
-  const [custom, setCustom] = useState<string | null>(KIT_SIZES.includes(start) ? null : String(start))
+  const [custom, setCustom] = useState<string | null>(basket || KIT_SIZES.includes(start) ? null : String(start))
   const [grams, setGrams] = useState<number | null>(start)
   // Món người mua tự bỏ: giữ nguyên khi đổi cỡ mẻ
-  const [skipped, setSkipped] = useState<ReadonlySet<string>>(new Set())
+  const [skipped, setSkipped] = useState<ReadonlySet<string>>(() => new Set(Object.keys(owned)))
+  const [wanted, setWanted] = useState(0)
+  if (want && want.n !== wanted) {
+    setWanted(want.n)
+    setSkipped((s) => new Set([...s].filter((id) => id !== want.id)))
+  }
   const [extras, setExtras] = useState<ReadonlySet<KitAddonKey>>(new Set())
   const { kit, loading, error, reload } = useKitQuote(source, grams, active)
 
@@ -130,7 +142,7 @@ export default function RecipeKitBuilder({ source, grams: first = KIT_DEFAULT_G,
     // Gửi bằng tay thay vì <form action> để khi lỗi, mọi ô vẫn giữ nguyên chữ vừa gõ
     e.preventDefault()
     if (sending || loading || !kit || !sums || !picked.length) return
-    const form = new FormData(e.currentTarget)
+    const ship = readShip(new FormData(e.currentTarget))
     const agreed = { items: picked.map((i) => i.name_vi), total: sums.total }
     const lines = new Set(picked.map((i) => i.id))
     setSending(true)
@@ -138,7 +150,7 @@ export default function RecipeKitBuilder({ source, grams: first = KIT_DEFAULT_G,
     try {
       const r = await placeKitOrder({
         source, grams: Number(kit.batch_size_gram), equipment: picked.some((i) => i.kind === 'equipment'), exclude: kit.items.filter((i) => !lines.has(i.id)).map((i) => i.id),
-        total: sums.total, payment: pay, ...readShip(form),
+        total: sums.total, payment: pay, ...ship, note: [basket, ship.note].filter(Boolean).join('. '),
       })
       if (r.ok) { setPlaced(r.data); onPlaced?.(true) }
       else { setFailed({ text: r.error, ...agreed }); reload() }
@@ -153,7 +165,7 @@ export default function RecipeKitBuilder({ source, grams: first = KIT_DEFAULT_G,
   return (
     <form className="kit-builder" onSubmit={submit}>
       <div className="kit-builder-body" aria-busy={loading}>
-        <fieldset className="kit-sizes">
+        {!basket && <fieldset className="kit-sizes">
           <legend>Cỡ mẻ muốn mua</legend>
           <div className="chips">
             {KIT_SIZES.map((g) => <button key={g} type="button" className={`chip big${custom == null && grams === g ? ' active' : ''}`} aria-pressed={custom == null && grams === g} onClick={() => { setCustom(null); setGrams(g) }}>Mẻ {g}g</button>)}
@@ -165,7 +177,7 @@ export default function RecipeKitBuilder({ source, grams: first = KIT_DEFAULT_G,
             )}
           </div>
           {custom != null && custom !== '' && parseGrams(custom) == null && <p className="small kit-out m-0">Nhập từ {KIT_MIN_G} đến {KIT_MAX_G.toLocaleString('vi-VN')} g.</p>}
-        </fieldset>
+        </fieldset>}
 
         {error ? (
           <div className="notice" role="alert"><p className="m-0">{error}.</p><button type="button" className="btn secondary pill small-btn mt-s" onClick={reload}>Thử lại</button></div>
@@ -175,14 +187,15 @@ export default function RecipeKitBuilder({ source, grams: first = KIT_DEFAULT_G,
           <div className={loading ? 'kit-stale' : undefined}>
             {!open && (
               <div className="notice mt-s">
-                <p className="m-0"><strong>Bộ kit cho công thức này chưa mở bán.</strong> Chúng tôi chưa có đủ giá và hàng, nên chưa nhận đơn. Bảng dưới là quy cách lẻ nên tìm khi tự mua.</p>
+                <p className="m-0"><strong>{basket ? 'Các món này chưa mở bán.' : 'Bộ kit cho công thức này chưa mở bán.'}</strong> Chúng tôi chưa có đủ giá và hàng, nên chưa nhận đơn. Bảng dưới là quy cách lẻ nên tìm khi tự mua.</p>
+                {admin && <p className="m-0 mt-s"><Link className="btn pill small-btn" href="/admin/kho?loc=chua-gia" prefetch={false}><Icon name="payments" /> Nhập giá và số lượng để mở bán</Link></p>}
                 {selfBuyHref && <p className="m-0 mt-s"><Link className="btn pill small-btn" href={selfBuyHref} prefetch={false}><Icon name="shopping_cart" /> Tự đi chợ mua từng món</Link></p>}
               </div>
             )}
             <h3 className="kit-head">Nguyên liệu {open && <span className="small muted">Bỏ tick món bạn đã có ở nhà</span>}</h3>
-            <ul className={`kit-items${open ? '' : ' kit-closed'}`}>{materials.map((i) => <ItemRow key={i.id} item={i} on={canBuy(i) && !skipped.has(i.id)} onToggle={() => setSkipped((s) => flip(s, i.id))} />)}</ul>
+            <ul className={`kit-items${open ? '' : ' kit-closed'}`}>{materials.map((i) => <ItemRow key={i.id} item={i} on={canBuy(i) && !skipped.has(i.id)} single={!basket} note={owned[i.id]} priceHref={admin ? `/admin/kho?loc=tat-ca&q=${encodeURIComponent(i.name_vi)}` : undefined} onToggle={() => setSkipped((s) => flip(s, i.id))} />)}</ul>
             {open && missing > 0 && <p className="small m-0">{missing} món chưa giao được nên không tính tiền. Bạn vẫn đặt được các món còn lại.</p>}
-            {kit.self_prepared.map((w) => <p key={w.id} className="small muted m-0">{w.name_vi} ({fmtG(w.needed_gram)}) không có trong bộ kit, bạn tự chuẩn bị.</p>)}
+            {kit.self_prepared.map((w) => <p key={w.id} className="small muted m-0">{w.name_vi} ({fmtG(w.needed_gram)}) không {basket ? 'bán kèm' : 'có trong bộ kit'}, bạn tự chuẩn bị.</p>)}
 
             {open && (
               <fieldset className="kit-addons">
@@ -214,7 +227,7 @@ export default function RecipeKitBuilder({ source, grams: first = KIT_DEFAULT_G,
       {open && sums && (
         <footer className="kit-foot kit-foot-order">
           <div aria-live="polite">
-            <span className="small">Tổng tiền Bộ Kit</span>
+            <span className="small">{basket ? 'Tổng tiền' : 'Tổng tiền Bộ Kit'}</span>
             <strong className="kit-sum">{formatVnd(sums.total)}</strong>
             <span className="small muted">{picked.length > 0 ? <>{picked.length} món {formatVnd(sums.goods)}, {sums.ship ? `phí gửi ${formatVnd(sums.ship)}` : 'miễn phí gửi'}</> : 'Hãy chọn ít nhất một món'}</span>
           </div>
@@ -225,7 +238,7 @@ export default function RecipeKitBuilder({ source, grams: first = KIT_DEFAULT_G,
             </p>
           )}
           <button type="submit" className="btn pill" disabled={sending || loading || !info?.ok || !picked.length}>
-            {sending ? 'Đang đặt…' : loading ? 'Đang tính lại giá…' : pay === 'VIETQR' ? 'Đặt Bộ Kit & Hiện mã VietQR' : 'Đặt Bộ Kit, trả tiền khi nhận'}
+            {sending ? 'Đang đặt…' : loading ? 'Đang tính lại giá…' : pay === 'VIETQR' ? (basket ? 'Đặt mua & hiện mã VietQR' : 'Đặt Bộ Kit & Hiện mã VietQR') : basket ? 'Đặt mua, trả tiền khi nhận' : 'Đặt Bộ Kit, trả tiền khi nhận'}
           </button>
         </footer>
       )}

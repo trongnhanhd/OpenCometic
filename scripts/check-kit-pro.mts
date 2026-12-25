@@ -1,7 +1,7 @@
 // Kiểm tra quy cách gói lẻ, bộ mua kèm và hộp nâng cấp Pro. Chạy: node scripts/check-kit-pro.mts
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { KIT_ADDONS, KIT_DEFAULT_G, KIT_SIZES, batchesText, kitAddons, kitTotals, retailPack, shownPack, type KitItem, type KitQuote } from '../lib/kit-orders.ts'
+import { KIT_ADDONS, KIT_DEFAULT_G, KIT_MAX_G, KIT_MAX_LINES, KIT_SIZES, basketSource, batchesText, kitAddons, kitTotals, retailPack, shownPack, type KitItem, type KitQuote } from '../lib/kit-orders.ts'
 import { formatVnd } from '../lib/labels.ts'
 import { FORMULA_TEMPLATES } from '../lib/formula-templates.ts'
 import { PLAN_ROWS, PRO_RECIPES, planDeal } from '../lib/plans.ts'
@@ -58,6 +58,17 @@ assert.equal(new Set(FEATURED_PRO.flat()).size, FEATURED_PRO.flat().length)
 // 23:59 Chủ nhật và 0:00 thứ Hai theo giờ Việt Nam
 assert.notEqual(featuredWeek(Date.parse('2026-12-27T16:59:00Z')), featuredWeek(Date.parse('2026-12-27T17:00:00Z')))
 assert.equal(featuredWeek(Date.parse('2026-12-27T17:00:00Z')), featuredWeek(Date.parse('2027-01-03T16:59:00Z')))
+
+// Đặt mua cả giỏ: quy ngược ra đúng số gam, không nhỉnh hơn để khỏi thêm một gói
+const order = basketSource([{ id: 'ing_a', g: 10 }, { id: 'ing_b', g: 33.3 }, { id: 'ing_c', g: 0.7 }, { id: 'ing_0', g: 0 }])!
+assert.equal(order.grams, 44)
+const back = (order.source as { formula: { id: string; pct: number }[] }).formula.map((x) => (x.pct * order.grams) / 100)
+assert.deepEqual(back.map((g) => Math.round(g * 1000) / 1000), [10, 33.3, 0.7, 0])
+assert.ok(back[0] <= 10 && Math.ceil(back[0] / 10) === 1)
+assert.equal(basketSource([{ id: 'ing_a', g: 2 }])!.grams, 10) // đơn nhỏ hơn mức tối thiểu 10 g vẫn đặt được
+assert.equal(basketSource([]), null)
+assert.equal(basketSource([{ id: 'ing_a', g: KIT_MAX_G + 1 }]), null)
+assert.equal(basketSource(Array.from({ length: KIT_MAX_LINES + 1 }, (_, i) => ({ id: `ing_${i}`, g: 1 }))), null)
 
 // Cửa hàng mẫu: các con số trên trang khớp nhau
 const sample = sampleOrder()
