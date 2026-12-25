@@ -10,7 +10,7 @@ import { decodeLabel, pavaDesc, splitLabel, type DecodeInput } from '../lib/deco
 import { parseFormula } from '../lib/analyze.ts'
 import { cleanLabel } from '../lib/clean-label.ts'
 import { labelFlags, pairRows, safetyScore } from '../lib/label-report.ts'
-import { SAMPLE_LABEL } from '../lib/label-sample.ts'
+import { SAMPLES, findSample } from '../lib/label-sample.ts'
 import { checkClaims, claimBlocks, type ClaimRule } from '../lib/claims.ts'
 
 let failed = 0
@@ -154,7 +154,8 @@ for (const [from, to] of cleaned) {
   ok(got === to, `${JSON.stringify(from.slice(0, 40))} → ${JSON.stringify(got.slice(0, 90))}`)
   ok(cleanLabel(got) === got, '  làm sạch lần nữa không đổi gì')
 }
-ok(cleanLabel(SAMPLE_LABEL) === SAMPLE_LABEL, 'nhãn mẫu đã sạch sẵn, nên gửi lại vẫn được nhận là nhãn mẫu')
+ok(SAMPLES.every((s) => cleanLabel(s.text) === s.text && findSample(` ${s.text}.\n`) === s), 'nhãn mẫu đã sạch sẵn, nên gửi lại vẫn được nhận là nhãn mẫu')
+ok(findSample(SAMPLES[0].text.replace('Niacinamide', 'Retinol')) === null && findSample('') === null, 'sửa một chất thì không còn là nhãn mẫu, tính lượt như thường')
 
 // ---------------------------------------------------------------------------
 console.log('Điểm an toàn và cảnh báo')
