@@ -2,7 +2,7 @@
  * Kiểm tra quy trình chế tạo: thứ tự pha, nguyên liệu đặt sai pha, bước còn thiếu và dụng cụ chưa khai báo.
  * Dùng chung cho trình soạn (kiểm tra khi soạn) và trang công thức (lưu ý cho người làm).
  */
-import { analyzeStep, phaseKind, type ProcPhase } from './process'
+import { analyzeStep, phaseKind, type ProcPhase } from './process.ts'
 
 export type CheckIng = { id: string; name: string; phase_hint: string | null; functions: string[] }
 export type CheckInput = {
@@ -11,7 +11,7 @@ export type CheckInput = {
   equipment: string[]
   contains_water: boolean
 }
-export type ProcessIssue = { level: 'warn' | 'info'; text: string; addEquip?: string }
+export type ProcessIssue = { level: 'warn' | 'info'; text: string; addEquip?: string; /** lưu ý về nhiệt độ của một pha */ heat?: boolean }
 
 const HEAT_SENSITIVE = (i: CheckIng) =>
   i.phase_hint === 'cool_down' || (i.phase_hint !== 'water' && i.functions.some((f) => f === 'preservative' || f === 'fragrance'))
@@ -34,7 +34,7 @@ export function checkProcess(r: CheckInput): ProcessIssue[] {
     if (kinds[i] !== 'heated') return
     const bad = p.items.filter((x) => HEAT_SENSITIVE(x.ing) && !x.ing.functions.includes('ph_adjuster'))
     if (bad.length)
-      out.push({ level: 'warn', text: `${bad.map((x) => x.ing.name).join(', ')} đang ở pha ${p.code} (đun nóng): nên chuyển sang pha nguội, thêm khi dưới 40 °C để không bay hơi hoặc phân huỷ.` })
+      out.push({ level: 'warn', text: `${bad.map((x) => x.ing.name).join(', ')} đang ở pha ${p.code} (đun nóng): nên chuyển sang pha nguội, thêm khi dưới 40 °C để không bay hơi hoặc phân huỷ.`, heat: true })
   })
   // 2. Nguyên liệu dầu trong pha nước và ngược lại (chỉ khi có pha dầu riêng)
   const oilPhase = r.phases.find((p) => p.items.length && p.items.filter((x) => x.ing.phase_hint === 'oil' || x.ing.phase_hint === 'solid').length > p.items.length / 2)
@@ -46,7 +46,9 @@ export function checkProcess(r: CheckInput): ProcessIssue[] {
   // 3. Pha đun thiếu nhiệt độ
   r.phases.forEach((p, i) => {
     if (kinds[i] === 'cold' && p.items.some((x) => x.ing.functions.some((f) => f === 'emulsifier' || f === 'wax' || f === 'butter')))
-      out.push({ level: 'warn', text: `Pha ${p.code} có chất nhũ hoá, sáp hoặc bơ nhưng chưa ghi nhiệt độ đun (thường 70–75 °C).` })
+      out.push({ level: 'warn', text: `Pha ${p.code} có chất nhũ hoá, sáp hoặc bơ nhưng chưa ghi nhiệt độ đun (thường 70–75 °C).`, heat: true })
+    if (p.temp_min != null && p.temp_max != null && p.temp_min > p.temp_max)
+      out.push({ level: 'warn', text: `Pha ${p.code} ghi nhiệt độ từ ${p.temp_min} đến ${p.temp_max} °C: số đầu đang lớn hơn số sau.`, heat: true })
   })
 
   if (!steps.length) return out

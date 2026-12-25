@@ -92,7 +92,8 @@ export function roleOf(it: SuggestItem): Role {
   const n = it.name
   // Chất chỉnh pH hay được ghi “vừa đủ” (q.s.) nên xét trước nước
   if (f.has('ph_adjuster') || RX.ph.test(n)) return 'ph'
-  if (it.qs || RX.water.test(n)) return 'water'
+  // Dòng “vừa đủ” thường là nước, trừ khi là dầu nền của công thức khan
+  if (RX.water.test(n) || (it.qs && it.phase !== 'oil' && it.phase !== 'solid')) return 'water'
   // Vitamin E bảo vệ dầu khỏi ôi nhưng kém bền nhiệt: thêm lúc nguội
   if (/tocopherol|vitamin e\b/i.test(n) && !/acetate/i.test(n)) return 'cool'
   if (f.has('preservative') || f.has('fragrance') || RX.preservative.test(n)) return 'cool'

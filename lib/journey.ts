@@ -47,7 +47,7 @@ export const stopIndex = (k: StopKey) => STOPS.findIndex((s) => s.key === k)
 export type Act =
   | { do: 'show'; at: string }
   | { do: 'compare'; fn: string }
-  | { do: 'fillWater' | 'suggest' | 'applySuggest' | 'addEquip' | 'save' }
+  | { do: 'fillRest' | 'suggest' | 'applySuggest' | 'addEquip' | 'save' }
   | { do: 'step'; step: number }
 export type Task = {
   stop: StopKey
@@ -75,8 +75,10 @@ export type EditorState = {
   /** số dòng chưa có tỷ lệ (không tính nước vừa đủ) */
   noPct: number
   total: number
-  /** có dòng nước “vừa đủ” để tự bù phần còn lại */
-  hasQsWater: boolean
+  /** tên dòng “vừa đủ” đang bù phần còn lại, ví dụ nước cất hoặc dầu nền */
+  filler: string | null
+  /** công thức khan (chỉ dầu, bơ, sáp): không gợi ý thêm nước */
+  dry?: boolean
   hazards: number
   legal: number
   missing: { fn: string; why: string }[]
@@ -114,9 +116,9 @@ export function editorTasks(e: EditorState): Task[] {
     if (gap !== 0 && !e.noPct) {
       out.push(gap < 0
         ? show(`Bớt ${vn(-gap)}% để tổng đúng 100%`, `Tổng đang là ${vn(e.total)}%.`, 'Xem bảng')
-        : e.hasQsWater
-          ? { stop: 'formula', text: `Bù ${vn(gap)}% nước cho đủ 100%`, why: `Tổng đang là ${vn(e.total)}%.`, cta: 'Tính giúp tôi', act: { do: 'fillWater' } }
-          : show(`Còn ${vn(gap)}% cho đủ 100%`, 'Thêm nguyên liệu tiếp theo, tăng nguyên liệu nền, hoặc thêm nước cất để tự bù.', 'Thêm tiếp'))
+        : e.filler
+          ? { stop: 'formula', text: `Bù ${vn(gap)}% ${e.filler} cho đủ 100%`, why: `Tổng đang là ${vn(e.total)}%.`, cta: 'Tính giúp tôi', act: { do: 'fillRest' } }
+          : show(`Còn ${vn(gap)}% cho đủ 100%`, e.dry ? 'Thêm nguyên liệu tiếp theo, hoặc bấm “Dầu nền (vừa đủ)” để tự bù.' : 'Thêm nguyên liệu tiếp theo, tăng nguyên liệu nền, hoặc thêm nước cất để tự bù.', 'Thêm tiếp'))
     }
     out.push(...e.missing.filter((r) => !must(r)).map((r) => role(r, true)))
   }
@@ -137,14 +139,14 @@ export function editorJourney(e: EditorState, skipped: string[] = [], /** công 
   const tasks = editorTasks(e).filter((t) => !t.soft || !skipped.includes(t.text))
   const here = STOPS[e.step].key
   const hard = tasks.filter((t) => !t.soft)
-  const back = (t: Task): Task => ({ ...t, text: `Chặng ${stopIndex(t.stop) + 1}: ${t.text.charAt(0).toLowerCase()}${t.text.slice(1)}` })
+  const back = (t: Task): Task => ({ ...t, text: `Bước ${stopIndex(t.stop) + 1}: ${t.text.charAt(0).toLowerCase()}${t.text.slice(1)}` })
   const save: Task = { stop: 'check', text: 'Lưu công thức', why: 'Sau khi lưu, bản đồ dẫn bạn sang bước gửi duyệt và làm mẻ thử.', cta: 'Lưu nháp', act: { do: 'save' } }
   let task = tasks.find((t) => t.stop === here)
   // Cách làm và giá đều dựa vào thành phần: chưa có nguyên liệu thì quay lại trước đã
   if (!e.items && e.step > 1) task = back(hard.find((t) => t.stop === 'formula')!)
   if (!task && e.step < EDITOR_STOPS - 1) {
     const next = STOPS[e.step + 1]
-    task = { stop: here, text: `Xong chặng ${STOPS[e.step].title}`, why: `Tiếp theo: ${next.hint.charAt(0).toLowerCase()}${next.hint.slice(1)}${next.optional ? ' (không bắt buộc)' : ''}.`, cta: `Sang ${next.title}`, act: { do: 'step', step: e.step + 1 } }
+    task = { stop: here, text: `Xong bước ${STOPS[e.step].title}`, why: `Tiếp theo: ${next.hint.charAt(0).toLowerCase()}${next.hint.slice(1)}${next.optional ? ' (không bắt buộc)' : ''}.`, cta: `Sang ${next.title}`, act: { do: 'step', step: e.step + 1 } }
   }
   if (!task) {
     task = hard.length

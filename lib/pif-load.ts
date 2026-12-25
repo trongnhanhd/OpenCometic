@@ -3,6 +3,7 @@ import { CLAIM_RULE_SELECT, checkClaims, type ClaimHit, type ClaimRule } from '.
 import { conclude, daysSince, type SampleCode, type StabSample, type Texture } from './stability'
 import type { Reminders } from './reminders'
 import { readiness, type Dossier, type Limit, type PifTest, type Snapshot, type TestKind } from './pif'
+import { isOpenQs } from './qs'
 
 export const DOSSIER_SELECT =
   'id, recipe_id, recipe_version, snapshot, brand, product_name, net_content, batch_code_rule, shelf_life_months, notification_no, benefits_vi, usage_vi, sensitive_use, claim_text, claim_evidence, responsible, manufacturer, gmp_path, stability_make_id, safety_report_path, assessor_name, assessor_cv_path, safety_signed_on, efficacy_path, template_ref, reminders, status, created_at, updated_at'
@@ -54,7 +55,7 @@ async function loadClaims(supabase: SupabaseClient, snap: Snapshot, text: string
   return checkClaims(
     text,
     ((rules ?? []) as ClaimRule[]).map((x) => ({ ...x, min_pct: x.min_pct === null ? null : Number(x.min_pct) })),
-    snap.items.map((i) => ({ name: i.inci_name ?? i.name_vi, aliases: [i.name_vi], pct: i.is_qs ? null : i.percentage, functions: i.functions, ingredientId: i.ingredient_id })),
+    snap.items.map((i) => ({ name: i.inci_name ?? i.name_vi, aliases: [i.name_vi], pct: isOpenQs(i, i.ingredient_id) ? null : i.percentage, functions: i.functions, ingredientId: i.ingredient_id })),
   )
 }
 

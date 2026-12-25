@@ -728,10 +728,36 @@ form.editor.editor-layout .editor-more fieldset { border: 0; margin: 0; padding-
 .editor-nav { display: flex; gap: 0.6rem; justify-content: flex-end; flex-wrap: wrap; margin: 1rem 0; }
 .editor-nav > :first-child:not(:last-child):not(.editor-save) { margin-right: auto; }
 form.editor { scroll-margin-top: 90px; }
+/* Thanh tiến trình của trình soạn */
+.ed-steps { grid-column: 1 / -1; min-width: 0; }
+.ed-steps ol { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem; margin: 0; padding: 0; }
+.ed-steps button { display: grid; gap: 0.45rem; align-content: start; width: 100%; min-height: 44px; padding: 0.35rem 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.88rem; line-height: 1.3; text-align: left; cursor: pointer; }
+.ed-bar { height: 6px; border-radius: 3px; background: var(--surface-high); transition: background var(--ease-state); }
+.ed-steps .done .ed-bar { background: var(--accent); }
+.ed-steps .now .ed-bar { background: linear-gradient(90deg, var(--accent) 50%, var(--surface-high) 50%); box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--accent); }
+.ed-steps .now.done .ed-bar { background: var(--accent); }
+.ed-step-name { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.3rem; }
+.ed-step-name .icon { color: var(--accent); font-size: 16px; }
+.ed-steps .now button { color: var(--ink); font-weight: 600; }
+.ed-steps button:hover { color: var(--accent); }
+.ed-step-now { display: none; }
+/* Năm tiêu chí kiểm tra */
+.ed-checks { list-style: none; display: grid; gap: 0.55rem; margin: 0.6rem 0 0.4rem; padding: 0; font-size: 0.9rem; }
+.ed-checks li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.5rem; }
+.ed-checks li > div { display: grid; gap: 0.15rem; justify-items: start; }
+.ed-checks li > .icon { font-size: 19px; margin-top: 1px; color: var(--muted); }
+.ed-checks .is-ok > .icon { color: var(--accent); }
+.ed-checks .is-warn > .icon { color: var(--warn); }
+.ed-checks .is-fail > .icon { color: var(--danger); }
+.ed-checks .is-warn span, .ed-checks .is-fail span { font-weight: 600; }
+.ed-checks .is-wait span { color: var(--muted); }
+.ed-checks .link-btn { margin: 0; padding: 0; text-align: left; }
+.ed-mini { padding: 0.75rem 1rem; }
+.ed-mini > summary { cursor: pointer; font-weight: 500; }
 .editor-step [id] { scroll-margin-top: 140px; }
-@media (min-width: 1025px) { .editor .editor-save { display: none; } }
+@media (min-width: 1025px) { .editor .editor-save, .ed-mini { display: none; } }
 @media (max-width: 1024px) { .editor-side.not-last { display: none; } }
-@media (max-width: 640px) { .editor-nav .btn { flex: 0 1 auto; justify-content: center; } }
+@media (max-width: 640px) { .ed-steps .ed-step-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .ed-steps button { align-content: center; } .ed-step-now { display: block; margin: 0; font-weight: 600; } .editor-nav .btn { flex: 0 1 auto; justify-content: center; } }
 form.editor fieldset { border-radius: var(--radius-lg); padding: 1.25rem 1.5rem 1.5rem; margin-bottom: 1.25rem; gap: 0.9rem 1.25rem; scroll-margin-top: 140px; }
 form.editor legend { font-family: var(--font-display); font-size: 1.25rem; padding: 0 0.5rem; margin-left: -0.5rem; }
 form.editor label { font-weight: 500; }
@@ -744,7 +770,7 @@ form.editor .phase { border: 1px solid var(--line); border-radius: var(--radius-
 .phase-table th { padding: 0.55rem 0.5rem; font-size: 0.78rem; }
 .phase-table td { padding: 0.55rem 0.5rem; vertical-align: middle; }
 .phase-table select { max-width: 100%; }
-.pct-input { width: 6rem; text-align: right; font-family: var(--font-mono); background: var(--surface-low); }
+.pct-input { width: 5rem; text-align: right; font-family: var(--font-mono); background: var(--surface-low); }
 .icon-btn { border: 0; background: transparent; color: var(--muted); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 .icon-btn:hover { background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); }
 .add-row { display: flex; align-items: center; gap: 0.4rem; width: 100%; border: 0; border-top: 1px dashed var(--line); background: transparent; color: var(--accent); font: inherit; font-weight: 600; font-size: 0.9rem; padding: 0.65rem 1rem; cursor: pointer; text-align: left; }
@@ -754,7 +780,12 @@ form.editor .phase { border: 1px solid var(--line); border-radius: var(--radius-
 .bulk-add { display: grid; gap: 0.5rem; padding: 0.75rem 1rem; border-top: 1px dashed var(--line); }
 .bulk-add label { display: grid; gap: 0.35rem; font-size: 0.9rem; }
 .bulk-add textarea { width: 100%; font: inherit; }
-.ing-input { min-width: 14rem; }
+.ing-input { width: 100%; }
+/* Tên nguyên liệu hai dòng: tên tiếng Việt rồi tên INCI đầy đủ; bấm vào để đổi */
+.ing-name { display: grid; gap: 0.1rem; width: 100%; padding: 0.3rem 0.5rem; margin-left: -0.5rem; border: 1px solid transparent; border-radius: var(--radius-sm); background: none; color: inherit; font: inherit; line-height: 1.35; text-align: left; overflow-wrap: anywhere; cursor: text; }
+.ing-name strong { font-weight: 600; }
+.ing-name span { color: var(--muted); font-size: 0.78rem; }
+.ing-name:hover { border-color: var(--line); background: var(--surface-low); }
 .pantry-names { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
 .pantry-add { display: grid; gap: 0.75rem; }
 .pantry-add .chips { margin: 0.35rem 0 0; }
@@ -834,14 +865,23 @@ fieldset > .add-row { border: 1px dashed var(--line); border-radius: var(--radiu
   .phase-table td:nth-child(4) { grid-column: 3 / -1; white-space: nowrap; }
   .phase-table td:nth-child(5) { grid-column: 1 / -1; }
   form.editor .phase-table td input[type='checkbox'] { margin-top: 0; }
-  .phase-table .ing-input { width: 100%; max-width: none; }
   .phase-table td:nth-child(3)::after { content: ' Vừa đủ'; font-size: 0.8rem; }
   .phase-table td:nth-child(4)::after { content: ' Tùy chọn'; font-size: 0.8rem; }
 }
 form.editor.editor-layout legend { float: left; width: 100%; grid-column: 1 / -1; margin: 0 0 0.25rem; padding: 0 0 0.6rem; border-bottom: 1px solid var(--line); }
 form.editor.editor-layout fieldset { padding-top: 1.25rem; }
-.phase-table td:nth-child(5) input { width: 100%; min-width: 9rem; }
-.phase-table td:first-child select { width: 100%; min-width: 12rem; }
+.phase-table td:nth-child(5) input { width: 100%; }
+@media (min-width: 641px) {
+  .phase-table table { table-layout: fixed; min-width: 38rem; }
+  .phase-table th:nth-child(2) { width: 6rem; }
+  .phase-table th:nth-child(3), .phase-table th:nth-child(4) { width: 4.6rem; }
+  .phase-table th:nth-child(5) { width: 10rem; }
+  .phase-table th:nth-child(6) { width: 3rem; }
+  .phase-table td:nth-child(3), .phase-table td:nth-child(4), .phase-table th:nth-child(3), .phase-table th:nth-child(4) { text-align: center; }
+}
+.qs-hint { position: relative; cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
+.qs-tip { position: absolute; z-index: 5; top: calc(100% + 6px); left: 50%; translate: -50% 0; width: 15rem; padding: 0.5rem 0.65rem; border-radius: var(--radius-sm); background: var(--ink); color: var(--card); font-size: 0.78rem; font-weight: 500; line-height: 1.4; text-align: center; text-transform: none; letter-spacing: 0; white-space: normal; visibility: hidden; pointer-events: none; }
+.qs-hint:hover .qs-tip, .qs-hint:focus-visible .qs-tip { visibility: visible; }
 .phase-table th:nth-child(3), .phase-table th:nth-child(4) { white-space: nowrap; }
 .hero-name { font-size: 3rem; line-height: 1.17; letter-spacing: -0.5px; margin: 0; }
 .hero-inci { font-size: 1rem; }
@@ -1585,7 +1625,6 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .fw-normal { font-weight: 400 !important; }
 .input-xs { width: 5.5rem !important; }
 .input-l { width: 14rem !important; min-width: 14rem !important; }
-.select-m { max-width: 280px !important; }
 .step-input { flex: 1; min-height: 44px; field-sizing: content; }
 .center-row { justify-content: center !important; }
 .wrap-row { flex-wrap: wrap; gap: 0.5rem 0.8rem; }

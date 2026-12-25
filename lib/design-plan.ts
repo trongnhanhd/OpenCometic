@@ -1,5 +1,5 @@
-import { readKitPlan, type KitPlan } from './costing'
-import { AVOID, type Avoid } from './design'
+import { readKitPlan, type KitPlan } from './costing.ts'
+import { AVOID, type Avoid } from './design.ts'
 
 /** Phần thiết kế chỉ chủ công thức xem được (bảng recipe_designs) */
 export type DesignPlan = { avoid: Avoid[]; /** giá vốn nguyên liệu tối đa cho 100 g */ target_100g: number | null; kit: KitPlan; /** giá bán gợi ý lúc lưu */ kit_price: number | null }

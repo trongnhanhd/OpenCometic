@@ -18,6 +18,7 @@ import ShareButtons from '@/components/ShareButtons'
 import ShopOffers from '@/components/ShopOffers'
 import { kitOffers, loadOffers } from '@/lib/shops'
 import { SITE_URL } from '@/lib/supabase/env'
+import { isOpenQs } from '@/lib/qs'
 import { deleteKit, hideKit, setKitStatus, updateKit } from '../actions'
 
 export const dynamic = 'force-dynamic'
@@ -109,7 +110,7 @@ export default async function KitPage({ params, searchParams }: { params: Promis
                         <tr key={i.id} className={excluded.has(i.ingredient.id) ? 'muted' : ''}>
                           <td>{i.phase}</td>
                           <td>{i.ingredient.name_vi} <span className="muted small mono">{i.ingredient.inci_name}</span></td>
-                          {user && <td className="num mono">{i.is_qs ? 'vừa đủ' : `${fmtG(Number(i.percentage) * scale)} g`}</td>}
+                          {user && <td className="num mono">{isOpenQs(i, i.ingredient.id) ? 'vừa đủ' : `${fmtG(Number(i.percentage) * scale)} g`}</td>}
                           <td>{excluded.has(i.ingredient.id) ? 'Tự chuẩn bị' : '✓'}</td>
                         </tr>
                       ))}

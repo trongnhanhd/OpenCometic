@@ -7,6 +7,7 @@ import { HEAVY_METALS, MICRO_TAMC, PART_VI, PATHOGENS, STATUS_VI, TEST_KIND_VI, 
 import { DOSSIER_SELECT, loadReadiness, normSnapshot, type DossierRow } from '@/lib/pif-load'
 import { fnLabel } from '@/lib/ingredients'
 import { CATEGORY, PRODUCT_TYPE, label } from '@/lib/labels'
+import { isOpenQs } from '@/lib/qs'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'In hồ sơ PIF', robots: { index: false } }
@@ -80,7 +81,7 @@ export default async function PifPrintPage({ params }: { params: Promise<{ id: s
       <h3>Công thức định lượng</h3>
       <table className="small">
         <thead><tr><th>INCI</th><th className="num">%</th><th>Chức năng</th></tr></thead>
-        <tbody>{snap.items.map((i, k) => <tr key={k}><td>{i.inci_name}</td><td className="num">{i.is_qs ? 'vđ' : vn(i.percentage)}</td><td>{i.functions.map(fnLabel).join(', ')}</td></tr>)}</tbody>
+        <tbody>{snap.items.map((i, k) => <tr key={k}><td>{i.inci_name}</td><td className="num">{isOpenQs(i, i.ingredient_id) ? 'vđ' : vn(i.percentage)}</td><td>{i.functions.map(fnLabel).join(', ')}</td></tr>)}</tbody>
       </table>
       <h3>Nhãn và hướng dẫn dùng</h3>
       <dl className="facts">

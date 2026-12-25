@@ -6,6 +6,7 @@ import { loadRecipe } from '@/lib/recipes'
 import LabelSheet from './LabelSheet'
 import { vnToday, type LabelMake } from '@/lib/bottle-label'
 import { CLAIM_RULE_SELECT, checkClaims, claimBlocks, type ClaimRule } from '@/lib/claims'
+import { isOpenQs } from '@/lib/qs'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'In nhãn chai', robots: { index: false } }
@@ -65,7 +66,7 @@ export default async function LabelPage({ params, searchParams }: { params: Prom
       r.phases.flatMap((p) => p.items).map((i) => ({
         name: i.ingredient.inci_name,
         aliases: [i.ingredient.name_vi, i.ingredient.name_en ?? ''].filter(Boolean),
-        pct: i.is_qs ? null : Number(i.percentage),
+        pct: isOpenQs(i, i.ingredient.id) ? null : Number(i.percentage),
         functions: i.ingredient.functions ?? [],
         ingredientId: i.ingredient.id,
       })),

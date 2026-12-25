@@ -6,6 +6,7 @@ import Icon from '@/components/Icon'
 import { createPublicClient, getViewer } from '@/lib/supabase/server'
 import { loadRecipe, type FullRecipe } from '@/lib/recipes'
 import { CATEGORY_EN, DIFFICULTY_EN, FUNCTION_EN, LICENSE_URL_EN, PRODUCT_TYPE_EN, SEVERITY_EN, SKIN_EN, en, num } from '@/lib/en'
+import { isOpenQs } from '@/lib/qs'
 
 export const dynamic = 'force-dynamic'
 
@@ -33,7 +34,7 @@ export default async function EnglishRecipePage({ params }: { params: Promise<Pa
   const { supabase } = await getViewer()
   const r = open(await loadRecipe(supabase, slug))
   if (!r) notFound()
-  const total = r.phases.reduce((s, p) => s + p.items.reduce((t, i) => t + (i.is_qs ? 0 : Number(i.percentage)), 0), 0)
+  const total = r.phases.reduce((s, p) => s + p.items.reduce((t, i) => t + (isOpenQs(i, i.ingredient.id) ? 0 : Number(i.percentage)), 0), 0)
   const warnings = r.warnings.filter((w) => w.status === 'approved')
   const stepsEn = r.steps.filter((st) => st.text_en)
   const bySeverity = ['danger', 'warning', 'info'].map((s) => [s, warnings.filter((w) => w.severity === s).length] as const).filter(([, n]) => n > 0)
@@ -167,8 +168,8 @@ function PhaseBlock({ p, batch }: { p: FullPhase; batch: number }) {
               {i.ingredient.functions.map((f) => en(FUNCTION_EN, f)).join(', ')}
             </div>
           </td>
-          <td className="num"><span className="pct-box">{i.is_qs ? 'q.s.' : num(Number(i.percentage))}</span></td>
-          <td className="num">{i.is_qs ? '' : num(Math.round(Number(i.percentage) * batch) / 100)}</td>
+          <td className="num"><span className="pct-box">{isOpenQs(i, i.ingredient.id) ? 'q.s.' : num(Number(i.percentage))}</span></td>
+          <td className="num">{isOpenQs(i, i.ingredient.id) ? '' : num(Math.round(Number(i.percentage) * batch) / 100)}</td>
         </tr>
       ))}
     </>

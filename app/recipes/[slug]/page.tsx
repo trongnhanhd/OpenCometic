@@ -59,6 +59,7 @@ import RecipeJourney from '@/components/journey/RecipeJourney'
 import ProtectedContent from '@/components/ProtectedContent'
 import { viewerMark } from '@/lib/protect'
 import { autoRole } from '@/lib/ingredients'
+import { isOpenQs } from '@/lib/qs'
 
 export const dynamic = 'force-dynamic'
 
@@ -268,7 +269,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
     const st = c ? commStats.find((x) => x.ingredient_id === i.ingredient.id && x.supplier_id === c.supplierId) : undefined
     return {
       key: i.id, phase: p.code, ingredientId: i.ingredient.id, name: i.ingredient.name_vi, inci: i.ingredient.inci_name,
-      grams: i.is_qs ? null : (Number(i.percentage) * kitBatch) / 100, qs: i.is_qs, optional: i.is_optional,
+      grams: isOpenQs(i, i.ingredient.id) ? null : (Number(i.percentage) * kitBatch) / 100, qs: isOpenQs(i, i.ingredient.id), optional: i.is_optional,
       shop: shop ? { id: shop.id, name: shop.name, city: shop.city } : null,
       vndPerG: shop && c ? c.vndPerG : null,
       packPrice: shop && st ? Number(st.last_price_vnd) : null,
@@ -307,7 +308,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const visibleItems = r.phases.flatMap((p) => p.items)
   const hazards = checkHazards(
     visibleItems.length
-      ? visibleItems.map((i) => ({ name: i.ingredient.inci_name, pct: i.is_qs ? null : i.percentage }))
+      ? visibleItems.map((i) => ({ name: i.ingredient.inci_name, pct: isOpenQs(i, i.ingredient.id) ? null : i.percentage }))
       : (r.inci_label ?? []).map((n) => ({ name: n, pct: null })),
     r.product_type === 'rinse_off' ? 'rinse_off' : 'leave_on',
     r.ph_min ?? null,

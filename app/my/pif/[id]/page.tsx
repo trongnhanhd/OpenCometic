@@ -15,6 +15,7 @@ import { HEAVY_METALS, MICRO_TAMC, PATHOGENS, STABILITY_REQUIRED_BELOW, TEST_KIN
 import { DOSSIER_SELECT, loadReadiness, normSnapshot, type DossierRow, type TestRow } from '@/lib/pif-load'
 import { signPif } from '@/lib/pif-files'
 import { fnLabel } from '@/lib/ingredients'
+import { isOpenQs } from '@/lib/qs'
 import {
   deleteDossier, deleteTest, linkStability, saveAdmin, saveAssessor, saveClaims, saveMaterial, setStatus,
 } from '../actions'
@@ -178,7 +179,7 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
           <thead><tr><th>INCI</th><th>Tên</th><th className="num">%</th><th>Chức năng</th></tr></thead>
           <tbody>
             {snap.items.map((i, k) => (
-              <tr key={k}><td>{i.inci_name}</td><td>{i.name_vi}</td><td className="num">{i.is_qs ? 'vđ' : vn(i.percentage)}</td><td>{i.functions.map(fnLabel).join(', ')}</td></tr>
+              <tr key={k}><td>{i.inci_name}</td><td>{i.name_vi}</td><td className="num">{isOpenQs(i, i.ingredient_id) ? 'vđ' : vn(i.percentage)}</td><td>{i.functions.map(fnLabel).join(', ')}</td></tr>
             ))}
           </tbody>
         </table>
