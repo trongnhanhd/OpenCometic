@@ -45,13 +45,33 @@ export default async function NewKitPage({ searchParams }: { searchParams: Promi
         <div className="card paywall">
           <strong>Đăng bán bộ kit dành cho thành viên gói Pro.</strong>
           <p className="small">Thành viên gói Miễn phí vẫn xem và đặt mua bộ kit của người khác. Nâng cấp Pro để đăng bán bộ kit cho công thức bạn làm thành thạo.</p>
-          <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link>
+          <Link className="btn pill" href="/nang-cap#goi" data-pro="kit" aria-haspopup="dialog">Nâng cấp Pro</Link>
         </div>
       </article>
     )
   }
   if (!eligible) {
     return <article>{crumbs}{head}<p className="notice">Chỉ đăng bộ kit cho công thức mở hoặc công thức Pro đã xuất bản.</p></article>
+  }
+
+  const [{ data: limit }, { count: selling }] = await Promise.all([
+    supabase.rpc('kit_limit'),
+    supabase.from('recipe_kits').select('id', { count: 'exact', head: true }).eq('seller_id', user.id).eq('status', 'open'),
+  ])
+  if (typeof limit === 'number' && (selling ?? 0) >= limit) {
+    return (
+      <article>
+        {crumbs}{head}
+        <div className="card paywall">
+          <strong>Bạn đang bán {selling} bộ kit, đủ mức của gói Pro.</strong>
+          <p className="small">Tạm dừng một bộ kit để đăng bộ mới, hoặc lên Business để bán không giới hạn.</p>
+          <div className="row">
+            <Link className="btn pill" href="/nang-cap#business">Xem gói Business</Link>
+            <Link className="btn secondary pill" href="/kits#cua-toi">Bộ kit của tôi</Link>
+          </div>
+        </div>
+      </article>
+    )
   }
 
   const [provinces, area, plan] = await Promise.all([loadProvinces(supabase), myArea(supabase, user.id), loadDesignPlan(supabase, r.id)])

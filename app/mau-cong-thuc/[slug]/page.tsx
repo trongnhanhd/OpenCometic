@@ -64,7 +64,7 @@ export default async function TemplatePage({ params }: Props) {
             Công thức này dành cho thành viên Pro: đầy đủ ý tưởng, khoảng % từng pha, pH, cách làm, dụng cụ, cách thử ổn định, vi sinh và công
             thức khởi điểm mở thẳng trong phòng pha chế.
           </p>
-          {user ? <Link className="btn" href="/nang-cap#goi">Nâng cấp Pro</Link> : <Link className="btn" href={`/login?next=/mau-cong-thuc/${t.slug}`}>Đăng nhập để nâng cấp Pro</Link>}
+          {user ? <Link className="btn" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link> : <Link className="btn" href={`/login?next=/mau-cong-thuc/${t.slug}`}>Đăng nhập để nâng cấp Pro</Link>}
         </div>
         <p className="small"><Link href="/mau-cong-thuc?xem=co-ban">← Xem các mẫu cơ bản miễn phí</Link></p>
       </>

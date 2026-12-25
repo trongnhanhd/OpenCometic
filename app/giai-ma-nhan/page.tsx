@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import Icon from '@/components/Icon'
 import AnalysisView from '@/components/legal/AnalysisView'
+import { PLAN_CAPS, type LabelQuota } from '@/lib/plans'
 import { getViewer } from '@/lib/supabase/server'
 import { LEGAL_DISCLAIMER, REGION_CODES, regionName, type LegalRegion } from '@/lib/legal'
 import { CLAIM_RULE_SELECT, MAX_CLAIM, type ClaimHit, type ClaimRule } from '@/lib/claims'
@@ -34,11 +35,8 @@ export const metadata: Metadata = {
   alternates: { canonical: '/giai-ma-nhan' },
 }
 
-// Thông báo của hàm start_label_analysis trong cơ sở dữ liệu còn dùng tên cũ của công cụ
-const shownError = (m: string) => m.replaceAll('giải mã', 'phân tích')
-
 const MAX_TEXT = 6000
-const FREE_LIMIT = 5
+const FREE_LIMIT = PLAN_CAPS.labels.free
 const CLAIM_CLS = { error: 'fail', warn: 'warn', ok: 'pass' } as const
 const CLAIM_LABEL = { error: 'Không được dùng', warn: 'Cần xem lại', ok: 'Có cơ sở' } as const
 
@@ -88,7 +86,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
   // Ghi một lượt rồi chuyển sang địa chỉ ổn định ?id=, để tải lại trang không tính thêm lượt
   if (text.trim() && user && !sp.id && !fromRecipe && !isSample) {
     const { data, error: e } = await supabase.rpc('start_label_analysis', { p_text: text, p_product_type: productType, p_claim: claim || null })
-    if (e) error = shownError(e.message)
+    if (e) error = e.message
     else {
       const q = new URLSearchParams({ id: String((data as { id: number }).id) })
       if (sp.kv) q.set('kv', kv)
@@ -98,7 +96,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
   }
   if (fromRecipe && user && text.trim()) {
     const { error: e } = await supabase.rpc('start_label_analysis', { p_text: text, p_product_type: productType, p_claim: claim || null })
-    if (e) error = shownError(e.message)
+    if (e) error = e.message
   }
 
   // Mở lại nhãn đã phân tích: không tính lượt
@@ -120,7 +118,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
     supabase.from('claim_rules').select(CLAIM_RULE_SELECT).eq('active', true).order('position'),
   ])
   const regions = (regionRows ?? []) as LegalRegion[]
-  const quota = quotaRes.data as { used: number; limit: number | null } | null
+  const quota = quotaRes.data as LabelQuota | null
   const recent = (recentRes.data ?? []) as RecentLabel[]
   const rules = ((rulesRes.data ?? []) as ClaimRule[]).map((r) => ({ ...r, min_pct: r.min_pct === null ? null : Number(r.min_pct) }))
 
@@ -185,12 +183,12 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
         <div className="chips">
           {user ? (
             quota?.limit == null ? (
-              <span className="chip mint"><Icon name="verified" /> Gói Pro: không giới hạn</span>
+              <span className="chip mint"><Icon name="verified" /> Phân tích không giới hạn</span>
             ) : (
-              <span className="chip"><Icon name="monitoring" /> Tháng này: {quota.used}/{quota.limit} nhãn</span>
+              <span className="chip"><Icon name="monitoring" /> Hôm nay: {quota.used}/{quota.limit} lượt</span>
             )
           ) : (
-            <span className="chip"><Icon name="monitoring" /> Gói Miễn phí: {FREE_LIMIT} nhãn mỗi tháng</span>
+            <span className="chip"><Icon name="monitoring" /> Gói Miễn phí: {FREE_LIMIT} nhãn mỗi ngày</span>
           )}
           <Link className="chip" href="/legal"><Icon name="gavel" /> Quy định 6 khu vực</Link>
           {isPremium
@@ -223,7 +221,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
         <div className="form-foot">
           <button className="btn pill" type="submit"><Icon name="search" /> Phân tích</button>
           <span className="muted small">
-            {isPremium ? 'Mở lại nhãn đã phân tích không tính lượt.' : `Gói Miễn phí ${FREE_LIMIT} nhãn mỗi tháng; mở lại hoặc phân tích lại đúng nhãn cũ không tính lượt.`}
+            {isPremium ? 'Mở lại nhãn đã phân tích không tính lượt.' : `Gói Miễn phí ${FREE_LIMIT} nhãn mỗi ngày; mở lại hoặc phân tích lại đúng nhãn cũ không tính lượt.`}
           </span>
         </div>
         <RecentLabels rows={recent} now={savedId} />
@@ -232,7 +230,13 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
       {error && (
         <div className="card paywall" id="ket-qua">
           <strong id="khoang-toi-uu">{error}</strong>
-          {!isPremium && <p className="small"><Link className="btn pill" href="/nang-cap#goi" data-pro="label" aria-haspopup="dialog">Nâng cấp Pro</Link></p>}
+          {quota && quota.limit !== null && quota.used >= quota.limit && (
+            <p className="small">
+              {isPremium
+                ? <Link className="btn pill" href="/nang-cap#business">Xem gói Business</Link>
+                : <Link className="btn pill" href="/nang-cap#goi" data-pro="label" aria-haspopup="dialog">Nâng cấp Pro</Link>}
+            </p>
+          )}
         </div>
       )}
       {!user && !isSample && text.trim() && (

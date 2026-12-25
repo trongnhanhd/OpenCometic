@@ -75,7 +75,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
           <Icon name="storefront" />
           <p>Bán bộ kit là quyền của gói Pro và Business.</p>
           <p className="small">Đăng bộ kit cho công thức đã xuất bản, nhận đơn, in phiếu cân và theo dõi doanh thu ở đây.</p>
-          <Link className="btn pill" href="/nang-cap#goi" data-pro="pro">Nâng cấp Pro</Link>
+          <Link className="btn pill" href="/nang-cap#goi" data-pro="kit" aria-haspopup="dialog">Nâng cấp Pro</Link>
         </div>
       ) : (
         <>

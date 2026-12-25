@@ -161,7 +161,7 @@ export default async function InciInfoPage({ params }: Props) {
             {usage.notes && <p className="muted">{usage.notes}</p>}
           </div>
         ) : (
-          <p className="small"><Icon name="lock" /> Khoảng dùng, pH và cách thêm vào công thức dành cho gói Pro. <Link href="/nang-cap#goi">Nâng cấp Pro</Link></p>
+          <p className="small"><Icon name="lock" /> Khoảng dùng, pH và cách thêm vào công thức dành cho gói Pro. <Link href="/nang-cap#goi" data-pro="guide" aria-haspopup="dialog">Nâng cấp Pro</Link></p>
         )}
       </div>
 

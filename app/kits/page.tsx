@@ -162,7 +162,7 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
             Mở trang công thức bạn muốn làm kit, kéo tới mục <strong>Bộ kit</strong> và chọn “Đăng bán bộ kit”.
             {isPremium ? ' Bạn đang có gói Pro nên đăng được ngay.' : ' Chỉ thành viên gói Pro đăng bán được.'}
           </p>
-          {!isPremium && <p className="m-0 mt-s"><Link className="btn pill small-btn" href="/nang-cap#goi">Nâng cấp Pro</Link></p>}
+          {!isPremium && <p className="m-0 mt-s"><Link className="btn pill small-btn" href="/nang-cap#goi" data-pro="kit" aria-haspopup="dialog">Nâng cấp Pro</Link></p>}
         </div>
         <div className="card panel tonal small">
           <h2 className="aside-title"><Icon name="warning" /> Lưu ý</h2>

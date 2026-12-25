@@ -174,7 +174,7 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
               <li>Cảnh báo xung đột hoạt chất theo loại da: cặp không pha chung, chất nên loại, chất cần thận trọng</li>
             </ul>
             <p className="row wrap-row m-0">
-              <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link>
+              <Link className="btn pill" href="/nang-cap#goi" data-pro="skin" aria-haspopup="dialog">Nâng cấp Pro</Link>
               {!user && <Link className="btn secondary pill" href={`/login?next=${encodeURIComponent(`/skin-match${skin.size ? `?${skin}` : ''}`)}`}>Đã có gói Pro? Đăng nhập</Link>}
             </p>
           </div>
@@ -198,7 +198,7 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
               {!isPremium && (
                 <p className="notice small">
                   So sánh nguyên liệu giữa công thức hợp và không hợp, chỉ ra nguyên liệu nghi gây kích ứng và tự trừ điểm chúng trong xếp hạng là công cụ dành cho{' '}
-                  <Link href="/nang-cap#goi">thành viên Pro ✦</Link>. Phản hồi của bạn vẫn được lưu đầy đủ.
+                  <Link href="/nang-cap#goi" data-pro="skin" aria-haspopup="dialog">thành viên Pro ✦</Link>. Phản hồi của bạn vẫn được lưu đầy đủ.
                 </p>
               )}
               {isPremium && fb.traits.length > 0 && (

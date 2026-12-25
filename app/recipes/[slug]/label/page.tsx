@@ -39,7 +39,7 @@ export default async function LabelPage({ params, searchParams }: { params: Prom
   const r = await loadRecipe(supabase, slug)
   if (!r) notFound()
   if (r.visibility === 'premium' && !isPremium && r.author_id !== user?.id) {
-    return <p>Nhãn công thức Pro chỉ dành cho thành viên Pro. <Link href="/nang-cap#goi">Nâng cấp Pro</Link></p>
+    return <p>Nhãn công thức Pro chỉ dành cho thành viên Pro. <Link href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link></p>
   }
   // Ngày theo giờ Việt Nam để nhãn in lúc sáng sớm không lùi một ngày
   const today = vnToday()

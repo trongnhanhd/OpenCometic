@@ -172,7 +172,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <Link prefetch={false} href="/about">Giới thiệu và giấy phép</Link>
                 <Link prefetch={false} href="/governance">Quy chế điều hành</Link>
                 <Link prefetch={false} href="/transparency">Minh bạch kiểm duyệt</Link>
-                <Link prefetch={false} href="/nang-cap#so-sanh">Gói Miễn phí và Pro</Link>
+                <Link prefetch={false} href="/nang-cap">Các gói và giá</Link>
                 {market.suppliers && <Link prefetch={false} href="/suppliers">Nơi bán nguyên liệu</Link>}
               </div>
               <div>

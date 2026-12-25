@@ -41,7 +41,7 @@ export default async function OptimizePage({ params, searchParams }: { params: P
     </nav>
   )
   if (r.visibility === 'premium' && !isPremium && !isStaff && r.author_id !== user?.id) {
-    return <article>{back}<h1>Tối ưu công thức</h1><p>Phân tích thành phần của công thức Pro chỉ dành cho thành viên Pro. <Link href="/nang-cap#goi">Nâng cấp Pro</Link></p></article>
+    return <article>{back}<h1>Tối ưu công thức</h1><p>Phân tích thành phần của công thức Pro chỉ dành cho thành viên Pro. <Link href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link></p></article>
   }
 
   // Điều kiện dùng: lấy sẵn từ hồ sơ da mặc định, người xem đổi được ngay trên trang

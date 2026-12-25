@@ -81,7 +81,7 @@ export default function SelfKit({ slug, batch, rows, inciOnly, equipment, locked
       ) : (
         <p className="small m-0">
           Nguyên liệu theo nhãn: {inciOnly.join(', ')}.
-          {lockedNote && <> Lượng cân từng món và nơi mua cho công thức Pro dành cho <Link href="/nang-cap#goi">thành viên Pro</Link>.</>}
+          {lockedNote && <> Lượng cân từng món và nơi mua cho công thức Pro dành cho <Link href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">thành viên Pro</Link>.</>}
         </p>
       )}
       {equipment.length > 0 && (

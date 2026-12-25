@@ -31,7 +31,7 @@ export default async function RecipeKitPage({ params, searchParams }: { params: 
         <div className="card paywall">
           <strong>Bộ kit của công thức Pro dành cho thành viên Pro.</strong>
           <p className="small">Lượng từng món trong bộ kit cho biết tỷ lệ của công thức, nên chỉ thành viên Pro xem và đặt được.</p>
-          <Link className="btn pill" href="/nang-cap#goi">Nâng cấp Pro</Link>
+          <Link className="btn pill" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link>
         </div>
       ) : <div className="card kit-inline"><RecipeKitBuilder source={{ recipeId: r.id }} grams={grams} selfBuyHref={`/recipes/${r.slug}/mua`} /></div>}
     </article>
