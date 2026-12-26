@@ -173,6 +173,27 @@ const META: Record<string, Meta> = {
   ing_salix_alba_bark_extract: { group: 'diu-da', find: 'vo lieu trang salicin BHA tu nhien' },
   ing_scutellaria_baicalensis_root_extract: { group: 'diu-da', find: 'hoang cam baicalin' },
   ing_lactoferrin: { group: 'diu-da', find: 'lactoferrin dam sua' },
+  // Đợt 4 (12/2026)
+  ing_sulfur: { group: 'diu-da', find: 'luu huynh sulfur mun', phase: 'none', note: 'Không tan: phải làm dạng huyền phù, hợp mặt nạ hoặc kem chấm hơn kem dưỡng.' },
+  ing_tetrahydrocurcumin: { group: 'chong-oxy-hoa', find: 'nghe khu mau curcumin' },
+  ing_pinus_pinaster_bark_extract: { group: 'chong-oxy-hoa', find: 'pycnogenol vo thong bien' },
+  ing_silybum_marianum_fruit_extract: { group: 'chong-oxy-hoa', find: 'silymarin ke sua cuc gai' },
+  ing_hydroxytyrosol: { group: 'chong-oxy-hoa', find: 'polyphenol o liu' },
+  ing_quercetin: { group: 'chong-oxy-hoa', find: 'quercetin flavonoid' },
+  ing_spermidine: { group: 'chong-oxy-hoa', find: 'spermidin polyamine toc' },
+  ing_carnosine: { group: 'chong-oxy-hoa', find: 'carnosin chong glycat' },
+  ing_creatine: { group: 'chong-oxy-hoa', find: 'creatin nang luong te bao' },
+  ing_saccharide_isomerate: { group: 'duong-am', find: 'pentavitin duong giu am lau' },
+  ing_xylitylglucoside: { group: 'duong-am', find: 'aquaxyl xylitol giu am' },
+  ing_taurine: { group: 'duong-am', find: 'taurin giu nuoc te bao' },
+  ing_acetyl_tetrapeptide5: { group: 'peptide', find: 'eyeseryl bong mat' },
+  ing_oligopeptide_68: { group: 'peptide', find: 'b-white peptide lam sang' },
+  ing_nonapeptide_1: { group: 'peptide', find: 'melanostatin nonapeptide' },
+  ing_hexapeptide_11: { group: 'peptide', find: 'peptamide 6 hexapeptide' },
+  ing_decapeptide_12: { group: 'peptide', find: 'lumixyl decapeptide nam' },
+  ing_retinyl_propionate: { group: 'retinoid', find: 'retinyl propionat este retinoid diu' },
+  ing_ceramide_ng: { group: 'lipid', find: 'ceramide NG hang rao' },
+  ing_boswellia_serrata_extract: { group: 'diu-da', find: 'nhu huong boswellia khang viem' },
 }
 
 /** Hàng nguyên liệu lấy từ thư viện, chỉ những cột phép so sánh cần tới */

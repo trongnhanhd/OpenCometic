@@ -714,6 +714,127 @@ export const ACTIVES: Record<string, Active> = {
     caution: 'Là protein: giữ nhiệt độ thấp, cần bảo quản chặt, tránh người dị ứng đạm sữa.',
     irritancy: 0, phase: 'cool',
   },
+
+  // --- Đợt 4 (12/2026): hoạt chất bổ sung, nhóm chống oxy hoá, peptide và cấp ẩm ---
+  ing_sulfur: {
+    id: 'ing_sulfur', name: 'Lưu huỳnh', inci: 'Sulfur', min: 3, max: 10, evidence: 'moderate',
+    how: 'Hoạt chất trị mụn lâu đời, làm bong lớp sừng và kìm vi khuẩn; chuyên luận không kê đơn của Mỹ cho 3–10% cho mụn.',
+    caution: 'Mùi trứng thối, làm khô và bong da. Không tan, phải làm dạng huyền phù nên hợp mặt nạ hoặc kem chấm hơn là kem dưỡng.',
+    irritancy: 2, phase: 'none',
+    limit: 'Mỹ: 3–10% trong chuyên luận trị mụn không kê đơn. EU không giới hạn riêng cho mỹ phẩm.',
+  },
+  ing_tetrahydrocurcumin: {
+    id: 'ing_tetrahydrocurcumin', name: 'Tetrahydrocurcumin', inci: 'Tetrahydrodiferuloylmethane', min: 0.05, max: 0.5, evidence: 'emerging',
+    how: 'Dạng nghệ đã khử màu: chống oxy hoá mạnh và ức chế tyrosinase trong thí nghiệm, dùng cho da xỉn và thâm.',
+    caution: 'Vẫn có thể ngả vàng theo thời gian. Dữ liệu trên người còn ít.',
+    irritancy: 0, phase: 'oil',
+  },
+  ing_pinus_pinaster_bark_extract: {
+    id: 'ing_pinus_pinaster_bark_extract', name: 'Chiết xuất vỏ thông biển (pycnogenol)', inci: 'Pinus Pinaster Bark Extract', min: 0.5, max: 2, evidence: 'emerging',
+    how: 'Giàu procyanidin, chống oxy hoá và làm dịu; có thử nghiệm giảm nám nhưng là đường uống.',
+    caution: 'Bằng chứng mạnh nhất là của dạng uống; dữ liệu bôi ngoài da còn mỏng. Màu nâu đỏ, dễ làm sẫm công thức.',
+    irritancy: 0, phase: 'water',
+  },
+  ing_silybum_marianum_fruit_extract: {
+    id: 'ing_silybum_marianum_fruit_extract', name: 'Chiết xuất kế sữa (silymarin)', inci: 'Silybum Marianum Fruit Extract', min: 0.1, max: 1, evidence: 'emerging',
+    how: 'Silymarin chống oxy hoá và làm dịu; một thử nghiệm nhỏ trên da đỏ kiểu trứng cá đỏ cho kết quả khả quan khi đi cùng MSM.',
+    caution: 'Tan kém trong nước, phải hoà trước trong propanediol hoặc cồn.',
+    irritancy: 0, phase: 'solvent',
+  },
+  ing_hydroxytyrosol: {
+    id: 'ing_hydroxytyrosol', name: 'Hydroxytyrosol', inci: 'Hydroxytyrosol', min: 0.01, max: 0.1, evidence: 'emerging',
+    how: 'Polyphenol của quả ô liu, một trong những chất chống oxy hoá mạnh nhất tính theo nồng độ; dùng liều rất thấp.',
+    caution: 'Nồng độ cao có màu và mùi rõ. Dữ liệu trên da người còn ít.',
+    irritancy: 0, phase: 'water',
+  },
+  ing_quercetin: {
+    id: 'ing_quercetin', name: 'Quercetin', inci: 'Quercetin', min: 0.05, max: 0.5, evidence: 'emerging',
+    how: 'Flavonoid chống oxy hoá và kháng viêm trong thí nghiệm, hay đi cùng vitamin C và E.',
+    caution: 'Tan rất kém và có màu vàng; phải hoà trong cồn hoặc glycol trước khi cho vào công thức.',
+    irritancy: 0, phase: 'solvent',
+  },
+  ing_spermidine: {
+    id: 'ing_spermidine', name: 'Spermidin', inci: 'Spermidine', min: 0.0005, max: 0.005, evidence: 'emerging',
+    how: 'Polyamine liên quan tới quá trình tự thực bào của tế bào; được thử cho tóc và da lão hoá.',
+    caution: 'Phần lớn dữ liệu là đường uống hoặc trong ống nghiệm. Liều rất thấp, cần cân chính xác.',
+    irritancy: 0, phase: 'water',
+  },
+  ing_saccharide_isomerate: {
+    id: 'ing_saccharide_isomerate', name: 'Saccharide isomerate', inci: 'Saccharide Isomerate', min: 1, max: 5, evidence: 'moderate',
+    how: 'Phức đường gắn vào lớp sừng nên giữ ẩm kéo dài qua nhiều lần rửa mặt; dữ liệu chủ yếu của nhà cung cấp.',
+    caution: 'Dung dịch màu nâu nhạt, có thể làm sẫm kem trắng.',
+    irritancy: 0, phase: 'water',
+  },
+  ing_xylitylglucoside: {
+    id: 'ing_xylitylglucoside', name: 'Xylitylglucoside', inci: 'Xylitylglucoside', min: 1, max: 3, evidence: 'moderate',
+    how: 'Thường bán kèm anhydroxylitol và xylitol: giữ nước và giúp da tự giữ nước tốt hơn sau vài tuần.',
+    irritancy: 0, phase: 'water',
+  },
+  ing_taurine: {
+    id: 'ing_taurine', name: 'Taurin', inci: 'Taurine', min: 0.5, max: 2, evidence: 'emerging',
+    how: 'Chất điều hoà áp suất thẩm thấu tự nhiên của da, giúp tế bào giữ nước khi môi trường khô.',
+    irritancy: 0, phase: 'water',
+  },
+  ing_carnosine: {
+    id: 'ing_carnosine', name: 'Carnosin', inci: 'Carnosine', min: 0.5, max: 2, evidence: 'emerging',
+    how: 'Dipeptide chống glycat hoá, nhắm vào phản ứng đường gắn vào collagen làm da vàng và cứng.',
+    caution: 'Bằng chứng trên da người còn ít, phần lớn là thí nghiệm trong ống nghiệm.',
+    irritancy: 0, phase: 'water',
+  },
+  ing_creatine: {
+    id: 'ing_creatine', name: 'Creatin', inci: 'Creatine', min: 0.5, max: 2, evidence: 'emerging',
+    how: 'Cấp năng lượng cho tế bào da, có vài nghiên cứu về nếp nhăn và độ đàn hồi do nhà sản xuất thực hiện.',
+    caution: 'Tan kém ở nhiệt độ phòng: hoà vào pha nước lúc 50–60 °C.',
+    irritancy: 0, phase: 'water',
+  },
+  ing_acetyl_tetrapeptide5: {
+    id: 'ing_acetyl_tetrapeptide5', name: 'Acetyl tetrapeptide-5', inci: 'Acetyl Tetrapeptide-5', min: 2, max: 5, evidence: 'emerging',
+    how: 'Peptide cho vùng mắt, nhắm vào bọng mắt do ứ dịch; thường bán ở dạng dung dịch loãng nên dùng 2–5% dung dịch.',
+    caution: 'Thử nghiệm của nhà cung cấp, cỡ mẫu nhỏ.',
+    irritancy: 0, phase: 'water',
+  },
+  ing_oligopeptide_68: {
+    id: 'ing_oligopeptide_68', name: 'Oligopeptide-68', inci: 'Oligopeptide-68', min: 1, max: 4, evidence: 'emerging',
+    how: 'Peptide làm sáng, tác động lên đường truyền tín hiệu tạo melanin; bán ở dạng dung dịch, dùng 1–4%.',
+    caution: 'Dữ liệu từ nhà cung cấp là chính.',
+    irritancy: 0, phase: 'water',
+  },
+  ing_nonapeptide_1: {
+    id: 'ing_nonapeptide_1', name: 'Nonapeptid-1', inci: 'Nonapeptide-1', min: 1, max: 5, evidence: 'emerging',
+    how: 'Chặn hormone kích thích tế bào sắc tố trong thí nghiệm, dùng cho thâm và nám cùng hoạt chất làm sáng khác.',
+    caution: 'Chưa có thử nghiệm lâm sàng độc lập đủ lớn.',
+    irritancy: 0, phase: 'water',
+  },
+  ing_hexapeptide_11: {
+    id: 'ing_hexapeptide_11', name: 'Hexapeptide-11', inci: 'Hexapeptide-11', min: 1, max: 5, evidence: 'emerging',
+    how: 'Peptide từ men, được quảng bá cho độ đàn hồi và da lão hoá; dùng ở dạng dung dịch.',
+    caution: 'Bằng chứng còn ít và phần lớn do nhà cung cấp công bố.',
+    irritancy: 0, phase: 'water',
+  },
+  ing_decapeptide_12: {
+    id: 'ing_decapeptide_12', name: 'Decapeptide-12', inci: 'Decapeptide-12', min: 0.01, max: 0.1, evidence: 'emerging',
+    how: 'Ức chế tyrosinase, có vài thử nghiệm nhỏ cho nám khi dùng liên tục nhiều tháng.',
+    caution: 'Liều rất thấp, cần cân chính xác; dữ liệu còn mỏng.',
+    irritancy: 0, phase: 'water',
+  },
+  ing_retinyl_propionate: {
+    id: 'ing_retinyl_propionate', name: 'Retinyl propionat', inci: 'Retinyl Propionate', min: 0.1, max: 0.3, evidence: 'moderate',
+    how: 'Este retinoid dịu hơn retinol, có nghiên cứu về nếp nhăn và sắc da khi dùng nhiều tháng.',
+    caution: 'Vẫn là retinoid: không dùng khi mang thai, tránh nắng, cho vào lúc nguội và đóng chai kín sáng.',
+    irritancy: 1, pregnancy: 'avoid', phase: 'oil',
+  },
+  ing_ceramide_ng: {
+    id: 'ing_ceramide_ng', name: 'Ceramide NG', inci: 'Ceramide NG', min: 0.05, max: 0.5, evidence: 'moderate',
+    how: 'Một trong các ceramide của lớp sừng, dùng cùng ceramide NP, cholesterol và axit béo để vá hàng rào da.',
+    caution: 'Phải đun 70 °C và cần chất hỗ trợ hoà tan, nếu không sẽ kết tinh lại.',
+    irritancy: 0, phase: 'oil',
+  },
+  ing_boswellia_serrata_extract: {
+    id: 'ing_boswellia_serrata_extract', name: 'Chiết xuất nhũ hương Ấn Độ', inci: 'Boswellia Serrata Extract', min: 0.5, max: 2, evidence: 'emerging',
+    how: 'Axit boswellic kháng viêm trong thí nghiệm; được dùng cho da đỏ, da dễ kích ứng và da mụn viêm.',
+    caution: 'Mùi nhựa cây rõ, tan kém trong nước.',
+    irritancy: 0, phase: 'solvent',
+  },
 }
 
 export const EVIDENCE: Record<Evidence, string> = { strong: 'Bằng chứng mạnh', moderate: 'Bằng chứng vừa', emerging: 'Bằng chứng còn ít' }
@@ -722,7 +843,7 @@ export const EVIDENCE: Record<Evidence, string> = { strong: 'Bằng chứng mạ
 export const CONCERN_ACTIVES: Record<string, { intro: string; ids: string[] }> = {
   acne: {
     intro: 'Giảm dầu, thông thoáng lỗ chân lông và làm dịu viêm. Mụn viêm nặng, mụn nang cần bác sĩ da liễu.',
-    ids: ['ing_salicylic_acid', 'ing_azelaic_acid', 'ing_niacinamide', 'ing_zinc_pca', 'ing_capryloyl_salicylic_acid', 'ing_gluconolactone', 'ing_houttuynia_cordata_extract', 'ing_artemisia_princeps_leaf_extract', 'ing_sodium_ascorbyl_phosphate', 'ing_succinic_acid', 'ing_linoleic_acid', 'ing_propolis_extract', 'ing_lactoferrin', 'ing_green_tea', 'ing_tea_tree_oil'],
+    ids: ['ing_salicylic_acid', 'ing_azelaic_acid', 'ing_niacinamide', 'ing_zinc_pca', 'ing_capryloyl_salicylic_acid', 'ing_gluconolactone', 'ing_houttuynia_cordata_extract', 'ing_artemisia_princeps_leaf_extract', 'ing_sodium_ascorbyl_phosphate', 'ing_succinic_acid', 'ing_linoleic_acid', 'ing_propolis_extract', 'ing_lactoferrin', 'ing_green_tea', 'ing_tea_tree_oil', 'ing_sulfur', 'ing_boswellia_serrata_extract'],
   },
   blackheads: {
     intro: 'Hoạt chất tan trong dầu làm sạch sâu lỗ chân lông; kết hợp mặt nạ đất sét định kỳ.',
@@ -730,7 +851,7 @@ export const CONCERN_ACTIVES: Record<string, { intro: string; ids: string[] }> =
   },
   oiliness: {
     intro: 'Điều tiết bã nhờn và giữ đủ ẩm; da thiếu nước thường tiết dầu nhiều hơn.',
-    ids: ['ing_niacinamide', 'ing_zinc_pca', 'ing_potassium_azeloyl_diglycinate', 'ing_green_tea', 'ing_witch_hazel', 'ing_kaolin'],
+    ids: ['ing_niacinamide', 'ing_zinc_pca', 'ing_potassium_azeloyl_diglycinate', 'ing_green_tea', 'ing_witch_hazel', 'ing_kaolin', 'ing_sulfur'],
   },
   pores: {
     intro: 'Lỗ chân lông trông nhỏ hơn khi bớt dầu và bớt tắc nghẽn; không có hoạt chất thu nhỏ vĩnh viễn.',
@@ -738,39 +859,39 @@ export const CONCERN_ACTIVES: Record<string, { intro: string; ids: string[] }> =
   },
   dark_spots: {
     intro: 'Kết hợp hoạt chất ức chế sắc tố với chống nắng hằng ngày; thâm sau mụn mờ trong 6–12 tuần.',
-    ids: ['ing_niacinamide', 'ing_tranexamic_acid', 'ing_thiamidol', 'ing_butylresorcinol', 'ing_undecylenoyl_phenylalanine', 'ing_azelaic_acid', 'ing_alpha_arbutin', 'ing_hexylresorcinol', 'ing_kojic_acid', 'ing_glabridin', 'ing_ethyl_ascorbic_acid', 'ing_acetyl_glucosamine', 'ing_ascorbic_acid', 'ing_lactic_acid'],
+    ids: ['ing_niacinamide', 'ing_tranexamic_acid', 'ing_thiamidol', 'ing_butylresorcinol', 'ing_undecylenoyl_phenylalanine', 'ing_azelaic_acid', 'ing_alpha_arbutin', 'ing_hexylresorcinol', 'ing_kojic_acid', 'ing_glabridin', 'ing_ethyl_ascorbic_acid', 'ing_acetyl_glucosamine', 'ing_ascorbic_acid', 'ing_lactic_acid', 'ing_oligopeptide_68', 'ing_nonapeptide_1', 'ing_decapeptide_12', 'ing_tetrahydrocurcumin'],
   },
   sun_damage: {
     intro: 'Chống oxy hoá, làm dịu và làm đều màu; chống nắng phổ rộng là bước quan trọng nhất.',
-    ids: ['ing_niacinamide', 'ing_green_tea', 'ing_panax_ginseng_root_extract', 'ing_tocopherol', 'ing_ascorbic_acid', 'ing_coenzyme_q10', 'ing_idebenone', 'ing_ergothioneine', 'ing_tocotrienols', 'ing_melatonin', 'ing_ferulic_acid', 'ing_resveratrol', 'ing_ectoin', 'ing_hydroxyectoine', 'ing_panthenol'],
+    ids: ['ing_niacinamide', 'ing_green_tea', 'ing_panax_ginseng_root_extract', 'ing_tocopherol', 'ing_ascorbic_acid', 'ing_coenzyme_q10', 'ing_idebenone', 'ing_ergothioneine', 'ing_tocotrienols', 'ing_melatonin', 'ing_ferulic_acid', 'ing_resveratrol', 'ing_ectoin', 'ing_hydroxyectoine', 'ing_panthenol', 'ing_pinus_pinaster_bark_extract', 'ing_hydroxytyrosol', 'ing_quercetin'],
   },
   aging: {
     intro: 'Retinoid có bằng chứng mạnh nhất; kết hợp chống oxy hoá, dưỡng ẩm và chống nắng.',
-    ids: ['ing_retinol', 'ing_retinal', 'ing_hpr', 'ing_retinyl_retinoate', 'ing_bakuchiol', 'ing_niacinamide', 'ing_adenosine', 'ing_palmitoyl_pentapeptide4', 'ing_copper_tripeptide_1', 'ing_palmitoyl_tripeptide_1', 'ing_palmitoyl_tetrapeptide7', 'ing_palmitoyl_tripeptide38', 'ing_ascorbic_acid', 'ing_coenzyme_q10', 'ing_sodium_hyaluronate'],
+    ids: ['ing_retinol', 'ing_retinal', 'ing_hpr', 'ing_retinyl_retinoate', 'ing_bakuchiol', 'ing_niacinamide', 'ing_adenosine', 'ing_palmitoyl_pentapeptide4', 'ing_copper_tripeptide_1', 'ing_palmitoyl_tripeptide_1', 'ing_palmitoyl_tetrapeptide7', 'ing_palmitoyl_tripeptide38', 'ing_ascorbic_acid', 'ing_coenzyme_q10', 'ing_sodium_hyaluronate', 'ing_retinyl_propionate', 'ing_hexapeptide_11', 'ing_carnosine', 'ing_creatine', 'ing_acetyl_tetrapeptide5', 'ing_spermidine'],
   },
   dehydration: {
     intro: 'Bổ sung chất hút ẩm nhiều kích thước phân tử, khoá lại bằng dầu nhẹ.',
-    ids: ['ing_glycerin', 'ing_sodium_hyaluronate', 'ing_polyglutamic_acid', 'ing_hydrolyzed_hyaluronic_acid', 'ing_trehalose', 'ing_ectoin', 'ing_hydroxyectoine', 'ing_saccharomyces_ferment', 'ing_rice_ferment', 'ing_sodium_lactate', 'ing_sodium_hyaluronate_crosspolymer', 'ing_hydrolyzed_collagen', 'ing_urea', 'ing_sodium_pca', 'ing_betaine', 'ing_panthenol'],
+    ids: ['ing_glycerin', 'ing_sodium_hyaluronate', 'ing_polyglutamic_acid', 'ing_hydrolyzed_hyaluronic_acid', 'ing_trehalose', 'ing_ectoin', 'ing_hydroxyectoine', 'ing_saccharomyces_ferment', 'ing_rice_ferment', 'ing_sodium_lactate', 'ing_sodium_hyaluronate_crosspolymer', 'ing_hydrolyzed_collagen', 'ing_urea', 'ing_sodium_pca', 'ing_betaine', 'ing_panthenol', 'ing_saccharide_isomerate', 'ing_xylitylglucoside', 'ing_taurine'],
   },
   redness: {
     intro: 'Làm dịu, phục hồi hàng rào da; tránh hương liệu, tinh dầu, cồn khô và axit nồng độ cao.',
-    ids: ['ing_panthenol', 'ing_centella', 'ing_madecassoside', 'ing_asiaticoside', 'ing_scutellaria_baicalensis_root_extract', 'ing_lactobacillus_ferment_lysate', 'ing_lactococcus_ferment', 'ing_artemisia_princeps_leaf_extract', 'ing_glycyrrhetinic_acid', 'ing_bisabolol', 'ing_dipotassium_glycyrrhizate', 'ing_colloidal_oatmeal', 'ing_beta_glucan', 'ing_allantoin', 'ing_green_tea', 'ing_aloe'],
+    ids: ['ing_panthenol', 'ing_centella', 'ing_madecassoside', 'ing_asiaticoside', 'ing_scutellaria_baicalensis_root_extract', 'ing_lactobacillus_ferment_lysate', 'ing_lactococcus_ferment', 'ing_artemisia_princeps_leaf_extract', 'ing_glycyrrhetinic_acid', 'ing_bisabolol', 'ing_dipotassium_glycyrrhizate', 'ing_colloidal_oatmeal', 'ing_beta_glucan', 'ing_allantoin', 'ing_green_tea', 'ing_aloe', 'ing_boswellia_serrata_extract', 'ing_silybum_marianum_fruit_extract'],
   },
   dullness: {
     intro: 'Tẩy da chết nhẹ và làm sáng giúp da đều màu, bắt sáng hơn.',
-    ids: ['ing_gluconolactone', 'ing_lactic_acid', 'ing_mandelic_acid', 'ing_glycolic_acid', 'ing_niacinamide', 'ing_tranexamic_acid', 'ing_ethyl_ascorbic_acid', 'ing_ascorbyl_glucoside', 'ing_ascorbic_acid'],
+    ids: ['ing_gluconolactone', 'ing_lactic_acid', 'ing_mandelic_acid', 'ing_glycolic_acid', 'ing_niacinamide', 'ing_tranexamic_acid', 'ing_ethyl_ascorbic_acid', 'ing_ascorbyl_glucoside', 'ing_ascorbic_acid', 'ing_tetrahydrocurcumin', 'ing_hydroxytyrosol'],
   },
   uneven_texture: {
     intro: 'Làm mềm và tẩy lớp sừng dày; tăng dần nồng độ để da thích nghi.',
-    ids: ['ing_gluconolactone', 'ing_lactic_acid', 'ing_mandelic_acid', 'ing_glycolic_acid', 'ing_lactobionic_acid', 'ing_salicyloyl_phytosphingosine', 'ing_succinic_acid', 'ing_urea', 'ing_salicylic_acid', 'ing_capryloyl_salicylic_acid'],
+    ids: ['ing_gluconolactone', 'ing_lactic_acid', 'ing_mandelic_acid', 'ing_glycolic_acid', 'ing_lactobionic_acid', 'ing_salicyloyl_phytosphingosine', 'ing_succinic_acid', 'ing_urea', 'ing_salicylic_acid', 'ing_capryloyl_salicylic_acid', 'ing_retinyl_propionate'],
   },
   eczema_prone: {
     intro: 'Phục hồi lipid hàng rào, dưỡng ẩm dày, không hương liệu. Đợt viêm cấp cần bác sĩ.',
-    ids: ['ing_urea', 'ing_colloidal_oatmeal', 'ing_ectoin', 'ing_panthenol', 'ing_cholesterol', 'ing_ceramide_np', 'ing_ceramide_ap', 'ing_ceramide_eop', 'ing_linoleic_acid', 'ing_alpha_glucan_oligosaccharide', 'ing_glycyrrhetinic_acid', 'ing_bifida_ferment', 'ing_beta_glucan', 'ing_sunflower', 'ing_shea', 'ing_squalane', 'ing_glycerin'],
+    ids: ['ing_urea', 'ing_colloidal_oatmeal', 'ing_ectoin', 'ing_panthenol', 'ing_cholesterol', 'ing_ceramide_np', 'ing_ceramide_ap', 'ing_ceramide_eop', 'ing_linoleic_acid', 'ing_alpha_glucan_oligosaccharide', 'ing_glycyrrhetinic_acid', 'ing_bifida_ferment', 'ing_beta_glucan', 'ing_sunflower', 'ing_shea', 'ing_squalane', 'ing_glycerin', 'ing_ceramide_ng', 'ing_taurine'],
   },
   scalp_dandruff: {
     intro: 'Làm bong vảy và giảm dầu ở da đầu; dùng trong dầu gội rửa trôi.',
-    ids: ['ing_salicylic_acid', 'ing_salix_alba_bark_extract', 'ing_zinc_pca', 'ing_dipotassium_glycyrrhizate', 'ing_panthenol'],
+    ids: ['ing_salicylic_acid', 'ing_salix_alba_bark_extract', 'ing_zinc_pca', 'ing_dipotassium_glycyrrhizate', 'ing_panthenol', 'ing_sulfur'],
   },
 }
 
