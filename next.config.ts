@@ -18,6 +18,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Bước kiểm tra kiểu dữ liệu cần gần 4 GB RAM. Máy chủ ít RAM đặt SKIP_TYPECHECK=1 khi dựng: GitHub Actions đã kiểm tra trước khi hợp nhất
+  typescript: { ignoreBuildErrors: process.env.SKIP_TYPECHECK === '1' },
   // Tải ảnh qua server action: ảnh tối đa 3 MB (giới hạn kho ảnh), chừa chỗ cho phần còn lại của form
   experimental: { serverActions: { bodySizeLimit: '4mb' } },
   // Trang gói đổi đường dẫn /premium -> /nang-cap (giữ liên kết cũ)
