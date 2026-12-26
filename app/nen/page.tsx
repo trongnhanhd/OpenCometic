@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import OpenOnHash from '@/components/OpenOnHash'
+import BaseFilter from '@/components/bases/BaseFilter'
 import { BASES, DAILY, FAMILY, PHASE_NAME, baseOfTemplate, phaseFit, rankBases, type BaseForm, type BaseScore } from '@/lib/bases'
 import { comparableActives, compareActive, type ActiveInfo, type BaseActiveRow, type LibRow } from '@/lib/base-compare'
 import { ActiveSearch, BaseActiveChart } from '@/components/bases/BaseCompare'
@@ -29,6 +30,11 @@ const pct = (b: BaseForm) => (b.oil[0] === b.oil[1] ? `${num(b.oil[0])}%` : `${n
 const bare = (n: string) => n.replace(/\s*\(.*\)$/, '')
 /** Tên pha rút gọn cho hàng tóm tắt của mỗi nền */
 const PHASE_SHORT: Record<string, string> = { water: 'tan trong nước', cool: 'cho lúc nguội', oil: 'tan trong dầu', solvent: 'qua dung môi' }
+/** Thứ tự và tên ngắn của các nhóm nền trong ô lọc */
+const FAM_ORDER = ['nuoc', 'nhu-tuong', 'hai-pha', 'khan', 'rua-troi'] as const
+const FAM_SHORT: Record<string, string> = {
+  nuoc: 'Gốc nước', 'nhu-tuong': 'Nhũ tương', 'hai-pha': 'Hai lớp', khan: 'Khan, không nước', 'rua-troi': 'Rửa trôi',
+}
 /** Hoạt chất hay được hỏi nhất, hiện sẵn khi chưa gõ gì */
 const POPULAR = ['ing_niacinamide', 'ing_salicylic_acid', 'ing_retinol', 'ing_ascorbic_acid', 'ing_sodium_hyaluronate', 'ing_ceramide_np', 'ing_centella', 'ing_panthenol']
 
@@ -203,18 +209,23 @@ export default async function BasePage({ searchParams }: { searchParams: Promise
 
       <section id="tung-nen" className="base-all">
         <h2>{BASES.length} dạng nền</h2>
-        <p className="small muted m-0">Bấm một nền để xem cảm giác, lợi hại, cách giữ và khung công thức. Cột “mang” là pha hoà tan hoạt chất mà nền đó có.</p>
+        <p className="small muted m-0">Chọn nhóm nền bạn muốn xem, rồi bấm một nền để đọc cảm giác, lợi hại, cách giữ và khung công thức.</p>
         <OpenOnHash />
-        <div className="base-list">
-          <div className="base-row-head tiny muted" aria-hidden="true">
-            <span>Dạng nền</span><span>Dầu</span><span>Mang hoạt chất</span><span>pH</span><span>Hợp nhất với</span><span>Độ khó</span>
-          </div>
-          {BASES.map((b) => {
+        <BaseFilter
+          fams={FAM_ORDER.filter((f) => BASES.some((b) => b.family === f)).map((f) => ({ id: f, label: FAM_SHORT[f], n: BASES.filter((b) => b.family === f).length }))}
+          fit={top.map((b) => b.id)}
+          fitLabel={p ? 'Hợp hồ sơ da của bạn' : 'Mang được hoạt chất bạn chọn'}
+          head={(
+            <div className="base-row-head tiny muted" aria-hidden="true">
+              <span>Dạng nền</span><span>Dầu</span><span>Mang hoạt chất</span><span>pH</span><span>Hợp nhất với</span><span>Độ khó</span>
+            </div>
+          )}
+          rows={BASES.map((b) => {
             const fit = actives.filter((a) => phaseFit(b, a).ok)
             const list = (byBase.get(b.id) ?? []).filter((x) => x.slug !== b.example).slice(0, 4)
             const t = templateBySlug(b.example)
             const href = labHref(b)
-            return (
+            return { id: b.id, fam: b.family, node: (
               <details key={b.id} id={b.id} className="base-row">
                 <summary>
                   <span className="base-row-name"><strong>{b.name}</strong><span className="tiny muted">{FAMILY[b.family].label}</span></span>
@@ -247,9 +258,9 @@ export default async function BasePage({ searchParams }: { searchParams: Promise
                   )}
                 </div>
               </details>
-            )
+            ) }
           })}
-        </div>
+        />
       </section>
 
       <details className="card base-table-all" id="hoat-chat">
