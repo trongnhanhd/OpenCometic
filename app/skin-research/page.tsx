@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CONCERN, label } from '@/lib/labels'
 import { ACTIVES, CONCERN_ACTIVES, EVIDENCE } from '@/lib/skin-research'
+import { BANDS, BAND_NOTE, BAND_VI, DIY_WARNING, FILTERS } from '@/lib/uv-filters'
 import DocLayout from '@/components/DocLayout'
 import OpenOnHash from '@/components/OpenOnHash'
 
@@ -15,7 +16,7 @@ const num = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 2 
 
 export default function SkinResearchPage() {
   return (
-    <DocLayout title="Nghiên cứu hồ sơ da" toc={[{ id: 'muc-bang-chung', label: 'Mức bằng chứng' }, ...Object.keys(CONCERN_ACTIVES).map((c) => ({ id: c, label: label(CONCERN, c) })), { id: 'khung-cong-thuc', label: 'Khung công thức theo hồ sơ' }, { id: 'nguon-tham-khao-chinh', label: 'Nguồn tham khảo chính' }]}>
+    <DocLayout title="Nghiên cứu hồ sơ da" toc={[{ id: 'muc-bang-chung', label: 'Mức bằng chứng' }, ...Object.keys(CONCERN_ACTIVES).map((c) => ({ id: c, label: label(CONCERN, c) })), { id: 'bo-loc-chong-nang', label: 'Bộ lọc chống nắng' }, { id: 'khung-cong-thuc', label: 'Khung công thức theo hồ sơ' }, { id: 'nguon-tham-khao-chinh', label: 'Nguồn tham khảo chính' }]}>
         <p>
           Tổng hợp hoạt chất có trong thư viện nguyên liệu OpenCosmetic theo từng vấn đề da: nồng độ thường dùng, pH, mức bằng chứng,
           điều cần thận trọng và giới hạn pháp lý. Trang <Link href="/skin-match#khung">Hợp với làn da</Link> dùng bảng này để lập kế hoạch
@@ -64,6 +65,54 @@ export default function SkinResearchPage() {
             </table>
           </details>
         ))}
+
+        <details id="bo-loc-chong-nang" className="doc-fold">
+          <summary><h2>Bộ lọc chống nắng</h2><span className="small muted">{FILTERS.length} bộ lọc</span></summary>
+          <p className="warning warning">{DIY_WARNING}</p>
+          <p>
+            Tia tử ngoại tới da chia làm ba dải, và một bộ lọc chỉ che được phần dải của nó. Đọc nhãn là xem các bộ lọc
+            trong sản phẩm có phủ kín cả ba hay không.
+          </p>
+          <ul className="small">
+            {BANDS.map((b) => <li key={b}><strong>{BAND_VI[b]}</strong> {BAND_NOTE[b].replace(`${BAND_VI[b]} `, '')}</li>)}
+          </ul>
+          <table className="compare-table actives-table">
+            <thead><tr><th>Bộ lọc</th><th>Loại</th><th>Phủ</th><th className="num">Tối đa EU</th><th>Ở Mỹ</th><th>Ghi chú</th></tr></thead>
+            <tbody>
+              {FILTERS.map((f) => (
+                <tr key={f.id}>
+                  <td>{f.name}<div className="muted small">{f.inci}</div></td>
+                  <td data-label="Loại">{f.kind}</td>
+                  <td data-label="Phủ">
+                    {BANDS.filter((b) => f.cover[b] > 0).map((b) => (
+                      <span key={b} className={`chip ev-${f.cover[b] === 2 ? 'strong' : 'moderate'}`}>{BAND_VI[b]}{f.cover[b] === 1 ? ' một phần' : ''}</span>
+                    ))}
+                    <div className="muted small">{f.range[0]}–{f.range[1]} nm{f.peak ? `, đỉnh ${f.peak}` : ''}</div>
+                  </td>
+                  <td className="num" data-label="Tối đa EU">{f.maxEu != null ? `${num(f.maxEu)}%` : '–'}</td>
+                  <td data-label="Ở Mỹ" className="small">{f.usa}</td>
+                  <td className="small">
+                    {f.note}
+                    {!f.photostable && <div className="muted">Kém bền sáng: hiệu lực giảm dần sau khi ra nắng.</div>}
+                    {f.caution && <div className="muted">Thận trọng: {f.caution}</div>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <h3>Đọc nhãn kem chống nắng thế nào</h3>
+          <ul className="small">
+            <li>Tìm ít nhất một bộ lọc phủ UVA1 (avobenzone, Uvinul A Plus, kẽm oxit, bemotrizinol, Mexoryl 400). Chỉ có bộ lọc UVB thì da vẫn lão hoá và nám.</li>
+            <li>Thấy avobenzone thì tìm thêm octocrylene hoặc bemotrizinol đi kèm; avobenzone đứng một mình sẽ hỏng dần dưới nắng, và gặp octinoxate thì hỏng nhanh hơn.</li>
+            <li>Nhãn châu Âu và châu Á có PA+++ hoặc PPD, nhãn Mỹ chỉ ghi &ldquo;broad spectrum&rdquo;; cùng SPF thì phần UVA có thể khác nhau nhiều.</li>
+            <li>Lượng dùng quyết định phần lớn kết quả: khoảng hai đốt ngón tay cho mặt và cổ, dặm lại sau mỗi hai giờ khi ở ngoài trời.</li>
+            <li>Việt Nam quản lý mỹ phẩm theo Hiệp định mỹ phẩm ASEAN, danh mục bộ lọc UV bám sát Phụ lục VI của EU nên các mức tối đa trong bảng dùng được cho hàng bán trong nước, chỉ chậm hơn EU một nhịp khi EU sửa mức.</li>
+          </ul>
+          <p className="muted small">
+            Mức tối đa lấy từ Phụ lục VI Quy định (EC) 1223/2009 trong danh mục của trang; khoảng bước sóng và tính bền sáng theo tài liệu tổng quan
+            về bộ lọc UV; tình trạng ở Mỹ theo chuyên luận không kê đơn M020 của FDA, trong đó bemotrizinol được duyệt tháng 6/2026.
+          </p>
+        </details>
 
         <details id="khung-cong-thuc" className="doc-fold">
           <summary><h2>Khung công thức theo hồ sơ</h2></summary>
