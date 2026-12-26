@@ -39,11 +39,15 @@ export default async function GroupBuysPage({ searchParams }: { searchParams: Pr
   if (tinh) q = q.eq('province', tinh)
   if (sp.ing) q = q.eq('ingredient_id', sp.ing)
   if (supplierFilter) q = q.eq('supplier_id', supplierFilter)
-  const [{ data: gbData }, { data: ingData }, { data: supData }, { data: totData }] = await Promise.all([
+  const [{ data: gbData }, { data: ingData }, { data: supData }, { data: totData }, { data: mineData }, { data: joinedData }] = await Promise.all([
     q,
     loadApproved(),
     supabase.from('suppliers').select('id, name, province').eq('status', 'visible').order('name'),
     supabase.from('group_buy_totals').select('group_buy_id, joined_g, members'),
+    user ? supabase.from('group_buys').select(GB_SELECT).eq('user_id', user.id).order('created_at', { ascending: false }).limit(50) : { data: null },
+    user
+      ? supabase.from('group_buy_joins').select('group_buy_id, amount_g, paid, gb:group_buys(id, status, pack_g, pack_price_vnd, shipping_vnd, ingredient:ingredients(name_vi))').eq('user_id', user.id).order('created_at', { ascending: false }).limit(50)
+      : { data: null },
   ])
   const list = (gbData ?? []) as unknown as GroupBuy[]
   const ings = ingData
@@ -55,12 +59,6 @@ export default async function GroupBuysPage({ searchParams }: { searchParams: Pr
   const presetIng = sp.post && ingName.has(sp.post) ? sp.post : sp.ing && ingName.has(sp.ing) ? sp.ing : ''
   const presetSup = supplierFilter && supName.has(supplierFilter) ? String(supplierFilter) : ''
 
-  const [{ data: mineData }, { data: joinedData }] = user
-    ? await Promise.all([
-        supabase.from('group_buys').select(GB_SELECT).eq('user_id', user.id).order('created_at', { ascending: false }).limit(50),
-        supabase.from('group_buy_joins').select('group_buy_id, amount_g, paid, gb:group_buys(id, status, pack_g, pack_price_vnd, shipping_vnd, ingredient:ingredients(name_vi))').eq('user_id', user.id).order('created_at', { ascending: false }).limit(50),
-      ])
-    : [{ data: [] }, { data: [] }]
   const mine = (mineData ?? []) as unknown as GroupBuy[]
   type MyJoin = { group_buy_id: number; amount_g: number; paid: boolean; gb: { id: number; status: string; pack_g: number; pack_price_vnd: number; shipping_vnd: number; ingredient: { name_vi: string } | null } | null }
   const joined = (joinedData ?? []) as unknown as MyJoin[]

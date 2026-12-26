@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getViewer } from '@/lib/supabase/server'
-import { loadRecipe } from '@/lib/recipes'
+import { loadRecipePage, recipeForMeta } from '@/lib/recipe-page'
 import { RECIPE_STATUS, label } from '@/lib/labels'
 import { STAGES, evolution, loadLifecycle, stageIndex } from '@/lib/lifecycle'
 import { FeedbackChart } from '@/components/lifecycle/VersionCharts'
@@ -10,8 +9,7 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const { supabase } = await getViewer()
-  const r = await loadRecipe(supabase, slug)
+  const r = await recipeForMeta(slug)
   return { title: r ? `Lịch sử phiên bản: ${r.title_vi}` : 'Lịch sử phiên bản' }
 }
 
@@ -22,8 +20,7 @@ const STATUS_ICON: Record<string, string> = { draft: '✎', pending_review: '⏳
 
 export default async function HistoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const { supabase, user, isPremium, isStaff } = await getViewer()
-  const r = await loadRecipe(supabase, slug)
+  const { supabase, user, isPremium, isStaff, r } = await loadRecipePage(slug)
   if (!r) notFound()
   const locked = r.visibility === 'premium' && !isPremium && !isStaff && r.author_id !== user?.id
   const versions = await loadLifecycle(supabase, r)

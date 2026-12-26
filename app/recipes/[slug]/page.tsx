@@ -7,9 +7,10 @@ import { SOURCE_STAGE } from '@/lib/sources'
 import { PRICE_STAT_SELECT, cheapestByIngredient, type PriceStat } from '@/lib/suppliers'
 import UserLink from '@/components/UserLink'
 import { notFound, redirect } from 'next/navigation'
-import { getViewer } from '@/lib/supabase/server'
+import { getAuth, getViewer } from '@/lib/supabase/server'
 import { grams } from '@/lib/basket'
-import { loadForkTree, loadRecipe } from '@/lib/recipes'
+import { loadForkTree, loadRecipe, loadRecipeRow } from '@/lib/recipes'
+import { preloadJourney } from '@/lib/recipe-page'
 import SaveAfterLogin from '@/components/auth/SaveAfterLogin'
 import RecipePreview from '@/components/recipes/RecipePreview'
 import UseNotes from '@/components/recipes/UseNotes'
@@ -75,8 +76,8 @@ type Params = { slug: string }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params
-  const { supabase } = await getViewer()
-  const { data } = await supabase.from('recipes').select('title_vi, description_vi, skin_types, difficulty, target_regions, status, visibility').eq('slug', slug).maybeSingle()
+  const { supabase } = await getAuth()
+  const data = await loadRecipeRow(supabase, slug).catch(() => null)
   if (!data) return { title: 'Không tìm thấy' }
   // Chỉ công thức đã xuất bản, công khai hoặc premium mới có thẻ chia sẻ; nháp và công thức độc quyền không cho máy tìm kiếm lập chỉ mục
   const shareable = data.status === 'published' && data.visibility !== 'exclusive'
@@ -100,58 +101,146 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function RecipePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ kv?: string | string[]; hs?: string; rv?: string; me?: string; kit?: string }> }) {
   const { slug } = await params
   const sp = await searchParams
-  const [{ supabase, user, profile, isStaff, isAdmin, isPremium }, market] = await Promise.all([getViewer(), loadMarketOpen()])
+  const { supabase } = await getAuth()
+  const [{ user, profile, isStaff, isAdmin, isPremium }, market, row] = await Promise.all([getViewer(), loadMarketOpen(), loadRecipeRow(supabase, slug)])
   // Khách và máy tìm kiếm đọc trọn công thức mở đang đăng, công thức Pro chỉ phần giới thiệu; bản nháp hay công thức riêng thì mời đăng nhập
   if (!user) {
     const preview = await loadRecipe(supabase, slug)
     if (!preview || preview.status !== 'published') redirect(`/login?next=${encodeURIComponent(`/recipes/${slug}`)}`)
-    const buyKit = preview.visibility === 'public' && market.kit_shop && (await supabase.rpc('kit_sellable', { p_recipe_id: preview.id })).data === true
-    const match = (await skinMatches(supabase, [preview.id], await loadMySkin())).get(preview.id)
-    const made = market.made ? (await loadMadeQuote(supabase, { recipeId: preview.id })).quote : null
+    const [buyKit, match, made] = await Promise.all([
+      preview.visibility === 'public' && market.kit_shop && supabase.rpc('kit_sellable', { p_recipe_id: preview.id }).then((x) => x.data === true),
+      loadMySkin().then((skin) => skinMatches(supabase, [preview.id], skin)).then((x) => x.get(preview.id)),
+      market.made ? loadMadeQuote(supabase, { recipeId: preview.id }).then((x) => x.quote) : null,
+    ])
     return <RecipePreview r={preview} buyKit={buyKit} made={made} match={match} />
   }
-  const r = await loadRecipe(supabase, slug)
-  if (!r) notFound()
+  if (!row) notFound()
+  preloadJourney(slug)
 
+  // Các cờ dưới đây chỉ cần dòng công thức, nhờ vậy mọi phần của trang được đọc trong cùng một đợt
+  const published = row.status === 'published'
+  const archived = row.status === 'archived'
+  const isAuthor = row.author_id === user.id
+  const showChecks = !published && !archived && (isAuthor || isStaff)
+  const isPremiumRecipe = row.visibility === 'premium'
+  /** Công thức Pro mà người xem chưa có gói: chỉ hiện phần giới thiệu */
+  const locked = isPremiumRecipe && !isPremium && !isAuthor
+  /** Công thức mở và công thức Pro đang đăng: có điểm hợp da, có bộ kit */
+  const listed = published && (row.visibility === 'public' || isPremiumRecipe)
+  const ingIds = [...new Set((row.recipe_items ?? []).map((i) => i.ingredient.id))]
+  // Khu vực người xem chọn (mặc định là khu vực tác giả xác nhận, hoặc Việt Nam)
+  const picked = [sp.kv ?? []].flat().filter((c) => REGION_CODES.includes(c))
+  const viewRegions = picked.length ? picked : row.target_regions?.length ? row.target_regions : ['VN']
+
+  const loadFit = async () => {
+    const { data } = await supabase.from('skin_profiles').select('id, name, skin_type, sensitivity, is_default').order('is_default', { ascending: false }).order('created_at')
+    const profiles = (data ?? []) as { id: string; name: string; skin_type: string; sensitivity: string; is_default: boolean }[]
+    const currentProfile = profiles.find((p) => p.id === sp.hs) ?? profiles[0] ?? null
+    if (!currentProfile) return { profiles, currentProfile, fit: null, myFb: null }
+    const [{ data: fitData }, { data: myFb }] = await Promise.all([
+      supabase.rpc('profile_recipe_fit', { p_recipe_id: row.id, p_profile_id: currentProfile.id }),
+      supabase.from('recipe_skin_feedback').select('verdict, note, updated_at').eq('recipe_id', row.id).eq('profile_id', currentProfile.id).maybeSingle(),
+    ])
+    return { profiles, currentProfile, fit: ((fitData ?? []) as Fit[])[0] ?? null, myFb }
+  }
+  const loadReviews = async () => {
+    const { data } = await supabase
+      .from('ratings')
+      .select('user_id, stars, ease, feel, stability, used_weeks, skin_type, body, status, created_at, updated_at, author:profiles(display_name)')
+      .eq('recipe_id', row.id)
+      .order('updated_at', { ascending: false })
+      .limit(200)
+    const reviews = (data ?? []) as unknown as RecipeReview[]
+    return { reviews, helpful: await loadHelpful(supabase, 'rating', reviews.filter((x) => x.body).map((x) => `${row.id}:${x.user_id}`), user.id) }
+  }
+  type M = { id: number; user_id: string; batch_g: number | null; ph_measured: number | null; note: string | null; made_on: string; author: { display_name: string } | null }
+  const loadMakeList = async () => {
+    const { data } = await supabase
+      .from('recipe_makes')
+      .select('id, user_id, batch_g, ph_measured, note, made_on, author:profiles(display_name)')
+      .eq('recipe_id', row.id)
+      .order('created_at', { ascending: false })
+      .limit(10)
+    const makeList = (data ?? []) as unknown as M[]
+    const { data: checks } = makeList.length ? await supabase.from('make_checks').select(CHECK_SELECT).in('make_id', makeList.map((m) => m.id)).order('week', { ascending: false }) : { data: [] }
+    return { makeList, makeChecks: (checks ?? []) as MakeCheck[] }
+  }
+  const loadPhotos = async () => {
+    const { data } = await supabase.from('recipe_photos').select(PHOTO_SELECT).eq('recipe_id', row.id).order('created_at', { ascending: false }).limit(60)
+    const photos = (data ?? []) as unknown as Photo[]
+    return { photos, photoUrls: await signPhotos(supabase, photos.map((p) => p.path)) }
+  }
+  // Giá cộng đồng của từng nguyên liệu và cửa hàng bán rẻ nhất
+  const loadPrices = async () => {
+    const { data } = ingIds.length ? await supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', ingIds) : { data: [] }
+    const commStats = (data ?? []) as PriceStat[]
+    const cheapest = cheapestByIngredient(commStats)
+    const shopIds = [...new Set([...cheapest.values()].map((c) => c.supplierId))]
+    const { data: shops } = shopIds.length ? await supabase.from('suppliers').select('id, name, city, status').in('id', shopIds) : { data: [] }
+    return { commStats, cheapest, shopOf: new Map(((shops ?? []) as { id: number; name: string; city: string | null; status: string }[]).filter((x) => x.status === 'visible').map((x) => [x.id, x])) }
+  }
+  const none = { data: null }
   const [
-    { data: comments }, { data: stats }, { data: myRating }, { data: makes }, { data: blockers }, forkTree,
-    { data: extStats }, { data: reviewData }, { data: makerData }, { data: favData },
+    r, { data: comments }, { data: stats }, { data: myRating }, { makeList, makeChecks }, { data: blockers }, forkTree,
+    { data: extStats }, { reviews, helpful }, { data: makerData }, { data: favData },
+    skinMatch, { data: checks }, { data: premiumChecks }, { data: skinData }, { data: fbSummary }, { profiles, currentProfile, fit, myFb }, { data: notesData },
+    { data: regionData }, { data: legalData }, { data: dupRows }, { data: quotaRows }, { data: gateRows },
+    { data: stabData }, { photos, photoUrls }, { data: priceData }, { commStats, cheapest, shopOf }, { data: mySrcData }, { data: endData },
+    { data: myColData }, { data: kitData }, shopKit, made, { data: myEquipment },
   ] = await Promise.all([
+    loadRecipe(supabase, slug),
     supabase
       .from('comments')
       .select('id, body, status, created_at, user_id, author:profiles(display_name)')
-      .eq('recipe_id', r.id)
+      .eq('recipe_id', row.id)
       .order('created_at'),
-    supabase.from('recipe_stats').select('avg_stars, rating_count, make_count').eq('recipe_id', r.id).maybeSingle(),
-    user
-      ? supabase.from('ratings').select('stars, ease, feel, stability, used_weeks, skin_type, body, status').eq('recipe_id', r.id).eq('user_id', user.id).maybeSingle()
-      : Promise.resolve({ data: null }),
-    supabase
-      .from('recipe_makes')
-      .select('id, user_id, batch_g, ph_measured, note, made_on, author:profiles(display_name)')
-      .eq('recipe_id', r.id)
-      .order('created_at', { ascending: false })
-      .limit(10),
-    !['published', 'archived'].includes(r.status) ? supabase.rpc('recipe_publish_blockers', { p_recipe_id: r.id }) : Promise.resolve({ data: [] }),
-    loadForkTree(supabase, r),
+    supabase.from('recipe_stats').select('avg_stars, rating_count, make_count').eq('recipe_id', row.id).maybeSingle(),
+    supabase.from('ratings').select('stars, ease, feel, stability, used_weeks, skin_type, body, status').eq('recipe_id', row.id).eq('user_id', user.id).maybeSingle(),
+    loadMakeList(),
+    !['published', 'archived'].includes(row.status) ? supabase.rpc('recipe_publish_blockers', { p_recipe_id: row.id }) : none,
+    loadForkTree(supabase, row),
     // Đánh giá chi tiết (tách riêng để trang vẫn chạy khi CSDL chưa có cột mới)
-    supabase.from('recipe_stats').select('avg_ease, avg_feel, avg_stability, review_count').eq('recipe_id', r.id).maybeSingle(),
-    supabase
-      .from('ratings')
-      .select('user_id, stars, ease, feel, stability, used_weeks, skin_type, body, status, created_at, updated_at, author:profiles(display_name)')
-      .eq('recipe_id', r.id)
-      .order('updated_at', { ascending: false })
-      .limit(200),
-    supabase.from('recipe_makes').select('user_id').eq('recipe_id', r.id).limit(2000),
-    user ? supabase.from('recipe_favorites').select('recipe_id').eq('recipe_id', r.id).maybeSingle() : Promise.resolve({ data: null }),
+    supabase.from('recipe_stats').select('avg_ease, avg_feel, avg_stability, review_count').eq('recipe_id', row.id).maybeSingle(),
+    loadReviews(),
+    supabase.from('recipe_makes').select('user_id').eq('recipe_id', row.id).limit(2000),
+    supabase.from('recipe_favorites').select('recipe_id').eq('recipe_id', row.id).maybeSingle(),
+    listed ? loadMySkin().then((skin) => skinMatches(supabase, [row.id], skin)) : new Map<string, SkinMatch>(),
+    showChecks ? supabase.rpc('validate_recipe', { p_recipe_id: row.id }) : none,
+    isPremiumRecipe && showChecks ? supabase.rpc('premium_check', { p_recipe_id: row.id }) : none,
+    supabase.rpc('recipe_skin_scores', { p_recipe_id: row.id }),
+    supabase.rpc('recipe_skin_feedback_summary', { p_recipe_id: row.id }),
+    // Độ phù hợp với hồ sơ da của người xem
+    loadFit(),
+    // Ghi chú kiểm duyệt: chỉ tác giả và điều hành viên đọc được
+    (isAuthor || isStaff) && !published ? supabase.rpc('recipe_review_notes', { p_recipe_id: row.id }) : none,
+    // Tuân thủ pháp lý ở các khu vực đang xem
+    supabase.from('legal_regions').select('code, name_vi, framework_vi, authority_vi, limits_status').in('code', viewRegions),
+    isPremium && !locked ? supabase.rpc('legal_check', { p_recipe_id: row.id }) : none,
+    // Trùng tên / thành phần và số lượt gửi duyệt còn lại; CSDL cũng tự chặn khi gửi
+    showChecks ? supabase.rpc('recipe_duplicates', { p_recipe_id: row.id }) : none,
+    showChecks ? supabase.rpc('my_review_quota') : none,
+    showChecks ? supabase.rpc('recipe_legal_state', { p_ids: [row.id] }) : none,
+    supabase.from('recipe_stability').select('*').eq('recipe_id', row.id).maybeSingle(),
+    loadPhotos(),
+    supabase.from('my_ingredient_prices').select('ingredient_id, price_vnd, pack_g'),
+    loadPrices(),
+    // Nguồn riêng của người xem cho nguyên liệu trong công thức (để cải tiến bằng nguồn tự làm)
+    ingIds.length ? supabase.from('my_ingredient_sources').select('id, name, ingredient_id, stage').in('ingredient_id', ingIds).neq('stage', 'dropped') : none,
+    supabase.from('recipe_endorsements').select(ENDORSEMENT_SELECT).eq('recipe_id', row.id).order('created_at'),
+    published ? supabase.from('collections').select('id, title').eq('user_id', user.id).order('updated_at', { ascending: false }) : none,
+    // Bộ kit nguyên liệu do thành viên Pro đăng bán
+    listed ? supabase.from('recipe_kits').select(KIT_SELECT).eq('recipe_id', row.id).in('status', ['open', 'sold_out']).order('price_vnd').limit(30) : none,
+    // OpenCosmetic đóng được bộ kit cho công thức này: mọi nguyên liệu đã có giá
+    listed && !locked && market.kit_shop && supabase.rpc('kit_sellable', { p_recipe_id: row.id }).then((x) => x.data === true),
+    // Đặt làm sẵn: mọi công thức đã đăng, kể cả công thức Pro khi chưa có gói, và bản nháp của tôi
+    (market.made || isAdmin) && !archived ? loadMadeQuote(supabase, { recipeId: row.id }).then((x) => x.quote) : null,
+    supabase.from('user_equipment').select('equipment_id'),
   ])
+  if (!r) notFound()
 
-  const published = r.status === 'published'
-  const archived = r.status === 'archived'
-  const isAuthor = !!user && r.author_id === user.id
   const canEdit = isStaff || (isAuthor && ['draft', 'rejected'].includes(r.status))
   /** Bản nháp mở để sửa thẳng; bản đang xuất bản mở qua bản sao nháp (giữ dòng ghi nguồn), bấm lại thì mở bản sao đang soạn */
-  const canCopy = published && !!user && (r.visibility === 'public' || isStaff)
+  const canCopy = published && (r.visibility === 'public' || isStaff)
   const openEditor = canEdit && !published && !archived ? (
     <Link className="btn pill" href={`/recipes/${r.slug}/edit`}>Mở trong trình soạn</Link>
   ) : canCopy ? (
@@ -161,45 +250,9 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       <button className="btn pill" type="submit" title={isAuthor ? 'Mở bản sao nháp cho phiên bản mới' : 'Mở bản sao nháp của bạn, công thức gốc giữ nguyên'}>Mở trong trình soạn</button>
     </form>
   ) : null
-  const showChecks = !published && !archived && (isAuthor || isStaff)
-  const isPremiumRecipe = r.visibility === 'premium'
-  /** Công thức Pro mà người xem chưa có gói: chỉ hiện phần giới thiệu */
-  const locked = isPremiumRecipe && !isPremium && !isAuthor
-  const scorable = published && (r.visibility === 'public' || r.visibility === 'premium')
-  const skinMatch = scorable ? loadMySkin().then((skin) => skinMatches(supabase, [r.id], skin)) : Promise.resolve(new Map<string, SkinMatch>())
-  const [{ data: checks }, { data: premiumChecks }, { data: skinData }, { data: fbSummary }, { data: myProfiles }, { data: notesData }] = await Promise.all([
-    showChecks ? supabase.rpc('validate_recipe', { p_recipe_id: r.id }) : Promise.resolve({ data: [] }),
-    isPremiumRecipe && (isAuthor || isStaff) && !published && !archived
-      ? supabase.rpc('premium_check', { p_recipe_id: r.id })
-      : Promise.resolve({ data: [] }),
-    supabase.rpc('recipe_skin_scores', { p_recipe_id: r.id }),
-    supabase.rpc('recipe_skin_feedback_summary', { p_recipe_id: r.id }),
-    user
-      ? supabase.from('skin_profiles').select('id, name, skin_type, sensitivity, is_default').order('is_default', { ascending: false }).order('created_at')
-      : Promise.resolve({ data: [] }),
-    // Ghi chú kiểm duyệt: chỉ tác giả và điều hành viên đọc được
-    (isAuthor || isStaff) && !published ? supabase.rpc('recipe_review_notes', { p_recipe_id: r.id }) : Promise.resolve({ data: [] }),
-  ])
   type ReviewNote = { from_status: string | null; to_status: string; note: string | null; created_at: string }
   const reviewNotes = ((notesData ?? []) as ReviewNote[]).filter((n) => n.note)
   const lastNote = reviewNotes[0] ?? null
-  // Độ phù hợp với hồ sơ da của người xem
-  const profiles = (myProfiles ?? []) as { id: string; name: string; skin_type: string; sensitivity: string; is_default: boolean }[]
-  const currentProfile = profiles.find((p) => p.id === sp.hs) ?? profiles[0] ?? null
-  const [{ data: fitData }, { data: myFb }] = currentProfile
-    ? await Promise.all([
-        supabase.rpc('profile_recipe_fit', { p_recipe_id: r.id, p_profile_id: currentProfile.id }),
-        supabase.from('recipe_skin_feedback').select('verdict, note, updated_at').eq('recipe_id', r.id).eq('profile_id', currentProfile.id).maybeSingle(),
-      ])
-    : [{ data: null }, { data: null }]
-  const fit = ((fitData ?? []) as Fit[])[0] ?? null
-  // Tuân thủ pháp lý: khu vực người xem chọn (mặc định là khu vực tác giả xác nhận, hoặc Việt Nam)
-  const picked = [sp.kv ?? []].flat().filter((c) => REGION_CODES.includes(c))
-  const viewRegions = picked.length ? picked : r.target_regions?.length ? r.target_regions : ['VN']
-  const [{ data: regionData }, { data: legalData }] = await Promise.all([
-    supabase.from('legal_regions').select('code, name_vi, framework_vi, authority_vi, limits_status').in('code', viewRegions),
-    isPremium && !locked ? supabase.rpc('legal_check', { p_recipe_id: r.id }) : Promise.resolve({ data: null }),
-  ])
   const regionInfo = new Map(((regionData ?? []) as LegalRegion[]).map((g) => [g.code, g]))
   const legalRows = (legalData ?? []) as LegalRow[]
   type PremiumCheck = { code: string; group_vi: string; requirement_vi: string; ok: boolean }
@@ -209,10 +262,6 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   type Check = { level: 'error' | 'notice'; code: string; message: string }
   const checkList = ((checks ?? []) as Check[]).map((c) => ({ ...c, message: viPercents(c.message) }))
   const checkErrors = checkList.filter((c) => c.level === 'error')
-  // Trùng tên / thành phần và số lượt gửi duyệt còn lại; CSDL cũng tự chặn khi gửi
-  const [{ data: dupRows }, { data: quotaRows }, { data: gateRows }] = showChecks
-    ? await Promise.all([supabase.rpc('recipe_duplicates', { p_recipe_id: r.id }), supabase.rpc('my_review_quota'), supabase.rpc('recipe_legal_state', { p_ids: [r.id] })])
-    : [{ data: null }, { data: null }, { data: null }]
   // Bước kiểm pháp lý tự động: chọn khu vực, máy tự kết luận, chỗ không chắc thì điều hành viên xác nhận
   const gate = ((gateRows ?? []) as LegalGate[])[0] ?? null
   const canPickRegions = isStaff || (isAuthor && ['draft', 'rejected'].includes(r.status))
@@ -221,58 +270,25 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const dupBlocks = !isStaff && dups.some((d) => d.blocks)
   const outOfQuota = quota?.max_per_day != null && quota.used >= quota.max_per_day
   type C = { id: number; body: string; status: string; created_at: string; user_id: string; author: { display_name: string } | null }
-  type M = { id: number; user_id: string; batch_g: number | null; ph_measured: number | null; note: string | null; made_on: string; author: { display_name: string } | null }
-  const reviews = (reviewData ?? []) as unknown as RecipeReview[]
-  const helpful = await loadHelpful(supabase, 'rating', reviews.filter((x) => x.body).map((x) => `${r.id}:${x.user_id}`), user?.id ?? null)
-  const makeList = (makes ?? []) as unknown as M[]
-  const [{ data: stabData }, { data: makeCheckData }] = await Promise.all([
-    supabase.from('recipe_stability').select('*').eq('recipe_id', r.id).maybeSingle(),
-    makeList.length ? supabase.from('make_checks').select(CHECK_SELECT).in('make_id', makeList.map((m) => m.id)).order('week', { ascending: false }) : Promise.resolve({ data: [] }),
-  ])
   const stability = (stabData ?? null) as Stability | null
-  const { data: photoData } = await supabase.from('recipe_photos').select(PHOTO_SELECT).eq('recipe_id', r.id).order('created_at', { ascending: false }).limit(60)
-  const photos = (photoData ?? []) as unknown as Photo[]
-  const photoUrls = await signPhotos(supabase, photos.map((p) => p.path))
-  const { data: priceData } = user ? await supabase.from('my_ingredient_prices').select('ingredient_id, price_vnd, pack_g') : { data: null }
   const myPrices = priceData ? Object.fromEntries((priceData as { ingredient_id: string; price_vnd: number; pack_g: number }[]).map((p) => [p.ingredient_id, Number(p.price_vnd) / Number(p.pack_g)])) : null
   const recipeIngIds = [...new Set(r.phases.flatMap((p) => p.items.map((i) => i.ingredient.id)))]
-  const { data: commData } = recipeIngIds.length ? await supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', recipeIngIds) : { data: [] }
-  // Nguồn riêng của người xem cho nguyên liệu trong công thức (để cải tiến bằng nguồn tự làm)
-  const { data: mySrcData } = user && recipeIngIds.length
-    ? await supabase.from('my_ingredient_sources').select('id, name, ingredient_id, stage').in('ingredient_id', recipeIngIds).neq('stage', 'dropped')
-    : { data: [] }
   const mySources = (mySrcData ?? []) as { id: number; name: string; ingredient_id: string; stage: string }[]
   const ingNameOf = new Map(r.phases.flatMap((p) => p.items.map((i) => [i.ingredient.id, i.ingredient.name_vi] as const)))
   const remixTray = recipeIngIds.filter((x) => x !== 'ing_aqua').slice(0, 20).map((x) => x.replace(/^ing_/, '')).join(',')
-  const communityPrices = Object.fromEntries([...cheapestByIngredient((commData ?? []) as PriceStat[])].map(([k, v]) => [k, v.vndPerG]))
-  const { data: endData } = await supabase.from('recipe_endorsements').select(ENDORSEMENT_SELECT).eq('recipe_id', r.id).order('created_at')
+  const communityPrices = Object.fromEntries([...cheapest].map(([k, v]) => [k, v.vndPerG]))
   const endorsements = (endData ?? []) as unknown as Endorsement[]
-  const canEndorse = !!profile?.expert_title && published && r.author_id !== user?.id && !endorsements.some((e) => e.expert_id === user?.id)
-  const myMakes = user ? makeList.filter((m) => m.user_id === user.id) : []
+  const canEndorse = !!profile?.expert_title && published && !isAuthor && !endorsements.some((e) => e.expert_id === user.id)
+  const myMakes = makeList.filter((m) => m.user_id === user.id)
   const latestCheck = new Map<number, MakeCheck>()
-  for (const c of (makeCheckData ?? []) as MakeCheck[]) if (!latestCheck.has(c.make_id)) latestCheck.set(c.make_id, c)
+  for (const c of makeChecks) if (!latestCheck.has(c.make_id)) latestCheck.set(c.make_id, c)
   const makers = new Set(((makerData ?? []) as { user_id: string }[]).map((m) => m.user_id))
   const isFavorite = !!favData
-  const { data: myColData } = user && published ? await supabase.from('collections').select('id, title').eq('user_id', user.id).order('updated_at', { ascending: false }) : { data: [] }
   const myCols = (myColData ?? []) as { id: number; title: string }[]
   const ext = (extStats ?? null) as ReviewSummary | null
-  // Bộ kit nguyên liệu do thành viên Pro đăng bán (công thức mở và công thức Pro đã xuất bản)
-  const kitEligible = published && (r.visibility === 'public' || r.visibility === 'premium')
-  const { data: kitData } = kitEligible
-    ? await supabase.from('recipe_kits').select(KIT_SELECT).eq('recipe_id', r.id).in('status', ['open', 'sold_out']).order('price_vnd').limit(30)
-    : { data: [] }
   const kits = (kitData ?? []) as unknown as Kit[]
   const openKits = kits.filter((k) => k.status === 'open')
-  // OpenCosmetic đóng được bộ kit cho công thức này: mọi nguyên liệu đã có giá
-  const shopKit = kitEligible && !locked && market.kit_shop && (await supabase.rpc('kit_sellable', { p_recipe_id: r.id })).data === true
-  // Đặt làm sẵn: mọi công thức đã đăng, kể cả công thức Pro khi chưa có gói, và bản nháp của tôi
-  const made = (market.made || isAdmin) && !archived ? (await loadMadeQuote(supabase, { recipeId: r.id })).quote : null
   // Bộ kit tự gom (mọi công thức đều có): nguyên liệu cần mua cho một mẻ chuẩn và nơi mua rẻ nhất
-  const commStats = (commData ?? []) as PriceStat[]
-  const cheapest = cheapestByIngredient(commStats)
-  const shopIds = [...new Set([...cheapest.values()].map((c) => c.supplierId))]
-  const { data: shopData } = shopIds.length ? await supabase.from('suppliers').select('id, name, city, status').in('id', shopIds) : { data: [] }
-  const shopOf = new Map(((shopData ?? []) as { id: number; name: string; city: string | null; status: string }[]).filter((x) => x.status === 'visible').map((x) => [x.id, x]))
   const kitBatch = Number(r.default_batch_g ?? 100)
   const selfKitRows: SelfKitRow[] = r.phases.flatMap((p) => p.items.map((i) => {
     const c = cheapest.get(i.ingredient.id)
@@ -290,8 +306,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const selfKitEstimate = selfKitRows.reduce((n, x) => n + (x.vndPerG != null && x.grams != null ? x.vndPerG * x.grams : 0), 0)
 
   const flow = buildFlow(r)
-  const myKit = user ? new Set(((await supabase.from('user_equipment').select('equipment_id')).data ?? []).map((x) => x.equipment_id as string)) : null
-  const kitMissing = myKit && myKit.size ? r.equipment.filter((e) => !myKit.has(e.id)) : []
+  const myKit = new Set((myEquipment ?? []).map((x) => x.equipment_id as string))
+  const kitMissing = myKit.size ? r.equipment.filter((e) => !myKit.has(e.id)) : []
   const tempProf = tempProfile(flow)
   const procNotes = checkProcess({
     phases: r.phases.map((p) => ({ ...p, items: p.items.map((it) => ({ pct: Number(it.percentage), ing: { id: it.ingredient.id, name: it.ingredient.name_vi, phase_hint: it.ingredient.phase_hint ?? null, functions: it.ingredient.functions ?? [] } })) })),
@@ -360,7 +376,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   /** Các nút nằm trong khung bảng thành phần; công thức bị khoá thì nằm trong khung giới thiệu gói Pro */
   const tools = (
     <>
-      {kitEligible && !locked && <button type="button" className="btn secondary pill" data-kit-open aria-haspopup="dialog"><Icon name="payments" /> Tính giá vốn &amp; Mua bộ kit</button>}
+      {listed && !locked && <button type="button" className="btn secondary pill" data-kit-open aria-haspopup="dialog"><Icon name="payments" /> Tính giá vốn &amp; Mua bộ kit</button>}
       {(published || archived) && (user ? (
         <form action={toggleFavorite}>
           <input type="hidden" name="slug" value={r.slug} />
@@ -625,7 +641,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             {openKits.length === 0 && <p className="small muted mt-s">Mua đủ các món dưới đây là làm được một mẻ.</p>}
             <SelfKit slug={r.slug} batch={kitBatch} rows={selfKitRows} inciOnly={r.inci_label ?? []} equipment={r.equipment} lockedNote={locked} sharing={market.sharing} />
           </details>
-          {kitEligible && (isPremium || market.kits) && (
+          {listed && (isPremium || market.kits) && (
             <p className="small mt-s">
               {isPremium
                 ? <Link className="btn secondary pill small-btn" href={`/kits/new?recipe=${r.slug}`}><Icon name="add_circle" /> Đăng bán bộ kit đóng gói sẵn</Link>
@@ -1203,7 +1219,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         </form>
       )}
       <Flash />
-      {kitEligible && !locked && <KitDrawer source={{ recipeId: r.id }} title={r.title_vi} selfBuyHref={`/recipes/${r.slug}/mua`} openNow={sp.kit === '1'} />}
+      {listed && !locked && <KitDrawer source={{ recipeId: r.id }} title={r.title_vi} selfBuyHref={`/recipes/${r.slug}/mua`} openNow={sp.kit === '1'} />}
 
       <header className="recipe-hero">
         <div className="recipe-hero-text">
@@ -1219,7 +1235,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             {!!stats?.rating_count && <> · <a href="#danh-gia">★ {Number(stats.avg_stars).toFixed(1).replace('.', ',')} ({stats.rating_count} đánh giá)</a></>}
             {!!stats?.make_count && <> · {stats.make_count} lượt làm thử</>}
           </p>
-          {scorable && <SkinMatchBadge match={(await skinMatch).get(r.id)} category={r.category} />}
+          {listed && <SkinMatchBadge match={skinMatch.get(r.id)} category={r.category} />}
           {r.origin && (
             <div className="muted small">
               {r.is_new_version ? `Phiên bản ${r.version}, thay cho ` : 'Bản phái sinh của '}

@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { IconLink } from '@/components/NavIcon'
 import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
-import { loadRecipe } from '@/lib/recipes'
+import { loadRecipePage } from '@/lib/recipe-page'
 import LabelSheet from './LabelSheet'
 import { vnToday, type LabelMake } from '@/lib/bottle-label'
 import { CLAIM_RULE_SELECT, checkClaims, claimBlocks, type ClaimRule } from '@/lib/claims'
@@ -36,8 +36,7 @@ async function loadMakes(supabase: Awaited<ReturnType<typeof getViewer>>['supaba
 export default async function LabelPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<SP> }) {
   const { slug } = await params
   const sp = await searchParams
-  const { supabase, user, isPremium } = await getViewer()
-  const r = await loadRecipe(supabase, slug)
+  const { supabase, user, isPremium, r } = await loadRecipePage(slug)
   if (!r) notFound()
   if (r.visibility === 'premium' && !isPremium && r.author_id !== user?.id) {
     return <p>Nhãn công thức Pro chỉ dành cho thành viên Pro. <Link href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link></p>

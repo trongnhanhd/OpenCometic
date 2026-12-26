@@ -3,8 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Icon from '@/components/Icon'
 import RecipeJourney from '@/components/journey/RecipeJourney'
-import { getViewer } from '@/lib/supabase/server'
-import { loadRecipe } from '@/lib/recipes'
+import { loadRecipePage } from '@/lib/recipe-page'
 import { formatVnd, viNumber } from '@/lib/labels'
 import { shortfall } from '@/lib/ingredients'
 import { OFFER_KIND, fmtAmount, myArea, offerPrice } from '@/lib/sharing'
@@ -24,8 +23,7 @@ const roundVnd = (n: number) => Math.round(n / 100) * 100
 export default async function ShoppingPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ g?: string; kit?: string }> }) {
   const { slug } = await params
   const sp = await searchParams
-  const { supabase, user, isPremium, isStaff, isAdmin } = await getViewer()
-  const r = await loadRecipe(supabase, slug)
+  const { supabase, user, isPremium, isStaff, isAdmin, r } = await loadRecipePage(slug, true)
   if (!r) notFound()
   const locked = r.visibility === 'premium' && !isPremium && !isStaff && r.author_id !== user?.id
   const gRaw = Number(String(sp.g ?? '').replace(',', '.'))
@@ -53,11 +51,16 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
 
   const items = r.phases.flatMap((p) => p.items.map((i) => ({ ...i, phase: p.code, grams: (Number(i.percentage) * batch) / 100 })))
   const ids = [...new Set(items.map((i) => i.ingredient.id))]
-  const [{ data: statRows }, { data: carryRows }, { data: pantryRows }, { data: listingRows }] = await Promise.all([
+  const [{ data: statRows }, { data: carryRows }, { data: pantryRows }, { data: listingRows }, area, { data: offerRows }, { data: kitData }, shopKit] = await Promise.all([
     supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', ids),
     supabase.from('supplier_ingredients').select('ingredient_id, supplier:suppliers(id, name, city, ships_nationwide, status)').in('ingredient_id', ids),
     user ? supabase.from('my_pantry').select('ingredient_id, amount_g').in('ingredient_id', ids) : Promise.resolve({ data: [] }),
     supabase.from('supplier_listings').select(LISTING_SELECT).in('ingredient_id', ids).eq('status', 'visible').eq('in_stock', true),
+    myArea(supabase, user?.id),
+    supabase.from('ingredient_offers').select('id, ingredient_id, kind, amount_g, price_vnd, province, area').eq('status', 'open').in('ingredient_id', ids).limit(200),
+    // Bộ kit cân sẵn cho công thức này (mua nhanh thay vì đi chợ từng món)
+    supabase.from('recipe_kits').select(KIT_SELECT).eq('recipe_id', r.id).eq('status', 'open').order('price_vnd').limit(3),
+    sellsKit(r.id, r.status),
   ])
   // Giá niêm yết của cửa hàng liên kết: chỉ dùng khi nguyên liệu chưa có báo giá của cộng đồng
   const listed = cheapestListing((listingRows ?? []) as Listing[])
@@ -115,16 +118,10 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
   }).filter((s) => s.n > 0).sort((a, b) => b.n - a.n || a.cost - b.cost).slice(0, 5)
   const shopName = (id: number) => shops.get(id)?.name ?? `Cửa hàng ${id}`
   // Thành viên chia lẻ các món cần mua, ưu tiên khu vực của tôi
-  const area = await myArea(supabase, user?.id)
-  const { data: offerRows } = need.size
-    ? await supabase.from('ingredient_offers').select('id, ingredient_id, kind, amount_g, price_vnd, province, area').eq('status', 'open').in('ingredient_id', [...need]).limit(50)
-    : { data: [] }
   const nearOffers = ((offerRows ?? []) as { id: number; ingredient_id: string; kind: string; amount_g: number; price_vnd: number | null; province: string; area: string | null }[])
-    .filter((o) => !area || o.province === area)
+    .filter((o) => need.has(o.ingredient_id) && (!area || o.province === area))
     .slice(0, 6)
   const ingNameOf = new Map(rows.map((x) => [x.ingredient.id, x.ingredient.name_vi]))
-  // Bộ kit cân sẵn cho công thức này (mua nhanh thay vì đi chợ từng món)
-  const { data: kitData } = await supabase.from('recipe_kits').select(KIT_SELECT).eq('recipe_id', r.id).eq('status', 'open').order('price_vnd').limit(3)
   const kits = ((kitData ?? []) as unknown as Kit[]).filter((k) => k.seller_id !== user?.id)
 
   return (
@@ -166,7 +163,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
         </div>
       )}
 
-      {!anyShop && kits.length === 0 && !(await sellsKit(r.id, r.status)) && (
+      {!anyShop && kits.length === 0 && !shopKit && (
         <p className="notice small">Công thức này chưa có giá và bộ kit. Bạn vẫn xem được lượng cần mua của từng nguyên liệu và nơi tìm mua ở dưới.</p>
       )}
 

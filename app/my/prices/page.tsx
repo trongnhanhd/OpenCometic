@@ -21,14 +21,14 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
   const sp = await searchParams
   const { supabase, user } = await getViewer()
   if (!user) redirect('/login?next=/my/prices')
-  const [{ data }, { data: ingData }] = await Promise.all([
+  const [{ data }, { data: ingData }, { data: ownData }] = await Promise.all([
     supabase.from('my_ingredient_prices').select('ingredient_id, price_vnd, pack_g, supplier, updated_at, ingredient:ingredients(name_vi)').order('updated_at', { ascending: false }),
     loadApproved(),
+    // Nguyên liệu tự nhập của chính người dùng (từ tủ, công thức hoặc bảng giá) cũng khớp được theo tên
+    supabase.from('ingredients').select('id, name_vi').eq('status', 'draft').eq('created_by', user.id),
   ])
   const rows = (data ?? []) as unknown as Row[]
   const ings = ingData
-  // Nguyên liệu tự nhập của chính người dùng (từ tủ, công thức hoặc bảng giá) cũng khớp được theo tên
-  const { data: ownData } = await supabase.from('ingredients').select('id, name_vi').eq('status', 'draft').eq('created_by', user.id)
   const own = (ownData ?? []) as { id: string; name_vi: string }[]
   const custom: Matchable[] = own.map((i) => ({ id: i.id, label: i.name_vi, names: [i.name_vi], custom: true }))
   const libIds = new Set(ings.map((i) => i.id))

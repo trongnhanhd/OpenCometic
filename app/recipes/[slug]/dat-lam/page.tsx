@@ -6,8 +6,7 @@ import MadeOrder from '@/components/made/MadeOrder'
 import BuyTabs from '@/components/recipes/BuyTabs'
 import { grams } from '@/lib/basket'
 import { loginHref } from '@/lib/login-prompt'
-import { loadRecipe } from '@/lib/recipes'
-import { getViewer } from '@/lib/supabase/server'
+import { loadRecipePage } from '@/lib/recipe-page'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Đặt làm công thức', robots: { index: false } }
@@ -17,9 +16,8 @@ export default async function RecipeMadePage({ params, searchParams }: { params:
   const { slug } = await params
   const sp = await searchParams
   const g = grams(sp.g, 50)
-  const { supabase, user } = await getViewer()
+  const { user, r } = await loadRecipePage(slug, true)
   if (!user) redirect(loginHref(`/recipes/${slug}/dat-lam?g=${g}${sp.chung ? `&chung=${encodeURIComponent(sp.chung)}` : ''}`))
-  const r = await loadRecipe(supabase, slug)
   if (!r) notFound()
   return (
     <article>

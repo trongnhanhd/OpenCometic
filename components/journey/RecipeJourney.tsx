@@ -1,6 +1,5 @@
 import { stopIndex, STOPS, type Journey, type Task } from '@/lib/journey'
-import { loadJourneys } from '@/lib/journey-load'
-import { getViewer } from '@/lib/supabase/server'
+import { loadRecipeJourney } from '@/lib/journey-load'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import FinishForm from './FinishForm'
@@ -14,21 +13,16 @@ import OwnMap from './OwnMap'
  */
 export default async function RecipeJourney({ slug, card = false, next }: { slug: string | null | undefined; card?: boolean; next?: Partial<Task> }) {
   if (!slug) return null
-  const { supabase, user } = await getViewer()
-  if (!user) return null
-  const { data: r } = await supabase.from('recipes').select('id, slug, status, title_vi, author_id').eq('slug', slug).maybeSingle()
+  const r = await loadRecipeJourney(slug)
   if (!r) return null
-  const foreign = r.author_id !== user.id
-  if (foreign && r.status !== 'published') return null
-  const found = (await loadJourneys(supabase, user.id, [{ ...r, foreign }], true)).get(r.id)
-  if (!found) return null
+  const { foreign, journey: found } = r
   const task = next && found.task.stop === 'dossier' ? { ...found.task, ...next } : found.task
   const journey: Journey = { ...found, task, stops: found.stops.map((s) => (s.key === task.stop && task !== found.task ? { ...s, guide: task, tasks: [task] } : s)) }
   return (
     <>
       <OwnMap slug={foreign ? undefined : r.slug} />
       {card && !foreign && <NextCard journey={journey} />}
-      <JourneyBar journey={journey} slug={r.slug} name={r.title_vi} foreign={foreign} />
+      <JourneyBar journey={journey} slug={r.slug} name={r.title} foreign={foreign} />
     </>
   )
 }

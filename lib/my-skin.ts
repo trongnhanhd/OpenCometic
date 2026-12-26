@@ -9,19 +9,22 @@ import { rankArgs } from './skin-rank'
 import { quizFromCookie, quizProfile, SKIN_COOKIE } from './skin-quiz'
 import type { SkinMatch } from './skin'
 import type { ProfileInput } from './skin-research'
-import { getViewer } from './supabase/server'
+import { getAuth, getViewer } from './supabase/server'
 
 export type MySkin = { profile: ProfileInput; /** Tên hồ sơ đã lưu; null khi là lựa chọn của khách */ name: string | null }
 
 const COLUMNS = 'name, skin_type, sensitivity, concerns, preferences, avoid_ingredients, allergies, pregnant_or_nursing, age_group, climate_zone, sun_exposure'
 
 export const loadMySkin = cache(async (): Promise<MySkin | null> => {
-  const { supabase, user } = await getViewer()
-  if (user) {
-    const { data, error } = await supabase.from('skin_profiles').select(COLUMNS)
-      .order('is_default', { ascending: false }).order('updated_at', { ascending: false }).limit(1).maybeSingle()
+  const { supabase, userId } = await getAuth()
+  if (userId) {
+    const [{ user }, { data, error }] = await Promise.all([
+      getViewer(),
+      supabase.from('skin_profiles').select(COLUMNS)
+        .order('is_default', { ascending: false }).order('updated_at', { ascending: false }).limit(1).maybeSingle(),
+    ])
     if (error) console.error('skin_profiles', error.message)
-    if (data) {
+    if (user && data) {
       const { name, ...profile } = data as ProfileInput & { name: string }
       return { profile, name }
     }

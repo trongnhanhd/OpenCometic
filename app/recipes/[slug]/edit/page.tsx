@@ -1,8 +1,7 @@
 import Link from 'next/link'
 import { IconLink } from '@/components/NavIcon'
 import { notFound, redirect } from 'next/navigation'
-import { getViewer } from '@/lib/supabase/server'
-import { loadRecipe } from '@/lib/recipes'
+import { loadRecipePage } from '@/lib/recipe-page'
 import { loadDesignPlan, loadEditorOptions, recipeToEditor, usedIds } from '@/lib/editor-data'
 import { EDITOR_STOPS } from '@/lib/journey'
 import { loadJourneys } from '@/lib/journey-load'
@@ -14,9 +13,8 @@ export const metadata = { title: 'Sửa công thức' }
 
 export default async function EditRecipePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const { supabase, user, isStaff, isPremium } = await getViewer()
+  const { supabase, user, isStaff, isPremium, r } = await loadRecipePage(slug)
   if (!user) redirect(`/login?next=/recipes/${slug}/edit`)
-  const r = await loadRecipe(supabase, slug)
   if (!r) notFound()
   const frozen = ['published', 'archived'].includes(r.status)
   const canEdit = !frozen && (isStaff || (r.author_id === user.id && ['draft', 'rejected'].includes(r.status)))
