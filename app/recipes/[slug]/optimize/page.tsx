@@ -1,9 +1,8 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Icon, { type IconName } from '@/components/Icon'
-import { getViewer } from '@/lib/supabase/server'
 import { loadApproved } from '@/lib/approved-ingredients'
-import { loadRecipe } from '@/lib/recipes'
+import { loadRecipePage, recipeForMeta } from '@/lib/recipe-page'
 import { GOALS, SENSORY, absorption, sensory, structure, type OptInput, type OptItem } from '@/lib/optimize'
 import { AGES, CLIMATES, HABITS, bandsFor, ctxFromProfile, ctxQuery, ctxText, parseCtx, skinFactor, type Ctx, type Habit } from '@/lib/optimize-ctx'
 import { allFindings, labParam, sortFindings, structureLinks, suggestions, summary } from '@/lib/optimize-plan'
@@ -13,8 +12,7 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const { supabase } = await getViewer()
-  const r = await loadRecipe(supabase, slug)
+  const r = await recipeForMeta(slug)
   return { title: r ? `Tối ưu công thức: ${r.title_vi}` : 'Tối ưu công thức', robots: { index: false } }
 }
 
@@ -31,8 +29,7 @@ type SP = { goal?: string; climate?: string; age?: string; habits?: string; s?: 
 export default async function OptimizePage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<SP> }) {
   const { slug } = await params
   const sp = await searchParams
-  const { supabase, user, isPremium, isStaff } = await getViewer()
-  const r = await loadRecipe(supabase, slug)
+  const { supabase, user, isPremium, isStaff, r } = await loadRecipePage(slug)
   if (!r) notFound()
   const back = (
     <nav className="crumbs small" aria-label="Đường dẫn">

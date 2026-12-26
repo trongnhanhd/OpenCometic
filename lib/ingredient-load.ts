@@ -71,10 +71,12 @@ async function readCore(db: SupabaseClient, id: string): Promise<IngredientCore 
 // Duyệt cảnh báo, công thức hay nguyên liệu đều gọi updateTag('ingredients'), nên bản đệm được đọc lại ngay
 const cachedCore = unstable_cache((id: string) => readCore(createPublicClient(), id), ['ingredient-core'], { revalidate: 3600, tags: ['ingredients'] })
 
+/** Mã đúng dạng ing_…: đường dẫn bịa thì khỏi hỏi CSDL, cũng không làm đầy bản đệm */
+export const isIngredientId = (id: string) => /^[a-z0-9_]{1,120}$/.test(id)
+
 /** Phần chính của trang nguyên liệu; metadata và trang dùng chung một lần đọc */
 export const loadIngredientCore = cache(async (db: SupabaseClient, id: string, signedIn: boolean): Promise<IngredientCore | null> => {
-  // Mã sai dạng thì khỏi hỏi CSDL, cũng không để đường dẫn bịa làm đầy bản đệm
-  if (!/^[a-z0-9_]{1,120}$/.test(id)) return null
+  if (!isIngredientId(id)) return null
   return signedIn ? readCore(db, id) : cachedCore(id)
 })
 

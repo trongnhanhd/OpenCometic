@@ -10,7 +10,7 @@ Trang chính thức chạy ở đây từ 26/12/2026, quản lý tại <https://
 | Ô | Giá trị |
 |---|---|
 | Kho mã | `trongnhanhd/OpenCometic`, nhánh `main` |
-| Phiên bản Node.js | 22 |
+| Phiên bản Node.js | 24, Nhân Hòa đọc từ `engines.node` trong `package.json` |
 | Lệnh cài | `npm ci` (phải cài cả devDependencies) |
 | Lệnh dựng | `npm run build` |
 | Lệnh chạy | `npm run start` (nghe cổng ở biến `PORT`, mặc định 3000) |
@@ -42,6 +42,13 @@ Mỗi lần nhánh `main` có thay đổi, GitHub gọi webhook của Nhân Hòa
 
 Giữ kín đường dẫn webhook: ai có nó đều bấm dựng lại được. Trang không tự cập nhật thì xem **Recent Deliveries** của webhook, hoặc bấm **Deploy** trong dự án.
 Chỉ hợp nhất khi GitHub Actions đã xanh, vì Nhân Hòa không chờ kết quả kiểm tra.
+
+## Quét bảo mật
+
+Sau mỗi lần dựng, Nhân Hòa tự quét bảo mật khoảng 8 phút (xem ở mục **Security Scan**). Trong lúc quét, trang dùng hết 1 vCPU và có thể mở chậm tới vài giây, nên tránh hợp nhất vào giờ đông khách.
+
+Cảnh báo về các gói đi kèm Node.js/npm là của công cụ dựng, không phải thư viện của trang. Muốn hết thì nâng `engines.node` và `node-version` trong `.github/workflows`, thử lại rồi dựng lại.
+Tháng 12/2026: Node.js 22 bị báo 9 gói. Node.js 24.24.0 còn gói `tar` vì npm chưa phát hành bản dùng `tar` 8.
 
 ## Tên miền
 

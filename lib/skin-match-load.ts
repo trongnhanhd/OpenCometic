@@ -5,19 +5,20 @@ import { AVOID, CLIMATE_ZONE, CONCERN, PREFERENCE, SENSITIVITY, SKIN_TYPE, label
 import { loadLabData } from './lab-load'
 import { avoidCodes, rankIngredients } from './skin-rank'
 import type { ProfileInput } from './skin-research'
-import { getViewer } from './supabase/server'
+import { getAuth, getViewer } from './supabase/server'
 
 export type SkinParams = { hs?: string; st?: string; sens?: string; c?: string | string[]; pref?: string | string[]; cz?: string; av?: string | string[]; avt?: string }
 export const arr = (v: string | string[] | undefined) => (Array.isArray(v) ? v : v ? [v] : [])
 
 /** Làn da đang xem: chọn trên URL (st=…), hồ sơ đã lưu (hs=… hoặc hồ sơ mặc định), hoặc null khi chưa biết gì */
 export async function loadSkin(sp: SkinParams) {
-  const viewer = await getViewer()
-  const { supabase, user, isPremium } = viewer
-  const [data, profRes] = await Promise.all([
+  const { supabase, userId } = await getAuth()
+  const [viewer, data, profRes] = await Promise.all([
+    getViewer(),
     loadLabData(),
-    user ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }) : null,
+    userId ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }) : null,
   ])
+  const { isPremium } = viewer
   const profiles = (profRes?.data ?? []) as SkinProfile[]
   const manual = Object.hasOwn(SKIN_TYPE, sp.st ?? '')
   const saved = manual ? null : profiles.find((x) => x.id === sp.hs) ?? profiles[0] ?? null

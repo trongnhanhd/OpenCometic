@@ -32,7 +32,11 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
   // Chỉ một cửa hàng: khách tới từ liên kết tiếp thị
   const seller = sp.ch && /^[0-9a-f-]{36}$/.test(sp.ch) ? sp.ch : ''
   if (seller) q = q.eq('seller_id', seller)
-  const [{ data }, offers] = await Promise.all([q, loadOffers(supabase, seller || null)])
+  const [{ data }, offers, { count: mine }] = await Promise.all([
+    q,
+    loadOffers(supabase, seller || null),
+    user ? supabase.from('recipe_kits').select('id', { count: 'exact', head: true }).eq('seller_id', user.id) : { count: 0 },
+  ])
   const offerOf = new Map<string | number, Offer>()
   for (const o of offers) {
     const key = o.kit_id ?? o.owner_id
@@ -41,8 +45,6 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
   const offerFor = (k: Kit) => offerOf.get(k.id) ?? offerOf.get(k.seller_id)
   const kits = (data ?? []) as unknown as Kit[]
   const trust = await loadTrust(supabase, kits.map((k) => k.seller_id))
-
-  const { count: mine } = user ? await supabase.from('recipe_kits').select('id', { count: 'exact', head: true }).eq('seller_id', user.id) : { count: 0 }
 
   return (
     <div className="layout-side">

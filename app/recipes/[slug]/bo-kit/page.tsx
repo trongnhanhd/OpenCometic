@@ -4,8 +4,7 @@ import { notFound, redirect } from 'next/navigation'
 import RecipeJourney from '@/components/journey/RecipeJourney'
 import BuyTabs from '@/components/recipes/BuyTabs'
 import RecipeKitBuilder from '@/components/kit/RecipeKitBuilder'
-import { loadRecipe } from '@/lib/recipes'
-import { getViewer } from '@/lib/supabase/server'
+import { loadRecipePage } from '@/lib/recipe-page'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Mua bộ kit nguyên liệu', robots: { index: false } }
@@ -14,8 +13,7 @@ export const metadata: Metadata = { title: 'Mua bộ kit nguyên liệu', robots
 export default async function RecipeKitPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ g?: string }> }) {
   const { slug } = await params
   const { g } = await searchParams
-  const { supabase, user, isPremium, isStaff } = await getViewer()
-  const r = await loadRecipe(supabase, slug)
+  const { user, isPremium, isStaff, r } = await loadRecipePage(slug, true)
   if (!r || r.status !== 'published') notFound()
   const grams = Number(String(g ?? '').replace(',', '.')) || undefined
   if (!user) redirect(`/login?next=${encodeURIComponent(`/recipes/${r.slug}/bo-kit${grams ? `?g=${grams}` : ''}`)}`)

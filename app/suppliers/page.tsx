@@ -17,11 +17,15 @@ export const metadata = {
 export default async function SuppliersPage({ searchParams }: { searchParams: Promise<{ q?: string; tinh?: string; ship?: string; ing?: string; sort?: string; lk?: string }> }) {
   const sp = await searchParams
   const { supabase, user } = await getViewer()
-  const [{ data }, { data: reviewRows }, { data: countRows }, { data: statRows }] = await Promise.all([
+  const [{ data }, { data: reviewRows }, { data: countRows }, { data: statRows }, provinces, area, partners, mine] = await Promise.all([
     supabase.from('suppliers').select(SUPPLIER_SELECT).eq('status', 'visible').order('name').limit(500),
     supabase.from('supplier_reviews').select('supplier_id, stars').eq('status', 'visible'),
     supabase.from('supplier_ingredients').select('supplier_id, ingredient_id, ingredient:ingredients(name_vi)'),
     supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT),
+    loadProvinces(supabase),
+    myArea(supabase, user?.id),
+    loadActivePartners(supabase),
+    user ? supabase.from('suppliers').select('id, name, status').eq('created_by', user.id).neq('status', 'visible') : { data: [] },
   ])
   const carries = (countRows ?? []) as unknown as { supplier_id: number; ingredient_id: string; ingredient: { name_vi: string } | null }[]
   const stats = (statRows ?? []) as PriceStat[]
@@ -40,7 +44,6 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
   const rating = reviewStats((reviewRows ?? []) as { supplier_id: number; stars: number }[])
   const ingCount = new Map<number, number>()
   for (const r of carries) ingCount.set(r.supplier_id, (ingCount.get(r.supplier_id) ?? 0) + 1)
-  const [provinces, area, partners] = await Promise.all([loadProvinces(supabase), myArea(supabase, user?.id), loadActivePartners(supabase)])
   const isPartner = (s: Supplier) => partners.has(s.id)
   const provName = new Map(provinces.map((p) => [p.code, p.name_vi]))
   const usedProv = new Set(all.map((s) => s.province).filter(Boolean) as string[])
@@ -61,7 +64,6 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
       if (sort === 'items') return (ingCount.get(b.id) ?? 0) - (ingCount.get(a.id) ?? 0)
       return (rating(b.id)?.avg ?? 0) - (rating(a.id)?.avg ?? 0)
     })
-  const mine = user ? await supabase.from('suppliers').select('id, name, status').eq('created_by', user.id).neq('status', 'visible') : { data: [] }
 
   const initials = (name: string) => name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase()
 

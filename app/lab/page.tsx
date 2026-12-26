@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { getViewer } from '@/lib/supabase/server'
+import { preloadJourney } from '@/lib/recipe-page'
+import { loadRecipeRow } from '@/lib/recipes'
+import { getAuth, getViewer } from '@/lib/supabase/server'
 import { decodeRows, type ProductType } from '@/lib/lab'
 import { loadLabData } from '@/lib/lab-load'
 import { grams } from '@/lib/basket'
@@ -28,14 +30,19 @@ type SP = { f?: string; pt?: string; ph?: string; hs?: string; recipe?: string; 
 
 export default async function LabPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
-  const { supabase, user, isPremium } = await getViewer()
-  const [data, profiles, recipe, prices, buyLinks, mySkin] = await Promise.all([
+  const { supabase, userId } = await getAuth()
+  // Mở công thức của mình thì có bản đồ các bước ở đầu trang: đọc luôn, không đợi phần còn lại
+  const openRecipe = async (slug: string) => {
+    const row = await loadRecipeRow(supabase, slug)
+    if (userId && row?.author_id === userId) preloadJourney(slug)
+    return row
+  }
+  const [{ user, isPremium }, data, profiles, r, prices, buyLinks, mySkin] = await Promise.all([
+    getViewer(),
     loadLabData(),
-    user ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }) : null,
-    sp.recipe
-      ? supabase.from('recipes').select('author_id, title_vi, category, product_type, ph_min, ph_max, recipe_items(ingredient_id, percentage)').eq('slug', sp.recipe).maybeSingle()
-      : null,
-    user ? loadOffers(supabase) : { offers: [], owned: [] },
+    userId ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }) : null,
+    sp.recipe ? openRecipe(sp.recipe).catch(() => null) : null,
+    userId ? loadOffers(supabase) : { offers: [], owned: [] },
     loadBuyLinks('ingredient'),
     loadMySkin(),
   ])
@@ -47,9 +54,8 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
   let category = sp.cat && Object.hasOwn(CATEGORY, sp.cat) ? sp.cat : 'face_care'
   let airborne = sp.air === '1'
   let source: string | null = null
-  const r = recipe?.data as { author_id: string | null; title_vi: string; category: string; product_type: string; ph_min: number | null; ph_max: number | null; recipe_items: { ingredient_id: string; percentage: number }[] } | null | undefined
   if (r && !rows.length) {
-    rows = (r.recipe_items ?? []).map((x) => ({ id: x.ingredient_id, pct: Number(x.percentage) })).filter((x) => known.has(x.id) && x.pct > 0)
+    rows = (r.recipe_items ?? []).map((x) => ({ id: x.ingredient.id, pct: Number(x.percentage) })).filter((x) => known.has(x.id) && x.pct > 0)
     pt = r.product_type === 'rinse_off' ? 'rinse_off' : 'leave_on'
     category = r.category
     airborne = productForm(r.category, pt, r.title_vi).airborne

@@ -41,12 +41,14 @@ export function normSnapshot(s: Snapshot): Snapshot {
 
 /** Giới hạn của Việt Nam (theo các khu vực pháp lý mà VN áp dụng, tức ASEAN) */
 async function loadLimits(supabase: SupabaseClient, snap: Snapshot): Promise<Limit[]> {
-  const { data: vn } = await supabase.from('legal_regions').select('limit_jurisdictions').eq('code', 'VN').maybeSingle()
-  const jur = (vn?.limit_jurisdictions as string[] | undefined) ?? ['ASEAN']
   const ids = [...new Set(snap.items.map((i) => i.ingredient_id))]
   if (!ids.length) return []
-  const { data } = await supabase.from('regulatory_limits').select('ingredient_id, product_type, max_pct, acid_factor').in('jurisdiction', jur).in('ingredient_id', ids)
-  return (data ?? []).map((l) => ({ ingredient_id: l.ingredient_id, product_type: l.product_type, max_pct: Number(l.max_pct), acid_factor: Number(l.acid_factor) }))
+  const [{ data: vn }, { data }] = await Promise.all([
+    supabase.from('legal_regions').select('limit_jurisdictions').eq('code', 'VN').maybeSingle(),
+    supabase.from('regulatory_limits').select('ingredient_id, jurisdiction, product_type, max_pct, acid_factor').in('ingredient_id', ids),
+  ])
+  const jur = (vn?.limit_jurisdictions as string[] | undefined) ?? ['ASEAN']
+  return (data ?? []).filter((l) => jur.includes(l.jurisdiction)).map((l) => ({ ingredient_id: l.ingredient_id, product_type: l.product_type, max_pct: Number(l.max_pct), acid_factor: Number(l.acid_factor) }))
 }
 
 async function loadClaims(supabase: SupabaseClient, snap: Snapshot, text: string): Promise<ClaimHit[]> {

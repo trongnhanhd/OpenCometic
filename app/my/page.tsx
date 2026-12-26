@@ -34,7 +34,7 @@ type MyWarning = {
 export default async function MyRecipes() {
   const { supabase, user, isStaff } = await getViewer()
   if (!user) redirect('/login?next=/my')
-  const [{ data }, { data: warnData }, { data: me }, market, { count: businessPlans }, { data: businessUntil }] = await Promise.all([
+  const [{ data }, { data: warnData }, { data: me }, market, { count: businessPlans }, { data: businessUntil }, { data: tSrc }, { data: tMakes }, { data: tPantry }] = await Promise.all([
     supabase
       .from('recipes')
       .select('id, slug, title_vi, status, version, updated_at, visibility, reviewer_notes, safety_audit_log')
@@ -50,38 +50,32 @@ export default async function MyRecipes() {
     loadMarketOpen(),
     supabase.from('premium_plans').select('id', { count: 'exact', head: true }).eq('tier', 'business').eq('active', true),
     supabase.rpc('my_business_until'),
+    // Việc đang dở trong vòng nghiên cứu
+    supabase.from('my_ingredient_sources').select('id, name, stage, ingredient_id'),
+    supabase.from('recipe_makes').select('id, made_on, recipe:recipes(slug, title_vi), make_checks(make_id, week, separated, mold, smell_changed, color_changed), make_ingredient_sources(make_id, source_id)').eq('user_id', user.id).order('made_on', { ascending: false }).limit(60),
+    supabase.from('my_pantry').select('ingredient_id, expires_on, ingredient:ingredients(name_vi)'),
   ])
   // Khu cửa hàng và tiếp thị hiện khi gói Business đã mở bán
   const shopsOpen = isStaff || !!businessPlans || !!businessUntil
-  // Việc đang dở trong vòng nghiên cứu
-  const [{ data: tSrc }, { data: tMakes }, { data: tPantry }] = await Promise.all([
-    supabase.from('my_ingredient_sources').select('id, name, stage, ingredient_id'),
-    supabase.from('recipe_makes').select('id, made_on, recipe:recipes(slug, title_vi)').eq('user_id', user.id).order('made_on', { ascending: false }).limit(60),
-    supabase.from('my_pantry').select('ingredient_id, expires_on, ingredient:ingredients(name_vi)'),
-  ])
-  const tMakeIds = ((tMakes ?? []) as { id: number }[]).map((m) => m.id)
-  const [{ data: tChecks }, { data: tUses }] = tMakeIds.length
-    ? await Promise.all([
-        supabase.from('make_checks').select('make_id, week, separated, mold, smell_changed, color_changed').in('make_id', tMakeIds),
-        supabase.from('make_ingredient_sources').select('make_id, source_id').in('make_id', tMakeIds),
-      ])
-    : [{ data: [] }, { data: [] }]
+  const myMakes = (tMakes ?? []) as unknown as (TodoMake & { make_checks: TodoCheck[]; make_ingredient_sources: TodoUse[] })[]
   const todos = researchTodos({
     sources: (tSrc ?? []) as TodoSource[],
-    makes: (tMakes ?? []) as unknown as TodoMake[],
-    checks: (tChecks ?? []) as TodoCheck[],
-    uses: (tUses ?? []) as TodoUse[],
+    makes: myMakes,
+    checks: myMakes.flatMap((m) => m.make_checks),
+    uses: myMakes.flatMap((m) => m.make_ingredient_sources),
     pantry: ((tPantry ?? []) as unknown as { ingredient_id: string; expires_on: string | null; ingredient: { name_vi: string } | null }[])
       .map((p) => ({ ingredient_id: p.ingredient_id, expires_on: p.expires_on, name: p.ingredient?.name_vi ?? p.ingredient_id })),
   })
   const recipes = data ?? []
-  const journeys = await loadJourneys(supabase, user.id, recipes)
+  const waiting = recipes.filter((r) => r.status === 'pending_review')
+  const [journeys, { data: sentRows }] = await Promise.all([
+    loadJourneys(supabase, user.id, recipes),
+    waiting.length
+      ? supabase.from('recipe_reviews_history').select('recipe_id, from_status, created_at').eq('to_status', 'pending_review').in('recipe_id', waiting.map((r) => r.id)).order('id')
+      : { data: null },
+  ])
   const dates = recipes.flatMap((r) => (journeys.get(r.id)?.dates ?? []).map((d) => ({ ...d, note: r.title_vi }))).sort((a, b) => a.day.localeCompare(b.day))
   const rejected = recipes.filter((r) => r.status === 'rejected')
-  const waiting = recipes.filter((r) => r.status === 'pending_review')
-  const { data: sentRows } = waiting.length
-    ? await supabase.from('recipe_reviews_history').select('recipe_id, from_status, created_at').eq('to_status', 'pending_review').in('recipe_id', waiting.map((r) => r.id)).order('id')
-    : { data: [] }
   const sentAt = new Map(((sentRows ?? []) as { recipe_id: string; from_status: string | null; created_at: string }[]).filter((x) => x.from_status !== 'pending_review').map((x) => [x.recipe_id, x.created_at]))
   const warnings = (warnData ?? []) as MyWarning[]
   const recipeSlug = new Map(recipes.map((r) => [r.id, r.slug]))

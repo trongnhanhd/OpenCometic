@@ -4,7 +4,7 @@
   "private": true,
   "license": "MIT",
   "engines": {
-    "node": ">=22"
+    "node": "24.x"
   },
   "scripts": {
     "predev": "node scripts/copy-ocr.mjs",
@@ -31,7 +31,7 @@
   },
   "devDependencies": {
     "@opennextjs/cloudflare": "^1.21.2",
-    "@types/node": "^22",
+    "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9.39.5",

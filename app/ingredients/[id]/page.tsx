@@ -18,7 +18,7 @@ import UserLink from '@/components/UserLink'
 import { notFound } from 'next/navigation'
 import ProtectedContent from '@/components/ProtectedContent'
 import { viewerMark } from '@/lib/protect'
-import { getViewer } from '@/lib/supabase/server'
+import { getAuth, getViewer } from '@/lib/supabase/server'
 import JsonLd from '@/components/JsonLd'
 import { breadcrumbLd, ingredientMeta } from '@/lib/seo'
 import ReadMore from '@/components/blog/ReadMore'
@@ -41,7 +41,7 @@ import ShareButtons from '@/components/ShareButtons'
 import { SITE_URL } from '@/lib/supabase/env'
 import { SUBSTITUTE_SELECT, otherSide, type Substitute } from '@/lib/substitutes'
 import { loadMarketOpen } from '@/lib/market-open'
-import { hasActivity, loadIngredientCore, loadIngredientLists } from '@/lib/ingredient-load'
+import { hasActivity, isIngredientId, loadIngredientCore, loadIngredientLists } from '@/lib/ingredient-load'
 import { loadLabData } from '@/lib/lab-load'
 import { skinScores } from '@/lib/lab'
 import { TIER, judgeRow, scorePct } from '@/lib/ingredient-match'
@@ -59,8 +59,8 @@ type Params = { id: string }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { id } = await params
-  const { supabase, user } = await getViewer()
-  const core = await loadIngredientCore(supabase, id, !!user)
+  const { supabase, userId } = await getAuth()
+  const core = await loadIngredientCore(supabase, id, !!userId)
   if (!core) return { title: 'Không tìm thấy' }
   const data = core.ing
   const { title, description } = ingredientMeta(data, ingredientArticle(id)?.lead, core.limits)
@@ -92,46 +92,75 @@ const num = (n: number) => Number(n).toLocaleString('vi-VN', { maximumFractionDi
 
 export default async function IngredientPage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ tray?: string | string[] }> }) {
   const { id } = await params
+  if (!isIngredientId(id)) notFound()
   const tray = parseTray((await searchParams).tray)
   const inTray = tray.includes(id)
   const nextTray = trayString(toggleTray(tray, id))
   const trayHref = `/ingredients${nextTray ? `?tray=${encodeURIComponent(nextTray)}` : ''}#khay`
-  const [{ supabase, user, profile, isStaff, isPremium }, market] = await Promise.all([getViewer(), loadMarketOpen()])
-  const core = await loadIngredientCore(supabase, id, !!user)
-  const ing = core?.ing
-  if (!core || !ing || (ing.status !== 'approved' && !isStaff)) notFound()
+  const { supabase, userId } = await getAuth()
+  // Bắt đầu đọc ngay, cùng lúc với người xem; lỗi (nếu có) được báo ở chỗ chờ kết quả bên dưới
+  const reading = loadIngredientCore(supabase, id, !!userId)
+  reading.catch(() => {})
+  const [{ user, profile, isStaff, isPremium }, market] = await Promise.all([getViewer(), loadMarketOpen()])
 
   // Khách mở nguyên liệu chưa có nhận xét, bài viết hay nơi bán nào thì khỏi hỏi các bảng đó.
   // Người đã đăng nhập luôn được đọc thẳng, để thấy ngay phần mình vừa thêm.
   const active = !!user || (await hasActivity(id))
   const none = Promise.resolve({ data: null })
 
+  // Lab và hồ sơ da mặc định, rồi điểm của nguyên liệu này với hồ sơ đó
+  const loadFit = async () => {
+    const [lab, profRes] = await Promise.all([
+      loadLabData(),
+      user ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }).limit(1) : null,
+    ])
+    const labIng = lab.ingredients.find((x) => x.id === id) ?? null
+    const myProfile = ((profRes?.data ?? []) as SkinProfile[])[0] ?? null
+    const [myFb, myRow] = labIng && myProfile ? await Promise.all([
+      isPremium ? loadFeedbackInsight(supabase, myProfile.id, lab.ingredients, lab.traits) : null,
+      rankIngredients(supabase, myProfile, { ids: [id] }).then((r) => r?.[0]),
+    ]) : [null, undefined]
+    return { lab, labIng, myProfile, myFb, myRow }
+  }
+  // Cửa hàng đang bán, kèm cửa hàng nào là đối tác còn hạn
+  type Seller = { id: number; name: string; city: string | null; province: string | null; ships_nationwide: boolean; status: string; owner_id: string | null }
+  const loadSellers = async () => {
+    const { data } = active ? await supabase.from('supplier_ingredients').select('supplier:suppliers(id, name, city, province, ships_nationwide, status, owner_id)').eq('ingredient_id', id).limit(50) : { data: null }
+    const rows = ((data ?? []) as unknown as { supplier: Seller | null }[]).map((r) => r.supplier).filter((x): x is Seller => !!x && x.status === 'visible')
+    const owned = rows.filter((x) => x.owner_id).map((x) => x.id)
+    return { rows, partners: owned.length ? await loadActivePartners(supabase, owned) : new Set<number>() }
+  }
+  const loadReviews = async () => {
+    const { data } = active ? await supabase.from('ingredient_reviews').select('id, user_id, stars, quality, ease, scent, where_to_buy, body, status, created_at, updated_at, author:profiles(display_name)').eq('ingredient_id', id).order('created_at', { ascending: false }) : { data: null }
+    const reviewsRaw = (data ?? []) as unknown as IngredientReview[]
+    return { reviewsRaw, helpful: await loadHelpful(supabase, 'ingredient_review', reviewsRaw.map((x) => String(x.id)), user?.id ?? null) }
+  }
+
   // Các truy vấn không phụ thuộc nhau: gửi cùng lúc thay vì chờ từng đợt
   const [
+    core,
     [
-      lists, { data: guideData }, { data: rangeData }, { data: postData }, { data: reviewData }, { data: statData },
+      lists, { data: guideData }, { data: rangeData }, { data: postData }, { reviewsRaw, helpful }, { data: statData },
     ],
     { data: mySrcData },
-    [lab, profRes],
-    [{ data: sellerRows }, { data: priceStatRows }, { data: offerRows }, area, { data: gbRows }, { data: listingRows }],
+    { lab, labIng, myProfile, myFb, myRow },
+    [{ rows: sellerRows, partners }, { data: priceStatRows }, { data: offerRows }, area, { data: gbRows }, { data: listingRows }],
     [{ data: watchRow }, { data: pantryRow }],
     { data: subData },
   ] = await Promise.all([
+    reading,
     Promise.all([
       loadIngredientLists(),
       isPremium ? supabase.from('ingredient_guides').select('role_vi, ph_min, ph_max, ph_note_vi, add_phase_vi, pairs_note_vi, avoid_vi, protection_vi, notes_vi').eq('ingredient_id', id).maybeSingle() : Promise.resolve({ data: null }),
       isPremium ? supabase.from('ingredient_effect_ranges').select('id, effect_vi, min_pct, max_pct, note_vi').eq('ingredient_id', id).order('position') : Promise.resolve({ data: [] }),
       active ? supabase.from('forum_posts').select('id, category, title, reply_count, created_at').eq('ingredient_id', id).eq('status', 'visible').order('last_activity_at', { ascending: false }).limit(5) : none,
-      active ? supabase.from('ingredient_reviews').select('id, user_id, stars, quality, ease, scent, where_to_buy, body, status, created_at, updated_at, author:profiles(display_name)').eq('ingredient_id', id).order('created_at', { ascending: false }) : none,
+      loadReviews(),
       active ? supabase.from('ingredient_review_stats').select('ingredient_id, review_count, avg_stars, avg_quality, avg_ease, avg_scent').eq('ingredient_id', id).maybeSingle() : none,
     ]),
     user ? supabase.from('my_ingredient_sources').select('id, name, kind, stage').eq('ingredient_id', id).order('updated_at', { ascending: false }) : Promise.resolve({ data: [] }),
+    loadFit(),
     Promise.all([
-      loadLabData(),
-      user ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }).limit(1) : null,
-    ]),
-    Promise.all([
-      active ? supabase.from('supplier_ingredients').select('supplier:suppliers(id, name, city, province, ships_nationwide, status, owner_id)').eq('ingredient_id', id).limit(50) : none,
+      loadSellers(),
       active ? supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).eq('ingredient_id', id) : none,
       active ? supabase.from('ingredient_offers').select('id, kind, amount_g, price_vnd, province, area, status, created_at').eq('ingredient_id', id).eq('status', 'open').order('created_at', { ascending: false }).limit(30) : none,
       myArea(supabase, user?.id),
@@ -144,6 +173,8 @@ export default async function IngredientPage({ params, searchParams }: { params:
     ]),
     active ? supabase.from('ingredient_substitutes').select(SUBSTITUTE_SELECT).or(`ingredient_id.eq.${id},substitute_id.eq.${id}`).order('created_at') : none,
   ])
+  const ing = core?.ing
+  if (!core || !ing || (ing.status !== 'approved' && !isStaff)) notFound()
   const mySources = (mySrcData ?? []) as { id: number; name: string; kind: string; stage: string }[]
 
   // Hợp với loại da nào: chấm nguyên liệu dùng riêng, theo mô hình phòng pha chế
@@ -153,14 +184,8 @@ export default async function IngredientPage({ params, searchParams }: { params:
   const hlbDemo = `/lab?pt=leave_on&f=${encodeURIComponent(
     hlbInfo?.kind === 'preservative' ? `aqua:74,cct:25,${short}:1` : hlbInfo?.kind === 'oil' ? `aqua:80,${short}:20` : `aqua:78,cct:20,${short}:2`,
   )}`
-  const labIng = lab.ingredients.find((x) => x.id === id) ?? null
   const fitPct = labIng ? scorePct(labIng) : 0
   const fitScores = labIng ? skinScores([{ ing: labIng, pct: fitPct }], lab, 'leave_on', null) : []
-  const myProfile = ((profRes?.data ?? []) as SkinProfile[])[0] ?? null
-  const [myFb, myRow] = labIng && myProfile ? await Promise.all([
-    isPremium ? loadFeedbackInsight(supabase, myProfile.id, lab.ingredients, lab.traits) : null,
-    rankIngredients(supabase, myProfile, { ids: [id] }).then((r) => r?.[0]),
-  ]) : [null, undefined]
   const myFit = labIng && myProfile && myRow ? judgeRow(myRow, labIng, myProfile, myFb ? new Map(myFb.ingredients.map((x) => [x.id, x])) : undefined) : null
   const bestFor = [...fitScores].sort((a, b) => b.score - a.score).filter((x) => x.score >= 65).map((x) => label(SKIN_TYPE, x.skin_type).toLowerCase())
 
@@ -180,9 +205,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
   const offers = ((offerRows ?? []) as { id: number; kind: string; amount_g: number; price_vnd: number | null; province: string; area: string | null }[])
     .sort((a, b) => Number(b.province === area) - Number(a.province === area))
   const priceOf = new Map(((priceStatRows ?? []) as PriceStat[]).map((x) => [x.supplier_id, x]))
-  const sellers = ((sellerRows ?? []) as unknown as { supplier: { id: number; name: string; city: string | null; province: string | null; ships_nationwide: boolean; status: string; owner_id: string | null } | null }[])
-    .map((r) => r.supplier)
-    .filter((x): x is NonNullable<typeof x> => !!x && x.status === 'visible')
+  const sellers = [...sellerRows]
     .sort((a, b) => {
       const near = Number(!!area && b.province === area) - Number(!!area && a.province === area)
       if (near) return near
@@ -191,13 +214,9 @@ export default async function IngredientPage({ params, searchParams }: { params:
       if (pa || pb) return pa ? -1 : 1
       return a.name.localeCompare(b.name, 'vi')
     })
-  const owned = sellers.filter((x) => x.owner_id).map((x) => x.id)
-  const partners = owned.length ? await loadActivePartners(supabase, owned) : new Set<number>()
   const cheapest = sellers.find((x) => priceOf.has(x.id))
   const shownWarnings = isStaff ? warnings : warnings.filter((w) => w.status === 'approved' || (w.severity === 'danger' && w.status !== 'rejected'))
   const posts = (postData ?? []) as Post[]
-  const reviewsRaw = (reviewData ?? []) as unknown as IngredientReview[]
-  const helpful = await loadHelpful(supabase, 'ingredient_review', reviewsRaw.map((x) => String(x.id)), user?.id ?? null)
   // Nhận xét được nhiều người thấy hữu ích lên trước, rồi mới nhất
   const reviews = [...reviewsRaw].sort((a, b) => (helpful.counts.get(String(b.id)) ?? 0) - (helpful.counts.get(String(a.id)) ?? 0) || b.created_at.localeCompare(a.created_at))
   const stat = (statData ?? null) as ReviewStats | null

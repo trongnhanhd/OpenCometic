@@ -2,8 +2,8 @@ import Link from 'next/link'
 import Icon from '@/components/Icon'
 import { IconLink, StepNav } from '@/components/NavIcon'
 import { notFound } from 'next/navigation'
-import { getViewer } from '@/lib/supabase/server'
-import { grams, loadRecipe } from '@/lib/recipes'
+import { loadRecipePage, recipeForMeta } from '@/lib/recipe-page'
+import { grams } from '@/lib/recipes'
 import { LICENSE_NAME, LICENSE_URL } from '@/lib/labels'
 import { SITE_URL } from '@/lib/supabase/env'
 import { analyzeStep, buildFlow } from '@/lib/process'
@@ -19,8 +19,7 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const { supabase } = await getViewer()
-  const r = await loadRecipe(supabase, slug)
+  const r = await recipeForMeta(slug)
   return { title: r ? `Phiếu pha chế: ${r.title_vi}` : 'Phiếu pha chế', robots: { index: false } }
 }
 
@@ -37,8 +36,7 @@ export default async function PrintPage({
 }) {
   const { slug } = await params
   const { batch: b } = await searchParams
-  const { supabase, user, profile, isStaff, isPremium } = await getViewer()
-  const r = await loadRecipe(supabase, slug)
+  const { supabase, user, profile, isStaff, isPremium, r } = await loadRecipePage(slug)
   if (!r) notFound()
   if (r.visibility === 'premium' && !isPremium && r.author_id !== user?.id) {
     return (

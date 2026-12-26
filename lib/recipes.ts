@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { cache } from 'react'
 
 export type Ingredient = {
   id: string
@@ -173,17 +174,26 @@ function shapeRecipe(r: any, allWarnings: Warning[], related: Map<string, Relate
   }
 }
 
+/** Dòng công thức như CSDL trả về, chưa kèm cảnh báo: đủ để biết mã, trạng thái, tác giả và nguyên liệu mà bắt đầu đọc các phần khác */
+export type RecipeRow = Recipe & { recipe_items: { percentage: number; ingredient: { id: string } }[] }
+
+/** Đọc một lần cho cả metadata, trang và bản đồ các bước (cùng một client trong một lần dựng trang) */
+export const loadRecipeRow = cache(async (supabase: SupabaseClient, slug: string): Promise<RecipeRow | null> => {
+  const { data, error } = await supabase.from('recipes').select(RECIPE_SELECT).eq('slug', slug).maybeSingle<RecipeRow>()
+  if (error) throw new Error(error.message)
+  return data
+})
+
 /**
  * Công thức đầy đủ. RLS quyết định người xem thấy gì: khách đọc trọn công thức mở đang đăng;
  * công thức Pro chỉ có phần giới thiệu và nhãn INCI, `phases` và `steps` rỗng.
  */
-export async function loadRecipe(supabase: SupabaseClient, slug: string): Promise<FullRecipe | null> {
-  const { data, error } = await supabase.from('recipes').select(RECIPE_SELECT).eq('slug', slug).maybeSingle<any>()
-  if (error) throw new Error(error.message)
+export const loadRecipe = cache(async (supabase: SupabaseClient, slug: string): Promise<FullRecipe | null> => {
+  const data = await loadRecipeRow(supabase, slug)
   if (!data) return null
   const [warnings, related] = await Promise.all([loadWarnings(supabase, [data]), loadRelated(supabase, [data])])
   return shapeRecipe(data, warnings, related)
-}
+})
 
 export const grams = (pct: number, batch: number) => Math.round(pct * batch) / 100
 
@@ -218,15 +228,16 @@ export async function loadForkTree(supabase: SupabaseClient, r: { id: string; fo
     rootId = data.id
     parent = data.forked_from
   }
-  // 2. Lấy nút gốc và các tầng con
-  const { data: rootRow } = await supabase.from('recipes').select(TREE_SELECT).eq('id', rootId).maybeSingle()
+  // 2. Lấy nút gốc và các tầng con; tầng đầu đọc cùng lúc với nút gốc
+  const childrenOf = (ids: string[]) => supabase.from('recipes').select(TREE_SELECT).in('forked_from', ids).order('created_at').limit(TREE_MAX_NODES)
+  const [{ data: rootRow }, first] = await Promise.all([supabase.from('recipes').select(TREE_SELECT).eq('id', rootId).maybeSingle(), childrenOf([rootId])])
   if (!rootRow) return null
   const root = toNode(rootRow)
   const byId = new Map<string, ForkNode>([[root.id, root]])
   let level = [root.id]
   let truncated = false
   for (let depth = 0; level.length && depth < TREE_MAX_DEPTH; depth++) {
-    const { data } = await supabase.from('recipes').select(TREE_SELECT).in('forked_from', level).order('created_at').limit(TREE_MAX_NODES)
+    const { data } = depth === 0 ? first : await childrenOf(level)
     const next: string[] = []
     for (const x of (data ?? []) as any[]) {
       if (byId.has(x.id)) continue

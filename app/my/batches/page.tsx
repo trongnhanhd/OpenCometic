@@ -17,28 +17,31 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
   const sp = await searchParams
   const { supabase, user } = await getViewer()
   if (!user) redirect('/login?next=/my/batches')
-  const { data } = await supabase
-    .from('recipe_makes')
-    .select('id, recipe_id, batch_g, ph_measured, note, made_on, recipe:recipes(slug, title_vi, contains_water)')
-    .eq('user_id', user.id)
-    .order('made_on', { ascending: false })
-    .limit(100)
+  const [{ data }, { library: choices, shared }] = await Promise.all([
+    supabase
+      .from('recipe_makes')
+      .select('id, recipe_id, batch_g, ph_measured, note, made_on, recipe:recipes(slug, title_vi, contains_water)')
+      .eq('user_id', user.id)
+      .order('made_on', { ascending: false })
+      .limit(100),
+    loadMakeChoices(supabase, user.id),
+  ])
   const makes = (data ?? []) as unknown as Make[]
-  const { library: choices, shared } = await loadMakeChoices(supabase, user.id)
   // Mở từ trang công thức (“Thêm vào nhật ký mẻ”): điền sẵn công thức
   const presetShared = shared.find((c) => c.id === sp.recipe)?.id ?? ''
   const presetLib = presetShared ? '' : choices.find((c) => c.id === sp.recipe)?.label ?? ''
-  const { data: checkData } = makes.length
-    ? await supabase.from('make_checks').select(CHECK_SELECT).in('make_id', makes.map((m) => m.id)).order('week')
-    : { data: [] }
+  const ids = makes.map((m) => m.id)
+  const [{ data: checkData }, { data: planRows }] = ids.length
+    ? await Promise.all([
+        supabase.from('make_checks').select(CHECK_SELECT).in('make_id', ids).order('week'),
+        supabase.from('stability_plans').select('make_id, started_on, stability_samples(code, stability_checks(day))').in('make_id', ids),
+      ])
+    : [{ data: [] }, { data: [] }]
   const checks = new Map<number, MakeCheck[]>()
   for (const c of (checkData ?? []) as MakeCheck[]) checks.set(c.make_id, [...(checks.get(c.make_id) ?? []), c])
   const today = new Date().toISOString().slice(0, 10)
 
   // Thử ổn định nhanh: mốc ngày đã tới mà lọ chưa ghi
-  const { data: planRows } = makes.length
-    ? await supabase.from('stability_plans').select('make_id, started_on, stability_samples(code, stability_checks(day))').in('make_id', makes.map((m) => m.id))
-    : { data: [] }
   type PlanRow = { make_id: number; started_on: string; stability_samples: { code: SampleCode; stability_checks: { day: number }[] }[] }
   const plans = new Map(((planRows ?? []) as PlanRow[]).map((p) => [p.make_id, p]))
   const stabDue = new Map<number, string[]>()

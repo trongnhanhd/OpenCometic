@@ -10,6 +10,7 @@ import { FileSlot, TestForm } from '@/components/pif/Fields'
 import FixPanel, { ClaimFields } from '@/components/pif/FixPanel'
 import TrialStep, { hasSamples, type TrialMake } from '@/components/pif/TrialStep'
 import OpenOnHash from '@/components/OpenOnHash'
+import { preloadJourney } from '@/lib/recipe-page'
 import { getViewer } from '@/lib/supabase/server'
 import { HEAVY_METALS, MICRO_TAMC, PATHOGENS, STABILITY_REQUIRED_BELOW, TEST_KIND_VI, progress, restricted } from '@/lib/pif'
 import { DOSSIER_SELECT, loadReadiness, normSnapshot, type DossierRow, type TestRow } from '@/lib/pif-load'
@@ -46,18 +47,22 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
   const d = data as unknown as DossierRow
   const snap = normSnapshot(d.snapshot)
   const r = snap.recipe
-  const { rules, limits, claimHits, materials, tests, home } = await loadReadiness(supabase, snap, d)
-  const p = progress(rules)
-  const canEdit = isPremium
-  const rs = restricted(snap, limits)
-
-  const [{ data: makes }, { data: feedback }, signed] = await Promise.all([
+  preloadJourney(r.slug)
+  const readiness = async () => {
+    const x = await loadReadiness(supabase, snap, d)
+    const signed = await signPif(supabase, [d.gmp_path, d.safety_report_path, d.assessor_cv_path, d.efficacy_path, ...x.materials.flatMap((m) => [m.coa_path, m.sds_path, m.ifra_path, m.spec_path]), ...x.tests.map((t) => t.report_path)])
+    return { ...x, signed }
+  }
+  const [{ rules, limits, claimHits, materials, tests, home, signed }, { data: makes }, { data: feedback }] = await Promise.all([
+    readiness(),
     d.recipe_id
       ? supabase.from('recipe_makes').select('id, made_on, batch_g, stability_plans(id)').eq('recipe_id', d.recipe_id).eq('user_id', user.id).order('made_on', { ascending: false }).limit(20)
       : Promise.resolve({ data: [] }),
     d.recipe_id ? supabase.rpc('recipe_skin_feedback_summary', { p_recipe_id: d.recipe_id }) : Promise.resolve({ data: [] }),
-    signPif(supabase, [d.gmp_path, d.safety_report_path, d.assessor_cv_path, d.efficacy_path, ...materials.flatMap((m) => [m.coa_path, m.sds_path, m.ifra_path, m.spec_path]), ...tests.map((t) => t.report_path)]),
   ])
+  const p = progress(rules)
+  const canEdit = isPremium
+  const rs = restricted(snap, limits)
   const allMakes = (makes ?? []) as (TrialMake & { batch_g: number | null })[]
   const makeList = allMakes.filter(hasSamples)
   // Truy nguồn nguyên liệu: lấy nguồn đã ghi ở mẻ thử ổn định (hoặc mẻ gần nhất) để điền sẵn thẻ II

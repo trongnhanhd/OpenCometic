@@ -33,18 +33,31 @@ export function createPublicClient() {
 export type Profile = { id: string; display_name: string; role: 'member' | 'moderator' | 'admin'; expert_title: string | null }
 
 /**
+ * Client của phiên đăng nhập và mã người dùng, đọc từ token đã kiểm chữ ký ngay tại máy chủ này nên không tốn lượt mạng nào.
+ * Dùng để bắt đầu đọc dữ liệu sớm, cùng lúc với getViewer: RLS vẫn quyết định người đó thấy gì.
+ * Quyết định "đã đăng nhập hay chưa", vai trò và gói thì dùng getViewer (hỏi lại máy chủ xác thực, phiên đã bị thu hồi thì coi như khách).
+ */
+export const getAuth = cache(async () => {
+  const supabase = await createClient()
+  const { data } = await supabase.auth.getClaims()
+  return { supabase, userId: data?.claims.sub ?? null }
+})
+
+/**
  * Người dùng hiện tại và hồ sơ (null nếu chưa đăng nhập).
  * Dùng chung kết quả trong một lần dựng trang: menu, metadata và trang chỉ hỏi máy chủ một lần.
+ * Ba lượt hỏi chạy cùng lúc, vì mã người dùng đã có sẵn từ getAuth.
  */
 export const getViewer = cache(async () => {
-  const supabase = await createClient()
-  const { data } = await supabase.auth.getUser()
-  const user = data.user
+  const { supabase, userId } = await getAuth()
+  const [user, { data: profile }, { data: until }] = userId
+    ? await Promise.all([
+        supabase.auth.getUser().then((x) => x.data.user),
+        supabase.from('profiles').select('id, display_name, role, expert_title').eq('id', userId).maybeSingle(),
+        supabase.rpc('my_premium_until'),
+      ])
+    : [null, { data: null }, { data: null }]
   if (!user) return { supabase, user: null, profile: null as Profile | null, isStaff: false, isAdmin: false, isPremium: false, premiumUntil: null as string | null }
-  const [{ data: profile }, { data: until }] = await Promise.all([
-    supabase.from('profiles').select('id, display_name, role, expert_title').eq('id', user.id).maybeSingle(),
-    supabase.rpc('my_premium_until'),
-  ])
   const role = (profile as Profile | null)?.role
   const isStaff = role === 'moderator' || role === 'admin'
   return {
@@ -57,4 +70,10 @@ export const getViewer = cache(async () => {
     /** Ban quản trị hoặc gói Pro còn hạn: xem đủ nội dung công thức Pro */
     isPremium: isStaff || isFuture(until as string | null),
   }
+})
+
+/** Số thông báo chưa đọc, hiện ở menu của mọi trang */
+export const loadUnread = cache(async () => {
+  const { supabase, userId } = await getAuth()
+  return userId ? Number((await supabase.rpc('unread_notifications')).data ?? 0) : 0
 })
