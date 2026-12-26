@@ -22,7 +22,7 @@ Một cộng đồng nguồn mở nơi mọi người **xem, tải về và tự
 | N3 | Không giấu rủi ro | Cảnh báo “Nguy hiểm” chờ duyệt vẫn hiển thị kèm nhãn |
 | N4 | Mọi thay đổi trạng thái đều truy vết được | Bảng `moderation_events` |
 | N5 | Dữ liệu là nguồn mở, ứng dụng là một cách hiển thị | Bộ dữ liệu gốc trong `data/`, tải từng công thức dạng CSV |
-| N6 | Chi phí vận hành gần bằng 0 giai đoạn đầu | Vercel + Supabase gói miễn phí, không có máy chủ riêng |
+| N6 | Chi phí vận hành gần bằng 0 giai đoạn đầu | Cloudflare Workers (từ 5 USD/tháng) + Supabase gói miễn phí, không có máy chủ riêng |
 | N7 | Tiếng Việt trước | Nội dung `*_vi`, giao diện tiếng Việt; tiếng Anh là trường phụ |
 
 ## 3. Tổng quan hệ thống
@@ -32,7 +32,7 @@ Một cộng đồng nguồn mở nơi mọi người **xem, tải về và tự
                │  HTML (Server Components), form (Server Actions)
                ▼
 ┌──────────────────────────────┐        ┌───────────────────────────────┐
-│ Next.js 16 trên Vercel        │        │ Supabase                      │
+│ Next.js 16 trên Cloudflare    │        │ Supabase                      │
 │ ─ proxy.ts: làm mới phiên     │  HTTPS │ ─ Auth: đăng nhập qua email   │
 │ ─ app/: trang + server actions├───────►│ ─ PostgREST: API từ bảng/hàm  │
 │ ─ app/api/: tải CSV           │ (khóa  │ ─ PostgreSQL 15+:             │
@@ -43,7 +43,7 @@ Một cộng đồng nguồn mở nơi mọi người **xem, tải về và tự
                      data/ (JSON gốc) ── scripts/generate_seed_sql.py ── supabase/seed.sql
 ```
 
-- Ứng dụng chỉ dùng **khóa công khai** (publishable/anon) cộng JWT của người dùng. Không có service key trong mã nguồn hay trên Vercel.
+- Ứng dụng chỉ dùng **khóa công khai** (publishable/anon) cộng JWT của người dùng. Không có service key trong mã nguồn hay trên Cloudflare.
   Vì vậy mọi quyền đều do RLS quyết định: một lỗ hổng ở giao diện không thể vượt qua quy tắc của cơ sở dữ liệu.
 - Server Components gọi Supabase trực tiếp từ server; trình duyệt không giữ khóa nào ngoài cookie phiên.
 
