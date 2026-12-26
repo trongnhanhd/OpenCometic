@@ -90,5 +90,5 @@ Cần chuỗi kết nối Postgres hoặc khoá secret. `.github/workflows/recip
 ```bash
 DATABASE_URL=postgres://...@localhost:5432/oc_test scripts/test-db.sh   # CSDL trống
 pip install -e "python[dev]"
-DATABASE_URL=postgres://...@localhost:5432/oc_test pytest python        # cần Node 22 để so với bản TypeScript
+DATABASE_URL=postgres://...@localhost:5432/oc_test pytest python        # cần Node 24 để so với bản TypeScript
 ```

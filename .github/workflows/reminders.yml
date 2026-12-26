@@ -50,7 +50,7 @@ jobs:
       - uses: actions/setup-node@v4
         if: steps.check.outputs.skip != 'true'
         with:
-          node-version: 22
+          node-version: 24
       - name: Gửi
         if: steps.check.outputs.skip != 'true'
         run: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/send-reminders.mts "$MODE"
