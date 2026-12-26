@@ -2,12 +2,12 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import OpenOnHash from '@/components/OpenOnHash'
-import { BASES, DAILY, FAMILY, PHASE_NAME, activeFit, baseOfTemplate, rankBases, type BaseForm, type BaseScore } from '@/lib/bases'
-import { comparableActives, compareActive, type LibRow } from '@/lib/base-compare'
-import { ActiveSearch, BaseActiveCards, BaseActiveChart } from '@/components/bases/BaseCompare'
+import { BASES, DAILY, FAMILY, PHASE_NAME, baseOfTemplate, phaseFit, rankBases, type BaseForm, type BaseScore } from '@/lib/bases'
+import { comparableActives, compareActive, type ActiveInfo, type BaseActiveRow, type LibRow } from '@/lib/base-compare'
+import { ActiveSearch, BaseActiveChart } from '@/components/bases/BaseCompare'
 import { PermeationChart } from '@/components/optimize/OptimizeCharts'
 import { loadLabData } from '@/lib/lab-load'
-import { ACTIVES, type ProfileInput } from '@/lib/skin-research'
+import { type ProfileInput } from '@/lib/skin-research'
 import { labParam, starterRows, templateBySlug } from '@/lib/formula-templates'
 import { OPEN_TEMPLATES } from '@/lib/template-list'
 import { CLIMATE_ZONE, PREFERENCE_SHORT, SKIN_TYPE, label } from '@/lib/labels'
@@ -18,15 +18,19 @@ import { getAuth } from '@/lib/supabase/server'
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Dạng nền mỹ phẩm: chọn nền theo hoạt chất và làn da',
-  description: '14 dạng nền thường gặp (nước, gel, serum, gel-kem, lotion, kem, dầu, sáp, bột, nền rửa trôi): nền nào mang được hoạt chất nào, hợp loại da và khí hậu nào, và khung công thức để mở thử trong phòng pha chế.',
+  description: '14 dạng nền thường gặp (nước, gel, serum, gel-kem, lotion, kem, dầu, sáp, bột, nền rửa trôi): nền nào mang được hoạt chất nào, đưa vào da được tới đâu, hợp loại da và khí hậu nào, kèm khung công thức mở thẳng trong phòng pha chế.',
   alternates: { canonical: '/nen' },
 }
 
 type SP = SkinParams & { ht?: string | string[]; hc?: string | string[] }
 const num = (x: number) => String(x).replace('.', ',')
+const vn = (x: number, d = 2) => x.toLocaleString('vi-VN', { maximumFractionDigits: d })
 const pct = (b: BaseForm) => (b.oil[0] === b.oil[1] ? `${num(b.oil[0])}%` : `${num(b.oil[0])}–${num(b.oil[1])}%`)
-/** Thứ tự hoạt chất trong ô chọn: hoạt chất đưa được vào nền chung mới có ý nghĩa ở đây */
-const PICKABLE = Object.values(ACTIVES).filter((a) => a.phase !== 'none')
+const bare = (n: string) => n.replace(/\s*\(.*\)$/, '')
+/** Tên pha rút gọn cho hàng tóm tắt của mỗi nền */
+const PHASE_SHORT: Record<string, string> = { water: 'tan trong nước', cool: 'cho lúc nguội', oil: 'tan trong dầu', solvent: 'qua dung môi' }
+/** Hoạt chất hay được hỏi nhất, hiện sẵn khi chưa gõ gì */
+const POPULAR = ['ing_niacinamide', 'ing_salicylic_acid', 'ing_retinol', 'ing_ascorbic_acid', 'ing_sodium_hyaluronate', 'ing_ceramide_np', 'ing_centella', 'ing_panthenol']
 
 export default async function BasePage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
@@ -37,37 +41,37 @@ export default async function BasePage({ searchParams }: { searchParams: Promise
   const manual = manualProfile(sp)
   const saved = manual ? null : profiles.find((x) => x.id === sp.hs) ?? profiles[0] ?? null
   const p: ProfileInput | null = saved ?? manual
-  const wanted = arr(sp.ht).filter((id) => ACTIVES[id] && ACTIVES[id].phase !== 'none').slice(0, 4)
-  const ranked = p ? rankBases(p, wanted) : null
 
-  // Danh mục hoạt chất so sánh được: pha hoà tan và khoảng pH từ bảng nghiên cứu, tên và liều từ thư viện nguyên liệu
+  // Danh mục hoạt chất: pha hoà tan và khoảng pH từ bảng nghiên cứu, tên và liều từ thư viện nguyên liệu
   const lab = await loadLabData()
   const libs = new Map<string, LibRow>(lab.ingredients.map((i) => [i.id, { id: i.id, name_vi: i.name_vi, inci: i.inci, typical_min: i.typical_min, typical_max: i.typical_max }]))
   const actives = comparableActives(libs)
-  const hc = arr(sp.hc)[0] ?? null
+  const hc = arr(sp.hc)[0] ?? arr(sp.ht)[0] ?? null
   const picked = hc ? actives.find((a) => a.id === hc) ?? null : null
   const cmp = picked ? compareActive(picked) : null
-  // Nền nào trong số nền mang được hoạt chất này hợp hồ sơ da nhất
-  const fitBest = ranked && cmp ? ranked.filter((x) => !x.blocked && cmp.ok.some((r) => r.base.id === x.base.id))[0] ?? null : null
-  // Khung của từng nền, đã thêm sẵn hoạt chất ở liều dùng được, để mở thẳng trong phòng pha chế
-  const labHrefs: Record<string, string> = {}
-  if (cmp) {
-    for (const r of cmp.ok) {
-      const t = templateBySlug(r.base.example)
-      const rows = t ? starterRows(t) : []
-      if (!t || !rows.length) continue
-      labHrefs[r.base.id] = `/lab?${new URLSearchParams({ src: 'template', f: labParam(withActive(rows, cmp.active.id, r.dose)), pt: t.productType })}`
-    }
+  const ranked = p ? rankBases(p, picked ? [picked.id] : []) : null
+
+  // Thứ tự nền để gợi ý: mang được hoạt chất đã chọn trước, rồi tới hợp hồ sơ da
+  const carriers = cmp ? cmp.ok.map((r) => r.base.id) : null
+  const daily = (b: BaseForm) => DAILY.includes(b.id)
+  let order: BaseForm[] = []
+  if (ranked) {
+    const fits = ranked.filter((x) => !x.blocked && (!carriers || carriers.includes(x.base.id))).map((x) => x.base)
+    order = [...fits.filter(daily), ...fits.filter((b) => !daily(b))]
+  } else if (cmp) {
+    order = cmp.ok.map((r) => r.base)
   }
-  // Giữ lại lựa chọn hồ sơ khi bấm sang hoạt chất khác
+  const top = order.slice(0, 3)
+  const rest = order.slice(3)
+  const scoreOf = (id: string) => ranked?.find((x) => x.base.id === id) ?? null
+  const rowOf = (id: string) => cmp?.rows.find((r) => r.base.id === id) ?? null
+
+  // Giữ lựa chọn hồ sơ khi bấm sang hoạt chất khác
   const keep = new URLSearchParams()
   if (saved) keep.set('hs', saved.id)
   if (manual?.skin_type) keep.set('st', manual.skin_type)
   if (manual?.climate_zone) keep.set('cz', manual.climate_zone)
   for (const x of arr(sp.pref)) keep.append('pref', x)
-  for (const x of wanted) keep.append('ht', x)
-  const daily = ranked?.filter((x) => DAILY.includes(x.base.id)) ?? []
-  const other = ranked?.filter((x) => !DAILY.includes(x.base.id)) ?? []
 
   // Mẫu hồ sơ công thức mở sẵn dùng nền nào
   const byBase = new Map<string, { slug: string; name: string }[]>()
@@ -75,22 +79,31 @@ export default async function BasePage({ searchParams }: { searchParams: Promise
     const k = baseOfTemplate(t)
     byBase.set(k, [...(byBase.get(k) ?? []), { slug: t.slug, name: t.name }])
   }
+  /** Khung công thức của một nền, thêm sẵn hoạt chất đang chọn ở liều dùng được */
+  const labHref = (b: BaseForm) => {
+    const t = templateBySlug(b.example)
+    let rows = t ? starterRows(t) : []
+    if (!t || !rows.length) return null
+    const r = rowOf(b.id)
+    if (cmp && r?.ok) rows = withActive(rows, cmp.active.id, r.dose)
+    return `/lab?${new URLSearchParams({ src: 'template', f: labParam(rows), pt: t.productType })}`
+  }
 
   return (
     <article className="base-page">
       <header className="page-head">
         <h1>Dạng nền của mỹ phẩm</h1>
         <p className="lead">
-          Nền là phần chiếm 85–98% công thức: nó quyết định cảm giác trên da, giữ ẩm được bao lâu, có cần chất bảo quản không,
+          Nền chiếm 85–98% công thức: nó quyết định cảm giác trên da, giữ ẩm được bao lâu, có cần chất bảo quản không,
           và hoạt chất bạn muốn dùng có tan vào được hay không. Chọn nền trước, rồi mới chọn hoạt chất.
         </p>
       </header>
 
       <section className="card base-pick" id="chon">
-        <h2 className="m-0"><Icon name="tune" /> Chọn theo da bạn và hoạt chất bạn muốn dùng</h2>
-        {saved && <p className="small muted m-0">Đang theo hồ sơ da “{saved.name}”. <Link href="/my/skin">Sửa hồ sơ</Link> hoặc chọn tay bên dưới.</p>}
+        <h2 className="m-0"><Icon name="tune" /> Chọn nền cho da bạn và cho hoạt chất bạn muốn dùng</h2>
         <form method="get" action="/nen" className="base-form">
           {saved && <input type="hidden" name="hs" value={saved.id} />}
+          {picked && <input type="hidden" name="hc" value={picked.id} />}
           <fieldset>
             <legend>Loại da</legend>
             <div className="check-chips roomy">
@@ -101,212 +114,178 @@ export default async function BasePage({ searchParams }: { searchParams: Promise
               ))}
             </div>
           </fieldset>
-          <fieldset>
-            <legend>Khí hậu nơi bạn ở</legend>
-            <select name="cz" defaultValue={p?.climate_zone ?? ''}>
-              <option value="">Không rõ</option>
-              {Object.entries(CLIMATE_ZONE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-            </select>
-          </fieldset>
-          <fieldset>
-            <legend>Kết cấu bạn thích <span className="small muted">không bắt buộc</span></legend>
-            <div className="check-chips roomy">
-              {(['light_texture', 'rich_texture'] as const).map((k) => (
-                <label key={k} className="check-chip">
-                  <input type="checkbox" name="pref" value={k} defaultChecked={p?.preferences.includes(k)} /><span>{PREFERENCE_SHORT[k] ?? k}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Hoạt chất muốn đưa vào <span className="small muted">chọn tối đa 4</span></legend>
-            <div className="check-chips">
-              {PICKABLE.map((a) => (
-                <label key={a.id} className="check-chip">
-                  <input type="checkbox" name="ht" value={a.id} defaultChecked={wanted.includes(a.id)} /><span>{a.name.replace(/\s*\(.*\)$/, '')}</span>
-                </label>
-              ))}
-            </div>
+          <div className="base-form-two">
+            <fieldset>
+              <legend>Khí hậu nơi bạn ở</legend>
+              <select name="cz" defaultValue={p?.climate_zone ?? ''}>
+                <option value="">Không rõ</option>
+                {Object.entries(CLIMATE_ZONE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              </select>
+            </fieldset>
+            <fieldset>
+              <legend>Kết cấu bạn thích <span className="small muted">không bắt buộc</span></legend>
+              <div className="check-chips roomy">
+                {(['light_texture', 'rich_texture'] as const).map((k) => (
+                  <label key={k} className="check-chip">
+                    <input type="checkbox" name="pref" value={k} defaultChecked={p?.preferences.includes(k)} /><span>{PREFERENCE_SHORT[k] ?? k}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+          <fieldset className="base-act">
+            <legend>Hoạt chất muốn đưa vào nền <span className="small muted">chọn một chất để so cả {BASES.length} nền</span></legend>
+            <ActiveSearch items={actives} current={picked} qs={keep.toString()} popular={POPULAR} />
           </fieldset>
           <div className="row">
             <button className="btn pill" type="submit"><Icon name="monitoring" /> Gợi ý nền cho tôi</button>
-            {p && <Link className="btn secondary pill" href="/nen">Xoá lựa chọn</Link>}
+            {(p || picked) && <Link className="btn secondary pill" href="/nen">Xoá lựa chọn</Link>}
           </div>
         </form>
+        {saved && <p className="small muted m-0">Đang theo hồ sơ da “{saved.name}”. <Link href="/my/skin">Sửa hồ sơ</Link> hoặc chọn tay bên trên.</p>}
       </section>
 
-      {p && ranked && (
+      {(p || cmp) && (
         <section id="ket-qua" className="base-result">
-          <h2>Nền hợp với bạn nhất</h2>
-          <p className="small muted">
-            Theo {saved ? `hồ sơ “${saved.name}”` : label(SKIN_TYPE, p.skin_type).toLowerCase()}
-            {p.climate_zone && `, ${label(CLIMATE_ZONE, p.climate_zone).toLowerCase()}`}
-            {wanted.length > 0 && `, muốn dùng ${wanted.map((id) => ACTIVES[id].name.replace(/\s*\(.*\)$/, '')).join(', ')}`}.
-            {' '}Thứ tự chỉ là gợi ý; nền nào cũng làm được nếu bạn chấp nhận điểm trừ của nó.
-          </p>
-          <ol className="plain-list base-cards">
-            {daily.slice(0, 3).map((x, i) => <ResultCard key={x.base.id} x={x} rank={i + 1} templates={byBase.get(x.base.id) ?? []} />)}
-          </ol>
+          <h2>{top.length > 0 ? 'Nền nên làm' : 'Chưa có nền chung nào hợp'}</h2>
+          <p className="base-lead">{leadText(p, picked, top[0] ?? null, saved?.name ?? null)}</p>
+          {cmp && <p className="small muted m-0">{cmp.verdict}</p>}
+
+          {top.length > 0 && (
+            <ol className="plain-list base-cards">
+              {top.map((b, i) => (
+                <PickCard key={b.id} rank={i + 1} base={b} score={scoreOf(b.id)} row={rowOf(b.id)} href={labHref(b)} templates={byBase.get(b.id) ?? []} />
+              ))}
+            </ol>
+          )}
+
+          {cmp && ranked && top.length > 0 && (
+            <p className="tiny muted m-0">Thẻ trên xếp theo độ hợp hồ sơ da của bạn; biểu đồ dưới xếp theo lượng hoạt chất vào da.</p>
+          )}
+
+          {cmp && (
+            <div className="base-cmp-charts">
+              <BaseActiveChart cmp={cmp} fit={ranked ? top.map((b) => b.id) : []} />
+              {cmp.point && (
+                <details className="card base-mol">
+                  <summary><strong>Vị trí phân tử của {bare(cmp.active.name)} trong cửa sổ thấm</strong></summary>
+                  <PermeationChart actives={[{ ...cmp.point, name: bare(cmp.point.name) }]} />
+                </details>
+              )}
+            </div>
+          )}
+
           <details className="card base-rest">
-            <summary><strong>Các nền còn lại cho làn da này</strong> <span className="small muted">{daily.length - 3} nền dưỡng và {other.length} nền cho việc riêng</span></summary>
+            <summary><strong>Các nền còn lại</strong> <span className="small muted">vì sao xếp sau, hoặc vì sao không dùng được</span></summary>
             <table className="compare-table">
-              <thead><tr><th>Nền</th><th>Vì sao xếp sau</th></tr></thead>
+              <thead><tr><th>Nền</th><th>Lý do</th></tr></thead>
               <tbody>
-                {[...daily.slice(3), ...other].map((x) => (
-                  <tr key={x.base.id}>
-                    <td><Link href={`#${x.base.id}`}>{x.base.name}</Link></td>
-                    <td className="small">{x.blocked ? <span className="warn-text">{x.blocked}</span> : x.cons.length ? x.cons.join('; ') : <span className="muted">Dùng được, chỉ là không nổi bật cho hồ sơ này</span>}</td>
+                {[...rest, ...BASES.filter((b) => !order.includes(b))].map((b) => (
+                  <tr key={b.id}>
+                    <td><Link href={`#${b.id}`}>{b.name}</Link></td>
+                    <td className="small">{restWhy(scoreOf(b.id), rowOf(b.id))}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </details>
-        </section>
-      )}
 
-      <section id="so-nen" className="base-cmp">
-        <h2>So các nền trên cùng một hoạt chất</h2>
-        <p className="small muted">
-          Chọn một hoạt chất, trang tính lại cả {BASES.length} dạng nền: nền nào mang được, dùng được tới bao nhiêu phần trăm,
-          đặt pH nào, đưa vào da được tới đâu và giữ hoạt tính bao lâu. Số liệu phân tử và phép tính độ thấm dùng chung
-          bộ máy với <Link href="/lab">phòng pha chế</Link>.
-        </p>
-        <ActiveSearch items={actives} current={picked?.id ?? null} qs={keep.toString()} />
-        {cmp && picked ? (
-          <>
-            <p className="base-cmp-verdict">{cmp.verdict}</p>
-            {picked.note && <p className="small muted m-0">{picked.note}</p>}
-            {fitBest && (
-              <p className="small m-0">
-                <Icon name="face" /> Trong những nền mang được {bare(picked.name)}, nền hợp hồ sơ da của bạn nhất là{' '}
-                <Link href={`#${fitBest.base.id}`}><strong>{fitBest.base.name}</strong></Link>
-                {fitBest.pros.length > 0 && <>: {fitBest.pros.slice(0, 2).join('; ')}</>}.
-              </p>
-            )}
-            <div className="base-cmp-charts">
-              <BaseActiveChart cmp={cmp} />
-              {cmp.point && <PermeationChart actives={[{ ...cmp.point, name: bare(cmp.point.name) }]} />}
-            </div>
-            <h3>Nền hợp nhất cho {bare(picked.name)}</h3>
-            <BaseActiveCards cmp={cmp} labHrefs={labHrefs} />
+          {cmp && (
             <p className="small muted">
               Cách tính: mỗi nền được dựng thành một khung đại diện với phần giữ ẩm giống hệt nhau (nước và glycerin 4%),
               nên chênh lệch chỉ đến từ lượng dầu, lớp bơ sáp khoá ẩm, chất tạo bọt và khoảng pH nền làm được.
               Khung này không có chất tăng thấm: công thức thật thêm propanediol 3–5% thì thấm hơn con số ở đây,
-              nhiều nhất là gấp 2,2 lần. Xem <Link href="/toi-uu">tối ưu công thức</Link> để tính trên công thức thật của bạn.
+              nhiều nhất là gấp 2,2 lần. Muốn tính trên công thức thật của bạn thì dùng <Link href="/toi-uu">tối ưu công thức</Link>.
             </p>
-          </>
-        ) : (
-          <p className="small muted">
-            Chưa chọn hoạt chất nào. Gõ tên hoạt chất ở ô trên, hoặc bấm một tên trong danh mục {actives.length} hoạt chất.
-          </p>
-        )}
-      </section>
+          )}
+        </section>
+      )}
 
-      <section id="bang-so-sanh">
-        <h2>So sánh {BASES.length} dạng nền</h2>
-        <div className="table-wrap">
-          <table className="compare-table base-table">
-            <thead>
-              <tr><th>Dạng nền</th><th className="num">Dầu</th><th>Mang hoạt chất</th><th>pH</th><th>Hợp nhất với</th><th>Độ khó</th></tr>
-            </thead>
-            <tbody>
-              {BASES.map((b) => (
-                <tr key={b.id}>
-                  <td><Link href={`#${b.id}`}>{b.name}</Link><div className="tiny muted">{FAMILY[b.family].label}</div></td>
-                  <td className="num">{pct(b)}</td>
-                  <td className="small">{b.carries.map((c) => PHASE_NAME[c]).join(', ')}</td>
-                  <td className="num">{b.ph ? `${num(b.ph[0])}–${num(b.ph[1])}` : <span className="muted">không đo</span>}</td>
-                  <td className="small">{bestSkins(b)}</td>
-                  <td className="small">{b.level}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      <section id="tung-nen" className="base-all">
+        <h2>{BASES.length} dạng nền</h2>
+        <p className="small muted m-0">Bấm một nền để xem cảm giác, lợi hại, cách giữ và khung công thức. Cột “mang” là pha hoà tan hoạt chất mà nền đó có.</p>
+        <OpenOnHash />
+        <div className="base-list">
+          <div className="base-row-head tiny muted" aria-hidden="true">
+            <span>Dạng nền</span><span>Dầu</span><span>Mang hoạt chất</span><span>pH</span><span>Hợp nhất với</span><span>Độ khó</span>
+          </div>
+          {BASES.map((b) => {
+            const fit = actives.filter((a) => phaseFit(b, a).ok)
+            const list = (byBase.get(b.id) ?? []).filter((x) => x.slug !== b.example).slice(0, 4)
+            const t = templateBySlug(b.example)
+            const href = labHref(b)
+            return (
+              <details key={b.id} id={b.id} className="base-row">
+                <summary>
+                  <span className="base-row-name"><strong>{b.name}</strong><span className="tiny muted">{FAMILY[b.family].label}</span></span>
+                  <span className="base-row-cell">dầu {pct(b)}</span>
+                  <span className="base-row-cell">{b.carries.map((c) => PHASE_SHORT[c] ?? PHASE_NAME[c]).join(' · ')}</span>
+                  <span className="base-row-cell">{b.ph ? `pH ${num(b.ph[0])}–${num(b.ph[1])}` : 'không đo pH'}</span>
+                  <span className="base-row-cell">{bestSkins(b)}</span>
+                  <span className="base-row-cell">{b.level}</span>
+                </summary>
+                <div className="base-row-body">
+                  <p className="m-0">{b.one}</p>
+                  <Feel b={b} />
+                  <div className="base-two">
+                    <ul className="small tight-list base-pros">{b.pros.map((x) => <li key={x}><Icon name="check_circle" /> {x}</li>)}</ul>
+                    <ul className="small tight-list base-cons">{b.cons.map((x) => <li key={x}><Icon name="warning" /> {x}</li>)}</ul>
+                  </div>
+                  <p className="small m-0"><strong>Cần:</strong> {b.needs.join(', ')}. <strong>Giữ và đóng gói:</strong> {b.keep}</p>
+                  <p className="small m-0">
+                    <strong>Hoạt chất vào được nền này ({fit.length}):</strong>{' '}
+                    {fit.slice(0, 10).map((a, i) => <span key={a.id}>{i > 0 && ', '}<Link href={`/nen?hc=${a.id}#ket-qua`}>{bare(a.name)}</Link></span>)}
+                    {fit.length > 10 && <> và {fit.length - 10} chất nữa</>}
+                    {fit.length === 0 && 'không có hoạt chất nào trong thư viện'}.
+                  </p>
+                  <p className="row wrap-row m-xs">
+                    {href && <Link className="btn pill small-btn" href={href} rel="nofollow"><Icon name="blender" /> Mở khung trong Phòng pha chế</Link>}
+                    {t && <Link className="btn secondary pill small-btn" href={`/mau-cong-thuc/${t.slug}`}><Icon name="layers" /> Mẫu: {t.name}</Link>}
+                  </p>
+                  {list.length > 0 && (
+                    <p className="tiny muted m-0">Mẫu khác dùng nền này: {list.map((x, i) => <span key={x.slug}>{i > 0 && ', '}<Link href={`/mau-cong-thuc/${x.slug}`}>{x.name}</Link></span>)}.</p>
+                  )}
+                </div>
+              </details>
+            )
+          })}
         </div>
       </section>
 
-      <section id="tung-nen">
-        <h2>Từng dạng nền</h2>
-        <OpenOnHash />
-        {BASES.map((b) => {
-          const t = templateBySlug(b.example)
-          const rows = t ? starterRows(t) : []
-          const labHref = t && rows.length ? `/lab?${new URLSearchParams({ src: 'template', f: labParam(rows), pt: t.productType })}` : null
-          const list = (byBase.get(b.id) ?? []).filter((x) => x.slug !== b.example).slice(0, 4)
-          return (
-            <details key={b.id} id={b.id} className="card doc-fold base-card">
-              <summary>
-                <h3>{b.name}</h3>
-                <span className="small muted">{FAMILY[b.family].label} · dầu {pct(b)} · {b.level}</span>
-              </summary>
-              <p className="m-0">{b.one}</p>
-              <Feel b={b} />
-              <div className="base-two">
-                <ul className="small tight-list base-pros">{b.pros.map((x) => <li key={x}><Icon name="check_circle" /> {x}</li>)}</ul>
-                <ul className="small tight-list base-cons">{b.cons.map((x) => <li key={x}><Icon name="warning" /> {x}</li>)}</ul>
-              </div>
-              <p className="small m-0"><strong>Mang được:</strong> hoạt chất {b.carries.map((c) => PHASE_NAME[c]).join(', ')}
-                {b.ph ? <> · <strong>pH làm được:</strong> {num(b.ph[0])}–{num(b.ph[1])}</> : ' · không có nước nên không đo pH'}
-                {' · '}<strong>Cần:</strong> {b.needs.join(', ')}.
-              </p>
-              <p className="small m-0"><strong>Giữ và đóng gói:</strong> {b.keep}</p>
-              <p className="small m-0">
-                <strong>Hoạt chất hay dùng ở nền này:</strong>{' '}
-                {PICKABLE.filter((a) => activeFit(b.id, a.id).ok).slice(0, 8).map((a, i) => (
-                  <span key={a.id}>{i > 0 && ', '}<Link href={`/nen?hc=${a.id}#so-nen`}>{bare(a.name)}</Link></span>
-                ))}
-                {PICKABLE.every((a) => !activeFit(b.id, a.id).ok) && 'không có hoạt chất nào trong thư viện vào được nền này'}.
-              </p>
-              <p className="row wrap-row m-xs">
-                {t && <Link className="btn secondary pill small-btn" href={`/mau-cong-thuc/${t.slug}`}><Icon name="layers" /> Mẫu: {t.name}</Link>}
-                {labHref && <Link className="btn pill small-btn" href={labHref} rel="nofollow"><Icon name="blender" /> Mở khung trong Phòng pha chế</Link>}
-              </p>
-              {list.length > 0 && (
-                <p className="small muted m-0">Mẫu khác dùng nền này: {list.map((x, i) => <span key={x.slug}>{i > 0 && ', '}<Link href={`/mau-cong-thuc/${x.slug}`}>{x.name}</Link></span>)}.</p>
-              )}
-            </details>
-          )
-        })}
-      </section>
-
-      <section id="hoat-chat">
-        <h2>Hoạt chất nào vào được nền nào</h2>
+      <details className="card base-table-all" id="hoat-chat">
+        <summary><strong>Bảng tra: {actives.length} hoạt chất vào được nền nào</strong></summary>
         <p className="small muted">
           Một hoạt chất chỉ vào được nền có đúng pha hoà tan nó, và nền đó phải làm được khoảng pH nó cần.
-          Bấm tên hoạt chất để <Link href="#so-nen">so cả {BASES.length} nền trên hoạt chất đó</Link>.
-          Chi tiết nồng độ và bằng chứng ở trang <Link href="/skin-research">Nghiên cứu hồ sơ da</Link>.
+          Bấm tên hoạt chất để so cả {BASES.length} nền trên hoạt chất đó.
         </p>
         <div className="table-wrap">
           <table className="compare-table">
-            <thead><tr><th>Hoạt chất</th><th>Hoà tan ở</th><th className="num">pH cần</th><th>Nền dùng được</th></tr></thead>
+            <thead><tr><th>Hoạt chất</th><th>Hoà tan ở</th><th className="num">pH cần</th><th className="num">Liều</th><th className="num">Số nền</th></tr></thead>
             <tbody>
-              {PICKABLE.map((a) => {
-                const fits = BASES.filter((b) => activeFit(b.id, a.id).ok)
+              {actives.map((a) => {
+                const n = BASES.filter((b) => phaseFit(b, a).ok).length
                 return (
                   <tr key={a.id}>
-                    <td><Link href={`/nen?hc=${a.id}#so-nen`}>{a.name}</Link></td>
+                    <td><Link href={`/nen?hc=${a.id}#ket-qua`}>{a.name}</Link></td>
                     <td className="small">{PHASE_NAME[a.phase]}</td>
                     <td className="num">{a.phMin != null ? `${num(a.phMin)}–${num(a.phMax ?? 7)}` : <span className="muted">–</span>}</td>
-                    <td className="small">{fits.map((b, i) => <span key={b.id}>{i > 0 && ', '}<Link href={`#${b.id}`}>{b.name.replace(/\s*\(.*\)$/, '')}</Link></span>)}</td>
+                    <td className="num">{a.max != null ? `${vn(a.min ?? a.max)}–${vn(a.max)}%` : <span className="muted">–</span>}</td>
+                    <td className="num">{n > 0 ? n : <span className="muted">cần sản phẩm riêng</span>}</td>
                   </tr>
                 )
               })}
             </tbody>
           </table>
         </div>
-        <p className="small muted">
-          Vitamin C dạng axit ascorbic không có trong bảng vì cần sản phẩm riêng: pH dưới 3,5, mẻ nhỏ, dùng hết trong 2–4 tuần.
-        </p>
-      </section>
+      </details>
 
       <section id="nguon">
         <h2>Cách làm bảng này</h2>
         <p className="small">
           Khoảng % dầu, mức khoá ẩm và vùng da phù hợp của từng dạng bào chế lấy theo tài liệu tổng quan về dạng dùng ngoài da,
           rồi chỉnh theo thực hành pha chế thủ công ở khí hậu Việt Nam. Pha hoà tan và khoảng pH của hoạt chất lấy từ{' '}
-          <Link href="/skin-research">bảng hoạt chất</Link> của trang. Đây là gợi ý để bắt đầu, không thay cho việc thử mẫu thật:
-          mỗi nền vẫn phải đo pH, theo dõi tách lớp và đổi mùi trong 2–4 tuần.
+          <Link href="/skin-research">bảng hoạt chất</Link>; khối lượng phân tử và logP theo PubChem, tính thấm theo Potts–Guy (1992).
+          Đây là gợi ý để bắt đầu, không thay cho việc thử mẫu thật: mỗi nền vẫn phải đo pH, theo dõi tách lớp và đổi mùi trong 2–4 tuần.
         </p>
         <ul className="small muted">
           <li>Hoang M. và cộng sự, “Vehicles for Drug Delivery and Cosmetic Moisturizers: Review and Comparison”, Pharmaceutics 2021: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8703425/" rel="noreferrer nofollow" target="_blank">bản toàn văn</a>.</li>
@@ -318,8 +297,23 @@ export default async function BasePage({ searchParams }: { searchParams: Promise
   )
 }
 
-/** Bỏ phần trong ngoặc của tên hoạt chất hoặc tên nền cho câu văn gọn */
-const bare = (n: string) => n.replace(/\s*\(.*\)$/, '')
+/** Câu mở đầu phần kết quả: gộp hồ sơ da và hoạt chất đang chọn */
+function leadText(p: ProfileInput | null, a: ActiveInfo | null, best: BaseForm | null, profileName: string | null) {
+  if (!best) return a ? `Không nền chung nào mang được ${bare(a.name)}.` : 'Chưa chọn được nền nào.'
+  const who = p ? `${profileName ? `hồ sơ “${profileName}”` : label(SKIN_TYPE, p.skin_type).toLowerCase()}${p.climate_zone ? `, ${label(CLIMATE_ZONE, p.climate_zone).toLowerCase()}` : ''}` : null
+  if (who && a) return `Với ${who}, muốn dùng ${bare(a.name)}: nên làm ${bare(best.name)}.`
+  if (a) return `Để dùng ${bare(a.name)}: nên làm ${bare(best.name)}.`
+  return `Với ${who}: nên làm ${bare(best.name)}.`
+}
+
+/** Lý do một nền không nằm trong ba nền đầu */
+function restWhy(x: BaseScore | null, r: BaseActiveRow | null) {
+  if (r && !r.ok) return <span className="warn-text">{r.why}</span>
+  if (x?.blocked) return <span className="warn-text">{x.blocked}</span>
+  if (x?.cons.length) return x.cons.join('; ')
+  if (r?.ok && r.index != null) return `Dùng được, vào da ${r.index}/100`
+  return <span className="muted">Dùng được, chỉ là không nổi bật cho lựa chọn này</span>
+}
 
 /**
  * Thêm hoạt chất vào khung công thức của một nền: trừ đúng lượng đó ở dòng lớn nhất
@@ -348,25 +342,39 @@ function Feel({ b }: { b: BaseForm }) {
   )
 }
 
-function ResultCard({ x, rank, templates }: { x: BaseScore; rank: number; templates: { slug: string; name: string }[] }) {
-  const b = x.base
-  const t = templateBySlug(b.example)
-  const rows = t ? starterRows(t) : []
-  const labHref = t && rows.length ? `/lab?${new URLSearchParams({ src: 'template', f: labParam(rows), pt: t.productType })}` : null
+/** Một nền được gợi ý: gộp lý do hợp hồ sơ da và số liệu của hoạt chất đang chọn */
+function PickCard({ rank, base, score, row, href, templates }: {
+  rank: number; base: BaseForm; score: BaseScore | null; row: BaseActiveRow | null
+  href: string | null; templates: { slug: string; name: string }[]
+}) {
+  const t = templateBySlug(base.example)
   return (
     <li className="card base-top">
       <div className="base-top-head">
         <span className="base-no" aria-hidden="true">{rank}</span>
         <div>
-          <h3 className="m-0"><Link href={`#${b.id}`}>{b.name}</Link></h3>
-          <p className="small muted m-0">{b.one}</p>
+          <h3 className="m-0"><Link href={`#${base.id}`}>{base.name}</Link></h3>
+          <p className="small muted m-0">{base.one}</p>
         </div>
       </div>
-      <Feel b={b} />
-      <ul className="small tight-list base-pros">{x.pros.slice(0, 4).map((r) => <li key={r}><Icon name="check_circle" /> {r}</li>)}</ul>
-      {x.cons.length > 0 && <ul className="small tight-list base-cons">{x.cons.slice(0, 3).map((r) => <li key={r}><Icon name="warning" /> {r}</li>)}</ul>}
+      <Feel b={base} />
+      {row?.ok && (
+        <ul className="plain-list tight-list small base-cmp-facts">
+          <li><Icon name="science" /> <span>Dùng <strong>{vn(row.dose)}%</strong>{row.doseWhy && <span className="muted"> ({row.doseWhy})</span>}</span></li>
+          <li><Icon name="water_drop" /> <span>{row.ph == null ? 'Nền khan, không đo pH' : <>pH <strong>{num(row.ph)}</strong>{row.freeAcid != null && <>, axit tự do {Math.round(row.freeAcid * 100)}%</>}</>}</span></li>
+          <li><Icon name="timeline" /> <span>Vào da {row.index == null ? 'ở bề mặt da' : <strong>{row.index}/100</strong>}</span></li>
+          <li className={row.keep.level === 'warn' ? 'warn-text' : undefined}><Icon name={row.keep.level === 'warn' ? 'warning' : 'schedule'} /> <span>{row.keep.text}</span></li>
+          {row.note && <li><Icon name="handyman" /> <span>{row.note}</span></li>}
+        </ul>
+      )}
+      {score && score.pros.length > 0 && (
+        <ul className="small tight-list base-pros">{score.pros.slice(0, row?.ok ? 2 : 4).map((r) => <li key={r}><Icon name="check_circle" /> {r}</li>)}</ul>
+      )}
+      {score && score.cons.length > 0 && !row?.ok && (
+        <ul className="small tight-list base-cons">{score.cons.slice(0, 2).map((r) => <li key={r}><Icon name="warning" /> {r}</li>)}</ul>
+      )}
       <p className="row wrap-row m-0">
-        {labHref && <Link className="btn pill small-btn" href={labHref} rel="nofollow"><Icon name="blender" /> Mở khung trong Phòng pha chế</Link>}
+        {href && <Link className="btn pill small-btn" href={href} rel="nofollow"><Icon name="blender" /> Mở khung trong Phòng pha chế</Link>}
         {t && <Link className="btn secondary pill small-btn" href={`/mau-cong-thuc/${t.slug}`}><Icon name="layers" /> Xem mẫu đầy đủ</Link>}
       </p>
       {templates.length > 1 && <p className="tiny muted m-0">{templates.length} mẫu công thức trong thư viện dùng nền này.</p>}
@@ -374,9 +382,9 @@ function ResultCard({ x, rank, templates }: { x: BaseScore; rank: number; templa
   )
 }
 
-/** Loại da mà nền này hợp nhất, cho bảng so sánh */
+/** Loại da mà nền này hợp nhất */
 function bestSkins(b: BaseForm) {
   const best = Math.max(...Object.values(b.skin))
-  if (best <= 0) return <span className="muted">tuỳ mục đích dùng</span>
+  if (best <= 0) return 'tuỳ mục đích dùng'
   return Object.entries(b.skin).filter(([, v]) => v === best).map(([k]) => label(SKIN_TYPE, k).toLowerCase()).join(', ')
 }
