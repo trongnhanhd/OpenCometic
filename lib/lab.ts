@@ -11,6 +11,7 @@ import { outOfRange, suggestLine } from './preservatives.ts'
 import { isElectrolyte, thickenerIssues } from './thickeners.ts'
 import { emulsifierIssues } from './emulsifiers.ts'
 import { EO_BY_ID, allergensToLabel, eoIssues } from './essential-oils.ts'
+import { oxidationIssues } from './antioxidants.ts'
 import { SURFACTANT_BY_ID, cleanserIssues } from './surfactants.ts'
 import { ACTIVES, CONCERN_ACTIVES, CONFLICTS, CONFLICT_FIX, conflictWhy, judgeActive, type Active, type ProfileInput } from './skin-research.ts'
 
@@ -336,6 +337,12 @@ export function buildWarnings(opts: {
         fix: 'Thêm các tên đó vào cuối danh sách thành phần, sau chữ Parfum hoặc sau tên tinh dầu.',
       })
   }
+
+  // Chống oxy hoá: dầu mau ôi thiếu chất giữ dầu, hoạt chất dễ đổi màu thiếu chất chelat
+  // Khoảng liều của từng chất đã được khối giới hạn bên dưới lo, nên ở đây bỏ các nhận xét về liều
+  for (const issue of oxidationIssues(items.map((x) => ({ id: x.ing.id, pct: x.pct })), { oilPct }))
+    if (!issue.id.startsWith('lieu-'))
+      w.push({ severity: issue.id === 'nham-acetat' ? 'info' : 'warning', title: issue.title, why: issue.why, fix: issue.fix })
 
   // Giới hạn pháp lý EU và khoảng dùng thông thường
   for (const x of items) {
