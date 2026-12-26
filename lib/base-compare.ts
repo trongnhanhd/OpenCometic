@@ -70,7 +70,7 @@ const META: Record<string, Meta> = {
   // Làm sáng
   ing_niacinamide: { group: 'sang-da', find: 'vitamin B3' },
   ing_alpha_arbutin: { group: 'sang-da', find: 'lam sang arbutin' },
-  ing_arbutin: { group: 'sang-da', phase: 'water', ph: [4, 6.5], note: 'Dạng beta rẻ hơn alpha-arbutin nhưng kém bền hơn ở pH thấp.' },
+  ing_arbutin: { group: 'sang-da', phase: 'cool', ph: [4, 6.5], note: 'Dạng beta rẻ hơn alpha-arbutin nhưng kém bền hơn ở pH thấp.' },
   ing_kojic_acid: { group: 'sang-da', find: 'lam sang', phase: 'water', ph: [4, 6], note: 'Dễ đổi màu nâu khi gặp ánh sáng và kim loại; cần chất chống oxy hoá đi kèm.' },
   ing_tranexamic_acid: { group: 'sang-da', find: 'TXA lam sang', phase: 'water', ph: [4, 7], note: 'Phân tử mang điện tích nên vào da ít; thường dùng nồng độ cao 2–5%.' },
   ing_acetyl_glucosamine: { group: 'sang-da', phase: 'water', ph: [4, 7], note: 'Hợp với niacinamide, hay dùng chung để mờ thâm.' },
@@ -80,8 +80,8 @@ const META: Record<string, Meta> = {
   ing_centella: { group: 'diu-da', find: 'rau ma CICA' },
   ing_madecassoside: { group: 'diu-da', find: 'rau ma CICA', phase: 'cool', ph: [4, 7], note: 'Hoạt chất làm dịu chính của rau má, tan trong nước.' },
   ing_asiaticoside: { group: 'diu-da', find: 'rau ma CICA', phase: 'water', ph: [4, 7] },
-  ing_asiatic_acid: { group: 'diu-da', find: 'rau ma CICA', phase: 'oil', note: 'Dạng axit của rau má: ưa dầu, phải cho vào pha dầu.' },
-  ing_madecassic_acid: { group: 'diu-da', find: 'rau ma CICA', phase: 'oil' },
+  ing_asiatic_acid: { group: 'diu-da', find: 'rau ma CICA', phase: 'solvent', note: 'Dạng axit của rau má: tan kém, phải hoà trong propanediol hoặc cồn trước.' },
+  ing_madecassic_acid: { group: 'diu-da', find: 'rau ma CICA', phase: 'solvent' },
   ing_glycyrrhetinic_acid: { group: 'diu-da', find: 'cam thao', phase: 'oil', note: 'Chiết xuất cam thảo tan trong dầu, làm dịu da đỏ.' },
   ing_dipotassium_glycyrrhizate: { group: 'diu-da', find: 'cam thao', phase: 'water', ph: [4, 7], note: 'Dạng muối tan trong nước của cam thảo, dịu và dễ dùng hơn.' },
   ing_zinc_pca: { group: 'diu-da', phase: 'water', ph: [4, 6], note: 'Giảm tiết bã nhờn; kết tủa khi gặp một số chất làm đặc anion.' },
@@ -89,7 +89,7 @@ const META: Record<string, Meta> = {
   // Cấp ẩm
   ing_glycerin: { group: 'duong-am' },
   ing_sodium_hyaluronate: { group: 'duong-am', find: 'HA axit hyaluronic cap nuoc' },
-  ing_hydrolyzed_hyaluronic_acid: { group: 'duong-am', find: 'HA axit hyaluronic phan tu nho', phase: 'cool', ph: [4, 7], note: 'Phân tử nhỏ nên ngấm được lớp sừng, khác với natri hyaluronat chỉ nằm trên bề mặt.' },
+  ing_hydrolyzed_hyaluronic_acid: { group: 'duong-am', find: 'HA axit hyaluronic phan tu nho', phase: 'water', ph: [4, 7], note: 'Phân tử nhỏ nên ngấm được lớp sừng, khác với natri hyaluronat chỉ nằm trên bề mặt.' },
   ing_beta_glucan: { group: 'duong-am', phase: 'water', ph: [4, 7], note: 'Polyme từ men hoặc yến mạch: tạo màng giữ nước, làm dịu.' },
   ing_urea: { group: 'duong-am', find: 'ure cap am' },
   ing_ectoin: { group: 'duong-am', phase: 'water', ph: [4, 8], note: 'Phân tử nhỏ, hút nước rất mạnh, bền với nhiệt và pH.' },
@@ -141,6 +141,14 @@ const META: Record<string, Meta> = {
   ing_phytosphingosine: { group: 'lipid', find: 'phytosphingosine tien chat ceramide' },
   ing_ceramide_ap: { group: 'lipid', phase: 'oil', find: 'ceramide hang rao', note: 'Đi cùng ceramide NP trong hỗn hợp ceramide thương mại; một mình ít khi đủ.' },
   ing_ceramide_eop: { group: 'lipid', phase: 'oil', find: 'ceramide hang rao', note: 'Ceramide có đuôi béo dài nhất, giữ các lớp lipid dính vào nhau.' },
+  ing_glabridin: { group: 'sang-da', find: 'glabridin cam thao sang da' },
+  ing_retinyl_retinoate: { group: 'retinoid', find: 'retinyl retinoate retinoid han quoc' },
+  ing_artemisia_princeps_leaf_extract: { group: 'diu-da', find: 'ngai cuu artemisia ssuk' },
+  ing_panax_ginseng_root_extract: { group: 'chong-oxy-hoa', find: 'nhan sam ginseng' },
+  ing_bifida_ferment: { group: 'diu-da', find: 'bifida len men loi khuan' },
+  ing_saccharomyces_ferment: { group: 'duong-am', find: 'men bia len men saccharomyces' },
+  ing_lactobacillus_ferment_lysate: { group: 'diu-da', find: 'lactobacillus len men vi sinh' },
+  ing_hydrolyzed_collagen: { group: 'duong-am', find: 'collagen thuy phan' },
 }
 
 /** Hàng nguyên liệu lấy từ thư viện, chỉ những cột phép so sánh cần tới */
