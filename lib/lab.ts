@@ -8,6 +8,7 @@ import type { HlbInfo } from './hlb'
 import { isWaterBase } from './ingredients.ts'
 import { AVOID, CONCERN, label } from './labels.ts'
 import { outOfRange, suggestLine } from './preservatives.ts'
+import { isElectrolyte, thickenerIssues } from './thickeners.ts'
 import { ACTIVES, CONCERN_ACTIVES, CONFLICTS, CONFLICT_FIX, conflictWhy, judgeActive, type Active, type ProfileInput } from './skin-research.ts'
 
 export const SKIN_TYPES = ['dry', 'oily', 'combination', 'normal', 'sensitive'] as const
@@ -298,6 +299,11 @@ export function buildWarnings(opts: {
       fix: `Hạ pH xuống dưới ${vn(max)}, hoặc đổi sang hệ hợp pH này. ${suggestLine(ph)}`,
     })
   }
+
+  // Chất làm đặc: pH ngoài khoảng gel đứng được, hoặc gel nhạy điện giải gặp muối
+  const salts = items.filter((x) => isElectrolyte(x.ing.id)).map((x) => x.ing.id)
+  for (const issue of thickenerIssues(items.map((x) => x.ing.id), { ph, salts }))
+    w.push({ severity: 'warning', title: issue.title, why: issue.why, fix: issue.fix })
 
   // Giới hạn pháp lý EU và khoảng dùng thông thường
   for (const x of items) {
