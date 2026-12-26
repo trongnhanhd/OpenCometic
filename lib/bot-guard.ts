@@ -58,8 +58,7 @@ export function clientIp(headers: Headers) {
 export type GuardResult = { ok: true } | { ok: false; status: 403 | 429; message: string; retryAfter?: number }
 
 /**
- * Kiểm tra một yêu cầu. Bộ đếm nằm trong bộ nhớ của từng máy chủ nên chỉ là lớp chặn thô;
- * nên bật thêm luật giới hạn tần suất ở tường lửa của nơi chạy trang (Cloudflare hoặc Vercel) cho chắc.
+ * Kiểm tra một yêu cầu. Bộ đếm nằm trong bộ nhớ của từng máy chủ nên chỉ là lớp chặn thô.
  */
 export function guard(pathname: string, method: string, headers: Headers, now = Date.now()): GuardResult {
   if (ALWAYS.test(pathname) || WEBHOOKS.test(pathname)) return { ok: true }
