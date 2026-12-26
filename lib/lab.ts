@@ -13,6 +13,7 @@ import { emulsifierIssues } from './emulsifiers.ts'
 import { EO_BY_ID, allergensToLabel, eoIssues } from './essential-oils.ts'
 import { oxidationIssues } from './antioxidants.ts'
 import { humectantIssues } from './humectants.ts'
+import { phIssues } from './ph-adjusters.ts'
 import { SURFACTANT_BY_ID, cleanserIssues } from './surfactants.ts'
 import { ACTIVES, CONCERN_ACTIVES, CONFLICTS, CONFLICT_FIX, conflictWhy, judgeActive, type Active, type ProfileInput } from './skin-research.ts'
 
@@ -354,6 +355,18 @@ export function buildWarnings(opts: {
   for (const issue of humRows)
     w.push({
       severity: issue.id === 'cho-vao-nguoi' || issue.id === 'thieu-khoa-am' ? 'info' : 'warning',
+      title: issue.title,
+      why: issue.why,
+      fix: issue.fix,
+    })
+
+  // Chỉnh pH: thiếu hệ đệm, cặp đệm ngoài khoảng làm việc, vượt giới hạn pháp lý, muối đệm phá gel
+  for (const issue of phIssues(items.map((x) => ({ id: x.ing.id, pct: x.pct })), {
+    ph,
+    use: pt === 'rinse_off' ? 'rửa trôi' : 'bôi lưu',
+  }))
+    w.push({
+      severity: issue.id === 'tea-qua-lieu' || issue.id === 'kiem-qua-cao' ? 'serious' : issue.id === 'acid-manh' ? 'info' : 'warning',
       title: issue.title,
       why: issue.why,
       fix: issue.fix,
