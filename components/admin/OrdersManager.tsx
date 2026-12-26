@@ -1,5 +1,6 @@
 import Form from 'next/form'
 import Link from 'next/link'
+import AutoSubmitSearch from '@/components/AutoSubmitSearch'
 import Icon from '@/components/Icon'
 import KitOrderCard, { type AdminKitOrder, type MakerName } from './KitOrderCard'
 import ReceiptOrders from './ReceiptOrders'
@@ -36,7 +37,7 @@ export default function OrdersManager({ list, filters, active, q, failed, receip
         </nav>
         <Form action="/admin/don-hang" className="promo-form m-0">
           <input type="hidden" name="loai" value={loai} /><input type="hidden" name="tt" value={active} />
-          <label className="field"><span>Tìm mã đơn</span><input name="q" type="search" defaultValue={q} maxLength={40} /></label>
+          <label className="field"><span>Tìm mã đơn</span><AutoSubmitSearch name="q" value={q} maxLength={40} /></label>
           <button className="btn secondary pill" type="submit">Tìm</button>
         </Form>
       </div>

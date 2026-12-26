@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import AutoSubmitSearch from '@/components/AutoSubmitSearch'
 import Icon from '@/components/Icon'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
@@ -79,7 +80,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
           <div className="filter-top">
             <label className="search-pill">
               <Icon name="search" />
-              <input name="q" defaultValue={sp.q ?? ''} placeholder="Tên cửa hàng hoặc mô tả" aria-label="Tìm cửa hàng" />
+              <AutoSubmitSearch name="q" value={sp.q ?? ''} placeholder="Tên cửa hàng hoặc mô tả" aria-label="Tìm cửa hàng" />
             </label>
             <span className="count-pill"><Icon name="storefront" /> {list.length} cửa hàng</span>
           </div>

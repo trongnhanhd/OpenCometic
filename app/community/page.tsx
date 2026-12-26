@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import AutoSubmitSearch from '@/components/AutoSubmitSearch'
 import { Pager } from '@/components/NavIcon'
 import UserLink from '@/components/UserLink'
 import { getViewer } from '@/lib/supabase/server'
@@ -154,16 +155,16 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
         )}
 
         <div className="forum-filter">
-          <form method="get" action="/community" className="forum-find" key={`${q}|${sort}`}>
+          <form method="get" action="/community" className="forum-find">
             {cat && <input type="hidden" name="c" value={cat} />}
             {sp.recipe && <input type="hidden" name="recipe" value={sp.recipe} />}
             {sp.ingredient && <input type="hidden" name="ingredient" value={sp.ingredient} />}
             {sp.mine && <input type="hidden" name="mine" value={sp.mine} />}
             <div className="search-pill">
               <button type="submit" title="Tìm bài" aria-label="Tìm bài"><Icon name="search" /></button>
-              <input type="search" name="q" defaultValue={q} placeholder="Tìm bài viết" aria-label="Tìm theo tiêu đề hoặc nội dung" />
+              <AutoSubmitSearch name="q" value={q} placeholder="Tìm bài viết" aria-label="Tìm theo tiêu đề hoặc nội dung" />
             </div>
-            <AutoSubmitSelect name="s" defaultValue={sort} aria-label="Sắp xếp">
+            <AutoSubmitSelect key={sort} name="s" defaultValue={sort} aria-label="Sắp xếp">
               {FORUM_SORTS.map((x) => <option key={x} value={x}>{FORUM_SORT[x].label}</option>)}
             </AutoSubmitSelect>
           </form>

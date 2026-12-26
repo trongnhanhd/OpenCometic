@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import AutoSubmitSearch from '@/components/AutoSubmitSearch'
 import { Pager } from '@/components/NavIcon'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
@@ -220,11 +221,11 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
           <Link key={g.key} href={href({ nhom: g.key, loc: '' })} aria-current={g.key === group.key ? 'page' : undefined}>{g.label} <span>{count.get(g.key) ?? 0}</span></Link>
         ))}
       </nav>
-      <form method="get" className="review-find" key={`${group.key}|${q}|${loai}|${sx}`}>
+      <form method="get" className="review-find" key={`${group.key}|${loai}|${sx}`}>
         <input type="hidden" name="nhom" value={group.key} />
         {active && <input type="hidden" name="loc" value={active} />}
         {group.key === 'cho-duyet' && !single && <input type="hidden" name="xem" value="nhieu" />}
-        <input type="search" name="q" defaultValue={q} placeholder="Tìm tên, tác giả hoặc mã" aria-label="Tìm công thức" />
+        <AutoSubmitSearch name="q" value={q} placeholder="Tìm tên, tác giả hoặc mã" aria-label="Tìm công thức" />
         <AutoSubmitSelect name="loai" defaultValue={loai} aria-label="Loại công thức">
           <option value="">Mọi loại</option><option value="public">Mở</option><option value="premium">Pro</option><option value="exclusive">Độc quyền</option>
         </AutoSubmitSelect>

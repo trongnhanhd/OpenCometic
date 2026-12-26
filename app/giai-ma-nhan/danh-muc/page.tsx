@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import AutoSubmitSearch from '@/components/AutoSubmitSearch'
 import { Pager } from '@/components/NavIcon'
 import type { Metadata } from 'next'
 import Icon from '@/components/Icon'
@@ -121,7 +122,7 @@ export default async function InciCatalogPage({ searchParams }: { searchParams: 
 
       <form method="get" action="/giai-ma-nhan/danh-muc#danh-sach" className="filter-panel card">
         <div className="row wrap-row">
-          <input className="search-pill" name="q" defaultValue={q} placeholder="Tìm tên INCI hoặc tên tiếng Việt, ví dụ niacinamide, rau má" aria-label="Tìm chất" />
+          <AutoSubmitSearch className="search-pill" name="q" value={q} placeholder="Tìm tên INCI hoặc tên tiếng Việt, ví dụ niacinamide, rau má" aria-label="Tìm chất" />
           <button className="btn pill" type="submit"><Icon name="search" /> Tìm</button>
           {(q || letter) && <Link className="btn secondary pill" href="/giai-ma-nhan/danh-muc">Xoá lọc</Link>}
         </div>

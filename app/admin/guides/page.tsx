@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
+import AutoSubmitSearch from '@/components/AutoSubmitSearch'
 import { Pager } from '@/components/NavIcon'
 import { getViewer } from '@/lib/supabase/server'
 import { readAll } from '@/lib/read-all'
@@ -41,7 +42,7 @@ export default async function AdminGuidesPage({ searchParams }: { searchParams: 
       <p className="lead">Hướng dẫn dùng hiện cho thành viên Pro ở trang nguyên liệu; ưu tiên thay khoảng “theo hướng dẫn biên tập” bằng nguồn đã công bố.</p>
       </header>
       <form className="row-actions" method="get">
-        <input name="q" defaultValue={q} placeholder="Tên hoặc INCI" />
+        <AutoSubmitSearch name="q" value={q} placeholder="Tên hoặc INCI" />
         <select name="f" defaultValue={sp.f ?? ''}>
           <option value="">Tất cả</option>
           <option value="has">Đã có hướng dẫn</option>
