@@ -44,6 +44,7 @@ export const SECTIONS = [
     tabs: [
       { href: '/ingredients', label: 'Thư viện nguyên liệu', icon: 'biotech' },
       { href: '/ingredients/compare', label: 'So sánh nguyên liệu', icon: 'compare_arrows' },
+      { href: '/dau-nen', label: 'Dầu nền', icon: 'water_drop', hint: 'Độ bền và cảm giác của từng dầu' },
       { href: '/giai-ma-nhan', label: 'Phân tích nhãn', icon: 'verified' },
       { href: '/giai-ma-nhan/so-sanh', label: 'So sánh hai nhãn', icon: 'compare_arrows', pro: true },
       { href: '/giai-ma-nhan/danh-muc', label: 'Danh mục INCI', icon: 'search' },
