@@ -2,6 +2,7 @@ import Link from 'next/link'
 import DocLayout from '@/components/DocLayout'
 import ReadMore from '@/components/blog/ReadMore'
 import { postBySlug } from '@/lib/blog'
+import { SYSTEMS, BOOSTERS, GERM_VI, isBroad, weakAgainst } from '@/lib/preservatives'
 
 const TITLE = 'Bắt đầu từ đây: An toàn, Vệ sinh & Quy tắc Pha chế Chuẩn R&D'
 
@@ -15,6 +16,7 @@ const TOC = [
   { id: 'ty-le', label: '1. Tỷ lệ phần trăm và cân bằng gram' },
   { id: 've-sinh', label: '2. Vệ sinh và tiệt trùng dụng cụ' },
   { id: 'bao-quan', label: '3. Quy tắc bảo quản bắt buộc' },
+  { id: 'chon-he-bao-quan', label: 'Chọn hệ bảo quản theo pH' },
   { id: 'ph', label: '4. Kiểm soát độ pH' },
   { id: 'thu-kich-ung', label: '5. Thử kích ứng và ghi chép' },
   { id: 'dau-hieu-hong', label: 'Dấu hiệu sản phẩm hỏng' },
@@ -22,6 +24,11 @@ const TOC = [
 ]
 
 /** Bài nên đọc ngay sau trang này */
+const num = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 2 })
+/** Phổ vi sinh viết gọn: chỉ nêu nhóm hệ còn yếu, vì phần lớn hệ mạnh cả ba */
+const spectrum = (s: (typeof SYSTEMS)[number]) =>
+  isBroad(s) ? 'Đủ ba nhóm' : `Yếu với ${weakAgainst(s).map((g) => GERM_VI[g]).join(', ')}`
+
 const NEXT = ['hoc-lam-my-pham-cho-nguoi-moi', 'cach-lam-toner-niacinamide-tai-nha', 'hoat-chat-duoc-yeu-thich-2026'].flatMap((s) => postBySlug(s) ?? [])
 
 export default function GuidePage() {
@@ -53,6 +60,51 @@ export default function GuidePage() {
         <li><strong>Sản phẩm có chứa nước</strong> (Kem dưỡng, Gel, Toner, Sữa rửa mặt): <strong>BẮT BUỘC phải dùng chất bảo quản phổ rộng</strong> (như Phenoxyethanol + Ethylhexylglycerin, Liquid Germall Plus, hoặc hệ Sodium Benzoate + Potassium Sorbate ở pH thấp). Nước tinh khiết hay nước cất không có khả năng tự bảo quản; sản phẩm có nước không chất bảo quản có thể nhiễm khuẩn chỉ sau 2–3 ngày ngay cả khi bảo quản trong tủ lạnh.</li>
         <li><strong>Sản phẩm khan, không chứa nước</strong> (Dầu dưỡng, Sáp dưỡng môi, Bơ dưỡng thể): Không cần chất bảo quản chống vi khuẩn, nhưng cần bổ sung <strong>Chất chống oxy hóa</strong> (như Vitamin E / Tocopherol ở mức <code>0,2%–0,5%</code>) để ngăn dầu nền bị ôi khét.</li>
       </ul>
+
+      <h2 id="chon-he-bao-quan">Chọn hệ bảo quản theo pH</h2>
+      <p>
+        Chất bảo quản nào cũng có một khoảng pH làm việc. Lỗi hay gặp nhất khi tự làm là dùng natri benzoat hoặc kali sorbat cho
+        công thức pH 6–6,5: ở đó chúng gần như không còn tác dụng, trong khi nhãn vẫn ghi là có chất bảo quản. Hãy đo pH thành
+        phẩm trước, rồi chọn hệ còn chạy ở pH đó.
+      </p>
+      <table className="compare-table actives-table">
+        <thead>
+          <tr><th>Hệ bảo quản</th><th className="num">Liều</th><th className="num">Khoảng pH</th><th>Phổ</th><th>Dùng khi nào và lưu ý</th></tr>
+        </thead>
+        <tbody>
+          {SYSTEMS.map((sy) => (
+            <tr key={sy.id}>
+              <td>
+                {sy.name}
+                {sy.trade && <div className="muted small">{sy.trade}</div>}
+              </td>
+              <td className="num">{num(sy.min)}–{num(sy.max)}%</td>
+              <td className="num" data-label="pH">{num(sy.phMin)}–{num(sy.phMax)}</td>
+              <td className="small">{spectrum(sy)}{sy.natural && <div className="muted">Đạt chuẩn tự nhiên</div>}</td>
+              <td className="small">
+                {sy.how}
+                {sy.caution && <div className="muted">Thận trọng: {sy.caution}</div>}
+                {sy.limit && <div className="muted">{sy.limit}</div>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="small muted">
+        Phổ ghi theo tài liệu kỹ thuật của nhà cung cấp; giới hạn lấy từ Phụ lục V Quy định (EC) 1223/2009. Mẻ pha tại nhà không
+        thử thách vi sinh được, nên hãy dùng đủ liều của một hệ có tiếng, nước cất, dụng cụ đã tiệt trùng và chai bơm, rồi dùng
+        trong 3 tháng.
+      </p>
+      <h3>Chất tăng lực: không bảo quản được một mình</h3>
+      <ul className="small">
+        {BOOSTERS.map((b) => (
+          <li key={b.id}><strong>{b.name}</strong> ({b.inci}) {num(b.min)}–{num(b.max)}%: {b.how}</li>
+        ))}
+      </ul>
+      <p className="small">
+        <Link href="/lab">Phòng pha chế</Link> nay cũng soi phần này: nếu công thức có nước mà thiếu chất bảo quản, hoặc pH đã
+        vượt khoảng làm việc của chất bảo quản đang dùng, phần cảnh báo sẽ nói rõ và gợi ý hệ hợp pH.
+      </p>
 
       <h2 id="ph">4. Kiểm soát Độ pH Chuẩn Sinh Lý Da</h2>
       <p>Độ pH quyết định sự ổn định của công thức và sức khỏe hàng rào bảo vệ da:</p>
