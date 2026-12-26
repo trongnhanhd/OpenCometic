@@ -3,6 +3,7 @@ import { notFound, redirect } from 'next/navigation'
 import Icon from '@/components/Icon'
 import Flash from '@/components/Flash'
 import StabChart, { SAMPLE_COLOR } from '@/components/batches/StabChart'
+import { preloadJourney } from '@/lib/recipe-page'
 import { getViewer } from '@/lib/supabase/server'
 import { CHECK_SELECT, CHECK_WEEKS, checkSummary, dueWeeks, type MakeCheck } from '@/lib/batches'
 import {
@@ -34,25 +35,31 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
   if (!user) redirect(`/login?next=/my/batches/${id}`)
   if (!Number.isInteger(makeId) || makeId <= 0) notFound()
 
-  const { data } = await supabase
-    .from('recipe_makes')
-    .select('id, batch_g, ph_measured, note, made_on, recipe:recipes(id, slug, title_vi, contains_water, version, author_id)')
-    .eq('id', makeId)
-    .eq('user_id', user.id)
-    .maybeSingle()
-  if (!data) notFound()
-  const m = data as unknown as Make
-
-  const [{ data: weekly }, { data: plan }] = await Promise.all([
+  const [{ data }, { data: weekly }, { data: plan }, { data: usedData }] = await Promise.all([
+    supabase
+      .from('recipe_makes')
+      .select('id, batch_g, ph_measured, note, made_on, recipe:recipes(id, slug, title_vi, contains_water, version, author_id)')
+      .eq('id', makeId)
+      .eq('user_id', user.id)
+      .maybeSingle(),
     supabase.from('make_checks').select(CHECK_SELECT).eq('make_id', makeId).order('week'),
     supabase.from('stability_plans').select('id, started_on, stability_samples(id, code, initial_weight_g)').eq('make_id', makeId).maybeSingle(),
+    supabase.from('make_ingredient_sources').select('ingredient_id, source_id, supplier_id, lot_note').eq('make_id', makeId),
   ])
+  if (!data) notFound()
+  const m = data as unknown as Make
+  if (m.recipe) preloadJourney(m.recipe.slug)
   const weeks = (weekly ?? []) as MakeCheck[]
   const due = dueWeeks(m.made_on, weeks.map((c) => c.week))
   const samples = (((plan?.stability_samples ?? []) as Sample[]) ?? []).sort((a, b) => SAMPLE_CODES.indexOf(a.code) - SAMPLE_CODES.indexOf(b.code))
-  const { data: checkRows } = samples.length
-    ? await supabase.from('stability_checks').select('id, sample_id, day, checked_on, separated, color_changed, smell_changed, mold, texture, ph, weight_g, note').in('sample_id', samples.map((s) => s.id)).order('day')
-    : { data: [] }
+  const [{ data: checkRows }, { data: itemData }] = await Promise.all([
+    samples.length
+      ? supabase.from('stability_checks').select('id, sample_id, day, checked_on, separated, color_changed, smell_changed, mold, texture, ph, weight_g, note').in('sample_id', samples.map((s) => s.id)).order('day')
+      : { data: null },
+    m.recipe
+      ? supabase.from('recipe_items').select('ingredient_id, percentage, ingredient:ingredients(name_vi)').eq('recipe_id', m.recipe.id).order('position')
+      : { data: null },
+  ])
   const checks = ((checkRows ?? []) as Check[]).map((c) => ({ ...c, ph: c.ph === null ? null : Number(c.ph), weight_g: c.weight_g === null ? null : Number(c.weight_g) }))
   const elapsed = plan ? daysSince(plan.started_on) : 0
   const stabSamples: StabSample[] = samples.map((s) => ({
@@ -66,20 +73,16 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
   const labHref = m.recipe ? `/lab?recipe=${m.recipe.slug}` : '/lab'
 
   // Nguồn nguyên liệu của mẻ: nguồn tự làm trong sổ, cửa hàng có bán, ghi chú lô
-  const { data: itemData } = m.recipe
-    ? await supabase.from('recipe_items').select('ingredient_id, percentage, ingredient:ingredients(name_vi)').eq('recipe_id', m.recipe.id).order('position')
-    : { data: [] }
   const items = [...new Map(((itemData ?? []) as unknown as { ingredient_id: string; percentage: number; ingredient: { name_vi: string } | null }[])
     .filter((x) => x.ingredient_id !== 'ing_aqua')
     .map((x) => [x.ingredient_id, x])).values()]
   const itemIds = items.map((x) => x.ingredient_id)
-  const [{ data: srcData }, { data: shopData }, { data: usedData }] = itemIds.length
+  const [{ data: srcData }, { data: shopData }] = itemIds.length
     ? await Promise.all([
         supabase.from('my_ingredient_sources').select('id, name, ingredient_id, stage').in('ingredient_id', itemIds).order('updated_at', { ascending: false }),
         supabase.from('supplier_ingredients').select('ingredient_id, supplier:suppliers(id, name, status)').in('ingredient_id', itemIds),
-        supabase.from('make_ingredient_sources').select('ingredient_id, source_id, supplier_id, lot_note').eq('make_id', makeId),
       ])
-    : [{ data: [] }, { data: [] }, { data: [] }]
+    : [{ data: [] }, { data: [] }]
   type MySrc = { id: number; name: string; ingredient_id: string; stage: string }
   const srcBy = new Map<string, MySrc[]>()
   for (const r of (srcData ?? []) as MySrc[]) srcBy.set(r.ingredient_id, [...(srcBy.get(r.ingredient_id) ?? []), r])

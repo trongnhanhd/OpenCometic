@@ -4,7 +4,7 @@ import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 import { Be_Vietnam_Pro, Playfair_Display, Red_Hat_Mono } from 'next/font/google'
 import './globals.css'
-import { getViewer } from '@/lib/supabase/server'
+import { getViewer, loadUnread } from '@/lib/supabase/server'
 import { LICENSE_NAME, LICENSE_URL } from '@/lib/labels'
 import { isNewAccount, nameFromEmail } from '@/lib/login-prompt'
 import { SITE_URL, SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
@@ -69,11 +69,8 @@ const THEME_SCRIPT = `try{var t=localStorage.getItem('theme');var r=document.doc
 async function Nav({ market }: { market: MarketOpen }) {
   // Chưa cấu hình Supabase (vd. lần build đầu): hiện menu tối thiểu
   const ready = !!(SUPABASE_URL && SUPABASE_KEY)
-  const viewer = ready ? await getViewer() : null
+  const [viewer, unread] = ready ? await Promise.all([getViewer(), loadUnread()]) : [null, 0]
   const groups = menuGroups(market)
-  const unread = viewer?.user
-    ? Number((await viewer.supabase.rpc('unread_notifications')).data ?? 0)
-    : 0
   const user = viewer?.user
   const staff = viewer?.isStaff
   // Khách bấm "Của tôi" thì tới thẳng trang đăng nhập rồi quay lại
@@ -130,7 +127,8 @@ async function SiteMap() {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const ready = !!(SUPABASE_URL && SUPABASE_KEY)
-  const [market, skin, viewer] = await Promise.all([loadMarketOpen(), ready ? loadMySkin() : null, ready ? getViewer() : null])
+  // Số thông báo do Nav đọc, gọi luôn ở đây để chạy cùng lúc với các lượt còn lại
+  const [market, skin, viewer] = await Promise.all([loadMarketOpen(), ready ? loadMySkin() : null, ready ? getViewer() : null, ready ? loadUnread() : 0])
   const name = viewer?.profile?.display_name
   // Tài khoản mới tạo trong tuần và tên còn là phần trước @ của email
   const autoName = viewer?.user && name && name === nameFromEmail(viewer.user.email).trim() && isNewAccount(viewer.user.created_at) ? name : null
