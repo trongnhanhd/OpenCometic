@@ -23,7 +23,7 @@ export default function PantryBulkAdd({ custom, action }: { custom: Matchable[];
   }
   return (
     <details className="pantry-bulk" onToggle={(e) => { if (e.currentTarget.open) load() }}>
-      <summary>Nhập nhiều tên một lúc</summary>
+      <summary className="link-btn">Nhập nhiều tên một lúc</summary>
       <form action={action} className="pantry-names">
         {options
           ? <IngredientNamesBox id="pantry-names" name="names" rows={3} options={options} label={LABEL} placeholder={SAMPLE} />

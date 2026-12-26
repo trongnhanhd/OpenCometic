@@ -126,9 +126,9 @@ export default function BatchCalculator({ slug, phases, defaultBatch, startBatch
           )}
           {missing.length > 0 && <span className="muted">Chưa có giá: {missing.map((i) => i.name_vi).join(', ')}. </span>}
           {prices ? (
-            <Link href={missing[0] ? `/my/prices?ing=${missing[0].ingredient_id}` : '/my/prices'}>Cập nhật bảng giá của bạn</Link>
+            <Link className="link-btn" href={missing[0] ? `/my/prices?ing=${missing[0].ingredient_id}` : '/my/prices'}>Cập nhật bảng giá của bạn</Link>
           ) : (
-            <Link href={`/login?next=/recipes/${slug}`}>Đăng nhập để ghi giá riêng</Link>
+            <Link className="link-btn" href={`/login?next=/recipes/${slug}`}>Đăng nhập để ghi giá riêng</Link>
           )}
         </p>
       )}

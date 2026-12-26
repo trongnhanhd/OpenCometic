@@ -647,7 +647,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               {isPremium
                 ? <Link className="btn secondary pill small-btn" href={`/kits/new?recipe=${r.slug}`}><Icon name="add_circle" /> Đăng bán bộ kit đóng gói sẵn</Link>
                 : <>Bạn làm thành thạo công thức này? <Link href="/nang-cap#goi" data-pro="kit" aria-haspopup="dialog">Thành viên Pro</Link> đăng bán được bộ kit đóng gói sẵn.</>}
-              {market.kits && <>{' '}<Link href="/kits">Xem mọi bộ kit</Link></>}
+              {market.kits && <>{' '}<Link className="link-btn" href="/kits">Xem mọi bộ kit</Link></>}
             </p>
           )}
         </section>

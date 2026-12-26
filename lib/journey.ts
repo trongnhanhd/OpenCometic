@@ -34,7 +34,7 @@ const ABOUT: Record<StopKey, string> = {
 const READ: Partial<Record<StopKey, [text: string, why: string, cta: string]>> = {
   brief: ['Sản phẩm gì, cho ai', 'Xem công thức hợp loại da nào trước khi làm.', 'Xem loại da'],
   formula: ['Xem nguyên liệu và tỷ lệ', 'Đổi cỡ mẻ thì số gam tự tính lại.', 'Xem bảng'],
-  steps: ['Đọc hết các bước trước khi làm', 'Để ý nhiệt độ của từng pha và lúc cho chất nhạy nhiệt.', 'Xem cách làm'],
+  steps: ['Đọc các bước trước khi làm', 'Để ý nhiệt độ của từng pha và lúc cho chất nhạy nhiệt.', 'Xem cách làm'],
   cost: ['Mua nguyên liệu', 'Trang trừ phần đã có trong tủ và tính lượng cần mua.', 'Đi chợ'],
   check: ['Đọc cảnh báo an toàn', 'Chất cần tránh khi mang thai, dị ứng, da nhạy cảm.', 'Xem cảnh báo'],
 }

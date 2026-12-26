@@ -64,11 +64,13 @@ export function PifChecklist({ rules, panel, action, booked }: { rules: Rule[]; 
         ) : (
           <li key={r.no} id={open ? `muc-${r.no}` : undefined} className={`pif-rule ${CLS[r.status]}`}>
             {badge}
-            <div>
-              {text}
-              {r.fix && <Link className="small" href={r.fix.href}>{r.fix.label} →</Link>}
-            </div>
-            {open && action?.(r)}
+            <div>{text}</div>
+            {(r.fix || (open && action)) && (
+              <div className="pif-acts">
+                {open && action?.(r)}
+                {r.fix && <Link className="btn secondary small" href={r.fix.href}>{r.fix.label}</Link>}
+              </div>
+            )}
           </li>
         )
       })}

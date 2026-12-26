@@ -639,6 +639,11 @@ span.diff-added, span.diff-removed { padding: 0 0.15rem; border-radius: 3px; }
 /* Nút chữ nhỏ (Bỏ, Hoàn tác, Xem thêm…): cũng có viền để nhận ra là nút */
 .link-btn, button.linkish { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 1.9rem; padding: 0.1rem 0.65rem; border: 1px solid var(--vien); border-radius: var(--radius-sm); background: var(--card); color: var(--accent); font: 500 var(--t-sm)/1.4 var(--font-body); text-align: left; text-decoration: none; cursor: pointer; }
 .link-btn:hover, button.linkish:hover { border-color: var(--accent); background: var(--surface); }
+/* Mục gấp mở dạng nút: mũi tên quay lên khi đang mở */
+summary.link-btn { list-style: none; }
+summary.link-btn::-webkit-details-marker { display: none; }
+summary.link-btn::after { content: ''; flex: none; width: 0.4em; height: 0.4em; margin: -0.2em 0.1em 0 0.2em; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+details[open] > summary.link-btn::after { margin-top: 0.2em; transform: rotate(225deg); }
 /* Cả câu là lối bấm (tên thông báo, dòng nhắc việc còn thiếu): giữ dạng chữ */
 :is(.nav-panel, .notif) button.linkish, :is(.ed-checks, .live-checks) .link-btn { min-height: 0; border: 0; border-radius: var(--radius-sm); background: none; }
 :is(.ed-checks, .live-checks) .link-btn { display: inline; padding: 0; text-decoration: underline; }
@@ -1123,7 +1128,6 @@ form.editor .phase { border: 1px solid var(--line); border-radius: var(--radius-
 .pantry-add .chips { margin: 0.35rem 0 0; }
 .pantry-add button.chip { cursor: pointer; font: inherit; font-size: var(--t-sm); }
 .pantry-add button.chip:hover { border-color: var(--accent); color: var(--accent); }
-.pantry-bulk summary { cursor: pointer; font-weight: 600; color: var(--accent); }
 .pantry-table .price-actions-inner { flex-wrap: nowrap; }
 .pantry-actions { justify-content: space-between; }
 @media (max-width: 640px) {
@@ -2183,7 +2187,6 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .viz-plot [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-xs); }
 .viz-tip { position: absolute; z-index: 5; transform: translate(-50%, calc(-100% - 10px)); pointer-events: none; background: var(--card); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-pop); border-radius: var(--radius-sm); padding: 0.45rem 0.6rem; font-size: var(--t-sm); max-width: 280px; width: max-content; }
 .viz-table { margin-top: 0.5rem; font-size: var(--t-sm); }
-.viz-table summary { cursor: pointer; color: var(--accent); }
 .viz-table table { margin-top: 0.4rem; }
 .viz-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 0.6rem; }
 .viz-tabs button { font: inherit; font-size: var(--t-sm); padding: 0.2rem 0.6rem; border-radius: 999px; border: 1px solid var(--vien); background: var(--card); color: var(--ink); cursor: pointer; }
@@ -2335,9 +2338,9 @@ a.flow-step:hover { border-color: var(--accent); }
 .make-side { position: sticky; top: 1rem; display: grid; gap: 0.5rem; margin: 0; }
 .make-progress { height: 8px; border-radius: var(--radius-xs); background: var(--surface); overflow: hidden; }
 .make-progress span { display: block; height: 100%; background: var(--accent); transition: width var(--ease-enter); }
-.make-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; max-height: 55vh; overflow: auto; }
-.make-steps button { width: 100%; text-align: left; font: inherit; font-size: var(--t-sm); padding: 0.35rem 0.5rem; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ink); cursor: pointer; display: flex; gap: 0.4rem; }
-.make-steps li.on button { background: color-mix(in srgb, var(--accent) 12%, transparent); font-weight: 600; }
+.make-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; max-height: 55vh; overflow: auto; }
+.make-steps button { width: 100%; text-align: left; font: inherit; font-size: var(--t-sm); padding: 0.35rem 0.5rem; border: 1px solid var(--vien); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); cursor: pointer; display: flex; gap: 0.4rem; }
+.make-steps li.on button { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); font-weight: 600; }
 .make-steps li.ok button { color: var(--muted); }
 .make-n { flex: none; width: 1.3rem; height: 1.3rem; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: var(--t-xs); }
 .make-steps li.ok .make-n { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
@@ -2908,13 +2911,14 @@ tr.cmp-group th { background: var(--surface-low); text-align: left; }
 .pif-grid input, .pif-grid textarea, .pif-grid select { max-width: 100%; min-width: 0; }
 .pif-grid .field { min-width: 0; }
 @media (max-width: 640px) { .pif-card table { display: block; overflow-x: auto; } }
-.pif-rule > form, .pif-rule > a.btn { grid-column: -2 / -1; justify-self: start; }
+.pif-acts { grid-column: -2 / -1; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pif-acts:empty { display: none; }
 .pif-rule-box { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
 .pif-rule-box .pif-rule { border: 0; background: none; grid-template-columns: 7.5rem 1fr auto; cursor: pointer; list-style: none; }
 .pif-rule-box .pif-rule::-webkit-details-marker { display: none; }
-.pif-rule-box .pif-rule:hover .pif-add { text-decoration: underline; }
+.pif-rule-box .pif-rule:hover .pif-add { border-color: var(--accent); background: var(--surface); }
 .pif-rule-box:has(details[open]) { border-color: var(--accent); }
-.pif-add { color: var(--accent); font-weight: 600; font-size: var(--t-sm); white-space: nowrap; }
+.pif-add { padding: 0.15rem 0.65rem; border: 1px solid var(--vien); border-radius: var(--radius-sm); background: var(--card); color: var(--accent); font-weight: 600; font-size: var(--t-sm); white-space: nowrap; }
 .pif-add::after { content: ' ▾'; }
 details[open] > summary > .pif-add::after { content: ' ▴'; }
 .pif-panel { border-top: 1px solid var(--line); padding: 0.9rem; }
@@ -3002,6 +3006,9 @@ details[open] > summary > .pif-add::after { content: ' ▴'; }
 .jcell > :is(strong, .jline), .jcell a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .jcell.doing { flex: 0 0 auto; min-width: 9.5rem; max-width: 17rem; padding-left: 0.9rem; border-left: 1px solid var(--line); }
 .jcell.then { flex: 1 1 14rem; padding-left: 0.9rem; border-left: 1px solid var(--line); }
+.jback { display: flex; align-items: center; gap: 0.5rem; }
+.jback strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jback .link-btn { flex: none; min-height: 1.5rem; padding: 0 0.5rem; }
 .jcap { display: inline-flex; align-items: center; gap: 0.3rem; font-size: var(--t-xs); color: var(--muted); white-space: nowrap; }
 .jcap > i { flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; }
 .jcap > i.now { background: var(--stop); }
@@ -3010,54 +3017,61 @@ details[open] > summary > .pif-add::after { content: ' ▴'; }
 .jcap > .icon { font-size: var(--t-md); color: var(--warn); }
 .jact { flex: none; display: flex; align-items: center; gap: 0.7rem; }
 .jact:empty { display: none; }
-.jmore { flex: none; display: grid; grid-template-columns: auto auto; column-gap: 0.6rem; align-items: center; text-align: left; padding: 0.35rem 0.7rem; border: 0; border-radius: var(--radius); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.jmore { flex: none; display: grid; grid-template-columns: auto auto; column-gap: 0.6rem; align-items: center; text-align: left; padding: 0.3rem 0.7rem; border: 1px solid var(--vien); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
 .jmore:hover, .jmore[aria-expanded='true'] { background: color-mix(in srgb, var(--accent) 14%, var(--card)); }
 .jmore > .icon { grid-area: 1 / 2 / span 2 / auto; font-size: var(--t-lg); transform: rotate(-90deg); }
 .jmore[aria-expanded='true'] > .icon { transform: rotate(90deg); }
 .jbar.idle .jmore > .icon { grid-row: auto; }
 /* Bảng việc */
-.jboard { position: absolute; left: 0; right: 0; bottom: calc(100% + 0.5rem); max-height: calc(100dvh - 11rem); overflow-y: auto; overscroll-behavior: contain; padding: 0.9rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 12px 40px rgb(0 0 0 / 0.24); }
+.jboard { position: absolute; left: 0; right: 0; bottom: calc(100% + 0.5rem); max-height: calc(100dvh - 10rem); overflow-y: auto; overscroll-behavior: contain; padding: 0.75rem 0.9rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 12px 40px rgb(0 0 0 / 0.24); }
 .jbar.idle .jboard { right: auto; width: min(60rem, calc(100vw - 2rem)); }
-.jboard > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.3rem 1rem; margin-bottom: 0.7rem; }
+.jboard > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem 1rem; margin-bottom: 0.6rem; }
+.jboard-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.8rem; min-width: 0; }
 .jboard h2 { margin: 0; font-size: var(--t-lg); }
-.jboard header p { margin: 0.15rem 0 0; }
+.jboard header p { margin: 0; }
 .jtag { display: inline-block; margin-right: 0.3rem; padding: 0.05rem 0.55rem; border-radius: 999px; background: var(--surface); color: var(--ink); font-weight: 600; font-size: var(--t-xs); }
-.jboard-act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; }
+.jboard-act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
 .jboard-act .icon-btn:hover { background: var(--surface); color: var(--ink); }
-.jgroups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
-.jgroups h3 { margin: 0 0 0.4rem; font: 700 var(--t-sm)/1.3 var(--font-body); color: var(--muted); }
-.jgroups ol { display: grid; gap: 0.5rem; }
-.jstep { padding: 0.55rem 0.65rem; border: 1px solid var(--line); border-radius: var(--radius); }
+.jgroups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; gap: 0.5rem 0.75rem; }
+.jgroups h3 { margin: 0; font: 700 var(--t-sm)/1.3 var(--font-body); color: var(--muted); }
+/* Ba cột dùng chung hàng: ô cùng hàng cao bằng nhau */
+.jgroups section { grid-row: span 4; display: grid; grid-template-rows: subgrid; }
+.jgroups ol { grid-row: span 3; display: grid; grid-template-rows: subgrid; }
+.jstep { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.4rem; border: 1px solid var(--line); border-radius: var(--radius); }
 .jstep.now { border-color: var(--stop); background: color-mix(in srgb, var(--stop) 5%, var(--card)); }
 .jstep.spot { border-color: var(--todo-line); background: var(--todo); color: var(--todo-ink); }
-.jstep.spot :is(.jstep-go, .muted) { color: inherit; }
-.jlock { display: flex; gap: 0.35rem; margin: 0.4rem 0 0; }
+.jstep.spot .muted { color: inherit; }
+.jlock { display: flex; gap: 0.35rem; margin: 0; padding: 0 0.35rem; }
 .jlock .icon { flex: none; margin-top: 0.15em; }
-.jstep-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-.jstep-go { display: flex; align-items: center; gap: 0.5rem; min-width: 0; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; text-decoration: none; }
-:is(a, button).jstep-go { cursor: pointer; }
-:is(a, button).jstep-go:hover strong { text-decoration: underline; }
-.jstep .jdot { flex: none; box-shadow: none; }
-.jstates { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.2rem 0.3rem; max-width: 55%; }
+/* Tên bước là nút mở bước đó */
+.jstep-go { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 2.3rem; padding: 0.2rem 0.5rem 0.2rem 0.3rem; border: 1px solid var(--vien); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.jstep-go:hover { border-color: var(--accent); background: var(--surface); }
+.jstep.now .jstep-go { border-color: var(--stop); }
+.jstep .jdot { flex: none; width: 1.7rem; height: 1.7rem; box-shadow: none; }
+.jstates { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.2rem 0.3rem; max-width: 55%; margin-left: auto; }
 .jstate { padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--surface); color: var(--muted); font-size: var(--t-xs); font-weight: 600; text-align: right; }
 .jstep.done .jstate { background: color-mix(in srgb, var(--la) 14%, var(--card)); color: var(--la); }
 .jstep.todo .jstate, .jstep.next .jstate { background: var(--todo); color: var(--todo-ink); }
 .jstep.now .jstate { background: var(--stop); color: #fff; }
 .jstep .jstate.unsaved { background: none; box-shadow: inset 0 0 0 1px var(--todo-line); color: var(--warn); }
-.jtasks { display: grid; gap: 0.3rem; margin-top: 0.45rem !important; }
-.jtasks li { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; padding-left: 2.4rem; }
-.jtasks li > span { position: relative; min-width: 0; overflow-wrap: anywhere; }
-.jtasks li > span::before { content: ''; position: absolute; left: -1.15rem; top: 0.35em; box-sizing: border-box; width: 0.6rem; height: 0.6rem; border: 2px solid var(--outline); border-radius: 50%; }
+/* Việc cần làm: chữ bên trái, nút bên phải, các nút rộng bằng nhau */
+.jtasks { display: grid; gap: 0.35rem; }
+.jtasks li, .jhint { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 1.9rem; margin: 0; padding-left: 0.35rem; }
+.jtasks li > span { position: relative; min-width: 0; padding-left: 1.15rem; overflow-wrap: anywhere; }
+.jtasks li > span::before { content: ''; position: absolute; left: 0; top: 0.32em; box-sizing: border-box; width: 0.6rem; height: 0.6rem; border: 2px solid var(--outline); border-radius: 50%; }
 .jtasks li.next > span { font-weight: 700; }
 .jtasks li.next > span::before { content: none; }
-.jtasks li.next .icon { position: absolute; left: -1.3rem; top: 0.1em; font-size: var(--t-md); color: var(--warn); }
-.jtasks :is(a, button) { flex: none; }
-.jsubs { display: flex; flex-wrap: wrap; gap: 0.1rem 0.8rem; margin-top: 0.4rem !important; padding-left: 2.4rem !important; font-size: var(--t-sm); }
-.jsubs a { color: var(--muted); text-decoration: none; }
-.jsubs a:hover { text-decoration: underline; }
-.jsubs a.been { color: var(--accent); }
-.jsubs a.on { color: var(--stop); font-weight: 700; text-decoration: none; }
-.jlegend { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.8rem 0 0; }
+.jtasks li.next .icon { position: absolute; left: -0.15rem; top: 0.1em; font-size: var(--t-md); color: var(--warn); }
+.jtasks :is(a, button) { flex: none; justify-content: center; min-width: 7.3rem; padding-inline: 0.45rem; }
+/* Trang khác của bước: các nút lấp kín từng hàng, luôn nằm đáy ô */
+.jsubs { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto !important; }
+.jsubs li { flex: 1 1 auto; display: grid; }
+.jsubs:has(> :nth-child(4):last-child) li { flex-basis: 40%; }
+.jsubs a { display: grid; place-items: center; min-height: 1.8rem; padding: 0.1rem 0.4rem; border: 1px solid var(--vien); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); text-align: center; text-decoration: none; }
+.jsubs a:hover { border-color: var(--accent); background: var(--surface); }
+.jsubs a.been { border-color: var(--la); color: var(--la); }
+.jsubs a.on { border-color: var(--stop); background: var(--stop); color: #fff; font-weight: 600; }
+.jlegend { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.6rem 0 0; }
 .jlegend span::before { content: ''; display: inline-block; vertical-align: -0.1em; box-sizing: border-box; width: 0.8rem; height: 0.8rem; margin-right: 0.35rem; border: 2px solid var(--line); border-radius: 50%; }
 .jlegend .now::before { background: var(--stop); border-color: var(--stop); }
 .jlegend .next::before { border-color: var(--todo-line); }
@@ -3085,7 +3099,8 @@ html:has(.jbar) { scroll-padding-bottom: 6rem; }
   .jdock .jtrack .jdot:is(.todo, .next) { background: var(--todo-line); }
   .jdock .jtrack .jdot.now { background: var(--stop); }
   .jcell.doing { grid-area: 1 / 1 / auto / span 2; display: flex; min-width: 0; max-width: none; align-items: center; gap: 0.3rem; padding: 0; border: 0; }
-  .jcell.doing > strong, .jcell.doing a { font-size: var(--t-xs); }
+  .jcell.doing > strong, .jback, .jback .link-btn { font-size: var(--t-xs); }
+  .jback { min-width: 0; } .jback .link-btn { min-height: 1.3rem; padding: 0 0.4rem; }
   .jcell.then { grid-area: 2 / 1; padding: 0; border: 0; }
   .jline > .muted { display: none; }
   .jcell.then > :is(strong, .jline) { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
@@ -3097,10 +3112,14 @@ html:has(.jbar) { scroll-padding-bottom: 6rem; }
   .jboard > header > div:first-child { padding-right: 2.2rem; }
   .jboard-act .icon-btn { position: absolute; top: 0.55rem; right: 0.55rem; }
   .jgroups { grid-template-columns: minmax(0, 1fr); }
-  .jtasks :is(a, button) { padding: 0.2rem 0.65rem; } .jsubs a { padding: 0.2rem 0; }
+  .jgroups section, .jgroups ol { grid-row: auto; grid-template-rows: none; gap: 0.5rem; }
+  .jhint { display: none; }
+  .jstep-go { min-height: 2.6rem; } .jtasks :is(a, button), .jsubs a { min-height: 2.2rem; }
   body:has(.jbar) footer.site { padding-bottom: 6.5rem; }
   body:has(.jbar) .sticky-save { bottom: 9.5rem; }
 }
+/* Màn hình thấp: bỏ dòng chú màu (mỗi ô đã ghi bằng chữ) để đủ 9 ô không phải cuộn */
+@media (min-width: 901px) and (max-height: 760px) { .jlegend { display: none; } }
 @media print { .jbar { display: none; } }
 /* Trang có bản đồ riêng thì thanh chung nhường chỗ */
 body:has([data-own-map]) .jbar.site { display: none; }
