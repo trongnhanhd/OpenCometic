@@ -46,7 +46,12 @@ function hit(key: string, limit: number, now: number) {
   return { ok: b.count <= limit, retry: Math.ceil((b.start + WINDOW_MS - now) / 1000) }
 }
 
+/** Đang chạy trên Cloudflare Workers */
+export const onCloudflare = typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers'
+
 export function clientIp(headers: Headers) {
+  // Trên Cloudflare chỉ cf-connecting-ip là do Cloudflare ghi; x-real-ip có thể do người gọi tự đặt để né giới hạn
+  if (onCloudflare) return headers.get('cf-connecting-ip') ?? 'unknown'
   return headers.get('x-real-ip') ?? headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
 }
 
@@ -54,7 +59,7 @@ export type GuardResult = { ok: true } | { ok: false; status: 403 | 429; message
 
 /**
  * Kiểm tra một yêu cầu. Bộ đếm nằm trong bộ nhớ của từng máy chủ nên chỉ là lớp chặn thô;
- * nên bật thêm luật giới hạn tần suất của tường lửa Vercel cho chắc.
+ * nên bật thêm luật giới hạn tần suất ở tường lửa của nơi chạy trang (Cloudflare hoặc Vercel) cho chắc.
  */
 export function guard(pathname: string, method: string, headers: Headers, now = Date.now()): GuardResult {
   if (ALWAYS.test(pathname) || WEBHOOKS.test(pathname)) return { ok: true }

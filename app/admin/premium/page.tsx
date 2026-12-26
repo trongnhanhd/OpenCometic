@@ -61,7 +61,7 @@ export default async function AdminPremium() {
       {!paymentConfigured() && (
         <p className="notice small">
           Chưa cấu hình tài khoản nhận tiền nên trang Premium chưa hiện mã QR. Đặt NEXT_PUBLIC_PAYMENT_BANK_ID, NEXT_PUBLIC_PAYMENT_ACCOUNT_NO,
-          NEXT_PUBLIC_PAYMENT_ACCOUNT_NAME trên Vercel.
+          NEXT_PUBLIC_PAYMENT_ACCOUNT_NAME trên Cloudflare.
         </p>
       )}
 
@@ -69,11 +69,11 @@ export default async function AdminPremium() {
         <div className="notice small">
           {emailKey ? (
             <form action={enableOrderEmails}>
-              <p>Khoá Resend đã có trên Vercel nhưng email thông báo đơn chưa bật.</p>
+              <p>Khoá Resend đã có nhưng email thông báo đơn chưa bật.</p>
               <button className="btn small" type="submit">Bật email thông báo</button>
             </form>
           ) : (
-            <p className="m-0">Chưa gửi email thông báo đơn. Đặt RESEND_API_KEY trên Vercel, triển khai lại rồi quay lại trang này để bật.</p>
+            <p className="m-0">Chưa gửi email thông báo đơn. Đặt RESEND_API_KEY trên Cloudflare, triển khai lại rồi quay lại trang này để bật.</p>
           )}
         </div>
       )}

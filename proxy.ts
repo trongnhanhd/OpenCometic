@@ -10,7 +10,7 @@ import { requiresLogin } from '@/lib/login-gate'
 // Đã đăng nhập mà không có quyền vào khu quản trị thì về trang chủ.
 export async function proxy(request: NextRequest) {
   // Bản production chỉ phục vụ ở tên miền chính (NEXT_PUBLIC_SITE_URL, ví dụ https://opencometic.com).
-  // Ai vào bằng địa chỉ *.vercel.app thì chuyển hẳn (308) sang tên miền chính, giữ nguyên đường dẫn.
+  // Ai vào bằng www. hoặc địa chỉ *.vercel.app thì chuyển hẳn (308) sang tên miền chính, giữ nguyên đường dẫn.
   const canonical = canonicalRedirect(request)
   if (canonical) return canonical
 
@@ -75,9 +75,10 @@ const CANONICAL_HOST = (() => {
 })()
 
 function canonicalRedirect(request: NextRequest) {
-  if (process.env.VERCEL_ENV !== 'production' || !CANONICAL_HOST) return null
+  if (!CANONICAL_HOST) return null
   const host = (request.headers.get('host') ?? '').toLowerCase()
-  if (!host.endsWith('.vercel.app')) return null
+  const oldVercel = process.env.VERCEL_ENV === 'production' && host.endsWith('.vercel.app')
+  if (!oldVercel && host !== `www.${CANONICAL_HOST}`) return null
   const target = new URL(request.nextUrl.pathname + request.nextUrl.search, `https://${CANONICAL_HOST}`)
   return NextResponse.redirect(target, 308)
 }

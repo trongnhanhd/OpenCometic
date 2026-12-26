@@ -40,7 +40,7 @@ export default function Privacy() {
             Tắt ở trang <a href="/my/account#thu-nhac">Tài khoản</a> hoặc bằng liên kết cuối thư.</li>
           <li>Chúng tôi chỉ gửi bản tin khi bạn tự đăng ký ở trang <a href="/my/account#ban-tin">Tài khoản</a>. Huỷ ở trang đó hoặc bằng liên kết cuối thư.</li>
           <li>Hồ sơ da chỉ bạn và ban quản trị (người thiết kế công thức) xem được, chỉ dùng để thiết kế công thức cho bạn.</li>
-          <li>Dữ liệu được lưu trên Supabase và trang web chạy trên Vercel.</li>
+          <li>Dữ liệu được lưu trên Supabase và trang web chạy trên Cloudflare.</li>
         </ul>
         <h2 id="noi-dung-cong-khai">Nội dung công khai</h2>
         <p>Công thức và bình luận đã xuất bản được chia sẻ theo giấy phép CC BY-SA 4.0, kèm tên hiển thị của bạn để ghi nguồn.</p>

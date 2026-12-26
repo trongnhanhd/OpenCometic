@@ -13,7 +13,7 @@ const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
 export async function enableOrderEmails() {
   const key = emailOutboxKey()
   if (!key) {
-    await setFlash('err', 'Chưa đặt RESEND_API_KEY trên Vercel.')
+    await setFlash('err', 'Chưa đặt RESEND_API_KEY trên Cloudflare.')
     redirect('/admin/premium')
   }
   const supabase = await createClient()

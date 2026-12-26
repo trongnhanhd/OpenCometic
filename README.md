@@ -5,7 +5,7 @@ Mọi cảnh báo an toàn phải được điều hành viên duyệt, và **c�
 
 - **Web:** Next.js 16 (App Router, Server Actions)
 - **Cơ sở dữ liệu, đăng nhập, phân quyền:** Supabase (PostgreSQL + Auth + Row Level Security)
-- **Triển khai:** Vercel
+- **Triển khai:** Cloudflare Workers (OpenNext)
 - **Giấy phép:** mã nguồn MIT (`LICENSE`), công thức và cảnh báo CC BY-SA 4.0
 
 Tài liệu: [Kiến trúc](docs/ARCHITECTURE.md) · [Lộ trình phát triển](docs/ROADMAP.md) · [Kiểm duyệt công thức](docs/MODERATION.md)
@@ -127,7 +127,7 @@ Bản chính thức dùng Resend với tên miền `mail.opencometic.com`; mẫu
 Web gửi email khi gói được kích hoạt và khi yêu cầu độc quyền được báo giá, nhận tiền, gửi hàng, hoàn tất (`lib/email.ts`, bảng `email_outbox`).
 
 1. Áp migration `20270116000000_email_outbox.sql`.
-2. Tạo khoá Resend với quyền **Sending access** cho tên miền `mail.opencometic.com`, lưu vào Vercel với tên `RESEND_API_KEY`.
+2. Tạo khoá Resend với quyền **Sending access** cho tên miền `mail.opencometic.com`, lưu vào Cloudflare (loại Secret) với tên `RESEND_API_KEY`.
 3. Triển khai lại, rồi admin mở `/admin/premium` và bấm **Bật email thông báo**. Đổi khoá Resend thì làm lại bước này.
 
 Chưa làm xong các bước trên thì web chạy bình thường nhưng không gửi email.
@@ -152,7 +152,7 @@ Callback chung của Supabase là `https://<mã-project>.supabase.co/auth/v1/cal
 3. **App settings → Basic**: sao chép App ID và App Secret vào Supabase **Authentication → Sign In / Providers → Facebook**, bật **Enable** rồi Save. Điền Privacy Policy URL (có thể dùng `https://<tên-miền-của-bạn>/about`).
 4. Chuyển ứng dụng sang chế độ **Live** để người ngoài đăng nhập được.
 
-Cuối cùng đặt biến môi trường `NEXT_PUBLIC_AUTH_PROVIDERS=google,facebook` (trên Vercel và trong `.env.local`) rồi triển khai lại. Nút chỉ hiện với nhà cung cấp có trong biến này, nên bật nhà nào trên Supabase thì thêm nhà đó.
+Cuối cùng đặt biến môi trường `NEXT_PUBLIC_AUTH_PROVIDERS=google,facebook` (trên Cloudflare và trong `.env.local`) rồi triển khai lại. Nút chỉ hiện với nhà cung cấp có trong biến này, nên bật nhà nào trên Supabase thì thêm nhà đó.
 Người đăng nhập bằng Google hay Facebook có cùng email với tài khoản cũ sẽ được Supabase gộp vào cùng một tài khoản khi email đã xác minh.
 
 ### Công thức độc quyền (có tính phí, chỉ thành viên premium)
@@ -177,7 +177,7 @@ Thành viên vào `/exclusive`, chọn một trong ba gói rồi gửi hồ sơ 
 
 Lưu ý: bán mỹ phẩm thành phẩm tại Việt Nam cần công bố sản phẩm mỹ phẩm và cơ sở sản xuất đạt điều kiện theo quy định hiện hành.
 
-Tài khoản nhận tiền đặt bằng biến môi trường trên Vercel: `NEXT_PUBLIC_PAYMENT_BANK_ID` (mã ngân hàng VietQR, ví dụ `vcb`, `tcb`, `mb`),
+Tài khoản nhận tiền đặt bằng biến môi trường trên Cloudflare: `NEXT_PUBLIC_PAYMENT_BANK_ID` (mã ngân hàng VietQR, ví dụ `vcb`, `tcb`, `mb`),
 `NEXT_PUBLIC_PAYMENT_ACCOUNT_NO`, `NEXT_PUBLIC_PAYMENT_ACCOUNT_NAME`. Chưa đặt thì trang chỉ hiện nội dung chuyển khoản, không có mã QR.
 
 ### Công thức mở và công thức premium
@@ -250,22 +250,15 @@ Lúc đầu trang chủ trống vì chưa có công thức nào được xuất 
 
 Lưu ý: dữ liệu mẫu chưa qua kiểm nghiệm vi sinh hay độ ổn định, và giới hạn ASEAN đối chiếu theo rev.12 (2012). Nên kiểm tra bản sửa đổi mới nhất trước khi duyệt.
 
-## 4. Triển khai lên Vercel
+## 4. Triển khai
 
-1. Đẩy thư mục này lên một repo GitHub.
-2. Trên <https://vercel.com>: **Add New → Project**, chọn repo. Vercel tự nhận Next.js.
-3. Thêm biến môi trường: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, và `NEXT_PUBLIC_SITE_URL` (bản chính thức: `https://opencometic.com`).
-4. Bấm **Deploy**. Sau đó quay lại Supabase cập nhật **Site URL** và **Redirect URLs** theo tên miền mới.
+Bản chính thức <https://opencometic.com> chạy trên Cloudflare Workers, tự triển khai khi có thay đổi vào `main`. Cách cài đặt, biến môi trường, tên miền và
+đường quay lại Vercel: [docs/CLOUDFLARE.md](docs/CLOUDFLARE.md).
 
-### Tên miền riêng (opencometic.com)
-
-1. Vercel → Project → **Settings → Domains**: thêm `opencometic.com` và `www.opencometic.com`, chọn chuyển `www` về `opencometic.com`.
-2. Ở nơi quản lý DNS của tên miền, tạo đúng các bản ghi Vercel hiển thị (thường là bản ghi `A` cho `@` và `CNAME` cho `www` trỏ về Vercel). Vercel tự cấp chứng chỉ HTTPS khi DNS đã trỏ đúng.
-3. Vercel → **Settings → Environment Variables**: đặt `NEXT_PUBLIC_SITE_URL=https://opencometic.com` cho Production rồi **Redeploy** (biến `NEXT_PUBLIC_*` được gắn lúc build).
-4. Supabase → **Authentication → URL Configuration**: Site URL `https://opencometic.com`, thêm Redirect URL `https://opencometic.com/auth/callback`.
-5. Nếu bật Google/Facebook: thêm `https://opencometic.com` vào Authorized JavaScript origins (Google) và App Domains (Facebook). Callback vẫn là địa chỉ `supabase.co`, không đổi.
-
-Khi `NEXT_PUBLIC_SITE_URL` là tên miền riêng, bản production tự chuyển (308) mọi truy cập vào địa chỉ `*.vercel.app` sang tên miền đó, giữ nguyên đường dẫn.
+- Biến bắt đầu bằng `NEXT_PUBLIC_` được gắn lúc dựng, nên đổi xong phải triển khai lại.
+- Supabase → **Authentication → URL Configuration**: Site URL `https://opencometic.com`, thêm Redirect URL `https://opencometic.com/auth/callback`.
+- Nếu bật Google/Facebook: thêm `https://opencometic.com` vào Authorized JavaScript origins (Google) và App Domains (Facebook). Callback vẫn là địa chỉ `supabase.co`.
+- Khi `NEXT_PUBLIC_SITE_URL` là tên miền riêng, địa chỉ `www.` (và `*.vercel.app` nếu còn chạy trên Vercel) tự chuyển (308) sang tên miền đó, giữ nguyên đường dẫn.
 
 Gói Free của Supabase tạm dừng project sau khoảng một tuần không có truy cập; vào dashboard để bật lại, hoặc nâng gói khi có người dùng thường xuyên.
 
