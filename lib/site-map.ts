@@ -89,7 +89,7 @@ export const OFF_PARTS = ['cong-dong-danh-gia', 'muc-cong-dong-danh-gia', 'cong-
 export const OFF_MAP: { bar: string; at: RegExp; hide?: boolean }[] = [
   { bar: 'Công thức', at: /^\/($|top$|u\/|s\/|@|exclusive(\/|$)|my\/(favorites|collections)$|collections\/)/ },
   { bar: 'Trang công thức', at: page('history|compare') },
-  { bar: 'Tra cứu thành phần', at: /^\/(giai-ma-nhan(\/|$)|legal$|dau-nen$|lam-dac$)/ },
+  { bar: 'Tra cứu thành phần', at: /^\/(giai-ma-nhan(\/|$)|legal$|dau-nen$|lam-dac$|nhu-hoa$)/ },
   { bar: 'Làn da', at: /^\/(skin-match(\/ban-do)?|my\/skin|skin-research)$/ },
   { bar: 'Mua và trao đổi', at: /^\/(dat-lam-chung|lab\/dat-lam)$/ },
   { bar: 'Học tự pha', at: /^\/(guide$|blog(\/|$))/ },
