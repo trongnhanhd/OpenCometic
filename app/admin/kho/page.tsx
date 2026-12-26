@@ -1,6 +1,7 @@
 import Form from 'next/form'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
+import AutoSubmitSearch from '@/components/AutoSubmitSearch'
 import BuyLinks from '@/components/admin/BuyLinks'
 import ImportForm from '@/components/admin/ImportForm'
 import IngredientsManager, { type StockRow } from '@/components/admin/IngredientsManager'
@@ -72,7 +73,7 @@ export default async function AdminStock({ searchParams }: { searchParams: Promi
       {head}
       {c && <p><strong>{c.sellable} trong {c.total} công thức</strong> đã đủ giá để bán thành bộ kit. Món được nhiều công thức dùng nhất xếp trước, nên nhập giá từ trên xuống.</p>}
       <Form action="/admin/kho" className="promo-form">
-        <label className="field"><span>Tìm tên hoặc INCI</span><input name="q" type="search" defaultValue={sp.q} maxLength={80} /></label>
+        <label className="field"><span>Tìm tên hoặc INCI</span><AutoSubmitSearch name="q" value={sp.q ?? ''} maxLength={80} /></label>
         <button className="btn secondary pill" type="submit">Tìm</button>
       </Form>
       <nav className="chips mb-m" aria-label="Lọc nguyên liệu">
