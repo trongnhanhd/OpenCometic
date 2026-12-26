@@ -44,9 +44,10 @@ function TaskButton({ task, path, className = 'btn pill small', onAct, onDone }:
  * Bản đồ công thức: một thanh luôn hiện ở cuối màn hình, trả lời ngay ba câu bằng chữ: đang làm bước nào, làm tiếp việc gì, còn mấy việc chưa làm (lib/board.ts).
  * Bấm “Chưa làm” thì mở bảng việc: 9 bước xếp ba nhóm, mỗi bước ghi rõ từng việc còn lại kèm nút làm ngay.
  * Đỏ: đang làm. Viền vàng: làm tiếp. Vàng: còn thiếu. Xanh: xong (nhạt: xong từ trước, lần này chưa mở lại). Xám: chưa làm.
+ * Bước chưa có nơi để mở (chưa lưu công thức, đang soạn ở thẻ khác) thì bấm vào mở bảng việc, chỉ ngay bước đó và nói cần làm gì trước.
  * Sang trang ngoài luồng (lib/site-map.ts) thì thanh vẫn giữ nơi vừa dừng, bấm vào là quay lại.
  */
-export default function JourneyBar({ journey, name, slug, trip: key = slug ?? '', foreign = false, track = true, step, onAct, onGo, onSkip, className }: {
+export default function JourneyBar({ journey, name, slug, trip: key = slug ?? '', foreign = false, guest = false, track = true, step, onAct, onGo, onSkip, className }: {
   journey: Journey
   name?: string
   /** công thức mà bản đồ đang bám theo */
@@ -55,6 +56,8 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
   trip?: string
   /** công thức của người khác: không có mục chỉ dành cho người soạn */
   foreign?: boolean
+  /** khách chưa đăng nhập: trang công thức không có công cụ sửa và phần pháp lý */
+  guest?: boolean
   /** ghi trang đang mở vào đường đi; tắt khi chưa biết chắc đang theo công thức nào */
   track?: boolean
   onAct?: (a: Act) => void
@@ -73,12 +76,16 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
   const box = useRef<HTMLElement>(null)
   const more = useRef<HTMLButtonElement>(null)
   const [open, setOpen] = useState(false)
-  const close = () => setOpen(false)
+  /** Bước vừa bấm mà chưa mở được: bảng việc cuộn tới và nói lý do */
+  const [spot, setSpot] = useState(-1)
+  const close = () => { setOpen(false); setSpot(-1) }
+  const point = (i: number) => { setSpot(i); setOpen(true) }
+  useEffect(() => { if (open && spot >= 0) document.getElementById(`${id}-${spot}`)?.scrollIntoView({ block: 'nearest' }) }, [open, spot, id])
   useEffect(() => {
     if (!open) return
     const away = (e: Event) => {
-      if (e instanceof KeyboardEvent) { if (e.key === 'Escape') { setOpen(false); more.current?.focus() } }
-      else if (!box.current?.contains(e.target as Node)) setOpen(false)
+      if (e instanceof KeyboardEvent) { if (e.key === 'Escape') { close(); more.current?.focus() } }
+      else if (!box.current?.contains(e.target as Node)) close()
     }
     document.addEventListener('keydown', away)
     document.addEventListener('pointerdown', away)
@@ -124,11 +131,11 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
   const dot = (i: number, row: Row) => (
     <span className={`jdot ${idle ? 'off' : row.tone}${row.next ? ' next' : ''}${row.seen ? ' seen' : ''}`} aria-hidden="true"><Icon name={row.tone === 'done' && !idle ? 'check_circle' : ICONS[STOPS[i].key]} /></span>
   )
-  /** Đi tới một bước: trong trình soạn thì mở ngay tại chỗ, còn lại mở trang của bước đó */
+  /** Đi tới một bước: trong trình soạn thì mở ngay tại chỗ, còn lại mở trang của bước đó; chưa có trang để mở thì chỉ ra trong bảng việc */
   const toStop = (i: number, inside: React.ReactNode, props: { className?: string; 'aria-label'?: string; title?: string }) => {
     const href = !standing && i === at && trip ? trip.url : stops[i].href
     if (onGo && i < EDITOR_STOPS) return <button type="button" {...props} onClick={() => goStop(i)}>{inside}</button>
-    return href ? <Link prefetch={false} {...props} href={href} onClick={close}>{inside}</Link> : <span {...props}>{inside}</span>
+    return href ? <Link prefetch={false} {...props} href={href} onClick={close}>{inside}</Link> : <button type="button" {...props} onClick={() => point(i)}>{inside}</button>
   }
 
   return (
@@ -144,7 +151,7 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
               </p>
             </div>
             <div className="jboard-act">
-              {journey.fix && !onGo && journey.fix.href !== path && <Link prefetch={false} className="small" href={journey.fix.href} onClick={close}>{journey.fix.text}</Link>}
+              {journey.fix && !guest && !onGo && journey.fix.href !== path && <Link prefetch={false} className="small" href={journey.fix.href} onClick={close}>{journey.fix.text}</Link>}
               {second}
               {trip && trip.seen.length > 1 && journey.mode !== 'new' && !onGo && <button type="button" className="link-btn small" onClick={() => updateTrips((t) => record(restart(t, key)))}>Đi lại từ đầu</button>}
               <button type="button" className="icon-btn" aria-label="Đóng bảng việc" onClick={() => { close(); more.current?.focus() }}><Icon name="close" /></button>
@@ -157,14 +164,15 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
                 <ol start={gi * 3 + 1}>
                   {rows.slice(gi * 3, gi * 3 + 3).map((row, k) => {
                     const i = gi * 3 + k
-                    const subs = subsOf(i, market, (opened && decodeURIComponent(opened)) ?? slug, foreign ? undefined : slug).filter((x) => x.sub.title !== STOPS[i].title)
+                    const subs = subsOf(i, market, (opened && decodeURIComponent(opened)) ?? slug, foreign ? undefined : slug, guest).filter((x) => x.sub.title !== STOPS[i].title)
                     const soft = row.tasks.every((t) => t.soft)
                     return (
-                      <li key={STOPS[i].key} className={`jstep ${idle ? 'off' : row.tone}${row.next ? ' next' : ''}`} aria-current={i === here ? 'step' : undefined}>
+                      <li key={STOPS[i].key} id={`${id}-${i}`} className={`jstep ${idle ? 'off' : row.tone}${row.next ? ' next' : ''}${i === spot ? ' spot' : ''}`} aria-current={i === here ? 'step' : undefined}>
                         <div className="jstep-head">
                           {toStop(i, <>{dot(i, row)}<strong>{i + 1}. {STOPS[i].title}</strong></>, { className: 'jstep-go' })}
                           {!idle && <span className="jstates">{stops[i].changed && <span className="jstate unsaved">Chưa lưu</span>}<span className="jstate">{row.text}</span></span>}
                         </div>
+                        {i === spot && stops[i].lock && <p className="jlock small" role="status"><Icon name="lock" /> {stops[i].lock}</p>}
                         {row.tasks.length > 0 && (
                           <ul className="jtasks">
                             {row.tasks.map((t) => {
@@ -227,7 +235,7 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
             </div>
           </>
         )}
-        <button ref={more} type="button" className="jmore" aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => setOpen((x) => !x)}>
+        <button ref={more} type="button" className="jmore" aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => (open ? close() : setOpen(true))}>
           {idle ? <span className="jcap">9 bước</span>
             : left || extra ? <><span className="jcap"><i className="off" /> {left ? 'Chưa làm' : 'Tuỳ chọn'}</span><strong>{left || extra} việc</strong></>
             : <><span className="jcap"><i className="done" /> Đã xong</span><strong>{done}/{STOPS.length} bước</strong></>}

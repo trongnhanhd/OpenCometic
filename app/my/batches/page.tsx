@@ -17,7 +17,9 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
   const sp = await searchParams
   const { supabase, user } = await getViewer()
   if (!user) redirect('/login?next=/my/batches')
-  const [{ data }, { library: choices, shared }] = await Promise.all([
+  // recipe: mã công thức (nút “Thêm vào nhật ký mẻ”) hoặc đường dẫn công thức (bước 8 trên bản đồ)
+  const byId = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(sp.recipe ?? '')
+  const [{ data }, { library: choices, shared }, want] = await Promise.all([
     supabase
       .from('recipe_makes')
       .select('id, recipe_id, batch_g, ph_measured, note, made_on, recipe:recipes(slug, title_vi, contains_water)')
@@ -25,11 +27,14 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
       .order('made_on', { ascending: false })
       .limit(100),
     loadMakeChoices(supabase, user.id),
+    sp.recipe ? supabase.from('recipes').select('id, slug, title_vi').eq(byId ? 'id' : 'slug', sp.recipe).maybeSingle().then((x) => x.data as { id: string; slug: string; title_vi: string } | null) : null,
   ])
-  const makes = (data ?? []) as unknown as Make[]
-  // Mở từ trang công thức (“Thêm vào nhật ký mẻ”): điền sẵn công thức
-  const presetShared = shared.find((c) => c.id === sp.recipe)?.id ?? ''
-  const presetLib = presetShared ? '' : choices.find((c) => c.id === sp.recipe)?.label ?? ''
+  // Mẻ của công thức đang theo xếp trước
+  const all = (data ?? []) as unknown as Make[]
+  const makes = want ? [...all.filter((m) => m.recipe_id === want.id), ...all.filter((m) => m.recipe_id !== want.id)] : all
+  // Điền sẵn công thức vào ô thêm mẻ
+  const presetShared = shared.find((c) => c.id === want?.id)?.id ?? ''
+  const presetLib = presetShared ? '' : choices.find((c) => c.id === want?.id)?.label ?? ''
   const ids = makes.map((m) => m.id)
   const [{ data: checkData }, { data: planRows }] = ids.length
     ? await Promise.all([
@@ -66,6 +71,16 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
         <p className="lead">Ghi lại mẻ sau 1, 4 và 12 tuần: có tách lớp, đổi mùi, đổi màu, mốc không và pH bao nhiêu.</p>
       </header>
       <Flash />
+      {want && makes[0]?.recipe_id !== want.id && (
+        <div className="status-card mb-m">
+          <Icon name="monitoring" />
+          <div>
+            <strong>“{want.title_vi}” chưa có mẻ để theo dõi</strong>
+            <p className="small m-0">Làm một mẻ thì trang tự hẹn ngày kiểm tra. Đã làm rồi thì ghi mẻ vào ô bên dưới, công thức đã điền sẵn.</p>
+            <div className="row mt-s"><Link className="btn small pill" href={`/recipes/${want.slug}/make`}>Làm từng bước</Link></div>
+          </div>
+        </div>
+      )}
       <section className="card panel mb-m" id="them-me" aria-labelledby="them-me-h">
         <h2 id="them-me-h" className="aside-title"><Icon name="add_circle" /> Thêm mẻ</h2>
         <form action={addMake} className="add-make">

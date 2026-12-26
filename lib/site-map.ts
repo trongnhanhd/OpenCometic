@@ -3,7 +3,7 @@
  * Thêm trang mới thì thêm vào một trong hai: scripts/check-site-map.mts báo lỗi khi có trang chưa xếp hoặc xếp hai nơi.
  */
 import type { MarketKey, MarketOpen } from './features.ts'
-import { STOPS, type StopKey } from './journey.ts'
+import { pricesOf, STOPS, type StopKey } from './journey.ts'
 
 export type Sub = {
   title: string
@@ -19,6 +19,10 @@ export type Sub = {
   quiet?: boolean
   /** khu mua bán: chỉ liệt kê khi đã có dữ liệu */
   needs?: MarketKey
+  /** trang chung mở đúng phần của công thức đang theo */
+  forRecipe?: (slug: string) => string
+  /** khách chưa đăng nhập không thấy phần này trên trang công thức */
+  member?: boolean
 }
 
 const PART = '^/recipes/(?!(?:new|dong-gop)$)[^/]+'
@@ -48,7 +52,7 @@ export const SITE_MAP: Record<StopKey, Sub[]> = {
     { title: 'Đi chợ nguyên liệu', href: (r) => `${r}/mua`, at: page('mua'), ids: ['bo-kit'] },
     { title: 'Giỏ đi chợ', href: '/shopping', at: /^\/shopping$/ },
     { title: 'Tủ nguyên liệu', href: '/my/pantry', at: /^\/my\/pantry$/ },
-    { title: 'Bảng giá', href: '/my/prices', at: /^\/my\/prices$/ },
+    { title: 'Bảng giá', href: '/my/prices', forRecipe: pricesOf, at: /^\/my\/prices$/ },
     { title: 'Nơi mua', href: '/suppliers', needs: 'suppliers', at: /^\/suppliers(\/|$)/ },
     { title: 'Mua bộ kit', href: (r) => `${r}/bo-kit`, at: page('bo-kit'), quiet: true },
     { title: 'Đặt làm sẵn', href: (r) => `${r}/dat-lam`, at: page('dat-lam'), quiet: true },
@@ -57,7 +61,7 @@ export const SITE_MAP: Record<StopKey, Sub[]> = {
   ],
   check: [
     { title: 'Cảnh báo an toàn', href: (r) => `${r}#an-toan`, ids: ['an-toan'] },
-    { title: 'Da và pháp lý', href: (r) => `${r}#tuan-thu`, ids: ['hop-da-phap-ly', 'muc-hop-da-phap-ly', 'tuan-thu', 'canh-bao-da-phap-ly'] },
+    { title: 'Da và pháp lý', href: (r) => `${r}#tuan-thu`, member: true, ids: ['hop-da-phap-ly', 'muc-hop-da-phap-ly', 'tuan-thu', 'canh-bao-da-phap-ly'] },
     { title: 'Pháp lý 6 khu vực', href: (r) => `${r}/legal`, at: page('legal') },
     { title: 'Tối ưu', href: (r) => `${r}/optimize`, at: page('optimize') },
   ],
@@ -118,12 +122,12 @@ export function placeOf(path: string, part = ''): Place | null {
   return placesOf(path)[0] ?? null
 }
 
-/** Các bước nhỏ của một chặng, kèm đường dẫn. open: công thức của trang đang mở; own: công thức của người xem mà bản đồ đang bám theo; market: khu mua bán đã có dữ liệu */
-export function subsOf(stop: number, market: MarketOpen, open?: string, own?: string): { sub: Sub; href: string }[] {
+/** Các bước nhỏ của một chặng, kèm đường dẫn. open: công thức của trang đang mở; own: công thức của người xem mà bản đồ đang bám theo; market: khu mua bán đã có dữ liệu; guest: khách chưa đăng nhập */
+export function subsOf(stop: number, market: MarketOpen, open?: string, own?: string, guest = false): { sub: Sub; href: string }[] {
   return SITE_MAP[STOPS[stop].key].flatMap((sub) => {
-    if (sub.quiet || (sub.needs && !market[sub.needs])) return []
-    if (typeof sub.href === 'string') return [{ sub, href: sub.href }]
+    if (sub.quiet || (sub.needs && !market[sub.needs]) || (sub.member && guest)) return []
     const slug = sub.own ? (open && open !== own ? undefined : own) : open ?? own
+    if (typeof sub.href === 'string') return [{ sub, href: slug && sub.forRecipe ? sub.forRecipe(slug) : sub.href }]
     return slug ? [{ sub, href: sub.href(`/recipes/${encodeURIComponent(slug)}`) }] : []
   })
 }

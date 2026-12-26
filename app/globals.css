@@ -989,6 +989,7 @@ input.search-pill { min-height: 2.75rem; }
 .recipe-more-body > .share { grid-column: 1 / -1; display: flex; }
 .recipe-tabs .hub-tabs { position: sticky; top: 68px; z-index: 5; background: var(--bg); }
 @media (max-width: 900px) { .recipe-tabs .hub-tabs { top: 60px; } }
+.recipe-preview :is(#loai-da, #muc-thanh-phan, #muc-cach-lam) { scroll-margin-top: 90px; }
 .recipe-panel, .recipe-panel [id], .recipe-panel #gui-duyet, .recipe-panel #an-toan, #cong-cu { scroll-margin-top: 130px; }
 @media screen { .recipe-panel.off { display: none; } }
 /* Cảnh báo luôn hiện đủ; máy tính xếp hai cột cho gọn */
@@ -1690,6 +1691,11 @@ form.editor .chips.even button.chip { text-align: center; border-radius: var(--r
 .plain-fieldset { border: 0; padding: 0; margin: 0; }
 .plain-fieldset legend { font-size: var(--t-sm); font-weight: 500; margin-bottom: 0.45rem; padding: 0; }
 .form-row.three { grid-template-columns: 2fr 1fr 1fr; }
+.need-prices { display: grid; gap: 0.6rem; margin-top: 0.8rem; }
+.need-prices fieldset { display: grid; grid-template-columns: minmax(0, 2fr) 1fr 1fr; gap: 0.4rem 1rem; align-items: end; margin: 0; padding: 0 0 0.6rem; border: 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.need-name { display: grid; align-self: center; min-width: 0; }
+.need-prices .field { margin: 0; }
+@media (max-width: 640px) { .need-prices fieldset { grid-template-columns: 1fr 1fr; } .need-name { grid-column: 1 / -1; } }
 .form-row.even { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
 .appeal-box { margin: 0.6rem 0 0; }
 .appeal-history { margin-top: 2.25rem; }
@@ -3023,6 +3029,10 @@ details[open] > summary > .pif-add::after { content: ' ▴'; }
 .jgroups ol { display: grid; gap: 0.5rem; }
 .jstep { padding: 0.55rem 0.65rem; border: 1px solid var(--line); border-radius: var(--radius); }
 .jstep.now { border-color: var(--stop); background: color-mix(in srgb, var(--stop) 5%, var(--card)); }
+.jstep.spot { border-color: var(--todo-line); background: var(--todo); color: var(--todo-ink); }
+.jstep.spot :is(.jstep-go, .muted) { color: inherit; }
+.jlock { display: flex; gap: 0.35rem; margin: 0.4rem 0 0; }
+.jlock .icon { flex: none; margin-top: 0.15em; }
 .jstep-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .jstep-go { display: flex; align-items: center; gap: 0.5rem; min-width: 0; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; text-decoration: none; }
 :is(a, button).jstep-go { cursor: pointer; }
@@ -3041,7 +3051,7 @@ details[open] > summary > .pif-add::after { content: ' ▴'; }
 .jtasks li.next > span { font-weight: 700; }
 .jtasks li.next > span::before { content: none; }
 .jtasks li.next .icon { position: absolute; left: -1.3rem; top: 0.1em; font-size: var(--t-md); color: var(--warn); }
-.jtasks :is(a, button) { flex: none; padding: 0; }
+.jtasks :is(a, button) { flex: none; }
 .jsubs { display: flex; flex-wrap: wrap; gap: 0.1rem 0.8rem; margin-top: 0.4rem !important; padding-left: 2.4rem !important; font-size: var(--t-sm); }
 .jsubs a { color: var(--muted); text-decoration: none; }
 .jsubs a:hover { text-decoration: underline; }
@@ -3087,7 +3097,7 @@ html:has(.jbar) { scroll-padding-bottom: 6rem; }
   .jboard > header > div:first-child { padding-right: 2.2rem; }
   .jboard-act .icon-btn { position: absolute; top: 0.55rem; right: 0.55rem; }
   .jgroups { grid-template-columns: minmax(0, 1fr); }
-  .jtasks :is(a, button), .jsubs a { padding: 0.2rem 0; }
+  .jtasks :is(a, button) { padding: 0.2rem 0.65rem; } .jsubs a { padding: 0.2rem 0; }
   body:has(.jbar) footer.site { padding-bottom: 6.5rem; }
   body:has(.jbar) .sticky-save { bottom: 9.5rem; }
 }

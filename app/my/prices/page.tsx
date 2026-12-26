@@ -1,11 +1,14 @@
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import { redirect } from 'next/navigation'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { getViewer } from '@/lib/supabase/server'
+import { missingPrices } from '@/lib/journey-load'
 import { loadApproved } from '@/lib/approved-ingredients'
 import Flash from '@/components/Flash'
 import { PRICE_STAT_SELECT, cheapestByIngredient, per100g, type PriceStat } from '@/lib/suppliers'
 import PriceBulkBox from '@/components/PriceBulkBox'
+import NeedPrices from '@/components/NeedPrices'
 import PriceNameInput from '@/components/PriceNameInput'
 import { ingLabel, type Matchable } from '@/lib/ingredient-names'
 import { deletePrice, savePrices } from './actions'
@@ -15,17 +18,28 @@ export const metadata = { title: 'Bảng giá nguyên liệu', robots: { index: 
 
 type Row = { ingredient_id: string; price_vnd: number; pack_g: number; supplier: string | null; updated_at: string; ingredient: { name_vi: string } | null }
 
+/** Các nguyên liệu của một công thức chưa có giá; null khi không đọc được công thức (không có, riêng tư, hoặc công thức Pro chưa mở) */
+async function loadNeed(supabase: SupabaseClient, slug: string) {
+  const { data } = await supabase.from('recipes').select('slug, title_vi, recipe_items(position, ingredient:ingredients(id, name_vi, inci_name))').eq('slug', slug).maybeSingle()
+  const r = data as unknown as { slug: string; title_vi: string; recipe_items: { position: number; ingredient: { id: string; name_vi: string; inci_name: string | null } | null }[] } | null
+  if (!r?.recipe_items.length) return null
+  const ings = new Map(r.recipe_items.flatMap((x) => (x.ingredient ? [[x.ingredient.id, x.ingredient] as const] : [])))
+  const missing = await missingPrices(supabase, [...ings.keys()])
+  return { slug: r.slug, title: r.title_vi, items: missing.map((id) => ings.get(id)!) }
+}
+
 const vnd = (n: number) => `${Math.round(n).toLocaleString('vi-VN')} đ`
 
-export default async function PricesPage({ searchParams }: { searchParams: Promise<{ ing?: string }> }) {
+export default async function PricesPage({ searchParams }: { searchParams: Promise<{ ing?: string; recipe?: string }> }) {
   const sp = await searchParams
   const { supabase, user } = await getViewer()
   if (!user) redirect('/login?next=/my/prices')
-  const [{ data }, { data: ingData }, { data: ownData }] = await Promise.all([
+  const [{ data }, { data: ingData }, { data: ownData }, need] = await Promise.all([
     supabase.from('my_ingredient_prices').select('ingredient_id, price_vnd, pack_g, supplier, updated_at, ingredient:ingredients(name_vi)').order('updated_at', { ascending: false }),
     loadApproved(),
     // Nguyên liệu tự nhập của chính người dùng (từ tủ, công thức hoặc bảng giá) cũng khớp được theo tên
     supabase.from('ingredients').select('id, name_vi').eq('status', 'draft').eq('created_by', user.id),
+    sp.recipe ? loadNeed(supabase, sp.recipe) : null,
   ])
   const rows = (data ?? []) as unknown as Row[]
   const ings = ingData
@@ -53,6 +67,20 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
       <p className="lead">Ghi giá và khối lượng gói bạn mua để trang công thức ước tính chi phí mỗi mẻ; chỉ bạn thấy bảng giá này.</p>
       </header>
       <Flash />
+
+      {need && need.items.length > 0 && (
+        <section className="card panel mb-m" id="gia-cong-thuc" aria-labelledby="gia-cong-thuc-h">
+          <h2 id="gia-cong-thuc-h" className="aside-title"><Icon name="payments" /> Còn {need.items.length} nguyên liệu của “{need.title}” chưa có giá</h2>
+          <p className="small muted m-0">Điền món nào bạn biết giá, món chưa biết cứ để trống.</p>
+          <NeedPrices key={need.items.length} slug={need.slug} items={need.items} />
+        </section>
+      )}
+      {need && need.items.length === 0 && (
+        <div className="status-card mb-m" id="gia-cong-thuc">
+          <Icon name="check_circle" />
+          <p className="m-0">“{need.title}” đã có giá cho mọi nguyên liệu. <Link href={`/recipes/${need.slug}#muc-thanh-phan`}>Xem chi phí mẻ</Link> hoặc <Link href={`/recipes/${need.slug}/mua`}>đi chợ</Link>.</p>
+        </div>
+      )}
 
       <div className="layout-side">
       <div>

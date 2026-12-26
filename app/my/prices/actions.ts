@@ -11,16 +11,29 @@ import { MAX_PRICE_ROWS, parseGrams, parseVnd } from '@/lib/price-import'
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
 const ID = /^ing_[a-z0-9_]{1,100}$/
 
-async function done(kind: 'ok' | 'err', msg: string, hash = ''): Promise<never> {
+/** recipe: đang điền giá cho công thức nào thì lưu xong quay lại đúng công thức đó */
+async function done(kind: 'ok' | 'err', msg: string, hash = '', recipe = ''): Promise<never> {
   await setFlash(kind, msg)
   revalidatePath('/my/prices')
-  redirect(`/my/prices${hash}`)
+  redirect(`/my/prices${recipe && `?recipe=${encodeURIComponent(recipe)}`}${hash}`)
 }
 
 type In = { id: string | null; name: string; price_vnd: number; pack_g: number; supplier: string | null }
 
-/** Đọc dữ liệu gửi lên: khung nhập hàng loạt (rows, JSON) hoặc khung thêm một giá (tên, giá, gói, nơi mua). */
+/** Đọc dữ liệu gửi lên: khung giá của một công thức (ing, price-mã, pack-mã), khung nhập hàng loạt (rows, JSON) hoặc khung thêm một giá (tên, giá, gói, nơi mua). */
 function readRows(form: FormData): In[] | string {
+  const ids = form.getAll('ing').map(String).filter((x) => ID.test(x)).slice(0, MAX_PRICE_ROWS)
+  if (ids.length) {
+    const out: In[] = []
+    for (const id of ids) {
+      const [p, g] = [str(form, `price-${id}`), str(form, `pack-${id}`)]
+      if (!p && !g) continue
+      const [price, pack] = [parseVnd(p), parseGrams(g)]
+      if (price == null || pack == null) return `${str(form, `name-${id}`).slice(0, 120) || 'Có một dòng'}: điền cả giá gói (ví dụ 120000 hoặc 120k) và khối lượng gói (ví dụ 500 hoặc 1kg).`
+      out.push({ id, name: '', price_vnd: price, pack_g: pack, supplier: null })
+    }
+    return out.length ? out : 'Điền giá cho ít nhất một nguyên liệu.'
+  }
   const json = str(form, 'rows')
   if (json) {
     let arr: unknown
@@ -53,9 +66,10 @@ export async function savePrices(form: FormData) {
   const supabase = await createClient()
   const { data } = await supabase.auth.getUser()
   if (!data.user) redirect('/login?next=/my/prices')
-  const hash = str(form, 'rows') ? '#nhap-hang-loat' : '#them-gia'
+  const recipe = str(form, 'cong-thuc').slice(0, 200)
+  const hash = recipe ? '' : str(form, 'rows') ? '#nhap-hang-loat' : '#them-gia'
   const rows = readRows(form)
-  if (typeof rows === 'string') await done('err', rows, hash)
+  if (typeof rows === 'string') await done('err', rows, hash, recipe)
   const list = rows as In[]
 
   // Khớp tên ở máy chủ cho dòng chưa có mã (khung thêm một giá, hoặc gửi khi chưa chạy JavaScript)
@@ -73,7 +87,7 @@ export async function savePrices(form: FormData) {
   const unknown = [...new Set(list.filter((r) => !r.id).map((r) => r.name))]
   if (unknown.length) {
     const { data: resolved, error } = await supabase.rpc('resolve_ingredient_names', { p_names: unknown.slice(0, 60) })
-    if (error) await done('err', error.message, hash)
+    if (error) await done('err', error.message, hash, recipe)
     const byName = new Map(((resolved ?? []) as { name: string; ingredient_id: string }[]).map((x) => [x.name.toLowerCase(), x.ingredient_id]))
     for (const r of list) if (!r.id) r.id = byName.get(r.name.replace(/\s+/g, ' ').trim().toLowerCase()) ?? null
   }
@@ -81,7 +95,7 @@ export async function savePrices(form: FormData) {
   const byId = new Map<string, In>()
   for (const r of list) if (r.id) byId.set(r.id, r)
   const ids = [...byId.keys()]
-  if (!ids.length) await done('err', 'Không lưu được dòng nào (tối đa 60 tên chưa có trong thư viện mỗi lần).', hash)
+  if (!ids.length) await done('err', 'Không lưu được dòng nào (tối đa 60 tên chưa có trong thư viện mỗi lần).', hash, recipe)
 
   // Quyền ghi chỉ cho cập nhật giá, khối lượng, nơi mua: tách dòng đã có giá (cập nhật) và dòng mới (thêm)
   const { data: cur } = await supabase.from('my_ingredient_prices').select('ingredient_id').in('ingredient_id', ids)
@@ -101,14 +115,14 @@ export async function savePrices(form: FormData) {
       err = res.find((x) => x.error)?.error?.message ?? ''
     }
   }
-  const custom = list.filter((r) => r.id?.startsWith('ing_u_')).map((r) => r.name)
+  const custom = list.filter((r) => r.name && r.id?.startsWith('ing_u_')).map((r) => r.name)
   const skipped = list.length - list.filter((r) => r.id).length
   await done(err ? 'err' : 'ok', err ? `Không lưu được: ${err}` : [
     ids.length === 1 ? (fresh.length ? 'Đã lưu giá.' : 'Đã cập nhật giá.')
       : `Đã lưu ${ids.length} giá (${fresh.length} mới, ${ids.length - fresh.length} cập nhật).`,
     skipped ? `${skipped} dòng không lưu được.` : '',
     custom.length ? `Chưa có trong thư viện (lưu là nguyên liệu tự nhập): ${[...new Set(custom)].join(', ')}.` : '',
-  ].filter(Boolean).join(' '), err ? hash : '')
+  ].filter(Boolean).join(' '), err ? hash : '', recipe)
 }
 
 export async function deletePrice(form: FormData) {

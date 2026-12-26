@@ -453,7 +453,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
     <div className="layout-2">
       <div>
         {locked ? (
-          <div className="card paywall">
+          // Công thức Pro còn khoá thì không có thẻ Cách làm: bản đồ bấm bước 3 sẽ tới đây
+          <div className="card paywall" id="muc-cach-lam">
             <h2 className="mt-0">Công thức chi tiết dành cho thành viên Pro</h2>
             <p>
               Tỷ lệ từng thành phần theo pha và nhiệt độ, quy trình từng bước, danh sách dụng cụ, công cụ tính theo khối lượng mẻ,
@@ -858,6 +859,20 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           <Link className="btn secondary small pill" href={`/recipes/${r.slug}/legal`}>Tra cứu 6 khu vực</Link>
         </div>
       </section>
+      {published && (
+        <section id="gui-duyet" className="card tonal">
+          <h2 className="mt-0"><Icon name="verified" /> Đã duyệt và đăng</h2>
+          <p className="small">
+            {r.published_at ? <>Đăng ngày <strong>{new Date(r.published_at).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}</strong>, phiên bản {r.version}.</> : <>Phiên bản {r.version}.</>}{' '}
+            {isAuthor ? 'Công thức đã đăng thì không sửa thẳng được, để người đang làm theo không bị đổi giữa chừng. Muốn sửa thì tạo phiên bản mới.' : 'Mọi người xem và làm theo được.'}
+          </p>
+          <div className="row no-print">
+            {isAuthor && <a className="btn small pill" href="#cong-cu">Tạo phiên bản mới</a>}
+            <Link className="btn secondary small pill" href={`/recipes/${r.slug}/history`}>Lịch sử phiên bản</Link>
+            <Link className="btn secondary small pill" href="/transparency">Cách kiểm duyệt</Link>
+          </div>
+        </section>
+      )}
       {skinNotes > 0 && (
         <section id="canh-bao-da-phap-ly" className="tab-warnings">
           <h2>Cảnh báo về da và pháp lý</h2>
