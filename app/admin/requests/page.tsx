@@ -64,7 +64,7 @@ export default async function AdminRequests({ searchParams }: { searchParams: Pr
       {!paymentConfigured() && (
         <p className="card small">
           Chưa cấu hình tài khoản nhận tiền nên thành viên chưa thấy mã QR. Đặt biến <code>NEXT_PUBLIC_PAYMENT_BANK_ID</code>,{' '}
-          <code>NEXT_PUBLIC_PAYMENT_ACCOUNT_NO</code>, <code>NEXT_PUBLIC_PAYMENT_ACCOUNT_NAME</code> trên Vercel.
+          <code>NEXT_PUBLIC_PAYMENT_ACCOUNT_NO</code>, <code>NEXT_PUBLIC_PAYMENT_ACCOUNT_NAME</code> ở nơi chạy trang.
         </p>
       )}
       <p className="chips admin-filter">

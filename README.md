@@ -252,6 +252,8 @@ Lưu ý: dữ liệu mẫu chưa qua kiểm nghiệm vi sinh hay độ ổn đ�
 
 ## 4. Triển khai lên Vercel
 
+> Chạy trên Nhân Hòa: xem [docs/NHAN-HOA.md](docs/NHAN-HOA.md).
+
 1. Đẩy thư mục này lên một repo GitHub.
 2. Trên <https://vercel.com>: **Add New → Project**, chọn repo. Vercel tự nhận Next.js.
 3. Thêm biến môi trường: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, và `NEXT_PUBLIC_SITE_URL` (bản chính thức: `https://opencometic.com`).

@@ -18,7 +18,7 @@ async function readTop(): Promise<TopIngredients> {
 }
 
 /**
- * Lưu trong bộ đệm dùng chung của Next.js, không phải bộ nhớ của tiến trình như node-cache: Vercel chạy nhiều máy cùng lúc,
+ * Lưu trong bộ đệm dùng chung của Next.js, không phải bộ nhớ của tiến trình như node-cache: nơi chạy trang mở nhiều máy cùng lúc,
  * xoá đệm trong bộ nhớ chỉ xoá được ở một máy. Đọc lỗi thì ném ra nên không bao giờ lưu kết quả lỗi.
  * Nhãn 'ingredients': sửa tên nguyên liệu cũng làm mới bảng này.
  */
