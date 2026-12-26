@@ -31,6 +31,8 @@ export default function RecipeTabs({ tabs, label = 'Nội dung công thức', fr
       const el = id ? document.getElementById(id) : null
       if (!el) return
       for (let d = el.closest('details'); d; d = d.parentElement?.closest('details') ?? null) d.open = true
+      // Neo là nút mở bảng (Công cụ khác): mở luôn bảng đó
+      if (el.matches('button[aria-expanded="false"]')) el.click()
       const panel = el.closest<HTMLElement>('[data-tab]')
       if (panel?.dataset.tab) setActive(panel.dataset.tab)
       setGoal({ id })

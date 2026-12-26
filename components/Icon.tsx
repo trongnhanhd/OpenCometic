@@ -12,7 +12,7 @@ export const ICON_NAMES = [
   'air', 'brush', 'hexagon', 'nutrition', 'palette', 'dynamic_feed', 'assignment', 'help', 'add', 'menu_book', 'visibility', 'soap', 'newspaper',
   'local_florist', 'self_care', 'arrow_back', 'arrow_forward', 'replay', 'remove',
   'thermostat', 'cake', 'directions_run', 'bar_chart', 'lightbulb', 'error',
-  'calendar_month', 'wb_sunny', 'bedtime', 'timeline', 'stop_circle', 'star', 'sell', 'flag', 'photo_camera', 'schedule', 'print', 'image',
+  'calendar_month', 'wb_sunny', 'bedtime', 'timeline', 'stop_circle', 'star', 'sell', 'flag', 'photo_camera', 'schedule', 'print', 'image', 'more_horiz',
 ] as const
 export type IconName = (typeof ICON_NAMES)[number]
 

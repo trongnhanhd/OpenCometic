@@ -3,6 +3,7 @@
 import { viNumber } from '@/lib/labels'
 import Link from 'next/link'
 import { useState, type ReactNode } from 'react'
+import IconTool from '@/components/recipes/IconTool'
 
 type Item = {
   id: number
@@ -26,13 +27,14 @@ function temp(p: Phase) {
 /**
  * startBatch: cỡ mẻ mở sẵn, ví dụ cỡ khách chọn trước khi đăng nhập.
  * prices: giá mỗi gam (đồng) theo bảng giá riêng của người xem; null khi chưa đăng nhập.
- * tools: các nút khác của trang (lưu, thêm, cảnh báo), nằm cuối hàng nút.
+ * tools: các nút khác của trang. main, buy: nút có chữ, trước và sau nút Đi chợ; save, more: hai đầu của hàng biểu tượng.
  * editor: nút mở công thức trong trình soạn, tuỳ quyền của người xem.
  * community: giá mỗi gam rẻ nhất do cộng đồng báo (trung vị theo cửa hàng), dùng khi người xem chưa ghi giá riêng.
  */
-export default function BatchCalculator({ slug, phases, defaultBatch, startBatch = defaultBatch, prices = null, community = {}, editor, tools }: { slug: string; phases: Phase[]; defaultBatch: number; startBatch?: number; prices?: Record<string, number> | null; community?: Record<string, number>; editor?: ReactNode; tools?: ReactNode }) {
+export default function BatchCalculator({ slug, phases, defaultBatch, startBatch = defaultBatch, prices = null, community = {}, editor, tools }: { slug: string; phases: Phase[]; defaultBatch: number; startBatch?: number; prices?: Record<string, number> | null; community?: Record<string, number>; editor?: ReactNode; tools: { main: ReactNode; buy: ReactNode; save: ReactNode; more: ReactNode } }) {
   const [batch, setBatch] = useState<number>(startBatch)
   const valid = Number.isFinite(batch) && batch > 0 && batch <= 100000
+  const size = valid ? batch : defaultBatch
   const g = (pct: number) => (valid ? (Math.round(pct * batch) / 100).toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '–')
   const total = phases.flatMap((p) => p.items).reduce((s, i) => s + i.percentage, 0)
   // Lượng dưới 1 g (thường là chất bảo quản, tinh dầu): cân bếp sai số 1 g không đủ chính xác
@@ -135,11 +137,16 @@ export default function BatchCalculator({ slug, phases, defaultBatch, startBatch
       <p className="muted small">Luôn cân theo khối lượng (gam), không đong theo thể tích.</p>
       <div className="row no-print formula-actions">
         {editor}
-        <a className={editor ? 'btn secondary pill' : 'btn pill'} href={`/recipes/${slug}/mua?g=${valid ? batch : defaultBatch}`}>Đi chợ nguyên liệu</a>
-        <a className="btn secondary pill" href={`/recipes/${slug}/print?batch=${valid ? batch : defaultBatch}`}>Phiếu pha chế (in)</a>
-        <a className="btn secondary pill" href={`/recipes/${slug}/label?batch=${valid ? batch : defaultBatch}`}>In nhãn chai</a>
-        <a className="btn secondary pill" href={`/api/recipes/${slug}/csv?batch=${valid ? batch : defaultBatch}`}>Tải CSV (Excel)</a>
-        {tools}
+        {tools.main}
+        <a className={editor ? 'btn secondary pill' : 'btn pill'} href={`/recipes/${slug}/mua?g=${size}`}>Đi chợ nguyên liệu</a>
+        {tools.buy}
+        <div className="icon-tools">
+          {tools.save}
+          <IconTool icon="print" text="Phiếu pha chế (in)" href={`/recipes/${slug}/print?batch=${size}`} />
+          <IconTool icon="sell" text="In nhãn chai" href={`/recipes/${slug}/label?batch=${size}`} />
+          <IconTool icon="download" text="Tải CSV (Excel)" href={`/api/recipes/${slug}/csv?batch=${size}`} />
+          {tools.more}
+        </div>
       </div>
     </section>
   )
