@@ -28,6 +28,7 @@ const STATIC_PAGES: { path: string; priority: number; freq: MetadataRoute.Sitema
   { path: '/skin-research', priority: 0.5, freq: 'monthly' },
   { path: '/dau-nen', priority: 0.6, freq: 'monthly' },
   { path: '/lam-dac', priority: 0.6, freq: 'monthly' },
+  { path: '/chat-tay-rua', priority: 0.6, freq: 'monthly' },
   { path: '/lab', priority: 0.6, freq: 'monthly' },
   { path: '/skin-match', priority: 0.6, freq: 'monthly' },
   { path: '/equipment', priority: 0.6, freq: 'monthly' },
