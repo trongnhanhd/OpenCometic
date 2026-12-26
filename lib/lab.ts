@@ -7,6 +7,7 @@
 import type { HlbInfo } from './hlb'
 import { isWaterBase } from './ingredients.ts'
 import { AVOID, CONCERN, label } from './labels.ts'
+import { outOfRange, suggestLine } from './preservatives.ts'
 import { ACTIVES, CONCERN_ACTIVES, CONFLICTS, CONFLICT_FIX, conflictWhy, judgeActive, type Active, type ProfileInput } from './skin-research.ts'
 
 export const SKIN_TYPES = ['dry', 'oily', 'combination', 'normal', 'sensitive'] as const
@@ -281,9 +282,22 @@ export function buildWarnings(opts: {
       severity: 'critical',
       title: 'Có nước nhưng chưa có chất bảo quản',
       why: 'Sản phẩm chứa nước là môi trường cho vi khuẩn, nấm mốc phát triển chỉ sau vài ngày, kể cả khi bảo quản lạnh.',
-      fix: 'Thêm phenoxyethanol 0,9% kèm ethylhexylglycerin 0,1%, hoặc hệ bảo quản phổ rộng khác.',
-      add: { id: 'ing_phenoxyethanol', pct: 0.9 },
+      fix: suggestLine(ph),
+      // nút thêm nhanh chỉ hiện khi phenoxyethanol còn tác dụng ở pH này
+      add: outOfRange('ing_phenoxyethanol', ph) ? undefined : { id: 'ing_phenoxyethanol', pct: 0.9 },
     })
+
+  // Chất bảo quản có mặt nhưng pH công thức đã vượt khoảng làm việc của nó
+  for (const x of preservatives) {
+    const max = outOfRange(x.ing.id, ph)
+    if (max == null) continue
+    w.push({
+      severity: 'serious',
+      title: `${x.ing.name_vi} không còn tác dụng ở pH ${vn(ph!)}`,
+      why: `Chất này chỉ bảo vệ được tới khoảng pH ${vn(max)}. Trên mức đó nó vẫn nằm trên nhãn nhưng gần như không hãm được vi sinh nữa.`,
+      fix: `Hạ pH xuống dưới ${vn(max)}, hoặc đổi sang hệ hợp pH này. ${suggestLine(ph)}`,
+    })
+  }
 
   // Giới hạn pháp lý EU và khoảng dùng thông thường
   for (const x of items) {
