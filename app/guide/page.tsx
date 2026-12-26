@@ -2,7 +2,7 @@ import Link from 'next/link'
 import DocLayout from '@/components/DocLayout'
 import ReadMore from '@/components/blog/ReadMore'
 import { postBySlug } from '@/lib/blog'
-import { SYSTEMS, BOOSTERS, GERM_VI, isBroad, weakAgainst } from '@/lib/preservatives'
+import { SYSTEMS, BOOSTERS, GERM_VI, isBroad, vnDose, weakAgainst } from '@/lib/preservatives'
 
 const TITLE = 'Bắt đầu từ đây: An toàn, Vệ sinh & Quy tắc Pha chế Chuẩn R&D'
 
@@ -78,7 +78,7 @@ export default function GuidePage() {
                 {sy.name}
                 {sy.trade && <div className="muted small">{sy.trade}</div>}
               </td>
-              <td className="num">{num(sy.min)}–{num(sy.max)}%</td>
+              <td className="num">{vnDose(sy.min)}–{vnDose(sy.max)}%</td>
               <td className="num" data-label="pH">{num(sy.phMin)}–{num(sy.phMax)}</td>
               <td className="small">{spectrum(sy)}{sy.natural && <div className="muted">Đạt chuẩn tự nhiên</div>}</td>
               <td className="small">
@@ -98,7 +98,7 @@ export default function GuidePage() {
       <h3>Chất tăng lực: không bảo quản được một mình</h3>
       <ul className="small">
         {BOOSTERS.map((b) => (
-          <li key={b.id}><strong>{b.name}</strong> ({b.inci}) {num(b.min)}–{num(b.max)}%: {b.how}</li>
+          <li key={b.id}><strong>{b.name}</strong> ({b.inci}) {vnDose(b.min)}–{vnDose(b.max)}%: {b.how}</li>
         ))}
       </ul>
       <p className="small">

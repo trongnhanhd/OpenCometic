@@ -107,7 +107,7 @@ for (const a of all) {
   }
 }
 ok(true, `${all.length} hoạt chất đều so được trên ${BASES.length} nền`)
-eq(empty, 3, 'ba chất cần sản phẩm riêng (vitamin C dạng axit, kaolin, tinh dầu tràm trà) không vào nền chung')
+eq(empty, 4, 'bốn chất cần sản phẩm riêng (vitamin C dạng axit, kaolin, tinh dầu tràm trà, lưu huỳnh) không vào nền chung')
 const top = (id: string) => compareActive(info(id)).best!.base.id
 console.log(`  nền vào da nhiều nhất: niacinamide → ${top('ing_niacinamide')}, BHA → ${top('ing_salicylic_acid')}, retinol → ${top('ing_retinol')}, ceramide → ${top('ing_ceramide_np')}`)
 

@@ -136,6 +136,16 @@ export default function SkinResearchPage() {
         <details id="nguon-tham-khao-chinh" className="doc-fold">
           <summary><h2>Nguồn tham khảo chính</h2></summary>
           <ul className="small">
+            <li>FDA Hoa Kỳ, chuyên luận không kê đơn cho sản phẩm trị mụn: lưu huỳnh 3–10%.</li>
+            <li>Ni Z và cộng sự, thử nghiệm pycnogenol đường uống 30 ngày cho nám ở 30 phụ nữ, Phytotherapy Research 2002; dữ liệu bôi ngoài da còn mỏng.</li>
+            <li>Berardesca E và cộng sự, kem chứa silymarin và methylsulfonylmethane cho da đỏ kiểu trứng cá đỏ, Journal of Cosmetic Dermatology 2008.</li>
+            <li>Tổng quan về hydroxytyrosol và polyphenol ô liu trong chăm sóc da: hoạt tính chống oxy hoá rất mạnh trong ống nghiệm, thử nghiệm trên người còn ít.</li>
+            <li>Các thử nghiệm nhỏ về decapeptide-12 cho nám, Journal of Drugs in Dermatology; cỡ mẫu vài chục người.</li>
+            <li>Pedretti A và cộng sự, kem axit boswellic cho da lão hoá do nắng, Planta Medica 2010.</li>
+            <li>Ramot Y và cộng sự, spermidine và nang tóc người, 2011; phần lớn dữ liệu polyamine là của đường uống hoặc nuôi cấy.</li>
+            <li>Blatt T và cộng sự, creatine trong da và chuyển hoá năng lượng tế bào, nghiên cứu do nhà sản xuất thực hiện.</li>
+            <li>Dữ liệu nhà cung cấp cho acetyl tetrapeptide-5, oligopeptide-68, nonapeptide-1, hexapeptide-11, saccharide isomerate và xylitylglucoside: thử nghiệm nhỏ, chưa có nghiên cứu độc lập.</li>
+            <li>Quy định (EC) 1223/2009 Phụ lục V: giới hạn chất bảo quản, trong đó benzyl alcohol 1%, imidazolidinyl urea 0,6%, DMDM hydantoin 0,6%, natri hydroxymethylglycinat 0,5%, methylisothiazolinone 0,0015% chỉ cho sản phẩm rửa trôi.</li>
             <li>Kolbe L và cộng sự cùng các thử nghiệm sau đó về 4-n-butylresorcinol; thử nghiệm nhãn mở 52 người bôi kem 0,3% hai lần mỗi ngày 8 tuần, điểm nám mMASI giảm khoảng 56% (Clinical, Cosmetic and Investigational Dermatology 2016).</li>
             <li>Tổng quan về ergothioneine trong da, Antioxidants 2023: cơ chế rõ nhưng còn thiếu bằng chứng trên người cho đường bôi.</li>
             <li>Tổng quan các thử nghiệm lâm sàng dùng melatonin bôi ngoài da, International Journal of Molecular Sciences 2024.</li>
