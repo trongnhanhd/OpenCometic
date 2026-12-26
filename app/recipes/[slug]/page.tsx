@@ -65,6 +65,7 @@ import Vial, { VialKey } from '@/components/recipes/Vial'
 import { recipePlants } from '@/lib/plants'
 import { vialLayers, vialShape } from '@/lib/vial'
 import RecipeJourney from '@/components/journey/RecipeJourney'
+import IconTool, { IconFace } from '@/components/recipes/IconTool'
 import MoreTools from '@/components/recipes/MoreTools'
 import ProtectedContent from '@/components/ProtectedContent'
 import { viewerMark } from '@/lib/protect'
@@ -374,25 +375,39 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
     }),
   ]
 
-  /** Các nút nằm trong khung bảng thành phần; công thức bị khoá thì nằm trong khung giới thiệu gói Pro */
-  const tools = (
+  /**
+   * Hàng nút dưới bảng thành phần (công thức bị khoá thì trong khung giới thiệu gói Pro): việc hay làm là nút có chữ, việc phụ chỉ còn biểu tượng, còn lại trong Công cụ khác.
+   */
+  const warnCount = hazards.length + tabWarnings['thanh-phan'].length + otherWarnings.reduce((s, x) => s + x.n, 0)
+  const mainTools = (
     <>
-      {listed && !locked && <button type="button" className="btn secondary pill" data-kit-open aria-haspopup="dialog"><Icon name="payments" /> Tính giá vốn &amp; Mua bộ kit</button>}
-      {(published || archived) && (user ? (
-        <form action={toggleFavorite}>
-          <input type="hidden" name="slug" value={r.slug} />
-          <input type="hidden" name="recipe_id" value={r.id} />
-          <input type="hidden" name="on" value={isFavorite ? '0' : '1'} />
-          <button className="btn secondary pill" type="submit">{isFavorite ? '♥ Đã lưu' : '♡ Lưu'}</button>
-        </form>
-      ) : (
-        <Link className="btn secondary pill" href={`/login?next=/recipes/${r.slug}`}>♡ Lưu</Link>
-      ))}
+      {locked && <Link className="btn secondary pill" href={`/recipes/${r.slug}/mua`}>Đi chợ cho một mẻ</Link>}
+      {recipeIngIds.length > 0 && <Link className="btn secondary pill" href={`/lab?recipe=${r.slug}`}>Sửa tỷ lệ ở Phòng pha chế</Link>}
+      <Link className="btn secondary pill" href={`/recipes/${r.slug}/optimize`}>Tối ưu và cải tiến</Link>
+    </>
+  )
+  const buyTools = (
+    <>
+      {listed && !locked && <button type="button" className="btn secondary pill" data-kit-open aria-haspopup="dialog">Tính giá vốn &amp; Mua bộ kit</button>}
+      {canMake && <Link className="btn secondary pill" href={`/recipes/${r.slug}/make`}>Làm từng bước</Link>}
+    </>
+  )
+  const saveTool = (published || archived) && (user ? (
+    <form action={toggleFavorite}>
+      <input type="hidden" name="slug" value={r.slug} />
+      <input type="hidden" name="recipe_id" value={r.id} />
+      <input type="hidden" name="on" value={isFavorite ? '0' : '1'} />
+      <button className="ico-tool" type="submit" aria-label={isFavorite ? 'Bỏ lưu công thức' : 'Lưu công thức'} aria-pressed={isFavorite}><IconFace icon="favorite" fill={isFavorite} text={isFavorite ? 'Đã lưu' : 'Lưu'} /></button>
+    </form>
+  ) : (
+    <IconTool icon="favorite" text="Lưu" href={`/login?next=/recipes/${r.slug}`} />
+  ))
+  const moreTools = (
+    <>
+      <IconTool icon="warning" text="Cảnh báo an toàn" href="#an-toan" count={warnCount} />
       <MoreTools>
-        <div>
-          <strong>Làm và mua</strong>
-          {locked && <Link href={`/recipes/${r.slug}/mua`}>Đi chợ cho một mẻ</Link>}
-          {canMake && <Link href={`/recipes/${r.slug}/make`}>Làm từng bước</Link>}
+        {(published || isFavorite) && <div>
+          <strong>Lưu và ghi lại</strong>
           {published && <Link href={user ? `/my/batches?recipe=${encodeURIComponent(r.id)}#them-me` : `/login?next=${encodeURIComponent(`/my/batches?recipe=${r.id}`)}`}>Thêm vào nhật ký mẻ</Link>}
           {isFavorite && <Link href="/my/collections#yeu-thich">Xem công thức đã lưu</Link>}
           {user && published && (
@@ -412,12 +427,10 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               </form>
             </details>
           )}
-        </div>
-        <div>
-          <strong>Cải tiến</strong>
-          {recipeIngIds.length > 0 && <Link href={`/lab?recipe=${r.slug}`}>Sửa thử trong Phòng pha chế</Link>}
+        </div>}
+        {(recipeIngIds.length > 0 || canCopy) && <div>
+          <strong>Dùng lại</strong>
           {recipeIngIds.length > 0 && <Link href={`/ingredients?tray=${encodeURIComponent(remixTray)}#khay`}>Đưa nguyên liệu vào khay</Link>}
-          <Link href={`/recipes/${r.slug}/optimize`}>Tối ưu và cải tiến</Link>
           {canCopy && (
             <form action={forkRecipeAction}>
               <input type="hidden" name="id" value={r.id} />
@@ -425,7 +438,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               <button type="submit" aria-describedby="ghi-chu-ban-sao">{isAuthor ? `Tạo phiên bản mới (bản ${r.version + 1})` : 'Tạo bản phái sinh'}</button>
             </form>
           )}
-        </div>
+        </div>}
         <div>
           <strong>Hồ sơ</strong>
           <Link href={`/recipes/${r.slug}/history`}>Lịch sử phiên bản</Link>
@@ -443,7 +456,6 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         )}
         {published && r.visibility !== 'exclusive' && <ShareButtons url={`${SITE_URL}/recipes/${r.slug}`} title={r.title_vi} />}
       </MoreTools>
-      <a className="btn secondary pill" href="#an-toan"><Icon name="warning" /> Cảnh báo an toàn</a>
     </>
   )
 
@@ -462,12 +474,12 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               <Link className="btn" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Mở khóa Công thức Pro ✦</Link>
               <Link className="btn secondary" href="/nang-cap">Xem các công thức Pro</Link>
             </div>
-            <div className="row no-print formula-actions bare">{tools}</div>
+            <div className="row no-print formula-actions bare">{mainTools}<div className="icon-tools">{saveTool}{moreTools}</div></div>
           </div>
         ) : (
           <>
             <h2 className="sr-only">Thành phần</h2>
-            <BatchCalculator slug={r.slug} phases={calcPhases} defaultBatch={r.default_batch_g} startBatch={grams(sp.me, r.default_batch_g)} prices={myPrices} community={communityPrices} editor={openEditor} tools={tools} />
+            <BatchCalculator slug={r.slug} phases={calcPhases} defaultBatch={r.default_batch_g} startBatch={grams(sp.me, r.default_batch_g)} prices={myPrices} community={communityPrices} editor={openEditor} tools={{ main: mainTools, buy: buyTools, save: saveTool, more: moreTools }} />
           </>
         )}
         {showChecks && (
