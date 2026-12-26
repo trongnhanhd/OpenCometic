@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Form from 'next/form'
+import AutoSubmitSearch from '@/components/AutoSubmitSearch'
 import Link from 'next/link'
 import NavPending from '@/components/NavPending'
 import TabStrip from '@/components/TabStrip'
@@ -135,7 +136,8 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
             {mine && <input type="hidden" name="mine" value="1" />}
             <label className="search-pill">
               <Icon name="search" />
-              <input key={q} type="search" name="q" defaultValue={q} placeholder="Tìm theo tên tiếng Việt, tiếng Anh hoặc INCI" aria-label="Tìm nguyên liệu" />
+              <AutoSubmitSearch name="q" value={q} maxLength={100} placeholder="Tìm theo tên tiếng Việt, tiếng Anh hoặc INCI" aria-label="Tìm nguyên liệu" />
+              <NavPending />
             </label>
             <div className="lib-toggles">
               <Link className={`chip${sold ? ' active' : ''}`} href={href({ sold: sold ? undefined : '1' })} scroll={false} aria-current={sold || undefined}>
