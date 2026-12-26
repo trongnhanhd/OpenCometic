@@ -61,7 +61,7 @@ export default async function AdminPremium() {
       {!paymentConfigured() && (
         <p className="notice small">
           Chưa cấu hình tài khoản nhận tiền nên trang Premium chưa hiện mã QR. Đặt NEXT_PUBLIC_PAYMENT_BANK_ID, NEXT_PUBLIC_PAYMENT_ACCOUNT_NO,
-          NEXT_PUBLIC_PAYMENT_ACCOUNT_NAME trên Cloudflare.
+          NEXT_PUBLIC_PAYMENT_ACCOUNT_NAME ở nơi chạy trang.
         </p>
       )}
 
@@ -73,7 +73,7 @@ export default async function AdminPremium() {
               <button className="btn small" type="submit">Bật email thông báo</button>
             </form>
           ) : (
-            <p className="m-0">Chưa gửi email thông báo đơn. Đặt RESEND_API_KEY trên Cloudflare, triển khai lại rồi quay lại trang này để bật.</p>
+            <p className="m-0">Chưa gửi email thông báo đơn. Đặt RESEND_API_KEY ở nơi chạy trang, triển khai lại rồi quay lại trang này để bật.</p>
           )}
         </div>
       )}
