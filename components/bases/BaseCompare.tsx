@@ -145,7 +145,9 @@ export function BaseActiveChart({ cmp, fit = [] }: { cmp: ActiveCompare; fit?: s
             <p className="small muted m-0">
               {hasIndex
                 ? `Ở nền nào ${bare(active.name)} cũng dưới 5/100: phân tử này gần như không qua lớp sừng.`
-                : `${bare(active.name)} là phân tử quá lớn, ở nền nào cũng nằm lại trên bề mặt da.`}{' '}
+                : active.perm
+                  ? `${bare(active.name)} là phân tử quá lớn, ở nền nào cũng nằm lại trên bề mặt da.`
+                  : `Chưa có số liệu phân tử cho ${bare(active.name)} nên chưa tính được độ thấm.`}{' '}
               Khác biệt giữa các nền vì thế nằm ở cảm giác, độ bền và loại da hợp, không ở độ thấm.
               Số liệu từng nền vẫn có trong bảng dưới.
             </p>

@@ -96,6 +96,17 @@ export default function SkinResearchPage() {
             <li>Lodén M, Role of topical emollients and moisturizers in the treatment of dry skin barrier disorders, American Journal of Clinical Dermatology 2003.</li>
             <li>Bassett IB và cộng sự, A comparative study of tea-tree oil versus benzoylperoxide in the treatment of acne, Medical Journal of Australia 1990.</li>
             <li>MFDS Hàn Quốc: danh mục hoạt chất mỹ phẩm chức năng (adenosine 0,04% cải thiện nếp nhăn, niacinamide 2–5% làm sáng).</li>
+            <li>Arrowitz C và cộng sự, Effective tyrosinase inhibition by thiamidol results in significant improvement of mild to moderate melasma, Journal of Investigative Dermatology 2019; và loạt ca bôi kem thiamidol 0,2% 12 tuần, 2025.</li>
+            <li>Kim HJ và cộng sự, Tranexamic acid for adults with melasma: a systematic review and meta-analysis, BioMed Research International 2018.</li>
+            <li>Bilstein A và cộng sự, Ectoine in the treatment of irritations and inflammations of the skin: tổng quan hệ thống, Dermatology and Therapy 2021.</li>
+            <li>Zeichner JA, The use of lipohydroxy acid in skin care and acne treatment, Journal of Clinical and Aesthetic Dermatology 2016.</li>
+            <li>Sonthalia S và cộng sự, Systematic review of the efficacy and safety of topical glutathione in dermatology, Journal of Clinical and Aesthetic Dermatology.</li>
+            <li>Tổng quan hệ thống mười thử nghiệm về dịch nhầy ốc sên, Journal of Integrative Dermatology 2024.</li>
+            <li>Creidi P và cộng sự, Profilometric evaluation of photodamage after topical retinaldehyde and retinoic acid treatment, Journal of the American Academy of Dermatology 1998.</li>
+            <li>Nghiên cứu công thức retinoid chứa hydroxypinacolone retinoate 0,1%, Dermatology and Therapy 2024 (do nhà sản xuất tài trợ).</li>
+            <li>Tổng quan polydeoxyribonucleotide (PDRN) 2025: bằng chứng hiện có là của dạng tiêm, chưa có thử nghiệm bôi đủ chất lượng.</li>
+            <li>Sekiya A và cộng sự, Antioxidant Houttuynia cordata extract upregulates filaggrin expression, Journal of Dermatological Science 2015.</li>
+            <li>FDA Hoa Kỳ, chuyên luận không kê đơn 21 CFR 347: yến mạch keo là chất bảo vệ da.</li>
           </ul>
         </details>
     </DocLayout>

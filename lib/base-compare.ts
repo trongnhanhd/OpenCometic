@@ -116,6 +116,31 @@ const META: Record<string, Meta> = {
   ing_shea: { group: 'lipid' },
   ing_sunflower: { group: 'lipid' },
   ing_kaolin: { group: 'diu-da' },
+  // --- Bổ sung đợt 12/2026 ---
+  ing_capryloyl_salicylic_acid: { group: 'axit', find: 'BHA LHA lipo hydroxy' },
+  ing_thiamidol: { group: 'sang-da', find: 'thiamidol nam tyrosinase' },
+  ing_hexylresorcinol: { group: 'sang-da', find: 'resorcinol nam tham' },
+  ing_phenylethyl_resorcinol: { group: 'sang-da', find: 'resorcinol symwhite 377 nam' },
+  ing_potassium_azeloyl_diglycinate: { group: 'sang-da', find: 'azeloyl azelaic tan nuoc' },
+  ing_glutathione: { group: 'sang-da', find: 'glutathione trang da GSH' },
+  ing_hpr: { group: 'retinoid', find: 'granactive retinoid HPR' },
+  ing_polyglutamic_acid: { group: 'duong-am', find: 'PGA polyglutamic cap am' },
+  ing_trehalose: { group: 'duong-am', find: 'trehalose duong cap am' },
+  ing_colloidal_oatmeal: { group: 'diu-da', find: 'yen mach oat lam diu ngua' },
+  ing_bisabolol: { group: 'diu-da', find: 'hoa cuc chamomile lam diu' },
+  ing_houttuynia_cordata_extract: { group: 'diu-da', find: 'diep ca houttuynia mun' },
+  ing_galactomyces: { group: 'duong-am', find: 'len men ferment galactomyces toner' },
+  ing_snail_secretion: { group: 'diu-da', find: 'oc sen snail mucin' },
+  ing_sodium_dna: { group: 'diu-da', find: 'PDRN DNA ca hoi phuc hoi' },
+  ing_coenzyme_q10: { group: 'chong-oxy-hoa', find: 'Q10 ubiquinone' },
+  ing_alpha_lipoic_acid: { group: 'chong-oxy-hoa', find: 'ALA lipoic' },
+  ing_astaxanthin: { group: 'chong-oxy-hoa', find: 'astaxanthin tao carotenoid' },
+  ing_palmitoyl_pentapeptide4: { group: 'peptide', find: 'matrixyl peptide nep nhan' },
+  ing_acetyl_octapeptide3: { group: 'peptide', find: 'snap-8 peptide nep nhan dong' },
+  ing_cholesterol: { group: 'lipid', find: 'cholesterol hang rao' },
+  ing_phytosphingosine: { group: 'lipid', find: 'phytosphingosine tien chat ceramide' },
+  ing_ceramide_ap: { group: 'lipid', phase: 'oil', find: 'ceramide hang rao', note: 'Đi cùng ceramide NP trong hỗn hợp ceramide thương mại; một mình ít khi đủ.' },
+  ing_ceramide_eop: { group: 'lipid', phase: 'oil', find: 'ceramide hang rao', note: 'Ceramide có đuôi béo dài nhất, giữ các lớp lipid dính vào nhau.' },
 }
 
 /** Hàng nguyên liệu lấy từ thư viện, chỉ những cột phép so sánh cần tới */
@@ -356,7 +381,9 @@ function verdictOf(a: ActiveInfo, ok: BaseActiveRow[], best: BaseActiveRow | nul
   const idx = ok.map((r) => r.index).filter((x): x is number => x != null)
   const bits = [`${a.name} vào được ${ok.length}/${BASES.length} dạng nền.`]
   if (!idx.length) {
-    bits.push('Phân tử quá lớn để qua lớp sừng nên nền nào cũng giữ nó lại trên bề mặt: chọn nền theo loại da và cảm giác bạn thích, không theo độ thấm.')
+    bits.push(a.perm
+      ? 'Phân tử quá lớn để qua lớp sừng nên nền nào cũng giữ nó lại trên bề mặt: chọn nền theo loại da và cảm giác bạn thích, không theo độ thấm.'
+      : 'Chưa có số liệu khối lượng phân tử và logP cho chất này nên chưa xếp được các nền theo độ thấm: hãy so theo pha hoà tan, khoảng pH và cảm giác.')
     return bits.join(' ')
   }
   const top = Math.max(...idx)
