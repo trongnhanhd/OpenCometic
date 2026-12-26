@@ -37,11 +37,12 @@ async function countUnpriced(supabase: SupabaseClient, r: Recipe): Promise<numbe
     supabase.rpc('kit_sellable', { p_recipe_id: r.id }),
   ])
   // Công thức đã đăng mà OpenCosmetic bán đủ món thì giá đã có ở nút Đặt mua
-  return sold === true ? 0 : missing
+  return sold === true ? 0 : missing.length
 }
-async function missingPrices(supabase: SupabaseClient, items: string[]): Promise<number> {
+/** Mã các nguyên liệu chưa có giá nào mà tủ cũng chưa có */
+export async function missingPrices(supabase: SupabaseClient, items: string[]): Promise<string[]> {
   const ids = [...new Set(items)].filter((x) => x !== 'ing_aqua')
-  if (!ids.length) return 0
+  if (!ids.length) return []
   const rows = await Promise.all([
     supabase.from('my_ingredient_prices').select('ingredient_id').in('ingredient_id', ids),
     supabase.from('my_supplier_quotes').select('ingredient_id').in('ingredient_id', ids),
@@ -50,7 +51,7 @@ async function missingPrices(supabase: SupabaseClient, items: string[]): Promise
     supabase.from('my_pantry').select('ingredient_id').in('ingredient_id', ids),
   ])
   const priced = new Set(rows.flatMap((x) => (x.data ?? []) as { ingredient_id: string }[]).map((x) => x.ingredient_id))
-  return ids.filter((x) => !priced.has(x)).length
+  return ids.filter((x) => !priced.has(x))
 }
 
 /** Bản đồ của các công thức người dùng này soạn hoặc đang làm theo, theo mã công thức. Lỗi kiểm tra tự động và mục hồ sơ còn thiếu chỉ tính khi xem một công thức (withChecks). */

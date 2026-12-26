@@ -2,6 +2,7 @@ import { Fragment } from 'react'
 import Link from 'next/link'
 import LoginLink from '@/components/auth/LoginLink'
 import Icon from '@/components/Icon'
+import PartMark from './PartMark'
 import MotionToggle from '@/components/MotionToggle'
 import JsonLd from '@/components/JsonLd'
 import ShareButtons from '@/components/ShareButtons'
@@ -70,7 +71,9 @@ export default function RecipePreview({ r, buyKit, made, match }: {
         })} />
       )}
       <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/">Công thức mở</Link><span aria-hidden="true">/</span><span>{r.title_vi}</span></nav>
-      <header className="recipe-hero">
+      <PartMark />
+      {/* Các id loai-da, muc-thanh-phan, muc-cach-lam, gui-duyet, an-toan là nơi các bước trên bản đồ dẫn tới, như ở trang của thành viên */}
+      <header className="recipe-hero" id="loai-da">
         <div className="recipe-hero-text">
           <h1>{r.title_vi}</h1>
           {r.description_vi && <p className="lead">{r.description_vi}</p>}
@@ -98,7 +101,7 @@ export default function RecipePreview({ r, buyKit, made, match }: {
       <MadeBanner quote={made} slug={r.slug} />
 
       <div className="layout-2">
-        <div>
+        <div id="muc-thanh-phan">
           {(items.length > 0 || r.inci_label.length > 0) && (
             <section id="nguyen-lieu">
               <h2>Nguyên liệu ({items.length ? count : r.inci_label.length})</h2>
@@ -172,7 +175,7 @@ export default function RecipePreview({ r, buyKit, made, match }: {
             <section id="bang-thanh-phan" className="formula-card">
               <div className="formula-head"><h2>Tỷ lệ (%) &amp; Cách làm chi tiết</h2></div>
               {/* Các dòng mờ là hình trang trí, không có số thật để dò */}
-              <div className="gate-locked">
+              <div className="gate-locked" id="muc-cach-lam">
                 <div className="gate-fake" aria-hidden="true">{Array.from({ length: 7 }, (_, i) => <div key={i}><i /><span className="pct-box blurred">00,0</span><span className="pct-box blurred">00,0</span></div>)}</div>
                 <div className="gate-cta">
                   <p className="m-0"><Icon name="lock" /> <strong>Tỷ lệ, nhiệt độ từng pha và cách làm dành cho thành viên Pro.</strong></p>
@@ -186,7 +189,7 @@ export default function RecipePreview({ r, buyKit, made, match }: {
           )}
 
           {(r.steps.length > 0 || r.equipment.length > 0) && (
-            <section id="cach-lam">
+            <section id={items.length > 0 || !premium ? 'muc-cach-lam' : 'cach-lam'}>
               <h2>{[r.steps.length > 0 && 'Quy trình tóm tắt', r.equipment.length > 0 && 'Dụng cụ cần chuẩn bị'].filter(Boolean).join(' & ')}</h2>
               {r.steps.length > 0 && <ol className="recipe-steps">{r.steps.map((s, i) => <li key={s.step_no} id={`buoc-${i + 1}`}>{s.text_vi}</li>)}</ol>}
               {r.equipment.length > 0 && <p className="small"><strong>Dụng cụ:</strong> {r.equipment.map((e) => e.name_vi).join(', ')}. <Link href="/equipment">Cách dùng dụng cụ</Link></p>}
@@ -200,7 +203,7 @@ export default function RecipePreview({ r, buyKit, made, match }: {
         </div>
 
         <aside className="recipe-aside">
-          <div className="panel">
+          <div className="panel" id="gui-duyet">
             <div className="panel-head">
               <span className="spark"><Icon name="science" /></span>
               <div><h2>Thông số công thức</h2><p className="small muted">Bảo quản, pH và tác giả</p></div>
@@ -212,6 +215,7 @@ export default function RecipePreview({ r, buyKit, made, match }: {
               {!premium && <><dt>Mẻ chuẩn</dt><dd>{r.default_batch_g} g</dd></>}
               <dt>Tác giả</dt><dd>{r.author_display}</dd>
               <dt>Phiên bản</dt><dd>{r.version}</dd>
+              {r.published_at && <><dt>Duyệt và đăng</dt><dd>{new Date(r.published_at).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}</dd></>}
             </dl>
           </div>
           {buyKit && (

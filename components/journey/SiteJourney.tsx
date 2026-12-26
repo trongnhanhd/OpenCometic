@@ -69,8 +69,8 @@ export default function SiteJourney({ signedIn }: { signedIn: boolean }) {
   if (hidden) return null
   if (signedIn && draft && !slug) return <JourneyBar key={path} journey={draft.journey} name={draft.title || 'Công thức mới'} trip={NEW_TRIP} className="site" />
   // Khách, hoặc tiến độ của công thức này chưa tải xong: đường đi vẫn hiện ngay, không đợi máy chủ
-  if (follow && (!signedIn || current?.slug !== follow)) return <JourneyBar key={path} journey={openJourney(follow)} slug={follow} foreign className="site" />
+  if (follow && (!signedIn || current?.slug !== follow)) return <JourneyBar key={path} journey={openJourney(follow)} slug={follow} foreign guest={!signedIn} className="site" />
   // Đang đọc lần đầu thì chưa hiện gì, chỉ giữ chỗ để nội dung không nhảy khi bản đồ hiện ra
   if (signedIn && current === undefined) return <span className="jbar site" hidden />
-  return <JourneyBar key={path} track={ready} journey={current?.journey ?? START} name={current?.title} slug={current?.slug} foreign={current?.foreign} className="site" />
+  return <JourneyBar key={path} track={ready} journey={current?.journey ?? START} name={current?.title} slug={current?.slug} foreign={current?.foreign} guest={!signedIn} className="site" />
 }
