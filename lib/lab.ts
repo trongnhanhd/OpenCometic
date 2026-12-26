@@ -9,6 +9,7 @@ import { isWaterBase } from './ingredients.ts'
 import { AVOID, CONCERN, label } from './labels.ts'
 import { outOfRange, suggestLine } from './preservatives.ts'
 import { isElectrolyte, thickenerIssues } from './thickeners.ts'
+import { SURFACTANT_BY_ID, cleanserIssues } from './surfactants.ts'
 import { ACTIVES, CONCERN_ACTIVES, CONFLICTS, CONFLICT_FIX, conflictWhy, judgeActive, type Active, type ProfileInput } from './skin-research.ts'
 
 export const SKIN_TYPES = ['dry', 'oily', 'combination', 'normal', 'sensitive'] as const
@@ -304,6 +305,14 @@ export function buildWarnings(opts: {
   const salts = items.filter((x) => isElectrolyte(x.ing.id)).map((x) => x.ing.id)
   for (const issue of thickenerIssues(items.map((x) => x.ing.id), { ph, salts }))
     w.push({ severity: 'warning', title: issue.title, why: issue.why, fix: issue.fix })
+
+  // Chất tẩy rửa: kỵ chất xả cation, pH ngoài khoảng chất còn nguyên vẹn, tổng hoạt chất quá mạnh
+  const washRows = items.filter((x) => SURFACTANT_BY_ID[x.ing.id]).map((x) => ({ id: x.ing.id, pct: x.pct }))
+  if (washRows.length) {
+    const sev: Record<string, Severity> = { cation: 'serious', manh: 'warning', 'thieu-luong-tinh': 'warning' }
+    for (const issue of cleanserIssues(washRows, { ph, salts, others: items.map((x) => x.ing.id) }))
+      w.push({ severity: sev[issue.id] ?? (issue.id.startsWith('ph-') ? 'warning' : 'info'), title: issue.title, why: issue.why, fix: issue.fix })
+  }
 
   // Giới hạn pháp lý EU và khoảng dùng thông thường
   for (const x of items) {
