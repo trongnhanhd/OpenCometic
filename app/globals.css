@@ -1812,14 +1812,21 @@ form.side-panel > p:first-of-type { margin-top: 0; }
 .analyze-form { margin-bottom: 2.5rem; }
 .analyze-form .from-recipe { display: flex; gap: 0.4rem; align-items: center; margin: 0; padding: 0.6rem 0.9rem; border-radius: var(--radius); background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
 .analyze-form .from-recipe .icon { color: var(--accent); font-size: 18px; }
-.formula-input { display: grid; gap: 0.45rem; }
+.formula-input { display: grid; gap: 0.45rem; container-type: inline-size; }
 .formula-label { font-weight: 600; font-size: var(--t-md); }
+.formula-name { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; }
 .formula-input textarea { width: 100%; font-family: var(--font-mono); font-size: var(--t-sm); line-height: 1.6; margin: 0; }
 /* Hướng dẫn trong ô trống dài hơn khung trên điện thoại: khung tự cao theo chữ */
 .formula-input textarea:placeholder-shown { field-sizing: content; min-height: 13rem; }
 @media (max-width: 640px) { .formula-input textarea:placeholder-shown { font-size: var(--t-sm); } }
 .formula-tools { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; color: var(--muted); }
 .formula-upload { cursor: pointer; }
+/* Ba nút dưới ô nhãn chia đều một hàng; ô hẹp: nút quét chiếm hàng đầu, hai nút còn lại chung hàng sau */
+.label-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; max-width: 36rem; margin-top: 0.3rem; }
+.label-tools.has-scan { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.label-tools > .btn { width: 100%; margin: 0; gap: 0.25rem; padding-inline: 0.25rem; justify-content: center; white-space: nowrap; }
+@container (max-width: 17rem) { .label-tools > .btn { font-size: 0.8rem; } }
+@container (max-width: 27rem) { .label-tools.has-scan { grid-template-columns: repeat(2, minmax(0, 1fr)); } .label-tools.has-scan > .btn:first-child { grid-column: 1 / -1; } }
 .analyze-form .form-foot .btn { display: inline-flex; gap: 0.35rem; align-items: center; }
 .analyze-form .form-foot .icon { font-size: 18px; }
 .analyze-result { margin-bottom: 3rem; scroll-margin-top: 96px; }
@@ -2113,7 +2120,7 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
    Bảng màu đã kiểm tra bằng validate_palette (sáng trên #FFFFFF, tối trên #1B211E):
    7 màu phân loại theo thứ tự cố định, cặp phân kỳ xanh–đỏ, màu trạng thái luôn đi kèm biểu tượng và nhãn.
    --------------------------------------------------------------------------- */
-:is(.lab, .history, .optimize, .skin-match, .ing-fit, .fb-insight, .skin-page, .label-charts) {
+:is(.lab, .history, .optimize, .skin-match, .ing-fit, .fb-insight, .skin-page, .label-charts, .base-page) {
   --viz-1: #257de0; --viz-2: #f47230; --viz-3: #00b894; --viz-4: #f2a600; --viz-5: #ee7fac; --viz-6: #008a17; --viz-7: #6a4ce2;
   --viz-pos: #257de0; --viz-neg: #ec4647; --viz-soft: #b6d5f8; --viz-grid: #e7e7e7; --viz-axis: #c2c2c2; --viz-mid: #efefef;
   --st-critical: #dc3c3d; --st-serious: #f18a59; --st-warning: #fbb315; --st-good: #0aac23;
@@ -2122,7 +2129,7 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .lab {
   display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 1.25rem; align-items: start;
 }
-:is(:root[data-theme='dark'], :root.auto-dark) :is(.lab, .history, .optimize, .skin-match, .ing-fit, .fb-insight, .skin-page, .label-charts) {
+:is(:root[data-theme='dark'], :root.auto-dark) :is(.lab, .history, .optimize, .skin-match, .ing-fit, .fb-insight, .skin-page, .label-charts, .base-page) {
   --viz-1: #338ced; --viz-2: #e76624; --viz-3: #00a888; --viz-4: #d28e05; --viz-5: #e24d8b; --viz-6: #0aac23; --viz-7: #9887ef;
   --viz-pos: #338ced; --viz-neg: #eb6263; --viz-soft: #24476e; --viz-grid: #303030; --viz-axis: #474747; --viz-mid: #383838;
 }
@@ -2858,6 +2865,8 @@ tr.decode-oneline td span { font-weight: 400; }
 .share-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 @media (max-width: 640px) { .share-body { grid-template-columns: 1fr; padding: 1rem; } .share-body canvas { max-width: 15rem; justify-self: center; } .share-side { grid-row: 2; } }
 .cmp-inputs, .cmp-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1rem; }
+/* Mở phần quét ở một ô thì ô bên cạnh vẫn giữ nguyên chỗ */
+.cmp-inputs { align-items: start; }
 .cmp-pair { margin-bottom: 0.75rem; }
 .cmp-side { display: flex; flex-direction: column; gap: 0.6rem; }
 .cmp-side > .ov-card { flex: 1; }
@@ -4502,3 +4511,52 @@ p.plan-note { margin-top: 0; } #goi ~ p.plan-note { margin-top: 1.5rem; }
   .blog-picks li:only-child a { grid-template-columns: 8.5rem minmax(0, 1fr); }
   .blog-picks li.recipe-tile { display: block; padding: 0; border: 0; }
 }
+
+/* Trang Dạng nền (/nen): bộ chọn, thẻ nền gợi ý và bảng so sánh */
+.base-pick { display: grid; gap: 0.6rem; }
+.base-form { display: grid; gap: 0.9rem; }
+.base-form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+.base-form legend { font-weight: 600; font-size: var(--t-sm); padding: 0; }
+.base-form select { max-width: 24rem; }
+.base-cards { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); margin: 0.5rem 0; padding: 0; }
+.base-top { display: grid; gap: 0.5rem; align-content: start; }
+.base-top-head { display: flex; gap: 0.6rem; align-items: start; }
+.base-no { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; flex: none; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; font-size: var(--t-sm); }
+.base-feel { display: grid; gap: 0.25rem; margin: 0; }
+.base-feel li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) 2.6rem; gap: 0.5rem; align-items: center; }
+.base-feel .usage-bar { margin: 0; height: 6px; }
+.base-feel-fill { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.base-pros li, .base-cons li { display: flex; gap: 0.35rem; align-items: baseline; }
+.base-pros .icon { color: var(--ok); } .base-cons .icon { color: var(--warn); }
+.base-two { display: grid; gap: 0.3rem 1.2rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.base-card { display: grid; gap: 0.5rem; }
+.base-card[open] > summary { margin-bottom: 0.2rem; }
+.base-table td:first-child { min-width: 11rem; }
+.base-rest { margin-top: 0.5rem; }
+
+/* Ô tìm hoạt chất và phần so các nền trên cùng một hoạt chất (trang /nen) */
+.base-cmp { display: grid; gap: 0.75rem; }
+.act-search { display: grid; gap: 0.6rem; }
+.act-field { display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.7rem; border: 1px solid var(--vien); border-radius: 999px; background: var(--card); }
+.act-field:focus-within { border-color: var(--deep); box-shadow: 0 0 0 2px color-mix(in srgb, var(--deep) 20%, transparent); }
+.act-field input { flex: 1; min-width: 0; border: 0; background: none; padding: 0.15rem 0; font-size: var(--t-sm); color: var(--ink); }
+.act-field input:focus { outline: none; }
+.act-field .icon { color: var(--muted); flex: none; }
+.act-groups { display: grid; gap: 0.5rem; }
+.act-group { display: grid; gap: 0.25rem; }
+.act-groups .chip.is-on { background: var(--la-nhat); color: var(--on-la); border-color: var(--deep); font-weight: 600; }
+.base-cmp-verdict { margin: 0; font-size: var(--t-md); }
+.base-cmp-charts { display: grid; gap: 0.75rem; align-items: start; }
+.act-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.base-cmp-list { display: grid; gap: 0.5rem; justify-items: start; }
+.base-cmp-list .base-cards { grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); width: 100%; }
+.base-cmp-facts { display: grid; gap: 0.25rem; }
+.base-cmp-facts > li { display: grid; grid-template-columns: 1.1rem 1fr; gap: 0.4rem; align-items: start; }
+.base-cmp-facts > li > .icon { margin-top: 0.15rem; }
+.hbar-offs { display: grid; gap: 0.15rem; margin-top: 0.6rem; padding-top: 0.5rem; border-top: 1px dashed var(--viz-axis); }
+.hbar-row.is-off { align-items: start; padding: 0.15rem 0; }
+.hbar-row.is-off .hbar-label { color: var(--muted); }
+.hbar-off { display: inline-flex; align-items: start; gap: 0.3rem; line-height: 1.35; }
+.hbar-off > .icon { flex: none; margin-top: 0.1rem; }
+.base-cmp .hbar-label { overflow-wrap: anywhere; }
+@media (max-width: 760px) { .base-cmp { --lab-label: 7rem; } .base-cmp .hbar-label { font-size: var(--t-xs); } }

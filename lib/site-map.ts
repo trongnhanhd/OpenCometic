@@ -34,6 +34,7 @@ export const SITE_MAP: Record<StopKey, Sub[]> = {
   brief: [
     { title: 'Loại da phù hợp', href: (r) => `${r}#loai-da`, ids: ['loai-da'] },
     { title: 'Bắt đầu từ mẫu', href: '/mau-cong-thuc', at: /^\/mau-cong-thuc(\/|$)/ },
+    { title: 'Chọn dạng nền', href: '/nen', at: /^\/nen$/ },
     { title: 'Trình soạn', href: '/recipes/new', at: /^\/recipes\/(new|[^/]+\/edit)$/, quiet: true },
     { title: 'Đóng góp công thức', href: '/recipes/dong-gop', at: /^\/recipes\/dong-gop$/, quiet: true },
   ],

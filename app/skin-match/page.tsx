@@ -104,7 +104,10 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
           {profiles.map((x) => <Link key={x.id} className={`chip${x.id === saved?.id ? ' active' : ''}`} href={`/skin-match?hs=${x.id}`} aria-current={x.id === saved?.id ? 'true' : undefined}><Icon name="face" /> {x.name}</Link>)}
         </nav>
       )}
-      <p className="small quiz-insight" id="ket-qua"><strong>Nền nên chọn:</strong> {insight.base}. <span className="muted">{insight.points.join('; ').replace(/^./, (c) => c.toUpperCase())}.</span></p>
+      <p className="small quiz-insight" id="ket-qua">
+        <strong>Nền nên chọn:</strong> {insight.base}. <span className="muted">{insight.points.join('; ').replace(/^./, (c) => c.toUpperCase())}.</span>{' '}
+        <Link href={`/nen${skin.size ? `?${skin}` : ''}#ket-qua`}>So các dạng nền khác</Link>
+      </p>
 
       <section id="xep-hang" className="match-rank">
         <h2>Xếp hạng nguyên liệu</h2>

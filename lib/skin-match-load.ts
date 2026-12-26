@@ -10,6 +10,20 @@ import { getAuth, getViewer } from './supabase/server'
 export type SkinParams = { hs?: string; st?: string; sens?: string; c?: string | string[]; pref?: string | string[]; cz?: string; av?: string | string[]; avt?: string }
 export const arr = (v: string | string[] | undefined) => (Array.isArray(v) ? v : v ? [v] : [])
 
+/** Làn da chọn tay trên địa chỉ trang (st=…); null khi chưa chọn loại da nào */
+export function manualProfile(sp: SkinParams): ProfileInput | null {
+  if (!Object.hasOwn(SKIN_TYPE, sp.st ?? '')) return null
+  return {
+    skin_type: sp.st!,
+    sensitivity: Object.hasOwn(SENSITIVITY, sp.sens ?? '') ? sp.sens! : 'low',
+    concerns: arr(sp.c).filter((c) => Object.hasOwn(CONCERN, c)),
+    preferences: arr(sp.pref).filter((x) => Object.hasOwn(PREFERENCE, x)),
+    avoid_ingredients: arr(sp.av).filter((c) => Object.hasOwn(AVOID, c)),
+    allergies: sp.avt?.trim().slice(0, 300) || null, pregnant_or_nursing: false, age_group: null,
+    climate_zone: Object.hasOwn(CLIMATE_ZONE, sp.cz ?? '') ? sp.cz! : null, sun_exposure: null,
+  }
+}
+
 /** Làn da đang xem: chọn trên URL (st=…), hồ sơ đã lưu (hs=… hoặc hồ sơ mặc định), hoặc null khi chưa biết gì */
 export async function loadSkin(sp: SkinParams) {
   const { supabase, userId } = await getAuth()
@@ -20,17 +34,9 @@ export async function loadSkin(sp: SkinParams) {
   ])
   const { isPremium } = viewer
   const profiles = (profRes?.data ?? []) as SkinProfile[]
-  const manual = Object.hasOwn(SKIN_TYPE, sp.st ?? '')
+  const manual = manualProfile(sp)
   const saved = manual ? null : profiles.find((x) => x.id === sp.hs) ?? profiles[0] ?? null
-  const p: ProfileInput | null = saved ?? (manual ? {
-    skin_type: sp.st!,
-    sensitivity: Object.hasOwn(SENSITIVITY, sp.sens ?? '') ? sp.sens! : 'low',
-    concerns: arr(sp.c).filter((c) => Object.hasOwn(CONCERN, c)),
-    preferences: arr(sp.pref).filter((x) => Object.hasOwn(PREFERENCE, x)),
-    avoid_ingredients: arr(sp.av).filter((c) => Object.hasOwn(AVOID, c)),
-    allergies: sp.avt?.trim().slice(0, 300) || null, pregnant_or_nursing: false, age_group: null,
-    climate_zone: Object.hasOwn(CLIMATE_ZONE, sp.cz ?? '') ? sp.cz! : null, sun_exposure: null,
-  } : null)
+  const p: ProfileInput | null = saved ?? manual
   const fb = saved ? await loadFeedbackInsight(supabase, saved.id, data.ingredients, data.traits) : null
   const fbMap = fb && isPremium ? new Map(fb.ingredients.map((x) => [x.id, x])) : undefined
   const ingOf = new Map(data.ingredients.map((i) => [i.id, i]))
@@ -51,7 +57,7 @@ export async function loadSkin(sp: SkinParams) {
     ...(p.allergies ?? '').split(/[,;\n]+/).map((x) => x.trim()).filter(Boolean),
   ] : []
   const who = saved ? `hồ sơ “${saved.name}”` : p ? `${label(SKIN_TYPE, p.skin_type).toLowerCase()}, ${label(SENSITIVITY, p.sensitivity).toLowerCase()}` : ''
-  return { ...viewer, data, profiles, saved, manual, p, fb, rank, avoiding, who }
+  return { ...viewer, data, profiles, saved, manual: !!manual, p, fb, rank, avoiding, who }
 }
 
 /** Phần mô tả làn da của URL, bỏ các tham số chỉ để xem (nhóm, chiều, số lượng) */
