@@ -104,12 +104,19 @@ export function BaseActiveChart({ cmp, fit = [] }: { cmp: ActiveCompare; fit?: s
       id="bieu-do-nen"
       title={`Đưa ${bare(active.name)} vào da: so giữa ${rows.length} dạng nền`}
       sub={
-        <>
-          Thang 0–100 tính từ phương trình Potts–Guy cho khối lượng phân tử {active.perm ? vn(active.perm.mw, 0) : '?'} Da và logP{' '}
-          {active.perm ? vn(active.perm.logp, 2) : '?'}, nhân với nồng độ dùng được trong nền, tỷ lệ axit tự do ở pH nền đặt được
-          và hệ số nền. Vạch 30 và 55 là ranh giới “thấm ít”, “thấm khá” và “thấm tốt”. Con số để so các nền với nhau,
-          không phải lượng hoạt chất thật vào da.
-        </>
+        active.perm ? (
+          <>
+            Thang 0–100 tính từ phương trình Potts–Guy cho khối lượng phân tử {vn(active.perm.mw, 0)} Da và logP{' '}
+            {vn(active.perm.logp, 2)}, nhân với nồng độ dùng được trong nền, tỷ lệ axit tự do ở pH nền đặt được
+            và hệ số nền. Vạch 30 và 55 là ranh giới “thấm ít”, “thấm khá” và “thấm tốt”. Con số để so các nền với nhau,
+            không phải lượng hoạt chất thật vào da.
+          </>
+        ) : (
+          <>
+            Chưa có khối lượng phân tử và logP cho chất này nên không tính được thang thấm 0–100. Bảng dưới vẫn cho biết
+            nền nào mang được chất, dùng ở nồng độ nào, pH đặt được bao nhiêu và giữ hoạt tính ra sao.
+          </>
+        )
       }
       legend={
         <>
@@ -145,7 +152,9 @@ export function BaseActiveChart({ cmp, fit = [] }: { cmp: ActiveCompare; fit?: s
             <p className="small muted m-0">
               {hasIndex
                 ? `Ở nền nào ${bare(active.name)} cũng dưới 5/100: phân tử này gần như không qua lớp sừng.`
-                : `${bare(active.name)} là phân tử quá lớn, ở nền nào cũng nằm lại trên bề mặt da.`}{' '}
+                : active.perm
+                  ? `${bare(active.name)} là phân tử quá lớn, ở nền nào cũng nằm lại trên bề mặt da.`
+                  : `Chưa có số liệu phân tử cho ${bare(active.name)} nên chưa tính được độ thấm.`}{' '}
               Khác biệt giữa các nền vì thế nằm ở cảm giác, độ bền và loại da hợp, không ở độ thấm.
               Số liệu từng nền vẫn có trong bảng dưới.
             </p>

@@ -87,6 +87,16 @@ export default function SkinResearchPage() {
         <details id="nguon-tham-khao-chinh" className="doc-fold">
           <summary><h2>Nguồn tham khảo chính</h2></summary>
           <ul className="small">
+            <li>Kolbe L và cộng sự cùng các thử nghiệm sau đó về 4-n-butylresorcinol; thử nghiệm nhãn mở 52 người bôi kem 0,3% hai lần mỗi ngày 8 tuần, điểm nám mMASI giảm khoảng 56% (Clinical, Cosmetic and Investigational Dermatology 2016).</li>
+            <li>Tổng quan về ergothioneine trong da, Antioxidants 2023: cơ chế rõ nhưng còn thiếu bằng chứng trên người cho đường bôi.</li>
+            <li>Tổng quan các thử nghiệm lâm sàng dùng melatonin bôi ngoài da, International Journal of Molecular Sciences 2024.</li>
+            <li>Thử nghiệm 2024 về sữa dưỡng chứa axit succinic và niacinamide cho mụn lưng mức nhẹ đến vừa (kết quả đo trên cả công thức, không riêng axit succinic).</li>
+            <li>Nghiên cứu thí điểm về serum EGF cho bọng mắt, Journal of Cosmetic Dermatology 2015.</li>
+            <li>Bộ An toàn Thực phẩm và Dược phẩm Hàn Quốc (MFDS), danh mục hoạt chất mỹ phẩm chức năng: làm sáng (arbutin 2–5%, ethyl ascorbyl ether 1–2%, ascorbyl glucoside 2%, magie ascorbyl phosphat 3%, niacinamide 2–5%, alpha-bisabolol 0,5%, ascorbyl tetraisopalmitate 2%, chiết xuất cam thảo tan dầu 0,05%) và cải thiện nếp nhăn (retinol 2.500 IU/g, retinyl palmitat 10.000 IU/g, adenosine 0,04%, polyethoxylated retinamide 0,05–0,2%).</li>
+            <li>Dhaliwal S và cộng sự, Prospective, randomized, double-blind assessment of topical bakuchiol and retinol for facial photoageing, British Journal of Dermatology 2019 (44 người, 12 tuần, bakuchiol 0,5% ngang retinol 0,5% mà ít bong rát hơn).</li>
+            <li>Bylka W và cộng sự, Centella asiatica in cosmetology, Postepy Dermatologii i Alergologii 2013; cùng các tổng quan về madecassoside, asiaticoside và hỗn hợp TECA (bằng chứng lâm sàng còn mỏng, chủ yếu nghiên cứu lành vết thương).</li>
+            <li>Kim H và cộng sự, các nghiên cứu Hàn Quốc về retinyl retinoate cho nếp nhăn quanh mắt; dữ liệu phần lớn từ nhóm nghiên cứu và nhà sản xuất.</li>
+            <li>Tổng quan về dịch lên men trong mỹ phẩm (bifida ferment lysate, Saccharomyces, Lactobacillus): bằng chứng sơ khởi, phần lớn do nhà cung cấp công bố.</li>
             <li>Quy định (EC) 1223/2009 và các bản sửa đổi (Phụ lục III: axit salicylic, alpha-arbutin, retinol theo 2024/996), CosIng.</li>
             <li>Bissett DL và cộng sự, Niacinamide: A B vitamin that improves aging facial skin appearance, Dermatologic Surgery 2005.</li>
             <li>Draelos ZD và cộng sự, niacinamide 2% giảm tiết bã nhờn, Journal of Cosmetic and Laser Therapy 2006.</li>
@@ -96,6 +106,17 @@ export default function SkinResearchPage() {
             <li>Lodén M, Role of topical emollients and moisturizers in the treatment of dry skin barrier disorders, American Journal of Clinical Dermatology 2003.</li>
             <li>Bassett IB và cộng sự, A comparative study of tea-tree oil versus benzoylperoxide in the treatment of acne, Medical Journal of Australia 1990.</li>
             <li>MFDS Hàn Quốc: danh mục hoạt chất mỹ phẩm chức năng (adenosine 0,04% cải thiện nếp nhăn, niacinamide 2–5% làm sáng).</li>
+            <li>Arrowitz C và cộng sự, Effective tyrosinase inhibition by thiamidol results in significant improvement of mild to moderate melasma, Journal of Investigative Dermatology 2019; và loạt ca bôi kem thiamidol 0,2% 12 tuần, 2025.</li>
+            <li>Kim HJ và cộng sự, Tranexamic acid for adults with melasma: a systematic review and meta-analysis, BioMed Research International 2018.</li>
+            <li>Bilstein A và cộng sự, Ectoine in the treatment of irritations and inflammations of the skin: tổng quan hệ thống, Dermatology and Therapy 2021.</li>
+            <li>Zeichner JA, The use of lipohydroxy acid in skin care and acne treatment, Journal of Clinical and Aesthetic Dermatology 2016.</li>
+            <li>Sonthalia S và cộng sự, Systematic review of the efficacy and safety of topical glutathione in dermatology, Journal of Clinical and Aesthetic Dermatology.</li>
+            <li>Tổng quan hệ thống mười thử nghiệm về dịch nhầy ốc sên, Journal of Integrative Dermatology 2024.</li>
+            <li>Creidi P và cộng sự, Profilometric evaluation of photodamage after topical retinaldehyde and retinoic acid treatment, Journal of the American Academy of Dermatology 1998.</li>
+            <li>Nghiên cứu công thức retinoid chứa hydroxypinacolone retinoate 0,1%, Dermatology and Therapy 2024 (do nhà sản xuất tài trợ).</li>
+            <li>Tổng quan polydeoxyribonucleotide (PDRN) 2025: bằng chứng hiện có là của dạng tiêm, chưa có thử nghiệm bôi đủ chất lượng.</li>
+            <li>Sekiya A và cộng sự, Antioxidant Houttuynia cordata extract upregulates filaggrin expression, Journal of Dermatological Science 2015.</li>
+            <li>FDA Hoa Kỳ, chuyên luận không kê đơn 21 CFR 347: yến mạch keo là chất bảo vệ da.</li>
           </ul>
         </details>
     </DocLayout>

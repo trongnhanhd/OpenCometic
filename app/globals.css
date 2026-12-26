@@ -2222,6 +2222,9 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .viz-tip { position: absolute; z-index: 5; transform: translate(-50%, calc(-100% - 10px)); pointer-events: none; background: var(--card); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-pop); border-radius: var(--radius-sm); padding: 0.45rem 0.6rem; font-size: var(--t-sm); max-width: 280px; width: max-content; }
 .viz-table { margin-top: 0.5rem; font-size: var(--t-sm); }
 .viz-table table { margin-top: 0.4rem; }
+/* Bảng số liệu nhiều cột: cho cuộn ngang trong khung thay vì đẩy cả trang tràn ra */
+.viz-table > table, .viz-table > div { display: block; overflow-x: auto; max-width: 100%; }
+.viz-table > table { white-space: normal; }
 .viz-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 0.6rem; }
 .viz-tabs button { font: inherit; font-size: var(--t-sm); padding: 0.2rem 0.6rem; border-radius: 999px; border: 1px solid var(--vien); background: var(--card); color: var(--ink); cursor: pointer; }
 .viz-tabs button.on { border-color: var(--accent); color: var(--accent); font-weight: 600; }
