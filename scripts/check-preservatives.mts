@@ -2,7 +2,7 @@
  * Kiểm thử bảng hệ bảo quản (lib/preservatives.ts):
  *   node scripts/check-preservatives.mts
  */
-import { SYSTEMS, BOOSTERS, SYSTEM_BY_ID, isBroad, weakAgainst, pickSystems, suggestLine, type PresvSystem } from '../lib/preservatives.ts'
+import { SYSTEMS, BOOSTERS, SYSTEM_BY_ID, isBroad, weakAgainst, pickSystems, suggestLine, vnDose, type PresvSystem } from '../lib/preservatives.ts'
 import ings from '../data/json/ingredients.json' with { type: 'json' }
 
 let failed = 0
@@ -68,6 +68,13 @@ ok(SYSTEMS.filter((s) => s.natural).length >= 8, 'có đủ hệ đạt chuẩn 
 ok(SYSTEM_BY_ID.sharomix_eco.phMax <= 5.5 && isBroad(SYSTEM_BY_ID.sharomix_eco), 'hệ axit hữu cơ phủ ba nhóm nhưng chỉ ở pH thấp')
 ok(/mùi hoa hồng/.test(SYSTEM_BY_ID.phenethyl_caprylyl.caution || ''), 'phenethyl alcohol có mùi, phải nói trước')
 ok(SYSTEMS.filter((s) => (s.limit || '').includes('Không nằm trong Phụ lục V')).length >= 4, 'hệ ngoài Phụ lục V được nói rõ là chất đa năng')
+
+console.log('Cách viết liều dùng')
+eq(vnDose(0.0015), '0,0015', 'liều phần vạn phải hiện đủ chữ số')
+eq(vnDose(0.9), '0,9', 'liều thường vẫn viết gọn')
+eq(vnDose(20), '20', 'liều lớn không thêm số lẻ thừa')
+ok(SYSTEMS.every((s) => vnDose(s.min) !== '0' && vnDose(s.max) !== '0'), 'không hệ nào bị hiện liều thành 0%')
+ok(BOOSTERS.every((b) => vnDose(b.min) !== '0'), 'không chất tăng lực nào bị hiện liều thành 0%')
 
 const sameName = (a: PresvSystem, b: PresvSystem) => a !== b && a.name === b.name
 ok(!SYSTEMS.some((a) => SYSTEMS.some((b) => sameName(a, b))), 'tên hệ không trùng nhau')

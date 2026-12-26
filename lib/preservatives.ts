@@ -371,13 +371,19 @@ export function pickSystems(o: { ph?: number | null; natural?: boolean } = {}): 
 
 const vnPh = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 1 })
 
+/**
+ * Liều dùng theo cách viết số của tiếng Việt.
+ * Chất dùng ở phần vạn như methylisothiazolinone phải hiện đủ chữ số, nếu không sẽ thành "0%".
+ */
+export const vnDose = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: x < 0.01 ? 4 : 2 })
+
 /** Một câu gợi ý cho Phòng pha chế: hệ hợp nhất với pH đang có, kèm liều */
 export function suggestLine(ph?: number | null): string {
   // Chỉ gợi ý hệ đủ mạnh làm hệ chính: diol, dịch lên men và cồn không đứng một mình được
   const strong = (s: PresvSystem) => s.id !== 'alcohol_20' && s.power.bacteria >= 2 && s.power.yeast >= 2
   const best = pickSystems({ ph }).filter((p) => p.fit !== 'no' && strong(p.sys)).slice(0, 2)
   if (!best.length) return 'Không hệ bảo quản nào còn chắc ở khoảng pH này: hạ pH xuống dưới 8 rồi chọn lại.'
-  const one = (p: PresvPick) => `${p.sys.name} ${vnPh(p.sys.min)}–${vnPh(p.sys.max)}%`
+  const one = (p: PresvPick) => `${p.sys.name} ${vnDose(p.sys.min)}–${vnDose(p.sys.max)}%`
   const tail = ph == null
     ? ' Đo pH thành phẩm rồi chọn lại cho chắc.'
     : ph > 8 ? ' Nếu công thức không bắt buộc kiềm, hạ pH xuống dưới 8 rồi chọn lại cho dễ.' : ''
