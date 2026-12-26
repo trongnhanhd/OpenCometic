@@ -6,7 +6,7 @@ import { loadFullList } from '@/components/IngredientPick'
 import type { OcrLabel } from '@/lib/label-ocr'
 
 /** Đọc bảng thành phần từ ảnh chụp nhãn. Ảnh được đọc ngay trên máy người dùng, không gửi đi đâu. */
-export default function LabelScan({ open, onClose, onRead }: { open: boolean; onClose: () => void; onRead: (r: OcrLabel) => void }) {
+export default function LabelScan({ name, action, open, onClose, onRead }: { /** tên ô sẽ điền, để phân biệt khi trang có hai ô */ name: string; /** chữ trên nút gửi */ action: string; open: boolean; onClose: () => void; onRead: (r: OcrLabel) => void }) {
   const [photo, setPhoto] = useState<string | null>(null)
   const [step, setStep] = useState<{ text: string; done: number } | null>(null)
   const [result, setResult] = useState<OcrLabel | null>(null)
@@ -59,7 +59,7 @@ export default function LabelScan({ open, onClose, onRead }: { open: boolean; on
 
   if (!open) return null
   return (
-    <div className="scan-box small" role="region" aria-label="Quét từ ảnh nhãn">
+    <div className="scan-box small" role="region" aria-label={`Quét từ ảnh: ${name}`}>
       {/* Ảnh ở máy người dùng, không qua máy chủ nên không dùng next/image */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {photo && <a href={photo} target="_blank" rel="noreferrer" title="Mở ảnh cỡ lớn để so"><img src={photo} alt="Ảnh nhãn vừa chọn" /></a>}
@@ -75,7 +75,7 @@ export default function LabelScan({ open, onClose, onRead }: { open: boolean; on
           </>
         ) : result ? (
           <>
-            <p className="m-0">Đã điền vào khung bên trên. Hãy so lại với nhãn trước khi bấm Phân tích.</p>
+            <p className="m-0">Đã điền vào khung bên trên. Hãy so lại với nhãn trước khi bấm {action}.</p>
             {result.fixed.length > 0 && <p className="muted m-0">Đã sửa theo thư viện: {result.fixed.map((f) => `${f.from} thành ${f.to}`).join('; ')}.</p>}
             {result.unsure.length > 0 && <p className="warn-text m-0">Nên xem kỹ: {result.unsure.slice(0, 8).join(', ')}{result.unsure.length > 8 ? ` và ${result.unsure.length - 8} tên khác` : ''}.</p>}
           </>

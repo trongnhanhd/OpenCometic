@@ -13,7 +13,7 @@ const count = (s: string) => {
 }
 
 /** Ô nhập bảng thành phần: dán, làm sạch văn bản, tải tệp .csv / .txt, quét từ ảnh (đều đọc ngay trên trình duyệt, không gửi tệp lên máy chủ). */
-export default function FormulaInput({ name = 'f', defaultValue, maxLength, label, placeholder, rows = 7, scan = false, onText }: {
+export default function FormulaInput({ name = 'f', defaultValue, maxLength, label, placeholder, rows = 7, scan = false, action = 'Phân tích', onText }: {
   name?: string
   defaultValue: string
   maxLength: number
@@ -22,6 +22,8 @@ export default function FormulaInput({ name = 'f', defaultValue, maxLength, labe
   rows?: number
   /** hiện nút quét từ ảnh nhãn */
   scan?: boolean
+  /** chữ trên nút gửi của biểu mẫu, để lời nhắc sau khi quét nói đúng nút */
+  action?: string
   /** báo cho khung ngoài mỗi khi nội dung đổi */
   onText?: (text: string) => void
 }) {
@@ -77,7 +79,10 @@ export default function FormulaInput({ name = 'f', defaultValue, maxLength, labe
 
   return (
     <div className="formula-input">
-      <label htmlFor={id} className="formula-label">{label}</label>
+      <div className="formula-name">
+        <label htmlFor={id} className="formula-label">{label}</label>
+        {n > 0 && <span className="small muted">{n} thành phần</span>}
+      </div>
       <textarea
         id={id}
         name={name}
@@ -88,17 +93,16 @@ export default function FormulaInput({ name = 'f', defaultValue, maxLength, labe
         placeholder={placeholder}
         required
       />
-      <div className="formula-tools small">
-        <button type="button" className="btn secondary pill small-btn" onClick={clean} disabled={!text.trim()}><Icon name="brush" /> Làm sạch văn bản</button>
-        <label className="btn secondary pill small-btn formula-upload">
-          <Icon name="assignment" /> Tải tệp .csv / .txt
+      <div className={`label-tools small${scan ? ' has-scan' : ''}`}>
+        {scan && <button type="button" className="btn secondary pill small-btn" aria-expanded={scanning} onClick={() => setScanning(true)}><Icon name="photo_camera" /> Quét ảnh nhãn</button>}
+        <label className="btn secondary pill small-btn formula-upload" title="Tải tệp .csv hoặc .txt, tối đa 100 KB">
+          <Icon name="assignment" /> Tải tệp
           <input ref={fileRef} type="file" accept=".csv,.txt,.tsv,text/csv,text/plain" onChange={onFile} hidden />
         </label>
-        {scan && <button type="button" className="btn secondary pill small-btn" aria-expanded={scanning} onClick={() => setScanning(true)}><Icon name="photo_camera" /> Quét từ ảnh nhãn</button>}
-        {n > 0 && <span className="muted">{n} thành phần</span>}
+        <button type="button" className="btn secondary pill small-btn" onClick={clean} disabled={!text.trim()} title="Bỏ số thứ tự và phần chữ thừa, chỉ giữ tên thành phần"><Icon name="brush" /> Làm sạch chữ</button>
       </div>
       {scan && (
-        <LabelScan open={scanning} onClose={() => setScanning(false)} onRead={(r) => {
+        <LabelScan name={label} action={action} open={scanning} onClose={() => setScanning(false)} onRead={(r) => {
           const had = text.trim()
           edit(r.text.slice(0, maxLength))
           if (had) { setBefore(text); setNote('Đã thay nội dung cũ bằng thành phần đọc từ ảnh.') }

@@ -1812,14 +1812,21 @@ form.side-panel > p:first-of-type { margin-top: 0; }
 .analyze-form { margin-bottom: 2.5rem; }
 .analyze-form .from-recipe { display: flex; gap: 0.4rem; align-items: center; margin: 0; padding: 0.6rem 0.9rem; border-radius: var(--radius); background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
 .analyze-form .from-recipe .icon { color: var(--accent); font-size: 18px; }
-.formula-input { display: grid; gap: 0.45rem; }
+.formula-input { display: grid; gap: 0.45rem; container-type: inline-size; }
 .formula-label { font-weight: 600; font-size: var(--t-md); }
+.formula-name { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; }
 .formula-input textarea { width: 100%; font-family: var(--font-mono); font-size: var(--t-sm); line-height: 1.6; margin: 0; }
 /* Hướng dẫn trong ô trống dài hơn khung trên điện thoại: khung tự cao theo chữ */
 .formula-input textarea:placeholder-shown { field-sizing: content; min-height: 13rem; }
 @media (max-width: 640px) { .formula-input textarea:placeholder-shown { font-size: var(--t-sm); } }
 .formula-tools { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; color: var(--muted); }
 .formula-upload { cursor: pointer; }
+/* Ba nút dưới ô nhãn chia đều một hàng; ô hẹp: nút quét chiếm hàng đầu, hai nút còn lại chung hàng sau */
+.label-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; max-width: 36rem; margin-top: 0.3rem; }
+.label-tools.has-scan { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.label-tools > .btn { width: 100%; margin: 0; gap: 0.25rem; padding-inline: 0.25rem; justify-content: center; white-space: nowrap; }
+@container (max-width: 17rem) { .label-tools > .btn { font-size: 0.8rem; } }
+@container (max-width: 27rem) { .label-tools.has-scan { grid-template-columns: repeat(2, minmax(0, 1fr)); } .label-tools.has-scan > .btn:first-child { grid-column: 1 / -1; } }
 .analyze-form .form-foot .btn { display: inline-flex; gap: 0.35rem; align-items: center; }
 .analyze-form .form-foot .icon { font-size: 18px; }
 .analyze-result { margin-bottom: 3rem; scroll-margin-top: 96px; }
@@ -2858,6 +2865,8 @@ tr.decode-oneline td span { font-weight: 400; }
 .share-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 @media (max-width: 640px) { .share-body { grid-template-columns: 1fr; padding: 1rem; } .share-body canvas { max-width: 15rem; justify-self: center; } .share-side { grid-row: 2; } }
 .cmp-inputs, .cmp-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1rem; }
+/* Mở phần quét ở một ô thì ô bên cạnh vẫn giữ nguyên chỗ */
+.cmp-inputs { align-items: start; }
 .cmp-pair { margin-bottom: 0.75rem; }
 .cmp-side { display: flex; flex-direction: column; gap: 0.6rem; }
 .cmp-side > .ov-card { flex: 1; }

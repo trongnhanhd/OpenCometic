@@ -31,7 +31,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
   const head = (
     <header className="page-head">
       <h1>So sánh hai bảng thành phần</h1>
-      <p className="lead">Dán hai nhãn để xem bên nào ít điểm cần lưu ý hơn, hợp loại da của bạn hơn, và hai sản phẩm khác nhau ở chất nào.</p>
+      <p className="lead">Dán chữ hoặc quét ảnh hai nhãn để xem bên nào ít điểm cần lưu ý hơn, hợp loại da của bạn hơn, và hai sản phẩm khác nhau ở chất nào.</p>
     </header>
   )
   if (!isPremium)
@@ -74,8 +74,8 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
       {head}
       <form action={compareLabels} className="card post-form analyze-form">
         <div className="cmp-inputs">
-          <FormulaInput key={`a${a?.id}`} name="a" label="Nhãn A" defaultValue={a?.label_text ?? ''} maxLength={6000} rows={6} placeholder="Aqua, Glycerin, Niacinamide, …" />
-          <FormulaInput key={`b${b?.id}`} name="b" label="Nhãn B" defaultValue={b?.label_text ?? ''} maxLength={6000} rows={6} placeholder="Aqua, Butylene Glycol, Panthenol, …" />
+          <FormulaInput key={`a${a?.id}`} name="a" label="Nhãn A" scan action="So sánh" defaultValue={a?.label_text ?? ''} maxLength={6000} rows={6} placeholder="Aqua, Glycerin, Niacinamide, …" />
+          <FormulaInput key={`b${b?.id}`} name="b" label="Nhãn B" scan action="So sánh" defaultValue={b?.label_text ?? ''} maxLength={6000} rows={6} placeholder="Aqua, Butylene Glycol, Panthenol, …" />
         </div>
         <div className="form-row even">
           <label className="field"><span>Loại sản phẩm</span>
