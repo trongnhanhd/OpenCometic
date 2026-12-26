@@ -9,6 +9,7 @@ import { isWaterBase } from './ingredients.ts'
 import { AVOID, CONCERN, label } from './labels.ts'
 import { outOfRange, suggestLine } from './preservatives.ts'
 import { isElectrolyte, thickenerIssues } from './thickeners.ts'
+import { emulsifierIssues } from './emulsifiers.ts'
 import { SURFACTANT_BY_ID, cleanserIssues } from './surfactants.ts'
 import { ACTIVES, CONCERN_ACTIVES, CONFLICTS, CONFLICT_FIX, conflictWhy, judgeActive, type Active, type ProfileInput } from './skin-research.ts'
 
@@ -313,6 +314,11 @@ export function buildWarnings(opts: {
     for (const issue of cleanserIssues(washRows, { ph, salts, others: items.map((x) => x.ing.id) }))
       w.push({ severity: sev[issue.id] ?? (issue.id.startsWith('ph-') ? 'warning' : 'info'), title: issue.title, why: issue.why, fix: issue.fix })
   }
+
+  // Hệ nhũ hoá: thiếu cồn béo, pH ngoài khoảng hệ làm việc, kỵ điện giải, pha dầu vượt sức hệ
+  const oilPct = items.filter((x) => x.ing.phase_hint === 'oil').reduce((s, x) => s + x.pct, 0)
+  for (const issue of emulsifierIssues(items.map((x) => x.ing.id), { ph, salts, oilPct: oilPct || null }))
+    w.push({ severity: issue.id.startsWith('fatty-') || issue.id.startsWith('cation-') ? 'serious' : 'warning', title: issue.title, why: issue.why, fix: issue.fix })
 
   // Giới hạn pháp lý EU và khoảng dùng thông thường
   for (const x of items) {

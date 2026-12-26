@@ -47,6 +47,7 @@ export const SECTIONS = [
       { href: '/dau-nen', label: 'Dầu nền', icon: 'water_drop', hint: 'Độ bền và cảm giác của từng dầu' },
       { href: '/lam-dac', label: 'Chất làm đặc', icon: 'layers', hint: 'Gel nào chịu muối, gel nào cần pH nào' },
       { href: '/chat-tay-rua', label: 'Chất tẩy rửa', icon: 'soap', hint: 'Hoạt chất thật sự, độ dịu và cách phối hệ làm sạch' },
+      { href: '/nhu-hoa', label: 'Hệ nhũ hoá', icon: 'blender', hint: 'Vì sao kem tách lớp và chọn hệ nào' },
       { href: '/giai-ma-nhan', label: 'Phân tích nhãn', icon: 'verified' },
       { href: '/giai-ma-nhan/so-sanh', label: 'So sánh hai nhãn', icon: 'compare_arrows', pro: true },
       { href: '/giai-ma-nhan/danh-muc', label: 'Danh mục INCI', icon: 'search' },
