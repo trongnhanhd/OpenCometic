@@ -987,11 +987,23 @@ input.search-pill { min-height: 2.75rem; }
 .safety-link .icon { font-size: 18px; }
 #an-toan { scroll-margin-top: 80px; }
 .editor-step[id], #xem-truoc, #san-sang, #gui-duyet, #nhat-ky, #thu-nhanh { scroll-margin-top: 90px; }
-.recipe-more > summary { list-style: none; display: inline-block; cursor: pointer; }
-.recipe-more > summary::-webkit-details-marker { display: none; }
-.recipe-more-body { position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 20; margin: 0; box-shadow: var(--shadow-pop); display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
-.recipe-more-body > div { display: grid; gap: 0.45rem; align-content: start; justify-items: start; }
-.recipe-more-body > .share { grid-column: 1 / -1; display: flex; }
+/* Công cụ khác: mở ngay dưới hàng nút, ba cột nút đều nhau */
+.more-open::after { content: ''; flex: none; width: 0.4em; height: 0.4em; margin: -0.2em 0.1em 0 0.1em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.more-open[aria-expanded='true'] { border-color: var(--accent); background: var(--surface); color: var(--accent); }
+.more-open[aria-expanded='true']::after { margin-top: 0.2em; transform: rotate(225deg); }
+.formula-actions > .more-tools { order: 1; flex: 1 0 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); gap: 0.8rem 0.75rem; padding: 0.9rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface-low); font-size: var(--t-sm); text-align: left; white-space: normal; }
+.formula-actions > .more-tools[hidden] { display: none; }
+.more-tools > div:not(.share) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; align-content: start; }
+.more-tools :is(.wide, .share) { grid-column: 1 / -1; margin: 0; }
+.more-tools > div:not(.share) > a, .more-tools details > summary, .more-tools > div > form > button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 2.25rem; padding: 0.25rem 0.5rem; border: 1px solid var(--vien); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); font: 500 var(--t-sm)/1.3 var(--font-body); text-align: center; text-decoration: none; list-style: none; cursor: pointer; }
+.more-tools > div:not(.share) > a:hover, .more-tools details > summary:hover, .more-tools > div > form > button:hover { border-color: var(--accent); background: var(--surface); }
+.more-tools details > summary::-webkit-details-marker { display: none; }
+.more-tools details, .more-tools details[open] { display: block; min-width: 0; margin: 0; }
+.more-tools details > form { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; margin: 0.4rem 0 0; padding: 0; border: 0; background: none; }
+.more-tools details :is(select, input, textarea) { width: 100%; }
+.more-tools .share { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem 0.75rem; }
+.more-tools .share > :is(.muted, input) { grid-column: 1 / -1; }
+.more-tools .share .btn { min-height: 2.25rem; padding: 0.25rem 0.5rem; border-radius: var(--radius-sm); font: 500 var(--t-sm)/1.3 var(--font-body); white-space: normal; }
 .recipe-tabs .hub-tabs { position: sticky; top: 68px; z-index: 5; background: var(--bg); }
 @media (max-width: 900px) { .recipe-tabs .hub-tabs { top: 60px; } }
 .recipe-preview :is(#loai-da, #muc-thanh-phan, #muc-cach-lam) { scroll-margin-top: 90px; }
@@ -1029,17 +1041,18 @@ input.search-pill { min-height: 2.75rem; }
 .pct-box { display: inline-block; min-width: 4.5rem; text-align: center; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 0.2rem 0.6rem; background: var(--surface-low); font-variant-numeric: tabular-nums; }
 .formula-card > p { margin: 0.75rem 1.25rem; }
 .formula-actions { padding: 0 1.25rem 1.1rem; position: relative; }
-.formula-tools { position: relative; margin-top: 0.75rem; }
-.formula-actions > .recipe-more > summary { display: flex; }
-.formula-actions .recipe-more-body { left: 1.25rem; right: 1.25rem; text-align: left; white-space: normal; }
+.formula-actions.bare { padding: 0; margin-top: 0.75rem; }
+.formula-tools { margin-top: 0.75rem; }
 .finish-list.bare { padding: 0; }
 .finish-list.bare > li > .icon { flex: none; }
 .finish-list.bare > li > a { flex: 0 0 9rem; }
 @media (max-width: 640px) { .finish-list.bare > li > a { flex-basis: 6.5rem; } }
-/* Các nút chia đều hàng, không để hở cuối hàng */
-.formula-actions > * { flex: 1 1 30%; justify-content: center; text-align: center; white-space: nowrap; }
-.formula-actions .btn { padding-inline: 0.6rem; }
-.formula-actions form .btn { width: 100%; justify-content: center; line-height: inherit; }
+/* Ba nút một hàng rộng bằng nhau, hàng cuối thiếu nút thì giãn ra cho kín; cột hẹp thì hai nút một hàng */
+.formula-actions { container-type: inline-size; align-items: stretch; }
+.formula-actions > * { flex: 1 1 calc((100% - 1rem) / 3); justify-content: center; min-width: 0; text-align: center; white-space: nowrap; }
+.formula-actions .btn { padding-inline: 0.4rem; font-size: 0.9375rem; }
+@container (max-width: 42rem) { .formula-actions > * { flex-basis: calc((100% - 0.5rem) / 2); } .formula-actions .btn { min-height: 2.75rem; font-size: var(--t-sm); white-space: normal; } }
+.formula-actions form .btn { width: 100%; height: 100%; justify-content: center; line-height: inherit; }
 @media (max-width: 640px) {
   .formula-toolbar { padding: 0.75rem; }
   .total-pill { margin-left: 0; }
