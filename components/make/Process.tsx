@@ -142,7 +142,7 @@ export function TempChart({ p }: { p: TempProfile }) {
         Ước lượng cho mẻ 100–200 g trong nồi cách thuỷ, khuấy nguội trong chậu nước mát. Mẻ lớn hơn nguội chậm hơn: luôn đo nhiệt độ thật trong cốc.
       </figcaption>
       <details className="viz-table small">
-        <summary>Xem dạng bảng</summary>
+        <summary className="link-btn">Xem dạng bảng</summary>
         <table className="compare-table">
           <thead><tr><th>Giai đoạn</th><th className="num">Từ phút</th><th className="num">Đến phút</th></tr></thead>
           <tbody>{p.spans.map((s) => <tr key={s.label}><td>{s.label}</td><td className="num">{Math.round(s.from)}</td><td className="num">{Math.round(s.to)}</td></tr>)}

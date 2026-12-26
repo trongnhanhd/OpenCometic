@@ -126,14 +126,16 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
   const second = skip
     ? <button type="button" className="link-btn small" onClick={() => onSkip!(next!)}>Bỏ qua</button>
     : alt?.end ? <FinishForm slug={alt.end} text={alt.text} className="link-btn small" />
-    : alt && alt.href !== path && <Link prefetch={false} className="small" href={alt.href} onClick={close}>{alt.text}</Link>
+    : alt && alt.href !== path && <Link prefetch={false} className="link-btn small" href={alt.href} onClick={close}>{alt.text}</Link>
 
   const dot = (i: number, row: Row) => (
     <span className={`jdot ${idle ? 'off' : row.tone}${row.next ? ' next' : ''}${row.seen ? ' seen' : ''}`} aria-hidden="true"><Icon name={row.tone === 'done' && !idle ? 'check_circle' : ICONS[STOPS[i].key]} /></span>
   )
+  /** Trang của một bước; bước đang dừng thì quay lại đúng trang vừa rời */
+  const hrefOf = (i: number) => (!standing && i === at && trip ? trip.url : stops[i].href)
   /** Đi tới một bước: trong trình soạn thì mở ngay tại chỗ, còn lại mở trang của bước đó; chưa có trang để mở thì chỉ ra trong bảng việc */
   const toStop = (i: number, inside: React.ReactNode, props: { className?: string; 'aria-label'?: string; title?: string }) => {
-    const href = !standing && i === at && trip ? trip.url : stops[i].href
+    const href = hrefOf(i)
     if (onGo && i < EDITOR_STOPS) return <button type="button" {...props} onClick={() => goStop(i)}>{inside}</button>
     return href ? <Link prefetch={false} {...props} href={href} onClick={close}>{inside}</Link> : <button type="button" {...props} onClick={() => point(i)}>{inside}</button>
   }
@@ -143,7 +145,7 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
       {open && (
         <div className="jboard" id={id}>
           <header>
-            <div>
+            <div className="jboard-name">
               <h2>{idle ? '9 bước tạo công thức' : title}</h2>
               <p className="small muted">
                 {!idle && <><span className="jtag">{journey.label}</span> {journey.mode === 'follow' ? 'Đã xem' : 'Xong'} {done}/{STOPS.length} bước</>}
@@ -151,7 +153,7 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
               </p>
             </div>
             <div className="jboard-act">
-              {journey.fix && !guest && !onGo && journey.fix.href !== path && <Link prefetch={false} className="small" href={journey.fix.href} onClick={close}>{journey.fix.text}</Link>}
+              {journey.fix && !guest && !onGo && journey.fix.href !== path && <Link prefetch={false} className="link-btn small" href={journey.fix.href} onClick={close}>{journey.fix.text}</Link>}
               {second}
               {trip && trip.seen.length > 1 && journey.mode !== 'new' && !onGo && <button type="button" className="link-btn small" onClick={() => updateTrips((t) => record(restart(t, key)))}>Đi lại từ đầu</button>}
               <button type="button" className="icon-btn" aria-label="Đóng bảng việc" onClick={() => { close(); more.current?.focus() }}><Icon name="close" /></button>
@@ -164,16 +166,18 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
                 <ol start={gi * 3 + 1}>
                   {rows.slice(gi * 3, gi * 3 + 3).map((row, k) => {
                     const i = gi * 3 + k
-                    const subs = subsOf(i, market, (opened && decodeURIComponent(opened)) ?? slug, foreign ? undefined : slug, guest).filter((x) => x.sub.title !== STOPS[i].title)
+                    // Trang đã có nút mở ở tên bước hoặc ở việc cần làm thì không ghi lại lần nữa
+                    const shown = [onGo && i < EDITOR_STOPS ? undefined : hrefOf(i), ...row.tasks.map((t) => t.cta && t.href)]
+                    const subs = subsOf(i, market, (opened && decodeURIComponent(opened)) ?? slug, foreign ? undefined : slug, guest).filter((x) => x.sub.title !== STOPS[i].title && !shown.includes(x.href))
                     const soft = row.tasks.every((t) => t.soft)
                     return (
                       <li key={STOPS[i].key} id={`${id}-${i}`} className={`jstep ${idle ? 'off' : row.tone}${row.next ? ' next' : ''}${i === spot ? ' spot' : ''}`} aria-current={i === here ? 'step' : undefined}>
-                        <div className="jstep-head">
-                          {toStop(i, <>{dot(i, row)}<strong>{i + 1}. {STOPS[i].title}</strong></>, { className: 'jstep-go' })}
+                        {toStop(i, <>
+                          {dot(i, row)}<strong>{i + 1}. {STOPS[i].title}</strong>
                           {!idle && <span className="jstates">{stops[i].changed && <span className="jstate unsaved">Chưa lưu</span>}<span className="jstate">{row.text}</span></span>}
-                        </div>
+                        </>, { className: 'jstep-go' })}
                         {i === spot && stops[i].lock && <p className="jlock small" role="status"><Icon name="lock" /> {stops[i].lock}</p>}
-                        {row.tasks.length > 0 && (
+                        {row.tasks.length === 0 ? <p className="jhint muted">{STOPS[i].hint}</p> : (
                           <ul className="jtasks">
                             {row.tasks.map((t) => {
                               const mark = sameTask(t, next) && !idle
@@ -221,7 +225,7 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
                 ? <><span className="jcap"><i className="done" /> {finished ? 'Đã xong hết' : 'Đã xong phần chính'}</span><strong>{title}</strong></>
                 : <>
                     <span className="jcap"><i className="now" /> {standing ? rows[at].text : 'Đang dừng ở'}<span className="jstepno"> · bước {at + 1}/{STOPS.length}</span>{stops.some((s) => s.changed) && <span className="warn-text"> · chưa lưu</span>}</span>
-                    {standing || !trip ? <strong>{doing}</strong> : <Link prefetch={false} href={trip.url}><strong>{doing}</strong> <span className="small">Quay lại</span></Link>}
+                    {standing || !trip ? <strong>{doing}</strong> : <span className="jback"><strong>{doing}</strong><Link prefetch={false} className="link-btn small" href={trip.url}>Quay lại</Link></span>}
                   </>}
             </div>
             <div className="jcell then">

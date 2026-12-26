@@ -179,7 +179,7 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
               </ul>
             )}
             <details open={due.length > 0}>
-              <summary className="small">Ghi nhật ký</summary>
+              <summary className="link-btn">Ghi nhật ký</summary>
               <form action={saveCheck} className="batch-check-form small">
                 <input type="hidden" name="make_id" value={m.id} />
                 <div className="batch-fields">

@@ -40,7 +40,7 @@ export function Chart(props: { title: string; sub?: ReactNode; legend?: ReactNod
         </div>
       )}
       <details className="viz-table">
-        <summary>Xem dạng bảng</summary>
+        <summary className="link-btn">Xem dạng bảng</summary>
         {props.table}
       </details>
     </section>

@@ -27,7 +27,7 @@ export default function FixPanel({ rule, dossier: d, snap, materials, claimHits,
   const back = `muc-${rule.no}`
   const url = (p: string | null) => (p ? signed.get(p) : undefined)
   const hidden = <><input type="hidden" name="id" value={d.id} /><input type="hidden" name="back" value={back} /></>
-  const more = rule.fix && <Link className="small" href={rule.fix.href}>{rule.fix.label} →</Link>
+  const more = rule.fix && <Link className="link-btn small" href={rule.fix.href}>{rule.fix.label}</Link>
 
   switch (rule.no) {
     case 1:
