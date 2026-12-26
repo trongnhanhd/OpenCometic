@@ -48,7 +48,7 @@ export default function SkinPlan({ p, profileId }: { p: ProfileInput; profileId?
 
       <details className="mt-s">
         <summary className="small"><strong>Khung công thức gợi ý: {sk.baseName}</strong> · 100 g · pH {phText(sk.ph)}</summary>
-        {sk.why.length > 0 && <p className="muted small m-xs">Chọn nền vì {sk.why.join('; ')}.</p>}
+        {sk.why.length > 0 && <p className="muted small m-xs">Chọn nền vì {sk.why.join('; ')}. <Link href="/nen#ket-qua">Xem các dạng nền khác</Link></p>}
         <table className="compare-table mt-s">
           <thead><tr><th>Pha</th><th>Nguyên liệu</th><th className="num">%</th><th>Ghi chú</th></tr></thead>
           <tbody>

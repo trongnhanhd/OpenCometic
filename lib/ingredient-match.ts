@@ -4,7 +4,8 @@
  */
 import { groupOf, type LabData, type LabIngredient } from './lab'
 import type { RankRow } from './skin-rank'
-import { ACTIVES, chooseBase, judgeActive, type ProfileInput } from './skin-research'
+import { ACTIVES, judgeActive, type ProfileInput } from './skin-research'
+import { bestBase } from './bases'
 import { EMOLLIENTS } from './optimize'
 import { signalText, type IngSignal } from './feedback-insight'
 
@@ -51,15 +52,16 @@ export function traitNeeds(data: LabData, p: ProfileInput): TraitNeed[] {
 }
 
 /** Nhận định ngắn về hồ sơ: nền nên chọn, kết cấu, điều cần tránh */
-export function profileInsights(p: ProfileInput): { base: string; points: string[] } {
-  const b = chooseBase(p)
-  const base = { gel: 'Gel hoặc serum nước, ít hoặc không dầu', lotion: 'Lotion mỏng, dầu nhẹ khoảng 5–12%', cream: 'Kem giàu dưỡng, dầu và bơ 15–25%' }[b.base]
-  const points = [...b.why]
+export function profileInsights(p: ProfileInput): { base: string; baseId: string; points: string[] } {
+  const top = bestBase(p)
+  const oil = top.base.oil[1] === 0 ? 'không dầu' : `dầu ${String(top.base.oil[0]).replace('.', ',')}–${String(top.base.oil[1]).replace('.', ',')}%`
+  const base = `${top.base.name} (${oil})`
+  const points = [...top.pros]
   if (p.sensitivity !== 'low') points.push('da nhạy cảm: tránh hương liệu, tinh dầu, axit mạnh; mỗi lần chỉ thêm một hoạt chất mới')
   if (p.sun_exposure === 'high') points.push('tiếp xúc nắng nhiều: ưu tiên chống oxy hoá, dùng axit và retinoid buổi tối, luôn kèm kem chống nắng')
   if (p.pregnant_or_nursing) points.push('mang thai hoặc cho con bú: loại retinoid, hạn chế axit nồng độ cao')
   if (p.preferences.includes('vegan')) points.push('thuần chay: loại sáp ong và nguyên liệu gốc động vật')
-  return { base, points }
+  return { base, baseId: top.base.id, points }
 }
 
 /** Mức dùng để chấm: giữa khoảng thường dùng, không quá mức "đủ liều" của đặc tính */

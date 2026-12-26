@@ -33,6 +33,7 @@ export const SECTIONS = [
   {
     key: 'tao', label: 'Tạo công thức',
     tabs: [
+      { href: '/nen', label: 'Dạng nền', icon: 'layers', hint: 'Chọn nền trước khi chọn hoạt chất' },
       { href: '/lab', label: 'Phòng pha chế', icon: 'blender' },
       { href: '/recipes/new', label: 'Tạo công thức', icon: 'edit', member: true },
       { href: '/recipes/dong-gop', label: 'Đóng góp công thức', icon: 'share', member: true },

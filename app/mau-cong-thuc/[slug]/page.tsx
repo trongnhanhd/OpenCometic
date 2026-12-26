@@ -20,6 +20,7 @@ import { OPEN_TEMPLATES, PRO_TEMPLATES, isProTemplate } from '@/lib/template-lis
 import { templateArt, templateShape } from '@/lib/template-art'
 import { TEMPLATE_PLANT } from '@/lib/tile-icons'
 import { loadTemplateIngredients } from '@/lib/template-load'
+import { baseById, baseOfTemplate } from '@/lib/bases'
 
 export const dynamic = 'force-dynamic'
 type Props = { params: Promise<{ slug: string }> }
@@ -123,6 +124,7 @@ export default async function TemplatePage({ params }: Props) {
             <span className="chip">{t.level}</span>
             <span className="chip">{t.productType === 'rinse_off' ? 'Rửa trôi' : 'Lưu trên da'}</span>
             <span className="chip">{t.water ? 'Có nước' : 'Khan (không nước)'}</span>
+            <Link className="chip" href={`/nen#${baseOfTemplate(t)}`}><Icon name="layers" /> Nền: {baseById(baseOfTemplate(t))!.name}</Link>
             <span className="chip">Hạn sau mở nắp: {t.pao} tháng</span>
           </div>
           {!t.notRecommended && (
