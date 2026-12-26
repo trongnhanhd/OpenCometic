@@ -87,6 +87,11 @@ export default function SkinResearchPage() {
         <details id="nguon-tham-khao-chinh" className="doc-fold">
           <summary><h2>Nguồn tham khảo chính</h2></summary>
           <ul className="small">
+            <li>Kolbe L và cộng sự cùng các thử nghiệm sau đó về 4-n-butylresorcinol; thử nghiệm nhãn mở 52 người bôi kem 0,3% hai lần mỗi ngày 8 tuần, điểm nám mMASI giảm khoảng 56% (Clinical, Cosmetic and Investigational Dermatology 2016).</li>
+            <li>Tổng quan về ergothioneine trong da, Antioxidants 2023: cơ chế rõ nhưng còn thiếu bằng chứng trên người cho đường bôi.</li>
+            <li>Tổng quan các thử nghiệm lâm sàng dùng melatonin bôi ngoài da, International Journal of Molecular Sciences 2024.</li>
+            <li>Thử nghiệm 2024 về sữa dưỡng chứa axit succinic và niacinamide cho mụn lưng mức nhẹ đến vừa (kết quả đo trên cả công thức, không riêng axit succinic).</li>
+            <li>Nghiên cứu thí điểm về serum EGF cho bọng mắt, Journal of Cosmetic Dermatology 2015.</li>
             <li>Bộ An toàn Thực phẩm và Dược phẩm Hàn Quốc (MFDS), danh mục hoạt chất mỹ phẩm chức năng: làm sáng (arbutin 2–5%, ethyl ascorbyl ether 1–2%, ascorbyl glucoside 2%, magie ascorbyl phosphat 3%, niacinamide 2–5%, alpha-bisabolol 0,5%, ascorbyl tetraisopalmitate 2%, chiết xuất cam thảo tan dầu 0,05%) và cải thiện nếp nhăn (retinol 2.500 IU/g, retinyl palmitat 10.000 IU/g, adenosine 0,04%, polyethoxylated retinamide 0,05–0,2%).</li>
             <li>Dhaliwal S và cộng sự, Prospective, randomized, double-blind assessment of topical bakuchiol and retinol for facial photoageing, British Journal of Dermatology 2019 (44 người, 12 tuần, bakuchiol 0,5% ngang retinol 0,5% mà ít bong rát hơn).</li>
             <li>Bylka W và cộng sự, Centella asiatica in cosmetology, Postepy Dermatologii i Alergologii 2013; cùng các tổng quan về madecassoside, asiaticoside và hỗn hợp TECA (bằng chứng lâm sàng còn mỏng, chủ yếu nghiên cứu lành vết thương).</li>

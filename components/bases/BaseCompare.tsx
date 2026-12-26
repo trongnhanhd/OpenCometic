@@ -104,12 +104,19 @@ export function BaseActiveChart({ cmp, fit = [] }: { cmp: ActiveCompare; fit?: s
       id="bieu-do-nen"
       title={`Đưa ${bare(active.name)} vào da: so giữa ${rows.length} dạng nền`}
       sub={
-        <>
-          Thang 0–100 tính từ phương trình Potts–Guy cho khối lượng phân tử {active.perm ? vn(active.perm.mw, 0) : '?'} Da và logP{' '}
-          {active.perm ? vn(active.perm.logp, 2) : '?'}, nhân với nồng độ dùng được trong nền, tỷ lệ axit tự do ở pH nền đặt được
-          và hệ số nền. Vạch 30 và 55 là ranh giới “thấm ít”, “thấm khá” và “thấm tốt”. Con số để so các nền với nhau,
-          không phải lượng hoạt chất thật vào da.
-        </>
+        active.perm ? (
+          <>
+            Thang 0–100 tính từ phương trình Potts–Guy cho khối lượng phân tử {vn(active.perm.mw, 0)} Da và logP{' '}
+            {vn(active.perm.logp, 2)}, nhân với nồng độ dùng được trong nền, tỷ lệ axit tự do ở pH nền đặt được
+            và hệ số nền. Vạch 30 và 55 là ranh giới “thấm ít”, “thấm khá” và “thấm tốt”. Con số để so các nền với nhau,
+            không phải lượng hoạt chất thật vào da.
+          </>
+        ) : (
+          <>
+            Chưa có khối lượng phân tử và logP cho chất này nên không tính được thang thấm 0–100. Bảng dưới vẫn cho biết
+            nền nào mang được chất, dùng ở nồng độ nào, pH đặt được bao nhiêu và giữ hoạt tính ra sao.
+          </>
+        )
       }
       legend={
         <>
