@@ -31,6 +31,7 @@ const STATIC_PAGES: { path: string; priority: number; freq: MetadataRoute.Sitema
   { path: '/chat-tay-rua', priority: 0.6, freq: 'monthly' },
   { path: '/nhu-hoa', priority: 0.6, freq: 'monthly' },
   { path: '/tinh-dau', priority: 0.6, freq: 'monthly' },
+  { path: '/chong-oxy-hoa', priority: 0.6, freq: 'monthly' },
   { path: '/lab', priority: 0.6, freq: 'monthly' },
   { path: '/skin-match', priority: 0.6, freq: 'monthly' },
   { path: '/equipment', priority: 0.6, freq: 'monthly' },

@@ -255,7 +255,7 @@ export function oxidationIssues(
 /** Lọc chất chống oxy hoá theo pha và theo yêu cầu thiên nhiên */
 export function pickAntioxidants(opts: { phase?: Phase; protects?: Protects; natural?: boolean; limit?: number } = {}): Antioxidant[] {
   const { phase, protects, natural = false, limit } = opts
-  let list = ANTIOXIDANTS.filter((a) => {
+  const list = ANTIOXIDANTS.filter((a) => {
     if (a.protects === 'không') return false
     if (protects && a.protects !== protects) return false
     if (phase && a.phase !== phase && a.phase !== 'cả hai') return false
@@ -269,7 +269,7 @@ export function pickAntioxidants(opts: { phase?: Phase; protects?: Protects; nat
 /** Lọc chất chelat theo pH và theo yêu cầu thiên nhiên */
 export function pickChelators(opts: { ph?: number | null; natural?: boolean; limit?: number } = {}): Chelator[] {
   const { ph = null, natural = false, limit } = opts
-  let list = CHELATORS.filter((c) => {
+  const list = CHELATORS.filter((c) => {
     if (ph != null && (ph < c.phMin || ph > c.phMax)) return false
     if (natural && !c.natural) return false
     return true
