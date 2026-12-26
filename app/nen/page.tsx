@@ -3,6 +3,10 @@ import Link from 'next/link'
 import Icon from '@/components/Icon'
 import OpenOnHash from '@/components/OpenOnHash'
 import { BASES, DAILY, FAMILY, PHASE_NAME, activeFit, baseOfTemplate, rankBases, type BaseForm, type BaseScore } from '@/lib/bases'
+import { comparableActives, compareActive, type LibRow } from '@/lib/base-compare'
+import { ActiveSearch, BaseActiveCards, BaseActiveChart } from '@/components/bases/BaseCompare'
+import { PermeationChart } from '@/components/optimize/OptimizeCharts'
+import { loadLabData } from '@/lib/lab-load'
 import { ACTIVES, type ProfileInput } from '@/lib/skin-research'
 import { labParam, starterRows, templateBySlug } from '@/lib/formula-templates'
 import { OPEN_TEMPLATES } from '@/lib/template-list'
@@ -18,7 +22,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/nen' },
 }
 
-type SP = SkinParams & { ht?: string | string[] }
+type SP = SkinParams & { ht?: string | string[]; hc?: string | string[] }
 const num = (x: number) => String(x).replace('.', ',')
 const pct = (b: BaseForm) => (b.oil[0] === b.oil[1] ? `${num(b.oil[0])}%` : `${num(b.oil[0])}–${num(b.oil[1])}%`)
 /** Thứ tự hoạt chất trong ô chọn: hoạt chất đưa được vào nền chung mới có ý nghĩa ở đây */
@@ -35,6 +39,33 @@ export default async function BasePage({ searchParams }: { searchParams: Promise
   const p: ProfileInput | null = saved ?? manual
   const wanted = arr(sp.ht).filter((id) => ACTIVES[id] && ACTIVES[id].phase !== 'none').slice(0, 4)
   const ranked = p ? rankBases(p, wanted) : null
+
+  // Danh mục hoạt chất so sánh được: pha hoà tan và khoảng pH từ bảng nghiên cứu, tên và liều từ thư viện nguyên liệu
+  const lab = await loadLabData()
+  const libs = new Map<string, LibRow>(lab.ingredients.map((i) => [i.id, { id: i.id, name_vi: i.name_vi, inci: i.inci, typical_min: i.typical_min, typical_max: i.typical_max }]))
+  const actives = comparableActives(libs)
+  const hc = arr(sp.hc)[0] ?? null
+  const picked = hc ? actives.find((a) => a.id === hc) ?? null : null
+  const cmp = picked ? compareActive(picked) : null
+  // Nền nào trong số nền mang được hoạt chất này hợp hồ sơ da nhất
+  const fitBest = ranked && cmp ? ranked.filter((x) => !x.blocked && cmp.ok.some((r) => r.base.id === x.base.id))[0] ?? null : null
+  // Khung của từng nền, đã thêm sẵn hoạt chất ở liều dùng được, để mở thẳng trong phòng pha chế
+  const labHrefs: Record<string, string> = {}
+  if (cmp) {
+    for (const r of cmp.ok) {
+      const t = templateBySlug(r.base.example)
+      const rows = t ? starterRows(t) : []
+      if (!t || !rows.length) continue
+      labHrefs[r.base.id] = `/lab?${new URLSearchParams({ src: 'template', f: labParam(withActive(rows, cmp.active.id, r.dose)), pt: t.productType })}`
+    }
+  }
+  // Giữ lại lựa chọn hồ sơ khi bấm sang hoạt chất khác
+  const keep = new URLSearchParams()
+  if (saved) keep.set('hs', saved.id)
+  if (manual?.skin_type) keep.set('st', manual.skin_type)
+  if (manual?.climate_zone) keep.set('cz', manual.climate_zone)
+  for (const x of arr(sp.pref)) keep.append('pref', x)
+  for (const x of wanted) keep.append('ht', x)
   const daily = ranked?.filter((x) => DAILY.includes(x.base.id)) ?? []
   const other = ranked?.filter((x) => !DAILY.includes(x.base.id)) ?? []
 
@@ -133,6 +164,45 @@ export default async function BasePage({ searchParams }: { searchParams: Promise
         </section>
       )}
 
+      <section id="so-nen" className="base-cmp">
+        <h2>So các nền trên cùng một hoạt chất</h2>
+        <p className="small muted">
+          Chọn một hoạt chất, trang tính lại cả {BASES.length} dạng nền: nền nào mang được, dùng được tới bao nhiêu phần trăm,
+          đặt pH nào, đưa vào da được tới đâu và giữ hoạt tính bao lâu. Số liệu phân tử và phép tính độ thấm dùng chung
+          bộ máy với <Link href="/lab">phòng pha chế</Link>.
+        </p>
+        <ActiveSearch items={actives} current={picked?.id ?? null} qs={keep.toString()} />
+        {cmp && picked ? (
+          <>
+            <p className="base-cmp-verdict">{cmp.verdict}</p>
+            {picked.note && <p className="small muted m-0">{picked.note}</p>}
+            {fitBest && (
+              <p className="small m-0">
+                <Icon name="face" /> Trong những nền mang được {bare(picked.name)}, nền hợp hồ sơ da của bạn nhất là{' '}
+                <Link href={`#${fitBest.base.id}`}><strong>{fitBest.base.name}</strong></Link>
+                {fitBest.pros.length > 0 && <>: {fitBest.pros.slice(0, 2).join('; ')}</>}.
+              </p>
+            )}
+            <div className="base-cmp-charts">
+              <BaseActiveChart cmp={cmp} />
+              {cmp.point && <PermeationChart actives={[{ ...cmp.point, name: bare(cmp.point.name) }]} />}
+            </div>
+            <h3>Nền hợp nhất cho {bare(picked.name)}</h3>
+            <BaseActiveCards cmp={cmp} labHrefs={labHrefs} />
+            <p className="small muted">
+              Cách tính: mỗi nền được dựng thành một khung đại diện với phần giữ ẩm giống hệt nhau (nước và glycerin 4%),
+              nên chênh lệch chỉ đến từ lượng dầu, lớp bơ sáp khoá ẩm, chất tạo bọt và khoảng pH nền làm được.
+              Khung này không có chất tăng thấm: công thức thật thêm propanediol 3–5% thì thấm hơn con số ở đây,
+              nhiều nhất là gấp 2,2 lần. Xem <Link href="/toi-uu">tối ưu công thức</Link> để tính trên công thức thật của bạn.
+            </p>
+          </>
+        ) : (
+          <p className="small muted">
+            Chưa chọn hoạt chất nào. Gõ tên hoạt chất ở ô trên, hoặc bấm một tên trong danh mục {actives.length} hoạt chất.
+          </p>
+        )}
+      </section>
+
       <section id="bang-so-sanh">
         <h2>So sánh {BASES.length} dạng nền</h2>
         <div className="table-wrap">
@@ -183,7 +253,10 @@ export default async function BasePage({ searchParams }: { searchParams: Promise
               <p className="small m-0"><strong>Giữ và đóng gói:</strong> {b.keep}</p>
               <p className="small m-0">
                 <strong>Hoạt chất hay dùng ở nền này:</strong>{' '}
-                {PICKABLE.filter((a) => activeFit(b.id, a.id).ok).slice(0, 8).map((a) => a.name.replace(/\s*\(.*\)$/, '')).join(', ') || 'không có hoạt chất nào trong thư viện vào được nền này'}.
+                {PICKABLE.filter((a) => activeFit(b.id, a.id).ok).slice(0, 8).map((a, i) => (
+                  <span key={a.id}>{i > 0 && ', '}<Link href={`/nen?hc=${a.id}#so-nen`}>{bare(a.name)}</Link></span>
+                ))}
+                {PICKABLE.every((a) => !activeFit(b.id, a.id).ok) && 'không có hoạt chất nào trong thư viện vào được nền này'}.
               </p>
               <p className="row wrap-row m-xs">
                 {t && <Link className="btn secondary pill small-btn" href={`/mau-cong-thuc/${t.slug}`}><Icon name="layers" /> Mẫu: {t.name}</Link>}
@@ -201,6 +274,7 @@ export default async function BasePage({ searchParams }: { searchParams: Promise
         <h2>Hoạt chất nào vào được nền nào</h2>
         <p className="small muted">
           Một hoạt chất chỉ vào được nền có đúng pha hoà tan nó, và nền đó phải làm được khoảng pH nó cần.
+          Bấm tên hoạt chất để <Link href="#so-nen">so cả {BASES.length} nền trên hoạt chất đó</Link>.
           Chi tiết nồng độ và bằng chứng ở trang <Link href="/skin-research">Nghiên cứu hồ sơ da</Link>.
         </p>
         <div className="table-wrap">
@@ -211,7 +285,7 @@ export default async function BasePage({ searchParams }: { searchParams: Promise
                 const fits = BASES.filter((b) => activeFit(b.id, a.id).ok)
                 return (
                   <tr key={a.id}>
-                    <td>{a.name}</td>
+                    <td><Link href={`/nen?hc=${a.id}#so-nen`}>{a.name}</Link></td>
                     <td className="small">{PHASE_NAME[a.phase]}</td>
                     <td className="num">{a.phMin != null ? `${num(a.phMin)}–${num(a.phMax ?? 7)}` : <span className="muted">–</span>}</td>
                     <td className="small">{fits.map((b, i) => <span key={b.id}>{i > 0 && ', '}<Link href={`#${b.id}`}>{b.name.replace(/\s*\(.*\)$/, '')}</Link></span>)}</td>
@@ -242,6 +316,20 @@ export default async function BasePage({ searchParams }: { searchParams: Promise
       </section>
     </article>
   )
+}
+
+/** Bỏ phần trong ngoặc của tên hoạt chất hoặc tên nền cho câu văn gọn */
+const bare = (n: string) => n.replace(/\s*\(.*\)$/, '')
+
+/**
+ * Thêm hoạt chất vào khung công thức của một nền: trừ đúng lượng đó ở dòng lớn nhất
+ * (nước với nền có nước, dầu nền với nền khan) để tổng vẫn là 100%.
+ */
+function withActive(rows: { id: string; pct: number }[], id: string, pct: number) {
+  if (rows.some((r) => r.id === id) || !rows.length) return rows
+  const big = rows.reduce((b, r, i) => (r.pct > rows[b].pct ? i : b), 0)
+  const out = rows.map((r, i) => (i === big ? { ...r, pct: Math.max(0, Math.round((r.pct - pct) * 1000) / 1000) } : r))
+  return [...out, { id, pct }]
 }
 
 /** Ba thanh cảm giác 0–10 của một nền */

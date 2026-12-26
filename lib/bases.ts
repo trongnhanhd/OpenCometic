@@ -267,20 +267,29 @@ export const PHASE_NAME: Record<ActivePhase, string> = {
   none: 'cần sản phẩm riêng',
 }
 
+/**
+ * Nền có mang được một chất với pha hoà tan và khoảng pH như vậy không, và vì sao không.
+ * Nhận thẳng pha và khoảng pH nên dùng được cho cả hoạt chất chưa có trong bảng ACTIVES.
+ */
+export function phaseFit(b: BaseForm, a: { phase: ActivePhase; phMin?: number | null; phMax?: number | null }): { ok: boolean; why?: string } {
+  if (a.phase === 'none') return { ok: false, why: 'Hoạt chất này cần sản phẩm riêng, không đưa vào nền chung' }
+  if (!b.carries.includes(a.phase)) {
+    if (a.phase === 'oil') return { ok: false, why: 'Tan trong dầu, nền không có pha dầu' }
+    if (a.phase === 'solvent') return { ok: false, why: 'Phải hoà dung môi rồi cho vào pha nước, nền không có pha nước' }
+    if (a.phase === 'cool') return { ok: false, why: 'Tan trong nước, nền không có nước' }
+    return { ok: false, why: 'Tan trong nước, nền không có nước' }
+  }
+  if (b.ph && a.phMin != null && a.phMax != null && (a.phMax < b.ph[0] || a.phMin > b.ph[1]))
+    return { ok: false, why: `Cần pH ${a.phMin}–${a.phMax}, ngoài khoảng pH ${b.ph[0]}–${b.ph[1]} của nền này` }
+  return { ok: true }
+}
+
 /** Nền có mang được hoạt chất này không, và vì sao không */
 export function activeFit(baseId: string, activeId: string): { ok: boolean; why?: string } {
   const b = baseById(baseId)
   const a = ACTIVES[activeId]
   if (!b || !a) return { ok: false, why: 'Không có trong thư viện' }
-  if (a.phase === 'none') return { ok: false, why: 'Hoạt chất này cần sản phẩm riêng, không đưa vào nền chung' }
-  if (!b.carries.includes(a.phase)) {
-    if (a.phase === 'oil') return { ok: false, why: 'Tan trong dầu mà nền này không có pha dầu' }
-    if (a.phase === 'solvent') return { ok: false, why: 'Phải hoà trong dung môi rồi cho vào pha nước, nền này không có pha nước' }
-    return { ok: false, why: 'Tan trong nước mà nền này không có nước' }
-  }
-  if (b.ph && a.phMin != null && a.phMax != null && (a.phMax < b.ph[0] || a.phMin > b.ph[1]))
-    return { ok: false, why: `Cần pH ${a.phMin}–${a.phMax}, ngoài khoảng pH ${b.ph[0]}–${b.ph[1]} của nền này` }
-  return { ok: true }
+  return phaseFit(b, a)
 }
 
 /** Các nền mang được một hoạt chất */

@@ -75,7 +75,7 @@ const GUMS: Record<string, { body: number; feel: string; slimyAbove?: number }> 
 // Khả năng thấm của hoạt chất
 // ---------------------------------------------------------------------------
 /** mw: khối lượng phân tử (Da), logp: hệ số phân bố octanol/nước, pka: của nhóm axit, ion: dạng ion ở pH da */
-type Perm = { mw: number; logp: number; pka?: number; polymer?: boolean; ion?: boolean; label?: string; family?: string }
+export type Perm = { mw: number; logp: number; pka?: number; polymer?: boolean; ion?: boolean; label?: string; family?: string }
 export const PERMEATION: Record<string, Perm> = {
   // Axit tẩy da chết
   ing_glycolic_acid: { mw: 76, logp: -1.11, pka: 3.83, family: 'AHA' },

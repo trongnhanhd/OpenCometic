@@ -2120,7 +2120,7 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
    Bảng màu đã kiểm tra bằng validate_palette (sáng trên #FFFFFF, tối trên #1B211E):
    7 màu phân loại theo thứ tự cố định, cặp phân kỳ xanh–đỏ, màu trạng thái luôn đi kèm biểu tượng và nhãn.
    --------------------------------------------------------------------------- */
-:is(.lab, .history, .optimize, .skin-match, .ing-fit, .fb-insight, .skin-page, .label-charts) {
+:is(.lab, .history, .optimize, .skin-match, .ing-fit, .fb-insight, .skin-page, .label-charts, .base-page) {
   --viz-1: #257de0; --viz-2: #f47230; --viz-3: #00b894; --viz-4: #f2a600; --viz-5: #ee7fac; --viz-6: #008a17; --viz-7: #6a4ce2;
   --viz-pos: #257de0; --viz-neg: #ec4647; --viz-soft: #b6d5f8; --viz-grid: #e7e7e7; --viz-axis: #c2c2c2; --viz-mid: #efefef;
   --st-critical: #dc3c3d; --st-serious: #f18a59; --st-warning: #fbb315; --st-good: #0aac23;
@@ -2129,7 +2129,7 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .lab {
   display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 1.25rem; align-items: start;
 }
-:is(:root[data-theme='dark'], :root.auto-dark) :is(.lab, .history, .optimize, .skin-match, .ing-fit, .fb-insight, .skin-page, .label-charts) {
+:is(:root[data-theme='dark'], :root.auto-dark) :is(.lab, .history, .optimize, .skin-match, .ing-fit, .fb-insight, .skin-page, .label-charts, .base-page) {
   --viz-1: #338ced; --viz-2: #e76624; --viz-3: #00a888; --viz-4: #d28e05; --viz-5: #e24d8b; --viz-6: #0aac23; --viz-7: #9887ef;
   --viz-pos: #338ced; --viz-neg: #eb6263; --viz-soft: #24476e; --viz-grid: #303030; --viz-axis: #474747; --viz-mid: #383838;
 }
@@ -4533,3 +4533,30 @@ p.plan-note { margin-top: 0; } #goi ~ p.plan-note { margin-top: 1.5rem; }
 .base-card[open] > summary { margin-bottom: 0.2rem; }
 .base-table td:first-child { min-width: 11rem; }
 .base-rest { margin-top: 0.5rem; }
+
+/* Ô tìm hoạt chất và phần so các nền trên cùng một hoạt chất (trang /nen) */
+.base-cmp { display: grid; gap: 0.75rem; }
+.act-search { display: grid; gap: 0.6rem; }
+.act-field { display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.7rem; border: 1px solid var(--vien); border-radius: 999px; background: var(--card); }
+.act-field:focus-within { border-color: var(--deep); box-shadow: 0 0 0 2px color-mix(in srgb, var(--deep) 20%, transparent); }
+.act-field input { flex: 1; min-width: 0; border: 0; background: none; padding: 0.15rem 0; font-size: var(--t-sm); color: var(--ink); }
+.act-field input:focus { outline: none; }
+.act-field .icon { color: var(--muted); flex: none; }
+.act-groups { display: grid; gap: 0.5rem; }
+.act-group { display: grid; gap: 0.25rem; }
+.act-groups .chip.is-on { background: var(--la-nhat); color: var(--on-la); border-color: var(--deep); font-weight: 600; }
+.base-cmp-verdict { margin: 0; font-size: var(--t-md); }
+.base-cmp-charts { display: grid; gap: 0.75rem; align-items: start; }
+.act-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.base-cmp-list { display: grid; gap: 0.5rem; justify-items: start; }
+.base-cmp-list .base-cards { grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); width: 100%; }
+.base-cmp-facts { display: grid; gap: 0.25rem; }
+.base-cmp-facts > li { display: grid; grid-template-columns: 1.1rem 1fr; gap: 0.4rem; align-items: start; }
+.base-cmp-facts > li > .icon { margin-top: 0.15rem; }
+.hbar-offs { display: grid; gap: 0.15rem; margin-top: 0.6rem; padding-top: 0.5rem; border-top: 1px dashed var(--viz-axis); }
+.hbar-row.is-off { align-items: start; padding: 0.15rem 0; }
+.hbar-row.is-off .hbar-label { color: var(--muted); }
+.hbar-off { display: inline-flex; align-items: start; gap: 0.3rem; line-height: 1.35; }
+.hbar-off > .icon { flex: none; margin-top: 0.1rem; }
+.base-cmp .hbar-label { overflow-wrap: anywhere; }
+@media (max-width: 760px) { .base-cmp { --lab-label: 7rem; } .base-cmp .hbar-label { font-size: var(--t-xs); } }
