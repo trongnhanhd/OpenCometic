@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import Icon from '@/components/Icon'
 import { Chart, Swatch } from '@/components/lab/charts'
 import { GROUP_IDS, GROUP_LABEL, findActives, type ActiveCompare, type ActiveGroup, type ActiveInfo, type BaseActiveRow } from '@/lib/base-compare'
@@ -10,12 +11,16 @@ const vn = (x: number, d = 1) => x.toLocaleString('vi-VN', { maximumFractionDigi
 const bare = (n: string) => n.replace(/\s*\(.*\)$/, '')
 const pct1 = (x: number | null) => (x == null ? '–' : `${vn(x * 100, 0)}%`)
 
-/** Ô tìm hoạt chất: lọc ngay khi gõ, không cần bấm tìm; không có JavaScript thì hiện cả danh mục */
-export function ActiveSearch({ items, current, qs }: { items: ActiveInfo[]; current: string | null; qs: string }) {
+/**
+ * Ô tìm hoạt chất: lọc ngay khi gõ. Chưa gõ gì thì chỉ hiện vài hoạt chất hay dùng,
+ * cả danh mục nằm trong phần gập để trang không bị dài.
+ */
+export function ActiveSearch({ items, current, qs, popular = [] }: { items: ActiveInfo[]; current: ActiveInfo | null; qs: string; popular?: string[] }) {
   const [q, setQ] = useState('')
-  const href = (id: string) => `/nen?${qs ? `${qs}&` : ''}hc=${id}#so-nen`
-  const found = useMemo(() => findActives(items, q), [items, q])
-  const groups = GROUP_IDS.map((g) => [g, found.filter((a) => a.group === g)] as [ActiveGroup, ActiveInfo[]]).filter(([, xs]) => xs.length > 0)
+  const router = useRouter()
+  const href = (id: string) => `/nen?${qs ? `${qs}&` : ''}hc=${id}#ket-qua`
+  const found = useMemo(() => (q.trim() ? findActives(items, q) : []), [items, q])
+  const quick = popular.map((id) => items.find((a) => a.id === id)).filter((a): a is ActiveInfo => !!a)
   return (
     <div className="act-search">
       <label className="act-field">
@@ -24,40 +29,76 @@ export function ActiveSearch({ items, current, qs }: { items: ActiveInfo[]; curr
           type="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
+          onKeyDown={(e) => {
+            // Gõ xong bấm Enter là đi thẳng tới hoạt chất khớp đầu tiên, không gửi biểu mẫu hồ sơ da
+            if (e.key !== 'Enter') return
+            e.preventDefault()
+            if (found[0]) router.push(href(found[0].id))
+          }}
           placeholder={`Tìm trong ${items.length} hoạt chất: niacinamide, BHA, retinol, ceramide…`}
-          aria-label="Tìm hoạt chất để so sánh giữa các nền"
+          aria-label="Tìm hoạt chất để so sánh giữa các dạng nền"
         />
         {q && <button type="button" className="link-btn small" onClick={() => setQ('')}>Xoá</button>}
       </label>
-      {found.length === 0 ? (
-        <p className="small muted m-0">Không có hoạt chất nào khớp “{q}”. Thử tên tiếng Anh (INCI) hoặc tên nhóm, ví dụ “AHA”, “peptide”.</p>
+
+      {q.trim() ? (
+        found.length === 0 ? (
+          <p className="small muted m-0">Không có hoạt chất nào khớp “{q}”. Thử tên tiếng Anh (INCI) hoặc tên nhóm: AHA, vitamin C, peptide.</p>
+        ) : (
+          <Groups items={found} current={current} href={href} note={`${found.length} hoạt chất khớp`} />
+        )
       ) : (
-        <div className="act-groups">
-          {groups.map(([g, xs]) => (
-            <div key={g} className="act-group">
-              <h3 className="tiny muted m-0">{GROUP_LABEL[g]}</h3>
-              <div className="act-list">
-                {xs.map((a) => (
-                  <Link key={a.id} href={href(a.id)} className={`chip${a.id === current ? ' is-on' : ''}`} aria-current={a.id === current ? 'true' : undefined}>
-                    {bare(a.name)}
-                  </Link>
-                ))}
-              </div>
+        <>
+          {current ? (
+            <p className="small m-0">
+              Đang so <strong>{bare(current.name)}</strong> trên cả 14 nền.{' '}
+              <Link href={`/nen${qs ? `?${qs}` : ''}#ket-qua`} className="link-btn">Bỏ chọn</Link>
+            </p>
+          ) : (
+            <div className="act-list">
+              <span className="tiny muted">Hay dùng:</span>
+              {quick.map((a) => <Link key={a.id} href={href(a.id)} className="chip">{bare(a.name)}</Link>)}
             </div>
-          ))}
-        </div>
+          )}
+          <details className="act-all">
+            <summary className="link-btn">Xem cả {items.length} hoạt chất theo nhóm</summary>
+            <Groups items={items} current={current} href={href} />
+          </details>
+        </>
       )}
     </div>
   )
 }
 
+function Groups({ items, current, href, note }: { items: ActiveInfo[]; current: ActiveInfo | null; href: (id: string) => string; note?: string }) {
+  const groups = GROUP_IDS.map((g) => [g, items.filter((a) => a.group === g)] as [ActiveGroup, ActiveInfo[]]).filter(([, xs]) => xs.length > 0)
+  return (
+    <div className="act-groups">
+      {note && <p className="tiny muted m-0">{note}</p>}
+      {groups.map(([g, xs]) => (
+        <div key={g} className="act-group">
+          <h3 className="tiny muted m-0">{GROUP_LABEL[g]}</h3>
+          <div className="act-list">
+            {xs.map((a) => (
+              <Link key={a.id} href={href(a.id)} className={`chip${a.id === current?.id ? ' is-on' : ''}`} aria-current={a.id === current?.id ? 'true' : undefined}>
+                {bare(a.name)}
+              </Link>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 /** Biểu đồ cột ngang: cùng một hoạt chất, mỗi nền đưa vào da được bao nhiêu */
-export function BaseActiveChart({ cmp }: { cmp: ActiveCompare }) {
+export function BaseActiveChart({ cmp, fit = [] }: { cmp: ActiveCompare; fit?: string[] }) {
   const { active, rows, best } = cmp
   const hasIndex = rows.some((r) => r.index != null)
-  // Gộp các nền không mang được theo cùng một lý do, để không lặp lại một câu bảy lần
-  const offs = [...rows.filter((r) => !r.ok).reduce((m, r) => m.set(r.why!, [...(m.get(r.why!) ?? []), bare(r.base.name)]), new Map<string, string[]>())]
+  // Hoạt chất gần như không qua lớp sừng: vẽ cột không nói lên gì, thay bằng một câu
+  const flat = !rows.some((r) => (r.index ?? 0) >= 5)
   const at = (v: number) => `calc(var(--lab-label) + (100% - var(--lab-label) - var(--lab-value)) * ${v / 100})`
+  const offs = [...rows.filter((r) => !r.ok).reduce((m, r) => m.set(r.why!, [...(m.get(r.why!) ?? []), bare(r.base.name)]), new Map<string, string[]>())]
   return (
     <Chart
       id="bieu-do-nen"
@@ -66,15 +107,15 @@ export function BaseActiveChart({ cmp }: { cmp: ActiveCompare }) {
         <>
           Thang 0–100 tính từ phương trình Potts–Guy cho khối lượng phân tử {active.perm ? vn(active.perm.mw, 0) : '?'} Da và logP{' '}
           {active.perm ? vn(active.perm.logp, 2) : '?'}, nhân với nồng độ dùng được trong nền, tỷ lệ axit tự do ở pH nền đặt được
-          và hệ số nền. Vạch 30 và 55 là ranh giới “thấm ít”, “thấm khá” và “thấm tốt”. Con số để so các nền với nhau, không phải
-          lượng hoạt chất thật vào da.
+          và hệ số nền. Vạch 30 và 55 là ranh giới “thấm ít”, “thấm khá” và “thấm tốt”. Con số để so các nền với nhau,
+          không phải lượng hoạt chất thật vào da.
         </>
       }
       legend={
         <>
           <span><Swatch cls="s1" /> Nền vào da nhiều nhất</span>
           <span><Swatch cls="band" /> Các nền còn lại</span>
-          <span><Icon name="close" /> Nền không mang được hoạt chất này</span>
+          {fit.length > 0 && <span><Icon name="face" /> Hợp hồ sơ da của bạn</span>}
         </>
       }
       table={
@@ -100,13 +141,25 @@ export function BaseActiveChart({ cmp }: { cmp: ActiveCompare }) {
     >
       {(tip) => (
         <>
+          {flat ? (
+            <p className="small muted m-0">
+              {hasIndex
+                ? `Ở nền nào ${bare(active.name)} cũng dưới 5/100: phân tử này gần như không qua lớp sừng.`
+                : `${bare(active.name)} là phân tử quá lớn, ở nền nào cũng nằm lại trên bề mặt da.`}{' '}
+              Khác biệt giữa các nền vì thế nằm ở cảm giác, độ bền và loại da hợp, không ở độ thấm.
+              Số liệu từng nền vẫn có trong bảng dưới.
+            </p>
+          ) : (
           <div className="hbars">
             {hasIndex && [30, 55].map((t) => (
               <span key={t} className="hbars-rule" style={{ left: at(t) }} aria-hidden><span>{t}</span></span>
             ))}
             {rows.filter((r) => r.ok).map((r) => (
               <div key={r.base.id} className={`hbar-row${r.base.id === best?.base.id ? ' is-mine' : ''}`} {...tip.on(<RowTip r={r} />)}>
-                <span className="hbar-label">{bare(r.base.name)}</span>
+                <span className="hbar-label">
+                  {bare(r.base.name)}
+                  {fit.includes(r.base.id) && <Icon name="face" label="Hợp hồ sơ da của bạn" />}
+                </span>
                 <span className="hbar-track">
                   {r.index != null
                     ? <span className="hbar-fill" style={{ width: `${Math.max(1.5, r.index)}%` }} />
@@ -116,6 +169,7 @@ export function BaseActiveChart({ cmp }: { cmp: ActiveCompare }) {
               </div>
             ))}
           </div>
+          )}
           {offs.length > 0 && (
             <div className="hbar-offs">
               <p className="tiny muted m-0">Không mang được {bare(active.name)}:</p>
@@ -147,51 +201,5 @@ function RowTip({ r }: { r: BaseActiveRow }) {
         </>
       ) : <><br />{r.why}</>}
     </>
-  )
-}
-
-/** Bảng chi tiết dưới biểu đồ: mỗi nền một dòng, nói rõ cách làm và điểm đánh đổi */
-export function BaseActiveCards({ cmp, labHrefs }: { cmp: ActiveCompare; labHrefs: Record<string, string> }) {
-  const [all, setAll] = useState(false)
-  const rows = all ? cmp.rows : cmp.ok.slice(0, 3)
-  return (
-    <div className="base-cmp-list">
-      <ol className="plain-list base-cards">
-        {rows.map((r, i) => {
-          const href = labHrefs[r.base.id] ?? null
-          return (
-            <li key={r.base.id} className="card base-top">
-              <div className="base-top-head">
-                <span className="base-no" aria-hidden="true">{r.ok ? i + 1 : '–'}</span>
-                <div>
-                  <h4 className="m-0"><Link href={`#${r.base.id}`}>{r.base.name}</Link></h4>
-                  <p className="small muted m-0">{r.base.one}</p>
-                </div>
-              </div>
-              {r.ok ? (
-                <ul className="plain-list tight-list small base-cmp-facts">
-                  <li><Icon name="science" /> <span>Dùng <strong>{vn(r.dose, 2)}%</strong>{r.doseWhy && <span className="muted"> ({r.doseWhy})</span>}</span></li>
-                  <li><Icon name="water_drop" /> <span>{r.ph == null ? 'Nền khan, không đo pH' : <>pH <strong>{vn(r.ph)}</strong>{r.freeAcid != null && <>, axit tự do {pct1(r.freeAcid)}</>}</>}</span></li>
-                  <li><Icon name="timeline" /> <span>Vào da {r.index == null ? 'ở bề mặt da' : <strong>{r.index}/100</strong>}{r.vehicleWhy.length > 0 && <span className="muted"><br />Hệ số nền ×{vn(r.vehicle, 2)}: {r.vehicleWhy.join('; ')}</span>}</span></li>
-                  <li className={r.keep.level === 'warn' ? 'warn-text' : undefined}><Icon name={r.keep.level === 'warn' ? 'warning' : 'schedule'} /> <span>{r.keep.text}</span></li>
-                  {r.note && <li><Icon name="handyman" /> <span>{r.note}</span></li>}
-                  {r.tips.slice(0, 2).map((t) => <li key={t} className="muted"><Icon name="lightbulb" /> <span>{t}</span></li>)}
-                </ul>
-              ) : (
-                <p className="small warn-text m-0"><Icon name="close" /> {r.why}</p>
-              )}
-              {r.ok && href && (
-                <p className="row wrap-row m-0">
-                  <Link className="btn pill small-btn" href={href} rel="nofollow"><Icon name="blender" /> Mở khung nền này trong Phòng pha chế</Link>
-                </p>
-              )}
-            </li>
-          )
-        })}
-      </ol>
-      <button type="button" className="link-btn" onClick={() => setAll(!all)} aria-expanded={all}>
-        {all ? 'Thu gọn, chỉ xem 3 nền hợp nhất' : `Xem cả ${cmp.rows.length} dạng nền, kể cả nền không mang được`}
-      </button>
-    </div>
   )
 }
