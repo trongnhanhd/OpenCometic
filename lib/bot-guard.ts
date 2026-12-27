@@ -46,6 +46,9 @@ function hit(key: string, limit: number, now: number) {
   return { ok: b.count <= limit, retry: Math.ceil((b.start + WINDOW_MS - now) / 1000) }
 }
 
+/** Giới hạn riêng cho một nơi nhận dữ liệu: còn trong mức cho phép mỗi phút thì trả về true */
+export const within = (key: string, limit: number, now = Date.now()) => hit(key, limit, now).ok
+
 export function clientIp(headers: Headers) {
   return headers.get('x-real-ip') ?? headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
 }

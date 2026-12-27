@@ -10,6 +10,7 @@ export const ADMIN_NAV: AdminGroup[] = [
     key: 'tong-quan', label: 'Tổng quan', icon: 'bar_chart',
     items: [
       { href: '/admin', label: 'Việc cần làm', icon: 'bar_chart' },
+      { href: '/admin/hanh-vi', label: 'Hành vi người dùng', icon: 'explore' },
       { href: '/admin/nominations', label: 'Đề cử', icon: 'groups' },
       { href: '/admin/errors', label: 'Lỗi hệ thống', icon: 'monitoring' },
     ],

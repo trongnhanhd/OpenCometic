@@ -222,6 +222,9 @@ Bộ đệm Top 10 nằm trong bộ đệm dùng chung của Next.js. Server act
 - Hàm `security definer` đều đặt `search_path = ''` và tự kiểm tra quyền ở đầu hàm.
 - Đăng nhập không mật khẩu (magic link, PKCE). Cần SMTP riêng trước khi mở cho người dùng thật.
 - Sao lưu: Supabase gói miễn phí không có sao lưu theo thời điểm; `pg_dump` định kỳ là phương án tạm.
+- Đo hành vi: `components/UxRecorder.tsx` đếm trên trình duyệt (`lib/ux-record.ts`), gửi về `/api/ux`, cộng dồn vào `ux_counts` qua `note_ux()`.
+  Bảng chỉ có ngày, trang, loại máy, sự kiện và số đếm nên không lần ra được ai. `/admin/hanh-vi` đọc `ux_stats()` rồi `lib/ux-insight.ts` xếp hạng nút thắt.
+  Thêm sự kiện mới: khai ở `lib/ux-events.ts` và trong migration. Thêm hay sửa việc chính cần theo dõi: `lib/ux-goals.ts`. Kiểm bằng `node scripts/check-ux.mts`.
 
 ## 10. Kiểm thử hiện có
 
