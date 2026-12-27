@@ -1,7 +1,7 @@
 // Kiểm tra trang nào cần đăng nhập, nhất là phần mở cho khách tới từ liên kết tiếp thị và trang @ten: node scripts/check-login-gate.mts
 import assert from 'node:assert/strict'
 import { gateMessage, requiresLogin } from '../lib/login-gate.ts'
-import { loginHref, loginWhy, LOGIN_WHY, nameFromEmail } from '../lib/login-prompt.ts'
+import { labelNext, loginHref, loginWhy, LOGIN_WHY, nameFromEmail } from '../lib/login-prompt.ts'
 
 const shop = '22222222-2222-4222-8222-222222222222'
 const visitor = [`tl_${shop}`]
@@ -35,5 +35,11 @@ assert.equal(gateMessage('/recipes/x'), null)
 assert.equal(new URLSearchParams(loginHref('/lab?f=aqua:70,glycerin:5&g=200#can-me').split('?')[1]).get('next'), '/lab?f=aqua:70,glycerin:5&g=200#can-me')
 assert.equal(loginWhy('batch'), LOGIN_WHY.batch)
 for (const x of [undefined, 'toString', 'la']) assert.equal(loginWhy(x), LOGIN_WHY.hello)
+// Khách bấm Phân tích: đăng nhập xong phải về đúng nhãn, loại sản phẩm và lời quảng cáo đã nhập
+{
+  const q = new URLSearchParams(labelNext('Aqua, Glycerin & Parfum', 'rinse_off', ' Làm sáng da ').split('?')[1])
+  assert.deepEqual([q.get('f'), q.get('pt'), q.get('c')], ['Aqua, Glycerin & Parfum', 'rinse_off', 'Làm sáng da'])
+  assert.equal(new URLSearchParams(labelNext('Aqua', 'leave_on', ' ').split('?')[1]).has('c'), false)
+}
 assert.deepEqual(['minh.thu+shop@vidu.com', 'an@x.vn', null].map(nameFromEmail), ['minh.thu', 'an', ''])
 console.log(`Trang cần đăng nhập: ${cases.length} trường hợp đạt`)

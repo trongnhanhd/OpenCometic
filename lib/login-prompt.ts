@@ -19,6 +19,7 @@ export const LOGIN_WHY = {
   upgrade: { title: 'Đăng nhập để nâng cấp Pro', then: 'Xong là hộp nâng cấp mở lại đúng gói bạn vừa chọn, trang đang xem giữ nguyên.' },
   tab: { title: 'Đăng nhập miễn phí để mở trang này', then: 'Xong là trang bạn vừa chọn mở ra ngay.' },
   plan: { title: 'Đăng nhập để chọn gói', then: 'Xong là bạn về lại đúng gói đang chọn.' },
+  label: { title: 'Đăng nhập miễn phí để xem kết quả phân tích', then: 'Nhãn bạn vừa dán được giữ nguyên, đăng nhập xong là kết quả hiện ra ngay.' },
   'lab-save': { title: 'Đăng nhập miễn phí để lưu công thức bạn vừa pha', then: 'Nguyên liệu và tỷ lệ được giữ nguyên, bạn chỉ cần đặt tên rồi lưu.' },
   'lab-sheet': { title: 'Đăng nhập miễn phí để xuất phiếu pha chế', then: 'Xong là phiếu mở sẵn với công thức và cỡ mẻ bạn vừa nhập.' },
   'lab-share': { title: 'Đăng nhập miễn phí để đóng góp công thức cho cộng đồng', then: 'Nguyên liệu và tỷ lệ được điền sẵn vào form đóng góp.' },
@@ -30,6 +31,10 @@ export type LoginWhy = keyof typeof LOGIN_WHY
 export const loginWhy = (code: string | undefined) => LOGIN_WHY[code && Object.hasOwn(LOGIN_WHY, code) ? (code as LoginWhy) : 'hello']
 
 export const loginHref = (next: string) => `/login?next=${encodeURIComponent(next)}`
+
+/** Địa chỉ chạy phân tích một nhãn ngay khi vừa đăng nhập xong */
+export const labelNext = (text: string, productType: string, claim: string) =>
+  `/giai-ma-nhan?${new URLSearchParams({ f: text.slice(0, 3000), pt: productType, ...(claim.trim() ? { c: claim.trim() } : {}) })}`
 
 /** Tên hiển thị mặc định của tài khoản tạo bằng email: phần trước @, bỏ đuôi +nhãn. Khớp với handle_new_user trong CSDL. */
 export const nameFromEmail = (email: string | null | undefined) => (email ?? '').split('@')[0].split('+')[0].slice(0, 80)
