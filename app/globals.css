@@ -2120,7 +2120,7 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
    Bảng màu đã kiểm tra bằng validate_palette (sáng trên #FFFFFF, tối trên #1B211E):
    7 màu phân loại theo thứ tự cố định, cặp phân kỳ xanh–đỏ, màu trạng thái luôn đi kèm biểu tượng và nhãn.
    --------------------------------------------------------------------------- */
-:is(.lab, .history, .optimize, .skin-match, .ing-fit, .fb-insight, .skin-page, .label-charts, .base-page) {
+:is(.lab, .history, .optimize, .skin-match, .ing-fit, .fb-insight, .skin-page, .label-charts, .base-page, .ux) {
   --viz-1: #257de0; --viz-2: #f47230; --viz-3: #00b894; --viz-4: #f2a600; --viz-5: #ee7fac; --viz-6: #008a17; --viz-7: #6a4ce2;
   --viz-pos: #257de0; --viz-neg: #ec4647; --viz-soft: #b6d5f8; --viz-grid: #e7e7e7; --viz-axis: #c2c2c2; --viz-mid: #efefef;
   --st-critical: #dc3c3d; --st-serious: #f18a59; --st-warning: #fbb315; --st-good: #0aac23;
@@ -2129,7 +2129,7 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .lab {
   display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 1.25rem; align-items: start;
 }
-:is(:root[data-theme='dark'], :root.auto-dark) :is(.lab, .history, .optimize, .skin-match, .ing-fit, .fb-insight, .skin-page, .label-charts, .base-page) {
+:is(:root[data-theme='dark'], :root.auto-dark) :is(.lab, .history, .optimize, .skin-match, .ing-fit, .fb-insight, .skin-page, .label-charts, .base-page, .ux) {
   --viz-1: #338ced; --viz-2: #e76624; --viz-3: #00a888; --viz-4: #d28e05; --viz-5: #e24d8b; --viz-6: #0aac23; --viz-7: #9887ef;
   --viz-pos: #338ced; --viz-neg: #eb6263; --viz-soft: #24476e; --viz-grid: #303030; --viz-axis: #474747; --viz-mid: #383838;
 }
@@ -4593,3 +4593,47 @@ p.plan-note { margin-top: 0; } #goi ~ p.plan-note { margin-top: 1.5rem; }
 .base-fams .chip { border: 1px solid var(--line); cursor: pointer; }
 .base-fams .chip .tiny { opacity: 0.7; }
 .base-fams .chip.active .tiny { opacity: 0.85; }
+
+/* Trang quản trị Hành vi người dùng */
+.segmented a[aria-current="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.ux .section-head { margin-top: 2.25rem; align-items: center; }
+.ux .section-head h2 { margin: 0; }
+.ux .table-wrap + .admin-tops, .ux section + .admin-tops { margin-top: 1.5rem; }
+.ux-filter { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1rem; }
+.ux-knots { list-style: none; margin: 0.8rem 0; padding: 0; display: grid; gap: 0.75rem; }
+.ux-knot { margin: 0; padding: 1rem 1.1rem; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.8rem; border-radius: var(--radius-lg); }
+.ux-knot .stack { gap: 0.45rem; }
+.ux-knot h3 { font-size: var(--t-md); }
+.ux-knot .chip { white-space: nowrap; margin-right: 0.35rem; }
+.ux-no { width: 2rem; height: 2rem; border-radius: 999px; display: grid; place-items: center; background: var(--mint-container); color: var(--on-mint); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ux-goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0.75rem; margin: 0.8rem 0; }
+.ux-goals > .card { margin: 0; }
+.ux-goals h3 { margin: 0 0 0.6rem; font-size: var(--t-md); }
+.ux-steps, .ux-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.ux-steps li, .ux-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 0.75rem; align-items: baseline; font-size: var(--t-sm); }
+.ux-step-name { overflow-wrap: anywhere; }
+.ux-num { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.ux-bar { grid-column: 1 / -1; display: block; height: 8px; border-radius: 4px; background: var(--surface); overflow: hidden; }
+.ux-bar > span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--viz-soft); }
+.ux-bar.bad > span { background: var(--danger); }
+.ux-steps .bad .ux-step-name { color: var(--danger); font-weight: 600; }
+.ux-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ux-table th.num { white-space: normal; }
+.ux-table .row-sub { display: block; }
+.ux-table tr.few .num { color: var(--muted); }
+.ux-days { display: flex; align-items: flex-end; gap: 2px; height: 120px; border-bottom: 1px solid var(--line); }
+.ux-days > span { flex: 1 1 0; height: 100%; display: flex; align-items: flex-end; }
+.ux-days > span > span { width: 100%; min-height: 1px; border-radius: 4px 4px 0 0; background: var(--viz-1); }
+.ux-days > span:hover { background: var(--surface); }
+.ux-axis { display: flex; justify-content: space-between; gap: 0.5rem; padding-top: 0.35rem; }
+.admin-shell .ux-page-title { margin: 0.6rem 0 0.2rem; }
+@media (max-width: 760px) {
+  .ux-knot { grid-template-columns: minmax(0, 1fr); }
+  .ux-no { display: none; }
+  .ux-table thead { display: none; }
+  .ux-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2rem 0.75rem; padding: 0.8rem 0.9rem; border-bottom: 1px solid var(--line); }
+  .ux-table td { padding: 0; border: 0; }
+  .ux-table td:first-child { grid-column: 1 / -1; }
+  .ux-table td.num { text-align: left; }
+  .ux-table td.num::before { content: attr(data-label) ': '; color: var(--muted); }
+}

@@ -1,4 +1,5 @@
 import DocLayout from '@/components/DocLayout'
+import UxOptOut from '@/components/UxOptOut'
 export const metadata = {
   title: 'Chính sách quyền riêng tư',
   description: 'OpenCosmetic lưu những dữ liệu nào, dùng vào việc gì, phần nào hiện công khai và cách xoá dữ liệu của bạn.',
@@ -7,7 +8,7 @@ export const metadata = {
 
 export default function Privacy() {
   return (
-    <DocLayout title="Chính sách quyền riêng tư" updated="25/12/2026" toc={[{ id: 'du-lieu-chung-toi-luu', label: 'Dữ liệu chúng tôi lưu' }, { id: 'cach-su-dung', label: 'Cách sử dụng' }, { id: 'noi-dung-cong-khai', label: 'Nội dung công khai' }, { id: 'xoa-du-lieu', label: 'Xoá dữ liệu' }]}>
+    <DocLayout title="Chính sách quyền riêng tư" updated="27/12/2026" toc={[{ id: 'du-lieu-chung-toi-luu', label: 'Dữ liệu chúng tôi lưu' }, { id: 'do-hanh-vi', label: 'Đo cách dùng trang' }, { id: 'cach-su-dung', label: 'Cách sử dụng' }, { id: 'noi-dung-cong-khai', label: 'Nội dung công khai' }, { id: 'xoa-du-lieu', label: 'Xoá dữ liệu' }]}>
         <h2 id="du-lieu-chung-toi-luu">Dữ liệu chúng tôi lưu</h2>
         <ul>
           <li>Email bạn dùng để đăng nhập (qua liên kết email, Google hoặc Facebook).</li>
@@ -32,6 +33,19 @@ export default function Privacy() {
             Khi bạn mở liên kết của một người tiếp thị, trình duyệt lưu mã của họ trong cookie 30 ngày để tính hoa hồng nếu bạn đặt mua; người tiếp thị chỉ thấy số đơn, không thấy ai đã mua. Mở bộ kit từ trang riêng @ten của người bán thì trình duyệt cũng lưu một cookie 30 ngày để bạn xem được bộ kit khi chưa đăng nhập và để người bán biết đơn tới từ kênh nào.</li>
           <li>Nếu bạn chọn làn da ở trang Hợp với làn da khi chưa đăng nhập: lựa chọn được nhớ trên trình duyệt của bạn (bộ nhớ trình duyệt và một cookie 1 năm) để chấm điểm hợp da trên thẻ công thức. Khi bạn đăng nhập mà chưa có hồ sơ da, lựa chọn đó được chuyển thành hồ sơ da của bạn.</li>
         </ul>
+        <h2 id="do-hanh-vi">Đo cách dùng trang</h2>
+        <p>
+          Để biết chỗ nào khó dùng mà sửa, trang đếm số lượt xem từng trang, thời gian ở lại, xem tới mục nào, nút nào được bấm hay bấm mà không có gì xảy ra,
+          biểu mẫu bỏ dở ở ô nào, dòng báo lỗi nào hiện ra, trang mở nhanh hay chậm, và lượt ghé tới từ nhóm nào (Google, Facebook, Zalo…).
+        </p>
+        <ul>
+          <li>Chỉ là số đếm cộng dồn theo ngày, theo trang và theo điện thoại hay máy tính, giữ 180 ngày. Không gắn với tài khoản, không có mã nhận diện, không lưu địa chỉ IP hay giờ cụ thể.</li>
+          <li>Không ghi những gì bạn gõ. Tên công thức, tên người và mã đơn trong địa chỉ trang được bỏ trước khi gửi đi.</li>
+          <li>Không dùng dịch vụ đo của bên thứ ba, không dùng cho quảng cáo, không chia sẻ cho ai. Chỉ quản trị viên xem được.</li>
+          <li>Để không đếm lặp, trình duyệt tự nhớ trang vừa xem và các bước đã qua. Phần này nằm trên máy bạn, không gửi về máy chủ và hết tác dụng sau 30 phút.</li>
+          <li>Trình duyệt đã bật “Không theo dõi” hoặc Global Privacy Control thì trang không đếm. Bạn cũng tắt được ngay tại đây:</li>
+        </ul>
+        <UxOptOut />
         <h2 id="cach-su-dung">Cách sử dụng</h2>
         <ul>
           <li>Để đăng nhập và hiển thị tên của bạn bên cạnh nội dung bạn đóng góp.</li>

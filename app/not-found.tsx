@@ -4,7 +4,7 @@ export const metadata = { title: 'Không tìm thấy trang', robots: { index: fa
 
 export default function NotFound() {
   return (
-    <div className="error-page">
+    <div className="error-page" data-not-found>
       <h1>Không tìm thấy trang</h1>
       <p className="muted">
         Trang bạn tìm không tồn tại, đã bị xoá, hoặc là bản nháp / công thức độc quyền mà bạn không có quyền xem.

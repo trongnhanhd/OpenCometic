@@ -10,6 +10,7 @@ import { isNewAccount, nameFromEmail } from '@/lib/login-prompt'
 import { SITE_URL, SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
 import ErrorReporter from '@/components/ErrorReporter'
 import ServiceWorker from '@/components/ServiceWorker'
+import UxRecorder from '@/components/UxRecorder'
 import ThemeToggle from '@/components/ThemeToggle'
 import MotionToggle from '@/components/MotionToggle'
 import NavMenus from '@/components/NavMenus'
@@ -140,6 +141,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <ErrorReporter />
         <ServiceWorker />
+        {/* Đo hành vi để tìm chỗ khó dùng; ban quản trị xem trang thì không tính */}
+        <UxRecorder off={!ready || !!viewer?.isStaff} />
         <header className="site">
           <div className="container">
             <Logo />
