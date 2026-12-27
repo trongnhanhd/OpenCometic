@@ -10,7 +10,7 @@ export function renderMail(m: ReminderMail, site: string) {
   const hello = m.name ? `Chào ${oneLine(m.name)},` : 'Chào bạn,'
   const first = m.items[0].title
   const subject = m.items.length === 1 ? first : `${first} và ${m.items.length - 1} việc khác`
-  const footer = 'Bạn nhận thư này vì có cửa hàng hoặc đang tiếp thị trên OpenCosmetic. OpenCosmetic không bao giờ hỏi mật khẩu hay mã OTP qua thư.'
+  const footer = 'Bạn nhận thư này vì có cửa hàng, đang tiếp thị hoặc đã bật nhắc hạn mỹ phẩm trên OpenCosmetic. OpenCosmetic không bao giờ hỏi mật khẩu hay mã OTP qua thư.'
   const text = [hello, '', ...m.items.flatMap((i) => [i.title, oneLine(i.body), site + i.link, '']), footer, `Tắt thư nhắc: ${stop}`].join('\n')
   const html = `<!doctype html><html lang="vi"><body style="margin:0;background:#f6faf6;font-family:Arial,Helvetica,sans-serif;color:#1c2420">
 <div style="max-width:560px;margin:0 auto;padding:24px 16px">

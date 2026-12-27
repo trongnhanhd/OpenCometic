@@ -33,7 +33,7 @@ for (const s of SECTIONS as readonly Section[]) {
   }
 }
 assert.equal(tabsUnder('/nhom-nguyen-lieu').length, 9, 'trang Nhóm nguyên liệu gom đúng chín bảng tra')
-assert.deepEqual(tabsUnder('/giai-ma-nhan').map((t) => t.href), ['/giai-ma-nhan/danh-muc', '/giai-ma-nhan/so-sanh'], 'Danh mục INCI và So sánh hai nhãn nằm trong trang Phân tích nhãn')
+assert.deepEqual(tabsUnder('/giai-ma-nhan').map((t) => t.href), ['/giai-ma-nhan/danh-muc', '/giai-ma-nhan/so-sanh', '/giai-ma-nhan/loi-quang-cao'], 'Danh mục INCI, So sánh hai nhãn và Soát lời quảng cáo nằm trong trang Phân tích nhãn')
 assert.deepEqual(barTabs((SECTIONS as readonly Section[]).find((s) => s.key === 'tra-cuu')!).map((t) => t.label),
   ['Thư viện nguyên liệu', 'Phân tích nhãn', 'So sánh nguyên liệu', 'Quy định pháp lý', 'Nhóm nguyên liệu'],
   'khu Tra cứu thành phần: thứ tự tab trên hàng')
@@ -67,6 +67,7 @@ assert.equal(menuKeyOf('/recipes/gel-rua-mat'), 'recipes')
 assert.equal(menuKeyOf('/my/pantry'), null)
 assert.equal(menuKeyOf('/my/collections'), 'recipes')
 assert.equal(menuKeyOf('/my/skin'), 'ingredients')
+assert.equal(menuKeyOf('/my/kho-my-pham'), 'ingredients')
 
 const adminItems = ADMIN_NAV.flatMap((g) => g.items.map((i) => page(i.href)))
 assert.equal(new Set(adminItems).size, adminItems.length, 'không trang quản trị nào nằm ở hai mục')

@@ -94,7 +94,8 @@ export default async function AccountPage() {
       <section className="card account-section" id="thu-nhac" aria-labelledby="h-thu-nhac">
         <h2 id="h-thu-nhac"><Icon name="notifications" /> Thư nhắc hạn</h2>
         <p className="small muted">
-          Dành cho cửa hàng và người tiếp thị: hoa hồng tới hạn, khoản chờ bạn xác nhận, khiếu nại chờ trả lời, gói Business sắp hết hạn. Nhiều nhất một thư mỗi ngày.
+          Dành cho cửa hàng và người tiếp thị: hoa hồng tới hạn, khoản chờ bạn xác nhận, khiếu nại chờ trả lời, gói Business sắp hết hạn.
+          Thư nhắc hạn mỹ phẩm chỉ gửi khi bạn bật ở <Link href="/my/kho-my-pham#nhac-han">Kho mỹ phẩm</Link>. Nhiều nhất một thư mỗi ngày.
         </p>
         <form action={setReminderEmails} className="row-actions">
           <span className={`chip${muted ? '' : ' mint'}`}>{muted ? 'Đang tắt' : 'Đang bật'}</span>

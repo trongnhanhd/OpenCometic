@@ -25,6 +25,8 @@ export const EXPORT_SOURCES: ExportSource[] = [
   { key: 'stability_checks', table: 'stability_checks', owner: 'user_id', label: 'Kết quả thử ổn định' },
   { key: 'pif_dossiers', table: 'pif_dossiers', owner: 'owner_id', label: 'Hồ sơ PIF' },
   { key: 'my_pantry', table: 'my_pantry', owner: 'user_id', label: 'Tủ nguyên liệu' },
+  { key: 'my_products', table: 'my_products', owner: 'user_id', label: 'Kho mỹ phẩm' },
+  { key: 'product_mail_optins', table: 'product_mail_optins', owner: 'user_id', label: 'Đăng ký thư nhắc hạn mỹ phẩm' },
   { key: 'my_ingredient_sources', table: 'my_ingredient_sources', owner: 'user_id', label: 'Nguồn nguyên liệu riêng' },
   { key: 'my_ingredient_prices', table: 'my_ingredient_prices', owner: 'user_id', label: 'Giá của tôi' },
   { key: 'my_supplier_quotes', table: 'my_supplier_quotes', owner: 'user_id', label: 'Báo giá nguyên liệu theo nơi mua' },

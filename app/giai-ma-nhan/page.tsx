@@ -23,6 +23,7 @@ import SimilarRecipes from '@/components/analyze/SimilarRecipes'
 import LoginLink from '@/components/auth/LoginLink'
 import { cleanLabel, MAX_LABEL } from '@/lib/clean-label'
 import { cardOf } from '@/lib/label-card'
+import { KHO } from '@/lib/my-products'
 import { SAMPLES, findSample } from '@/lib/label-sample'
 import { loadSampleLabel, readLabel } from '@/lib/label-report-load'
 import { labelNext } from '@/lib/login-prompt'
@@ -150,7 +151,8 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
         <p className="lead">Dán bảng thành phần trên nhãn để biết có chất cấm hay dễ gây dị ứng không, hợp da nào và tự pha được bản tương tự không.</p>
         <p className="small muted">
           Muốn tra một tên INCI lẻ thì vào <Link href="/giai-ma-nhan/danh-muc" prefetch={false}>Danh mục INCI</Link>,
-          còn đặt hai nhãn cạnh nhau thì vào <Link href="/giai-ma-nhan/so-sanh" prefetch={false}>So sánh hai nhãn</Link>.
+          đặt hai nhãn cạnh nhau thì vào <Link href="/giai-ma-nhan/so-sanh" prefetch={false}>So sánh hai nhãn</Link>,
+          còn kiểm tra bài định đăng thì vào <Link href="/giai-ma-nhan/loi-quang-cao" prefetch={false}>Soát lời quảng cáo</Link>.
         </p>
         <div className="chips">
           {user ? (
@@ -232,6 +234,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
             <Link className="btn secondary pill" href={`/giai-ma-nhan/so-sanh${savedId ? `?a=${savedId}` : ''}`} prefetch={false}>
               <Icon name={isPremium ? 'compare_arrows' : 'lock'} /> So sánh với nhãn khác · Pro ✦
             </Link>
+            {savedId && <Link className="btn secondary pill" href={`${KHO}?nhan=${savedId}`} prefetch={false}><Icon name="inventory_2" /> Thêm vào kho mỹ phẩm</Link>}
           </div>
 
           <div className="section-head" id="uoc-luong"><h2>Giải mã từng thành phần</h2></div>

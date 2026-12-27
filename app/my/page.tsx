@@ -133,6 +133,7 @@ export default async function MyRecipes() {
       <LinkCards links={[
         { href: '/my/collections', icon: 'bookmarks', label: 'Đã lưu', hint: 'Công thức yêu thích và bộ sưu tập' },
         { href: '/my/skin', icon: 'face', label: 'Hồ sơ da', hint: 'Để trang gợi ý công thức và nguyên liệu hợp' },
+        { href: '/my/kho-my-pham', icon: 'inventory_2', label: 'Kho mỹ phẩm', hint: 'Lọ nào cần dùng trước, lọ nào sắp hết' },
         { href: '/feed', icon: 'dynamic_feed', label: 'Đang theo dõi', hint: 'Công thức mới của tác giả bạn theo dõi' },
         { href: '/community?mine=1', icon: 'forum', label: 'Bài viết của tôi', hint: 'Bài đã đăng ở diễn đàn' },
       ]} />

@@ -4,6 +4,7 @@ Mỗi ngày khoảng 8:15 giờ Việt Nam, tác vụ `.github/workflows/reminde
 
 - **Cửa hàng**: hoa hồng tới hạn trả (mỗi tuần một lần), khiếu nại chờ trả lời quá một ngày, gói Business còn dưới 7 ngày.
 - **Người tiếp thị**: khoản cửa hàng báo đã chuyển mà chưa trả lời (sau 2 ngày, sau 10 ngày, và khi đã tự xác nhận).
+- **Người tự bật nhắc hạn ở trang Kho mỹ phẩm**: tên các lọ quá hạn hoặc còn dưới 30 ngày, mỗi tuần một lần.
 
 Mỗi người nhận nhiều nhất một thư mỗi ngày, mỗi việc chỉ gửi một lần. Người nhận tắt ở trang Tài khoản hoặc bằng liên kết cuối thư.
 Chưa cài khoá thì tác vụ bỏ qua và không gửi gì.

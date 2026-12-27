@@ -47,6 +47,22 @@ export const GOALS: Goal[] = [
     ],
   },
   {
+    key: 'soat-quang-cao', label: 'Soát lời quảng cáo', page: '/giai-ma-nhan/loi-quang-cao',
+    steps: [
+      { label: 'Mở trang soát', any: [{ page: /^\/giai-ma-nhan\/loi-quang-cao$/ }], fix: '' },
+      { label: 'Bấm Soát bài', any: [{ submit: '.ad-form' }], fix: 'Người xem chưa có bài để dán: đưa nút Thử bài mẫu lên trước, hoặc mở sẵn kết quả của bài mẫu.' },
+      { label: 'Thấy từng chỗ cần sửa', any: [{ page: /^\/giai-ma-nhan\/loi-quang-cao$/, seen: '.ad-notes' }], fix: 'Phần lớn dừng ở hộp đăng nhập: cho khách xem trọn một chỗ đầu tiên, các chỗ còn lại mới cần tài khoản.' },
+    ],
+  },
+  {
+    key: 'kho-my-pham', label: 'Theo dõi kho mỹ phẩm', page: '/my/kho-my-pham',
+    steps: [
+      { label: 'Mở trang giới thiệu hoặc trang kho', any: [{ page: /^\/(danh-cho\/kho-my-pham|my\/kho-my-pham)$/ }], fix: '' },
+      { label: 'Vào được kho', any: [{ page: /^\/my\/kho-my-pham$/ }], fix: 'Ô tính hạn chưa đủ thuyết phục để đăng nhập: cho thấy trước một kho mẫu có ba lọ với hạn khác nhau.' },
+      { label: 'Có món đầu tiên trong kho', any: [{ page: /^\/my\/kho-my-pham$/, seen: '.product-table tbody tr' }], fix: 'Biểu mẫu thêm đang nhiều ô: chỉ giữ tên và ngày mở nắp, phần còn lại để điền sau.' },
+    ],
+  },
+  {
     key: 'phong-pha-che', label: 'Pha chế trong phòng lab', page: '/lab',
     steps: [
       { label: 'Mở phòng pha chế', any: [{ page: /^\/lab$/ }], fix: '' },

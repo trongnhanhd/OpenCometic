@@ -3,6 +3,7 @@
  * và trang quản trị (lib/ux-insight.ts). Chỉ có số đếm theo trang: không mã người dùng, không mã phiên, không chữ người dùng gõ.
  * Bảng lưu: supabase/migrations/20270215000000_ux_counts.sql, danh sách sự kiện mới nhất: 20270216000000_growth.sql. Kiểm thử: node scripts/check-ux.mts
  */
+import { AUDIENCE_SLUGS, audienceHref } from './audience-slugs.ts'
 import { LESSON_SLUGS, lessonHref } from './course/slugs.ts'
 
 /** Mỗi sự kiện đếm nhiều nhất một lần cho một lượt xem trang, trừ dwell (cộng dồn số giây) */
@@ -55,15 +56,15 @@ export const VISIT_MS = 30 * 60_000
 
 /** Trang có phần thay đổi trong địa chỉ. Tên công thức, tên người, mã đơn được thay bằng :ma nên không bao giờ rời trình duyệt. */
 export const DYNAMIC = [
-  '/blog/:ma', '/collections/:ma', '/community/:ma', '/community/:ma/edit', '/cua-toi/don-hang/:ma', '/en/recipes/:ma', '/exclusive/:ma',
+  '/blog/:ma', '/collections/:ma', '/community/:ma', '/community/:ma/edit', '/cua-toi/don-hang/:ma', '/danh-cho/:ma', '/en/recipes/:ma', '/exclusive/:ma',
   '/giai-ma-nhan/inci/:ma', '/group-buys/:ma', '/ingredients/:ma', '/khoa-hoc/:ma', '/kits/:ma', '/kits/:ma/mua', '/kq/:ma', '/mau-cong-thuc/:ma', '/mau-cong-thuc/:ma/dat-lam',
   '/my/batches/:ma', '/my/pif/:ma', '/my/pif/:ma/print', '/recipes/:ma', '/recipes/:ma/bo-kit', '/recipes/:ma/compare', '/recipes/:ma/dat-lam',
   '/recipes/:ma/edit', '/recipes/:ma/history', '/recipes/:ma/hoan-thanh', '/recipes/:ma/label', '/recipes/:ma/legal', '/recipes/:ma/make',
   '/recipes/:ma/mua', '/recipes/:ma/optimize', '/recipes/:ma/print', '/s/:ma', '/sharing/:ma', '/sharing/wanted/:ma', '/suppliers/:ma',
   '/suppliers/:ma/quan-ly', '/u/:ma',
 ]
-/** Trang cố định nằm cùng chỗ với phần thay đổi. Bài của khoá học đếm riêng từng bài, để biết người học dừng ở bài nào. */
-const FIXED = new Set([...LESSON_SLUGS.map(lessonHref), '/community/new', '/cua-toi/don-hang/phieu', '/ingredients/compare', '/ingredients/propose', '/kits/new', '/recipes/dong-gop', '/recipes/new', '/sharing/wanted', '/suppliers/lien-ket'])
+/** Trang cố định nằm cùng chỗ với phần thay đổi. Bài của khoá học và trang của từng nhóm khách đếm riêng, để biết người xem dừng ở đâu. */
+const FIXED = new Set([...LESSON_SLUGS.map(lessonHref), ...AUDIENCE_SLUGS.map(audienceHref), '/community/new', '/cua-toi/don-hang/phieu', '/ingredients/compare', '/ingredients/propose', '/kits/new', '/recipes/dong-gop', '/recipes/new', '/sharing/wanted', '/suppliers/lien-ket'])
 const TEMPLATES = DYNAMIC.map((t) => ({ t, re: new RegExp(`^${t.replaceAll(':ma', '[^/]+')}$`) }))
 export const NOT_FOUND = '/404'
 

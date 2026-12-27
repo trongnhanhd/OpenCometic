@@ -2,6 +2,7 @@
  * Biến số đếm hành vi (bảng ux_counts) thành thứ đọc được: trang nào người dùng dừng lại, vướng ở nút nào, việc nào bỏ dở ở bước nào,
  * và với mỗi chỗ vướng là một hướng sửa thiết kế. Hàm thuần, kiểm thử: node scripts/check-ux.mts
  */
+import { AUDIENCES, audienceHref } from './audience.ts'
 import { LESSON_SLUGS, lessonHref } from './course/slugs.ts'
 import { SECTIONS, type Section } from './sections.ts'
 import { DYNAMIC, NOT_FOUND, POST_MARK, SCROLL_MARKS, TIME_MARKS, type Device, type Metric } from './ux-events.ts'
@@ -22,7 +23,7 @@ const NAMES: Record<string, string> = {
   '/community/new': 'Viết bài diễn đàn', '/ingredients/propose': 'Đề xuất nguyên liệu', '/kits/new': 'Đăng bộ kit', '/suppliers/lien-ket': 'Liên kết cửa hàng', '/skin-match/ban-do': 'Bản đồ hoạt chất theo da',
   '/lab/phieu': 'Phiếu pha chế từ phòng lab', '/lab/dat-lam': 'Đặt làm từ phòng lab', '/cua-toi/don-hang/phieu': 'Phiếu giao hàng', '/my/nhan-dat-lam/phieu': 'Phiếu làm hàng',
   '/blog/:ma': 'Một bài blog', '/collections/:ma': 'Một bộ sưu tập', '/community/:ma': 'Một bài diễn đàn', '/community/:ma/edit': 'Sửa bài diễn đàn', '/cua-toi/don-hang/:ma': 'Một đơn hàng',
-  '/en/recipes/:ma': 'Một công thức, tiếng Anh', '/exclusive/:ma': 'Một đơn độc quyền', '/giai-ma-nhan/inci/:ma': 'Một chất INCI', '/group-buys/:ma': 'Một đợt mua chung', '/ingredients/:ma': 'Một nguyên liệu', '/khoa-hoc/:ma': 'Một bài học',
+  '/danh-cho/:ma': 'Trang cho một nhóm khách', '/en/recipes/:ma': 'Một công thức, tiếng Anh', '/exclusive/:ma': 'Một đơn độc quyền', '/giai-ma-nhan/inci/:ma': 'Một chất INCI', '/group-buys/:ma': 'Một đợt mua chung', '/ingredients/:ma': 'Một nguyên liệu', '/khoa-hoc/:ma': 'Một bài học',
   '/kq/:ma': 'Kết quả được chia sẻ', '/kits/:ma': 'Một bộ kit', '/kits/:ma/mua': 'Mua một bộ kit', '/mau-cong-thuc/:ma': 'Một mẫu công thức', '/mau-cong-thuc/:ma/dat-lam': 'Đặt làm từ mẫu', '/my/batches/:ma': 'Một mẻ đã làm',
   '/my/pif/:ma': 'Một hồ sơ PIF', '/my/pif/:ma/print': 'In hồ sơ PIF', '/recipes/:ma': 'Một công thức', '/recipes/:ma/bo-kit': 'Bộ kit của công thức', '/recipes/:ma/compare': 'So sánh phiên bản',
   '/recipes/:ma/dat-lam': 'Đặt làm theo công thức', '/recipes/:ma/edit': 'Sửa công thức', '/recipes/:ma/history': 'Lịch sử công thức', '/recipes/:ma/hoan-thanh': 'Tổng kết công thức', '/recipes/:ma/label': 'In nhãn chai',
@@ -30,8 +31,9 @@ const NAMES: Record<string, string> = {
   '/s/:ma': 'Trang riêng @tên', '/sharing/:ma': 'Một tin chia lẻ', '/sharing/wanted/:ma': 'Một tin cần', '/suppliers/:ma': 'Một nơi mua', '/suppliers/:ma/quan-ly': 'Quản lý nơi mua', '/u/:ma': 'Trang thành viên',
 }
 const LESSON_NAMES = new Map(LESSON_SLUGS.map((s, i) => [lessonHref(s), `Bài ${i + 1} của khoá học`]))
+const AUDIENCE_NAMES = new Map(AUDIENCES.map((a) => [audienceHref(a.slug), `Trang giới thiệu: ${a.chip}`]))
 const TAB_NAMES = new Map((SECTIONS as readonly Section[]).flatMap((s) => s.tabs).filter((t) => !t.href.includes('?')).map((t) => [t.href, t.label]))
-export const pageName = (p: string) => NAMES[p] ?? TAB_NAMES.get(p) ?? LESSON_NAMES.get(p) ?? p
+export const pageName = (p: string) => NAMES[p] ?? TAB_NAMES.get(p) ?? LESSON_NAMES.get(p) ?? AUDIENCE_NAMES.get(p) ?? p
 /** Địa chỉ mở được; trang có phần :ma thì không có một địa chỉ cụ thể */
 export const pageHref = (p: string) => (DYNAMIC.includes(p) || p === NOT_FOUND ? null : p)
 

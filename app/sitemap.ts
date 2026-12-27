@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { createPublicClient } from '@/lib/supabase/server'
 import { OPEN_TEMPLATES } from '@/lib/template-list'
 import { POSTS, postDate, postHref } from '@/lib/blog'
+import { AUDIENCES, audienceHref } from '@/lib/audience'
 import { LESSONS, lessonHref } from '@/lib/course'
 import { ING_FUNCTION } from '@/lib/ingredients'
 import { readAll } from '@/lib/read-all'
@@ -26,6 +27,7 @@ const STATIC_PAGES: { path: string; priority: number; freq: MetadataRoute.Sitema
   { path: '/nang-cap', priority: 0.6, freq: 'weekly' },
   { path: '/nang-cap/cua-hang-mau', priority: 0.4, freq: 'monthly' },
   { path: '/giai-ma-nhan', priority: 0.7, freq: 'monthly' },
+  { path: '/giai-ma-nhan/loi-quang-cao', priority: 0.7, freq: 'monthly' },
   { path: '/legal', priority: 0.6, freq: 'monthly' },
   { path: '/skin-research', priority: 0.5, freq: 'monthly' },
   { path: '/dau-nen', priority: 0.6, freq: 'monthly' },
@@ -48,6 +50,7 @@ const STATIC_PAGES: { path: string; priority: number; freq: MetadataRoute.Sitema
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = STATIC_PAGES.map((p) => ({ url: `${SITE_URL}${p.path}`, changeFrequency: p.freq, priority: p.priority }))
   for (const t of OPEN_TEMPLATES) pages.push({ url: `${SITE_URL}/mau-cong-thuc/${t.slug}`, changeFrequency: 'monthly', priority: 0.6 })
+  for (const a of AUDIENCES) pages.push({ url: `${SITE_URL}${audienceHref(a.slug)}`, changeFrequency: 'monthly', priority: 0.8 })
   for (const l of LESSONS) pages.push({ url: `${SITE_URL}${lessonHref(l.slug)}`, changeFrequency: 'monthly', priority: 0.8 })
   for (const p of POSTS) pages.push({ url: `${SITE_URL}${postHref(p)}`, lastModified: postDate(p), changeFrequency: 'monthly', priority: 0.8 })
   for (const f of Object.keys(ING_FUNCTION)) pages.push({ url: `${SITE_URL}/ingredients?fn=${f}`, changeFrequency: 'weekly', priority: 0.6 })

@@ -74,6 +74,18 @@ export default async function CoursePage() {
             <h3>Bạn định bán mỹ phẩm</h3>
             <p>Hãy học bài 10 và 11 trước khi bỏ vốn, để biết giá vốn thật và những giấy tờ bắt buộc phải có.</p>
           </li>
+          <li>
+            <h3>Bạn tư vấn mỹ phẩm cho khách</h3>
+            <p>Bạn làm spa, KOL, KOC hoặc bán hàng. Học bài 2 và bài 3 để trả lời được câu “chất này là gì, có hợp da em không”. <Link href="/danh-cho/nghe-lam-dep">Công cụ cho nghề của bạn</Link></p>
+          </li>
+          <li>
+            <h3>Bạn muốn món hợp riêng với da mình</h3>
+            <p>Làm hai mẻ ở chặng 2, rồi học bài 9 để chỉnh công thức theo da của bạn. <Link href="/danh-cho/lam-rieng-cho-da">Tìm chất hợp với da</Link></p>
+          </li>
+          <li>
+            <h3>Bạn có cả tủ mỹ phẩm đang mở dở</h3>
+            <p>Bài 8 chỉ cách nhận ra lọ đã hỏng. Kho mỹ phẩm giúp bạn biết lọ nào cần dùng trước. <Link href="/danh-cho/kho-my-pham">Tính hạn một lọ</Link></p>
+          </li>
         </ul>
       </section>
 

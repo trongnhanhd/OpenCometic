@@ -1,6 +1,6 @@
 name: Thư nhắc hạn
 
-# Gửi thư nhắc hoa hồng tới hạn, khoản chờ xác nhận, khiếu nại chờ trả lời, gói Business sắp hết hạn: mỗi ngày khoảng 8:15 giờ Việt Nam.
+# Gửi thư nhắc hoa hồng tới hạn, khoản chờ xác nhận, khiếu nại chờ trả lời, gói Business sắp hết hạn, mỹ phẩm sắp hết hạn (ai tự bật): mỗi ngày khoảng 8:15 giờ Việt Nam.
 # Cần trong Settings → Secrets and variables → Actions → Secrets:
 #   RESEND_API_KEY      khoá của https://resend.com, chỉ cấp quyền gửi thư
 #   EMAIL_FROM          (tuỳ chọn) người gửi, mặc định Open Cosmetic <nhac@mail.opencometic.com>

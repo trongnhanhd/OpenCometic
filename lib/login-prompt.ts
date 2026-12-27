@@ -23,6 +23,8 @@ export const LOGIN_WHY = {
   tab: { title: 'Đăng nhập miễn phí để mở trang này', then: 'Xong là trang bạn vừa chọn mở ra ngay.' },
   plan: { title: 'Đăng nhập để chọn gói', then: 'Xong là bạn về lại đúng gói đang chọn.' },
   label: { title: 'Đăng nhập miễn phí để xem kết quả phân tích', then: 'Nhãn bạn vừa dán được giữ nguyên, đăng nhập xong là kết quả hiện ra ngay.' },
+  ad: { title: 'Đăng nhập miễn phí để xem từng chỗ cần sửa', then: 'Bài bạn vừa dán vẫn còn nguyên trên máy này, đăng nhập xong là kết quả hiện ra ngay.' },
+  stock: { title: 'Đăng nhập miễn phí để mở kho mỹ phẩm của bạn', then: 'Xong là kho mở ra ngay, ngày bạn vừa nhập được điền sẵn.' },
   'lab-save': { title: 'Đăng nhập miễn phí để lưu công thức bạn vừa pha', then: 'Nguyên liệu và tỷ lệ được giữ nguyên, bạn chỉ cần đặt tên rồi lưu.' },
   'lab-sheet': { title: 'Đăng nhập miễn phí để xuất phiếu pha chế', then: 'Xong là phiếu mở sẵn với công thức và cỡ mẻ bạn vừa nhập.' },
   'lab-share': { title: 'Đăng nhập miễn phí để đóng góp công thức cho cộng đồng', then: 'Nguyên liệu và tỷ lệ được điền sẵn vào form đóng góp.' },

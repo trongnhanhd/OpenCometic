@@ -57,8 +57,10 @@ export default function Privacy() {
           <li>Để đăng nhập và hiển thị tên của bạn bên cạnh nội dung bạn đóng góp.</li>
           <li>Email không bao giờ hiển thị công khai và không bán. Email chỉ được chuyển cho dịch vụ gửi thư để gửi thư cho chính bạn.</li>
           <li>Nếu bạn có cửa hàng hoặc làm tiếp thị, chúng tôi gửi thư nhắc hoa hồng tới hạn, khoản chờ xác nhận, khiếu nại chờ trả lời và gói Business sắp hết hạn, nhiều nhất một thư mỗi ngày.
+            Nếu bạn tự bật ở trang <a href="/my/kho-my-pham#nhac-han">Kho mỹ phẩm</a>, thư này có thêm tên các lọ quá hạn hoặc sắp hết hạn, mỗi tuần một lần.
             Tắt ở trang <a href="/my/account#thu-nhac">Tài khoản</a> hoặc bằng liên kết cuối thư.</li>
           <li>Chúng tôi chỉ gửi bản tin khi bạn tự đăng ký ở trang <a href="/my/account#ban-tin">Tài khoản</a> hoặc ở cuối bài viết. Huỷ ở trang Tài khoản hoặc bằng liên kết cuối thư.</li>
+          <li>Kho mỹ phẩm (tên sản phẩm, số lượng, hạn dùng, ghi chú) chỉ bạn thấy, chỉ dùng để xếp thứ tự và nhắc hạn cho bạn. Bài bạn dán vào ô <a href="/giai-ma-nhan/loi-quang-cao">Soát lời quảng cáo</a> được xử lý trên máy của bạn, không gửi về máy chủ.</li>
           <li>Hồ sơ da chỉ bạn và ban quản trị (người thiết kế công thức) xem được, chỉ dùng để thiết kế công thức cho bạn.</li>
           <li>Dữ liệu được lưu trên Supabase và trang web chạy trên máy chủ của Nhân Hòa tại Việt Nam.</li>
         </ul>

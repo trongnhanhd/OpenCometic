@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import DocLayout from '@/components/DocLayout'
 import ReadMore from '@/components/blog/ReadMore'
+import AudienceLinks from '@/components/AudienceLinks'
 import CourseCard from '@/components/course/CourseCard'
 import { postBySlug } from '@/lib/blog'
 import { SYSTEMS, BOOSTERS, GERM_VI, isBroad, vnDose, weakAgainst } from '@/lib/preservatives'
@@ -133,6 +134,7 @@ export default function GuidePage() {
       </ul>
     </DocLayout>
     <CourseCard />
+    <AudienceLinks title="Dành cho:" />
     <ReadMore posts={NEXT} title="Đọc tiếp để làm mẻ đầu tiên" all />
     </>
   )

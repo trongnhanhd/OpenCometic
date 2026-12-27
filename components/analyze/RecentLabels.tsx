@@ -1,18 +1,10 @@
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import { cleanLabel } from '@/lib/clean-label'
-import { splitLabel } from '@/lib/decode'
+import { labelNames } from '@/lib/label-names'
 
 export type RecentLabel = { id: number; label_text: string; product_type: string; created_at: string }
 const MAX = 5
-
-/** Hầu như nhãn nào cũng mở đầu bằng nước và glycerin, nên gọi tên nhãn bằng các chất sau đó */
-const COMMON = /^(aqua|water|purified water|aqua\s*[(/].*|glycerin)$/i
-function names(text: string) {
-  const all = cleanLabel(text).split('\n').flatMap(splitLabel).map((x) => x.replace(/\s*;\s*[\d.,]+%?$/, ''))
-  const own = all.filter((x) => !COMMON.test(x))
-  return { title: (own.length ? own : all).slice(0, 4).join(', '), count: all.length }
-}
 
 /** Nhãn đã phân tích của tài khoản, mở lại không tính lượt */
 export default function RecentLabels({ rows, now }: { rows: RecentLabel[]; now: number | null }) {
@@ -28,7 +20,7 @@ export default function RecentLabels({ rows, now }: { rows: RecentLabel[]; now: 
       </div>
       <ul>
         {list.map((r) => {
-          const { title, count } = names(r.label_text)
+          const { title, count } = labelNames(r.label_text)
           return (
             <li key={r.id}>
               <Link href={`/giai-ma-nhan?id=${r.id}#ket-qua`} prefetch={false} aria-current={r.id === now ? 'true' : undefined}>

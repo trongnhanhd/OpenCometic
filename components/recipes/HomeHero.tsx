@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import AudienceLinks from '@/components/AudienceLinks'
 import LabelPaste from '@/components/analyze/LabelPaste'
 import Icon from '@/components/Icon'
 import MotionToggle from '@/components/MotionToggle'
@@ -28,6 +29,7 @@ export default async function HomeHero() {
           <p>Dán bảng thành phần in trên nhãn để biết chất nào cần chú ý, hợp da nào, rồi xem công thức tự làm tương tự.</p>
           <LabelPaste guest={!user} />
           <p className="home-hero-new"><Link className="btn secondary small" href="/khoa-hoc"><Icon name="menu_book" /> Khoá học miễn phí {LESSON_SLUGS.length} bài</Link> <span>hoặc <Link href="/lab">mở Phòng pha chế</Link></span></p>
+          <AudienceLinks title="Dành cho:" />
         </div>
         {pick && (
           <Link className="home-hero-pick" href={`/recipes/${pick.slug}`}>

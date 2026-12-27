@@ -52,6 +52,7 @@ export const SECTIONS = [
       // Nằm trong trang Phân tích nhãn
       { href: '/giai-ma-nhan/danh-muc', label: 'Danh mục INCI', icon: 'search', under: '/giai-ma-nhan', hint: 'Tra một tên INCI lẻ, xem chất đó là gì và dùng làm gì' },
       { href: '/giai-ma-nhan/so-sanh', label: 'So sánh hai nhãn', icon: 'compare_arrows', pro: true, under: '/giai-ma-nhan', hint: 'Đặt hai nhãn cạnh nhau, chỉ ra chỗ khác nhau' },
+      { href: '/giai-ma-nhan/loi-quang-cao', label: 'Soát lời quảng cáo', icon: 'edit', under: '/giai-ma-nhan', hint: 'Dán bài định đăng, tìm câu viết như thuốc và câu cần bằng chứng' },
       // Chín bảng tra theo nhóm nguyên liệu, nằm trong trang Nhóm nguyên liệu
       { href: '/dau-nen', label: 'Dầu nền', icon: 'water_drop', hint: 'Độ bền và cảm giác của từng dầu', under: '/nhom-nguyen-lieu' },
       { href: '/lam-dac', label: 'Chất làm đặc', icon: 'layers', hint: 'Gel nào chịu muối, gel nào cần pH nào', under: '/nhom-nguyen-lieu' },
@@ -70,6 +71,7 @@ export const SECTIONS = [
       { href: '/skin-match', label: 'Hợp với làn da', icon: 'biotech' },
       { href: '/my/skin', label: 'Hồ sơ da', icon: 'face', member: true },
       { href: '/skin-research', label: 'Nghiên cứu về da', icon: 'menu_book' },
+      { href: '/my/kho-my-pham', label: 'Kho mỹ phẩm', icon: 'inventory_2', hint: 'Lọ nào cần dùng trước, lọ nào sắp hết', member: true },
     ],
   },
   {

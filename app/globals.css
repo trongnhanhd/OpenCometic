@@ -4757,3 +4757,85 @@ html:has(.lesson-bar) { scroll-padding-bottom: 6rem; }
   .lesson-bar p { flex: 1; }
 }
 @media print { .lesson-bar { display: none; } }
+
+/* Kho mỹ phẩm (app/my/kho-my-pham, components/products) */
+.product-add > summary { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; cursor: pointer; }
+.product-add[open] > summary { margin-bottom: 0.9rem; }
+.product-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr)); gap: 0.75rem; }
+.product-fields .field { min-width: 0; margin: 0; }
+.product-fields .field :is(input, select) { width: 100%; min-width: 0; }
+.product-fields .wide { grid-column: span 2; }
+.product-more > summary { font-size: var(--t-sm); font-weight: 600; color: var(--accent); cursor: pointer; }
+.product-more[open] > summary { margin-bottom: 0.6rem; }
+.product-find { display: flex; margin-bottom: 0.75rem; }
+.data-table .product-table .product-edit, .data-table .product-table .product-edit:hover { background: var(--surface-low); }
+.product-edit form { margin: 0; }
+.product-table .price-actions-inner form { margin: 0; }
+.product-table .small-btn { white-space: nowrap; }
+.product-step { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; }
+.product-step span:not(.icon) { min-width: 2.2rem; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.product-step button { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 1px solid var(--vien); border-radius: 50%; background: var(--card); color: var(--accent); font-size: 1.1rem; cursor: pointer; }
+.product-step button:hover:not(:disabled) { background: var(--surface-low); border-color: var(--accent); }
+.product-step button:disabled { opacity: 0.4; cursor: default; }
+@media (max-width: 640px) {
+  .data-table .product-table tr { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 0.5rem 0.75rem; }
+  .data-table .product-table .product-edit { display: block; }
+  .data-table .product-table tr.is-expired { background: color-mix(in srgb, var(--tertiary) 6%, transparent); }
+  .data-table .product-table tr.is-expired td { background: transparent; }
+  .data-table .product-table td:nth-child(2) { grid-area: 2 / 2; text-align: right; }
+  .data-table .product-table td:nth-child(3) { grid-area: 2 / 1; text-align: left; }
+  .product-step button { width: 2.5rem; height: 2.5rem; }
+}
+
+/* Soát lời quảng cáo (components/analyze/AdCheck.tsx) */
+.ad-form textarea { width: 100%; min-height: 9rem; resize: vertical; }
+.ad-form p .icon { vertical-align: -0.15em; }
+.ad-result { margin: 1.75rem 0; scroll-margin-top: 6rem; }
+.ad-text { margin: 0 0 1.25rem; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ad-text mark { padding: 0.1em 0.25em; border-radius: 4px; background: var(--warn-bg); color: var(--warn); box-shadow: inset 0 -2px 0 var(--warn-line); }
+.ad-text mark.bad { background: var(--danger-bg); color: var(--danger); box-shadow: inset 0 -2px 0 var(--danger-line); font-weight: 600; }
+.ad-notes { display: grid; gap: 1rem; margin: 0 0 1.25rem; padding: 0; list-style: none; }
+.ad-notes li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem; }
+.ad-notes li > .icon { font-size: 1.5rem; color: var(--warn); }
+.ad-notes li.bad > .icon { color: var(--danger); }
+.ad-notes p { margin: 0.15rem 0 0; max-width: 46rem; text-wrap: pretty; }
+.ad-notes .ad-fix { color: var(--on-la); }
+.ad-notes .ad-fix::before { content: 'Gợi ý: '; font-weight: 600; }
+
+/* Trang cho từng nhóm khách (app/danh-cho) */
+.aud-hero { grid-template-columns: minmax(0, 1fr) auto; }
+.aud-bed { align-self: end; display: flex; align-items: flex-end; gap: 0.25rem; }
+.aud-bed .plant { width: 6.5rem; height: 9.5rem; }
+.aud-bed .plant:nth-child(2) { width: 8rem; height: 12rem; }
+.aud-steps { display: grid; margin: 0 0 1rem; padding: 0; list-style: none; }
+.aud-steps li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.4rem 1rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.aud-steps li:last-child { border-bottom: 1px solid var(--line); }
+.aud-steps h3 { margin: 0 0 0.15rem; font-size: var(--t-lg); text-wrap: balance; }
+.aud-steps p { margin: 0; max-width: 42rem; text-wrap: pretty; }
+.aud-part { margin: 2rem 0; scroll-margin-top: 6rem; }
+.aud-part > :is(ul, ol) { max-width: 46rem; padding-left: 1.3rem; }
+.aud-part > :is(ul, ol) li { margin: 0.4rem 0; text-wrap: pretty; }
+.aud-part [id] { scroll-margin-top: 6rem; }
+.aud-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1rem; margin: 1.5rem 0 0; font-size: var(--t-sm); }
+.home-hero .aud-links { margin-top: 0.75rem; }
+.home-hero .aud-links a { color: inherit; font-weight: 600; }
+.useby { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.25rem 2rem; }
+.useby-in { display: grid; gap: 0.9rem; align-content: start; }
+.useby-in .field { margin: 0; min-width: 0; }
+.useby-in .field > input { width: 100%; min-width: 0; }
+.useby-in #so-thang { font-size: var(--t-sm); font-weight: 600; }
+.useby + ul { margin-top: 1.1rem; }
+.useby-months { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.useby-months .chip { min-height: 2.5rem; padding-inline: 0.9rem; cursor: pointer; font: inherit; font-size: var(--t-sm); }
+.useby-months input { width: 5rem; }
+.useby-out { display: grid; gap: 0.35rem; align-content: center; justify-items: start; padding: 1.25rem 1.4rem; border-radius: var(--radius-lg); background: var(--canh); color: var(--on-canh); }
+.useby-out strong { font: 600 var(--t-3xl)/1.2 var(--font-name); font-variant-numeric: lining-nums; }
+.useby-out strong.over { color: var(--danger); }
+.useby-out .btn { margin-top: 0.6rem; }
+@media (max-width: 760px) {
+  .aud-hero { grid-template-columns: minmax(0, 1fr); }
+  .aud-bed { display: none; }
+  .aud-steps li { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+  .aud-steps li > :last-child { grid-column: 2; justify-self: start; }
+  .useby { grid-template-columns: minmax(0, 1fr); }
+}
