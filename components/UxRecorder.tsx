@@ -3,15 +3,19 @@
 import { usePathname } from 'next/navigation'
 import { useReportWebVitals } from 'next/web-vitals'
 import { useEffect } from 'react'
-import { startUx, uxAdd } from '@/lib/ux-record'
+import { joinedUx, startUx, uxAdd } from '@/lib/ux-record'
 
 /**
  * Đếm hành vi để biết người dùng dừng ở đâu, vướng chỗ nào (lib/ux-events.ts). Không ghi ai là ai.
- * off: ban quản trị đang xem, không tính vào số liệu.
+ * off: ban quản trị đang xem, không tính vào số liệu. fresh: tài khoản vừa được tạo trong lượt ghé này.
  */
-export default function UxRecorder({ off }: { off: boolean }) {
+export default function UxRecorder({ off, fresh }: { off: boolean; fresh: boolean }) {
   const path = usePathname()
-  useEffect(() => { if (!off) startUx(path) }, [off, path])
+  useEffect(() => {
+    if (off) return
+    startUx(path)
+    if (fresh) joinedUx()
+  }, [off, fresh, path])
   useReportWebVitals(vitals)
   return null
 }

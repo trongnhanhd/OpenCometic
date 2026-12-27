@@ -4,6 +4,9 @@
  */
 import { splitLabel } from './decode.ts'
 
+/** Số ký tự tối đa của một bảng thành phần, khớp với cột label_analyses.label_text */
+export const MAX_LABEL = 6000
+
 const INVISIBLE = /[\u00ad\u200b-\u200f\u2060\ufeff]/g
 /** Bỏ trước khi chuẩn hoá NFKC, kẻo "™" thành "TM" và chỉ số chú thích "¹" thành "1" */
 const MARKS = /[®™©℠*†‡§¹²³⁰⁴-⁹]/g

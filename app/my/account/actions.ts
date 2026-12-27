@@ -5,6 +5,7 @@ import { invalidateTopIngredients } from '@/lib/api/ingredients.service'
 import { createClient } from '@/lib/supabase/server'
 import { SITE_URL } from '@/lib/supabase/env'
 import { setFlash } from '@/lib/flash'
+import { NEWS_ACCOUNT } from '@/lib/newsletter'
 
 const BACK = '/my/account'
 
@@ -31,7 +32,7 @@ export async function setNewsletter(form: FormData) {
   const { supabase, user } = await requireUser()
   const on = form.get('on') === '1'
   const { error } = on
-    ? await supabase.from('newsletter_subscriptions').upsert({ user_id: user.id }, { onConflict: 'user_id', ignoreDuplicates: true })
+    ? await supabase.from('newsletter_subscriptions').upsert({ user_id: user.id, place: 'account', wording: NEWS_ACCOUNT }, { onConflict: 'user_id', ignoreDuplicates: true })
     : await supabase.from('newsletter_subscriptions').delete().eq('user_id', user.id)
   await setFlash(error ? 'err' : 'ok', error ? 'Chưa lưu được, hãy thử lại.' : on ? 'Đã đăng ký nhận bản tin.' : 'Đã huỷ nhận bản tin.')
   redirect(`${BACK}#ban-tin`)

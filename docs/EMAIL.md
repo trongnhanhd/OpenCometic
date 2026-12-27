@@ -27,7 +27,7 @@ Repo công khai nên nhật ký tác vụ ai cũng đọc được: chương tr�
 
 # Bản tin
 
-Thành viên tự đăng ký ở trang Tài khoản (mục *Bản tin*), mặc định không ai nhận. Danh sách nằm ở bảng `newsletter_subscriptions`; web chưa tự gửi bản tin.
+Thành viên tự đăng ký ở trang Tài khoản (mục *Bản tin*) hoặc ở cuối bài viết (ô đồng ý để trống sẵn), mặc định không ai nhận. Danh sách nằm ở bảng `newsletter_subscriptions`, kèm bằng chứng đồng ý: thời điểm (`created_at`), nơi (`place`) và câu đã hiện ra (`wording`). Web chưa tự gửi bản tin.
 
 Khi gửi một bản tin bằng Resend Broadcasts:
 

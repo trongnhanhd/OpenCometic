@@ -33,9 +33,9 @@ export const GOALS: Goal[] = [
   {
     key: 'phan-tich-nhan', label: 'Phân tích nhãn', page: '/giai-ma-nhan',
     steps: [
-      { label: 'Mở trang phân tích', any: [{ page: /^\/giai-ma-nhan$/ }], fix: '' },
-      { label: 'Bấm Phân tích', any: [{ submit: '.analyze-form' }], fix: 'Người dùng chưa biết dán gì vào: đưa nút Quét từ ảnh nhãn và một nhãn mẫu bấm là chạy lên đầu trang.' },
-      { label: 'Thấy kết quả', any: [{ page: /^\/giai-ma-nhan$/, seen: '#ket-qua.analyze-result' }], fix: 'Kết quả chỉ dành cho người đã đăng nhập, nên phần lớn dừng ở hộp đăng nhập. Nêu rõ trên hộp sẽ thấy những gì trong kết quả, mời xem nhãn mẫu trước để thấy đáng đăng nhập, và báo sớm khi hết lượt hoặc danh sách không đọc được.' },
+      { label: 'Mở trang phân tích hoặc dán nhãn ở trang chủ', any: [{ page: /^\/giai-ma-nhan$/ }, { submit: '.label-paste' }], fix: '' },
+      { label: 'Bấm Phân tích', any: [{ submit: '.analyze-form, .label-paste' }], fix: 'Người dùng chưa biết dán gì vào: đưa nút Quét từ ảnh nhãn và một nhãn mẫu bấm là chạy lên đầu trang.' },
+      { label: 'Thấy kết quả', any: [{ page: /^\/giai-ma-nhan$/, seen: '#ket-qua.analyze-result' }], fix: 'Kết quả chỉ dành cho người đã đăng nhập, nên phần lớn dừng ở hộp đăng nhập. Hộp đã báo trước số chất đáng chú ý, nên thử nêu thêm loại da nào hợp nhất, mời xem nhãn mẫu trước để thấy đáng đăng nhập, và báo sớm khi hết lượt hoặc danh sách không đọc được.' },
     ],
   },
   {

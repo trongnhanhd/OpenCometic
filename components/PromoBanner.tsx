@@ -3,10 +3,10 @@ import Icon from './Icon'
 import { getViewer } from '@/lib/supabase/server'
 import { discountText, loadPromos, vnDate } from '@/lib/promotions'
 
-/** Dải khuyến mãi gói Pro. Người đang có Pro không thấy, trừ trang nâng cấp (để gia hạn). */
+/** Dải khuyến mãi gói Pro. Khách mới tới và người đang có Pro không thấy, trừ trang nâng cấp. */
 export default async function PromoBanner({ always = false }: { always?: boolean }) {
-  const [{ isPremium }, promos] = await Promise.all([getViewer(), loadPromos()])
-  if (!promos.length || (isPremium && !always)) return null
+  const [{ user, isPremium }, promos] = await Promise.all([getViewer(), loadPromos()])
+  if (!promos.length || (!always && (!user || isPremium))) return null
   return (
     <ul className="promo-strip" aria-label="Khuyến mãi gói Pro">
       {promos.map((p) => (

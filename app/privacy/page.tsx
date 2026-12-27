@@ -20,6 +20,9 @@ export default function Privacy() {
             Khi bạn ghi nhận một công thức hợp hay không hợp với hồ sơ da, chúng tôi lưu mức ghi nhận, loại da, độ nhạy cảm và ghi chú của bạn;
             người khác chỉ thấy số lượng tổng hợp theo loại da, không thấy tên hay ghi chú. Xoá hồ sơ da thì các ghi nhận của hồ sơ đó cũng bị xoá.</li>
           <li>Nếu bạn đặt làm sản phẩm hoặc mua bộ kit: tên người nhận, số điện thoại, địa chỉ, ghi chú và công thức của đơn. Khi bạn chọn một cửa hàng hoặc chuyên gia làm sản phẩm, nơi đó xem được các thông tin này sau khi bạn trả tiền, để làm và gửi hàng.</li>
+          <li>Nếu bạn tạo liên kết chia sẻ kết quả phân tích: điểm, độ hợp với loại da, số chất cần chú ý và tên các chất nổi bật. Ai có liên kết cũng xem được phần này;
+            bảng thành phần bạn dán và tên bạn không hiện. Bạn thu hồi liên kết ngay ở nút Chia sẻ kết quả.</li>
+          <li>Nếu bạn đăng ký bản tin: thời điểm, nơi đăng ký và câu bạn đã đồng ý.</li>
           <li>Nếu bạn nâng cấp gói Pro: gói đã chọn, số tiền, mã chuyển khoản, thời điểm thanh toán và hạn gói Pro. Hạn gói Pro chỉ bạn và ban quản trị xem được.</li>
           <li>Khi bạn đã đăng nhập và mở hộp nâng cấp từ một tính năng Pro: tính năng đó và ngày bấm, giữ 180 ngày. Ban quản trị chỉ thấy có bao nhiêu người bấm vào từng tính năng, để chỉnh giới hạn của các gói.</li>
           <li>Nếu bạn giới thiệu gói Pro: mã giới thiệu, hoa hồng và khi rút tiền là tên ngân hàng, số tài khoản, tên chủ tài khoản. Chỉ bạn và quản trị viên xem được;
@@ -36,13 +39,14 @@ export default function Privacy() {
         <h2 id="do-hanh-vi">Đo cách dùng trang</h2>
         <p>
           Để biết chỗ nào khó dùng mà sửa, trang đếm số lượt xem từng trang, thời gian ở lại, xem tới mục nào, nút nào được bấm hay bấm mà không có gì xảy ra,
-          biểu mẫu bỏ dở ở ô nào, dòng báo lỗi nào hiện ra, trang mở nhanh hay chậm, và lượt ghé tới từ nhóm nào (Google, Facebook, Zalo…).
+          biểu mẫu bỏ dở ở ô nào, dòng báo lỗi nào hiện ra, trang mở nhanh hay chậm, lượt ghé tới từ kênh hay bài đăng nào (Google, Facebook, TikTok…), và bao nhiêu tài khoản mới tới từ mỗi kênh.
         </p>
         <ul>
           <li>Chỉ là số đếm cộng dồn theo ngày, theo trang và theo điện thoại hay máy tính, giữ 180 ngày. Không gắn với tài khoản, không có mã nhận diện, không lưu địa chỉ IP hay giờ cụ thể.</li>
           <li>Không ghi những gì bạn gõ. Tên công thức, tên người và mã đơn trong địa chỉ trang được bỏ trước khi gửi đi.</li>
           <li>Không dùng dịch vụ đo của bên thứ ba, không dùng cho quảng cáo, không chia sẻ cho ai. Chỉ quản trị viên xem được.</li>
-          <li>Để không đếm lặp, trình duyệt tự nhớ trang vừa xem và các bước đã qua. Phần này nằm trên máy bạn, không gửi về máy chủ và hết tác dụng sau 30 phút.</li>
+          <li>Để không đếm lặp, trình duyệt tự nhớ trang vừa xem, kênh đã đưa bạn tới và các bước đã qua; phần này hết tác dụng sau 30 phút. Trình duyệt cũng nhớ là đã đếm việc tạo tài khoản. Tất cả nằm trên máy bạn, không gửi về máy chủ.</li>
+          <li>Để biết trang có đáng quay lại không, quản trị viên xem được tổng số tài khoản còn đăng nhập sau 1, 2, 4, 8 và 12 tuần, tính từ lần đăng nhập gần nhất, không thấy đó là ai.</li>
           <li>Trình duyệt đã bật “Không theo dõi” hoặc Global Privacy Control thì trang không đếm. Bạn cũng tắt được ngay tại đây:</li>
         </ul>
         <UxOptOut />
@@ -52,7 +56,7 @@ export default function Privacy() {
           <li>Email không bao giờ hiển thị công khai và không bán. Email chỉ được chuyển cho dịch vụ gửi thư để gửi thư cho chính bạn.</li>
           <li>Nếu bạn có cửa hàng hoặc làm tiếp thị, chúng tôi gửi thư nhắc hoa hồng tới hạn, khoản chờ xác nhận, khiếu nại chờ trả lời và gói Business sắp hết hạn, nhiều nhất một thư mỗi ngày.
             Tắt ở trang <a href="/my/account#thu-nhac">Tài khoản</a> hoặc bằng liên kết cuối thư.</li>
-          <li>Chúng tôi chỉ gửi bản tin khi bạn tự đăng ký ở trang <a href="/my/account#ban-tin">Tài khoản</a>. Huỷ ở trang đó hoặc bằng liên kết cuối thư.</li>
+          <li>Chúng tôi chỉ gửi bản tin khi bạn tự đăng ký ở trang <a href="/my/account#ban-tin">Tài khoản</a> hoặc ở cuối bài viết. Huỷ ở trang Tài khoản hoặc bằng liên kết cuối thư.</li>
           <li>Hồ sơ da chỉ bạn và ban quản trị (người thiết kế công thức) xem được, chỉ dùng để thiết kế công thức cho bạn.</li>
           <li>Dữ liệu được lưu trên Supabase và trang web chạy trên máy chủ của Nhân Hòa tại Việt Nam.</li>
         </ul>

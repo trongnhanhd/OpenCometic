@@ -9,8 +9,8 @@ export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 export const revalidate = 86400
 
-const TITLE = 'Công thức mỹ phẩm tự làm'
-const LEAD = 'Hiểu từng thành phần, có cảnh báo an toàn'
+const TITLE = 'Phân tích thành phần, tự pha mỹ phẩm'
+const LEAD = 'Biết chất nào cần chú ý, hợp da nào'
 
 /** Ảnh chia sẻ chung cho mọi trang chưa có ảnh riêng */
 export default async function Image() {

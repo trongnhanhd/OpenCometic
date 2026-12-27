@@ -3,7 +3,7 @@
  * và với mỗi chỗ vướng là một hướng sửa thiết kế. Hàm thuần, kiểm thử: node scripts/check-ux.mts
  */
 import { SECTIONS, type Section } from './sections.ts'
-import { DYNAMIC, NOT_FOUND, SCROLL_MARKS, TIME_MARKS, type Device, type Metric } from './ux-events.ts'
+import { DYNAMIC, NOT_FOUND, POST_MARK, SCROLL_MARKS, TIME_MARKS, type Device, type Metric } from './ux-events.ts'
 import { GOALS } from './ux-goals.ts'
 
 /** trang, loại máy, sự kiện, chi tiết, số lần */
@@ -22,7 +22,7 @@ const NAMES: Record<string, string> = {
   '/lab/phieu': 'Phiếu pha chế từ phòng lab', '/lab/dat-lam': 'Đặt làm từ phòng lab', '/cua-toi/don-hang/phieu': 'Phiếu giao hàng', '/my/nhan-dat-lam/phieu': 'Phiếu làm hàng',
   '/blog/:ma': 'Một bài blog', '/collections/:ma': 'Một bộ sưu tập', '/community/:ma': 'Một bài diễn đàn', '/community/:ma/edit': 'Sửa bài diễn đàn', '/cua-toi/don-hang/:ma': 'Một đơn hàng',
   '/en/recipes/:ma': 'Một công thức, tiếng Anh', '/exclusive/:ma': 'Một đơn độc quyền', '/giai-ma-nhan/inci/:ma': 'Một chất INCI', '/group-buys/:ma': 'Một đợt mua chung', '/ingredients/:ma': 'Một nguyên liệu',
-  '/kits/:ma': 'Một bộ kit', '/kits/:ma/mua': 'Mua một bộ kit', '/mau-cong-thuc/:ma': 'Một mẫu công thức', '/mau-cong-thuc/:ma/dat-lam': 'Đặt làm từ mẫu', '/my/batches/:ma': 'Một mẻ đã làm',
+  '/kq/:ma': 'Kết quả được chia sẻ', '/kits/:ma': 'Một bộ kit', '/kits/:ma/mua': 'Mua một bộ kit', '/mau-cong-thuc/:ma': 'Một mẫu công thức', '/mau-cong-thuc/:ma/dat-lam': 'Đặt làm từ mẫu', '/my/batches/:ma': 'Một mẻ đã làm',
   '/my/pif/:ma': 'Một hồ sơ PIF', '/my/pif/:ma/print': 'In hồ sơ PIF', '/recipes/:ma': 'Một công thức', '/recipes/:ma/bo-kit': 'Bộ kit của công thức', '/recipes/:ma/compare': 'So sánh phiên bản',
   '/recipes/:ma/dat-lam': 'Đặt làm theo công thức', '/recipes/:ma/edit': 'Sửa công thức', '/recipes/:ma/history': 'Lịch sử công thức', '/recipes/:ma/hoan-thanh': 'Tổng kết công thức', '/recipes/:ma/label': 'In nhãn chai',
   '/recipes/:ma/legal': 'Pháp lý của công thức', '/recipes/:ma/make': 'Làm từng bước', '/recipes/:ma/mua': 'Đi chợ cho công thức', '/recipes/:ma/optimize': 'Tối ưu công thức', '/recipes/:ma/print': 'Phiếu pha chế',
@@ -51,9 +51,15 @@ export type PageStat = {
 export type GoalStat = { key: string; label: string; page: string; steps: { label: string; n: number; keep: number }[]; /** bước mất nhiều người nhất: chỉ số của bước không tới được */ worst: number | null }
 export type KnotKind = 'goal' | 'exit' | 'off' | 'dead' | 'rage' | 'form' | 'error' | 'wall' | 'back' | 'slow' | 'empty' | 'zoom' | 'missing'
 export type Knot = { id: string; kind: KnotKind; page: string; title: string; proof: string; fix: string; hits: number; score: number }
+export type Source = Item & { joins: number }
 export type UxReport = {
   visits: number; views: number; perVisit: number; bounce: number; trouble: number
-  sources: Item[]; pages: PageStat[]; goals: GoalStat[]; knots: Knot[]
+  /** từng kênh: số lượt ghé và số tài khoản tạo mới */
+  sources: Source[]
+  /** từng bài đăng có gắn mã */
+  posts: Source[]
+  joins: number
+  pages: PageStat[]; goals: GoalStat[]; knots: Knot[]
 }
 
 const share = (a: number, b: number) => (b > 0 ? Math.min(1, a / b) : 0)
@@ -151,8 +157,16 @@ export function buildUx(data: UxData, device?: Device): UxReport {
   const visits = all('enter')
   const views = pages.reduce((s, p) => s + p.views, 0)
   const usual = share(pages.reduce((s, p) => s + p.exits, 0), views)
-  const sources = new Map<string, number>()
-  for (const p of pages) for (const f of p.from) sources.set(f.name, (sources.get(f.name) ?? 0) + f.n)
+  // Chi tiết là "kênh" hoặc "kênh · mã bài đăng": cộng theo kênh, và riêng từng bài
+  const [sources, posts] = [new Map<string, Source>(), new Map<string, Source>()]
+  for (const p of pages) for (const [list, field] of [[p.from, 'n'], [items(p.page, 'join'), 'joins']] as const) for (const f of list) {
+    for (const [m, name] of [[sources, f.name.split(POST_MARK)[0]], [posts, f.name.includes(POST_MARK) ? f.name : '']] as const) {
+      if (!name) continue
+      const old = m.get(name) ?? { name, n: 0, joins: 0 }
+      m.set(name, { ...old, [field]: old[field] + f.n })
+    }
+  }
+  const ranked = (m: Map<string, Source>) => [...m.values()].sort((a, b) => b.n - a.n || b.joins - a.joins)
 
   const goals: GoalStat[] = GOALS.map((g) => {
     const n = g.steps.map((_, i) => pages.reduce((s, p) => s + at(p.page, 'goal', `${g.key}:${i + 1}`), 0))
@@ -219,8 +233,16 @@ export function buildUx(data: UxData, device?: Device): UxReport {
 
   return {
     visits, views, perVisit: visits ? views / visits : 0, bounce: visits ? 1 - share(all('stay'), visits) : 0, trouble: share(all('trouble'), visits),
-    sources: [...sources].map(([name, n]) => ({ name, n })).sort((a, b) => b.n - a.n), pages, goals, knots,
+    sources: ranked(sources), posts: ranked(posts), joins: all('join'), pages, goals, knots,
   }
+}
+
+/** growth_stats() trong cơ sở dữ liệu. back: ở mỗi mốc tuần, trong số tài khoản đã đủ tuổi có bao nhiêu còn quay lại từ mốc đó trở đi */
+export type Growth = {
+  accounts: number; active: number; news: number; shares: number
+  back: { week: number; of: number; back: number }[]
+  /** tài khoản tạo trong từng tuần; null là tuần đó chưa đủ thời gian để tính */
+  cohorts: { week: string; joined: number; back: (number | null)[] }[]
 }
 
 /** Loại nút thắt gọi bằng chữ, dùng cho nhãn và bộ lọc */

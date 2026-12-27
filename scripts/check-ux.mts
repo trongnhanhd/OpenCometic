@@ -1,14 +1,14 @@
 /** Đo hành vi: trang nào cũng nhận ra đúng tên, không lộ dữ liệu người dùng, số đếm thành đúng nút thắt: node scripts/check-ux.mts */
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
-import { cleanUx, DYNAMIC, isPrivate, METRICS, NOT_FOUND, pagePattern, plainWords, scrub, sourceOf, tracked, headingName, type Metric } from '../lib/ux-events.ts'
+import { CHANNELS, cleanUx, DYNAMIC, isPrivate, METRICS, NOT_FOUND, pagePattern, plainWords, POST_CODE, postCode, postLink, scrub, sourceOf, tracked, headingName, type Metric } from '../lib/ux-events.ts'
 import { GOALS, goalHits } from '../lib/ux-goals.ts'
 import { biggestDrop, buildUx, duration, middleSeconds, pageHref, pageName, type UxData, type UxRow } from '../lib/ux-insight.ts'
 
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
 
 // ---- Danh sách sự kiện ở mã nguồn và ở cơ sở dữ liệu phải giống nhau, cả hai chỗ trong migration
-const sql = read('supabase/migrations/20270215000000_ux_counts.sql')
+const sql = read('supabase/migrations/20270216000000_growth.sql')
 const lists = [...sql.matchAll(/metric in \(\s*('view'[^)]*)\)/g)].map((m) => [...m[1].matchAll(/'([a-z]+)'/g)].map((x) => x[1]).sort())
 assert.equal(lists.length, 2, 'migration khai danh sách sự kiện ở ràng buộc của bảng và ở note_ux')
 for (const l of lists) assert.deepEqual(l, Object.keys(METRICS).sort(), 'danh sách sự kiện trong migration khớp lib/ux-events.ts')
@@ -62,6 +62,19 @@ assert.equal(sourceOf('https://www.google.com.vn/', 'opencometic.com'), 'Google'
 assert.equal(sourceOf('https://gemini.google.com/app', 'opencometic.com'), 'Trợ lý AI')
 assert.equal(sourceOf('https://l.facebook.com/l.php?u=x', 'opencometic.com'), 'Facebook')
 assert.equal(sourceOf('https://notfacebook.com/', 'opencometic.com'), 'Trang khác')
+assert.equal(sourceOf('https://mail.google.com/mail/u/0', 'opencometic.com'), 'Email', 'mở từ hộp thư Gmail không phải là tìm trên Google')
+assert.equal(sourceOf('https://l.threads.com/', 'opencometic.com'), 'Threads')
+assert.equal(sourceOf('', 'opencometic.com', '?utm_source=tiktok&utm_campaign=video-1'), 'TikTok · video-1')
+assert.equal(sourceOf('https://l.facebook.com/', 'opencometic.com', '?utm_source=TikTok'), 'TikTok', 'mã trong liên kết đứng trước trang giới thiệu')
+assert.equal(sourceOf('', 'opencometic.com', '?utm_source=zalo&utm_campaign=Tên%20của%20Lan'), 'Zalo', 'mã bài có chữ lạ thì bỏ')
+assert.equal(sourceOf('https://www.google.com/', 'opencometic.com', '?utm_source=la-gi-do'), 'Google', 'kênh lạ thì xét trang giới thiệu')
+assert.equal(postCode('Video 1: Hiểu lầm về cồn, đọc kỹ!'), 'video-1-hieu-lam-ve-con-doc-ky')
+for (const t of ['', '!!!', 'Đ'.repeat(90), 'a'.repeat(39) + ' b']) assert.ok(postCode(t) === '' || POST_CODE.test(postCode(t)), t)
+for (const c of Object.keys(CHANNELS)) {
+  const u = new URL(postLink('https://opencometic.com', '/giai-ma-nhan?mau=1#ket-qua', c, 'video-1'))
+  assert.equal(sourceOf('', u.hostname, u.search), `${CHANNELS[c]} · video-1`, 'liên kết tạo ở trang quản trị phải đếm lại đúng kênh và bài')
+  assert.deepEqual([u.searchParams.get('mau'), u.hash], ['1', '#ket-qua'], 'giữ nguyên phần còn lại của địa chỉ')
+}
 
 // ---- Các bước của việc chính
 const goal = (key: string) => GOALS.find((g) => g.key === key)!
@@ -124,6 +137,7 @@ const sample = data([
   assert.equal(Math.round(r.bounce * 100), 40)
   assert.equal(Math.round(r.trouble * 100), 20)
   assert.deepEqual(r.sources.map((x) => x.name), ['Google', 'Facebook'])
+  assert.deepEqual([r.posts, r.joins], [[], 0])
   const lab = r.pages.find((p) => p.page === '/lab')!
   assert.equal(lab.exits, 90)
   assert.equal(lab.sec, 45)
@@ -144,5 +158,16 @@ const sample = data([
   assert.deepEqual(r.knots.map((k) => k.score), r.knots.map((k) => k.score).toSorted((a, b) => b - a))
   assert.ok(buildUx(sample, 'm').knots.every((k) => k.kind === 'off'), 'lọc theo điện thoại')
   assert.ok(!buildUx(sample, 'd').knots.some((k) => k.kind === 'off'), 'lọc theo máy tính')
+}
+{
+  const r = buildUx(data([row('/', 'enter', 'TikTok · video-1', 30, 'm'), row('/kq/:ma', 'enter', 'TikTok · video-1', 5, 'm'), row('/', 'enter', 'TikTok · video-2', 8), row('/', 'enter', 'TikTok', 2), row('/', 'enter', 'Google', 12), row('/', 'join', 'TikTok · video-1', 4), row('/blog', 'join', 'Zalo', 1)]))
+  assert.deepEqual(r.sources, [{ name: 'TikTok', n: 45, joins: 4 }, { name: 'Google', n: 12, joins: 0 }, { name: 'Zalo', n: 0, joins: 1 }], 'cộng theo kênh, kể cả tài khoản tạo ở lượt ghé trước')
+  assert.deepEqual(r.posts, [{ name: 'TikTok · video-1', n: 35, joins: 4 }, { name: 'TikTok · video-2', n: 8, joins: 0 }])
+  assert.deepEqual([r.visits, r.joins], [57, 5])
+}
+{
+  const done: Record<string, number> = {}
+  assert.deepEqual(goalHits('/', done, none, (sel) => sel.includes('.label-paste')), ['phan-tich-nhan:1', 'phan-tich-nhan:2'], 'dán nhãn ở trang chủ tính luôn là đã bấm Phân tích')
+  assert.deepEqual(goalHits('/giai-ma-nhan', done, only('#ket-qua.analyze-result')), ['phan-tich-nhan:3'])
 }
 console.log(`ok: ${Object.keys(METRICS).length} loại sự kiện, ${routes.length} trang, ${GOALS.length} việc chính`)
