@@ -12,6 +12,7 @@ import { isElectrolyte, thickenerIssues } from './thickeners.ts'
 import { emulsifierIssues } from './emulsifiers.ts'
 import { EO_BY_ID, allergensToLabel, eoIssues } from './essential-oils.ts'
 import { oxidationIssues } from './antioxidants.ts'
+import { humectantIssues } from './humectants.ts'
 import { SURFACTANT_BY_ID, cleanserIssues } from './surfactants.ts'
 import { ACTIVES, CONCERN_ACTIVES, CONFLICTS, CONFLICT_FIX, conflictWhy, judgeActive, type Active, type ProfileInput } from './skin-research.ts'
 
@@ -343,6 +344,20 @@ export function buildWarnings(opts: {
   for (const issue of oxidationIssues(items.map((x) => ({ id: x.ing.id, pct: x.pct })), { oilPct }))
     if (!issue.id.startsWith('lieu-'))
       w.push({ severity: issue.id === 'nham-acetat' ? 'info' : 'warning', title: issue.title, why: issue.why, fix: issue.fix })
+
+  // Chất giữ ẩm: dồn quá nhiều thành bết, vượt giới hạn tan, lệch pH, giữ ẩm mà không có gì khoá ẩm
+  const humRows = humectantIssues(items.map((x) => ({ id: x.ing.id, pct: x.pct })), {
+    ph,
+    use: pt === 'rinse_off' ? 'rửa trôi' : 'bôi lưu',
+    oilPct,
+  })
+  for (const issue of humRows)
+    w.push({
+      severity: issue.id === 'cho-vao-nguoi' || issue.id === 'thieu-khoa-am' ? 'info' : 'warning',
+      title: issue.title,
+      why: issue.why,
+      fix: issue.fix,
+    })
 
   // Giới hạn pháp lý EU và khoảng dùng thông thường
   for (const x of items) {
