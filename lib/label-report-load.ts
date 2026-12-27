@@ -39,7 +39,7 @@ export async function readLabel(db: SupabaseClient, { text, productType, ph, kv,
 
 /**
  * Báo cáo nhãn mẫu cho khách và gói Miễn phí: ai xem cũng như nhau nên lưu đệm một giờ. Hết hạn thì vẫn trả bản cũ ngay rồi đọc lại ở phía sau,
- * vì vậy cố ý không gắn nhãn 'ingredients' (sửa một nguyên liệu sẽ bắt người xem kế tiếp phải chờ). app/api/dung-san dựng sẵn lúc build.
+ * vì vậy cố ý không gắn nhãn 'ingredients' (sửa một nguyên liệu sẽ bắt người xem kế tiếp phải chờ). lib/warm-caches.ts đọc sẵn sau mỗi lần cập nhật trang.
  */
 export const loadSampleLabel = sharedCache(async (key: string): Promise<LabelData> => {
   const s = SAMPLES.find((x) => x.key === key)

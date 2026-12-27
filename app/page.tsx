@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation'
+import { after } from 'next/server'
 import { getViewer } from '@/lib/supabase/server'
 import { filtersHref, isFiltered, NO_FILTERS, parseFilters, type RawParams } from '@/lib/library-filters'
 import ProTab from '@/components/recipes/ProTab'
@@ -13,6 +14,7 @@ import HomeHero from '@/components/recipes/HomeHero'
 import JsonLd from '@/components/JsonLd'
 import { loadMySkin } from '@/lib/my-skin'
 import { SITE_URL } from '@/lib/supabase/env'
+import { warmCaches } from '@/lib/warm-caches'
 
 export const dynamic = 'force-dynamic'
 
@@ -41,6 +43,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
   // Liên kết cũ: tab Xếp hạng nay nằm trong thư viện mở, Đặt độc quyền nay là nút Đặt thiết kế trong tab Pro
   if (sp.tab === 'xep-hang') redirect('/#xep-hang')
   if (sp.tab === 'doc-quyen') redirect(`/?tab=pro&dat=1${sp.hs ? `&hs=${encodeURIComponent(sp.hs)}` : ''}#dat-thiet-ke`)
+  after(warmCaches)
   const pro = isPro(sp)
   return (
     <>
