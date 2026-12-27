@@ -4666,3 +4666,75 @@ p.plan-note { margin-top: 0; } #goi ~ p.plan-note { margin-top: 1.5rem; }
   .ux-table td.num { text-align: left; }
   .ux-table td.num::before { content: attr(data-label) ': '; color: var(--muted); }
 }
+
+/* Khoá học miễn phí (app/khoa-hoc, components/course) */
+.course-hero .btn { margin-bottom: 0.9rem; }
+.course-hero .blog-hero-text > .small { margin: 0; font-size: var(--t-sm); }
+.course-meter { display: grid; gap: 0.4rem; max-width: 26rem; margin-top: 1rem; }
+.course-meter progress { width: 100%; height: 0.55rem; border: 0; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--la) 18%, transparent); accent-color: var(--la); }
+.course-meter progress::-webkit-progress-bar { background: transparent; }
+.course-meter progress::-webkit-progress-value { border-radius: 999px; background: var(--la); }
+.course-meter progress::-moz-progress-bar { border-radius: 999px; background: var(--la); }
+.course-done { scroll-margin-top: 6rem; margin-bottom: 2rem; background: var(--la-nhat); color: var(--on-la); border-color: transparent; }
+.course-done h2 { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.5rem; }
+.course-stage { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 0.5rem 2.5rem; padding: 1.75rem 0; border-top: 1px solid var(--line); }
+.course-stage-head h2 { margin: 0 0 0.5rem; font-size: var(--t-xl); text-wrap: balance; }
+.course-stage-head p:last-child { margin: 0; color: var(--muted); text-wrap: pretty; }
+.course-list { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.course-list a { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.9rem; padding: 0.8rem 1rem; border: 1px solid var(--vien); border-radius: var(--radius); background: var(--card); color: var(--ink); text-decoration: none; }
+.course-list a:hover { border-color: var(--accent); background: var(--surface-low); }
+.course-list a > span:last-child { display: grid; gap: 0.1rem; line-height: 1.45; }
+.course-list strong { font-weight: 600; text-wrap: pretty; }
+.lesson-mark { display: inline-grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--mint-container); color: var(--on-mint); font-size: var(--t-sm); font-weight: 600; font-variant-numeric: tabular-nums; }
+.lesson-mark.done { background: var(--la-nhat); color: var(--la); font-size: 1.35rem; }
+.course-who { padding: 1.75rem 0 0.5rem; border-top: 1px solid var(--line); }
+.course-who > h2, .course-fair h2 { margin: 0 0 0.9rem; font-size: var(--t-xl); }
+.course-who ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 2rem; margin: 0; padding: 0; list-style: none; }
+.course-who h3 { margin: 0 0 0.35rem; font-size: var(--t-lg); text-wrap: balance; }
+.course-who p { margin: 0; text-wrap: pretty; }
+.course-fair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.5rem; margin: 1.75rem 0; padding: 1.5rem 1.75rem; border-radius: var(--radius-lg); background: var(--surface-low); }
+.course-fair ul { margin: 0; padding-left: 1.2rem; }
+.course-fair li { margin: 0.35rem 0; text-wrap: pretty; }
+.home-hero .home-hero-new { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+
+.lesson-layout { grid-template-columns: 260px minmax(0, 1fr); }
+.lesson-layout article { min-width: 0; max-width: 50rem; }
+.lesson-head h1 { text-wrap: balance; }
+.lesson-head .lead { margin-bottom: 0.6rem; }
+.lesson-layout .doc-toc { max-height: calc(100vh - 120px); overflow-y: auto; }
+.lesson-layout .doc-toc > div + div { margin-top: 1.1rem; }
+.lesson-layout :is(.doc-toc, .lesson-fold) ol { list-style: none; padding: 0; border: 0; }
+.lesson-layout :is(.doc-toc, .lesson-fold) li a { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.6rem; margin: 0; padding: 0.35rem 0.5rem; border: 0; border-radius: var(--radius); color: var(--ink); font-size: var(--t-sm); line-height: 1.4; text-decoration: none; }
+.lesson-layout :is(.doc-toc, .lesson-fold) li a:hover { background: var(--surface-low); color: var(--accent); }
+.lesson-layout :is(.doc-toc, .lesson-fold) li a[aria-current] { background: var(--surface); font-weight: 600; }
+.lesson-layout :is(.doc-toc, .lesson-fold) .lesson-mark { width: 1.5rem; height: 1.5rem; font-size: var(--t-xs); }
+.lesson-layout :is(.doc-toc, .lesson-fold) .lesson-mark.done { font-size: 1.1rem; }
+.lesson-fold { margin-bottom: 1.25rem; }
+.lesson-fold .doc-toc-title { margin: 0.9rem 0 0.2rem; }
+.lesson-layout .prose > h2:first-child { margin-top: 0; }
+:is(.lesson-task, .lesson-quiz, .lesson-end, .lesson-src) h2 { margin: 0 0 0.6rem; font-size: var(--t-xl); }
+.lesson-task { margin: 2.25rem 0; padding: 1.25rem 1.4rem 1.4rem; border-radius: var(--radius-lg); background: var(--canh); color: var(--on-canh); }
+.lesson-task h2 { display: flex; align-items: center; gap: 0.5rem; }
+.lesson-task p { margin: 0 0 1rem; text-wrap: pretty; }
+.lesson-quiz ol { display: grid; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+.quiz-ask { margin: 0 0 0.6rem; font-weight: 600; text-wrap: pretty; }
+.quiz-options { display: grid; gap: 0.5rem; }
+.quiz-options button { display: flex; align-items: center; gap: 0.5rem; width: 100%; padding: 0.65rem 0.9rem; border: 1px solid var(--vien); border-radius: var(--radius); background: var(--card); color: var(--ink); font: inherit; line-height: 1.45; text-align: left; cursor: pointer; }
+.quiz-options button:hover { border-color: var(--accent); }
+.quiz-options .right { border-color: var(--la); background: var(--la-nhat); color: var(--on-la); }
+.quiz-options .wrong { border-color: var(--danger-line); background: var(--danger-bg); color: var(--danger); }
+.quiz-options .icon { flex: none; font-size: 1.25em; }
+.quiz-say { min-height: 1.5em; margin: 0.5rem 0 0; color: var(--danger); }
+.quiz-say.right { color: var(--ok); }
+.lesson-end { margin: 2.25rem 0; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+.lesson-end > p { margin: 0 0 1rem; }
+.lesson-src { font-size: var(--t-sm); }
+.lesson-src h2 { font-size: var(--t-lg); }
+.lesson-src ol { margin: 0; padding-left: 1.2rem; line-height: 1.6; overflow-wrap: anywhere; }
+@media (max-width: 1024px) { .lesson-layout { grid-template-columns: minmax(0, 1fr); } .lesson-layout article { max-width: none; } }
+@media (max-width: 860px) {
+  .course-stage { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .course-who ul, .course-fair { grid-template-columns: minmax(0, 1fr); }
+  .course-fair { padding: 1.25rem; }
+}
+@media (max-width: 640px) { .lesson-task .btn, .lesson-done .btn { width: 100%; justify-content: center; } }

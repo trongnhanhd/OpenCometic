@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import DocLayout from '@/components/DocLayout'
 import ReadMore from '@/components/blog/ReadMore'
+import CourseCard from '@/components/course/CourseCard'
 import { postBySlug } from '@/lib/blog'
 import { SYSTEMS, BOOSTERS, GERM_VI, isBroad, vnDose, weakAgainst } from '@/lib/preservatives'
 
@@ -131,6 +132,7 @@ export default function GuidePage() {
         <li>Nội dung trên OpenCosmetic không thay cho tư vấn y tế. Gặp kích ứng nặng hãy đi khám.</li>
       </ul>
     </DocLayout>
+    <CourseCard />
     <ReadMore posts={NEXT} title="Đọc tiếp để làm mẻ đầu tiên" all />
     </>
   )

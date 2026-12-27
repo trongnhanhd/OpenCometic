@@ -39,6 +39,14 @@ export const GOALS: Goal[] = [
     ],
   },
   {
+    key: 'khoa-hoc', label: 'Học khoá miễn phí', page: '/khoa-hoc',
+    steps: [
+      { label: 'Mở trang khoá học hoặc một bài', any: [{ page: /^\/khoa-hoc(\/|$)/ }], fix: '' },
+      { label: 'Mở một bài học', any: [{ page: /^\/khoa-hoc\/./ }], fix: 'Người xem đọc phần đầu trang mà chưa thấy khoá này dành cho mình: đưa nhóm người học lên trên danh sách bài và rút ngắn lời giới thiệu.' },
+      { label: 'Học xong một bài', any: [{ submit: '.lesson-done' }], fix: 'Bài đang dài hoặc việc thực hành khó: xem người đọc dừng ở mục nào của bài đó, cắt bớt, và cho đánh dấu xong khi chưa làm thực hành.' },
+    ],
+  },
+  {
     key: 'phong-pha-che', label: 'Pha chế trong phòng lab', page: '/lab',
     steps: [
       { label: 'Mở phòng pha chế', any: [{ page: /^\/lab$/ }], fix: '' },

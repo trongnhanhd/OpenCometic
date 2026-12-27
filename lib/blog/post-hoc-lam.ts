@@ -7,12 +7,13 @@ export const HOC_LAM: Post = {
   description: 'Lộ trình tự học làm mỹ phẩm tại nhà qua 5 mẻ từ dễ tới khó: dụng cụ tối thiểu, thứ tự học hoạt chất, thứ không nên tự làm và công thức cho từng bước.',
   group: 'hoc',
   published: '2026-12-25',
+  updated: '2026-12-27',
   art: { recipe: 'nuoc-hoa-hong-can-bang' },
   lead: 'Bắt đầu bằng sản phẩm không có nước, rồi tới toner, gel, serum và cuối cùng là kem. Mỗi mẻ chỉ học thêm một kỹ năng. Với hoạt chất, hãy học theo thứ tự panthenol, niacinamide, rau má, rồi mới tới axit và vitamin C.',
   body: `
 ## Tự học được không, có cần khoá học không
 
-Tự học được phần pha chế cơ bản nếu bạn chịu cân, đo và ghi chép. Khoá học có ích khi bạn muốn pha kem nhũ tương ổn định, làm sản phẩm để bán, hoặc cần người sửa lỗi trực tiếp. Dù học ở đâu, kiến thức nền vẫn là bốn việc: tính theo phần trăm, giữ sạch, bảo quản, đo pH. Trang [Bắt đầu từ đây](/guide) giải thích cả bốn.
+Tự học được phần pha chế cơ bản nếu bạn chịu cân, đo và ghi chép. Khoá học có ích khi bạn muốn pha kem nhũ tương ổn định, làm sản phẩm để bán, hoặc cần người sửa lỗi trực tiếp. Dù học ở đâu, kiến thức nền vẫn là bốn việc: tính theo phần trăm, giữ sạch, bảo quản, đo pH. Trang [Bắt đầu từ đây](/guide) giải thích cả bốn, còn [khoá học miễn phí 12 bài](/khoa-hoc) dẫn bạn đi từ đọc nhãn tới hai mẻ đầu tiên.
 
 ## Dụng cụ tối thiểu
 

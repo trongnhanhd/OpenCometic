@@ -88,6 +88,7 @@ export const SECTIONS = [
   {
     key: 'hoc', label: 'Học tự pha',
     tabs: [
+      { href: '/khoa-hoc', label: 'Khoá học miễn phí', icon: 'menu_book' },
       { href: '/guide', label: 'Bắt đầu từ đây', icon: 'flag' },
       { href: '/equipment', label: 'Dụng cụ và thao tác', icon: 'handyman' },
       { href: '/blog', label: 'Blog', icon: 'newspaper' },

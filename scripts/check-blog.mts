@@ -6,38 +6,16 @@
  * 4. Công thức trong bảng cân cộng đủ 100% và khớp với số gam.
  */
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { POSTS, postBySlug, postsAboutIngredient, postsAboutRecipe } from '../lib/blog/index.ts'
-import { anchor, inline, minutes, parse, plain, texts, words } from '../lib/blog/markup.ts'
-import { FORMULA_TEMPLATES } from '../lib/formula-templates.ts'
-import { ARTICLE_SOURCES, ingredientArticle } from '../lib/ingredient-articles.ts'
+import { anchor, inline, minutes, parse, words } from '../lib/blog/markup.ts'
+import { ARTICLE_SOURCES } from '../lib/ingredient-articles.ts'
 import { articleLd, BLOG_EDITOR, fitTitle } from '../lib/seo.ts'
+import { checkBlocks, inLibrary, root, templates, unique } from './article-rules.mts'
 
-const root = new URL('../', import.meta.url)
-const pages = new Set((readdirSync(new URL('app/', root), { recursive: true }) as string[]).map((f) => f.replaceAll('\\', '/')).filter((f) => /(^|\/)page\.tsx$/.test(f)).map((f) => `/${f.replace(/\/?page\.tsx$/, '')}`))
-const templates = new Set(FORMULA_TEMPLATES.map((t) => t.slug))
-const seed = readdirSync(new URL('supabase/', root), { recursive: true }) as string[]
-const sql = seed.filter((f) => f.endsWith('.sql')).map((f) => readFileSync(new URL(`supabase/${f}`, root), 'utf8')).join('\n')
-const inLibrary = (id: string) => sql.includes(`'${id}'`)
-
-const unique = (what: string, list: string[]) => assert.equal(new Set(list).size, list.length, `${what} bị trùng`)
 unique('đường dẫn', POSTS.map((p) => p.slug))
 unique('tiêu đề tìm kiếm', POSTS.map((p) => p.seo))
 unique('mô tả', POSTS.map((p) => p.description))
-
-function link(where: string, href: string) {
-  if (/^https:\/\//.test(href)) return
-  const [path] = href.split(/[?#]/)
-  const parts = path.split('/')
-  if (parts[1] === 'blog' && parts[2]) return assert.ok(postBySlug(parts[2]), `${where}: không có bài ${href}`)
-  if (parts[1] === 'mau-cong-thuc' && parts[2]) return assert.ok(templates.has(parts[2]), `${where}: không có mẫu ${href}`)
-  if (parts[1] === 'recipes' && parts[2] && !pages.has(path)) return assert.ok(inLibrary(parts[2]) && pages.has(['', 'recipes', '[slug]', ...parts.slice(3)].join('/')), `${where}: không có công thức ${href}`)
-  if (parts[1] === 'ingredients' && parts[2] && !pages.has(path)) return assert.ok(inLibrary(parts[2]), `${where}: không có nguyên liệu ${href}`)
-  assert.ok(pages.has(path), `${where}: không có trang ${href}`)
-}
-
-/** Số ở cột phần trăm hoặc cột gam; ô không phải số thì bỏ qua */
-const num = (s: string) => (/^[\d,]+ ?(%|g)$/.test(s) ? Number(s.replace(/[ %g]/g, '').replace(',', '.')) : null)
 
 for (const p of POSTS) {
   const at = p.slug
@@ -58,34 +36,7 @@ for (const p of POSTS) {
   const heads = blocks.flatMap((b) => (b.kind === 'h2' || b.kind === 'h3' ? [b.id] : []))
   assert.ok(blocks.filter((b) => b.kind === 'h2').length >= 4, `${at}: quá ít mục`)
   assert.ok(words(p.body) >= 600, `${at}: bài quá ngắn (${words(p.body)} tiếng)`)
-  for (const b of blocks) {
-    for (const t of texts(b)) {
-      for (const i of inline(t)) if (i.href) link(at, i.href)
-      assert.ok(!/\*\*|\]\(|::/.test(plain(t)), `${at}: ký hiệu chưa đóng ở “${t.slice(0, 60)}”`)
-    }
-    if (b.kind === 'table') {
-      assert.ok(b.rows.length && b.rows.every((r) => r.length === b.head.length), `${at}: bảng “${b.head.join(' | ')}” thiếu ô`)
-      const pct = b.head.indexOf('Tỷ lệ'), g = b.head.findIndex((h) => /^Mẻ \d+ g$/.test(h))
-      if (pct > 0 && g > 0) {
-        const batch = Number(b.head[g].match(/\d+/)![0])
-        const rows = b.rows.map((r) => [num(r[pct]), num(r[g])] as const).filter((r): r is readonly [number, number] => r[0] !== null && r[1] !== null)
-        assert.ok(Math.abs(rows.reduce((n, r) => n + r[0], 0) - 100) < 1e-9, `${at}: công thức cộng ${rows.reduce((n, r) => n + r[0], 0)}%`)
-        for (const [x, y] of rows) assert.ok(Math.abs((x * batch) / 100 - y) < 1e-9, `${at}: ${x}% của ${batch} g không phải ${y} g`)
-      }
-    }
-    if (b.kind === 'bars') assert.ok(b.bars.length > 1 && b.bars.every((x) => x.value > 0 && x.label), `${at}: biểu đồ thiếu số`)
-    if (b.kind === 'top') {
-      assert.equal(b.rows.length, 10, `${at}: top 10 có ${b.rows.length} chất`)
-      unique(`${at}: chất trong bảng xếp hạng`, b.rows.map((r) => r.id))
-      assert.ok(b.rows.every((r) => [1, 2, 3].includes(r.level) && /^(Dễ|Vừa|Khó)$/.test(r.diy) && r.fits && r.text), `${at}: bảng xếp hạng thiếu ô`)
-      assert.ok(b.rows.every((r, i) => !i || b.rows[i - 1].level >= r.level), `${at}: chất ít thử nghiệm hơn đang đứng trên`)
-      for (const r of b.rows) assert.ok(inLibrary(r.id), `${at}: không có nguyên liệu ${r.id}`)
-      heads.push(...b.rows.map((r) => r.anchor))
-    }
-    if (b.kind === 'templates') for (const id of b.ids) assert.ok(templates.has(id), `${at}: không có mẫu ${id}`)
-    if (b.kind === 'recipes') for (const id of b.ids) assert.ok(inLibrary(id), `${at}: không có công thức ${id}`)
-    if (b.kind === 'ingredients') for (const id of b.ids) assert.ok(inLibrary(id) || ingredientArticle(id), `${at}: không có nguyên liệu ${id}`)
-  }
+  checkBlocks(at, blocks, heads)
   unique(`${at}: mã neo`, heads)
   for (const s of p.next) assert.ok(postBySlug(s) && s !== p.slug, `${at}: bài đọc tiếp ${s}`)
   assert.equal(p.next.length, 3, `${at}: ba bài đọc tiếp`)

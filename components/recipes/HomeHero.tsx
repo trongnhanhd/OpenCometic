@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import LabelPaste from '@/components/analyze/LabelPaste'
+import Icon from '@/components/Icon'
 import MotionToggle from '@/components/MotionToggle'
 import Plant from '@/components/Plant'
+import { LESSON_SLUGS } from '@/lib/course/slugs'
 import { getViewer } from '@/lib/supabase/server'
 import { vialShape } from '@/lib/vial'
 import { loadVials } from '@/lib/vial-load'
@@ -25,7 +27,7 @@ export default async function HomeHero() {
           <h1>Phân tích thành phần, tự&nbsp;pha mỹ&nbsp;phẩm</h1>
           <p>Dán bảng thành phần in trên nhãn để biết chất nào cần chú ý, hợp da nào, rồi xem công thức tự làm tương tự.</p>
           <LabelPaste guest={!user} />
-          <p className="home-hero-new">Muốn tự pha? <Link href="/lab">Mở Phòng pha chế</Link>. Mới bắt đầu? <Link href="/guide">Đọc hướng dẫn</Link>.</p>
+          <p className="home-hero-new"><Link className="btn secondary small" href="/khoa-hoc"><Icon name="menu_book" /> Khoá học miễn phí {LESSON_SLUGS.length} bài</Link> <span>hoặc <Link href="/lab">mở Phòng pha chế</Link></span></p>
         </div>
         {pick && (
           <Link className="home-hero-pick" href={`/recipes/${pick.slug}`}>
