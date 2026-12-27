@@ -49,6 +49,7 @@ export const SECTIONS = [
       { href: '/chat-tay-rua', label: 'Chất tẩy rửa', icon: 'soap', hint: 'Hoạt chất thật sự, độ dịu và cách phối hệ làm sạch' },
       { href: '/nhu-hoa', label: 'Hệ nhũ hoá', icon: 'blender', hint: 'Vì sao kem tách lớp và chọn hệ nào' },
       { href: '/tinh-dau', label: 'Tinh dầu', icon: 'eco', hint: 'Mức an toàn, quang độc và chất phải ghi nhãn' },
+      { href: '/chong-oxy-hoa', label: 'Chống oxy hoá', icon: 'shield', hint: 'Giữ dầu khỏi ôi, giữ hoạt chất khỏi đổi màu' },
       { href: '/giai-ma-nhan', label: 'Phân tích nhãn', icon: 'verified' },
       { href: '/giai-ma-nhan/so-sanh', label: 'So sánh hai nhãn', icon: 'compare_arrows', pro: true },
       { href: '/giai-ma-nhan/danh-muc', label: 'Danh mục INCI', icon: 'search' },
