@@ -2,8 +2,10 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { useTransition } from 'react'
 import LoginLink from '@/components/auth/LoginLink'
 import Icon from '@/components/Icon'
+import NavPending from '@/components/NavPending'
 import { COURSE_PATH, lessonHref } from '@/lib/course/slugs'
 import { useCourse } from './CourseProvider'
 
@@ -33,7 +35,7 @@ export function CourseMeter({ next: back }: { /** nơi quay lại sau khi đăng
 export function CourseStart() {
   const { lessons, done, next } = useCourse()
   const to = next ?? lessons[0]
-  return <Link className="btn" href={lessonHref(to.slug)}>{!done.size ? 'Bắt đầu bài 1' : next ? `Học tiếp bài ${next.no}` : 'Ôn lại từ bài 1'} <Icon name="arrow_forward" /></Link>
+  return <Link className="btn" href={lessonHref(to.slug)}>{!done.size ? 'Bắt đầu bài 1' : next ? `Học tiếp bài ${next.no}` : 'Ôn lại từ bài 1'} <Icon name="arrow_forward" /><NavPending /></Link>
 }
 
 /** Hiện khi đã xong mọi bài */
@@ -56,6 +58,7 @@ export function CourseDone() {
 /** Cuối mỗi bài: một nút vừa đánh dấu xong vừa mở bài kế tiếp */
 export function LessonEnd({ id }: { id: number }) {
   const router = useRouter()
+  const [opening, startOpening] = useTransition()
   const { lessons, done, mark } = useCourse()
   const at = lessons.findIndex((l) => l.id === id)
   const after = lessons[at + 1]
@@ -68,8 +71,8 @@ export function LessonEnd({ id }: { id: number }) {
       <h2 id="xong-bai">{after ? 'Bài kế tiếp' : 'Đây là bài cuối'}</h2>
       <p>{after ? <>Bài {after.no}: {after.title}</> : left ? 'Bạn còn vài bài chưa đánh dấu xong. Về trang khoá học để học tiếp.' : 'Đánh dấu xong để xem các việc nên làm tiếp.'}</p>
       {/* Là biểu mẫu để vẫn sang được bài sau khi trình duyệt không chạy JavaScript, và để đếm số lượt học xong một bài */}
-      <form className="lesson-done row" action={to} method="get" onSubmit={(e) => { e.preventDefault(); if (!isDone) mark(id, true); router.push(to) }}>
-        <button className="btn" type="submit">{after ? (isDone ? `Sang bài ${after.no}` : `Xong bài này, sang bài ${after.no}`) : left ? (isDone ? 'Về trang khoá học' : 'Xong bài này, về trang khoá học') : isDone ? 'Xem việc nên làm tiếp' : 'Xong cả khoá'} <Icon name="arrow_forward" /></button>
+      <form className="lesson-done row" action={to} method="get" onSubmit={(e) => { e.preventDefault(); if (!isDone) mark(id, true); startOpening(() => router.push(to)) }}>
+        <button className="btn" type="submit" aria-busy={opening}>{after ? (isDone ? `Sang bài ${after.no}` : `Xong bài này, sang bài ${after.no}`) : left ? (isDone ? 'Về trang khoá học' : 'Xong bài này, về trang khoá học') : isDone ? 'Xem việc nên làm tiếp' : 'Xong cả khoá'} <Icon name="arrow_forward" />{opening && <span className="nav-pending" aria-hidden="true" />}</button>
         {isDone && <button className="link-btn small" type="button" onClick={() => mark(id, false)}>Bỏ đánh dấu bài này</button>}
       </form>
       <CourseMeter next={lessonHref(lessons[at].slug)} />

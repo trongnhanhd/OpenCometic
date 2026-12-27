@@ -51,7 +51,7 @@ export default async function EquipmentPage() {
 
   const toolsTab = (
     <>
-      <section>
+      <section id="bo-toi-thieu">
         <h2>Bộ dụng cụ tối thiểu của bạn</h2>
         <p className="small muted">Gồm cả đồ bảo hộ, cồn và chai lọ. <Link href="/my/equipment">Đánh dấu dụng cụ bạn đang có</Link> để biết công thức nào làm được ngay.</p>
         {user && missingEssentials.length > 0 && (

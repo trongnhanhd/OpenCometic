@@ -4716,6 +4716,12 @@ p.plan-note { margin-top: 0; } #goi ~ p.plan-note { margin-top: 1.5rem; }
 .lesson-task { margin: 2.25rem 0; padding: 1.25rem 1.4rem 1.4rem; border-radius: var(--radius-lg); background: var(--canh); color: var(--on-canh); }
 .lesson-task h2 { display: flex; align-items: center; gap: 0.5rem; }
 .lesson-task p { margin: 0 0 1rem; text-wrap: pretty; }
+#tu-kiem-tra, #them-me, #gia-von { scroll-margin-top: 96px; }
+.lesson-task p a { color: inherit; font-weight: 600; }
+/* Trang kế tiếp có khi mất vài giây mới mở: nút đổi mũi tên thành vòng xoay ngay khi bấm */
+.btn:has(> .nav-pending) > .icon { display: none; }
+.btn > .nav-pending { flex: none; width: 1em; height: 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: xoay 0.8s linear infinite; }
+@keyframes xoay { to { transform: rotate(1turn); } }
 .lesson-quiz ol { display: grid; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
 .quiz-ask { margin: 0 0 0.6rem; font-weight: 600; text-wrap: pretty; }
 .quiz-options { display: grid; gap: 0.5rem; }
@@ -4738,3 +4744,16 @@ p.plan-note { margin-top: 0; } #goi ~ p.plan-note { margin-top: 1.5rem; }
   .course-fair { padding: 1.25rem; }
 }
 @media (max-width: 640px) { .lesson-task .btn, .lesson-done .btn { width: 100%; justify-content: center; } }
+/* Thanh quay lại bài đang học ở trang thực hành (components/course/LessonBar.tsx), đứng đúng chỗ của thanh tạo công thức */
+.lesson-bar { position: fixed; z-index: 41; left: 50%; bottom: calc(0.75rem + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 0.75rem; box-sizing: border-box; width: max-content; max-width: min(46rem, calc(100vw - 2rem)); padding: 0.55rem 0.55rem 0.55rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); box-shadow: 0 6px 24px rgb(0 0 0 / 0.16); }
+.lesson-bar p { display: grid; min-width: 0; margin: 0; line-height: 1.35; }
+.lesson-bar strong { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.lesson-bar .btn { flex: none; }
+body:has(.lesson-bar) .jbar { display: none; }
+body:has(.lesson-bar) footer.site { padding-bottom: 6.5rem; }
+html:has(.lesson-bar) { scroll-padding-bottom: 6rem; }
+@media (max-width: 900px) {
+  .lesson-bar { left: 0.5rem; right: 0.5rem; bottom: calc(68px + env(safe-area-inset-bottom)); transform: none; width: auto; max-width: none; gap: 0.5rem; padding-left: 0.9rem; }
+  .lesson-bar p { flex: 1; }
+}
+@media print { .lesson-bar { display: none; } }

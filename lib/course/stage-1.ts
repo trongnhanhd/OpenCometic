@@ -54,7 +54,7 @@ Bảng này là nhận định của ban biên tập, không phải số đo. Ng
 
 > Vừa nghỉ việc? Hỏi trợ cấp thất nghiệp trước đã. Người đã đóng bảo hiểm thất nghiệp có 3 tháng kể từ ngày chấm dứt hợp đồng để nộp hồ sơ, và có thể được hỗ trợ thêm học phí học nghề.
 `,
-      task: { text: 'Chọn một lọ mỹ phẩm bạn dùng mỗi ngày và chụp lại bảng thành phần sau lưng lọ. Bài sau cần tới nó. Chưa có sẵn lọ nào thì mở kết quả mẫu để xem trước.', label: 'Xem kết quả mẫu', href: '/giai-ma-nhan?mau=1#ket-qua', minutes: 5 },
+      task: { text: 'Chọn một lọ mỹ phẩm bạn dùng mỗi ngày và chụp lại bảng thành phần sau lưng lọ. Bài sau cần tới nó. Muốn biết trang đọc nhãn ra sao thì mở kết quả mẫu.', label: 'Xem kết quả mẫu', href: '/giai-ma-nhan?mau=1#ket-qua', minutes: 5 },
       quiz: [
         { ask: 'Theo Tổ chức Lao động Quốc tế, nhóm nghề nào ở Việt Nam bị AI chạm tới nhiều nhất?', options: ['Thợ thủ công', 'Văn thư, hỗ trợ hành chính', 'Nông dân'], right: 1, why: 'Gần hai phần ba nhóm này làm những nghề có tác vụ dễ bị tự động hoá nhất.' },
         { ask: 'Học xong khoá này bạn có được bán son tự pha ở bếp không?', options: ['Có, nếu bán ít', 'Có, nếu chỉ bán cho bạn bè', 'Không, phải làm ở nơi đủ điều kiện và công bố trước'], right: 2, why: 'Quy định không chia theo số lượng hay người mua. Bài 11 nói rõ từng bước.' },
@@ -110,7 +110,7 @@ Gặp tên lạ thì tra ở [Danh mục INCI](/giai-ma-nhan/danh-muc).
 
 > Đứng sau mốc 1% không có nghĩa là vô ích. Nhiều chất như axit hyaluronic hay retinol vốn chỉ dùng liều nhỏ.
 `,
-      task: { text: 'Dán bảng thành phần của lọ bạn đã chụp ở bài 1. Trang cho biết từng chất làm gì, chất nào đáng chú ý và hợp với loại da nào.', label: 'Phân tích nhãn của tôi', href: '/giai-ma-nhan', minutes: 10 },
+      task: { text: 'Dán bảng thành phần của lọ bạn đã chụp ở bài 1, hoặc quét thẳng từ ảnh. Trang cho biết từng chất làm gì, chất nào đáng chú ý và hợp với loại da nào. Chưa có nhãn thì đọc thử [kết quả mẫu](/giai-ma-nhan?mau=1#ket-qua).', label: 'Phân tích nhãn của tôi', href: '/giai-ma-nhan', minutes: 10 },
       quiz: [
         { ask: 'Trên nhãn, retinol đứng sau phenoxyethanol. Điều này thường có nghĩa là gì?', options: ['Retinol nhiều hơn 1%', 'Retinol từ 1% trở xuống', 'Lọ này không có retinol'], right: 1, why: 'Phenoxyethanol tối đa 1%, nên chất đứng sau nó thường cũng từ 1% trở xuống. Với retinol, liều nhỏ là bình thường.' },
         { ask: '“Parfum” trên nhãn là gì?', options: ['Hương liệu', 'Chất bảo quản', 'Chất chống nắng'], right: 0, why: 'Đây là tên chung cho cả hỗn hợp hương. Da nhạy cảm nên để ý tên này trước tiên.' },
@@ -164,7 +164,7 @@ Mỹ phẩm bán hợp pháp ở Việt Nam phải có số tiếp nhận phiế
 
 Danh mục chưa có đủ mọi chất trên đời. Không tìm thấy tên thì chưa thể kết luận là an toàn.
 `,
-      task: { text: 'Mở lại kết quả phân tích của bài 2, chọn một chất trang đánh dấu là đáng chú ý, rồi tra xem chất đó bị cấm, bị giới hạn hay chỉ dễ kích ứng.', label: 'Tra tên một chất', href: '/giai-ma-nhan/danh-muc', minutes: 10 },
+      task: { text: 'Tra [hydroquinone](/giai-ma-nhan/danh-muc?q=hydroquinone) để thấy một chất không dùng được trông ra sao, rồi xem giới hạn của [axit salicylic](/ingredients/ing_salicylic_acid). Xong thì tra chất đáng chú ý trong lọ của bạn ở bài 2.', label: 'Tra tên một chất', href: '/giai-ma-nhan/danh-muc', minutes: 10 },
       quiz: [
         { ask: 'Lọ kem có số tiếp nhận phiếu công bố. Điều đó chứng minh gì?', options: ['Bộ Y tế đã kiểm tra và khen sản phẩm tốt', 'Hãng đã khai báo và tự chịu trách nhiệm', 'Kem hợp với mọi loại da'], right: 1, why: 'Số công bố là thủ tục khai báo trước khi bán, không phải chứng nhận chất lượng.' },
         { ask: 'Clotrimazole có được dùng trong mỹ phẩm không?', options: ['Được, tối đa 1%', 'Được ở sản phẩm rửa trôi', 'Không, đây là thuốc và đã bị cấm trong mỹ phẩm'], right: 2, why: 'Clotrimazole là thuốc chống nấm, không được có trong mỹ phẩm từ 29/4/2026.' },
@@ -217,7 +217,7 @@ Pha là nhóm nguyên liệu cho vào cùng lúc. Toner này có hai pha: pha A 
 
 Công thức trên mạng thiếu một trong năm điều này thì đừng làm theo.
 `,
-      task: { text: 'Mở công thức toner, đọc bảng thành phần rồi tự tính số gam cho mẻ 50 g. Đăng nhập thì trang đổi sẵn số gam để bạn so lại.', label: 'Mở công thức toner', href: '/recipes/toner-niacinamide-4', minutes: 10 },
+      task: { text: 'Mở công thức toner, đọc bảng thành phần rồi tự tính số gam cho mẻ 50 g. Đăng nhập thì trang đổi sẵn số gam để bạn so lại.', label: 'Mở công thức toner', href: '/recipes/toner-niacinamide-4#muc-thanh-phan', minutes: 10 },
       quiz: [
         { ask: 'Công thức ghi glycerin 3%. Mẻ 50 g cần cân bao nhiêu?', options: ['3 g', '1,5 g', '0,15 g'], right: 1, why: '50 nhân 3 chia 100 bằng 1,5 g.' },
         { ask: 'Một công thức có 80% nước mà không có chất bảo quản. Bạn nên làm gì?', options: ['Làm và để tủ lạnh', 'Làm ít thôi', 'Không làm theo công thức đó'], right: 2, why: 'Sản phẩm có nước rất dễ nhiễm khuẩn. Tủ lạnh chỉ làm chậm lại, không thay được chất bảo quản.' },

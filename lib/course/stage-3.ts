@@ -214,7 +214,7 @@ Mỹ phẩm chỉ đưa cho người khác thử khi họ biết rõ thành ph�
 
 Dừng lúc đó không phải thất bại. Bạn vẫn giữ được kỹ năng đọc nhãn cho cả nhà.
 `,
-      task: { text: 'Kể mẻ đầu tiên của bạn trong Cộng đồng: làm gì, vướng ở đâu, mẻ sau định đổi gì. Người đi sau sẽ học được từ đó.', label: 'Đăng bài đầu tiên', href: '/community/new', minutes: 15, login: 'post' },
+      task: { text: 'Kể mẻ đầu tiên của bạn trong Cộng đồng: làm gì, vướng ở đâu, mẻ sau định đổi gì. Người đi sau sẽ học được từ đó.', label: 'Đăng bài đầu tiên', href: `/community/new?c=discussion&title=${encodeURIComponent('Mẻ đầu tiên của tôi')}`, minutes: 15, login: 'post' },
       quiz: [
         { ask: 'AI đưa cho bạn một công thức kem trông rất hợp lý. Việc đầu tiên nên làm là gì?', options: ['Cân ngay một mẻ 500 g', 'Nhập vào Phòng pha chế để kiểm tổng, liều, pH và bảo quản', 'Đăng lên mạng'], right: 1, why: 'AI không chịu trách nhiệm khi công thức sai. Kiểm bằng số trước, rồi làm mẻ nhỏ.' },
         { ask: 'Dấu hiệu nào cho thấy nên dừng lại?', options: ['Mẻ thứ hai bị tách lớp', 'Phải vay tiền để làm tiếp', 'Có người góp ý chưa thích'], right: 1, why: 'Mẻ hỏng và lời góp ý là một phần của việc học. Vay tiền cho một thứ chưa có khách thì không.' },
