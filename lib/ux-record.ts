@@ -181,10 +181,12 @@ function onPress(e: PointerEvent) {
   once('off', isField(el) ? `Ô ${fieldLabel(el)}` : labelOf(el, view.page))
 }
 function onClick(e: MouseEvent) {
-  if (!view || !e.isTrusted || !(e.target instanceof Element)) return
+  if (!view || !(e.target instanceof Element)) return
   const page = view.page
   const t = e.target
+  // Hộp đăng nhập có thể do trang tự mở khi người dùng bấm gửi, nên tính cả lượt bấm không phải từ tay người
   if (t.closest('a[data-login]') && location.pathname !== '/login') once('wall')
+  if (!e.isTrusted) return
   const pro = t.closest<HTMLElement>('a[data-pro]')
   if (pro) once('pro', scrub(pro.dataset.pro ?? '', 20))
 

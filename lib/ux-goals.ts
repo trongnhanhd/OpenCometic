@@ -35,7 +35,7 @@ export const GOALS: Goal[] = [
     steps: [
       { label: 'Mở trang phân tích', any: [{ page: /^\/giai-ma-nhan$/ }], fix: '' },
       { label: 'Bấm Phân tích', any: [{ submit: '.analyze-form' }], fix: 'Người dùng chưa biết dán gì vào: đưa nút Quét từ ảnh nhãn và một nhãn mẫu bấm là chạy lên đầu trang.' },
-      { label: 'Thấy kết quả', any: [{ page: /^\/giai-ma-nhan$/, seen: '#ket-qua.analyze-result' }], fix: 'Đã bấm mà không ra kết quả: do bị hỏi đăng nhập, hết lượt miễn phí hoặc danh sách không đọc được. Cho khách xem một phần kết quả trước khi hỏi đăng nhập, báo trước số lượt còn lại, và chỉ đúng chỗ chữ bị sai.' },
+      { label: 'Thấy kết quả', any: [{ page: /^\/giai-ma-nhan$/, seen: '#ket-qua.analyze-result' }], fix: 'Kết quả chỉ dành cho người đã đăng nhập, nên phần lớn dừng ở hộp đăng nhập. Nêu rõ trên hộp sẽ thấy những gì trong kết quả, mời xem nhãn mẫu trước để thấy đáng đăng nhập, và báo sớm khi hết lượt hoặc danh sách không đọc được.' },
     ],
   },
   {

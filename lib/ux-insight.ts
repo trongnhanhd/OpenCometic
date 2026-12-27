@@ -202,7 +202,7 @@ export function buildUx(data: UxData, device?: Device): UxReport {
     each(p.err, 'error', 3, (x) => ({ title: `Gặp dòng báo lỗi “${x.name}”`, proof: `${nf(x.n)} lượt xem ${here} thấy dòng này${of}.`, fix: 'Viết lại dòng báo thành việc cần làm kèm một nút làm luôn. Nếu lỗi do trang thì sửa trước khi đổi thiết kế.' }))
     each(p.empty, 'empty', 1.5, (x) => ({ title: `Tìm không ra kết quả ở ${here}`, proof: `${nf(x.n)} lượt xem thấy dòng “${x.name}”${of}.`, fix: 'Khi không có kết quả thì đưa kết quả gần đúng, nút bỏ bớt bộ lọc và lối đề xuất thứ còn thiếu, đừng để trang trống.' }))
     if (p.walls >= MIN_HITS) {
-      add('wall', p.page, p.walls, 2.5, { title: `Bị hỏi đăng nhập khi dùng ${here}`, proof: `${nf(p.walls)} lượt gặp yêu cầu đăng nhập ở đây${p.views ? `; trang có ${nf(p.views)} lượt xem` : ''}.`, fix: 'Cho xem hoặc làm thử trước, chỉ hỏi đăng nhập khi cần lưu. Trên ô đăng nhập nói rõ vì sao cần và giữ nguyên phần đang làm dở.' })
+      add('wall', p.page, p.walls, 2.5, { title: `Bị hỏi đăng nhập khi dùng ${here}`, proof: `${nf(p.walls)} lượt gặp yêu cầu đăng nhập ở đây${p.views ? `; trang có ${nf(p.views)} lượt xem` : ''}.`, fix: 'Báo trước ngay cạnh nút là cần đăng nhập, cho xem một kết quả mẫu để thấy đáng đăng nhập, nói rõ trên ô đăng nhập vì sao cần và giữ nguyên phần đang làm dở.' })
     }
     if (p.zooms >= MIN_HITS) add('zoom', p.page, p.zooms, 2.5, { title: `Phải phóng to mới đọc được ${here}`, proof: `${nf(p.zooms)} lượt xem trên điện thoại có phóng to${of}.`, fix: 'Tăng cỡ chữ và khoảng cách trên điện thoại, đổi bảng nhiều cột thành thẻ xếp dọc.' })
     if (!enough) continue
