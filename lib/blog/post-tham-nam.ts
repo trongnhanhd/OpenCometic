@@ -53,7 +53,7 @@ Khám da liễu trước. Bác sĩ có thể dùng thuốc bôi, thuốc uống 
 2. **Để arbutin gặp axit mạnh hoặc nhiệt.** Arbutin có thể tách ra hydroquinone, chất bị cấm trong mỹ phẩm. Cho vào khi nền dưới 40 °C, giữ pH khoảng 5 đến 6,5, bỏ khi sản phẩm ngả nâu.
 3. **Trộn nhiều chất làm sáng vào một lọ.** Dễ kích ứng, mà kích ứng lại sinh thêm thâm. Mỗi lọ một chất chính.
 
-EU giới hạn alpha-arbutin 2% ở sản phẩm bôi mặt và kojic 1% ở sản phẩm bôi mặt, tay. [Quy định 6 khu vực](/legal) có bảng tra cho từng chất.
+EU giới hạn alpha-arbutin 2% ở sản phẩm bôi mặt và kojic 1% ở sản phẩm bôi mặt, tay. [Quy định pháp lý](/legal) có bảng tra cho từng chất.
 
 ## Một công thức để bắt đầu
 

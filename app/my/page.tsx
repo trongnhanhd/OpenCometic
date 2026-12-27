@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
+import LinkCards from '@/components/LinkCards'
 import Icon from '@/components/Icon'
 import Plant from '@/components/Plant'
 import DateList from '@/components/journey/DateList'
@@ -9,7 +10,7 @@ import PendingRecipes from '@/components/recipes/PendingRecipes'
 import RecipeTabs from '@/components/recipes/RecipeTabs'
 import type { RecipeAudit } from '@/lib/recipe-audit'
 import { loadMarketOpen } from '@/lib/market-open'
-import { section, type SectionTab } from '@/lib/sections'
+import { section } from '@/lib/sections'
 import { RECIPE_STATUS, SEVERITY, WARNING_CATEGORY, WARNING_STATUS, label } from '@/lib/labels'
 import { updateMyWarning, updateProfile } from './actions'
 import { loadJourneys } from '@/lib/journey-load'
@@ -249,16 +250,5 @@ export default async function MyRecipes() {
         { key: 'tai-khoan', label: 'Tài khoản', content: accountTab },
       ]} />
     </>
-  )
-}
-
-/** Các lối vào của một thẻ: cả ô bấm được */
-function LinkCards({ links }: { links: SectionTab[] }) {
-  return (
-    <ul className="my-links">
-      {links.map((l) => (
-        <li key={l.href}><Link prefetch={false} href={l.href}><Icon name={l.icon} className="tile-icon" /><span><strong>{l.label}{l.pro && <span className="mega-pro" title="Gói Pro"> ✦</span>}</strong><span className="small muted">{l.hint}</span></span></Link></li>
-      ))}
-    </ul>
   )
 }

@@ -17,6 +17,8 @@ export type SectionTab = {
   member?: boolean
   /** chỉ hiện khi khu mua bán đó đã có dữ liệu */
   needs?: MarketKey
+  /** tab con: không hiện trên hàng tab mà nằm trong trang cha, và mở trang con thì tab cha sáng */
+  under?: string
 }
 export type Section = { key: string; label: string; /** khu riêng của thành viên: có lối về trang Của tôi */ mine?: boolean; tabs: SectionTab[] }
 
@@ -43,20 +45,23 @@ export const SECTIONS = [
     key: 'tra-cuu', label: 'Tra cứu thành phần',
     tabs: [
       { href: '/ingredients', label: 'Thư viện nguyên liệu', icon: 'biotech' },
-      { href: '/ingredients/compare', label: 'So sánh nguyên liệu', icon: 'compare_arrows' },
-      { href: '/dau-nen', label: 'Dầu nền', icon: 'water_drop', hint: 'Độ bền và cảm giác của từng dầu' },
-      { href: '/lam-dac', label: 'Chất làm đặc', icon: 'layers', hint: 'Gel nào chịu muối, gel nào cần pH nào' },
-      { href: '/chat-tay-rua', label: 'Chất tẩy rửa', icon: 'soap', hint: 'Hoạt chất thật sự, độ dịu và cách phối hệ làm sạch' },
-      { href: '/nhu-hoa', label: 'Hệ nhũ hoá', icon: 'blender', hint: 'Vì sao kem tách lớp và chọn hệ nào' },
-      { href: '/tinh-dau', label: 'Tinh dầu', icon: 'eco', hint: 'Mức an toàn, quang độc và chất phải ghi nhãn' },
-      { href: '/chong-oxy-hoa', label: 'Chống oxy hoá', icon: 'shield', hint: 'Giữ dầu khỏi ôi, giữ hoạt chất khỏi đổi màu' },
-      { href: '/giu-am', label: 'Giữ ẩm', icon: 'opacity', hint: 'Độ dính, pH bền và nhiệt độ cho vào của 22 chất' },
-      { href: '/chinh-ph', label: 'Chỉnh pH', icon: 'tune', hint: 'Acid, kiềm và cặp đệm nào giữ được pH nào' },
-      { href: '/sap-va-bo', label: 'Sáp và bơ', icon: 'grain', hint: 'Độ cứng, điểm nóng chảy và chuyện bơ kết hạt' },
       { href: '/giai-ma-nhan', label: 'Phân tích nhãn', icon: 'verified' },
-      { href: '/giai-ma-nhan/so-sanh', label: 'So sánh hai nhãn', icon: 'compare_arrows', pro: true },
-      { href: '/giai-ma-nhan/danh-muc', label: 'Danh mục INCI', icon: 'search' },
-      { href: '/legal', label: 'Quy định 6 khu vực', icon: 'gavel' },
+      { href: '/ingredients/compare', label: 'So sánh nguyên liệu', icon: 'compare_arrows' },
+      { href: '/legal', label: 'Quy định pháp lý', icon: 'gavel' },
+      { href: '/nhom-nguyen-lieu', label: 'Nhóm nguyên liệu', icon: 'grain', hint: 'Chín bảng tra theo nhóm: dầu nền, chất làm đặc, chất tẩy rửa, hệ nhũ hoá, tinh dầu, chống oxy hoá, giữ ẩm, chỉnh pH, sáp và bơ' },
+      // Nằm trong trang Phân tích nhãn
+      { href: '/giai-ma-nhan/danh-muc', label: 'Danh mục INCI', icon: 'search', under: '/giai-ma-nhan', hint: 'Tra một tên INCI lẻ, xem chất đó là gì và dùng làm gì' },
+      { href: '/giai-ma-nhan/so-sanh', label: 'So sánh hai nhãn', icon: 'compare_arrows', pro: true, under: '/giai-ma-nhan', hint: 'Đặt hai nhãn cạnh nhau, chỉ ra chỗ khác nhau' },
+      // Chín bảng tra theo nhóm nguyên liệu, nằm trong trang Nhóm nguyên liệu
+      { href: '/dau-nen', label: 'Dầu nền', icon: 'water_drop', hint: 'Độ bền và cảm giác của từng dầu', under: '/nhom-nguyen-lieu' },
+      { href: '/lam-dac', label: 'Chất làm đặc', icon: 'layers', hint: 'Gel nào chịu muối, gel nào cần pH nào', under: '/nhom-nguyen-lieu' },
+      { href: '/chat-tay-rua', label: 'Chất tẩy rửa', icon: 'soap', hint: 'Hoạt chất thật sự, độ dịu và cách phối hệ làm sạch', under: '/nhom-nguyen-lieu' },
+      { href: '/nhu-hoa', label: 'Hệ nhũ hoá', icon: 'blender', hint: 'Vì sao kem tách lớp và chọn hệ nào', under: '/nhom-nguyen-lieu' },
+      { href: '/tinh-dau', label: 'Tinh dầu', icon: 'eco', hint: 'Mức an toàn, quang độc và chất phải ghi nhãn', under: '/nhom-nguyen-lieu' },
+      { href: '/chong-oxy-hoa', label: 'Chống oxy hoá', icon: 'shield', hint: 'Giữ dầu khỏi ôi, giữ hoạt chất khỏi đổi màu', under: '/nhom-nguyen-lieu' },
+      { href: '/giu-am', label: 'Giữ ẩm', icon: 'opacity', hint: 'Độ dính, pH bền và nhiệt độ cho vào của 22 chất', under: '/nhom-nguyen-lieu' },
+      { href: '/chinh-ph', label: 'Chỉnh pH', icon: 'tune', hint: 'Acid, kiềm và cặp đệm nào giữ được pH nào', under: '/nhom-nguyen-lieu' },
+      { href: '/sap-va-bo', label: 'Sáp và bơ', icon: 'grain', hint: 'Độ cứng, điểm nóng chảy và chuyện bơ kết hạt', under: '/nhom-nguyen-lieu' },
     ],
   },
   {
@@ -147,6 +152,17 @@ export const ALONE = [
   '/my', '/my/favorites', '/login', '/nang-cap', '/nang-cap/cua-hang-mau', '/en', '/offline', '/top', '/exclusive', '/huy-thu',
   '/community/new', '/ingredients/propose', '/kits/new', '/suppliers/lien-ket', '/skin-match/ban-do', '/lab/phieu', '/lab/dat-lam', '/cua-toi/don-hang/phieu', '/my/nhan-dat-lam/phieu',
 ]
+
+/** Tab con của một tab cha, theo đúng thứ tự trong bảng */
+export const tabsUnder = (href: string): SectionTab[] =>
+  (SECTIONS as readonly Section[]).flatMap((s) => s.tabs).filter((t) => t.under === href)
+
+/** Tab hiện trên hàng tab: tab con nằm trong trang cha nên không hiện */
+export const barTabs = (s: Section): SectionTab[] => s.tabs.filter((t) => !t.under)
+
+/** Tab sáng trên hàng tab khi đang mở trang này: tab con làm tab cha sáng */
+export const barTabOf = (s: Section, tab: SectionTab): SectionTab =>
+  (tab.under && s.tabs.find((t) => t.href === tab.under)) || tab
 
 /** Trang đang mở thuộc khu nào, tab nào. Nhiều tab cùng đường dẫn thì chọn tab khớp nhiều tham số nhất. */
 export function sectionOf(path: string, query: { get(name: string): string | null }): { section: Section; tab: SectionTab } | null {
