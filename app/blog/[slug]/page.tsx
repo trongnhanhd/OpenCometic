@@ -8,6 +8,7 @@ import ShareButtons from '@/components/ShareButtons'
 import NewsBox from '@/components/blog/NewsBox'
 import PostBody from '@/components/blog/PostBody'
 import PostTile from '@/components/blog/PostTile'
+import CourseCard from '@/components/course/CourseCard'
 import Vial from '@/components/recipes/Vial'
 import { GROUPS, POSTS, postBySlug, postDate, postHref } from '@/lib/blog'
 import { postArts } from '@/lib/blog/load'
@@ -90,6 +91,7 @@ export default async function PostPage({ params }: Props) {
           </div>
         </div>
       </article>
+      {(p.group === 'hoc' || p.group === 'tu-lam') && <CourseCard />}
       <aside className="card tonal blog-cta">
         <div>
           <strong>Thử tỷ lệ trước khi cân thật</strong>

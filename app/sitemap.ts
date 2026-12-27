@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { createPublicClient } from '@/lib/supabase/server'
 import { OPEN_TEMPLATES } from '@/lib/template-list'
 import { POSTS, postDate, postHref } from '@/lib/blog'
+import { LESSONS, lessonHref } from '@/lib/course'
 import { ING_FUNCTION } from '@/lib/ingredients'
 import { readAll } from '@/lib/read-all'
 import { SITE_URL, SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
@@ -15,6 +16,7 @@ const STATIC_PAGES: { path: string; priority: number; freq: MetadataRoute.Sitema
   { path: '/community', priority: 0.8, freq: 'daily' },
   { path: '/mau-cong-thuc', priority: 0.7, freq: 'monthly' },
   { path: '/dat-lam-chung', priority: 0.5, freq: 'daily' },
+  { path: '/khoa-hoc', priority: 0.9, freq: 'monthly' },
   { path: '/guide', priority: 0.7, freq: 'monthly' },
   { path: '/blog', priority: 0.8, freq: 'weekly' },
   { path: '/terms', priority: 0.3, freq: 'yearly' },
@@ -46,6 +48,7 @@ const STATIC_PAGES: { path: string; priority: number; freq: MetadataRoute.Sitema
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = STATIC_PAGES.map((p) => ({ url: `${SITE_URL}${p.path}`, changeFrequency: p.freq, priority: p.priority }))
   for (const t of OPEN_TEMPLATES) pages.push({ url: `${SITE_URL}/mau-cong-thuc/${t.slug}`, changeFrequency: 'monthly', priority: 0.6 })
+  for (const l of LESSONS) pages.push({ url: `${SITE_URL}${lessonHref(l.slug)}`, changeFrequency: 'monthly', priority: 0.8 })
   for (const p of POSTS) pages.push({ url: `${SITE_URL}${postHref(p)}`, lastModified: postDate(p), changeFrequency: 'monthly', priority: 0.8 })
   for (const f of Object.keys(ING_FUNCTION)) pages.push({ url: `${SITE_URL}/ingredients?fn=${f}`, changeFrequency: 'weekly', priority: 0.6 })
   // Chưa cấu hình Supabase (vd. lần build đầu): chỉ trả các trang tĩnh

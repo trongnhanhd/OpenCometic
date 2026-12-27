@@ -55,6 +55,7 @@ export const menuGroups = (open: MarketOpen): Menu[] => [
     items: [
       { key: 'lab', href: '/lab', label: 'Phòng pha chế', desc: 'Thử tỷ lệ, xem độ hợp da, pH và cảnh báo' },
       { key: 'new', href: '/recipes/new', label: 'Tạo công thức', desc: 'Chọn nguyên liệu theo yêu cầu, tính giá vốn và dựng bộ kit' },
+      { key: 'course', href: '/khoa-hoc', label: 'Khoá học miễn phí', desc: '12 bài từ đọc nhãn tới hai mẻ đầu tiên' },
       { key: 'guide', href: '/guide', label: 'Bắt đầu từ đây', desc: 'Cho người mới: an toàn, vệ sinh, bảo quản, pH' },
       { key: 'equipment', href: '/equipment', label: 'Dụng cụ và thao tác', desc: 'Dụng cụ, kỹ thuật pha chế, thứ tự các pha' },
       { key: 'blog', href: '/blog', label: 'Blog', desc: 'Hoạt chất đang được quan tâm, cách pha, kiến thức cho spa' },

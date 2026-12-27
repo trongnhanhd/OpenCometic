@@ -152,3 +152,18 @@ export const blogLd = (posts: { title: string; path: string; published: string; 
   publisher: PUBLISHER,
   blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE_URL}${p.path}`, datePublished: atMorning(p.published), dateModified: atMorning(p.updated ?? p.published) })),
 })
+
+/** Khoá học miễn phí học trên mạng: tên, nơi dạy và danh sách bài theo thứ tự */
+export const courseLd = (c: { name: string; description: string; path: string; lessons: { name: string; path: string }[] }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: c.name,
+  description: c.description,
+  url: `${SITE_URL}${c.path}`,
+  inLanguage: 'vi',
+  isAccessibleForFree: true,
+  provider: PUBLISHER,
+  offers: { '@type': 'Offer', category: 'Free', price: 0, priceCurrency: 'VND' },
+  hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online' },
+  hasPart: c.lessons.map((l, i) => ({ '@type': 'LearningResource', position: i + 1, name: l.name, url: `${SITE_URL}${l.path}` })),
+})

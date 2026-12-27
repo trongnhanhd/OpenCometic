@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import UxKnots from '@/components/admin/ux/UxKnots'
 import PostLink from '@/components/admin/ux/PostLink'
+import UxCourse, { type CourseStats } from '@/components/admin/ux/UxCourse'
 import UxGrowth from '@/components/admin/ux/UxGrowth'
 import UxPage from '@/components/admin/ux/UxPage'
 import { UxDays, UxGoals, UxPages, UxSources } from '@/components/admin/ux/UxCharts'
@@ -36,7 +37,7 @@ export default async function UxAdminPage({ searchParams }: { searchParams: Prom
   const to = vnToday()
   const from = addDays(to, 1 - days)
   const load = (a: string, b: string) => supabase.rpc('ux_stats', { p_from: a, p_to: b })
-  const [{ data, error }, { data: before }, { data: growth }] = await Promise.all([load(from, to), load(addDays(from, -days), addDays(from, -1)), sp.trang ? { data: null } : supabase.rpc('growth_stats')])
+  const [{ data, error }, { data: before }, { data: growth }, { data: course }] = await Promise.all([load(from, to), load(addDays(from, -days), addDays(from, -1)), sp.trang ? { data: null } : supabase.rpc('growth_stats'), sp.trang ? { data: null } : supabase.rpc('course_stats')])
   const link = (o: { ngay?: number; may?: string; trang?: string }) => {
     const q = Object.entries({ ngay: String(o.ngay ?? days), may: o.may ?? device ?? '', trang: o.trang ?? '' }).filter(([, v]) => v)
     return `/admin/hanh-vi?${new URLSearchParams(q)}`
@@ -96,6 +97,7 @@ export default async function UxAdminPage({ searchParams }: { searchParams: Prom
       )}
       {!page && now.views === 0 && <PostLink origin={SITE_URL} />}
       {!page && growth && <UxGrowth g={growth as Growth} />}
+      {!page && course && <UxCourse c={course as CourseStats} />}
     </div>
   )
 }

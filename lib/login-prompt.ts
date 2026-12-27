@@ -18,6 +18,8 @@ export const LOGIN_WHY = {
   pro: { title: 'Đăng nhập để mở khoá công thức Pro', then: 'Có gói Pro thì xem được ngay; chưa có thì nâng cấp tại trang này.' },
   upgrade: { title: 'Đăng nhập để nâng cấp Pro', then: 'Xong là hộp nâng cấp mở lại đúng gói bạn vừa chọn, trang đang xem giữ nguyên.' },
   news: { title: 'Đăng nhập miễn phí để nhận bản tin', then: 'Bản tin gửi tới email bạn đăng nhập. Xong là bạn quay lại đúng bài này để bấm đồng ý.' },
+  course: { title: 'Đăng nhập miễn phí để giữ tiến độ học', then: 'Các bài bạn đã đánh dấu được chuyển vào tài khoản. Xong là bạn quay lại đúng trang này.' },
+  lesson: { title: 'Đăng nhập miễn phí để làm bài thực hành', then: 'Xong là trang thực hành mở ra ngay. Các bài đã học được giữ lại.' },
   tab: { title: 'Đăng nhập miễn phí để mở trang này', then: 'Xong là trang bạn vừa chọn mở ra ngay.' },
   plan: { title: 'Đăng nhập để chọn gói', then: 'Xong là bạn về lại đúng gói đang chọn.' },
   label: { title: 'Đăng nhập miễn phí để xem kết quả phân tích', then: 'Nhãn bạn vừa dán được giữ nguyên, đăng nhập xong là kết quả hiện ra ngay.' },

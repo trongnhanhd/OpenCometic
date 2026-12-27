@@ -35,6 +35,8 @@ export default function Privacy() {
           <li>Nếu bạn làm tiếp thị cho cửa hàng: mã liên kết, số lượt mở, hoa hồng và thông tin nhận tiền bạn nhập. Cửa hàng đó thấy tên hiển thị và thông tin nhận tiền của bạn.
             Khi bạn mở liên kết của một người tiếp thị, trình duyệt lưu mã của họ trong cookie 30 ngày để tính hoa hồng nếu bạn đặt mua; người tiếp thị chỉ thấy số đơn, không thấy ai đã mua. Mở bộ kit từ trang riêng @ten của người bán thì trình duyệt cũng lưu một cookie 30 ngày để bạn xem được bộ kit khi chưa đăng nhập và để người bán biết đơn tới từ kênh nào.</li>
           <li>Nếu bạn chọn làn da ở trang Hợp với làn da khi chưa đăng nhập: lựa chọn được nhớ trên trình duyệt của bạn (bộ nhớ trình duyệt và một cookie 1 năm) để chấm điểm hợp da trên thẻ công thức. Khi bạn đăng nhập mà chưa có hồ sơ da, lựa chọn đó được chuyển thành hồ sơ da của bạn.</li>
+          <li>Nếu bạn học khoá miễn phí: các bài bạn đánh dấu đã xong. Khi chưa đăng nhập, phần này chỉ nằm trên trình duyệt của bạn; khi đăng nhập thì được chuyển vào tài khoản. Câu trả lời ở phần tự kiểm tra không được lưu.
+            Ban quản trị chỉ thấy tổng số người học xong từng bài.</li>
         </ul>
         <h2 id="do-hanh-vi">Đo cách dùng trang</h2>
         <p>
