@@ -1,9 +1,9 @@
-import { unstable_cache } from 'next/cache'
 import type { LabData, LabIngredient, LabLimit } from './lab'
 import type { HlbInfo, HlbKind } from './hlb'
 import { loadApproved } from './approved-ingredients'
 import { loadLibraryStats } from './library-load'
 import { readAll } from './read-all'
+import { sharedCache } from './shared-cache'
 import { createPublicClient } from './supabase/server'
 
 const num = (x: unknown) => (x == null ? null : Number(x))
@@ -56,7 +56,7 @@ type IngTraits = { ingredient_id: string; traits: string[] | null; full_pct: num
 type LabBase = Omit<LabData, 'ingredients'> & { ingTraits: Record<string, { traits: string[]; full_pct: number | null; comedogenic: number }> }
 
 // Danh sách nguyên liệu lưu đệm riêng (loadApproved) vì mỗi mục đệm tối đa 2 MB
-const cachedLabBase = unstable_cache(readLabBase, ['lab-base'], { revalidate: 300, tags: ['ingredients'] })
+const cachedLabBase = sharedCache(readLabBase, ['lab-base'], { revalidate: 300, tags: ['ingredients'] })
 
 async function readLabBase(): Promise<LabBase> {
   const supabase = createPublicClient()

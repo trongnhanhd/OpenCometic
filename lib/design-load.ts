@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { unstable_cache } from 'next/cache'
 import type { Offer } from './costing'
 import type { DesignData, Germ, LegalArea, LegalLimit } from './design'
 import { FORMULA_TEMPLATES, starterRows } from './formula-templates'
@@ -7,6 +6,7 @@ import { scorePct } from './ingredient-match'
 import { skinScores } from './lab'
 import { loadLabData } from './lab-load'
 import { readAll } from './read-all'
+import { sharedCache } from './shared-cache'
 import { createPublicClient } from './supabase/server'
 import { LISTING_SELECT, PRICE_STAT_SELECT, type Listing, type PriceStat } from './suppliers'
 
@@ -33,7 +33,7 @@ async function readRules(): Promise<{ limits: LegalLimit[]; areas: LegalArea[]; 
   }
 }
 /** Giới hạn pháp lý, khu vực và phổ của chất bảo quản; giống nhau với mọi người xem */
-export const loadRules = unstable_cache(readRules, ['design-rules-3'], { revalidate: 300, tags: ['ingredients'] })
+export const loadRules = sharedCache(readRules, ['design-rules-3'], { revalidate: 300, tags: ['ingredients'] })
 
 export async function loadDesignData(): Promise<DesignData | null> {
   try {

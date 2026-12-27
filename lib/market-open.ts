@@ -1,6 +1,6 @@
 import { cache } from 'react'
-import { unstable_cache } from 'next/cache'
 import { MARKET_CLOSED, type MarketOpen } from './features'
+import { sharedCache } from './shared-cache'
 import { SUPABASE_KEY, SUPABASE_URL } from './supabase/env'
 import { createClient, createPublicClient } from './supabase/server'
 import { vnToday } from './wanted'
@@ -32,7 +32,7 @@ async function read(): Promise<MarketOpen> {
   }
 }
 
-const cached = unstable_cache(read, ['market-open-5'], { revalidate: 300, tags: ['market-open'] })
+const cached = sharedCache(read, ['market-open-5'], { revalidate: 300, tags: ['market-open'] })
 
 /** Phần mua bán nào đã có dữ liệu để hiện trong menu và các trang. Đọc lỗi thì coi như chưa có, để đầu trang luôn hiện được. */
 export async function loadMarketOpen(): Promise<MarketOpen> {

@@ -1,4 +1,5 @@
-import { unstable_cache, updateTag } from 'next/cache'
+import { updateTag } from 'next/cache'
+import { sharedCache } from '../shared-cache'
 import { createPublicClient } from '../supabase/server'
 
 export type TopIngredient = { rank: number; id: string; name: string; inci: string; recipeCount: number }
@@ -22,7 +23,7 @@ async function readTop(): Promise<TopIngredients> {
  * xoá đệm trong bộ nhớ chỉ xoá được ở một máy. Đọc lỗi thì ném ra nên không bao giờ lưu kết quả lỗi.
  * Nhãn 'ingredients': sửa tên nguyên liệu cũng làm mới bảng này.
  */
-export const getTopIngredients = unstable_cache(readTop, ['top-ingredients'], { revalidate: TWO_HOURS, tags: [TAG, 'ingredients'] })
+export const getTopIngredients = sharedCache(readTop, ['top-ingredients'], { revalidate: TWO_HOURS, tags: [TAG, 'ingredients'] })
 
 /** Gọi trong server action sau khi công thức được thêm, sửa, đăng, gỡ hoặc xoá. */
 export function invalidateTopIngredients() {
