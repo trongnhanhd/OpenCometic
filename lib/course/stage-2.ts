@@ -50,7 +50,7 @@ Dùng cồn 70 độ chứ không phải 90 độ: cồn 70 bay chậm hơn nên
 - Hỏi phiếu phân tích của lô hàng. Nơi bán nghiêm túc sẽ có.
 - Mua gói nhỏ nhất. Hai mẻ đầu chỉ dùng vài gam mỗi chất.
 `,
-      task: { text: 'Xem cách dùng từng dụng cụ, rồi gạch ra những món bạn đã có. Đăng nhập thì trang nhớ giúp và chỉ ra món còn thiếu.', label: 'Mở Dụng cụ và thao tác', href: '/equipment', minutes: 15 },
+      task: { text: 'Xem cách dùng từng dụng cụ, rồi gạch ra những món bạn đã có. Đăng nhập thì trang nhớ giúp và chỉ ra món còn thiếu.', label: 'Mở Dụng cụ và thao tác', href: '/equipment#bo-toi-thieu', minutes: 15 },
       quiz: [
         { ask: 'Vì sao dùng cồn 70 độ thay vì 90 độ để sát khuẩn?', options: ['Rẻ hơn', 'Bay chậm hơn nên đủ thời gian diệt khuẩn', 'Thơm hơn'], right: 1, why: 'Cồn 90 độ bay quá nhanh, chưa kịp thấm vào vi khuẩn.' },
         { ask: 'Công thức cần 0,9 g chất bảo quản, bạn chỉ có cân bếp bước 1 g. Nên làm gì?', options: ['Cân tròn 1 g', 'Ước lượng bằng thìa', 'Mua cân bước 0,01 g trước khi làm'], right: 2, why: 'Thiếu chất bảo quản thì sản phẩm hỏng, thừa thì dễ kích ứng và có thể vượt mức cho phép.' },
@@ -100,7 +100,7 @@ Son có hạt vẫn dùng được, chỉ là thoa không mịn. Son có mùi ô
 
 Viết lên hũ: tên, ngày làm, cỡ mẻ. Bài 8 sẽ dùng tới. Trang công thức ước tính son giữ được khoảng 12 tháng ở nơi khô mát, nhưng mẻ đầu nên dùng sớm hơn và luôn ngửi trước khi thoa.
 `,
-      task: { text: 'Làm mẻ son theo từng bước trên điện thoại: trang hiện từng bước một, kèm số gam cho cỡ mẻ của bạn.', label: 'Làm mẻ son từng bước', href: '/recipes/son-duong-moi-sap-ong/make', minutes: 45, login: 'lesson' },
+      task: { text: 'Làm mẻ son theo từng bước trên điện thoại: trang hiện từng bước một, kèm số gam cho mẻ 50 g.', label: 'Làm mẻ son từng bước', href: '/recipes/son-duong-moi-sap-ong/make?batch=50', minutes: 45, login: 'lesson' },
       quiz: [
         { ask: 'Vì sao mẻ son này không cần chất bảo quản?', options: ['Vì có vitamin E', 'Vì công thức không có nước', 'Vì sáp ong diệt khuẩn'], right: 1, why: 'Vi khuẩn cần nước để sống. Vitamin E chỉ giữ dầu khỏi ôi, không phải chất bảo quản.' },
         { ask: 'Son quá mềm khi trời nóng. Lần sau nên chỉnh thế nào?', options: ['Thêm 2% sáp, bớt 2% dầu', 'Thêm vitamin E', 'Đun nóng hơn'], right: 0, why: 'Sáp quyết định độ cứng. Thêm chất này thì phải bớt chất khác để tổng vẫn là 100%.' },
@@ -155,7 +155,7 @@ Nước cất, nước hoa hồng hay để tủ lạnh đều không thay đư�
 
 Thoa thử ở mặt trong cánh tay, chờ 24 đến 48 giờ. Không đỏ, không ngứa thì mới dùng cho mặt, mỗi ngày một lần trong tuần đầu.
 `,
-      task: { text: 'Làm mẻ toner theo từng bước. Lúc đo pH, nhớ ghi lại con số đọc được: bài sau cần tới nó.', label: 'Làm mẻ toner từng bước', href: '/recipes/toner-niacinamide-4/make', minutes: 30, login: 'lesson' },
+      task: { text: 'Làm mẻ toner theo từng bước. Lúc đo pH, nhớ ghi lại con số đọc được: bài sau cần tới nó.', label: 'Làm mẻ toner từng bước', href: '/recipes/toner-niacinamide-4/make?batch=50', minutes: 30, login: 'lesson' },
       quiz: [
         { ask: 'Bạn để toner không chất bảo quản trong tủ lạnh. Có an toàn không?', options: ['Có, lạnh diệt hết vi khuẩn', 'Không, lạnh chỉ làm vi khuẩn chậm lại', 'Có, nếu dùng nước cất'], right: 1, why: 'Vi khuẩn vẫn sinh sôi trong tủ lạnh, chỉ chậm hơn. Sản phẩm có nước luôn cần chất bảo quản.' },
         { ask: 'Đo được pH 7,5. Nên làm gì?', options: ['Để nguyên', 'Nhỏ từng giọt dung dịch axit citric, khuấy và đo lại', 'Thêm nước cất'], right: 1, why: 'Axit citric kéo pH xuống. Nhỏ từng giọt vì thừa một chút là pH tụt nhanh.' },
@@ -200,7 +200,7 @@ Nhật ký còn có giá trị về sau. Khi nói chuyện với xưởng, cửa
 3. Làm lại mẻ 50 g, chỉ đổi đúng chỗ đó.
 4. Vẫn không rõ thì đăng ảnh và bảng cân lên [Cộng đồng](/community) để hỏi.
 `,
-      task: { text: 'Ghi mẻ toner hoặc mẻ son vừa làm. Trang tự hẹn ngày xem lại sau 1, 4 và 12 tuần.', label: 'Ghi mẻ của tôi', href: '/my/batches', minutes: 5, login: 'lesson' },
+      task: { text: 'Ghi mẻ vừa làm. Ô công thức điền sẵn toner, làm son thì chọn lại. Trang tự hẹn ngày xem lại sau 1, 4 và 12 tuần.', label: 'Ghi mẻ của tôi', href: '/my/batches?recipe=toner-niacinamide-4#them-me', minutes: 5, login: 'lesson' },
       quiz: [
         { ask: 'Toner có một đốm mốc nhỏ trên mặt. Nên làm gì?', options: ['Vớt ra rồi dùng tiếp', 'Thêm chất bảo quản', 'Bỏ cả lọ'], right: 2, why: 'Đốm mốc nhìn thấy chỉ là phần nổi. Thêm chất bảo quản lúc này không làm sạch lại được.' },
         { ask: 'Mẻ kem bị tách lớp, bạn nghi ba nguyên nhân. Lần sau nên làm gì?', options: ['Sửa cả ba cùng lúc', 'Sửa một chỗ, giữ nguyên phần còn lại', 'Đổi sang công thức khác'], right: 1, why: 'Sửa nhiều thứ cùng lúc thì dù hết lỗi bạn cũng không biết nhờ đâu.' },

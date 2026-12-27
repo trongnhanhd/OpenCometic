@@ -3,9 +3,12 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Icon from '@/components/Icon'
 import JsonLd from '@/components/JsonLd'
+import NavPending from '@/components/NavPending'
 import LoginLink from '@/components/auth/LoginLink'
+import Inline from '@/components/blog/Inline'
 import PostBody from '@/components/blog/PostBody'
 import { LessonEnd, LessonMark } from '@/components/course/CourseBits'
+import LessonTask from '@/components/course/LessonTask'
 import Quiz from '@/components/course/Quiz'
 import { minutes } from '@/lib/blog/markup'
 import { COURSE_PATH, lessonBySlug, lessonHref, lessonNo, LESSONS, STAGES, stageOf } from '@/lib/course'
@@ -55,13 +58,13 @@ export default async function LessonPage({ params }: Props) {
           </header>
           <details className="blog-toc-fold lesson-fold"><summary>Bài {no} trên {LESSONS.length}: xem mọi bài</summary>{list}</details>
           <div className="prose"><PostBody body={l.body} /></div>
-          <section className="lesson-task" aria-labelledby="lam-ngay">
+          <LessonTask lesson={{ no, slug: l.slug, title: l.title }}>
             <h2 id="lam-ngay"><Icon name="handyman" /> Làm ngay</h2>
-            <p>{task.text}</p>
+            <p><Inline text={task.text} /></p>
             {task.login && !signedIn
               ? <LoginLink className="btn" why={task.login} next={task.href}>{go}</LoginLink>
-              : <Link className="btn" href={task.href} prefetch={false}>{go}</Link>}
-          </section>
+              : <Link className="btn" href={task.href} prefetch={false}>{go}<NavPending /></Link>}
+          </LessonTask>
           <Quiz questions={l.quiz} />
           <LessonEnd id={l.id} />
           {l.links && (

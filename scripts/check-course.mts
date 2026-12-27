@@ -2,16 +2,17 @@
  * Kiểm thử khoá học miễn phí, chạy thẳng bằng Node: node scripts/check-course.mts
  * 1. Số của bài (id) cố định vì tiến độ người học lưu theo số này; đường dẫn khớp danh sách ở lib/course/slugs.ts.
  * 2. Tiêu đề, mô tả vừa độ dài kết quả tìm kiếm; liên kết, bảng và công thức theo quy tắc chung với blog.
- * 3. Câu tự kiểm tra có đáp án đúng nằm trong danh sách, và lời giải thích.
+ * 3. Phần Làm ngay mở đúng mục có thật và có đường quay lại bài. Câu tự kiểm tra có đáp án đúng nằm trong danh sách, và lời giải thích.
  * 4. Không hứa việc làm, thu nhập hay công dụng chữa bệnh.
  */
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { inline, minutes, parse, words } from '../lib/blog/markup.ts'
 import { COURSE_DESCRIPTION, COURSE_PATH, COURSE_TITLE, LESSONS, lessonHref, lessonNo, STAGES, stageOf } from '../lib/course/index.ts'
 import { LESSON_SLUGS } from '../lib/course/slugs.ts'
 import { LOGIN_WHY } from '../lib/login-prompt.ts'
 import { courseLd, fitTitle } from '../lib/seo.ts'
+import { mapHidden } from '../lib/site-map.ts'
 import { pagePattern } from '../lib/ux-events.ts'
 import { pageName } from '../lib/ux-insight.ts'
 import { checkBlocks, link, root, unique } from './article-rules.mts'
@@ -31,6 +32,7 @@ unique('mô tả', [COURSE_DESCRIPTION, ...LESSONS.map((l) => l.description)])
 unique('mã chặng', STAGES.map((s) => s.key))
 assert.ok(COURSE_DESCRIPTION.length >= 110 && COURSE_DESCRIPTION.length <= 160, `mô tả khoá học ${COURSE_DESCRIPTION.length} ký tự`)
 
+const source = ['app', 'components'].flatMap((d) => (readdirSync(new URL(d, root), { recursive: true }) as string[]).filter((f) => f.endsWith('.tsx')).map((f) => readFileSync(new URL(`${d}/${f}`, root), 'utf8'))).join('\n')
 const PROMISE = /trị dứt điểm|chữa khỏi|cam kết|hiệu quả 100|đảm bảo (có )?(việc|thu nhập)|thu nhập \d|kiếm \d|làm giàu|nghỉ việc ngay|chắc chắn (có việc|kiếm)/i
 for (const l of LESSONS) {
   const at = `bài ${lessonNo(l)} ${l.slug}`
@@ -48,6 +50,13 @@ for (const l of LESSONS) {
   unique(`${at}: mã neo`, [...heads, 'lam-ngay', 'tu-kiem-tra', 'nguon', 'xong'])
 
   link(at, l.task.href)
+  for (const i of inline(l.task.text)) if (i.href) link(at, i.href)
+  // Trang thực hành phải mở đúng mục, và phải hiện được thanh quay lại bài
+  for (const href of [l.task.href, ...inline(l.task.text).flatMap((i) => i.href ?? [])]) {
+    const mark = href.split('#')[1]
+    assert.ok(!mark || source.includes(`id="${mark}"`), `${at}: không trang nào có mục #${mark}`)
+    assert.ok(!mapHidden(href.split(/[?#]/)[0]), `${at}: ${href} là trang ẩn thanh dẫn, người học không quay lại bài được`)
+  }
   assert.ok(l.task.text && l.task.label && l.task.minutes > 0, `${at}: phần làm ngay thiếu nội dung`)
   if (l.task.login) assert.ok(LOGIN_WHY[l.task.login], `${at}: không có lời mời đăng nhập ${l.task.login}`)
   assert.ok(l.quiz.length >= 2, `${at}: cần ít nhất hai câu tự kiểm tra`)

@@ -17,6 +17,7 @@ import MotionToggle from '@/components/MotionToggle'
 import NavMenus from '@/components/NavMenus'
 import Icon from '@/components/Icon'
 import LoginLink from '@/components/auth/LoginLink'
+import LessonBar from '@/components/course/LessonBar'
 import LoginModal from '@/components/auth/LoginModal'
 import ProModal from '@/components/pro/ProModal'
 import NameNudge from '@/components/auth/NameNudge'
@@ -161,6 +162,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </main>
           </SkinProfileProvider>
           <SiteMap />
+          <LessonBar />
         </MarketProvider>
         {ready && !viewer?.user && <LoginModal />}
         {ready && <ProModal loggedIn={!!viewer?.user} isPremium={!!viewer?.isPremium} />}
