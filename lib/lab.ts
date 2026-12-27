@@ -14,6 +14,7 @@ import { EO_BY_ID, allergensToLabel, eoIssues } from './essential-oils.ts'
 import { oxidationIssues } from './antioxidants.ts'
 import { humectantIssues } from './humectants.ts'
 import { phIssues } from './ph-adjusters.ts'
+import { waxIssues } from './waxes.ts'
 import { SURFACTANT_BY_ID, cleanserIssues } from './surfactants.ts'
 import { ACTIVES, CONCERN_ACTIVES, CONFLICTS, CONFLICT_FIX, conflictWhy, judgeActive, type Active, type ProfileInput } from './skin-research.ts'
 
@@ -367,6 +368,19 @@ export function buildWarnings(opts: {
   }))
     w.push({
       severity: issue.id === 'tea-qua-lieu' || issue.id === 'kiem-qua-cao' ? 'serious' : issue.id === 'acid-manh' ? 'info' : 'warning',
+      title: issue.title,
+      why: issue.why,
+      fix: issue.fix,
+    })
+
+  // Sáp và bơ: son quá cứng hay quá mềm, sáp chảy trong túi, bơ kết hạt, nước lọt vào sản phẩm khan
+  const waterPct = items.filter((x) => isWaterBase(x.ing)).reduce((s, x) => s + x.pct, 0)
+  for (const issue of waxIssues(items.map((x) => ({ id: x.ing.id, pct: x.pct })), {
+    waterPct,
+    hasEmulsifier: items.some((x) => (x.ing.functions ?? []).includes('emulsifier')),
+  }))
+    w.push({
+      severity: issue.id === 'nuoc-trong-khan' ? 'serious' : issue.id === 'dun-du-nong' ? 'info' : 'warning',
       title: issue.title,
       why: issue.why,
       fix: issue.fix,

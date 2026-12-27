@@ -52,6 +52,7 @@ export const SECTIONS = [
       { href: '/chong-oxy-hoa', label: 'Chống oxy hoá', icon: 'shield', hint: 'Giữ dầu khỏi ôi, giữ hoạt chất khỏi đổi màu' },
       { href: '/giu-am', label: 'Giữ ẩm', icon: 'opacity', hint: 'Độ dính, pH bền và nhiệt độ cho vào của 22 chất' },
       { href: '/chinh-ph', label: 'Chỉnh pH', icon: 'tune', hint: 'Acid, kiềm và cặp đệm nào giữ được pH nào' },
+      { href: '/sap-va-bo', label: 'Sáp và bơ', icon: 'grain', hint: 'Độ cứng, điểm nóng chảy và chuyện bơ kết hạt' },
       { href: '/giai-ma-nhan', label: 'Phân tích nhãn', icon: 'verified' },
       { href: '/giai-ma-nhan/so-sanh', label: 'So sánh hai nhãn', icon: 'compare_arrows', pro: true },
       { href: '/giai-ma-nhan/danh-muc', label: 'Danh mục INCI', icon: 'search' },
