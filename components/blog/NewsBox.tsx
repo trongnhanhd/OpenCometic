@@ -3,10 +3,13 @@ import Flash from '@/components/Flash'
 import LoginLink from '@/components/auth/LoginLink'
 import { readFlash } from '@/lib/flash'
 import { NEWS_ABOUT, NEWS_CONSENT } from '@/lib/newsletter'
+import { SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
 import { getViewer } from '@/lib/supabase/server'
 
 /** Ô đăng ký bản tin ở cuối bài viết. Ô đồng ý để trống, người đọc tự đánh dấu; ai đang nhận rồi thì không thấy ô này. */
 export default async function NewsBox({ path }: { path: string }) {
+  // Bản dựng không có cấu hình cơ sở dữ liệu (CI) vẫn vẽ được bài viết
+  if (!SUPABASE_URL || !SUPABASE_KEY) return null
   const { supabase, user } = await getViewer()
   if (user) {
     const { count, error } = await supabase.from('newsletter_subscriptions').select('user_id', { count: 'exact', head: true }).eq('user_id', user.id)
