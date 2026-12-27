@@ -15,14 +15,17 @@ import SuggestedProcess from '@/components/SuggestedProcess'
 import IngredientTable from '@/components/analyze/IngredientTable'
 import LabelCharts from '@/components/analyze/LabelCharts'
 import LabelFields from '@/components/analyze/LabelFields'
+import LabelLogin from '@/components/analyze/LabelLogin'
 import Overview from '@/components/analyze/Overview'
 import RecentLabels, { type RecentLabel } from '@/components/analyze/RecentLabels'
 import ShareCard, { type CardData } from '@/components/analyze/ShareCard'
 import SimilarRecipes from '@/components/analyze/SimilarRecipes'
+import LoginLink from '@/components/auth/LoginLink'
 import { cleanLabel } from '@/lib/clean-label'
 import { SAMPLES, findSample } from '@/lib/label-sample'
 import { buildView, type LabelView } from '@/lib/label-view'
 import { SKIN_TYPE, label } from '@/lib/labels'
+import { labelNext } from '@/lib/login-prompt'
 import { loadLabData } from '@/lib/lab-load'
 import type { SimilarRecipe } from '@/lib/similar-recipes'
 import type { Catalog } from '@/lib/optimize-plan'
@@ -170,7 +173,6 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
     return `/giai-ma-nhan?${q.toString()}#uoc-luong`
   }
 
-  const loginNext = `/giai-ma-nhan?${new URLSearchParams({ f: cleanLabel(text).slice(0, 3000), pt: productType, ...(claim ? { c: claim } : {}) })}`
   return (
     <>
       <header className="page-head">
@@ -216,10 +218,11 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
         <div className="form-foot">
           <button className="btn pill" type="submit"><Icon name="search" /> Phân tích</button>
           <span className="muted small">
-            {isPremium ? 'Mở lại nhãn đã phân tích không tính lượt.' : `Gói Miễn phí ${FREE_LIMIT} nhãn mỗi ngày; mở lại hoặc phân tích lại đúng nhãn cũ không tính lượt.`}
+            {!user ? `Kết quả chỉ hiện sau khi đăng nhập, miễn phí ${FREE_LIMIT} nhãn mỗi ngày. Nhãn mẫu xem được ngay.` : isPremium ? 'Mở lại nhãn đã phân tích không tính lượt.' : `Gói Miễn phí ${FREE_LIMIT} nhãn mỗi ngày; mở lại hoặc phân tích lại đúng nhãn cũ không tính lượt.`}
           </span>
         </div>
         <RecentLabels rows={recent} now={savedId} />
+        {!user && <LabelLogin />}
       </form>
 
       {error && (
@@ -236,9 +239,9 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
       )}
       {!user && !isSample && text.trim() && (
         <div className="card paywall" id="ket-qua">
-          <strong id="khoang-toi-uu">Đăng nhập miễn phí để phân tích nhãn này.</strong>
-          <p className="small">Nhãn vừa dán được giữ lại, đăng nhập xong là thấy kết quả.</p>
-          <p className="m-0"><Link className="btn pill" href={`/login?next=${encodeURIComponent(loginNext)}`}>Đăng nhập để phân tích</Link></p>
+          <strong id="khoang-toi-uu">Đăng nhập miễn phí để xem kết quả phân tích nhãn này.</strong>
+          <p className="small">Nhãn vừa dán được giữ nguyên, đăng nhập xong là kết quả hiện ra ngay.</p>
+          <p className="m-0"><LoginLink className="btn pill" why="label" next={labelNext(cleanLabel(text), productType, claim)}>Đăng nhập để xem kết quả</LoginLink></p>
         </div>
       )}
 
