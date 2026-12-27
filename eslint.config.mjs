@@ -10,7 +10,7 @@ const config = [
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', destructuredArrayIgnorePattern: '^_' }],
     },
   },
-  { ignores: ['.next/**', 'node_modules/**', 'next-env.d.ts', 'data/**', 'supabase/**', 'scripts/**', 'public/ocr/**'] },
+  { ignores: ['.next/**', '.open-next/**', '.wrangler/**', 'node_modules/**', 'next-env.d.ts', 'data/**', 'supabase/**', 'scripts/**', 'public/ocr/**'] },
 ]
 
 export default config

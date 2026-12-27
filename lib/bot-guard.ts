@@ -46,7 +46,12 @@ function hit(key: string, limit: number, now: number) {
   return { ok: b.count <= limit, retry: Math.ceil((b.start + WINDOW_MS - now) / 1000) }
 }
 
+/** Đang chạy trên Cloudflare Workers */
+export const onCloudflare = typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers'
+
 export function clientIp(headers: Headers) {
+  // Trên Cloudflare chỉ cf-connecting-ip là do Cloudflare ghi; x-real-ip có thể do người gọi tự đặt để né giới hạn
+  if (onCloudflare) return headers.get('cf-connecting-ip') ?? 'unknown'
   return headers.get('x-real-ip') ?? headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
 }
 

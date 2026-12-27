@@ -254,6 +254,10 @@ Lưu ý: dữ liệu mẫu chưa qua kiểm nghiệm vi sinh hay độ ổn đ�
 
 Từ 26/12/2026 trang chính thức chạy trên Nhân Hòa Vibe Hosting: xem [docs/NHAN-HOA.md](docs/NHAN-HOA.md).
 
+### Cách khác: Cloudflare Workers
+
+Xem [docs/CLOUDFLARE.md](docs/CLOUDFLARE.md).
+
 ### Cách khác: Vercel
 
 1. Đẩy thư mục này lên một repo GitHub.
