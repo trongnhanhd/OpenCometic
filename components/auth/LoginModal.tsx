@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import LabelPeek from '@/components/analyze/LabelPeek'
 import Icon from '@/components/Icon'
 import { loginWhy, rememberSave } from '@/lib/login-prompt'
 import LoginForm from './LoginForm'
@@ -46,6 +47,7 @@ export default function LoginModal() {
           <h2 id="dang-nhap-nhanh">{title}</h2>
           <button type="button" className="icon-btn" onClick={() => dialog.current?.close()} aria-label="Đóng"><Icon name="close" /></button>
         </header>
+        {ask.why === 'label' && <LabelPeek key={ask.next} next={ask.next} />}
         <p className="small muted m-0">{then}</p>
         <LoginForm next={ask.next} onSignedIn={go} />
         <p className="tiny muted m-0">Khi đăng nhập, bạn đồng ý với <a href="/terms" target="_blank">điều khoản sử dụng</a> và <a href="/privacy" target="_blank">chính sách quyền riêng tư</a>.</p>

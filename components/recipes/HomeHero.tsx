@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import Icon from '@/components/Icon'
+import LabelPaste from '@/components/analyze/LabelPaste'
 import MotionToggle from '@/components/MotionToggle'
 import Plant from '@/components/Plant'
 import { getViewer } from '@/lib/supabase/server'
@@ -9,9 +9,9 @@ import Vial, { VialKey } from './Vial'
 
 type Row = { id: string; slug: string; title_vi: string; category: string; product_type: string }
 
-/** Đầu trang chủ: việc chính ở bên trái, bên phải là một công thức thật đứng giữa bó hoa của chính nó, mỗi ngày một công thức */
+/** Đầu trang chủ: ô dán bảng thành phần ở bên trái, bên phải là một công thức thật đứng giữa bó hoa của chính nó, mỗi ngày một công thức */
 export default async function HomeHero() {
-  const { supabase } = await getViewer()
+  const { supabase, user } = await getViewer()
   const { data } = await supabase.from('recipes').select('id, slug, title_vi, category, product_type').eq('status', 'published').eq('visibility', 'public').order('slug').limit(100)
   const rows = (data ?? []) as Row[]
   const vials = await loadVials(rows.map((r) => r.id))
@@ -22,13 +22,10 @@ export default async function HomeHero() {
     <header className="home-hero bleed">
       <div className="home-hero-in">
         <div className="home-hero-text">
-          <h1>Công thức mỹ&nbsp;phẩm tự&nbsp;làm</h1>
-          <p>Biết rõ từng phần trăm trong lọ trước khi pha. Mỗi công thức đều đã được duyệt cảnh báo an toàn.</p>
-          <nav aria-label="Việc chính">
-            <Link className="btn" href="/lab"><Icon name="blender" /> Mở Phòng pha chế</Link>
-            <Link className="btn secondary" href="/giai-ma-nhan"><Icon name="biotech" /> Phân tích thành phần (INCI)</Link>
-          </nav>
-          <p className="home-hero-new">Mới bắt đầu? <Link href="/guide">Đọc hướng dẫn</Link></p>
+          <h1>Phân tích thành phần, tự&nbsp;pha mỹ&nbsp;phẩm</h1>
+          <p>Dán bảng thành phần in trên nhãn để biết chất nào cần chú ý, hợp da nào, rồi xem công thức tự làm tương tự.</p>
+          <LabelPaste guest={!user} />
+          <p className="home-hero-new">Muốn tự pha? <Link href="/lab">Mở Phòng pha chế</Link>. Mới bắt đầu? <Link href="/guide">Đọc hướng dẫn</Link>.</p>
         </div>
         {pick && (
           <Link className="home-hero-pick" href={`/recipes/${pick.slug}`}>

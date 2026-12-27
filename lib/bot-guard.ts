@@ -8,8 +8,9 @@ const BLOCKED_UA = new RegExp(
     'python-requests', 'python-urllib', 'aiohttp', 'httpx', 'scrapy', 'curl/', 'wget', 'go-http-client', 'java/', 'okhttp',
     'libwww-perl', 'node-fetch', 'axios/', 'undici', 'got \\(', 'php/', 'guzzlehttp', 'httrack', 'webcopier', 'webzip',
     'teleport', 'offline explorer', 'sitesucker', 'colly', 'mechanize', 'phantomjs', 'headlesschrome', 'puppeteer', 'playwright', 'selenium',
-    // Bot thu thập dữ liệu huấn luyện AI và bot SEO cào toàn trang
-    'gptbot', 'chatgpt-user', 'oai-searchbot', 'ccbot', 'claudebot', 'claude-web', 'anthropic-ai', 'bytespider', 'perplexitybot',
+    // Bot thu thập dữ liệu huấn luyện AI và bot SEO cào toàn trang. Bot tìm kiếm của ChatGPT (OAI-SearchBot) và lượt mở trang theo lời hỏi
+    // của người dùng (ChatGPT-User) được vào, để câu trả lời dẫn về trang này; GPTBot lấy dữ liệu huấn luyện thì vẫn chặn. Khớp với app/robots.ts
+    'gptbot', 'ccbot', 'claudebot', 'claude-web', 'anthropic-ai', 'bytespider', 'perplexitybot',
     'google-extended', 'applebot-extended', 'meta-externalagent', 'facebookbot', 'diffbot', 'omgili', 'img2dataset', 'cohere-ai',
     'ai2bot', 'youbot', 'timpibot', 'imagesiftbot', 'amazonbot', 'petalbot', 'ahrefsbot', 'semrushbot', 'mj12bot', 'dotbot', 'dataforseobot',
   ].join('|'),

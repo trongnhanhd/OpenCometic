@@ -1,7 +1,7 @@
 /**
  * Các sự kiện hành vi mà trang đếm, dùng chung cho phần ghi trên trình duyệt (components/UxRecorder.tsx), nơi nhận (app/api/ux)
  * và trang quản trị (lib/ux-insight.ts). Chỉ có số đếm theo trang: không mã người dùng, không mã phiên, không chữ người dùng gõ.
- * Bảng lưu: supabase/migrations/20270215000000_ux_counts.sql. Kiểm thử: node scripts/check-ux.mts
+ * Bảng lưu: supabase/migrations/20270215000000_ux_counts.sql, danh sách sự kiện mới nhất: 20270216000000_growth.sql. Kiểm thử: node scripts/check-ux.mts
  */
 
 /** Mỗi sự kiện đếm nhiều nhất một lần cho một lượt xem trang, trừ dwell (cộng dồn số giây) */
@@ -31,6 +31,7 @@ export const METRICS = {
   wall: 'gặp yêu cầu đăng nhập',
   pro: 'mở hộp nâng cấp gói; chi tiết: từ tính năng nào',
   goal: 'tới một bước của việc chính; chi tiết: việc và số bước',
+  join: 'tạo tài khoản mới; chi tiết: lượt ghé đó tới từ đâu',
   lcp: 'trang hiện ra nhanh hay chậm',
   inp: 'trang phản ứng nhanh hay chậm khi bấm',
 } as const
@@ -54,7 +55,7 @@ export const VISIT_MS = 30 * 60_000
 /** Trang có phần thay đổi trong địa chỉ. Tên công thức, tên người, mã đơn được thay bằng :ma nên không bao giờ rời trình duyệt. */
 export const DYNAMIC = [
   '/blog/:ma', '/collections/:ma', '/community/:ma', '/community/:ma/edit', '/cua-toi/don-hang/:ma', '/en/recipes/:ma', '/exclusive/:ma',
-  '/giai-ma-nhan/inci/:ma', '/group-buys/:ma', '/ingredients/:ma', '/kits/:ma', '/kits/:ma/mua', '/mau-cong-thuc/:ma', '/mau-cong-thuc/:ma/dat-lam',
+  '/giai-ma-nhan/inci/:ma', '/group-buys/:ma', '/ingredients/:ma', '/kits/:ma', '/kits/:ma/mua', '/kq/:ma', '/mau-cong-thuc/:ma', '/mau-cong-thuc/:ma/dat-lam',
   '/my/batches/:ma', '/my/pif/:ma', '/my/pif/:ma/print', '/recipes/:ma', '/recipes/:ma/bo-kit', '/recipes/:ma/compare', '/recipes/:ma/dat-lam',
   '/recipes/:ma/edit', '/recipes/:ma/history', '/recipes/:ma/hoan-thanh', '/recipes/:ma/label', '/recipes/:ma/legal', '/recipes/:ma/make',
   '/recipes/:ma/mua', '/recipes/:ma/optimize', '/recipes/:ma/print', '/s/:ma', '/sharing/:ma', '/sharing/wanted/:ma', '/suppliers/:ma',
@@ -111,18 +112,42 @@ export function cleanUx(raw: unknown): { device: Device; items: UxItem[] } | nul
   return items.length ? { device: b.v, items } : null
 }
 
-// Trợ lý AI đứng trước vì gemini.google.com cũng khớp nhóm Google
+// Thứ tự quan trọng: gemini.google.com và mail.google.com cũng khớp nhóm Google
 const SOURCES: [RegExp, string][] = [
-  [/(^|\.)(chatgpt\.com|openai\.com|claude\.ai|perplexity\.ai|gemini\.google\.com)$/, 'Trợ lý AI'], [/(^|\.)google\./, 'Google'],
-  [/(^|\.)(facebook\.com|fb\.com|messenger\.com)$/, 'Facebook'], [/(^|\.)(zalo\.me|zaloapp\.com|zadn\.vn)$/, 'Zalo'], [/(^|\.)tiktok\.com$/, 'TikTok'],
+  [/(^|\.)(chatgpt\.com|openai\.com|claude\.ai|perplexity\.ai|gemini\.google\.com)$/, 'Trợ lý AI'], [/^(mail\.google\.com|mail\.yahoo\.com|outlook\.(live|office)\.com)$/, 'Email'], [/(^|\.)google\./, 'Google'],
+  [/(^|\.)(facebook\.com|fb\.com|messenger\.com)$/, 'Facebook'], [/(^|\.)threads\.(net|com)$/, 'Threads'], [/(^|\.)(zalo\.me|zaloapp\.com|zadn\.vn)$/, 'Zalo'], [/(^|\.)tiktok\.com$/, 'TikTok'],
   [/(^|\.)(youtube\.com|youtu\.be)$/, 'YouTube'], [/(^|\.)instagram\.com$/, 'Instagram'], [/(^|\.)(coccoc\.com|bing\.com|duckduckgo\.com|yahoo\.com)$/, 'Máy tìm kiếm khác'],
   [/(^|\.)github\.com$/, 'GitHub'],
 ]
-/** Người dùng tới từ đâu, chỉ xếp vào vài nhóm */
-export function sourceOf(referrer: string, host: string): string {
+/** Kênh ghi sẵn trong liên kết mình đăng (utm_source). Ứng dụng TikTok, Zalo thường không cho biết người dùng tới từ đâu nên phải có mã này. */
+export const CHANNELS: Record<string, string> = {
+  tiktok: 'TikTok', facebook: 'Facebook', zalo: 'Zalo', youtube: 'YouTube', threads: 'Threads', instagram: 'Instagram', email: 'Email', google: 'Google',
+}
+/** Mã bài đăng (utm_campaign) do ban quản trị tự đặt: chỉ chữ thường không dấu, số và gạch ngang, kẻo ai đó nhét chữ lạ vào số liệu */
+export const POST_CODE = /^[a-z0-9][a-z0-9-]{0,39}$/
+/** Ngăn giữa tên kênh và mã bài đăng trong chi tiết của sự kiện enter, join */
+export const POST_MARK = ' · '
+
+/** Người dùng tới từ đâu: chỉ xếp vào vài nhóm, kèm mã bài đăng nếu liên kết có ghi */
+export function sourceOf(referrer: string, host: string, search = ''): string {
+  const q = new URLSearchParams(search)
+  const tag = (q.get('utm_source') ?? '').toLowerCase()
+  if (Object.hasOwn(CHANNELS, tag)) {
+    const post = (q.get('utm_campaign') ?? '').toLowerCase()
+    return CHANNELS[tag] + (POST_CODE.test(post) ? POST_MARK + post : '')
+  }
   if (!referrer) return 'Vào thẳng'
   let h = ''
   try { h = new URL(referrer).hostname.replace(/^www\./, '') } catch { return 'Vào thẳng' }
   if (h === host.replace(/^www\./, '')) return 'Vào thẳng'
   return SOURCES.find(([re]) => re.test(h))?.[1] ?? 'Trang khác'
 }
+/** Liên kết để dán vào một bài đăng, có ghi kênh và mã bài */
+export function postLink(origin: string, path: string, channel: string, post: string): string {
+  const u = new URL(path || '/', origin)
+  u.searchParams.set('utm_source', channel)
+  if (post) u.searchParams.set('utm_campaign', post)
+  return u.href
+}
+/** Tên bài đăng gõ tự do thành mã: "Video 1: Hiểu lầm về cồn" → video-1-hieu-lam-ve-con */
+export const postCode = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '')

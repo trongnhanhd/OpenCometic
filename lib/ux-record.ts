@@ -5,6 +5,7 @@
  * Trình duyệt tự nhớ vài điều để đếm cho đúng, và không gửi chúng đi:
  *   sessionStorage ux-view: trang đang xem và những gì đã đếm ở trang đó (tải lại trang thì không đếm lần nữa)
  *   localStorage  ux-visit: lượt ghé đang mở và các bước đã tới, tự hết hạn sau 30 phút không dùng
+ *   localStorage  ux-join: đã đếm việc tạo tài khoản trên trình duyệt này
  *   localStorage  ux-off: người dùng đã tắt đo hành vi ở trang Quyền riêng tư
  */
 import {
@@ -25,7 +26,7 @@ type View = {
   prev?: { path: string; page: string }
   at: number
 }
-type Visit = { t: number; land: string; views: number; goals: Record<string, number>; trouble?: boolean }
+type Visit = { t: number; land: string; views: number; goals: Record<string, number>; trouble?: boolean; /** lượt ghé này tới từ đâu */ src?: string }
 
 const OFF = 'ux-off'
 const read = <T>(store: () => Storage, key: string): T | null => { try { return JSON.parse(store().getItem(key) ?? 'null') as T | null } catch { return null } }
@@ -120,12 +121,19 @@ export function startUx(path: string) {
   view = { path, page, sec: 0, done: [], prev, at: Date.now() }
   put(page, 'view')
   const v = visit()
-  if (!v.views) put(page, 'enter', sourceOf(document.referrer, location.hostname))
+  const src = v.src ?? sourceOf(document.referrer, location.hostname, location.search)
+  if (!v.views) put(page, 'enter', src)
   if (v.views === 1 && v.land) put(v.land, 'stay')
-  write(site, 'ux-visit', { ...v, t: Date.now(), land: v.land || page, views: v.views + 1 })
+  write(site, 'ux-visit', { ...v, t: Date.now(), land: v.land || page, views: v.views + 1, src })
   if (path === '/login') askedLogin(fresh ? old : null)
   lastY = -1
   save()
+}
+/** Tài khoản vừa được tạo: đếm một lần, theo kênh đã đưa lượt ghé này tới */
+export function joinedUx() {
+  if (!view || !allowed() || read<number>(site, 'ux-join')) return
+  put(view.page, 'join', visit().src ?? 'Vào thẳng')
+  write(site, 'ux-join', 1)
 }
 /** Bị đưa tới trang đăng nhập: tính cho trang người dùng định mở. Bấm từ lời mời đăng nhập trong trang thì lời mời đó đã được đếm rồi */
 function askedLogin(from: View | null) {

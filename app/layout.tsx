@@ -7,6 +7,7 @@ import './globals.css'
 import { getViewer, loadUnread } from '@/lib/supabase/server'
 import { LICENSE_NAME, LICENSE_URL } from '@/lib/labels'
 import { isNewAccount, nameFromEmail } from '@/lib/login-prompt'
+import { SITE_DESCRIPTION, SITE_TITLE } from '@/lib/seo'
 import { SITE_URL, SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
 import ErrorReporter from '@/components/ErrorReporter'
 import ServiceWorker from '@/components/ServiceWorker'
@@ -33,8 +34,8 @@ import { loadMarketOpen } from '@/lib/market-open'
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   openGraph: { siteName: 'OpenCosmetic', locale: 'vi_VN', type: 'website' },
-  title: { default: 'OpenCosmetic – Công thức mỹ phẩm nguồn mở', template: '%s · OpenCosmetic' },
-  description: 'Cộng đồng chia sẻ công thức mỹ phẩm tự làm, có cảnh báo an toàn được kiểm duyệt. Giấy phép CC BY-SA 4.0.',
+  title: { default: `${SITE_TITLE} · OpenCosmetic`, template: '%s · OpenCosmetic' },
+  description: SITE_DESCRIPTION,
   // Mã xác minh chủ trang của Google Search Console: bỏ đi thì mất quyền xem báo cáo tìm kiếm
   verification: { google: 'mJnfx9SzXqdQDEuVs05mI4sScynYLF5QWSp4sGrFbz0' },
 }
@@ -142,7 +143,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <ErrorReporter />
         <ServiceWorker />
         {/* Đo hành vi để tìm chỗ khó dùng; ban quản trị xem trang thì không tính */}
-        <UxRecorder off={!ready || !!viewer?.isStaff} />
+        <UxRecorder off={!ready || !!viewer?.isStaff} fresh={!!viewer?.user && isNewAccount(viewer.user.created_at, 30 * 60_000)} />
         <header className="site">
           <div className="container">
             <Logo />

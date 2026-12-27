@@ -4,6 +4,7 @@ import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
 import { isFuture } from '@/lib/labels'
+import { NEWS_ACCOUNT } from '@/lib/newsletter'
 import { changeEmail, deleteAccount, setNewsletter, setReminderEmails, signOutOthers } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -104,7 +105,7 @@ export default async function AccountPage() {
       <section className="card account-section" id="ban-tin" aria-labelledby="h-ban-tin">
         <h2 id="h-ban-tin"><Icon name="mail" /> Bản tin</h2>
         <p className="small muted">
-          Công thức mới, kiến thức nguyên liệu và ưu đãi từ OpenCosmetic, gửi tới email đăng nhập của bạn. Huỷ lúc nào cũng được, ở đây hoặc bằng liên kết cuối thư.
+          {NEWS_ACCOUNT}
         </p>
         <form action={setNewsletter} className="row-actions">
           <span className={`chip${subscribed ? ' mint' : ''}`}>{subscribed ? 'Đang nhận' : 'Chưa đăng ký'}</span>

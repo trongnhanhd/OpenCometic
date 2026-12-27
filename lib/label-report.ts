@@ -64,6 +64,10 @@ export const NO_PRESERVATIVE_COST = 10
 /** Nhận ra ít hơn mức này thì không chấm, vì phần chưa biết có thể đổi hẳn kết luận */
 export const MIN_KNOWN = 60
 
+/** Câu nhận xét đi kèm điểm, dùng chung cho báo cáo và bản tóm tắt được chia sẻ */
+export const safetyVerdict = (score: number | null, banned: boolean) =>
+  score === null ? 'Chưa đủ dữ liệu để chấm' : banned ? 'Có chất bị cấm' : score >= 85 ? 'Ít điểm cần lưu ý' : score >= 65 ? 'Có vài điểm cần lưu ý' : 'Nhiều điểm cần lưu ý'
+
 export function safetyScore(r: AnalysisResult, flags: Flag[]): Safety {
   const seen = r.items.length + r.catalog.length
   const all = seen + r.unknown.length
@@ -80,7 +84,7 @@ export function safetyScore(r: AnalysisResult, flags: Flag[]): Safety {
   if (r.hasWater && !preserved && !r.unknown.length) reasons.push({ label: 'Có nước nhưng không thấy chất bảo quản', names: [], pts: -NO_PRESERVATIVE_COST })
   const red = flags.some((f) => f.level === 'red')
   const score = known < MIN_KNOWN && !red ? null : Math.max(0, 100 + reasons.reduce((s, x) => s + x.pts, 0))
-  const verdict = score === null ? 'Chưa đủ dữ liệu để chấm' : flags.some((f) => f.kind === 'banned') ? 'Có chất bị cấm' : score >= 85 ? 'Ít điểm cần lưu ý' : score >= 65 ? 'Có vài điểm cần lưu ý' : 'Nhiều điểm cần lưu ý'
+  const verdict = safetyVerdict(score, flags.some((f) => f.kind === 'banned'))
   return { score, verdict, reasons, known }
 }
 

@@ -1,11 +1,14 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import UxKnots from '@/components/admin/ux/UxKnots'
+import PostLink from '@/components/admin/ux/PostLink'
+import UxGrowth from '@/components/admin/ux/UxGrowth'
 import UxPage from '@/components/admin/ux/UxPage'
 import { UxDays, UxGoals, UxPages, UxSources } from '@/components/admin/ux/UxCharts'
 import { addDays, vnToday } from '@/lib/reminders'
 import { getViewer } from '@/lib/supabase/server'
-import { buildUx, MIN_VIEWS, pct, type UxData } from '@/lib/ux-insight'
+import { SITE_URL } from '@/lib/supabase/env'
+import { buildUx, MIN_VIEWS, pct, type Growth, type UxData } from '@/lib/ux-insight'
 import type { Device } from '@/lib/ux-events'
 
 export const dynamic = 'force-dynamic'
@@ -33,7 +36,7 @@ export default async function UxAdminPage({ searchParams }: { searchParams: Prom
   const to = vnToday()
   const from = addDays(to, 1 - days)
   const load = (a: string, b: string) => supabase.rpc('ux_stats', { p_from: a, p_to: b })
-  const [{ data, error }, { data: before }] = await Promise.all([load(from, to), load(addDays(from, -days), addDays(from, -1))])
+  const [{ data, error }, { data: before }, { data: growth }] = await Promise.all([load(from, to), load(addDays(from, -days), addDays(from, -1)), sp.trang ? { data: null } : supabase.rpc('growth_stats')])
   const link = (o: { ngay?: number; may?: string; trang?: string }) => {
     const q = Object.entries({ ngay: String(o.ngay ?? days), may: o.may ?? device ?? '', trang: o.trang ?? '' }).filter(([, v]) => v)
     return `/admin/hanh-vi?${new URLSearchParams(q)}`
@@ -73,18 +76,26 @@ export default async function UxAdminPage({ searchParams }: { searchParams: Prom
             <div className="stat-box"><span className="small muted">Lượt ghé</span><strong>{nf(now.visits)}</strong><span className="small muted">{change(now.visits, old?.visits ?? 0, ready)}</span></div>
             <div className="stat-box"><span className="small muted">Số trang mỗi lượt ghé</span><strong>{now.perVisit.toLocaleString('vi-VN', { maximumFractionDigits: 1 })}</strong><span className="small muted">{nf(now.views)} lượt xem trang</span></div>
             <div className="stat-box"><span className="small muted">Xem một trang rồi đi</span><strong>{pct(now.bounce)}</strong><span className="small muted">{change(now.bounce, old?.bounce ?? 0, ready, true)}</span></div>
+            <div className="stat-box"><span className="small muted">Tài khoản mới</span><strong>{nf(now.joins)}</strong><span className="small muted">{pct(now.visits ? now.joins / now.visits : 0)} số lượt ghé</span></div>
             <div className="stat-box"><span className="small muted">Lượt ghé có gặp trở ngại</span><strong>{pct(now.trouble)}</strong><span className="small muted">{change(now.trouble, old?.trouble ?? 0, ready, true)}</span></div>
           </div>
           {now.visits < MIN_VIEWS * 5 && <p className="notice small">Mới có {nf(now.visits)} lượt ghé{raw.first_day && ` từ ngày ${viDay(raw.first_day)}`}. Nên đợi khoảng 100 lượt trở lên rồi hãy đổi thiết kế theo số liệu.</p>}
+          <h2>Kênh nào đưa người tới</h2>
+          <div className="admin-tops">
+            <UxSources title="Theo kênh" sources={now.sources} empty="Chưa có số liệu." />
+            <UxSources title="Theo bài đăng" sources={now.posts} empty="Chưa có lượt ghé nào từ liên kết có gắn mã. Tạo liên kết ở ô ngay dưới rồi dán vào bài đăng." />
+          </div>
+          <PostLink origin={SITE_URL} />
           <UxKnots knots={now.knots} link={(p) => link({ trang: p })} known={new Set(now.pages.map((p) => p.page))} />
           <UxGoals goals={now.goals} />
           <UxPages pages={now.pages.filter((p) => p.views > 0)} link={(p) => link({ trang: p })} />
           <div className="admin-tops">
             <UxDays days={raw.days} from={from} to={to} device={device} />
-            <UxSources sources={now.sources} />
           </div>
         </>
       )}
+      {!page && now.views === 0 && <PostLink origin={SITE_URL} />}
+      {!page && growth && <UxGrowth g={growth as Growth} />}
     </div>
   )
 }

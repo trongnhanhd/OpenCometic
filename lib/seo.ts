@@ -3,6 +3,10 @@ import { DIFFICULTY, SKIN, label } from './labels.ts'
 import { regionName } from './legal.ts'
 import { SITE_URL } from './supabase/env.ts'
 
+/** Tên và lời giới thiệu trang trên Google, viết theo đúng chữ người dùng hay tìm */
+export const SITE_TITLE = 'Phân tích thành phần và công thức mỹ phẩm tự làm'
+export const SITE_DESCRIPTION = 'Dán bảng thành phần trên nhãn mỹ phẩm để biết chất nào cần chú ý, hợp da nào. Công thức tự làm ghi rõ tỷ lệ từng chất, kèm cảnh báo an toàn.'
+
 /** Cắt gọn thành một dòng mô tả cho kết quả tìm kiếm, không cắt giữa chữ */
 export function clip(text: string, max = 160) {
   const s = text.replace(/\s+/g, ' ').trim()

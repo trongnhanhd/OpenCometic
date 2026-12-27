@@ -1,29 +1,22 @@
 'use client'
 
-import { useRef, useState, useSyncExternalStore } from 'react'
+import { useRef, useState, useSyncExternalStore, useTransition } from 'react'
+import { shareLabel, unshareLabel } from '@/app/giai-ma-nhan/actions'
 import Icon from '@/components/Icon'
-
-export type CardData = {
-  score: number | null
-  verdict: string
-  skin: { label: string; score: number }[]
-  /** Hoạt chất và nền chính */
-  keys: string[]
-  total: number
-  banned: number
-  allergens: number
-}
+import ShareButtons from '@/components/ShareButtons'
+import { cardVerdict, sharePath, type LabelCard } from '@/lib/label-card'
+import { SKIN_TYPE, label } from '@/lib/labels'
 
 const W = 1080
 const H = 1350
-const PAGE = 'https://opencometic.com/giai-ma-nhan'
-const TEXT = 'Mình vừa phân tích bảng thành phần mỹ phẩm trên OpenCosmetic. Dán nhãn của bạn vào để xem thử:'
+const SITE = 'https://opencometic.com'
+const TEXT = 'Mình vừa phân tích bảng thành phần mỹ phẩm trên OpenCosmetic. Xem bản tóm tắt:'
 const noop = () => () => {}
 
 const tone = (n: number, cuts: [number, number, number]) => (n >= cuts[0] ? '#2e7d4f' : n >= cuts[1] ? '#6aa84f' : n >= cuts[2] ? '#d9a400' : '#ba1a1a')
 
 /** Vẽ thẻ tóm tắt khổ 4:5 ngay trên trình duyệt; ảnh không gửi lên máy chủ. */
-async function draw(canvas: HTMLCanvasElement, d: CardData, title: string) {
+async function draw(canvas: HTMLCanvasElement, d: LabelCard, title: string) {
   const g = canvas.getContext('2d')!
   const family = (el: Element | null, fallback: string) => (el ? getComputedStyle(el).fontFamily : fallback)
   const body = family(document.body, 'sans-serif')
@@ -96,25 +89,26 @@ async function draw(canvas: HTMLCanvasElement, d: CardData, title: string) {
   g.font = `700 104px ${body}`
   const w = g.measureText(d.score === null ? '–' : String(d.score)).width
   text('/100', 108 + w, y + 158, `600 36px ${body}`, '#6B4F5E')
-  text(d.verdict, W - 96, y + 120, `700 32px ${body}`, '#2A0F1E', 'right')
+  text(cardVerdict(d), W - 96, y + 120, `700 32px ${body}`, '#2A0F1E', 'right')
   text(d.banned ? `${d.banned} cảnh báo chất cấm` : 'Không thấy chất cấm', W - 96, y + 164, `400 28px ${body}`, d.banned ? '#ba1a1a' : '#6B4F5E', 'right')
   bar(96, y + 188, W - 192, 18, d.score ?? 0, tone(d.score ?? 0, safe))
 
   y = 612
   text('Độ phù hợp với loại da', 72, y, `700 36px ${body}`, '#2A0F1E')
   y += 28
-  for (const s of d.skin) {
+  const skin = Object.entries(d.skin).map(([k, score]) => ({ label: label(SKIN_TYPE, k), score })).sort((a, b) => b.score - a.score)
+  for (const s of skin) {
     y += 58
     text(s.label, 72, y, `600 30px ${body}`, '#2A0F1E')
     bar(320, y - 21, 600, 22, s.score, tone(s.score, [80, 65, 50]))
     text(String(s.score), W - 72, y, `700 32px ${body}`, '#2A0F1E', 'right')
   }
-  if (!d.skin.length) text('Chưa đủ dữ liệu để chấm', 72, y + 58, `400 30px ${body}`, '#6B4F5E')
+  if (!skin.length) text('Chưa đủ dữ liệu để chấm', 72, y + 58, `400 30px ${body}`, '#6B4F5E')
 
   y = 1010
   text(`Chất nổi bật trong ${d.total} thành phần`, 72, y, `700 36px ${body}`, '#2A0F1E')
   y += 50
-  for (const l of wrap(d.keys.join(', ') || 'Chưa nhận ra hoạt chất nào', `400 32px ${body}`, W - 144, 3)) {
+  for (const l of wrap(d.keys.map((k) => k.name).join(', ') || 'Chưa nhận ra hoạt chất nào', `400 32px ${body}`, W - 144, 3)) {
     text(l, 72, y, `400 32px ${body}`, '#2A0F1E')
     y += 46
   }
@@ -126,15 +120,37 @@ async function draw(canvas: HTMLCanvasElement, d: CardData, title: string) {
   text('Ước lượng từ nhãn, để tham khảo', W - 72, 1292, `400 26px ${body}`, '#6B4F5E', 'right')
 }
 
-/** Nút tạo ảnh thẻ tóm tắt để đăng lên Threads, Facebook */
-export default function ShareCard({ data }: { data: CardData }) {
+/**
+ * Nút chia sẻ kết quả: một liên kết tới bản tóm tắt, và ảnh thẻ để đăng lên mạng xã hội.
+ * from.path: nơi ai cũng mở được sẵn (nhãn mẫu). from.id: nhãn đã phân tích, chỉ có liên kết khi chủ nhân bấm tạo.
+ */
+export type ShareFrom = { path: string } | { id: number; kv: string; ph: number | null; code: string | null }
+
+export default function ShareCard({ data, from }: { data: LabelCard; from: ShareFrom | null }) {
   const box = useRef<HTMLDialogElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const [title, setTitle] = useState('')
   const [url, setUrl] = useState('')
   const [file, setFile] = useState<File | null>(null)
   const [error, setError] = useState('')
+  const [code, setCode] = useState(from && 'id' in from ? from.code : null)
+  const [note, setNote] = useState('')
+  const [busy, run] = useTransition()
   const canShare = useSyncExternalStore(noop, () => typeof navigator.canShare === 'function' && navigator.canShare({ files: [new File([], 'a.png', { type: 'image/png' })] }), () => false)
+  const link = from && 'path' in from ? SITE + from.path : code ? SITE + sharePath(code) : null
+
+  const make = () => run(async () => {
+    if (!from || !('id' in from)) return
+    const got = await shareLabel(from.id, from.kv, from.ph).catch(() => null)
+    setCode(got)
+    setNote(got ? '' : 'Chưa tạo được liên kết. Hãy thử lại.')
+  })
+  const drop = () => run(async () => {
+    if (!from || !('id' in from)) return
+    const ok = await unshareLabel(from.id).catch(() => false)
+    if (ok) setCode(null)
+    setNote(ok ? 'Đã thu hồi. Liên kết đã gửi không mở được nữa.' : 'Chưa thu hồi được. Hãy thử lại.')
+  })
 
   async function render(name: string) {
     const c = canvas.current
@@ -156,7 +172,7 @@ export default function ShareCard({ data }: { data: CardData }) {
   }
   async function share() {
     try {
-      await navigator.share({ files: [file!], text: `${TEXT} ${PAGE}` })
+      await navigator.share({ files: [file!], text: `${TEXT} ${link ?? `${SITE}/giai-ma-nhan`}` })
     } catch {
       // người dùng đóng bảng chia sẻ: không làm gì
     }
@@ -164,27 +180,42 @@ export default function ShareCard({ data }: { data: CardData }) {
 
   return (
     <>
-      <button type="button" className="btn secondary pill" onClick={() => { box.current?.showModal(); void render(title) }}><Icon name="share" /> Tạo ảnh thẻ tóm tắt để chia sẻ</button>
+      <button type="button" className="btn secondary pill" onClick={() => { box.current?.showModal(); void render(title) }}><Icon name="share" /> Chia sẻ kết quả</button>
       <dialog ref={box} className="card share-dialog" aria-labelledby="share-title" onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
         <div className="share-body">
           <div className="share-head">
-            <h2 id="share-title">Ảnh thẻ tóm tắt</h2>
+            <h2 id="share-title">Chia sẻ kết quả</h2>
             <button type="button" className="btn secondary pill small-btn" onClick={() => box.current?.close()}><Icon name="close" /> Đóng</button>
           </div>
-          <canvas ref={canvas} width={W} height={H} role="img" aria-label={`Thẻ tóm tắt: điểm an toàn ${data.score ?? 'chưa chấm'}, ${data.verdict}`} />
+          <canvas ref={canvas} width={W} height={H} role="img" aria-label={`Thẻ tóm tắt: điểm an toàn ${data.score ?? 'chưa chấm'}, ${cardVerdict(data)}`} />
           <div className="share-side">
-            <label className="field"><span>Tên hiện trên ảnh (không bắt buộc)</span>
-              <input value={title} maxLength={60} placeholder="ví dụ: Kem dưỡng đang dùng" onChange={(e) => { setTitle(e.target.value); void render(e.target.value) }} />
-            </label>
-            {error ? <p className="error small">{error}</p> : (
-              <div className="share-actions">
-                {canShare && file && <button type="button" className="btn pill" onClick={share}><Icon name="share" /> Chia sẻ ảnh</button>}
-                {url && <a className={`btn pill ${canShare ? 'secondary' : ''}`} href={url} download="opencosmetic-thanh-phan.png"><Icon name="download" /> Tải ảnh về</a>}
-                <a className="btn secondary pill" href={`https://www.threads.com/intent/post?${new URLSearchParams({ text: TEXT, url: PAGE })}`} target="_blank" rel="noopener noreferrer">Mở Threads</a>
-                <a className="btn secondary pill" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(PAGE)}`} target="_blank" rel="noopener noreferrer">Mở Facebook</a>
-              </div>
+            {from && (
+              <section className="share-link" aria-labelledby="share-link-h">
+                <h3 id="share-link-h">Gửi liên kết</h3>
+                {link ? (
+                  <>
+                    <p className="small m-0"><a href={link} target="_blank" rel="noopener">{link.replace('https://', '')}</a></p>
+                    <ShareButtons url={link} title="Kết quả phân tích thành phần mỹ phẩm" text={TEXT} label="Chia sẻ kết quả" />
+                    <p className="small m-0"><a href={`https://www.threads.com/intent/post?${new URLSearchParams({ text: TEXT, url: link })}`} target="_blank" rel="noopener noreferrer">Đăng lên Threads</a></p>
+                    {'id' in from && <button type="button" className="link-btn small" disabled={busy} onClick={drop}>Thu hồi liên kết này</button>}
+                  </>
+                ) : <button type="button" className="btn pill" disabled={busy} onClick={make}><Icon name="share" /> {busy ? 'Đang tạo liên kết…' : 'Tạo liên kết'}</button>}
+                <p className="small muted m-0" role="status">{note || ('id' in from ? 'Ai có liên kết cũng xem được bản tóm tắt: điểm, độ hợp với loại da và chất nổi bật. Bảng thành phần bạn dán và tên bạn không hiện.' : 'Nhãn mẫu ai cũng mở được.')}</p>
+              </section>
             )}
-            <p className="small muted m-0">Threads và Facebook không nhận ảnh qua liên kết: tải ảnh về rồi đính kèm vào bài. Ảnh được vẽ trên máy bạn, không gửi lên máy chủ.</p>
+            <section className="share-link" aria-labelledby="share-img-h">
+              <h3 id="share-img-h">Đăng ảnh</h3>
+              <label className="field"><span>Tên hiện trên ảnh (không bắt buộc)</span>
+                <input value={title} maxLength={60} placeholder="ví dụ: Kem dưỡng đang dùng" onChange={(e) => { setTitle(e.target.value); void render(e.target.value) }} />
+              </label>
+              {error ? <p className="error small">{error}</p> : (
+                <div className="share-actions">
+                  {canShare && file && <button type="button" className="btn secondary pill" onClick={share}><Icon name="share" /> Chia sẻ ảnh</button>}
+                  {url && <a className="btn secondary pill" href={url} download="opencosmetic-thanh-phan.png"><Icon name="download" /> Tải ảnh về</a>}
+                </div>
+              )}
+              <p className="small muted m-0">Ảnh được vẽ trên máy bạn, không gửi lên máy chủ. Tải về rồi đính kèm vào bài đăng.</p>
+            </section>
           </div>
         </div>
       </dialog>

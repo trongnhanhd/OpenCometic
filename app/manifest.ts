@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next'
+import { SITE_TITLE } from '@/lib/seo'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'OpenCosmetic – Công thức mỹ phẩm nguồn mở',
+    name: `OpenCosmetic – ${SITE_TITLE}`,
     short_name: 'OpenCosmetic',
     description: 'Công thức mỹ phẩm tự làm có cảnh báo an toàn được kiểm duyệt.',
     lang: 'vi',

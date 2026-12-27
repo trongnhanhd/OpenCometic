@@ -5,6 +5,7 @@ import Icon from '@/components/Icon'
 import JsonLd from '@/components/JsonLd'
 import MotionToggle from '@/components/MotionToggle'
 import ShareButtons from '@/components/ShareButtons'
+import NewsBox from '@/components/blog/NewsBox'
 import PostBody from '@/components/blog/PostBody'
 import PostTile from '@/components/blog/PostTile'
 import Vial from '@/components/recipes/Vial'
@@ -97,6 +98,7 @@ export default async function PostPage({ params }: Props) {
         <Link className="btn" href="/lab"><Icon name="blender" /> Mở Phòng pha chế</Link>
         <Link className="btn secondary" href="/">Tìm công thức</Link>
       </aside>
+      <NewsBox path={postHref(p)} />
       {next.length > 0 && (
         <section aria-labelledby="doc-tiep">
           <h2 id="doc-tiep">Đọc tiếp</h2>

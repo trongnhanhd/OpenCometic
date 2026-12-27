@@ -18,13 +18,13 @@ import LabelFields from '@/components/analyze/LabelFields'
 import LabelLogin from '@/components/analyze/LabelLogin'
 import Overview from '@/components/analyze/Overview'
 import RecentLabels, { type RecentLabel } from '@/components/analyze/RecentLabels'
-import ShareCard, { type CardData } from '@/components/analyze/ShareCard'
+import ShareCard, { type ShareFrom } from '@/components/analyze/ShareCard'
 import SimilarRecipes from '@/components/analyze/SimilarRecipes'
 import LoginLink from '@/components/auth/LoginLink'
-import { cleanLabel } from '@/lib/clean-label'
+import { cleanLabel, MAX_LABEL } from '@/lib/clean-label'
+import { cardOf } from '@/lib/label-card'
 import { SAMPLES, findSample } from '@/lib/label-sample'
 import { buildView, type LabelView } from '@/lib/label-view'
-import { SKIN_TYPE, label } from '@/lib/labels'
 import { labelNext } from '@/lib/login-prompt'
 import { loadLabData } from '@/lib/lab-load'
 import type { SimilarRecipe } from '@/lib/similar-recipes'
@@ -38,7 +38,6 @@ export const metadata: Metadata = {
   alternates: { canonical: '/giai-ma-nhan' },
 }
 
-const MAX_TEXT = 6000
 const FREE_LIMIT = PLAN_CAPS.labels.free
 const CLAIM_CLS = { error: 'fail', warn: 'warn', ok: 'pass' } as const
 const CLAIM_LABEL = { error: 'Không được dùng', warn: 'Cần xem lại', ok: 'Có cơ sở' } as const
@@ -54,9 +53,9 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
 
   // Nhãn mẫu: ai cũng xem được báo cáo, không tính lượt
   const linked = SAMPLES.find((s) => s.key === sp.mau) ?? null
-  const sample = linked ?? (sp.f ? findSample(sp.f.slice(0, MAX_TEXT)) : null)
+  const sample = linked ?? (sp.f ? findSample(sp.f.slice(0, MAX_LABEL)) : null)
   const isSample = sample !== null
-  let text = sample?.text ?? (sp.f ?? '').slice(0, MAX_TEXT)
+  let text = sample?.text ?? (sp.f ?? '').slice(0, MAX_LABEL)
   let claim = (sp.c ?? linked?.claim ?? '').slice(0, MAX_CLAIM)
   let productType: 'leave_on' | 'rinse_off' = (sp.pt ?? linked?.productType) === 'rinse_off' ? 'rinse_off' : 'leave_on'
   const kv = REGION_CODES.includes(sp.kv ?? '') ? sp.kv! : 'VN'
@@ -64,6 +63,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
   const ph = phRaw && Number.isFinite(Number(phRaw)) && Number(phRaw) >= 0 && Number(phRaw) <= 14 ? Number(phRaw) : null
   let fromRecipe: { slug: string; title_vi: string } | null = null
   let error: string | null = null
+  let savedId: number | null = null
 
   // Điền sẵn từ một công thức (?recipe=slug): dùng tỷ lệ thật và lời quảng cáo của công thức
   if (!text && sp.recipe) {
@@ -98,12 +98,12 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
     }
   }
   if (fromRecipe && user && text.trim()) {
-    const { error: e } = await supabase.rpc('start_label_analysis', { p_text: text, p_product_type: productType, p_claim: claim || null })
+    const { data, error: e } = await supabase.rpc('start_label_analysis', { p_text: text, p_product_type: productType, p_claim: claim || null })
     if (e) error = e.message
+    else savedId = (data as { id: number }).id
   }
 
   // Mở lại nhãn đã phân tích: không tính lượt
-  let savedId: number | null = null
   if (sp.id && user && !isSample) {
     const { data: row } = await supabase.from('label_analyses').select('id, label_text, product_type, claim_text').eq('id', Number(sp.id) || 0).maybeSingle()
     if (row) {
@@ -125,7 +125,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
   const recent = (recentRes.data ?? []) as RecentLabel[]
   const rules = ((rulesRes.data ?? []) as ClaimRule[]).map((r) => ({ ...r, min_pct: r.min_pct === null ? null : Number(r.min_pct) }))
 
-  const canShow = isSample || (!!user && !!text.trim() && !error && (savedId !== null || fromRecipe !== null))
+  const canShow = isSample || (!!user && !!text.trim() && !error && savedId !== null)
   let view: LabelView | null = null
   let cat: Catalog = new Map()
   let buyLinks: BuyMap = {}
@@ -151,15 +151,9 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
     similar = ((data ?? []) as SimilarRecipe[]).filter((r) => r.slug !== fromRecipe?.slug)
   }
 
-  const card: CardData | null = view && {
-    score: view.report.safety.score,
-    verdict: view.report.safety.verdict,
-    skin: view.report.skin.map((x) => ({ label: label(SKIN_TYPE, x.skin_type), score: x.score })).sort((a, b) => b.score - a.score),
-    keys: view.keyIds.slice(0, 6).map((id) => view!.nameById[id]),
-    total: view.rows.length,
-    banned: view.report.flags.filter((f) => f.kind === 'banned').length,
-    allergens: new Set(view.report.flags.filter((f) => f.kind === 'allergen' || f.kind === 'scent' || f.kind === 'group').flatMap((f) => f.names)).size,
-  }
+  // Liên kết chia sẻ đã tạo cho nhãn này, nếu có
+  const { data: shared } = view && savedId ? await supabase.from('label_shares').select('code').eq('analysis_id', savedId).maybeSingle() : { data: null }
+  const from: ShareFrom | null = sample ? { path: `/giai-ma-nhan?mau=${sample.key}#ket-qua` } : savedId ? { id: savedId, kv, ph, code: shared?.code ?? null } : null
   const hasBuy = !!view?.rows.some((r) => r.ingId && buyLinks[r.ingId])
 
   // Phân trang bảng ước lượng: giữ nguyên các tham số khác, chỉ đổi ?trang=
@@ -201,7 +195,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
             Đã điền từ công thức <Link href={`/recipes/${fromRecipe.slug}`}>{fromRecipe.title_vi}</Link> (có tỷ lệ thật, không cần ước lượng).
           </p>
         )}
-        <LabelFields key={`${savedId ?? ''}${text}`} initial={{ text, claim, productType }} maxLength={MAX_TEXT}>
+        <LabelFields key={`${savedId ?? ''}${text}`} initial={{ text, claim, productType }} maxLength={MAX_LABEL}>
           {isPremium && (
             <>
               <label className="field"><span>Khu vực đối chiếu</span>
@@ -258,7 +252,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
           <div className="section-head" id="tong-quan"><h2>Tổng quan nhanh</h2><span className="count-pill">{view.rows.length} thành phần</span></div>
           <Overview report={view.report} estimated={view.estimated} coverage={view.coverage} />
           <div className="row wrap-row decode-actions">
-            {card && <ShareCard data={card} />}
+            <ShareCard key={from && 'id' in from ? from.id : ''} data={cardOf(view)} from={from} />
             <Link className="btn secondary pill" href={`/giai-ma-nhan/so-sanh${savedId ? `?a=${savedId}` : ''}`} prefetch={false}>
               <Icon name={isPremium ? 'compare_arrows' : 'lock'} /> So sánh với nhãn khác · Pro ✦
             </Link>

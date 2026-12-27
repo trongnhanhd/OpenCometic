@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { addDays, shortDay } from '@/lib/reminders'
-import { duration, MIN_VIEWS, pct, type GoalStat, type Item, type PageStat, type UxDay } from '@/lib/ux-insight'
+import { duration, MIN_VIEWS, pct, type GoalStat, type Item, type PageStat, type Source, type UxDay } from '@/lib/ux-insight'
 import type { Device } from '@/lib/ux-events'
 
 const nf = (n: number) => n.toLocaleString('vi-VN')
@@ -98,9 +98,23 @@ export function UxList({ items, unit, max = 8, of }: { items: (Item & { href?: s
   )
 }
 
-export const UxSources = ({ sources }: { sources: Item[] }) => (
-  <div className="card panel">
-    <h3>Tới từ đâu</h3>
-    {sources.length ? <UxList items={sources} of={sources.reduce((s, x) => s + x.n, 0)} /> : <p className="muted m-0">Chưa có số liệu.</p>}
-  </div>
-)
+/** Kênh đưa người tới, kèm số tài khoản mỗi kênh tạo ra */
+export function UxSources({ title, sources, empty }: { title: string; sources: Source[]; empty: string }) {
+  const all = Math.max(1, sources.reduce((s, x) => s + x.n, 0))
+  return (
+    <div className="card panel">
+      <h3>{title}</h3>
+      {sources.length ? (
+        <ul className="ux-list">
+          {sources.slice(0, 12).map((x) => (
+            <li key={x.name}>
+              <span className="ux-step-name">{x.name}</span>
+              <span className="ux-num">{nf(x.n)} lượt ghé<span className="muted"> · {nf(x.joins)} tài khoản mới</span></span>
+              <UxBar part={x.n / all} />
+            </li>
+          ))}
+        </ul>
+      ) : <p className="muted m-0">{empty}</p>}
+    </div>
+  )
+}

@@ -17,6 +17,7 @@ export const LOGIN_WHY = {
   post: { title: 'Đăng nhập miễn phí để đăng bài và trả lời', then: 'Xong là trình soạn bài mở ra ngay.' },
   pro: { title: 'Đăng nhập để mở khoá công thức Pro', then: 'Có gói Pro thì xem được ngay; chưa có thì nâng cấp tại trang này.' },
   upgrade: { title: 'Đăng nhập để nâng cấp Pro', then: 'Xong là hộp nâng cấp mở lại đúng gói bạn vừa chọn, trang đang xem giữ nguyên.' },
+  news: { title: 'Đăng nhập miễn phí để nhận bản tin', then: 'Bản tin gửi tới email bạn đăng nhập. Xong là bạn quay lại đúng bài này để bấm đồng ý.' },
   tab: { title: 'Đăng nhập miễn phí để mở trang này', then: 'Xong là trang bạn vừa chọn mở ra ngay.' },
   plan: { title: 'Đăng nhập để chọn gói', then: 'Xong là bạn về lại đúng gói đang chọn.' },
   label: { title: 'Đăng nhập miễn phí để xem kết quả phân tích', then: 'Nhãn bạn vừa dán được giữ nguyên, đăng nhập xong là kết quả hiện ra ngay.' },
@@ -39,8 +40,8 @@ export const labelNext = (text: string, productType: string, claim: string) =>
 /** Tên hiển thị mặc định của tài khoản tạo bằng email: phần trước @, bỏ đuôi +nhãn. Khớp với handle_new_user trong CSDL. */
 export const nameFromEmail = (email: string | null | undefined) => (email ?? '').split('@')[0].split('+')[0].slice(0, 80)
 
-/** Tài khoản mới tạo trong bảy ngày */
-export const isNewAccount = (createdAt: string) => Date.now() - Date.parse(createdAt) < 7 * 86_400_000
+/** Tài khoản mới tạo, mặc định là trong bảy ngày */
+export const isNewAccount = (createdAt: string, within = 7 * 86_400_000) => Date.now() - Date.parse(createdAt) < within
 
 /** Việc "Lưu công thức" khách bấm trước khi đăng nhập, nhớ trên trình duyệt này để làm nốt sau khi vào */
 const SAVE_KEY = 'oc-luu-sau-dang-nhap'
