@@ -34,6 +34,7 @@ const STATIC_PAGES: { path: string; priority: number; freq: MetadataRoute.Sitema
   { path: '/chong-oxy-hoa', priority: 0.6, freq: 'monthly' },
   { path: '/giu-am', priority: 0.6, freq: 'monthly' },
   { path: '/chinh-ph', priority: 0.6, freq: 'monthly' },
+  { path: '/sap-va-bo', priority: 0.6, freq: 'monthly' },
   { path: '/lab', priority: 0.6, freq: 'monthly' },
   { path: '/skin-match', priority: 0.6, freq: 'monthly' },
   { path: '/equipment', priority: 0.6, freq: 'monthly' },
