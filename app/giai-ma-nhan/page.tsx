@@ -6,8 +6,8 @@ import Icon from '@/components/Icon'
 import AnalysisView from '@/components/legal/AnalysisView'
 import { PLAN_CAPS, type LabelQuota } from '@/lib/plans'
 import { getViewer } from '@/lib/supabase/server'
-import { LEGAL_DISCLAIMER, REGION_CODES, regionName, type LegalRegion } from '@/lib/legal'
-import { CLAIM_RULE_SELECT, MAX_CLAIM, type ClaimHit, type ClaimRule } from '@/lib/claims'
+import { LEGAL_DISCLAIMER, REGION_CODES, regionName } from '@/lib/legal'
+import { MAX_CLAIM, type ClaimHit } from '@/lib/claims'
 import { BuyNote } from '@/components/BuyLinks'
 import { loadBuyLinks } from '@/lib/buy-links-load'
 import type { BuyMap } from '@/lib/buy-links'
@@ -24,10 +24,8 @@ import LoginLink from '@/components/auth/LoginLink'
 import { cleanLabel, MAX_LABEL } from '@/lib/clean-label'
 import { cardOf } from '@/lib/label-card'
 import { SAMPLES, findSample } from '@/lib/label-sample'
-import { buildView, type LabelView } from '@/lib/label-view'
+import { loadSampleLabel, readLabel } from '@/lib/label-report-load'
 import { labelNext } from '@/lib/login-prompt'
-import { loadLabData } from '@/lib/lab-load'
-import type { SimilarRecipe } from '@/lib/similar-recipes'
 import type { Catalog } from '@/lib/optimize-plan'
 
 export const dynamic = 'force-dynamic'
@@ -114,42 +112,20 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
     }
   }
 
-  const [{ data: regionRows }, quotaRes, recentRes, rulesRes] = await Promise.all([
-    supabase.from('legal_regions').select('*').order('position'),
-    user ? supabase.rpc('my_label_quota') : Promise.resolve({ data: null }),
-    user ? supabase.from('label_analyses').select('id, label_text, product_type, created_at').order('created_at', { ascending: false }).limit(12) : Promise.resolve({ data: null }),
-    supabase.from('claim_rules').select(CLAIM_RULE_SELECT).eq('active', true).order('position'),
+  const canShow = isSample || (!!user && !!text.trim() && !error && savedId !== null)
+  // Nhãn mẫu để nguyên các lựa chọn: dùng báo cáo dựng sẵn. Gói Pro thấy nhiều hơn nên luôn đọc riêng
+  const stock = sample && !isPremium && kv === 'VN' && ph === null && productType === sample.productType && claim === sample.claim
+  const [quotaRes, recentRes, data, buyLinks] = await Promise.all([
+    user ? supabase.rpc('my_label_quota') : { data: null },
+    user ? supabase.from('label_analyses').select('id, label_text, product_type, created_at').order('created_at', { ascending: false }).limit(12) : { data: null },
+    !canShow ? null : stock ? loadSampleLabel(sample.key) : readLabel(supabase, { text, productType, ph, kv, claim }),
+    canShow ? loadBuyLinks('ingredient') : ({} as BuyMap),
   ])
-  const regions = (regionRows ?? []) as LegalRegion[]
   const quota = quotaRes.data as LabelQuota | null
   const recent = (recentRes.data ?? []) as RecentLabel[]
-  const rules = ((rulesRes.data ?? []) as ClaimRule[]).map((r) => ({ ...r, min_pct: r.min_pct === null ? null : Number(r.min_pct) }))
-
-  const canShow = isSample || (!!user && !!text.trim() && !error && savedId !== null)
-  let view: LabelView | null = null
-  let cat: Catalog = new Map()
-  let buyLinks: BuyMap = {}
-  if (canShow) {
-    const lab = loadLabData()
-    const [v, { ingredients }, links] = await Promise.all([
-      lab.then((d) => buildView(supabase, d, { text, productType, ph, regions: regions.filter((g) => g.code === kv), claim, rules })),
-      lab,
-      loadBuyLinks('ingredient'),
-    ])
-    view = v
-    buyLinks = links
-    cat = new Map(ingredients.map((i) => [i.id, {
-      id: i.id, name: i.name_vi, functions: i.functions, phase_hint: i.phase_hint, typical_min: i.typical_min, typical_max: i.typical_max,
-    }]))
-  }
-
-  // Lỗi ở đây thì chỉ ẩn khung công thức tương tự, phần phân tích vẫn hiện
-  let similar: SimilarRecipe[] = []
-  if (view?.keyIds.length) {
-    const { data, error: e } = await supabase.rpc('match_similar_recipes', { p_ingredient_ids: view.keyIds, p_product_type: productType })
-    if (e) console.error(e)
-    similar = ((data ?? []) as SimilarRecipe[]).filter((r) => r.slug !== fromRecipe?.slug)
-  }
+  const view = data?.view ?? null
+  const cat: Catalog = new Map(data?.catalog.map((i) => [i.id, i]))
+  const similar = data?.similar.filter((r) => r.slug !== fromRecipe?.slug) ?? []
 
   // Liên kết chia sẻ đã tạo cho nhãn này, nếu có
   const { data: shared } = view && savedId ? await supabase.from('label_shares').select('code').eq('analysis_id', savedId).maybeSingle() : { data: null }
@@ -323,7 +299,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
           <span id="an-toan" className="tier-anchor" />
           <AnalysisView
             result={view.result}
-            regionsPicked={regions.filter((g) => g.code === kv)}
+            regionsPicked={data?.regions ?? []}
             regionLabel={regionName(kv)}
             productType={productType}
             ph={ph}

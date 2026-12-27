@@ -1,5 +1,5 @@
-import { unstable_cache } from 'next/cache'
 import { templateBySlug } from '../formula-templates'
+import { sharedCache } from '../shared-cache'
 import { createPublicClient } from '../supabase/server'
 import { templateArt, templateShape } from '../template-art'
 import { loadTemplateIngredients } from '../template-load'
@@ -14,13 +14,13 @@ export type IngredientLink = { id: string; name_vi: string; inci_name: string; t
 export type Art = VialArt & { shape: VialShape; cat: string; name: string; href: string }
 
 // Chỉ đọc nội dung công khai bằng quyền khách, giống nhau với mọi người xem nên lưu đệm chung. Lỗi thì không được lưu đệm.
-const recipes = unstable_cache(async (slugs: string[]): Promise<RecipeLink[]> => {
+const recipes = sharedCache(async (slugs: string[]): Promise<RecipeLink[]> => {
   const { data, error } = await createPublicClient().from('recipes').select('id, slug, title_vi, category, product_type, difficulty').eq('status', 'published').eq('visibility', 'public').in('slug', slugs)
   if (error) throw new Error(error.message)
   return data
 }, ['blog-recipes'], { revalidate: 300, tags: ['recipes'] })
 
-const ingredients = unstable_cache(async (ids: string[]): Promise<IngredientLink[]> => {
+const ingredients = sharedCache(async (ids: string[]): Promise<IngredientLink[]> => {
   const { data, error } = await createPublicClient().from('ingredients').select('id, name_vi, inci_name, typical_use_min, typical_use_max').eq('status', 'approved').in('id', ids)
   if (error) throw new Error(error.message)
   return data

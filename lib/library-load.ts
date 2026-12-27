@@ -1,7 +1,7 @@
-import { unstable_cache } from 'next/cache'
 import type { LibraryIngredient, ReviewStats } from './ingredients'
 import { readAll } from './read-all'
 import { plainPatterns } from './search'
+import { sharedCache } from './shared-cache'
 import { PRICE_STAT_SELECT, type PriceStat } from './suppliers'
 import { createPublicClient } from './supabase/server'
 
@@ -24,7 +24,7 @@ async function readChunk({ q, ban }: LibraryFilter, from: number, to: number): P
 }
 
 // Lưu đệm theo từng khúc vì mỗi mục đệm tối đa 2 MB
-const cachedChunk = unstable_cache(readChunk, ['library-chunk-2'], { revalidate: 300, tags: ['ingredients'] })
+const cachedChunk = sharedCache(readChunk, ['library-chunk-2'], { revalidate: 300, tags: ['ingredients'] })
 
 /**
  * Danh sách nguyên liệu cho trang thư viện; lọc theo nhóm và chức năng làm sau trong bộ nhớ (lib/ingredient-library.ts),
@@ -45,7 +45,7 @@ export async function readLibrary(f: LibraryFilter) {
 
 export type LibraryStats = { /** Số công thức đang mở có dùng từng nguyên liệu */ used: { ingredient_id: string; recipe_count: number }[]; stats: Pick<ReviewStats, 'ingredient_id' | 'review_count' | 'avg_stars'>[]; prices: PriceStat[]; sellers: { ingredient_id: string }[] }
 
-const cachedStats = unstable_cache(async (): Promise<LibraryStats> => {
+const cachedStats = sharedCache(async (): Promise<LibraryStats> => {
   const db = createPublicClient()
   const [used, stats, prices, sellers] = await Promise.all([
     db.from('ingredient_usage_counts').select('ingredient_id, recipe_count').gt('recipe_count', 0).order('recipe_count', { ascending: false }).limit(1000),

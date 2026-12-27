@@ -1,9 +1,9 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { unstable_cache } from 'next/cache'
 import { cache } from 'react'
 import type { Comedo, LibraryIngredient } from './ingredients'
 import { readAll } from './read-all'
 import type { Warning } from './recipes'
+import { sharedCache } from './shared-cache'
 import type { Province } from './sharing'
 import { createPublicClient } from './supabase/server'
 
@@ -69,7 +69,7 @@ async function readCore(db: SupabaseClient, id: string): Promise<IngredientCore 
 }
 
 // Duyệt cảnh báo, công thức hay nguyên liệu đều gọi updateTag('ingredients'), nên bản đệm được đọc lại ngay
-const cachedCore = unstable_cache((id: string) => readCore(createPublicClient(), id), ['ingredient-core'], { revalidate: 3600, tags: ['ingredients'] })
+const cachedCore = sharedCache((id: string) => readCore(createPublicClient(), id), ['ingredient-core'], { revalidate: 3600, tags: ['ingredients'] })
 
 /** Mã đúng dạng ing_…: đường dẫn bịa thì khỏi hỏi CSDL, cũng không làm đầy bản đệm */
 export const isIngredientId = (id: string) => /^[a-z0-9_]{1,120}$/.test(id)
@@ -81,7 +81,7 @@ export const loadIngredientCore = cache(async (db: SupabaseClient, id: string, s
 })
 
 /** Danh mục nhỏ, gần như không đổi */
-const cachedLists = unstable_cache(async () => {
+const cachedLists = sharedCache(async () => {
   const db = createPublicClient()
   const [regions, traits, provinces] = await Promise.all([
     db.from('legal_regions').select('code, name_vi'),
@@ -99,7 +99,7 @@ const cachedLists = unstable_cache(async () => {
 export const loadIngredientLists = () => cachedLists()
 
 /** Những nguyên liệu đã có nơi bán, giá, tin chia sẻ, mua chung, nhận xét, bài viết hoặc gợi ý thay thế (phần ai cũng xem được) */
-const cachedActive = unstable_cache(async () => {
+const cachedActive = sharedCache(async () => {
   const db = createPublicClient()
   const ids = (table: string, col = 'ingredient_id', where?: [string, string]) =>
     readAll<Record<string, string | null>>((a, b) => {

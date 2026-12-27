@@ -1,5 +1,5 @@
-import { unstable_cache } from 'next/cache'
 import { readAll } from './read-all'
+import { sharedCache } from './shared-cache'
 import { createPublicClient } from './supabase/server'
 
 export type ApprovedIngredient = {
@@ -31,7 +31,7 @@ async function readChunk(from: number, to: number): Promise<ApprovedIngredient[]
 }
 
 // Lưu đệm theo từng khúc vì mỗi mục đệm tối đa 2 MB
-const cachedChunk = unstable_cache(readChunk, ['approved-ingredients-2'], { revalidate: 300, tags: ['ingredients'] })
+const cachedChunk = sharedCache(readChunk, ['approved-ingredients-2'], { revalidate: 300, tags: ['ingredients'] })
 
 /**
  * Toàn bộ nguyên liệu đã duyệt, xếp theo tên (gồm cả chất bị cấm, typical_use_max = 0).

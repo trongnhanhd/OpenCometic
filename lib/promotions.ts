@@ -1,5 +1,5 @@
-import { unstable_cache } from 'next/cache'
 import { formatVnd } from './labels'
+import { sharedCache } from './shared-cache'
 import { SUPABASE_KEY, SUPABASE_URL } from './supabase/env'
 import { createPublicClient } from './supabase/server'
 
@@ -35,7 +35,7 @@ export function commissionState(c: { status: string; available_at: string; in_pa
   return new Date(c.available_at).getTime() > Date.now() ? { text: `Chờ tới ${vnDate(c.available_at)}`, chip: '' } : { text: 'Rút được', chip: ' mint' }
 }
 
-const cached = unstable_cache(async (): Promise<Promo[]> => {
+const cached = sharedCache(async (): Promise<Promo[]> => {
   const { data, error } = await createPublicClient().rpc('active_promotions')
   if (error) throw new Error(error.message) // lỗi thì không được lưu đệm
   return (data ?? []) as Promo[]

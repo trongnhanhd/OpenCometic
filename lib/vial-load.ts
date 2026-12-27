@@ -1,4 +1,4 @@
-import { unstable_cache } from 'next/cache'
+import { sharedCache } from './shared-cache'
 import { createPublicClient } from './supabase/server'
 import { recipePlants } from './plants'
 import { vialLayers, type Layer, type VialItem } from './vial'
@@ -9,7 +9,7 @@ export type VialArt = { layers: Layer[]; plants: string[] }
 type Row = { recipe_id: string; percentage: number; ingredient: { id: string; inci_name: string; functions: string[] | null } | null }
 
 /** Lớp chất của các công thức mở đang đăng: dữ liệu công khai, giống nhau với mọi người xem nên lưu đệm chung 5 phút */
-const cached = unstable_cache(async (ids: string[]): Promise<Record<string, VialArt>> => {
+const cached = sharedCache(async (ids: string[]): Promise<Record<string, VialArt>> => {
   const { data, error } = await createPublicClient().from('recipe_items').select('recipe_id, percentage, ingredient:ingredients(id, inci_name, functions)').in('recipe_id', ids).limit(1000)
   if (error) throw new Error(error.message) // lỗi thì không được lưu đệm
   const items = new Map<string, (VialItem & { inci: string })[]>()
