@@ -57,7 +57,7 @@ Khi làm việc với xưởng, hãy hỏi năm điều: giấy chứng nhận �
 ## Chuẩn bị công thức trước khi gặp xưởng
 
 1. Viết công thức theo phần trăm, tổng 100%, tên INCI đầy đủ. [Tạo công thức](/recipes/new) làm phần này cho bạn.
-2. Kiểm tra chất cấm và giới hạn ở [Quy định 6 khu vực](/legal).
+2. Kiểm tra chất cấm và giới hạn ở [Quy định pháp lý](/legal).
 3. Làm mẫu nhỏ, theo dõi pH, mùi, màu ít nhất 4 tuần, ghi vào [nhật ký mẻ](/my/batches).
 4. Chốt pH, chất bảo quản, bao bì, hạn dùng dự kiến.
 5. Mang mẫu và phiếu pha chế tới xưởng.

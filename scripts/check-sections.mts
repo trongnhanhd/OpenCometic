@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { adminNav, adminPlace, ADMIN_NAV } from '../lib/admin-nav.ts'
 import { MARKET_CLOSED, menuGroups, menuKeyOf, type MarketOpen } from '../lib/features.ts'
-import { ALONE, SECTIONS, sectionOf, type Section } from '../lib/sections.ts'
+import { ALONE, SECTIONS, barTabOf, barTabs, sectionOf, tabsUnder, type Section } from '../lib/sections.ts'
 
 const app = new URL('../app/', import.meta.url)
 const file = (route: string) => new URL(`.${route === '/' ? '' : route}/page.tsx`, app)
@@ -18,6 +18,31 @@ const pub = routes.filter((r) => !r.startsWith('/admin'))
 assert.deepEqual(pub.filter((r) => !placed.has(r)), [], 'trang mới phải thêm vào lib/sections.ts')
 assert.deepEqual([...placed].filter((r) => !pub.includes(r)), [], 'mọi đường dẫn trong lib/sections.ts phải là trang có thật')
 assert.deepEqual(tabs.filter((t) => ALONE.includes(page(t.href))), [], 'trang đứng riêng thì không thuộc khu nào')
+
+// Hàng tab phải ngắn đủ để vừa một màn hình: tab con nằm trong trang cha chứ không hiện trên hàng
+for (const s of SECTIONS as readonly Section[]) {
+  const always = barTabs(s).filter((t) => !t.needs)
+  assert.ok(always.length <= 7, `${s.key}: hàng tab lúc nào cũng hiện ${always.length} tab, quá dài cho một màn hình`)
+  assert.ok(barTabs(s).length <= 8, `${s.key}: hàng tab có thể lên tới ${barTabs(s).length} tab, quá dài cho một màn hình`)
+  for (const t of s.tabs.filter((x) => x.under)) {
+    const parent = s.tabs.find((x) => x.href === t.under)
+    assert.ok(parent, `${t.href}: tab cha ${t.under} phải nằm cùng khu`)
+    assert.ok(!parent.under, `${t.href}: tab cha ${t.under} không được là tab con của tab khác`)
+    assert.ok(t.hint, `${t.href}: tab con phải có một dòng mô tả để hiện trong trang cha`)
+    assert.equal(barTabOf(s, t).href, parent.href, `${t.href}: mở trang con thì tab cha sáng`)
+  }
+}
+assert.equal(tabsUnder('/nhom-nguyen-lieu').length, 9, 'trang Nhóm nguyên liệu gom đúng chín bảng tra')
+assert.deepEqual(tabsUnder('/giai-ma-nhan').map((t) => t.href), ['/giai-ma-nhan/danh-muc', '/giai-ma-nhan/so-sanh'], 'Danh mục INCI và So sánh hai nhãn nằm trong trang Phân tích nhãn')
+assert.deepEqual(barTabs((SECTIONS as readonly Section[]).find((s) => s.key === 'tra-cuu')!).map((t) => t.label),
+  ['Thư viện nguyên liệu', 'Phân tích nhãn', 'So sánh nguyên liệu', 'Quy định pháp lý', 'Nhóm nguyên liệu'],
+  'khu Tra cứu thành phần: thứ tự tab trên hàng')
+// Trang cha phải thật sự dẫn sang từng trang con
+for (const parent of new Set((SECTIONS as readonly Section[]).flatMap((s) => s.tabs).map((t) => t.under).filter(Boolean) as string[])) {
+  const src = readFileSync(file(parent), 'utf8')
+  const linked = /tabsUnder\(/.test(src) || tabsUnder(parent).every((c) => src.includes(c.href))
+  assert.ok(linked, `${parent}: phải có lối sang mọi trang con`)
+}
 
 const at = (url: string) => { const [p, q] = url.split('?'); return sectionOf(p, new URLSearchParams(q))?.tab.href }
 for (const t of tabs) assert.equal(at(t.href), t.href, `${t.href}: mở trang nào sáng tab đó`)
@@ -49,4 +74,4 @@ for (const r of routes.filter((x) => x.startsWith('/admin'))) assert.ok(adminPla
 for (const i of adminItems) assert.ok(routes.includes(i), `${i} là trang có thật`)
 assert.equal(adminNav('member').length, 0)
 assert.ok(!adminNav('moderator').some((g) => g.items.some((i) => i.href === '/admin/kho')), 'điều hành viên không thấy trang chỉ dành cho quản trị viên')
-console.log(`Khu và tab: ${pub.length} trang, ${SECTIONS.length} khu, ${tabs.length} tab; ${adminItems.length} trang quản trị`)
+console.log(`Khu và tab: ${pub.length} trang, ${SECTIONS.length} khu, ${tabs.length} tab (${tabs.filter((t) => t.under).length} tab con); ${adminItems.length} trang quản trị`)

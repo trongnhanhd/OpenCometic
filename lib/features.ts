@@ -41,7 +41,8 @@ export const menuGroups = (open: MarketOpen): Menu[] => [
   },
   {
     key: 'ingredients', label: 'Nguyên liệu', icon: 'biotech',
-    also: ['/legal', '/skin-research', '/shopping', '/suppliers', '/kits', '/sharing', '/group-buys', '/dat-lam-chung', '/my/skin'],
+    also: ['/legal', '/skin-research', '/shopping', '/suppliers', '/kits', '/sharing', '/group-buys', '/dat-lam-chung', '/my/skin',
+      '/nhom-nguyen-lieu', '/dau-nen', '/lam-dac', '/chat-tay-rua', '/nhu-hoa', '/tinh-dau', '/chong-oxy-hoa', '/giu-am', '/chinh-ph', '/sap-va-bo'],
     items: [
       { key: 'ingredients', href: '/ingredients', label: 'Tra cứu nguyên liệu', desc: 'Chức năng, liều dùng, đặc tính với da, so sánh' },
       { key: 'decode', href: '/giai-ma-nhan', label: 'Phân tích thành phần mỹ phẩm', desc: 'Dán nhãn sản phẩm: ước lượng tỷ lệ, tìm chất cấm' },

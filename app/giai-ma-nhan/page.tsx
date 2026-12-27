@@ -176,6 +176,10 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
       <header className="page-head">
         <h1>Phân tích thành phần mỹ phẩm</h1>
         <p className="lead">Dán bảng thành phần trên nhãn để biết có chất cấm hay dễ gây dị ứng không, hợp da nào và tự pha được bản tương tự không.</p>
+        <p className="small muted">
+          Muốn tra một tên INCI lẻ thì vào <Link href="/giai-ma-nhan/danh-muc" prefetch={false}>Danh mục INCI</Link>,
+          còn đặt hai nhãn cạnh nhau thì vào <Link href="/giai-ma-nhan/so-sanh" prefetch={false}>So sánh hai nhãn</Link>.
+        </p>
         <div className="chips">
           {user ? (
             quota?.limit == null ? (
