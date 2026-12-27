@@ -10,6 +10,7 @@ import { AVOID, CONCERN, label } from './labels.ts'
 import { outOfRange, suggestLine } from './preservatives.ts'
 import { isElectrolyte, thickenerIssues } from './thickeners.ts'
 import { emulsifierIssues } from './emulsifiers.ts'
+import { EO_BY_ID, allergensToLabel, eoIssues } from './essential-oils.ts'
 import { SURFACTANT_BY_ID, cleanserIssues } from './surfactants.ts'
 import { ACTIVES, CONCERN_ACTIVES, CONFLICTS, CONFLICT_FIX, conflictWhy, judgeActive, type Active, type ProfileInput } from './skin-research.ts'
 
@@ -319,6 +320,22 @@ export function buildWarnings(opts: {
   const oilPct = items.filter((x) => x.ing.phase_hint === 'oil').reduce((s, x) => s + x.pct, 0)
   for (const issue of emulsifierIssues(items.map((x) => x.ing.id), { ph, salts, oilPct: oilPct || null }))
     w.push({ severity: issue.id.startsWith('fatty-') || issue.id.startsWith('cation-') ? 'serious' : 'warning', title: issue.title, why: issue.why, fix: issue.fix })
+
+  // Tinh dầu: vượt mức trên da, quang độc trong sản phẩm bôi lưu, tổng tinh dầu quá cao
+  const eoRows = items.filter((x) => EO_BY_ID[x.ing.id]).map((x) => ({ id: x.ing.id, pct: x.pct }))
+  if (eoRows.length) {
+    const use = pt === 'rinse_off' ? ('rửa trôi' as const) : ('bôi lưu' as const)
+    for (const issue of eoIssues(eoRows, { use }))
+      w.push({ severity: issue.id.startsWith('photo-') ? 'serious' : 'warning', title: issue.title, why: issue.why, fix: issue.fix })
+    const label = allergensToLabel(eoRows, use)
+    if (label.length)
+      w.push({
+        severity: 'info',
+        title: `Nhãn phải ghi riêng ${label.length} chất gây dị ứng`,
+        why: `Tinh dầu trong công thức mang theo ${label.map((l) => `${l.name} ${l.pct.toLocaleString('vi-VN', { maximumFractionDigits: 4 })}%`).join(', ')}. Quy định EU buộc ghi riêng từng chất khi vượt ${use === 'bôi lưu' ? '0,001%' : '0,01%'}, và nhiều nước khác cũng theo cách này.`,
+        fix: 'Thêm các tên đó vào cuối danh sách thành phần, sau chữ Parfum hoặc sau tên tinh dầu.',
+      })
+  }
 
   // Giới hạn pháp lý EU và khoảng dùng thông thường
   for (const x of items) {
