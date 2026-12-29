@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Icon from '@/components/Icon'
+import { IconFace } from '@/components/recipes/IconTool'
 import RecipeJourney from '@/components/journey/RecipeJourney'
 import { loadRecipePage } from '@/lib/recipe-page'
 import { formatVnd, viNumber } from '@/lib/labels'
@@ -178,11 +179,16 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
                   <tr key={x.id} className={x.have ? 'is-have' : undefined}>
                     <td className="phase-col"><span className={`phase-badge p-${x.phase.toLowerCase()}`}>{x.phase}</span></td>
                     <td>
-                      <Link className="row-title" href={`/ingredients/${x.ingredient.id}#noi-mua`}>{x.ingredient.name_vi}</Link>
-                      <div className="row-sub">
-                        {x.ingredient.inci_name}
-                        {x.have && <> · <strong>đủ trong tủ</strong>{x.amt != null && <> (còn {Math.round(Number(x.amt))} g)</>} · <button type="button" className="link-btn" data-kit-open data-kit-pick={x.ingredient.id} aria-haspopup="dialog" aria-label={`Mua thêm ${x.ingredient.name_vi}`}>Mua thêm</button></>}
-                        {x.partial && <> · <strong>tủ còn {Math.round(Number(x.amt))} g, mua thêm {viNumber(x.buy < 10 ? Math.round(x.buy * 10) / 10 : Math.round(x.buy))} g</strong></>}
+                      <div className="buy-more">
+                        <div>
+                          <Link className="row-title" href={`/ingredients/${x.ingredient.id}#noi-mua`}>{x.ingredient.name_vi}</Link>
+                          <div className="row-sub">
+                            {x.ingredient.inci_name}
+                            {x.have && <> · <strong>đủ trong tủ</strong>{x.amt != null && <> (còn {Math.round(Number(x.amt))} g)</>}</>}
+                            {x.partial && <> · <strong>tủ còn {Math.round(Number(x.amt))} g, mua thêm {viNumber(x.buy < 10 ? Math.round(x.buy * 10) / 10 : Math.round(x.buy))} g</strong></>}
+                          </div>
+                        </div>
+                        {x.have && <button type="button" className="ico-tool" data-kit-open data-kit-pick={x.ingredient.id} aria-haspopup="dialog" aria-label={`Mua thêm ${x.ingredient.name_vi}`}><IconFace icon="add_shopping_cart" text="Mua thêm" /></button>}
                       </div>
                     </td>
                     <td className="num mono-num">{viNumber(x.grams < 1 ? Math.round(x.grams * 100) / 100 : x.grams < 10 ? Math.round(x.grams * 10) / 10 : Math.round(x.grams))} g</td>
