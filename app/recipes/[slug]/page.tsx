@@ -322,7 +322,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
     steps: r.steps.map((x) => x.text_vi),
     equipment: r.equipment.map((e) => e.id),
     contains_water: r.contains_water,
-  }).filter((x) => !x.addEquip)
+  }).filter((x) => !x.addEquip && (!x.author || isAuthor || isStaff))
   const calcPhases = r.phases.map((p) => ({
     code: p.code,
     name_vi: p.name_vi,

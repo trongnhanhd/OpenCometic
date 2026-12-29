@@ -57,7 +57,7 @@ function ItemRow({ item, on, note, priceHref, single, onToggle }: { item: KitIte
           <strong>{item.name_vi}</strong>
           <span className="small muted">Cần {needText(item.needed_gram)} <span aria-hidden="true">·</span> {item.sellable ? '' : 'quy cách lẻ '}<span className="kit-pack">{packText(pack)}</span></span>
           {batches && <span className="small kit-batches">{batches}</span>}
-          {note && <span className="small kit-batches">{note}{on ? '' : '. Tick để mua thêm'}</span>}
+          {note && <span className="small kit-batches">{note}{on || !ok ? '' : '. Tick để mua thêm'}</span>}
           {item.sellable && !ok && <span className="small kit-out">Không đủ hàng cho cỡ mẻ này</span>}
         </span>
         <span className="kit-price">

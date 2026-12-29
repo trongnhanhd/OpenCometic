@@ -143,6 +143,13 @@ export type KitOrder = {
 export const KIT_ORDER_SELECT =
   'id, kind, quantity, difficulty, maker_id, maker_name, user_id, recipe_title, batch_size_gram, recipient, phone, province, address, note, goods_total_vnd, ship_fee_vnd, total_vnd, payment_method, payment_code, status, hold_until, carrier, tracking_code, rating, review, created_at, left_out, recipe:recipes(slug), group:made_groups(id, people, total_gram, pay_by), items:kit_order_items(id, item_kind, name_vi, needed_gram, pack_gram, packs, line_total_vnd)'
 
+/** Đơn đặt từ trang Đi chợ hoặc giỏ gửi nguyên liệu rời nên CSDL đặt tên chung; nơi đặt nằm ở đầu ghi chú (xem from của OrderBuy) */
+export function orderTitle(o: Pick<KitOrder, 'recipe_title' | 'note'>) {
+  if (o.recipe_title !== 'Công thức tự phối') return o.recipe_title
+  const from = /^Đi chợ cho “(.+?)”(?:\. |$)|^Đặt từ (Giỏ đi chợ)/.exec(o.note ?? '')
+  return from?.[1] ?? from?.[2] ?? o.recipe_title
+}
+
 export const PAY_LABEL: Record<KitOrder['payment_method'], string> = { VIETQR: 'Chuyển khoản VietQR', COD: 'Trả tiền khi nhận hàng (COD)' }
 const STATUS: Record<KitOrderStatus, string> = { PENDING_PAYMENT: 'Chờ thanh toán', PAID: 'Đang đóng gói', SHIPPING: 'Đang giao', COMPLETED: 'Hoàn thành', CANCELLED: 'Đã huỷ' }
 /** Đơn COD không chờ chuyển tiền mà chờ đóng gói (đơn đặt làm: chờ làm) */

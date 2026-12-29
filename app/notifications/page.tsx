@@ -10,9 +10,12 @@ export const metadata = { title: 'Thông báo', robots: { index: false } }
 
 type N = { id: number; kind: string; title: string; body: string | null; link: string | null; read_at: string | null; created_at: string }
 
-const KIND_ICON: Record<string, IconName> = { moderation: 'gavel', comment: 'chat_bubble_outline', reply: 'forum', review: 'thumb_up', report: 'warning', follow: 'person', sharing: 'inventory_2', group_buy: 'groups', watch: 'notifications', payment: 'payments', reminder: 'history' }
+const KIND_ICON: Record<string, IconName> = { moderation: 'gavel', comment: 'chat_bubble_outline', reply: 'forum', review: 'thumb_up', report: 'warning', follow: 'person', sharing: 'inventory_2', order: 'local_shipping', group_buy: 'groups', watch: 'notifications', payment: 'payments', reminder: 'history' }
 
-const KIND: Record<string, string> = { moderation: 'Kiểm duyệt', comment: 'Bình luận', reply: 'Trả lời', review: 'Đánh giá', report: 'Báo cáo', follow: 'Theo dõi', sharing: 'Chia lẻ', group_buy: 'Mua chung', watch: 'Theo dõi', payment: 'Thanh toán', reminder: 'Báo hẹn' }
+const KIND: Record<string, string> = { moderation: 'Kiểm duyệt', comment: 'Bình luận', reply: 'Trả lời', review: 'Đánh giá', report: 'Báo cáo', follow: 'Theo dõi', sharing: 'Chia lẻ', order: 'Đơn hàng', group_buy: 'Mua chung', watch: 'Theo dõi', payment: 'Thanh toán', reminder: 'Báo hẹn' }
+
+// CSDL gửi tin về đơn hàng và khiếu nại chung loại với tin chia lẻ; đường dẫn mới cho biết là đơn
+const kindOf = (n: N) => (n.kind === 'sharing' && /don-hang|\/my\/orders|\/kits\//.test(n.link ?? '') ? 'order' : n.kind)
 
 // Mốc ngày theo giờ Việt Nam (UTC+7), không phụ thuộc múi giờ máy chủ.
 function dayMarks() {
@@ -70,10 +73,10 @@ export default async function NotificationsPage() {
           <ul className="notif-list">
             {g.items.map((n) => (
               <li key={n.id} className={`notif${n.read_at ? '' : ' unread'}`}>
-                <span className={`notif-icon k-${n.kind}`} aria-hidden="true"><Icon name={KIND_ICON[n.kind] ?? 'notifications'} /></span>
+                <span className={`notif-icon k-${n.kind}`} aria-hidden="true"><Icon name={KIND_ICON[kindOf(n)] ?? 'notifications'} /></span>
                 <div className="notif-main">
                   <div className="notif-meta">
-                    <span>{KIND[n.kind] ?? n.kind}</span><span aria-hidden="true">·</span><span>{fmtTime(n.created_at)}</span>
+                    <span>{KIND[kindOf(n)] ?? n.kind}</span><span aria-hidden="true">·</span><span>{fmtTime(n.created_at)}</span>
                     {!n.read_at && <span className="sr-only">chưa đọc</span>}
                   </div>
                   {n.link ? (

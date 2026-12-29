@@ -6,7 +6,7 @@ import Flash from '@/components/Flash'
 import { ShopOrderActions } from '@/components/orders/ShopOrderCard'
 import ShopKitItems from '@/components/ShopKitItems'
 import { fmtTime } from '@/lib/forum'
-import { KIT_ORDER_SELECT, PAY_LABEL, fmtG, orderSize, orderStatus, orderSteps, type KitOrder } from '@/lib/kit-orders'
+import { KIT_ORDER_SELECT, PAY_LABEL, fmtG, orderSize, orderStatus, orderSteps, orderTitle, type KitOrder } from '@/lib/kit-orders'
 import { formatVnd } from '@/lib/labels'
 import { shopGroup } from '@/lib/my-orders'
 import { showCode } from '@/lib/payment'
@@ -36,7 +36,7 @@ export default async function KitOrderPage({ params }: { params: Promise<{ id: s
       <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/cua-toi/don-hang">Đơn hàng</Link><span aria-hidden="true">/</span><span>{showCode(o.payment_code)}</span></nav>
       <header className="page-head">
         <h1>Đơn {showCode(o.payment_code)}</h1>
-        <p className="lead">{o.recipe ? <Link href={`/recipes/${o.recipe.slug}`}>{o.recipe_title}</Link> : o.recipe_title}, {orderSize(o).toLowerCase()}, {formatVnd(o.total_vnd)}. <span className={`chip${group === 'xong' ? ' mint' : group === 'huy' ? ' danger' : ''}`}>{orderStatus(o)}</span></p>
+        <p className="lead">{o.recipe ? <Link href={`/recipes/${o.recipe.slug}`}>{o.recipe_title}</Link> : orderTitle(o)}, {orderSize(o).toLowerCase()}, {formatVnd(o.total_vnd)}. <span className={`chip${group === 'xong' ? ' mint' : group === 'huy' ? ' danger' : ''}`}>{orderStatus(o)}</span></p>
       </header>
       <Flash />
       {at >= 0 && <ol className="order-steps" aria-label="Tiến trình đơn">{steps.map((s, i) => <li key={s} className={i <= at ? 'done' : ''}>{orderStatus({ status: s, payment_method: o.payment_method, kind: o.kind })}</li>)}</ol>}
