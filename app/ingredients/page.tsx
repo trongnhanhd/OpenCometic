@@ -16,7 +16,11 @@ import PantryButton from '@/components/ingredients/PantryButton'
 import { TrayButton, TrayDock, TrayLink, TrayProvider } from '@/components/ingredients/Tray'
 import { cheapestByIngredient, per100g } from '@/lib/suppliers'
 import { DEFAULT_SORT, GROUPS, SORTS, countRows, groupOf, groupOfFn, parseSort, sortRows, viewRows } from '@/lib/ingredient-library'
-import { ING_FUNCTION, ING_PHASE, avg, doseRange, fnLabel, isBanned, type LibraryIngredient } from '@/lib/ingredients'
+import { withExtraFns } from '@/lib/catalog-functions'
+import { fnOfQuery, mergeByFn } from '@/lib/function-search'
+import { EXTRA_FUNCTION, ING_FUNCTION, ING_PHASE, avg, doseRange, fnLabel, isBanned, type LibraryIngredient } from '@/lib/ingredients'
+import { FN_CONCERN, HIGH_SCORE, SKIN_FNS, pinTop } from '@/lib/top-picks'
+import { loadTopPicks } from '@/lib/top-picks-load'
 import Flash from '@/components/Flash'
 import { TRAY_MAX, parseTray, type TrayIngredient } from '@/lib/tray'
 import { functionIcon } from '@/lib/tile-icons'
@@ -59,7 +63,7 @@ const trayItem = (i: TrayIngredient): TrayIngredient => ({ id: i.id, name_vi: i.
 
 export default async function IngredientsPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
-  const [{ supabase, user }, market] = await Promise.all([getViewer(), loadMarketOpen()])
+  const [{ supabase, user, isPremium }, market] = await Promise.all([getViewer(), loadMarketOpen()])
   const q = (sp.q ?? '').trim().slice(0, 100)
   const ban = sp.ban === '1'
   const fn = !ban && sp.fn && Object.hasOwn(ING_FUNCTION, sp.fn) ? sp.fn : null
@@ -82,7 +86,14 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
       ? supabase.from('ingredients').select('id, name_vi, functions, phase_hint, typical_use_min, typical_use_max').eq('status', 'approved').in('id', trayIds)
       : Promise.resolve({ data: [] }),
   ])
-  const error = main.error ?? bannedList.error
+  // Cùng một ô tìm cả tên lẫn chức năng: "Dưỡng ẩm" ra các chất giữ ẩm (đọc từ bản đệm chung của thư viện)
+  const meant = q ? fnOfQuery(q, !main.error && !main.data.length) : null
+  const library = meant ? await readLibrary({ q: '', ban: false }) : null
+  const error = main.error ?? bannedList.error ?? library?.error
+  // Chức năng thêm sau chưa ghi trong thư viện nên dựa vào danh mục CosIng
+  const extra = [fn, meant?.fn].filter((f) => f != null && Object.hasOwn(EXTRA_FUNCTION, f)) as string[]
+  const [named, byFn] = await Promise.all([withExtraFns(main.data, extra), withExtraFns(library?.data ?? [], extra)])
+  const found = meant ? mergeByFn(named, byFn, meant.fn) : { rows: named, hits: 0 }
   const pantry = new Set(((pantryData ?? []) as { ingredient_id: string }[]).map((r) => r.ingredient_id))
   const sourced = new Set(((srcData ?? []) as { ingredient_id: string | null; stage: string }[]).filter((r) => r.ingredient_id && r.stage !== 'dropped').map((r) => r.ingredient_id!))
   const trayById = new Map(((trayData ?? []) as TrayIngredient[]).map((i) => [i.id, i]))
@@ -92,14 +103,23 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
   const sellers = new Map<string, number>()
   for (const r of sellerData) sellers.set(r.ingredient_id, (sellers.get(r.ingredient_id) ?? 0) + 1)
 
-  const rows = [...main.data, ...bannedList.data].filter((i) => (!sold || (sellers.get(i.id) ?? 0) > 0) && (!mine || pantry.has(i.id) || sourced.has(i.id)))
+  const rows = [...found.rows, ...bannedList.data].filter((i) => (!sold || (sellers.get(i.id) ?? 0) > 0) && (!mine || pantry.has(i.id) || sourced.has(i.id)))
   const count = countRows(rows, !!q)
-  const items = sortRows(viewRows(rows, { group, fn, ban }, !!q), sort, {
+  const sorted = sortRows(viewRows(rows, { group, fn, ban }, !!q), sort, {
     used: new Map(used.map((u) => [u.ingredient_id, u.recipe_count])),
     price: new Map([...cheapest].map(([id, c]) => [id, c.vndPerG])),
     stars: new Map(statData.map((s) => [s.ingredient_id, Number(s.avg_stars ?? 0)])),
     sellers,
   })
+  // Đang tìm theo chức năng: đưa 5 chất điểm cao lên đầu. Người xem tự chọn cách sắp xếp khác thì theo ý họ
+  const wanted = meant?.fn ?? (q ? null : fn)
+  const topFn = wanted && !ban && sort === DEFAULT_SORT && SKIN_FNS.has(wanted) ? wanted : null
+  const picks = topFn ? await loadTopPicks(supabase, {
+    fn: topFn, concern: meant?.concern ?? FN_CONCERN[topFn] ?? null, signedIn: !!user, isPremium,
+    ids: sorted.filter((i) => i.functions.includes(topFn) && !isBanned(i)).map((i) => i.id),
+  }) : null
+  const items = picks ? pinTop(sorted, picks.top) : sorted
+  const topScore = new Map(picks?.top.map((t) => [t.id, t.score]))
   const pages = Math.max(1, Math.ceil(items.length / PER_PAGE))
   const page = Math.min(pageNo, pages)
   const shown = items.slice((page - 1) * PER_PAGE, page * PER_PAGE)
@@ -140,7 +160,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
             {mine && <input type="hidden" name="mine" value="1" />}
             <label className="search-pill">
               <Icon name="search" />
-              <AutoSubmitSearch name="q" value={q} maxLength={100} placeholder="Tìm theo tên tiếng Việt, tiếng Anh hoặc INCI" aria-label="Tìm nguyên liệu" />
+              <AutoSubmitSearch name="q" value={q} maxLength={100} placeholder="Tên, INCI hoặc chức năng" aria-label="Tìm nguyên liệu theo tên, INCI hoặc chức năng" />
               <NavPending />
             </label>
             <div className="lib-toggles">
@@ -185,9 +205,15 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
             </TabStrip>
           )}
           {ban && <p className="small muted lib-note">Chất bị cấm hoặc có độc, ghi lại để cảnh báo khi gặp trên nhãn.</p>}
+          {meant?.loose && <p className="small muted lib-note">Thư viện chưa có nhóm riêng cho “{q}”. Đang hiện cả nhóm {fnLabel(meant.fn)}, nên đọc công dụng từng chất trước khi chọn.</p>}
+          {picks && picks.top.length > 0 && page === 1 && (
+            <p className="small muted lib-note">
+              {picks.pool ? `${picks.top.length} chất đầu lấy ngẫu nhiên trong ${nf(picks.pool)} chất trên ${HIGH_SCORE} điểm` : `${picks.top.length} chất đầu có điểm hợp da cao nhất`}, chấm cho {picks.who}. Cách chấm giống trang <Link href="/skin-match">Hợp với làn da</Link>.
+            </p>
+          )}
           {(q || sold || mine) && (
             <p className="small muted lib-note">
-              {[q ? `khớp “${q}”` : '', sold ? 'có nơi bán' : '', mine ? 'trong tủ hoặc sổ nguồn của tôi' : ''].filter(Boolean).join(' · ')} · <Link href="/ingredients" scroll={false}>Bỏ lọc<NavPending /></Link>
+              {[q ? (meant ? `“${q}”: chức năng ${fnLabel(meant.fn)}${named.length ? ' hoặc khớp tên' : ''}` : `khớp “${q}”`) : '', sold ? 'có nơi bán' : '', mine ? 'trong tủ hoặc sổ nguồn của tôi' : ''].filter(Boolean).join(' · ')} · <Link href="/ingredients" scroll={false}>Bỏ lọc<NavPending /></Link>
             </p>
           )}
         </div>
@@ -196,12 +222,12 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
         {!error && items.length === 0 && (
           <div className="empty-state">
             <Icon name="biotech" />
-            <p>{sold && !sellerData.length ? 'Chưa có nguyên liệu nào được ghi nơi bán.' : 'Không có nguyên liệu nào khớp.'}</p>
+            <p>{sold && !sellerData.length ? 'Chưa có nguyên liệu nào được ghi nơi bán.' : meant && !found.hits ? `Chưa có nguyên liệu nào được ghi chức năng ${fnLabel(meant.fn)}.` : 'Không có nguyên liệu nào khớp.'}</p>
             {/* Cả thư viện không có tên này (không phải do bộ lọc): cho ghi luôn vào tủ */}
-            {user && q.length >= 2 && !rows.length && !sold && !mine && <AddThisToPantry key={q} name={q} />}
+            {user && !meant && q.length >= 2 && !rows.length && !sold && !mine && <AddThisToPantry key={q} name={q} />}
             <p className="small">
               {!isAll && count.all > 0 && <><Link href={tab({})} scroll={false}>Xem {nf(count.all)} kết quả ở mọi nhóm</Link> · </>}
-              {sold ? <Link href="/suppliers#gui">Đề xuất nơi bán</Link> : <Link href="/ingredients/propose">Đề xuất thêm nguyên liệu này</Link>}
+              {sold ? <Link href="/suppliers#gui">Đề xuất nơi bán</Link> : <Link href="/ingredients/propose">{meant ? 'Đề xuất nguyên liệu' : 'Đề xuất thêm nguyên liệu này'}</Link>}
             </p>
           </div>
         )}
@@ -220,10 +246,13 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
                   const c = cheapest.get(i.id)
                   const n = sellers.get(i.id) ?? 0
                   const banned = isBanned(i)
+                  // Chức năng đang tìm đứng đầu, để thấy ngay vì sao chất này có mặt
+                  const fns = meant && i.functions.includes(meant.fn) ? [meant.fn, ...i.functions.filter((f) => f !== meant.fn)] : i.functions
                   return (
                     <tr key={i.id} id={`r-${i.id}`}>
                       <td className="name-cell">
                         <Icon name={functionIcon(i.functions[0])} className="row-icon" /><TrayLink className="row-title" href={`/ingredients/${i.id}`}>{i.name_vi}</TrayLink>
+                        {topScore.has(i.id) && <span className="chip fit-high ml-xs" title="Điểm hợp da, thang 100">{topScore.get(i.id)} điểm</span>}
                         {banned && <span className="chip danger ml-xs">Không dùng</span>}
                         {sourced.has(i.id) && <span className="chip ml-xs">Nguồn riêng</span>}
                         {s?.review_count ? <span className="row-rating mono">★ {avg(s.avg_stars)}</span> : null}
@@ -231,7 +260,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
                           {i.inci_name}{!showPrice && c && <> · từ {per100g(c.vndPerG)}/100 g</>}
                         </div>
                       </td>
-                      <td className="fn-cell">{i.functions.slice(0, 2).map(fnLabel).join(', ')}{i.functions.length > 2 && <span className="muted" title={i.functions.slice(2).map(fnLabel).join(', ')}> +{i.functions.length - 2}</span>}</td>
+                      <td className="fn-cell">{fns.slice(0, 2).map(fnLabel).join(', ')}{fns.length > 2 && <span className="muted" title={fns.slice(2).map(fnLabel).join(', ')}> +{fns.length - 2}</span>}</td>
                       <td className="num dose-cell">{banned ? <span className="muted">0%</span> : doseRange(i.typical_use_min, i.typical_use_max) || <span className="muted">—</span>}</td>
                       <td className="phase-cell" title={i.phase_hint ? ING_PHASE[i.phase_hint] : undefined}>{i.phase_hint ? PHASE_SHORT[i.phase_hint] ?? i.phase_hint : <span className="muted">—</span>}</td>
                       {showPrice && (

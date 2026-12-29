@@ -1,5 +1,6 @@
 /** Nhãn tiếng Việt cho thư viện nguyên liệu (bảng ingredients). */
-export const ING_FUNCTION: Record<string, string> = {
+/** Chức năng đã gắn cho nguyên liệu trong thư viện */
+export const CORE_FUNCTION: Record<string, string> = {
   emollient: 'Làm mềm',
   active: 'Hoạt chất',
   humectant: 'Giữ ẩm',
@@ -20,6 +21,33 @@ export const ING_FUNCTION: Record<string, string> = {
   butter: 'Bơ thực vật',
   colorant: 'Tạo màu',
 }
+/**
+ * Chức năng thêm sau theo CosIng, chọn được khi đề xuất nguyên liệu. Nguyên liệu cũ chưa gắn các mã này,
+ * nên nơi nào liệt kê nguyên liệu theo chức năng (sitemap, bảng so sánh) chỉ dùng CORE_FUNCTION để khỏi ra trang trống.
+ */
+export const EXTRA_FUNCTION: Record<string, string> = {
+  film_former: 'Tạo màng',
+  absorbent: 'Hút dầu, hút ẩm',
+  opacifier: 'Làm đục, tạo ánh nhũ',
+  bulking: 'Chất độn',
+  plasticiser: 'Hoá dẻo',
+  emulsion_stabiliser: 'Ổn định nhũ tương',
+  solubiliser: 'Tăng độ tan',
+  foam_booster: 'Tạo bọt, tăng bọt',
+  antifoam: 'Chống tạo bọt',
+  uv_filter: 'Lọc tia UV',
+  skin_protecting: 'Bảo vệ da',
+  soothing: 'Làm dịu',
+  brightening: 'Làm sáng da',
+  astringent: 'Se khít',
+  cooling: 'Làm mát',
+  antidandruff: 'Giảm gàu',
+  deodorant: 'Khử mùi, giảm mồ hôi',
+  hair_fixing: 'Giữ nếp tóc',
+  antimicrobial: 'Kháng khuẩn',
+  chelator: 'Tạo phức (chelat)',
+}
+export const ING_FUNCTION: Record<string, string> = { ...CORE_FUNCTION, ...EXTRA_FUNCTION }
 export const ING_PHASE: Record<string, string> = {
   water: 'Pha nước',
   oil: 'Pha dầu',

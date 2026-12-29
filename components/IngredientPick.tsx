@@ -20,10 +20,10 @@ const loadFullOptions = () =>
     throw e
   }))
 
-type ListProps = { id: string; box: RefObject<HTMLInputElement | null>; found: PickOption[]; active: number; onActive: (i: number) => void; onPick: (o: PickOption) => void; popular: boolean; status?: string }
+type ListProps = { id: string; box: RefObject<HTMLInputElement | null>; found: PickOption[]; active: number; onActive: (i: number) => void; onPick: (o: PickOption) => void; popular: boolean; status?: string; head?: string; tag?: (o: PickOption) => string | undefined }
 
 /** Danh sách gợi ý nổi trên cùng của trang, để bảng cuộn ngang và thanh dưới không che mất; mở lên trên khi bên dưới hết chỗ */
-function PickList({ id, box, found, active, onActive, onPick, popular, status }: ListProps) {
+export function PickList({ id, box, found, active, onActive, onPick, popular, status, head = 'Hay dùng trong công thức', tag }: ListProps) {
   const list = useRef<HTMLUListElement>(null)
   useLayoutEffect(() => {
     const el = list.current
@@ -60,12 +60,13 @@ function PickList({ id, box, found, active, onActive, onPick, popular, status }:
   useLayoutEffect(() => { list.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' }) }, [active])
   return (
     <ul ref={list} id={id} popover="manual" className="ing-list" role="listbox" aria-label="Kết quả tìm nguyên liệu" onMouseDown={(e) => e.preventDefault()}>
-      {popular && found.length > 0 && <li role="presentation" className="ing-list-head">Hay dùng trong công thức</li>}
+      {popular && found.length > 0 && <li role="presentation" className="ing-list-head">{head}</li>}
       {found.map((o, i) => (
         // onMouseDown chạy trước onBlur của ô nhập nên không mất lượt bấm
         <li key={o.ing.id} id={`${id}-${i}`} role="option" aria-selected={i === active} onMouseDown={(e) => { e.preventDefault(); onPick(o) }} onMouseMove={() => { if (i !== active) onActive(i) }}>
           {o.ing.name_vi} {o.ing.inci !== o.ing.name_vi && <span className="muted tiny">{o.ing.inci}</span>}
           {o.banned && <span className="ing-ban">Chất cấm</span>}
+          {tag?.(o) && <span className="ing-tag">{tag(o)}</span>}
         </li>
       ))}
       {!found.length && <li role="presentation" className="muted small">{status ?? 'Không tìm thấy nguyên liệu này'}</li>}
@@ -74,7 +75,7 @@ function PickList({ id, box, found, active, onActive, onPick, popular, status }:
 }
 
 /** Trạng thái chung của ô gõ tên có danh sách gợi ý. `text` null: chưa gõ gì từ lúc mở */
-function usePick(options: PickOption[], limits: { exclude?: string[]; skip?: Set<string> }, start = false) {
+export function usePick(options: PickOption[], limits: { exclude?: string[]; skip?: Set<string> }, start = false) {
   const listId = useId()
   const box = useRef<HTMLInputElement>(null)
   const [open, setOpen] = useState(start)
