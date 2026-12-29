@@ -44,12 +44,14 @@ export async function loadDesignData(): Promise<DesignData | null> {
       if (t.notRecommended) continue
       for (const id of new Set(starterRows(t).map((r) => r.id))) uses.set(id, (uses.get(id) ?? 0) + 1)
     }
+    const samples: DesignData['samples'] = FORMULA_TEMPLATES.filter((t) => !t.notRecommended && t.starter.length)
+      .map((t) => [t.name, t.category, t.productType === 'leave_on' ? 1 : 0, t.water ? 1 : 0, t.starter.filter((r) => r.id !== 'ing_aqua').map((r) => [r.id, r.pct])])
     const extra: DesignData['extra'] = {}
     for (const i of lab.ingredients) {
       const scores = skinScores([{ ing: i, pct: scorePct(i) }], lab, 'leave_on', null)
       extra[i.id] = [scores.map((s) => s.score), i.is_vegan ? 1 : 0, uses.get(i.id) ?? 0, i.allergens]
     }
-    return { extra, limits: rules.limits, areas: rules.areas, covers: rules.covers }
+    return { extra, limits: rules.limits, areas: rules.areas, covers: rules.covers, samples }
   } catch (e) {
     console.error(e)
     return null

@@ -3620,6 +3620,15 @@ form.editor button.chip.active { background: var(--accent); border-color: var(--
 .quick-add { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .quick-pick { display: flex; flex-wrap: wrap; gap: 0.5rem; flex: 1 0 100%; }
 .quick-pick .ing-pick { flex: 1 1 16rem; }
+/* Nguyên liệu trang gợi ý theo mẫu gần giống */
+.page-suggest { display: grid; gap: 0.5rem; justify-items: start; padding: 0.8rem 0.9rem; border-radius: var(--radius); background: var(--surface-low); }
+.page-suggest > strong { display: inline-flex; align-items: center; gap: 0.35rem; }
+.page-suggest > strong .icon { color: var(--accent); }
+.page-suggest ul { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); column-gap: 1.5rem; }
+.page-suggest li { display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0; border-top: 1px solid var(--line); }
+.page-suggest-name { flex: 1; min-width: 0; display: grid; line-height: 1.3; overflow-wrap: break-word; }
+.page-suggest-name strong { font-size: var(--t-sm); }
+.page-suggest .cand-add { width: 36px; height: 36px; }
 .row-tools { display: flex; flex-wrap: wrap; gap: 0.2rem 0.5rem; align-items: center; margin-top: 0.2rem; }
 /* Biểu tượng nhỏ dưới tên nguyên liệu: số liệu và thao tác */
 .mini-fact { display: inline-flex; align-items: center; gap: 0.2rem; color: var(--muted); font-size: var(--t-xs); white-space: nowrap; }
