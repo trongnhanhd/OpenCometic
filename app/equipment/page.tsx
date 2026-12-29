@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { getViewer } from '@/lib/supabase/server'
 import { EQUIP_CATEGORY, EQUIP_CATEGORY_ORDER, EQUIP_GUIDE, TECHNIQUES } from '@/lib/equipment-guide'
 import EquipIcon from '@/components/make/EquipIcon'

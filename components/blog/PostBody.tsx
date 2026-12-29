@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import Vial from '@/components/recipes/Vial'
 import { parse, type Block } from '@/lib/blog/markup'

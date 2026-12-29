@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import { fmtG, orderSize, type KitOrder } from '@/lib/kit-orders'
 import { formatVnd } from '@/lib/labels'

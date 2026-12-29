@@ -1,6 +1,6 @@
 import { stopIndex, STOPS, type Journey, type Task } from '@/lib/journey'
 import { loadRecipeJourney } from '@/lib/journey-load'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import FinishForm from './FinishForm'
 import JourneyBar from './JourneyBar'

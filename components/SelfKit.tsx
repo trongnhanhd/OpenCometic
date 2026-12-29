@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { formatVnd } from '@/lib/labels'
 import { per100g, webSearch } from '@/lib/suppliers'
 

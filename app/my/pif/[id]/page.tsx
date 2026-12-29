@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import ReminderForm from '@/components/pif/ReminderForm'
 import { shortDay, vnToday } from '@/lib/reminders'
 import RecipeJourney from '@/components/journey/RecipeJourney'

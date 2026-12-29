@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import LabelPaste from '@/components/analyze/LabelPaste'
 import Icon from '@/components/Icon'
 import MotionToggle from '@/components/MotionToggle'

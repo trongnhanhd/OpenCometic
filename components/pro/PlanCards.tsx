@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { useState, type ReactNode } from 'react'
 import { subscribePremium } from '@/app/nang-cap/actions'
 import Icon from '@/components/Icon'

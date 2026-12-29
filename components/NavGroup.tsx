@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { usePathname } from 'next/navigation'
 import { useRef, type MouseEvent, type KeyboardEvent } from 'react'
 import Icon from '@/components/Icon'

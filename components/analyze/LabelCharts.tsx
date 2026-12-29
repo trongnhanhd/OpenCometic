@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon, { type IconName } from '@/components/Icon'
 import { SENSORY, absorption, fmt, sensory, structure, type OptInput } from '@/lib/optimize'
 import { DEFAULT_CTX, bandsFor, ctxText } from '@/lib/optimize-ctx'

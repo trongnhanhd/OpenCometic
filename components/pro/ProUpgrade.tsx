@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useState } from 'react'
 import { loadProPlans, startProOrder, type ProOrder, type ProPlan, type Result } from '@/app/nang-cap/pro-actions'

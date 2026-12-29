@@ -31,7 +31,7 @@ async function readChunk(from: number, to: number): Promise<ApprovedIngredient[]
 }
 
 // Lưu đệm theo từng khúc vì mỗi mục đệm tối đa 2 MB
-const cachedChunk = sharedCache(readChunk, ['approved-ingredients-2'], { revalidate: 300, tags: ['ingredients'] })
+const cachedChunk = sharedCache(readChunk, ['approved-ingredients-2'], { revalidate: 3600, tags: ['ingredients'] })
 
 /**
  * Toàn bộ nguyên liệu đã duyệt, xếp theo tên (gồm cả chất bị cấm, typical_use_max = 0).

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { IngredientField } from '@/components/IngredientPick'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'

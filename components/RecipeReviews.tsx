@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import UserLink from '@/components/UserLink'
 import { SKIN_TYPE } from '@/lib/labels'
 import { deleteRating, moderateRating, rate } from '@/app/recipes/[slug]/actions'

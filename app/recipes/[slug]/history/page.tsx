@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { notFound } from 'next/navigation'
 import { loadRecipePage, recipeForMeta } from '@/lib/recipe-page'
 import { RECIPE_STATUS, label } from '@/lib/labels'

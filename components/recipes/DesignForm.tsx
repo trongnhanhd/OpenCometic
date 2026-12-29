@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon, { type IconName } from '@/components/Icon'
 import type { SkinProfile } from '@/components/SkinProfileFields'
 import { CATEGORY, CONCERN, CONCERN_SHORT, PREFERENCE, PREFERENCE_SHORT, SENSITIVITY, SKIN_TYPE } from '@/lib/labels'

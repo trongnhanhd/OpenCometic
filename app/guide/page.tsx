@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import DocLayout from '@/components/DocLayout'
 import ReadMore from '@/components/blog/ReadMore'
 import CourseCard from '@/components/course/CourseCard'

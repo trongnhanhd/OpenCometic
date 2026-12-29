@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Term from '@/components/Term'
 import { redirect } from 'next/navigation'
 import Icon from '@/components/Icon'

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import { TRAY_MAX, trayString } from '@/lib/tray'
 import { redirect } from 'next/navigation'

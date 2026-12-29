@@ -1,6 +1,6 @@
 'use client' // Error boundary phải là Client Component
 
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { useEffect } from 'react'
 import { errorText, reportClientError } from '@/lib/report-error'
 

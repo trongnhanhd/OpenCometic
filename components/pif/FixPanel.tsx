@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { missingLabel, type LabelKey, type Material, type Rule, type Snapshot } from '@/lib/pif'
 import type { DossierRow } from '@/lib/pif-load'
 import type { ClaimHit } from '@/lib/claims'

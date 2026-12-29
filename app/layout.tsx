@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import Plant from '@/components/Plant'
 import type { Metadata, Viewport } from 'next'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { Be_Vietnam_Pro, Playfair_Display, Red_Hat_Mono } from 'next/font/google'
 import './globals.css'
 import { getViewer, loadUnread } from '@/lib/supabase/server'
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
 // Playfair Display chỉ cho tên: tên trang, tên công thức, tên nguyên liệu, như chữ in trên nhãn. Be Vietnam Pro cho mọi chữ còn lại, Red Hat Mono cho mã và ô dán INCI
 const playfair = Playfair_Display({ subsets: ['latin', 'vietnamese'], weight: ['600'], variable: '--font-playfair', display: 'swap' })
 const vietnam = Be_Vietnam_Pro({ subsets: ['latin', 'vietnamese'], weight: ['400', '500', '600', '700'], variable: '--font-vietnam', display: 'swap' })
-const redHatMono = Red_Hat_Mono({ subsets: ['latin'], weight: ['500'], variable: '--font-redhat-mono', display: 'swap' })
+const redHatMono = Red_Hat_Mono({ subsets: ['latin'], weight: ['500'], variable: '--font-redhat-mono', display: 'swap', preload: false })
 
 // Logo theo bộ nhận diện: ô vuông bo góc chứa biểu tượng, tên Playfair và dòng phụ nhỏ
 function Logo() {

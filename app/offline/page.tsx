@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 
 export const metadata = { title: 'Đang ngoại tuyến', robots: { index: false } }

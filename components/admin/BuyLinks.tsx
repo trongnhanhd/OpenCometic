@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { ConfirmForm } from '@/components/admin/ConfirmDialog'
 import Icon from '@/components/Icon'
 import { IngredientField } from '@/components/IngredientPick'

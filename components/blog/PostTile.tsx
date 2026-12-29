@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Plant from '@/components/Plant'
 import Vial from '@/components/recipes/Vial'
 import { GROUPS, postHref, type Post } from '@/lib/blog'

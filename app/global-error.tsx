@@ -1,6 +1,6 @@
 'use client' // Bắt lỗi ở chính layout gốc; phải tự có <html> và <body>
 
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { useEffect } from 'react'
 import { errorText, reportClientError } from '@/lib/report-error'
 

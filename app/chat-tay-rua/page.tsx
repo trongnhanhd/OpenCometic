@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import DocLayout from '@/components/DocLayout'
 import {
   CATION_NAME, CATION_POLYMERS, CATION_SURFACTANTS, CHARGE_NOTE, LEVEL_VI, SURFACTANTS, WASH_TYPES,

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { inline } from '@/lib/blog/markup'
 
 /** Chữ có đậm và liên kết. Trang khác mở ở thẻ mới, trang trong web thì mở tại chỗ. */

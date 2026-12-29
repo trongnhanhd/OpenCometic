@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { addDays, shortDay } from '@/lib/reminders'
 import { duration, MIN_VIEWS, pct, type GoalStat, type Item, type PageStat, type Source, type UxDay } from '@/lib/ux-insight'
 import type { Device } from '@/lib/ux-events'

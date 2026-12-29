@@ -1,5 +1,5 @@
 import Form from 'next/form'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import AutoSubmitSearch from '@/components/AutoSubmitSearch'
 import Icon from '@/components/Icon'
 import KitOrderCard, { type AdminKitOrder, type MakerName } from './KitOrderCard'

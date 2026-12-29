@@ -28,7 +28,7 @@ function rowsOf<T>({ data, error }: Reply): T[] {
   return (data ?? []) as T[]
 }
 
-// Phần chung cho mọi nhãn và mọi người xem (ai cũng đọc được theo RLS) thì lưu đệm 5 phút, để mỗi lần phân tích không đọc lại cả thư viện.
+// Phần chung cho mọi nhãn và mọi người xem (ai cũng đọc được theo RLS) thì lưu đệm 1 giờ (sửa nguyên liệu thì đọc lại ngay), để mỗi lần phân tích không đọc lại cả thư viện.
 // ingredient_guides, ingredient_effect_ranges và inci_catalog_guides chỉ dành cho gói Pro: không bao giờ được lưu đệm chung.
 const SHARED = {
   ingredients: ['id, name_vi, name_en, inci_name, is_blend, functions, phase_hint, typical_use_min, typical_use_max, allergens, synonyms, is_one_percent_marker', 'id'],
@@ -40,7 +40,7 @@ const cachedPage = sharedCache(async (table: keyof typeof SHARED, from: number, 
   const [columns, order] = SHARED[table]
   const rows = createPublicClient().from(table).select(columns)
   return rowsOf(await (table === 'ingredients' ? rows.eq('status', 'approved') : rows).order(order).range(from, to))
-}, ['analysis-shared'], { revalidate: 300, tags: ['ingredients'] })
+}, ['analysis-shared'], { revalidate: 3600, tags: ['ingredients'] })
 
 /** Thư viện có hơn 1000 dòng: phải đọc theo trang, nếu không chất ở cuối bảng bị bỏ sót. Mỗi trang là một mục đệm (tối đa 2 MB) */
 export const loadShared = async <T>(table: keyof typeof SHARED) => (await readAll<T>(async (a, b) => ({ data: await cachedPage(table, a, b), error: null }))).data

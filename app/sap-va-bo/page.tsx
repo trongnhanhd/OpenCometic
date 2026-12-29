@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import DocLayout from '@/components/DocLayout'
 import { BUTTERS, FORMS, GRAIN_VI, WAXES, pickWaxes, suggestWax, waxSwap } from '@/lib/waxes'
 

@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { useActionState, useState } from 'react'
 import { addMissingToPantry, type PantryNamesResult } from '@/app/my/pantry/actions'
 import Icon from '@/components/Icon'

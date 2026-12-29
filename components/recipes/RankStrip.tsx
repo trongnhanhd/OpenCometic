@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import { getTopIngredients } from '@/lib/api/ingredients.service'
 import { loadTopRated } from '@/lib/home-load'

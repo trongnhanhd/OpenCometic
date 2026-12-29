@@ -18,7 +18,7 @@ const read = sharedCache(async (kind: ItemKind): Promise<BuyMap> => {
   // Không mời mua chất bị cấm hoặc không được tự pha
   const rows = data.filter((r) => !isBanned({ typical_use_max: r.typical_use_max ?? null }))
   return Object.fromEntries(rows.map((r) => [r.id, shownLinks(r.affiliate_links)] as const).filter(([, links]) => links.length))
-}, ['buy-links'], { revalidate: 300, tags: [BUY_LINKS_TAG, 'ingredients'] })
+}, ['buy-links'], { revalidate: 3600, tags: [BUY_LINKS_TAG, 'ingredients'] })
 
 /** Link mua đang bật theo mã nguyên liệu hoặc dụng cụ. Đọc lỗi thì trang chỉ thiếu nút mua. */
 export const loadBuyLinks = (kind: ItemKind): Promise<BuyMap> =>
