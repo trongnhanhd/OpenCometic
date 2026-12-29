@@ -1,6 +1,7 @@
 import Icon from '@/components/Icon'
 import Link from '@/components/Link'
 import { BENEFITS, KIND, claimsOf, levelOf, pubmedSearch, studyUrl } from '@/lib/evidence'
+import { CHECKED_AT, isChecked } from '@/lib/evidence-checked'
 import { STUDIES } from '@/lib/evidence-data'
 import { fnSources } from '@/lib/fn-sources'
 
@@ -16,7 +17,9 @@ export default function Evidence({ id, name, inci, functions }: { id: string; na
       <h2 id="nghien-cuu">Nghiên cứu theo công dụng</h2>
       {claims.length ? (
         <p className="small muted mt-0">Điểm do OpenCosmetic chấm theo loại nghiên cứu, số người tham gia và kết quả. Điểm nói bằng chứng chắc đến đâu, không phải tác dụng mạnh đến đâu, và không phải lời khuyên điều trị.</p>
-      ) : <p className="small muted mt-0">Chưa đối chiếu nghiên cứu riêng cho {name}, nên chất này chưa có điểm. Dưới đây là tài liệu gợi ý theo chức năng.</p>}
+      ) : isChecked(id) ? (
+        <p className="small muted mt-0">Đã tra PubMed ngày {CHECKED_AT} nhưng chưa tìm thấy nghiên cứu phù hợp trên da hoặc tóc người cho {Object.keys(BENEFITS).length} công dụng mà trang này chấm, nên {name} không có điểm. Điều đó không có nghĩa là chất này vô ích hay không an toàn.</p>
+      ) : <p className="small muted mt-0">Chưa đối chiếu nghiên cứu riêng cho {name}, nên chất này chưa có điểm.</p>}
       {claims.map((c) => {
         const l = levelOf(c.score)
         return (
