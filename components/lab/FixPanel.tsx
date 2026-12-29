@@ -6,7 +6,7 @@ const vn = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 3 }
 type Fixer = typeof import('@/lib/lab-fix')
 
 /**
- * Cách sửa tính từ bảng thành phần đang có, theo ba mức. `only`: sửa riêng một cảnh báo.
+ * Cách sửa tính từ bảng thành phần đang có, theo ba mức. `only`: sửa riêng một cảnh báo, hoặc cả nhóm lỗi kỹ thuật (TECH_FIX).
  * Phần tính chỉ tải khi mở, chạy ngay trong trình duyệt; bảng đổi trong lúc đang mở thì tính lại.
  */
 export default function FixPanel({ problem, ready, only, onApply, onClose }: {
@@ -33,10 +33,11 @@ export default function FixPanel({ problem, ready, only, onApply, onClose }: {
   if (failed) return <div className="fix-panel"><p className="small m-0" role="alert">Chưa tính được cách sửa. Tải lại trang rồi thử lại.</p></div>
   if (!done || done.problem !== problem) return <div className="fix-panel"><p className="small m-0" role="status">Đang tính trên bảng thành phần…</p></div>
   const { plans, lib } = done
+  const single = !!only && only !== lib.TECH_FIX
   if (!plans.length) {
     return (
       <div className="fix-panel">
-        <p className="small m-0" role="status">{only ? 'Lỗi này chưa sửa được chỉ bằng cách đổi bảng thành phần mà không sinh lỗi khác.' : 'Chưa có cách đổi bảng thành phần nào tốt hơn bảng đang có.'} Hãy làm theo phần “Cách sửa” ghi ở cảnh báo.</p>
+        <p className="small m-0" role="status">{single ? 'Lỗi này chưa sửa được chỉ bằng cách đổi bảng thành phần mà không sinh lỗi khác.' : 'Chưa có cách đổi bảng thành phần nào tốt hơn bảng đang có.'} Hãy làm theo phần “Cách sửa” ghi ở cảnh báo.</p>
         <button type="button" className="btn small secondary" onClick={onClose}>Đóng</button>
       </div>
     )
@@ -58,8 +59,8 @@ export default function FixPanel({ problem, ready, only, onApply, onClose }: {
         </div>
       )}
       <p className="small m-0">
-        {plans.length === 1 && 'Bảng này chỉ cần một mức sửa. '}{lib.FIX_HINT[only ? 'one' : 'all'][plan.level]}
-        {!only && <> Hết <strong>{plan.cleared.length}/{all}</strong> cảnh báo.</>}
+        {plans.length === 1 && 'Bảng này chỉ cần một mức sửa. '}{lib.fixHint(plan.level, only)}
+        {!single && <> Hết <strong>{plan.cleared.length}/{all}</strong> cảnh báo.</>}
         {plan.score && plan.score.from !== plan.score.to && <> Điểm hợp da {plan.score.from} → <strong>{plan.score.to}</strong>.</>}
       </p>
       <table className="fix-table">
@@ -79,11 +80,11 @@ export default function FixPanel({ problem, ready, only, onApply, onClose }: {
         </tbody>
       </table>
       {plan.fresh.length > 0 && <p className="small m-0">Phát sinh: {plan.fresh.map((w) => w.title).join('; ')}.</p>}
-      {!only && plan.left.length > 0 && (
+      {!single && plan.left.length > 0 && (
         <details className="small"><summary>Còn {plan.left.length} cảnh báo mức này chưa sửa</summary><ul className="fix-left">{plan.left.map((w) => <li key={w.key}>{w.title}</li>)}</ul></details>
       )}
       <div className="fix-acts">
-        <button type="button" className="btn small" onClick={() => onApply(plan, `Đã sửa theo mức ${name}: ${count} thay đổi, hết ${plan.cleared.length} cảnh báo.`)}>Áp dụng mức {name}</button>
+        <button type="button" className="btn small" onClick={() => onApply(plan, `Đã sửa theo mức ${name}: ${count} thay đổi.`)}>Áp dụng mức {name}</button>
         <button type="button" className="btn small secondary" onClick={onClose}>Đóng</button>
         <span className="small muted">Kết quả tính trên giấy, hãy pha mẻ nhỏ thử trước.</span>
       </div>

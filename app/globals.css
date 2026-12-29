@@ -2207,7 +2207,7 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .lab-steps { margin: 0.75rem 0 0; padding-left: 1.2rem; }
 
 /* Cảnh báo: màu trạng thái + biểu tượng + nhãn */
-.lab-warnings ul { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; gap: 0.6rem; }
+.lab-warnings > ul { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; gap: 0.6rem; }
 .sev { display: grid; grid-template-columns: 1.6rem 1fr; gap: 0.6rem; padding: 0.55rem 0.7rem; border-radius: var(--radius); background: color-mix(in srgb, var(--sev) 8%, var(--card)); }
 .sev-critical { --sev: var(--st-critical); } .sev-serious { --sev: var(--st-serious); } .sev-warning { --sev: var(--st-warning); } .sev-info { --sev: var(--viz-1); }
 .sev-icon { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--sev); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: var(--t-sm); }
@@ -2245,7 +2245,12 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .fix-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
 .fix-head h3 { margin: 0; }
 .fix-done { margin: 0.6rem 0; padding: 0.6rem 0.8rem; border-radius: var(--radius-sm); background: var(--la-nhat); color: var(--on-la); }
-.fix-panel { display: grid; gap: 0.7rem; margin-top: 0.6rem; padding: 0.75rem; border: 1px solid var(--vien); border-radius: var(--radius); background: var(--card); }
+/* Đánh giá lại ngay sau khi sửa */
+.fix-review { display: grid; gap: 0.6rem; margin: 0.6rem 0; padding: 0.75rem; border: 1px solid var(--vien); border-left: 3px solid var(--accent); border-radius: var(--radius); background: var(--card); scroll-margin: 130px 0 1rem; }
+.fix-review summary { cursor: pointer; }
+.lab-alerts, .lab-warnings { scroll-margin-top: 130px; }
+.opt-check-list li > .fix-panel { grid-column: 1 / -1; margin-top: 0; }
+.fix-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.7rem; margin-top: 0.6rem; padding: 0.75rem; border: 1px solid var(--vien); border-radius: var(--radius); background: var(--card); }
 .fix-table { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
 .fix-table th, .fix-table td { padding: 0.35rem 0.4rem; border-bottom: 1px solid var(--vien); text-align: left; vertical-align: top; }
 .fix-table thead th { color: var(--muted); font-size: var(--t-xs); font-weight: 500; }
@@ -3532,7 +3537,8 @@ section > .card-grid { margin-bottom: 1.5rem; }
 .lab-panel .lab-feel { margin-top: 0; }
 .tab-alert { min-width: 1.3rem; padding: 0 0.35rem; border-radius: 999px; background: var(--st-serious); color: #0b0b0b; font-size: var(--t-xs); line-height: 1.3rem; text-align: center; }
 .tab-alert.red { background: var(--st-critical); color: #fff; }
-.lab-alerts ul { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.lab-alerts > ul { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+@media (max-width: 640px) { .lab-alerts > ul > li { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; } }
 @media (max-width: 900px) { .lab-results .recipe-tabs { scroll-margin-top: 60px; } .lab-results .recipe-tabs .hub-tabs { top: 60px; } }
 
 /* Tạo công thức: yêu cầu, so sánh nguyên liệu, giá vốn */

@@ -1,5 +1,6 @@
 'use client'
 
+import type { ReactNode } from 'react'
 import Icon from '@/components/Icon'
 import { PermeationChart } from '@/components/optimize/OptimizeCharts'
 import type { LabData, Merged, phBands } from '@/lib/lab'
@@ -10,8 +11,11 @@ import EmulsionBlock from './EmulsionBlock'
 
 const vn = (x: number, d = 1) => x.toLocaleString('vi-VN', { maximumFractionDigits: d })
 
-/** Tab Kỹ thuật & Bảo quản: việc cần xem, pha dầu và nước, pH, khả năng thấm */
-export default function LabTech({ alerts, emulsion, items, data, ph, phInfo, absorbed, onApply }: {
+/** Tên lib/lab-fix.ts dùng cho cả nhóm lỗi kỹ thuật; ghi lại ở đây để không kéo theo phần tính khi mở trang */
+const ALL = 'kt'
+
+/** Tab Kỹ thuật & Bảo quản: việc cần xem kèm cách sửa, pha dầu và nước, pH, khả năng thấm */
+export default function LabTech({ alerts, emulsion, items, data, ph, phInfo, absorbed, fixing, onFix, fixPanel, review, onPair }: {
   alerts: TechAlert[]
   emulsion: EmulsionCheck | null
   items: Merged[]
@@ -19,26 +23,42 @@ export default function LabTech({ alerts, emulsion, items, data, ph, phInfo, abs
   ph: number | null
   phInfo: ReturnType<typeof phBands>
   absorbed: Absorption[]
-  onApply: (list: { id: string; pct: number }[]) => void
+  fixing: string | null
+  onFix: (key: string) => void
+  fixPanel: ReactNode
+  review: ReactNode
+  onPair: (list: { id: string; pct: number }[], note: string) => void
 }) {
   const tips = new Map(absorbed.flatMap((a) => a.tips.map((t) => [t.text, a.name] as const)))
   return (
     <div className="lab-panel">
-      {alerts.length > 0 && (
-        <section className="card lab-alerts">
-          <h3 className="m-0">Cần xem lại ({alerts.length})</h3>
+      {(alerts.length > 0 || review) && (
+        <section className="card lab-alerts" id="can-xem-lai">
+          <div className="fix-head">
+            <h3>{alerts.length ? `Cần xem lại (${alerts.length})` : 'Kỹ thuật và bảo quản đã đạt'}</h3>
+            {alerts.length > 0 && <button type="button" className="btn small" aria-expanded={fixing === ALL} onClick={() => onFix(ALL)}>Chỉnh sửa theo gợi ý</button>}
+          </div>
+          {review}
+          {fixing === ALL && fixPanel}
           <ul className="opt-check-list">
             {alerts.map((a) => (
-              <li key={a.text} className={`sev-${a.level}`}>
+              <li key={a.key + a.text} className={`sev-${a.level}`}>
                 <span className="opt-badge"><Icon name={a.level === 'serious' ? 'error' : 'warning'} /> {a.level === 'serious' ? 'Cần sửa' : 'Nên sửa'}</span>
-                <p className="small m-0">{a.text}{a.fix && <span className="muted"> {a.fix}</span>}</p>
+                <div>
+                  <p className="small m-0">{a.text}</p>
+                  <div className="small sev-fix">
+                    {a.fix && <span>Cách sửa: {a.fix}</span>}
+                    {alerts.length > 1 && <button type="button" className="btn small secondary" aria-expanded={fixing === a.key} onClick={() => onFix(a.key)}>Tính cách sửa</button>}
+                  </div>
+                </div>
+                {fixing === a.key && fixPanel}
               </li>
             ))}
           </ul>
         </section>
       )}
       {emulsion
-        ? <EmulsionBlock check={emulsion} items={items} data={data} onApply={onApply} />
+        ? <EmulsionBlock check={emulsion} items={items} data={data} onApply={onPair} />
         : <p className="card small muted">Công thức không có đủ cả nước cất và pha dầu nên không cần tính HLB.</p>}
       {phInfo.bands.length > 0 && <PhWindowChart bands={phInfo.bands} window={phInfo.window} ph={ph} />}
       {absorbed.length > 0 ? (

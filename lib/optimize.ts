@@ -468,7 +468,9 @@ export function structure(inp: OptInput): Structure {
 export type Level = 'good' | 'warning' | 'serious' | 'info'
 export type Check = { id: string; role: string; level: Level; text: string; fix?: string }
 
-export const fmt = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 2 })
+// Dựng sẵn bộ định dạng: phần tính cách sửa của Phòng pha chế gọi hàng nghìn lần
+const number = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 })
+export const fmt = (x: number) => number.format(x)
 export const sumBy = (inp: OptInput, f: (i: OptItem) => boolean) => inp.items.filter(f).reduce((s, i) => s + i.pct, 0)
 export const hasFn = (i: OptItem, ...fs: string[]) => fs.some((f) => i.functions.includes(f))
 

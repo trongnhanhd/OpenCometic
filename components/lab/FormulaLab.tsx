@@ -9,6 +9,8 @@ import { DEFAULT_KIT, withOffer, type Offer } from '@/lib/costing'
 import { OPEN_AREAS, type DesignData } from '@/lib/design'
 import { calculateBatch, type BatchInput } from '@/lib/lab-batch'
 import { fillTo100 } from '@/lib/lab-fill'
+import type { Checkup } from '@/lib/lab-review'
+import { techCheck } from '@/lib/lab-tech'
 import { batchToLab, bySeverity, legalRules, toBatch } from '@/lib/lab-warnings'
 import type { FixPlan, FixProblem } from '@/lib/lab-fix'
 import { CATEGORY, CONCERN, CONCERN_SHORT, PREFERENCE, PREFERENCE_SHORT, SENSITIVITY, SKIN_TYPE, label } from '@/lib/labels'
@@ -31,6 +33,7 @@ import KitDrawer from '../kit/KitDrawer'
 import MadeLink from '../made/MadeLink'
 import { IconFace } from '../recipes/IconTool'
 import FixPanel from './FixPanel'
+import FixReview from './FixReview'
 import IngredientPick, { loadFullList } from '../IngredientPick'
 import { pickOptions } from '@/lib/ingredient-pick'
 
@@ -49,6 +52,8 @@ const MANUAL: ProfileInput = {
 }
 /** Một bộ kit; các mức còn lại như trình soạn công thức */
 const START_KIT: BatchInput['kit'] = { sets: 1, packaging: DEFAULT_KIT.packaging, labor: DEFAULT_KIT.labor, margin: DEFAULT_KIT.margin, waste: DEFAULT_KIT.waste, ship: DEFAULT_KIT.ship, buy: DEFAULT_KIT.buy }
+type UndoAt = { at: 'formula' } | { at: 'warnings' | 'tech'; before: Checkup }
+type Undo = { rows: { id: string; pct: number }[]; phText: string; after: LabRow[]; note: string; prev: Undo | null } & UndoAt
 const SEV_GLYPH: Record<Warning['severity'], string> = { critical: '✕', serious: '!', warning: '▲', info: 'i' }
 
 export default function FormulaLab(props: {
@@ -161,8 +166,10 @@ export default function FormulaLab(props: {
     // Chưa có giới hạn thì chưa kết luận được gì từ phép kiểm của mẻ
     return rules ? [...batchToLab(batch.warnings, (id) => ingById.get(id)?.name_vi), ...own].sort(bySeverity) : own
   }, [items, data, pt, ph, profile, fit, scores, rules, batch, ingById])
-  const weakPreservative = useMemo(() => batch.warnings.filter((w) => w.code === 'weak_preservative').map((w) => w.message), [batch])
+  const tech = useMemo(() => techCheck(items, data, pt, ph, batch.warnings.filter((w) => w.code === 'weak_preservative').map((w) => w.message)), [items, data, pt, ph, batch])
   const total = rows.reduce((s, r) => s + (r.id ? r.pct : 0), 0)
+  /** Kết quả mọi phép kiểm lúc này: chụp lại trước khi sửa, rồi so với chính nó sau khi sửa */
+  const checkup = useMemo((): Checkup => ({ total, ph, score: live.score, warnings, tech: tech.alerts, emulsion: tech.emulsion, water: tech.inp.contains_water }), [total, ph, live, warnings, tech])
   const needed: Record<string, string[]> = {}
   for (const c of profile.concerns) for (const t of data.concernTraits[c] ?? []) (needed[t] ??= []).push(label(CONCERN, c).toLowerCase())
 
@@ -235,10 +242,16 @@ export default function FormulaLab(props: {
       id: r.id, pct: r === first ? t.to : r === water ? Math.round((r.pct + add) * 1000) / 1000 : r.pct,
     })))
   }
-  // Chỉnh sửa theo gợi ý: đang mở cho cả công thức hay cho riêng một cảnh báo (theo key)
+  // Chỉnh sửa theo gợi ý: đang mở cho cả công thức ('all'), cho cả phần kỹ thuật ('kt') hay cho riêng một cảnh báo (theo key)
   const [fixing, setFixing] = useState<string | null>(null)
-  /** Bảng trước khi máy sửa, điền hoặc xoá hết, để hoàn tác; `at`: báo ở mục nào. Người dùng tự sửa tiếp thì thôi mời hoàn tác */
-  const [undo, setUndo] = useState<{ rows: { id: string; pct: number }[]; phText: string; after: LabRow[]; note: string; at: 'warnings' | 'formula' } | null>(null)
+  const openFix = (key: string) => setFixing(fixing === key ? null : key)
+  const techFixing = !!fixing?.startsWith('kt')
+  /**
+   * Bảng trước khi máy sửa, điền hoặc xoá hết, để hoàn tác; `at`: báo ở mục nào; `before`: sửa lỗi thì kèm kết quả kiểm tra trước đó để đánh giá lại;
+   * `prev`: lần sửa ngay trước, để hoàn tác từng bước. Người dùng tự sửa tiếp thì thôi mời hoàn tác
+   */
+  const [undo, setUndo] = useState<Undo | null>(null)
+  const remember = (after: LabRow[], u: { note: string } & UndoAt) => { setUndo({ rows, phText, after, prev: undo?.after === rows ? undo : null, ...u }); setFixing(null) }
   const [needConcern, setNeedConcern] = useState(false)
   const problem = useMemo((): FixProblem => ({ rows, ph, pt, category, airborne, profile, data, rules: rules && legal }), [rows, ph, pt, category, airborne, profile, data, rules, legal])
   // Đủ danh sách nguyên liệu và giới hạn pháp lý mới tính, không thì cách sửa thiếu chất để thay
@@ -247,21 +260,23 @@ export default function FormulaLab(props: {
     // Chất đã chọn mà chưa điền tỷ lệ thì giữ nguyên trong bảng
     const after = loadRows([...plan.rows, ...rows.filter((r) => r.id && !(r.pct > 0) && !plan.rows.some((x) => x.id === r.id)).map((r) => ({ id: r.id, pct: 0 }))])
     if (plan.phChange) setPhText(vn(plan.phChange.to))
-    setUndo({ rows, phText, after, note, at: 'warnings' })
-    setFixing(null)
+    remember(after, { note, at: techFixing ? 'tech' : 'warnings', before: checkup })
   }
+  /** Đổi cặp nhũ hoá ở khối Pha dầu và nước: cũng đánh giá lại như mọi cách sửa khác */
+  const applyPair = (list: { id: string; pct: number }[], note: string) => remember(loadRows(list), { note, at: 'tech', before: checkup })
   /** Bấm khi đã đủ và không còn ô trống thì null: nút mờ đi */
   const filled = useMemo(() => fillTo100(rows, ingById), [rows, ingById])
-  const fill100 = () => { if (filled) setUndo({ rows, phText, after: loadRows(filled.rows), note: filled.note, at: 'formula' }) }
-  const clearAll = () => setUndo({ rows, phText, after: loadRows([]), note: 'Đã xoá hết bảng.', at: 'formula' })
-  const undone = (at: 'warnings' | 'formula') => undo?.after === rows && undo.at === at && (
-    <p className="small fix-done" role="status">{undo.note} <button type="button" className="link-btn" onClick={undoFix}>Hoàn tác</button></p>
-  )
+  const fill100 = () => { if (filled) remember(loadRows(filled.rows), { note: filled.note, at: 'formula' }) }
+  const clearAll = () => remember(loadRows([]), { note: 'Đã xoá hết bảng.', at: 'formula' })
+  const undone = (at: 'warnings' | 'formula' | 'tech') => undo?.after === rows && undo.at === at && (undo.at === 'formula'
+    ? <p className="small fix-done" role="status">{undo.note} <button type="button" className="link-btn" onClick={undoFix}>Hoàn tác</button></p>
+    : <FixReview before={undo.before} after={checkup} note={undo.note} at={undo.at} onUndo={undoFix} onMore={(part) => setFixing(part === 'tech' ? 'kt' : 'all')} />)
+  const fixPanel = (only?: string) => <FixPanel key={only ?? 'all'} problem={problem} ready={fixReady} only={only} onApply={applyFix} onClose={() => setFixing(null)} />
   const undoFix = () => {
     if (!undo) return
-    loadRows(undo.rows)
+    const back = loadRows(undo.rows)
     setPhText(undo.phText)
-    setUndo(null)
+    setUndo(undo.prev && { ...undo.prev, after: back })
   }
   const loadSkeleton = async () => {
     const sk = buildSkeleton(profile)
@@ -532,16 +547,15 @@ export default function FormulaLab(props: {
         ) : (
           <>
             {(warnings.length > 0 || (undo?.after === rows && undo.at === 'warnings')) && (
-              <section className="card lab-warnings">
+              <section className="card lab-warnings" id="canh-bao">
                 <div className="fix-head">
                   <h3>Cảnh báo và gợi ý ({warnings.length})</h3>
                   {warnings.some((w) => !w.advice) && (
-                    <button type="button" className="btn small" aria-expanded={fixing === 'all'} onClick={() => setFixing(fixing === 'all' ? null : 'all')}>Chỉnh sửa theo gợi ý</button>
+                    <button type="button" className="btn small" aria-expanded={fixing === 'all'} onClick={() => openFix('all')}>Chỉnh sửa theo gợi ý</button>
                   )}
                 </div>
                 {undone('warnings')}
-                {fixing === 'all' && <FixPanel problem={problem} ready={fixReady} onApply={applyFix} onClose={() => setFixing(null)} />}
-                {!warnings.length && <p className="small mb-0">Không còn cảnh báo nào.</p>}
+                {fixing === 'all' && fixPanel()}
                 <ul>
                   {warnings.map((w) => {
                     const add = w.add && ingById.has(w.add.id) && !rows.some((r) => r.id === w.add!.id) ? w.add : null
@@ -555,10 +569,10 @@ export default function FormulaLab(props: {
                             <div className="small sev-fix">
                               {w.fix && <span>Cách sửa: {w.fix}</span>}
                               {add ? <button type="button" className="btn small secondary" onClick={() => addRow(add.id, add.pct)}>Thêm {vn(add.pct)}%</button>
-                                : !w.advice && <button type="button" className="btn small secondary" aria-expanded={fixing === w.key} onClick={() => setFixing(fixing === w.key ? null : w.key)}>Tính cách sửa</button>}
+                                : !w.advice && <button type="button" className="btn small secondary" aria-expanded={fixing === w.key} onClick={() => openFix(w.key)}>Tính cách sửa</button>}
                             </div>
                           )}
-                          {fixing === w.key && <FixPanel problem={problem} ready={fixReady} only={w.key} onApply={applyFix} onClose={() => setFixing(null)} />}
+                          {fixing === w.key && fixPanel(w.key)}
                         </div>
                       </li>
                     )
@@ -577,8 +591,9 @@ export default function FormulaLab(props: {
             />
 
             <LabAnalysis
-              items={items} data={data} pt={pt} ph={ph} profile={profile} scores={scores} doses={doses} actives={actives} needed={needed}
-              weakPreservative={weakPreservative} onApply={loadRows} pro={props.pro}
+              items={items} data={data} ph={ph} profile={profile} scores={scores} doses={doses} actives={actives} needed={needed}
+              tech={tech} fixing={fixing} onFix={openFix} fixPanel={techFixing && fixPanel(fixing!)} review={undone('tech')} onPair={applyPair}
+              onApply={loadRows} pro={props.pro}
             />
           </>
         )}
