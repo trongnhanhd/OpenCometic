@@ -2,11 +2,12 @@
 
 import { useState, useTransition } from 'react'
 import { saveQuoteAction } from '@/app/recipes/editor-actions'
+import { IconFace } from '@/components/recipes/IconTool'
 import type { Offer } from '@/lib/costing'
 import { parseGrams, parseVnd } from '@/lib/price-import'
 
 /** Ghi giá một nguyên liệu ở một nơi mua, lưu vào sổ giá riêng của người dùng */
-export function QuoteForm({ item, shops, onSaved }: { item: { id: string }; shops: string[]; onSaved: (o: Offer) => void }) {
+export function QuoteForm({ item, shops, onSaved, icon = false }: { item: { id: string }; shops: string[]; onSaved: (o: Offer) => void; /** nút lưu chỉ có biểu tượng, rê chuột mới hiện chữ */ icon?: boolean }) {
   const [price, setPrice] = useState('')
   const [pack, setPack] = useState('')
   const [shop, setShop] = useState('')
@@ -34,7 +35,9 @@ export function QuoteForm({ item, shops, onSaved }: { item: { id: string }; shop
       <label>Gói nặng<input value={pack} onChange={(e) => setPack(e.target.value)} placeholder="500 g hoặc 1kg" autoComplete="off" /></label>
       <label>Nơi mua<input list="quote-shops" value={shop} onChange={(e) => setShop(e.target.value)} maxLength={120} placeholder="Tên cửa hàng" autoComplete="off" /></label>
       <datalist id="quote-shops">{shops.map((s) => <option key={s} value={s} />)}</datalist>
-      <button type="button" className="btn small pill" disabled={pending} onClick={save}>{pending ? 'Đang lưu…' : 'Lưu giá'}</button>
+      {icon
+        ? <button type="button" className="ico-tool main" aria-label="Lưu giá" aria-busy={pending} disabled={pending} onClick={save}><IconFace icon="save" text={pending ? 'Đang lưu…' : 'Lưu giá'} /></button>
+        : <button type="button" className="btn small pill" disabled={pending} onClick={save}>{pending ? 'Đang lưu…' : 'Lưu giá'}</button>}
       {error && <p className="error small wide m-0" role="alert">{error}</p>}
     </div>
   )

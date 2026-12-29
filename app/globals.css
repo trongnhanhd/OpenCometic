@@ -2194,6 +2194,12 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .lab-kit-fields input { width: 100%; }
 .lab-batch .cost-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0.6rem 1.5rem; }
 .lab-batch .cost-list > li:has(.quotes) { grid-column: 1 / -1; }
+/* Nút nhập giá chỉ có biểu tượng, nằm sát mép phải nên chữ mở về bên trái */
+.lab-batch .cost-row { align-items: center; }
+.lab-batch .cost-money { flex: none; display: flex; align-items: center; gap: 0.6rem; }
+.lab-batch :is(.cost-money, .quote-form) > .ico-tool { flex: none; min-width: 2.75rem; }
+.lab-batch :is(.cost-money, .quote-form) .ico-tip { left: auto; right: 0; transform: none; }
+.lab-batch .quote-form > .ico-tool:disabled { opacity: 0.6; cursor: default; }
 .buy-links { display: flex; flex-wrap: wrap; gap: 0.35rem; min-width: 0; }
 .buy-links .btn { min-width: 0; max-width: 100%; }
 .buy-links .buy-seller { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 12rem; font-weight: 400; color: var(--muted); }
