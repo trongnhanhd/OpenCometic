@@ -873,6 +873,9 @@ form.card fieldset.row-actions { display: flex; flex-wrap: wrap; border: 0; padd
   .nav-main .nav-solo .icon, .nav-main .nav-group > summary .icon { font-size: 24px; width: 56px; height: 28px; line-height: 28px; text-align: center; border-radius: 999px; color: inherit; transition: background-color var(--ease-state); }
   .nav-main > a.nav-solo.active, .nav-main .nav-group.active > summary > a, .nav-main .nav-group[open] > summary > a { color: var(--accent); font-weight: 600; }
   .nav-main .nav-solo.active .icon, .nav-main .nav-group.active > summary .icon { background: color-mix(in srgb, var(--accent) 14%, transparent); --icon-line: none; --icon-full: inline; }
+  /* Đang ở trang đầu của nhóm: mũi tên báo bấm lần nữa để mở danh sách */
+  .nav-main .nav-group.at-first .nav-group-label::after { content: ''; display: inline-block; width: 0.35em; height: 0.35em; margin-left: 0.35em; border: solid currentColor; border-width: 1.5px 0 0 1.5px; transform: translateY(0.05em) rotate(45deg); }
+  .nav-main .nav-group.at-first[open] .nav-group-label::after { transform: translateY(-0.2em) rotate(225deg); }
   .nav-main .nav-panel.group-panel { position: fixed; top: auto; left: 0.5rem; right: 0.5rem; bottom: calc(70px + env(safe-area-inset-bottom)); min-width: 0; max-width: none; max-height: calc(100dvh - 150px); overflow-y: auto; }
   .nav-user { gap: 0.4rem; }
   .nav-user .nav-theme, .nav-account-name { display: none; }
