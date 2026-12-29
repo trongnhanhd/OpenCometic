@@ -153,6 +153,61 @@ export const blogLd = (posts: { title: string; path: string; published: string; 
   blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE_URL}${p.path}`, datePublished: atMorning(p.published), dateModified: atMorning(p.updated ?? p.published) })),
 })
 
+type Member = { id: string | null; name?: string | null; role?: string | null }
+export type ForumLdPost = {
+  id: number; title: string; body: string; description: string; category: string; categoryLabel: string
+  created: string; updated: string; author: Member
+  review?: { of: 'Organization' | 'Product'; name: string; rating: number }
+}
+export type ForumLdReply = { id: number; body: string; created: string; author: Member }
+
+const isTeam = (m: Member) => m.role === 'admin' || m.role === 'moderator'
+/** Tác giả kèm trang hồ sơ công khai: Google cần `url` để biết ai là ai */
+const person = (m: Member) => ({ '@type': 'Person', name: m.name || 'Thành viên OpenCosmetic', ...(m.id && { url: `${SITE_URL}/u/${m.id}` }) })
+
+/**
+ * Bài ở trang Cộng đồng. Google chỉ nhận DiscussionForumPosting cho nội dung do người dùng viết, nên bài mà mọi lời
+ * đều do ban quản trị viết thì khai là Article; có thành viên đăng hoặc trả lời thì tự chuyển sang thảo luận.
+ * Thảo luận và từng trả lời ghi đủ chữ như trên trang. `replies` chỉ gồm trả lời đang hiện, đúng thứ tự trên trang.
+ */
+export function forumLd(p: ForumLdPost, replies: ForumLdReply[]) {
+  const url = `${SITE_URL}/community/${p.id}`
+  const base = {
+    '@context': 'https://schema.org',
+    headline: p.title,
+    description: p.description,
+    datePublished: p.created,
+    dateModified: p.updated,
+    author: person(p.author),
+    mainEntityOfPage: url,
+    inLanguage: 'vi',
+  }
+  if (p.review) {
+    return {
+      ...base,
+      '@type': 'Review',
+      publisher: PUBLISHER,
+      reviewBody: p.body,
+      itemReviewed: { '@type': p.review.of, name: p.review.name },
+      reviewRating: { '@type': 'Rating', ratingValue: p.review.rating, bestRating: 5, worstRating: 1 },
+    }
+  }
+  if (isTeam(p.author) && replies.every((r) => isTeam(r.author))) {
+    return { ...base, '@type': 'Article', image: [`${SITE_URL}/opengraph-image`], publisher: PUBLISHER, articleSection: p.categoryLabel }
+  }
+  return {
+    ...base,
+    '@type': 'DiscussionForumPosting',
+    url,
+    text: p.body,
+    isPartOf: { '@type': 'CreativeWork', name: p.categoryLabel, url: `${SITE_URL}/community?c=${p.category}` },
+    commentCount: replies.length,
+    ...(replies.length > 0 && {
+      comment: replies.map((r) => ({ '@type': 'Comment', url: `${url}#tra-loi-${r.id}`, text: r.body, datePublished: r.created, author: person(r.author) })),
+    }),
+  }
+}
+
 /** Khoá học miễn phí học trên mạng: tên, nơi dạy và danh sách bài theo thứ tự */
 export const courseLd = (c: { name: string; description: string; path: string; lessons: { name: string; path: string }[] }) => ({
   '@context': 'https://schema.org',

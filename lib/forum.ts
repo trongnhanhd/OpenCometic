@@ -66,14 +66,14 @@ export type ForumPost = {
   last_activity_at: string
   created_at: string
   updated_at: string
-  author: { display_name: string } | null
+  author: { display_name: string; role?: string } | null
   recipe: { slug: string; title_vi: string; category: string; difficulty: string | null; active_time_min: number | null; default_batch_g: number | null } | null
   ingredient: { name_vi: string; inci_name: string } | null
 }
 export const FORUM_POST_SELECT =
   'id, author_id, category, title, body, source_url, recipe_id, ingredient_id, rating, subject_kind, subject_name, seo_description, ' +
   'status, pinned, locked, reply_count, last_activity_at, created_at, updated_at, ' +
-  'author:profiles(display_name), recipe:recipes(slug, title_vi, category, difficulty, active_time_min, default_batch_g), ingredient:ingredients(name_vi, inci_name)'
+  'author:profiles(display_name, role), recipe:recipes(slug, title_vi, category, difficulty, active_time_min, default_batch_g), ingredient:ingredients(name_vi, inci_name)'
 
 export const fmtTime = (s: string) =>
   new Date(s).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' })

@@ -1,5 +1,5 @@
 import JsonLd from '@/components/JsonLd'
-import { breadcrumbLd, clip } from '@/lib/seo'
+import { breadcrumbLd, clip, forumLd } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import UserLink from '@/components/UserLink'
@@ -40,41 +40,22 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   }
 }
 
-/**
- * Dữ liệu có cấu trúc schema.org: giúp Google hiểu đây là bài thảo luận hay bài đánh giá
- * có chấm sao, nhờ đó bài dễ hiện kèm sao trong kết quả tìm kiếm.
- */
-function jsonLd(p: ForumPost) {
-  const base = {
-    '@context': 'https://schema.org',
-    headline: p.title,
-    description: clip(p.seo_description ?? p.body, 300),
-    datePublished: p.created_at,
-    dateModified: p.updated_at,
-    author: { '@type': 'Person', name: p.author?.display_name ?? 'Thành viên OpenCosmetic' },
-    mainEntityOfPage: `${SITE_URL}/community/${p.id}`,
-    publisher: { '@type': 'Organization', name: 'OpenCosmetic', url: SITE_URL },
-    commentCount: p.reply_count,
-  }
-  if (p.category === 'review' && p.rating && p.subject_name) {
-    return {
-      ...base,
-      '@type': 'Review',
-      itemReviewed: { '@type': p.subject_kind === 'shop' ? 'Organization' : 'Product', name: p.subject_name },
-      reviewRating: { '@type': 'Rating', ratingValue: p.rating, bestRating: 5, worstRating: 1 },
-    }
-  }
-  return { ...base, '@type': 'DiscussionForumPosting', text: clip(p.body, 1000), url: base.mainEntityOfPage }
-}
+type Reply = { id: number; author_id: string; body: string; status: string; created_at: string; author: { display_name: string; role: string } | null }
+
+/** Dữ liệu cho Google: bài thảo luận kèm các trả lời đang hiện, bài đánh giá có chấm sao, hoặc bài viết của ban quản trị */
+const jsonLd = (p: ForumPost, replies: Reply[]) => forumLd({
+  id: p.id, title: p.title, body: p.body, description: clip(p.seo_description ?? p.body, 300), category: p.category, categoryLabel: forumLabel(p.category),
+  created: p.created_at, updated: p.updated_at, author: { id: p.author_id, name: p.author?.display_name, role: p.author?.role },
+  review: p.category === 'review' && p.rating && p.subject_name ? { of: p.subject_kind === 'shop' ? 'Organization' : 'Product', name: p.subject_name, rating: p.rating } : undefined,
+}, replies.filter((r) => r.status === 'visible').map((r) => ({ id: r.id, body: r.body, created: r.created_at, author: { id: r.author_id, name: r.author?.display_name, role: r.author?.role } })))
 
 export default async function PostPage({ params }: { params: Promise<Params> }) {
   const r = await load((await params).id)
   if (!r?.post) notFound()
   const { supabase, user, isStaff, post: p } = r
-  type Reply = { id: number; author_id: string; body: string; status: string; created_at: string; author: { display_name: string } | null }
   const { data: replyData } = await supabase
     .from('forum_replies')
-    .select('id, author_id, body, status, created_at, author:profiles(display_name)')
+    .select('id, author_id, body, status, created_at, author:profiles(display_name, role)')
     .eq('post_id', p.id)
     .order('created_at')
   const replies = (replyData ?? []) as unknown as Reply[]
@@ -128,7 +109,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
 
         {p.status === 'visible' && (
           <>
-            <JsonLd data={jsonLd(p)} />
+            <JsonLd data={jsonLd(p, replies)} />
             <JsonLd data={breadcrumbLd([['Cộng đồng', '/community'], [p.title, `/community/${p.id}`]])} />
           </>
         )}
@@ -151,7 +132,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           )}
           <ol className="reply-list">
             {replies.map((x) => (
-              <li key={x.id} className={`reply-card${x.status === 'hidden' ? ' hidden-item' : ''}${x.author_id === p.author_id ? ' by-author' : ''}`}>
+              <li key={x.id} id={`tra-loi-${x.id}`} className={`reply-card${x.status === 'hidden' ? ' hidden-item' : ''}${x.author_id === p.author_id ? ' by-author' : ''}`}>
                 <span className="avatar" aria-hidden="true">{initials(x.author?.display_name)}</span>
                 <div className="reply-main">
                   <div className="reply-meta small">

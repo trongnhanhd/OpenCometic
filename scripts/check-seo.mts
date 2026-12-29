@@ -6,7 +6,7 @@
  * 3. HowTo có đủ tỷ lệ và lời các bước, đúng cấu trúc schema.org.
  */
 import { readFileSync } from 'node:fs'
-import { howToLd, ingredientMeta, limitFact, recipeMeta } from '../lib/seo.ts'
+import { forumLd, howToLd, ingredientMeta, limitFact, recipeMeta } from '../lib/seo.ts'
 
 let failed = 0
 const ok = (cond: boolean, msg: string) => {
@@ -51,5 +51,25 @@ const ld = JSON.parse(JSON.stringify(howToLd({
 })))
 ok(ld.totalTime === 'PT30M' && ld.step[1].position === 2 && ld.step[1].url.endsWith('/recipes/x#buoc-2') && !('description' in ld), 'đúng cấu trúc schema.org')
 ok(ld.supply[0].requiredQuantity === '5%' && !('requiredQuantity' in ld.supply[1]) && ld.step[0].text.includes('70 °C'), 'có tỷ lệ và lời các bước')
+
+console.log('Cộng đồng')
+type LdPost = Parameters<typeof forumLd>[0]
+type LdReply = Parameters<typeof forumLd>[1][number]
+const team = { id: 'aaaa', name: 'Ban quản trị', role: 'admin' }, member = { id: 'bbbb', name: 'Lan', role: 'user' }
+const long = 'Mình làm thử kem dưỡng 100 g. '.repeat(80).trim()
+const post = (author: LdPost['author'], more: Partial<LdPost> = {}): LdPost => ({ id: 7, title: 'Kem bị tách lớp', body: long, description: 'Kem bị tách lớp', category: 'question', categoryLabel: 'Hỏi đáp', created: '2026-12-18T05:53:27.202654+00:00', updated: '2026-12-19T05:53:27+00:00', author, ...more })
+const reply = (id: number, author: LdReply['author']): LdReply => ({ id, body: `Trả lời ${id}`, created: '2026-12-19T01:00:00+00:00', author })
+const json = (p: LdPost, r: LdReply[] = []) => JSON.parse(JSON.stringify(forumLd(p, r)))
+const zoned = /T.+(Z|[+-]\d\d:\d\d)$/
+const talk = json(post(member), [reply(1, team), reply(2, { id: 'cccc', name: null, role: 'user' })])
+ok(talk['@type'] === 'DiscussionForumPosting' && talk.author.name === 'Lan' && talk.author.url.endsWith('/u/bbbb'), 'thảo luận có tên và trang hồ sơ của tác giả')
+ok(talk.text === long && talk.url.endsWith('/community/7') && zoned.test(talk.datePublished) && talk.isPartOf.name === 'Hỏi đáp', 'đủ toàn bộ chữ của bài, ngày có múi giờ')
+ok(talk.commentCount === 2 && talk.comment.length === 2 && talk.comment.every((c: { '@type': string; text: string; url: string; datePublished: string; author: { name: string; url: string } }, k: number) => c['@type'] === 'Comment' && c.text === `Trả lời ${k + 1}` && c.url.endsWith(`/community/7#tra-loi-${k + 1}`) && zoned.test(c.datePublished) && c.author.name && c.author.url), 'từng trả lời có chữ, ngày, tác giả, liên kết riêng')
+ok(json(post(member)).commentCount === 0 && !('comment' in json(post(member))), 'chưa ai trả lời thì không khai trả lời rỗng')
+ok(json(post(team), [reply(1, team)])['@type'] === 'Article' && json(post(team))['@type'] === 'Article', 'mọi lời đều của ban quản trị thì khai là bài viết, không khai là thảo luận')
+ok(json(post(team), [reply(1, team), reply(2, member)])['@type'] === 'DiscussionForumPosting', 'có thành viên trả lời thì thành thảo luận')
+ok(json(post(team)).author.url.endsWith('/u/aaaa') && json(post(team)).image[0].startsWith('http'), 'bài viết có tác giả và ảnh')
+const rev = json(post(member, { review: { of: 'Product', name: 'Serum X', rating: 4 } }))
+ok(rev['@type'] === 'Review' && rev.reviewRating.ratingValue === 4 && rev.itemReviewed.name === 'Serum X' && rev.author.url.endsWith('/u/bbbb'), 'bài đánh giá có số sao và tác giả')
 
 if (failed) { console.error(`${failed} kiểm thử lỗi`); process.exit(1) }
