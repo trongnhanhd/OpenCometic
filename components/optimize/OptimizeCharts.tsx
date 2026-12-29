@@ -1,6 +1,8 @@
 'use client'
 
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Chart, Swatch } from '@/components/lab/charts'
+import { PERM, permeationLayout } from '@/lib/chart-labels'
 import type { Absorption, Part, SensoryKey, Structure } from '@/lib/optimize'
 
 const vn = (x: number, d = 1) => x.toLocaleString('vi-VN', { maximumFractionDigits: d })
@@ -71,14 +73,30 @@ export const ZONE: Record<Absorption['zone'], string> = {
   large_oil: 'Lớn, ưa dầu', large: 'Lớn, ưa nước', surface: 'Polyme, ở bề mặt',
 }
 
+/** Bề ngang thật của chỗ vẽ, để chữ trong hình giữ đúng cỡ trên điện thoại thay vì co lại theo hình */
+function useWidth(first: number, min: number) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [width, setWidth] = useState(first)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const read = () => { if (el.clientWidth) setWidth(Math.max(min, Math.min(first, el.clientWidth))) }
+    read()
+    const ro = new ResizeObserver(read)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [first, min])
+  return [ref, width] as const
+}
+
 /** Phân tán: khối lượng phân tử (Da) × logP, vùng xanh là khoảng thấm tốt (dưới 500 Da, logP 1–3) */
 export function PermeationChart({ actives }: { actives: Absorption[] }) {
-  const W = 640, H = 300, L = 44, R = 16, T = 12, B = 40
-  const xMax = 1000, yMin = -3, yMax = 6
-  const x = (mw: number) => L + (W - L - R) * Math.min(mw, xMax) / xMax
-  const y = (lp: number) => T + (H - T - B) * (1 - (Math.max(yMin, Math.min(yMax, lp)) - yMin) / (yMax - yMin))
+  const [box, W] = useWidth(640, 280)
+  const { H, L, R, T, B } = PERM
   const shown = actives.filter((a) => a.mw <= 5000)
   const off = actives.filter((a) => a.mw > 5000)
+  const { x, y, dots, spots, zone } = permeationLayout(shown, W)
+  const unnamed = shown.filter((_, i) => !spots[i])
   return (
     <Chart
       title="Hoạt chất có thấm qua da không?"
@@ -94,10 +112,10 @@ export function PermeationChart({ actives }: { actives: Absorption[] }) {
       }
     >
       {(tip) => (
-        <>
+        <div ref={box}>
           <svg viewBox={`0 0 ${W} ${H}`} className="viz-svg" role="img" aria-label="Biểu đồ phân tán khối lượng phân tử và logP của hoạt chất">
             <rect x={x(0)} y={y(3)} width={x(500) - x(0)} height={y(1) - y(3)} className="perm-window" />
-            <text x={x(500) - 6} y={y(3) + 14} textAnchor="end" className="viz-tick">khoảng thấm tốt</text>
+            <text x={zone.x + zone.w / 2} y={zone.y + PERM.size} textAnchor="middle" className="viz-tick">{PERM.window}</text>
             {[-2, 0, 2, 4, 6].map((v) => (
               <g key={v}><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} className="viz-gridline" /><text x={L - 6} y={y(v) + 4} textAnchor="end" className="viz-tick">{v}</text></g>
             ))}
@@ -107,19 +125,20 @@ export function PermeationChart({ actives }: { actives: Absorption[] }) {
             <text x={(L + W - R) / 2} y={H - 4} textAnchor="middle" className="viz-tick">Khối lượng phân tử (Da)</text>
             <text x={12} y={(T + H - B) / 2} textAnchor="middle" className="viz-tick" transform={`rotate(-90 12 ${(T + H - B) / 2})`}>logP</text>
             {shown.map((a, i) => {
-              const cx = x(a.mw), cy = y(a.logp)
-              const clipped = a.logp > yMax
+              const { x: cx, y: cy, name, over } = dots[i]
+              const spot = spots[i]
               return (
                 <g key={a.id} {...tip.on(<><strong>{a.name}</strong><br />{a.mw} Da · logP {vn(a.logp, 2)}{a.logKp != null && <> · log kp {vn(a.logKp, 2)}</>}{a.index != null && <> · vào da {a.index}/100</>}<br />{a.verdict}</>)}>
-                  <circle cx={cx} cy={cy} r={6} className={`perm-dot z-${a.zone}`} />
-                  {clipped && <text x={cx} y={cy - 9} textAnchor="middle" className="viz-tick">↑ {vn(a.logp, 1)}</text>}
-                  <text x={cx + 9} y={clipped ? cy + 16 : cy + (i % 2 ? 14 : -6)} className="viz-label perm-label">{a.name}</text>
+                  {spot?.line && <line x1={spot.line[0]} y1={spot.line[1]} x2={spot.line[2]} y2={spot.line[3]} className="perm-lead" />}
+                  <circle cx={cx} cy={cy} r={PERM.r} className={`perm-dot z-${a.zone}`} />
+                  {spot && <text x={spot.box.x + spot.box.w / 2} y={spot.box.y + PERM.size} textAnchor="middle" className="viz-label perm-label">{name}{over && <tspan className="perm-over"> {over}</tspan>}</text>}
                 </g>
               )
             })}
           </svg>
           {off.length > 0 && <p className="small muted mb-0">Không vẽ vì quá lớn: {off.map((a) => a.name).join(', ')} (polyme trên 100.000 Da, ở lại bề mặt da).</p>}
-        </>
+          {unnamed.length > 0 && <p className="small muted mb-0">Các chấm nằm sát nhau nên chưa ghi được tên: {unnamed.map((a) => a.name).join(', ')}. Chỉ vào chấm để xem.</p>}
+        </div>
       )}
     </Chart>
   )

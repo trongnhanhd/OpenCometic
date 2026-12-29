@@ -2609,7 +2609,9 @@ a.flow-step:hover { border-color: var(--accent); }
 .perm-window { fill: color-mix(in srgb, var(--st-good, #0aac23) 16%, transparent); stroke: var(--st-good, #0aac23); stroke-dasharray: 4 3; }
 .perm-500 { stroke-dasharray: 4 3; }
 .perm-dot { fill: var(--viz-1); stroke: var(--card); stroke-width: 2; }
-.perm-label { font-size: 11px; font-weight: 500; }
+.perm-label { font-size: 11px; font-weight: 500; paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+.perm-over { fill: var(--muted); }
+.perm-lead { stroke: var(--muted); stroke-width: 1; }
 .opt-abs-list { list-style: none; padding: 0; margin: 0 0 0.6rem; display: grid; gap: 0.6rem; }
 .opt-abs-list > li { padding-left: 0.5rem; border-left: 3px solid var(--sev, var(--line)); }
 .abs-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
