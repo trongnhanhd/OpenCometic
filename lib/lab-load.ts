@@ -55,7 +55,7 @@ export async function loadLabData(): Promise<LabData> {
   }
 }
 
-/** Chỉ những nguyên liệu có trong công thức bản dịu, đủ để thư viện ở trang chủ lọc và chấm hợp da: nhẹ hơn cả thư viện nhiều lần, vì trang chủ đọc ở mỗi lượt xem */
+/** Chỉ những nguyên liệu có trong công thức dịu nhẹ, đủ để thư viện ở trang chủ lọc và chấm hợp da: nhẹ hơn cả thư viện nhiều lần, vì trang chủ đọc ở mỗi lượt xem */
 const cachedGentle = sharedCache(async (): Promise<LabData> => {
   const { traits, weights, concernTraits, ingredients } = await loadLabData()
   if (!ingredients.length) throw new Error('Chưa đọc được nguyên liệu') // lỗi thì không được lưu đệm
@@ -67,7 +67,7 @@ export async function loadGentleLab(): Promise<LabData> {
   try {
     return await cachedGentle()
   } catch (e) {
-    // Thư viện vẫn mở được, chỉ thiếu điểm hợp da của bản dịu
+    // Thư viện vẫn mở được, chỉ thiếu điểm hợp da của bản dịu nhẹ
     console.error(e)
     return { traits: [], weights: {}, concernTraits: {}, ingredients: [], limits: [] }
   }

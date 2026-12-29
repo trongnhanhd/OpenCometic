@@ -49,7 +49,7 @@ export const templatesHref = (f: Partial<TemplateFilters> = {}, size?: number) =
 }
 /** Địa chỉ tab Công thức Pro ứng với bộ lọc */
 export const proFiltersHref = (f: Partial<TemplateFilters> = {}, size?: number) => `/?${params({ ...f, xem: '' }, new URLSearchParams({ tab: 'pro' }), size)}`
-/** Địa chỉ trang Công thức bản dịu ứng với bộ lọc; trang này chỉ tìm và lọc theo loại sản phẩm */
+/** Địa chỉ trang Công thức dịu nhẹ ứng với bộ lọc; trang này chỉ tìm và lọc theo loại sản phẩm */
 export const gentleHref = (f: Partial<TemplateFilters> = {}, size?: number) => {
   const s = params({ ...f, muc: '', xem: '' }, new URLSearchParams(), size)
   return s ? `/mau-cong-thuc/ban-diu?${s}` : '/mau-cong-thuc/ban-diu'

@@ -1,7 +1,7 @@
 /**
- * Công thức bản dịu trong thư viện công thức ở trang chủ: đổi sang nhóm, độ khó, tính chất của thư viện, lọc và chấm hợp da cùng cách
+ * Công thức dịu nhẹ trong thư viện công thức ở trang chủ: đổi sang nhóm, độ khó, tính chất của thư viện, lọc và chấm hợp da cùng cách
  * với công thức trong cơ sở dữ liệu (lib/lab.ts chép lại cách chấm của SQL), rồi trộn vào danh sách theo đúng thứ tự đang xếp.
- * Chỉ gồm bản mở; bản dịu của Công thức Pro nằm ở trang riêng. Kiểm thử: scripts/check-gentle-formulas.mts.
+ * Chỉ gồm bản mở; bản dịu nhẹ của Công thức Pro nằm ở trang riêng. Kiểm thử: scripts/check-gentle-formulas.mts.
  */
 import type { TemplateCategory } from './formula-templates.ts'
 import type { GentleFormula } from './gentle-formulas.ts'
@@ -28,7 +28,7 @@ export const gentleDifficulty = (g: GentleFormula) => {
   return base ? LEVEL[base.level] : needsHeat(g) ? 'intermediate' : 'beginner'
 }
 
-/** Tính chất như bảng tags, suy ra từ thành phần và các bước. Khu vực pháp lý không suy ra: lọc theo khu vực thì không có bản dịu nào. */
+/** Tính chất như bảng tags, suy ra từ thành phần và các bước. Khu vực pháp lý không suy ra: lọc theo khu vực thì không có bản dịu nhẹ nào. */
 export function gentleTags(g: GentleFormula, items: Merged[]): string[] {
   const has = (f: string) => items.some((x) => x.ing.functions.includes(f))
   const allergen = (...a: string[]) => items.some((x) => x.ing.allergens.some((y) => a.includes(y)))
@@ -49,7 +49,7 @@ export function gentleTags(g: GentleFormula, items: Merged[]): string[] {
 export type GentleHit = { gentle: GentleFormula; /** Điểm theo loại da đang lọc hoặc làn da của người xem */ match: SkinMatch | null }
 
 /**
- * Bản dịu khớp bộ lọc của thư viện, xếp như thư viện. `data` rỗng (không đọc được nguyên liệu) thì vẫn tìm theo tên,
+ * Bản dịu nhẹ khớp bộ lọc của thư viện, xếp như thư viện. `data` rỗng (không đọc được nguyên liệu) thì vẫn tìm theo tên,
  * còn bộ lọc cần thành phần sẽ không cho ra bản nào thay vì đoán.
  */
 export function filterGentleLibrary(f: LibraryFilters, data: LabData, viewer?: ProfileInput): GentleHit[] {

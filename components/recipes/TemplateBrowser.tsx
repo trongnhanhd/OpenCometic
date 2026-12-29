@@ -13,10 +13,10 @@ type Kind = 'mau' | 'pro' | 'diu'
 const PLACE: Record<Kind, { path: string; href: typeof templatesHref; label: string; find: string; hint: string }> = {
   mau: { path: '/mau-cong-thuc', href: templatesHref, label: 'Mẫu công thức', find: 'Tìm mẫu công thức', hint: 'Tìm mẫu: kem dưỡng, dầu gội, da dầu…' },
   pro: { path: '/', href: proFiltersHref, label: 'Công thức Pro', find: 'Tìm công thức Pro', hint: 'Tìm công thức Pro: serum, son, dầu gội…' },
-  diu: { path: '/mau-cong-thuc/ban-diu', href: gentleHref, label: 'Công thức bản dịu', find: 'Tìm công thức bản dịu', hint: 'Tìm: serum, son dưỡng, dầu gội…' },
+  diu: { path: '/mau-cong-thuc/ban-diu', href: gentleHref, label: 'Công thức dịu nhẹ', find: 'Tìm công thức dịu nhẹ', hint: 'Tìm: serum, son dưỡng, dầu gội…' },
 }
 
-/** Tìm và lọc mẫu công thức, cùng thanh công cụ với thư viện mở. `pro`: danh sách trong tab Công thức Pro. `gentle`: trang Công thức bản dịu, chỉ lọc theo loại. */
+/** Tìm và lọc mẫu công thức, cùng thanh công cụ với thư viện mở. `pro`: danh sách trong tab Công thức Pro. `gentle`: trang Công thức dịu nhẹ, chỉ lọc theo loại. */
 export default function TemplateBrowser({ filters, categories, pro, gentle, children }: { filters: TemplateFilters; categories: { key: TemplateCategory; label: string }[]; pro?: boolean; gentle?: boolean; children: ReactNode }) {
   const place = PLACE[gentle ? 'diu' : pro ? 'pro' : 'mau']
   const { f, pending, waiting, apply, type, submit } = useUrlFilters(filters, { path: place.path, href: place.href, parse: parseTemplateFilters })

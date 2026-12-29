@@ -50,7 +50,9 @@ export type BatchContext = {
 export type BatchLine = { ing: BatchIngredient; pct: number }
 
 const round = (n: number, digits: number) => Number(n.toFixed(digits))
-const vn = (n: number) => n.toLocaleString('vi-VN', { maximumFractionDigits: 3 })
+// Dựng sẵn bộ định dạng: phần tính cách sửa gọi hàng nghìn lần, toLocaleString dựng lại mỗi lần nên chậm gấp nhiều lần
+const number = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 })
+const vn = (n: number) => number.format(n)
 
 /** Gộp các dòng trùng nguyên liệu (cộng %), bỏ dòng 0 %. Mã không có trong thư viện trả riêng để báo cho người dùng. */
 export function resolveLines(items: BatchInput['items'], ingredients: BatchContext['ingredients']): { lines: BatchLine[]; unknown: string[] } {

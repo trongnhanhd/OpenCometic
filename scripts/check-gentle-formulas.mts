@@ -1,7 +1,7 @@
 /**
- * Kiểm thử Công thức bản dịu (lib/gentle-formulas.ts): node scripts/check-gentle-formulas.mts
+ * Kiểm thử Công thức dịu nhẹ (lib/gentle-formulas.ts): node scripts/check-gentle-formulas.mts
  * Tổng 100 %, liều trong thư viện, giới hạn Việt Nam và EU, có bảo quản, đúng lời hứa "không hương liệu, không chất từ lúa mì",
- * bản dịu của Công thức Pro không lộ ra ngoài, và phần chữ không nhắc tới hồ sơ da của riêng ai.
+ * bản dịu nhẹ của Công thức Pro không lộ ra ngoài, và phần chữ không nhắc tới hồ sơ da của riêng ai.
  */
 import { readFileSync } from 'node:fs'
 import { checkLegal, indexLimits, productForm, type LegalArea, type LegalLimit } from '../lib/design.ts'
@@ -73,20 +73,20 @@ for (const g of GENTLE_FORMULAS) {
   const lab = new URLSearchParams(gentleLabHref(g).split('?')[1])
   ok(lab.get('f')!.split(',').length === rows.length && !lab.get('f')!.includes('ing_'), `${g.slug}: liên kết phòng pha chế đủ chất`)
 }
-// Bản dịu phải khác mẫu gốc; mẫu đã dịu sẵn thì nối thẳng, không chép lại
+// Bản dịu nhẹ phải khác mẫu gốc; mẫu đã dịu sẵn thì nối thẳng, không chép lại
 for (const g of GENTLE_FORMULAS) {
   const t = baseTemplate(g)
   if (t) ok(starterRows(t).some((r) => gentleRows(g).find((x) => x.id === r.id)?.pct !== r.pct), `${g.slug}: giống hệt mẫu ${t.slug}`)
 }
 for (const s of ALREADY_GENTLE) ok(!!templateBySlug(s) && !templateBySlug(s)!.notRecommended && !slugs.has(s), `${s}: mẫu dịu sẵn có thật`)
 
-ok(OPEN_GENTLE.every((g) => { const t = baseTemplate(g); return !t || !isProTemplate(t) }), 'danh sách mở không lẫn bản dịu của Công thức Pro')
+ok(OPEN_GENTLE.every((g) => { const t = baseTemplate(g); return !t || !isProTemplate(t) }), 'danh sách mở không lẫn bản dịu nhẹ của Công thức Pro')
 ok(GENTLE_LIST.length === GENTLE_FORMULAS.length + ALREADY_GENTLE.length, 'danh sách đủ món')
 ok(GENTLE_LIST.findIndex((x) => x.pro) === GENTLE_LIST.filter((x) => !x.pro).length, 'công thức mở đứng trước công thức Pro')
 ok(gentleHref({ loai: 'toc', muc: 'de', xem: 'canh-bao' }) === '/mau-cong-thuc/ban-diu?loai=toc', 'địa chỉ chỉ giữ ô tìm và loại sản phẩm')
 ok(filterGentle(parseTemplateFilters({ q: 'son duong' })).some((x) => x.slug === 'son-duong-khong-bo-ca-cao'), 'tìm không dấu vẫn ra')
 ok(filterGentle(parseTemplateFilters({ loai: 'toc' })).every((x) => x.category === 'toc'), 'lọc theo loại')
-ok(gentleOf('kem-duong-am').length === 1 && gentleBySlug('kem-duong-am-mong-nhe') !== null, 'trang mẫu dẫn được sang bản dịu')
+ok(gentleOf('kem-duong-am').length === 1 && gentleBySlug('kem-duong-am-mong-nhe') !== null, 'trang mẫu dẫn được sang bản dịu nhẹ')
 ok(gentleShape(gentleBySlug('phan-phu-mau-it-hut-kho')!) === 'tin' && gentleShape(gentleBySlug('serum-peptide-dong')!) === 'dropper', 'kiểu lọ')
 
 // Trong thư viện ở trang chủ: tìm và lọc chung với công thức cũ
@@ -99,9 +99,9 @@ const lab: LabData = {
 }
 const find = (p: Record<string, string>, data = lab) => filterGentleLibrary(parseFilters(p), data).map((x) => x.gentle)
 const all = find({})
-ok(all.length === OPEN_GENTLE.length, 'thư viện có đủ công thức bản dịu mở, không có bản Pro')
-ok(OPEN_GENTLE.every((g) => gentleCategory(g) in CATEGORY), 'bản dịu nào cũng thuộc một nhóm của thư viện')
-ok(find({ tag: 'fragrance_free' }).length === all.length, 'mọi bản dịu đều không hương liệu')
+ok(all.length === OPEN_GENTLE.length, 'thư viện có đủ công thức dịu nhẹ mở, không có bản Pro')
+ok(OPEN_GENTLE.every((g) => gentleCategory(g) in CATEGORY), 'bản dịu nhẹ nào cũng thuộc một nhóm của thư viện')
+ok(find({ tag: 'fragrance_free' }).length === all.length, 'mọi bản dịu nhẹ đều không hương liệu')
 ok(find({ tag: 'anhydrous' }).every((g) => !g.ph) && find({ tag: 'contains_water' }).every((g) => g.ph), 'lọc có nước, không nước')
 ok(find({ tag: 'cold_process' }).some((g) => g.slug === 'gel-duong-am-khong-dau') && !find({ tag: 'cold_process' }).some((g) => g.slug === 'kem-mat-nhe'), 'lọc không cần đun')
 ok(find({ q: 'ascorbyl' }).some((g) => g.slug === 'serum-vitamin-c-dang-diu') && find({ q: 'dau goi' }).length > 0, 'tìm theo tên chất và tìm không dấu')
@@ -112,4 +112,4 @@ ok(find({}, { ...lab, ingredients: [] }).length === all.length && find({ tag: 'v
 ok(mergeSorted([1, 4, 6], ['2', '5', '9'], (b, a) => Number(b) < a).join('') === '124569', 'trộn hai danh sách giữ thứ tự')
 
 if (failed) { console.log(`\n${failed} kiểm tra không đạt`); process.exit(1) }
-console.log(`Đạt: ${GENTLE_FORMULAS.length} công thức bản dịu, ${OPEN_GENTLE.length} mở, ${GENTLE_FORMULAS.length - OPEN_GENTLE.length} Pro, ${ALREADY_GENTLE.length} mẫu dịu sẵn`)
+console.log(`Đạt: ${GENTLE_FORMULAS.length} công thức dịu nhẹ, ${OPEN_GENTLE.length} mở, ${GENTLE_FORMULAS.length - OPEN_GENTLE.length} Pro, ${ALREADY_GENTLE.length} mẫu dịu sẵn`)

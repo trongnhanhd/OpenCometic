@@ -2215,6 +2215,19 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .sev-label { font-size: var(--t-xs); font-weight: 700; color: var(--muted); margin-right: 0.25rem; }
 .sev-fix { margin-top: 0.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 
+/* Chỉnh sửa theo gợi ý: ba mức, bảng trước và sau */
+.fix-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+.fix-head h3 { margin: 0; }
+.fix-done { margin: 0.6rem 0; padding: 0.6rem 0.8rem; border-radius: var(--radius-sm); background: var(--la-nhat); color: var(--on-la); }
+.fix-panel { display: grid; gap: 0.7rem; margin-top: 0.6rem; padding: 0.75rem; border: 1px solid var(--vien); border-radius: var(--radius); background: var(--card); }
+.fix-table { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
+.fix-table th, .fix-table td { padding: 0.35rem 0.4rem; border-bottom: 1px solid var(--vien); text-align: left; vertical-align: top; }
+.fix-table thead th { color: var(--muted); font-size: var(--t-xs); font-weight: 500; }
+.fix-table tbody th { font-weight: 500; }
+.fix-table td, .fix-table thead th + th { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fix-left { margin: 0.35rem 0 0; padding-left: 1.1rem; }
+.fix-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+
 /* Khung biểu đồ */
 .viz { position: relative; min-width: 0; }
 .viz-title { margin: 0; font-size: var(--t-md); }

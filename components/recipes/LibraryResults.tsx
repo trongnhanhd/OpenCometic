@@ -16,7 +16,7 @@ import RecipeTile from './RecipeTile'
 /** Mỗi lần hiện thêm bao nhiêu công thức */
 export const LIBRARY_PAGE = 12
 
-/** Danh sách công thức khớp bộ lọc (công thức trong cơ sở dữ liệu trộn với công thức bản dịu), nguyên liệu khớp từ khoá và nút xem thêm */
+/** Danh sách công thức khớp bộ lọc (công thức trong cơ sở dữ liệu trộn với công thức dịu nhẹ), nguyên liệu khớp từ khoá và nút xem thêm */
 export default async function LibraryResults({ filters, size, mine }: { filters: LibraryFilters; size: number; /** Làn da của người xem, để chấm điểm từng thẻ */ mine: MySkin | null }) {
   const { supabase, isStaff } = await getViewer()
   const { q, da: skin } = filters
@@ -31,7 +31,7 @@ export default async function LibraryResults({ filters, size, mine }: { filters:
     loadGentleLab(),
     loadTemplateIngredients(),
   ])
-  // Bản dịu chưa có đánh giá nên khi xếp theo ★ thì đứng sau; còn lại xếp chung theo điểm hợp da hoặc theo tên
+  // Bản dịu nhẹ chưa có đánh giá nên khi xếp theo ★ thì đứng sau; còn lại xếp chung theo điểm hợp da hoặc theo tên
   const gentle = error ? [] : filterGentleLibrary(filters, gentleData, viewer)
   const bySkin = sortsBySkin(filters)
   const scoreOf = (r: RecipeCard) => r.skinMatch?.score ?? r.skinFit?.score ?? -1

@@ -7,33 +7,11 @@ import { NumField, QuoteForm } from '@/components/recipes/design/fields'
 import type { BuyMap } from '@/lib/buy-links'
 import { shopKey, type Offer } from '@/lib/costing'
 import { formatVnd } from '@/lib/labels'
-import type { Warning } from '@/lib/lab'
-import type { BatchInput, BatchResult, BatchWarning } from '@/lib/lab-batch'
+import type { BatchInput, BatchResult } from '@/lib/lab-batch'
 import { parseGrams } from '@/lib/price-import'
 
 const vn = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 3 })
 const vnd = (x: number) => formatVnd(Math.round(x))
-
-const TITLE: Partial<Record<BatchWarning['code'], string>> = {
-  banned: 'Chất bị cấm hoặc không được tự pha',
-  over_limit: 'Vượt mức cho phép',
-  hazard: 'Phối hợp cần tránh',
-  weak_preservative: 'Hệ bảo quản chưa đủ',
-  inhalation: 'Không dùng cho dạng xịt, bột rời',
-  not_listed: 'Chất bảo quản chưa có trong danh mục',
-  unverified: 'Chưa đối chiếu giới hạn',
-  allergen: 'Chất gây dị ứng',
-}
-/** Đưa cảnh báo của mẻ vào danh sách chung. Thiếu bảo quản và quá liều thường dùng đã có sẵn ở đó nên bỏ qua. */
-export function batchToLab({ warnings, phases }: BatchResult): Warning[] {
-  const name = new Map(phases.flatMap((p) => p.items.map((i) => [i.id, i.name])))
-  return warnings.filter((w) => TITLE[w.code]).map((w) => ({
-    severity: w.level === 'red' ? 'critical' : 'warning',
-    title: [TITLE[w.code], w.ingredientIds.map((id) => name.get(id)).join(', ')].filter(Boolean).join(': '),
-    why: w.message + (w.ref ? ` Căn cứ: ${w.ref}.` : ''),
-    ...(w.code === 'over_limit' && w.maxPct ? { fix: `Giảm xuống tối đa ${vn(w.maxPct)}%.` } : {}),
-  }))
-}
 
 const SIZES = [50, 100, 200, 500]
 /** "1.000 g" ở Việt Nam là một nghìn gam, còn "0.5 kg" vẫn là nửa ký */

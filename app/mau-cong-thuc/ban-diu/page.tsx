@@ -13,7 +13,7 @@ import { TEMPLATE_CATEGORY_KEYS } from '@/lib/template-list'
 import { loadTemplateIngredients } from '@/lib/template-load'
 
 export const metadata: Metadata = {
-  title: 'Công thức bản dịu',
+  title: 'Công thức dịu nhẹ',
   description: `${GENTLE_LIST.length} công thức mỹ phẩm nhẹ cho trời nóng ẩm: không hương liệu, không chất từ lúa mì, ít dầu. Có số gam từng chất, pH và các bước pha.`,
   alternates: { canonical: '/mau-cong-thuc/ban-diu' },
 }
@@ -33,7 +33,7 @@ export default async function GentlePage({ searchParams }: { searchParams: Promi
   return (
     <>
       <header className="page-head">
-        <h1>Công thức bản dịu</h1>
+        <h1>Công thức dịu nhẹ</h1>
         <p className="lead">Bản nhẹ của các mẫu quen thuộc: không hương liệu, không chất từ lúa mì, ít dầu cho trời nóng ẩm. Có sẵn số gam cho một mẻ nhỏ.</p>
       </header>
       <TemplateBrowser filters={filters} gentle categories={CATEGORIES}>

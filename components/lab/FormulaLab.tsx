@@ -6,19 +6,21 @@ import { useEffect, useMemo, useRef, useState, useTransition, type FormEvent, ty
 import { createLabProfile } from '@/app/lab/actions'
 import type { BuyMap } from '@/lib/buy-links'
 import { DEFAULT_KIT, withOffer, type Offer } from '@/lib/costing'
-import { indexLimits, OPEN_AREAS, type DesignData } from '@/lib/design'
-import { calculateBatch, type BatchIngredient, type BatchInput } from '@/lib/lab-batch'
+import { OPEN_AREAS, type DesignData } from '@/lib/design'
+import { calculateBatch, type BatchInput } from '@/lib/lab-batch'
+import { batchToLab, bySeverity, legalRules, toBatch } from '@/lib/lab-warnings'
+import type { FixPlan, FixProblem } from '@/lib/lab-fix'
 import { CATEGORY, CONCERN, CONCERN_SHORT, PREFERENCE, PREFERENCE_SHORT, SENSITIVITY, SKIN_TYPE, label } from '@/lib/labels'
 import { PLAN_CAPS } from '@/lib/plans'
 import { calculateLiveFormulaSkinMatch, type LiveTip } from '@/lib/live-skin-match'
 import { ACTIVES, buildSkeleton, type ProfileInput } from '@/lib/skin-research'
 import {
-  SEVERITY_LABEL, SEV_ORDER, activeDoses, buildWarnings, encodeRows, mergeRows, traitDoses,
+  SEVERITY_LABEL, activeDoses, buildWarnings, encodeRows, mergeRows, traitDoses,
   type LabData, type LabIngredient, type LabRow, type ProductType, type Warning,
 } from '@/lib/lab'
 import type { LoginWhy } from '@/lib/login-prompt'
 import { rememberDraft, rememberLab, takeDraft } from '@/lib/lab-memory'
-import { CostCard, WeighCard, batchToLab } from './BatchBlock'
+import { CostCard, WeighCard } from './BatchBlock'
 import Icon from '../Icon'
 import LoginLink from '../auth/LoginLink'
 import LabAnalysis from './LabAnalysis'
@@ -26,6 +28,7 @@ import LiveSkinBar from './LiveSkinBar'
 import { useSkinProfile } from '../skin/SkinProfileProvider'
 import KitDrawer from '../kit/KitDrawer'
 import MadeLink from '../made/MadeLink'
+import FixPanel from './FixPanel'
 import IngredientPick, { loadFullList } from '../IngredientPick'
 import { pickOptions } from '@/lib/ingredient-pick'
 
@@ -44,9 +47,6 @@ const MANUAL: ProfileInput = {
 }
 /** Một bộ kit; các mức còn lại như trình soạn công thức */
 const START_KIT: BatchInput['kit'] = { sets: 1, packaging: DEFAULT_KIT.packaging, labor: DEFAULT_KIT.labor, margin: DEFAULT_KIT.margin, waste: DEFAULT_KIT.waste, ship: DEFAULT_KIT.ship, buy: DEFAULT_KIT.buy }
-const toBatch = (i: LabIngredient): BatchIngredient => ({
-  id: i.id, name_vi: i.name_vi, inci_name: i.inci, functions: i.functions, allergens: i.allergens, phase_hint: i.phase_hint, typical_use_min: i.typical_min, typical_use_max: i.typical_max,
-})
 const SEV_GLYPH: Record<Warning['severity'], string> = { critical: '✕', serious: '!', warning: '▲', info: 'i' }
 
 export default function FormulaLab(props: {
@@ -146,9 +146,10 @@ export default function FormulaLab(props: {
   const { scores, fit } = live
   const doses = useMemo(() => traitDoses(items, data, pt), [items, data, pt])
   const actives = useMemo(() => activeDoses(items, data, pt), [items, data, pt])
+  const legal = useMemo(() => legalRules(rules ?? { extra: {}, limits: [], areas: [] }, OPEN_AREAS), [rules])
   const ctx = useMemo(() => ({
-    limits: indexLimits(rules?.limits ?? []), areas: (rules?.areas ?? []).filter((a) => OPEN_AREAS.includes(a.code)), covers: rules?.covers ?? {}, offers, owned: new Set(props.owned),
-  }), [rules, offers, props.owned])
+    ...legal, offers, owned: new Set(props.owned),
+  }), [legal, offers, props.owned])
   const batch = useMemo(() => calculateBatch(
     { items: items.map((x) => ({ id: x.ing.id, pct: x.pct })), batchG, kind: pt, category, title: airborne ? 'xịt' : '', ph, kit },
     { ...ctx, ingredients: new Map(items.map((x) => [x.ing.id, toBatch(x.ing)])) },
@@ -156,8 +157,8 @@ export default function FormulaLab(props: {
   const warnings = useMemo(() => {
     const own = buildWarnings({ items, data, pt, ph, profile, fit, scores, legalChecked: !!rules })
     // Chưa có giới hạn thì chưa kết luận được gì từ phép kiểm của mẻ
-    return rules ? [...batchToLab(batch), ...own].sort((a, b) => SEV_ORDER.indexOf(a.severity) - SEV_ORDER.indexOf(b.severity)) : own
-  }, [items, data, pt, ph, profile, fit, scores, rules, batch])
+    return rules ? [...batchToLab(batch.warnings, (id) => ingById.get(id)?.name_vi), ...own].sort(bySeverity) : own
+  }, [items, data, pt, ph, profile, fit, scores, rules, batch, ingById])
   const weakPreservative = useMemo(() => batch.warnings.filter((w) => w.code === 'weak_preservative').map((w) => w.message), [batch])
   const total = rows.reduce((s, r) => s + (r.id ? r.pct : 0), 0)
   const needed: Record<string, string[]> = {}
@@ -208,7 +209,8 @@ export default function FormulaLab(props: {
   const loadRows = (list: { id: string; pct: number }[]) => {
     const next = list.map((r) => ({ key: newKey(), id: r.id, pct: r.pct }))
     setRows(next)
-    setPctText(Object.fromEntries(next.map((r) => [r.key, vn(r.pct, 3)])))
+    setPctText(Object.fromEntries(next.map((r) => [r.key, r.pct ? vn(r.pct, 3) : ''])))
+    return next
   }
   const addRow = (id = '', pct = 0) => {
     if (id && rows.some((r) => r.id === id)) return
@@ -236,6 +238,25 @@ export default function FormulaLab(props: {
     loadRows(rows.filter((r) => r.id && (r === first || r.id !== t.id)).map((r) => ({
       id: r.id, pct: r === first ? t.to : r === water ? Math.round((r.pct + add) * 1000) / 1000 : r.pct,
     })))
+  }
+  // Chỉnh sửa theo gợi ý: đang mở cho cả công thức hay cho riêng một cảnh báo (theo key)
+  const [fixing, setFixing] = useState<string | null>(null)
+  const [undo, setUndo] = useState<{ rows: { id: string; pct: number }[]; phText: string; after: LabRow[]; note: string } | null>(null)
+  const problem = useMemo((): FixProblem => ({ rows, ph, pt, category, airborne, profile, data, rules: rules && legal }), [rows, ph, pt, category, airborne, profile, data, rules, legal])
+  // Đủ danh sách nguyên liệu và giới hạn pháp lý mới tính, không thì cách sửa thiếu chất để thay
+  const fixReady = (!!full || loadFailed) && (!!rules || rulesFailed)
+  const applyFix = (plan: FixPlan, note: string) => {
+    // Chất đã chọn mà chưa điền tỷ lệ thì giữ nguyên trong bảng
+    const after = loadRows([...plan.rows, ...rows.filter((r) => r.id && !(r.pct > 0) && !plan.rows.some((x) => x.id === r.id)).map((r) => ({ id: r.id, pct: 0 }))])
+    if (plan.phChange) setPhText(vn(plan.phChange.to))
+    setUndo({ rows, phText, after, note })
+    setFixing(null)
+  }
+  const undoFix = () => {
+    if (!undo) return
+    loadRows(undo.rows)
+    setPhText(undo.phText)
+    setUndo(null)
   }
   const loadSkeleton = async () => {
     const sk = buildSkeleton(profile)
@@ -505,27 +526,40 @@ export default function FormulaLab(props: {
           </>
         ) : (
           <>
-            {warnings.length > 0 && (
+            {(warnings.length > 0 || undo?.after === rows) && (
               <section className="card lab-warnings">
-                <h3>Cảnh báo và gợi ý ({warnings.length})</h3>
+                <div className="fix-head">
+                  <h3>Cảnh báo và gợi ý ({warnings.length})</h3>
+                  {warnings.some((w) => !w.advice) && (
+                    <button type="button" className="btn small" aria-expanded={fixing === 'all'} onClick={() => setFixing(fixing === 'all' ? null : 'all')}>Chỉnh sửa theo gợi ý</button>
+                  )}
+                </div>
+                {undo?.after === rows && (
+                  <p className="small fix-done" role="status">{undo.note} <button type="button" className="link-btn" onClick={undoFix}>Hoàn tác</button></p>
+                )}
+                {fixing === 'all' && <FixPanel problem={problem} ready={fixReady} onApply={applyFix} onClose={() => setFixing(null)} />}
+                {!warnings.length && <p className="small mb-0">Không còn cảnh báo nào.</p>}
                 <ul>
-                  {warnings.map((w, i) => (
-                    <li key={i} className={`sev sev-${w.severity}`}>
-                      <span className="sev-icon" aria-hidden>{SEV_GLYPH[w.severity]}</span>
-                      <div>
-                        <div><span className="sev-label">{SEVERITY_LABEL[w.severity]}</span> <strong>{w.title}</strong></div>
-                        <div className="small">{w.why}</div>
-                        {w.fix && (
-                          <div className="small sev-fix">
-                            Cách sửa: {w.fix}
-                            {w.add && ingById.has(w.add.id) && !rows.some((r) => r.id === w.add!.id) && (
-                              <button type="button" className="btn small secondary" onClick={() => addRow(w.add!.id, w.add!.pct)}>Thêm {vn(w.add.pct)}%</button>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    </li>
-                  ))}
+                  {warnings.map((w) => {
+                    const add = w.add && ingById.has(w.add.id) && !rows.some((r) => r.id === w.add!.id) ? w.add : null
+                    return (
+                      <li key={w.key} className={`sev sev-${w.severity}`}>
+                        <span className="sev-icon" aria-hidden>{SEV_GLYPH[w.severity]}</span>
+                        <div>
+                          <div><span className="sev-label">{SEVERITY_LABEL[w.severity]}</span> <strong>{w.title}</strong></div>
+                          <div className="small">{w.why}</div>
+                          {(w.fix || !w.advice) && (
+                            <div className="small sev-fix">
+                              {w.fix && <span>Cách sửa: {w.fix}</span>}
+                              {add ? <button type="button" className="btn small secondary" onClick={() => addRow(add.id, add.pct)}>Thêm {vn(add.pct)}%</button>
+                                : !w.advice && <button type="button" className="btn small secondary" aria-expanded={fixing === w.key} onClick={() => setFixing(fixing === w.key ? null : w.key)}>Tính cách sửa</button>}
+                            </div>
+                          )}
+                          {fixing === w.key && <FixPanel problem={problem} ready={fixReady} only={w.key} onApply={applyFix} onClose={() => setFixing(null)} />}
+                        </div>
+                      </li>
+                    )
+                  })}
                 </ul>
               </section>
             )}

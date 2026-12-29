@@ -5,14 +5,14 @@ import { TEMPLATE_CATEGORY_KEYS, isProTemplate, searchTemplates } from './templa
 import { foldName } from './ingredient-names.ts'
 import { vialShape, type VialShape } from './vial.ts'
 
-/** Danh sách Công thức bản dịu: 57 bản riêng, cùng những mẫu vốn đã dịu. Kiểm thử: scripts/check-gentle-formulas.mts. */
+/** Danh sách Công thức dịu nhẹ: 57 bản riêng, cùng những mẫu vốn đã dịu. Kiểm thử: scripts/check-gentle-formulas.mts. */
 
 export const gentleBySlug = (slug: string) => GENTLE_FORMULAS.find((g) => g.slug === slug) ?? null
 export const baseTemplate = (g: GentleFormula): FormulaTemplate | null => ('template' in g.from ? templateBySlug(g.from.template) : null)
-/** Bản dịu của một Công thức Pro cũng chỉ thành viên Pro xem được */
+/** Bản dịu nhẹ của một Công thức Pro cũng chỉ thành viên Pro xem được */
 export const isProGentle = (g: GentleFormula) => { const t = baseTemplate(g); return !!t && isProTemplate(t) }
 export const OPEN_GENTLE = GENTLE_FORMULAS.filter((g) => !isProGentle(g))
-/** Bản dịu dựng từ một mẫu, để trang mẫu dẫn sang */
+/** Bản dịu nhẹ dựng từ một mẫu, để trang mẫu dẫn sang */
 export const gentleOf = (template: string) => GENTLE_FORMULAS.filter((g) => 'template' in g.from && g.from.template === template)
 
 export const gentleItems = (g: GentleFormula): GentleItem[] => g.phases.flatMap((p) => p.items)

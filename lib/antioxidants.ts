@@ -183,7 +183,9 @@ export const NEEDS_CHELATOR = [
 /** Dầu nền mau ôi, lấy thẳng từ bảng dầu nền */
 export const FAST_OILS = OILS.filter((o) => o.keep === 'mau ôi').map((o) => o.id)
 
-const vn = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 2 })
+// Dựng sẵn bộ định dạng: phần tính cách sửa gọi hàng nghìn lần, toLocaleString dựng lại mỗi lần nên chậm gấp nhiều lần
+const number = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 })
+const vn = (x: number) => number.format(x)
 
 export type Issue = { id: string; title: string; why: string; fix: string }
 
