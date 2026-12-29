@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Icon from '@/components/Icon'
+import LangSwitch from '@/components/LangSwitch'
 import { createPublicClient } from '@/lib/supabase/server'
 import { CATEGORY_EN, PRODUCT_TYPE_EN, en } from '@/lib/en'
 
@@ -25,7 +26,7 @@ export default async function EnglishHome() {
 
   return (
     <article lang="en">
-      <nav className="chips lang-switch" aria-label="Language"><Link className="chip" href="/" hrefLang="vi">Tiếng Việt</Link><span className="chip active" aria-current="true">English</span></nav>
+      <LangSwitch bar />
       <header className="page-head">
         <span className="chip mint doc-eyebrow"><Icon name="science" /> Open formulas</span>
         <h1>OpenCosmetic: open cosmetic formulas</h1>

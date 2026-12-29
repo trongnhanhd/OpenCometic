@@ -18,6 +18,7 @@ import NavMenus from '@/components/NavMenus'
 import Icon from '@/components/Icon'
 import LoginLink from '@/components/auth/LoginLink'
 import LessonBar from '@/components/course/LessonBar'
+import LangSwitch from '@/components/LangSwitch'
 import LoginModal from '@/components/auth/LoginModal'
 import ProModal from '@/components/pro/ProModal'
 import NameNudge from '@/components/auth/NameNudge'
@@ -193,7 +194,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <strong>Pháp lý</strong>
                 <Link prefetch={false} href="/terms">Điều khoản sử dụng</Link>
                 <Link prefetch={false} href="/privacy">Quyền riêng tư</Link>
-                <Link prefetch={false} href="/en" hrefLang="en">English</Link>
+                <LangSwitch />
               </div>
             </div>
           </div>
