@@ -5,6 +5,7 @@ import Form from 'next/form'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import Icon from '@/components/Icon'
+import { IconFace } from '@/components/recipes/IconTool'
 import { loadMarketOpen } from '@/lib/market-open'
 import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe, type FullRecipe } from '@/lib/recipes'
@@ -352,7 +353,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
                 {toBuy.length > 0 && <CopyList text={text} />}
               </div>
             </div>
-            {toBuy.length === 0 && <p className="notice">Tủ đã có đủ cho các công thức này. Muốn trữ thêm thì bấm “Mua thêm” ở phần Đã có trong tủ.</p>}
+            {toBuy.length === 0 && <p className="notice">Tủ đã có đủ cho các công thức này. Muốn trữ thêm thì bấm <Icon name="add_shopping_cart" label="Mua thêm" /> ở phần Đã có trong tủ.</p>}
 
             {shopGroups.map((x) => (
               <div key={x.id} className="card shop-group">
@@ -451,10 +452,10 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
                 </div>
                 <ul className="tight-list small">
                   {owned.map((n) => (
-                    <li key={n.id} className="own-line">
+                    <li key={n.id} className="own-line buy-more">
                       <span>{n.name}{n.stock != null && <span className={n.short > 1e-9 ? 'warn-text' : 'muted'}> · còn {fmtNeed(Number(n.stock))}{n.short > 1e-9 && `, thiếu ${fmtNeed(n.short)}`}</span>}</span>
                       {n.extra ? <span className="muted nowrap">mua thêm {fmtNeed(n.extra)}</span>
-                        : <Link prefetch={false} className="nowrap" href={withItem(n.id)} scroll={false} replace aria-label={`Mua thêm ${n.name}`} title="Thêm 50 g vào giỏ, đổi số gam ở phần Trong giỏ"><Icon name="add" /> Mua thêm</Link>}
+                        : <Link prefetch={false} className="ico-tool" href={withItem(n.id)} scroll={false} replace aria-label={`Mua thêm 50 g ${n.name}`}><IconFace icon="add_shopping_cart" text="Mua thêm 50 g" /></Link>}
                     </li>
                   ))}
                 </ul>

@@ -4259,7 +4259,19 @@ body:has(.jbar) .tray-fab { bottom: 5.25rem; }
 .kit-foot-order > .error, .kit-foot-order > .btn { flex: 1 1 100%; justify-content: center; }
 .kit-pack { font-weight: 600; color: var(--ink); white-space: nowrap; }
 .kit-batches { color: var(--accent); }
+/* Nút Mua thêm chỉ có biểu tượng; chữ mở sang trái vì bảng cuộn ngang sẽ cắt phần thò xuống dưới hàng cuối */
+.buy-more { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.buy-more > .ico-tool { flex: none; min-width: 2.75rem; }
+@media (hover: hover) and (min-width: 641px) { .buy-more .ico-tip { top: 50%; left: auto; right: calc(100% + 0.35rem); transform: translateY(-50%); } }
 .own-line { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; }
+.own-line:has(> .ico-tool) { align-items: center; }
+.own-line + .own-line:has(> .ico-tool) { margin-top: 0.4rem; }
+/* Điện thoại: số gam dồn sát mép phải để các nút Mua thêm thẳng cột */
+@media (max-width: 640px) {
+  .shop-table tr.is-have { grid-template-columns: minmax(0, 1fr) auto; }
+  .shop-table tr.is-have td.num { min-width: 3.5rem; text-align: right; }
+  .shop-table tr.is-have td:nth-child(4) { text-align: left; }
+}
 .kit-items .kit-price { display: grid; justify-items: end; }
 .kit-items .kit-price .tiny { font-weight: 400; }
 .kit-closed input { display: none; }
