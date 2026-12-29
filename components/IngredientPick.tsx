@@ -209,10 +209,11 @@ export function IngredientName({ options, value, onType, onPick, onOpen, onFocus
 }
 
 /** IngredientPick cho form gửi lên máy chủ: gửi id trong trường `name`, tải danh sách khi người dùng bấm vào ô */
-export function IngredientField({ name, defaultId = '', defaultName = '', ...rest }: {
+export function IngredientField({ name, defaultId = '', defaultName = '', onChange, ...rest }: {
   name: string
   defaultId?: string
   defaultName?: string
+  onChange?: (id: string) => void
   exclude?: string[]
   required?: boolean
   placeholder?: string
@@ -230,7 +231,7 @@ export function IngredientField({ name, defaultId = '', defaultName = '', ...res
     <>
       <input type="hidden" name={name} value={sel.id} />
       <IngredientPick
-        {...rest} options={options ?? []} value={sel.id} name={sel.name} onOpen={load} onPick={(id, n) => setSel({ id, name: n })}
+        {...rest} options={options ?? []} value={sel.id} name={sel.name} onOpen={load} onPick={(id, n) => { setSel({ id, name: n }); onChange?.(id) }}
         status={options ? undefined : failed ? 'Chưa tải được danh sách. Bấm ra ngoài rồi bấm lại để thử lại.' : 'Đang tải danh sách…'}
       />
     </>
