@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react'
+import { flushSync } from 'react-dom'
 import { IconButton } from '@/components/NavIcon'
 import { saveRecipeAction } from '@/app/recipes/editor-actions'
 import { COST, DIFFICULTY, SKIN, label } from '@/lib/labels'
@@ -522,18 +523,18 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
     unpriced: costItems.filter((i) => !prices.has(i.id)).length,
     badClaims,
   }, skipped, slug && !changed.length ? slug : undefined, slug ? { ...progress, changed: changed.map((i) => STOPS[i].key) } : undefined)
-  /** Đưa người dùng tới đúng chỗ của việc cần làm, đặt con trỏ vào ô trống đầu tiên và làm nổi khung đó */
+  /**
+   * Đưa người dùng tới đúng chỗ của việc cần làm, đặt con trỏ vào ô trống đầu tiên (mục chỉ có một ô thì vào ô đó dù đã có chữ) và làm nổi khung đó.
+   * Phải làm ngay trong lượt bấm: iPhone chỉ mở bàn phím khi con trỏ được đặt trước lúc lượt bấm kết thúc.
+   */
   function point(id: string) {
-    setTimeout(() => {
-      const el = document.getElementById(id)
-      if (!el) return
-      reveal(el)
-      setTimeout(() => {
-        const fields = [...el.querySelectorAll<HTMLInputElement>('input:not([type=checkbox]):not([type=radio]), textarea')]
-        ;(fields.find((f) => !f.value && f.offsetParent) ?? null)?.focus({ preventScroll: true })
-        el.animate([{ boxShadow: '0 0 0 3px var(--accent)' }, { boxShadow: '0 0 0 3px transparent' }], { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1600, easing: 'ease-in' })
-      }, 60)
-    }, 0)
+    flushSync(() => {})
+    const el = document.getElementById(id)
+    if (!el) return
+    flushSync(() => reveal(el))
+    const fields = [...el.querySelectorAll<HTMLInputElement>('input:not([type=checkbox]):not([type=radio]), textarea')].filter((f) => f.offsetParent)
+    ;(fields.find((f) => !f.value) ?? (fields.length === 1 ? fields[0] : null))?.focus({ preventScroll: true })
+    el.animate([{ boxShadow: '0 0 0 3px var(--accent)' }, { boxShadow: '0 0 0 3px transparent' }], { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1600, easing: 'ease-in' })
   }
   function act(a: Act) {
     if (a.do === 'step') goTo(a.step)

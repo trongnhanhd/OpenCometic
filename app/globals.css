@@ -4886,3 +4886,7 @@ html:has(.lesson-bar) { scroll-padding-bottom: 6rem; }
   .lesson-bar p { flex: 1; }
 }
 @media print { .lesson-bar { display: none; } }
+
+/* iPhone tự phóng to trang khi chạm vào ô có chữ nhỏ hơn 16px, làm trang lệch và cắt hai mép */
+@media (pointer: coarse) { :is(input:not([type=checkbox], [type=radio], [type=file], [type=range]), select, textarea) { font-size: max(16px, 1rem) !important; } }
+#ed-ten { border-radius: var(--radius-sm); }

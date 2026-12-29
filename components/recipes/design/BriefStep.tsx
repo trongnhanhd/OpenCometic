@@ -18,7 +18,7 @@ export default function BriefStep({ s, set, toggle, setDesign }: {
     <>
       <fieldset id="ed-info">
         <legend>Sản phẩm</legend>
-        <label className="wide">Tên công thức *<input required minLength={3} value={s.title_vi} onChange={(e) => set('title_vi', e.target.value)} placeholder="Ví dụ: Gel dưỡng ẩm cho da dầu" /></label>
+        <label className="wide" id="ed-ten">Tên công thức *<input required minLength={3} value={s.title_vi} onChange={(e) => set('title_vi', e.target.value)} placeholder="Ví dụ: Gel dưỡng ẩm cho da dầu" /></label>
         <label>Nhóm
           <select value={s.category} onChange={(e) => set('category', e.target.value)}>
             {Object.entries(CATEGORY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}

@@ -72,7 +72,7 @@ export function editorChecks(e: ChecksInput): Criterion[] {
   const guard = e.water && e.oil ? 'Có chất bảo quản và chống oxy hoá' : e.water ? 'Có chất bảo quản' : e.oil ? 'Có chất chống oxy hoá' : 'Không cần chất bảo quản'
 
   const info: Todo[] = []
-  if (e.title.trim().length < 3) info.push({ text: 'Chưa có tên công thức', act: show('ed-info') })
+  if (e.title.trim().length < 3) info.push({ text: e.title.trim() ? 'Tên công thức cần ít nhất 3 chữ cái' : 'Chưa có tên công thức', act: show('ed-ten') })
   if (!e.regions) info.push({ text: 'Chưa chọn khu vực pháp lý', act: show('ed-law') })
   if (!e.steps) info.push({ text: 'Chưa có bước làm', act: show('ed-steps') })
   if (e.water && !e.hasPh) info.push({ text: 'Chưa có khoảng pH mục tiêu', act: show('ed-ph') })
