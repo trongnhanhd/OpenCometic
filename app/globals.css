@@ -1295,7 +1295,12 @@ label.field input, label.field textarea { font-weight: 400; background: var(--su
 }
 .batch-card { margin-bottom: 1rem; display: grid; gap: 0.5rem; }
 .week-track { list-style: none; padding: 0; margin: 0.4rem 0; display: flex; gap: 0; }
-.week-track li { flex: 1; display: grid; justify-items: center; gap: 0.1rem; position: relative; text-align: center; }
+/* Nhãn mốc luôn trên một dòng, khung hẹp thì bớt chữ */
+.week-track { container-type: inline-size; }
+.week-lb { white-space: nowrap; }
+@container (max-width: 30rem) { .week-soon { display: none; } .week-lb { font-size: var(--t-xs); } }
+@container (max-width: 20rem) { .week-done { display: none; } }
+.week-track li { flex: 1; min-width: 0; display: grid; justify-items: center; gap: 0.1rem; position: relative; text-align: center; }
 .week-track li::before { content: ''; position: absolute; top: 17px; left: -50%; right: 50%; height: 2px; background: var(--line); z-index: 0; }
 .week-track li:first-child::before { display: none; }
 .week-track .dot { width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; font-size: var(--t-sm); background: var(--surface-low); border: 2px solid var(--line); position: relative; z-index: 1; }
@@ -1939,9 +1944,14 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .batch-fields .grow input { width: 100%; }
 .batch-check-form .check-chips { align-items: center; }
 .batch-check-form .check-chips .btn { margin-left: auto; }
-.batch-delete { margin-top: 0.6rem; }
-.batch-delete .btn { display: inline-flex; gap: 0.3rem; align-items: center; }
-.batch-delete .icon { font-size: 18px; }
+.batch-note > b { font-weight: 400; color: var(--ink); white-space: pre-line; }
+@media (max-width: 640px) { .batch-long { display: none; } }
+/* Ghi nhật ký bên trái, xoá mẻ bên phải, cùng một dòng; mở form thì form vẫn rộng hết khung */
+.batch-acts { position: relative; min-height: 2.25rem; }
+.batch-acts > details > summary { min-height: 2.25rem; max-width: calc(100% - 7rem); }
+.batch-acts > .ico-tool { position: absolute; top: 0; right: 0; flex-direction: row; gap: 0.3rem; min-width: 2.75rem; min-height: 2.25rem; padding: 0.1rem 0.6rem; color: var(--danger); }
+.batch-acts > .ico-tool .icon { font-size: 20px; }
+.batch-acts > .ico-tool .ico-tip { left: auto; right: 0; transform: none; }
 .due-card { background: var(--warn-bg); border-color: transparent; color: var(--warn); }
 .due-card > .icon { color: var(--warn); }
 .req-admin { margin-bottom: 1rem; }

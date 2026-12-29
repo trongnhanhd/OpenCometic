@@ -40,6 +40,13 @@ export function dueWeeks(madeOn: string, done: number[], today = new Date()): nu
   return CHECK_WEEKS.filter((w) => days >= w * 7 && !done.includes(w))
 }
 
+/** Ngày hẹn kiểm tra tuần w, viết gọn ngày/tháng: "5/1" */
+export function weekDate(madeOn: string, w: number): string {
+  const d = new Date(`${madeOn}T00:00:00Z`)
+  d.setUTCDate(d.getUTCDate() + w * 7)
+  return `${d.getUTCDate()}/${d.getUTCMonth() + 1}`
+}
+
 /** Nhãn chọn công thức khi thêm mẻ: tên công thức, thêm đường dẫn nếu trùng tên. */
 export function recipeChoices(rows: { id: string; slug: string; title_vi: string }[]) {
   const count = new Map<string, number>()
