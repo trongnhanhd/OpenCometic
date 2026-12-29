@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Icon from './Icon'
 import { IngredientField } from './IngredientPick'
+import SourceField from './SourceField'
 import { FORUM_CATEGORIES, FORUM_CATEGORY, FORUM_TEMPLATE, SUBJECT_KIND, SUBJECT_KINDS } from '@/lib/forum'
 import { seoChecks, suggestDescription, type SeoLevel } from '@/lib/seo-score'
 
@@ -55,6 +56,7 @@ export default function ForumPostForm({
   const [body, setBody] = useState(initial.body ?? '')
   const [desc, setDesc] = useState(initial.seo_description ?? '')
   const [sourceUrl, setSourceUrl] = useState(initial.source_url ?? '')
+  const [ingId, setIngId] = useState(initial.ingredient_id ?? '')
   const [rating, setRating] = useState(initial.rating ?? 0)
   const [kind, setKind] = useState(initial.subject_kind ?? 'product')
   const isReview = (editing ? initial.category : category) === 'review'
@@ -131,10 +133,7 @@ export default function ForumPostForm({
         <input name="seo_description" maxLength={300} value={desc} onChange={(e) => setDesc(e.target.value)} placeholder="1–2 câu tóm tắt bài, khoảng 150 ký tự" />
       </label>
 
-      <label className="field">
-        <span>Liên kết nguồn <span className="muted">{editing ? '' : '(bắt buộc với Luật và quy định, Tin tức)'}</span></span>
-        <input name="source_url" type="url" pattern="https?://.+" maxLength={1000} value={sourceUrl} onChange={(e) => setSourceUrl(e.target.value)} placeholder="https://…" />
-      </label>
+      <SourceField value={sourceUrl} onChange={setSourceUrl} query={{ category, title, body, ingredientId: ingId }} auto={!editing} />
 
       {!editing && (
         <div className="form-row">
@@ -149,7 +148,7 @@ export default function ForumPostForm({
           )}
           <label className="field">
             <span>Về nguyên liệu / hoạt chất <span className="muted">(không bắt buộc)</span></span>
-            <IngredientField name="ingredient_id" defaultId={initial.ingredient_id ?? ''} defaultName={ingredientName} placeholder="Không gắn nguyên liệu" />
+            <IngredientField name="ingredient_id" defaultId={initial.ingredient_id ?? ''} defaultName={ingredientName} onChange={setIngId} placeholder="Không gắn nguyên liệu" />
           </label>
         </div>
       )}

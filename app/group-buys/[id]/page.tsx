@@ -98,7 +98,7 @@ export default async function GroupBuyPage({ params }: { params: Promise<{ id: s
           <dl className="kv">
             <dt>Nguyên liệu</dt><dd><Link href={`/ingredients/${g.ingredient_id}`}>{g.ingredient?.name_vi}</Link> <span className="muted small mono">{g.ingredient?.inci_name}</span></dd>
             <dt>Cửa hàng</dt><dd>{g.supplier ? <Link href={`/suppliers/${g.supplier.id}`}>{g.supplier.name}</Link> : 'Người tổ chức sẽ ghi trong ghi chú'}</dd>
-            <dt>Mỗi phần</dt><dd>Tối thiểu {fmtAmount(g.min_join_g)}, ví dụ 50 g ≈ {formatVnd(gbShareVnd(g, 50))}, 100 g ≈ {formatVnd(gbShareVnd(g, 100))}</dd>
+            <dt>Mỗi phần</dt><dd>Tối thiểu {fmtAmount(g.min_join_g)}, ví dụ {[1, 2].map((n) => `${fmtAmount(g.min_join_g * n)} ≈ ${formatVnd(gbShareVnd(g, g.min_join_g * n))}`).join(', ')}</dd>
             {retailPerG && <><dt>Mua lẻ</dt><dd>{per100g(retailPerG)} / 100 g (trung vị báo giá gói nhỏ hơn ở các cửa hàng) · <Link href={`/ingredients/${g.ingredient_id}#noi-mua`}>xem giá</Link></dd></>}
             <dt>Tổng tiền</dt><dd>{formatVnd(gbTotalVnd(g))} chia theo gam, làm tròn lên nghìn đồng</dd>
           </dl>

@@ -43,7 +43,8 @@ async function shopOrders(kind: KitOrder['kind'], db: Db, tt: string | undefined
   const active = KIT_FILTERS.find((f) => f.key === tt)?.key ?? TO_PACK
   const pick = (key: string, columns: string, head: boolean) => {
     const base = db.from('kit_orders').select(columns, head ? { count: 'exact', head } : undefined).eq('kind', kind)
-    const rows = key === TO_PACK ? base.or(TO_SHIP) : base.eq('status', key)
+    // Đơn COD không chờ chuyển tiền: nằm ở mục Cần đóng gói, như bên người mua
+    const rows = key === TO_PACK ? base.or(TO_SHIP) : key === 'PENDING_PAYMENT' ? base.eq('status', key).eq('payment_method', 'VIETQR') : base.eq('status', key)
     return q ? rows.ilike('payment_code', `%${q}%`) : rows
   }
   // Việc cần làm: đơn cũ trước. Đơn đã xong: đơn mới trước

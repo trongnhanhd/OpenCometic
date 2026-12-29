@@ -208,7 +208,7 @@ export default function SubmitRecipeForm({ initial, slug: firstSlug, fromLab = f
                 {p.items.map((it, ii) => {
                   const ing = ingOf.get(it.ingredient_id)
                   const auto = autoWater && it.is_qs && it.ingredient_id === WATER
-                  const usual = ing && typicalText(ing.typical_min, ing.typical_max)?.replaceAll('.', ',')
+                  const usual = ing && typicalText(ing.typical_min, ing.typical_max)
                   return (
                     <li key={it.key}>
                       <div>

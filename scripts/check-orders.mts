@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { CARRIERS, SELF_SHIP, commissionOf, memberGroup, orderGroupOf, BUYER_GROUPS, SELLER_GROUPS, shopGroup, weighList } from '../lib/my-orders.ts'
 import { groupShare, withMe, madeFrom, madeGrams, madePrice, madeSizes, madeTotals, nearestSize, type MadeGroup, type MadeQuote } from '../lib/made.ts'
+import { orderTitle } from '../lib/kit-orders.ts'
 import { TooSlow, inTime } from '../lib/in-time.ts'
 import { isPayCode, payLeft, showCode, transferMemo } from '../lib/payment.ts'
 
@@ -29,6 +30,14 @@ assert.equal(orderGroupOf('cho-tra', BUYER_GROUPS), 'cho-tra')
 assert.equal(orderGroupOf('cho-tra', SELLER_GROUPS), null, 'tab người bán không có mục chờ thanh toán')
 assert.equal(orderGroupOf('la', BUYER_GROUPS), null)
 assert.ok(CARRIERS.includes(SELF_SHIP))
+
+// Đơn đặt từ trang Đi chợ hiện đúng tên công thức thay vì tên chung
+const titled = (note: string | null, recipe_title = 'Công thức tự phối') => orderTitle({ recipe_title, note })
+assert.equal(titled('Đi chợ cho “Toner niacinamide 4%”'), 'Toner niacinamide 4%')
+assert.equal(titled('Đi chợ cho “Toner “dịu” 4%”. Giao giờ hành chính'), 'Toner “dịu” 4%')
+assert.equal(titled('Đặt từ Giỏ đi chợ. Gọi trước'), 'Giỏ đi chợ')
+for (const note of [null, '', 'Giao buổi tối']) assert.equal(titled(note), 'Công thức tự phối')
+assert.equal(titled('Đi chợ cho “A”', 'Kem B'), 'Kem B', 'đơn có tên riêng thì giữ nguyên')
 
 assert.equal(commissionOf(300000, 30000, 10), 27000)
 assert.equal(commissionOf(99999, 0, 7), 6999, 'bỏ phần lẻ')
