@@ -1,9 +1,9 @@
 /**
- * Công thức bản dịu: biến thể nhẹ của các mẫu công thức và công thức mở, cùng vài món dựng mới.
+ * Công thức dịu nhẹ: biến thể nhẹ của các mẫu công thức và công thức mở, cùng vài món dựng mới.
  * Quy tắc chung: không hương liệu, không chất từ lúa mì, lúa mạch, yến mạch; ít dầu và bơ cho trời nóng ẩm; dùng dạng êm của hoạt chất
  * (không retinol, không axit đậm). Bản trên giấy, chưa pha thử, nên trang luôn ghi rõ.
  *
- * Bản dịu của một Công thức Pro cũng chỉ thành viên Pro xem được (lib/gentle-list.ts).
+ * Bản dịu nhẹ của một Công thức Pro cũng chỉ thành viên Pro xem được (lib/gentle-list.ts).
  * Không nhập giá trị nào để kiểm thử chạy thẳng bằng Node: scripts/check-gentle-formulas.mts.
  */
 import type { TemplateCategory } from './formula-templates.ts'
@@ -144,7 +144,7 @@ export const GENTLE_FORMULAS: GentleFormula[] = [
     ],
   },
   {
-    slug: 'sua-rua-mat-gel-diu', name: 'Sữa rửa mặt gel, bản dịu',
+    slug: 'sua-rua-mat-gel-diu', name: 'Sữa rửa mặt gel, bản dịu nhẹ',
     category: 'lam-sach', productType: 'rinse_off', from: { template: 'sua-rua-mat' }, ph: [5, 5.2], pao: 3, batch: 100,
     summary: 'Ít chất làm sạch, nhiều glycerin, rửa xong đỡ căng rít.',
     change: 'Nguyên liệu làm sạch giảm từ 25% còn 18%, glycerin tăng lên 5%. Gôm tăng nhẹ vì ít chất làm sạch thì gel loãng hơn.',

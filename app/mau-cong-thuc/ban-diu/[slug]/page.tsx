@@ -37,7 +37,7 @@ export default async function GentleFormulaPage({ params }: Props) {
   const path = `${GENTLE_PATH}/${g.slug}`
   const crumbs = (
     <nav className="crumbs small no-print" aria-label="Đường dẫn">
-      <Link href="/mau-cong-thuc">Mẫu công thức</Link><span aria-hidden="true">/</span><Link href={GENTLE_PATH}>Bản dịu</Link><span aria-hidden="true">/</span>
+      <Link href="/mau-cong-thuc">Mẫu công thức</Link><span aria-hidden="true">/</span><Link href={GENTLE_PATH}>Dịu nhẹ</Link><span aria-hidden="true">/</span>
       <Link href={gentleHref({ loai: g.category })}>{TEMPLATE_CATEGORIES[g.category].label}</Link><span aria-hidden="true">/</span><span>{g.name}</span>
     </nav>
   )
@@ -51,10 +51,10 @@ export default async function GentleFormulaPage({ params }: Props) {
           <p className="lead">{g.summary}</p>
         </header>
         <div className="card paywall">
-          <p className="mt-0">Đây là bản dịu của một Công thức Pro. Thành viên Pro xem được số gam từng chất, pH, các bước pha và mở thẳng trong phòng pha chế.</p>
+          <p className="mt-0">Đây là bản dịu nhẹ của một Công thức Pro. Thành viên Pro xem được số gam từng chất, pH, các bước pha và mở thẳng trong phòng pha chế.</p>
           {user ? <Link className="btn" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link> : <Link className="btn" href={`/login?next=${path}`}>Đăng nhập để nâng cấp Pro</Link>}
         </div>
-        <p className="small"><Link href={GENTLE_PATH}>← Xem các công thức bản dịu miễn phí</Link></p>
+        <p className="small"><Link href={GENTLE_PATH}>← Xem các công thức dịu nhẹ miễn phí</Link></p>
       </>
     )
   }
@@ -72,7 +72,7 @@ export default async function GentleFormulaPage({ params }: Props) {
       : 'read' in g.from ? { href: g.from.read, label: 'Đọc thêm', title: g.from.title } : null
   const page = (
     <>
-      <JsonLd data={breadcrumbLd([['Mẫu công thức', '/mau-cong-thuc'], ['Bản dịu', GENTLE_PATH], [g.name, path]])} />
+      <JsonLd data={breadcrumbLd([['Mẫu công thức', '/mau-cong-thuc'], ['Dịu nhẹ', GENTLE_PATH], [g.name, path]])} />
       {!pro && (
         <JsonLd data={howToLd({
           name: `Cách làm ${g.name}`, description: g.summary, path, steps: g.steps.map((text) => ({ text })), tools: [],
@@ -82,7 +82,7 @@ export default async function GentleFormulaPage({ params }: Props) {
       {crumbs}
       <header className="recipe-hero">
         <div className="recipe-hero-text">
-          <span className="chip doc-eyebrow"><Icon name={pro ? 'auto_awesome' : 'spa'} /> {pro ? 'Công thức Pro, bản dịu' : 'Bản dịu'}</span>
+          <span className="chip doc-eyebrow"><Icon name={pro ? 'auto_awesome' : 'spa'} /> {pro ? 'Công thức Pro, bản dịu nhẹ' : 'Công thức dịu nhẹ'}</span>
           <h1>{g.name}</h1>
           <p className="lead">{g.summary}</p>
           <div className="chips">
@@ -136,7 +136,7 @@ export default async function GentleFormulaPage({ params }: Props) {
         <p>{g.change}</p>
         {from && <p className="small no-print">{from.label}: <Link href={from.href}>{from.title}</Link></p>}
       </article>
-      <p className="small no-print mt-l"><Link href={gentleHref({ loai: g.category })}>← Công thức bản dịu cùng loại</Link></p>
+      <p className="small no-print mt-l"><Link href={gentleHref({ loai: g.category })}>← Công thức dịu nhẹ cùng loại</Link></p>
     </>
   )
   // Bản Pro: chặn sao chép, đóng dấu chìm tên người xem như mẫu gốc

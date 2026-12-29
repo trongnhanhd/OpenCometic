@@ -34,7 +34,7 @@ export default async function TemplatesPage({ searchParams }: { searchParams: Pr
           <>
             <p className="small muted">{[found.length > stop && `${found.length - stop} mẫu cơ bản`, stop && `${stop} loại không nên tự làm`].filter(Boolean).join(', ')}</p>
             <div className="row wrap-row">
-              {gentle > 0 && <Link className="btn secondary small" href={gentleHref(filters)}><Icon name="spa" /> {gentle} công thức bản dịu</Link>}
+              {gentle > 0 && <Link className="btn secondary small" href={gentleHref(filters)}><Icon name="spa" /> {gentle} công thức dịu nhẹ</Link>}
               {pro > 0 && <Link className="btn secondary small" href={proTemplatesHref(filters)}><Icon name="auto_awesome" /> Xem {pro} công thức Pro{filters.loai ? ' cùng loại' : ''}</Link>}
             </div>
           </>
@@ -43,7 +43,7 @@ export default async function TemplatesPage({ searchParams }: { searchParams: Pr
       <p className="muted small">
         Khoảng % là mức thường gặp trong pha chế thủ công và tài liệu nhà cung cấp, không phải giới hạn pháp lý. Liều tối đa từng chất xem trong
         <Link href="/ingredients"> thư viện nguyên liệu</Link> và <Link href="/legal">quy định 6 khu vực</Link>. Muốn bản nhẹ, không hương liệu, có sẵn số gam thì xem
-        <Link href="/mau-cong-thuc/ban-diu"> Công thức bản dịu</Link>.
+        <Link href="/mau-cong-thuc/ban-diu"> Công thức dịu nhẹ</Link>.
       </p>
     </>
   )

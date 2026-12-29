@@ -149,7 +149,7 @@ export default async function TemplatePage({ params }: Props) {
       </header>
 
       {gentleOf(t.slug).map((g) => (
-        <p key={g.slug} className="small no-print"><Icon name="spa" /> Có bản dịu: <Link href={`${GENTLE_PATH}/${g.slug}`}>{g.name}</Link></p>
+        <p key={g.slug} className="small no-print"><Icon name="spa" /> Có bản dịu nhẹ: <Link href={`${GENTLE_PATH}/${g.slug}`}>{g.name}</Link></p>
       ))}
       {t.idea && (
         <div className="card tonal template-idea">

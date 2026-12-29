@@ -6,26 +6,31 @@ import { useEffect, useMemo, useRef, useState, useTransition, type FormEvent, ty
 import { createLabProfile } from '@/app/lab/actions'
 import type { BuyMap } from '@/lib/buy-links'
 import { DEFAULT_KIT, withOffer, type Offer } from '@/lib/costing'
-import { indexLimits, OPEN_AREAS, type DesignData } from '@/lib/design'
-import { calculateBatch, type BatchIngredient, type BatchInput } from '@/lib/lab-batch'
+import { OPEN_AREAS, type DesignData } from '@/lib/design'
+import { calculateBatch, type BatchInput } from '@/lib/lab-batch'
+import { fillTo100 } from '@/lib/lab-fill'
+import { batchToLab, bySeverity, legalRules, toBatch } from '@/lib/lab-warnings'
+import type { FixPlan, FixProblem } from '@/lib/lab-fix'
 import { CATEGORY, CONCERN, CONCERN_SHORT, PREFERENCE, PREFERENCE_SHORT, SENSITIVITY, SKIN_TYPE, label } from '@/lib/labels'
 import { PLAN_CAPS } from '@/lib/plans'
 import { calculateLiveFormulaSkinMatch, type LiveTip } from '@/lib/live-skin-match'
 import { ACTIVES, buildSkeleton, type ProfileInput } from '@/lib/skin-research'
 import {
-  SEVERITY_LABEL, SEV_ORDER, activeDoses, buildWarnings, encodeRows, mergeRows, traitDoses,
+  SEVERITY_LABEL, activeDoses, buildWarnings, encodeRows, mergeRows, traitDoses,
   type LabData, type LabIngredient, type LabRow, type ProductType, type Warning,
 } from '@/lib/lab'
 import type { LoginWhy } from '@/lib/login-prompt'
 import { rememberDraft, rememberLab, takeDraft } from '@/lib/lab-memory'
-import { CostCard, WeighCard, batchToLab } from './BatchBlock'
-import Icon from '../Icon'
+import { CostCard, WeighCard } from './BatchBlock'
+import Icon, { type IconName } from '../Icon'
 import LoginLink from '../auth/LoginLink'
 import LabAnalysis from './LabAnalysis'
 import LiveSkinBar from './LiveSkinBar'
 import { useSkinProfile } from '../skin/SkinProfileProvider'
 import KitDrawer from '../kit/KitDrawer'
 import MadeLink from '../made/MadeLink'
+import { IconFace } from '../recipes/IconTool'
+import FixPanel from './FixPanel'
 import IngredientPick, { loadFullList } from '../IngredientPick'
 import { pickOptions } from '@/lib/ingredient-pick'
 
@@ -44,9 +49,6 @@ const MANUAL: ProfileInput = {
 }
 /** Một bộ kit; các mức còn lại như trình soạn công thức */
 const START_KIT: BatchInput['kit'] = { sets: 1, packaging: DEFAULT_KIT.packaging, labor: DEFAULT_KIT.labor, margin: DEFAULT_KIT.margin, waste: DEFAULT_KIT.waste, ship: DEFAULT_KIT.ship, buy: DEFAULT_KIT.buy }
-const toBatch = (i: LabIngredient): BatchIngredient => ({
-  id: i.id, name_vi: i.name_vi, inci_name: i.inci, functions: i.functions, allergens: i.allergens, phase_hint: i.phase_hint, typical_use_min: i.typical_min, typical_use_max: i.typical_max,
-})
 const SEV_GLYPH: Record<Warning['severity'], string> = { critical: '✕', serious: '!', warning: '▲', info: 'i' }
 
 export default function FormulaLab(props: {
@@ -146,9 +148,10 @@ export default function FormulaLab(props: {
   const { scores, fit } = live
   const doses = useMemo(() => traitDoses(items, data, pt), [items, data, pt])
   const actives = useMemo(() => activeDoses(items, data, pt), [items, data, pt])
+  const legal = useMemo(() => legalRules(rules ?? { extra: {}, limits: [], areas: [] }, OPEN_AREAS), [rules])
   const ctx = useMemo(() => ({
-    limits: indexLimits(rules?.limits ?? []), areas: (rules?.areas ?? []).filter((a) => OPEN_AREAS.includes(a.code)), covers: rules?.covers ?? {}, offers, owned: new Set(props.owned),
-  }), [rules, offers, props.owned])
+    ...legal, offers, owned: new Set(props.owned),
+  }), [legal, offers, props.owned])
   const batch = useMemo(() => calculateBatch(
     { items: items.map((x) => ({ id: x.ing.id, pct: x.pct })), batchG, kind: pt, category, title: airborne ? 'xịt' : '', ph, kit },
     { ...ctx, ingredients: new Map(items.map((x) => [x.ing.id, toBatch(x.ing)])) },
@@ -156,8 +159,8 @@ export default function FormulaLab(props: {
   const warnings = useMemo(() => {
     const own = buildWarnings({ items, data, pt, ph, profile, fit, scores, legalChecked: !!rules })
     // Chưa có giới hạn thì chưa kết luận được gì từ phép kiểm của mẻ
-    return rules ? [...batchToLab(batch), ...own].sort((a, b) => SEV_ORDER.indexOf(a.severity) - SEV_ORDER.indexOf(b.severity)) : own
-  }, [items, data, pt, ph, profile, fit, scores, rules, batch])
+    return rules ? [...batchToLab(batch.warnings, (id) => ingById.get(id)?.name_vi), ...own].sort(bySeverity) : own
+  }, [items, data, pt, ph, profile, fit, scores, rules, batch, ingById])
   const weakPreservative = useMemo(() => batch.warnings.filter((w) => w.code === 'weak_preservative').map((w) => w.message), [batch])
   const total = rows.reduce((s, r) => s + (r.id ? r.pct : 0), 0)
   const needed: Record<string, string[]> = {}
@@ -208,7 +211,8 @@ export default function FormulaLab(props: {
   const loadRows = (list: { id: string; pct: number }[]) => {
     const next = list.map((r) => ({ key: newKey(), id: r.id, pct: r.pct }))
     setRows(next)
-    setPctText(Object.fromEntries(next.map((r) => [r.key, vn(r.pct, 3)])))
+    setPctText(Object.fromEntries(next.map((r) => [r.key, r.pct ? vn(r.pct, 3) : ''])))
+    return next
   }
   const addRow = (id = '', pct = 0) => {
     if (id && rows.some((r) => r.id === id)) return
@@ -220,12 +224,6 @@ export default function FormulaLab(props: {
     setPctText((m) => ({ ...m, [key]: pct ? vn(pct, 3) : '', ...(water ? { [water.key]: vn(wPct, 3) } : {}) }))
   }
   const removeRow = (key: string) => setRows((rs) => rs.filter((r) => r.key !== key))
-  const fillWater = () => {
-    const w = rows.find((r) => r.id === 'ing_aqua')
-    if (!w) return addRow('ing_aqua', Math.max(0, Math.round((100 - total) * 1000) / 1000))
-    const pct = Math.max(0, Math.round((w.pct + 100 - total) * 1000) / 1000)
-    setPct(w.key, vn(pct, 3))
-  }
   /** Theo gợi ý của thanh chỉ số: giảm một chất, thêm nước cho đủ 100% nhưng không thêm quá phần vừa bớt */
   const applyTip = (t: LiveTip) => {
     const first = rows.find((r) => r.id === t.id)
@@ -236,6 +234,34 @@ export default function FormulaLab(props: {
     loadRows(rows.filter((r) => r.id && (r === first || r.id !== t.id)).map((r) => ({
       id: r.id, pct: r === first ? t.to : r === water ? Math.round((r.pct + add) * 1000) / 1000 : r.pct,
     })))
+  }
+  // Chỉnh sửa theo gợi ý: đang mở cho cả công thức hay cho riêng một cảnh báo (theo key)
+  const [fixing, setFixing] = useState<string | null>(null)
+  /** Bảng trước khi máy sửa, điền hoặc xoá hết, để hoàn tác; `at`: báo ở mục nào. Người dùng tự sửa tiếp thì thôi mời hoàn tác */
+  const [undo, setUndo] = useState<{ rows: { id: string; pct: number }[]; phText: string; after: LabRow[]; note: string; at: 'warnings' | 'formula' } | null>(null)
+  const [needConcern, setNeedConcern] = useState(false)
+  const problem = useMemo((): FixProblem => ({ rows, ph, pt, category, airborne, profile, data, rules: rules && legal }), [rows, ph, pt, category, airborne, profile, data, rules, legal])
+  // Đủ danh sách nguyên liệu và giới hạn pháp lý mới tính, không thì cách sửa thiếu chất để thay
+  const fixReady = (!!full || loadFailed) && (!!rules || rulesFailed)
+  const applyFix = (plan: FixPlan, note: string) => {
+    // Chất đã chọn mà chưa điền tỷ lệ thì giữ nguyên trong bảng
+    const after = loadRows([...plan.rows, ...rows.filter((r) => r.id && !(r.pct > 0) && !plan.rows.some((x) => x.id === r.id)).map((r) => ({ id: r.id, pct: 0 }))])
+    if (plan.phChange) setPhText(vn(plan.phChange.to))
+    setUndo({ rows, phText, after, note, at: 'warnings' })
+    setFixing(null)
+  }
+  /** Bấm khi đã đủ và không còn ô trống thì null: nút mờ đi */
+  const filled = useMemo(() => fillTo100(rows, ingById), [rows, ingById])
+  const fill100 = () => { if (filled) setUndo({ rows, phText, after: loadRows(filled.rows), note: filled.note, at: 'formula' }) }
+  const clearAll = () => setUndo({ rows, phText, after: loadRows([]), note: 'Đã xoá hết bảng.', at: 'formula' })
+  const undone = (at: 'warnings' | 'formula') => undo?.after === rows && undo.at === at && (
+    <p className="small fix-done" role="status">{undo.note} <button type="button" className="link-btn" onClick={undoFix}>Hoàn tác</button></p>
+  )
+  const undoFix = () => {
+    if (!undo) return
+    loadRows(undo.rows)
+    setPhText(undo.phText)
+    setUndo(null)
   }
   const loadSkeleton = async () => {
     const sk = buildSkeleton(profile)
@@ -300,10 +326,10 @@ export default function FormulaLab(props: {
   const editorHref = `/recipes/new?lab=${encodeURIComponent(encodeRows(rows))}&pt=${pt}${ph != null ? `&ph=${ph}` : ''}`
   const profileName = profiles.find((p) => p.id === profileId)?.name
   /** Việc cần tài khoản: khách bấm thì mở hộp đăng nhập tại chỗ, vào xong tới thẳng nơi đó với công thức đang nhập */
-  const actions: { why: LoginWhy; href: string; text: string }[] = [
-    { why: 'lab-save', href: editorHref, text: 'Lưu công thức' },
-    { why: 'lab-sheet', href: `/lab/phieu?${query}`, text: 'Xuất phiếu pha chế' },
-    { why: 'lab-share', href: '/recipes/dong-gop?tu=lab', text: 'Đóng góp cho cộng đồng' },
+  const actions: { why: LoginWhy; href: string; text: string; icon: IconName }[] = [
+    { why: 'lab-save', href: editorHref, text: 'Lưu công thức', icon: 'save' },
+    { why: 'lab-sheet', href: `/lab/phieu?${query}`, text: 'Xuất phiếu pha chế', icon: 'print' },
+    { why: 'lab-share', href: '/recipes/dong-gop?tu=lab', text: 'Đóng góp cho cộng đồng', icon: 'groups' },
   ]
   const shoppingHref = `/shopping?d=${encodeURIComponent(encodeRows(rows))}&dg=${Math.round(batchG)}&dn=${encodeURIComponent('Bản nháp phòng pha chế')}`
 
@@ -423,14 +449,13 @@ export default function FormulaLab(props: {
         </fieldset>
 
         {/* Công thức */}
-        <fieldset className="card lab-card">
+        <fieldset className="card lab-card lab-formula">
           <legend>2. Công thức</legend>
-          <div className="row wrap">
-            <button type="button" className="btn small" onClick={loadSkeleton} disabled={profile.concerns.length === 0} title={profile.concerns.length ? undefined : 'Chọn ít nhất một vấn đề da'}>
-              Nạp khung gợi ý theo hồ sơ
-            </button>
-            {rows.length > 0 && <button type="button" className="btn small secondary" onClick={() => loadRows([])}>Xoá hết</button>}
+          <div className="icon-tools lab-top">
+            <button type="button" className="ico-tool" aria-label="Nạp khung gợi ý theo hồ sơ" onClick={() => { if (profile.concerns.length) void loadSkeleton(); setNeedConcern(!profile.concerns.length) }}><IconFace icon="auto_awesome" text="Nạp khung gợi ý theo hồ sơ" /></button>
+            {rows.length > 0 && <button type="button" className="ico-tool" aria-label="Xoá hết" onClick={clearAll}><IconFace icon="delete" text="Xoá hết" /></button>}
           </div>
+          {needConcern && !profile.concerns.length && <p className="small notice m-0" role="status">Chọn ít nhất một vấn đề da ở phần 1 trước, máy mới biết nạp khung nào.</p>}
           {props.source && <p className="small muted">Đang phân tích: {props.source}</p>}
           <div className="lab-grid2">
             <label className="small">Loại sản phẩm<br />
@@ -471,24 +496,25 @@ export default function FormulaLab(props: {
             </tbody>
           </table>
           {loadFailed && !full && <p className="small muted" role="status">Chưa tải được danh sách nguyên liệu đầy đủ, nên ô tìm chỉ có một phần. Tải lại trang để thử lại.</p>}
-          <div className="row wrap">
-            <button type="button" className="btn small secondary" onClick={() => addRow()}>+ Thêm nguyên liệu</button>
-            {Math.abs(total - 100) > 0.05 && rows.length > 0 && <button type="button" className="btn small secondary" onClick={fillWater}>Cân nước cho đủ 100%</button>}
+          <div className="icon-tools lab-fill">
+            <button type="button" className="ico-tool" aria-label="Thêm nguyên liệu" onClick={() => addRow()}><IconFace icon="add" text="Thêm nguyên liệu" /></button>
+            <button type="button" className="ico-tool" aria-label="Điền đủ 100%" aria-disabled={!filled} onClick={fill100}><IconFace icon="balance" text={!rows.some((r) => r.id) ? 'Điền đủ 100%, cần có nguyên liệu trước' : filled ? 'Điền đủ 100%' : 'Đã đủ 100%'} /></button>
+            <div className={`total-meter${Math.abs(total - 100) <= 0.05 ? ' ok' : total > 100 ? ' over' : ''}`} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(total * 100) / 100} aria-label="Tổng tỷ lệ">
+              <span style={{ width: `${Math.min(100, total)}%` }} />
+              <strong>{vn(total)}%</strong>
+            </div>
           </div>
-          <div className={`total-meter${Math.abs(total - 100) <= 0.05 ? ' ok' : total > 100 ? ' over' : ''}`} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(total * 100) / 100} aria-label="Tổng tỷ lệ">
-            <span style={{ width: `${Math.min(100, total)}%` }} />
-            <strong>{vn(total)}%</strong>
-          </div>
+          {undone('formula')}
           {rows.length > 0 && (
-            <div className="row wrap">
+            <div className="icon-tools">
               {actions.map((a, i) => props.loggedIn
-                ? <Link key={a.why} className={`btn small${i ? ' secondary' : ''}`} href={a.href} prefetch={false}>{a.text}</Link>
-                : <LoginLink key={a.why} className={`btn small${i ? ' secondary' : ''}`} why={a.why} next={a.href}>{a.text}</LoginLink>)}
+                ? <Link key={a.why} className={`ico-tool${i ? '' : ' main'}`} href={a.href} prefetch={false} aria-label={a.text}><IconFace icon={a.icon} text={a.text} /></Link>
+                : <LoginLink key={a.why} className={`ico-tool${i ? '' : ' main'}`} why={a.why} next={a.href} label={a.text}><IconFace icon={a.icon} text={a.text} /></LoginLink>)}
               {items.length > 0 && (props.loggedIn
-                ? <button type="button" className="btn small secondary" data-kit-open aria-haspopup="dialog">Đi chợ cho mẻ thử</button>
-                : <LoginLink className="btn small secondary" why="kit" next={`/lab?${query}&kit=1`}>Đi chợ cho mẻ thử</LoginLink>)}
-              {items.length > 0 && <MadeLink className="btn small secondary" href={`/lab/dat-lam?${query}`}>Đặt làm mẻ này</MadeLink>}
-              <button type="button" className="btn small secondary" onClick={copyLink}>{copied ? 'Đã chép liên kết' : 'Chép liên kết phân tích'}</button>
+                ? <button type="button" className="ico-tool" data-kit-open aria-haspopup="dialog" aria-label="Đi chợ cho mẻ thử"><IconFace icon="shopping_cart" text="Đi chợ cho mẻ thử" /></button>
+                : <LoginLink className="ico-tool" why="kit" next={`/lab?${query}&kit=1`} label="Đi chợ cho mẻ thử"><IconFace icon="shopping_cart" text="Đi chợ cho mẻ thử" /></LoginLink>)}
+              {items.length > 0 && <MadeLink className="ico-tool" href={`/lab/dat-lam?${query}`}><span className="ico-tip">Đặt làm mẻ này</span></MadeLink>}
+              <button type="button" className="ico-tool" aria-label="Chép liên kết phân tích" onClick={copyLink}><IconFace icon={copied ? 'check_circle' : 'link'} text={copied ? 'Đã chép liên kết' : 'Chép liên kết phân tích'} /></button>
             </div>
           )}
         </fieldset>
@@ -499,33 +525,44 @@ export default function FormulaLab(props: {
           <>
           <section className="card lab-empty">
             <h3>Chưa có thành phần</h3>
-            <p className="small">Chọn vấn đề da rồi bấm <strong>Nạp khung gợi ý theo hồ sơ</strong>, hoặc tự thêm nguyên liệu và tỷ lệ. Điểm, biểu đồ và cảnh báo cập nhật ngay khi bạn sửa.</p>
+            <p className="small">Chọn vấn đề da rồi bấm <Icon name="auto_awesome" /> <strong>Nạp khung gợi ý theo hồ sơ</strong> ở đầu phần 2, hoặc tự thêm nguyên liệu và tỷ lệ. Điểm, biểu đồ và cảnh báo cập nhật ngay khi bạn sửa.</p>
           </section>
           {props.starters}
           </>
         ) : (
           <>
-            {warnings.length > 0 && (
+            {(warnings.length > 0 || (undo?.after === rows && undo.at === 'warnings')) && (
               <section className="card lab-warnings">
-                <h3>Cảnh báo và gợi ý ({warnings.length})</h3>
+                <div className="fix-head">
+                  <h3>Cảnh báo và gợi ý ({warnings.length})</h3>
+                  {warnings.some((w) => !w.advice) && (
+                    <button type="button" className="btn small" aria-expanded={fixing === 'all'} onClick={() => setFixing(fixing === 'all' ? null : 'all')}>Chỉnh sửa theo gợi ý</button>
+                  )}
+                </div>
+                {undone('warnings')}
+                {fixing === 'all' && <FixPanel problem={problem} ready={fixReady} onApply={applyFix} onClose={() => setFixing(null)} />}
+                {!warnings.length && <p className="small mb-0">Không còn cảnh báo nào.</p>}
                 <ul>
-                  {warnings.map((w, i) => (
-                    <li key={i} className={`sev sev-${w.severity}`}>
-                      <span className="sev-icon" aria-hidden>{SEV_GLYPH[w.severity]}</span>
-                      <div>
-                        <div><span className="sev-label">{SEVERITY_LABEL[w.severity]}</span> <strong>{w.title}</strong></div>
-                        <div className="small">{w.why}</div>
-                        {w.fix && (
-                          <div className="small sev-fix">
-                            Cách sửa: {w.fix}
-                            {w.add && ingById.has(w.add.id) && !rows.some((r) => r.id === w.add!.id) && (
-                              <button type="button" className="btn small secondary" onClick={() => addRow(w.add!.id, w.add!.pct)}>Thêm {vn(w.add.pct)}%</button>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    </li>
-                  ))}
+                  {warnings.map((w) => {
+                    const add = w.add && ingById.has(w.add.id) && !rows.some((r) => r.id === w.add!.id) ? w.add : null
+                    return (
+                      <li key={w.key} className={`sev sev-${w.severity}`}>
+                        <span className="sev-icon" aria-hidden>{SEV_GLYPH[w.severity]}</span>
+                        <div>
+                          <div><span className="sev-label">{SEVERITY_LABEL[w.severity]}</span> <strong>{w.title}</strong></div>
+                          <div className="small">{w.why}</div>
+                          {(w.fix || !w.advice) && (
+                            <div className="small sev-fix">
+                              {w.fix && <span>Cách sửa: {w.fix}</span>}
+                              {add ? <button type="button" className="btn small secondary" onClick={() => addRow(add.id, add.pct)}>Thêm {vn(add.pct)}%</button>
+                                : !w.advice && <button type="button" className="btn small secondary" aria-expanded={fixing === w.key} onClick={() => setFixing(fixing === w.key ? null : w.key)}>Tính cách sửa</button>}
+                            </div>
+                          )}
+                          {fixing === w.key && <FixPanel problem={problem} ready={fixReady} only={w.key} onApply={applyFix} onClose={() => setFixing(null)} />}
+                        </div>
+                      </li>
+                    )
+                  })}
                 </ul>
               </section>
             )}

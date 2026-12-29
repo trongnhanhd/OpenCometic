@@ -51,7 +51,7 @@ export const GOALS: Goal[] = [
     steps: [
       { label: 'Mở phòng pha chế', any: [{ page: /^\/lab$/ }], fix: '' },
       { label: 'Có nguyên liệu đầu tiên', any: [{ page: /^\/lab$/, seen: '.lab-rows tbody tr' }], fix: 'Bảng trống làm người mới bối rối: mở sẵn một công thức mẫu đơn giản để sửa trực tiếp, hoặc đặt hai nút lớn Từ mẫu và Từ đầu.' },
-      { label: 'Đủ 100%', any: [{ page: /^\/lab$/, seen: '.total-meter.ok' }], fix: 'Tự bù phần còn thiếu bằng nước ngay khi thêm nguyên liệu, thay vì đợi người dùng bấm nút Cân nước.' },
+      { label: 'Đủ 100%', any: [{ page: /^\/lab$/, seen: '.total-meter.ok' }], fix: 'Tự bù phần còn thiếu bằng nước ngay khi thêm nguyên liệu, thay vì đợi người dùng bấm nút Điền đủ 100%.' },
       { label: 'Lưu, xuất phiếu hoặc đặt làm', any: [{ page: /^\/lab\/(phieu|dat-lam)$/ }, { page: /^\/recipes\/(new|dong-gop)$/ }], fix: 'Làm xong mà không biết để làm gì tiếp: đặt một nút chính duy nhất ở cuối bảng, các nút khác gom vào mục Thêm.' },
     ],
   },

@@ -252,7 +252,9 @@ export const CATION_IDS = [
 export const WO_SALTS = ['ing_magnesium_sulfate', 'ing_sodium_chloride']
 
 const r2 = (x: number) => Math.round(x * 100) / 100
-const vn = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 2 })
+// Dựng sẵn bộ định dạng: phần tính cách sửa gọi hàng nghìn lần, toLocaleString dựng lại mỗi lần nên chậm gấp nhiều lần
+const number = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 })
+const vn = (x: number) => number.format(x)
 
 export type Issue = { id: string; title: string; why: string; fix: string }
 

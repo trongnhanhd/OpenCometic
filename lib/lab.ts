@@ -251,11 +251,19 @@ export function groupOf(i: LabIngredient): GroupCode {
 // Cảnh báo
 // ---------------------------------------------------------------------------
 export type Severity = 'critical' | 'serious' | 'warning' | 'info'
-export type Warning = { severity: Severity; title: string; why: string; fix?: string; add?: { id: string; pct: number } }
+export type Warning = {
+  /** Tên cố định của lỗi, không đổi theo con số trong lời: để biết sửa xong lỗi đó còn hay hết (lib/lab-fix.ts) */
+  key: string
+  severity: Severity; title: string; why: string; fix?: string; add?: { id: string; pct: number }
+  /** Lời dặn khi pha hoặc khi ghi nhãn: đổi bảng thành phần không làm hết được */
+  advice?: true
+}
 export const SEVERITY_LABEL: Record<Severity, string> = { critical: 'Nguy hiểm', serious: 'Nên sửa', warning: 'Cảnh báo', info: 'Gợi ý' }
 export const SEV_ORDER: Severity[] = ['critical', 'serious', 'warning', 'info']
 
-const vn = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 2 })
+// Dựng sẵn bộ định dạng: phần tính cách sửa gọi hàng nghìn lần, toLocaleString dựng lại mỗi lần nên chậm gấp nhiều lần
+const number = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 })
+const vn = (x: number) => number.format(x)
 
 export function buildWarnings(opts: {
   items: Merged[]
@@ -276,8 +284,9 @@ export function buildWarnings(opts: {
 
   if (Math.abs(total - 100) > 0.05)
     w.push({
+      key: 'tong',
       severity: 'serious',
-      title: `Tổng tỷ lệ là ${vn(total)}%, chưa đủ 100%`,
+      title: `Tổng tỷ lệ là ${vn(total)}%, ${total < 100 ? 'chưa đủ' : 'vượt quá'} 100%`,
       why: 'Điểm và liều được tính theo % trong thành phẩm; tổng khác 100% làm sai mọi con số.',
       fix: total < 100 ? `Thêm ${vn(100 - total)}% nước cất hoặc tăng pha nền.` : `Bớt ${vn(total - 100)}%, thường là giảm nước cất.`,
     })
@@ -287,6 +296,7 @@ export function buildWarnings(opts: {
   const preservatives = items.filter((x) => x.ing.functions.includes('preservative'))
   if (hasWater && !preservatives.length)
     w.push({
+      key: 'bao-quan',
       severity: 'critical',
       title: 'Có nước nhưng chưa có chất bảo quản',
       why: 'Sản phẩm chứa nước là môi trường cho vi khuẩn, nấm mốc phát triển chỉ sau vài ngày, kể cả khi bảo quản lạnh.',
@@ -300,6 +310,7 @@ export function buildWarnings(opts: {
     const max = outOfRange(x.ing.id, ph)
     if (max == null) continue
     w.push({
+      key: `bao-quan-ph:${x.ing.id}`,
       severity: 'serious',
       title: `${x.ing.name_vi} không còn tác dụng ở pH ${vn(ph!)}`,
       why: `Chất này chỉ bảo vệ được tới khoảng pH ${vn(max)}. Trên mức đó nó vẫn nằm trên nhãn nhưng gần như không hãm được vi sinh nữa.`,
@@ -310,30 +321,32 @@ export function buildWarnings(opts: {
   // Chất làm đặc: pH ngoài khoảng gel đứng được, hoặc gel nhạy điện giải gặp muối
   const salts = items.filter((x) => isElectrolyte(x.ing.id)).map((x) => x.ing.id)
   for (const issue of thickenerIssues(items.map((x) => x.ing.id), { ph, salts }))
-    w.push({ severity: 'warning', title: issue.title, why: issue.why, fix: issue.fix })
+    w.push({ key: `dac:${issue.id}:${issue.title.includes('loãng') ? 'muoi' : 'ph'}`, severity: 'warning', title: issue.title, why: issue.why, fix: issue.fix })
 
   // Chất tẩy rửa: kỵ chất xả cation, pH ngoài khoảng chất còn nguyên vẹn, tổng hoạt chất quá mạnh
   const washRows = items.filter((x) => SURFACTANT_BY_ID[x.ing.id]).map((x) => ({ id: x.ing.id, pct: x.pct }))
   if (washRows.length) {
     const sev: Record<string, Severity> = { cation: 'serious', manh: 'warning', 'thieu-luong-tinh': 'warning' }
     for (const issue of cleanserIssues(washRows, { ph, salts, others: items.map((x) => x.ing.id) }))
-      w.push({ severity: sev[issue.id] ?? (issue.id.startsWith('ph-') ? 'warning' : 'info'), title: issue.title, why: issue.why, fix: issue.fix })
+      w.push({ key: `rua:${issue.id}`, severity: sev[issue.id] ?? (issue.id.startsWith('ph-') ? 'warning' : 'info'), title: issue.title, why: issue.why, fix: issue.fix })
   }
 
   // Hệ nhũ hoá: thiếu cồn béo, pH ngoài khoảng hệ làm việc, kỵ điện giải, pha dầu vượt sức hệ
   const oilPct = items.filter((x) => x.ing.phase_hint === 'oil').reduce((s, x) => s + x.pct, 0)
   for (const issue of emulsifierIssues(items.map((x) => x.ing.id), { ph, salts, oilPct: oilPct || null }))
-    w.push({ severity: issue.id.startsWith('fatty-') || issue.id.startsWith('cation-') ? 'serious' : 'warning', title: issue.title, why: issue.why, fix: issue.fix })
+    w.push({ key: `nhu:${issue.id}`, severity: issue.id.startsWith('fatty-') || issue.id.startsWith('cation-') ? 'serious' : 'warning', title: issue.title, why: issue.why, fix: issue.fix })
 
   // Tinh dầu: vượt mức trên da, quang độc trong sản phẩm bôi lưu, tổng tinh dầu quá cao
   const eoRows = items.filter((x) => EO_BY_ID[x.ing.id]).map((x) => ({ id: x.ing.id, pct: x.pct }))
   if (eoRows.length) {
     const use = pt === 'rinse_off' ? ('rửa trôi' as const) : ('bôi lưu' as const)
     for (const issue of eoIssues(eoRows, { use }))
-      w.push({ severity: issue.id.startsWith('photo-') ? 'serious' : 'warning', title: issue.title, why: issue.why, fix: issue.fix })
+      w.push({ key: `tinh-dau:${issue.id}`, severity: issue.id.startsWith('photo-') ? 'serious' : 'warning', title: issue.title, why: issue.why, fix: issue.fix })
     const label = allergensToLabel(eoRows, use)
     if (label.length)
       w.push({
+        key: 'nhan-di-ung',
+        advice: true,
         severity: 'info',
         title: `Nhãn phải ghi riêng ${label.length} chất gây dị ứng`,
         why: `Tinh dầu trong công thức mang theo ${label.map((l) => `${l.name} ${l.pct.toLocaleString('vi-VN', { maximumFractionDigits: 4 })}%`).join(', ')}. Quy định EU buộc ghi riêng từng chất khi vượt ${use === 'bôi lưu' ? '0,001%' : '0,01%'}, và nhiều nước khác cũng theo cách này.`,
@@ -345,7 +358,7 @@ export function buildWarnings(opts: {
   // Khoảng liều của từng chất đã được khối giới hạn bên dưới lo, nên ở đây bỏ các nhận xét về liều
   for (const issue of oxidationIssues(items.map((x) => ({ id: x.ing.id, pct: x.pct })), { oilPct }))
     if (!issue.id.startsWith('lieu-'))
-      w.push({ severity: issue.id === 'nham-acetat' ? 'info' : 'warning', title: issue.title, why: issue.why, fix: issue.fix })
+      w.push({ key: `oxy:${issue.id}`, severity: issue.id === 'nham-acetat' ? 'info' : 'warning', title: issue.title, why: issue.why, fix: issue.fix })
 
   // Chất giữ ẩm: dồn quá nhiều thành bết, vượt giới hạn tan, lệch pH, giữ ẩm mà không có gì khoá ẩm
   const humRows = humectantIssues(items.map((x) => ({ id: x.ing.id, pct: x.pct })), {
@@ -355,6 +368,9 @@ export function buildWarnings(opts: {
   })
   for (const issue of humRows)
     w.push({
+      key: `am:${issue.id}`,
+      // Gel nước không có chất nhũ hoá thì không thêm dầu được: chỉ còn cách bôi kem khoá ẩm lên trên
+      ...((issue.id === 'cho-vao-nguoi' || (issue.id === 'thieu-khoa-am' && !items.some((x) => x.ing.functions.includes('emulsifier')))) && { advice: true }),
       severity: issue.id === 'cho-vao-nguoi' || issue.id === 'thieu-khoa-am' ? 'info' : 'warning',
       title: issue.title,
       why: issue.why,
@@ -367,6 +383,7 @@ export function buildWarnings(opts: {
     use: pt === 'rinse_off' ? 'rửa trôi' : 'bôi lưu',
   }))
     w.push({
+      key: `ph:${issue.id}`,
       severity: issue.id === 'tea-qua-lieu' || issue.id === 'kiem-qua-cao' ? 'serious' : issue.id === 'acid-manh' ? 'info' : 'warning',
       title: issue.title,
       why: issue.why,
@@ -380,6 +397,8 @@ export function buildWarnings(opts: {
     hasEmulsifier: items.some((x) => (x.ing.functions ?? []).includes('emulsifier')),
   }))
     w.push({
+      key: `sap:${issue.id}`,
+      ...((issue.id === 'dun-du-nong' || issue.id === 'bo-ket-hat') && { advice: true }),
       severity: issue.id === 'nuoc-trong-khan' ? 'serious' : issue.id === 'dun-du-nong' ? 'info' : 'warning',
       title: issue.title,
       why: issue.why,
@@ -391,6 +410,7 @@ export function buildWarnings(opts: {
     const lim = euLimit(data, x.ing.id, pt)
     if (lim && x.pct > lim.max) {
       if (!opts.legalChecked) w.push({
+        key: `eu:${x.ing.id}`,
         severity: 'critical',
         title: `${x.ing.name_vi} vượt giới hạn EU (${vn(x.pct)}% > ${vn(lim.max)}%)`,
         why: `Quy định EU 1223/2009${lim.ref ? `, ${lim.ref}` : ''} cho ${pt === 'leave_on' ? 'sản phẩm lưu trên da' : 'sản phẩm rửa trôi'}. Vượt giới hạn không làm tăng hiệu quả mà tăng nguy cơ kích ứng, mẫn cảm.`,
@@ -398,6 +418,7 @@ export function buildWarnings(opts: {
       })
     } else if (!ACTIVES[x.ing.id] && x.ing.typical_max != null && x.pct > x.ing.typical_max * 1.001 && !isWaterBase(x.ing))
       w.push({
+        key: `lieu:${x.ing.id}`,
         severity: 'warning',
         title: `${x.ing.name_vi} cao hơn mức dùng thông thường (${vn(x.pct)}%, thường ${vn(x.ing.typical_min ?? 0)}–${vn(x.ing.typical_max)}%)`,
         why: 'Ngoài khoảng dùng phổ biến, kết cấu và độ ổn định có thể thay đổi, hoặc gây nhờn, dính, châm chích.',
@@ -409,17 +430,20 @@ export function buildWarnings(opts: {
   for (const d of activeDoses(items, data, pt)) {
     const j = judgeActive(d.active, p)
     if (j.status === 'excluded')
-      w.push({ severity: 'critical', title: `${d.active.name} không hợp hồ sơ này`, why: j.reason!, fix: 'Bỏ hoạt chất này, hoặc dùng hồ sơ khác nếu sản phẩm dành cho người khác.' })
+      w.push({ key: `loai:${d.active.id}`, severity: 'critical', title: `${d.active.name} không hợp hồ sơ này`, why: j.reason!, fix: 'Bỏ hoạt chất này, hoặc dùng hồ sơ khác nếu sản phẩm dành cho người khác.' })
     else if (j.status === 'caution')
-      w.push({ severity: 'warning', title: `Thận trọng với ${d.active.name}`, why: j.reason! + (d.active.caution ? `. ${d.active.caution}` : ''), fix: d.pct > d.active.min ? `Bắt đầu ở ${vn(d.active.min)}%.` : undefined })
-    if (d.status === 'below')
-      w.push({ severity: 'info', title: `${d.active.name} dưới mức hiệu quả (${vn(d.pct)}% < ${vn(d.active.min)}%)`, why: d.active.how, fix: `Nâng lên ${vn(d.active.min)}–${vn(d.active.max)}% nếu muốn thấy tác dụng.` })
-    if (d.status === 'above')
-      w.push({ severity: 'warning', title: `${d.active.name} vượt khoảng khuyến nghị (${vn(d.pct)}% > ${vn(d.active.max)}%)`, why: d.active.caution ?? 'Trên khoảng khuyến nghị tác dụng không tăng thêm nhưng dễ kích ứng hơn.', fix: `Giảm về ${vn(d.active.max)}%.` })
+      w.push({ key: `than-trong:${d.active.id}`, ...(d.pct <= d.active.min && { advice: true }), severity: 'warning', title: `Thận trọng với ${d.active.name}`, why: j.reason! + (d.active.caution ? `. ${d.active.caution}` : ''), fix: d.pct > d.active.min ? `Bắt đầu ở ${vn(d.active.min)}%.` : undefined })
+    // Vitamin E từ 0,1% đã đủ giữ dầu khỏi ôi, là lý do nó có mặt trong phần lớn công thức
+    if (d.status === 'below' && !(d.active.id === 'ing_tocopherol' && d.pct >= 0.1))
+      w.push({ key: `duoi:${d.active.id}`, severity: 'info', title: `${d.active.name} dưới mức hiệu quả (${vn(d.pct)}% < ${vn(d.active.min)}%)`, why: d.active.how, fix: `Nâng lên ${vn(d.active.min)}–${vn(d.active.max)}% nếu muốn thấy tác dụng.` })
+    // Sản phẩm khan thì dầu, bơ chính là nền: khoảng khuyến nghị chỉ dành cho lúc chúng là hoạt chất trong kem
+    if (d.status === 'above' && (hasWater || !items.some((x) => x.ing.id === d.active.id && x.ing.functions.some((f) => f === 'emollient' || f === 'butter'))))
+      w.push({ key: `vuot:${d.active.id}`, severity: 'warning', title: `${d.active.name} vượt khoảng khuyến nghị (${vn(d.pct)}% > ${vn(d.active.max)}%)`, why: d.active.caution ?? 'Trên khoảng khuyến nghị tác dụng không tăng thêm nhưng dễ kích ứng hơn.', fix: `Giảm về ${vn(d.active.max)}%.` })
   }
   for (const [a, b] of CONFLICTS)
     if (ids.has(a) && ids.has(b))
       w.push({
+        key: `ky:${a}:${b}`,
         severity: 'serious',
         title: `${ACTIVES[a].name} và ${ACTIVES[b].name} không nên chung một sản phẩm`,
         why: conflictWhy(a),
@@ -429,27 +453,27 @@ export function buildWarnings(opts: {
   // pH
   const { bands, window } = phBands(items)
   if (bands.length >= 2 && !window)
-    w.push({ severity: 'serious', title: 'Các hoạt chất không có pH chung', why: `Mỗi hoạt chất cần pH riêng: ${bands.map((b) => `${b.active.name} ${vn(b.lo)}–${vn(b.hi)}`).join('; ')}. Ở bất kỳ pH nào cũng có hoạt chất kém hiệu quả hoặc kém bền.`, fix: 'Tách hoạt chất lệch pH sang sản phẩm riêng.' })
+    w.push({ key: 'ph-chung', severity: 'serious', title: 'Các hoạt chất không có pH chung', why: `Mỗi hoạt chất cần pH riêng: ${bands.map((b) => `${b.active.name} ${vn(b.lo)}–${vn(b.hi)}`).join('; ')}. Ở bất kỳ pH nào cũng có hoạt chất kém hiệu quả hoặc kém bền.`, fix: 'Tách hoạt chất lệch pH sang sản phẩm riêng.' })
   if (ph != null)
     for (const b of bands)
       if (ph < b.lo - 0.001 || ph > b.hi + 0.001)
-        w.push({ severity: 'warning', title: `pH ${vn(ph)} nằm ngoài khoảng của ${b.active.name} (${vn(b.lo)}–${vn(b.hi)})`, why: 'Ngoài khoảng pH hoạt chất kém hiệu quả, kém bền hoặc dễ kích ứng hơn.', fix: window ? `Chỉnh pH về ${vn(window[0])}–${vn(window[1])}.` : undefined })
+        w.push({ key: `ph-hoat-chat:${b.active.id}`, severity: 'warning', title: `pH ${vn(ph)} nằm ngoài khoảng của ${b.active.name} (${vn(b.lo)}–${vn(b.hi)})`, why: 'Ngoài khoảng pH hoạt chất kém hiệu quả, kém bền hoặc dễ kích ứng hơn.', fix: window ? `Chỉnh pH về ${window[0] === window[1] ? vn(window[0]) : `${vn(window[0])}–${vn(window[1])}`}.` : undefined })
   if (ph == null && hasWater && bands.length)
-    w.push({ severity: 'info', title: 'Chưa nhập pH dự kiến', why: 'Hoạt chất trong công thức phụ thuộc pH; nhập pH để kiểm tra khoảng hiệu quả.', fix: window ? `Đặt pH trong khoảng ${vn(window[0])}–${vn(window[1])}.` : undefined })
+    w.push({ key: 'ph-trong', severity: 'info', title: 'Chưa nhập pH dự kiến', why: 'Hoạt chất trong công thức phụ thuộc pH; nhập pH để kiểm tra khoảng hiệu quả.', fix: window ? `Đặt pH trong khoảng ${vn(window[0])}–${vn(window[1])}.` : undefined })
   if (pt === 'leave_on' && ph != null && ph < 4 && (p.skin_type === 'sensitive' || p.skin_type === 'dry' || p.sensitivity === 'high'))
-    w.push({ severity: 'warning', title: 'pH dưới 4 với da khô hoặc nhạy cảm', why: 'pH thấp làm châm chích, đỏ da ở da mỏng, hàng rào yếu; điểm da nhạy cảm bị trừ 10, da khô trừ 4.', fix: 'Nâng pH lên 4,5–5,5 nếu hoạt chất cho phép.' })
+    w.push({ key: 'ph-thap', severity: 'warning', title: 'pH dưới 4 với da khô hoặc nhạy cảm', why: 'pH thấp làm châm chích, đỏ da ở da mỏng, hàng rào yếu; điểm da nhạy cảm bị trừ 10, da khô trừ 4.', fix: 'Nâng pH lên 4,5–5,5 nếu hoạt chất cho phép.' })
 
   // Bít tắc
   const co = comedoLoad(items)
   if (pt === 'leave_on' && co.load > 0 && (p.skin_type === 'oily' || p.skin_type === 'combination' || p.concerns.includes('acne')))
-    w.push({ severity: 'warning', title: 'Có dầu, bơ dễ gây bít tắc lỗ chân lông', why: `${co.names} có chỉ số bít tắc từ 3/5; da dầu, da hỗn hợp, da mụn dễ nổi mụn ẩn.`, fix: 'Thay bằng squalane, dầu hướng dương hoặc coco-caprylate.' })
+    w.push({ key: 'bit-tac', severity: 'warning', title: 'Có dầu, bơ dễ gây bít tắc lỗ chân lông', why: `${co.names} có chỉ số bít tắc từ 3/5; da dầu, da hỗn hợp, da mụn dễ nổi mụn ẩn.`, fix: 'Thay bằng squalane, dầu hướng dương hoặc coco-caprylate.' })
 
   // Hồ sơ
-  if (fit) for (const c of fit.conflicts) w.push({ severity: 'critical', title: c, why: 'Vi phạm điều bạn đã ghi trong hồ sơ da; điểm hợp hồ sơ bị giới hạn tối đa 40.' })
+  if (fit) for (const c of fit.conflicts) w.push({ key: `ho-so:${c.replace(/:.*/, '')}`, severity: 'critical', title: c, why: 'Vi phạm điều bạn đã ghi trong hồ sơ da; điểm hợp hồ sơ bị giới hạn tối đa 40.' })
   const main = scores.find((s) => s.skin_type === p.skin_type)
   if (main && main.score < 50) {
     const worst = main.contributions.filter((c) => c.pts < 0).slice(0, 2)
-    w.push({ severity: 'serious', title: `Điểm với ${p.skin_type === 'sensitive' ? 'da nhạy cảm' : 'loại da của bạn'} thấp (${main.score}/98)`, why: worst.length ? `Bị trừ nhiều nhất do ${worst.map((c) => `${c.label.toLowerCase()} (${vn(c.pts)})`).join(' và ')}.` : 'Thiếu đặc tính có lợi cho loại da này.' })
+    w.push({ key: 'diem-da', severity: 'serious', title: `Điểm với ${p.skin_type === 'sensitive' ? 'da nhạy cảm' : 'loại da của bạn'} thấp (${main.score}/98)`, why: worst.length ? `Bị trừ nhiều nhất do ${worst.map((c) => `${c.label.toLowerCase()} (${vn(c.pts)})`).join(' và ')}.` : 'Thiếu đặc tính có lợi cho loại da này.' })
   }
 
   // Vấn đề da chưa được đáp ứng: gợi ý hoạt chất đầu tiên phù hợp
@@ -460,6 +484,7 @@ export function buildWarnings(opts: {
         .find((a) => a && a.phase !== 'none' && judgeActive(a, p).status !== 'excluded' && data.ingredients.some((i) => i.id === a.id)
           && ![...ids].some((x) => CONFLICTS.some(([m, n]) => (m === x && n === a.id) || (n === x && m === a.id))))
       w.push({
+        key: `van-de:${c}`,
         severity: 'info',
         title: `Chưa có thành phần hỗ trợ vấn đề “${label(CONCERN, c)}”`,
         why: CONCERN_ACTIVES[c]?.intro ?? 'Công thức chưa có đặc tính nào nhắm tới vấn đề này.',

@@ -232,7 +232,9 @@ export const GLYCERIN_TACK = 10
 /** Các mã HA phân tử lớn, cộng lại để xem có kéo sợi không */
 export const BIG_HA = ['ing_sodium_hyaluronate', 'ing_hyaluronic_acid', 'ing_sodium_hyaluronate_crosspolymer']
 
-const vn = (n: number) => n.toLocaleString('vi-VN', { maximumFractionDigits: 2 })
+// Dựng sẵn bộ định dạng: phần tính cách sửa gọi hàng nghìn lần, toLocaleString dựng lại mỗi lần nên chậm gấp nhiều lần
+const number = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 })
+const vn = (n: number) => number.format(n)
 
 export type Issue = { id: string; title: string; why: string; fix: string }
 

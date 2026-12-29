@@ -13,7 +13,7 @@ import Vial from './Vial'
 
 const vn = (n: number) => String(n).replace('.', ',')
 
-/** Thẻ công thức bản dịu, cùng dáng với thẻ mẫu công thức. `library`: đứng trong thư viện mở, ghi nhóm, độ khó và điểm hợp da như công thức bên cạnh */
+/** Thẻ công thức dịu nhẹ, cùng dáng với thẻ mẫu công thức. `library`: đứng trong thư viện mở, ghi nhóm, độ khó và điểm hợp da như công thức bên cạnh */
 export default function GentleTile({ formula: g, ings, pro, locked, library }: {
   formula: GentleFormula; ings: TemplateIngredients; pro?: boolean; /** Công thức Pro chưa mở khoá: lọ kẻ sọc, không lộ tỉ lệ các lớp */ locked?: boolean
   library?: { match: SkinMatch | null; /** Loại da đã dùng để chấm */ skinType?: string }
@@ -29,7 +29,7 @@ export default function GentleTile({ formula: g, ings, pro, locked, library }: {
         <h3><Link className="title" href={href} prefetch={false}>{g.name}</Link></h3>
         <p className="tile-meta">{library ? label(CATEGORY, gentleCategory(g)) : TEMPLATE_CATEGORIES[g.category].label} · {g.productType === 'rinse_off' ? 'Rửa trôi' : 'Lưu trên da'}{library && ` · ${label(DIFFICULTY, gentleDifficulty(g))}`}</p>
         <p className="tile-desc">{g.summary}</p>
-        <p className="tile-meta">{pro ? <><Icon name="auto_awesome" /> Công thức Pro</> : library ? <><Icon name="spa" /> Bản dịu, chưa pha thử</> : <><Icon name="science" /> Mẻ {g.batch} g · {g.ph ? `pH ${vn(g.ph[0])}–${vn(g.ph[1])}` : 'Không nước'}</>}</p>
+        <p className="tile-meta">{pro ? <><Icon name="auto_awesome" /> Công thức Pro</> : library ? <><Icon name="spa" /> Bản dịu nhẹ, chưa pha thử</> : <><Icon name="science" /> Mẻ {g.batch} g · {g.ph ? `pH ${vn(g.ph[0])}–${vn(g.ph[1])}` : 'Không nước'}</>}</p>
         {library && <SkinMatchBadge match={library.match} category={gentleCategory(g)} skinType={library.skinType} />}
       </div>
       <div className="tile-foot">

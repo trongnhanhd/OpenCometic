@@ -5,7 +5,7 @@ import { sharedCache } from './shared-cache'
 import { createPublicClient } from './supabase/server'
 import type { TemplateIngredients } from './template-art'
 
-/** Nguyên liệu trong công thức khởi điểm của mọi mẫu và mọi công thức bản dịu: dữ liệu công khai, giống nhau với mọi người xem nên lưu đệm chung */
+/** Nguyên liệu trong công thức khởi điểm của mọi mẫu và mọi công thức dịu nhẹ: dữ liệu công khai, giống nhau với mọi người xem nên lưu đệm chung */
 const cached = sharedCache(async (): Promise<TemplateIngredients> => {
   const ids = [...new Set([...FORMULA_TEMPLATES.flatMap(starterRows), ...GENTLE_FORMULAS.flatMap(gentleRows)].map((r) => r.id))]
   const { data, error } = await createPublicClient().from('ingredients').select('id, inci_name, functions').in('id', ids).limit(1000)

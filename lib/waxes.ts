@@ -241,7 +241,9 @@ export const FORMS: { name: string; min: number; max: number; note: string }[] =
 /** Bơ mạch dài dễ sinh hạt khi trộn nhiều với dầu mạch ngắn */
 export const SHORT_CHAIN_OILS = ['ing_coconut', 'ing_babassu_oil']
 
-const vn = (n: number) => n.toLocaleString('vi-VN', { maximumFractionDigits: 2 })
+// Dựng sẵn bộ định dạng: phần tính cách sửa gọi hàng nghìn lần, toLocaleString dựng lại mỗi lần nên chậm gấp nhiều lần
+const number = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 })
+const vn = (n: number) => number.format(n)
 
 export type Issue = { id: string; title: string; why: string; fix: string }
 

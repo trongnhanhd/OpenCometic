@@ -260,7 +260,9 @@ export const DRIFT_IDS: { id: string; name: string; why: string }[] = [
 export const SALT_SENSITIVE = THICKENERS.filter((t) => t.salt === 0).map((t) => t.id)
 
 const SALT_IDS = new Set(BUFFERS.map((b) => b.saltId))
-const vn = (n: number) => n.toLocaleString('vi-VN', { maximumFractionDigits: 2 })
+// Dựng sẵn bộ định dạng: phần tính cách sửa gọi hàng nghìn lần, toLocaleString dựng lại mỗi lần nên chậm gấp nhiều lần
+const number = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 })
+const vn = (n: number) => number.format(n)
 
 export type Issue = { id: string; title: string; why: string; fix: string }
 

@@ -2178,7 +2178,7 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .total-meter strong { position: relative; line-height: 1; font-size: var(--t-sm); font-variant-numeric: tabular-nums; }
 .lab-results { display: grid; gap: 1rem; min-width: 0; }
 .lab-results .card { margin: 0; }
-.lab-air { align-self: end; min-height: 2.6rem; }
+.lab-air { align-self: end; min-height: 2.6rem; flex-wrap: nowrap; }
 .lab-batch { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
 .lab-batch-head { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
 .lab-batch-head h3 { margin-right: auto; }
@@ -2214,6 +2214,45 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .sev-warning .sev-icon { color: #0b0b0b; }
 .sev-label { font-size: var(--t-xs); font-weight: 700; color: var(--muted); margin-right: 0.25rem; }
 .sev-fix { margin-top: 0.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+/* Phần 2. Công thức: nút nạp khung, xoá hết nằm cùng hàng với tên mục; hàng dưới bảng gồm thêm, điền đủ 100% và thanh tổng */
+.lab-formula { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.lab-formula > * { grid-column: 1 / -1; min-width: 0; }
+.lab-formula > legend { grid-column: 1; width: auto; }
+.lab-formula > .lab-top { grid-column: 2; grid-row: 1; flex-wrap: nowrap; }
+.lab-formula > .icon-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.lab-formula :is(.lab-top, .lab-fill) > .ico-tool { flex: none; min-width: 2.75rem; }
+.lab-formula .ico-tool[aria-disabled='true'] { opacity: 0.5; cursor: default; }
+.lab-top .ico-tip { left: auto; right: 0; transform: none; }
+.lab-fill .ico-tip, .icon-tools:not(.lab-top) > .ico-tool:first-child .ico-tip { left: 0; transform: none; }
+.lab-formula .icon-tools > .ico-tool:last-child .ico-tip { left: auto; right: 0; transform: none; }
+.lab-formula > .fix-done { margin: 0; }
+.ico-tool.main { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.ico-tool.main:hover { background: var(--accent-hover, var(--accent)); color: var(--accent-ink); }
+.ico-tool.main > .ico-tip { font-weight: 600; }
+@media (hover: none), (max-width: 640px) {
+  .lab-formula > .lab-top > .ico-tool { max-width: 7rem; }
+  .lab-formula > .lab-fill > .ico-tool { flex: 1 1 5rem; min-width: 0; }
+}
+.lab-fill > .total-meter { flex: 2 1 7rem; height: auto; min-height: 2.5rem; }
+/* Cách tính: chỉ vào hoặc chạm vào dấu hỏi mới hiện */
+.calc { display: inline-flex; vertical-align: middle; }
+.calc-btn { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; margin: -0.4rem -0.2rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--accent); font-size: var(--t-md); cursor: help; }
+.calc-pop { position: absolute; z-index: 6; top: calc(100% - 0.25rem); left: 0; right: 0; display: none; gap: 0.35rem; padding: 0.7rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); box-shadow: var(--shadow-pop); font-weight: 400; }
+.calc:is(:hover, :focus-within) > .calc-pop { display: grid; }
+
+/* Chỉnh sửa theo gợi ý: ba mức, bảng trước và sau */
+.fix-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+.fix-head h3 { margin: 0; }
+.fix-done { margin: 0.6rem 0; padding: 0.6rem 0.8rem; border-radius: var(--radius-sm); background: var(--la-nhat); color: var(--on-la); }
+.fix-panel { display: grid; gap: 0.7rem; margin-top: 0.6rem; padding: 0.75rem; border: 1px solid var(--vien); border-radius: var(--radius); background: var(--card); }
+.fix-table { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
+.fix-table th, .fix-table td { padding: 0.35rem 0.4rem; border-bottom: 1px solid var(--vien); text-align: left; vertical-align: top; }
+.fix-table thead th { color: var(--muted); font-size: var(--t-xs); font-weight: 500; }
+.fix-table tbody th { font-weight: 500; }
+.fix-table td, .fix-table thead th + th { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fix-left { margin: 0.35rem 0 0; padding-left: 1.1rem; }
+.fix-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 
 /* Khung biểu đồ */
 .viz { position: relative; min-width: 0; }
