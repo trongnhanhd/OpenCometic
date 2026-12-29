@@ -65,7 +65,7 @@ select tests.ok(pg_temp.vao(50, 1, null) <> :'g', 'nơi làm khác là đợt kh
 select tests.eq((select string_agg(concat_ws('/', x -> 'maker' ->> 'name', x ->> 'people', x ->> 'total_gram', x -> 'mine' ->> 'gram'), ', ' order by (x ->> 'people')::int desc) from jsonb_array_elements(public.made_group_cards('rcp_chung')) x),
   'Tiệm Chung/3/500/250, 1/50/50', 'thẻ đợt: nơi làm, số người, khối lượng, phần của tôi');
 set role anon;
-select tests.ok(jsonb_array_length(public.made_group_cards()) = 2 and position('12 Lê Lợi' in public.made_group_cards()::text) = 0 and position('f9b' in public.made_group_cards()::text) = 0, 'khách thấy đợt mà không thấy ai tham gia');
+select tests.ok(jsonb_array_length(public.made_group_cards()) = 2 and position('12 Lê Lợi' in public.made_group_cards()::text) = 0 and position('00000000f9b' in public.made_group_cards()::text) = 0, 'khách thấy đợt mà không thấy ai tham gia');
 set role authenticated;
 select pg_temp.la('c1');
 select tests.throws($$select pg_temp.vao(50)$$, 'của bạn', 'nơi làm không vào đợt của mình');

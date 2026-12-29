@@ -16,7 +16,7 @@ export function toHlbInfo(h: { hlb: unknown; required_hlb: unknown; kind: unknow
 
 /**
  * Dữ liệu cho phòng pha chế và gợi ý nguyên liệu: đặc tính, trọng số theo loại da, nguyên liệu đã duyệt, giới hạn EU.
- * Toàn bộ là dữ liệu công khai, giống nhau với mọi người xem, nên lưu đệm chung 1 giờ (sửa nguyên liệu thì đọc lại ngay nhờ updateTag).
+ * Toàn bộ là dữ liệu công khai, giống nhau với mọi người xem, nên lưu đệm chung 1 giờ (sửa nguyên liệu thì đọc lại ngay nhờ refreshTag).
  */
 export async function loadLabData(): Promise<LabData> {
   try {

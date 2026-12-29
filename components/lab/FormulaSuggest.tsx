@@ -12,13 +12,15 @@ const KIND: Record<FormulaKind, string> = { own: 'Chỉ dành cho hồ sơ này'
 const FIRST = 4
 
 /** Công thức trang gợi ý cho hồ sơ da đang chọn; bấm Dùng là đưa nguyên liệu và tỷ lệ vào bảng. Bảng đã có công thức thì phần này gập lại */
-export default function FormulaSuggest({ profile, profileName, pt, category, empty, onUse }: {
+export default function FormulaSuggest({ profile, profileName, pt, category, empty, first, onUse }: {
   profile: ProfileInput
   profileName?: string
   pt: ProductType
   category: string
   /** bảng tỷ lệ còn trống */
   empty: boolean
+  /** Gợi ý máy chủ đã tính sẵn cùng trang, cho đúng hồ sơ và nhóm sản phẩm lúc mở */
+  first?: SuggestedFormula[] | null
   onUse: (f: SuggestedFormula & { rows: { id: string; pct: number }[] }) => void
 }) {
   const [open, setOpen] = useState(empty)
@@ -27,9 +29,10 @@ export default function FormulaSuggest({ profile, profileName, pt, category, emp
   if (wasEmpty !== empty) { setWasEmpty(empty); setOpen(empty) }
   const [all, setAll] = useState(false)
   const ask = JSON.stringify({ profile, pt, category })
-  const [got, setGot] = useState<{ ask: string; list: SuggestedFormula[] | null } | null>(null)
+  const [got, setGot] = useState<{ ask: string; list: SuggestedFormula[] | null } | null>(first ? { ask, list: first } : null)
+  const have = got?.list ? got.ask : null
   useEffect(() => {
-    if (!open) return
+    if (!open || have === ask) return
     const ctl = new AbortController()
     // Đợi người dùng chọn xong vài ô rồi mới hỏi máy chủ
     const t = setTimeout(() => {
@@ -38,7 +41,7 @@ export default function FormulaSuggest({ profile, profileName, pt, category, emp
         .then((list) => setGot({ ask, list }), () => { if (!ctl.signal.aborted) setGot({ ask, list: null }) })
     }, 300)
     return () => { clearTimeout(t); ctl.abort() }
-  }, [ask, open])
+  }, [ask, open, have])
   const list = got?.list ?? []
   const shown = all ? list : list.slice(0, FIRST)
   return (

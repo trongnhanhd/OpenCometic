@@ -3,6 +3,8 @@ import { preloadJourney } from '@/lib/recipe-page'
 import { loadRecipeRow } from '@/lib/recipes'
 import { getAuth, getViewer } from '@/lib/supabase/server'
 import { decodeRows, type ProductType } from '@/lib/lab'
+import { suggestFormulas } from '@/lib/formula-suggest'
+import { loadSuggestSources } from '@/lib/formula-suggest-load'
 import { loadLabData } from '@/lib/lab-load'
 import { grams } from '@/lib/basket'
 import { productForm } from '@/lib/design'
@@ -32,13 +34,14 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
     if (userId && row?.author_id === userId) preloadJourney(slug)
     return row
   }
-  const [{ user, isPremium }, data, profiles, r, prices, buyLinks] = await Promise.all([
+  const [{ user, isPremium }, data, profiles, r, prices, buyLinks, sources] = await Promise.all([
     getViewer(),
     loadLabData(),
     userId ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }) : null,
     sp.recipe ? openRecipe(sp.recipe).catch(() => null) : null,
     userId ? loadOffers(supabase) : { offers: [], owned: [] },
     loadBuyLinks('ingredient'),
+    loadSuggestSources(),
   ])
 
   const known = new Set(data.ingredients.map((i) => i.id))
@@ -77,6 +80,10 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
     climate_zone: p.climate_zone, sun_exposure: p.sun_exposure,
   }))
 
+  // Tính gợi ý luôn tại đây: để trình duyệt hỏi sau thì phải đợi tải mã rồi xác thực lại, có lúc mất nhiều giây. Chọn hồ sơ giống FormulaLab
+  const first = labProfiles.find((p) => p.id === sp.hs) ?? labProfiles.find((p) => p.is_default) ?? labProfiles[0]
+  const suggested = first && !rows.length && data.ingredients.length ? suggestFormulas(sources, { data, profile: first, pt, category, isPro: isPremium }) : null
+
   return (
     <>
       {user && r?.author_id === user.id && <RecipeJourney slug={sp.recipe} />}
@@ -90,6 +97,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
         key={sp.recipe ?? ''}
         data={firstData}
         profiles={labProfiles}
+        suggested={suggested}
         createProfile={sp.hs === 'moi'}
         initialProfileId={sp.hs ?? null}
         initialRows={rows}

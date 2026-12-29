@@ -1,8 +1,26 @@
+import { Suspense } from 'react'
 import Icon from '@/components/Icon'
 import { formatVnd } from '@/lib/labels'
 import { groupHref, groupShare, madeFrom, withMe, type MadeQuote } from '@/lib/made'
 import Countdown from './Countdown'
 import MadeLink from './MadeLink'
+
+/** Tính giá đặt làm mất vài trăm ms, nên trang hiện trước rồi ô này điền sau; trong lúc chờ giữ sẵn chỗ để nội dung bên dưới không nhảy */
+export function MadeBannerSoon({ quote, ...rest }: { quote: Promise<MadeQuote | null>; slug: string; admin?: boolean }) {
+  return <Suspense fallback={<Wait />}><Ready quote={quote} {...rest} /></Suspense>
+}
+async function Ready({ quote, ...rest }: { quote: Promise<MadeQuote | null>; slug: string; admin?: boolean }) {
+  return <MadeBanner quote={await quote} {...rest} />
+}
+const Wait = () => (
+  <div className="card buy-banner no-print" aria-busy="true">
+    <Icon name="blender" />
+    <div>
+      <strong>Đặt làm sẵn</strong>
+      <div className="small muted">Đang tính giá cho công thức này…</div>
+    </div>
+  </div>
+)
 
 /** Lời mời đặt làm ở đầu trang công thức. Công thức chưa nhận làm thì không hiện. */
 export default function MadeBanner({ quote: q, slug, admin = false }: { quote: MadeQuote | null; slug: string; admin?: boolean }) {

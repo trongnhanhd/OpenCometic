@@ -74,10 +74,20 @@ export const viewport: Viewport = {
 // Đặt chủ đề trước khi vẽ trang để không nháy màu sáng khi người dùng đã chọn chế độ tối; đặt luôn hình động chạy hay đứng yên
 const THEME_SCRIPT = `try{var t=localStorage.getItem('theme');var r=document.documentElement;if(t==='dark'||t==='light'){r.setAttribute('data-theme',t)}else if(matchMedia('(prefers-color-scheme: dark)').matches){r.classList.add('auto-dark')}r.setAttribute('data-motion',localStorage.getItem('motion')||(matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'))}catch(e){}`
 
+/** Số thông báo chưa đọc hiện sau: đếm phải soát cả lịch nhắc nên có lúc lâu, không bắt mọi trang chờ */
+async function Bell() {
+  return <BellLink unread={await loadUnread()} />
+}
+const BellLink = ({ unread = 0 }: { unread?: number }) => (
+  <TLink className="nav-icon" href="/notifications" label={unread ? `Thông báo, ${unread} chưa đọc` : 'Thông báo'} labelEn={unread ? `Notifications, ${unread} unread` : 'Notifications'} title="Thông báo" titleEn="Notifications">
+    <Icon name="notifications" />{unread > 0 && <span className="count-badge">{unread > 99 ? '99+' : unread}</span>}
+  </TLink>
+)
+
 async function Nav({ market }: { market: MarketOpen }) {
   // Chưa cấu hình Supabase (vd. lần build đầu): hiện menu tối thiểu
   const ready = !!(SUPABASE_URL && SUPABASE_KEY)
-  const [viewer, unread] = ready ? await Promise.all([getViewer(), loadUnread()]) : [null, 0]
+  const viewer = ready ? await getViewer() : null
   const groups = menuGroups(market)
   const user = viewer?.user
   const staff = viewer?.isStaff
@@ -99,9 +109,7 @@ async function Nav({ market }: { market: MarketOpen }) {
           <span className="nav-theme"><ThemeToggle compact /></span>
           {user ? (
             <>
-              <TLink className="nav-icon" href="/notifications" label={unread ? `Thông báo, ${unread} chưa đọc` : 'Thông báo'} labelEn={unread ? `Notifications, ${unread} unread` : 'Notifications'} title="Thông báo" titleEn="Notifications">
-                <Icon name="notifications" />{unread > 0 && <span className="count-badge">{unread > 99 ? '99+' : unread}</span>}
-              </TLink>
+              <Suspense fallback={<BellLink />}><Bell /></Suspense>
               <details className="nav-drop nav-account" data-menu>
                 <summary><Icon name="manage_accounts" /><span className="nav-account-name">{viewer?.profile?.display_name ?? <T vi="Tài khoản" en="Account" />}</span></summary>
                 <div className="nav-panel right">
@@ -135,8 +143,9 @@ async function SiteMap() {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const ready = !!(SUPABASE_URL && SUPABASE_KEY)
-  // Số thông báo do Nav đọc, gọi luôn ở đây để chạy cùng lúc với các lượt còn lại
-  const [market, skin, viewer] = await Promise.all([loadMarketOpen(), ready ? loadMySkin() : null, ready ? getViewer() : null, ready ? loadUnread() : 0])
+  // Bell sẽ dùng kết quả này; gọi luôn ở đây để chạy cùng lúc với các lượt còn lại, nhưng không chờ
+  if (ready) loadUnread().catch(() => {})
+  const [market, skin, viewer] = await Promise.all([loadMarketOpen(), ready ? loadMySkin() : null, ready ? getViewer() : null])
   const name = viewer?.profile?.display_name
   // Tài khoản mới tạo trong tuần và tên còn là phần trước @ của email
   const autoName = viewer?.user && name && name === nameFromEmail(viewer.user.email).trim() && isNewAccount(viewer.user.created_at) ? name : null

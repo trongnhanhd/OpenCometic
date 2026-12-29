@@ -1,6 +1,7 @@
 'use server'
 
-import { revalidatePath, updateTag } from 'next/cache'
+import { revalidatePath } from 'next/cache'
+import { refreshTag } from '@/lib/shared-cache'
 import { dropLink, putLink, readShopUrl, type StoredLink } from '@/lib/buy-links'
 import { editLinks } from '@/lib/buy-links-save'
 import { MIN_PRICE_PER_G, type ImportError, type ImportItem } from '@/lib/ingredient-import'
@@ -89,7 +90,7 @@ export async function importIngredients(items: ImportItem[], dryRun: boolean): P
   const result = data as ImportResult
   if (result.ok && now) result.current = now.data as Current[]
   if (result.ok && !dryRun) {
-    updateTag('ingredients') // thư viện, giới hạn pháp lý và link mua đều lưu đệm theo nhãn này
+    refreshTag('ingredients') // thư viện, giới hạn pháp lý và link mua đều lưu đệm theo nhãn này
     revalidatePath('/admin', 'layout')
   }
   return result

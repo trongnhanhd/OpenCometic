@@ -28,7 +28,7 @@ const cachedChunk = sharedCache(readChunk, ['library-chunk-2'], { revalidate: 36
 
 /**
  * Danh sách nguyên liệu cho trang thư viện; lọc theo nhóm và chức năng làm sau trong bộ nhớ (lib/ingredient-library.ts),
- * nên chuyển tab luôn dùng lại cùng một bản đệm. Khi duyệt (không gõ tìm kiếm) thì dùng bản đệm chung 1 giờ (sửa nguyên liệu thì đọc lại ngay nhờ updateTag);
+ * nên chuyển tab luôn dùng lại cùng một bản đệm. Khi duyệt (không gõ tìm kiếm) thì dùng bản đệm chung 1 giờ (sửa nguyên liệu thì đọc lại ngay nhờ refreshTag);
  * từ khoá tìm kiếm là vô hạn nên luôn đọc thẳng.
  */
 export async function readLibrary(f: LibraryFilter) {

@@ -1,6 +1,7 @@
 'use server'
 
-import { revalidatePath, updateTag } from 'next/cache'
+import { revalidatePath } from 'next/cache'
+import { refreshTag } from '@/lib/shared-cache'
 import { redirect } from 'next/navigation'
 import { after } from 'next/server'
 import { sendPendingEmails } from '@/lib/email'
@@ -25,7 +26,7 @@ export async function setMadeOpen(form: FormData) {
   const db = await admin()
   const open = str(form, 'open') === '1'
   const { data, error } = await db.from('made_settings').update({ open }).eq('id', true).select('id')
-  updateTag('market-open')
+  refreshTag('market-open')
   return done(error || !data?.length ? 'err' : 'ok', error?.message ?? (open ? 'Đã mở nhận đơn đặt làm. Nút Đặt làm hiện trên mọi công thức.' : 'Đã tắt nhận đơn. Đơn đã đặt vẫn xử lý bình thường.'))
 }
 
