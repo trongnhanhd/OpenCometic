@@ -8,6 +8,7 @@ import { loadLabData } from './lab-load'
 import { readAll } from './read-all'
 import { sharedCache } from './shared-cache'
 import { createPublicClient } from './supabase/server'
+import { OPEN_TEMPLATES } from './template-list'
 import { LISTING_SELECT, PRICE_STAT_SELECT, type Listing, type PriceStat } from './suppliers'
 
 async function readRules(): Promise<{ limits: LegalLimit[]; areas: LegalArea[]; uses: Record<string, number>; covers: Record<string, Germ[]> }> {
@@ -44,7 +45,8 @@ export async function loadDesignData(): Promise<DesignData | null> {
       if (t.notRecommended) continue
       for (const id of new Set(starterRows(t).map((r) => r.id))) uses.set(id, (uses.get(id) ?? 0) + 1)
     }
-    const samples: DesignData['samples'] = FORMULA_TEMPLATES.filter((t) => !t.notRecommended && t.starter.length)
+    // Ai cũng tải được dữ liệu này nên chỉ gồm mẫu mở; công thức khởi điểm của mẫu Pro chỉ thành viên Pro được xem
+    const samples: DesignData['samples'] = OPEN_TEMPLATES.filter((t) => !t.notRecommended && t.starter.length)
       .map((t) => [t.name, t.category, t.productType === 'leave_on' ? 1 : 0, t.water ? 1 : 0, t.starter.filter((r) => r.id !== 'ing_aqua').map((r) => [r.id, r.pct])])
     const extra: DesignData['extra'] = {}
     for (const i of lab.ingredients) {
