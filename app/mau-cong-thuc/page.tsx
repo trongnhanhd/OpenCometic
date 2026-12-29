@@ -4,7 +4,8 @@ import { redirect } from 'next/navigation'
 import Icon from '@/components/Icon'
 import TemplateGrid from '@/components/recipes/TemplateGrid'
 import type { RawParams } from '@/lib/library-filters'
-import { parseTemplateFilters, proTemplatesHref, templatesHref } from '@/lib/template-filters'
+import { filterGentle } from '@/lib/gentle-list'
+import { gentleHref, parseTemplateFilters, proTemplatesHref, templatesHref } from '@/lib/template-filters'
 import { OPEN_TEMPLATES, PRO_TEMPLATES, filterTemplates } from '@/lib/template-list'
 
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ export default async function TemplatesPage({ searchParams }: { searchParams: Pr
   const filters = parseTemplateFilters(sp)
   if (sp.xem === 'y-tuong') redirect(proTemplatesHref(filters))
   const pro = filters.xem ? 0 : filterTemplates(PRO_TEMPLATES, filters).length
+  const gentle = filters.xem || filters.muc ? 0 : filterGentle(filters).length
   return (
     <>
       <header className="page-head">
@@ -31,13 +33,17 @@ export default async function TemplatesPage({ searchParams }: { searchParams: Pr
         return (
           <>
             <p className="small muted">{[found.length > stop && `${found.length - stop} mẫu cơ bản`, stop && `${stop} loại không nên tự làm`].filter(Boolean).join(', ')}</p>
-            {pro > 0 && <Link className="btn secondary small" href={proTemplatesHref(filters)}><Icon name="auto_awesome" /> Xem {pro} công thức Pro{filters.loai ? ' cùng loại' : ''}</Link>}
+            <div className="row wrap-row">
+              {gentle > 0 && <Link className="btn secondary small" href={gentleHref(filters)}><Icon name="spa" /> {gentle} công thức bản dịu</Link>}
+              {pro > 0 && <Link className="btn secondary small" href={proTemplatesHref(filters)}><Icon name="auto_awesome" /> Xem {pro} công thức Pro{filters.loai ? ' cùng loại' : ''}</Link>}
+            </div>
           </>
         )
       }} />
       <p className="muted small">
         Khoảng % là mức thường gặp trong pha chế thủ công và tài liệu nhà cung cấp, không phải giới hạn pháp lý. Liều tối đa từng chất xem trong
-        <Link href="/ingredients"> thư viện nguyên liệu</Link> và <Link href="/legal">quy định 6 khu vực</Link>.
+        <Link href="/ingredients"> thư viện nguyên liệu</Link> và <Link href="/legal">quy định 6 khu vực</Link>. Muốn bản nhẹ, không hương liệu, có sẵn số gam thì xem
+        <Link href="/mau-cong-thuc/ban-diu"> Công thức bản dịu</Link>.
       </p>
     </>
   )

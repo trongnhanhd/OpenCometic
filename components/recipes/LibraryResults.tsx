@@ -3,28 +3,41 @@ import Icon from '@/components/Icon'
 import { SKIN_TYPE, label } from '@/lib/labels'
 import { filtersHref, isFiltered, type LibraryFilters } from '@/lib/library-filters'
 import { searchRecipes, type RecipeCard } from '@/lib/api/recipes.service'
+import { filterGentleLibrary, mergeSorted, sortsBySkin } from '@/lib/gentle-library'
+import { loadGentleLab } from '@/lib/lab-load'
 import { foldVi, plainPatterns } from '@/lib/search'
 import type { MySkin } from '@/lib/my-skin'
 import { getViewer } from '@/lib/supabase/server'
+import { loadTemplateIngredients } from '@/lib/template-load'
 import { loadVials } from '@/lib/vial-load'
+import GentleTile from './GentleTile'
 import RecipeTile from './RecipeTile'
 
 /** Mỗi lần hiện thêm bao nhiêu công thức */
 export const LIBRARY_PAGE = 12
 
-/** Danh sách công thức khớp bộ lọc, nguyên liệu khớp từ khoá và nút xem thêm */
+/** Danh sách công thức khớp bộ lọc (công thức trong cơ sở dữ liệu trộn với công thức bản dịu), nguyên liệu khớp từ khoá và nút xem thêm */
 export default async function LibraryResults({ filters, size, mine }: { filters: LibraryFilters; size: number; /** Làn da của người xem, để chấm điểm từng thẻ */ mine: MySkin | null }) {
   const { supabase, isStaff } = await getViewer()
   const { q, da: skin } = filters
   // Đang lọc một loại da thì chấm theo loại đó, vẫn giữ mục tiêu và chất cần tránh của người xem: mỗi thẻ chỉ có một điểm
   const viewer = mine ? { ...mine.profile, skin_type: skin || mine.profile.skin_type } : undefined
-  const [{ items: shown, total, error }, { data: ingData, count: ingCount }] = await Promise.all([
+  const [{ items, total: recipeTotal, error }, { data: ingData, count: ingCount }, gentleData, templateIngs] = await Promise.all([
     searchRecipes(supabase, {
       isPro: false, search: q, category: filters.category, skinType: skin, difficulty: filters.difficulty, regions: filters.kv, tags: filters.tag,
       sort: filters.sort === 'diem' ? 'rating' : viewer && (filters.sort === 'da' || skin) ? 'skin_match' : undefined, skin: viewer, limit: size,
     }).then((r) => ({ ...r, error: null }), (e: { message: string }) => { console.error(e); return { items: [] as RecipeCard[], total: 0, error: e.message } }),
     q ? supabase.from('ingredients').select('id, name_vi, inci_name', { count: 'exact' }).eq('status', 'approved').ilikeAnyOf('search_plain', plainPatterns(q)).order('name_vi').limit(200) : Promise.resolve({ data: [], count: 0 }),
+    loadGentleLab(),
+    loadTemplateIngredients(),
   ])
+  // Bản dịu chưa có đánh giá nên khi xếp theo ★ thì đứng sau; còn lại xếp chung theo điểm hợp da hoặc theo tên
+  const gentle = error ? [] : filterGentleLibrary(filters, gentleData, viewer)
+  const bySkin = sortsBySkin(filters)
+  const scoreOf = (r: RecipeCard) => r.skinMatch?.score ?? r.skinFit?.score ?? -1
+  const shown = mergeSorted(items, gentle, (g, r) => (filters.sort === 'diem' ? false
+    : bySkin && (g.match?.score ?? -1) !== scoreOf(r) ? (g.match?.score ?? -1) > scoreOf(r) : g.gentle.name.localeCompare(r.title, 'vi') < 0)).slice(0, size)
+  const total = recipeTotal + gentle.length
   // Tên bắt đầu bằng từ khoá lên trước, rồi tên ngắn (gần đúng ý nhất) trước tên dài
   const key = foldVi(q)
   const starts = (i: { name_vi: string; inci_name: string }) => (foldVi(i.name_vi).startsWith(key) || foldVi(i.inci_name).startsWith(key) ? 0 : 1)
@@ -32,7 +45,7 @@ export default async function LibraryResults({ filters, size, mine }: { filters:
     .sort((a, b) => starts(a) - starts(b) || a.name_vi.length - b.name_vi.length)
     .slice(0, 6)
   const filtered = isFiltered(filters)
-  const vials = await loadVials(shown.map((r) => r.id))
+  const vials = await loadVials(shown.flatMap((r) => ('gentle' in r ? [] : [r.id])))
 
   return (
     <div>
@@ -80,7 +93,9 @@ export default async function LibraryResults({ filters, size, mine }: { filters:
 
       <h2 className="sr-only">Danh sách công thức</h2>
       <div className="card-grid">
-        {shown.map((r) => <RecipeTile key={r.id} recipe={r} art={vials[r.id]} skinType={skin || viewer?.skin_type} />)}
+        {shown.map((r) => ('gentle' in r
+          ? <GentleTile key={r.gentle.slug} formula={r.gentle} ings={templateIngs} library={{ match: r.match, skinType: skin || viewer?.skin_type }} />
+          : <RecipeTile key={r.id} recipe={r} art={vials[r.id]} skinType={skin || viewer?.skin_type} />))}
       </div>
       {shown.length < total && (
         <p className="home-more">

@@ -15,6 +15,7 @@ import { viewerMark } from '@/lib/protect'
 import { fmtPct } from '@/lib/analyze'
 import { SAMPLES } from '@/lib/stability'
 import { labParam, starterRows, templateBySlug, TEMPLATE_CATEGORIES } from '@/lib/formula-templates'
+import { GENTLE_PATH, gentleOf } from '@/lib/gentle-list'
 import { proTemplatesHref, templatesHref } from '@/lib/template-filters'
 import { OPEN_TEMPLATES, PRO_TEMPLATES, isProTemplate } from '@/lib/template-list'
 import { templateArt, templateShape } from '@/lib/template-art'
@@ -147,6 +148,9 @@ export default async function TemplatePage({ params }: Props) {
         )}
       </header>
 
+      {gentleOf(t.slug).map((g) => (
+        <p key={g.slug} className="small no-print"><Icon name="spa" /> Có bản dịu: <Link href={`${GENTLE_PATH}/${g.slug}`}>{g.name}</Link></p>
+      ))}
       {t.idea && (
         <div className="card tonal template-idea">
           <strong><Icon name="auto_awesome" /> Ý tưởng sản phẩm</strong>
