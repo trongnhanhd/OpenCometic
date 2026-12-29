@@ -202,12 +202,16 @@ export type ForkNode = RelatedRecipe & { is_new_version: boolean; children: Fork
 export type ForkTree = { root: ForkNode; size: number; truncated: boolean }
 
 const TREE_SELECT = RELATED_SELECT + ', forked_from, is_new_version'
+/** Mỗi lượt đọc lấy luôn ba tầng con, và khi đi ngược thì bốn đời gốc: hầu hết cây chỉ cần một lượt */
+const CHILD = 'recipes!forked_from'
+const TREE_SELECT_DEEP = `${TREE_SELECT}, children:${CHILD}(${TREE_SELECT}, children:${CHILD}(${TREE_SELECT}, children:${CHILD}(${TREE_SELECT})))`
+const PARENT_SELECT = 'id, forked_from, parent:forked_from(id, forked_from, parent:forked_from(id, forked_from, parent:forked_from(id, forked_from)))'
 const TREE_MAX_DEPTH = 8
 const TREE_MAX_NODES = 200
 
 /**
  * Cây phái sinh chứa công thức: đi ngược forked_from tới bản gốc xa nhất người xem thấy được,
- * rồi lấy các nhánh con theo từng tầng (một truy vấn mỗi tầng). RLS quyết định nút nào hiện ra
+ * rồi lấy các nhánh con theo từng tầng (ba tầng đầu trong một truy vấn, sau đó mỗi tầng một truy vấn). RLS quyết định nút nào hiện ra
  * (bản nháp của người khác, công thức độc quyền của người khác bị ẩn cùng cả nhánh dưới nó).
  * Trả về null khi công thức không có bản gốc lẫn bản phái sinh.
  */
@@ -221,25 +225,33 @@ export async function loadForkTree(supabase: SupabaseClient, r: { id: string; fo
   let rootId = r.id
   let parent = r.forked_from
   const seen = new Set([r.id])
-  for (let i = 0; parent && i < TREE_MAX_DEPTH && !seen.has(parent); i++) {
-    const { data } = await supabase.from('recipes').select('id, forked_from').eq('id', parent).maybeSingle()
+  while (parent && seen.size <= TREE_MAX_DEPTH && !seen.has(parent)) {
+    const { data } = await supabase.from('recipes').select(PARENT_SELECT).eq('id', parent).maybeSingle()
     if (!data) break
-    seen.add(data.id)
-    rootId = data.id
-    parent = data.forked_from
+    for (let x: any = data; x && seen.size <= TREE_MAX_DEPTH && !seen.has(x.id); x = x.parent) {
+      seen.add(x.id)
+      rootId = x.id
+      parent = x.forked_from
+      // Bản gốc của nó bị ẩn với người xem: dừng ở đây
+      if (x.parent === null) parent = null
+    }
   }
-  // 2. Lấy nút gốc và các tầng con; tầng đầu đọc cùng lúc với nút gốc
+  // 2. Lấy nút gốc kèm ba tầng con
   const childrenOf = (ids: string[]) => supabase.from('recipes').select(TREE_SELECT).in('forked_from', ids).order('created_at').limit(TREE_MAX_NODES)
-  const [{ data: rootRow }, first] = await Promise.all([supabase.from('recipes').select(TREE_SELECT).eq('id', rootId).maybeSingle(), childrenOf([rootId])])
+  const { data: rootRow } = await supabase.from('recipes').select(TREE_SELECT_DEEP).eq('id', rootId)
+    .order('created_at', { referencedTable: 'children' }).order('created_at', { referencedTable: 'children.children' }).order('created_at', { referencedTable: 'children.children.children' })
+    .maybeSingle<any>()
   if (!rootRow) return null
   const root = toNode(rootRow)
   const byId = new Map<string, ForkNode>([[root.id, root]])
   let level = [root.id]
+  /** Các dòng con đã đọc sẵn cùng nút gốc; undefined: phải hỏi tiếp */
+  let ready: any[] | undefined = rootRow.children
   let truncated = false
   for (let depth = 0; level.length && depth < TREE_MAX_DEPTH; depth++) {
-    const { data } = depth === 0 ? first : await childrenOf(level)
+    const rows: any[] = ready ?? (await childrenOf(level)).data ?? []
     const next: string[] = []
-    for (const x of (data ?? []) as any[]) {
+    for (const x of rows) {
       if (byId.has(x.id)) continue
       if (byId.size >= TREE_MAX_NODES) { truncated = true; break }
       const node = toNode(x)
@@ -248,6 +260,7 @@ export async function loadForkTree(supabase: SupabaseClient, r: { id: string; fo
       next.push(node.id)
     }
     level = next
+    ready = rows.length && rows[0].children ? rows.flatMap((x) => x.children) : undefined
     if (depth === TREE_MAX_DEPTH - 1 && level.length) truncated = true
   }
   return byId.size > 1 ? { root, size: byId.size, truncated } : null
