@@ -12,7 +12,8 @@ import {
 } from '@/lib/stability'
 import { saveCheck } from '../actions'
 import { createPlan, deletePlan, saveMakeSources, saveStabCheck } from './actions'
-import { SOURCE_STAGE } from '@/lib/sources'
+import MakeSources, { type MakeSourceItem } from '@/components/batches/MakeSources'
+import { EMPTY_SRC, readRow, type SavedSource } from '@/lib/make-sources'
 import RecipeJourney from '@/components/journey/RecipeJourney'
 
 export const dynamic = 'force-dynamic'
@@ -77,20 +78,50 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
     .filter((x) => x.ingredient_id !== 'ing_aqua')
     .map((x) => [x.ingredient_id, x])).values()]
   const itemIds = items.map((x) => x.ingredient_id)
-  const [{ data: srcData }, { data: shopData }] = itemIds.length
+  const none = { data: [] }
+  const [{ data: srcData }, { data: shopData }, { data: pantryData }, { data: pastData }, { data: quoteData }, { data: priceData }] = itemIds.length
     ? await Promise.all([
-        supabase.from('my_ingredient_sources').select('id, name, ingredient_id, stage').in('ingredient_id', itemIds).order('updated_at', { ascending: false }),
+        supabase.from('my_ingredient_sources').select('id, name, ingredient_id, made_on, shelf_life_days').in('ingredient_id', itemIds).order('updated_at', { ascending: false }),
         supabase.from('supplier_ingredients').select('ingredient_id, supplier:suppliers(id, name, status)').in('ingredient_id', itemIds),
+        supabase.from('my_pantry').select('ingredient_id, expires_on, note').in('ingredient_id', itemIds),
+        supabase.from('make_ingredient_sources').select('ingredient_id, source_id, supplier_id, lot_note, source:my_ingredient_sources(name), supplier:suppliers(name), make:recipe_makes(id, made_on)')
+          .in('ingredient_id', itemIds).order('updated_at', { ascending: false }).limit(500),
+        supabase.from('my_supplier_quotes').select('supplier').in('ingredient_id', itemIds),
+        supabase.from('my_ingredient_prices').select('supplier').in('ingredient_id', itemIds),
       ])
-    : [{ data: [] }, { data: [] }]
-  type MySrc = { id: number; name: string; ingredient_id: string; stage: string }
-  const srcBy = new Map<string, MySrc[]>()
-  for (const r of (srcData ?? []) as MySrc[]) srcBy.set(r.ingredient_id, [...(srcBy.get(r.ingredient_id) ?? []), r])
-  const shopBy = new Map<string, { id: number; name: string }[]>()
-  for (const r of (shopData ?? []) as unknown as { ingredient_id: string; supplier: { id: number; name: string; status: string } | null }[]) {
-    if (r.supplier?.status === 'visible') shopBy.set(r.ingredient_id, [...(shopBy.get(r.ingredient_id) ?? []), r.supplier])
-  }
-  const used = new Map(((usedData ?? []) as { ingredient_id: string; source_id: number | null; supplier_id: number | null; lot_note: string | null }[]).map((r) => [r.ingredient_id, r]))
+    : [none, none, none, none, none, none]
+  type Named = { name: string } | null
+  type Past = SavedSource & { source: Named; supplier: Named; make: { id: number; made_on: string } | null }
+  const past = ((pastData ?? []) as unknown as Past[]).filter((r) => r.make)
+  const saved = new Map(((usedData ?? []) as SavedSource[]).map((r) => [r.ingredient_id, r]))
+  const pantryBy = new Map(((pantryData ?? []) as { ingredient_id: string; expires_on: string | null; note: string | null }[]).map((r) => [r.ingredient_id, r]))
+  const used = new Set([...saved.keys()].filter((id) => itemIds.includes(id)))
+  const srcItems: MakeSourceItem[] = items.map((x) => {
+    const id = x.ingredient_id
+    // Mẻ gần nhất trước mẻ này; chưa có thì lấy mẻ mới nhất
+    const before = past.filter((r) => r.ingredient_id === id && r.make!.id !== m.id).sort((a, b) => b.make!.made_on.localeCompare(a.make!.made_on))
+    const prev = before.find((r) => r.make!.made_on <= m.made_on) ?? before[0]
+    const mine = past.filter((r) => r.ingredient_id === id)
+    const uniq = (list: { id: number; name: string }[]) => [...new Map(list.map((o) => [o.id, o])).values()]
+    return {
+      id,
+      name: x.ingredient?.name_vi ?? id,
+      pct: Number(x.percentage),
+      row: saved.has(id) ? readRow(saved.get(id)!) : EMPTY_SRC,
+      pantry: pantryBy.get(id) ?? null,
+      prev: prev ? { row: readRow(prev), madeOn: prev.make!.made_on } : null,
+      own: uniq(((srcData ?? []) as { id: number; name: string; ingredient_id: string }[]).filter((r) => r.ingredient_id === id)
+        .concat(mine.filter((r) => r.source_id && r.source).map((r) => ({ id: r.source_id!, name: r.source!.name, ingredient_id: id })))).map(({ id: n, name }) => ({ id: n, name })),
+      // Cửa hàng đã ẩn mà mẻ cũ có ghi thì vẫn giữ trong danh sách, để lưu lại không làm mất
+      shops: uniq(((shopData ?? []) as unknown as { ingredient_id: string; supplier: { id: number; name: string; status: string } | null }[])
+        .filter((r) => r.ingredient_id === id && r.supplier?.status === 'visible').map((r) => r.supplier!)
+        .concat(mine.filter((r) => r.supplier_id && r.supplier).map((r) => ({ id: r.supplier_id!, name: r.supplier!.name, status: '' })))).map(({ id: n, name }) => ({ id: n, name })),
+    }
+  })
+  const placeNames = [...new Set([
+    ...past.map((r) => readRow(r).other),
+    ...[...(quoteData ?? []), ...(priceData ?? [])].map((r) => String((r as { supplier: string | null }).supplier ?? '').trim()),
+  ].filter(Boolean))].slice(0, 60)
   const shopHref = m.recipe ? `/shopping?r=${encodeURIComponent(`${m.recipe.slug}:${Math.round(Number(m.batch_g ?? 100))}`)}` : '/shopping'
 
   return (
@@ -254,54 +285,9 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
         <section id="nguon-nguyen-lieu" className="mb-l mt-l">
           <div className="section-head"><h2>Nguồn nguyên liệu của mẻ</h2><span className="count-pill">{used.size}/{items.length}</span></div>
           <p className="small muted">
-            Ghi nguyên liệu nào bạn tự làm, mua ở cửa hàng nào, lô nào. Sổ nguồn sẽ gom kết quả theo dõi các mẻ dùng cùng một nguồn, để bạn biết
-            nguồn nào đáng giữ khi cải tiến công thức. Chỉ bạn thấy phần này.
+            Ghi mỗi món lấy ở đâu, lô nào, để khi mẻ có vấn đề thì biết món nào gây ra. Chỉ bạn thấy phần này. Món tự chưng, tự ngâm thì <Link href="/my/sources#them">thêm vào sổ nguồn</Link> trước.
           </p>
-          <form action={saveMakeSources} className="card">
-            <input type="hidden" name="make_id" value={m.id} />
-            <div className="table-wrap">
-              <table className="make-src-table">
-                <thead><tr><th>Nguyên liệu</th><th>Nguồn</th><th>Lô, ghi chú</th></tr></thead>
-                <tbody>
-                  {items.map((it) => {
-                    const u = used.get(it.ingredient_id)
-                    const cur = u?.source_id ? `s:${u.source_id}` : u?.supplier_id ? `p:${u.supplier_id}` : ''
-                    const mine = srcBy.get(it.ingredient_id) ?? []
-                    const shops = shopBy.get(it.ingredient_id) ?? []
-                    return (
-                      <tr key={it.ingredient_id}>
-                        <td>
-                          <input type="hidden" name="ing" value={it.ingredient_id} />
-                          <Link href={`/ingredients/${it.ingredient_id}`}>{it.ingredient?.name_vi ?? it.ingredient_id}</Link>
-                          <div className="small muted">{Number(it.percentage).toLocaleString('vi-VN')} %</div>
-                        </td>
-                        <td>
-                          <select name={`src_${it.ingredient_id}`} defaultValue={cur} aria-label={`Nguồn của ${it.ingredient?.name_vi ?? it.ingredient_id}`}>
-                            <option value="">Chưa ghi</option>
-                            {mine.length > 0 && (
-                              <optgroup label="Nguồn riêng của tôi">
-                                {mine.map((x) => <option key={x.id} value={`s:${x.id}`}>{x.name} ({(SOURCE_STAGE[x.stage] ?? x.stage).toLowerCase()})</option>)}
-                              </optgroup>
-                            )}
-                            {shops.length > 0 && (
-                              <optgroup label="Cửa hàng">
-                                {shops.map((x) => <option key={x.id} value={`p:${x.id}`}>{x.name}</option>)}
-                              </optgroup>
-                            )}
-                          </select>
-                          {mine.length === 0 && (
-                            <div className="small"><Link href={`/my/sources?ing=${encodeURIComponent(it.ingredient_id)}#them`}>Thêm nguồn tự làm</Link></div>
-                          )}
-                        </td>
-                        <td><input name={`lot_${it.ingredient_id}`} maxLength={200} defaultValue={u?.lot_note ?? ''} placeholder="Mã lô, ngày mua…" /></td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-            </div>
-            <button className="btn pill mt-s" type="submit">Lưu nguồn nguyên liệu</button>
-          </form>
+          <MakeSources makeId={m.id} madeOn={m.made_on} batchG={m.batch_g === null ? null : Number(m.batch_g)} items={srcItems} names={placeNames} action={saveMakeSources} />
         </section>
       )}
 
