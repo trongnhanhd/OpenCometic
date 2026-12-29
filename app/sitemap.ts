@@ -5,6 +5,7 @@ import { GENTLE_PATH, OPEN_GENTLE } from '@/lib/gentle-list'
 import { POSTS, postDate, postHref } from '@/lib/blog'
 import { LESSONS, lessonHref } from '@/lib/course'
 import { ING_FUNCTION } from '@/lib/ingredients'
+import { inSitemap } from '@/lib/ingredient-articles'
 import { readAll } from '@/lib/read-all'
 import { SITE_URL, SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
 
@@ -58,15 +59,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!SUPABASE_URL || !SUPABASE_KEY) return pages
 
   const supabase = createPublicClient()
-  const [recipes, ingredients, posts] = await Promise.all([
+  const [recipes, ingredients, limits, posts] = await Promise.all([
     readAll<{ slug: string; updated_at: string; visibility: string }>((a, b) =>
       supabase.from('recipes').select('slug, updated_at, visibility').eq('status', 'published').in('visibility', ['public', 'premium']).order('id').range(a, b)),
     readAll<{ id: string; updated_at: string | null }>((a, b) => supabase.from('ingredients').select('id, updated_at').eq('status', 'approved').order('id').range(a, b)),
+    readAll<{ ingredient_id: string }>((a, b) => supabase.from('regulatory_limits').select('ingredient_id').order('id').range(a, b)),
     readAll<{ id: number; last_activity_at: string }>((a, b) =>
       supabase.from('forum_posts').select('id, last_activity_at').eq('status', 'visible').order('id').range(a, b)),
   ])
   // Báo lỗi thay vì trả sitemap thiếu: Next giữ bản cũ và thử lại, không lưu đệm bản thiếu một giờ
-  const failed = [recipes, ingredients, posts].find((r) => r.error)
+  const failed = [recipes, ingredients, limits, posts].find((r) => r.error)
   if (failed) throw new Error(`Không đọc được dữ liệu sitemap: ${JSON.stringify(failed.error)}`)
 
   for (const r of recipes.data) {
@@ -76,8 +78,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     pages.push({ url: vi, lastModified: r.updated_at, changeFrequency: 'weekly', priority: 0.9, alternates })
     if (alternates) pages.push({ url: en, lastModified: r.updated_at, changeFrequency: 'weekly', priority: 0.5, alternates })
   }
+  // Chỉ gửi nguyên liệu có nội dung riêng, để Google đọc những trang đó trước; trang còn lại vẫn mở được từ thư viện.
   // Nguyên liệu chưa sửa từ khi có cột updated_at thì không ghi ngày: ngày sai làm Google bỏ qua ngày của cả sitemap
-  for (const i of ingredients.data) {
+  const limited = new Set(limits.data.map((l) => l.ingredient_id))
+  for (const i of ingredients.data.filter((x) => inSitemap(x.id, limited))) {
     pages.push({ url: `${SITE_URL}/ingredients/${i.id}`, lastModified: i.updated_at ?? undefined, changeFrequency: 'monthly', priority: 0.6 })
   }
   for (const p of posts.data) {
