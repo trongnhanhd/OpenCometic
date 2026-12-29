@@ -21,6 +21,7 @@ import { fnOfQuery, mergeByFn } from '@/lib/function-search'
 import { EXTRA_FUNCTION, ING_FUNCTION, ING_PHASE, avg, doseRange, fnLabel, isBanned, type LibraryIngredient } from '@/lib/ingredients'
 import { FN_CONCERN, HIGH_SCORE, SKIN_FNS, pinTop } from '@/lib/top-picks'
 import { loadTopPicks } from '@/lib/top-picks-load'
+import { BENEFITS, benefitOfFn, benefitOfQuery, isBenefit, levelOf, scoresFor, tagsOf, type Benefit } from '@/lib/evidence'
 import Flash from '@/components/Flash'
 import { TRAY_MAX, parseTray, type TrayIngredient } from '@/lib/tray'
 import { functionIcon } from '@/lib/tile-icons'
@@ -40,6 +41,10 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const fn = sp.fn && Object.hasOwn(ING_FUNCTION, sp.fn) ? sp.fn : null
   const group = fn || sp.ban === '1' ? null : groupOf(sp.grp)
   const page = Math.max(1, Math.floor(Number(sp.page)) || 1)
+  if (isBenefit(sp.cd)) {
+    const b = BENEFITS[sp.cd].name
+    return { ...META, title: `Nguyên liệu mỹ phẩm: ${b.toLowerCase()}, xếp theo nghiên cứu`, description: `Nguyên liệu mỹ phẩm có nghiên cứu về ${b.toLowerCase()}, chấm theo mức bằng chứng, kèm liên kết PubMed và nồng độ đã thử.`, alternates: { canonical: `/ingredients?cd=${sp.cd}` } }
+  }
   const u = new URLSearchParams()
   if (fn) u.set('fn', fn)
   if (group) u.set('grp', group.id)
@@ -54,7 +59,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   }
 }
 
-type SP = { q?: string; grp?: string; fn?: string; sold?: string; sort?: string; mine?: string; ban?: string; page?: string; tray?: string | string[] }
+type SP = { q?: string; cd?: string; grp?: string; fn?: string; sold?: string; sort?: string; mine?: string; ban?: string; page?: string; tray?: string | string[] }
 const PER_PAGE = 40
 const PHASE_SHORT: Record<string, string> = { water: 'Nước', oil: 'Dầu', cool_down: 'Nguội', solid: 'Rắn' }
 const nf = (n: number) => n.toLocaleString('vi-VN')
@@ -67,6 +72,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
   const q = (sp.q ?? '').trim().slice(0, 100)
   const ban = sp.ban === '1'
   const fn = !ban && sp.fn && Object.hasOwn(ING_FUNCTION, sp.fn) ? sp.fn : null
+  const cd = !ban && isBenefit(sp.cd) ? sp.cd : null
   const group = ban ? null : groupOfFn(fn) ?? groupOf(sp.grp)
   const sold = sp.sold === '1'
   const sort = parseSort(sp.sort)
@@ -87,13 +93,21 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
       : Promise.resolve({ data: [] }),
   ])
   // Cùng một ô tìm cả tên lẫn chức năng: "Dưỡng ẩm" ra các chất giữ ẩm (đọc từ bản đệm chung của thư viện)
-  const meant = q ? fnOfQuery(q, !main.error && !main.data.length) : null
-  const library = meant ? await readLibrary({ q: '', ban: false }) : null
+  const spoken = q ? fnOfQuery(q, !main.error && !main.data.length) : null
+  // "Trị mụn", "chống lão hoá" đã có thẻ công dụng riêng nên khỏi mở cả nhóm Hoạt chất
+  const meant = spoken?.loose ? null : spoken
+  // Công dụng ("Chống lão hoá", "Trị mụn") tìm theo nghiên cứu đã đối chiếu; chức năng gần nghĩa ("Dưỡng ẩm") thì dùng cả hai
+  const byStudy: Benefit | null = cd ?? (q ? benefitOfQuery(q, !main.error && !main.data.length && !fnOfQuery(q, true)) : null) ?? benefitOfFn(meant?.fn ?? (q ? null : fn))
+  const library = meant || (q && byStudy) ? await readLibrary({ q: '', ban: false }) : null
   const error = main.error ?? bannedList.error ?? library?.error
   // Chức năng thêm sau chưa ghi trong thư viện nên dựa vào danh mục CosIng
   const extra = [fn, meant?.fn].filter((f) => f != null && Object.hasOwn(EXTRA_FUNCTION, f)) as string[]
   const [named, byFn] = await Promise.all([withExtraFns(main.data, extra), withExtraFns(library?.data ?? [], extra)])
-  const found = meant ? mergeByFn(named, byFn, meant.fn) : { rows: named, hits: 0 }
+  const evidence = byStudy ? scoresFor(byStudy) : null
+  const merged = meant ? mergeByFn(named, byFn, meant.fn) : { rows: named, hits: 0 }
+  const have = new Set(merged.rows.map((i) => i.id))
+  const studied = q && evidence ? (library?.data ?? []).filter((i) => evidence.has(i.id) && !isBanned(i)) : []
+  const found = { rows: [...merged.rows, ...studied.filter((i) => !have.has(i.id))], hits: merged.hits + studied.length }
   const pantry = new Set(((pantryData ?? []) as { ingredient_id: string }[]).map((r) => r.ingredient_id))
   const sourced = new Set(((srcData ?? []) as { ingredient_id: string | null; stage: string }[]).filter((r) => r.ingredient_id && r.stage !== 'dropped').map((r) => r.ingredient_id!))
   const trayById = new Map(((trayData ?? []) as TrayIngredient[]).map((i) => [i.id, i]))
@@ -105,7 +119,8 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
 
   const rows = [...found.rows, ...bannedList.data].filter((i) => (!sold || (sellers.get(i.id) ?? 0) > 0) && (!mine || pantry.has(i.id) || sourced.has(i.id)))
   const count = countRows(rows, !!q)
-  const sorted = sortRows(viewRows(rows, { group, fn, ban }, !!q), sort, {
+  const inView = viewRows(rows, { group, fn, ban }, !!q).filter((i) => !cd || evidence!.has(i.id))
+  const ordered = sortRows(inView, sort, {
     used: new Map(used.map((u) => [u.ingredient_id, u.recipe_count])),
     price: new Map([...cheapest].map(([id, c]) => [id, c.vndPerG])),
     stars: new Map(statData.map((s) => [s.ingredient_id, Number(s.avg_stars ?? 0)])),
@@ -113,13 +128,17 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
   })
   // Đang tìm theo chức năng: đưa 5 chất điểm cao lên đầu. Người xem tự chọn cách sắp xếp khác thì theo ý họ
   const wanted = meant?.fn ?? (q ? null : fn)
-  const topFn = wanted && !ban && sort === DEFAULT_SORT && SKIN_FNS.has(wanted) ? wanted : null
-  const picks = topFn ? await loadTopPicks(supabase, {
+  // Có thẻ công dụng thì chất có nghiên cứu đứng trước, điểm bằng chứng cao trước
+  const sorted = evidence && sort === DEFAULT_SORT ? [...ordered].sort((a, b) => (evidence.get(b.id) ?? 0) - (evidence.get(a.id) ?? 0)) : ordered
+  const topFn = wanted && !byStudy && !ban && sort === DEFAULT_SORT && SKIN_FNS.has(wanted) ? wanted : null
+  const picks = byStudy && evidence && sort === DEFAULT_SORT ? await loadTopPicks(supabase, {
+    fn: byStudy, concern: null, signedIn: !!user, isPremium, evidence, ids: sorted.filter((i) => evidence.has(i.id) && !isBanned(i)).map((i) => i.id),
+  }) : topFn ? await loadTopPicks(supabase, {
     fn: topFn, concern: meant?.concern ?? FN_CONCERN[topFn] ?? null, signedIn: !!user, isPremium,
     ids: sorted.filter((i) => i.functions.includes(topFn) && !isBanned(i)).map((i) => i.id),
   }) : null
   const items = picks ? pinTop(sorted, picks.top) : sorted
-  const topScore = new Map(picks?.top.map((t) => [t.id, t.score]))
+  const topScore = new Map(byStudy ? [] : picks?.top.map((t) => [t.id, t.score]))
   const pages = Math.max(1, Math.ceil(items.length / PER_PAGE))
   const page = Math.min(pageNo, pages)
   const shown = items.slice((page - 1) * PER_PAGE, page * PER_PAGE)
@@ -132,12 +151,12 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
     const u = new URLSearchParams()
     const m = {
       q: q || undefined, grp: group && !fn ? group.id : undefined, fn: fn ?? undefined, ban: ban ? '1' : undefined, sold: sold ? '1' : undefined, mine: mine ? '1' : undefined,
-      sort: sort === DEFAULT_SORT ? undefined : sort, ...over,
+      cd: cd ?? undefined, sort: sort === DEFAULT_SORT ? undefined : sort, ...over,
     }
     for (const [k, v] of Object.entries(m)) if (v) u.set(k, v)
     return `/ingredients${u.size ? `?${u}` : ''}${hash}`
   }
-  const tab = (over: Partial<Record<keyof SP, string>>) => href({ grp: undefined, fn: undefined, ban: undefined, ...over })
+  const tab = (over: Partial<Record<keyof SP, string>>) => href({ grp: undefined, fn: undefined, ban: undefined, cd: undefined, ...over })
   const isAll = !group && !ban
 
   return (
@@ -155,6 +174,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
         <div className="lib-filter" id="thu-vien">
           <Form action="/ingredients" scroll={false} className="filter-top">
             {fn ? <input type="hidden" name="fn" value={fn} /> : group && <input type="hidden" name="grp" value={group.id} />}
+            {cd && <input type="hidden" name="cd" value={cd} />}
             {ban && <input type="hidden" name="ban" value="1" />}
             {sold && <input type="hidden" name="sold" value="1" />}
             {mine && <input type="hidden" name="mine" value="1" />}
@@ -204,16 +224,29 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
               ))}
             </TabStrip>
           )}
+          <TabStrip className="lib-fns lib-cd" label="Công dụng có nghiên cứu" current={byStudy ?? ''}>
+            <span className="small muted">Theo nghiên cứu:</span>
+            {(Object.keys(BENEFITS) as Benefit[]).filter((b) => scoresFor(b).size).map((b) => (
+              <Link key={b} className={b === byStudy ? 'on' : undefined} href={b === cd ? tab({ q: undefined }) : tab({ q: undefined, cd: b })} scroll={false} aria-current={b === cd ? 'page' : undefined}>
+                {BENEFITS[b].name} <span className="mono">{scoresFor(b).size}</span><NavPending />
+              </Link>
+            ))}
+          </TabStrip>
           {ban && <p className="small muted lib-note">Chất bị cấm hoặc có độc, ghi lại để cảnh báo khi gặp trên nhãn.</p>}
           {meant?.loose && <p className="small muted lib-note">Thư viện chưa có nhóm riêng cho “{q}”. Đang hiện cả nhóm {fnLabel(meant.fn)}, nên đọc công dụng từng chất trước khi chọn.</p>}
-          {picks && picks.top.length > 0 && page === 1 && (
+          {byStudy && evidence && (
+            <p className="small muted lib-note">
+              {picks?.pool ? `${picks.top.length} chất đầu lấy ngẫu nhiên trong ${nf(picks.pool)} chất trên ${HIGH_SCORE} điểm. ` : ''}{sort === DEFAULT_SORT ? 'Xếp theo điểm bằng chứng, thang 100,' : 'Điểm bằng chứng, thang 100,'} cho công dụng “{BENEFITS[byStudy].name}”. Điểm nói nghiên cứu chắc đến đâu, không phải tác dụng mạnh đến đâu. Bấm vào tên chất để đọc nguồn. {meant || fn ? 'Chất không ghi điểm là chưa được đối chiếu nghiên cứu.' : ''}
+            </p>
+          )}
+          {!byStudy && picks && picks.top.length > 0 && page === 1 && (
             <p className="small muted lib-note">
               {picks.pool ? `${picks.top.length} chất đầu lấy ngẫu nhiên trong ${nf(picks.pool)} chất trên ${HIGH_SCORE} điểm` : `${picks.top.length} chất đầu có điểm hợp da cao nhất`}, chấm cho {picks.who}. Cách chấm giống trang <Link href="/skin-match">Hợp với làn da</Link>.
             </p>
           )}
           {(q || sold || mine) && (
             <p className="small muted lib-note">
-              {[q ? (meant ? `“${q}”: chức năng ${fnLabel(meant.fn)}${named.length ? ' hoặc khớp tên' : ''}` : `khớp “${q}”`) : '', sold ? 'có nơi bán' : '', mine ? 'trong tủ hoặc sổ nguồn của tôi' : ''].filter(Boolean).join(' · ')} · <Link href="/ingredients" scroll={false}>Bỏ lọc<NavPending /></Link>
+              {[q ? (byStudy && !meant ? `“${q}”: công dụng ${BENEFITS[byStudy].name}` : meant ? `“${q}”: chức năng ${fnLabel(meant.fn)}${named.length ? ' hoặc khớp tên' : ''}` : `khớp “${q}”`) : '', sold ? 'có nơi bán' : '', mine ? 'trong tủ hoặc sổ nguồn của tôi' : ''].filter(Boolean).join(' · ')} · <Link href="/ingredients" scroll={false}>Bỏ lọc<NavPending /></Link>
             </p>
           )}
         </div>
@@ -257,10 +290,14 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
                         {sourced.has(i.id) && <span className="chip ml-xs">Nguồn riêng</span>}
                         {s?.review_count ? <span className="row-rating mono">★ {avg(s.avg_stars)}</span> : null}
                         <div className="row-sub">
+                          {byStudy && evidence?.has(i.id) && <span className={`chip fit-${levelOf(evidence.get(i.id)!).tone} mr-xs`} title={`Điểm bằng chứng ${evidence.get(i.id)}/100`}>{evidence.get(i.id)} · {levelOf(evidence.get(i.id)!).name}</span>}
                           {i.inci_name}{!showPrice && c && <> · từ {per100g(c.vndPerG)}/100 g</>}
                         </div>
                       </td>
-                      <td className="fn-cell">{fns.slice(0, 2).map(fnLabel).join(', ')}{fns.length > 2 && <span className="muted" title={fns.slice(2).map(fnLabel).join(', ')}> +{fns.length - 2}</span>}</td>
+                      <td className="fn-cell">
+                        {fns.slice(0, 2).map(fnLabel).join(', ')}{fns.length > 2 && <span className="muted" title={fns.slice(2).map(fnLabel).join(', ')}> +{fns.length - 2}</span>}
+                        {!banned && tagsOf(i.id).length > 0 && <div className="lib-cds">{tagsOf(i.id).filter((t) => t.benefit !== byStudy).slice(0, 3).map((t) => <Link key={t.benefit} href={`/ingredients?cd=${t.benefit}`} prefetch={false}>{BENEFITS[t.benefit].name}</Link>)}</div>}
+                      </td>
                       <td className="num dose-cell">{banned ? <span className="muted">0%</span> : doseRange(i.typical_use_min, i.typical_use_max) || <span className="muted">—</span>}</td>
                       <td className="phase-cell" title={i.phase_hint ? ING_PHASE[i.phase_hint] : undefined}>{i.phase_hint ? PHASE_SHORT[i.phase_hint] ?? i.phase_hint : <span className="muted">—</span>}</td>
                       {showPrice && (

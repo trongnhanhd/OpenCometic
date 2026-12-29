@@ -1,6 +1,8 @@
 import { COMEDO_SOURCES } from '@/lib/ingredient-article-refs'
 import { KIND_VI } from '@/lib/hlb'
 import Term from '@/components/Term'
+import Evidence from '@/components/ingredients/Evidence'
+import { BENEFITS, tagsOf } from '@/lib/evidence'
 import { IngredientField } from '@/components/IngredientPick'
 import type { Metadata } from 'next'
 import Link from '@/components/Link'
@@ -250,6 +252,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
           ) : article ? <p className="lead">{article.lead}</p> : ing.notes && <p className="lead prewrap">{ing.notes}</p>}
           <div className="chips">
             {ing.functions.map((f) => <Link key={f} className="chip" href={`/ingredients?fn=${f}`}>{fnLabel(f)}</Link>)}
+            {!banned && tagsOf(id).map((t) => <a key={t.benefit} className="chip mint" href="#nghien-cuu">{BENEFITS[t.benefit].name}: {t.score} điểm bằng chứng</a>)}
             {ing.is_vegan ? <span className="chip mint">Thuần chay</span> : <span className="chip">Không thuần chay</span>}
             {ing.allergens.map((a) => <span key={a} className="chip danger">Dị ứng: {a}</span>)}
           </div>
@@ -324,6 +327,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
               <p className="small muted">Số phần trăm ở phần {isBaseArticle(id) ? 'vai trò' : 'tác dụng'} là nồng độ trong nghiên cứu. Khi pha, theo liều thường dùng và giới hạn pháp lý trên trang này. Bài viết không thay lời khuyên của bác sĩ da liễu.</p>
             </section>
           )}
+          {!banned && id !== 'ing_aqua' && <Evidence id={id} name={ing.name_vi} inci={ing.inci_name} functions={ing.functions} />}
           {!banned && <ReadMore posts={postsAboutIngredient(id)} title={`Bài viết về ${ing.name_vi}`} />}
 
           {!banned && labIng && fitScores.length > 0 && (
