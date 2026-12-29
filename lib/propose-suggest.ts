@@ -81,7 +81,8 @@ const SPOKEN: Record<string, string> = {
   'lam trang da': 'brightening', 'duong trang': 'brightening', 'tri gau': 'antidandruff', 'tri mun': 'active', 'chong lao hoa': 'active', 'khu mui': 'deodorant', 'hut dau': 'absorbent',
   'duong da': 'conditioning', 'duong toc': 'conditioning', 'chat bao quan': 'preservative', 'tao mui': 'fragrance', 'huong': 'fragrance', 'chat tao mau': 'colorant', 'tay te bao': 'exfoliant',
 }
-const SPOKEN_FN = new Map<string, string>([
+/** Mọi cách gọi (đã bỏ dấu) → mã chức năng */
+export const SPOKEN_FN = new Map<string, string>([
   ...Object.entries(ING_FUNCTION).flatMap(([code, label]) => [label, label.split('(')[0], ...(label.includes('(') ? [] : label.split(','))].map((t) => [foldName(t), code] as const)),
   ...Object.entries(SPOKEN),
 ])
