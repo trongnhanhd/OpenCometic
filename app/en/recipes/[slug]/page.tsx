@@ -3,6 +3,7 @@ import { Fragment } from 'react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Icon from '@/components/Icon'
+import LangSwitch from '@/components/LangSwitch'
 import { createPublicClient, getViewer } from '@/lib/supabase/server'
 import { loadRecipe, type FullRecipe } from '@/lib/recipes'
 import { CATEGORY_EN, DIFFICULTY_EN, FUNCTION_EN, LICENSE_URL_EN, PRODUCT_TYPE_EN, SEVERITY_EN, SKIN_EN, en, num } from '@/lib/en'
@@ -50,7 +51,8 @@ export default async function EnglishRecipePage({ params }: { params: Promise<Pa
 
   return (
     <article lang="en">
-      <nav className="crumbs small" aria-label="Breadcrumb"><Link href="/en">All formulas</Link><span aria-hidden="true">/</span><span>{en(CATEGORY_EN, r.category)}</span><span className="crumbs-end"><Link className="chip" href={`/recipes/${r.slug}`} hrefLang="vi">Tiếng Việt (full instructions)</Link></span></nav>
+      <LangSwitch bar />
+      <nav className="crumbs small" aria-label="Breadcrumb"><Link href="/en">All formulas</Link><span aria-hidden="true">/</span><span>{en(CATEGORY_EN, r.category)}</span></nav>
       <header className="recipe-hero en-hero">
         <div className="hero-title">
           <h1>{r.title_en ?? r.title_vi}</h1>
