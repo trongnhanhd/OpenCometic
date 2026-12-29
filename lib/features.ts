@@ -32,7 +32,7 @@ const buyItem = (open: MarketOpen): MenuItem => {
 
 export const menuGroups = (open: MarketOpen): Menu[] => [
   {
-    key: 'recipes', label: 'Công thức', icon: 'science', also: ['/recipes', '/exclusive', '/collections', '/my/collections'],
+    key: 'recipes', label: 'Công thức', icon: 'science', also: ['/en', '/recipes', '/exclusive', '/collections', '/my/collections'],
     items: [
       { key: 'library', href: '/', label: 'Tìm công thức', desc: 'Lọc theo nhóm, loại da, độ khó' },
       { key: 'pro', href: '/?tab=pro', label: 'Công thức Pro', desc: 'Công thức ý tưởng cho khí hậu Việt Nam, theo loại sản phẩm', pro: true },

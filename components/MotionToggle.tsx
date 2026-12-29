@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { useEn } from './T'
 
 const CHANGED = 'oc:motion'
 const subscribe = (fn: () => void) => {
@@ -16,6 +17,7 @@ const read = () => document.documentElement.dataset.motion === 'on'
 export default function MotionToggle({ corner }: { corner?: boolean }) {
   const on = useSyncExternalStore<boolean | null>(subscribe, read, () => null)
   const ref = useRef<HTMLButtonElement>(null)
+  const en = useEn()
   const ready = on !== null
   // Trên điện thoại hình lớn nằm dưới màn hình đầu: giữ lại cho tới khi người xem cuộn tới, để họ thấy cảnh rót từ đầu
   useEffect(() => {
@@ -30,7 +32,7 @@ export default function MotionToggle({ corner }: { corner?: boolean }) {
     return () => { seen.disconnect(); delete figure.dataset.cho }
   }, [corner, ready])
   if (!ready) return null
-  const label = on ? 'Dừng hình động' : 'Chạy hình động'
+  const label = on ? (en ? 'Pause animation' : 'Dừng hình động') : (en ? 'Play animation' : 'Chạy hình động')
   return (
     <button
       ref={ref}
