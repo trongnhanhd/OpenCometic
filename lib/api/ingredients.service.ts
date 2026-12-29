@@ -28,4 +28,10 @@ export const getTopIngredients = sharedCache(readTop, ['top-ingredients'], { rev
 /** Gọi trong server action sau khi công thức được thêm, sửa, đăng, gỡ hoặc xoá. */
 export function invalidateTopIngredients() {
   updateTag(TAG)
+  refreshRecipes()
+}
+
+/** Làm mới danh sách, bảng xếp hạng và hình lọ trên trang chủ (lib/home-load.ts, lib/vial-load.ts); gọi riêng khi chỉ đánh giá thay đổi. */
+export function refreshRecipes() {
+  updateTag('recipes')
 }

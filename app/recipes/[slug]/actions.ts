@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
+import { refreshRecipes } from '@/lib/api/ingredients.service'
 import { createClient } from '@/lib/supabase/server'
 import { activeDossierId, pifHref } from '@/lib/pif-load'
 import { setFlash } from '@/lib/flash'
@@ -77,6 +78,7 @@ export async function rate(form: FormData) {
   const { error } = mine
     ? await supabase.from('ratings').update(review).eq('recipe_id', recipeId).eq('user_id', user.id)
     : await supabase.from('ratings').insert({ ...review, recipe_id: recipeId })
+  if (!error) refreshRecipes()
   await back(slug, error ? { err: `Không lưu được đánh giá: ${error.message}` } : { ok: mine ? 'Đã cập nhật đánh giá.' : 'Cảm ơn bạn đã đánh giá.' }, '#danh-gia')
 }
 
@@ -84,6 +86,7 @@ export async function deleteRating(form: FormData) {
   const slug = str(form, 'slug')
   const { supabase, user } = await requireUser(slug)
   const { error } = await supabase.from('ratings').delete().eq('recipe_id', str(form, 'recipe_id')).eq('user_id', user.id)
+  if (!error) refreshRecipes()
   await back(slug, error ? { err: error.message } : { ok: 'Đã xoá đánh giá của bạn.' }, '#danh-gia')
 }
 
@@ -96,6 +99,7 @@ export async function moderateRating(form: FormData) {
     p_status: str(form, 'status'),
     p_note: str(form, 'note') || null,
   })
+  if (!error) refreshRecipes()
   await back(slug, error ? { err: error.message } : { ok: 'Đã cập nhật đánh giá.' }, '#danh-gia')
 }
 
