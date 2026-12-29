@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { CARRIERS, SELF_SHIP, commissionOf, memberGroup, orderGroupOf, BUYER_GROUPS, SELLER_GROUPS, shopGroup, weighList } from '../lib/my-orders.ts'
 import { groupShare, withMe, madeFrom, madeGrams, madePrice, madeSizes, madeTotals, nearestSize, type MadeGroup, type MadeQuote } from '../lib/made.ts'
+import { TooSlow, inTime } from '../lib/in-time.ts'
 import { isPayCode, payLeft, showCode, transferMemo } from '../lib/payment.ts'
 
 assert.equal(showCode('OCKIT482917'), 'OC KIT 482917')
@@ -13,6 +14,11 @@ for (const ok of ['OCKIT482917', 'PRAB12CD34']) assert.ok(isPayCode(ok), ok)
 for (const bad of ['', null, 'oc kit 1', 'OC KIT 482917', "OCKIT1'--"]) assert.ok(!isPayCode(bad), String(bad))
 assert.equal(payLeft({ due: 199000, received: 150000 }), 49000)
 assert.equal(payLeft({ due: 199000, received: 250000 }), 0, 'chuyển dư thì không còn thiếu')
+
+// Chờ có hạn: xong sớm thì trả kết quả, quá hạn thì báo TooSlow chứ không treo mãi (bảng bộ kit từng kẹt ở khung chờ)
+assert.equal(await inTime(Promise.resolve(7), 1000), 7)
+await assert.rejects(inTime(new Promise(() => {}), 20), TooSlow)
+await assert.rejects(inTime(Promise.reject(new Error('mất mạng')), 1000), /mất mạng/)
 
 const shop = (status: string, payment_method: string) => shopGroup({ status, payment_method } as Parameters<typeof shopGroup>[0])
 assert.equal(shop('PENDING_PAYMENT', 'VIETQR'), 'cho-tra')

@@ -4,8 +4,9 @@ import Link from 'next/link'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { loadCheckout, placeKitOrder, quoteRecipeKit, type CheckoutInfo, type PlacedOrder, type Result } from '@/app/kits/shop-actions'
 import Icon from '@/components/Icon'
+import { TooSlow, inTime } from '@/lib/in-time'
 import {
-  KIT_DEFAULT_G, KIT_MAX_G, KIT_MIN_G, KIT_SIZES, batchesText, canBuy, fmtG, kitAddons, kitTotals, needText, packText, shownPack,
+  KIT_BUSY, KIT_DEFAULT_G, KIT_MAX_G, KIT_MIN_G, KIT_SIZES, batchesText, canBuy, fmtG, kitAddons, kitTotals, needText, packText, shownPack,
   type KitAddonKey, type KitItem, type KitOrder, type KitQuote, type KitSource,
 } from '@/lib/kit-orders'
 import { formatVnd } from '@/lib/labels'
@@ -14,6 +15,9 @@ import ShipFields, { PAYS, readShip } from './ShipFields'
 
 type Pay = KitOrder['payment_method']
 const OFFLINE = 'Mất kết nối. Hãy kiểm tra mạng rồi thử lại'
+/** Lâu hơn hạn chờ ở máy chủ (10 giây), để câu trả lời của máy chủ kịp về trước */
+const WAIT = 15_000
+const ask = <T,>(job: Promise<Result<T>>) => inTime(job, WAIT).catch((e): Result<T> => ({ ok: false, error: e instanceof TooSlow ? KIT_BUSY : OFFLINE }))
 const parseGrams = (s: string) => {
   const n = Math.round(Number(s.replace(',', '.')) * 100) / 100
   return n >= KIT_MIN_G && n <= KIT_MAX_G ? n : null
@@ -30,7 +34,7 @@ function useKitQuote(source: KitSource, grams: number | null, active: boolean) {
   useEffect(() => {
     if (grams == null || !active || have) return
     let live = true
-    quoteRecipeKit(JSON.parse(key) as KitSource, grams).catch((): Result<KitQuote> => ({ ok: false, error: OFFLINE })).then((result) => {
+    ask(quoteRecipeKit(JSON.parse(key) as KitSource, grams)).then((result) => {
       if (!live) return
       setGot({ want, result })
       setKit(result.ok ? result.data : null)
@@ -121,7 +125,7 @@ export default function RecipeKitBuilder({ source, grams: first = KIT_DEFAULT_G,
   useEffect(() => {
     if (!needInfo) return
     let live = true
-    loadCheckout().catch((): Result<CheckoutInfo> => ({ ok: false, error: OFFLINE })).then((x) => { if (live) setInfo(x) })
+    ask(loadCheckout()).then((x) => { if (live) setInfo(x) })
     return () => { live = false }
   }, [needInfo, infoRound])
 
@@ -246,6 +250,17 @@ export default function RecipeKitBuilder({ source, grams: first = KIT_DEFAULT_G,
   )
 }
 
-const Skeleton = ({ text }: { text: string }) => (
-  <div className="kit-skeleton" role="status"><span className="sr-only">{text}</span>{[0, 1, 2, 3].map((n) => <span key={n} aria-hidden="true" />)}</div>
-)
+/** Khung chờ. Quá 3 giây thì hiện chữ, để người dùng biết trang vẫn đang tải */
+function Skeleton({ text }: { text: string }) {
+  const [slow, setSlow] = useState(false)
+  useEffect(() => {
+    const t = setTimeout(() => setSlow(true), 3000)
+    return () => clearTimeout(t)
+  }, [])
+  return (
+    <div className="kit-skeleton" role="status">
+      {slow ? <p className="small muted m-0">{text}, lâu hơn bình thường một chút…</p> : <span className="sr-only">{text}</span>}
+      {[0, 1, 2, 3].map((n) => <span key={n} aria-hidden="true" />)}
+    </div>
+  )
+}
