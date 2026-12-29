@@ -16,7 +16,7 @@ export function toHlbInfo(h: { hlb: unknown; required_hlb: unknown; kind: unknow
 
 /**
  * Dữ liệu cho phòng pha chế và gợi ý nguyên liệu: đặc tính, trọng số theo loại da, nguyên liệu đã duyệt, giới hạn EU.
- * Toàn bộ là dữ liệu công khai, giống nhau với mọi người xem, nên lưu đệm chung 5 phút.
+ * Toàn bộ là dữ liệu công khai, giống nhau với mọi người xem, nên lưu đệm chung 1 giờ (sửa nguyên liệu thì đọc lại ngay nhờ updateTag).
  */
 export async function loadLabData(): Promise<LabData> {
   try {
@@ -77,7 +77,7 @@ type IngTraits = { ingredient_id: string; traits: string[] | null; full_pct: num
 type LabBase = Omit<LabData, 'ingredients'> & { ingTraits: Record<string, { traits: string[]; full_pct: number | null; comedogenic: number }> }
 
 // Danh sách nguyên liệu lưu đệm riêng (loadApproved) vì mỗi mục đệm tối đa 2 MB
-const cachedLabBase = sharedCache(readLabBase, ['lab-base'], { revalidate: 300, tags: ['ingredients'] })
+const cachedLabBase = sharedCache(readLabBase, ['lab-base'], { revalidate: 3600, tags: ['ingredients'] })
 
 async function readLabBase(): Promise<LabBase> {
   const supabase = createPublicClient()

@@ -1,15 +1,16 @@
 import { recipeMeta } from '@/lib/seo'
 import type { Metadata } from 'next'
+import { Suspense, type ReactNode } from 'react'
 import { IconLink, StepNav } from '@/components/NavIcon'
 import Term from '@/components/Term'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { SOURCE_STAGE } from '@/lib/sources'
 import { PRICE_STAT_SELECT, cheapestByIngredient, type PriceStat } from '@/lib/suppliers'
 import UserLink from '@/components/UserLink'
 import { notFound, redirect } from 'next/navigation'
 import { getAuth, getViewer } from '@/lib/supabase/server'
 import { grams } from '@/lib/basket'
-import { loadForkTree, loadRecipe, loadRecipeRow } from '@/lib/recipes'
+import { loadForkTree, loadRecipe, loadRecipeRow, type ForkTree as Tree } from '@/lib/recipes'
 import { preloadJourney } from '@/lib/recipe-page'
 import SaveAfterLogin from '@/components/auth/SaveAfterLogin'
 import RecipePreview from '@/components/recipes/RecipePreview'
@@ -100,6 +101,12 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   }
 }
 
+/** Một phần của trang cần cây phái sinh; công thức không có bản gốc lẫn bản phái sinh thì không hiện gì */
+async function ForkPart({ tree, show }: { tree: Promise<Tree | null>; show: (tree: Tree) => ReactNode }) {
+  const t = await tree
+  return t && show(t)
+}
+
 export default async function RecipePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ kv?: string | string[]; hs?: string; rv?: string; me?: string; kit?: string }> }) {
   const { slug } = await params
   const sp = await searchParams
@@ -181,10 +188,12 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
     const { data: shops } = shopIds.length ? await supabase.from('suppliers').select('id, name, city, status').in('id', shopIds) : { data: [] }
     return { commStats, cheapest, shopOf: new Map(((shops ?? []) as { id: number; name: string; city: string | null; status: string }[]).filter((x) => x.status === 'visible').map((x) => [x.id, x])) }
   }
+  // Cây phái sinh phải hỏi từng tầng nối tiếp nhau, nên không bắt cả trang chờ: phần đó hiện sau khi đọc xong
+  const forkTree = loadForkTree(supabase, row).catch((e) => { console.error(e); return null })
   const none = { data: null }
   const [
-    r, { data: comments }, { data: stats }, { data: myRating }, { makeList, makeChecks }, { data: blockers }, forkTree,
-    { data: extStats }, { reviews, helpful }, { data: makerData }, { data: favData },
+    r, { data: comments }, { data: stats }, { data: myRating }, { makeList, makeChecks }, { data: blockers },
+    { reviews, helpful }, { data: makerData }, { data: favData },
     skinMatch, { data: checks }, { data: premiumChecks }, { data: skinData }, { data: fbSummary }, { profiles, currentProfile, fit, myFb }, { data: notesData },
     { data: regionData }, { data: legalData }, { data: dupRows }, { data: quotaRows }, { data: gateRows },
     { data: stabData }, { photos, photoUrls }, { data: priceData }, { commStats, cheapest, shopOf }, { data: mySrcData }, { data: endData },
@@ -196,13 +205,10 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       .select('id, body, status, created_at, user_id, author:profiles(display_name)')
       .eq('recipe_id', row.id)
       .order('created_at'),
-    supabase.from('recipe_stats').select('avg_stars, rating_count, make_count').eq('recipe_id', row.id).maybeSingle(),
+    supabase.from('recipe_stats').select('avg_stars, rating_count, make_count, avg_ease, avg_feel, avg_stability, review_count').eq('recipe_id', row.id).maybeSingle(),
     supabase.from('ratings').select('stars, ease, feel, stability, used_weeks, skin_type, body, status').eq('recipe_id', row.id).eq('user_id', user.id).maybeSingle(),
     loadMakeList(),
     !['published', 'archived'].includes(row.status) ? supabase.rpc('recipe_publish_blockers', { p_recipe_id: row.id }) : none,
-    loadForkTree(supabase, row),
-    // Đánh giá chi tiết (tách riêng để trang vẫn chạy khi CSDL chưa có cột mới)
-    supabase.from('recipe_stats').select('avg_ease, avg_feel, avg_stability, review_count').eq('recipe_id', row.id).maybeSingle(),
     loadReviews(),
     supabase.from('recipe_makes').select('user_id').eq('recipe_id', row.id).limit(2000),
     supabase.from('recipe_favorites').select('recipe_id').eq('recipe_id', row.id).maybeSingle(),
@@ -287,7 +293,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const makers = new Set(((makerData ?? []) as { user_id: string }[]).map((m) => m.user_id))
   const isFavorite = !!favData
   const myCols = (myColData ?? []) as { id: number; title: string }[]
-  const ext = (extStats ?? null) as ReviewSummary | null
+  const ext = (stats ?? null) as ReviewSummary | null
   const kits = (kitData ?? []) as unknown as Kit[]
   const openKits = kits.filter((k) => k.status === 'open')
   // Bộ kit tự gom (mọi công thức đều có): nguyên liệu cần mua cho một mẻ chuẩn và nơi mua rẻ nhất
@@ -1169,7 +1175,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         </section>
       )}
 
-      {forkTree && <ForkTree tree={forkTree} currentId={r.id} currentSlug={r.slug} />}
+      <Suspense><ForkPart tree={forkTree} show={(t) => <ForkTree tree={t} currentId={r.id} currentSlug={r.slug} />} /></Suspense>
     </>
   )
 
@@ -1268,14 +1274,18 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
                 {r.is_new_version ? `phiên bản ${r.origin.version}` : `“${r.origin.title_vi}” – ${r.origin.author_display}`}
               </Link>
               {' · '}<Link href={`/recipes/${r.slug}/compare`}>{r.is_new_version ? 'Xem thay đổi' : 'So sánh với bản gốc'}</Link>
-              {forkTree && <> · <a href="#cay-phai-sinh">Xem cây phái sinh</a></>}
+              <Suspense><ForkPart tree={forkTree} show={() => <> · <a href="#cay-phai-sinh">Xem cây phái sinh</a></>} /></Suspense>
               {r.is_new_version && <> · <Link href={`/recipes/${r.slug}/history`}>Lịch sử phiên bản</Link></>}
             </div>
           )}
-          {!r.origin && forkTree && (
-            <div className="muted small">
-              Có {forkTree.size - 1} bản phái sinh từ công thức này · <a href="#cay-phai-sinh">Xem cây phái sinh</a>
-            </div>
+          {!r.origin && (
+            <Suspense>
+              <ForkPart tree={forkTree} show={(t) => (
+                <div className="muted small">
+                  Có {t.size - 1} bản phái sinh từ công thức này · <a href="#cay-phai-sinh">Xem cây phái sinh</a>
+                </div>
+              )} />
+            </Suspense>
           )}
           <dl className="hero-stats">
             <div><dt>Độ khó</dt><dd>{label(DIFFICULTY, r.difficulty)}</dd></div>

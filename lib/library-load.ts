@@ -24,11 +24,11 @@ async function readChunk({ q, ban }: LibraryFilter, from: number, to: number): P
 }
 
 // Lưu đệm theo từng khúc vì mỗi mục đệm tối đa 2 MB
-const cachedChunk = sharedCache(readChunk, ['library-chunk-2'], { revalidate: 300, tags: ['ingredients'] })
+const cachedChunk = sharedCache(readChunk, ['library-chunk-2'], { revalidate: 3600, tags: ['ingredients'] })
 
 /**
  * Danh sách nguyên liệu cho trang thư viện; lọc theo nhóm và chức năng làm sau trong bộ nhớ (lib/ingredient-library.ts),
- * nên chuyển tab luôn dùng lại cùng một bản đệm. Khi duyệt (không gõ tìm kiếm) thì dùng bản đệm chung 5 phút;
+ * nên chuyển tab luôn dùng lại cùng một bản đệm. Khi duyệt (không gõ tìm kiếm) thì dùng bản đệm chung 1 giờ (sửa nguyên liệu thì đọc lại ngay nhờ updateTag);
  * từ khoá tìm kiếm là vô hạn nên luôn đọc thẳng.
  */
 export async function readLibrary(f: LibraryFilter) {
@@ -61,9 +61,9 @@ const cachedStats = sharedCache(async (): Promise<LibraryStats> => {
     prices: prices.data as unknown as PriceStat[],
     sellers: sellers.data as LibraryStats['sellers'],
   }
-}, ['library-stats-2'], { revalidate: 300, tags: ['ingredients'] })
+}, ['library-stats-2'], { revalidate: 1800, tags: ['ingredients'] })
 
-/** Số công thức dùng tới, điểm đánh giá, giá và nơi bán cho cả thư viện; giống nhau với mọi người xem nên lưu đệm chung 5 phút */
+/** Số công thức dùng tới, điểm đánh giá, giá và nơi bán cho cả thư viện; giống nhau với mọi người xem nên lưu đệm chung 30 phút */
 export async function loadLibraryStats(): Promise<LibraryStats> {
   try {
     return await cachedStats()

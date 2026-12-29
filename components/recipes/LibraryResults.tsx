@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import { SKIN_TYPE, label } from '@/lib/labels'
 import { filtersHref, isFiltered, type LibraryFilters } from '@/lib/library-filters'

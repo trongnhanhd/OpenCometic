@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { loadCheckout } from '@/app/kits/shop-actions'
 import Icon from '@/components/Icon'
 import { DIFFICULTY, label } from '@/lib/labels'

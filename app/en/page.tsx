@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import LangSwitch from '@/components/LangSwitch'
 import { createPublicClient } from '@/lib/supabase/server'

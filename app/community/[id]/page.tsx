@@ -1,7 +1,7 @@
 import JsonLd from '@/components/JsonLd'
 import { breadcrumbLd, clip, forumLd } from '@/lib/seo'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import UserLink from '@/components/UserLink'
 import TimeAgo from '@/components/TimeAgo'
 import { notFound } from 'next/navigation'

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { preloadJourney } from '@/lib/recipe-page'
 import { loadRecipeRow } from '@/lib/recipes'
 import { getAuth, getViewer } from '@/lib/supabase/server'

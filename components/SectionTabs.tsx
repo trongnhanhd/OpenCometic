@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { usePathname, useSearchParams } from 'next/navigation'
 import LoginLink from '@/components/auth/LoginLink'
 import Icon from '@/components/Icon'

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import DocLayout from '@/components/DocLayout'
 import { ELECTROLYTES, SALT_VI, THICKENERS, pickThickeners, type Salt, type Thickener } from '@/lib/thickeners'
 

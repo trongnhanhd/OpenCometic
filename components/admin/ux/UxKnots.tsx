@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon, { type IconName } from '@/components/Icon'
 import { KNOT_LABEL, pageHref, pageName, type Knot, type KnotKind } from '@/lib/ux-insight'
 

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { CONCERN, label } from '@/lib/labels'
 import { ACTIVES, CONCERN_ACTIVES, EVIDENCE } from '@/lib/skin-research'
 import { BANDS, BAND_NOTE, BAND_VI, DIY_WARNING, FILTERS } from '@/lib/uv-filters'

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { getViewer } from '@/lib/supabase/server'
 import Icon, { type IconName } from '@/components/Icon'
 import { CATEGORY, DIFFICULTY, REQUEST_STATUS, REQUEST_TYPE, SKIN, formatVnd, label } from '@/lib/labels'

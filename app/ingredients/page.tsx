@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Form from 'next/form'
 import AutoSubmitSearch from '@/components/AutoSubmitSearch'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import NavPending from '@/components/NavPending'
 import TabStrip from '@/components/TabStrip'
 import { Pager } from '@/components/NavIcon'

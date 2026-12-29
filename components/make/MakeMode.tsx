@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import { IconButton, IconLink, StepNav } from '@/components/NavIcon'
 import { useEffect, useMemo, useState } from 'react'

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import UserLink from '@/components/UserLink'

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import { formatVnd, isFuture } from '@/lib/labels'
 import { SAMPLE, sampleOrder, sampleReport } from '@/lib/sample-shop'

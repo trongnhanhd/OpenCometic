@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { LICENSE_URL } from '@/lib/labels'
 import DocLayout from '@/components/DocLayout'
 import { BLOG_EDITOR } from '@/lib/seo'

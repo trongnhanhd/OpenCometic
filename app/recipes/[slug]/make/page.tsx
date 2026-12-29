@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { IconLink, StepNav } from '@/components/NavIcon'
 import { notFound } from 'next/navigation'
 import ProtectedContent from '@/components/ProtectedContent'

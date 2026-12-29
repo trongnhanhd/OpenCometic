@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { loadCheckout, placeKitOrder, quoteRecipeKit, type CheckoutInfo, type PlacedOrder, type Result } from '@/app/kits/shop-actions'
 import Icon from '@/components/Icon'

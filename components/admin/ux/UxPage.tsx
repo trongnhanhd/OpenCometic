@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import type { ReactNode } from 'react'
 import { biggestDrop, duration, pageHref, pageName, pct, type Item, type Knot, type PageStat } from '@/lib/ux-insight'
 import UxKnots from './UxKnots'

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import LoginLink from '@/components/auth/LoginLink'
 import Icon from '@/components/Icon'
 import { loadMarketOpen, sellsKit } from '@/lib/market-open'

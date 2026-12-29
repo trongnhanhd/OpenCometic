@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { assignMaker, moveOrder, saveTracking } from '@/app/admin/don-hang/actions'
 import Icon from '@/components/Icon'
 import GroupNote from '@/components/made/GroupNote'

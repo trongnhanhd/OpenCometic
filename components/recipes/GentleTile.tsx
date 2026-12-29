@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import { TEMPLATE_CATEGORIES } from '@/lib/formula-templates'
 import type { GentleFormula } from '@/lib/gentle-formulas'

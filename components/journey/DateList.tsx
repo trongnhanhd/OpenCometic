@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import type { Appointment } from '@/lib/journey'
 import { shortDay } from '@/lib/reminders'
 

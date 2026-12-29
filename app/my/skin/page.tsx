@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import OpenOnHash from '@/components/OpenOnHash'
 import { redirect } from 'next/navigation'
