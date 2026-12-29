@@ -124,7 +124,7 @@ export function CostCard({ result, kit, setKit, offers, onOffer, buyLinks, logge
                 </span>
               </div>
               {i.status !== 'owned' && <BuyButtons id={i.id} name={i.name} links={buyLinks[i.id]} source="lab" />}
-              {open === i.id && <div className="quotes"><QuoteForm icon item={i} shops={shops} onSaved={(o) => { onOffer(o); setOpen(null) }} /></div>}
+              {open === i.id && <div className="quotes"><QuoteForm item={i} shops={shops} onSaved={(o) => { onOffer(o); setOpen(null) }} /></div>}
             </li>
           })}
         </ul>

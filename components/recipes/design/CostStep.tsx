@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Icon from '@/components/Icon'
+import { IconFace } from '@/components/recipes/IconTool'
 import { OFFER_KIND, kitCost, kitNeeds, planPurchase, shopKey, type KitPlan, type Offer } from '@/lib/costing'
 import type { Saving } from '@/lib/design'
 import { formatVnd } from '@/lib/labels'
@@ -75,6 +76,7 @@ export default function CostStep({ items, unmatched, offers, onOffer, target, ki
             const out = kit.excluded.includes(i.id)
             const l = lineOf.get(i.id)
             const n = countOf(i.id)
+            const act = n ? 'Thêm giá' : 'Nhập giá'
             return (
               <li key={i.id} className={out ? 'out' : undefined}>
                 <div className="cost-row">
@@ -84,11 +86,13 @@ export default function CostStep({ items, unmatched, offers, onOffer, target, ki
                       {grams((i.pct / 100) * kit.batch_g)} mỗi bộ{l && <> · {l.packs} gói {grams(l.offer.pack_g)} ở {l.offer.supplier} ({OFFER_KIND[l.offer.kind].toLowerCase()}, {per100g(l.offer.price_vnd / l.offer.pack_g)} / 100 g)</>}
                     </span>
                   </div>
-                  <span className="mono cost-money">{out ? 'Không kèm' : l ? vnd(l.buy) : <span className="warn-text">Chưa có giá</span>}</span>
+                  <span className="cost-money">
+                    <span className="mono">{out ? 'Không kèm' : l ? vnd(l.buy) : <span className="warn-text">Chưa có giá</span>}</span>
+                    <button type="button" className="ico-tool" aria-label={`${act}: ${i.name}${n ? `, đã có ${n} báo giá` : ''}`} aria-expanded={open === i.id} onClick={() => setOpen(open === i.id ? null : i.id)}><IconFace icon={n ? 'add' : 'payments'} text={n ? `${act} (${n})` : act} /></button>
+                  </span>
                 </div>
                 <div className="cost-tools">
                   <label className="check"><input type="checkbox" checked={!out} onChange={() => setKit({ excluded: out ? kit.excluded.filter((x) => x !== i.id) : [...kit.excluded, i.id] })} />Có trong bộ kit</label>
-                  <button type="button" className="link-btn small" aria-expanded={open === i.id} onClick={() => setOpen(open === i.id ? null : i.id)}>{n ? `Báo giá (${n})` : 'Nhập giá'}</button>
                 </div>
                 {open === i.id && (
                   <div className="quotes">
