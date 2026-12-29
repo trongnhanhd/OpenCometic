@@ -1415,6 +1415,20 @@ button.notif-title:hover { color: var(--accent); }
 /* Form đăng bài */
 .post-form { display: grid; gap: 1rem; padding: 1.5rem; }
 .post-form input, .post-form textarea, .post-form select { width: 100%; }
+/* Liên kết nguồn: ô nhập và nút tìm một hàng, nguồn tìm được nằm dưới */
+.src-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.4rem 0.5rem; align-items: end; }
+.src-field > .field { margin: 0; }
+.src-field > .ico-tool { min-width: 2.75rem; }
+.src-field > .ico-tool:disabled { opacity: 0.6; cursor: default; }
+.src-field .ico-tip { left: auto; right: 0; transform: none; }
+.src-found { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; min-width: 0; }
+.src-found:empty { display: none; }
+.src-found > p > .icon { font-size: 1.1rem; vertical-align: -0.2em; color: var(--accent); }
+.src-found > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.src-found li { min-width: 0; }
+.src-found .link-btn { width: 100%; min-width: 0; }
+.src-found .link-btn > .icon { flex: none; }
+.src-found .link-btn > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .form-foot { display: flex; justify-content: flex-end; gap: 0.6rem; padding-top: 0.5rem; border-top: 1px solid var(--line); }
 @media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } .post-form { padding: 1.1rem; } }
