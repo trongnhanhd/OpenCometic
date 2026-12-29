@@ -19,6 +19,8 @@ import { DEFAULT_SORT, GROUPS, SORTS, countRows, groupOf, groupOfFn, parseSort, 
 import { withExtraFns } from '@/lib/catalog-functions'
 import { fnOfQuery, mergeByFn } from '@/lib/function-search'
 import { EXTRA_FUNCTION, ING_FUNCTION, ING_PHASE, avg, doseRange, fnLabel, isBanned, type LibraryIngredient } from '@/lib/ingredients'
+import { FN_CONCERN, HIGH_SCORE, SKIN_FNS, pinTop } from '@/lib/top-picks'
+import { loadTopPicks } from '@/lib/top-picks-load'
 import Flash from '@/components/Flash'
 import { TRAY_MAX, parseTray, type TrayIngredient } from '@/lib/tray'
 import { functionIcon } from '@/lib/tile-icons'
@@ -61,7 +63,7 @@ const trayItem = (i: TrayIngredient): TrayIngredient => ({ id: i.id, name_vi: i.
 
 export default async function IngredientsPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
-  const [{ supabase, user }, market] = await Promise.all([getViewer(), loadMarketOpen()])
+  const [{ supabase, user, isPremium }, market] = await Promise.all([getViewer(), loadMarketOpen()])
   const q = (sp.q ?? '').trim().slice(0, 100)
   const ban = sp.ban === '1'
   const fn = !ban && sp.fn && Object.hasOwn(ING_FUNCTION, sp.fn) ? sp.fn : null
@@ -103,12 +105,21 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
 
   const rows = [...found.rows, ...bannedList.data].filter((i) => (!sold || (sellers.get(i.id) ?? 0) > 0) && (!mine || pantry.has(i.id) || sourced.has(i.id)))
   const count = countRows(rows, !!q)
-  const items = sortRows(viewRows(rows, { group, fn, ban }, !!q), sort, {
+  const sorted = sortRows(viewRows(rows, { group, fn, ban }, !!q), sort, {
     used: new Map(used.map((u) => [u.ingredient_id, u.recipe_count])),
     price: new Map([...cheapest].map(([id, c]) => [id, c.vndPerG])),
     stars: new Map(statData.map((s) => [s.ingredient_id, Number(s.avg_stars ?? 0)])),
     sellers,
   })
+  // Đang tìm theo chức năng: đưa 5 chất điểm cao lên đầu. Người xem tự chọn cách sắp xếp khác thì theo ý họ
+  const wanted = meant?.fn ?? (q ? null : fn)
+  const topFn = wanted && !ban && sort === DEFAULT_SORT && SKIN_FNS.has(wanted) ? wanted : null
+  const picks = topFn ? await loadTopPicks(supabase, {
+    fn: topFn, concern: meant?.concern ?? FN_CONCERN[topFn] ?? null, signedIn: !!user, isPremium,
+    ids: sorted.filter((i) => i.functions.includes(topFn) && !isBanned(i)).map((i) => i.id),
+  }) : null
+  const items = picks ? pinTop(sorted, picks.top) : sorted
+  const topScore = new Map(picks?.top.map((t) => [t.id, t.score]))
   const pages = Math.max(1, Math.ceil(items.length / PER_PAGE))
   const page = Math.min(pageNo, pages)
   const shown = items.slice((page - 1) * PER_PAGE, page * PER_PAGE)
@@ -195,6 +206,11 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
           )}
           {ban && <p className="small muted lib-note">Chất bị cấm hoặc có độc, ghi lại để cảnh báo khi gặp trên nhãn.</p>}
           {meant?.loose && <p className="small muted lib-note">Thư viện chưa có nhóm riêng cho “{q}”. Đang hiện cả nhóm {fnLabel(meant.fn)}, nên đọc công dụng từng chất trước khi chọn.</p>}
+          {picks && picks.top.length > 0 && page === 1 && (
+            <p className="small muted lib-note">
+              {picks.pool ? `${picks.top.length} chất đầu lấy ngẫu nhiên trong ${nf(picks.pool)} chất trên ${HIGH_SCORE} điểm` : `${picks.top.length} chất đầu có điểm hợp da cao nhất`}, chấm cho {picks.who}. Cách chấm giống trang <Link href="/skin-match">Hợp với làn da</Link>.
+            </p>
+          )}
           {(q || sold || mine) && (
             <p className="small muted lib-note">
               {[q ? (meant ? `“${q}”: chức năng ${fnLabel(meant.fn)}${named.length ? ' hoặc khớp tên' : ''}` : `khớp “${q}”`) : '', sold ? 'có nơi bán' : '', mine ? 'trong tủ hoặc sổ nguồn của tôi' : ''].filter(Boolean).join(' · ')} · <Link href="/ingredients" scroll={false}>Bỏ lọc<NavPending /></Link>
@@ -236,6 +252,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
                     <tr key={i.id} id={`r-${i.id}`}>
                       <td className="name-cell">
                         <Icon name={functionIcon(i.functions[0])} className="row-icon" /><TrayLink className="row-title" href={`/ingredients/${i.id}`}>{i.name_vi}</TrayLink>
+                        {topScore.has(i.id) && <span className="chip fit-high ml-xs" title="Điểm hợp da, thang 100">{topScore.get(i.id)} điểm</span>}
                         {banned && <span className="chip danger ml-xs">Không dùng</span>}
                         {sourced.has(i.id) && <span className="chip ml-xs">Nguồn riêng</span>}
                         {s?.review_count ? <span className="row-rating mono">★ {avg(s.avg_stars)}</span> : null}

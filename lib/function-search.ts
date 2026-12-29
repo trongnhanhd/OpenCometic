@@ -7,14 +7,15 @@ import { foldName } from './ingredient-names.ts'
 import { COSING_FN, SPOKEN_FN } from './propose-suggest.ts'
 
 const PHRASES = new Map([...Object.entries(FUNCTION_EN).map(([code, label]) => [foldName(label), code] as const), ...SPOKEN_FN])
-/** Cách nói rộng hơn chức năng ghi trong thư viện: vẫn mở nhóm gần nhất nhưng trang phải nói rõ */
-const LOOSE = new Set(['tri mun', 'chong lao hoa'])
+/** Cách nói rộng hơn chức năng ghi trong thư viện → vấn đề da (CONCERN): vẫn mở nhóm gần nhất nhưng trang phải nói rõ */
+const LOOSE: Record<string, string> = { 'tri mun': 'acne', 'chong lao hoa': 'aging' }
 const BEFORE = /^(?:(?:cac|nhung|chat|hoat chat|thanh phan|nguyen lieu|chuc nang|cong dung|co tac dung|giup|de) )+/
 const AFTER = / (?:cho (?:da|toc)|da)$/
 /** Gõ dở từ ngần này chữ thì đoán, nếu chỉ hợp đúng một chức năng */
 const PREFIX_MIN = 4
 
-export type FnMatch = { fn: string; /** Nhóm gần nhất, không đúng hẳn ý người gõ */ loose: boolean }
+export type FnMatch = { fn: string; /** Nhóm gần nhất, không đúng hẳn ý người gõ */ loose: boolean; /** vấn đề da người tìm nói tới */ concern: string | null }
+const match = (fn: string, phrase: string): FnMatch => ({ fn, loose: phrase in LOOSE, concern: LOOSE[phrase] ?? null })
 
 /** Từ khoá là một chức năng? Không phân biệt hoa thường và dấu. `partial`: nhận cả khi mới gõ dở, dùng khi tìm theo tên không ra gì */
 export function fnOfQuery(q: string, partial = false): FnMatch | null {
@@ -22,13 +23,13 @@ export function fnOfQuery(q: string, partial = false): FnMatch | null {
   const bare = full.replace(BEFORE, '')
   for (const t of [full, bare, bare.replace(AFTER, '')]) {
     const fn = PHRASES.get(t)
-    if (fn) return { fn, loose: LOOSE.has(t) }
+    if (fn) return match(fn, t)
   }
   if (!partial || bare.length < PREFIX_MIN) return null
-  const hits = new Map([...PHRASES].filter(([p]) => p.startsWith(bare)).map(([p, fn]) => [fn, LOOSE.has(p)]))
+  const hits = new Map([...PHRASES].filter(([p]) => p.startsWith(bare)).map(([p, fn]) => [fn, p]))
   if (hits.size !== 1) return null
-  const [[fn, loose]] = hits
-  return { fn, loose }
+  const [[fn, phrase]] = hits
+  return match(fn, phrase)
 }
 
 /** Trong các chức năng `fns`, những cái mà chức năng CosIng của chất đáp ứng */
