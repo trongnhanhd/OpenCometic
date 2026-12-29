@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
 import { SAMPLE_CODES, type Texture } from '@/lib/stability'
 import { insertPlan } from '@/lib/stability-db'
+import { cleanRow, isBlank, pantryChanges, sourceChanges, type SavedSource, type SrcRow } from '@/lib/make-sources'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
 const num = (f: FormData, k: string, min: number, max: number) => {
@@ -85,31 +86,51 @@ export async function deletePlan(form: FormData) {
 const ING = /^ing_[a-z0-9_]{1,100}$/
 
 /**
- * Ghi nguồn của từng nguyên liệu trong mẻ: "s:<id>" là nguồn trong sổ, "p:<id>" là cửa hàng, kèm ghi chú lô.
- * Ghi lại toàn bộ: xoá dòng cũ của mẻ rồi chèn các dòng có chọn nguồn hoặc có ghi chú.
+ * Ghi nơi lấy, số lô, hạn dùng của từng nguyên liệu trong mẻ. Chỉ thêm, sửa, xoá những dòng thật sự đổi.
+ * Món chọn "Trong tủ" mà tủ chưa có thì thêm vào tủ; có tick "Nhớ vào tủ" thì điền số lô, hạn dùng tủ còn trống.
  */
 export async function saveMakeSources(form: FormData) {
   const makeId = Number(str(form, 'make_id'))
   const back = `/my/batches/${makeId}#nguon-nguyen-lieu`
   const supabase = await auth(back)
   if (!Number.isInteger(makeId) || makeId <= 0) redirect('/my/batches')
-  const ids = [...new Set(form.getAll('ing').map(String).filter((x) => ING.test(x)))].slice(0, 80)
-  const rows = ids.flatMap((ingredient_id) => {
-    const pick = str(form, `src_${ingredient_id}`)
-    const lot = str(form, `lot_${ingredient_id}`).slice(0, 200)
-    const m = /^([sp]):(\d{1,12})$/.exec(pick)
-    if (!m && !lot) return []
-    return [{
-      make_id: makeId,
-      ingredient_id,
-      source_id: m?.[1] === 's' ? Number(m[2]) : null,
-      supplier_id: m?.[1] === 'p' ? Number(m[2]) : null,
-      lot_note: lot || null,
-    }]
-  })
-  let { error } = await supabase.from('make_ingredient_sources').delete().eq('make_id', makeId)
-  if (!error && rows.length) error = (await supabase.from('make_ingredient_sources').insert(rows)).error
-  await setFlash(error ? 'err' : 'ok', error ? `Không lưu được: ${error.message}` : `Đã ghi nguồn cho ${rows.length} nguyên liệu của mẻ.`)
+  const ids = [...new Set(form.getAll('ing').map(String).filter((x) => ING.test(x) && form.has(`place_${x}`)))].slice(0, 80)
+  const rows: Record<string, SrcRow> = Object.fromEntries(ids.map((id) => [id, cleanRow({
+    place: str(form, `place_${id}`), other: str(form, `other_${id}`), lot: str(form, `lot_${id}`), expires: str(form, `exp_${id}`), note: str(form, `note_${id}`),
+  })]))
+  const [saved, pantry] = ids.length
+    ? await Promise.all([
+        supabase.from('make_ingredient_sources').select('ingredient_id, source_id, supplier_id, lot_note').eq('make_id', makeId).in('ingredient_id', ids),
+        supabase.from('my_pantry').select('ingredient_id, expires_on, note').in('ingredient_id', ids),
+      ])
+    : [{ data: [], error: null }, { data: [], error: null }]
+  if (saved.error || pantry.error) {
+    await setFlash('err', `Chưa lưu được nguồn nguyên liệu: ${(saved.error ?? pantry.error)!.message}`)
+    redirect(back)
+  }
+  const { insert, update, remove } = sourceChanges((saved.data ?? []) as SavedSource[], rows)
+  const table = () => supabase.from('make_ingredient_sources')
+  const results = await Promise.all([
+    ...(insert.length ? [table().insert(insert.map((r) => ({ ...r, make_id: makeId })))] : []),
+    ...update.map(({ ingredient_id, ...r }) => table().update(r).eq('make_id', makeId).eq('ingredient_id', ingredient_id)),
+    ...(remove.length ? [table().delete().eq('make_id', makeId).in('ingredient_id', remove)] : []),
+  ])
+  const error = results.find((r) => r.error)?.error
+  if (error) {
+    await setFlash('err', `Chưa lưu hết được nguồn nguyên liệu: ${error.message}. Xem lại bảng rồi bấm lưu lần nữa.`)
+  } else {
+    const tu = pantryChanges((pantry.data ?? []) as { ingredient_id: string; expires_on: string | null; note: string | null }[], rows, form.get('remember') === 'on')
+    const kept = await Promise.all([
+      ...(tu.insert.length ? [supabase.from('my_pantry').insert(tu.insert)] : []),
+      ...tu.update.map(({ ingredient_id, ...r }) => supabase.from('my_pantry').update(r).eq('ingredient_id', ingredient_id)),
+    ])
+    const n = Object.values(rows).filter((r) => !isBlank(r)).length
+    await setFlash('ok', [
+      `Đã ghi nguồn cho ${n} nguyên liệu của mẻ.`,
+      kept.some((r) => r.error) ? 'Tủ nguyên liệu chưa cập nhật được.' : tu.insert.length + tu.update.length > 0 ? `Đã cập nhật ${tu.insert.length + tu.update.length} món trong tủ.` : '',
+    ].filter(Boolean).join(' '))
+    revalidatePath('/my/pantry')
+  }
   revalidatePath(`/my/batches/${makeId}`)
   revalidatePath('/my/sources')
   redirect(back)

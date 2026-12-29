@@ -17,6 +17,7 @@ import { DOSSIER_SELECT, loadReadiness, normSnapshot, type DossierRow, type Test
 import { signPif } from '@/lib/pif-files'
 import { fnLabel } from '@/lib/ingredients'
 import { isOpenQs } from '@/lib/qs'
+import { readNote } from '@/lib/make-sources'
 import {
   deleteDossier, deleteTest, linkStability, saveAdmin, saveAssessor, saveClaims, saveMaterial, setStatus,
 } from '../actions'
@@ -74,10 +75,11 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
     : { data: [] }
   type Trace = { ingredient_id: string; lot_note: string | null; source: { name: string; kind: string } | null; supplier: { name: string } | null }
   const traceBy = new Map(((traceData ?? []) as unknown as Trace[]).map((t) => [t.ingredient_id, t]))
-  const traceSupplier = (t: Trace | undefined) => (t?.supplier?.name ?? (t?.source ? `Tự làm: ${t.source.name}` : ''))
+  const traceSupplier = (t: Trace | undefined) => t?.supplier?.name ?? (t?.source ? `Tự làm: ${t.source.name}` : readNote(t?.lot_note).other)
+  const traceLot = (t: Trace | undefined) => { const n = readNote(t?.lot_note); return n.lot || n.note }
   const homemade = [...traceBy.values()].filter((t) => t.source && t.source.kind !== 'bought')
   const savedMat = new Set(materials.filter((m) => m.supplier_name || m.lot_no).map((m) => m.ingredient_id))
-  const prefilled = [...new Set(snap.items.map((i) => i.ingredient_id))].filter((id) => !savedMat.has(id) && traceBy.has(id)).length
+  const prefilled = [...new Set(snap.items.map((i) => i.ingredient_id))].filter((id) => !savedMat.has(id) && !!(traceSupplier(traceBy.get(id)) || traceLot(traceBy.get(id)))).length
   const fb = ((feedback ?? []) as { skin_type: string; good: number; neutral: number; bad: number }[])
   const fbTotal = fb.reduce((s, x) => s + x.good + x.neutral + x.bad, 0)
   const fbBad = fb.reduce((s, x) => s + x.bad, 0)
@@ -238,7 +240,7 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
                       <input type="hidden" name="id" value={d.id} />
                       <input type="hidden" name="ingredient_id" value={i.ingredient_id} />
                       <input name="supplier_name" defaultValue={m?.supplier_name || traceSupplier(t)} placeholder="Nơi mua" maxLength={200} aria-label="Nơi mua" disabled={!canEdit} />
-                      <input name="lot_no" defaultValue={m?.lot_no || t?.lot_note || ''} placeholder="Số lô" maxLength={100} aria-label="Số lô" disabled={!canEdit} />
+                      <input name="lot_no" defaultValue={m?.lot_no || traceLot(t)} placeholder="Số lô" maxLength={100} aria-label="Số lô" disabled={!canEdit} />
                       {canEdit && <button className="btn small secondary" type="submit">Lưu</button>}
                     </form>
                   </td>
