@@ -71,6 +71,7 @@ import IconTool, { IconFace } from '@/components/recipes/IconTool'
 import MoreTools from '@/components/recipes/MoreTools'
 import ProtectedContent from '@/components/ProtectedContent'
 import { viewerMark } from '@/lib/protect'
+import RulesGate from '@/components/RulesGate'
 import { autoRole } from '@/lib/ingredients'
 import { isOpenQs } from '@/lib/qs'
 
@@ -112,7 +113,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const { slug } = await params
   const sp = await searchParams
   const { supabase } = await getAuth()
-  const [{ user, profile, isStaff, isAdmin, isPremium }, market, row] = await Promise.all([getViewer(), loadMarketOpen(), loadRecipeRow(supabase, slug)])
+  const [{ user, profile, isStaff, isAdmin, isPremium, agreed }, market, row] = await Promise.all([getViewer(), loadMarketOpen(), loadRecipeRow(supabase, slug)])
   // Khách và máy tìm kiếm đọc trọn công thức mở đang đăng, công thức Pro chỉ phần giới thiệu; bản nháp hay công thức riêng thì mời đăng nhập
   if (!user) {
     const preview = await loadRecipe(supabase, slug)
@@ -876,16 +877,14 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           </p>
         )}
         {!published && <p className="muted">Bình luận, đánh giá và “đã làm thử” mở khi công thức được xuất bản.</p>}
-        {published && !user && (
-          <p><Link href={`/login?next=/recipes/${r.slug}`}>Đăng nhập</Link> để bình luận, đánh giá hoặc chia sẻ mẻ làm thử.</p>
-        )}
+        {published && !agreed && <RulesGate next={`/recipes/${r.slug}#cong-dong`} to="bình luận và đánh giá" />}
 
         {(published || archived) && (
           <RecipeReviews
             slug={r.slug}
             recipeId={r.id}
             hairCare={r.category === 'hair_care'}
-            canReview={published && !!user}
+            canReview={published && agreed}
             loggedIn={!!user}
             userId={user?.id ?? null}
             isStaff={isStaff}
@@ -985,7 +984,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             </div>
           </div>
         ))}
-        {published && user && (
+        {published && agreed && (
           <form action={addComment} className="comment-form">
             <input type="hidden" name="slug" value={r.slug} />
             <input type="hidden" name="recipe_id" value={r.id} />

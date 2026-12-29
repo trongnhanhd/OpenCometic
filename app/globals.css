@@ -1415,6 +1415,11 @@ button.notif-title:hover { color: var(--accent); }
 /* Form đăng bài */
 .post-form { display: grid; gap: 1rem; padding: 1.5rem; }
 .post-form input, .post-form textarea, .post-form select { width: 100%; }
+/* Quy tắc cộng đồng: lời mời thay ô bình luận, và ô gõ "Đồng ý" ở cuối bài quy tắc */
+.rules-gate { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1rem; padding: 0.85rem 1rem; }
+.rules-gate > .icon { flex: none; color: var(--accent); }
+.agree-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.75rem; }
+.agree-form > .field { margin: 0; }
 /* Liên kết nguồn: ô nhập và nút tìm một hàng, nguồn tìm được nằm dưới */
 .src-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.4rem 0.5rem; align-items: end; }
 .src-field > .field { margin: 0; }
