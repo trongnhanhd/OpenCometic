@@ -18,6 +18,7 @@ import { categoryIcon, forumIcon } from '@/lib/tile-icons'
 import LoginLink from '@/components/auth/LoginLink'
 import TimeAgo from '@/components/TimeAgo'
 import { ProAside } from '@/components/recipes/ProPicks'
+import TabStrip from '@/components/TabStrip'
 
 export const dynamic = 'force-dynamic'
 const DESCRIPTION = 'Thảo luận về công thức, hoạt chất, sản phẩm mỹ phẩm; tin luật và tin tức ngành mỹ phẩm có dẫn nguồn.'
@@ -168,15 +169,15 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
               {FORUM_SORTS.map((x) => <option key={x} value={x}>{FORUM_SORT[x].label}</option>)}
             </AutoSubmitSelect>
           </form>
-          <nav className="topic-row" aria-label="Chủ đề">
+          <TabStrip className="topic-row" label="Chủ đề" current={sp.mine ? 'mine' : cat ?? ''}>
             <Link className={`chip${!cat && !sp.mine ? ' active' : ''}`} href={href({ c: undefined, mine: undefined, p: undefined })} aria-current={!cat && !sp.mine ? 'page' : undefined}>Tất cả</Link>
             {FORUM_CATEGORIES.map((c) => (
               <Link key={c} className={`chip${cat === c ? ' active' : ''}`} href={href({ c, p: undefined })} title={FORUM_CATEGORY[c].hint} aria-current={cat === c ? 'page' : undefined}>
                 <Icon name={forumIcon(c)} /> {FORUM_CATEGORY[c].label}
               </Link>
             ))}
-            {user && <Link className={`chip${sp.mine ? ' active' : ''}`} href={href({ mine: sp.mine ? undefined : '1', c: undefined, p: undefined })} title="Bài bạn đã đăng, cả bài chờ duyệt"><Icon name="person" /> Bài của tôi</Link>}
-          </nav>
+            {user && <Link className={`chip${sp.mine ? ' active' : ''}`} href={href({ mine: sp.mine ? undefined : '1', c: undefined, p: undefined })} aria-current={sp.mine ? 'page' : undefined} title="Bài bạn đã đăng, cả bài chờ duyệt"><Icon name="person" /> Bài của tôi</Link>}
+          </TabStrip>
           {(sp.recipe || sp.ingredient) && (
             <p className="small muted mt-s">
               Đang lọc {sp.recipe ? 'theo công thức' : 'theo nguyên liệu'} · <Link href={href({ recipe: undefined, ingredient: undefined, p: undefined })}>Bỏ lọc</Link>

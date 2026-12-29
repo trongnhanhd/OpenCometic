@@ -3,6 +3,7 @@ import AutoSubmitSearch from '@/components/AutoSubmitSearch'
 import { Pager } from '@/components/NavIcon'
 import type { Metadata } from 'next'
 import Icon from '@/components/Icon'
+import TabStrip from '@/components/TabStrip'
 import { getViewer } from '@/lib/supabase/server'
 import { CATALOG_FN_VI, normalize } from '@/lib/analyze'
 import { ING_FUNCTION } from '@/lib/ingredients'
@@ -126,11 +127,11 @@ export default async function InciCatalogPage({ searchParams }: { searchParams: 
           <button className="btn pill" type="submit"><Icon name="search" /> Tìm</button>
           {(q || letter) && <Link className="btn secondary pill" href="/giai-ma-nhan/danh-muc">Xoá lọc</Link>}
         </div>
-        <div className="chips letter-chips" aria-label="Lọc theo chữ cái đầu">
-          <Link className={`chip${!letter && !q ? ' active' : ''}`} href={href({})}>Tất cả</Link>
-          {LETTERS.map((l) => <Link key={l} className={`chip${letter === l ? ' active' : ''}`} href={href({ chu: l })}>{l}</Link>)}
-          <Link className={`chip${letter === '#' ? ' active' : ''}`} href={href({ chu: '#' })} title="Tên bắt đầu bằng số hoặc ký hiệu">0–9</Link>
-        </div>
+        <TabStrip className="chips letter-chips" label="Lọc theo chữ cái đầu" current={q ? 'q' : letter ?? ''}>
+          <Link className={`chip${!letter && !q ? ' active' : ''}`} aria-current={!letter && !q ? 'page' : undefined} href={href({})}>Tất cả</Link>
+          {LETTERS.map((l) => <Link key={l} className={`chip${letter === l ? ' active' : ''}`} aria-current={letter === l ? 'page' : undefined} href={href({ chu: l })}>{l}</Link>)}
+          <Link className={`chip${letter === '#' ? ' active' : ''}`} aria-current={letter === '#' ? 'page' : undefined} href={href({ chu: '#' })} title="Tên bắt đầu bằng số hoặc ký hiệu">0–9</Link>
+        </TabStrip>
       </form>
 
       <div className="section-head" id="danh-sach">

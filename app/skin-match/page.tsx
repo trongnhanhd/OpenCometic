@@ -18,6 +18,7 @@ import SkinQuiz from '@/components/match/SkinQuiz'
 import OpenOnHash from '@/components/OpenOnHash'
 import SkinPlan from '@/components/SkinPlan'
 import SkinTexture from '@/components/skin/SkinTexture'
+import TabStrip from '@/components/TabStrip'
 import { SIGNAL, signalText } from '@/lib/feedback-insight'
 
 export const dynamic = 'force-dynamic'
@@ -111,9 +112,9 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
 
       <section id="xep-hang" className="match-rank">
         <h2>Xếp hạng nguyên liệu</h2>
-        <nav className="group-tabs small" aria-label="Nhóm nguyên liệu">
+        <TabStrip className="group-tabs small" label="Nhóm nguyên liệu" current={group.code}>
           {RANK_GROUPS.map((g) => <Link key={g.code} href={view({ nhom: g.code })} scroll={false} aria-current={g.code === group.code ? 'true' : undefined}>{g.name}</Link>)}
-        </nav>
+        </TabStrip>
         <nav className="row match-side small" aria-label="Chiều xếp hạng">
           <Link className={`chip${worst ? '' : ' active'}`} href={view({ xem: '' })} scroll={false} aria-current={worst ? undefined : 'true'}><Icon name="verified" /> Hợp nhất</Link>
           <Link className={`chip${worst ? ' active' : ''}`} href={view({ xem: 'tranh' })} scroll={false} aria-current={worst ? 'true' : undefined}><Icon name="flag" /> Nên tránh</Link>
