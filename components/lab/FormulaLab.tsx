@@ -8,6 +8,7 @@ import type { BuyMap } from '@/lib/buy-links'
 import { DEFAULT_KIT, withOffer, type Offer } from '@/lib/costing'
 import { OPEN_AREAS, type DesignData } from '@/lib/design'
 import { calculateBatch, type BatchInput } from '@/lib/lab-batch'
+import { fillTo100 } from '@/lib/lab-fill'
 import { batchToLab, bySeverity, legalRules, toBatch } from '@/lib/lab-warnings'
 import type { FixPlan, FixProblem } from '@/lib/lab-fix'
 import { CATEGORY, CONCERN, CONCERN_SHORT, PREFERENCE, PREFERENCE_SHORT, SENSITIVITY, SKIN_TYPE, label } from '@/lib/labels'
@@ -21,13 +22,14 @@ import {
 import type { LoginWhy } from '@/lib/login-prompt'
 import { rememberDraft, rememberLab, takeDraft } from '@/lib/lab-memory'
 import { CostCard, WeighCard } from './BatchBlock'
-import Icon from '../Icon'
+import Icon, { type IconName } from '../Icon'
 import LoginLink from '../auth/LoginLink'
 import LabAnalysis from './LabAnalysis'
 import LiveSkinBar from './LiveSkinBar'
 import { useSkinProfile } from '../skin/SkinProfileProvider'
 import KitDrawer from '../kit/KitDrawer'
 import MadeLink from '../made/MadeLink'
+import { IconFace } from '../recipes/IconTool'
 import FixPanel from './FixPanel'
 import IngredientPick, { loadFullList } from '../IngredientPick'
 import { pickOptions } from '@/lib/ingredient-pick'
@@ -222,12 +224,6 @@ export default function FormulaLab(props: {
     setPctText((m) => ({ ...m, [key]: pct ? vn(pct, 3) : '', ...(water ? { [water.key]: vn(wPct, 3) } : {}) }))
   }
   const removeRow = (key: string) => setRows((rs) => rs.filter((r) => r.key !== key))
-  const fillWater = () => {
-    const w = rows.find((r) => r.id === 'ing_aqua')
-    if (!w) return addRow('ing_aqua', Math.max(0, Math.round((100 - total) * 1000) / 1000))
-    const pct = Math.max(0, Math.round((w.pct + 100 - total) * 1000) / 1000)
-    setPct(w.key, vn(pct, 3))
-  }
   /** Theo gợi ý của thanh chỉ số: giảm một chất, thêm nước cho đủ 100% nhưng không thêm quá phần vừa bớt */
   const applyTip = (t: LiveTip) => {
     const first = rows.find((r) => r.id === t.id)
@@ -241,7 +237,9 @@ export default function FormulaLab(props: {
   }
   // Chỉnh sửa theo gợi ý: đang mở cho cả công thức hay cho riêng một cảnh báo (theo key)
   const [fixing, setFixing] = useState<string | null>(null)
-  const [undo, setUndo] = useState<{ rows: { id: string; pct: number }[]; phText: string; after: LabRow[]; note: string } | null>(null)
+  /** Bảng trước khi máy sửa, điền hoặc xoá hết, để hoàn tác; `at`: báo ở mục nào. Người dùng tự sửa tiếp thì thôi mời hoàn tác */
+  const [undo, setUndo] = useState<{ rows: { id: string; pct: number }[]; phText: string; after: LabRow[]; note: string; at: 'warnings' | 'formula' } | null>(null)
+  const [needConcern, setNeedConcern] = useState(false)
   const problem = useMemo((): FixProblem => ({ rows, ph, pt, category, airborne, profile, data, rules: rules && legal }), [rows, ph, pt, category, airborne, profile, data, rules, legal])
   // Đủ danh sách nguyên liệu và giới hạn pháp lý mới tính, không thì cách sửa thiếu chất để thay
   const fixReady = (!!full || loadFailed) && (!!rules || rulesFailed)
@@ -249,9 +247,16 @@ export default function FormulaLab(props: {
     // Chất đã chọn mà chưa điền tỷ lệ thì giữ nguyên trong bảng
     const after = loadRows([...plan.rows, ...rows.filter((r) => r.id && !(r.pct > 0) && !plan.rows.some((x) => x.id === r.id)).map((r) => ({ id: r.id, pct: 0 }))])
     if (plan.phChange) setPhText(vn(plan.phChange.to))
-    setUndo({ rows, phText, after, note })
+    setUndo({ rows, phText, after, note, at: 'warnings' })
     setFixing(null)
   }
+  /** Bấm khi đã đủ và không còn ô trống thì null: nút mờ đi */
+  const filled = useMemo(() => fillTo100(rows, ingById), [rows, ingById])
+  const fill100 = () => { if (filled) setUndo({ rows, phText, after: loadRows(filled.rows), note: filled.note, at: 'formula' }) }
+  const clearAll = () => setUndo({ rows, phText, after: loadRows([]), note: 'Đã xoá hết bảng.', at: 'formula' })
+  const undone = (at: 'warnings' | 'formula') => undo?.after === rows && undo.at === at && (
+    <p className="small fix-done" role="status">{undo.note} <button type="button" className="link-btn" onClick={undoFix}>Hoàn tác</button></p>
+  )
   const undoFix = () => {
     if (!undo) return
     loadRows(undo.rows)
@@ -321,10 +326,10 @@ export default function FormulaLab(props: {
   const editorHref = `/recipes/new?lab=${encodeURIComponent(encodeRows(rows))}&pt=${pt}${ph != null ? `&ph=${ph}` : ''}`
   const profileName = profiles.find((p) => p.id === profileId)?.name
   /** Việc cần tài khoản: khách bấm thì mở hộp đăng nhập tại chỗ, vào xong tới thẳng nơi đó với công thức đang nhập */
-  const actions: { why: LoginWhy; href: string; text: string }[] = [
-    { why: 'lab-save', href: editorHref, text: 'Lưu công thức' },
-    { why: 'lab-sheet', href: `/lab/phieu?${query}`, text: 'Xuất phiếu pha chế' },
-    { why: 'lab-share', href: '/recipes/dong-gop?tu=lab', text: 'Đóng góp cho cộng đồng' },
+  const actions: { why: LoginWhy; href: string; text: string; icon: IconName }[] = [
+    { why: 'lab-save', href: editorHref, text: 'Lưu công thức', icon: 'save' },
+    { why: 'lab-sheet', href: `/lab/phieu?${query}`, text: 'Xuất phiếu pha chế', icon: 'print' },
+    { why: 'lab-share', href: '/recipes/dong-gop?tu=lab', text: 'Đóng góp cho cộng đồng', icon: 'groups' },
   ]
   const shoppingHref = `/shopping?d=${encodeURIComponent(encodeRows(rows))}&dg=${Math.round(batchG)}&dn=${encodeURIComponent('Bản nháp phòng pha chế')}`
 
@@ -444,14 +449,13 @@ export default function FormulaLab(props: {
         </fieldset>
 
         {/* Công thức */}
-        <fieldset className="card lab-card">
+        <fieldset className="card lab-card lab-formula">
           <legend>2. Công thức</legend>
-          <div className="row wrap">
-            <button type="button" className="btn small" onClick={loadSkeleton} disabled={profile.concerns.length === 0} title={profile.concerns.length ? undefined : 'Chọn ít nhất một vấn đề da'}>
-              Nạp khung gợi ý theo hồ sơ
-            </button>
-            {rows.length > 0 && <button type="button" className="btn small secondary" onClick={() => loadRows([])}>Xoá hết</button>}
+          <div className="icon-tools lab-top">
+            <button type="button" className="ico-tool" aria-label="Nạp khung gợi ý theo hồ sơ" onClick={() => { if (profile.concerns.length) void loadSkeleton(); setNeedConcern(!profile.concerns.length) }}><IconFace icon="auto_awesome" text="Nạp khung gợi ý theo hồ sơ" /></button>
+            {rows.length > 0 && <button type="button" className="ico-tool" aria-label="Xoá hết" onClick={clearAll}><IconFace icon="delete" text="Xoá hết" /></button>}
           </div>
+          {needConcern && !profile.concerns.length && <p className="small notice m-0" role="status">Chọn ít nhất một vấn đề da ở phần 1 trước, máy mới biết nạp khung nào.</p>}
           {props.source && <p className="small muted">Đang phân tích: {props.source}</p>}
           <div className="lab-grid2">
             <label className="small">Loại sản phẩm<br />
@@ -492,24 +496,25 @@ export default function FormulaLab(props: {
             </tbody>
           </table>
           {loadFailed && !full && <p className="small muted" role="status">Chưa tải được danh sách nguyên liệu đầy đủ, nên ô tìm chỉ có một phần. Tải lại trang để thử lại.</p>}
-          <div className="row wrap">
-            <button type="button" className="btn small secondary" onClick={() => addRow()}>+ Thêm nguyên liệu</button>
-            {Math.abs(total - 100) > 0.05 && rows.length > 0 && <button type="button" className="btn small secondary" onClick={fillWater}>Cân nước cho đủ 100%</button>}
+          <div className="icon-tools lab-fill">
+            <button type="button" className="ico-tool" aria-label="Thêm nguyên liệu" onClick={() => addRow()}><IconFace icon="add" text="Thêm nguyên liệu" /></button>
+            <button type="button" className="ico-tool" aria-label="Điền đủ 100%" aria-disabled={!filled} onClick={fill100}><IconFace icon="balance" text={!rows.some((r) => r.id) ? 'Điền đủ 100%, cần có nguyên liệu trước' : filled ? 'Điền đủ 100%' : 'Đã đủ 100%'} /></button>
+            <div className={`total-meter${Math.abs(total - 100) <= 0.05 ? ' ok' : total > 100 ? ' over' : ''}`} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(total * 100) / 100} aria-label="Tổng tỷ lệ">
+              <span style={{ width: `${Math.min(100, total)}%` }} />
+              <strong>{vn(total)}%</strong>
+            </div>
           </div>
-          <div className={`total-meter${Math.abs(total - 100) <= 0.05 ? ' ok' : total > 100 ? ' over' : ''}`} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(total * 100) / 100} aria-label="Tổng tỷ lệ">
-            <span style={{ width: `${Math.min(100, total)}%` }} />
-            <strong>{vn(total)}%</strong>
-          </div>
+          {undone('formula')}
           {rows.length > 0 && (
-            <div className="row wrap">
+            <div className="icon-tools">
               {actions.map((a, i) => props.loggedIn
-                ? <Link key={a.why} className={`btn small${i ? ' secondary' : ''}`} href={a.href} prefetch={false}>{a.text}</Link>
-                : <LoginLink key={a.why} className={`btn small${i ? ' secondary' : ''}`} why={a.why} next={a.href}>{a.text}</LoginLink>)}
+                ? <Link key={a.why} className={`ico-tool${i ? '' : ' main'}`} href={a.href} prefetch={false} aria-label={a.text}><IconFace icon={a.icon} text={a.text} /></Link>
+                : <LoginLink key={a.why} className={`ico-tool${i ? '' : ' main'}`} why={a.why} next={a.href} label={a.text}><IconFace icon={a.icon} text={a.text} /></LoginLink>)}
               {items.length > 0 && (props.loggedIn
-                ? <button type="button" className="btn small secondary" data-kit-open aria-haspopup="dialog">Đi chợ cho mẻ thử</button>
-                : <LoginLink className="btn small secondary" why="kit" next={`/lab?${query}&kit=1`}>Đi chợ cho mẻ thử</LoginLink>)}
-              {items.length > 0 && <MadeLink className="btn small secondary" href={`/lab/dat-lam?${query}`}>Đặt làm mẻ này</MadeLink>}
-              <button type="button" className="btn small secondary" onClick={copyLink}>{copied ? 'Đã chép liên kết' : 'Chép liên kết phân tích'}</button>
+                ? <button type="button" className="ico-tool" data-kit-open aria-haspopup="dialog" aria-label="Đi chợ cho mẻ thử"><IconFace icon="shopping_cart" text="Đi chợ cho mẻ thử" /></button>
+                : <LoginLink className="ico-tool" why="kit" next={`/lab?${query}&kit=1`} label="Đi chợ cho mẻ thử"><IconFace icon="shopping_cart" text="Đi chợ cho mẻ thử" /></LoginLink>)}
+              {items.length > 0 && <MadeLink className="ico-tool" href={`/lab/dat-lam?${query}`}><span className="ico-tip">Đặt làm mẻ này</span></MadeLink>}
+              <button type="button" className="ico-tool" aria-label="Chép liên kết phân tích" onClick={copyLink}><IconFace icon={copied ? 'check_circle' : 'link'} text={copied ? 'Đã chép liên kết' : 'Chép liên kết phân tích'} /></button>
             </div>
           )}
         </fieldset>
@@ -520,13 +525,13 @@ export default function FormulaLab(props: {
           <>
           <section className="card lab-empty">
             <h3>Chưa có thành phần</h3>
-            <p className="small">Chọn vấn đề da rồi bấm <strong>Nạp khung gợi ý theo hồ sơ</strong>, hoặc tự thêm nguyên liệu và tỷ lệ. Điểm, biểu đồ và cảnh báo cập nhật ngay khi bạn sửa.</p>
+            <p className="small">Chọn vấn đề da rồi bấm <Icon name="auto_awesome" /> <strong>Nạp khung gợi ý theo hồ sơ</strong> ở đầu phần 2, hoặc tự thêm nguyên liệu và tỷ lệ. Điểm, biểu đồ và cảnh báo cập nhật ngay khi bạn sửa.</p>
           </section>
           {props.starters}
           </>
         ) : (
           <>
-            {(warnings.length > 0 || undo?.after === rows) && (
+            {(warnings.length > 0 || (undo?.after === rows && undo.at === 'warnings')) && (
               <section className="card lab-warnings">
                 <div className="fix-head">
                   <h3>Cảnh báo và gợi ý ({warnings.length})</h3>
@@ -534,9 +539,7 @@ export default function FormulaLab(props: {
                     <button type="button" className="btn small" aria-expanded={fixing === 'all'} onClick={() => setFixing(fixing === 'all' ? null : 'all')}>Chỉnh sửa theo gợi ý</button>
                   )}
                 </div>
-                {undo?.after === rows && (
-                  <p className="small fix-done" role="status">{undo.note} <button type="button" className="link-btn" onClick={undoFix}>Hoàn tác</button></p>
-                )}
+                {undone('warnings')}
                 {fixing === 'all' && <FixPanel problem={problem} ready={fixReady} onApply={applyFix} onClose={() => setFixing(null)} />}
                 {!warnings.length && <p className="small mb-0">Không còn cảnh báo nào.</p>}
                 <ul>

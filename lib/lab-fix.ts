@@ -15,6 +15,7 @@ import { EO_BY_ID } from './essential-oils.ts'
 import { BIG_HA, HUM_BY_ID } from './humectants.ts'
 import { isWaterBase } from './ingredients.ts'
 import { buildWarnings, euLimit, mergeRows, phBands, profileFit, skinScores, type LabData, type Merged, type ProductType, type Severity, type Warning } from './lab.ts'
+import { baseOf, tidy } from './lab-fill.ts'
 import { checkSafety, legalWarnings, type BatchIngredient, type BatchLine } from './lab-batch.ts'
 import { batchToLab, bySeverity, toBatch, type LegalRules } from './lab-warnings.ts'
 import { BUFFERS, bufferFor } from './ph-adjusters.ts'
@@ -105,8 +106,6 @@ type Judged = { warnings: Warning[]; score: number | null; missing: string[] }
 /** Lỗi nặng hơn luôn được sửa trước; số đủ xa nhau để vài lỗi nhẹ không đổi được một lỗi nặng */
 const WEIGHT: Record<Severity, number> = { critical: 400, serious: 100, warning: 20, info: 4 }
 const r3 = (x: number) => Math.round(x * 1000) / 1000
-/** Lượng dễ cân: 0,01 với liều dưới 1%, 0,1 với liều dưới 10%, 0,5 từ 10% trở lên */
-const tidy = (x: number) => { const step = x >= 10 ? 0.5 : x >= 1 ? 0.1 : x >= 0.05 ? 0.01 : 0.001; return r3(Math.round(x / step) * step) }
 
 export function createFixer(p: FixProblem) {
   const start: Record<string, number> = {}
@@ -133,13 +132,8 @@ export function createFixer(p: FixProblem) {
   /** Thêm dầu vào gel nước mà không có chất nhũ hoá thì tách lớp, thêm chất tan trong nước vào dầu cũng vậy */
   const mixes = (s: State, id: string) => (isOil(id) ? !wet(s) || emulsified(s) : wet(s))
 
-  // Phần bù cho đủ 100%: nước nếu có nước, không thì dầu hoặc bột nhiều nhất
-  const drySum = Object.entries(start).reduce((s, [id, x]) => s + (isOil(id) || byId.get(id)!.phase_hint === 'solid' ? x : 0), 0)
   const total = Object.values(start).reduce((s, x) => s + x, 0)
-  const anhydrous = !Object.keys(start).some(isWater) && drySum > total / 2
-  const base0 = (ok: (id: string) => boolean) => Object.keys(start).filter((id) => ok(id) && !EO_BY_ID[id] && !WAX_BY_ID[id]).sort((a, b) => start[b] - start[a])[0]
-  const filler = !anhydrous ? 'ing_aqua'
-    : base0((id) => fnHas(id, 'emollient') && !fnHas(id, 'butter') && byId.get(id)!.comedogenic < 3) ?? base0((id) => fnHas(id, 'emollient', 'butter')) ?? base0((id) => !ACTIVES[id]) ?? Object.keys(start)[0]
+  const { anhydrous, filler } = baseOf(Object.entries(start).map(([id, pct]) => ({ id, pct })), byId)
 
   // Mức cao nhất được dùng: khoảng khuyên dùng và giới hạn pháp lý, lấy mức thấp hơn
   const caps = new Map<string, number>()

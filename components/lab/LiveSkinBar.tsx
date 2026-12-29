@@ -32,7 +32,18 @@ export default function LiveSkinBar({ live, profile, profileName, chosen, onAppl
         </div>
         <p className="small m-0">
           {score == null && !tier ? 'Sản phẩm tóc và môi không chấm điểm da.'
-            : <><strong>{tier && tierText(tier, skin)}</strong> <span className="muted">· {profileName ? `hồ sơ “${profileName}”, ` : ''}{skin}{chosen ? '' : ' (tạm tính)'}</span></>}
+            : <><strong>{tier && tierText(tier, skin)}</strong> <span className="muted">· {profileName ? `hồ sơ “${profileName}”, ` : ''}{skin}{chosen ? '' : ' (tạm tính)'}</span></>}{' '}
+          {fit && score != null && (
+            <span className="calc">
+              <button type="button" className="calc-btn" aria-label="Cách tính" aria-describedby="cach-tinh" onKeyDown={(e) => { if (e.key === 'Escape') e.currentTarget.blur() }}><Icon name="help" /></button>
+              <span className="calc-pop small" role="tooltip" id="cach-tinh">
+                <strong>Cách tính</strong>
+                <span>Điểm cho {skin}: <strong>{fit.skinScore}</strong>{profile.sensitivity !== 'low' && <> · da nhạy cảm: <strong>{fit.sensScore}</strong> → pha {fit.blend}</>}</span>
+                <span>Hỗ trợ vấn đề da: {fit.matched.length ? fit.matched.map((c) => label(CONCERN, c).toLowerCase()).join(', ') : 'chưa có'} → <strong>+{fit.bonus}</strong> (4 điểm mỗi vấn đề, tối đa 12)</span>
+                {fit.conflicts.length > 0 && <span className="error-text">Trái với hồ sơ → giới hạn tối đa 40</span>}
+              </span>
+            </span>
+          )}
         </p>
       </div>
       <div className="live-skin-notes small" aria-live="polite">
@@ -43,16 +54,6 @@ export default function LiveSkinBar({ live, profile, profileName, chosen, onAppl
             Giảm {tip.name} từ {vn(tip.from)}% còn {vn(tip.to)}% thì chỉ số lên {tip.score}%{onApply ? '.' : ', phần còn lại bù bằng chất nền khác.'}
             {onApply && <> <button type="button" className="btn small secondary" onClick={() => onApply(tip)}>Giảm và bù bằng nước</button></>}
           </p>
-        )}
-        {fit && score != null && (
-          <details>
-            <summary>Cách tính</summary>
-            <ol className="lab-steps">
-              <li>Điểm cho {skin}: <strong>{fit.skinScore}</strong>{profile.sensitivity !== 'low' && <> · da nhạy cảm: <strong>{fit.sensScore}</strong> → pha {fit.blend}</>}</li>
-              <li>Hỗ trợ vấn đề da: {fit.matched.length ? fit.matched.map((c) => label(CONCERN, c).toLowerCase()).join(', ') : 'chưa có'} → <strong>+{fit.bonus}</strong> (4 điểm mỗi vấn đề, tối đa 12)</li>
-              {fit.conflicts.length > 0 && <li className="error-text">Trái với hồ sơ → giới hạn tối đa 40</li>}
-            </ol>
-          </details>
         )}
       </div>
     </>
