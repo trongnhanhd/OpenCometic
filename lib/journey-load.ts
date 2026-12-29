@@ -1,10 +1,12 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { cache } from 'react'
 import { nextDossierItem, savedJourney, type Journey, type SavedMake } from './journey'
+import { loadIngredientPrices } from './ingredient-prices'
 import { viPercents } from './labels'
 import { pendingReminders, vnToday, type Reminders } from './reminders'
 import { missingLabel, progress } from './pif'
 import { DOSSIER_SELECT, loadReadiness, normSnapshot, type DossierRow } from './pif-load'
+import { kitSellable } from './recipe-view'
 import { loadRecipeRow } from './recipes'
 import { daysSince, dueDays, nextDay, type SampleCode } from './stability'
 import { getAuth, getViewer } from './supabase/server'
@@ -32,26 +34,18 @@ async function scoreDossier(supabase: SupabaseClient, d: DossierRow) {
 /** Số nguyên liệu chưa có giá nào mà tủ cũng chưa có, cùng các nguồn giá với trình soạn (loadOffers) */
 async function countUnpriced(supabase: SupabaseClient, r: Recipe): Promise<number> {
   const readItems = async () => ((await supabase.from('recipe_items').select('ingredient_id').eq('recipe_id', r.id)).data ?? []).map((x) => x.ingredient_id as string)
-  const [missing, { data: sold }] = await Promise.all([
+  const [missing, sold] = await Promise.all([
     (async () => missingPrices(supabase, r.items ?? await readItems()))(),
-    supabase.rpc('kit_sellable', { p_recipe_id: r.id }),
+    kitSellable(supabase, r.id),
   ])
   // Công thức đã đăng mà OpenCosmetic bán đủ món thì giá đã có ở nút Đặt mua
-  return sold === true ? 0 : missing.length
+  return sold ? 0 : missing.length
 }
 /** Mã các nguyên liệu chưa có giá nào mà tủ cũng chưa có */
 export async function missingPrices(supabase: SupabaseClient, items: string[]): Promise<string[]> {
-  const ids = [...new Set(items)].filter((x) => x !== 'ing_aqua')
-  if (!ids.length) return []
-  const rows = await Promise.all([
-    supabase.from('my_ingredient_prices').select('ingredient_id').in('ingredient_id', ids),
-    supabase.from('my_supplier_quotes').select('ingredient_id').in('ingredient_id', ids),
-    supabase.from('supplier_price_stats').select('ingredient_id').in('ingredient_id', ids),
-    supabase.from('supplier_listings').select('ingredient_id').eq('status', 'visible').eq('in_stock', true).in('ingredient_id', ids),
-    supabase.from('my_pantry').select('ingredient_id').in('ingredient_id', ids),
-  ])
-  const priced = new Set(rows.flatMap((x) => (x.data ?? []) as { ingredient_id: string }[]).map((x) => x.ingredient_id))
-  return ids.filter((x) => !priced.has(x))
+  const rows = await loadIngredientPrices(supabase, items)
+  const priced = new Set(rows.filter((x) => x.my_ingredient_prices.length || x.my_supplier_quotes.length || x.supplier_price_stats.length || x.supplier_listings.length || x.my_pantry.length).map((x) => x.id))
+  return [...new Set(items)].filter((x) => x !== 'ing_aqua' && !priced.has(x))
 }
 
 /** Bản đồ của các công thức người dùng này soạn hoặc đang làm theo, theo mã công thức. Lỗi kiểm tra tự động và mục hồ sơ còn thiếu chỉ tính khi xem một công thức (withChecks). */
