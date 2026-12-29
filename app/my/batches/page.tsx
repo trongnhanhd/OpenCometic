@@ -6,6 +6,8 @@ import Flash from '@/components/Flash'
 import { CHECK_SELECT, CHECK_WEEKS, checkSummary, dueWeeks, type MakeCheck } from '@/lib/batches'
 import { loadMakeChoices } from '@/lib/batch-choices'
 import { daysSince, dueDays, type SampleCode } from '@/lib/stability'
+import DeleteMake from '@/components/batches/DeleteMake'
+import WeekTrack from '@/components/batches/WeekTrack'
 import { addMake, deleteMake, saveCheck } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -149,25 +151,13 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
               {plans.has(m.id) && <span className="chip mint"><Icon name="science" /> Thử nhanh</span>}
             </h3>
             <p className="small muted batch-meta">
-              Làm ngày {new Date(`${m.made_on}T00:00:00Z`).toLocaleDateString('vi-VN', { timeZone: 'UTC' })}
+              Làm <span className="batch-long">ngày </span>{new Date(`${m.made_on}T00:00:00Z`).toLocaleDateString('vi-VN', { timeZone: 'UTC' })}
               {m.batch_g ? ` · ${m.batch_g} g` : ''}
-              {m.ph_measured != null ? ` · pH lúc làm ${String(m.ph_measured).replace('.', ',')}` : ''}
+              {m.ph_measured != null && <> · pH <span className="batch-long">lúc làm </span>{String(m.ph_measured).replace('.', ',')}</>}
               {due.length > 0 && <> <span className="chip danger">Tới hạn tuần {due.join(', ')}</span></>}
+              {m.note && <span className="batch-note"> · <span className="nowrap">Ghi chú:</span> <b>{m.note}</b></span>}
             </p>
-            <ol className="week-track" aria-label="Các mốc theo dõi">
-              {CHECK_WEEKS.map((w) => {
-                const done = list.find((c) => c.week === w)
-                const state = done ? (done.mold || done.separated ? 'bad' : 'done') : due.includes(w) ? 'due' : 'todo'
-                return (
-                  <li key={w} className={state}>
-                    <span className="dot">{done ? <Icon name={state === 'bad' ? 'warning' : 'verified'} fill /> : w}</span>
-                    <span className="small">Tuần {w}</span>
-                    <span className="small muted">{done ? 'Đã ghi' : state === 'due' ? 'Tới hạn' : 'Sắp tới'}</span>
-                  </li>
-                )
-              })}
-            </ol>
-            {m.note && <p className="small prewrap batch-meta">{m.note}</p>}
+            <WeekTrack madeOn={m.made_on} checks={list} due={due} />
             {list.length > 0 && (
               <ul className="small batch-log">
                 {list.map((c) => (
@@ -178,30 +168,29 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
                 ))}
               </ul>
             )}
-            <details open={due.length > 0}>
-              <summary className="link-btn">Ghi nhật ký</summary>
-              <form action={saveCheck} className="batch-check-form small">
-                <input type="hidden" name="make_id" value={m.id} />
-                <div className="batch-fields">
-                  <label className="field"><span>Tuần</span><input name="week" type="number" min={0} max={104} defaultValue={next ?? 1} className="input-xs" /></label>
-                  <label className="field"><span>Ngày</span><input name="checked_on" type="date" max={today} defaultValue={today} /></label>
-                  {m.recipe?.contains_water && <label className="field"><span>pH</span><input name="ph" inputMode="decimal" className="input-xs" /></label>}
-                  <label className="field grow"><span>Ghi chú</span><input name="note" maxLength={1000} /></label>
-                </div>
-                <div className="check-chips">
-                  <label className="check-chip"><input type="checkbox" name="separated" /><span>Tách lớp</span></label>
-                  <label className="check-chip"><input type="checkbox" name="smell_changed" /><span>Đổi mùi</span></label>
-                  <label className="check-chip"><input type="checkbox" name="color_changed" /><span>Đổi màu</span></label>
-                  <label className="check-chip"><input type="checkbox" name="mold" /><span>Có mốc</span></label>
-                  <button className="btn pill small-btn" type="submit">Lưu</button>
-                </div>
-              </form>
-              <p className="muted small batch-meta">Ghi lại cùng tuần sẽ thay bản cũ. Thấy nấm mốc thì bỏ sản phẩm, không dùng tiếp.</p>
-            </details>
-            <form action={deleteMake} className="batch-delete">
-              <input type="hidden" name="id" value={m.id} />
-              <button className="btn secondary pill small-btn danger-btn" type="submit"><Icon name="delete" /> Xoá mẻ này</button>
-            </form>
+            <div className="batch-acts">
+              <details open={due.length > 0}>
+                <summary className="link-btn">Ghi nhật ký</summary>
+                <form action={saveCheck} className="batch-check-form small">
+                  <input type="hidden" name="make_id" value={m.id} />
+                  <div className="batch-fields">
+                    <label className="field"><span>Tuần</span><input name="week" type="number" min={0} max={104} defaultValue={next ?? 1} className="input-xs" /></label>
+                    <label className="field"><span>Ngày</span><input name="checked_on" type="date" max={today} defaultValue={today} /></label>
+                    {m.recipe?.contains_water && <label className="field"><span>pH</span><input name="ph" inputMode="decimal" className="input-xs" /></label>}
+                    <label className="field grow"><span>Ghi chú</span><input name="note" maxLength={1000} /></label>
+                  </div>
+                  <div className="check-chips">
+                    <label className="check-chip"><input type="checkbox" name="separated" /><span>Tách lớp</span></label>
+                    <label className="check-chip"><input type="checkbox" name="smell_changed" /><span>Đổi mùi</span></label>
+                    <label className="check-chip"><input type="checkbox" name="color_changed" /><span>Đổi màu</span></label>
+                    <label className="check-chip"><input type="checkbox" name="mold" /><span>Có mốc</span></label>
+                    <button className="btn pill small-btn" type="submit">Lưu</button>
+                  </div>
+                </form>
+                <p className="muted small batch-meta">Ghi lại cùng tuần sẽ thay bản cũ. Thấy nấm mốc thì bỏ sản phẩm, không dùng tiếp.</p>
+              </details>
+              <DeleteMake id={m.id} title={`${m.recipe?.title_vi ?? m.recipe_id} (${new Date(`${m.made_on}T00:00:00Z`).toLocaleDateString('vi-VN', { timeZone: 'UTC' })})`} action={deleteMake} />
+            </div>
           </section>
         )
       })}

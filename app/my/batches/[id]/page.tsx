@@ -12,6 +12,7 @@ import {
 } from '@/lib/stability'
 import { saveCheck } from '../actions'
 import { createPlan, deletePlan, saveMakeSources, saveStabCheck } from './actions'
+import WeekTrack from '@/components/batches/WeekTrack'
 import MakeSources, { type MakeSourceItem } from '@/components/batches/MakeSources'
 import { EMPTY_SRC, readRow, type SavedSource } from '@/lib/make-sources'
 import RecipeJourney from '@/components/journey/RecipeJourney'
@@ -145,7 +146,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
         </div>
       </header>
       <Flash />
-      {m.note && <p className="card tonal small prewrap">{m.note}</p>}
+      {m.note && <p className="card tonal small prewrap"><strong>Ghi chú:</strong> {m.note}</p>}
 
       <section id="thu-nhanh" className="viz-root">
         <div className="section-head"><h2>Thử ổn định nhanh</h2>{plan && <span className="count-pill">ngày {Math.max(0, elapsed)}</span>}</div>
@@ -294,18 +295,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
       <section id="nhat-ky" className="card batch-card">
         <h2 className="m-0">Nhật ký tuần 1, 4, 12</h2>
         <p className="small muted m-0">Theo dõi phần còn lại của mẻ ở điều kiện dùng thật. Nhật ký này góp vào mục “Độ ổn định từ cộng đồng” của công thức.</p>
-        <ol className="week-track" aria-label="Các mốc theo dõi">
-          {CHECK_WEEKS.map((w) => {
-            const done = weeks.find((c) => c.week === w)
-            const state = done ? (done.mold || done.separated ? 'bad' : 'done') : due.includes(w) ? 'due' : 'todo'
-            return (
-              <li key={w} className={state}>
-                <span className="dot">{done ? <Icon name={state === 'bad' ? 'warning' : 'verified'} fill /> : w}</span>
-                <span className="small">Tuần {w}</span>
-              </li>
-            )
-          })}
-        </ol>
+        <WeekTrack madeOn={m.made_on} checks={weeks} due={due} />
         {weeks.length > 0 && (
           <ul className="small batch-log">
             {weeks.map((c) => <li key={c.id}><strong>Tuần {c.week}</strong> ({vnDate(c.checked_on)}): {checkSummary(c)}{c.note && <> – {c.note}</>}</li>)}
