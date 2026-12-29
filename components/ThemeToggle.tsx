@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from 'react'
 import Icon from './Icon'
+import { useEn } from './T'
 
 type Theme = 'auto' | 'light' | 'dark'
 const LABEL: Record<Theme, string> = { auto: 'Giao diện: theo máy', light: 'Giao diện: sáng', dark: 'Giao diện: tối' }
+const LABEL_EN: Record<Theme, string> = { auto: 'Theme: system', light: 'Theme: light', dark: 'Theme: dark' }
 const NEXT: Record<Theme, Theme> = { auto: 'dark', dark: 'light', light: 'auto' }
 
 /** Áp chủ đề lên <html>: data-theme cho lựa chọn cố định, lớp auto-dark khi theo máy và máy đang tối */
@@ -16,6 +18,7 @@ export function applyTheme(t: Theme) {
 }
 
 export default function ThemeToggle({ compact }: { compact?: boolean }) {
+  const label = useEn() ? LABEL_EN : LABEL
   const [theme, setTheme] = useState<Theme | null>(null)
   useEffect(() => {
     const saved = localStorage.getItem('theme')
@@ -33,8 +36,8 @@ export default function ThemeToggle({ compact }: { compact?: boolean }) {
     <button
       type="button"
       className={compact ? 'theme-round' : 'linkish theme-toggle'}
-      aria-label={compact ? LABEL[theme] : undefined}
-      title={compact ? LABEL[theme] : undefined}
+      aria-label={compact ? label[theme] : undefined}
+      title={compact ? label[theme] : undefined}
       onClick={() => {
         const t = NEXT[theme]
         if (t === 'auto') localStorage.removeItem('theme')
@@ -43,7 +46,7 @@ export default function ThemeToggle({ compact }: { compact?: boolean }) {
         setTheme(t)
       }}
     >
-      <Icon name={icon} />{compact ? null : <> {LABEL[theme]}</>}
+      <Icon name={icon} />{compact ? null : <> {label[theme]}</>}
     </button>
   )
 }

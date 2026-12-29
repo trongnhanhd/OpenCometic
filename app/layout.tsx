@@ -18,6 +18,7 @@ import NavMenus from '@/components/NavMenus'
 import Icon from '@/components/Icon'
 import LoginLink from '@/components/auth/LoginLink'
 import LessonBar from '@/components/course/LessonBar'
+import T, { TLink } from '@/components/T'
 import LangSwitch from '@/components/LangSwitch'
 import LoginModal from '@/components/auth/LoginModal'
 import ProModal from '@/components/pro/ProModal'
@@ -25,6 +26,7 @@ import NameNudge from '@/components/auth/NameNudge'
 import NavGroup from '@/components/NavGroup'
 import NavLink from '@/components/NavLink'
 import { LogoSvg } from '@/lib/brand-icon'
+import { GROUP_EN } from '@/lib/en-nav'
 import { menuGroups, type MarketOpen } from '@/lib/features'
 import SkinProfileProvider from '@/components/skin/SkinProfileProvider'
 import { loadMySkin } from '@/lib/my-skin'
@@ -50,13 +52,13 @@ const redHatMono = Red_Hat_Mono({ subsets: ['latin'], weight: ['500'], variable:
 // Logo theo bộ nhận diện: ô vuông bo góc chứa biểu tượng, tên Playfair và dòng phụ nhỏ
 function Logo() {
   return (
-    <Link href="/" className="logo brand" aria-label="OpenCosmetic, về trang chủ">
+    <TLink href="/" hrefEn="/en" className="logo brand" label="OpenCosmetic, về trang chủ" labelEn="OpenCosmetic, home">
       <span className="logo-mark"><LogoSvg size="100%" className="logo-svg" /></span>
       <span className="logo-text">
         <span className="logo-word">OpenCosmetic</span>
-        <span className="logo-sub">Công thức mỹ phẩm mở</span>
+        <span className="logo-sub"><T vi="Công thức mỹ phẩm mở" en="Open cosmetic formulas" /></span>
       </span>
-    </Link>
+    </TLink>
   )
 }
 
@@ -88,34 +90,34 @@ async function Nav({ market }: { market: MarketOpen }) {
           {groups.map((g) => g.items.length > 1
             ? <NavGroup key={g.key} group={g} />
             // Nhóm chỉ còn một trang thì vào thẳng, không cần danh sách
-            : <NavLink key={g.key} className="nav-solo" href={g.items[0].href} also={g.also}><Icon name={g.icon} /><span>{g.label}</span></NavLink>)}
-          <NavLink className="nav-solo" href={mineHref} also={['/cua-toi', '/notifications']}><Icon name="person" /><span>Của tôi</span></NavLink>
+            : <NavLink key={g.key} className="nav-solo" href={g.items[0].href} also={g.also}><Icon name={g.icon} /><span><T vi={g.label} en={GROUP_EN[g.key] ?? g.label} /></span></NavLink>)}
+          <NavLink className="nav-solo" href={mineHref} also={['/cua-toi', '/notifications']}><Icon name="person" /><span><T vi="Của tôi" en="Mine" /></span></NavLink>
         </div>
         <div className="nav-user">
           <span className="nav-theme"><ThemeToggle compact /></span>
           {user ? (
             <>
-              <Link className="nav-icon" href="/notifications" aria-label={unread ? `Thông báo, ${unread} chưa đọc` : 'Thông báo'} title="Thông báo">
+              <TLink className="nav-icon" href="/notifications" label={unread ? `Thông báo, ${unread} chưa đọc` : 'Thông báo'} labelEn={unread ? `Notifications, ${unread} unread` : 'Notifications'} title="Thông báo" titleEn="Notifications">
                 <Icon name="notifications" />{unread > 0 && <span className="count-badge">{unread > 99 ? '99+' : unread}</span>}
-              </Link>
+              </TLink>
               <details className="nav-drop nav-account" data-menu>
-                <summary><Icon name="manage_accounts" /><span className="nav-account-name">{viewer?.profile?.display_name ?? 'Tài khoản'}</span></summary>
+                <summary><Icon name="manage_accounts" /><span className="nav-account-name">{viewer?.profile?.display_name ?? <T vi="Tài khoản" en="Account" />}</span></summary>
                 <div className="nav-panel right">
                   <Link className={`nav-plan${viewer?.isPremium ? ' pro' : ''}`} href="/nang-cap">
-                    {viewer?.isPremium ? <>Gói Pro <span aria-hidden="true">✦</span></> : <>Gói Miễn phí · <strong>Nâng cấp Pro</strong></>}
+                    {viewer?.isPremium ? <><T vi="Gói Pro" en="Pro plan" /> <span aria-hidden="true">✦</span></> : <T vi={<>Gói Miễn phí · <strong>Nâng cấp Pro</strong></>} en={<>Free plan · <strong>Upgrade to Pro</strong></>} />}
                   </Link>
                   <hr />
-                  <Link href="/my/account">Tài khoản và bảo mật</Link>
-                  {staff && <Link href="/admin">Quản trị</Link>}
+                  <Link href="/my/account"><T vi="Tài khoản và bảo mật" en="Account and security" /></Link>
+                  {staff && <Link href="/admin"><T vi="Quản trị" en="Admin" /></Link>}
                   <hr />
                   <form action="/auth/signout" method="post">
-                    <button className="linkish" type="submit">Đăng xuất</button>
+                    <button className="linkish" type="submit"><T vi="Đăng xuất" en="Sign out" /></button>
                   </form>
                 </div>
               </details>
             </>
           ) : (
-            <LoginLink className="btn pill" why="hello">Đăng nhập</LoginLink>
+            <LoginLink className="btn pill" why="hello"><T vi="Đăng nhập" en="Sign in" /></LoginLink>
           )}
         </div>
       </nav>
@@ -175,25 +177,28 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <div>
                 <Logo />
                 <p>
-                  Công thức mỹ phẩm tự làm do cộng đồng chia sẻ theo giấy phép <a href={LICENSE_URL} rel="license">{LICENSE_NAME}</a>.
-                  Công thức chưa qua kiểm nghiệm vi sinh hay độ ổn định: hãy đọc kỹ cảnh báo an toàn trước khi làm.
+                  <T vi="Công thức mỹ phẩm tự làm do cộng đồng chia sẻ theo giấy phép" en="DIY cosmetic formulas shared by the community under" /> <a href={LICENSE_URL} rel="license">{LICENSE_NAME}</a>.{' '}
+                  <T
+                    vi="Công thức chưa qua kiểm nghiệm vi sinh hay độ ổn định: hãy đọc kỹ cảnh báo an toàn trước khi làm."
+                    en="Formulas have not been tested for microbial safety or stability: read the safety warnings carefully before making them."
+                  />
                 </p>
                 <ThemeToggle />
                 <MotionToggle />
               </div>
               <div>
-                <strong>Về dự án</strong>
-                <Link prefetch={false} href="/about">Giới thiệu và giấy phép</Link>
-                <Link prefetch={false} href="/blog">Blog tự làm mỹ phẩm</Link>
-                <Link prefetch={false} href="/governance">Quy chế điều hành</Link>
-                <Link prefetch={false} href="/transparency">Minh bạch kiểm duyệt</Link>
-                <Link prefetch={false} href="/nang-cap">Các gói và giá</Link>
-                {market.suppliers && <Link prefetch={false} href="/suppliers">Nơi bán nguyên liệu</Link>}
+                <strong><T vi="Về dự án" en="About" /></strong>
+                <Link prefetch={false} href="/about"><T vi="Giới thiệu và giấy phép" en="About and license" /></Link>
+                <Link prefetch={false} href="/blog"><T vi="Blog tự làm mỹ phẩm" en="DIY cosmetics blog" /></Link>
+                <Link prefetch={false} href="/governance"><T vi="Quy chế điều hành" en="Governance" /></Link>
+                <Link prefetch={false} href="/transparency"><T vi="Minh bạch kiểm duyệt" en="Moderation transparency" /></Link>
+                <Link prefetch={false} href="/nang-cap"><T vi="Các gói và giá" en="Plans and pricing" /></Link>
+                {market.suppliers && <Link prefetch={false} href="/suppliers"><T vi="Nơi bán nguyên liệu" en="Ingredient suppliers" /></Link>}
               </div>
               <div>
-                <strong>Pháp lý</strong>
-                <Link prefetch={false} href="/terms">Điều khoản sử dụng</Link>
-                <Link prefetch={false} href="/privacy">Quyền riêng tư</Link>
+                <strong><T vi="Pháp lý" en="Legal" /></strong>
+                <Link prefetch={false} href="/terms"><T vi="Điều khoản sử dụng" en="Terms of use" /></Link>
+                <Link prefetch={false} href="/privacy"><T vi="Quyền riêng tư" en="Privacy" /></Link>
                 <LangSwitch />
               </div>
             </div>

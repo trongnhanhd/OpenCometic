@@ -2,11 +2,15 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useEffect } from 'react'
+import { isEnPath } from '@/lib/en-nav'
 
 /** Chuyển ngôn ngữ ở chân trang; `bar`: thanh nút dính dưới đầu trang ở các trang tiếng Anh, cuộn tới đâu cũng thấy đường về tiếng Việt. Đang xem công thức bản tiếng Anh thì về đúng công thức đó bản tiếng Việt; trang khác về trang chủ của ngôn ngữ kia. */
 export default function LangSwitch({ bar }: { bar?: boolean }) {
   const path = usePathname() ?? '/'
-  const inEn = path === '/en' || path.startsWith('/en/')
+  const inEn = isEnPath(path)
+  // Khung trang dùng chung nên máy chủ luôn ghi lang="vi"; đổi lại để trình đọc màn hình đọc đúng giọng
+  useEffect(() => { document.documentElement.lang = inEn ? 'en' : 'vi' }, [inEn])
   const vi = path.startsWith('/en/recipes/') ? path.slice(3) : '/'
   if (bar) return (
     <nav className="chips lang-switch" aria-label="Language">
