@@ -3,6 +3,8 @@
 import { Fragment, useState } from 'react'
 import LoginLink from '@/components/auth/LoginLink'
 import { BuyButtons, BuyList, BuyNote } from '@/components/BuyLinks'
+import Icon from '@/components/Icon'
+import { IconFace } from '@/components/recipes/IconTool'
 import { NumField, QuoteForm } from '@/components/recipes/design/fields'
 import type { BuyMap } from '@/lib/buy-links'
 import { shopKey, type Offer } from '@/lib/costing'
@@ -96,7 +98,7 @@ export function CostCard({ result, kit, setKit, offers, onOffer, buyLinks, logge
         <div><dt>Giá vốn một bộ kit</dt><dd>{money(plan.costPerKitVnd)}</dd></div>
         <div><dt>Giá bán gợi ý</dt><dd>{money(plan.suggestedPriceVnd)}</dd></div>
       </dl>}
-      {cost.missingPrice.length > 0 && <p className="small warn-text m-0">Đã có giá {priced}/{cost.items.length} nguyên liệu. Nhập đủ giá để tính giá vốn và giá bán.</p>}
+      {cost.missingPrice.length > 0 && <p className="small warn-text m-0">Đã có giá {priced}/{cost.items.length} nguyên liệu. Bấm <Icon name="payments" label="Nhập giá" /> ở từng món, đủ giá thì có giá vốn và giá bán.</p>}
       <div className="lab-kit-fields">
         <NumField label="Số bộ kit" value={kit.sets} min={1} max={10000} onValue={(v) => setKit({ sets: Math.round(v) })} />
         <NumField label="Bao bì mỗi bộ (đ)" value={kit.packaging} min={0} max={1e8} onValue={(v) => setKit({ packaging: v })} />
@@ -106,8 +108,9 @@ export function CostCard({ result, kit, setKit, offers, onOffer, buyLinks, logge
       <div>
         <h4 className="lab-buy-title">Cần mua cho {plan.sets} bộ</h4>
         <ul className="cost-list">
-          {plan.items.map((i) => (
-            <li key={i.id}>
+          {plan.items.map((i) => {
+            const act = i.status === 'buy' ? 'Thêm giá' : 'Nhập giá'
+            return <li key={i.id}>
               <div className="cost-row">
                 <div className="cost-name">
                   <strong>{i.name}</strong>
@@ -117,13 +120,13 @@ export function CostCard({ result, kit, setKit, offers, onOffer, buyLinks, logge
                 </div>
                 <span className="cost-money">
                   {i.buyVnd !== null && <span className="mono">{vnd(i.buyVnd)} </span>}
-                  <button type="button" className="link-btn small" aria-expanded={open === i.id} onClick={() => setOpen(open === i.id ? null : i.id)}>{i.status === 'buy' ? 'Thêm giá' : 'Nhập giá'}</button>
+                  <button type="button" className="ico-tool" aria-label={`${act}: ${i.name}`} aria-expanded={open === i.id} onClick={() => setOpen(open === i.id ? null : i.id)}><IconFace icon={i.status === 'buy' ? 'add' : 'payments'} text={act} /></button>
                 </span>
               </div>
               {i.status !== 'owned' && <BuyButtons id={i.id} name={i.name} links={buyLinks[i.id]} source="lab" />}
-              {open === i.id && <div className="quotes"><QuoteForm item={i} shops={shops} onSaved={(o) => { onOffer(o); setOpen(null) }} /></div>}
+              {open === i.id && <div className="quotes"><QuoteForm icon item={i} shops={shops} onSaved={(o) => { onOffer(o); setOpen(null) }} /></div>}
             </li>
-          ))}
+          })}
         </ul>
         {buyable.length > 0 && <div className="mt-s"><BuyNote /></div>}
       </div>
