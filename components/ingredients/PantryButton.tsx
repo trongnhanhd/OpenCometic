@@ -7,6 +7,9 @@ import Icon from '@/components/Icon'
 /** Nút "+ Tủ": đổi ngay khi bấm, ghi vào tủ ở phía sau; lỗi thì trả lại như cũ */
 export default function PantryButton({ id, name, initial }: { id: string; name: string; initial: boolean }) {
   const [on, setOn] = useState(initial)
+  // Tủ đổi từ chỗ khác trong trang (nút "Thêm nguyên liệu còn thiếu") thì nút theo dữ liệu mới
+  const [seen, setSeen] = useState(initial)
+  if (initial !== seen) { setSeen(initial); setOn(initial) }
   const [error, setError] = useState('')
   const [busy, start] = useTransition()
   const press = () => {
