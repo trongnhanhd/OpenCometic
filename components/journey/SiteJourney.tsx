@@ -6,14 +6,16 @@ import { draftJourney, openJourney, startJourney, type Journey } from '@/lib/jou
 import { mapHidden, recipeOf } from '@/lib/site-map'
 import { NEW_TRIP } from '@/lib/trip'
 import JourneyBar from './JourneyBar'
-import { DRAFT_KEY, LAST_KEY, type OpenDraft } from './OwnMap'
-import { useTrips } from './trip-store'
+import type { OpenDraft } from './OwnMap'
+import { DRAFT_KEY, LAST_KEY, useFiled, useTrips } from './trip-store'
 
 /** slug, title: công thức đang theo; bỏ trống khi không có gì đang làm dở */
 type Current = { slug?: string; title?: string; /** công thức của người khác */ foreign?: boolean; journey: Journey } | null
 const FRESH_MS = 20_000
 const DRAFT_MS = 12 * 3600_000
 const START = startJourney()
+/** Vừa lưu hồ sơ: bản đồ trống, mời làm công thức mới */
+const RENEWED = startJourney({ rest: true })
 /** Trang có bản đồ riêng: việc làm ở đó có thể đổi tiến độ, nên trang sau phải đọc lại */
 const OWN = /^\/(recipes\/|my\/(batches|pif)(\/|$))/
 
@@ -28,7 +30,7 @@ const listen = (cb: () => void) => { window.addEventListener('storage', cb); ret
 
 /**
  * Bản đồ ở các trang chưa có bản đồ riêng (trừ trang quản lý, tài khoản, bán hàng, xem mapHidden): bám theo công thức đang xem, của mình hay của người khác,
- * rồi công thức mới đang soạn ở thẻ khác, rồi công thức của lần làm việc này, rồi công thức mình soạn gần nhất. Chưa có công thức nào, hoặc vừa làm xong, thì là bản đồ mời tạo công thức mới.
+ * rồi công thức mới đang soạn ở thẻ khác, rồi công thức của lần làm việc này, rồi công thức mình soạn gần nhất. Chưa có công thức nào, hoặc vừa làm xong, thì là bản đồ mời tạo công thức mới. Vừa lưu hồ sơ cũng vậy, cho tới khi mở một công thức khác.
  */
 export default function SiteJourney({ signedIn }: { signedIn: boolean }) {
   const path = usePathname()
@@ -37,6 +39,7 @@ export default function SiteJourney({ signedIn }: { signedIn: boolean }) {
   /** Công thức của lần làm việc này; đang mở trang công thức nào thì theo công thức đó */
   const trip = cur === NEW_TRIP ? '' : cur
   const follow = slug || trip
+  const renewed = useFiled() && !follow
   // Lượt vẽ đầu chưa đọc được đường đi trên máy này, ghi ngay thì mất công thức đang theo
   const ready = useSyncExternalStore(still, () => true, () => false)
   const [current, setCurrent] = useState<Current | undefined>(undefined)
@@ -49,7 +52,7 @@ export default function SiteJourney({ signedIn }: { signedIn: boolean }) {
   }, [raw])
   const hidden = mapHidden(path)
   useEffect(() => {
-    if (!signedIn || hidden) return
+    if (!signedIn || hidden || renewed) return
     const own = OWN.test(path)
     if (own) loaded.current.at = 0
     const ctl = new AbortController()
@@ -65,9 +68,10 @@ export default function SiteJourney({ signedIn }: { signedIn: boolean }) {
     // Vừa chuyển trang thì dấu bản đồ riêng của trang cũ có thể còn nằm lại, nên chờ một nhịp rồi mới xem
     const timer = setTimeout(load, own ? 400 : 0)
     return () => { clearTimeout(timer); ctl.abort() }
-  }, [path, slug, trip, signedIn, hidden])
+  }, [path, slug, trip, signedIn, hidden, renewed])
   if (hidden) return null
   if (signedIn && draft && !slug) return <JourneyBar key={path} journey={draft.journey} name={draft.title || 'Công thức mới'} trip={NEW_TRIP} className="site" />
+  if (signedIn && renewed) return <JourneyBar key={path} journey={RENEWED} className="site" />
   // Khách, hoặc tiến độ của công thức này chưa tải xong: đường đi vẫn hiện ngay, không đợi máy chủ
   if (follow && (!signedIn || current?.slug !== follow)) return <JourneyBar key={path} journey={openJourney(follow)} slug={follow} foreign guest={!signedIn} className="site" />
   // Đang đọc lần đầu thì chưa hiện gì, chỉ giữ chỗ để nội dung không nhảy khi bản đồ hiện ra

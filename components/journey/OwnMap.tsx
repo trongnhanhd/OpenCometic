@@ -3,11 +3,8 @@
 import { useEffect } from 'react'
 import type { Stop } from '@/lib/journey'
 import { NEW_TRIP, restart } from '@/lib/trip'
-import { updateTrips } from './trip-store'
+import { DRAFT_KEY, LAST_KEY, updateTrips } from './trip-store'
 
-export const LAST_KEY = 'oc-cong-thuc'
-/** Công thức mới đang soạn, chưa lưu: để bản đồ ở các thẻ trình duyệt khác bám theo */
-export const DRAFT_KEY = 'oc-dang-soan'
 export type OpenDraft = { title: string; stops: Pick<Stop, 'key' | 'done' | 'now'>[] }
 
 const write = (key: string, value: string | null) => {

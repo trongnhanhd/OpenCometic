@@ -44,6 +44,11 @@ export function visit(trips: Trips, key: string, v: Visit | null, now = Date.now
   return { cur: key, by: Object.fromEntries(keep) }
 }
 
+/** Đã lưu hồ sơ: quên đường đi của công thức đó và thôi bám theo, để bản đồ bắt đầu lại */
+export function fileAway(trips: Trips, key: string): Trips {
+  return { cur: '', by: restart(trips, key).by }
+}
+
 /** Bắt đầu lại đường đi của một công thức */
 export function restart(trips: Trips, key: string): Trips {
   const by = { ...trips.by }

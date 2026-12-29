@@ -4,12 +4,14 @@ import { revalidatePath } from 'next/cache'
 import { REGION_CODES } from '@/lib/legal'
 import { redirect } from 'next/navigation'
 import { invalidateTopIngredients } from '@/lib/api/ingredients.service'
-import { createClient } from '@/lib/supabase/server'
+import { FILE_COLUMNS, fileRecipe } from '@/lib/file-recipe'
+import { createClient, getViewer } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
 import { normName } from '@/lib/ingredient-names'
 import { readDesign } from '@/lib/design-plan'
 
-export async function saveRecipeAction(payload: Record<string, unknown>): Promise<{ error: string }> {
+/** file: bấm “Lưu hồ sơ” trên bản đồ, lưu xong thì cất luôn hồ sơ và trả về nơi cần mở thay vì sang chặng gửi duyệt */
+export async function saveRecipeAction(payload: Record<string, unknown>, file = false): Promise<{ to: string; error?: undefined } | { error: string }> {
   const supabase = await createClient()
   const { data: auth } = await supabase.auth.getUser()
   if (!auth.user) redirect('/login?next=/recipes/new')
@@ -80,6 +82,21 @@ export async function saveRecipeAction(payload: Record<string, unknown>): Promis
   }
   revalidatePath(`/recipes/${saved.slug}`)
   revalidatePath('/my')
+  if (file === true) {
+    const [{ data: r }, { isPremium }] = await Promise.all([
+      supabase.from('recipes').select(FILE_COLUMNS).eq('id', saved.id).maybeSingle(),
+      getViewer(),
+    ])
+    const filed = r ? await fileRecipe(supabase, r, auth.user.id, isPremium) : { error: 'Không đọc lại được công thức.' }
+    if (filed.error !== undefined) {
+      // Công thức đã lưu rồi: mở trang của nó, để bấm lại không tạo thêm bản thứ hai
+      await setFlash('err', `Đã lưu công thức nhưng chưa lưu được hồ sơ: ${filed.error}`)
+      redirect(`/recipes/${saved.slug}`)
+    }
+    revalidatePath('/my', 'layout')
+    await setFlash('ok', filed.message)
+    return { to: filed.to }
+  }
   await setFlash('ok', 'Đã lưu công thức.')
   // Sang thẳng chặng gửi duyệt, nơi có kết quả kiểm tra và nút gửi
   redirect(`/recipes/${saved.slug}#gui-duyet`)

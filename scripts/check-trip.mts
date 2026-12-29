@@ -1,5 +1,5 @@
 /** Đường đi của một lần làm việc với một công thức: node scripts/check-trip.mts */
-import { NEW_TRIP, readTrips, restart, TRIP_IDLE_MS, visit, type Trips } from '../lib/trip.ts'
+import { fileAway, NEW_TRIP, readTrips, restart, TRIP_IDLE_MS, visit, type Trips } from '../lib/trip.ts'
 
 let failed = 0
 const eq = (got: unknown, want: unknown, what: string) => {
@@ -29,6 +29,8 @@ const over = go(t, 'gel', 8, T, { over: true })
 eq(go(over, 'gel', 8, T, { over: true }).by.gel.seen.length > 1, true, 'trang hoàn thành: còn nguyên đường đi')
 eq(go(over, 'gel', 6).by.gel.seen, ['6'], 'làm lại sau khi hoàn thành: bắt đầu lại')
 eq(restart(t, 'gel'), { cur: '', by: {} }, 'bấm Đi lại từ đầu')
+
+eq(fileAway(two, 'gel'), { cur: '', by: { kem: two.by.kem } }, 'lưu hồ sơ: quên công thức đó, thôi bám theo, giữ đường đi của công thức khác')
 
 console.log('Công thức mới')
 const n = go(go(none, NEW_TRIP, 0), NEW_TRIP, 1)
