@@ -68,7 +68,7 @@ export default async function PifListPage({ searchParams }: { searchParams: Prom
         slug={preview?.recipe.slug}
         next={preview && !preview.dossier && preview.rules.length > 0
           ? isPremium
-            ? { text: 'Lưu thành hồ sơ', why: 'Lưu rồi bổ sung từng mục còn thiếu lúc nào cũng được.', cta: 'Lưu hồ sơ', href: undefined, form: 'luu-ho-so' }
+            ? { text: 'Lưu thành hồ sơ', why: 'Lưu rồi bổ sung từng mục còn thiếu lúc nào cũng được.', cta: 'Lưu và điền tiếp', href: undefined, form: 'luu-ho-so' }
             : { text: 'Lưu hồ sơ cần gói Pro', why: 'Danh sách mục còn thiếu bên dưới xem miễn phí. Chỉ làm để dùng thì kết thúc ở đây được.', cta: 'Xem gói Pro', href: '/nang-cap#goi' }
           : undefined}
       />

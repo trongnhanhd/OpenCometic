@@ -1,17 +1,19 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
+import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, useTransition } from 'react'
 import Icon, { type IconName } from '@/components/Icon'
+import { fileRecipeAction } from '@/app/recipes/file-actions'
 import { useMarketOpen } from '@/components/MarketContext'
 import { PART_EVENT } from '@/components/recipes/RecipeTabs'
 import { board, sameTask, type Row } from '@/lib/board'
 import { EDITOR_AT, EDITOR_STOPS, STOPS, type Act, type Journey, type StopKey, type Task } from '@/lib/journey'
 import { placeOf, subsOf } from '@/lib/site-map'
+import { loginHref } from '@/lib/login-prompt'
 import { restart, seenKey, visit, type Trips } from '@/lib/trip'
 import FinishForm from './FinishForm'
-import { updateTrips, useTrips } from './trip-store'
+import { renewMap, updateTrips, useTrips } from './trip-store'
 
 const ICONS: Record<StopKey, IconName> = {
   brief: 'assignment', formula: 'science', steps: 'blender', cost: 'payments', check: 'visibility',
@@ -47,7 +49,7 @@ function TaskButton({ task, path, className = 'btn pill small', onAct, onDone }:
  * Bước chưa có nơi để mở (chưa lưu công thức, đang soạn ở thẻ khác) thì bấm vào mở bảng việc, chỉ ngay bước đó và nói cần làm gì trước.
  * Sang trang ngoài luồng (lib/site-map.ts) thì thanh vẫn giữ nơi vừa dừng, bấm vào là quay lại.
  */
-export default function JourneyBar({ journey, name, slug, trip: key = slug ?? '', foreign = false, guest = false, track = true, step, onAct, onGo, onSkip, className }: {
+export default function JourneyBar({ journey, name, slug, trip: key = slug ?? '', foreign = false, guest = false, track = true, step, onAct, onGo, onSkip, onFile, filing = false, className }: {
   journey: Journey
   name?: string
   /** công thức mà bản đồ đang bám theo */
@@ -67,10 +69,15 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
   onGo?: (step: number) => void
   /** bỏ qua một việc không bắt buộc */
   onSkip?: (task: Task) => void
+  /** trong trình soạn, khi còn phần chưa lưu: lưu công thức rồi mới lưu hồ sơ */
+  onFile?: () => void
+  /** trình soạn đang lưu */
+  filing?: boolean
   className?: string
 }) {
   const { alt, stops, rest, idle, finished } = journey
   const path = usePathname()
+  const router = useRouter()
   const market = useMarketOpen()
   const id = useId()
   const box = useRef<HTMLElement>(null)
@@ -121,6 +128,21 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
   const unsaved = !!onGo && !stops[EDITOR_STOPS].href
   const title = name ?? trip?.name ?? (key ? 'Công thức này' : undefined)
   const doing = step == null && sub ? sub.title : (at >= 0 ? STOPS[at].title : '')
+  const [busy, startFiling] = useTransition()
+  const [fault, setFault] = useState('')
+  /** Lưu hồ sơ của công thức đang theo, làm mới bản đồ rồi mở nơi vừa lưu */
+  const file = () => {
+    if (onFile) { close(); onFile(); return }
+    setFault('')
+    startFiling(async () => {
+      const r = await fileRecipeAction(slug!).catch(() => ({ error: 'Chưa lưu được vì mất kết nối. Bạn thử lại nhé.' }))
+      if (r.error !== undefined) { setFault(r.error); return }
+      renewMap(key)
+      close()
+      router.push(r.to)
+    })
+  }
+  const canFile = !idle && !!(slug || onFile)
   const goStop = (i: number) => { onGo!(i); close() }
   const skip = next?.soft && onSkip
   const second = skip
@@ -153,12 +175,17 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
               </p>
             </div>
             <div className="jboard-act">
+              {canFile && (guest
+                ? <Link prefetch={false} className="btn pill small" href={loginHref(path)}>Lưu hồ sơ</Link>
+                : <button type="button" className="btn pill small" disabled={busy || filing} title="Lưu lại rồi làm mới bản đồ" onClick={file}>{busy || filing ? 'Đang lưu…' : 'Lưu hồ sơ'}</button>)}
+              {!idle && journey.mode !== 'new' && alt?.href !== '/recipes/new' && <Link prefetch={false} className="link-btn small" href="/recipes/new" target={unsaved ? '_blank' : undefined} onClick={close}>Tạo công thức mới</Link>}
               {journey.fix && !guest && !onGo && journey.fix.href !== path && <Link prefetch={false} className="link-btn small" href={journey.fix.href} onClick={close}>{journey.fix.text}</Link>}
               {second}
               {trip && trip.seen.length > 1 && journey.mode !== 'new' && !onGo && <button type="button" className="link-btn small" onClick={() => updateTrips((t) => record(restart(t, key)))}>Đi lại từ đầu</button>}
               <button type="button" className="icon-btn" aria-label="Đóng bảng việc" onClick={() => { close(); more.current?.focus() }}><Icon name="close" /></button>
             </div>
           </header>
+          {fault && <p className="error small" role="alert">{fault}</p>}
           <div className="jgroups">
             {(journey.mode === 'follow' ? READ_GROUPS : GROUPS).map((g, gi) => (
               <section key={g} aria-label={g}>
@@ -212,7 +239,7 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
       <div className="jdock">
         {idle ? (
           <>
-            <div className="jcell"><span className="jcap"><Icon name="explore" /> {alt ? 'Đang làm dở' : 'Chưa làm công thức nào'}</span><strong>{alt ? alt.text.replace(/^Làm tiếp /, '') : 'Tạo công thức theo 9 bước'}</strong></div>
+            <div className="jcell"><span className="jcap"><Icon name="explore" /> {alt ? 'Đang làm dở' : rest ? 'Sẵn sàng làm công thức mới' : 'Chưa làm công thức nào'}</span><strong>{alt ? alt.text.replace(/^Làm tiếp /, '') : 'Tạo công thức theo 9 bước'}</strong></div>
             {alt ? <Link className="btn pill small" href={alt.href}>Làm tiếp</Link> : <Link className="btn pill small" href="/recipes/new">Bắt đầu</Link>}
           </>
         ) : (

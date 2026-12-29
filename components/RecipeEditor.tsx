@@ -1,5 +1,6 @@
 'use client'
 
+import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react'
 import { IconButton } from '@/components/NavIcon'
 import { saveRecipeAction } from '@/app/recipes/editor-actions'
@@ -16,7 +17,7 @@ import type { LabIngredient } from '@/lib/lab'
 import { EDITOR_STOPS, editorJourney, STOPS, type Act, type StopKey, type Task } from '@/lib/journey'
 import JourneyBar from './journey/JourneyBar'
 import OwnMap from './journey/OwnMap'
-import { markSaving } from './journey/trip-store'
+import { markSaving, renewMap } from './journey/trip-store'
 import { NEW_TRIP } from '@/lib/trip'
 import IngredientPick, { IngredientName, loadFullList } from './IngredientPick'
 import { pickOptions } from '@/lib/ingredient-pick'
@@ -88,6 +89,7 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
   const [start] = useState(s)
   const [error, setError] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
+  const router = useRouter()
   const [step, setStep] = useState(initial.id ? 1 : 0)
   const [focus, setFocus] = useState<{ el: HTMLElement; report?: boolean } | null>(null)
   const form = useRef<HTMLFormElement>(null)
@@ -450,6 +452,10 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
 
   function submit(e: React.FormEvent) {
     e.preventDefault()
+    save()
+  }
+  /** file: lưu công thức, lưu luôn hồ sơ rồi làm mới bản đồ */
+  function save(file = false) {
     setError(null)
     // Ô chưa hợp lệ có thể nằm ở bước đang ẩn, nên tự kiểm và mở bước đó thay vì để trình duyệt chặn trong im lặng
     const bad = form.current?.querySelector<HTMLElement>('input:invalid, textarea:invalid, select:invalid')
@@ -459,8 +465,9 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
       const kit = s.design.kit
       const price = kitCost(planPurchase(kitNeeds(costItems, kit), offers, kit.ship)[kit.buy], kit).price
       if (!slug) markSaving()
-      const res = await saveRecipeAction(toPayload({ ...s, design: { ...s.design, kit_price: price } }))
-      if (res?.error) { setError(res.error); markSaving(false) }
+      const res = await saveRecipeAction(toPayload({ ...s, design: { ...s.design, kit_price: price } }), file)
+      if (res?.error !== undefined) { setError(res.error); markSaving(false) }
+      else if (res) { renewMap(slug ?? NEW_TRIP); router.push(res.to) }
     })
   }
 
@@ -904,7 +911,7 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
         </div>
       </aside>
       <OwnMap slug={slug} draft={slug ? undefined : { title: s.title_vi.trim(), stops: journey.stops.map(({ key, done, now }) => ({ key, done, now })) }} />
-      <JourneyBar journey={journey} slug={slug} trip={slug ?? NEW_TRIP} name={s.title_vi.trim() || 'Công thức mới'} step={step} onAct={act} onGo={goTo} onSkip={skip} />
+      <JourneyBar journey={journey} slug={slug} trip={slug ?? NEW_TRIP} name={s.title_vi.trim() || 'Công thức mới'} step={step} onAct={act} onGo={goTo} onSkip={skip} onFile={slug && !changed.length ? undefined : () => save(true)} filing={pending} />
     </form>
   )
 }
