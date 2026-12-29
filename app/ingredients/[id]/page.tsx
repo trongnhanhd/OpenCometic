@@ -10,6 +10,7 @@ import { OFFER_KIND, fmtAmount, myArea, offerPrice } from '@/lib/sharing'
 import { gbDay, gbPerG } from '@/lib/groupbuys'
 import { formatVnd } from '@/lib/labels'
 import { LISTING_SELECT, PRICE_STAT_SELECT, fmtDay, fmtGram, goHref, isStale, listingVndPerG, loadActivePartners, per100g, webSearch, type Listing, type PriceStat } from '@/lib/suppliers'
+import RulesGate from '@/components/RulesGate'
 import Icon from '@/components/Icon'
 import MotionToggle from '@/components/MotionToggle'
 import Vial from '@/components/recipes/Vial'
@@ -103,7 +104,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
   // Bắt đầu đọc ngay, cùng lúc với người xem; lỗi (nếu có) được báo ở chỗ chờ kết quả bên dưới
   const reading = loadIngredientCore(supabase, id, !!userId)
   reading.catch(() => {})
-  const [{ user, profile, isStaff, isPremium }, market] = await Promise.all([getViewer(), loadMarketOpen()])
+  const [{ user, profile, isStaff, isPremium, agreed }, market] = await Promise.all([getViewer(), loadMarketOpen()])
 
   // Khách mở nguyên liệu chưa có nhận xét, bài viết hay nơi bán nào thì khỏi hỏi các bảng đó.
   // Người đã đăng nhập luôn được đọc thẳng, để thấy ngay phần mình vừa thêm.
@@ -722,7 +723,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
           </p>
         ) : null}
 
-        {ing.status === 'approved' && (user ? (
+        {ing.status === 'approved' && (user && !agreed ? <RulesGate next={`/ingredients/${id}#danh-gia`} to="đánh giá nguyên liệu" /> : user ? (
           <form action={saveReview} className="card tool-card">
             <input type="hidden" name="ingredient_id" value={id} />
             <strong>{mine ? 'Sửa đánh giá của bạn' : 'Đánh giá nguyên liệu này'}</strong>

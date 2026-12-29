@@ -4,6 +4,7 @@ import Link from '@/components/Link'
 import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
+import RulesGate from '@/components/RulesGate'
 import Icon from '@/components/Icon'
 import UserLink from '@/components/UserLink'
 import { fmtTime, initials } from '@/lib/forum'
@@ -37,7 +38,7 @@ type Review = { user_id: string; stars: number; body: string | null; status: str
 export default async function SupplierPage({ params }: { params: Promise<Params> }) {
   const { id } = await params
   if (!/^\d{1,18}$/.test(id)) notFound()
-  const { supabase, user, isStaff } = await getViewer()
+  const { supabase, user, isStaff, agreed } = await getViewer()
   const { data } = await supabase.from('suppliers').select(SUPPLIER_SELECT).eq('id', id).maybeSingle()
   const s = data as Supplier | null
   if (!s) notFound()
@@ -359,7 +360,8 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
           </div>
         )}
 
-        {canReview && (
+        {canReview && !agreed && <RulesGate next={`/suppliers/${s.id}`} to="đánh giá cửa hàng" />}
+        {canReview && agreed && (
           <form action={saveSupplierReview} className="card panel review-form">
             <h3 className="aside-title"><Icon name="thumb_up" /> {mine ? 'Sửa đánh giá của bạn' : 'Bạn đã mua ở đây?'}</h3>
             <input type="hidden" name="supplier_id" value={s.id} />

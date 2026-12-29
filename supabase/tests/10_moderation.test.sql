@@ -5,6 +5,8 @@
 set client_min_messages = notice;
 \o /dev/null
 
+-- Các bộ kiểm thử khác không xét quy tắc cộng đồng: người dùng thử coi như đã đồng ý. Phần này kiểm riêng ở 99_zz_zz_community_rules.
+alter table public.profiles alter column rules_agreed_at set default now();
 -- Người dùng thử
 insert into auth.users (id, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-0000000000a1', 'admin@test', '{"display_name":"Admin"}'),

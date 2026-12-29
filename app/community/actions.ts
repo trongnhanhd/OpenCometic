@@ -4,6 +4,9 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
+import { RULES_PATH, RULES_POST_ID, rulesHref, saysAgree } from '@/lib/rules'
+import { safeNextPath } from '@/lib/safe-redirect'
+import { SITE_URL } from '@/lib/supabase/env'
 import { FORUM_CATEGORIES, FORUM_CATEGORY, SUBJECT_KINDS } from '@/lib/forum'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
@@ -104,6 +107,15 @@ export async function addReply(form: FormData) {
   const supabase = await requireUser(`/community/${id}`)
   const body = str(form, 'body')
   if (!body) await done(`/community/${id}`, { err: 'Trả lời đang trống.' }, '#tra-loi')
+  // Ô "Đồng ý" ở bài quy tắc: đồng ý xong thì về nơi đang xem dở
+  if (id === RULES_POST_ID && form.has('agree')) {
+    const next = safeNextPath(str(form, 'next') || '/community', SITE_URL)
+    if (!saysAgree(body)) await done(rulesHref(next), { err: 'Bạn gõ hai chữ “Đồng ý” vào ô bình luận nhé.' })
+    const { error } = await supabase.from('forum_replies').insert({ post_id: id, body })
+    if (error) await done(rulesHref(next), { err: `Không gửi được: ${error.message}` })
+    revalidatePath(RULES_PATH)
+    await done(next, { ok: 'Cảm ơn bạn đã đồng ý. Giờ bạn đăng bài, bình luận và đánh giá được rồi.' })
+  }
   const { error } = await supabase.from('forum_replies').insert({ post_id: id, body })
   await done(`/community/${id}`, error ? { err: `Không gửi được: ${error.message}` } : { ok: 'Đã gửi trả lời.' }, '#tra-loi')
 }
