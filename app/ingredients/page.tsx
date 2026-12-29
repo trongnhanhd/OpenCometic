@@ -11,6 +11,7 @@ import { loadMarketOpen } from '@/lib/market-open'
 import LoginLink from '@/components/auth/LoginLink'
 import Icon from '@/components/Icon'
 import AutoSubmitSelect from '@/components/AutoSubmitSelect'
+import AddMissing, { AddThisToPantry } from '@/components/ingredients/AddMissing'
 import PantryButton from '@/components/ingredients/PantryButton'
 import { TrayButton, TrayDock, TrayLink, TrayProvider } from '@/components/ingredients/Tray'
 import { cheapestByIngredient, per100g } from '@/lib/suppliers'
@@ -127,6 +128,9 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
           <p className="lead">Tìm nguyên liệu, nhặt vào khay để dựng công thức hoặc ghi vào {user ? <Link href="/my/pantry">tủ của bạn</Link> : 'tủ của bạn'}.</p>
         </header>
         <Flash />
+        {user ? <AddMissing /> : (
+          <p className="lib-missing"><LoginLink className="btn pill lib-missing-btn" why="pantry"><Icon name="add_circle" /> Thêm nguyên liệu còn thiếu vào tủ</LoginLink></p>
+        )}
 
         <div className="lib-filter" id="thu-vien">
           <Form action="/ingredients" scroll={false} className="filter-top">
@@ -193,6 +197,8 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
           <div className="empty-state">
             <Icon name="biotech" />
             <p>{sold && !sellerData.length ? 'Chưa có nguyên liệu nào được ghi nơi bán.' : 'Không có nguyên liệu nào khớp.'}</p>
+            {/* Cả thư viện không có tên này (không phải do bộ lọc): cho ghi luôn vào tủ */}
+            {user && q.length >= 2 && !rows.length && !sold && !mine && <AddThisToPantry key={q} name={q} />}
             <p className="small">
               {!isAll && count.all > 0 && <><Link href={tab({})} scroll={false}>Xem {nf(count.all)} kết quả ở mọi nhóm</Link> · </>}
               {sold ? <Link href="/suppliers#gui">Đề xuất nơi bán</Link> : <Link href="/ingredients/propose">Đề xuất thêm nguyên liệu này</Link>}
