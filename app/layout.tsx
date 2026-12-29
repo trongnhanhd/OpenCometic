@@ -13,6 +13,7 @@ import ErrorReporter from '@/components/ErrorReporter'
 import ServiceWorker from '@/components/ServiceWorker'
 import ScrollCalm from '@/components/ScrollCalm'
 import UxRecorder from '@/components/UxRecorder'
+import TapProgress from '@/components/TapProgress'
 import ThemeToggle from '@/components/ThemeToggle'
 import MotionToggle from '@/components/MotionToggle'
 import NavMenus from '@/components/NavMenus'
@@ -150,6 +151,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* Đo hành vi để tìm chỗ khó dùng; ban quản trị xem trang thì không tính */}
         <ScrollCalm />
         <UxRecorder off={!ready || !!viewer?.isStaff} fresh={!!viewer?.user && isNewAccount(viewer.user.created_at, 30 * 60_000)} />
+        <Suspense><TapProgress /></Suspense>
         <header className="site">
           <div className="container">
             <Logo />

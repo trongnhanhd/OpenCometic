@@ -145,7 +145,7 @@ export default async function BasePage({ searchParams }: { searchParams: Promise
           </fieldset>
           <div className="row">
             <button className="btn pill" type="submit"><Icon name="monitoring" /> Gợi ý nền cho tôi</button>
-            {(p || picked) && <Link className="btn secondary pill" href="/nen">Xoá lựa chọn</Link>}
+            {(manual || picked) && <Link className="btn secondary pill" href="/nen">Xoá lựa chọn</Link>}
           </div>
         </form>
         {saved && <p className="small muted m-0">Đang theo hồ sơ da “{saved.name}”. <Link href="/my/skin">Sửa hồ sơ</Link> hoặc chọn tay bên trên.</p>}
@@ -201,7 +201,7 @@ export default async function BasePage({ searchParams }: { searchParams: Promise
               Cách tính: mỗi nền được dựng thành một khung đại diện với phần giữ ẩm giống hệt nhau (nước và glycerin 4%),
               nên chênh lệch chỉ đến từ lượng dầu, lớp bơ sáp khoá ẩm, chất tạo bọt và khoảng pH nền làm được.
               Khung này không có chất tăng thấm: công thức thật thêm propanediol 3–5% thì thấm hơn con số ở đây,
-              nhiều nhất là gấp 2,2 lần. Muốn tính trên công thức thật của bạn thì dùng <Link href="/toi-uu">tối ưu công thức</Link>.
+              nhiều nhất là gấp 2,2 lần. Muốn tính trên công thức thật thì mở <Link href="/">một công thức</Link> rồi bấm “Tối ưu và cải tiến”.
             </p>
           )}
         </section>

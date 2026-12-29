@@ -2263,7 +2263,8 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .calc { display: inline-flex; vertical-align: middle; }
 .calc-btn { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; margin: -0.4rem -0.2rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--accent); font-size: var(--t-md); cursor: help; }
 .calc-pop { position: absolute; z-index: 6; top: calc(100% - 0.25rem); left: 0; right: 0; display: none; gap: 0.35rem; padding: 0.7rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); box-shadow: var(--shadow-pop); font-weight: 400; }
-.calc:is(:hover, :focus-within) > .calc-pop { display: grid; }
+.calc-pop[data-open], .calc:has(:focus-visible) > .calc-pop { display: grid; }
+@media (hover: hover) { .calc:hover > .calc-pop { display: grid; } }
 
 /* Chỉnh sửa theo gợi ý: ba mức, bảng trước và sau */
 .fix-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
@@ -2640,6 +2641,10 @@ a.flow-step:hover { border-color: var(--accent); }
 .opt-abs-list > li { padding-left: 0.5rem; border-left: 3px solid var(--sev, var(--line)); }
 .abs-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
 .opt-tips { margin: 0.25rem 0 0; padding-left: 1.1rem; color: var(--muted); }
+/* Chỉnh tỷ lệ ngay trên trang tối ưu: nút − và +, số hiện ở giữa */
+.pct-step { display: inline-flex; align-items: center; gap: 0.2rem; flex: none; }
+.pct-step .pct-now { min-width: 3.2rem; text-align: center; font-variant-numeric: tabular-nums; }
+.opt-edited { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.3rem; }
 /* Điều kiện sử dụng: mỗi dòng một nhóm lựa chọn, chiếm ít dòng nhất có thể */
 .ctx-pick { display: grid; gap: 0.35rem; }
 .ctx-row { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.5rem; align-items: center; }
@@ -4905,3 +4910,8 @@ html, body, :is(a, button, summary, label, input, select, textarea) { touch-acti
   /* Đang vuốt thì hình động đứng lại, để máy dồn sức cho việc cuộn (components/ScrollCalm.tsx) */
   [data-vuot] .vial * { animation-play-state: paused !important; }
 }
+
+/* Vạch báo trang kế tiếp đang tải (components/TapProgress.tsx) */
+.tap-progress { position: fixed; z-index: 70; top: 0; left: 0; right: 0; height: calc(3px + env(safe-area-inset-top)); overflow: hidden; pointer-events: none; }
+.tap-progress::before { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: var(--accent); transform-origin: left; animation: dang-mo 8s cubic-bezier(0.1, 0.7, 0.2, 1) both; }
+@keyframes dang-mo { from { transform: scaleX(0.08); } to { transform: scaleX(0.94); } }

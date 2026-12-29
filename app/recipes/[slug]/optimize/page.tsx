@@ -6,6 +6,7 @@ import { loadRecipePage, recipeForMeta } from '@/lib/recipe-page'
 import { GOALS, SENSORY, absorption, sensory, structure, type OptInput, type OptItem } from '@/lib/optimize'
 import { AGES, CLIMATES, HABITS, bandsFor, ctxFromProfile, ctxQuery, ctxText, parseCtx, skinFactor, type Ctx, type Habit } from '@/lib/optimize-ctx'
 import { allFindings, labParam, sortFindings, structureLinks, suggestions, summary } from '@/lib/optimize-plan'
+import { applyEdits, encodeEdits, nextPct, parseEdits, withEdit } from '@/lib/optimize-edit'
 import { PermeationChart, SensoryChart, StructureChart } from '@/components/optimize/OptimizeCharts'
 
 export const dynamic = 'force-dynamic'
@@ -24,7 +25,7 @@ const LEVEL = {
   good: { icon: 'check_circle', label: 'Đạt', cls: 'sev-good' },
 } as const
 
-type SP = { goal?: string; climate?: string; age?: string; habits?: string; s?: string }
+type SP = { goal?: string; climate?: string; age?: string; habits?: string; s?: string; e?: string }
 
 export default async function OptimizePage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<SP> }) {
   const { slug } = await params
@@ -66,8 +67,11 @@ export default async function OptimizePage({ params, searchParams }: { params: P
       phase_hint: it.ingredient.phase_hint ?? null, typical_min: c?.typical_min ?? null, typical_max: c?.typical_max ?? null, is_qs: it.is_qs,
     })
   }
+  // Người xem chỉnh tỷ lệ bằng nút − và +: số mới nằm trên địa chỉ trang, công thức gốc không đổi
+  const original = new Map([...merged.values()].map((i) => [i.id, i.pct]))
+  const edits = parseEdits(sp.e, (id) => original.has(id))
   const inp: OptInput = {
-    items: [...merged.values()], product_type: r.product_type, contains_water: r.contains_water,
+    items: applyEdits([...merged.values()], edits), product_type: r.product_type, contains_water: r.contains_water,
     ph: r.ph_min != null || r.ph_max != null ? [Number(r.ph_min ?? r.ph_max), Number(r.ph_max ?? r.ph_min)] : null,
   }
 
@@ -88,7 +92,12 @@ export default async function OptimizePage({ params, searchParams }: { params: P
   }))
   const isAuthor = !!user && r.author_id === user.id
   const ph = inp.ph ? `&ph=${(inp.ph[0] + inp.ph[1]) / 2}` : ''
-  const q = (extra: Partial<Record<string, string>>) => `?${new URLSearchParams({ ...ctxQuery(ctx), ...(sp.s ? { s: sp.s } : {}), ...extra })}`
+  const q = (extra: Partial<Record<string, string>>) =>
+    `?${new URLSearchParams({ ...ctxQuery(ctx), ...(sp.s ? { s: sp.s } : {}), ...(edits.size ? { e: encodeEdits(edits) } : {}), ...extra })}`
+  /** Địa chỉ trang sau khi bấm − hoặc + ở một nguyên liệu; gợi ý đang mở thì bỏ đi vì tính trên tỷ lệ cũ */
+  const stepHref = (id: string, pct: number, dir: -1 | 1) =>
+    q({ e: encodeEdits(withEdit(edits, id, nextPct(pct, dir), original.get(id) ?? 0)), s: '' }) + '#tham'
+  const editedPct = (id: string) => (edits.has(id) ? original.get(id) ?? null : null)
   const toggleHabit = (h: Habit) => q({ habits: (ctx.habits.includes(h) ? ctx.habits.filter((x) => x !== h) : [...ctx.habits, h]).join(','), s: '' })
   const hasSugg = (id?: string) => !!id && sugg.some((s) => s.id === id)
   // Cùng một lời khuyên về nền thì chỉ nói một lần, ở hoạt chất đầu tiên gặp nó
@@ -128,6 +137,15 @@ export default async function OptimizePage({ params, searchParams }: { params: P
       <p className={`verdict ${sum.level === 'good' ? 'ok' : 'warn'}`}>
         <Icon name={LEVEL[sum.level].icon} /> {sum.text} <span className="muted">Đang xét cho: {ctxText(ctx)}.</span>
       </p>
+
+      {edits.size > 0 && (
+        <p className="notice small opt-edited">
+          <Icon name="tune" /> Đang xem bản đã chỉnh tỷ lệ: {[...edits.entries()].map(([id, pct]) => `${merged.get(id)?.name ?? id} ${vn(original.get(id) ?? 0)}% → ${vn(pct)}%`).join('; ')}.
+          Công thức gốc không đổi.{' '}
+          <Link href={q({ e: '', s: '' })} scroll={false} prefetch={false} replace>Về tỷ lệ gốc</Link>{' · '}
+          <Link href={`/lab?f=${encodeURIComponent(labParam(inp.items.map((i) => ({ id: i.id, pct: i.pct }))))}&pt=${r.product_type}${ph}&recipe=${r.slug}`} prefetch={false}>Mở trong phòng pha chế</Link>
+        </p>
+      )}
 
       <section className="card opt-checks" aria-labelledby="danh-gia">
         <h2 id="danh-gia" className="h3-size mt-0">Đánh giá ({findings.length})</h2>
@@ -198,7 +216,7 @@ export default async function OptimizePage({ params, searchParams }: { params: P
         {isAuthor && r.status === 'published' && <p className="small">Ưng một phương án? <Link href={`/recipes/${r.slug}#cong-cu`}>Tạo phiên bản mới</Link> rồi ghi lý do vào “Ghi chú thay đổi”.</p>}
       </section>
 
-      <h2>Khả năng thấm của hoạt chất</h2>
+      <h2 id="tham">Khả năng thấm của hoạt chất</h2>
       {abs.actives.length === 0 ? (
         <p className="empty-state">Công thức không có hoạt chất trong bảng tra (niacinamide, axit, vitamin, peptide…).</p>
       ) : (
@@ -213,7 +231,21 @@ export default async function OptimizePage({ params, searchParams }: { params: P
               {abs.actives.map((a) => (
                 <li key={a.id} className={LEVEL[a.level].cls}>
                   <div className="abs-head">
-                    <strong className="small">{a.name} {vn(a.pct)}%{a.label && <span className="muted"> ({a.label})</span>}</strong>
+                    <strong className="small">
+                      {a.name} {vn(a.pct)}%{a.label && <span className="muted"> ({a.label})</span>}
+                      {editedPct(a.id) != null && <span className="tiny muted"> (gốc {vn(editedPct(a.id)!)}%)</span>}
+                    </strong>
+                    <span className="pct-step" role="group" aria-label={`Chỉnh tỷ lệ ${a.name}`}>
+                      {a.pct > 0 ? (
+                        <Link className="mini-act" href={stepHref(a.id, a.pct, -1)} scroll={false} prefetch={false} replace
+                          title="Giảm tỷ lệ" aria-label={`Giảm ${a.name}, đang ${vn(a.pct)}%`}><Icon name="remove" /></Link>
+                      ) : (
+                        <span className="mini-act disabled" aria-hidden="true"><Icon name="remove" /></span>
+                      )}
+                      <span className="small mono pct-now">{vn(a.pct)}%</span>
+                      <Link className="mini-act" href={stepHref(a.id, a.pct, 1)} scroll={false} prefetch={false} replace
+                        title="Tăng tỷ lệ" aria-label={`Tăng ${a.name}, đang ${vn(a.pct)}%`}><Icon name="add" /></Link>
+                    </span>
                     {a.index != null && <span className="small mono">{a.index}/100 · {vn(a.flux ?? 0, a.flux != null && a.flux < 1 ? 2 : 1)} µg/cm²/giờ</span>}
                   </div>
                   {a.index != null && (

@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Icon from '@/components/Icon'
 import { PICK_SKIN, PickSkin, tierText } from '@/components/skin/SkinMatchBadge'
 import { CONCERN, SKIN_TYPE, label } from '@/lib/labels'
@@ -34,15 +35,12 @@ export default function LiveSkinBar({ live, profile, profileName, chosen, onAppl
           {score == null && !tier ? 'Sản phẩm tóc và môi không chấm điểm da.'
             : <><strong>{tier && tierText(tier, skin)}</strong> <span className="muted">· {profileName ? `hồ sơ “${profileName}”, ` : ''}{skin}{chosen ? '' : ' (tạm tính)'}</span></>}{' '}
           {fit && score != null && (
-            <span className="calc">
-              <button type="button" className="calc-btn" aria-label="Cách tính" aria-describedby="cach-tinh" onKeyDown={(e) => { if (e.key === 'Escape') e.currentTarget.blur() }}><Icon name="help" /></button>
-              <span className="calc-pop small" role="tooltip" id="cach-tinh">
-                <strong>Cách tính</strong>
-                <span>Điểm cho {skin}: <strong>{fit.skinScore}</strong>{profile.sensitivity !== 'low' && <> · da nhạy cảm: <strong>{fit.sensScore}</strong> → pha {fit.blend}</>}</span>
-                <span>Hỗ trợ vấn đề da: {fit.matched.length ? fit.matched.map((c) => label(CONCERN, c).toLowerCase()).join(', ') : 'chưa có'} → <strong>+{fit.bonus}</strong> (4 điểm mỗi vấn đề, tối đa 12)</span>
-                {fit.conflicts.length > 0 && <span className="error-text">Trái với hồ sơ → giới hạn tối đa 40</span>}
-              </span>
-            </span>
+            <HowScored>
+              <strong>Cách tính</strong>
+              <span>Điểm cho {skin}: <strong>{fit.skinScore}</strong>{profile.sensitivity !== 'low' && <> · da nhạy cảm: <strong>{fit.sensScore}</strong> → pha {fit.blend}</>}</span>
+              <span>Hỗ trợ vấn đề da: {fit.matched.length ? fit.matched.map((c) => label(CONCERN, c).toLowerCase()).join(', ') : 'chưa có'} → <strong>+{fit.bonus}</strong> (4 điểm mỗi vấn đề, tối đa 12)</span>
+              {fit.conflicts.length > 0 && <span className="error-text">Trái với hồ sơ → giới hạn tối đa 40</span>}
+            </HowScored>
           )}
         </p>
       </div>
@@ -57,5 +55,23 @@ export default function LiveSkinBar({ live, profile, profileName, chosen, onAppl
         )}
       </div>
     </>
+  )
+}
+
+/** Dấu hỏi mở phần cách tính: chạm để mở, chạm lần nữa hoặc chạm ra ngoài để đóng. iPhone không đặt con trỏ vào nút khi chạm nên không dựa vào :focus */
+function HowScored({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false)
+  const box = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const away = (e: Event) => { if (!box.current?.contains(e.target as Node)) setOpen(false) }
+    document.addEventListener('pointerdown', away)
+    return () => document.removeEventListener('pointerdown', away)
+  }, [open])
+  return (
+    <span className="calc" ref={box}>
+      <button type="button" className="calc-btn" aria-label="Cách tính" aria-expanded={open} aria-describedby="cach-tinh" onClick={() => setOpen(!open)} onBlur={() => setOpen(false)} onKeyDown={(e) => { if (e.key === 'Escape') setOpen(false) }}><Icon name="help" /></button>
+      <span className="calc-pop small" role="tooltip" id="cach-tinh" data-open={open || undefined}>{children}</span>
+    </span>
   )
 }
