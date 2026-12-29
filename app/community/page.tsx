@@ -3,6 +3,7 @@ import Link from '@/components/Link'
 import AutoSubmitSearch from '@/components/AutoSubmitSearch'
 import { Pager } from '@/components/NavIcon'
 import UserLink from '@/components/UserLink'
+import { RULES_POST_ID } from '@/lib/rules'
 import { getViewer } from '@/lib/supabase/server'
 import { plainPatterns } from '@/lib/search'
 import Flash from '@/components/Flash'
@@ -106,6 +107,8 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
       .from('forum_replies')
       .select('post_id, author_id, created_at, author:profiles(display_name), post:forum_posts(author_id)')
       .eq('status', 'visible')
+      // Lời đồng ý ở bài quy tắc không phải là tham gia thảo luận
+      .neq('post_id', RULES_POST_ID)
       .gte('created_at', hotSince)
       .order('created_at', { ascending: false })
       .limit(500),

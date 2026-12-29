@@ -4,9 +4,12 @@ import type { Metadata } from 'next'
 import Link from '@/components/Link'
 import UserLink from '@/components/UserLink'
 import TimeAgo from '@/components/TimeAgo'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
+import RulesGate from '@/components/RulesGate'
+import { RULES_POST_ID, rulesHref } from '@/lib/rules'
+import { safeNextPath } from '@/lib/safe-redirect'
 import Icon from '@/components/Icon'
 import LinkedText from '@/components/LinkedText'
 import ShareButtons from '@/components/ShareButtons'
@@ -21,9 +24,9 @@ type Params = { id: string }
 
 async function load(id: string) {
   if (!/^\d+$/.test(id)) return null
-  const { supabase, user, isStaff } = await getViewer()
+  const { supabase, user, isStaff, agreed } = await getViewer()
   const { data } = await supabase.from('forum_posts').select(FORUM_POST_SELECT).eq('id', Number(id)).maybeSingle()
-  return { supabase, user, isStaff, post: data as unknown as ForumPost | null }
+  return { supabase, user, isStaff, agreed, post: data as unknown as ForumPost | null }
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
@@ -49,20 +52,64 @@ const jsonLd = (p: ForumPost, replies: Reply[]) => forumLd({
   review: p.category === 'review' && p.rating && p.subject_name ? { of: p.subject_kind === 'shop' ? 'Organization' : 'Product', name: p.subject_name, rating: p.rating } : undefined,
 }, replies.filter((r) => r.status === 'visible').map((r) => ({ id: r.id, body: r.body, created: r.created_at, author: { id: r.author_id, name: r.author?.display_name, role: r.author?.role } })))
 
-export default async function PostPage({ params }: { params: Promise<Params> }) {
+/** Bài quy tắc nhận một lời đồng ý từ mỗi thành viên: chỉ hiện các trả lời mới nhất */
+const RULES_REPLIES = 20
+
+export default async function PostPage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ next?: string }> }) {
   const r = await load((await params).id)
   if (!r?.post) notFound()
-  const { supabase, user, isStaff, post: p } = r
+  const { supabase, user, isStaff, agreed, post: p } = r
+  const rules = p.id === RULES_POST_ID
+  const next = rules ? (await searchParams).next : undefined
+  // Đã đồng ý từ trước, vừa đăng nhập lại qua lời mời ở trang công thức: về thẳng nơi đang xem dở
+  if (next && agreed) redirect(safeNextPath(next, SITE_URL))
   const { data: replyData } = await supabase
     .from('forum_replies')
     .select('id, author_id, body, status, created_at, author:profiles(display_name, role)')
     .eq('post_id', p.id)
-    .order('created_at')
+    .order('created_at', { ascending: !rules })
+    .limit(rules ? RULES_REPLIES : 1000)
   const replies = (replyData ?? []) as unknown as Reply[]
   const isAuthor = user?.id === p.author_id
 
   const edited = new Date(p.updated_at).getTime() - new Date(p.created_at).getTime() > 60000
   const canReply = !p.locked && (p.status === 'visible' || isStaff)
+
+  // Chưa đồng ý quy tắc: ô "Đồng ý" nằm ngay dưới bài, trước lời của các thành viên khác
+  const replyBox = p.locked ? (
+    <p className="muted">Bài đã khoá, không nhận thêm trả lời.</p>
+  ) : p.status !== 'visible' && !isStaff ? (
+    <p className="muted">Có thể trả lời sau khi bài được duyệt.</p>
+  ) : user && !agreed && rules ? (
+    <form action={addReply} className="card tonal reply-form agree-form" id="dong-y">
+      <input type="hidden" name="post_id" value={p.id} />
+      <input type="hidden" name="agree" value="1" />
+      {next && <input type="hidden" name="next" value={next} />}
+      <label className="field">
+        <span>Bạn đã đọc và đồng ý với quy tắc trên?</span>
+        <input name="body" required maxLength={200} autoComplete="off" placeholder="Gõ: Đồng ý" />
+      </label>
+      <button className="btn pill" type="submit"><Icon name="check_circle" /> Gửi</button>
+    </form>
+  ) : user && !agreed ? (
+    <RulesGate next={`/community/${p.id}#tra-loi`} to="trả lời bài viết" />
+  ) : user ? (
+    <form action={addReply} className="card tonal reply-form">
+      <input type="hidden" name="post_id" value={p.id} />
+      <label className="field">
+        <span>Viết trả lời</span>
+        <textarea name="body" required maxLength={8000} rows={5} placeholder="Chia sẻ kinh nghiệm, nguồn tham khảo hoặc câu hỏi thêm…" />
+      </label>
+      <div className="reply-form-foot">
+        <span className="small muted">Giữ lịch sự, ghi nguồn khi nói về tác dụng hay liều dùng.</span>
+        <button className="btn pill" type="submit"><Icon name="chat_bubble_outline" /> Gửi trả lời</button>
+      </div>
+    </form>
+  ) : (
+    <div className="card tonal reply-form">
+      <p className="m-0"><Link href={`/login?next=${encodeURIComponent(rules ? rulesHref(next) : `/community/${p.id}`)}`}>Đăng nhập</Link> để {rules ? 'bình luận “Đồng ý”' : 'tham gia thảo luận'}.</p>
+    </div>
+  )
 
   return (
     <div className="layout-side">
@@ -73,6 +120,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           <Link href={`/community?c=${p.category}`}>{forumLabel(p.category)}</Link>
         </nav>
         <Flash />
+        {rules && !agreed && <p className="notice">Đọc hết quy tắc rồi bình luận “Đồng ý” ở cuối bài để đăng bài, bình luận, đánh giá và xem đủ công thức mở.</p>}
         {p.status !== 'visible' && (
           <p className="notice">
             <strong>{FORUM_STATUS[p.status]}.</strong>{' '}
@@ -122,9 +170,11 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
 
         <section className="replies" aria-labelledby="tra-loi">
           <div className="section-head">
-            <h2 id="tra-loi"><Icon name="forum" /> {p.reply_count} trả lời</h2>
+            <h2 id="tra-loi"><Icon name="forum" /> {rules ? 'Lời đồng ý của thành viên' : `${p.reply_count} trả lời`}</h2>
+            {rules && p.reply_count > RULES_REPLIES && <span className="small muted">{RULES_REPLIES} trả lời mới nhất trong {p.reply_count.toLocaleString('vi-VN')}</span>}
           </div>
-          {replies.length === 0 && (
+          {rules && !agreed && replyBox}
+          {replies.length === 0 && !rules && (
             <div className="empty-state">
               <Icon name="chat_bubble_outline" />
               <p>Chưa có trả lời nào. {canReply ? 'Hãy là người đầu tiên góp ý.' : ''}</p>
@@ -164,27 +214,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
             ))}
           </ol>
 
-          {p.locked ? (
-            <p className="muted">Bài đã khoá, không nhận thêm trả lời.</p>
-          ) : p.status !== 'visible' && !isStaff ? (
-            <p className="muted">Có thể trả lời sau khi bài được duyệt.</p>
-          ) : user ? (
-            <form action={addReply} className="card tonal reply-form">
-              <input type="hidden" name="post_id" value={p.id} />
-              <label className="field">
-                <span>Viết trả lời</span>
-                <textarea name="body" required maxLength={8000} rows={5} placeholder="Chia sẻ kinh nghiệm, nguồn tham khảo hoặc câu hỏi thêm…" />
-              </label>
-              <div className="reply-form-foot">
-                <span className="small muted">Giữ lịch sự, ghi nguồn khi nói về tác dụng hay liều dùng.</span>
-                <button className="btn pill" type="submit"><Icon name="chat_bubble_outline" /> Gửi trả lời</button>
-              </div>
-            </form>
-          ) : (
-            <div className="card tonal reply-form">
-              <p className="m-0"><Link href={`/login?next=/community/${p.id}`}>Đăng nhập</Link> để tham gia thảo luận.</p>
-            </div>
-          )}
+          {!(rules && !agreed) && replyBox}
         </section>
       </article>
 
@@ -214,7 +244,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
               {isStaff && p.status !== 'visible' && (
                 <form action={moderatePost}><input type="hidden" name="id" value={p.id} /><input type="hidden" name="status" value="visible" /><button className="btn pill" type="submit"><Icon name="verified" /> Duyệt / hiện bài</button></form>
               )}
-              {isStaff && p.status !== 'hidden' && (
+              {isStaff && p.status !== 'hidden' && !rules && (
                 <form action={moderatePost}><input type="hidden" name="id" value={p.id} /><input type="hidden" name="status" value="hidden" /><button className="btn secondary pill" type="submit">Ẩn bài</button></form>
               )}
               {isStaff && (
@@ -223,26 +253,29 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
                     <input type="hidden" name="id" value={p.id} /><input type="hidden" name="pinned" value={String(!p.pinned)} /><input type="hidden" name="locked" value={String(p.locked)} />
                     <button className="btn secondary pill" type="submit">{p.pinned ? 'Bỏ ghim' : 'Ghim bài'}</button>
                   </form>
-                  <form action={setPostFlags}>
+                  {!rules && <form action={setPostFlags}>
                     <input type="hidden" name="id" value={p.id} /><input type="hidden" name="pinned" value={String(p.pinned)} /><input type="hidden" name="locked" value={String(!p.locked)} />
                     <button className="btn secondary pill" type="submit">{p.locked ? 'Mở khoá' : 'Khoá trả lời'}</button>
-                  </form>
+                  </form>}
                 </>
               )}
-              <form action={deletePost}><input type="hidden" name="id" value={p.id} /><button className="btn secondary pill danger-btn" type="submit"><Icon name="delete" /> Xoá bài</button></form>
+              {/* Ẩn, khoá hay xoá bài quy tắc thì không ai đồng ý được nữa */}
+              {!rules && <form action={deletePost}><input type="hidden" name="id" value={p.id} /><button className="btn secondary pill danger-btn" type="submit"><Icon name="delete" /> Xoá bài</button></form>}
             </div>
           </div>
         )}
 
-        <div className="card panel tonal">
-          <h3 className="aside-title"><Icon name="groups" /> Quy tắc cộng đồng</h3>
-          <ul className="small rules-list">
-            <li>Ghi nguồn khi nói về tác dụng, liều dùng hay an toàn.</li>
-            <li>Không chẩn đoán hay thay lời khuyên của bác sĩ.</li>
-            <li>Báo cáo nội dung sai hoặc quảng cáo trá hình.</li>
-          </ul>
-          <Link className="small" href={`/community/new?c=${p.category}`}>Đăng bài mới trong {forumLabel(p.category)}</Link>
-        </div>
+        {!rules && (
+          <div className="card panel tonal">
+            <h3 className="aside-title"><Icon name="groups" /> Quy tắc cộng đồng</h3>
+            <ul className="small rules-list">
+              <li>Ghi nguồn khi nói về tác dụng, liều dùng hay an toàn.</li>
+              <li>Không chẩn đoán hay thay lời khuyên của bác sĩ.</li>
+              <li>Báo cáo nội dung sai hoặc quảng cáo trá hình.</li>
+            </ul>
+            <Link className="small" href={`/community/new?c=${p.category}`}>Đăng bài mới trong {forumLabel(p.category)}</Link>
+          </div>
+        )}
       </aside>
     </div>
   )

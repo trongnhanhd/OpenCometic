@@ -2,15 +2,17 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { getViewer } from '@/lib/supabase/server'
 import { grams, loadRecipe } from '@/lib/recipes'
 import { viewerMark } from '@/lib/protect'
+import { needsRules } from '@/lib/rules'
 import { csvHeaders, toCsv, type CsvRow } from '@/lib/csv'
 
 /** Bảng thành phần dạng CSV (mở được bằng Excel / Google Sheets): pha, nguyên liệu, INCI, %, gam theo mẻ. */
 export async function GET(request: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const { supabase, user, profile, isPremium } = await getViewer()
+  const { supabase, user, profile, isPremium, agreed } = await getViewer()
   if (!user) return NextResponse.json({ error: 'Đăng nhập để tải bảng thành phần' }, { status: 401 })
   const r = await loadRecipe(supabase, slug)
   if (!r) return NextResponse.json({ error: 'Không tìm thấy công thức' }, { status: 404 })
+  if (needsRules(r, { user, agreed })) return NextResponse.json({ error: 'Đọc Quy tắc cộng đồng và bình luận “Đồng ý” để tải bảng thành phần' }, { status: 403 })
   if (r.visibility === 'premium' && !isPremium && r.author_id !== user.id) {
     return NextResponse.json({ error: 'Công thức Pro chỉ tải về được khi có gói Pro còn hạn' }, { status: 403 })
   }

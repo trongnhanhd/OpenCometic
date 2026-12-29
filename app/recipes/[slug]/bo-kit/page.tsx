@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: 'Mua bộ kit nguyên liệu', robots
 export default async function RecipeKitPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ g?: string }> }) {
   const { slug } = await params
   const { g } = await searchParams
-  const { user, isPremium, isStaff, r } = await loadRecipePage(slug, true)
+  const { user, isPremium, isStaff, r } = await loadRecipePage(slug, true, true)
   if (!r || r.status !== 'published') notFound()
   const grams = Number(String(g ?? '').replace(',', '.')) || undefined
   if (!user) redirect(`/login?next=${encodeURIComponent(`/recipes/${r.slug}/bo-kit${grams ? `?g=${grams}` : ''}`)}`)

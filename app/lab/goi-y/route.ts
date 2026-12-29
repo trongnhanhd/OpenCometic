@@ -23,8 +23,9 @@ export async function POST(req: Request) {
     skin_type: skin, sensitivity: text(p.sensitivity) ?? 'low', concerns: codes(p.concerns), preferences: codes(p.preferences), avoid_ingredients: codes(p.avoid_ingredients),
     allergies: text(p.allergies, 500), pregnant_or_nursing: p.pregnant_or_nursing === true, age_group: text(p.age_group), climate_zone: text(p.climate_zone), sun_exposure: text(p.sun_exposure),
   }
-  const [{ isPremium }, data, sources] = await Promise.all([getViewer(), loadLabData(), loadSuggestSources()])
+  // Công thức mở của thư viện chỉ gợi ý cho người đã đồng ý quy tắc cộng đồng
+  const [{ isPremium, agreed }, data, sources] = await Promise.all([getViewer(), loadLabData(), loadSuggestSources()])
   if (!data.ingredients.length) return NextResponse.json({ error: 'Không đọc được thư viện nguyên liệu' }, { status: 503, headers: { 'Cache-Control': 'no-store' } })
-  const list = suggestFormulas(sources, { data, profile, pt: body.pt === 'rinse_off' ? 'rinse_off' : 'leave_on', category, isPro: isPremium })
+  const list = suggestFormulas(agreed ? sources : sources.filter((s) => s.kind !== 'recipe'), { data, profile, pt: body.pt === 'rinse_off' ? 'rinse_off' : 'leave_on', category, isPro: isPremium })
   return NextResponse.json(list, { headers: { 'Cache-Control': 'private, no-store' } })
 }

@@ -30,7 +30,7 @@ export function createPublicClient() {
   return createSupabaseClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } })
 }
 
-export type Profile = { id: string; display_name: string; role: 'member' | 'moderator' | 'admin'; expert_title: string | null }
+export type Profile = { id: string; display_name: string; role: 'member' | 'moderator' | 'admin'; expert_title: string | null; rules_agreed_at: string | null }
 
 /**
  * Client của phiên đăng nhập và mã người dùng, đọc từ token đã kiểm chữ ký ngay tại máy chủ này nên không tốn lượt mạng nào.
@@ -53,11 +53,11 @@ export const getViewer = cache(async () => {
   const [user, { data: profile }, { data: until }] = userId
     ? await Promise.all([
         supabase.auth.getUser().then((x) => x.data.user),
-        supabase.from('profiles').select('id, display_name, role, expert_title').eq('id', userId).maybeSingle(),
+        supabase.from('profiles').select('id, display_name, role, expert_title, rules_agreed_at').eq('id', userId).maybeSingle(),
         supabase.rpc('my_premium_until'),
       ])
     : [null, { data: null }, { data: null }]
-  if (!user) return { supabase, user: null, profile: null as Profile | null, isStaff: false, isAdmin: false, isPremium: false, premiumUntil: null as string | null }
+  if (!user) return { supabase, user: null, profile: null as Profile | null, isStaff: false, isAdmin: false, isPremium: false, agreed: false, premiumUntil: null as string | null }
   const role = (profile as Profile | null)?.role
   const isStaff = role === 'moderator' || role === 'admin'
   return {
@@ -69,6 +69,8 @@ export const getViewer = cache(async () => {
     premiumUntil: (until as string | null) ?? null,
     /** Ban quản trị hoặc gói Pro còn hạn: xem đủ nội dung công thức Pro */
     isPremium: isStaff || isFuture(until as string | null),
+    /** Đã đồng ý Quy tắc cộng đồng (lib/rules.ts): được đăng bài, bình luận, đánh giá, xem công thức mở */
+    agreed: isStaff || !!(profile as Profile | null)?.rules_agreed_at,
   }
 })
 

@@ -6,6 +6,7 @@ import Flash from '@/components/Flash'
 import Icon from '@/components/Icon'
 import ForumPostForm from '@/components/ForumPostForm'
 import { FORUM_CATEGORIES } from '@/lib/forum'
+import { rulesHref } from '@/lib/rules'
 import { createPost } from '../actions'
 import { SOURCE_SELECT, loadSourceUsage, sourcePostDraft, type MySource } from '@/lib/sources'
 
@@ -14,8 +15,9 @@ export const metadata = { title: 'Đăng bài cộng đồng' }
 
 export default async function NewPostPage({ searchParams }: { searchParams: Promise<{ c?: string; recipe?: string; ingredient?: string; src?: string; title?: string; subject?: string; kind?: string }> }) {
   const sp = await searchParams
-  const { supabase, user } = await getViewer()
+  const { supabase, user, agreed } = await getViewer()
   if (!user) redirect(`/login?next=${encodeURIComponent(sp.src ? `/community/new?src=${sp.src}` : '/community/new')}`)
+  if (!agreed) redirect(rulesHref(`/community/new?${new URLSearchParams(sp)}`))
   const [{ data: recipes }, { data: ingredients }] = await Promise.all([
     supabase.from('recipes').select('id, title_vi').eq('status', 'published').order('title_vi'),
     loadApproved(),

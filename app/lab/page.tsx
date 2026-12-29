@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { preloadJourney } from '@/lib/recipe-page'
 import { loadRecipeRow } from '@/lib/recipes'
+import { needsRules } from '@/lib/rules'
 import { getAuth, getViewer } from '@/lib/supabase/server'
 import { decodeRows, type ProductType } from '@/lib/lab'
 import { loadLabData } from '@/lib/lab-load'
@@ -32,7 +33,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
     if (userId && row?.author_id === userId) preloadJourney(slug)
     return row
   }
-  const [{ user, isPremium }, data, profiles, r, prices, buyLinks] = await Promise.all([
+  const [{ user, isPremium, agreed }, data, profiles, opened, prices, buyLinks] = await Promise.all([
     getViewer(),
     loadLabData(),
     userId ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }) : null,
@@ -41,6 +42,8 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
     loadBuyLinks('ingredient'),
   ])
 
+  // Chưa đồng ý quy tắc cộng đồng thì mở Phòng pha chế trống, trang công thức có lời mời
+  const r = opened && needsRules(opened, { user, agreed }) ? { ...opened, recipe_items: [] } : opened
   const known = new Set(data.ingredients.map((i) => i.id))
   let rows = decodeRows(sp.f).filter((r) => known.has(r.id))
   let pt: ProductType = sp.pt === 'rinse_off' ? 'rinse_off' : 'leave_on'

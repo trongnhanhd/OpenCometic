@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import { notFound, redirect } from 'next/navigation'
+import { needsRules } from '@/lib/rules'
 import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe, type FullRecipe } from '@/lib/recipes'
 import { diffFields, diffItems, diffLines } from '@/lib/compare'
@@ -15,9 +16,10 @@ const KIND = { added: 'Thêm', removed: 'Bỏ', changed: 'Đổi', same: '' } as
 export default async function ComparePage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ with?: string }> }) {
   const { slug } = await params
   const sp = await searchParams
-  const { supabase, user, isPremium, isStaff } = await getViewer()
+  const { supabase, user, isPremium, isStaff, agreed } = await getViewer()
   const after = await loadRecipe(supabase, slug)
   if (!after) notFound()
+  if (needsRules(after, { user, agreed })) redirect(`/recipes/${after.slug}#bang-thanh-phan`)
   const otherSlug = typeof sp.with === 'string' && sp.with ? sp.with : after.origin?.slug
   // Không có bản gốc và không chọn công thức nào thì không có gì để so: về trang công thức
   if (!otherSlug) redirect(`/recipes/${after.slug}`)
