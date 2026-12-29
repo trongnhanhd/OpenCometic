@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Icon from '@/components/Icon'
-import { ING_FUNCTION, doseRange, fnLabel } from '@/lib/ingredients'
+import { CORE_FUNCTION, doseRange, fnLabel } from '@/lib/ingredients'
 import { formatVnd } from '@/lib/labels'
 import { functionIcon } from '@/lib/tile-icons'
 import type { Candidate, DesignIng, LegalHit, SortBy } from '@/lib/design'
@@ -82,7 +82,7 @@ export default function ComparePanel({ target, onTarget, find, conflict, ready, 
   const used = row ? 1 : 0
   const fit = Math.ceil((shown + used) / cols) * cols - used
   const visible = list.slice(0, fit)
-  const fns = row ? row.ing.functions : Object.keys(ING_FUNCTION)
+  const fns = row ? row.ing.functions : Object.keys(CORE_FUNCTION)
   return (
     <section className="compare-panel wide" id="so-sanh" aria-label="So sánh nguyên liệu cùng chức năng">
       <div className="compare-head">

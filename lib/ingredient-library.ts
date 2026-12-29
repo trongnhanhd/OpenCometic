@@ -7,10 +7,13 @@ export type IngredientGroup = { id: string; name: string; fns: string[] }
 
 /** Năm nhóm lớn. Mỗi chức năng nằm đúng một nhóm. */
 export const GROUPS: IngredientGroup[] = [
-  { id: 'nen', name: 'Nền & Kết cấu', fns: ['emollient', 'butter', 'wax', 'humectant', 'thickener', 'solvent'] },
-  { id: 'nhu-hoa', name: 'Nhũ hoá & Làm sạch', fns: ['emulsifier', 'co_emulsifier', 'surfactant'] },
-  { id: 'hoat-chat', name: 'Hoạt chất & Dưỡng', fns: ['active', 'antioxidant', 'exfoliant', 'conditioning', 'botanical_extract'] },
-  { id: 'bao-quan', name: 'Bảo quản & Ổn định', fns: ['preservative', 'preservative_booster', 'ph_adjuster'] },
+  { id: 'nen', name: 'Nền & Kết cấu', fns: ['emollient', 'butter', 'wax', 'humectant', 'thickener', 'solvent', 'film_former', 'absorbent', 'opacifier', 'bulking', 'plasticiser'] },
+  { id: 'nhu-hoa', name: 'Nhũ hoá & Làm sạch', fns: ['emulsifier', 'co_emulsifier', 'surfactant', 'emulsion_stabiliser', 'solubiliser', 'foam_booster', 'antifoam'] },
+  {
+    id: 'hoat-chat', name: 'Hoạt chất & Dưỡng',
+    fns: ['active', 'antioxidant', 'exfoliant', 'conditioning', 'botanical_extract', 'uv_filter', 'skin_protecting', 'soothing', 'brightening', 'astringent', 'cooling', 'antidandruff', 'deodorant', 'hair_fixing'],
+  },
+  { id: 'bao-quan', name: 'Bảo quản & Ổn định', fns: ['preservative', 'preservative_booster', 'ph_adjuster', 'antimicrobial', 'chelator'] },
   { id: 'huong-mau', name: 'Hương & Màu', fns: ['fragrance', 'colorant'] },
 ]
 export const groupOf = (id: string | undefined) => GROUPS.find((g) => g.id === id) ?? null
