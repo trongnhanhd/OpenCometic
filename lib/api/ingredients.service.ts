@@ -1,5 +1,4 @@
-import { updateTag } from 'next/cache'
-import { sharedCache } from '../shared-cache'
+import { refreshTag, sharedCache } from '../shared-cache'
 import { createPublicClient } from '../supabase/server'
 
 export type TopIngredient = { rank: number; id: string; name: string; inci: string; recipeCount: number }
@@ -19,19 +18,19 @@ async function readTop(): Promise<TopIngredients> {
 }
 
 /**
- * Lưu trong bộ đệm dùng chung của Next.js, không phải bộ nhớ của tiến trình như node-cache: nơi chạy trang mở nhiều máy cùng lúc,
- * xoá đệm trong bộ nhớ chỉ xoá được ở một máy. Đọc lỗi thì ném ra nên không bao giờ lưu kết quả lỗi.
+ * Lưu trong bộ đệm dùng chung của Next.js (lib/shared-cache.ts): nơi chạy trang có thể mở nhiều máy cùng lúc,
+ * nên bộ nhớ của tiến trình chỉ giữ thêm tối đa 30 giây. Đọc lỗi thì ném ra nên không bao giờ lưu kết quả lỗi.
  * Nhãn 'ingredients': sửa tên nguyên liệu cũng làm mới bảng này.
  */
 export const getTopIngredients = sharedCache(readTop, ['top-ingredients'], { revalidate: TWO_HOURS, tags: [TAG, 'ingredients'] })
 
 /** Gọi trong server action sau khi công thức được thêm, sửa, đăng, gỡ hoặc xoá. */
 export function invalidateTopIngredients() {
-  updateTag(TAG)
+  refreshTag(TAG)
   refreshRecipes()
 }
 
 /** Làm mới danh sách, bảng xếp hạng và hình lọ trên trang chủ (lib/home-load.ts, lib/vial-load.ts); gọi riêng khi chỉ đánh giá thay đổi. */
 export function refreshRecipes() {
-  updateTag('recipes')
+  refreshTag('recipes')
 }

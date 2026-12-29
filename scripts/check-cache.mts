@@ -16,6 +16,7 @@ for (const f of files) {
   if (f === 'lib/shared-cache.ts') continue
   const s = read(f)
   assert(!/\bunstable_cache\b/.test(s), `${f}: dùng sharedCache của lib/shared-cache.ts thay cho unstable_cache, nếu không mỗi trang sẽ có một bản đệm riêng`)
+  assert(!/\b(updateTag|revalidateTag)\(/.test(s), `${f}: làm mới bằng refreshTag của lib/shared-cache.ts, nếu không bản giữ trong bộ nhớ vẫn là dữ liệu cũ`)
   const n = s.match(/\bsharedCache\(/g)?.length ?? 0
   if (!n) continue
   calls += n

@@ -68,7 +68,7 @@ async function readCore(db: SupabaseClient, id: string): Promise<IngredientCore 
   }
 }
 
-// Duyệt cảnh báo, công thức hay nguyên liệu đều gọi updateTag('ingredients'), nên bản đệm được đọc lại ngay
+// Duyệt cảnh báo, công thức hay nguyên liệu đều gọi refreshTag('ingredients'), nên bản đệm được đọc lại ngay
 const cachedCore = sharedCache((id: string) => readCore(createPublicClient(), id), ['ingredient-core'], { revalidate: 3600, tags: ['ingredients'] })
 
 /** Mã đúng dạng ing_…: đường dẫn bịa thì khỏi hỏi CSDL, cũng không làm đầy bản đệm */

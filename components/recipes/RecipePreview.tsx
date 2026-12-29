@@ -6,7 +6,7 @@ import PartMark from './PartMark'
 import MotionToggle from '@/components/MotionToggle'
 import JsonLd from '@/components/JsonLd'
 import ShareButtons from '@/components/ShareButtons'
-import MadeBanner from '@/components/made/MadeBanner'
+import { MadeBannerSoon } from '@/components/made/MadeBanner'
 import ReadMore from '@/components/blog/ReadMore'
 import SkinMatchBadge from '@/components/skin/SkinMatchBadge'
 import WarningGroups from '@/components/WarningGroups'
@@ -41,7 +41,7 @@ const temp = (p: { temp_min: number | null; temp_max: number | null }) =>
  * Công thức Pro chỉ có phần giới thiệu: CSDL không gửi tỷ lệ và các bước cho khách, chỗ làm mờ không chứa số thật.
  */
 export default function RecipePreview({ r, buyKit, made, match }: {
-  r: FullRecipe; /** OpenCosmetic đóng được bộ kit cho công thức này */ buyKit: boolean; /** Giá đặt làm sẵn; trống khi chưa nhận đơn */ made: MadeQuote | null; /** Độ hợp với làn da khách đã chọn */ match?: SkinMatch
+  r: FullRecipe; /** OpenCosmetic đóng được bộ kit cho công thức này */ buyKit: boolean; /** Giá đặt làm sẵn; trống khi chưa nhận đơn */ made: Promise<MadeQuote | null> | null; /** Độ hợp với làn da khách đã chọn */ match?: SkinMatch
 }) {
   const path = `/recipes/${r.slug}`
   const premium = r.visibility === 'premium'
@@ -98,7 +98,7 @@ export default function RecipePreview({ r, buyKit, made, match }: {
           <MotionToggle corner />
         </figure>
       </header>
-      <MadeBanner quote={made} slug={r.slug} />
+      {made && <MadeBannerSoon quote={made} slug={r.slug} />}
 
       <div className="layout-2">
         <div id="muc-thanh-phan">

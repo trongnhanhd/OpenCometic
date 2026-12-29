@@ -1,4 +1,4 @@
-import { updateTag } from 'next/cache'
+import { refreshTag } from './shared-cache'
 import { MAX_LINKS, type StoredLink } from './buy-links'
 import { BUY_LINKS_TAG } from './buy-links-load'
 import { isBanned } from './ingredients'
@@ -18,6 +18,6 @@ export async function editLinks(table: 'ingredients' | 'equipment', id: string, 
   if (links.length > MAX_LINKS) return { error: `Mỗi món có tối đa ${MAX_LINKS} link. Hãy xoá bớt một link cũ.` }
   const { data: saved, error } = await supabase.from(table).update({ affiliate_links: links }).eq('id', id).select('id')
   if (error || !saved?.length) return { error: error?.message ?? 'Chưa lưu được link.' }
-  updateTag(BUY_LINKS_TAG)
+  refreshTag(BUY_LINKS_TAG)
   return { links }
 }
