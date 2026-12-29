@@ -4188,6 +4188,13 @@ button.fit-pill { cursor: pointer; }
 .lib-tools a { display: inline-flex; align-items: center; gap: 0.3rem; text-decoration: none; font-weight: 500; }
 .lib-tools a:hover { text-decoration: underline; }
 nav.lib-more { margin: 1rem 0 4rem; padding-top: 0.9rem; border-top: 1px solid var(--line); }
+.lib-missing { margin: 0 0 1rem; }
+.lib-missing-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; }
+summary.lib-missing-btn { list-style: none; cursor: pointer; }
+summary.lib-missing-btn::-webkit-details-marker { display: none; }
+.lib-missing form { max-width: 40rem; }
+.lib-missing-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+@media (max-width: 640px) { .lib-missing-btn { width: 100%; } }
 .lib-filter { margin: 0 0 1rem; scroll-margin-top: 90px; }
 .lib-toggles { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .lib-toggles > .chip { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.4rem 0.85rem; font-size: var(--t-sm); text-decoration: none; }
