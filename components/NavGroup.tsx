@@ -9,7 +9,7 @@ import { menuEn } from '@/lib/en-nav'
 import { useEn } from '@/components/T'
 import { onPath } from '@/lib/nav-path'
 
-/** Máy tính có chuột: bấm icon là vào thẳng trang đầu của nhóm, rê chuột để xem danh sách. Màn hình cảm ứng: bấm để mở danh sách. */
+/** Máy tính có chuột: bấm icon là vào thẳng trang đầu của nhóm, rê chuột để xem danh sách. Màn hình cảm ứng: bấm là vào trang đầu, đang ở trang đầu thì bấm lần nữa để mở danh sách. */
 const DESKTOP = '(hover: hover) and (min-width: 901px)'
 
 /** Một nhóm tính năng trên menu chính: icon + tên ngắn, mở ra danh sách tính năng của nhóm */
@@ -23,9 +23,12 @@ export default function NavGroup({ group }: { group: Menu }) {
   const desktop = () => typeof window !== 'undefined' && window.matchMedia(DESKTOP).matches
   const setOpen = (open: boolean) => { if (ref.current) ref.current.open = open }
   // Icon là một liên kết thật tới trang đầu của nhóm, nên bấm là chuyển trang ngay cả khi JavaScript chưa tải xong.
-  // Màn hình cảm ứng không rê chuột được nên bấm là mở danh sách.
+  // Màn hình cảm ứng không rê chuột được: đang ở trang đầu rồi thì bấm lần nữa là mở danh sách các trang còn lại.
+  const atFirst = path === items[0]?.href
   const onClick = (e: MouseEvent) => {
-    if (desktop()) { setOpen(false); return }
+    // /?tab=pro cùng đường dẫn với thư viện nhưng là trang khác của nhóm
+    const otherTab = new URLSearchParams(window.location.search).has('tab')
+    if (desktop() || !atFirst || otherTab) { setOpen(false); return }
     e.preventDefault()
     setOpen(!ref.current?.open)
   }
@@ -36,7 +39,7 @@ export default function NavGroup({ group }: { group: Menu }) {
   return (
     <details
       ref={ref}
-      className={`nav-drop nav-group${active ? ' active' : ''}`}
+      className={`nav-drop nav-group${active ? ' active' : ''}${atFirst ? ' at-first' : ''}`}
       data-menu
       onMouseEnter={() => desktop() && setOpen(true)}
       onMouseLeave={() => desktop() && setOpen(false)}
