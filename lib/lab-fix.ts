@@ -550,6 +550,16 @@ export function createFixer(p: FixProblem) {
   return { warnings: before.warnings.filter((w) => !isTech(w.key)), tech: before.warnings.filter((w) => isTech(w.key)), plan, evaluated: () => seen.size }
 }
 
+const number = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 })
+/** Một câu nói rõ phải làm gì: "tăng Phenoxyethanol từ 0,4% lên 0,75%, thêm Kali sorbat 0,2%". Phần nước bù thì không kể */
+export function describeFix(x: Pick<FixPlan, 'changes' | 'phChange'>): string {
+  const vn = (v: number) => number.format(v)
+  return [
+    ...x.changes.filter((c) => !c.fill).map((c) => (c.from === null ? `thêm ${c.name} ${vn(c.to!)}%` : c.to === null ? `bỏ ${c.name}` : `${c.to > c.from ? 'tăng' : 'giảm'} ${c.name} từ ${vn(c.from)}% ${c.to > c.from ? 'lên' : 'xuống'} ${vn(c.to)}%`)),
+    ...(x.phChange ? [x.phChange.from === null ? `đặt pH ${vn(x.phChange.to)}` : `${x.phChange.to > x.phChange.from ? 'nâng' : 'hạ'} pH từ ${vn(x.phChange.from)} ${x.phChange.to > x.phChange.from ? 'lên' : 'xuống'} ${vn(x.phChange.to)}`] : []),
+  ].join(', ')
+}
+
 /** Các cách sửa theo ba mức; hai mức ra cùng một kết quả thì chỉ giữ mức nhẹ hơn. `only`: sửa riêng một lỗi, hoặc TECH_FIX */
 export function planFixes(p: FixProblem, only?: string): FixPlan[] {
   const f = createFixer(p)

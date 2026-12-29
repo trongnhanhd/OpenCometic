@@ -25,6 +25,7 @@ assert.equal(techAlerts([good], run(water, oil, ing('low', 4, ['emulsifier']))).
 assert.deepEqual(techAlerts([good], null, ['yếu']).map((a) => a.level), ['warning'], 'hệ bảo quản yếu')
 assert.equal(techAlerts([none], null, ['yếu']).length, 1, 'thiếu hẳn bảo quản thì không nhắc thêm hệ yếu')
 assert.equal(techAlerts([{ ...none, id: 'antioxidant' }], null).length, 0, 'việc không thuộc bảo quản, nhũ hoá')
+assert.deepEqual(techAlerts([{ ...none, level: 'warning', text: 'Dưới liều' }], null, ['yếu']).map((a) => a.key), ['kt:preservative'], 'dưới liều đã báo thì không nhắc thêm hệ yếu')
 const heavy = techAlerts([none], run(water, oil, ing('low', 4, ['emulsifier']), ing('phenoxy', 0.9, ['preservative'], 'cool_down')))
 assert.deepEqual(heavy.map((a) => a.level), ['serious', 'warning', 'warning'], 'nặng nhất đứng trước, gồm lệch HLB và bảo quản tan vào dầu')
 assert.equal(new Set(heavy.map((a) => a.key)).size, 3, 'mỗi lỗi một tên riêng')

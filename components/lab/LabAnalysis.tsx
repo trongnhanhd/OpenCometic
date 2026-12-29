@@ -24,7 +24,7 @@ function Badge({ alerts, what }: { alerts: Pick<TechAlert, 'level' | 'text'>[]; 
 }
 
 /** Các phân tích dưới phần Cân mẻ, chia ba tab. Tab nào cũng dựng sẵn nên chuyển tức thì và giữ nguyên lựa chọn bên trong. */
-export default function LabAnalysis({ items, data, ph, profile, scores, doses, actives, needed, tech, fixing, onFix, fixPanel, review, onPair, onApply, pro }: {
+export default function LabAnalysis({ items, data, ph, profile, scores, doses, actives, needed, tech, fixing, onFix, fixPanel, advice, review, onPair, onApply, pro }: {
   items: Merged[]
   data: LabData
   ph: number | null
@@ -40,6 +40,7 @@ export default function LabAnalysis({ items, data, ph, profile, scores, doses, a
   fixing: string | null
   onFix: (key: string) => void
   fixPanel: ReactNode
+  advice: (alert: TechAlert, order: number, more: ReactNode) => ReactNode
   review: ReactNode
   onPair: (list: { id: string; pct: number }[], note: string) => void
   onApply: (list: { id: string; pct: number }[]) => void
@@ -71,7 +72,7 @@ export default function LabAnalysis({ items, data, ph, profile, scores, doses, a
       },
       {
         key: 'ky-thuat', label: 'Kỹ thuật & Bảo quản', badge: <Badge alerts={alerts} what="cảnh báo về bảo quản, nhũ hoá" />,
-        content: <LabTech alerts={alerts} emulsion={emulsion} items={items} data={data} ph={ph} phInfo={phInfo} absorbed={absorbed} fixing={fixing} onFix={onFix} fixPanel={fixPanel} review={review} onPair={onPair} />,
+        content: <LabTech alerts={alerts} emulsion={emulsion} items={items} data={data} ph={ph} phInfo={phInfo} absorbed={absorbed} fixing={fixing} onFix={onFix} fixPanel={fixPanel} advice={advice} review={review} onPair={onPair} />,
       },
       {
         key: 'cam-quan', label: 'Cảm quan & Khí hậu',

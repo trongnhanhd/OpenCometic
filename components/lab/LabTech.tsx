@@ -15,7 +15,7 @@ const vn = (x: number, d = 1) => x.toLocaleString('vi-VN', { maximumFractionDigi
 const ALL = 'kt'
 
 /** Tab Kỹ thuật & Bảo quản: việc cần xem kèm cách sửa, pha dầu và nước, pH, khả năng thấm */
-export default function LabTech({ alerts, emulsion, items, data, ph, phInfo, absorbed, fixing, onFix, fixPanel, review, onPair }: {
+export default function LabTech({ alerts, emulsion, items, data, ph, phInfo, absorbed, fixing, onFix, fixPanel, advice, review, onPair }: {
   alerts: TechAlert[]
   emulsion: EmulsionCheck | null
   items: Merged[]
@@ -26,6 +26,8 @@ export default function LabTech({ alerts, emulsion, items, data, ph, phInfo, abs
   fixing: string | null
   onFix: (key: string) => void
   fixPanel: ReactNode
+  /** Gợi ý cụ thể cho một lỗi, kèm nút áp dụng */
+  advice: (alert: TechAlert, order: number, more: ReactNode) => ReactNode
   review: ReactNode
   onPair: (list: { id: string; pct: number }[], note: string) => void
 }) {
@@ -41,15 +43,12 @@ export default function LabTech({ alerts, emulsion, items, data, ph, phInfo, abs
           {review}
           {fixing === ALL && fixPanel}
           <ul className="opt-check-list">
-            {alerts.map((a) => (
+            {alerts.map((a, i) => (
               <li key={a.key + a.text} className={`sev-${a.level}`}>
                 <span className="opt-badge"><Icon name={a.level === 'serious' ? 'error' : 'warning'} /> {a.level === 'serious' ? 'Cần sửa' : 'Nên sửa'}</span>
                 <div>
                   <p className="small m-0">{a.text}</p>
-                  <div className="small sev-fix">
-                    {a.fix && <span>Cách sửa: {a.fix}</span>}
-                    {alerts.length > 1 && <button type="button" className="btn small secondary" aria-expanded={fixing === a.key} onClick={() => onFix(a.key)}>Tính cách sửa</button>}
-                  </div>
+                  {advice(a, i, alerts.length > 1 && <button type="button" className="btn small secondary" aria-expanded={fixing === a.key} onClick={() => onFix(a.key)}>Xem mức khác</button>)}
                 </div>
                 {fixing === a.key && fixPanel}
               </li>

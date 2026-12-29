@@ -2248,6 +2248,7 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 /* Đánh giá lại ngay sau khi sửa */
 .fix-review { display: grid; gap: 0.6rem; margin: 0.6rem 0; padding: 0.75rem; border: 1px solid var(--vien); border-left: 3px solid var(--accent); border-radius: var(--radius); background: var(--card); scroll-margin: 130px 0 1rem; }
 .fix-review summary { cursor: pointer; }
+.fix-advice { flex-basis: 100%; }
 .lab-alerts, .lab-warnings { scroll-margin-top: 130px; }
 .opt-check-list li > .fix-panel { grid-column: 1 / -1; margin-top: 0; }
 .fix-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.7rem; margin-top: 0.6rem; padding: 0.75rem; border: 1px solid var(--vien); border-radius: var(--radius); background: var(--card); }
