@@ -56,14 +56,14 @@ export const VISIT_MS = 30 * 60_000
 /** Trang có phần thay đổi trong địa chỉ. Tên công thức, tên người, mã đơn được thay bằng :ma nên không bao giờ rời trình duyệt. */
 export const DYNAMIC = [
   '/blog/:ma', '/collections/:ma', '/community/:ma', '/community/:ma/edit', '/cua-toi/don-hang/:ma', '/en/recipes/:ma', '/exclusive/:ma',
-  '/giai-ma-nhan/inci/:ma', '/group-buys/:ma', '/ingredients/:ma', '/khoa-hoc/:ma', '/kits/:ma', '/kits/:ma/mua', '/kq/:ma', '/mau-cong-thuc/:ma', '/mau-cong-thuc/:ma/dat-lam',
+  '/giai-ma-nhan/inci/:ma', '/group-buys/:ma', '/ingredients/:ma', '/khoa-hoc/:ma', '/kits/:ma', '/kits/:ma/mua', '/kq/:ma', '/mau-cong-thuc/:ma', '/mau-cong-thuc/:ma/dat-lam', '/mau-cong-thuc/ban-diu/:ma',
   '/my/batches/:ma', '/my/pif/:ma', '/my/pif/:ma/print', '/recipes/:ma', '/recipes/:ma/bo-kit', '/recipes/:ma/compare', '/recipes/:ma/dat-lam',
   '/recipes/:ma/edit', '/recipes/:ma/history', '/recipes/:ma/hoan-thanh', '/recipes/:ma/label', '/recipes/:ma/legal', '/recipes/:ma/make',
   '/recipes/:ma/mua', '/recipes/:ma/optimize', '/recipes/:ma/print', '/s/:ma', '/sharing/:ma', '/sharing/wanted/:ma', '/suppliers/:ma',
   '/suppliers/:ma/quan-ly', '/u/:ma',
 ]
 /** Trang cố định nằm cùng chỗ với phần thay đổi. Bài của khoá học đếm riêng từng bài, để biết người học dừng ở bài nào. */
-const FIXED = new Set([...LESSON_SLUGS.map(lessonHref), '/community/new', '/cua-toi/don-hang/phieu', '/ingredients/compare', '/ingredients/propose', '/kits/new', '/recipes/dong-gop', '/recipes/new', '/sharing/wanted', '/suppliers/lien-ket'])
+const FIXED = new Set([...LESSON_SLUGS.map(lessonHref), '/community/new', '/cua-toi/don-hang/phieu', '/ingredients/compare', '/ingredients/propose', '/kits/new', '/mau-cong-thuc/ban-diu', '/recipes/dong-gop', '/recipes/new', '/sharing/wanted', '/suppliers/lien-ket'])
 const TEMPLATES = DYNAMIC.map((t) => ({ t, re: new RegExp(`^${t.replaceAll(':ma', '[^/]+')}$`) }))
 export const NOT_FOUND = '/404'
 

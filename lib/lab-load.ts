@@ -1,6 +1,8 @@
 import type { LabData, LabIngredient, LabLimit } from './lab'
 import type { HlbInfo, HlbKind } from './hlb'
 import { loadApproved } from './approved-ingredients'
+import { GENTLE_FORMULAS } from './gentle-formulas'
+import { gentleRows } from './gentle-list'
 import { loadLibraryStats } from './library-load'
 import { readAll } from './read-all'
 import { sharedCache } from './shared-cache'
@@ -52,6 +54,25 @@ export async function loadLabData(): Promise<LabData> {
     return { traits: [], weights: {}, concernTraits: {}, ingredients: [], limits: [], hlb: {} }
   }
 }
+
+/** Chỉ những nguyên liệu có trong công thức bản dịu, đủ để thư viện ở trang chủ lọc và chấm hợp da: nhẹ hơn cả thư viện nhiều lần, vì trang chủ đọc ở mỗi lượt xem */
+const cachedGentle = sharedCache(async (): Promise<LabData> => {
+  const { traits, weights, concernTraits, ingredients } = await loadLabData()
+  if (!ingredients.length) throw new Error('Chưa đọc được nguyên liệu') // lỗi thì không được lưu đệm
+  const ids = new Set(GENTLE_FORMULAS.flatMap(gentleRows).map((r) => r.id))
+  return { traits, weights, concernTraits, limits: [], ingredients: ingredients.filter((i) => ids.has(i.id)) }
+}, ['gentle-library'], { revalidate: 3600, tags: ['ingredients'] })
+
+export async function loadGentleLab(): Promise<LabData> {
+  try {
+    return await cachedGentle()
+  } catch (e) {
+    // Thư viện vẫn mở được, chỉ thiếu điểm hợp da của bản dịu
+    console.error(e)
+    return { traits: [], weights: {}, concernTraits: {}, ingredients: [], limits: [] }
+  }
+}
+
 type IngTraits = { ingredient_id: string; traits: string[] | null; full_pct: number | null; comedogenic: number | null }
 type LabBase = Omit<LabData, 'ingredients'> & { ingTraits: Record<string, { traits: string[]; full_pct: number | null; comedogenic: number }> }
 

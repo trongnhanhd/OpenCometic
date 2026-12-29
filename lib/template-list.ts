@@ -13,10 +13,10 @@ export const OPEN_TEMPLATES = FORMULA_TEMPLATES.filter((t) => !isProTemplate(t))
 const fold = (v: string) => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase()
 
 /** Tìm theo tên và tóm tắt, không dấu. Khớp nguyên cụm trước ("kem nền"); không có mẫu nào thì mới khớp từng từ. */
-export function searchTemplates(list: FormulaTemplate[], q: string) {
+export function searchTemplates<T extends { name: string; summary: string }>(list: T[], q: string): T[] {
   const needle = fold(q.trim()).replace(/\s+/g, ' ')
   if (!needle) return list
-  const hay = (t: FormulaTemplate) => fold(`${t.name} ${t.summary}`)
+  const hay = (t: T) => fold(`${t.name} ${t.summary}`)
   const exact = list.filter((t) => hay(t).includes(needle))
   if (exact.length) return exact
   const words = needle.split(' ')

@@ -29,6 +29,7 @@ export const SECTIONS = [
       { href: '/', label: 'Thư viện mở', icon: 'science' },
       { href: '/?tab=pro', label: 'Công thức Pro', icon: 'auto_awesome', pro: true },
       { href: '/mau-cong-thuc', label: 'Mẫu theo loại sản phẩm', icon: 'layers' },
+      { href: '/mau-cong-thuc/ban-diu', label: 'Công thức bản dịu', icon: 'spa', hint: 'Bản nhẹ, không hương liệu, có sẵn số gam cho mẻ nhỏ', under: '/mau-cong-thuc' },
       { href: '/my/collections', label: 'Đã lưu', icon: 'bookmarks', member: true },
     ],
   },

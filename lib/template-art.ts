@@ -10,8 +10,11 @@ import { vialLayers, vialShape, type Layer, type VialShape } from './vial.ts'
 /** Tên INCI và chức năng của các nguyên liệu dùng trong mẫu, theo mã */
 export type TemplateIngredients = Record<string, { inci: string; functions: string[] }>
 
-export function templateArt(t: FormulaTemplate, ings: TemplateIngredients): { layers: Layer[]; plants: string[] } {
-  const rows = starterRows(t).filter((r) => ings[r.id])
+export const templateArt = (t: FormulaTemplate, ings: TemplateIngredients) => rowsArt(starterRows(t), ings)
+
+/** Lớp chất và cây của một danh sách nguyên liệu bất kỳ */
+export function rowsArt(all: { id: string; pct: number }[], ings: TemplateIngredients): { layers: Layer[]; plants: string[] } {
+  const rows = all.filter((r) => ings[r.id])
   return {
     layers: vialLayers(rows.map((r) => ({ id: r.id, pct: r.pct, functions: ings[r.id].functions }))),
     plants: recipePlants(rows.map((r) => ings[r.id].inci)),
