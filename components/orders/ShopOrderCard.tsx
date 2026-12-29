@@ -4,7 +4,7 @@ import { ConfirmForm } from '@/components/admin/ConfirmDialog'
 import Icon from '@/components/Icon'
 import PayButton from '@/components/pay/PayButton'
 import { fmtTime } from '@/lib/forum'
-import { holdExpired, orderSize, orderStatus, type KitOrder } from '@/lib/kit-orders'
+import { holdExpired, orderSize, orderStatus, orderTitle, type KitOrder } from '@/lib/kit-orders'
 import { formatVnd } from '@/lib/labels'
 import { shopGroup } from '@/lib/my-orders'
 import { showCode } from '@/lib/payment'
@@ -46,7 +46,7 @@ export function ShopOrderActions({ order: o, back }: { order: KitOrder; back: st
 export default function ShopOrderCard({ order: o, back }: { order: KitOrder; back: string }) {
   return (
     <OrderFrame id={`don-${o.id}`} code={showCode(o.payment_code)} sub={<>{fmtTime(o.created_at)} · <Link href={`/cua-toi/don-hang/${o.id}`}>Chi tiết đơn</Link></>}
-      title={o.recipe ? <Link href={`/recipes/${o.recipe.slug}`}>{o.recipe_title}</Link> : o.recipe_title} size={o.kind === 'made' ? `${o.group && o.group.people > 1 ? 'Đặt chung' : 'Đặt làm'} ${orderSize(o)}${o.maker_name ? `, ${o.maker_name} làm` : ''}` : orderSize(o)} total={formatVnd(o.total_vnd)}
+      title={o.recipe ? <Link href={`/recipes/${o.recipe.slug}`}>{o.recipe_title}</Link> : orderTitle(o)} size={o.kind === 'made' ? `${o.group && o.group.people > 1 ? 'Đặt chung' : 'Đặt làm'} ${orderSize(o)}${o.maker_name ? `, ${o.maker_name} làm` : ''}` : orderSize(o)} total={formatVnd(o.total_vnd)}
       totalNote={o.payment_method === 'COD' && shopGroup(o) !== 'xong' ? 'trả khi nhận' : undefined} group={shopGroup(o)} status={orderStatus(o)} carrier={o.carrier} tracking={o.tracking_code}>
       <ShopOrderActions order={o} back={`${back}#don-${o.id}`} />
     </OrderFrame>

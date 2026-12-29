@@ -66,6 +66,10 @@ eq(states({ water: true, hasPh: true, missing: [{ fn: 'preservative', why: 'có 
 eq(states({ water: true }), 'ok ok ok ok fail', 'có nước thì cần khoảng pH')
 const phase = (temp_min: number | null, temp_max: number | null, functions: string[], phase_hint: string) => checkProcess({ phases: [{ code: 'A', name_vi: 'Pha dầu', temp_min, temp_max, items: [{ pct: 5, ing: { id: 'x', name: 'Chất X', phase_hint, functions } }] }], steps: [], equipment: [], contains_water: false }).filter((i) => i.heat).length
 eq([phase(70, 75, ['wax'], 'solid'), phase(null, null, ['wax'], 'solid'), phase(75, 70, ['wax'], 'solid'), phase(70, 75, ['fragrance'], 'cool_down')], [0, 1, 1, 1], 'nhiệt độ: thiếu, ghi ngược, chất kém bền nhiệt')
+// Lời nhắc sửa câu chữ chỉ dành cho người viết; lưu ý an toàn thì ai cũng thấy
+const twoPhases = checkProcess({ phases: ['A', 'B'].map((code) => ({ code, name_vi: `Pha ${code}`, temp_min: null, temp_max: null, items: [] })), steps: ['Khuấy đều rồi rót chai'], equipment: [], contains_water: true })
+eq(twoPhases.filter((i) => i.author).map((i) => /chưa nhắc tới pha A, B/.test(i.text)), [true], 'lời nhắc ghi rõ tên pha chỉ dành cho người viết')
+eq(twoPhases.some((i) => !i.author && /đo và chỉnh pH/.test(i.text)), true, 'thiếu bước đo pH thì người làm vẫn thấy')
 
 if (failed) { console.log(`\n${failed} lỗi`); process.exit(1) }
 console.log('\nĐạt hết')

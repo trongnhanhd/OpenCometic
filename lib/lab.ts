@@ -436,8 +436,11 @@ export function buildWarnings(opts: {
     // Vitamin E từ 0,1% đã đủ giữ dầu khỏi ôi, là lý do nó có mặt trong phần lớn công thức
     if (d.status === 'below' && !(d.active.id === 'ing_tocopherol' && d.pct >= 0.1))
       w.push({ key: `duoi:${d.active.id}`, severity: 'info', title: `${d.active.name} dưới mức hiệu quả (${vn(d.pct)}% < ${vn(d.active.min)}%)`, why: d.active.how, fix: `Nâng lên ${vn(d.active.min)}–${vn(d.active.max)}% nếu muốn thấy tác dụng.` })
+    // Chất dịu, không có lời dặn riêng (rau má, nha đam, đất sét) mà còn trong mức dùng thường của thư viện thì chỉ là nhiều hơn mức đã có bằng chứng, không phải lỗi
+    const usual = items.find((x) => x.ing.id === d.active.id)?.ing.typical_max ?? 0
+    const gentle = !d.active.irritancy && !d.active.caution && d.pct <= usual * 1.001
     // Sản phẩm khan thì dầu, bơ chính là nền: khoảng khuyến nghị chỉ dành cho lúc chúng là hoạt chất trong kem
-    if (d.status === 'above' && (hasWater || !items.some((x) => x.ing.id === d.active.id && x.ing.functions.some((f) => f === 'emollient' || f === 'butter'))))
+    if (d.status === 'above' && !gentle && (hasWater || !items.some((x) => x.ing.id === d.active.id && x.ing.functions.some((f) => f === 'emollient' || f === 'butter'))))
       w.push({ key: `vuot:${d.active.id}`, severity: 'warning', title: `${d.active.name} vượt khoảng khuyến nghị (${vn(d.pct)}% > ${vn(d.active.max)}%)`, why: d.active.caution ?? 'Trên khoảng khuyến nghị tác dụng không tăng thêm nhưng dễ kích ứng hơn.', fix: `Giảm về ${vn(d.active.max)}%.` })
   }
   for (const [a, b] of CONFLICTS)

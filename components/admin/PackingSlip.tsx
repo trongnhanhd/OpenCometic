@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { fmtG, needText, orderSize, type KitOrder } from '@/lib/kit-orders'
+import { fmtG, needText, orderSize, orderTitle, type KitOrder } from '@/lib/kit-orders'
 import type { MadeLine } from '@/lib/made'
 import { showCode } from '@/lib/payment'
 
@@ -15,7 +15,7 @@ function SlipHead({ order: o, heading, province, payment, size }: HeadProps & { 
       <header className="sheet-head">
         <div>
           <h1 className="m-0">{heading}</h1>
-          <p className="m-0">{o.recipe_title}, {size}</p>
+          <p className="m-0">{orderTitle(o)}, {size}</p>
           <p className="small muted m-0">Đặt lúc {new Date(o.created_at).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'short', timeStyle: 'short' })}</p>
         </div>
         <dl className="sheet-fields wide">

@@ -10,6 +10,7 @@ import { shortfall } from '@/lib/ingredients'
 import { OFFER_KIND, fmtAmount, myArea, offerPrice } from '@/lib/sharing'
 import BuyTabs from '@/components/recipes/BuyTabs'
 import OrderBuy from '@/components/shopping/OrderBuy'
+import { needText } from '@/lib/kit-orders'
 import { sellsKit } from '@/lib/market-open'
 import { KIT_SELECT, kitPrice, shipText, type Kit } from '@/lib/kits'
 import { LISTING_SELECT, PRICE_STAT_SELECT, cheapestListing, fmtGram, goHref, listingVndPerG, per100g, webSearch, type Listing, type PriceStat } from '@/lib/suppliers'
@@ -191,7 +192,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
                         {x.have && <button type="button" className="ico-tool" data-kit-open data-kit-pick={x.ingredient.id} aria-haspopup="dialog" aria-label={`Mua thêm ${x.ingredient.name_vi}`}><IconFace icon="add_shopping_cart" text="Mua thêm" /></button>}
                       </div>
                     </td>
-                    <td className="num mono-num">{viNumber(x.grams < 1 ? Math.round(x.grams * 100) / 100 : x.grams < 10 ? Math.round(x.grams * 10) / 10 : Math.round(x.grams))} g</td>
+                    <td className={x.grams > 0 ? 'num mono-num' : 'num small'}>{x.grams > 0 ? `${viNumber(x.grams < 1 ? Math.round(x.grams * 100) / 100 : x.grams < 10 ? Math.round(x.grams * 10) / 10 : Math.round(x.grams))} g` : needText(0)}</td>
                     <td>
                       {x.best ? (
                         <>

@@ -11,7 +11,7 @@ export type CheckInput = {
   equipment: string[]
   contains_water: boolean
 }
-export type ProcessIssue = { level: 'warn' | 'info'; text: string; addEquip?: string; /** lưu ý về nhiệt độ của một pha */ heat?: boolean }
+export type ProcessIssue = { level: 'warn' | 'info'; text: string; addEquip?: string; /** lưu ý về nhiệt độ của một pha */ heat?: boolean; /** lời nhắc người viết sửa lại câu chữ, không giúp gì cho người đang làm */ author?: boolean }
 
 const HEAT_SENSITIVE = (i: CheckIng) =>
   i.phase_hint === 'cool_down' || (i.phase_hint !== 'water' && i.functions.some((f) => f === 'preservative' || f === 'fragrance'))
@@ -63,7 +63,7 @@ export function checkProcess(r: CheckInput): ProcessIssue[] {
   const mentioned = new Set(steps.flatMap((s) => analyzeStep(s, codes).phases))
   const missing = codes.filter((c) => !mentioned.has(c))
   if (codes.length > 1 && missing.length)
-    out.push({ level: 'info', text: `Các bước chưa nhắc tới pha ${missing.join(', ')}: ghi rõ “pha ${missing[0]}” để người làm biết lúc nào cho vào.` })
+    out.push({ level: 'info', text: `Các bước chưa nhắc tới pha ${missing.join(', ')}: ghi rõ “pha ${missing[0]}” để người làm biết lúc nào cho vào.`, author: true })
 
   // 5. Dụng cụ nhắc trong bước nhưng chưa khai báo
   const used = new Set(steps.flatMap((s) => analyzeStep(s, codes).equipment))

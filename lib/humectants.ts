@@ -238,9 +238,9 @@ const vn = (n: number) => number.format(n)
 
 export type Issue = { id: string; title: string; why: string; fix: string }
 
-/** Tổng phần trăm chất giữ ẩm trong công thức */
+/** Tổng phần trăm chất giữ ẩm trong công thức. Nước ép nha đam gần như toàn nước, đứng thay nước chứ không gây bết, nên không tính. */
 export function totalHumectant(rows: { id: string; pct: number }[]): number {
-  return rows.reduce((s, r) => s + (HUM_BY_ID[r.id] ? r.pct : 0), 0)
+  return rows.reduce((s, r) => s + (HUM_BY_ID[r.id] && r.id !== 'ing_aloe' ? r.pct : 0), 0)
 }
 
 /**

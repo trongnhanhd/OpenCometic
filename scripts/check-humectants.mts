@@ -57,6 +57,7 @@ eq(HUM_BY_ID['ing_urea'].phMax, 5.5, 'urê phải giữ pH dưới 5,5')
 eq(HUM_BY_ID['ing_glycerin'].tack, 2, 'glycerin là chất dính rõ')
 eq(HUM_BY_ID['ing_sodium_lactate'].max, 2.5, 'natri lactat giữ dưới 2,5% trong sản phẩm bôi lưu')
 eq(totalHumectant([{ id: 'ing_glycerin', pct: 5 }, { id: 'ing_betaine', pct: 3 }, { id: 'ing_aqua', pct: 80 }]), 8, 'cộng tổng chất giữ ẩm sai')
+eq(totalHumectant([{ id: 'ing_glycerin', pct: 5 }, { id: 'ing_aloe', pct: 50 }]), 5, 'nước ép nha đam đứng thay nước, không tính là chất gây bết')
 
 // --- 3. Cảnh báo ---
 const many = humectantIssues([{ id: 'ing_glycerin', pct: 12 }, { id: 'ing_sorbitol', pct: 10 }])
@@ -139,6 +140,13 @@ const fine = run([
   { pct: 10, id: 'ing_squalane', name: 'Squalane', fn: ['emollient'], phase: 'oil' },
 ], 5.5)
 ok(!fine.some((x) => /giữ ẩm|dính tay|kéo sợi/.test(x.title)), `công thức cân đối thì không báo gì về giữ ẩm: ${fine.map((x) => x.title).join(' | ')}`)
+
+const calm = (pct: number) => buildWarnings({
+  items: [{ pct: 80, ing: ing('ing_aqua', 'Nước cất', ['solvent']) }, { pct, ing: { ...ing('ing_centella', 'Chiết xuất rau má', ['botanical_extract', 'active']), typical_min: 0.5, typical_max: 5 } }] as never,
+  data: { limits: [], ingredients: [] } as never, pt: 'leave_on' as never, ph: 5.5, profile: { concerns: [], allergies: null } as never, fit: null, scores: [],
+}).some((x) => /vượt khoảng khuyến nghị/.test(x.title))
+ok(!calm(2), 'rau má 2% nằm trong mức dùng thường 0,5–5% thì không báo vượt')
+ok(calm(6), 'rau má 6% cao hơn mức dùng thường thì phải báo vượt')
 
 if (fail) { console.error(`\n${fail} lỗi`); process.exit(1) }
 console.log(`OK giữ ẩm: ${HUMECTANTS.length} chất giữ ẩm, cảnh báo bết, kết tinh, mùi khai và thiếu khoá ẩm chạy đúng`)

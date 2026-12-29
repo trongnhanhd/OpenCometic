@@ -5,7 +5,7 @@ import GroupNote from '@/components/made/GroupNote'
 import MadeFormula from '@/components/made/MadeFormula'
 import TrackingFields from '@/components/orders/TrackingFields'
 import ShopKitItems from '@/components/ShopKitItems'
-import { PAY_LABEL, holdExpired, orderSize, orderStatus, type KitOrder } from '@/lib/kit-orders'
+import { PAY_LABEL, holdExpired, orderSize, orderStatus, orderTitle, type KitOrder } from '@/lib/kit-orders'
 import { formatVnd } from '@/lib/labels'
 import type { MadeLine, MadePayout } from '@/lib/made'
 import { showCode } from '@/lib/payment'
@@ -77,7 +77,7 @@ export default function KitOrderCard({ order: o, province, back, open, makers }:
     <li id={`don-${o.id}`} className="card order-card">
       <div className="post-head">
         <div>
-          <strong>{showCode(o.payment_code)}</strong> · {o.recipe ? <Link href={`/recipes/${o.recipe.slug}`}>{o.recipe_title}</Link> : o.recipe_title}, {orderSize(o).toLowerCase()}
+          <strong>{showCode(o.payment_code)}</strong> · {o.recipe ? <Link href={`/recipes/${o.recipe.slug}`}>{o.recipe_title}</Link> : orderTitle(o)}, {orderSize(o).toLowerCase()}
           <div className="small muted">{new Date(o.created_at).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })} · {PAY_LABEL[o.payment_method]}</div>
         </div>
         <span className={`chip${o.status === 'COMPLETED' ? ' mint' : o.status === 'CANCELLED' || holdExpired(o) ? ' danger' : ''}`}>{holdExpired(o) ? (o.kind === 'made' ? 'Quá hạn trả tiền' : 'Quá hạn giữ hàng') : orderStatus(o)}</span>
