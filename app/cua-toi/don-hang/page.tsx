@@ -6,6 +6,7 @@ import Icon from '@/components/Icon'
 import KitOrderCard, { type OrderKit } from '@/components/KitOrderCard'
 import GroupCard from '@/components/made/GroupCard'
 import ShopOrderCard from '@/components/orders/ShopOrderCard'
+import TabStrip from '@/components/TabStrip'
 import { KIT_ORDER_SELECT, type KitOrder } from '@/lib/kit-orders'
 import { KIT_REQUEST_SELECT, KIT_STATUS, fmtBatch, type KitRequest } from '@/lib/kits'
 import { formatVnd } from '@/lib/labels'
@@ -103,10 +104,10 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
               <div className="group-list">{gathering.map((g) => <GroupCard key={g.id} group={g} />)}</div>
             </section>
           )}
-          <nav className="chips order-filter" aria-label="Lọc theo trạng thái">
+          <TabStrip className="chips order-filter" label="Lọc theo trạng thái" current={picked ?? ''}>
             <Link className={`chip big${picked ? '' : ' active'}`} aria-current={picked ? undefined : 'page'} href={href()}>Tất cả</Link>
             {groups.map((g) => <Link key={g} className={`chip big${picked === g ? ' active' : ''}`} aria-current={picked === g ? 'page' : undefined} href={href(g)}>{selling ? sellerLabel(g) : ORDER_GROUP[g]}{count(g) > 0 && ` (${count(g)})`}</Link>)}
-          </nav>
+          </TabStrip>
           {failed ? <p className="error" role="alert">Chưa đọc được đơn. Tải lại trang để thử lại.</p>
             : shown.length > 0 ? (
               <ul className="forum-list">

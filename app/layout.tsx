@@ -11,6 +11,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '@/lib/seo'
 import { SITE_URL, SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
 import ErrorReporter from '@/components/ErrorReporter'
 import ServiceWorker from '@/components/ServiceWorker'
+import ScrollCalm from '@/components/ScrollCalm'
 import UxRecorder from '@/components/UxRecorder'
 import ThemeToggle from '@/components/ThemeToggle'
 import MotionToggle from '@/components/MotionToggle'
@@ -147,6 +148,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <ErrorReporter />
         <ServiceWorker />
         {/* Đo hành vi để tìm chỗ khó dùng; ban quản trị xem trang thì không tính */}
+        <ScrollCalm />
         <UxRecorder off={!ready || !!viewer?.isStaff} fresh={!!viewer?.user && isNewAccount(viewer.user.created_at, 30 * 60_000)} />
         <header className="site">
           <div className="container">

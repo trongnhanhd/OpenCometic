@@ -153,7 +153,7 @@ header.site .brand { text-decoration: none; color: var(--ink); white-space: nowr
    Phân khu bằng khoảng trắng và vạch mảnh; chỉ đóng khung thứ có thể bấm hoặc đứng riêng.
    =========================================================================== */
 .bleed { margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%); }
-html { overflow-x: clip; }
+html, body { overflow-x: clip; } /* body cắt hình trang trí rộng hơn màn hình; chỉ đặt ở html thì điện thoại vẫn nới khung nhìn và trang trôi ngang */
 
 /* Danh sách liên kết dài: chia cột, không gạch đầu dòng */
 .link-cols { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0 2rem; }
@@ -4671,10 +4671,10 @@ p.plan-note { margin-top: 0; } #goi ~ p.plan-note { margin-top: 1.5rem; }
 /* Trang Dạng nền (/nen): một ô chọn, một khối kết quả, một danh sách 14 nền */
 .base-pick { display: grid; gap: 0.75rem; }
 .base-form { display: grid; gap: 0.75rem; }
-.base-form fieldset, .base-act { border: 0; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+.base-form fieldset, .base-act { min-width: 0; border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
 .base-form legend, .base-act legend { font-weight: 600; font-size: var(--t-sm); padding: 0; }
 .base-form select { max-width: min(24rem, 100%); }
-.base-form-two { display: grid; gap: 0.75rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); align-items: start; }
+.base-form-two { display: grid; gap: 0.75rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); align-items: start; }
 .base-act { padding-top: 0.6rem; border-top: 1px solid var(--line); }
 
 /* Ô tìm hoạt chất */
@@ -4890,3 +4890,18 @@ html:has(.lesson-bar) { scroll-padding-bottom: 6rem; }
 /* iPhone tự phóng to trang khi chạm vào ô có chữ nhỏ hơn 16px, làm trang lệch và cắt hai mép */
 @media (pointer: coarse) { :is(input:not([type=checkbox], [type=radio], [type=file], [type=range]), select, textarea) { font-size: max(16px, 1rem) !important; } }
 #ed-ten { border-radius: var(--radius-sm); }
+
+/* ===========================================================================
+   Vuốt chạm trên điện thoại
+   =========================================================================== */
+/* Chạm hai lần liền không phóng to trang nữa; chụm hai ngón để phóng to vẫn được */
+html, body, :is(a, button, summary, label, input, select, textarea) { touch-action: manipulation; }
+/* Dải và bảng cuộn ngang: kéo tới mép thì dừng, không kéo theo cả trang hay lùi về trang trước */
+:is(.section-tabs, .hub-tabs, .group-tabs, .order-tabs, .lib-tabs, .lib-fns, .topic-row, .order-filter, .table-wrap, .cmp-table, .sheet-scroll, .routine-grid, .imx), .filter-panel .chips, .pro-strip ul, .viz-table > :is(table, div), pre.code { overscroll-behavior-x: contain; }
+/* Bảng mở đè lên trang: cuộn hết bảng thì dừng, trang phía sau đứng yên */
+:is(.lib-drawer-body, .tray-body, .share-dialog, .skin-pick, .login-dialog, .price-pop > .pop-form), .nav-main .nav-panel.group-panel { overscroll-behavior: contain; }
+@media (pointer: coarse) {
+  html:has(dialog:modal) { overflow: hidden; }
+  /* Đang vuốt thì hình động đứng lại, để máy dồn sức cho việc cuộn (components/ScrollCalm.tsx) */
+  [data-vuot] .vial * { animation-play-state: paused !important; }
+}
