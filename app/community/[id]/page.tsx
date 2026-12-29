@@ -120,7 +120,7 @@ export default async function PostPage({ params, searchParams }: { params: Promi
           <Link href={`/community?c=${p.category}`}>{forumLabel(p.category)}</Link>
         </nav>
         <Flash />
-        {rules && !agreed && <p className="notice">Đọc hết quy tắc rồi bình luận “Đồng ý” ở cuối bài để đăng bài, bình luận, đánh giá và xem đủ công thức mở.</p>}
+        {rules && !agreed && <p className="notice">Đọc hết quy tắc rồi bình luận “Đồng ý” ở cuối bài để đăng bài, bình luận và đánh giá.</p>}
         {p.status !== 'visible' && (
           <p className="notice">
             <strong>{FORUM_STATUS[p.status]}.</strong>{' '}

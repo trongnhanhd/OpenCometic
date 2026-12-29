@@ -16,7 +16,7 @@ export default async function RecipeMadePage({ params, searchParams }: { params:
   const { slug } = await params
   const sp = await searchParams
   const g = grams(sp.g, 50)
-  const { user, r } = await loadRecipePage(slug, true, true)
+  const { user, r } = await loadRecipePage(slug, true)
   if (!user) redirect(loginHref(`/recipes/${slug}/dat-lam?g=${g}${sp.chung ? `&chung=${encodeURIComponent(sp.chung)}` : ''}`))
   if (!r) notFound()
   return (

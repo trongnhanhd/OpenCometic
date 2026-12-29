@@ -70,7 +70,6 @@ import IconTool, { IconFace } from '@/components/recipes/IconTool'
 import MoreTools from '@/components/recipes/MoreTools'
 import ProtectedContent from '@/components/ProtectedContent'
 import { viewerMark } from '@/lib/protect'
-import { needsRules } from '@/lib/rules'
 import RulesGate from '@/components/RulesGate'
 import { autoRole } from '@/lib/ingredients'
 import { isOpenQs } from '@/lib/qs'
@@ -114,16 +113,16 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const sp = await searchParams
   const { supabase } = await getAuth()
   const [{ user, profile, isStaff, isAdmin, isPremium, agreed }, market, row] = await Promise.all([getViewer(), loadMarketOpen(), loadRecipeRow(supabase, slug)])
-  // Khách, máy tìm kiếm và thành viên chưa đồng ý quy tắc cộng đồng chỉ thấy phần giới thiệu; bản nháp hay công thức riêng thì mời đăng nhập
-  if (!user || (row && needsRules(row, { user, agreed }))) {
+  // Khách và máy tìm kiếm đọc trọn công thức mở đang đăng, công thức Pro chỉ phần giới thiệu; bản nháp hay công thức riêng thì mời đăng nhập
+  if (!user) {
     const preview = await loadRecipe(supabase, slug)
-    if (!preview || (!user && preview.status !== 'published')) redirect(`/login?next=${encodeURIComponent(`/recipes/${slug}`)}`)
+    if (!preview || preview.status !== 'published') redirect(`/login?next=${encodeURIComponent(`/recipes/${slug}`)}`)
     const [buyKit, match, made] = await Promise.all([
       preview.visibility === 'public' && market.kit_shop && supabase.rpc('kit_sellable', { p_recipe_id: preview.id }).then((x) => x.data === true),
       loadMySkin().then((skin) => skinMatches(supabase, [preview.id], skin)).then((x) => x.get(preview.id)),
       market.made ? loadMadeQuote(supabase, { recipeId: preview.id }).then((x) => x.quote) : null,
     ])
-    return <RecipePreview r={preview} buyKit={buyKit} made={made} match={match} signedIn={!!user} />
+    return <RecipePreview r={preview} buyKit={buyKit} made={made} match={match} />
   }
   if (!row) notFound()
   preloadJourney(slug)

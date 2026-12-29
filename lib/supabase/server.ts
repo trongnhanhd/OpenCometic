@@ -69,7 +69,7 @@ export const getViewer = cache(async () => {
     premiumUntil: (until as string | null) ?? null,
     /** Ban quản trị hoặc gói Pro còn hạn: xem đủ nội dung công thức Pro */
     isPremium: isStaff || isFuture(until as string | null),
-    /** Đã đồng ý Quy tắc cộng đồng (lib/rules.ts): được đăng bài, bình luận, đánh giá, xem công thức mở */
+    /** Đã đồng ý Quy tắc cộng đồng (lib/rules.ts): được đăng bài, bình luận, đánh giá */
     agreed: isStaff || !!(profile as Profile | null)?.rules_agreed_at,
   }
 })

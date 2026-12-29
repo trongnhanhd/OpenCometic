@@ -33,7 +33,7 @@ assert.match(gateMessage('/lab/phieu?f=aqua:70')!, /tính năng này/)
 assert.equal(gateMessage('/recipes/x'), null)
 // Địa chỉ quay lại giữ trọn công thức đang nhập và #neo
 assert.equal(new URLSearchParams(loginHref('/lab?f=aqua:70,glycerin:5&g=200#can-me').split('?')[1]).get('next'), '/lab?f=aqua:70,glycerin:5&g=200#can-me')
-assert.equal(loginWhy('rules'), LOGIN_WHY.rules)
+assert.equal(loginWhy('batch'), LOGIN_WHY.batch)
 for (const x of [undefined, 'toString', 'la']) assert.equal(loginWhy(x), LOGIN_WHY.hello)
 // Khách bấm Phân tích: đăng nhập xong phải về đúng nhãn, loại sản phẩm và lời quảng cáo đã nhập
 {

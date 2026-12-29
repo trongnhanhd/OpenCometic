@@ -7,7 +7,6 @@ import { redirect } from 'next/navigation'
 import Icon from '@/components/Icon'
 import { IconFace } from '@/components/recipes/IconTool'
 import { loadMarketOpen } from '@/lib/market-open'
-import { needsRules } from '@/lib/rules'
 import { getViewer } from '@/lib/supabase/server'
 import { loadRecipe, type FullRecipe } from '@/lib/recipes'
 import { formatVnd } from '@/lib/labels'
@@ -57,7 +56,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
     redirect(basketHref(mergeBasket(basket, extra)))
   }
 
-  const [{ supabase, user, isPremium, isStaff, isAdmin, agreed }, market] = await Promise.all([getViewer(), loadMarketOpen()])
+  const [{ supabase, user, isPremium, isStaff, isAdmin }, market] = await Promise.all([getViewer(), loadMarketOpen()])
   const draftRows = basket.draft ? decodeRows(basket.draft.f) : []
   const [{ data: recipeOpts }, { data: favData }, { data: usageRows }, { data: kitRows }, { data: itemRows }, { data: pantryAll }, { data: draftIngData }, loaded] = await Promise.all([
     supabase.from('recipes').select('slug, title_vi').eq('status', 'published').eq('visibility', 'public').order('title_vi').limit(400),
@@ -84,7 +83,6 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
     if (!recipe) skipped.push({ slug: pick.key, title: pick.key, why: 'không tìm thấy' })
     else if (recipe.visibility === 'premium' && !isPremium && !isStaff && recipe.author_id !== user?.id)
       skipped.push({ slug: pick.key, title: recipe.title_vi, why: 'công thức Pro' })
-    else if (needsRules(recipe, { user, agreed })) skipped.push({ slug: pick.key, title: recipe.title_vi, why: 'cần đồng ý quy tắc cộng đồng' })
     else usable.push({ pick, recipe })
   }
 

@@ -1,5 +1,5 @@
 /**
- * Quy tắc cộng đồng: thành viên đọc bài quy tắc và bình luận "Đồng ý" một lần, rồi mới đăng bài, bình luận, đánh giá và xem công thức mở.
+ * Quy tắc cộng đồng: thành viên đọc bài quy tắc và bình luận "Đồng ý" một lần, rồi mới đăng bài, bình luận, đánh giá.
  * Cờ đồng ý đi cùng hồ sơ người xem (getViewer().agreed). CSDL chặn việc ghi: supabase/migrations/20270218000000_community_rules.sql.
  */
 
@@ -15,9 +15,3 @@ export function saysAgree(body: string): boolean {
   const s = body.normalize('NFC').toLowerCase()
   return /đồng ý|dong y($|[^a-z])|(^|[^a-z])i agree/.test(s) && !/(không|khong|ko|chưa|chua|chẳng|chang)\s+(đồng ý|dong y)/.test(s)
 }
-
-type Viewer = { user: { id: string } | null; agreed: boolean }
-
-/** Công thức mở mà người xem chưa được đọc tỷ lệ và cách làm. Công thức Pro, công thức riêng có luật khác; tác giả luôn xem được bài của mình. */
-export const needsRules = (r: { visibility: string; author_id: string | null }, v: Viewer) =>
-  r.visibility === 'public' && !v.agreed && (!v.user || r.author_id !== v.user.id)

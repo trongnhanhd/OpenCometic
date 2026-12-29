@@ -1,6 +1,5 @@
 -- Thành viên đọc bài Quy tắc cộng đồng rồi bình luận "Đồng ý" một lần, sau đó mới đăng bài, bình luận, đánh giá.
---   * profiles.rules_agreed_at: thời điểm đồng ý, trống là chưa. Trang đọc cột này cùng lúc với hồ sơ người xem nên không tốn thêm truy vấn;
---     phần chặn xem công thức mở nằm ở trang web (lib/rules.ts), CSDL chỉ chặn việc ghi.
+--   * profiles.rules_agreed_at: thời điểm đồng ý, trống là chưa. Trang đọc cột này cùng lúc với hồ sơ người xem nên không tốn thêm truy vấn.
 --   * Cột chỉ đổi qua trả lời ở bài quy tắc: thêm trả lời "Đồng ý" thì ghi, tự xoá hay tự sửa hết các trả lời đó thì rút lại.
 --     Điều hành viên dọn bớt trả lời không làm thành viên mất quyền.
 -- Điều hành viên và quản trị viên không phải đồng ý.

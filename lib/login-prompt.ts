@@ -4,11 +4,12 @@
  */
 export const LOGIN_WHY = {
   hello: { title: 'Đăng nhập vào OpenCosmetic', then: 'Xong là bạn ở lại đúng trang này.' },
-  rules: { title: 'Đăng nhập miễn phí để xem tỷ lệ và cách làm', then: 'Xong là Quy tắc cộng đồng mở ra, bạn đọc rồi bình luận “Đồng ý” là xem được công thức.' },
+  batch: { title: 'Đăng nhập miễn phí trong 5 giây để quy đổi khối lượng cân mẻ và lưu công thức', then: 'Xong là bảng thành phần hiện sẵn số gam theo cỡ mẻ bạn vừa chọn.' },
   grams: { title: 'Đăng nhập miễn phí để xem số gam cần cân', then: 'Xong là bạn ở lại đúng trang này.' },
   skin: { title: 'Đăng nhập miễn phí để xem công thức hợp với làn da của bạn tới đâu', then: 'Xong là mở phần chấm điểm theo hồ sơ da.' },
   lab: { title: 'Đăng nhập miễn phí để chỉnh công thức này trong Phòng pha chế', then: 'Xong là công thức mở sẵn trong Phòng pha chế, bản gốc giữ nguyên.' },
   save: { title: 'Đăng nhập miễn phí để lưu công thức', then: 'Xong là công thức được lưu luôn, không phải bấm lại.' },
+  cost: { title: 'Đăng nhập miễn phí để tính giá vốn và mua bộ kit', then: 'Xong là mở phần giá và nơi mua của công thức này.' },
   kit: { title: 'Đăng nhập miễn phí để đặt mua bộ kit', then: 'Xong là bạn quay lại đúng bộ kit đang chọn.' },
   made: { title: 'Đăng nhập miễn phí để đặt làm', then: 'Xong là trang đặt làm mở ra với đúng công thức này.' },
   shop: { title: 'Đăng nhập miễn phí để đi chợ cho mẻ này', then: 'Xong là danh sách mua được điền sẵn.' },

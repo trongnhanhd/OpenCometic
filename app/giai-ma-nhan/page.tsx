@@ -5,7 +5,6 @@ import type { Metadata } from 'next'
 import Icon from '@/components/Icon'
 import AnalysisView from '@/components/legal/AnalysisView'
 import { PLAN_CAPS, type LabelQuota } from '@/lib/plans'
-import { needsRules } from '@/lib/rules'
 import { getViewer } from '@/lib/supabase/server'
 import { LEGAL_DISCLAIMER, REGION_CODES, regionName } from '@/lib/legal'
 import { MAX_CLAIM, type ClaimHit } from '@/lib/claims'
@@ -48,7 +47,7 @@ const PER_PAGE = 50
 
 export default async function DecodePage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
-  const { supabase, user, isPremium, agreed } = await getViewer()
+  const { supabase, user, isPremium } = await getViewer()
 
   // Nhãn mẫu: ai cũng xem được báo cáo, không tính lượt
   const linked = SAMPLES.find((s) => s.key === sp.mau) ?? null
@@ -69,10 +68,9 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
     if (!user) redirect(`/login?next=${encodeURIComponent(`/giai-ma-nhan?recipe=${encodeURIComponent(sp.recipe)}`)}`)
     const { data: r } = await supabase
       .from('recipes')
-      .select('slug, title_vi, visibility, author_id, product_type, label_claim_vi, target_regions, recipe_items(percentage, ingredients(inci_name))')
+      .select('slug, title_vi, product_type, label_claim_vi, target_regions, recipe_items(percentage, ingredients(inci_name))')
       .eq('slug', sp.recipe)
       .maybeSingle()
-    if (r && needsRules(r, { user, agreed })) redirect(`/recipes/${r.slug}#bang-thanh-phan`)
     if (r) {
       fromRecipe = { slug: r.slug, title_vi: r.title_vi }
       if (r.product_type === 'rinse_off') productType = 'rinse_off'

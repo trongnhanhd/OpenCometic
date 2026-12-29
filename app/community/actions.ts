@@ -114,7 +114,7 @@ export async function addReply(form: FormData) {
     const { error } = await supabase.from('forum_replies').insert({ post_id: id, body })
     if (error) await done(rulesHref(next), { err: `Không gửi được: ${error.message}` })
     revalidatePath(RULES_PATH)
-    await done(next, { ok: 'Cảm ơn bạn đã đồng ý. Giờ bạn đăng bài, bình luận, đánh giá và xem đủ công thức mở.' })
+    await done(next, { ok: 'Cảm ơn bạn đã đồng ý. Giờ bạn đăng bài, bình luận và đánh giá được rồi.' })
   }
   const { error } = await supabase.from('forum_replies').insert({ post_id: id, body })
   await done(`/community/${id}`, error ? { err: `Không gửi được: ${error.message}` } : { ok: 'Đã gửi trả lời.' }, '#tra-loi')

@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import Link from '@/components/Link'
 import LoginLink from '@/components/auth/LoginLink'
 import Icon from '@/components/Icon'
@@ -19,20 +20,27 @@ import { CATEGORY, DIFFICULTY, LICENSE_NAME, LICENSE_URL, PRODUCT_TYPE, SKIN, la
 import { regionName } from '@/lib/legal'
 import type { MadeQuote } from '@/lib/made'
 import type { FullRecipe } from '@/lib/recipes'
-import { rulesHref } from '@/lib/rules'
-import { breadcrumbLd } from '@/lib/seo'
+import { breadcrumbLd, howToLd } from '@/lib/seo'
 import type { SkinMatch } from '@/lib/skin'
 import { SITE_URL } from '@/lib/supabase/env'
 
+/** Cỡ mẻ mời khách chọn; sau khi đăng nhập trang mở sẵn đúng cỡ đó (?me=) */
+const SIZES = [50, 100, 200, 500]
+/** Cỡ mẻ của cột gam bị làm mờ */
+const GATE_SIZE = 100
 const vn = (x: number) => x.toLocaleString('vi-VN', { maximumFractionDigits: 3 })
+const role = (i: FullRecipe['phases'][number]['items'][number]) => i.note || autoRole(i.ingredient.functions ?? [])
+const temp = (p: { temp_min: number | null; temp_max: number | null }) =>
+  p.temp_min != null && p.temp_max != null ? `${p.temp_min}–${p.temp_max} °C` : p.temp_max != null ? `≤ ${p.temp_max} °C` : p.temp_min != null ? `≥ ${p.temp_min} °C` : ''
 
 /**
- * Phần giới thiệu của một công thức, cho khách, máy tìm kiếm và thành viên chưa đồng ý quy tắc cộng đồng.
- * Thứ tự: tổng quan, nguyên liệu, lời mời mở khoá tỷ lệ và cách làm, dụng cụ, công dụng và bảo quản, cảnh báo.
- * Không đưa tỷ lệ, ghi chú từng dòng, nhiệt độ hay lời các bước vào mã trang; các dòng mờ chỉ là hình trang trí, không có số thật.
+ * Trang công thức cho khách và máy tìm kiếm: đọc trọn thành phần, tỷ lệ, các bước và cảnh báo.
+ * Thứ tự: tổng quan, nguyên liệu, tỷ lệ kèm lời mời đăng nhập, quy trình và dụng cụ, công dụng và bảo quản, cảnh báo.
+ * Cột gam bị làm mờ chỉ là hình trang trí, không có số thật trong mã trang.
+ * Quy đổi gam, chấm da, lưu, chỉnh và mua thì mở hộp đăng nhập ngay tại chỗ.
+ * Công thức Pro chỉ có phần giới thiệu: CSDL không gửi tỷ lệ và các bước cho khách, chỗ làm mờ không chứa số thật.
  */
-export default function RecipePreview({ r, buyKit, made, match, signedIn }: {
-  /** Thành viên chưa đồng ý quy tắc cộng đồng; false là khách */ signedIn: boolean
+export default function RecipePreview({ r, buyKit, made, match }: {
   r: FullRecipe; /** OpenCosmetic đóng được bộ kit cho công thức này */ buyKit: boolean; /** Giá đặt làm sẵn; trống khi chưa nhận đơn */ made: MadeQuote | null; /** Độ hợp với làn da khách đã chọn */ match?: SkinMatch
 }) {
   const path = `/recipes/${r.slug}`
@@ -41,14 +49,27 @@ export default function RecipePreview({ r, buyKit, made, match, signedIn }: {
   const count = new Set(items.map((i) => i.ingredient.id)).size
   const layers = vialLayers(items.map((i) => ({ id: i.ingredient.id, pct: Number(i.percentage), functions: i.ingredient.functions ?? [] })))
   const plants = recipePlants(items.map((i) => i.ingredient.inci_name))
+  const total = items.reduce((n, i) => n + i.percentage, 0)
+  // Lời mời đăng nhập chen giữa bảng tỷ lệ, sau nửa số nguyên liệu
+  const middle = items[Math.ceil(items.length / 2) - 1]?.id
   const extra = [
     r.contraindications_vi && { title: 'Không dùng cho, thận trọng', body: r.contraindications_vi },
     r.allergen_flags.length > 0 && { title: 'Chất gây dị ứng cần ghi nhãn', body: r.allergen_flags.join(', ') },
   ].filter((x) => !!x)
-  const kitHref = `${path}/bo-kit`
+  const kitButton = buyKit
+    ? <LoginLink className="btn secondary pill" why="kit" next={`${path}?kit=1`}><Icon name="inventory_2" /> Mua bộ kit nguyên liệu</LoginLink>
+    : <LoginLink className="btn secondary pill" why="cost" next={`${path}?kit=1`}><Icon name="payments" /> Tính giá vốn &amp; Mua bộ kit</LoginLink>
   return (
     <article className="recipe-preview">
       <JsonLd data={breadcrumbLd([['Công thức', '/'], [r.title_vi, path]])} />
+      {r.steps.length > 0 && (
+        <JsonLd data={howToLd({
+          name: `Cách làm ${r.title_vi}`, description: r.description_vi, path, minutes: r.active_time_min,
+          steps: r.steps.map((s) => ({ name: `Bước ${s.step_no}`, text: s.text_vi })),
+          supplies: items.map((i) => ({ name: i.ingredient.name_vi, amount: i.is_qs && !i.percentage ? 'vừa đủ 100%' : `${vn(i.percentage)}%` })),
+          tools: r.equipment.map((e) => e.name_vi),
+        })} />
+      )}
       <nav className="crumbs small" aria-label="Đường dẫn"><Link href="/">Công thức mở</Link><span aria-hidden="true">/</span><span>{r.title_vi}</span></nav>
       <PartMark />
       {/* Các id loai-da, muc-thanh-phan, muc-cach-lam, gui-duyet, an-toan là nơi các bước trên bản đồ dẫn tới, như ở trang của thành viên */}
@@ -89,7 +110,7 @@ export default function RecipePreview({ r, buyKit, made, match, signedIn }: {
                   {[...new Map(items.map((i) => [i.ingredient.id, i])).values()].map((i) => (
                     <li key={i.id}>
                       <Link className="row-title" href={`/ingredients/${i.ingredient.id}`} prefetch={false}>{i.ingredient.name_vi}</Link>
-                      <span className="small"><span className="muted">{i.ingredient.inci_name}</span>{autoRole(i.ingredient.functions ?? []) && ` · ${autoRole(i.ingredient.functions ?? [])}`}</span>
+                      <span className="small"><span className="muted">{i.ingredient.inci_name}</span>{role(i) && ` · ${role(i)}`}</span>
                     </li>
                   ))}
                 </ul>
@@ -97,42 +118,81 @@ export default function RecipePreview({ r, buyKit, made, match, signedIn }: {
             </section>
           )}
 
-          {(premium || items.length > 0) && (
+          {items.length > 0 ? (
+            <section id="bang-thanh-phan" className="formula-card">
+              <div className="formula-head">
+                <h2>Tỷ lệ (%) &amp; Cách làm chi tiết</h2>
+                <span className={`total-pill${Math.abs(total - 100) < 0.05 ? '' : ' off'}`}>Tổng tỷ lệ: <span className="mono">{vn(total)}%</span></span>
+              </div>
+              <div className="table-wrap formula-table gate-table">
+                <table>
+                  <thead><tr><th>Nguyên liệu</th><th className="num">Tỷ lệ (%)</th><th className="num">Mẻ {GATE_SIZE} g</th></tr></thead>
+                  <tbody>
+                    {r.phases.filter((p) => p.items.length).map((p) => (
+                      <Fragment key={p.code}>
+                        <tr className="phase-title"><td colSpan={3}>Pha {p.code} · {p.name_vi} {temp(p) && <span className="mono small muted">{temp(p)}</span>}</td></tr>
+                        {p.items.map((i) => (
+                          <Fragment key={i.id}>
+                            <tr>
+                              <td>
+                                {i.ingredient.name_vi}
+                                {i.is_qs && <span className="muted small"> (vừa đủ)</span>}
+                                {i.is_optional && <span className="muted small"> (tuỳ chọn)</span>}
+                              </td>
+                              <td className="num"><span className="pct-box">{i.is_qs && !i.percentage ? 'vừa đủ' : vn(i.percentage)}</span></td>
+                              <td className="num"><span className="pct-box blurred" role="img" aria-label="Đăng nhập để xem số gam">00,0</span></td>
+                            </tr>
+                            {i.id === middle && (
+                              <tr className="gate-row no-print"><td colSpan={3}>
+                                <div className="gate-cta">
+                                  <p className="m-0"><Icon name="lock" /> <strong>Đăng nhập miễn phí (5 giây, không cần mật khẩu) để mở khóa công cụ cân mẻ (g){r.steps.length > 0 && ` và chế độ làm theo từng bước cho ${r.steps.length} bước pha chế`}</strong></p>
+                                  <LoginLink className="btn pill" why="batch" next={`${path}?me=${GATE_SIZE}#bang-thanh-phan`}>Đăng nhập miễn phí</LoginLink>
+                                  <div className="gate-sizes small">
+                                    <span className="muted">Hoặc chọn cỡ mẻ:</span>
+                                    <div className="segmented" role="group" aria-label="Quy đổi tỷ lệ ra gam theo khối lượng mẻ">
+                                      {SIZES.map((g) => <LoginLink key={g} why="batch" next={`${path}?me=${g}#bang-thanh-phan`}>{g}g</LoginLink>)}
+                                    </div>
+                                  </div>
+                                </div>
+                              </td></tr>
+                            )}
+                          </Fragment>
+                        ))}
+                      </Fragment>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="muted small">Luôn cân theo khối lượng (gam), không đong theo thể tích.</p>
+              <div className="row no-print formula-actions guest-actions">
+                <LoginLink className="btn secondary pill" why="lab" next={`/lab?recipe=${r.slug}`}><Icon name="science" /> Mở trong Phòng pha chế</LoginLink>
+                {kitButton}
+                <LoginLink className="btn secondary pill" why="save" next={path} save={r.id}><Icon name="favorite" /> Lưu công thức</LoginLink>
+                <LoginLink className="btn secondary pill" why="skin" next={`${path}#hop-da`}><Icon name="face" /> Kiểm tra độ hợp với làn da của bạn</LoginLink>
+              </div>
+            </section>
+          ) : premium && (
             <section id="bang-thanh-phan" className="formula-card">
               <div className="formula-head"><h2>Tỷ lệ (%) &amp; Cách làm chi tiết</h2></div>
+              {/* Các dòng mờ là hình trang trí, không có số thật để dò */}
               <div className="gate-locked" id="muc-cach-lam">
                 <div className="gate-fake" aria-hidden="true">{Array.from({ length: 7 }, (_, i) => <div key={i}><i /><span className="pct-box blurred">00,0</span><span className="pct-box blurred">00,0</span></div>)}</div>
-                {premium ? (
-                  <div className="gate-cta">
-                    <p className="m-0"><Icon name="lock" /> <strong>Tỷ lệ, nhiệt độ từng pha và cách làm dành cho thành viên Pro.</strong></p>
-                    <div className="row">
-                      <Link className="btn pill" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Mở khóa Công thức Pro ✦</Link>
-                      <LoginLink className="btn secondary pill" why="pro" next={path}>Đã có gói Pro? Đăng nhập</LoginLink>
-                    </div>
+                <div className="gate-cta">
+                  <p className="m-0"><Icon name="lock" /> <strong>Tỷ lệ, nhiệt độ từng pha và cách làm dành cho thành viên Pro.</strong></p>
+                  <div className="row">
+                    <Link className="btn pill" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Mở khóa Công thức Pro ✦</Link>
+                    <LoginLink className="btn secondary pill" why="pro" next={path}>Đã có gói Pro? Đăng nhập</LoginLink>
                   </div>
-                ) : (
-                  <div className="gate-cta">
-                    <p className="m-0"><Icon name="lock" /> <strong>{signedIn ? 'Đọc Quy tắc cộng đồng và bình luận “Đồng ý” một lần để xem tỷ lệ và cách làm của mọi công thức mở.' : 'Đăng nhập miễn phí và đồng ý Quy tắc cộng đồng để xem tỷ lệ, số gam và cách làm.'}</strong></p>
-                    {signedIn
-                      ? <Link className="btn pill" href={rulesHref(path)}>Đọc quy tắc</Link>
-                      : <LoginLink className="btn pill" why="rules" next={rulesHref(path)}>Đăng nhập miễn phí</LoginLink>}
-                  </div>
-                )}
-              </div>
-              {!premium && !signedIn && (
-                <div className="row no-print formula-actions guest-actions">
-                  <LoginLink className="btn secondary pill" why="lab" next={rulesHref(`/lab?recipe=${r.slug}`)}><Icon name="science" /> Mở trong Phòng pha chế</LoginLink>
-                  <LoginLink className="btn secondary pill" why="save" next={rulesHref(path)} save={r.id}><Icon name="favorite" /> Lưu công thức</LoginLink>
-                  <LoginLink className="btn secondary pill" why="skin" next={rulesHref(`${path}#hop-da`)}><Icon name="face" /> Kiểm tra độ hợp với làn da của bạn</LoginLink>
                 </div>
-              )}
+              </div>
             </section>
           )}
 
-          {r.equipment.length > 0 && (
-            <section id="cach-lam">
-              <h2>Dụng cụ cần chuẩn bị</h2>
-              <p className="small">{r.equipment.map((e) => e.name_vi).join(', ')}. <Link href="/equipment">Cách dùng dụng cụ</Link></p>
+          {(r.steps.length > 0 || r.equipment.length > 0) && (
+            <section id={items.length > 0 || !premium ? 'muc-cach-lam' : 'cach-lam'}>
+              <h2>{[r.steps.length > 0 && 'Quy trình tóm tắt', r.equipment.length > 0 && 'Dụng cụ cần chuẩn bị'].filter(Boolean).join(' & ')}</h2>
+              {r.steps.length > 0 && <ol className="recipe-steps">{r.steps.map((s, i) => <li key={s.step_no} id={`buoc-${i + 1}`}>{s.text_vi}</li>)}</ol>}
+              {r.equipment.length > 0 && <p className="small"><strong>Dụng cụ:</strong> {r.equipment.map((e) => e.name_vi).join(', ')}. <Link href="/equipment">Cách dùng dụng cụ</Link></p>}
             </section>
           )}
           <UseNotes benefits={r.benefits_vi} usage={r.usage_vi} storage={r.storage_vi} />
@@ -162,9 +222,7 @@ export default function RecipePreview({ r, buyKit, made, match, signedIn }: {
             <div className="card tonal">
               <strong><Icon name="inventory_2" /> Có bộ kit cho công thức này</strong>
               <p className="small">Chọn cỡ mẻ, bỏ món đã có ở nhà, kèm dụng cụ nếu cần.</p>
-              {signedIn
-                ? <Link className="btn pill block" href={kitHref}>Mua bộ kit</Link>
-                : <LoginLink className="btn pill block" why="kit" next={kitHref}>Mua bộ kit</LoginLink>}
+              <LoginLink className="btn pill block" why="kit" next={`${path}?kit=1`}>Mua bộ kit</LoginLink>
             </div>
           )}
           <ShareButtons url={`${SITE_URL}${path}`} title={r.title_vi} />
