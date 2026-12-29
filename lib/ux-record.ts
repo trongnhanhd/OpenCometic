@@ -224,7 +224,11 @@ function watch(el: HTMLElement, name: string, moved: () => void) {
   const away = el.matches('a[href]') && (el as HTMLAnchorElement).origin === location.origin && (el as HTMLAnchorElement).pathname !== location.pathname
   let changed = false
   const saw = () => { if (!changed) { changed = true; moved() } }
-  const seen = new MutationObserver(saw)
+  // Vạch báo đang tải (components/TapProgress.tsx) chỉ là lời hẹn: trang chưa đổi gì thì vẫn tính là chậm hoặc không phản hồi
+  const bar = (n: Node) => n instanceof Element && n.matches('.tap-progress')
+  const seen = new MutationObserver((list) => {
+    if (list.some((m) => m.type !== 'childList' || [...m.addedNodes, ...m.removedNodes].some((n) => !bar(n)))) saw()
+  })
   seen.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true })
   const events: [EventTarget, string][] = [[window, 'scroll'], [document, 'focusin'], [document, 'visibilitychange'], [window, 'pagehide'], [window, 'hashchange'], [window, 'blur'], [document, 'selectionchange']]
   const heard = (ev: Event) => { if (ev.type !== 'selectionchange' || !getSelection()?.isCollapsed) if (ev.type !== 'focusin' || ev.target !== el) saw() }
