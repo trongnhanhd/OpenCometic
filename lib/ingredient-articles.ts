@@ -529,6 +529,13 @@ export function ingredientArticle(id: string): IngredientArticle | null {
   return Object.hasOwn(ARTICLES, id) ? ARTICLES[id] : null
 }
 
+/**
+ * Nguyên liệu được gửi trong sitemap: có bài viết riêng, hoặc có giới hạn pháp lý theo khu vực (`limited`).
+ * Trang chỉ có tên và vài thông số thì Google đọc xong thường chưa đưa vào kết quả, lại chiếm lượt đọc của
+ * trang khác. Viết thêm bài hay thêm giới hạn cho nguyên liệu nào thì trang đó tự vào sitemap.
+ */
+export const inSitemap = (id: string, limited: ReadonlySet<string>) => ingredientArticle(id) !== null || limited.has(id)
+
 /** Nguyên liệu nền: đề mục nói về vai trò và công thức hợp dùng, thay vì tác dụng và loại da */
 export const isBaseArticle = (id: string) =>
   [BASE_ARTICLES, MORE_BASE_ARTICLES, EXTRA_BASE_ARTICLES, PLANT_BASE_ARTICLES, RARE_BASE_ARTICLES].some((a) => Object.hasOwn(a, id))
