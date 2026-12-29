@@ -16,10 +16,10 @@ export default function EmulsionBlock({ check, items, data, onApply }: {
   check: EmulsionCheck
   items: Merged[]
   data: LabData
-  onApply: (list: { id: string; pct: number }[]) => void
+  onApply: (list: { id: string; pct: number }[], note: string) => void
 }) {
   const hlb = data.hlb ?? {}
-  const { list, req, blend, target, fit, preservatives } = check
+  const { list, req, blend, target, fit, preservatives, backup } = check
   const inRange = fit === 'ok'
   // Lượng nhũ hoá gợi ý: giữ lượng đang dùng, hoặc khoảng 22% pha dầu (tối thiểu 1%)
   const emTotal = blend.pct > 0 ? blend.pct : Math.max(1, Math.round(req.oilPct * 0.22 * 10) / 10)
@@ -37,7 +37,7 @@ export default function EmulsionBlock({ check, items, data, onApply }: {
     const next = kept.map((m) => ({ id: m.ing.id, pct: m.ing.id === 'ing_aqua' ? Math.max(0, r2(m.pct + before - keptTotal - added)) : m.pct }))
     const at = next.findIndex((r) => r.id === 'ing_aqua') + 1
     next.splice(at, 0, { id: p.low.id, pct: p.low.pct }, { id: p.high.id, pct: p.high.pct })
-    onApply(next)
+    onApply(next, `Đã đổi sang cặp ${p.low.name} và ${p.high.name}.`)
   }
 
   return (
@@ -98,7 +98,7 @@ export default function EmulsionBlock({ check, items, data, onApply }: {
               <li key={item.id}>
                 <strong>{item.name} {vn(item.pct)}%</strong>: trường hợp xấu nhất khoảng <strong>{dose.lostShare}%</strong> tan sang pha dầu, pha nước còn ≈ <strong>{vn(dose.inWater)}%</strong>.
                 {' '}
-                {dose.atCap
+                {dose.atCap && backup.length ? <>Đã có {backup.join(', ')} đi kèm để đỡ phần này; vẫn nên thử hiệu lực bảo quản trước khi dùng lâu.</> : dose.atCap
                   ? <span className="warn-text">Không bù được bằng cách tăng liều (giới hạn {vn(dose.capped)}%): dùng kèm chất tăng hiệu lực như ethylhexylglycerin hoặc một chất bảo quản tan trong nước, và thử hiệu lực bảo quản trước khi dùng lâu.</span>
                   : <>Để pha nước đạt {vn(item.pct)}% cần ≈ <strong>{vn(dose.needed)}%</strong>.</>}
                 {item.info?.source_url && <> <a className="small" href={item.info.source_url} target="_blank" rel="noreferrer">Nguồn log P</a></>}

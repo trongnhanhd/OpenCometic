@@ -1,10 +1,10 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import RecipeTabs from '@/components/recipes/RecipeTabs'
-import { phBands, type ActiveDose, type LabData, type Merged, type ProductType, type SkinResult, type TraitDose } from '@/lib/lab'
-import { emulsionCheck, TECH, techAlerts, type TechAlert } from '@/lib/lab-tech'
-import { absorption, type OptInput } from '@/lib/optimize'
+import { phBands, type ActiveDose, type LabData, type Merged, type SkinResult, type TraitDose } from '@/lib/lab'
+import { TECH, type techCheck, type TechAlert } from '@/lib/lab-tech'
+import { absorption } from '@/lib/optimize'
 import { ctxFromProfile, skinFactor, type Ctx } from '@/lib/optimize-ctx'
 import { allFindings, sortFindings } from '@/lib/optimize-plan'
 import type { ProfileInput } from '@/lib/skin-research'
@@ -12,7 +12,6 @@ import { ActiveDoseChart, ContributionChart, SkinScoreBars, TraitDoseChart } fro
 import LabFeel from './LabFeel'
 import LabTech from './LabTech'
 
-const WATERY = new Set(['ing_aqua', 'ing_aloe', 'ing_witch_hazel'])
 const startCtx = (p: ProfileInput): Ctx => ({ ...ctxFromProfile(p), goal: p.skin_type === 'oily' ? 'light' : p.skin_type === 'dry' ? 'rich' : 'balanced' })
 
 function Badge({ alerts, what }: { alerts: Pick<TechAlert, 'level' | 'text'>[]; what: string }) {
@@ -25,10 +24,9 @@ function Badge({ alerts, what }: { alerts: Pick<TechAlert, 'level' | 'text'>[]; 
 }
 
 /** Các phân tích dưới phần Cân mẻ, chia ba tab. Tab nào cũng dựng sẵn nên chuyển tức thì và giữ nguyên lựa chọn bên trong. */
-export default function LabAnalysis({ items, data, pt, ph, profile, scores, doses, actives, needed, weakPreservative, onApply, pro }: {
+export default function LabAnalysis({ items, data, ph, profile, scores, doses, actives, needed, tech, fixing, onFix, fixPanel, review, onPair, onApply, pro }: {
   items: Merged[]
   data: LabData
-  pt: ProductType
   ph: number | null
   profile: ProfileInput
   scores: SkinResult[]
@@ -36,8 +34,14 @@ export default function LabAnalysis({ items, data, pt, ph, profile, scores, dose
   actives: ActiveDose[]
   /** Đặc tính cần cho vấn đề da đang chọn */
   needed: Record<string, string[]>
-  /** Lời nhắc của phép kiểm mẻ khi hệ bảo quản chưa đủ */
-  weakPreservative: string[]
+  /** Phép kiểm của tab Kỹ thuật & Bảo quản */
+  tech: ReturnType<typeof techCheck>
+  /** Lỗi kỹ thuật đang mở phần tính cách sửa, phần tính ấy, và kết quả đánh giá lại sau khi sửa */
+  fixing: string | null
+  onFix: (key: string) => void
+  fixPanel: ReactNode
+  review: ReactNode
+  onPair: (list: { id: string; pct: number }[], note: string) => void
   onApply: (list: { id: string; pct: number }[]) => void
   pro: boolean
 }) {
@@ -47,17 +51,10 @@ export default function LabAnalysis({ items, data, pt, ph, profile, scores, dose
   const [seenKey, setSeenKey] = useState(skinKey)
   if (seenKey !== skinKey) { setSeenKey(skinKey); setCtx(startCtx(profile)) }
 
-  const inp: OptInput = useMemo(() => ({
-    items: items.map((x) => ({ id: x.ing.id, name: x.ing.name_vi, pct: x.pct, functions: x.ing.functions, phase_hint: x.ing.phase_hint, typical_min: x.ing.typical_min, typical_max: x.ing.typical_max, is_qs: x.ing.id === 'ing_aqua' })),
-    product_type: pt,
-    contains_water: items.some((x) => WATERY.has(x.ing.id) && x.pct >= 1),
-    ph: ph != null ? [ph, ph] : null,
-  }), [items, pt, ph])
+  const { inp, emulsion, alerts } = tech
   const findings = useMemo(() => sortFindings(allFindings(inp, ctx)).filter((c) => !c.id.startsWith('dose-')), [inp, ctx])
   const absorbed = useMemo(() => absorption(inp, skinFactor(ctx)).actives, [inp, ctx])
-  const emulsion = useMemo(() => emulsionCheck(items, data, pt), [items, data, pt])
   const phInfo = useMemo(() => phBands(items), [items])
-  const alerts = useMemo(() => techAlerts(findings, emulsion, weakPreservative), [findings, emulsion, weakPreservative])
 
   return (
     <RecipeTabs label="Phân tích công thức" fromTop tabs={[
@@ -74,7 +71,7 @@ export default function LabAnalysis({ items, data, pt, ph, profile, scores, dose
       },
       {
         key: 'ky-thuat', label: 'Kỹ thuật & Bảo quản', badge: <Badge alerts={alerts} what="cảnh báo về bảo quản, nhũ hoá" />,
-        content: <LabTech alerts={alerts} emulsion={emulsion} items={items} data={data} ph={ph} phInfo={phInfo} absorbed={absorbed} onApply={onApply} />,
+        content: <LabTech alerts={alerts} emulsion={emulsion} items={items} data={data} ph={ph} phInfo={phInfo} absorbed={absorbed} fixing={fixing} onFix={onFix} fixPanel={fixPanel} review={review} onPair={onPair} />,
       },
       {
         key: 'cam-quan', label: 'Cảm quan & Khí hậu',
