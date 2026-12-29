@@ -10,7 +10,7 @@ import type { OpenDraft } from './OwnMap'
 import { DRAFT_KEY, LAST_KEY, useFiled, useTrips } from './trip-store'
 
 /** slug, title: công thức đang theo; bỏ trống khi không có gì đang làm dở */
-type Current = { slug?: string; title?: string; /** công thức của người khác */ foreign?: boolean; journey: Journey } | null
+type Current = { slug?: string; title?: string; /** công thức của người khác */ foreign?: boolean; /** công thức đã hỏi máy chủ để có bản đồ này */ asked?: string; journey: Journey } | null
 const FRESH_MS = 20_000
 const DRAFT_MS = 12 * 3600_000
 const START = startJourney()
@@ -62,7 +62,7 @@ export default function SiteJourney({ signedIn }: { signedIn: boolean }) {
       if (Date.now() - loaded.current.at < FRESH_MS && loaded.current.slug === slug && loaded.current.last === last) return
       fetch(`/my/ban-do?${new URLSearchParams({ slug, last })}`, { signal: ctl.signal })
         .then((r) => (r.ok ? (r.json() as Promise<Current>) : null))
-        .then((c) => { loaded.current = { at: own ? 0 : Date.now(), slug, last }; setCurrent(c) })
+        .then((c) => { loaded.current = { at: own ? 0 : Date.now(), slug, last }; setCurrent(c && { ...c, asked: slug || last }) })
         .catch(() => { /* mất mạng: giữ bản đồ đang có, chưa có thì hiện bản đồ giới thiệu */ if (!ctl.signal.aborted) setCurrent((c) => c ?? null) })
     }
     // Vừa chuyển trang thì dấu bản đồ riêng của trang cũ có thể còn nằm lại, nên chờ một nhịp rồi mới xem
@@ -73,7 +73,9 @@ export default function SiteJourney({ signedIn }: { signedIn: boolean }) {
   if (signedIn && draft && !slug) return <JourneyBar key={path} journey={draft.journey} name={draft.title || 'Công thức mới'} trip={NEW_TRIP} className="site" />
   if (signedIn && renewed) return <JourneyBar key={path} journey={RENEWED} className="site" />
   // Khách, hoặc tiến độ của công thức này chưa tải xong: đường đi vẫn hiện ngay, không đợi máy chủ
-  if (follow && (!signedIn || current?.slug !== follow)) return <JourneyBar key={path} journey={openJourney(follow)} slug={follow} foreign guest={!signedIn} className="site" />
+  // Máy chủ đã trả lời mà không theo công thức này nữa (đã kết thúc, đã xoá) thì theo câu trả lời, không mời đọc lại từ đầu
+  const dropped = !slug && !!current && current.asked === follow
+  if (follow && (!signedIn || (current?.slug !== follow && !dropped))) return <JourneyBar key={path} journey={openJourney(follow)} slug={follow} foreign guest={!signedIn} className="site" />
   // Đang đọc lần đầu thì chưa hiện gì, chỉ giữ chỗ để nội dung không nhảy khi bản đồ hiện ra
   if (signedIn && current === undefined) return <span className="jbar site" hidden />
   return <JourneyBar key={path} track={ready} journey={current?.journey ?? START} name={current?.title} slug={current?.slug} foreign={current?.foreign} guest={!signedIn} className="site" />

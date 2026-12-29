@@ -129,7 +129,8 @@ const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
 /** Mọi việc còn lại trong trình soạn, việc bắt buộc đứng trước trong từng chặng */
 export function editorTasks(e: EditorState): Task[] {
   const out: Task[] = []
-  if (e.title.trim().length < 3) out.push({ stop: 'brief', text: 'Đặt tên công thức', why: 'Tên ngắn, nói rõ sản phẩm và người dùng, ví dụ “Gel dưỡng ẩm cho da dầu”.', cta: 'Đến ô tên', act: { do: 'show', at: 'ed-info' } })
+  const name = e.title.trim()
+  if (name.length < 3) out.push({ stop: 'brief', text: name ? 'Viết tên dài hơn' : 'Đặt tên công thức', why: 'Tên từ 3 chữ cái, nói rõ sản phẩm và người dùng, ví dụ “Gel dưỡng ẩm cho da dầu”.', cta: name ? 'Sửa tên' : 'Đến ô tên', act: { do: 'show', at: 'ed-ten' } })
   if (!e.skinTypes) out.push({ stop: 'brief', text: 'Chọn loại da sẽ dùng', why: 'Trang dựa vào đây để xếp hạng nguyên liệu hợp da.', cta: 'Chọn loại da', soft: true, act: { do: 'show', at: 'ed-more' } })
 
   const show = (text: string, why: string, cta: string, at = 'ed-formula'): Task => ({ stop: 'formula', text, why, cta, act: { do: 'show', at } })

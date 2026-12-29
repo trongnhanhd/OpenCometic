@@ -3149,6 +3149,11 @@ details[open] > summary > .pif-add::after { content: ' ▴'; }
 .jcap > .icon { font-size: var(--t-md); color: var(--warn); }
 .jact { flex: none; display: flex; align-items: center; gap: 0.7rem; }
 .jact:empty { display: none; }
+/* Trang kế tiếp đang tải: vòng quay thay chữ trên nút, để biết là đã bấm được */
+.jbar a:has(.nav-pending) { position: relative; color: transparent; }
+.jbar .nav-pending { position: absolute; inset: 0; margin: auto; width: 1.15rem; height: 1.15rem; border: 2px solid var(--accent); border-right-color: transparent; border-radius: 50%; animation: xoay 0.8s linear infinite; }
+.jbar .btn .nav-pending { border-color: var(--accent-ink); border-right-color: transparent; }
+@media (prefers-reduced-motion: reduce) { .jbar .nav-pending { animation-duration: 3s; } }
 .jmore { flex: none; display: grid; grid-template-columns: auto auto; column-gap: 0.6rem; align-items: center; text-align: left; padding: 0.3rem 0.7rem; border: 1px solid var(--vien); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
 .jmore:hover, .jmore[aria-expanded='true'] { background: color-mix(in srgb, var(--accent) 14%, var(--card)); }
 .jmore > .icon { grid-area: 1 / 2 / span 2 / auto; font-size: var(--t-lg); transform: rotate(-90deg); }
@@ -4881,3 +4886,7 @@ html:has(.lesson-bar) { scroll-padding-bottom: 6rem; }
   .lesson-bar p { flex: 1; }
 }
 @media print { .lesson-bar { display: none; } }
+
+/* iPhone tự phóng to trang khi chạm vào ô có chữ nhỏ hơn 16px, làm trang lệch và cắt hai mép */
+@media (pointer: coarse) { :is(input:not([type=checkbox], [type=radio], [type=file], [type=range]), select, textarea) { font-size: max(16px, 1rem) !important; } }
+#ed-ten { border-radius: var(--radius-sm); }

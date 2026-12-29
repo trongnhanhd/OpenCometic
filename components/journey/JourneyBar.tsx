@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, useTransition } from 'react'
 import Icon, { type IconName } from '@/components/Icon'
+import NavPending from '@/components/NavPending'
 import { fileRecipeAction } from '@/app/recipes/file-actions'
 import { useMarketOpen } from '@/components/MarketContext'
 import { PART_EVENT } from '@/components/recipes/RecipeTabs'
@@ -39,7 +40,7 @@ function TaskButton({ task, path, className = 'btn pill small', onAct, onDone }:
   if (!task.cta || onPage(task, path)) return null
   if (task.form) return <button type="submit" form={task.form} className={className} onClick={onDone}>{task.cta}</button>
   if (task.act) return onAct ? <button type="button" className={className} onClick={() => { onDone(); onAct(task.act!) }}>{task.cta}</button> : null
-  return task.href ? <Link prefetch={false} className={className} href={task.href} onClick={onDone}>{task.cta}</Link> : null
+  return task.href ? <Link prefetch={false} className={className} href={task.href} onClick={onDone}>{task.cta}<NavPending /></Link> : null
 }
 
 /**
@@ -240,7 +241,7 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
         {idle ? (
           <>
             <div className="jcell"><span className="jcap"><Icon name="explore" /> {alt ? 'Đang làm dở' : rest ? 'Sẵn sàng làm công thức mới' : 'Chưa làm công thức nào'}</span><strong>{alt ? alt.text.replace(/^Làm tiếp /, '') : 'Tạo công thức theo 9 bước'}</strong></div>
-            {alt ? <Link className="btn pill small" href={alt.href}>Làm tiếp</Link> : <Link className="btn pill small" href="/recipes/new">Bắt đầu</Link>}
+            {alt ? <Link className="btn pill small" href={alt.href}>Làm tiếp<NavPending /></Link> : <Link className="btn pill small" href="/recipes/new">Bắt đầu<NavPending /></Link>}
           </>
         ) : (
           <>

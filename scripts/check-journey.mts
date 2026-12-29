@@ -19,6 +19,7 @@ const empty: EditorState = {
 const full: EditorState = { ...empty, title: 'Gel da dầu', skinTypes: 1, items: 5, total: 100, filler: 'nước cất', steps: 4 }
 const at = (e: Partial<EditorState>, base = empty) => editorJourney({ ...base, ...e }).task
 eq(at({}).text, 'Đặt tên công thức', 'mở ra là đặt tên')
+eq([at({ title: '1' }).text, at({ title: '1' }).cta], ['Viết tên dài hơn', 'Sửa tên'], 'đã gõ tên nhưng quá ngắn: nói rõ là cần dài hơn')
 eq(at({ title: 'Gel' }).soft, true, 'chọn loại da bỏ qua được')
 eq(editorJourney({ ...empty, title: 'Gel' }, ['Chọn loại da sẽ dùng']).task.act, { do: 'step', step: 1 }, 'đã bỏ qua thì không nhắc lại')
 eq(at({ title: 'Gel', skinTypes: 1 }).act, { do: 'step', step: 1 }, 'xong yêu cầu thì mời sang thành phần')
