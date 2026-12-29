@@ -62,7 +62,8 @@ export const TECH = ['emulsifier', 'coemulsifier', 'preservative']
 /** Cảnh báo về bảo quản và nhũ hoá. `weak`: lời nhắc của phép kiểm mẻ khi hệ bảo quản chưa phủ đủ vi khuẩn, nấm */
 export function techAlerts(findings: Finding[], emulsion: EmulsionCheck | null, weak: string[] = []): TechAlert[] {
   const out: TechAlert[] = findings.flatMap((f) => (TECH.includes(f.id) && (f.level === 'serious' || f.level === 'warning') ? [{ key: `kt:${f.id}`, level: f.level, text: f.text, fix: f.fix }] : []))
-  if (!findings.some((f) => f.id === 'preservative' && f.level === 'serious')) out.push(...weak.map((text) => ({ key: 'kt:weak', level: 'warning' as const, text })))
+  // Thiếu hẳn hoặc dưới liều đã báo ở trên thì không nhắc thêm lần nữa
+  if (!out.some((a) => a.key === 'kt:preservative')) out.push(...weak.map((text) => ({ key: 'kt:weak', level: 'warning' as const, text, fix: 'Nâng chất bảo quản lên đủ liều, hoặc thêm một chất chống được phần còn thiếu.' })))
   if (emulsion?.fit === 'low' || emulsion?.fit === 'high')
     out.push({ key: 'kt:hlb', level: 'warning', text: `HLB chất nhũ hoá ${vn(emulsion.blend.value!)} ${emulsion.fit === 'low' ? 'thấp' : 'cao'} hơn mức cần ${vn(emulsion.target!)}.`, fix: 'Đổi sang cặp nhũ hoá có HLB khớp với pha dầu.' })
   for (const { item, dose } of emulsion?.preservatives ?? [])

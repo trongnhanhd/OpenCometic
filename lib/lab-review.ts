@@ -29,7 +29,7 @@ const issues = (c: Checkup) => ({
   tech: [...new Map(c.tech.map((a) => [a.key, { key: a.key, title: a.text }])).values()],
 })
 /** Hai mục cùng báo một lỗi thì chỉ kể một lần, theo lời của mục Cảnh báo và gợi ý */
-const TWIN: Record<string, RegExp> = { 'kt:preservative': /^bao-quan/, 'kt:weak': /^me:weak/ }
+const TWIN: Record<string, RegExp> = { 'kt:preservative': /^(bao-quan|me:weak)/, 'kt:weak': /^me:weak/ }
 const once = (tech: Issue[], own: Issue[]) => tech.filter((x) => !TWIN[x.key] || !own.some((y) => TWIN[x.key].test(y.key)))
 const KEEP = /^kt:(preservative|weak|dau:)/
 /** 0 đạt, 1 nên sửa, 2 cần sửa */

@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs'
 import type { DesignData, Germ, LegalLimit } from '../lib/design.ts'
 import { FORMULA_TEMPLATES, starterRows } from '../lib/formula-templates.ts'
 import type { LabData } from '../lib/lab.ts'
-import { createFixer, fixHint, planFixes, TECH_FIX, type FixLevel, type FixPlan, type FixProblem } from '../lib/lab-fix.ts'
+import { createFixer, describeFix, fixHint, planFixes, TECH_FIX, type FixLevel, type FixPlan, type FixProblem } from '../lib/lab-fix.ts'
 import { legalRules } from '../lib/lab-warnings.ts'
 import type { ProfileInput } from '../lib/skin-research.ts'
 
@@ -144,6 +144,10 @@ console.log('Kỹ thuật & Bảo quản')
 
   const weak = tech({ aqua: 90.6, glycerin: 5, niacinamide: 4, xanthan: 0.3, phenoxyethanol: 0.1 }, 6)
   ok(at(weak, 'nhe') !== undefined && pct(at(weak, 'nhe'), 'phenoxyethanol') === 0.5 && pct(at(weak, 'vua'), 'phenoxyethanol') === 0.75, 'bảo quản dưới liều: lên mức tối thiểu, rồi mức giữa', weak.map(brief))
+
+  ok(describeFix(at(weak, 'vua')!) === 'tăng Phenoxyethanol từ 0,1% lên 0,75%' && describeFix(at(sour, 'nhe')!) === 'hạ pH từ 6,5 xuống 5,5', 'gợi ý viết thành câu, có tên chất và con số', [weak, sour].map((x) => x.map(describeFix)))
+  ok(/^bỏ .+, thêm .+%$/.test(describeFix(at(pair, 'ky')!).replace(/^bỏ [^,]+, (?=bỏ)/, '')), 'gợi ý thay chất: bỏ gì, thêm gì', describeFix(at(pair, 'ky')!))
+  ok(describeFix({ changes: [], phChange: { from: null, to: 5 } }) === 'đặt pH 5', 'chưa có pH thì nói đặt pH')
 
   const good = createFixer(problem({ ...cream, olivate_blend: 4, phenoxyethanol: 0.9, ehg: 0.2 }, 5.5))
   ok(!good.tech.length && !good.plan({ level: 'ky', only: TECH_FIX }), 'kem đạt: không có gì để sửa', good.tech.map((w) => w.key))

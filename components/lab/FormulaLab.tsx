@@ -32,6 +32,7 @@ import { useSkinProfile } from '../skin/SkinProfileProvider'
 import KitDrawer from '../kit/KitDrawer'
 import MadeLink from '../made/MadeLink'
 import { IconFace } from '../recipes/IconTool'
+import FixAdvice from './FixAdvice'
 import FixPanel from './FixPanel'
 import FixReview from './FixReview'
 import IngredientPick, { loadFullList } from '../IngredientPick'
@@ -256,11 +257,11 @@ export default function FormulaLab(props: {
   const problem = useMemo((): FixProblem => ({ rows, ph, pt, category, airborne, profile, data, rules: rules && legal }), [rows, ph, pt, category, airborne, profile, data, rules, legal])
   // Đủ danh sách nguyên liệu và giới hạn pháp lý mới tính, không thì cách sửa thiếu chất để thay
   const fixReady = (!!full || loadFailed) && (!!rules || rulesFailed)
-  const applyFix = (plan: FixPlan, note: string) => {
+  const applyFix = (plan: FixPlan, note: string, at: 'warnings' | 'tech' = techFixing ? 'tech' : 'warnings') => {
     // Chất đã chọn mà chưa điền tỷ lệ thì giữ nguyên trong bảng
     const after = loadRows([...plan.rows, ...rows.filter((r) => r.id && !(r.pct > 0) && !plan.rows.some((x) => x.id === r.id)).map((r) => ({ id: r.id, pct: 0 }))])
     if (plan.phChange) setPhText(vn(plan.phChange.to))
-    remember(after, { note, at: techFixing ? 'tech' : 'warnings', before: checkup })
+    remember(after, { note, at, before: checkup })
   }
   /** Đổi cặp nhũ hoá ở khối Pha dầu và nước: cũng đánh giá lại như mọi cách sửa khác */
   const applyPair = (list: { id: string; pct: number }[], note: string) => remember(loadRows(list), { note, at: 'tech', before: checkup })
@@ -271,7 +272,7 @@ export default function FormulaLab(props: {
   const undone = (at: 'warnings' | 'formula' | 'tech') => undo?.after === rows && undo.at === at && (undo.at === 'formula'
     ? <p className="small fix-done" role="status">{undo.note} <button type="button" className="link-btn" onClick={undoFix}>Hoàn tác</button></p>
     : <FixReview before={undo.before} after={checkup} note={undo.note} at={undo.at} onUndo={undoFix} onMore={(part) => setFixing(part === 'tech' ? 'kt' : 'all')} />)
-  const fixPanel = (only?: string) => <FixPanel key={only ?? 'all'} problem={problem} ready={fixReady} only={only} onApply={applyFix} onClose={() => setFixing(null)} />
+  const fixPanel = (only?: string) => <FixPanel key={only ?? 'all'} problem={problem} ready={fixReady} only={only} onApply={(plan, note) => applyFix(plan, note)} onClose={() => setFixing(null)} />
   const undoFix = () => {
     if (!undo) return
     const back = loadRows(undo.rows)
@@ -592,7 +593,9 @@ export default function FormulaLab(props: {
 
             <LabAnalysis
               items={items} data={data} ph={ph} profile={profile} scores={scores} doses={doses} actives={actives} needed={needed}
-              tech={tech} fixing={fixing} onFix={openFix} fixPanel={techFixing && fixPanel(fixing!)} review={undone('tech')} onPair={applyPair}
+              tech={tech} fixing={fixing} onFix={openFix} fixPanel={techFixing && fixPanel(fixing!)}
+              advice={(a, i, more) => <FixAdvice problem={problem} ready={fixReady} only={a.key} order={i} general={a.fix} more={more} onApply={(plan, note) => applyFix(plan, note, 'tech')} />}
+              review={undone('tech')} onPair={applyPair}
               onApply={loadRows} pro={props.pro}
             />
           </>
