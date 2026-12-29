@@ -49,7 +49,7 @@ import Flash from '@/components/Flash'
 import { loadMarketOpen } from '@/lib/market-open'
 import SelfKit, { type SelfKitRow } from '@/components/SelfKit'
 import KitDrawer from '@/components/kit/KitDrawer'
-import MadeBanner from '@/components/made/MadeBanner'
+import { MadeBannerSoon } from '@/components/made/MadeBanner'
 import { loadMadeQuote } from '@/lib/made-load'
 import { fmtBatch, kitIncludes, kitPrice, shipText } from '@/lib/kits'
 import Icon from '@/components/Icon'
@@ -109,6 +109,10 @@ async function ForkPart({ tree, show }: { tree: Promise<Tree | null>; show: (tre
   return t && show(t)
 }
 
+/** Hỏi giá đặt làm ngay nhưng không bắt trang chờ; lỗi thì không hiện ô đặt làm */
+const madeQuote = (db: Awaited<ReturnType<typeof getAuth>>['supabase'], recipeId: string) =>
+  loadMadeQuote(db, { recipeId }).then((x) => x.quote).catch((e) => { console.error(e); return null })
+
 export default async function RecipePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ kv?: string | string[]; hs?: string; rv?: string; me?: string; kit?: string }> }) {
   const { slug } = await params
   const sp = await searchParams
@@ -118,10 +122,10 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   if (!user) {
     const preview = await loadRecipe(supabase, slug)
     if (!preview || preview.status !== 'published') redirect(`/login?next=${encodeURIComponent(`/recipes/${slug}`)}`)
-    const [buyKit, match, made] = await Promise.all([
+    const made = market.made ? madeQuote(supabase, preview.id) : null
+    const [buyKit, match] = await Promise.all([
       preview.visibility === 'public' && market.kit_shop && supabase.rpc('kit_sellable', { p_recipe_id: preview.id }).then((x) => x.data === true),
       loadMySkin().then((skin) => skinMatches(supabase, [preview.id], skin)).then((x) => x.get(preview.id)),
-      market.made ? loadMadeQuote(supabase, { recipeId: preview.id }).then((x) => x.quote) : null,
     ])
     return <RecipePreview r={preview} buyKit={buyKit} made={made} match={match} />
   }
@@ -164,11 +168,13 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   }
   // Cây phái sinh phải hỏi từng tầng nối tiếp nhau, nên không bắt cả trang chờ: phần đó hiện sau khi đọc xong
   const forkTree = loadForkTree(supabase, row).catch((e) => { console.error(e); return null })
+  // Đặt làm sẵn: mọi công thức đã đăng, kể cả công thức Pro khi chưa có gói, và bản nháp của tôi
+  const made = (market.made || isAdmin) && !archived ? madeQuote(supabase, row.id) : null
   const none = { data: null }
   const [
     r, talk, { data: blockers }, helpful, skinMatch, { data: checks }, { data: premiumChecks }, skinData, { data: fbSummary }, { profiles, currentProfile, fit },
     { data: notesData }, regionInfo, { data: legalData }, { data: dupRows }, { data: quotaRows }, { data: gateRows },
-    { data: stabData }, photoUrls, { commStats, cheapest, shopOf, myPrices }, mine, shopKit, made,
+    { data: stabData }, photoUrls, { commStats, cheapest, shopOf, myPrices }, mine, shopKit,
   ] = await Promise.all([
     loadRecipe(supabase, slug),
     talkP,
@@ -197,8 +203,6 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
     loadMyThings(supabase, user.id, ingIds),
     // OpenCosmetic đóng được bộ kit cho công thức này: mọi nguyên liệu đã có giá
     listed && !locked && market.kit_shop && kitSellable(supabase, row.id),
-    // Đặt làm sẵn: mọi công thức đã đăng, kể cả công thức Pro khi chưa có gói, và bản nháp của tôi
-    (market.made || isAdmin) && !archived ? loadMadeQuote(supabase, { recipeId: row.id }).then((x) => x.quote) : null,
   ])
   if (!r) notFound()
   const { stats, comments, reviews, myRating, makes: makeList, makers, photos, endorsements, isFavorite } = talk
@@ -1249,7 +1253,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         </figure>
       </header>
 
-      {made && <MadeBanner quote={made} slug={r.slug} admin={isAdmin} />}
+      {made && <MadeBannerSoon quote={made} slug={r.slug} admin={isAdmin} />}
 
       {shopKit && (
         <div className="card buy-banner no-print">

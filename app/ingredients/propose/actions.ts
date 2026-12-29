@@ -1,6 +1,7 @@
 'use server'
 
-import { revalidatePath, updateTag } from 'next/cache'
+import { revalidatePath } from 'next/cache'
+import { refreshTag } from '@/lib/shared-cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
@@ -64,7 +65,7 @@ export async function reviewProposal(form: FormData) {
   await setFlash(error ? 'err' : 'ok', error ? error.message : approve ? `Đã thêm nguyên liệu ${data} vào thư viện.` : 'Đã từ chối đề xuất.')
   revalidatePath('/admin/ingredients')
   revalidatePath('/ingredients')
-  updateTag('ingredients')
+  refreshTag('ingredients')
   redirect('/admin/ingredients')
 }
 
@@ -84,6 +85,6 @@ export async function reviewCustomIngredient(form: FormData) {
     : action === 'approve' ? 'Đã duyệt nguyên liệu vào thư viện.' : action === 'merge' ? `Đã gộp vào ${data}.` : 'Đã từ chối nguyên liệu tự nhập.')
   revalidatePath('/admin/ingredients')
   revalidatePath('/ingredients')
-  updateTag('ingredients')
+  refreshTag('ingredients')
   redirect('/admin/ingredients#tu-nhap')
 }

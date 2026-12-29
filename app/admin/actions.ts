@@ -1,6 +1,7 @@
 'use server'
 
-import { revalidatePath, updateTag } from 'next/cache'
+import { revalidatePath } from 'next/cache'
+import { refreshTag } from '@/lib/shared-cache'
 import { redirect } from 'next/navigation'
 import { invalidateTopIngredients } from '@/lib/api/ingredients.service'
 import { createClient } from '@/lib/supabase/server'
@@ -39,7 +40,7 @@ export async function moderateRecipes(action: string, ids: string[], note: strin
   if (action === 'delete' && paths.length) await supabase.storage.from(PHOTO_BUCKET).remove(paths)
   revalidatePath('/', 'layout')
   invalidateTopIngredients()
-  updateTag('ingredients') // trang nguyên liệu lưu đệm cảnh báo và công thức đang dùng
+  refreshTag('ingredients') // trang nguyên liệu lưu đệm cảnh báo và công thức đang dùng
   return { done: rows.filter((r) => r.ok).length, failed: rows.filter((r) => !r.ok).map((r) => ({ title: r.title, message: r.message ?? 'Không rõ lý do' })) }
 }
 
@@ -67,7 +68,7 @@ export async function moderateWarnings(status: string, ids: string[], note: stri
   if (error) return { done: 0, failed: [], error: error.message }
   const rows = (data ?? []) as { warning_id: string; ok: boolean; message: string | null }[]
   revalidatePath('/', 'layout')
-  updateTag('ingredients') // trang nguyên liệu lưu đệm cảnh báo và công thức đang dùng
+  refreshTag('ingredients') // trang nguyên liệu lưu đệm cảnh báo và công thức đang dùng
   return { done: rows.filter((r) => r.ok).length, failed: rows.filter((r) => !r.ok).map((r) => ({ title: r.warning_id, message: r.message ?? 'Không rõ lý do' })) }
 }
 

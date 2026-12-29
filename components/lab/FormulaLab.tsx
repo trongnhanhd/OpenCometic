@@ -63,6 +63,8 @@ export default function FormulaLab(props: {
   /** Kèm các nguyên liệu cần ngay khi mở trang; phần còn lại tải sau */
   data: LabData
   profiles: LabProfile[]
+  /** Gợi ý tính sẵn cho hồ sơ mở đầu (startProfile); trống khi bảng đã có công thức */
+  suggested: SuggestedFormula[] | null
   initialProfileId: string | null
   /** Vừa đăng nhập từ nút Tạo hồ sơ da: mở sẵn ô tạo hồ sơ */
   createProfile: boolean
@@ -412,7 +414,7 @@ export default function FormulaLab(props: {
     <div className="lab">
       {props.loggedIn && items.length > 0 && <KitDrawer source={{ formula: items.map((x) => ({ id: x.ing.id, pct: x.pct })) }} title="Công thức đang thử" grams={batchG} selfBuyHref={shoppingHref} openNow={props.openKit} />}
       <div className="lab-form">
-        <FormulaSuggest profile={profile} profileName={profileName} pt={pt} category={category} empty={!rows.length} onUse={applyFormula} />
+        <FormulaSuggest profile={profile} profileName={profileName} pt={pt} category={category} empty={!rows.length} first={openNew ? null : props.suggested} onUse={applyFormula} />
         {/* Hồ sơ */}
         <fieldset className="card lab-card">
           <legend>1. Hồ sơ da</legend>
