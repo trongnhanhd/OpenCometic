@@ -3331,6 +3331,7 @@ body:has([data-own-map]) .jbar.site { display: none; }
 .data-table td.tray-cell { text-align: right; white-space: nowrap; }
 .data-table tr.in-tray { background: color-mix(in srgb, var(--accent) 6%, transparent); }
 .ml-xs { margin-left: 0.35rem; }
+.mr-xs { margin-right: 0.35rem; }
 .tray-table { width: 100%; font-size: var(--t-sm); margin: 0 0 0.6rem; border-collapse: collapse; }
 .tray-table td { padding: 0.3rem 0; border-bottom: 1px solid var(--line); }
 .tray-table td.num { text-align: right; padding-left: 0.5rem; }
@@ -4976,3 +4977,12 @@ html, body, :is(a, button, summary, label, input, select, textarea) { touch-acti
 .propose-tips button:is(:hover, [aria-pressed='true']) { border-color: var(--accent); }
 .propose-tips strong { font-size: var(--t-sm); }
 .propose-dup { display: flex; gap: 0.4rem; align-items: flex-start; }
+
+/* Thẻ công dụng có nghiên cứu ở thư viện nguyên liệu, và phần nghiên cứu ở trang nguyên liệu */
+.lib-cd { align-items: center; }
+.lib-cd > span:first-child { flex: none; }
+.lib-cds { display: flex; flex-wrap: wrap; gap: 0.25rem 0.6rem; margin-top: 0.2rem; font-size: var(--t-xs); }
+.ev-claim { margin: 0 0 1rem; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.ev-claim h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; margin: 0 0 0.3rem; font-size: var(--t-md); }
+.ev-claim ul { display: grid; gap: 0.6rem; margin: 0.6rem 0 0; padding: 0; list-style: none; }
+.ev-claim li { padding-top: 0.6rem; border-top: 1px solid var(--line); overflow-wrap: anywhere; }

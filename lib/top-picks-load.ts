@@ -13,7 +13,7 @@ export type TopPicks = { top: Scored[]; pool: number; /** chấm cho làn da nà
  * Chấm các chất `ids` cho hồ sơ da mặc định của người xem (chưa có thì da thường) kèm nhu cầu đang tìm, cùng cách với trang Nguyên liệu hợp da.
  * Lỗi thì trả null: danh sách vẫn hiện theo thứ tự thường.
  */
-export async function loadTopPicks(supabase: SupabaseClient, o: { fn: string; concern: string | null; ids: string[]; signedIn: boolean; isPremium: boolean }): Promise<TopPicks | null> {
+export async function loadTopPicks(supabase: SupabaseClient, o: { fn: string; concern: string | null; ids: string[]; signedIn: boolean; isPremium: boolean; /** điểm bằng chứng: có thì xếp theo điểm này, điểm hợp da chỉ để loại chất không hợp */ evidence?: ReadonlyMap<string, number> }): Promise<TopPicks | null> {
   if (!o.ids.length) return null
   try {
     const [lab, prof] = await Promise.all([
@@ -34,7 +34,7 @@ export async function loadTopPicks(supabase: SupabaseClient, o: { fn: string; co
     const scored = rows.flatMap((r) => {
       const ing = ings.get(r.ingredient_id)
       const m = ing && judgeRow(r, ing, p, signals)
-      return m && !m.flagged && m.tier !== 'avoid' ? [{ id: r.ingredient_id, score: m.score }] : []
+      return m && !m.flagged && m.tier !== 'avoid' ? [{ id: r.ingredient_id, score: o.evidence?.get(r.ingredient_id) ?? m.score }] : []
     })
     const who = `${saved ? `hồ sơ “${saved.name}”` : label(SKIN_TYPE, p.skin_type).toLowerCase()}${added ? ` có nhu cầu “${label(CONCERN, added).toLowerCase()}”` : ''}`
     return { ...pickTop(scored, hourSeed(o.fn)), who }
