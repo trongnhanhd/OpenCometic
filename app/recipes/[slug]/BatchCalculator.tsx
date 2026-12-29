@@ -1,7 +1,7 @@
 'use client'
 
 import { viNumber } from '@/lib/labels'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { useState, type ReactNode } from 'react'
 import IconTool from '@/components/recipes/IconTool'
 

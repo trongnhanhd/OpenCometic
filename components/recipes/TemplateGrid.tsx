@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import Plant from '@/components/Plant'
 import { TEMPLATE_CATEGORIES, type FormulaTemplate } from '@/lib/formula-templates'

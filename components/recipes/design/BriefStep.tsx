@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { CATEGORY, PRODUCT_TYPE, SKIN } from '@/lib/labels'
 import { REGIONS } from '@/lib/legal'
 import { AVOID, type Avoid } from '@/lib/design'

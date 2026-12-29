@@ -1,6 +1,6 @@
 'use client'
 
-import { useLinkStatus } from 'next/link'
+import { useLinkStatus } from '@/components/Link'
 import { useFormStatus } from 'react-dom'
 
 /** Đặt trong next/link hoặc next/form: có mặt trong lúc trang kế tiếp đang tải, để CSS báo là đang chuyển */

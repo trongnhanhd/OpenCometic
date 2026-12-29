@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { useState } from 'react'
 import { saveNumber, type NumberField } from '@/app/admin/kho/actions'
 import type { StoredLink } from '@/lib/buy-links'

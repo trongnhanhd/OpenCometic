@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Fragment } from 'react'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { notFound } from 'next/navigation'
 import Icon from '@/components/Icon'
 import LangSwitch from '@/components/LangSwitch'

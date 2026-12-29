@@ -1,21 +1,18 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import LabelPaste from '@/components/analyze/LabelPaste'
 import Icon from '@/components/Icon'
 import MotionToggle from '@/components/MotionToggle'
 import Plant from '@/components/Plant'
 import { LESSON_SLUGS } from '@/lib/course/slugs'
+import { loadHeroRecipes } from '@/lib/home-load'
 import { getViewer } from '@/lib/supabase/server'
 import { vialShape } from '@/lib/vial'
 import { loadVials } from '@/lib/vial-load'
 import Vial, { VialKey } from './Vial'
 
-type Row = { id: string; slug: string; title_vi: string; category: string; product_type: string }
-
 /** Đầu trang chủ: ô dán bảng thành phần ở bên trái, bên phải là một công thức thật đứng giữa bó hoa của chính nó, mỗi ngày một công thức */
 export default async function HomeHero() {
-  const { supabase, user } = await getViewer()
-  const { data } = await supabase.from('recipes').select('id, slug, title_vi, category, product_type').eq('status', 'published').eq('visibility', 'public').order('slug').limit(100)
-  const rows = (data ?? []) as Row[]
+  const [{ user }, rows] = await Promise.all([getViewer(), loadHeroRecipes()])
   const vials = await loadVials(rows.map((r) => r.id))
   // Đủ nhiều lớp và ít nhất hai loài cây thì hình mới kể được chuyện
   const rich = rows.filter((r) => (vials[r.id]?.layers.length ?? 0) >= 4 && vials[r.id].plants.length >= 2)

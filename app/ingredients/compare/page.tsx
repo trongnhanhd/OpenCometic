@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { IngredientField } from '@/components/IngredientPick'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { trayString } from '@/lib/tray'
 import { Fragment, type ReactNode } from 'react'
 import Icon from '@/components/Icon'

@@ -1,9 +1,10 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import { SKIN_TYPE, label } from '@/lib/labels'
-import { filtersHref, isFiltered, type LibraryFilters } from '@/lib/library-filters'
+import { filtersHref, isFiltered, NO_FILTERS, type LibraryFilters } from '@/lib/library-filters'
 import { searchRecipes, type RecipeCard } from '@/lib/api/recipes.service'
 import { filterGentleLibrary, mergeSorted, sortsBySkin } from '@/lib/gentle-library'
+import { loadFirstPage } from '@/lib/home-load'
 import { loadGentleLab } from '@/lib/lab-load'
 import { foldVi, plainPatterns } from '@/lib/search'
 import type { MySkin } from '@/lib/my-skin'
@@ -18,15 +19,17 @@ export const LIBRARY_PAGE = 12
 
 /** Danh sách công thức khớp bộ lọc (công thức trong cơ sở dữ liệu trộn với công thức dịu nhẹ), nguyên liệu khớp từ khoá và nút xem thêm */
 export default async function LibraryResults({ filters, size, mine }: { filters: LibraryFilters; size: number; /** Làn da của người xem, để chấm điểm từng thẻ */ mine: MySkin | null }) {
-  const { supabase, isStaff } = await getViewer()
+  const { supabase, user, isStaff } = await getViewer()
   const { q, da: skin } = filters
   // Đang lọc một loại da thì chấm theo loại đó, vẫn giữ mục tiêu và chất cần tránh của người xem: mỗi thẻ chỉ có một điểm
   const viewer = mine ? { ...mine.profile, skin_type: skin || mine.profile.skin_type } : undefined
+  // Khách mở trang chủ, chưa lọc gì: mọi người thấy như nhau nên dùng bản đệm chung
+  const plain = !user && !mine && size === LIBRARY_PAGE && filtersHref(filters) === filtersHref(NO_FILTERS)
   const [{ items, total: recipeTotal, error }, { data: ingData, count: ingCount }, gentleData, templateIngs] = await Promise.all([
-    searchRecipes(supabase, {
+    (plain ? loadFirstPage(size) : searchRecipes(supabase, {
       isPro: false, search: q, category: filters.category, skinType: skin, difficulty: filters.difficulty, regions: filters.kv, tags: filters.tag,
       sort: filters.sort === 'diem' ? 'rating' : viewer && (filters.sort === 'da' || skin) ? 'skin_match' : undefined, skin: viewer, limit: size,
-    }).then((r) => ({ ...r, error: null }), (e: { message: string }) => { console.error(e); return { items: [] as RecipeCard[], total: 0, error: e.message } }),
+    })).then((r) => ({ ...r, error: null }), (e: { message: string }) => { console.error(e); return { items: [] as RecipeCard[], total: 0, error: e.message } }),
     q ? supabase.from('ingredients').select('id, name_vi, inci_name', { count: 'exact' }).eq('status', 'approved').ilikeAnyOf('search_plain', plainPatterns(q)).order('name_vi').limit(200) : Promise.resolve({ data: [], count: 0 }),
     loadGentleLab(),
     loadTemplateIngredients(),

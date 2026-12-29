@@ -1,5 +1,4 @@
 import { redirect } from 'next/navigation'
-import { getViewer } from '@/lib/supabase/server'
 import { filtersHref, isFiltered, NO_FILTERS, parseFilters, type RawParams } from '@/lib/library-filters'
 import ProTab from '@/components/recipes/ProTab'
 import { ProStrip } from '@/components/recipes/ProPicks'
@@ -11,6 +10,7 @@ import LibraryResults, { LIBRARY_PAGE } from '@/components/recipes/LibraryResult
 import PromoBanner from '@/components/PromoBanner'
 import HomeHero from '@/components/recipes/HomeHero'
 import JsonLd from '@/components/JsonLd'
+import { loadHomeTags } from '@/lib/home-load'
 import { loadMySkin } from '@/lib/my-skin'
 import { SITE_URL } from '@/lib/supabase/env'
 
@@ -59,20 +59,20 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
 }
 
 async function Library({ sp }: { sp: Search }) {
-  const [{ supabase }, skin] = await Promise.all([getViewer(), loadMySkin()])
+  const skin = await loadMySkin()
   const filters = parseFilters(sp)
   const size = Math.max(LIBRARY_PAGE, Math.floor(Number(sp.n)) || 0)
   // Đọc cùng lúc và gửi danh sách ngay trong trang: không để khung chờ, vì trình duyệt nào không chạy được JavaScript
   // sẽ kẹt mãi ở khung chờ còn danh sách thì nằm sau chân trang.
-  const [{ data: tags }, results, rank] = await Promise.all([
-    supabase.from('tags').select('id, label_vi').order('group').order('label_vi'),
+  const [tags, results, rank] = await Promise.all([
+    loadHomeTags(),
     LibraryResults({ filters, size, mine: skin }),
-    isFiltered(filters) ? null : RankStrip({ supabase }),
+    isFiltered(filters) ? null : RankStrip(),
   ])
   return (
     <>
       {filtersHref(filters) === filtersHref(NO_FILTERS) && <JsonLd data={SITE_LD} />}
-      <LibraryBrowser filters={filters} tags={tags ?? []} hasSkin={!!skin}>
+      <LibraryBrowser filters={filters} tags={tags} hasSkin={!!skin}>
         {/* Chỉ khi chưa lọc: người đang tìm thì thấy ngay kết quả */}
         {!isFiltered(filters) && <ProStrip />}
         {results}

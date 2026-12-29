@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { preloadJourney } from '@/lib/recipe-page'
 import { loadRecipeRow } from '@/lib/recipes'
 import { getAuth, getViewer } from '@/lib/supabase/server'
@@ -9,13 +8,9 @@ import { grams } from '@/lib/basket'
 import { productForm } from '@/lib/design'
 import { loadBuyLinks } from '@/lib/buy-links-load'
 import { loadOffers } from '@/lib/design-load'
-import { CATEGORY, DIFFICULTY, label } from '@/lib/labels'
+import { CATEGORY } from '@/lib/labels'
 import { ACTIVES } from '@/lib/skin-research'
 import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfileFields'
-import MadeLink from '@/components/made/MadeLink'
-import SkinMatchBadge from '@/components/skin/SkinMatchBadge'
-import { searchRecipes, type RecipeCard } from '@/lib/api/recipes.service'
-import { loadMySkin } from '@/lib/my-skin'
 import FormulaLab, { type LabProfile } from '@/components/lab/FormulaLab'
 import RecipeJourney from '@/components/journey/RecipeJourney'
 
@@ -37,14 +32,13 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
     if (userId && row?.author_id === userId) preloadJourney(slug)
     return row
   }
-  const [{ user, isPremium }, data, profiles, r, prices, buyLinks, mySkin] = await Promise.all([
+  const [{ user, isPremium }, data, profiles, r, prices, buyLinks] = await Promise.all([
     getViewer(),
     loadLabData(),
     userId ? supabase.from('skin_profiles').select(SKIN_PROFILE_COLUMNS).order('is_default', { ascending: false }).order('updated_at', { ascending: false }) : null,
     sp.recipe ? openRecipe(sp.recipe).catch(() => null) : null,
     userId ? loadOffers(supabase) : { offers: [], owned: [] },
     loadBuyLinks('ingredient'),
-    loadMySkin(),
   ])
 
   const known = new Set(data.ingredients.map((i) => i.id))
@@ -83,10 +77,6 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
     climate_zone: p.climate_zone, sun_exposure: p.sun_exposure,
   }))
 
-  // Bảng tính còn trống: gợi ý công thức có sẵn để mở ra chỉnh, hợp da nhất trước
-  const starters = rows.length ? [] : await searchRecipes(supabase, { isPro: false, sort: mySkin ? 'skin_match' : 'rating', skin: mySkin?.profile, limit: 6 })
-    .then((x) => x.items, (e) => { console.error(e); return [] as RecipeCard[] })
-
   return (
     <>
       {user && r?.author_id === user.id && <RecipeJourney slug={sp.recipe} />}
@@ -115,31 +105,8 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
         openKit={sp.kit === '1'}
         recipeSlug={sp.recipe}
         loggedIn={!!user}
-        starters={starters.length > 0 && <Starters items={starters} />}
         pro={isPremium}
       />
     </>
-  )
-}
-
-function Starters({ items }: { items: RecipeCard[] }) {
-  return (
-    <section aria-labelledby="mo-cong-thuc">
-      <h3 id="mo-cong-thuc">Hoặc mở một công thức có sẵn để chỉnh</h3>
-      <ul className="plain-list lab-starters">
-        {items.map((r) => (
-          <li key={r.id} className="card">
-            <strong>{r.title}</strong>
-            <SkinMatchBadge match={r.skinMatch} category={r.category} />
-            <p className="small muted m-0">{label(CATEGORY, r.category)} · {label(DIFFICULTY, r.difficulty)}</p>
-            <div className="row wrap">
-              <Link className="btn small" href={`/lab?recipe=${encodeURIComponent(r.slug)}`} rel="nofollow">Mở để chỉnh</Link>
-              <Link className="btn small secondary" href={`/recipes/${r.slug}`} aria-label={`Xem công thức ${r.title}`}>Xem</Link>
-              <MadeLink className="btn small secondary" href={`/recipes/${r.slug}/dat-lam`} name={r.title} />
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
   )
 }

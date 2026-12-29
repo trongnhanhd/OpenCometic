@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { buyerUpdateOrder, packOrder, sellerUpdateOrder, shipOrder } from '@/app/kits/actions'
 import { ConfirmForm } from '@/components/admin/ConfirmDialog'
 import FeedbackForm from '@/components/FeedbackForm'

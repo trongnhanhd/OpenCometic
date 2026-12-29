@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { useState, useTransition } from 'react'
 import { saveBuyLink } from '@/app/admin/kho/actions'
 import { PLATFORM, readShopUrl, type StoredLink } from '@/lib/buy-links'

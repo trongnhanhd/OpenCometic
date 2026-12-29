@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { useCallback, useState } from 'react'
 import type { PlacedOrder } from '@/app/kits/shop-actions'
 import CopyText from '@/components/CopyText'

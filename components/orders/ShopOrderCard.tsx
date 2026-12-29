@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { cancelKitOrder, receiveKitOrder } from '@/app/cua-toi/don-hang/shop-actions'
 import { ConfirmForm } from '@/components/admin/ConfirmDialog'
 import Icon from '@/components/Icon'

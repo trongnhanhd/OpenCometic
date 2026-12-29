@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { Chart, Swatch } from '@/components/lab/charts'
 import type { TraitNeed } from '@/lib/ingredient-match'
 import { SIGNAL, signalText, type IngSignal } from '@/lib/feedback-insight'

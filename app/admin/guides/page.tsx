@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { redirect } from 'next/navigation'
 import AutoSubmitSearch from '@/components/AutoSubmitSearch'
 import { Pager } from '@/components/NavIcon'

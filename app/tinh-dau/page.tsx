@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import DocLayout from '@/components/DocLayout'
 import {
   ALLERGEN_VI, CAPS, ESSENTIAL_OILS, KIDS_VI, LABEL_THRESHOLD, OXID_VI,

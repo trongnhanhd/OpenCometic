@@ -1,5 +1,7 @@
 /** Bộ kit do OpenCosmetic tự đóng gói từ công thức. Bộ kit thành viên đăng bán nằm ở lib/kits.ts. */
 export const KIT_SIZES = [50, 100, 200]
+/** Máy chủ trả lời quá chậm hoặc lỗi kỹ thuật */
+export const KIT_BUSY = 'Máy chủ đang bận nên chưa tải được bộ kit. Hãy đợi vài giây rồi thử lại'
 export const KIT_DEFAULT_G = 100
 /** Bộ mua kèm. Giá từng bộ là tổng giá các món quản trị nhập ở trang Giá và kho; các món này khớp kit_basic_equipment() trong CSDL. */
 export const KIT_ADDONS = [

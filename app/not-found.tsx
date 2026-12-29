@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 
 export const metadata = { title: 'Không tìm thấy trang', robots: { index: false } }
 

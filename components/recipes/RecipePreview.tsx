@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import LoginLink from '@/components/auth/LoginLink'
 import Icon from '@/components/Icon'
 import PartMark from './PartMark'

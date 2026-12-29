@@ -13,6 +13,7 @@ import {
   type Brief, type Candidate, type DesignData, type DesignIng, type ProductKind, type SortBy,
 } from '@/lib/design'
 import type { DesignPlan } from '@/lib/design-plan'
+import { suggestIngredients } from '@/lib/suggest-ingredients'
 import { autoRole, fnLabel, nextRole } from '@/lib/ingredients'
 import type { LabIngredient } from '@/lib/lab'
 import { EDITOR_STOPS, editorJourney, STOPS, type Act, type StopKey, type Task } from '@/lib/journey'
@@ -25,6 +26,7 @@ import { pickOptions } from '@/lib/ingredient-pick'
 import BriefStep from './recipes/design/BriefStep'
 import ComparePanel, { LegalChip, ViewIngredient, type Target } from './recipes/design/ComparePanel'
 import CostStep from './recipes/design/CostStep'
+import PageSuggest from './recipes/design/PageSuggest'
 import EditorChecks from './recipes/EditorChecks'
 import EditorSteps from './recipes/EditorSteps'
 import { editorChecks, formulaBase, pickBaseOil } from '@/lib/editor-checks'
@@ -407,14 +409,24 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
   )
 
   const failsWith = (list: { name: string; pct: number | null }[]) => checkHazards(list, kind, s.ph_min === '' ? null : Number(s.ph_min)).filter((h) => h.level === 'fail')
+  const hazardRows = (without?: string) => allItems
+    .filter((i) => !without || i.ingredient_id !== without)
+    .map((i) => ({ name: ingById.get(i.ingredient_id)?.inci ?? i.name ?? '', pct: isOpenQs(i, i.ingredient_id) ? null : parseFloat(i.percentage) || null }))
   /** Cảnh báo phối hợp mới xuất hiện nếu đưa nguyên liệu này vào */
-  function conflict(c: Candidate, t: Target) {
-    const now = allItems
-      .filter((i) => !t.row || i.ingredient_id !== t.row.ing.id)
-      .map((i) => ({ name: ingById.get(i.ingredient_id)?.inci ?? i.name ?? '', pct: isOpenQs(i, i.ingredient_id) ? null : parseFloat(i.percentage) || null }))
+  function conflict(c: Pick<Candidate, 'ing' | 'pct'>, t?: Target) {
+    const now = hazardRows(t?.row?.ing.id)
     const had = new Set(failsWith(now).map((h) => h.id))
     return failsWith([...now, { name: c.ing.inci, pct: c.pct }]).find((h) => !had.has(h.id))?.title ?? null
   }
+  /** Gợi ý theo mẫu gần giống, chỉ tính khi đang ở bước Thành phần; null khi dữ liệu chưa tới */
+  const pageSuggest = step === FORMULA_STEP && data && fullList
+    ? suggestIngredients({
+        samples: data.samples ?? [], title: s.title_vi, category: s.category, brief, base, items: dosed, library, limits, prices, owned: ownedSet, missing: roles,
+        // Dòng tự bù nhường chỗ cho chất mới nên không tính là đã dùng
+        room: 100 - total + (filler ? parseFloat(filler.percentage) || 0 : 0),
+        clash: (ing, pct) => conflict({ ing, pct }) !== null,
+      })
+    : null
 
   const procPhases = useMemo(
     () =>
@@ -578,6 +590,7 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
               <button key={x.fn} type="button" className="chip" title={x.why} onClick={() => compare({ fn: x.fn })}>+ {fnLabel(x.fn)}: {x.why}</button>
             ))}
           </div>
+          {!dataFailed && !listFailed && <PageSuggest data={pageSuggest} criteria={criteria} onAdd={addIngredient} />}
           {target && (
             <ComparePanel key={target.row ? `r${target.row.ing.id}` : 'moi'} target={target} onTarget={setTarget} find={find} conflict={conflict} ready={!!data && !!fullList} failed={dataFailed || listFailed}
               onPick={pickCandidate} onAdd={addCandidate} onClose={() => setTarget(null)} criteria={`Theo yêu cầu: ${criteria}`} />

@@ -32,7 +32,7 @@ async function read(): Promise<MarketOpen> {
   }
 }
 
-const cached = sharedCache(read, ['market-open-5'], { revalidate: 300, tags: ['market-open'] })
+const cached = sharedCache(read, ['market-open-5'], { revalidate: 900, tags: ['market-open'] })
 
 /** Phần mua bán nào đã có dữ liệu để hiện trong menu và các trang. Đọc lỗi thì coi như chưa có, để đầu trang luôn hiện được. */
 export async function loadMarketOpen(): Promise<MarketOpen> {

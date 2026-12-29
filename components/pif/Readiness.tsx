@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import { PART_VI, STATUS_VI, progress, type Rule, type Status } from '@/lib/pif'
 

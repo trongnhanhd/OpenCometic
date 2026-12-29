@@ -1,23 +1,20 @@
-import Link from 'next/link'
-import type { SupabaseClient } from '@supabase/supabase-js'
+import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import { getTopIngredients } from '@/lib/api/ingredients.service'
+import { loadTopRated } from '@/lib/home-load'
 
-type Rated = { rating_avg: number; rating_count: number; recipe: { id: string; slug: string; title_vi: string } }
 const vn1 = (n: number) => n.toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 
 /**
  * Bảng xếp hạng gọn trong thư viện mở: công thức theo điểm sao trung bình (hoà thì nhiều đánh giá hơn đứng trước),
  * nguyên liệu theo số công thức đang xuất bản có dùng (lưu đệm 2 giờ, chung nguồn với /api/ingredients/top).
  */
-export default async function RankStrip({ supabase }: { supabase: SupabaseClient }) {
-  const [{ data: ratedData }, usage] = await Promise.all([
-    supabase.from('recipe_facets').select('rating_avg, rating_count, recipe:recipes!inner(id, slug, title_vi)').eq('is_pro', false).not('rating_avg', 'is', null)
-      .order('rating_avg', { ascending: false, nullsFirst: false }).order('rating_count', { ascending: false }).order('title_vi').order('recipe_id').limit(10),
+export default async function RankStrip() {
+  const [rated, usage] = await Promise.all([
+    loadTopRated(),
     // Lỗi thì ẩn bảng nguyên liệu, không làm hỏng cả trang chủ
     getTopIngredients().then((t) => t.items, (e) => { console.error(e); return [] }),
   ])
-  const rated = (ratedData ?? []) as unknown as Rated[]
   const maxUse = Math.max(1, ...usage.map((u) => u.recipeCount))
 
   type Row = { key: string; href: string; name: string; sub: string; value: string; pct: number; /** Liên kết nhỏ cạnh tên */ buy?: string }

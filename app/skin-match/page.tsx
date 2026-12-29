@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import { profileInsights, traitNeeds } from '@/lib/ingredient-match'
 import { MAIN_GROUPS, RANK_GROUPS, avoidCodes, recommendRecipes } from '@/lib/skin-rank'

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import { comedoText } from '@/lib/ingredients'
 import { TIER, type Match } from '@/lib/ingredient-match'

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { IngredientField } from '@/components/IngredientPick'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import Flash from '@/components/Flash'
 import AreaPicker from '@/components/AreaPicker'

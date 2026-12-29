@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { changeStatusAction } from '@/app/recipes/editor-actions'
 import Icon from '@/components/Icon'
 import { AUDIT_CHIP, auditRegions, auditText, type RecipeAudit } from '@/lib/recipe-audit'

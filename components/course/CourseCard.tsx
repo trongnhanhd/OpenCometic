@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import { COURSE_PATH, LESSON_SLUGS } from '@/lib/course/slugs'
 

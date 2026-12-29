@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { CONCERN, label } from '@/lib/labels'
 import { EVIDENCE, buildSkeleton, planActives, type ProfileInput } from '@/lib/skin-research'
 

@@ -3,6 +3,8 @@
  * Hàm thuần, chạy trên trình duyệt; kiểm thử ở scripts/check-design.mts.
  */
 
+import type { Sample } from './suggest-ingredients.ts'
+
 export type Avoid = 'vegan' | 'fragrance_free' | 'nut_free'
 export const AVOID: Record<Avoid, string> = { vegan: 'Thuần chay', fragrance_free: 'Không hương liệu', nut_free: 'Không hạt cây, đậu phộng' }
 
@@ -51,6 +53,8 @@ export type DesignData = {
   areas: LegalArea[]
   /** phổ chống vi sinh của từng chất bảo quản */
   covers?: Record<string, Germ[]>
+  /** mẫu công thức rút gọn, để gợi ý theo sản phẩm gần giống */
+  samples?: Sample[]
 }
 /** Khu vực ai cũng xem được kết luận khi soạn; khu vực khác thuộc gói Pro như trang Pháp lý */
 export const OPEN_AREAS = ['VN', 'ASEAN', 'EU']

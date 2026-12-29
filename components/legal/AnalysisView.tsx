@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Hazards from '@/components/Hazards'
 import HazardRules from '@/components/HazardRules'
 import Icon from '@/components/Icon'

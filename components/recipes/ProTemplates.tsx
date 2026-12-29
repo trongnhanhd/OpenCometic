@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import type { RawParams } from '@/lib/library-filters'
 import { parseTemplateFilters, proFiltersHref, templatesHref } from '@/lib/template-filters'
 import { OPEN_TEMPLATES, PRO_TEMPLATES } from '@/lib/template-list'

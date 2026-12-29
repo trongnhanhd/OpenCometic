@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import ListingForm from '@/components/suppliers/ListingForm'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { notFound, redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'

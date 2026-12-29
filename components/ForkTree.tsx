@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import type { ForkNode, ForkTree as Tree } from '@/lib/recipes'
 import { RECIPE_STATUS, label } from '@/lib/labels'
 

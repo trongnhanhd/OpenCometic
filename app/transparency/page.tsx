@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { createPublicClient } from '@/lib/supabase/server'
 import DocLayout from '@/components/DocLayout'
 import { LICENSE_NAME, LICENSE_URL } from '@/lib/labels'

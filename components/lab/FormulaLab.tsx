@@ -1,8 +1,8 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { useRouter } from 'next/navigation'
-import { useEffect, useMemo, useRef, useState, useTransition, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, useTransition, type FormEvent } from 'react'
 import { createLabProfile } from '@/app/lab/actions'
 import type { BuyMap } from '@/lib/buy-links'
 import { DEFAULT_KIT, withOffer, type Offer } from '@/lib/costing'
@@ -16,11 +16,12 @@ import type { FixPlan, FixProblem } from '@/lib/lab-fix'
 import { CATEGORY, CONCERN, CONCERN_SHORT, PREFERENCE, PREFERENCE_SHORT, SENSITIVITY, SKIN_TYPE, label } from '@/lib/labels'
 import { PLAN_CAPS } from '@/lib/plans'
 import { calculateLiveFormulaSkinMatch, type LiveTip } from '@/lib/live-skin-match'
-import { ACTIVES, buildSkeleton, type ProfileInput } from '@/lib/skin-research'
+import { ACTIVES, type ProfileInput } from '@/lib/skin-research'
 import {
   SEVERITY_LABEL, activeDoses, buildWarnings, encodeRows, mergeRows, traitDoses,
   type LabData, type LabIngredient, type LabRow, type ProductType, type Warning,
 } from '@/lib/lab'
+import type { SuggestedFormula } from '@/lib/formula-suggest'
 import type { LoginWhy } from '@/lib/login-prompt'
 import { rememberDraft, rememberLab, takeDraft } from '@/lib/lab-memory'
 import { CostCard, WeighCard } from './BatchBlock'
@@ -33,6 +34,7 @@ import KitDrawer from '../kit/KitDrawer'
 import MadeLink from '../made/MadeLink'
 import { IconFace } from '../recipes/IconTool'
 import FixAdvice from './FixAdvice'
+import FormulaSuggest from './FormulaSuggest'
 import FixPanel from './FixPanel'
 import FixReview from './FixReview'
 import IngredientPick, { loadFullList } from '../IngredientPick'
@@ -77,8 +79,6 @@ export default function FormulaLab(props: {
   owned: string[]
   buyLinks: BuyMap
   loggedIn: boolean
-  /** Hiện khi bảng tính còn trống */
-  starters?: ReactNode
   pro: boolean
   /** Vừa đăng nhập từ nút Đi chợ cho mẻ thử: mở sẵn ngăn kéo bộ kit */
   openKit: boolean
@@ -253,7 +253,6 @@ export default function FormulaLab(props: {
    */
   const [undo, setUndo] = useState<Undo | null>(null)
   const remember = (after: LabRow[], u: { note: string } & UndoAt) => { setUndo({ rows, phText, after, prev: undo?.after === rows ? undo : null, ...u }); setFixing(null) }
-  const [needConcern, setNeedConcern] = useState(false)
   const problem = useMemo((): FixProblem => ({ rows, ph, pt, category, airborne, profile, data, rules: rules && legal }), [rows, ph, pt, category, airborne, profile, data, rules, legal])
   // Đủ danh sách nguyên liệu và giới hạn pháp lý mới tính, không thì cách sửa thiếu chất để thay
   const fixReady = (!!full || loadFailed) && (!!rules || rulesFailed)
@@ -279,15 +278,13 @@ export default function FormulaLab(props: {
     setPhText(undo.phText)
     setUndo(undo.prev && { ...undo.prev, after: back })
   }
-  const loadSkeleton = async () => {
-    const sk = buildSkeleton(profile)
-    // Khung có thể dùng nguyên liệu chưa kịp tải: chờ danh sách đầy đủ
-    const known = new Set((await loadFullList().then((l) => { setFull(l); setLoadFailed(false); return l }, () => data.ingredients)).map((i) => i.id))
-    const list = sk.phases.flatMap((p) => p.items).filter((it) => known.has(it.id) && (it.pct !== 'qs' || it.id === 'ing_aqua'))
-    const fixed = list.reduce((s, it) => s + (typeof it.pct === 'number' ? it.pct : 0), 0)
-    loadRows(list.map((it) => ({ id: it.id, pct: it.pct === 'qs' ? Math.round((100 - fixed) * 1000) / 1000 : it.pct })))
-    setPt('leave_on')
-    setPhText(vn((sk.ph[0] + sk.ph[1]) / 2, 2))
+  /** Đưa công thức trang gợi ý vào bảng, hoàn tác được */
+  const applyFormula = (f: SuggestedFormula & { rows: { id: string; pct: number }[] }) => {
+    const after = loadRows(f.rows)
+    setPhText(f.ph === null ? '' : vn(f.ph))
+    remember(after, { note: `Đã đưa “${f.name}” vào bảng. Đây là điểm bắt đầu: xem cảnh báo và chỉnh tỷ lệ trước khi làm.`, at: 'formula' })
+    // Gợi ý nằm ở đầu trang: đưa người dùng tới bảng vừa điền
+    setTimeout(() => document.getElementById('lab-cong-thuc')?.scrollIntoView({ block: 'start' }), 0)
   }
   const pickProfile = (id: string) => {
     setProfileId(id)
@@ -415,6 +412,7 @@ export default function FormulaLab(props: {
     <div className="lab">
       {props.loggedIn && items.length > 0 && <KitDrawer source={{ formula: items.map((x) => ({ id: x.ing.id, pct: x.pct })) }} title="Công thức đang thử" grams={batchG} selfBuyHref={shoppingHref} openNow={props.openKit} />}
       <div className="lab-form">
+        <FormulaSuggest profile={profile} profileName={profileName} pt={pt} category={category} empty={!rows.length} onUse={applyFormula} />
         {/* Hồ sơ */}
         <fieldset className="card lab-card">
           <legend>1. Hồ sơ da</legend>
@@ -465,13 +463,11 @@ export default function FormulaLab(props: {
         </fieldset>
 
         {/* Công thức */}
-        <fieldset className="card lab-card lab-formula">
+        <fieldset className="card lab-card lab-formula" id="lab-cong-thuc">
           <legend>2. Công thức</legend>
-          <div className="icon-tools lab-top">
-            <button type="button" className="ico-tool" aria-label="Nạp khung gợi ý theo hồ sơ" onClick={() => { if (profile.concerns.length) void loadSkeleton(); setNeedConcern(!profile.concerns.length) }}><IconFace icon="auto_awesome" text="Nạp khung gợi ý theo hồ sơ" /></button>
-            {rows.length > 0 && <button type="button" className="ico-tool" aria-label="Xoá hết" onClick={clearAll}><IconFace icon="delete" text="Xoá hết" /></button>}
-          </div>
-          {needConcern && !profile.concerns.length && <p className="small notice m-0" role="status">Chọn ít nhất một vấn đề da ở phần 1 trước, máy mới biết nạp khung nào.</p>}
+          {rows.length > 0 && <div className="icon-tools lab-top">
+            <button type="button" className="ico-tool" aria-label="Xoá hết" onClick={clearAll}><IconFace icon="delete" text="Xoá hết" /></button>
+          </div>}
           {props.source && <p className="small muted">Đang phân tích: {props.source}</p>}
           <div className="lab-grid2">
             <label className="small">Loại sản phẩm<br />
@@ -538,13 +534,10 @@ export default function FormulaLab(props: {
 
       <div className="lab-results" aria-live="polite">
         {!items.length ? (
-          <>
           <section className="card lab-empty">
             <h3>Chưa có thành phần</h3>
-            <p className="small">Chọn vấn đề da rồi bấm <Icon name="auto_awesome" /> <strong>Nạp khung gợi ý theo hồ sơ</strong> ở đầu phần 2, hoặc tự thêm nguyên liệu và tỷ lệ. Điểm, biểu đồ và cảnh báo cập nhật ngay khi bạn sửa.</p>
+            <p className="small">Chọn vấn đề da rồi bấm <strong>Dùng</strong> ở một công thức gợi ý đầu trang, hoặc tự thêm nguyên liệu và tỷ lệ. Điểm, biểu đồ và cảnh báo cập nhật ngay khi bạn sửa.</p>
           </section>
-          {props.starters}
-          </>
         ) : (
           <>
             {(warnings.length > 0 || (undo?.after === rows && undo.at === 'warnings')) && (

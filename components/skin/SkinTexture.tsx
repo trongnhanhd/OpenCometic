@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import { SENSORY, absorption, sensory, structure } from '@/lib/optimize'
 import { bandsFor, ctxFromProfile, ctxText, skinFactor } from '@/lib/optimize-ctx'
