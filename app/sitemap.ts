@@ -4,7 +4,7 @@ import { OPEN_TEMPLATES } from '@/lib/template-list'
 import { GENTLE_PATH, OPEN_GENTLE } from '@/lib/gentle-list'
 import { POSTS, postDate, postHref } from '@/lib/blog'
 import { LESSONS, lessonHref } from '@/lib/course'
-import { ING_FUNCTION } from '@/lib/ingredients'
+import { CORE_FUNCTION } from '@/lib/ingredients'
 import { inSitemap } from '@/lib/ingredient-articles'
 import { readAll } from '@/lib/read-all'
 import { SITE_URL, SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
@@ -54,7 +54,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const g of OPEN_GENTLE) pages.push({ url: `${SITE_URL}${GENTLE_PATH}/${g.slug}`, changeFrequency: 'monthly', priority: 0.6 })
   for (const l of LESSONS) pages.push({ url: `${SITE_URL}${lessonHref(l.slug)}`, changeFrequency: 'monthly', priority: 0.8 })
   for (const p of POSTS) pages.push({ url: `${SITE_URL}${postHref(p)}`, lastModified: postDate(p), changeFrequency: 'monthly', priority: 0.8 })
-  for (const f of Object.keys(ING_FUNCTION)) pages.push({ url: `${SITE_URL}/ingredients?fn=${f}`, changeFrequency: 'weekly', priority: 0.6 })
+  for (const f of Object.keys(CORE_FUNCTION)) pages.push({ url: `${SITE_URL}/ingredients?fn=${f}`, changeFrequency: 'weekly', priority: 0.6 })
   // Chưa cấu hình Supabase (vd. lần build đầu): chỉ trả các trang tĩnh
   if (!SUPABASE_URL || !SUPABASE_KEY) return pages
 

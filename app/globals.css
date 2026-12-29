@@ -2186,6 +2186,7 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .ing-list [aria-selected='true'] { background: var(--surface-low); }
 .ing-list .ing-list-head { font-size: var(--t-xs); font-weight: 600; color: var(--muted); }
 .ing-ban { margin-left: 0.35rem; font-size: var(--t-xs); font-weight: 600; color: var(--danger); white-space: nowrap; }
+.ing-tag { margin-left: 0.35rem; font-size: var(--t-xs); font-weight: 600; color: var(--muted); white-space: nowrap; }
 .lab-rows .num { text-align: right; width: 5.5rem; }
 .lab-rows input.pct { width: 5rem; text-align: right; font-variant-numeric: tabular-nums; }
 .lab-rows .icon-btn { font-size: var(--t-lg); line-height: 1; padding: 0.3rem 0.5rem; background: none; border: 0; color: var(--muted); cursor: pointer; }
@@ -4941,3 +4942,12 @@ html, body, :is(a, button, summary, label, input, select, textarea) { touch-acti
 .tap-progress { position: fixed; z-index: 70; top: 0; left: 0; right: 0; height: calc(3px + env(safe-area-inset-top)); overflow: hidden; pointer-events: none; }
 .tap-progress::before { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: var(--accent); transform-origin: left; animation: dang-mo 8s cubic-bezier(0.1, 0.7, 0.2, 1) both; }
 @keyframes dang-mo { from { transform: scaleX(0.08); } to { transform: scaleX(0.94); } }
+
+/* Biểu mẫu đề xuất nguyên liệu: chức năng chia nhóm và gợi ý tên (components/ingredients/ProposeNames.tsx) */
+.propose-fns > div + div { margin-top: 0.7rem; } .propose-fns p { margin: 0 0 0.3rem; }
+.propose-tips { display: grid; gap: 0.5rem; padding: 0.75rem; border-radius: var(--radius-sm); background: var(--surface-low); }
+.propose-tips ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.propose-tips button { display: grid; gap: 0.1rem; width: 100%; height: 100%; padding: 0.5rem 0.65rem; text-align: left; overflow-wrap: anywhere; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); cursor: pointer; }
+.propose-tips button:is(:hover, [aria-pressed='true']) { border-color: var(--accent); }
+.propose-tips strong { font-size: var(--t-sm); }
+.propose-dup { display: flex; gap: 0.4rem; align-items: flex-start; }

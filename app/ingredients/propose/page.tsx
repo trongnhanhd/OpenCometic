@@ -2,7 +2,7 @@ import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
-import { ING_FUNCTION, ING_PHASE } from '@/lib/ingredients'
+import ProposeNames from '@/components/ingredients/ProposeNames'
 import { PROPOSAL_SELECT, PROPOSAL_STATUS, type Proposal } from '@/lib/proposals'
 import { fmtTime } from '@/lib/forum'
 import { proposeIngredient, withdrawProposal } from './actions'
@@ -31,31 +31,9 @@ export default async function ProposePage() {
         <div className="empty-state"><Icon name="science" /><p><Link className="btn pill" href="/login?next=/ingredients/propose">Đăng nhập để đề xuất</Link></p></div>
       ) : (
         <form action={proposeIngredient} className="card post-form">
-          <div className="form-row">
-            <label className="field"><span>Tên tiếng Việt *</span><input name="name_vi" required minLength={2} maxLength={120} /></label>
-            <label className="field"><span>Tên tiếng Anh</span><input name="name_en" maxLength={120} /></label>
-          </div>
-          <label className="field"><span>Tên INCI *</span><input name="inci_name" required minLength={2} maxLength={200} placeholder="Ví dụ: Centella Asiatica Extract" /></label>
-          <fieldset className="plain-fieldset">
-            <legend>Chức năng</legend>
-            <div className="check-chips roomy">
-              {Object.entries(ING_FUNCTION).map(([k, v]) => (
-                <label key={k} className="check-chip"><input type="checkbox" name="functions" value={k} /> <span>{v}</span></label>
-              ))}
-            </div>
-          </fieldset>
-          <div className="form-row three">
-            <label className="field"><span>Pha thêm vào</span>
-              <select name="phase_hint" defaultValue="">
-                <option value="">Không rõ</option>
-                {Object.entries(ING_PHASE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-              </select>
-            </label>
-            <label className="field"><span>Liều từ (%)</span><input name="typical_use_min" inputMode="decimal" /></label>
-            <label className="field"><span>đến (%)</span><input name="typical_use_max" inputMode="decimal" /></label>
-          </div>
-          <label className="field"><span>Ghi chú: công dụng, lưu ý an toàn, nơi mua</span><textarea name="notes" maxLength={2000} rows={4} /></label>
-          <label className="field"><span>Nguồn tham khảo (liên kết)</span><input name="source_url" type="url" maxLength={500} placeholder="https://" /></label>
+          <ProposeNames>
+            <label className="field"><span>Ghi chú: công dụng, lưu ý an toàn, nơi mua</span><textarea name="notes" maxLength={2000} rows={4} /></label>
+          </ProposeNames>
           <div className="form-foot"><button className="btn pill" type="submit">Gửi đề xuất</button></div>
         </form>
       )}
