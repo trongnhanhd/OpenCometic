@@ -78,8 +78,8 @@ export default async function BuyLinks({ supabase, kind }: { supabase: Db; kind:
         {plain > 0 && <p className="notice small">{count(plain)} link là link sản phẩm thường, bấm vào vẫn tới shop nhưng nhiều khả năng không tính hoa hồng cho bạn. Đổi sang link tạo trong tài khoản tiếp thị của bạn.</p>}
         {shopRows.length > 0 && (
           <div className="table-wrap data-table mb-l"><table>
-            <thead><tr><th>Shop</th><th className="num">Số món</th><th className="num">Link thường</th><th className="num">Lượt bấm</th></tr></thead>
-            <tbody>{shopRows.map((s) => <tr key={`${s.platform}-${s.name}`}><td><strong>{s.name}</strong><div className="row-sub">{PLATFORM[s.platform]}</div></td><td className="num">{count(s.items)}</td><td className="num">{count(s.plain)}</td><td className="num">{count(s.clicks)}</td></tr>)}</tbody>
+            <thead><tr><th>Shop</th><th className="num">{DAYS} ngày qua</th></tr></thead>
+            <tbody>{shopRows.map((s) => <tr key={`${s.platform}-${s.name}`}><td><strong>{s.name}</strong><div className="row-sub">{PLATFORM[s.platform]} · {count(s.items)} món{s.plain > 0 && ` · ${count(s.plain)} link thường`}</div></td><td className="num">{count(s.clicks)} lượt bấm</td></tr>)}</tbody>
           </table></div>
         )}
         {error ? <p className="error">Chưa đọc được danh sách link. Tải lại trang để thử lại.</p> : items.length === 0 ? <p className="muted">Chưa có link nào. Thêm link đầu tiên ở trên.</p> : (
