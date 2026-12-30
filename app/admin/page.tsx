@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation'
 import { loadMarketOpen } from '@/lib/market-open'
 import { formatVnd } from '@/lib/labels'
 import { TO_SHIP } from '@/lib/kit-orders'
-import { getViewer } from '@/lib/supabase/server'
+import { getViewer, loadWork } from '@/lib/supabase/server'
 import AdminOverview, { type AdminStats, type OrderToPack } from '@/components/admin/AdminOverview'
 import Flash from '@/components/Flash'
 import Icon, { type IconName } from '@/components/Icon'
@@ -26,28 +26,13 @@ export default async function AdminPage() {
   }
 
   const count = (table: string) => supabase.from(table).select('id', { count: 'exact', head: true })
-  const pendingOf = () => count('recipes').eq('status', 'pending_review')
   // Chạy cùng lúc: nối đuôi nhau thì trang chờ đủ chừng ấy lượt đi về máy chủ dữ liệu
   const [
-    { count: openReports }, { count: pendingProposals }, { count: pendingSubs }, { count: openAppeals }, { count: pendingSupplierRows }, { count: pendingClaims },
-    { count: pendingPosts }, { count: openWarnings }, { count: openNominations }, { count: pendingPhotos }, { count: openDisputes },
-    { count: pendingRecipes }, { count: takenDown }, { data: events }, { data: profiles },
+    work, { data: events }, { data: profiles },
     // Khu mua bán chưa có dữ liệu thì ẩn với mọi người; ở đây luôn có đường vào để tạo mục đầu tiên
     market, { data: plans }, { count: pendingOrders }, { data: packing, count: kitsToShip }, { data: stats },
   ] = await Promise.all([
-    count('content_reports').eq('status', 'open'),
-    count('ingredient_proposals').eq('status', 'pending'),
-    count('ingredient_substitutes').eq('status', 'pending'),
-    count('appeals').eq('status', 'open'),
-    count('suppliers').eq('status', 'pending'),
-    count('supplier_claims').eq('status', 'pending'),
-    count('forum_posts').eq('status', 'pending'),
-    count('safety_warnings').in('status', ['pending_review', 'needs_changes']),
-    count('moderator_nominations').eq('status', 'open'),
-    count('recipe_photos').eq('status', 'pending'),
-    count('kit_disputes').eq('status', 'open'),
-    pendingOf().is('published_at', null),
-    pendingOf().not('published_at', 'is', null),
+    loadWork(),
     supabase
       .from('moderation_events')
       .select('id, entity_type, entity_id, from_status, to_status, note, created_at, actor:profiles(display_name)')
@@ -61,7 +46,6 @@ export default async function AdminPage() {
     supabase.from('kit_orders').select('id, kind, quantity, payment_code, recipe_title, note, batch_size_gram, payment_method, created_at, maker_name', { count: 'exact' }).or(TO_SHIP).order('created_at').limit(5),
     isAdmin ? supabase.rpc('get_admin_dashboard_stats') : Promise.resolve({ data: null }),
   ])
-  const pendingSuppliers = (pendingSupplierRows ?? 0) + (pendingClaims ?? 0)
   type E = { id: number; entity_type: string; entity_id: string; from_status: string | null; to_status: string; note: string | null; created_at: string; actor: { display_name: string } | null }
 
   const planHint = [
@@ -75,24 +59,9 @@ export default async function AdminPage() {
     { href: '/kits', title: 'Bộ kit', icon: 'inventory_2', open: market.kits },
   ]
 
-  // Mỗi ô dẫn thẳng tới danh sách cần xử lý
-  const queues: { href: string; title: string; hint: string; icon: IconName; count: number | null; admin?: boolean }[] = [
-    { href: !pendingRecipes && takenDown ? '/admin/recipes?nhom=da-go' : '/admin/recipes', title: 'Công thức', hint: takenDown ? `chờ duyệt, ${takenDown} đã gỡ` : 'chờ duyệt', icon: 'menu_book', count: pendingRecipes },
-    { href: '/admin/warnings', title: 'Cảnh báo an toàn', hint: 'cần xử lý', icon: 'gavel', count: openWarnings },
-    { href: '/admin/reports', title: 'Báo cáo vi phạm', hint: 'đang mở', icon: 'warning', count: openReports },
-    { href: '/admin/photos', title: 'Ảnh thành phẩm', hint: 'chờ duyệt', icon: 'face', count: pendingPhotos },
-    { href: !pendingProposals && pendingSubs ? '/admin/ingredients#thay-the' : '/admin/ingredients', title: 'Đề xuất nguyên liệu', hint: 'chờ duyệt', icon: 'science', count: (pendingProposals ?? 0) + (pendingSubs ?? 0) },
-    { href: !pendingSupplierRows && pendingClaims ? '/admin/suppliers#lien-ket' : '/admin/suppliers', title: 'Cửa hàng', hint: 'chờ duyệt, liên kết', icon: 'storefront', count: pendingSuppliers },
-    { href: '/admin/community', title: 'Tin luật, tin tức', hint: 'chờ đối chiếu nguồn', icon: 'forum', count: pendingPosts },
-    { href: '/admin/disputes', title: 'Khiếu nại đơn hàng', hint: 'đang mở', icon: 'local_shipping', count: openDisputes },
-    { href: '/admin/don-hang', title: 'Đơn hàng', hint: 'cần làm và gửi', icon: 'inventory_2', count: kitsToShip, admin: true },
-    { href: '/admin/appeals', title: 'Kháng nghị', hint: 'đang chờ', icon: 'history', count: openAppeals, admin: true },
-    { href: '/admin/nominations', title: 'Đề cử điều hành viên', hint: 'đang mở', icon: 'groups', count: openNominations, admin: true },
-  ]
-
-  const mine = queues.filter((q) => !q.admin || isAdmin)
-  const busy = mine.filter((q) => q.count)
-  const idle = mine.filter((q) => !q.count)
+  // Mỗi ô dẫn thẳng tới danh sách cần xử lý (lib/admin-work.ts)
+  const busy = (work ?? []).filter((w) => w.count > 0)
+  const idle = (work ?? []).filter((w) => !w.count)
 
   return (
     <div>
@@ -102,10 +71,11 @@ export default async function AdminPage() {
       </header>
       <Flash />
       {isAdmin && <AdminOverview stats={stats as AdminStats | null} orders={(packing ?? []) as OrderToPack[]} toPack={kitsToShip ?? 0} />}
+      {!work && <p className="error">Chưa đọc được việc đang chờ. Tải lại trang để thử lại.</p>}
       {busy.length > 0 && (
         <nav className="tile-grid queue-grid" aria-label="Việc cần xử lý">
           {busy.map((q) => (
-            <Link key={q.title} className="shortcut has-count" href={q.href}>
+            <Link key={q.key} className="shortcut has-count" href={q.href}>
               <Icon name={q.icon} />
               <span><strong>{q.title}</strong><span className="small muted">{q.count} {q.hint}</span></span>
               <span className="queue-count" aria-hidden="true">{q.count}</span>
@@ -116,7 +86,7 @@ export default async function AdminPage() {
       {idle.length > 0 && (
         <nav className="queue-idle small" aria-label="Không có việc chờ">
           <span className="muted">{busy.length > 0 ? 'Không có việc chờ:' : 'Không có việc nào đang chờ.'}</span>
-          {idle.map((q) => <Link key={q.title} href={q.href}><Icon name={q.icon} /> {q.title}</Link>)}
+          {idle.map((q) => <Link key={q.key} href={q.href}><Icon name={q.icon} /> {q.title}</Link>)}
         </nav>
       )}
 

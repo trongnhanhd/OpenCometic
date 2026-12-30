@@ -2,6 +2,7 @@ import { createServerClient } from '@supabase/ssr'
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
 import { cache } from 'react'
+import { workItems, type WorkCounts } from '../admin-work'
 import { isFuture } from '../labels'
 import { SUPABASE_KEY, SUPABASE_URL, assertEnv } from './env'
 
@@ -78,4 +79,13 @@ export const getViewer = cache(async () => {
 export const loadUnread = cache(async () => {
   const { supabase, userId } = await getAuth()
   return userId ? Number((await supabase.rpc('unread_notifications')).data ?? 0) : 0
+})
+
+/** Việc đang chờ ban quản trị, chung cho chuông, trang Thông báo, menu quản trị và /admin. Người khác: danh sách rỗng, không tốn lượt hỏi. null: chưa đọc được. */
+export const loadWork = cache(async () => {
+  const { supabase, isStaff } = await getViewer()
+  if (!isStaff) return []
+  const { data, error } = await supabase.rpc('staff_work')
+  if (error) console.error(`staff_work: ${error.message}`)
+  return error ? null : workItems(data as WorkCounts)
 })
