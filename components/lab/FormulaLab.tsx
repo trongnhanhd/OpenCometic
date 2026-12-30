@@ -414,7 +414,7 @@ export default function FormulaLab(props: {
     <div className="lab">
       {props.loggedIn && items.length > 0 && <KitDrawer source={{ formula: items.map((x) => ({ id: x.ing.id, pct: x.pct })) }} title="Công thức đang thử" grams={batchG} selfBuyHref={shoppingHref} openNow={props.openKit} />}
       <div className="lab-form">
-        <FormulaSuggest profile={profile} profileName={profileName} pt={pt} category={category} empty={!rows.length} first={openNew ? null : props.suggested} onUse={applyFormula} />
+        <FormulaSuggest profile={profile} profileName={profileName} pt={pt} category={category} first={openNew ? null : props.suggested} onUse={applyFormula} />
         {/* Hồ sơ */}
         <fieldset className="card lab-card">
           <legend>1. Hồ sơ da</legend>
@@ -538,7 +538,7 @@ export default function FormulaLab(props: {
         {!items.length ? (
           <section className="card lab-empty">
             <h3>Chưa có thành phần</h3>
-            <p className="small">Chọn vấn đề da rồi bấm <strong>Dùng</strong> ở một công thức gợi ý đầu trang, hoặc tự thêm nguyên liệu và tỷ lệ. Điểm, biểu đồ và cảnh báo cập nhật ngay khi bạn sửa.</p>
+            <p className="small">Mở <strong>OpenCosmetic gợi ý riêng cho bạn</strong> rồi bấm <strong>Dùng</strong> ở một công thức, hoặc tự thêm nguyên liệu và tỷ lệ. Điểm, biểu đồ và cảnh báo cập nhật ngay khi bạn sửa.</p>
           </section>
         ) : (
           <>
