@@ -1,12 +1,10 @@
 /**
  * Lựa chọn của khách về việc báo kết quả quảng cáo cho TikTok, chỉ dùng trên trang đích. Chưa đồng ý thì không tải gì và không gửi gì.
- * Trình duyệt nhớ lựa chọn (localStorage oc-ads-2); đổi lại được ở trang Quyền riêng tư (components/campaign/AdsChoice.tsx).
+ * Trình duyệt nhớ lựa chọn (localStorage oc-ads); đổi lại được ở trang Quyền riêng tư (components/campaign/AdsChoice.tsx).
  */
-import { e164, type AdProps } from './campaign.ts'
 import { browserSaysNo } from './ux-record.ts'
 
-// Đổi nội dung câu hỏi thì đổi khoá, để ai đã trả lời câu cũ được hỏi lại
-const KEY = 'oc-ads-2'
+const KEY = 'oc-ads'
 export type AdsChoice = 'yes' | 'no' | null
 export const adsChoice = (): AdsChoice => {
   if (browserSaysNo()) return 'no'
@@ -21,7 +19,7 @@ export function setAdsChoice(v: AdsChoice) {
 export const listenAds = (cb: () => void) => { window.addEventListener(KEY, cb); return () => window.removeEventListener(KEY, cb) }
 
 type Queue = unknown[] & Record<string, unknown>
-type Ttq = Queue & { track: (event: string, data: object, options: { event_id: string }) => void; identify: (who: object) => void; page: () => void }
+type Ttq = Queue & { track: (event: string, data: object, options: { event_id: string }) => void; page: () => void }
 type PixelWindow = Window & { ttq?: Ttq; TiktokAnalyticsObject?: string }
 const METHODS = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group', 'enableCookie', 'disableCookie', 'holdConsent', 'revokeConsent', 'grantConsent']
 let clickId: string | undefined
@@ -61,16 +59,6 @@ export function adsContext() {
   const ttp = document.cookie.match(/(?:^|; )_ttp=([^;]+)/)?.[1]
   return { ttclid: clickId, ttp, url: location.href }
 }
-export function adsTrack(event: string, event_id: string, props: AdProps) {
-  if (adsChoice() === 'yes') (window as PixelWindow).ttq?.track(event, props, { event_id })
-}
-
-const sha256 = async (v: string) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)))].map((b) => b.toString(16).padStart(2, '0')).join('')
-/** Email và số Zalo được mã hoá ngay trên máy khách rồi mới đưa cho Pixel; gọi trước adsTrack. Cùng cách mã hoá với hashWho ở lib/tiktok-events.ts */
-export async function adsIdentify(email: string, phone?: string | null) {
-  const { ttq } = window as PixelWindow
-  if (adsChoice() !== 'yes' || !ttq) return
-  try {
-    ttq.identify({ email: await sha256(email.trim().toLowerCase()), ...(phone && { phone_number: await sha256(e164(phone)) }) })
-  } catch { /* trang không chạy qua https thì trình duyệt không cho mã hoá: bỏ qua phần đối chiếu */ }
+export function adsTrack(event: string, event_id: string) {
+  if (adsChoice() === 'yes') (window as PixelWindow).ttq?.track(event, {}, { event_id })
 }

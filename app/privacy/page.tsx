@@ -65,9 +65,8 @@ export default function Privacy() {
           Khi bạn mở trang <a href="/dat-cong-thuc-mien-phi">Nhận công thức miễn phí</a> từ TikTok, trang hỏi bạn có cho phép báo TikTok biết quảng cáo có ích hay không. Bấm Không, hoặc không bấm gì, thì trang không tải mã của TikTok và không gửi gì; mọi thứ khác vẫn như nhau.
         </p>
         <ul>
-          <li>Khi bạn cho phép, TikTok nhận được: việc bạn đã mở trang, đã gửi biểu mẫu, đã xác nhận email; nhóm bạn chọn (người dùng mỹ phẩm, người học, Spa, chuyên gia) và giá trị ước tính của nhóm đó; mã lượt bấm quảng cáo; địa chỉ trang đó, địa chỉ IP và loại trình duyệt. TikTok là dịch vụ nước ngoài và có thể đặt cookie trên trình duyệt của bạn.</li>
-          <li>Email và số Zalo (nếu có) được mã hoá một chiều bằng SHA-256 rồi mới gửi. TikTok không đọc ngược ra được, nhưng so được với tài khoản TikTok đăng ký bằng cùng email hoặc số điện thoại, để biết quảng cáo nào đã đưa bạn tới.</li>
-          <li>Chúng tôi không gửi cho TikTok tên, loại da hay câu trả lời của bạn.</li>
+          <li>Khi bạn cho phép, TikTok nhận được: việc bạn đã mở trang, đã nhận công thức, đã xác nhận email; mã lượt bấm quảng cáo; địa chỉ trang đó, địa chỉ IP và loại trình duyệt. TikTok là dịch vụ nước ngoài và có thể đặt cookie trên trình duyệt của bạn.</li>
+          <li>Chúng tôi không gửi cho TikTok tên, email, số điện thoại, loại da hay câu trả lời của bạn.</li>
           <li>Chỉ trang nhận công thức có phần này. Các trang khác không tải mã của TikTok.</li>
         </ul>
         <AdsChoice />

@@ -1,8 +1,7 @@
 /** Kiểm thử trang nhận công thức miễn phí (lib/campaign.ts, lib/tiktok-events.ts): node scripts/check-campaign.mts */
-import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import {
-  CAMPAIGN_PATH, CONSENT, FAQ, GIFT_SLUGS, LEAD_VALUE, MAKER_FACTS, SAMPLE_SLUG, SEGMENTS, SEGMENT_KEYS, TIKTOK_EVENT, adProps, answerLabels, arrivalOf, campaignHref, cleanAnswers, cleanCode, cleanLead, cleanPhone, cleanZalo, consentOf, e164, eventId, isClient, isLeadError, needsPhone, nextStep, pickSlug, segmentFromLink, zaloHref, zaloText,
+  CAMPAIGN_PATH, CONSENT, FAQ, GIFT_SLUGS, MAKER_FACTS, SAMPLE_SLUG, SEGMENTS, SEGMENT_KEYS, TIKTOK_EVENT, answerLabels, arrivalOf, campaignHref, cleanAnswers, cleanCode, cleanLead, cleanPhone, cleanZalo, consentOf, eventId, isClient, isLeadError, needsPhone, nextStep, pickSlug, segmentFromLink, zaloHref, zaloText,
   type Answers, type Client,
 } from '../lib/campaign.ts'
 import { emailHint, mailbox } from '../lib/email-hint.ts'
@@ -11,7 +10,7 @@ import { gentleBySlug, isProGentle } from '../lib/gentle-list.ts'
 import { gentleDifficulty, needsHeat } from '../lib/gentle-library.ts'
 import { QUIZ_TYPES } from '../lib/skin-quiz.ts'
 import { CLIENT_DESK, CLIENT_TAG, cleanMaker, deliveryLab, makerLine, phasesOf, type Delivery } from '../lib/workspace.ts'
-import { cleanAds, hashWho, sendTikTok, tiktokBody } from '../lib/tiktok-events.ts'
+import { cleanAds, sendTikTok, tiktokBody } from '../lib/tiktok-events.ts'
 
 let failed = 0
 const ok = (cond: boolean, msg: string) => { if (!cond) { failed++; console.log(`  ✗ ${msg}`) } }
@@ -118,15 +117,6 @@ same(cleanAds({ ttclid: '<b>', url: 'https://khac.com/?a=1' }, 'https://opencome
 const body = tiktokBody({ pixel: 'PIXEL12345', event: TIKTOK_EVENT.form, id: eventId('abc', 'form'), ip: '1.2.3.4', agent: 'UA', ads, at: 1_700_000_000_000 })
 same(body, { event_source: 'web', event_source_id: 'PIXEL12345', data: [{ event: 'SubmitForm', event_id: 'abc-form', event_time: 1_700_000_000, user: { ttclid: 'E.C.P.abc-1', ttp: 'xyz_1', ip: '1.2.3.4', user_agent: 'UA' }, page: { url: ads.url } }] }, 'gói gửi TikTok')
 ok(eventId('abc', 'form') !== eventId('abc', 'join'), 'hai bước phải khác mã')
-// Email và số Zalo: chuẩn hoá rồi mới mã hoá, không bao giờ gửi chữ gốc. Giá trị chỉ tính ở bước xác nhận email
-const sha = (v: string) => createHash('sha256').update(v).digest('hex')
-same(hashWho(' Lan@Gmail.com ', '0912345678'), { email: sha('lan@gmail.com'), phone: sha('+84912345678') }, 'mã hoá email, số điện thoại')
-same([hashWho('', null), e164('0912345678')], [{}, '+84912345678'], 'thiếu thì bỏ')
-const rich = tiktokBody({ pixel: 'PIXEL12345', event: TIKTOK_EVENT.join, id: 'abc-join', ads, who: hashWho('lan@gmail.com', '0912345678'), props: adProps('spa_brand', 'join') })
-same(rich.data[0].properties, { description: 'client:spa_brand', value: 100000, currency: 'VND' }, 'giá trị của nhóm Spa')
-ok(!/lan@|0?912345678/.test(JSON.stringify(rich)), 'email hay số điện thoại chưa mã hoá lọt vào gói gửi')
-same([adProps('spa_brand', 'form'), adProps('maker', 'join')], [{ description: 'client:spa_brand' }, { description: 'maker' }], 'không tính giá trị hai lần, chuyên gia không có giá trị')
-same(LEAD_VALUE, { spa_brand: 100000, learner: 70000, personal_user: 30000 }, 'giá trị ước tính')
 // Gửi thật tới một máy chủ giả: có khoá mới gửi, máy bận thì thử lại, sai dữ liệu thì thôi
 const event = { pixel: 'PIXEL12345', event: 'SubmitForm', id: 'abc-form', ads }
 const realFetch = globalThis.fetch, realError = console.error

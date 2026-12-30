@@ -148,7 +148,7 @@ export default async function CampaignAdmin({ searchParams }: { searchParams: Pr
           </div>
           <p className="small muted m-0">
             Khoá Events API nằm ở biến <code>TIKTOK_EVENTS_ACCESS_TOKEN</code> trên máy chủ: {serverKey ? 'đã có' : 'chưa có, nên mới chỉ gửi được từ trình duyệt của khách'}.
-            Trong TikTok Events Manager hãy tắt Automatic Advanced Matching: trang đã tự mã hoá và gửi email, số Zalo của khách đã đồng ý, nên không cần Pixel tự đọc ô khách gõ.
+            Trong TikTok Events Manager hãy tắt Automatic Advanced Matching, để Pixel không tự đọc email khách gõ.
           </p>
           <div><button className="btn pill" type="submit">Lưu</button></div>
         </form>

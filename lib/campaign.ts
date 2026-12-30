@@ -244,14 +244,6 @@ export const FAQ: [string, string][] = [
 /** Mã sự kiện giống nhau ở trình duyệt và máy chủ, để TikTok chỉ tính một lần */
 export const eventId = (leadId: string, step: 'form' | 'join') => `${leadId}-${step}`
 export const TIKTOK_EVENT = { form: 'SubmitForm', join: 'CompleteRegistration' } as const
-/** Giá trị ước tính của một lượt đăng ký, để TikTok ưu tiên tìm nhóm đáng giá hơn. Đây không phải tiền thu được; tiền thật xem ở /admin/chien-dich. */
-export const LEAD_VALUE: Record<Client, number> = { spa_brand: 100_000, learner: 70_000, personal_user: 30_000 }
-export type AdProps = { description: string; value?: number; currency?: 'VND' }
-/** Phần kèm theo mỗi bước: vai và nhóm; giá trị chỉ tính một lần, ở bước xác nhận email */
-export const adProps = (segment: Segment, step: keyof typeof TIKTOK_EVENT): AdProps =>
-  segment === 'maker' ? { description: 'maker' } : { description: `client:${segment}`, ...(step === 'join' && { value: LEAD_VALUE[segment], currency: 'VND' as const }) }
-/** Số Việt Nam dạng quốc tế, TikTok cần dạng này trước khi mã hoá */
-export const e164 = (phone: string) => phone.replace(/^0/, '+84')
 /** Zalo: dán liên kết zalo.me hay số điện thoại đều được, chỉ giữ chữ số */
 export const cleanZalo = (v: unknown): string | null => {
   const d = String(v ?? '').replace(/^https?:\/\/(www\.)?zalo\.me\//i, '').replace(/[\s.()-]/g, '').replace(/^\+?84(?=\d{9}$)/, '0')

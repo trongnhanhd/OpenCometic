@@ -23,18 +23,18 @@ flowchart TD
   J --> K
   K -->|"khách Pro chọn"| L["Hai bên thấy cách liên hệ,<br>bàn giao công thức"]
   C -.->|"SubmitForm"| T{"Khách đã bấm<br>Cho phép?"}
-  E -.->|"CompleteRegistration<br>kèm giá trị theo nhóm"| T
+  E -.->|"CompleteRegistration"| T
   T -.->|"trình duyệt: Pixel"| U["TikTok gộp theo<br>tên sự kiện + event_id"]
   T -.->|"máy chủ: Events API v1.3"| U
 ```
 
 Tầng sự kiện:
 
-| Lúc nào | Sự kiện | Giá trị | `event_id` |
-|---|---|---|---|
-| Bấm Cho phép | lượt xem trang (`ttq.page`) | không | không có, chỉ gửi từ trình duyệt |
-| Gửi biểu mẫu | `SubmitForm` | không | `<mã đăng ký>-form` |
-| Xác nhận email | `CompleteRegistration` | Spa 100.000 đ, học pha 70.000 đ, hay mua mỹ phẩm 30.000 đ (`LEAD_VALUE` ở `lib/campaign.ts`) | `<mã đăng ký>-join` |
+| Lúc nào | Sự kiện | `event_id` |
+|---|---|---|
+| Bấm Cho phép | lượt xem trang (`ttq.page`) | không có, chỉ gửi từ trình duyệt |
+| Gửi biểu mẫu | `SubmitForm` | `<mã đăng ký>-form` |
+| Xác nhận email | `CompleteRegistration` | `<mã đăng ký>-join` |
 
 ## Trước khi đưa lên
 
@@ -91,20 +91,20 @@ Biến môi trường trên máy chủ:
 
 Mã Pixel không nằm trong biến môi trường mà điền ở `/admin/chien-dich`. Không dán khoá vào mã nguồn hay cuộc trò chuyện.
 
-1. TikTok Ads Manager → Events Manager → tạo Pixel, tắt **Automatic Advanced Matching** (trang đã tự băm và chỉ gửi khi khách cho phép). Điền mã Pixel ở `/admin/chien-dich`.
+1. TikTok Ads Manager → Events Manager → tạo Pixel, tắt **Automatic Advanced Matching** (bật lên thì TikTok tự lấy email trên biểu mẫu, trái với lời hứa ở trang Quyền riêng tư). Điền mã Pixel ở `/admin/chien-dich`.
 2. Đặt `TIKTOK_EVENTS_ACCESS_TOKEN` rồi khởi động lại trang.
 
 ### Thử việc gộp hai nguồn
 
 1. Lấy mã ở thẻ **Test events**, đặt `TIKTOK_TEST_EVENT_CODE`, khởi động lại trang.
 2. Mở trang từ thẻ đó (nút mở trong trình duyệt, hoặc mã QR nếu thử trên điện thoại) với địa chỉ `/dat-cong-thuc-mien-phi?utm_source=tiktok&ttclid=thu-1`, bấm **Cho phép**, chọn nhóm, điền biểu mẫu bằng một email chưa có tài khoản, gõ mã.
-3. Trong Test events phải thấy `SubmitForm` và `CompleteRegistration`, mỗi loại một dòng từ trình duyệt và một dòng từ máy chủ, cùng `event_id`. `CompleteRegistration` có `value` đúng nhóm và `currency` là `VND`.
+3. Trong Test events phải thấy `SubmitForm` và `CompleteRegistration`, mỗi loại một dòng từ trình duyệt và một dòng từ máy chủ, cùng `event_id`.
 4. Xoá `TIKTOK_TEST_EVENT_CODE`, khởi động lại. Khi đã có khách thật, phần chi tiết sự kiện ở thẻ **Overview** của Pixel cho biết tình trạng gộp. Đối chiếu với số khách theo kênh TikTok ở `/admin/chien-dich`: TikTok báo gần gấp đôi là việc gộp đang hỏng.
 
 TikTok giữ sự kiện đến trước và gộp sự kiện đến sau khi trùng cả tên lẫn `event_id`, trong vòng 48 giờ ([tài liệu của TikTok](https://ads.tiktok.com/help/article/event-deduplication?lang=en)). Không gộp được thì xem ba chỗ: tên sự kiện khác nhau, `event_id` khác nhau, hoặc hai nguồn cách nhau quá 48 giờ.
 
 ### Dữ liệu gửi đi
 
-Chỉ gửi sau khi khách bấm Cho phép: mã lượt bấm (`ttclid`, `_ttp`), địa chỉ IP, loại trình duyệt, nhóm đã chọn, email và số điện thoại đã băm SHA-256. Email bỏ khoảng trắng và viết thường trước khi băm, số điện thoại đổi về dạng `+84…`. Trình duyệt băm bằng Web Crypto (`adsIdentify` ở `lib/ads-client.ts`), máy chủ băm bằng `node:crypto` (`hashWho` ở `lib/tiktok-events.ts`), hai bên ra cùng một chuỗi. Họ tên và câu trả lời không được gửi.
+Chỉ gửi sau khi khách bấm Cho phép: tên bước, mã lượt bấm (`ttclid`, `_ttp`), địa chỉ trang, địa chỉ IP và loại trình duyệt. Không gửi tên, email, số điện thoại, nhóm khách, giá trị hay câu trả lời.
 
 Khách không bấm Cho phép thì không có gì được gửi, nên số trong TikTok luôn thấp hơn số ở `/admin/chien-dich`.

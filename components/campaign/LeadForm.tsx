@@ -7,8 +7,8 @@ import CodeForm from '@/components/auth/CodeForm'
 import MailLink from '@/components/auth/MailLink'
 import { useSignedInElsewhere } from '@/components/auth/useSignedInElsewhere'
 import Icon from '@/components/Icon'
-import { adsContext, adsIdentify, adsTrack } from '@/lib/ads-client'
-import { CAMPAIGN_PATH, MAKER_DESK, SEGMENTS, SEGMENT_KEYS, TIKTOK_EVENT, adProps, cleanPhone, consentOf, eventId, needsPhone, pickSlug, type Answers, type FormulaCard, type Segment } from '@/lib/campaign'
+import { adsContext, adsTrack } from '@/lib/ads-client'
+import { CAMPAIGN_PATH, MAKER_DESK, SEGMENTS, SEGMENT_KEYS, TIKTOK_EVENT, consentOf, eventId, needsPhone, pickSlug, type Answers, type FormulaCard, type Segment } from '@/lib/campaign'
 import { emailHint } from '@/lib/email-hint'
 import { SKIN_TYPE } from '@/lib/labels'
 import { recallQuiz, rememberQuiz } from '@/lib/skin-quiz'
@@ -95,7 +95,7 @@ export default function LeadForm({ segment: first, preset, cards, account }: Pro
       router.refresh()
     })
   }, [router, maker])
-  const joined = useCallback((w: Wait) => adsTrack(TIKTOK_EVENT.join, eventId(w.id, 'join'), adProps(w.segment, 'join')), [])
+  const joined = useCallback((w: Wait) => adsTrack(TIKTOK_EVENT.join, eventId(w.id, 'join')), [])
   // Khách bấm liên kết trong thư ở thẻ khác: vẫn là một lượt xác nhận
   const byLink = useCallback(() => {
     if (wait) { joined(wait); confirmedByLink(wait.id, adsContext()).catch(() => {}) }
@@ -127,8 +127,7 @@ export default function LeadForm({ segment: first, preset, cards, account }: Pro
       box.current?.querySelector<HTMLElement>(`[name="${r.field}"]`)?.focus()
       return
     }
-    // Không chờ: đo quảng cáo không được làm chậm khách
-    adsIdentify(r.email, asks ? cleanPhone(form.phone) : null).then(() => adsTrack(TIKTOK_EVENT.form, eventId(r.id, 'form'), adProps(segment, 'form')))
+    adsTrack(TIKTOK_EVENT.form, eventId(r.id, 'form'))
     if (r.skin && !recallQuiz()) rememberQuiz({ st: r.skin, c: [], av: [], pref: [] })
     if (r.verified) return open()
     setBusy(false)
