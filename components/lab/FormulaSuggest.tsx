@@ -11,22 +11,17 @@ import type { ProfileInput } from '@/lib/skin-research'
 const KIND: Record<FormulaKind, string> = { own: 'Chỉ dành cho hồ sơ này', pro: 'Công thức Pro', gentle: 'Công thức dịu nhẹ', open: 'Mẫu công thức', recipe: 'Thư viện công thức' }
 const FIRST = 4
 
-/** Công thức trang gợi ý cho hồ sơ da đang chọn; bấm Dùng là đưa nguyên liệu và tỷ lệ vào bảng. Bảng đã có công thức thì phần này gập lại */
-export default function FormulaSuggest({ profile, profileName, pt, category, empty, first, onUse }: {
+/** Công thức trang gợi ý cho hồ sơ da đang chọn; bấm Dùng là đưa nguyên liệu và tỷ lệ vào bảng. Đóng sẵn, người dùng bấm vào mới mở; dùng xong một công thức thì gập lại */
+export default function FormulaSuggest({ profile, profileName, pt, category, first, onUse }: {
   profile: ProfileInput
   profileName?: string
   pt: ProductType
   category: string
-  /** bảng tỷ lệ còn trống */
-  empty: boolean
   /** Gợi ý máy chủ đã tính sẵn cùng trang, cho đúng hồ sơ và nhóm sản phẩm lúc mở */
   first?: SuggestedFormula[] | null
   onUse: (f: SuggestedFormula & { rows: { id: string; pct: number }[] }) => void
 }) {
-  const [open, setOpen] = useState(empty)
-  // Vừa đưa công thức vào thì gập lại, xoá hết bảng thì mở ra
-  const [wasEmpty, setWasEmpty] = useState(empty)
-  if (wasEmpty !== empty) { setWasEmpty(empty); setOpen(empty) }
+  const [open, setOpen] = useState(false)
   const [all, setAll] = useState(false)
   const ask = JSON.stringify({ profile, pt, category })
   const [got, setGot] = useState<{ ask: string; list: SuggestedFormula[] | null } | null>(first ? { ask, list: first } : null)
@@ -63,7 +58,7 @@ export default function FormulaSuggest({ profile, profileName, pt, category, emp
               </div>
               {f.href && f.rows && <Link className="mini-act" href={f.href} target="_blank" rel="noopener" title="Xem công thức" aria-label={`Xem ${f.name} (mở thẻ mới)`}><Icon name="visibility" /></Link>}
               {f.rows
-                ? <button type="button" className="btn small" aria-label={`Dùng ${f.name}`} onClick={() => onUse({ ...f, rows: f.rows! })}>Dùng</button>
+                ? <button type="button" className="btn small" aria-label={`Dùng ${f.name}`} onClick={() => { setOpen(false); onUse({ ...f, rows: f.rows! }) }}>Dùng</button>
                 : <Link className="btn small secondary" href={f.href!} target="_blank" rel="noopener" aria-label={`Xem ${f.name}, công thức dành cho thành viên Pro`}>Xem Pro</Link>}
             </li>
           ))}
