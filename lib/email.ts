@@ -17,8 +17,8 @@ export function emailOutboxKey(): string | null {
 export type OutboxEmail = {
   id: number
   email: string
-  template: 'plan_paid' | 'request_quoted' | 'request_paid' | 'request_shipped' | 'request_delivered'
-  data: { plan?: string; until?: string | null; amount?: number | null; id?: string; code?: string; tracking?: string | null }
+  template: 'plan_paid' | 'request_quoted' | 'request_paid' | 'request_shipped' | 'request_delivered' | 'proposal_new' | 'proposal_accepted' | 'formula_delivered'
+  data: { plan?: string; until?: string | null; amount?: number | null; id?: string; code?: string; tracking?: string | null; name?: string }
 }
 
 const vnd = (n: number | null | undefined) => `${Number(n ?? 0).toLocaleString('vi-VN')} đ`
@@ -71,6 +71,31 @@ export function composeEmail({ template, data: d }: Pick<OutboxEmail, 'template'
         button: 'Mở yêu cầu',
         path,
       }
+    // Bàn làm việc: tên do người dùng tự đặt nên chỉ nằm trong thân thư, không nằm ở tiêu đề
+    case 'proposal_new':
+      return {
+        subject: 'Yêu cầu công thức của bạn có đề xuất mới',
+        title: 'Bạn có đề xuất mới',
+        lines: [`${d.name ?? 'Một chuyên gia'} vừa trả lời yêu cầu công thức riêng của bạn.`, 'Mở bàn làm việc để đọc nội dung, giá và thời gian làm.'],
+        button: 'Xem đề xuất',
+        path: '/workspace',
+      }
+    case 'proposal_accepted':
+      return {
+        subject: 'Khách đã chọn đề xuất của bạn',
+        title: 'Khách đã chọn bạn',
+        lines: ['Mở bàn làm việc để xem cách liên hệ của khách, rồi bàn giao công thức khi làm xong.'],
+        button: 'Mở bàn làm việc',
+        path: '/workspace?vai=chuyen-gia',
+      }
+    case 'formula_delivered':
+      return {
+        subject: 'Công thức riêng của bạn đã được bàn giao',
+        title: 'Công thức riêng đã sẵn sàng',
+        lines: [`Chuyên gia vừa bàn giao công thức${d.name ? ` “${d.name}”` : ''} cho bạn.`, 'Xem đủ tỷ lệ và các bước ở bàn làm việc.'],
+        button: 'Xem công thức',
+        path: '/workspace',
+      }
   }
 }
 
@@ -86,7 +111,7 @@ export function renderEmail(c: Content): { html: string; text: string } {
 <tr><td style="padding:20px 32px 0;${f}font-size:22px;line-height:30px;font-weight:bold;color:#2A0F1E;">${esc(c.title)}</td></tr>
 ${c.lines.map((l) => `<tr><td style="padding:12px 32px 0;${f}font-size:16px;line-height:26px;color:#2A0F1E;">${esc(l)}</td></tr>`).join('\n')}
 <tr><td style="padding:24px 32px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#B31E66" style="padding:12px 24px;background-color:#B31E66;"><a href="${esc(url)}" style="${f}font-size:16px;line-height:24px;font-weight:bold;color:#FFFFFF;text-decoration:none;">${esc(c.button)}</a></td></tr></table></td></tr>
-<tr><td style="padding:24px 32px 32px;${f}font-size:13px;line-height:20px;color:#6B4F5E;">Bạn nhận email này vì có đơn tại Open Cosmetic. Cần hỗ trợ, hãy trả lời thư này.</td></tr>
+<tr><td style="padding:24px 32px 32px;${f}font-size:13px;line-height:20px;color:#6B4F5E;">Bạn nhận email này vì có đơn hoặc yêu cầu tại Open Cosmetic. Cần hỗ trợ, hãy trả lời thư này.</td></tr>
 </table>
 </td></tr></table>
 </body></html>`

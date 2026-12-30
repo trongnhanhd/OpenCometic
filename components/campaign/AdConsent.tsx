@@ -15,7 +15,7 @@ export default function AdConsent({ pixel }: { pixel: string }) {
   if (state !== 'ask') return null
   return (
     <aside className="cp-ads" aria-label="Lựa chọn về quảng cáo">
-      <p className="small m-0">Cho phép báo TikTok biết quảng cáo này có ích? Chỉ gửi mã lượt bấm, địa chỉ IP và loại trình duyệt, không gửi tên, email hay câu trả lời. <a href="/privacy#quang-cao" target="_blank">Xem thêm</a></p>
+      <p className="small m-0">Báo TikTok quảng cáo này có ích? TikTok nhận lượt bấm, IP, loại trình duyệt, nhóm bạn chọn, email và số Zalo đã mã hoá, không nhận tên hay câu trả lời. <a href="/privacy#quang-cao" target="_blank">Xem thêm</a></p>
       <div className="row"><button type="button" className="btn secondary pill small-btn" onClick={() => setAdsChoice('no')}>Không</button><button type="button" className="btn secondary pill small-btn" onClick={() => setAdsChoice('yes')}>Cho phép</button></div>
     </aside>
   )

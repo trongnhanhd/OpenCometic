@@ -99,7 +99,7 @@ export const OFF_MAP: { bar: string; at: RegExp; hide?: boolean }[] = [
   { bar: 'Đơn hàng', at: /^\/cua-toi\/don-hang(\/|$)/, hide: true },
   { bar: 'Bán hàng', at: /^\/my\/(cua-hang(\/bao-cao)?|nhan-dat-lam(\/phieu)?|trang-rieng|tiep-thi|gioi-thieu)$/, hide: true },
   { bar: 'Tài khoản', at: /^\/(my\/(account|appeals)|notifications|login|huy-thu|nang-cap(\/cua-hang-mau)?)$/, hide: true },
-  { bar: 'Nhận công thức', at: /^\/dat-cong-thuc-mien-phi$/, hide: true },
+  { bar: 'Nhận công thức', at: /^\/(dat-cong-thuc-mien-phi|workspace)$/, hide: true },
   { bar: 'Kết quả được chia sẻ', at: /^\/kq\//, hide: true },
   { bar: 'Về dự án', at: /^\/(about|transparency|governance|terms|privacy|offline)$/, hide: true },
   { bar: 'Quản trị', at: /^\/admin(\/|$)/, hide: true },

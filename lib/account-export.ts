@@ -77,6 +77,9 @@ export const EXPORT_SOURCES: ExportSource[] = [
   { key: 'shop_commissions', table: 'shop_commissions', owner: 'member_id', label: 'Hoa hồng tiếp thị' },
   { key: 'shop_commissions_owed', table: 'shop_commissions', owner: 'owner_id', label: 'Hoa hồng cửa hàng của bạn trả' },
   { key: 'campaign_leads', table: 'campaign_leads', owner: 'user_id', select: 'id, created_at, segment, answers, formula, name, email, phone, contact_ok, wording, channel, verified_at', label: 'Các lần nhận công thức miễn phí và lời đồng ý' },
+  { key: 'formula_orders', table: 'formula_orders', owner: 'user_id', label: 'Yêu cầu công thức riêng' },
+  { key: 'maker_profiles', table: 'maker_profiles', owner: 'user_id', label: 'Hồ sơ chuyên gia' },
+  { key: 'order_proposals', table: 'order_proposals', owner: 'maker_id', select: 'id, order_id, message, price_vnd, days, status, recipe_id, delivered_at, created_at, updated_at', label: 'Đề xuất đã gửi cho khách' },
   { key: 'newsletter_subscriptions', table: 'newsletter_subscriptions', owner: 'user_id', label: 'Đăng ký bản tin' },
   { key: 'notifications', table: 'notifications', owner: 'user_id', label: 'Thông báo' },
 ]

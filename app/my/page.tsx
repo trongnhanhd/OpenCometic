@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import LinkCards from '@/components/LinkCards'
-import { CAMPAIGN_PATH, isSegment } from '@/lib/campaign'
+import { CAMPAIGN_PATH, MAKER_DESK, WORKSPACE_PATH } from '@/lib/campaign'
 import { GENTLE_PATH, gentleBySlug } from '@/lib/gentle-list'
 import Icon from '@/components/Icon'
 import Plant from '@/components/Plant'
@@ -70,7 +70,7 @@ export default async function MyRecipes() {
     pantry: ((tPantry ?? []) as unknown as { ingredient_id: string; expires_on: string | null; ingredient: { name_vi: string } | null }[])
       .map((p) => ({ ingredient_id: p.ingredient_id, expires_on: p.expires_on, name: p.ingredient?.name_vi ?? p.ingredient_id })),
   })
-  const got = lead ? gentleBySlug(lead.formula) : null
+  const got = lead?.formula ? gentleBySlug(lead.formula) : null
   const recipes = data ?? []
   const waiting = recipes.filter((r) => r.status === 'pending_review')
   const [journeys, { data: sentRows }] = await Promise.all([
@@ -247,11 +247,18 @@ export default async function MyRecipes() {
           <DateList dates={dates.slice(0, 5)} />
         </section>
       )}
-      {got && isSegment(lead?.segment) && (
+      {lead?.segment === 'maker' && (
+        <section className="card mb-l my-gift" aria-labelledby="nhan-yeu-cau">
+          <div><h2 id="nhan-yeu-cau" className="m-0">Nhận yêu cầu công thức</h2><p className="small muted m-0">Hồ sơ chuyên gia, yêu cầu đang chờ và đề xuất bạn đã gửi.</p></div>
+          <Link className="btn pill" href={MAKER_DESK}>Mở bàn làm việc</Link>
+        </section>
+      )}
+      {got && (
         <section className="card mb-l my-gift" aria-labelledby="da-nhan">
           <div><h2 id="da-nhan" className="m-0">{got.name}</h2><p className="small muted m-0">Công thức bạn đã nhận. Đủ số gam cho mẻ {got.batch} g và từng bước làm.</p></div>
           <div className="row wrap-row">
             <Link className="btn pill" href={`${GENTLE_PATH}/${got.slug}`}>Mở công thức</Link>
+            <Link className="btn secondary pill" href={WORKSPACE_PATH}>Nhờ làm bản riêng</Link>
             <Link className="btn secondary pill" href={CAMPAIGN_PATH}>Nhận công thức khác</Link>
             {!isPremium && <Link className="btn secondary pill" href="/nang-cap?ky=12#goi" data-pro="pro" aria-haspopup="dialog">Lấy Pro 12 tháng</Link>}
           </div>

@@ -36,6 +36,18 @@ export async function saveLeadStatus(form: FormData) {
   return done(error || !data?.length ? 'err' : 'ok', error?.message ?? (data?.length ? 'Đã lưu ghi chú.' : 'Không tìm thấy dòng này.'), '#khach')
 }
 
+/** Xác nhận, trả lại hoặc tạm dừng một chuyên gia; hàm trong cơ sở dữ liệu báo cho họ */
+export async function reviewMaker(form: FormData) {
+  const db = await admin()
+  const { error } = await db.rpc('review_maker', { p_user: str(form, 'id'), p_status: str(form, 'status'), p_reply: str(form, 'reply') || null })
+  return done(error ? 'err' : 'ok', error ? `${error.message}.` : 'Đã lưu và báo cho chuyên gia.', '#chuyen-gia')
+}
+export async function closeAnyOrder(form: FormData) {
+  const db = await admin()
+  const { error } = await db.rpc('close_formula_order', { p_id: str(form, 'id') })
+  return done(error ? 'err' : 'ok', error ? `${error.message}.` : 'Đã đóng yêu cầu.', '#yeu-cau')
+}
+
 /** Khách yêu cầu xoá thông tin mà chưa có tài khoản */
 export async function deleteLead(form: FormData) {
   const db = await admin()

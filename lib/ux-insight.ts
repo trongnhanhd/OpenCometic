@@ -17,7 +17,7 @@ export const MIN_VIEWS = 20
 export const MIN_HITS = 3
 
 const NAMES: Record<string, string> = {
-  '/': 'Trang chủ', [NOT_FOUND]: 'Trang không tồn tại', '/my': 'Của tôi', '/my/favorites': 'Công thức yêu thích', '/login': 'Đăng nhập', '/dat-cong-thuc-mien-phi': 'Nhận công thức miễn phí', '/nang-cap': 'Các gói và giá',
+  '/': 'Trang chủ', [NOT_FOUND]: 'Trang không tồn tại', '/my': 'Của tôi', '/my/favorites': 'Công thức yêu thích', '/login': 'Đăng nhập', '/dat-cong-thuc-mien-phi': 'Nhận công thức miễn phí', '/workspace': 'Bàn làm việc', '/nang-cap': 'Các gói và giá',
   '/nang-cap/cua-hang-mau': 'Cửa hàng mẫu', '/en': 'Bản tiếng Anh', '/offline': 'Mất mạng', '/top': 'Bảng xếp hạng', '/exclusive': 'Công thức độc quyền', '/huy-thu': 'Huỷ nhận thư',
   '/community/new': 'Viết bài diễn đàn', '/ingredients/propose': 'Đề xuất nguyên liệu', '/kits/new': 'Đăng bộ kit', '/suppliers/lien-ket': 'Liên kết cửa hàng', '/skin-match/ban-do': 'Bản đồ hoạt chất theo da',
   '/lab/phieu': 'Phiếu pha chế từ phòng lab', '/lab/dat-lam': 'Đặt làm từ phòng lab', '/cua-toi/don-hang/phieu': 'Phiếu giao hàng', '/my/nhan-dat-lam/phieu': 'Phiếu làm hàng',
