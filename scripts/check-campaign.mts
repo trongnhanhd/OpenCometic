@@ -1,0 +1,112 @@
+/** Kiểm thử trang nhận công thức miễn phí (lib/campaign.ts, lib/tiktok-events.ts): node scripts/check-campaign.mts */
+import { readFileSync } from 'node:fs'
+import {
+  CAMPAIGN_PATH, CONSENT, FAQ, GIFT_SLUGS, SAMPLE_SLUG, SEGMENTS, SEGMENT_KEYS, TIKTOK_EVENT, answerLabels, arrivalOf, cleanAnswers, cleanCode, cleanLead, cleanPhone, cleanZalo, emailHint, eventId, isLeadError, nextStep, pickSlug, segmentFromLink, zaloHref,
+  type Answers, type Segment,
+} from '../lib/campaign.ts'
+import { gentleBySlug, isProGentle } from '../lib/gentle-list.ts'
+import { gentleDifficulty, needsHeat } from '../lib/gentle-library.ts'
+import { QUIZ_TYPES } from '../lib/skin-quiz.ts'
+import { cleanAds, sendTikTok, tiktokBody } from '../lib/tiktok-events.ts'
+
+let failed = 0
+const ok = (cond: boolean, msg: string) => { if (!cond) { failed++; console.log(`  ✗ ${msg}`) } }
+const same = (a: unknown, b: unknown, msg: string) => ok(JSON.stringify(a) === JSON.stringify(b), `${msg}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`)
+const file = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
+
+// Mọi cách trả lời đều ra một công thức mở, và đúng món khách chọn
+const FAMILY: Record<string, RegExp> = { kem: /^kem-/, serum: /^(serum|gel)-/, 'lam-sach': /^sua-rua-mat/, son: /^son-/, toc: /^dau-goi/, tay: /^kem-(tay|duong-tay)/, 'co-the': /^sua-tam/ }
+let ways = 0
+const walk = (s: Segment, i: number, a: Answers) => {
+  const q = SEGMENTS[s].questions[i]
+  if (q) { for (const o of q.options) walk(s, i + 1, { ...a, [q.key]: o.code }); return }
+  ways++
+  const slug = pickSlug(s, a), g = gentleBySlug(slug)
+  ok(!!g && !isProGentle(g), `${JSON.stringify(a)} ra ${slug} không phải công thức mở`)
+  ok(GIFT_SLUGS.includes(slug), `${slug} thiếu trong GIFT_SLUGS nên không có tên ở bước điền email`)
+  ok(FAMILY[a.sp].test(slug), `chọn ${a.sp} mà nhận ${slug}`)
+  if (g && a.muc === 'moi' && a.sp !== 'kem' && a.sp !== 'toc') ok(gentleDifficulty(g) === 'beginner', `người mới nhận ${slug} mức ${gentleDifficulty(g)}`)
+  if (g && a.muc && a.sp === 'serum') ok(!needsHeat(g), `${slug} phải đun mà câu hỏi nói khuấy nguội`)
+  same(cleanAnswers(s, a), { answers: a, missing: null }, 'câu trả lời đúng bị bỏ')
+  ok(answerLabels(s, a).length === SEGMENTS[s].questions.length, 'thiếu chữ cho câu trả lời')
+}
+for (const s of SEGMENT_KEYS) {
+  walk(s, 0, {})
+  same(segmentFromLink(SEGMENTS[s].link), s, 'mã nhóm trên liên kết')
+  same(cleanAnswers(s, { sp: 'x', la: 1 }).missing, SEGMENTS[s].questions[0].key, 'đáp án lạ phải bị bỏ')
+}
+ok(!!gentleBySlug(SAMPLE_SLUG) && !isProGentle(gentleBySlug(SAMPLE_SLUG)!), 'công thức ví dụ không mở')
+same(SEGMENTS.personal_user.questions[0].options.map((o) => o.code).filter((c) => c !== 'chua-ro'), QUIZ_TYPES.map((t) => t.code), 'loại da phải khớp với bộ chọn làn da')
+same([segmentFromLink('x'), segmentFromLink(undefined)], [null, null], 'mã nhóm lạ')
+
+// Biểu mẫu
+const base = { segment: 'personal_user', answers: { da: 'oily', sp: 'kem', mua: 'thang' }, name: '  Lan   Anh ', email: ' Lan@Gmail.com ', save: true, channel: 'TikTok · video-1' }
+const good = cleanLead(base)
+ok(!isLeadError(good) && good.name === 'Lan Anh' && good.email === 'lan@gmail.com' && good.phone === null && !good.contactOk && good.wording === CONSENT.save && good.channel === 'TikTok · video-1', 'biểu mẫu đúng')
+const bad = (x: object, field: string) => { const r = cleanLead({ ...base, ...x }); ok(isLeadError(r) && r.field === field, `phải báo lỗi ở ô ${field}: ${JSON.stringify(r)}`) }
+bad({ segment: 'maker' }, 'segment'); bad({ segment: '__proto__' }, 'segment'); bad({ answers: { da: 'oily' } }, 'sp'); bad({ name: ' ' }, 'name'); bad({ email: 'lan@gmail' }, 'email'); bad({ save: 'true' }, 'save')
+bad({ phone: '123', contact: true }, 'phone'); bad({ phone: '0912345678' }, 'contact')
+const spa = { ...base, segment: 'spa_brand', answers: { sp: 'kem', luong: 'vua', dkkd: 'co' } }
+ok(isLeadError(cleanLead(spa)), 'Spa phải có số Zalo')
+const full = cleanLead({ ...spa, phone: '+84 912 345 678', contact: true })
+ok(!isLeadError(full) && full.phone === '0912345678' && full.wording === `${CONSENT.save} ${CONSENT.contact}`, 'Spa đủ thông tin')
+ok(CONSENT.save.length + CONSENT.contact.length < 600, 'lời đồng ý dài quá ô lưu')
+for (const x of [null, 1, 'a', []]) ok(isLeadError(cleanLead(x)), 'dữ liệu lạ')
+same(['0912 345 678', '84912345678', '(091) 234-5678', '1234', '09123456789'].map(cleanPhone), ['0912345678', '0912345678', '0912345678', null, null], 'số điện thoại')
+same(['123 456', 'Mã: 12345678', '12345', '12345678901'].map(cleanCode), ['123456', '12345678', null, null], 'mã trong thư')
+same(['0912.345.678', 'https://zalo.me/1234567890123', 'zalo', '+84912345678'].map(cleanZalo), ['0912345678', '1234567890123', null, '0912345678'], 'Zalo')
+same(zaloHref('0912345678'), 'https://zalo.me/0912345678', 'liên kết Zalo')
+same(['lan@gmail.con', 'lan@gmial.com', 'lan@gmail.com', 'lan@congty.vn', 'lan@yahoo.con', 'a@b@gmail.con', '@gmail.con'].map(emailHint), ['lan@gmail.com', 'lan@gmail.com', null, null, 'lan@yahoo.com', null, null], 'email gõ nhầm')
+
+// Lời theo kênh
+same([arrivalOf('Zalo').zalo, arrivalOf('Trợ lý AI').sample, arrivalOf('TikTok · video-1').lead === arrivalOf('TikTok').lead, arrivalOf('Vào thẳng').lead === arrivalOf('__proto__').lead], [true, true, true, true], 'lời theo kênh')
+
+// Không dùng từ ngữ y tế, không hứa thứ chưa làm được
+const BANNED = /điều trị|đặc trị|chữa khỏi|trị mụn|trị nám|trị thâm|dứt điểm|bác sĩ|kê đơn|thuốc|100%|cam kết|vĩnh viễn|viêm|bệnh/i
+const PROMISES = /mẫu thử|giấy công bố|gửi mẫu|trọn đời/i
+const words = [
+  ...SEGMENT_KEYS.flatMap((k) => { const n = nextStep(k, { labels: 30, pif: 10, recipes: 200 }); const s = SEGMENTS[k]; return [s.label, s.hint, s.title, n.free.label, n.free.text, n.pro.title, ...n.pro.points, ...s.questions.flatMap((q) => [q.label, ...q.options.flatMap((o) => [o.label, o.hint ?? ''])])] }),
+  ...Object.values(CONSENT), ...FAQ.flat(), ...['TikTok', 'YouTube', 'Zalo', 'Trợ lý AI', ''].map((c) => arrivalOf(c).lead),
+  ...GIFT_SLUGS.flatMap((s) => { const g = gentleBySlug(s)!; return [g.name, g.summary, g.use, g.caution ?? '', ...g.steps] }),
+]
+const screens = ['app/dat-cong-thuc-mien-phi/page.tsx', 'app/dat-cong-thuc-mien-phi/actions.tsx', 'components/campaign/LeadForm.tsx', 'components/campaign/Gift.tsx', 'components/campaign/NextSteps.tsx', 'components/campaign/AdConsent.tsx', 'components/campaign/Invite.tsx', 'components/auth/CodeForm.tsx'].map(file)
+for (const w of words) { ok(!BANNED.test(w), `từ không dùng trong quảng cáo: ${w.match(BANNED)?.[0]} trong "${w}"`); ok(!PROMISES.test(w), `hứa thứ chưa có: ${w}`) }
+for (const s of screens) { const t = s.replaceAll('100%`', '').replace(/\* 100\}%/g, ''); ok(!BANNED.test(t), `từ không dùng trong giao diện: ${t.match(BANNED)?.[0]}`); ok(!PROMISES.test(t), `hứa thứ chưa có: ${t.match(PROMISES)?.[0]}`) }
+
+// TikTok: chỉ gửi đúng những gì đã nói với khách
+const ads = cleanAds({ ttclid: 'E.C.P.abc-1', ttp: 'xyz_1', url: 'https://opencometic.com/dat-cong-thuc-mien-phi?utm_source=tiktok&email=lan@gmail.com&nhom=da#nhan', email: 'lan@gmail.com' }, 'https://opencometic.com')!
+same(ads, { ttclid: 'E.C.P.abc-1', ttp: 'xyz_1', url: 'https://opencometic.com/dat-cong-thuc-mien-phi?utm_source=tiktok' }, 'dữ liệu quảng cáo')
+same([cleanAds(null, 'x'), cleanAds('a', 'x')], [null, null], 'chưa đồng ý thì không có gì để gửi')
+same(cleanAds({ ttclid: '<b>', url: 'https://khac.com/?a=1' }, 'https://opencometic.com'), {}, 'giá trị lạ bị bỏ')
+const body = tiktokBody({ pixel: 'PIXEL12345', event: TIKTOK_EVENT.form, id: eventId('abc', 'form'), ip: '1.2.3.4', agent: 'UA', ads, at: 1_700_000_000_000 })
+same(body, { event_source: 'web', event_source_id: 'PIXEL12345', data: [{ event: 'SubmitForm', event_id: 'abc-form', event_time: 1_700_000_000, user: { ttclid: 'E.C.P.abc-1', ttp: 'xyz_1', ip: '1.2.3.4', user_agent: 'UA' }, page: { url: ads.url } }] }, 'gói gửi TikTok')
+ok(eventId('abc', 'form') !== eventId('abc', 'join'), 'hai bước phải khác mã')
+// Gửi thật tới một máy chủ giả: có khoá mới gửi, máy bận thì thử lại, sai dữ liệu thì thôi
+const event = { pixel: 'PIXEL12345', event: 'SubmitForm', id: 'abc-form', ads }
+const realFetch = globalThis.fetch, realError = console.error
+let calls: { url: string; token: string | null }[] = []
+const answer = (...list: [number, object][]) => { calls = []; globalThis.fetch = (async (url: string, init: RequestInit) => { calls.push({ url, token: new Headers(init.headers).get('access-token') }); const [status, json] = list[Math.min(calls.length, list.length) - 1]; return new Response(JSON.stringify(json), { status }) }) as typeof fetch }
+console.error = () => {}
+answer([200, { code: 0 }])
+delete process.env.TIKTOK_EVENTS_ACCESS_TOKEN
+same([await sendTikTok(event), calls.length], [false, 0], 'chưa có khoá thì không gọi')
+process.env.TIKTOK_EVENTS_ACCESS_TOKEN = 'khoa-thu'
+same([await sendTikTok(event), calls], [true, [{ url: 'https://business-api.tiktok.com/open_api/v1.3/event/track/', token: 'khoa-thu' }]], 'gửi một lần')
+answer([503, {}], [200, { code: 0 }])
+same([await sendTikTok(event, [1, 1]), calls.length], [true, 2], 'máy bận thì thử lại')
+answer([200, { code: 40002, message: 'sai' }])
+same([await sendTikTok(event, [1, 1]), calls.length], [false, 1], 'sai dữ liệu thì không gửi lại')
+answer([500, {}])
+same([await sendTikTok(event, [1, 1]), calls.length], [false, 3], 'thử tối đa ba lần')
+globalThis.fetch = realFetch
+console.error = realError
+
+// Những nơi phải đi cùng nhau
+const sql = file('supabase/migrations/20270220000000_campaign_leads.sql')
+ok(sql.includes(SEGMENT_KEYS.map((k) => `'${k}'`).join(', ')), 'nhóm khách trong CSDL khác lib/campaign.ts')
+ok(file('next.config.ts').includes(`source: '${CAMPAIGN_PATH}'`), 'next.config.ts chưa cho trang này tải Pixel')
+for (const p of ['magic-link', 'confirm-signup']) ok(/\{\{ \.Token \}\}/.test(file(`supabase/email-templates/${p}.html`)) && file(`supabase/email-templates/${p}.html`).includes('{{ .ConfirmationURL }}'), `mẫu thư ${p} phải có cả mã và liên kết`)
+ok(!/^import /m.test(file('lib/campaign.ts')), 'lib/campaign.ts phải không import gì, vì trình duyệt tải cùng biểu mẫu')
+
+if (failed) { console.log(`${failed} lỗi`); process.exit(1) }
+console.log(`ok: ${ways} cách trả lời, ${GIFT_SLUGS.length} công thức, ${words.length} câu chữ`)

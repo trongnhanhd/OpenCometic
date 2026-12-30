@@ -5,11 +5,12 @@
  * Trình duyệt tự nhớ vài điều để đếm cho đúng, và không gửi chúng đi:
  *   sessionStorage ux-view: trang đang xem và những gì đã đếm ở trang đó (tải lại trang thì không đếm lần nữa)
  *   localStorage  ux-visit: lượt ghé đang mở và các bước đã tới, tự hết hạn sau 30 phút không dùng
+ *   localStorage  ux-src: kênh gần nhất đã đưa người xem tới, 30 ngày, để ai xem video hôm nay mà tuần sau mới đăng ký thì vẫn tính đúng kênh
  *   localStorage  ux-join: đã đếm việc tạo tài khoản trên trình duyệt này
  *   localStorage  ux-off: người dùng đã tắt đo hành vi ở trang Quyền riêng tư
  */
 import {
-  DEAD_MS, headingName, IDLE_MS, NOT_FOUND, pagePattern, QUICK_BACK_S, RAGE, scrub, SCROLL_MARKS, SLOW_MS, sourceOf, TIME_MARKS, tracked, VISIT_MS,
+  DEAD_MS, DIRECT, headingName, IDLE_MS, NOT_FOUND, pagePattern, QUICK_BACK_S, RAGE, scrub, SCROLL_MARKS, SLOW_MS, sourceOf, TIME_MARKS, tracked, VISIT_MS,
   type Metric,
 } from './ux-events.ts'
 import { goalHits } from './ux-goals.ts'
@@ -43,6 +44,7 @@ export function setUxOff(off: boolean) {
     if (!off) return localStorage.removeItem(OFF)
     localStorage.setItem(OFF, '1')
     localStorage.removeItem('ux-visit')
+    localStorage.removeItem('ux-src')
     sessionStorage.removeItem('ux-view')
   } catch { /* trình duyệt chặn bộ nhớ */ }
   queue.clear()
@@ -121,18 +123,27 @@ export function startUx(path: string) {
   view = { path, page, sec: 0, done: [], prev, at: Date.now() }
   put(page, 'view')
   const v = visit()
-  const src = v.src ?? sourceOf(document.referrer, location.hostname, location.search)
-  if (!v.views) put(page, 'enter', src)
+  const src = v.src ?? sourceOf(document.referrer, location.hostname, location.search, navigator.userAgent)
+  if (!v.views) { put(page, 'enter', src); if (src !== DIRECT) write(site, 'ux-src', { src, at: Date.now() }) }
   if (v.views === 1 && v.land) put(v.land, 'stay')
   write(site, 'ux-visit', { ...v, t: Date.now(), land: v.land || page, views: v.views + 1, src })
   if (path === '/login') askedLogin(fresh ? old : null)
   lastY = -1
   save()
 }
+const SOURCE_MS = 30 * 86_400_000
+/** Kênh đã đưa người xem tới: của lượt ghé này, không có thì kênh gần nhất trong 30 ngày. Đã tắt đo thì không cho biết. */
+export function visitSource(): string {
+  if (!allowed()) return 'Không ghi'
+  const now = visit().src ?? sourceOf(document.referrer, location.hostname, location.search, navigator.userAgent)
+  if (now !== DIRECT) return now
+  const old = read<{ src: string; at: number }>(site, 'ux-src')
+  return old && typeof old.src === 'string' && Date.now() - old.at < SOURCE_MS ? old.src : DIRECT
+}
 /** Tài khoản vừa được tạo: đếm một lần, theo kênh đã đưa lượt ghé này tới */
 export function joinedUx() {
   if (!view || !allowed() || read<number>(site, 'ux-join')) return
-  put(view.page, 'join', visit().src ?? 'Vào thẳng')
+  put(view.page, 'join', visitSource())
   write(site, 'ux-join', 1)
 }
 /** Bị đưa tới trang đăng nhập: tính cho trang người dùng định mở. Bấm từ lời mời đăng nhập trong trang thì lời mời đó đã được đếm rồi */

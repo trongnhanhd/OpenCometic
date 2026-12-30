@@ -11,6 +11,7 @@ export const ADMIN_NAV: AdminGroup[] = [
     items: [
       { href: '/admin', label: 'Việc cần làm', icon: 'bar_chart' },
       { href: '/admin/hanh-vi', label: 'Hành vi người dùng', icon: 'explore' },
+      { href: '/admin/chien-dich', label: 'Khách đăng ký', icon: 'flag' },
       { href: '/admin/nominations', label: 'Đề cử', icon: 'groups' },
       { href: '/admin/errors', label: 'Lỗi hệ thống', icon: 'monitoring' },
     ],

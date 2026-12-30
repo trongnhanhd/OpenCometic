@@ -65,6 +65,19 @@ assert.equal(sourceOf('https://notfacebook.com/', 'opencometic.com'), 'Trang kh�
 assert.equal(sourceOf('https://mail.google.com/mail/u/0', 'opencometic.com'), 'Email', 'mở từ hộp thư Gmail không phải là tìm trên Google')
 assert.equal(sourceOf('https://l.threads.com/', 'opencometic.com'), 'Threads')
 assert.equal(sourceOf('', 'opencometic.com', '?utm_source=tiktok&utm_campaign=video-1'), 'TikTok · video-1')
+// Ứng dụng Android, mã do ChatGPT tự gắn, trình duyệt nằm trong ứng dụng, rồi mã lượt bấm
+const from = (ref: string, q = '', ua = '') => sourceOf(ref, 'opencometic.com', q, ua)
+assert.deepEqual(['com.google.android.youtube', 'com.google.android.googlequicksearchbox', 'com.google.android.gm', 'com.zing.zalo', 'com.facebook.katana', 'com.openai.chatgpt', 'vn.ung-dung.la'].map((x) => from(`android-app://${x}/`)),
+  ['YouTube', 'Google', 'Email', 'Zalo', 'Facebook', 'Trợ lý AI', 'Trang khác'])
+assert.deepEqual(['chatgpt.com', 'perplexity', 'fb', 'YT', '__proto__'].map((x) => from('', `?utm_source=${x}`)), ['Trợ lý AI', 'Trợ lý AI', 'Facebook', 'YouTube', 'Vào thẳng'])
+assert.deepEqual([
+  'Mozilla/5.0 (Linux; Android 13; SM-A536E; wv) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36 Zalo android/23120677 ZaloTheme/light ZaloLanguage/vi',
+  'Mozilla/5.0 (Linux; Android 13; SM-A536E) AppleWebKit/537.36 Chrome/110 Mobile Safari/537.36 trill_320503 JsSdk/1.0 NetType/WIFI Channel/googleplay AppName/trill app_version/32.5.3 BytedanceWebview/d8a21c6',
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/21A329 Instagram 302.0.0.23.113',
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/21A329 [FBAN/FBIOS;FBAV/440.0.0;FBBV/1]',
+  'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36',
+].map((ua) => from('', '', ua)), ['Zalo', 'TikTok', 'Instagram', 'Facebook', 'Vào thẳng'])
+assert.deepEqual([from('', '?ttclid=E.C.P.1'), from('', '?gclid=1'), from('', '?fbclid=1'), from('https://www.google.com/', '?fbclid=1'), from('https://www.opencometic.com/lab', '?ttclid=1')], ['TikTok', 'Google', 'Facebook', 'Google', 'TikTok'])
 assert.equal(sourceOf('https://l.facebook.com/', 'opencometic.com', '?utm_source=TikTok'), 'TikTok', 'mã trong liên kết đứng trước trang giới thiệu')
 assert.equal(sourceOf('', 'opencometic.com', '?utm_source=zalo&utm_campaign=Tên%20của%20Lan'), 'Zalo', 'mã bài có chữ lạ thì bỏ')
 assert.equal(sourceOf('https://www.google.com/', 'opencometic.com', '?utm_source=la-gi-do'), 'Google', 'kênh lạ thì xét trang giới thiệu')

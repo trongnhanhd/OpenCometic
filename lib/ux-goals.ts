@@ -72,6 +72,17 @@ export const GOALS: Goal[] = [
     ],
   },
   {
+    key: 'nhan-cong-thuc', label: 'Nhận công thức miễn phí', page: '/dat-cong-thuc-mien-phi',
+    steps: [
+      { label: 'Mở trang', any: [{ page: /^\/dat-cong-thuc-mien-phi$/ }], fix: '' },
+      { label: 'Chọn nhu cầu', any: [{ seen: '.cp-form[data-step="hoi"]' }, { seen: '.cp-form[data-step="dien"]' }], fix: 'Lời đầu trang chưa khớp với bài đăng vừa xem: thêm ?nhom=da, ?nhom=hoc hoặc ?nhom=spa vào liên kết để trang mở đúng câu hỏi, và viết lại tiêu đề theo lời trong video.' },
+      { label: 'Tới bước điền email', any: [{ seen: '.cp-form[data-step="dien"]' }], fix: 'Bỏ bớt một câu hỏi, giữ lại câu nào làm đổi công thức đưa ra.' },
+      { label: 'Nhận công thức', any: [{ seen: '.cp-result' }], fix: 'Người dùng ngại để lại email: cho thấy thêm vài dòng của công thức ngay trên ô email, và nói rõ email chỉ dùng để giữ công thức.' },
+      { label: 'Xác nhận email', any: [{ seen: '.cp-done' }], fix: 'Xem thư mã có tới chậm hay rơi vào mục Spam, và hạn mức gửi thư mỗi giờ của Supabase, mỗi ngày của Resend còn đủ không.' },
+      { label: 'Mở gói Pro', any: [{ page: /^\/dat-cong-thuc-mien-phi$/, seen: '.pro-dialog[open]' }], fix: 'Lợi ích ở thẻ Pro chưa đúng nhu cầu của nhóm này: đổi ba dòng trong nextStep (lib/campaign.ts) và so lại sau 100 lượt.' },
+    ],
+  },
+  {
     key: 'nang-cap', label: 'Nâng cấp gói', page: '/nang-cap',
     steps: [
       { label: 'Xem các gói', any: [{ page: /^\/nang-cap$/ }, { seen: '.pro-dialog[open]' }], fix: '' },

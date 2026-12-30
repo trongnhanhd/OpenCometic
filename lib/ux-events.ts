@@ -114,7 +114,10 @@ export function cleanUx(raw: unknown): { device: Device; items: UxItem[] } | nul
 }
 
 // Thứ tự quan trọng: gemini.google.com và mail.google.com cũng khớp nhóm Google
+// Android ghi nơi bấm bằng tên ứng dụng, ví dụ android-app://com.google.android.youtube, nên các ứng dụng đứng đầu
 const SOURCES: [RegExp, string][] = [
+  [/^com\.google\.android\.(youtube|apps\.youtube)/, 'YouTube'], [/^com\.google\.android\.gm$/, 'Email'], [/^com\.google\.android\./, 'Google'], [/^com\.zing\.zalo$/, 'Zalo'], [/^com\.openai\./, 'Trợ lý AI'],
+  [/^com\.facebook\./, 'Facebook'], [/^com\.instagram\./, 'Instagram'], [/^com\.(zhiliaoapp\.musically|ss\.android\.ugc\.trill)/, 'TikTok'],
   [/(^|\.)(chatgpt\.com|openai\.com|claude\.ai|perplexity\.ai|gemini\.google\.com)$/, 'Trợ lý AI'], [/^(mail\.google\.com|mail\.yahoo\.com|outlook\.(live|office)\.com)$/, 'Email'], [/(^|\.)google\./, 'Google'],
   [/(^|\.)(facebook\.com|fb\.com|messenger\.com)$/, 'Facebook'], [/(^|\.)threads\.(net|com)$/, 'Threads'], [/(^|\.)(zalo\.me|zaloapp\.com|zadn\.vn)$/, 'Zalo'], [/(^|\.)tiktok\.com$/, 'TikTok'],
   [/(^|\.)(youtube\.com|youtu\.be)$/, 'YouTube'], [/(^|\.)instagram\.com$/, 'Instagram'], [/(^|\.)(coccoc\.com|bing\.com|duckduckgo\.com|yahoo\.com)$/, 'Máy tìm kiếm khác'],
@@ -124,25 +127,36 @@ const SOURCES: [RegExp, string][] = [
 export const CHANNELS: Record<string, string> = {
   tiktok: 'TikTok', facebook: 'Facebook', zalo: 'Zalo', youtube: 'YouTube', threads: 'Threads', instagram: 'Instagram', email: 'Email', google: 'Google',
 }
+/** Mã kênh do nơi khác tự gắn: ChatGPT thêm utm_source=chatgpt.com vào liên kết nó trích dẫn. Không cho chọn ở trang quản trị. */
+const TAGS: Record<string, string> = {
+  ...CHANNELS, 'chatgpt.com': 'Trợ lý AI', chatgpt: 'Trợ lý AI', openai: 'Trợ lý AI', perplexity: 'Trợ lý AI', 'perplexity.ai': 'Trợ lý AI', gemini: 'Trợ lý AI', copilot: 'Trợ lý AI', 'claude.ai': 'Trợ lý AI',
+  fb: 'Facebook', ig: 'Instagram', yt: 'YouTube',
+}
+/** Trình duyệt nằm trong ứng dụng tự ghi tên mình. TikTok và Zalo không báo trang giới thiệu, nên đây là dấu hiệu duy nhất khi liên kết không ghi kênh. */
+const APPS: [RegExp, string][] = [
+  [/\bZalo (iOS|android)|ZaloTheme/i, 'Zalo'], [/BytedanceWebview|musical_ly|\btrill_|\bTikTok\b/i, 'TikTok'], [/\bInstagram\b/, 'Instagram'], [/\bBarcelona\b/, 'Threads'], [/\bFB(AN|AV|_IAB)\b/, 'Facebook'],
+]
+/** Mã lượt bấm mà mạng xã hội tự thêm vào địa chỉ. Liên kết bị chép sang nơi khác vẫn mang theo mã này nên xét sau cùng. */
+const CLICKS: [string, string][] = [['ttclid', 'TikTok'], ['gclid', 'Google'], ['fbclid', 'Facebook']]
 /** Mã bài đăng (utm_campaign) do ban quản trị tự đặt: chỉ chữ thường không dấu, số và gạch ngang, kẻo ai đó nhét chữ lạ vào số liệu */
 export const POST_CODE = /^[a-z0-9][a-z0-9-]{0,39}$/
 /** Ngăn giữa tên kênh và mã bài đăng trong chi tiết của sự kiện enter, join */
 export const POST_MARK = ' · '
 
-/** Người dùng tới từ đâu: chỉ xếp vào vài nhóm, kèm mã bài đăng nếu liên kết có ghi */
-export function sourceOf(referrer: string, host: string, search = ''): string {
+/** Người dùng tới từ đâu: chỉ xếp vào vài nhóm, kèm mã bài đăng nếu liên kết có ghi. agent: navigator.userAgent, chỉ để nhận ra ứng dụng đang mở trang */
+export function sourceOf(referrer: string, host: string, search = '', agent = ''): string {
   const q = new URLSearchParams(search)
   const tag = (q.get('utm_source') ?? '').toLowerCase()
-  if (Object.hasOwn(CHANNELS, tag)) {
+  if (Object.hasOwn(TAGS, tag)) {
     const post = (q.get('utm_campaign') ?? '').toLowerCase()
-    return CHANNELS[tag] + (POST_CODE.test(post) ? POST_MARK + post : '')
+    return TAGS[tag] + (POST_CODE.test(post) ? POST_MARK + post : '')
   }
-  if (!referrer) return 'Vào thẳng'
   let h = ''
-  try { h = new URL(referrer).hostname.replace(/^www\./, '') } catch { return 'Vào thẳng' }
-  if (h === host.replace(/^www\./, '')) return 'Vào thẳng'
-  return SOURCES.find(([re]) => re.test(h))?.[1] ?? 'Trang khác'
+  try { h = referrer ? new URL(referrer).hostname.replace(/^www\./, '') : '' } catch { /* trang giới thiệu viết sai: coi như không có */ }
+  const known = SOURCES.find(([re]) => re.test(h))?.[1] ?? APPS.find(([re]) => re.test(agent))?.[1] ?? CLICKS.find(([k]) => q.has(k))?.[1]
+  return known ?? (!h || h === host.replace(/^www\./, '') ? DIRECT : 'Trang khác')
 }
+export const DIRECT = 'Vào thẳng'
 /** Liên kết để dán vào một bài đăng, có ghi kênh và mã bài */
 export function postLink(origin: string, path: string, channel: string, post: string): string {
   const u = new URL(path || '/', origin)

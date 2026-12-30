@@ -3,6 +3,8 @@ import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import LinkCards from '@/components/LinkCards'
+import { CAMPAIGN_PATH, isSegment } from '@/lib/campaign'
+import { GENTLE_PATH, gentleBySlug } from '@/lib/gentle-list'
 import Icon from '@/components/Icon'
 import Plant from '@/components/Plant'
 import DateList from '@/components/journey/DateList'
@@ -33,9 +35,9 @@ type MyWarning = {
 }
 
 export default async function MyRecipes() {
-  const { supabase, user, isStaff } = await getViewer()
+  const { supabase, user, isStaff, isPremium } = await getViewer()
   if (!user) redirect('/login?next=/my')
-  const [{ data }, { data: warnData }, { data: me }, market, { count: businessPlans }, { data: businessUntil }, { data: tSrc }, { data: tMakes }, { data: tPantry }] = await Promise.all([
+  const [{ data }, { data: warnData }, { data: me }, market, { count: businessPlans }, { data: businessUntil }, { data: tSrc }, { data: tMakes }, { data: tPantry }, { data: lead }] = await Promise.all([
     supabase
       .from('recipes')
       .select('id, slug, title_vi, status, version, updated_at, visibility, reviewer_notes, safety_audit_log')
@@ -55,6 +57,7 @@ export default async function MyRecipes() {
     supabase.from('my_ingredient_sources').select('id, name, stage, ingredient_id'),
     supabase.from('recipe_makes').select('id, made_on, recipe:recipes(slug, title_vi), make_checks(make_id, week, separated, mold, smell_changed, color_changed), make_ingredient_sources(make_id, source_id)').eq('user_id', user.id).order('made_on', { ascending: false }).limit(60),
     supabase.from('my_pantry').select('ingredient_id, expires_on, ingredient:ingredients(name_vi)'),
+    supabase.from('campaign_leads').select('segment, formula').eq('user_id', user.id).order('created_at', { ascending: false }).limit(1).maybeSingle(),
   ])
   // Khu cửa hàng và tiếp thị hiện khi gói Business đã mở bán
   const shopsOpen = isStaff || !!businessPlans || !!businessUntil
@@ -67,6 +70,7 @@ export default async function MyRecipes() {
     pantry: ((tPantry ?? []) as unknown as { ingredient_id: string; expires_on: string | null; ingredient: { name_vi: string } | null }[])
       .map((p) => ({ ingredient_id: p.ingredient_id, expires_on: p.expires_on, name: p.ingredient?.name_vi ?? p.ingredient_id })),
   })
+  const got = lead ? gentleBySlug(lead.formula) : null
   const recipes = data ?? []
   const waiting = recipes.filter((r) => r.status === 'pending_review')
   const [journeys, { data: sentRows }] = await Promise.all([
@@ -241,6 +245,16 @@ export default async function MyRecipes() {
         <section className="mb-l" aria-labelledby="lich-hen">
           <h2 id="lich-hen">Lịch hẹn</h2>
           <DateList dates={dates.slice(0, 5)} />
+        </section>
+      )}
+      {got && isSegment(lead?.segment) && (
+        <section className="card mb-l my-gift" aria-labelledby="da-nhan">
+          <div><h2 id="da-nhan" className="m-0">{got.name}</h2><p className="small muted m-0">Công thức bạn đã nhận. Đủ số gam cho mẻ {got.batch} g và từng bước làm.</p></div>
+          <div className="row wrap-row">
+            <Link className="btn pill" href={`${GENTLE_PATH}/${got.slug}`}>Mở công thức</Link>
+            <Link className="btn secondary pill" href={CAMPAIGN_PATH}>Nhận công thức khác</Link>
+            {!isPremium && <Link className="btn secondary pill" href="/nang-cap?ky=12#goi" data-pro="pro" aria-haspopup="dialog">Lấy Pro 12 tháng</Link>}
+          </div>
         </section>
       )}
       <RecipeTabs label="Các phần của trang Của tôi" tabs={[

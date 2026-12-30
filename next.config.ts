@@ -51,6 +51,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
+      // Chỉ trang nhận công thức được tải Pixel TikTok, và chỉ sau khi khách đồng ý (components/campaign/AdConsent.tsx); các trang khác vẫn chặn
+      { source: '/dat-cong-thuc-mien-phi', headers: [{ key: 'Content-Security-Policy', value: csp(`${scriptSrc} https://analytics.tiktok.com`) }] },
       // Đường dẫn có mã phiên bản (lib/icon-sprite.ts) nên lưu lâu được
       { source: '/icons.svg', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       // Bộ đọc chữ từ ảnh chạy trong worker riêng và cần WebAssembly; chỉ mở quyền này cho tệp của nó, các trang vẫn chặn

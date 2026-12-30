@@ -19,6 +19,7 @@ const STATIC_PAGES: { path: string; priority: number; freq: MetadataRoute.Sitema
   { path: '/community', priority: 0.8, freq: 'daily' },
   { path: '/mau-cong-thuc', priority: 0.7, freq: 'monthly' },
   { path: '/mau-cong-thuc/ban-diu', priority: 0.7, freq: 'monthly' },
+  { path: '/dat-cong-thuc-mien-phi', priority: 0.8, freq: 'monthly' },
   { path: '/dat-lam-chung', priority: 0.5, freq: 'daily' },
   { path: '/khoa-hoc', priority: 0.9, freq: 'monthly' },
   { path: '/guide', priority: 0.7, freq: 'monthly' },
