@@ -8,6 +8,8 @@
  */
 
 export const CAMPAIGN_PATH = '/dat-cong-thuc-mien-phi'
+/** Liên kết trong trang: mở thẳng câu hỏi của một nhóm, answers là câu đã trả lời sẵn nên không hỏi lại */
+export const campaignHref = (segment: Segment, answers: Record<string, string> = {}) => `${CAMPAIGN_PATH}?${new URLSearchParams({ nhom: SEGMENTS[segment].link, ...answers })}`
 
 export type Segment = 'personal_user' | 'learner' | 'spa_brand'
 export type Option = { code: string; label: string; hint?: string }
@@ -128,17 +130,6 @@ export function cleanPhone(v: unknown): string | null {
 }
 const text = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '')
 export const isEmail = (v: string) => v.length <= 254 && /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)
-
-/** Đuôi email hay gõ nhầm trên điện thoại: mã xác nhận gửi tới địa chỉ sai thì mất khách, nên hỏi lại trước khi gửi */
-const TYPOS: [RegExp, string][] = [
-  [/^(gmai|gmial|gmal|gamil|gnail|gmaill|gmil|gmsil|hmail)\.com(\.vn)?$|^gmail\.(con|cmo|co|cm|vom|om|comm|com\.vn|vn)$|^gmailcom$|^gmail$/, 'gmail.com'],
-  [/^(yaho|yahooo|yhaoo|yahho)\.com$|^yahoo\.(con|co|cm)$/, 'yahoo.com'], [/^(iclod|icoud|icloud)\.(con|co|cm)$|^(iclod|icoud)\.com$/, 'icloud.com'], [/^(hotmai|hotmial|hotmal)\.com$|^hotmail\.(con|co|cm)$/, 'hotmail.com'],
-]
-export function emailHint(v: string): string | null {
-  const [name, host, ...rest] = v.trim().toLowerCase().split('@')
-  const right = name && host && !rest.length ? TYPOS.find(([re]) => re.test(host))?.[1] : null
-  return right ? `${name}@${right}` : null
-}
 
 /** Kiểm biểu mẫu ở máy chủ. Thông tin sai trả về ô cần sửa và câu báo lỗi. */
 export function cleanLead(raw: unknown): LeadInput | LeadError {

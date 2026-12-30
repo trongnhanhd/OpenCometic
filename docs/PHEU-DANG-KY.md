@@ -15,15 +15,22 @@
 
 ## Liên kết cho từng kênh
 
-Tạo ở `/admin/chien-dich`. Liên kết có ghi kênh và tên bài; thêm `nhom` để trang mở đúng câu hỏi, `sp` để bỏ qua câu chọn món:
+Tạo ở `/admin/chien-dich`. Liên kết có ghi kênh và tên bài; thêm `nhom` để trang mở đúng câu hỏi, thêm câu trả lời có sẵn (`da`, `sp`, `muc`…) để không hỏi lại câu đó:
 
 | Tham số | Giá trị |
 |---|---|
 | `nhom` | `da` (hay mua mỹ phẩm), `hoc` (học pha chế), `spa` (Spa, thương hiệu riêng) |
+| `da` | `oily`, `dry`, `combination`, `normal`, `sensitive`, `chua-ro`; chỉ đi với `nhom=da` |
 | `sp` | `kem`, `serum`, `lam-sach`, `son`, `toc`, `tay`, `co-the`, tuỳ nhóm |
 | `utm_source`, `utm_campaign` | kênh và mã bài đăng |
 
 Liên kết không ghi kênh thì trang tự đoán theo trang giới thiệu, tên ứng dụng đang mở trang, rồi mã lượt bấm (`ttclid`, `fbclid`, `gclid`).
+
+## Lối vào từ trong trang
+
+Khách chưa đăng nhập thấy lời mời ở đầu trang chủ (`components/campaign/SkinStart.tsx`), ở thanh cuối màn hình khi chưa theo công thức nào (`components/journey/JourneyBar.tsx`), và một thẻ ở trang nguyên liệu, công thức, bài viết, bài học, nhãn mẫu (`components/campaign/Invite.tsx`). Trang nào đưa được khách sang: bảng “Từ trang nào trong web” ở `/admin/chien-dich`.
+
+Đăng nhập rồi thì mã giảm giá đang quảng bá tự trừ vào giá gói (`bestQuotes` ở `lib/promotions.ts`), khách không phải gõ mã. Tắt bằng cách bỏ quảng bá mã đó ở `/admin/promotions`.
 
 ## Đo quảng cáo TikTok
 

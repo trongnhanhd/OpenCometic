@@ -1,7 +1,8 @@
 import { formatVnd } from './labels'
+import { cheapest, type BestQuote, type Quote } from './plans'
 import { sharedCache } from './shared-cache'
 import { SUPABASE_KEY, SUPABASE_URL } from './supabase/env'
-import { createPublicClient } from './supabase/server'
+import { createPublicClient, type createClient } from './supabase/server'
 
 export type Promo = {
   code: string; title_vi: string; percent: number | null; amount_vnd: number | null; max_discount_vnd: number | null
@@ -50,4 +51,19 @@ export async function loadPromos(): Promise<Promo[]> {
     console.error(error)
     return []
   }
+}
+
+/**
+ * Giá phải trả của từng gói cho người đang đăng nhập, đã chọn sẵn mã đang quảng bá có lợi nhất, để không ai trả đủ giá chỉ vì không biết có mã.
+ * Cơ sở dữ liệu kiểm từng mã, nên mã không dùng được cho người này hoặc gói này không lọt vào đây.
+ */
+export async function bestQuotes(supabase: Awaited<ReturnType<typeof createClient>>): Promise<Map<string, BestQuote>> {
+  const codes = [null, ...(await loadPromos()).map((p) => p.code)]
+  return cheapest(await Promise.all(codes.map(async (code) => ({ code, quotes: ((await supabase.rpc('quote_premium', { p_code: code })).data ?? []) as Quote[] }))))
+}
+
+/** Một dòng về mã đang quảng bá cho người chưa đăng nhập: chưa biết họ có dùng được không nên nói điều kiện, không ghi giá sau giảm */
+export function promoLine(promos: Promo[]): string | null {
+  const p = promos[0]
+  return p ? `${discountText(p)}${p.audience === 'new' ? ' cho lần mua đầu tiên' : ''}${p.ends_at ? `, đến hết ${vnDate(p.ends_at)}` : ''}. Tự trừ khi thanh toán.` : null
 }

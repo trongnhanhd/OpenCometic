@@ -57,9 +57,10 @@ export default function ProUpgrade({ why, startPlan, loggedIn, onClose }: { why:
     if (sending || !plan) return
     setSending(true)
     setError(null)
-    const r = await startProOrder(plan.id).catch((): Result<ProOrder> => ({ ok: false, error: OFFLINE }))
+    const r = await startProOrder(plan.id, plan.code).catch((): Result<ProOrder> => ({ ok: false, error: OFFLINE }))
     if (r.ok) setOrder(r.data)
-    else setError(r.error)
+    // Mã vừa hết hạn hoặc hết lượt: đọc lại giá để người dùng thấy đúng số tiền phải trả
+    else { setError(r.error); if (plan.code) setRound((n) => n + 1) }
     setSending(false)
   }
   return (
@@ -86,7 +87,8 @@ export default function ProUpgrade({ why, startPlan, loggedIn, onClose }: { why:
                           <strong>{p.months === 12 ? 'Gói Năm' : p.months === 1 ? 'Gói Tháng' : `Gói ${p.months} tháng`}</strong>
                           {(deal || p.price < p.list) && <s className="small muted"><span className="sr-only">{deal ? 'Nếu trả từng tháng: ' : 'Giá gốc: '}</span>{formatVnd(deal?.was ?? p.list)}</s>}
                           <span className="pro-price">{formatVnd(p.price)}<span className="small muted">/{cycleName(p.months)}</span></span>
-                          <span className="small muted">{p.label ?? (p.months > 1 ? `Khoảng ${formatVnd(perMonth(p))} mỗi tháng` : 'Gia hạn khi cần, không tự trừ tiền')}</span>
+                          {p.price < p.list && p.label && <span className="plan-save">{p.label}: giảm {formatVnd(p.list - p.price)}</span>}
+                          <span className="small muted">{(p.months > 1 ? `Khoảng ${formatVnd(perMonth(p))} mỗi tháng` : 'Gia hạn khi cần, không tự trừ tiền')}</span>
                         </span>
                         {deal && <span className="price-flag">Tiết kiệm {formatVnd(deal.saved)}</span>}
                       </label>

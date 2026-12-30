@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { CHANNELS, cleanUx, DYNAMIC, isPrivate, METRICS, NOT_FOUND, pagePattern, plainWords, POST_CODE, postCode, postLink, scrub, sourceOf, tracked, headingName, type Metric } from '../lib/ux-events.ts'
 import { GOALS, goalHits } from '../lib/ux-goals.ts'
-import { biggestDrop, buildUx, duration, middleSeconds, pageHref, pageName, type UxData, type UxRow } from '../lib/ux-insight.ts'
+import { biggestDrop, buildUx, duration, feeders, middleSeconds, pageHref, pageName, type UxData, type UxRow } from '../lib/ux-insight.ts'
 
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
 
@@ -182,5 +182,9 @@ const sample = data([
   const done: Record<string, number> = {}
   assert.deepEqual(goalHits('/', done, none, (sel) => sel.includes('.label-paste')), ['phan-tich-nhan:1', 'phan-tich-nhan:2'], 'dán nhãn ở trang chủ tính luôn là đã bấm Phân tích')
   assert.deepEqual(goalHits('/giai-ma-nhan', done, only('#ket-qua.analyze-result')), ['phan-tich-nhan:3'])
+}
+{
+  const f = feeders(data([row('/', 'view', '', 40), row('/', 'view', '', 60, 'm'), row('/', 'next', '/dat-cong-thuc-mien-phi', 5, 'm'), row('/', 'next', '/lab', 9), row('/blog/:ma', 'view', '', 10), row('/ingredients/:ma', 'next', '/dat-cong-thuc-mien-phi', 7)]), '/dat-cong-thuc-mien-phi')
+  assert.deepEqual(f.map((x) => [x.page, x.n, x.views]), [['/ingredients/:ma', 7, 0], ['/', 5, 100]], 'trang nào đưa khách sang trang nhận công thức')
 }
 console.log(`ok: ${Object.keys(METRICS).length} loại sự kiện, ${routes.length} trang, ${GOALS.length} việc chính`)

@@ -8,6 +8,7 @@ import ShareButtons from '@/components/ShareButtons'
 import NewsBox from '@/components/blog/NewsBox'
 import PostBody from '@/components/blog/PostBody'
 import PostTile from '@/components/blog/PostTile'
+import GuestInvite from '@/components/campaign/GuestInvite'
 import CourseCard from '@/components/course/CourseCard'
 import Vial from '@/components/recipes/Vial'
 import { GROUPS, POSTS, postBySlug, postDate, postHref } from '@/lib/blog'
@@ -91,6 +92,7 @@ export default async function PostPage({ params }: Props) {
           </div>
         </div>
       </article>
+      <GuestInvite segment={p.group === 'hoc' || p.group === 'tu-lam' ? 'learner' : undefined} />
       {(p.group === 'hoc' || p.group === 'tu-lam') && <CourseCard />}
       <aside className="card tonal blog-cta">
         <div>

@@ -308,6 +308,8 @@ export default async function IngredientPage({ params, searchParams }: { params:
         <ShareButtons url={`${SITE_URL}/ingredients/${id}`} title={`${ing.name_vi} (${ing.inci_name})`} text={`${ing.name_vi} – công dụng, liều dùng, giới hạn pháp lý trên OpenCosmetic`} />
       )}
 
+      {!user && !banned && <Invite />}
+
       <div className="layout-2">
         <div>
           {article && (
@@ -330,7 +332,6 @@ export default async function IngredientPage({ params, searchParams }: { params:
             </section>
           )}
           {!banned && id !== 'ing_aqua' && <Evidence id={id} name={ing.name_vi} inci={ing.inci_name} functions={ing.functions} />}
-          {!user && <Invite />}
           {!banned && <ReadMore posts={postsAboutIngredient(id)} title={`Bài viết về ${ing.name_vi}`} />}
 
           {!banned && labIng && fitScores.length > 0 && (

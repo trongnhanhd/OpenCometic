@@ -1,5 +1,6 @@
 import Link from '@/components/Link'
 import LabelPaste from '@/components/analyze/LabelPaste'
+import SkinStart from '@/components/campaign/SkinStart'
 import Icon from '@/components/Icon'
 import MotionToggle from '@/components/MotionToggle'
 import Plant from '@/components/Plant'
@@ -10,7 +11,7 @@ import { vialShape } from '@/lib/vial'
 import { loadVials } from '@/lib/vial-load'
 import Vial, { VialKey } from './Vial'
 
-/** Đầu trang chủ: ô dán bảng thành phần ở bên trái, bên phải là một công thức thật đứng giữa bó hoa của chính nó, mỗi ngày một công thức */
+/** Đầu trang chủ: khách thấy câu hỏi loại da trước, rồi tới ô dán bảng thành phần; bên phải là một công thức thật đứng giữa bó hoa của chính nó, mỗi ngày một công thức */
 export default async function HomeHero() {
   const [{ user }, rows] = await Promise.all([getViewer(), loadHeroRecipes()])
   const vials = await loadVials(rows.map((r) => r.id))
@@ -22,7 +23,9 @@ export default async function HomeHero() {
       <div className="home-hero-in">
         <div className="home-hero-text">
           <h1>Phân tích thành phần, tự&nbsp;pha mỹ&nbsp;phẩm</h1>
-          <p>Dán bảng thành phần in trên nhãn để biết chất nào cần chú ý, hợp da nào, rồi xem công thức tự làm tương tự.</p>
+          {user
+            ? <p>Dán bảng thành phần in trên nhãn để biết chất nào cần chú ý, hợp da nào, rồi xem công thức tự làm tương tự.</p>
+            : <><p>Xem công thức hợp với da bạn, hoặc dán nhãn của món đang dùng để biết chất nào cần chú ý.</p><SkinStart /></>}
           <LabelPaste guest={!user} />
           <p className="home-hero-new"><Link className="btn secondary small" href="/khoa-hoc"><Icon name="menu_book" /> Khoá học miễn phí {LESSON_SLUGS.length} bài</Link> <span>hoặc <Link href="/lab">mở Phòng pha chế</Link></span></p>
         </div>

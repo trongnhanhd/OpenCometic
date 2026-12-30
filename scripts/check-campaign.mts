@@ -1,9 +1,11 @@
 /** Kiểm thử trang nhận công thức miễn phí (lib/campaign.ts, lib/tiktok-events.ts): node scripts/check-campaign.mts */
 import { readFileSync } from 'node:fs'
 import {
-  CAMPAIGN_PATH, CONSENT, FAQ, GIFT_SLUGS, SAMPLE_SLUG, SEGMENTS, SEGMENT_KEYS, TIKTOK_EVENT, answerLabels, arrivalOf, cleanAnswers, cleanCode, cleanLead, cleanPhone, cleanZalo, emailHint, eventId, isLeadError, nextStep, pickSlug, segmentFromLink, zaloHref,
+  CAMPAIGN_PATH, CONSENT, FAQ, GIFT_SLUGS, SAMPLE_SLUG, SEGMENTS, SEGMENT_KEYS, TIKTOK_EVENT, answerLabels, arrivalOf, campaignHref, cleanAnswers, cleanCode, cleanLead, cleanPhone, cleanZalo, eventId, isLeadError, nextStep, pickSlug, segmentFromLink, zaloHref,
   type Answers, type Segment,
 } from '../lib/campaign.ts'
+import { emailHint, mailbox } from '../lib/email-hint.ts'
+import { cheapest } from '../lib/plans.ts'
 import { gentleBySlug, isProGentle } from '../lib/gentle-list.ts'
 import { gentleDifficulty, needsHeat } from '../lib/gentle-library.ts'
 import { QUIZ_TYPES } from '../lib/skin-quiz.ts'
@@ -39,6 +41,21 @@ ok(!!gentleBySlug(SAMPLE_SLUG) && !isProGentle(gentleBySlug(SAMPLE_SLUG)!), 'cô
 same(SEGMENTS.personal_user.questions[0].options.map((o) => o.code).filter((c) => c !== 'chua-ro'), QUIZ_TYPES.map((t) => t.code), 'loại da phải khớp với bộ chọn làn da')
 same([segmentFromLink('x'), segmentFromLink(undefined)], [null, null], 'mã nhóm lạ')
 
+// Liên kết trong trang: loại da chọn ở trang chủ phải tới nơi, để trang không hỏi lại
+for (const o of SEGMENTS.personal_user.questions[0].options) {
+  const q = Object.fromEntries(new URL(campaignHref('personal_user', { da: o.code }), 'https://x').searchParams)
+  same([segmentFromLink(q.nhom), cleanAnswers('personal_user', q).answers], ['personal_user', { da: o.code }], 'loại da trên liên kết')
+}
+same(cleanAnswers('learner', { nhom: 'hoc', da: 'oily', sp: 'son', utm_source: 'zalo' }).answers, { sp: 'son' }, 'câu trả lời của nhóm khác không được lọt vào')
+
+// Tự chọn mã giảm giá có lợi nhất
+{
+  const q = (plan_id: string, price_vnd: number, error: string | null = null) => ({ plan_id, price_vnd, discount_vnd: 0, label: null, error })
+  const best = cheapest([{ code: null, quotes: [q('nam', 1990), q('thang', 199)] }, { code: 'A', quotes: [q('nam', 1790), q('thang', 199)] }, { code: 'B', quotes: [q('nam', 1000, 'Mã B đã hết hạn'), q('thang', 159)] }])
+  same([best.get('nam')?.code, best.get('nam')?.price_vnd, best.get('thang')?.code], ['A', 1790, 'B'], 'mã lợi nhất cho từng gói, bỏ mã báo lỗi')
+  same(cheapest([{ code: null, quotes: [q('nam', 100)] }, { code: 'A', quotes: [q('nam', 100)] }]).get('nam')?.code, null, 'mã không giảm thêm thì không gửi kèm')
+}
+
 // Biểu mẫu
 const base = { segment: 'personal_user', answers: { da: 'oily', sp: 'kem', mua: 'thang' }, name: '  Lan   Anh ', email: ' Lan@Gmail.com ', save: true, channel: 'TikTok · video-1' }
 const good = cleanLead(base)
@@ -58,6 +75,8 @@ same(['0912.345.678', 'https://zalo.me/1234567890123', 'zalo', '+84912345678'].m
 same(zaloHref('0912345678'), 'https://zalo.me/0912345678', 'liên kết Zalo')
 same(['lan@gmail.con', 'lan@gmial.com', 'lan@gmail.com', 'lan@congty.vn', 'lan@yahoo.con', 'a@b@gmail.con', '@gmail.con'].map(emailHint), ['lan@gmail.com', 'lan@gmail.com', null, null, 'lan@yahoo.com', null, null], 'email gõ nhầm')
 
+same(['a@gmail.com', 'a@Yahoo.com.vn', 'a@congty.vn', 'a', 'a@gmail.com.kedoc.com'].map((e) => mailbox(e)?.name ?? null), ['Gmail', 'Yahoo Mail', null, null, null], 'hộp thư')
+
 // Lời theo kênh
 same([arrivalOf('Zalo').zalo, arrivalOf('Trợ lý AI').sample, arrivalOf('TikTok · video-1').lead === arrivalOf('TikTok').lead, arrivalOf('Vào thẳng').lead === arrivalOf('__proto__').lead], [true, true, true, true], 'lời theo kênh')
 
@@ -69,7 +88,7 @@ const words = [
   ...Object.values(CONSENT), ...FAQ.flat(), ...['TikTok', 'YouTube', 'Zalo', 'Trợ lý AI', ''].map((c) => arrivalOf(c).lead),
   ...GIFT_SLUGS.flatMap((s) => { const g = gentleBySlug(s)!; return [g.name, g.summary, g.use, g.caution ?? '', ...g.steps] }),
 ]
-const screens = ['app/dat-cong-thuc-mien-phi/page.tsx', 'app/dat-cong-thuc-mien-phi/actions.tsx', 'components/campaign/LeadForm.tsx', 'components/campaign/Gift.tsx', 'components/campaign/NextSteps.tsx', 'components/campaign/AdConsent.tsx', 'components/campaign/Invite.tsx', 'components/auth/CodeForm.tsx'].map(file)
+const screens = ['app/dat-cong-thuc-mien-phi/page.tsx', 'app/dat-cong-thuc-mien-phi/actions.tsx', 'components/campaign/LeadForm.tsx', 'components/campaign/Gift.tsx', 'components/campaign/NextSteps.tsx', 'components/campaign/AdConsent.tsx', 'components/campaign/Invite.tsx', 'components/campaign/SkinStart.tsx', 'components/auth/CodeForm.tsx'].map(file)
 for (const w of words) { ok(!BANNED.test(w), `từ không dùng trong quảng cáo: ${w.match(BANNED)?.[0]} trong "${w}"`); ok(!PROMISES.test(w), `hứa thứ chưa có: ${w}`) }
 for (const s of screens) { const t = s.replaceAll('100%`', '').replace(/\* 100\}%/g, ''); ok(!BANNED.test(t), `từ không dùng trong giao diện: ${t.match(BANNED)?.[0]}`); ok(!PROMISES.test(t), `hứa thứ chưa có: ${t.match(PROMISES)?.[0]}`) }
 

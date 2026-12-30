@@ -7,9 +7,10 @@ import NextSteps, { type YearPlan } from '@/components/campaign/NextSteps'
 import Icon from '@/components/Icon'
 import JsonLd from '@/components/JsonLd'
 import Link from '@/components/Link'
-import { CAMPAIGN_PATH, FAQ, SAMPLE_SLUG, SEGMENTS, arrivalOf, isSegment, segmentFromLink, zaloHref } from '@/lib/campaign'
+import { CAMPAIGN_PATH, FAQ, SAMPLE_SLUG, SEGMENTS, arrivalOf, cleanAnswers, isSegment, segmentFromLink, zaloHref } from '@/lib/campaign'
 import { loadCampaignSettings, loadFormulaCards, loadGift } from '@/lib/campaign-load'
 import { planDeal } from '@/lib/plans'
+import { bestQuotes, loadPromos, promoLine } from '@/lib/promotions'
 import { getViewer } from '@/lib/supabase/server'
 import { SITE_URL } from '@/lib/supabase/env'
 import { sourceOf } from '@/lib/ux-events'
@@ -22,14 +23,17 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESCRIPTION, url: CAMPAIGN_PATH },
 }
 
-type Search = { nhom?: string; sp?: string; xong?: string; utm_source?: string; utm_campaign?: string; ttclid?: string; fbclid?: string; gclid?: string }
+type Search = { nhom?: string; /** câu trả lời ghi sẵn, theo khoá của từng câu hỏi */ da?: string; sp?: string; xong?: string; utm_source?: string; utm_campaign?: string; ttclid?: string; fbclid?: string; gclid?: string }
 
 async function yearPlan(): Promise<YearPlan | null> {
-  const { supabase } = await getViewer()
-  const { data } = await supabase.from('premium_plans').select('months, price_vnd, tier').eq('active', true).neq('tier', 'business').in('months', [1, 12])
+  const { supabase, user } = await getViewer()
+  const [{ data }, quotes, promos] = await Promise.all([
+    supabase.from('premium_plans').select('id, months, price_vnd, tier').eq('active', true).neq('tier', 'business').in('months', [1, 12]), user ? bestQuotes(supabase) : null, loadPromos(),
+  ])
   const of = (n: number) => data?.find((p) => p.months === n)
   const year = of(12), month = of(1)
-  return year ? { price: year.price_vnd, months: 12, pct: planDeal(month && { list: month.price_vnd, months: 1 }, { list: year.price_vnd, months: 12 })?.pct ?? 0 } : null
+  const q = year && quotes?.get(year.id)
+  return year ? { price: q?.price_vnd ?? year.price_vnd, list: year.price_vnd, promo: user ? (q?.discount_vnd ? q.label : null) : promoLine(promos), months: 12, pct: planDeal(month && { list: month.price_vnd, months: 1 }, { list: year.price_vnd, months: 12 })?.pct ?? 0 } : null
 }
 
 export default async function CampaignPage({ searchParams }: { searchParams: Promise<Search> }) {
@@ -39,7 +43,7 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
     user ? supabase.from('campaign_leads').select('segment, answers, formula, name').eq('user_id', user.id).order('created_at', { ascending: false }).limit(1).maybeSingle() : { data: null },
   ])
   const segment = segmentFromLink(sp.nhom)
-  const product = segment && SEGMENTS[segment].questions.find((q) => q.key === 'sp')?.options.some((o) => o.code === sp.sp) ? sp.sp! : null
+  const preset = segment ? cleanAnswers(segment, sp).answers : {}
   const query = new URLSearchParams(Object.entries(sp).flatMap(([k, v]) => (typeof v === 'string' ? [[k, v]] : [])))
   const arrival = arrivalOf(sourceOf(h.get('referer') ?? '', new URL(SITE_URL).hostname, `?${query}`, h.get('user-agent') ?? ''))
   // Bấm liên kết trong thư thay vì gõ mã: trang mở lại từ đầu, nên hiện luôn công thức vừa nhận
@@ -76,7 +80,7 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
         <p className="lead">{arrival.lead}</p>
         {arrival.zalo && zaloLine}
       </header>
-      <LeadForm segment={segment} product={product} cards={cards} plan={plan} zalo={settings.zalo} premium={isPremium} account={user?.email ? { email: user.email, name: profile?.display_name ?? '' } : null} />
+      <LeadForm segment={segment} preset={preset} cards={cards} plan={plan} zalo={settings.zalo} premium={isPremium} account={user?.email ? { email: user.email, name: profile?.display_name ?? '' } : null} />
       {settings.tiktok_pixel && <AdConsent pixel={settings.tiktok_pixel} />}
       <ul className="cp-facts cp-before">
         <li><Icon name="science" /> <span><strong>Đủ tỷ lệ và số gam</strong> cho một mẻ nhỏ, kèm từng bước làm</span></li>

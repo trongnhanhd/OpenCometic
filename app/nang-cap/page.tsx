@@ -9,8 +9,8 @@ import PayButton from '@/components/pay/PayButton'
 import PlanCards, { type PlanTier } from '@/components/pro/PlanCards'
 import PlanTable from '@/components/PlanTable'
 import PromoBanner from '@/components/PromoBanner'
-import { PLAN_CAPS, PLAN_NAME, type LabelQuota } from '@/lib/plans'
-import { cleanCode, vnDate } from '@/lib/promotions'
+import { PLAN_CAPS, PLAN_NAME, type LabelQuota, type Quote } from '@/lib/plans'
+import { bestQuotes, cleanCode, vnDate } from '@/lib/promotions'
 import { cancelPremiumOrder } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -22,7 +22,6 @@ export const metadata = {
 
 type Plan = { id: string; months: number; price_vnd: number; tier: string }
 type Order = { id: string; plan_id: string; months: number; price_vnd: number; payment_code: string; status: string; created_at: string; discount_vnd?: number; discount_label?: string | null }
-type Quote = { plan_id: string; price_vnd: number; discount_vnd: number; label: string | null; error: string | null }
 const ORDER_STATUS: Record<string, string> = { pending: 'Chờ thanh toán', paid: 'Đã kích hoạt', cancelled: 'Đã huỷ' }
 
 const FAQ: [string, string][] = [
@@ -37,10 +36,12 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
   const { supabase, user, isStaff, isPremium, premiumUntil } = await getViewer()
   const count = { count: 'exact', head: true } as const
   const none = Promise.resolve({ data: null, count: 0 })
-  const [{ data: plans }, { data: orders }, { data: quoteRows }, { data: businessRow }, { data: labelRow }, { count: skins }, { count: kits }, { count: pifs }] = await Promise.all([
+  const [{ data: plans }, { data: orders }, { data: quoteRows }, auto, { data: businessRow }, { data: labelRow }, { count: skins }, { count: kits }, { count: pifs }] = await Promise.all([
     supabase.from('premium_plans').select('id, months, price_vnd, tier').eq('active', true).order('months'),
     user ? supabase.from('premium_orders').select('*').eq('member_id', user.id).order('created_at', { ascending: false }).limit(10) : none,
-    user ? supabase.rpc('quote_premium', { p_code: code || null }) : none,
+    user && code ? supabase.rpc('quote_premium', { p_code: code }) : none,
+    // Không gõ mã: tự chọn mã đang quảng bá có lợi nhất
+    user && !code ? bestQuotes(supabase) : null,
     user ? supabase.rpc('my_business_until') : none,
     user ? supabase.rpc('my_label_quota') : none,
     user ? supabase.from('skin_profiles').select('id', count).eq('user_id', user.id) : none,
@@ -48,7 +49,7 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
     user ? supabase.from('pif_dossiers').select('id', count).eq('owner_id', user.id) : none,
   ])
   const quoteList = (quoteRows ?? []) as Quote[]
-  const quotes = new Map(quoteList.map((q) => [q.plan_id, q]))
+  const quotes = auto ?? new Map(quoteList.map((q) => [q.plan_id, { ...q, code: q.error ? null : code }]))
   const applied = quoteList.some((q) => !q.error)
   const planList = (plans ?? []) as Plan[]
   const orderList = (orders ?? []) as Order[]
@@ -66,7 +67,7 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
     until: isStaff ? null : key === 'business' ? (business ? vnDate(businessUntil!) : null) : pro && !business && premiumUntil ? vnDate(premiumUntil) : null,
     options: planList.filter((p) => (p.tier === 'business') === (key === 'business')).map((p) => {
       const q = quotes.get(p.id)
-      return { id: p.id, months: p.months, list: p.price_vnd, price: q?.price_vnd ?? p.price_vnd, promo: q?.discount_vnd ? q.label : null, error: applied ? (q?.error ?? null) : null }
+      return { id: p.id, months: p.months, list: p.price_vnd, price: q?.price_vnd ?? p.price_vnd, promo: q?.discount_vnd ? q.label : null, error: applied ? (q?.error ?? null) : null, code: q?.code || null }
     }),
   })
   const tiers = [tierOf('pro'), tierOf('business')].filter((t) => t.options.length > 0)
@@ -114,7 +115,8 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
         </section>
       )}
 
-      <PromoBanner always />
+      {/* Mã đã trừ thẳng vào giá trên thẻ thì khỏi mời dùng mã nữa */}
+      {!user && !code && <PromoBanner always />}
 
       <section id="goi" className="plan-section" aria-label="Các gói">
         {tiers.length > 0

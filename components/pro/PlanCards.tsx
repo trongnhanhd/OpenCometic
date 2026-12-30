@@ -8,7 +8,7 @@ import Plant from '@/components/Plant'
 import { formatVnd } from '@/lib/labels'
 import { PLAN_CARDS, PLAN_NAME, cycleName, perMonth, planDeal, type PlanKey } from '@/lib/plans'
 
-export type PlanOption = { id: string; months: number; /** giá niêm yết */ list: number; /** giá phải trả sau mã giảm giá, khuyến mãi */ price: number; promo: string | null; error: string | null }
+export type PlanOption = { id: string; months: number; /** giá niêm yết */ list: number; /** giá phải trả sau mã giảm giá, khuyến mãi */ price: number; promo: string | null; error: string | null; /** mã gửi kèm khi tạo đơn */ code: string | null }
 export type PlanTier = { key: Exclude<PlanKey, 'free'>; options: PlanOption[]; /** đang dùng gói này, còn hạn tới ngày */ until: string | null; /** đang ở gói cao hơn nên đã có đủ quyền của gói này */ included: boolean }
 
 /** Ba thẻ gói và nút chọn trả theo tháng hay năm. Chọn sẵn kỳ dài nhất vì rẻ hơn, số tiền phải trả luôn ghi đủ. */
@@ -82,7 +82,7 @@ export default function PlanCards({ tiers, startCycle, loggedIn, code, suggest, 
                   {loggedIn ? (
                     <form action={subscribePremium}>
                       <input type="hidden" name="plan_id" value={o.id} />
-                      {code && !o.error && <input type="hidden" name="code" value={code} />}
+                      {o.code && <input type="hidden" name="code" value={o.code} />}
                       <button className={btn} type="submit">{verb} {PLAN_NAME[t.key]}</button>
                     </form>
                   ) : <a className={btn} href={`/login?next=${encodeURIComponent(next)}`} rel="nofollow" data-login="plan" data-next={next}>{verb} {PLAN_NAME[t.key]}</a>}

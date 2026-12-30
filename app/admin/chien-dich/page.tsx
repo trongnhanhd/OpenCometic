@@ -8,6 +8,8 @@ import { GENTLE_PATH, gentleBySlug } from '@/lib/gentle-list'
 import { formatVnd } from '@/lib/labels'
 import { SITE_URL } from '@/lib/supabase/env'
 import { getViewer } from '@/lib/supabase/server'
+import { addDays, vnToday } from '@/lib/reminders'
+import { feeders, type UxData } from '@/lib/ux-insight'
 import { deleteLead, saveCampaignSettings, saveLeadStatus } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -65,12 +67,15 @@ export default async function CampaignAdmin({ searchParams }: { searchParams: Pr
   if (!isAdmin) return <p className="error">Trang này chỉ dành cho quản trị viên.</p>
   const days = PERIODS.includes(Number(sp.ngay)) ? Number(sp.ngay) : 30
   const only = isSegment(sp.nhom) ? sp.nhom : undefined
-  const [{ data, error }, { data: settings }] = await Promise.all([
+  const today = vnToday()
+  const [{ data, error }, { data: settings }, { data: ux }] = await Promise.all([
     supabase.rpc('campaign_report', { p_days: days }), supabase.from('campaign_settings').select('zalo, tiktok_pixel').maybeSingle(),
+    supabase.rpc('ux_stats', { p_from: addDays(today, 1 - days), p_to: today }),
   ])
   const report = data as { channels: Channel[]; leads: Lead[] } | null
   const link = (o: { ngay?: number; nhom?: string }) => `/admin/chien-dich?${new URLSearchParams({ ngay: String(o.ngay ?? days), ...((o.nhom ?? only) && { nhom: (o.nhom ?? only)! }) })}`
   const leads = (report?.leads ?? []).filter((l) => !only || l.segment === only)
+  const inside = ux ? feeders(ux as UxData, CAMPAIGN_PATH) : []
   const serverKey = !!process.env.TIKTOK_EVENTS_ACCESS_TOKEN?.trim()
   return (
     <>
@@ -88,6 +93,18 @@ export default async function CampaignAdmin({ searchParams }: { searchParams: Pr
           {report.channels.some((r) => r.channel.includes(' · ')) && <Totals title="Theo bài đăng, quảng cáo" first="Bài đăng" rows={group(report.channels.filter((r) => r.channel.includes(' · ')), (r) => r.channel)} />}
           <Totals title="Theo nhóm khách" first="Nhóm" rows={group(report.channels, (r) => SEGMENTS[r.segment].label)} />
         </>
+      )}
+      {inside.length > 0 && (
+        <section className="mt-l">
+          <h2>Từ trang nào trong web</h2>
+          <p className="small muted">Số lượt đi từ trang đó sang trang nhận công thức, để biết lời mời đặt ở đâu thì có người bấm.</p>
+          <div className="table-wrap data-table">
+            <table className="small">
+              <thead><tr><th>Trang</th><th className="num">Lượt xem</th><th className="num">Sang nhận công thức</th></tr></thead>
+              <tbody>{inside.slice(0, 12).map((r) => <tr key={r.page}><td>{r.name}</td><td className="num" data-label="Lượt xem">{nf(r.views)}</td><td className="num" data-label="Sang nhận công thức">{nf(r.n)} <span className="muted">{share(r.n, r.views)}</span></td></tr>)}</tbody>
+            </table>
+          </div>
+        </section>
       )}
       <section className="mt-l">
         <PostLink origin={SITE_URL} start={CAMPAIGN_PATH} paths={[[CAMPAIGN_PATH, 'Nhận công thức, khách tự chọn nhóm'], ...SEGMENT_KEYS.map((k): [string, string] => [`${CAMPAIGN_PATH}?nhom=${SEGMENTS[k].link}`, `Nhận công thức: ${SEGMENTS[k].label}`])]} />

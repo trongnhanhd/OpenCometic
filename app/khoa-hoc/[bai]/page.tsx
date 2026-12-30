@@ -7,6 +7,7 @@ import NavPending from '@/components/NavPending'
 import LoginLink from '@/components/auth/LoginLink'
 import Inline from '@/components/blog/Inline'
 import PostBody from '@/components/blog/PostBody'
+import Invite from '@/components/campaign/Invite'
 import { LessonEnd, LessonMark } from '@/components/course/CourseBits'
 import LessonTask from '@/components/course/LessonTask'
 import Quiz from '@/components/course/Quiz'
@@ -67,6 +68,7 @@ export default async function LessonPage({ params }: Props) {
           </LessonTask>
           <Quiz questions={l.quiz} />
           <LessonEnd id={l.id} />
+          {!signedIn && <Invite segment="learner" />}
           {l.links && (
             <section className="lesson-src" aria-labelledby="nguon">
               <h2 id="nguon">Nguồn tham khảo</h2>
