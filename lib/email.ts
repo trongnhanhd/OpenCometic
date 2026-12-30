@@ -5,7 +5,7 @@ import { SITE_URL, SUPABASE_KEY, SUPABASE_URL } from './supabase/env'
 
 // Email giao dịch gửi qua Resend. Cơ sở dữ liệu quyết định gửi gì (bảng email_outbox), file này soạn và gửi.
 // Chỉ dùng phía máy chủ. Thiếu RESEND_API_KEY thì không làm gì.
-const FROM = 'Open Cosmetic <hello@mail.opencometic.com>'
+const FROM = 'OpenCosmetic <hello@mail.opencometic.com>'
 const REPLY_TO = 'support@mail.opencometic.com'
 
 /** Khoá mở hàng đợi email, suy ra từ RESEND_API_KEY để chỉ phải giữ một bí mật. Null khi chưa cấu hình. */
@@ -107,11 +107,11 @@ export function renderEmail(c: Content): { html: string; text: string } {
 <body style="margin:0;background-color:#FDF4F7;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FDF4F7"><tr><td align="center" style="padding:32px 16px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="max-width:560px;background-color:#FFFFFF;">
-<tr><td style="padding:32px 32px 0;${f}font-size:18px;line-height:26px;font-weight:bold;color:#B31E66;">Open Cosmetic</td></tr>
+<tr><td style="padding:32px 32px 0;${f}font-size:18px;line-height:26px;font-weight:bold;color:#B31E66;">OpenCosmetic</td></tr>
 <tr><td style="padding:20px 32px 0;${f}font-size:22px;line-height:30px;font-weight:bold;color:#2A0F1E;">${esc(c.title)}</td></tr>
 ${c.lines.map((l) => `<tr><td style="padding:12px 32px 0;${f}font-size:16px;line-height:26px;color:#2A0F1E;">${esc(l)}</td></tr>`).join('\n')}
 <tr><td style="padding:24px 32px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#B31E66" style="padding:12px 24px;background-color:#B31E66;"><a href="${esc(url)}" style="${f}font-size:16px;line-height:24px;font-weight:bold;color:#FFFFFF;text-decoration:none;">${esc(c.button)}</a></td></tr></table></td></tr>
-<tr><td style="padding:24px 32px 32px;${f}font-size:13px;line-height:20px;color:#6B4F5E;">Bạn nhận email này vì có đơn hoặc yêu cầu tại Open Cosmetic. Cần hỗ trợ, hãy trả lời thư này.</td></tr>
+<tr><td style="padding:24px 32px 32px;${f}font-size:13px;line-height:20px;color:#6B4F5E;">Bạn nhận email này vì có đơn hoặc yêu cầu tại OpenCosmetic. Cần hỗ trợ, hãy trả lời thư này.</td></tr>
 </table>
 </td></tr></table>
 </body></html>`
